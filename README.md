@@ -12,4 +12,10 @@ You have complete control over how you run this repo. All your members will have
 
 Please use good version control practices, such as feature branching, both to make it easier for markers to see your group's history and to lower the chances of you tripping over each other during development
 
+## Contributing
+
+Before starting work, read the [Contribution Guidelines](./CONTRIBUTING.md) or the [Simplified Chinese Reference Translation](./docs/CONTRIBUTING.zh-CN.md).
+
+All changes to `main` must be made through a pull request and reviewed by at least one team member other than the author.
+
 ![Team image](./team-image.png)
