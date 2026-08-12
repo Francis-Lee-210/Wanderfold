@@ -26,7 +26,6 @@ The terms below have two strengths:
 11. Maintain `.gitignore`: do not commit secrets, dependencies, build output, or other junk, and do not omit files required to run or assess the project.
 12. Do not force-push remote branches during normal collaboration. After the requirements are met, the pull request author uses squash merge.
 13. Understand and test AI-assisted work and follow course disclosure rules. Confirm the source and permission for third-party code or assets.
-14. Changes to these governance rules require matching English and Chinese updates and approval from two non-author team members.
 
 ### SHOULD — Recommended practices
 
@@ -127,4 +126,4 @@ Submitters remain responsible for understanding and testing AI-assisted work and
 
 ## Maintaining these guidelines
 
-Governance changes require team notice, matching updates to this file and the [Chinese version](./docs/CONTRIBUTING.zh-CN.md), and approval from two non-author members. At least one reviewer must be able to confirm the Chinese meaning matches the English. If the versions conflict, English controls until corrected.
+Governance changes require team notice, and approval from two non-author members.
