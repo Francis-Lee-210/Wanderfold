@@ -25,17 +25,17 @@
 10. 只有 required checks 全部通过，而且 `main` 保持可构建、可测试和可演示时才能合并。
 11. 必须维护 `.gitignore`：不得提交 secret、依赖、构建产物或其他垃圾文件，也不能漏掉运行或评估项目所需的文件。
 12. 正常协作中不得 force-push 远程分支。满足要求后，由 Pull Request 作者执行 squash merge。
-13. 必须理解并测试 AI 辅助内容，并遵守课程声明要求。第三方代码或资源必须确认来源和使用许可。
+13. 必须理解、review 并测试 AI 辅助内容，能够解释相关内容，并确保其他组员也能理解。应遵守课程或学校关于说明 AI 使用和外部来源的适用要求；第三方代码或资源必须确认来源和使用许可。
 
 ### SHOULD — 建议遵守
 
 1. 在实际可行时，每个 branch 和 Pull Request 应聚焦一个清晰目的。不相关修改应拆开，以便组员 review，并帮助贡献者在期末 interview 中解释自己的工作。
 2. 开始大型功能、bug 修复或具有验收条件的任务前，应先创建 Issue。
 3. 每个重要 Issue 应包含目标、验收条件、主要负责人，以及适当的优先级或 milestone。
-4. 应使用 `Backlog → Ready → In progress → In review → Done` 跟踪工作，并定期检查看板。
+4. 使用 `Backlog → Ready → In progress → In review → Done` 跟踪工作。任务状态发生变化时应及时更新，并且团队应至少每周共同检查一次看板。
 5. 如果尽早获得方向性反馈会有帮助，应提前创建 Draft Pull Request。
 6. 普通 commit 在实际可行时应遵循 Conventional Commits；只有 Pull Request title 是强制要求。
-7. reviewer 应及时回应 review request。无法 review 时应告知作者，以便邀请其他 reviewer。
+7. 应在次日下午 5 点前回应 review request。如果无法进行 review，应通知作者或将请求转交给其他 reviewer。
 8. 应在相关 Issue 中记录 blocker 和工作交接信息。
 9. 应定期把工作 push 到远程功能分支，不要让唯一副本只存在于个人电脑上。
 10. 重要的架构、技术、范围和数据决定应在相关 Issue 或 Pull Request 中记录。
@@ -122,7 +122,7 @@ approval、conversation 和 required checks 完成后，由作者使用合规 ti
 
 修改工具链、依赖、环境或项目结构时，应确认全新 clone 只依赖已跟踪文件和文档即可工作。依赖升级应说明原因和影响。
 
-提交者仍需理解并测试 AI 辅助内容，并按课程要求声明。第三方代码和资源必须来源与使用许可清晰，并按要求注明出处。
+提交者仍需理解、review 并测试 AI 辅助内容，必须能够解释相关内容，并帮助其他组员理解。应遵守课程或学校关于说明 AI 使用和外部来源的适用要求。第三方代码和资源必须来源与使用许可清晰，并按要求注明出处。
 
 ## 维护本指南
 

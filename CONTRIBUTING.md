@@ -25,17 +25,17 @@ The terms below have two strengths:
 10. Merge only when required checks pass and `main` remains buildable, testable, and demonstrable.
 11. Maintain `.gitignore`: do not commit secrets, dependencies, build output, or other junk, and do not omit files required to run or assess the project.
 12. Do not force-push remote branches during normal collaboration. After the requirements are met, the pull request author uses squash merge.
-13. Understand and test AI-assisted work and follow course disclosure rules. Confirm the source and permission for third-party code or assets.
+13. Understand, review, and test AI-assisted work. Be able to explain it and ensure that other team members can understand it. Follow applicable course or University requirements for acknowledging AI use and external sources, and confirm the source and permission for third-party code or assets.
 
 ### SHOULD — Recommended practices
 
 1. Keep each branch and pull request focused on one clear purpose whenever practical. Split unrelated changes so teammates can review them and contributors can explain them during the final interview.
 2. Create an issue before starting a substantial feature, bug fix, or task with acceptance criteria.
 3. Give each substantial issue a goal, acceptance criteria, primary owner, and suitable priority or milestone.
-4. Track work as `Backlog → Ready → In progress → In review → Done` and review the board regularly.
+4. Track work as `Backlog → Ready → In progress → In review → Done`. Update items when their status changes and review the board as a team at least once a week.
 5. Open a draft pull request early when feedback on the direction would be useful.
 6. Follow Conventional Commits for ordinary commits where practical; only the pull request title is mandatory.
-7. Respond to review requests promptly. If unavailable, tell the author so another reviewer can be invited.
+7. Respond to review requests by 5 pm the following day. If unavailable, notify the author or reassign the request to another reviewer.
 8. Record blockers and handover information in the related issue.
 9. Push work to its remote feature branch regularly instead of leaving the only copy on one computer.
 10. Record important architecture, technology, scope, and data decisions in the related issue or pull request.
@@ -122,7 +122,7 @@ Never commit credentials, tokens, real user data, private certificates, or local
 
 When changing the toolchain, dependencies, environment, or project structure, verify that a fresh clone works using only tracked files and documented steps. Explain the reason and impact of dependency updates.
 
-Submitters remain responsible for understanding and testing AI-assisted work and declaring it as required by the course. Third-party code and assets need a clear source, permission, and attribution where required.
+Submitters remain responsible for understanding, reviewing, and testing AI-assisted work. They must be able to explain it and help other team members understand it. Follow applicable course or University requirements for acknowledging AI use and external sources. Third-party code and assets need a clear source, permission, and attribution where required.
 
 ## Maintaining these guidelines
 
