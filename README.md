@@ -12,6 +12,12 @@ You have complete control over how you run this repo. All your members will have
 
 Please use good version control practices, such as feature branching, both to make it easier for markers to see your group's history and to lower the chances of you tripping over each other during development
 
+## First Release Documentation
+
+Read the [First Release MVP Scope](./docs/FIRST_RELEASE_MVP.md) for a concise overview of the agreed scope and core requirements for the initial release.
+
+Read the [First Release Implementation Guide](./docs/FIRST_RELEASE_IMPLEMENTATION_GUIDE.md) for detailed technical requirements, implementation constraints, and acceptance criteria.
+
 ## Contributing
 
 Before starting work, read the [Contribution Guidelines](./CONTRIBUTING.md) or the [Simplified Chinese Reference Translation](./docs/CONTRIBUTING.zh-CN.md).
