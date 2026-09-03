@@ -1,11 +1,111 @@
-# Please edit this gitignore file to suit your needs. You may
-# look at other .gitignore files in the provided examples for inspiration.
-
+# Operating-system artifacts
 .DS_Store
-node_modules
+._*
+Thumbs.db
+Desktop.ini
 
-# Environment variables - Edit if necessary
+# Editor and IDE metadata
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+.fleet/
+*.iml
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+**/xcuserdata/
+**/*.xcuserstate
+
+# Environment files, local overrides, and secrets
 .env
 .env.*
 !.env.example
-!.env.test
+!.env.*.example
+*.local
+*.key
+*.pem
+
+# JavaScript and TypeScript dependencies and generated output
+node_modules/
+dist/
+dist-ssr/
+coverage/
+.vite/
+.npm/
+.nyc_output/
+.eslintcache
+*.lcov
+*.tsbuildinfo
+
+# Test and browser-runner reports
+playwright-report/
+test-results/
+blob-report/
+
+# Flutter and Dart generated output and caches
+.dart_tool/
+.packages
+.pub/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.fvm/
+build/
+
+# Android and iOS local/generated files
+**/android/.gradle/
+**/android/.cxx/
+**/android/captures/
+**/android/local.properties
+**/android/key.properties
+**/android/app/*.jks
+**/android/app/*.keystore
+**/DerivedData/
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/ephemeral/
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+*.xcarchive/
+*.xcresult/
+*.dSYM/
+*.apk
+*.aab
+*.ipa
+
+# Logs, temporary files, and tool caches
+logs/
+*.log
+*.pid
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.cache/
+.tmp/
+tmp/
+*.orig
+*.rej
+
+# Local databases and database journals
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Database fixtures are source-controlled test inputs, not local runtime data.
+!**/fixtures/**/*.db
+!**/fixtures/**/*.sqlite
+!**/fixtures/**/*.sqlite3
+
+# Required reproducibility files intentionally remain tracked:
+# package-lock.json
+# apps/mobile/pubspec.lock
