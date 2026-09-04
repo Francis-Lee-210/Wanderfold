@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+
+import 'gameplay/movement_test_room_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -77,6 +80,18 @@ class MobileFoundationScreen extends StatelessWidget {
                           color: const Color(0xFF526174),
                         ),
                       ),
+                      if (kDebugMode) ...[
+                        const SizedBox(height: 28),
+                        FilledButton.icon(
+                          onPressed: () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => const MovementTestRoomScreen(),
+                            ),
+                          ),
+                          icon: const Icon(Icons.sports_esports),
+                          label: const Text('Open Movement Test Room'),
+                        ),
+                      ],
                     ],
                   ),
                 ),

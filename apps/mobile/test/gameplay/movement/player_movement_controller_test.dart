@@ -1,0 +1,304 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:journalocracy_mobile/gameplay/movement/game_tuning.dart';
+import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
+import 'package:journalocracy_mobile/gameplay/movement/player_kinematic_state.dart';
+import 'package:journalocracy_mobile/gameplay/movement/player_movement_controller.dart';
+import 'package:journalocracy_mobile/gameplay/movement/solid_collision_world.dart';
+
+void main() {
+  const tuning = GameTuning();
+  final controller = PlayerMovementController(tuning: tuning);
+  final emptyWorld = SolidTileCollisionWorld.empty();
+
+  PlayerKinematicState stepMany(
+    PlayerKinematicState state,
+    PlayerInputFrame input,
+    SolidCollisionWorld world,
+    int count,
+  ) {
+    for (var i = 0; i < count; i += 1) {
+      state = controller.step(state: state, input: input, world: world);
+    }
+    return state;
+  }
+
+  group('horizontal movement', () {
+    test('accelerates to the speed cap without exceeding it', () {
+      var state = const PlayerKinematicState(x: 100, y: 100);
+
+      state = stepMany(
+        state,
+        const PlayerInputFrame(horizontal: 1),
+        emptyWorld,
+        120,
+      );
+
+      expect(state.velocityX, closeTo(tuning.moveSpeed, 0.0001));
+    });
+
+    test('ground deceleration stops the player in about 0.09 seconds', () {
+      final floor = SolidTileCollisionWorld(
+        tileSize: 32,
+        solidTiles: {
+          const TileCoordinate(2, 2),
+          const TileCoordinate(3, 2),
+          const TileCoordinate(4, 2),
+        },
+      );
+      var state = const PlayerKinematicState(
+        x: 100,
+        y: 50,
+        velocityX: 192,
+        grounded: true,
+      );
+
+      state = stepMany(state, PlayerInputFrame.idle, floor, 11);
+
+      expect(state.velocityX, 0);
+    });
+
+    test('neutral opposite intent does not accelerate', () {
+      final state = controller.step(
+        state: const PlayerKinematicState(x: 100, y: 100, grounded: true),
+        input: PlayerInputFrame.idle,
+        world: emptyWorld,
+      );
+
+      expect(state.velocityX, 0);
+    });
+  });
+
+  group('gravity and jumping', () {
+    test('solid ground stops falling and establishes grounded state', () {
+      final world = SolidTileCollisionWorld(
+        tileSize: 32,
+        solidTiles: {const TileCoordinate(0, 2)},
+      );
+      var state = const PlayerKinematicState(x: 16, y: 49.9, velocityY: 100);
+
+      state = controller.step(
+        state: state,
+        input: PlayerInputFrame.idle,
+        world: world,
+      );
+
+      expect(state.y, closeTo(50, tuning.collisionEpsilon));
+      expect(state.velocityY, 0);
+      expect(state.grounded, isTrue);
+    });
+
+    test('permits one Ground Jump and rejects a second air press', () {
+      var state = controller.step(
+        state: const PlayerKinematicState(x: 100, y: 100, grounded: true),
+        input: const PlayerInputFrame(jumpPressed: true, jumpHeld: true),
+        world: emptyWorld,
+      );
+      final velocityAfterGroundJump = state.velocityY;
+
+      state = controller.step(
+        state: state,
+        input: const PlayerInputFrame(jumpPressed: true, jumpHeld: true),
+        world: emptyWorld,
+      );
+
+      expect(velocityAfterGroundJump, isNegative);
+      expect(state.velocityY, greaterThan(velocityAfterGroundJump));
+      expect(state.grounded, isFalse);
+    });
+
+    test('jump release produces a shorter jump than holding', () {
+      const initial = PlayerKinematicState(x: 100, y: 300, grounded: true);
+      var held = controller.step(
+        state: initial,
+        input: const PlayerInputFrame(jumpPressed: true, jumpHeld: true),
+        world: emptyWorld,
+      );
+      var released = controller.step(
+        state: initial,
+        input: const PlayerInputFrame(jumpPressed: true, jumpHeld: true),
+        world: emptyWorld,
+      );
+
+      released = controller.step(
+        state: released,
+        input: const PlayerInputFrame(jumpReleased: true),
+        world: emptyWorld,
+      );
+      held = controller.step(
+        state: held,
+        input: const PlayerInputFrame(jumpHeld: true),
+        world: emptyWorld,
+      );
+
+      expect(released.velocityY.abs(), lessThan(held.velocityY.abs()));
+    });
+  });
+
+  group('grace windows', () {
+    const windowTuning = GameTuning(
+      fixedStep: 0.01,
+      coyoteTime: 0.02,
+      jumpBufferTime: 0.02,
+    );
+    final windowController = PlayerMovementController(tuning: windowTuning);
+
+    test('Coyote Time accepts the last valid step and rejects the next', () {
+      var lastValid = windowController.step(
+        state: const PlayerKinematicState(x: 100, y: 100, grounded: true),
+        input: PlayerInputFrame.idle,
+        world: emptyWorld,
+      );
+      lastValid = windowController.step(
+        state: lastValid,
+        input: const PlayerInputFrame(jumpPressed: true),
+        world: emptyWorld,
+      );
+
+      var expired = windowController.step(
+        state: const PlayerKinematicState(x: 100, y: 100, grounded: true),
+        input: PlayerInputFrame.idle,
+        world: emptyWorld,
+      );
+      expired = windowController.step(
+        state: expired,
+        input: PlayerInputFrame.idle,
+        world: emptyWorld,
+      );
+      expired = windowController.step(
+        state: expired,
+        input: const PlayerInputFrame(jumpPressed: true),
+        world: emptyWorld,
+      );
+
+      expect(lastValid.velocityY, isNegative);
+      expect(expired.velocityY, isNonNegative);
+    });
+
+    test(
+      'Jump Buffer accepts the last valid step after landing, then expires',
+      () {
+        final world = SolidTileCollisionWorld(
+          tileSize: 32,
+          solidTiles: {const TileCoordinate(0, 2)},
+        );
+
+        var lastValid = windowController.step(
+          state: const PlayerKinematicState(x: 16, y: 48, velocityY: 200),
+          input: const PlayerInputFrame(jumpPressed: true),
+          world: world,
+        );
+        lastValid = windowController.step(
+          state: lastValid,
+          input: PlayerInputFrame.idle,
+          world: world,
+        );
+
+        var expired = windowController.step(
+          state: const PlayerKinematicState(x: 16, y: 20),
+          input: const PlayerInputFrame(jumpPressed: true),
+          world: emptyWorld,
+        );
+        expired = windowController.step(
+          state: expired,
+          input: PlayerInputFrame.idle,
+          world: emptyWorld,
+        );
+        expired = windowController.step(
+          state: expired,
+          input: PlayerInputFrame.idle,
+          world: emptyWorld,
+        );
+        expired = windowController.step(
+          state: expired.copyWith(grounded: true),
+          input: PlayerInputFrame.idle,
+          world: emptyWorld,
+        );
+
+        expect(lastValid.velocityY, isNegative);
+        expect(expired.velocityY, isNonNegative);
+      },
+    );
+
+    test('an active jump cannot reuse Coyote Time', () {
+      var state = windowController.step(
+        state: const PlayerKinematicState(x: 100, y: 100, grounded: true),
+        input: const PlayerInputFrame(jumpPressed: true),
+        world: emptyWorld,
+      );
+      state = windowController.step(
+        state: state,
+        input: const PlayerInputFrame(jumpPressed: true),
+        world: emptyWorld,
+      );
+
+      expect(state.coyoteTimeRemaining, 0);
+      expect(state.velocityY, greaterThan(-windowTuning.jumpVelocity.abs()));
+    });
+  });
+
+  group('solid collision', () {
+    final world = SolidTileCollisionWorld(
+      tileSize: 32,
+      solidTiles: {
+        const TileCoordinate(2, 1),
+        const TileCoordinate(1, 0),
+        const TileCoordinate(1, 2),
+      },
+    );
+
+    test('wall clears horizontal velocity and preserves vertical velocity', () {
+      final state = controller.step(
+        state: const PlayerKinematicState(
+          x: 53.9,
+          y: 48,
+          velocityX: 192,
+          velocityY: 100,
+        ),
+        input: const PlayerInputFrame(horizontal: 1),
+        world: world,
+      );
+
+      expect(state.x, closeTo(54, tuning.collisionEpsilon));
+      expect(state.velocityX, 0);
+      expect(state.velocityY, greaterThan(100));
+    });
+
+    test(
+      'ceiling clears upward velocity and preserves horizontal velocity',
+      () {
+        final state = controller.step(
+          state: const PlayerKinematicState(
+            x: 48,
+            y: 46.1,
+            velocityX: 100,
+            velocityY: -544,
+          ),
+          input: const PlayerInputFrame(horizontal: 1),
+          world: world,
+        );
+
+        expect(state.y, closeTo(46, tuning.collisionEpsilon));
+        expect(state.velocityY, 0);
+        expect(state.velocityX, greaterThan(100));
+      },
+    );
+
+    test('resolves X before Y with penetration within epsilon', () {
+      final state = controller.step(
+        state: const PlayerKinematicState(
+          x: 53.8,
+          y: 49.8,
+          velocityX: 192,
+          velocityY: 100,
+        ),
+        input: const PlayerInputFrame(horizontal: 1),
+        world: world,
+      );
+
+      expect(state.x, closeTo(54, tuning.collisionEpsilon));
+      expect(state.y, closeTo(50, tuning.collisionEpsilon));
+      expect(state.grounded, isTrue);
+      expect(world.overlaps(state.hitbox(tuning)), isFalse);
+    });
+  });
+}
