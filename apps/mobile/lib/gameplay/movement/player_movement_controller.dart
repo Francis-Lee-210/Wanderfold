@@ -153,12 +153,8 @@ class PlayerMovementController {
     return world.overlaps(feetProbe);
   }
 
-  Aabb _hitbox(double x, double y) => Aabb(
-    left: x - tuning.playerHalfWidth,
-    top: y - tuning.playerHalfHeight,
-    right: x + tuning.playerHalfWidth,
-    bottom: y + tuning.playerHalfHeight,
-  );
+  Aabb _hitbox(double x, double y) =>
+      Aabb.player(centerX: x, centerY: y, tuning: tuning);
 
   static double _approach(double value, double target, double amount) {
     if (value < target) return math.min(value + amount, target);

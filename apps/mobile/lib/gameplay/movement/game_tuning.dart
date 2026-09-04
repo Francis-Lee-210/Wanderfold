@@ -16,6 +16,10 @@ class GameTuning {
     this.playerHalfHeight = 14,
     this.collisionEpsilon = 0.01,
     this.supportProbeDistance = 0.5,
+    this.tileSize = 32,
+    this.playerSpriteSize = 32,
+    this.worldWidthTiles = 32,
+    this.worldHeightTiles = 18,
   });
 
   final double fixedStep;
@@ -33,4 +37,8 @@ class GameTuning {
   final double playerHalfHeight;
   final double collisionEpsilon;
   final double supportProbeDistance;
+  final double tileSize;
+  final double playerSpriteSize;
+  final int worldWidthTiles;
+  final int worldHeightTiles;
 }

@@ -1,3 +1,5 @@
+import 'game_tuning.dart';
+
 class Aabb {
   const Aabb({
     required this.left,
@@ -10,6 +12,17 @@ class Aabb {
   final double top;
   final double right;
   final double bottom;
+
+  factory Aabb.player({
+    required double centerX,
+    required double centerY,
+    required GameTuning tuning,
+  }) => Aabb(
+    left: centerX - tuning.playerHalfWidth,
+    top: centerY - tuning.playerHalfHeight,
+    right: centerX + tuning.playerHalfWidth,
+    bottom: centerY + tuning.playerHalfHeight,
+  );
 
   Aabb translated(double x, double y) =>
       Aabb(left: left + x, top: top + y, right: right + x, bottom: bottom + y);
@@ -28,7 +41,7 @@ class Aabb {
       bottom > other.top;
 }
 
-abstract interface class SolidCollisionWorld {
+abstract class SolidCollisionWorld {
   Iterable<Aabb> query(Aabb bounds);
 
   bool overlaps(Aabb bounds) => query(bounds).any(bounds.overlaps);
@@ -48,7 +61,7 @@ class TileCoordinate {
   int get hashCode => Object.hash(x, y);
 }
 
-class SolidTileCollisionWorld implements SolidCollisionWorld {
+class SolidTileCollisionWorld extends SolidCollisionWorld {
   SolidTileCollisionWorld({
     required this.tileSize,
     required Set<TileCoordinate> solidTiles,
@@ -73,7 +86,4 @@ class SolidTileCollisionWorld implements SolidCollisionWorld {
       }
     }
   }
-
-  @override
-  bool overlaps(Aabb bounds) => query(bounds).any(bounds.overlaps);
 }

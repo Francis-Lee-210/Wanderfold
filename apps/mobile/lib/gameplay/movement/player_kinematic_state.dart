@@ -22,12 +22,8 @@ class PlayerKinematicState {
   final double jumpBufferTimeRemaining;
   final int stepCount;
 
-  Aabb hitbox(GameTuning tuning) => Aabb(
-    left: x - tuning.playerHalfWidth,
-    top: y - tuning.playerHalfHeight,
-    right: x + tuning.playerHalfWidth,
-    bottom: y + tuning.playerHalfHeight,
-  );
+  Aabb hitbox(GameTuning tuning) =>
+      Aabb.player(centerX: x, centerY: y, tuning: tuning);
 
   PlayerKinematicState copyWith({
     double? x,

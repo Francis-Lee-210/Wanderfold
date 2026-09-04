@@ -35,6 +35,19 @@ void main() {
       expect(keyboard.takeResetRequest(), isFalse);
       expect(keyboard.takeFrame().horizontal, 0);
     });
+
+    test('clear releases a held keyboard jump and movement', () {
+      final keyboard = KeyboardInputAdapter()
+        ..handleKey(LogicalKeyboardKey.keyD, isDown: true)
+        ..handleKey(LogicalKeyboardKey.space, isDown: true);
+      keyboard.takeFrame();
+
+      keyboard.clear();
+      final cleared = keyboard.takeFrame();
+      expect(cleared.horizontal, 0);
+      expect(cleared.jumpHeld, isFalse);
+      expect(cleared.jumpReleased, isTrue);
+    });
   });
 
   group('TouchInputAdapter', () {
@@ -100,5 +113,21 @@ void main() {
       touch.takeFrame(),
     ]);
     expect(merged.horizontal, 0);
+  });
+
+  test('keyboard and touch produce equivalent move-and-jump intent', () {
+    final keyboard = KeyboardInputAdapter()
+      ..handleKey(LogicalKeyboardKey.keyA, isDown: true)
+      ..handleKey(LogicalKeyboardKey.space, isDown: true);
+    final touch = TouchInputAdapter()
+      ..pointerDown(1, localX: 10, safeWidth: 100)
+      ..pointerDown(2, localX: 80, safeWidth: 100);
+
+    final keyboardFrame = keyboard.takeFrame();
+    final touchFrame = touch.takeFrame();
+    expect(touchFrame.horizontal, keyboardFrame.horizontal);
+    expect(touchFrame.jumpPressed, keyboardFrame.jumpPressed);
+    expect(touchFrame.jumpHeld, keyboardFrame.jumpHeld);
+    expect(touchFrame.jumpReleased, keyboardFrame.jumpReleased);
   });
 }

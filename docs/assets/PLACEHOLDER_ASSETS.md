@@ -4,6 +4,8 @@ These images are disposable placeholders for Player Movement Slice B. Code uses 
 
 Generated with OpenAI image generation on 2026-09-05, then resized locally with macOS `sips`. The generated originals remain outside the repository in the Codex generated-images directory.
 
+Permission basis: under the [OpenAI Terms of Use](https://openai.com/policies/terms-of-use/) accessed 2026-09-05, as between the user and OpenAI and to the extent permitted by applicable law, the user owns generated Output and OpenAI assigns any right, title, and interest it may have in that Output. The prompts use only original geometric descriptions and no third-party reference images, names, logos, or trademarks. Output may not be unique; the team remains responsible for reviewing replacements and downstream use.
+
 ## Player
 
 - Path: `apps/mobile/assets/gameplay/player/player.png`

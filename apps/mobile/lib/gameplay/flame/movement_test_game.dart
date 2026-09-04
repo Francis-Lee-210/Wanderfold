@@ -13,10 +13,13 @@ import '../movement/solid_collision_world.dart';
 import 'flame_player_component.dart';
 
 class MovementTestGame extends FlameGame {
-  MovementTestGame({required this.inputProvider})
+  MovementTestGame({required this.inputProvider, required this.onInputClear})
     : worldCollision = _buildWorld(),
       super(
-        camera: CameraComponent.withFixedResolution(width: 1024, height: 576),
+        camera: CameraComponent.withFixedResolution(
+          width: tuning.worldWidthTiles * tuning.tileSize,
+          height: tuning.worldHeightTiles * tuning.tileSize,
+        ),
       ) {
     camera.viewfinder.anchor = Anchor.topLeft;
   }
@@ -25,6 +28,7 @@ class MovementTestGame extends FlameGame {
   static const maxStepsPerFrame = 8;
 
   final PlayerInputFrame Function() inputProvider;
+  final VoidCallback onInputClear;
   final SolidTileCollisionWorld worldCollision;
   final ValueNotifier<PlayerKinematicState> stateNotifier = ValueNotifier(
     _spawnState(),
@@ -52,7 +56,10 @@ class MovementTestGame extends FlameGame {
     world.add(
       SpriteComponent.fromImage(
         background,
-        size: Vector2(1024, 576),
+        size: Vector2(
+          tuning.worldWidthTiles * tuning.tileSize,
+          tuning.worldHeightTiles * tuning.tileSize,
+        ),
         anchor: Anchor.topLeft,
         priority: -10,
       ),
@@ -61,14 +68,17 @@ class MovementTestGame extends FlameGame {
       world.add(
         SpriteComponent.fromImage(
           terrain,
-          position: Vector2(tile.x * 32, tile.y * 32),
-          size: Vector2.all(32),
+          position: Vector2(tile.x * tuning.tileSize, tile.y * tuning.tileSize),
+          size: Vector2.all(tuning.tileSize),
           anchor: Anchor.topLeft,
         ),
       );
     }
-    _player = FlamePlayerComponent(sprite: Sprite(playerImage))
-      ..sync(playerState);
+    _player = FlamePlayerComponent(
+      sprite: Sprite(playerImage),
+      tuning: tuning,
+      onPlayerRemoved: onInputClear,
+    )..sync(playerState);
     world.add(_player!);
   }
 
@@ -109,6 +119,7 @@ class MovementTestGame extends FlameGame {
   }
 
   void resetRoom() {
+    onInputClear();
     _accumulator = 0;
     _pendingInput = PlayerInputFrame.idle;
     stateNotifier.value = _spawnState();
@@ -117,16 +128,20 @@ class MovementTestGame extends FlameGame {
 
   @override
   void onRemove() {
+    onInputClear();
     stateNotifier.dispose();
     super.onRemove();
   }
 
-  static PlayerKinematicState _spawnState() =>
-      const PlayerKinematicState(x: 4.5 * 32, y: 16 * 32 - 14, grounded: true);
+  static PlayerKinematicState _spawnState() => PlayerKinematicState(
+    x: 4.5 * tuning.tileSize,
+    y: 16 * tuning.tileSize - tuning.playerHalfHeight,
+    grounded: true,
+  );
 
   static SolidTileCollisionWorld _buildWorld() {
     final tiles = <TileCoordinate>{};
-    for (var x = 0; x < 32; x++) {
+    for (var x = 0; x < tuning.worldWidthTiles; x++) {
       if (x != 12 && x != 13) tiles.add(TileCoordinate(x, 16));
       tiles.add(TileCoordinate(x, 17));
     }
@@ -139,6 +154,9 @@ class MovementTestGame extends FlameGame {
     for (var x = 13; x <= 15; x++) {
       tiles.add(TileCoordinate(x, 14));
     }
-    return SolidTileCollisionWorld(tileSize: 32, solidTiles: tiles);
+    return SolidTileCollisionWorld(
+      tileSize: tuning.tileSize,
+      solidTiles: tiles,
+    );
   }
 }

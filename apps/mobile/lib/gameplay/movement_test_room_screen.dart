@@ -32,6 +32,7 @@ class _MovementTestRoomScreenState extends State<MovementTestRoomScreen>
         _keyboard.takeFrame(),
         _touch.takeFrame(),
       ]),
+      onInputClear: _clearInput,
     );
   }
 
@@ -57,7 +58,6 @@ class _MovementTestRoomScreenState extends State<MovementTestRoomScreen>
     if (isDown || event is KeyUpEvent) {
       _keyboard.handleKey(event.logicalKey, isDown: isDown);
       if (_keyboard.takeResetRequest()) {
-        _clearInput();
         _game.resetRoom();
       }
     }

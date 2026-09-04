@@ -118,19 +118,29 @@ void main() {
         input: const PlayerInputFrame(jumpPressed: true, jumpHeld: true),
         world: emptyWorld,
       );
+      var heldApex = held.y;
+      var releasedApex = released.y;
+      for (var step = 0; step < 120; step++) {
+        held = controller.step(
+          state: held,
+          input: const PlayerInputFrame(jumpHeld: true),
+          world: emptyWorld,
+        );
+        released = controller.step(
+          state: released,
+          input: step == 0
+              ? const PlayerInputFrame(jumpReleased: true)
+              : PlayerInputFrame.idle,
+          world: emptyWorld,
+        );
+        heldApex = held.y < heldApex ? held.y : heldApex;
+        releasedApex = released.y < releasedApex ? released.y : releasedApex;
+      }
 
-      released = controller.step(
-        state: released,
-        input: const PlayerInputFrame(jumpReleased: true),
-        world: emptyWorld,
-      );
-      held = controller.step(
-        state: held,
-        input: const PlayerInputFrame(jumpHeld: true),
-        world: emptyWorld,
-      );
-
-      expect(released.velocityY.abs(), lessThan(held.velocityY.abs()));
+      final fullHeight = initial.y - heldApex;
+      final shortHeight = initial.y - releasedApex;
+      expect(fullHeight, closeTo(96, 4));
+      expect(shortHeight, lessThan(fullHeight));
     });
   });
 
