@@ -125,6 +125,13 @@ Flame integration tests verify the player adapter against solid tile collision. 
 
 One-way platforms, spikes and other hazards, death, formal respawn, goals, attempts, dash, climb, wall jump/slide, slopes, moving platforms, animation systems, audio, haptics, and a formal Tutorial or Basic Level.
 
-## Deferred mobile camera improvement
+## Deferred mobile presentation improvements
 
-Decision recorded on 2026-09-06: keep the complete room visible with a static camera during current movement testing. A later iteration may use a smaller visible portion of the world and a camera that follows the player, improving character readability and accommodating two-thumb input on phones. This is a documented follow-up direction, not an implemented mode or an additional requirement for this movement branch. Before implementation, agree camera bounds, tracking/dead-zone behaviour, look-ahead, and thumb-safe framing while keeping movement physics independent of the camera.
+Decision recorded on 2026-09-06: keep this movement test version unchanged, with the complete room visible through a static camera, five ground rows, and the current aspect-ratio side fill. Filling the display canvas is not the same as extending the rendered world to remove that side fill.
+
+The shared [Development Ideas and Notes](DEVELOPMENT_IDEAS_AND_NOTES.md) is the canonical place to continue these discussions:
+
+- [IDEA-001 — Extend scenery across wide phone displays](DEVELOPMENT_IDEAS_AND_NOTES.md#idea-001--extend-scenery-across-wide-phone-displays).
+- [IDEA-002 — Partial-world view with a following camera](DEVELOPMENT_IDEAS_AND_NOTES.md#idea-002--partial-world-view-with-a-following-camera).
+
+Both are deferred directions, not implemented features or additional acceptance requirements for this branch. Team adoption, ownership, and implementation scope remain to be agreed through the normal GitHub Issue workflow.

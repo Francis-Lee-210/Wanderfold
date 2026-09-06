@@ -154,6 +154,7 @@ These belong in focused follow-up issues and pull requests.
 
 ## Project documentation
 
+- [Development Ideas and Notes — shared ideas and deferred improvements](./docs/DEVELOPMENT_IDEAS_AND_NOTES.md)
 - [Foundation PR Overview](./docs/FOUNDATION_PR_OVERVIEW.md)
 - [Foundation PR Overview — Simplified Chinese Reference](./docs/FOUNDATION_PR_OVERVIEW_ZH.md)
 - [Foundation Maintenance Notes](./docs/FOUNDATION_MAINTENANCE_NOTES.md)
