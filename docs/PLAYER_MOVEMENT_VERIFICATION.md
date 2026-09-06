@@ -38,6 +38,25 @@ build for Web/API/contracts. That supplementary run used Node 26.0.0 / npm
 it does **not** certify the pinned JavaScript toolchain. This branch does not
 change JavaScript source or dependencies.
 
+## Clean local clone
+
+A new local clone of implementation commit
+`2401c52725036af04276ad2649dc9e2b922fd1ac` was created with `git clone
+--no-hardlinks --single-branch --branch feat/12-player-movement-and-jumping`.
+In that clone, from `apps/mobile`:
+
+```sh
+flutter pub get --offline
+flutter test --no-pub --reporter expanded
+flutter analyze --no-pub
+git status --short
+```
+
+Dependency restoration succeeded using the machine's pub cache; all 51 tests
+passed, analysis found no issues, and Git reported no changes. This verifies
+tracked-file completeness and lockfile stability, not fresh network package
+availability. The subsequent verification-note commit changes documentation only.
+
 ## Runtime evidence
 
 ```sh
