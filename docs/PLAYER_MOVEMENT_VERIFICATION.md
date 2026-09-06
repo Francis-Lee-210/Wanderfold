@@ -1,8 +1,6 @@
 # Player Movement: Local Verification
 
-Verified on 2026-09-06 for `feat/12-player-movement-and-jumping`, against the
-agreed [movement design](PLAYER_MOVEMENT_DESIGN.md). Delivery is local only:
-no feature push, pull request, merge, or issue closure is part of this handover.
+This document records local validation on 2026-09-06 for `feat/12-player-movement-and-jumping`, against the agreed [movement design](PLAYER_MOVEMENT_DESIGN.md). Implementation was initially delivered locally; subsequent publication, CI results, and teammate approval are tracked in the related pull request. Local evidence below does not imply that remote checks or merge requirements have passed.
 
 ## Automated checks
 
@@ -130,3 +128,33 @@ comfort on the user's phone is still awaiting another playtest.
 No dependency, platform-signing, or movement-physics change is included in this
 refinement. Existing user-local Xcode signing changes are preserved separately.
 No GitHub operation was performed.
+
+## Physical iPhone playtest (2026-09-06)
+
+The author confirmed manual testing of the movement test build on a physical iPhone 16 Pro. This is separate from the iPhone 16e simulator validation and Android APK build evidence above/below. An iOS version and an exhaustive scenario checklist were not recorded, so this is not presented as a complete device acceptance test or certification of every layout revision.
+
+Additional coverage needs help from teammates on other iPhone models and Android devices. Suggested checks are installation/launch, simultaneous movement and jump, screen fit and safe insets, and whether thumbs obscure the player or platforms. Report the device model, OS version, build/commit when known, and observations in the PR. Android device launch remains unverified until those results are available.
+
+This author-reported playtest supplements the earlier historical notes that physical-device testing was pending; broader device coverage and the latest layout's comfort across hand sizes still need validation.
+
+## Android Debug APK build (2026-09-06)
+
+Built from local commit `ecfbed4` using Flutter 3.47.2 / Dart 3.13.2 and the Android Studio-bundled JDK 21. From `apps/mobile`:
+
+    flutter build apk --debug --no-pub
+
+Result: `build/app/outputs/flutter-apk/app-debug.apk` was generated successfully, approximately 145 MiB. It is a debug build so the Movement Test Room entry remains available.
+
+Android SDK Build Tools 36.0.0 `aapt dump badging` reported:
+
+- Application ID: `nz.ac.auckland.cs734.journalocracy_mobile`.
+- Version: `1.0.0` / version code `1`.
+- Minimum SDK: API 24; target SDK: API 36.
+- Native ABIs: `armeabi-v7a`, `arm64-v8a`, and `x86_64`.
+- The application is debuggable and has a launchable MainActivity.
+
+`apksigner verify --verbose` passed with APK Signature Scheme v2. Archive inspection confirmed that the player, terrain, and background PNG assets are included.
+
+SHA-256: `cf25d6be403023b77d2a3c484399f2bd0100522faf798bd0817d33bbb8015820`.
+
+This is build/package verification only, not an Android device installation or launch test. The generated APK remains ignored by Git. No game source or personal iOS signing configuration was changed by this build.

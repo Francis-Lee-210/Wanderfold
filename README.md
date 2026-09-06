@@ -2,13 +2,13 @@
 
 Journalocracy is the COMPSCI 734 project for Team Journalocracy. The first-release product will connect a desktop Web experience, a mobile Flutter game, an authoritative API, and shared language-neutral data contracts.
 
-This branch currently provides the runnable, testable, and extensible Foundation only. Product features are intentionally deferred to focused follow-up work.
+The repository provides the runnable Foundation and a first playable Mobile movement slice. Debug builds include a Player Movement test room with keyboard and touch controls, solid collision, and replaceable placeholder artwork. Official levels and the complete Web-to-Mobile product loop remain follow-up work.
 
-## Foundation status
+## Current implementation status
 
 - A desktop-first React and TypeScript Web shell built with Vite.
 - A Fastify and TypeScript API with `GET /api/v1/health` and a real injection test.
-- An Android/iOS Flutter Mobile shell locked to landscape orientation with a project-specific widget test.
+- An Android/iOS Flutter Mobile shell locked to landscape orientation, with a pure-Dart movement controller, Flame integration, keyboard/multi-touch input, and a debug-only test room.
 - A data-only TypeScript contracts package that compiles and can be imported.
 - Root npm workspace commands for linting, type-checking, testing, and production builds.
 - Safe environment-variable and repository-hygiene foundations.
@@ -19,7 +19,7 @@ This branch currently provides the runnable, testable, and extensible Foundation
 |---|---|
 | `apps/web` | React desktop Web application and future editor |
 | `apps/api` | Fastify API and future authentication/data authority |
-| `apps/mobile` | Flutter Android/iOS application and future Flame runtime |
+| `apps/mobile` | Flutter Android/iOS application, Flame movement runtime, and debug test room |
 | `packages/contracts` | Data-only shared JSON-compatible types, schemas, and fixtures |
 | `docs` | First-release scope, implementation guidance, and project documentation |
 
@@ -139,11 +139,11 @@ npm run build
 
 Package-specific commands are documented in the Web, API, and Mobile README files.
 
-## Foundation limitations
+## Current limitations
 
-This Foundation does not yet implement:
+This version does not yet implement:
 
-- complete Flame gameplay, official levels, movement, collision, hazards, or goals;
+- complete gameplay beyond the movement slice, including official levels, hazards, death/respawn, and goals;
 - Web authentication, editor tools, Undo/Redo, or community features;
 - PostgreSQL, Prisma, Better Auth, or application data models;
 - complete `LevelDocumentV1` schemas, validation rules, or cross-language fixtures;
@@ -154,6 +154,9 @@ These belong in focused follow-up issues and pull requests.
 
 ## Project documentation
 
+- [Player Movement Design](./docs/PLAYER_MOVEMENT_DESIGN.md)
+- [Player Movement Verification](./docs/PLAYER_MOVEMENT_VERIFICATION.md)
+- [Placeholder Asset Provenance and Replacement](./docs/assets/PLACEHOLDER_ASSETS.md)
 - [Development Ideas and Notes — shared ideas and deferred improvements](./docs/DEVELOPMENT_IDEAS_AND_NOTES.md)
 - [Foundation PR Overview](./docs/FOUNDATION_PR_OVERVIEW.md)
 - [Foundation PR Overview — Simplified Chinese Reference](./docs/FOUNDATION_PR_OVERVIEW_ZH.md)
