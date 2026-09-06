@@ -2,8 +2,24 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/gameplay/flame/movement_test_layout.dart';
 import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
 import 'package:journalocracy_mobile/gameplay/movement/player_movement_controller.dart';
+import 'package:journalocracy_mobile/gameplay/movement/solid_collision_world.dart';
 
 void main() {
+  test(
+    'five ground rows lift the course without changing obstacle clearances',
+    () {
+      final tiles = MovementTestLayout.createCollisionWorld().solidTiles;
+      for (var y = 13; y < 18; y++) {
+        expect(tiles.contains(TileCoordinate(4, y)), isTrue);
+      }
+      expect(tiles.contains(const TileCoordinate(12, 13)), isFalse);
+      expect(tiles.contains(const TileCoordinate(12, 14)), isTrue);
+      expect(tiles.contains(const TileCoordinate(7, 12)), isTrue);
+      expect(tiles.contains(const TileCoordinate(17, 11)), isTrue);
+      expect(tiles.contains(const TileCoordinate(23, 11)), isTrue);
+      expect(MovementTestLayout.spawn.y + 14, 416);
+    },
+  );
   test('the controller can traverse the course from spawn to the wall', () {
     final world = MovementTestLayout.createCollisionWorld();
     const controller = PlayerMovementController(
@@ -29,7 +45,10 @@ void main() {
       );
       previousJump = prepareJump;
       visitedLandingPlatform |=
-          state.grounded && state.x > 544 && state.x < 640 && state.y < 450;
+          state.grounded &&
+          state.x > 544 &&
+          state.x < 640 &&
+          (state.y - 338).abs() < 0.01;
       expect(world.overlaps(state.hitbox(MovementTestLayout.tuning)), isFalse);
     }
     expect(visitedLandingPlatform, isTrue);

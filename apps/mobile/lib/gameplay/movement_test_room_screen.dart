@@ -83,101 +83,108 @@ class _MovementTestRoomScreenState extends State<MovementTestRoomScreen>
   Widget build(BuildContext context) {
     assert(kDebugMode, 'MovementTestRoomScreen is debug-only.');
     return Scaffold(
-      backgroundColor: const Color(0xFF172235),
-      body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final width = constraints.maxWidth;
-            return Focus(
-              autofocus: true,
-              onKeyEvent: _onKeyEvent,
-              onFocusChange: (focused) {
-                if (!focused) _game.clearInput();
-              },
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  Listener(
-                    behavior: HitTestBehavior.opaque,
-                    onPointerDown: (event) => setState(
-                      () => _touch.pointerDown(
-                        event.pointer,
-                        localX: event.localPosition.dx,
-                        safeWidth: width,
-                      ),
-                    ),
-                    onPointerMove: (event) => setState(
-                      () => _touch.pointerMove(
-                        event.pointer,
-                        // The adapter uses horizontal zones; leaving the SafeArea
-                        // vertically is equivalent to leaving those zones sideways.
-                        localX:
-                            event.localPosition.dy >= 0 &&
-                                event.localPosition.dy < constraints.maxHeight
-                            ? event.localPosition.dx
-                            : -1,
-                        safeWidth: width,
-                      ),
-                    ),
-                    onPointerUp: (event) =>
-                        setState(() => _touch.pointerUp(event.pointer)),
-                    onPointerCancel: (event) =>
-                        setState(() => _touch.pointerCancel(event.pointer)),
-                    // Keyboard events belong to the screen's sibling adapter.
-                    child: GameWidget(game: _game, autofocus: false),
-                  ),
-                  _TouchControls(
-                    leftHeld: _touch.leftHeld,
-                    rightHeld: _touch.rightHeld,
-                    jumpHeld: _touch.jumpHeld,
-                  ),
-                  Positioned(
-                    left: 12,
-                    top: 8,
-                    child: Row(
-                      children: [
-                        IconButton.filledTonal(
-                          tooltip: 'Exit test room',
-                          onPressed: () => Navigator.of(context).pop(),
-                          icon: const Icon(Icons.arrow_back),
-                        ),
-                        const SizedBox(width: 8),
-                        const Text(
-                          'MOVEMENT TEST ROOM',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 1.4,
+      backgroundColor: Colors.black,
+      body: Focus(
+        autofocus: true,
+        onKeyEvent: _onKeyEvent,
+        onFocusChange: (focused) {
+          if (!focused) _game.clearInput();
+        },
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            // Render to the physical edges; only interaction stays inset.
+            GameWidget(game: _game, autofocus: false),
+            SafeArea(
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final width = constraints.maxWidth;
+                  return Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      Listener(
+                        behavior: HitTestBehavior.opaque,
+                        onPointerDown: (event) => setState(
+                          () => _touch.pointerDown(
+                            event.pointer,
+                            localX: event.localPosition.dx,
+                            safeWidth: width,
                           ),
                         ),
-                      ],
-                    ),
-                  ),
-                  Positioned(
-                    right: 12,
-                    top: 8,
-                    child: IconButton.filledTonal(
-                      tooltip: 'Toggle debug HUD',
-                      onPressed: () => setState(() => _showHud = !_showHud),
-                      icon: const Icon(Icons.monitor_heart_outlined),
-                    ),
-                  ),
-                  if (_showHud)
-                    Positioned(
-                      right: 12,
-                      top: 64,
-                      child: ValueListenableBuilder<PlayerKinematicState>(
-                        valueListenable: _game.stateNotifier,
-                        builder: (context, state, child) => _DebugHud(
-                          state: state,
-                          horizontal: _game.lastInput.horizontal,
+                        onPointerMove: (event) => setState(
+                          () => _touch.pointerMove(
+                            event.pointer,
+                            // The adapter uses horizontal zones; leaving the SafeArea
+                            // vertically is equivalent to leaving those zones sideways.
+                            localX:
+                                event.localPosition.dy >= 0 &&
+                                    event.localPosition.dy <
+                                        constraints.maxHeight
+                                ? event.localPosition.dx
+                                : -1,
+                            safeWidth: width,
+                          ),
+                        ),
+                        onPointerUp: (event) =>
+                            setState(() => _touch.pointerUp(event.pointer)),
+                        onPointerCancel: (event) =>
+                            setState(() => _touch.pointerCancel(event.pointer)),
+                        child: const SizedBox.expand(),
+                      ),
+                      _TouchControls(
+                        leftHeld: _touch.leftHeld,
+                        rightHeld: _touch.rightHeld,
+                        jumpHeld: _touch.jumpHeld,
+                      ),
+                      Positioned(
+                        left: 12,
+                        top: 8,
+                        child: Row(
+                          children: [
+                            IconButton.filledTonal(
+                              tooltip: 'Exit test room',
+                              onPressed: () => Navigator.of(context).pop(),
+                              icon: const Icon(Icons.arrow_back),
+                            ),
+                            const SizedBox(width: 8),
+                            const Text(
+                              'MOVEMENT TEST ROOM',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: 1.4,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                    ),
-                ],
+                      Positioned(
+                        right: 12,
+                        top: 8,
+                        child: IconButton.filledTonal(
+                          tooltip: 'Toggle debug HUD',
+                          onPressed: () => setState(() => _showHud = !_showHud),
+                          icon: const Icon(Icons.monitor_heart_outlined),
+                        ),
+                      ),
+                      if (_showHud)
+                        Positioned(
+                          right: 12,
+                          top: 64,
+                          child: ValueListenableBuilder<PlayerKinematicState>(
+                            valueListenable: _game.stateNotifier,
+                            builder: (context, state, child) => _DebugHud(
+                              state: state,
+                              horizontal: _game.lastInput.horizontal,
+                            ),
+                          ),
+                        ),
+                    ],
+                  );
+                },
               ),
-            );
-          },
+            ),
+          ],
         ),
       ),
     );
@@ -239,7 +246,7 @@ class _ControlGlyph extends StatelessWidget {
   Widget build(BuildContext context) => Align(
     alignment: Alignment.bottomCenter,
     child: Padding(
-      padding: const EdgeInsets.only(bottom: 18),
+      padding: const EdgeInsets.only(bottom: 6),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
         decoration: BoxDecoration(

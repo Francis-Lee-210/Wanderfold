@@ -6,6 +6,8 @@ Run a debug build and select **Open Movement Test Room**. Use A/D or Left/Right 
 
 The test room contains a height ruler, a short-hop block, a coyote gap with a safe lower floor, a raised landing platform, a low ceiling, and a wall. Its debug controls are excluded from release entry points. This slice does not implement official levels, hazards, death/respawn, QR/PIN resolution, remote snapshots, or final art.
 
+The full-room view is retained for testing. Five rows of ground leave space beneath the playable surface for thumbs, and the canvas extends behind system safe insets while the controls stay inside them. Partial-world viewing with a following camera is documented as a later mobile improvement, not implemented here.
+
 ## Structure
 
 - `lib/main.dart` configures landscape orientation and renders the Mobile Foundation shell.

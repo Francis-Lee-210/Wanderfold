@@ -91,6 +91,7 @@ The full jump rises approximately 96 px (three tiles), with an apex around 0.35 
 - Hitbox: 20x28 logical pixels, independent of artwork.
 - World: 32x18 tiles at 32 px, for a 1024x576 logical room.
 - Camera: static, contained and letterboxed; never stretch or crop the world. Wider displays use neutral side fill.
+- The game canvas covers the full display, including the bottom system inset. Only touch input and UI use SafeArea. On wide landscape phones the contained room reaches the top and bottom display edges; aspect-ratio side fill extends to the physical edges instead of sitting inside a second coloured border.
 - Collision: half-open AABBs, X then Y resolution, 0.01 px tolerance, 0.5 px foot-support probe.
 - A wall clears horizontal velocity but preserves vertical velocity. A ceiling clears upward velocity but preserves horizontal velocity. Landing clears downward velocity and restores one Ground Jump.
 - Only downward foot support counts as grounded. Side and ceiling contacts do not.
@@ -104,7 +105,9 @@ A debug-only `Open Movement Test Room` action on the foundation screen opens the
 
 The room contains a continuous floor, a wall, a low ceiling, a short gap with a safe lower floor, a landing point for Jump Buffer testing, a three-tile full-jump marker, and a lower platform for short hops. R resets the harness without an attempts counter. Leaving the room bounds may reset the harness but does not define a production respawn system.
 
-The room's main floor is at row 16 with a two-cell gap at columns 12–13 and a continuous catch floor at row 17. The short-hop block is at column 7, the raised landing platform at columns 17–19, the low ceiling at columns 23–26, and the wall at column 30. The three-tile ruler measures 96 px vertically from the main floor and has no collision. The course is traversable from spawn to the wall with the accepted tuning.
+The room's main floor is at row 13 (416 px), with a two-cell gap at columns 12–13 and a continuous catch floor at row 14. Solid ground continues through row 17: five rows in total outside the gap. The short-hop block is at column 7 / row 12, the raised landing platform at columns 17–19 / row 11, the low ceiling at columns 23–26 / row 11, and the wall at column 30 / rows 10–12. Spawn, obstacles, and labels move up three tiles together relative to the original two-row floor; their relative clearances, the 1024x576 room, and movement tuning do not change. The three-tile ruler measures 96 px vertically from the main floor and has no collision. The course is traversable from spawn to the wall with the accepted tuning.
+
+The five-row ground band provides visual space below the playable surface for thumbs. Control glyphs retain their existing horizontal zones and move down 12 logical screen pixels (bottom padding changes from 18 to 6 inside SafeArea). Layout regressions on 844x390 and 812x375 landscape displays with 47 px side / 21 px bottom insets require at least 32 logical screen pixels between the main floor and each glyph's top. This is a geometric clearance check, not a guarantee for every hand size; comfort still needs physical-device feedback.
 
 A toggleable debug HUD shows position, velocity, grounded state, horizontal input, remaining Coyote Time, remaining Jump Buffer, and fixed-step count. The entry and HUD are absent from release builds.
 
@@ -121,3 +124,7 @@ Flame integration tests verify the player adapter against solid tile collision. 
 ## Out of scope
 
 One-way platforms, spikes and other hazards, death, formal respawn, goals, attempts, dash, climb, wall jump/slide, slopes, moving platforms, animation systems, audio, haptics, and a formal Tutorial or Basic Level.
+
+## Deferred mobile camera improvement
+
+Decision recorded on 2026-09-06: keep the complete room visible with a static camera during current movement testing. A later iteration may use a smaller visible portion of the world and a camera that follows the player, improving character readability and accommodating two-thumb input on phones. This is a documented follow-up direction, not an implemented mode or an additional requirement for this movement branch. Before implementation, agree camera bounds, tracking/dead-zone behaviour, look-ahead, and thumb-safe framing while keeping movement physics independent of the camera.

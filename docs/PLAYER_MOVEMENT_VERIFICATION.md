@@ -92,3 +92,41 @@ are no longer useful. None is a claim of additional implemented functionality.
 AI assistance was used for implementation, placeholder images, tests, and
 review. See [asset provenance](assets/PLACEHOLDER_ASSETS.md). Agent review is
 not a substitute for the repository's eventual non-author teammate PR approval.
+
+## Layout refinement after phone feedback (2026-09-06)
+
+The initial two-row floor placed touch glyphs at the player's traversal height.
+Wrapping the entire canvas in SafeArea also left a bottom strip and two layers
+of side fill. A failing layout regression reproduced the original inset canvas
+(`47,0` to `797,369` on an `844x390` display) before the fix.
+
+The canvas now covers the display; only controls/input remain in SafeArea. The
+floor is five rows thick and all course geometry/markers move up 96 world pixels
+within the unchanged 1024x576 room. Controls move down 12 logical screen pixels.
+The current full-room view is retained; following-camera work is documented only
+as a future direction in the design document.
+
+Using the same Flutter 3.47.2 SDK, from `apps/mobile`:
+
+- `flutter test --no-pub --reporter expanded`: **54 tests passed**.
+- `flutter analyze --no-pub`: no issues.
+- `dart format --output=none --set-exit-if-changed lib test`: 24 files, no changes.
+- `git diff --check`: passed.
+
+New assertions cover edge-to-edge canvas geometry, unchanged full-world camera
+resolution, SafeArea-relative simultaneous movement/jump, glyph clearance below
+the floor on two landscape screen sizes, five ground rows, and traversal of the
+raised course. The original movement and lifecycle suites still pass.
+
+The iPhone 16e / iOS 26.3 simulator build ran successfully. Visual inspection
+confirmed five ground rows, a bottom edge with no external strip, uniform side
+fill, and controls below the player/obstacles. See the [unaltered new simulator
+capture](evidence/player-movement-five-row-floor.png); like the earlier capture,
+its pixel-buffer orientation needs a 90-degree clockwise rotation for viewing.
+A separate read-only sub-agent review found no concrete blockers in layout,
+input mapping, focus, relative obstacle geometry, or scope. Physical thumb
+comfort on the user's phone is still awaiting another playtest.
+
+No dependency, platform-signing, or movement-physics change is included in this
+refinement. Existing user-local Xcode signing changes are preserved separately.
+No GitHub operation was performed.

@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/widgets.dart';
 import 'package:journalocracy_mobile/gameplay/flame/flame_player_component.dart';
 import 'package:journalocracy_mobile/gameplay/flame/movement_test_game.dart';
+import 'package:journalocracy_mobile/gameplay/flame/movement_test_layout.dart';
 import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
 
 void main() {
@@ -61,7 +62,7 @@ void main() {
 
     expect(game.playerState.grounded, isTrue);
     expect(game.playerState.velocityY, 0);
-    expect(game.playerState.y + 14, lessThanOrEqualTo(512.01));
+    expect(game.playerState.y + 14, closeTo(MovementTestLayout.floorY, 0.01));
   });
 
   test('different render-delta patterns produce the same state', () {
