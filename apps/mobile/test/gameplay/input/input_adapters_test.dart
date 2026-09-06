@@ -36,7 +36,7 @@ void main() {
       expect(keyboard.takeFrame().horizontal, 0);
     });
 
-    test('clear releases a held keyboard jump and movement', () {
+    test('clear discards held keyboard intent and pending edges', () {
       final keyboard = KeyboardInputAdapter()
         ..handleKey(LogicalKeyboardKey.keyD, isDown: true)
         ..handleKey(LogicalKeyboardKey.space, isDown: true);
@@ -46,7 +46,8 @@ void main() {
       final cleared = keyboard.takeFrame();
       expect(cleared.horizontal, 0);
       expect(cleared.jumpHeld, isFalse);
-      expect(cleared.jumpReleased, isTrue);
+      expect(cleared.jumpPressed, isFalse);
+      expect(cleared.jumpReleased, isFalse);
     });
   });
 
@@ -97,8 +98,13 @@ void main() {
       expect(touch.takeFrame().jumpReleased, isTrue);
 
       touch.pointerDown(2, localX: 10, safeWidth: 100);
+      touch.pointerDown(3, localX: 80, safeWidth: 100);
       touch.clear();
-      expect(touch.takeFrame().horizontal, 0);
+      final cleared = touch.takeFrame();
+      expect(cleared.horizontal, 0);
+      expect(cleared.jumpHeld, isFalse);
+      expect(cleared.jumpPressed, isFalse);
+      expect(cleared.jumpReleased, isFalse);
     });
   });
 

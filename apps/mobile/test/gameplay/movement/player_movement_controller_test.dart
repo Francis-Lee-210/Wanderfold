@@ -145,6 +145,104 @@ void main() {
   });
 
   group('grace windows', () {
+    test('default Jump Buffer accepts step fifteen but not step sixteen', () {
+      final floor = SolidTileCollisionWorld(
+        tileSize: 32,
+        solidTiles: {const TileCoordinate(0, 2)},
+      );
+      PlayerKinematicState fallWithBuffer(double initialY) {
+        var state = controller.step(
+          state: PlayerKinematicState(x: 16, y: initialY, velocityY: 400),
+          input: const PlayerInputFrame(jumpPressed: true, jumpHeld: true),
+          world: floor,
+        );
+        return stepMany(
+          state,
+          const PlayerInputFrame(jumpHeld: true),
+          floor,
+          13,
+        );
+      }
+
+      var lastValid = fallWithBuffer(-8);
+      expect(lastValid.grounded, isTrue);
+      lastValid = controller.step(
+        state: lastValid,
+        input: const PlayerInputFrame(jumpHeld: true),
+        world: floor,
+      );
+      expect(lastValid.velocityY, isNegative);
+
+      var tooLate = fallWithBuffer(-12);
+      expect(tooLate.grounded, isFalse);
+      tooLate = stepMany(
+        tooLate,
+        const PlayerInputFrame(jumpHeld: true),
+        floor,
+        2,
+      );
+      expect(tooLate.grounded, isTrue);
+      expect(tooLate.velocityY, 0);
+      expect(tooLate.jumpBufferTimeRemaining, 0);
+    });
+
+    test('a buffered tap released before landing still makes a short jump', () {
+      final floor = SolidTileCollisionWorld(
+        tileSize: 32,
+        solidTiles: {const TileCoordinate(0, 2)},
+      );
+      var state = controller.step(
+        state: const PlayerKinematicState(x: 16, y: 46, velocityY: 200),
+        input: const PlayerInputFrame(jumpPressed: true, jumpHeld: true),
+        world: floor,
+      );
+      state = controller.step(
+        state: state,
+        input: const PlayerInputFrame(jumpReleased: true),
+        world: floor,
+      );
+      while (!state.grounded) {
+        state = controller.step(
+          state: state,
+          input: PlayerInputFrame.idle,
+          world: floor,
+        );
+      }
+      state = controller.step(
+        state: state,
+        input: PlayerInputFrame.idle,
+        world: floor,
+      );
+      expect(state.velocityY, closeTo(-232, 0.0001));
+    });
+
+    test('default Coyote Time expires after twelve fixed steps', () {
+      var beforeLast = stepMany(
+        const PlayerKinematicState(x: 100, y: 100, grounded: true),
+        PlayerInputFrame.idle,
+        emptyWorld,
+        11,
+      );
+      final lastValid = controller.step(
+        state: beforeLast,
+        input: const PlayerInputFrame(jumpPressed: true, jumpHeld: true),
+        world: emptyWorld,
+      );
+      beforeLast = controller.step(
+        state: beforeLast,
+        input: PlayerInputFrame.idle,
+        world: emptyWorld,
+      );
+      final expired = controller.step(
+        state: beforeLast,
+        input: const PlayerInputFrame(jumpPressed: true, jumpHeld: true),
+        world: emptyWorld,
+      );
+      expect(lastValid.velocityY, isNegative);
+      expect(beforeLast.coyoteTimeRemaining, 0);
+      expect(expired.velocityY, isPositive);
+    });
+
     const windowTuning = GameTuning(
       fixedStep: 0.01,
       coyoteTime: 0.02,
@@ -247,6 +345,20 @@ void main() {
   });
 
   group('solid collision', () {
+    test('ascending near a platform cannot regain grounded support', () {
+      final floor = SolidTileCollisionWorld(
+        tileSize: 32,
+        solidTiles: {const TileCoordinate(0, 2)},
+      );
+      final state = controller.step(
+        state: const PlayerKinematicState(x: 16, y: 49.9, velocityY: -20),
+        input: PlayerInputFrame.idle,
+        world: floor,
+      );
+      expect(state.velocityY, isNegative);
+      expect(state.grounded, isFalse);
+    });
+
     final world = SolidTileCollisionWorld(
       tileSize: 32,
       solidTiles: {

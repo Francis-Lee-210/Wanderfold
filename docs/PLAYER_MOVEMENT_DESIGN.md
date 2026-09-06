@@ -45,7 +45,7 @@ The aggregator resolves any left plus any right to neutral, treats any rising ju
 
 ### Touch adapter
 
-Touch zones use the whole SafeArea: the left 40% is split into adjacent left/right movement zones and the right 60% is the jump zone. Simple translucent arrows show the active zones.
+Touch zones use the whole SafeArea: the left 40% is split into adjacent left/right movement zones and the right 60% is the jump zone. Simple translucent arrows highlight active controls. Debug buttons consume their own pointer events without producing movement or jump.
 
 Pointer roles are assigned on pointer-down and never change. A movement pointer may slide between left and right zones; leaving the movement region produces neutral until it re-enters. Multiple opposite movement pointers produce neutral, and releasing either restores the remaining direction. The first right-side pointer is the sole jump pointer; additional right-side pointers cannot generate another `jumpPressed`. Pointer cancel and focus loss release the relevant intent.
 
@@ -64,6 +64,8 @@ Each step performs:
 7. Decrement grace timers.
 
 The final fixed step covered by a timer is valid; the following step is expired. Coyote Time begins only when walking from support, never after actively jumping. A buffered jump may be consumed on the first fixed step after landing. Tests advance exact step counts and never sleep.
+
+Timers use remaining seconds with negligible floating-point residue clamped to zero. At 120 Hz, a 100 ms coyote window expires after 12 decrements; a 120 ms buffer has 14.4 steps of duration and expires after 15 decrements. A buffered tap that was released before landing produces a short jump when consumed.
 
 ## Movement tuning
 
@@ -101,6 +103,8 @@ A `playerSpawn(x, y)` cell places the player's feet at `((x + 0.5) * 32, (y + 1)
 A debug-only `Open Movement Test Room` action on the foundation screen opens the harness without introducing a router. Returning exits to the foundation screen.
 
 The room contains a continuous floor, a wall, a low ceiling, a short gap with a safe lower floor, a landing point for Jump Buffer testing, a three-tile full-jump marker, and a lower platform for short hops. R resets the harness without an attempts counter. Leaving the room bounds may reset the harness but does not define a production respawn system.
+
+The room's main floor is at row 16 with a two-cell gap at columns 12–13 and a continuous catch floor at row 17. The short-hop block is at column 7, the raised landing platform at columns 17–19, the low ceiling at columns 23–26, and the wall at column 30. The three-tile ruler measures 96 px vertically from the main floor and has no collision. The course is traversable from spawn to the wall with the accepted tuning.
 
 A toggleable debug HUD shows position, velocity, grounded state, horizontal input, remaining Coyote Time, remaining Jump Buffer, and fixed-step count. The entry and HUD are absent from release builds.
 

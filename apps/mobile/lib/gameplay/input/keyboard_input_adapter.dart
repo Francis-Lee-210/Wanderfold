@@ -49,10 +49,10 @@ class KeyboardInputAdapter {
   }
 
   void clear() {
-    final wasJumping = _down.contains(LogicalKeyboardKey.space);
     _down.clear();
     _jumpPressed = false;
-    _jumpReleased = wasJumping;
+    // Lifecycle clearing is fully idle; the game applies any release cut.
+    _jumpReleased = false;
     _resetRequested = false;
   }
 }

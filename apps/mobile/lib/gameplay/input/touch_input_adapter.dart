@@ -9,6 +9,10 @@ class TouchInputAdapter {
   var _jumpPressed = false;
   var _jumpReleased = false;
 
+  bool get leftHeld => _movement.values.any((value) => value < 0);
+  bool get rightHeld => _movement.values.any((value) => value > 0);
+  bool get jumpHeld => _jumpPointer != null;
+
   void pointerDown(
     int pointer, {
     required double localX,
@@ -41,12 +45,10 @@ class TouchInputAdapter {
   void pointerCancel(int pointer) => _release(pointer);
 
   PlayerInputFrame takeFrame() {
-    final hasLeft = _movement.values.any((value) => value < 0);
-    final hasRight = _movement.values.any((value) => value > 0);
     final frame = PlayerInputFrame(
-      horizontal: hasLeft == hasRight ? 0 : (hasLeft ? -1 : 1),
+      horizontal: leftHeld == rightHeld ? 0 : (leftHeld ? -1 : 1),
       jumpPressed: _jumpPressed,
-      jumpHeld: _jumpPointer != null,
+      jumpHeld: jumpHeld,
       jumpReleased: _jumpReleased,
     );
     _jumpPressed = false;
@@ -55,12 +57,12 @@ class TouchInputAdapter {
   }
 
   void clear() {
-    final wasJumping = _jumpPointer != null;
     _roles.clear();
     _movement.clear();
     _jumpPointer = null;
     _jumpPressed = false;
-    _jumpReleased = wasJumping;
+    // Lifecycle clearing is fully idle; the game applies any release cut.
+    _jumpReleased = false;
   }
 
   double _direction(double localX, double safeWidth) {

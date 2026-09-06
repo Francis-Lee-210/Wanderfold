@@ -1,6 +1,7 @@
 import 'package:flame/components.dart';
 import 'package:flame_test/flame_test.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter/widgets.dart';
 import 'package:journalocracy_mobile/gameplay/flame/flame_player_component.dart';
 import 'package:journalocracy_mobile/gameplay/flame/movement_test_game.dart';
 import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
@@ -123,6 +124,71 @@ void main() {
     expect(clearCount, 1);
   });
 
+  test('pause discards a pending jump and waits for fresh input on resume', () {
+    var input = const PlayerInputFrame(jumpPressed: true, jumpHeld: true);
+    final game = MovementTestGame(
+      inputProvider: () => input,
+      onInputClear: () => input = PlayerInputFrame.idle,
+    );
+    game.update(1 / 240);
+    game.pauseEngine();
+    game.resumeEngine();
+    game.update(1 / 120);
+    expect(game.playerState.grounded, isTrue);
+    expect(game.playerState.velocityY, 0);
+    expect(game.lastInput.jumpHeld, isFalse);
+    input = const PlayerInputFrame(jumpPressed: true, jumpHeld: true);
+    game.update(1 / 120);
+    expect(game.playerState.velocityY, isNegative);
+  });
+
+  test('inactive lifecycle clears buffered and pending jump input', () {
+    var input = const PlayerInputFrame(jumpPressed: true, jumpHeld: true);
+    final game = MovementTestGame(
+      inputProvider: () => input,
+      onInputClear: () => input = PlayerInputFrame.idle,
+    );
+    game.update(1 / 240);
+    game.lifecycleStateChange(AppLifecycleState.inactive);
+    game.lifecycleStateChange(AppLifecycleState.resumed);
+    game.update(1 / 120);
+    expect(game.playerState.grounded, isTrue);
+    expect(game.playerState.jumpBufferTimeRemaining, 0);
+    expect(game.lastInput.jumpPressed, isFalse);
+  });
+
+  test('clearing input cancels an airborne buffered jump', () {
+    var input = const PlayerInputFrame(jumpPressed: true, jumpHeld: true);
+    final game = MovementTestGame(
+      inputProvider: () => input,
+      onInputClear: () => input = PlayerInputFrame.idle,
+    );
+    game.update(1 / 120);
+    game.update(1 / 120);
+    expect(game.playerState.jumpBufferTimeRemaining, greaterThan(0));
+    game.clearInput();
+    expect(game.playerState.jumpBufferTimeRemaining, 0);
+    expect(game.lastInput.jumpHeld, isFalse);
+    for (var i = 0; i < 120; i++) {
+      game.update(1 / 120);
+    }
+    expect(game.playerState.grounded, isTrue);
+  });
+
+  test('leaving the room resets the harness and clears held input', () {
+    var input = const PlayerInputFrame(horizontal: -1);
+    final game = MovementTestGame(
+      inputProvider: () => input,
+      onInputClear: () => input = PlayerInputFrame.idle,
+    );
+    for (var i = 0; i < 240; i++) {
+      game.update(1 / 120);
+    }
+    expect(game.playerState.x, game.initialPlayerState.x);
+    expect(game.playerState.grounded, isTrue);
+    expect(game.lastInput.horizontal, 0);
+  });
+
   var playerRemovalClearCount = 0;
   testWithGame<MovementTestGame>(
     'player removal clears input',
@@ -138,6 +204,26 @@ void main() {
       player.removeFromParent();
       game.updateTree(0);
       expect(playerRemovalClearCount, 1);
+    },
+  );
+
+  var levelInput = PlayerInputFrame.idle;
+  testWithGame<MovementTestGame>(
+    'unloading the world clears pending input and stops movement',
+    () => MovementTestGame(
+      inputProvider: () => levelInput,
+      onInputClear: () => levelInput = PlayerInputFrame.idle,
+    ),
+    (game) async {
+      levelInput = const PlayerInputFrame(jumpPressed: true, jumpHeld: true);
+      game.update(1 / 240);
+      game.world.removeFromParent();
+      game.updateTree(0);
+      expect(game.lastInput.jumpHeld, isFalse);
+      expect(game.playerState.jumpBufferTimeRemaining, 0);
+      final lastStep = game.playerState.stepCount;
+      game.update(1 / 60);
+      expect(game.playerState.stepCount, lastStep);
     },
   );
 }

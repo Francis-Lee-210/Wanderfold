@@ -36,14 +36,17 @@ class PlayerMovementController {
         : (grounded ? tuning.groundDeceleration : 0.0);
     velocityX = _approach(velocityX, targetVelocityX, horizontalRate * dt);
 
+    var startedJump = false;
     if (buffer > 0 && (grounded || coyote > 0)) {
       velocityY = tuning.jumpVelocity;
       grounded = false;
       coyote = 0;
       buffer = 0;
+      startedJump = true;
     }
 
-    if (input.jumpReleased && velocityY < 0) {
+    if ((input.jumpReleased || (startedJump && !input.jumpHeld)) &&
+        velocityY < 0) {
       velocityY *= tuning.jumpCutMultiplier;
     }
 
@@ -69,7 +72,8 @@ class PlayerMovementController {
     y = vertical.position;
     velocityY = vertical.velocity;
 
-    final supported = vertical.landed || _hasSupport(x, y, world);
+    final supported =
+        vertical.landed || (velocityY >= 0 && _hasSupport(x, y, world));
     if (supported) {
       grounded = true;
       coyote = 0;
@@ -78,8 +82,8 @@ class PlayerMovementController {
       coyote = tuning.coyoteTime;
     }
 
-    coyote = math.max(0, coyote - dt);
-    buffer = math.max(0, buffer - dt);
+    coyote = _remainingAfterStep(coyote, dt);
+    buffer = _remainingAfterStep(buffer, dt);
 
     return PlayerKinematicState(
       x: x,
@@ -160,6 +164,12 @@ class PlayerMovementController {
     if (value < target) return math.min(value + amount, target);
     if (value > target) return math.max(value - amount, target);
     return target;
+  }
+
+  static double _remainingAfterStep(double remaining, double dt) {
+    final next = remaining - dt;
+    // Decimal grace durations can leave a floating-point residue at expiry.
+    return next <= 1e-12 ? 0 : next;
   }
 }
 

@@ -13,6 +13,7 @@ Permission basis: under the [OpenAI Terms of Use](https://openai.com/policies/te
 - Delivered size: 128x128 PNG, genuine alpha transparency; displayed at 32x32 logical pixels
 - Prompt: "Use case: stylized-concept. Asset type: game character placeholder sprite. A single simple neutral capsule-shaped platformer character placeholder, full body and front-facing, made from a rounded navy capsule body, small pale circular face, two short legs, and one tiny cyan facing marker on the character's right side. Flat vector-like raster game sprite, crisp geometric shapes, minimal detail, centered on a genuinely transparent square canvas. Exactly one character; no text, shadow, scenery, border, logos, or watermark; strong silhouette suitable for a 32x32 logical sprite."
 - Replacement: preserve useful transparent padding and facing readability; do not infer the 20x28 hitbox from replacement pixels.
+- Presentation update (2026-09-06): the renderer finds the visible alpha bounds once at load time and fits them in a square source region, with spare vertical space above the feet. This prevents large transparent margins from shrinking the character or making it appear to float. The PNG stays unchanged; the 32x32 presentation size and 20x28 hitbox remain independent.
 
 ## Solid Platform
 
