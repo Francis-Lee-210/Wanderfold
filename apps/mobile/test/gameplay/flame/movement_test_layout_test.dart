@@ -5,6 +5,13 @@ import 'package:journalocracy_mobile/gameplay/movement/player_movement_controlle
 import 'package:journalocracy_mobile/gameplay/movement/solid_collision_world.dart';
 
 void main() {
+  test('test room retains its accepted dimensions and floor height', () {
+    expect(MovementTestLayout.width, 1024);
+    expect(MovementTestLayout.height, 576);
+    expect(MovementTestLayout.floorRow, 13);
+    expect(MovementTestLayout.floorY, 416);
+  });
+
   test(
     'five ground rows lift the course without changing obstacle clearances',
     () {

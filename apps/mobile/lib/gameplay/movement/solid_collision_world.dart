@@ -74,15 +74,24 @@ class SolidTileCollisionWorld extends SolidCollisionWorld {
 
   @override
   Iterable<Aabb> query(Aabb bounds) sync* {
-    for (final tile in solidTiles) {
-      final tileBounds = Aabb(
-        left: tile.x * tileSize,
-        top: tile.y * tileSize,
-        right: (tile.x + 1) * tileSize,
-        bottom: (tile.y + 1) * tileSize,
-      );
-      if (bounds.overlaps(tileBounds)) {
-        yield tileBounds;
+    final firstX = (bounds.left / tileSize).floor();
+    final lastX = (bounds.right / tileSize).floor();
+    final firstY = (bounds.top / tileSize).floor();
+    final lastY = (bounds.bottom / tileSize).floor();
+    // Include boundary cells conservatively; the strict overlap check below
+    // rejects edge-only contact. Floor also handles negative coordinates.
+    for (var y = firstY; y <= lastY; y++) {
+      for (var x = firstX; x <= lastX; x++) {
+        if (!solidTiles.contains(TileCoordinate(x, y))) continue;
+        final tileBounds = Aabb(
+          left: x * tileSize,
+          top: y * tileSize,
+          right: (x + 1) * tileSize,
+          bottom: (y + 1) * tileSize,
+        );
+        if (bounds.overlaps(tileBounds)) {
+          yield tileBounds;
+        }
       }
     }
   }

@@ -18,13 +18,9 @@ class MovementRoomMarkers extends Component {
     final ruler = Paint()
       ..color = const Color(0xFF315B72)
       ..strokeWidth = 1;
-    const floorY = MovementTestLayout.floorY;
+    final floorY = MovementTestLayout.floorY;
     // Keep measurements attached to the course when the ground is thickened.
-    canvas.drawLine(
-      const Offset(96, floorY - 96),
-      const Offset(96, floorY),
-      ruler,
-    );
+    canvas.drawLine(Offset(96, floorY - 96), Offset(96, floorY), ruler);
     for (var y = floorY - 96; y <= floorY; y += 32) {
       canvas.drawLine(Offset(90, y), Offset(102, y), ruler);
     }

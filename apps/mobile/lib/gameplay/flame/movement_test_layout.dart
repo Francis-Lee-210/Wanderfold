@@ -5,11 +5,11 @@ import '../movement/solid_collision_world.dart';
 /// A small traversal course, not a production level document.
 abstract final class MovementTestLayout {
   static const tuning = GameTuning();
-  static const width = 32 * 32.0;
-  static const height = 18 * 32.0;
+  static final width = tuning.worldWidthTiles * tuning.tileSize;
+  static final height = tuning.worldHeightTiles * tuning.tileSize;
   static const groundRows = 5;
-  static const floorRow = 18 - groundRows;
-  static const floorY = floorRow * 32.0;
+  static final floorRow = tuning.worldHeightTiles - groundRows;
+  static final floorY = floorRow * tuning.tileSize;
 
   static PlayerKinematicState get spawn => playerSpawn(4, floorRow - 1);
 
@@ -28,7 +28,7 @@ abstract final class MovementTestLayout {
         tiles.add(TileCoordinate(x, y));
       }
     }
-    tiles.add(const TileCoordinate(7, floorRow - 1));
+    tiles.add(TileCoordinate(7, floorRow - 1));
     for (var x = 17; x <= 19; x++) {
       tiles.add(TileCoordinate(x, floorRow - 2));
     }

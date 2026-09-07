@@ -158,3 +158,39 @@ Android SDK Build Tools 36.0.0 `aapt dump badging` reported:
 SHA-256: `cf25d6be403023b77d2a3c484399f2bd0100522faf798bd0817d33bbb8015820`.
 
 This is build/package verification only, not an Android device installation or launch test. The generated APK remains ignored by Git. No game source or personal iOS signing configuration was changed by this build.
+
+## PR #13 review follow-up (2026-09-07)
+
+The four Copilot comments were addressed without changing movement tuning or
+the accepted test-room layout:
+
+- Collision queries now look up local tile coordinates rather than scanning
+  every solid. Strict overlap filtering still excludes edge-only contact.
+  Three new tests cover exact boundaries, tiny overlaps, negative coordinates,
+  empty/distant worlds, and 1,500 seeded queries compared with a full-scan
+  reference across three tile sizes. These verify result equivalence, not a
+  measured device frame-rate improvement.
+- Removing the 400 ms pump and leaving one normal pump failed the title
+  assertion. Two normal pumps rendered the title, but an iOS transition left
+  the exit control off-screen. The test now renders the route, then advances
+  frames until its animation completes (with a 120-frame bound), explicitly
+  checks that the exit control is hit-testable, and tests both Android and iOS
+  platform variants. This is widget-test coverage, not new device testing.
+- Room width, height, floor row and floor height are derived from `GameTuning`;
+  marker rendering consumes the derived floor height. A regression test keeps
+  the accepted 1024x576 room and floor at y=416, alongside course traversal and
+  existing layout tests.
+- Asset documentation now calls this the first playable movement slice instead
+  of using the earlier planning label "Slice B".
+
+Final local checks from `apps/mobile`, using Flutter 3.47.2 / Dart 3.13.2:
+
+- `flutter test --no-pub --reporter expanded`: **59 tests passed**.
+- `flutter analyze --no-pub`: no issues.
+- `dart format --output=none --set-exit-if-changed lib test`: 25 files, no changes.
+- Repository `git diff --check`: passed.
+
+No visual redesign, new device playtest, Android APK rebuild, or release build
+is claimed for this follow-up. Earlier screenshots and APK evidence refer to
+their recorded revisions. JavaScript source and dependencies are unchanged;
+the latest remote CI results and teammate review remain tracked in PR #13.

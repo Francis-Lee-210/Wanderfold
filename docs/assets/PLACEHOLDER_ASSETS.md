@@ -1,6 +1,6 @@
 # Placeholder Gameplay Assets
 
-These images are disposable placeholders for Player Movement Slice B. Code uses `GameplayAssets` keys and collision geometry is defined independently, so the team can replace any image without changing movement behaviour.
+These images are disposable placeholders for the first playable movement slice. Code uses `GameplayAssets` keys and collision geometry is defined independently, so the team can replace any image without changing movement behaviour.
 
 Generated with OpenAI image generation on 2026-09-05, then resized locally with macOS `sips`. The generated originals remain outside the repository in the Codex generated-images directory.
 
