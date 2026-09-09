@@ -136,6 +136,115 @@ Do not add a broad rule merely to shorten `git status`. Identify a questionable 
 git check-ignore -v <path>
 ```
 
+## CI Resource Policy
+
+The current [CI workflow](../.github/workflows/ci.yml) implements
+[Issue #9](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/issues/9).
+See the [README event table](../README.md#continuous-integration) for day-to-day use.
+
+- Use one `CI checks` Ubuntu job with conditional steps, not separate routing,
+  application, and status-aggregation jobs. Full checks run sequentially; this
+  trades some wall-clock speed for fewer runner starts and separately rounded
+  job minutes. Failures stop later steps rather than continuing to spend minutes.
+- Do not add ordinary feature-branch push triggers, schedules, native builds,
+  deployment, or large matrices without a separate need and resource review.
+- Draft PR jobs are skipped before runner allocation. `ready_for_review` starts
+  checks; `converted_to_draft` cancels the old automatic run and skips its job.
+- Keep a stable check name and avoid workflow-level path filters: those filters
+  can leave required checks pending. Docs-only changes still run scope detection
+  and dependency-free CI-policy tests, so their cost is small, not zero.
+- All PR jobs have a 10-minute timeout, including configuration PRs that select
+  full validation. Main/manual jobs have 15 minutes. These are per-run limits,
+  not a repository or class monthly spending cap.
+- Preserve `contents: read`, dependency caches, pinned SDKs, `npm ci`, and
+  `flutter pub get --enforce-lockfile`. The Pub cache key includes the Flutter
+  version and `pubspec.lock` hash. Analyze/test use `--no-pub` after installation.
+- Keep cancellation enabled within the same event/ref. Manual full runs are
+  intentionally independent of automatic runs; do not start both unnecessarily.
+
+### Path rules and safety
+
+[`.github/scripts/ci-scope.mjs`](../.github/scripts/ci-scope.mjs) is a small,
+dependency-free Node helper. It uses the Ubuntu runner's preinstalled Node and
+Git before any project dependencies or pinned application SDKs are installed.
+
+- PR scope uses the merge-base diff of the event's base/head commits, covering
+  the entire PR, even when the latest commit only changes a README. Application
+  checks still run on the default checkout: GitHub's PR test merge commit.
+- Main scope uses the event's before/after commits. Any code/configuration change
+  runs both groups in full; a docs-only or empty diff skips application checks.
+  Manual runs always check both groups in full, without a path filter.
+- Only root Markdown, the three applications'/Contracts' root README files,
+  Markdown issue/PR templates, `team-image.png`, and Markdown/images/PDFs inside
+  `docs/` count as documentation. Do not put runtime assets or test fixtures in
+  those documentation locations without updating the policy.
+- Ordinary JS scope covers Web `src/` and `public/`, API `src/` and `test/`, and
+  Contracts `src/`, `test/`, `schemas/`, and `fixtures/`. The three npm workspaces
+  are checked together because they share a dependency graph.
+- Ordinary Mobile scope covers `lib/`, `test/`, `assets/`, and `integration_test/`.
+  These select the existing analyze/unit/widget tests, not device integration
+  testing. New integration-test execution needs its own explicit workflow policy.
+- Other paths trigger full validation, including manifests, lockfiles, native
+  configuration, CI scripts, build configuration, and unknown/new workspaces.
+  If Mobile starts consuming shared Contracts fixtures, expand the affected
+  group rules and their tests in the same PR.
+- Full Git history is fetched for reliable comparisons. Rename detection is
+  disabled so both old and new paths are considered; NUL-separated output
+  preserves unusual filenames. Invalid events or failed Git comparisons fail
+  the job, rather than returning a successful skip.
+
+Ordinary ready PRs omit Web/API production builds, but retain lint, explicit
+type-checking, and tests, including the Contracts test's prerequisite build.
+Run full relevant checks locally before requesting review. Use the manual full
+option when production-build evidence is needed before merge. Do not describe
+a lightweight PR pass as proof that a production build passed.
+
+### Maintaining and validating the policy
+
+Run from the repository root after changing CI or path rules:
+
+```bash
+node --test .github/scripts/ci-scope.test.mjs
+git diff --check
+```
+
+The policy tests cover documentation, each application group, mixed/root/config
+changes, Draft/manual/main events, whole-PR diffs, advancing base branches,
+deletions, renames, and invalid input. They use temporary Git repositories and
+do not commit to the real project. They run separately from `npm run check` and
+also run in CI before application setup. Validate workflow syntax with
+`actionlint .github/workflows/ci.yml` when actionlint is available, and run the
+full relevant application checks below. These local checks do not prove GitHub
+event delivery, cache performance, or live required-check behaviour; inspect
+the first normal PR run after pushing, without creating repeated test pushes.
+
+If branch protection requires status checks, use `CI checks`; remove obsolete
+requirements for `JavaScript and TypeScript` and `Flutter Mobile` during the
+coordinated switch. A workflow edit does not change GitHub settings. Draft skips
+are not review evidence: the ready-for-review run should finish successfully
+before merge. The existing Contribution Guidelines remain authoritative.
+
+### Pre-optimisation baseline and limits
+
+Observed on 2026-09-09, before this change: the old workflow ran both jobs for
+ready and Draft PR updates, including docs-only changes, and again on `main`.
+It already used Ubuntu, dependency caches, and cancellation; it did not run on
+ordinary feature pushes without a PR and had no native builds or deployment.
+
+| Example | Workflow wall time | Individual job durations, where inspected |
+|---|---:|---|
+| [Main after PR #13](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/actions/runs/34192533758) | 1m 28s | JS/TS 31s; Flutter 1m 24s |
+| [PR #13 update](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/actions/runs/34105461719) | 1m 11s | Not individually recorded |
+| [PR #11 opened](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/actions/runs/33869759067) | 5m 33s | Not individually recorded |
+
+These are observed durations, not billable-minute totals or proof of quota
+abuse. The optimisation primarily removes irrelevant/Draft work; actual savings
+depend on push frequency, cache state, and runner timing. GitHub rounds partial
+minutes per job; see [runner pricing](https://docs.github.com/en/billing/reference/actions-runner-pricing).
+Separate workflows such as Copilot and other teams' repositories are outside
+this file's control. Organisation budget enforcement requires the appropriate
+owner; this workflow cannot guarantee the shared allowance will never run out.
+
 ## Required Validation
 
 For npm dependency or tooling changes, run from the repository root:

@@ -139,6 +139,48 @@ npm run build
 
 Package-specific commands are documented in the Web, API, and Mobile README files.
 
+## Continuous integration
+
+[CI](./.github/workflows/ci.yml) uses one Ubuntu job named **CI checks**, with
+conditional steps to avoid installing or checking unrelated application groups.
+
+| Event or change | Automatic checks |
+|---|---|
+| Push to a feature branch without a PR | None |
+| Open or update a Draft PR | Job skipped without starting a runner |
+| Mark a PR ready for review, open/reopen a ready PR, or push to it | Check the entire PR's affected groups |
+| Documentation-only PR or push to `main` | Scope detection and small CI-policy tests only; no application dependencies, builds, or tests |
+| Ready PR changing Web/API/Contracts source, tests, or assets | JS/TS lint, typecheck, and tests; no Flutter setup |
+| Ready PR changing Mobile source, tests, or assets | Flutter analyze and tests; no npm dependency installation |
+| Ready PR changing both application groups | Both groups' checks, sequentially |
+| CI, dependencies, build/native configuration, root/shared configuration, or unclassified files | Full checks for both groups |
+| Code/configuration pushed to `main` | Full checks for both groups |
+| Manual run | Full checks regardless of paths |
+
+Full checks mean `npm run check` plus Flutter analysis/tests, not APK/iOS builds,
+deployment, or end-to-end tests. Lightweight JS/TS checks still build Contracts
+as a prerequisite of its import test. They do not run the Web/API production
+builds: run the complete relevant local validation above before requesting
+review, or intentionally request a manual full run when needed.
+
+Keep work-in-progress PRs as Draft while pushing normally. Mark them ready when
+the current changes are ready for review. New pushes to a ready PR rerun its
+relevant checks and cancel the previous automatic run. Converting it back to
+Draft cancels its obsolete run and skips new checks. All PR jobs have a
+10-minute limit; `main` and manual jobs have a 15-minute limit.
+
+Once the workflow is on the default branch, use **Actions → CI → Run workflow**,
+select the intended branch, and run it for an intentional full check. A manual
+run checks that branch's selected commit; normal PR runs check GitHub's test
+merge commit. Manual and automatic runs have separate cancellation groups.
+Do not repeatedly rerun an unchanged commit without investigating the failure.
+
+The stable status name is `CI checks`. If required status checks are configured
+in branch protection, select this name rather than the previous two job names.
+This workflow does not itself enable or change branch protection. See
+[Foundation Maintenance Notes](./docs/FOUNDATION_MAINTENANCE_NOTES.md#ci-resource-policy)
+for path rules, local policy tests, and resource-usage limitations.
+
 ## Current limitations
 
 This version does not yet implement:
