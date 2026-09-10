@@ -4,11 +4,42 @@ import { mkdtempSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { runInNewContext } from 'node:vm';
 import test from 'node:test';
 import { changedPaths, classifyPaths, describeScope, determineScope } from './ci-scope.mjs';
 
 function flags(scope) {
   return [scope.javascript, scope.mobile, scope.full];
+}
+
+// Read the real workflow, not a separate copy of its concurrency policy. These
+// expressions deliberately use only JS-compatible properties/operators. This
+// is not a general YAML/Actions interpreter; actionlint validates the YAML.
+function workflowConcurrency(github) {
+  const workflow = readFileSync(new URL('../workflows/ci.yml', import.meta.url), 'utf8');
+  const block = workflow.match(/^concurrency:\n((?:[ \t]+[^\n]*\n)+)/m)?.[1];
+  assert.ok(block, 'Expected a top-level concurrency mapping');
+  const groupTemplate = block.match(/^  group: (.+)$/m)?.[1];
+  const cancelValue = block.match(/^  cancel-in-progress: (.+)$/m)?.[1];
+  assert.ok(groupTemplate && cancelValue, 'Expected explicit group and cancellation policy');
+  const evaluate = (expression) => runInNewContext(expression, { github }, { timeout: 100 });
+  const group = groupTemplate.replace(/\$\{\{(.*?)\}\}/g, (_, expression) => evaluate(expression));
+  const cancelInProgress = evaluate(cancelValue.replace(/^\$\{\{\s*|\s*\}\}$/g, ''));
+  assert.equal(typeof cancelInProgress, 'boolean');
+  return { group: group.toLowerCase(), cancelInProgress };
+}
+
+function runPolicy(eventName, ref, runId) {
+  return workflowConcurrency({ workflow: 'CI', event_name: eventName, ref, run_id: runId });
+}
+
+// Model only GitHub's documented replacement rule: a newer same-group run
+// replaces a pending run even when cancel-in-progress is false.
+function stateAfterArrival(previous, incoming) {
+  const sameGroup = previous.group === incoming.group;
+  return sameGroup && (previous.state === 'pending' || incoming.cancelInProgress)
+    ? 'cancelled'
+    : previous.state;
 }
 
 const cases = [
@@ -24,12 +55,21 @@ const cases = [
   ['root manifest', ['package.json'], [true, true, true]],
   ['root lockfile', ['package-lock.json'], [true, true, true]],
   ['Node version', ['.nvmrc'], [true, true, true]],
-  ['workspace manifest', ['apps/api/package.json'], [true, true, true]],
-  ['bundler config', ['apps/web/vite.config.ts'], [true, true, true]],
-  ['TypeScript config', ['apps/api/tsconfig.build.json'], [true, true, true]],
-  ['Web build entry', ['apps/web/index.html'], [true, true, true]],
-  ['Flutter manifest/lockfile', ['apps/mobile/pubspec.yaml', 'apps/mobile/pubspec.lock'], [true, true, true]],
-  ['native configuration', ['apps/mobile/android/app/build.gradle.kts'], [true, true, true]],
+  ['workspace manifest', ['apps/api/package.json'], [true, false, true]],
+  ['bundler config', ['apps/web/vite.config.ts'], [true, false, true]],
+  ['TypeScript config', ['apps/api/tsconfig.build.json'], [true, false, true]],
+  ['Web build entry', ['apps/web/index.html'], [true, false, true]],
+  ['Contracts config', ['packages/contracts/tsconfig.json'], [true, false, true]],
+  ['Flutter manifest', ['apps/mobile/pubspec.yaml'], [false, true, true]],
+  ['Flutter lockfile', ['apps/mobile/pubspec.lock'], [false, true, true]],
+  ['Flutter analyzer config', ['apps/mobile/analysis_options.yaml'], [false, true, true]],
+  ['native configuration', ['apps/mobile/android/app/build.gradle.kts'], [false, true, true]],
+  ['unknown file in existing JS workspace', ['apps/web/new-tool.config.json'], [true, false, true]],
+  ['unknown file in Mobile workspace', ['apps/mobile/new-tool.yaml'], [false, true, true]],
+  ['local config plus docs', ['apps/mobile/analysis_options.yaml', 'README.md'], [false, true, true]],
+  ['local config plus another group source', ['apps/mobile/pubspec.yaml', 'apps/web/src/App.tsx'], [true, true, true]],
+  ['configuration in both groups', ['apps/web/vite.config.ts', 'apps/mobile/pubspec.yaml'], [true, true, true]],
+  ['workspace manifest plus shared lockfile', ['apps/web/package.json', 'package-lock.json'], [true, true, true]],
   ['workflow', ['.github/workflows/ci.yml'], [true, true, true]],
   ['CI helper', ['.github/scripts/ci-scope.mjs'], [true, true, true]],
   ['unknown workspace', ['packages/new-package/src/index.ts'], [true, true, true]],
@@ -42,8 +82,24 @@ const cases = [
 for (const [name, paths, expected] of cases) {
   test(`path policy: ${name}`, () => {
     assert.deepEqual(flags(classifyPaths(paths)), expected);
+    assert.deepEqual(flags(classifyPaths([...paths].reverse())), expected, 'Scope must not depend on path order');
   });
 }
+
+test('workflow keeps PR cancellation and manual runs separate from automatic runs', () => {
+  const first = runPolicy('pull_request', 'refs/pull/14/merge', 101);
+  const next = runPolicy('pull_request', 'refs/pull/14/merge', 102);
+  assert.equal(first.group, next.group);
+  assert.equal(next.cancelInProgress, true);
+  assert.equal(stateAfterArrival({ ...first, state: 'in_progress' }, next), 'cancelled');
+  assert.equal(stateAfterArrival({ ...first, state: 'pending' }, next), 'cancelled');
+  assert.notEqual(next.group, runPolicy('pull_request', 'refs/pull/15/merge', 103).group);
+
+  const manual = runPolicy('workflow_dispatch', 'refs/heads/main', 104);
+  assert.notEqual(manual.group, runPolicy('push', 'refs/heads/main', 105).group);
+  assert.equal(manual.group, runPolicy('workflow_dispatch', 'refs/heads/main', 106).group);
+  assert.equal(manual.cancelInProgress, true);
+});
 
 test('manual runs always validate both groups, including a docs-only branch', () => {
   assert.deepEqual(flags(determineScope('workflow_dispatch', {})), [true, true, true]);
@@ -108,6 +164,23 @@ test('Git event integration', async (t) => {
   put('README.md', 'Follow-up docs\n');
   const docsAfterWeb = commit();
 
+  for (const state of ['in_progress', 'pending']) {
+    await t.test(`main code validation survives a following docs-only push while ${state}`, () => {
+      const codeScope = determineScope('push', push(base, web), cwd);
+      const docsScope = determineScope('push', push(web, docsAfterWeb), cwd);
+      assert.deepEqual(flags(codeScope), [true, true, true]);
+      assert.deepEqual(flags(docsScope), [false, false, false]);
+
+      const previous = { ...runPolicy('push', 'refs/heads/main', 201), state };
+      const incoming = runPolicy('push', 'refs/heads/main', 202);
+      assert.equal(stateAfterArrival(previous, incoming), state,
+        'A docs-only push must not discard the earlier full validation');
+      assert.notEqual(previous.group, incoming.group,
+        'Separate groups also prevent replacement of pending main runs');
+      assert.equal(incoming.cancelInProgress, false);
+    });
+  }
+
   await t.test('PR diff includes earlier code even if the last commit only changes docs', () => {
     assert.deepEqual(flags(determineScope('pull_request', pr(base, docsAfterWeb), cwd)), [true, false, false]);
     assert.deepEqual(changedPaths(web, docsAfterWeb, { cwd }), ['README.md']);
@@ -149,6 +222,18 @@ test('Git event integration', async (t) => {
 
   await t.test('missing Git history fails instead of silently skipping validation', () => {
     assert.throws(() => changedPaths('f'.repeat(40), renamed, { cwd }));
+  });
+
+  put('apps/mobile/analysis_options.yaml', 'analyzer: {}\n');
+  const mobileConfig = commit();
+  put('apps/web/vite.config.ts', '// Local bundler configuration\n');
+  const webConfig = commit();
+  await t.test('local configuration stays in its PR group; main still validates both groups', () => {
+    assert.deepEqual(flags(determineScope('pull_request', pr(renamed, mobileConfig), cwd)), [false, true, true]);
+    assert.deepEqual(flags(determineScope('pull_request', pr(mobileConfig, webConfig), cwd)), [true, false, true]);
+    assert.deepEqual(flags(determineScope('pull_request', pr(renamed, webConfig), cwd)), [true, true, true]);
+    assert.deepEqual(flags(determineScope('push', push(renamed, mobileConfig), cwd)), [true, true, true]);
+    assert.deepEqual(flags(determineScope('push', push(mobileConfig, webConfig), cwd)), [true, true, true]);
   });
 
   await t.test('CLI writes GitHub outputs and a scope summary; bad input fails closed', () => {

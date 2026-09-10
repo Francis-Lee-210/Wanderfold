@@ -11,11 +11,14 @@ on:
 permissions:
   contents: read
 
-# Keep manual full runs independent of automatic runs. Converting a PR back to
-# Draft also cancels its obsolete run, without starting a new runner.
+# Each main push keeps its own group: a later docs-only run cannot replace
+# earlier full validation, whether it is running or pending. Merely disabling
+# cancellation in a shared group would still allow pending runs to be replaced.
+# PRs still cancel obsolete runs (including when converted back to Draft).
+# Manual full runs remain independent of automatic runs.
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.event_name == 'push' && github.run_id || github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'push' }}
 
 jobs:
   checks:

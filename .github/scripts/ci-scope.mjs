@@ -27,15 +27,25 @@ export function classifyPaths(paths) {
       scope.javascript = true;
     } else if (/^apps\/mobile\/(?:lib|test|assets|integration_test)\//.test(path)) {
       scope.mobile = true;
+    } else if (/^(?:apps\/(?:web|api)|packages\/contracts)\//.test(path)) {
+      // Configuration and other local files require full checks, but only in
+      // the owning group. Continue so mixed changes accumulate both groups.
+      scope.javascript = true;
+      scope.full = true;
+    } else if (path.startsWith('apps/mobile/')) {
+      scope.mobile = true;
+      scope.full = true;
     } else {
-      // Root files, CI/scripts, manifests, lockfiles, build/native config, and
-      // unknown paths receive full validation. New workspaces are safe by default.
-      return fullScope('Configuration, shared/root, or unclassified change; full validation.');
+      // Shared/root files, CI/scripts, and unknown workspaces still validate
+      // both groups. A root lockfile change therefore overrides local scope.
+      return fullScope('CI, shared/root, or unclassified change; full validation of both groups.');
     }
   }
 
   if (scope.javascript || scope.mobile) {
-    scope.reason = 'Ready PR; validate the affected application groups without production builds.';
+    scope.reason = scope.full
+      ? 'Ready PR; application-local configuration requires full checks for the affected groups.'
+      : 'Ready PR; validate the affected application groups without production builds.';
   }
   return scope;
 }
@@ -82,6 +92,8 @@ export function determineScope(eventName, event, cwd = process.cwd()) {
     const after = commitSha(event.after);
     if (/^0+$/.test(before)) return fullScope('New main branch; full validation.');
 
+    // Safe to inspect only this push because ci.yml gives every main push a
+    // separate concurrency group, preserving prior running AND pending checks.
     const scope = classifyPaths(changedPaths(before, after, { cwd }));
     return scope.javascript || scope.mobile
       ? fullScope('Code/configuration pushed to main; full validation of both application groups.')

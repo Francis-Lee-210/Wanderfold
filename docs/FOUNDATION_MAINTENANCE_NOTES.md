@@ -159,8 +159,15 @@ See the [README event table](../README.md#continuous-integration) for day-to-day
 - Preserve `contents: read`, dependency caches, pinned SDKs, `npm ci`, and
   `flutter pub get --enforce-lockfile`. The Pub cache key includes the Flutter
   version and `pubspec.lock` hash. Analyze/test use `--no-pub` after installation.
-- Keep cancellation enabled within the same event/ref. Manual full runs are
-  intentionally independent of automatic runs; do not start both unnecessarily.
+- Keep cancellation for successive runs of the same PR, and for successive
+  manual full runs on the same ref. Manual runs remain separate from automatic
+  runs; do not start both unnecessarily.
+- Give every main push a unique concurrency group using `github.run_id`, with
+  cancellation disabled. A docs-only push must not discard earlier full
+  validation, either running or pending. Disabling cancellation alone in a
+  shared group is insufficient: GitHub can still replace its pending run.
+  Independent main runs may overlap and use more minutes during rapid merges;
+  preserve the timeout and avoid unnecessary merges/reruns.
 
 ### Path rules and safety
 
@@ -173,7 +180,10 @@ Git before any project dependencies or pinned application SDKs are installed.
   checks still run on the default checkout: GitHub's PR test merge commit.
 - Main scope uses the event's before/after commits. Any code/configuration change
   runs both groups in full; a docs-only or empty diff skips application checks.
-  Manual runs always check both groups in full, without a path filter.
+  This relies on preserving every earlier main run with its own concurrency
+  group. A docs-only success is not a replacement for the preceding code run's
+  result; investigate any earlier full-check failure. Manual runs always check
+  both groups in full, without a path filter.
 - Only root Markdown, the three applications'/Contracts' root README files,
   Markdown issue/PR templates, `team-image.png`, and Markdown/images/PDFs inside
   `docs/` count as documentation. Do not put runtime assets or test fixtures in
@@ -184,8 +194,14 @@ Git before any project dependencies or pinned application SDKs are installed.
 - Ordinary Mobile scope covers `lib/`, `test/`, `assets/`, and `integration_test/`.
   These select the existing analyze/unit/widget tests, not device integration
   testing. New integration-test execution needs its own explicit workflow policy.
-- Other paths trigger full validation, including manifests, lockfiles, native
-  configuration, CI scripts, build configuration, and unknown/new workspaces.
+- Other files inside a known application/workspace select full checks for its
+  owning group, not an unrelated group. For example, Mobile `pubspec.yaml`,
+  `pubspec.lock`, `analysis_options.yaml`, and native files select only Flutter;
+  Web `vite.config.ts` or API/Contracts configuration selects full JS/TS checks.
+  Changes spanning both groups accumulate both; local configuration makes the
+  selected checks full. This narrowing applies to PRs, not main or manual runs.
+- Root/shared files (including `package-lock.json`), CI scripts, and paths outside
+  known workspaces/documentation still trigger full validation of both groups.
   If Mobile starts consuming shared Contracts fixtures, expand the affected
   group rules and their tests in the same PR.
 - Full Git history is fetched for reliable comparisons. Rename detection is
@@ -210,7 +226,11 @@ git diff --check
 
 The policy tests cover documentation, each application group, mixed/root/config
 changes, Draft/manual/main events, whole-PR diffs, advancing base branches,
-deletions, renames, and invalid input. They use temporary Git repositories and
+deletions, renames, and invalid input. Regression tests also read the real
+workflow's concurrency expressions and combine them with real Git diffs to
+check a code push followed by a docs-only push while the first run is running
+or pending. They model the documented replacement rule, not the hosted scheduler.
+They use temporary Git repositories and
 do not commit to the real project. They run separately from `npm run check` and
 also run in CI before application setup. Validate workflow syntax with
 `actionlint .github/workflows/ci.yml` when actionlint is available, and run the

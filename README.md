@@ -153,7 +153,9 @@ conditional steps to avoid installing or checking unrelated application groups.
 | Ready PR changing Web/API/Contracts source, tests, or assets | JS/TS lint, typecheck, and tests; no Flutter setup |
 | Ready PR changing Mobile source, tests, or assets | Flutter analyze and tests; no npm dependency installation |
 | Ready PR changing both application groups | Both groups' checks, sequentially |
-| CI, dependencies, build/native configuration, root/shared configuration, or unclassified files | Full checks for both groups |
+| Ready PR changing only Web/API/Contracts local configuration or manifests | Full JS/TS checks; no Flutter setup |
+| Ready PR changing only Mobile local configuration, manifests, or native files | Flutter analyze and tests; no npm dependency installation |
+| CI, root/shared configuration or lockfiles, or files outside known workspaces/documentation | Full checks for both groups |
 | Code/configuration pushed to `main` | Full checks for both groups |
 | Manual run | Full checks regardless of paths |
 
@@ -168,6 +170,12 @@ the current changes are ready for review. New pushes to a ready PR rerun its
 relevant checks and cancel the previous automatic run. Converting it back to
 Draft cancels its obsolete run and skips new checks. All PR jobs have a
 10-minute limit; `main` and manual jobs have a 15-minute limit.
+
+Each push to `main` has its own concurrency group. A later documentation-only
+push does not cancel or replace earlier full validation, including runs still
+waiting for a runner. Multiple main runs may overlap, so avoid unnecessary
+merges/reruns and check the preceding code run's result too: a docs-only pass is
+not evidence that those application checks passed.
 
 Once the workflow is on the default branch, use **Actions → CI → Run workflow**,
 select the intended branch, and run it for an intentional full check. A manual
