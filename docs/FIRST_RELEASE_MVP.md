@@ -1,5 +1,9 @@
 # First Release MVP
 
+[English specification — authoritative requirements and acceptance](./FIRST_RELEASE_MVP_SPEC.md) · [简体中文对照版](./FIRST_RELEASE_MVP_ZH.md)
+
+This is the concise Must Have scope summary. The formal specification records the confirmed behaviour and acceptance criteria; the Implementation Guide supplies detailed engineering constraints. Keep all three documents and their Chinese references consistent.
+
 ## MoSCoW Decision
 
 - This document contains **Must Have** requirements only.
@@ -43,6 +47,7 @@
 - Gameplay includes spawn, left/right movement, one ground jump, variable jump height, coyote time, and jump buffering.
 - Gameplay includes solid terrain, one-way platforms, directional spikes, out-of-bounds death, and a goal.
 - Death locks input, shows about 0.5 seconds of feedback, increments attempts, and respawns the player.
+- Entering a level starts at Attempt 1; each death/respawn increments once. Pause/Resume preserve attempts; Restart resets the current level and attempts to 1 without renewing remote access.
 - Gameplay includes Pause, Resume, Restart, and Exit.
 - `Test a Level` supports QR scanning and six-digit PIN entry.
 - Camera permission is requested only when QR scanning starts.
@@ -63,6 +68,8 @@
 - Editor includes title and optional description fields.
 - Editor includes Undo and Redo for editing commands.
 - Editor validates exactly one spawn, exactly one goal, legal identifiers, in-bounds coordinates, and valid occupancy.
+- Every cell contains at most one object, placed only on `empty` terrain. Conflicting placement is rejected with feedback, without deleting content or adding an Undo entry; valid spawn/goal relocation is one atomic undoable command.
+- Title contains 1–80 Unicode code points after trimming surrounding whitespace; optional description is at most 500 Unicode code points, with an empty description stored as `null`.
 - Structural validation does not claim that a map is solvable.
 - Save is explicit and shows saved, saving, unsaved, and error states.
 - Unsaved navigation produces a warning.
@@ -87,9 +94,11 @@
 - PIN is six numeric digits and unique among active sessions.
 - QR contains only an opaque high-entropy token or link, never level JSON.
 - Store only a SHA-256 hash of the QR token.
+- Each successful QR/PIN resolve issues a fresh result credential and atomically replaces its stored hash. Only the latest credential may submit results; rotation never extends expiry, changes the snapshot, or removes an existing result.
 - Mobile can replay the snapshot until the session expires.
 - `PlaytestResult` records `Passed`, content hash, and completion time.
 - Result validation checks access token, session state, expiry, and exact snapshot hash.
+- Validate the current result credential before returning an idempotent result; expired, revoked, or obsolete credentials never count as successful submissions.
 - MVP result validation does not claim replay verification or anti-cheat protection.
 - Provide `GET /api/v1/health`.
 - Provide repeatable Prisma development and deployment migrations.
@@ -104,14 +113,15 @@
 - Tutorial overlays and instructions are application UI, not part of `LevelDocumentV1`.
 - TypeScript and Dart validate the same valid and invalid fixtures.
 - Immutable snapshots use deterministic JSON canonicalisation and SHA-256 hashing.
+- Limit objects to 576 and the validated canonical UTF-8 document to 64 KiB (65,536 bytes). Independently limit the complete application JSON request body, including metadata and whitespace, to 128 KiB (131,072 bytes) before parsing.
 
-## Placeholder Art Must Have
+## Replaceable MVP Art Must Have
 
-- Use simple original AI-generated PNG placeholders.
-- Use a transparent player image, platform image, spike image, goal image, and a separate landscape background.
-- A stick-figure player and simple blue-sky background are acceptable.
-- Use no animation, skin system, commercial-game imitation, or final visual theme.
-- Record generator, generation date, purpose, and prompt for every generated asset.
+- Use a curated static subset of [Pixel Frog's Pixel Adventure 1](https://pixelfrog-assets.itch.io/pixel-adventure-1) as the default, replaceable first-release art source under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/).
+- Provide transparent player, Solid Platform, differentiated one-way platform, directional spike, and goal PNGs, plus a separate landscape background. Inspect actual files before claiming these requirements pass.
+- Keep logical hitboxes independent of image pixels. Do not add animation, skins, pack demo mechanics, or a final visual theme.
+- Record author, source/licence links, actual retrieval date, archive/checksum, selected files, purpose, and modifications. Provenance is a project requirement even though CC0 does not require attribution.
+- Preserve truthful generator/date/purpose/prompt records for any retained older generated assets. Selecting the new source does not mean it is already downloaded or integrated.
 - Commit only approved project assets with clear rights and provenance.
 
 ## Testing and Security Must Have
