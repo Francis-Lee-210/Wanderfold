@@ -204,6 +204,8 @@ These belong in focused follow-up issues and pull requests.
 
 ## Project documentation
 
+- [First Release MVP Specification — authoritative English](./docs/FIRST_RELEASE_MVP_SPEC.md)
+- [First Release MVP Specification — Chinese reference](./docs/FIRST_RELEASE_MVP_SPEC_ZH.md)
 - [Player Movement Design](./docs/PLAYER_MOVEMENT_DESIGN.md)
 - [Player Movement Verification](./docs/PLAYER_MOVEMENT_VERIFICATION.md)
 - [Placeholder Asset Provenance and Replacement](./docs/assets/PLACEHOLDER_ASSETS.md)

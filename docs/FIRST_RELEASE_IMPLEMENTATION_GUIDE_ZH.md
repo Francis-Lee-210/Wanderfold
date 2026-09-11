@@ -1,5 +1,9 @@
 # 第一版实施指南
 
+[英文实施指南](./FIRST_RELEASE_IMPLEMENTATION_GUIDE.md) · [英文正式规格（权威版）](./FIRST_RELEASE_MVP_SPEC.md) · [规格中文对照](./FIRST_RELEASE_MVP_SPEC_ZH.md)
+
+本文仅为中文对照，英文文档为权威版。
+
 ## 目录
 
 - [1. 用途与约束优先级](#guide-1)
@@ -27,6 +31,7 @@
 
 本指南将第一版MVP转化为四人团队分工和AI辅助开发可直接遵守的实施约束。
 
+- 英文正式规格记录已确认需求和验收基线；本指南提供工程细节，MVP Scope提供简明摘要。三类文档及中文对照必须同步，实施前解决不一致。
 - 项目名称、故事、设定、最终美术方向和最终UI/UX均为TBD。
 - 第一版MVP只包含Must Have工作。
 - 某项功能看起来有用并不足以加入；它必须服务于已确认的Must Have。
@@ -205,7 +210,8 @@ Gameplay Document的概念结构：
 - Object Coordinate为整数Grid Coordinate。
 - 必须且只能有一个`playerSpawn`。
 - 必须且只能有一个`goal`。
-- Spawn和Goal不能位于Solid Terrain内。
+- 每格最多一个Object。包括Spawn、Goal和Spike在内的所有Object只能占用`empty` Terrain，不能与`solid`、`oneWay`或其他Object重叠。
+- Spike放在支撑Terrain旁的空Cell中，不能嵌入支撑Terrain。
 - Hazard和Goal必须在地图范围内。
 - 未知字段和Identifier必须Validation失败。
 - Title、Description、Database ID、Owner、Timestamp、Playtest Status和Tutorial UI Text存放在Document之外。
@@ -219,9 +225,9 @@ Structural Validation检查：
 - 允许的数据类型和Identifier；
 - Coordinate Bounds；
 - Spawn和Goal数量；
-- 非法Solid Occupancy；
-- Object Count上限；
-- Serialised Document Size上限。
+- 非法Terrain／Object占位及重复占用Cell；
+- Object最多576个；
+- 验证并规范化后的UTF-8 Document最多64 KiB（65,536字节）。
 
 Semantic Validation只检查可确定的本地规则，例如Required Object和合法Occupancy。
 
@@ -244,6 +250,14 @@ Validation不包含：
 - 不得把`contentHash`嵌入被Hash的Bytes。
 - Web、API和Mobile必须对公开Fixture及Expected Hash达成一致。
 - Mobile计算结果与API Metadata不一致时必须拒绝Snapshot。
+
+### 5.4 文本和Payload上限
+
+- Title必填：去除首尾空白后，必须为1–80个Unicode码点。
+- Description可选，最多500个Unicode码点；空Description表示为`null`。
+- Web、API和Dart验证统一按Unicode码点计数，不按UTF-16 Code Unit或字素计数。
+- 64 KiB Document上限在验证／规范化后计算，不包含Title、Description等外层Metadata。
+- 完整Application JSON Request Body另设128 KiB（131,072字节）上限，包含Metadata及空白，在JSON解析前执行。两个限制均须通过；超限必须拒绝，不能截断。
 
 <a id="guide-6"></a>
 
@@ -311,7 +325,7 @@ Snapshot规则：
 - `ownerId`；
 - 可为Null且Unique的HMAC-SHA-256 `pinLookup`，用于有效六位数字PIN；
 - SHA-256 QR Token Hash；
-- 可选SHA-256 Result Access Token Hash；
+- 单个当前Result Access Token的可空SHA-256 Hash；
 - `createdAt`；
 - `expiresAt`；
 - Revocation State。
@@ -327,6 +341,8 @@ Session规则：
 - 分配PIN前清空Expired或Revoked Session的`pinLookup`。数据库Unique Constraint负责发现并发碰撞，发生碰撞时使用新PIN重试。
 - QR和Access Token使用Cryptographically Secure Random Generator，至少128-bit Entropy。
 - 高熵QR和Result-access Token只保存SHA-256 Hash，不保存Raw Token。
+- 每次成功Resolve生成新Result Token并原子替换存储Hash；首次成功Resolve前为Null。以最后提交成功的Resolve为准，包括跨手机解析。
+- 轮换不得改变Snapshot、延长Expiry或删除已有`Passed`；失败Resolve不得轮换凭据。
 - Server Database和Log不得持久化Raw PIN、QR Token或Result-access Token。
 - 不得信任Client Clock判断过期。
 - `Passed`后Session在过期前仍可Replay。
@@ -349,6 +365,7 @@ Result规则：
 - 第一次有效`Passed`创建Result并返回`201`；完全一致的重复有效报告返回现有Result和`200`。
 - 通过`sessionId`数据库Unique Constraint，以及发生唯一性Race后的Transactional Create-or-read处理强制保证Idempotency。
 - Expired、Revoked、Unknown或Hash Mismatch Session必须拒绝。
+- 创建或返回Result前都必须验证当前Result Credential，包括幂等重复请求。即使Result已存在，被替换的旧凭据也必须失败；以事务有效性检查测试Resolve／Result并发。
 - 不得将Result描述为Verified Gameplay、Replay Proof或Anti-cheat Evidence。
 
 ### 6.3 Database实践
@@ -435,11 +452,12 @@ POST /api/v1/playtest-sessions/:sessionId/results
 - 使用Environment配置Rate Limit。
 - 验证Active State和API Clock Expiry。
 - 返回Snapshot Metadata、Canonical Document、Content Hash、Session ID和Session-scoped Result Credential。
+- 每次成功Resolve均按第6.2节原子轮换Result Credential；只有最新凭据可以提交，且不延长Session。
 - 不得泄漏其他用户无关Draft是否存在。
 
 `POST /api/v1/playtest-sessions/:sessionId/results`
 
-- 要求Session-scoped Result Credential。
+- 要求当前Session-scoped Result Credential，幂等重试也不例外。
 - MVP只接受`passed`和精确`contentHash`。
 - 第一次有效Result以`201`创建；完全一致的重复回报以`200`返回现有Result。
 - Expired、Revoked、Unknown和Mismatch数据必须拒绝。
@@ -505,10 +523,11 @@ POST /api/v1/playtest-sessions/:sessionId/results
 - 必需Palette：`solid`、`oneWay`、`playerSpawn`、`goal`、四方向Spike、`erase`。
 - 放置新Spawn时，通过一个可Undo Command移除或移动旧Spawn。
 - 放置新Goal时，通过一个可Undo Command移除或移动旧Goal。
+- Spawn／Goal原子移动前先验证目标Cell。冲突Object放置或Terrain绘制必须拒绝并提示规则／坐标；所有内容及Undo History保持不变。删除已有内容必须明确使用Erase。
 - Erase删除目标Cell中的Tile/Object。
 - Spike方向通过不同Whitelist Identifier表示。
-- Title必填且有长度上限。
-- Description可选且有长度上限。
+- Title去除首尾空白后为1–80个Unicode码点。
+- Description可选，最多500个Unicode码点，空值为`null`（第5.4节）。
 - Validation Message指出Rule，适用时指出Grid Coordinate。
 - Invalid、Unsaved、Saving或Save Failed状态下禁用Test on Mobile。
 
@@ -562,6 +581,8 @@ Home
 
 ### 9.2 Gameplay边界
 
+保留已接受的[确定性运动ADR](./adr/0001-use-deterministic-kinematic-player-movement.md)和[移动设计](./PLAYER_MOVEMENT_DESIGN.md)：Pure Dart固定步长模拟和显式碰撞，Flame负责表现／生命周期适配。为下列必需机制扩展已有移动切片；该切片以前的排除项不等于完整MVP的排除项。
+
 包含：
 
 - Horizontal Movement；
@@ -613,16 +634,18 @@ GameTuning
 使用等价的明确State：
 
 ```text
-spawning -> alive -> dying -> respawning -> alive
-                         `-> completed
+spawning -> alive
+alive -> dying -> respawning -> alive
+alive -> completed
 ```
 
 - 只有`alive`状态接受Movement Input。
 - Hazard和Out-of-bounds Death只Transition一次到`dying`。
 - `dying`锁定输入并显示约500 ms反馈。
 - Respawn恢复Position和Velocity，并正好增加一次Attempts。
+- 进入任何官方或远程关卡时均为Attempt 1。Pause／Resume保留当前次数并清理残留按住输入。
 - Goal Transition只发生一次，并防止后续Death/Result重复。
-- Restart根据一条明确记录的规则重置Current Level和Attempts。
+- Restart将当前关卡及Attempts重置为1，不创建或延长Remote Session。Restart、Focus Loss、Unload和Disposal时清除按住输入；Exit安全返回Home。
 
 ### 9.4 Tutorial与Basic Level
 
@@ -654,6 +677,7 @@ Basic Level：
 - Schema和Hash Validation通过前绝不启动Gameplay。
 - 不得把Remote Playtest缓存为Permanent Community Content。
 - 只有在API Clock Expiry之前允许Session Replay。
+- 任何手机重新Resolve都会替换此前Result Credential。旧手机仍可能显示已加载关卡，但旧凭据提交被拒绝时不得显示结果已保存为`Passed`；应解释访问无效并提供明确重新解析，而非无限重试。
 
 ### 9.6 Android与iOS
 
@@ -678,12 +702,13 @@ Basic Level：
 
 规则：
 
-- 只使用简单、原创AI-generated Placeholder。
-- 火柴人、几何Block、简单Spike、基础Goal和蓝天背景均可接受。
+- 默认使用[Pixel Frog的Pixel Adventure 1](https://pixelfrog-assets.itch.io/pixel-adventure-1)精选静态子集，适用[CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)，作为可替换MVP来源。这替代AI-only政策，不替代上述必需视觉角色。
+- 导入前检查实际压缩包和选定文件；只选静态帧，必要时改造适合的元素以满足透明度和可读性。来源选择不等于完成集成的证据。
 - Hitbox基于逻辑Gameplay Geometry，不基于Image Opaque Pixel。
 - 不加入Animation、Sprite State Machine、Skin、Parallax或Final Art Pipeline。
-- 不模仿指定游戏、Artist、Franchise或Copyrighted Character。
-- Asset Record记录Tool、Date、Purpose、Prompt和Team Modification。
+- 不导入素材包动画、额外机制或Demo代码，也不将其视为最终产品视觉识别。只使用权利明确的素材，不暗示作者背书。
+- 记录作者、Source URL、精确许可／链接、实际获取日期、压缩包／Checksum、选用源文件、用途和转换。CC0不要求署名，但来源记录仍为项目要求；不得编造素材包版本或Checksum，也不得把素材许可套用于仓库代码。
+- 保留旧素材时继续维护工具／日期／用途／Prompt／修改记录。现有不透明Solid Platform占位图是移动切片的限制，不满足透明素材要求。
 - UI需要清晰和可用Touch Target，但不需要Final Branding或视觉完善。
 
 <a id="guide-11"></a>
@@ -716,7 +741,7 @@ Basic Level：
 - 使用Cryptographically Secure Random Value。
 - 高熵QR/Result Token使用SHA-256 Hash；六位PIN Lookup使用独立`PLAYTEST_PIN_HMAC_SECRET`执行HMAC-SHA-256。
 - Raw QR Token、Result Token和PIN不得进入Log、Exception、Analytics或Database Query Message。
-- 在解析无限Level Payload前限制Body Size。
+- 在解析前执行128 KiB Application JSON Body上限，并独立执行64 KiB Canonical Document上限（第5.4节）。
 - Production Error只返回Generic Message。
 
 ### 11.4 Secret与Data Minimisation
@@ -761,7 +786,8 @@ Contracts：
 - Valid Fixture在TypeScript和Dart中均接受；
 - Invalid Fixture返回稳定、匹配的Error Code；
 - Canonical Fixture产生相同SHA-256 Hash；
-- Unknown Identifier和Field被拒绝。
+- Unknown Identifier和Field被拒绝；
+- 占位、重复Cell、576个Object、Unicode Title／Description以及Document／Body大小边界在客户端与API之间一致。
 
 Mobile：
 
@@ -772,6 +798,7 @@ Mobile：
 - Spike和Out-of-bounds Death；
 - Input Lock和Single Attempt Increment；
 - Respawn State Reset；
+- 进入时Attempt 1、每次死亡／重生只加一、Restart重置为1且不续期Session；
 - One-way Platform行为；
 - Goal只完成一次；
 - QR/PIN Input Validation；
@@ -781,6 +808,7 @@ Web：
 
 - Tool Selection和Placement；
 - Unique Spawn和Goal Command；
+- 冲突放置被拒绝，不修改内容、不新增Undo记录；
 - Erase；
 - Undo/Redo；
 - Structural Validation Message；
@@ -802,6 +830,7 @@ API：
 - HMAC PIN Lookup、Active Uniqueness、Collision Retry、Expired/Revoked Lookup Release和Six-digit Validation；
 - QR Token Hash Storage；
 - Valid和Expired Resolve；
+- 每次成功Resolve轮换Result Token，即使结果已存在也拒绝旧凭据，并验证Resolve／Result并发有效性；
 - Mismatched Hash Rejection；
 - Database-enforced Idempotent `Passed`，包括Concurrent Duplicate Submission；
 - Health Endpoint。
@@ -1048,7 +1077,7 @@ Implementation Change必须保持Small、Testable、Reviewable。Schema Migratio
 | Runtime | Node.js 24 LTS | 受支持的Production JavaScript Runtime |
 | Monorepo | npm workspaces | Web/API/Contracts Package管理和共享命令 |
 | Mobile | Flutter和Dart | 课程要求的Android/iOS应用和UI |
-| Game | Flame | Game Loop、Component、Rendering、Input、Collision、Camera |
+| Game | Flame与Pure Dart Kinematic Core | Flame负责表现／生命周期、Component、Input和Camera；已接受的Pure Dart核心负责确定性Movement及Collision |
 | Mobile State | Provider加本地Widget State | Shared Durable State和Ephemeral Screen State |
 | Mobile Routing | `go_router` | 明确Application Navigation |
 | Mobile HTTP | `package:http` | 访问Fastify REST API |
@@ -1080,7 +1109,8 @@ Implementation Change必须保持Small、Testable、Reviewable。Schema Migratio
 ## 18. 最终MVP验收Checklist
 
 - [ ] Repository Boundary和Name符合本指南。
-- [ ] Project Name、Story、Setting、Art和Final UI仍明确为TBD。
+- [ ] Project Name、Story、Setting、Final Art和Final UI仍明确为TBD；选定可替换MVP美术不代表决定这些事项。
+- [ ] 精选静态Pixel Adventure素材满足所有必需视觉角色和透明度要求，具有来源／许可／修改证据，不增加动画或游戏机制。
 - [ ] `LevelDocumentV1` Fixture在TypeScript和Dart中通过。
 - [ ] Web Registration、Login、Logout和Route Protection通过。
 - [ ] Draft Singleton Upsert、Revision Conflict、Ownership Uniqueness和Cross-user Denial在PostgreSQL中通过。

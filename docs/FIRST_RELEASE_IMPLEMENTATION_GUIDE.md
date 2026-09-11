@@ -1,5 +1,7 @@
 # First Release Implementation Guide
 
+[Formal MVP specification — English authority](./FIRST_RELEASE_MVP_SPEC.md) · [简体中文对照版](./FIRST_RELEASE_IMPLEMENTATION_GUIDE_ZH.md)
+
 ## Table of Contents
 
 - [1. Purpose and Authority](#guide-1)
@@ -27,6 +29,7 @@
 
 This guide turns the first-release MVP into implementation constraints for a four-person team and for AI-assisted development.
 
+- The English specification records the confirmed requirements and acceptance baseline. This guide supplies the engineering detail; the MVP Scope is the concise summary. Keep all three and their Chinese references synchronised, and resolve discrepancies before implementation.
 - The project name, story, setting, final art direction, and final UI/UX remain TBD.
 - The first-release MVP contains Must Have work only.
 - A change is not allowed merely because it appears useful; it must serve an agreed Must Have requirement.
@@ -205,7 +208,8 @@ Rules:
 - Object coordinates are integer grid coordinates.
 - Exactly one `playerSpawn` is required.
 - Exactly one `goal` is required.
-- Spawn and goal cannot occupy solid terrain.
+- Each cell contains at most one object. Every object, including spawn, goal, and spikes, must occupy `empty` terrain, never `solid` or `oneWay` or another object.
+- Place spikes in adjacent empty cells rather than inside supporting terrain.
 - Hazards and goals must be inside the map.
 - Unknown fields and identifiers fail validation.
 - Title, description, database ID, owner, timestamps, playtest status, and UI tutorial text are stored outside the document.
@@ -219,9 +223,9 @@ Structural validation checks:
 - allowed data types and identifiers;
 - coordinate bounds;
 - required spawn and goal counts;
-- illegal solid occupancy;
-- bounded object counts; and
-- bounded serialised document size.
+- illegal terrain/object occupancy and duplicate occupied cells;
+- at most 576 objects; and
+- at most 64 KiB (65,536 bytes) of validated canonical UTF-8 document data.
 
 Semantic validation checks only deterministic local rules, such as required objects and legal occupancy.
 
@@ -244,6 +248,14 @@ Actual Mobile completion and the `Passed` result provide the MVP's manual playab
 - Do not embed `contentHash` inside the bytes being hashed.
 - Web, API, and Mobile must agree on published fixtures and expected hashes.
 - Mobile rejects a snapshot if its calculated hash differs from API metadata.
+
+### 5.4 Text and payload limits
+
+- Title is required: trim surrounding whitespace, then require 1–80 Unicode code points.
+- Description is optional and at most 500 Unicode code points; represent an empty description as `null`.
+- Count Unicode code points, not UTF-16 code units or graphemes, consistently across Web, API, and Dart validation.
+- Measure the 64 KiB document limit after validation/canonicalisation, excluding title, description, and other envelope metadata.
+- Independently cap the complete application JSON request body at 128 KiB (131,072 bytes), including metadata and whitespace, before JSON parsing. Both limits must pass; reject rather than truncate oversized input.
 
 <a id="guide-6"></a>
 
@@ -311,7 +323,7 @@ Snapshot rules:
 - `ownerId`;
 - nullable unique HMAC-SHA-256 `pinLookup` for the active six-digit PIN;
 - SHA-256 QR token hash;
-- optional SHA-256 result-access token hash;
+- nullable SHA-256 hash of the single current result-access token;
 - `createdAt`;
 - `expiresAt`; and
 - revocation state.
@@ -327,6 +339,8 @@ Session rules:
 - Before PIN allocation, clear `pinLookup` for expired or revoked sessions. A database unique constraint detects concurrent collisions, which are retried with a new PIN.
 - Generate QR and access tokens with a cryptographically secure random generator and at least 128 bits of entropy.
 - Store SHA-256 hashes of high-entropy QR and result-access tokens, not raw tokens.
+- Each successful resolve generates a fresh result token and atomically replaces the stored hash; it is null until the first successful resolve. The most recently committed resolve wins, including across phones.
+- Rotation never changes the snapshot, extends expiry, or removes an existing `Passed`. Failed resolves do not rotate credentials.
 - Do not persist the raw PIN, QR token, or result-access token in the server database or logs.
 - Do not mark a session expired by trusting the client clock.
 - `Passed` does not prevent replay before expiry.
@@ -349,6 +363,7 @@ Result rules:
 - The first valid `Passed` creates the result and returns `201`; an identical repeated valid report returns the existing result with `200`.
 - A database unique constraint on `sessionId`, plus transactional create-or-read handling after a uniqueness race, enforces idempotency.
 - Reject reports for expired, revoked, unknown, or hash-mismatched sessions.
+- Validate the current result credential before creating or returning a result, including idempotent repeats. Older replaced credentials must fail even if a result already exists. Test resolve/result races with transactional validity checks.
 - Do not describe the result as verified gameplay, replay proof, or anti-cheat evidence.
 
 ### 6.3 Database practices
@@ -435,11 +450,12 @@ POST /api/v1/playtest-sessions/:sessionId/results
 - Is rate-limited through environment-configured policy.
 - Validates active state and API-clock expiry.
 - Returns snapshot metadata, canonical document, content hash, session ID, and a session-scoped result credential.
+- Atomically rotates the result credential on every successful resolve as defined in Section 6.2; only the latest credential can submit, without extending the session.
 - Does not reveal whether another user's unrelated Draft exists.
 
 `POST /api/v1/playtest-sessions/:sessionId/results`
 
-- Requires the session-scoped result credential.
+- Requires the current session-scoped result credential, including for idempotent retries.
 - Accepts only `passed` and exact `contentHash` in the MVP.
 - Creates the first valid result with `201`; an identical repeat returns the existing result with `200`.
 - Rejects expired, revoked, unknown, and mismatched data.
@@ -505,10 +521,11 @@ Rules:
 - Required palette: `solid`, `oneWay`, `playerSpawn`, `goal`, four spike directions, `erase`.
 - Placing a new spawn removes or relocates the previous spawn through one undoable command.
 - Placing a new goal removes or relocates the previous goal through one undoable command.
+- Validate the destination before an atomic spawn/goal move. Reject conflicting object placement or terrain painting with a rule/coordinate message; keep all content and Undo history unchanged. Use Erase to remove existing content explicitly.
 - Erase removes the selected tile/object at the target cell.
 - Directional spike rotation is represented by distinct whitelisted identifiers.
-- Title is required and bounded.
-- Description is optional and bounded.
+- Title is trimmed and contains 1–80 Unicode code points.
+- Description is optional, at most 500 Unicode code points, and empty is `null` (Section 5.4).
 - Validation messages identify the affected rule and, where applicable, grid coordinate.
 - Test on Mobile remains disabled while invalid, unsaved, saving, or save-failed.
 
@@ -562,6 +579,8 @@ Home
 
 ### 9.2 Gameplay boundary
 
+Retain the accepted [deterministic kinematic movement ADR](./adr/0001-use-deterministic-kinematic-player-movement.md) and [movement design](./PLAYER_MOVEMENT_DESIGN.md): pure-Dart fixed-step simulation and explicit collision, with Flame as presentation/lifecycle adapter. Extend the movement slice for the required mechanics below; its earlier exclusions are not exclusions from the full MVP.
+
 Included:
 
 - horizontal movement;
@@ -613,16 +632,18 @@ Do not scatter tuning constants across components.
 Use explicit states equivalent to:
 
 ```text
-spawning -> alive -> dying -> respawning -> alive
-                         `-> completed
+spawning -> alive
+alive -> dying -> respawning -> alive
+alive -> completed
 ```
 
 - Input affects movement only in `alive`.
 - Hazard and out-of-bounds death transition once to `dying`.
 - `dying` locks input and shows approximately 500 ms of feedback.
 - Respawn restores position and velocity and increments attempts exactly once.
+- Entering any official or remote level starts at Attempt 1. Pause/Resume preserve the current attempt and clear stale held input.
 - Goal transition happens once and prevents later death/result duplication.
-- Restart resets the current level and attempts according to one documented rule.
+- Restart resets the current level and attempts to 1; it does not create or extend a remote session. Clear held input on restart, focus loss, unload, and disposal; Exit returns safely to Home.
 
 ### 9.4 Tutorial and Basic Level
 
@@ -654,6 +675,7 @@ Basic Level:
 - Never launch gameplay before schema and hash validation pass.
 - Do not cache a remote playtest as permanent community content.
 - Session replay is allowed only until API-clock expiry.
+- Re-resolving on any phone replaces the previous result credential. An older phone may still show its loaded level, but a rejected obsolete-credential submission must not display stored `Passed`; explain invalid access and offer explicit re-resolution, not endless retries.
 
 ### 9.6 Android and iOS
 
@@ -678,12 +700,13 @@ Required assets:
 
 Rules:
 
-- Use simple original AI-generated placeholders only.
-- Stick figures, geometric blocks, simple spikes, a basic goal, and blue-sky scenery are acceptable.
+- Use a curated static subset of [Pixel Frog's Pixel Adventure 1](https://pixelfrog-assets.itch.io/pixel-adventure-1), under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/), as the default replaceable MVP source. This replaces the AI-generated-only policy, not the required visual roles above.
+- Inspect the actual archive and chosen files before import; select static frames and adapt suitable elements where needed for transparency and readability. Source selection is not evidence of completed integration.
 - Keep hitboxes based on logical gameplay geometry, not opaque image pixels.
 - Do not introduce animations, sprite-state machines, skins, parallax systems, or final art pipelines.
-- Do not imitate a named game, artist, franchise, or copyrighted character.
-- Record tool, date, purpose, prompt, and team modifications in the asset record.
+- Do not import the pack's animations, extra mechanics, or demo code, or treat it as a final product identity. Use only assets with the documented rights; do not imply author endorsement.
+- Record author, source URL, exact licence/link, actual retrieval date, archive/checksum, selected source files, purpose, and transformations. CC0 does not require attribution; provenance remains a project requirement. Do not invent a pack version or checksum, or apply its asset licence to repository code.
+- Preserve generator/date/purpose/prompt/modification records for any retained older assets. The current opaque Solid Platform placeholder is a movement-slice limitation, not satisfaction of the transparent-asset requirement.
 - UI needs clarity and usable touch targets; it does not need final branding or visual polish.
 
 <a id="guide-11"></a>
@@ -716,7 +739,7 @@ Rules:
 - Use cryptographically secure random values.
 - Hash high-entropy QR/result tokens with SHA-256; derive six-digit PIN lookups with HMAC-SHA-256 and the dedicated `PLAYTEST_PIN_HMAC_SECRET`.
 - Do not put raw QR tokens, result tokens, or PINs in logs, exceptions, analytics, or database query messages.
-- Validate body size before parsing an unbounded level payload.
+- Enforce the 128 KiB application JSON body limit before parsing and the independent 64 KiB canonical document limit (Section 5.4).
 - Return generic production errors.
 
 ### 11.4 Secrets and data minimisation
@@ -761,7 +784,8 @@ Contracts:
 - valid fixture accepted in TypeScript and Dart;
 - invalid fixtures return stable matching error codes;
 - canonical fixture produces the same SHA-256 hash;
-- unknown identifiers and fields are rejected.
+- unknown identifiers and fields are rejected;
+- occupancy, duplicate-cell, 576-object, Unicode title/description, and document/body-size boundaries agree across clients and API.
 
 Mobile:
 
@@ -772,6 +796,7 @@ Mobile:
 - spike and out-of-bounds death;
 - input lock and single attempt increment;
 - respawn state reset;
+- Attempt 1 on entry, exactly one increment per death/respawn, and Restart-to-1 without session renewal;
 - one-way platform behaviour;
 - goal completion once;
 - QR/PIN input validation; and
@@ -781,6 +806,7 @@ Web:
 
 - tool selection and placement;
 - unique spawn and goal commands;
+- conflicting placement rejection without mutation or an Undo entry;
 - erase;
 - Undo/Redo;
 - structural validation messages;
@@ -802,6 +828,7 @@ API:
 - HMAC PIN lookup, active uniqueness, collision retry, expired/revoked lookup release, and six-digit validation;
 - QR token hash storage;
 - valid and expired resolve;
+- fresh result-token rotation on every successful resolve, rejection of obsolete credentials even for existing results, and concurrent resolve/result validity;
 - mismatched hash rejection;
 - database-enforced idempotent `Passed`, including concurrent duplicate submissions; and
 - health endpoint.
@@ -1048,7 +1075,7 @@ Do not postpone the first thin staging deployment until the final days. Perform 
 | Runtime | Node.js 24 LTS | Supported production JavaScript runtime |
 | Monorepo | npm workspaces | Web/API/contracts package management and shared commands |
 | Mobile | Flutter and Dart | Required Android/iOS application and UI |
-| Game | Flame | Game loop, components, rendering, input, collision, camera |
+| Game | Flame plus pure-Dart kinematic core | Flame presentation/lifecycle, components, input, and camera; deterministic movement and collision in the accepted pure-Dart core |
 | Mobile state | Provider plus local widget state | Shared durable state plus ephemeral screen state |
 | Mobile routing | `go_router` | Explicit application navigation |
 | Mobile HTTP | `package:http` | REST requests to Fastify |
@@ -1080,7 +1107,8 @@ Technology versions must be pinned by lockfiles and project configuration. Durin
 ## 18. Final MVP Acceptance Checklist
 
 - [ ] Repository boundaries and names match this guide.
-- [ ] Project name, story, setting, art, and final UI remain explicitly TBD.
+- [ ] Project name, story, setting, final art, and final UI remain explicitly TBD; selecting replaceable MVP art does not settle them.
+- [ ] The curated static Pixel Adventure assets meet all required visual roles and transparency rules with source/licence/modification evidence, without animation or gameplay expansion.
 - [ ] `LevelDocumentV1` fixtures pass in TypeScript and Dart.
 - [ ] Web registration, login, logout, and route protection pass.
 - [ ] Draft singleton upsert, Revision conflict, ownership uniqueness, and cross-user denial pass against PostgreSQL.
