@@ -21,6 +21,10 @@ Desktop.ini
 **/xcuserdata/
 **/*.xcuserstate
 
+# Local AI-agent skills and installer-generated metadata
+/.agents/skills/
+/skills-lock.json
+
 # Environment files, local overrides, and secrets
 .env
 .env.*

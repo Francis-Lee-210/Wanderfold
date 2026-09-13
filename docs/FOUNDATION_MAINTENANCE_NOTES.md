@@ -136,6 +136,14 @@ Do not add a broad rule merely to shorten `git status`. Identify a questionable 
 git check-ignore -v <path>
 ```
 
+The project-local universal Skills CLI output is local-only. Ignore only
+`/.agents/skills/` and the root `/skills-lock.json`; keep the rest of
+`.agents/` available for deliberately shared project instructions and
+configuration. The verified installer output consists of regular files below
+`.agents/skills/` plus the root lockfile, with no generated symlinks or
+`.config/dart_skills/` directory. Reinspect the actual output before extending
+these rules for a different installer.
+
 ## CI Resource Policy
 
 The current [CI workflow](../.github/workflows/ci.yml) implements
