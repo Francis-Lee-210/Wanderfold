@@ -39,6 +39,23 @@ unrun checks remain unverified.
 
 ## Agent skills
 
+### Flutter and Dart
+
+Before planning, editing, generating, debugging, testing, or reviewing Flutter
+or Dart work:
+
+- Inspect the available project skills under `.agents/skills/`.
+- Select the smallest set of skills whose `description` matches the task.
+- Read each selected `SKILL.md` completely before taking task actions.
+- State which skills are being used and why.
+- Follow each selected skill while it applies, including its verification steps.
+- Do not load every Flutter and Dart skill by default.
+- If no installed skill matches, say so and follow the repository documentation
+  and official Flutter or Dart guidance.
+- Do not install, update, or remove skills unless the user explicitly requests it.
+- The user's explicit instructions and repository documentation take precedence
+  over skill guidance.
+
 ### Issue tracker
 
 Issues and specifications are tracked with GitHub Issues. See
