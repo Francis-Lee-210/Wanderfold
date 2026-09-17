@@ -1,0 +1,46 @@
+WORKSPACE CHECK
+ Test Files  18 passed (18)
+      Tests  105 passed (105)
+   Duration  7.38s (transform 4.63s, setup 3.71s, import 6.65s, tests 13.32s, environment 20.83s)
+ Test Files  5 passed (5)
+      Tests  6 passed (6)
+   Duration  416ms (transform 214ms, setup 0ms, import 387ms, tests 126ms, environment 0ms)
+ℹ tests 37
+ℹ pass 37
+ℹ fail 0
+✓ built in 160ms
+
+SHARED RUNTIME CHECK
+PASS foldingBridge uses the production mechanism and station transaction
+PASS batching preserves one jump edge and the fixed-step movement state
+PASS death restores checkpoint, clears equivalent inputs, and retry resets room
+PASS goal completion requires the real landing and freezes the game clock
+PASS station readiness, cancellation, focus pause and disposal preserve ownership
+PASS heading starts opposite its authored target and malformed commands fail
+30 desktop runtime checks passed.
+Compiled 10,928,805 input bytes (5,487,802 characters source) to 159,376 characters JavaScript in 0.80 seconds
+Compiled JavaScript bridge passed: 21 V2 maps, 18 mechanism stations, movement-to-goal, lifecycle, and error boundaries.
+
+CLEAN INSTALL
+
+added 539 packages in 5s
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+CLEAN PUB RESOLUTION
+Resolving dependencies...
+Downloading packages...
+Got dependencies!
+
+CLEAN BUILD
+Compiled 10,928,805 input bytes (5,487,802 characters source) to 159,376 characters JavaScript in 0.74 seconds
+✓ built in 361ms
+
+MODULE REMOVAL
+✓ built in 493ms
+ Test Files  16 passed (16)
+      Tests  84 passed (84)
+   Duration  16.83s (transform 7.44s, setup 6.57s, import 12.42s, tests 25.45s, environment 49.71s)
+RESULT: PASS

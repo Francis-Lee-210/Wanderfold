@@ -46,10 +46,16 @@ coverage/
 *.lcov
 *.tsbuildinfo
 
+# Desktop playtest compiles the shared Dart engine during web dev/build.
+apps/web/public/desktop-playtest/
+
 # Test and browser-runner reports
 playwright-report/
 test-results/
 blob-report/
+/.playwright-cli/
+/output/playwright/
+/output/paper-runtime-qa/
 
 # Flutter and Dart generated output and caches
 .dart_tool/
@@ -113,3 +119,6 @@ tmp/
 # Required reproducibility files intentionally remain tracked:
 # package-lock.json
 # apps/mobile/pubspec.lock
+
+# Prisma client is generated from the tracked schema before API checks/builds.
+apps/api/src/generated/prisma/

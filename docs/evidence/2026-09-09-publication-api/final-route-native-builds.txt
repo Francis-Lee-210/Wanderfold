@@ -1,0 +1,9 @@
+iOS simulator
+Building nz.ac.auckland.cs734.swaybound for simulator (ios)...
+Running Xcode build...
+Xcode build done.                                           20.6s
+✓ Built build/ios/iphonesimulator/Runner.app
+
+Android debug
+Running Gradle task 'assembleDebug'...                              8.1s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk

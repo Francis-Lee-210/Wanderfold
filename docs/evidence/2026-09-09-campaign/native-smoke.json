@@ -1,0 +1,36 @@
+{
+  "recordedAt": "2026-09-08T16:20:37.083553+00:00",
+  "baseCommit": "3c91182",
+  "sourceState": "Current content/pressure/brand working tree, before its local milestone commit; public-play and audio source remain separate WIP.",
+  "mobileSourceFingerprint": {
+    "sha256": "689e2bb98b53a00a3d149e5d65f6557db61964700a427f23ac7b7a88f0d49759",
+    "files": 101,
+    "scope": "Sorted path + SHA-256 lines for apps/mobile/lib/*.dart recursively, bundled level/replay JSON, pubspec.yaml and pubspec.lock; no trailing newline."
+  },
+  "campaignManifestSHA256": "34ad58fea26b84f919cb196e1b07e579d6933aa15db09dda0b2a8e241f19e8f5",
+  "preservedPersonalIOSProjectSHA256": "2fe6b2c25344c660c1f229837775097e2cb6ca9e04bacbdf7661f15028b061c7",
+  "ios": {
+    "device": "iPhone 16e simulator",
+    "runtime": "iOS 26.3",
+    "udid": "AD6D9C31-ED62-4BF8-AE35-FFCE7D839D49",
+    "bundleIdentifier": "nz.ac.auckland.cs734.swaybound",
+    "command": "SWAYBOUND_FLUTTER_SDK=/tmp/journalocracy-flutter-3.47.2 bash scripts/flutter-tool.sh build ios --simulator --debug --no-pub",
+    "xcodeBuildSeconds": 15.3,
+    "executableSHA256": "f7d0c0b13515886246e2e5d6a9bf9e280d338f9bcbade74e62d37e49809d500f",
+    "result": "Build, data-preserving simulator install and launch passed. Actual UI showed 0/16, all four chapter filters, independently available device labs, and started Pressure Lighthouse. Launcher brand observed after refresh."
+  },
+  "android": {
+    "device": "Swaybound_API_36",
+    "serial": "emulator-5554",
+    "package": "nz.ac.auckland.cs734.journalocracy_mobile",
+    "command": "JAVA_HOME=\"/Applications/Android Studio.app/Contents/jbr/Contents/Home\" ANDROID_HOME=/Users/LITC/Library/Android/sdk SWAYBOUND_FLUTTER_SDK=/tmp/journalocracy-flutter-3.47.2 bash scripts/flutter-tool.sh build apk --debug --no-pub",
+    "gradleBuildSeconds": 23.6,
+    "apkSHA256": "50de1aac8c341b0d0c24018a787c6a6619601c84491041da0e18910c996ca979",
+    "result": "Build, adb install -r -t and launch passed. Actual taps/swipes opened the 16-stage campaign and independent Pressure Lighthouse, moved the traveller into its station, captured equivalent environment 0, adjusted ballast, balanced at displayed 1.7 tiles, and kept that elevated island in the game. App drawer brand observed. No physical barometer or whole-level Android completion claimed."
+  },
+  "observations": [
+    "The Android emulator initially showed a System UI not responding dialog; Wait restored the actual interface and subsequent interactions completed. This is not evidence of device performance.",
+    "The first manual station inspection exceeded its 60-second input-clip limit. Normal Sample again recovered; the second run captured, adjusted, balanced and kept the result.",
+    "No application uninstall, user-data reset, physical-device installation, signing modification or external deployment occurred."
+  ]
+}

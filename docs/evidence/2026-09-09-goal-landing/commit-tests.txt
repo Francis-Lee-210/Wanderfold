@@ -1,0 +1,455 @@
+00:00 +0: loading /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/media_sensor_device_test.dart
+00:00 +0: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_features_test.dart: all fifteen channels map to the nine real hardware families
+00:00 +1: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_features_test.dart: tilt requires a steady calibration window and has the same screen sign in both landscapes
+00:00 +2: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
+00:00 +3: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
+00:00 +4: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
+00:00 +5: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
+00:00 +6: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_features_test.dart: relative quaternion rotation is bounded and invariant to quaternion sign
+00:00 +7: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/media_sensor_device_test.dart: required or denied media access is not silently requested by start
+00:00 +8: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_features_test.dart: compass rejects low accuracy, strong interference and missing gravity
+00:00 +9: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/media_sensor_device_test.dart: PCM feature packets carry derived values and mapped receipt time
+00:00 +10: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/media_sensor_device_test.dart: PCM feature packets carry derived values and mapped receipt time
+00:00 +11: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/media_sensor_device_test.dart: PCM feature packets carry derived values and mapped receipt time
+00:00 +12: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/media_sensor_device_test.dart: PCM feature packets carry derived values and mapped receipt time
+00:00 +13: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/media_sensor_device_test.dart: PCM feature packets carry derived values and mapped receipt time
+00:00 +14: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/media_sensor_device_test.dart: stop immediately disposes a recorder whose startup is still pending
+00:00 +15: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/media_sensor_device_test.dart: stop during camera initialization never starts a late stream or preview
+00:00 +16: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/media_sensor_device_test.dart: background releases both resources; foreground never restarts capture
+00:00 +17: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/media_sensor_device_test.dart: audio interruption and oversized buffers stop capture without forwarding raw data
+00:00 +18: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_session_test.dart: single region result survives slow combined media startup without a fresh timestamp
+00:00 +19: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_session_test.dart: location needs explicit access and allows a bounded single-fix wait
+00:00 +20: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_session_test.dart: one region seed is held for five minutes but a clear or new generation discards it
+00:00 +21: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_session_test.dart: location faults never invent a zero seed or preserve a denied seed
+00:00 +22: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_session_test.dart: coarse seed boundary rejects coordinates, fractions and out-of-range values
+00:00 +23: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_session_test.dart: media access required stays explicit without starting capture or aging into stale
+00:00 +24: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_session_test.dart: terminal capture failure leaves the session stopped and interrupted
+00:00 +25: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_session_test.dart: camera confidence and saturation reach the world frame unchanged
+00:00 +26: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_session_test.dart: probe does not start collection and denied sources never request capture
+00:00 +27: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_session_test.dart: selected sources share exactly their required hardware streams
+00:00 +28: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_session_test.dart: pulse survives an idle event before the next frame, is consumed once, and retains provenance
+00:00 +29: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_session_test.dart: clear rejects old callback timestamps and pending pulses without resetting sequence
+00:00 +30: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_session_test.dart: stale native data never gets a fresh tick merely because the game asks again
+00:00 +31: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_session_test.dart: stop during pending native start wins and leaves no active capture
+00:00 +32: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_session_test.dart: slow startup does not pollute the short clock handshake
+00:00 +33: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_session_test.dart: a slow clock query fails closed even after successful startup
+00:00 +34: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_session_test.dart: old session messages cannot contaminate a restarted source
+00:00 +35: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_session_test.dart: native permission failure removes pending output immediately
+00:00 +36: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/media_channel_processor_test.dart: audio first calibrates, then produces a rearmed onset rather than repeated pulses
+00:00 +37: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/media_channel_processor_test.dart: audio first calibrates, then produces a rearmed onset rather than repeated pulses
+00:00 +38: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/media_channel_processor_test.dart: audio first calibrates, then produces a rearmed onset rather than repeated pulses
+00:00 +39: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/media_channel_processor_test.dart: audio first calibrates, then produces a rearmed onset rather than repeated pulses
+00:00 +40: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/media_channel_processor_test.dart: audio first calibrates, then produces a rearmed onset rather than repeated pulses
+00:00 +41: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/media_channel_processor_test.dart: audio first calibrates, then produces a rearmed onset rather than repeated pulses
+00:00 +42: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/media_channel_processor_test.dart: audio first calibrates, then produces a rearmed onset rather than repeated pulses
+00:00 +43: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/media_channel_processor_test.dart: constant, clipped, poor-quality and gapped audio require a fresh noise baseline
+00:00 +44: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/media_channel_processor_test.dart: pitch uses a comfortable reference and preserves measured confidence
+00:00 +45: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/media_channel_processor_test.dart: bright calibration allows a later covered camera but never calibrates from darkness
+00:00 +46: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/media_channel_processor_test.dart: colour saturation and confidence survive processing; a mixed colour is unusable
+00:00 +47: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/media_channel_processor_test.dart: overexposure and a camera gap discard the old brightness baseline
+00:00 +48: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/media_channel_processor_test.dart: media packets reject wrong arity and non-normalized features
+00:00 +49: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +50: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +51: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +52: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +53: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +54: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +55: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +56: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +57: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +58: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +59: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +60: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +61: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +62: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +63: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +64: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +65: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +66: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +67: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +68: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/preferences/preferences_widget_test.dart: large raised controls leave the traveller visible on a narrow safe-area screen
+00:01 +69: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/preferences/preferences_widget_test.dart: large raised controls leave the traveller visible on a narrow safe-area screen
+00:02 +70: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/preferences/preferences_widget_test.dart: large raised controls leave the traveller visible on a narrow safe-area screen
+00:02 +71: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/preferences/preferences_widget_test.dart: large raised controls leave the traveller visible on a narrow safe-area screen
+00:02 +72: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/preferences/preferences_widget_test.dart: large raised controls leave the traveller visible on a narrow safe-area screen
+00:02 +73: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/preferences/preferences_widget_test.dart: large raised controls leave the traveller visible on a narrow safe-area screen
+00:02 +74: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/preferences/preferences_widget_test.dart: large raised controls leave the traveller visible on a narrow safe-area screen
+00:02 +75: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/preferences/preferences_widget_test.dart: large raised controls leave the traveller visible on a narrow safe-area screen
+00:02 +76: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/preferences/preferences_widget_test.dart: large raised controls leave the traveller visible on a narrow safe-area screen
+00:02 +77: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/preferences/preferences_widget_test.dart: large raised controls leave the traveller visible on a narrow safe-area screen
+00:02 +78: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/preferences/preferences_widget_test.dart: large raised controls leave the traveller visible on a narrow safe-area screen
+00:02 +79: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/preferences/preferences_widget_test.dart: large raised controls leave the traveller visible on a narrow safe-area screen
+00:02 +80: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/preferences/preferences_widget_test.dart: large raised controls leave the traveller visible on a narrow safe-area screen
+00:02 +81: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/preferences/preferences_widget_test.dart: large raised controls leave the traveller visible on a narrow safe-area screen
+00:02 +82: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/preferences/preferences_widget_test.dart: large raised controls leave the traveller visible on a narrow safe-area screen
+00:02 +83: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/preferences/preferences_widget_test.dart: large raised controls leave the traveller visible on a narrow safe-area screen
+00:02 +84: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
+00:02 +85: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
+00:02 +86: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
+00:02 +87: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
+00:02 +88: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
+00:02 +89: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
+00:02 +90: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
+00:02 +91: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
+00:02 +92: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/transport_test.dart: real stalled responses time out and close the request
+00:02 +93: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/protocol_test.dart: shared V1/V2 envelopes and report canonical bytes match TypeScript
+00:02 +94: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/preferences/preferences_widget_test.dart: Home opens functional settings and a new app restores the same preferences
+00:02 +95: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/preferences/preferences_widget_test.dart: Home opens functional settings and a new app restores the same preferences
+00:03 +96: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/preferences/preferences_widget_test.dart: Home opens functional settings and a new app restores the same preferences
+00:03 +97: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/preferences/preferences_widget_test.dart: Home opens functional settings and a new app restores the same preferences
+00:03 +98: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/preferences/preferences_widget_test.dart: Home opens functional settings and a new app restores the same preferences
+00:03 +99: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/preferences/preferences_widget_test.dart: Home opens functional settings and a new app restores the same preferences
+00:03 +100: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/result_queue_test.dart: two file writers cannot both replace the same generation, including path aliases
+00:03 +101: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/result_queue_test.dart: terminal rejection with disk failure remains pending and preserves its rejection after retry
+00:03 +102: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/result_queue_test.dart: a completion that outlives its grant is preserved locally without sending
+00:03 +103: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/result_queue_test.dart: file queue persists and recovers one corrupted copy while preserving two corrupt copies
+00:03 +104: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/services_test.dart: one app queue retries with backoff, pauses scheduling in background and resumes identical reports
+00:04 +105: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/result_queue_test.dart: stale file generations and oversized queues cannot replace durable entries
+00:04 +106: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/result_queue_test.dart: stale file generations and oversized queues cannot replace durable entries
+00:04 +107: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/link_entry_test.dart: inbox retains one latest link, coalesces active links and permits reopening
+00:04 +108: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/result_queue_test.dart: failed persistence prevents transmission and concurrent enqueue preserves both reports
+00:04 +109: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/result_queue_test.dart: failed persistence prevents transmission and concurrent enqueue preserves both reports
+00:04 +110: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/result_queue_test.dart: failed persistence prevents transmission and concurrent enqueue preserves both reports
+00:04 +111: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/link_entry_test.dart: cold link establishes Home and prefills without resolving or starting capture (variant: TargetPlatform.android)
+00:04 +112: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/link_entry_test.dart: cold link establishes Home and prefills without resolving or starting capture (variant: TargetPlatform.android)
+00:04 +113: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/link_entry_test.dart: cold link establishes Home and prefills without resolving or starting capture (variant: TargetPlatform.android)
+00:04 +114: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/link_entry_test.dart: cold link establishes Home and prefills without resolving or starting capture (variant: TargetPlatform.android)
+00:04 +115: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/link_entry_test.dart: cold link establishes Home and prefills without resolving or starting capture (variant: TargetPlatform.android)
+00:05 +116: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/link_entry_test.dart: cold link establishes Home and prefills without resolving or starting capture (variant: TargetPlatform.android)
+00:05 +117: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +118: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +119: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +120: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +121: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +122: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +123: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +124: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +125: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:06 +126: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:06 +127: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/link_entry_test.dart: warm links coalesce until Back and a later delivery may reopen (variant: TargetPlatform.iOS)
+00:06 +128: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/protocol_test.dart: strict fixed identity, supported components and grant lifetime checked before run
+00:06 +129: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/playtest_page_test.dart: invalid credentials and mismatched snapshot never open a game
+00:06 +130: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/link_entry_test.dart: background links wait for resume and do not start network work (variant: TargetPlatform.android)
+00:06 +131: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/protocol_test.dart: grant binding and result acknowledgement cannot silently switch a version or payload
+00:06 +132: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/protocol_test.dart: grant binding and result acknowledgement cannot silently switch a version or payload
+00:06 +133: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/playtest_page_test.dart: actual gameplay queues one exact result and lost replies retry without replacing the run
+00:06 +134: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/playtest_page_test.dart: actual gameplay queues one exact result and lost replies retry without replacing the run
+00:06 +135: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/link_entry_test.dart: system links preserve scanner and manually entered PIN until returning Home (variant: TargetPlatform.android)
+00:06 +136: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/playtest_page_test.dart: failed local save blocks restart and exit until the same completion is saved
+00:06 +137: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/playtest_page_test.dart: failed local save blocks restart and exit until the same completion is saved
+00:06 +138: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/playtest_page_test.dart: failed local save blocks restart and exit until the same completion is saved
+00:07 +139: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/playtest_page_test.dart: failed local save blocks restart and exit until the same completion is saved
+00:07 +140: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/result_queue_test.dart: expiry and terminal rejection retain completion without credential; malformed ack stays pending
+00:07 +141: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:07 +142: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: leaving public detail during a grant request cannot open the cancelled run
+00:07 +143: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: leaving public detail during a grant request cannot open the cancelled run
+00:08 +144: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: leaving public detail during a grant request cannot open the cancelled run
+00:08 +145: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: leaving public detail during a grant request cannot open the cancelled run
+00:08 +146: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: leaving public detail during a grant request cannot open the cancelled run
+00:08 +147: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: leaving public detail during a grant request cannot open the cancelled run
+00:08 +148: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_test.dart: station requires static support and pauses player, hazards and room time
+00:08 +149: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:08 +150: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:08 +151: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:08 +152: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:08 +153: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:08 +154: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:08 +155: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:08 +156: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:08 +157: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:08 +158: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:08 +159: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:08 +160: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:08 +161: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:08 +162: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:08 +163: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:08 +164: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:08 +165: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:08 +166: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:08 +167: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:08 +168: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:08 +169: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:08 +170: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:08 +171: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:09 +172: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:09 +173: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:09 +174: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:09 +175: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:09 +176: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:09 +177: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:09 +178: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:09 +179: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:09 +180: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:09 +181: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:09 +182: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:09 +183: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:09 +184: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:09 +185: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:09 +186: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:09 +187: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/input/run_replay_test.dart: prism-crossing-approved-v1 still completes with its unchanged historical replay
+00:09 +188: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: fixed approved Prism snapshot retains its replay and reports only after actual goal
+00:09 +189: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: fixed approved Prism snapshot retains its replay and reports only after actual goal
+00:09 +190: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: fixed approved Prism snapshot retains its replay and reports only after actual goal
+00:09 +191: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: fixed approved Prism snapshot retains its replay and reports only after actual goal
+00:09 +192: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: fixed approved Prism snapshot retains its replay and reports only after actual goal
+00:09 +193: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/input/run_replay_test.dart: firstlight-quay fixed-tick replay reaches the exit at 30 fps with honest provenance
+00:09 +194: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/input/run_replay_test.dart: firstlight-quay fixed-tick replay reaches the exit at 30 fps with honest provenance
+00:09 +195: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/input/run_replay_test.dart: firstlight-quay fixed-tick replay reaches the exit at 30 fps with honest provenance
+00:09 +196: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/public_play/public_play_page_test.dart: hash mismatch or a hidden version never starts game; public browsing has empty and refresh states
+00:09 +197: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:10 +198: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:10 +199: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:10 +200: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:10 +201: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:10 +202: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:10 +203: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:10 +204: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:10 +205: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:10 +206: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:10 +207: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:10 +208: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:10 +209: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:10 +210: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:10 +211: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:10 +212: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:10 +213: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:10 +214: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:10 +215: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:10 +216: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:10 +217: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:10 +218: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:10 +219: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:10 +220: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +221: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +222: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +223: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +224: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +225: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +226: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +227: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +228: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +229: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +230: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +231: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +232: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +233: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +234: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +235: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +236: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +237: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +238: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +239: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +240: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +241: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +242: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +243: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +244: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +245: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +246: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +247: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +248: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +249: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +250: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +251: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +252: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +253: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +254: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +255: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:11 +256: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/world/folding_bridge_test.dart: left bridge locks throughout its lowered input range
+00:11 +257: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 640px station keeps the live object and control visible
+00:11 +258: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 640px station keeps the live object and control visible
+00:12 +259: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 568px station keeps the live object and control visible
+00:12 +260: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 568px station keeps the live object and control visible
+00:12 +261: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 568px station keeps the live object and control visible
+00:12 +262: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 568px station keeps the live object and control visible
+00:12 +263: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 568px station keeps the live object and control visible
+00:12 +264: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 568px station keeps the live object and control visible
+00:12 +265: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 568px station keeps the live object and control visible
+00:12 +266: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 568px station keeps the live object and control visible
+00:12 +267: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+00:13 +268: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+00:13 +269: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+00:13 +270: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+00:14 +271: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+00:14 +272: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+00:14 +273: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+00:14 +274: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+00:14 +275: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+00:14 +276: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+00:14 +277: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+00:14 +278: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+00:14 +279: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+00:14 +280: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+00:14 +281: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+00:14 +282: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+00:14 +283: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+00:14 +284: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+00:14 +285: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+00:14 +286: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+00:14 +287: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+00:14 +288: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+00:14 +289: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+00:14 +290: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+00:14 +291: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+00:15 +292: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/audio/audio_lifecycle_test.dart: station is constructed only after stop; kept input sounds only after returning
+00:15 +293: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/audio/audio_lifecycle_test.dart: station is constructed only after stop; kept input sounds only after returning
+00:15 +294: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/audio/audio_lifecycle_test.dart: station is constructed only after stop; kept input sounds only after returning
+00:15 +295: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/audio/audio_lifecycle_test.dart: station is constructed only after stop; kept input sounds only after returning
+00:15 +296: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/audio/audio_lifecycle_test.dart: station is constructed only after stop; kept input sounds only after returning
+00:15 +297: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/audio/audio_lifecycle_test.dart: station is constructed only after stop; kept input sounds only after returning
+00:15 +298: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/audio/audio_lifecycle_test.dart: station is constructed only after stop; kept input sounds only after returning
+00:15 +299: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/audio/audio_lifecycle_test.dart: station is constructed only after stop; kept input sounds only after returning
+00:15 +300: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/audio/audio_lifecycle_test.dart: station is constructed only after stop; kept input sounds only after returning
+00:15 +301: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/audio/audio_lifecycle_test.dart: station is constructed only after stop; kept input sounds only after returning
+00:15 +302: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/audio/audio_lifecycle_test.dart: station is constructed only after stop; kept input sounds only after returning
+00:15 +303: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/audio/audio_lifecycle_test.dart: station is constructed only after stop; kept input sounds only after returning
+00:15 +304: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/audio/audio_lifecycle_test.dart: station is constructed only after stop; kept input sounds only after returning
+00:15 +305: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/audio/audio_lifecycle_test.dart: station is constructed only after stop; kept input sounds only after returning
+00:15 +306: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/audio/audio_lifecycle_test.dart: station is constructed only after stop; kept input sounds only after returning
+00:15 +307: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/audio/audio_lifecycle_test.dart: station is constructed only after stop; kept input sounds only after returning
+00:15 +308: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/audio/audio_lifecycle_test.dart: station is constructed only after stop; kept input sounds only after returning
+00:15 +309: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/audio/audio_lifecycle_test.dart: stop failure keeps station and microphone entry unavailable
+00:16 +310: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
+00:16 +311: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
+00:16 +312: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
+00:16 +313: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
+00:16 +314: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/audio/audio_lifecycle_test.dart: settings waits for stop before calibration access and persists independent audio controls
+00:16 +315: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/audio/audio_lifecycle_test.dart: settings waits for stop before calibration access and persists independent audio controls
+00:16 +316: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/audio/audio_lifecycle_test.dart: settings waits for stop before calibration access and persists independent audio controls
+00:16 +317: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/audio/audio_lifecycle_test.dart: settings waits for stop before calibration access and persists independent audio controls
+00:16 +318: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/audio/audio_lifecycle_test.dart: settings waits for stop before calibration access and persists independent audio controls
+00:16 +319: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/level_v2_screen_test.dart: a locked folding bridge replaces the tilt action with a crossing cue until Retry
+00:16 +320: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/level_v2_screen_test.dart: a locked folding bridge replaces the tilt action with a crossing cue until Retry
+00:16 +321: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/level_v2_screen_test.dart: a locked folding bridge replaces the tilt action with a crossing cue until Retry
+00:16 +322: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/level_v2_screen_test.dart: a locked folding bridge replaces the tilt action with a crossing cue until Retry
+00:16 +323: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/level_v2_screen_test.dart: a locked folding bridge replaces the tilt action with a crossing cue until Retry
+00:16 +324: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/level_v2_screen_test.dart: a locked folding bridge replaces the tilt action with a crossing cue until Retry
+00:17 +325: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:17 +326: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
+00:18 +327: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
+00:18 +328: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
+00:18 +329: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
+00:18 +330: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
+00:18 +331: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
+00:18 +332: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
+00:18 +333: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
+00:18 +334: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
+00:18 +335: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
+00:19 +336: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
+00:19 +337: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
+00:19 +338: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
+00:19 +339: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
+00:19 +340: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/level_v2_screen_test.dart: bundled workshop bytes retain browser export identity and finish through the game surface
+00:19 +341: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/level_v2_screen_test.dart: equivalent slider drives a mechanism without moving or jumping and pause clears it
+00:19 +342: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/level_v2_screen_test.dart: folding equivalent controls preserves held input and the visible stop action clears it
+00:19 +343: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/level_v2_screen_test.dart: tap-to-hold is explicit, changes direction, releases on pause and can finish with touch semantics
+00:20 +344: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/gameplay/level_v2_screen_test.dart: landscape floor and traveller remain above the physical control overlay
+00:20 +345: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/homeward_light_test.dart: Wind and Colour traverses the colour-gated updraft and stepped ridge: native
+00:20 +346: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/beacon_relay_test.dart: Prism Observatory completes separate heading and relative-turn stations for every input origin
+00:20 +347: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/beacon_relay_test.dart: Prism Observatory completes separate heading and relative-turn stations for every input origin
+00:20 +348: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/beacon_relay_test.dart: Prism Observatory completes separate heading and relative-turn stations for every input origin
+00:20 +349: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/beacon_relay_test.dart: Prism Observatory completes separate heading and relative-turn stations for every input origin
+00:20 +350: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/device_laboratories_test.dart: all four laboratories complete with each normalized input origin
+00:20 +351: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/device_laboratories_test.dart: all four laboratories complete with each normalized input origin
+00:20 +352: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/device_laboratories_test.dart: all four laboratories complete with each normalized input origin
+00:20 +353: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/device_laboratories_test.dart: all four laboratories complete with each normalized input origin
+00:20 +354: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/device_laboratories_test.dart: all four laboratories complete with each normalized input origin
+00:20 +355: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/device_laboratories_test.dart: all four laboratories complete with each normalized input origin
+00:20 +356: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/device_laboratories_test.dart: all four laboratories complete with each normalized input origin
+00:20 +357: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/device_laboratories_test.dart: all four laboratories complete with each normalized input origin
+00:20 +358: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/device_laboratories_test.dart: all four laboratories complete with each normalized input origin
+00:20 +359: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/device_laboratories_test.dart: all four laboratories complete with each normalized input origin
+00:20 +360: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/device_laboratories_test.dart: all four laboratories complete with each normalized input origin
+00:20 +361: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/device_laboratories_test.dart: all four laboratories complete with each normalized input origin
+00:20 +362: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/device_laboratories_test.dart: all four laboratories complete with each normalized input origin
+00:20 +363: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/device_laboratories_test.dart: all four laboratories complete with each normalized input origin
+00:20 +364: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/device_laboratories_test.dart: all four laboratories complete with each normalized input origin
+00:20 +365: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/device_laboratories_test.dart: all four laboratories complete with each normalized input origin
+00:20 +366: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/device_laboratories_test.dart: all four laboratories complete with each normalized input origin
+00:20 +367: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/device_laboratories_test.dart: all four laboratories complete with each normalized input origin
+00:20 +368: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/device_laboratories_test.dart: all four laboratories complete with each normalized input origin
+00:20 +369: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/device_laboratories_test.dart: all four laboratories complete with each normalized input origin
+00:20 +370: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/device_laboratories_test.dart: all four laboratories complete with each normalized input origin
+00:20 +371: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/device_laboratories_test.dart: all four laboratories complete with each normalized input origin
+00:20 +372: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/north_gardens_test.dart: North Garden authored lantern restores its opened gate after a real thorn death
+00:20 +373: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/homeward_light_test.dart: Wind and Colour rejects a missing/wrong/unsaturated colour before any updraft
+00:20 +374: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/homeward_light_test.dart: Wind and Colour rejects a missing/wrong/unsaturated colour before any updraft
+00:20 +375: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/homeward_light_test.dart: Wind and Colour rejects a missing/wrong/unsaturated colour before any updraft
+00:20 +376: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/homeward_light_test.dart: Wind and Colour rejects a missing/wrong/unsaturated colour before any updraft
+00:20 +377: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/north_gardens_test.dart: each normalized origin opens the north route and all three bearings in order
+00:20 +378: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/north_gardens_test.dart: each normalized origin opens the north route and all three bearings in order
+00:20 +379: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/north_gardens_test.dart: each normalized origin opens the north route and all three bearings in order
+00:20 +380: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/north_gardens_test.dart: each normalized origin opens the north route and all three bearings in order
+00:20 +381: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/north_gardens_test.dart: each normalized origin opens the north route and all three bearings in order
+00:20 +382: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/homeward_light_test.dart: Needle Walk cannot bypass heading or the separate prism with wrong input
+00:20 +383: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/north_gardens_test.dart: Three Bearings rejects the wrong/weak direction and leaves a return route to the first lantern
+00:21 +384: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/homeward_light_test.dart: Needle Walk cannot jump an uncharged bridge, and expiry can be recharged safely
+00:21 +385: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/homeward_light_test.dart: Needle Walk cannot jump an uncharged bridge, and expiry can be recharged safely
+00:21 +386: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/homeward_light_test.dart: Resonant Isles needs two spaced beats before tilt can move the rail
+00:21 +387: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/homeward_light_test.dart: Resonant Isles restores the rhythm but requires positioning after a missed launch
+00:21 +388: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/homeward_light_test.dart: Homeward Light cannot reach its first high station without upward tilt
+00:21 +389: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/homeward_light_test.dart: Every later Homeward station remains a necessary prerequisite after earlier successes
+00:21 +390: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/homeward_light_test.dart: Homeward final lantern preserves every completed station for a real gap retry
+00:21 +391: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/echo_theatre_test.dart: every chapter-three entrance remains blocked without its required sensor result
+00:21 +392: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: (setUpAll)
+00:21 +392: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/echo_theatre_test.dart: all four normalized origins complete the four distinct microphone/camera routes
+00:21 +393: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/prism_crossing_test.dart: the river itself requires the folding bridge without an extra gate
+00:21 +394: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/prism_crossing_test.dart: the river itself requires the folding bridge without an extra gate
+00:21 +395: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:22 +396: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:22 +397: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:22 +398: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:22 +399: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:22 +400: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:22 +401: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:22 +402: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:22 +403: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:22 +404: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:22 +405: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:22 +406: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:22 +407: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:22 +408: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:22 +409: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:22 +410: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:22 +411: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:22 +412: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:22 +413: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:23 +414: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:23 +415: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:23 +416: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:23 +417: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:23 +418: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:23 +419: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:23 +420: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:23 +421: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:23 +422: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:23 +423: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:23 +424: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:23 +425: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:23 +426: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:23 +427: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:23 +428: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:23 +429: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:24 +430: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:24 +431: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:24 +432: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/levels/level_document_v2_test.dart: every component valid/invalid fixture and shared mutation agrees with TypeScript rejection codes
+00:24 +433: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/levels/level_document_v2_test.dart: every component valid/invalid fixture and shared mutation agrees with TypeScript rejection codes
+00:24 +434: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/levels/level_document_v2_test.dart: every component valid/invalid fixture and shared mutation agrees with TypeScript rejection codes
+00:24 +435: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: all chapter tabs and independent experiments are reachable in a fresh journey
+00:24 +436: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: all chapter tabs and independent experiments are reachable in a fresh journey
+00:24 +437: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: all chapter tabs and independent experiments are reachable in a fresh journey
+00:24 +438: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: all chapter tabs and independent experiments are reachable in a fresh journey
+00:24 +439: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: all chapter tabs and independent experiments are reachable in a fresh journey
+00:25 +440: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: all chapter tabs and independent experiments are reachable in a fresh journey
+00:25 +441: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: all chapter tabs and independent experiments are reachable in a fresh journey
+00:25 +442: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: all chapter tabs and independent experiments are reachable in a fresh journey
+00:25 +443: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: all chapter tabs and independent experiments are reachable in a fresh journey
+00:25 +444: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: all chapter tabs and independent experiments are reachable in a fresh journey
+00:25 +445: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: all chapter tabs and independent experiments are reachable in a fresh journey
+00:25 +446: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: all chapter tabs and independent experiments are reachable in a fresh journey
+00:25 +447: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: all chapter tabs and independent experiments are reachable in a fresh journey
+00:25 +448: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: all chapter tabs and independent experiments are reachable in a fresh journey
+00:25 +449: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: all chapter tabs and independent experiments are reachable in a fresh journey
+00:25 +450: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: small landscape supports briefing, explicit reset cancellation and visible save failure
+00:25 +451: /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/campaign/campaign_widget_test.dart: (tearDownAll)
+00:25 +451: All tests passed!

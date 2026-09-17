@@ -1,0 +1,308 @@
+
+generator client {
+  provider = "prisma-client"
+  output = "../src/generated/prisma"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String    @id
+  name          String
+  email         String
+  emailVerified Boolean   @default(false) @map("email_verified")
+  image         String?
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  sessions      Session[]
+  accounts      Account[]
+  drafts        Draft[]
+  authorProfile AuthorProfile?
+  communityReports CommunityReport[]
+
+  @@unique([email])
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime @map("expires_at")
+  token     String
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  ipAddress String? @map("ip_address")
+  userAgent String? @map("user_agent")
+  userId    String @map("user_id")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([token])
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String @map("account_id")
+  providerId            String @map("provider_id")
+  userId                String @map("user_id")
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String? @map("access_token")
+  refreshToken          String? @map("refresh_token")
+  idToken               String? @map("id_token")
+  accessTokenExpiresAt  DateTime? @map("access_token_expires_at")
+  refreshTokenExpiresAt DateTime? @map("refresh_token_expires_at")
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now()) @map("created_at")
+  updatedAt             DateTime  @updatedAt @map("updated_at")
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime @map("expires_at")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+model RateLimit {
+  id          String @id
+  key         String
+  count       Int
+  lastRequest BigInt @map("last_request")
+
+  @@unique([key])
+  @@map("rate_limit")
+}
+
+model Draft {
+  id String @id @default(uuid()) @db.Uuid
+  ownerId String @map("owner_id")
+  owner User @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  createKey String @map("create_key") @db.Uuid
+  title String @db.VarChar(80)
+  document Json
+  contentHash String @map("content_hash") @db.Char(64)
+  schemaVersion Int @map("schema_version")
+  revision Int @default(1)
+  archivedAt DateTime? @map("archived_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  snapshots PlaytestSnapshot[]
+  playtests PlaytestSession[]
+  publication Publication?
+
+  @@unique([ownerId, createKey])
+  @@index([ownerId, archivedAt, createdAt, id])
+  @@map("draft")
+}
+
+model PlaytestSnapshot {
+  id String @id @default(uuid()) @db.Uuid
+  draftId String @map("draft_id") @db.Uuid
+  draft Draft @relation(fields: [draftId], references: [id], onDelete: Cascade)
+  draftRevision Int @map("draft_revision")
+  title String @db.VarChar(80)
+  document Json
+  contentHash String @map("content_hash") @db.Char(64)
+  schemaVersion Int @map("schema_version")
+  rulesVersion String @map("rules_version") @db.VarChar(40)
+  assetPackId String @map("asset_pack_id") @db.VarChar(80)
+  createdAt DateTime @default(now()) @map("created_at")
+  sessions PlaytestSession[]
+  publicationVersions PublicationVersion[]
+
+  @@unique([draftId, draftRevision])
+  @@unique([id, draftId])
+  @@map("playtest_snapshot")
+}
+
+model PlaytestSession {
+  id String @id @default(uuid()) @db.Uuid
+  draftId String @map("draft_id") @db.Uuid
+  draft Draft @relation(fields: [draftId], references: [id], onDelete: Cascade)
+  snapshotId String @map("snapshot_id") @db.Uuid
+  snapshot PlaytestSnapshot @relation(fields: [snapshotId, draftId], references: [id, draftId], onDelete: Cascade)
+  requestId String @map("request_id") @db.Uuid
+  tokenHash String @unique @map("token_hash") @db.Char(64)
+  pinLookup String? @unique @map("pin_lookup") @db.Char(64)
+  createdAt DateTime @default(now()) @map("created_at")
+  expiresAt DateTime @map("expires_at")
+  revokedAt DateTime? @map("revoked_at")
+  resultGrants PlaytestResultGrant[]
+
+  @@unique([draftId, requestId])
+  @@index([draftId, createdAt, id])
+  @@index([expiresAt])
+  @@map("playtest_session")
+}
+
+model PlaytestResultGrant {
+  id String @id @default(uuid()) @db.Uuid
+  sessionId String @map("session_id") @db.Uuid
+  session PlaytestSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  tokenHash String @unique @map("token_hash") @db.Char(64)
+  createdAt DateTime @default(now()) @map("created_at")
+  expiresAt DateTime @map("expires_at")
+  results PlaytestResult[]
+
+  @@index([sessionId])
+  @@map("playtest_result_grant")
+}
+
+model PlaytestResult {
+  id String @id @default(uuid()) @db.Uuid
+  grantId String @map("grant_id") @db.Uuid
+  grant PlaytestResultGrant @relation(fields: [grantId], references: [id], onDelete: Cascade)
+  clientResultId String @map("client_result_id") @db.Uuid
+  report Json
+  reportHash String @map("report_hash") @db.Char(64)
+  receivedAt DateTime @default(now()) @map("received_at")
+
+  @@unique([grantId, clientResultId])
+  @@index([receivedAt, id])
+  @@map("playtest_result")
+}
+
+model PlaytestThrottle {
+  key String @db.Char(64)
+  windowStart DateTime @map("window_start")
+  count Int
+  expiresAt DateTime @map("expires_at")
+
+  @@id([key, windowStart])
+  @@index([expiresAt])
+  @@map("playtest_throttle")
+}
+
+model AuthorProfile {
+  id String @id @default(uuid()) @db.Uuid
+  userId String @unique @map("user_id")
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  displayName String @map("display_name") @db.VarChar(60)
+  bio String @db.VarChar(600)
+  revision Int @default(1)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  publications Publication[]
+  @@map("author_profile")
+}
+
+model Publication {
+  id String @id @default(uuid()) @db.Uuid
+  draftId String @unique @map("draft_id") @db.Uuid
+  draft Draft @relation(fields: [draftId], references: [id], onDelete: Cascade)
+  authorId String @map("author_id") @db.Uuid
+  author AuthorProfile @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  currentVersionId String? @map("current_version_id") @db.Uuid
+  currentVersion PublicationVersion? @relation("CurrentVersion", fields: [currentVersionId, id], references: [id, publicationId], onDelete: NoAction, onUpdate: NoAction)
+  revision Int @default(1)
+  hiddenAt DateTime? @map("hidden_at")
+  blockedAt DateTime? @map("blocked_at")
+  blockedReason String? @map("blocked_reason") @db.VarChar(1000)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  versions PublicationVersion[] @relation("Submissions")
+  events PublicationEvent[]
+  reports CommunityReport[]
+  @@unique([id, draftId])
+  @@index([authorId, createdAt, id])
+  @@map("publication")
+}
+
+model PublicationVersion {
+  id String @id @default(uuid()) @db.Uuid
+  publicationId String @map("publication_id") @db.Uuid
+  draftId String @map("draft_id") @db.Uuid
+  publication Publication @relation("Submissions", fields: [publicationId, draftId], references: [id, draftId], onDelete: Cascade)
+  snapshotId String @map("snapshot_id") @db.Uuid
+  snapshot PlaytestSnapshot @relation(fields: [snapshotId, draftId], references: [id, draftId], onDelete: Cascade)
+  number Int
+  requestId String @map("request_id") @db.Uuid
+  requestHash String @map("request_hash") @db.Char(64)
+  description String @db.VarChar(1200)
+  difficulty String @db.VarChar(20)
+  sources String[]
+  status String @default("pending") @db.VarChar(20)
+  createdAt DateTime @default(now()) @map("created_at")
+  reviewedAt DateTime? @map("reviewed_at")
+  reviewerId String? @map("reviewer_id")
+  reviewReason String? @map("review_reason") @db.VarChar(1000)
+  currentFor Publication[] @relation("CurrentVersion")
+  reports CommunityReport[]
+  playGrants PublicationPlayGrant[]
+  @@unique([id, publicationId])
+  @@unique([publicationId, number])
+  @@unique([publicationId, requestId])
+  @@index([status, createdAt, id])
+  @@map("publication_version")
+}
+
+model PublicationPlayGrant {
+  id String @id @default(uuid()) @db.Uuid
+  publicationId String @map("publication_id") @db.Uuid
+  versionId String @map("version_id") @db.Uuid
+  version PublicationVersion @relation(fields: [versionId, publicationId], references: [id, publicationId], onDelete: Cascade)
+  tokenHash String @unique @map("token_hash") @db.Char(64)
+  createdAt DateTime @default(now()) @map("created_at")
+  expiresAt DateTime @map("expires_at")
+  results PublicationPlayResult[]
+  @@index([versionId, expiresAt])
+  @@map("publication_play_grant")
+}
+
+model PublicationPlayResult {
+  id String @id @default(uuid()) @db.Uuid
+  grantId String @map("grant_id") @db.Uuid
+  grant PublicationPlayGrant @relation(fields: [grantId], references: [id], onDelete: Cascade)
+  clientResultId String @map("client_result_id") @db.Uuid
+  report Json
+  reportHash String @map("report_hash") @db.Char(64)
+  receivedAt DateTime @default(now()) @map("received_at")
+  @@unique([grantId, clientResultId])
+  @@index([receivedAt, id])
+  @@map("publication_play_result")
+}
+
+model PublicationEvent {
+  id String @id @default(uuid()) @db.Uuid
+  publicationId String @map("publication_id") @db.Uuid
+  publication Publication @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+  actorId String @map("actor_id")
+  action String @db.VarChar(30)
+  versionNumber Int? @map("version_number")
+  reason String @db.VarChar(1000)
+  createdAt DateTime @default(now()) @map("created_at")
+  @@index([publicationId, createdAt, id])
+  @@map("publication_event")
+}
+
+model CommunityReport {
+  id String @id @default(uuid()) @db.Uuid
+  publicationId String @map("publication_id") @db.Uuid
+  publication Publication @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+  versionId String @map("version_id") @db.Uuid
+  version PublicationVersion @relation(fields: [versionId, publicationId], references: [id, publicationId], onDelete: Cascade)
+  reporterId String @map("reporter_id")
+  reporter User @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+  category String @db.VarChar(30)
+  details String @db.VarChar(1000)
+  status String @default("open") @db.VarChar(20)
+  createdAt DateTime @default(now()) @map("created_at")
+  resolvedAt DateTime? @map("resolved_at")
+  resolverId String? @map("resolver_id")
+  resolution String? @db.VarChar(1000)
+  @@unique([reporterId, versionId])
+  @@index([status, createdAt, id])
+  @@map("community_report")
+}

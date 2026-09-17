@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Swaybound · 机关审阅台</title>
+    <link rel="stylesheet" href="assets/mechanism-review/review.css" />
+    <link rel="stylesheet" href="assets/mechanism-review/round-two.css" />
+    <script defer src="assets/mechanism-review/catalogue.js"></script>
+    <script defer src="assets/mechanism-review/capture.js"></script>
+    <script defer src="assets/mechanism-review/proposals.js"></script>
+    <script defer src="assets/mechanism-review/review.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="brand">
+        <span class="fold-mark" aria-hidden="true"></span>SWAYBOUND
+        <span>纸艺剧场 · 本地审阅</span>
+      </div>
+      <div class="headline">
+        <div>
+          <h1>机关审阅台</h1>
+          <p class="lede">先看它如何变化，再选你想要的改法。</p>
+        </div>
+        <button id="summary-open" class="primary">
+          汇总我的意见 <span id="selection-count">0 / 19</span>
+        </button>
+      </div>
+      <p class="intro">
+        每项包含当前画面、逐项审阅和两套带图提案，共 38
+        张示意图。点图可放大比较操作前后；方案和补充意见会保存在本浏览器。
+      </p>
+      <div class="provenance">
+        <span class="dot"></span>当前游戏渲染 · 专用展示场景 · 模拟输入
+        <span class="divider">/</span> 下方方案均待你选择，尚未实现
+      </div>
+      <p class="diagram-guide">
+        提案图从左向右阅读：初始状态 →
+        操作后的结果。箭头提示运动方向，金色锁扣表示固定；示意图不代表已完成的游戏画面。
+      </p>
+      <a class="round-update" href="SWAYBOUND_MECHANISM_REVIEW_ROUND_TWO.html">
+        查看第二轮回应：让手机动作与机关外形对应起来 →
+        <small
+          >已收录你的 19 项意见，附 8
+          张新示意图；本页继续保留上一轮画面与记录。</small
+        >
+      </a>
+    </header>
+
+    <nav class="filter-bar" aria-label="筛选机关">
+      <div id="filters" class="filters"></div>
+      <label class="search-label"
+        ><span class="sr-only">搜索机关、传感器或关卡</span
+        ><input
+          id="search"
+          type="search"
+          placeholder="搜索机关 / 传感器 / 关卡"
+      /></label>
+    </nav>
+    <main>
+      <div class="list-heading">
+        <p id="showing">19 类机关</p>
+        <span>编号固定，讨论时可以直接说「M09 选 B」</span>
+      </div>
+      <div id="mechanisms" class="mechanism-grid"></div>
+      <p id="no-results" hidden>没有匹配的机关，试试其他名称或传感器。</p>
+      <noscript><p>请启用 JavaScript 查看状态预览和方案选择。</p></noscript>
+    </main>
+
+    <footer>
+      本页覆盖目录中的全部 19
+      类机关。起点、终点、存档灯与四向尖刺属于基础元件，未计入本次机关方案。<br />上方状态预览来自当前实现；A/B
+      示意图为待选设计。此页不代表真机传感器验收。
+    </footer>
+
+    <dialog id="preview-dialog" aria-labelledby="preview-title">
+      <header class="dialog-head">
+        <h2 id="preview-title"></h2>
+        <button class="close-dialog" aria-label="关闭放大预览">×</button>
+      </header>
+      <div id="preview-content"></div>
+    </dialog>
+
+    <dialog id="proposal-dialog" aria-labelledby="proposal-title">
+      <header class="dialog-head">
+        <h2 id="proposal-title"></h2>
+        <button class="close-dialog" aria-label="关闭方案示意图">×</button>
+      </header>
+      <p class="proposal-notice">
+        设计提案 · 尚未实现 · 切换图片不会改变你的选择
+      </p>
+      <nav
+        id="proposal-tabs"
+        class="proposal-tabs"
+        aria-label="比较本机关的方案"
+      ></nav>
+      <div id="proposal-content"></div>
+    </dialog>
+
+    <dialog id="summary-dialog" aria-labelledby="summary-title">
+      <header class="dialog-head">
+        <h2 id="summary-title">我的修改意见</h2>
+        <button class="close-dialog" aria-label="关闭意见清单">×</button>
+      </header>
+      <p>复制清单发回对话即可。这里的选择只记录意见，不会修改游戏。</p>
+      <label for="summary-text" class="sr-only">可复制的修改意见</label
+      ><textarea id="summary-text" readonly rows="16"></textarea>
+      <div class="summary-actions">
+        <button id="copy-summary" class="primary">复制清单</button
+        ><button id="download-summary">下载 Markdown</button
+        ><span id="copy-result" role="status"></span>
+      </div>
+    </dialog>
+    <p id="storage-status" role="status" class="storage-status" hidden></p>
+  </body>
+</html>

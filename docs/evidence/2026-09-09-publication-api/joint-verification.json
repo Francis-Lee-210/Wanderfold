@@ -1,0 +1,96 @@
+{
+  "dateLocal": "2026-09-09",
+  "timeZone": "Pacific/Auckland",
+  "scope": "Local integration; simulators, real local API/PostgreSQL and synthetic/replay/equivalent input only.",
+  "baseCommit": "e7bee5640daa359157b6be25b047870ed14091a8",
+  "productionSourceSha256": "cfa00fe6237f9cb8f3307aead98012d1a331856f235d1c2de8afa22657ad6354",
+  "productionSourceManifest": "joint-source-sha256.json",
+  "freshSource": {
+    "method": "git checkout-index into one source-only directory; no dependencies, builds, environment files or private configuration copied",
+    "node": "24.20.0",
+    "npm": "11.19.0",
+    "flutter": "3.47.2",
+    "dart": "3.13.2",
+    "npmCiOffline": "passed",
+    "pubGetOffline": "passed",
+    "npmRunCheck": {
+      "status": "passed",
+      "webTests": 80,
+      "apiUnitTests": 6,
+      "contractTests": 30,
+      "lintTypesGeneratorsBuilds": "passed"
+    },
+    "flutterAnalyze": "passed: no issues",
+    "initialFlutterSuite": {
+      "passed": 394,
+      "failed": 2,
+      "reason": "Campaign widget fixtures left native audio enabled without a registered test platform while awaiting route exit."
+    },
+    "correction": "Test-only campaign preferences fixture disables music/effects consistently through the mounted route; original completion/progression assertions retained. Copied corrected indexed fixture into the same source-only directory; did not reinstall dependencies or rebuild native apps.",
+    "finalFlutterSuite": {
+      "passed": 396,
+      "failed": 0,
+      "elapsedSeconds": 23
+    }
+  },
+  "native": {
+    "ios": {
+      "build": "passed",
+      "xcodeSeconds": 19.6,
+      "install": "passed over existing app data",
+      "launchPid": 6345,
+      "device": "iPhone 16e / iOS 26.3 Simulator",
+      "udid": "AD6D9C31-ED62-4BF8-AE35-FFCE7D839D49",
+      "bundleId": "nz.ac.auckland.cs734.swaybound",
+      "executableSha256": "aca1acf39fe4b05ddf3ab53f195af2747db8873a075d877f14464ce6df6449fc",
+      "actualInteraction": "Fixed public link, validated 925-tick replay, normal game-loop completion, server receipt, exit to details/home/settings; no audio-stop error observed."
+    },
+    "android": {
+      "build": "passed",
+      "gradleSeconds": 75.9,
+      "install": "passed over existing app data",
+      "launch": "passed",
+      "device": "Swaybound_API_36 / emulator-5554",
+      "applicationId": "nz.ac.auckland.cs734.journalocracy_mobile",
+      "apkSha256": "c6038679ab220b2cfc99dc33cd42d18b0fa2da3819ef0fde4e3c53ad78ad9722",
+      "actualInteraction": "System public link opened and verified the same Prism version; native Settings showed volume 70 with music/effects enabled. No final Android public completion claim.",
+      "audioOutput": "AVD started with -no-audio; audible playback not measured."
+    },
+    "personalXcodeProject": {
+      "sha256": "2fe6b2c25344c660c1f229837775097e2cb6ca9e04bacbdf7661f15028b061c7",
+      "unchanged": true,
+      "excludedFromCommit": true,
+      "note": "Native iOS build uses the preserved personal identity file. The fresh-source analyzer/tests use the tracked project file; physical signing not attempted."
+    }
+  },
+  "publicJourney": {
+    "publicationId": "aaa39541-7bae-4fe8-8305-5be0c062bb48",
+    "versionNumber": 1,
+    "snapshotId": "e1b846d0-0309-401d-a25a-b5fb1cf481f5",
+    "contentHash": "ec733d39aa0b13e8cd640f7a357a39fe1d0c8361d87382d87c22b35b5269a350",
+    "resultId": "a81d05b7-d1cb-4ee4-9173-9af9e5c37181",
+    "attempts": 1,
+    "durationMs": 7708,
+    "movementOrigin": "replay",
+    "worldOrigins": [
+      "replay"
+    ],
+    "clientClaimed": true,
+    "ownerApiAndBrowser": "matching received result observed; owner projection contains no play grant/token"
+  },
+  "otherRequiredEvidence": {
+    "realPostgresIntegration": "43 passed in the prior API milestone; not rerun solely for final mobile integration",
+    "privateBackupRestore": "19 tables restored in disposable database and cleaned; see local-backup-restore.json",
+    "campaign": "16 story + 4 device labs; editor save/export and actual native interaction in ../2026-09-09-campaign/",
+    "referenceCards": "Five full cards rendered and inspected in Web; actual Dart RGB/luminance extractor results retained; no print/camera acceptance."
+  },
+  "deferred": [
+    "Physical sensor acquisition, permission prompts and comfort",
+    "Real camera QR/card scan",
+    "Physical-device performance and audible speaker/headphone balance",
+    "Actual microphone isolation and gapless platform playback",
+    "Physical installation/signing",
+    "Public-network, PR and deployment acceptance"
+  ],
+  "changesAfterNativeBuild": "Only campaign test-fixture correction, documentation, evidence and generated-output ignore rules; manifest confirms no production-source changes."
+}

@@ -1,0 +1,208 @@
+import { randomBytes, randomUUID } from 'node:crypto'
+import { mkdtemp, readFile, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import type { InjectOptions } from 'fastify'
+import { buildApp } from '../../src/app.js'
+import { readConfig } from '../../src/config.js'
+import { createServices } from '../../src/services.js'
+
+const password = 'Fictional-local-account-734!'
+const run = randomUUID()
+const ipPrefix = `127.${randomBytes(1)[0]}.${randomBytes(1)[0]}`
+let address = 1
+let app: ReturnType<typeof buildApp>
+let services: ReturnType<typeof createServices>
+let directory: string
+let document: Record<string, unknown>
+const createdUsers: string[] = []
+interface Client { email: string; id: string; ip: string; cookie?: string }
+
+function request(client: Client, method: InjectOptions['method'], url: string, payload?: unknown, extraHeaders: Record<string, string> = {}) {
+  return app.inject({ method, url, ...(payload === undefined ? {} : { payload: JSON.stringify(payload) }), remoteAddress: client.ip, headers: {
+    host: '127.0.0.1:3000', origin: services.config.webOrigin, 'content-type': 'application/json', ...(client.cookie ? { cookie: client.cookie } : {}), ...extraHeaders,
+  } })
+}
+
+async function signIn(client: Client, value = password) {
+  const response = await request(client, 'POST', '/api/auth/sign-in/email', { email: client.email, password: value })
+  if (response.statusCode === 200) {
+    const cookies = response.headers['set-cookie']
+    client.cookie = (Array.isArray(cookies) ? cookies : [cookies ?? '']).map((cookie) => cookie.split(';')[0]).join('; ')
+  }
+  return response
+}
+
+async function register(name: string, verify = true): Promise<Client> {
+  const client = { email: `${name}-${run}@swaybound.test`, id: '', ip: `${ipPrefix}.${address++}` }
+  const signup = await request(client, 'POST', '/api/auth/sign-up/email', { name, email: client.email, password, callbackURL: services.config.webOrigin })
+  expect(signup.statusCode).toBe(200)
+  client.id = signup.json().user.id
+  createdUsers.push(client.id)
+  expect(signup.json().token).toBeNull()
+  await services.mail.flush()
+  if (verify) {
+    const mail = (await services.mail.list()).find((mail) => mail.to === client.email && mail.subject.startsWith('Verify'))!
+    expect(mail).toBeDefined()
+    const url = new URL(mail.url)
+    const verified = await request(client, 'GET', url.pathname + url.search)
+    expect([200, 302]).toContain(verified.statusCode)
+    expect((await signIn(client)).statusCode).toBe(200)
+  }
+  return client
+}
+
+beforeAll(async () => {
+  const config = readConfig()
+  if (new URL(config.databaseUrl).pathname !== '/swaybound_test') throw new Error('Use npm run test:integration with the dedicated test database')
+  directory = await mkdtemp(join(tmpdir(), 'swaybound-api-integration-'))
+  services = createServices({ ...config, mailDirectory: directory })
+  app = buildApp({}, services)
+  await app.ready()
+  document = JSON.parse(await readFile('../../docs/evidence/2026-09-08-editor/authored-map.v2.json', 'utf8'))
+})
+
+afterAll(async () => {
+  if (services) await services.database.user.deleteMany({ where: { id: { in: createdUsers }, email: { endsWith: `-${run}@swaybound.test` } } })
+  if (app) await app.close()
+  if (directory) await rm(directory, { recursive: true, force: true })
+})
+
+describe('real Better Auth / PostgreSQL / authoring transactions', () => {
+  let alice: Client
+  let bob: Client
+  let draftId: string
+
+  it('rejects a stale account precondition before creating, reading or modifying any project', async () => {
+    const owner = await register('tab-owner')
+    const switched = await register('tab-switched')
+    const created = await request(owner, 'POST', '/api/v1/drafts', { requestId: randomUUID(), document }, { 'x-swaybound-account': owner.id })
+    expect(created.statusCode).toBe(201)
+    const header = { 'x-swaybound-account': owner.id }
+    for (const response of [
+      await request(switched, 'POST', '/api/v1/drafts', { requestId: randomUUID(), document }, header),
+      await request(switched, 'GET', '/api/v1/drafts', undefined, header),
+      await request(switched, 'GET', `/api/v1/drafts/${created.json().id}`, undefined, header),
+      await request(switched, 'PUT', `/api/v1/drafts/${created.json().id}`, { expectedRevision: 1, document }, header),
+    ]) { expect(response.statusCode).toBe(409); expect(response.json().code).toBe('SESSION_CHANGED') }
+    expect(await services.database.draft.count({ where: { ownerId: switched.id } })).toBe(0)
+    expect((await request(owner, 'GET', `/api/v1/drafts/${created.json().id}`, undefined, header)).json().revision).toBe(1)
+  })
+
+  it('requires captured email verification before login and never exposes session credentials through me', async () => {
+    alice = await register('alice', false)
+    expect((await signIn(alice)).statusCode).toBe(403)
+    expect((await request(alice, 'GET', '/api/v1/me')).statusCode).toBe(401)
+    await services.mail.flush()
+    const url = new URL((await services.mail.list()).find((mail) => mail.to === alice.email)!.url)
+    const bad = new URL(url); bad.searchParams.set('token', 'tampered')
+    const rejected = await request(alice, 'GET', bad.pathname + bad.search)
+    expect(rejected.statusCode === 400 || rejected.statusCode === 302).toBe(true)
+    expect((await services.database.user.findUniqueOrThrow({ where: { id: alice.id } })).emailVerified).toBe(false)
+    expect([200, 302]).toContain((await request(alice, 'GET', url.pathname + url.search)).statusCode)
+    const signedIn = await signIn(alice)
+    expect(signedIn.statusCode).toBe(200)
+    expect(String(signedIn.headers['set-cookie'])).toMatch(/httponly/i)
+    expect(String(signedIn.headers['set-cookie'])).toMatch(/samesite=lax/i)
+    const me = await request(alice, 'GET', '/api/v1/me')
+    expect(me.statusCode).toBe(200)
+    expect(Object.keys(me.json()).sort()).toEqual(['email', 'emailVerified', 'id', 'name', 'role'])
+    expect(me.json().role).toBe('author')
+    const credential = await services.database.account.findFirstOrThrow({ where: { userId: alice.id } })
+    expect(credential.password).not.toBe(password)
+    bob = await register('bob')
+  })
+
+  it('creates multiple drafts, deduplicates creation retry and preserves the editor hash', async () => {
+    const requestId = randomUUID()
+    const responses = await Promise.all([request(alice, 'POST', '/api/v1/drafts', { requestId, document }), request(alice, 'POST', '/api/v1/drafts', { requestId, document })])
+    expect(responses.map((response) => response.statusCode).sort()).toEqual([200, 201])
+    draftId = responses[0].json().id
+    expect(responses[1].json().id).toBe(draftId)
+    expect(responses[0].json().contentHash).toBe('552993f42d1f8c4a9c5375687911956dc178a2883eaab41f1786a407b2859645')
+    const second = await request(alice, 'POST', '/api/v1/drafts', { requestId: randomUUID(), document: { ...document, title: 'Second working map' } })
+    expect(second.statusCode).toBe(201)
+    const page = (await request(alice, 'GET', '/api/v1/drafts?limit=1')).json()
+    expect(page.drafts).toHaveLength(1)
+    expect(page.drafts[0]).not.toHaveProperty('document')
+    expect(page.nextCursor).toBeTruthy()
+    expect((await request(alice, 'GET', `/api/v1/drafts?limit=1&cursor=${page.nextCursor}`)).json().drafts).toHaveLength(1)
+    expect((await request(alice, 'POST', '/api/v1/drafts', { requestId, document: { ...document, title: 'Different request' } })).statusCode).toBe(409)
+  })
+
+  it('keeps ownership server-side and rejects cross-account read/write/archive and cursors', async () => {
+    expect((await request(bob, 'GET', '/api/v1/drafts')).json().drafts).toHaveLength(0)
+    expect((await request(bob, 'GET', `/api/v1/drafts/${draftId}`)).statusCode).toBe(404)
+    expect((await request(bob, 'PUT', `/api/v1/drafts/${draftId}`, { expectedRevision: 1, document })).statusCode).toBe(404)
+    expect((await request(bob, 'PATCH', `/api/v1/drafts/${draftId}/archive`, { expectedRevision: 1, archived: true })).statusCode).toBe(404)
+    expect((await request(bob, 'GET', `/api/v1/drafts?cursor=${draftId}`)).statusCode).toBe(400)
+    expect((await request(bob, 'POST', '/api/v1/drafts', { requestId: randomUUID(), document, ownerId: alice.id })).statusCode).toBe(400)
+  })
+
+  it('commits exactly one concurrent revision and reports authoritative conflict metadata', async () => {
+    const responses = await Promise.all(['First race', 'Second race'].map((title) => request(alice, 'PUT', `/api/v1/drafts/${draftId}`, { expectedRevision: 1, document: { ...document, title } })))
+    expect(responses.map((response) => response.statusCode).sort()).toEqual([200, 409])
+    const winner = responses.find((response) => response.statusCode === 200)!.json()
+    const conflict = responses.find((response) => response.statusCode === 409)!.json()
+    expect(winner.revision).toBe(2)
+    expect(conflict.details.revision).toBe(2)
+    const saved = (await request(alice, 'GET', `/api/v1/drafts/${draftId}`)).json()
+    expect(saved.document).toEqual(winner.document)
+    expect(saved.contentHash).toBe(winner.contentHash)
+  })
+
+  it('stores valid incomplete V2 authoring and rejects invalid data without changing the revision', async () => {
+    expect((await request(alice, 'PUT', `/api/v1/drafts/${draftId}`, { expectedRevision: 2, document: { ...document, dimensions: { width: 100000 } } })).statusCode).toBe(422)
+    expect((await request(alice, 'GET', `/api/v1/drafts/${draftId}`)).json().revision).toBe(2)
+    const blank = { ...document, title: '', channels: [], entities: [], links: [] }
+    const saved = await request(alice, 'PUT', `/api/v1/drafts/${draftId}`, { expectedRevision: 2, document: blank })
+    expect(saved.statusCode).toBe(200)
+    expect(saved.json().revision).toBe(3)
+    expect(saved.json().document.entities).toEqual([])
+    const legacy = JSON.parse(await readFile('../mobile/assets/levels/first-fold.v1.json', 'utf8'))
+    expect((await request(alice, 'POST', '/api/v1/drafts', { requestId: randomUUID(), document: legacy })).statusCode).toBe(201)
+  })
+
+  it('archives and restores with revision checks without deleting content', async () => {
+    expect((await request(alice, 'PATCH', `/api/v1/drafts/${draftId}/archive`, { expectedRevision: 3, archived: true })).json().revision).toBe(4)
+    expect((await request(alice, 'PUT', `/api/v1/drafts/${draftId}`, { expectedRevision: 4, document })).statusCode).toBe(409)
+    expect((await request(alice, 'GET', '/api/v1/drafts?state=archived')).json().drafts.map((draft: { id: string }) => draft.id)).toContain(draftId)
+    expect((await request(alice, 'PATCH', `/api/v1/drafts/${draftId}/archive`, { expectedRevision: 4, archived: false })).json().revision).toBe(5)
+  })
+
+  it('rejects hostile and absent mutation origins, oversized bodies and spoofed IP bypasses', async () => {
+    expect((await request(alice, 'PUT', `/api/v1/drafts/${draftId}`, { expectedRevision: 5, document }, { origin: 'http://evil.test' })).statusCode).toBe(403)
+    expect((await request(alice, 'PUT', `/api/v1/drafts/${draftId}`, { expectedRevision: 5, document }, { origin: '' })).statusCode).toBe(403)
+    expect((await request(alice, 'GET', '/api/v1/me', undefined, { host: 'evil.test' })).statusCode).toBe(403)
+    expect((await request(alice, 'POST', '/api/v1/drafts', { payload: 'x'.repeat(2 * 1024 * 1024) })).statusCode).toBe(413)
+    const attacker = { email: `absent-${run}@swaybound.test`, id: '', ip: `${ipPrefix}.${address++}` }
+    let status = 0
+    for (let attempt = 0; attempt < 7; attempt++) status = (await request(attacker, 'POST', '/api/auth/sign-in/email', { email: attacker.email, password }, { 'x-swaybound-client-ip': `127.0.1.${attempt}`, 'x-forwarded-for': `127.0.2.${attempt}` })).statusCode
+    expect(status).toBe(429)
+  })
+
+  it('resets through captured recovery mail, invalidates old sessions and rejects expired sessions', async () => {
+    const oldCookie = bob.cookie
+    expect((await request(bob, 'POST', '/api/auth/request-password-reset', { email: bob.email, redirectTo: `${services.config.webOrigin}/reset-password` })).statusCode).toBe(200)
+    await services.mail.flush()
+    const mail = (await services.mail.list()).find((mail) => mail.to === bob.email && mail.subject.startsWith('Reset'))!
+    expect(mail).toBeDefined()
+    const token = new URL(mail.url).pathname.split('/').at(-1)!
+    const nextPassword = 'Fictional-recovered-password-734!'
+    expect((await request(bob, 'POST', '/api/auth/reset-password', { token, newPassword: nextPassword })).statusCode).toBe(200)
+    expect((await request({ ...bob, cookie: oldCookie }, 'GET', '/api/v1/me')).statusCode).toBe(401)
+    expect((await signIn(bob, password)).statusCode).toBe(401)
+    expect((await signIn(bob, nextPassword)).statusCode).toBe(200)
+    await services.database.session.updateMany({ where: { userId: bob.id }, data: { expiresAt: new Date(0) } })
+    expect((await request(bob, 'GET', '/api/v1/me')).statusCode).toBe(401)
+    expect((await request(bob, 'POST', '/api/auth/reset-password', { token, newPassword: nextPassword })).statusCode).toBe(400)
+  })
+
+  it('enforces stored invariants in PostgreSQL and revokes logout sessions', async () => {
+    await expect(services.database.$executeRaw`UPDATE draft SET revision = 0 WHERE id = ${draftId}::uuid`).rejects.toThrow()
+    expect((await request(alice, 'GET', `/api/v1/drafts/${draftId}`)).json().revision).toBe(5)
+    expect((await request(alice, 'POST', '/api/auth/sign-out', {})).statusCode).toBe(200)
+    expect((await request(alice, 'GET', '/api/v1/me')).statusCode).toBe(401)
+  })
+})

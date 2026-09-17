@@ -1,0 +1,8 @@
+00:00 +0: loading /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/compass_station_widget_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: each authored bearing has a matching lesson and a deliberate touch start
+00:00 +1: North Garden dial locks the real bridge at 844px / text 1.0
+00:02 +2: North Garden dial locks the real bridge at 640px / text 1.0
+00:03 +3: North Garden dial locks the real bridge at 568px / text 2.0
+00:04 +4: (tearDownAll)
+00:04 +4: All tests passed!

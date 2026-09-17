@@ -1,0 +1,24 @@
+00:00 +0: loading /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/world/level_simulation_test.dart
+00:00 +0: goal contact at vertical speed -250.0 waits for a supported landing
+00:00 +0 -1: goal contact at vertical speed -250.0 waits for a supported landing [E]
+  Expected: not contains LevelEvent:<LevelEvent.completed>
+    Actual: [LevelEvent:LevelEvent.completed]
+
+  package:matcher                                      expect
+  package:flutter_test/src/widget_tester.dart 473:18   expect
+  test/gameplay/world/level_simulation_test.dart 56:7  main.<fn>
+
+00:00 +0 -1: goal contact at vertical speed 250.0 waits for a supported landing
+00:00 +0 -2: goal contact at vertical speed 250.0 waits for a supported landing [E]
+  Expected: not contains LevelEvent:<LevelEvent.completed>
+    Actual: [LevelEvent:LevelEvent.completed]
+
+  package:matcher                                      expect
+  package:flutter_test/src/widget_tester.dart 473:18   expect
+  test/gameplay/world/level_simulation_test.dart 56:7  main.<fn>
+
+00:00 +0 -2: Some tests failed.
+
+Failing tests:
+  /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/world/level_simulation_test.dart: goal contact at vertical speed -250.0 waits for a supported landing
+  /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/world/level_simulation_test.dart: goal contact at vertical speed 250.0 waits for a supported landing

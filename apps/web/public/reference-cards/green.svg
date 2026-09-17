@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="294mm" viewBox="0 0 800 1120" role="img" aria-labelledby="title description">
+  <title id="title">Swaybound green camera reference card</title>
+  <desc id="description">One plain green sample block. For green colour stations. Fill the preview square with the plain colour. Keep this border and the words outside the preview square.</desc>
+  <!-- Editable vector master. Border uses the original Paper Theatre palette.
+       The sample rectangle is intentionally flat, opaque and undecorated. -->
+  <rect width="800" height="1120" fill="#EEE6D9"/>
+  <path d="M0 0H800V13H0Z M0 1107H800V1120H0Z" fill="#173E48"/>
+  <path d="M32 38H62L47 68Z" fill="#176D72"/>
+  <path d="M47 38H62L47 68Z" fill="#37888A"/>
+  <text x="78" y="59" font-family="Arial, sans-serif" font-size="19" letter-spacing="3" fill="#173E48">SWAYBOUND</text>
+  <text x="736" y="59" text-anchor="end" font-family="Arial, sans-serif" font-size="16" letter-spacing="2" fill="#176D72">02 / REFERENCE</text>
+  <text x="64" y="139" font-family="Georgia, serif" font-size="64" fill="#173E48">GREEN</text>
+  <text x="66" y="177" font-family="Arial, sans-serif" font-size="20" fill="#173E48">For green colour stations.</text>
+  <rect id="camera-sample" x="80" y="210" width="640" height="640" fill="#20C020"/>
+  <text x="80" y="894" font-family="Arial, sans-serif" font-size="18" fill="#173E48">Fill the preview square with the plain colour.</text>
+  <text x="80" y="922" font-family="Arial, sans-serif" font-size="17" fill="#173E48">Keep this border and the words outside the preview square.</text>
+  <path d="M80 956H720" stroke="#CDBBA7" stroke-width="2"/>
+  <text x="80" y="988" font-family="Arial, sans-serif" font-size="17" fill="#176D72">Equivalent colour value: 333</text>
+  <text x="80" y="1018" font-family="Arial, sans-serif" font-size="15" fill="#176D72">Sample #20C020 · Plain digital reference; camera response may vary.</text>
+  <text x="80" y="1064" font-family="Arial, sans-serif" font-size="15" fill="#173E48">Normal room light. No flash. Avoid reflections. Equivalent controls are available.</text>
+</svg>

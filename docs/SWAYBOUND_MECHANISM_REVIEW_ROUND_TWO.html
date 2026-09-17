@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Swaybound · 第二轮机关审阅</title>
+    <link rel="stylesheet" href="assets/mechanism-review/review.css" />
+    <link rel="stylesheet" href="assets/mechanism-review/round-two.css" />
+    <script defer src="assets/mechanism-review/round-two-data.js"></script>
+    <script defer src="assets/mechanism-review/round-two-sketches.js"></script>
+    <script defer src="assets/mechanism-review/round-two.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="brand">
+        <span class="fold-mark" aria-hidden="true"></span>SWAYBOUND
+        <span>第二轮 · 2026.09.11</span>
+      </div>
+      <h1>先看懂手机要怎么动。</h1>
+      <p class="lede">机关的外形、手机动作和通路变化，必须能连起来理解。</p>
+      <p class="intro">
+        已记录你的 19
+        项意见。明确选择与我的新建议分开标注；待讨论项继续保留。下方 8
+        张图从手机动作画起，均为设计示意。
+      </p>
+      <div class="round-nav">
+        <a href="#storyboards">看新版示意图 ↓</a
+        ><a href="#feedback">逐项查看回应 ↓</a
+        ><a href="SWAYBOUND_MECHANISM_REVIEW.html">上一轮画面与选项 ↗</a>
+      </div>
+    </header>
+    <main class="round-main">
+      <section class="design-rule" aria-labelledby="rule-title">
+        <h2 id="rule-title">这一轮先改什么</h2>
+        <div class="rule-grid">
+          <p>
+            <strong>动作能对上物体。</strong
+            >倾斜带动船或轿厢，转动带动镜面，声音唤醒纸鸟，相机取景后印出纸张。名称与图标只做辅助。
+          </p>
+          <p>
+            <strong>移动机关由乘客直接控制。</strong
+            >船与电梯采用随载具移动的作用区，并有明确泊位；当前固定岸边的暂停采样流程需要相应修改。
+          </p>
+          <p>
+            <strong>多种硬件，少量清楚的规则。</strong
+            >建议先验证运动、磁方向、声音与图像的代表机关；持稳、轻晃、节拍等待讨论项暂停扩展。
+          </p>
+        </div>
+        <p class="scope-note">
+          多传感器目标保留。加速度计、陀螺仪、磁力计、麦克风、摄像头仍是五类主线硬件；接近、环境光、气压与位置的安排只是本轮待讨论建议。
+        </p>
+      </section>
+      <section id="storyboards" aria-labelledby="storyboard-title">
+        <div class="round-section-head">
+          <h2 id="storyboard-title">手机动作 → 机关反应 → 通行结果</h2>
+          <span>前五张深化你提出的方向；声音与相机仍是新候选。</span>
+        </div>
+        <div id="storyboard-list"></div>
+      </section>
+      <section id="feedback" aria-labelledby="feedback-title">
+        <div class="round-section-head">
+          <h2 id="feedback-title">19 项意见，逐项回应</h2>
+          <span>这里不会改写上一轮浏览器保存的选择和备注。</span>
+        </div>
+        <div id="feedback-list"></div>
+      </section>
+      <section class="design-rule" aria-labelledby="acceptance-title">
+        <h2 id="acceptance-title">下一轮试玩要验证的三件事</h2>
+        <ol>
+          <li>不读长说明，能猜出该倾斜、转向、发声还是取景。</li>
+          <li>第一次小幅输入就能看见对应物体响应；误操作也能看出原因。</li>
+          <li>完成后能从实体锁扣、停靠或通路状态判断已经成功。</li>
+        </ol>
+        <p>
+          示意图只能帮助选方向。这三项需要下一步实际交互原型和新手试玩，当前尚未证明。
+        </p>
+      </section>
+    </main>
+    <footer>
+      本轮仅更新设计审阅材料，尚未修改游戏逻辑、关卡和正式素材。<br />技术依据见<a
+        href="SWAYBOUND_SENSOR_CAPABILITIES.md"
+        >传感器能力文档</a
+      >；麦克风获取<a
+        href="https://developer.apple.com/documentation/avfaudio/avaudionode/installtap(onbus:buffersize:format:block:)"
+        >音频样本</a
+      >，环境光与气压是<a
+        href="https://developer.android.com/develop/sensors-and-location/sensors/sensors_environment"
+        >不同的环境测量</a
+      >。
+    </footer>
+    <dialog id="round-art-dialog" aria-labelledby="round-art-title">
+      <header class="dialog-head">
+        <h2 id="round-art-title"></h2>
+        <button class="close-dialog" aria-label="关闭示意图">×</button>
+      </header>
+      <p class="proposal-notice">第二轮设计示意 · 尚未实现</p>
+      <div id="round-art-content"></div>
+    </dialog>
+  </body>
+</html>

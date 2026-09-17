@@ -1,0 +1,123 @@
+{
+  "completeness": "partial",
+  "deferred": [
+    {
+      "id": "coverage-reconciliation",
+      "reason": "Canonical threat model and mobile source coverage are complete; remaining Web/editor/tooling/generated data packet audits are running."
+    }
+  ],
+  "documentType": "codex-security.coverage",
+  "excludePaths": [],
+  "explicitExclusions": [
+    {
+      "pattern": "**/node_modules/**; **/.cache/**; **/.dart_tool/**; **/build/**; **/Pods/**",
+      "reason": "Ignored dependencies, SDKs, caches and build products are outside current first-party source. Dependency implementations were not independently audited."
+    },
+    {
+      "pattern": "Binary media and historical evidence artifacts",
+      "reason": "References, generation and runtime loading boundaries were inspected; images/audio/videos and historical screenshots were not treated as executable first-party implementation or decoded by a security harness."
+    },
+    {
+      "pattern": "Tests and prose not on a security-relevant implementation path",
+      "reason": "Relevant fixtures/tests/documentation informed validation and counter-evidence. The scan does not claim a line-by-line audit of every test assertion or historical planning document."
+    },
+    {
+      "pattern": "Git history, live service execution and physical-device behavior",
+      "reason": "This Codex Security scan is current-revision, offline and source-only. Root release tests, registry audit and publication-history credential-pattern review are separate evidence."
+    }
+  ],
+  "includePaths": [
+    "."
+  ],
+  "inventoryStrategy": "repository",
+  "mode": "repository",
+  "openQuestions": [],
+  "scanId": "10fc5822-502d-48c6-b998-d268e9e89a74",
+  "schemaVersion": "1.0",
+  "surfaces": [
+    {
+      "disposition": "no_issue_found",
+      "id": "api-auth-ownership",
+      "label": "API identity, origin policy, ownership and moderation",
+      "notes": "Traced exact loopback Host/Origin checks, verified Better Auth sessions, per-owner draft/publication predicates and configured moderator membership. No supported authorization bypass. Evidence: apps/api/src/{app.ts,config.ts,auth/options.ts,auth/guards.ts}; draft/publication/moderation route and store modules.",
+      "receiptRefs": []
+    },
+    {
+      "disposition": "no_issue_found",
+      "id": "snapshot-capabilities",
+      "label": "Snapshot, PIN, public-play grant and result capabilities",
+      "notes": "Random capabilities stored as digests, HMAC PIN lookup, actual-peer-IP throttling, transactional snapshot/session identity, expiry/revocation and idempotent result binding reviewed across API/contracts/mobile/Web. Client-reported completion is explicit; no authoritative anti-cheat claim assumed.",
+      "receiptRefs": []
+    },
+    {
+      "disposition": "no_issue_found",
+      "id": "input-validation",
+      "label": "Map, replay, link and media-feature parsing",
+      "notes": "Bounded byte sizes, parser depth, grid/collection limits, strict keys, finite coordinates and fixed asset/path/transport selection traced. QR work is serialized and invalidated on lifecycle changes; media produces bounded derived features. No imported-content execution, traversal or raw-media egress path established.",
+      "receiptRefs": []
+    },
+    {
+      "disposition": "no_issue_found",
+      "id": "mobile-runtime",
+      "label": "Mobile gameplay, sensor ownership, route lifecycle and durable state",
+      "notes": "All 111 files in apps/mobile/lib were reviewed across independent waves. Foreground/focus/route/phase eligibility, prior-permission automatic acquisition on marked areas, explicit first permission, delayed cleanup invalidation, replay provenance, campaign and fixed-path result/preference storage traced. The automatic-capture question was resolved as intended documented behavior; engineering lifecycle/recovery suggestions do not establish an attacker crossing.",
+      "receiptRefs": []
+    },
+    {
+      "disposition": "no_issue_found",
+      "id": "web-editor-runtime",
+      "label": "Web editor, desktop Dart bridge, rendering and community UI",
+      "notes": "All inventoried Web implementation files reviewed. Validated imports enter transactional editor state; history/strokes/flood fill and frame catch-up are bounded. Fixed local runtime script and limited JSON operations expose no network/filesystem/native sensor authority. React text, safe DOM assignments, local QR construction and revoked JSON object URLs found; no untrusted HTML/code sink.",
+      "receiptRefs": []
+    },
+    {
+      "disposition": "no_issue_found",
+      "id": "developer-tools",
+      "label": "Repository helpers, smoke scripts, schema and asset generation",
+      "notes": "Developer-controlled executables and output paths remain operator authority. Smoke scripts scope test identities and isolated service/database inputs; test wrapper uses separate arguments without a shell. VM catalogue loading reads fixed repository-authored data. Generator filenames and output paths have no route from player content.",
+      "receiptRefs": []
+    },
+    {
+      "disposition": "no_issue_found",
+      "id": "native-and-artifacts",
+      "label": "Native platform configuration and generated/static presentation assets",
+      "notes": "Android/iOS startup, permissions, signing/build configuration, sensor bridges and shared plugin declarations reviewed. Generated vector packs and mechanism-review capture assignment were fully read or statically parsed as literal data with producer/consumer review. HTML entry points and inline scripts use fixed local paths and no user-controlled evaluation. Source distribution is the authorized context; binary release signing and merged release manifests were not built for security analysis.",
+      "receiptRefs": []
+    },
+    {
+      "disposition": "no_issue_found",
+      "id": "configuration-trust",
+      "label": "Dependency declarations, CI and local-service trust assumptions",
+      "notes": "Current manifests, lock/config entry points, CI and toolchain setup reviewed as developer-controlled trust inputs. All 265 inventoried main code-extension files and relevant additional manifests/HTML/configuration are reconciled in the transient review set. Third-party implementation, future advisory state and hosted deployment are not asserted as audited.",
+      "receiptRefs": []
+    },
+    {
+      "disposition": "no_issue_found",
+      "id": "local-api-auth",
+      "label": "Local API authentication, ownership and moderation",
+      "notes": "Independent baseline and parent traced exact Host/Origin, verified session identity, owner filters and moderator membership; no bypass supported.",
+      "receiptRefs": []
+    },
+    {
+      "disposition": "no_issue_found",
+      "id": "capabilities",
+      "label": "Snapshot and result capabilities",
+      "notes": "Random hashed tokens, HMAC PIN lookup, actual-IP throttling, transactional expiry/revocation and idempotent snapshot binding.",
+      "receiptRefs": []
+    },
+    {
+      "disposition": "no_issue_found",
+      "id": "parsing-native",
+      "label": "Map/link parsing and native privacy boundaries",
+      "notes": "Bounded parsers, fixed transport origins and filenames, no raw media upload or location export found.",
+      "receiptRefs": []
+    },
+    {
+      "disposition": "no_issue_found",
+      "id": "mobile-gameplay-storage",
+      "label": "Mobile gameplay, sensors, replay, lifecycle and durable state",
+      "notes": "All 111 mobile/lib files reviewed across two source-only waves. Derived sensor data, foreground capture ownership, bounded document parsing and fixed storage paths traced. Automatic capture on marked areas with prior permission is explicitly documented; no unintended recipient or raw-media persistence path established.",
+      "receiptRefs": []
+    }
+  ]
+}

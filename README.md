@@ -1,230 +1,125 @@
-# Journalocracy
+# Swaybound · 倾光之境
 
-Journalocracy is the COMPSCI 734 project for Team Journalocracy. The first-release product will connect a desktop Web experience, a mobile Flutter game, an authoritative API, and shared language-neutral data contracts.
+Swaybound is Francis Lee's personal prototype for the group to try locally and
+discuss before deciding whether to adopt it. It combines a paper-style mobile
+platform game with a desktop level editor and a local account/sharing backend.
 
-The repository provides the runnable Foundation and a first playable Mobile movement slice. Debug builds include a Player Movement test room with keyboard and touch controls, solid collision, and replaceable placeholder artwork. Official levels and the complete Web-to-Mobile product loop remain follow-up work.
+**Start with the [Team Playtest Guide](docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md).**
+It covers cloning, Windows/macOS setup, Android/iPhone testing, the Web editor,
+local service connections, known limits and a feedback template.
 
-## Current implementation status
+Source repository: [Francis-Lee-210/Swaybound](https://github.com/Francis-Lee-210/Swaybound).
+This is a source-based trial: each person builds and runs their own copy. The
+repository does not provide a hosted game, shared online service or installer.
+GitHub publication does not change the application's local-only API transport.
 
-- A desktop-first React and TypeScript Web shell built with Vite.
-- A Fastify and TypeScript API with `GET /api/v1/health` and a real injection test.
-- An Android/iOS Flutter Mobile shell locked to landscape orientation, with a pure-Dart movement controller, Flame integration, keyboard/multi-touch input, and a debug-only test room.
-- A data-only TypeScript contracts package that compiles and can be imported.
-- Root npm workspace commands for linting, type-checking, testing, and production builds.
-- Safe environment-variable and repository-hygiene foundations.
+## What you can try
 
-## Repository structure
+| Route | Experience | Requirements |
+|---|---|---|
+| [Offline App](docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#1-play-the-offline-app) | Story stages, touch movement, device puzzles, settings and local progress | Flutter plus Android tooling, or a Mac with Xcode for iOS |
+| [Browser sketchbook](docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#2-try-the-web-sketchbook) | Create/import a map, edit it, export JSON and use **Play here** | Node/npm, Flutter's Dart compiler and Bash; no API/database account needed |
+| [Full local workshop](docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#3-run-the-full-local-workshop) | Accounts, saved revisions, phone playtest snapshots/results and reviewed community stages | Web tools plus Python 3 and PostgreSQL 16; supported local device connection |
+
+The bundled campaign currently contains **15 story stages and 4 device labs**.
+The author reports manually checking App levels **1-1 through 2-2**; other
+levels still need polishing. The current menu skips number 2-2, so include the
+stage title and Git commit when reporting results. **The author has not manually
+tested the Web side.** Automated checks and earlier simulator/browser evidence
+are separate from that statement and from physical-device acceptance.
+
+The [release verification record](docs/SWAYBOUND_RELEASE_VERIFICATION.md) records
+checks actually performed for this trial. Windows, WSL and physical sensor
+behaviour must not be inferred from a successful Mac build or simulator run.
+
+## Clone and choose a route
+
+```text
+git clone https://github.com/Francis-Lee-210/Swaybound.git
+cd Swaybound
+git rev-parse --short HEAD
+```
+
+Clone the whole repository. Mobile uses the sibling `packages/swaybound_sensors`
+plugin, and Web compiles the shared game simulation from Mobile source.
+
+Use the project toolchain baseline:
+
+| Tool | Version |
+|---|---|
+| Node.js | `24.20.0` |
+| npm | `11.19.0` |
+| Flutter | `3.47.2` stable |
+| Dart | `3.13.2`, supplied by that Flutter SDK |
+| PostgreSQL | `16`, needed only for the full local workshop |
+
+Install npm dependencies with `npm ci` from the repository root and Flutter
+dependencies with `flutter pub get` from `apps/mobile`. For an App-only trial,
+Node, npm and PostgreSQL are unnecessary. Follow the guide's platform-specific
+steps before running either application: Web's build/start hooks require Bash
+and resolved Mobile packages, so Node alone is insufficient.
+
+## Code navigation
 
 | Path | Responsibility |
 |---|---|
-| `apps/web` | React desktop Web application and future editor |
-| `apps/api` | Fastify API and future authentication/data authority |
-| `apps/mobile` | Flutter Android/iOS application, Flame movement runtime, and debug test room |
-| `packages/contracts` | Data-only shared JSON-compatible types, schemas, and fixtures |
-| `docs` | First-release scope, implementation guidance, and project documentation |
+| [apps/mobile](apps/mobile/README.md) | Flutter/Flame Android and iOS app, campaign, controls and local progress |
+| `apps/mobile/lib/gameplay/world` | Pure Dart level/mechanism simulation used by both players |
+| [apps/web](apps/web/README.md) | React/TypeScript Paper Workshop, local account views and author tools |
+| `apps/web/src/desktop-playtest` | Browser player presentation/input; `desktop-runtime` bridges to the Dart core |
+| [apps/api](apps/api/README.md) | Fastify, Better Auth, Prisma/PostgreSQL, snapshots, results and moderation |
+| [packages/contracts](packages/contracts/README.md) | Shared JSON schemas, catalogue, validators and fixtures |
+| [packages/swaybound_sensors](packages/swaybound_sensors/README.md) | Native iOS/Android sensor bridge |
+| [art/paper-theatre](art/paper-theatre/README.md) / [art/audio](art/audio/README.md) | Shared editable artwork and original game audio |
+| `docs` | Playtest instructions, design references, reviews and dated evidence |
 
-Web, API, and contracts are npm workspaces. Mobile is a separate Flutter package and must not be added to the npm workspace list.
+Web, API and contracts are npm workspaces. Mobile and its sensor plugin are
+separate Flutter packages. Internal `@journalocracy/*` package names and some
+platform identifiers retain the project's earlier foundation naming.
 
-## Prerequisites
+## Development checks
 
-The Foundation is configured and validated with:
-
-- Node.js `24.20.0`
-- npm `11.19.0`
-- Flutter `3.47.2` on the stable channel
-- Dart `3.13.2`
-- Xcode and CocoaPods for iOS development
-- Android Studio or an Android SDK for Android development
-
-Use the committed `.nvmrc`, root `package-lock.json`, and `apps/mobile/pubspec.lock` to keep local environments reproducible.
-
-## Setup
-
-From the repository root, select the configured Node.js version and install the npm workspaces:
+After completing the relevant setup in the playtest guide, run the JavaScript
+and TypeScript suite from the repository root:
 
 ```bash
-nvm install
-nvm use
-npm install
+bash scripts/node-tool.sh npm run check
+bash scripts/node-tool.sh npm run test:desktop-playtest --workspace @journalocracy/web
 ```
 
-Install the Flutter package dependencies separately:
+The wrapper commands above use the prepared macOS/Linux Node toolchain. In a
+shell already using the pinned Node/npm, the corresponding `npm run ...`
+commands work directly. Mobile checks run separately from `apps/mobile`:
 
-```bash
-cd apps/mobile
-flutter pub get
-flutter doctor -v
-cd ../..
-```
-
-Do not commit `node_modules`, `.dart_tool`, build output, local environment files, IDE metadata, signing configuration, or platform-local settings.
-
-## Environment
-
-The root `.env.example` documents the current non-sensitive API configuration:
-
-| Variable | Default | Purpose |
-|---|---|---|
-| `HOST` | `127.0.0.1` | Address used by the API listener |
-| `PORT` | `3000` | Port used by the API listener |
-
-Supply overrides through the shell or deployment environment. Local `.env` files and real secrets are ignored and must never be committed.
-
-Example:
-
-```bash
-HOST=127.0.0.1 PORT=3000 npm run dev:api
-```
-
-## Development
-
-Start the Web development server from the repository root:
-
-```bash
-npm run dev:web
-```
-
-Start the API development server in another terminal:
-
-```bash
-npm run dev:api
-```
-
-With the API running, verify its health endpoint:
-
-```bash
-curl -i http://127.0.0.1:3000/api/v1/health
-```
-
-Expected response body:
-
-```json
-{
-  "status": "ok"
-}
-```
-
-Run the Mobile application separately:
-
-```bash
-cd apps/mobile
-flutter run
-```
-
-## Validation
-
-Run all JavaScript and TypeScript workspace checks from the repository root:
-
-```bash
-npm run check
-```
-
-This runs the available lint, type-check, test, and build scripts across Web, API, and contracts. Mobile is intentionally separate from npm and must be checked with Flutter:
-
-```bash
-cd apps/mobile
+```text
 flutter analyze
 flutter test
-cd ../..
 ```
 
-Individual root commands are also available:
+The API also has a separate PostgreSQL integration suite; the [backend
+README](apps/api/README.md#verify) documents migration and test commands.
+Passing these checks does not establish phone sensor behaviour, touch comfort,
+all-level playability or online deployment.
 
-```bash
-npm run lint
-npm run typecheck
-npm run test
-npm run build
-```
+Keep local environment files, credentials, databases, signing settings,
+dependencies and generated build output out of commits. iPhone testers use
+their own signing team; see the guide before changing Xcode settings.
 
-Package-specific commands are documented in the Web, API, and Mobile README files.
+## Further reading
 
-## Continuous integration
+- [Team Playtest Guide](docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md)
+- [Release verification](docs/SWAYBOUND_RELEASE_VERIFICATION.md)
+- [Codex Security scan and coverage note](docs/evidence/2026-09-15-release-security/README.md)
+- [Player review](docs/SWAYBOUND_PLAYER_REVIEW.md), [code review](docs/SWAYBOUND_CODE_REVIEW.md) and [course functionality review](docs/SWAYBOUND_COURSE_FUNCTION_REVIEW.md)
+- [Campaign guide](docs/SWAYBOUND_CAMPAIGN.md)
+- [Workshop editing guide](docs/SWAYBOUND_WORKSHOP_GUIDE.md)
+- [Local backend setup and recovery](docs/SWAYBOUND_LOCAL_BACKEND.md)
+- [Community/version/result flows](docs/SWAYBOUND_COMMUNITY_GUIDE.md)
+- [Sensor interaction](docs/SWAYBOUND_SENSOR_INTERACTION.md)
+- [Chinese master plan](docs/SWAYBOUND_MASTER_PLAN_ZH.md) and [English implementation companion](docs/SWAYBOUND_IMPLEMENTATION_PLAN.md)
+- [Implementation history and dated evidence](docs/SWAYBOUND_EXECUTION_LOG.md)
+- [Foundation maintenance](docs/FOUNDATION_MAINTENANCE_NOTES.md) and [contribution guidelines](CONTRIBUTING.md)
 
-[CI](./.github/workflows/ci.yml) uses one Ubuntu job named **CI checks**, with
-conditional steps to avoid installing or checking unrelated application groups.
-
-| Event or change | Automatic checks |
-|---|---|
-| Push to a feature branch without a PR | None |
-| Open or update a Draft PR | Job skipped without starting a runner |
-| Mark a PR ready for review, open/reopen a ready PR, or push to it | Check the entire PR's affected groups |
-| Documentation-only PR or push to `main` | Scope detection and small CI-policy tests only; no application dependencies, builds, or tests |
-| Ready PR changing Web/API/Contracts source, tests, or assets | JS/TS lint, typecheck, and tests; no Flutter setup |
-| Ready PR changing Mobile source, tests, or assets | Flutter analyze and tests; no npm dependency installation |
-| Ready PR changing both application groups | Both groups' checks, sequentially |
-| Ready PR changing only Web/API/Contracts local configuration or manifests | Full JS/TS checks; no Flutter setup |
-| Ready PR changing only Mobile local configuration, manifests, or native files | Flutter analyze and tests; no npm dependency installation |
-| CI, root/shared configuration or lockfiles, or files outside known workspaces/documentation | Full checks for both groups |
-| Code/configuration pushed to `main` | Full checks for both groups |
-| Manual run | Full checks regardless of paths |
-
-Full checks mean `npm run check` plus Flutter analysis/tests, not APK/iOS builds,
-deployment, or end-to-end tests. Lightweight JS/TS checks still build Contracts
-as a prerequisite of its import test. They do not run the Web/API production
-builds: run the complete relevant local validation above before requesting
-review, or intentionally request a manual full run when needed.
-
-Keep work-in-progress PRs as Draft while pushing normally. Mark them ready when
-the current changes are ready for review. New pushes to a ready PR rerun its
-relevant checks and cancel the previous automatic run. Converting it back to
-Draft cancels its obsolete run and skips new checks. All PR jobs have a
-10-minute limit; `main` and manual jobs have a 15-minute limit.
-
-Each push to `main` has its own concurrency group. A later documentation-only
-push does not cancel or replace earlier full validation, including runs still
-waiting for a runner. Multiple main runs may overlap, so avoid unnecessary
-merges/reruns and check the preceding code run's result too: a docs-only pass is
-not evidence that those application checks passed.
-
-Once the workflow is on the default branch, use **Actions → CI → Run workflow**,
-select the intended branch, and run it for an intentional full check. A manual
-run checks that branch's selected commit; normal PR runs check GitHub's test
-merge commit. Manual and automatic runs have separate cancellation groups.
-Do not repeatedly rerun an unchanged commit without investigating the failure.
-
-The stable status name is `CI checks`. If required status checks are configured
-in branch protection, select this name rather than the previous two job names.
-This workflow does not itself enable or change branch protection. See
-[Foundation Maintenance Notes](./docs/FOUNDATION_MAINTENANCE_NOTES.md#ci-resource-policy)
-for path rules, local policy tests, and resource-usage limitations.
-
-## Current limitations
-
-This version does not yet implement:
-
-- complete gameplay beyond the movement slice, including official levels, hazards, death/respawn, and goals;
-- Web authentication, editor tools, Undo/Redo, or community features;
-- PostgreSQL, Prisma, Better Auth, or application data models;
-- complete `LevelDocumentV1` schemas, validation rules, or cross-language fixtures;
-- QR/PIN playtesting or the complete Web-to-Mobile flow;
-- production Cloud deployment or final visual design.
-
-These belong in focused follow-up issues and pull requests.
-
-## Project documentation
-
-- [First Release MVP Specification — authoritative English](./docs/FIRST_RELEASE_MVP_SPEC.md)
-- [First Release MVP Specification — Chinese reference](./docs/FIRST_RELEASE_MVP_SPEC_ZH.md)
-- [Player Movement Design](./docs/PLAYER_MOVEMENT_DESIGN.md)
-- [Player Movement Verification](./docs/PLAYER_MOVEMENT_VERIFICATION.md)
-- [Placeholder Asset Provenance and Replacement](./docs/assets/PLACEHOLDER_ASSETS.md)
-- [Development Ideas and Notes — shared ideas and deferred improvements](./docs/DEVELOPMENT_IDEAS_AND_NOTES.md)
-- [Foundation PR Overview](./docs/FOUNDATION_PR_OVERVIEW.md)
-- [Foundation PR Overview — Simplified Chinese Reference](./docs/FOUNDATION_PR_OVERVIEW_ZH.md)
-- [Foundation Maintenance Notes](./docs/FOUNDATION_MAINTENANCE_NOTES.md)
-- [First Release MVP Scope](./docs/FIRST_RELEASE_MVP.md)
-- [First Release Implementation Guide](./docs/FIRST_RELEASE_IMPLEMENTATION_GUIDE.md)
-- [Contribution Guidelines](./CONTRIBUTING.md)
-- [Simplified Chinese Contribution Reference](./docs/CONTRIBUTING.zh-CN.md)
-
-All changes to `main` must be made through a pull request and reviewed by at least one team member other than the author.
-
-## Team
-
-- Jaqlin van Schalkwyk (`jvan809`)
-- Francis Lee (`tli174`)
-- Ryan Li (`ali409`)
-- Mingjie Jiang (`mjia237`)
-
-![Team Journalocracy](./team-image.png)
+The planning and foundation documents retain their historical context. This
+README and the Team Playtest Guide describe the current personal-repository
+trial; adopting the prototype as the group's project remains a group decision.

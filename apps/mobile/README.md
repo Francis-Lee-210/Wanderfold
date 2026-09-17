@@ -1,19 +1,65 @@
-# Journalocracy Mobile
+# Swaybound Mobile
 
-This package contains the Android and iOS Flutter application and the first Player Movement slice. It uses Flutter 3.47.2 / Dart 3.13.2, Flame for presentation, and a pure Dart controller for fixed-step movement and solid collision.
+For first-time Android/iPhone setup, your own iOS signing, controls and a focused
+trial, start with the [Team Playtest Guide](../../docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#1-play-the-offline-app).
+The offline campaign needs neither Node nor a backend. The author reports
+manually checking levels 1-1 through 2-2; other levels need polishing. Current
+campaign numbering skips 2-2, so report the stage title and commit as well.
+
+This package contains the Android and iOS Flutter application. It uses Flutter 3.47.2 / Dart 3.13.2, Flame for presentation, and pure Dart movement/level simulation. **Play official levels** opens the offline journey with fifteen story stages, four independent device experiments, guides, completion unlocks and persisted progress. The nineteen official maps use the same editor-exported V2 format; the retired Garden Steps asset remains available for historical compatibility; physical sensor and final whole-product acceptance remain separate. See [campaign operation and modification boundaries](../../docs/SWAYBOUND_CAMPAIGN.md). Debug builds retain **The first fold**, a bundled V1 integration room. **Play local workshop map** loads the exact V2 JSON exported by the local workshop.
+
+For normal play, choose **Play official levels → 1-1 · Firstlight Quay → Start stage**. **Begin · The first fold** is a retained debug fixture. The bottom SafeArea controls move left/right and jump; tapping and holding jump have different heights. Keyboard A/D or Left/Right moves, Space jumps, R retries and Escape pauses. Pause, losing native window focus and backgrounding clear input; returning from the background requires Continue. In Pause or Settings, **Tap to hold controls** optionally makes each control a toggle: tap again to release, or tap the opposite direction to switch. This also exposes enabled accessibility actions. The default remains pointer-held movement and jump.
+
+**Settings** on Home and Pause saves control size, safe-area inset/lift, jump-side layout, tap-to-hold, reduced camera motion, tilt/rotation sensitivity, game volume, music, sound effects and haptic feedback. Changes preserve and pause the active level; Continue resumes it. System Reduce Motion is respected independently of the saved preference. See [preferences, storage recovery and modification entry points](../../docs/SWAYBOUND_PREFERENCES.md). Campaign progress has separate storage. Existing v1 preferences migrate without replacing their original file.
+
+V2 gameplay uses one compact yellow instruction at the upper right and clear gold activation marks in the paper world. Stand on a mark, or board a ferry/elevator, to start the selected sensor when access is already available. If first access is needed, tap the same hint for the system request; the mechanism then responds in the running game. The hint also reports calibration, unavailable hardware and retry conditions. **Equivalent controls**, **Touch controls** and source-specific **Use/Open…** panels belong to author/diagnostic tools, not ordinary phone gameplay. The Web workshop keeps equivalent sliders, dials and pulses for author testing. See [sensor interaction](../../docs/SWAYBOUND_SENSOR_INTERACTION.md).
+
+Motion, compass, microphone, camera, proximity, ambient light, pressure and region input use the same foreground owner. Native samples address the selected eligible mechanism, so another object sharing its channel cannot receive them. Leaving its mark/deck, pausing, losing focus, dying or retrying releases capture; returning during active play starts available input again. A permanent latch stops capture and retains its result. Timed stability bridges and proximity wards keep their authored durations. Permission denial, missing hardware and invalid readings remain explicit; they never silently become equivalent success.
+
+For microphone mechanisms, stay quiet for two seconds while the background is calibrated, then make the required sound in the game. Music and effects stop before acquisition and resume only after capture fully closes. Colour uses the rear camera's central image area; shade first needs a lit reference before covering the lens can count. Camera capture ends on completion or leaving the mark. iPhone native ambient light is unavailable. Region Star requests one coarse foreground reading without travel or coordinate export. The pressure island uses measured environmental pressure against its authored ballast; stand on its mark to move it and step away to stop, without a mobile ballast panel. Its movement is not a hand-height measurement and depends on the actual pressure.
+
+Folding, compass and prism bridges remain open after locking; stability bridges remain timed. Tilt and rotation centre on the playing grip; compass uses an absolute bearing. North Garden's version-2 compass follows a full turn until its dwell completes, then settles flat and locks. Prism Observatory's version-2 rotation is approximately 1:1 with the reflected beam at default sensitivity. Existing version-1 maps retain their interpretation. Ferries and elevators begin calibration onboard: centre briefly, then tilt left/right for the ferry or forward/back for the elevator. The gold mark follows the deck. Ferry moorings hold the boat until the traveller steps ashore and reboards; elevator floors require a fresh neutral grip before departure.
+
+A short rising pair confirms a successful mechanism activation or ferry/elevator arrival. Partial input and a held successful state do not repeat it; a source and its linked gate opening on the same tick share one confirmation. Microphone feedback waits for capture to finish, and pause, retry or leaving the game cancels pending sounds. Sound-effect and volume preferences still apply. See [audio assets and trigger rules](../../art/audio/README.md).
+
+**Enter workshop playtest** is available in normal and debug builds: scan the workshop QR, enter the local editor PIN or paste its Swaybound link, review the verified snapshot, and play it. Opening a temporary playtest link through the operating system also prefills this page; links received during play or capture wait until returning Home. See [system-link behaviour and limits](../../docs/SWAYBOUND_SYSTEM_LINKS.md). Scanning has explicit camera startup and a PIN fallback; see [QR operation and image-fixture verification](../../docs/SWAYBOUND_MOBILE_QR.md). Completions are persisted before transmission, correlated with the exact snapshot, and retried after network failure or app restart. See [mobile playtest operation and recovery](../../docs/SWAYBOUND_MOBILE_PLAYTESTS.md) and [Android local emulator setup](../../docs/SWAYBOUND_ANDROID_LOCAL.md). Official progress is saved independently on this device.
+
+**Published stages** is also available in normal and debug builds. Browse reviewed maps, search or filter by difficulty/input channel, or paste the Web **Copy version link** URL into **Fixed public version link → Open fixed version**. The app verifies that exact version, supported runtime/art pack and full map hash. **Play this public version** requests a separate 7-day result grant and opens the ordinary level screen; a public link contains no temporary PIN or result token. This build uses the loopback workshop API, not a deployed internet service. See [public play and owner receipts](../../docs/SWAYBOUND_PUBLICATIONS.md).
+
+An issued public run can finish offline. Actual completion is saved before sending in its own two-copy result queue; retries preserve the exact payload and client result ID. **Public results** shows waiting, received, expired or rejected delivery. Backgrounding pauses gameplay and new retry attempts; foregrounding or reopening restores pending delivery. Expiry retains the completion locally but stops further sends. An unfinished game is not restored after process termination. Debug public details additionally offer **Play an input replay**, through the existing validated replay UI and normal game loop, with replay provenance in the result. The 18 focused public-play tests include actual keyboard and Prism replay completion; the native iOS Prism journey has now completed through the real loopback API and matching author view. Android system-link loading and both native builds also passed; see [joint evidence](../../docs/evidence/2026-09-09-publication-api/README.md). Physical sensor acceptance remains deferred.
+
+The V1/V2 paper renderer uses the original shared Paper Theatre vector pack with named tiles, character animations and mechanism signs. Editor reuse is verified; final dynamic presentation and device performance acceptance are tracked in [the execution ledger](../../docs/SWAYBOUND_EXECUTION_LOG.md).
+
+The pure Dart core now additionally supports validated V2 maps, generated shared catalogue metadata, processed world-input frames and deterministic mechanism simulation through `LevelSimulation.fromV2`. It includes moving-platform transport/stop behaviour, typed signal propagation, sensor-station thresholds/timers, checkpoint mechanism restoration and stale-input barriers. The visible page renders V1 and V2; ordinary phone gameplay connects native sensors directly through one live session for the selected eligible transport or gold-marked mechanism. A separate stationary Sensor Studio exposes motion, media and one-shot coarse region acquisition with shared synthetic feature processing. See [V2 runtime rules and evidence boundaries](../../docs/SWAYBOUND_V2_RUNTIME.md).
 
 Run a debug build and select **Open Movement Test Room**. Use A/D or Left/Right to move and **Space** to jump; W/Up/S/Down have no movement meaning. R resets the test room. On a phone, the left 40% of the SafeArea contains left/right movement zones; press the right 60% to jump. Holding jump produces a higher jump than tapping. Movement and jump support simultaneous pointers.
 
 The test room contains a height ruler, a short-hop block, a coyote gap with a safe lower floor, a raised landing platform, a low ceiling, and a wall. Its debug controls are excluded from release entry points. This slice does not implement official levels, hazards, death/respawn, QR/PIN resolution, remote snapshots, or final art.
 
-The full-room view is retained for testing. Five rows of ground leave space beneath the playable surface for thumbs, and the canvas extends behind system safe insets while the controls stay inside them. Partial-world viewing with a following camera is documented as a later mobile improvement, not implemented here.
+The debug room retains its full-room overview and original touch zones. Ordinary levels use a full-screen viewport with a 768 × 432 reference view: uniform scaling extends the visible world to fill wider or taller screens. Bounded follow, look-ahead, dead zones and frame-time easing keep camera movement smooth; thumb or sensor UI updates at the same canvas size preserve that follow position. Only initial layout, a real viewport resize or a manual restart can snap it. Essential controls stay inside safe areas. Bottom-boundary solid terrain continues as decorative paper to the visible lower edge, including space exposed above the touch controls, without adding colliders or filling actual pits. Physical-device comfort and frame pacing remain separate acceptance checks.
+
+Debug builds also include **Open Sensor Studio**. Probing does not request access. Select a mechanism signal, choose Native API or Synthetic fixture, then explicitly Start. Microphone/camera/location access has a separate button; granting it does not start capture. Sound level, onset and humming use short PCM windows; colour and shadow use a central camera ROI with a shared preview. Native/Synthetic provenance, readiness, quality and all nine hardware-family capabilities are visible. Synthetic media generates in-memory PCM/pixels through the same feature pipeline. Leaving the page or backgrounding stops capture, including pending initialization. Location derives a coarse seed inside the native bridge with no coordinate export or travel requirement. The retained station harness supports native, equivalent, synthetic and replay input independently of the normal phone interface; see [sensor runtime and limits](../../docs/SWAYBOUND_SENSOR_RUNTIME.md).
 
 ## Structure
 
-- `lib/main.dart` configures landscape orientation and renders the Mobile Foundation shell.
-- `test/widget_test.dart` verifies that the project-specific shell renders.
+- `lib/sensors/` owns pure feature extraction, foreground collection/clock handling, synthetic fixtures and the stationary debug page.
+- `packages/swaybound_sensors` (at the repository root) contains the private iOS/Android device bridge, outside the npm workspace graph.
+
+- `lib/main.dart` configures landscape orientation and renders the Swaybound entrance.
+- `lib/preferences/` owns versioned device preferences, file storage, serialized persistence and settings UI. Gameplay consumes values without depending on storage.
+- `lib/campaign/` owns curated map loading, independent progression rules, local recovery and the journey UI. `assets/levels/campaign.json` wraps ordinary editor exports with ordering and briefing metadata.
+- `lib/playtests/` separates temporary PIN/QR protocol parsing, bounded loopback HTTP, two-copy result storage, retry scheduling and entry/delivery UI.
+- `lib/public_play/` owns reviewed public browsing, fixed-version validation, separate grants and durable completion delivery. It reuses the ordinary level screen and keeps public results separate from temporary playtests and campaign progress.
+- `lib/gameplay/run_completion.dart` records actual movement and processed-input provenance without networking.
+- `test/widget_test.dart` verifies the entrance and retained debug route.
 - `lib/gameplay/movement/` contains device-independent movement rules and solid collision.
-- `lib/gameplay/input/` contains sibling touch/keyboard adapters and intent aggregation.
+- `lib/levels/` parses immutable V1/V2 documents and verifies their canonical content identity against shared contract fixtures. Its generated catalogue is emitted by the contracts generator and checked for drift.
+- `lib/gameplay/world/` constructs format-independent geometry and simulates one-way surfaces, death/respawn, checkpoints, pause, completion and processed-input V2 mechanisms.
+- `lib/gameplay/level_screen.dart` owns the playable page, safe-area controls, pause/completion UI and input lifecycle.
+- `lib/gameplay/audio/` owns the injected game-audio boundary and one audioplayers 6.8.1 backend, with one ambient and three effect players. Live microphone capture, sensor stations and in-game Settings await complete audio shutdown before opening. Live capture keeps music/effects disabled until its complete sensor-release barrier finishes. See [original audio, generation and lifecycle checks](../../art/audio/README.md).
+- `lib/gameplay/flame/level_game.dart` adapts wall time to fixed steps and owns the bounded camera; `level_paper_scene.dart` renders the procedural paper trial without physics.
+- `lib/presentation/` owns paper presentation tokens. `assets/levels/` contains bundled documents loaded through the same V1 parser as shared fixtures.
+- `lib/gameplay/input/` contains touch/keyboard adapters and intent aggregation, plus the normalized world-input boundary and bounded input replay codec. The private `packages/swaybound_sensors` plugin provides capabilities, permissions and device readings; `MediaSensorDevice` adds in-memory microphone/camera acquisition. `station_controller.dart` retains diagnostic preview sessions and `input/gameplay_sensor_input.dart` (`GameplaySensorInput`) owns one live sensor session for the selected eligible transport or gold-marked mechanism. `LevelScreen` owns foreground eligibility and the compact mobile hint without implementing sensor feature extraction or mechanism physics.
 - `lib/gameplay/flame/` composes the fixed-step test game, rendering, and the traversable room.
 - `test/gameplay/` covers controller behaviour, input, widget lifecycle, and mounted Flame integration.
 - `assets/gameplay/` contains three replaceable static PNG placeholders.
@@ -33,6 +79,37 @@ flutter test
 
 Check `flutter --version` first: older SDKs cannot resolve the declared Dart constraint. Select an installed Flutter 3.47.2 SDK without changing the project's SDK constraints to accommodate a different global installation.
 
+### Xcode after an interrupted phone launch
+
+Open `ios/Runner.xcworkspace` for native builds. If several Swift plugins fail
+with `Unable to find module dependency: 'Flutter'` after an interrupted
+`flutter run`, regenerate the local configuration from the repository root:
+
+```bash
+arch -arm64 /bin/bash scripts/flutter-tool.sh build ios --debug --config-only --no-codesign --no-pub
+```
+
+Flutter temporarily overrides `CONFIGURATION_BUILD_DIR` while launching a
+physical-device debug build. An interrupted launch can leave that override in
+`ios/Flutter/Generated.xcconfig`: the framework is prepared in the app's output
+directory while Swift packages search Xcode's normal DerivedData directory.
+The configuration-only command removes that temporary override through Flutter's
+own generator. Then build again in Xcode with **Product → Build** (`⌘B`). See the
+[reproduction and recovery evidence](../../docs/evidence/2026-09-12-mobile-controls/README.md#2026-09-14-xcode-build-recovery).
+
 See [movement design](../../docs/PLAYER_MOVEMENT_DESIGN.md), [asset provenance and replacement](../../docs/assets/PLACEHOLDER_ASSETS.md), and [local verification](../../docs/PLAYER_MOVEMENT_VERIFICATION.md).
 
+The expanded runtime semantics are documented in [Swaybound runtime](../../docs/SWAYBOUND_RUNTIME.md). Mobile SHA-256 uses the explicit `crypto` 3.0.7 dependency; this promotes the existing locked package from transitive to direct, without a version upgrade.
+
 Generated dependencies, build output, local platform settings, IDE metadata, and signing configuration must not be committed. Keep `pubspec.yaml`, `pubspec.lock`, source code, tests, assets, and required Android/iOS project files tracked.
+
+## Run replay validation
+
+Verified local V2 playtests support **Replay this snapshot**, with fixed-tick movement and derived world input. See [the format, usage and fixture commands](../../docs/SWAYBOUND_RUN_REPLAYS.md). Reports preserve replay provenance.
+
+## Shared Paper Theatre artwork
+
+The game and Web canvas now render the same generated vector pack. Presentation
+uses named resources and cached pictures; maps and simulation remain independent
+of the skin. See the [editable art source and regeneration guide](../../art/paper-theatre/README.md)
+and its current production-candidate acceptance limits.

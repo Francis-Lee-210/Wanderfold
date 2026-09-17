@@ -1,0 +1,47 @@
+Window: "iPhone 16e", App: Simulator.
+0 standard window iPhone 16e – iOS 26.3, Secondary Actions: Raise
+	1 button Action
+	2 button Volume Up
+	3 button Volume Down
+	4 button Sleep/Wake
+	5 container
+		6 button Description: Back, Secondary Actions: Cancel
+		7 text Description: Local playtest, Secondary Actions: Cancel
+		8 Group Secondary Actions: Cancel
+		9 text Description: From the workshop to your hands, Secondary Actions: Cancel
+		10 text Secondary Actions: Cancel, Description: Create a playtest in the local map editor, then scan its QR, enter its PIN or paste its Swaybound link.
+		11 text field (settable) Description: Six-digit PIN or playtest link, Secondary Actions: Cancel
+		12 button Description: Scan workshop QR, Secondary Actions: Cancel
+		13 button Description: Load playtest, Secondary Actions: Cancel
+		14 element Value: 408e62b54c7a82893d43207d1a7135179b5fe7ec57fcbe960d02c5b9738b4591, Secondary Actions: Cancel, Description: 1-3 · Windridge Walk
+Draft revision 2 · verified snapshot
+Expires 2026-09-09 23:32:40.945
+		15 button Description: Play verified snapshot, Secondary Actions: Cancel
+		16 text Description: Results on this device, Secondary Actions: Cancel
+		17 text Description: 0 waiting to send, Secondary Actions: Cancel
+		18 button (disabled) Description: Retry pending results, Secondary Actions: Cancel
+		19 text Secondary Actions: Cancel, Description: 29a17fabc475 · 1 attempts
+Received by the local workshop.
+		20 text Secondary Actions: Cancel, Description: dbccdb317cbe · 2 attempts
+Received by the local workshop.
+		21 text Secondary Actions: Cancel, Description: dbccdb317cbe · 1 attempts
+Received by the local workshop.
+	22 toolbar
+		23 button Home
+		24 button Save Screen
+		25 button Rotate
+	26 close button
+	27 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	28 minimize button
+	29 text iPhone 16e iOS 26.3
+30 menu bar
+	31 Simulator
+	32 File
+	33 Edit
+	34 Device
+	35 I/O
+	36 Features
+	37 Window
+	38 Help
+
+The focused UI element is 0 standard window iPhone 16e – iOS 26.3, Secondary Actions: Raise

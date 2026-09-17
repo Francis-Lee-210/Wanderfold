@@ -1,0 +1,46 @@
+Window: "iPhone 16e", App: Simulator.
+0 standard window iPhone 16e – iOS 26.3, Secondary Actions: Raise
+	1 button Action
+	2 button Volume Up
+	3 button Volume Down
+	4 button Sleep/Wake
+	5 container
+		6 button Description: Back, Secondary Actions: Cancel
+		7 text Description: Sensor studio · stationary test, Secondary Actions: Cancel
+		8 Group Secondary Actions: Cancel
+		9 button Description: Native API, Secondary Actions: Cancel
+		10 button (selected) Description: Synthetic fixture, Secondary Actions: Cancel
+		11 text Description: Calibrated pitch · degraded, Secondary Actions: Cancel
+		12 button Secondary Actions: Cancel, Description: Mechanism signal
+Calibrated pitch
+		13 text Description: No usable value · quality 0/1000, Secondary Actions: Cancel
+		14 element Value: 0, Secondary Actions: Cancel
+		15 button Secondary Actions: Cancel, Description: Synthetic scenario
+audioClipped
+		16 text Description: Audio is missing, constant or clipped. Check access and recenter in a quiet place., Secondary Actions: Cancel
+		17 text Description: Required hardware: microphone, Secondary Actions: Cancel
+		18 button Description: Recenter / restart, Secondary Actions: Cancel
+		19 button Description: Stop, Secondary Actions: Cancel
+		20 text Description: Synthetic input · no hardware measurements, Secondary Actions: Cancel
+		21 text Secondary Actions: Cancel, Description: Native API availability does not prove a physical sensor test. Synthetic scenarios use the same calibration code. Raw readings remain in memory.
+		22 text Description: All nine hardware families, Secondary Actions: Cancel, Help: Collapsed
+ double tap to expand
+	23 toolbar
+		24 button Home
+		25 button Save Screen
+		26 button Rotate
+	27 close button
+	28 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	29 minimize button
+	30 text iPhone 16e iOS 26.3
+31 menu bar
+	32 Simulator
+	33 File
+	34 Edit
+	35 Device
+	36 I/O
+	37 Features
+	38 Window
+	39 Help
+
+The focused UI element is 0 standard window iPhone 16e – iOS 26.3, Secondary Actions: Raise

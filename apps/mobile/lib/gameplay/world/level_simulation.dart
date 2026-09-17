@@ -1,0 +1,280 @@
+import '../movement/game_tuning.dart';
+import '../movement/player_input_frame.dart';
+import '../movement/player_kinematic_state.dart';
+import '../movement/player_movement_controller.dart';
+import '../input/world_input_frame.dart';
+import '../../levels/level_document_v2.dart';
+import '../../levels/component_catalogue.dart';
+import '../../levels/level_document_v1.dart' show LevelFormatException;
+import 'level_geometry.dart';
+import 'mechanism_simulation.dart';
+import 'transport_motion.dart';
+
+enum LevelPhase { playing, respawning, completed }
+
+enum LevelEvent {
+  died,
+  respawned,
+  checkpoint,
+  completed,
+  jumped,
+  landed,
+  gateOpened,
+  mechanismActivated,
+}
+
+/// One call advances exactly one fixed step. Pauses do not consume game time.
+/// The caller owns wall-clock accumulation, rendering and result delivery.
+class LevelSimulation {
+  LevelSimulation({
+    required this.geometry,
+    this.tuning = const GameTuning(),
+    this.mechanisms,
+  }) : _player = geometry.spawn,
+       _respawn = geometry.spawn,
+       _controller = PlayerMovementController(tuning: tuning) {
+    _openGates = _currentOpenGates();
+    _successfulMechanisms = _currentSuccessfulMechanisms();
+  }
+
+  factory LevelSimulation.fromV2(
+    LevelDocumentV2 level, {
+    GameTuning tuning = const GameTuning(),
+  }) {
+    final issues = validateLevelV2(level.toJson());
+    if (issues.isNotEmpty) throw LevelFormatException(issues);
+    final geometry = LevelGeometry.fromV2(level, tuning: tuning);
+    final mechanisms = MechanismSimulation(level, geometry.collision);
+    return LevelSimulation(
+      geometry: geometry.withCollision(mechanisms.collision),
+      tuning: tuning,
+      mechanisms: mechanisms,
+    );
+  }
+
+  static const rulesVersion = 'swaybound-1';
+  static const respawnSeconds = 0.35;
+  final LevelGeometry geometry;
+  final GameTuning tuning;
+  final MechanismSimulation? mechanisms;
+  final PlayerMovementController _controller;
+  PlayerKinematicState _player;
+  PlayerKinematicState _respawn;
+  LevelPhase _phase = LevelPhase.playing;
+  bool _paused = false;
+  bool _jumpHeld = false;
+  bool _goalTouched = false;
+  int _ticks = 0;
+  int _attempts = 1;
+  int _deaths = 0;
+  double _respawnTime = 0;
+  final Set<int> _visitedCheckpoints = {};
+  Set<String> _openGates = {};
+  Set<String> _successfulMechanisms = {};
+  Set<String> _currentOpenGates() => {
+    for (final view in mechanisms?.views ?? <MechanismView>[])
+      if (view.entity.kind == ComponentKind.gate && view.active) view.entity.id,
+  };
+
+  /// Only completed interactions count. Continuous motion and receiving a
+  /// sensor sample are not successes; rideable platforms succeed on arrival.
+  Set<String> _currentSuccessfulMechanisms() => {
+    for (final view in mechanisms?.views ?? <MechanismView>[])
+      if (switch (view.entity.kind) {
+        ComponentKind.ferryPlatform ||
+        ComponentKind.tiltElevator => view.docked,
+        ComponentKind.stabilityBridge => view.materialized,
+        ComponentKind.foldingBridge ||
+        ComponentKind.prismBridge ||
+        ComponentKind.compassBridge ||
+        ComponentKind.resonanceSwitch ||
+        ComponentKind.prismWheel ||
+        ComponentKind.compassBeacon ||
+        ComponentKind.echoBellows ||
+        ComponentKind.rhythmLock ||
+        ComponentKind.pitchBloom ||
+        ComponentKind.colourLens ||
+        ComponentKind.shadowGate ||
+        ComponentKind.proximityWard ||
+        ComponentKind.ambientBloom ||
+        ComponentKind.regionStar ||
+        ComponentKind.quietCrystal => view.active,
+        _ => false,
+      })
+        view.entity.id,
+  };
+
+  PlayerKinematicState get player => _player;
+  LevelPhase get phase => _phase;
+  bool get paused => _paused;
+  int get ticks => _ticks;
+  int get attempts => _attempts;
+  int get deaths => _deaths;
+  bool get awaitingGoalLanding => _goalTouched && _phase == LevelPhase.playing;
+  bool isCheckpointVisited(int index) => _visitedCheckpoints.contains(index);
+  double get elapsedSeconds => _ticks * tuning.fixedStep;
+  MechanismView? get riddenTransport =>
+      _phase == LevelPhase.playing && !awaitingGoalLanding
+      ? mechanisms?.riddenTransport(_player, tuning)
+      : null;
+
+  /// Static support avoids freezing the player in midair or on a moving rail.
+  List<String> get nearbyStations {
+    final world = mechanisms;
+    if (world == null ||
+        _phase != LevelPhase.playing ||
+        awaitingGoalLanding ||
+        !_player.grounded) {
+      return const [];
+    }
+    final body = _player.hitbox(tuning);
+    if (geometry.hazards.any(body.overlaps) ||
+        !world.staticWorld
+            .queryLanding(
+              body.translated(0, tuning.supportProbeDistance),
+              body.bottom,
+            )
+            .any(body.translated(0, tuning.supportProbeDistance).overlaps)) {
+      return const [];
+    }
+    return [
+      for (final view in world.views)
+        if (view.entity.binding != null &&
+            !isRideableTransport(view.entity.kind) &&
+            view.entity.activation != null &&
+            MechanismSimulation.area(view.entity.activation!).overlaps(body))
+          view.entity.id,
+    ];
+  }
+
+  MechanismStation beginStation(String id) {
+    if (!_paused || !nearbyStations.contains(id)) {
+      throw StateError('Pause on a marked solid station first');
+    }
+    return mechanisms!.beginStation(id, _player, tuning);
+  }
+
+  List<LevelEvent> step(PlayerInputFrame input, {WorldInputFrame? worldInput}) {
+    if (_paused || _phase == LevelPhase.completed) return const [];
+    _ticks++;
+    if (_phase == LevelPhase.respawning) {
+      _respawnTime -= tuning.fixedStep;
+      if (_respawnTime > 1e-12) return const [];
+      _player = _respawn;
+      _attempts++;
+      _phase = LevelPhase.playing;
+      mechanisms?.restoreCheckpoint(throughTick: _ticks);
+      _openGates = _currentOpenGates();
+      _successfulMechanisms = _currentSuccessfulMechanisms();
+      return const [LevelEvent.respawned];
+    }
+    final settlingAtGoal = awaitingGoalLanding;
+    final movementInput = settlingAtGoal ? PlayerInputFrame.idle : input;
+    _jumpHeld = movementInput.jumpHeld;
+    final effects = mechanisms?.step(
+      player: _player,
+      input: worldInput ?? WorldInputFrame.empty,
+      tick: _ticks,
+      tuning: tuning,
+    );
+    if (effects != null) _player = effects.player;
+    final movement = _controller.stepWithEvents(
+      state: _player,
+      input: movementInput,
+      world: geometry.collision,
+      accelerationX: settlingAtGoal ? 0 : effects?.accelerationX ?? 0,
+      accelerationY: settlingAtGoal ? 0 : effects?.accelerationY ?? 0,
+    );
+    _player = movement.state;
+    final openGates = _currentOpenGates();
+    final gateOpened = openGates.difference(_openGates).isNotEmpty;
+    _openGates = openGates;
+    final successful = _currentSuccessfulMechanisms();
+    final mechanismActivated = successful
+        .difference(_successfulMechanisms)
+        .isNotEmpty;
+    _successfulMechanisms = successful;
+    final hitbox = _player.hitbox(tuning);
+    // Death wins over a goal/checkpoint reached on the same tick.
+    if (hitbox.right < 0 ||
+        hitbox.left > geometry.width ||
+        hitbox.top > geometry.height ||
+        (!(effects?.shielded ?? false) &&
+            geometry.hazards.any(hitbox.overlaps))) {
+      _deaths++;
+      _goalTouched = false;
+      _phase = LevelPhase.respawning;
+      _respawnTime = respawnSeconds;
+      clearInput();
+      return const [LevelEvent.died];
+    }
+    if (!_goalTouched && hitbox.overlaps(geometry.goal)) {
+      _goalTouched = true;
+      // Catch the traveller at the exit without freezing or teleporting the
+      // jump. Gravity and collision finish the landing before celebration.
+      _player = _player.copyWith(
+        velocityX: 0,
+        coyoteTimeRemaining: 0,
+        jumpBufferTimeRemaining: 0,
+      );
+      _jumpHeld = false;
+    }
+    // The support probe can mark grounded just above a surface. Wait for the
+    // vertical collision to stop the descent before freezing the finish pose.
+    if (_goalTouched && _player.grounded && _player.velocityY == 0) {
+      _phase = LevelPhase.completed;
+      clearInput();
+      return const [LevelEvent.completed];
+    }
+    final events = <LevelEvent>[
+      if (movement.jumped) LevelEvent.jumped,
+      if (movement.landed) LevelEvent.landed,
+      if (gateOpened) LevelEvent.gateOpened,
+      if (mechanismActivated) LevelEvent.mechanismActivated,
+    ];
+    for (var index = 0; index < geometry.checkpoints.length; index++) {
+      final checkpoint = geometry.checkpoints[index];
+      if (hitbox.overlaps(checkpoint) && _visitedCheckpoints.add(index)) {
+        _respawn = PlayerKinematicState(
+          x: (checkpoint.left + checkpoint.right) / 2,
+          y: checkpoint.bottom - tuning.playerHalfHeight,
+        );
+        mechanisms?.captureCheckpoint();
+        events.add(LevelEvent.checkpoint);
+      }
+    }
+    return events;
+  }
+
+  void clearInput() {
+    mechanisms?.discardInput(throughTick: _ticks);
+    _player = _player.copyWith(
+      jumpBufferTimeRemaining: 0,
+      velocityY: _jumpHeld && _player.velocityY < 0
+          ? _player.velocityY * tuning.jumpCutMultiplier
+          : _player.velocityY,
+    );
+    _jumpHeld = false;
+  }
+
+  void setPaused(bool value) {
+    if (value) clearInput();
+    _paused = value;
+  }
+
+  /// Manual retry restarts the room, clears checkpoints, and counts an attempt.
+  void restart() {
+    clearInput();
+    _respawn = geometry.spawn;
+    _player = geometry.spawn;
+    _visitedCheckpoints.clear();
+    _goalTouched = false;
+    _phase = LevelPhase.playing;
+    _paused = false;
+    _respawnTime = 0;
+    _attempts++;
+    mechanisms?.reset();
+    _openGates = _currentOpenGates();
+    _successfulMechanisms = _currentSuccessfulMechanisms();
+  }
+}

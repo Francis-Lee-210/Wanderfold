@@ -1,0 +1,327 @@
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import type { LevelDocumentV2 } from '@journalocracy/contracts'
+import { Workshop } from '../editor/Workshop'
+import { BrowserDraft, starterSheet } from '../editor/view/browser-draft'
+import { RecoveryStore } from '../editor/core/recovery'
+import { DesktopPlaytest } from './index'
+import { loadDesktopRuntime } from './runtime'
+import type { DesktopCommand, DesktopState, RuntimeFactory } from './types'
+
+vi.mock('./runtime', () => ({ loadDesktopRuntime: vi.fn() }))
+vi.mock('./renderer', () => ({ renderDesktopPlaytest: vi.fn() }))
+
+const frames = new Map<number, FrameRequestCallback>()
+let nextFrame = 1
+const dialogMethods = ['showModal', 'close'].map(name => ({ name, descriptor: Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype, name) }))
+
+function initialState(): DesktopState {
+  return {
+    phase: 'playing', paused: false, tick: 0, fixedStep: 1 / 120,
+    elapsedSeconds: 0, attempts: 1, deaths: 0,
+    player: { x: 64, y: 512, velocityX: 0, velocityY: 0, grounded: true },
+    checkpoints: [], mechanisms: [], nearbyStations: [], riddenTransport: null, station: null, inputs: [],
+  }
+}
+
+function runtime(initial: Partial<DesktopState> = {}) {
+  let state = { ...initialState(), ...initial }
+  const invoke = vi.fn((command: DesktopCommand): DesktopState => {
+    if (command.type === 'pause') state = { ...state, paused: command.paused }
+    if (command.type === 'restart') state = { ...initialState(), attempts: state.attempts + 1 }
+    if (command.type === 'advance') state = { ...state, tick: state.tick + command.steps }
+    return state
+  })
+  return { invoke }
+}
+
+function openWorkshop() {
+  const storage = new Map<string, string>()
+  const store = new RecoveryStore({ getItem: key => storage.get(key) ?? null, setItem: (key, value) => { storage.set(key, value) }, removeItem: key => { storage.delete(key) } }, 'desktop-test', 'workshop')
+  const draft = new BrowserDraft(store, async action => action())
+  render(<Workshop draft={draft} />)
+  return { model: draft.model, draft }
+}
+
+async function launch() {
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Play here' })) })
+}
+
+function frame(at: number) {
+  const pending = [...frames.values()]
+  frames.clear()
+  act(() => { for (const callback of pending) callback(at) })
+}
+
+beforeEach(() => {
+  vi.useFakeTimers()
+  frames.clear(); nextFrame = 1
+  vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} })
+  vi.spyOn(document, 'hasFocus').mockReturnValue(true)
+  vi.spyOn(document, 'hidden', 'get').mockReturnValue(false)
+  vi.stubGlobal('requestAnimationFrame', vi.fn((callback: FrameRequestCallback) => { const id = nextFrame++; frames.set(id, callback); return id }))
+  vi.stubGlobal('cancelAnimationFrame', vi.fn((id: number) => { frames.delete(id) }))
+  // jsdom has no modal top layer or Canvas. Keep the real keyboard/session
+  // wiring, and replace only platform APIs and the separate visual renderer.
+  Object.defineProperty(HTMLDialogElement.prototype, 'showModal', { configurable: true, value: vi.fn(function (this: HTMLDialogElement) { this.open = true }) })
+  Object.defineProperty(HTMLDialogElement.prototype, 'close', { configurable: true, value: vi.fn(function (this: HTMLDialogElement) { this.open = false }) })
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(function (this: HTMLCanvasElement) {
+    return this.getAttribute('aria-label')?.startsWith('Playable level') ? { setTransform: vi.fn() } as unknown as CanvasRenderingContext2D : null
+  })
+  vi.mocked(loadDesktopRuntime).mockReset()
+  vi.mocked(loadDesktopRuntime).mockResolvedValue(() => runtime())
+})
+afterEach(() => {
+  cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.useRealTimers()
+  for (const { name, descriptor } of dialogMethods) {
+    if (descriptor) Object.defineProperty(HTMLDialogElement.prototype, name, descriptor)
+    else Reflect.deleteProperty(HTMLDialogElement.prototype, name)
+  }
+})
+
+describe('desktop playtest workshop integration', () => {
+  it('offers one live author panel and keeps optional paused previews separate from the E shortcut', async () => {
+    const { model } = openWorkshop()
+    let id = ''
+    act(() => { id = model.place('prismWheel', { x: 6, y: 10 }) })
+    const player = runtime({ nearbyStations: [id], inputs: [{ source: 'relativeRotation', enabled: true, value: 0 }] })
+    vi.mocked(loadDesktopRuntime).mockResolvedValue(() => player)
+    await launch()
+    const panel = screen.getByRole('complementary', { name: 'Author sensor controls' })
+    expect(within(panel).getByText('Marked shore reached')).toBeInTheDocument()
+    expect(within(panel).queryByRole('button', { name: /^Open / })).not.toBeInTheDocument()
+    const advanced = within(panel).getByText('Pause & inspect one mechanism').closest('details')!
+    expect(advanced.open).toBe(false)
+    const canvas = screen.getByLabelText('Playable level. A or D to move, Space to jump.')
+    fireEvent.keyDown(canvas, { key: 'e', code: 'KeyE' })
+    expect(panel).toHaveFocus()
+    expect(player.invoke.mock.calls.some(([command]) => command.type === 'station')).toBe(false)
+    fireEvent.click(within(panel).getByRole('button', { name: 'Stop all sensor input' }))
+    expect(player.invoke).toHaveBeenCalledWith({ type: 'input', source: 'relativeRotation', enabled: false })
+    fireEvent.click(within(panel).getByText('Pause & inspect one mechanism'))
+    expect(advanced.open).toBe(true)
+    fireEvent.click(within(panel).getByRole('button', { name: 'Preview Prism wheel (6, 10)' }))
+    expect(player.invoke).toHaveBeenCalledWith({ type: 'station', id })
+  })
+
+  it('shows aboard live controls without presenting a vehicle as a sensor station', async () => {
+    const { model } = openWorkshop()
+    let id = ''
+    act(() => { id = model.place('ferryPlatform', { x: 6, y: 10 }) })
+    const player = runtime({ riddenTransport: { id, kind: 'ferryPlatform', source: 'tiltX', docked: true, departureReady: false, reboardRequired: false, enabled: true, value: 0 } })
+    vi.mocked(loadDesktopRuntime).mockResolvedValue(() => player)
+    await launch()
+    expect(screen.getByRole('group', { name: 'Aboard the ferry' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Open Sway ferry' })).not.toBeInTheDocument()
+    expect(screen.queryByLabelText('Enable Left/right tilt')).not.toBeInTheDocument()
+    const direction = screen.getByRole('button', { name: /Tilt right/ })
+    fireEvent.keyDown(direction, { code: 'Enter' }); fireEvent.keyUp(direction, { code: 'Enter' })
+    expect(player.invoke).toHaveBeenCalledWith({ type: 'transport', id, value: 700 })
+    expect(player.invoke).toHaveBeenCalledWith({ type: 'transport', id, value: 0 })
+    fireEvent(window, new Event('blur'))
+    expect(player.invoke).toHaveBeenLastCalledWith({ type: 'pause', paused: true })
+    expect(screen.getByRole('button', { name: /Tilt right/ })).toBeDisabled()
+  })
+  it('rejects an incomplete sheet before loading a runtime and leaves the draft intact', async () => {
+    const { model } = openWorkshop()
+    fireEvent.click(screen.getByRole('button', { name: 'New sheet' }))
+    const before = model.getSnapshot()
+    await launch()
+    expect(screen.getByRole('alert')).toHaveTextContent(/spawn|goal/i)
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(loadDesktopRuntime).not.toHaveBeenCalled()
+    expect(model.getSnapshot()).toBe(before)
+  })
+
+  it('commits the focused editor title on launch and takes a fresh draft when reopened', async () => {
+    const create = vi.fn<RuntimeFactory>(() => runtime())
+    vi.mocked(loadDesktopRuntime).mockResolvedValue(create)
+    const { model } = openWorkshop()
+    const title = screen.getByRole('textbox', { name: 'Level title' })
+    act(() => title.focus())
+    fireEvent.change(title, { target: { value: 'The latest unsaved title' } })
+    expect(model.getSnapshot().document.title).toBe('The first fold')
+    await launch()
+    expect(screen.getByRole('dialog', { name: 'The latest unsaved title' })).toBeInTheDocument()
+    expect(create.mock.calls[0][0].title).toBe('The latest unsaved title')
+    const opened = create.mock.calls[0][0]
+    fireEvent.click(screen.getByRole('button', { name: /Return to editor/ }))
+    const nextTitle = screen.getByRole('textbox', { name: 'Level title' })
+    act(() => nextTitle.focus())
+    fireEvent.change(nextTitle, { target: { value: 'Revised after playing' } })
+    await launch()
+    expect(create).toHaveBeenCalledTimes(2)
+    expect(create.mock.calls[1][0].title).toBe('Revised after playing')
+    expect(opened.title).toBe('The latest unsaved title')
+    expect(create.mock.calls[1][0]).not.toBe(opened)
+  })
+
+  it('isolates runtime mutations from the document and its undo/redo history', async () => {
+    const create = vi.fn<RuntimeFactory>(() => runtime())
+    vi.mocked(loadDesktopRuntime).mockResolvedValue(create)
+    const { model } = openWorkshop()
+    const initial = model.getSnapshot().document
+    act(() => model.setTitle('Before playing'))
+    const before = model.getSnapshot()
+    await launch()
+    const snapshot = create.mock.calls[0][0]
+    expect(snapshot).toEqual(before.document)
+    expect(snapshot).not.toBe(before.document)
+    // A runtime adapter is outside the editor's trust boundary. Even a bad
+    // adapter retaining and modifying its input must not corrupt authoring.
+    Reflect.set(snapshot, 'title', 'Changed by the runtime')
+    Reflect.set(snapshot.terrain, '0', 'solid')
+    Reflect.set(snapshot.entities[0], 'x', 10)
+    Reflect.set(snapshot.decorations.back, '0', 'star')
+    expect(model.getSnapshot()).toBe(before)
+    fireEvent.click(screen.getByRole('button', { name: /Return to editor/ }))
+    expect(model.getSnapshot()).toBe(before)
+    fireEvent.click(screen.getByRole('button', { name: /Undo/ }))
+    expect(model.getSnapshot().document).toEqual(initial)
+    fireEvent.click(screen.getByRole('button', { name: /Redo/ }))
+    expect(model.getSnapshot().document).toEqual(before.document)
+  })
+
+  it('keeps editor history, selection and tools unchanged by player keyboard shortcuts', async () => {
+    const engine = runtime()
+    vi.mocked(loadDesktopRuntime).mockResolvedValue(() => engine)
+    const { model } = openWorkshop()
+    act(() => { model.setTitle('A keyboard test'); model.select([model.getSnapshot().document.entities[0].id]) })
+    fireEvent.click(screen.getByRole('button', { name: 'Select tool' }))
+    const before = model.getSnapshot()
+    await launch()
+    const canvas = screen.getByLabelText('Playable level. A or D to move, Space to jump.')
+    expect(canvas).toHaveFocus()
+    for (const [key, code] of [['r', 'KeyR'], ['e', 'KeyE'], ['b', 'KeyB'], ['Delete', 'Delete'], ['ArrowRight', 'ArrowRight']]) {
+      fireEvent.keyDown(canvas, { key, code }); fireEvent.keyUp(canvas, { key, code })
+    }
+    fireEvent.keyDown(canvas, { key: 'z', code: 'KeyZ', ctrlKey: true })
+    fireEvent.keyDown(canvas, { key: 'z', code: 'KeyZ', metaKey: true })
+    fireEvent.keyDown(canvas, { key: 'y', code: 'KeyY', ctrlKey: true })
+    expect(engine.invoke).toHaveBeenCalledWith({ type: 'restart' })
+    expect(model.getSnapshot()).toBe(before)
+    fireEvent.click(screen.getByRole('button', { name: /Return to editor/ }))
+    expect(screen.getByRole('button', { name: 'Select tool' })).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('pauses on window blur, clears held keys, and resumes without consuming hidden time', async () => {
+    const engine = runtime()
+    vi.mocked(loadDesktopRuntime).mockResolvedValue(() => engine)
+    render(<DesktopPlaytest readDocument={starterSheet} />)
+    await launch()
+    const canvas = screen.getByLabelText('Playable level. A or D to move, Space to jump.')
+    frame(1000)
+    fireEvent.keyDown(canvas, { key: 'd', code: 'KeyD' })
+    fireEvent.keyDown(canvas, { key: ' ', code: 'Space' })
+    fireEvent(window, new Event('blur'))
+    expect(within(screen.getByRole('dialog')).getByRole('status')).toHaveTextContent('Paused')
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+    frame(61_000)
+    expect(engine.invoke.mock.calls.filter(([command]) => command.type === 'advance')).toHaveLength(0)
+    frame(61_010)
+    const advances = engine.invoke.mock.calls.map(([command]) => command).filter(command => command.type === 'advance')
+    expect(advances).toHaveLength(1)
+    expect(advances[0]).toMatchObject({ steps: 1, movement: { horizontal: 0, jumpPressed: false, jumpHeld: false, jumpReleased: false } })
+  })
+
+  it('preserves native Space activation for focused buttons and checkboxes while consuming canvas jumps', async () => {
+    const { model } = openWorkshop()
+    act(() => model.place('railPlatform', { x: 6, y: 10 }))
+    await launch()
+    const dialog = screen.getByRole('dialog')
+    for (const control of [within(dialog).getByRole('button', { name: 'Restart' }), within(dialog).getByRole('checkbox')]) {
+      act(() => control.focus())
+      for (const type of ['keydown', 'keyup']) {
+        const event = new KeyboardEvent(type, { key: ' ', code: 'Space', bubbles: true, cancelable: true })
+        fireEvent(control, event)
+        expect(event.defaultPrevented).toBe(false)
+      }
+    }
+    const canvas = screen.getByLabelText('Playable level. A or D to move, Space to jump.')
+    act(() => canvas.focus())
+    for (const type of ['keydown', 'keyup']) {
+      const event = new KeyboardEvent(type, { key: ' ', code: 'Space', bubbles: true, cancelable: true })
+      fireEvent(canvas, event)
+      expect(event.defaultPrevented).toBe(true)
+    }
+  })
+
+  it('disposes the runtime, animation, and focus handlers when returning to the editor', async () => {
+    const engine = runtime()
+    vi.mocked(loadDesktopRuntime).mockResolvedValue(() => engine)
+    render(<DesktopPlaytest readDocument={starterSheet} />)
+    const trigger = screen.getByRole('button', { name: 'Play here' })
+    act(() => trigger.focus())
+    await launch()
+    expect(frames.size).toBe(1)
+    fireEvent.click(screen.getByRole('button', { name: /Return to editor/ }))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(frames.size).toBe(0)
+    expect(trigger).toHaveFocus()
+    expect(engine.invoke.mock.calls.filter(([command]) => command.type === 'dispose')).toHaveLength(1)
+    const callsAtClose = engine.invoke.mock.calls.length
+    fireEvent(window, new Event('blur'))
+    frame(1000)
+    expect(engine.invoke).toHaveBeenCalledTimes(callsAtClose)
+  })
+})
+
+describe('desktop runtime loading lifetime', () => {
+  it.each(['hidden tab', 'window without focus'])('starts paused when loading finishes in a %s and never catches up hidden time', async condition => {
+    let finish!: (create: RuntimeFactory) => void
+    vi.mocked(loadDesktopRuntime).mockReturnValue(new Promise(resolve => { finish = resolve }))
+    const engine = runtime()
+    render(<DesktopPlaytest readDocument={starterSheet} />)
+    await launch()
+    if (condition === 'hidden tab') vi.spyOn(document, 'hidden', 'get').mockReturnValue(true)
+    else vi.mocked(document.hasFocus).mockReturnValue(false)
+    // The blur/visibility transition happened before PlaytestRun mounted, so
+    // event listeners alone cannot notice it when the bundle finally arrives.
+    await act(async () => { finish(() => engine) })
+    const dialog = screen.getByRole('dialog')
+    expect(within(dialog).getByRole('status')).toHaveTextContent('Paused')
+    expect(within(dialog).getByRole('button', { name: 'Continue' })).toBeInTheDocument()
+    frame(1000)
+    expect(engine.invoke.mock.calls.filter(([command]) => command.type === 'advance')).toHaveLength(0)
+    vi.spyOn(document, 'hidden', 'get').mockReturnValue(false)
+    vi.mocked(document.hasFocus).mockReturnValue(true)
+    // Browsers may suspend RAF in the background. Resuming before its next
+    // callback must not spend that suspended minute as simulation time.
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Continue' }))
+    frame(61_000)
+    expect(engine.invoke.mock.calls.filter(([command]) => command.type === 'advance')).toHaveLength(0)
+    frame(61_010)
+    const advances = engine.invoke.mock.calls.map(([command]) => command).filter(command => command.type === 'advance')
+    expect(advances).toHaveLength(1)
+    expect(advances[0].steps).toBe(1)
+  })
+
+  it('does not create a session when loading finishes after the player was closed', async () => {
+    let finish!: (create: RuntimeFactory) => void
+    vi.mocked(loadDesktopRuntime).mockReturnValue(new Promise(resolve => { finish = resolve }))
+    const create = vi.fn<RuntimeFactory>(() => runtime())
+    render(<DesktopPlaytest readDocument={starterSheet} />)
+    await launch()
+    expect(screen.getByRole('status')).toHaveTextContent('Preparing your stage')
+    fireEvent.click(screen.getByRole('button', { name: /Return to editor/ }))
+    await act(async () => { finish(create) })
+    expect(create).not.toHaveBeenCalled()
+    expect(frames.size).toBe(0)
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
+  it('keeps load failure visible and retries with the same captured draft', async () => {
+    const create = vi.fn<RuntimeFactory>(() => runtime())
+    vi.mocked(loadDesktopRuntime).mockRejectedValueOnce(new Error('Player bundle is unavailable')).mockResolvedValueOnce(create)
+    let draft: LevelDocumentV2 = starterSheet()
+    render(<DesktopPlaytest readDocument={() => draft} />)
+    await launch()
+    expect(screen.getByRole('alert')).toHaveTextContent('Player bundle is unavailable')
+    draft = { ...draft, title: 'Changed outside this player' }
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Retry loading' })) })
+    expect(loadDesktopRuntime).toHaveBeenCalledTimes(2)
+    expect(create.mock.calls[0][0].title).toBe('The first fold')
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(screen.getByLabelText('Playable level. A or D to move, Space to jump.')).toBeInTheDocument()
+  })
+})

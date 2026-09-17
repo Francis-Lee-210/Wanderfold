@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Swaybound · Camera reference cards</title>
+<style>
+:root{color-scheme:light;--ink:#173E48;--paper:#EEE6D9;--teal:#176D72;--gold:#DAB85A}
+*{box-sizing:border-box}body{margin:0;background:#f7f3eb;color:var(--ink);font:17px/1.55 Arial,sans-serif}
+header,main,footer{max-width:1220px;margin:auto;padding:32px 28px}header{padding-top:56px;padding-bottom:14px}
+.brand{font-size:12px;letter-spacing:.22em;color:var(--teal);margin:0 0 14px}h1{font:clamp(36px,5vw,60px)/1.1 Georgia,serif;font-weight:normal;margin:0 0 24px}
+p{max-width:830px;margin:12px 0}.hint{border-left:3px solid var(--gold);padding-left:18px}button{border:0;background:var(--ink);color:var(--paper);font:inherit;padding:12px 22px;cursor:pointer;margin-top:16px}button:hover{background:var(--teal)}button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}.card{min-width:0}img{display:block;width:100%;height:auto;box-shadow:0 4px 15px #173e4814}.open{display:block;padding:14px 0;color:var(--teal);text-underline-offset:4px}.open span{float:right}footer{font-size:14px;padding-top:0}footer p{max-width:1000px}
+@page{size:A4 portrait;margin:8mm}@media print{body{background:white}header,footer,.open{display:none}main{display:block;padding:0;max-width:none}.card{break-after:page;page-break-after:always;height:280mm}.card:last-child{break-after:auto;page-break-after:auto}img{height:280mm;width:100%;object-fit:contain;box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body>
+<header><p class="brand">SWAYBOUND / PAPER THEATRE</p><h1>A colour to borrow.</h1>
+<p>Open one card at a time on a second screen, or print these five sheets in colour at actual size. Keep the camera preview’s central square entirely inside the plain sample block. The folded border is decoration.</p>
+<p>At a safe station, choose Native sensors, request camera access separately, then Start. For a shade station, show <strong>Light</strong> for about one second before switching to <strong>Dark</strong>. Keep the room lighting and display brightness unchanged between them.</p>
+<p class="hint">Use normal room light and comfortable screen brightness. Avoid glare and flash. Screens, printers, lighting and camera auto-exposure can change the reading; these cards still need physical-device confirmation. The equivalent colour and brightness sliders offer the same route.</p>
+<button type="button" onclick="window.print()">Print all five cards</button></header>
+<main><article class="card"><a href="red.svg" aria-label="Open the red reference card"><img src="red.svg" alt="Red camera reference card with one large plain sample" width="800" height="1120"/></a><a class="open" href="red.svg">Open red card <span aria-hidden="true">↗</span></a></article>
+<article class="card"><a href="green.svg" aria-label="Open the green reference card"><img src="green.svg" alt="Green camera reference card with one large plain sample" width="800" height="1120"/></a><a class="open" href="green.svg">Open green card <span aria-hidden="true">↗</span></a></article>
+<article class="card"><a href="blue.svg" aria-label="Open the blue reference card"><img src="blue.svg" alt="Blue camera reference card with one large plain sample" width="800" height="1120"/></a><a class="open" href="blue.svg">Open blue card <span aria-hidden="true">↗</span></a></article>
+<article class="card"><a href="light.svg" aria-label="Open the light reference card"><img src="light.svg" alt="Light camera reference card with one large plain sample" width="800" height="1120"/></a><a class="open" href="light.svg">Open light card <span aria-hidden="true">↗</span></a></article>
+<article class="card"><a href="dark.svg" aria-label="Open the dark reference card"><img src="dark.svg" alt="Dark camera reference card with one large plain sample" width="800" height="1120"/></a><a class="open" href="dark.svg">Open dark card <span aria-hidden="true">↗</span></a></article></main>
+<footer><p>Editable SVG originals · Original code-authored support artwork using the Paper Theatre border palette. Sample blocks are flat sRGB colours with no texture, labels or gradients inside the sampling area. No external assets, fonts or network requests. Printing may require enabling background colours.</p></footer>
+</body></html>

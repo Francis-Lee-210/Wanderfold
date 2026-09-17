@@ -1,0 +1,33 @@
+[
+  {
+    "command": [
+      "/Users/LITC/Library/Android/sdk/platform-tools/adb",
+      "-s",
+      "emulator-5554",
+      "shell",
+      "am",
+      "force-stop",
+      "nz.ac.auckland.cs734.journalocracy_mobile"
+    ],
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "/Users/LITC/Library/Android/sdk/platform-tools/adb",
+      "-s",
+      "emulator-5554",
+      "shell",
+      "am",
+      "start",
+      "-W",
+      "-a",
+      "android.intent.action.VIEW",
+      "-d",
+      "swaybound://play/publications/aaa39541-7bae-4fe8-8305-5be0c062bb48/versions/1",
+      "nz.ac.auckland.cs734.journalocracy_mobile"
+    ],
+    "exitCode": 0,
+    "output": "Starting: Intent { act=android.intent.action.VIEW dat=swaybound://play/... pkg=nz.ac.auckland.cs734.journalocracy_mobile }\nStatus: ok\nLaunchState: COLD\nActivity: nz.ac.auckland.cs734.journalocracy_mobile/.MainActivity\nTotalTime: 3458\nWaitTime: 3461\nComplete"
+  }
+]

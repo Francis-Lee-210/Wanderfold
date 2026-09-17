@@ -1,0 +1,145 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+
+import '../gameplay/run_completion.dart';
+import 'campaign_library.dart';
+import 'campaign_progress.dart';
+import 'campaign_storage.dart';
+
+class CampaignController extends ChangeNotifier {
+  CampaignController({
+    Future<CampaignLibrary> Function()? library,
+    Future<CampaignStorage> Function()? storage,
+  }) : _libraryLoader = library ?? CampaignLibrary.bundled,
+       _storageLoader = storage ?? FileCampaignStorage.inAppSupport;
+  final Future<CampaignLibrary> Function() _libraryLoader;
+  final Future<CampaignStorage> Function() _storageLoader;
+  CampaignStorage? _storage;
+  CampaignLibrary? library;
+  CampaignProgress _progress = CampaignProgress();
+  CampaignProgress get progress => _progress;
+  bool loading = false, saving = false, readFailed = false, recovered = false;
+  bool initialized = false, _closed = false;
+  int _savedGeneration = 0;
+  String? error;
+  Future<void>? _writer;
+  bool get dirty => progress.generation != _savedGeneration;
+  void _notify() {
+    if (!_closed) notifyListeners();
+  }
+
+  Future<void> load() async {
+    if (_closed || loading || _writer != null) return;
+    if (initialized && library != null && !readFailed) return;
+    loading = true;
+    error = null;
+    _notify();
+    try {
+      library ??= await _libraryLoader();
+      _storage ??= await _storageLoader();
+      final loaded = await _storage!.read();
+      if (_closed) return;
+      final pending = dirty;
+      _savedGeneration = loaded.progress.generation;
+      _progress = pending
+          ? loaded.progress.mergeSession(progress)
+          : loaded.progress;
+      recovered = loaded.recovered;
+      readFailed = false;
+    } catch (_) {
+      if (!_closed) {
+        readFailed = library != null;
+        error = library == null
+            ? 'The journey could not be opened. Try loading again.'
+            : 'Saved progress could not be read. You can play for this session. Retry loading or explicitly reset progress.';
+      }
+    } finally {
+      initialized = true;
+      loading = false;
+      _notify();
+    }
+    if (!_closed && !readFailed && dirty) await retrySave();
+  }
+
+  bool canPlay(OfficialLevel level) =>
+      !loading && library != null && progress.unlocked(library!, level);
+  void enter(OfficialLevel level) {
+    _check(level);
+    _progress = progress.entered(level.id);
+    _notify();
+    unawaited(retrySave());
+  }
+
+  void complete(OfficialLevel level, RunCompletion run) {
+    if (_closed) return;
+    _check(level);
+    _progress = progress.completed(level, run);
+    _notify();
+    unawaited(retrySave());
+  }
+
+  void _check(OfficialLevel level) {
+    if (_closed ||
+        !canPlay(level) ||
+        library!.byId(level.id).contentHash != level.contentHash) {
+      throw StateError('This official stage is not available.');
+    }
+  }
+
+  Future<void> retrySave() {
+    if (_closed || loading || readFailed || !dirty || _storage == null) {
+      return Future.value();
+    }
+    return _writer ??= Future<void>.microtask(_flush).whenComplete(() {
+      _writer = null;
+      if (!_closed && dirty && error == null) unawaited(retrySave());
+    });
+  }
+
+  Future<void> _flush() async {
+    saving = true;
+    error = null;
+    _notify();
+    try {
+      while (!_closed && dirty) {
+        final value = progress;
+        await _storage!.write(value);
+        _savedGeneration = value.generation;
+      }
+    } catch (_) {
+      error = 'Progress is active for this session but could not be saved. Retry saving before closing the app.';
+    } finally {
+      saving = false;
+      _notify();
+    }
+  }
+
+  Future<void> reset() async {
+    if (_closed || loading || _writer != null) return;
+    loading = true;
+    _notify();
+    try {
+      _storage ??= await _storageLoader();
+      await _storage!.preserveBeforeReset();
+      if (_closed) return;
+      _progress = CampaignProgress(generation: 1);
+      _savedGeneration = 0;
+      readFailed = false;
+      recovered = false;
+      error = null;
+    } catch (_) {
+      error = 'Progress could not be reset. Existing files have been kept.';
+    } finally {
+      loading = false;
+      _notify();
+    }
+    if (error == null) await retrySave();
+  }
+
+  @override
+  void dispose() {
+    _closed = true;
+    super.dispose();
+  }
+}

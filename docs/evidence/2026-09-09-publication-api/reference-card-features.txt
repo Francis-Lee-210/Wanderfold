@@ -1,0 +1,6 @@
+red #E62020: hue=0, saturation=861, confidence=1.000, luminance=0.357655, colourReady=true
+green #20C020: hue=333, saturation=833, confidence=1.000, luminance=0.493804, colourReady=true
+blue #2020E6: hue=667, saturation=861, confidence=1.000, luminance=0.214008, colourReady=true
+light #C8C8C8: hue=0, saturation=0, confidence=0.000, luminance=0.784314, colourReady=false
+dark #202020: hue=0, saturation=0, confidence=0.000, luminance=0.125490, colourReady=false
+Light baseline eligible; dark/light normalized=160, inside both 250 and 300 shade thresholds. Ideal digital samples only; no camera/display/print calibration claim.

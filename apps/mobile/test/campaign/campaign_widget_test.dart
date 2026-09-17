@@ -1,0 +1,425 @@
+import 'package:flame/game.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:journalocracy_mobile/campaign/campaign_controller.dart';
+import 'package:journalocracy_mobile/campaign/campaign_library.dart';
+import 'package:journalocracy_mobile/campaign/campaign_page.dart';
+import 'package:journalocracy_mobile/gameplay/flame/level_game.dart';
+import 'package:journalocracy_mobile/gameplay/level_screen.dart';
+import 'package:journalocracy_mobile/gameplay/world/level_simulation.dart';
+import 'package:journalocracy_mobile/main.dart';
+import 'package:journalocracy_mobile/preferences/player_preferences.dart';
+import 'package:journalocracy_mobile/preferences/preferences_controller.dart';
+import 'package:journalocracy_mobile/preferences/preferences_scope.dart';
+
+import '../preferences/preferences_test.dart' show MemoryPreferencesStorage;
+import 'campaign_test.dart'
+    show CampaignFileBundle, MemoryCampaignStorage, campaignRun;
+
+Future<void> routeFrames(WidgetTester tester) async {
+  await tester.pump();
+  await tester.pump();
+  bool transitioning() => find
+      .byWidgetPredicate(
+        (widget) =>
+            widget is Scaffold || widget is AlertDialog || widget is Dialog,
+        skipOffstage: false,
+      )
+      .evaluate()
+      .map((element) => ModalRoute.of(element)?.animation?.status)
+      .any(
+        (status) =>
+            status == AnimationStatus.forward ||
+            status == AnimationStatus.reverse,
+      );
+  // Observe route lifetimes, while the game's ticker continues independently.
+  for (var frame = 0; frame < 120 && transitioning(); frame++) {
+    await tester.pump(const Duration(milliseconds: 16));
+  }
+  expect(transitioning(), false);
+  await tester.pump();
+}
+
+Future<void> tapText(WidgetTester tester, String text) async {
+  final found = find.text(text);
+  await tester.ensureVisible(found);
+  await tester.tap(found);
+  await routeFrames(tester);
+}
+
+Future<void> keyboardWalk(WidgetTester tester, LevelGame game, double x) async {
+  await tester.sendKeyDownEvent(LogicalKeyboardKey.arrowRight);
+  for (
+    var t = 0;
+    t < 2500 &&
+        game.simulation.player.x < x &&
+        game.simulation.phase != LevelPhase.completed;
+    t++
+  ) {
+    game.update(1 / 120);
+  }
+  await tester.pump();
+}
+
+Future<void> keyboardJump(WidgetTester tester, LevelGame game) async {
+  await tester.sendKeyDownEvent(LogicalKeyboardKey.space);
+  game.update(1 / 120);
+  for (
+    var t = 0;
+    t < 240 &&
+        !game.simulation.player.grounded &&
+        game.simulation.phase == LevelPhase.playing;
+    t++
+  ) {
+    game.update(1 / 120);
+  }
+  await tester.sendKeyUpEvent(LogicalKeyboardKey.space);
+  game.update(1 / 120);
+  await tester.pump();
+}
+
+void main() {
+  late CampaignLibrary library;
+  late PreferencesController prefs;
+  setUpAll(() async {
+    library = await CampaignLibrary.bundled(bundle: CampaignFileBundle());
+  });
+  setUp(() async {
+    // Campaign progression tests do not host a native playback plugin. Audio
+    // stop/exit ordering is covered by the injected audio lifecycle tests.
+    final preferencesStore = MemoryPreferencesStorage()
+      ..value = const PlayerPreferences(music: false, soundEffects: false);
+    prefs = PreferencesController(storage: () async => preferencesStore);
+    await prefs.load();
+    addTearDown(prefs.dispose);
+  });
+  testWidgets(
+    'real offline campaign completion unlocks the next stage and restores through a new app owner',
+    (tester) async {
+      tester.view.physicalSize = const Size(1000, 600);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final store = MemoryCampaignStorage();
+      final controller = CampaignController(
+        library: () async => library,
+        storage: () async => store,
+      );
+      await controller.load();
+      addTearDown(controller.dispose);
+      await tester.pumpWidget(
+        SwayboundApp(campaign: controller, preferences: prefs),
+      );
+      await routeFrames(tester);
+      await tapText(tester, 'Play official levels');
+      expect(
+        find.text('Locked'),
+        findsNWidgets(
+          library.story.where((level) => level.chapter == 1).length - 1,
+        ),
+      );
+      await tester.tap(find.byTooltip('2 · The needle gardens'));
+      await routeFrames(tester);
+      expect(
+        find.byKey(const ValueKey('campaign-card-north-garden')),
+        findsOneWidget,
+      );
+      expect(
+        find.text('Locked'),
+        findsNWidgets(
+          library.story.where((level) => level.chapter == 2).length,
+        ),
+      );
+      expect(find.text('1-4 · Folding Crossing'), findsNothing);
+      await tester.tap(find.byTooltip('1 · The waking shore'));
+      await routeFrames(tester);
+      await tester.tap(
+        find.byKey(const ValueKey('campaign-guide-firstlight-quay')),
+      );
+      await routeFrames(tester);
+      expect(
+        find.text('Movement and jump · No sensor permission needed.'),
+        findsOneWidget,
+      );
+      await tester.tap(find.byTooltip('Close stage guide'));
+      await routeFrames(tester);
+      await tester.tap(find.byKey(const ValueKey('campaign-start')));
+      await routeFrames(tester);
+      expect(find.byType(Dialog), findsNothing);
+      final game =
+          tester.widget<GameWidget>(find.byType(GameWidget<LevelGame>)).game
+              as LevelGame;
+      expect(find.text('Sensor station'), findsNothing);
+      expect(find.textContaining('Equivalent controls'), findsNothing);
+      await keyboardWalk(tester, game, 228);
+      await keyboardJump(tester, game);
+      await keyboardWalk(tester, game, 364);
+      await keyboardJump(tester, game);
+      await keyboardWalk(tester, game, 600);
+      await keyboardJump(tester, game);
+      await keyboardWalk(tester, game, 720);
+      await keyboardJump(tester, game);
+      await keyboardWalk(tester, game, 935);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.arrowRight);
+      await controller.retrySave();
+      await tester.pump();
+      expect(game.simulation.phase, LevelPhase.completed);
+      expect(controller.progress.cleared['firstlight-quay']!.lastInputModes, [
+        'movement:keyboard',
+      ]);
+      expect(find.text('Next · 1-2 · Sway Channel'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(LevelScreen),
+          matching: find.text('Progress saved on this device.'),
+        ),
+        findsOneWidget,
+      );
+      await tapText(tester, 'Next · 1-2 · Sway Channel');
+      expect(find.byType(Dialog), findsNothing);
+      final second =
+          tester.widget<GameWidget>(find.byType(GameWidget<LevelGame>)).game
+              as LevelGame;
+      expect(identical(game, second), false);
+      expect(second.simulation.phase, LevelPhase.playing);
+      await tester.tap(find.byTooltip('Pause level'));
+      await tester.pump();
+      await tapText(tester, 'Stage guide');
+      expect(find.textContaining('Walk onto the ferry'), findsOneWidget);
+      await tapText(tester, 'Back to pause');
+      expect(second.simulation.paused, true);
+      // The first route's future has already ended at Next's replacement.
+      // Deliver a later run completion through the controller to check that
+      // the returning selector follows current progress, not a captured ID.
+      controller.complete(library.byId('sway-channel'), campaignRun());
+      await controller.retrySave();
+      await tester.pump();
+      await tapText(tester, 'Return to journey');
+      expect(find.text('Your journey'), findsOneWidget);
+      expect(
+        tester
+            .widget<Text>(find.byKey(const ValueKey('campaign-selected-stage')))
+            .data,
+        '1-3 · Foldlift Walk',
+      );
+      await tester.pumpWidget(const SizedBox.shrink());
+      await routeFrames(tester);
+      final restored = CampaignController(
+        library: () async => library,
+        storage: () async => store,
+      );
+      await restored.load();
+      addTearDown(restored.dispose);
+      await tester.pumpWidget(
+        MaterialApp(home: CampaignPage(controller: restored)),
+      );
+      await tester.pump();
+      expect(
+        tester
+            .widget<Text>(find.byKey(const ValueKey('campaign-selected-stage')))
+            .data,
+        '1-3 · Foldlift Walk',
+      );
+      expect(restored.progress.cleared.length, 2);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+    },
+  );
+  testWidgets(
+    'all chapter tabs and independent experiments are reachable in a fresh journey',
+    (tester) async {
+      tester.view.physicalSize = const Size(1000, 600);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final store = MemoryCampaignStorage();
+      final controller = CampaignController(
+        library: () async => library,
+        storage: () async => store,
+      );
+      await controller.load();
+      addTearDown(controller.dispose);
+      await tester.pumpWidget(
+        PreferencesScope(
+          controller: prefs,
+          child: MaterialApp(home: CampaignPage(controller: controller)),
+        ),
+      );
+      await routeFrames(tester);
+      expect(find.text('0 / 15'), findsOneWidget);
+      expect(
+        find.text('The remaining chapters are still being made.'),
+        findsNothing,
+      );
+      for (final chapter in [2, 3, 4]) {
+        await tester.tap(
+          find.byTooltip('$chapter · ${library.chapters[chapter]}'),
+        );
+        await routeFrames(tester);
+        for (final level in library.story.where(
+          (level) => level.chapter == chapter,
+        )) {
+          expect(
+            find.byKey(ValueKey('campaign-card-${level.id}')),
+            findsOneWidget,
+          );
+        }
+        expect(find.text('Locked'), findsNWidgets(chapter == 2 ? 3 : 4));
+        expect(
+          find.byKey(const ValueKey('campaign-card-three-bearings')),
+          findsNothing,
+        );
+      }
+      await tester.tap(find.byTooltip('Device experiments'));
+      await routeFrames(tester);
+      expect(find.text('Ready'), findsNWidgets(4));
+      expect(find.text('Locked'), findsNothing);
+      for (final lab in library.levels.where((level) => level.laboratory)) {
+        await tester.tap(find.byKey(ValueKey('campaign-select-${lab.id}')));
+        await tester.tap(find.byKey(ValueKey('campaign-guide-${lab.id}')));
+        await routeFrames(tester);
+        expect(
+          find.byKey(const ValueKey('campaign-stage-guide')),
+          findsOneWidget,
+        );
+        expect(find.text(lab.briefing.first), findsOneWidget);
+        await tester.tap(find.byKey(const ValueKey('campaign-guide-start')));
+        await routeFrames(tester);
+        final game =
+            tester.widget<GameWidget>(find.byType(GameWidget<LevelGame>)).game
+                as LevelGame;
+        expect(game.contentHash, lab.contentHash);
+        expect(game.simulation.phase, LevelPhase.playing);
+        expect(controller.progress.cleared, isEmpty);
+        await tester.tap(find.byTooltip('Pause level'));
+        await tester.pump();
+        await tapText(tester, 'Return to journey');
+        expect(find.text('Device experiments'), findsOneWidget);
+        expect(
+          tester
+              .widget<Text>(
+                find.byKey(const ValueKey('campaign-selected-stage')),
+              )
+              .data,
+          lab.title,
+        );
+      }
+      await controller.retrySave();
+      expect(store.value.cleared, isEmpty);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+    },
+  );
+  testWidgets(
+    'renumbered chapter two cards, guides and games share a title without changing map identity',
+    (tester) async {
+      tester.view.physicalSize = const Size(844, 390);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final store = MemoryCampaignStorage();
+      for (final level in library.story.take(6)) {
+        store.value = store.value.completed(level, campaignRun());
+      }
+      store.value = store.value.entered('three-bearings');
+      final controller = CampaignController(
+        library: () async => library,
+        storage: () async => store,
+      );
+      await controller.load();
+      addTearDown(controller.dispose);
+      await tester.pumpWidget(
+        PreferencesScope(
+          controller: prefs,
+          child: MaterialApp(home: CampaignPage(controller: controller)),
+        ),
+      );
+      await routeFrames(tester);
+      expect(
+        find.byKey(const ValueKey('campaign-card-three-bearings')),
+        findsNothing,
+      );
+      for (final id in ['prism-observatory', 'chime-relay']) {
+        final level = library.byId(id);
+        expect(
+          find.descendant(
+            of: find.byKey(ValueKey('campaign-card-$id')),
+            matching: find.text(level.title),
+          ),
+          findsOneWidget,
+        );
+        await tester.tap(find.byKey(ValueKey('campaign-select-$id')));
+        await tester.pump();
+        await tester.tap(find.byKey(ValueKey('campaign-guide-$id')));
+        await routeFrames(tester);
+        expect(
+          find.descendant(
+            of: find.byKey(const ValueKey('campaign-stage-guide')),
+            matching: find.text(level.title),
+          ),
+          findsOneWidget,
+        );
+        await tester.tap(find.byTooltip('Close stage guide'));
+        await routeFrames(tester);
+        await tester.tap(find.byKey(const ValueKey('campaign-start')));
+        await routeFrames(tester);
+        final screen = tester.widget<LevelScreen>(find.byType(LevelScreen));
+        expect(screen.title, level.title);
+        expect(screen.documentV2!.title, level.document.title);
+        expect(screen.documentV2!.contentHash, level.contentHash);
+        expect(find.text(level.title), findsOneWidget);
+        expect(find.text(level.document.title), findsNothing);
+        await tester.tap(find.byTooltip('Pause level'));
+        await tester.pump();
+        await tapText(tester, 'Return to journey');
+      }
+      await controller.retrySave();
+      expect(store.value.cleared, hasLength(6));
+      expect(store.preserved, 0);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+    },
+  );
+  testWidgets(
+    'small landscape supports briefing, explicit reset cancellation and visible save failure',
+    (tester) async {
+      tester.view.physicalSize = const Size(568, 320);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final store = MemoryCampaignStorage()..failWrite = true;
+      final controller = CampaignController(
+        library: () async => library,
+        storage: () async => store,
+      );
+      await controller.load();
+      addTearDown(controller.dispose);
+      controller.enter(library.story.first);
+      await controller.retrySave();
+      await tester.pumpWidget(
+        MaterialApp(home: CampaignPage(controller: controller)),
+      );
+      await tester.pump();
+      expect(find.text('Retry saving'), findsOneWidget);
+      await tester.tap(find.byTooltip('Journey information'));
+      await routeFrames(tester);
+      await tapText(tester, 'Reset journey progress');
+      await routeFrames(tester);
+      await tapText(tester, 'Keep progress');
+      expect(store.preserved, 0);
+      await tester.tap(
+        find.byKey(const ValueKey('campaign-guide-firstlight-quay')),
+      );
+      await routeFrames(tester);
+      await tester.tap(find.byTooltip('Close stage guide'));
+      await routeFrames(tester);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+    },
+  );
+}

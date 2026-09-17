@@ -1,0 +1,7 @@
+# Local backend evidence — 2026-09-08
+
+- `http-smoke.json`: output from the committed `apps/api/scripts/http-smoke.mjs`, run against the actual compiled API listener on `127.0.0.1:3000`. Signup → captured local verification mail → verification → login → create the browser-exported V2 map → save revision 2 → reject revision 1 with HTTP 409. The disposable account, maps and capture files were removed by the same script.
+- `recovery-log.json`: actual access-log entry for a synthetic recovery credential in the URL path. The credential was replaced by `[redacted]`; it did not appear in captured logs. The handler returned HTTP 302. This tests logging, not the synthetic credential's validity.
+- `mail-viewer.png`: CUA screenshot of the local capture viewer at `127.0.0.1:8025` after test cleanup. It correctly displays the empty state. Successful mail delivery/verification is proved by the HTTP smoke and database integration tests, not by this empty screenshot.
+
+The final staged-source checkout `/tmp/swaybound-auth-clean.fl6nivf4` passed offline `npm ci`, complete `npm run check` (Web 29, API 4, contracts 19 plus generated checks and all builds), and the 9 real-PostgreSQL integration tests. See the execution log and [backend documentation](../../SWAYBOUND_LOCAL_BACKEND.md) for exact scope and commands. No browser account/save UI, snapshot distribution or mobile result return is claimed by this milestone.

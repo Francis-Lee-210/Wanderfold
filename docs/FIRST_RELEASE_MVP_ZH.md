@@ -1,9 +1,5 @@
 # 第一版MVP
 
-[英文范围摘要](./FIRST_RELEASE_MVP.md) · [英文正式规格（权威版）](./FIRST_RELEASE_MVP_SPEC.md) · [正式规格中文对照](./FIRST_RELEASE_MVP_SPEC_ZH.md)
-
-本文是Must Have范围摘要的中文对照，英文为权威版。正式规格记录已确认的行为与验收条件，实施指南提供详细工程约束；三类文档及其中英文版本必须保持一致。
-
 ## MoSCoW决定
 
 - 本文档只包含第一版MVP的**Must Have**要求。
@@ -47,7 +43,6 @@
 - 游戏包含出生、左右移动、一次地面跳跃、可变跳跃高度、Coyote Time和Jump Buffer。
 - 游戏包含实体地面、单向平台、方向性尖刺、跌出边界死亡和终点。
 - 死亡时锁定输入，显示约0.5秒反馈，尝试次数加一并重新出生。
-- 进入关卡时为Attempt 1；每次死亡／重生只加一。Pause／Resume保留次数；Restart将当前关卡及次数重置为1，但不续期远程访问。
 - 游戏包含Pause、Resume、Restart和Exit。
 - `Test a Level`支持QR扫描和六位PIN输入。
 - 仅在开始QR扫描时申请Camera权限。
@@ -68,8 +63,6 @@
 - 编辑器包含Title和可选Description。
 - 编辑器为编辑命令提供Undo和Redo。
 - 编辑器验证恰好一个Spawn、恰好一个Goal、合法标识符、坐标范围和占位合法性。
-- 每格最多一个Object，且只能放在`empty` Terrain上。冲突放置必须拒绝并反馈，不删除已有内容、不新增Undo记录；合法的Spawn／Goal移动是单个原子可撤销命令。
-- Title去除首尾空白后为1–80个Unicode码点；可选Description最多500个Unicode码点，空Description保存为`null`。
 - 结构验证不宣称地图一定可通关。
 - Save必须由用户明确触发，并显示Saved、Saving、Unsaved和Error状态。
 - 存在未保存内容时，离开页面必须警告。
@@ -94,11 +87,9 @@
 - PIN为六位数字，并在有效Session中保持唯一。
 - QR只包含不透明高熵Token或链接，绝不包含Level JSON。
 - 数据库只保存QR Token的SHA-256 Hash。
-- 每次成功QR／PIN解析都生成新的Result Credential，并原子替换其存储Hash。只有最新凭据可以提交结果；轮换不得延长有效期、改变Snapshot或删除已有结果。
 - Session过期前，Mobile可以重复游玩该Snapshot。
 - `PlaytestResult`记录`Passed`、内容Hash和完成时间。
 - Result验证必须检查Access Token、Session状态、过期时间和精确Snapshot Hash。
-- 返回幂等结果前仍须验证当前Result Credential；已过期、撤销或被替换的凭据不能被当作成功提交。
 - MVP的Result验证不宣称具备Replay Verification或Anti-cheat能力。
 - 提供`GET /api/v1/health`。
 - 提供可重复执行的Prisma开发和部署Migration。
@@ -113,15 +104,14 @@
 - 教程提示和说明属于应用UI，不属于`LevelDocumentV1`。
 - TypeScript和Dart必须验证同一组Valid和Invalid Fixtures。
 - 不可变Snapshot使用确定性JSON Canonicalisation和SHA-256 Hash。
-- Object最多576个；验证并规范化后的UTF-8 Document最多64 KiB（65,536字节）。完整Application JSON Request Body（含Metadata及空白）另设128 KiB（131,072字节）上限，在解析前执行。
 
-## 可替换MVP美术Must Have
+## 占位美术Must Have
 
-- 默认使用[Pixel Frog的Pixel Adventure 1](https://pixelfrog-assets.itch.io/pixel-adventure-1)精选静态子集，作为可替换的第一版美术来源，适用[CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)。
-- 提供透明Player、Solid Platform、明显区分的One-way Platform、方向清晰的Spike、Goal PNG，以及独立横屏背景。必须检查实际文件后才能宣称通过这些要求。
-- Hitbox独立于图片像素；不增加动画、Skin、素材包Demo机制或最终视觉主题。
-- 记录作者、来源／许可链接、实际获取日期、压缩包／Checksum、选用文件、用途和修改。即使CC0不要求署名，来源记录仍是项目要求。
-- 对保留的旧生成素材继续维护真实的工具／日期／用途／Prompt记录。选定新来源不等于已经下载或集成。
+- 使用简单、原创的AI生成PNG占位素材。
+- 使用透明背景Player、Platform、Spike、Goal图片和单独的横屏Background。
+- 火柴人角色和简单蓝天背景可接受。
+- 不加入动画、Skin系统、商业游戏模仿或最终视觉主题。
+- 每份生成素材都记录生成工具、日期、用途和Prompt。
 - 只提交权利和来源清楚、经过团队确认的项目素材。
 
 ## 测试与安全Must Have

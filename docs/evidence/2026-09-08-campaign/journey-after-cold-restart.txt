@@ -1,0 +1,46 @@
+Window: "iPhone 16e", App: Simulator.
+0 standard window iPhone 16e – iOS 26.3, Secondary Actions: Raise
+	1 button Action
+	2 button Volume Up
+	3 button Volume Down
+	4 button Sleep/Wake
+	5 container
+		6 button Description: Back, Secondary Actions: Cancel
+		7 text Description: Your journey, Secondary Actions: Cancel
+		8 button Description: Reset journey progress, Secondary Actions: Cancel
+		9 Group Secondary Actions: Cancel
+		10 text Description: A LIGHT TO CARRY, Secondary Actions: Cancel
+		11 text Description: One fold at a time., Secondary Actions: Cancel
+		12 text Description: 0 / 2 available story stages cleared, Secondary Actions: Cancel
+		13 button Description: Continue · 1-1 · Firstlight Quay, Secondary Actions: Cancel
+		14 text Description: Progress saved on this device., Secondary Actions: Cancel
+		15 button (selected) Description: 1 · The waking shore, Secondary Actions: Cancel
+		16 button Secondary Actions: Cancel, Description: 1-1
+1-1 · Firstlight Quay
+Find your footing, learn the ledges, and light the way.
+Ready to explore
+		17 element (disabled) Secondary Actions: Cancel, Description: 1-2
+1-2 · Sway Channel
+Set a paper ferry between the shores, then make the crossing.
+Clear the preceding story stage to continue.
+		18 text Description: Play offline. Touch alternatives earn the same progress., Secondary Actions: Cancel
+		19 text Description: The remaining chapters are still being made., Secondary Actions: Cancel
+	20 toolbar
+		21 button Home
+		22 button Save Screen
+		23 button Rotate
+	24 close button
+	25 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	26 minimize button
+	27 text iPhone 16e iOS 26.3
+28 menu bar
+	29 Simulator
+	30 File
+	31 Edit
+	32 Device
+	33 I/O
+	34 Features
+	35 Window
+	36 Help
+
+The focused UI element is 0 standard window iPhone 16e – iOS 26.3, Secondary Actions: Raise

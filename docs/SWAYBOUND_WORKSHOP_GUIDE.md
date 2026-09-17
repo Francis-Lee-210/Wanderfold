@@ -1,0 +1,181 @@
+# Paper Workshop: local authoring guide
+
+This guide covers the implemented desktop editor and its real local account/database integration. Immutable temporary playtests and mobile result return are connected; use the [fixed Firstlight demonstration](SWAYBOUND_RUN_REPLAYS.md#first-demonstration-firstlight-quay) to reproduce that local journey. The [community guide](SWAYBOUND_COMMUNITY_GUIDE.md) covers local submission, independent review and version browsing. These local flows do not establish physical-device or public-deployment acceptance.
+
+## Start locally
+
+From the repository root, run:
+
+```bash
+bash scripts/node-tool.sh npm run dev --workspace @journalocracy/web -- --host 127.0.0.1 --port 5173 --strictPort
+```
+
+Start the database, API on `127.0.0.1:3000` and mail viewer on `127.0.0.1:8025` using [the local backend guide](SWAYBOUND_LOCAL_BACKEND.md). Open `http://127.0.0.1:5173/`. Use the same browser profile and origin to recover the same draft. Account access includes a browser-only sketchbook entrance that still works without signing in. That sketchbook retains its original recovery key and initial floor/start/exit. New database projects begin empty.
+
+**New sheet** replaces the open project's content with an empty sheet as one undoable operation; it does not create a separate database project. Use **My stages → Create stage** for a separate project. Import is also undoable within the current session. Undo history is bounded and is not restored after a reload.
+
+## Accounts and database saves
+
+Create a local test account, open the local inbox and follow its verification link, then sign in. Passwords require at least 12 characters. Forgot password sends a recovery link only to the local mail capture; it sends no external email. Resetting the password revokes existing sessions. Reset tokens are removed from the Web address bar and never stored in browser recovery.
+
+My stages lists only the current account's projects with revision and save time. Create, open, archive and restore use actual PostgreSQL data. Archive keeps the document; both archive and restore advance the revision. Pagination loads additional stages without replacing the current page.
+
+The editor shows **browser recovery** separately from **database revision/unsaved changes**. Click **Save to database** to save; changes made while a request is pending remain unsaved after that earlier request succeeds. Saves use the last acknowledged database revision, not the latest revision guessed from another response. Downloaded documents and their canonical hashes must match before opening.
+
+On a conflict, current edits remain visible. **Save a new copy** creates a separate project and keeps the current editor open. Failed copy requests retain the same request key and submitted document for retry, so a lost response does not create duplicates. Later edits stay in the current editor; find the acknowledged copy in My stages. **Reload database version** requires explicitly discarding current edits; export or save a separate copy first if needed. There is no automatic merge.
+
+Local recovery is keyed by account ID and project ID, including its base database revision. Stale recovery opens as an explicit conflict. Leaving the editor flushes the latest recovery before navigation, and failures leave the map open for export or an explicit decision to leave. Another tab changing the signed-in account triggers a session refresh and recovery flush. Requests also carry an account precondition checked by the server against the actual session, preventing an old tab's map from being created under a new account after shared cookies change.
+
+The anonymous sketchbook is intentionally separate. To move its content into an account project, export JSON, create a database project, import the JSON, then save. V1 files/maps open as editable V2 copies; saving explicitly upgrades the mutable draft. No immutable published version is changed by this authoring operation.
+
+## Build and edit
+
+The left palette contains terrain, two decoration layers and 28 component choices. The legacy compass beacon remains importable and editable through Scene contents and the inspector, but is no longer offered for new placement. Earth blocks movement. Ledges represent one-way platforms. Behind/In front are visual layers and never become collision terrain.
+
+| Tool | Shortcut | Action |
+| --- | --- | --- |
+| Select | V | Click/drag a component; Shift-click adds/removes a group member; drag empty space for a region |
+| Brush | B | Continuous interpolated stroke; a completed stroke is one undo |
+| Line | L | Drag between endpoints |
+| Rectangle | R | Drag opposite corners for a filled rectangle |
+| Fill | F | Fill a four-neighbour connected region on the current layer |
+| Erase | E | Clear cells; terrain erasure also removes any complete component touched |
+| Pan | H | Drag the viewport; middle-button dragging also pans |
+
+Scroll pans. Ctrl/Command + scroll zooms around the pointer. The bottom controls zoom around the viewport centre or fit the map. Escape, pointer cancellation and window focus loss discard unfinished gestures. Invalid edits leave the document unchanged and show the validation error.
+
+Select components to edit their position, footprint and parameters in the right inspector. Numeric fields commit on Enter or leaving the field; Escape restores the previous value. Arrows move the selected group one tile. Text inputs retain normal typing shortcuts. Scene contents provides a list for selecting components without aiming at small symbols.
+
+Sensor components expose compatible processed channels, equivalent-control metadata and **Marked shore** activation rectangles. Gold areas are visible with the **Marked shores** layer toggle. Select a sensor, choose **Place Marked shore on map** in the inspector, and click the new top-left tile. The gold area moves while the mechanism stays in place; arrow keys nudge the area while this tool is active, Escape cancels, and Undo restores the previous geometry. Position and size can also be edited numerically, with bounds that account for the remaining map space.
+
+Fixed shores default to **3 × 2 tiles**. **Use standard 3 × 2 size** explicitly resizes a custom area while preserving its bottom edge. Importing a map does not silently resize its authored areas. Ferry/elevator boarding areas remain attached to the deck and do not use the fixed-size reset. Place a fixed area's bottom edge on accessible solid ground; matching dimensions alone do not prove a usable trigger. Rail, pressure, ferry and elevator components expose track points. Moving a component moves its activation area and whole track with it; moving it onto terrain or outside the map is rejected. The first track point is anchored to the component position. Column/Row relocates the complete route; on new ferries and elevators, editing Point 1 also moves the vehicle start and its activation area while retaining later track coordinates.
+
+**Sway ferry** uses left/right tilt and shows two clamp blocks at each berth.
+**Tilt elevator** uses forward/back tilt and shows vertical guides. Both default
+to a boarding area directly above the deck, saved in its initial coordinates;
+the runtime carries the area with the vehicle. Keep their track points in one
+direction along the axis; an overlapping or reversed route is rejected. Row 0
+cannot provide a boarding area above the vehicle. The inspector explains
+boarding and neutral input before departure.
+
+**Prism bridge** places a mirror and receiver inside one 4–12 by 3 cell prefab.
+Its bottom-row deck outline shows the route that will become solid after a
+relative phone rotation aligns the light and completes the hold. Success stays
+locked. Place the initial activation area on an accessible shore. New compass
+bridges still default to north, and old compass target directions survive import.
+
+Signal connections are configured on the receiving component. Choose a compatible source for each input. Changing an input replaces its prior connection atomically; incompatible types, cycles and fan-out violations are rejected. Deleting a component also removes affected connections; undo restores them.
+
+Copy/Paste buttons and Ctrl/Command + C/V use an **internal workshop clipboard**. After Copy, choose Paste and click the destination's top-left cell. Region copies contain terrain/decorations and only components fully enclosed by the region; group copies contain selected components and their internal signal links. External links are excluded. Tracks and activation areas preserve relative coordinates, so pastes near a boundary can fail. Existing unique start/exit objects cannot be duplicated.
+
+## Try the current draft on this computer
+
+Choose **Play here** in the workshop header. This opens a playable copy of the
+current map, including unsaved edits and any focused property/title value. Add
+one traveller start and one exit first; missing or invalid playable content is
+reported without opening a broken run. Browser sketchbooks can play without
+an account or API server.
+
+Move with **A/D** or **Left/Right**, jump with **Space**, restart with **R**, and
+pause with **Escape**. **W/Up** do not jump. **Return to editor** restores the
+same map and undo history. Edit the map, then open **Play here** again to play
+that new copy. A restart retries the copy already open.
+
+For stationary sensor mechanics, use **Author sensor controls**: enable a
+channel and adjust its value, select a compass direction, or send a pulse. Only
+channels used by the map appear. **E** focuses this panel without pausing or
+starting another interaction. Stand inside a gold Marked shore on solid ground
+for its mechanism to respond. The panel lists the nearby mechanisms; live
+values apply to all eligible mechanisms using that channel. **Stop all sensor
+input** releases the stationary channels without stopping movement or the
+separate hold-to-tilt vehicle controls.
+
+For deliberate inspection, expand **Pause & inspect one mechanism** below the
+live controls. This optional tool pauses the traveller and isolates a named
+mechanism's preview, so an author can inspect it and its linked response before
+choosing **Keep result & play** or **Cancel preview**. It replaces the ambiguous
+parallel Open/Use entries; it is not required to activate sensors during normal
+play. Changing windows pauses the room, clears input and cancels an unconfirmed
+preview; **Continue** resumes explicitly.
+
+For a **Sway ferry** or **Tilt elevator**, jump onto the deck to reveal live
+direction buttons. Boarding starts at Neutral; wait briefly for the departure
+ready message, then hold a direction. Release to return to Neutral. Left/right
+moves a ferry along its route; Tilt forward moves an elevator up and Tilt back
+moves it down. The world keeps running while these controls are held, and
+movement/jump keys remain available. A ferry locks at shore until you step
+ashore and board again. An elevator docks at each track point; hold Neutral
+briefly before continuing. Leaving the deck, pausing or changing windows clears
+the vehicle input. These vehicles do not open a station preview.
+
+The player uses the same Dart movement/collision/mechanism core as Mobile. Its
+completion screen shows attempts, deaths and elapsed time. This checks the
+authored stage locally; desktop equivalent controls do not exercise phone
+hardware. Use the existing **Phone playtest & results** flow for a saved revision's
+phone test and returned report.
+
+Web dev/build generates the browser runtime automatically. First resolve the
+existing Mobile packages with `bash scripts/flutter-tool.sh pub get`. The
+compiler uses the local pinned SDK, `SWAYBOUND_FLUTTER_SDK`, or Dart on `PATH`.
+After editing shared Dart runtime code while Vite is already running, rebuild
+with `npm run build:desktop-playtest --workspace @journalocracy/web` and reload.
+
+## Keep a recoverable copy
+
+Changes are written after a short debounce to alternating validated recovery records in localStorage. The status becomes saved only after the storage write succeeds. Storage failure leaves the in-memory map available for JSON export. A corrupt latest record can fall back to the previous valid record.
+
+Workshop tabs serialize recovery writes with a Web Lock and compare record generations. When another tab changes the same draft, this tab stops writing and displays a conflict. Export its version if needed, then reload to open the stored version. There is no automatic merge. If Web Locks or storage are unavailable, the editor explicitly requires JSON export instead of claiming safe autosave. Recovery is not an account backup and browser data clearing can remove it.
+
+Export JSON downloads the current V2 document. Import accepts V2 or creates a new editable V2 copy from a V1 document. The source file is not rewritten. Uploaded input is bounded to 2 MiB to allow pretty-printed JSON; canonical document validation still enforces the 512 KiB V2 limit. Invalid or oversized files do not replace the current map.
+
+Authoring checks report missing start/exit or structural issues. A passing document check does **not** prove solvability, mobile runtime support or sensor hardware operation. The full editor → snapshot → mobile run → result flow is a separate implementation milestone.
+
+## Desktop feature review · 14 September 2026
+
+The workshop keeps tools with distinct authoring or sharing responsibilities.
+The local UX review focused on duplicated sensor entries and exposing editable
+activation geometry, with smaller naming and export fixes. No API or account
+model changed.
+
+| Feature | Purpose and decision |
+| --- | --- |
+| Terrain tools and visual layers | Retained: brush, line, rectangle, fill and erase serve distinct editing gestures; layer controls separate collision from decoration. Gold Marked shores are now a discoverable visibility layer. |
+| Inspector and Scene contents | Retained: numeric precision and list selection complement direct canvas editing. Marked shore placement now works directly on the map, has bounded numbers, explicit standard-size reset and undo. |
+| Undo/redo, copy/paste, import/export | Retained: reversible edits, regional reuse and portable copies. Export flushes focused fields before reading the document. |
+| New sheet versus Create stage | Both retained: New sheet clears the current map as an undoable edit; Create stage creates a separate project. New sheet's tooltip now explains the distinction. |
+| Browser recovery versus Save to database | Both retained: local crash recovery and acknowledged account revisions are different states. Existing explicit conflict/retry paths remain. |
+| Play here versus Phone playtest & results | Both retained: current unsaved draft on this computer versus a saved immutable phone-test snapshot and returned reports. The latter button now names the phone explicitly. |
+| Live sensor controls versus isolated preview | One primary live author panel. The optional paused transaction is collapsed and labelled by its inspection purpose. E focuses live controls; it no longer unexpectedly pauses the game. |
+| Vehicle control | Retained in the same panel and shown only on boarding, because a moving vehicle needs hold/release input during play. |
+| My stages and archive/restore | Retained: collection, independent project creation and recoverable archival. No deletion or account migration was introduced. |
+| Community, Author's desk and Review table | Retained for browsing, publication ownership and independent review. These are distinct from private author testing; no publication or deployment was performed in this review. |
+
+Existing recovery/save, account and publication regressions are included in the
+full Web suite. UI tests additionally cover one live sensor panel, optional
+preview entry, E focus, input release, canvas shore placement, invalid-boundary
+retry, arrow nudging, undo and the moving-area exception. Real browser evidence
+is recorded separately from these automated DOM tests.
+
+## Maintenance entry points
+
+| Area | Source |
+| --- | --- |
+| Shared dimensions, parameters, channels, ports and validation | `packages/contracts/src/catalogue.ts`, `level-v2.ts` |
+| Atomic editing/history/clipboard | `apps/web/src/editor/core/editor-model.ts` |
+| Recovery encoding and server-save correlation | `apps/web/src/editor/core/recovery.ts`, `save-tracker.ts` |
+| Real HTTP/auth boundary and downloaded hash validation | `apps/web/src/projects/api.ts` |
+| Account/project lifetime, save conflicts and copy retry | `apps/web/src/projects/remote-draft.ts`, `ProjectEditor.tsx` |
+| Session switching, account forms and project list | `apps/web/src/App.tsx`, `account/AuthGate.tsx`, `projects/ProjectLibrary.tsx` |
+| Browser recovery lifecycle and cross-tab protection | `apps/web/src/editor/view/browser-draft.ts` |
+| Pointer gestures, temporary previews and viewport | `MapCanvas.tsx`, `viewport.ts` in the same view directory |
+| Procedural paper drawing and stable component symbols | `paper-renderer.ts` in the same view directory |
+| Catalogue-driven controls and connections | `Inspector.tsx` in the same view directory |
+| Shell, palette, shortcuts and file transfer | `apps/web/src/editor/Workshop.tsx` |
+| Desktop player, keyboard lifecycle and game drawing | `apps/web/src/desktop-playtest/` |
+| Browser adapter for the shared mobile simulation | `apps/web/desktop-runtime/`, `scripts/build-desktop-playtest.sh` |
+
+Keep new rules in the model/contracts, not in pointer handlers. A completed gesture should submit one transaction. Replace visual assets through the renderer without changing hit testing or collision definitions. Server integration must preserve the local recovery/error paths and use actual ownership/revision transactions.
+
+Desktop playtesting connects through a single document-reader prop; it cannot
+write back to the editor. Its modification/removal instructions are in the
+[Web README](../apps/web/README.md#local-playtesting).

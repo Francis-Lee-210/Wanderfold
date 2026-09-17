@@ -1,0 +1,690 @@
+import 'dart:convert';
+import 'dart:io';
+
+import '../../mobile/lib/gameplay/input/equivalent_world_input.dart';
+import '../../mobile/lib/gameplay/movement/player_input_frame.dart';
+import '../../mobile/lib/gameplay/world/compass_bridge.dart';
+import '../../mobile/lib/gameplay/world/level_simulation.dart';
+import '../../mobile/lib/gameplay/world/mechanism_simulation.dart';
+import '../../mobile/lib/levels/component_catalogue.dart';
+import '../../mobile/lib/levels/level_document_v2.dart';
+import 'engine.dart';
+
+int _passed = 0;
+void check(bool condition, String message) {
+  if (!condition) throw StateError(message);
+}
+
+void equal(Object? actual, Object? expected, String message) {
+  check(
+    jsonEncode(actual) == jsonEncode(expected),
+    '$message: $actual != $expected',
+  );
+}
+
+void rejects(void Function() action, String message) {
+  var rejected = false;
+  try {
+    action();
+  } catch (_) {
+    rejected = true;
+  }
+  check(rejected, message);
+}
+
+void test(String name, void Function() body) {
+  body();
+  _passed++;
+  stdout.writeln('PASS $name');
+}
+
+Map<String, Object?> movement(PlayerInputFrame frame) => {
+  'horizontal': frame.horizontal,
+  'jumpPressed': frame.jumpPressed,
+  'jumpHeld': frame.jumpHeld,
+  'jumpReleased': frame.jumpReleased,
+};
+
+List<Object?> mechanism(MechanismView view) => [
+  view.entity.id,
+  view.x,
+  view.y,
+  view.active,
+  view.enabled,
+  view.progress,
+  view.blocked,
+  view.seed,
+  view.windStrength,
+  view.inputValue,
+  view.remainingMs,
+  view.beats,
+  view.beatAgeMs,
+  view.materialized,
+  view.foldProgress,
+  view.locked,
+  view.bridgeAngle,
+  view.lockedAgeMs,
+  view.docked,
+  view.departureReady,
+  view.reboardRequired,
+  view.activationBounds == null
+      ? null
+      : {
+          'x': view.activationBounds!.left,
+          'y': view.activationBounds!.top,
+          'width': view.activationBounds!.right - view.activationBounds!.left,
+          'height': view.activationBounds!.bottom - view.activationBounds!.top,
+        },
+];
+
+void sameRuntime(DesktopPlaytestEngine desktop, LevelSimulation mobile) {
+  final local = desktop.simulation;
+  final a = local.player, b = mobile.player;
+  equal(
+    [
+      a.x,
+      a.y,
+      a.velocityX,
+      a.velocityY,
+      a.grounded,
+      a.coyoteTimeRemaining,
+      a.jumpBufferTimeRemaining,
+      local.phase.name,
+      local.paused,
+      local.ticks,
+      local.attempts,
+      local.deaths,
+      local.nearbyStations,
+      local.mechanisms!.views.map(mechanism).toList(),
+    ],
+    [
+      b.x,
+      b.y,
+      b.velocityX,
+      b.velocityY,
+      b.grounded,
+      b.coyoteTimeRemaining,
+      b.jumpBufferTimeRemaining,
+      mobile.phase.name,
+      mobile.paused,
+      mobile.ticks,
+      mobile.attempts,
+      mobile.deaths,
+      mobile.nearbyStations,
+      mobile.mechanisms!.views.map(mechanism).toList(),
+    ],
+    'Desktop must execute the exact Mobile simulation',
+  );
+}
+
+class Room {
+  final Map<String, Object?> data = {
+    'schemaVersion': 2,
+    'rulesVersion': 'swaybound-1',
+    'assetPackId': 'paper-theatre-v1',
+    'title': 'Desktop runtime test',
+    'dimensions': {'width': 32, 'height': 18, 'tileSize': 32},
+    'terrain': List.generate(576, (index) => index >= 544 ? 'solid' : 'empty'),
+    'decorations': {
+      'back': List.filled(576, 'none'),
+      'front': List.filled(576, 'none'),
+    },
+    'entities': <Map<String, Object?>>[],
+    'channels': <Map<String, Object?>>[],
+    'links': <Map<String, Object?>>[],
+  };
+
+  Room() {
+    add(ComponentKind.playerSpawn, 'start', 2, 16);
+    add(ComponentKind.goal, 'exit', 29, 16);
+  }
+
+  Map<String, Object?> add(ComponentKind kind, String id, int x, int y) {
+    final definition = ComponentCatalogue.standard.components[kind]!;
+    final source = definition.sources.firstOrNull;
+    final binding = source == null ? null : 'input-${source.name}';
+    final channels = data['channels']! as List<Map<String, Object?>>;
+    if (source != null && !channels.any((item) => item['id'] == binding)) {
+      channels.add({
+        'id': binding,
+        'source': source.name,
+        'fallback': ComponentCatalogue.standard.channels[source]!['fallback'],
+      });
+    }
+    final entity = <String, Object?>{
+      'id': id,
+      'kind': kind.name,
+      'definitionVersion': definition.supportedVersions.last,
+      'x': x,
+      'y': y,
+      'width': definition.width[2],
+      'height': definition.height[2],
+      'rotation': 0,
+      'parameters': {...definition.defaults},
+      'binding': binding,
+      'activation': source == null
+          ? null
+          : kind == ComponentKind.ferryPlatform ||
+                kind == ComponentKind.tiltElevator
+          ? {'x': x, 'y': y - 2, 'width': definition.width[2], 'height': 2}
+          : {'x': 0, 'y': 0, 'width': 32, 'height': 18},
+      'track': definition.track == 'none'
+          ? []
+          : [
+              {'x': x, 'y': y},
+              {
+                'x': x + (definition.track == 'horizontal' ? 6 : 0),
+                'y': y - (definition.track == 'vertical' ? 6 : 0),
+              },
+            ],
+    };
+    (data['entities']! as List).add(entity);
+    return entity;
+  }
+
+  void link(String from, String output, String to, String input) {
+    (data['links']! as List).add({
+      'id': '$from-$to',
+      'from': from,
+      'output': output,
+      'to': to,
+      'input': input,
+    });
+  }
+
+  LevelDocumentV2 get level => LevelDocumentV2.parse(data);
+  DesktopPlaytestEngine get desktop => DesktopPlaytestEngine(level);
+}
+
+int solveValue(LevelEntity entity, ChannelSource source) {
+  if (source == ChannelSource.heading) return compassTarget(entity);
+  if (source == ChannelSource.relativeRotation ||
+      source == ChannelSource.pitch ||
+      source == ChannelSource.cameraHue) {
+    return entity.integer('target');
+  }
+  if (entity.kind == ComponentKind.quietCrystal ||
+      entity.kind == ComponentKind.shadowGate)
+    return 0;
+  return ComponentCatalogue.standard.channels[source]!['max']! as int;
+}
+
+void advance(
+  DesktopPlaytestEngine desktop,
+  int steps, [
+  Map<String, Object?>? intent,
+]) {
+  while (steps > 0) {
+    final batch = steps.clamp(1, 8);
+    desktop.invoke({'type': 'advance', 'steps': batch, 'movement': intent});
+    steps -= batch;
+  }
+}
+
+void main() {
+  final levels =
+      Directory.fromUri(Platform.script.resolve('../../mobile/assets/levels/'))
+          .listSync()
+          .whereType<File>()
+          .where((file) => file.path.endsWith('.v2.json'))
+          .toList()
+        ..sort((a, b) => a.path.compareTo(b.path));
+
+  test('every bundled V2 map matches Mobile with identical movement and neutral aboard input for 480 ticks', () {
+    check(levels.length >= 20, 'Expected the full authored campaign');
+    for (final file in levels) {
+      final text = file.readAsStringSync();
+      final document = LevelDocumentV2.parse(jsonDecode(text));
+      final desktop = DesktopPlaytestEngine.parse(text);
+      final mobile = LevelSimulation.fromV2(document);
+      final neutral = EquivalentWorldInput(
+        document.channels.map((channel) => channel.source),
+      );
+      for (var tick = 0; tick < 480; tick++) {
+        final intent = PlayerInputFrame(
+          horizontal: tick < 360 ? 1 : -1,
+          jumpPressed: tick % 96 == 0,
+          jumpHeld: tick % 96 < 24,
+          jumpReleased: tick % 96 == 24,
+        );
+        desktop.invoke({'type': 'step', 'movement': movement(intent)});
+        neutral.clear();
+        final ridden = mobile.riddenTransport;
+        if (ridden != null) {
+          final source = ridden.entity.kind == ComponentKind.ferryPlatform
+              ? ChannelSource.tiltX
+              : ChannelSource.tiltY;
+          neutral.setValue(source, 0);
+          neutral.setEnabled(source, true);
+        }
+        final events = mobile.step(
+          intent,
+          worldInput: neutral.takeFrame(mobile.ticks + 1),
+        );
+        if (events.any(
+          (event) => [
+            LevelEvent.died,
+            LevelEvent.respawned,
+            LevelEvent.completed,
+          ].contains(event),
+        )) {
+          mobile.clearInput();
+        }
+        sameRuntime(desktop, mobile);
+      }
+      equal(
+        document.toJson(),
+        jsonDecode(text),
+        'Playtest must not mutate its document',
+      );
+    }
+    stdout.writeln('  ${levels.length} authored maps executed');
+  });
+
+  for (final kind in ComponentKind.values) {
+    if ([
+      ComponentKind.playerSpawn,
+      ComponentKind.goal,
+      ComponentKind.ferryPlatform,
+      ComponentKind.tiltElevator,
+    ].contains(kind))
+      continue;
+    test(
+      '${kind.name} uses the production mechanism and station transaction',
+      () {
+        final room = Room()..add(kind, 'device', 12, 8);
+        final definition = ComponentCatalogue.standard.components[kind]!;
+        if (definition.outputs.isNotEmpty) {
+          room.add(ComponentKind.gate, 'gate', 25, 14);
+          final output = definition.outputs.keys.first;
+          room.link(
+            'device',
+            output,
+            'gate',
+            output == 'pulse' ? 'toggle' : 'open',
+          );
+        }
+        final document = room.level;
+        final desktop = DesktopPlaytestEngine(document);
+        final mobile = LevelSimulation.fromV2(document);
+        desktop.invoke({'type': 'step'});
+        mobile.step(PlayerInputFrame.idle);
+        sameRuntime(desktop, mobile);
+        if (definition.sources.isEmpty) return;
+        desktop.invoke({'type': 'station', 'id': 'device'});
+        mobile.setPaused(true);
+        final station = mobile.beginStation('device');
+        final input = EquivalentWorldInput([station.source])
+          ..setEnabled(station.source, true);
+        final pulse = input.isPulse(station.source);
+        if (!pulse) {
+          final value = solveValue(station.view.entity, station.source);
+          input.setValue(station.source, value);
+          desktop.invoke({
+            'type': 'input',
+            'source': station.source.name,
+            'value': value,
+          });
+        }
+        for (var index = 0; index < 360; index++) {
+          if (pulse && index % 72 == 0) {
+            input.pulse(station.source);
+            desktop.invoke({
+              'type': 'input',
+              'source': station.source.name,
+              'pulse': true,
+            });
+          }
+          desktop.invoke({'type': 'step'});
+          station.step(input.takeFrame(station.tick + 1));
+          final snapshot = desktop.snapshot();
+          equal(snapshot['tick'], 1, 'Room clock stays paused in station');
+          equal(snapshot['mechanisms'], [
+            for (final view in station.preview.views)
+              Map<String, Object?>.fromIterables([
+                'id',
+                'x',
+                'y',
+                'active',
+                'enabled',
+                'progress',
+                'blocked',
+                'seed',
+                'windStrength',
+                'inputValue',
+                'remainingMs',
+                'beats',
+                'beatAgeMs',
+                'materialized',
+                'foldProgress',
+                'locked',
+                'bridgeAngle',
+                'lockedAgeMs',
+                'docked',
+                'departureReady',
+                'reboardRequired',
+                'activationBounds',
+              ], mechanism(view)),
+          ], '${kind.name} preview matches the Mobile fork');
+        }
+        check(
+          (desktop.snapshot()['station']! as Map)['canConfirm'] == true,
+          '${kind.name} should have a valid solved equivalent result',
+        );
+        desktop.invoke({'type': 'confirm'});
+        station.confirm();
+        mobile.setPaused(false);
+        sameRuntime(desktop, mobile);
+        check(
+          (desktop.snapshot()['inputs']! as List).every(
+            (item) => item['enabled'] == false,
+          ),
+          'Keeping a station clears equivalent inputs',
+        );
+      },
+    );
+  }
+
+  test(
+    'batching preserves one jump edge and the fixed-step movement state',
+    () {
+      final room = Room();
+      final desktop = room.desktop;
+      final mobile = LevelSimulation.fromV2(room.level);
+      desktop.invoke({'type': 'step'});
+      mobile.step(PlayerInputFrame.idle);
+      desktop.invoke({
+        'type': 'advance',
+        'steps': 8,
+        'movement': {'horizontal': 1, 'jumpPressed': true, 'jumpHeld': true},
+      });
+      for (var index = 0; index < 8; index++) {
+        mobile.step(
+          PlayerInputFrame(
+            horizontal: 1,
+            jumpPressed: index == 0,
+            jumpHeld: true,
+          ),
+        );
+      }
+      sameRuntime(desktop, mobile);
+      check(
+        desktop.simulation.player.velocityY < 0,
+        'The traveller really jumped',
+      );
+    },
+  );
+
+  for (final kind in [
+    ComponentKind.ferryPlatform,
+    ComponentKind.tiltElevator,
+  ]) {
+    test(
+      '${kind.name} accepts live aboard controls and clears them on leaving or pausing',
+      () {
+        final room = Room()..add(kind, 'vehicle', 12, 10);
+        final spawn = (room.data['entities'] as List).first as Map;
+        spawn['x'] = 13;
+        spawn['y'] = 9;
+        final desktop = room.desktop;
+        advance(desktop, 25);
+        final boarded = desktop.snapshot()['riddenTransport'] as Map;
+        equal(
+          boarded['id'],
+          'vehicle',
+          'Boarding reveals a live vehicle control',
+        );
+        equal(boarded['value'], 0, 'Every boarding starts neutral');
+        equal(
+          boarded['departureReady'],
+          true,
+          'The core observes the neutral dwell',
+        );
+        rejects(
+          () => desktop.invoke({'type': 'station', 'id': 'vehicle'}),
+          'Vehicles cannot enter station menus',
+        );
+        final before = desktop.simulation.mechanisms!.view('vehicle');
+        desktop.invoke({'type': 'transport', 'id': 'vehicle', 'value': 700});
+        advance(desktop, 40);
+        final moved = desktop.simulation.mechanisms!.view('vehicle');
+        check(
+          kind == ComponentKind.ferryPlatform
+              ? moved.x > before.x
+              : moved.y < before.y,
+          'Positive tilt travels right or up in world coordinates',
+        );
+        desktop.invoke({'type': 'transport', 'id': 'vehicle', 'value': 0});
+        equal(
+          (desktop.snapshot()['riddenTransport'] as Map)['value'],
+          0,
+          'Releasing returns the live control to neutral',
+        );
+        desktop.invoke({'type': 'pause', 'paused': true});
+        check(
+          (desktop.snapshot()['inputs'] as List).every(
+            (input) => input['enabled'] == false,
+          ),
+          'Pausing clears all vehicle values',
+        );
+        desktop.invoke({'type': 'pause', 'paused': false});
+        advance(desktop, 1);
+        equal(
+          (desktop.snapshot()['riddenTransport'] as Map)['value'],
+          0,
+          'Resuming does not replay a held direction',
+        );
+        desktop.invoke({'type': 'transport', 'id': 'vehicle', 'value': 700});
+        advance(desktop, 1, {'jumpPressed': true, 'jumpHeld': true});
+        equal(
+          desktop.snapshot()['riddenTransport'],
+          null,
+          'Jumping leaves the supported deck',
+        );
+        check(
+          (desktop.snapshot()['inputs'] as List).every(
+            (input) => input['enabled'] == false,
+          ),
+          'Leaving clears equivalent vehicle input',
+        );
+        desktop.invoke({'type': 'transport', 'id': 'vehicle', 'value': 0});
+        rejects(
+          () => desktop.invoke({
+            'type': 'transport',
+            'id': 'vehicle',
+            'value': 700,
+          }),
+          'Airborne direction presses cannot control a vehicle',
+        );
+      },
+    );
+  }
+
+  test(
+    'ferry docking holds against a still-held direction until reboarding',
+    () {
+      final room = Room()..add(ComponentKind.ferryPlatform, 'ferry', 12, 10);
+      final spawn = (room.data['entities'] as List).first as Map;
+      spawn['x'] = 13;
+      spawn['y'] = 9;
+      final desktop = room.desktop;
+      advance(desktop, 25);
+      desktop.invoke({'type': 'transport', 'id': 'ferry', 'value': 1000});
+      advance(desktop, 400);
+      final docked = desktop.simulation.mechanisms!.view('ferry');
+      check(
+        docked.docked && docked.reboardRequired,
+        'Arrival requests reboarding',
+      );
+      final x = docked.x;
+      desktop.invoke({'type': 'transport', 'id': 'ferry', 'value': -1000});
+      advance(desktop, 120);
+      equal(
+        desktop.simulation.mechanisms!.view('ferry').x,
+        x,
+        'Changing direction aboard cannot undo the dock lock',
+      );
+    },
+  );
+
+  test('death restores checkpoint, clears equivalent inputs, and retry resets room', () {
+    final room = Room()
+      ..add(ComponentKind.checkpoint, 'lantern', 4, 16)
+      ..add(ComponentKind.spikeUp, 'spike', 7, 16)
+      ..add(ComponentKind.railPlatform, 'rail', 12, 8);
+    final desktop = room.desktop;
+    desktop.invoke({
+      'type': 'input',
+      'source': 'tiltX',
+      'enabled': true,
+      'value': 1000,
+    });
+    for (var step = 0; step < 300 && desktop.simulation.deaths == 0; step++) {
+      desktop.invoke({
+        'type': 'step',
+        'movement': {'horizontal': 1},
+      });
+    }
+    check(desktop.simulation.deaths == 1, 'The spike must cause a real death');
+    equal(desktop.snapshot()['checkpoints'], [
+      0,
+    ], 'The checkpoint was actually visited');
+    check(
+      (desktop.snapshot()['inputs']! as List).every(
+        (item) => item['enabled'] == false,
+      ),
+      'Death clears input',
+    );
+    advance(desktop, 42);
+    equal(desktop.simulation.attempts, 2, 'Respawn starts the second attempt');
+    equal(
+      desktop.simulation.player.x,
+      144.0,
+      'Respawn uses the visited checkpoint',
+    );
+    desktop.invoke({'type': 'restart'});
+    equal(desktop.snapshot()['checkpoints'], [], 'Retry clears checkpoints');
+    equal(desktop.simulation.player.x, 80.0, 'Retry uses the authored spawn');
+    equal(desktop.simulation.attempts, 3, 'Retry counts an attempt');
+  });
+
+  test(
+    'goal completion requires the real landing and freezes the game clock',
+    () {
+      final desktop = Room().desktop;
+      advance(desktop, 800, {'horizontal': 1});
+      equal(
+        desktop.snapshot()['phase'],
+        'completed',
+        'Traversal must reach the goal',
+      );
+      check(
+        desktop.simulation.player.grounded,
+        'Completion is supported on the floor',
+      );
+      final completed = desktop.snapshot();
+      advance(desktop, 24, {'horizontal': -1, 'jumpPressed': true});
+      equal(desktop.snapshot(), completed, 'Finished playtests stop stepping');
+    },
+  );
+
+  test('station readiness, cancellation, focus pause and disposal preserve ownership', () {
+    final room = Room()..add(ComponentKind.prismWheel, 'prism', 12, 8);
+    final desktop = room.desktop;
+    rejects(
+      () => desktop.invoke({'type': 'station', 'id': 'prism'}),
+      'Airborne spawn cannot enter a station',
+    );
+    desktop.invoke({'type': 'step'});
+    desktop.invoke({'type': 'station', 'id': 'prism'});
+    desktop.invoke({
+      'type': 'input',
+      'source': 'relativeRotation',
+      'value': 1000,
+    });
+    advance(desktop, 16);
+    rejects(
+      () => desktop.invoke({'type': 'confirm'}),
+      'Receiving wrong input cannot confirm a discrete puzzle',
+    );
+    desktop.invoke({'type': 'input', 'source': 'relativeRotation', 'value': 0});
+    advance(desktop, 120);
+    check(
+      (desktop.snapshot()['station']! as Map)['ready'] == true,
+      'Preview reached its target',
+    );
+    desktop.invoke({'type': 'pause', 'paused': true});
+    check(desktop.snapshot()['station'] == null, 'Focus loss cancels the fork');
+    check(
+      !desktop.simulation.mechanisms!.view('prism').active,
+      'Canceled preview never commits',
+    );
+    final paused = desktop.snapshot();
+    advance(desktop, 16);
+    equal(desktop.snapshot(), paused, 'Pause freezes player and game time');
+    rejects(
+      () => desktop.invoke({'type': 'confirm'}),
+      'A canceled station cannot confirm later',
+    );
+    desktop.invoke({'type': 'pause', 'paused': false});
+    desktop.invoke({'type': 'station', 'id': 'prism'});
+    desktop.invoke({'type': 'cancel'});
+    check(
+      !desktop.simulation.paused,
+      'Explicit return from station resumes play',
+    );
+    desktop.invoke({'type': 'dispose'});
+    rejects(
+      () => desktop.invoke({'type': 'step'}),
+      'Disposed runtimes reject later commands',
+    );
+  });
+
+  test(
+    'heading starts opposite its authored target and malformed commands fail',
+    () {
+      final room = Room()..add(ComponentKind.compassBridge, 'compass', 12, 8);
+      final desktop = room.desktop;
+      desktop.invoke({'type': 'step'});
+      desktop.invoke({'type': 'station', 'id': 'compass'});
+      equal(
+        (desktop.snapshot()['inputs']! as List).single['value'],
+        500,
+        'North must not solve itself on entry',
+      );
+      rejects(
+        () => desktop.invoke({'type': 'advance', 'steps': 9}),
+        'Unbounded stepping is rejected',
+      );
+      rejects(
+        () => desktop.invoke({
+          'type': 'step',
+          'movement': {'horizontal': 2},
+        }),
+        'Movement is bounded',
+      );
+      rejects(
+        () => desktop.invoke({
+          'type': 'input',
+          'source': 'heading',
+          'value': 1001,
+        }),
+        'Equivalent values are bounded',
+      );
+      rejects(
+        () => desktop.invoke({
+          'type': 'input',
+          'source': 'audioLevel',
+          'enabled': true,
+        }),
+        'Unused channels are rejected',
+      );
+      rejects(
+        () => DesktopPlaytestEngine.parse('{}'),
+        'Invalid levels never start',
+      );
+    },
+  );
+
+  stdout.writeln('$_passed desktop runtime checks passed.');
+}

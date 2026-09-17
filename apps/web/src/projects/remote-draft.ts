@@ -1,0 +1,71 @@
+import { canonicalJson, upgradeV1ToV2 } from '@journalocracy/contracts'
+import type { LevelDocumentV2 } from '@journalocracy/contracts'
+import { SaveTracker } from '../editor/core/save-tracker'
+import { openScopedDraft } from '../editor/view/browser-draft'
+import type { BrowserDraft } from '../editor/view/browser-draft'
+import { errorMessage, RequestError } from './api'
+import type { LocalApi, ServerDraft } from './api'
+
+export interface SyncState { kind: 'ready' | 'saving' | 'conflict' | 'error'; text: string; dirty: boolean; revision: number }
+const editable = (record: ServerDraft) => record.document.schemaVersion === 2 ? record.document : upgradeV1ToV2(record.document, record.title)
+
+/** One account + one project lifetime. Late responses cannot update a new editor. */
+export class RemoteDraft {
+  readonly draft: BrowserDraft
+  readonly owner: string
+  private record: ServerDraft
+  private api: Pick<LocalApi, 'save' | 'create'>
+  private tracker: SaveTracker
+  private state: SyncState
+  private listeners = new Set<() => void>()
+  private active = false
+  private generation = 0
+  private originalIsV1: boolean
+  private copyAttempt: { document: LevelDocumentV2; requestId: string } | null = null
+  constructor(owner: string, record: ServerDraft, api: Pick<LocalApi, 'save' | 'create'>, draft?: BrowserDraft) {
+    this.owner = owner; this.record = record; this.api = api
+    const document = editable(record)
+    this.draft = draft ?? openScopedDraft(owner, record.id, { document, baseRevision: record.revision })
+    this.tracker = new SaveTracker(document, record.revision)
+    this.originalIsV1 = record.schemaVersion === 1
+    const recovered = this.draft.recovered
+    const stale = recovered !== null && recovered.baseRevision !== record.revision && canonicalJson(recovered.document) !== canonicalJson(document)
+    this.state = { kind: stale || record.archivedAt ? 'conflict' : 'ready', text: record.archivedAt ? 'This map is archived. Restore it from My stages, or save a new copy.' : stale ? `Recovered edits are based on revision ${recovered.baseRevision ?? 'unknown'}; the database is at revision ${record.revision}. Save a copy to keep both versions.` : this.originalIsV1 ? 'V1 opened as an editable V2 copy. Save explicitly to upgrade this draft.' : `Database revision ${record.revision}`, dirty: this.isDirty(), revision: record.revision }
+  }
+  get id() { return this.record.id }
+  getSnapshot = () => this.state
+  subscribe = (listener: () => void) => { this.listeners.add(listener); return () => this.listeners.delete(listener) }
+  private isDirty() { return this.originalIsV1 || this.tracker.isDirty(this.draft.model.getSnapshot().document) }
+  private update(state: Partial<SyncState> = {}) { this.state = { ...this.state, ...state, dirty: this.isDirty() }; for (const listener of this.listeners) listener() }
+  start() {
+    this.active = true
+    if (this.state.kind !== 'conflict' && this.draft.recovered && this.draft.recovered.baseRevision !== this.record.revision) this.draft.setBaseRevision(this.record.revision)
+    const stop = this.draft.model.subscribe(() => this.update())
+    return () => { this.active = false; this.generation++; stop() }
+  }
+  async save() {
+    if (!this.active || this.state.kind === 'saving' || this.state.kind === 'conflict' || !this.isDirty()) return
+    const generation = this.generation; const ticket = this.tracker.begin(this.draft.model.getSnapshot().document)
+    this.update({ kind: 'saving', text: `Saving changes based on revision ${ticket.expectedRevision}…` })
+    try {
+      const result = await this.api.save(this.id, ticket.expectedRevision!, ticket.document)
+      if (!this.active || generation !== this.generation) return
+      if (result.id !== this.id || result.revision !== ticket.expectedRevision! + 1 || result.archivedAt || canonicalJson(result.document) !== canonicalJson(ticket.document)) throw new Error('The server did not acknowledge the submitted map. Your current edits are still here.')
+      this.tracker.acknowledge(ticket.sequence, result.revision); this.record = result; this.originalIsV1 = false
+      this.draft.setBaseRevision(result.revision)
+      this.update({ kind: 'ready', revision: result.revision, text: `Saved to the local database · revision ${result.revision}` })
+    } catch (error) {
+      if (!this.active || generation !== this.generation) return
+      this.tracker.fail(ticket.sequence)
+      this.update({ kind: error instanceof RequestError && [404, 409].includes(error.status) ? 'conflict' : 'error', text: error instanceof RequestError && error.code === 'DRAFT_CONFLICT' ? 'The database changed while you were editing. Your edits are preserved. Save a new copy, or reload the database version.' : errorMessage(error) })
+    }
+  }
+  /** A failed create retains its key/content so retry cannot create duplicates. */
+  async saveCopy(): Promise<ServerDraft> {
+    if (!this.copyAttempt) this.copyAttempt = { document: this.draft.model.getSnapshot().document, requestId: crypto.randomUUID() }
+    const result = await this.api.create(this.copyAttempt.document, this.copyAttempt.requestId)
+    if (canonicalJson(result.document) !== canonicalJson(this.copyAttempt.document)) throw new Error('The new copy did not match the submitted map.')
+    this.copyAttempt = null
+    return result
+  }
+}

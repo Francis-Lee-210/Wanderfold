@@ -1,0 +1,36 @@
+{
+  "priorSourceSha256": "cfa00fe6237f9cb8f3307aead98012d1a331856f235d1c2de8afa22657ad6354",
+  "changedProductionPaths": {
+    "apps/mobile/lib/public_play/public_play_page.dart": "88d5eb4fbc170c399a48814fee208aff59c4c023ed3885a2809beed4efd0117b"
+  },
+  "finalSourceSha256": "11c93314fc9ec47d9dfda3d1a64c00ac86d0bee22c657a3774bc84a80f78a9f7",
+  "originalManifest": "joint-source-sha256.json",
+  "change": "Reject a late public grant when the detail route has already been popped but is still mounted during its exit animation.",
+  "regression": {
+    "before": "failed: cancelled PublicLevelPage was pushed",
+    "after": "1 passed",
+    "publicSuite": "18 passed",
+    "analyze": "no issues"
+  },
+  "sameFreshSourceFullSuite": {
+    "passed": 397,
+    "failed": 0,
+    "seconds": 26
+  },
+  "freshInstallRepeated": false,
+  "nativeBuilds": {
+    "iosSeconds": 20.6,
+    "androidSeconds": 8.1,
+    "iosExecutableSha256": "8cec67fb4ff74b057644b976556989c4f77e30f3289f19bb2e8dde695b025e3a",
+    "androidApkSha256": "8236f250ee735833f860cf3f838b205d8bdbf59c0f86607d196e5ee01a9822b2"
+  },
+  "personalXcodeProjectUnchanged": true,
+  "originalActualJourney": "public-play-prism-result.json; earlier integrated source fingerprint retained; no second completion claimed for the navigation-only correction",
+  "nativeSmoke": {
+    "ios": "Installed, launched PID 10295, fixed public version loaded; screenshot inspected.",
+    "android": "Installed, launched; settled warm-link and direct cold-link loads both visually inspected.",
+    "startupObservation": "First URI sent about two seconds after a normal Android launch left the screen at Home. Reissuing after Home settled opened the version; direct URI cold start also opened it. Do not count the initial intent-delivered status as successful loading or infer its cause.",
+    "dataReset": false,
+    "physicalDeviceUsed": false
+  }
+}

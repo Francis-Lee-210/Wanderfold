@@ -1,0 +1,72 @@
+{
+  "baseCommit": "4949b2062842a1e3ceb0a2f2575f91284c759136",
+  "sourceFiles": {
+    "apps/mobile/lib/playtests/playtest_page.dart": "0da1ae78a65b12084e0f208b06254b5756cbf8e22840db4fe62abd66b34defe4",
+    "apps/mobile/lib/playtests/qr_capture.dart": "3f142f8fae9317c0c395ef37ef8e3b58e7d3e30db52ef2de47ca42003a7921a6",
+    "apps/mobile/lib/playtests/qr_decoder.dart": "3f820b4b908efbe268ac71eba0d39c6e901b269fb2193d501da1d6d961b5094f",
+    "apps/mobile/lib/playtests/qr_scanner_controller.dart": "050c7f6344aef7214545082eb84e2c8aa0d2caacdfeaedfdaf8450bd9954bfb1",
+    "apps/mobile/lib/playtests/qr_scanner_page.dart": "7fac7bde3413742402c2c3369552d7c81188b253bc6586836a5cd724b28921bf",
+    "apps/mobile/pubspec.lock": "8178b74fc47f81f0de5cac8863a84b1a8c00145b6df4b479c3057433abcbc008",
+    "apps/mobile/pubspec.yaml": "70df3fb05e24aeb6767d3662685babb9fbf71368f266b29936ddee735e081747",
+    "apps/mobile/test/fixtures/qr/duplicate.png": "8d29b311805dd35f93332150e5a1a85df17e619a0a88c189c129db6eb35a1d69",
+    "apps/mobile/test/fixtures/qr/external.png": "41f2173aabfe2f046f42c20a1adadd044ef1a6801a35bc9fa02b6f8589bea010",
+    "apps/mobile/test/fixtures/qr/manifest.json": "628863b4b8fccba9ab20c884c1340fc88cd54b8215da0e487e5dc369b0a041a2",
+    "apps/mobile/test/fixtures/qr/pin.png": "bc1a2494697693c995fff18f9a665495c2e51a082aff1661c55923c5095a48a9",
+    "apps/mobile/test/fixtures/qr/valid.png": "8540c9409b33290d842b65e24a3c833b9784c47a265c88b2fe00a4bee74b9045",
+    "apps/mobile/test/playtests/qr_test.dart": "6f06719ec96e24258af1d3944a8cbdd629c64f21f16fd7835535947b8436da5c",
+    "scripts/generate-mobile-qr-fixtures.mjs": "d9aa553f648a160a2bd59959a7e23bfa7db02e47a21de94c2f170e4c71d030e0"
+  },
+  "sourceOnlyCheckout": "/tmp/swaybound-qr-clean.oui7icm_",
+  "sourceOnlySigning": "Tracked baseline project.pbxproj; personal signing changes excluded.",
+  "checks": {
+    "main": {
+      "analyze": "pass",
+      "tests": 228,
+      "iosBuildSeconds": 12.6,
+      "androidBuildSeconds": 10.0
+    },
+    "sourceOnly": {
+      "offlinePub": "pass",
+      "analyze": "pass",
+      "tests": 228,
+      "iosBuildSeconds": 36.1,
+      "androidBuildSeconds": 32.4
+    },
+    "fixtureGeneratorSyntax": "pass",
+    "fixtures": "Web qrcode@1.5.4 PNG pixels independently decoded by Dart zxing2@0.2.4; native camera not claimed"
+  },
+  "iosRuntime": {
+    "udid": "AD6D9C31-ED62-4BF8-AE35-FFCE7D839D49",
+    "appPid": 20601,
+    "bundleIdentifier": "nz.ac.auckland.cs734.swaybound",
+    "verifiedUi": [
+      "workshop QR entry",
+      "explicit idle screen",
+      "camera unavailable message",
+      "return to PIN with prior results retained"
+    ]
+  },
+  "androidRuntime": {
+    "avd": "Swaybound_API_36",
+    "serial": "emulator-5554",
+    "image": "system-images;android-36;default;arm64-v8a",
+    "imageRevision": 2,
+    "emulatorVersion": "36.6.11.0",
+    "mode": "no-window, no-snapshot, no-audio, emulated rear camera",
+    "bootCompleted": true,
+    "bootMilliseconds": 29241,
+    "appPid": 2213,
+    "applicationId": "nz.ac.auckland.cs734.journalocracy_mobile",
+    "apkSha256": "2592254ab910ff3206a178445385569ef66d08ee5590659ea0f1b75500b75c66",
+    "install": "Success",
+    "launchStatus": "ok",
+    "launchState": "COLD",
+    "launchMilliseconds": 3001,
+    "subsequentPidCheck": "2213 still running",
+    "recentAppErrors": "Only Android ashmem deprecated pinning message; no app exception in queried 200-entry error tail.",
+    "portMapping": "Emulator tcp:3000 to host tcp:3000; mapping verified, HTTP/UI journey not claimed.",
+    "uiPlaythrough": "Not verified; CUA could not select the standalone executable, IDE surface changed during attempted embedding."
+  },
+  "personalSigningSha256": "2fe6b2c25344c660c1f229837775097e2cb6ca9e04bacbdf7661f15028b061c7",
+  "scope": "Local QR and Android startup milestone; full Goal active. No physical camera scan, OS URI registration, Android UI game journey or public deployment claimed."
+}

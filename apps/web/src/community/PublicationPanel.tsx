@@ -1,0 +1,40 @@
+import { useState } from 'react'
+import { PUBLICATION_DIFFICULTIES } from '@journalocracy/contracts'
+import type { AuthorProfile, ManagedPublication, PublicVersion } from '@journalocracy/contracts'
+import type { SyncState } from '../projects/remote-draft'
+import { localApi } from '../projects/api'
+import { CommunityApi } from './api'
+import { SubmissionAttempt, tabStorage } from './attempt'
+import { Dialog, Feedback } from './ui'
+import { useLoadTask } from './async-state'
+import { ProfileForm } from './ProfileForm'
+import { PublicationHistory } from './PublicationHistory'
+import './community.css'
+
+export function PublicationPanel({ owner, draftId, sync, onClose }: { owner: string; draftId: string; sync: SyncState; onClose: () => void }) {
+  const [api] = useState(() => new CommunityApi(localApi.forAccount(owner)))
+  const [attempt] = useState(() => new SubmissionAttempt(owner, draftId, tabStorage()))
+  const [profile, setProfile] = useState<AuthorProfile | null>(null); const [publication, setPublication] = useState<ManagedPublication | null>(null)
+  const [loaded, setLoaded] = useState(false); const [historyKey, setHistoryKey] = useState(0)
+  const [hasPending, setHasPending] = useState(false); const [historyReady, setHistoryReady] = useState(false)
+  const [description, setDescription] = useState(attempt.value?.description ?? '')
+  const [difficulty, setDifficulty] = useState<PublicVersion['difficulty']>(attempt.value?.difficulty ?? 'gentle')
+  const load = async () => ({ profile: await api.profile(), publication: await api.forDraft(draftId) })
+  const accept = (value: Awaited<ReturnType<typeof load>>) => { setProfile(value.profile); setPublication(value.publication); setLoaded(true); setHistoryReady(value.publication === null); setHistoryKey(key => key + 1) }
+  const task = useLoadTask(load, accept, api, draftId)
+  const creationAllowed = loaded && profile !== null && !task.busy && (attempt.value !== null || (historyReady && !hasPending && !sync.dirty && sync.kind === 'ready' && description.trim().length > 0))
+  function submit() {
+    if (!creationAllowed) return
+    const request = attempt.keep({ requestId: crypto.randomUUID(), expectedRevision: sync.revision, description: description.trim(), difficulty })
+    void task.run(() => api.submit(draftId, request), result => {
+      attempt.clear(); setPublication(result.publication); setHasPending(result.submission.status === 'pending'); setHistoryReady(false); setHistoryKey(key => key + 1)
+      task.setNotice(`Version ${result.submission.number} is ${result.submission.status}. The fixed saved revision is ${result.submission.snapshot.draftRevision}.`)
+    })
+  }
+  return <Dialog title="Publish your stage" busy={task.busy} onClose={onClose}><Feedback {...task} />{attempt.warning && <p className="community-warning">{attempt.warning}</p>}{!loaded && !task.error && <p role="status">Opening publication details…</p>}{task.error && <button disabled={task.busy} onClick={() => { void task.run(load, accept) }}>Refresh publication</button>}
+    {loaded && !profile && <ProfileForm key="new-profile" api={api} profile={null} onSaved={setProfile} />}
+    {loaded && profile && <section className="publication-submit"><p className="eyebrow">BY {profile.displayName}</p><h3>Submit a fixed version for review.</h3><p>Your saved map, description and difficulty stay fixed. An independent moderator reviews each version before it appears in the community.</p><p><strong>Saved revision {sync.revision}</strong> · {sync.dirty ? 'Close this panel and save your edits first.' : sync.kind !== 'ready' ? 'Resolve the database save state before a new submission.' : 'Ready to capture the saved map.'}</p><form onSubmit={event => { event.preventDefault(); submit() }}><fieldset disabled={task.busy || attempt.value !== null}><label>Stage description<textarea rows={3} required maxLength={1200} value={description} onChange={event => setDescription(event.target.value)} placeholder="Describe the journey and its main interactions." /></label><label>Difficulty<select value={difficulty} onChange={event => setDifficulty(event.target.value as PublicVersion['difficulty'])}>{PUBLICATION_DIFFICULTIES.map(value => <option key={value} value={value}>{value[0].toUpperCase() + value.slice(1)}</option>)}</select></label></fieldset><button type="submit" className="primary-button" disabled={!creationAllowed}>{attempt.value ? `Retry submission · revision ${attempt.value.expectedRevision}` : `Submit saved revision ${sync.revision}`}</button></form>{attempt.value && <div className="community-warning"><p>This tab retains the original request until acknowledged. Refresh version history before discarding a retry.</p><button disabled={task.busy} onClick={() => { attempt.clear(); task.setNotice('This tab’s retry was cleared. Any server submission remains in version history.') }}>Discard this retry</button></div>}<a href="/community/authoring" target="_blank" rel="noreferrer">Author profile and publications ↗</a></section>}
+    {hasPending && <p className="community-warning">A version is awaiting review. Withdraw it below before submitting another version.</p>}
+    {publication && <PublicationHistory key={`${publication.id}:${historyKey}`} api={api} publicationId={publication.id} onPendingChange={pending => { setHasPending(pending); setHistoryReady(true); if (!pending) task.setNotice('') }} />}
+  </Dialog>
+}

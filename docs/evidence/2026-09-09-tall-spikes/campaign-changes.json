@@ -1,0 +1,92 @@
+[
+  {
+    "asset": "firstlight-quay.v2.json",
+    "previousHash": "1fe3df7a6606daa8cd5f2e61064762c23f8996864b769ded40a47516d631c05f",
+    "contentHash": "56d1b7602f05363a59c8d383f3a59811f27ceb2ebd0d897d5b9c200090e1ac7b",
+    "spikes": 1
+  },
+  {
+    "asset": "windridge-walk.v2.json",
+    "previousHash": "4245059f2834628b430615a8539240bc580ede92b630ec7b17a23dd2a9f847a8",
+    "contentHash": "b4026d21dc0d4552d0b5a61e461f2f101b3ec3d0ba0c7690269f5c843ab1e159",
+    "spikes": 1
+  },
+  {
+    "asset": "prism-crossing.v2.json",
+    "previousHash": "ec733d39aa0b13e8cd640f7a357a39fe1d0c8361d87382d87c22b35b5269a350",
+    "contentHash": "548aacae6832d4400443b124e7e49dfd16e9d49ce2fb0c58acf001b97f28b879",
+    "spikes": 1
+  },
+  {
+    "asset": "north-garden.v2.json",
+    "previousHash": "bc648efe0592ac7e1e70c8e950b710b98ba02d3e8d908f0cd4ab162d13d6ff20",
+    "contentHash": "cfd69f137bf5ed34b39fd388baac62b626fef49b57acd5a16ca468d85337d5cb",
+    "spikes": 1
+  },
+  {
+    "asset": "three-bearings.v2.json",
+    "previousHash": "c5c158fe90dd0fe7cc3a30fcf483f16f93f8c1910dc7034851b7ac701f4f81fd",
+    "contentHash": "ce3cbaf9b824d0604cecd03e6c7cb98241b0a50e342e362a35dc4aa26a1a2665",
+    "spikes": 1
+  },
+  {
+    "asset": "prism-observatory.v2.json",
+    "previousHash": "ddad5f41d22182350400bf99afe0fe681dcd8c3875b35426ad4b5e5d9d6f0c67",
+    "contentHash": "0dde2716d928bd4555882d7bbec2d679b42dce5321216e8f118fc4fd66168d6d",
+    "spikes": 1
+  },
+  {
+    "asset": "chime-relay.v2.json",
+    "previousHash": "2b3590adddc5f59491cadddc7a72803fe63295d137a6d30e9511a0d4e6610e9a",
+    "contentHash": "d991c63872ced946f80e0aa77478245175ea7fbaefe3dcf5c506bbea756ff4a4",
+    "spikes": 1
+  },
+  {
+    "asset": "echo-workshop.v2.json",
+    "previousHash": "ef2482ad810e2a6ac49feb2d7c6c5ad238968e2c80f7b6406f594601bf76c0ac",
+    "contentHash": "43f39986f4f435f9357c6c2d02390bbd471044b9f6941db2ebfa7c609547aeca",
+    "spikes": 1
+  },
+  {
+    "asset": "quiet-gallery.v2.json",
+    "previousHash": "d8782b3a8374916d6c4d4f80d8e3beb4a531e37bdaa800516d9c385fc9c60cd4",
+    "contentHash": "74f5bf1f4a784c33c1f9b4ca7bfb05c1d43da3f58f36fcc292b2f79a19083b37",
+    "spikes": 1
+  },
+  {
+    "asset": "colour-garden.v2.json",
+    "previousHash": "e4093e8ad15e65e11b85f4d91a2fdc28a3521f31cb6e7d02319be38bf58bc510",
+    "contentHash": "375763df2d4123f27adb1958e6272716f0734ce4dec99b9297efc791e8d91eae",
+    "spikes": 1
+  },
+  {
+    "asset": "shadow-theatre.v2.json",
+    "previousHash": "b4b8dd59cfb1e25a0c431e2e58185b233ad3e4789747adc87da0dcb68c553428",
+    "contentHash": "92f1a49c08ec383d4ae41baf3236ddb09de32db29dc60b77a8852b9c289116ef",
+    "spikes": 1
+  },
+  {
+    "asset": "resonant-isles.v2.json",
+    "previousHash": "86a9b17061635bc024ed10023ca3a049b04c6cedf4daf61f0fd194d6649d7a23",
+    "contentHash": "42734b192c15b1bb53ea882e19bf2b0dd8bd608b80858354414cdd3a39876eaa",
+    "spikes": 1
+  },
+  {
+    "asset": "homeward-light.v2.json",
+    "previousHash": "ec5e4da4617a53e3d3acb8e315fc21ae78e8d94bf62bdb2654030c035b41a7fb",
+    "contentHash": "57b4ff482b9035de32b09e26cfdc58a0d4a32eac808b2cee71d63edc4970e6c0",
+    "spikes": 1
+  },
+  {
+    "asset": "uncover-lab.v2.json",
+    "previousHash": "74cf11821d8c85fffb172e8920533468b4167413b14576221bf24c78ba6b787f",
+    "contentHash": "83b68d5c9a59da85878fcebed842bc82a691db3b8e4037fab969f742f3fa82c5",
+    "spikes": 5
+  },
+  {
+    "asset": "region-lab.v2.json",
+    "previousHash": "ec7d59a9e4a5b0f47ffb240ccc572fe3fbeaa92e227a600bc32d67f1441b84bf",
+    "contentHash": "1aeee5883bdca14331fbee43ff17f4fe4f61a9364e68f8094dfb00dd449bd06e",
+    "spikes": 1
+  }
+]

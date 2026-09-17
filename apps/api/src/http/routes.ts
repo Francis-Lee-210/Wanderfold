@@ -1,0 +1,80 @@
+import type { FastifyInstance, FastifyRequest } from 'fastify'
+import cors from '@fastify/cors'
+import { fromNodeHeaders } from 'better-auth/node'
+import type { Services } from '../services.js'
+import { ApiError, exactBody, revision, uuid } from './errors.js'
+import { playtestRoutes } from '../playtests/routes.js'
+import { publishingRoutes } from '../publishing/routes.js'
+import { publicPlayRoutes } from '../public-play/routes.js'
+
+export async function productRoutes(app: FastifyInstance, services: Services) {
+  const { config, auth, drafts } = services
+  await app.register(cors, { origin: [config.webOrigin, config.authUrl], credentials: true, methods: ['GET', 'POST', 'PUT', 'PATCH', 'OPTIONS'], allowedHeaders: ['Content-Type', 'X-Swaybound-Account', 'Authorization'] })
+  app.addHook('onRequest', async (request, reply) => {
+    reply.headers({ 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer' })
+    if (request.headers.host !== new URL(config.authUrl).host) throw new ApiError(403, 'HOST_NOT_ALLOWED', 'Use the configured local API host')
+    if (request.method !== 'GET' && request.method !== 'OPTIONS' && ![config.webOrigin, config.authUrl].includes(request.headers.origin ?? '')) throw new ApiError(403, 'ORIGIN_NOT_ALLOWED', 'Use the configured application origin')
+  })
+
+  const authHeaders = (request: FastifyRequest) => {
+    const headers = fromNodeHeaders(request.headers)
+    // The listener does not trust proxies. Never accept a client-supplied IP
+    // header as the identity used by authentication rate limiting.
+    headers.set('x-swaybound-client-ip', request.ip)
+    return headers
+  }
+  const user = async (request: FastifyRequest) => {
+    const session = await auth.api.getSession({ headers: authHeaders(request) })
+    if (!session) throw new ApiError(401, 'UNAUTHENTICATED', 'Sign in to continue')
+    if (!session.user.emailVerified) throw new ApiError(403, 'EMAIL_UNVERIFIED', 'Verify your local email first')
+    // A browser tab may hold an old account's map after another tab changes
+    // their shared session cookie. This is a precondition, never authority.
+    const expectedAccount = request.headers['x-swaybound-account']
+    if (expectedAccount !== undefined && expectedAccount !== session.user.id) throw new ApiError(409, 'SESSION_CHANGED', 'The signed-in account changed. Return to account access before continuing.')
+    return session.user
+  }
+
+  app.route({ method: ['GET', 'POST'], url: '/api/auth/*', handler: async (request, reply) => {
+    const response = await auth.handler(new Request(new URL(request.url, config.authUrl), { method: request.method, headers: authHeaders(request), ...(request.body === undefined ? {} : { body: JSON.stringify(request.body) }) }))
+    reply.code(response.status)
+    for (const [key, value] of response.headers) if (key !== 'set-cookie') reply.header(key, value)
+    const cookies = response.headers.getSetCookie()
+    if (cookies.length) reply.header('set-cookie', cookies)
+    return reply.send(await response.text())
+  } })
+
+  app.get('/api/v1/me', async (request) => {
+    const current = await user(request)
+    return { id: current.id, name: current.name, email: current.email, emailVerified: current.emailVerified, role: config.adminUserIds.has(current.id) ? 'admin' : 'author' }
+  })
+  app.get('/api/v1/drafts', async (request) => {
+    const current = await user(request)
+    const query = request.query as Record<string, unknown>
+    if (Object.keys(query).some((key) => !['state', 'limit', 'cursor'].includes(key))) throw new ApiError(400, 'INVALID_QUERY', 'Unexpected list query')
+    const state = query.state ?? 'active'
+    const limit = Number(query.limit ?? 20)
+    if (!['active', 'archived'].includes(String(state)) || !Number.isInteger(limit) || limit < 1 || limit > 50) throw new ApiError(400, 'INVALID_QUERY', 'Invalid list state or page size')
+    return drafts.list(current.id, state === 'archived', limit, query.cursor === undefined ? undefined : uuid(query.cursor))
+  })
+  app.post('/api/v1/drafts', async (request, reply) => {
+    const current = await user(request)
+    const body = exactBody(request.body, ['requestId', 'document'])
+    const result = await drafts.create(current.id, uuid(body.requestId), body.document)
+    return reply.code(result.created ? 201 : 200).send(result.draft)
+  })
+  app.get<{ Params: { id: string } }>('/api/v1/drafts/:id', async (request) => drafts.get((await user(request)).id, uuid(request.params.id)))
+  app.put<{ Params: { id: string } }>('/api/v1/drafts/:id', async (request) => {
+    const current = await user(request)
+    const body = exactBody(request.body, ['expectedRevision', 'document'])
+    return drafts.save(current.id, uuid(request.params.id), revision(body.expectedRevision), body.document)
+  })
+  app.patch<{ Params: { id: string } }>('/api/v1/drafts/:id/archive', async (request) => {
+    const current = await user(request)
+    const body = exactBody(request.body, ['expectedRevision', 'archived'])
+    if (typeof body.archived !== 'boolean') throw new ApiError(400, 'INVALID_REQUEST', 'Expected an archive state')
+    return drafts.archive(current.id, uuid(request.params.id), revision(body.expectedRevision), body.archived)
+  })
+  await playtestRoutes(app, services, user)
+  await publishingRoutes(app, services, user)
+  await publicPlayRoutes(app, services, user)
+}

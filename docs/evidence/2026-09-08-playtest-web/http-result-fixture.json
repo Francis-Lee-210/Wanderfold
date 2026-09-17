@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "reportOrigin": "synthetic HTTP UI verification fixture, not simulator completion",
+  "sessionId": "5fa35937-2dc1-4ca1-8288-b7a2c76cb8e3",
+  "snapshotId": "c36a770d-36d7-4aa0-aa53-b9d786c66114",
+  "snapshotRevision": 4,
+  "snapshotHash": "a88424df3e9e345d939df59d988685c84c7664143c1b28b152a081bf90f7b844",
+  "resultId": "3063fee9-7806-48f1-a18f-4483185f3d85",
+  "reportStatuses": [
+    201,
+    200
+  ],
+  "movement": [
+    "keyboard"
+  ],
+  "world": []
+}

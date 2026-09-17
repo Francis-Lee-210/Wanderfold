@@ -1,0 +1,89 @@
+# Swaybound local playtest protocol
+
+This document describes the implemented API/TypeScript contract after local account/workshop commit `05377be`. Web playtest presentation and mobile network/result-queue integration are the next consumers. This API milestone does not claim those UIs, QR image decoding or a networked simulator completion have already run.
+
+## Version and ownership model
+
+The flow is `Draft → PlaytestSnapshot → PlaytestSession → PlaytestResultGrant → PlaytestResult`. The expanded project has multiple working maps. It now permits one non-revoked session per map and at most eight unexpired active sessions per owner. This deliberately replaces the older MVP's single active session per owner, so testing one map does not invalidate another map's link. Owner session history, explicit revocation, expiry state and exact snapshot/result association are implemented with that expansion.
+
+A snapshot stores the validated saved document, canonical SHA-256, draft revision, title, schema, rules, asset pack and creation time. Creating it locks the owner's user row and the selected draft row, checks the expected saved revision and active draft state, and validates playability and actual runtime support. It shares the draft lock with normal saves. Concurrent saves therefore either follow snapshot capture or cause a stale snapshot request to fail; they cannot replace the snapshot's content.
+
+The same draft/revision reuses its existing immutable snapshot. Later authoring edits do not rewrite it. PostgreSQL rejects UPDATEs to snapshots and accepted results. Operational account/fixture deletion can cascade; immutability is not indefinite retention. There is no public snapshot/result update or draft-delete route.
+
+The current explicit runtime support list in `apps/api/src/playtests/runtime.ts` is reviewed against the implemented Dart simulation and procedural paper renderer. It allows V1 (`legacy-1`) and V2 (`swaybound-1`) with `paper-theatre-v1`, and enumerates implemented component versions. Catalogue membership alone does not grant support. `pixel-ruins-v1` is still rejected by this runtime gate. This is preview rendering/equivalent-input support, not final art acceptance or native-sensor verification.
+
+## Create, retry, replace and inspect
+
+`POST /api/v1/playtest-sessions` requires a verified owner session and exactly:
+
+```json
+{ "draftId": "UUID", "expectedRevision": 4, "requestId": "UUID" }
+```
+
+Only the saved database copy is eligible. A structurally valid incomplete working draft stays saveable but cannot create a playtest. A successful create atomically clears/revokes that map's previous session and creates the replacement. Failed validation, revision checks or PIN allocation roll back replacement and leave the prior usable session intact. Archiving a draft does not revoke an already shared immutable playtest; the owner can revoke it explicitly. Archived drafts cannot create new playtests.
+
+The first response is 201 with `{created: true, session, access: {token, pin, qrUrl}}`. Session includes ID, draft ID, creation/expiry/revocation timestamps, state and snapshot metadata. Raw access is returned only then. A repeated identical request UUID for the same map/revision returns 200, the same session metadata and `access: null`; it does not reconstruct credentials. Reusing that UUID for a different expected revision fails with 409. A lost creation response must be followed by inspection and an explicit new creation if the raw grant was not retained.
+
+Web integration must retain the successful access response only in the current tab's `sessionStorage`, scoped by owner/map/session. On reload, validate it against the owner session endpoint, exact snapshot identity and expiry before showing a QR/PIN. Clear it on sign-out, identity mismatch, replacement, revocation or expiry. Keep it out of document recovery, localStorage and logs. Missing access means offer Create New Playtest, not a fabricated recovery of the old PIN.
+
+Owner-only routes:
+
+- `GET /api/v1/drafts/:id/playtest-sessions?cursor=...`: 20 sessions per page, ordered by creation time and ID; validates that a cursor belongs to that map.
+- `GET /api/v1/playtest-sessions/:id`: session state, exact snapshot metadata, current draft revision and accepted client reports. For example snapshot revision 4/current draft revision 5. No raw or hashed credentials are returned.
+- `POST /api/v1/playtest-sessions/:id/revoke` with `{}`: idempotently revokes access, clears PIN allocation and invalidates result submission. Existing accepted reports remain inspectable.
+
+The Web `X-Swaybound-Account` precondition remains available on owner routes to reject stale shared-cookie account switches. Ownership still comes from the verified session, never that header or a body field.
+
+## Access and result credential lifetimes
+
+Each session expires exactly 24 hours after creation, enforced by the API clock and a database check. PINs are exactly six digits, including leading zeroes, and unique among currently allocated sessions. Expired allocations are cleared before new allocation. Database uniqueness races retry a fresh random PIN in a fully rolled-back transaction; eight unsuccessful attempts fail without replacing the old session.
+
+QR tokens and result credentials use 32 cryptographically random bytes encoded as 43 base64url characters. The server stores SHA-256 digests only. PIN lookup uses HMAC-SHA-256 with a dedicated `PLAYTEST_PIN_HMAC_SECRET`, separate from Better Auth. The local DB helper appends a fresh 48-byte random secret only if the setting is absent, preserving existing secrets. The configuration length check is not proof of entropy; use generated random values. Rotating this secret invalidates existing PIN lookup and throttle keys; explicitly revoke active sessions as part of a rotation rather than implying old PINs remain recoverable.
+
+The QR payload is `swaybound://play/session?token=...`. It contains no map JSON, API address or author identity. The shared parser accepts only this host/path and one token parameter, with no user info, port, fragment or additional parameters. Client API origin is configured separately; a scanned URL must never select an arbitrary network destination. Native deep-link registration and QR-image scanning are separate client integration tasks.
+
+`POST /api/v1/playtest-sessions/resolve` accepts exactly `{pin}` or `{token}` without Web login. It locks the session and rechecks expiry/revocation after acquiring the lock. Each successful resolution returns:
+
+```text
+sessionId, expiresAt,
+snapshot: id, draftId, draftRevision, title, schemaVersion,
+          rulesVersion, assetPackId, contentHash, document, createdAt,
+resultGrant: id, token, expiresAt
+```
+
+The result grant expires at the same deadline as the session. Repeated resolves and multiple devices get independent credentials; a new resolve does not invalidate the earlier device. There are at most 32 grants per session. A lost resolve response is retried as a new resolve and consumes another grant. At the limit, the author must create a new playtest. Session replacement/revocation invalidates all its grants immediately.
+
+PIN/token resolution is limited per actual socket IP to `PLAYTEST_RESOLVE_LIMIT` per fixed minute (default 10), and six times that limit per fixed hour. Owner creation allows 20 requests per minute; result POSTs allow 60 per socket IP per minute. PostgreSQL counters survive API restarts; forwarded/IP headers cannot change the key. Only HMAC-derived keys are stored, not raw addresses. 429 includes Retry-After. Unknown, invalidated and expired capabilities use the same privacy-preserving 404 response.
+
+All routes remain local, with exact Host/Origin/CORS checks. A native development HTTP client must send the configured local API Origin for mutation/resolve requests. The Android emulator can use an explicit local port reverse for the same loopback host; emulator setup itself is not proved by this protocol document.
+
+## Completion reports and offline delivery
+
+Use `Authorization: Bearer <result token>` on `POST /api/v1/playtest-sessions/:id/results`. No credential belongs in a query string. The shared `PlaytestReport` is strict and bounded:
+
+```text
+clientResultId: UUID generated once for this local completion
+snapshotId, contentHash, rulesVersion: the resolved immutable identity
+outcome: passed
+attempts: integer 1..100000
+durationMs: integer 1..86400000
+inputUsage:
+  movement: distinct touch / keyboard / tapHold modes actually used
+  world: distinct authored sources with native / equivalent / replay / synthetic origins
+```
+
+A gravity-only completion may use no movement inputs; its movement array is empty rather than inventing an input mode. Every listed world source must still include at least one actual origin.
+
+Raw audio, camera frames, coordinates, arbitrary fields and unsupported sources/modes are rejected. The report must match the grant's session/snapshot/hash/rules and may only name world sources used by that snapshot. These remain client claims; this is not trusted ranking or anti-cheat proof.
+
+The first report returns 201. A retry with the same grant/clientResultId and canonical report returns the same accepted record with 200. Changed data under the same key returns 409. Different devices/grants may submit independent reports. Session locks and database uniqueness make concurrent duplicate requests create exactly one record. There are at most 128 accepted reports per session, and owner inspection returns the bounded history. Accepted results contain `clientClaimed: true` and `receivedAt` from the server clock.
+
+The [implemented mobile queue](SWAYBOUND_MOBILE_PLAYTESTS.md) preserves the original payload and grant, displays local completion separately from delivery, and marks delivery only after the matching server acknowledgement. Keep retrying transient failures with backoff while the credential remains valid. This version has **no post-expiry grace period**: revoked/expired grants cannot submit or retry, even if local play happened earlier. Preserve the local completion and clearly report that delivery could not be confirmed. Do not mint a new completion ID on every retry or silently submit an old run through a new session.
+
+## Maintenance and evidence
+
+Migration `20260908011036_playtests` adds the five playtest tables, unique allocations/idempotency keys, relational bindings, explicit lifetime/hash checks and immutable UPDATE triggers. It is applied to local app and test databases and must not be edited after application. Custom SQL indexes/checks/triggers complement the Prisma schema; retain them in future migrations and restore procedures.
+
+The service clock/credential generators are injectable only through internal composition for deterministic concurrency, collision and expiry tests. HTTP input cannot set server time or generate credentials. Normal production composition uses Date and Node cryptographic randomness.
+
+Validation evidence is in `docs/evidence/2026-09-08-playtest-api/`. The real HTTP smoke uses synthetic protocol reports and labels them accordingly. Prior bundled-map simulator completion is a separate observation; the first actual editor save → network snapshot → iOS simulator completion → Web result flow, including an offline process-restart retry, is now recorded in [mobile evidence](evidence/2026-09-08-playtest-mobile/README.md). This does not complete the remaining full-product gates.

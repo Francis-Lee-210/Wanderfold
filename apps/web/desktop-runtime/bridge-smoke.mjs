@@ -1,0 +1,118 @@
+import assert from 'node:assert/strict'
+import { readFileSync, readdirSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import vm from 'node:vm'
+
+const runtime = new URL('../public/desktop-playtest/runtime.js', import.meta.url)
+vm.runInThisContext(readFileSync(runtime, 'utf8'), { filename: fileURLToPath(runtime) })
+assert.equal(typeof globalThis.swayboundDesktopCreate, 'function')
+const create = document => {
+  const invoke = globalThis.swayboundDesktopCreate(JSON.stringify(document))
+  assert.equal(typeof invoke, 'function')
+  return command => JSON.parse(invoke(JSON.stringify(command)))
+}
+const levels = new URL('../../mobile/assets/levels/', import.meta.url)
+const names = readdirSync(levels).filter(name => name.endsWith('.v2.json'))
+for (const name of names) {
+  const source = JSON.parse(readFileSync(new URL(name, levels), 'utf8'))
+  const call = create(source)
+  const initial = call({ type: 'state' })
+  assert.equal(initial.phase, 'playing', name)
+  assert.equal(initial.fixedStep, 1 / 120)
+  assert.equal(initial.mechanisms.length, source.entities.length)
+  assert.equal(initial.station, null)
+  assert.equal(call({ type: 'advance', steps: 8 }).tick, 8)
+  assert.equal(call({ type: 'pause', paused: true }).paused, true)
+  assert.equal(call({ type: 'advance', steps: 8 }).tick, 8)
+  assert.equal(call({ type: 'restart' }).attempts, 2)
+  assert.equal(call({ type: 'dispose' }).paused, true)
+  assert.match(call({ type: 'step' }).error, /closed/)
+}
+
+const source = JSON.parse(readFileSync(new URL('workshop-trial.v2.json', levels), 'utf8'))
+source.terrain = source.terrain.map((_, index) => index >= 17 * 32 ? 'solid' : 'empty')
+source.entities = source.entities.filter(entity => ['playerSpawn', 'goal'].includes(entity.kind))
+source.channels = []
+source.links = []
+const run = create(source)
+let finished
+for (let index = 0; index < 100; index++) finished = run({ type: 'advance', steps: 8, movement: { horizontal: 1 } })
+assert.equal(finished.phase, 'completed')
+assert.equal(finished.player.grounded, true)
+assert.equal(finished.deaths, 0)
+assert.match(run({ type: 'advance', steps: 1000 }).error, /1 to 8/)
+assert.match(create({})({ type: 'state' }).error, /Invalid level|schemaVersion|unsupported|required|Expected/i)
+
+const catalogue = JSON.parse(readFileSync(new URL('../../../packages/contracts/schema/component-catalogue.json', import.meta.url), 'utf8'))
+let stations = 0
+for (const [kind, definition] of Object.entries(catalogue.components)) {
+  if (!definition.sources.length) continue
+  if (['ferryPlatform', 'tiltElevator'].includes(kind)) continue
+  const room = structuredClone(source)
+  const channel = definition.sources[0]
+  const metadata = catalogue.channels[channel]
+  const parameters = Object.fromEntries(Object.entries(definition.parameters).map(([key, value]) => [key, value.default]))
+  room.entities.push({
+    id: 'device', kind, definitionVersion: definition.version,
+    x: 12, y: 8, width: definition.width[2], height: definition.height[2], rotation: 0,
+    parameters, binding: 'equivalent', activation: { x: 0, y: 0, width: 32, height: 18 },
+    track: definition.track === 'none' ? [] : [{ x: 12, y: 8 }, {
+      x: definition.track === 'horizontal' ? 18 : 12,
+      y: definition.track === 'vertical' ? 2 : 8,
+    }],
+  })
+  room.channels = [{ id: 'equivalent', source: channel, fallback: metadata.fallback }]
+  const call = create(room)
+  assert.equal(call({ type: 'step' }).player.grounded, true, kind)
+  assert.equal(call({ type: 'station', id: 'device' }).station.source, channel, kind)
+  const pulse = metadata.signal === 'pulse'
+  if (!pulse) {
+    const value = channel === 'heading'
+      ? (kind === 'compassBridge' ? { north: 0, east: 250, south: 500, west: 750 }[parameters.direction] : parameters.target)
+      : ['relativeRotation', 'pitch', 'cameraHue'].includes(channel) ? parameters.target
+        : ['quietCrystal', 'shadowGate'].includes(kind) ? 0 : metadata.max
+    call({ type: 'input', source: channel, value })
+  }
+  let preview
+  for (let step = 0; step < 360; step++) {
+    if (pulse && step % 72 === 0) call({ type: 'input', source: channel, pulse: true })
+    preview = call({ type: 'step' })
+  }
+  assert.equal(preview.tick, 1, `${kind} station must freeze the room clock`)
+  assert.equal(preview.station.canConfirm, true, `${kind} accepts its equivalent result`)
+  assert.equal(call({ type: 'confirm' }).station, null, kind)
+  assert.equal(call({ type: 'state' }).paused, false, kind)
+  stations++
+}
+for (const kind of ['ferryPlatform', 'tiltElevator']) {
+  const room = structuredClone(source)
+  const definition = catalogue.components[kind]
+  const channel = definition.sources[0]
+  const start = room.entities.find(entity => entity.kind === 'playerSpawn')
+  start.x = 13; start.y = 9
+  room.entities.push({
+    id: 'vehicle', kind, definitionVersion: 1, x: 12, y: 10, width: 3, height: 1, rotation: 0,
+    parameters: { speed: definition.parameters.speed.default }, binding: 'live-tilt',
+    activation: { x: 12, y: 8, width: 3, height: 2 },
+    track: [{ x: 12, y: 10 }, { x: kind === 'ferryPlatform' ? 18 : 12, y: kind === 'tiltElevator' ? 4 : 10 }],
+  })
+  room.channels = [{ id: 'live-tilt', source: channel, fallback: 'slider' }]
+  const call = create(room)
+  let state
+  for (let i = 0; i < 4; i++) state = call({ type: 'advance', steps: 8 })
+  assert.equal(state.riddenTransport.id, 'vehicle', kind)
+  assert.equal(state.riddenTransport.departureReady, true, kind)
+  assert.match(call({ type: 'station', id: 'vehicle' }).error, /station|solid|vehicle/i)
+  const before = state.mechanisms.find(item => item.id === 'vehicle')
+  call({ type: 'transport', id: 'vehicle', value: 700 })
+  for (let i = 0; i < 5; i++) state = call({ type: 'advance', steps: 8 })
+  const after = state.mechanisms.find(item => item.id === 'vehicle')
+  assert.ok(kind === 'ferryPlatform' ? after.x > before.x : after.y < before.y, kind)
+  state = call({ type: 'advance', steps: 1, movement: { jumpPressed: true, jumpHeld: true } })
+  assert.equal(state.riddenTransport, null, `${kind}: jumping clears aboard controls`)
+  assert.ok(state.inputs.every(input => !input.enabled))
+  assert.equal(call({ type: 'transport', id: 'vehicle', value: 0 }).error, undefined)
+  assert.match(call({ type: 'transport', id: 'vehicle', value: 700 }).error, /Stand/)
+  call({ type: 'dispose' })
+}
+console.log(`Compiled JavaScript bridge passed: ${names.length} V2 maps, ${stations} mechanism stations, 2 live vehicles, movement-to-goal, lifecycle, and error boundaries.`)

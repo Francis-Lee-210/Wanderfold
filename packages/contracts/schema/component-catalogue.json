@@ -1,0 +1,1162 @@
+{
+  "version": 1,
+  "channels": {
+    "tiltX": {
+      "label": "Left/right tilt",
+      "signal": "value",
+      "min": -1000,
+      "max": 1000,
+      "families": ["accelerometer"],
+      "fallback": "slider"
+    },
+    "tiltY": {
+      "label": "Forward/back tilt",
+      "signal": "value",
+      "min": -1000,
+      "max": 1000,
+      "families": ["accelerometer"],
+      "fallback": "slider"
+    },
+    "motionPulse": {
+      "label": "Gentle motion pulse",
+      "signal": "pulse",
+      "min": 0,
+      "max": 1,
+      "families": ["accelerometer"],
+      "fallback": "pulse"
+    },
+    "stability": {
+      "label": "Hold steady",
+      "signal": "value",
+      "min": 0,
+      "max": 1000,
+      "families": ["accelerometer","gyroscope"],
+      "fallback": "hold"
+    },
+    "relativeRotation": {
+      "label": "Relative rotation",
+      "signal": "value",
+      "min": -1000,
+      "max": 1000,
+      "families": ["accelerometer","gyroscope"],
+      "fallback": "dial"
+    },
+    "heading": {
+      "label": "Magnetic heading",
+      "signal": "value",
+      "min": 0,
+      "max": 1000,
+      "families": ["accelerometer","magnetometer"],
+      "fallback": "dial"
+    },
+    "audioLevel": {
+      "label": "Relative sound level",
+      "signal": "value",
+      "min": 0,
+      "max": 1000,
+      "families": ["microphone"],
+      "fallback": "slider"
+    },
+    "audioPulse": {
+      "label": "Sound rhythm",
+      "signal": "pulse",
+      "min": 0,
+      "max": 1,
+      "families": ["microphone"],
+      "fallback": "pulse"
+    },
+    "pitch": {
+      "label": "Calibrated pitch",
+      "signal": "value",
+      "min": 0,
+      "max": 1000,
+      "families": ["microphone"],
+      "fallback": "choice"
+    },
+    "cameraHue": {
+      "label": "Camera colour",
+      "signal": "value",
+      "min": 0,
+      "max": 1000,
+      "families": ["camera"],
+      "fallback": "colour"
+    },
+    "cameraLuminance": {
+      "label": "Camera brightness",
+      "signal": "value",
+      "min": 0,
+      "max": 1000,
+      "families": ["camera"],
+      "fallback": "slider"
+    },
+    "proximityRelease": {
+      "label": "Near, then uncover",
+      "signal": "pulse",
+      "min": 0,
+      "max": 1,
+      "families": ["proximity"],
+      "fallback": "pulse"
+    },
+    "ambientLux": {
+      "label": "Ambient light",
+      "signal": "value",
+      "min": 0,
+      "max": 1000,
+      "families": ["ambientLight"],
+      "fallback": "slider"
+    },
+    "pressure": {
+      "label": "Relative air pressure",
+      "signal": "value",
+      "min": -1000,
+      "max": 1000,
+      "families": ["barometer"],
+      "fallback": "slider"
+    },
+    "regionSeed": {
+      "label": "Coarse region sample",
+      "signal": "value",
+      "min": 0,
+      "max": 1000,
+      "families": ["location"],
+      "fallback": "choice"
+    }
+  },
+  "components": {
+    "playerSpawn": {
+      "version": 1,
+      "supportedVersions": [1],
+      "label": "Traveller start",
+      "category": "journey",
+      "visualId": "component.playerSpawn",
+      "width": [1,1,1],
+      "height": [1,1,1],
+      "occupancy": "exclusive",
+      "terrain": "nonSolid",
+      "track": "none",
+      "sources": [],
+      "parameters": {},
+      "inputs": {},
+      "outputs": {}
+    },
+    "goal": {
+      "version": 1,
+      "supportedVersions": [1],
+      "label": "Exit light",
+      "category": "journey",
+      "visualId": "component.goal",
+      "width": [1,1,1],
+      "height": [1,1,1],
+      "occupancy": "exclusive",
+      "terrain": "nonSolid",
+      "track": "none",
+      "sources": [],
+      "parameters": {},
+      "inputs": {},
+      "outputs": {}
+    },
+    "checkpoint": {
+      "version": 1,
+      "supportedVersions": [1],
+      "label": "Rest lantern",
+      "category": "journey",
+      "visualId": "component.checkpoint",
+      "width": [1,1,1],
+      "height": [1,1,1],
+      "occupancy": "exclusive",
+      "terrain": "nonSolid",
+      "track": "none",
+      "sources": [],
+      "parameters": {},
+      "inputs": {},
+      "outputs": {}
+    },
+    "spikeUp": {
+      "version": 2,
+      "supportedVersions": [1,2],
+      "label": "Upward spikes",
+      "category": "hazard",
+      "visualId": "component.spikeUp",
+      "width": [1,1,1],
+      "height": [1,1,1],
+      "occupancy": "exclusive",
+      "terrain": "any",
+      "track": "none",
+      "sources": [],
+      "parameters": {},
+      "inputs": {},
+      "outputs": {}
+    },
+    "spikeDown": {
+      "version": 2,
+      "supportedVersions": [1,2],
+      "label": "Downward spikes",
+      "category": "hazard",
+      "visualId": "component.spikeDown",
+      "width": [1,1,1],
+      "height": [1,1,1],
+      "occupancy": "exclusive",
+      "terrain": "any",
+      "track": "none",
+      "sources": [],
+      "parameters": {},
+      "inputs": {},
+      "outputs": {}
+    },
+    "spikeLeft": {
+      "version": 2,
+      "supportedVersions": [1,2],
+      "label": "Leftward spikes",
+      "category": "hazard",
+      "visualId": "component.spikeLeft",
+      "width": [1,1,1],
+      "height": [1,1,1],
+      "occupancy": "exclusive",
+      "terrain": "any",
+      "track": "none",
+      "sources": [],
+      "parameters": {},
+      "inputs": {},
+      "outputs": {}
+    },
+    "spikeRight": {
+      "version": 2,
+      "supportedVersions": [1,2],
+      "label": "Rightward spikes",
+      "category": "hazard",
+      "visualId": "component.spikeRight",
+      "width": [1,1,1],
+      "height": [1,1,1],
+      "occupancy": "exclusive",
+      "terrain": "any",
+      "track": "none",
+      "sources": [],
+      "parameters": {},
+      "inputs": {},
+      "outputs": {}
+    },
+    "gate": {
+      "version": 1,
+      "supportedVersions": [1],
+      "label": "Paper gate",
+      "category": "mechanism",
+      "visualId": "component.gate",
+      "width": [1,1,1],
+      "height": [1,8,3],
+      "occupancy": "exclusive",
+      "terrain": "empty",
+      "track": "none",
+      "sources": [],
+      "parameters": {
+        "initiallyOpen": {
+          "type": "boolean",
+          "label": "Initially open",
+          "default": false
+        }
+      },
+      "inputs": {
+        "open": "held",
+        "toggle": "pulse"
+      },
+      "outputs": {}
+    },
+    "railPlatform": {
+      "version": 1,
+      "supportedVersions": [1],
+      "label": "Tilt rail",
+      "category": "mechanism",
+      "visualId": "component.railPlatform",
+      "width": [2,8,3],
+      "height": [1,1,1],
+      "occupancy": "exclusive",
+      "terrain": "empty",
+      "track": "horizontal",
+      "sources": ["tiltX"],
+      "parameters": {
+        "speed": {
+          "type": "integer",
+          "label": "Maximum speed",
+          "min": 16,
+          "max": 256,
+          "default": 96,
+          "unit": "px/s"
+        }
+      },
+      "inputs": {
+        "enabled": "held"
+      },
+      "outputs": {}
+    },
+    "ferryPlatform": {
+      "version": 1,
+      "supportedVersions": [1],
+      "label": "Sway ferry",
+      "category": "mechanism",
+      "visualId": "component.ferryPlatform",
+      "width": [2,8,3],
+      "height": [1,1,1],
+      "occupancy": "exclusive",
+      "terrain": "empty",
+      "track": "horizontal",
+      "sources": ["tiltX"],
+      "parameters": {
+        "speed": {
+          "type": "integer",
+          "label": "Maximum speed",
+          "min": 16,
+          "max": 256,
+          "default": 96,
+          "unit": "px/s"
+        }
+      },
+      "inputs": {
+        "enabled": "held"
+      },
+      "outputs": {}
+    },
+    "tiltElevator": {
+      "version": 1,
+      "supportedVersions": [1],
+      "label": "Tilt elevator",
+      "category": "mechanism",
+      "visualId": "component.tiltElevator",
+      "width": [2,8,3],
+      "height": [1,1,1],
+      "occupancy": "exclusive",
+      "terrain": "empty",
+      "track": "vertical",
+      "sources": ["tiltY"],
+      "parameters": {
+        "speed": {
+          "type": "integer",
+          "label": "Maximum speed",
+          "min": 16,
+          "max": 192,
+          "default": 64,
+          "unit": "px/s"
+        }
+      },
+      "inputs": {
+        "enabled": "held"
+      },
+      "outputs": {}
+    },
+    "windField": {
+      "version": 1,
+      "supportedVersions": [1],
+      "label": "Folded wind",
+      "category": "mechanism",
+      "visualId": "component.windField",
+      "width": [1,16,4],
+      "height": [1,16,3],
+      "occupancy": "region",
+      "terrain": "any",
+      "track": "none",
+      "sources": ["tiltY","audioLevel"],
+      "parameters": {
+        "force": {
+          "type": "integer",
+          "label": "Maximum force",
+          "min": 0,
+          "max": 1200,
+          "default": 500,
+          "unit": "px/s²"
+        },
+        "axis": {
+          "type": "enum",
+          "label": "Direction",
+          "values": ["horizontal","vertical"],
+          "default": "horizontal"
+        }
+      },
+      "inputs": {
+        "enabled": "held"
+      },
+      "outputs": {}
+    },
+    "stabilityBridge": {
+      "version": 1,
+      "supportedVersions": [1],
+      "label": "Steady light bridge",
+      "category": "mechanism",
+      "visualId": "component.stabilityBridge",
+      "width": [1,16,4],
+      "height": [1,1,1],
+      "occupancy": "exclusive",
+      "terrain": "empty",
+      "track": "none",
+      "sources": ["stability"],
+      "parameters": {
+        "threshold": {
+          "type": "integer",
+          "label": "Stability threshold",
+          "min": 0,
+          "max": 1000,
+          "default": 750,
+          "unit": ""
+        },
+        "chargeMs": {
+          "type": "integer",
+          "label": "Charge time",
+          "min": 100,
+          "max": 10000,
+          "default": 1800,
+          "unit": "ms"
+        },
+        "graceMs": {
+          "type": "integer",
+          "label": "Wobble grace",
+          "min": 0,
+          "max": 2000,
+          "default": 300,
+          "unit": "ms"
+        },
+        "holdMs": {
+          "type": "integer",
+          "label": "Bridge duration",
+          "min": 500,
+          "max": 30000,
+          "default": 8000,
+          "unit": "ms"
+        }
+      },
+      "inputs": {
+        "enabled": "held"
+      },
+      "outputs": {
+        "active": "held"
+      }
+    },
+    "resonanceSwitch": {
+      "version": 1,
+      "supportedVersions": [1],
+      "label": "Resonance stone",
+      "category": "station",
+      "visualId": "component.resonanceSwitch",
+      "width": [1,1,1],
+      "height": [1,1,1],
+      "occupancy": "exclusive",
+      "terrain": "empty",
+      "track": "none",
+      "sources": ["motionPulse"],
+      "parameters": {
+        "cooldownMs": {
+          "type": "integer",
+          "label": "Cooldown",
+          "min": 100,
+          "max": 10000,
+          "default": 800,
+          "unit": "ms"
+        }
+      },
+      "inputs": {
+        "enabled": "held"
+      },
+      "outputs": {
+        "pulse": "pulse"
+      }
+    },
+    "prismWheel": {
+      "version": 1,
+      "supportedVersions": [1],
+      "label": "Prism wheel",
+      "category": "station",
+      "visualId": "component.prismWheel",
+      "width": [1,1,1],
+      "height": [1,1,1],
+      "occupancy": "exclusive",
+      "terrain": "empty",
+      "track": "none",
+      "sources": ["relativeRotation"],
+      "parameters": {
+        "target": {
+          "type": "integer",
+          "label": "Target",
+          "min": -1000,
+          "max": 1000,
+          "default": 0,
+          "unit": "normalized"
+        },
+        "tolerance": {
+          "type": "integer",
+          "label": "Tolerance",
+          "min": 20,
+          "max": 500,
+          "default": 150,
+          "unit": "normalized"
+        },
+        "dwellMs": {
+          "type": "integer",
+          "label": "Hold time",
+          "min": 100,
+          "max": 10000,
+          "default": 800,
+          "unit": "ms"
+        },
+        "latch": {
+          "type": "boolean",
+          "label": "Keep activated",
+          "default": true
+        }
+      },
+      "inputs": {
+        "enabled": "held"
+      },
+      "outputs": {
+        "active": "held"
+      }
+    },
+    "prismBridge": {
+      "version": 2,
+      "supportedVersions": [1,2],
+      "label": "Prism bridge",
+      "category": "mechanism",
+      "visualId": "component.prismBridge",
+      "width": [4,12,6],
+      "height": [3,3,3],
+      "occupancy": "exclusive",
+      "terrain": "empty",
+      "track": "none",
+      "sources": ["relativeRotation"],
+      "parameters": {
+        "target": {
+          "type": "integer",
+          "label": "Target",
+          "min": -1000,
+          "max": 1000,
+          "default": 0,
+          "unit": "normalized"
+        },
+        "tolerance": {
+          "type": "integer",
+          "label": "Tolerance",
+          "min": 20,
+          "max": 500,
+          "default": 150,
+          "unit": "normalized"
+        },
+        "dwellMs": {
+          "type": "integer",
+          "label": "Hold time",
+          "min": 100,
+          "max": 10000,
+          "default": 800,
+          "unit": "ms"
+        }
+      },
+      "inputs": {
+        "enabled": "held"
+      },
+      "outputs": {
+        "active": "held"
+      }
+    },
+    "compassBeacon": {
+      "version": 1,
+      "supportedVersions": [1],
+      "label": "Compass windmill",
+      "category": "station",
+      "visualId": "component.compassBeacon",
+      "width": [1,1,1],
+      "height": [1,1,1],
+      "occupancy": "exclusive",
+      "terrain": "empty",
+      "track": "none",
+      "sources": ["heading"],
+      "parameters": {
+        "target": {
+          "type": "integer",
+          "label": "Heading target",
+          "min": 0,
+          "max": 1000,
+          "default": 250,
+          "unit": ""
+        },
+        "tolerance": {
+          "type": "integer",
+          "label": "Tolerance",
+          "min": 20,
+          "max": 500,
+          "default": 150,
+          "unit": "normalized"
+        },
+        "minQuality": {
+          "type": "integer",
+          "label": "Minimum heading quality",
+          "min": 0,
+          "max": 1000,
+          "default": 500,
+          "unit": ""
+        },
+        "dwellMs": {
+          "type": "integer",
+          "label": "Hold time",
+          "min": 100,
+          "max": 10000,
+          "default": 800,
+          "unit": "ms"
+        },
+        "latch": {
+          "type": "boolean",
+          "label": "Keep activated",
+          "default": true
+        }
+      },
+      "inputs": {
+        "enabled": "held"
+      },
+      "outputs": {
+        "active": "held"
+      }
+    },
+    "compassBridge": {
+      "version": 2,
+      "supportedVersions": [1,2],
+      "label": "Compass bridge",
+      "category": "mechanism",
+      "visualId": "component.compassBridge",
+      "width": [8,8,8],
+      "height": [8,8,8],
+      "occupancy": "exclusive",
+      "terrain": "empty",
+      "track": "none",
+      "sources": ["heading"],
+      "parameters": {
+        "direction": {
+          "type": "enum",
+          "label": "Target direction",
+          "values": ["north","east","south","west"],
+          "default": "north"
+        },
+        "toleranceDegrees": {
+          "type": "integer",
+          "label": "Direction tolerance",
+          "min": 15,
+          "max": 45,
+          "default": 30,
+          "unit": "°"
+        },
+        "dwellMs": {
+          "type": "integer",
+          "label": "Hold to lock",
+          "min": 500,
+          "max": 3000,
+          "default": 1000,
+          "unit": "ms"
+        },
+        "minQuality": {
+          "type": "integer",
+          "label": "Minimum heading quality",
+          "min": 0,
+          "max": 1000,
+          "default": 500,
+          "unit": ""
+        }
+      },
+      "inputs": {},
+      "outputs": {
+        "active": "held"
+      }
+    },
+    "echoBellows": {
+      "version": 1,
+      "supportedVersions": [1],
+      "label": "Echo bellows",
+      "category": "station",
+      "visualId": "component.echoBellows",
+      "width": [1,1,1],
+      "height": [1,1,1],
+      "occupancy": "exclusive",
+      "terrain": "empty",
+      "track": "none",
+      "sources": ["audioLevel"],
+      "parameters": {
+        "threshold": {
+          "type": "integer",
+          "label": "Sound threshold",
+          "min": 50,
+          "max": 1000,
+          "default": 500,
+          "unit": ""
+        },
+        "chargeMs": {
+          "type": "integer",
+          "label": "Inflation time",
+          "min": 100,
+          "max": 10000,
+          "default": 1500,
+          "unit": "ms"
+        },
+        "latch": {
+          "type": "boolean",
+          "label": "Keep activated",
+          "default": true
+        }
+      },
+      "inputs": {
+        "enabled": "held"
+      },
+      "outputs": {
+        "active": "held"
+      }
+    },
+    "rhythmLock": {
+      "version": 1,
+      "supportedVersions": [1],
+      "label": "Rhythm lock",
+      "category": "station",
+      "visualId": "component.rhythmLock",
+      "width": [1,1,1],
+      "height": [1,1,1],
+      "occupancy": "exclusive",
+      "terrain": "empty",
+      "track": "none",
+      "sources": ["audioPulse"],
+      "parameters": {
+        "beats": {
+          "type": "integer",
+          "label": "Beats",
+          "min": 2,
+          "max": 6,
+          "default": 3,
+          "unit": ""
+        },
+        "intervalMs": {
+          "type": "integer",
+          "label": "Beat interval",
+          "min": 200,
+          "max": 3000,
+          "default": 600,
+          "unit": "ms"
+        },
+        "toleranceMs": {
+          "type": "integer",
+          "label": "Timing tolerance",
+          "min": 50,
+          "max": 500,
+          "default": 200,
+          "unit": "ms"
+        },
+        "latch": {
+          "type": "boolean",
+          "label": "Keep activated",
+          "default": true
+        }
+      },
+      "inputs": {
+        "enabled": "held"
+      },
+      "outputs": {
+        "active": "held"
+      }
+    },
+    "pitchBloom": {
+      "version": 1,
+      "supportedVersions": [1],
+      "label": "Pitch bloom",
+      "category": "station",
+      "visualId": "component.pitchBloom",
+      "width": [1,1,1],
+      "height": [1,1,1],
+      "occupancy": "exclusive",
+      "terrain": "empty",
+      "track": "none",
+      "sources": ["pitch"],
+      "parameters": {
+        "target": {
+          "type": "integer",
+          "label": "Pitch target",
+          "min": 0,
+          "max": 1000,
+          "default": 750,
+          "unit": ""
+        },
+        "tolerance": {
+          "type": "integer",
+          "label": "Tolerance",
+          "min": 20,
+          "max": 500,
+          "default": 150,
+          "unit": "normalized"
+        },
+        "minConfidence": {
+          "type": "integer",
+          "label": "Minimum pitch confidence",
+          "min": 0,
+          "max": 1000,
+          "default": 700,
+          "unit": ""
+        },
+        "dwellMs": {
+          "type": "integer",
+          "label": "Hold time",
+          "min": 100,
+          "max": 10000,
+          "default": 800,
+          "unit": "ms"
+        },
+        "latch": {
+          "type": "boolean",
+          "label": "Keep activated",
+          "default": true
+        }
+      },
+      "inputs": {
+        "enabled": "held"
+      },
+      "outputs": {
+        "active": "held"
+      }
+    },
+    "colourLens": {
+      "version": 1,
+      "supportedVersions": [1],
+      "label": "Borrowed colour",
+      "category": "station",
+      "visualId": "component.colourLens",
+      "width": [1,1,1],
+      "height": [1,1,1],
+      "occupancy": "exclusive",
+      "terrain": "empty",
+      "track": "none",
+      "sources": ["cameraHue"],
+      "parameters": {
+        "target": {
+          "type": "integer",
+          "label": "Hue target",
+          "min": 0,
+          "max": 1000,
+          "default": 0,
+          "unit": ""
+        },
+        "tolerance": {
+          "type": "integer",
+          "label": "Hue tolerance",
+          "min": 20,
+          "max": 250,
+          "default": 80,
+          "unit": ""
+        },
+        "minSaturation": {
+          "type": "integer",
+          "label": "Minimum saturation",
+          "min": 0,
+          "max": 1000,
+          "default": 300,
+          "unit": ""
+        },
+        "dwellMs": {
+          "type": "integer",
+          "label": "Colour dwell",
+          "min": 100,
+          "max": 10000,
+          "default": 500,
+          "unit": "ms"
+        },
+        "latch": {
+          "type": "boolean",
+          "label": "Keep activated",
+          "default": true
+        }
+      },
+      "inputs": {
+        "enabled": "held"
+      },
+      "outputs": {
+        "active": "held"
+      }
+    },
+    "shadowGate": {
+      "version": 1,
+      "supportedVersions": [1],
+      "label": "Camera shadow",
+      "category": "station",
+      "visualId": "component.shadowGate",
+      "width": [1,1,1],
+      "height": [1,1,1],
+      "occupancy": "exclusive",
+      "terrain": "empty",
+      "track": "none",
+      "sources": ["cameraLuminance"],
+      "parameters": {
+        "threshold": {
+          "type": "integer",
+          "label": "Shadow threshold",
+          "min": 0,
+          "max": 1000,
+          "default": 300,
+          "unit": ""
+        },
+        "hysteresis": {
+          "type": "integer",
+          "label": "Brightness hysteresis",
+          "min": 10,
+          "max": 300,
+          "default": 100,
+          "unit": ""
+        },
+        "dwellMs": {
+          "type": "integer",
+          "label": "Shadow dwell",
+          "min": 100,
+          "max": 10000,
+          "default": 400,
+          "unit": "ms"
+        },
+        "latch": {
+          "type": "boolean",
+          "label": "Keep activated",
+          "default": true
+        }
+      },
+      "inputs": {
+        "enabled": "held"
+      },
+      "outputs": {
+        "active": "held"
+      }
+    },
+    "proximityWard": {
+      "version": 1,
+      "supportedVersions": [1],
+      "label": "Uncover ward",
+      "category": "laboratory",
+      "visualId": "component.proximityWard",
+      "width": [1,1,1],
+      "height": [1,1,1],
+      "occupancy": "exclusive",
+      "terrain": "empty",
+      "track": "none",
+      "sources": ["proximityRelease"],
+      "parameters": {
+        "durationMs": {
+          "type": "integer",
+          "label": "Shield duration",
+          "min": 1000,
+          "max": 30000,
+          "default": 8000,
+          "unit": "ms"
+        }
+      },
+      "inputs": {
+        "enabled": "held"
+      },
+      "outputs": {
+        "active": "held"
+      }
+    },
+    "ambientBloom": {
+      "version": 1,
+      "supportedVersions": [1],
+      "label": "Ambient light bloom",
+      "category": "laboratory",
+      "visualId": "component.ambientBloom",
+      "width": [1,1,1],
+      "height": [1,1,1],
+      "occupancy": "exclusive",
+      "terrain": "empty",
+      "track": "none",
+      "sources": ["ambientLux"],
+      "parameters": {
+        "threshold": {
+          "type": "integer",
+          "label": "Light threshold",
+          "min": 0,
+          "max": 1000,
+          "default": 600,
+          "unit": ""
+        },
+        "hysteresis": {
+          "type": "integer",
+          "label": "Light hysteresis",
+          "min": 10,
+          "max": 300,
+          "default": 100,
+          "unit": ""
+        },
+        "dwellMs": {
+          "type": "integer",
+          "label": "Light dwell",
+          "min": 100,
+          "max": 10000,
+          "default": 500,
+          "unit": "ms"
+        },
+        "latch": {
+          "type": "boolean",
+          "label": "Keep activated",
+          "default": true
+        }
+      },
+      "inputs": {
+        "enabled": "held"
+      },
+      "outputs": {
+        "active": "held"
+      }
+    },
+    "pressureLift": {
+      "version": 1,
+      "supportedVersions": [1],
+      "label": "Pressure island",
+      "category": "laboratory",
+      "visualId": "component.pressureLift",
+      "width": [2,8,3],
+      "height": [1,1,1],
+      "occupancy": "exclusive",
+      "terrain": "empty",
+      "track": "vertical",
+      "sources": ["pressure"],
+      "parameters": {
+        "ballast": {
+          "type": "integer",
+          "label": "Ballast",
+          "min": -1000,
+          "max": 1000,
+          "default": 0,
+          "unit": ""
+        },
+        "speed": {
+          "type": "integer",
+          "label": "Maximum speed",
+          "min": 16,
+          "max": 192,
+          "default": 64,
+          "unit": "px/s"
+        }
+      },
+      "inputs": {
+        "enabled": "held"
+      },
+      "outputs": {}
+    },
+    "regionStar": {
+      "version": 1,
+      "supportedVersions": [1],
+      "label": "Region constellation",
+      "category": "laboratory",
+      "visualId": "component.regionStar",
+      "width": [1,1,1],
+      "height": [1,1,1],
+      "occupancy": "exclusive",
+      "terrain": "empty",
+      "track": "none",
+      "sources": ["regionSeed"],
+      "parameters": {
+        "defaultSeed": {
+          "type": "integer",
+          "label": "Default constellation",
+          "min": 0,
+          "max": 1000,
+          "default": 734,
+          "unit": ""
+        }
+      },
+      "inputs": {
+        "enabled": "held"
+      },
+      "outputs": {
+        "active": "held"
+      }
+    },
+    "foldingBridge": {
+      "version": 1,
+      "supportedVersions": [1],
+      "label": "Folding bridge",
+      "category": "mechanism",
+      "visualId": "component.foldingBridge",
+      "width": [3,8,4],
+      "height": [1,1,1],
+      "occupancy": "exclusive",
+      "terrain": "empty",
+      "track": "none",
+      "sources": ["tiltX"],
+      "parameters": {
+        "foldDirection": {
+          "type": "enum",
+          "label": "Fold direction",
+          "values": ["right","left"],
+          "default": "right"
+        },
+        "target": {
+          "type": "integer",
+          "label": "Tilt alignment",
+          "min": 300,
+          "max": 900,
+          "default": 650,
+          "unit": ""
+        },
+        "tolerance": {
+          "type": "integer",
+          "label": "Alignment tolerance",
+          "min": 10,
+          "max": 100,
+          "default": 100,
+          "unit": ""
+        },
+        "dwellMs": {
+          "type": "integer",
+          "label": "Lock alignment time",
+          "min": 200,
+          "max": 2000,
+          "default": 500,
+          "unit": "ms"
+        }
+      },
+      "inputs": {},
+      "outputs": {
+        "active": "held"
+      }
+    },
+    "quietCrystal": {
+      "version": 1,
+      "supportedVersions": [1],
+      "label": "Quiet crystal",
+      "category": "station",
+      "visualId": "component.quietCrystal",
+      "width": [1,1,1],
+      "height": [1,1,1],
+      "occupancy": "exclusive",
+      "terrain": "empty",
+      "track": "none",
+      "sources": ["audioLevel"],
+      "parameters": {
+        "threshold": {
+          "type": "integer",
+          "label": "Quiet threshold",
+          "min": 0,
+          "max": 1000,
+          "default": 200,
+          "unit": ""
+        },
+        "hysteresis": {
+          "type": "integer",
+          "label": "Sound hysteresis",
+          "min": 10,
+          "max": 300,
+          "default": 100,
+          "unit": ""
+        },
+        "dwellMs": {
+          "type": "integer",
+          "label": "Quiet dwell",
+          "min": 100,
+          "max": 10000,
+          "default": 1000,
+          "unit": "ms"
+        },
+        "latch": {
+          "type": "boolean",
+          "label": "Keep activated",
+          "default": true
+        }
+      },
+      "inputs": {
+        "enabled": "held"
+      },
+      "outputs": {
+        "active": "held"
+      }
+    }
+  }
+}

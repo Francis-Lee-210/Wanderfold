@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "selected": "light-cradle",
+  "paletteSource": "art/paper-theatre/source.mjs",
+  "sourceSha256": "bdac001a07f1131ea966e3e64fed2ae6a44337f3c38b2e53e73a04aaa235288a",
+  "generatorSha256": "27763590d3147fcf35c4bd65871dee4e0084853937df8992e223f75da93b78fb",
+  "paletteSha256": "26898ac91ce668889f68aed6fddbc8a35a28832f06b521e32d2c8a9304416416",
+  "raster": "4x scanline supersampling; opaque 8-bit RGB PNG; deterministic Node zlib",
+  "provenance": "Original code-authored polygon artwork. No external images, fonts, samples or AI-generated bitmap assets.",
+  "files": {
+    "art/brand/candidates/lantern-traveller.svg": {
+      "sha256": "00b80a9267d4cd3bba9aeb50b6414afa54e6e4fc6f337dfe8f405a79fc2a9171",
+      "bytes": 798
+    },
+    "art/brand/candidates/sway-fold.svg": {
+      "sha256": "53467d72194d9cf8280c4f720b025c07df6dc6512f1b1376f8c2824418a4ca5e",
+      "bytes": 648
+    },
+    "art/brand/candidates/light-cradle.svg": {
+      "sha256": "e632026b76a303ce2ad858c97d0adb1727951cf93c5f4a554d40f068b1ed2e6d",
+      "bytes": 632
+    },
+    "art/brand/previews/01-silhouettes.svg": {
+      "sha256": "b5f99eed593cf6473213bbc91f614d74b456606ab36a32971c5480c21ec56187",
+      "bytes": 3897
+    },
+    "art/brand/previews/01-silhouettes.png": {
+      "sha256": "82528064fac7fc6a87d08668f6821258b1e883fb0b3bd742047f297297b64f71",
+      "bytes": 4156
+    },
+    "art/brand/previews/02-candidates.svg": {
+      "sha256": "fa108b08dadfec666684eae5e756d66782a9437a6d3d6c234f0c4b2b780d22c8",
+      "bytes": 4120
+    },
+    "art/brand/previews/02-candidates.png": {
+      "sha256": "fc07264d6d454e9f25f737cd70ddd6b8e181c860e4b4dc3e10378b275093af2a",
+      "bytes": 14557
+    },
+    "art/brand/previews/03-small-light-dark.svg": {
+      "sha256": "88a12220724d931e79a14f327ca0e95028b0ed6243050ea9194065eded1212e5",
+      "bytes": 57773
+    },
+    "art/brand/previews/03-small-light-dark.png": {
+      "sha256": "e2501c3d620cb32a7203b0fe48310ada22d8a22d8f5b2d44aee47caab594314b",
+      "bytes": 27359
+    },
+    "art/brand/swaybound.svg": {
+      "sha256": "e632026b76a303ce2ad858c97d0adb1727951cf93c5f4a554d40f068b1ed2e6d",
+      "bytes": 632
+    },
+    "art/brand/swaybound-1024.png": {
+      "sha256": "2afc3b807054d9411578d3f7cfda54740b013cd318bbec7e48e30f0d19afe875",
+      "bytes": 20303
+    },
+    "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@2x.png": {
+      "sha256": "4af9cf4eb2978b0e8620e0aae8374cd7497cc90d0d903b1990c61571c62975c8",
+      "bytes": 802
+    },
+    "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@3x.png": {
+      "sha256": "e162f1273d592460eb243736b9ebe7f82941cfcc9d1258d9852ce32f7ef52fe5",
+      "bytes": 1088
+    },
+    "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@1x.png": {
+      "sha256": "52259af4cdb6baca47f5b912db893e7e1c929e63734c1ee016e9d32b8f97739d",
+      "bytes": 639
+    },
+    "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@2x.png": {
+      "sha256": "98bc11a4339049c747db07fa04371a99cf6f85710855d73d5cf13bef40a3d7a6",
+      "bytes": 1081
+    },
+    "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@3x.png": {
+      "sha256": "c9c7ef7f0bfe063a1358689091e70e20b545d7627051538521da832b7bb618b9",
+      "bytes": 1585
+    },
+    "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@2x.png": {
+      "sha256": "8025a05bf2b5c48ee59c27f919404bd4a10be3d2d0da2f813102ae30b7b29632",
+      "bytes": 1400
+    },
+    "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@3x.png": {
+      "sha256": "6e17fd98c81964bcd25d0faed824abf256a2fc77166313289e4701be28908cf8",
+      "bytes": 2000
+    },
+    "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@2x.png": {
+      "sha256": "6e17fd98c81964bcd25d0faed824abf256a2fc77166313289e4701be28908cf8",
+      "bytes": 2000
+    },
+    "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@3x.png": {
+      "sha256": "e73dc954b2653263cdbb356afa221903a5ce8bb0546ae18b7777bffe886573b9",
+      "bytes": 2881
+    },
+    "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@1x.png": {
+      "sha256": "4129b3f8a1910b8e983dd3716a92b63478334bea92f0fe8b7e39d62af8e479da",
+      "bytes": 455
+    },
+    "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@1x.png": {
+      "sha256": "4af9cf4eb2978b0e8620e0aae8374cd7497cc90d0d903b1990c61571c62975c8",
+      "bytes": 802
+    },
+    "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@1x.png": {
+      "sha256": "1bee064b2abdb288f050c4d0abd07219a8bf1134b73fdca0ed1ba707f826218d",
+      "bytes": 1360
+    },
+    "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@2x.png": {
+      "sha256": "fa3f59d79a6a83ff4af439259b787f3afe2e168badfb579ef5ebcd4cc9a70f29",
+      "bytes": 2446
+    },
+    "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-83.5x83.5@2x.png": {
+      "sha256": "78ee0a551bb8f86a536f450ef38da4e8eda05db73fba3c48424dab98c010374b",
+      "bytes": 2753
+    },
+    "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png": {
+      "sha256": "2afc3b807054d9411578d3f7cfda54740b013cd318bbec7e48e30f0d19afe875",
+      "bytes": 20303
+    },
+    "apps/mobile/android/app/src/main/res/mipmap-mdpi/ic_launcher.png": {
+      "sha256": "ea36f4e72c12f3577e397ed123b6573ada13fddcc53e8298b60d2565d9fd605f",
+      "bytes": 908
+    },
+    "apps/mobile/android/app/src/main/res/mipmap-hdpi/ic_launcher.png": {
+      "sha256": "dfedc77566402edc2766d10a1edac6dc0e5acbc1e3a2222899b14eba9cc224f4",
+      "bytes": 1268
+    },
+    "apps/mobile/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png": {
+      "sha256": "66f85a5ff705e551df07553f14e4aaaf57498ee861c11adfd38846bcdf5bc2f6",
+      "bytes": 1705
+    },
+    "apps/mobile/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png": {
+      "sha256": "d522ddac40a3eac57e496fd0034308dc690d2958ddf842eda067a7db6711ce02",
+      "bytes": 2395
+    },
+    "apps/mobile/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png": {
+      "sha256": "a3730542365233d14c91330866c2a5111a99d6bb60e1e3fa730fc42854e36aef",
+      "bytes": 3123
+    },
+    "apps/web/public/swaybound.svg": {
+      "sha256": "e632026b76a303ce2ad858c97d0adb1727951cf93c5f4a554d40f068b1ed2e6d",
+      "bytes": 632
+    },
+    "apps/web/public/swaybound-32.png": {
+      "sha256": "37854020f438073503d808053fc6af5b9d280ffbbec67470e1d8acb7b6ef05e5",
+      "bytes": 676
+    },
+    "apps/web/public/swaybound-180.png": {
+      "sha256": "e73dc954b2653263cdbb356afa221903a5ce8bb0546ae18b7777bffe886573b9",
+      "bytes": 2881
+    }
+  }
+}

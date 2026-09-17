@@ -1,0 +1,61 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { communityRoute } from './navigation'
+import { clearPlaytestAccess } from '../playtests/access-vault'
+import { errorMessage, localApi } from '../projects/api'
+import type { Account } from '../projects/api'
+import { CommunityApi } from './api'
+import { AuthorPage } from './AuthorPage'
+import { BrowsePage, MyReportsPage, StagePage } from './PublicPages'
+import { ModerationPage, ReviewPage } from './ModerationPages'
+import { PublicationHistory } from './PublicationHistory'
+import { BlockedPublications } from './BlockedPublications'
+import './community.css'
+
+export function CommunityApp() {
+  const [route] = useState(() => communityRoute(location.pathname))
+  const [api] = useState(() => new CommunityApi(localApi))
+  const [account, setAccount] = useState<Account | null | undefined>(undefined); const [sessionValid, setSessionValid] = useState(false); const [error, setError] = useState('')
+  const generation = useRef(0); const previous = useRef<string | null | undefined>(undefined)
+  const refresh = useCallback(async () => {
+    const ticket = ++generation.current
+    try {
+      const next = await localApi.me(); if (ticket !== generation.current) return
+      if (previous.current !== undefined && previous.current !== (next?.id ?? null)) clearPlaytestAccess()
+      previous.current = next?.id ?? null; setAccount(next); setSessionValid(true); setError('')
+    } catch (failure) { if (ticket === generation.current) { setSessionValid(false); setError(errorMessage(failure)); setAccount(current => current === undefined ? null : current) } }
+  }, [])
+  useEffect(() => {
+    // Account state changes only after the awaited session response.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    void refresh()
+    const focus = () => { void refresh() }; const interval = setInterval(focus, 30000)
+    const channel = typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel('swaybound-session')
+    if (channel) channel.onmessage = focus
+    window.addEventListener('focus', focus)
+    const invalidate = () => { generation.current++ }
+    return () => { invalidate(); clearInterval(interval); window.removeEventListener('focus', focus); channel?.close() }
+  }, [refresh])
+  const accountId = account?.id
+  const accountApi = useMemo(() => accountId ? new CommunityApi(localApi.forAccount(accountId)) : null, [accountId])
+  const privateRoute = ['authoring', 'manage', 'moderation', 'review', 'reports', 'blocked'].includes(route.kind)
+  const moderatorRoute = ['moderation', 'review', 'blocked'].includes(route.kind)
+  async function signOut() {
+    setSessionValid(false)
+    try { await localApi.auth('sign-out', {}); clearPlaytestAccess(); if (typeof BroadcastChannel !== 'undefined') { const channel = new BroadcastChannel('swaybound-session'); channel.postMessage('changed'); channel.close() } location.assign('/community') }
+    catch (failure) { setError(errorMessage(failure)) }
+  }
+  let page
+  if (privateRoute && account === undefined) page = <p role="status">Checking account access…</p>
+  else if (privateRoute && (!account || !accountApi)) page = <section className="community-empty"><h1>Open your author’s desk.</h1><p>Sign in to your verified workshop account, then return here.</p><a href="/">Sign in at the workshop ↗</a></section>
+  else if (moderatorRoute && account?.role !== 'admin') page = <section className="community-empty"><h1>Independent review</h1><p>This area is for configured moderators. Follow your own submissions from the author’s desk.</p><a href="/community/authoring">Your publications ↗</a></section>
+  else if (route.kind === 'browse' || route.kind === 'author') page = <BrowsePage api={api} authorId={route.kind === 'author' ? route.id : undefined} />
+  else if (route.kind === 'stage') page = <StagePage api={api} accountApi={accountApi} id={route.id} number={route.number} account={account} sessionValid={sessionValid} />
+  else if (route.kind === 'authoring' && accountApi) page = <AuthorPage key={account!.id} api={accountApi} />
+  else if (route.kind === 'manage' && accountApi) page = <><section className="community-intro"><p className="eyebrow">AUTHOR PUBLICATION</p><h1>Follow every version.</h1><p><a href="/community/authoring">← Author’s desk</a></p></section><PublicationHistory key={account!.id} api={accountApi} publicationId={route.id} /></>
+  else if (route.kind === 'moderation' && accountApi) page = <ModerationPage key={account!.id} api={accountApi} />
+  else if (route.kind === 'blocked' && accountApi) page = <BlockedPublications key={account!.id} api={accountApi} />
+  else if (route.kind === 'review' && accountApi) page = <ReviewPage key={account!.id} api={accountApi} id={route.id} />
+  else if (route.kind === 'reports' && accountApi) page = <MyReportsPage key={account!.id} api={accountApi} />
+  else page = <section className="community-empty"><h1>That stage link is incomplete.</h1><a href="/community">Return to published stages ↗</a></section>
+  return <div className="community-page"><header className="community-header"><a href="/" className="account-wordmark">Swaybound<span>THE PAPER WORKSHOP</span></a><nav aria-label="Community navigation"><a href="/community" aria-current={route.kind === 'browse' ? 'page' : undefined}>Published stages</a>{account ? <><a href="/community/authoring">Author’s desk</a><a href="/community/reports">Your reports</a>{account.role === 'admin' && <a href="/community/moderation">Review table</a>}<button disabled={!sessionValid} onClick={() => { void signOut() }}>Sign out</button></> : <a href="/">Workshop account</a>}</nav></header>{error && <p className="account-error" role="alert">{error}<button onClick={() => { void refresh() }}>Check connection / session</button></p>}<main className="community-main">{privateRoute ? <fieldset disabled={!sessionValid} className="community-private-surface">{page}</fieldset> : page}</main><footer className="community-page-footer">Local community · Each approved version retains its original map.<a href="/" style={{ float: 'right' }}>Open My stages ↗</a></footer></div>
+}

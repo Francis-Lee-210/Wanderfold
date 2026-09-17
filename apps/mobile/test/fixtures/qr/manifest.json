@@ -1,0 +1,10 @@
+{
+  "generator": "qrcode@1.5.4",
+  "cases": {
+    "valid": "swaybound://play/session?token=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "external": "https://example.invalid/unrelated",
+    "duplicate": "swaybound://play/session?token=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA&token=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "pin": "123456"
+  },
+  "note": "Public fixtures only; no issued PIN, token, image capture or personal data."
+}

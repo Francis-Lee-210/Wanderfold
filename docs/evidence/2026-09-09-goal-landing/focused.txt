@@ -1,0 +1,33 @@
+00:00 +0: loading /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/world/level_simulation_test.dart
+00:00 +0: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/world/level_simulation_test.dart: goal contact at vertical speed -250.0 waits for a supported landing
+00:00 +1: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/world/level_simulation_test.dart: goal contact at vertical speed 250.0 waits for a supported landing
+00:00 +2: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/world/level_simulation_test.dart: a shared contract room runs to a single completion without Flutter presentation
+00:00 +3: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/world/level_simulation_test.dart: pause suspends a goal landing and Retry cancels the pending arrival
+00:00 +4: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/world/level_simulation_test.dart: a hazard encountered during goal landing still wins over completion
+00:00 +5: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/world/level_simulation_test.dart: one-way tiles pass upward and sideways, then support a falling player
+00:00 +6: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/world/level_simulation_test.dart: swept solid collision prevents crossing a wall during a large displacement
+00:00 +7: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/world/level_simulation_test.dart: death wins simultaneous goal and respawns after the fixed delay
+00:00 +8: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/world/level_simulation_test.dart: checkpoint respawn preserves progress and manual retry restores original spawn
+00:00 +9: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/world/level_simulation_test.dart: pause freezes simulation time and clears pending jump state
+00:00 +10: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/goal_landing_screen_test.dart: (setUpAll)
+00:00 +10: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/goal_landing_screen_test.dart: live jump celebrates only after landing
+00:00 +11: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/goal_landing_screen_test.dart: live jump celebrates only after landing
+00:00 +12: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/goal_landing_screen_test.dart: live jump celebrates only after landing
+00:00 +13: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/goal_landing_screen_test.dart: live jump celebrates only after landing
+00:00 +14: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/goal_landing_screen_test.dart: live jump celebrates only after landing
+00:01 +15: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/goal_landing_screen_test.dart: live jump celebrates only after landing
+00:01 +16: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/input/run_replay_test.dart: firstlight-quay fixed-tick replay reaches the exit at 30 fps with honest provenance
+00:01 +17: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/input/run_replay_test.dart: firstlight-quay fixed-tick replay reaches the exit at 30 fps with honest provenance
+00:01 +18: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/input/run_replay_test.dart: firstlight-quay fixed-tick replay reaches the exit at 30 fps with honest provenance
+00:01 +19: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_screen_test.dart: HUD taps never produce jump and only Space requests a keyboard jump
+00:01 +20: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/input/run_replay_test.dart: firstlight-quay fixed-tick replay reaches the exit at 60 fps with honest provenance
+00:01 +21: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/input/run_replay_test.dart: firstlight-quay fixed-tick replay reaches the exit at 60 fps with honest provenance
+00:01 +22: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/input/run_replay_test.dart: firstlight-quay fixed-tick replay reaches the exit at 144 fps with honest provenance
+00:01 +23: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/input/run_replay_test.dart: sway-channel fixed-tick replay reaches the exit at 30 fps with honest provenance
+00:01 +24: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/input/run_replay_test.dart: sway-channel fixed-tick replay reaches the exit at 60 fps with honest provenance
+00:01 +25: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/input/run_replay_test.dart: sway-channel fixed-tick replay reaches the exit at 144 fps with honest provenance
+00:01 +26: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/input/run_replay_test.dart: prism-crossing fixed-tick replay reaches the exit at 30 fps with honest provenance
+00:02 +27: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/input/run_replay_test.dart: prism-crossing fixed-tick replay reaches the exit at 60 fps with honest provenance
+00:02 +28: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/input/run_replay_test.dart: prism-crossing fixed-tick replay reaches the exit at 144 fps with honest provenance
+00:02 +29: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/input/run_replay_test.dart: exhausted input stops before the exit and cannot report or restart as live input
+00:02 +30: All tests passed!

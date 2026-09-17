@@ -1,0 +1,357 @@
+import { CHANNELS, COMPONENTS, V2_LIMITS, canonicalJson, componentDefaults, createLevelV2, parseLevelV2, validateLevelV2 } from '@journalocracy/contracts'
+import type { ChannelSource, ComponentKind, DecorationKind, GridPoint, GridRect, LevelChannel, LevelDocumentV2, LevelEntity, ParameterValue, SignalLink, TerrainKind, ValidationIssue } from '@journalocracy/contracts'
+import { contains, gridLine, rectangleCells } from './grid'
+
+type Mutable<T> = T extends readonly (infer U)[] ? Mutable<U>[] : T extends object ? { -readonly [K in keyof T]: Mutable<T[K]> } : T
+type Draft = Mutable<LevelDocumentV2>
+export type PaintBrush = { readonly layer: 'terrain'; readonly value: TerrainKind } | { readonly layer: 'back' | 'front'; readonly value: DecorationKind }
+/** Authoring default only: imported activation geometry remains unchanged. */
+export const FIXED_MARKED_SHORE = { width: 3, height: 2 } as const
+export interface EditorSnapshot {
+  readonly document: LevelDocumentV2
+  readonly revision: number
+  readonly selectedIds: readonly string[]
+  readonly undoLabel: string | null
+  readonly redoLabel: string | null
+  readonly playableIssues: readonly ValidationIssue[]
+}
+interface HistoryEntry { document: LevelDocumentV2; label: string; bytes: number }
+export interface EditorClipboard {
+  readonly version: 1
+  readonly width: number
+  readonly height: number
+  readonly terrain: readonly TerrainKind[] | null
+  readonly decorations: LevelDocumentV2['decorations'] | null
+  readonly entities: readonly LevelEntity[]
+  readonly channels: readonly LevelChannel[]
+  readonly links: readonly SignalLink[]
+}
+function freeze<T>(value: T): T {
+  if (value !== null && typeof value === 'object' && !Object.isFrozen(value)) {
+    for (const child of Object.values(value)) freeze(child)
+    Object.freeze(value)
+  }
+  return value
+}
+function shift(entity: Mutable<LevelEntity>, dx: number, dy: number) {
+  entity.x += dx; entity.y += dy
+  if (entity.activation) { entity.activation.x += dx; entity.activation.y += dy }
+  for (const point of entity.track) { point.x += dx; point.y += dy }
+}
+function travellingActivation(kind: ComponentKind) { return kind === 'ferryPlatform' || kind === 'tiltElevator' }
+function layer(document: Draft, brush: PaintBrush): (TerrainKind | DecorationKind)[] {
+  return brush.layer === 'terrain' ? document.terrain : document.decorations[brush.layer]
+}
+
+/** Transactional document engine. It has no React, Canvas, storage or HTTP API. */
+export class EditorModel {
+  private history: HistoryEntry[]
+  private cursor = 0
+  private revision = 0
+  private state: EditorSnapshot
+  private readonly listeners = new Set<() => void>()
+  private readonly idFactory: () => string
+  static readonly maxHistoryEntries = 41
+  static readonly historyByteBudget = 8 * 1024 * 1024
+
+  constructor(document: LevelDocumentV2 = createLevelV2(), idFactory: () => string = () => crypto.randomUUID()) {
+    const initial = freeze(parseLevelV2(document))
+    this.idFactory = idFactory
+    this.history = [{ document: initial, label: 'Initial document', bytes: new TextEncoder().encode(canonicalJson(initial)).length }]
+    this.state = this.snapshot(initial, [])
+  }
+
+  getSnapshot = (): EditorSnapshot => this.state
+  subscribe = (listener: () => void) => { this.listeners.add(listener); return () => this.listeners.delete(listener) }
+
+  private snapshot(document: LevelDocumentV2, selectedIds: readonly string[]): EditorSnapshot {
+    const existing = new Set(document.entities.map(entity => entity.id))
+    return freeze({ document, revision: this.revision, selectedIds: selectedIds.filter(id => existing.has(id)),
+      undoLabel: this.cursor > 0 ? this.history[this.cursor].label : null,
+      redoLabel: this.cursor + 1 < this.history.length ? this.history[this.cursor + 1].label : null,
+      playableIssues: validateLevelV2(document, 'playable') })
+  }
+  private notify() { for (const listener of this.listeners) listener() }
+  private commit(label: string, edit: (draft: Draft) => void, selectedIds?: readonly string[]): boolean {
+    const draft = structuredClone(this.state.document) as Draft
+    edit(draft)
+    const parsed = parseLevelV2(draft)
+    const serialized = canonicalJson(parsed)
+    if (serialized === canonicalJson(this.state.document)) return false
+    this.history = this.history.slice(0, this.cursor + 1)
+    this.history.push({ document: freeze(parsed), label, bytes: new TextEncoder().encode(serialized).length })
+    let bytes = this.history.reduce((total, entry) => total + entry.bytes, 0)
+    while (this.history.length > 2 && (this.history.length > EditorModel.maxHistoryEntries || bytes > EditorModel.historyByteBudget)) bytes -= this.history.shift()!.bytes
+    this.cursor = this.history.length - 1
+    this.revision++
+    this.state = this.snapshot(parsed, selectedIds ?? this.state.selectedIds)
+    this.notify()
+    return true
+  }
+  select(ids: readonly string[]) {
+    this.state = this.snapshot(this.state.document, [...new Set(ids)])
+    this.notify()
+  }
+  undo(): boolean {
+    if (this.cursor === 0) return false
+    this.cursor--; this.revision++
+    this.state = this.snapshot(this.history[this.cursor].document, this.state.selectedIds)
+    this.notify(); return true
+  }
+  redo(): boolean {
+    if (this.cursor + 1 === this.history.length) return false
+    this.cursor++; this.revision++
+    this.state = this.snapshot(this.history[this.cursor].document, this.state.selectedIds)
+    this.notify(); return true
+  }
+  replace(document: LevelDocumentV2) { return this.commit('Import level', draft => Object.assign(draft, structuredClone(document)), []) }
+  setTitle(title: string) { return this.commit('Rename level', draft => { draft.title = title }) }
+  setAssetPack(assetPackId: LevelDocumentV2['assetPackId']) { return this.commit('Change art pack', draft => { draft.assetPackId = assetPackId }) }
+
+  private cellIndex(point: GridPoint, document = this.state.document): number {
+    if (!Number.isInteger(point.x) || !Number.isInteger(point.y) || point.x < 0 || point.y < 0 || point.x >= document.dimensions.width || point.y >= document.dimensions.height) throw new Error('Choose a cell inside this map.')
+    return point.y * document.dimensions.width + point.x
+  }
+  paint(points: readonly GridPoint[], brush: PaintBrush, label = 'Paint stroke'): boolean {
+    if (points.length > 16384) throw new Error('The stroke contains too many points.')
+    const indices = new Set(points.map(point => this.cellIndex(point)))
+    for (let index = 1; index < points.length; index++) for (const point of gridLine(points[index - 1], points[index])) indices.add(this.cellIndex(point))
+    return this.commit(label, draft => { const target = layer(draft, brush); for (const index of indices) target[index] = brush.value })
+  }
+  paintRectangle(bounds: GridRect, brush: PaintBrush) {
+    const indices = rectangleCells(bounds).map(point => this.cellIndex(point))
+    return this.commit('Paint rectangle', draft => { const target = layer(draft, brush); for (const index of indices) target[index] = brush.value })
+  }
+  erase(points: readonly GridPoint[], selectedLayer: PaintBrush['layer'] = 'terrain'): boolean {
+    if (points.length > 16384) throw new Error('The stroke contains too many points.')
+    const indices = new Set(points.map(point => this.cellIndex(point)))
+    for (let index = 1; index < points.length; index++) for (const point of gridLine(points[index - 1], points[index])) indices.add(this.cellIndex(point))
+    return this.commit('Erase stroke', draft => {
+      const brush: PaintBrush = selectedLayer === 'terrain' ? { layer: 'terrain', value: 'empty' } : { layer: selectedLayer, value: 'none' }
+      const target = layer(draft, brush)
+      for (const index of indices) target[index] = brush.value
+      if (selectedLayer !== 'terrain') return
+      const erased = draft.entities.filter(entity => rectangleCells(entity).some(point => indices.has(this.cellIndex(point, draft))))
+      const ids = new Set(erased.map(entity => entity.id)); const channels = new Set(erased.map(entity => entity.binding))
+      draft.entities = draft.entities.filter(entity => !ids.has(entity.id))
+      draft.links = draft.links.filter(link => !ids.has(link.from) && !ids.has(link.to))
+      draft.channels = draft.channels.filter(channel => !channels.has(channel.id) || draft.entities.some(entity => entity.binding === channel.id))
+    }, [])
+  }
+  fill(point: GridPoint, brush: PaintBrush): boolean {
+    const start = this.cellIndex(point)
+    return this.commit('Fill region', draft => {
+      const cells = layer(draft, brush); const previous = cells[start]
+      if (previous === brush.value) return
+      const queue = [start]; const visited = new Uint8Array(cells.length); visited[start] = 1
+      for (let cursor = 0; cursor < queue.length; cursor++) {
+        const index = queue[cursor]
+        if (cells[index] !== previous) continue
+        cells[index] = brush.value
+        const width = draft.dimensions.width
+        const neighbours = [index - width, index + width]
+        if (index % width > 0) neighbours.push(index - 1)
+        if (index % width + 1 < width) neighbours.push(index + 1)
+        for (const next of neighbours) if (next >= 0 && next < cells.length && !visited[next]) { visited[next] = 1; queue.push(next) }
+      }
+    })
+  }
+
+  entitiesAt(point: GridPoint): readonly LevelEntity[] {
+    return this.state.document.entities.filter(entity => contains(entity.kind === 'foldingBridge' ? { ...entity, y: entity.y - entity.width, height: entity.width + entity.height } : entity, point)).sort((a, b) => (COMPONENTS[a.kind].occupancy === 'region' ? 1 : 0) - (COMPONENTS[b.kind].occupancy === 'region' ? 1 : 0) || a.width * a.height - b.width * b.height || a.id.localeCompare(b.id))
+  }
+  private channel(draft: Draft, source: ChannelSource): string {
+    const existing = draft.channels.find(channel => channel.source === source)
+    if (existing) return existing.id
+    const id = `c-${this.idFactory()}`
+    draft.channels.push({ id, source, fallback: CHANNELS[source].fallback })
+    return id
+  }
+  private defaultTrack(draft: Draft, entity: Mutable<LevelEntity>) {
+    const axis = COMPONENTS[entity.kind].track
+    if (axis === 'none') return
+    for (const direction of axis === 'vertical' ? [-1, 1] : [1, -1]) {
+      let endpoint = { x: entity.x, y: entity.y }
+      for (let step = 1; step <= 6; step++) {
+        const x = entity.x + (axis === 'horizontal' ? direction * step : 0)
+        const y = entity.y + (axis === 'vertical' ? direction * step : 0)
+        if (x < 0 || y < 0 || x + entity.width > draft.dimensions.width || y + entity.height > draft.dimensions.height) break
+        if (travellingActivation(entity.kind) && entity.activation) {
+          const area = entity.activation
+          const ax = area.x + x - entity.x; const ay = area.y + y - entity.y
+          if (ax < 0 || ay < 0 || ax + area.width > draft.dimensions.width || ay + area.height > draft.dimensions.height) break
+        }
+        let clear = true
+        for (let dy = 0; dy < entity.height; dy++) for (let dx = 0; dx < entity.width; dx++) if (draft.terrain[(y + dy) * draft.dimensions.width + x + dx] !== 'empty') clear = false
+        if (!clear) break
+        endpoint = { x, y }
+      }
+      if (endpoint.x !== entity.x || endpoint.y !== entity.y) { entity.track = [{ x: entity.x, y: entity.y }, endpoint]; return }
+    }
+    throw new Error('This platform needs at least one clear adjacent track cell.')
+  }
+  place(kind: ComponentKind, point: GridPoint): string {
+    this.cellIndex(point)
+    const existing = (kind === 'playerSpawn' || kind === 'goal') ? this.state.document.entities.find(entity => entity.kind === kind) : undefined
+    if (existing) { this.move([existing.id], point.x - existing.x, point.y - existing.y); this.select([existing.id]); return existing.id }
+    const id = `e-${this.idFactory()}`
+    this.commit(`Place ${COMPONENTS[kind].label}`, draft => {
+      const definition = COMPONENTS[kind]
+      const source = definition.sources[0]
+      const areaX = Math.min(draft.dimensions.width - FIXED_MARKED_SHORE.width, Math.max(0, point.x - 2))
+      const deck = ['railPlatform', 'pressureLift', 'stabilityBridge', 'foldingBridge'].includes(kind)
+      const feetRow = point.y + (deck ? 0 : definition.height[2])
+      const areaY = Math.min(draft.dimensions.height - FIXED_MARKED_SHORE.height, Math.max(0, feetRow - FIXED_MARKED_SHORE.height))
+      const entity: Mutable<LevelEntity> = { id, kind, definitionVersion: definition.version, ...point, width: definition.width[2], height: definition.height[2], rotation: 0,
+        parameters: componentDefaults(kind), binding: source ? this.channel(draft, source) : null,
+        activation: source ? { x: areaX, y: areaY, ...FIXED_MARKED_SHORE } : null, track: [] }
+      if (kind === 'compassBridge') {
+        // The first sampling area belongs on a bank at deck height, not in the
+        // empty disc footprint. Authors may move it in the ordinary inspector.
+        entity.activation = { x: point.x >= 3 ? point.x - 3 : point.x + entity.width,
+          y: point.y + entity.height / 2 - 2, ...FIXED_MARKED_SHORE }
+      }
+      if (travellingActivation(kind)) {
+        if (point.y < 1) throw new Error('Leave at least one row above this vehicle for its boarding area.')
+        const height = Math.min(2, point.y)
+        entity.activation = { x: point.x, y: point.y - height, width: entity.width, height }
+      }
+      if (kind === 'prismBridge') {
+        entity.activation = { x: point.x >= 3 ? point.x - 3 : point.x + entity.width,
+          y: point.y + entity.height - 2, width: 3, height: 2 }
+      }
+      this.defaultTrack(draft, entity)
+      draft.entities.push(entity)
+    }, [id])
+    return id
+  }
+  move(ids: readonly string[], dx: number, dy: number) {
+    if (!Number.isInteger(dx) || !Number.isInteger(dy)) throw new Error('Components move in whole grid cells.')
+    return this.commit('Move components', draft => { for (const entity of draft.entities) if (ids.includes(entity.id)) shift(entity, dx, dy) }, ids)
+  }
+  placeMarkedShore(id: string, point: GridPoint) {
+    return this.commit('Move Marked shore', draft => {
+      const entity = draft.entities.find(entity => entity.id === id)
+      if (!entity?.activation) throw new Error('Select a sensor component with a Marked shore first.')
+      entity.activation.x = point.x; entity.activation.y = point.y
+    }, [id])
+  }
+  resetMarkedShore(id: string) {
+    return this.commit('Use standard Marked shore', draft => {
+      const entity = draft.entities.find(entity => entity.id === id)
+      if (!entity?.activation || travellingActivation(entity.kind)) throw new Error('Only a fixed Marked shore uses the standard size.')
+      const area = entity.activation
+      // Preserve the feet line when resizing a custom shore back to standard.
+      entity.activation = { x: Math.min(area.x, draft.dimensions.width - FIXED_MARKED_SHORE.width),
+        y: Math.max(0, area.y + area.height - FIXED_MARKED_SHORE.height), ...FIXED_MARKED_SHORE }
+    }, [id])
+  }
+  editEntity(id: string, patch: Partial<Pick<LevelEntity, 'width' | 'height' | 'activation' | 'track'>>) {
+    return this.commit('Edit component geometry', draft => {
+      const entity = draft.entities.find(entity => entity.id === id)
+      if (!entity) return
+      if (travellingActivation(entity.kind)) {
+        const first = patch.track?.[0]
+        if (first) {
+          const dx = first.x - entity.x; const dy = first.y - entity.y
+          entity.x = first.x; entity.y = first.y
+          if (entity.activation && !patch.activation) { entity.activation.x += dx; entity.activation.y += dy }
+        }
+        // Resize an attached default area with its deck. An author's custom
+        // area is retained unless the same transaction explicitly replaces it.
+        const area = entity.activation
+        if (patch.width !== undefined && !patch.activation && area && area.x === entity.x && area.width === entity.width && area.y + area.height === entity.y) area.width = patch.width
+      }
+      Object.assign(entity, structuredClone(patch))
+    })
+  }
+  parameters(id: string, parameters: Readonly<Record<string, ParameterValue>>) {
+    return this.commit('Edit component properties', draft => { const entity = draft.entities.find(entity => entity.id === id); if (entity) Object.assign(entity.parameters, parameters) })
+  }
+  bind(id: string, source: ChannelSource) {
+    return this.commit('Change sensor source', draft => {
+      const entity = draft.entities.find(entity => entity.id === id)
+      if (!entity) return
+      const previous = entity.binding
+      entity.binding = this.channel(draft, source)
+      draft.channels = draft.channels.filter(channel => channel.id !== previous || draft.entities.some(entity => entity.binding === channel.id))
+    })
+  }
+  remove(ids: readonly string[]) {
+    if (!this.state.document.entities.some(entity => ids.includes(entity.id))) return false
+    return this.commit('Delete components and links', draft => {
+      const removedChannels = new Set(draft.entities.filter(entity => ids.includes(entity.id)).map(entity => entity.binding))
+      draft.entities = draft.entities.filter(entity => !ids.includes(entity.id))
+      draft.links = draft.links.filter(link => !ids.includes(link.from) && !ids.includes(link.to))
+      draft.channels = draft.channels.filter(channel => !removedChannels.has(channel.id) || draft.entities.some(entity => entity.binding === channel.id))
+    }, [])
+  }
+  connect(link: Omit<SignalLink, 'id'>) {
+    return this.commit('Connect signal', draft => {
+      draft.links = draft.links.filter(existing => existing.to !== link.to || existing.input !== link.input)
+      draft.links.push({ ...link, id: `l-${this.idFactory()}` })
+    })
+  }
+  disconnect(id: string) { return this.commit('Disconnect signal', draft => { draft.links = draft.links.filter(link => link.id !== id) }) }
+
+  copyEntities(ids: readonly string[]): EditorClipboard {
+    const entities = this.state.document.entities.filter(entity => ids.includes(entity.id))
+    if (!entities.length) throw new Error('Select components to copy.')
+    const x = Math.min(...entities.map(entity => entity.x)); const y = Math.min(...entities.map(entity => entity.y))
+    return this.clipboard({ x, y, width: Math.max(...entities.map(entity => entity.x + entity.width)) - x, height: Math.max(...entities.map(entity => entity.y + entity.height)) - y }, entities, false)
+  }
+  copyRegion(bounds: GridRect): EditorClipboard {
+    for (const point of rectangleCells(bounds)) this.cellIndex(point)
+    const entities = this.state.document.entities.filter(entity => contains(bounds, entity) && contains(bounds, { x: entity.x + entity.width - 1, y: entity.y + entity.height - 1 }))
+    return this.clipboard(bounds, entities, true)
+  }
+  private clipboard(bounds: GridRect, entities: readonly LevelEntity[], tiles: boolean): EditorClipboard {
+    const document = this.state.document; const ids = new Set(entities.map(entity => entity.id))
+    const indices = rectangleCells(bounds).map(point => this.cellIndex(point))
+    const copy = structuredClone(entities) as Mutable<LevelEntity>[]
+    for (const entity of copy) shift(entity, -bounds.x, -bounds.y)
+    return freeze({ version: 1, width: bounds.width, height: bounds.height,
+      terrain: tiles ? indices.map(index => document.terrain[index]) : null,
+      decorations: tiles ? { back: indices.map(index => document.decorations.back[index]), front: indices.map(index => document.decorations.front[index]) } : null,
+      entities: copy, channels: document.channels.filter(channel => entities.some(entity => entity.binding === channel.id)),
+      links: document.links.filter(link => ids.has(link.from) && ids.has(link.to)) })
+  }
+  paste(clipboard: EditorClipboard, point: GridPoint): readonly string[] {
+    if (clipboard.version !== 1 || clipboard.entities.length > V2_LIMITS.entities || clipboard.channels.length > V2_LIMITS.channels || clipboard.links.length > V2_LIMITS.links) throw new Error('Unsupported or oversized editor clipboard.')
+    const cells = rectangleCells({ ...point, width: clipboard.width, height: clipboard.height })
+    cells.forEach(cell => this.cellIndex(cell))
+    if (clipboard.terrain && clipboard.terrain.length !== cells.length) throw new Error('Clipboard terrain dimensions do not match.')
+    if (clipboard.decorations && (clipboard.decorations.back.length !== cells.length || clipboard.decorations.front.length !== cells.length)) throw new Error('Clipboard decoration dimensions do not match.')
+    const ids = new Map(clipboard.entities.map(entity => [entity.id, `e-${this.idFactory()}`]))
+    this.commit('Paste selection', draft => {
+      const channels = new Map(clipboard.channels.map(channel => [channel.id, this.channel(draft, channel.source)]))
+      for (const [index, cell] of cells.entries()) {
+        const target = this.cellIndex(cell, draft)
+        if (clipboard.terrain) draft.terrain[target] = clipboard.terrain[index]
+        if (clipboard.decorations) { draft.decorations.back[target] = clipboard.decorations.back[index]; draft.decorations.front[target] = clipboard.decorations.front[index] }
+      }
+      for (const source of clipboard.entities) {
+        const entity = structuredClone(source) as Mutable<LevelEntity>
+        shift(entity, point.x, point.y); entity.id = ids.get(source.id)!
+        if (entity.binding) entity.binding = channels.get(entity.binding) ?? null
+        draft.entities.push(entity)
+      }
+      for (const link of clipboard.links) draft.links.push({ ...link, id: `l-${this.idFactory()}`, from: ids.get(link.from)!, to: ids.get(link.to)! })
+    }, [...ids.values()])
+    return [...ids.values()]
+  }
+  resize(width: number, height: number) {
+    if (!Number.isInteger(width) || !Number.isInteger(height) || width < V2_LIMITS.minWidth || width > V2_LIMITS.maxWidth || height < V2_LIMITS.minHeight || height > V2_LIMITS.maxHeight) throw new Error('Map dimensions must be 16–128 × 12–64 cells.')
+    return this.commit('Resize map', draft => {
+      const old = draft.dimensions
+      const resize = <T>(cells: T[], fill: T): T[] => Array.from({ length: width * height }, (_, index) => {
+        const x = index % width; const y = Math.floor(index / width)
+        return x < old.width && y < old.height ? cells[y * old.width + x] : fill
+      })
+      draft.terrain = resize(draft.terrain, 'empty')
+      draft.decorations.back = resize(draft.decorations.back, 'none')
+      draft.decorations.front = resize(draft.decorations.front, 'none')
+      draft.dimensions = { width, height, tileSize: 32 }
+    })
+  }
+}

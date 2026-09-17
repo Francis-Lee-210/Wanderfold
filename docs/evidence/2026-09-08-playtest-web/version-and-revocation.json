@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "sameAccessAfterBrowserReload": true,
+  "draft": {
+    "id": "c6fdd552-7150-4a35-bea2-663e513e095b",
+    "title": "Paper theatre · newer saved draft",
+    "revision": 5,
+    "contentHash": "dbccdb317cbec0cc5673f9044ffcdc07e69f6f9db71cd7defc693d116072221f"
+  },
+  "sessions": [
+    {
+      "id": "dd1b3392-a1f6-40d9-941f-ca25d0999356",
+      "revision": 5,
+      "contentHash": "dbccdb317cbec0cc5673f9044ffcdc07e69f6f9db71cd7defc693d116072221f",
+      "revoked": true,
+      "pinReleased": true,
+      "resultCount": 0
+    },
+    {
+      "id": "5fa35937-2dc1-4ca1-8288-b7a2c76cb8e3",
+      "revision": 4,
+      "contentHash": "a88424df3e9e345d939df59d988685c84c7664143c1b28b152a081bf90f7b844",
+      "revoked": true,
+      "pinReleased": true,
+      "resultCount": 1
+    }
+  ],
+  "oldTokenResolveStatus": 404
+}

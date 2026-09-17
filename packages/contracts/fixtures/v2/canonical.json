@@ -1,0 +1,27 @@
+[
+  {
+    "value": {
+      "title": "折纸 · 😀\n\"Light\" ",
+      "enabled": true,
+      "value": 1000,
+      "unused": null
+    },
+    "canonical": "{\"enabled\":true,\"title\":\"折纸 · 😀\\n\\\"Light\\\" \",\"unused\":null,\"value\":1000}"
+  },
+  {
+    "value": {
+      "": 1,
+      "😀": 2,
+      "a": 0,
+      "array": [
+        false,
+        -1000,
+        {
+          "z": 0,
+          "a": 1
+        }
+      ]
+    },
+    "canonical": "{\"a\":0,\"array\":[false,-1000,{\"a\":1,\"z\":0}],\"😀\":2,\"\":1}"
+  }
+]
