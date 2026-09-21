@@ -78,12 +78,10 @@ jobs:
           npm run typecheck
           npm run test
 
-      - name: Run full JavaScript and TypeScript checks
-        if: steps.scope.outputs.javascript == 'true' && steps.scope.outputs.full == 'true'
-        run: npm run check
-
       - name: Set up Flutter
-        if: steps.scope.outputs.mobile == 'true'
+        # A full Web build compiles the Dart desktop playtest and therefore
+        # needs the pinned Flutter SDK and resolved Mobile package graph too.
+        if: steps.scope.outputs.mobile == 'true' || (steps.scope.outputs.javascript == 'true' && steps.scope.outputs.full == 'true')
         uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.47.2'
@@ -92,15 +90,19 @@ jobs:
           pub-cache-key: flutter-pub-${{ runner.os }}-${{ runner.arch }}-3.47.2-${{ hashFiles('apps/mobile/pubspec.lock') }}
 
       - name: Show Flutter and Dart versions
-        if: steps.scope.outputs.mobile == 'true'
+        if: steps.scope.outputs.mobile == 'true' || (steps.scope.outputs.javascript == 'true' && steps.scope.outputs.full == 'true')
         run: |
           flutter --version
           dart --version
 
       - name: Install Flutter dependencies from the lockfile
-        if: steps.scope.outputs.mobile == 'true'
+        if: steps.scope.outputs.mobile == 'true' || (steps.scope.outputs.javascript == 'true' && steps.scope.outputs.full == 'true')
         working-directory: apps/mobile
         run: flutter pub get --enforce-lockfile
+
+      - name: Run full JavaScript and TypeScript checks
+        if: steps.scope.outputs.javascript == 'true' && steps.scope.outputs.full == 'true'
+        run: npm run check
 
       - name: Analyze Mobile
         if: steps.scope.outputs.mobile == 'true'
