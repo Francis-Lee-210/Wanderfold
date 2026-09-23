@@ -1,0 +1,241 @@
+
+> @journalocracy/root@0.0.0 check
+> npm run check:art && npm run lint && npm run typecheck && npm run test && npm run build
+
+
+> @journalocracy/root@0.0.0 check:art
+> node scripts/generate-paper-art.mjs --check && node scripts/generate-brand.mjs --check
+
+Verified 71 shared sprites, 75 files; pack SHA-256 56e2f28d73161b5108852c4c50f7c76ad2fb284bd0958804eefd9987a1cfd2d0
+Verified 35 brand files; selected light-cradle.
+
+> @journalocracy/root@0.0.0 lint
+> npm run lint --workspaces --if-present
+
+
+> @journalocracy/web@0.0.0 lint
+> eslint .
+
+
+> @journalocracy/api@0.0.0 lint
+> eslint .
+
+
+> @journalocracy/root@0.0.0 typecheck
+> npm run typecheck --workspaces --if-present
+
+
+> @journalocracy/web@0.0.0 pretypecheck
+> npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/web@0.0.0 typecheck
+> tsc -b --pretty false
+
+
+> @journalocracy/api@0.0.0 pretypecheck
+> npm run prepare:source
+
+
+> @journalocracy/api@0.0.0 prepare:source
+> npm run db:generate && npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/api@0.0.0 db:generate
+> prisma generate
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+
+✔ Generated Prisma Client (7.10.0) to ./src/generated/prisma in 105ms
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/api@0.0.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> @journalocracy/contracts@0.0.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> @journalocracy/root@0.0.0 test
+> npm run test --workspaces --if-present
+
+
+> @journalocracy/web@0.0.0 pretest
+> npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/web@0.0.0 test
+> vitest run
+
+
+ RUN  v4.1.11 /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/web
+
+
+ Test Files  16 passed (16)
+      Tests  80 passed (80)
+   Start at  14:43:06
+   Duration  4.54s (transform 2.09s, setup 2.59s, import 3.08s, tests 5.91s, environment 14.10s)
+
+
+> @journalocracy/api@0.0.0 pretest
+> npm run prepare:source
+
+
+> @journalocracy/api@0.0.0 prepare:source
+> npm run db:generate && npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/api@0.0.0 db:generate
+> prisma generate
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+┌─────────────────────────────────────────────────────────┐
+│  Update available 7.10.0 -> 8.0.0-rc.13                 │
+│                                                         │
+│  This is a major update - please follow the guide at    │
+│  https://pris.ly/d/major-version-upgrade                │
+│                                                         │
+│  Run the following to update                            │
+│    npm i --save-dev prisma@latest                       │
+│    npm i @prisma/client@latest                          │
+└─────────────────────────────────────────────────────────┘
+
+✔ Generated Prisma Client (7.10.0) to ./src/generated/prisma in 92ms
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/api@0.0.0 test
+> vitest run
+
+
+ RUN  v4.1.11 /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/api
+
+
+ Test Files  5 passed (5)
+      Tests  6 passed (6)
+   Start at  14:43:12
+   Duration  413ms (transform 211ms, setup 0ms, import 400ms, tests 140ms, environment 0ms)
+
+
+> @journalocracy/contracts@0.0.0 test
+> npm run build && node --test test/*.test.mjs && node scripts/generate-v2-fixtures.mjs --check && node scripts/generate-public-play-fixtures.mjs --check
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+✔ compiled contracts package can be imported (7.957042ms)
+✔ published cross-client fixtures keep their canonical bytes, hashes and rejection reasons (10.753458ms)
+✔ V1 keeps the historical room dimensions, terrain and playable spawn/goal contract (1.049542ms)
+✔ V1 rejects extensions, unknown fields, missing goals, bounds and ambiguous occupancy (6.068209ms)
+✔ canonical serialization sorts UTF-16 keys recursively and preserves array order (0.257959ms)
+✔ V1 bounds serialized input and rejects non-JSON values before traversing structure (1.955625ms)
+✔ canonical serialization refuses lossy, malformed or non-JSON input (0.371125ms)
+✔ SHA256 is independent of property insertion order and changes with level content (5.716458ms)
+✔ the full catalogue fixture keeps its shared canonical identity (28.453167ms)
+✔ every component has a valid example and a rejected parameter or footprint example (389.227334ms)
+✔ V1 migration preserves the source, tile semantics and directional objects (4.5925ms)
+✔ incomplete drafts remain saveable while playable and runtime gates fail closed (3.124333ms)
+✔ multi-cell occupancy, terrain overlap and blocked rail tracks are validated (8.988833ms)
+✔ quiet crystal is additive and a previous runtime rejects it despite matching rules (7.442ms)
+✔ links reject cycles, incompatible ports, ambiguous inputs and excessive fan-out (17.593209ms)
+✔ signal evaluation respects dependencies and survives authoring-array reordering (0.939667ms)
+✔ dimension, entity, channel, link, track and byte limits are enforced at boundaries (17.00725ms)
+✔ malformed JSON and references yield issues rather than throwing incidental errors (36.003125ms)
+✔ run replay retains its distinct movement and derived-world provenance (1.522792ms)
+✔ shared mobile envelopes and reports keep the same V1/V2 protocol meaning (65.012959ms)
+✔ QR links accept only the Swaybound capability format and cannot redirect API traffic (4.38125ms)
+✔ playtest results retain actual input origins while rejecting media, unknown fields and invalid bounds (4.037125ms)
+✔ download verifies exact document hash, metadata, support and expiry before exposing a playable snapshot (217.68125ms)
+✔ public V1/V2 grants retain a distinct publication identity and canonical completion (134.666916ms)
+✔ public metadata rejects private account information and unapproved/impossible fields (5.362959ms)
+✔ download checks content, channel declarations and runtime support before public play (87.818833ms)
+✔ a start acknowledgement cannot replace the chosen version or extend a result lifetime (120.034209ms)
+✔ public completions retain provenance and reject media, mutable ownership and non-claimed receipts (2.729334ms)
+✔ published schemas compile in strict 2020-12 mode and accept their fixtures (378.906708ms)
+✔ published catalogue matches immutable runtime-neutral definitions and stable visual IDs (1.826125ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 698.724333
+V2 generated artifacts match.
+Public play V1/V2 fixtures match their canonical envelopes.
+
+> @journalocracy/root@0.0.0 build
+> npm run build --workspaces --if-present
+
+
+> @journalocracy/web@0.0.0 prebuild
+> npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/web@0.0.0 build
+> tsc -b && vite build
+
+vite v8.2.2 building client environment for production...
+transforming...
+✓ 93 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.79 kB │ gzip:   0.41 kB
+dist/assets/index-CXdc7vtc.css   30.40 kB │ gzip:   6.99 kB
+dist/assets/index-Bf8ATksm.js   468.66 kB │ gzip: 126.61 kB
+
+✓ built in 161ms
+
+> @journalocracy/api@0.0.0 prebuild
+> npm run prepare:source
+
+
+> @journalocracy/api@0.0.0 prepare:source
+> npm run db:generate && npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/api@0.0.0 db:generate
+> prisma generate
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+
+✔ Generated Prisma Client (7.10.0) to ./src/generated/prisma in 96ms
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/api@0.0.0 build
+> tsc -p tsconfig.build.json
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json

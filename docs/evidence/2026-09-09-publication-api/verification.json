@@ -1,0 +1,56 @@
+{
+  "observedAt": "2026-09-08T13:22:10.458278+00:00",
+  "branch": "feat/swaybound-complete-project",
+  "baseCommit": "c024b319ea599bfb8c0a0fcfb42b831ee0cd5f81",
+  "sourceFilesHashed": 40,
+  "rootCheck": {
+    "exitCode": 0,
+    "webTests": 58,
+    "apiUnitTests": 6,
+    "contractTests": 24,
+    "lint": true,
+    "types": true,
+    "generatedArtifacts": true,
+    "builds": true
+  },
+  "postgresIntegration": {
+    "passed": 34,
+    "publicationTests": 12,
+    "priorRegressionTests": 22,
+    "durationSeconds": 6.38
+  },
+  "migration": "20260909010500_publications",
+  "migratedLocalDatabases": [
+    "swaybound_test",
+    "swaybound"
+  ],
+  "schemaDiff": "No difference detected",
+  "httpSmoke": {
+    "status": "passed",
+    "accounts": 3,
+    "publishedVersions": 2,
+    "oldVersionUnchanged": true,
+    "reportResolution": "action_taken"
+  },
+  "normalListener": {
+    "address": "127.0.0.1:3000",
+    "health": 200,
+    "ready": 200,
+    "publications": {
+      "status": 200,
+      "items": 0
+    },
+    "unauthenticatedModeration": 401
+  },
+  "personalSigningSha256": "2fe6b2c25344c660c1f229837775097e2cb6ca9e04bacbdf7661f15028b061c7",
+  "notVerified": [
+    "Community browser/author/moderator UI",
+    "Public-level mobile loading and result correlation",
+    "Native physical sensors and comfort",
+    "Remaining 13 story maps and 4 labs",
+    "Formal dynamic Paper Theatre/performance gate",
+    "Full-project completion"
+  ],
+  "externalActions": [],
+  "textLogNormalization": "Trailing blank lines removed; command output otherwise preserved."
+}

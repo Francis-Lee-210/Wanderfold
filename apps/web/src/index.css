@@ -1,13 +1,13 @@
 :root {
-  font-family:
-    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    sans-serif;
-  color: #0f172a;
-  background: #f1f5f9;
+  font-family: ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color: #223c42;
+  background: #f0e6d2;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-size: 14px;
+  color-scheme: light;
 }
 
 * {
@@ -15,14 +15,82 @@
 }
 
 body {
-  min-width: 320px;
-  min-height: 100vh;
+  min-width: 760px;
   margin: 0;
 }
 
-button,
-input,
-select,
-textarea {
+button,input,select,textarea {
   font: inherit;
+  color: inherit;
+}
+
+button,a,input,select,summary {
+  touch-action: manipulation;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: .35;
+}
+
+button:focus-visible,a:focus-visible,summary:focus-visible {
+  outline: 2px solid #aa5250;
+  outline-offset: 3px;
+}
+
+input:focus-visible,select:focus-visible {
+  outline: 2px solid #5c8b7a;
+  outline-offset: 1px;
+}
+
+button {
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 4px;
+  padding: 7px 10px;
+}
+
+button:hover:not(:disabled) {
+  background: #223c420d;
+}
+
+button[aria-pressed=true]:hover:not(:disabled) {
+  background: #38545a;
+}
+
+button[aria-pressed=true] {
+  background: #223c42;
+  color: #f0e6d2;
+}
+
+input,select {
+  border: 1px solid #223c4233;
+  border-radius: 4px;
+  background: #fff9ed;
+  padding: 7px 9px;
+  min-width: 0;
+}
+
+input[type=checkbox] {
+  accent-color: #5c8b7a;
+}
+
+h1,h2,h3,h4,p {
+  margin-top: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
 }

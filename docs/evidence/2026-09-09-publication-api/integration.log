@@ -1,0 +1,30 @@
+
+> @journalocracy/api@0.0.0 test:integration
+> npm run prepare:source && node scripts/with-test-db.mjs vitest run --config vitest.integration.config.ts
+
+
+> @journalocracy/api@0.0.0 prepare:source
+> npm run db:generate && npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/api@0.0.0 db:generate
+> prisma generate
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+
+✔ Generated Prisma Client (7.10.0) to ./src/generated/prisma in 83ms
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+ RUN  v4.1.11 /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/api
+
+
+ Test Files  3 passed (3)
+      Tests  34 passed (34)
+   Start at  01:20:56
+   Duration  6.38s (transform 161ms, setup 0ms, import 952ms, tests 5.18s, environment 0ms)

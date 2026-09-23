@@ -1,0 +1,1126 @@
+[
+  {
+    "kind": "playerSpawn",
+    "index": 0,
+    "valid": {
+      "id": "component-playerSpawn",
+      "kind": "playerSpawn",
+      "definitionVersion": 1,
+      "x": 2,
+      "y": 2,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {},
+      "binding": null,
+      "activation": null,
+      "track": []
+    },
+    "invalid": {
+      "id": "component-playerSpawn",
+      "kind": "playerSpawn",
+      "definitionVersion": 1,
+      "x": 2,
+      "y": 2,
+      "width": 2,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {},
+      "binding": null,
+      "activation": null,
+      "track": []
+    },
+    "code": "FOOTPRINT"
+  },
+  {
+    "kind": "goal",
+    "index": 1,
+    "valid": {
+      "id": "component-goal",
+      "kind": "goal",
+      "definitionVersion": 1,
+      "x": 14,
+      "y": 2,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {},
+      "binding": null,
+      "activation": null,
+      "track": []
+    },
+    "invalid": {
+      "id": "component-goal",
+      "kind": "goal",
+      "definitionVersion": 1,
+      "x": 14,
+      "y": 2,
+      "width": 2,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {},
+      "binding": null,
+      "activation": null,
+      "track": []
+    },
+    "code": "FOOTPRINT"
+  },
+  {
+    "kind": "checkpoint",
+    "index": 2,
+    "valid": {
+      "id": "component-checkpoint",
+      "kind": "checkpoint",
+      "definitionVersion": 1,
+      "x": 26,
+      "y": 2,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {},
+      "binding": null,
+      "activation": null,
+      "track": []
+    },
+    "invalid": {
+      "id": "component-checkpoint",
+      "kind": "checkpoint",
+      "definitionVersion": 1,
+      "x": 26,
+      "y": 2,
+      "width": 2,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {},
+      "binding": null,
+      "activation": null,
+      "track": []
+    },
+    "code": "FOOTPRINT"
+  },
+  {
+    "kind": "spikeUp",
+    "index": 3,
+    "valid": {
+      "id": "component-spikeUp",
+      "kind": "spikeUp",
+      "definitionVersion": 1,
+      "x": 38,
+      "y": 2,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {},
+      "binding": null,
+      "activation": null,
+      "track": []
+    },
+    "invalid": {
+      "id": "component-spikeUp",
+      "kind": "spikeUp",
+      "definitionVersion": 1,
+      "x": 38,
+      "y": 2,
+      "width": 2,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {},
+      "binding": null,
+      "activation": null,
+      "track": []
+    },
+    "code": "FOOTPRINT"
+  },
+  {
+    "kind": "spikeDown",
+    "index": 4,
+    "valid": {
+      "id": "component-spikeDown",
+      "kind": "spikeDown",
+      "definitionVersion": 1,
+      "x": 50,
+      "y": 2,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {},
+      "binding": null,
+      "activation": null,
+      "track": []
+    },
+    "invalid": {
+      "id": "component-spikeDown",
+      "kind": "spikeDown",
+      "definitionVersion": 1,
+      "x": 50,
+      "y": 2,
+      "width": 2,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {},
+      "binding": null,
+      "activation": null,
+      "track": []
+    },
+    "code": "FOOTPRINT"
+  },
+  {
+    "kind": "spikeLeft",
+    "index": 5,
+    "valid": {
+      "id": "component-spikeLeft",
+      "kind": "spikeLeft",
+      "definitionVersion": 1,
+      "x": 62,
+      "y": 2,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {},
+      "binding": null,
+      "activation": null,
+      "track": []
+    },
+    "invalid": {
+      "id": "component-spikeLeft",
+      "kind": "spikeLeft",
+      "definitionVersion": 1,
+      "x": 62,
+      "y": 2,
+      "width": 2,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {},
+      "binding": null,
+      "activation": null,
+      "track": []
+    },
+    "code": "FOOTPRINT"
+  },
+  {
+    "kind": "spikeRight",
+    "index": 6,
+    "valid": {
+      "id": "component-spikeRight",
+      "kind": "spikeRight",
+      "definitionVersion": 1,
+      "x": 74,
+      "y": 2,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {},
+      "binding": null,
+      "activation": null,
+      "track": []
+    },
+    "invalid": {
+      "id": "component-spikeRight",
+      "kind": "spikeRight",
+      "definitionVersion": 1,
+      "x": 74,
+      "y": 2,
+      "width": 2,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {},
+      "binding": null,
+      "activation": null,
+      "track": []
+    },
+    "code": "FOOTPRINT"
+  },
+  {
+    "kind": "gate",
+    "index": 7,
+    "valid": {
+      "id": "component-gate",
+      "kind": "gate",
+      "definitionVersion": 1,
+      "x": 2,
+      "y": 14,
+      "width": 1,
+      "height": 3,
+      "rotation": 0,
+      "parameters": {
+        "initiallyOpen": false
+      },
+      "binding": null,
+      "activation": null,
+      "track": []
+    },
+    "invalid": {
+      "id": "component-gate",
+      "kind": "gate",
+      "definitionVersion": 1,
+      "x": 2,
+      "y": 14,
+      "width": 1,
+      "height": 3,
+      "rotation": 0,
+      "parameters": {
+        "initiallyOpen": "true"
+      },
+      "binding": null,
+      "activation": null,
+      "track": []
+    },
+    "code": "PARAMETER"
+  },
+  {
+    "kind": "railPlatform",
+    "index": 8,
+    "valid": {
+      "id": "component-railPlatform",
+      "kind": "railPlatform",
+      "definitionVersion": 1,
+      "x": 14,
+      "y": 14,
+      "width": 3,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "speed": 96
+      },
+      "binding": "ch-tiltX",
+      "activation": {
+        "x": 14,
+        "y": 18,
+        "width": 4,
+        "height": 3
+      },
+      "track": [
+        {
+          "x": 14,
+          "y": 14
+        },
+        {
+          "x": 19,
+          "y": 14
+        }
+      ]
+    },
+    "invalid": {
+      "id": "component-railPlatform",
+      "kind": "railPlatform",
+      "definitionVersion": 1,
+      "x": 14,
+      "y": 14,
+      "width": 3,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "speed": 257
+      },
+      "binding": "ch-tiltX",
+      "activation": {
+        "x": 14,
+        "y": 18,
+        "width": 4,
+        "height": 3
+      },
+      "track": [
+        {
+          "x": 14,
+          "y": 14
+        },
+        {
+          "x": 19,
+          "y": 14
+        }
+      ]
+    },
+    "code": "PARAMETER"
+  },
+  {
+    "kind": "windField",
+    "index": 9,
+    "valid": {
+      "id": "component-windField",
+      "kind": "windField",
+      "definitionVersion": 1,
+      "x": 26,
+      "y": 14,
+      "width": 4,
+      "height": 3,
+      "rotation": 0,
+      "parameters": {
+        "force": 500,
+        "axis": "horizontal"
+      },
+      "binding": "ch-tiltY",
+      "activation": {
+        "x": 26,
+        "y": 18,
+        "width": 4,
+        "height": 3
+      },
+      "track": []
+    },
+    "invalid": {
+      "id": "component-windField",
+      "kind": "windField",
+      "definitionVersion": 1,
+      "x": 26,
+      "y": 14,
+      "width": 4,
+      "height": 3,
+      "rotation": 0,
+      "parameters": {
+        "force": 1201,
+        "axis": "horizontal"
+      },
+      "binding": "ch-tiltY",
+      "activation": {
+        "x": 26,
+        "y": 18,
+        "width": 4,
+        "height": 3
+      },
+      "track": []
+    },
+    "code": "PARAMETER"
+  },
+  {
+    "kind": "stabilityBridge",
+    "index": 10,
+    "valid": {
+      "id": "component-stabilityBridge",
+      "kind": "stabilityBridge",
+      "definitionVersion": 1,
+      "x": 38,
+      "y": 14,
+      "width": 4,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "threshold": 750,
+        "chargeMs": 1800,
+        "graceMs": 300,
+        "holdMs": 8000
+      },
+      "binding": "ch-stability",
+      "activation": {
+        "x": 38,
+        "y": 18,
+        "width": 4,
+        "height": 3
+      },
+      "track": []
+    },
+    "invalid": {
+      "id": "component-stabilityBridge",
+      "kind": "stabilityBridge",
+      "definitionVersion": 1,
+      "x": 38,
+      "y": 14,
+      "width": 4,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "threshold": 1001,
+        "chargeMs": 1800,
+        "graceMs": 300,
+        "holdMs": 8000
+      },
+      "binding": "ch-stability",
+      "activation": {
+        "x": 38,
+        "y": 18,
+        "width": 4,
+        "height": 3
+      },
+      "track": []
+    },
+    "code": "PARAMETER"
+  },
+  {
+    "kind": "resonanceSwitch",
+    "index": 11,
+    "valid": {
+      "id": "component-resonanceSwitch",
+      "kind": "resonanceSwitch",
+      "definitionVersion": 1,
+      "x": 50,
+      "y": 14,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "cooldownMs": 800
+      },
+      "binding": "ch-motionPulse",
+      "activation": {
+        "x": 50,
+        "y": 18,
+        "width": 4,
+        "height": 3
+      },
+      "track": []
+    },
+    "invalid": {
+      "id": "component-resonanceSwitch",
+      "kind": "resonanceSwitch",
+      "definitionVersion": 1,
+      "x": 50,
+      "y": 14,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "cooldownMs": 10001
+      },
+      "binding": "ch-motionPulse",
+      "activation": {
+        "x": 50,
+        "y": 18,
+        "width": 4,
+        "height": 3
+      },
+      "track": []
+    },
+    "code": "PARAMETER"
+  },
+  {
+    "kind": "prismWheel",
+    "index": 12,
+    "valid": {
+      "id": "component-prismWheel",
+      "kind": "prismWheel",
+      "definitionVersion": 1,
+      "x": 62,
+      "y": 14,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "target": 0,
+        "tolerance": 150,
+        "dwellMs": 800,
+        "latch": true
+      },
+      "binding": "ch-relativeRotation",
+      "activation": {
+        "x": 62,
+        "y": 18,
+        "width": 4,
+        "height": 3
+      },
+      "track": []
+    },
+    "invalid": {
+      "id": "component-prismWheel",
+      "kind": "prismWheel",
+      "definitionVersion": 1,
+      "x": 62,
+      "y": 14,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "target": 1001,
+        "tolerance": 150,
+        "dwellMs": 800,
+        "latch": true
+      },
+      "binding": "ch-relativeRotation",
+      "activation": {
+        "x": 62,
+        "y": 18,
+        "width": 4,
+        "height": 3
+      },
+      "track": []
+    },
+    "code": "PARAMETER"
+  },
+  {
+    "kind": "compassBeacon",
+    "index": 13,
+    "valid": {
+      "id": "component-compassBeacon",
+      "kind": "compassBeacon",
+      "definitionVersion": 1,
+      "x": 74,
+      "y": 14,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "target": 250,
+        "tolerance": 150,
+        "minQuality": 500,
+        "dwellMs": 800,
+        "latch": true
+      },
+      "binding": "ch-heading",
+      "activation": {
+        "x": 74,
+        "y": 18,
+        "width": 4,
+        "height": 3
+      },
+      "track": []
+    },
+    "invalid": {
+      "id": "component-compassBeacon",
+      "kind": "compassBeacon",
+      "definitionVersion": 1,
+      "x": 74,
+      "y": 14,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "target": 1001,
+        "tolerance": 150,
+        "minQuality": 500,
+        "dwellMs": 800,
+        "latch": true
+      },
+      "binding": "ch-heading",
+      "activation": {
+        "x": 74,
+        "y": 18,
+        "width": 4,
+        "height": 3
+      },
+      "track": []
+    },
+    "code": "PARAMETER"
+  },
+  {
+    "kind": "echoBellows",
+    "index": 14,
+    "valid": {
+      "id": "component-echoBellows",
+      "kind": "echoBellows",
+      "definitionVersion": 1,
+      "x": 2,
+      "y": 26,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "threshold": 500,
+        "chargeMs": 1500,
+        "latch": true
+      },
+      "binding": "ch-audioLevel",
+      "activation": {
+        "x": 2,
+        "y": 30,
+        "width": 4,
+        "height": 3
+      },
+      "track": []
+    },
+    "invalid": {
+      "id": "component-echoBellows",
+      "kind": "echoBellows",
+      "definitionVersion": 1,
+      "x": 2,
+      "y": 26,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "threshold": 1001,
+        "chargeMs": 1500,
+        "latch": true
+      },
+      "binding": "ch-audioLevel",
+      "activation": {
+        "x": 2,
+        "y": 30,
+        "width": 4,
+        "height": 3
+      },
+      "track": []
+    },
+    "code": "PARAMETER"
+  },
+  {
+    "kind": "rhythmLock",
+    "index": 15,
+    "valid": {
+      "id": "component-rhythmLock",
+      "kind": "rhythmLock",
+      "definitionVersion": 1,
+      "x": 14,
+      "y": 26,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "beats": 3,
+        "intervalMs": 600,
+        "toleranceMs": 200,
+        "latch": true
+      },
+      "binding": "ch-audioPulse",
+      "activation": {
+        "x": 14,
+        "y": 30,
+        "width": 4,
+        "height": 3
+      },
+      "track": []
+    },
+    "invalid": {
+      "id": "component-rhythmLock",
+      "kind": "rhythmLock",
+      "definitionVersion": 1,
+      "x": 14,
+      "y": 26,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "beats": 7,
+        "intervalMs": 600,
+        "toleranceMs": 200,
+        "latch": true
+      },
+      "binding": "ch-audioPulse",
+      "activation": {
+        "x": 14,
+        "y": 30,
+        "width": 4,
+        "height": 3
+      },
+      "track": []
+    },
+    "code": "PARAMETER"
+  },
+  {
+    "kind": "pitchBloom",
+    "index": 16,
+    "valid": {
+      "id": "component-pitchBloom",
+      "kind": "pitchBloom",
+      "definitionVersion": 1,
+      "x": 26,
+      "y": 26,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "target": 750,
+        "tolerance": 150,
+        "minConfidence": 700,
+        "dwellMs": 800,
+        "latch": true
+      },
+      "binding": "ch-pitch",
+      "activation": {
+        "x": 26,
+        "y": 30,
+        "width": 4,
+        "height": 3
+      },
+      "track": []
+    },
+    "invalid": {
+      "id": "component-pitchBloom",
+      "kind": "pitchBloom",
+      "definitionVersion": 1,
+      "x": 26,
+      "y": 26,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "target": 1001,
+        "tolerance": 150,
+        "minConfidence": 700,
+        "dwellMs": 800,
+        "latch": true
+      },
+      "binding": "ch-pitch",
+      "activation": {
+        "x": 26,
+        "y": 30,
+        "width": 4,
+        "height": 3
+      },
+      "track": []
+    },
+    "code": "PARAMETER"
+  },
+  {
+    "kind": "colourLens",
+    "index": 17,
+    "valid": {
+      "id": "component-colourLens",
+      "kind": "colourLens",
+      "definitionVersion": 1,
+      "x": 38,
+      "y": 26,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "target": 0,
+        "tolerance": 80,
+        "minSaturation": 300,
+        "dwellMs": 500,
+        "latch": true
+      },
+      "binding": "ch-cameraHue",
+      "activation": {
+        "x": 38,
+        "y": 30,
+        "width": 4,
+        "height": 3
+      },
+      "track": []
+    },
+    "invalid": {
+      "id": "component-colourLens",
+      "kind": "colourLens",
+      "definitionVersion": 1,
+      "x": 38,
+      "y": 26,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "target": 1001,
+        "tolerance": 80,
+        "minSaturation": 300,
+        "dwellMs": 500,
+        "latch": true
+      },
+      "binding": "ch-cameraHue",
+      "activation": {
+        "x": 38,
+        "y": 30,
+        "width": 4,
+        "height": 3
+      },
+      "track": []
+    },
+    "code": "PARAMETER"
+  },
+  {
+    "kind": "shadowGate",
+    "index": 18,
+    "valid": {
+      "id": "component-shadowGate",
+      "kind": "shadowGate",
+      "definitionVersion": 1,
+      "x": 50,
+      "y": 26,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "threshold": 300,
+        "hysteresis": 100,
+        "dwellMs": 400,
+        "latch": true
+      },
+      "binding": "ch-cameraLuminance",
+      "activation": {
+        "x": 50,
+        "y": 30,
+        "width": 4,
+        "height": 3
+      },
+      "track": []
+    },
+    "invalid": {
+      "id": "component-shadowGate",
+      "kind": "shadowGate",
+      "definitionVersion": 1,
+      "x": 50,
+      "y": 26,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "threshold": 1001,
+        "hysteresis": 100,
+        "dwellMs": 400,
+        "latch": true
+      },
+      "binding": "ch-cameraLuminance",
+      "activation": {
+        "x": 50,
+        "y": 30,
+        "width": 4,
+        "height": 3
+      },
+      "track": []
+    },
+    "code": "PARAMETER"
+  },
+  {
+    "kind": "proximityWard",
+    "index": 19,
+    "valid": {
+      "id": "component-proximityWard",
+      "kind": "proximityWard",
+      "definitionVersion": 1,
+      "x": 62,
+      "y": 26,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "durationMs": 8000
+      },
+      "binding": "ch-proximityRelease",
+      "activation": {
+        "x": 62,
+        "y": 30,
+        "width": 4,
+        "height": 3
+      },
+      "track": []
+    },
+    "invalid": {
+      "id": "component-proximityWard",
+      "kind": "proximityWard",
+      "definitionVersion": 1,
+      "x": 62,
+      "y": 26,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "durationMs": 30001
+      },
+      "binding": "ch-proximityRelease",
+      "activation": {
+        "x": 62,
+        "y": 30,
+        "width": 4,
+        "height": 3
+      },
+      "track": []
+    },
+    "code": "PARAMETER"
+  },
+  {
+    "kind": "ambientBloom",
+    "index": 20,
+    "valid": {
+      "id": "component-ambientBloom",
+      "kind": "ambientBloom",
+      "definitionVersion": 1,
+      "x": 74,
+      "y": 26,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "threshold": 600,
+        "hysteresis": 100,
+        "dwellMs": 500,
+        "latch": true
+      },
+      "binding": "ch-ambientLux",
+      "activation": {
+        "x": 74,
+        "y": 30,
+        "width": 4,
+        "height": 3
+      },
+      "track": []
+    },
+    "invalid": {
+      "id": "component-ambientBloom",
+      "kind": "ambientBloom",
+      "definitionVersion": 1,
+      "x": 74,
+      "y": 26,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "threshold": 1001,
+        "hysteresis": 100,
+        "dwellMs": 500,
+        "latch": true
+      },
+      "binding": "ch-ambientLux",
+      "activation": {
+        "x": 74,
+        "y": 30,
+        "width": 4,
+        "height": 3
+      },
+      "track": []
+    },
+    "code": "PARAMETER"
+  },
+  {
+    "kind": "pressureLift",
+    "index": 21,
+    "valid": {
+      "id": "component-pressureLift",
+      "kind": "pressureLift",
+      "definitionVersion": 1,
+      "x": 2,
+      "y": 38,
+      "width": 3,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "ballast": 0,
+        "speed": 64
+      },
+      "binding": "ch-pressure",
+      "activation": {
+        "x": 2,
+        "y": 42,
+        "width": 4,
+        "height": 3
+      },
+      "track": [
+        {
+          "x": 2,
+          "y": 38
+        },
+        {
+          "x": 2,
+          "y": 43
+        }
+      ]
+    },
+    "invalid": {
+      "id": "component-pressureLift",
+      "kind": "pressureLift",
+      "definitionVersion": 1,
+      "x": 2,
+      "y": 38,
+      "width": 3,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "ballast": 1001,
+        "speed": 64
+      },
+      "binding": "ch-pressure",
+      "activation": {
+        "x": 2,
+        "y": 42,
+        "width": 4,
+        "height": 3
+      },
+      "track": [
+        {
+          "x": 2,
+          "y": 38
+        },
+        {
+          "x": 2,
+          "y": 43
+        }
+      ]
+    },
+    "code": "PARAMETER"
+  },
+  {
+    "kind": "regionStar",
+    "index": 22,
+    "valid": {
+      "id": "component-regionStar",
+      "kind": "regionStar",
+      "definitionVersion": 1,
+      "x": 14,
+      "y": 38,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "defaultSeed": 734
+      },
+      "binding": "ch-regionSeed",
+      "activation": {
+        "x": 14,
+        "y": 42,
+        "width": 4,
+        "height": 3
+      },
+      "track": []
+    },
+    "invalid": {
+      "id": "component-regionStar",
+      "kind": "regionStar",
+      "definitionVersion": 1,
+      "x": 14,
+      "y": 38,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "defaultSeed": 1001
+      },
+      "binding": "ch-regionSeed",
+      "activation": {
+        "x": 14,
+        "y": 42,
+        "width": 4,
+        "height": 3
+      },
+      "track": []
+    },
+    "code": "PARAMETER"
+  },
+  {
+    "kind": "quietCrystal",
+    "index": 23,
+    "valid": {
+      "id": "component-quietCrystal",
+      "kind": "quietCrystal",
+      "definitionVersion": 1,
+      "x": 26,
+      "y": 38,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "threshold": 200,
+        "hysteresis": 100,
+        "dwellMs": 1000,
+        "latch": true
+      },
+      "binding": "ch-audioLevel",
+      "activation": {
+        "x": 26,
+        "y": 42,
+        "width": 4,
+        "height": 3
+      },
+      "track": []
+    },
+    "invalid": {
+      "id": "component-quietCrystal",
+      "kind": "quietCrystal",
+      "definitionVersion": 1,
+      "x": 26,
+      "y": 38,
+      "width": 1,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "threshold": 1001,
+        "hysteresis": 100,
+        "dwellMs": 1000,
+        "latch": true
+      },
+      "binding": "ch-audioLevel",
+      "activation": {
+        "x": 26,
+        "y": 42,
+        "width": 4,
+        "height": 3
+      },
+      "track": []
+    },
+    "code": "PARAMETER"
+  }
+]

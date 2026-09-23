@@ -1,0 +1,24 @@
+00:00 +0: loading /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/windridge_walk_test.dart
+00:00 +0: Windridge live equivalent wind remains usable through the first long jump
+00:00 +0 -1: Windridge live equivalent wind remains usable through the first long jump [E]
+  Expected: empty
+    Actual: [
+              'x=169.0 wind=1000 continuous apexFeet=587.1 landing=704.0',
+              'x=185.0 wind=1000 continuous apexFeet=587.1 landing=704.0',
+              'x=209.0 wind=1000 continuous apexFeet=609.9 landing=704.0',
+              'x=249.0 wind=1000 continuous apexFeet=609.9 landing=704.0'
+            ]
+  x=169.0 wind=1000 continuous apexFeet=587.1 landing=704.0
+  x=185.0 wind=1000 continuous apexFeet=587.1 landing=704.0
+  x=209.0 wind=1000 continuous apexFeet=609.9 landing=704.0
+  x=249.0 wind=1000 continuous apexFeet=609.9 landing=704.0
+
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/campaign/windridge_walk_test.dart 97:5         main.<fn>
+
+00:00 +0 -1: Windridge first ledge accepts a strong updraft and a brief aiming pause
+00:00 +1 -1: Some tests failed.
+
+Failing tests:
+  /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/windridge_walk_test.dart: Windridge live equivalent wind remains usable through the first long jump

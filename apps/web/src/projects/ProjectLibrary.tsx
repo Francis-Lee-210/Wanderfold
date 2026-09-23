@@ -1,0 +1,44 @@
+import { useEffect, useRef, useState } from 'react'
+import { blankSheet } from '../editor/view/browser-draft'
+import type { LevelDocumentV2 } from '@journalocracy/contracts'
+import { errorMessage, localApi } from './api'
+import type { Account, DraftSummary, ServerDraft } from './api'
+
+export function ProjectLibrary({ account, onOpen, onLocal, onSignOut }: { account: Account; onOpen: (record: ServerDraft) => void; onLocal: () => void; onSignOut: () => Promise<void> }) {
+  const [api] = useState(() => localApi.forAccount(account.id))
+  const [archived, setArchived] = useState(false); const [rows, setRows] = useState<DraftSummary[]>([])
+  const [cursor, setCursor] = useState<string | null>(null); const [busy, setBusy] = useState(true); const [error, setError] = useState('')
+  const [title, setTitle] = useState(''); const [refresh, setRefresh] = useState(0); const [retryCreate, setRetryCreate] = useState(false)
+  const lifetime = useRef(0); const creation = useRef<{ requestId: string; document: LevelDocumentV2 } | null>(null)
+  useEffect(() => {
+    const generation = ++lifetime.current
+    void api.list(archived).then(result => { if (generation === lifetime.current) { setRows(result.drafts); setCursor(result.nextCursor); setBusy(false) } }).catch(failure => { if (generation === lifetime.current) { setError(errorMessage(failure)); setBusy(false) } })
+    const invalidate = () => { lifetime.current++ }
+    return invalidate
+  }, [api, archived, refresh])
+  async function run(action: () => Promise<void>) {
+    if (busy) return
+    const generation = lifetime.current; setBusy(true); setError('')
+    try { await action() } catch (failure) { if (generation === lifetime.current) setError(errorMessage(failure)) }
+    finally { if (generation === lifetime.current) setBusy(false) }
+  }
+  async function create() {
+    if (!creation.current) { creation.current = { requestId: crypto.randomUUID(), document: blankSheet(title.trim() || 'Untitled fold') }; setRetryCreate(true) }
+    const generation = lifetime.current
+    const record = await api.create(creation.current.document, creation.current.requestId)
+    if (generation !== lifetime.current) return
+    creation.current = null; setRetryCreate(false); onOpen(record)
+  }
+  async function open(id: string) { const generation = lifetime.current; const record = await api.get(id); if (generation === lifetime.current) onOpen(record) }
+  function reload(nextArchived = archived) { lifetime.current++; setBusy(true); setError(''); setRows([]); setCursor(null); setArchived(nextArchived); setRefresh(value => value + 1) }
+  return <main className="library-page"><header className="library-header"><a href="/" className="account-wordmark">Swaybound <span>THE PAPER WORKSHOP</span></a><a href="/community">Community</a><a href="/community/authoring">Author’s desk</a>{account.role === 'admin' && <a href="/community/moderation">Review table</a>}<div><span>{account.name}</span><small>{account.email}</small></div><button disabled={busy} onClick={() => { void run(onSignOut) }}>Sign out</button></header>
+    <section className="library-intro"><p className="eyebrow">YOUR LOCAL COLLECTION</p><h1>Every journey begins<br/>with a blank stage.</h1><p>Compose with tiles. Bring mechanisms to life. Return whenever an idea unfolds.</p></section>
+    <form className="new-stage" onSubmit={event => { event.preventDefault(); void run(create) }}><label>Name a new stage<input value={title} onChange={event => setTitle(event.target.value)} placeholder="The lantern garden" maxLength={80} disabled={busy || retryCreate} /></label><button className="primary-button" disabled={busy} type="submit">{retryCreate ? 'Retry creating stage' : 'Create stage'} <span aria-hidden="true">＋</span></button></form>
+    <div className="collection-toolbar"><div role="group" aria-label="Project collection"><button disabled={busy} aria-pressed={!archived} onClick={() => reload(false)}>My stages</button><button disabled={busy} aria-pressed={archived} onClick={() => reload(true)}>Archived</button></div><button disabled={busy} onClick={() => reload()}>Refresh</button><button disabled={busy} onClick={onLocal}>Browser sketchbook ↗</button></div>
+    {error && <p role="alert" className="account-error">{error}</p>}
+    <section className="stage-collection" aria-label={archived ? 'Archived stages' : 'My stages'} aria-busy={busy}>{rows.map((row, index) => <article className="stage-card" key={row.id}><div className="stage-card-art" aria-hidden="true"><span>{String(index + 1).padStart(2, '0')}</span><b>✦</b><i/></div><div className="stage-card-content"><p className="eyebrow">{row.schemaVersion === 1 ? 'LEGACY V1' : 'PAPER THEATRE'} · REVISION {row.revision}</p><h2>{row.title || 'Untitled fold'}</h2><p>Saved {new Date(row.updatedAt).toLocaleString()}</p><div><button className="primary-button" disabled={busy} onClick={() => { void run(() => open(row.id)) }}>{archived ? 'Open archived map' : 'Open stage'} ↗</button><button disabled={busy} onClick={() => { void run(async () => { const generation = lifetime.current; await api.archive(row, !archived); if (generation === lifetime.current) reload() }) }}>{archived ? 'Restore' : 'Archive'}</button></div></div></article>)}</section>
+    {!rows.length && !busy && !error && <div className="empty-collection"><span aria-hidden="true">✧</span><h2>{archived ? 'No archived stages.' : 'A place for your first idea.'}</h2><p>{archived ? 'Archived maps remain recoverable here.' : 'Name a stage above, or keep sketching in your browser-only notebook.'}</p></div>}
+    {busy && <p role="status" className="library-loading">Opening the local collection…</p>}{cursor && <button className="load-more" disabled={busy} onClick={() => { void run(async () => { const generation = lifetime.current; const result = await api.list(archived, cursor); if (generation === lifetime.current) { setRows(previous => [...previous, ...result.drafts.filter(row => !previous.some(item => item.id === row.id))]); setCursor(result.nextCursor) } }) }}>Load more stages</button>}
+    <footer className="library-footer">Local database · Your browser sketchbook is kept separately.<a href="http://127.0.0.1:8025/" target="_blank" rel="noreferrer">Local inbox ↗</a></footer>
+  </main>
+}

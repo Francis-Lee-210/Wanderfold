@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "campaignId": "swaybound",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The waking shore"
+    },
+    {
+      "number": 2,
+      "title": "The needle gardens"
+    },
+    {
+      "number": 3,
+      "title": "The echo theatre"
+    },
+    {
+      "number": 4,
+      "title": "The homeward light"
+    }
+  ],
+  "levels": [
+    {
+      "id": "firstlight-quay",
+      "chapter": 1,
+      "number": 1,
+      "kind": "story",
+      "asset": "firstlight-quay.v2.json",
+      "contentHash": "56d1b7602f05363a59c8d383f3a59811f27ceb2ebd0d897d5b9c200090e1ac7b",
+      "title": "1-1 · Firstlight Quay",
+      "summary": "Find your footing, learn the ledges, and light the way.",
+      "briefing": [
+        "Tap or hold Jump while moving. Release sooner for a shorter jump; hold to reach the raised ledges.",
+        "The thin paper ledges let you jump through from below, then catch you as you fall.",
+        "Touch the rest lantern before the red spikes. A fall or a spike sends you back to that lantern; Retry starts the whole room again.",
+        "Use the upper ledge or jump over the spike, then cross the small gap and reach the exit light."
+      ]
+    },
+    {
+      "id": "sway-channel",
+      "chapter": 1,
+      "number": 2,
+      "kind": "story",
+      "asset": "sway-channel.v2.json",
+      "contentHash": "e5884f1c2e0e0b182608270aee98afb2b5b4ba5538904fd71d2c5abbf9534f9d",
+      "title": "1-2 · Sway Channel",
+      "summary": "Board a paper ferry, release its berth with a deliberate tilt, and dock at the far shore.",
+      "briefing": [
+        "Walk onto the ferry at the end of the starting shore. Its gold control area travels with the boat; only a traveller standing on its deck can drive it.",
+        "The yellow hint shows when phone tilt is ready. If access is needed, tap that hint. Hold your comfortable playing grip still for calibration, centre briefly, then tilt right to leave the berth. The boat carries you across; centring stops it partway.",
+        "The far berth catches the ferry automatically. Walk off onto the shore and continue to the exit; an empty boat stays docked even if you keep tilting.",
+        "To sail back, step ashore and board again, centre briefly, then tilt left. Falling restores the rest lantern and the boat saved there. Retry starts the room again."
+      ]
+    },
+    {
+      "id": "windridge-walk",
+      "chapter": 1,
+      "number": 3,
+      "kind": "story",
+      "asset": "windridge-walk.v2.json",
+      "contentHash": "fd65eba22039ef242622ad678c232ef2e5c773e39090c6efb1bc28f694d16fe2",
+      "title": "1-3 · Foldlift Walk",
+      "summary": "Ride a tilt elevator to the ridge, then use ordinary held jumps between the columns.",
+      "briefing": [
+        "Walk from the first lantern onto the elevator. Stop near the middle of its deck. Its gold control area moves with you.",
+        "Watch the yellow hint while your comfortable playing grip calibrates; tap the hint only if access is needed. Once ready, centre briefly to release the dock, then tilt forward to rise or back to descend. Centring stops the elevator.",
+        "The upper floor catches the elevator. Keep the phone centred, move toward the right edge and jump to the broad column and its rest lantern.",
+        "Use normal held jumps to reach the next two higher columns and the exit. The deep pits are lined with spikes and return you to the upper lantern for a short retry."
+      ]
+    },
+    {
+      "id": "prism-crossing",
+      "chapter": 1,
+      "number": 4,
+      "kind": "story",
+      "asset": "prism-crossing.v2.json",
+      "contentHash": "546efab9230b5849d0a23713d0b7abf4531664e9356bacd121e7327723032d7b",
+      "title": "1-4 · Folding Crossing",
+      "summary": "Lower a hinged paper bridge, hold its alignment, then cross at your own pace.",
+      "briefing": [
+        "Walk to the first rest lantern and stand on the gold shore mark. Phone tilt starts there when access is available; tap the yellow hint if access is needed. Hold your comfortable grip still until calibration finishes.",
+        "Tilt gently to the right, following the arrow. The board lowers smoothly. Hold it against the far shore until the gold clasp closes; the bridge changes directly in the running game.",
+        "The locked board stays flat without further tilt. Walk across the six-tile river and touch the far lantern. Jump the single low block and walk to the exit.",
+        "Before locking, the moving board cannot support you. Leaving the gold mark or pausing stops capture; returning to the mark in active play restarts available input. A fall restores the last lantern and its saved bridge state. Retry returns the bridge upright."
+      ]
+    },
+    {
+      "id": "north-garden",
+      "chapter": 2,
+      "number": 1,
+      "kind": "story",
+      "asset": "north-garden.v2.json",
+      "contentHash": "bd8a1f7060dce129f27df9c8ad19662a343014005674ca6e53b197eaf7c2be9b",
+      "title": "2-1 · North Garden",
+      "summary": "Turn towards north. Hold the gold arc to lock a compass bridge across the garden.",
+      "briefing": [
+        "Walk to the rest lantern at the near shore and stand on its gold mark. Hold the phone flat and wait for the yellow hint to show ready input; tap it if access is needed. N stays at the top, S at the bottom, W at the left and E at the right of the disc.",
+        "Turn the phone in the horizontal plane like a compass. Aim into the gold north arc; anywhere within 30 degrees counts. The needle and central board turn together. Hold in the arc for 1 second to fill the ring, then the board settles level with both banks and the clasps close.",
+        "Once locked, the bridge stays flat after you turn away. Walk across, touch the far lantern, jump the single low block and enter the exit. Missing, weak or off-target readings reset an unfinished hold.",
+        "The unlatched board and compass ring do not support the traveller. The thorn-lined gap returns you to the latest lantern. The far lantern saves the locked bridge; Retry resets the room. Return to the gold mark after pausing or leaving if the bridge is unfinished."
+      ]
+    },
+    {
+      "id": "prism-observatory",
+      "chapter": 2,
+      "number": 2,
+      "kind": "story",
+      "asset": "prism-observatory.v2.json",
+      "contentHash": "75f01cf0a57d2a4866571382f3d4fba90499e41d6d9760d6c1613a9837a34029",
+      "title": "2-3 · Prism Observatory",
+      "summary": "Turn a mirror toward its receiver and watch the light form the bridge in front of you.",
+      "briefing": [
+        "Stand on the gold mark beside the light source. Hold a comfortable playing grip while phone rotation calibrates. Watch the yellow hint for readiness; tap it if access is needed.",
+        "Rotate gently left from that grip and aim the reflected beam at the receiver on the far bank. A full phone turn can sweep the beam around the scene. This is a relative turn from your starting grip, not a compass bearing.",
+        "Hold the light on the receiver until all bridge sections unfold and lock. The bridge stays open when phone input stops. Walk across the eight-cell bridge and touch the far lantern.",
+        "Jump over the single thorn, then jump the final short break and reach the exit."
+      ]
+    },
+    {
+      "id": "chime-relay",
+      "chapter": 2,
+      "number": 3,
+      "kind": "story",
+      "asset": "chime-relay.v2.json",
+      "contentHash": "18d4a272d2dcf04213500efe279f3c05ce4797daf4ea24edb8c912086716e934",
+      "title": "2-4 · Chime Relay",
+      "summary": "Reach the sound terrace and use one brief, soft sound to open the bellows route.",
+      "briefing": [
+        "Jump the low block and climb the shallow steps to the sound lantern. Stand on its gold mark. If microphone access is needed, tap the yellow hint and allow it; then stay quiet for two seconds while the background is measured. The game keeps running.",
+        "Make a soft, steady sound and watch the paper bellows expand. Once full, it locks and opens the door directly in the world. Microphone capture stops automatically; the door stays open without more sound.",
+        "Touch the relay lantern before the short gap, jump to the far shore and touch the landing lantern. Jump over the single thorn to the exit. A fall restores the latest lantern with its saved mechanism state."
+      ]
+    },
+    {
+      "id": "echo-workshop",
+      "chapter": 3,
+      "number": 1,
+      "kind": "story",
+      "asset": "echo-workshop.v2.json",
+      "contentHash": "7f1b889c4748fb8d98eecb79cd6f7e65da361fc7f72f8a03baa2041de5e04871",
+      "title": "3-1 · Echo Workshop",
+      "summary": "Pause at two listening stations and open the workshop crossings with gentle rhythms.",
+      "briefing": [
+        "Stand on the first gold listening mark. Tap the yellow hint if microphone access is needed, then stay quiet for two seconds while the background is measured. Watch the rhythm mechanism in the running world.",
+        "Make two soft beats about one second apart, within 0.4 seconds either way. Let the sound fall between beats. The first gate opens when the rhythm locks, and microphone capture stops automatically. Continue without more sound.",
+        "Pass the first rest lantern and climb to the second gold listening mark. Capture starts there again; stay quiet for its two-second calibration, then make three soft beats about 1.2 seconds apart, within 0.4 seconds. The second gate opens and capture stops when the rhythm locks. A missing reading or missed interval resets an unfinished rhythm.",
+        "Touch the second lantern, jump over the thorns, then take a running jump across the two-cell gap to the exit. A thorn or fall restores the last lantern and its saved gates; Retry clears both rhythms."
+      ]
+    },
+    {
+      "id": "quiet-gallery",
+      "chapter": 3,
+      "number": 2,
+      "kind": "story",
+      "asset": "quiet-gallery.v2.json",
+      "contentHash": "1c36220908b22afd3c543b763b9b3eace836e898d44dc67bb4f14cb4f6093a50",
+      "title": "3-2 · Quiet Gallery",
+      "summary": "Compare a soft voice with quiet, then charge the crystal before crossing the gallery.",
+      "briefing": [
+        "Stand on the first gold mark. Tap the yellow hint if microphone access is needed, then stay quiet for two seconds while the background is measured. The game keeps running.",
+        "Make a comfortable soft sound and watch the bellows fill. Hold it steady until the first door opens. The bellows locks and microphone capture stops automatically; no shouting or further sound is needed.",
+        "Touch the first lantern, jump the low block and climb onto the crystal terrace. Stand on its gold mark and stay quiet for the two-second calibration. Continue staying quiet until the crystal is fully lit; its gate opens and capture stops automatically.",
+        "Missing, denied, calibrating or unreliable microphone input never counts as quiet. Follow the yellow hint if input needs attention. Both completed gates stay open after sampling stops.",
+        "Touch the second lantern. Step back along the safe terrace for a run-up, then jump over the thorns onto the thin ledge and across the final gap. A death restores the lantern and saved gates; Retry clears the voice and quiet results."
+      ]
+    },
+    {
+      "id": "colour-garden",
+      "chapter": 3,
+      "number": 3,
+      "kind": "story",
+      "asset": "colour-garden.v2.json",
+      "contentHash": "347706cf42104cb3ead1248574f6fea61684c359fd1a25e2306b52d2347cbcbd",
+      "title": "3-3 · Colour Garden",
+      "summary": "Borrow red and green from your surroundings to descend through the garden.",
+      "briefing": [
+        "Stand on the gold mark by the red lens on the upper terrace. Tap the yellow hint if camera access is needed, then point the rear camera at a clearly coloured red object. The game stays visible while the camera samples its central area.",
+        "Watch the red target ring close as you hold that colour in view. Its door opens directly in the world when the ring locks. Grey, dark or unavailable images do not count; the camera stops after the colour locks.",
+        "Descend to the rest lantern and stand on the gold mark by the green lens. Point the rear camera at a clear green object and hold until its ring locks and the connected gate opens.",
+        "Descend through the green gate to the next lantern. Jump the low block, then use the thin ledge over the thorns to reach the exit. Confirmed colours stay lit after capture stops. A death restores the last lantern and saved gates; Retry clears both colours."
+      ]
+    },
+    {
+      "id": "shadow-theatre",
+      "chapter": 3,
+      "number": 4,
+      "kind": "story",
+      "asset": "shadow-theatre.v2.json",
+      "contentHash": "288e2152acc9cd31581ec476bdb8240e10cc74bb194a868696bfa2560f99ecda",
+      "title": "3-4 · Shadow Theatre",
+      "summary": "Raise two curtains with shade, then finish with a separate gentle rhythm.",
+      "briefing": [
+        "Stand on the first gold camera mark. Tap the yellow hint if camera access is needed. Point the rear camera at a normally lit surface for calibration, then gently shade the lens while watching the game.",
+        "Watch the shutter close as the camera image darkens. Hold until the first curtain opens directly in the world. Climb the two shallow steps and touch the lantern.",
+        "At the second gold camera mark, let the camera establish a lit reference again, then shade the lens until the next curtain opens. A bright or missing image interrupts an unfinished hold. Completed curtains stay open after capture stops.",
+        "Climb to the next lantern and its separate gold listening mark. Tap the yellow hint if microphone access is needed and stay quiet for two seconds. Make three soft beats about one second apart, within 0.4 seconds. The rhythm opens its gate and stops microphone capture when locked.",
+        "Pass the final lantern, jump the thorns and reach the exit. Camera and rhythm inputs use separate gold areas. A death restores the last lantern and its saved curtains; Retry clears the full sequence."
+      ]
+    },
+    {
+      "id": "wind-and-colour",
+      "chapter": 4,
+      "number": 1,
+      "kind": "story",
+      "asset": "wind-and-colour.v2.json",
+      "contentHash": "cf831b18545b25947f479c3d619f017aae4f4b769302791e3324a95d1eb03f04",
+      "title": "4-1 · Colour and Lift",
+      "summary": "Match a colour to release the elevator, then ride up and cross the ridge.",
+      "briefing": [
+        "Stand on the gold mark at the first lantern. Tap the yellow hint if camera access is needed, then point the rear camera at a clear green object. Hold until the target ring locks and the door opens in the running world.",
+        "Pass the opened colour door and touch the lift lantern. Walk onto the elevator; the completed colour now enables its control.",
+        "Onboard, hold a comfortable grip while phone tilt calibrates. When the yellow hint shows ready input, centre briefly, then tilt forward to rise. The upper floor catches the elevator automatically.",
+        "From the right edge of the stopped elevator, jump onto the ridge and its lantern. Use normal held jumps across the last two shallow gaps to the exit. Falling after the ridge restores the colour and elevator state saved at that lantern."
+      ]
+    },
+    {
+      "id": "needle-walk",
+      "chapter": 4,
+      "number": 2,
+      "kind": "story",
+      "asset": "needle-walk.v2.json",
+      "contentHash": "74ebae38904751af0ff58e07d48cbb2331dc8f8155accb70bd2e501946f1586b",
+      "title": "4-2 · Needle Walk",
+      "summary": "Reflect light to form a permanent bridge, then steady the separate timed paper crossing.",
+      "briefing": [
+        "Stand on the gold mark at the prism lantern on the starting shore. Hold a comfortable playing grip while phone rotation calibrates; tap the yellow hint if access is needed. Once ready, rotate right until the reflected light reaches the receiver.",
+        "Hold the light until every section of the prism bridge forms and locks. The bridge remains open after input stops. Walk across and touch the bridge lantern.",
+        "The separate steady bridge is now enabled. Stand on its gold mark and wait for ready input, then hold the phone still for the 0.6-second charge. Watch the paper sections form in the world.",
+        "This second bridge has a 3.5-second hold and does not lock permanently. Cross promptly and touch the far lantern. If it expires before crossing, return to the gold mark and hold still to recharge.",
+        "Jump the final two-cell rise and reach the exit."
+      ]
+    },
+    {
+      "id": "resonant-isles",
+      "chapter": 4,
+      "number": 3,
+      "kind": "story",
+      "asset": "resonant-isles.v2.json",
+      "contentHash": "f9a3fb1d24ef342d72deb8715f8ae7f004243fc7e83fc727418d9e761e7e0359",
+      "title": "4-3 · Resonant Isles",
+      "summary": "Wake the ferry with two quiet beats, then ride it between the islands.",
+      "briefing": [
+        "Stand on the gold mark at the rhythm lantern. Tap the yellow hint if microphone access is needed, then stay quiet for the two-second calibration. Make two soft beats about half a second apart. The rhythm locks, enables the ferry and stops microphone capture automatically.",
+        "Walk onto the ferry at the launch edge. Hold a comfortable grip while phone tilt calibrates, centre briefly, then tilt right to leave the berth. The gold control area follows the boat.",
+        "The far berth catches the ferry. Walk off onto the middle island and touch its lantern; the empty boat stays docked even if you keep tilting.",
+        "Jump the short break to the higher shore, touch its lantern and jump over the single thorn to the exit. A fall before the island restores the launch lantern with the rhythm solved and the boat back at its saved berth."
+      ]
+    },
+    {
+      "id": "homeward-light",
+      "chapter": 4,
+      "number": 4,
+      "kind": "story",
+      "asset": "homeward-light.v2.json",
+      "contentHash": "cbd59cbaaab9da3cb18eecf3e138e84579562481c687913616fcf863ad4cd680",
+      "title": "4-4 · Homeward Light",
+      "summary": "Ride the lift, reflect light, keep a rhythm and borrow colour through the final terraces.",
+      "briefing": [
+        "Walk onto the starting elevator. Hold a comfortable grip while phone tilt calibrates; tap the yellow hint if access is needed. Once ready, centre briefly, then tilt forward to rise. The upper floor catches the elevator.",
+        "Jump right from its stopped deck onto the prism terrace and touch the lantern. Stand on the gold mark and hold your grip steady for calibration. Rotate right until the beam reaches the receiver and hold until all bridge sections unfold and lock.",
+        "The prism bridge stays open after input stops. Cross it, touch the next lantern and continue to the gold listening mark.",
+        "Tap the yellow hint if microphone access is needed. Stay quiet for two seconds, then make two soft beats about half a second apart. The rhythm locks and opens its door directly in the world. Capture stops automatically; pass the door and jump onto the colour terrace.",
+        "Stand on the gold colour mark, tap the hint if camera access is needed and point the rear camera at a clear blue object. Hold until the lens locks, then pass the colour door and touch the harbour lantern.",
+        "Jump the last break to the higher landing, then jump over the thorn and walk into the exit. Later lanterns retain earlier completed actions. Retry resets the room."
+      ]
+    },
+    {
+      "id": "uncover-lab",
+      "chapter": 1,
+      "number": 1,
+      "kind": "laboratory",
+      "asset": "uncover-lab.v2.json",
+      "contentHash": "2a49e3ccb534ff300609fa41aacc4f0747598390ff88da53d5ecd2c1144a6d8b",
+      "title": "Lab · Uncover Ward",
+      "summary": "Uncover a shield, cross the thorn band, and regain solid ground.",
+      "briefing": [
+        "Stand on the gold mark at the first lantern. Follow the yellow hint as the proximity sensor starts. Cover the proximity area briefly, then uncover it while staying still. On iPhone the screen may darken while covered; uncover it before continuing.",
+        "The release opens the door and activates a five-second ward directly in the world. Cross the thorn band while protected, reach the far lantern, then jump the single block.",
+        "If the ward expires before the thorns, return to the gold mark and cover then uncover again, or let the lantern restore the attempt. No continuous covering or movement of the device is required."
+      ]
+    },
+    {
+      "id": "ambient-lab",
+      "chapter": 1,
+      "number": 2,
+      "kind": "laboratory",
+      "asset": "ambient-lab.v2.json",
+      "contentHash": "19cee94160c138f571908a43a410f5b14c5b896fe4bc169dba215d5d39599f97",
+      "title": "Lab · Ambient Greenhouse",
+      "summary": "Sample ambient light on a safe terrace, then cross the opened greenhouse.",
+      "briefing": [
+        "Jump onto the flower terrace and stand on the gold mark by its lantern. On supported devices, ambient-light readings start there and the yellow hint shows what to do.",
+        "Let ordinary room light reach the device light sensor. Watch the petals open and hold until the flower is fully lit; its door then stays open. No intense light source is required.",
+        "Native ambient-light sensing is unavailable on iPhone. Camera brightness is a different input, and turning the phone cannot enable this sensor. The yellow hint reports the limitation; this experiment needs supported hardware. Authors can test equivalent light input in the web editor.",
+        "Walk to the next lantern and jump the three-cell gap. A fall restores that lantern with the door still open."
+      ]
+    },
+    {
+      "id": "pressure-lab",
+      "chapter": 1,
+      "number": 3,
+      "kind": "laboratory",
+      "asset": "pressure-lab.v2.json",
+      "contentHash": "f89014550d137cffcabe9030a52e1f50a3f965f4db2863af2f4841a841ad1df7",
+      "title": "Lab · Pressure Lighthouse",
+      "summary": "Sample the local environment once, then balance an island between two shores.",
+      "briefing": [
+        "Stand on the gold mark at the pressure lantern. Keep the phone still while real air-pressure readings settle; tap the yellow hint if access is needed. The island responds directly in the running game.",
+        "The measured environment value works against the island's fixed ballast. While the island rises, step off the gold mark when its top is about two tiles above the starting shore; leaving the mark stops its movement. There is no separate sampling page or ballast slider on the phone.",
+        "Jump to the stopped island, then jump to the higher shore. A fall restores the lantern and initial island position; return to the gold mark for another attempt.",
+        "Movement depends on actual pressure relative to the authored ballast, so some environments may not raise this island. This lab needs a working barometer; authors can test other environment and ballast values in the web editor.",
+        "Pressure is an environmental reading, not a small hand-height measurement. Do not squeeze the device, climb stairs or travel for this experiment."
+      ]
+    },
+    {
+      "id": "region-lab",
+      "chapter": 1,
+      "number": 4,
+      "kind": "laboratory",
+      "asset": "region-lab.v2.json",
+      "contentHash": "9694557adafe2b545d68b2f30903814b4bf5c7637b5231b71a5d7326a6cf26ea",
+      "title": "Lab · Region Star Map",
+      "summary": "Choose a local star chart and open an equally difficult optional route.",
+      "briefing": [
+        "Stand on the gold mark at the first lantern. If location access is needed, tap the yellow hint to allow a single coarse region reading while the game remains open. You can decline; without a usable reading, this native experiment stays inactive.",
+        "Watch the chart stars connect and the linked door open directly in the world. Any valid region forms an equally difficult route. No travel or background tracking is needed; coordinates never enter the level or replay.",
+        "Jump the single block, then start the next jump before the thorn to reach the thin star ledge and exit. Authors can test manual seeds in the web editor without location access."
+      ]
+    }
+  ]
+}

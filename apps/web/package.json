@@ -10,9 +10,18 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:desktop-playtest": "bash ../../scripts/build-desktop-playtest.sh",
+    "test:desktop-playtest": "bash ../../scripts/build-desktop-playtest.sh --test",
+    "predev": "npm run build --workspace @journalocracy/contracts && npm run build:desktop-playtest",
+    "pretypecheck": "npm run build --workspace @journalocracy/contracts",
+    "pretest": "npm run build --workspace @journalocracy/contracts",
+    "prebuild": "npm run build --workspace @journalocracy/contracts && npm run build:desktop-playtest",
+    "pretest:watch": "npm run build --workspace @journalocracy/contracts"
   },
   "dependencies": {
+    "@journalocracy/contracts": "^0.0.0",
+    "qrcode": "1.5.4",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"
   },
@@ -21,6 +30,7 @@
     "@testing-library/jest-dom": "7.0.1",
     "@testing-library/react": "16.3.3",
     "@types/node": "^24.13.3",
+    "@types/qrcode": "1.5.6",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
     "@vitejs/plugin-react": "^6.1.0",
@@ -29,6 +39,7 @@
     "eslint-plugin-react-refresh": "^0.5.4",
     "globals": "^17.11.0",
     "jsdom": "30.0.1",
+    "jsqr": "1.4.0",
     "typescript": "6.0.2",
     "typescript-eslint": "^8.67.0",
     "vite": "^8.2.2",

@@ -1,0 +1,1607 @@
+{
+  "host": "Version 15.7.5 (Build 24G624)",
+  "dart": "3.13.2 (stable) (Tue Aug 25 01:01:12 2026 -0700) on \"macos_arm64\"",
+  "measurementScope": "Flutter test process on this Mac; warmed picture recording and toImage raster/readback only. Excludes PNG encoding, disk I/O, UI composition, native sensor acquisition and physical-phone performance. These are not frame-rate measurements.",
+  "sources": {
+    "lib/gameplay/flame/level_paper_scene.dart": "91045498ae244424ba4a2662d9d6bd6606d00b2d8d295f3e82e8f64cc87cfb5f",
+    "lib/gameplay/flame/paper_mechanisms.dart": "8d9824a5e72daf3605a9148ae4287ec4302d00ec9fbf5c185b5c620b460844a5",
+    "lib/gameplay/flame/paper_hazards.dart": "2b22e311380429b29e7979537d62067921868a2205af356304b9698c17f8a404",
+    "lib/presentation/paper_pack.generated.dart": "aefef6245c62c120149b36b89e943fa4f2c75062f3513519452f54b4e395c683",
+    "tool/verify_paper_runtime.dart": "58520cefe48359eda9f633aa47eed45650c869bf24d2f0b9b92d2e1f524b14b5"
+  },
+  "routes": [
+    {
+      "id": "firstlight-quay",
+      "mapHash": "1fe3df7a6606daa8cd5f2e61064762c23f8996864b769ded40a47516d631c05f",
+      "ticks": 531,
+      "deaths": 0,
+      "transitions": [
+        {
+          "tick": 121,
+          "sprite": "traveller-idle-1"
+        },
+        {
+          "tick": 122,
+          "sprite": "traveller-run-0"
+        },
+        {
+          "tick": 221,
+          "sprite": "traveller-jump-0"
+        },
+        {
+          "tick": 263,
+          "sprite": "traveller-fall-0"
+        },
+        {
+          "tick": 304,
+          "sprite": "traveller-landing-0"
+        },
+        {
+          "tick": 306,
+          "sprite": "traveller-jump-0"
+        },
+        {
+          "tick": 348,
+          "sprite": "traveller-fall-0"
+        },
+        {
+          "tick": 371,
+          "sprite": "traveller-landing-0"
+        },
+        {
+          "tick": 384,
+          "sprite": "traveller-fall-0"
+        },
+        {
+          "tick": 418,
+          "sprite": "traveller-landing-0"
+        },
+        {
+          "tick": 435,
+          "sprite": "traveller-run-1"
+        },
+        {
+          "tick": 454,
+          "sprite": "traveller-jump-0"
+        },
+        {
+          "tick": 496,
+          "sprite": "traveller-fall-0"
+        },
+        {
+          "tick": 519,
+          "sprite": "traveller-landing-0"
+        },
+        {
+          "tick": 529,
+          "sprite": "traveller-jump-0"
+        },
+        {
+          "tick": 571,
+          "sprite": "traveller-fall-0"
+        },
+        {
+          "tick": 625,
+          "sprite": "traveller-landing-0"
+        },
+        {
+          "tick": 642,
+          "sprite": "traveller-run-4"
+        },
+        {
+          "tick": 651,
+          "sprite": "traveller-finish-0"
+        }
+      ]
+    },
+    {
+      "id": "sway-channel",
+      "mapHash": "f25b370edab9a112d5af5b43ead63a0388ef2bdbe7c5450cb9ca0b8d2883b97f",
+      "ticks": 634,
+      "deaths": 0,
+      "transitions": [
+        {
+          "tick": 121,
+          "sprite": "traveller-idle-1"
+        },
+        {
+          "tick": 122,
+          "sprite": "traveller-run-0"
+        },
+        {
+          "tick": 275,
+          "sprite": "traveller-idle-1"
+        },
+        {
+          "tick": 367,
+          "sprite": "traveller-run-0"
+        },
+        {
+          "tick": 409,
+          "sprite": "traveller-jump-0"
+        },
+        {
+          "tick": 451,
+          "sprite": "traveller-fall-0"
+        },
+        {
+          "tick": 492,
+          "sprite": "traveller-landing-0"
+        },
+        {
+          "tick": 509,
+          "sprite": "traveller-run-2"
+        },
+        {
+          "tick": 524,
+          "sprite": "traveller-jump-0"
+        },
+        {
+          "tick": 566,
+          "sprite": "traveller-fall-0"
+        },
+        {
+          "tick": 607,
+          "sprite": "traveller-landing-0"
+        },
+        {
+          "tick": 624,
+          "sprite": "traveller-run-2"
+        },
+        {
+          "tick": 754,
+          "sprite": "traveller-finish-0"
+        }
+      ]
+    },
+    {
+      "id": "prism-crossing",
+      "mapHash": "ec733d39aa0b13e8cd640f7a357a39fe1d0c8361d87382d87c22b35b5269a350",
+      "ticks": 925,
+      "deaths": 0,
+      "transitions": [
+        {
+          "tick": 121,
+          "sprite": "traveller-idle-1"
+        },
+        {
+          "tick": 122,
+          "sprite": "traveller-run-0"
+        },
+        {
+          "tick": 178,
+          "sprite": "traveller-idle-0"
+        },
+        {
+          "tick": 389,
+          "sprite": "traveller-run-2"
+        },
+        {
+          "tick": 540,
+          "sprite": "traveller-idle-1"
+        },
+        {
+          "tick": 681,
+          "sprite": "traveller-run-2"
+        },
+        {
+          "tick": 968,
+          "sprite": "traveller-jump-0"
+        },
+        {
+          "tick": 1010,
+          "sprite": "traveller-fall-0"
+        },
+        {
+          "tick": 1033,
+          "sprite": "traveller-landing-0"
+        },
+        {
+          "tick": 1045,
+          "sprite": "traveller-finish-0"
+        }
+      ]
+    }
+  ],
+  "animationFrames": [
+    "traveller-death-0",
+    "traveller-death-1",
+    "traveller-death-2",
+    "traveller-fall-0",
+    "traveller-finish-0",
+    "traveller-finish-1",
+    "traveller-finish-2",
+    "traveller-idle-0",
+    "traveller-idle-1",
+    "traveller-jump-0",
+    "traveller-landing-0",
+    "traveller-landing-1",
+    "traveller-run-0",
+    "traveller-run-1",
+    "traveller-run-2",
+    "traveller-run-3",
+    "traveller-run-4",
+    "traveller-run-5"
+  ],
+  "captures": [
+    {
+      "file": "frame-traveller-landing-0.png",
+      "mode": "actual-state-crop-3x",
+      "mapHash": "1fe3df7a6606daa8cd5f2e61064762c23f8996864b769ded40a47516d631c05f",
+      "tick": 1,
+      "phase": "playing",
+      "deaths": 0,
+      "travellerSprite": "traveller-landing-0",
+      "player": {
+        "x": 80.0,
+        "y": 498.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        0.0,
+        144.0
+      ],
+      "mechanisms": [],
+      "checkpoints": [
+        false
+      ]
+    },
+    {
+      "file": "frame-traveller-landing-1.png",
+      "mode": "actual-state-crop-3x",
+      "mapHash": "1fe3df7a6606daa8cd5f2e61064762c23f8996864b769ded40a47516d631c05f",
+      "tick": 11,
+      "phase": "playing",
+      "deaths": 0,
+      "travellerSprite": "traveller-landing-1",
+      "player": {
+        "x": 80.0,
+        "y": 498.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        0.0,
+        144.0
+      ],
+      "mechanisms": [],
+      "checkpoints": [
+        false
+      ]
+    },
+    {
+      "file": "frame-traveller-idle-0.png",
+      "mode": "actual-state-crop-3x",
+      "mapHash": "1fe3df7a6606daa8cd5f2e61064762c23f8996864b769ded40a47516d631c05f",
+      "tick": 18,
+      "phase": "playing",
+      "deaths": 0,
+      "travellerSprite": "traveller-idle-0",
+      "player": {
+        "x": 80.0,
+        "y": 498.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        0.0,
+        144.0
+      ],
+      "mechanisms": [],
+      "checkpoints": [
+        false
+      ]
+    },
+    {
+      "file": "frame-traveller-idle-1.png",
+      "mode": "actual-state-crop-3x",
+      "mapHash": "1fe3df7a6606daa8cd5f2e61064762c23f8996864b769ded40a47516d631c05f",
+      "tick": 75,
+      "phase": "playing",
+      "deaths": 0,
+      "travellerSprite": "traveller-idle-1",
+      "player": {
+        "x": 80.0,
+        "y": 498.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        0.0,
+        144.0
+      ],
+      "mechanisms": [],
+      "checkpoints": [
+        false
+      ]
+    },
+    {
+      "file": "firstlight-quay-start.png",
+      "mode": "actual-follow-camera",
+      "mapHash": "1fe3df7a6606daa8cd5f2e61064762c23f8996864b769ded40a47516d631c05f",
+      "tick": 120,
+      "phase": "playing",
+      "deaths": 0,
+      "travellerSprite": "traveller-idle-1",
+      "player": {
+        "x": 80.0,
+        "y": 498.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        0.0,
+        144.0
+      ],
+      "mechanisms": [],
+      "checkpoints": [
+        false
+      ]
+    },
+    {
+      "file": "firstlight-quay-overview.png",
+      "mode": "full-map-renderer-inspection",
+      "mapHash": "1fe3df7a6606daa8cd5f2e61064762c23f8996864b769ded40a47516d631c05f",
+      "tick": 120,
+      "phase": "playing",
+      "deaths": 0,
+      "travellerSprite": "traveller-landing-0",
+      "player": {
+        "x": 80.0,
+        "y": 498.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        0.0,
+        144.0
+      ],
+      "mechanisms": [],
+      "checkpoints": [
+        false
+      ]
+    },
+    {
+      "file": "frame-traveller-run-0.png",
+      "mode": "actual-state-crop-3x",
+      "mapHash": "1fe3df7a6606daa8cd5f2e61064762c23f8996864b769ded40a47516d631c05f",
+      "tick": 122,
+      "phase": "playing",
+      "deaths": 0,
+      "travellerSprite": "traveller-run-0",
+      "player": {
+        "x": 80.23611111111111,
+        "y": 498.0,
+        "vx": 20.833333333333336,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        0.0,
+        144.0
+      ],
+      "mechanisms": [],
+      "checkpoints": [
+        false
+      ]
+    },
+    {
+      "file": "frame-traveller-run-1.png",
+      "mode": "actual-state-crop-3x",
+      "mapHash": "1fe3df7a6606daa8cd5f2e61064762c23f8996864b769ded40a47516d631c05f",
+      "tick": 131,
+      "phase": "playing",
+      "deaths": 0,
+      "travellerSprite": "traveller-run-1",
+      "player": {
+        "x": 86.79861111111111,
+        "y": 498.0,
+        "vx": 140.83333333333331,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        0.0,
+        144.0
+      ],
+      "mechanisms": [],
+      "checkpoints": [
+        false
+      ]
+    },
+    {
+      "file": "frame-traveller-run-2.png",
+      "mode": "actual-state-crop-3x",
+      "mapHash": "1fe3df7a6606daa8cd5f2e61064762c23f8996864b769ded40a47516d631c05f",
+      "tick": 141,
+      "phase": "playing",
+      "deaths": 0,
+      "travellerSprite": "traveller-run-2",
+      "player": {
+        "x": 102.18611111111107,
+        "y": 498.0,
+        "vx": 192.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        0.0,
+        144.0
+      ],
+      "mechanisms": [],
+      "checkpoints": [
+        false
+      ]
+    },
+    {
+      "file": "frame-traveller-run-3.png",
+      "mode": "actual-state-crop-3x",
+      "mapHash": "1fe3df7a6606daa8cd5f2e61064762c23f8996864b769ded40a47516d631c05f",
+      "tick": 151,
+      "phase": "playing",
+      "deaths": 0,
+      "travellerSprite": "traveller-run-3",
+      "player": {
+        "x": 118.18611111111102,
+        "y": 498.0,
+        "vx": 192.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        0.0,
+        144.0
+      ],
+      "mechanisms": [],
+      "checkpoints": [
+        false
+      ]
+    },
+    {
+      "file": "frame-traveller-run-4.png",
+      "mode": "actual-state-crop-3x",
+      "mapHash": "1fe3df7a6606daa8cd5f2e61064762c23f8996864b769ded40a47516d631c05f",
+      "tick": 161,
+      "phase": "playing",
+      "deaths": 0,
+      "travellerSprite": "traveller-run-4",
+      "player": {
+        "x": 134.18611111111096,
+        "y": 498.0,
+        "vx": 192.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        0.0,
+        144.0
+      ],
+      "mechanisms": [],
+      "checkpoints": [
+        false
+      ]
+    },
+    {
+      "file": "frame-traveller-run-5.png",
+      "mode": "actual-state-crop-3x",
+      "mapHash": "1fe3df7a6606daa8cd5f2e61064762c23f8996864b769ded40a47516d631c05f",
+      "tick": 171,
+      "phase": "playing",
+      "deaths": 0,
+      "travellerSprite": "traveller-run-5",
+      "player": {
+        "x": 150.1861111111109,
+        "y": 498.0,
+        "vx": 192.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        0.0,
+        144.0
+      ],
+      "mechanisms": [],
+      "checkpoints": [
+        false
+      ]
+    },
+    {
+      "file": "frame-traveller-jump-0.png",
+      "mode": "actual-state-crop-3x",
+      "mapHash": "1fe3df7a6606daa8cd5f2e61064762c23f8996864b769ded40a47516d631c05f",
+      "tick": 221,
+      "phase": "playing",
+      "deaths": 0,
+      "travellerSprite": "traveller-jump-0",
+      "player": {
+        "x": 230.18611111111062,
+        "y": 493.5733333333333,
+        "vx": 192.0,
+        "vy": -531.2,
+        "grounded": false
+      },
+      "camera": [
+        0.0,
+        144.0
+      ],
+      "mechanisms": [],
+      "checkpoints": [
+        false
+      ]
+    },
+    {
+      "file": "frame-traveller-fall-0.png",
+      "mode": "actual-state-crop-3x",
+      "mapHash": "1fe3df7a6606daa8cd5f2e61064762c23f8996864b769ded40a47516d631c05f",
+      "tick": 263,
+      "phase": "playing",
+      "deaths": 0,
+      "travellerSprite": "traveller-fall-0",
+      "player": {
+        "x": 297.3861111111111,
+        "y": 403.97333333333336,
+        "vx": 192.0,
+        "vy": 6.400000000000233,
+        "grounded": false
+      },
+      "camera": [
+        0.0,
+        144.0
+      ],
+      "mechanisms": [],
+      "checkpoints": [
+        false
+      ]
+    },
+    {
+      "file": "firstlight-quay-lit-checkpoint.png",
+      "mode": "actual-follow-camera",
+      "mapHash": "1fe3df7a6606daa8cd5f2e61064762c23f8996864b769ded40a47516d631c05f",
+      "tick": 421,
+      "phase": "playing",
+      "deaths": 0,
+      "travellerSprite": "traveller-landing-0",
+      "player": {
+        "x": 550.1861111111147,
+        "y": 498.0,
+        "vx": 192.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        186.3809814453125,
+        144.0
+      ],
+      "mechanisms": [],
+      "checkpoints": [
+        true
+      ]
+    },
+    {
+      "file": "frame-traveller-finish-0.png",
+      "mode": "actual-state-crop-3x",
+      "mapHash": "1fe3df7a6606daa8cd5f2e61064762c23f8996864b769ded40a47516d631c05f",
+      "tick": 651,
+      "phase": "completed",
+      "deaths": 0,
+      "travellerSprite": "traveller-finish-0",
+      "player": {
+        "x": 918.1861111111199,
+        "y": 498.0,
+        "vx": 192.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        256.0,
+        144.0
+      ],
+      "mechanisms": [],
+      "checkpoints": [
+        true
+      ]
+    },
+    {
+      "file": "firstlight-quay-finish-right-edge.png",
+      "mode": "actual-follow-camera",
+      "mapHash": "1fe3df7a6606daa8cd5f2e61064762c23f8996864b769ded40a47516d631c05f",
+      "tick": 651,
+      "phase": "completed",
+      "deaths": 0,
+      "travellerSprite": "traveller-finish-0",
+      "player": {
+        "x": 918.1861111111199,
+        "y": 498.0,
+        "vx": 192.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        256.0,
+        144.0
+      ],
+      "mechanisms": [],
+      "checkpoints": [
+        true
+      ]
+    },
+    {
+      "file": "frame-traveller-finish-1.png",
+      "mode": "actual-state-crop-3x",
+      "mapHash": "1fe3df7a6606daa8cd5f2e61064762c23f8996864b769ded40a47516d631c05f",
+      "tick": 651,
+      "phase": "completed",
+      "deaths": 0,
+      "travellerSprite": "traveller-finish-1",
+      "player": {
+        "x": 918.1861111111199,
+        "y": 498.0,
+        "vx": 192.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        256.0,
+        144.0
+      ],
+      "mechanisms": [],
+      "checkpoints": [
+        true
+      ]
+    },
+    {
+      "file": "frame-traveller-finish-2.png",
+      "mode": "actual-state-crop-3x",
+      "mapHash": "1fe3df7a6606daa8cd5f2e61064762c23f8996864b769ded40a47516d631c05f",
+      "tick": 651,
+      "phase": "completed",
+      "deaths": 0,
+      "travellerSprite": "traveller-finish-2",
+      "player": {
+        "x": 918.1861111111199,
+        "y": 498.0,
+        "vx": 192.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        256.0,
+        144.0
+      ],
+      "mechanisms": [],
+      "checkpoints": [
+        true
+      ]
+    },
+    {
+      "file": "firstlight-death-at-mounted-spike.png",
+      "mode": "actual-follow-camera",
+      "mapHash": "1fe3df7a6606daa8cd5f2e61064762c23f8996864b769ded40a47516d631c05f",
+      "tick": 1006,
+      "phase": "respawning",
+      "deaths": 1,
+      "travellerSprite": "traveller-death-0",
+      "player": {
+        "x": 636.5861111111159,
+        "y": 498.0,
+        "vx": 192.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        256.0,
+        144.0
+      ],
+      "mechanisms": [],
+      "checkpoints": [
+        true
+      ]
+    },
+    {
+      "file": "frame-traveller-death-0.png",
+      "mode": "actual-state-crop-3x",
+      "mapHash": "1fe3df7a6606daa8cd5f2e61064762c23f8996864b769ded40a47516d631c05f",
+      "tick": 1006,
+      "phase": "respawning",
+      "deaths": 1,
+      "travellerSprite": "traveller-death-0",
+      "player": {
+        "x": 636.5861111111159,
+        "y": 498.0,
+        "vx": 192.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        256.0,
+        144.0
+      ],
+      "mechanisms": [],
+      "checkpoints": [
+        true
+      ]
+    },
+    {
+      "file": "frame-traveller-death-1.png",
+      "mode": "actual-state-crop-3x",
+      "mapHash": "1fe3df7a6606daa8cd5f2e61064762c23f8996864b769ded40a47516d631c05f",
+      "tick": 1016,
+      "phase": "respawning",
+      "deaths": 1,
+      "travellerSprite": "traveller-death-1",
+      "player": {
+        "x": 636.5861111111159,
+        "y": 498.0,
+        "vx": 192.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        256.0,
+        144.0
+      ],
+      "mechanisms": [],
+      "checkpoints": [
+        true
+      ]
+    },
+    {
+      "file": "frame-traveller-death-2.png",
+      "mode": "actual-state-crop-3x",
+      "mapHash": "1fe3df7a6606daa8cd5f2e61064762c23f8996864b769ded40a47516d631c05f",
+      "tick": 1026,
+      "phase": "respawning",
+      "deaths": 1,
+      "travellerSprite": "traveller-death-2",
+      "player": {
+        "x": 636.5861111111159,
+        "y": 498.0,
+        "vx": 192.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        256.0,
+        144.0
+      ],
+      "mechanisms": [],
+      "checkpoints": [
+        true
+      ]
+    },
+    {
+      "file": "firstlight-checkpoint-recovery.png",
+      "mode": "actual-follow-camera",
+      "mapHash": "1fe3df7a6606daa8cd5f2e61064762c23f8996864b769ded40a47516d631c05f",
+      "tick": 1086,
+      "phase": "playing",
+      "deaths": 1,
+      "travellerSprite": "traveller-idle-1",
+      "player": {
+        "x": 560.0,
+        "y": 498.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        256.0,
+        144.0
+      ],
+      "mechanisms": [],
+      "checkpoints": [
+        true
+      ]
+    },
+    {
+      "file": "firstlight-quay-top-left-camera-probe.png",
+      "mode": "explicit-camera-boundary-probe",
+      "mapHash": "1fe3df7a6606daa8cd5f2e61064762c23f8996864b769ded40a47516d631c05f",
+      "tick": 1086,
+      "phase": "playing",
+      "deaths": 1,
+      "travellerSprite": "traveller-idle-1",
+      "player": {
+        "x": 560.0,
+        "y": 498.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        0.0,
+        0.0
+      ],
+      "mechanisms": [],
+      "checkpoints": [
+        true
+      ]
+    },
+    {
+      "file": "firstlight-quay-top-right-camera-probe.png",
+      "mode": "explicit-camera-boundary-probe",
+      "mapHash": "1fe3df7a6606daa8cd5f2e61064762c23f8996864b769ded40a47516d631c05f",
+      "tick": 1086,
+      "phase": "playing",
+      "deaths": 1,
+      "travellerSprite": "traveller-idle-1",
+      "player": {
+        "x": 560.0,
+        "y": 498.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        256.0,
+        0.0
+      ],
+      "mechanisms": [],
+      "checkpoints": [
+        true
+      ]
+    },
+    {
+      "file": "sway-channel-start.png",
+      "mode": "actual-follow-camera",
+      "mapHash": "f25b370edab9a112d5af5b43ead63a0388ef2bdbe7c5450cb9ca0b8d2883b97f",
+      "tick": 120,
+      "phase": "playing",
+      "deaths": 0,
+      "travellerSprite": "traveller-idle-1",
+      "player": {
+        "x": 80.0,
+        "y": 498.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        0.0,
+        144.0
+      ],
+      "mechanisms": [
+        {
+          "id": "e-d5ea3906-628c-4222-96a5-828ef3f60611",
+          "kind": "railPlatform",
+          "x": 384.0,
+          "y": 512.0,
+          "active": false,
+          "progress": 0.0
+        }
+      ],
+      "checkpoints": [
+        false
+      ]
+    },
+    {
+      "file": "sway-channel-overview.png",
+      "mode": "full-map-renderer-inspection",
+      "mapHash": "f25b370edab9a112d5af5b43ead63a0388ef2bdbe7c5450cb9ca0b8d2883b97f",
+      "tick": 120,
+      "phase": "playing",
+      "deaths": 0,
+      "travellerSprite": "traveller-landing-0",
+      "player": {
+        "x": 80.0,
+        "y": 498.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        0.0,
+        144.0
+      ],
+      "mechanisms": [
+        {
+          "id": "e-d5ea3906-628c-4222-96a5-828ef3f60611",
+          "kind": "railPlatform",
+          "x": 384.0,
+          "y": 512.0,
+          "active": false,
+          "progress": 0.0
+        }
+      ],
+      "checkpoints": [
+        false
+      ]
+    },
+    {
+      "file": "sway-channel-railPlatform-active.png",
+      "mode": "actual-follow-camera",
+      "mapHash": "f25b370edab9a112d5af5b43ead63a0388ef2bdbe7c5450cb9ca0b8d2883b97f",
+      "tick": 316,
+      "phase": "playing",
+      "deaths": 0,
+      "travellerSprite": "traveller-idle-0",
+      "player": {
+        "x": 308.18333333333334,
+        "y": 498.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        0.0,
+        144.0
+      ],
+      "mechanisms": [
+        {
+          "id": "e-d5ea3906-628c-4222-96a5-828ef3f60611",
+          "kind": "railPlatform",
+          "x": 424.79999999999995,
+          "y": 512.0,
+          "active": true,
+          "progress": 0.2549999999999999
+        }
+      ],
+      "checkpoints": [
+        true
+      ]
+    },
+    {
+      "file": "sway-channel-lit-checkpoint.png",
+      "mode": "actual-follow-camera",
+      "mapHash": "f25b370edab9a112d5af5b43ead63a0388ef2bdbe7c5450cb9ca0b8d2883b97f",
+      "tick": 607,
+      "phase": "playing",
+      "deaths": 0,
+      "travellerSprite": "traveller-landing-0",
+      "player": {
+        "x": 683.0500000000051,
+        "y": 498.0,
+        "vx": 192.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        256.0,
+        144.0
+      ],
+      "mechanisms": [
+        {
+          "id": "e-d5ea3906-628c-4222-96a5-828ef3f60611",
+          "kind": "railPlatform",
+          "x": 463.99999999999983,
+          "y": 512.0,
+          "active": false,
+          "progress": 0.499999999999999
+        }
+      ],
+      "checkpoints": [
+        true
+      ]
+    },
+    {
+      "file": "sway-channel-finish-right-edge.png",
+      "mode": "actual-follow-camera",
+      "mapHash": "f25b370edab9a112d5af5b43ead63a0388ef2bdbe7c5450cb9ca0b8d2883b97f",
+      "tick": 754,
+      "phase": "completed",
+      "deaths": 0,
+      "travellerSprite": "traveller-finish-0",
+      "player": {
+        "x": 918.2500000000084,
+        "y": 498.0,
+        "vx": 192.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        256.0,
+        144.0
+      ],
+      "mechanisms": [
+        {
+          "id": "e-d5ea3906-628c-4222-96a5-828ef3f60611",
+          "kind": "railPlatform",
+          "x": 463.99999999999983,
+          "y": 512.0,
+          "active": false,
+          "progress": 0.499999999999999
+        }
+      ],
+      "checkpoints": [
+        true
+      ]
+    },
+    {
+      "file": "sway-channel-top-left-camera-probe.png",
+      "mode": "explicit-camera-boundary-probe",
+      "mapHash": "f25b370edab9a112d5af5b43ead63a0388ef2bdbe7c5450cb9ca0b8d2883b97f",
+      "tick": 754,
+      "phase": "completed",
+      "deaths": 0,
+      "travellerSprite": "traveller-finish-2",
+      "player": {
+        "x": 918.2500000000084,
+        "y": 498.0,
+        "vx": 192.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        0.0,
+        0.0
+      ],
+      "mechanisms": [
+        {
+          "id": "e-d5ea3906-628c-4222-96a5-828ef3f60611",
+          "kind": "railPlatform",
+          "x": 463.99999999999983,
+          "y": 512.0,
+          "active": false,
+          "progress": 0.499999999999999
+        }
+      ],
+      "checkpoints": [
+        true
+      ]
+    },
+    {
+      "file": "sway-channel-top-right-camera-probe.png",
+      "mode": "explicit-camera-boundary-probe",
+      "mapHash": "f25b370edab9a112d5af5b43ead63a0388ef2bdbe7c5450cb9ca0b8d2883b97f",
+      "tick": 754,
+      "phase": "completed",
+      "deaths": 0,
+      "travellerSprite": "traveller-finish-2",
+      "player": {
+        "x": 918.2500000000084,
+        "y": 498.0,
+        "vx": 192.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        256.0,
+        0.0
+      ],
+      "mechanisms": [
+        {
+          "id": "e-d5ea3906-628c-4222-96a5-828ef3f60611",
+          "kind": "railPlatform",
+          "x": 463.99999999999983,
+          "y": 512.0,
+          "active": false,
+          "progress": 0.499999999999999
+        }
+      ],
+      "checkpoints": [
+        true
+      ]
+    },
+    {
+      "file": "prism-crossing-start.png",
+      "mode": "actual-follow-camera",
+      "mapHash": "ec733d39aa0b13e8cd640f7a357a39fe1d0c8361d87382d87c22b35b5269a350",
+      "tick": 120,
+      "phase": "playing",
+      "deaths": 0,
+      "travellerSprite": "traveller-idle-1",
+      "player": {
+        "x": 80.0,
+        "y": 498.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        0.0,
+        144.0
+      ],
+      "mechanisms": [
+        {
+          "id": "prism",
+          "kind": "prismWheel",
+          "x": 160.0,
+          "y": 480.0,
+          "active": false,
+          "progress": 0.0
+        },
+        {
+          "id": "prism-gate",
+          "kind": "gate",
+          "x": 256.0,
+          "y": 320.0,
+          "active": false,
+          "progress": 0.0
+        },
+        {
+          "id": "steady-bridge",
+          "kind": "stabilityBridge",
+          "x": 448.0,
+          "y": 512.0,
+          "active": false,
+          "progress": 0.0
+        }
+      ],
+      "checkpoints": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "prism-crossing-overview.png",
+      "mode": "full-map-renderer-inspection",
+      "mapHash": "ec733d39aa0b13e8cd640f7a357a39fe1d0c8361d87382d87c22b35b5269a350",
+      "tick": 120,
+      "phase": "playing",
+      "deaths": 0,
+      "travellerSprite": "traveller-landing-0",
+      "player": {
+        "x": 80.0,
+        "y": 498.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        0.0,
+        144.0
+      ],
+      "mechanisms": [
+        {
+          "id": "prism",
+          "kind": "prismWheel",
+          "x": 160.0,
+          "y": 480.0,
+          "active": false,
+          "progress": 0.0
+        },
+        {
+          "id": "prism-gate",
+          "kind": "gate",
+          "x": 256.0,
+          "y": 320.0,
+          "active": false,
+          "progress": 0.0
+        },
+        {
+          "id": "steady-bridge",
+          "kind": "stabilityBridge",
+          "x": 448.0,
+          "y": 512.0,
+          "active": false,
+          "progress": 0.0
+        }
+      ],
+      "checkpoints": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "prism-crossing-gate-active.png",
+      "mode": "actual-follow-camera",
+      "mapHash": "ec733d39aa0b13e8cd640f7a357a39fe1d0c8361d87382d87c22b35b5269a350",
+      "tick": 384,
+      "phase": "playing",
+      "deaths": 0,
+      "travellerSprite": "traveller-idle-1",
+      "player": {
+        "x": 152.98333333333315,
+        "y": 498.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        0.0,
+        144.0
+      ],
+      "mechanisms": [
+        {
+          "id": "prism",
+          "kind": "prismWheel",
+          "x": 160.0,
+          "y": 480.0,
+          "active": true,
+          "progress": 1.0
+        },
+        {
+          "id": "prism-gate",
+          "kind": "gate",
+          "x": 256.0,
+          "y": 320.0,
+          "active": true,
+          "progress": 0.0
+        },
+        {
+          "id": "steady-bridge",
+          "kind": "stabilityBridge",
+          "x": 448.0,
+          "y": 512.0,
+          "active": false,
+          "progress": 0.0
+        }
+      ],
+      "checkpoints": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "prism-crossing-stabilityBridge-active.png",
+      "mode": "actual-follow-camera",
+      "mapHash": "ec733d39aa0b13e8cd640f7a357a39fe1d0c8361d87382d87c22b35b5269a350",
+      "tick": 674,
+      "phase": "playing",
+      "deaths": 0,
+      "travellerSprite": "traveller-idle-0",
+      "player": {
+        "x": 377.0472222222233,
+        "y": 498.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        14.309844970703125,
+        144.0
+      ],
+      "mechanisms": [
+        {
+          "id": "prism",
+          "kind": "prismWheel",
+          "x": 160.0,
+          "y": 480.0,
+          "active": true,
+          "progress": 1.0
+        },
+        {
+          "id": "prism-gate",
+          "kind": "gate",
+          "x": 256.0,
+          "y": 320.0,
+          "active": true,
+          "progress": 0.0
+        },
+        {
+          "id": "steady-bridge",
+          "kind": "stabilityBridge",
+          "x": 448.0,
+          "y": 512.0,
+          "active": true,
+          "progress": 1.0
+        }
+      ],
+      "checkpoints": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "file": "prism-crossing-lit-checkpoint.png",
+      "mode": "actual-follow-camera",
+      "mapHash": "ec733d39aa0b13e8cd640f7a357a39fe1d0c8361d87382d87c22b35b5269a350",
+      "tick": 795,
+      "phase": "playing",
+      "deaths": 0,
+      "travellerSprite": "traveller-run-1",
+      "player": {
+        "x": 550.3138888888922,
+        "y": 498.0,
+        "vx": 192.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        186.50086975097656,
+        144.0
+      ],
+      "mechanisms": [
+        {
+          "id": "prism",
+          "kind": "prismWheel",
+          "x": 160.0,
+          "y": 480.0,
+          "active": true,
+          "progress": 1.0
+        },
+        {
+          "id": "prism-gate",
+          "kind": "gate",
+          "x": 256.0,
+          "y": 320.0,
+          "active": true,
+          "progress": 0.0
+        },
+        {
+          "id": "steady-bridge",
+          "kind": "stabilityBridge",
+          "x": 448.0,
+          "y": 512.0,
+          "active": true,
+          "progress": 0.8319444444444506
+        }
+      ],
+      "checkpoints": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "file": "prism-crossing-finish-right-edge.png",
+      "mode": "actual-follow-camera",
+      "mapHash": "ec733d39aa0b13e8cd640f7a357a39fe1d0c8361d87382d87c22b35b5269a350",
+      "tick": 1045,
+      "phase": "completed",
+      "deaths": 0,
+      "travellerSprite": "traveller-finish-0",
+      "player": {
+        "x": 950.3138888888978,
+        "y": 434.0,
+        "vx": 192.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        256.0,
+        144.0
+      ],
+      "mechanisms": [
+        {
+          "id": "prism",
+          "kind": "prismWheel",
+          "x": 160.0,
+          "y": 480.0,
+          "active": true,
+          "progress": 1.0
+        },
+        {
+          "id": "prism-gate",
+          "kind": "gate",
+          "x": 256.0,
+          "y": 320.0,
+          "active": true,
+          "progress": 0.0
+        },
+        {
+          "id": "steady-bridge",
+          "kind": "stabilityBridge",
+          "x": 448.0,
+          "y": 512.0,
+          "active": true,
+          "progress": 0.4847222222222301
+        }
+      ],
+      "checkpoints": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "file": "prism-crossing-top-left-camera-probe.png",
+      "mode": "explicit-camera-boundary-probe",
+      "mapHash": "ec733d39aa0b13e8cd640f7a357a39fe1d0c8361d87382d87c22b35b5269a350",
+      "tick": 1045,
+      "phase": "completed",
+      "deaths": 0,
+      "travellerSprite": "traveller-finish-2",
+      "player": {
+        "x": 950.3138888888978,
+        "y": 434.0,
+        "vx": 192.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        0.0,
+        0.0
+      ],
+      "mechanisms": [
+        {
+          "id": "prism",
+          "kind": "prismWheel",
+          "x": 160.0,
+          "y": 480.0,
+          "active": true,
+          "progress": 1.0
+        },
+        {
+          "id": "prism-gate",
+          "kind": "gate",
+          "x": 256.0,
+          "y": 320.0,
+          "active": true,
+          "progress": 0.0
+        },
+        {
+          "id": "steady-bridge",
+          "kind": "stabilityBridge",
+          "x": 448.0,
+          "y": 512.0,
+          "active": true,
+          "progress": 0.4847222222222301
+        }
+      ],
+      "checkpoints": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "file": "prism-crossing-top-right-camera-probe.png",
+      "mode": "explicit-camera-boundary-probe",
+      "mapHash": "ec733d39aa0b13e8cd640f7a357a39fe1d0c8361d87382d87c22b35b5269a350",
+      "tick": 1045,
+      "phase": "completed",
+      "deaths": 0,
+      "travellerSprite": "traveller-finish-2",
+      "player": {
+        "x": 950.3138888888978,
+        "y": 434.0,
+        "vx": 192.0,
+        "vy": 0.0,
+        "grounded": true
+      },
+      "camera": [
+        256.0,
+        0.0
+      ],
+      "mechanisms": [
+        {
+          "id": "prism",
+          "kind": "prismWheel",
+          "x": 160.0,
+          "y": 480.0,
+          "active": true,
+          "progress": 1.0
+        },
+        {
+          "id": "prism-gate",
+          "kind": "gate",
+          "x": 256.0,
+          "y": 320.0,
+          "active": true,
+          "progress": 0.0
+        },
+        {
+          "id": "steady-bridge",
+          "kind": "stabilityBridge",
+          "x": 448.0,
+          "y": 512.0,
+          "active": true,
+          "progress": 0.4847222222222301
+        }
+      ],
+      "checkpoints": [
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "drawingCosts": [
+    {
+      "label": "firstlight-quay-finish",
+      "recordingSamples": 120,
+      "rasterSamples": 30,
+      "viewport": [
+        768,
+        432
+      ],
+      "recording": {
+        "medianMs": 0.288,
+        "p95Ms": 8.081,
+        "maxMs": 22.636
+      },
+      "toImageRasterAndReadback": {
+        "medianMs": 3.642,
+        "p95Ms": 13.776,
+        "maxMs": 28.711
+      }
+    },
+    {
+      "label": "sway-channel-railPlatform-active",
+      "recordingSamples": 120,
+      "rasterSamples": 30,
+      "viewport": [
+        768,
+        432
+      ],
+      "recording": {
+        "medianMs": 0.269,
+        "p95Ms": 2.433,
+        "maxMs": 35.931
+      },
+      "toImageRasterAndReadback": {
+        "medianMs": 3.531,
+        "p95Ms": 10.915,
+        "maxMs": 21.969
+      }
+    },
+    {
+      "label": "sway-channel-finish",
+      "recordingSamples": 120,
+      "rasterSamples": 30,
+      "viewport": [
+        768,
+        432
+      ],
+      "recording": {
+        "medianMs": 0.264,
+        "p95Ms": 4.089,
+        "maxMs": 29.974
+      },
+      "toImageRasterAndReadback": {
+        "medianMs": 3.575,
+        "p95Ms": 29.974,
+        "maxMs": 113.393
+      }
+    },
+    {
+      "label": "prism-crossing-gate-active",
+      "recordingSamples": 120,
+      "rasterSamples": 30,
+      "viewport": [
+        768,
+        432
+      ],
+      "recording": {
+        "medianMs": 0.358,
+        "p95Ms": 2.131,
+        "maxMs": 9.756
+      },
+      "toImageRasterAndReadback": {
+        "medianMs": 5.181,
+        "p95Ms": 32.885,
+        "maxMs": 49.495
+      }
+    },
+    {
+      "label": "prism-crossing-stabilityBridge-active",
+      "recordingSamples": 120,
+      "rasterSamples": 30,
+      "viewport": [
+        768,
+        432
+      ],
+      "recording": {
+        "medianMs": 0.165,
+        "p95Ms": 0.619,
+        "maxMs": 1.186
+      },
+      "toImageRasterAndReadback": {
+        "medianMs": 3.41,
+        "p95Ms": 8.442,
+        "maxMs": 29.13
+      }
+    },
+    {
+      "label": "prism-crossing-finish",
+      "recordingSamples": 120,
+      "rasterSamples": 30,
+      "viewport": [
+        768,
+        432
+      ],
+      "recording": {
+        "medianMs": 0.374,
+        "p95Ms": 2.5,
+        "maxMs": 24.987
+      },
+      "toImageRasterAndReadback": {
+        "medianMs": 4.614,
+        "p95Ms": 10.287,
+        "maxMs": 86.733
+      }
+    }
+  ]
+}

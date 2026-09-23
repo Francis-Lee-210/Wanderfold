@@ -1,0 +1,10 @@
+{
+  "ready": 200,
+  "publicGrantMissingPublication": {
+    "status": 404,
+    "code": "PUBLIC_PLAY_UNAVAILABLE"
+  },
+  "anonymousOwnerResults": 401,
+  "publicListStatus": 200,
+  "scope": "Normal loopback service migration/startup and route checks only; no gameplay report was submitted."
+}

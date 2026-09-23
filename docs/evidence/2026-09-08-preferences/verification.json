@@ -1,0 +1,142 @@
+{
+  "milestone": "Persistent player preferences and functional control/camera/sensor/haptic integration",
+  "date": "2026-09-08",
+  "baseCommit": "e2295d70aad10ba07f68c967f69fb8de5a0dcd48",
+  "branch": "feat/swaybound-complete-project",
+  "sdk": {
+    "flutter": "3.47.2",
+    "dart": "3.13.2",
+    "path": "/tmp/journalocracy-flutter-3.47.2"
+  },
+  "sourceSha256": {
+    "apps/mobile/lib/gameplay/flame/level_game.dart": "c8c5b187218b9da6567317a84d961bc3de389fbc815286271de05ae5cc95a7eb",
+    "apps/mobile/lib/gameplay/level_screen.dart": "7c68a8b6897166ed6803c76e32fd5d6e1b6d63d4cdc71d10b811832271039fec",
+    "apps/mobile/lib/gameplay/station_controller.dart": "a4a4685fe634adac7c423c6f6318484844aea97f32865b767aeac45f3cdee43e",
+    "apps/mobile/lib/gameplay/station_page.dart": "983f83ad952fbb27c4b0d576acc654fe4bce4ed2791387046e3a2b89530142f4",
+    "apps/mobile/lib/main.dart": "e8ee062e84f8bc834958dd0250fd38cf73b2c11d76cff5fb0abffb118a99d4d5",
+    "apps/mobile/lib/preferences/player_preferences.dart": "65076d729898766b4c925299b40c4fc7066217f2b9eb1ee25d74d8269c923674",
+    "apps/mobile/lib/preferences/preferences_controller.dart": "13284c449ff19cc4a78b54d18689249c69040cbd909086f160985aaa28c9d542",
+    "apps/mobile/lib/preferences/preferences_page.dart": "2bd7a06062c54d23737ebfa5315ee4696e7ab97d5b46cdf0cd099f72f0f2f86a",
+    "apps/mobile/lib/preferences/preferences_scope.dart": "0cc2d8883478a02f05925acf5778964079187e9f106ea7ea191fc0e5850dc691",
+    "apps/mobile/lib/preferences/preferences_storage.dart": "751c1eed0f3c0dea5ea03e919249bb29c2b6da1d399e294848e8b7698e3f1610",
+    "apps/mobile/lib/sensors/sensor_features.dart": "b2c64058a23769ca631cfa18d9f2f7be824c249287338a5e5aefae7107a2ccb2",
+    "apps/mobile/lib/sensors/sensor_lab_page.dart": "9c06b02a41b5ac06843983fc35bb21f3280c34bee36e761e95409ee78ac7a3b8",
+    "apps/mobile/lib/sensors/sensor_session.dart": "288f32e156e485563ae96cb884d75c22a645d0c97311acecf5e4c90a3566a057",
+    "apps/mobile/test/preferences/motion_preferences_test.dart": "dc8e549d56cb07b3f516ff39c9f03d1021f717e35d5f579c5d4e503896ae5723",
+    "apps/mobile/test/preferences/preferences_test.dart": "bdd23874cbae293342e7c4de9b8bc5d85758aa3ebd3e46216c3ad7e3867db123",
+    "apps/mobile/test/preferences/preferences_widget_test.dart": "77602d052db2e70aa13d8de67fa6d11bd495c01c32cf06c3faf135d4b3e87ff4",
+    "apps/mobile/pubspec.yaml": "70df3fb05e24aeb6767d3662685babb9fbf71368f266b29936ddee735e081747",
+    "apps/mobile/pubspec.lock": "8178b74fc47f81f0de5cac8863a84b1a8c00145b6df4b479c3057433abcbc008"
+  },
+  "cleanSourceRoot": "/tmp/swaybound-preferences-clean.btoe3qwn",
+  "cleanSourceMatches": true,
+  "cleanUsesTrackedSigningBaseline": true,
+  "personalSigningSha256": "2fe6b2c25344c660c1f229837775097e2cb6ca9e04bacbdf7661f15028b061c7",
+  "commands": {
+    "focused": "flutter test test/preferences --reporter expanded",
+    "analysis": "flutter analyze",
+    "fullTests": "flutter test --reporter expanded",
+    "iosBuild": "flutter build ios --simulator --debug",
+    "androidBuild": "env JAVA_HOME='/Applications/Android Studio.app/Contents/jbr/Contents/Home' ANDROID_HOME='/Users/LITC/Library/Android/sdk' flutter build apk --debug",
+    "cleanResolve": "flutter pub get --offline"
+  },
+  "validation": {
+    "focusedTests": 16,
+    "mainFullTests": 259,
+    "cleanFullTests": 259,
+    "mainAnalysisSeconds": 2.8,
+    "cleanAnalysisSeconds": 3.2,
+    "mainIosBuildSeconds": 10.2,
+    "mainAndroidBuildSeconds": 11.0,
+    "cleanIosBuildSeconds": 31.3,
+    "cleanAndroidBuildSeconds": 40.9,
+    "formatFilesUnchanged": 16,
+    "cameraRegressionBefore": {
+      "maximumFeetY": 166,
+      "actualFeetY": 201.4167
+    },
+    "cameraRegressionAfter": "passed: feet remain above large raised controls with reduced following"
+  },
+  "artifactSha256": {
+    "apps/mobile/build/ios/iphonesimulator/Runner.app/Runner": "f638ac651f31bc6a90f0738ca8086a5bc6138d11777775acee1f9ea71c05579f",
+    "apps/mobile/build/ios/iphonesimulator/Runner.app/Info.plist": "1f74eb175dee9c1cb761a9c72a1b6fd429004fa9a5eca6751f3e6298f784c263",
+    "apps/mobile/build/ios/iphonesimulator/Runner.app/Frameworks/App.framework/flutter_assets/kernel_blob.bin": "d97d9826fc52e95e801f0d62752ee7b70c05139b5ec7f8ce956bd7765bdd856d",
+    "apps/mobile/build/app/outputs/flutter-apk/app-debug.apk": "d514ce3382f5a7dbb7ce615c58aa27a0a44ed8f89639545d0e39690c9bd798f1"
+  },
+  "evidenceSha256": {
+    "ios-layout-settings.jpg": "d531b718cad3b5d73c6c864425c9af5a79b4db10a70a1a2d4b5c9086eed658ef",
+    "ios-layout-settings.txt": "534f28eb406794b6af57d31e5f7588037b2ef0e31c15de61ec282fe23d782b4b",
+    "ios-opposite-landscape-layout.jpg": "22a7cefc72648d9b7e93cf5d0850080055657f5aa54a04ef09cf89da6660f574",
+    "ios-opposite-landscape-layout.txt": "018148ee437567ff3119548f20f4eb9599d87c5abe945d25a2d312d661fa5ef6",
+    "ios-reset-return-paused.jpg": "a69af128f1b0c8015367398752e5cc848118d8906d0b47aa6efd6bb1a08f2752",
+    "ios-reset-return-paused.txt": "247a5a98bd9b070e868bf84c6f50548a9f59df1b9d973c1be719b4671d30a399",
+    "ios-restored-controls-completion.jpg": "6c253d66d395052ea3fc2a6478d9141bbc6181f0cd862a23f83a9adac79bbc64",
+    "ios-restored-controls-completion.txt": "14f58501e5310c6d938baf684cdfe66f6aea70fa82c6f654425dc975eded8d47",
+    "ios-restored-game-layout.jpg": "269d3a282d84d7979b67bb39f3a4e83b0dbf9c4192be8d12f8b354af63f0f55b",
+    "ios-restored-game-layout.txt": "7332d29e3c054e0bfa6e2ed89011a34ea66cfd699548165df05a176dd88b52e2",
+    "ios-restored-settings.jpg": "ffbe2fba75118519cb2d0d9ce68fa5fd8a302b197f9b56f6939dd3d3dae809dc",
+    "ios-restored-settings.txt": "b377fb8198daf6c72216a17b8cc50876736ab0ceff288f67307045e22bdc9bfa",
+    "ios-sensor-settings.jpg": "caaf3f7b380ca84c72f084fe62a50efaaadbc603b44cf86ae5bd5dfc8e484169",
+    "ios-sensor-settings.txt": "646effc1193dc9f7ec7e943a37e452fee1b8bff1493edd21713798d2fea910eb"
+  },
+  "ios": {
+    "device": "iPhone 16e",
+    "os": "iOS 26.3",
+    "udid": "AD6D9C31-ED62-4BF8-AE35-FFCE7D839D49",
+    "bundleId": "nz.ac.auckland.cs734.swaybound",
+    "initialPid": 34021,
+    "coldRestartPid": 34682,
+    "qaProfileRestoredInUIAndFile": {
+      "schemaVersion": 1,
+      "tapToHold": true,
+      "controlSize": "large",
+      "controlInset": 16,
+      "controlLift": 24,
+      "mirrorControls": true,
+      "reducedMotion": true,
+      "motionSensitivity": 50,
+      "defaultStationInput": "native",
+      "haptics": false
+    },
+    "completion": {
+      "level": "The first fold",
+      "attempts": 1,
+      "elapsedSeconds": 38.4,
+      "input": "Actual mirrored tap-to-hold Right control after restart; elapsed includes inspection time"
+    },
+    "landscapeLayouts": "Notch on right and left observed with large raised mirrored controls",
+    "reset": "Explicit settings dialog restored defaults; same game remained paused on return",
+    "finalStoredDefaults": {
+      "schemaVersion": 1,
+      "tapToHold": false,
+      "controlSize": "standard",
+      "controlInset": 0,
+      "controlLift": 0,
+      "mirrorControls": false,
+      "reducedMotion": false,
+      "motionSensitivity": 100,
+      "defaultStationInput": "equivalent",
+      "haptics": true
+    },
+    "uiProvider": "CUA",
+    "axLimit": "After scrolling near the bottom during reset, native AX omitted Flutter descendants. Reset/return were visually inspected; reset AX file only contains Simulator chrome."
+  },
+  "android": {
+    "serial": "emulator-5554",
+    "avd": "Swaybound_API_36",
+    "image": "AOSP API 36 ARM64",
+    "package": "nz.ac.auckland.cs734.journalocracy_mobile",
+    "install": "Success",
+    "coldLaunch": "Status ok, COLD, MainActivity, 3512 ms",
+    "pid": 2481,
+    "appErrorLog": "Only ashmem deprecated pinning message in inspected last 100 error-level lines",
+    "uiVerified": false
+  },
+  "limits": [
+    "No physical sensor, multitouch comfort or haptic feel validation.",
+    "No Android screen interaction in this milestone.",
+    "The local starter completion is not a new editor snapshot/report acceptance.",
+    "Audio settings, swipe-dash prototype, campaign progression/content, formal artwork/audio and community flows remain ongoing.",
+    "No dependencies/locks, personal signing, remote state or deployment changed."
+  ]
+}

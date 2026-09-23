@@ -24,7 +24,9 @@ jobs:
   checks:
     name: CI checks
     if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
-    runs-on: ubuntu-latest
+    # CI_RUNNER is a temporary repository variable for an explicitly managed
+    # self-hosted runner. Removing it immediately restores GitHub-hosted CI.
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     # A job's timeout is chosen before path detection: all PRs get 10 minutes,
     # including configuration PRs; main and intentional manual runs get 15.
     timeout-minutes: ${{ github.event_name == 'pull_request' && 10 || 15 }}
@@ -37,8 +39,9 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      # Ubuntu includes Node. These dependency-free helpers need no npm install
-      # or setup-node, so docs-only and Mobile-only runs avoid the JS toolchain.
+      # Supported runner images include Node. These dependency-free helpers need
+      # no npm install or setup-node, so docs-only and Mobile-only runs avoid the
+      # JavaScript application toolchain.
       - name: Determine check scope
         id: scope
         run: node .github/scripts/ci-scope.mjs
@@ -75,12 +78,10 @@ jobs:
           npm run typecheck
           npm run test
 
-      - name: Run full JavaScript and TypeScript checks
-        if: steps.scope.outputs.javascript == 'true' && steps.scope.outputs.full == 'true'
-        run: npm run check
-
       - name: Set up Flutter
-        if: steps.scope.outputs.mobile == 'true'
+        # A full Web build compiles the Dart desktop playtest and therefore
+        # needs the pinned Flutter SDK and resolved Mobile package graph too.
+        if: steps.scope.outputs.mobile == 'true' || (steps.scope.outputs.javascript == 'true' && steps.scope.outputs.full == 'true')
         uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.47.2'
@@ -89,15 +90,19 @@ jobs:
           pub-cache-key: flutter-pub-${{ runner.os }}-${{ runner.arch }}-3.47.2-${{ hashFiles('apps/mobile/pubspec.lock') }}
 
       - name: Show Flutter and Dart versions
-        if: steps.scope.outputs.mobile == 'true'
+        if: steps.scope.outputs.mobile == 'true' || (steps.scope.outputs.javascript == 'true' && steps.scope.outputs.full == 'true')
         run: |
           flutter --version
           dart --version
 
       - name: Install Flutter dependencies from the lockfile
-        if: steps.scope.outputs.mobile == 'true'
+        if: steps.scope.outputs.mobile == 'true' || (steps.scope.outputs.javascript == 'true' && steps.scope.outputs.full == 'true')
         working-directory: apps/mobile
         run: flutter pub get --enforce-lockfile
+
+      - name: Run full JavaScript and TypeScript checks
+        if: steps.scope.outputs.javascript == 'true' && steps.scope.outputs.full == 'true'
+        run: npm run check
 
       - name: Analyze Mobile
         if: steps.scope.outputs.mobile == 'true'

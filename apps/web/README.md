@@ -1,15 +1,146 @@
-# Journalocracy Web
+# Swaybound Paper Workshop
 
 This workspace contains the desktop-first React and TypeScript Web application. Vite provides the local development server and production build.
 
-The Foundation currently includes a runnable application shell, ESLint, TypeScript checking, a React Testing Library smoke test, and a production build. Authentication, editor tools, community features, and final visual design are intentionally outside this Foundation PR.
+For first-time setup and the personal-repository trial, start with the [Team Playtest Guide](../../docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#2-try-the-web-sketchbook). It separates the browser sketchbook from the full account/backend route and explains the unverified Windows/WSL setup. The author has not manually tested the Web side; automated and earlier agent-driven browser checks have separate evidence.
 
-Run commands from the repository root:
+The application opens account access and the local stage collection. Registration, verification, password recovery, sessions, project creation/listing, revision saves and archive/restore use the real local API. The Canvas workshop retains its palette, inspector, undo/redo, internal clipboard, JSON import/export and browser recovery. The Phone playtest & results panel creates real immutable snapshots of saved revisions, generates QR/PIN access locally, restores tab-scoped access after authenticated confirmation, and displays version-specific client reports. Mobile playtest entry/results are connected. The Community, Author’s desk and Review table use actual local publication APIs; mobile fixed-public-version entry and owner-visible results are also connected. See the [joint local evidence](../../docs/evidence/2026-09-09-publication-api/README.md) for that milestone's checks and limits.
+
+`EditorModel` provides validated V2 transactions, bounded undo/redo, interpolated brush/line strokes, rectangle/fill/erase, atomic multi-cell placement/movement/deletion, properties, channel bindings, typed signal links, grouped/regional copy/paste and map resizing. `RecoveryStore` provides two local recovery copies through an injected storage adapter; `BrowserDraft` uses an exclusive Web Lock and generation checks to prevent other workshop tabs from silently overwriting a draft. `RemoteDraft` correlates real API acknowledgements through `SaveTracker`, keeps edits made during saves dirty, and preserves conflicting edits. See the [editor engine reference](../../docs/SWAYBOUND_EDITOR_ENGINE.md), [workshop guide](../../docs/SWAYBOUND_WORKSHOP_GUIDE.md) and [account/browser evidence](../../docs/evidence/2026-09-08-account-workshop/README.md).
+
+Use `http://127.0.0.1:5173/` consistently; `localhost` is a different origin. Account drafts have separate owner/project recovery keys. The pre-existing browser sketchbook remains available under its original anonymous key and is never assigned to the signed-in account automatically. Recovery and database-save statuses are separate. Unavailable/full storage and cross-tab conflicts remain explicit; JSON export provides a portable copy. Database save does not imply a completed mobile playtest.
+
+The shared Paper Theatre pack supplies current authoring and runtime visuals. Its final dynamic/performance acceptance remains open. Runtime collision remains independent of these drawings.
+
+The Web workspace explicitly depends on the local contracts workspace. Development, typecheck, test/watch and build commands compile contracts first, so a fresh checkout does not depend on stale `dist` output.
+
+Web development and production builds also compile the shared Dart game core.
+Before these commands, install root npm dependencies with `npm ci`, resolve
+`flutter pub get` in `apps/mobile`, and put the pinned Dart SDK on `PATH` or set
+`SWAYBOUND_FLUTTER_SDK` to Flutter 3.47.2. The build hooks use Bash; native
+PowerShell setup is not supported by those hooks. Run commands from the
+repository root in a prepared macOS/Linux shell:
 
 ```bash
-npm run dev --workspace @journalocracy/web
+npm run dev --workspace @journalocracy/web -- --host 127.0.0.1 --port 5173 --strictPort
 npm run lint --workspace @journalocracy/web
 npm run typecheck --workspace @journalocracy/web
 npm run test --workspace @journalocracy/web
 npm run build --workspace @journalocracy/web
 ```
+
+## Local playtesting
+
+**Play here** opens the current draft directly in the desktop browser, including
+edits not yet saved to the database. It works in both account projects and the
+anonymous sketchbook. A traveller start, exit and valid playable document are
+required. The editor commits focused title/property fields before copying the
+document. Closing the player retains the draft, selection and undo history;
+opening it again copies the latest changes.
+
+Use A/D or Left/Right to move, Space to jump, R to restart, Escape to pause and
+E to focus **Author sensor controls**. W/Up do not jump. This one panel
+offers used stationary sensor channels as explicit equivalent values or pulses
+while the stage keeps running, plus **Stop all sensor input**. Nearby gold
+Marked shores identify the responding mechanisms. The optional **Pause & inspect
+one mechanism** disclosure opens an isolated preview with cancellation and
+**Keep result & play**; only ready results can be kept. It starts collapsed and
+is separate from the ordinary live-input path. Leaving the browser pauses the run, clears held input and
+discards an unconfirmed station. Completion shows attempts, deaths and time
+inside the player. Desktop runs do not save account revisions, publish levels,
+or send mobile playtest reports. Sensor controls are equivalent inputs;
+physical sensor operation still requires a phone. These author controls remain
+in the Web editor after the mobile interface moves to one yellow instruction
+and direct native input from gold activation marks. Manual sliders, dials and
+pulses are not shown in ordinary phone gameplay.
+
+Boarding a sway ferry or tilt elevator reveals live hold-to-tilt controls.
+Neutral input starts automatically on boarding; after the departure-ready
+message, hold left/right for the ferry or forward/up and back/down for the
+elevator. Release returns to neutral without clearing movement keys. Ferries
+require landing on shore and boarding again after docking; elevators require
+neutral at each stop. Leaving the deck, pausing or losing window focus clears
+the input. Vehicle controls use the core's `riddenTransport` support state and
+do not open a station transaction. The bridge exposes `transport` commands and
+the mechanism's docking, activation bounds and lock-age presentation state.
+
+The removable module is `src/desktop-playtest/`. Its only editor connection is
+`<DesktopPlaytest readDocument={...} />` in `Workshop.tsx`. It receives a document
+reader, with no editor model, storage or account access. `session.ts` owns browser
+input/timing, `renderer.ts` owns presentation, and `desktop-runtime/engine.dart`
+adapts the existing Mobile `LevelSimulation`, `MechanismStation` and
+`EquivalentWorldInput`. Movement, collision and mechanisms are not reimplemented
+in TypeScript. `desktop-runtime/main.dart` exposes a JSON command/state bridge;
+each opening creates and disposes its own runtime.
+
+`npm run build:desktop-playtest --workspace @journalocracy/web` compiles the
+bridge using Dart from the pinned Flutter SDK and Mobile's resolved packages.
+Web `predev` and `prebuild` call it automatically. The generated
+`public/desktop-playtest/runtime.js` is ignored and copied into the production
+site by Vite. When shared Dart source changes during an already-running Vite
+session, rerun this build command and reload the browser. CI prepares Flutter
+and resolves Mobile's packages before building Web. No dependency was added.
+
+`npm run test:desktop-playtest --workspace @journalocracy/web` runs the pure Dart
+adapter checks, builds the browser bundle and runs the compiled-JavaScript
+checks against all bundled V2 maps, equivalent station kinds and both live
+vehicle kinds. Normal Web tests cover draft isolation, loading, native keyboard
+controls, hold/release vehicle input, pause/focus and disposal. CI runs both suites.
+
+For browser acceptance, open `/desktop-runtime/browser-check.html` on the Vite
+development server and choose **Run browser checks**. This development-only
+entry mounts the real Workshop with an isolated in-memory draft and holds DOM
+keyboard events across real animation frames. It covers spike/checkpoint goal
+completion, draft/history retention and the North Garden compass crossing.
+**Show locked compass scene** keeps that stage open for visual inspection. The
+entry is not part of the production build. See the [local verification
+record](../../docs/evidence/2026-09-10-desktop-playtest/README.md).
+
+To remove this feature: remove the one import and JSX mount from `Workshop.tsx`,
+delete `src/desktop-playtest/`, `desktop-runtime/`, and
+`scripts/build-desktop-playtest.sh`, remove the desktop build script and its
+`predev`/`prebuild` calls and desktop test script, the generated-output ignore
+rule, and the desktop compiler/setup/test steps in the JavaScript CI job. Clear generated
+`public/desktop-playtest/` before rebuilding. The editor, mobile game and
+QR/PIN playtests remain independent.
+
+### Phone snapshots and results
+
+Save the account map, open **Phone playtest & results**, then create its 24-hour playtest. Unsaved/conflicting edits must be resolved before a new creation. Replacing an active session explicitly revokes only that map’s previous session; historical results stay attached to their original revision. The panel polls visible-session results every five seconds and also provides manual refresh.
+
+`PlaytestApi` validates owner response metadata/report identity. `PlaytestPanelModel` owns one account/map lifetime, serializes actions, and retains an uncertain creation key/revision for an idempotent retry. `AccessVault` stores credentials and pending attempts only in `sessionStorage`, separately from editor recovery; successful owner reads precede restoration. Account changes invalidate live vaults before React disposal so late responses cannot repopulate cleared access. Unavailable tab storage has an explicit volatile-only warning. A creation retry cannot recover a lost server response’s raw QR/PIN; the UI offers an explicit replacement.
+
+`qrcode` 1.5.4 generates the displayed SVG matrix locally with a four-module quiet zone and medium error correction. Test-only `jsqr` 1.4.0 independently decodes rendered pixel fixtures; it is not imported into the application bundle. Sources, licenses and manual evidence are recorded in [the dependency note](../../docs/SWAYBOUND_QR_DEPENDENCIES.md) and [browser evidence](../../docs/evidence/2026-09-08-playtest-web/README.md). A displayed client report is a client claim, not native-hardware or anti-cheat proof.
+
+## Shared Paper Theatre artwork
+
+The canvas shows gold **Marked shores** through its visibility toggle. Select a
+sensor and use **Place Marked shore on map** in the inspector to move only its
+activation area; click the new top-left tile, or nudge it with arrows while the
+placement tool is active. Escape cancels placement. Fixed areas default to 3 × 2
+tiles, with an explicit reset for custom dimensions; imported areas and moving
+boarding areas retain their authored sizes. Numeric fields are bounded by the
+remaining map space. Every completed change uses normal undo/redo.
+
+The canvas uses the same named vector sprites as mobile for terrain, ledges,
+traveller, hazards and mechanisms. Both renderers retain their own tools/camera
+and read world state without owning collision. See the [editable art source and
+regeneration guide](../../art/paper-theatre/README.md). `npm run check:art` at the
+root detects drift between the master, exported SVGs and client constants.
+
+## Local community
+
+Use **Publish** on a saved account draft to choose a public byline and submit a
+fixed revision. The author desk follows pending, approved, rejected and withdrawn
+submissions. `/community` provides anonymous browsing, source/difficulty/search
+filters and hash-checked fixed map previews. Configured independent moderators
+review submissions, inspect reports and manage blocks after a report closes.
+See the [operation and modification guide](../../docs/SWAYBOUND_COMMUNITY_GUIDE.md)
+and [browser evidence](../../docs/evidence/2026-09-09-community-web/README.md).
+
+`community/api.ts` rejects mismatched/public-private response identities before
+use. `async-state.ts` scopes completions to the mounted account/query lifetime.
+`attempt.ts` retains the original submission revision/request/description in
+account/draft-scoped tab storage for explicit uncertain retries. Public version
+links use ordinary navigation; the map preview shares the existing tile renderer.
+No additional runtime or test dependency was introduced.

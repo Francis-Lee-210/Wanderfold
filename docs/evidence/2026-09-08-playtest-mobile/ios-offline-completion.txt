@@ -1,0 +1,39 @@
+Window: "iPhone 16e", App: Simulator.
+0 standard window iPhone 16e – iOS 26.3, Secondary Actions: Raise
+	1 button Action
+	2 button Volume Up
+	3 button Volume Down
+	4 button Sleep/Wake
+	5 container
+		6 text Secondary Actions: Cancel, Description: Paper theatre · newer saved draft
+Attempt 2
+		7 button Description: Exit level, Secondary Actions: Cancel
+		8 button Description: Restart level, Secondary Actions: Cancel
+		9 text Description: Light restored, Secondary Actions: Cancel
+		10 text Description: 2 attempts · 32.9 seconds, Secondary Actions: Cancel
+		11 text Description: Local map · dbccdb317cbe, Secondary Actions: Cancel
+		12 text Description: Playtest revision 5 · dbccdb317cbe, Secondary Actions: Cancel
+		13 text Description: Saved on this device. Could not reach this Mac’s local API. Check the server and retry., Secondary Actions: Cancel
+		14 button Description: Retry sending results, Secondary Actions: Cancel
+		15 button Description: Play again, Secondary Actions: Cancel
+		16 button Description: Return home, Secondary Actions: Cancel
+		17 button Description: Pause level, Secondary Actions: Cancel
+	18 toolbar
+		19 button Home
+		20 button Save Screen
+		21 button Rotate
+	22 close button
+	23 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	24 minimize button
+	25 text iPhone 16e iOS 26.3
+26 menu bar
+	27 Simulator
+	28 File
+	29 Edit
+	30 Device
+	31 I/O
+	32 Features
+	33 Window
+	34 Help
+
+The focused UI element is 0 standard window iPhone 16e – iOS 26.3, Secondary Actions: Raise

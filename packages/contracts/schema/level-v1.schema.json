@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:swaybound:level:v1",
+  "title": "Swaybound legacy playable LevelDocumentV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "dimensions",
+    "terrain",
+    "objects"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "height",
+        "tileSize"
+      ],
+      "properties": {
+        "width": {
+          "const": 32
+        },
+        "height": {
+          "const": 18
+        },
+        "tileSize": {
+          "const": 32
+        }
+      }
+    },
+    "terrain": {
+      "type": "array",
+      "minItems": 576,
+      "maxItems": 576,
+      "items": {
+        "enum": [
+          "empty",
+          "solid",
+          "oneWay"
+        ]
+      }
+    },
+    "objects": {
+      "type": "array",
+      "maxItems": 576,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "x",
+          "y"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "playerSpawn",
+              "goal",
+              "spikeUp",
+              "spikeDown",
+              "spikeLeft",
+              "spikeRight"
+            ]
+          },
+          "x": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 31
+          },
+          "y": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 17
+          }
+        }
+      },
+      "allOf": [
+        {
+          "contains": {
+            "type": "object",
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "const": "playerSpawn"
+              }
+            }
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "type": "object",
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "const": "goal"
+              }
+            }
+          },
+          "minContains": 1,
+          "maxContains": 1
+        }
+      ]
+    }
+  },
+  "$comment": "Runtime validation additionally enforces distinct object cells, spawn/goal versus solid terrain, and a 65536-byte canonical UTF-8 limit. This schema does not prove solvability."
+}

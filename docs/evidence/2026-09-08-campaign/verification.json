@@ -1,0 +1,136 @@
+{
+  "baseCommit": "191c8acad5412f83a80035764ea96ca8db1c6f2c",
+  "branch": "feat/swaybound-complete-project",
+  "goal": "active; full project incomplete",
+  "sourceSha256": {
+    "apps/mobile/lib/main.dart": "dcd3545d2e57b1afb7c2f7676b18edbb71969efb44655cfe3fc1c36213d032f3",
+    "apps/mobile/lib/gameplay/level_screen.dart": "8a7998fde8d70bbd010dc1f39b66d7043d1bb7af83b7fecb01b62c976ff6a0b2",
+    "apps/mobile/pubspec.yaml": "70df3fb05e24aeb6767d3662685babb9fbf71368f266b29936ddee735e081747",
+    "apps/mobile/pubspec.lock": "8178b74fc47f81f0de5cac8863a84b1a8c00145b6df4b479c3057433abcbc008",
+    "apps/mobile/lib/campaign/campaign_controller.dart": "bc5b82232ec3d314196b0d1c0d5095c93dfc10541f52ee472181f70f4ab4950d",
+    "apps/mobile/lib/campaign/campaign_library.dart": "89ceb3d21f3a9d686b753c54a238c97991aec27c10959a7303052622979101ed",
+    "apps/mobile/lib/campaign/campaign_page.dart": "85a23f64f0515c627be075e36d45e91e70776b6f1c2f62b0a45c2957d0591484",
+    "apps/mobile/lib/campaign/campaign_progress.dart": "6d79ef9eea88e8254d1d52cdd1aed2d65b9d44d139c8eb6391d0696d007a1594",
+    "apps/mobile/lib/campaign/campaign_storage.dart": "0ae44ee0d48449fc6bb37c908b5bde10c9e35e33c5a81e19fc83d53fd55656e7",
+    "apps/mobile/test/campaign/campaign_maps_test.dart": "ade48cdeb33423466d1d2adc0d27e6ef2841092797f8e4ccf4110bb46224549f",
+    "apps/mobile/test/campaign/campaign_test.dart": "0ca868c706159180fd0b11618bf2e25ecb753dd5afaa9093af7e308aad54cb3f",
+    "apps/mobile/test/campaign/campaign_widget_test.dart": "f0dcbfaf292ae58fd4f05eda4a2d2acf3ab2d935a9731121bd733fc191686119",
+    "apps/mobile/assets/levels/campaign.json": "95a442acf1e3f42c58f9abd4cc464183389e3c0905d7e27171c363f7488c816d",
+    "apps/mobile/assets/levels/firstlight-quay.v2.json": "93fe8c957b6d9ea1742917cc891e92e2425293e2d211833e5663279b4a732020",
+    "apps/mobile/assets/levels/sway-channel.v2.json": "0340f459e8c7b620b444f6db74026337d202e8398a7df181adba816bf50ca243"
+  },
+  "cleanSourceRoot": "/tmp/swaybound-campaign-clean.ncmyyny8",
+  "cleanSourceMatches": true,
+  "cleanUsesTrackedSigningBaseline": true,
+  "artifactSha256": {
+    "apps/mobile/build/ios/iphonesimulator/Runner.app/Runner": "8d1bbe7c8c6c992be1c668e474774861724f50e9a116f4fcf479001b1df1ac39",
+    "apps/mobile/build/ios/iphonesimulator/Runner.app/Frameworks/App.framework/flutter_assets/kernel_blob.bin": "b28eb529e770203e7e5c342e22d62ceeae394359abfddcd95550b6e0d2cd1420",
+    "apps/mobile/build/app/outputs/flutter-apk/app-debug.apk": "496e5756130be726887775dc6276999b6829755602ffe1f9fffbd6d471550e00"
+  },
+  "personalSigningSha256": "2fe6b2c25344c660c1f229837775097e2cb6ca9e04bacbdf7661f15028b061c7",
+  "results": {
+    "mainTests": 271,
+    "cleanTests": 271,
+    "mainAnalysisSeconds": 2.8,
+    "cleanAnalysisSeconds": 3.5,
+    "mainIosBuildSeconds": 9.7,
+    "cleanIosBuildSeconds": 33.6,
+    "mainAndroidBuildSeconds": 12.0,
+    "cleanAndroidBuildSeconds": 41.6
+  },
+  "campaignManifest": {
+    "schemaVersion": 1,
+    "campaignId": "swaybound",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "The waking shore"
+      },
+      {
+        "number": 2,
+        "title": "The needle gardens"
+      },
+      {
+        "number": 3,
+        "title": "The echo theatre"
+      },
+      {
+        "number": 4,
+        "title": "The homeward light"
+      }
+    ],
+    "levels": [
+      {
+        "id": "firstlight-quay",
+        "chapter": 1,
+        "number": 1,
+        "kind": "story",
+        "asset": "firstlight-quay.v2.json",
+        "contentHash": "1fe3df7a6606daa8cd5f2e61064762c23f8996864b769ded40a47516d631c05f",
+        "title": "1-1 · Firstlight Quay",
+        "summary": "Find your footing, learn the ledges, and light the way.",
+        "briefing": [
+          "Tap or hold Jump while moving. Release sooner for a shorter jump; hold to reach the raised ledges.",
+          "The thin paper ledges let you jump through from below, then catch you as you fall.",
+          "Touch the rest lantern before the red spikes. A fall or a spike sends you back to that lantern; Retry starts the whole room again.",
+          "Use the upper ledge or jump over the spike, then cross the small gap and reach the exit light."
+        ]
+      },
+      {
+        "id": "sway-channel",
+        "chapter": 1,
+        "number": 2,
+        "kind": "story",
+        "asset": "sway-channel.v2.json",
+        "contentHash": "f25b370edab9a112d5af5b43ead63a0388ef2bdbe7c5450cb9ca0b8d2883b97f",
+        "title": "1-2 · Sway Channel",
+        "summary": "Set a paper ferry between the shores, then make the crossing.",
+        "briefing": [
+          "Stop on the marked shore beside the rest lantern. Open Sensor station to adjust the rail while the traveller stays safe.",
+          "Use the touch slider, or choose Native API and explicitly Start to calibrate a comfortable neutral grip. Tilt gently to place the platform near the middle of the channel.",
+          "Keep result stops collection and keeps the platform in place. Jump to the platform, release movement to land, then jump to the far shore.",
+          "If you fall, the lantern restores the earlier checkpoint state. Re-enter the station to position the platform again. Touch input earns exactly the same progress."
+        ]
+      }
+    ]
+  },
+  "ios": {
+    "device": "iPhone 16e",
+    "runtime": "iOS 26.3",
+    "udid": "AD6D9C31-ED62-4BF8-AE35-FFCE7D839D49",
+    "firstPid": 40086,
+    "coldRestartPid": 41795,
+    "observedProgress": {
+      "schemaVersion": 1,
+      "generation": 1,
+      "lastStage": "firstlight-quay",
+      "cleared": []
+    },
+    "interactiveFirstlightCompletion": false,
+    "interactiveSwayChannelCompletion": false,
+    "automatedWidgetCompletionAndNext": true
+  },
+  "android": {
+    "serial": "emulator-5554",
+    "package": "nz.ac.auckland.cs734.journalocracy_mobile",
+    "coldLaunchMs": 6558,
+    "pid": 2605,
+    "uiJourneyVerified": false
+  },
+  "evidenceSha256": {
+    "firstlight-briefing.jpg": "60d79d5363ecaff4f2f14c879b33c759d7fa8546cd97c9bc71220c618d188973",
+    "firstlight-pause-guide.jpg": "5a96df2edab17a80fd617f26bab3fe73586c1edbdafa6b4ae90f95898daa0a07",
+    "firstlight-returned-paused.jpg": "d4ef07efe3dc3edd5528daf222735a501646a92f9a911d68c02e22f710168516",
+    "firstlight-running.jpg": "9942b6a52a15966b5ede029316187cc328ae59ec976b678660bf6e7f71c5949e",
+    "firstlight-workshop-final.jpg": "9fe8955ea4dde284759359883a8d10b014e7c3cae581d52ebc5b62e1860c05a5",
+    "firstlight-workshop-final.txt": "7705cc846fa96145e2d320d58fdc11774ea356e5c0b81ace4be3699b6399ddd9",
+    "firstlight-workshop.jpg": "92199475b4586f0d850c72e4a2e120f9fad5ff1048fb99cb3e225a5d112b1dff",
+    "firstlight-workshop.txt": "a5a506ce11e9995802dc2928c0fce5d88f095c0f052b91b9044fa2790346ed70",
+    "journey-after-cold-restart.jpg": "1cd043f54867ad5b4f23aa89c9e2924ba933075963765337dc1805bad4dae515",
+    "journey-after-cold-restart.txt": "57973505aae68b8773abff945cbc1981cba579e14f660db04b5aad92f5feb1dd",
+    "journey-cards.jpg": "ed55ab44b8af23adb9fcb07cf16b83c1163797d00c04e218bd75bf09afa34aef",
+    "journey-initial.jpg": "9817e917e250a3cf6ae9b53d38f90c641b58ef82e18a79becdf27652dd528cd6",
+    "sway-channel-workshop.jpg": "404b52b7e291c739b1b48ecd382809b4364df79b978321d4ece4a0f42bff6bcf",
+    "sway-channel-workshop.txt": "3b52c088dbaff1b618ecb71b0aafea915cd10ea857395fbc3f4e1ceca808d4f4"
+  }
+}

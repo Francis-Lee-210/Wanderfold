@@ -1,0 +1,26 @@
+{
+  "scope": "Public-play API and shared contract source; mobile client integration remains pending",
+  "contentBaseCommit": "98fe709",
+  "files": {
+    "apps/api/prisma/schema.prisma": "6454b537105012f2c89621f590a1ad267d493430afd4bf85a87361516a335442",
+    "apps/api/prisma/migrations/20260909031500_public_play_results/migration.sql": "6a25820506970f4d033b37bab46816c9da24d8070f8ac46f5771bceb70ae1814",
+    "apps/api/scripts/public-play-http-smoke.mjs": "923d36ebcca459c2c01cff09be8bcee972adf16afb57ff8ddff1fbb19876f016",
+    "apps/api/src/app.ts": "a9471bd1d473dfc98a3cc5d721580330e2f0fbbb8206ddea52771cdd20fdf7af",
+    "apps/api/src/http/routes.ts": "4069922b06a34dfc87e15603b624deac162a415b45cae35f8540f0d1e239855d",
+    "apps/api/src/playtests/store.ts": "38810a77acf232c48d6e4cb2da5440fb753b84f5219c2aaf1ae886f3cb676ea0",
+    "apps/api/src/publishing/input.ts": "2efd8d7f0d36bd759815cddaf5802a4d2c11ff0a1eb39115055f262799e02d06",
+    "apps/api/src/publishing/routes.ts": "e313c0157a5d2025d674c2b96ed35ee5db8c59dec9073c69b7c95bc8935ef7cf",
+    "apps/api/src/services.ts": "d02bc25240ebf6b4283d1af131960ca859dda722e7e94245253e9e3db715c009",
+    "apps/api/src/public-play/store.ts": "eb09976ea2da3ed216a7f190a9258a924bcfcee3527ab432c682d0eaea2ff784",
+    "apps/api/src/public-play/routes.ts": "cb015bd84460e3de80c4be868839ed7ad1a2f056fb42d8775c34bcbd297901a4",
+    "apps/api/src/snapshots/report.ts": "a52158c415b376ea441f26c6a1bc639bd3d6561161955fe5df4d0c3cff8d8312",
+    "apps/api/test/integration/public-play.test.ts": "a97a3eae775f113d4a0752b2bff858f5ca3e5f20a8eb5a2e9f0684f07eecc5e3",
+    "packages/contracts/package.json": "69574b1012c1d20a4337a92989347bc4b78360aac983ecfb296ec606cfa3acac",
+    "packages/contracts/src/index.ts": "2abe80419a8f2b992d3fef2c18693c17b0c2c30a78ba691c32160debf688cdc1",
+    "packages/contracts/src/public-play.ts": "dfd63156c01bf941dac244b9b05dcfcca998e0fa08b7f8bc797bf6b476f2cc85",
+    "packages/contracts/scripts/generate-public-play-fixtures.mjs": "48b3c3c84da9a8838d1aaf9856c1b709f52fb82c148f39c807e1032abd48d97f",
+    "packages/contracts/test/public-play.test.mjs": "752c710febb2a4a8a9110b5e2b9b36422be519c5b2d5750dab7202f5dc815753",
+    "packages/contracts/fixtures/public-play/v1.json": "9314ce3ab288d1a61b24f70f62389f970ea7adcc9302290bb47d789524b53def",
+    "packages/contracts/fixtures/public-play/v2.json": "e956e3747ecf2f916933890aa5ba1d5ff2af8c29075fef1d8ba453c429066518"
+  }
+}

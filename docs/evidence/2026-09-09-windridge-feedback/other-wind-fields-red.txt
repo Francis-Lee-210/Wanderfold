@@ -1,0 +1,23 @@
+00:00 +0: loading /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/windridge_walk_test.dart
+00:00 +0: Later wind stages keep live equivalent wind through their first ledge
+00:00 +0 -1: Later wind stages keep live equivalent wind through their first ledge [E]
+  Expected: empty
+    Actual: [
+              'wind-and-colour wind=800 continuous apexFeet=655.9 landing=768.0',
+              'wind-and-colour wind=1000 continuous apexFeet=651.1 landing=768.0',
+              'homeward-light wind=800 continuous apexFeet=655.9 landing=768.0',
+              'homeward-light wind=1000 continuous apexFeet=651.1 landing=768.0'
+            ]
+  wind-and-colour wind=800 continuous apexFeet=655.9 landing=768.0
+  wind-and-colour wind=1000 continuous apexFeet=651.1 landing=768.0
+  homeward-light wind=800 continuous apexFeet=655.9 landing=768.0
+  homeward-light wind=1000 continuous apexFeet=651.1 landing=768.0
+
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/campaign/windridge_walk_test.dart 133:5        main.<fn>
+
+00:00 +0 -1: Some tests failed.
+
+Failing tests:
+  /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/windridge_walk_test.dart: Later wind stages keep live equivalent wind through their first ledge

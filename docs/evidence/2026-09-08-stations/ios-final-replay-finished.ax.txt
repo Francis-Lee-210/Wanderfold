@@ -1,0 +1,44 @@
+Window: "iPhone 16e", App: Simulator.
+0 standard window iPhone 16e – iOS 26.3, Secondary Actions: Raise
+	1 button Action
+	2 button Volume Up
+	3 button Volume Down
+	4 button Sleep/Wake
+	5 container
+		6 button Description: Back, Secondary Actions: Cancel
+		7 text Description: Sensor station · time paused, Secondary Actions: Cancel
+		8 button Secondary Actions: Cancel, Description: Nearby mechanism
+Region constellation
+		9 button Secondary Actions: Cancel, Description: Input source
+Input replay
+		10 text Description: Region constellation · Coarse region sample, Secondary Actions: Cancel
+		11 text Secondary Actions: Cancel, Description: Choose a constellation using one coarse region reading, a fixture, or the touch control. Stay in place.
+		12 text Value: 100, Secondary Actions: Cancel
+		13 text Description: Active · 100% · seed 904, Secondary Actions: Cancel
+		14 text Description: Replay finished. Keep the result or start again., Secondary Actions: Cancel
+		15 button Description: Start input, Secondary Actions: Cancel
+		16 button Description: Stop input, Secondary Actions: Cancel
+		17 button Description: Keep result & play, Secondary Actions: Cancel
+		18 text Description: Keeping a result gives 3 seconds to regain your grip. Cancel returns to the unchanged room., Secondary Actions: Cancel
+		19 button Description: Copy input replay, Secondary Actions: Cancel
+		20 button Description: Import replay, Secondary Actions: Cancel
+		21 text Description: 23.9 s input clip · up to 60 s, Secondary Actions: Cancel
+	22 toolbar
+		23 button Home
+		24 button Save Screen
+		25 button Rotate
+	26 close button
+	27 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	28 minimize button
+	29 text iPhone 16e iOS 26.3
+30 menu bar
+	31 Simulator
+	32 File
+	33 Edit
+	34 Device
+	35 I/O
+	36 Features
+	37 Window
+	38 Help
+
+The focused UI element is 1 button Action

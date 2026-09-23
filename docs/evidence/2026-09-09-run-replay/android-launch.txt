@@ -1,0 +1,9 @@
+Performing Streamed Install
+Success
+Starting: Intent { cmp=nz.ac.auckland.cs734.journalocracy_mobile/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: nz.ac.auckland.cs734.journalocracy_mobile/.MainActivity
+TotalTime: 4458
+WaitTime: 4484
+Complete

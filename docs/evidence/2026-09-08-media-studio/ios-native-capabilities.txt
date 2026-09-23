@@ -1,0 +1,64 @@
+Window: "iPhone 16e", App: Simulator.
+0 standard window iPhone 16e – iOS 26.3, Secondary Actions: Raise
+	1 button Action
+	2 button Volume Up
+	3 button Volume Down
+	4 button Sleep/Wake
+	5 container
+		6 button Description: Back, Secondary Actions: Cancel
+		7 text Description: Sensor studio · stationary test, Secondary Actions: Cancel
+		8 Group Secondary Actions: Cancel
+		9 button (selected) Description: Native API, Secondary Actions: Cancel
+		10 button Description: Synthetic fixture, Secondary Actions: Cancel
+		11 button Secondary Actions: Cancel, Description: Mechanism signal
+Relative sound level
+		12 text Description: No usable value · quality 0/1000, Secondary Actions: Cancel
+		13 text Description: Relative sound level · permissionRequired, Secondary Actions: Cancel
+		14 text Description: Use a quiet sound or hum. Brief audio stays in memory; nothing is recorded to a file or uploaded., Secondary Actions: Cancel
+		15 button Description: Request microphone access, Secondary Actions: Cancel
+		16 button Description: Start selected source, Secondary Actions: Cancel
+		17 button Description: Stop, Secondary Actions: Cancel
+		18 element Value: 0, Secondary Actions: Cancel
+		19 text Description: Required hardware: microphone, Secondary Actions: Cancel
+		20 text Description: Request microphone access explicitly, then start. Equivalent input is also available., Secondary Actions: Cancel
+		21 text Description: Request access explicitly, then start when ready., Secondary Actions: Cancel
+		22 text Secondary Actions: Cancel, Description: Native API availability does not prove a physical sensor test. Synthetic scenarios use the same calibration code. Raw readings remain in memory.
+		23 text Description: All nine hardware families, Secondary Actions: Cancel, Help: Expanded
+ double tap to collapse
+		24 text Secondary Actions: Cancel, Description: accelerometer: unavailable
+notRequired ·
+		25 text Secondary Actions: Cancel, Description: gyroscope: unavailable
+notRequired ·
+		26 text Secondary Actions: Cancel, Description: magnetometer: unavailable
+notRequired ·
+		27 text Secondary Actions: Cancel, Description: microphone: available
+required · Explicit access and Start are separate. Media stays in memory.
+		28 text Secondary Actions: Cancel, Description: camera: unavailable
+required · Explicit access and Start are separate. Media stays in memory.
+		29 text Secondary Actions: Cancel, Description: proximity: unknown
+notRequired · Checked only when enabled. iOS may darken the screen while near.
+		30 text Secondary Actions: Cancel, Description: ambientLight: unavailable
+restricted · iOS games have no general public ambient-lux stream. Camera brightness is separate.
+		31 text Secondary Actions: Cancel, Description: barometer: unavailable
+required ·
+		32 text Secondary Actions: Cancel, Description: location: unimplemented
+notRequired · Adapter not connected yet.
+	33 toolbar
+		34 button Home
+		35 button Save Screen
+		36 button Rotate
+	37 close button
+	38 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	39 minimize button
+	40 text iPhone 16e iOS 26.3
+41 menu bar
+	42 Simulator
+	43 File
+	44 Edit
+	45 Device
+	46 I/O
+	47 Features
+	48 Window
+	49 Help
+
+The focused UI element is 0 standard window iPhone 16e – iOS 26.3, Secondary Actions: Raise

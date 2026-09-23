@@ -1,0 +1,50 @@
+{
+  "baseCommit": "253d604e768614bd7042b5c5a1db9d1584c80049",
+  "sourceFiles": {
+    "apps/mobile/lib/gameplay/level_screen.dart": "701a5306a8e05547c2dfa51099bfd5d2aa7957bb2ebca03bdc9ccc6fa21629c4",
+    "apps/mobile/lib/gameplay/run_completion.dart": "04ed78469bcb78548f0c01a7c30fbd9c70426c856d02ea81a2c8de99950bea0a",
+    "apps/mobile/lib/gameplay/input/world_input_replay.dart": "4ee20ab44b66a1f03867e30adcdbbd3b27fb5cb3f8d5bc8e4368547c2dea7c9a",
+    "apps/mobile/lib/gameplay/station_controller.dart": "48b639f376ab00eb6499af70b694a104b1e955ab3037b27f139a4b1dacac0c54",
+    "apps/mobile/lib/gameplay/station_page.dart": "f7250f373d941927ac48a9a89740995db243b7723097a23fd728808ab88f02af",
+    "apps/mobile/lib/gameplay/world/level_simulation.dart": "44575e7efb12071d81f63875ddccc28bbc3477b2a5dd0fa274b58fe556ac3f19",
+    "apps/mobile/lib/gameplay/world/mechanism_simulation.dart": "ad87a12bf0df304d9f3e25ba02fa1d74ae51405bc48d075574015bc7d21969a5",
+    "apps/mobile/test/gameplay/station_test.dart": "95f90c6cf7a2e52d8eb9505bd775132dd558358773aa73e451ddb5c487a34674",
+    "apps/mobile/test/gameplay/level_v2_screen_test.dart": "103dd3fa5bd72cb4c70a0e640705c50d7b7d983717064bae86611db1386effc1"
+  },
+  "sourceOnlyCheckout": "/tmp/swaybound-station-clean.263yoipq",
+  "sourceOnlySigning": "Uses tracked project.pbxproj; does not include personal signing changes.",
+  "mainSimulatorPid": 11067,
+  "snapshotId": "585d083d-9602-4d4c-8008-06790edcae02",
+  "mapHash": "29a17fabc4754a7667c5b720dd52d26ae638ce77dee17a5d01aa1f26691fc9d3",
+  "authoredMapFileSha256": "fae913098eefd9393f80d6ec643058f38b2b3b040bd4663c4b504ca4bee0c5cf",
+  "replayTicks": 2874,
+  "replayOrigin": "native metadata from system-simulated Core Location; played input is always replay",
+  "checks": {
+    "main": {
+      "analyze": "pass",
+      "tests": 214,
+      "iosBuildSeconds": 10.3,
+      "androidBuildSeconds": 7.9
+    },
+    "sourceOnly": {
+      "offlinePub": "pass",
+      "analyze": "pass",
+      "tests": 214,
+      "iosBuildSeconds": 10.9,
+      "androidBuildSeconds": 8.0
+    }
+  },
+  "personalProjectSha256": "2fe6b2c25344c660c1f229837775097e2cb6ca9e04bacbdf7661f15028b061c7",
+  "actualCompletion": {
+    "attempts": 1,
+    "displayedSeconds": 26.3,
+    "receivedAt": "2026-09-08 19:02:33 Pacific/Auckland",
+    "movement": "tapHold",
+    "world": {
+      "regionSeed": [
+        "replay"
+      ]
+    },
+    "playtestStatusAfterReview": "revoked"
+  }
+}

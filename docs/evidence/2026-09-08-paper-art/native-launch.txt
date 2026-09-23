@@ -1,0 +1,3 @@
+iOS: simctl install succeeded. Reinstall had already stopped the previous process; a subsequent terminate returned process-not-found. A separate launch succeeded: nz.ac.auckland.cs734.swaybound: 51527. The native UI then loaded all three exact saved snapshots.
+
+Android: adb install -r returned Success. am force-stop then am start -W returned Status: ok; LaunchState: COLD; TotalTime: 3823 ms; WaitTime: 3827 ms. pidof returned 2727. Android visual interaction was not observed in this milestone.

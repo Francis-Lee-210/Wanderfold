@@ -1,0 +1,63 @@
+import { useEffect, useState, useSyncExternalStore } from 'react'
+import type { MutableRefObject } from 'react'
+import { upgradeV1ToV2 } from '@journalocracy/contracts'
+import { PlaytestPanel } from '../playtests/PlaytestPanel'
+import { PublicationPanel } from '../community/PublicationPanel'
+import { Workshop } from '../editor/Workshop'
+import { openBrowserDraft } from '../editor/view/browser-draft'
+import { RemoteDraft } from './remote-draft'
+import { errorMessage, localApi } from './api'
+import type { Account, ServerDraft } from './api'
+
+export type LeaveGuard = MutableRefObject<(() => Promise<boolean>) | null>
+export function ProjectEditor({ account, record, onBack, onOpen, leaveGuardRef, sessionValid }: { account: Account | null; record: ServerDraft | null; onBack: () => void; onOpen: (record: ServerDraft) => void; leaveGuardRef: LeaveGuard; sessionValid: boolean }) {
+  const [remote] = useState(() => account && record ? new RemoteDraft(account.id, record, localApi.forAccount(account.id)) : null)
+  const [draft] = useState(() => remote?.draft ?? openBrowserDraft())
+  const state = useSyncExternalStore(remote?.subscribe ?? (() => () => {}), remote?.getSnapshot ?? (() => null))
+  const [busy, setBusy] = useState(false); const [error, setError] = useState(''); const [discard, setDiscard] = useState(false)
+  const [playtest, setPlaytest] = useState(false)
+  const [publication, setPublication] = useState(false)
+  const [leaveFailed, setLeaveFailed] = useState(false)
+  useEffect(() => remote?.start(), [remote])
+  useEffect(() => { const guard = () => draft.flush(); leaveGuardRef.current = guard; return () => { if (leaveGuardRef.current === guard) leaveGuardRef.current = null } }, [draft, leaveGuardRef])
+  useEffect(() => {
+    const unload = (event: BeforeUnloadEvent) => { if (state?.kind === 'saving') { event.preventDefault(); event.returnValue = '' } }
+    window.addEventListener('beforeunload', unload); return () => window.removeEventListener('beforeunload', unload)
+  }, [state])
+  async function back() {
+    if (await draft.flush()) onBack()
+    else { setLeaveFailed(true); setError('The latest changes are not safely stored in browser recovery. Export JSON before leaving, or explicitly leave without those changes.') }
+  }
+  async function action(work: () => Promise<void>) {
+    if (busy) return
+    setBusy(true); setError('')
+    try { await work() } catch (failure) { setError(errorMessage(failure)) } finally { setBusy(false) }
+  }
+  async function copy() {
+    if (!account || !sessionValid) return
+    // Keep this map open after creating a copy, so edits made before a failed
+    // create are never replaced by an older retried request's document.
+    if (remote) {
+      const result = await remote.saveCopy()
+      setError(`A separate database copy was saved as “${result.title || 'Untitled fold'}” (revision ${result.revision}). Your current editor remains open; find the copy in My stages.`)
+    } else {
+      throw new Error('Return to My stages and create a project, then import your exported sketchbook JSON.')
+    }
+  }
+  return <div className="project-editor" aria-busy={busy}>
+    <div inert={busy || discard || ((playtest || publication) && sessionValid)} className="editor-surface"><Workshop draft={draft} syncStatus={state ? `${state.dirty ? 'Unsaved changes · ' : ''}Database revision ${state.revision}` : undefined} navigation={<div className="project-bar"><button disabled={state?.kind === 'saving'} onClick={() => { void back() }}>← {account ? 'My stages' : 'Account access'}</button><span>{remote ? account?.email : 'Browser-only sketchbook'}</span>{remote && <><span className={`sync-message is-${state?.kind}`} role="status">{state?.text}</span><button disabled={!sessionValid || state?.kind === 'saving' || state?.kind === 'conflict'} className="primary-button" onClick={() => { void remote.save() }}>Save to database</button><button disabled={!sessionValid || state?.kind === 'saving'} onClick={() => { void action(copy) }}>Save a new copy</button><button disabled={!sessionValid || state?.kind === 'saving'} onClick={() => { void draft.flush().then(() => setPlaytest(true)) }}>Phone playtest & results</button><button disabled={!sessionValid || state?.kind === 'saving'} onClick={() => { void draft.flush().then(() => setPublication(true)) }}>Publish</button>{state?.kind === 'conflict' && <button disabled={!sessionValid} onClick={() => setDiscard(true)}>Reload database version</button>}</>}</div>} /></div>
+    {error && <div className="project-message" role="alert"><p>{error}</p>{leaveFailed && <button onClick={onBack}>Leave without saving browser recovery</button>}<button onClick={() => { setError(''); setLeaveFailed(false) }}>Keep editing</button></div>}
+    {playtest && sessionValid && account && remote && state && <PlaytestPanel owner={account.id} draftId={remote.id} sync={state} onClose={() => setPlaytest(false)} />}
+    {publication && sessionValid && account && remote && state && <PublicationPanel owner={account.id} draftId={remote.id} sync={state} onClose={() => setPublication(false)} />}
+    {discard && <div className="decision-backdrop"><section role="dialog" onKeyDown={event => { if (event.key === 'Escape') setDiscard(false) }} aria-modal="true" aria-labelledby="discard-title"><h2 id="discard-title">Replace the open map?</h2><p>Reloading discards this editor’s changes. Export JSON or save a new copy first if you want to keep them.</p><button autoFocus onClick={() => setDiscard(false)}>Keep editing</button><button className="primary-button" disabled={busy} onClick={() => { void action(async () => {
+      if (!remote) return
+      const latest = await localApi.forAccount(remote.owner).get(remote.id)
+      // Suppress only this owner's recovery on an explicit discard. The
+      // replacement is itself written through the normal locked lifecycle.
+      draft.model.replace(latest.document.schemaVersion === 2 ? latest.document : upgradeV1ToV2(latest.document, latest.title))
+      draft.setBaseRevision(latest.revision)
+      if (!await draft.flush()) throw new Error('Another tab or a storage error prevented replacement. Export your copy and close the other tab, then reopen this project.')
+      onOpen(latest)
+    }) }}>Discard changes and reload</button></section></div>}
+  </div>
+}

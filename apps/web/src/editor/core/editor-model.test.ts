@@ -1,0 +1,305 @@
+import { describe, expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { canonicalJson, createLevelV2, validateLevelV2 } from '@journalocracy/contracts'
+import { EditorModel } from './editor-model'
+import { gridLine, gridRectangle } from './grid'
+
+function model() { let next = 0; return new EditorModel(createLevelV2(), () => `test-${++next}`) }
+
+describe('transactional grid editing', () => {
+  it('interpolates a drag into one reversible stroke without no-op history', () => {
+    const editor = model(); const before = canonicalJson(editor.getSnapshot().document)
+    editor.paint([{ x: 4, y: 4 }, { x: 8, y: 4 }], { layer: 'terrain', value: 'solid' })
+    for (let x = 4; x <= 8; x++) expect(editor.getSnapshot().document.terrain[4 * 32 + x]).toBe('solid')
+    expect(editor.getSnapshot().revision).toBe(1)
+    expect(editor.paint([{ x: 4, y: 4 }], { layer: 'terrain', value: 'solid' })).toBe(false)
+    editor.undo(); expect(canonicalJson(editor.getSnapshot().document)).toBe(before)
+    editor.redo(); expect(editor.getSnapshot().document.terrain[4 * 32 + 6]).toBe('solid')
+  })
+  it('rejects a stroke touching a spawn atomically and preserves redo on failure', () => {
+    const editor = model()
+    editor.setTitle('A fold'); editor.undo()
+    const before = editor.getSnapshot()
+    expect(() => editor.paint([{ x: 0, y: 12 }, { x: 3, y: 12 }], { layer: 'terrain', value: 'solid' })).toThrow()
+    expect(editor.getSnapshot()).toBe(before)
+    expect(editor.redo()).toBe(true)
+    expect(editor.getSnapshot().document.title).toBe('A fold')
+  })
+  it('fills a connected decorative region without altering collision or crossing its boundary', () => {
+    const editor = model()
+    editor.paintRectangle({ x: 2, y: 2, width: 5, height: 5 }, { layer: 'back', value: 'cloud' })
+    editor.fill({ x: 3, y: 3 }, { layer: 'back', value: 'star' })
+    const document = editor.getSnapshot().document
+    expect(document.decorations.back.filter(value => value === 'star')).toHaveLength(25)
+    expect(document.decorations.back[0]).toBe('none')
+    expect(document.terrain[3 * 32 + 3]).toBe('empty')
+    editor.undo(); expect(editor.getSnapshot().document.decorations.back[3 * 32 + 3]).toBe('cloud')
+  })
+  it('bounds grid tools and keeps reverse lines/rectangles coherent', () => {
+    expect(gridLine({ x: 2, y: 1 }, { x: 2, y: 4 })).toEqual([{ x: 2, y: 1 }, { x: 2, y: 2 }, { x: 2, y: 3 }, { x: 2, y: 4 }])
+    expect(gridRectangle({ x: 5, y: 7 }, { x: 2, y: 3 })).toEqual({ x: 2, y: 3, width: 4, height: 5 })
+    expect(() => gridLine({ x: 0, y: 0 }, { x: 1e9, y: 0 })).toThrow()
+  })
+})
+
+describe('component and signal commands', () => {
+  it('starts a fixed floor sensor with a standard shore at its feet instead of above the traveller', () => {
+    const editor = model()
+    const id = editor.place('quietCrystal', { x: 8, y: 11 })
+    expect(editor.getSnapshot().document.entities.find(item => item.id === id)?.activation).toEqual({ x: 6, y: 10, width: 3, height: 2 })
+    const before = editor.getSnapshot().document
+    editor.placeMarkedShore(id, { x: 4, y: 8 })
+    expect(editor.getSnapshot().document.entities.find(item => item.id === id)).toMatchObject({ x: 8, y: 11, activation: { x: 4, y: 8, width: 3, height: 2 } })
+    editor.undo()
+    expect(editor.getSnapshot().document).toEqual(before)
+  })
+
+  it('authors and roundtrips a whole compass disc with cardinal choices and shore activation', () => {
+    const editor = model()
+    const id = editor.place('compassBridge', { x: 8, y: 3 })
+    const initial = editor.getSnapshot().document.entities.find(e => e.id === id)!
+    expect(initial).toMatchObject({ width: 8, height: 8, track: [], parameters: { direction: 'north', toleranceDegrees: 30, dwellMs: 1000 } })
+    expect(editor.getSnapshot().document.channels[0].source).toBe('heading')
+    for (const direction of ['north', 'east', 'south', 'west']) editor.parameters(id, { direction })
+    editor.parameters(id, { toleranceDegrees: 40, dwellMs: 1500 })
+    const beforeMove = canonicalJson(editor.getSnapshot().document)
+    editor.move([id], 2, 0)
+    expect(editor.getSnapshot().document.entities.find(e => e.id === id)?.activation?.x).toBe(initial.activation!.x + 2)
+    editor.undo()
+    expect(canonicalJson(editor.getSnapshot().document)).toBe(beforeMove)
+    const saved = editor.getSnapshot()
+    expect(() => editor.parameters(id, { direction: 'diagonal' })).toThrow()
+    expect(editor.getSnapshot()).toBe(saved)
+    expect(() => editor.paint([{ x: 9, y: 4 }], { layer: 'terrain', value: 'solid' })).toThrow()
+    const campaign = JSON.parse(readFileSync('../mobile/assets/levels/north-garden.v2.json', 'utf8'))
+    const imported = new EditorModel(campaign)
+    const reopened = new EditorModel(JSON.parse(canonicalJson(imported.getSnapshot().document)))
+    expect(canonicalJson(reopened.getSnapshot().document)).toBe(canonicalJson(campaign))
+    expect(validateLevelV2(reopened.getSnapshot().document, 'playable')).toEqual([])
+  })
+
+  it('places current spikes and preserves legacy spikes through editing and undo', () => {
+    const document = createLevelV2()
+    const legacy = { id: 'legacy-spike', kind: 'spikeUp' as const, definitionVersion: 1 as const,
+      x: 4, y: 6, width: 1, height: 1, rotation: 0 as const, parameters: {}, binding: null, activation: null, track: [] }
+    const editor = new EditorModel({ ...document, entities: [...document.entities, legacy] }, () => 'new-spike')
+    const id = editor.place('spikeUp', { x: 6, y: 6 })
+    expect(editor.getSnapshot().document.entities.find(entity => entity.id === id)?.definitionVersion).toBe(2)
+    editor.move(['legacy-spike'], 1, 0)
+    expect(editor.getSnapshot().document.entities.find(entity => entity.id === 'legacy-spike')?.definitionVersion).toBe(1)
+    editor.undo()
+    expect(editor.getSnapshot().document.entities.find(entity => entity.id === 'legacy-spike')).toEqual(legacy)
+    expect(validateLevelV2(editor.getSnapshot().document, 'playable')).toEqual([])
+  })
+
+  it('authors quiet crystals with microphone defaults, editable thresholds and ordinary gate links', () => {
+    const editor = model()
+    const quiet = editor.place('quietCrystal', { x: 5, y: 6 })
+    const gate = editor.place('gate', { x: 12, y: 9 })
+    const authored = editor.getSnapshot().document.entities.find(entity => entity.id === quiet)!
+    expect(authored.parameters).toEqual({ threshold: 200, hysteresis: 100, dwellMs: 1000, latch: true })
+    expect(editor.getSnapshot().document.channels).toEqual([{ id: authored.binding, source: 'audioLevel', fallback: 'slider' }])
+    editor.parameters(quiet, { threshold: 150, hysteresis: 50, dwellMs: 800, latch: false })
+    editor.connect({ from: quiet, output: 'active', to: gate, input: 'open' })
+    expect(validateLevelV2(editor.getSnapshot().document, 'playable')).toEqual([])
+    const before = editor.getSnapshot()
+    expect(() => editor.parameters(quiet, { threshold: -1 })).toThrow()
+    expect(editor.getSnapshot()).toBe(before)
+    expect(before.document.entities.find(entity => entity.id === quiet)?.parameters).toEqual({ threshold: 150, hysteresis: 50, dwellMs: 800, latch: false })
+  })
+
+  it('places sensor components with shared channels and moves footprints, tracks and activation together', () => {
+    const editor = model()
+    const first = editor.place('railPlatform', { x: 4, y: 7 })
+    editor.place('railPlatform', { x: 18, y: 7 })
+    expect(editor.getSnapshot().document.channels).toHaveLength(1)
+    const previous = editor.getSnapshot().document.entities.find(entity => entity.id === first)!
+    editor.move([first], 1, -1)
+    const moved = editor.getSnapshot().document.entities.find(entity => entity.id === first)!
+    expect(moved.x).toBe(previous.x + 1)
+    expect(moved.activation!.y).toBe(previous.activation!.y - 1)
+    expect(moved.track[1].x).toBe(previous.track[1].x + 1)
+    editor.undo(); expect(editor.getSnapshot().document.entities.find(entity => entity.id === first)).toEqual(previous)
+    expect(() => editor.move([first], -20, 0)).toThrow()
+  })
+
+  it.each(['ferryPlatform', 'tiltElevator'] as const)('saves %s boarding areas with moved starts and edited tracks', kind => {
+    const editor = model()
+    const id = editor.place(kind, { x: 8, y: 9 })
+    const initial = editor.getSnapshot().document.entities.find(entity => entity.id === id)!
+    expect(initial.activation).toEqual({ x: 8, y: 7, width: 3, height: 2 })
+    expect(editor.getSnapshot().document.channels[0].source).toBe(kind === 'ferryPlatform' ? 'tiltX' : 'tiltY')
+    editor.move([id], 1, 1)
+    const moved = editor.getSnapshot().document.entities.find(entity => entity.id === id)!
+    expect(moved.activation).toEqual({ x: 9, y: 8, width: 3, height: 2 })
+    expect(moved.track).toEqual(initial.track.map(point => ({ x: point.x + 1, y: point.y + 1 })))
+    const axis = kind === 'ferryPlatform' ? 'x' : 'y'
+    const first = { ...moved.track[0], [axis]: moved.track[0][axis] + 1 }
+    editor.editEntity(id, { track: [first, ...moved.track.slice(1)] })
+    const edited = editor.getSnapshot().document.entities.find(entity => entity.id === id)!
+    expect({ x: edited.x, y: edited.y }).toEqual(first)
+    expect(edited.activation![axis]).toBe(moved.activation![axis] + 1)
+    expect(edited.track.slice(1)).toEqual(moved.track.slice(1))
+    const serialised = canonicalJson(editor.getSnapshot().document)
+    expect(canonicalJson(new EditorModel(JSON.parse(serialised)).getSnapshot().document)).toBe(serialised)
+    editor.undo(); expect(editor.getSnapshot().document.entities.find(entity => entity.id === id)).toEqual(moved)
+    editor.redo(); expect(canonicalJson(editor.getSnapshot().document)).toBe(serialised)
+    editor.editEntity(id, { width: 4 })
+    expect(editor.getSnapshot().document.entities.find(entity => entity.id === id)?.activation?.width).toBe(4)
+  })
+
+  it('rejects folded-back vehicle routes atomically and gives top-edge placement a usable boarding area', () => {
+    const editor = model()
+    const id = editor.place('ferryPlatform', { x: 5, y: 8 })
+    const before = editor.getSnapshot()
+    expect(() => editor.editEntity(id, { track: [{ x: 5, y: 8 }, { x: 10, y: 8 }, { x: 8, y: 8 }] })).toThrow(/one direction/)
+    expect(editor.getSnapshot()).toBe(before)
+    expect(() => editor.place('tiltElevator', { x: 19, y: 0 })).toThrow(/row above/)
+    const top = editor.place('tiltElevator', { x: 19, y: 1 })
+    const elevator = editor.getSnapshot().document.entities.find(entity => entity.id === top)!
+    expect(elevator.activation).toEqual({ x: 19, y: 0, width: 3, height: 1 })
+    expect(elevator.track.every(point => point.y >= 1)).toBe(true)
+  })
+
+  it('retains a custom travelling area and explicit same-transaction replacement', () => {
+    const editor = model(); const id = editor.place('ferryPlatform', { x: 6, y: 9 })
+    editor.editEntity(id, { activation: { x: 5, y: 6, width: 5, height: 3 } })
+    editor.editEntity(id, { width: 4 })
+    expect(editor.getSnapshot().document.entities.find(entity => entity.id === id)?.activation).toEqual({ x: 5, y: 6, width: 5, height: 3 })
+    editor.editEntity(id, { track: [{ x: 7, y: 9 }, { x: 12, y: 9 }], activation: { x: 7, y: 7, width: 4, height: 2 } })
+    expect(editor.getSnapshot().document.entities.find(entity => entity.id === id)?.activation).toEqual({ x: 7, y: 7, width: 4, height: 2 })
+  })
+
+  it('authors prism bridges with a shore input and permanent-success parameters', () => {
+    const editor = model(); const id = editor.place('prismBridge', { x: 12, y: 7 })
+    const prism = editor.getSnapshot().document.entities.find(entity => entity.id === id)!
+    expect(prism).toMatchObject({ width: 6, height: 3, track: [], parameters: { target: 0, tolerance: 150, dwellMs: 800 }, activation: { x: 9, y: 8, width: 3, height: 2 } })
+    expect(editor.getSnapshot().document.channels[0].source).toBe('relativeRotation')
+    expect(() => editor.parameters(id, { latch: false })).toThrow()
+    expect(validateLevelV2(editor.getSnapshot().document, 'playable')).toEqual([])
+  })
+  it('deletes components, orphaned channels and affected links in one undo operation', () => {
+    const editor = model()
+    const prism = editor.place('prismWheel', { x: 5, y: 6 })
+    const gate = editor.place('gate', { x: 12, y: 9 })
+    editor.connect({ from: prism, output: 'active', to: gate, input: 'open' })
+    const before = canonicalJson(editor.getSnapshot().document)
+    editor.remove([prism])
+    expect(editor.getSnapshot().document.links).toHaveLength(0)
+    expect(editor.getSnapshot().document.channels).toHaveLength(0)
+    editor.undo(); expect(canonicalJson(editor.getSnapshot().document)).toBe(before)
+  })
+  it('erases a whole multi-cell component and its links when any footprint cell is touched', () => {
+    const editor = model()
+    const prism = editor.place('prismWheel', { x: 5, y: 6 })
+    const gate = editor.place('gate', { x: 12, y: 9 })
+    editor.connect({ from: prism, output: 'active', to: gate, input: 'open' })
+    const before = canonicalJson(editor.getSnapshot().document)
+    editor.erase([{ x: 12, y: 11 }])
+    expect(editor.getSnapshot().document.entities.some(entity => entity.id === gate)).toBe(false)
+    expect(editor.getSnapshot().document.links).toHaveLength(0)
+    editor.undo(); expect(canonicalJson(editor.getSnapshot().document)).toBe(before)
+    editor.erase([{ x: 12, y: 11 }], 'front')
+    expect(editor.getSnapshot().document.entities.some(entity => entity.id === gate)).toBe(true)
+  })
+  it('copies internal links to fresh IDs, excludes external links and reuses processed channels', () => {
+    const editor = model()
+    const prism = editor.place('prismWheel', { x: 3, y: 4 })
+    const gate = editor.place('gate', { x: 6, y: 4 })
+    const external = editor.place('gate', { x: 10, y: 4 })
+    editor.connect({ from: prism, output: 'active', to: gate, input: 'open' })
+    editor.connect({ from: prism, output: 'active', to: external, input: 'open' })
+    const clipboard = editor.copyEntities([prism, gate])
+    expect(clipboard.links).toHaveLength(1)
+    const ids = editor.paste(clipboard, { x: 18, y: 4 })
+    const document = editor.getSnapshot().document
+    const copiedLink = document.links.find(link => ids.includes(link.from))!
+    expect(ids).not.toContain(prism)
+    expect(ids).toContain(copiedLink.to)
+    expect(copiedLink.to).not.toBe(gate)
+    expect(document.channels).toHaveLength(1)
+    editor.undo(); expect(editor.getSnapshot().document.entities.some(entity => ids.includes(entity.id))).toBe(false)
+    editor.redo(); expect(validateLevelV2(editor.getSnapshot().document)).toEqual([])
+  })
+  it('replaces a connected input atomically and rejects invalid types without losing the old link', () => {
+    const editor = model()
+    const first = editor.place('prismWheel', { x: 3, y: 4 })
+    const second = editor.place('compassBeacon', { x: 8, y: 4 })
+    const pulse = editor.place('resonanceSwitch', { x: 12, y: 4 })
+    const gate = editor.place('gate', { x: 18, y: 4 })
+    editor.connect({ from: first, output: 'active', to: gate, input: 'open' })
+    editor.connect({ from: second, output: 'active', to: gate, input: 'open' })
+    expect(editor.getSnapshot().document.links).toHaveLength(1)
+    expect(editor.getSnapshot().document.links[0].from).toBe(second)
+    expect(() => editor.connect({ from: pulse, output: 'pulse', to: gate, input: 'open' })).toThrow()
+    expect(editor.getSnapshot().document.links[0].from).toBe(second)
+    editor.undo(); expect(editor.getSnapshot().document.links[0].from).toBe(first)
+  })
+  it('moves unique starts instead of duplicating them and rejects unsafe parameter values', () => {
+    const editor = model()
+    editor.place('playerSpawn', { x: 3, y: 12 })
+    expect(editor.getSnapshot().document.entities.filter(entity => entity.kind === 'playerSpawn')).toHaveLength(1)
+    const rail = editor.place('railPlatform', { x: 4, y: 6 })
+    const before = editor.getSnapshot()
+    expect(() => editor.parameters(rail, { speed: Infinity })).toThrow()
+    expect(editor.getSnapshot()).toBe(before)
+  })
+})
+
+describe('history, regional clipboard and resize', () => {
+  it('copies tiles and complete components together and preserves all layers on undo', () => {
+    const editor = model()
+    editor.paintRectangle({ x: 2, y: 3, width: 4, height: 2 }, { layer: 'front', value: 'grass' })
+    editor.place('checkpoint', { x: 3, y: 3 })
+    const clipboard = editor.copyRegion({ x: 2, y: 3, width: 4, height: 2 })
+    editor.paste(clipboard, { x: 20, y: 3 })
+    expect(editor.getSnapshot().document.decorations.front[3 * 32 + 20]).toBe('grass')
+    expect(editor.getSnapshot().document.entities.some(entity => entity.kind === 'checkpoint' && entity.x === 21)).toBe(true)
+    editor.undo(); expect(editor.getSnapshot().document.decorations.front[3 * 32 + 20]).toBe('none')
+  })
+  it('grows without shifting content and rejects a crop that strands entities or tracks', () => {
+    const editor = model()
+    editor.paint([{ x: 4, y: 4 }], { layer: 'back', value: 'star' })
+    editor.resize(64, 32)
+    expect(editor.getSnapshot().document.decorations.back[4 * 64 + 4]).toBe('star')
+    expect(editor.getSnapshot().document.terrain[20 * 64 + 50]).toBe('empty')
+    const previous = editor.getSnapshot()
+    expect(() => editor.resize(16, 12)).toThrow()
+    expect(editor.getSnapshot()).toBe(previous)
+  })
+  it('bounds history, emits stable snapshots and keeps published state immutable', () => {
+    const editor = model(); let notifications = 0
+    const unsubscribe = editor.subscribe(() => notifications++)
+    const initial = editor.getSnapshot()
+    expect(editor.getSnapshot()).toBe(initial)
+    for (let i = 0; i < 60; i++) editor.setTitle(`Fold ${i}`)
+    expect(notifications).toBe(60)
+    unsubscribe()
+    let count = 0; while (editor.undo()) count++
+    expect(count).toBeLessThanOrEqual(EditorModel.maxHistoryEntries - 1)
+    expect(Object.isFrozen(editor.getSnapshot().document.terrain)).toBe(true)
+    editor.setTitle('A new branch')
+    expect(editor.redo()).toBe(false)
+  })
+})
+
+describe('folding bridge authoring', () => {
+  it('edits hinge direction and length, preserves export identity and undo, and protects its sweep', () => {
+    const editor = model()
+    const id = editor.place('foldingBridge', { x: 8, y: 10 })
+    editor.parameters(id, { foldDirection: 'left' })
+    editor.editEntity(id, { width: 6, activation: { x: 14, y: 9, width: 3, height: 2 } })
+    const edited = editor.getSnapshot().document
+    expect(editor.entitiesAt({ x: 13, y: 5 }).map(e => e.id)).toContain(id)
+    expect(edited.entities.find(e => e.id === id)).toMatchObject({ kind: 'foldingBridge', width: 6, parameters: { foldDirection: 'left' }, track: [] })
+    expect(validateLevelV2(edited)).toEqual([])
+    const before = canonicalJson(edited)
+    expect(() => editor.paint([{ x: 10, y: 5 }], { layer: 'terrain', value: 'solid' })).toThrow()
+    expect(canonicalJson(editor.getSnapshot().document)).toBe(before)
+    expect(() => editor.move([id], 0, -7)).toThrow()
+    editor.undo(); expect(editor.getSnapshot().document.entities.find(e => e.id === id)?.width).toBe(4)
+    editor.redo(); expect(canonicalJson(editor.getSnapshot().document)).toBe(before)
+    const imported = new EditorModel(JSON.parse(before))
+    expect(canonicalJson(imported.getSnapshot().document)).toBe(before)
+  })
+})

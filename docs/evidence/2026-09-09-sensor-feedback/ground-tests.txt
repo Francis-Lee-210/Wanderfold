@@ -1,0 +1,4 @@
+00:00 +0: loading /private/tmp/swaybound-commits-bl6hxvgp/snapshot/apps/mobile/test/presentation/paper_terrain_test.dart
+00:00 +0: bottom-grounded paper reaches the viewport without filling authored pits
+00:00 +1: only bottom solid columns continue; suspended solids and ledges stay open
+00:00 +2: All tests passed!

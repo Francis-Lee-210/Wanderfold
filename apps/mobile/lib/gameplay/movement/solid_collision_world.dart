@@ -45,6 +45,11 @@ abstract class SolidCollisionWorld {
   Iterable<Aabb> query(Aabb bounds);
 
   bool overlaps(Aabb bounds) => query(bounds).any(bounds.overlaps);
+
+  /// Downward-only surfaces. Ordinary solid worlds retain their old behaviour.
+  /// A one-way implementation additionally tests the previous foot position.
+  Iterable<Aabb> queryLanding(Aabb bounds, double previousFeet) =>
+      query(bounds);
 }
 
 class TileCoordinate {

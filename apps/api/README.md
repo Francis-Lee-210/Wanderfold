@@ -1,77 +1,84 @@
-# Journalocracy API
+# Swaybound local API
 
-This workspace contains the Fastify and TypeScript API application. It is the future authority for identity, ownership, saved drafts, playtest snapshots, sessions, results, and PostgreSQL access.
+This expanded branch runs Fastify, Better Auth 1.7.3, Prisma 7.10.0 and real PostgreSQL. It implements verified identity/local recovery mail, server-owned multi-map drafts, revision checks, archive/restore, immutable snapshots, temporary PIN/QR-token sessions and idempotent client reports. Web/mobile playtests are connected. Local publication/moderation APIs support fixed approved versions, public profiles, visibility controls and private community reports; the Web author/community/moderation interface is connected. Public-play APIs issue separate seven-day result capabilities and expose owner-only version-correlated results. Mobile fixed-version loading, public gameplay and result delivery are connected; see the [joint local evidence](../../docs/evidence/2026-09-09-publication-api/README.md) for the checks and remaining physical-device limits.
 
-The Foundation currently includes separate application-construction and server-startup entry points, a versioned health endpoint, JSON response validation, a Fastify injection smoke test, ESLint, TypeScript checking, and a production build.
+For a first-time clone, follow the [Team Playtest Guide](../../docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#3-run-the-full-local-workshop). Publishing this source on GitHub does not expose the API: it still accepts only the configured loopback transport.
 
-PostgreSQL, Prisma, Better Auth, application data models, and product routes are intentionally outside this Foundation PR.
+This is the Swaybound expansion, not a change to the original MVP singleton Draft specification. Multiple working maps use `/api/v1/drafts` with explicit IDs.
 
-## Structure
+## Start locally
 
-- `src/app.ts` constructs the Fastify application and registers routes without opening a network port.
-- `src/server.ts` reads runtime configuration and starts the HTTP server.
-- `test/health.test.ts` tests the health route through Fastify injection without requiring an external server.
+Install Python 3 and PostgreSQL 16 command-line tools first. The database helper
+uses Unix facilities and is supported by these instructions on macOS/Linux;
+Windows/WSL limits are documented in the team guide. Set `SWAYBOUND_PG_BIN` to
+your PostgreSQL `bin` directory when the tools are not discoverable. From the
+repository root, using the pinned Node 24.20.0 / npm 11.19.0 wrapper:
 
-## Environment
-
-The root `.env.example` documents the supported local variables:
-
-| Variable | Default | Purpose |
-|---|---|---|
-| `HOST` | `127.0.0.1` | Address used by the API listener |
-| `PORT` | `3000` | Port used by the API listener |
-
-Supply overrides through the shell or deployment environment. Local `.env` files and real secrets must not be committed.
-
-## Commands
-
-Run commands from the repository root.
-
-Install all npm workspace dependencies:
-
-```bash
-npm install
+```sh
+bash scripts/setup-node.sh
+bash scripts/node-tool.sh npm ci
+python3 scripts/local-db.py start
+bash scripts/node-tool.sh npm run db:migrate --workspace @journalocracy/api
+bash scripts/node-tool.sh npm run dev:api
 ```
 
-Start the API development server:
+In a second terminal, start the development-only captured-mail viewer:
 
-```bash
-npm run dev --workspace @journalocracy/api
+```sh
+bash scripts/node-tool.sh npm run mail --workspace @journalocracy/api
 ```
 
-Override the listener when required:
+API: `http://127.0.0.1:3000`. Local inbox: `http://127.0.0.1:8025`. No SMTP or external email provider is contacted. Configuration loads the root ignored `.env.local`, without replacing already supplied environment variables. The database helper preserves existing values and appends the required separate random `PLAYTEST_PIN_HMAC_SECRET` only if absent. See [configuration example](../../.env.example). Restart the compiled API after rebuilding; startup verifies draft, playtest, publication and report tables and fails if migrations are missing.
 
-```bash
-HOST=127.0.0.1 PORT=3000 npm run dev --workspace @journalocracy/api
+The compiled entry point is `npm run start --workspace @journalocracy/api` after a build. Generate Prisma source before compilation; it is intentionally ignored. Normal API prebuild/pretest/pretypecheck/predev scripts do this and build the shared contracts automatically. Do not run migrations implicitly when the HTTP listener starts.
+
+## Verify
+
+```sh
+bash scripts/node-tool.sh npm run check
+bash scripts/node-tool.sh npm run db:migrate:test --workspace @journalocracy/api
+bash scripts/node-tool.sh npm run test:integration --workspace @journalocracy/api
+# Requires the compiled API running on port 3000:
+bash scripts/node-tool.sh node apps/api/scripts/http-smoke.mjs
+bash scripts/node-tool.sh node apps/api/scripts/playtest-http-smoke.mjs
+# Separate test API on port 3001; does not require or alter the normal listener:
+bash scripts/node-tool.sh node apps/api/scripts/publication-http-smoke.mjs
+# Separate compiled test API on port 3002; synthetic protocol reports only:
+bash scripts/node-tool.sh node apps/api/scripts/public-play-http-smoke.mjs
 ```
 
-Run the API quality checks:
+The default suite includes unit tests and the foundation health check. `test:integration` is a separate mandatory local database suite; it fails when `TEST_DATABASE_URL` is missing or does not name the loopback `swaybound_test` database. It does not silently skip. It creates random fictional test identities and removes only those records. The HTTP smoke test uses the actual listener, creates one disposable identity in the app database, verifies its captured email, saves the browser-exported map, checks a conflict and cleans up its own account/map/mail.
 
-```bash
-npm run lint --workspace @journalocracy/api
-npm run typecheck --workspace @journalocracy/api
-npm run test --workspace @journalocracy/api
-npm run build --workspace @journalocracy/api
-```
+The playtest HTTP smoke additionally creates a snapshot, edits the draft, resolves the original version through PIN and QR token, submits an explicitly synthetic protocol report, checks idempotency and revocation, and removes only its own fixture. It does not simulate a real gameplay completion. Public resolution limits apply to this smoke script too; do not run it repeatedly within a short window and misclassify 429 as a service outage.
 
-Run the compiled production entry point after a successful build:
+## Routes and source boundaries
 
-```bash
-npm run start --workspace @journalocracy/api
-```
+- `/api/auth/*`: official Better Auth handler, verification, recovery and sessions. Secrets/cookies are not implemented by custom auth code.
+- `GET /api/v1/me`: authenticated public identity fields and server-configured role, without session tokens.
+- `GET /api/v1/drafts?state=active|archived&limit=20&cursor=...`: owner-only metadata list, maximum 50 per page.
+- `POST /api/v1/drafts`: `{requestId: UUID, document}`; duplicate identical first-create retries return the same map. Reusing a request ID for different/edited content returns conflict.
+- `GET /api/v1/drafts/:id`: owner's complete stored authoring document.
+- `PUT /api/v1/drafts/:id`: `{expectedRevision, document}`; transactionally compares and increments revision.
+- `PATCH /api/v1/drafts/:id/archive`: `{expectedRevision, archived}`; reversible archive or restore with revision checks.
+- `POST /api/v1/playtest-sessions`: `{draftId, expectedRevision, requestId}`; creates an immutable saved snapshot/session, replaces only that map's prior session, returns raw access credentials once.
+- `GET /api/v1/drafts/:id/playtest-sessions?cursor=...`: owner-only session history, 20 per page.
+- `GET /api/v1/playtest-sessions/:id`: owner-only state, exact snapshot metadata, current draft revision and bounded client reports.
+- `POST /api/v1/playtest-sessions/:id/revoke`: authenticated owner, empty object body; revokes access and result submission.
+- `POST /api/v1/playtest-sessions/resolve`: exactly `{pin}` or `{token}`; public capability access with socket-IP limits; returns immutable content and a new independent result grant.
+- `POST /api/v1/playtest-sessions/:id/results`: Bearer result credential plus the shared `PlaytestReport`; creates or idempotently acknowledges a client report.
+- `POST /api/v1/community/publications/:id/versions/:number/play-grants`: verifies the reviewed version ID/hash and issues a separate seven-day public result credential.
+- `POST /api/v1/community/play-grants/:id/results`: authenticates that credential, binds the exact publication/version/snapshot and idempotently receives a client-claimed completion.
+- `GET /api/v1/author/publications/:id/play-results?version=1&cursor=...`: authenticated owner history, 20 results per page; no grant or credential fields.
+- `/api/v1/health`: liveness; `/api/v1/ready`: database and mail-capture readiness.
 
-## Health endpoint
+`auth/` owns identity settings; `mail/` owns local delivery and its viewer; `drafts/` owns mutable authoring; `snapshots/` captures fixed saved revisions; `playtests/` owns temporary capabilities and client results; `publishing/` owns permanent publication identities, independent reviews, public profiles and community reports; `http/` owns transport, origins and public errors; `services.ts` composes the runtime. Keep client-supplied owner IDs out of all persistence APIs. Browser account recovery remains independently keyed by owner/project. The [publication protocol](../../docs/SWAYBOUND_PUBLICATIONS.md) documents its full route list, state/role rules and limits.
 
-With the API running, request:
+See [local backend design and evidence](../../docs/SWAYBOUND_LOCAL_BACKEND.md) for schema maintenance, conflict semantics, security boundaries, sources and dated integration evidence.
 
-```bash
-curl -i http://127.0.0.1:3000/api/v1/health
-```
+See [the playtest protocol](../../docs/SWAYBOUND_PLAYTEST_PROTOCOL.md) for retry semantics, concurrency, capacity, credential storage, exact lifetimes and the client integration contract.
 
-Expected response body:
-
-```json
-{
-  "status": "ok"
-}
-```
+`public-play/` owns public result capabilities; `snapshots/report.ts` shares exact
+snapshot/rules/input-source checks with temporary playtests. Public and temporary
+credentials are not interchangeable. See the public-play section of the
+[publication protocol](../../docs/SWAYBOUND_PUBLICATIONS.md) for expiry,
+visibility, limits and precise receipt semantics.

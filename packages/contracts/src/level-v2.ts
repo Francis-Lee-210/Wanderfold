@@ -1,0 +1,309 @@
+import { canonicalJson } from './canonical-json.js';
+import { CHANNELS, COMPONENTS, componentDefaults } from './catalogue.js';
+import type { ChannelSource, ComponentDefinition, ComponentKind, FallbackControl, ParameterValue } from './catalogue.js';
+import { createEmptyLevelV1, LevelValidationError, parseLevelV1, TERRAIN_KINDS } from './level-v1.js';
+import type { GridPoint, TerrainKind, ValidationIssue } from './level-v1.js';
+
+export const V2_LIMITS = { minWidth: 16, maxWidth: 128, minHeight: 12, maxHeight: 64, entities: 256, channels: 32, links: 512, fanOut: 8, trackPoints: 8, bytes: 524288 } as const;
+export const RULES_VERSION = 'swaybound-1';
+export const ASSET_PACKS = ['paper-theatre-v1', 'pixel-ruins-v1'] as const;
+export const DECORATION_KINDS = ['none', 'grass', 'fan', 'cloud', 'gear', 'star'] as const;
+export type DecorationKind = typeof DECORATION_KINDS[number];
+export interface GridRect extends GridPoint { readonly width: number; readonly height: number }
+export interface LevelChannel { readonly id: string; readonly source: ChannelSource; readonly fallback: FallbackControl }
+export interface LevelEntity extends GridRect {
+  readonly id: string;
+  readonly kind: ComponentKind;
+  readonly definitionVersion: 1 | 2;
+  readonly rotation: 0;
+  readonly parameters: Readonly<Record<string, ParameterValue>>;
+  readonly binding: string | null;
+  readonly activation: GridRect | null;
+  readonly track: readonly GridPoint[];
+}
+export interface SignalLink { readonly id: string; readonly from: string; readonly output: string; readonly to: string; readonly input: string }
+export interface LevelDocumentV2 {
+  readonly schemaVersion: 2;
+  readonly rulesVersion: typeof RULES_VERSION;
+  readonly assetPackId: typeof ASSET_PACKS[number];
+  readonly title: string;
+  readonly dimensions: { readonly width: number; readonly height: number; readonly tileSize: 32 };
+  readonly terrain: readonly TerrainKind[];
+  readonly decorations: { readonly back: readonly DecorationKind[]; readonly front: readonly DecorationKind[] };
+  readonly channels: readonly LevelChannel[];
+  readonly entities: readonly LevelEntity[];
+  readonly links: readonly SignalLink[];
+}
+export type ValidationMode = 'draft' | 'playable';
+const record = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === 'object' && !Array.isArray(value);
+const integer = (value: unknown, min: number, max: number): value is number => typeof value === 'number' && Number.isInteger(value) && value >= min && value <= max;
+const identifier = (value: unknown): value is string => typeof value === 'string' && /^[A-Za-z][A-Za-z0-9_-]{0,63}$/.test(value);
+const owns = (value: object, key: unknown): key is string => typeof key === 'string' && Object.hasOwn(value, key);
+
+/** Drafts may omit spawn/goal, but never contain corrupt entities or references. */
+export function validateLevelV2(value: unknown, mode: ValidationMode = 'draft'): readonly ValidationIssue[] {
+  const issues: ValidationIssue[] = [];
+  const issue = (path: string, code: string, message: string) => issues.push({ path, code, message });
+  const exact = (value: Record<string, unknown>, keys: readonly string[], path: string) => {
+    for (const key of Object.keys(value)) if (!keys.includes(key)) issue(`${path}.${key}`, 'UNKNOWN_FIELD', 'Unknown field');
+    for (const key of keys) if (!Object.hasOwn(value, key)) issue(`${path}.${key}`, 'REQUIRED', 'Required field');
+  };
+  if (!record(value)) return [{ path: '$', code: 'TYPE', message: 'Expected level object' }];
+  try {
+    if (new TextEncoder().encode(canonicalJson(value)).length > V2_LIMITS.bytes) return [{ path: '$', code: 'DOCUMENT_SIZE', message: `Maximum ${V2_LIMITS.bytes} UTF-8 bytes` }];
+  } catch {
+    return [{ path: '$', code: 'JSON_DATA', message: 'Expected finite, acyclic Unicode JSON data' }];
+  }
+  exact(value, ['schemaVersion', 'rulesVersion', 'assetPackId', 'title', 'dimensions', 'terrain', 'decorations', 'channels', 'entities', 'links'], '$');
+  if (value.schemaVersion !== 2) issue('$.schemaVersion', 'VERSION', 'Expected schemaVersion 2');
+  if (value.rulesVersion !== RULES_VERSION) issue('$.rulesVersion', 'RULES_VERSION', 'Unsupported rules version');
+  if (!ASSET_PACKS.includes(value.assetPackId as typeof ASSET_PACKS[number])) issue('$.assetPackId', 'ASSET_PACK', 'Unknown asset pack');
+  if (typeof value.title !== 'string' || value.title.length > 80 || (mode === 'playable' && value.title.trim().length === 0)) issue('$.title', 'TITLE', 'Expected a title of at most 80 UTF-16 units; playable levels need a name');
+  if (!record(value.dimensions)) { issue('$.dimensions', 'DIMENSIONS', 'Expected dimensions'); return issues; }
+  exact(value.dimensions, ['width', 'height', 'tileSize'], '$.dimensions');
+  const { width, height, tileSize } = value.dimensions;
+  if (!integer(width, V2_LIMITS.minWidth, V2_LIMITS.maxWidth) || !integer(height, V2_LIMITS.minHeight, V2_LIMITS.maxHeight) || tileSize !== 32) {
+    issue('$.dimensions', 'DIMENSIONS', 'Expected integer dimensions 16–128 × 12–64 and tileSize 32'); return issues;
+  }
+  const cells = width * height;
+  const terrain = value.terrain;
+  const checkLayer = (layer: unknown, kinds: readonly string[], path: string) => {
+    if (!Array.isArray(layer) || layer.length !== cells) { issue(path, 'TILE_COUNT', `Expected ${cells} row-major cells`); return; }
+    for (let index = 0; index < layer.length; index++) if (!kinds.includes(layer[index] as string)) issue(`${path}[${index}]`, 'TILE_KIND', 'Unknown tile');
+  };
+  checkLayer(terrain, TERRAIN_KINDS, '$.terrain');
+  if (!record(value.decorations)) issue('$.decorations', 'TYPE', 'Expected decoration layers');
+  else {
+    exact(value.decorations, ['back', 'front'], '$.decorations');
+    checkLayer(value.decorations.back, DECORATION_KINDS, '$.decorations.back');
+    checkLayer(value.decorations.front, DECORATION_KINDS, '$.decorations.front');
+  }
+  const boundedArray = (array: unknown, max: number, path: string): unknown[] => {
+    if (!Array.isArray(array) || array.length > max) { issue(path, 'COUNT', `Expected at most ${max} entries`); return []; }
+    return array;
+  };
+  const rectangle = (item: Record<string, unknown>, path: string): item is Record<string, unknown> & GridRect => {
+    const valid = integer(item.x, 0, width - 1) && integer(item.y, 0, height - 1) && integer(item.width, 1, width) && integer(item.height, 1, height) && item.x + item.width <= width && item.y + item.height <= height;
+    if (!valid) issue(path, 'BOUNDS', 'Expected a positive integer rectangle inside the map');
+    return valid;
+  };
+  const channelMap = new Map<string, LevelChannel>();
+  for (const [index, channel] of boundedArray(value.channels, V2_LIMITS.channels, '$.channels').entries()) {
+    const path = `$.channels[${index}]`;
+    if (!record(channel)) { issue(path, 'TYPE', 'Expected channel'); continue; }
+    exact(channel, ['id', 'source', 'fallback'], path);
+    if (!identifier(channel.id)) issue(`${path}.id`, 'ID', 'Expected a stable identifier');
+    else {
+      if (channelMap.has(channel.id)) issue(`${path}.id`, 'DUPLICATE_ID', 'Duplicate channel ID');
+      channelMap.set(channel.id, channel as unknown as LevelChannel);
+    }
+    if (!owns(CHANNELS, channel.source)) issue(`${path}.source`, 'CHANNEL_SOURCE', 'Unknown derived channel');
+    else if (channel.fallback !== CHANNELS[channel.source as ChannelSource].fallback) issue(`${path}.fallback`, 'FALLBACK', 'Expected the declared equivalent control');
+  }
+  const entityMap = new Map<string, LevelEntity>();
+  const usedChannels = new Set<string>();
+  const occupied = new Map<string, string>();
+  let spawns = 0;
+  let goals = 0;
+  for (const [index, entity] of boundedArray(value.entities, V2_LIMITS.entities, '$.entities').entries()) {
+    const path = `$.entities[${index}]`;
+    if (!record(entity)) { issue(path, 'TYPE', 'Expected entity'); continue; }
+    exact(entity, ['id', 'kind', 'definitionVersion', 'x', 'y', 'width', 'height', 'rotation', 'parameters', 'binding', 'activation', 'track'], path);
+    if (!identifier(entity.id)) issue(`${path}.id`, 'ID', 'Expected a stable identifier');
+    else {
+      if (entityMap.has(entity.id)) issue(`${path}.id`, 'DUPLICATE_ID', 'Duplicate entity ID');
+      entityMap.set(entity.id, entity as unknown as LevelEntity);
+    }
+    if (!owns(COMPONENTS, entity.kind)) { issue(`${path}.kind`, 'COMPONENT_KIND', 'Unknown component'); continue; }
+    const definition: ComponentDefinition = COMPONENTS[entity.kind as ComponentKind];
+    if (typeof entity.definitionVersion !== 'number' || !definition.supportedVersions.includes(entity.definitionVersion)) issue(`${path}.definitionVersion`, 'DEFINITION_VERSION', 'Unsupported component version');
+    if (entity.rotation !== 0) issue(`${path}.rotation`, 'ROTATION', 'This component supports only its authored orientation');
+    if (entity.kind === 'playerSpawn') spawns++;
+    if (entity.kind === 'goal') goals++;
+    const boundsValid = rectangle(entity, path);
+    if (!integer(entity.width, definition.width[0], definition.width[1]) || !integer(entity.height, definition.height[0], definition.height[1])) issue(path, 'FOOTPRINT', 'Dimensions do not match the component definition');
+    const checkTerrain = (x: number, y: number, w: number, h: number, location: string) => {
+      if (!Array.isArray(terrain) || terrain.length !== cells || definition.terrain === 'any') return;
+      for (let dy = 0; dy < h; dy++) for (let dx = 0; dx < w; dx++) {
+        const kind: unknown = terrain[(y + dy) * width + x + dx];
+        if (kind === 'solid' || (definition.terrain === 'empty' && kind === 'oneWay')) { issue(location, 'TERRAIN_OCCUPANCY', 'Component footprint intersects incompatible terrain'); return; }
+      }
+    };
+    if (boundsValid) {
+      const sweep = entity.kind === 'foldingBridge'
+        ? { x: entity.x, y: entity.y - entity.width, width: entity.width, height: entity.width + entity.height }
+        : entity;
+      if (sweep.y < 0) issue(path, 'SWEEP_BOUNDS', 'The upright bridge and its complete folding area must remain inside the map');
+      else checkTerrain(sweep.x, sweep.y, sweep.width, sweep.height, path);
+      if (definition.occupancy === 'exclusive') {
+        let collision = false;
+        for (let dy = 0; dy < sweep.height; dy++) for (let dx = 0; dx < sweep.width; dx++) {
+          const cell = `${sweep.x + dx},${sweep.y + dy}`;
+          collision ||= occupied.has(cell);
+          occupied.set(cell, String(entity.id));
+        }
+        if (collision) issue(path, 'OCCUPANCY', 'Exclusive component footprints overlap');
+      }
+    }
+    if (!record(entity.parameters)) issue(`${path}.parameters`, 'TYPE', 'Expected parameter object');
+    else {
+      exact(entity.parameters, Object.keys(definition.parameters), `${path}.parameters`);
+      for (const [name, parameter] of Object.entries(definition.parameters)) {
+        const current = entity.parameters[name];
+        const valid = parameter.type === 'integer' ? integer(current, parameter.min, parameter.max) : parameter.type === 'boolean' ? typeof current === 'boolean' : typeof current === 'string' && parameter.values.includes(current);
+        if (!valid) issue(`${path}.parameters.${name}`, 'PARAMETER', 'Parameter does not match its declared type or range');
+      }
+    }
+    const travelling = entity.kind === 'ferryPlatform' || entity.kind === 'tiltElevator';
+    let travellingArea: GridRect | undefined;
+    if (definition.sources.length) {
+      const channel = typeof entity.binding === 'string' ? channelMap.get(entity.binding) : undefined;
+      if (!channel || !definition.sources.includes(channel.source)) issue(`${path}.binding`, 'BINDING', 'Expected a compatible declared channel');
+      else usedChannels.add(channel.id);
+      if (!record(entity.activation)) issue(`${path}.activation`, 'ACTIVATION', 'Sensor components require an explicit activation area');
+      else {
+        exact(entity.activation, ['x', 'y', 'width', 'height'], `${path}.activation`);
+        if (rectangle(entity.activation, `${path}.activation`) && travelling) {
+          travellingArea = entity.activation as unknown as GridRect;
+          if (boundsValid && (travellingArea.y >= entity.y || travellingArea.y + travellingArea.height < entity.y || travellingArea.x + travellingArea.width <= entity.x || travellingArea.x >= entity.x + entity.width)) issue(`${path}.activation`, 'ACTIVATION_DECK', 'The travelling activation area must reach the deck from above and overlap its width');
+        }
+      }
+    } else if (entity.binding !== null || entity.activation !== null) issue(path, 'UNEXPECTED_BINDING', 'This component has no sensor input');
+    const track = boundedArray(entity.track, V2_LIMITS.trackPoints, `${path}.track`);
+    if (definition.track === 'none') {
+      if (track.length) issue(`${path}.track`, 'TRACK', 'This component does not support a track');
+    } else {
+      if (track.length < 2) issue(`${path}.track`, 'TRACK', 'Expected at least two track points');
+      let previous: GridPoint | undefined;
+      let travelDirection = 0;
+      for (const [pointIndex, point] of track.entries()) {
+        const pointPath = `${path}.track[${pointIndex}]`;
+        if (!record(point)) { issue(pointPath, 'TYPE', 'Expected track point'); continue; }
+        exact(point, ['x', 'y'], pointPath);
+        if (!boundsValid || !integer(point.x, 0, width - entity.width) || !integer(point.y, 0, height - entity.height)) { issue(pointPath, 'TRACK_BOUNDS', 'Track footprint must remain inside the map'); continue; }
+        if ((definition.track === 'horizontal' && point.y !== entity.y) || (definition.track === 'vertical' && point.x !== entity.x)) issue(pointPath, 'TRACK_AXIS', 'Track must follow its declared axis');
+        if (pointIndex === 0 && (point.x !== entity.x || point.y !== entity.y)) issue(pointPath, 'TRACK_ANCHOR', 'Track starts at the entity anchor');
+        if (travellingArea) {
+          const ax = travellingArea.x + point.x - entity.x; const ay = travellingArea.y + point.y - entity.y;
+          if (ax < 0 || ay < 0 || ax + travellingArea.width > width || ay + travellingArea.height > height) issue(pointPath, 'TRACK_ACTIVATION_BOUNDS', 'The travelling activation area must remain inside the map along the full track');
+        }
+        if (previous) {
+          if (point.x === previous.x && point.y === previous.y) issue(pointPath, 'TRACK_SEGMENT', 'Adjacent track points must differ');
+          if (travelling) {
+            const direction = Math.sign(definition.track === 'horizontal' ? point.x - previous.x : point.y - previous.y);
+            if (direction && travelDirection && direction !== travelDirection) issue(pointPath, 'TRACK_DIRECTION', 'Vehicle tracks must progress in one direction without reversing or overlapping');
+            if (direction) travelDirection = direction;
+          }
+          if (point.x === previous.x || point.y === previous.y) {
+            const distance = Math.max(Math.abs(point.x - previous.x), Math.abs(point.y - previous.y));
+            for (let step = 0; step <= distance; step++) checkTerrain(previous.x + Math.sign(point.x - previous.x) * step, previous.y + Math.sign(point.y - previous.y) * step, entity.width, entity.height, pointPath);
+          }
+        }
+        previous = { x: point.x, y: point.y };
+      }
+    }
+  }
+  if (spawns > 1 || (mode === 'playable' && spawns !== 1)) issue('$.entities', 'SPAWN_COUNT', 'Playable levels require exactly one spawn; drafts allow at most one');
+  if (goals > 1 || (mode === 'playable' && goals !== 1)) issue('$.entities', 'GOAL_COUNT', 'Playable levels require exactly one goal; drafts allow at most one');
+  if (mode === 'playable') for (const id of channelMap.keys()) if (!usedChannels.has(id)) issue('$.channels', 'UNUSED_CHANNEL', `Remove unused channel ${id}`);
+
+  const linkIds = new Set<string>();
+  const destinations = new Set<string>();
+  const fanOut = new Map<string, number>();
+  const graph = new Map<string, string[]>();
+  for (const [index, link] of boundedArray(value.links, V2_LIMITS.links, '$.links').entries()) {
+    const path = `$.links[${index}]`;
+    if (!record(link)) { issue(path, 'TYPE', 'Expected signal link'); continue; }
+    exact(link, ['id', 'from', 'output', 'to', 'input'], path);
+    if (!identifier(link.id)) issue(`${path}.id`, 'ID', 'Expected a stable identifier');
+    else if (linkIds.has(link.id)) issue(`${path}.id`, 'DUPLICATE_ID', 'Duplicate link ID');
+    else linkIds.add(link.id);
+    const from = typeof link.from === 'string' ? entityMap.get(link.from) : undefined;
+    const to = typeof link.to === 'string' ? entityMap.get(link.to) : undefined;
+    if (!from || !to || !owns(COMPONENTS, from.kind) || !owns(COMPONENTS, to.kind)) { issue(path, 'LINK_TARGET', 'Both endpoints must identify existing components'); continue; }
+    const outputs = COMPONENTS[from.kind].outputs;
+    const inputs = COMPONENTS[to.kind].inputs;
+    if (!owns(outputs, link.output) || !owns(inputs, link.input)) issue(path, 'LINK_PORT', 'Unknown source or target port');
+    else if (outputs[link.output] !== inputs[link.input]) issue(path, 'SIGNAL_TYPE', 'Connected ports must have the same signal type');
+    const destination = `${to.id}:${String(link.input)}`;
+    if (destinations.has(destination)) issue(path, 'FAN_IN', 'A target port accepts only one source');
+    destinations.add(destination);
+    fanOut.set(from.id, (fanOut.get(from.id) ?? 0) + 1);
+    if (fanOut.get(from.id)! > V2_LIMITS.fanOut) issue(path, 'FAN_OUT', 'A source component supports at most eight links');
+    graph.set(from.id, [...(graph.get(from.id) ?? []), to.id]);
+  }
+  const visiting = new Set<string>();
+  const visited = new Set<string>();
+  const cyclic = (id: string): boolean => {
+    if (visiting.has(id)) return true;
+    if (visited.has(id)) return false;
+    visiting.add(id);
+    for (const next of graph.get(id) ?? []) if (cyclic(next)) return true;
+    visiting.delete(id); visited.add(id); return false;
+  };
+  if ([...entityMap.keys()].some(cyclic)) issue('$.links', 'SIGNAL_CYCLE', 'Signal links must form an acyclic graph');
+  return issues;
+}
+
+export function parseLevelV2(value: unknown, mode: ValidationMode = 'draft'): LevelDocumentV2 {
+  const issues = validateLevelV2(value, mode);
+  if (issues.length) throw new LevelValidationError(issues);
+  return structuredClone(value) as LevelDocumentV2;
+}
+
+/** Upgrade a mutable authoring copy. Never use this to rewrite a stored snapshot. */
+export function upgradeV1ToV2(value: unknown, title = 'Untitled fold'): LevelDocumentV2 {
+  const source = parseLevelV1(value);
+  return parseLevelV2({
+    schemaVersion: 2, rulesVersion: RULES_VERSION, assetPackId: ASSET_PACKS[0], title,
+    dimensions: source.dimensions, terrain: source.terrain,
+    decorations: { back: Array(576).fill('none'), front: Array(576).fill('none') },
+    channels: [], links: [],
+    entities: source.objects.map((object, index) => ({ id: `legacy-${index}`, ...object, definitionVersion: 1, width: 1, height: 1, rotation: 0, parameters: componentDefaults(object.kind), binding: null, activation: null, track: [] })),
+  }, 'playable');
+}
+export function createLevelV2(title = 'Untitled fold'): LevelDocumentV2 { return upgradeV1ToV2(createEmptyLevelV1(), title); }
+
+/** Deterministic source-before-target order; independent ties use stable IDs. */
+export function signalEvaluationOrder(level: LevelDocumentV2): readonly string[] {
+  const degree = new Map(level.entities.map(entity => [entity.id, 0]));
+  const outgoing = new Map<string, string[]>();
+  if (degree.size !== level.entities.length) throw new LevelValidationError([{ path: '$.entities', code: 'DUPLICATE_ID', message: 'Duplicate entity IDs' }]);
+  for (const link of level.links) {
+    if (!degree.has(link.from) || !degree.has(link.to)) throw new LevelValidationError([{ path: '$.links', code: 'LINK_TARGET', message: 'Unknown signal endpoint' }]);
+    degree.set(link.to, degree.get(link.to)! + 1);
+    outgoing.set(link.from, [...(outgoing.get(link.from) ?? []), link.to]);
+  }
+  const ready = [...degree.keys()].filter(id => degree.get(id) === 0).sort();
+  const result: string[] = [];
+  while (ready.length) {
+    const id = ready.shift()!;
+    result.push(id);
+    for (const target of outgoing.get(id) ?? []) {
+      degree.set(target, degree.get(target)! - 1);
+      if (degree.get(target) === 0) { ready.push(target); ready.sort(); }
+    }
+  }
+  if (result.length !== degree.size) throw new LevelValidationError([{ path: '$.links', code: 'SIGNAL_CYCLE', message: 'Signal links must form an acyclic graph' }]);
+  return result;
+}
+
+export interface RuntimeSupport {
+  readonly schemaVersions: readonly number[];
+  readonly rulesVersions: readonly string[];
+  readonly assetPacks: readonly string[];
+  readonly components: Readonly<Record<string, number | readonly number[]>>;
+}
+/** Mandatory publication/playtest gate, separate from editable document validity. */
+export function validateSnapshotV2(value: unknown, runtime: RuntimeSupport): readonly ValidationIssue[] {
+  const issues = [...validateLevelV2(value, 'playable')];
+  if (issues.length) return issues;
+  const level = value as LevelDocumentV2;
+  if (!runtime.schemaVersions.includes(2) || !runtime.rulesVersions.includes(level.rulesVersion) || !runtime.assetPacks.includes(level.assetPackId)) issues.push({ path: '$', code: 'RUNTIME_VERSION', message: 'The selected runtime cannot execute this format, rules version or asset pack' });
+  for (const [index, entity] of level.entities.entries()) {
+    const supported = runtime.components[entity.kind];
+    const implemented = typeof supported === 'number' ? supported === entity.definitionVersion : supported?.includes(entity.definitionVersion) === true;
+    if (!Object.hasOwn(runtime.components, entity.kind) || !implemented) issues.push({ path: `$.entities[${index}]`, code: 'RUNTIME_COMPONENT', message: `Runtime does not implement ${entity.kind} version ${entity.definitionVersion}` });
+  }
+  return issues;
+}

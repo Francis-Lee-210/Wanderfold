@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Journalocracy Mobile</string>
+	<string>Swaybound</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -24,8 +24,31 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>CFBundleURLName</key>
+			<string>$(PRODUCT_BUNDLE_IDENTIFIER).playtest</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>swaybound</string>
+			</array>
+		</dict>
+	</array>
+	<key>FlutterDeepLinkingEnabled</key>
+	<true/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSMotionUsageDescription</key>
+	<string>Use motion and air pressure while you choose a sensor activity. Readings stay on this device.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Use sound level and humming for optional sound puzzles. Audio is processed briefly in memory and is never saved or uploaded.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Scan workshop playtest codes or borrow colours and shadows for optional camera puzzles. Frames are processed in memory and are never saved or uploaded.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Take one stationary location sample for an optional constellation seed. Only a coarse seed leaves the native adapter; coordinates are never saved or uploaded. A manual seed works too.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

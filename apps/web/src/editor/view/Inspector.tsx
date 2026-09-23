@@ -1,0 +1,87 @@
+import { useId } from 'react'
+import { CHANNELS, COMPONENTS } from '@journalocracy/contracts'
+import type { ChannelSource, LevelDocumentV2, LevelEntity, ParameterDefinition } from '@journalocracy/contracts'
+import type { EditorModel, EditorSnapshot } from '../core/editor-model'
+import { SYMBOLS } from './paper-renderer'
+
+type Run = (action: () => unknown) => void
+export function NumberField({ label, value, min, max, unit, commit }: { label: string; value: number; min: number; max: number; unit?: string; commit: (value: number) => void }) {
+  const id = useId()
+  function finish(input: HTMLInputElement) {
+    const number = input.valueAsNumber
+    if (Number.isInteger(number) && number >= min && number <= max) commit(number)
+    else input.reportValidity()
+    input.value = String(value)
+  }
+  return <label className="field" htmlFor={id}><span>{label}{unit && <small> {unit}</small>}</span>
+    <input key={value} id={id} type="number" required min={min} max={max} step={1} defaultValue={value} onBlur={event => finish(event.currentTarget)} onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur(); if (event.key === 'Escape') { event.currentTarget.value = String(value); event.currentTarget.blur() } }} />
+  </label>
+}
+function ParameterField({ definition, value, commit }: { definition: ParameterDefinition; value: number | boolean | string; commit: (value: number | boolean | string) => void }) {
+  if (definition.type === 'integer') return <NumberField label={definition.label} value={value as number} min={definition.min} max={definition.max} unit={definition.unit} commit={commit} />
+  if (definition.type === 'boolean') return <label className="check-field"><input type="checkbox" checked={value as boolean} onChange={event => commit(event.target.checked)} />{definition.label}</label>
+  return <label className="field"><span>{definition.label}</span><select value={value as string} onChange={event => commit(event.target.value)}>{definition.values.map(item => <option key={item}>{item}</option>)}</select></label>
+}
+function Connections({ item, document, model, run }: { item: LevelEntity; document: LevelDocumentV2; model: EditorModel; run: Run }) {
+  const definition = COMPONENTS[item.kind]
+  if (!Object.keys(definition.inputs).length && !Object.keys(definition.outputs).length) return null
+  return <section className="inspector-section"><h3>Signal connections</h3>
+    {Object.entries(definition.inputs).map(([input, type]) => {
+      const link = document.links.find(link => link.to === item.id && link.input === input)
+      const options = document.entities.flatMap(source => source.id === item.id ? [] : Object.entries(COMPONENTS[source.kind].outputs).filter(([, signal]) => signal === type).map(([port]) => ({ value: `${source.id}/${port}`, label: `${COMPONENTS[source.kind].label} (${source.x}, ${source.y}) · ${port}` })))
+      return <label className="field" key={input}><span>{input} <small>{type}</small></span><select aria-label={`${input} signal source`} value={link ? `${link.from}/${link.output}` : ''} onChange={event => run(() => {
+        if (!event.target.value) { if (link) model.disconnect(link.id); return }
+        const [from, output] = event.target.value.split('/'); model.connect({ from, output, to: item.id, input })
+      })}><option value="">No connection</option>{options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
+    })}
+    {Object.entries(definition.outputs).map(([port, type]) => <p className="micro-copy" key={port}>Output <strong>{port}</strong> · {type} · {document.links.filter(link => link.from === item.id && link.output === port).length}/8 destinations</p>)}
+    <p className="micro-copy">Choose a source on the receiving component. Incompatible signals and loops are rejected.</p>
+  </section>
+}
+export function Inspector({ snapshot, model, run, placingShore, onPlaceShore }: { snapshot: EditorSnapshot; model: EditorModel; run: Run; placingShore: boolean; onPlaceShore: () => void }) {
+  const document = snapshot.document
+  const item = snapshot.selectedIds.length === 1 ? document.entities.find(item => item.id === snapshot.selectedIds[0]) : undefined
+  const definition = item ? COMPONENTS[item.kind] : undefined
+  return <aside className="inspector" aria-label="Map inspector">
+    <div className="panel-heading"><span>03 / DETAILS</span><span>{snapshot.selectedIds.length ? `${snapshot.selectedIds.length} selected` : 'Map'}</span></div>
+    {item && definition ? <>
+      <div className="inspector-title"><span className={`large-symbol category-${definition.category}`}>{SYMBOLS[item.kind]}</span><div><h2>{definition.label}</h2><p>{definition.category} · {item.width} × {item.height}</p></div></div>
+      <section className="inspector-section"><h3>Placement</h3><div className="field-pair">
+        <NumberField label="Column" value={item.x} min={0} max={document.dimensions.width - item.width} commit={x => run(() => model.move([item.id], x - item.x, 0))} />
+        <NumberField label="Row" value={item.y} min={0} max={document.dimensions.height - item.height} commit={y => run(() => model.move([item.id], 0, y - item.y))} />
+        <NumberField label={item.kind === 'foldingBridge' ? 'Bridge length' : 'Width'} value={item.width} min={definition.width[0]} max={definition.width[1]} commit={width => run(() => model.editEntity(item.id, { width }))} />
+        <NumberField label="Height" value={item.height} min={definition.height[0]} max={definition.height[1]} commit={height => run(() => model.editEntity(item.id, { height }))} />
+      </div></section>
+      {item.kind === 'foldingBridge' && <p className="micro-copy">The anchor is the horizontal landing span. Right folds from its left hinge; left folds from its right hinge. The pale area above it must stay empty. Put the activation area on a solid shore. Tilt toward the arrow, align briefly, then cross after the bridge locks.</p>}
+      {item.kind === 'ferryPlatform' && <p className="micro-copy">Board the ferry and tilt left or right. The two clamps at each berth catch it on arrival. To depart again, reboard, return the phone to neutral, then tilt away from the shore.</p>}
+      {item.kind === 'tiltElevator' && <p className="micro-copy">Stand on the elevator and tilt forward or back to travel vertically. Return to neutral to stop. Its marked boarding area travels with the platform.</p>}
+      {item.kind === 'prismBridge' && <p className="micro-copy">The bottom row contains a 12 px bridge deck. The mirror and receiver occupy opposite ends. Rotate from the calibrated phone pose until the light reaches the receiver, then hold briefly. The deck becomes solid and stays locked after success.</p>}
+      {item.kind === 'compassBeacon' && <p className="micro-copy">Legacy compass beacon: this imported component remains editable. Use Compass bridge for new direction mechanisms.</p>}
+      {!!definition.sources.length && <section className="inspector-section"><h3>Sensor input</h3>
+        <label className="field"><span>Processed channel</span><select value={document.channels.find(channel => channel.id === item.binding)?.source ?? ''} onChange={event => run(() => model.bind(item.id, event.target.value as ChannelSource))}>{definition.sources.map(source => <option key={source} value={source}>{CHANNELS[source].label}</option>)}</select></label>
+        {(() => { const channel = document.channels.find(channel => channel.id === item.binding); if (!channel) return null; return <p className="micro-copy">{CHANNELS[channel.source].families.join(' + ')}<br />Equivalent control: {channel.fallback}</p> })()}
+        {(item.kind === 'ferryPlatform' || item.kind === 'tiltElevator') && <p className="micro-copy">The activation rectangle is saved at the starting position and follows this vehicle during play. Moving the vehicle or its first track point moves that rectangle too.</p>}
+        {item.activation && <div className="marked-shore-editor"><h4>Marked shore <small>activation area · tiles</small></h4>
+          <p className="micro-copy">{item.kind === 'ferryPlatform' || item.kind === 'tiltElevator' ? 'Keep the gold boarding area above the deck. It follows the vehicle during play.' : 'The gold area is where the traveller uses this sensor. Place its bottom edge on walkable ground.'}</p>
+          <button className="shore-place-button" aria-pressed={placingShore} onClick={onPlaceShore}>{placingShore ? 'Cancel shore placement' : 'Place Marked shore on map'}</button>
+          {placingShore && <p className="micro-copy">Click the new top-left tile. The mechanism stays in place. Escape cancels.</p>}
+          <div className="field-pair">{(['x', 'y', 'width', 'height'] as const).map(key => <NumberField key={key} label={`Area ${key}`} value={item.activation![key]} min={key === 'x' || key === 'y' ? 0 : 1} max={key === 'x' ? document.dimensions.width - item.activation!.width : key === 'y' ? document.dimensions.height - item.activation!.height : key === 'width' ? document.dimensions.width - item.activation!.x : document.dimensions.height - item.activation!.y} commit={value => run(() => model.editEntity(item.id, { activation: { ...item.activation!, [key]: value } }))} />)}</div>
+          {item.kind !== 'ferryPlatform' && item.kind !== 'tiltElevator' && <button className="text-button" disabled={item.activation.width === 3 && item.activation.height === 2} onClick={() => run(() => model.resetMarkedShore(item.id))}>Use standard 3 × 2 size</button>}
+        </div>}
+      </section>}
+      {!!Object.keys(definition.parameters).length && <section className="inspector-section"><h3>Behaviour</h3>{Object.entries(definition.parameters).map(([key, parameter]) => <ParameterField key={key} definition={parameter} value={item.parameters[key]} commit={value => run(() => model.parameters(item.id, { [key]: value }))} />)}</section>}
+      {!!item.track.length && <section className="inspector-section"><h3>Track · {definition.track}</h3><p className="micro-copy">{item.kind === 'ferryPlatform' || item.kind === 'tiltElevator' ? 'Point 1 moves the vehicle start and its activation area. Later points change the route.' : 'Point 1 follows the component.'} Every segment must stay clear of terrain.</p>
+        {item.track.map((point, index) => <div className="track-row" key={index}><span>{index + 1}</span><NumberField label={`Point ${index + 1} ${definition.track === 'horizontal' ? 'column' : 'row'}`} value={definition.track === 'horizontal' ? point.x : point.y} min={0} max={definition.track === 'horizontal' ? document.dimensions.width - item.width : document.dimensions.height - item.height} commit={value => run(() => { const track = item.track.map((p, i) => i === index ? { ...p, [definition.track === 'horizontal' ? 'x' : 'y']: value } : p); model.editEntity(item.id, { track }) })} />{index > 0 && item.track.length > 2 && <button aria-label={`Remove point ${index + 1}`} onClick={() => run(() => model.editEntity(item.id, { track: item.track.filter((_, i) => i !== index) }))}>×</button>}</div>)}
+        <button className="text-button" disabled={item.track.length >= 8} onClick={() => run(() => { const end = item.track.at(-1)!; model.editEntity(item.id, { track: [...item.track, { ...end, [definition.track === 'horizontal' ? 'x' : 'y']: (definition.track === 'horizontal' ? end.x : end.y) + 1 }] }) })}>+ Track point</button>
+      </section>}
+      <Connections item={item} document={document} model={model} run={run} />
+      <button className="delete-button" onClick={() => run(() => model.remove([item.id]))}>Delete component</button>
+    </> : <>
+      <div className="inspector-title"><span className="large-symbol">▤</span><div><h2>{snapshot.selectedIds.length ? 'Group selection' : 'Your paper stage'}</h2><p>{document.entities.length} components · {document.links.length} links</p></div></div>
+      <section className="inspector-section"><h3>Map size</h3><div className="field-pair"><NumberField label="Map columns" value={document.dimensions.width} min={16} max={128} commit={width => run(() => model.resize(width, document.dimensions.height))} /><NumberField label="Map rows" value={document.dimensions.height} min={12} max={64} commit={height => run(() => model.resize(document.dimensions.width, height))} /></div><p className="micro-copy">32 logical pixels per tile. Resizing keeps the top-left corner; components must remain inside the map.</p></section>
+      {snapshot.selectedIds.length > 1 && <section className="inspector-section"><p>Drag any selected component to move the group. Shift-click changes the selection.</p><button className="delete-button" onClick={() => run(() => model.remove(snapshot.selectedIds))}>Delete selected components</button></section>}
+      <section className="inspector-section"><h3>Authoring checks</h3>{snapshot.playableIssues.length ? <ul className="issue-list">{snapshot.playableIssues.slice(0, 8).map((issue, index) => <li key={index}>{issue.message}</li>)}</ul> : <p className="micro-copy">Start, exit and layout checks pass.</p>}<p className="micro-copy">Play through this stage to check each jump and mechanism.</p></section>
+    </>}
+    <details className="inspector-section entity-list"><summary>Scene contents ({document.entities.length})</summary>{document.entities.length ? document.entities.map(entity => <button key={entity.id} aria-pressed={snapshot.selectedIds.includes(entity.id)} onClick={() => model.select([entity.id])}><span>{SYMBOLS[entity.kind]} {COMPONENTS[entity.kind].label}</span><small>{entity.x},{entity.y}</small></button>) : <p className="micro-copy">Choose a component from the palette, then click the map.</p>}</details>
+  </aside>
+}

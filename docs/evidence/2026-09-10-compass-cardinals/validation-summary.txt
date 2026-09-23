@@ -1,0 +1,37 @@
+NODE
+Root npm run check: exit 0
+Verified 78 shared sprites, 82 files; pack SHA-256 a8734d091c92ef77fa1044135859457ad4c2470f4ed3a96fc89c54e74a6d94cf
+Verified 35 brand files; selected light-cradle.
+Test Files  16 passed (16)
+Tests  84 passed (84)
+Test Files  5 passed (5)
+Tests  6 passed (6)
+> tsc -p tsconfig.json
+> @journalocracy/api@0.0.0 build
+> tsc -p tsconfig.build.json
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+ANALYZE
+Analyzing mobile...
+No issues found! (ran in 2.8s)
+
+TESTS
+00:27 +462: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/presentation/paper_terrain_test.dart: bottom-grounded paper reaches the viewport without filling authored pits
+00:27 +463: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_widget_test.dart: small landscape supports briefing, explicit reset cancellation and visible save failure
+00:27 +464: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_widget_test.dart: small landscape supports briefing, explicit reset cancellation and visible save failure
+00:27 +465: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/presentation/paper_hazards_test.dart: version 2 paints continuous teeth through the former backing half
+00:27 +466: All tests passed!
+
+VISUAL
+00:00 +1: North Garden dial locks the real bridge at 844px / text 1.0
+00:03 +2: North Garden dial locks the real bridge at 640px / text 1.0
+00:04 +3: North Garden dial locks the real bridge at 568px / text 2.0
+00:05 +4: (tearDownAll)
+00:05 +4: All tests passed!
+
+BUILD
+Building nz.ac.auckland.cs734.swaybound for simulator (ios)...
+Running Xcode build...
+Xcode build done.                                           16.2s
+✓ Built build/ios/iphonesimulator/Runner.app

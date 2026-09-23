@@ -1,0 +1,56 @@
+{
+  "session": {
+    "id": "e7f27ae0-4a3e-4573-8c55-7ba9845a75f3",
+    "draftId": "eb684810-8fc6-4f26-8c6d-a46126da336e",
+    "createdAt": "2026-09-08T15:16:22.438Z",
+    "expiresAt": "2026-09-09T15:16:22.438Z",
+    "revokedAt": null,
+    "state": "active",
+    "snapshot": {
+      "id": "e1b846d0-0309-401d-a25a-b5fb1cf481f5",
+      "draftId": "eb684810-8fc6-4f26-8c6d-a46126da336e",
+      "draftRevision": 2,
+      "title": "1-4 · Prism Crossing",
+      "contentHash": "ec733d39aa0b13e8cd640f7a357a39fe1d0c8361d87382d87c22b35b5269a350",
+      "schemaVersion": 2,
+      "rulesVersion": "swaybound-1",
+      "assetPackId": "paper-theatre-v1",
+      "createdAt": "2026-09-08T15:16:22.438Z"
+    }
+  },
+  "currentDraftRevision": 2,
+  "results": [
+    {
+      "id": "5f8ba899-4036-47e4-987e-5a8e4c0913df",
+      "sessionId": "e7f27ae0-4a3e-4573-8c55-7ba9845a75f3",
+      "outcome": "passed",
+      "attempts": 1,
+      "durationMs": 7708,
+      "inputUsage": {
+        "world": [
+          {
+            "source": "stability",
+            "origins": [
+              "replay"
+            ]
+          },
+          {
+            "source": "relativeRotation",
+            "origins": [
+              "replay"
+            ]
+          }
+        ],
+        "movement": [
+          "replay"
+        ]
+      },
+      "snapshotId": "e1b846d0-0309-401d-a25a-b5fb1cf481f5",
+      "contentHash": "ec733d39aa0b13e8cd640f7a357a39fe1d0c8361d87382d87c22b35b5269a350",
+      "rulesVersion": "swaybound-1",
+      "clientResultId": "bb486b2d-6cad-4cf4-a159-40d891950b6a",
+      "clientClaimed": true,
+      "receivedAt": "2026-09-08T15:30:02.578Z"
+    }
+  ]
+}

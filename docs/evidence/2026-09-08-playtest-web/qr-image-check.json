@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "evidence": "actual browser JPEG screenshot QR decoded by independent jsQR",
+  "imageWidth": 1064,
+  "imageHeight": 1041,
+  "payloadMatchesVisibleLink": true,
+  "externalHostAllowed": false
+}

@@ -1,13 +1,21 @@
 import { buildApp } from './app.js'
+import { loadLocalEnvironment, readConfig } from './config.js'
+import { createServices } from './services.js'
+import { requestLog } from './http/logging.js'
 
-const host = process.env.HOST ?? '127.0.0.1'
-const port = Number.parseInt(process.env.PORT ?? '3000', 10)
-
-const app = buildApp({ logger: true })
+loadLocalEnvironment()
+const config = readConfig()
+const app = buildApp({ logger: {
+  serializers: { req: requestLog },
+  redact: ['req.headers.authorization', 'req.headers.cookie', 'res.headers.set-cookie'],
+} }, createServices(config))
 
 try {
-  await app.listen({ host, port })
-} catch (error) {
-  app.log.error(error)
+  await app.listen({ host: config.host, port: config.port })
+} catch {
+  app.log.error('Local API startup failed; check configuration and migrations')
+  await app.close()
   process.exit(1)
 }
+
+for (const signal of ['SIGINT', 'SIGTERM'] as const) process.once(signal, () => { void app.close() })

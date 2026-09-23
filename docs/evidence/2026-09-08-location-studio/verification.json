@@ -1,0 +1,43 @@
+{
+  "baseCommit": "08d97527ee59904b78dcb970c68b45829c854a77",
+  "cleanSource": "/tmp/swaybound-location-clean.c9xwaeey",
+  "sourceSha256": {
+    "apps/mobile/android/app/src/main/AndroidManifest.xml": "5c9a704f4d6d658bcc236bb606e3648ec329014758094f7da9b8455bc224874f",
+    "apps/mobile/ios/Runner/Info.plist": "d003afece641c334fa8cccaa647a3016f40f169d468cf783a31117ade3d32973",
+    "apps/mobile/lib/sensors/sensor_features.dart": "77266be50fedc3acfaabb8b553d1f589e87bcdc261e8cb1db51d9a46bf862966",
+    "apps/mobile/lib/sensors/sensor_lab_page.dart": "7efa1e29b0c4e64dae4ec1fce2ba5436bb3c133d1241aa7bb9f50b24f2a92f69",
+    "apps/mobile/lib/sensors/sensor_session.dart": "38512dd7d957a1f0521796c3cb7437e1356ac39ec657b63041ff417d29cb5a6b",
+    "apps/mobile/lib/sensors/synthetic_sensor_device.dart": "25707095f175b2a3fc01199c24a0a196430848efda1b5e7aa41bbc3c4ad88c4a",
+    "apps/mobile/test/sensors/sensor_session_test.dart": "fadf692ed32182b963a6c13b241247c14d84a5f9b5d79c44732484432b8b1069",
+    "packages/swaybound_sensors/android/build.gradle.kts": "ed16eafc0ddf2cdf998f55e54e99f2293947c857eda796780b4f2ec010fc9809",
+    "packages/swaybound_sensors/android/src/main/kotlin/nz/ac/auckland/cs734/swaybound/sensors/CoarseRegion.kt": "3b797a23e4b2060ae7db485d52276af4ce823ab2802571f486545370f986a8a7",
+    "packages/swaybound_sensors/android/src/main/kotlin/nz/ac/auckland/cs734/swaybound/sensors/OneShotCoarseLocation.kt": "a9de9270445b5a91f7ae715ac2641fd69dab6c94889b562cf0d9a7a2b01b11fa",
+    "packages/swaybound_sensors/android/src/main/kotlin/nz/ac/auckland/cs734/swaybound/sensors/SwayboundSensorsPlugin.kt": "15a50fa55920c1f9ca6b4069dfa13e8626e395b2f5472b6e973186e2ba3978fc",
+    "packages/swaybound_sensors/android/src/test/kotlin/nz/ac/auckland/cs734/swaybound/sensors/CoarseRegionTest.kt": "4323cf74a9f0e6b381cbc81a8c8d3f9e75c5b7bdfea1db0d7b37bfb5df2f8c73",
+    "packages/swaybound_sensors/ios/swaybound_sensors/Sources/swaybound_sensors/CoarseRegion.swift": "f1443369b1553413cbdf79020f4a51f371e2a01e8850806c3c2dd34e82be3156",
+    "packages/swaybound_sensors/ios/swaybound_sensors/Sources/swaybound_sensors/OneShotCoarseLocation.swift": "c5a134b4de5fe78a2a22bf7c931409038ed9102c49fb401ed976bd18f9389b88",
+    "packages/swaybound_sensors/ios/swaybound_sensors/Sources/swaybound_sensors/SwayboundSensorsPlugin.swift": "aae9375c20be4becf11535486f65b4217773c67e72408476ec2e92b46349ea40",
+    "packages/swaybound_sensors/lib/swaybound_sensors.dart": "57cf78fe0e394a708634c51ad6c1a482290d75734f304a6c6611e9d30fefb4df",
+    "packages/swaybound_sensors/test/CoarseRegionCheck.swift": "6a9c23ecfa28a9fb1c467d5694e2f6ad7f446c460aa862ecb8cb07c6940a20c0",
+    "packages/swaybound_sensors/test/coarse-region-v1.csv": "7877d0508511d72806e5e4ec9aff4f3fcb4dfdd2d81d8fc172735cf3b3e72147"
+  },
+  "iosSimulator": "iPhone 16e, iOS 26.3",
+  "simulatorProcessId": 96289,
+  "captures": [
+    "ios-final-native-904",
+    "ios-final-stopped"
+  ],
+  "publicSimulatedLocationFixture": {
+    "latitude": 45.5,
+    "longitude": 45.5,
+    "expectedSeed": 904
+  },
+  "hardwarePositionTested": false,
+  "mobileTests": 185,
+  "nativeSharedFixtures": 21,
+  "mainAndCleanAnalysis": true,
+  "mainAndCleanIOSBuild": true,
+  "mainAndCleanAndroidBuild": true,
+  "coarseOnlyMergedManifestAssertions": true,
+  "userSigningFilePreserved": true
+}

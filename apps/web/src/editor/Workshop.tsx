@@ -1,0 +1,131 @@
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { COMPONENTS, COMPONENT_KINDS, DECORATION_KINDS, V2_LIMITS, parseLevelV2, upgradeV1ToV2 } from '@journalocracy/contracts'
+import type { ComponentKind, DecorationKind, GridRect, TerrainKind } from '@journalocracy/contracts'
+import type { EditorClipboard, PaintBrush } from './core/editor-model'
+import { blankSheet, openBrowserDraft } from './view/browser-draft'
+import type { ReactNode } from 'react'
+import type { BrowserDraft } from './view/browser-draft'
+import { MapCanvas } from './view/MapCanvas'
+import type { EditorTool, Layers } from './view/MapCanvas'
+import { Inspector } from './view/Inspector'
+import { SYMBOLS } from './view/paper-renderer'
+import { DesktopPlaytest } from '../desktop-playtest'
+
+const TOOLS: readonly { id: EditorTool; label: string; symbol: string; key: string }[] = [
+  { id: 'select', label: 'Select', symbol: '↖', key: 'V' }, { id: 'brush', label: 'Brush', symbol: '✎', key: 'B' },
+  { id: 'line', label: 'Line', symbol: '╱', key: 'L' }, { id: 'rectangle', label: 'Rectangle', symbol: '▧', key: 'R' },
+  { id: 'fill', label: 'Fill', symbol: '▨', key: 'F' }, { id: 'erase', label: 'Erase', symbol: '◇', key: 'E' }, { id: 'pan', label: 'Pan', symbol: '✥', key: 'H' },
+]
+const CATEGORIES = [['journey', 'Journey'], ['hazard', 'Hazards'], ['mechanism', 'Moving paper'], ['station', 'Sensor stations'], ['laboratory', 'Device laboratory']] as const
+const HINTS: Record<EditorTool, string> = { select: 'Drag a component to move it. Drag empty space to select a region. Shift-click adds to a group.', brush: 'Drag to paint a continuous stroke. Each stroke is one undo.', line: 'Drag between two cells to draw a line.', rectangle: 'Drag opposite corners to paint a filled rectangle.', fill: 'Click a connected region to fill the current layer.', erase: 'Drag to erase. On the terrain layer, touching a component erases its whole footprint.', pan: 'Drag to move around the stage. Ctrl / ⌘ + wheel zooms.', place: 'Click an empty position to place this component. Select it to edit its behaviour.', paste: 'Click the top-left destination to paste your copied selection.', activation: 'Click the top-left tile for the Marked shore. Only the gold area moves. Escape cancels.' }
+
+export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { draft?: BrowserDraft; navigation?: ReactNode; syncStatus?: ReactNode }) {
+  const [draft] = useState(() => suppliedDraft ?? openBrowserDraft()); const model = draft.model
+  const snapshot = useSyncExternalStore(model.subscribe, model.getSnapshot)
+  const recovery = useSyncExternalStore(draft.subscribe, draft.getSnapshot)
+  const [tool, setTool] = useState<EditorTool>('brush')
+  const [brush, setBrush] = useState<PaintBrush>({ layer: 'terrain', value: 'solid' })
+  const [component, setComponent] = useState<ComponentKind>('railPlatform')
+  const [search, setSearch] = useState(''); const [clipboard, setClipboard] = useState<EditorClipboard | null>(null)
+  const [region, setRegion] = useState<GridRect | null>(null)
+  const [layers, setLayers] = useState<Layers>({ grid: true, back: true, front: true, links: true, activation: true })
+  const [notice, setNotice] = useState(''); const [help, setHelp] = useState(false)
+  const fileInput = useRef<HTMLInputElement>(null)
+  const workshopRoot = useRef<HTMLElement>(null)
+  const importing = useRef(false)
+  const activeLabel = tool === 'place' ? COMPONENTS[component].label : tool === 'paste' ? 'Paste selection' : tool === 'activation' ? 'Place Marked shore' : TOOLS.find(item => item.id === tool)?.label
+  function run(action: () => unknown) {
+    setNotice('')
+    try { action() } catch (error) { setNotice(error instanceof Error ? error.message : 'This edit could not be applied.') }
+  }
+  function chooseTool(next: EditorTool) { setTool(next); setRegion(null) }
+  function copy() { run(() => { const copied = region ? model.copyRegion(region) : model.copyEntities(snapshot.selectedIds); setClipboard(copied); setNotice(`Copied ${copied.width} × ${copied.height} selection. Choose Paste, then click a destination.`) }) }
+  function exportFile() {
+    draft.commitPendingInputs()
+    const exported = model.getSnapshot().document
+    const blob = new Blob([JSON.stringify(exported, null, 2) + '\n'], { type: 'application/json' })
+    const url = URL.createObjectURL(blob); const anchor = document.createElement('a')
+    anchor.href = url; anchor.download = `${exported.title.replace(/[^\p{L}\p{N}_-]+/gu, '-').slice(0, 60) || 'swaybound-level'}.v2.json`; anchor.click()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+    setNotice('JSON export requested. Keep the downloaded file as a portable copy.')
+  }
+  async function importFile(file: File | undefined) {
+    if (!file || importing.current) return
+    importing.current = true
+    const revision = model.getSnapshot().revision
+    try {
+      if (file.size > V2_LIMITS.bytes * 4) throw new Error('Choose a JSON file smaller than 2 MiB. The validated map is limited to 512 KiB.')
+      const value: unknown = JSON.parse(await file.text())
+      const document = typeof value === 'object' && value !== null && 'schemaVersion' in value && value.schemaVersion === 1 ? upgradeV1ToV2(value, file.name.replace(/\.json$/i, '')) : parseLevelV2(value)
+      if (revision !== model.getSnapshot().revision) throw new Error('The map changed while the file was loading. Import again to replace it.')
+      model.replace(document); model.select([]); setRegion(null); setNotice('Imported as an editable V2 document. Undo returns to the previous sheet.')
+    } catch (error) { setNotice(error instanceof Error ? error.message : 'Could not import this file.') }
+    finally { importing.current = false; if (fileInput.current) fileInput.current.value = '' }
+  }
+  useEffect(() => draft.start(), [draft])
+  useEffect(() => draft.registerInputCommit(() => {
+    const input = document.activeElement
+    if (input instanceof HTMLElement && workshopRoot.current?.contains(input)) input.blur()
+  }), [draft])
+  useEffect(() => {
+    const storage = (event: StorageEvent) => { if (event.key === null || event.key.startsWith(draft.storagePrefix)) draft.externalChange() }
+    window.addEventListener('storage', storage); return () => window.removeEventListener('storage', storage)
+  }, [draft])
+  useEffect(() => {
+    const unload = (event: BeforeUnloadEvent) => { draft.commitPendingInputs(); if (draft.getSnapshot().kind !== 'saved') { event.preventDefault(); event.returnValue = '' } }
+    window.addEventListener('beforeunload', unload); return () => window.removeEventListener('beforeunload', unload)
+  }, [draft])
+  useEffect(() => {
+    const keydown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement
+      if (target instanceof HTMLElement && target.closest('input, textarea, select, [contenteditable="true"], dialog, [role="dialog"]')) return
+      const key = event.key.toLowerCase(); const command = event.metaKey || event.ctrlKey
+      if (command) {
+        if (key === 'z') { event.preventDefault(); run(() => event.shiftKey ? model.redo() : model.undo()); setRegion(null) }
+        else if (key === 'y') { event.preventDefault(); run(() => model.redo()); setRegion(null) }
+        else if (key === 'c') { event.preventDefault(); copy() }
+        else if (key === 'v' && clipboard) { event.preventDefault(); chooseTool('paste') }
+        return
+      }
+      if (key === 'delete' || key === 'backspace') { event.preventDefault(); run(() => model.remove(snapshot.selectedIds)) }
+      else if (key === 'escape') { chooseTool('select'); model.select([]); setNotice('') }
+      else if (['arrowleft', 'arrowright', 'arrowup', 'arrowdown'].includes(key) && snapshot.selectedIds.length) {
+        event.preventDefault()
+        const dx = key === 'arrowleft' ? -1 : key === 'arrowright' ? 1 : 0; const dy = key === 'arrowup' ? -1 : key === 'arrowdown' ? 1 : 0
+        const selected = snapshot.selectedIds.length === 1 ? snapshot.document.entities.find(item => item.id === snapshot.selectedIds[0]) : undefined
+        run(() => tool === 'activation' && selected?.activation ? model.placeMarkedShore(selected.id, { x: selected.activation.x + dx, y: selected.activation.y + dy }) : model.move(snapshot.selectedIds, dx, dy))
+      }
+      else { const next = TOOLS.find(item => item.key.toLowerCase() === key); if (next) { event.preventDefault(); chooseTool(next.id) } }
+    }
+    window.addEventListener('keydown', keydown); return () => window.removeEventListener('keydown', keydown)
+  })
+  return <main className="workshop" ref={workshopRoot}>
+    {navigation}
+    <header className="workshop-header">
+      <a className="wordmark" href="#workshop" aria-label="Swaybound workshop"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34V18a12 12 0 0 1 24 0v16M13 34V18a7 7 0 0 1 14 0v16" fill="none" stroke="currentColor" strokeWidth="2"/><path d="m20 13 5 7-5 7-5-7Z" fill="#eab85f"/><path d="m5 32 30-8" stroke="currentColor" strokeWidth="2"/></svg><span>Swaybound<small>THE PAPER WORKSHOP</small></span></a>
+      <div className="document-heading"><label><span className="sr-only">Level title</span><input key={snapshot.document.title} defaultValue={snapshot.document.title} maxLength={80} placeholder="Name your fold" onBlur={event => run(() => model.setTitle(event.target.value))} onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur(); if (event.key === 'Escape') { event.currentTarget.value = snapshot.document.title; event.currentTarget.blur() } }} /></label><span className="document-location">{syncStatus ? 'DATABASE DRAFT' : 'BROWSER SKETCHBOOK'} <span> / </span> Paper theatre</span></div>
+      <div className="header-actions"><button title="Clear this map as one undoable edit. Create a separate project in My stages." onClick={() => { run(() => model.replace(blankSheet())); setRegion(null) }}>New sheet</button><button onClick={() => fileInput.current?.click()}>Import</button><button className="primary-button" onClick={exportFile}>Export JSON <span aria-hidden="true">↗</span></button><DesktopPlaytest readDocument={() => { draft.commitPendingInputs(); return model.getSnapshot().document }} /><button className="icon-button" aria-label="Editor help" onClick={() => setHelp(!help)}>?</button></div>
+      <input className="sr-only" tabIndex={-1} ref={fileInput} type="file" accept=".json,application/json" aria-label="Import level JSON" onChange={event => { void importFile(event.target.files?.[0]) }} />
+    </header>
+    <div className="tool-strip" role="toolbar" aria-label="Editing tools"><div className="tool-group">{TOOLS.map(item => <button key={item.id} aria-label={`${item.label} tool`} aria-pressed={tool === item.id} title={`${item.label} (${item.key})`} onClick={() => chooseTool(item.id)}><span aria-hidden="true">{item.symbol}</span><span>{item.label}</span></button>)}</div><div className="tool-group history-tools"><button disabled={!snapshot.undoLabel} title={snapshot.undoLabel ?? 'Nothing to undo'} onClick={() => { run(() => model.undo()); setRegion(null) }}>↶ Undo</button><button disabled={!snapshot.redoLabel} title={snapshot.redoLabel ?? 'Nothing to redo'} onClick={() => { run(() => model.redo()); setRegion(null) }}>↷ Redo</button><button disabled={!region && !snapshot.selectedIds.length} onClick={copy}>Copy</button><button aria-pressed={tool === 'paste'} disabled={!clipboard} onClick={() => chooseTool('paste')}>Paste</button></div></div>
+    {help && <section className="help-panel" aria-label="Editor help"><h2>Build a stage, one fold at a time.</h2><p>Choose terrain or a component on the left. Draw on the grid, then select a component to edit its properties on the right. Decorations never change collision.</p><p><strong>V</strong> select · <strong>B</strong> brush · <strong>L</strong> line · <strong>R</strong> rectangle · <strong>F</strong> fill · <strong>E</strong> erase · <strong>H</strong> pan. ⌘ / Ctrl + Z undoes; Shift + Z redoes. Copy and Paste use an internal editor clipboard. Escape cancels a gesture.</p><p>Scroll to pan; Ctrl / ⌘ + scroll to zoom. Arrow keys move selected components one tile. Changes stay in this browser’s local draft. Export JSON to carry a copy elsewhere.</p><button onClick={() => setHelp(false)}>Close help</button></section>}
+    <div className="editor-body" id="workshop">
+      <aside className="palette" aria-label="Tile palette"><div className="panel-heading"><span>01 / PALETTE</span><span>32 px</span></div>
+        <section className="palette-section"><h2>Building blocks</h2><div className="layer-tabs" aria-label="Paint layer">{(['terrain', 'back', 'front'] as const).map(layer => <button key={layer} aria-pressed={brush.layer === layer} onClick={() => { setBrush(layer === 'terrain' ? { layer, value: 'solid' } : { layer, value: 'grass' }); chooseTool('brush') }}>{layer === 'terrain' ? 'Terrain' : layer === 'back' ? 'Behind' : 'In front'}</button>)}</div>
+          <div className="tile-options">{brush.layer === 'terrain' ? (['solid', 'oneWay', 'empty'] as TerrainKind[]).map(kind => <button aria-pressed={tool !== 'place' && brush.value === kind} key={kind} onClick={() => { setBrush({ layer: 'terrain', value: kind }); if (['select', 'place', 'paste', 'pan', 'activation'].includes(tool)) chooseTool('brush') }}><span aria-hidden="true" className={`tile-swatch terrain-${kind}`}/><span>{kind === 'solid' ? 'Earth' : kind === 'oneWay' ? 'Ledge' : 'Empty'}</span></button>) : DECORATION_KINDS.map(kind => <button key={kind} aria-pressed={tool !== 'place' && brush.value === kind} onClick={() => { setBrush({ layer: brush.layer as 'back' | 'front', value: kind as DecorationKind }); if (['select', 'place', 'paste', 'pan', 'activation'].includes(tool)) chooseTool('brush') }}><span className="decoration-symbol" aria-hidden="true">{({ none: '·', grass: '⋏', fan: '✣', cloud: '☁', gear: '⚙', star: '✦' })[kind]}</span><span>{kind}</span></button>)}</div>
+          {brush.layer !== 'terrain' && <p className="micro-copy">Grass and fan need ground below and one clear tile around marks and devices. Crossed leaves are hidden in play.</p>}
+        </section>
+        <label className="palette-search"><span className="sr-only">Find a component</span><input type="search" placeholder="Find a component…" value={search} onChange={event => setSearch(event.target.value)} /></label>
+        {CATEGORIES.map(([category, label]) => { const kinds = COMPONENT_KINDS.filter(kind => kind !== 'compassBeacon' && COMPONENTS[kind].category === category && COMPONENTS[kind].label.toLowerCase().includes(search.toLowerCase())); return kinds.length ? <section className="palette-section" key={category}><h2>{label}<small>{kinds.length}</small></h2><div className="component-options">{kinds.map(kind => <button key={kind} aria-pressed={tool === 'place' && component === kind} onClick={() => { setComponent(kind); chooseTool('place') }}><span className={`component-symbol category-${category}`} aria-hidden="true">{SYMBOLS[kind]}</span><span>{COMPONENTS[kind].label}<small>{COMPONENTS[kind].width[2]} × {COMPONENTS[kind].height[2]}{COMPONENTS[kind].sources.length ? ' · sensor' : ''}</small></span></button>)}</div></section> : null })}
+        <p className="palette-footnote">Paper theatre · authoring preview<br />One grid. Many ways to play.</p>
+      </aside>
+      <section className="stage-column" aria-label="Map workspace"><div className="stage-heading"><span>02 / COMPOSE</span><div>{(['grid', 'back', 'front', 'links', 'activation'] as const).map(layer => <label key={layer}><input type="checkbox" checked={layers[layer]} onChange={event => setLayers({ ...layers, [layer]: event.target.checked })} />{layer === 'back' ? 'Behind' : layer === 'front' ? 'In front' : layer === 'links' ? 'Signals' : layer === 'activation' ? 'Marked shores' : 'Grid'}</label>)}</div></div>
+        <MapCanvas model={model} snapshot={snapshot} tool={tool} brush={brush} component={component} clipboard={clipboard} region={region} layers={layers} onRegion={setRegion} onActivationPlaced={() => chooseTool('select')} report={setNotice} run={run} />
+        <div className="stage-guidance"><strong>{activeLabel}</strong><span>{HINTS[tool]}</span></div>
+      </section>
+      <Inspector model={model} snapshot={snapshot} run={run} placingShore={tool === 'activation'} onPlaceShore={() => { setLayers(previous => ({ ...previous, activation: true })); chooseTool(tool === 'activation' ? 'select' : 'activation') }} />
+    </div>
+    <footer className="workshop-status"><div className={`recovery-status is-${recovery.kind}`} role="status"><span aria-hidden="true">●</span>{recovery.text}</div><span>{syncStatus ?? 'Browser sketchbook · no database sync'}</span></footer>
+    {notice && <div className="notice" role="alert"><span>{notice}</span><button aria-label="Dismiss message" onClick={() => setNotice('')}>×</button></div>}
+  </main>
+}

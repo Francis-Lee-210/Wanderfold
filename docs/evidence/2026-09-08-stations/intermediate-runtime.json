@@ -1,0 +1,13 @@
+{
+  "simulatorPid": 4649,
+  "scope": "Runtime before import-dialog ownership fix. Core Location is a system-simulated fixture, not physical hardware.",
+  "files": {
+    "apps/mobile/lib/gameplay/level_screen.dart": "701a5306a8e05547c2dfa51099bfd5d2aa7957bb2ebca03bdc9ccc6fa21629c4",
+    "apps/mobile/lib/gameplay/run_completion.dart": "04ed78469bcb78548f0c01a7c30fbd9c70426c856d02ea81a2c8de99950bea0a",
+    "apps/mobile/lib/gameplay/input/world_input_replay.dart": "4ee20ab44b66a1f03867e30adcdbbd3b27fb5cb3f8d5bc8e4368547c2dea7c9a",
+    "apps/mobile/lib/gameplay/station_controller.dart": "48b639f376ab00eb6499af70b694a104b1e955ab3037b27f139a4b1dacac0c54",
+    "apps/mobile/lib/gameplay/station_page.dart": "721fd0fd89e7e45bfa3684b03a05228a5e67658706cb4be5cc3379719dc0715b",
+    "apps/mobile/lib/gameplay/world/level_simulation.dart": "44575e7efb12071d81f63875ddccc28bbc3477b2a5dd0fa274b58fe556ac3f19",
+    "apps/mobile/lib/gameplay/world/mechanism_simulation.dart": "ad87a12bf0df304d9f3e25ba02fa1d74ae51405bc48d075574015bc7d21969a5"
+  }
+}

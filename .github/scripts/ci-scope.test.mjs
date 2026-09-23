@@ -101,6 +101,23 @@ test('workflow keeps PR cancellation and manual runs separate from automatic run
   assert.equal(manual.cancelInProgress, true);
 });
 
+test('full JavaScript builds prepare Flutter dependencies before the desktop playtest build', () => {
+  const workflow = readFileSync(new URL('../workflows/ci.yml', import.meta.url), 'utf8');
+  const flutterSetup = workflow.indexOf('      - name: Set up Flutter');
+  const flutterDependencies = workflow.indexOf('      - name: Install Flutter dependencies from the lockfile');
+  const fullJavaScriptChecks = workflow.indexOf('      - name: Run full JavaScript and TypeScript checks');
+  const fullJavaScriptScope = "steps.scope.outputs.javascript == 'true' && steps.scope.outputs.full == 'true'";
+
+  assert.ok(flutterSetup >= 0 && flutterDependencies >= 0 && fullJavaScriptChecks >= 0);
+  assert.ok(flutterSetup < fullJavaScriptChecks, 'Flutter must be available before a full Web build');
+  assert.ok(flutterDependencies < fullJavaScriptChecks, 'Mobile packages must be resolved before compiling the desktop playtest');
+
+  const setupBlock = workflow.slice(flutterSetup, flutterDependencies);
+  const dependencyBlock = workflow.slice(flutterDependencies, fullJavaScriptChecks);
+  assert.match(setupBlock, new RegExp(fullJavaScriptScope.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  assert.match(dependencyBlock, new RegExp(fullJavaScriptScope.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+});
+
 test('manual runs always validate both groups, including a docs-only branch', () => {
   assert.deepEqual(flags(determineScope('workflow_dispatch', {})), [true, true, true]);
 });

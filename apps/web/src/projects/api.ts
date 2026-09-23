@@ -1,0 +1,69 @@
+import { canonicalHash, parseLevelV1, parseLevelV2 } from '@journalocracy/contracts'
+import type { LevelDocumentV1, LevelDocumentV2 } from '@journalocracy/contracts'
+
+export const API_ORIGIN = 'http://127.0.0.1:3000'
+export interface Account { id: string; name: string; email: string; emailVerified: true; role: 'author' | 'admin' }
+export interface DraftSummary { id: string; title: string; schemaVersion: 1 | 2; revision: number; contentHash: string; archivedAt: string | null; createdAt: string; updatedAt: string }
+export interface ServerDraft extends DraftSummary { document: LevelDocumentV1 | LevelDocumentV2 }
+export class RequestError extends Error {
+  readonly status: number
+  readonly code: string
+  constructor(status: number, code: string, message: string) { super(message); this.status = status; this.code = code }
+}
+type Transport = typeof fetch
+function object(value: unknown): Record<string, unknown> {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('The local server returned an invalid response.')
+  return value as Record<string, unknown>
+}
+function summary(value: unknown): DraftSummary {
+  const record = object(value)
+  if (typeof record.id !== 'string' || !/^[0-9a-f-]{36}$/i.test(record.id) || typeof record.title !== 'string' || record.title.length > 80 || (record.schemaVersion !== 1 && record.schemaVersion !== 2) || !Number.isInteger(record.revision) || Number(record.revision) < 1 || typeof record.contentHash !== 'string' || !/^[a-f0-9]{64}$/.test(record.contentHash) || ![record.createdAt, record.updatedAt].every(date => typeof date === 'string' && Number.isFinite(Date.parse(date))) || !(record.archivedAt === null || (typeof record.archivedAt === 'string' && Number.isFinite(Date.parse(record.archivedAt))))) throw new Error('The local server returned invalid draft metadata.')
+  return { id: record.id, title: record.title, schemaVersion: record.schemaVersion as 1 | 2, revision: Number(record.revision), contentHash: record.contentHash, archivedAt: record.archivedAt as string | null, createdAt: record.createdAt as string, updatedAt: record.updatedAt as string }
+}
+export async function readServerDraft(value: unknown): Promise<ServerDraft> {
+  const metadata = summary(value); const raw = object(value).document
+  const document = metadata.schemaVersion === 1 ? parseLevelV1(raw) : parseLevelV2(raw)
+  if (await canonicalHash(document) !== metadata.contentHash) throw new Error('The downloaded map does not match its content hash. Your editor has not been replaced.')
+  if (document.schemaVersion === 2 && document.title !== metadata.title) throw new Error('The map title does not match its metadata.')
+  return { ...metadata, document }
+}
+
+/** Cookies are HttpOnly and managed by Better Auth on the local API. */
+export class LocalApi {
+  private readonly transport: Transport
+  private readonly owner: string | undefined
+  constructor(transport: Transport = (...args) => fetch(...args), owner?: string) { this.transport = transport; this.owner = owner }
+  forAccount(owner: string) { return new LocalApi(this.transport, owner) }
+  async request(path: string, body?: unknown, method = 'POST', signal?: AbortSignal): Promise<unknown> {
+    const timeout = AbortSignal.timeout(15000)
+    let response: Response
+    try {
+      response = await this.transport(`${API_ORIGIN}${path}`, { method: body === undefined ? 'GET' : method, credentials: 'include', cache: 'no-store', signal: signal ? AbortSignal.any([signal, timeout]) : timeout, headers: { ...(body === undefined ? {} : { 'Content-Type': 'application/json' }), ...(this.owner ? { 'X-Swaybound-Account': this.owner } : {}) }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) })
+    } catch { throw new RequestError(0, 'CONNECTION_FAILED', 'Could not reach the local server. Your map remains in the editor. Check the local API and retry.') }
+    const value: unknown = await response.json().catch(() => null)
+    if (!response.ok) {
+      const error = value && typeof value === 'object' ? value as Record<string, unknown> : {}
+      throw new RequestError(response.status, typeof error.code === 'string' ? error.code : 'REQUEST_FAILED', typeof error.message === 'string' ? error.message : 'The local server could not complete this request.')
+    }
+    return value
+  }
+  async me(signal?: AbortSignal): Promise<Account | null> {
+    try {
+      const value = object(await this.request('/api/v1/me', undefined, 'GET', signal))
+      if (![value.id, value.name, value.email].every(item => typeof item === 'string') || value.emailVerified !== true || !['author', 'admin'].includes(String(value.role))) throw new Error('Invalid account response.')
+      return value as unknown as Account
+    } catch (error) { if (error instanceof RequestError && error.status === 401) return null; throw error }
+  }
+  async list(archived = false, cursor?: string) {
+    const result = object(await this.request(`/api/v1/drafts?state=${archived ? 'archived' : 'active'}${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`))
+    if (!Array.isArray(result.drafts) || !(result.nextCursor === null || typeof result.nextCursor === 'string')) throw new Error('Invalid project list response.')
+    return { drafts: result.drafts.map(summary), nextCursor: result.nextCursor as string | null }
+  }
+  async get(id: string) { return readServerDraft(await this.request(`/api/v1/drafts/${encodeURIComponent(id)}`)) }
+  async create(document: LevelDocumentV2, requestId: string) { return readServerDraft(await this.request('/api/v1/drafts', { requestId, document })) }
+  async save(id: string, expectedRevision: number, document: LevelDocumentV2) { return readServerDraft(await this.request(`/api/v1/drafts/${encodeURIComponent(id)}`, { expectedRevision, document }, 'PUT')) }
+  async archive(draft: DraftSummary, archived: boolean) { return readServerDraft(await this.request(`/api/v1/drafts/${encodeURIComponent(draft.id)}/archive`, { expectedRevision: draft.revision, archived }, 'PATCH')) }
+  auth(path: string, body: Record<string, unknown>) { return this.request(`/api/auth/${path}`, body) }
+}
+export const localApi = new LocalApi()
+export function errorMessage(error: unknown) { return error instanceof Error ? error.message : 'The request could not be completed.' }

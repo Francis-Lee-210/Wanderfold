@@ -1,0 +1,148 @@
+import { useEffect, useRef, useState } from 'react'
+import type { PointerEvent as ReactPointerEvent } from 'react'
+import type { ComponentKind, GridPoint, GridRect } from '@journalocracy/contracts'
+import { EditorModel } from '../core/editor-model'
+import type { EditorClipboard, EditorSnapshot, PaintBrush } from '../core/editor-model'
+import { contains, gridLine, gridRectangle, rectangleCells } from '../core/grid'
+import { fitViewport, gridPoint, zoomViewport } from './viewport'
+import type { SurfaceSize, Viewport } from './viewport'
+import { renderPaperMap } from './paper-renderer'
+
+export type EditorTool = 'select' | 'brush' | 'line' | 'rectangle' | 'fill' | 'erase' | 'pan' | 'place' | 'paste' | 'activation'
+export interface Layers { grid: boolean; back: boolean; front: boolean; links: boolean; activation: boolean }
+interface Gesture {
+  id: number; tool: EditorTool; start: GridPoint; last: GridPoint; points: GridPoint[]
+  origin: GridPoint; view: Viewport; revision: number; moveIds: readonly string[]; extend: boolean
+}
+interface Props {
+  model: EditorModel; snapshot: EditorSnapshot; tool: EditorTool; brush: PaintBrush; component: ComponentKind
+  clipboard: EditorClipboard | null; region: GridRect | null; layers: Layers
+  onRegion: (region: GridRect | null) => void; onActivationPlaced: () => void; report: (message: string) => void; run: (action: () => unknown) => void
+}
+export function MapCanvas({ model, snapshot, tool, brush, component, clipboard, region, layers, onRegion, onActivationPlaced, report, run }: Props) {
+  const host = useRef<HTMLDivElement>(null); const canvas = useRef<HTMLCanvasElement>(null)
+  const [size, setSize] = useState<SurfaceSize>({ width: 800, height: 600 })
+  const [manualView, setManualView] = useState<Viewport | null>(null)
+  const [hover, setHover] = useState<GridPoint | null>(null)
+  const [gesture, setGesture] = useState<Gesture | null>(null)
+  const active = useRef<Gesture | null>(null)
+  const view = manualView ?? fitViewport(size, snapshot.document.dimensions.width, snapshot.document.dimensions.height)
+  useEffect(() => {
+    const node = host.current
+    if (!node) return
+    const observer = new ResizeObserver(([entry]) => setSize({ width: Math.max(1, entry.contentRect.width), height: Math.max(1, entry.contentRect.height) }))
+    observer.observe(node); return () => observer.disconnect()
+  }, [])
+  useEffect(() => {
+    const node = canvas.current; const ctx = node?.getContext('2d')
+    if (!node || !ctx) return
+    const ratio = Math.min(window.devicePixelRatio || 1, 2)
+    node.width = Math.round(size.width * ratio); node.height = Math.round(size.height * ratio)
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
+    const selected = gesture?.tool === 'select' && !gesture.moveIds.length ? gridRectangle(gesture.start, gesture.last) : region
+    let points: readonly GridPoint[] = []
+    if (gesture && ['brush', 'erase'].includes(gesture.tool)) points = gesture.points
+    if (gesture?.tool === 'line') points = gridLine(gesture.start, gesture.last)
+    if (gesture?.tool === 'rectangle') points = rectangleCells(gridRectangle(gesture.start, gesture.last))
+    const activation = snapshot.selectedIds.length === 1 ? snapshot.document.entities.find(item => item.id === snapshot.selectedIds[0])?.activation : null
+    renderPaperMap(ctx, size, view, snapshot.document, { ...layers, selectedIds: snapshot.selectedIds, hover, region: selected,
+      points, placement: tool === 'place' ? component : null,
+      activationPlacement: tool === 'activation' && hover && activation ? { ...activation, ...hover } : null,
+      move: gesture?.moveIds.length ? { ids: gesture.moveIds, dx: gesture.last.x - gesture.start.x, dy: gesture.last.y - gesture.start.y } : undefined })
+  }, [size, view, snapshot, layers, hover, gesture, region, tool, component])
+  useEffect(() => {
+    const node = canvas.current
+    if (!node) return
+    const wheel = (event: WheelEvent) => {
+      event.preventDefault()
+      if (active.current) return
+      const rect = node.getBoundingClientRect()
+      if (event.ctrlKey || event.metaKey) setManualView(current => zoomViewport(current ?? view, Math.exp(-event.deltaY * .003), { x: event.clientX - rect.left, y: event.clientY - rect.top }))
+      else setManualView(current => { const previous = current ?? view; return { ...previous, x: previous.x - event.deltaX, y: previous.y - event.deltaY } })
+    }
+    node.addEventListener('wheel', wheel, { passive: false }); return () => node.removeEventListener('wheel', wheel)
+  }, [view])
+  useEffect(() => {
+    const cancel = () => { active.current = null; setGesture(null) }
+    window.addEventListener('blur', cancel)
+    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') cancel() }
+    window.addEventListener('keydown', escape)
+    return () => { window.removeEventListener('blur', cancel); window.removeEventListener('keydown', escape) }
+  }, [])
+  function local(event: ReactPointerEvent<HTMLCanvasElement>) { const rect = event.currentTarget.getBoundingClientRect(); return { x: event.clientX - rect.left, y: event.clientY - rect.top } }
+  function inMap(point: GridPoint) { return point.x >= 0 && point.y >= 0 && point.x < snapshot.document.dimensions.width && point.y < snapshot.document.dimensions.height }
+  function clamped(point: GridPoint): GridPoint { return { x: Math.max(0, Math.min(snapshot.document.dimensions.width - 1, point.x)), y: Math.max(0, Math.min(snapshot.document.dimensions.height - 1, point.y)) } }
+  function down(event: ReactPointerEvent<HTMLCanvasElement>) {
+    if (active.current || (event.button !== 0 && event.button !== 1)) return
+    event.preventDefault(); event.currentTarget.focus()
+    const screen = local(event); const point = gridPoint(screen, view); const action = event.button === 1 ? 'pan' : tool
+    if (action !== 'pan' && !inMap(point)) return
+    if (action === 'fill') { run(() => model.fill(point, brush)); return }
+    if (action === 'place') { run(() => model.place(component, point)); onRegion(null); return }
+    if (action === 'paste') { run(() => { if (!clipboard) throw new Error('Copy a selection first.'); model.paste(clipboard, point) }); onRegion(null); return }
+    if (action === 'activation') {
+      run(() => { model.placeMarkedShore(snapshot.selectedIds.length === 1 ? snapshot.selectedIds[0] : '', point); onActivationPlaced() }); return
+    }
+    let moveIds: readonly string[] = []
+    if (action === 'select') {
+      const hit = model.entitiesAt(point)[0]
+      onRegion(null)
+      if (hit) {
+        const ids = snapshot.selectedIds
+        if (event.shiftKey) model.select(ids.includes(hit.id) ? ids.filter(id => id !== hit.id) : [...ids, hit.id])
+        else if (!ids.includes(hit.id)) model.select([hit.id])
+        moveIds = model.getSnapshot().selectedIds
+      } else if (!event.shiftKey) model.select([])
+    }
+    const next: Gesture = { id: event.pointerId, tool: action, start: point, last: point, points: [point], origin: screen, view, revision: snapshot.revision, moveIds, extend: event.shiftKey }
+    active.current = next; setGesture(next); event.currentTarget.setPointerCapture(event.pointerId)
+  }
+  function move(event: ReactPointerEvent<HTMLCanvasElement>) {
+    const screen = local(event); const raw = gridPoint(screen, view); const point = clamped(raw)
+    setHover(inMap(raw) ? raw : null)
+    const previous = active.current
+    if (!previous || event.pointerId !== previous.id) return
+    if (previous.tool === 'pan') { setManualView({ ...previous.view, x: previous.view.x + screen.x - previous.origin.x, y: previous.view.y + screen.y - previous.origin.y }); return }
+    if (point.x === previous.last.x && point.y === previous.last.y) return
+    const points = ['brush', 'erase'].includes(previous.tool) ? [...previous.points, ...gridLine(previous.last, point).slice(1)] : previous.points
+    if (points.length > 16384) { active.current = null; setGesture(null); report('Stroke cancelled: use shorter strokes on large maps.'); return }
+    const next = { ...previous, last: point, points }; active.current = next; setGesture(next)
+  }
+  function end(event: ReactPointerEvent<HTMLCanvasElement>, cancelled = false) {
+    const previous = active.current
+    if (!previous || previous.id !== event.pointerId) return
+    active.current = null; setGesture(null)
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId)
+    if (cancelled || previous.tool === 'pan') return
+    run(() => {
+      if (model.getSnapshot().revision !== previous.revision) throw new Error('Map changed during this gesture. Try the gesture again.')
+      const { start } = previous
+      // A pointer may be released at a new cell before the final move event.
+      const last = clamped(gridPoint(local(event), previous.view))
+      const points = [...previous.points, ...gridLine(previous.last, last).slice(1)]
+      if (previous.tool === 'brush') model.paint(points, brush)
+      else if (previous.tool === 'line') model.paint([start, last], brush, 'Paint line')
+      else if (previous.tool === 'rectangle') model.paintRectangle(gridRectangle(start, last), brush)
+      else if (previous.tool === 'erase') model.erase(points, brush.layer)
+      else if (previous.tool === 'select') {
+        if (previous.moveIds.length) model.move(previous.moveIds, last.x - start.x, last.y - start.y)
+        else {
+          const area = gridRectangle(start, last); onRegion(area)
+          const ids = snapshot.document.entities.filter(item => contains(area, item) && contains(area, { x: item.x + item.width - 1, y: item.y + item.height - 1 })).map(item => item.id)
+          model.select(previous.extend ? [...model.getSnapshot().selectedIds, ...ids] : ids)
+        }
+      }
+    })
+  }
+  return <div className="map-surface" ref={host}>
+    <canvas ref={canvas} tabIndex={0} aria-label="Level map canvas" className={`map-canvas tool-${tool}`} style={{ width: size.width, height: size.height }}
+      onPointerDown={down} onPointerMove={move} onPointerUp={event => end(event)} onPointerCancel={event => end(event, true)} onLostPointerCapture={event => end(event, true)} onPointerLeave={() => { if (!active.current) setHover(null) }} />
+    <div className="canvas-caption"><span>THE STAGE</span><span>{snapshot.document.dimensions.width} × {snapshot.document.dimensions.height} tiles · 32 px</span></div>
+    <div className="viewport-controls"><span aria-live="off">{hover ? `${hover.x}, ${hover.y}` : '—, —'}</span>
+      <button aria-label="Zoom out" onClick={() => setManualView(zoomViewport(view, .8, { x: size.width / 2, y: size.height / 2 }))}>−</button>
+      <span>{Math.round(view.scale * 100)}%</span>
+      <button aria-label="Zoom in" onClick={() => setManualView(zoomViewport(view, 1.25, { x: size.width / 2, y: size.height / 2 }))}>+</button>
+      <button onClick={() => setManualView(null)}>Fit map</button>
+    </div>
+  </div>
+}
