@@ -1,0 +1,324 @@
+{
+  "verifiedAt": "2026-09-08T14:27:13.315Z",
+  "environment": "normal local API and PostgreSQL; fictional browser QA accounts",
+  "publicVersions": [
+    {
+      "id": "beb9d3e0-73e6-4a29-b974-054978d62d3f",
+      "author": {
+        "id": "db36ab4f-c6f0-4dcb-999b-93dad7083778",
+        "displayName": "Foldmaker Studio",
+        "bio": "Short paper adventures, built one tile at a time."
+      },
+      "version": {
+        "id": "cff04990-7d8b-42a3-92df-bfe635ba9d8c",
+        "number": 1,
+        "description": "A gentle first journey across folded paper quays. Learn to move, jump, and reach the waiting light.",
+        "difficulty": "gentle",
+        "sources": [],
+        "approvedAt": "2026-09-08T14:06:20.982Z",
+        "snapshot": {
+          "id": "76156da7-b123-4bb8-a1b9-bdfe3125f5e1",
+          "title": "1-1 · Firstlight Quay",
+          "contentHash": "1fe3df7a6606daa8cd5f2e61064762c23f8996864b769ded40a47516d631c05f",
+          "schemaVersion": 2,
+          "rulesVersion": "swaybound-1",
+          "assetPackId": "paper-theatre-v1"
+        }
+      }
+    },
+    {
+      "id": "beb9d3e0-73e6-4a29-b974-054978d62d3f",
+      "author": {
+        "id": "db36ab4f-c6f0-4dcb-999b-93dad7083778",
+        "displayName": "Foldmaker Studio",
+        "bio": "Short paper adventures, built one tile at a time."
+      },
+      "version": {
+        "id": "d358694e-335c-4e7e-a1a4-2e6992121525",
+        "number": 2,
+        "description": "Lantern Edition: the same gentle paper crossing, now with a distinct version title. Move, jump, and reach the waiting light.",
+        "difficulty": "gentle",
+        "sources": [],
+        "approvedAt": "2026-09-08T14:09:50.755Z",
+        "snapshot": {
+          "id": "1bb68e7e-ccf6-48ba-a90d-89973d07f658",
+          "title": "1-1 · Firstlight Quay — Lantern Edition",
+          "contentHash": "d9bf3b091911ef8810a6ba76d93d79b645ab04b98c584376f80095a7222e4562",
+          "schemaVersion": 2,
+          "rulesVersion": "swaybound-1",
+          "assetPackId": "paper-theatre-v1"
+        }
+      }
+    },
+    {
+      "id": "b5bbc469-26e8-4264-b4d1-8696200ada5e",
+      "author": {
+        "id": "db36ab4f-c6f0-4dcb-999b-93dad7083778",
+        "displayName": "Foldmaker Studio",
+        "bio": "Short paper adventures, built one tile at a time."
+      },
+      "version": {
+        "id": "9838e898-e16b-4b97-aafc-2c16dded0f26",
+        "number": 3,
+        "description": "Guide the rail platform with a gentle left or right tilt, then jump across the channel to restore the light. Open Equivalent controls to use the touch slider; Stop equivalent input clears its held value.",
+        "difficulty": "moderate",
+        "sources": [
+          "tiltX"
+        ],
+        "approvedAt": "2026-09-08T14:10:09.066Z",
+        "snapshot": {
+          "id": "13a067a0-e77f-414a-818e-64e71cf50fce",
+          "title": "1-2 · Sway Channel",
+          "contentHash": "f25b370edab9a112d5af5b43ead63a0388ef2bdbe7c5450cb9ca0b8d2883b97f",
+          "schemaVersion": 2,
+          "rulesVersion": "swaybound-1",
+          "assetPackId": "paper-theatre-v1"
+        }
+      }
+    }
+  ],
+  "author": {
+    "firstlight": {
+      "publication": {
+        "id": "beb9d3e0-73e6-4a29-b974-054978d62d3f",
+        "draftId": "28d70fbc-f1ec-4d76-a6a6-15f30ed93dc1",
+        "revision": 7,
+        "currentVersionId": "d358694e-335c-4e7e-a1a4-2e6992121525",
+        "hiddenAt": null,
+        "blockedAt": null,
+        "blockedReason": null,
+        "author": {
+          "id": "db36ab4f-c6f0-4dcb-999b-93dad7083778",
+          "displayName": "Foldmaker Studio",
+          "bio": "Short paper adventures, built one tile at a time."
+        }
+      },
+      "items": [
+        {
+          "id": "d358694e-335c-4e7e-a1a4-2e6992121525",
+          "number": 2,
+          "description": "Lantern Edition: the same gentle paper crossing, now with a distinct version title. Move, jump, and reach the waiting light.",
+          "difficulty": "gentle",
+          "sources": [],
+          "status": "approved",
+          "createdAt": "2026-09-08T14:09:17.728Z",
+          "reviewedAt": "2026-09-08T14:09:50.755Z",
+          "reviewReason": "Inspected the Lantern Edition snapshot; the original version remains independently addressable.",
+          "snapshot": {
+            "id": "1bb68e7e-ccf6-48ba-a90d-89973d07f658",
+            "title": "1-1 · Firstlight Quay — Lantern Edition",
+            "contentHash": "d9bf3b091911ef8810a6ba76d93d79b645ab04b98c584376f80095a7222e4562",
+            "schemaVersion": 2,
+            "rulesVersion": "swaybound-1",
+            "assetPackId": "paper-theatre-v1",
+            "draftRevision": 2
+          }
+        },
+        {
+          "id": "cff04990-7d8b-42a3-92df-bfe635ba9d8c",
+          "number": 1,
+          "description": "A gentle first journey across folded paper quays. Learn to move, jump, and reach the waiting light.",
+          "difficulty": "gentle",
+          "sources": [],
+          "status": "approved",
+          "createdAt": "2026-09-08T13:50:34.735Z",
+          "reviewedAt": "2026-09-08T14:06:20.982Z",
+          "reviewReason": "Fixed snapshot inspected. This introductory stage has clear movement and exit guidance.",
+          "snapshot": {
+            "id": "76156da7-b123-4bb8-a1b9-bdfe3125f5e1",
+            "title": "1-1 · Firstlight Quay",
+            "contentHash": "1fe3df7a6606daa8cd5f2e61064762c23f8996864b769ded40a47516d631c05f",
+            "schemaVersion": 2,
+            "rulesVersion": "swaybound-1",
+            "assetPackId": "paper-theatre-v1",
+            "draftRevision": 1
+          }
+        }
+      ],
+      "nextCursor": null
+    },
+    "sway": {
+      "publication": {
+        "id": "b5bbc469-26e8-4264-b4d1-8696200ada5e",
+        "draftId": "5575668e-879f-4333-8061-6cb1a81cd2a6",
+        "revision": 2,
+        "currentVersionId": "9838e898-e16b-4b97-aafc-2c16dded0f26",
+        "hiddenAt": null,
+        "blockedAt": null,
+        "blockedReason": null,
+        "author": {
+          "id": "db36ab4f-c6f0-4dcb-999b-93dad7083778",
+          "displayName": "Foldmaker Studio",
+          "bio": "Short paper adventures, built one tile at a time."
+        }
+      },
+      "items": [
+        {
+          "id": "9838e898-e16b-4b97-aafc-2c16dded0f26",
+          "number": 3,
+          "description": "Guide the rail platform with a gentle left or right tilt, then jump across the channel to restore the light. Open Equivalent controls to use the touch slider; Stop equivalent input clears its held value.",
+          "difficulty": "moderate",
+          "sources": [
+            "tiltX"
+          ],
+          "status": "approved",
+          "createdAt": "2026-09-08T14:08:20.017Z",
+          "reviewedAt": "2026-09-08T14:10:09.066Z",
+          "reviewReason": "The revised description identifies the equivalent slider and stop control. Fixed map inspected.",
+          "snapshot": {
+            "id": "13a067a0-e77f-414a-818e-64e71cf50fce",
+            "title": "1-2 · Sway Channel",
+            "contentHash": "f25b370edab9a112d5af5b43ead63a0388ef2bdbe7c5450cb9ca0b8d2883b97f",
+            "schemaVersion": 2,
+            "rulesVersion": "swaybound-1",
+            "assetPackId": "paper-theatre-v1",
+            "draftRevision": 1
+          }
+        },
+        {
+          "id": "0f71259b-1391-425b-8f25-ea096882758d",
+          "number": 2,
+          "description": "Guide the rail platform with a gentle left or right tilt, then jump across the channel to restore the light. Equivalent touch controls are available.",
+          "difficulty": "moderate",
+          "sources": [
+            "tiltX"
+          ],
+          "status": "rejected",
+          "createdAt": "2026-09-08T14:00:15.695Z",
+          "reviewedAt": "2026-09-08T14:06:41.229Z",
+          "reviewReason": "Please state where players can open the equivalent touch controls and how to stop a held tilt value.",
+          "snapshot": {
+            "id": "13a067a0-e77f-414a-818e-64e71cf50fce",
+            "title": "1-2 · Sway Channel",
+            "contentHash": "f25b370edab9a112d5af5b43ead63a0388ef2bdbe7c5450cb9ca0b8d2883b97f",
+            "schemaVersion": 2,
+            "rulesVersion": "swaybound-1",
+            "assetPackId": "paper-theatre-v1",
+            "draftRevision": 1
+          }
+        },
+        {
+          "id": "9a00fb39-29f1-4550-9686-292cf65c0ca4",
+          "number": 1,
+          "description": "Guide the rail platform with a gentle left or right tilt, then jump across the channel to restore the light. Equivalent touch controls are available.",
+          "difficulty": "moderate",
+          "sources": [
+            "tiltX"
+          ],
+          "status": "withdrawn",
+          "createdAt": "2026-09-08T13:57:59.162Z",
+          "reviewedAt": "2026-09-08T13:58:26.999Z",
+          "reviewReason": null,
+          "snapshot": {
+            "id": "13a067a0-e77f-414a-818e-64e71cf50fce",
+            "title": "1-2 · Sway Channel",
+            "contentHash": "f25b370edab9a112d5af5b43ead63a0388ef2bdbe7c5450cb9ca0b8d2883b97f",
+            "schemaVersion": 2,
+            "rulesVersion": "swaybound-1",
+            "assetPackId": "paper-theatre-v1",
+            "draftRevision": 1
+          }
+        }
+      ],
+      "nextCursor": null
+    },
+    "firstlightEvents": {
+      "items": [
+        {
+          "id": "71f70de5-74c8-4491-bee4-df14014bf7f4",
+          "action": "restored",
+          "versionNumber": null,
+          "reason": "",
+          "createdAt": "2026-09-08T14:19:23.369Z"
+        },
+        {
+          "id": "49d853c7-540f-4099-90fc-90f25c18aaa3",
+          "action": "unblocked",
+          "versionNumber": null,
+          "reason": "Local QA complete: remove the temporary moderator block while retaining the author’s hidden setting.",
+          "createdAt": "2026-09-08T14:18:49.808Z"
+        },
+        {
+          "id": "99255ac0-7c7e-4949-bb24-c514e437ed8e",
+          "action": "hidden",
+          "versionNumber": null,
+          "reason": "",
+          "createdAt": "2026-09-08T14:18:08.511Z"
+        },
+        {
+          "id": "9e745840-dfd1-4da1-a6a6-cfb249c7106c",
+          "action": "report_resolved",
+          "versionNumber": null,
+          "reason": "",
+          "createdAt": "2026-09-08T14:17:28.729Z"
+        },
+        {
+          "id": "9e5db0e9-e4b3-445b-a290-307d975f9c7f",
+          "action": "blocked",
+          "versionNumber": null,
+          "reason": "Local QA: temporarily blocked this fictional stage while verifying the report lifecycle.",
+          "createdAt": "2026-09-08T14:16:48.199Z"
+        },
+        {
+          "id": "86c6dbde-7613-453c-9db4-6c179fc60229",
+          "action": "approved",
+          "versionNumber": 2,
+          "reason": "Inspected the Lantern Edition snapshot; the original version remains independently addressable.",
+          "createdAt": "2026-09-08T14:09:50.763Z"
+        },
+        {
+          "id": "5d7f60bd-7524-4613-8b60-a1f5d26e7099",
+          "action": "submitted",
+          "versionNumber": 2,
+          "reason": "",
+          "createdAt": "2026-09-08T14:09:17.732Z"
+        },
+        {
+          "id": "28886564-aaa3-42e9-add2-272713ecacf2",
+          "action": "approved",
+          "versionNumber": 1,
+          "reason": "Fixed snapshot inspected. This introductory stage has clear movement and exit guidance.",
+          "createdAt": "2026-09-08T14:06:21.000Z"
+        },
+        {
+          "id": "0f659792-8edc-49f9-a7a5-750b5c05b1ff",
+          "action": "submitted",
+          "versionNumber": 1,
+          "reason": "",
+          "createdAt": "2026-09-08T13:50:34.738Z"
+        }
+      ],
+      "nextCursor": null
+    }
+  },
+  "readerReports": {
+    "items": [
+      {
+        "id": "f84dedd7-6d74-4df7-b51e-a98ff5b8df83",
+        "publicationId": "beb9d3e0-73e6-4a29-b974-054978d62d3f",
+        "versionId": "cff04990-7d8b-42a3-92df-bfe635ba9d8c",
+        "category": "other",
+        "details": "Local QA report on version 1: temporarily block this fictional fixture to verify independent moderation and retained reader responses.",
+        "status": "action_taken",
+        "createdAt": "2026-09-08T14:11:40.505Z",
+        "resolvedAt": "2026-09-08T14:17:28.724Z",
+        "resolution": "Local QA: temporarily blocked this fictional stage while verifying the report lifecycle."
+      }
+    ],
+    "nextCursor": null
+  },
+  "moderation": {
+    "reviews": {
+      "items": [],
+      "nextCursor": null
+    },
+    "reports": {
+      "items": [],
+      "nextCursor": null
+    },
+    "blocked": {
+      "items": [],
+      "nextCursor": null
+    }
+  }
+}

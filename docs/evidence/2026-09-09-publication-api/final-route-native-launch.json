@@ -1,0 +1,99 @@
+[
+  {
+    "action": "iOS install",
+    "exitCode": 0,
+    "note": "Completed in the preceding script; subsequent terminate returned 3 because there was no running app to stop. Continue with launch, without another installation."
+  },
+  {
+    "command": [
+      "xcrun",
+      "simctl",
+      "launch",
+      "AD6D9C31-ED62-4BF8-AE35-FFCE7D839D49",
+      "nz.ac.auckland.cs734.swaybound"
+    ],
+    "exitCode": 0,
+    "output": "nz.ac.auckland.cs734.swaybound: 10295"
+  },
+  {
+    "command": [
+      "/Users/LITC/Library/Android/sdk/platform-tools/adb",
+      "-s",
+      "emulator-5554",
+      "install",
+      "-r",
+      "-t",
+      "apps/mobile/build/app/outputs/flutter-apk/app-debug.apk"
+    ],
+    "exitCode": 0,
+    "output": "Performing Streamed Install\nSuccess"
+  },
+  {
+    "command": [
+      "/Users/LITC/Library/Android/sdk/platform-tools/adb",
+      "-s",
+      "emulator-5554",
+      "shell",
+      "am",
+      "force-stop",
+      "nz.ac.auckland.cs734.journalocracy_mobile"
+    ],
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "/Users/LITC/Library/Android/sdk/platform-tools/adb",
+      "-s",
+      "emulator-5554",
+      "shell",
+      "am",
+      "start",
+      "-n",
+      "nz.ac.auckland.cs734.journalocracy_mobile/.MainActivity"
+    ],
+    "exitCode": 0,
+    "output": "Starting: Intent { cmp=nz.ac.auckland.cs734.journalocracy_mobile/.MainActivity }"
+  },
+  {
+    "command": [
+      "xcrun",
+      "simctl",
+      "openurl",
+      "AD6D9C31-ED62-4BF8-AE35-FFCE7D839D49",
+      "swaybound://play/publications/aaa39541-7bae-4fe8-8305-5be0c062bb48/versions/1"
+    ],
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "/Users/LITC/Library/Android/sdk/platform-tools/adb",
+      "-s",
+      "emulator-5554",
+      "shell",
+      "am",
+      "start",
+      "-W",
+      "-a",
+      "android.intent.action.VIEW",
+      "-d",
+      "swaybound://play/publications/aaa39541-7bae-4fe8-8305-5be0c062bb48/versions/1",
+      "nz.ac.auckland.cs734.journalocracy_mobile"
+    ],
+    "exitCode": 0,
+    "output": "Starting: Intent { act=android.intent.action.VIEW dat=swaybound://play/... pkg=nz.ac.auckland.cs734.journalocracy_mobile }\nWarning: Activity not started, intent has been delivered to currently running top-most instance.\nStatus: ok\nLaunchState: UNKNOWN (0)\nActivity: nz.ac.auckland.cs734.journalocracy_mobile/.MainActivity\nTotalTime: 0\nWaitTime: 3\nComplete"
+  },
+  {
+    "command": [
+      "xcrun",
+      "simctl",
+      "io",
+      "AD6D9C31-ED62-4BF8-AE35-FFCE7D839D49",
+      "screenshot",
+      "/tmp/swaybound-final-route-ios.png"
+    ],
+    "exitCode": 0,
+    "output": ""
+  }
+]

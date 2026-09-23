@@ -1,0 +1,117 @@
+{
+  "documentType": "codex-security.scan-manifest",
+  "scan": {
+    "artifacts": [
+      {
+        "mediaType": "application/json",
+        "path": "findings.json",
+        "sha256": "ce28014009bd9f53dc9cae682acfcf11065da48db6a0f1f4e74de8751ec3f4d7"
+      },
+      {
+        "mediaType": "application/json",
+        "path": "coverage.json",
+        "sha256": "2dcd5b7d7ffded8b260ee3bbba4febf1f970436dd849c040afa689a15c603ea5"
+      }
+    ],
+    "completedAt": "2026-09-14T13:40:43.834212Z",
+    "coverageRef": "coverage.json",
+    "findingsRef": "findings.json",
+    "id": "10fc5822-502d-48c6-b998-d268e9e89a74",
+    "preservedSources": {
+      "checkpoints/0b60f8ff537ee79016596497f5ed9fe3bfae6d97fad6e6b01c2847d2e06660f8.json": "6de08019bd4bcdabb981dc65ac900d72ab06eb70a205de95d1049b8ef1f0f103",
+      "checkpoints/391fea4a9544d697b7a24b829990b1a052497f9fba225044efb33ca107994589.json": "391fea4a9544d697b7a24b829990b1a052497f9fba225044efb33ca107994589",
+      "checkpoints/4de1dc265cfe620b4a0b92aedb6193e41de1bb89a3dc94a8570ba8f2045fddf8.json": "bde18c9ad7d4b9084e37dc651133ffbf63701837a4c6e2e748f38a5799214082",
+      "checkpoints/ae2dc18829e0b58a5716ab8ee33adc358522db542bb37342d910c69c4c19ad90.json": "b126d77b734892bc922844d7014ec76192604b1ee73e668c21471a6cc7dba063"
+    },
+    "producer": {
+      "name": "codex-security-plugin",
+      "version": "0.1.24"
+    },
+    "scope": {
+      "artifactsReviewed": [
+        "apps/api authentication, authorization, persistence, migrations and development helpers",
+        "apps/mobile/lib (all 111 files), native Android/iOS entry/configuration and mobile tools",
+        "apps/web implementation, desktop Dart bridge and generated vector data",
+        "packages/contracts and packages/swaybound_sensors",
+        "scripts, art generators, CI/dependency manifests and security-relevant HTML/JavaScript documentation tools"
+      ],
+      "context": "Public source publication to Francis-Lee-210/Swaybound for teammates to clone and run locally. No hosted Web/API deployment or binary distribution. Non-security player, engineering and course-function recommendations remain advisory.",
+      "excludePaths": [],
+      "includePaths": [
+        "."
+      ],
+      "limitations": [
+        "No dynamic exploit validation or physical-device security acceptance.",
+        "Third-party dependency implementations and future advisory state were not audited.",
+        "All 265 inventoried main code-extension files were reviewed; additional relevant configuration/HTML/native manifests were also examined. No claim of line-by-line review of all 1,334 tracked files, particularly binary assets, historical prose and unrelated test assertions.",
+        "Source-based absence of supported findings is not a guarantee that vulnerabilities cannot exist."
+      ],
+      "runtimeStatus": "No application, exploit or physical-device execution was performed as security validation. Release verification commands and browser QA were run separately by the coordinating release task.",
+      "summary": "Completed Standard single-pass repository-wide source security audit of Swaybound at fc512b0957cc92b2db9c4d9fd074c9e3886b2d7a.",
+      "validationMode": "Offline source-only review with an independent fresh-context baseline, separate architecture mapping and bounded coverage waves; parent reconciliation and counter-evidence assessment."
+    },
+    "sealedAt": "2026-09-14T13:40:43.834212Z",
+    "startedAt": "2026-09-14T12:54:23.610775Z",
+    "status": "completed",
+    "target": {
+      "displayName": "swaybound",
+      "kind": "git_revision",
+      "revision": "fc512b0957cc92b2db9c4d9fd074c9e3886b2d7a",
+      "targetId": "target_sha256_14fd4849686984956387aae68c60f040a6e8e3cbecfb79f7f3cd392838f981a9"
+    },
+    "threatModel": {
+      "assets": [
+        "Private account identity, credentials, sessions and recovery capabilities; Better Auth receives BETTER_AUTH_SECRET, PostgreSQL stores identity state, and verification/reset links are captured as local files. [apps/api/src/auth/auth.ts:8-26; apps/api/src/auth/options.ts:7-27; apps/api/src/mail/capture.ts:38-46]",
+        "Account-owned drafts, revisions and immutable snapshot identity. Draft reads/writes filter by authenticated owner; snapshots bind draft revision to canonical content hash. [apps/api/src/drafts/store.ts:15-36; apps/api/src/drafts/store.ts:50-56; apps/api/src/snapshots/store.ts:6-14]",
+        "Temporary map-disclosure capabilities and independent completion-submission capabilities. Server-side temporary tokens are SHA-256 hashes, PIN lookup uses a separate HMAC secret, and result grants bind submissions to sessions or public versions. [apps/api/src/playtests/credentials.ts:3-8; apps/api/src/playtests/store.ts:100-137; apps/api/src/public-play/store.ts:41-64]",
+        "Publication approval, hidden/blocked state, private reports and moderation authority. The server uses configured Better Auth user IDs, checks ownership and self-review restrictions, and records publication events. [apps/api/src/publishing/store.ts:28-42; apps/api/src/publishing/store.ts:128-164; apps/api/src/publishing/store.ts:229-261]",
+        "Browser-local map recovery at localStorage keys swaybound:recovery:<encoded-owner>:<encoded-project>:0/1; tab-scoped sharing credentials at sessionStorage keys swaybound:playtest-tab:v1:<encoded-owner>:<draftId>. These remain browser-origin data, not separate OS-user stores. [apps/web/src/editor/core/recovery.ts:26-40; apps/web/src/editor/core/recovery.ts:47-54; apps/web/src/playtests/access-vault.ts:5-21; apps/web/src/playtests/access-vault.ts:30-59]",
+        "Mobile pending result credentials and reports at <ApplicationSupport>/swaybound-results-v1/queue.0.json and queue.1.json, and <ApplicationSupport>/swaybound/public-results-v1/queue.0.json and queue.1.json. Pending tokens are serialized locally; checksums protect recovery consistency rather than confidentiality. Campaign progress and preferences use separate paths. [apps/mobile/lib/playtests/result_storage.dart:12-39; apps/mobile/lib/playtests/result_storage.dart:157-162; apps/mobile/lib/public_play/result_storage.dart:14-26; apps/mobile/lib/public_play/result_storage.dart:176-183; apps/mobile/lib/campaign/campaign_storage.dart:21-28; apps/mobile/lib/preferences/preferences_storage.dart:21-25]",
+        "Microphone samples, camera frames and precise coordinates. Audio/camera consumers produce in-memory features; native location adapters derive a coarse seed before returning a sample. Permission descriptions promise no raw capture storage/upload. [apps/mobile/lib/sensors/media_sensor_device.dart:159-210; apps/mobile/lib/sensors/media_sensor_device.dart:276-343; packages/swaybound_sensors/ios/swaybound_sensors/Sources/swaybound_sensors/CoarseRegion.swift:8-15; packages/swaybound_sensors/android/src/main/kotlin/nz/ac/auckland/cs734/swaybound/sensors/CoarseRegion.kt:9-15; apps/mobile/ios/Runner/Info.plist:44-51]",
+        "Developer machine execution authority, ignored local secrets/database/backups, source integrity and CI credentials. Setup/build scripts execute selected toolchains; CI runs repository code with contents:read and contains no publication/deployment step. [scripts/setup-node.sh:4-23; scripts/build-desktop-playtest.sh:9-22; scripts/local-db.py:133-167; scripts/local-db.py:174-192; .github/workflows/ci.yml:3-10; .github/workflows/ci.yml:22-57]"
+      ],
+      "assumptions": [
+        "User context supersedes committed README.md:5's earlier no-push phase: source publication is now authorized, while hosted Web/API deployment remains excluded. The authorization itself is not a repository security guarantee.",
+        "Development and compiled API paths were resolved separately: src/config.ts and dist/config.js occupy the same directory depth, so both derive the repository root, root .env.local and default root .cache/mail. No startup-path discrepancy was found. [apps/api/package.json:7-8; apps/api/tsconfig.build.json:3-9; apps/api/src/config.ts:5-9; apps/api/src/config.ts:57]",
+        "The API runtime validates loopback DATABASE_URL, but Prisma maintenance directly consumes process.env.DATABASE_URL without readConfig. CLI safety consequently depends on the trusted operator/environment rather than the API guard. The test wrapper independently restricts its database name and host. [apps/api/src/config.ts:42-43; apps/api/prisma.config.ts:2-8; apps/api/scripts/with-test-db.mjs:5-16]",
+        "Documentation calls LOCAL_MAIL_DIRECTORY an optional absolute directory; readConfig accepts it verbatim. A relative override resolves at the invoking process's working directory, and mkdir's creation mode does not repair a pre-existing directory's permissions. No attacker-controlled environment path or resulting exposure is established. [.env.example:19-20; apps/api/src/config.ts:57; apps/api/src/mail/capture.ts:42-46]",
+        "At the audited commit, apps/api/README.md:3, apps/web/README.md:5 and docs/SWAYBOUND_LOCAL_BACKEND.md:7 still describe public mobile integration as upcoming. Actual mobile consumers and the mobile README show it exists. Model the implemented surface; these statements do not establish a deployment or runtime acceptance result. [apps/mobile/lib/main.dart:53-78; apps/mobile/lib/public_play/api.dart:18-107; apps/mobile/README.md:21-23]",
+        "docs/SWAYBOUND_LOCAL_BACKEND.md:70 describes snapshot support validation as future work; savedSnapshot already calls snapshotDocument, and publication approval revalidates runtime support. This is documentation drift rather than proof of a missing control. [apps/api/src/snapshots/store.ts:9-14; apps/api/src/publishing/store.ts:143]",
+        "Device loopback is not a LAN service address. The documented Android path explicitly uses adb reverse; an actual device connection and delivery remain separate prerequisites. Debug/profile manifests declare INTERNET, while the checked-in main manifest does not; final merged release permissions were not inspected. [docs/SWAYBOUND_ANDROID_LOCAL.md:88-92; apps/mobile/android/app/src/debug/AndroidManifest.xml:1-7; apps/mobile/android/app/src/profile/AndroidManifest.xml:1-7; apps/mobile/android/app/src/main/AndroidManifest.xml:3-16]",
+        "App-support directory roots, OS sandbox/file protection, browser-profile access and pre-existing capture-directory permissions are host/platform controls, not established by static child-path derivation. No mutually untrusted shared-workstation deployment, cloud service, SMTP provider or public reverse proxy is supplied. [apps/mobile/lib/playtests/result_storage.dart:157-162; apps/mobile/lib/public_play/result_storage.dart:176-183; apps/api/src/mail/server.ts:12-24]",
+        "This was an independent read-only offline architecture review, not full vulnerability coverage or runtime validation. Repository source was unchanged during inspection; concurrently edited documentation was anchored to committed fc512b0957cc92b2db9c4d9fd074c9e3886b2d7a. No SECURITY.md policy was returned by the supplied resolver."
+      ],
+      "attackerCapabilities": [
+        "A malicious external page can induce browser requests toward a running local service but does not automatically possess its trusted Origin, session state or response-reading permission. Host/Origin/CORS controls and cookie settings are therefore material. [apps/api/src/http/routes.ts:12-16; apps/api/src/auth/options.ts:15-17]",
+        "A local non-browser process can reach loopback and choose Host/Origin headers. The local mail viewer has no per-account login, and local development email addresses are fictional; do not model this mailbox as an external email-verification boundary. Whether mutually untrusted OS users share a host is unspecified. [apps/api/src/mail/server.ts:12-24; docs/SWAYBOUND_LOCAL_BACKEND.md:29-31]",
+        "An ordinary signed-in author controls their draft documents, profile and submission/report inputs, but not another owner's rows or ADMIN_USER_IDS. Boundary failures would need to add cross-owner disclosure/mutation or moderator authority. [apps/api/src/drafts/store.ts:22-36; apps/api/src/publishing/store.ts:28-42; apps/api/src/publishing/store.ts:128-164]",
+        "A map/QR/link provider controls imported JSON, displayed pixels or entry strings. A temporary credential holder can intentionally read its shared snapshot; a public reader can intentionally request a grant for an available approved version. These grants do not authorize draft edits or truthful gameplay attestation. [apps/web/src/editor/Workshop.tsx:52-63; apps/mobile/lib/playtests/qr_decoder.dart:70-91; apps/api/src/playtests/store.ts:100-113; apps/api/src/public-play/store.ts:14-38]",
+        "A public GitHub contributor can propose source and dependency changes for reviewers and pull-request CI to execute. No source evidence grants that contributor production secrets or deployment authority. A person already controlling the trusted checkout, selected toolchain, environment or application-support files is not assumed to gain new authority merely by editing them. [scripts/setup-node.sh:4-23; scripts/build-desktop-playtest.sh:9-22; .github/workflows/ci.yml:3-10]"
+      ],
+      "securityObjectives": [
+        "Preserve the user-requested source-publication/local-execution boundary: public repository visibility must not introduce Web/API hosting, public tunnels or remote database exposure. User context; runtime implementation enforces loopback values. [apps/api/src/config.ts:31-48; apps/mobile/lib/playtests/api.dart:25-41]",
+        "Derive account identity from verified sessions, enforce ownership at data consumers and reject stale revision/session preconditions before writes. [apps/api/src/http/routes.ts:26-34; apps/api/src/drafts/store.ts:50-56]",
+        "Keep temporary snapshot access separate from result submission and publication access; bind every receipt to its exact snapshot/version and retain server-side expiry/revocation semantics. [apps/api/src/playtests/store.ts:100-137; apps/api/src/public-play/store.ts:22-64]",
+        "Enforce configured moderator membership, no self-review and visibility state within publishing transactions, with private report access constrained to reporter or moderator. [apps/api/src/publishing/store.ts:128-164; apps/api/src/publishing/store.ts:229-252]",
+        "Treat imported maps, HTTP responses and entry strings as structured untrusted data; keep network destination and executable runtime selection outside those values. [apps/api/src/drafts/documents.ts:6-17; apps/mobile/lib/public_play/protocol.dart:174-220; apps/mobile/lib/playtests/protocol.dart:74-93; apps/web/src/desktop-playtest/runtime.ts:29-34]",
+        "Protect recovery secrets and raw sensor data from unintended storage, logging, uploads or public commits. Server capture writes use exclusive mode-0600 files; new capture directories request mode 0700. Mobile raw media consumers use streams and derived features, while pending result tokens intentionally remain in app-support storage. [apps/api/src/mail/capture.ts:38-46; apps/mobile/lib/sensors/media_sensor_device.dart:159-210; apps/mobile/lib/sensors/media_sensor_device.dart:276-343; apps/mobile/lib/playtests/result_storage.dart:12-39; .gitignore:24-31; .gitignore:87-98]",
+        "Bound externally supplied maps, replies, credential resolution and grant/report growth: V2 maps are capped at 512 KiB and bounded entity/channel/link counts; temporary sessions last 24 hours with 32 grants/128 results; public grants last seven days with 512 active grants/version and 32 results/grant. [packages/contracts/src/level-v2.ts:7; packages/contracts/src/playtest.ts:9; packages/contracts/src/public-play.ts:13; apps/api/src/playtests/routes.ts:28-46; apps/mobile/lib/public_play/api.dart:85-107]",
+        "Treat completion reports as client claims. Hash binding and idempotency establish correspondence and delivery, not anti-cheat or physical-device attestation. [apps/api/src/public-play/store.ts:14; apps/api/src/playtests/store.ts:22; apps/web/README.md:106]"
+      ],
+      "summary": "Swaybound combines a Flutter/Flame mobile game, a React/Vite workshop, shared JSON contracts and a Fastify/Better Auth/Prisma PostgreSQL backend. The browser can edit/import/export local maps and run a compiled Dart player; account workflows additionally save drafts, issue immutable temporary playtests, moderate publication versions and collect client-claimed results. Mobile has bundled gameplay, optional device inputs, fixed-version downloads and durable result queues. [README.md:13-18; apps/web/src/App.tsx:54-58; apps/web/src/editor/Workshop.tsx:43-63; apps/mobile/lib/main.dart:53-78] User context: publish source publicly to Francis-Lee-210/Swaybound for teammates to clone and run locally; no Web/API hosting is authorized or assumed. Both API development and compiled startup use the same repository-root configuration and loopback listener. [apps/api/package.json:7-8; apps/api/tsconfig.build.json:3-9; apps/api/src/config.ts:5-9; apps/api/src/server.ts:6-14]",
+      "trustBoundaries": [
+        "Other websites and HTTP clients -> local API: listener binds 127.0.0.1; product routes enforce the configured Host, exact trusted Origin on mutations, restrictive credentialed CORS, and no-store responses. Non-browser callers can supply Origin themselves, so these checks do not authenticate them. [apps/api/src/config.ts:31-48; apps/api/src/server.ts:14; apps/api/src/http/routes.ts:12-16]",
+        "Browser session -> private author data: Better Auth session lookup and verified-email checks produce the owner ID. X-Swaybound-Account is only a stale-session precondition; SQL/Prisma consumers independently constrain ownership and revisions. [apps/api/src/http/routes.ts:19-34; apps/api/src/http/routes.ts:59-75; apps/api/src/drafts/store.ts:22-25; apps/api/src/drafts/store.ts:50-56]",
+        "Caller-controlled maps -> validators/storage/runtime: browser imports are size-limited and parsed through versioned contracts; API authoredDocument validates/canonicalizes input and derives its hash; desktop code executes the bundled compiled engine through JSON messages, not map-supplied script locations. [apps/web/src/editor/Workshop.tsx:52-63; packages/contracts/src/level-v2.ts:7-9; apps/api/src/drafts/documents.ts:6-17; apps/web/src/desktop-playtest/runtime.ts:13-34; apps/web/desktop-runtime/main.dart:11-31]",
+        "Holder of temporary PIN/QR token -> immutable private snapshot: the resolver uses hashed/HMAC lookup, current expiry/revocation checks and grant limits, then issues a separate result token. Result submission checks token/session correlation, expiry/revocation, snapshot metadata and idempotency. Per-socket-IP throttles use persistent PostgreSQL counters rather than forwarded headers. [apps/api/src/playtests/routes.ts:28-46; apps/api/src/playtests/throttle.ts:11-23; apps/api/src/playtests/store.ts:100-137]",
+        "Public reader/player -> approved version and result-only grant: new starts require approved, visible, unblocked publication state plus the reviewed version ID/hash. Previously issued grants can submit offline completions until expiry even after visibility changes; reports remain clientClaimed and owner-only result reads are separate from public reads. [apps/api/src/public-play/store.ts:14-38; apps/api/src/public-play/store.ts:41-75]",
+        "Authenticated author -> moderator actions: ADMIN_USER_IDS originates in server configuration; PublishingStore checks membership, ownership, self-review restrictions and current revision at the mutation consumer. UI role labels are not the enforcing control. [apps/api/src/config.ts:58; apps/api/src/publishing/store.ts:28-42; apps/api/src/publishing/store.ts:128-164; apps/api/src/publishing/store.ts:236-252]",
+        "OS deep links/QR images -> mobile entry: custom-scheme links supply bounded validated credentials or fixed version identifiers. They do not set HTTP destinations. The default mobile transports use http://127.0.0.1:3000, allowlisted routes, DIRECT proxy policy, disabled redirects, response-size bounds and timeouts. [apps/mobile/lib/main.dart:89-104; apps/mobile/lib/playtests/protocol.dart:74-93; apps/mobile/lib/public_play/protocol.dart:31-60; apps/mobile/lib/playtests/qr_decoder.dart:70-91; apps/mobile/lib/playtests/api.dart:25-109; apps/mobile/lib/public_play/api.dart:18-107]",
+        "Native devices -> Dart gameplay: OS permissions gate media/location; audio/camera emit derived features, stale session generations are discarded and backgrounding disposes acquisition. Location acquisition stops after one sample or deadline and only returns CoarseRegion data. QR decoding consumes bounded copied luminance pixels. [apps/mobile/lib/sensors/media_sensor_device.dart:98-118; apps/mobile/lib/sensors/media_sensor_device.dart:376-414; apps/mobile/lib/playtests/qr_decoder.dart:9-17; packages/swaybound_sensors/ios/swaybound_sensors/Sources/swaybound_sensors/OneShotCoarseLocation.swift:42-89; packages/swaybound_sensors/android/src/main/kotlin/nz/ac/auckland/cs734/swaybound/sensors/OneShotCoarseLocation.kt:33-67]",
+        "Local operator -> maintenance and captured mail: local-db.py invokes PostgreSQL tools, manages checkout-specific credentials/cluster and verifies backups in a random disposable database. The mail viewer exposes all captured links to allowed local HTTP callers; its boundary is loopback/browser-origin protection, not individual application-account authentication. [scripts/local-db.py:17-40; scripts/local-db.py:43-113; scripts/local-db.py:133-192; apps/api/src/mail/server.ts:5-24]",
+        "Source/dependencies -> developer or CI process: repository scripts and installed packages execute with their invoking process authority. The desktop runtime is generated from the local Dart entry point into apps/web/public/desktop-playtest/runtime.js; map authors do not choose that path. CI triggers on pull_request and main pushes with contents:read. [scripts/build-desktop-playtest.sh:36-43; .github/workflows/ci.yml:3-10; .github/workflows/ci.yml:22-57]"
+      ]
+    }
+  },
+  "schemaVersion": "1.0"
+}

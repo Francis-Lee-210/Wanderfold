@@ -1,0 +1,12 @@
+{
+  "clearedRecordsPreserved": true,
+  "clearedCount": 11,
+  "preferencesPreserved": true,
+  "preferenceHashes": {
+    "preferences.v2.json": "038488a1b2eccfe310594fa6c528d730a6f3345d3552f07dbb393960fe18b2a4",
+    "preferences.v1.json": "e2df890d7dc0ba0e5d96e112e004a3baee84cfd4c2b42f47f250682e4ba082ce"
+  },
+  "signingConfigSha256": "2fe6b2c25344c660c1f229837775097e2cb6ca9e04bacbdf7661f15028b061c7",
+  "postPlaytestClearedRecordsPreserved": true,
+  "postPlaytestPreferencesRestored": true
+}

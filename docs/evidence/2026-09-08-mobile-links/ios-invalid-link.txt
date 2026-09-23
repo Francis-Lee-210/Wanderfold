@@ -1,0 +1,40 @@
+Window: "iPhone 16e", App: Simulator.
+0 standard window iPhone 16e – iOS 26.3, Secondary Actions: Raise
+	1 button Action
+	2 button Volume Up
+	3 button Volume Down
+	4 button Sleep/Wake
+	5 container
+		6 Group Secondary Actions: Cancel
+		7 text Description: This playtest link is not supported. Ask the author for a new link or use the workshop PIN., Secondary Actions: Cancel
+		8 button Description: Dismiss link notice, Secondary Actions: Cancel
+		9 text Description: A WORLD IN YOUR HANDS, Secondary Actions: Cancel
+		10 text Description: Swaybound, Secondary Actions: Cancel
+		11 text Secondary Actions: Cancel, Description: A little traveller. A borrowed light.
+Find your footing in a world of folded paper.
+		12 button Description: Begin · The first fold, Secondary Actions: Cancel
+		13 text Description: THE FIRST FOLD, Secondary Actions: Cancel
+		14 text Description: Move with the arrows. Tap or hold to jump., Secondary Actions: Cancel
+		15 button Description: Play local workshop map, Secondary Actions: Cancel
+		16 button Description: Enter workshop playtest, Secondary Actions: Cancel
+		17 button Description: Open Sensor Studio, Secondary Actions: Cancel
+		18 button Description: Open Movement Test Room, Secondary Actions: Cancel
+	19 toolbar
+		20 button Home
+		21 button Save Screen
+		22 button Rotate
+	23 close button
+	24 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	25 minimize button
+	26 text iPhone 16e iOS 26.3
+27 menu bar
+	28 Simulator
+	29 File
+	30 Edit
+	31 Device
+	32 I/O
+	33 Features
+	34 Window
+	35 Help
+
+The focused UI element is 1 button Action

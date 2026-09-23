@@ -1,0 +1,56 @@
+Window: "iPhone 16e", App: Simulator.
+0 standard window iPhone 16e – iOS 26.3, Secondary Actions: Raise
+	1 button Action
+	2 button Volume Up
+	3 button Volume Down
+	4 button Sleep/Wake
+	5 container
+		6 button Description: Back, Secondary Actions: Cancel
+		7 text Description: Settings, Secondary Actions: Cancel
+		8 Group Secondary Actions: Cancel
+		9 text Description: Saved on this device., Secondary Actions: Cancel
+		10 text Description: Make room for your hands, Secondary Actions: Cancel
+		11 switch Value: 1, Secondary Actions: Cancel, Description: Tap to hold controls
+Tap a control again to release it. Pause and interruptions release everything.
+		12 button Secondary Actions: Cancel, Description: Control size
+Large
+		13 switch Value: 1, Secondary Actions: Cancel, Description: Jump on the left
+Move with your right hand; jump with your left.
+		14 text Description: Space from the sides · 16, Secondary Actions: Cancel
+		15 slider (settable) Description: 16, Value: 50%, Secondary Actions: Cancel
+		16 text Description: Raise the controls · 24, Secondary Actions: Cancel
+		17 slider (settable) Description: 24, Value: 100%, Secondary Actions: Cancel
+		18 text Description: Layout preview · controls stay inside the screen safe area., Secondary Actions: Cancel
+		19 switch Value: 0, Secondary Actions: Cancel, Description: Reduce camera motion
+Remove speed-based look-ahead and allow more movement before the camera follows. System Reduce Motion also enables this.
+		20 switch Value: 1, Secondary Actions: Cancel, Description: Haptic feedback
+Brief feedback at checkpoints, completion and falls, when supported by your device.
+		21 button Description: Try haptic feedback, Secondary Actions: Cancel
+		22 text Description: Find a comfortable gesture, Secondary Actions: Cancel
+		23 text Description: Tilt and rotation sensitivity · 100%, Secondary Actions: Cancel
+		24 slider (settable) Description: 100%, Value: 33%, Secondary Actions: Cancel
+		25 text Secondary Actions: Cancel, Description: Higher sensitivity needs less motion. Applies to tilt and relative rotation; compass, sound, light, touch controls and recorded replays keep their original scale.
+		26 switch Value: 1, Secondary Actions: Cancel, Description: Start stations with touch input
+You can switch input at any station. Native input still requires an explicit Start and any necessary permission.
+		27 text Secondary Actions: Cancel, Description: Recenter in a safe station whenever your grip changes. Neutral posture and media calibration are temporary and are never stored as settings.
+		28 button Description: Device status and calibration, Secondary Actions: Cancel
+		29 button Description: Restore default settings, Secondary Actions: Cancel
+	30 toolbar
+		31 button Home
+		32 button Save Screen
+		33 button Rotate
+	34 close button
+	35 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	36 minimize button
+	37 text iPhone 16e iOS 26.3
+38 menu bar
+	39 Simulator
+	40 File
+	41 Edit
+	42 Device
+	43 I/O
+	44 Features
+	45 Window
+	46 Help
+
+The focused UI element is 0 standard window iPhone 16e – iOS 26.3, Secondary Actions: Raise

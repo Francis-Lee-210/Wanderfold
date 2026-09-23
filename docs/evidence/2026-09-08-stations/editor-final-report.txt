@@ -1,0 +1,53 @@
+PAPER WORKSHOP · PLAYTEST
+
+Take this stage for a spin.
+Close ×
+
+Saved revision 2
+Each playtest keeps a fixed copy of the saved map for 24 hours.
+
+Create playtest
+
+Playtest revoked. Its QR code, PIN and result credentials no longer work.
+
+◇
+This playtest is revoked.
+
+Select another playtest or create a new one to continue.
+
+FIXED PLAYTEST VERSION
+
+Safe station · replay trial
+
+Revision 2
+REVOKED
+
+Created
+2026/9/8 18:17:06
+Expires
+2026/9/9 18:17:06
+
+This saved version and its reports remain available for review.
+
+Version identity
+
+Snapshot
+585d083d-9602-4d4c-8008-06790edcae02
+
+Content SHA-256
+29a17fabc4754a7667c5b720dd52d26ae638ce77dee17a5d01aa1f26691fc9d3
+
+Rules swaybound-1 · paper-theatre-v1
+
+Results for revision 2
+
+Completion reports from the game, labelled with their control and sensor-input modes.
+
+Refresh results
+Received	Attempts	Duration	Controls / world inputs	Evidence
+2026/9/8 19:02:33	1	26.3 s	Tap to hold
+Coarse region sample: replay
+	Client-reported pass
+Playtest history
+Revision 2
+revoked · 2026/9/8 18:17:06

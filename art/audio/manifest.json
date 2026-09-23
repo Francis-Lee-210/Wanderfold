@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "sampleRate": 44100,
+  "bitsPerSample": 16,
+  "encoding": "RIFF/WAVE linear PCM signed little-endian",
+  "sourceSha256": "e593f8046c3ae19284feaf5d8364ceaaf29e85f59df4f7a5cb094c5a22122979",
+  "generatorSha256": "d06a9787bcbb64ebb069cb499c67b771cef33123a7dd58ae14c8fb1184bd673c",
+  "provenance": "Original Codex-authored oscillator score for the user-authorized Swaybound project. No third-party samples, recordings, external music, downloaded audio or generated-media model output.",
+  "transform": "Analytic sine partials, fixed-seed texture oscillators, smooth envelopes, per-cue peak scaling, PCM16 quantization. Ambient frequencies and modulation use whole cycles in sixteen seconds.",
+  "cues": {
+    "jump": {
+      "title": "Fold lift",
+      "description": "A small rounded rising tone for an accepted jump.",
+      "loop": false,
+      "frames": 10584,
+      "durationSeconds": 0.24,
+      "channels": 1,
+      "peak": 0.16998291,
+      "peakDbfs": -15.391894796,
+      "rms": 0.06782791,
+      "rmsDbfs": -23.371831238,
+      "dcOffset": -0.000013964,
+      "maxAdjacentStep": 0.00668335,
+      "boundary": [
+        {
+          "firstPcm": 0,
+          "lastPcm": 0,
+          "periodicClosingPcm": 0,
+          "seamStep": 0,
+          "seamSlopeChange": 0
+        }
+      ],
+      "bytes": 21212,
+      "sha256": "55b10039654bcc271490c934c2e714bc4b090ca0de3c76a579c4e39410b1f626",
+      "mobileAsset": "apps/mobile/assets/audio/jump.wav",
+      "webPreview": "apps/web/public/audio/jump.wav"
+    },
+    "landing": {
+      "title": "Paper step",
+      "description": "A soft low contact sound for landing after a fall or jump.",
+      "loop": false,
+      "frames": 8379,
+      "durationSeconds": 0.19,
+      "channels": 1,
+      "peak": 0.119995117,
+      "peakDbfs": -18.416728516,
+      "rms": 0.032673944,
+      "rmsDbfs": -29.715968774,
+      "dcOffset": -0.000224287,
+      "maxAdjacentStep": 0.002624512,
+      "boundary": [
+        {
+          "firstPcm": 0,
+          "lastPcm": 0,
+          "periodicClosingPcm": 0,
+          "seamStep": 0,
+          "seamSlopeChange": 0
+        }
+      ],
+      "bytes": 16802,
+      "sha256": "0ad1be4dd2c7682e714eac448807dd3142d78dd90c0eb10e0ea1088595bbd005",
+      "mobileAsset": "apps/mobile/assets/audio/landing.wav",
+      "webPreview": "apps/web/public/audio/landing.wav"
+    },
+    "checkpoint": {
+      "title": "Saved light",
+      "description": "Two warm notes acknowledge a newly reached checkpoint.",
+      "loop": false,
+      "frames": 38808,
+      "durationSeconds": 0.88,
+      "channels": 1,
+      "peak": 0.190002441,
+      "peakDbfs": -14.424816372,
+      "rms": 0.053800798,
+      "rmsDbfs": -25.384225615,
+      "dcOffset": -2.11e-7,
+      "maxAdjacentStep": 0.016357422,
+      "boundary": [
+        {
+          "firstPcm": 0,
+          "lastPcm": 0,
+          "periodicClosingPcm": 0,
+          "seamStep": 0,
+          "seamSlopeChange": 0
+        }
+      ],
+      "bytes": 77660,
+      "sha256": "52f0d281f2950c66d192d850918d20488b577f4ce77237debf1ea2e4b20430a2",
+      "mobileAsset": "apps/mobile/assets/audio/checkpoint.wav",
+      "webPreview": "apps/web/public/audio/checkpoint.wav"
+    },
+    "death": {
+      "title": "Fold return",
+      "description": "A gentle downward tone marks failure without a sharp alarm.",
+      "loop": false,
+      "frames": 29106,
+      "durationSeconds": 0.66,
+      "channels": 1,
+      "peak": 0.149993896,
+      "peakDbfs": -16.478528256,
+      "rms": 0.055547588,
+      "rmsDbfs": -25.106695946,
+      "dcOffset": -4.18e-7,
+      "maxAdjacentStep": 0.006988525,
+      "boundary": [
+        {
+          "firstPcm": 0,
+          "lastPcm": 0,
+          "periodicClosingPcm": 0,
+          "seamStep": 0,
+          "seamSlopeChange": 0
+        }
+      ],
+      "bytes": 58256,
+      "sha256": "98218deb600f6bb9b1d0a205b537e2db832804278a54773235f39927b68e081c",
+      "mobileAsset": "apps/mobile/assets/audio/death.wav",
+      "webPreview": "apps/web/public/audio/death.wav"
+    },
+    "gate": {
+      "title": "Paper opening",
+      "description": "A muted rising fold for a gate changing from closed to open.",
+      "loop": false,
+      "frames": 22050,
+      "durationSeconds": 0.5,
+      "channels": 1,
+      "peak": 0.130004883,
+      "peakDbfs": -17.720806717,
+      "rms": 0.046531424,
+      "rmsDbfs": -26.64507316,
+      "dcOffset": -2.15e-7,
+      "maxAdjacentStep": 0.004760742,
+      "boundary": [
+        {
+          "firstPcm": 0,
+          "lastPcm": 0,
+          "periodicClosingPcm": 0,
+          "seamStep": 0,
+          "seamSlopeChange": 0
+        }
+      ],
+      "bytes": 44144,
+      "sha256": "3a75dd54db6a54603c776bd1bcf37114292e1c0b8105658c3d063284d0a2fe05",
+      "mobileAsset": "apps/mobile/assets/audio/gate.wav",
+      "webPreview": "apps/web/public/audio/gate.wav"
+    },
+    "mechanism-success": {
+      "title": "Crossing ready",
+      "description": "A brief rising pair confirms a ready mechanism or a docked ferry/elevator; microphone feedback waits for capture shutdown.",
+      "loop": false,
+      "frames": 33075,
+      "durationSeconds": 0.75,
+      "channels": 1,
+      "peak": 0.179992676,
+      "peakDbfs": -14.894903335,
+      "rms": 0.044162676,
+      "rmsDbfs": -27.098892365,
+      "dcOffset": -6.82e-7,
+      "maxAdjacentStep": 0.013580322,
+      "boundary": [
+        {
+          "firstPcm": 0,
+          "lastPcm": 0,
+          "periodicClosingPcm": 0,
+          "seamStep": 0,
+          "seamSlopeChange": 0
+        }
+      ],
+      "bytes": 66194,
+      "sha256": "3ba27cdab5cf1379601debb802a1a180b3496c8067d53892891244e3128a6c70",
+      "mobileAsset": "apps/mobile/assets/audio/mechanism-success.wav",
+      "webPreview": "apps/web/public/audio/mechanism-success.wav"
+    },
+    "completion": {
+      "title": "Light arrives",
+      "description": "A restrained three-note D-major resolution for level completion.",
+      "loop": false,
+      "frames": 72765,
+      "durationSeconds": 1.65,
+      "channels": 1,
+      "peak": 0.209991455,
+      "peakDbfs": -13.555967542,
+      "rms": 0.050923035,
+      "rmsDbfs": -25.86171447,
+      "dcOffset": -3.17e-7,
+      "maxAdjacentStep": 0.015686035,
+      "boundary": [
+        {
+          "firstPcm": 0,
+          "lastPcm": 0,
+          "periodicClosingPcm": 0,
+          "seamStep": 0,
+          "seamSlopeChange": 0
+        }
+      ],
+      "bytes": 145574,
+      "sha256": "d5f2a5799cbbb5df1f3e1069edac132dea2626d42d4c9f2551db0578544b763f",
+      "mobileAsset": "apps/mobile/assets/audio/completion.wav",
+      "webPreview": "apps/web/public/audio/completion.wav"
+    },
+    "ambient": {
+      "title": "Paper drift",
+      "description": "A quiet sixteen-second D-major-sixth pad and sparse four-note figure; no percussion.",
+      "loop": true,
+      "frames": 705600,
+      "durationSeconds": 16,
+      "channels": 2,
+      "peak": 0.095001221,
+      "peakDbfs": -20.445416286,
+      "rms": 0.025794405,
+      "rmsDbfs": -31.76948974,
+      "dcOffset": 6e-9,
+      "maxAdjacentStep": 0.004547119,
+      "boundary": [
+        {
+          "firstPcm": 0,
+          "lastPcm": -39,
+          "periodicClosingPcm": 0,
+          "seamStep": 0.001190186,
+          "seamSlopeChange": 0.000030518
+        },
+        {
+          "firstPcm": 0,
+          "lastPcm": -42,
+          "periodicClosingPcm": 0,
+          "seamStep": 0.001281738,
+          "seamSlopeChange": 0.000030518
+        }
+      ],
+      "bytes": 2822444,
+      "sha256": "f52382bf5444296dbe56a5fdfa1c6d056d13bdebb49276525f06d84cccb375aa",
+      "mobileAsset": "apps/mobile/assets/audio/ambient.wav",
+      "webPreview": "apps/web/public/audio/ambient.wav"
+    }
+  }
+}

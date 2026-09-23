@@ -1,0 +1,47 @@
+{
+  "baseCommit": "64d35fa",
+  "date": "2026-09-09",
+  "changedProductionFiles": {
+    "apps/mobile/assets/levels/campaign.json": "db82ce757a37f26305e7008945a9cfa4752f9d93618da99321d0c16eb61e6aad",
+    "apps/mobile/assets/levels/homeward-light.v2.json": "6cac1df435398eec69428a1b087ca6400c322325bbc6e46a3a4dbb0e03d60a99",
+    "apps/mobile/assets/levels/wind-and-colour.v2.json": "9ab4ae4e8683d82e28a670f42f43fb6dddaeb13e386c60114117ccc49e66b516",
+    "apps/mobile/assets/levels/windridge-walk.v2.json": "898e6470fbfae86d4234da860704df376f38000884c7874632b83c870c0fc525",
+    "apps/mobile/lib/gameplay/flame/level_paper_scene.dart": "c515105ed9c2201e5c8d58e88e0969eb6c6e3039cdce049f9f0325b555740bf4",
+    "apps/mobile/lib/gameplay/flame/paper_hazards.dart": "55ec8809bd4653f46a59fd5c4ee32d55c6176c9ac11082da1813d63906c256c7",
+    "apps/mobile/lib/gameplay/station_page.dart": "51b9339f689857fe456a3ef6d815e741ff946e34bbd9430d691aab5a6fa039a7",
+    "apps/mobile/lib/presentation/paper_pack.generated.dart": "458e5d29fd52f9648bc8867262094818dd5ecead431541030a7dfe942ef24fa3",
+    "apps/web/public/paper-art-preview.svg": "da123bfc98e278a8ee3db3861902ad08b8cf1f0ad561180897cc921765163bee",
+    "apps/web/src/art/paper-atlas.ts": "1ca484f11e4d6639d318cb61b2925fd13379316d8eec56bde94d49e5d6d7b408",
+    "apps/web/src/art/paper-pack.generated.ts": "28725126080ced61e7a85eb56ce0261113f82944172240aea02454871bd76885",
+    "art/paper-theatre/pack.json": "b7d685dc346fba5698f3c64da178210574b0cf02ccb660e92b3225cf57641d6d",
+    "art/paper-theatre/source.mjs": "965c3d98596acea9b9b8feb27959499b48001788116af4bf12ea40b5c197b7b0",
+    "art/paper-theatre/svg/spike-backing.svg": "9fa8df906b6db9242c512e71c47423e2c9f92baea67b0567fdd1f23a8b7df5ee",
+    "art/paper-theatre/svg/spike.svg": "8479358426d553b95abf346c4afb422c94707d93509dda67c8225297b4d3f602"
+  },
+  "personalXcodeProjectSha256": "2fe6b2c25344c660c1f229837775097e2cb6ca9e04bacbdf7661f15028b061c7",
+  "dataBoundary": "Bundled maps changed. Historical database snapshots and published versions were not overwritten.",
+  "fixedWindMaps": [
+    "windridge-walk",
+    "wind-and-colour",
+    "homeward-light"
+  ],
+  "gameplayChange": "Each wind activation area now matches its visible field; terrain, ledge height, force, global movement and enable links unchanged.",
+  "artChange": "Coral sawteeth remain in the existing hazard bounds; a shared neutral paper backing replaces the narrow coral stalk. Applies to 19 hazards in 15 official maps.",
+  "sensorAcquisition": "Native acquisition remains explicit and paused inside Sensor station. Live equivalent input remains separate.",
+  "freshDependencyInstall": false,
+  "physicalSensorMeasurement": false,
+  "checks": {
+    "flutterAnalyze": "No issues",
+    "flutterTests": 402,
+    "webTests": 80,
+    "apiUnitTests": 6,
+    "contractTests": 30,
+    "rootCheck": "passed lint/types/generators/tests/builds",
+    "iosBuildSeconds": 14.9,
+    "iosLaunchPid": 39720,
+    "iosObserved": "Updated game opened Windridge with the new shared spike and field marking; pause showed map hash 4245059f2834. Existing 2/16 cleared stages retained. Left paused for user retry.",
+    "actualJumpEvidence": "Deterministic real LevelSimulation driven by equivalent world input and ordinary held-jump movement frames; not a claim of manual/native-sensor jumping.",
+    "androidBuild": "Not rerun for this Dart/map/shared-vector-only change; no native dependency/configuration changes."
+  },
+  "iosExecutableSha256": "130d54170a505d518782d4fd642a81ac598238338745be62c7730f2bc1a09267"
+}

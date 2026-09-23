@@ -1,0 +1,46 @@
+Window: "iPhone 16e", App: Simulator.
+0 standard window iPhone 16e – iOS 26.3, Secondary Actions: Raise
+	1 button Action
+	2 button Volume Up
+	3 button Volume Down
+	4 button Sleep/Wake
+	5 container
+		6 button Description: Back, Secondary Actions: Cancel
+		7 text Description: Sensor station · time paused, Secondary Actions: Cancel
+		8 Group Secondary Actions: Cancel
+		9 button Secondary Actions: Cancel, Description: Nearby mechanism
+Region constellation
+		10 button Secondary Actions: Cancel, Description: Input source
+Equivalent touch
+		11 text Description: Region constellation · Coarse region sample, Secondary Actions: Cancel
+		12 text Secondary Actions: Cancel, Description: Choose a constellation using one coarse region reading, a fixture, or the touch control. Stay in place.
+		13 text Value: 0, Secondary Actions: Cancel
+		14 text Description: Waiting · 0% · seed 734, Secondary Actions: Cancel
+		15 text Description: Input replay loaded. Select Replay and Start., Secondary Actions: Cancel
+		16 text Description: Equivalent controls · 0 on, Secondary Actions: Cancel
+		17 button Description: Start input, Secondary Actions: Cancel
+		18 button Description: Stop input, Secondary Actions: Cancel
+		19 button (disabled) Description: Keep result & play, Secondary Actions: Cancel
+		20 text Description: Keeping a result gives 3 seconds to regain your grip. Cancel returns to the unchanged room., Secondary Actions: Cancel
+		21 button Description: Copy input replay, Secondary Actions: Cancel
+		22 button Description: Import replay, Secondary Actions: Cancel
+		23 text Description: 23.9 s input clip · up to 60 s, Secondary Actions: Cancel
+	24 toolbar
+		25 button Home
+		26 button Save Screen
+		27 button Rotate
+	28 close button
+	29 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	30 minimize button
+	31 text iPhone 16e iOS 26.3
+32 menu bar
+	33 Simulator
+	34 File
+	35 Edit
+	36 Device
+	37 I/O
+	38 Features
+	39 Window
+	40 Help
+
+The focused UI element is 1 button Action

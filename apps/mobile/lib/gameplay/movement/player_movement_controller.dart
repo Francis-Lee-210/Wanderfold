@@ -14,6 +14,25 @@ class PlayerMovementController {
     required PlayerKinematicState state,
     required PlayerInputFrame input,
     required SolidCollisionWorld world,
+    double accelerationX = 0,
+    double accelerationY = 0,
+    double? delta,
+  }) => stepWithEvents(
+    state: state,
+    input: input,
+    world: world,
+    accelerationX: accelerationX,
+    accelerationY: accelerationY,
+    delta: delta,
+  ).state;
+
+  /// Observations of the existing decisions; feedback never changes movement.
+  ({PlayerKinematicState state, bool jumped, bool landed}) stepWithEvents({
+    required PlayerKinematicState state,
+    required PlayerInputFrame input,
+    required SolidCollisionWorld world,
+    double accelerationX = 0,
+    double accelerationY = 0,
     double? delta,
   }) {
     final dt = delta ?? tuning.fixedStep;
@@ -35,6 +54,7 @@ class PlayerMovementController {
         ? (grounded ? tuning.groundAcceleration : tuning.airAcceleration)
         : (grounded ? tuning.groundDeceleration : 0.0);
     velocityX = _approach(velocityX, targetVelocityX, horizontalRate * dt);
+    velocityX += accelerationX * dt;
 
     var startedJump = false;
     if (buffer > 0 && (grounded || coyote > 0)) {
@@ -50,7 +70,10 @@ class PlayerMovementController {
       velocityY *= tuning.jumpCutMultiplier;
     }
 
-    velocityY = math.min(velocityY + tuning.gravity * dt, tuning.maxFallSpeed);
+    velocityY = math.min(
+      velocityY + (tuning.gravity + accelerationY) * dt,
+      tuning.maxFallSpeed,
+    );
 
     final horizontal = _moveHorizontal(
       x: x,
@@ -85,15 +108,19 @@ class PlayerMovementController {
     coyote = _remainingAfterStep(coyote, dt);
     buffer = _remainingAfterStep(buffer, dt);
 
-    return PlayerKinematicState(
-      x: x,
-      y: y,
-      velocityX: velocityX,
-      velocityY: velocityY,
-      grounded: grounded,
-      coyoteTimeRemaining: coyote,
-      jumpBufferTimeRemaining: buffer,
-      stepCount: state.stepCount + 1,
+    return (
+      jumped: startedJump,
+      landed: !state.grounded && state.stepCount > 0 && supported,
+      state: PlayerKinematicState(
+        x: x,
+        y: y,
+        velocityX: velocityX,
+        velocityY: velocityY,
+        grounded: grounded,
+        coyoteTimeRemaining: coyote,
+        jumpBufferTimeRemaining: buffer,
+        stepCount: state.stepCount + 1,
+      ),
     );
   }
 
@@ -108,8 +135,13 @@ class PlayerMovementController {
     if (displacement == 0) return _AxisMove(x, velocity);
 
     var target = x + displacement;
-    final targetBox = _hitbox(target, y);
-    for (final solid in world.query(targetBox)) {
+    final sweep = Aabb(
+      left: math.min(x, target) - tuning.playerHalfWidth,
+      top: y - tuning.playerHalfHeight,
+      right: math.max(x, target) + tuning.playerHalfWidth,
+      bottom: y + tuning.playerHalfHeight,
+    );
+    for (final solid in world.query(sweep)) {
       if (displacement > 0) {
         target = math.min(target, solid.left - tuning.playerHalfWidth);
       } else {
@@ -131,8 +163,16 @@ class PlayerMovementController {
 
     var target = y + displacement;
     var landed = false;
-    final targetBox = _hitbox(x, target);
-    for (final solid in world.query(targetBox)) {
+    final sweep = Aabb(
+      left: x - tuning.playerHalfWidth,
+      top: math.min(y, target) - tuning.playerHalfHeight,
+      right: x + tuning.playerHalfWidth,
+      bottom: math.max(y, target) + tuning.playerHalfHeight,
+    );
+    final surfaces = displacement > 0
+        ? world.queryLanding(sweep, y + tuning.playerHalfHeight)
+        : world.query(sweep);
+    for (final solid in surfaces) {
       if (displacement > 0) {
         target = math.min(target, solid.top - tuning.playerHalfHeight);
         landed = true;
@@ -154,11 +194,8 @@ class PlayerMovementController {
       right: x + tuning.playerHalfWidth - tuning.collisionEpsilon,
       bottom: y + tuning.playerHalfHeight + tuning.supportProbeDistance,
     );
-    return world.overlaps(feetProbe);
+    return world.queryLanding(feetProbe, feetProbe.top).any(feetProbe.overlaps);
   }
-
-  Aabb _hitbox(double x, double y) =>
-      Aabb.player(centerX: x, centerY: y, tuning: tuning);
 
   static double _approach(double value, double target, double amount) {
     if (value < target) return math.min(value + amount, target);

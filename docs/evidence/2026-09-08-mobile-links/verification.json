@@ -1,0 +1,89 @@
+{
+  "milestone": "System playtest links, local debug builds",
+  "date": "2026-09-08",
+  "baseCommit": "edebb43cfa3b486f60887125306dfd854abd0a4b",
+  "branch": "feat/swaybound-complete-project",
+  "sdk": {
+    "flutter": "3.47.2",
+    "dart": "3.13.2",
+    "path": "/tmp/journalocracy-flutter-3.47.2"
+  },
+  "sourceSha256": {
+    "apps/mobile/lib/main.dart": "ff2e90480cdb16317e4d77eff7d29d7b4ef81d6a0c0aa4977957bc1b6a8e1d59",
+    "apps/mobile/lib/playtests/link_inbox.dart": "51e62949dcd8c935a7c911329b13cf6b808a53a754d2c631c54cd675abacece4",
+    "apps/mobile/lib/playtests/playtest_page.dart": "a08f291708e1626a6c0721b7272a38226e1acd4a2021494ac4acaef73cf03276",
+    "apps/mobile/test/playtests/link_entry_test.dart": "8ea5a4ade74bc3b12f3be1aa41a19d073acd75b09d59132f42718a2d2fa7c3eb",
+    "apps/mobile/ios/Runner/Info.plist": "b49279b8e92980fe770f703e0a734cded89891df75f13e80c5a85ad0cc65a9d4",
+    "apps/mobile/android/app/src/main/AndroidManifest.xml": "90df4e63cae0033b73ddcb2dbf679cf87f3a7258885bbc841ae33b2a69a4229c",
+    "apps/mobile/pubspec.yaml": "70df3fb05e24aeb6767d3662685babb9fbf71368f266b29936ddee735e081747",
+    "apps/mobile/pubspec.lock": "8178b74fc47f81f0de5cac8863a84b1a8c00145b6df4b479c3057433abcbc008"
+  },
+  "cleanSourceRoot": "/tmp/swaybound-links-clean.rk47kw5s",
+  "cleanSourceMatches": true,
+  "personalSigningSha256": "2fe6b2c25344c660c1f229837775097e2cb6ca9e04bacbdf7661f15028b061c7",
+  "cleanUsesTrackedSigningBaseline": true,
+  "commands": {
+    "focused": "flutter test test/playtests/link_entry_test.dart --reporter expanded",
+    "analysis": "flutter analyze",
+    "fullTests": "flutter test --reporter expanded",
+    "iosBuild": "flutter build ios --simulator --debug",
+    "androidBuild": "env JAVA_HOME='/Applications/Android Studio.app/Contents/jbr/Contents/Home' ANDROID_HOME='/Users/LITC/Library/Android/sdk' flutter build apk --debug",
+    "cleanResolve": "flutter pub get --offline"
+  },
+  "validation": {
+    "focusedTests": 15,
+    "mainFullTests": 243,
+    "cleanFullTests": 243,
+    "mainAnalysis": "passed",
+    "cleanAnalysis": "passed",
+    "mainIosBuildSeconds": 10.7,
+    "mainAndroidBuildSeconds": 13.4,
+    "cleanIosBuildSeconds": 33.7,
+    "cleanAndroidBuildSeconds": 52.7
+  },
+  "artifactSha256": {
+    "apps/mobile/build/ios/iphonesimulator/Runner.app/Runner": "7aae77491f8b62225f562d56ae1e942a20bcd077105a9f8c0009f1ae870b29e5",
+    "apps/mobile/build/ios/iphonesimulator/Runner.app/Info.plist": "1f74eb175dee9c1cb761a9c72a1b6fd429004fa9a5eca6751f3e6298f784c263",
+    "apps/mobile/build/ios/iphonesimulator/Runner.app/Frameworks/App.framework/flutter_assets/kernel_blob.bin": "487487af9e9da07e1c7a9bd8062d6e5beec4e5e4738148f11bf584effbb38aba",
+    "apps/mobile/build/app/outputs/flutter-apk/app-debug.apk": "9e33e68efefe0cf4f3e80dac481655197ae547a93d5bba4942d028014c944af8"
+  },
+  "screenshotSha256": {
+    "ios-cold-prefill.jpg": "aaf0c8eab88c0dd9074943a515676cea6b4094f512dce6dcd281e1c18133b8da",
+    "ios-deferred-prefill.jpg": "e1d1d6dfc82d50b6cf83fbefe3c5303b4421d62e09dbca37aa6b025c8df1a4ad",
+    "ios-game-retained.jpg": "464ca3c60d763f4a7b29f879b0cf1cd2e48d7e627add6ef4181e3d0830a7904a",
+    "ios-invalid-link.jpg": "6035cbfe35bc99e38c141fb7f909b7e51a107709f106e89b0d47c0519d5488c0"
+  },
+  "ios": {
+    "device": "iPhone 16e",
+    "os": "iOS 26.3",
+    "udid": "AD6D9C31-ED62-4BF8-AE35-FFCE7D839D49",
+    "bundleId": "nz.ac.auckland.cs734.swaybound",
+    "finalObservedPid": 27446,
+    "coldOpen": "system Open confirmation followed by prefilled local playtest",
+    "warmOpen": "existing First fold retained; second link opened only after Exit level",
+    "duplicate": "one Back returned Home without a second page",
+    "invalid": "generic Home notice displayed and dismissed",
+    "uiProvider": "CUA",
+    "fixtureCredentials": "43 repeated A and B characters, public and non-issued",
+    "snapshotResolvedDuringNativeCheck": false
+  },
+  "android": {
+    "serial": "emulator-5554",
+    "avd": "Swaybound_API_36",
+    "image": "AOSP API 36 ARM64",
+    "package": "nz.ac.auckland.cs734.journalocracy_mobile",
+    "install": "Success",
+    "coldViewIntent": "Status ok, COLD, MainActivity, 3516 ms",
+    "secondViewIntent": "delivered to currently running top-most instance, Status ok",
+    "pidBeforeAndAfterSecondIntent": 2339,
+    "appErrorLog": "Only ashmem deprecated pinning message in the inspected last 100 error lines",
+    "uiVerified": false
+  },
+  "limits": [
+    "No Android UI playthrough or physical device test in this milestone.",
+    "Public fixture links are not real server-issued playtests; this is not a new end-to-end snapshot completion.",
+    "No release-mode OS UI or verified domain-link validation.",
+    "No dependency/lockfile changes, remote operation, deployment or physical installation.",
+    "Full campaign, art/audio, settings/progression and community work remain active."
+  ]
+}

@@ -1,0 +1,20 @@
+
+> @journalocracy/api@0.0.0 db:migrate
+> prisma migrate deploy
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "swaybound", schema "public" at "127.0.0.1:55437"
+
+3 migrations found in prisma/migrations
+
+Applying migration `20260909010500_publications`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260909010500_publications/
+    └─ migration.sql
+
+All migrations have been successfully applied.

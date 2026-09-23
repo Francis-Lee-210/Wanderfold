@@ -1,0 +1,4 @@
+00:00 +0: loading /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/windridge_walk_test.dart
+00:00 +0: Windridge pit 1 returns a fallen traveller to the upper checkpoint
+00:00 +1: Windridge pit 2 returns a fallen traveller to the upper checkpoint
+00:00 +2: All tests passed!

@@ -1,0 +1,25 @@
+{
+  "source": "Actual simulator application-support queue before process termination; credentials omitted",
+  "generation": 3,
+  "pending": [
+    {
+      "sessionId": "52281af6-c9ee-48d9-a53a-97f4a5cdef8c",
+      "report": {
+        "clientResultId": "5c5daae6-0d16-487d-a769-1d866f8673a5",
+        "snapshotId": "4c16e425-cf01-4f9a-8300-a8f1b3f5fbbf",
+        "contentHash": "dbccdb317cbec0cc5673f9044ffcdc07e69f6f9db71cd7defc693d116072221f",
+        "rulesVersion": "swaybound-1",
+        "outcome": "passed",
+        "attempts": 2,
+        "durationMs": 32883,
+        "inputUsage": {
+          "movement": [
+            "tapHold"
+          ],
+          "world": []
+        }
+      }
+    }
+  ],
+  "historyCount": 1
+}

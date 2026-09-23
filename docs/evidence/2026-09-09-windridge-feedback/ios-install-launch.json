@@ -1,0 +1,24 @@
+[
+  {
+    "command": [
+      "xcrun",
+      "simctl",
+      "install",
+      "AD6D9C31-ED62-4BF8-AE35-FFCE7D839D49",
+      "apps/mobile/build/ios/iphonesimulator/Runner.app"
+    ],
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "xcrun",
+      "simctl",
+      "launch",
+      "AD6D9C31-ED62-4BF8-AE35-FFCE7D839D49",
+      "nz.ac.auckland.cs734.swaybound"
+    ],
+    "exitCode": 0,
+    "output": "nz.ac.auckland.cs734.swaybound: 39720"
+  }
+]

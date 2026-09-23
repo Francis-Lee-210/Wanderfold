@@ -1,0 +1,95 @@
+Browser tab: 1, Title: "Swaybound · Paper Workshop", URL: "http://127.0.0.1:5173/".
+0 AXWebArea Swaybound · Paper Workshop, URL: 127.0.0.1:5173/
+	1 container Take this stage for a spin.
+		2 container
+			3 text PAPER WORKSHOP · PLAYTEST
+			4 heading Take this stage for a spin., Value: 2, ID: playtest-heading
+				5 text Take this stage for a spin.
+			6 button Close playtest
+		7 container
+			8 text Saved revision  5
+		9 text Each playtest keeps a fixed copy of the saved map for 24 hours.
+		10 button Create playtest
+		94 text Playtest revoked. Its QR code, PIN and result credentials no longer work.
+		95 heading This playtest is revoked., Value: 3
+			96 text This playtest is revoked.
+		97 text Select another playtest or create a new one to continue.
+		18 text FIXED PLAYTEST VERSION
+		19 heading Paper theatre · newer saved draft, Value: 3
+			20 text Paper theatre · newer saved draft
+		21 text Revision  5 REVOKED
+		22 definition list
+			23 container Created
+				24 text Created
+			25 text 2026/9/8 14:27:15
+			26 container Expires
+				27 text Expires
+			28 text 2026/9/9 14:27:15
+		29 text This saved version and its reports remain available for review.
+		98 container
+			99 button (expanded) Version identity, Secondary Actions: Collapse
+				100 text Version identity
+			101 text Snapshot 4c16e425-cf01-4f9a-8300-a8f1b3f5fbbf Content SHA-256 dbccdb317cbec0cc5673f9044ffcdc07e69f6f9db71cd7defc693d116072221f Rules  swaybound-1  ·  paper-theatre-v1
+		33 container Results for revision 5
+			34 container
+				35 heading Results for revision 5, Value: 3, ID: playtest-results-heading
+					36 text Results for revision  5
+				37 text Completion reports from the game, labelled with their control and sensor-input modes.
+				38 button Refresh results
+			39 table
+				40 row
+					41 cell
+						42 text Received
+					43 cell
+						44 text Attempts
+					45 cell
+						46 text Duration
+					47 cell
+						48 text Controls / world inputs
+					49 cell
+						50 text Evidence
+				51 row
+					52 cell
+						53 text 2026/9/8 14:40:57
+					54 cell
+						55 text 2
+					56 cell
+						57 text 32.9  s
+					58 cell
+						59 text Tap to hold
+					60 cell
+						61 text Client-reported pass
+				62 row
+					63 cell
+						64 text 2026/9/8 14:36:37
+					65 cell
+						66 text 1
+					67 cell
+						68 text 22.1  s
+					69 cell
+						70 text Tap to hold
+					71 cell
+						72 text Client-reported pass
+		73 container
+			74 heading Playtest history, Value: 3
+				75 text Playtest history
+			76 checkbox Revision 5 revoked · 2026/9/8 14:27:15, Value: 1
+				77 container
+					78 text Revision  5
+				79 text revoked
+				80 text  ·
+				81 text 2026/9/8 14:27:15
+			82 checkbox Revision 5 revoked · 2026/9/8 13:42:35, Value: 0
+				83 container
+					84 text Revision  5
+				85 text revoked
+				86 text  ·
+				87 text 2026/9/8 13:42:35
+			88 checkbox Revision 4 revoked · 2026/9/8 13:37:26, Value: 0
+				89 container
+					90 text Revision  4
+				91 text revoked
+				92 text  ·
+				93 text 2026/9/8 13:37:26
+
+The focused UI element is 99 button (expanded) Version identity, Secondary Actions: Collapse

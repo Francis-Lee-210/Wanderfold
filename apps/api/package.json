@@ -10,19 +10,39 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "build": "tsc -p tsconfig.build.json"
+    "build": "tsc -p tsconfig.build.json",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "auth:generate": "auth generate --config ./auth-schema.ts --adapter prisma --dialect postgresql --output prisma/auth.generated.prisma --yes",
+    "prepare:source": "npm run db:generate && npm run build --workspace @journalocracy/contracts",
+    "pretypecheck": "npm run prepare:source",
+    "pretest": "npm run prepare:source",
+    "prebuild": "npm run prepare:source",
+    "predev": "npm run prepare:source",
+    "mail": "tsx src/mail/server.ts",
+    "test:integration": "npm run prepare:source && node scripts/with-test-db.mjs vitest run --config vitest.integration.config.ts",
+    "db:migrate:test": "node scripts/with-test-db.mjs prisma migrate deploy"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@types/node": "24.13.3",
+    "@types/pg": "8.23.1",
+    "auth": "1.7.3",
     "eslint": "10.9.1",
     "globals": "17.12.0",
+    "prisma": "7.10.0",
     "tsx": "4.23.13",
     "typescript": "6.0.2",
     "typescript-eslint": "8.69.0",
     "vitest": "4.1.11"
   },
   "dependencies": {
-    "fastify": "5.12.1"
+    "@fastify/cors": "11.3.0",
+    "@prisma/adapter-pg": "7.10.0",
+    "@prisma/client": "7.10.0",
+    "better-auth": "1.7.3",
+    "fastify": "5.12.1",
+    "pg": "8.23.0",
+    "@journalocracy/contracts": "0.0.0"
   }
 }

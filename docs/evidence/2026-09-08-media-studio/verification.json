@@ -1,0 +1,102 @@
+{
+  "capturedAtUtc": "2026-09-08T04:53:05.785414+00:00",
+  "baseCommit": "638814ea05489421b531a0c796c2735a7cb512c8",
+  "branch": "feat/swaybound-complete-project",
+  "sourceSha256": {
+    "apps/mobile/android/app/src/main/AndroidManifest.xml": "8fc3618f3186cbd07be6c3859b51592e5058b6cfe10f2967d70311f91c4fc753",
+    "apps/mobile/ios/Runner/Info.plist": "a5396014bfd003f0e762aa8e5e8ad117d47c094138100f2a2d0021fd43ba7b60",
+    "apps/mobile/lib/sensors/media_channel_processor.dart": "7621cc429b53d7cd7e35749b023d6ceff1e4dbf84ae51d2ba81fad3f52ad6b21",
+    "apps/mobile/lib/sensors/media_features.dart": "5fb1b218ee67338ac42e24f3ef6201c7ef94b8ee19bc5a3f89fe49133bda3189",
+    "apps/mobile/lib/sensors/media_sensor_device.dart": "3e3066073d064ba0aed9a150b952ca2bef3bd2a73d7fab1d6fd7d5884451d34e",
+    "apps/mobile/lib/sensors/sensor_features.dart": "12a0194c1a68e0e784e2cf7e7b0836832de6e421d107403abe260b9487af7d04",
+    "apps/mobile/lib/sensors/sensor_lab_page.dart": "95befc3e611faa6034bfc0824a81b8ab5966f8019f5863b309efd67cfa178c0d",
+    "apps/mobile/lib/sensors/sensor_session.dart": "bc8b2bf38d875509832e37d4ff49269c39fe2538ef670a86a563bc7de316d967",
+    "apps/mobile/lib/sensors/sensor_signal.dart": "f62e312254675569ea35ed6e9b488e3e233381d8df50d96a9685569ae0a8b02a",
+    "apps/mobile/lib/sensors/synthetic_sensor_device.dart": "26928881358508c4e5e2d32738ab666a0a81cd64aaecdee0026cab91af1c4e67",
+    "apps/mobile/pubspec.lock": "d90419a379204ee8cf04adbe49715d2c3494a42ab70b1f98b712f4a7239d0b39",
+    "apps/mobile/pubspec.yaml": "c5f2580937747918cb7ad2d9645df8c5db0905f581d4066a0836d0a03451c794",
+    "apps/mobile/test/sensors/media_channel_processor_test.dart": "ef904adeed0c09a221558d578d563fd1c0c67a6d886e3a037a2a29775fc0068b",
+    "apps/mobile/test/sensors/media_features_test.dart": "b0d6adec8bab99ec9371db38ca0569d7f6a637123f33c2c56f89cb03f5c85c91",
+    "apps/mobile/test/sensors/media_sensor_device_test.dart": "4865badba58b87a0a2eb66fc31afa95faf37e036c5db38e57553762d8454fd5e",
+    "apps/mobile/test/sensors/sensor_session_test.dart": "4810114ca71d3d10629e31c3b31d1e05a9cb5a1e00bc65836ff22f8b6ff7801c",
+    "packages/swaybound_sensors/android/src/main/kotlin/nz/ac/auckland/cs734/swaybound/sensors/SwayboundSensorsPlugin.kt": "1a9170c901e48a64dad7206d04b541ec7ad1c7cb609a5c229c465e8d84c3ed24",
+    "packages/swaybound_sensors/ios/swaybound_sensors/Sources/swaybound_sensors/SwayboundSensorsPlugin.swift": "1a230154ff6313d911b34379ef232d7cde3acf24f12b7a09e55533fefe47def6",
+    "packages/swaybound_sensors/lib/swaybound_sensors.dart": "925aa936915f83769b05583f850380ba550ceeb63051e63073eb17cd0f16a922"
+  },
+  "checks": {
+    "mainMobileTests": 180,
+    "cleanMobileTests": 180,
+    "mainAnalyzer": "passed",
+    "cleanAnalyzer": "passed",
+    "pluginAnalyzer": "passed",
+    "mainIosBuildSeconds": 8.9,
+    "cleanIosBuildSeconds": 32.6,
+    "cleanAndroidBuildSeconds": 4.8,
+    "cleanSnapshot": "/tmp/swaybound-media-clean.9r20y92s",
+    "offlinePubResolution": "passed",
+    "androidMergedManifest": {
+      "main": {
+        "permissions": [
+          "android.permission.ACCESS_NETWORK_STATE",
+          "android.permission.CAMERA",
+          "android.permission.INTERNET",
+          "android.permission.RECORD_AUDIO",
+          "nz.ac.auckland.cs734.journalocracy_mobile.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        ],
+        "features": {
+          "android.hardware.camera.any": "false",
+          "android.hardware.camera": "false",
+          "android.hardware.camera.autofocus": "false",
+          "android.hardware.microphone": "false"
+        },
+        "sha256": "1ac993b9991830dc56939ad391202c3e75fe49fe74274b7290f19f00235a3156"
+      },
+      "clean": {
+        "permissions": [
+          "android.permission.ACCESS_NETWORK_STATE",
+          "android.permission.CAMERA",
+          "android.permission.INTERNET",
+          "android.permission.RECORD_AUDIO",
+          "nz.ac.auckland.cs734.journalocracy_mobile.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        ],
+        "features": {
+          "android.hardware.camera.any": "false",
+          "android.hardware.camera": "false",
+          "android.hardware.camera.autofocus": "false",
+          "android.hardware.microphone": "false"
+        },
+        "sha256": "1ac993b9991830dc56939ad391202c3e75fe49fe74274b7290f19f00235a3156"
+      }
+    },
+    "cleanAndroidInitialBuildSeconds": 27.1,
+    "mainAndroidBuildSeconds": 10.2
+  },
+  "iosSimulator": {
+    "device": "iPhone 16e",
+    "runtime": "iOS 26.3",
+    "udid": "AD6D9C31-ED62-4BF8-AE35-FFCE7D839D49",
+    "bundle": "nz.ac.auckland.cs734.swaybound",
+    "pidBeforeAndAfterBackground": 86006,
+    "observations": {
+      "microphoneWithoutAccess": "permissionRequired; stopped after Start; no permission prompt",
+      "cameraCapability": "unavailable",
+      "locationCapability": "unimplemented",
+      "syntheticHum": 750,
+      "syntheticClipping": "degraded; quality 0",
+      "syntheticRedHue": 995,
+      "syntheticMixedColours": "degraded; quality 0",
+      "syntheticShadow": 63,
+      "foregroundReturn": "idle; explicitly stopped"
+    },
+    "rawMicrophoneOrCameraCapture": false,
+    "systemPermissionRequestOrDenialTested": false
+  },
+  "personalProjectSha256": "2fe6b2c25344c660c1f229837775097e2cb6ca9e04bacbdf7661f15028b061c7",
+  "deferred": [
+    "physical audio/camera acquisition, permission dialogs, routing and comfort",
+    "coarse location",
+    "normalized replay and safe-station gameplay",
+    "Android simulator launch",
+    "campaign, final art/audio and remaining full Goal requirements"
+  ]
+}

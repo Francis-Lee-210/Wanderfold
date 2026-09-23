@@ -1,0 +1,46 @@
+Window: "iPhone 16e", App: Simulator.
+0 standard window iPhone 16e – iOS 26.3, Secondary Actions: Raise
+	1 button Action
+	2 button Volume Up
+	3 button Volume Down
+	4 button Sleep/Wake
+	5 container
+		6 button Description: Back, Secondary Actions: Cancel
+		7 text Description: Sensor studio · stationary test, Secondary Actions: Cancel
+		8 Group Secondary Actions: Cancel
+		9 button (selected) Description: Native API, Secondary Actions: Cancel
+		10 button Description: Synthetic fixture, Secondary Actions: Cancel
+		11 text Description: Coarse region sample · denied, Secondary Actions: Cancel
+		12 button Secondary Actions: Cancel, Description: Mechanism signal
+Coarse region sample
+		13 text Description: No usable value · quality 0/1000, Secondary Actions: Cancel
+		14 element Value: 0, Secondary Actions: Cancel
+		15 text Secondary Actions: Cancel, Description: Stay seated for one coarse region seed. Coordinates stay inside the native adapter and are discarded. No travel is needed; a manual seed works too.
+		16 button Description: Request location access, Secondary Actions: Cancel
+		17 text Description: Required hardware: location, Secondary Actions: Cancel
+		18 text Description: One stationary sample becomes a coarse local constellation seed., Secondary Actions: Cancel
+		19 button Description: Start selected source, Secondary Actions: Cancel
+		20 button Description: Stop, Secondary Actions: Cancel
+		21 text Description: Access was not granted. Check system settings or use equivalent input., Secondary Actions: Cancel
+		22 text Secondary Actions: Cancel, Description: Native API availability does not prove a physical sensor test. Synthetic scenarios use the same calibration code. Raw readings remain in memory.
+		23 text Description: All nine hardware families, Secondary Actions: Cancel, Help: Collapsed
+ double tap to expand
+	24 toolbar
+		25 button Home
+		26 button Save Screen
+		27 button Rotate
+	28 close button
+	29 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	30 minimize button
+	31 text iPhone 16e iOS 26.3
+32 menu bar
+	33 Simulator
+	34 File
+	35 Edit
+	36 Device
+	37 I/O
+	38 Features
+	39 Window
+	40 Help
+
+The focused UI element is 0 standard window iPhone 16e – iOS 26.3, Secondary Actions: Raise

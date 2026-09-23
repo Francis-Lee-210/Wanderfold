@@ -1,0 +1,245 @@
+Browser tab: 1, Title: "Swaybound · Paper Workshop", URL: "http://127.0.0.1:5173/".
+0 AXWebArea Swaybound · Paper Workshop, URL: 127.0.0.1:5173/
+	1 container
+		2 button ← My stages
+			3 text ←
+			4 text My stages
+		5 text paper-ui-20260908@swaybound.test Saved to the local database · revision 2
+		6 button Save to database
+		7 button Save a new copy
+		8 button Playtest & results
+		9 link Description: Swaybound workshop, Value: 127.0.0.1:5173/#workshop
+		10 container
+			11 text Level title
+			12 text field (settable) Level title, Value: 1-2 · Sway Channel
+		13 text DATABASE DRAFT /  Paper theatre
+		14 button New sheet
+		15 button Import
+		16 button Export JSON
+		17 button Editor help
+		18 button Import level JSON
+		19 toolbar Editing tools
+			20 checkbox Description: Select tool, Help: Select (V), Value: 0
+			21 checkbox Description: Brush tool, Help: Brush (B), Value: 0
+			22 checkbox Description: Line tool, Help: Line (L), Value: 0
+			23 checkbox Description: Rectangle tool, Help: Rectangle (R), Value: 0
+			24 checkbox Description: Fill tool, Help: Fill (F), Value: 0
+			25 checkbox Description: Erase tool, Help: Erase (E), Value: 0
+			26 checkbox Description: Pan tool, Help: Pan (H), Value: 0
+			27 button ↶ Undo, Help: Edit component geometry
+			28 button (disabled) ↷ Redo, Help: Nothing to redo
+			29 button Copy
+			30 checkbox (disabled) Paste, Value: 0
+		31 container workshop
+			32 container Tile palette
+				33 text 01 / PALETTE 32 px
+				34 container
+					35 heading Building blocks, Value: 2
+						36 text Building blocks
+					37 container Paint layer
+						38 checkbox Terrain, Value: 1
+						39 checkbox Behind, Value: 0
+						40 checkbox In front, Value: 0
+					41 checkbox Earth, Value: 0
+					42 checkbox Ledge, Value: 0
+					43 checkbox Empty, Value: 0
+				44 container
+					45 text Find a component
+					46 search text field (settable) Find a component
+				47 container
+					48 heading Journey 3, Value: 2
+						49 text Journey
+						50 text 3
+					51 checkbox Traveller start 1 × 1, Value: 0
+						52 text Traveller start
+						53 container
+							54 text 1  ×  1
+					55 checkbox Exit light 1 × 1, Value: 0
+						56 text Exit light
+						57 container
+							58 text 1  ×  1
+					59 checkbox Rest lantern 1 × 1, Value: 0
+						60 text Rest lantern
+						61 container
+							62 text 1  ×  1
+				63 container
+					64 heading Hazards 4, Value: 2
+						65 text Hazards
+						66 text 4
+					67 checkbox Upward spikes 1 × 1, Value: 0
+						68 text Upward spikes
+						69 container
+							70 text 1  ×  1
+					71 checkbox Downward spikes 1 × 1, Value: 0
+						72 text Downward spikes
+						73 container
+							74 text 1  ×  1
+					75 checkbox Leftward spikes 1 × 1, Value: 0
+						76 text Leftward spikes
+						77 container
+							78 text 1  ×  1
+					79 checkbox Rightward spikes 1 × 1, Value: 0
+						80 text Rightward spikes
+						81 container
+							82 text 1  ×  1
+				83 container
+					84 heading Moving paper 4, Value: 2
+						85 text Moving paper
+						86 text 4
+					87 checkbox Paper gate 1 × 3, Value: 0
+						88 text Paper gate
+						89 container
+							90 text 1  ×  3
+					91 checkbox Tilt rail 3 × 1 · sensor, Value: 1
+						92 text Tilt rail
+						93 container
+							94 text 3  ×  1  · sensor
+					95 checkbox Folded wind 4 × 3 · sensor, Value: 0
+						96 text Folded wind
+						97 container
+							98 text 4  ×  3  · sensor
+					99 checkbox Steady light bridge 4 × 1 · sensor, Value: 0
+						100 text Steady light bridge
+						101 container
+							102 text 4  ×  1  · sensor
+				103 container
+					104 heading Sensor stations 8, Value: 2
+						105 text Sensor stations
+						106 text 8
+					107 checkbox Resonance stone 1 × 1 · sensor, Value: 0
+						108 text Resonance stone
+						109 container
+							110 text 1  ×  1  · sensor
+					111 checkbox Prism wheel 1 × 1 · sensor, Value: 0
+						112 text Prism wheel
+						113 container
+							114 text 1  ×  1  · sensor
+					115 checkbox Compass windmill 1 × 1 · sensor, Value: 0
+						116 text Compass windmill
+						117 container
+							118 text 1  ×  1  · sensor
+					119 checkbox Echo bellows 1 × 1 · sensor, Value: 0
+						120 text Echo bellows
+						121 container
+							122 text 1  ×  1  · sensor
+					123 checkbox Rhythm lock 1 × 1 · sensor, Value: 0
+						124 text Rhythm lock
+						125 container
+							126 text 1  ×  1  · sensor
+					127 checkbox Pitch bloom 1 × 1 · sensor, Value: 0
+						128 text Pitch bloom
+						129 container
+							130 text 1  ×  1  · sensor
+					131 checkbox Borrowed colour 1 × 1 · sensor, Value: 0
+						132 text Borrowed colour
+						133 container
+							134 text 1  ×  1  · sensor
+					135 checkbox Camera shadow 1 × 1 · sensor, Value: 0
+						136 text Camera shadow
+						137 container
+							138 text 1  ×  1  · sensor
+				139 container
+					140 heading Device laboratory 4, Value: 2
+						141 text Device laboratory
+						142 text 4
+					143 checkbox Uncover ward 1 × 1 · sensor, Value: 0
+						144 text Uncover ward
+						145 container
+							146 text 1  ×  1  · sensor
+					147 checkbox Ambient light bloom 1 × 1 · sensor, Value: 0
+						148 text Ambient light bloom
+						149 container
+							150 text 1  ×  1  · sensor
+					151 checkbox Pressure island 3 × 1 · sensor, Value: 0
+						152 text Pressure island
+						153 container
+							154 text 3  ×  1  · sensor
+					155 checkbox Region constellation 1 × 1 · sensor, Value: 0
+						156 text Region constellation
+						157 container
+							158 text 1  ×  1  · sensor
+				159 container
+					160 text Paper theatre · authoring preview
+					161 text One grid. Many ways to play.
+			162 container Map workspace
+				163 text 02 / COMPOSE
+				164 checkbox (settable, integer) Description: Grid, Value: 1
+				165 checkbox (settable, integer) Description: Behind, Value: 1
+				166 checkbox (settable, integer) Description: In front, Value: 1
+				167 checkbox (settable, integer) Description: Signals, Value: 1
+				168 container
+					169 image Level map canvas
+					170 text THE STAGE 32  ×  18  tiles · 32 px
+					171 text —, —
+					172 button Zoom out
+					173 text 63 %
+					174 button Zoom in
+					175 button Fit map
+				176 text Tilt rail
+				177 text Click an empty position to place this component. Select it to edit its behaviour.
+			178 container Map inspector
+				179 text 03 / DETAILS 1 selected ↔
+				180 heading Tilt rail, Value: 2
+					181 text Tilt rail
+				182 container
+					183 text mechanism  ·  3  ×  1
+				184 container
+					185 heading Placement, Value: 3
+						186 text Placement
+					187 text Column
+					216 stepper (settable, integer) Column, Value: 12
+					189 text Row
+					217 stepper (settable, integer) Row, Value: 16
+					211 text Width
+					218 stepper (settable, integer) Width, Value: 3
+					213 text Height
+					214 stepper (settable, integer) Height, Value: 1
+				219 container
+					220 heading Sensor input, Value: 3
+						221 text Sensor input
+					222 text Processed channel
+					223 pop up button (collapsed, settable) Processed channel, Value: Left/right tilt, Secondary Actions: Expand
+						224 menu
+							225 (selected) Left/right tilt
+					226 text accelerometer
+					227 text Equivalent control:  slider
+					228 heading Activation area tiles, Value: 4
+						229 text Activation area  tiles
+					230 text Area x
+					259 stepper (settable, integer) Area x, Value: 8
+					232 text Area y
+					233 stepper (settable, integer) Area y, Value: 14
+					234 text Area width
+					260 stepper (settable, integer) Area width, Value: 4
+					236 text Area height
+					261 stepper (settable, integer) Area height, Value: 2
+				238 container
+					239 heading Behaviour, Value: 3
+						240 text Behaviour
+					241 text Maximum speed px/s
+					242 stepper (settable, integer) Maximum speed px/s, Value: 96
+				243 container
+					244 heading Track · horizontal, Value: 3
+						245 text Track ·  horizontal
+					246 text Point 1 follows the component. Every segment must stay clear of terrain. 1 Point 1 column
+					247 stepper (settable, integer) Point 1 column, Value: 12
+					248 text 2 Point 2 column
+					249 stepper (settable, integer) Point 2 column, Value: 17
+					250 button + Track point
+				251 container
+					252 heading Signal connections, Value: 3
+						253 text Signal connections
+					254 text enabled held
+					255 pop up button (collapsed, settable) Description: enabled signal source, Value: No connection, Secondary Actions: Expand
+						256 menu
+							257 (selected) No connection
+					258 text Choose a source on the receiving component. Incompatible signals and loops are rejected.
+				215 button Delete component
+				203 button (collapsed) Scene contents (4), Secondary Actions: Expand
+					204 text Scene contents (
+					205 text 4
+					206 text )
+		207 text Recovery copy saved in this browser.
+		208 text Database revision 2
+
+The focused UI element is 0 AXWebArea Swaybound · Paper Workshop, URL: 127.0.0.1:5173/

@@ -1,0 +1,36 @@
+{
+  "id": "a81d05b7-d1cb-4ee4-9173-9af9e5c37181",
+  "versionId": "9541726b-8955-4237-abfa-3bbd341dec0a",
+  "completion": {
+    "outcome": "passed",
+    "attempts": 1,
+    "durationMs": 7708,
+    "inputUsage": {
+      "world": [
+        {
+          "source": "stability",
+          "origins": [
+            "replay"
+          ]
+        },
+        {
+          "source": "relativeRotation",
+          "origins": [
+            "replay"
+          ]
+        }
+      ],
+      "movement": [
+        "replay"
+      ]
+    },
+    "snapshotId": "e1b846d0-0309-401d-a25a-b5fb1cf481f5",
+    "contentHash": "ec733d39aa0b13e8cd640f7a357a39fe1d0c8361d87382d87c22b35b5269a350",
+    "rulesVersion": "swaybound-1",
+    "clientResultId": "887b544a-f15c-4b8e-b3b5-948eb9491ef3"
+  },
+  "publicationId": "aaa39541-7bae-4fe8-8305-5be0c062bb48",
+  "versionNumber": 1,
+  "clientClaimed": true,
+  "receivedAt": "2026-09-08T17:04:16.098Z"
+}

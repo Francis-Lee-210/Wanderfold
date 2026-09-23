@@ -1,0 +1,444 @@
+[
+  {
+    "name": "ferry-reverses",
+    "kind": "ferryPlatform",
+    "index": 24,
+    "valid": {
+      "id": "new-ferryPlatform",
+      "kind": "ferryPlatform",
+      "definitionVersion": 1,
+      "x": 6,
+      "y": 50,
+      "width": 3,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "speed": 96
+      },
+      "binding": "ch-tiltX",
+      "activation": {
+        "x": 6,
+        "y": 48,
+        "width": 3,
+        "height": 2
+      },
+      "track": [
+        {
+          "x": 6,
+          "y": 50
+        },
+        {
+          "x": 12,
+          "y": 50
+        }
+      ]
+    },
+    "invalid": {
+      "id": "new-ferryPlatform",
+      "kind": "ferryPlatform",
+      "definitionVersion": 1,
+      "x": 6,
+      "y": 50,
+      "width": 3,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "speed": 96
+      },
+      "binding": "ch-tiltX",
+      "activation": {
+        "x": 6,
+        "y": 48,
+        "width": 3,
+        "height": 2
+      },
+      "track": [
+        {
+          "x": 6,
+          "y": 50
+        },
+        {
+          "x": 12,
+          "y": 50
+        },
+        {
+          "x": 8,
+          "y": 50
+        }
+      ]
+    },
+    "code": "TRACK_DIRECTION"
+  },
+  {
+    "name": "elevator-reverses",
+    "kind": "tiltElevator",
+    "index": 25,
+    "valid": {
+      "id": "new-tiltElevator",
+      "kind": "tiltElevator",
+      "definitionVersion": 1,
+      "x": 27,
+      "y": 50,
+      "width": 3,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "speed": 64
+      },
+      "binding": "ch-tiltY",
+      "activation": {
+        "x": 27,
+        "y": 48,
+        "width": 3,
+        "height": 2
+      },
+      "track": [
+        {
+          "x": 27,
+          "y": 50
+        },
+        {
+          "x": 27,
+          "y": 44
+        }
+      ]
+    },
+    "invalid": {
+      "id": "new-tiltElevator",
+      "kind": "tiltElevator",
+      "definitionVersion": 1,
+      "x": 27,
+      "y": 50,
+      "width": 3,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "speed": 64
+      },
+      "binding": "ch-tiltY",
+      "activation": {
+        "x": 27,
+        "y": 48,
+        "width": 3,
+        "height": 2
+      },
+      "track": [
+        {
+          "x": 27,
+          "y": 50
+        },
+        {
+          "x": 27,
+          "y": 46
+        },
+        {
+          "x": 27,
+          "y": 48
+        }
+      ]
+    },
+    "code": "TRACK_DIRECTION"
+  },
+  {
+    "name": "detached-boarding-area",
+    "kind": "ferryPlatform",
+    "index": 24,
+    "valid": {
+      "id": "new-ferryPlatform",
+      "kind": "ferryPlatform",
+      "definitionVersion": 1,
+      "x": 6,
+      "y": 50,
+      "width": 3,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "speed": 96
+      },
+      "binding": "ch-tiltX",
+      "activation": {
+        "x": 6,
+        "y": 48,
+        "width": 3,
+        "height": 2
+      },
+      "track": [
+        {
+          "x": 6,
+          "y": 50
+        },
+        {
+          "x": 12,
+          "y": 50
+        }
+      ]
+    },
+    "invalid": {
+      "id": "new-ferryPlatform",
+      "kind": "ferryPlatform",
+      "definitionVersion": 1,
+      "x": 6,
+      "y": 50,
+      "width": 3,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "speed": 96
+      },
+      "binding": "ch-tiltX",
+      "activation": {
+        "x": 6,
+        "y": 50,
+        "width": 3,
+        "height": 2
+      },
+      "track": [
+        {
+          "x": 6,
+          "y": 50
+        },
+        {
+          "x": 12,
+          "y": 50
+        }
+      ]
+    },
+    "code": "ACTIVATION_DECK"
+  },
+  {
+    "name": "elevator-area-above-map",
+    "kind": "tiltElevator",
+    "index": 25,
+    "valid": {
+      "id": "new-tiltElevator",
+      "kind": "tiltElevator",
+      "definitionVersion": 1,
+      "x": 27,
+      "y": 50,
+      "width": 3,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "speed": 64
+      },
+      "binding": "ch-tiltY",
+      "activation": {
+        "x": 27,
+        "y": 48,
+        "width": 3,
+        "height": 2
+      },
+      "track": [
+        {
+          "x": 27,
+          "y": 50
+        },
+        {
+          "x": 27,
+          "y": 44
+        }
+      ]
+    },
+    "invalid": {
+      "id": "new-tiltElevator",
+      "kind": "tiltElevator",
+      "definitionVersion": 1,
+      "x": 27,
+      "y": 50,
+      "width": 3,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "speed": 64
+      },
+      "binding": "ch-tiltY",
+      "activation": {
+        "x": 27,
+        "y": 48,
+        "width": 3,
+        "height": 2
+      },
+      "track": [
+        {
+          "x": 27,
+          "y": 50
+        },
+        {
+          "x": 27,
+          "y": 0
+        }
+      ]
+    },
+    "code": "TRACK_ACTIVATION_BOUNDS"
+  },
+  {
+    "name": "ferry-area-outside-map",
+    "kind": "ferryPlatform",
+    "index": 24,
+    "valid": {
+      "id": "new-ferryPlatform",
+      "kind": "ferryPlatform",
+      "definitionVersion": 1,
+      "x": 6,
+      "y": 50,
+      "width": 3,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "speed": 96
+      },
+      "binding": "ch-tiltX",
+      "activation": {
+        "x": 6,
+        "y": 48,
+        "width": 3,
+        "height": 2
+      },
+      "track": [
+        {
+          "x": 6,
+          "y": 50
+        },
+        {
+          "x": 12,
+          "y": 50
+        }
+      ]
+    },
+    "invalid": {
+      "id": "new-ferryPlatform",
+      "kind": "ferryPlatform",
+      "definitionVersion": 1,
+      "x": 6,
+      "y": 50,
+      "width": 3,
+      "height": 1,
+      "rotation": 0,
+      "parameters": {
+        "speed": 96
+      },
+      "binding": "ch-tiltX",
+      "activation": {
+        "x": 5,
+        "y": 48,
+        "width": 90,
+        "height": 2
+      },
+      "track": [
+        {
+          "x": 6,
+          "y": 50
+        },
+        {
+          "x": 12,
+          "y": 50
+        }
+      ]
+    },
+    "code": "TRACK_ACTIVATION_BOUNDS"
+  },
+  {
+    "name": "prism-wrong-channel",
+    "kind": "prismBridge",
+    "index": 26,
+    "valid": {
+      "id": "new-prismBridge",
+      "kind": "prismBridge",
+      "definitionVersion": 1,
+      "x": 45,
+      "y": 48,
+      "width": 6,
+      "height": 3,
+      "rotation": 0,
+      "parameters": {
+        "target": 0,
+        "tolerance": 150,
+        "dwellMs": 800
+      },
+      "binding": "ch-relativeRotation",
+      "activation": {
+        "x": 42,
+        "y": 49,
+        "width": 3,
+        "height": 2
+      },
+      "track": []
+    },
+    "invalid": {
+      "id": "new-prismBridge",
+      "kind": "prismBridge",
+      "definitionVersion": 1,
+      "x": 45,
+      "y": 48,
+      "width": 6,
+      "height": 3,
+      "rotation": 0,
+      "parameters": {
+        "target": 0,
+        "tolerance": 150,
+        "dwellMs": 800
+      },
+      "binding": "ch-heading",
+      "activation": {
+        "x": 42,
+        "y": 49,
+        "width": 3,
+        "height": 2
+      },
+      "track": []
+    },
+    "code": "BINDING"
+  },
+  {
+    "name": "prism-wrong-height",
+    "kind": "prismBridge",
+    "index": 26,
+    "valid": {
+      "id": "new-prismBridge",
+      "kind": "prismBridge",
+      "definitionVersion": 1,
+      "x": 45,
+      "y": 48,
+      "width": 6,
+      "height": 3,
+      "rotation": 0,
+      "parameters": {
+        "target": 0,
+        "tolerance": 150,
+        "dwellMs": 800
+      },
+      "binding": "ch-relativeRotation",
+      "activation": {
+        "x": 42,
+        "y": 49,
+        "width": 3,
+        "height": 2
+      },
+      "track": []
+    },
+    "invalid": {
+      "id": "new-prismBridge",
+      "kind": "prismBridge",
+      "definitionVersion": 1,
+      "x": 45,
+      "y": 48,
+      "width": 6,
+      "height": 2,
+      "rotation": 0,
+      "parameters": {
+        "target": 0,
+        "tolerance": 150,
+        "dwellMs": 800
+      },
+      "binding": "ch-relativeRotation",
+      "activation": {
+        "x": 42,
+        "y": 49,
+        "width": 3,
+        "height": 2
+      },
+      "track": []
+    },
+    "code": "FOOTPRINT"
+  }
+]

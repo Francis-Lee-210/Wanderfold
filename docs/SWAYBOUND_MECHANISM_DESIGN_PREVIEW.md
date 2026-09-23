@@ -17,8 +17,9 @@ sideways in the enlarged view.
 
 ## Design reference and status
 
-The level labels below come from the source Swaybound prototype's campaign,
-not from levels already delivered on this course repository's `main` branch.
+The level labels below come from the Swaybound prototype's campaign, now
+imported into this course repository via PR #37. They identify design context,
+not confirmation that each proposed interaction has been implemented.
 The storyboards show design intent, not proof of implemented sensor behaviour.
 A direction selected during the design review still needs a scoped team issue,
 implementation, validation and normal pull-request approval.

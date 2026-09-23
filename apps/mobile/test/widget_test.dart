@@ -3,26 +3,23 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/main.dart';
 
 void main() {
-  testWidgets('renders the Mobile foundation shell', (
-    WidgetTester tester,
-  ) async {
-    await tester.pumpWidget(const JournalocracyApp());
+  testWidgets('renders the Swaybound entrance', (WidgetTester tester) async {
+    await tester.pumpWidget(const SwayboundApp());
 
     expect(find.byType(MaterialApp), findsOneWidget);
-    expect(find.text('TEAM JOURNALOCRACY'), findsOneWidget);
-    expect(find.text('Journalocracy Mobile'), findsOneWidget);
-    expect(
-      find.text('Flutter foundation is ready for future gameplay work.'),
-      findsOneWidget,
-    );
+    expect(find.text('A WORLD IN YOUR HANDS'), findsOneWidget);
+    expect(find.text('Swaybound'), findsOneWidget);
+    expect(find.text('Begin · The first fold'), findsOneWidget);
     expect(find.text('Flutter Demo Home Page'), findsNothing);
   });
 
   testWidgets(
     'opens and exits the debug movement test room',
     (WidgetTester tester) async {
-      await tester.pumpWidget(const JournalocracyApp());
+      await tester.pumpWidget(const SwayboundApp());
 
+      // Debug tools may sit below the fold on short landscape windows.
+      await tester.ensureVisible(find.text('Open Movement Test Room'));
       await tester.tap(find.text('Open Movement Test Room'));
       // Push the route, then render its contents without a fixed time delay.
       await tester.pump();
@@ -45,7 +42,7 @@ void main() {
       expect(find.byTooltip('Exit test room').hitTestable(), findsOneWidget);
       await tester.tap(find.byTooltip('Exit test room'));
       await tester.pumpAndSettle();
-      expect(find.text('Journalocracy Mobile'), findsOneWidget);
+      expect(find.text('Swaybound'), findsOneWidget);
     },
     variant: TargetPlatformVariant({
       TargetPlatform.android,

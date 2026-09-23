@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "contentHash": "1fe3df7a6606daa8cd5f2e61064762c23f8996864b769ded40a47516d631c05f",
+  "rulesVersion": "swaybound-1.station-1",
+  "tickHz": 120,
+  "steps": [
+    {
+      "ticks": 100,
+      "horizontal": 1,
+      "jump": false,
+      "world": {}
+    },
+    {
+      "ticks": 84,
+      "horizontal": 1,
+      "jump": true,
+      "world": {}
+    },
+    {
+      "ticks": 1,
+      "horizontal": 1,
+      "jump": false,
+      "world": {}
+    },
+    {
+      "ticks": 66,
+      "horizontal": 1,
+      "jump": true,
+      "world": {}
+    },
+    {
+      "ticks": 82,
+      "horizontal": 1,
+      "jump": false,
+      "world": {}
+    },
+    {
+      "ticks": 66,
+      "horizontal": 1,
+      "jump": true,
+      "world": {}
+    },
+    {
+      "ticks": 9,
+      "horizontal": 1,
+      "jump": false,
+      "world": {}
+    },
+    {
+      "ticks": 97,
+      "horizontal": 1,
+      "jump": true,
+      "world": {}
+    },
+    {
+      "ticks": 26,
+      "horizontal": 1,
+      "jump": false,
+      "world": {}
+    }
+  ]
+}

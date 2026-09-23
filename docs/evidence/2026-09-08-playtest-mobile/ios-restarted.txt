@@ -1,0 +1,40 @@
+Window: "iPhone 16e", App: Simulator.
+0 standard window iPhone 16e – iOS 26.3, Secondary Actions: Raise
+	1 button Action
+	2 button Volume Up
+	3 button Volume Down
+	4 button Sleep/Wake
+	5 container
+		6 button Description: Back, Secondary Actions: Cancel
+		7 text Description: Local playtest, Secondary Actions: Cancel
+		8 Group Secondary Actions: Cancel
+		9 text Description: From the workshop to your hands, Secondary Actions: Cancel
+		10 text Description: Create a playtest in the local map editor, then enter its PIN or paste its Swaybound link., Secondary Actions: Cancel
+		11 text field (settable) Description: Six-digit PIN or playtest link, Secondary Actions: Cancel
+		12 button Description: Load playtest, Secondary Actions: Cancel
+		13 text Description: Results on this device, Secondary Actions: Cancel
+		14 text Description: 0 waiting to send, Secondary Actions: Cancel
+		15 button (disabled) Description: Retry pending results, Secondary Actions: Cancel
+		16 text Secondary Actions: Cancel, Description: dbccdb317cbe · 2 attempts
+Received by the local workshop.
+		17 text Secondary Actions: Cancel, Description: dbccdb317cbe · 1 attempts
+Received by the local workshop.
+	18 toolbar
+		19 button Home
+		20 button Save Screen
+		21 button Rotate
+	22 close button
+	23 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	24 minimize button
+	25 text iPhone 16e iOS 26.3
+26 menu bar
+	27 Simulator
+	28 File
+	29 Edit
+	30 Device
+	31 I/O
+	32 Features
+	33 Window
+	34 Help
+
+The focused UI element is 0 standard window iPhone 16e – iOS 26.3, Secondary Actions: Raise

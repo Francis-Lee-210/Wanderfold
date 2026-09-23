@@ -1,0 +1,74 @@
+[
+  {
+    "name": "unknown-rules",
+    "path": ["rulesVersion"],
+    "value": "future",
+    "code": "RULES_VERSION"
+  },
+  {
+    "name": "oversize-map",
+    "path": ["dimensions","width"],
+    "value": 129,
+    "code": "DIMENSIONS"
+  },
+  {
+    "name": "fractional-anchor",
+    "path": ["entities",0,"x"],
+    "value": 0.5,
+    "code": "BOUNDS"
+  },
+  {
+    "name": "missing-channel",
+    "path": ["entities",8,"binding"],
+    "value": "missing",
+    "code": "BINDING"
+  },
+  {
+    "name": "wrong-source",
+    "path": ["entities",8,"binding"],
+    "value": "ch-audioPulse",
+    "code": "BINDING"
+  },
+  {
+    "name": "missing-fallback",
+    "path": ["channels",0,"fallback"],
+    "value": "none",
+    "code": "FALLBACK"
+  },
+  {
+    "name": "missing-station-area",
+    "path": ["entities",17,"activation"],
+    "value": null,
+    "code": "ACTIVATION"
+  },
+  {
+    "name": "diagonal-rail",
+    "path": ["entities",8,"track",1,"y"],
+    "value": 20,
+    "code": "TRACK_AXIS"
+  },
+  {
+    "name": "duplicate-id",
+    "path": ["entities",1,"id"],
+    "value": "component-playerSpawn",
+    "code": "DUPLICATE_ID"
+  },
+  {
+    "name": "unknown-link-target",
+    "path": ["links",0,"to"],
+    "value": "missing",
+    "code": "LINK_TARGET"
+  },
+  {
+    "name": "pulse-to-held",
+    "path": ["links",1,"input"],
+    "value": "open",
+    "code": "SIGNAL_TYPE"
+  },
+  {
+    "name": "unsupported-transform",
+    "path": ["entities",0,"rotation"],
+    "value": 90,
+    "code": "ROTATION"
+  }
+]

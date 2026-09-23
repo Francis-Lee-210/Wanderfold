@@ -1,0 +1,287 @@
+00:00 +0: loading /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/media_sensor_device_test.dart
+00:00 +0: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_features_test.dart: all fifteen channels map to the nine real hardware families
+00:00 +1: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_features_test.dart: tilt requires a steady calibration window and has the same screen sign in both landscapes
+00:00 +2: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
+00:00 +3: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
+00:00 +4: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
+00:00 +5: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
+00:00 +6: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
+00:00 +7: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_features_test.dart: compass rejects low accuracy, strong interference and missing gravity
+00:00 +8: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/media_sensor_device_test.dart: required or denied media access is not silently requested by start
+00:00 +9: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_features_test.dart: pressure uses a stationary environmental sample, and light uses real lux units
+00:00 +10: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/media_sensor_device_test.dart: PCM feature packets carry derived values and mapped receipt time
+00:00 +11: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/media_sensor_device_test.dart: PCM feature packets carry derived values and mapped receipt time
+00:00 +12: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/media_sensor_device_test.dart: PCM feature packets carry derived values and mapped receipt time
+00:00 +13: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/media_sensor_device_test.dart: PCM feature packets carry derived values and mapped receipt time
+00:00 +14: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/media_sensor_device_test.dart: stop immediately disposes a recorder whose startup is still pending
+00:00 +15: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/media_sensor_device_test.dart: stop during camera initialization never starts a late stream or preview
+00:00 +16: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/media_sensor_device_test.dart: background releases both resources; foreground never restarts capture
+00:00 +17: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/media_sensor_device_test.dart: audio interruption and oversized buffers stop capture without forwarding raw data
+00:00 +18: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_session_test.dart: single region result survives slow combined media startup without a fresh timestamp
+00:00 +19: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_session_test.dart: single region result survives slow combined media startup without a fresh timestamp
+00:00 +20: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_session_test.dart: single region result survives slow combined media startup without a fresh timestamp
+00:00 +21: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/media_channel_processor_test.dart: pitch uses a comfortable reference and preserves measured confidence
+00:00 +22: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_session_test.dart: location needs explicit access and allows a bounded single-fix wait
+00:00 +23: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_session_test.dart: location needs explicit access and allows a bounded single-fix wait
+00:00 +24: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/media_channel_processor_test.dart: colour saturation and confidence survive processing; a mixed colour is unusable
+00:00 +25: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_session_test.dart: one region seed is held for five minutes but a clear or new generation discards it
+00:00 +26: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_session_test.dart: one region seed is held for five minutes but a clear or new generation discards it
+00:00 +27: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/media_channel_processor_test.dart: media packets reject wrong arity and non-normalized features
+00:00 +28: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_session_test.dart: location faults never invent a zero seed or preserve a denied seed
+00:00 +29: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_session_test.dart: coarse seed boundary rejects coordinates, fractions and out-of-range values
+00:00 +30: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_session_test.dart: media access required stays explicit without starting capture or aging into stale
+00:00 +31: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_session_test.dart: terminal capture failure leaves the session stopped and interrupted
+00:00 +32: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_session_test.dart: camera confidence and saturation reach the world frame unchanged
+00:00 +33: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_session_test.dart: probe does not start collection and denied sources never request capture
+00:00 +34: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_session_test.dart: selected sources share exactly their required hardware streams
+00:00 +35: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_session_test.dart: pulse survives an idle event before the next frame, is consumed once, and retains provenance
+00:00 +36: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_session_test.dart: clear rejects old callback timestamps and pending pulses without resetting sequence
+00:00 +37: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_session_test.dart: stale native data never gets a fresh tick merely because the game asks again
+00:00 +38: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_session_test.dart: stop during pending native start wins and leaves no active capture
+00:00 +39: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_session_test.dart: slow startup does not pollute the short clock handshake
+00:00 +40: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_session_test.dart: a slow clock query fails closed even after successful startup
+00:00 +41: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_session_test.dart: old session messages cannot contaminate a restarted source
+00:00 +42: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_session_test.dart: native permission failure removes pending output immediately
+00:00 +43: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_session_test.dart: slow environment sample has a bounded derived hold, then expires
+00:00 +44: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_session_test.dart: orientation change discards a pending pulse from the old grip
+00:00 +45: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_session_test.dart: missing samples time out instead of claiming zero-valued hardware readiness
+00:00 +46: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_session_test.dart: a broken event stream stops capture and keeps the app usable
+00:00 +47: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_session_test.dart: low-quality acceleration invalidates an unconsumed pulse
+00:00 +48: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_session_test.dart: a capability refresh that revokes access also rejects an already queued pulse
+00:00 +49: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +50: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +51: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +52: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +53: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +54: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +55: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +56: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +57: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +58: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +59: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +60: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +61: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +62: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +63: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +64: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +65: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +66: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(600.0, 320.0) and absent hardware never says available
+00:02 +67: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/preferences/preferences_widget_test.dart: large raised controls leave the traveller visible on a narrow safe-area screen
+00:02 +68: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/preferences/motion_preferences_test.dart: motion gain scales only ready tilt/rotation and recordings keep normalized values
+00:02 +69: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/preferences/preferences_widget_test.dart: mirrored large controls keep their layout, simultaneous jump and pointer roles
+00:02 +70: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/preferences/preferences_widget_test.dart: mirrored large controls keep their layout, simultaneous jump and pointer roles
+00:02 +71: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/preferences/preferences_widget_test.dart: changing preferences pauses the same run and clears held input; tap mode stays active
+00:02 +72: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/preferences/preferences_widget_test.dart: changing preferences pauses the same run and clears held input; tap mode stays active
+00:03 +73: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/preferences/preferences_widget_test.dart: changing preferences pauses the same run and clears held input; tap mode stays active
+00:03 +74: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/preferences/preferences_widget_test.dart: changing preferences pauses the same run and clears held input; tap mode stays active
+00:03 +75: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/preferences/preferences_widget_test.dart: changing preferences pauses the same run and clears held input; tap mode stays active
+00:03 +76: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/preferences/preferences_widget_test.dart: changing preferences pauses the same run and clears held input; tap mode stays active
+00:03 +77: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/preferences/preferences_widget_test.dart: changing preferences pauses the same run and clears held input; tap mode stays active
+00:03 +78: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/preferences/preferences_widget_test.dart: changing preferences pauses the same run and clears held input; tap mode stays active
+00:03 +79: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/preferences/preferences_widget_test.dart: changing preferences pauses the same run and clears held input; tap mode stays active
+00:03 +80: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/preferences/preferences_widget_test.dart: changing preferences pauses the same run and clears held input; tap mode stays active
+00:03 +81: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/preferences/preferences_widget_test.dart: changing preferences pauses the same run and clears held input; tap mode stays active
+00:03 +82: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/preferences/preferences_widget_test.dart: changing preferences pauses the same run and clears held input; tap mode stays active
+00:03 +83: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/preferences/preferences_widget_test.dart: changing preferences pauses the same run and clears held input; tap mode stays active
+00:03 +84: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/transport_test.dart: real loopback requests preserve credentials and block redirects, malformed and oversized streams
+00:03 +85: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
+00:03 +86: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
+00:03 +87: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
+00:03 +88: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
+00:03 +89: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
+00:03 +90: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
+00:03 +91: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
+00:03 +92: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
+00:03 +93: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
+00:03 +94: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
+00:03 +95: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
+00:03 +96: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/preferences/preferences_widget_test.dart: Home opens functional settings and a new app restores the same preferences
+00:03 +97: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/qr_test.dart: use PIN leaves only after capture cleanup and disposes owner
+00:03 +98: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/result_queue_test.dart: two file writers cannot both replace the same generation, including path aliases
+00:04 +99: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/result_queue_test.dart: terminal rejection with disk failure remains pending and preserves its rejection after retry
+00:04 +100: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/result_queue_test.dart: a completion that outlives its grant is preserved locally without sending
+00:04 +101: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/result_queue_test.dart: file queue persists and recovers one corrupted copy while preserving two corrupt copies
+00:04 +102: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/result_queue_test.dart: stale file generations and oversized queues cannot replace durable entries
+00:04 +103: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/services_test.dart: one app queue retries with backoff, pauses scheduling in background and resumes identical reports
+00:04 +104: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/services_test.dart: one app queue retries with backoff, pauses scheduling in background and resumes identical reports
+00:04 +105: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/services_test.dart: one app queue retries with backoff, pauses scheduling in background and resumes identical reports
+00:04 +106: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/services_test.dart: one app queue retries with backoff, pauses scheduling in background and resumes identical reports
+00:04 +107: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/services_test.dart: one app queue retries with backoff, pauses scheduling in background and resumes identical reports
+00:04 +108: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:04 +109: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:04 +110: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:04 +111: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:04 +112: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +113: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +114: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +115: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +116: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +117: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +118: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +119: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +120: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +121: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +122: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +123: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +124: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +125: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +126: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +127: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +128: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +129: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +130: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +131: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +132: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +133: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +134: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +135: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +136: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +137: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +138: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +139: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +140: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +141: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +142: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +143: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:05 +144: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: verified snapshot replay is reviewed, invalidated on edit, then reports the actual completed route
+00:06 +145: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/widget_test.dart: opens and exits the debug movement test room (variant: TargetPlatform.android)
+00:06 +146: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/widget_test.dart: opens and exits the debug movement test room (variant: TargetPlatform.android)
+00:06 +147: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/link_entry_test.dart: warm links coalesce until Back and a later delivery may reopen (variant: TargetPlatform.android)
+00:06 +148: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: actual gameplay queues one exact result and lost replies retry without replacing the run
+00:06 +149: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: actual gameplay queues one exact result and lost replies retry without replacing the run
+00:06 +150: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/link_entry_test.dart: warm links coalesce until Back and a later delivery may reopen (variant: TargetPlatform.iOS)
+00:06 +151: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: failed local save blocks restart and exit until the same completion is saved
+00:06 +152: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: failed local save blocks restart and exit until the same completion is saved
+00:06 +153: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: failed local save blocks restart and exit until the same completion is saved
+00:06 +154: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: failed local save blocks restart and exit until the same completion is saved
+00:06 +155: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/playtest_page_test.dart: failed local save blocks restart and exit until the same completion is saved
+00:06 +156: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/link_entry_test.dart: system links preserve scanner and manually entered PIN until returning Home (variant: TargetPlatform.android)
+00:07 +157: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/input/run_replay_test.dart: firstlight-quay fixed-tick replay reaches the exit at 30 fps with honest provenance
+00:07 +158: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/input/run_replay_test.dart: firstlight-quay fixed-tick replay reaches the exit at 30 fps with honest provenance
+00:07 +159: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/input/run_replay_test.dart: firstlight-quay fixed-tick replay reaches the exit at 30 fps with honest provenance
+00:07 +160: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/input/run_replay_test.dart: firstlight-quay fixed-tick replay reaches the exit at 30 fps with honest provenance
+00:07 +161: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/input/run_replay_test.dart: firstlight-quay fixed-tick replay reaches the exit at 30 fps with honest provenance
+00:07 +162: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/input/run_replay_test.dart: firstlight-quay fixed-tick replay reaches the exit at 30 fps with honest provenance
+00:07 +163: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/input/run_replay_test.dart: firstlight-quay fixed-tick replay reaches the exit at 30 fps with honest provenance
+00:07 +164: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/input/run_replay_test.dart: firstlight-quay fixed-tick replay reaches the exit at 30 fps with honest provenance
+00:07 +165: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/input/run_replay_test.dart: firstlight-quay fixed-tick replay reaches the exit at 30 fps with honest provenance
+00:07 +166: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/input/run_replay_test.dart: firstlight-quay fixed-tick replay reaches the exit at 30 fps with honest provenance
+00:07 +167: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:07 +168: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:07 +169: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:07 +170: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:07 +171: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:07 +172: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:07 +173: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:07 +174: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:07 +175: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:07 +176: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:07 +177: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:07 +178: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:07 +179: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:07 +180: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/input/run_replay_test.dart: sway-channel fixed-tick replay reaches the exit at 60 fps with honest provenance
+00:07 +181: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.iOS)
+00:07 +182: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.iOS)
+00:08 +183: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.iOS)
+00:08 +184: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/world/mechanism_simulation_test.dart: pause freezes mechanism state and resume requires fresh world input
+00:08 +185: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/world/mechanism_simulation_test.dart: a downstream enabled port receives its source result in the same fixed step
+00:08 +186: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/world/mechanism_simulation_test.dart: processed input is bounded, immutable and rejects denied, stale, future or zero-quality samples
+00:08 +187: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/world/mechanism_simulation_test.dart: all dwell/charge stations obey thresholds and explicit latching
+00:08 +188: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/world/mechanism_simulation_test.dart: heading quality, pitch confidence, colour saturation and brightness hysteresis are meaningful
+00:08 +189: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/world/mechanism_simulation_test.dart: one pulse broadcasts to all consumers once, respects cooldown and never activates after entering its area late
+00:08 +190: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/world/mechanism_simulation_test.dart: a held gate baseline is applied before a simultaneous toggle, independent of entity order
+00:08 +191: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/world/mechanism_simulation_test.dart: rhythm timing counts distinct beats and resets after an incorrect interval
+00:08 +192: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/world/mechanism_simulation_test.dart: platforms carry riders continuously, freeze on missing input, and stop before crushing them
+00:08 +193: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/movement/solid_collision_world_test.dart: query excludes edge contact and includes small boundary overlaps
+00:08 +194: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/movement/solid_collision_world_test.dart: query excludes edge contact and includes small boundary overlaps
+00:08 +195: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/world/mechanism_simulation_test.dart: bridges charge with wobble grace, expire, and only create a one-way surface outside the player
+00:08 +196: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/movement/solid_collision_world_test.dart: query matches a full-scan reference across sparse signed grids
+00:08 +197: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/movement/solid_collision_world_test.dart: query matches a full-scan reference across sparse signed grids
+00:08 +198: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/movement/solid_collision_world_test.dart: query matches a full-scan reference across sparse signed grids
+00:08 +199: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/movement/solid_collision_world_test.dart: query matches a full-scan reference across sparse signed grids
+00:08 +200: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/movement/solid_collision_world_test.dart: query matches a full-scan reference across sparse signed grids
+00:08 +201: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_screen_test.dart: actual movement completes the room and Play again starts a fresh attempt
+00:08 +202: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_screen_test.dart: actual movement completes the room and Play again starts a fresh attempt
+00:08 +203: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_screen_test.dart: actual movement completes the room and Play again starts a fresh attempt
+00:08 +204: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_screen_test.dart: actual movement completes the room and Play again starts a fresh attempt
+00:08 +205: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_screen_test.dart: actual movement completes the room and Play again starts a fresh attempt
+00:08 +206: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_screen_test.dart: actual movement completes the room and Play again starts a fresh attempt
+00:08 +207: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_screen_test.dart: actual movement completes the room and Play again starts a fresh attempt
+00:08 +208: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_screen_test.dart: actual movement completes the room and Play again starts a fresh attempt
+00:08 +209: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_screen_test.dart: actual movement completes the room and Play again starts a fresh attempt
+00:08 +210: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_screen_test.dart: actual movement completes the room and Play again starts a fresh attempt
+00:08 +211: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_screen_test.dart: actual movement completes the room and Play again starts a fresh attempt
+00:08 +212: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_screen_test.dart: actual movement completes the room and Play again starts a fresh attempt
+00:08 +213: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_screen_test.dart: actual movement completes the room and Play again starts a fresh attempt
+00:08 +214: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_screen_test.dart: actual movement completes the room and Play again starts a fresh attempt
+00:08 +215: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_screen_test.dart: actual movement completes the room and Play again starts a fresh attempt
+00:08 +216: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_screen_test.dart: actual movement completes the room and Play again starts a fresh attempt
+00:08 +217: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_screen_test.dart: actual movement completes the room and Play again starts a fresh attempt
+00:08 +218: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_screen_test.dart: actual movement completes the room and Play again starts a fresh attempt
+00:08 +219: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_screen_test.dart: actual movement completes the room and Play again starts a fresh attempt
+00:09 +220: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_screen_test.dart: actual movement completes the room and Play again starts a fresh attempt
+00:09 +221: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_screen_test.dart: pause stops time, releases touch, and background requires deliberate resume
+00:09 +222: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_screen_test.dart: HUD taps never produce jump and only Space requests a keyboard jump
+00:09 +223: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_screen_test.dart: render frame cap, pending input and bounded camera stay outside physics
+00:09 +224: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/flame/movement_test_layout_test.dart: test room retains its accepted dimensions and floor height
+00:09 +225: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/flame/movement_test_game_test.dart: Flame adapter advances the controller at a fixed 120 Hz
+00:09 +226: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/flame/movement_test_game_test.dart: Flame adapter advances the controller at a fixed 120 Hz
+00:10 +227: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/flame/movement_test_game_test.dart: Flame adapter advances the controller at a fixed 120 Hz
+00:10 +228: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/flame/movement_test_game_test.dart: caps a render frame at eight fixed steps and drops excess time
+00:10 +229: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/flame/movement_test_game_test.dart: keeps a jump edge until a fixed simulation step consumes it
+00:10 +230: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/flame/movement_test_game_test.dart: player remains supported by the solid test-room floor
+00:10 +231: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/flame/movement_test_game_test.dart: different render-delta patterns produce the same state
+00:10 +232: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/flame/movement_test_game_test.dart: mounts and synchronizes the bottom-centred Flame player with collision
+00:10 +233: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
+00:10 +234: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
+00:10 +235: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
+00:10 +236: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
+00:10 +237: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
+00:10 +238: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
+00:10 +239: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
+00:10 +240: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
+00:10 +241: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
+00:10 +242: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:10 +243: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:10 +244: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:10 +245: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:10 +246: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:10 +247: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:10 +248: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:10 +249: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:11 +250: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:11 +251: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:11 +252: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:11 +253: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:11 +254: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:11 +255: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:11 +256: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:11 +257: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:11 +258: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:11 +259: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:11 +260: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:12 +261: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:12 +262: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:12 +263: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:12 +264: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:12 +265: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:12 +266: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:12 +267: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:12 +268: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:12 +269: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:13 +270: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
+00:13 +271: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
+00:13 +272: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
+00:13 +273: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
+00:13 +274: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
+00:13 +275: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
+00:13 +276: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
+00:13 +277: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
+00:13 +278: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/levels/level_document_v2_test.dart: draft prerequisites are separate and signal order follows dependencies after reordering entities
+00:13 +279: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_v2_screen_test.dart: bundled workshop bytes retain browser export identity and finish through the game surface
+00:14 +280: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/levels/level_document_v2_test.dart: unknown or malformed data, cycles, ranges, oversized JSON and non-JSON values fail safely
+00:14 +281: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/levels/level_document_v2_test.dart: unknown or malformed data, cycles, ranges, oversized JSON and non-JSON values fail safely
+00:14 +282: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_v2_screen_test.dart: folding equivalent controls preserves held input and the visible stop action clears it
+00:14 +283: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_v2_screen_test.dart: tap-to-hold is explicit, changes direction, releases on pause and can finish with touch semantics
+00:14 +284: /private/tmp/swaybound-replay-clean.winj4fo_/apps/mobile/test/gameplay/level_v2_screen_test.dart: landscape floor and traveller remain above the physical control overlay
+00:14 +285: All tests passed!

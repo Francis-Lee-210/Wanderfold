@@ -1,0 +1,56 @@
+{
+  "source": "Actual simulator queue after process restart and automatic retry; no credentials included",
+  "generation": 4,
+  "pendingCount": 0,
+  "history": [
+    {
+      "sessionId": "52281af6-c9ee-48d9-a53a-97f4a5cdef8c",
+      "report": {
+        "clientResultId": "5c5daae6-0d16-487d-a769-1d866f8673a5",
+        "snapshotId": "4c16e425-cf01-4f9a-8300-a8f1b3f5fbbf",
+        "contentHash": "dbccdb317cbec0cc5673f9044ffcdc07e69f6f9db71cd7defc693d116072221f",
+        "rulesVersion": "swaybound-1",
+        "outcome": "passed",
+        "attempts": 2,
+        "durationMs": 32883,
+        "inputUsage": {
+          "movement": [
+            "tapHold"
+          ],
+          "world": []
+        }
+      },
+      "outcome": "accepted",
+      "message": "Received by the local workshop.",
+      "receipt": {
+        "id": "906ea54e-971f-49de-9425-1afd0fe1cfb9",
+        "receivedAt": "2026-09-08T02:40:57.728Z"
+      }
+    },
+    {
+      "sessionId": "52281af6-c9ee-48d9-a53a-97f4a5cdef8c",
+      "report": {
+        "clientResultId": "3cc5575e-8efe-42d6-b740-528ca5e382c7",
+        "snapshotId": "4c16e425-cf01-4f9a-8300-a8f1b3f5fbbf",
+        "contentHash": "dbccdb317cbec0cc5673f9044ffcdc07e69f6f9db71cd7defc693d116072221f",
+        "rulesVersion": "swaybound-1",
+        "outcome": "passed",
+        "attempts": 1,
+        "durationMs": 22108,
+        "inputUsage": {
+          "movement": [
+            "tapHold"
+          ],
+          "world": []
+        }
+      },
+      "outcome": "accepted",
+      "message": "Received by the local workshop.",
+      "receipt": {
+        "id": "220d8da5-ca85-47b0-b61a-6ff3e6073925",
+        "receivedAt": "2026-09-08T02:36:37.955Z"
+      }
+    }
+  ],
+  "offlineReportMatchedExactlyOnce": true
+}

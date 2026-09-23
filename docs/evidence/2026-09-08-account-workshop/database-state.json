@@ -1,0 +1,46 @@
+{
+  "capturedAt": "2026-09-08T00:55:32.474Z",
+  "emailVerified": true,
+  "maps": [
+    {
+      "id": "c6fdd552-7150-4a35-bea2-663e513e095b",
+      "title": "Paper theatre · recovered unsaved edits",
+      "revision": 4,
+      "contentHash": "a88424df3e9e345d939df59d988685c84c7664143c1b28b152a081bf90f7b844",
+      "archived": false,
+      "solidTiles": 32,
+      "components": [
+        {
+          "kind": "playerSpawn",
+          "x": 2,
+          "y": 16
+        },
+        {
+          "kind": "goal",
+          "x": 29,
+          "y": 16
+        }
+      ]
+    },
+    {
+      "id": "0d5ef352-f272-4271-adba-4fef297d90d6",
+      "title": "Paper theatre · preserved conflict",
+      "revision": 3,
+      "contentHash": "83e4ff3c419348bb9e19f82116a2cd89de38dbe49f3646efd9c29bfc7411aabd",
+      "archived": false,
+      "solidTiles": 32,
+      "components": [
+        {
+          "kind": "playerSpawn",
+          "x": 2,
+          "y": 16
+        },
+        {
+          "kind": "goal",
+          "x": 29,
+          "y": 16
+        }
+      ]
+    }
+  ]
+}

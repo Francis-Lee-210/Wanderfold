@@ -1,0 +1,123 @@
+Window: "iPhone 16e", App: Simulator.
+0 standard window iPhone 16e – iOS 26.3, Secondary Actions: Raise
+	1 button Action
+	2 button Volume Up
+	3 button Volume Down
+	4 button Sleep/Wake
+	5 container
+		6 button Description: Back, Secondary Actions: Cancel
+		7 text Description: Replay this snapshot, Secondary Actions: Cancel
+		8 Group Secondary Actions: Cancel
+		9 text Description: 1-2 · Sway Channel, Secondary Actions: Cancel
+		10 text Secondary Actions: Cancel, Description: Play recorded movement and derived world inputs from the start. The game keeps its normal collision rules and reports replay input. This format does not replay paused sensor-station transactions.
+		11 button Description: Load matching example, Secondary Actions: Cancel
+		12 text field (settable) Description: Run replay JSON, Secondary Actions: Cancel, Value: {
+  "schemaVersion": 1,
+  "contentHash": "f25b370edab9a112d5af5b43ead63a0388ef2bdbe7c5450cb9ca0b8d2883b97f",
+  "rulesVersion": "swaybound-1.station-1",
+  "tickHz": 120,
+  "steps": [
+    {
+      "ticks": 145,
+      "horizontal": 1,
+      "jump": false,
+      "world": {}
+    },
+    {
+      "ticks": 100,
+      "horizontal": 0,
+      "jump": false,
+      "world": {
+        "tiltX": 1000
+      }
+    },
+    {
+      "ticks": 1,
+      "horizontal": 0,
+      "jump": false,
+      "world": {
+        "tiltX": 0
+      }
+    },
+    {
+      "ticks": 42,
+      "horizontal": 1,
+      "jump": false,
+      "world": {}
+    },
+    {
+      "ticks": 84,
+      "horizontal": 1,
+      "jump": true,
+      "world": {}
+    },
+    {
+      "ticks": 31,
+      "horizontal": 1,
+      "jump": false,
+      "world": {}
+    },
+    {
+      "ticks": 84,
+      "horizontal": 1,
+      "jump": true,
+      "world": {}
+    },
+    {
+      "ticks": 147,
+      "horizontal": 1,
+      "jump": false,
+      "world": {}
+    }
+  ]
+}
+, Details: {
+  "schemaVersion": 1,
+  "contentHash": "f25b370edab9a112d5af5b43ead63a0388ef2bdbe7c5450cb9ca0b8d2883b97f",
+  "rulesVersion": "swaybound-1.station-1",
+  "tickHz": 120,
+  "steps": [
+    {
+      "ticks": 145,
+      "horizontal": 1,
+      "jump": false,
+      "world": {}
+    },
+    {
+      "ticks": 100,
+      "horizontal": 0,
+      "jump": false,
+      "world": {
+        "tiltX": 1000
+      }
+    },
+    {
+      "ticks": 1,
+      "horizontal": 0,
+      "jump": false,
+      "world": {
+        "tiltX": 0
+      }
+		13 text Description: 523294 characters remaining, Secondary Actions: Cancel
+		14 button Description: Validate run replay, Secondary Actions: Cancel
+		15 text Description: 634 ticks · 5.3 seconds · snapshot matches, Secondary Actions: Cancel
+		16 button Description: Play replay from start, Secondary Actions: Cancel
+	17 toolbar
+		18 button Home
+		19 button Save Screen
+		20 button Rotate
+	21 close button
+	22 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	23 minimize button
+	24 text iPhone 16e iOS 26.3
+25 menu bar
+	26 Simulator
+	27 File
+	28 Edit
+	29 Device
+	30 I/O
+	31 Features
+	32 Window
+	33 Help
+
+The focused UI element is 0 standard window iPhone 16e – iOS 26.3, Secondary Actions: Raise

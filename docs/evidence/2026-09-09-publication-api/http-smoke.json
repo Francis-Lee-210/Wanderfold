@@ -1,0 +1,164 @@
+{
+  "status": "passed",
+  "transport": "actual loopback HTTP on isolated port 3001",
+  "database": "swaybound_test",
+  "accounts": 3,
+  "publishedVersions": 2,
+  "snapshotHash": "552993f42d1f8c4a9c5375687911956dc178a2883eaab41f1786a407b2859645",
+  "oldVersionUnchanged": true,
+  "hiddenAndBlockedIndependent": true,
+  "reportResolution": "action_taken",
+  "scope": "HTTP protocol and persistence only; no browser or mobile gameplay claim",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/auth/sign-up/email",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/sign-in/email",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/sign-up/email",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/sign-in/email",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/sign-up/email",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/sign-in/email",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/author-profile",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/drafts",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/drafts/7e844bb7-bcaf-40c4-9863-c87a3df17e1c/submissions",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/community/publications/d3b86c17-9285-49ef-b5f8-649e5dbecdcd",
+      "status": 404
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/moderation/submissions/82ad32c4-bf0e-4344-b8d6-71f3760ced2d/decision",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/submissions/82ad32c4-bf0e-4344-b8d6-71f3760ced2d",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/moderation/submissions/82ad32c4-bf0e-4344-b8d6-71f3760ced2d/decision",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/community/publications/d3b86c17-9285-49ef-b5f8-649e5dbecdcd/versions/1",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/drafts/7e844bb7-bcaf-40c4-9863-c87a3df17e1c",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/drafts/7e844bb7-bcaf-40c4-9863-c87a3df17e1c/submissions",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/moderation/submissions/8ff9417e-b015-4110-b26e-ad57d2bca0f6/decision",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/community/publications/d3b86c17-9285-49ef-b5f8-649e5dbecdcd",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/community/publications/d3b86c17-9285-49ef-b5f8-649e5dbecdcd/versions/1",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/community/publications/d3b86c17-9285-49ef-b5f8-649e5dbecdcd/versions/1/reports",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/community/publications/d3b86c17-9285-49ef-b5f8-649e5dbecdcd/versions/1/reports",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/author/publications/d3b86c17-9285-49ef-b5f8-649e5dbecdcd/visibility",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/moderation/publications/d3b86c17-9285-49ef-b5f8-649e5dbecdcd/visibility",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/author/publications/d3b86c17-9285-49ef-b5f8-649e5dbecdcd/visibility",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/moderation/reports/321391cf-31b4-446d-b9bc-cb91ec8dece0/resolution",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/moderation/publications/d3b86c17-9285-49ef-b5f8-649e5dbecdcd/visibility",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/community/publications/d3b86c17-9285-49ef-b5f8-649e5dbecdcd",
+      "status": 404
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/author/publications/d3b86c17-9285-49ef-b5f8-649e5dbecdcd/visibility",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/community/publications/d3b86c17-9285-49ef-b5f8-649e5dbecdcd",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/community/my-reports",
+      "status": 200
+    }
+  ]
+}

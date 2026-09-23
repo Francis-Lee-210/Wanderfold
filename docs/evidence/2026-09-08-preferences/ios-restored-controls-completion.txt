@@ -1,0 +1,35 @@
+Window: "iPhone 16e", App: Simulator.
+0 standard window iPhone 16e – iOS 26.3, Secondary Actions: Raise
+	1 button Action
+	2 button Volume Up
+	3 button Volume Down
+	4 button Sleep/Wake
+	5 container
+		6 element Secondary Actions: Cancel, Description: The first fold
+Attempt 1
+		7 button Description: Exit level, Secondary Actions: Cancel
+		8 button Description: Restart level, Secondary Actions: Cancel
+		9 text Description: Light restored, Secondary Actions: Cancel
+		10 text Description: 1 attempt · 38.4 seconds, Secondary Actions: Cancel
+		11 button Description: Play again, Secondary Actions: Cancel
+		12 button Description: Return home, Secondary Actions: Cancel
+		13 button Description: Pause level, Secondary Actions: Cancel
+	14 toolbar
+		15 button Home
+		16 button Save Screen
+		17 button Rotate
+	18 close button
+	19 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	20 minimize button
+	21 text iPhone 16e iOS 26.3
+22 menu bar
+	23 Simulator
+	24 File
+	25 Edit
+	26 Device
+	27 I/O
+	28 Features
+	29 Window
+	30 Help
+
+The focused UI element is 0 standard window iPhone 16e – iOS 26.3, Secondary Actions: Raise
