@@ -107,6 +107,8 @@ their own signing team; see the guide before changing Xcode settings.
 
 ## Further reading
 
+- [Swaybound Mechanism Design Preview — English artwork and issue planning](docs/SWAYBOUND_MECHANISM_DESIGN_PREVIEW.md)
+
 - [Team Playtest Guide](docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md)
 - [Release verification](docs/SWAYBOUND_RELEASE_VERIFICATION.md)
 - [Codex Security scan and coverage note](docs/evidence/2026-09-15-release-security/README.md)

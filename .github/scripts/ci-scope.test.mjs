@@ -118,6 +118,16 @@ test('full JavaScript builds prepare Flutter dependencies before the desktop pla
   assert.match(dependencyBlock, new RegExp(fullJavaScriptScope.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
 });
 
+test('temporary self-hosted runs skip the remote Flutter cache', () => {
+  const workflow = readFileSync(new URL('../workflows/ci.yml', import.meta.url), 'utf8');
+  const flutterSetup = workflow.indexOf('      - name: Set up Flutter');
+  const flutterVersions = workflow.indexOf('      - name: Show Flutter and Dart versions');
+  assert.ok(flutterSetup >= 0 && flutterVersions > flutterSetup);
+
+  const setupBlock = workflow.slice(flutterSetup, flutterVersions);
+  assert.match(setupBlock, /cache: \$\{\{ vars\.CI_RUNNER == '' \}\}/);
+});
+
 test('manual runs always validate both groups, including a docs-only branch', () => {
   assert.deepEqual(flags(determineScope('workflow_dispatch', {})), [true, true, true]);
 });

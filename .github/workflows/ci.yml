@@ -86,7 +86,10 @@ jobs:
         with:
           flutter-version: '3.47.2'
           channel: stable
-          cache: true
+          # A self-hosted runner keeps its SDK locally. Restoring the same SDK
+          # from GitHub cache transfers multiple gigabytes and can exhaust the
+          # PR timeout; hosted runners still use the shared cache.
+          cache: ${{ vars.CI_RUNNER == '' }}
           pub-cache-key: flutter-pub-${{ runner.os }}-${{ runner.arch }}-3.47.2-${{ hashFiles('apps/mobile/pubspec.lock') }}
 
       - name: Show Flutter and Dart versions
