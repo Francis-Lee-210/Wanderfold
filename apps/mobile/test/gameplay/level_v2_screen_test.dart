@@ -21,6 +21,7 @@ import 'package:journalocracy_mobile/levels/level_document_v2.dart';
 
 import '../support/v2_room.dart';
 import '../support/game_audio.dart';
+import '../support/level_recovery.dart';
 import '../sensors/sensor_session_test.dart' show FakeDevice;
 
 Future<LevelGame> _open(
@@ -86,7 +87,8 @@ void main() {
       expect(game.simulation.paused, isFalse);
       expect(find.byType(StationPage), findsNothing);
       expect(sensors.devices.any((device) => device.active), isFalse);
-      await tester.tap(find.byTooltip('Restart level'));
+      await tester.tap(find.byTooltip('Restart options'));
+      await confirmFullRestart(tester);
       await sensors.flush(tester);
       expect(game.simulation.mechanisms!.view('door').active, isFalse);
       expect(tester.takeException(), isNull);
@@ -181,7 +183,8 @@ void main() {
       }
       await tester.pump();
       expect(find.textContaining('locked'), findsOneWidget);
-      await tester.tap(find.byTooltip('Restart level'));
+      await tester.tap(find.byTooltip('Restart options'));
+      await confirmFullRestart(tester);
       await tester.pump();
       expect(game.simulation.mechanisms!.view('folding-bridge').locked, false);
       expect(find.textContaining('gold mark'), findsOneWidget);

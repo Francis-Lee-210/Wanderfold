@@ -112,6 +112,7 @@ class LevelSimulation {
   int get deaths => _deaths;
   bool get awaitingGoalLanding => _goalTouched && _phase == LevelPhase.playing;
   bool isCheckpointVisited(int index) => _visitedCheckpoints.contains(index);
+  bool get hasCheckpoint => _visitedCheckpoints.isNotEmpty;
   double get elapsedSeconds => _ticks * tuning.fixedStep;
   MechanismView? get riddenTransport =>
       _phase == LevelPhase.playing && !awaitingGoalLanding
@@ -160,12 +161,7 @@ class LevelSimulation {
     if (_phase == LevelPhase.respawning) {
       _respawnTime -= tuning.fixedStep;
       if (_respawnTime > 1e-12) return const [];
-      _player = _respawn;
-      _attempts++;
-      _phase = LevelPhase.playing;
-      mechanisms?.restoreCheckpoint(throughTick: _ticks);
-      _openGates = _currentOpenGates();
-      _successfulMechanisms = _currentSuccessfulMechanisms();
+      _restoreCheckpoint();
       return const [LevelEvent.respawned];
     }
     final settlingAtGoal = awaitingGoalLanding;
@@ -260,6 +256,27 @@ class LevelSimulation {
   void setPaused(bool value) {
     if (value) clearInput();
     _paused = value;
+  }
+
+  /// A voluntary return restores the saved world, not just the player anchor.
+  /// It counts another attempt without inventing a death or resetting run time.
+  /// The caller retains pause ownership while capture is being closed.
+  bool returnToCheckpoint() {
+    if (!hasCheckpoint || _phase == LevelPhase.completed) return false;
+    clearInput();
+    _restoreCheckpoint();
+    return true;
+  }
+
+  void _restoreCheckpoint() {
+    _player = _respawn;
+    _attempts++;
+    _phase = LevelPhase.playing;
+    _goalTouched = false;
+    _respawnTime = 0;
+    mechanisms?.restoreCheckpoint(throughTick: _ticks);
+    _openGates = _currentOpenGates();
+    _successfulMechanisms = _currentSuccessfulMechanisms();
   }
 
   /// Manual retry restarts the room, clears checkpoints, and counts an attempt.

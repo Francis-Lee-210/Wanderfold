@@ -15,6 +15,7 @@ import 'package:swaybound_sensors/swaybound_sensors.dart';
 
 import '../sensors/sensor_session_test.dart' show FakeDevice;
 import '../support/game_audio.dart';
+import '../support/level_recovery.dart';
 import '../support/v2_room.dart';
 
 void main() {
@@ -178,7 +179,8 @@ void main() {
       await tilt(0, 50);
       await tilt(-20, 30);
       expect(game.simulation.mechanisms!.view('boat').x, lessThan(320));
-      await tester.tap(find.byTooltip('Restart level'));
+      await tester.tap(find.byTooltip('Restart options'));
+      await confirmFullRestart(tester);
       await tester.pump();
       await advance(10);
       expect(game.simulation.mechanisms!.view('boat').x, 128);

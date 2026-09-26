@@ -275,6 +275,20 @@ class LevelGame extends FlameGame {
     hudRevision.value++;
   }
 
+  bool returnToCheckpoint() {
+    if (_removed ||
+        runReplay != null ||
+        !simulation.hasCheckpoint ||
+        simulation.phase == LevelPhase.completed) {
+      return false;
+    }
+    clearInput();
+    if (!simulation.returnToCheckpoint()) return false;
+    _followCamera(snap: true);
+    hudRevision.value++;
+    return true;
+  }
+
   @override
   void lifecycleStateChange(AppLifecycleState state) {
     if (state != AppLifecycleState.resumed) setUserPaused(true);

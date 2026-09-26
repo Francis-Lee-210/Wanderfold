@@ -67,6 +67,30 @@ the restored save, retaining better results for the same map. **Reset journey
 progress** requires an explicit confirmation and preserves the previous save
 directory before starting a new journey.
 
+## In-level recovery
+
+The top restart icon, keyboard **R**, and Pause → **Restart options** open the
+same choice. **Return to checkpoint** restores the latest reached checkpoint’s
+player position and captured mechanism state, including gates, latches and
+timers. Changes made after that checkpoint are rolled back. The checkpoint stays
+available; returning counts another attempt, keeps elapsed run time and adds no
+death. Before reaching a checkpoint, this option is disabled.
+
+**Restart entire level** is the explicit confirmation to clear this run’s
+checkpoints and reset its mechanisms. The dialog explains this before the
+action. Cancelling leaves the world intact and returns to its previous playing
+or paused state. A background or native-focus interruption keeps it paused
+until **Continue**. Recovery waits for sensor capture and audio to close, then
+clears held and stale input before restoring the world.
+
+Leaving an unfinished run through the back arrow, Pause or system Back asks for
+confirmation and explains that this run’s checkpoints and mechanism progress
+will be lost. Completed-stage records remain saved. **Play again** on the
+completed screen can start directly. There is no checkpoint persistence across
+leaving the level or terminating the app in this revision.
+
+See [recovery tests and screenshots](evidence/2026-09-27-checkpoint-recovery/README.md).
+
 ## Current map bundle
 
 The 2026-09-11 mechanism revision changed nine maps and their guides. Eight of

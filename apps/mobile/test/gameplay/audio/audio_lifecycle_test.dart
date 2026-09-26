@@ -5,6 +5,9 @@ import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../support/level_recovery.dart';
+
 import 'package:journalocracy_mobile/gameplay/audio/game_audio.dart';
 import 'package:journalocracy_mobile/gameplay/flame/level_game.dart';
 import 'package:journalocracy_mobile/gameplay/level_screen.dart';
@@ -161,6 +164,7 @@ void main() {
       expect(audio.active, isTrue);
       audio.stopGate = Completer<void>();
       await tester.tap(find.byTooltip('Exit level'));
+      await confirmLeaveLevel(tester);
       await transition(tester);
       expect(find.byType(LevelScreen), findsOneWidget);
       expect(audio.active, isFalse);

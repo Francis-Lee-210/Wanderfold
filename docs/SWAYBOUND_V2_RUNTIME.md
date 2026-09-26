@@ -59,7 +59,7 @@ Dynamic platforms have a 12-pixel-thick collision body within their grid footpri
 
 A rider is identified by foot contact with the old platform top. Carrying translates the traveller before its own movement step. Proposed platform and rider displacements are swept against static terrain and other dynamic solids. A platform stops if it would push a non-rider or carry its rider into an obstacle. This initial rules version prevents crushing instead of killing or embedding the player. Gate closing and bridge materialization also avoid creating collision inside the traveller.
 
-Checkpoints capture mechanism positions, latch/progress/timer state and the traveller's respawn anchor. Death restores that captured state; manual retry resets the room and mechanisms to their initial state. Death still takes priority over checkpoint/goal contact in the same tick. Input sequence/time barriers prevent stale actions after restoration.
+Checkpoints capture mechanism positions, latch/progress/timer state and the traveller's respawn anchor. Death and a voluntary **Return to checkpoint** restore that captured state; **Restart entire level** resets the room and mechanisms to their initial state. Voluntary return retains visited checkpoints and elapsed run time, counts another attempt without adding a death, and preserves the caller’s pause state. It has no effect before a checkpoint or after completion. Death still takes priority over checkpoint/goal contact in the same tick. Input sequence/time barriers prevent stale actions after restoration.
 
 The additive `foldingBridge` definition does not change `stabilityBridge` or old
 snapshot/replay semantics. Its x/y/width define the final horizontal span; right
@@ -70,7 +70,7 @@ empty rectangle above the span for its full upward sweep. `target` defaults to
 The station's gold target area includes that entire range through full tilt.
 Missing, opposite or insufficient input clears unfinished alignment; after
 locking, input release leaves a 12-pixel solid board.
-Checkpoint restoration saves its state and Retry resets it. `MechanismView`
+Checkpoint restoration saves its state and a full restart resets it. `MechanismView`
 exposes the actual signed `inputValue`, `foldProgress`, `locked`, `materialized`,
 remaining time and rhythm beat age for presentation. `MechanismStation.preview`
 is the authoritative fork for read-only station rendering, including linked gates.

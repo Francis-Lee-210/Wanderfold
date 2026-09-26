@@ -19,6 +19,7 @@ import 'input/world_input_frame.dart';
 import '../sensors/sensor_signal.dart';
 import 'sensor_gameplay_hint.dart';
 import 'microphone_gameplay_status.dart';
+import 'level_recovery_dialog.dart';
 import 'thumb_controls.dart';
 import 'world/transport_motion.dart';
 import 'world/mechanism_simulation.dart';
@@ -171,6 +172,7 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
   bool _restarting = false;
   bool _settingsOpen = false;
   bool _viewFocused = true;
+  int _suspensionRevision = 0;
   bool get _transitioning => _settingsOpen || _restarting || _exiting;
 
   void _audioTask(Future<void> task) {
@@ -207,24 +209,58 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
   }
 
   Future<void> _restart() async {
+    if (_transitioning || !widget.restartEnabled || widget.runReplay != null) {
+      return;
+    }
+    final wasPaused = _game.simulation.paused;
+    final suspension = _suspensionRevision;
+    var resume = false;
     _cancelPermissionResume();
-    if (_transitioning) return;
     _restarting = true;
     _game.setUserPaused(true);
     try {
+      final action = _game.simulation.phase == LevelPhase.completed
+          ? LevelRecoveryAction.restart
+          : await showDialog<LevelRecoveryAction>(
+              context: context,
+              builder: (_) => LevelRecoveryDialog(
+                hasCheckpoint: _game.simulation.hasCheckpoint,
+              ),
+            );
+      if (!mounted || _disposing) return;
+      if (action == null) {
+        resume = !wasPaused;
+        return;
+      }
+      // Wait for the full native shutdown as well as audio before restoring
+      // any world state. Late captured input cannot drive the restored world.
+      await _sensorInput.stop();
       await _audio.stop();
-      _restarting = false;
-      if (mounted && !_disposing) {
+      if (!mounted || _disposing || !widget.restartEnabled) return;
+      if (action == LevelRecoveryAction.checkpoint) {
+        resume = _game.returnToCheckpoint();
+      } else {
         _game.restart();
-        if (!_foreground || !_viewFocused || !_routeCurrent) {
-          _game.setUserPaused(true);
-        }
+        _game.setUserPaused(true);
+        resume = true;
       }
     } catch (_) {
       _audioStopError();
     } finally {
       _restarting = false;
+      if (resume) _resumeAfterDialog(suspension);
     }
+  }
+
+  void _resumeAfterDialog(int suspension) {
+    // ModalRoute's inherited current-state notification settles on the next
+    // frame. A background/focus interruption during the dialog still needs
+    // an explicit Continue, even if the app has already returned foreground.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && !_disposing && suspension == _suspensionRevision) {
+        _resume();
+      }
+    });
   }
 
   Future<void> _openSettings() async {
@@ -273,17 +309,38 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
   Future<void> _exit() async {
     _cancelPermissionResume();
     if (_transitioning || !widget.exitEnabled) return;
+    final wasPaused = _game.simulation.paused;
+    final suspension = _suspensionRevision;
+    var resume = false;
     _exiting = true;
     _game.setUserPaused(true);
     try {
+      if (widget.runReplay == null &&
+          _game.simulation.phase != LevelPhase.completed &&
+          _game.simulation.ticks > 0) {
+        final leave = await showDialog<bool>(
+          context: context,
+          builder: (_) => const LeaveLevelDialog(),
+        );
+        if (!mounted || _disposing) return;
+        if (leave != true) {
+          resume = !wasPaused;
+          return;
+        }
+      }
+      await _sensorInput.stop();
       await _audio.stop();
-      if (mounted && Navigator.of(context).canPop()) {
+      if (mounted &&
+          !_disposing &&
+          widget.exitEnabled &&
+          Navigator.of(context).canPop()) {
         Navigator.of(context).pop();
       }
     } catch (_) {
       _audioStopError();
     } finally {
       _exiting = false;
+      if (resume) _resumeAfterDialog(suspension);
     }
   }
 
@@ -725,6 +782,7 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
       _delayedBarometerAlert = false;
     }
     _foreground = state == AppLifecycleState.resumed;
+    if (!_foreground) _suspensionRevision++;
     if (!_foreground) _game.setUserPaused(true);
     _resumeAfterPermission();
     _syncAudio();
@@ -735,6 +793,7 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
     if (event.viewId == View.of(context).viewId) {
       _viewFocused = event.state == ViewFocusState.focused;
       if (!_viewFocused) {
+        _suspensionRevision++;
         if (_permissionIntentActive) _permissionResumePending = true;
         _game.setUserPaused(true);
       }
@@ -848,7 +907,7 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
                               ),
                               const SizedBox(width: 8),
                               IconButton.filledTonal(
-                                tooltip: 'Restart level',
+                                tooltip: 'Restart options',
                                 onPressed:
                                     widget.restartEnabled &&
                                         widget.runReplay == null
@@ -1084,6 +1143,17 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
                                             : 'Continue',
                                       ),
                                     ),
+                                    if (simulation.paused &&
+                                        simulation.phase !=
+                                            LevelPhase.completed &&
+                                        widget.runReplay == null)
+                                      TextButton.icon(
+                                        onPressed: widget.restartEnabled
+                                            ? _restart
+                                            : null,
+                                        icon: const Icon(Icons.restart_alt),
+                                        label: const Text('Restart options'),
+                                      ),
                                     TextButton(
                                       onPressed: widget.exitEnabled
                                           ? _exit

@@ -13,6 +13,7 @@ import 'package:journalocracy_mobile/preferences/player_preferences.dart';
 import 'package:journalocracy_mobile/preferences/preferences_controller.dart';
 import 'package:journalocracy_mobile/preferences/preferences_scope.dart';
 
+import '../support/level_recovery.dart';
 import '../preferences/preferences_test.dart' show MemoryPreferencesStorage;
 import 'campaign_test.dart'
     show CampaignFileBundle, MemoryCampaignStorage, campaignRun;
@@ -196,6 +197,8 @@ void main() {
       await controller.retrySave();
       await tester.pump();
       await tapText(tester, 'Return to journey');
+      await confirmLeaveLevel(tester);
+      await routeFrames(tester);
       expect(find.text('Your journey'), findsOneWidget);
       expect(
         tester
@@ -296,6 +299,8 @@ void main() {
         await tester.tap(find.byTooltip('Pause level'));
         await tester.pump();
         await tapText(tester, 'Return to journey');
+        await confirmLeaveLevel(tester);
+        await routeFrames(tester);
         expect(find.text('Device experiments'), findsOneWidget);
         expect(
           tester
@@ -375,6 +380,8 @@ void main() {
         await tester.tap(find.byTooltip('Pause level'));
         await tester.pump();
         await tapText(tester, 'Return to journey');
+        await confirmLeaveLevel(tester);
+        await routeFrames(tester);
       }
       await controller.retrySave();
       expect(store.value.cleared, hasLength(6));
