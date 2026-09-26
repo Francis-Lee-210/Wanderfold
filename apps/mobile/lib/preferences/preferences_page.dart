@@ -295,7 +295,7 @@ class PreferencesPage extends StatelessWidget {
                       'Higher sensitivity needs less motion. Applies to tilt and relative rotation; compass, sound, light, touch controls and recorded replays keep their original scale.',
                     ),
                     const Text(
-                      'Stand on the gold mark with your normal playing grip. Pause and resume to recenter. Sensor calibration is temporary and is never stored as a setting.',
+                      'Stand on the gold mark with your normal playing grip. Use Recalibrate in the microphone hint to measure a new quiet baseline. For other sensors, pause and resume to recenter. Sensor calibration is temporary and is never stored as a setting.',
                     ),
                     OutlinedButton.icon(
                       onPressed: enabled

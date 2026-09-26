@@ -352,6 +352,61 @@ void main() {
     }
     expect(simulation.view('rhythm').progress, 0);
   });
+  test('rhythm feedback distinguishes early beats, timeout and lost input', () {
+    final simulation = engine(
+      V2Room()..add(
+        ComponentKind.rhythmLock,
+        'rhythm',
+        6,
+        12,
+        parameters: {'beats': 3, 'intervalMs': 500, 'toleranceMs': 200},
+      ),
+    );
+    var tick = 0;
+    void step({bool beat = false, bool missing = false}) {
+      tick++;
+      advance(
+        simulation,
+        tick,
+        missing
+            ? WorldInputFrame.empty
+            : frame(
+                tick,
+                ChannelSource.audioPulse,
+                beat ? 1 : 0,
+                sequence: tick,
+              ),
+      );
+    }
+
+    void wait(int ticks) {
+      for (var i = 0; i < ticks; i++) {
+        step();
+      }
+    }
+
+    step(beat: true);
+    wait(29);
+    step(beat: true); // 250 ms: too early, but starts a new attempt.
+    expect(simulation.view('rhythm').beats, 1);
+    expect(simulation.view('rhythm').rhythmFeedback, RhythmFeedback.tooFast);
+    wait(59);
+    step(beat: true); // 500 ms: valid progress replaces the error at once.
+    expect(simulation.view('rhythm').beats, 2);
+    expect(simulation.view('rhythm').rhythmFeedback, RhythmFeedback.none);
+    wait(85);
+    expect(simulation.view('rhythm').beats, 0);
+    expect(simulation.view('rhythm').rhythmFeedback, RhythmFeedback.timedOut);
+    wait(145);
+    expect(simulation.view('rhythm').rhythmFeedback, RhythmFeedback.none);
+    step(beat: true);
+    step(missing: true);
+    expect(simulation.view('rhythm').beats, 0);
+    expect(simulation.view('rhythm').rhythmFeedback, RhythmFeedback.none);
+    wait(100);
+    expect(simulation.view('rhythm').rhythmFeedback, RhythmFeedback.none);
+  });
+
   test('platforms carry riders continuously, freeze on missing input, and stop before crushing them', () {
     final room = V2Room()
       ..add(

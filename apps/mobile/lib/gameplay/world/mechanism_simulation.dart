@@ -10,6 +10,8 @@ import 'compass_bridge.dart';
 import 'prism_bridge.dart';
 import 'transport_motion.dart';
 
+enum RhythmFeedback { none, tooFast, timedOut }
+
 class MechanismView {
   const MechanismView({
     required this.entity,
@@ -25,6 +27,7 @@ class MechanismView {
     this.remainingMs = 0,
     this.beats = 0,
     this.beatAgeMs = 0,
+    this.rhythmFeedback = RhythmFeedback.none,
     this.materialized = false,
     this.foldProgress = 0,
     this.locked = false,
@@ -52,6 +55,7 @@ class MechanismView {
   final double remainingMs;
   final int beats;
   final double beatAgeMs;
+  final RhythmFeedback rhythmFeedback;
   final bool materialized;
 
   /// Folding bridge pose: zero is upright, one is horizontal.
@@ -123,6 +127,8 @@ class _State {
   double cooldown = 0;
   double beatAge = 0;
   int beats = 0;
+  RhythmFeedback rhythmFeedback = RhythmFeedback.none;
+  double rhythmFeedbackMs = 0;
   int lastSequence = -1;
   int seed;
   bool gateOpen;
@@ -152,6 +158,8 @@ class _State {
     ..cooldown = cooldown
     ..beatAge = beatAge
     ..beats = beats
+    ..rhythmFeedback = rhythmFeedback
+    ..rhythmFeedbackMs = rhythmFeedbackMs
     ..lastSequence = lastSequence
     ..seed = seed
     ..gateOpen = gateOpen
@@ -203,6 +211,7 @@ class _State {
     remainingMs: remaining,
     beats: beats,
     beatAgeMs: beatAge,
+    rhythmFeedback: rhythmFeedback,
     materialized: materialized,
     foldProgress: foldProgress,
     locked:
@@ -380,6 +389,8 @@ class MechanismSimulation {
         state.satisfied = false;
         state.wobble = 0;
         state.beatAge = 0;
+        state.rhythmFeedback = RhythmFeedback.none;
+        state.rhythmFeedbackMs = 0;
         continue;
       }
       switch (entity.kind) {
@@ -564,24 +575,44 @@ class MechanismSimulation {
           );
         case ComponentKind.rhythmLock:
           state.beatAge += ms;
-          if (state.beatAge >
-              entity.integer('intervalMs') +
-                  entity.integer('toleranceMs') +
-                  1e-8) {
+          state.rhythmFeedbackMs = math.max(0, state.rhythmFeedbackMs - ms);
+          if (state.rhythmFeedbackMs == 0) {
+            state.rhythmFeedback = RhythmFeedback.none;
+          }
+          if (sample == null) {
+            // Losing capture or leaving the mark is not a timing mistake.
             state.beats = 0;
+            state.rhythmFeedback = RhythmFeedback.none;
+            state.rhythmFeedbackMs = 0;
+          } else if (state.beats > 0 &&
+              state.beatAge >
+                  entity.integer('intervalMs') +
+                      entity.integer('toleranceMs') +
+                      1e-8) {
+            state.beats = 0;
+            state.rhythmFeedback = RhythmFeedback.timedOut;
+            state.rhythmFeedbackMs = 1200;
           }
           if (pulse) {
-            state.beats =
-                state.beats == 0 ||
-                    (state.beatAge - entity.integer('intervalMs')).abs() >
-                        entity.integer('toleranceMs') + 1e-8
-                ? 1
-                : state.beats + 1;
+            final tooFast =
+                state.beats > 0 &&
+                state.beatAge <
+                    entity.integer('intervalMs') -
+                        entity.integer('toleranceMs') -
+                        1e-8;
+            state.beats = state.beats == 0 || tooFast ? 1 : state.beats + 1;
             state.beatAge = 0;
+            state.rhythmFeedback = tooFast
+                ? RhythmFeedback.tooFast
+                : RhythmFeedback.none;
+            state.rhythmFeedbackMs = tooFast ? 1200 : 0;
           }
-          if (sample == null) state.beats = 0;
           state.active =
               state.latched || state.beats >= entity.integer('beats');
+          if (state.active) {
+            state.rhythmFeedback = RhythmFeedback.none;
+            state.rhythmFeedbackMs = 0;
+          }
           if (state.active && entity.flag('latch')) state.latched = true;
           state.progress = state.active
               ? 1
@@ -833,6 +864,8 @@ class MechanismSimulation {
   void discardInput({int? throughTick}) {
     for (final state in _states.values) {
       state.inputValue = null;
+      state.rhythmFeedback = RhythmFeedback.none;
+      state.rhythmFeedbackMs = 0;
       state.transport?.clearInput();
     }
     // Room time advances during respawn while mechanism timers stay frozen.

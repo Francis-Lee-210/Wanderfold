@@ -18,6 +18,7 @@ import 'input/gameplay_sensor_input.dart';
 import 'input/world_input_frame.dart';
 import '../sensors/sensor_signal.dart';
 import 'sensor_gameplay_hint.dart';
+import 'microphone_gameplay_status.dart';
 import 'thumb_controls.dart';
 import 'world/transport_motion.dart';
 import 'world/mechanism_simulation.dart';
@@ -366,7 +367,17 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
                   });
                 }
               }
-              final cue = (target, _sensorInput.signalState, _sensorInput.busy);
+              final cue = (
+                target,
+                _sensorInput.signalState,
+                _sensorInput.busy,
+                target != null && GameplaySensorInput.isMicrophone(target.$2)
+                    ? microphoneGameplayStatus(
+                        _game.simulation.mechanisms!.view(target.$1),
+                        _sensorInput.signal,
+                      )
+                    : null,
+              );
               if (cue != _lastSensorCue) {
                 _lastSensorCue = cue;
                 if (const {
@@ -638,6 +649,22 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
       _syncAudio();
       setState(() {});
     }
+  }
+
+  void _recalibrateMicrophone(String id, ChannelSource source) {
+    if (!GameplaySensorInput.isMicrophone(source) ||
+        _sensorInput.targetId != id ||
+        _sensorInput.busy ||
+        _sensorInput.signalState == SensorSignalState.calibrating ||
+        _sensorInput.permissionRequired ||
+        _sensorInput.denied ||
+        _sensorInput.unsupported) {
+      return;
+    }
+    // start invalidates old samples synchronously, then awaits native closure.
+    // Empty fixed-step input resets only the unfinished attempt; completed
+    // latches, checkpoint state and the player position remain in the world.
+    unawaited(_startLiveSensor(id, source));
   }
 
   void _releaseSensor() {
@@ -1091,11 +1118,21 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
     final eligible = _liveSensorTarget?.$1 == view.entity.id;
     final selected = _sensorInput.targetId == view.entity.id;
     final transport = isRideableTransport(view.entity.kind);
+    final microphone = GameplaySensorInput.isMicrophone(source);
     var text = lesson.action;
     var icon = lesson.icon;
     VoidCallback? onTap;
     if (ready) {
       text = lesson.ready;
+      if (view.entity.kind == ComponentKind.echoBellows &&
+          widget.documentV2!.links.any(
+            (link) =>
+                link.from == view.entity.id &&
+                world.view(link.to).entity.kind == ComponentKind.gate &&
+                world.view(link.to).active,
+          )) {
+        text = 'Door open';
+      }
       icon = Icons.check_circle_outline;
     } else if (!eligible) {
       text = transport
@@ -1123,19 +1160,21 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
           state == SensorSignalState.stale ||
           state == SensorSignalState.interrupted) {
         text = 'Tap to retry $name';
+        if (microphone && !_sensorInput.failed) {
+          text = state == SensorSignalState.stale
+              ? 'No audio · tap to retry'
+              : 'Microphone paused · tap to retry';
+        }
         icon = Icons.refresh;
         onTap = () =>
             _startLiveSensor(view.entity.id, source, requestAccess: true);
       } else if (_sensorInput.busy) {
         text = 'Starting $name…';
+      } else if (microphone) {
+        text = microphoneGameplayStatus(view, _sensorInput.signal);
+        if (view.active) icon = Icons.check_circle_outline;
       } else if (state == SensorSignalState.calibrating) {
         text = switch (source) {
-          ChannelSource.audioLevel ||
-          ChannelSource.audioPulse => 'Stay quiet for a moment',
-          ChannelSource.pitch =>
-            _sensorInput.signal?.reason.contains('Hum') == true
-                ? 'Hum a comfortable note'
-                : 'Stay quiet for a moment',
           ChannelSource.cameraHue => 'Aim the rear camera at a bright colour',
           ChannelSource.cameraLuminance =>
             'Aim the rear camera at a lit surface',
@@ -1152,7 +1191,6 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
           ChannelSource.cameraHue => 'Aim the rear camera at one bright colour',
           ChannelSource.cameraLuminance =>
             'Aim at a lit surface before shading',
-          ChannelSource.pitch => 'Hum one clear, steady note',
           _ => 'Wait for a clear $name reading',
         };
       } else if (view.blocked) {
@@ -1180,6 +1218,19 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
       text: text,
       icon: icon,
       onTap: onTap,
+      showRecalibrate:
+          microphone &&
+          eligible &&
+          selected &&
+          !ready &&
+          !_sensorInput.permissionRequired &&
+          !_sensorInput.denied &&
+          !_sensorInput.unsupported,
+      onRecalibrate:
+          _sensorInput.busy ||
+              _sensorInput.signalState == SensorSignalState.calibrating
+          ? null
+          : () => _recalibrateMicrophone(view.entity.id, source),
       // Keep this button mounted while its own popup covers the route;
       // otherwise PopupMenuButton loses the pending selection callback.
       choices:
