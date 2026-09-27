@@ -83,11 +83,32 @@ or paused state. A background or native-focus interruption keeps it paused
 until **Continue**. Recovery waits for sensor capture and audio to close, then
 clears held and stale input before restoring the world.
 
-Leaving an unfinished run through the back arrow, Pause or system Back asks for
-confirmation and explains that this run’s checkpoints and mechanism progress
-will be lost. Completed-stage records remain saved. **Play again** on the
-completed screen can start directly. There is no checkpoint persistence across
-leaving the level or terminating the app in this revision.
+Official stages now retain one continuation per stage on this device. Reaching
+a new checkpoint automatically saves its anchor, visited markers and captured
+mechanism world. Pause, backgrounding and **Save and leave** also update run
+statistics without replacing that captured world with post-checkpoint changes.
+The explicit exit waits for the serialized write. A forced termination can only
+recover the last successful write; background flush is best effort.
+
+**Continue stage**, also shown in the guide, restores the latest checkpoint into
+a fresh, paused simulation. Continue resumes movement and new sensor acquisition.
+The run keeps elapsed ticks, deaths and input provenance; recovery adds one
+attempt, matching the existing voluntary checkpoint return. Time away does not
+count. Live samples, held input, capture handles and sensor sequence numbers are
+not restored. Changes after the checkpoint roll back.
+
+The selector's **Start from beginning** and in-game **Restart entire level**
+require confirmation and persist removal before starting over. Completion updates
+its record and clears that stage's continuation in the same saved generation.
+Other stages' checkpoints and existing bests remain. No checkpoint means the
+next entry starts at the beginning; the exit dialog says so. A failed save keeps
+the current game paused with retry and a separately confirmed **Leave without
+saving** option. A changed map/rules version or invalid continuation warns and
+starts that stage afresh while preserving completion records. Workshop and public
+runs do not opt into this local official-stage storage.
+
+See [continuation checks and screenshots](evidence/2026-09-27-official-checkpoint-resume/README.md).
+**Play again** on the completed screen can still start directly.
 
 See [recovery tests and screenshots](evidence/2026-09-27-checkpoint-recovery/README.md).
 
@@ -306,16 +327,34 @@ be recorded when performed; generation and simulated traversal do not imply them
 ## File format and recovery
 
 Application Support contains `swaybound/campaign-v1/progress-0.json` and
-`progress-1.json`. Writes alternate by generation, flush a temporary file and
-rename it over one slot. The highest valid checksummed generation is restored;
-an invalid copy produces a visible recovery notice. Malformed UTF-8/JSON,
+`progress-1.json`. Each successful write switches to the other file, regardless
+of business-generation parity. The controller can coalesce pending updates, so
+versions such as 1, 3 and 5 still leave the two most recent successful snapshots
+in separate files. A temporary file is flushed and renamed over the target;
+only a successful rename advances the remembered slot. Failed writes retry the
+same target and retain the preceding successful snapshot.
+
+Reading selects the highest valid checksummed generation and remembers its
+actual file index, including after restart or recovery from a corrupt copy.
+Writing through a newly opened storage instance first performs that read.
+Temporary files are not treated as committed saves. A failed read blocks slot
+selection until a successful reload or explicit reset. The filenames and checksum method are retained. Schema v2 adds per-stage
+continuations; schema v1 (including parity-based saves) still loads without
+rewriting it until a subsequent change is saved.
+An invalid copy produces a visible recovery notice. Malformed UTF-8/JSON,
 checksum failures and oversized files can fall back to the previous copy.
 A future integer schema version refuses automatic fallback/write so an older
 application cannot overwrite newer progress. Explicit reset preserves the whole
-directory as `campaign-v1.preserved-<timestamp>` before creating fresh files.
+directory as `campaign-v1.preserved-<timestamp>` before clearing the remembered
+slot and creating fresh files. The first successful save creates one copy; the
+second creates the backup. See [slot recovery regression evidence](evidence/2026-09-27-campaign-save-slots/README.md).
 
-The codec limits each save to 128 KiB and 256 stage records, validates statistics,
-IDs, content hashes and input-mode names, and rejects duplicate rows. This is
+The codec limits each save to 2 MiB, 256 completion records and 64 continuations
+of at most 128 KiB each. It validates statistics, IDs, content hashes and
+input-mode names, and rejects duplicate completion rows. Continuations also
+validate their format/rules version, checkpoint markers and mechanism state
+against the bundled map. An invalid continuation is isolated from valid
+completion records; a bad whole-file checksum uses normal slot recovery. This is
 local corruption detection, not anti-cheat or a public leaderboard. One
 app-owned controller serializes writes; cross-process synchronization and cloud
 save merging are outside this milestone.

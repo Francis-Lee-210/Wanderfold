@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import 'level_checkpoint.dart';
+
 import '../../levels/component_catalogue.dart';
 import '../../levels/level_document_v2.dart';
 
@@ -31,6 +33,23 @@ class TransportMotion {
     .._centredMs = _centredMs
     .._needsReboard = _needsReboard
     .._leftDeck = _leftDeck;
+
+  Map<String, Object?> checkpointData() => {
+    'docked': docked,
+    'needsReboard': _needsReboard,
+    'leftDeck': _leftDeck,
+  };
+
+  void restoreSavedCheckpoint(Object? value) {
+    final row = checkpointMap(value);
+    if (row.length != 3) {
+      throw const FormatException('Invalid transport checkpoint.');
+    }
+    docked = checkpointBool(row['docked']);
+    _needsReboard = checkpointBool(row['needsReboard']);
+    _leftDeck = checkpointBool(row['leftDeck']);
+    clearInput();
+  }
 
   void clearInput() {
     departureReady = false;

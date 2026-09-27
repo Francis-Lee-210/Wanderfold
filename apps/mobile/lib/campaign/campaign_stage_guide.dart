@@ -149,7 +149,11 @@ class _StageGuideState extends State<_StageGuide> {
                         : Icons.lock_outline_rounded,
                   ),
                   label: Text(
-                    controller.canPlay(level) ? 'Start stage' : 'Stage locked',
+                    !controller.canPlay(level)
+                        ? 'Stage locked'
+                        : controller.resumeFor(level) != null
+                        ? 'Continue stage'
+                        : 'Start stage',
                   ),
                   style: FilledButton.styleFrom(
                     minimumSize: const Size(0, 48),

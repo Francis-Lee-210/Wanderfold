@@ -15,6 +15,7 @@ class SensorGameplayHint extends StatelessWidget {
     this.onSelect,
     this.showRecalibrate = false,
     this.onRecalibrate,
+    this.action,
   });
 
   final String text;
@@ -25,6 +26,7 @@ class SensorGameplayHint extends StatelessWidget {
   final ValueChanged<String>? onSelect;
   final bool showRecalibrate;
   final VoidCallback? onRecalibrate;
+  final Widget? action;
 
   @override
   Widget build(BuildContext context) => ConstrainedBox(
@@ -42,7 +44,7 @@ class SensorGameplayHint extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, constraints) {
           final stacked =
-              showRecalibrate &&
+              (action != null || showRecalibrate) &&
               (constraints.maxWidth < 320 ||
                   MediaQuery.textScalerOf(context).scale(13) > 18);
           final recalibrate = TextButton.icon(
@@ -56,6 +58,7 @@ class SensorGameplayHint extends StatelessWidget {
             icon: const Icon(Icons.refresh, size: 18),
             label: const Text('Recalibrate'),
           );
+          final trailingAction = action ?? recalibrate;
           final status = Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -90,7 +93,8 @@ class SensorGameplayHint extends StatelessWidget {
                   ),
                 ),
               ),
-              if (showRecalibrate && !stacked) recalibrate,
+              if ((action != null || showRecalibrate) && !stacked)
+                trailingAction,
               if (choices.length > 1)
                 PopupMenuButton<String>(
                   key: const ValueKey('choose-mechanism'),
@@ -117,7 +121,7 @@ class SensorGameplayHint extends StatelessWidget {
               ? Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [status, recalibrate],
+                  children: [status, trailingAction],
                 )
               : status;
         },

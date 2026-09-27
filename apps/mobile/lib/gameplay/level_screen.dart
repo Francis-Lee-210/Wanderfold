@@ -18,6 +18,7 @@ import 'input/gameplay_sensor_input.dart';
 import 'input/world_input_frame.dart';
 import '../sensors/sensor_signal.dart';
 import 'sensor_gameplay_hint.dart';
+import 'colour_camera_preview.dart';
 import 'microphone_gameplay_status.dart';
 import 'level_recovery_dialog.dart';
 import 'thumb_controls.dart';
@@ -30,6 +31,7 @@ import 'input/keyboard_input_adapter.dart';
 import 'input/player_input_aggregator.dart';
 import 'input/touch_input_adapter.dart';
 import 'world/level_simulation.dart';
+import 'world/level_checkpoint.dart';
 import 'movement/player_input_frame.dart';
 import 'run_completion.dart';
 import 'input/run_replay.dart';
@@ -104,12 +106,16 @@ class LevelScreen extends StatefulWidget {
     this.sensorDevice,
     this.sensorClockUs,
   }) : documentV2 = null,
-       runReplay = null;
+       runReplay = null,
+       initialCheckpoint = null,
+       onSaveCheckpoint = null;
   LevelScreen.v2({
     super.key,
     required LevelDocumentV2 document,
     String? title,
     this.runReplay,
+    this.initialCheckpoint,
+    this.onSaveCheckpoint,
     this.onCompleted,
     this.completionDetails,
     this.instructions = const [],
@@ -125,6 +131,11 @@ class LevelScreen extends StatefulWidget {
   final LevelDocumentV1? document;
   final LevelDocumentV2? documentV2;
   final RunReplay? runReplay;
+
+  /// Only the official campaign supplies persistence. Workshop/public runs
+  /// retain their existing session and completion-delivery lifecycle.
+  final LevelCheckpoint? initialCheckpoint;
+  final Future<bool> Function(LevelCheckpoint?)? onSaveCheckpoint;
   final String title;
   final ValueChanged<RunCompletion>? onCompleted;
   final Widget? completionDetails;
@@ -149,6 +160,7 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
   late final GameplaySensorInput _sensorInput;
   (String, ChannelSource)? _sensorBinding;
   String? _selectedMechanismId;
+  String? _colourCameraIntent;
   int _microphoneClosures = 0;
   bool _pendingMechanismSuccess = false;
   bool _disposing = false;
@@ -171,6 +183,12 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
   bool _exiting = false;
   bool _restarting = false;
   bool _settingsOpen = false;
+  bool _checkpointSaveFailed = false;
+  bool _checkpointSaving = false;
+  String? _checkpointMessage;
+  Timer? _checkpointNoticeTimer;
+  bool _checkpointSavedVisible = false;
+  int _checkpointSaveRevision = 0;
   bool _viewFocused = true;
   int _suspensionRevision = 0;
   bool get _transitioning => _settingsOpen || _restarting || _exiting;
@@ -240,8 +258,13 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
       if (action == LevelRecoveryAction.checkpoint) {
         resume = _game.returnToCheckpoint();
       } else {
+        if (widget.onSaveCheckpoint != null && !await _writeCheckpoint(null)) {
+          return;
+        }
+        if (!mounted || _disposing) return;
         _game.restart();
         _game.setUserPaused(true);
+        _checkpointMessage = null;
         resume = true;
       }
     } catch (_) {
@@ -292,9 +315,89 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
   }
 
   void _cancelPermissionResume() {
+    _colourCameraIntent = null;
     _permissionResumePending = false;
     _delayedBarometerAlert = false;
     _accessRequestBackgrounded = true;
+  }
+
+  void _showCheckpointSavedNotice() {
+    _checkpointNoticeTimer?.cancel();
+    setState(() => _checkpointSavedVisible = true);
+    _checkpointNoticeTimer = Timer(const Duration(milliseconds: 2700), () {
+      if (mounted && !_disposing) {
+        setState(() => _checkpointSavedVisible = false);
+      }
+    });
+  }
+
+  Future<bool> _writeCheckpoint(
+    LevelCheckpoint? checkpoint, {
+    bool announce = false,
+  }) async {
+    final save = widget.onSaveCheckpoint;
+    if (save == null) return true;
+    final revision = ++_checkpointSaveRevision;
+    _checkpointNoticeTimer?.cancel();
+    if (mounted && !_disposing) {
+      setState(() {
+        _checkpointSavedVisible = false;
+        _checkpointSaving = true;
+        _checkpointSaveFailed = false;
+        _checkpointMessage = checkpoint == null
+            ? 'Saving restart…'
+            : 'Saving checkpoint…';
+      });
+    }
+    var saved = false;
+    try {
+      saved = await save(checkpoint);
+    } on Object {
+      saved = false;
+    }
+    if (mounted && !_disposing && revision == _checkpointSaveRevision) {
+      setState(() {
+        _checkpointSaving = false;
+        _checkpointSaveFailed = !saved;
+        _checkpointMessage = saved
+            ? 'Checkpoint saved'
+            : 'Checkpoint not saved. Retry before leaving.';
+      });
+      if (announce && _foreground && _routeCurrent && !_transitioning) {
+        ScaffoldMessenger.of(context).removeCurrentSnackBar();
+        if (saved) {
+          _showCheckpointSavedNotice();
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(_checkpointMessage!),
+              duration: const Duration(seconds: 3),
+              action: SnackBarAction(
+                label: 'Retry',
+                onPressed: () => unawaited(_persistCheckpoint(announce: true)),
+              ),
+            ),
+          );
+        }
+      }
+    }
+    return saved;
+  }
+
+  Future<bool> _persistCheckpoint({bool announce = false}) async {
+    if (widget.onSaveCheckpoint == null || _disposing) return true;
+    final checkpoint = _game.simulation.exportCheckpoint(
+      inputModes: _usage.modes,
+    );
+    if (checkpoint == null) return true;
+    return _writeCheckpoint(checkpoint, announce: announce);
+  }
+
+  void _levelEvents(List<LevelEvent> events) {
+    if (events.contains(LevelEvent.checkpoint)) {
+      unawaited(_persistCheckpoint(announce: true));
+    }
+    _feedback(events);
   }
 
   void _togglePause() {
@@ -303,10 +406,43 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
       _resume();
     } else {
       _game.setUserPaused(true);
+      if (!_transitioning) unawaited(_persistCheckpoint());
     }
   }
 
-  Future<void> _exit() async {
+  Future<void> _leaveWithoutSaving() async {
+    if (_transitioning) return;
+    _exiting = true;
+    try {
+      final leave = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Leave without saving?'),
+          scrollable: true,
+          content: const Text(
+            'Only the last successfully saved checkpoint will be available after closing the app. Keep playing or retry saving to protect this run.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Keep playing'),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Leave without saving'),
+            ),
+          ],
+        ),
+      );
+      if (!mounted || _disposing || leave != true) return;
+      _exiting = false;
+      await _exit(withoutSaving: true);
+    } finally {
+      _exiting = false;
+    }
+  }
+
+  Future<void> _exit({bool withoutSaving = false}) async {
     _cancelPermissionResume();
     if (_transitioning || !widget.exitEnabled) return;
     final wasPaused = _game.simulation.paused;
@@ -315,12 +451,16 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
     _exiting = true;
     _game.setUserPaused(true);
     try {
-      if (widget.runReplay == null &&
+      if (!withoutSaving &&
+          widget.runReplay == null &&
           _game.simulation.phase != LevelPhase.completed &&
           _game.simulation.ticks > 0) {
         final leave = await showDialog<bool>(
           context: context,
-          builder: (_) => const LeaveLevelDialog(),
+          builder: (_) => LeaveLevelDialog(
+            checkpointPersistence: widget.onSaveCheckpoint != null,
+            hasCheckpoint: _game.simulation.hasCheckpoint,
+          ),
         );
         if (!mounted || _disposing) return;
         if (leave != true) {
@@ -330,10 +470,14 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
       }
       await _sensorInput.stop();
       await _audio.stop();
+      if (!withoutSaving && !await _persistCheckpoint()) return;
       if (mounted &&
           !_disposing &&
           widget.exitEnabled &&
           Navigator.of(context).canPop()) {
+        if (widget.onSaveCheckpoint != null) {
+          ScaffoldMessenger.of(context).removeCurrentSnackBar();
+        }
         Navigator.of(context).pop();
       }
     } catch (_) {
@@ -391,10 +535,11 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
             inputProvider: movement,
             onInputClear: _clearAdapters,
             onCompleted: completed,
-            onEvents: _feedback,
+            onEvents: _levelEvents,
           )
         : LevelGame.v2(
             document: v2,
+            checkpoint: widget.initialCheckpoint,
             runReplay: widget.runReplay,
             onReplayInput: (frame) {
               _usage.movement(MovementInputMode.replay, frame.movement);
@@ -407,14 +552,17 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
             inputProvider: movement,
             onInputClear: _clearAdapters,
             onCompleted: completed,
-            onEvents: _feedback,
+            onEvents: _levelEvents,
             worldInputProvider: (tick) {
               final target = _liveSensorTarget;
               _game.controlTargetId = target?.$1;
               if (_sensorBinding != target) {
-                _releaseSensor();
+                final resumeColour =
+                    target != null && _colourCameraIntent == target.$1;
+                _releaseSensor(preserveColourIntent: resumeColour);
                 _sensorBinding = target;
-                if (target != null) {
+                if (target != null &&
+                    (target.$2 != ChannelSource.cameraHue || resumeColour)) {
                   // Start after this frame, never while Flutter is building.
                   // One attempt per visit also prevents permission/failure loops.
                   WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -461,6 +609,10 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
               return frame;
             },
           );
+    if (widget.initialCheckpoint case final LevelCheckpoint checkpoint) {
+      _usage.include(RunInputUsage.fromModes(checkpoint.inputModes));
+      _checkpointMessage = 'Restored to your last checkpoint';
+    }
     _game.hudRevision.addListener(_syncAudio);
   }
 
@@ -668,6 +820,7 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
       _releaseSensor();
       _sensorBinding = target;
     }
+    if (source == ChannelSource.cameraHue) _colourCameraIntent = id;
     if (requestAccess) {
       _accessPromptInFlight = true;
       _accessRequestBackgrounded = false;
@@ -708,6 +861,23 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
     }
   }
 
+  void _toggleColourCamera(String id) {
+    if (_sensorInput.busy ||
+        _liveSensorTarget != (id, ChannelSource.cameraHue)) {
+      return;
+    }
+    if (_sensorInput.running && _sensorInput.targetId == id) {
+      setState(_releaseSensor);
+    } else if (_sensorInput.targetId == id &&
+        (_sensorInput.denied || _sensorInput.unsupported)) {
+      unawaited(_showSensorHelp());
+    } else {
+      unawaited(
+        _startLiveSensor(id, ChannelSource.cameraHue, requestAccess: true),
+      );
+    }
+  }
+
   void _recalibrateMicrophone(String id, ChannelSource source) {
     if (!GameplaySensorInput.isMicrophone(source) ||
         _sensorInput.targetId != id ||
@@ -724,7 +894,8 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
     unawaited(_startLiveSensor(id, source));
   }
 
-  void _releaseSensor() {
+  void _releaseSensor({bool preserveColourIntent = false}) {
+    if (!preserveColourIntent) _colourCameraIntent = null;
     _sensorBinding = null;
     final microphone = _sensorInput.usesMicrophone;
     if (microphone) _microphoneClosures++;
@@ -746,7 +917,9 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
 
   void _clearAdapters() {
     _pendingMechanismSuccess = false;
-    _releaseSensor();
+    _releaseSensor(
+      preserveColourIntent: _permissionIntentActive || _permissionResumePending,
+    );
     _minimumSampleTick = _game.simulation.ticks + 1;
     final active = _touch.leftHeld || _touch.rightHeld || _touch.jumpHeld;
     _keyboard.clear();
@@ -766,8 +939,10 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
         _transitioning) {
       return;
     }
-    _permissionResumePending = false;
+    // Keep the explicit camera intent through the permission alert's input
+    // reset. A genuine background or user pause has already cancelled it.
     _game.setUserPaused(false);
+    _permissionResumePending = false;
   }
 
   @override
@@ -783,7 +958,10 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
     }
     _foreground = state == AppLifecycleState.resumed;
     if (!_foreground) _suspensionRevision++;
-    if (!_foreground) _game.setUserPaused(true);
+    if (!_foreground) {
+      _game.setUserPaused(true);
+      if (!_transitioning) unawaited(_persistCheckpoint());
+    }
     _resumeAfterPermission();
     _syncAudio();
   }
@@ -805,6 +983,7 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
   @override
   void dispose() {
     _disposing = true;
+    _checkpointNoticeTimer?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     _preferencesController?.removeListener(_preferencesChanged);
     _game.hudRevision.removeListener(_syncAudio);
@@ -865,18 +1044,68 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
                   valueListenable: _game.hudRevision,
                   builder: (context, revision, child) {
                     final simulation = _game.simulation;
+                    final showCheckpointSaved =
+                        _checkpointSavedVisible &&
+                        !simulation.paused &&
+                        simulation.phase == LevelPhase.playing;
                     return Stack(
                       children: [
-                        if (widget.runReplay == null &&
-                            widget.documentV2 != null &&
-                            widget.documentV2!.channels.isNotEmpty &&
-                            !simulation.paused &&
-                            simulation.phase == LevelPhase.playing)
-                          Positioned(
-                            top: 54,
-                            right: 12,
-                            child: _sensorPrompt(),
+                        Positioned(
+                          top: 54,
+                          left: 12,
+                          right: 12,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              IgnorePointer(
+                                child: AnimatedSwitcher(
+                                  duration: const Duration(milliseconds: 300),
+                                  switchInCurve: Curves.easeOut,
+                                  switchOutCurve: Curves.easeIn,
+                                  child: showCheckpointSaved
+                                      ? Padding(
+                                          key: ValueKey(
+                                            _checkpointSaveRevision,
+                                          ),
+                                          padding: const EdgeInsets.only(
+                                            top: 10,
+                                            bottom: 8,
+                                          ),
+                                          child: Semantics(
+                                            liveRegion: true,
+                                            child: const Text(
+                                              'Checkpoint saved',
+                                              textAlign: TextAlign.center,
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: TextStyle(
+                                                color: Colors.white,
+                                                fontSize: 16,
+                                                height: 1.25,
+                                                fontWeight: FontWeight.w700,
+                                              ),
+                                            ),
+                                          ),
+                                        )
+                                      : const SizedBox.shrink(),
+                                ),
+                              ),
+                              // AnimatedSwitcher keeps the outgoing notice in
+                              // this column until its fade finishes, so sensor
+                              // instructions cannot overlap the fading text.
+                              if (widget.runReplay == null &&
+                                  widget.documentV2 != null &&
+                                  widget.documentV2!.channels.isNotEmpty &&
+                                  !simulation.paused &&
+                                  simulation.phase == LevelPhase.playing)
+                                Align(
+                                  alignment: Alignment.topRight,
+                                  child: _sensorPrompt(),
+                                ),
+                            ],
                           ),
+                        ),
                         Positioned(
                           top: 8,
                           left: 12,
@@ -1020,6 +1249,43 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
                                         color: PaperPalette.ink,
                                       ),
                                     ),
+                                    if (simulation.paused &&
+                                        _checkpointMessage != null)
+                                      SizedBox(
+                                        width: 280,
+                                        child: Column(
+                                          children: [
+                                            Text(
+                                              _checkpointMessage!,
+                                              textAlign: TextAlign.center,
+                                            ),
+                                            if (_checkpointSaveFailed)
+                                              TextButton(
+                                                onPressed:
+                                                    _checkpointSaving ||
+                                                        _transitioning
+                                                    ? null
+                                                    : () => unawaited(
+                                                        _persistCheckpoint(),
+                                                      ),
+                                                child: const Text(
+                                                  'Retry saving checkpoint',
+                                                ),
+                                              ),
+                                            if (_checkpointSaveFailed)
+                                              TextButton(
+                                                onPressed:
+                                                    _checkpointSaving ||
+                                                        _transitioning
+                                                    ? null
+                                                    : _leaveWithoutSaving,
+                                                child: const Text(
+                                                  'Leave without saving',
+                                                ),
+                                              ),
+                                          ],
+                                        ),
+                                      ),
                                     if (widget.documentV2 != null)
                                       Text(
                                         'Local map · ${_game.contentHash.substring(0, 12)}',
@@ -1189,6 +1455,7 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
     final selected = _sensorInput.targetId == view.entity.id;
     final transport = isRideableTransport(view.entity.kind);
     final microphone = GameplaySensorInput.isMicrophone(source);
+    final colourCamera = source == ChannelSource.cameraHue;
     var text = lesson.action;
     var icon = lesson.icon;
     VoidCallback? onTap;
@@ -1210,6 +1477,8 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
                 ? 'Step onto the ferry to begin'
                 : 'Step onto the lift to begin'
           : 'Stand on the gold mark';
+    } else if (colourCamera && !selected) {
+      text = 'Start aiming at the target colour';
     } else if (selected) {
       final state = _sensorInput.signalState;
       final name = _sensorInput.inputName.toLowerCase();
@@ -1283,11 +1552,40 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
         text = lesson.ready;
       }
     }
-    return SensorGameplayHint(
+    final hint = SensorGameplayHint(
       key: const ValueKey('sensor-gameplay-hint'),
       text: text,
       icon: icon,
       onTap: onTap,
+      action: colourCamera && eligible && !ready
+          ? TextButton.icon(
+              key: const ValueKey('aim-colour-camera'),
+              onPressed: _sensorInput.busy
+                  ? null
+                  : () => _toggleColourCamera(view.entity.id),
+              style: TextButton.styleFrom(
+                foregroundColor: PaperPalette.ink,
+                minimumSize: const Size(48, 48),
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+              ),
+              icon: Icon(
+                selected && _sensorInput.running
+                    ? Icons.stop_circle_outlined
+                    : Icons.camera_alt_outlined,
+                size: 18,
+              ),
+              label: Text(
+                _sensorInput.busy
+                    ? 'Starting…'
+                    : selected && _sensorInput.running
+                    ? 'Stop aiming'
+                    : selected &&
+                          (_sensorInput.denied || _sensorInput.unsupported)
+                    ? 'Camera help'
+                    : 'Start aiming',
+              ),
+            )
+          : null,
       showRecalibrate:
           microphone &&
           eligible &&
@@ -1310,6 +1608,29 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
           : const {},
       selectedId: view.entity.id,
       onSelect: _selectMechanism,
+    );
+    final preview = _sensorInput.cameraPreview;
+    // Keep the hint under the same parent while a popup temporarily stops
+    // capture, so mechanism selection retains its pending callback.
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (colourCamera &&
+            eligible &&
+            selected &&
+            !ready &&
+            _sensorInput.running &&
+            preview != null)
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: ColourCameraPreview(
+              key: const ValueKey('colour-camera-preview'),
+              preview: preview,
+            ),
+          ),
+        Flexible(child: hint),
+      ],
     );
   }
 

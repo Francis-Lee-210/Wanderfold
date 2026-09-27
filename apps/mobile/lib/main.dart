@@ -397,8 +397,16 @@ class SwayboundHome extends StatelessWidget {
                               ),
                             ),
                             icon: const Icon(Icons.grid_view),
-                            label: const Text('Play local workshop map'),
+                            label: const Text('Built-in workshop sample'),
                           ),
+                          const Text(
+                            'Included offline demo.',
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: PaperPalette.ink,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
                           TextButton.icon(
                             onPressed: () => Navigator.of(context).push(
                               MaterialPageRoute<void>(
@@ -410,6 +418,13 @@ class SwayboundHome extends StatelessWidget {
                               Icons.confirmation_number_outlined,
                             ),
                             label: const Text('Enter workshop playtest'),
+                          ),
+                          const Text(
+                            'Scan a QR code or enter a test code from the Web editor.',
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: PaperPalette.ink,
+                            ),
                           ),
                           if (kDebugMode)
                             TextButton.icon(

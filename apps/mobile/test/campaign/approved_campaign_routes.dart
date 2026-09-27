@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:journalocracy_mobile/gameplay/input/world_input_frame.dart';
 import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
 import 'package:journalocracy_mobile/gameplay/world/level_simulation.dart';
+import 'package:journalocracy_mobile/gameplay/world/level_checkpoint.dart';
 import 'package:journalocracy_mobile/levels/component_catalogue.dart';
 import 'package:journalocracy_mobile/levels/level_document_v2.dart';
 
@@ -21,16 +22,26 @@ const approvedCampaignIds = [
 /// Authored traversal intentions through ordinary maps and the actual game
 /// loop. No teleportation, direct state edits, or invented mechanism views.
 class ApprovedCampaignRoute {
-  ApprovedCampaignRoute(this.id, {this.origin = WorldInputOrigin.equivalent})
-    : document = LevelDocumentV2.parse(
-        jsonDecode(File('assets/levels/$id.v2.json').readAsStringSync()),
-      ) {
+  ApprovedCampaignRoute(
+    this.id, {
+    this.origin = WorldInputOrigin.equivalent,
+    this.onCheckpoint,
+  }) : document = LevelDocumentV2.parse(
+         jsonDecode(File('assets/levels/$id.v2.json').readAsStringSync()),
+       ) {
     sim = LevelSimulation.fromV2(document);
   }
   final String id;
   final WorldInputOrigin origin;
   final LevelDocumentV2 document;
-  late final LevelSimulation sim;
+  late LevelSimulation sim;
+  final void Function(ApprovedCampaignRoute)? onCheckpoint;
+  void resumeCheckpoint(LevelCheckpoint checkpoint) {
+    sim = LevelSimulation.fromV2(document)..restoreSavedCheckpoint(checkpoint);
+    sim.setPaused(false);
+    _jumpHeld = false;
+  }
+
   bool _jumpHeld = false;
   double get feet => sim.player.y + sim.tuning.playerHalfHeight;
 
@@ -48,7 +59,7 @@ class ApprovedCampaignRoute {
     int confidence = 1000,
   }) {
     final tick = sim.ticks + 1;
-    sim.step(
+    final events = sim.step(
       PlayerInputFrame(
         horizontal: horizontal,
         jumpHeld: jump,
@@ -69,6 +80,7 @@ class ApprovedCampaignRoute {
       }),
     );
     _jumpHeld = jump;
+    if (events.contains(LevelEvent.checkpoint)) onCheckpoint?.call(this);
   }
 
   void walkTo(double x) {

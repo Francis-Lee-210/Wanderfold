@@ -13,6 +13,7 @@ import '../../presentation/paper_palette.dart';
 import '../movement/player_input_frame.dart';
 import '../world/level_geometry.dart';
 import '../world/level_simulation.dart';
+import '../world/level_checkpoint.dart';
 import 'level_paper_scene.dart';
 
 class LevelGame extends FlameGame {
@@ -34,6 +35,7 @@ class LevelGame extends FlameGame {
 
   LevelGame.v2({
     required LevelDocumentV2 document,
+    LevelCheckpoint? checkpoint,
     required this.inputProvider,
     required this.onInputClear,
     required this.worldInputProvider,
@@ -46,6 +48,13 @@ class LevelGame extends FlameGame {
        simulation = LevelSimulation.fromV2(document),
        super(camera: CameraComponent()) {
     _followCamera(snap: true);
+    if (checkpoint != null) {
+      if (runReplay != null) {
+        throw ArgumentError('A replay cannot resume a checkpoint.');
+      }
+      simulation.restoreSavedCheckpoint(checkpoint);
+      _followCamera(snap: true);
+    }
     if (runReplay != null && runReplay!.contentHash != document.contentHash) {
       throw ArgumentError('Replay and map snapshot must match.');
     }

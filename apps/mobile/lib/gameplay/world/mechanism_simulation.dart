@@ -9,6 +9,7 @@ import '../movement/solid_collision_world.dart';
 import 'compass_bridge.dart';
 import 'prism_bridge.dart';
 import 'transport_motion.dart';
+import 'level_checkpoint.dart';
 
 enum RhythmFeedback { none, tooFast, timedOut }
 
@@ -179,6 +180,87 @@ class _State {
     ..lockedAgeMs = lockedAgeMs
     ..transport = transport?.clone()
     ..outputs.addAll(outputs);
+  Map<String, Object?> checkpointData() => {
+    'x': x,
+    'y': y,
+    'distance': distance,
+    'charge': charge,
+    'wobble': wobble,
+    'remaining': remaining,
+    'cooldown': cooldown,
+    'beatAge': beatAge,
+    'progress': progress,
+    'stationGrace': stationGrace,
+    'heldWindValue': heldWindValue,
+    'foldProgress': foldProgress,
+    'bridgeAngle': bridgeAngle,
+    'lockedAgeMs': lockedAgeMs,
+    'gateOpen': gateOpen,
+    'latched': latched,
+    'satisfied': satisfied,
+    'active': active,
+    'enabled': enabled,
+    'blocked': blocked,
+    'materialized': materialized,
+    'beats': beats,
+    'seed': seed,
+    'compassHeadingAngle': compassHeadingAngle,
+    'outputs': Map<String, bool>.of(outputs),
+    'transport': transport?.checkpointData(),
+  };
+
+  factory _State.fromCheckpoint(LevelEntity entity, Object? value) {
+    final row = checkpointMap(value);
+    if (row.length != 26) {
+      throw const FormatException('Invalid mechanism checkpoint.');
+    }
+    final state = _State(entity);
+    state.x = checkpointNumber(row['x']);
+    state.y = checkpointNumber(row['y']);
+    state.distance = checkpointNumber(row['distance']);
+    state.charge = checkpointNumber(row['charge']);
+    state.wobble = checkpointNumber(row['wobble']);
+    state.remaining = checkpointNumber(row['remaining']);
+    state.cooldown = checkpointNumber(row['cooldown']);
+    state.beatAge = checkpointNumber(row['beatAge']);
+    state.progress = checkpointNumber(row['progress']);
+    state.stationGrace = checkpointNumber(row['stationGrace']);
+    state.heldWindValue = checkpointNumber(row['heldWindValue']);
+    state.foldProgress = checkpointNumber(row['foldProgress']);
+    state.bridgeAngle = checkpointNumber(row['bridgeAngle']);
+    state.lockedAgeMs = checkpointNumber(row['lockedAgeMs']);
+    state.gateOpen = checkpointBool(row['gateOpen']);
+    state.latched = checkpointBool(row['latched']);
+    state.satisfied = checkpointBool(row['satisfied']);
+    state.active = checkpointBool(row['active']);
+    state.enabled = checkpointBool(row['enabled']);
+    state.blocked = checkpointBool(row['blocked']);
+    state.materialized = checkpointBool(row['materialized']);
+    state.beats = checkpointInt(row['beats'], 0, 1000000);
+    state.seed = checkpointInt(row['seed'], 0, 2147483647);
+    state.compassHeadingAngle = row['compassHeadingAngle'] == null
+        ? null
+        : checkpointNumber(row['compassHeadingAngle']);
+    final outputs = checkpointMap(row['outputs']);
+    if (outputs.length > 16) {
+      throw const FormatException('Invalid signal outputs.');
+    }
+    for (final entry in outputs.entries) {
+      state.outputs[entry.key] = checkpointBool(entry.value);
+    }
+    if (state.transport == null) {
+      if (row['transport'] != null) {
+        throw const FormatException('Unexpected transport.');
+      }
+    } else {
+      state.transport!.restoreSavedCheckpoint(row['transport']);
+    }
+    // A newly opened sensor session starts a new sequence. Never restore its
+    // old sequence number, live sample, or presentation feedback.
+    state.lastSequence = -1;
+    return state;
+  }
+
   Aabb get bounds => _mechanismBounds(entity, x, y);
   Aabb? get activationBounds => entity.activation == null
       ? null
@@ -835,6 +917,27 @@ class MechanismSimulation {
     right: math.max(a.right, b.right),
     bottom: math.max(a.bottom, b.bottom),
   );
+  Map<String, Object?> exportCheckpoint() => {
+    for (final entry in _checkpoint.entries)
+      entry.key: entry.value.checkpointData(),
+  };
+
+  void importCheckpoint(Map<String, Object?> rows, {required int throughTick}) {
+    if (rows.length != _states.length ||
+        rows.keys.any((id) => !_states.containsKey(id))) {
+      throw const FormatException(
+        'Checkpoint mechanisms do not match this map.',
+      );
+    }
+    final restored = {
+      for (final entity in level.entities)
+        entity.id: _State.fromCheckpoint(entity, rows[entity.id]),
+    };
+    _checkpoint = restored;
+    _lastTick = throughTick;
+    restoreCheckpoint(throughTick: throughTick);
+  }
+
   void captureCheckpoint() {
     _checkpoint = {
       for (final entry in _states.entries) entry.key: entry.value.clone(),

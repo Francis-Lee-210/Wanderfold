@@ -85,15 +85,23 @@ class _LevelRecoveryDialogState extends State<LevelRecoveryDialog> {
 }
 
 class LeaveLevelDialog extends StatelessWidget {
-  const LeaveLevelDialog({super.key});
+  const LeaveLevelDialog({
+    super.key,
+    this.checkpointPersistence = false,
+    this.hasCheckpoint = false,
+  });
+  final bool checkpointPersistence, hasCheckpoint;
 
   @override
   Widget build(BuildContext context) => AlertDialog(
     title: const Text('Leave this level?'),
     scrollable: true,
-    content: const Text(
-      'This run’s checkpoints and mechanism progress will be lost. '
-      'Completed stages stay saved.',
+    content: Text(
+      checkpointPersistence
+          ? hasCheckpoint
+                ? 'Continue later from your last checkpoint. Changes after that checkpoint will be rolled back.'
+                : 'No checkpoint reached yet. Next time this stage starts from the beginning. Completed stages stay saved.'
+          : 'This run’s checkpoints and mechanism progress will be lost. Completed stages stay saved.',
     ),
     actions: [
       TextButton(
@@ -103,7 +111,11 @@ class LeaveLevelDialog extends StatelessWidget {
       ),
       TextButton(
         onPressed: () => Navigator.pop(context, true),
-        child: const Text('Leave level'),
+        child: Text(
+          checkpointPersistence && hasCheckpoint
+              ? 'Save and leave'
+              : 'Leave level',
+        ),
       ),
     ],
   );

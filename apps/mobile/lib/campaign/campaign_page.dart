@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../gameplay/level_screen.dart';
+import '../gameplay/world/level_checkpoint.dart';
 import '../presentation/paper_palette.dart';
 import 'campaign_controller.dart';
 import 'campaign_library.dart';
@@ -66,6 +67,36 @@ class _CampaignPageState extends State<CampaignPage> {
     }
   }
 
+  Future<void> _startOver(OfficialLevel level) async {
+    if (_opening) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Start this stage again?'),
+        scrollable: true,
+        content: const Text(
+          'Clears this stage’s saved checkpoint. Completed stages and best results stay saved.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Start from beginning'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    setState(() => _opening = true);
+    final saved = await widget.controller.saveCheckpoint(level, null);
+    if (!mounted) return;
+    setState(() => _opening = false);
+    if (saved) await _open(level);
+  }
+
   Future<void> _guide(OfficialLevel level) async {
     final start = await showCampaignStageGuide(
       context,
@@ -122,7 +153,7 @@ class _CampaignPageState extends State<CampaignPage> {
         title: const Text('Start a new journey?'),
         scrollable: true,
         content: const Text(
-          'Reset cleared stages and best results on this device. Your settings, workshop maps and playtest reports are kept.',
+          'Reset cleared stages, saved checkpoints and best results on this device. Your settings, workshop maps and playtest reports are kept.',
         ),
         actions: [
           TextButton(
@@ -470,6 +501,14 @@ class _CampaignPageState extends State<CampaignPage> {
               ),
             ),
           ),
+          if (widget.controller.resumeFor(selected) != null)
+            IconButton(
+              tooltip: 'Start from beginning',
+              onPressed: unlocked && !_opening
+                  ? () => _startOver(selected)
+                  : null,
+              icon: const Icon(Icons.restart_alt),
+            ),
           const SizedBox(width: 12),
           FilledButton.icon(
             key: const ValueKey('campaign-start'),
@@ -486,6 +525,8 @@ class _CampaignPageState extends State<CampaignPage> {
             label: Text(
               !unlocked
                   ? 'Stage locked'
+                  : widget.controller.resumeFor(selected) != null
+                  ? 'Continue stage'
                   : cleared
                   ? 'Play again'
                   : 'Start stage',
@@ -546,9 +587,32 @@ Future<void> openOfficialLevel(
   bool replace = false,
 }) async {
   if (!controller.canPlay(level)) return;
+  final checkpoint = controller.resumeFor(level);
+  final warning = controller.resumeWarnings[level.id];
+  if (warning != null) {
+    await showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Checkpoint unavailable'),
+        content: Text(warning),
+        scrollable: true,
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('OK'),
+          ),
+        ],
+      ),
+    );
+    if (!context.mounted) return;
+  }
   controller.enter(level);
   final route = MaterialPageRoute<void>(
-    builder: (_) => _CampaignPlayPage(level: level, controller: controller),
+    builder: (_) => _CampaignPlayPage(
+      level: level,
+      controller: controller,
+      checkpoint: checkpoint,
+    ),
   );
   if (replace) {
     await Navigator.of(context).pushReplacement(route);
@@ -558,7 +622,12 @@ Future<void> openOfficialLevel(
 }
 
 class _CampaignPlayPage extends StatefulWidget {
-  const _CampaignPlayPage({required this.level, required this.controller});
+  const _CampaignPlayPage({
+    required this.level,
+    required this.controller,
+    this.checkpoint,
+  });
+  final LevelCheckpoint? checkpoint;
   final OfficialLevel level;
   final CampaignController controller;
   @override
@@ -575,6 +644,9 @@ class _CampaignPlayPageState extends State<_CampaignPlayPage> {
       return LevelScreen.v2(
         key: ValueKey(widget.level.id),
         document: widget.level.document,
+        initialCheckpoint: widget.checkpoint,
+        onSaveCheckpoint: (checkpoint) =>
+            widget.controller.saveCheckpoint(widget.level, checkpoint),
         title: widget.level.title,
         instructions: widget.level.briefing,
         exitLabel: 'Return to journey',

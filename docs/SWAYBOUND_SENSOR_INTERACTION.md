@@ -83,7 +83,9 @@ cord, while a bridge can make the route itself respond without another door.
 
 The phone uses one short yellow instruction at the upper right for every level.
 Standing on an eligible mark or boarding a carrier starts already authorized
-input. First access is requested by tapping that same hint; calibration and
+input, except colour lenses: **Start aiming** explicitly opens their camera.
+First access is requested through that action for colour, or the same hint for
+other sources; calibration and
 unavailable/denied input appear there too. There is no **Equivalent controls**,
 **Touch controls**, or **Open… controls** route in ordinary mobile play. Those
 adapters remain available to authors in the Web editor, and the retained station
@@ -94,7 +96,8 @@ heading, microphone, camera, proximity, ambient light, pressure and region sourc
 It addresses samples to that object rather than broadcasting to another mechanism
 using the same channel. Leaving the mark/deck, pause, focus loss, death, retry or a
 permanent latch releases capture. Re-entering an unfinished mark in active play
-starts available input again. Timed stability bridges and proximity wards retain
+starts available input again, except colour aiming, which requires a fresh tap.
+Timed stability bridges and proximity wards retain
 their authored lifetimes; becoming active does not make them permanent latches.
 
 Microphone actions calibrate two seconds of quiet background before counting
@@ -103,6 +106,16 @@ the capture owner fully closes. Camera colour uses the rear camera's central
 image area; shade needs a lit reference before a dark image can count. Camera
 and microphone results apply directly in the running world. Missing or unreliable
 input cannot count as silence, darkness, a completed hold or a substitute value.
+
+Colour aiming displays a 72-pixel circular live preview to the left of the hint.
+It uses the same rear-camera session that supplies colour samples, with no second
+capture or saved photos/video. A white box marks the central half-frame used by
+colour extraction; the preview retains camera orientation and aspect ratio.
+**Stop aiming** releases capture, as do a permanent colour latch, leaving the mark,
+changing mechanisms, pause, route exit or backgrounding. Permission alerts may
+finish the user's current explicit start; returning from an actual background
+requires Continue and a new Start aiming tap. See the
+[colour-camera evidence](evidence/2026-09-27-colour-camera-preview/README.md).
 
 Pressure uses real environmental readings against the map's fixed ballast;
 stepping off the mark stops the island. It does not track small hand-height

@@ -384,8 +384,11 @@ void main() {
     await store.write(p);
     p = p.completed(library.byId('sway-channel'), campaignRun());
     await store.write(p);
-    final latest = File(
-      '${store.directory.path}/progress-${p.generation % 2}.json',
+    // The second successful write uses slot 1, regardless of generation parity.
+    final latest = File('${store.directory.path}/progress-1.json');
+    expect(
+      CampaignProgress.decode(await latest.readAsString()).generation,
+      p.generation,
     );
     await latest.writeAsString('interrupted file');
     final recovered = await store.read();
