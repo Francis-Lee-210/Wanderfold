@@ -1,0 +1,23 @@
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const root=new URL('../../',import.meta.url);
+const source=new URL('art/glowworm-cavern/production/',root);
+const manifestText=readFileSync(new URL('manifest.json',source));
+const manifest=JSON.parse(manifestText);
+const check=process.argv.includes('--check');
+const targets=['apps/mobile/assets/art/glowworm/','apps/web/public/art/glowworm/'];
+function output(path,bytes){if(check){if(!readFileSync(path).equals(bytes))throw Error(`Stale asset: ${path}`);}else writeFileSync(path,bytes);}
+for(const target of targets){
+ const dir=new URL(target,root);if(!check)mkdirSync(dir,{recursive:true});
+ for(const [id,f] of Object.entries(manifest.files)){
+  const bytes=readFileSync(new URL('masters/'+f.file,source));
+  if(createHash('sha256').update(bytes).digest('hex')!==f.sha256 || bytes.readUInt32BE(16)!==f.width || bytes.readUInt32BE(20)!==f.height)throw Error(`Changed master: ${id}`);
+  output(new URL(f.file,dir),bytes);
+ }
+ output(new URL('manifest.json',dir),manifestText);
+}
+for(const [id,s] of Object.entries(manifest.sprites)){
+ const f=manifest.files[s.asset], [x,y,w,h]=s.rect;
+ if(!f || [x,y,w,h].some(v=>!Number.isInteger(v))||x<0||y<0||w<1||h<1||x+w>f.width||y+h>f.height)throw Error(`Invalid source rectangle ${id}`);
+}
+console.log(`${check?'Checked':'Exported'} ${Object.keys(manifest.files).length} gouache images and ${Object.keys(manifest.sprites).length} sprite rectangles to both clients.`);
