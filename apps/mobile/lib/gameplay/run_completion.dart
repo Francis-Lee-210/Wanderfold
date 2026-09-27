@@ -7,6 +7,39 @@ enum MovementInputMode { touch, keyboard, tapHold, replay }
 /// Records input delivered during play, including its real adapter origin.
 /// It contains no device identifiers, physical coordinates or raw media.
 class RunInputUsage {
+  RunInputUsage();
+  factory RunInputUsage.fromModes(Iterable<String> modes) {
+    final usage = RunInputUsage();
+    final allowed = {
+      for (final mode in MovementInputMode.values) 'movement:${mode.name}',
+      for (final source in ChannelSource.values)
+        for (final origin in WorldInputOrigin.values)
+          '${source.name}:${origin.name}',
+    };
+    final values = modes.toList();
+    if (values.length > allowed.length ||
+        values.toSet().length != values.length ||
+        values.any((value) => !allowed.contains(value))) {
+      throw const FormatException('Invalid checkpoint input modes.');
+    }
+    for (final mode in MovementInputMode.values) {
+      if (values.contains('movement:${mode.name}')) usage._movement.add(mode);
+    }
+    for (final source in ChannelSource.values) {
+      for (final origin in WorldInputOrigin.values) {
+        if (values.contains('${source.name}:${origin.name}')) {
+          (usage._world[source] ??= {}).add(origin);
+        }
+      }
+    }
+    return usage;
+  }
+  List<String> get modes => <String>[
+    for (final mode in _movement) 'movement:${mode.name}',
+    for (final entry in _world.entries)
+      for (final origin in entry.value) '${entry.key.name}:${origin.name}',
+  ]..sort();
+
   final Set<MovementInputMode> _movement = {};
   final Map<ChannelSource, Set<WorldInputOrigin>> _world = {};
   void include(RunInputUsage other) {

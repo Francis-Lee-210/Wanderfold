@@ -9,6 +9,7 @@ import '../../levels/level_document_v1.dart' show LevelFormatException;
 import 'level_geometry.dart';
 import 'mechanism_simulation.dart';
 import 'transport_motion.dart';
+import 'level_checkpoint.dart';
 
 enum LevelPhase { playing, respawning, completed }
 
@@ -69,6 +70,7 @@ class LevelSimulation {
   int _deaths = 0;
   double _respawnTime = 0;
   final Set<int> _visitedCheckpoints = {};
+  int? _lastCheckpoint;
   Set<String> _openGates = {};
   Set<String> _successfulMechanisms = {};
   Set<String> _currentOpenGates() => {
@@ -112,6 +114,7 @@ class LevelSimulation {
   int get deaths => _deaths;
   bool get awaitingGoalLanding => _goalTouched && _phase == LevelPhase.playing;
   bool isCheckpointVisited(int index) => _visitedCheckpoints.contains(index);
+  bool get hasCheckpoint => _visitedCheckpoints.isNotEmpty;
   double get elapsedSeconds => _ticks * tuning.fixedStep;
   MechanismView? get riddenTransport =>
       _phase == LevelPhase.playing && !awaitingGoalLanding
@@ -160,12 +163,7 @@ class LevelSimulation {
     if (_phase == LevelPhase.respawning) {
       _respawnTime -= tuning.fixedStep;
       if (_respawnTime > 1e-12) return const [];
-      _player = _respawn;
-      _attempts++;
-      _phase = LevelPhase.playing;
-      mechanisms?.restoreCheckpoint(throughTick: _ticks);
-      _openGates = _currentOpenGates();
-      _successfulMechanisms = _currentSuccessfulMechanisms();
+      _restoreCheckpoint();
       return const [LevelEvent.respawned];
     }
     final settlingAtGoal = awaitingGoalLanding;
@@ -239,11 +237,57 @@ class LevelSimulation {
           x: (checkpoint.left + checkpoint.right) / 2,
           y: checkpoint.bottom - tuning.playerHalfHeight,
         );
+        _lastCheckpoint = index;
         mechanisms?.captureCheckpoint();
         events.add(LevelEvent.checkpoint);
       }
     }
     return events;
+  }
+
+  LevelCheckpoint? exportCheckpoint({Iterable<String> inputModes = const []}) {
+    final world = mechanisms;
+    if (_lastCheckpoint == null ||
+        world == null ||
+        _phase == LevelPhase.completed) {
+      return null;
+    }
+    return LevelCheckpoint.decode({
+      'version': LevelCheckpoint.formatVersion,
+      'rules': LevelCheckpoint.rulesVersion,
+      'contentHash': world.level.contentHash,
+      'checkpoint': _lastCheckpoint,
+      'visited': _visitedCheckpoints.toList()..sort(),
+      'ticks': _ticks,
+      'attempts': _attempts,
+      'deaths': _deaths,
+      'mechanisms': world.exportCheckpoint(),
+      'inputModes': inputModes.toList(),
+    });
+  }
+
+  /// Restore into a fresh simulation. The world is paused until the player
+  /// explicitly continues; returning counts an attempt, never a death.
+  void restoreSavedCheckpoint(LevelCheckpoint saved) {
+    if (_ticks != 0 ||
+        mechanisms == null ||
+        saved.contentHash != mechanisms!.level.contentHash ||
+        saved.visited.any((index) => index >= geometry.checkpoints.length)) {
+      throw const FormatException('Checkpoint does not match this level.');
+    }
+    mechanisms!.importCheckpoint(saved.mechanisms, throughTick: saved.ticks);
+    final marker = geometry.checkpoints[saved.checkpoint];
+    _respawn = PlayerKinematicState(
+      x: (marker.left + marker.right) / 2,
+      y: marker.bottom - tuning.playerHalfHeight,
+    );
+    _lastCheckpoint = saved.checkpoint;
+    _visitedCheckpoints.addAll(saved.visited);
+    _ticks = saved.ticks;
+    _attempts = saved.attempts;
+    _deaths = saved.deaths;
+    _restoreCheckpoint();
+    _paused = true;
   }
 
   void clearInput() {
@@ -262,12 +306,34 @@ class LevelSimulation {
     _paused = value;
   }
 
+  /// A voluntary return restores the saved world, not just the player anchor.
+  /// It counts another attempt without inventing a death or resetting run time.
+  /// The caller retains pause ownership while capture is being closed.
+  bool returnToCheckpoint() {
+    if (!hasCheckpoint || _phase == LevelPhase.completed) return false;
+    clearInput();
+    _restoreCheckpoint();
+    return true;
+  }
+
+  void _restoreCheckpoint() {
+    _player = _respawn;
+    _attempts++;
+    _phase = LevelPhase.playing;
+    _goalTouched = false;
+    _respawnTime = 0;
+    mechanisms?.restoreCheckpoint(throughTick: _ticks);
+    _openGates = _currentOpenGates();
+    _successfulMechanisms = _currentSuccessfulMechanisms();
+  }
+
   /// Manual retry restarts the room, clears checkpoints, and counts an attempt.
   void restart() {
     clearInput();
     _respawn = geometry.spawn;
     _player = geometry.spawn;
     _visitedCheckpoints.clear();
+    _lastCheckpoint = null;
     _goalTouched = false;
     _phase = LevelPhase.playing;
     _paused = false;

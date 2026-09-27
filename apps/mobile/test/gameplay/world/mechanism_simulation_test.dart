@@ -352,6 +352,61 @@ void main() {
     }
     expect(simulation.view('rhythm').progress, 0);
   });
+  test('rhythm feedback distinguishes early beats, timeout and lost input', () {
+    final simulation = engine(
+      V2Room()..add(
+        ComponentKind.rhythmLock,
+        'rhythm',
+        6,
+        12,
+        parameters: {'beats': 3, 'intervalMs': 500, 'toleranceMs': 200},
+      ),
+    );
+    var tick = 0;
+    void step({bool beat = false, bool missing = false}) {
+      tick++;
+      advance(
+        simulation,
+        tick,
+        missing
+            ? WorldInputFrame.empty
+            : frame(
+                tick,
+                ChannelSource.audioPulse,
+                beat ? 1 : 0,
+                sequence: tick,
+              ),
+      );
+    }
+
+    void wait(int ticks) {
+      for (var i = 0; i < ticks; i++) {
+        step();
+      }
+    }
+
+    step(beat: true);
+    wait(29);
+    step(beat: true); // 250 ms: too early, but starts a new attempt.
+    expect(simulation.view('rhythm').beats, 1);
+    expect(simulation.view('rhythm').rhythmFeedback, RhythmFeedback.tooFast);
+    wait(59);
+    step(beat: true); // 500 ms: valid progress replaces the error at once.
+    expect(simulation.view('rhythm').beats, 2);
+    expect(simulation.view('rhythm').rhythmFeedback, RhythmFeedback.none);
+    wait(85);
+    expect(simulation.view('rhythm').beats, 0);
+    expect(simulation.view('rhythm').rhythmFeedback, RhythmFeedback.timedOut);
+    wait(145);
+    expect(simulation.view('rhythm').rhythmFeedback, RhythmFeedback.none);
+    step(beat: true);
+    step(missing: true);
+    expect(simulation.view('rhythm').beats, 0);
+    expect(simulation.view('rhythm').rhythmFeedback, RhythmFeedback.none);
+    wait(100);
+    expect(simulation.view('rhythm').rhythmFeedback, RhythmFeedback.none);
+  });
+
   test('platforms carry riders continuously, freeze on missing input, and stop before crushing them', () {
     final room = V2Room()
       ..add(
@@ -584,6 +639,86 @@ void main() {
     );
     expect(simulation.mechanisms!.view('gate').active, isFalse);
   });
+  test('voluntary checkpoint return restores saved mechanisms and rejects old input', () {
+    final room = V2Room()
+      ..add(ComponentKind.checkpoint, 'rest', 5, 16)
+      ..add(
+        ComponentKind.resonanceSwitch,
+        'switch',
+        10,
+        13,
+        parameters: {'cooldownMs': 100},
+      )
+      ..add(ComponentKind.gate, 'gate', 20, 14)
+      ..link('switch', 'pulse', 'gate', 'toggle');
+    final sim = LevelSimulation.fromV2(room.level);
+    expect(sim.returnToCheckpoint(), isFalse);
+    expect(sim.attempts, 1);
+    sim.step(
+      PlayerInputFrame.idle,
+      worldInput: frame(1, ChannelSource.motionPulse, 1, sequence: 1),
+    );
+    for (var i = 0; i < 120 && sim.player.x < 230; i++) {
+      sim.step(const PlayerInputFrame(horizontal: 1));
+    }
+    expect(sim.hasCheckpoint, isTrue);
+    final old = frame(sim.ticks + 1, ChannelSource.motionPulse, 1, sequence: 2);
+    sim.step(PlayerInputFrame.idle, worldInput: old);
+    expect(sim.mechanisms!.view('gate').active, isFalse);
+    sim.setPaused(true);
+    final ticks = sim.ticks;
+    expect(sim.returnToCheckpoint(), isTrue);
+    expect(sim.paused, isTrue);
+    expect(sim.ticks, ticks);
+    expect(sim.attempts, 2);
+    expect(sim.deaths, 0);
+    expect(sim.isCheckpointVisited(0), isTrue);
+    expect(sim.player.x, 176);
+    expect(sim.player.velocityX, 0);
+    expect(sim.player.velocityY, 0);
+    expect(sim.mechanisms!.view('gate').active, isTrue);
+    sim.setPaused(false);
+    sim.step(PlayerInputFrame.idle, worldInput: old);
+    expect(sim.mechanisms!.view('gate').active, isTrue);
+    sim.step(
+      PlayerInputFrame.idle,
+      worldInput: frame(
+        sim.ticks + 1,
+        ChannelSource.motionPulse,
+        1,
+        sequence: 3,
+      ),
+    );
+    expect(sim.mechanisms!.view('gate').active, isFalse);
+    sim.restart();
+    expect(sim.hasCheckpoint, isFalse);
+    expect(sim.player.x, 80);
+    expect(sim.attempts, 3);
+  });
+
+  test('return uses the most recently reached checkpoint and cannot undo completion', () {
+    final room = V2Room()
+      ..add(ComponentKind.checkpoint, 'first', 4, 16)
+      ..add(ComponentKind.checkpoint, 'second', 8, 16);
+    final sim = LevelSimulation.fromV2(room.level);
+    for (var i = 0; i < 240 && sim.player.x < 320; i++) {
+      sim.step(const PlayerInputFrame(horizontal: 1));
+    }
+    expect(sim.isCheckpointVisited(0), isTrue);
+    expect(sim.isCheckpointVisited(1), isTrue);
+    expect(sim.returnToCheckpoint(), isTrue);
+    expect(sim.player.x, 272);
+    for (var i = 0; i < 600 && sim.phase != LevelPhase.completed; i++) {
+      sim.step(const PlayerInputFrame(horizontal: 1));
+    }
+    expect(sim.phase, LevelPhase.completed);
+    final position = sim.player;
+    final attempts = sim.attempts;
+    expect(sim.returnToCheckpoint(), isFalse);
+    expect(sim.player, same(position));
+    expect(sim.attempts, attempts);
+  });
+
   test('the exact browser-authored V2 map completes deterministically in the shared mobile simulation', () {
     final level = LevelDocumentV2.parse(
       jsonDecode(

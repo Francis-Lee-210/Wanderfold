@@ -18,7 +18,7 @@ class ResultQueue extends ChangeNotifier {
   Future<void> _writes = Future.value();
   final Map<String, String> _messages = {};
   bool _sending = false;
-  bool _disposed = false;
+  bool _disposed = false, _foreground = true;
   String? lastError;
   int get pendingCount => _state.pending.length;
   bool get sending => _sending;
@@ -109,14 +109,20 @@ class ResultQueue extends ChangeNotifier {
       ].take(ResultQueueState.maxEntries).toList(),
     );
   });
+  // Pausing blocks new requests; an in-flight request may still save its receipt.
+  void setForeground(bool value) {
+    _foreground = value;
+  }
+
   Future<void> sendPending() async {
-    if (_sending || _disposed) return;
+    if (_sending || _disposed || !_foreground) return;
     _sending = true;
     lastError = null;
     _notify();
     try {
       await _writes;
       for (final entry in List<PendingCompletion>.of(_state.pending)) {
+        if (_disposed || !_foreground) break;
         final id = entry.report.id;
         try {
           if (!entry.expiresAt.isAfter(clock())) {

@@ -182,7 +182,7 @@ void main() {
                   find.byWidgetPredicate(
                     (widget) =>
                         widget is IconButton &&
-                        widget.tooltip == 'Restart level',
+                        widget.tooltip == 'Restart options',
                   ),
                 )
                 .onPressed,

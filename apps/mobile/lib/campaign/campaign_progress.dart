@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:crypto/crypto.dart';
 
 import '../gameplay/run_completion.dart';
+import '../gameplay/world/level_checkpoint.dart';
 import '../levels/component_catalogue.dart';
 import '../gameplay/input/world_input_frame.dart';
 import '../levels/level_json.dart';
@@ -37,11 +38,22 @@ class CampaignProgress {
     this.generation = 0,
     this.lastStage,
     Iterable<ClearedStage> cleared = const [],
-  }) : cleared = Map.unmodifiable({for (final e in cleared) e.id: e});
+    Map<String, LevelCheckpoint> resumes = const {},
+    Iterable<String> changedRuns = const [],
+    Iterable<String> invalidResumes = const [],
+  }) : cleared = Map.unmodifiable({for (final e in cleared) e.id: e}),
+       resumes = Map.unmodifiable(resumes),
+       changedRuns = Set.unmodifiable(changedRuns),
+       invalidResumes = Set.unmodifiable(invalidResumes);
   final int generation;
   final String? lastStage;
   final Map<String, ClearedStage> cleared;
-  static const maxBytes = 131072;
+  final Map<String, LevelCheckpoint> resumes;
+  // Session-only tombstones prevent a delayed reload reviving a completed or
+  // explicitly restarted run. They are not part of the disk format.
+  final Set<String> changedRuns, invalidResumes;
+  static const schemaVersion = 2;
+  static const maxBytes = 2097152;
   bool unlocked(CampaignLibrary library, OfficialLevel level) {
     if (level.laboratory || cleared.containsKey(level.id)) return true;
     final story = library.story;
@@ -51,6 +63,13 @@ class CampaignProgress {
   }
 
   OfficialLevel suggested(CampaignLibrary library) {
+    for (final level in library.levels) {
+      if (level.id == lastStage &&
+          resumes.containsKey(level.id) &&
+          unlocked(library, level)) {
+        return level;
+      }
+    }
     for (final level in library.story) {
       if (!cleared.containsKey(level.id) && unlocked(library, level)) {
         return level;
@@ -66,7 +85,22 @@ class CampaignProgress {
     generation: generation + 1,
     lastStage: id,
     cleared: cleared.values,
+    resumes: resumes,
+    changedRuns: changedRuns,
+    invalidResumes: invalidResumes,
   );
+
+  CampaignProgress checkpointSaved(String id, LevelCheckpoint? checkpoint) =>
+      CampaignProgress(
+        generation: generation + 1,
+        lastStage: lastStage,
+        cleared: cleared.values,
+        resumes: {...resumes}
+          ..remove(id)
+          ..addAll({id: ?checkpoint}),
+        changedRuns: {...changedRuns, id},
+        invalidResumes: {...invalidResumes}..remove(id),
+      );
   CampaignProgress completed(OfficialLevel level, RunCompletion run) {
     if (run.attempts < 1 ||
         run.attempts > 1000000 ||
@@ -98,6 +132,9 @@ class CampaignProgress {
       generation: generation + 1,
       lastStage: level.id,
       cleared: updated.values,
+      resumes: {...resumes}..remove(level.id),
+      changedRuns: {...changedRuns, level.id},
+      invalidResumes: {...invalidResumes}..remove(level.id),
     );
   }
 
@@ -127,16 +164,30 @@ class CampaignProgress {
       generation: math.max(generation, session.generation) + 1,
       lastStage: session.lastStage ?? lastStage,
       cleared: merged.values,
+      resumes: {...resumes}
+        ..removeWhere((id, _) => session.changedRuns.contains(id))
+        ..addAll({
+          for (final id in session.changedRuns)
+            if (session.resumes[id] case final LevelCheckpoint checkpoint)
+              id: checkpoint,
+        }),
+      changedRuns: session.changedRuns,
+      invalidResumes: {...invalidResumes, ...session.invalidResumes}
+        ..removeAll(session.changedRuns),
     );
   }
 
   String encode() {
     final rows = cleared.values.toList()..sort((a, b) => a.id.compareTo(b.id));
     final body = {
-      'schemaVersion': 1,
+      'schemaVersion': schemaVersion,
       'generation': generation,
       'lastStage': lastStage,
       'cleared': rows.map((e) => e.toJson()).toList(),
+      'resumes': {
+        for (final id in resumes.keys.toList()..sort())
+          id: resumes[id]!.toJson(),
+      },
     };
     final text = jsonEncode({
       ...body,
@@ -155,8 +206,8 @@ class CampaignProgress {
     if (utf8.encode(text).length > maxBytes) throw invalid;
     final row = jsonDecode(text);
     if (row is! Map<String, dynamic> ||
-        row.length != 5 ||
-        row['schemaVersion'] != 1 ||
+        ![1, schemaVersion].contains(row['schemaVersion']) ||
+        row.length != (row['schemaVersion'] == 1 ? 5 : 6) ||
         row['generation'] is! int ||
         (row['generation'] as int) < 0 ||
         (row['generation'] as int) > 9007199254740000 ||
@@ -211,10 +262,27 @@ class CampaignProgress {
         ),
       );
     }
+    final resumes = <String, LevelCheckpoint>{};
+    final invalidResumes = <String>{};
+    if (row['schemaVersion'] == schemaVersion) {
+      final savedRuns = checkpointMap(row['resumes']);
+      if (savedRuns.length > 64 || savedRuns.keys.any((key) => !id(key))) {
+        throw invalid;
+      }
+      for (final entry in savedRuns.entries) {
+        try {
+          resumes[entry.key] = LevelCheckpoint.decode(entry.value);
+        } on FormatException {
+          invalidResumes.add(entry.key);
+        }
+      }
+    }
     return CampaignProgress(
       generation: row['generation'] as int,
       lastStage: row['lastStage'] as String?,
       cleared: records,
+      resumes: resumes,
+      invalidResumes: invalidResumes,
     );
   }
 }

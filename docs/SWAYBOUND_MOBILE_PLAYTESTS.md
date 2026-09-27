@@ -22,7 +22,21 @@ A completion event produces one immutable report and cryptographic UUID. Renderi
 
 The report is written to application-support storage before any HTTP submission. An exact matching server acknowledgement is required before the pending entry becomes an accepted history record. A lost response or failed acknowledgement write retains the same report for an idempotent retry. The UI separates **Light restored**, **Saved on this device** and **Received by the local workshop**. If initial persistence fails, the completed page disables normal exit/restart until retry succeeds or the player explicitly chooses **Leave without saving result**.
 
-`PlaytestServices` owns one queue per app isolate and restores it on debug-app startup. Failed sends retry after 5, 15, 30 and at most 60 seconds while foregrounded. Backgrounding cancels scheduled retries; returning to foreground or pressing Retry can start another attempt. Already in-flight bounded requests may finish. Navigation does not create another writer. A failed queue open preserves files and leaves bundled gameplay available; the workshop offers a retry.
+`PlaytestServices` owns one queue per app isolate and restores it on app startup.
+Failed sends retry after 5, 15, 30 and at most 60 seconds while foregrounded.
+Backgrounding cancels scheduled retries and stops a batch before its next entry.
+The queue checks foreground/disposal state at send entry and again before each
+result, including after waiting for local writes. Direct Retry calls obey the
+same gate. Queue initialization receives the latest foreground state before
+being exposed to callers.
+
+Already in-flight bounded requests may finish and persist their acceptance or
+rejection. Lost replies or failed receipt writes retain the original result ID
+and payload for an idempotent retry. Remaining results stay saved locally;
+returning to foreground resumes them without starting a second sender while
+one is active. Navigation does not create another writer. A failed queue open
+preserves files and leaves bundled gameplay available; the workshop offers a
+retry. See [foreground queue regression evidence](evidence/2026-09-27-playtest-foreground/README.md).
 
 Expired results and permanent server rejection become local history records, retaining the completion without its result grant. They are never submitted through a new session. The API has no post-expiry grace period. The local history is bounded to the latest 32 completed delivery records, with eight shown in the entry page; the pending queue holds at most 32. These remain client-reported passes, not trusted ranking or anti-cheat proof.
 

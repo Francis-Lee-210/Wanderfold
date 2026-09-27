@@ -1,5 +1,8 @@
 import 'dart:async';
 
+import 'package:camera/camera.dart';
+import 'package:flutter/foundation.dart';
+
 import 'package:swaybound_sensors/swaybound_sensors.dart';
 
 import '../../levels/component_catalogue.dart';
@@ -33,6 +36,13 @@ class GameplaySensorInput {
   bool get selected => targetId != null;
   bool get failed => _failure != null;
   bool get running => _session?.running ?? false;
+
+  /// Read-only presentation of the camera already owned by this session.
+  ValueListenable<CameraController?>? get cameraPreview =>
+      switch (_session?.device) {
+        MediaSensorDevice device => device.preview,
+        _ => null,
+      };
   SensorSignal? get signal => source == null ? null : _session?.signal(source!);
   SensorSignalState get signalState =>
       _blockedState ?? signal?.state ?? SensorSignalState.idle;

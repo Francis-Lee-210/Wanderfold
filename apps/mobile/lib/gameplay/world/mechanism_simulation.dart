@@ -9,6 +9,9 @@ import '../movement/solid_collision_world.dart';
 import 'compass_bridge.dart';
 import 'prism_bridge.dart';
 import 'transport_motion.dart';
+import 'level_checkpoint.dart';
+
+enum RhythmFeedback { none, tooFast, timedOut }
 
 class MechanismView {
   const MechanismView({
@@ -25,6 +28,7 @@ class MechanismView {
     this.remainingMs = 0,
     this.beats = 0,
     this.beatAgeMs = 0,
+    this.rhythmFeedback = RhythmFeedback.none,
     this.materialized = false,
     this.foldProgress = 0,
     this.locked = false,
@@ -52,6 +56,7 @@ class MechanismView {
   final double remainingMs;
   final int beats;
   final double beatAgeMs;
+  final RhythmFeedback rhythmFeedback;
   final bool materialized;
 
   /// Folding bridge pose: zero is upright, one is horizontal.
@@ -123,6 +128,8 @@ class _State {
   double cooldown = 0;
   double beatAge = 0;
   int beats = 0;
+  RhythmFeedback rhythmFeedback = RhythmFeedback.none;
+  double rhythmFeedbackMs = 0;
   int lastSequence = -1;
   int seed;
   bool gateOpen;
@@ -152,6 +159,8 @@ class _State {
     ..cooldown = cooldown
     ..beatAge = beatAge
     ..beats = beats
+    ..rhythmFeedback = rhythmFeedback
+    ..rhythmFeedbackMs = rhythmFeedbackMs
     ..lastSequence = lastSequence
     ..seed = seed
     ..gateOpen = gateOpen
@@ -171,6 +180,87 @@ class _State {
     ..lockedAgeMs = lockedAgeMs
     ..transport = transport?.clone()
     ..outputs.addAll(outputs);
+  Map<String, Object?> checkpointData() => {
+    'x': x,
+    'y': y,
+    'distance': distance,
+    'charge': charge,
+    'wobble': wobble,
+    'remaining': remaining,
+    'cooldown': cooldown,
+    'beatAge': beatAge,
+    'progress': progress,
+    'stationGrace': stationGrace,
+    'heldWindValue': heldWindValue,
+    'foldProgress': foldProgress,
+    'bridgeAngle': bridgeAngle,
+    'lockedAgeMs': lockedAgeMs,
+    'gateOpen': gateOpen,
+    'latched': latched,
+    'satisfied': satisfied,
+    'active': active,
+    'enabled': enabled,
+    'blocked': blocked,
+    'materialized': materialized,
+    'beats': beats,
+    'seed': seed,
+    'compassHeadingAngle': compassHeadingAngle,
+    'outputs': Map<String, bool>.of(outputs),
+    'transport': transport?.checkpointData(),
+  };
+
+  factory _State.fromCheckpoint(LevelEntity entity, Object? value) {
+    final row = checkpointMap(value);
+    if (row.length != 26) {
+      throw const FormatException('Invalid mechanism checkpoint.');
+    }
+    final state = _State(entity);
+    state.x = checkpointNumber(row['x']);
+    state.y = checkpointNumber(row['y']);
+    state.distance = checkpointNumber(row['distance']);
+    state.charge = checkpointNumber(row['charge']);
+    state.wobble = checkpointNumber(row['wobble']);
+    state.remaining = checkpointNumber(row['remaining']);
+    state.cooldown = checkpointNumber(row['cooldown']);
+    state.beatAge = checkpointNumber(row['beatAge']);
+    state.progress = checkpointNumber(row['progress']);
+    state.stationGrace = checkpointNumber(row['stationGrace']);
+    state.heldWindValue = checkpointNumber(row['heldWindValue']);
+    state.foldProgress = checkpointNumber(row['foldProgress']);
+    state.bridgeAngle = checkpointNumber(row['bridgeAngle']);
+    state.lockedAgeMs = checkpointNumber(row['lockedAgeMs']);
+    state.gateOpen = checkpointBool(row['gateOpen']);
+    state.latched = checkpointBool(row['latched']);
+    state.satisfied = checkpointBool(row['satisfied']);
+    state.active = checkpointBool(row['active']);
+    state.enabled = checkpointBool(row['enabled']);
+    state.blocked = checkpointBool(row['blocked']);
+    state.materialized = checkpointBool(row['materialized']);
+    state.beats = checkpointInt(row['beats'], 0, 1000000);
+    state.seed = checkpointInt(row['seed'], 0, 2147483647);
+    state.compassHeadingAngle = row['compassHeadingAngle'] == null
+        ? null
+        : checkpointNumber(row['compassHeadingAngle']);
+    final outputs = checkpointMap(row['outputs']);
+    if (outputs.length > 16) {
+      throw const FormatException('Invalid signal outputs.');
+    }
+    for (final entry in outputs.entries) {
+      state.outputs[entry.key] = checkpointBool(entry.value);
+    }
+    if (state.transport == null) {
+      if (row['transport'] != null) {
+        throw const FormatException('Unexpected transport.');
+      }
+    } else {
+      state.transport!.restoreSavedCheckpoint(row['transport']);
+    }
+    // A newly opened sensor session starts a new sequence. Never restore its
+    // old sequence number, live sample, or presentation feedback.
+    state.lastSequence = -1;
+    return state;
+  }
+
   Aabb get bounds => _mechanismBounds(entity, x, y);
   Aabb? get activationBounds => entity.activation == null
       ? null
@@ -203,6 +293,7 @@ class _State {
     remainingMs: remaining,
     beats: beats,
     beatAgeMs: beatAge,
+    rhythmFeedback: rhythmFeedback,
     materialized: materialized,
     foldProgress: foldProgress,
     locked:
@@ -380,6 +471,8 @@ class MechanismSimulation {
         state.satisfied = false;
         state.wobble = 0;
         state.beatAge = 0;
+        state.rhythmFeedback = RhythmFeedback.none;
+        state.rhythmFeedbackMs = 0;
         continue;
       }
       switch (entity.kind) {
@@ -564,24 +657,44 @@ class MechanismSimulation {
           );
         case ComponentKind.rhythmLock:
           state.beatAge += ms;
-          if (state.beatAge >
-              entity.integer('intervalMs') +
-                  entity.integer('toleranceMs') +
-                  1e-8) {
+          state.rhythmFeedbackMs = math.max(0, state.rhythmFeedbackMs - ms);
+          if (state.rhythmFeedbackMs == 0) {
+            state.rhythmFeedback = RhythmFeedback.none;
+          }
+          if (sample == null) {
+            // Losing capture or leaving the mark is not a timing mistake.
             state.beats = 0;
+            state.rhythmFeedback = RhythmFeedback.none;
+            state.rhythmFeedbackMs = 0;
+          } else if (state.beats > 0 &&
+              state.beatAge >
+                  entity.integer('intervalMs') +
+                      entity.integer('toleranceMs') +
+                      1e-8) {
+            state.beats = 0;
+            state.rhythmFeedback = RhythmFeedback.timedOut;
+            state.rhythmFeedbackMs = 1200;
           }
           if (pulse) {
-            state.beats =
-                state.beats == 0 ||
-                    (state.beatAge - entity.integer('intervalMs')).abs() >
-                        entity.integer('toleranceMs') + 1e-8
-                ? 1
-                : state.beats + 1;
+            final tooFast =
+                state.beats > 0 &&
+                state.beatAge <
+                    entity.integer('intervalMs') -
+                        entity.integer('toleranceMs') -
+                        1e-8;
+            state.beats = state.beats == 0 || tooFast ? 1 : state.beats + 1;
             state.beatAge = 0;
+            state.rhythmFeedback = tooFast
+                ? RhythmFeedback.tooFast
+                : RhythmFeedback.none;
+            state.rhythmFeedbackMs = tooFast ? 1200 : 0;
           }
-          if (sample == null) state.beats = 0;
           state.active =
               state.latched || state.beats >= entity.integer('beats');
+          if (state.active) {
+            state.rhythmFeedback = RhythmFeedback.none;
+            state.rhythmFeedbackMs = 0;
+          }
           if (state.active && entity.flag('latch')) state.latched = true;
           state.progress = state.active
               ? 1
@@ -804,6 +917,27 @@ class MechanismSimulation {
     right: math.max(a.right, b.right),
     bottom: math.max(a.bottom, b.bottom),
   );
+  Map<String, Object?> exportCheckpoint() => {
+    for (final entry in _checkpoint.entries)
+      entry.key: entry.value.checkpointData(),
+  };
+
+  void importCheckpoint(Map<String, Object?> rows, {required int throughTick}) {
+    if (rows.length != _states.length ||
+        rows.keys.any((id) => !_states.containsKey(id))) {
+      throw const FormatException(
+        'Checkpoint mechanisms do not match this map.',
+      );
+    }
+    final restored = {
+      for (final entity in level.entities)
+        entity.id: _State.fromCheckpoint(entity, rows[entity.id]),
+    };
+    _checkpoint = restored;
+    _lastTick = throughTick;
+    restoreCheckpoint(throughTick: throughTick);
+  }
+
   void captureCheckpoint() {
     _checkpoint = {
       for (final entry in _states.entries) entry.key: entry.value.clone(),
@@ -833,6 +967,8 @@ class MechanismSimulation {
   void discardInput({int? throughTick}) {
     for (final state in _states.values) {
       state.inputValue = null;
+      state.rhythmFeedback = RhythmFeedback.none;
+      state.rhythmFeedbackMs = 0;
       state.transport?.clearInput();
     }
     // Room time advances during respawn while mechanism timers stay frozen.

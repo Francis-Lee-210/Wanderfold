@@ -65,6 +65,127 @@ void main() {
     audio(3100000);
     expect(value(audio(3150000, rms: 0.03), ChannelSource.audioPulse).value, 1);
   });
+  test('calibration reports sampled progress and restarts after bad audio', () {
+    var signal = value(audio(0), ChannelSource.audioPulse);
+    expect(signal.calibrationPhase, SensorCalibrationPhase.audioNoiseFloor);
+    expect(signal.calibrationRemainingMs, 2000);
+    for (var time = 50000; time <= 500000; time += 50000) {
+      signal = value(audio(time), ChannelSource.audioPulse);
+    }
+    expect(signal.calibrationRemainingMs, 1500);
+    signal = value(audio(550000, rms: 0.15), ChannelSource.audioPulse);
+    expect(signal.issue, SensorSignalIssue.audioTooNoisy);
+    expect(signal.state, SensorSignalState.degraded);
+    expect(signal.calibrationRemainingMs, isNull);
+    expect(
+      value(audio(600000), ChannelSource.audioPulse).calibrationRemainingMs,
+      2000,
+    );
+    expect(
+      value(audio(650000, clipped: 0.1), ChannelSource.audioPulse).issue,
+      SensorSignalIssue.audioClipped,
+    );
+    expect(
+      value(audio(700000, rms: 0), ChannelSource.audioPulse).issue,
+      SensorSignalIssue.audioMissing,
+    );
+    expect(
+      value(audio(750000), ChannelSource.audioPulse).calibrationRemainingMs,
+      2000,
+    );
+    expect(
+      value(audio(1400000), ChannelSource.audioPulse).calibrationRemainingMs,
+      2000,
+    );
+  });
+
+  test(
+    'sparse samples cannot announce calibration complete just by elapsed time',
+    () {
+      SensorSignal? signal;
+      for (var time = 0; time <= 2000000; time += 200000) {
+        signal = value(audio(time), ChannelSource.audioPulse);
+      }
+      expect(signal!.state, SensorSignalState.calibrating);
+      expect(signal.calibrationRemainingMs, isNull);
+    },
+  );
+
+  test(
+    'pitch reference reports its own calibration phase and remaining time',
+    () {
+      noiseBaseline();
+      var signal = value(
+        audio(2050000, rms: 0.03, pitch: 220, confidence: 0.93),
+        ChannelSource.pitch,
+      );
+      expect(signal.calibrationPhase, SensorCalibrationPhase.pitchReference);
+      expect(signal.calibrationRemainingMs, 500);
+      for (var time = 2100000; time <= 2550000; time += 50000) {
+        signal = value(
+          audio(time, rms: 0.03, pitch: 220, confidence: 0.93),
+          ChannelSource.pitch,
+        );
+      }
+      expect(signal.state, SensorSignalState.ready);
+      expect(signal.calibrationPhase, isNull);
+      expect(signal.calibrationRemainingMs, isNull);
+    },
+  );
+  group('audio rhythm onset timing', () {
+    for (final intervalMs in [150, 200, 300, 500, 700, 1000, 1200]) {
+      test('recognizes separate onsets $intervalMs ms apart', () {
+        noiseBaseline();
+        const first = 2050000;
+        expect(
+          value(audio(first, rms: 0.03), ChannelSource.audioPulse).value,
+          1,
+        );
+        for (
+          var elapsed = 50000;
+          elapsed < intervalMs * 1000;
+          elapsed += 50000
+        ) {
+          expect(
+            value(audio(first + elapsed), ChannelSource.audioPulse).value,
+            0,
+          );
+        }
+        expect(
+          value(
+            audio(first + intervalMs * 1000, rms: 0.03),
+            ChannelSource.audioPulse,
+          ).value,
+          1,
+        );
+      });
+    }
+
+    test(
+      'a suppressed early onset cannot become a delayed beat while held',
+      () {
+        noiseBaseline();
+        expect(
+          value(audio(2050000, rms: 0.03), ChannelSource.audioPulse).value,
+          1,
+        );
+        audio(2100000);
+        // This second onset is only 100 ms after the first. Keeping it loud
+        // beyond the refractory period must not turn it into a valid new beat.
+        for (var time = 2150000; time <= 2400000; time += 50000) {
+          expect(
+            value(audio(time, rms: 0.03), ChannelSource.audioPulse).value,
+            0,
+          );
+        }
+        audio(2450000);
+        expect(
+          value(audio(2500000, rms: 0.03), ChannelSource.audioPulse).value,
+          1,
+        );
+      },
+    );
+  });
   test('constant, clipped, poor-quality and gapped audio require a fresh noise baseline', () {
     for (final defect in ['constant', 'clipped', 'quality', 'gap']) {
       features.reset();

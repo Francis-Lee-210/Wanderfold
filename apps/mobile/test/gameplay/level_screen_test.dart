@@ -12,6 +12,7 @@ import 'package:journalocracy_mobile/gameplay/world/level_simulation.dart';
 import 'package:journalocracy_mobile/levels/level_document_v1.dart';
 
 import '../support/game_audio.dart';
+import '../support/level_recovery.dart';
 
 void main() {
   final document = LevelDocumentV1.parse(
@@ -87,7 +88,8 @@ void main() {
     (tester) async {
       final game = await open(tester);
       game.update(1 / 60);
-      await tester.tap(find.byTooltip('Restart level'));
+      await tester.tap(find.byTooltip('Restart options'));
+      await confirmFullRestart(tester);
       expect(game.inputProvider().jumpPressed, isFalse);
       await tester.sendKeyDownEvent(LogicalKeyboardKey.arrowUp);
       game.update(1 / 60);

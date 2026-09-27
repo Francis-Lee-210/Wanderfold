@@ -15,6 +15,7 @@ import 'package:journalocracy_mobile/preferences/preferences_controller.dart';
 import 'package:journalocracy_mobile/preferences/preferences_scope.dart';
 import 'package:journalocracy_mobile/presentation/paper_palette.dart';
 
+import '../support/level_recovery.dart';
 import '../preferences/preferences_test.dart' show MemoryPreferencesStorage;
 import 'campaign_test.dart'
     show CampaignFileBundle, MemoryCampaignStorage, campaignRun;
@@ -272,6 +273,7 @@ void main() {
           );
           await tester.ensureVisible(find.text('Return to journey'));
           await tester.tap(find.text('Return to journey'));
+          await confirmLeaveLevel(tester);
           await routeFrames(tester);
           expect(find.byType(CampaignPage), findsOneWidget);
           expect(controller.progress.cleared.length, 2);

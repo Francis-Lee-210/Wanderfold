@@ -18,7 +18,7 @@ import '../support/v2_room.dart';
 void main() {
   setUpAll(loadSensorCaptureFonts);
   testWidgets(
-    'a granted camera drives the lens in gameplay without opening controls',
+    'a granted camera waits for Start aiming then drives the lens in gameplay',
     (tester) async {
       final device = FakeDevice();
       final room = V2Room()
@@ -38,11 +38,11 @@ void main() {
         () => device.time,
       );
       await flushNative(tester);
-      expect(
-        device.active,
-        isTrue,
-        reason: 'Entering the marked area must start already-authorized camera input.',
-      );
+      expect(device.active, isFalse);
+      expect(find.text('Start aiming'), findsOneWidget);
+      await tester.tap(find.text('Start aiming'));
+      await flushNative(tester);
+      expect(device.active, isTrue);
       expect(device.requested, {SensorFamily.camera});
       expect(find.byType(StationPage), findsNothing);
       expect(find.textContaining('Equivalent controls'), findsNothing);
@@ -75,11 +75,10 @@ void main() {
     final room = V2Room()..add(ComponentKind.colourLens, 'lens', 12, 14);
     final game = await openNativeRoom(tester, room, fresh, () => 0);
     await flushNative(tester);
-    expect(devices.first.accessRequests, 0);
-    expect(devices.first.starts, 0);
-    expect(find.text('Tap to allow camera'), findsOneWidget);
+    expect(devices, isEmpty);
+    expect(find.text('Start aiming'), findsOneWidget);
     await captureSensorGame(tester, 'camera-first-permission');
-    await tester.tap(find.text('Tap to allow camera'));
+    await tester.tap(find.text('Start aiming'));
     await flushNative(tester);
     expect(devices.last.accessRequests, 1);
     expect(devices.last.active, isTrue);
@@ -105,8 +104,8 @@ void main() {
         () => 0,
       );
       await flushNative(tester);
-      expect(find.text('Tap to allow camera'), findsOneWidget);
-      await tester.tap(find.text('Tap to allow camera'));
+      expect(find.text('Start aiming'), findsOneWidget);
+      await tester.tap(find.text('Start aiming'));
       await flushNative(tester);
       expect(devices.last.accessRequests, 1);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
@@ -132,6 +131,9 @@ void main() {
       await tester.tap(find.text('Continue'));
       await tester.pump(const Duration(milliseconds: 20));
       await flushNative(tester);
+      expect(devices.last.active, isFalse);
+      await tester.tap(find.text('Start aiming'));
+      await flushNative(tester);
       expect(devices.last.active, isTrue);
       expect(tester.takeException(), isNull);
     },
@@ -155,7 +157,7 @@ void main() {
         () => 0,
       );
       await flushNative(tester);
-      await tester.tap(find.text('Tap to allow camera'));
+      await tester.tap(find.text('Start aiming'));
       await flushNative(tester);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
@@ -183,6 +185,9 @@ void main() {
       expect(devices.every((d) => !d.active), isTrue);
       await tester.tap(find.text('Continue'));
       await tester.pump(const Duration(milliseconds: 20));
+      await flushNative(tester);
+      expect(devices.last.active, isFalse);
+      await tester.tap(find.text('Start aiming'));
       await flushNative(tester);
       expect(devices.last.active, isTrue);
     },

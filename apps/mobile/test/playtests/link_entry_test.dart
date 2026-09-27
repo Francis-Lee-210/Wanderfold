@@ -11,6 +11,7 @@ import 'package:journalocracy_mobile/playtests/services.dart';
 import 'package:journalocracy_mobile/preferences/player_preferences.dart';
 import 'package:journalocracy_mobile/preferences/preferences_controller.dart';
 
+import '../support/level_recovery.dart';
 import '../preferences/preferences_test.dart' show MemoryPreferencesStorage;
 
 import 'playtest_page_test.dart' show WidgetApi;
@@ -283,6 +284,7 @@ void main() {
       );
       expect(api.resolves, 2);
       await tester.tap(find.byTooltip('Exit level'));
+      await confirmLeaveLevel(tester);
       await tester.pumpAndSettle();
       expect(find.text('Play verified snapshot'), findsOneWidget);
       await tester.pageBack();

@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../gameplay/run_completion.dart';
+import '../gameplay/world/level_checkpoint.dart';
+import '../gameplay/world/level_simulation.dart';
 import 'campaign_library.dart';
 import 'campaign_progress.dart';
 import 'campaign_storage.dart';
@@ -23,6 +25,7 @@ class CampaignController extends ChangeNotifier {
   bool initialized = false, _closed = false;
   int _savedGeneration = 0;
   String? error;
+  final Map<String, String> resumeWarnings = {};
   Future<void>? _writer;
   bool get dirty => progress.generation != _savedGeneration;
   void _notify() {
@@ -45,6 +48,20 @@ class CampaignController extends ChangeNotifier {
       _progress = pending
           ? loaded.progress.mergeSession(progress)
           : loaded.progress;
+      resumeWarnings.clear();
+      for (final id in progress.invalidResumes) {
+        resumeWarnings[id] = 'The saved checkpoint is unavailable. Start this stage again; completed stages are kept.';
+      }
+      for (final entry in progress.resumes.entries.toList()) {
+        try {
+          final level = library!.byId(entry.key);
+          LevelSimulation.fromV2(level.document)
+              .restoreSavedCheckpoint(entry.value);
+        } on Object {
+          resumeWarnings[entry.key] = 'This stage or its checkpoint has changed. Start again; completed stages are kept.';
+          _progress = _progress.checkpointSaved(entry.key, null);
+        }
+      }
       recovered = loaded.recovered;
       readFailed = false;
     } catch (_) {
@@ -77,6 +94,24 @@ class CampaignController extends ChangeNotifier {
     _progress = progress.completed(level, run);
     _notify();
     unawaited(retrySave());
+  }
+
+  LevelCheckpoint? resumeFor(OfficialLevel level) => progress.resumes[level.id];
+
+  Future<bool> saveCheckpoint(
+    OfficialLevel level,
+    LevelCheckpoint? checkpoint,
+  ) async {
+    if (_closed) return false;
+    _check(level);
+    if (checkpoint != null && checkpoint.contentHash != level.contentHash) {
+      return false;
+    }
+    _progress = progress.checkpointSaved(level.id, checkpoint);
+    resumeWarnings.remove(level.id);
+    _notify();
+    await retrySave();
+    return !_closed && !dirty && !readFailed && error == null;
   }
 
   void _check(OfficialLevel level) {
@@ -127,6 +162,7 @@ class CampaignController extends ChangeNotifier {
       _savedGeneration = 0;
       readFailed = false;
       recovered = false;
+      resumeWarnings.clear();
       error = null;
     } catch (_) {
       error = 'Progress could not be reset. Existing files have been kept.';

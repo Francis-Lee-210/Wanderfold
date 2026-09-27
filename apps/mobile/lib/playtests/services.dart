@@ -5,7 +5,8 @@ import 'result_queue.dart';
 import 'result_storage.dart';
 
 /// One queue owner per app isolate. Navigation never starts a second writer.
-/// Retry waits grow to one minute; backgrounding cancels scheduled network work.
+/// Retry waits grow to one minute. Backgrounding cancels scheduled work and
+/// stops the remaining batch after any in-flight request settles.
 class PlaytestServices {
   PlaytestServices({
     PlaytestApi? api,
@@ -43,6 +44,7 @@ class PlaytestServices {
         throw StateError('Playtests are closed.');
       }
       _queue = queue;
+      queue.setForeground(_foreground);
       queue.addListener(_changed);
       if (_foreground) unawaited(queue.sendPending());
       return queue;
@@ -74,6 +76,7 @@ class PlaytestServices {
     _foreground = value;
     _retry?.cancel();
     _retry = null;
+    _queue?.setForeground(value);
     if (value && !_disposed && _queue != null) unawaited(_queue!.sendPending());
   }
 
