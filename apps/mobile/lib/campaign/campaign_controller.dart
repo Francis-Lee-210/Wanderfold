@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import '../gameplay/run_completion.dart';
 import '../gameplay/world/level_checkpoint.dart';
 import '../gameplay/world/level_simulation.dart';
+import '../gameplay/glowworm/sectioned_run.dart';
 import 'campaign_library.dart';
 import 'campaign_progress.dart';
 import 'campaign_storage.dart';
@@ -55,8 +56,12 @@ class CampaignController extends ChangeNotifier {
       for (final entry in progress.resumes.entries.toList()) {
         try {
           final level = library!.byId(entry.key);
-          LevelSimulation.fromV2(level.document)
-              .restoreSavedCheckpoint(entry.value);
+          if (level.sectioned case final stage?) {
+            SectionedRun.validateSaved(stage, entry.value);
+          } else {
+            LevelSimulation.fromV2(level.document)
+                .restoreSavedCheckpoint(entry.value);
+          }
         } on Object {
           resumeWarnings[entry.key] = 'This stage or its checkpoint has changed. Start again; completed stages are kept.';
           _progress = _progress.checkpointSaved(entry.key, null);

@@ -47,7 +47,7 @@ const catalogue = JSON.parse(readFileSync(new URL('../../../packages/contracts/s
 let stations = 0
 for (const [kind, definition] of Object.entries(catalogue.components)) {
   if (!definition.sources.length) continue
-  if (['ferryPlatform', 'tiltElevator'].includes(kind)) continue
+  if (['ferryPlatform', 'tiltElevator', 'slideZone', 'headlamp', 'lightSwarm'].includes(kind)) continue
   const room = structuredClone(source)
   const channel = definition.sources[0]
   const metadata = catalogue.channels[channel]
@@ -116,3 +116,17 @@ for (const kind of ['ferryPlatform', 'tiltElevator']) {
   call({ type: 'dispose' })
 }
 console.log(`Compiled JavaScript bridge passed: ${names.length} V2 maps, ${stations} mechanism stations, 2 live vehicles, movement-to-goal, lifecycle, and error boundaries.`)
+
+const cavernRoom = JSON.parse(readFileSync(new URL('glowworm-14.v2.json', levels), 'utf8'))
+cavernRoom.entities.find(e => e.kind === 'playerSpawn').x = 81
+const cavernRun = create(cavernRoom)
+cavernRun({type:'advance',steps:8})
+cavernRun({type:'input',source:'tiltX',enabled:true,value:800})
+cavernRun({type:'input',source:'audioPulse',enabled:true,pulse:true})
+let cavernState
+for(let i=0;i<12;i++)cavernState=cavernRun({type:'advance',steps:8,movement:{horizontal:1}})
+assert.equal(cavernState.cavern.sliding,true)
+assert.ok(cavernState.cavern.lampSeconds>17)
+assert.equal(cavernState.deaths,0)
+assert.equal(cavernRun({type:'pause',paused:true}).inputs.some(i=>i.enabled),false)
+console.log('PASS compiled cavern tilt, simultaneous sound, silk clearance, and pause')

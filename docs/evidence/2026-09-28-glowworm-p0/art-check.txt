@@ -1,0 +1,6 @@
+
+> @journalocracy/root@0.0.0 check:art
+> node scripts/generate-paper-art.mjs --check && node scripts/generate-brand.mjs --check
+
+Verified 78 shared sprites, 82 files; pack SHA-256 a8734d091c92ef77fa1044135859457ad4c2470f4ed3a96fc89c54e74a6d94cf
+Verified 35 brand files; selected light-cradle.

@@ -6,7 +6,7 @@ import type { GridPoint, TerrainKind, ValidationIssue } from './level-v1.js';
 
 export const V2_LIMITS = { minWidth: 16, maxWidth: 128, minHeight: 12, maxHeight: 64, entities: 256, channels: 32, links: 512, fanOut: 8, trackPoints: 8, bytes: 524288 } as const;
 export const RULES_VERSION = 'swaybound-1';
-export const ASSET_PACKS = ['paper-theatre-v1', 'pixel-ruins-v1'] as const;
+export const ASSET_PACKS = ['paper-theatre-v1', 'pixel-ruins-v1', 'glowworm-gouache-v1'] as const;
 export const DECORATION_KINDS = ['none', 'grass', 'fan', 'cloud', 'gear', 'star'] as const;
 export type DecorationKind = typeof DECORATION_KINDS[number];
 export interface GridRect extends GridPoint { readonly width: number; readonly height: number }

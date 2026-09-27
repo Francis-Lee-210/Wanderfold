@@ -1,3 +1,5 @@
+import 'package:journalocracy_mobile/gameplay/glowworm/cavern_mechanics.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -13,6 +15,16 @@ Object? fixture(String name) => jsonDecode(
 Map<String, dynamic> document() =>
     (fixture('catalogue') as Map)['document'] as Map<String, dynamic>;
 void main() {
+  test('glowworm additive fixture matches TypeScript bytes and hash', () {
+    final source = fixture('glowworm') as Map;
+    final level = LevelDocumentV2.parse(source['document']);
+    expect(level.canonical, source['canonical']);
+    expect(level.contentHash, source['sha256']);
+    expect(
+      level.entities.map((e) => e.kind).toSet().containsAll(cavernKinds),
+      true,
+    );
+  });
   test('shared full catalogue has exactly the TypeScript canonical bytes/hash and enum metadata', () {
     final source = fixture('catalogue') as Map;
     final level = LevelDocumentV2.parse(source['document']);
@@ -23,6 +35,7 @@ void main() {
       ComponentKind.values
           .where(
             (kind) =>
+                !cavernKinds.contains(kind) &&
                 kind != ComponentKind.foldingBridge &&
                 kind != ComponentKind.compassBridge &&
                 kind != ComponentKind.ferryPlatform &&

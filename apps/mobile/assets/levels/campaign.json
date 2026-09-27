@@ -17,6 +17,10 @@
     {
       "number": 4,
       "title": "The homeward light"
+    },
+    {
+      "number": 5,
+      "title": "Beneath the living stars"
     }
   ],
   "levels": [
@@ -326,6 +330,21 @@
         "Watch the chart stars connect and the linked door open directly in the world. Any valid region forms an equally difficult route. No travel or background tracking is needed; coordinates never enter the level or replay.",
         "Jump the single block, then start the next jump before the thorn to reach the thin star ledge and exit. Authors can test manual seeds in the web editor without location access."
       ]
+    },
+    {
+      "id": "glowworm-cavern",
+      "chapter": 5,
+      "number": 1,
+      "kind": "story",
+      "title": "5-1 · Glowworm Cavern",
+      "summary": "Climb a sheep trail, find light in the dark, and drift beneath living stars.",
+      "briefing": [
+        "Tilt right on marked slopes to slide. Short sounds refresh a small warm headlamp and wake nearby guiding lights.",
+        "Avoid ceiling silk, watch the water cycle, and cross cracking ledges promptly. Six rest lanterns preserve progress.",
+        "Board the final ferry and tilt gently right. The ferryman takes over for a peaceful journey. Walk ashore to finish."
+      ],
+      "asset": "glowworm-cavern.stage.json",
+      "contentHash": "3eda4dff8ad45a2e88de32d6bdf34d5f68b9d098eb2ab8d1ced815e65d96ab13"
     }
   ]
 }

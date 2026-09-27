@@ -477,6 +477,15 @@ class MechanismSimulation {
       }
       switch (entity.kind) {
         // Static world geometry and lifecycle implement these behaviours.
+        case ComponentKind.slope:
+        case ComponentKind.slideZone:
+        case ComponentKind.headlamp:
+        case ComponentKind.lightSwarm:
+        case ComponentKind.glowThread:
+        case ComponentKind.sideCurrent:
+        case ComponentKind.crumblingLedge:
+        case ComponentKind.lowArch:
+        case ComponentKind.fixedLamp:
         case ComponentKind.playerSpawn:
         case ComponentKind.goal:
         case ComponentKind.checkpoint:

@@ -1,3 +1,4 @@
+import { gouacheEntity, gouacheSprite } from '../../art/gouache-pack'
 import { COMPONENTS } from '@journalocracy/contracts'
 import type { ComponentKind, DecorationKind, GridPoint, GridRect, LevelDocumentV2, LevelEntity } from '@journalocracy/contracts'
 import { TILE } from './viewport'
@@ -12,7 +13,7 @@ export const SYMBOLS: Record<ComponentKind, string> = {
   playerSpawn: '↟', goal: '◡', checkpoint: '◇', spikeUp: '▲', spikeDown: '▼', spikeLeft: '◀', spikeRight: '▶',
   gate: 'Ⅱ', railPlatform: '↔', windField: '≋', stabilityBridge: '═', resonanceSwitch: '◉', prismWheel: '✧', compassBeacon: '✣', compassBridge: '⊕',
   ferryPlatform: '⛵', tiltElevator: '↕', prismBridge: '⟐',
-  echoBellows: '◖', rhythmLock: '♫', pitchBloom: '♧', colourLens: '◈', shadowGate: '◐', proximityWard: '◌', ambientBloom: '☼', pressureLift: '↕', regionStar: '✦', quietCrystal: '⋄', foldingBridge: '⌐',
+  echoBellows: '◖', rhythmLock: '♫', pitchBloom: '♧', colourLens: '◈', shadowGate: '◐', proximityWard: '◌', ambientBloom: '☼', pressureLift: '↕', regionStar: '✦', quietCrystal: '⋄', foldingBridge: '⌐', slope: '◢', slideZone: '»', headlamp: '◁', lightSwarm: '✧', glowThread: '│', sideCurrent: '≈', crumblingLedge: '▱', lowArch: '∩', fixedLamp: '☼',
 }
 export interface RenderOverlay {
   selectedIds: readonly string[]
@@ -99,7 +100,12 @@ function entity(ctx: CanvasRenderingContext2D, item: Pick<LevelEntity, 'kind' | 
   const x = item.x * TILE; const y = item.y * TILE; const w = item.width * TILE; const h = item.height * TILE
   const kind = item.kind
   ctx.strokeStyle = PAPER.ink; ctx.lineWidth = 1.5
-  if (kind.startsWith('spike')) {
+  if (['slope','slideZone','headlamp','lightSwarm','glowThread','sideCurrent','crumblingLedge','lowArch','fixedLamp'].includes(kind)) {
+    if (!gouacheEntity(ctx, item)) {
+      ctx.fillStyle = PAPER.moss; ctx.fillRect(x, y, w, Math.min(h, 20))
+      ctx.fillStyle = PAPER.ink; ctx.font = '11px sans-serif'; ctx.fillText(kind, x + 3, y + 14)
+    }
+  } else if (kind.startsWith('spike')) {
     drawPaperSpike(ctx, kind, x, y, onSolid, backedBySolid, (item.definitionVersion ?? 1) >= 2)
   } else if (kind === 'playerSpawn') {
     drawPaperSprite(ctx, 'traveller-idle-0', x, y - 6, 40, 40)
@@ -165,12 +171,14 @@ export function renderPaperMap(ctx: CanvasRenderingContext2D, size: SurfaceSize,
   ctx.fillStyle = '#d8d6c9'; ctx.fillRect(0, 0, size.width, size.height)
   ctx.save(); ctx.translate(view.x, view.y); ctx.scale(view.scale, view.scale)
   const { width, height } = document.dimensions
+  const gouache = document.assetPackId === 'glowworm-gouache-v1'
   const mapW = width * TILE; const mapH = height * TILE
   ctx.fillStyle = PAPER.paper; ctx.fillRect(0, 0, mapW, mapH)
   ctx.save(); ctx.beginPath(); ctx.rect(0, 0, mapW, mapH); ctx.clip()
   // The same repeatable folded backdrop is used by the mobile scene.
   ctx.fillStyle = '#AC9DC5'; ctx.fillRect(0, 0, mapW, mapH)
-  for (let x = 0; x < mapW; x += 512) drawPaperSprite(ctx, 'backdrop', x, mapH - 256)
+  if (gouache) gouacheSprite(ctx, 'cave-background', 0, 0, mapW, mapH)
+  else for (let x = 0; x < mapW; x += 512) drawPaperSprite(ctx, 'backdrop', x, mapH - 256)
   const x0 = Math.max(0, Math.floor(-view.x / view.scale / TILE)); const x1 = Math.min(width, Math.ceil((size.width - view.x) / view.scale / TILE))
   const y0 = Math.max(0, Math.floor(-view.y / view.scale / TILE)); const y1 = Math.min(height, Math.ceil((size.height - view.y) / view.scale / TILE))
   const decorationPolicy = decorationVisibility(document)
@@ -181,7 +189,8 @@ export function renderPaperMap(ctx: CanvasRenderingContext2D, size: SurfaceSize,
   for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
     const index = y * width + x; const kind = document.terrain[index]; const px = x * TILE; const py = y * TILE
     if (overlay.back) drawDecoration('back', x, y)
-    if (kind === 'solid') drawPaperSprite(ctx, `solid-${solidArtMask(document.terrain, width, x, y)}`, px, py)
+    if (gouache && kind !== 'empty') gouacheSprite(ctx, kind === 'oneWay' ? 'cave-top' : 'cave-fill', px, py, 32, kind === 'oneWay' ? 12 : 32)
+    else if (kind === 'solid') drawPaperSprite(ctx, `solid-${solidArtMask(document.terrain, width, x, y)}`, px, py)
     else if (kind === 'oneWay') drawPaperSprite(ctx, `ledge-${ledgeArtMask(document.terrain, width, x, y)}`, px, py)
   }
 
@@ -206,7 +215,10 @@ export function renderPaperMap(ctx: CanvasRenderingContext2D, size: SurfaceSize,
     if (item.kind === 'ferryPlatform' || item.kind === 'tiltElevator') vehicleTrack(ctx, item)
     else if (item.track.length) { ctx.strokeStyle = PAPER.ink; ctx.lineWidth = 1.5; ctx.setLineDash([3, 5]); ctx.beginPath(); item.track.forEach((point, index) => index ? ctx.lineTo((point.x + .5) * TILE, (point.y + .5) * TILE) : ctx.moveTo((point.x + .5) * TILE, (point.y + .5) * TILE)); ctx.stroke(); ctx.setLineDash([]) }
     if ((selected || overlay.activation) && item.activation) activationArea(ctx, item.activation, selected)
-    if (item.x + item.width >= x0 && item.x <= x1 && item.y + item.height >= y0 && item.y - (item.kind === 'foldingBridge' ? item.width : 0) <= y1) entity(ctx, item, selected, document.terrain[item.y * width + item.x] === 'solid', spikeHasSolidBacking(document.terrain, width, item.x, item.y, item.kind))
+    if (item.x + item.width >= x0 && item.x <= x1 && item.y + item.height >= y0 && item.y - (item.kind === 'foldingBridge' ? item.width : 0) <= y1) {
+      if (!gouache || !gouacheEntity(ctx, item)) entity(ctx, item, selected, document.terrain[item.y * width + item.x] === 'solid', spikeHasSolidBacking(document.terrain, width, item.x, item.y, item.kind))
+      if (selected && gouache) { ctx.strokeStyle = '#e4c58c'; ctx.lineWidth = 2; ctx.strokeRect(item.x*32-2,item.y*32-2,item.width*32+4,item.height*32+4) }
+    }
   }
   if (overlay.links) {
     const byId = new Map(document.entities.map(item => [item.id, item]))

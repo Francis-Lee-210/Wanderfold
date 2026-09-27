@@ -1,0 +1,8 @@
+Glowworm P2
+Input: NATIVE; detector: water-envelope-v2
+Build: profile
+Room: scenic; phase: complete; ticks: 16582; pulses: 0; deaths: 0
+Ambience requested: true; asset: audio/glowworm-cave-water.wav; capture: Stopped. Start explicitly to collect again.
+Frames: 17396; frames over 16.67ms build/raster budget: 0
+Last 3600 frames: build p95=1.44ms; raster p95=3.34ms
+Device/model/OS, audible ambience, false pulses, permission/background recovery: MANUAL EVIDENCE REQUIRED

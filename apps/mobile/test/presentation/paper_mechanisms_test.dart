@@ -1,3 +1,5 @@
+import 'package:journalocracy_mobile/gameplay/glowworm/cavern_mechanics.dart';
+
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui';
@@ -271,6 +273,7 @@ void main() {
       final kinds = ComponentCatalogue.standard.components.values
           .where(
             (definition) =>
+                !cavernKinds.contains(definition.kind) &&
                 definition.sources.isNotEmpty &&
                 !(Platform.environment['SWAYBOUND_MECHANISM_CAPTURE']?.endsWith(
                           '/before.png',

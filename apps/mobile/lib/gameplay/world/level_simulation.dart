@@ -1,4 +1,5 @@
 import '../movement/game_tuning.dart';
+import '../glowworm/cavern_mechanics.dart';
 import '../movement/player_input_frame.dart';
 import '../movement/player_kinematic_state.dart';
 import '../movement/player_movement_controller.dart';
@@ -31,6 +32,7 @@ class LevelSimulation {
     required this.geometry,
     this.tuning = const GameTuning(),
     this.mechanisms,
+    this.cavern,
   }) : _player = geometry.spawn,
        _respawn = geometry.spawn,
        _controller = PlayerMovementController(tuning: tuning) {
@@ -45,11 +47,18 @@ class LevelSimulation {
     final issues = validateLevelV2(level.toJson());
     if (issues.isNotEmpty) throw LevelFormatException(issues);
     final geometry = LevelGeometry.fromV2(level, tuning: tuning);
-    final mechanisms = MechanismSimulation(level, geometry.collision);
+    final cavern = CavernMechanics(level);
+    final mechanisms = MechanismSimulation(
+      level,
+      cavern.enabled
+          ? CavernCollision(geometry.collision, cavern)
+          : geometry.collision,
+    );
     return LevelSimulation(
       geometry: geometry.withCollision(mechanisms.collision),
       tuning: tuning,
       mechanisms: mechanisms,
+      cavern: cavern.enabled ? cavern : null,
     );
   }
 
@@ -58,6 +67,8 @@ class LevelSimulation {
   final LevelGeometry geometry;
   final GameTuning tuning;
   final MechanismSimulation? mechanisms;
+  final CavernMechanics? cavern;
+  GameTuning get playerTuning => cavern?.movementTuning(tuning) ?? tuning;
   final PlayerMovementController _controller;
   PlayerKinematicState _player;
   PlayerKinematicState _respawn;
@@ -142,7 +153,8 @@ class LevelSimulation {
     }
     return [
       for (final view in world.views)
-        if (view.entity.binding != null &&
+        if (!cavernKinds.contains(view.entity.kind) &&
+            view.entity.binding != null &&
             !isRideableTransport(view.entity.kind) &&
             view.entity.activation != null &&
             MechanismSimulation.area(view.entity.activation!).overlaps(body))
@@ -167,7 +179,20 @@ class LevelSimulation {
       return const [LevelEvent.respawned];
     }
     final settlingAtGoal = awaitingGoalLanding;
-    final movementInput = settlingAtGoal ? PlayerInputFrame.idle : input;
+    var movementInput = settlingAtGoal ? PlayerInputFrame.idle : input;
+    final previousPlayer = _player;
+    if (cavern != null && !settlingAtGoal) {
+      _player = cavern!.prepare(
+        _player,
+        input,
+        worldInput ?? WorldInputFrame.empty,
+        _ticks,
+        tuning,
+        geometry.collision,
+        transport: riddenTransport != null || nearbyStations.isNotEmpty,
+      );
+      movementInput = cavern!.movementInput(input);
+    }
     _jumpHeld = movementInput.jumpHeld;
     final effects = mechanisms?.step(
       player: _player,
@@ -176,14 +201,21 @@ class LevelSimulation {
       tuning: tuning,
     );
     if (effects != null) _player = effects.player;
-    final movement = _controller.stepWithEvents(
+    final movementController = cavern == null
+        ? _controller
+        : PlayerMovementController(tuning: playerTuning);
+    final movement = movementController.stepWithEvents(
       state: _player,
       input: movementInput,
       world: geometry.collision,
-      accelerationX: settlingAtGoal ? 0 : effects?.accelerationX ?? 0,
+      accelerationX: settlingAtGoal
+          ? 0
+          : (effects?.accelerationX ?? 0) + (cavern?.currentForce ?? 0),
       accelerationY: settlingAtGoal ? 0 : effects?.accelerationY ?? 0,
     );
-    _player = movement.state;
+    _player =
+        cavern?.settleSlope(previousPlayer, movement.state, tuning) ??
+        movement.state;
     final openGates = _currentOpenGates();
     final gateOpened = openGates.difference(_openGates).isNotEmpty;
     _openGates = openGates;
@@ -192,9 +224,10 @@ class LevelSimulation {
         .difference(_successfulMechanisms)
         .isNotEmpty;
     _successfulMechanisms = successful;
-    final hitbox = _player.hitbox(tuning);
+    final hitbox = _player.hitbox(playerTuning);
     // Death wins over a goal/checkpoint reached on the same tick.
-    if (hitbox.right < 0 ||
+    if ((cavern?.hitsThread(previousPlayer, _player, tuning) ?? false) ||
+        hitbox.right < 0 ||
         hitbox.left > geometry.width ||
         hitbox.top > geometry.height ||
         (!(effects?.shielded ?? false) &&
@@ -290,8 +323,29 @@ class LevelSimulation {
     _paused = true;
   }
 
+  /// Stage-owned cinematic disembark. Reject unsupported or obstructed anchors.
+  void placeAtSafeSupport({required double x, required double feet}) {
+    final candidate = PlayerKinematicState(
+      x: x,
+      y: feet - tuning.playerHalfHeight,
+      grounded: true,
+    );
+    final box = candidate.hitbox(tuning);
+    if (geometry.collision.overlaps(box) ||
+        !geometry.collision
+            .queryLanding(box.translated(0, .5), feet)
+            .any(box.translated(0, .5).overlaps)) {
+      throw const FormatException('Disembark anchor is not safe.');
+    }
+    clearInput();
+    _player = candidate;
+    _phase = LevelPhase.playing;
+    _goalTouched = false;
+  }
+
   void clearInput() {
     mechanisms?.discardInput(throughTick: _ticks);
+    cavern?.discardInput(_ticks);
     _player = _player.copyWith(
       jumpBufferTimeRemaining: 0,
       velocityY: _jumpHeld && _player.velocityY < 0
@@ -323,6 +377,7 @@ class LevelSimulation {
     _goalTouched = false;
     _respawnTime = 0;
     mechanisms?.restoreCheckpoint(throughTick: _ticks);
+    cavern?.reset(_ticks);
     _openGates = _currentOpenGates();
     _successfulMechanisms = _currentSuccessfulMechanisms();
   }
@@ -340,6 +395,7 @@ class LevelSimulation {
     _respawnTime = 0;
     _attempts++;
     mechanisms?.reset();
+    cavern?.reset(_ticks, replenish: false);
     _openGates = _currentOpenGates();
     _successfulMechanisms = _currentSuccessfulMechanisms();
   }

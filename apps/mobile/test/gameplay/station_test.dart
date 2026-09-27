@@ -1,3 +1,5 @@
+import 'package:journalocracy_mobile/gameplay/glowworm/cavern_mechanics.dart';
+
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -389,6 +391,7 @@ void main() {
 
   for (final kind in ComponentKind.values.where(
     (kind) =>
+        !cavernKinds.contains(kind) &&
         ComponentCatalogue.standard.components[kind]!.sources.isNotEmpty &&
         kind != ComponentKind.ferryPlatform &&
         kind != ComponentKind.tiltElevator,

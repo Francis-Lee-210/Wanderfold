@@ -4,6 +4,7 @@ import test from 'node:test';
 import { CHANNELS, COMPONENTS, COMPONENT_KINDS, SENSOR_FAMILIES, V2_LIMITS, canonicalHash, canonicalJson, createLevelV2, createEmptyLevelV1, upgradeV1ToV2, parseLevelV2, validateLevelV2, validateSnapshotV2, signalEvaluationOrder } from '../dist/index.js';
 
 const fixture = name => JSON.parse(readFileSync(new URL(`../fixtures/v2/${name}.json`, import.meta.url), 'utf8'));
+const cavernKinds = ['slope','slideZone','headlamp','lightSwarm','glowThread','sideCurrent','crumblingLedge','lowArch','fixedLamp'];
 const catalogue = () => fixture('catalogue').document;
 const hasCode = (document, code, mode = 'draft') => assert.ok(validateLevelV2(document, mode).some(issue => issue.code === code), code);
 
@@ -12,7 +13,7 @@ test('the full catalogue fixture keeps its shared canonical identity', async () 
   assert.deepEqual(validateLevelV2(expected.document, 'playable'), []);
   assert.equal(canonicalJson(expected.document), expected.canonical);
   assert.equal(await canonicalHash(expected.document), expected.sha256);
-  assert.deepEqual(expected.document.entities.map(entity => entity.kind).sort(), COMPONENT_KINDS.filter(kind => !['foldingBridge', 'compassBridge', 'ferryPlatform', 'tiltElevator', 'prismBridge'].includes(kind)).sort());
+  assert.deepEqual(expected.document.entities.map(entity => entity.kind).sort(), COMPONENT_KINDS.filter(kind => ![...cavernKinds, 'foldingBridge', 'compassBridge', 'ferryPlatform', 'tiltElevator', 'prismBridge'].includes(kind)).sort());
   const families = new Set(Object.values(CHANNELS).flatMap(channel => channel.families));
   assert.deepEqual([...families].sort(), [...SENSOR_FAMILIES].sort());
   assert.notDeepEqual(CHANNELS.cameraLuminance.families, CHANNELS.ambientLux.families);
@@ -101,7 +102,7 @@ test('tall spikes have a distinct hash and require explicit version support with
   for (const kind of COMPONENT_KINDS.filter(kind => !kind.startsWith('spike') && !['compassBridge', 'prismBridge'].includes(kind))) {
     assert.equal(COMPONENTS[kind].version, 1);
     assert.deepEqual(COMPONENTS[kind].supportedVersions, [1]);
-    const future = structuredClone(fixture(['ferryPlatform', 'tiltElevator', 'prismBridge'].includes(kind) ? 'travelling-mechanisms' : kind === 'compassBridge' ? 'compass-bridge' : 'folding-bridge').document);
+    const future = structuredClone(fixture(cavernKinds.includes(kind) ? 'glowworm' : ['ferryPlatform', 'tiltElevator', 'prismBridge'].includes(kind) ? 'travelling-mechanisms' : kind === 'compassBridge' ? 'compass-bridge' : 'folding-bridge').document);
     future.entities.find(entity => entity.kind === kind).definitionVersion = 2;
     hasCode(future, 'DEFINITION_VERSION');
   }
@@ -240,4 +241,15 @@ test('malformed JSON and references yield issues rather than throwing incidental
   const original = catalogue(); const detached = parseLevelV2(original);
   original.entities[0].x = 95;
   assert.notEqual(detached.entities[0].x, original.entities[0].x);
+});
+
+test('glowworm additive fixture preserves canonical bytes and rejects invalid parameters', async () => {
+  const source=fixture('glowworm');
+  assert.deepEqual(validateLevelV2(source.document,'playable'),[]);
+  assert.equal(await canonicalHash(source.document),source.sha256);
+  for(const kind of cavernKinds){
+    const d=structuredClone(source.document), e=d.entities.find(e=>e.kind===kind);
+    assert.ok(e,kind);
+    e.width=129;hasCode(d,'FOOTPRINT');
+  }
 });

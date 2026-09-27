@@ -107,6 +107,7 @@ void main() {
       'needle-walk',
       'resonant-isles',
       'homeward-light',
+      'glowworm-cavern',
     ]);
     expect(
       library.levels
@@ -114,13 +115,17 @@ void main() {
           .map((level) => level.id),
       ['uncover-lab', 'ambient-lab', 'pressure-lab', 'region-lab'],
     );
-    expect(library.levels, hasLength(19));
+    expect(library.levels, hasLength(20));
     for (final chapter in library.chapters.keys) {
       expect(
         library.story
             .where((level) => level.chapter == chapter)
             .map((level) => level.number),
-        chapter == 2 ? [1, 2, 3] : [1, 2, 3, 4],
+        chapter == 5
+            ? [1]
+            : chapter == 2
+            ? [1, 2, 3]
+            : [1, 2, 3, 4],
       );
     }
     final prism = library.byId('prism-observatory');
@@ -284,7 +289,7 @@ void main() {
       expect(restored.unlocked(library, lab), true);
     }
   });
-  test('story progression crosses all four chapters and ends without requiring any laboratory', () {
+  test('story progression crosses all five chapters and ends without requiring any laboratory', () {
     var progress = CampaignProgress();
     for (var index = 0; index < library.story.length; index++) {
       final level = library.story[index];
@@ -298,9 +303,10 @@ void main() {
       progress = progress.completed(level, campaignRun());
       if (next != null) expect(progress.unlocked(library, next), true);
     }
-    expect(progress.cleared, hasLength(15));
-    expect(library.next(library.byId('homeward-light')), isNull);
-    expect(progress.suggested(library).id, 'homeward-light');
+    expect(progress.cleared, hasLength(16));
+    expect(library.next(library.byId('homeward-light'))!.id, 'glowworm-cavern');
+    expect(library.next(library.byId('glowworm-cavern')), isNull);
+    expect(progress.suggested(library).id, 'glowworm-cavern');
     for (final lab in library.levels.where((level) => level.laboratory)) {
       expect(progress.cleared.containsKey(lab.id), false);
       expect(progress.unlocked(library, lab), true);

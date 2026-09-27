@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "id": "glowworm-cavern",
+  "rulesVersion": "swaybound-1/cavern-1",
+  "assetPackId": "glowworm-gouache-v1",
+  "title": "5-1 · Glowworm Cavern",
+  "scenicSeconds": 120,
+  "sections": [
+    {
+      "id": "reach-1",
+      "asset": "glowworm-01.v2.json",
+      "hash": "2cd5a3f01759f90c7f6c90f01bcbcdb1fe908c4d04573d68e1702e4fa957b1a2",
+      "zone": "pasture",
+      "label": "The sheep trail",
+      "hint": "Climb the limestone trail. Tilt right on the downhill marks to slide; jump before a gap.",
+      "checkpoint": null
+    },
+    {
+      "id": "reach-2",
+      "asset": "glowworm-02.v2.json",
+      "hash": "ce97c50c140da7784a03cee119a3df75ea9aa2113ddf1f2faf4bf7b67f78ad0c",
+      "zone": "pasture",
+      "label": "Limestone steps",
+      "hint": "Climb the limestone trail. Tilt right on the downhill marks to slide; jump before a gap.",
+      "checkpoint": null
+    },
+    {
+      "id": "reach-3",
+      "asset": "glowworm-03.v2.json",
+      "hash": "6ec27e72be490179dc879eb56c786d03ef7f3c0d767d5adaa4d4c538754a5f92",
+      "zone": "pasture",
+      "label": "The high ridge",
+      "hint": "Climb the limestone trail. Tilt right on the downhill marks to slide; jump before a gap.",
+      "checkpoint": 1
+    },
+    {
+      "id": "reach-4",
+      "asset": "glowworm-04.v2.json",
+      "hash": "3b3f9c9e147af6ebd7e6dd830bce137df4fea2669666f6d609a0b45fac0012a2",
+      "zone": "pasture",
+      "label": "The folded crossing",
+      "hint": "Stand on the gold shore. Tilt right gently, align the deck with its dovetail catch and hold until locked.",
+      "checkpoint": null
+    },
+    {
+      "id": "reach-5",
+      "asset": "glowworm-05.v2.json",
+      "hash": "6b5dc17b40ed760abed2917d3e21ed9672992f55421f8d1276df8ba8047f29f2",
+      "zone": "pasture",
+      "label": "The windward descent",
+      "hint": "Climb the limestone trail. Tilt right on the downhill marks to slide; jump before a gap.",
+      "checkpoint": null
+    },
+    {
+      "id": "reach-6",
+      "asset": "glowworm-06.v2.json",
+      "hash": "0cad956e87265b448e986fc931df5214ff43bd76f24bc5d3eb75d537f3fee9c0",
+      "zone": "pasture",
+      "label": "The north gate",
+      "hint": "Stand at the compass ring. Face the phone toward magnetic north and hold the pointer at N until the deck locks.",
+      "checkpoint": null
+    },
+    {
+      "id": "reach-7",
+      "asset": "glowworm-07.v2.json",
+      "hash": "afaa426b907d77f2e534d9448f50945e1f2af83fb28654cfbb408e4464389a8e",
+      "zone": "entrance",
+      "label": "A lantern at the threshold",
+      "hint": "Make one short sound, then leave a quiet pause. The headlamp reveals only the next few steps.",
+      "checkpoint": 2
+    },
+    {
+      "id": "reach-8",
+      "asset": "glowworm-08.v2.json",
+      "hash": "bc0d4718aedf3be982fac2df48e873ef95220efd8cdfcfe932114ed5ef308a98",
+      "zone": "cave",
+      "label": "Listen in the dark",
+      "hint": "Make one short sound, then leave a quiet pause. The headlamp reveals only the next few steps.",
+      "checkpoint": null
+    },
+    {
+      "id": "reach-9",
+      "asset": "glowworm-09.v2.json",
+      "hash": "4d8a8a3e2275a8ada401de4dc967898d52adafa5097d44465133c831808fc585",
+      "zone": "cave",
+      "label": "The first stream",
+      "hint": "Make one short sound, then leave a quiet pause. The headlamp reveals only the next few steps.",
+      "checkpoint": null
+    },
+    {
+      "id": "reach-10",
+      "asset": "glowworm-10.v2.json",
+      "hash": "bdf33e302f6f5421b938c62f2e14bca0b21155e124c829df0fc33309052122b1",
+      "zone": "cave",
+      "label": "Echo shelves",
+      "hint": "Make one short sound, then leave a quiet pause. The headlamp reveals only the next few steps.",
+      "checkpoint": null
+    },
+    {
+      "id": "reach-11",
+      "asset": "glowworm-11.v2.json",
+      "hash": "fd070d97ae45190487b4eca340888cabf6da06025af20bd1db63a9bb5b1435ca",
+      "zone": "colony",
+      "label": "The waking colony",
+      "hint": "Wake nearby light colonies with a short sound. The ceiling larvae stay attached: their silk is dangerous.",
+      "checkpoint": 3
+    },
+    {
+      "id": "reach-12",
+      "asset": "glowworm-12.v2.json",
+      "hash": "ff707207b7e2a8beb4b80480d56d3b67e4cbb5b11917684b5129d5ad9b65ef03",
+      "zone": "colony",
+      "label": "Silk above the path",
+      "hint": "Wake nearby light colonies with a short sound. The ceiling larvae stay attached: their silk is dangerous.",
+      "checkpoint": null
+    },
+    {
+      "id": "reach-13",
+      "asset": "glowworm-13.v2.json",
+      "hash": "93c76e2a1da3f78fb77d1c138b0abc6466cb78ed6e1bfdd5880abaaebf356999",
+      "zone": "colony",
+      "label": "A river in the rock",
+      "hint": "Wake nearby light colonies with a short sound. The ceiling larvae stay attached: their silk is dangerous.",
+      "checkpoint": null
+    },
+    {
+      "id": "reach-14",
+      "asset": "glowworm-14.v2.json",
+      "hash": "9586f5c223b681743be2f227aad6567932d92e43531e3418e49dd2831c4051fe",
+      "zone": "colony",
+      "label": "The low passage",
+      "hint": "Wake nearby light colonies with a short sound. The ceiling larvae stay attached: their silk is dangerous.",
+      "checkpoint": null
+    },
+    {
+      "id": "reach-15",
+      "asset": "glowworm-15.v2.json",
+      "hash": "ab418046db50220add5e18a2b046c8ad4b614e6a2998b3f1f9dc7bde24071b0d",
+      "zone": "colony",
+      "label": "The resting ledge",
+      "hint": "Tilt to slide beneath low arches. Cross cracking stone promptly and watch the stream weaken.",
+      "checkpoint": 4
+    },
+    {
+      "id": "reach-16",
+      "asset": "glowworm-16.v2.json",
+      "hash": "e1785f40f6b70cc1133ca7ec847d357e34397e5d2e78a997547a2d11d26c37ce",
+      "zone": "colony",
+      "label": "The mirror alcove",
+      "hint": "An optional mirror alcove rises above the main trail. Rotate your phone to aim its fixed beam; return to this path afterward.",
+      "checkpoint": null
+    },
+    {
+      "id": "reach-17",
+      "asset": "glowworm-17.v2.json",
+      "hash": "d4acc64d701029eb38747672e3cafa04dbc0bf21dcb9ea711ab4403a06f76f1b",
+      "zone": "colony",
+      "label": "Stone that remembers",
+      "hint": "Tilt to slide beneath low arches. Cross cracking stone promptly and watch the stream weaken.",
+      "checkpoint": null
+    },
+    {
+      "id": "reach-18",
+      "asset": "glowworm-18.v2.json",
+      "hash": "cb21846a97bd6dfd31dd0e5687275d24534468e6a3d9e44ec7bf953e1f97d68f",
+      "zone": "colony",
+      "label": "The braided stream",
+      "hint": "Tilt to slide beneath low arches. Cross cracking stone promptly and watch the stream weaken.",
+      "checkpoint": null
+    },
+    {
+      "id": "reach-19",
+      "asset": "glowworm-19.v2.json",
+      "hash": "724b39c909fb0b49257080398d1d122c65c842aab66542d2cbb7a039675da85b",
+      "zone": "colony",
+      "label": "A ceiling of silk",
+      "hint": "Tilt to slide beneath low arches. Cross cracking stone promptly and watch the stream weaken.",
+      "checkpoint": null
+    },
+    {
+      "id": "reach-20",
+      "asset": "glowworm-20.v2.json",
+      "hash": "2342bde59a27bcd0e7979528405e53e05fc7b4e9cc123d6dd9095235d786bb6f",
+      "zone": "trial",
+      "label": "The last rest",
+      "hint": "Tilt to slide beneath low arches. Cross cracking stone promptly and watch the stream weaken.",
+      "checkpoint": 5
+    },
+    {
+      "id": "reach-21",
+      "asset": "glowworm-21.v2.json",
+      "hash": "85d1a7f28b63047e6c25006a2ed43f26a1e8490342b44781b0847916b8bd7a11",
+      "zone": "trial",
+      "label": "The narrow run",
+      "hint": "Combine what you learned. Rest before moving; wake a colony before committing to the next crossing.",
+      "checkpoint": null
+    },
+    {
+      "id": "reach-22",
+      "asset": "glowworm-22.v2.json",
+      "hash": "ca266346f264557d7c8dcd38db39a2fa69c0921413e75317e0f614e5bc44f399",
+      "zone": "trial",
+      "label": "Water and stone",
+      "hint": "Combine what you learned. Rest before moving; wake a colony before committing to the next crossing.",
+      "checkpoint": null
+    },
+    {
+      "id": "reach-23",
+      "asset": "glowworm-23.v2.json",
+      "hash": "0452aa5c48c76d2ea807468f09a0ed9404484160334dd87a7c8b662be9cf03e0",
+      "zone": "trial",
+      "label": "The final crossing",
+      "hint": "Combine what you learned. Rest before moving; wake a colony before committing to the next crossing.",
+      "checkpoint": null
+    },
+    {
+      "id": "reach-24",
+      "asset": "glowworm-24.v2.json",
+      "hash": "a96a20ccee78bc3cd57a82bd1ca3c97da495154b1fa5f8f7ba03f26465d16db9",
+      "zone": "trial",
+      "label": "A quieter shore",
+      "hint": "Combine what you learned. Rest before moving; wake a colony before committing to the next crossing.",
+      "checkpoint": null
+    },
+    {
+      "id": "starlit-water",
+      "asset": "glowworm-ferry.v2.json",
+      "hash": "1fb4f1c6a5d4a1322e0f2a4896aeb3593a60bf7eac40238d544bef76315606f6",
+      "zone": "ferry",
+      "label": "The starlit water",
+      "hint": "Walk onto the ferry, then tilt gently right. Stop by the waiting ferryman. Once he takes the helm, relax and watch the cave unfold.",
+      "checkpoint": 6
+    }
+  ]
+}

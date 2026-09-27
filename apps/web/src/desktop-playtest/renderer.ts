@@ -1,3 +1,4 @@
+import { renderGouacheRuntime } from './gouache-renderer'
 import type { LevelDocumentV2, LevelEntity } from '@journalocracy/contracts'
 import { drawPaperPlatform, drawPaperSpike, drawPaperSprite, ledgeArtMask, solidArtMask, spikeHasSolidBacking } from '../art/paper-atlas'
 import { paperPack } from '../art/paper-pack.generated'
@@ -326,6 +327,7 @@ function cameraFrame(document: LevelDocumentV2, state: DesktopState): Bounds {
  */
 export function renderDesktopPlaytest(ctx: CanvasRenderingContext2D, size: { width: number; height: number }, document: LevelDocumentV2, state: DesktopState): void {
   if (size.width <= 0 || size.height <= 0) return
+  if (document.assetPackId === 'glowworm-gouache-v1') { renderGouacheRuntime(ctx, size, document, state); return }
   const mapHeight = document.dimensions.height * TILE
   const scale = Math.min(size.width / VIEW.width, size.height / VIEW.height)
   const camera = cameraFrame(document, state); const zoom = VIEW.width / camera.width

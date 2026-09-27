@@ -1,0 +1,385 @@
+{
+  "schemaVersion": 1,
+  "chapter": "5-1",
+  "phase": "P1 art exploration",
+  "status": "p1-accepted",
+  "date": "2026-09-28",
+  "tool": "OpenAI built-in image_gen.imagegen",
+  "generationMode": "built-in",
+  "styleMasterStatus": "user-approved-p1-style-baseline",
+  "sourceGuide": "../../../docs/SWAYBOUND_CHAPTER_5_LEVEL_1_GUIDE.md",
+  "repositoryIdentityReference": "../../../docs/evidence/2026-09-09-campaign/paper-runtime/traveller-frames-contact.png",
+  "notes": [
+    "All 13 PNGs are AI-generated concept art, not runtime-ready sprites or measured level geometry.",
+    "Existing art folders were not modified.",
+    "References paths are relative to this manifest. K01 v1/v2 retained for comparison and traceability; v3 is the corrected candidate.",
+    "Generated-image cache originals were preserved. Final prompt text and generation reference roles are in prompts/.",
+    "No external stock image or artist style name was used. Existing traveller identity reference is a repository asset; original provenance is in art/paper-theatre/README.md."
+  ],
+  "assets": [
+    {
+      "id": "K02",
+      "file": "k02-cave-lighting-v1.png",
+      "prompt": "Use case: stylized-concept. Create ONE polished landscape 16:9 concept keyframe for Swaybound chapter 5-1, a 2D side-scrolling mobile adventure inspired by New Zealand glowworm caves. This is K02, the provisional visual style master for a whole coherent art set.\nART MEDIUM: cinematic hand-painted opaque gouache storybook illustration, broad confident painted shapes, restrained watercolor bleeding, very fine subtle paper grain, natural handmade edges, matte surfaces, no black cartoon outlines. Warm-hearted adventure and wonder, gentle tension, never horror. NOT photorealistic, not 3D, not vector paper cutout, not pixel art. Rocks have substantial simplified limestone forms; distant scenery is softer and lower contrast.\nCAMERA AND COMPOSITION: a strict SIDE-ON gameplay plane, left-to-right traversal. Wide cavern cutaway, layered rock depth behind a legible horizontal sequence of ledges and a dangerous gap. A tiny provisional hooded traveler, about 8% of image height, stands on a safe ledge in the lower left facing right, wearing cream and muted teal. The character is a scale placeholder, not the final selected character. Foreground footing and the next landing must be readable; no isometric ground or path receding into the screen.\nLIGHTING IS THE MAIN DESIGN TEST: deep midnight indigo #101B2D and desaturated teal rock #294653 with restrained wet-rock accents #658083. The traveler's head-mounted lamp casts a SMALL warm cream #F1D9AB cone, extending about one quarter of the image width and lighting only the feet, immediate rock and first edge. Farther right a SMALL loose cluster of fictional cyan guiding lights #68CEC6 flies in an arc toward a safe landing; this swarm illuminates a substantially broader region including the gap rim, several hanging threads and the far landing. These two light sources must visibly differ in range, warmth and softness. Most of the cavern remains dark, with selected readable forms and controlled tiny bright cores #D4F3DB. No full-scene neon glow, no gigantic lamp beam.\nGLOWWORM ECOLOGY SHAPES: sparse real glowworm colonies are tiny cyan light points ATTACHED to the ceiling, separate from the airborne fictional guiding swarm. A few fine, vertical sticky feeding threads of different lengths hang from those attached colonies; delicate bead-like highlights make their dangerous lower tips readable. They are hanging strands, NOT spiderwebs, vines, or thick glowing ropes. Keep at least one short safe passage underneath; background strands are softer and lower contrast.\nSCENE: limestone arches and stalactites, a dark stream below the gap with a few restrained horizontal reflections, rocks blocking some light naturally. A clear silhouette route, atmospheric depth, beauty through restraint. No extra characters, monsters, UI, labels, letters, symbols, arrows, watermark or border. One single finished composition.",
+      "references": [],
+      "source": "/Users/rione1/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-dc91a809-56ca-40cc-a72a-b84f9e1239ad.png",
+      "review": "Warm local headlamp and wider cyan swarm are distinct; attached ceiling points and long beaded threads read separately. Approved as a provisional style reference. Gap is conceptual, not measured gameplay geometry.",
+      "promptFile": "prompts/k02.txt",
+      "imageFile": "images/k02-cave-lighting-v1.png",
+      "selected": false,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 2210583,
+      "sha256": "7e06f05b66ef1f79f4432fbd9ffcbcb45ee38f7d69c7459cf01ab70d9660d8f5"
+    },
+    {
+      "id": "K01",
+      "file": "k01-pasture-entrance-v1.png",
+      "prompt": "Use case: stylized-concept. Generate ONE landscape 16:9 keyframe, K01 Pasture, hillside and cave entrance, for the same 2D side-scrolling mobile adventure as reference Image 1.\nREFERENCE ROLE: Image 1 is the approved PROVISIONAL BRUSHWORK AND MATERIAL SIMPLIFICATION reference only. Reuse its opaque hand-painted gouache, subtle paper grain, natural handmade edges, layered value structure and small storybook scale; transform the setting to an outdoor New Zealand-inspired pastoral limestone hillside. Do not reproduce the cave composition.\nSCENE AND COMPOSITION: A cohesive broad SIDE-ON playable hillside scene with dramatic elevation. At lower left a sunny pasture with a few small cream sheep far behind the gameplay plane. The actual traversal terrain climbs in clear, staggered grass-topped limestone shelves to a high central ridge, with a deep valley and receding blue-gray hills behind it to visibly establish height. The ridge descends rightward via a smooth slidable grassy slope with two small clear interruptions/pits, then a short bridge approach leading to a dark cave mouth at right. Keep a continuous understandable left-to-right side-on route; not isometric, no winding path receding away from the viewer, no impossible stacked map diagram. This is a key art scene, not a full detailed level map.\nMECHANISM SILHOUETTES near the cave: two distinct compact handcrafted structures separated by a safe bank: a folding timber bridge with obvious hinges and an angular dovetail catch at its far end, then a low round compass-ring bridge platform over a second small gap. No compass lettering, floating UI or abstract diagrams. The mechanism detail is secondary to the hillside and natural setting, and every approach has generous visible grass/rock footing.\nAt the cave mouth a small fixed warm lamp on a wooden post marks safety and transition. A tiny cream-and-muted-teal hooded traveler, roughly 7% of picture height, stands on the rising hillside facing right; only a provisional scale figure, no final character selection. Sheep are background life, not obstacles.\nPALETTE: cream wool #EEE7D7, warm afternoon daylight #E4C58C, muted grassy green #7E9470, moss #465F54, distant hills #718791, limestone with restrained blue-gray shadows. Matte timber #725B4A. Dark cave mouth indigo #101B2D. Atmosphere optimistic and adventurous, coherent with the cave painting but convincingly sunlit.\nFINISH: broad painted forms, restrained watercolor bleeding, no thick black outline, no shiny 3D surfaces, no photorealism or flat vector paper cutout. Keep the character and playable terrain readable at phone scale; use atmospheric softness on distant valley. No text, labels, HUD, border, watermark, enemies or extra structures. One finished panoramic illustration.",
+      "references": [
+        "images/k02-cave-lighting-v1.png"
+      ],
+      "source": "/Users/rione1/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-3443355b-833b-42c1-807b-5cc93f28f905.png",
+      "review": "Strong elevation, sheep, pasture-to-cave mood and medium consistency. Traversal path has a slight three-quarter appearance and slide gaps are under-expressed; retain as atmosphere candidate and refine the gameplay-plane version.",
+      "promptFile": "prompts/k01.txt",
+      "imageFile": "images/k01-pasture-entrance-v1.png",
+      "selected": false,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 2738684,
+      "sha256": "1e093bbd9064a8dc991194a2e9d46d14442bf5fe3bb56c97a93f42975b49d107"
+    },
+    {
+      "id": "C01-A",
+      "file": "c01-a-traveller-v1.png",
+      "prompt": "Use case: stylized-concept. Create ONE landscape 4:3 protagonist concept sheet C01-A for Swaybound's new glowworm cavern chapter, with exactly four views in a clean 2 by 2 arrangement. No text or labels.\nREFERENCE ROLES: Image 1 is the NEW painted cave style reference: preserve its opaque gouache brushwork, subtle grain, matte materials and restrained warm/cool lighting, NOT its placeholder character identity. Image 2 is the OLD game's character reference sheet: preserve ONLY the recognizable protagonist design motifs listed below, but repaint everything as soft tactile gouache, never copy its flat vector/polygon rendering or lavender backdrop.\nCHARACTER A, SAME PERSON IN ALL FOUR VIEWS: cream angular diamond-like folded hood, a very small dark face opening and neck, flared muted-teal cloak, cream front panel, diagonal warm-gold accent, slim dark lower legs. A practical tiny head-mounted lamp at the forehead, small understated backpack and sturdy small boots adapt the traveler to caving. Preserve the iconic angular cream hood silhouette and flared cloak. The old gold diamond lantern is a very small UNLIT keepsake clipped to the belt, not held and not a second light source. The figure is charming and mysterious, non-realistic, not a photoreal human face or a bulky armored adventurer.\nSHEET LAYOUT: Upper half on a plain warm gray-paper backdrop: upper LEFT one complete front view, upper RIGHT one complete strict RIGHT-facing side view; both feet on the same horizontal baseline, both figures the same size, entire hood and boots visible, comfortable margins. These large figures occupy about 38% of sheet height, leaving ample negative space. Lower half contains two small framed rectangular environmental insets of equal size: lower LEFT the identical character seen strictly from the side on a muted green grassy limestone ledge in warm daylight; lower RIGHT the identical character seen strictly from the side on a deep indigo cave ledge, a LIMITED short warm headlamp cone in front of them and sparse cool ceiling glowworm dots above. In each lower inset the figure is deliberately small, approximately 15% of inset height, to test the silhouette at mobile scale. Exactly one character in each view, four total instances.\nART: cinematic 2D storybook opaque gouache, broad painted shapes, natural handmade edges, fine paper grain, no thick black outline; cream #EEE7D7, muted teal #465F54 with a slightly brighter cloak, gold #E4C58C. Cave #101B2D and #294653; local warm lamp #F1D9AB versus attached cyan #68CEC6. Clothing silhouette, headlamp, boots, pack and keepsake placement consistent across all four views. Show material softness without overwhelming small silhouette details.\nNo titles, lettering, diagram arrows, numbers, watermarks, HUD, weapons, detached body parts, extra poses, extra accessories, wings or thick outlines. This is a comparison sheet for art selection, not a finished animation atlas.",
+      "references": [
+        "images/k02-cave-lighting-v1.png",
+        "../../../docs/evidence/2026-09-09-campaign/paper-runtime/traveller-frames-contact.png"
+      ],
+      "source": "/Users/rione1/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-8949d5c2-1da5-4555-98b3-6f1d01074a33.png",
+      "review": "Retains cream angular hood, teal flared cloak, gold accent and tiny dark face. New lamp, pack and boots coherent in main views; belt lantern is unlit. Lower insets are illustrative scale tests, not extracted final sprites.",
+      "promptFile": "prompts/c01-a.txt",
+      "imageFile": "images/c01-a-traveller-v1.png",
+      "selected": true,
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 2507751,
+      "sha256": "1813ac3b19088a8d07df7a461627fbf7c96c0ebc0ec4a6beb4a121e705e476d4",
+      "selectionScope": "visual direction"
+    },
+    {
+      "id": "C01-B",
+      "file": "c01-b-new-explorer-v1.png",
+      "prompt": "Use case: stylized-concept. Create ONE landscape 4:3 protagonist concept sheet C01-B, an ALTERNATIVE NEW EXPLORER for Swaybound's glowworm cavern chapter, to compare fairly against character A in reference Image 1.\nREFERENCE ROLE: Image 1 is the exact layout, figure scale, feet baseline, painted medium, background palette and inset-scene reference. Preserve that sheet's composition: two large front/profile views above and two equally sized outdoor/cave insets below. Do NOT retain its angular diamond hood, long flared cloak or protagonist identity. Replace the character in ALL FOUR views with one consistent new explorer design.\nCHARACTER B: a fictional small storybook explorer with a distinctly ROUNDED cream hood over a light rounded caving cap, compact short muted-teal raincoat ending at upper thigh, cream inner shirt, two clearly separated sturdy dark trouser legs and practical ankle boots. Small warm ochre scarf, small brown backpack, simple waist strap, no cloak. A small headlamp attached securely to the rounded cap at forehead height. Tiny shadowed face opening with minimal simple features, no realistic human portrait and no specified real-world identity. Rounded head plus compact jacket and visible legs must create a markedly different readable silhouette from A, not merely a color change. Keep the quiet curious adventurous personality, matte cloth and timber/leather-like pack finish. No hand lantern on B.\nFOUR VIEW LAYOUT: upper left complete front view; upper right complete strict RIGHT-facing profile view. Same size and baseline as Image 1's upper figures, entire head and boots visible, comfortable margins, plain warm gray paper background. Lower left the SAME B figure in the SAME small scale and composition as Image 1's grassy limestone outdoor inset. Lower right the SAME B figure in the SAME small scale and composition as Image 1's cave inset, wearing the identical outfit and backpack, with a short limited warm headlamp cone ahead. Exactly one figure per view, four instances total. Outdoor and cave framing must match A closely enough for direct comparison.\nMEDIUM: same cinematic hand-painted opaque gouache as the reference, broad natural brush forms, subtle fine paper grain, restrained watercolor bleeding, no heavy contour line. Cream #EEE7D7, teal #465F54, ochre #E4C58C, dark cave #101B2D with teal stone #294653 and sparse cyan attached glowworm points #68CEC6. Warm lamp #F1D9AB. Identical soft directional lighting on the two large studies.\nNo writing, labels, numbers, arrows, HUD, watermark, thick black outlines, vector art, 3D gloss, weapons, wings, extra poses or accessories. This is the alternative art direction candidate, not a selected final design.",
+      "references": [
+        "images/c01-a-traveller-v1.png"
+      ],
+      "source": "/Users/rione1/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-01880b32-bed0-4827-bbc6-c5bb189223ca.png",
+      "review": "Rounded hood, short coat and two visible legs clearly differ from A; sheet layout and inset environments closely match. Character and art style remain coherent. Selection pending.",
+      "promptFile": "prompts/c01-b.txt",
+      "imageFile": "images/c01-b-new-explorer-v1.png",
+      "selected": false,
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 2286090,
+      "sha256": "96f291bc41ccd3f69ccb67bdf978a6df9e4b49b9418a056e8602fe4df312a964",
+      "decision": "unselected-alternative"
+    },
+    {
+      "id": "B01",
+      "file": "b01-ferry-guide-v1.png",
+      "prompt": "Use case: stylized-concept. Create ONE 16:9 landscape concept sheet B01 showing a practical two-person timber ferry, calm boat guide NPC, and the boarding arrangement for a 2D side-scrolling mobile game.\nREFERENCE ROLES: Image 1 is the protagonist comparison sheet A, used only for the gouache medium, character world proportions and a provisional passenger scale figure. Using A here does NOT select A as the final protagonist; the design must accommodate either A or a short-coated explorer of the same height. Image 2 is the cave material and lighting reference. Keep the same broad opaque gouache, restrained grain, matte natural material edges and deep indigo / muted teal / warm cream palette.\nLAYOUT: three separate equal-width wide panels SIDE BY SIDE across the sheet, on a simple muted cave backdrop. The same exact small boat design appears in all three panels at the same size, SIDE PROFILE facing right, entire hull visible, same horizontal waterline and deck height, no perspective view. LEFT: empty boat moored beside a low limestone bank, unobstructed horizontal walkable deck and low gunwale visible, practical small oar stowed. CENTER: same boat carrying exactly TWO figures, small hooded traveler forward/right and calm ferryman aft/left at a simple oar steering position, clearly separated silhouettes and free deck space between them. RIGHT: traveler already aboard toward bow/right, ferryman taking ONE step from a small low bank at left onto the stern/left boarding edge; his foot meets the deck, no extra person.\nBOAT: a low stable shallow-draft wooden dinghy, roughly four traveler body-heights long, with simple broad curved planked hull, matte weathered timber #725B4A, modest pale worn edges and dark ribs. No tall sides hiding figures, no roof, no engine, no sailing rig, no huge tourist ferry, no wheelhouse. Level interior deck, logical foot positions and shore contact. One simple oar suitable for gentle steering, not a spear.\nFERRYMAN: calm approachable sturdy small storybook adult, slightly taller than the traveler, desaturated slate-blue practical raincoat, soft rounded brimmed working hat, simple warm shadowed face. A tiny belt lantern can remain dim/unlit. His silhouette must be different from the traveler's pointed hood. No elaborate facial realism, no ceremonial motifs or unresearched cultural symbols. Same attire and proportions in center and right panels.\nLIGHTING: enough soft neutral cool fill to inspect forms; a small warm shore lamp is allowed in the first panel. Cyan glints on water kept restrained. Broad rock backdrop and simple ripples, no dense glowing ceiling or fog hiding the deck. No lettering, titles, panel numbers, dimension marks, arrows, HUD, watermark, thick outlines or extra passengers. These are visual proportions and boarding studies, not collision geometry or final sprites.",
+      "references": [
+        "images/c01-a-traveller-v1.png",
+        "images/k02-cave-lighting-v1.png"
+      ],
+      "source": "/Users/rione1/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-a400830f-6d02-4289-8f14-1652e612fb4e.png",
+      "review": "Same low timber boat and guide across empty/occupied/boarding views. Exactly two occupants in occupied views. Usable conceptual deck and shore relationship; precise hull dimensions, seated/standing pose heights and foot contacts need production-sheet alignment after selection.",
+      "promptFile": "prompts/b01.txt",
+      "imageFile": "images/b01-ferry-guide-v1.png",
+      "selected": true,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 2479510,
+      "sha256": "7c4bd043e501b77be1e95716c338cd434b53c730298ffd61817f27fccfcb5954",
+      "selectionScope": "proportions direction"
+    },
+    {
+      "id": "K03",
+      "file": "k03-glowworm-hall-v1.png",
+      "prompt": "Use case: stylized-concept. Create ONE exquisite 16:9 landscape cinematic keyframe K03, the final peaceful scenic voyage in a glowworm cave, for Swaybound's 2D side-scrolling mobile adventure. The scene should feel truly beautiful, quiet, immense and worth reaching after a challenging journey.\nREFERENCE ROLES: Image 1 is the cave medium/geology/palette reference. Keep its hand-painted opaque gouache, fine subtle paper grain, broad carved limestone masses, restrained watercolor edges, dark indigo depth and controlled cyan glow. Image 2 is the boat and ferryman reference; keep the SAME low timber hull, matte planks, brimmed-hat slate-coated guide and small cream angular-hooded passenger A. The passenger is provisional and does not select the final hero.\nCOMPOSITION: a broad strict side-on waterline along the lower quarter. A very SMALL boat in the lower-left/center travels to the RIGHT, occupying about 16% of image width, two passengers total. The guide aft briefly points upward toward the ceiling, the traveler near the bow gazes upward, their silhouettes separate and readable. The boat is safely on calm river water, not approaching danger. Scale comes from the immense cavern above: soaring limestone vaults recede in three distinct layers into a vast central hall, natural arch openings and deep rock shadows frame the ceiling.\nGLOWWORM SPECTACLE: thousands of TINY cyan and soft blue-green attached bioluminescent points cluster organically along the ceiling and upper walls like a living constellation field. Density varies in broad graceful sweeps; leave dark rock gaps between clusters. The light sources remain tiny points, NOT giant glowing bulbs, flying beetles, stars in an open sky, plants or magical symbols. Delicate short bead-like feeding threads visible only in closer upper groups; they remain far above the safe boat route. Distant colonies become minute point texture. The ceiling and distant natural openings create an awe-inspiring rhythm of dark arches and constellations.\nWATER AND ATMOSPHERE: a slender waterfall descends from a side limestone shelf in the middle distance to the river, cool veil of low mist at its base. A foreground stalactite sheds a few restrained droplets into visible tiny ripple rings near the bottom edge. Long broken cyan reflections flicker across horizontal dark water; the boat interrupts and gently breaks them with a soft wake. No perfect mirror-copy reflection. The exit is suggested far right by a tiny warm dock lamp, subordinate to the luminous hall.\nCOLOR AND MEDIUM: midnight indigo #101B2D, cool limestone #294653, wet accents #658083, bioluminescence #68CEC6 with sparse pale cores #D4F3DB, one minute cream/gold accent #F1D9AB on boat/exit. Preserve lots of genuine darkness. Rich painterly depth, not photographic sharpness, no glossy 3D render, heavy bloom, neon blue wash, glitter overlay or huge bright fog. No gameplay HUD, labels, arrows, text, watermark, borders, monsters, danger effects, extra passengers or other boats. One unified serene hand-painted masterpiece.",
+      "references": [
+        "images/k02-cave-lighting-v1.png",
+        "images/b01-ferry-guide-v1.png"
+      ],
+      "source": "/Users/rione1/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-abc61917-ecfe-43e2-8afa-24aa9ff0327e.png",
+      "review": "Cohesive cave medium, immense luminous ceiling, layered halls, small two-person boat, pointing guide, waterfall, ripples and warm exit dock. No lethal hazards on the water route. The voyage duration/animation is not validated by this still.",
+      "promptFile": "prompts/k03.txt",
+      "imageFile": "images/k03-glowworm-hall-v1.png",
+      "selected": false,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 2484120,
+      "sha256": "62bd851a04c0890729394cb7ce07127eb562b61978022fc79031daf95d9b2740"
+    },
+    {
+      "id": "K01-v2",
+      "file": "k01-pasture-entrance-v2.png",
+      "prompt": "Use case: precise-object-edit / stylized-concept. Refine reference Image 1 into K01 version 2, a more usable SIDE-SCROLLING terrain keyframe. Preserve the existing gouache medium, sunlit palette, sheep in the distance, magnificent valley and limestone scenery, cave position, lamp, little traveler scale and overall outdoor mood. Change only the near gameplay terrain layout and bridge clarity.\nREBUILD THE PLAYABLE TERRAIN AS A TRUE SIDE ELEVATION across the foreground: its grass top is a clear thin connected profile read from left to right, with exposed limestone cutaway faces underneath. NO zigzag path going into depth. From lower left, three broad traversable rising shelves lead to a distinct high ridge near the center; from the ridge a clear smooth continuous downward slope descends right. In this downhill slope there are exactly TWO short visible narrow ground gaps with dark interiors, separated by plenty of solid sloped ground, so the viewer understands the future tilt-slide/jump challenge. Use conceptual but plausible gap widths, each roughly one small traveler's body width. Far mountains and valley may retain painterly depth; only the near interactive plane must read orthographically side-on.\nAt the bottom of the slope before the cave, show two compact bridge mechanisms over separate short gaps with a solid flat bank between them. First a wooden folding deck almost flat with a visible hinge and a clearly angular dovetail catch fitting into the opposite stone support. Second a low compass-disc bridge with a flat horizontal traversable top and a circular mechanism partly visible below, no overhead perspective tabletop; it still reads as a disc/rotating ring bridge in side elevation. No letters or UI. Make the route enter the cave at the right naturally.\nPreserve the tiny cream hood/teal cloak traveler on the uphill part. Retain beautiful broad opaque gouache, fine grain, matte natural forms, no outlines, no photo, no 3D. Do not add arrows, annotations, labels, inset panels, HUD or extra characters. Keep the background atmospheric and the foreground profile immediately readable on a phone. One full 16:9 landscape painting.",
+      "references": [
+        "images/k01-pasture-entrance-v1.png"
+      ],
+      "source": "/Users/rione1/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-37e9e325-8fec-49ad-afd8-0980e3586033.png",
+      "review": "Clearer side-elevation ascent, ridge, interrupted descent and separated bridges; preferred terrain-reference candidate. Mechanism drawing is still a concept silhouette, not an engineering or collision specification.",
+      "promptFile": "prompts/k01-v2.txt",
+      "imageFile": "images/k01-pasture-entrance-v2.png",
+      "selected": false,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 2798056,
+      "sha256": "8386d69b6b5aeaa1026baebf56f177145a95d89940be85e22e4af16f5e8cd91b"
+    },
+    {
+      "id": "M01",
+      "file": "m01-material-studies-v1.png",
+      "prompt": "Use case: stylized-concept. Generate ONE 16:9 landscape MATERIAL REFERENCE BOARD M01 for the same hand-painted 2D game world. This is a visual style sample sheet for consistent future asset creation, NOT a texture atlas.\nREFERENCE ROLES: Image 1 establishes outdoor gouache color, limestone and grass; Image 2 establishes cave rock, silk and restrained glow; Image 3 establishes the traveler's cloth finish. Match their broad opaque gouache shapes, matte handmade edges and fine subtle paper grain throughout. No alternative medium.\nLAYOUT: exactly EIGHT equal sized rectangular painted swatches in a clean FOUR COLUMNS by TWO ROWS grid, ample warm cream paper gutters. Every swatch fills most of its cell with a close-up material study, no characters, no miniature landscapes, no writing.\nTOP ROW, left to right:\n1. Dry pale limestone: chunky blue-gray shadow planes and warm cream broken edges, readable broad rock facets, restrained fine cracks.\n2. Wet cave limestone: substantial deep indigo and muted teal rock, just a few narrow cold reflective highlights, no plastic glossy surface.\n3. Grass and moss edge: muted warm green short grass growing along a limestone ledge lip, clumped soft brushwork, a little dark moss, not a photoreal lawn.\n4. Cream hood cloth: thick matte cream #EEE7D7 folded fabric, angular but soft fabric folds, visible fine gouache tooth, no garment/person.\nBOTTOM ROW, left to right:\n5. Muted teal coat cloth: matte teal #465F54 folds with one modest warm-gold stitched/trim accent, restrained painterly wear.\n6. Weathered boat timber: broad matte brown #725B4A planks with a dark seam and one simple wooden joint, softened pale edges, no overdrawn woodgrain.\n7. Glowworm silk: a small attached cyan colony near the upper edge of a deep indigo rock sample, several delicate vertical feeding strands of VARIED lengths with tiny spaced sticky bead highlights; fine strands, not spiderweb or thick neon ropes, no flying swarm.\n8. Dark river water: horizontal indigo brush strokes, broken cyan reflected dashes, one subtle circular droplet ripple, no mirror photograph or ocean waves.\nShared palette daylight #E4C58C, moss #465F54, cave #101B2D and #294653, restrained bioluminescence #68CEC6 and bright cores #D4F3DB. Make material differences clear while maintaining identical brush scale, hand-painted finish and detail restraint.\nNo text, hex codes, labels, numbers, arrows, borders beyond natural paper gutters, HUD, watermark, sprites, photorealism, 3D gloss or vector outlines. One polished coherent material board.",
+      "references": [
+        "images/k01-pasture-entrance-v2.png",
+        "images/k02-cave-lighting-v1.png",
+        "images/c01-a-traveller-v1.png"
+      ],
+      "source": "/Users/rione1/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-d5964c36-f668-4298-a0b7-a3064ce15173.png",
+      "review": "Eight material cells share brushwork; dry/wet rock, grass, cream/teal cloth, timber, silk and water are distinct. Silk tips are stylized luminous accents; actual production strands need subtler bead scale and runtime readability review.",
+      "promptFile": "prompts/m01.txt",
+      "imageFile": "images/m01-material-studies-v1.png",
+      "selected": false,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 2802901,
+      "sha256": "b1e8e9e662613eb3fa27aaf8d92f377931992aaaed6ce1c6c451c0d52f6c6f1c"
+    },
+    {
+      "id": "H01",
+      "file": "h01-mechanisms-hazards-v1.png",
+      "prompt": "Use case: stylized-concept. Create ONE 16:9 landscape H01 visual study board of interactive props and natural hazards for a hand-painted 2D glowworm-cave game. Reference Image 1 is the material master, Image 2 the scene and lighting master. Reuse their restrained matte opaque gouache, broad handmade limestone forms, subtle paper grain and indigo/teal/cream/wood palette. These are art studies, not measured engineering drawings.\nLAYOUT: exactly EIGHT clearly separated equal rectangular cells in FOUR COLUMNS by TWO ROWS, natural cream paper gutters. Each cell shows one clean SIDE-ON silhouette on a simple low-detail background, generous margins and visible footing. No perspective walk paths.\nTOP ROW, left to right:\n1. Folding Bridge & Dovetail Catch: a short brown timber bridge spanning a narrow gap between limestone ledges, chunky visible hinge at the left bank, a recognizable trapezoid dovetail tongue at the right end engaging a matching angular catch in the right support. Flat walkable deck, mechanically readable, no decorative chains or giant machinery.\n2. Compass Disc Bridge: a FULL VERTICAL CIRCULAR ring facing the viewer like a clock face, on a stone support, with a horizontal timber bridge deck spanning its diameter and a slim pointer rising PERPENDICULARLY from deck center toward the TOP of the ring. Four simple cardinal tick markers on the ring, no letters. Latch BELOW the ring and outside the deck silhouette. It is a wheel-like circle in the screen plane, NOT a horizontal tabletop, turntable or top-down compass. In-game letters will be added separately.\n3. Checkpoint lamp: a small dependable warm ivory lantern hanging from a simple wooden post beside a generous flat safe limestone resting ledge. Clear warm light pool and grounded base, no hazard, no icon.\n4. Feeding-thread hazard: ceiling-attached tiny cyan colony over a simple floor silhouette, with sparse hair-fine vertical feeding strands of varied lengths and tiny spaced sticky beads. One strand reaches low, another leaves a clear route underneath. Strands are delicate fine lines with readable highlights, not thick glowing ropes or webs.\nBOTTOM ROW, left to right:\n5. Low limestone arch: a clear shallow side-profile passage that a sliding character could pass through; flat readable floor, close rounded natural ceiling, safe open landing to the right, no spikes.\n6. Cracking ledge: a small limestone platform with an obvious developing structural crack, a few tiny falling rock crumbs and a visible safe solid ledge beside it; no explosion.\n7. Intermittent lateral current: water visibly jets HORIZONTALLY rightward from a side-rock aperture across a short low passage, curved stream and foam show direction naturally without arrows; safe waiting rock ledge sits outside its force. Do not turn this into a vertical waterfall.\n8. Optional mirror/light bridge: a small pivot-mounted reflective disc intercepts a fixed warm lamp beam, redirects a clear thin beam to a separate receiver mounted by a short unfolding timber bridge. Minimal readable components, subdued warm light, no magic glyphs.\nKeep the same artistic world in all cells, enough local contrast for important edges, darkness retained in cave cells. No people, captions, labels, letters, numbers, diagram arrows, HUD, borders beyond paper gutters, watermark, neon wash, photorealism or 3D gloss. One coherent finished board.",
+      "references": [
+        "images/m01-material-studies-v1.png",
+        "images/k02-cave-lighting-v1.png"
+      ],
+      "source": "/Users/rione1/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-b389ad64-2d68-4e7a-91c7-94c1a04a3165.png",
+      "review": "Eight study cells complete. Compass correctly uses a full screen-plane ring, perpendicular pointer and lower latch; headings must be drawn separately in runtime. Folding catch readable; mirror-beam angles and low-arch clearance remain conceptual. Lateral water is visually distinct from scenic waterfall.",
+      "promptFile": "prompts/h01.txt",
+      "imageFile": "images/h01-mechanisms-hazards-v1.png",
+      "selected": false,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 2737078,
+      "sha256": "b5c8a94c3c682f301ee1d150b37ce17aab55c0abe64842a6ab4d6ba0eeb3c599",
+      "decision": "lateral-current-revision-requested"
+    },
+    {
+      "id": "D01",
+      "file": "d01-failure-effects-v1.png",
+      "prompt": "Use case: illustration-story / stylized-concept. Create ONE 16:9 landscape D01 non-graphic failure/disappearance effect comparison storyboard for a gentle 2D hand-painted game. Image 1 is the character A reference. Image 2 is the cave medium and color reference. Use the SAME cream angular hood, teal cloak, tiny dark face, gold trim, boots and headlamp as A, and the SAME gouache finish. These are optional effect ideas for user selection; no choice is final.\nLAYOUT: precisely TWO horizontal rows, THREE equal cells in each row. All six cells show the SAME simple side-on indigo cave ledge, camera and scale, with subtle cream paper gutters and no text. Each row reads left to right: intact traveler, mid-disappearance, empty ledge with last residual effect. Align the feet and horizon across all cells. No danger object is needed; this compares visual transitions, not the cause of failure.\nTOP ROW, OPTION 1, WARM PAINT-FLECK FADE: first cell a full small right-facing A traveler in a gentle momentary loss-of-balance pose, headlamp dimming; second cell the silhouette softly fades into a few SMALL warm ivory and subdued gold gouache flecks, like dry brush pigment gently loosening, no sharp red shards and no explosion, partly recognizable upper hood; third cell the ledge is empty with just two or three fading pale-gold paint specks close to the floor. No large upward magical swarm. Restrained low-energy effect to lead into checkpoint reset.\nBOTTOM ROW, OPTION 2, COOL INK-WASH FADE: first cell the identical intact A traveler, same scale and pose; second cell the figure fades into a short desaturated blue-gray translucent brush wash close to the floor, silhouette remains partly visible, NO brilliant cyan particles and no glowing orbs; third cell empty ledge with the last thin gray-blue wisp dissipating. This effect must be clearly different from the cyan guiding swarm and attached glowworms.\nArt remains opaque-gouache storybook with handmade matte edges, subtle fine grain, deep indigo darks, no photographic human anatomy, no outlines, no glossy 3D. The two rows are alternate visual concepts, not a production animation sheet. Keep effects modest enough for fast readable reset rather than melodrama.\nNo injuries, blood, gore, dismemberment, skeletons, dead body, red paper shards, scary face, lightning, explosion, magic runes, lettering, numbering, captions, arrows, HUD or watermark. No extra figures; final cell of each row truly contains no character.",
+      "references": [
+        "images/c01-a-traveller-v1.png",
+        "images/k02-cave-lighting-v1.png"
+      ],
+      "source": "/Users/rione1/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-746cb5e2-068e-4923-a719-20876aa9f643.png",
+      "review": "Two complete three-state visual transitions; warm flecks vs low blue-gray wash distinct from cyan swarm. No old red paper shards. A is a proxy only; timing and final character adaptation remain pending.",
+      "promptFile": "prompts/d01.txt",
+      "imageFile": "images/d01-failure-effects-v1.png",
+      "selected": true,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 2427091,
+      "sha256": "702f4604c4dfb230748db15e522e38d3116bc2c8c89c03f7a82300b369dbb1b0",
+      "selectionScope": "top row only"
+    },
+    {
+      "id": "K01-v3",
+      "file": "k01-pasture-entrance-v3.png",
+      "prompt": "Use case: precise-object-edit. Image 1 is the edit target: the sunny outdoor side-scrolling hillside K01. Image 2 is ONLY a mechanism design reference: use its TOP ROW SECOND CELL compass bridge.\nChange ONLY the rightmost compass bridge near the cave entrance in Image 1. The current small horizontal circular tabletop is wrong. Replace it with the FULL VERTICAL ROUND RING structure shown in Image 2's top-second cell: its circle faces the viewer in the same side-on screen plane, timber deck crosses horizontally through its diameter, a central pointer stands perpendicular to the deck pointing upward to the ring's top, four small cardinal ticks, latch below the circle. The ring's diameter can be roughly one and a half times the small traveler's full body height. Set its horizontal deck flush with the two existing grassy banks so it remains a usable crossing. Its lower ring may extend into the gap, its upper ring stands above the path. No lettering on this concept image.\nUse the outdoor painting's warm natural wood and limestone lighting, with the same opaque gouache brushwork and fine grain; do not import the dark cave backdrop from Image 2.\nPreserve ALL OTHER CONTENT from Image 1: exact sheep, traveler, grass, exposed limestone, three ascending shelves, central ridge, two ground gaps, downhill slope, separate folding bridge to the left of the compass bridge, valley, sky, cave, warm lamp, camera, overall landscape composition and palette. No labels, arrows, HUD, extra props or text. One finished 16:9 landscape image, no panels.",
+      "references": [
+        "images/k01-pasture-entrance-v2.png",
+        "images/h01-mechanisms-hazards-v1.png"
+      ],
+      "source": "/Users/rione1/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-e03f2ad4-7552-44bf-931a-6c3196694a85.png",
+      "review": "Preferred corrected outdoor candidate: side-elevation terrain and full vertical compass ring. Generated edit also enlarged ring support and slightly changed adjacent bank, so exact level spacing remains to be authored. v1 is atmosphere-only and v2 is superseded for compass appearance.",
+      "promptFile": "prompts/k01-v3.txt",
+      "imageFile": "images/k01-pasture-entrance-v3.png",
+      "selected": true,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 2663809,
+      "sha256": "5f2c57c02e5966a1acc61415b21447f8032f710cf9203f8223babd017fa82ced",
+      "selectionScope": "visual direction"
+    },
+    {
+      "id": "H01-v2",
+      "file": "h01-mechanisms-hazards-v2.png",
+      "prompt": "Use case: precise-object-edit.\nAsset: H01 version 2, a gouache visual reference board for a 2D glowworm-cave game.\nInput Image 1 is the EDIT TARGET. It contains an existing four-column, two-row board of eight mechanism/hazard studies.\nPrimary request: change ONLY the BOTTOM ROW, THIRD COLUMN cell, the lateral water-current study. Preserve the other SEVEN cells, their exact subjects, layout, framing, gutters, composition, palette, brushwork and lighting. Do not redraw the whole board or change its canvas dimensions.\nWithin the bottom-third cell, remove the conspicuous manufactured brass circular pipe/nozzle. Redesign the water hazard as a natural underground limestone current: an irregular dark eroded fissure in the left cave wall opens low over a shallow rock channel. Water surges predominantly HORIZONTALLY from left to right at ankle-to-waist level above the playable rock shelf, not as a high fountain and not as a vertical waterfall. Show a broad low stream/sheet of water, naturally continuous, with a few elongated broken ivory foam streaks and scattered droplets that clearly indicate its rightward direction. Let parts of the dark channel floor remain visible through the shallow teal water. Reduce the enormous spray and large white splashes of the old cell.\nMake the terrain relationships easy to read: a small DRY stable waiting shelf sits just behind and slightly above the active current, outside its force; a separate flat dry recovery ledge sits on the far/right side. Give these safe surfaces clear, quiet silhouettes. The active shallow channel between them is the visibly swept area; any lower dark drainage recess should be clearly below the route, not mistaken for a walkable reflection.\nThis is a single active-phase visual study of an intermittent lateral current. Do not add a second phase panel, person, arrows, text, timing UI or magical source. Preserve the cave's natural limestone, fixed tiny ceiling glowworm points and restrained cold-light palette. The current itself is translucent water reflecting available light, not self-luminous energy. Keep the same broad matte opaque gouache, natural handmade edges, subtle fine paper grain and deep indigo/teal forms as the other cells. No photorealism, 3D gloss, water cannon, plumbing, metal rim, sewer pipe, poison, electricity, extra props or watermark.\nCRITICAL: All changes stay within the existing lower-row third cell. The compass ring, folding bridge, checkpoint lamp, threads, low arch, cracking ledge and mirror bridge must remain visually unchanged. Output one complete finished 16:9 board with the same eight-cell arrangement.",
+      "references": [
+        "images/h01-mechanisms-hazards-v1.png"
+      ],
+      "source": "/Users/rione1/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-5ba388ce-59e0-48bc-8af8-6800bec566d2.png",
+      "review": "Lower-row third cell now uses an irregular natural rock outlet and low horizontal surge with dry ledges. The other seven visual studies are retained in composition; no pixel-identity claim. User review pending.",
+      "promptFile": "prompts/h01-v2.txt",
+      "imageFile": "images/h01-mechanisms-hazards-v2.png",
+      "selected": false,
+      "decision": "direction-accepted-lower-water-revision-requested",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 2616436,
+      "sha256": "8909e7bd267d7f9d362c4634e09b8763a021444e40e3af95fdb6e4aab084017e"
+    },
+    {
+      "id": "H01-v3",
+      "file": "h01-mechanisms-hazards-v3.png",
+      "prompt": "Use case: precise-object-edit.\nInput Image 1 is the existing H01 v2 eight-cell gouache board and is the EDIT TARGET.\nUser feedback: The natural rock outlet and LEFT-TO-RIGHT current direction are acceptable, but the LOWER WATER in the bottom-row third cell looks unnatural. Refine that water only. Keep all other seven cells, the four-column/two-row layout, cream gutters, subjects, palette and painting style unchanged.\nTARGET: bottom row, THIRD column, the blue water-current cell. Preserve the upper-left natural limestone fissure, the dominant rightward flow, dry side ledges and overall small cave setting. Repaint the lower water and its immediate supporting channel to make one physically coherent gravity-driven stream.\nThe current must be visibly supported by a gently descending irregular limestone streambed, not hanging in midair as a blue ribbon. Let the main surge travel right across a short shallow rocky chute, staying in contact with dark wet stone. Continue that same water naturally down ONE small eroded rock lip into a single connected low receiving pool. The little step/drop is secondary; the dominant hazard direction remains horizontal/rightward, not a tall waterfall. The lower pool has a LEVEL horizontal surface with quieter broken reflections and a modest foam patch exactly where the water enters. Show dark water depth beneath that surface; no second diagonal water plane, stacked water shelf, raised blue slab, impossible fold, disconnected floating stream or water wrapping around the front rock like a ribbon.\nUse thin, irregular foam streaks following the main rightward current and small splashes only where water actually meets rock or lands in the pool. Avoid perfectly circular decorative white rings, overlarge droplets and excessive cyan glow. Retain two clear DRY ledge silhouettes at the sides; water contact and bank edges must be easy to understand. Keep a dark natural stone bed visible under the shallow flowing sections. The current reflects the cave's existing light and is NOT self-luminous.\nArt invariants: the same matte opaque gouache, broad rock planes, restrained handmade edges, fine paper grain, indigo shadows and cool teal water as the original. No metal nozzle, plumbing, arrows, labels, people, extra props, HUD, new panels or watermark.\nOnly the bottom-third water cell may change; the folding bridge, compass ring, checkpoint lamp, threads, low arch, cracked ledge and mirror bridge must retain their original visual structures. Output the full finished board at the original 16:9 composition.",
+      "references": [
+        "images/h01-mechanisms-hazards-v2.png"
+      ],
+      "source": "/Users/rione1/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-875d9dbe-d8ab-4f5b-b671-39964ae365d6.png",
+      "review": "Rightward natural current retained; lower water now has a visible rock bed, short connected drop and level receiving pool. Other seven studies retain their visual structure. User accepted the revision in selection record 03.",
+      "promptFile": "prompts/h01-v3.txt",
+      "imageFile": "images/h01-mechanisms-hazards-v3.png",
+      "selected": true,
+      "decision": "revision-accepted",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 2568394,
+      "sha256": "4d5d479ee2601989e225214602b7cf934a6b13c8a1cacb8270a8b56132dd8e4c",
+      "selectionScope": "H01 v3 lateral-current visual revision; runtime behaviour remains unimplemented"
+    }
+  ],
+  "selection": {
+    "sourceFile": "selections/2026-09-28-user-selection-03.md",
+    "sourceSha256": "59bb1d039d640dd1b88c8fdaa35f9d07de6307b5d371a1e4e91d0cb0aa2c2c81",
+    "summaryFile": "SELECTION.md",
+    "styleDirection": "accepted",
+    "hero": "C01-A",
+    "exterior": "K01-v3",
+    "boatAndGuide": "B01",
+    "oldLantern": "unlit-belt-keepsake",
+    "failureEffect": {
+      "asset": "D01",
+      "region": "top row",
+      "treatment": "warm-paint-flecks"
+    },
+    "requestedRevision": null,
+    "revisionCandidate": "H01-v3",
+    "revisionAccepted": true,
+    "p1Accepted": true,
+    "previousRevisionReview": {
+      "asset": "H01-v2",
+      "directionAccepted": true,
+      "decision": "revise-lower-water"
+    },
+    "revisionNotes": "暂无 / None",
+    "acceptance": {
+      "date": "2026-09-28",
+      "sourceType": "direct-user-message",
+      "quote": "P1验收通过",
+      "recordFile": "selections/2026-09-28-p1-acceptance.md",
+      "recordSha256": "0ff5801ca98abb2abf9ea0a53a1d97659ef838b7d0e93aeeabcff95bb93e6a65"
+    }
+  },
+  "selectionHistory": [
+    {
+      "sourceFile": "selections/2026-09-28-user-selection.md",
+      "sourceSha256": "6178bac1b06cc92f93c51d158ce590b711d5106d56aeb05e03e1626a90213f73",
+      "summaryFile": "SELECTION.md",
+      "styleDirection": "accepted",
+      "hero": "C01-A",
+      "exterior": "K01-v3",
+      "boatAndGuide": "B01",
+      "oldLantern": "unlit-belt-keepsake",
+      "failureEffect": {
+        "asset": "D01",
+        "region": "top row",
+        "treatment": "warm-paint-flecks"
+      },
+      "requestedRevision": "优化H01的侧向水流",
+      "revisionCandidate": "H01-v2",
+      "revisionAccepted": false,
+      "p1Accepted": false
+    },
+    {
+      "sourceFile": "selections/2026-09-28-user-selection-02.md",
+      "sourceSha256": "188b035677c0b1c365d6fee0e62d963cd48643ce12528ff342b3f54813542bb5",
+      "summaryFile": "SELECTION.md",
+      "styleDirection": "accepted",
+      "hero": "C01-A",
+      "exterior": "K01-v3",
+      "boatAndGuide": "B01",
+      "oldLantern": "unlit-belt-keepsake",
+      "failureEffect": {
+        "asset": "D01",
+        "region": "top row",
+        "treatment": "warm-paint-flecks"
+      },
+      "requestedRevision": "优化H01的侧向水流，现在的方向可以接受，但是下方水流不自然",
+      "revisionCandidate": "H01-v3",
+      "revisionAccepted": false,
+      "p1Accepted": false,
+      "previousRevisionReview": {
+        "asset": "H01-v2",
+        "directionAccepted": true,
+        "decision": "revise-lower-water"
+      }
+    },
+    {
+      "sourceFile": "selections/2026-09-28-user-selection-03.md",
+      "sourceSha256": "59bb1d039d640dd1b88c8fdaa35f9d07de6307b5d371a1e4e91d0cb0aa2c2c81",
+      "summaryFile": "SELECTION.md",
+      "styleDirection": "accepted",
+      "hero": "C01-A",
+      "exterior": "K01-v3",
+      "boatAndGuide": "B01",
+      "oldLantern": "unlit-belt-keepsake",
+      "failureEffect": {
+        "asset": "D01",
+        "region": "top row",
+        "treatment": "warm-paint-flecks"
+      },
+      "requestedRevision": null,
+      "revisionCandidate": "H01-v3",
+      "revisionAccepted": true,
+      "p1Accepted": false,
+      "previousRevisionReview": {
+        "asset": "H01-v2",
+        "directionAccepted": true,
+        "decision": "revise-lower-water"
+      },
+      "revisionNotes": "暂无 / None"
+    }
+  ]
+}

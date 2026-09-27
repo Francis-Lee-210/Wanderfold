@@ -117,3 +117,44 @@ The game and Web canvas now render the same generated vector pack. Presentation
 uses named resources and cached pictures; maps and simulation remain independent
 of the skin. See the [editable art source and regeneration guide](../../art/paper-theatre/README.md)
 and its current production-candidate acceptance limits.
+
+## Chapter 5-1: Glowworm Cavern
+
+The official offline journey now includes `glowworm-cavern` after 4-4. It uses
+`assets/levels/glowworm-cavern.stage.json` to bind 24 walking sections and a ferry
+section under one completion identity. See [the bilingual guide](../../docs/SWAYBOUND_CHAPTER_5_LEVEL_1_GUIDE.md),
+[composition decision](../../docs/adr/0002-compose-the-official-glowworm-stage-from-v2-sections.md)
+and [verification and device checklist](../../docs/evidence/2026-09-28-glowworm-production/README.md).
+
+`lib/gameplay/glowworm/` separates pure deterministic mechanics/stage lifecycle,
+native capture, controller ownership and gouache rendering. New mechanics also
+execute in the desktop Dart runtime. Existing ordinary levels retain their
+renderer and sensor defaults. Remote publication/PIN snapshot support has not
+been expanded by this offline addition.
+
+For a debug/profile direct entry, without unlocking or changing journey saves:
+
+```bash
+flutter run --profile --target lib/glowworm_main.dart -d <device-id>
+```
+
+Native preview saves are separate under `swaybound/glowworm-production-preview`.
+The pause menu's **Copy test report** includes frame timings and stage identity.
+The official campaign remains `lib/main.dart`; the older P2 prototype remains
+`lib/glowworm_p2_main.dart`. Do not use P2 evidence as production acceptance.
+
+From the repository root, check/export assets and build a local author preview:
+
+```bash
+node scripts/glowworm/build-art.mjs --check
+python3 scripts/glowworm/verify-legacy.py
+SWAYBOUND_FLUTTER_SDK=/path/to/flutter bash scripts/glowworm/build-preview.sh
+python3 -m http.server 8767 --bind 127.0.0.1 --directory apps/mobile/build/glowworm-production-web
+```
+
+Open `http://127.0.0.1:8767/`. `?section=10` opens the first colony and
+`?section=24` the final ferry (zero-based author inspection). Browser controls
+are explicitly equivalent input with session-only saves, not hardware evidence.
+Use the nine component definitions and ordinary V2 JSON import/export in the Web
+editor for section authoring. `node scripts/glowworm/build-level.mjs` regenerates
+the official maps and their manifest after building contracts.
