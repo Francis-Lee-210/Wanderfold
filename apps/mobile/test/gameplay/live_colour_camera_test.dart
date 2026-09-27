@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/gameplay/colour_camera_preview.dart';
 import 'package:journalocracy_mobile/gameplay/flame/level_game.dart';
 import 'package:journalocracy_mobile/gameplay/level_screen.dart';
+import 'package:journalocracy_mobile/gameplay/level_menu.dart';
 import 'package:journalocracy_mobile/levels/component_catalogue.dart';
 import 'package:journalocracy_mobile/sensors/media_sensor_device.dart';
 import 'package:swaybound_sensors/swaybound_sensors.dart';
@@ -199,6 +200,17 @@ void main() {
     expect(find.text('Camera is off in Settings'), findsOneWidget);
     expect(find.text('Camera help'), findsOneWidget);
     expect(find.byType(CameraPreview), findsNothing);
+    await tester.tap(find.text('Camera help'));
+    await tester.pump();
+    expect(find.byType(LevelMenuPanel), findsOneWidget);
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.text('Take a breath'), findsNothing);
+    expect(find.textContaining('Allow Camera for Swaybound'), findsOneWidget);
+    await captureSensorGame(tester, 'camera-help-menu');
+    await tester.tap(find.text('Back to pause'));
+    await tester.pump();
+    expect(find.text('Take a breath'), findsOneWidget);
+    expect(h.cameras, isEmpty);
   });
 
   testWidgets(

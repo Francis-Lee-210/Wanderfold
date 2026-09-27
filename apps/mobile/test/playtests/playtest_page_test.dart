@@ -299,7 +299,8 @@ void main() {
             .onPressed,
         isNull,
       );
-      await tester.tap(find.byTooltip('Exit level'));
+      await tester.ensureVisible(find.text('Return home'));
+      await tester.tap(find.text('Return home'));
       await tester.pump();
       expect(find.text('Light restored'), findsOneWidget);
       storage.fail = false;
@@ -315,7 +316,8 @@ void main() {
         ),
         findsOneWidget,
       );
-      await tester.tap(find.byTooltip('Exit level'));
+      await tester.ensureVisible(find.text('Return home'));
+      await tester.tap(find.text('Return home'));
       await tester.pumpAndSettle();
       expect(find.text('Local playtest'), findsOneWidget);
     },

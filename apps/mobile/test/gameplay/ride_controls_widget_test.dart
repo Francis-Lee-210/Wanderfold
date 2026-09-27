@@ -130,7 +130,8 @@ void main() {
       await advance(30);
       expect(devices.last.active, isFalse);
       expect(game.simulation.mechanisms!.view('boat').x, movingX);
-      await tester.tap(find.byTooltip('Resume level'));
+      await tester.ensureVisible(find.text('Continue'));
+      await tester.tap(find.text('Continue'));
       await advance(1);
       await tilt(0, 50);
       expect(game.simulation.mechanisms!.view('boat').x, movingX);

@@ -169,7 +169,9 @@ void main() {
       expect(find.byType(LevelScreen), findsOneWidget);
       expect(audio.active, isFalse);
       expect(audio.disposed, isFalse);
-      await tester.tap(find.byTooltip('Resume level'));
+      await tester.tap(find.text('Keep playing'));
+      await tester.pump();
+      expect(find.text('Leave this level?'), findsOneWidget);
       expect(audio.active, isFalse);
       audio.stopGate!.complete();
       await transition(tester);

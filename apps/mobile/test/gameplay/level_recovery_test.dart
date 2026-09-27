@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' show ViewFocusDirection, ViewFocusEvent, ViewFocusState;
 
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
@@ -6,7 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/gameplay/flame/level_game.dart';
 import 'package:journalocracy_mobile/gameplay/input/world_input_frame.dart';
-import 'package:journalocracy_mobile/gameplay/level_recovery_dialog.dart';
+import 'package:journalocracy_mobile/gameplay/level_menu.dart';
 import 'package:journalocracy_mobile/gameplay/level_screen.dart';
 import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
 import 'package:journalocracy_mobile/levels/component_catalogue.dart';
@@ -25,6 +26,27 @@ Future<void> settleDialog(WidgetTester tester) async {
   await tester.pump();
 }
 
+void expectSingleMenu(String title) {
+  expect(find.byType(LevelMenuPanel), findsOneWidget);
+  expect(find.byType(AlertDialog), findsNothing);
+  final panel = find.byType(LevelMenuPanel);
+  for (final heading in [
+    'Take a breath',
+    'Restart options',
+    'Leave this level?',
+    'Leave without saving?',
+    'Stage guide',
+  ]) {
+    final text = find.descendant(of: panel, matching: find.text(heading));
+    // Restart options can also be a button on the pause page.
+    if ((heading == 'Restart options' || heading == 'Stage guide') &&
+        title == 'Take a breath') {
+      continue;
+    }
+    expect(text, heading == title ? findsOneWidget : findsNothing);
+  }
+}
+
 void main() {
   setUpAll(loadSensorCaptureFonts);
 
@@ -39,7 +61,7 @@ void main() {
       final position = sim.player.x;
       await tester.tap(find.byTooltip('Restart options'));
       await settleDialog(tester);
-      expect(find.byType(LevelRecoveryDialog), findsOneWidget);
+      expectSingleMenu('Restart options');
       final ticks = sim.ticks;
       h.game.update(1);
       expect(sim.ticks, ticks);
@@ -56,8 +78,8 @@ void main() {
           )
           .onPressed!();
       await tester.pump();
-      expect(find.byType(LevelRecoveryDialog), findsOneWidget);
-      await tester.tap(find.text('Cancel'));
+      expectSingleMenu('Restart options');
+      await tester.tap(find.text('Keep playing'));
       await settleDialog(tester);
       expect(sim.paused, isFalse);
       expect(sim.player.x, position);
@@ -66,9 +88,9 @@ void main() {
       await tester.sendKeyDownEvent(LogicalKeyboardKey.keyR);
       await tester.sendKeyUpEvent(LogicalKeyboardKey.keyR);
       await settleDialog(tester);
-      expect(find.byType(LevelRecoveryDialog), findsOneWidget);
+      expectSingleMenu('Restart options');
       expect(sim.attempts, 1);
-      await tester.tap(find.text('Cancel'));
+      await tester.tap(find.text('Keep playing'));
       await settleDialog(tester);
       expect(h.game.inputProvider().horizontal, 0);
       expect(tester.takeException(), isNull);
@@ -129,9 +151,9 @@ void main() {
       await tester.tap(find.byTooltip('Pause level'));
       await tester.pump();
       await tester.ensureVisible(
-        find.widgetWithText(TextButton, 'Restart options'),
+        find.widgetWithText(OutlinedButton, 'Restart options'),
       );
-      await tester.tap(find.widgetWithText(TextButton, 'Restart options'));
+      await tester.tap(find.widgetWithText(OutlinedButton, 'Restart options'));
       await settleDialog(tester);
       expect(find.text('No checkpoint reached yet.'), findsOneWidget);
       expect(
@@ -142,7 +164,7 @@ void main() {
             .onPressed,
         isNull,
       );
-      await tester.tap(find.text('Cancel'));
+      await tester.tap(find.text('Back to pause'));
       await settleDialog(tester);
       expect(h.game.simulation.paused, isTrue);
       expect(h.game.simulation.attempts, 1);
@@ -168,7 +190,8 @@ void main() {
         if (confirm) {
           await confirmFullRestart(tester);
         } else {
-          await tester.tap(find.text('Cancel'));
+          await tester.pump();
+          await tester.tap(find.text('Back to pause'));
           await settleDialog(tester);
         }
         expect(h.game.simulation.paused, isTrue);
@@ -191,7 +214,7 @@ void main() {
       final position = h.game.simulation.player.x;
       await tester.tap(find.byTooltip('Exit level'));
       await settleDialog(tester);
-      expect(find.byType(LeaveLevelDialog), findsOneWidget);
+      expectSingleMenu('Leave this level?');
       await captureSensorGame(tester, 'checkpoint-exit-confirmation');
       await tester.tap(find.text('Keep playing'));
       await settleDialog(tester);
@@ -200,7 +223,7 @@ void main() {
       expect(h.game.simulation.paused, isFalse);
       await tester.binding.handlePopRoute();
       await settleDialog(tester);
-      expect(find.byType(LeaveLevelDialog), findsOneWidget);
+      expectSingleMenu('Leave this level?');
       await confirmLeaveLevel(tester);
       await settleDialog(tester);
       expect(find.byType(LevelScreen), findsNothing);
@@ -226,6 +249,9 @@ void main() {
       await settleDialog(tester);
       expect(h.game.simulation.attempts, 1);
       expect(h.game.simulation.paused, isTrue);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.binding.handlePopRoute();
+      expectSingleMenu('Restart options');
       tester
           .widget<IconButton>(
             find.byWidgetPredicate(
@@ -235,7 +261,8 @@ void main() {
           )
           .onPressed!();
       await tester.pump();
-      expect(find.byType(LevelRecoveryDialog), findsNothing);
+      expectSingleMenu('Restart options');
+      expect(find.text('Restoring level…'), findsOneWidget);
       closing.complete();
       await tester.runAsync(() => Future<void>.delayed(Duration.zero));
       await settleDialog(tester);
@@ -257,32 +284,172 @@ void main() {
       expect(h.game.simulation.attempts, 1);
       expect(h.game.simulation.hasCheckpoint, isTrue);
       expect(h.game.simulation.paused, isTrue);
-      expect(find.textContaining('Game audio could not stop'), findsOneWidget);
+      expect(find.textContaining('Could not stop audio'), findsOneWidget);
+      expectSingleMenu('Restart options');
+      h.audio.failStop = false;
+      await confirmFullRestart(tester);
+      expect(h.game.simulation.hasCheckpoint, isFalse);
+      expect(h.game.simulation.paused, isFalse);
     },
   );
+
+  testWidgets('pause submenus replace the panel and Back returns to pause', (
+    tester,
+  ) async {
+    final h = _Harness();
+    await h.open(tester, withGuide: true);
+    addTearDown(() => h.close(tester));
+    h.reachCheckpoint();
+    await tester.tap(find.byTooltip('Pause level'));
+    await tester.pump();
+    expectSingleMenu('Take a breath');
+    await settleDialog(tester);
+    await tester.pump(const Duration(milliseconds: 200));
+    await captureSensorGame(tester, 'pause-menu');
+    await tester.tap(find.widgetWithText(OutlinedButton, 'Restart options'));
+    await tester.pump();
+    expectSingleMenu('Restart options');
+    await tester.binding.handlePopRoute();
+    await tester.pump();
+    expectSingleMenu('Take a breath');
+    expect(h.game.simulation.paused, isTrue);
+    await tester.ensureVisible(find.text('Stage guide'));
+    await tester.tap(find.text('Stage guide'));
+    await tester.pump();
+    expectSingleMenu('Stage guide');
+    final ticks = h.game.simulation.ticks;
+    h.game.update(1);
+    expect(h.game.simulation.ticks, ticks);
+    await settleDialog(tester);
+    await tester.pump(const Duration(milliseconds: 200));
+    await captureSensorGame(tester, 'stage-guide-in-game');
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await tester.pump();
+    expectSingleMenu('Take a breath');
+    expect(h.game.simulation.paused, isTrue);
+    await tester.ensureVisible(find.text('Return home'));
+    await tester.tap(find.text('Return home'));
+    await tester.pump();
+    expectSingleMenu('Leave this level?');
+    await tester.tap(find.text('Back to pause'));
+    await tester.pump();
+    expectSingleMenu('Take a breath');
+    expect(h.game.simulation.paused, isTrue);
+    await tester.tap(find.text('Continue'));
+    await tester.pump();
+    expect(find.byType(LevelMenuPanel), findsNothing);
+    expect(h.game.simulation.paused, isFalse);
+  });
+
+  testWidgets(
+    'Escape cancels an active-game submenu; outside taps cannot resume',
+    (tester) async {
+      final h = _Harness();
+      await h.open(tester);
+      addTearDown(() => h.close(tester));
+      h.reachCheckpoint();
+      await tester.tap(find.byTooltip('Restart options'));
+      await tester.pump();
+      final attempts = h.game.simulation.attempts;
+      await tester.tapAt(const Offset(20, 200));
+      await tester.pump();
+      expectSingleMenu('Restart options');
+      expect(h.game.simulation.paused, isTrue);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pump();
+      expect(find.byType(LevelMenuPanel), findsNothing);
+      expect(h.game.simulation.paused, isFalse);
+      expect(h.game.simulation.attempts, attempts);
+      await tester.tap(find.byTooltip('Exit level'));
+      await tester.pump();
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump();
+      await tester.binding.handlePopRoute();
+      await tester.pump();
+      expectSingleMenu('Take a breath');
+      expect(h.game.simulation.paused, isTrue);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('lost window focus requires Continue after a menu cancellation', (
+    tester,
+  ) async {
+    final h = _Harness();
+    await h.open(tester);
+    addTearDown(() => h.close(tester));
+    await tester.tap(find.byTooltip('Restart options'));
+    await tester.pump();
+    for (final state in [ViewFocusState.unfocused, ViewFocusState.focused]) {
+      tester.binding.handleViewFocusChanged(
+        ViewFocusEvent(
+          viewId: tester.view.viewId,
+          state: state,
+          direction: ViewFocusDirection.forward,
+        ),
+      );
+    }
+    await tester.pump();
+    expect(find.text('Back to pause'), findsOneWidget);
+    await tester.tap(find.text('Back to pause'));
+    await tester.pump();
+    expectSingleMenu('Take a breath');
+    expect(h.game.simulation.paused, isTrue);
+    await tester.tap(find.text('Continue'));
+    await tester.pump();
+    expect(h.game.simulation.paused, isFalse);
+  });
 
   for (final scale in [1.0, 1.8]) {
     testWidgets(
       'small landscape recovery choices remain reachable at text scale $scale',
       (tester) async {
         final h = _Harness();
-        await h.open(tester, size: const Size(568, 320), scale: scale);
+        await h.open(
+          tester,
+          size: const Size(568, 320),
+          scale: scale,
+          withGuide: true,
+        );
         addTearDown(() => h.close(tester));
         h.reachCheckpoint();
+        await tester.tap(find.byTooltip('Pause level'));
+        await tester.pump();
+        await settleDialog(tester);
+        await tester.pump(const Duration(milliseconds: 200));
+        await captureSensorGame(tester, 'pause-menu-small-$scale');
+        await tester.ensureVisible(find.text('Stage guide'));
+        await tester.tap(find.text('Stage guide'));
+        await tester.pump();
+        expectSingleMenu('Stage guide');
+        await settleDialog(tester);
+        await tester.pump(const Duration(milliseconds: 200));
+        await captureSensorGame(tester, 'stage-guide-small-$scale');
+        await tester.ensureVisible(find.textContaining('Reach the checkpoint'));
+        expect(find.text('Back to pause').hitTestable(), findsOneWidget);
+        await tester.tap(find.text('Back to pause'));
+        await tester.pump();
+        expectSingleMenu('Take a breath');
+        expect(h.game.simulation.paused, isTrue);
+        await tester.ensureVisible(find.text('Continue'));
+        await tester.tap(find.text('Continue'));
+        await tester.pump();
         await tester.tap(find.byTooltip('Restart options'));
         await settleDialog(tester);
         await tester.ensureVisible(find.text('Return to checkpoint'));
         expect(find.text('Return to checkpoint').hitTestable(), findsOneWidget);
         await tester.ensureVisible(find.text('Restart entire level'));
         expect(find.text('Restart entire level').hitTestable(), findsOneWidget);
-        expect(find.text('Cancel').hitTestable(), findsOneWidget);
+        expect(find.text('Keep playing').hitTestable(), findsOneWidget);
         await tester.pump(const Duration(milliseconds: 200));
         await captureSensorGame(tester, 'checkpoint-recovery-small-$scale');
-        await tester.tap(find.text('Cancel'));
+        await tester.tap(find.text('Keep playing'));
         await settleDialog(tester);
         await tester.tap(find.byTooltip('Exit level'));
         await settleDialog(tester);
         expect(find.text('Keep playing').hitTestable(), findsOneWidget);
+        await tester.ensureVisible(find.text('Leave level'));
         expect(find.text('Leave level').hitTestable(), findsOneWidget);
         await captureSensorGame(tester, 'checkpoint-exit-small-$scale');
         await tester.tap(find.text('Keep playing'));
@@ -304,6 +471,7 @@ class _Harness {
     WidgetTester tester, {
     Size size = const Size(844, 390),
     double scale = 1,
+    bool withGuide = false,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -335,6 +503,13 @@ class _Harness {
         MaterialPageRoute(
           builder: (_) => LevelScreen.v2(
             document: room.level,
+            instructions: withGuide
+                ? const [
+                    'Walk to the next gold mark and pause before using a mechanism.',
+                    'Hold the phone steadily while the sensor prepares. The status hint tells you what to do next.',
+                    'Reach the checkpoint to preserve your progress, then continue towards the exit.',
+                  ]
+                : const [],
             audio: audio,
             sensorDevice: () {
               final device = _Device();

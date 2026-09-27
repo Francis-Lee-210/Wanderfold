@@ -19,6 +19,11 @@ import 'package:journalocracy_mobile/gameplay/world/level_simulation.dart';
 import 'package:journalocracy_mobile/levels/component_catalogue.dart';
 import 'package:journalocracy_mobile/levels/level_document_v2.dart';
 
+import 'package:journalocracy_mobile/preferences/preferences_controller.dart';
+import 'package:journalocracy_mobile/preferences/preferences_scope.dart';
+
+import '../preferences/preferences_test.dart' show MemoryPreferencesStorage;
+import '../campaign/campaign_widget_test.dart' show routeFrames;
 import '../support/v2_room.dart';
 import '../support/game_audio.dart';
 import '../support/level_recovery.dart';
@@ -28,23 +33,27 @@ Future<LevelGame> _open(
   WidgetTester tester,
   LevelDocumentV2 document, {
   _NativeGameSensors? sensors,
+  PreferencesController? preferences,
 }) async {
   final native = sensors ?? _NativeGameSensors();
-  await tester.pumpWidget(
-    MaterialApp(
-      theme: Platform.environment['SWAYBOUND_GATELESS_CAPTURE'] == null
-          ? null
-          : ThemeData(fontFamily: 'Roboto'),
-      home: RepaintBoundary(
-        key: const ValueKey('level-feedback-capture'),
-        child: LevelScreen.v2(
-          document: document,
-          audio: AudioProbe(),
-          sensorDevice: native.create,
-          sensorClockUs: () => native.now,
-        ),
+  final app = MaterialApp(
+    theme: Platform.environment['SWAYBOUND_GATELESS_CAPTURE'] == null
+        ? null
+        : ThemeData(fontFamily: 'Roboto'),
+    home: RepaintBoundary(
+      key: const ValueKey('level-feedback-capture'),
+      child: LevelScreen.v2(
+        document: document,
+        audio: AudioProbe(),
+        sensorDevice: native.create,
+        sensorClockUs: () => native.now,
       ),
     ),
+  );
+  await tester.pumpWidget(
+    preferences == null
+        ? app
+        : PreferencesScope(controller: preferences, child: app),
   );
   await tester.pump();
   return tester.widget<GameWidget>(find.byType(GameWidget<LevelGame>)).game
@@ -437,11 +446,29 @@ void main() {
     (tester) async {
       final semantics = tester.ensureSemantics();
       try {
-        final game = await _open(tester, V2Room().level);
+        final preferences = PreferencesController(
+          storage: () async => MemoryPreferencesStorage(),
+        );
+        addTearDown(preferences.dispose);
+        await preferences.load();
+        final game = await _open(
+          tester,
+          V2Room().level,
+          preferences: preferences,
+        );
         await tester.tap(find.byTooltip('Pause level'));
         await tester.pump();
+        expect(find.text('Tap to hold controls'), findsNothing);
+        await tester.ensureVisible(find.text('Settings'));
+        await tester.tap(find.text('Settings'));
+        await routeFrames(tester);
         await tester.tap(find.text('Tap to hold controls'));
         await tester.pump();
+        expect(preferences.value.tapToHold, isTrue);
+        await tester.pageBack();
+        await routeFrames(tester);
+        expect(game.simulation.paused, isTrue);
+        await tester.ensureVisible(find.text('Continue'));
         await tester.tap(find.text('Continue'));
         await tester.pump();
         await tester.tap(find.bySemanticsLabel('RIGHT · tap to hold'));

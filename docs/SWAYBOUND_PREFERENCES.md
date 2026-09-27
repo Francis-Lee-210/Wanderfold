@@ -1,6 +1,6 @@
 # Player preferences
 
-Home and the paused level expose **Settings**. Changes apply immediately and are saved on this device. Returning from Settings leaves the same level paused until **Continue**. The pause-page tap-to-hold shortcut writes the same preference. The debug Movement Test Room retains its original fixed control zones.
+Home and the paused level expose **Settings**. Changes apply immediately and are saved on this device. Returning from Settings leaves the same level paused until **Continue**. **Tap to hold controls** is configured in Settings; the pause panel keeps only navigation and recovery actions. The debug Movement Test Room retains its original fixed control zones.
 
 | Setting | Default | Effect |
 |---|---|---|

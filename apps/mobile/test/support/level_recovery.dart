@@ -15,6 +15,7 @@ Future<void> confirmFullRestart(WidgetTester tester) async {
 Future<void> confirmLeaveLevel(WidgetTester tester) async {
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 300));
+  await tester.ensureVisible(find.text('Leave level'));
   await tester.tap(find.text('Leave level'));
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 300));
