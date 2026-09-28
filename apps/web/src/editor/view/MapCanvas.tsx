@@ -3,6 +3,7 @@ import type { PointerEvent as ReactPointerEvent } from 'react'
 import type { ComponentKind, GridPoint, GridRect } from '@journalocracy/contracts'
 import { EditorModel } from '../core/editor-model'
 import type { EditorClipboard, EditorSnapshot, PaintBrush } from '../core/editor-model'
+import type { ResizeAnalysis } from '../core/resize-analysis'
 import { contains, gridLine, gridRectangle, rectangleCells } from '../core/grid'
 import { fitViewport, gridPoint, zoomViewport } from './viewport'
 import type { SurfaceSize, Viewport } from './viewport'
@@ -16,17 +17,19 @@ interface Gesture {
 }
 interface Props {
   model: EditorModel; snapshot: EditorSnapshot; tool: EditorTool; brush: PaintBrush; component: ComponentKind
-  clipboard: EditorClipboard | null; region: GridRect | null; layers: Layers
+  clipboard: EditorClipboard | null; region: GridRect | null; layers: Layers; resizePreview: ResizeAnalysis | null
   onRegion: (region: GridRect | null) => void; onActivationPlaced: () => void; report: (message: string) => void; run: (action: () => unknown) => void
 }
-export function MapCanvas({ model, snapshot, tool, brush, component, clipboard, region, layers, onRegion, onActivationPlaced, report, run }: Props) {
+export function MapCanvas({ model, snapshot, tool, brush, component, clipboard, region, layers, resizePreview, onRegion, onActivationPlaced, report, run }: Props) {
   const host = useRef<HTMLDivElement>(null); const canvas = useRef<HTMLCanvasElement>(null)
   const [size, setSize] = useState<SurfaceSize>({ width: 800, height: 600 })
   const [manualView, setManualView] = useState<Viewport | null>(null)
   const [hover, setHover] = useState<GridPoint | null>(null)
   const [gesture, setGesture] = useState<Gesture | null>(null)
   const active = useRef<Gesture | null>(null)
-  const view = manualView ?? fitViewport(size, snapshot.document.dimensions.width, snapshot.document.dimensions.height)
+  const view = resizePreview
+    ? fitViewport(size, Math.max(snapshot.document.dimensions.width, resizePreview.width), Math.max(snapshot.document.dimensions.height, resizePreview.height))
+    : manualView ?? fitViewport(size, snapshot.document.dimensions.width, snapshot.document.dimensions.height)
   useEffect(() => {
     const node = host.current
     if (!node) return
@@ -49,7 +52,31 @@ export function MapCanvas({ model, snapshot, tool, brush, component, clipboard, 
       points, placement: tool === 'place' ? component : null,
       activationPlacement: tool === 'activation' && hover && activation ? { ...activation, ...hover } : null,
       move: gesture?.moveIds.length ? { ids: gesture.moveIds, dx: gesture.last.x - gesture.start.x, dy: gesture.last.y - gesture.start.y } : undefined })
-  }, [size, view, snapshot, layers, hover, gesture, region, tool, component])
+    if (resizePreview) {
+      const tile = 32 * view.scale
+      const old = snapshot.document.dimensions
+      ctx.save()
+      ctx.fillStyle = '#aa52504d'
+      if (resizePreview.width < old.width) ctx.fillRect(view.x + resizePreview.width * tile, view.y, (old.width - resizePreview.width) * tile, old.height * tile)
+      if (resizePreview.height < old.height) ctx.fillRect(view.x, view.y + resizePreview.height * tile, Math.min(old.width, resizePreview.width) * tile, (old.height - resizePreview.height) * tile)
+      ctx.fillStyle = '#5c8b7a38'
+      if (resizePreview.width > old.width) ctx.fillRect(view.x + old.width * tile, view.y, (resizePreview.width - old.width) * tile, Math.min(old.height, resizePreview.height) * tile)
+      if (resizePreview.height > old.height) ctx.fillRect(view.x, view.y + old.height * tile, resizePreview.width * tile, (resizePreview.height - old.height) * tile)
+      ctx.setLineDash([7, 5]); ctx.lineWidth = 2; ctx.strokeStyle = '#223c42'
+      ctx.strokeRect(view.x, view.y, resizePreview.width * tile, resizePreview.height * tile)
+      ctx.setLineDash([])
+      ctx.fillStyle = '#aa525055'; ctx.strokeStyle = '#aa5250'; ctx.lineWidth = 2
+      for (const blocker of resizePreview.blockers) {
+        const { x, y, width, height } = blocker.location
+        const focused = snapshot.selectedIds.includes(blocker.entityId)
+        ctx.strokeStyle = focused ? '#eab85f' : '#aa5250'
+        ctx.lineWidth = focused ? 4 : 2
+        ctx.fillRect(view.x + x * tile, view.y + y * tile, width * tile, height * tile)
+        ctx.strokeRect(view.x + x * tile, view.y + y * tile, width * tile, height * tile)
+      }
+      ctx.restore()
+    }
+  }, [size, view, snapshot, layers, hover, gesture, region, tool, component, resizePreview])
   useEffect(() => {
     const node = canvas.current
     if (!node) return
@@ -138,6 +165,7 @@ export function MapCanvas({ model, snapshot, tool, brush, component, clipboard, 
     <canvas ref={canvas} tabIndex={0} aria-label="Level map canvas" className={`map-canvas tool-${tool}`} style={{ width: size.width, height: size.height }}
       onPointerDown={down} onPointerMove={move} onPointerUp={event => end(event)} onPointerCancel={event => end(event, true)} onLostPointerCapture={event => end(event, true)} onPointerLeave={() => { if (!active.current) setHover(null) }} />
     <div className="canvas-caption"><span>THE STAGE</span><span>{snapshot.document.dimensions.width} × {snapshot.document.dimensions.height} tiles · 32 px</span></div>
+    {resizePreview && <div className="resize-canvas-caption">Proposed {resizePreview.width} × {resizePreview.height} · top-left fixed{resizePreview.blockers.length ? ` · ${resizePreview.blockers.length} blocked` : ''}</div>}
     <div className="viewport-controls"><span aria-live="off">{hover ? `${hover.x}, ${hover.y}` : '—, —'}</span>
       <button aria-label="Zoom out" onClick={() => setManualView(zoomViewport(view, .8, { x: size.width / 2, y: size.height / 2 }))}>−</button>
       <span>{Math.round(view.scale * 100)}%</span>

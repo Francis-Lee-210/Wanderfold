@@ -3,12 +3,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Workshop } from './Workshop'
 import { BrowserDraft } from './view/browser-draft'
 import { RecoveryStore } from './core/recovery'
+import { blankSheet } from './view/browser-draft'
+import type { LevelDocumentV2 } from '@journalocracy/contracts'
 import { fitViewport, zoomViewport } from './view/viewport'
 
-function open() {
+function open(seed?: LevelDocumentV2) {
   const storage = new Map<string, string>()
   const store = new RecoveryStore({ getItem: key => storage.get(key) ?? null, setItem: (key, value) => { storage.set(key, value) }, removeItem: key => { storage.delete(key) } }, 'test', 'workshop')
-  const draft = new BrowserDraft(store, async action => action())
+  const draft = new BrowserDraft(store, async action => action(), seed ? { document: seed, baseRevision: null } : undefined)
   render(<Workshop draft={draft} />)
   return { model: draft.model, draft, store }
 }
@@ -19,6 +21,10 @@ function point(x: number, y: number) {
 function clickCell(x: number, y: number) {
   const canvas = screen.getByLabelText('Level map canvas')
   fireEvent.pointerDown(canvas, point(x, y)); fireEvent.pointerUp(canvas, point(x, y))
+}
+function setMapSize(width: number, height: number) {
+  fireEvent.change(screen.getByLabelText('Map columns'), { target: { value: String(width) } })
+  fireEvent.change(screen.getByLabelText('Map rows'), { target: { value: String(height) } })
 }
 function stroke(from: [number, number], to: [number, number], cancel = false) {
   const canvas = screen.getByLabelText('Level map canvas')
@@ -39,6 +45,142 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.useRealTimers() })
 
 describe('Workshop input and persistence integration', () => {
+  it('stages both dimensions, previews a top-left boundary, and cancels without dirtying the draft', async () => {
+    const { model, draft, store } = open(blankSheet())
+    await act(() => vi.advanceTimersByTimeAsync(250))
+    const before = model.getSnapshot()
+    const generation = store.load().record?.generation
+    setMapSize(40, 24)
+    const columns = screen.getByLabelText('Map columns')
+    fireEvent.blur(columns); fireEvent.keyDown(columns, { key: 'Enter' })
+    expect(model.getSnapshot()).toBe(before)
+    fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))
+    expect(screen.getByText('Proposed 40 × 24 · top-left fixed')).toBeInTheDocument()
+    expect(screen.getByText('Minimum structural size: 16 × 12 cells.')).toBeInTheDocument()
+    expect(screen.getByText(/Minimum size preserves structural objects only/)).toBeInTheDocument()
+    expect(model.getSnapshot()).toBe(before)
+    expect(draft.getSnapshot().kind).toBe('saved')
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel resize' }))
+    expect(columns).toHaveValue(32)
+    expect(screen.getByLabelText('Map rows')).toHaveValue(18)
+    expect(screen.queryByText(/Proposed 40 × 24/)).not.toBeInTheDocument()
+    await act(() => vi.advanceTimersByTimeAsync(250))
+    expect(store.load().record?.generation).toBe(generation)
+    expect(model.getSnapshot()).toBe(before)
+  })
+
+  it('explains structural blockers and selects the named component without committing a resize', () => {
+    const { model } = open()
+    const before = model.getSnapshot()
+    setMapSize(16, 12)
+    fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))
+    expect(screen.getByText(/Resize blocked by/)).toBeInTheDocument()
+    expect(screen.getByText(/Exit light at \(29, 16\): Component exceeds proposed bounds/)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Apply resize' })).toBeDisabled()
+    expect(screen.getByLabelText('Map columns')).toHaveValue(16)
+    expect(screen.getByLabelText('Map rows')).toHaveValue(12)
+    expect(screen.getByText('Proposed 16 × 12 · top-left fixed · 2 blocked')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Select Exit light' }))
+    expect(model.getSnapshot().selectedIds).toHaveLength(1)
+    expect(screen.getByRole('heading', { name: 'Exit light' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Apply resize' })).toBeDisabled()
+    expect(model.getSnapshot().document).toBe(before.document)
+    expect(model.getSnapshot().revision).toBe(before.revision)
+    expect(model.getSnapshot().undoLabel).toBe(before.undoLabel)
+  })
+
+  it('rejects invalid sizes and applies an empty-only shrink without a dialog', () => {
+    const { model } = open(blankSheet())
+    const before = model.getSnapshot()
+    setMapSize(15, 11)
+    fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))
+    expect(screen.getByRole('alert')).toHaveTextContent(/16–128 × 12–64/)
+    expect(model.getSnapshot()).toBe(before)
+    setMapSize(16, 12)
+    fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))
+    expect(screen.getByText('Terrain cells removed: 0')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Apply resize' }))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(model.getSnapshot().revision).toBe(before.revision + 1)
+    expect(model.getSnapshot().document.dimensions).toMatchObject({ width: 16, height: 12 })
+  })
+
+  it('refreshes a blocked preview after the map changes before offering confirmation', () => {
+    const { model } = open()
+    setMapSize(16, 12)
+    fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))
+    expect(screen.getByRole('button', { name: 'Apply resize' })).toBeDisabled()
+    act(() => model.remove(model.getSnapshot().document.entities.map(entity => entity.id)))
+    const before = model.getSnapshot()
+    expect(screen.getByRole('button', { name: 'Apply resize' })).toBeEnabled()
+    fireEvent.click(screen.getByRole('button', { name: 'Apply resize' }))
+    expect(screen.getByRole('alert')).toHaveTextContent(/map changed after this preview/i)
+    expect(screen.getByText(/No structural blockers/)).toBeInTheDocument()
+    expect(model.getSnapshot()).toBe(before)
+    fireEvent.click(screen.getByRole('button', { name: 'Apply resize' }))
+    expect(screen.getByRole('dialog', { name: 'Remove painted cells?' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Keep map' }))
+    expect(model.getSnapshot()).toBe(before)
+  })
+
+  it('shows separate crop counts, requires confirmation, and commits one reversible resize', () => {
+    const { model } = open(blankSheet())
+    act(() => {
+      model.paint([{ x: 20, y: 9 }], { layer: 'terrain', value: 'solid' })
+      model.paint([{ x: 21, y: 8 }], { layer: 'back', value: 'cloud' })
+      model.paint([{ x: 22, y: 7 }], { layer: 'front', value: 'star' })
+    })
+    const before = model.getSnapshot()
+    setMapSize(16, 12)
+    fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))
+    const analysis = within(screen.getByLabelText('Resize analysis'))
+    expect(analysis.getByText('Terrain cells removed: 1')).toBeInTheDocument()
+    expect(analysis.getByText('Rear decoration cells removed: 1')).toBeInTheDocument()
+    expect(analysis.getByText('Front decoration cells removed: 1')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Apply resize' }))
+    const dialog = within(screen.getByRole('dialog', { name: 'Remove painted cells?' }))
+    expect(dialog.getByText('Terrain cells removed: 1')).toBeInTheDocument()
+    expect(model.getSnapshot()).toBe(before)
+    fireEvent.click(dialog.getByRole('button', { name: 'Keep map' }))
+    expect(model.getSnapshot()).toBe(before)
+    fireEvent.click(screen.getByRole('button', { name: 'Apply resize' }))
+    const confirm = screen.getByRole('button', { name: 'Confirm resize' })
+    fireEvent.click(confirm); fireEvent.click(confirm)
+    const after = model.getSnapshot()
+    expect(after.revision).toBe(before.revision + 1)
+    expect(after.undoLabel).toBe('Resize map')
+    expect(after.document.dimensions).toMatchObject({ width: 16, height: 12 })
+    expect(screen.getByText('16 × 12 tiles · 32 px')).toBeInTheDocument()
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /Undo/ }))
+    expect(model.getSnapshot().document).toEqual(before.document)
+    fireEvent.click(screen.getByRole('button', { name: /Redo/ }))
+    expect(model.getSnapshot().document).toEqual(after.document)
+  })
+
+  it('invalidates a confirmed crop after another edit and avoids a no-op resize transaction', () => {
+    const { model } = open(blankSheet())
+    act(() => model.paint([{ x: 20, y: 9 }], { layer: 'terrain', value: 'solid' }))
+    setMapSize(16, 12)
+    fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Apply resize' }))
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
+    const oldConfirmation = screen.getByRole('button', { name: 'Confirm resize' })
+    act(() => { model.setTitle('An intervening edit'); fireEvent.click(oldConfirmation) })
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    const before = model.getSnapshot()
+    expect(before.document.dimensions).toMatchObject({ width: 32, height: 18 })
+    expect(screen.getByRole('alert')).toHaveTextContent(/map changed after this preview/i)
+    expect(model.getSnapshot()).toBe(before)
+    fireEvent.click(screen.getByRole('button', { name: 'Apply resize' }))
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Keep map' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel resize' }))
+    setMapSize(32, 18)
+    fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Apply resize' }))
+    expect(model.getSnapshot()).toBe(before)
+  })
   it('exports the committed focused title in both the document and filename', () => {
     const { model } = open()
     const title = screen.getByLabelText('Level title')

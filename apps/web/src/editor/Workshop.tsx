@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { COMPONENTS, COMPONENT_KINDS, DECORATION_KINDS, V2_LIMITS, parseLevelV2, upgradeV1ToV2 } from '@journalocracy/contracts'
 import type { ComponentKind, DecorationKind, GridRect, TerrainKind } from '@journalocracy/contracts'
 import type { EditorClipboard, PaintBrush } from './core/editor-model'
+import { analyzeResize } from './core/resize-analysis'
+import type { ResizeAnalysis } from './core/resize-analysis'
 import { blankSheet, openBrowserDraft } from './view/browser-draft'
 import type { ReactNode } from 'react'
 import type { BrowserDraft } from './view/browser-draft'
@@ -18,6 +20,7 @@ const TOOLS: readonly { id: EditorTool; label: string; symbol: string; key: stri
 ]
 const CATEGORIES = [['journey', 'Journey'], ['hazard', 'Hazards'], ['mechanism', 'Moving paper'], ['station', 'Sensor stations'], ['laboratory', 'Device laboratory']] as const
 const HINTS: Record<EditorTool, string> = { select: 'Drag a component to move it. Drag empty space to select a region. Shift-click adds to a group.', brush: 'Drag to paint a continuous stroke. Each stroke is one undo.', line: 'Drag between two cells to draw a line.', rectangle: 'Drag opposite corners to paint a filled rectangle.', fill: 'Click a connected region to fill the current layer.', erase: 'Drag to erase. On the terrain layer, touching a component erases its whole footprint.', pan: 'Drag to move around the stage. Ctrl / ⌘ + wheel zooms.', place: 'Click an empty position to place this component. Select it to edit its behaviour.', paste: 'Click the top-left destination to paste your copied selection.', activation: 'Click the top-left tile for the Marked shore. Only the gold area moves. Escape cancels.' }
+type ResizePreview = ResizeAnalysis & { readonly sourceRevision: number }
 
 export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { draft?: BrowserDraft; navigation?: ReactNode; syncStatus?: ReactNode }) {
   const [draft] = useState(() => suppliedDraft ?? openBrowserDraft()); const model = draft.model
@@ -30,15 +33,65 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { dra
   const [region, setRegion] = useState<GridRect | null>(null)
   const [layers, setLayers] = useState<Layers>({ grid: true, back: true, front: true, links: true, activation: true })
   const [notice, setNotice] = useState(''); const [help, setHelp] = useState(false)
+  const [resizeDraft, setResizeDraft] = useState(() => ({ width: String(model.getSnapshot().document.dimensions.width), height: String(model.getSnapshot().document.dimensions.height), committedWidth: model.getSnapshot().document.dimensions.width, committedHeight: model.getSnapshot().document.dimensions.height }))
+  const [resizePreview, setResizePreview] = useState<ResizePreview | null>(null)
+  const [resizeError, setResizeError] = useState('')
+  const [confirmResize, setConfirmResize] = useState(false)
+  const applyingResize = useRef(false)
   const fileInput = useRef<HTMLInputElement>(null)
   const workshopRoot = useRef<HTMLElement>(null)
   const importing = useRef(false)
+  const dimensions = snapshot.document.dimensions
+  const resizeDraftCurrent = resizeDraft.committedWidth === dimensions.width && resizeDraft.committedHeight === dimensions.height
+  const resizeWidth = resizeDraftCurrent ? resizeDraft.width : String(dimensions.width)
+  const resizeHeight = resizeDraftCurrent ? resizeDraft.height : String(dimensions.height)
+  const visibleResizePreview = resizeDraftCurrent ? resizePreview : null
+  const resizeConfirmationOpen = confirmResize && visibleResizePreview?.sourceRevision === snapshot.revision
   const activeLabel = tool === 'place' ? COMPONENTS[component].label : tool === 'paste' ? 'Paste selection' : tool === 'activation' ? 'Place Marked shore' : TOOLS.find(item => item.id === tool)?.label
   function run(action: () => unknown) {
     setNotice('')
     try { action() } catch (error) { setNotice(error instanceof Error ? error.message : 'This edit could not be applied.') }
   }
   function chooseTool(next: EditorTool) { setTool(next); setRegion(null) }
+  function editResize(axis: 'width' | 'height', value: string) {
+    setResizeDraft({ width: axis === 'width' ? value : resizeWidth, height: axis === 'height' ? value : resizeHeight, committedWidth: dimensions.width, committedHeight: dimensions.height })
+    setResizePreview(null); setConfirmResize(false); setResizeError('')
+  }
+  function previewResize() {
+    try {
+      const current = model.getSnapshot()
+      setResizeDraft({ width: resizeWidth, height: resizeHeight, committedWidth: current.document.dimensions.width, committedHeight: current.document.dimensions.height })
+      setResizePreview({ ...analyzeResize(current.document, Number(resizeWidth), Number(resizeHeight)), sourceRevision: current.revision })
+      setResizeError(''); setConfirmResize(false)
+    } catch (error) { setResizePreview(null); setResizeError(error instanceof Error ? error.message : 'Choose valid map dimensions.') }
+  }
+  function cancelResize() {
+    const { width, height } = model.getSnapshot().document.dimensions
+    setResizeDraft({ width: String(width), height: String(height), committedWidth: width, committedHeight: height })
+    setResizePreview(null); setConfirmResize(false); setResizeError('')
+  }
+  function applyResize(confirmed = false) {
+    if (!visibleResizePreview || applyingResize.current) return
+    const current = model.getSnapshot()
+    if (current.document.dimensions.width === visibleResizePreview.width && current.document.dimensions.height === visibleResizePreview.height) { cancelResize(); return }
+    const analysis = analyzeResize(current.document, visibleResizePreview.width, visibleResizePreview.height)
+    if (current.revision !== visibleResizePreview.sourceRevision) {
+      setResizePreview({ ...analysis, sourceRevision: current.revision }); setConfirmResize(false)
+      setResizeError('The map changed after this preview. Review the updated analysis, then Apply again.')
+      return
+    }
+    setResizePreview({ ...analysis, sourceRevision: current.revision })
+    if (analysis.blockers.length) { setConfirmResize(false); setResizeError('Resolve the listed structural blockers before applying.'); return }
+    if (Object.values(analysis.cropped).some(count => count > 0) && !confirmed) { setConfirmResize(true); setResizeError(''); return }
+    applyingResize.current = true
+    try {
+      run(() => {
+        model.resize(analysis.width, analysis.height)
+        setResizeDraft({ width: String(analysis.width), height: String(analysis.height), committedWidth: analysis.width, committedHeight: analysis.height })
+        setResizePreview(null); setConfirmResize(false); setResizeError('')
+      })
+    } finally { applyingResize.current = false }
+  }
   function copy() { run(() => { const copied = region ? model.copyRegion(region) : model.copyEntities(snapshot.selectedIds); setClipboard(copied); setNotice(`Copied ${copied.width} × ${copied.height} selection. Choose Paste, then click a destination.`) }) }
   function exportFile() {
     draft.commitPendingInputs()
@@ -78,6 +131,7 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { dra
   useEffect(() => {
     const keydown = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement
+      if (document.querySelector('[role="dialog"][aria-modal="true"]')) return
       if (target instanceof HTMLElement && target.closest('input, textarea, select, [contenteditable="true"], dialog, [role="dialog"]')) return
       const key = event.key.toLowerCase(); const command = event.metaKey || event.ctrlKey
       if (command) {
@@ -120,12 +174,13 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { dra
         <p className="palette-footnote">Paper theatre · authoring preview<br />One grid. Many ways to play.</p>
       </aside>
       <section className="stage-column" aria-label="Map workspace"><div className="stage-heading"><span>02 / COMPOSE</span><div>{(['grid', 'back', 'front', 'links', 'activation'] as const).map(layer => <label key={layer}><input type="checkbox" checked={layers[layer]} onChange={event => setLayers({ ...layers, [layer]: event.target.checked })} />{layer === 'back' ? 'Behind' : layer === 'front' ? 'In front' : layer === 'links' ? 'Signals' : layer === 'activation' ? 'Marked shores' : 'Grid'}</label>)}</div></div>
-        <MapCanvas model={model} snapshot={snapshot} tool={tool} brush={brush} component={component} clipboard={clipboard} region={region} layers={layers} onRegion={setRegion} onActivationPlaced={() => chooseTool('select')} report={setNotice} run={run} />
+        <MapCanvas model={model} snapshot={snapshot} tool={tool} brush={brush} component={component} clipboard={clipboard} region={region} layers={layers} resizePreview={visibleResizePreview} onRegion={setRegion} onActivationPlaced={() => chooseTool('select')} report={setNotice} run={run} />
         <div className="stage-guidance"><strong>{activeLabel}</strong><span>{HINTS[tool]}</span></div>
       </section>
-      <Inspector model={model} snapshot={snapshot} run={run} placingShore={tool === 'activation'} onPlaceShore={() => { setLayers(previous => ({ ...previous, activation: true })); chooseTool(tool === 'activation' ? 'select' : 'activation') }} />
+      <Inspector model={model} snapshot={snapshot} run={run} placingShore={tool === 'activation'} onPlaceShore={() => { setLayers(previous => ({ ...previous, activation: true })); chooseTool(tool === 'activation' ? 'select' : 'activation') }} resize={{ width: resizeWidth, height: resizeHeight, revision: snapshot.revision, preview: visibleResizePreview, error: resizeDraftCurrent ? resizeError : '', onWidth: value => editResize('width', value), onHeight: value => editResize('height', value), onPreview: previewResize, onCancel: cancelResize, onApply: () => applyResize(), onFocus: id => model.select([id]) }} />
     </div>
     <footer className="workshop-status"><div className={`recovery-status is-${recovery.kind}`} role="status"><span aria-hidden="true">●</span>{recovery.text}</div><span>{syncStatus ?? 'Browser sketchbook · no database sync'}</span></footer>
     {notice && <div className="notice" role="alert"><span>{notice}</span><button aria-label="Dismiss message" onClick={() => setNotice('')}>×</button></div>}
+    {resizeConfirmationOpen && visibleResizePreview && <div className="decision-backdrop"><section role="dialog" aria-modal="true" aria-labelledby="resize-confirm-title" onKeyDown={event => { if (event.key === 'Escape') { event.stopPropagation(); setConfirmResize(false) } }}><h2 id="resize-confirm-title">Remove painted cells?</h2><p>Applying {visibleResizePreview.width} × {visibleResizePreview.height} will remove nonempty cells outside the proposed boundary.</p><ul><li>Terrain cells removed: {visibleResizePreview.cropped.terrain}</li><li>Rear decoration cells removed: {visibleResizePreview.cropped.back}</li><li>Front decoration cells removed: {visibleResizePreview.cropped.front}</li></ul><button autoFocus onClick={() => setConfirmResize(false)}>Keep map</button><button className="primary-button" onClick={() => applyResize(true)}>Confirm resize</button></section></div>}
   </main>
 }
