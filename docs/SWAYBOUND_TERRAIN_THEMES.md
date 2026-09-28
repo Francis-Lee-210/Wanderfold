@@ -27,13 +27,16 @@ collision clearly separate from terrain and traps in the palette.
 
 - `glowworm-gouache-v1` gains `terrainThemes` metadata for pasture and limestone.
   It records fill, tile dimensions/pattern/overlap, surface sprites, baselines
-  and ribbon scale. Pasture now reuses the original rock atlas with staggered,
+  and ribbon scale/depth/rise. Pasture now reuses the original rock atlas with staggered,
   vertically upright rows and a narrow overlap blend; the fine-grain bedrock
   candidate is retained only as source history.
 - Mobile and both Web views consume these values. Geometry caches are keyed by
   immutable document identity; rebuilding an edited document rebuilds its mask.
 - Ground cells and slope triangles share a connected fill mask and world texture
   phase. Only exposed top surfaces are painted; flat caps under slopes disappear.
+- The grass-only v3 ribbons retain varied blade heights through a configured
+  upper allowance. Source-resolution Web fill caches and high-quality Mobile
+  fill sampling preserve the accepted rock detail.
 - The six outside slopes use independent uphill/downhill sprites. Cave terrain
   retains existing artwork. The river's established mooring renderer is retained.
 - No second physics engine, new package, schema field, or remote asset loader.

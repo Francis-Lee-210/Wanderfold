@@ -51,6 +51,7 @@ class GouacheAssets {
     ui.Rect target, {
     double opacity = 1,
     ui.BlendMode blendMode = ui.BlendMode.srcOver,
+    ui.FilterQuality filterQuality = ui.FilterQuality.low,
   }) {
     final row = manifest['sprites'][name];
     if (row == null) return;
@@ -59,7 +60,7 @@ class GouacheAssets {
       source(name),
       target,
       ui.Paint()
-        ..filterQuality = ui.FilterQuality.low
+        ..filterQuality = filterQuality
         ..blendMode = blendMode
         ..color = ui.Color.fromRGBO(255, 255, 255, opacity),
     );

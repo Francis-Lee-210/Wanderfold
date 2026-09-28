@@ -118,11 +118,11 @@
       "height": 1254,
       "sha256": "1d1a71a825e2e1ab2bfc6eb7cd3d564f490d5be7baacf979c219651147f2f1cb"
     },
-    "grass-surfaces-v2": {
-      "file": "grass-surfaces-v2.png",
+    "grass-surfaces-v3": {
+      "file": "grass-surfaces-v3.png",
       "width": 1536,
       "height": 1024,
-      "sha256": "0910d650d44c9738ddec6fe9fe3cdf45a7fc2fc8065eba61b97e5341d10d9b0f"
+      "sha256": "5d4cd29002d442b104a907c12e5bc6432340a727a617def99dece212f0a11d10"
     }
   },
   "sprites": {
@@ -838,30 +838,30 @@
       ]
     },
     "pasture-flat": {
-      "asset": "grass-surfaces-v2",
+      "asset": "grass-surfaces-v3",
       "rect": [
         128,
-        48,
+        54,
         1280,
-        156
+        184
       ]
     },
     "pasture-up": {
-      "asset": "grass-surfaces-v2",
+      "asset": "grass-surfaces-v3",
       "rect": [
         128,
-        246,
+        260,
         1280,
-        390
+        385
       ]
     },
     "pasture-down": {
-      "asset": "grass-surfaces-v2",
+      "asset": "grass-surfaces-v3",
       "rect": [
         128,
-        670,
+        654,
         1280,
-        340
+        360
       ]
     },
     "limestone-rim": {
@@ -881,26 +881,27 @@
       "fillHeight": 128,
       "baseColor": "#77715a",
       "ribbonScale": 0.3,
-      "ribbonDepth": 42,
+      "ribbonDepth": 28,
       "surfaces": {
         "flat": {
           "sprite": "pasture-flat",
-          "baselineStart": 38,
-          "baselineEnd": 38
+          "baselineStart": 82,
+          "baselineEnd": 82
         },
         "up": {
           "sprite": "pasture-up",
-          "baselineStart": 290,
-          "baselineEnd": 34
+          "baselineStart": 315,
+          "baselineEnd": 95
         },
         "down": {
           "sprite": "pasture-down",
-          "baselineStart": 42,
-          "baselineEnd": 250
+          "baselineStart": 95,
+          "baselineEnd": 265
         }
       },
       "fillPattern": "staggered",
-      "fillBlend": 24
+      "fillBlend": 24,
+      "ribbonRise": 20
     },
     "limestone": {
       "fill": "cave-fill",

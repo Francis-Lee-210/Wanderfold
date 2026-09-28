@@ -70,11 +70,12 @@ class GouacheTerrain {
           canvas,
           config['fill'] as String,
           Rect.fromLTWH(0, 0, width + .5, height + .5),
+          filterQuality: FilterQuality.high,
         );
         canvas.restore();
       }
       if (blend > 0) {
-        // Blend only the row overlap; the rest keeps the original sharp facets.
+        // Keep the overlap/phase, but confine mixed facets to its central seam.
         canvas.drawRect(
           Rect.fromLTRB(view.left, y, view.right, y + height + .5),
           Paint()
@@ -82,7 +83,13 @@ class GouacheTerrain {
             ..shader = Gradient.linear(
               Offset(0, y),
               Offset(0, y + blend),
-              const [Color(0x00ffffff), Color(0xffffffff)],
+              const [
+                Color(0x00ffffff),
+                Color(0x00ffffff),
+                Color(0xffffffff),
+                Color(0xffffffff),
+              ],
+              const [0, .38, .62, 1],
             ),
         );
         canvas.restore();
@@ -109,11 +116,12 @@ class GouacheTerrain {
     final sourceRise = (row['baselineEnd'] as num).toDouble() - baseline;
     final width = source.width * scale;
     final depth = edge.ledge ? 12.0 : (config['ribbonDepth'] as num).toDouble();
+    final rise = (config['ribbonRise'] as num? ?? 5).toDouble();
     canvas.save();
     canvas.clipPath(
       Path()..addPolygon([
-        edge.start + const Offset(0, -5),
-        edge.end + const Offset(0, -5),
+        edge.start + Offset(0, -rise),
+        edge.end + Offset(0, -rise),
         edge.end + Offset(0, depth),
         edge.start + Offset(0, depth),
       ], true),

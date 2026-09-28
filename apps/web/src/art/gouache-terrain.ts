@@ -9,11 +9,15 @@ function blendedTile(config: TerrainTheme): HTMLCanvasElement | undefined {
   let tile = blendedTiles.get(config)
   if (!tile) {
     tile = document.createElement('canvas')
-    tile.width = Math.ceil(config.fillWidth); tile.height = Math.ceil(config.fillHeight)
+    // Preserve source pixels; a world-sized cache blurred on high-DPI screens.
+    const source = gouacheSource(config.fill)
+    if (!source) return undefined
+    tile.width = source[2]; tile.height = source[3]
     const layer = tile.getContext('2d')!
     gouacheSprite(layer, config.fill, 0, 0, tile.width, tile.height)
-    const fade = layer.createLinearGradient(0, 0, 0, config.fillBlend)
-    fade.addColorStop(0, 'rgba(255,255,255,0)'); fade.addColorStop(1, '#fff')
+    const fade = layer.createLinearGradient(0, 0, 0, config.fillBlend / config.fillHeight * tile.height)
+    fade.addColorStop(0, 'rgba(255,255,255,0)'); fade.addColorStop(.38, 'rgba(255,255,255,0)')
+    fade.addColorStop(.62, '#fff'); fade.addColorStop(1, '#fff')
     layer.globalCompositeOperation = 'destination-in'; layer.fillStyle = fade
     layer.fillRect(0, 0, tile.width, tile.height)
     blendedTiles.set(config, tile)
@@ -32,7 +36,7 @@ export function drawGouacheTerrain(ctx: CanvasRenderingContext2D, level: LevelDo
     for (const s of layout.slopes) { mask.moveTo(s.x, s.y); mask.lineTo(s.endX, s.endY); mask.lineTo(s.endX, Math.max(s.y, s.endY)); mask.lineTo(s.x, Math.max(s.y, s.endY)); mask.closePath() }
     masks.set(level, mask)
   }
-  ctx.save(); ctx.clip(mask)
+  ctx.save(); ctx.clip(mask); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'
   ctx.fillStyle = config.baseColor; ctx.fillRect(view.left, view.top, view.right - view.left, view.bottom - view.top)
   const { fillWidth: w, fillHeight: h } = config
   const staggered = config.fillPattern === 'staggered'
@@ -54,7 +58,8 @@ export function drawGouacheTerrain(ctx: CanvasRenderingContext2D, level: LevelDo
     const source = gouacheSource(surface.sprite)
     if (!source) continue
     const scale = config.ribbonScale, width = source[2] * scale, depth = e.ledge ? 12 : config.ribbonDepth
-    ctx.save(); ctx.beginPath(); ctx.moveTo(e.x, e.y - 5); ctx.lineTo(e.endX, e.endY - 5); ctx.lineTo(e.endX, e.endY + depth); ctx.lineTo(e.x, e.y + depth); ctx.closePath(); ctx.clip()
+    const rise = config.ribbonRise ?? 5
+    ctx.save(); ctx.beginPath(); ctx.moveTo(e.x, e.y - rise); ctx.lineTo(e.endX, e.endY - rise); ctx.lineTo(e.endX, e.endY + depth); ctx.lineTo(e.x, e.y + depth); ctx.closePath(); ctx.clip()
     for (let tile = Math.floor(Math.max(view.left, e.x) / width); tile * width < Math.min(view.right, e.endX); tile++) {
       const x = tile * width
       ctx.save(); ctx.transform(scale, gradient * scale - (surface.baselineEnd - surface.baselineStart) / source[2] * scale, 0, scale, x, e.y + (x - e.x) * gradient - surface.baselineStart * scale)

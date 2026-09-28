@@ -11,6 +11,7 @@ import '../world/mechanism_simulation.dart';
 import '../world/prism_bridge.dart';
 import 'cavern_mechanics.dart';
 import 'gouache_assets.dart';
+import 'gouache_dissolve.dart';
 import 'gouache_mooring.dart';
 import 'gouache_paddle.dart';
 import 'gouache_scenery.dart';
@@ -178,26 +179,7 @@ class GouacheScene extends CustomPainter {
       scenery.mooring();
       _ferry();
     }
-    if ((run?.deathSeconds ?? 0) > 0) {
-      final death = run!.deathPose!, progress = 1 - run!.deathSeconds / .45;
-      for (var i = 0; i < 18; i++) {
-        final angle = i * 2.399;
-        final offset =
-            Offset(math.cos(angle), math.sin(angle)) *
-            (8 + progress * (20 + i));
-        canvas.drawOval(
-          Rect.fromCenter(
-            center: Offset(death.x, death.y) + offset,
-            width: 2 + i % 3,
-            height: 3 + i % 4,
-          ),
-          Paint()
-            ..color =
-                (i.isEven ? const Color(0xffeee7d7) : const Color(0xffe4c58c))
-                    .withValues(alpha: 1 - progress),
-        );
-      }
-    } else if (!(run?.onBoat ?? false)) {
+    if (!(run?.onBoat ?? false)) {
       _hero();
     }
     if (ferry) _ferryForeground();
@@ -596,29 +578,43 @@ class GouacheScene extends CustomPainter {
       w,
       h,
     );
-    if (walking && !reducedMotion) {
-      final distance = run?.walkDistance ?? time * p.velocityX.abs();
-      final phase = distance / 112 * 8;
-      // A short smooth blend bridges neighbouring low-step silhouettes without
-      // stretching the body or changing the contact anchor.
-      final t = ((phase - phase.floor() - .5) * 2).clamp(0.0, 1.0);
-      final blend = t * t * (3 - 2 * t);
-      if (blend == 0) {
-        sprite(name, target);
+    void drawBody() {
+      if (walking && !reducedMotion) {
+        final distance = run?.walkDistance ?? time * p.velocityX.abs();
+        final phase = distance / 112 * 8;
+        // A short smooth blend bridges neighbouring low-step silhouettes without
+        // stretching the body or changing the contact anchor.
+        final t = ((phase - phase.floor() - .5) * 2).clamp(0.0, 1.0);
+        final blend = t * t * (3 - 2 * t);
+        if (blend == 0) {
+          sprite(name, target);
+        } else {
+          canvas.saveLayer(target.inflate(1), Paint());
+          sprite(name, target, opacity: 1 - blend);
+          assets.draw(
+            canvas,
+            'stride-${(phase.floor() + 1) % 8}',
+            target,
+            opacity: blend,
+            blendMode: BlendMode.plus,
+          );
+          canvas.restore();
+        }
       } else {
-        canvas.saveLayer(target.inflate(1), Paint());
-        sprite(name, target, opacity: 1 - blend);
-        assets.draw(
-          canvas,
-          'stride-${(phase.floor() + 1) % 8}',
-          target,
-          opacity: blend,
-          blendMode: BlendMode.plus,
-        );
-        canvas.restore();
+        sprite(name, target);
       }
+    }
+
+    if ((run?.deathSeconds ?? 0) > 0) {
+      GouacheDissolve.paint(
+        canvas,
+        bounds: target,
+        progress: 1 - run!.deathSeconds / .45,
+        reducedMotion: reducedMotion,
+        drawBody: drawBody,
+      );
     } else {
-      sprite(name, target);
+      drawBody();
     }
     canvas.restore();
   }

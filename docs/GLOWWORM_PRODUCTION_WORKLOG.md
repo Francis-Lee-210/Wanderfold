@@ -330,3 +330,48 @@ and frame pacing still need user review. See [commands and images](evidence/2026
 The 20.8-second normal-entry profile build installed with app data preserved
 and launched on the paired iPhone, process 64753. One local milestone only;
 no push, PR or merge. / 新版已安装并启动，仅保存本地阶段提交。
+
+## 2026-09-29 · Sharper limestone, K01 grass and D01 dissolution
+
+Preserved the accepted original limestone atlas. Narrowed colour mixing within
+the existing overlap and enabled high-quality fill sampling; Web now caches at
+source resolution instead of world-pixel size. Generated grass-surfaces-v3 with
+K01 as reference: pure grassy edges, varied tuft heights and no stone/flower
+rim. Original output/prompt retained, old v2 source archived, selected texture
+count and decoded RGBA estimate unchanged (20 / 83, approximately 120.01 MiB).
+保留认可的岩石原图并改进清晰度；草带参考 K01，纯草、长短不一，保留独立坡面。
+
+Mobile 5-1's death now erodes the existing pose from back to front, with ivory
+and muted gold flakes trailing behind. Facing mirrors the effect; reduced
+motion lowers particle count/drift. Original walk animation and 0.45-second
+respawn timing stay intact. No map, collision, audio or input change.
+死亡效果参考 D01 第一排，从后向前消散，不重绘角色，不改恢复时序。
+
+Verification: 14 initial focused passes; final full Mobile suite 843 passed,
+one existing skip; clean analysis. Workspace 138 Web / 8 API / 45 contracts,
+35 desktop checks and compiled JavaScript passed. Art/maps/legacy checks passed.
+Reviewed six phone-aspect slopes, a bidirectional D01 storyboard and six Chrome
+terrain views at 2× pixel density (zero page errors). The final normal profile
+build completed in 34.2 seconds, 74.1 MB, installed preserving app data and
+launched successfully on the paired iPhone as process 64780.
+Native aesthetics/frame pacing remain for user review. See
+[evidence, exact commands and asset provenance](evidence/2026-09-29-glowworm-grass-dissolve/README.md).
+
+At the initial handoff, this revision remained **uncommitted**. No
+commit, push, PR or merge. / 按本轮指示仅保留工作区修改，暂不提交或推送。
+
+## 2026-09-29 · Commit and unpublished PR preparation
+
+The user subsequently authorised committing the verified changes together with
+`THEME_LEVEL_GUIDE.md`, pushing this feature branch for comparison, and preparing
+a repository-template PR covering the whole 5-1 branch. Stop before the final
+Create pull request action; no push to main or merge. Corrected three old
+`docs/GUIDE.md` references inside the renamed guide and checked its local links.
+用户后续授权提交本轮修改与通用指南，并准备整个分支的 PR；停在发布按钮前，
+不推送 main、不 merge。通用指南已修正三个旧文件名引用并通过本地链接检查。
+
+The immediately preceding full checks still cover the unchanged implementation;
+the follow-up changes are documentation only. PR evidence must distinguish
+author-reported earlier iPhone tests, automated captures, the final successful
+profile install/launch, and pending final native visual/performance and Android
+acceptance. Use Related to #51 while those acceptance items remain open.

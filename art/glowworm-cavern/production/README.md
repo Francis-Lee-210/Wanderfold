@@ -147,7 +147,7 @@ overhead and is not native performance evidence. See the
 
 ## Continuous terrain and independent slopes / 连续地形与独立坡面
 
-The current pack selects `grass-surfaces-v2` for separate flat, uphill and
+The current pack selects `grass-surfaces-v3` for separate flat, uphill and
 downhill ribbons, and the original `terrain-atlas-v1` grass-fill rectangle for
 the shared rock interior (`pasture-bedrock` is an alias). All three
 surfaces retain a constant vertical scale and align their authored foot baselines
@@ -169,12 +169,12 @@ and it is no longer exported or decoded. The current count is
 **20 images / 83 rectangles**.
 表面 v2 与岩层 v2 是本轮开始前已有候选，保留原图和提示词；岩层 v3 是本轮内置
 imagegen 生成，后因颗粒过细的观感被替换，原图与提示词留档，不再导出加载。
-当前使用表面 v2 和旧图集岩层，共 20 图、83 个命名区域。
+当前使用表面 v3 和旧图集岩层，共 20 图、83 个命名区域。
 
 The original rock restores large pale limestone faces, dark fissures and moss
 at the former 240×128 world-pixel scale. Staggered rows retain vertical
-orientation and blend across a 24-pixel overlap, avoiding four-way mirroring
-and hard horizontal cuts. Connected masks, independent slope surfaces and
+orientation and retain a 24-pixel overlap; only its central 5.76 pixels mix
+colours, avoiding broad ghosting, four-way mirroring and hard horizontal cuts. Connected masks, independent slope surfaces and
 world texture phase remain intact. No master pixels were edited. Source RGBA
 decoding is now about 120.01 MiB, around 6 MiB below the v3-fill revision;
 this is not a measured native process-memory figure.
@@ -188,3 +188,37 @@ theme palettes, not a completed theme selector or a new public publishing
 contract. See [the terrain plan](../../../docs/SWAYBOUND_TERRAIN_THEMES.md) and
 [verification](../../../docs/evidence/2026-09-29-glowworm-terrain/README.md).
 清单共用主题地形参数；这是未来主题面板的基础，主题选择 UI 与公开发布兼容另行实现。
+
+## Grass, rock clarity and D01 dissolution / 草地、岩层清晰度与消散
+
+`grass-surfaces-v3` is an original 1536×1024 RGBA output from OpenAI built-in
+imagegen. It edits the v2 surface atlas with K01 v3 as its grass reference:
+warm olive/ochre blades, uneven tuft heights and grass-only hanging edges.
+No source pixels were edited after generation. Exact request:
+[`prompts/grass-surfaces-v3.txt`](prompts/grass-surfaces-v3.txt).
+Source rectangles and walkable baselines are alpha-inspected; a 20-world-pixel
+upper allowance preserves tall blades. The previous v2 master/prompt remain,
+but unused Mobile/Web copies are removed. The pack still loads 20 images /
+83 rectangles, about 120.01 MiB of source RGBA, excluding GPU/framework memory.
+草带 v3 参考 K01，去掉表面旧碎石，保留纯草、长短变化和自然垂草；原图不二次修图。
+保持 20 图、83 区域与原解码尺寸；表面 v2 原图与提示词留档，两端不再加载旧导出。
+
+The accepted original rock remains byte-identical. Flutter uses high-quality
+sampling only for terrain fill. Web caches its overlap tile at the original
+671×300 source size instead of 240×128 world size, avoiding an intermediate
+resolution loss on high-DPI displays. Both keep the same world phase and row
+spacing, with a narrow central blend inside the existing overlap.
+保留已认可的原岩石；只调整采样和接缝混色范围，Web 缓存保留原纹理分辨率。
+
+Mobile 5-1 now reuses the current character pose for D01 row-one dissolution.
+A broken edge removes the back before the front/hood; ivory and muted gold
+flakes drift behind it. The existing facing transform mirrors the whole effect.
+It has at most 42 scheduled flakes (18 for reduced motion), no added texture,
+and retains the existing 0.45-second recovery timing. Other stages retain their
+own death presentation. No new walking artwork or animation was introduced.
+5-1 沿用角色原姿势，从背部到前方消散，碎屑向后飘；随朝向翻转，最多调度 42 粒，
+减少动态时 18 粒，不加新纹理，也不改 0.45 秒恢复时序和旧版行走。
+
+See [rendering evidence and checks](../../../docs/evidence/2026-09-29-glowworm-grass-dissolve/README.md).
+The initial handoff was uncommitted at the user's request; a later explicit
+request authorised committing the verified revision and preparing an unpublished PR.

@@ -21,6 +21,7 @@ for(const [id,s] of Object.entries(manifest.sprites)){
  if(!f || [x,y,w,h].some(v=>!Number.isInteger(v))||x<0||y<0||w<1||h<1||x+w>f.width||y+h>f.height)throw Error(`Invalid source rectangle ${id}`);
 }
 for (const [id, theme] of Object.entries(manifest.terrainThemes ?? {})) {
+ if (theme.ribbonRise !== undefined && (!Number.isFinite(theme.ribbonRise) || theme.ribbonRise < 0 || theme.ribbonRise > 48)) throw Error(`Invalid terrain ribbon rise ${id}`);
  if (theme.fillPattern !== undefined && !['mirrored','staggered'].includes(theme.fillPattern)) throw Error(`Invalid terrain pattern ${id}`);
  if (theme.fillBlend !== undefined && (!Number.isFinite(theme.fillBlend) || theme.fillBlend < 0 || theme.fillBlend > theme.fillHeight / 2 || theme.fillPattern !== 'staggered')) throw Error(`Invalid terrain blend ${id}`);
  if (!manifest.sprites[theme.fill] || !/^#[0-9a-f]{6}$/i.test(theme.baseColor) ||
