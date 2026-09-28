@@ -275,3 +275,37 @@ open. See [commands, images and native handoff](evidence/2026-09-29-glowworm-riv
 The 39.9-second profile build installed with existing app data preserved and
 launched successfully on the paired iPhone (PID 64507). Save one verified local
 milestone; no push, PR or merge. / 新版已成功安装并启动，保留存档；仅本地阶段提交。
+
+## 2026-09-29 · Continuous terrain, independent slope surfaces and spikes
+
+Unified solid/slope fills, fixed their texture phase in world space, removed
+buried flat grass caps and selected independent flat/up/down surface sprites.
+Cave ground retains old artwork with the same layout rules. Mobile and both Web
+renderers share manifest anchors and scale. Terrain metadata prepares simple
+theme palettes; the theme selector and public support expansion remain future
+work. The river mooring renderer and original v4 character walk are retained.
+统一方格与坡道填充，使用独立坡面并去除坡底草带；洞内复用原素材，三端共用主题参数。
+本轮为主题面板准备基础，尚未实现选择 UI；保留地下河泊位及旧角色步态。
+
+Added ten existing-mechanism spikes: three outside, three in the entrance and
+four in the depths, with ground support and clearance from checkpoints/low arches.
+The authored route still completes without synthetic deaths. The map content
+hash changes: old 5-1 in-progress resumes require restarting this stage; prior
+completion records and settings remain. 两段各三处、深处四处，旧版中途续玩需重开本关。
+
+Reused the pre-existing surface v2 candidate and generated bedrock v3 through
+built-in imagegen, retaining original masters and exact prompts. The pack now
+has 21 images / 83 frames, approximately 126.01 MiB source decoded RGBA.
+
+Verification: 71 focused and 841 full Mobile tests passed (one existing skip),
+clean analyzer; 138 Web / 8 API / 45 contracts and 35 desktop runtime checks plus
+compiled JavaScript passed. Art/maps/legacy integrity checks passed. Six slope
+phone fixtures and six installed-Chrome editor/runtime canvases were visually
+reviewed, with zero browser page errors. The normal profile build succeeded in
+39.2 seconds. Native appearance, spike difficulty and memory remain for user
+acceptance. [Evidence and commands](evidence/2026-09-29-glowworm-terrain/README.md)
+and [theme follow-up](SWAYBOUND_TERRAIN_THEMES.md).
+
+The build installed with app data preserved and launched successfully on the
+paired iPhone, process 64653. Only a checked local milestone is saved; no push,
+PR or merge. / 新版已安装并启动，保留数据；仅本地阶段提交。

@@ -6,9 +6,9 @@ void main() {
   test('all selected production images decode and named rectangles stay inside their atlas', () async {
     final assets = await GouacheAssets.load();
     addTearDown(assets.dispose);
-    expect(assets.images.length, 19);
+    expect(assets.images.length, 21);
     final sprites = assets.manifest['sprites'] as Map;
-    expect(sprites.length, 78);
+    expect(sprites.length, 83);
     for (final name in sprites.keys.cast<String>()) {
       final r = assets.source(name),
           image = assets.images[sprites[name]['asset']]!;

@@ -90,6 +90,8 @@ a.add('foldingBridge', 122, 23, 6, 1, {}, { x: 118, y: 21, width: 4, height: 2 }
 a.rise(140, 12, 4); a.gap(161, 3); a.gap(177, 8);
 a.add('compassBridge', 177, 15, 8, 8, {}, { x: 173, y: 17, width: 4, height: 2 });
 a.descend(202, 16, 5); a.slide(197, 40); a.gap(223, 5);
+// Isolated flat-ground jumps, away from slope joins and bridge controls.
+for (const x of [94, 168, 241]) a.stone(x);
 await save(a, 'outside', 'pasture', 'Outside the cave',
   'Climb from the sheep trail to the ridge. At gold arrows, hold neutral, then tilt right to slide. Lower the folding bridge; turn away from north then return to lock the compass crossing.', 1);
 
@@ -98,6 +100,7 @@ b.lighting(); b.rest(5); b.lamp(7); b.gap(20, 2); b.stone(30); b.gap(43, 3);
 b.swarm(53); b.silk(60); b.gap(73, 3); b.arch(89, 6); b.swarm(104); b.gap(114, 3); b.stone(125);
 b.rest(131); b.swarm(135); b.crumble(145, 8); b.rise(164, 10, 2); b.gap(181, 3); b.silk(190);
 b.swarm(197); b.descend(201, 8, 2); b.gap(219, 3); b.arch(232, 5);
+for (const x of [66, 158, 224]) b.stone(x);
 await save(b, 'entrance', 'entrance', 'The cave entrance',
   'Calibrate quietly at the lantern, then make short sounds for light. Small fixed glowworms mark the roof; the larger guiding swarm flies ahead. Walk under silk, slide below hanging stone, and cross cracking ledges promptly.', 2);
 
@@ -109,6 +112,7 @@ c.swarm(76); c.arch(90, 7); c.swarm(108); c.gap(116, 3); c.stone(126); c.silk(14
 c.crumble(151, 8, true); c.rest(168); c.swarm(173); c.arch(187, 5); c.gap(211, 3); c.stone(223);
 c.swarm(232); c.crumble(245, 8); c.silk(261); c.rise(273, 10, 2); c.gap(291, 3);
 c.swarm(296); c.descend(302, 8, 2); c.silk(317); c.lamp(329);
+for (const x of [38, 82, 201, 322]) c.stone(x);
 await save(c, 'depths', 'colony', 'The cave depths',
   'Combine light, slide passages and short jumps. On the mirror mark, rotate like a steering wheel to align the beam; let the wooden bridge extend before crossing. Rest at the lantern before the final sequence.', 4);
 

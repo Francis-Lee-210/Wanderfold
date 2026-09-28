@@ -1,6 +1,7 @@
 import type { LevelDocumentV2 } from '@journalocracy/contracts'
 import { gouacheEntity, gouacheSprite, loadGouachePack } from '../art/gouache-pack'
 import type { DesktopState } from './types'
+import { drawGouacheTerrain } from '../art/gouache-terrain'
 let loading = false
 let lightLayer: HTMLCanvasElement | null = null
 export function renderGouacheRuntime(ctx: CanvasRenderingContext2D, size: {width: number; height: number}, level: LevelDocumentV2, state: DesktopState) {
@@ -13,17 +14,9 @@ export function renderGouacheRuntime(ctx: CanvasRenderingContext2D, size: {width
   ctx.fillStyle=cave?'#101b2d':'#718791';ctx.fillRect(0,0,800,height)
   gouacheSprite(ctx,cave?'cave-background':'pasture-background',0,0,800,height)
   ctx.translate(-cameraX,-cameraY)
-  for(let x=Math.max(0,Math.floor(cameraX/32));x<Math.min(level.dimensions.width,Math.ceil((cameraX+800)/32));x++) {
-    for(let y=0;y<level.dimensions.height;y++) {
-      const terrain=level.terrain[y*level.dimensions.width+x]
-      if(terrain==='empty')continue
-      const top=y===0||level.terrain[(y-1)*level.dimensions.width+x]==='empty'
-      ctx.fillStyle=cave?'#294653':'#465f54';ctx.fillRect(x*32,y*32,32,terrain==='oneWay'?8:32)
-      gouacheSprite(ctx,terrain==='oneWay'||top?(cave?'cave-top':'grass-top'):(cave?'cave-fill':'grass-fill'),x*32,y*32,33,terrain==='oneWay'?12:33)
-    }
-  }
+  drawGouacheTerrain(ctx,level,cave?'limestone':'pasture',{left:cameraX,top:cameraY,right:cameraX+800,bottom:cameraY+height})
   for(const e of level.entities) {
-    if(e.x*32>cameraX+1050||(e.x+e.width)*32<cameraX-250||e.kind==='playerSpawn')continue
+    if(e.x*32>cameraX+1050||(e.x+e.width)*32<cameraX-250||e.kind==='playerSpawn'||e.kind==='slope')continue
     if(e.kind==='lightSwarm'&&state.cavern)continue
     if(e.kind==='crumblingLedge'&&(state.cavern?.cracks[e.id]??0)>=1)continue
     gouacheEntity(ctx,e,state.mechanisms.find(v=>v.id===e.id))

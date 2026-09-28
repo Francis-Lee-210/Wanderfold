@@ -11,11 +11,11 @@ The manifest also records SHA-256, dimensions and hand-reviewed sprite source
 rectangles. Backgrounds are opaque; atlas backgrounds use alpha transparency.
 原始文件保留不变；清单记录选用版本、哈希、尺寸和检查过的运行时裁切区域。
 
-19 selected PNG files provide 78 named frames: traveller poses and supplemental
+21 selected PNG files provide 83 named frames: traveller poses and supplemental
 walk sequences, ferryman poses, boat/hull/oar/dock, terrain, bridge and mirror parts, natural cave props,
 and five background plates. The hero uses the approved cream hood and teal
 cloak. The ferryman is taller; passengers are drawn between the boat and its
-near hull. 19 张选用 PNG 共提供 78 个命名画面；逻辑碰撞与素材尺寸独立。
+near hull. 21 张选用 PNG 共提供 83 个命名画面；逻辑碰撞与素材尺寸独立。
 
 Terrain fill rectangles deliberately sample the opaque interior. Renderers tile
 those samples rather than stretching a cliff face to the bottom of the screen.
@@ -140,7 +140,37 @@ needed. The retained v4 walking strip and its ground playback remain unchanged.
 主角左右看和仰望复用原图，仅头部转向，身体不翻转；摆渡人用原第二排第三格指引。
 不重绘角色、不新增角色纹理，继续保留旧版行走。
 
-The selected pack now has 19 textures / 78 rectangles, approximately 114.01 MiB
-of source decoded RGBA (+6 MiB for this atlas). This excludes GPU/framework
+At that revision, the pack had 19 textures / 78 rectangles, approximately 114.01 MiB
+of source decoded RGBA at that revision (+6 MiB for this atlas). This excludes GPU/framework
 overhead and is not native performance evidence. See the
 [river gesture verification](../../../docs/evidence/2026-09-28-glowworm-river-gestures/README.md).
+
+## Continuous terrain and independent slopes / 连续地形与独立坡面
+
+The current pack selects `grass-surfaces-v2` for separate flat, uphill and
+downhill ribbons, and `grass-bedrock-v3` for the shared rock interior. All three
+surfaces retain a constant vertical scale and align their authored foot baselines
+to the actual terrain edge. A connected fill mask combines solid cells and slope
+triangles; world-anchored texture phase continues across the joins. Buried flat
+grass edges beneath slopes are suppressed. Limestone uses the existing cave
+pixels with the same fill/edge rules. Collision stays in the shared simulation.
+当前使用独立平地、上坡和下坡表面，以及统一岩层填充；固定竖向比例，按实际边界
+对齐锚点。方格与坡面共用填充轮廓和世界纹理位置，隐藏坡底多余草带；洞内复用旧素材。
+
+`grass-surfaces-v2` and the unused `grass-bedrock-v2` reference were existing
+local candidates at the start of this revision. Their masters and prompts are
+preserved unchanged. `grass-bedrock-v3` was generated with the built-in OpenAI
+image tool using v2 as reference; its exact request is
+[`prompts/grass-bedrock-v3.txt`](prompts/grass-bedrock-v3.txt). No source-pixel
+editing or external image download was used. Only surfaces v2 and bedrock v3
+are exported. The current count is **21 images / 83 rectangles**.
+表面 v2 与岩层 v2 是本轮开始前已有候选，保留原图和提示词；岩层 v3 是本轮内置
+imagegen 生成。两端仅加载表面 v2 与岩层 v3，当前共 21 图、83 个命名区域。
+
+The manifest's `terrainThemes` stores presentation metadata: fill sprite, world
+tile size, ribbon scale/depth, and flat/up/down sprite baselines. Mobile, Web
+editor and desktop playtest consume these same values. This is preparation for
+theme palettes, not a completed theme selector or a new public publishing
+contract. See [the terrain plan](../../../docs/SWAYBOUND_TERRAIN_THEMES.md) and
+[verification](../../../docs/evidence/2026-09-29-glowworm-terrain/README.md).
+清单共用主题地形参数；这是未来主题面板的基础，主题选择 UI 与公开发布兼容另行实现。

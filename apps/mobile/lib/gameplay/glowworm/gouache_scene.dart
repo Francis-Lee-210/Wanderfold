@@ -15,6 +15,7 @@ import 'gouache_mooring.dart';
 import 'gouache_paddle.dart';
 import 'gouache_scenery.dart';
 import 'gouache_geometry.dart';
+import 'gouache_terrain.dart';
 import 'sectioned_run.dart';
 import 'scenic_ferry.dart';
 
@@ -215,6 +216,14 @@ class GouacheScene extends CustomPainter {
 
   void _terrain() {
     final level = world.mechanisms!.level;
+    if (!ferry) {
+      GouacheTerrain(
+        assets,
+        level,
+        pasture ? 'pasture' : 'limestone',
+      ).paint(canvas, view);
+      return;
+    }
     for (final surface in GouacheGeometry.of(level).surfaces) {
       final runRect = surface.$1;
       if (ferry && surface.$2) continue; // Docked ferry deck.

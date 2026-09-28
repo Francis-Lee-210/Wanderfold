@@ -117,6 +117,18 @@
       "width": 1254,
       "height": 1254,
       "sha256": "1d1a71a825e2e1ab2bfc6eb7cd3d564f490d5be7baacf979c219651147f2f1cb"
+    },
+    "grass-surfaces-v2": {
+      "file": "grass-surfaces-v2.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "0910d650d44c9738ddec6fe9fe3cdf45a7fc2fc8065eba61b97e5341d10d9b0f"
+    },
+    "grass-bedrock-v3": {
+      "file": "grass-bedrock-v3.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "c658144920efedd8ab26e50eaeb0f649733a2a7f0406fad8b3428665c9367a83"
     }
   },
   "sprites": {
@@ -821,6 +833,103 @@
         146,
         110
       ]
+    },
+    "pasture-bedrock": {
+      "asset": "grass-bedrock-v3",
+      "rect": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    "pasture-flat": {
+      "asset": "grass-surfaces-v2",
+      "rect": [
+        128,
+        48,
+        1280,
+        156
+      ]
+    },
+    "pasture-up": {
+      "asset": "grass-surfaces-v2",
+      "rect": [
+        128,
+        246,
+        1280,
+        390
+      ]
+    },
+    "pasture-down": {
+      "asset": "grass-surfaces-v2",
+      "rect": [
+        128,
+        670,
+        1280,
+        340
+      ]
+    },
+    "limestone-rim": {
+      "asset": "terrain-atlas-v1",
+      "rect": [
+        930,
+        149,
+        620,
+        112
+      ]
+    }
+  },
+  "terrainThemes": {
+    "pasture": {
+      "fill": "pasture-bedrock",
+      "fillWidth": 384,
+      "fillHeight": 384,
+      "baseColor": "#77715a",
+      "ribbonScale": 0.3,
+      "ribbonDepth": 42,
+      "surfaces": {
+        "flat": {
+          "sprite": "pasture-flat",
+          "baselineStart": 38,
+          "baselineEnd": 38
+        },
+        "up": {
+          "sprite": "pasture-up",
+          "baselineStart": 290,
+          "baselineEnd": 34
+        },
+        "down": {
+          "sprite": "pasture-down",
+          "baselineStart": 42,
+          "baselineEnd": 250
+        }
+      }
+    },
+    "limestone": {
+      "fill": "cave-fill",
+      "fillWidth": 240,
+      "fillHeight": 128,
+      "baseColor": "#142b37",
+      "ribbonScale": 0.3,
+      "ribbonDepth": 36,
+      "surfaces": {
+        "flat": {
+          "sprite": "limestone-rim",
+          "baselineStart": 6,
+          "baselineEnd": 6
+        },
+        "up": {
+          "sprite": "limestone-rim",
+          "baselineStart": 6,
+          "baselineEnd": 6
+        },
+        "down": {
+          "sprite": "limestone-rim",
+          "baselineStart": 6,
+          "baselineEnd": 6
+        }
+      }
     }
   }
 }

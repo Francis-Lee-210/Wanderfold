@@ -1,4 +1,5 @@
 import { gouacheEntity, gouacheSprite } from '../../art/gouache-pack'
+import { drawGouacheTerrain } from '../../art/gouache-terrain'
 import { COMPONENTS } from '@journalocracy/contracts'
 import type { ComponentKind, DecorationKind, GridPoint, GridRect, LevelDocumentV2, LevelEntity } from '@journalocracy/contracts'
 import { TILE } from './viewport'
@@ -172,12 +173,13 @@ export function renderPaperMap(ctx: CanvasRenderingContext2D, size: SurfaceSize,
   ctx.save(); ctx.translate(view.x, view.y); ctx.scale(view.scale, view.scale)
   const { width, height } = document.dimensions
   const gouache = document.assetPackId === 'glowworm-gouache-v1'
+  const cave = document.entities.some(e => e.kind === 'headlamp')
   const mapW = width * TILE; const mapH = height * TILE
   ctx.fillStyle = PAPER.paper; ctx.fillRect(0, 0, mapW, mapH)
   ctx.save(); ctx.beginPath(); ctx.rect(0, 0, mapW, mapH); ctx.clip()
   // The same repeatable folded backdrop is used by the mobile scene.
   ctx.fillStyle = '#AC9DC5'; ctx.fillRect(0, 0, mapW, mapH)
-  if (gouache) gouacheSprite(ctx, 'cave-background', 0, 0, mapW, mapH)
+  if (gouache) gouacheSprite(ctx, cave ? 'cave-background' : 'pasture-background', 0, 0, mapW, mapH)
   else for (let x = 0; x < mapW; x += 512) drawPaperSprite(ctx, 'backdrop', x, mapH - 256)
   const x0 = Math.max(0, Math.floor(-view.x / view.scale / TILE)); const x1 = Math.min(width, Math.ceil((size.width - view.x) / view.scale / TILE))
   const y0 = Math.max(0, Math.floor(-view.y / view.scale / TILE)); const y1 = Math.min(height, Math.ceil((size.height - view.y) / view.scale / TILE))
@@ -189,10 +191,10 @@ export function renderPaperMap(ctx: CanvasRenderingContext2D, size: SurfaceSize,
   for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
     const index = y * width + x; const kind = document.terrain[index]; const px = x * TILE; const py = y * TILE
     if (overlay.back) drawDecoration('back', x, y)
-    if (gouache && kind !== 'empty') gouacheSprite(ctx, kind === 'oneWay' ? 'cave-top' : 'cave-fill', px, py, 32, kind === 'oneWay' ? 12 : 32)
-    else if (kind === 'solid') drawPaperSprite(ctx, `solid-${solidArtMask(document.terrain, width, x, y)}`, px, py)
-    else if (kind === 'oneWay') drawPaperSprite(ctx, `ledge-${ledgeArtMask(document.terrain, width, x, y)}`, px, py)
+    if (!gouache && kind === 'solid') drawPaperSprite(ctx, `solid-${solidArtMask(document.terrain, width, x, y)}`, px, py)
+    else if (!gouache && kind === 'oneWay') drawPaperSprite(ctx, `ledge-${ledgeArtMask(document.terrain, width, x, y)}`, px, py)
   }
+  if (gouache) drawGouacheTerrain(ctx, document, cave ? 'limestone' : 'pasture', { left: x0*TILE, top: y0*TILE, right: x1*TILE, bottom: y1*TILE })
 
   if (overlay.grid && view.scale >= .3) {
     ctx.beginPath(); ctx.strokeStyle = '#223c4217'; ctx.lineWidth = 1 / view.scale
@@ -216,7 +218,7 @@ export function renderPaperMap(ctx: CanvasRenderingContext2D, size: SurfaceSize,
     else if (item.track.length) { ctx.strokeStyle = PAPER.ink; ctx.lineWidth = 1.5; ctx.setLineDash([3, 5]); ctx.beginPath(); item.track.forEach((point, index) => index ? ctx.lineTo((point.x + .5) * TILE, (point.y + .5) * TILE) : ctx.moveTo((point.x + .5) * TILE, (point.y + .5) * TILE)); ctx.stroke(); ctx.setLineDash([]) }
     if ((selected || overlay.activation) && item.activation) activationArea(ctx, item.activation, selected)
     if (item.x + item.width >= x0 && item.x <= x1 && item.y + item.height >= y0 && item.y - (item.kind === 'foldingBridge' ? item.width : 0) <= y1) {
-      if (!gouache || !gouacheEntity(ctx, item)) entity(ctx, item, selected, document.terrain[item.y * width + item.x] === 'solid', spikeHasSolidBacking(document.terrain, width, item.x, item.y, item.kind))
+      if (!(gouache && item.kind === 'slope') && (!gouache || !gouacheEntity(ctx, item))) entity(ctx, item, selected, document.terrain[item.y * width + item.x] === 'solid', spikeHasSolidBacking(document.terrain, width, item.x, item.y, item.kind))
       if (selected && gouache) { ctx.strokeStyle = '#e4c58c'; ctx.lineWidth = 2; ctx.strokeRect(item.x*32-2,item.y*32-2,item.width*32+4,item.height*32+4) }
     }
   }

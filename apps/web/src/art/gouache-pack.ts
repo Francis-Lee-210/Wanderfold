@@ -1,6 +1,8 @@
 import type { LevelEntity } from '@journalocracy/contracts'
 import type { MechanismState } from '../desktop-playtest/types'
-interface Pack { files: Record<string, { file: string }>; sprites: Record<string, { asset: string; rect: [number, number, number, number] }> }
+export interface TerrainSurface { sprite: string; baselineStart: number; baselineEnd: number }
+export interface TerrainTheme { fill: string; fillWidth: number; fillHeight: number; baseColor: string; ribbonScale: number; ribbonDepth: number; surfaces: Record<'flat' | 'up' | 'down', TerrainSurface> }
+interface Pack { files: Record<string, { file: string }>; sprites: Record<string, { asset: string; rect: [number, number, number, number] }>; terrainThemes: Record<string, TerrainTheme> }
 let pack: Pack | null = null
 const images = new Map<string, HTMLImageElement>()
 let pending: Promise<void> | null = null
@@ -20,9 +22,13 @@ export function gouacheSprite(ctx: CanvasRenderingContext2D, name: string, x: nu
   if (!sprite || !image) return false
   ctx.drawImage(image, ...sprite.rect, x, y, w, h); return true
 }
+export function gouacheTerrainTheme(name: string) { return pack?.terrainThemes[name] }
+export function gouacheSource(name: string) { return pack?.sprites[name]?.rect }
 export function gouacheEntity(ctx: CanvasRenderingContext2D, e: Pick<LevelEntity, 'kind' | 'x' | 'y' | 'width' | 'height'> & Partial<Pick<LevelEntity, 'parameters'>>, state?: MechanismState): boolean {
   const x=e.x*32,y=e.y*32,w=e.width*32,h=e.height*32, p=e.parameters??{}
   switch(e.kind) {
+    case 'spikeUp':
+      ctx.save();ctx.translate(x+w/2,y+h);ctx.scale(1,-1);gouacheSprite(ctx,'stalactite',-w/2,0,w,h);ctx.restore();return true
     case 'slope':
       ctx.save();ctx.beginPath();ctx.moveTo(x,p.risesRight?y+h:y);ctx.lineTo(x+w,p.risesRight?y:y+h);ctx.lineTo(x+w,y+h);ctx.lineTo(x,y+h);ctx.closePath();ctx.clip();
       ctx.fillStyle='#465f54';ctx.fillRect(x,y,w,h);gouacheSprite(ctx,'grass-fill',x,y,w,h);ctx.restore();return true

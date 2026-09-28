@@ -20,4 +20,12 @@ for(const [id,s] of Object.entries(manifest.sprites)){
  const f=manifest.files[s.asset], [x,y,w,h]=s.rect;
  if(!f || [x,y,w,h].some(v=>!Number.isInteger(v))||x<0||y<0||w<1||h<1||x+w>f.width||y+h>f.height)throw Error(`Invalid source rectangle ${id}`);
 }
+for (const [id, theme] of Object.entries(manifest.terrainThemes ?? {})) {
+ if (!manifest.sprites[theme.fill] || !/^#[0-9a-f]{6}$/i.test(theme.baseColor) ||
+     ![theme.fillWidth, theme.fillHeight, theme.ribbonScale, theme.ribbonDepth].every(n => Number.isFinite(n) && n > 0)) throw Error(`Invalid terrain theme ${id}`);
+ for (const shape of ['flat','up','down']) {
+  const surface = theme.surfaces?.[shape], sprite = manifest.sprites[surface?.sprite];
+  if (!sprite || ![surface.baselineStart,surface.baselineEnd].every(n => Number.isFinite(n) && n >= 0 && n <= sprite.rect[3])) throw Error(`Invalid terrain surface ${id}/${shape}`);
+ }
+}
 console.log(`${check?'Checked':'Exported'} ${Object.keys(manifest.files).length} gouache images and ${Object.keys(manifest.sprites).length} sprite rectangles to both clients.`);

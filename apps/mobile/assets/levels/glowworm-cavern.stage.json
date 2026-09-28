@@ -9,7 +9,7 @@
     {
       "id": "outside",
       "asset": "glowworm-outside.region.json",
-      "hash": "efec47911840fab4b46459a12accb271a96c44f6a913a07d7c0fa0a87450503d",
+      "hash": "d10aaf6516f4e79c4d408351a5ef3d780c0e1d1b17cba538fea3feffb77acd30",
       "zone": "pasture",
       "label": "Outside the cave",
       "hint": "Climb from the sheep trail to the ridge. At gold arrows, hold neutral, then tilt right to slide. Lower the folding bridge; turn away from north then return to lock the compass crossing.",
@@ -18,7 +18,7 @@
     {
       "id": "entrance",
       "asset": "glowworm-entrance.region.json",
-      "hash": "ec995583a0eb36bccf57e8d6cdd1466bb3145a1b588bc0bc8acc714d7e87d17a",
+      "hash": "535e3d530aec461652f5b889221e0159cd0a66a0a453416e2a2cb9e7d5276f0a",
       "zone": "entrance",
       "label": "The cave entrance",
       "hint": "Calibrate quietly at the lantern, then make short sounds for light. Small fixed glowworms mark the roof; the larger guiding swarm flies ahead. Walk under silk, slide below hanging stone, and cross cracking ledges promptly.",
@@ -27,7 +27,7 @@
     {
       "id": "depths",
       "asset": "glowworm-depths.region.json",
-      "hash": "b52d63749d0308ee70ce197f82ce7ef0b6001f1eb4746bf357385e83371bf0d7",
+      "hash": "62a16f1ddaa26c2e3252da7dd8d7b1495c0400e760a196856a195c89827ac57e",
       "zone": "colony",
       "label": "The cave depths",
       "hint": "Combine light, slide passages and short jumps. On the mirror mark, rotate like a steering wheel to align the beam; let the wooden bridge extend before crossing. Rest at the lantern before the final sequence.",
