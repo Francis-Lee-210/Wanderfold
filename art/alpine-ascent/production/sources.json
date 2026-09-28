@@ -1,0 +1,176 @@
+[
+  {
+    "id": "traveller-ground-v1",
+    "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-8a73b25e-461d-423b-992f-da351f6d0d87.png",
+    "file": "traveller-ground-v1.png",
+    "prompt": "prompts/traveller-ground-v1.txt",
+    "refs": [
+      "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png"
+    ],
+    "transparent": true,
+    "date": "2026-09-29",
+    "tool": "built-in image_gen",
+    "model": "not reported"
+  },
+  {
+    "id": "traveller-alpine-v1",
+    "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-de402532-e5d6-4516-b567-65b41f1cfbbc.png",
+    "file": "traveller-alpine-v1.png",
+    "prompt": "prompts/traveller-alpine-v1.txt",
+    "refs": [
+      "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png"
+    ],
+    "transparent": true,
+    "date": "2026-09-29",
+    "tool": "built-in image_gen",
+    "model": "not reported"
+  },
+  {
+    "id": "rain-mountains-v1",
+    "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-e5d9f726-a968-4729-9aec-b7eaf5c73698.png",
+    "file": "rain-mountains-v1.png",
+    "prompt": "prompts/rain-mountains-v1.txt",
+    "refs": [
+      "art/alpine-ascent/p1/images/k01-rainy-foothills-v2.png"
+    ],
+    "transparent": false,
+    "date": "2026-09-29",
+    "tool": "built-in image_gen",
+    "model": "not reported"
+  },
+  {
+    "id": "snow-mountains-v1",
+    "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-5e5ee12a-1113-4f98-86a8-ea25b6511eb1.png",
+    "file": "snow-mountains-v1.png",
+    "prompt": "prompts/snow-mountains-v1.txt",
+    "refs": [
+      "art/alpine-ascent/p1/images/k02-snowline-torch-v1.png"
+    ],
+    "transparent": false,
+    "date": "2026-09-29",
+    "tool": "built-in image_gen",
+    "model": "not reported"
+  },
+  {
+    "id": "alpine-rock-fill-v1",
+    "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-9e195012-fd17-4912-b33a-22c5ef884f89.png",
+    "file": "alpine-rock-fill-v1.png",
+    "prompt": "prompts/alpine-rock-fill-v1.txt",
+    "refs": [
+      "art/alpine-ascent/p1/images/t01-terrain-materials-v1.png"
+    ],
+    "transparent": false,
+    "date": "2026-09-29",
+    "tool": "built-in image_gen",
+    "model": "not reported"
+  },
+  {
+    "id": "rain-surfaces-v1",
+    "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-29f298a5-5bda-42a8-bd2e-a362eef3f565.png",
+    "file": "rain-surfaces-v1.png",
+    "prompt": "prompts/rain-surfaces-v1.txt",
+    "refs": [
+      "art/alpine-ascent/p1/images/t01-terrain-materials-v1.png"
+    ],
+    "transparent": true,
+    "date": "2026-09-29",
+    "tool": "built-in image_gen",
+    "model": "not reported"
+  },
+  {
+    "id": "snow-surfaces-v1",
+    "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-e99fd8a1-eb8b-4f99-9d5f-f363dedf64c0.png",
+    "file": "snow-surfaces-v1.png",
+    "prompt": "prompts/snow-surfaces-v1.txt",
+    "refs": [
+      "art/alpine-ascent/p1/images/t01-terrain-materials-v1.png",
+      "art/alpine-ascent/production/masters/rain-surfaces-v1.png"
+    ],
+    "transparent": true,
+    "date": "2026-09-29",
+    "tool": "built-in image_gen",
+    "model": "not reported"
+  },
+  {
+    "id": "alpine-props-v1",
+    "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-faeab84d-d6d7-4675-8e90-dfc5fbed0658.png",
+    "file": "alpine-props-v1.png",
+    "prompt": "prompts/alpine-props-v1.txt",
+    "refs": [
+      "art/alpine-ascent/p1/images/h01-reused-mechanisms-v1.png",
+      "art/alpine-ascent/p1/images/h02-hazards-protection-v2.png"
+    ],
+    "transparent": true,
+    "date": "2026-09-29",
+    "tool": "built-in image_gen",
+    "model": "not reported"
+  },
+  {
+    "id": "camp-plate-v1",
+    "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-0074d1e4-09eb-4c04-8be3-be465936c2da.png",
+    "file": "camp-plate-v1.png",
+    "prompt": "prompts/camp-plate-v1.txt",
+    "refs": [
+      "art/alpine-ascent/p1/images/k03-warm-camp-v1.png"
+    ],
+    "transparent": false,
+    "date": "2026-09-29",
+    "tool": "built-in image_gen",
+    "model": "not reported"
+  },
+  {
+    "id": "camp-hospitality-v1",
+    "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-81fbeb6e-6767-4133-b042-a0c5efdc8a9e.png",
+    "file": "camp-hospitality-v1.png",
+    "prompt": "prompts/camp-hospitality-v1.txt",
+    "refs": [
+      "art/alpine-ascent/p1/images/s01-camp-hospitality-v1.png",
+      "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png"
+    ],
+    "transparent": true,
+    "date": "2026-09-29",
+    "tool": "built-in image_gen",
+    "model": "not reported"
+  },
+  {
+    "id": "summit-plate-v1",
+    "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-7284e2af-45fc-482b-b654-7ce8a3499fd0.png",
+    "file": "summit-plate-v1.png",
+    "prompt": "prompts/summit-plate-v1.txt",
+    "refs": [
+      "art/alpine-ascent/p1/images/k06-s02-summit-sunrise-v2.png"
+    ],
+    "transparent": false,
+    "date": "2026-09-29",
+    "tool": "built-in image_gen",
+    "model": "not reported"
+  },
+  {
+    "id": "camp-movement-v1",
+    "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-496b147b-aca1-4901-9354-47d6d730d4eb.png",
+    "file": "camp-movement-v1.png",
+    "prompt": "prompts/camp-movement-v1.txt",
+    "refs": [
+      "art/alpine-ascent/production/masters/camp-hospitality-v1.png"
+    ],
+    "transparent": true,
+    "date": "2026-09-29",
+    "tool": "built-in image_gen",
+    "model": "not reported"
+  },
+  {
+    "id": "rain-props-v1",
+    "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-59f241e0-0731-4a11-8b88-ea9295da31ec.png",
+    "file": "rain-props-v1.png",
+    "prompt": "prompts/rain-props-v1.txt",
+    "refs": [
+      "art/alpine-ascent/production/masters/alpine-props-v1.png",
+      "art/alpine-ascent/p1/images/k01-rainy-foothills-v2.png"
+    ],
+    "transparent": true,
+    "date": "2026-09-29",
+    "tool": "built-in image_gen",
+    "model": "not reported"
+  }
+]
+

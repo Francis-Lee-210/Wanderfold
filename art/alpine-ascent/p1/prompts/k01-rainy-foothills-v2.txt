@@ -1,0 +1,4 @@
+Use case: precise-object-edit.
+Image 1 is the edit target: rainy rocky foothill gameplay scene. Image 2 is the approved hero costume reference.
+Change ONLY the very small traveller near the lower-left corner of Image 1 to the costume in Image 2: short warm ochre climbing parka with muted dark teal shoulders, visible charcoal trousers, leg-loop harness, small backpack/rope, same cream angular diamond hood and dark tiny face. Keep the traveller's position, pose, height, direction and scale exactly unchanged.
+Preserve the complete environment, composition, rock terraces and all landings, broken bridge, folding bridge, boulders, rain, background mountains, lighting, palette and hand-painted gouache texture. No added characters, text or UI. The foreground climbing route is snow-free and wet. Preserve original wide aspect ratio.

@@ -1,0 +1,8 @@
+Use case: stylized-concept.
+Asset type: T01 terrain/material concept board for the side-view 2D gouache platform game Swaybound 5-2. Image 1 supplies wet bare-rock materials; Image 2 supplies snow-covered versions of those same rocks. Preserve handmade opaque gouache brushwork, matte layered slate, paper texture, quiet bluegrey/charcoal/cream palette.
+Landscape board on warm off-white paper, FOUR horizontal rows, clean generous spacing, no text.
+Row 1: a SINGLE long connected bare wet-rock terrain profile demonstrating continuous flat top, short rising slope, flat landing, rising step, safe recessed rockfall alcove with rock overhang. Dark cutaway vertical faces below, sparse low moss only, no snow. Draw in side elevation, not isometric. Clear opaque walkable top edge.
+Row 2: exactly the same underlying shape and proportions as row1 with thin fresh snow caps on walkable tops, visible dark rock sides and shadowed safe alcove, no icicles hiding edges.
+Row 3: spaced standalone side-view rock forms: left platform edge, flat middle, right platform edge, upward slope with flat ends, vertical cliff with a few handholds. All share exactly the same paint scale and materials and clean join concept.
+Row 4: four larger square material studies: rain-dark bare rock; broken flaky rock with clear fissures; compact snow over dark stone; sheltered rough cliff with one small iron piton.
+No mountains, sky, people, buildings, bridges, UI, labels, annotations, arrows, grids, watermarks or photoreal texture. This is an art direction sheet, not a pixel-perfect tile atlas.

@@ -1,0 +1,604 @@
+{
+  "schemaVersion": 1,
+  "id": "alpine-gouache-v1",
+  "files": {
+    "traveller-ground-v1": {
+      "file": "traveller-ground-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "d066359dc6173b086d697defb9a6f53bd1aee5d0e610184c52ed2856578b74a8"
+    },
+    "traveller-alpine-v1": {
+      "file": "traveller-alpine-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "26b5cef7512bfe879832e0c4c640775a2936af873713995513495f52efcaf76a"
+    },
+    "rain-mountains-v1": {
+      "file": "rain-mountains-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "8d314189fe658a360750002d0c9db81f40e69a532873548b2acac46669a91f18"
+    },
+    "snow-mountains-v1": {
+      "file": "snow-mountains-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "299f0593247168aa013f12993397b0186ff383c7749be4bed1693135c4dca789"
+    },
+    "alpine-rock-fill-v1": {
+      "file": "alpine-rock-fill-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "17803fc9b47767526c2b2a4018e32e2eb98b8cf8920c4f6ce8bde461a10a2c3a"
+    },
+    "rain-surfaces-v1": {
+      "file": "rain-surfaces-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "620f454edcc8f064a45a00f02a4edaaebcf6b441cb2410374305901badbb583f"
+    },
+    "snow-surfaces-v1": {
+      "file": "snow-surfaces-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "1e0bbb3e240a9f22439d172e19edc637b0fd16030ea120380a6d9dadfa271318"
+    },
+    "alpine-props-v1": {
+      "file": "alpine-props-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "a0054da10e531015d0b5e386a3e1fe45dc6850a6c8a84dc91fb700035a8657da"
+    },
+    "camp-plate-v1": {
+      "file": "camp-plate-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "fdd7e296f6980726cbff4b4c13dedd62b7c511546fedb4e2aaea72f9f455679a"
+    },
+    "camp-hospitality-v1": {
+      "file": "camp-hospitality-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "e8d6e5f879fbcb804391a836e72cc6df92213fe240552f6615964ffb6140302e"
+    },
+    "summit-plate-v1": {
+      "file": "summit-plate-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "c8024d7e750189d910707462fbeaee3c11d21eca641be76eac3d85536fa07afa"
+    },
+    "camp-movement-v1": {
+      "file": "camp-movement-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "ec7fef09c5187a4c1209c19bbfdf82ff9fd410b4e7fa393a4dc29623b7760472"
+    },
+    "rain-props-v1": {
+      "file": "rain-props-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "a4782d7ec5be63bdc64fe23dcb4a6c1f8009ea59e09a3eae93348e916e6fb67b"
+    }
+  },
+  "sprites": {
+    "rain-background": {
+      "asset": "rain-mountains-v1",
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ]
+    },
+    "snow-background": {
+      "asset": "snow-mountains-v1",
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ]
+    },
+    "rock-fill": {
+      "asset": "alpine-rock-fill-v1",
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ]
+    },
+    "camp-plate": {
+      "asset": "camp-plate-v1",
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ]
+    },
+    "summit-plate": {
+      "asset": "summit-plate-v1",
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ]
+    },
+    "hero-idle": {
+      "asset": "traveller-ground-v1",
+      "rect": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    "hero-walk-0": {
+      "asset": "traveller-ground-v1",
+      "rect": [
+        512,
+        0,
+        512,
+        512
+      ]
+    },
+    "hero-walk-1": {
+      "asset": "traveller-ground-v1",
+      "rect": [
+        1024,
+        0,
+        512,
+        512
+      ]
+    },
+    "hero-walk-2": {
+      "asset": "traveller-ground-v1",
+      "rect": [
+        0,
+        512,
+        512,
+        512
+      ]
+    },
+    "hero-jump": {
+      "asset": "traveller-ground-v1",
+      "rect": [
+        512,
+        512,
+        512,
+        512
+      ]
+    },
+    "hero-fall": {
+      "asset": "traveller-ground-v1",
+      "rect": [
+        1024,
+        512,
+        512,
+        512
+      ]
+    },
+    "hero-torch-idle": {
+      "asset": "traveller-alpine-v1",
+      "rect": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    "hero-torch-0": {
+      "asset": "traveller-alpine-v1",
+      "rect": [
+        512,
+        0,
+        512,
+        512
+      ]
+    },
+    "hero-torch-1": {
+      "asset": "traveller-alpine-v1",
+      "rect": [
+        1024,
+        0,
+        512,
+        512
+      ]
+    },
+    "hero-climb-0": {
+      "asset": "traveller-alpine-v1",
+      "rect": [
+        0,
+        512,
+        512,
+        512
+      ]
+    },
+    "hero-climb-1": {
+      "asset": "traveller-alpine-v1",
+      "rect": [
+        512,
+        512,
+        512,
+        512
+      ]
+    },
+    "hero-hammer": {
+      "asset": "traveller-alpine-v1",
+      "rect": [
+        1024,
+        512,
+        512,
+        512
+      ]
+    },
+    "camp-handshake": {
+      "asset": "camp-hospitality-v1",
+      "rect": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    "camp-pour": {
+      "asset": "camp-hospitality-v1",
+      "rect": [
+        512,
+        0,
+        512,
+        512
+      ]
+    },
+    "camp-handoff": {
+      "asset": "camp-hospitality-v1",
+      "rect": [
+        1024,
+        0,
+        512,
+        512
+      ]
+    },
+    "camp-sip": {
+      "asset": "camp-hospitality-v1",
+      "rect": [
+        0,
+        512,
+        512,
+        512
+      ]
+    },
+    "camp-walk": {
+      "asset": "camp-hospitality-v1",
+      "rect": [
+        512,
+        512,
+        512,
+        512
+      ]
+    },
+    "camp-point": {
+      "asset": "camp-hospitality-v1",
+      "rect": [
+        1024,
+        512,
+        512,
+        512
+      ]
+    },
+    "camp-step-0": {
+      "asset": "camp-movement-v1",
+      "rect": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    "camp-step-1": {
+      "asset": "camp-movement-v1",
+      "rect": [
+        512,
+        0,
+        512,
+        512
+      ]
+    },
+    "camp-step-2": {
+      "asset": "camp-movement-v1",
+      "rect": [
+        1024,
+        0,
+        512,
+        512
+      ]
+    },
+    "npc-welcome": {
+      "asset": "camp-movement-v1",
+      "rect": [
+        0,
+        512,
+        512,
+        512
+      ]
+    },
+    "npc-point": {
+      "asset": "camp-movement-v1",
+      "rect": [
+        512,
+        512,
+        512,
+        512
+      ]
+    },
+    "npc-idle": {
+      "asset": "camp-movement-v1",
+      "rect": [
+        1024,
+        512,
+        512,
+        512
+      ]
+    },
+    "bridge": {
+      "asset": "alpine-props-v1",
+      "rect": [
+        30,
+        175,
+        650,
+        195
+      ]
+    },
+    "rain-bridge": {
+      "asset": "rain-props-v1",
+      "rect": [
+        30,
+        175,
+        650,
+        195
+      ]
+    },
+    "mirror": {
+      "asset": "alpine-props-v1",
+      "rect": [
+        710,
+        35,
+        250,
+        460
+      ]
+    },
+    "rain-mirror": {
+      "asset": "rain-props-v1",
+      "rect": [
+        710,
+        35,
+        250,
+        460
+      ]
+    },
+    "receiver": {
+      "asset": "alpine-props-v1",
+      "rect": [
+        1165,
+        155,
+        240,
+        355
+      ]
+    },
+    "rain-receiver": {
+      "asset": "rain-props-v1",
+      "rect": [
+        1165,
+        155,
+        240,
+        355
+      ]
+    },
+    "rock": {
+      "asset": "alpine-props-v1",
+      "rect": [
+        80,
+        545,
+        420,
+        440
+      ]
+    },
+    "rain-rock": {
+      "asset": "rain-props-v1",
+      "rect": [
+        80,
+        545,
+        420,
+        440
+      ]
+    },
+    "piton": {
+      "asset": "alpine-props-v1",
+      "rect": [
+        680,
+        550,
+        320,
+        425
+      ]
+    },
+    "rain-piton": {
+      "asset": "rain-props-v1",
+      "rect": [
+        680,
+        550,
+        320,
+        425
+      ]
+    },
+    "lantern": {
+      "asset": "alpine-props-v1",
+      "rect": [
+        1100,
+        550,
+        335,
+        445
+      ]
+    },
+    "rain-lantern": {
+      "asset": "rain-props-v1",
+      "rect": [
+        1100,
+        550,
+        335,
+        445
+      ]
+    },
+    "rain-flat": {
+      "asset": "rain-surfaces-v1",
+      "rect": [
+        0,
+        115,
+        1536,
+        205
+      ]
+    },
+    "rain-up": {
+      "asset": "rain-surfaces-v1",
+      "rect": [
+        0,
+        390,
+        1536,
+        280
+      ]
+    },
+    "rain-down": {
+      "asset": "rain-surfaces-v1",
+      "rect": [
+        0,
+        680,
+        1536,
+        330
+      ]
+    },
+    "snow-flat": {
+      "asset": "snow-surfaces-v1",
+      "rect": [
+        0,
+        110,
+        1536,
+        215
+      ]
+    },
+    "snow-up": {
+      "asset": "snow-surfaces-v1",
+      "rect": [
+        0,
+        360,
+        1536,
+        305
+      ]
+    },
+    "snow-down": {
+      "asset": "snow-surfaces-v1",
+      "rect": [
+        0,
+        650,
+        1536,
+        345
+      ]
+    }
+  },
+  "terrainThemes": {
+    "wet-rock": {
+      "fill": "rock-fill",
+      "baseColor": "#343e48",
+      "fillWidth": 512,
+      "fillHeight": 342,
+      "ledgeSprite": "rain-bridge",
+      "fillPattern": "staggered",
+      "fillBlend": 32,
+      "ribbonScale": 0.25,
+      "ribbonDepth": 32,
+      "ribbonRise": 7,
+      "surfaces": {
+        "flat": {
+          "sprite": "rain-flat",
+          "baselineStart": 42,
+          "baselineEnd": 42
+        },
+        "up": {
+          "sprite": "rain-up",
+          "baselineStart": 220,
+          "baselineEnd": 44
+        },
+        "down": {
+          "sprite": "rain-down",
+          "baselineStart": 40,
+          "baselineEnd": 275
+        }
+      }
+    },
+    "snow-rock": {
+      "fill": "rock-fill",
+      "baseColor": "#343e48",
+      "fillWidth": 512,
+      "fillHeight": 342,
+      "ledgeSprite": "bridge",
+      "fillPattern": "staggered",
+      "fillBlend": 32,
+      "ribbonScale": 0.25,
+      "ribbonDepth": 32,
+      "ribbonRise": 7,
+      "surfaces": {
+        "flat": {
+          "sprite": "snow-flat",
+          "baselineStart": 43,
+          "baselineEnd": 43
+        },
+        "up": {
+          "sprite": "snow-up",
+          "baselineStart": 220,
+          "baselineEnd": 38
+        },
+        "down": {
+          "sprite": "snow-down",
+          "baselineStart": 40,
+          "baselineEnd": 288
+        }
+      }
+    },
+    "ice-rock": {
+      "fill": "rock-fill",
+      "baseColor": "#343e48",
+      "fillWidth": 512,
+      "fillHeight": 342,
+      "ledgeSprite": "bridge",
+      "fillPattern": "staggered",
+      "fillBlend": 32,
+      "ribbonScale": 0.25,
+      "ribbonDepth": 32,
+      "ribbonRise": 7,
+      "surfaces": {
+        "flat": {
+          "sprite": "snow-flat",
+          "baselineStart": 43,
+          "baselineEnd": 43
+        },
+        "up": {
+          "sprite": "snow-up",
+          "baselineStart": 220,
+          "baselineEnd": 38
+        },
+        "down": {
+          "sprite": "snow-down",
+          "baselineStart": 40,
+          "baselineEnd": 288
+        }
+      }
+    }
+  },
+  "animation": {
+    "groundFeet": 484,
+    "alpineFeet": 494,
+    "cellSize": 512,
+    "worldScale": 0.112
+  }
+}

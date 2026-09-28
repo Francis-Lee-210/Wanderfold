@@ -1,0 +1,11 @@
+Use case: illustration-story.
+Asset type: S01, six-panel storyboard concept for Swaybound stage 5-2.
+References: Image 1 camp architecture, lighting and gouache medium; Image 2 NPC identity and relative proportions; Image 3 approved hero identity/costume. Preserve all identities exactly: tiny cream diamond hood, ochre short parka, dark trousers/harness; friendly adult Sherpa mountaineer in brick red shell, cream climbing helmet/goggles, backpack, rope and harness, about 1.6 times hero height.
+Create a landscape 3-column by 2-row storyboard with thin warm paper gutters. Reading left to right then next row. Each panel is a full-body side-on medium-wide shot, enough room to see feet and hand contacts. Broad opaque gouache, restrained edges, paper grain, cold blue mountain exterior and warm ochre canvas interior.
+Panel 1: outside the same tent, NPC and hero clearly shake right hands, one connected handshake.
+Panel 2: inside tent, NPC seated LEFT pours from a metal kettle held in one hand into ONE blue cup resting on the small central wooden table; hero seated RIGHT waits with empty hands. Clear tea stream.
+Panel 3: same seats and table; kettle now stands on table; NPC hands the SINGLE filled blue cup to hero, NPC grip on handle and hero receives body with both gloves, one shared cup only.
+Panel 4: hero holds the cup close with both hands, steam visible, NPC seated relaxed, kettle on table.
+Panel 5: hero has put the cup back on table; both stand and NPC leads out through the tent doorway, hero follows, hands free. Keep recognisable entry flap.
+Panel 6: outside tent, NPC points toward an uphill snow-rock trail in upper right; hero stands beside NPC and looks along that direction. No tea props in hands. Wide context includes the next climbing ledges.
+No panel lettering, captions, speech bubbles, text, UI or watermark. Exactly two people per panel, no duplicate cups, no floating props or extra limbs. Storyboard is for art selection, not a sprite sheet.

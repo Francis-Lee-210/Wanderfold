@@ -1,0 +1,6 @@
+Use case: precise-object-edit.
+Image 1 is a FOUR ROW by THREE COLUMN gouache concept board. Correct ONLY the SECOND ROW, the three avalanche panels. Preserve all other nine panels exactly.
+Second-row LEFT: warning before avalanche. Keep same cliff and shelter entrance, but snow lip above is intact with visible dark spreading cracks and only a few small precursor snow chips; remove rushing snow/powder. Hero is approaching the safe alcove. Danger has not yet released.
+Second-row CENTER: preserve the existing avalanche pouring down OUTSIDE the shelter, with hero safely inside the dark rock alcove. This panel remains dangerous.
+Second-row RIGHT: avalanche has FINISHED. Remove the dense falling snow entirely, reveal clear dark rock and a calm open passage outside shelter. Only a very faint settling mist and small snow deposit far below remain. Hero safely steps out from shelter onto the now-empty crossing. No falling snow mass, no active avalanche in this final cell.
+Keep panel layout and boundaries, gouache brush texture, tiny ochre-clad diamond-hood hero, palette and every unedited row unchanged. No text, arrows, UI or extra people.

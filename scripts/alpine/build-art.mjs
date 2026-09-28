@@ -1,0 +1,55 @@
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+const root = new URL('../../', import.meta.url), source = new URL('art/alpine-ascent/production/', root);
+const check = process.argv.includes('--check');
+const provenance = JSON.parse(readFileSync(new URL('sources.json', source)));
+const files = {}, sprites = {};
+for (const row of provenance) {
+  const bytes = readFileSync(new URL(`masters/${row.file}`, source));
+  files[row.id] = { file: row.file, width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20),
+    sha256: createHash('sha256').update(bytes).digest('hex') };
+}
+function sprite(name, asset, rect) { sprites[name] = { asset, rect }; }
+function full(name, asset) { sprite(name, asset, [0,0,files[asset].width,files[asset].height]); }
+for (const [name, asset] of [['rain-background','rain-mountains-v1'],['snow-background','snow-mountains-v1'],
+    ['rock-fill','alpine-rock-fill-v1'],['camp-plate','camp-plate-v1'],['summit-plate','summit-plate-v1']]) full(name,asset);
+for (const [asset, names] of [
+  ['traveller-ground-v1',['hero-idle','hero-walk-0','hero-walk-1','hero-walk-2','hero-jump','hero-fall']],
+  ['traveller-alpine-v1',['hero-torch-idle','hero-torch-0','hero-torch-1','hero-climb-0','hero-climb-1','hero-hammer']],
+  ['camp-hospitality-v1',['camp-handshake','camp-pour','camp-handoff','camp-sip','camp-walk','camp-point']],
+  ['camp-movement-v1',['camp-step-0','camp-step-1','camp-step-2','npc-welcome','npc-point','npc-idle']],
+]) names.forEach((name,i) => sprite(name,asset,[(i%3)*512,Math.floor(i/3)*512,512,512]));
+for(const [name, rect] of Object.entries({ bridge:[30,175,650,195],mirror:[710,35,250,460],
+  receiver:[1165,155,240,355],rock:[80,545,420,440],piton:[680,550,320,425],lantern:[1100,550,335,445]})) { sprite(name,'alpine-props-v1',rect); sprite(`rain-${name}`,'rain-props-v1',rect); }
+sprite('rain-flat','rain-surfaces-v1',[0,115,1536,205]);
+sprite('rain-up','rain-surfaces-v1',[0,390,1536,280]);
+sprite('rain-down','rain-surfaces-v1',[0,680,1536,330]);
+sprite('snow-flat','snow-surfaces-v1',[0,110,1536,215]);
+sprite('snow-up','snow-surfaces-v1',[0,360,1536,305]);
+sprite('snow-down','snow-surfaces-v1',[0,650,1536,345]);
+const terrain = (prefix, baselines) => ({ fill:'rock-fill',baseColor:'#343e48',fillWidth:512,fillHeight:342,
+  ledgeSprite:prefix === 'rain' ? 'rain-bridge' : 'bridge',fillPattern:'staggered',fillBlend:32,ribbonScale:.25,ribbonDepth:32,ribbonRise:7,
+  surfaces:Object.fromEntries(['flat','up','down'].map((shape,i)=>[shape,{sprite:`${prefix}-${shape}`,baselineStart:baselines[i][0],baselineEnd:baselines[i][1]}])) });
+const manifest = { schemaVersion:1,id:'alpine-gouache-v1',files,sprites,
+  terrainThemes:{'wet-rock':terrain('rain',[[42,42],[220,44],[40,275]]),
+    'snow-rock':terrain('snow',[[43,43],[220,38],[40,288]]),
+    'ice-rock':terrain('snow',[[43,43],[220,38],[40,288]])},
+  animation:{groundFeet:484,alpineFeet:494,cellSize:512,worldScale:.112},
+};
+function output(url, bytes) {
+  const data = Buffer.isBuffer(bytes) ? bytes : Buffer.from(bytes);
+  if (check) { if (!readFileSync(url).equals(data)) throw Error(`Stale alpine artwork: ${url}`); }
+  else writeFileSync(url,data);
+}
+for(const [id,s] of Object.entries(sprites)) {
+  const f=files[s.asset],[x,y,w,h]=s.rect;
+  if(!f||[x,y,w,h].some(v=>!Number.isInteger(v))||x<0||y<0||w<1||h<1||x+w>f.width||y+h>f.height) throw Error(`Invalid alpine sprite ${id}`);
+}
+const manifestText=JSON.stringify(manifest,null,2)+'\n';
+output(new URL('manifest.json',source),manifestText);
+for(const target of ['apps/mobile/assets/art/alpine/','apps/web/public/art/alpine/']) {
+  const dir=new URL(target,root); if(!check)mkdirSync(dir,{recursive:true});
+  for(const f of Object.values(files)) output(new URL(f.file,dir),readFileSync(new URL(`masters/${f.file}`,source)));
+  output(new URL('manifest.json',dir),manifestText);
+}
+console.log(`${check?'Checked':'Exported'} ${Object.keys(files).length} alpine masters and ${Object.keys(sprites).length} frames, byte-for-byte to both clients.`);
