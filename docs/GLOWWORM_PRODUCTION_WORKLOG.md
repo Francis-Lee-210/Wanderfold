@@ -251,3 +251,27 @@ passed. The 25.0-second profile build installed with app data retained. Initial
 launch was blocked by a locked iPhone; the user was asked to unlock for review.
 Only a local milestone is saved; no push, PR or merge.
 专项与全量检查通过，真机已安装但锁屏阻止启动，待解锁验收；仅保存本地阶段提交。
+
+## 2026-09-29 · River colony density and paddle layering
+
+The user confirmed the connected boarding cove is correct. Retained the cove
+and expanded river ceiling dressing to 11 formations using all four existing
+silhouettes. Near rock now carries visible tiny colonies and short threads;
+distant colony groups gain a light point. No new texture is loaded.
+用户确认凹湾正常；保留泊位，地下河复用四种钟乳石扩展至十一组，补充岩体光点和短垂丝。
+
+Both rowing poses now repaint only the exposed paddle over the near hull using
+the original pose's pixels and transform. Hands stay attached and boots stay
+behind the hull. The rested paddle is visible during pointing. Old walking,
+boat choreography, map/save identities and audio behavior are unchanged.
+船桨前景层修复遮挡，腿部仍在船舷后；指引时横放的桨可见，原步态与演出时序保持。
+
+Verification: 68 focused and 838 full mobile tests passed (one existing skip),
+final analyzer clean; 136 Web / 8 API / 45 contract tests, 35 desktop runtime
+checks and compiled JavaScript passed. Art/maps/legacy checks passed. Phone
+fixtures were visually reviewed; native visual/performance acceptance remains
+open. See [commands, images and native handoff](evidence/2026-09-29-glowworm-river-paddle/README.md).
+
+The 39.9-second profile build installed with existing app data preserved and
+launched successfully on the paired iPhone (PID 64507). Save one verified local
+milestone; no push, PR or merge. / 新版已成功安装并启动，保留存档；仅本地阶段提交。

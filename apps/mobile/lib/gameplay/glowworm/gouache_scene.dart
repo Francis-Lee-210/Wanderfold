@@ -12,6 +12,7 @@ import '../world/prism_bridge.dart';
 import 'cavern_mechanics.dart';
 import 'gouache_assets.dart';
 import 'gouache_mooring.dart';
+import 'gouache_paddle.dart';
 import 'gouache_scenery.dart';
 import 'gouache_geometry.dart';
 import 'sectioned_run.dart';
@@ -50,6 +51,8 @@ class GouacheScene extends CustomPainter {
   final paintFill = Paint();
   late Canvas canvas;
   late Rect view;
+  final _nearPaddles = <GouachePaddle>[];
+  double _restingPaddleOpacity = 0;
   bool get pasture => run?.section.zone == 'pasture' || outdoor;
   bool get ferry => run?.section.ferry ?? false;
   double get _caveRoof => GouacheGeometry.of(world.mechanisms!.level).roof;
@@ -82,6 +85,8 @@ class GouacheScene extends CustomPainter {
   @override
   void paint(Canvas c, Size size) {
     canvas = c;
+    _nearPaddles.clear();
+    _restingPaddleOpacity = 0;
     final player = run?.player ?? world.player;
     final seconds = run?.scenicStorySeconds ?? 0;
     double smooth(double v) {
@@ -732,15 +737,21 @@ class GouacheScene extends CustomPainter {
         blendMode: additive ? BlendMode.plus : BlendMode.srcOver,
       );
       canvas.restore();
+      if (aboard && frame.startsWith('npc-row-')) {
+        _nearPaddles.add(
+          GouachePaddle(
+            frame,
+            Rect.fromLTWH(position.dx - w * .32, position.dy - h, w, h),
+            opacity,
+          ),
+        );
+      }
     }
 
-    if (cruising && story >= 55.5 && story < 60.5) {
-      // Rest the paddle visibly along the gunwale during the pointing gesture.
-      final oar = assets.source('oar');
-      sprite(
-        'oar',
-        Rect.fromLTWH(x - 12, 776, 92, 92 * oar.height / oar.width),
-      );
+    if (cruising) {
+      _restingPaddleOpacity =
+          ((story - 55.5) / .28).clamp(0.0, 1.0) *
+          ((60.78 - story) / .28).clamp(0.0, 1.0);
     }
     if (blend < 1) {
       canvas.saveLayer(
@@ -764,6 +775,17 @@ class GouacheScene extends CustomPainter {
       'hull',
       Rect.fromLTWH(run!.boatX - 90, top, 180, hull.height / boat.height * 34),
     );
+    for (final paddle in _nearPaddles) {
+      paddle.paint(canvas, assets);
+    }
+    if (_restingPaddleOpacity > 0) {
+      final oar = assets.source('oar');
+      sprite(
+        'oar',
+        Rect.fromLTWH(run!.boatX - 12, 773, 92, 92 * oar.height / oar.width),
+        opacity: _restingPaddleOpacity,
+      );
+    }
   }
 
   double boardingProgress(SectionedRun r) =>

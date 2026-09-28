@@ -131,7 +131,7 @@ class GouacheScenery {
       ) {
         final x = view.left + i * stride - offset + noise(i + layer * 79) * 30;
         final ceilingY = 470 + 38 * math.sin(i * .54 + layer) + layer * 34;
-        for (var j = 0; j < 4; j++) {
+        for (var j = 0; j < 5; j++) {
           final point = Offset(
             x + j * (6 + noise(i + j) * 6),
             ceilingY + noise(i * 7 + j) * 50,
@@ -227,21 +227,119 @@ class GouacheScenery {
           ..color = teal.withValues(alpha: .25 * (1 - i / 14)),
       );
     }
-    // Near pillars briefly frame reveals, with large gaps around the boat.
-    for (final (x, variant, height) in [
-      (2340.0, 2, 214.0),
-      (2890.0, 1, 172.0),
-      (3360.0, 3, 190.0),
-    ]) {
-      final name = 'ceiling-$variant',
-          source = assets.source('ceiling-$variant');
-      final width = height * source.width / source.height;
-      if (x + width < view.left || x > view.right) continue;
-      _ceilingPiece(
-        name,
-        Rect.fromLTWH(x, 426, width, height),
-        mirrored: variant.isOdd,
+    // The new near formations carry their own visible colonies. Distant
+    // colonies keep correct occlusion instead of glowing through solid rock.
+    for (final (variant, rect, mirrored) in riverCeilingPieces()) {
+      _ceilingPiece('ceiling-$variant', rect, mirrored: mirrored);
+      riverRockColonies(variant, rect, mirrored: mirrored, density: density);
+    }
+  }
+
+  Iterable<(int, Rect, bool)> riverCeilingPieces() sync* {
+    // Keep the confirmed boarding cove (1440–2040) completely clear. More
+    // small/medium formations frame the remaining journey with open gaps.
+    const formations = [
+      (520.0, 0, 154.0),
+      (820.0, 3, 130.0),
+      (1120.0, 1, 155.0),
+      (2140.0, 3, 110.0),
+      (2340.0, 2, 188.0),
+      (2585.0, 0, 151.0),
+      (2800.0, 3, 120.0),
+      (2980.0, 1, 163.0),
+      (3210.0, 2, 170.0),
+      (3480.0, 0, 162.0),
+      (3710.0, 3, 115.0),
+    ];
+    for (var i = 0; i < formations.length; i++) {
+      final (x, variant, height) = formations[i];
+      final source = assets.source('ceiling-$variant');
+      final rect = Rect.fromLTWH(
+        x,
+        426,
+        height * source.width / source.height,
+        height,
       );
+      if (!rect.inflate(48).overlaps(view)) continue;
+      yield (variant, rect, i.isOdd);
+    }
+  }
+
+  // Authored inside the opaque stone, checked against each source alpha mask.
+  static const riverColonyAnchors = [
+    [
+      Offset(.42, .24),
+      Offset(.78, .33),
+      Offset(.50, .46),
+      Offset(.54, .63),
+      Offset(.55, .75),
+    ],
+    [
+      Offset(.22, .29),
+      Offset(.42, .24),
+      Offset(.78, .33),
+      Offset(.50, .46),
+      Offset(.54, .63),
+      Offset(.50, .85),
+    ],
+    [
+      Offset(.22, .29),
+      Offset(.42, .24),
+      Offset(.64, .29),
+      Offset(.78, .33),
+      Offset(.28, .54),
+      Offset(.70, .65),
+    ],
+    [
+      Offset(.22, .29),
+      Offset(.42, .24),
+      Offset(.64, .29),
+      Offset(.78, .33),
+      Offset(.50, .46),
+      Offset(.40, .55),
+    ],
+  ];
+
+  void riverRockColonies(
+    int variant,
+    Rect rect, {
+    required bool mirrored,
+    required double density,
+  }) {
+    final anchors = riverColonyAnchors[variant];
+    for (var j = 0; j < anchors.length; j++) {
+      final uv = anchors[j];
+      final at = Offset(
+        rect.left + (mirrored ? 1 - uv.dx : uv.dx) * rect.width,
+        rect.top + uv.dy * rect.height,
+      );
+      final alpha = (.4 + .5 * density) * (.85 + noise(j + variant * 7) * .15);
+      halo(at, 7, teal, alpha * .19);
+      for (var dot = 0; dot < 4; dot++) {
+        final point = at + Offset((dot % 2 - .5) * 3.5, (dot ~/ 2 - .5) * 3);
+        canvas.drawCircle(
+          point,
+          .65 + noise(j * 13 + dot) * .35,
+          Paint()..color = const Color(0xffd4f3db).withValues(alpha: alpha),
+        );
+      }
+      if (j.isOdd) {
+        final length = 15 + noise(j + variant * 19) * 28;
+        canvas.drawLine(
+          at,
+          at + Offset(0, length),
+          Paint()
+            ..strokeWidth = .5
+            ..color = teal.withValues(alpha: alpha * .3),
+        );
+        for (var bead = 1; bead <= 3; bead++) {
+          canvas.drawCircle(
+            at + Offset(0, length * bead / 3),
+            .65,
+            Paint()..color = teal.withValues(alpha: alpha * .6),
+          );
+        }
+      }
     }
   }
 
