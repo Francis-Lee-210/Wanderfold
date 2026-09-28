@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { canonicalJson, createLevelV2, validateLevelV2 } from '@journalocracy/contracts'
+import { COMPONENTS, canonicalJson, createLevelV2, validateLevelV2 } from '@journalocracy/contracts'
 import { EditorModel } from './editor-model'
+import { analyzeResize } from './resize-analysis'
+import { blankSheet } from '../view/browser-draft'
 import { gridLine, gridRectangle } from './grid'
 
 function model() { let next = 0; return new EditorModel(createLevelV2(), () => `test-${++next}`) }
@@ -43,6 +45,50 @@ describe('transactional grid editing', () => {
 })
 
 describe('component and signal commands', () => {
+  it('previews final component, track, activation and channels without touching document or history', () => {
+    for (const kind of ['quietCrystal', 'railPlatform', 'ferryPlatform', 'tiltElevator'] as const) {
+      const editor = new EditorModel(blankSheet(), () => 'placed')
+      const before = editor.getSnapshot()
+      const preview = editor.previewPlacement(kind, { x: 7, y: 9 })
+      expect(preview.valid, kind).toBe(true)
+      expect(editor.getSnapshot()).toBe(before)
+      expect(before.document.channels).toEqual([])
+      expect(before.undoLabel).toBeNull()
+      if (!preview.valid) continue
+      const id = editor.place(kind, { x: 7, y: 9 })
+      const placed = editor.getSnapshot().document.entities.find(item => item.id === id)!
+      expect({ ...preview.entity, id: placed.id, binding: placed.binding }).toEqual(placed)
+      expect(editor.getSnapshot().revision).toBe(1)
+      expect(editor.getSnapshot().undoLabel).toBe(`Place ${COMPONENTS[kind].label}`)
+      editor.undo()
+      expect(editor.getSnapshot().document).toEqual(before.document)
+    }
+  })
+
+  it('returns placement failures as readable text without adding a transaction', () => {
+    const editor = new EditorModel(blankSheet())
+    const before = editor.getSnapshot()
+    expect(editor.previewPlacement('ferryPlatform', { x: 1, y: 0 })).toMatchObject({ valid: false, reason: expect.stringMatching(/row above/i) })
+    expect(editor.previewPlacement('checkpoint', { x: -1, y: 5 })).toMatchObject({ valid: false, reason: expect.stringMatching(/inside this map/i) })
+    expect(editor.getSnapshot()).toBe(before)
+  })
+
+  it('previews moving unique objects with stable IDs and one reversible move', () => {
+    for (const kind of ['playerSpawn', 'goal'] as const) {
+      const editor = new EditorModel(blankSheet(), () => 'unique')
+      const id = editor.place(kind, { x: 4, y: 8 })
+      const before = editor.getSnapshot()
+      const preview = editor.previewPlacement(kind, { x: 8, y: 8 })
+      expect(preview).toMatchObject({ valid: true, existingEntityId: id, entity: { id, x: 8, y: 8 } })
+      expect(editor.getSnapshot()).toBe(before)
+      expect(editor.place(kind, { x: 8, y: 8 })).toBe(id)
+      expect(editor.getSnapshot().document.entities.filter(item => item.kind === kind)).toHaveLength(1)
+      expect(editor.getSnapshot().revision).toBe(before.revision + 1)
+      editor.undo()
+      expect(editor.getSnapshot().document).toEqual(before.document)
+    }
+  })
+
   it('starts a fixed floor sensor with a standard shore at its feet instead of above the traveller', () => {
     const editor = model()
     const id = editor.place('quietCrystal', { x: 8, y: 11 })
@@ -247,6 +293,63 @@ describe('component and signal commands', () => {
 })
 
 describe('history, regional clipboard and resize', () => {
+  it('analyzes full component, track, activation and travelling footprints without editing history', () => {
+    const editor = new EditorModel(blankSheet(), () => crypto.randomUUID())
+    const body = editor.place('checkpoint', { x: 20, y: 10 })
+    const track = editor.place('railPlatform', { x: 8, y: 8 })
+    const shore = editor.place('quietCrystal', { x: 8, y: 11 })
+    editor.editEntity(shore, { activation: { x: 18, y: 9, width: 3, height: 2 } })
+    const ferry = editor.place('ferryPlatform', { x: 6, y: 5 })
+    editor.editEntity(ferry, { activation: { x: 6, y: 3, width: 5, height: 2 } })
+    const before = editor.getSnapshot()
+    const analysis = analyzeResize(before.document, 16, 12)
+    expect(analysis.blockers).toEqual(expect.arrayContaining([
+      expect.objectContaining({ entityId: body, reason: 'Component exceeds proposed bounds' }),
+      expect.objectContaining({ entityId: track, reason: 'Movement track footprint exceeds proposed bounds' }),
+      expect.objectContaining({ entityId: shore, reason: 'Activation area exceeds proposed bounds' }),
+      expect.objectContaining({ entityId: ferry, reason: 'Travelling activation area exceeds proposed bounds' }),
+    ]))
+    expect(analysis.minimumWidth).toBe(21)
+    expect(analysis.minimumHeight).toBe(12)
+    expect(editor.getSnapshot()).toBe(before)
+    expect(() => editor.resize(16, 12)).toThrow()
+    expect(editor.getSnapshot()).toBe(before)
+    expect(editor.resize(analysis.minimumWidth, analysis.minimumHeight)).toBe(true)
+  })
+
+  it('counts only cropped nonempty terrain and each decoration layer and respects dimension limits', () => {
+    const editor = new EditorModel(blankSheet())
+    editor.paint([{ x: 20, y: 9 }], { layer: 'terrain', value: 'solid' })
+    editor.paint([{ x: 4, y: 4 }], { layer: 'terrain', value: 'solid' })
+    editor.paint([{ x: 21, y: 8 }], { layer: 'back', value: 'cloud' })
+    editor.paint([{ x: 21, y: 8 }], { layer: 'front', value: 'star' })
+    editor.paint([{ x: 22, y: 7 }], { layer: 'front', value: 'star' })
+    const before = editor.getSnapshot()
+    expect(analyzeResize(before.document, 16, 12).cropped).toEqual({ terrain: 1, back: 1, front: 2 })
+    expect(analyzeResize(before.document, 128, 64)).toMatchObject({ minimumWidth: 16, minimumHeight: 12, cropped: { terrain: 0, back: 0, front: 0 }, blockers: [] })
+    expect(() => analyzeResize(before.document, 15, 12)).toThrow(/16–128/)
+    expect(() => analyzeResize(before.document, 128, 65)).toThrow(/12–64/)
+    expect(editor.getSnapshot()).toBe(before)
+  })
+
+  it('resizes all layers as one reversible transaction and treats unchanged dimensions as a no-op', () => {
+    const editor = new EditorModel(blankSheet())
+    editor.paint([{ x: 20, y: 9 }], { layer: 'terrain', value: 'solid' })
+    editor.paint([{ x: 21, y: 8 }], { layer: 'back', value: 'cloud' })
+    editor.paint([{ x: 22, y: 7 }], { layer: 'front', value: 'star' })
+    const before = editor.getSnapshot()
+    expect(editor.resize(32, 18)).toBe(false)
+    expect(editor.getSnapshot()).toBe(before)
+    expect(editor.resize(16, 12)).toBe(true)
+    const after = editor.getSnapshot()
+    expect(after.revision).toBe(before.revision + 1)
+    expect(after.undoLabel).toBe('Resize map')
+    expect(after.document.dimensions).toMatchObject({ width: 16, height: 12 })
+    expect(editor.resize(16, 12)).toBe(false)
+    expect(editor.getSnapshot()).toBe(after)
+    editor.undo(); expect(editor.getSnapshot().document).toEqual(before.document)
+    editor.redo(); expect(editor.getSnapshot().document).toEqual(after.document)
+  })
   it('copies tiles and complete components together and preserves all layers on undo', () => {
     const editor = model()
     editor.paintRectangle({ x: 2, y: 3, width: 4, height: 2 }, { layer: 'front', value: 'grass' })

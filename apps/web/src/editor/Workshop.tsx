@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import type { KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { COMPONENTS, COMPONENT_KINDS, DECORATION_KINDS, V2_LIMITS, parseLevelV2, upgradeV1ToV2 } from '@journalocracy/contracts'
 import type { ComponentKind, DecorationKind, GridRect, TerrainKind } from '@journalocracy/contracts'
 import type { EditorClipboard, PaintBrush } from './core/editor-model'
+import { analyzeResize } from './core/resize-analysis'
+import type { ResizeAnalysis } from './core/resize-analysis'
 import { blankSheet, openBrowserDraft } from './view/browser-draft'
 import type { ReactNode } from 'react'
 import type { BrowserDraft } from './view/browser-draft'
 import { MapCanvas } from './view/MapCanvas'
-import type { EditorTool, Layers } from './view/MapCanvas'
+import type { EditorTool, Layers, PaletteDrag } from './view/MapCanvas'
 import { Inspector } from './view/Inspector'
 import { SYMBOLS } from './view/paper-renderer'
 import { DesktopPlaytest } from '../desktop-playtest'
@@ -16,8 +19,14 @@ const TOOLS: readonly { id: EditorTool; label: string; symbol: string; key: stri
   { id: 'line', label: 'Line', symbol: '╱', key: 'L' }, { id: 'rectangle', label: 'Rectangle', symbol: '▧', key: 'R' },
   { id: 'fill', label: 'Fill', symbol: '▨', key: 'F' }, { id: 'erase', label: 'Erase', symbol: '◇', key: 'E' }, { id: 'pan', label: 'Pan', symbol: '✥', key: 'H' },
 ]
-const CATEGORIES = [['journey', 'Journey'], ['hazard', 'Hazards'], ['mechanism', 'Moving paper'], ['station', 'Sensor stations'], ['laboratory', 'Device laboratory']] as const
+const CATEGORIES = [['building', 'Building blocks / decor'], ['journey', 'Journey'], ['hazard', 'Hazards'], ['mechanism', 'Moving mechanisms'], ['station', 'Sensor stations'], ['laboratory', 'Device experiments']] as const
+type PaletteCategory = typeof CATEGORIES[number][0]
+const TERRAIN = [['solid', 'Earth'], ['oneWay', 'Ledge'], ['empty', 'Empty']] as const
+const DECOR_LABELS: Record<DecorationKind, string> = { none: 'None', grass: 'Grass', fan: 'Fan', cloud: 'Cloud', gear: 'Gear', star: 'Star' }
+const DECOR_SYMBOLS: Record<DecorationKind, string> = { none: '·', grass: '⋏', fan: '✣', cloud: '☁', gear: '⚙', star: '✦' }
+const PLACEABLE_COMPONENTS = COMPONENT_KINDS.filter(kind => kind !== 'compassBeacon')
 const HINTS: Record<EditorTool, string> = { select: 'Drag a component to move it. Drag empty space to select a region. Shift-click adds to a group.', brush: 'Drag to paint a continuous stroke. Each stroke is one undo.', line: 'Drag between two cells to draw a line.', rectangle: 'Drag opposite corners to paint a filled rectangle.', fill: 'Click a connected region to fill the current layer.', erase: 'Drag to erase. On the terrain layer, touching a component erases its whole footprint.', pan: 'Drag to move around the stage. Ctrl / ⌘ + wheel zooms.', place: 'Click an empty position to place this component. Select it to edit its behaviour.', paste: 'Click the top-left destination to paste your copied selection.', activation: 'Click the top-left tile for the Marked shore. Only the gold area moves. Escape cancels.' }
+type ResizePreview = ResizeAnalysis & { readonly sourceRevision: number }
 
 export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { draft?: BrowserDraft; navigation?: ReactNode; syncStatus?: ReactNode }) {
   const [draft] = useState(() => suppliedDraft ?? openBrowserDraft()); const model = draft.model
@@ -26,19 +35,104 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { dra
   const [tool, setTool] = useState<EditorTool>('brush')
   const [brush, setBrush] = useState<PaintBrush>({ layer: 'terrain', value: 'solid' })
   const [component, setComponent] = useState<ComponentKind>('railPlatform')
+  const [paletteDrag, setPaletteDrag] = useState<PaletteDrag | null>(null)
+  const suppressPaletteClick = useRef(false)
+  const [category, setCategory] = useState<PaletteCategory>('building')
+  const [focusedCategory, setFocusedCategory] = useState<PaletteCategory>('building')
   const [search, setSearch] = useState(''); const [clipboard, setClipboard] = useState<EditorClipboard | null>(null)
   const [region, setRegion] = useState<GridRect | null>(null)
   const [layers, setLayers] = useState<Layers>({ grid: true, back: true, front: true, links: true, activation: true })
   const [notice, setNotice] = useState(''); const [help, setHelp] = useState(false)
+  const [resizeDraft, setResizeDraft] = useState(() => ({ width: String(model.getSnapshot().document.dimensions.width), height: String(model.getSnapshot().document.dimensions.height), committedWidth: model.getSnapshot().document.dimensions.width, committedHeight: model.getSnapshot().document.dimensions.height }))
+  const [resizePreview, setResizePreview] = useState<ResizePreview | null>(null)
+  const [resizeError, setResizeError] = useState('')
+  const [confirmResize, setConfirmResize] = useState(false)
+  const applyingResize = useRef(false)
   const fileInput = useRef<HTMLInputElement>(null)
   const workshopRoot = useRef<HTMLElement>(null)
+  const categoryTabs = useRef<Partial<Record<PaletteCategory, HTMLButtonElement | null>>>({})
+  const composing = useRef(false)
   const importing = useRef(false)
+  const dimensions = snapshot.document.dimensions
+  const resizeDraftCurrent = resizeDraft.committedWidth === dimensions.width && resizeDraft.committedHeight === dimensions.height
+  const resizeWidth = resizeDraftCurrent ? resizeDraft.width : String(dimensions.width)
+  const resizeHeight = resizeDraftCurrent ? resizeDraft.height : String(dimensions.height)
+  const visibleResizePreview = resizeDraftCurrent ? resizePreview : null
+  const resizeConfirmationOpen = confirmResize && visibleResizePreview?.sourceRevision === snapshot.revision
   const activeLabel = tool === 'place' ? COMPONENTS[component].label : tool === 'paste' ? 'Paste selection' : tool === 'activation' ? 'Place Marked shore' : TOOLS.find(item => item.id === tool)?.label
   function run(action: () => unknown) {
     setNotice('')
     try { action() } catch (error) { setNotice(error instanceof Error ? error.message : 'This edit could not be applied.') }
   }
   function chooseTool(next: EditorTool) { setTool(next); setRegion(null) }
+  function chooseCategory(next: PaletteCategory) { setCategory(next); setFocusedCategory(next); setSearch('') }
+  function handleCategoryKey(event: ReactKeyboardEvent<HTMLButtonElement>, current: PaletteCategory) {
+    const index = CATEGORIES.findIndex(([id]) => id === current)
+    const nextIndex = event.key === 'ArrowRight' ? (index + 1) % CATEGORIES.length : event.key === 'ArrowLeft' ? (index + CATEGORIES.length - 1) % CATEGORIES.length : event.key === 'Home' ? 0 : event.key === 'End' ? CATEGORIES.length - 1 : -1
+    if (nextIndex >= 0) { event.preventDefault(); event.stopPropagation(); const next = CATEGORIES[nextIndex][0]; setFocusedCategory(next); categoryTabs.current[next]?.focus() }
+    else if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); event.stopPropagation(); chooseCategory(current) }
+  }
+  function chooseMaterial(layer: PaintBrush['layer'], value: TerrainKind | DecorationKind) {
+    setBrush(layer === 'terrain' ? { layer, value: value as TerrainKind } : { layer, value: value as DecorationKind })
+    if (['select', 'place', 'paste', 'pan', 'activation'].includes(tool)) chooseTool('brush')
+  }
+  function editResize(axis: 'width' | 'height', value: string) {
+    setResizeDraft({ width: axis === 'width' ? value : resizeWidth, height: axis === 'height' ? value : resizeHeight, committedWidth: dimensions.width, committedHeight: dimensions.height })
+    setResizePreview(null); setConfirmResize(false); setResizeError('')
+  }
+  function previewResize() {
+    try {
+      const current = model.getSnapshot()
+      setResizeDraft({ width: resizeWidth, height: resizeHeight, committedWidth: current.document.dimensions.width, committedHeight: current.document.dimensions.height })
+      setResizePreview({ ...analyzeResize(current.document, Number(resizeWidth), Number(resizeHeight)), sourceRevision: current.revision })
+      setResizeError(''); setConfirmResize(false)
+    } catch (error) { setResizePreview(null); setResizeError(error instanceof Error ? error.message : 'Choose valid map dimensions.') }
+  }
+  function cancelResize() {
+    const { width, height } = model.getSnapshot().document.dimensions
+    setResizeDraft({ width: String(width), height: String(height), committedWidth: width, committedHeight: height })
+    setResizePreview(null); setConfirmResize(false); setResizeError('')
+  }
+  function applyResize(confirmed = false) {
+    if (!visibleResizePreview || applyingResize.current) return
+    const current = model.getSnapshot()
+    if (current.document.dimensions.width === visibleResizePreview.width && current.document.dimensions.height === visibleResizePreview.height) { cancelResize(); return }
+    const analysis = analyzeResize(current.document, visibleResizePreview.width, visibleResizePreview.height)
+    if (current.revision !== visibleResizePreview.sourceRevision) {
+      setResizePreview({ ...analysis, sourceRevision: current.revision }); setConfirmResize(false)
+      setResizeError('The map changed after this preview. Review the updated analysis, then Apply again.')
+      return
+    }
+    setResizePreview({ ...analysis, sourceRevision: current.revision })
+    if (analysis.blockers.length) { setConfirmResize(false); setResizeError('Resolve the listed structural blockers before applying.'); return }
+    if (Object.values(analysis.cropped).some(count => count > 0) && !confirmed) { setConfirmResize(true); setResizeError(''); return }
+    applyingResize.current = true
+    try {
+      run(() => {
+        model.resize(analysis.width, analysis.height)
+        setResizeDraft({ width: String(analysis.width), height: String(analysis.height), committedWidth: analysis.width, committedHeight: analysis.height })
+        setResizePreview(null); setConfirmResize(false); setResizeError('')
+      })
+    } finally { applyingResize.current = false }
+  }
+  function renderComponents(kinds: readonly ComponentKind[], showCategory = false) {
+    return <div className="component-options">{kinds.map(kind => <button key={kind} aria-pressed={tool === 'place' && component === kind}
+      onPointerDown={event => {
+        if (event.button !== 0 || event.pointerType === 'touch') return
+        suppressPaletteClick.current = false
+        setPaletteDrag({ kind, pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, clientX: event.clientX, clientY: event.clientY, sourceRevision: model.getSnapshot().revision, active: false })
+        event.currentTarget.setPointerCapture(event.pointerId)
+      }}
+      onPointerCancel={() => setPaletteDrag(null)} onLostPointerCapture={() => setPaletteDrag(null)}
+      onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') suppressPaletteClick.current = false }}
+      onClick={() => {
+        if (suppressPaletteClick.current) { suppressPaletteClick.current = false; return }
+        setComponent(kind); chooseTool('place')
+      }}>
+      <span className={`component-symbol category-${COMPONENTS[kind].category}`} aria-hidden="true">{SYMBOLS[kind]}</span>
+      <span>{COMPONENTS[kind].label}<small>{showCategory && `${CATEGORIES.find(([id]) => id === COMPONENTS[kind].category)?.[1]} · `}{COMPONENTS[kind].width[2]} × {COMPONENTS[kind].height[2]}{COMPONENTS[kind].sources.length ? ' · sensor' : ''}</small></span>
+    </button>)}</div>
+  }
   function copy() { run(() => { const copied = region ? model.copyRegion(region) : model.copyEntities(snapshot.selectedIds); setClipboard(copied); setNotice(`Copied ${copied.width} × ${copied.height} selection. Choose Paste, then click a destination.`) }) }
   function exportFile() {
     draft.commitPendingInputs()
@@ -76,10 +170,17 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { dra
     window.addEventListener('beforeunload', unload); return () => window.removeEventListener('beforeunload', unload)
   }, [draft])
   useEffect(() => {
+    const compositionStart = () => { composing.current = true }
+    const compositionEnd = () => { composing.current = false }
     const keydown = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement
-      if (target instanceof HTMLElement && target.closest('input, textarea, select, [contenteditable="true"], dialog, [role="dialog"]')) return
+      if (event.defaultPrevented || event.isComposing || composing.current || event.keyCode === 229) return
+      if (document.querySelector('dialog[open], [role="dialog"]')) return
+      const blocked = 'input, textarea, select, a, [contenteditable], [role="textbox"], .palette, dialog, [role="dialog"], .desktop-playtest-dialog, .desktop-playtest-controls'
+      if ((event.target instanceof Element && event.target.closest(blocked)) || (document.activeElement instanceof Element && document.activeElement.closest(blocked))) return
       const key = event.key.toLowerCase(); const command = event.metaKey || event.ctrlKey
+      if (event.altKey) return
+      const interactive = 'button, [role="button"], [role="tab"], [role="tablist"]'
+      if (!command && ((event.target instanceof Element && event.target.closest(interactive)) || (document.activeElement instanceof Element && document.activeElement.closest(interactive)))) return
       if (command) {
         if (key === 'z') { event.preventDefault(); run(() => event.shiftKey ? model.redo() : model.undo()); setRegion(null) }
         else if (key === 'y') { event.preventDefault(); run(() => model.redo()); setRegion(null) }
@@ -97,7 +198,8 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { dra
       }
       else { const next = TOOLS.find(item => item.key.toLowerCase() === key); if (next) { event.preventDefault(); chooseTool(next.id) } }
     }
-    window.addEventListener('keydown', keydown); return () => window.removeEventListener('keydown', keydown)
+    window.addEventListener('compositionstart', compositionStart); window.addEventListener('compositionend', compositionEnd)
+    window.addEventListener('keydown', keydown); return () => { window.removeEventListener('keydown', keydown); window.removeEventListener('compositionstart', compositionStart); window.removeEventListener('compositionend', compositionEnd) }
   })
   return <main className="workshop" ref={workshopRoot}>
     {navigation}
@@ -107,25 +209,38 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { dra
       <div className="header-actions"><button title="Clear this map as one undoable edit. Create a separate project in My stages." onClick={() => { run(() => model.replace(blankSheet())); setRegion(null) }}>New sheet</button><button onClick={() => fileInput.current?.click()}>Import</button><button className="primary-button" onClick={exportFile}>Export JSON <span aria-hidden="true">↗</span></button><DesktopPlaytest readDocument={() => { draft.commitPendingInputs(); return model.getSnapshot().document }} /><button className="icon-button" aria-label="Editor help" onClick={() => setHelp(!help)}>?</button></div>
       <input className="sr-only" tabIndex={-1} ref={fileInput} type="file" accept=".json,application/json" aria-label="Import level JSON" onChange={event => { void importFile(event.target.files?.[0]) }} />
     </header>
-    <div className="tool-strip" role="toolbar" aria-label="Editing tools"><div className="tool-group">{TOOLS.map(item => <button key={item.id} aria-label={`${item.label} tool`} aria-pressed={tool === item.id} title={`${item.label} (${item.key})`} onClick={() => chooseTool(item.id)}><span aria-hidden="true">{item.symbol}</span><span>{item.label}</span></button>)}</div><div className="tool-group history-tools"><button disabled={!snapshot.undoLabel} title={snapshot.undoLabel ?? 'Nothing to undo'} onClick={() => { run(() => model.undo()); setRegion(null) }}>↶ Undo</button><button disabled={!snapshot.redoLabel} title={snapshot.redoLabel ?? 'Nothing to redo'} onClick={() => { run(() => model.redo()); setRegion(null) }}>↷ Redo</button><button disabled={!region && !snapshot.selectedIds.length} onClick={copy}>Copy</button><button aria-pressed={tool === 'paste'} disabled={!clipboard} onClick={() => chooseTool('paste')}>Paste</button></div></div>
+    <div className="tool-strip" role="toolbar" aria-label="Editing tools"><div className="tool-group">{TOOLS.map(item => <button key={item.id} aria-label={`${item.label} tool`} aria-pressed={tool === item.id} title={`${item.label} (${item.key})`} onClick={() => chooseTool(item.id)}><span aria-hidden="true">{item.symbol}</span><span>{item.label}</span><kbd aria-hidden="true">{item.key}</kbd></button>)}</div><div className="tool-group history-tools"><button disabled={!snapshot.undoLabel} title={snapshot.undoLabel ?? 'Nothing to undo'} onClick={() => { run(() => model.undo()); setRegion(null) }}>↶ Undo</button><button disabled={!snapshot.redoLabel} title={snapshot.redoLabel ?? 'Nothing to redo'} onClick={() => { run(() => model.redo()); setRegion(null) }}>↷ Redo</button><button disabled={!region && !snapshot.selectedIds.length} onClick={copy}>Copy</button><button aria-pressed={tool === 'paste'} disabled={!clipboard} onClick={() => chooseTool('paste')}>Paste</button></div></div>
     {help && <section className="help-panel" aria-label="Editor help"><h2>Build a stage, one fold at a time.</h2><p>Choose terrain or a component on the left. Draw on the grid, then select a component to edit its properties on the right. Decorations never change collision.</p><p><strong>V</strong> select · <strong>B</strong> brush · <strong>L</strong> line · <strong>R</strong> rectangle · <strong>F</strong> fill · <strong>E</strong> erase · <strong>H</strong> pan. ⌘ / Ctrl + Z undoes; Shift + Z redoes. Copy and Paste use an internal editor clipboard. Escape cancels a gesture.</p><p>Scroll to pan; Ctrl / ⌘ + scroll to zoom. Arrow keys move selected components one tile. Changes stay in this browser’s local draft. Export JSON to carry a copy elsewhere.</p><button onClick={() => setHelp(false)}>Close help</button></section>}
     <div className="editor-body" id="workshop">
       <aside className="palette" aria-label="Tile palette"><div className="panel-heading"><span>01 / PALETTE</span><span>32 px</span></div>
-        <section className="palette-section"><h2>Building blocks</h2><div className="layer-tabs" aria-label="Paint layer">{(['terrain', 'back', 'front'] as const).map(layer => <button key={layer} aria-pressed={brush.layer === layer} onClick={() => { setBrush(layer === 'terrain' ? { layer, value: 'solid' } : { layer, value: 'grass' }); chooseTool('brush') }}>{layer === 'terrain' ? 'Terrain' : layer === 'back' ? 'Behind' : 'In front'}</button>)}</div>
-          <div className="tile-options">{brush.layer === 'terrain' ? (['solid', 'oneWay', 'empty'] as TerrainKind[]).map(kind => <button aria-pressed={tool !== 'place' && brush.value === kind} key={kind} onClick={() => { setBrush({ layer: 'terrain', value: kind }); if (['select', 'place', 'paste', 'pan', 'activation'].includes(tool)) chooseTool('brush') }}><span aria-hidden="true" className={`tile-swatch terrain-${kind}`}/><span>{kind === 'solid' ? 'Earth' : kind === 'oneWay' ? 'Ledge' : 'Empty'}</span></button>) : DECORATION_KINDS.map(kind => <button key={kind} aria-pressed={tool !== 'place' && brush.value === kind} onClick={() => { setBrush({ layer: brush.layer as 'back' | 'front', value: kind as DecorationKind }); if (['select', 'place', 'paste', 'pan', 'activation'].includes(tool)) chooseTool('brush') }}><span className="decoration-symbol" aria-hidden="true">{({ none: '·', grass: '⋏', fan: '✣', cloud: '☁', gear: '⚙', star: '✦' })[kind]}</span><span>{kind}</span></button>)}</div>
-          {brush.layer !== 'terrain' && <p className="micro-copy">Grass and fan need ground below and one clear tile around marks and devices. Crossed leaves are hidden in play.</p>}
-        </section>
-        <label className="palette-search"><span className="sr-only">Find a component</span><input type="search" placeholder="Find a component…" value={search} onChange={event => setSearch(event.target.value)} /></label>
-        {CATEGORIES.map(([category, label]) => { const kinds = COMPONENT_KINDS.filter(kind => kind !== 'compassBeacon' && COMPONENTS[kind].category === category && COMPONENTS[kind].label.toLowerCase().includes(search.toLowerCase())); return kinds.length ? <section className="palette-section" key={category}><h2>{label}<small>{kinds.length}</small></h2><div className="component-options">{kinds.map(kind => <button key={kind} aria-pressed={tool === 'place' && component === kind} onClick={() => { setComponent(kind); chooseTool('place') }}><span className={`component-symbol category-${category}`} aria-hidden="true">{SYMBOLS[kind]}</span><span>{COMPONENTS[kind].label}<small>{COMPONENTS[kind].width[2]} × {COMPONENTS[kind].height[2]}{COMPONENTS[kind].sources.length ? ' · sensor' : ''}</small></span></button>)}</div></section> : null })}
+        <label className="palette-search"><span className="sr-only">Search palette</span><input type="search" placeholder="Search palette…" value={search} onChange={event => setSearch(event.target.value)} /></label>
+        {search && <button className="palette-clear" onClick={() => setSearch('')}>Clear search</button>}
+        <div className="palette-tabs" role="tablist" aria-label="Palette categories">{CATEGORIES.map(([id, label]) => <button key={id} id={`palette-tab-${id}`} ref={node => { categoryTabs.current[id] = node }} role="tab" aria-selected={category === id} aria-controls="palette-panel" tabIndex={focusedCategory === id ? 0 : -1} onFocus={() => setFocusedCategory(id)} onKeyDown={event => handleCategoryKey(event, id)} onClick={() => chooseCategory(id)}>{label}</button>)}</div>
+        <div id="palette-panel" role="tabpanel" aria-label={search.trim() ? 'Search results' : undefined} aria-labelledby={search.trim() ? undefined : `palette-tab-${category}`}>
+          {search.trim() ? (() => {
+            const query = search.trim().toLowerCase()
+            const terrain = TERRAIN.filter(([, label]) => label.toLowerCase().includes(query))
+            const decor = DECORATION_KINDS.filter(kind => DECOR_LABELS[kind].toLowerCase().includes(query))
+            const kinds = PLACEABLE_COMPONENTS.filter(kind => COMPONENTS[kind].label.toLowerCase().includes(query))
+            return terrain.length || decor.length || kinds.length ? <>
+              {(terrain.length > 0 || decor.length > 0) && <section className="palette-section"><h2>Building blocks / decor</h2><div className="tile-options">{terrain.map(([kind, label]) => <button key={kind} onClick={() => chooseMaterial('terrain', kind)}><span aria-hidden="true" className={`tile-swatch terrain-${kind}`}/><span>{label}<small>Terrain</small></span></button>)}{decor.map(kind => <button key={kind} onClick={() => chooseMaterial(brush.layer === 'terrain' ? 'back' : brush.layer, kind)}><span className="decoration-symbol" aria-hidden="true">{DECOR_SYMBOLS[kind]}</span><span>{DECOR_LABELS[kind]}<small>{brush.layer === 'front' ? 'In front' : 'Behind'}</small></span></button>)}</div></section>}
+              {CATEGORIES.filter(([id]) => id !== 'building').map(([id, label]) => { const matches = kinds.filter(kind => COMPONENTS[kind].category === id); return matches.length ? <section className="palette-section" key={id}><h2>{label}<small>{matches.length}</small></h2>{renderComponents(matches, true)}</section> : null })}
+            </> : <p className="palette-empty">No palette items match “{search.trim()}”.</p>
+          })() : category === 'building' ? <section className="palette-section"><h2>Building blocks</h2><div className="layer-tabs" aria-label="Paint layer">{(['terrain', 'back', 'front'] as const).map(layer => <button key={layer} aria-pressed={brush.layer === layer} onClick={() => { setBrush(layer === 'terrain' ? { layer, value: 'solid' } : { layer, value: 'grass' }); chooseTool('brush') }}>{layer === 'terrain' ? 'Terrain' : layer === 'back' ? 'Behind' : 'In front'}</button>)}</div>
+            <div className="tile-options">{brush.layer === 'terrain' ? TERRAIN.map(([kind, label]) => <button aria-pressed={tool !== 'place' && brush.value === kind} key={kind} onClick={() => chooseMaterial('terrain', kind)}><span aria-hidden="true" className={`tile-swatch terrain-${kind}`}/><span>{label}</span></button>) : DECORATION_KINDS.map(kind => <button key={kind} aria-pressed={tool !== 'place' && brush.value === kind} onClick={() => chooseMaterial(brush.layer, kind)}><span className="decoration-symbol" aria-hidden="true">{DECOR_SYMBOLS[kind]}</span><span>{DECOR_LABELS[kind]}</span></button>)}</div>
+            {brush.layer !== 'terrain' && <p className="micro-copy">Grass and fan need ground below and one clear tile around marks and devices. Crossed leaves are hidden in play.</p>}
+          </section> : <section className="palette-section"><h2>{CATEGORIES.find(([id]) => id === category)?.[1]}</h2>{renderComponents(PLACEABLE_COMPONENTS.filter(kind => COMPONENTS[kind].category === category))}</section>}
+        </div>
         <p className="palette-footnote">Paper theatre · authoring preview<br />One grid. Many ways to play.</p>
       </aside>
       <section className="stage-column" aria-label="Map workspace"><div className="stage-heading"><span>02 / COMPOSE</span><div>{(['grid', 'back', 'front', 'links', 'activation'] as const).map(layer => <label key={layer}><input type="checkbox" checked={layers[layer]} onChange={event => setLayers({ ...layers, [layer]: event.target.checked })} />{layer === 'back' ? 'Behind' : layer === 'front' ? 'In front' : layer === 'links' ? 'Signals' : layer === 'activation' ? 'Marked shores' : 'Grid'}</label>)}</div></div>
-        <MapCanvas model={model} snapshot={snapshot} tool={tool} brush={brush} component={component} clipboard={clipboard} region={region} layers={layers} onRegion={setRegion} onActivationPlaced={() => chooseTool('select')} report={setNotice} run={run} />
+        <MapCanvas model={model} snapshot={snapshot} tool={tool} brush={brush} component={component} clipboard={clipboard} region={region} layers={layers} resizePreview={visibleResizePreview} paletteDrag={paletteDrag} onPaletteDragChange={setPaletteDrag} onPaletteDragEnd={consumed => { if (consumed) suppressPaletteClick.current = true; setPaletteDrag(null) }} onRegion={setRegion} onActivationPlaced={() => chooseTool('select')} report={setNotice} run={run} />
         <div className="stage-guidance"><strong>{activeLabel}</strong><span>{HINTS[tool]}</span></div>
       </section>
-      <Inspector model={model} snapshot={snapshot} run={run} placingShore={tool === 'activation'} onPlaceShore={() => { setLayers(previous => ({ ...previous, activation: true })); chooseTool(tool === 'activation' ? 'select' : 'activation') }} />
+      <Inspector model={model} snapshot={snapshot} run={run} placingShore={tool === 'activation'} onPlaceShore={() => { setLayers(previous => ({ ...previous, activation: true })); chooseTool(tool === 'activation' ? 'select' : 'activation') }} resize={{ width: resizeWidth, height: resizeHeight, revision: snapshot.revision, preview: visibleResizePreview, error: resizeDraftCurrent ? resizeError : '', onWidth: value => editResize('width', value), onHeight: value => editResize('height', value), onPreview: previewResize, onCancel: cancelResize, onApply: () => applyResize(), onFocus: id => model.select([id]) }} />
     </div>
     <footer className="workshop-status"><div className={`recovery-status is-${recovery.kind}`} role="status"><span aria-hidden="true">●</span>{recovery.text}</div><span>{syncStatus ?? 'Browser sketchbook · no database sync'}</span></footer>
     {notice && <div className="notice" role="alert"><span>{notice}</span><button aria-label="Dismiss message" onClick={() => setNotice('')}>×</button></div>}
+    {resizeConfirmationOpen && visibleResizePreview && <div className="decision-backdrop"><section role="dialog" aria-modal="true" aria-labelledby="resize-confirm-title" onKeyDown={event => { if (event.key === 'Escape') { event.stopPropagation(); setConfirmResize(false) } }}><h2 id="resize-confirm-title">Remove painted cells?</h2><p>Applying {visibleResizePreview.width} × {visibleResizePreview.height} will remove nonempty cells outside the proposed boundary.</p><ul><li>Terrain cells removed: {visibleResizePreview.cropped.terrain}</li><li>Rear decoration cells removed: {visibleResizePreview.cropped.back}</li><li>Front decoration cells removed: {visibleResizePreview.cropped.front}</li></ul><button autoFocus onClick={() => setConfirmResize(false)}>Keep map</button><button className="primary-button" onClick={() => applyResize(true)}>Confirm resize</button></section></div>}
   </main>
 }

@@ -30,7 +30,9 @@ The anonymous sketchbook is intentionally separate. To move its content into an 
 
 ## Build and edit
 
-The left palette contains terrain, two decoration layers and 28 component choices. The legacy compass beacon remains importable and editable through Scene contents and the inspector, but is no longer offered for new placement. Earth blocks movement. Ledges represent one-way platforms. Behind/In front are visual layers and never become collision terrain.
+The left palette has category tabs for Building blocks / decor, Journey, Hazards, Moving mechanisms, Sensor stations and Device experiments. Only the selected category's choices are shown. Left/Right moves focus between tabs, Home/End jumps to the ends, and Enter/Space selects the focused tab. Search finds displayed component and material names across every category, with category labels on results; Clear search returns to the category selected before searching. The legacy compass beacon remains importable and editable through Scene contents and the inspector, but is no longer offered for new placement or search. Browsing and searching do not edit the map or add undo history. Within Building blocks, Terrain, Behind and In front still select the paint layer independently of the category tabs. Earth blocks movement. Ledges represent one-way platforms. Behind/In front are visual layers and never become collision terrain.
+
+Click a component in the palette, then click the map to place it. On desktop, you can also drag a component button onto the map. The ghost shows its body, generated track and Marked shore; the message beside the map explains invalid locations. Release on the map to place it as one undoable edit. Escape, pointer cancellation, focus loss or release outside the map cancels without editing. Dragging an existing Traveller start or Exit light moves that object while keeping its identity.
 
 | Tool | Shortcut | Action |
 | --- | --- | --- |
@@ -43,8 +45,11 @@ The left palette contains terrain, two decoration layers and 28 component choice
 | Pan | H | Drag the viewport; middle-button dragging also pans |
 
 Scroll pans. Ctrl/Command + scroll zooms around the pointer. The bottom controls zoom around the viewport centre or fit the map. Escape, pointer cancellation and window focus loss discard unfinished gestures. Invalid edits leave the document unchanged and show the validation error.
+The existing V/B/L/R/F/E/H keys are shown on the tool buttons. Editor shortcuts apply while working on the map; focused text fields, palette controls, dialogs and desktop playtest controls keep their own keyboard behavior.
 
 Select components to edit their position, footprint and parameters in the right inspector. Numeric fields commit on Enter or leaving the field; Escape restores the previous value. Arrows move the selected group one tile. Text inputs retain normal typing shortcuts. Scene contents provides a list for selecting components without aiming at small symbols.
+
+Map columns and rows use a staged resize flow. Enter both values, then choose **Preview size** to see the proposed top-left-anchored boundary on the map. The preview lists structural blockers and their locations, offers a selection button for each, and counts nonempty terrain, rear decoration and front decoration cells that would be cropped. The displayed minimum preserves structural objects only; it does not guarantee terrain preservation or playability. Resolve blockers before **Apply resize**. If painted cells would be lost, confirm the counts in the dialog; otherwise Apply resizes directly. **Cancel resize** restores the committed dimensions without an edit. One successful resize is one undo step, and Undo restores cropped content.
 
 Sensor components expose compatible processed channels, equivalent-control metadata and **Marked shore** activation rectangles. Gold areas are visible with the **Marked shores** layer toggle. Select a sensor, choose **Place Marked shore on map** in the inspector, and click the new top-left tile. The gold area moves while the mechanism stays in place; arrow keys nudge the area while this tool is active, Escape cancels, and Undo restores the previous geometry. Position and size can also be edited numerically, with bounds that account for the remaining map space.
 

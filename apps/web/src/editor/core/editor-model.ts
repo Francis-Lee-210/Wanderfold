@@ -26,6 +26,7 @@ export interface EditorClipboard {
   readonly channels: readonly LevelChannel[]
   readonly links: readonly SignalLink[]
 }
+export type PlacementPreview = { readonly valid: true; readonly entity: LevelEntity; readonly existingEntityId?: string } | { readonly valid: false; readonly reason: string; readonly entity?: LevelEntity; readonly existingEntityId?: string }
 function freeze<T>(value: T): T {
   if (value !== null && typeof value === 'object' && !Object.isFrozen(value)) {
     for (const child of Object.values(value)) freeze(child)
@@ -160,10 +161,10 @@ export class EditorModel {
   entitiesAt(point: GridPoint): readonly LevelEntity[] {
     return this.state.document.entities.filter(entity => contains(entity.kind === 'foldingBridge' ? { ...entity, y: entity.y - entity.width, height: entity.width + entity.height } : entity, point)).sort((a, b) => (COMPONENTS[a.kind].occupancy === 'region' ? 1 : 0) - (COMPONENTS[b.kind].occupancy === 'region' ? 1 : 0) || a.width * a.height - b.width * b.height || a.id.localeCompare(b.id))
   }
-  private channel(draft: Draft, source: ChannelSource): string {
+  private channel(draft: Draft, source: ChannelSource, allocateId: () => string = () => `c-${this.idFactory()}`): string {
     const existing = draft.channels.find(channel => channel.source === source)
     if (existing) return existing.id
-    const id = `c-${this.idFactory()}`
+    const id = allocateId()
     draft.channels.push({ id, source, fallback: CHANNELS[source].fallback })
     return id
   }
@@ -190,38 +191,61 @@ export class EditorModel {
     }
     throw new Error('This platform needs at least one clear adjacent track cell.')
   }
+  private preparePlacement(draft: Draft, kind: ComponentKind, point: GridPoint, id: string, channelId: () => string, capture?: (entity: Mutable<LevelEntity>) => void): Mutable<LevelEntity> {
+    const definition = COMPONENTS[kind]
+    const source = definition.sources[0]
+    const areaX = Math.min(draft.dimensions.width - FIXED_MARKED_SHORE.width, Math.max(0, point.x - 2))
+    const deck = ['railPlatform', 'pressureLift', 'stabilityBridge', 'foldingBridge'].includes(kind)
+    const feetRow = point.y + (deck ? 0 : definition.height[2])
+    const areaY = Math.min(draft.dimensions.height - FIXED_MARKED_SHORE.height, Math.max(0, feetRow - FIXED_MARKED_SHORE.height))
+    const entity: Mutable<LevelEntity> = { id, kind, definitionVersion: definition.version, ...point, width: definition.width[2], height: definition.height[2], rotation: 0,
+      parameters: componentDefaults(kind), binding: source ? this.channel(draft, source, channelId) : null,
+      activation: source ? { x: areaX, y: areaY, ...FIXED_MARKED_SHORE } : null, track: [] }
+    if (kind === 'compassBridge') {
+      // The first sampling area belongs on a bank at deck height, not in the
+      // empty disc footprint. Authors may move it in the ordinary inspector.
+      entity.activation = { x: point.x >= 3 ? point.x - 3 : point.x + entity.width,
+        y: point.y + entity.height / 2 - 2, ...FIXED_MARKED_SHORE }
+    }
+    if (travellingActivation(kind)) {
+      if (point.y < 1) throw new Error('Leave at least one row above this vehicle for its boarding area.')
+      const height = Math.min(2, point.y)
+      entity.activation = { x: point.x, y: point.y - height, width: entity.width, height }
+    }
+    if (kind === 'prismBridge') {
+      entity.activation = { x: point.x >= 3 ? point.x - 3 : point.x + entity.width,
+        y: point.y + entity.height - 2, width: 3, height: 2 }
+    }
+    capture?.(entity)
+    this.defaultTrack(draft, entity)
+    draft.entities.push(entity)
+    return entity
+  }
+  previewPlacement(kind: ComponentKind, point: GridPoint): PlacementPreview {
+    const draft = structuredClone(this.state.document) as Draft
+    const existing = (kind === 'playerSpawn' || kind === 'goal') ? draft.entities.find(entity => entity.kind === kind) : undefined
+    let entity: Mutable<LevelEntity> | undefined
+    try {
+      this.cellIndex(point)
+      if (existing) { shift(existing, point.x - existing.x, point.y - existing.y); entity = existing }
+      else {
+        let suffix = 0
+        const unused = (prefix: string, ids: readonly string[]) => { let id: string; do { id = `${prefix}-preview-${suffix++}` } while (ids.includes(id)); return id }
+        entity = this.preparePlacement(draft, kind, point, unused('e', draft.entities.map(item => item.id)), () => unused('c', draft.channels.map(item => item.id)), candidate => { entity = candidate })
+      }
+      parseLevelV2(draft)
+      return { valid: true, entity, ...(existing ? { existingEntityId: existing.id } : {}) }
+    } catch (error) {
+      return { valid: false, reason: error instanceof Error ? error.message : 'This component cannot be placed here.', ...(entity ? { entity } : {}), ...(existing ? { existingEntityId: existing.id } : {}) }
+    }
+  }
   place(kind: ComponentKind, point: GridPoint): string {
     this.cellIndex(point)
     const existing = (kind === 'playerSpawn' || kind === 'goal') ? this.state.document.entities.find(entity => entity.kind === kind) : undefined
     if (existing) { this.move([existing.id], point.x - existing.x, point.y - existing.y); this.select([existing.id]); return existing.id }
     const id = `e-${this.idFactory()}`
     this.commit(`Place ${COMPONENTS[kind].label}`, draft => {
-      const definition = COMPONENTS[kind]
-      const source = definition.sources[0]
-      const areaX = Math.min(draft.dimensions.width - FIXED_MARKED_SHORE.width, Math.max(0, point.x - 2))
-      const deck = ['railPlatform', 'pressureLift', 'stabilityBridge', 'foldingBridge'].includes(kind)
-      const feetRow = point.y + (deck ? 0 : definition.height[2])
-      const areaY = Math.min(draft.dimensions.height - FIXED_MARKED_SHORE.height, Math.max(0, feetRow - FIXED_MARKED_SHORE.height))
-      const entity: Mutable<LevelEntity> = { id, kind, definitionVersion: definition.version, ...point, width: definition.width[2], height: definition.height[2], rotation: 0,
-        parameters: componentDefaults(kind), binding: source ? this.channel(draft, source) : null,
-        activation: source ? { x: areaX, y: areaY, ...FIXED_MARKED_SHORE } : null, track: [] }
-      if (kind === 'compassBridge') {
-        // The first sampling area belongs on a bank at deck height, not in the
-        // empty disc footprint. Authors may move it in the ordinary inspector.
-        entity.activation = { x: point.x >= 3 ? point.x - 3 : point.x + entity.width,
-          y: point.y + entity.height / 2 - 2, ...FIXED_MARKED_SHORE }
-      }
-      if (travellingActivation(kind)) {
-        if (point.y < 1) throw new Error('Leave at least one row above this vehicle for its boarding area.')
-        const height = Math.min(2, point.y)
-        entity.activation = { x: point.x, y: point.y - height, width: entity.width, height }
-      }
-      if (kind === 'prismBridge') {
-        entity.activation = { x: point.x >= 3 ? point.x - 3 : point.x + entity.width,
-          y: point.y + entity.height - 2, width: 3, height: 2 }
-      }
-      this.defaultTrack(draft, entity)
-      draft.entities.push(entity)
+      this.preparePlacement(draft, kind, point, id, () => `c-${this.idFactory()}`)
     }, [id])
     return id
   }
