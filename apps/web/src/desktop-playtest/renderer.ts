@@ -1,3 +1,5 @@
+import { paintAlpineFallback } from './alpine-fallback'
+import { renderAlpineRuntime } from './alpine-renderer'
 import { renderGouacheRuntime } from './gouache-renderer'
 import type { LevelDocumentV2, LevelEntity } from '@journalocracy/contracts'
 import { drawPaperPlatform, drawPaperSpike, drawPaperSprite, ledgeArtMask, solidArtMask, spikeHasSolidBacking } from '../art/paper-atlas'
@@ -327,6 +329,10 @@ function cameraFrame(document: LevelDocumentV2, state: DesktopState): Bounds {
  */
 export function renderDesktopPlaytest(ctx: CanvasRenderingContext2D, size: { width: number; height: number }, document: LevelDocumentV2, state: DesktopState): void {
   if (size.width <= 0 || size.height <= 0) return
+  if (document.assetPackId === 'alpine-gouache-v1') { renderAlpineRuntime(ctx, size, document, state, (e,m,visible) => {
+    if(e.kind.startsWith('spike')) drawPaperSpike(ctx,e.kind,e.x*32,e.y*32,document.terrain[e.y*document.dimensions.width+e.x]==='solid',spikeHasSolidBacking(document.terrain,document.dimensions.width,e.x,e.y,e.kind),e.definitionVersion===2)
+    else mechanism(ctx,e,m,visible)
+  }); return }
   if (document.assetPackId === 'glowworm-gouache-v1') { renderGouacheRuntime(ctx, size, document, state); return }
   const mapHeight = document.dimensions.height * TILE
   const scale = Math.min(size.width / VIEW.width, size.height / VIEW.height)
@@ -359,6 +365,7 @@ export function renderDesktopPlaytest(ctx: CanvasRenderingContext2D, size: { wid
     } else if (kind === 'oneWay' && y < rows) drawPaperSprite(ctx, `ledge-${ledgeArtMask(document.terrain, columns, x, y)}`, x * TILE, y * TILE, 32, 12)
   }
   decorations('front')
+  paintAlpineFallback(ctx,document,state)
   const entities = new Map(document.entities.map(entity => [entity.id, entity])); const views = new Map(state.mechanisms.map(view => [view.id, view]))
   signalThreads(ctx, document, entities, views)
   for (const view of state.mechanisms) {

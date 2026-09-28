@@ -17,6 +17,8 @@ class CavernCapture extends ChangeNotifier {
   CavernCapture({
     SensorDevice? device,
     this.author = false,
+    this.soundEnvironment = 'the cave',
+    this.playbackWhenListening = true,
     int Function()? clockUs,
     AudioPlayer Function()? ambienceFactory,
   }) : _ambienceFactory = ambienceFactory ?? AudioPlayer.new {
@@ -29,6 +31,8 @@ class CavernCapture extends ChangeNotifier {
     )..addListener(_changed);
   }
   final bool author;
+  final String soundEnvironment;
+  final bool playbackWhenListening;
   late final SensorSession session;
   final AudioPlayer Function() _ambienceFactory;
   AudioPlayer? _ambience;
@@ -68,7 +72,7 @@ class CavernCapture extends ChangeNotifier {
         1,
         2,
       );
-      return 'Stay quiet for $seconds s. Listening to the cave.';
+      return 'Stay quiet for $seconds s. Listening to $soundEnvironment.';
     }
     return s.state == SensorSignalState.degraded ? s.reason : null;
   }
@@ -84,21 +88,24 @@ class CavernCapture extends ChangeNotifier {
     bool caveAmbience = false,
     bool heading = false,
     bool rotation = false,
+    String? ambienceAssetOverride,
   }) {
     final generation = ++_generation;
     final op = _tail.then((_) async {
       if (_closed || generation != _generation) return;
       error = null;
       audioDiagnostic = null;
-      ambienceAsset = caveAmbience
-          ? 'audio/glowworm-cave-water.wav'
-          : 'audio/ambient.wav';
+      ambienceAsset =
+          ambienceAssetOverride ??
+          (caveAmbience
+              ? 'audio/glowworm-cave-water.wav'
+              : 'audio/ambient.wav');
       try {
         // Record's voice-processing engine shares AVAudioSession with playback.
         // Finish its teardown before applying another playback configuration.
         await session.stop();
         if (_closed || generation != _generation) return;
-        if (audible) {
+        if (audible && (!microphone || playbackWhenListening)) {
           final player = _ambience ??= _ambienceFactory();
           await player.setReleaseMode(ReleaseMode.loop);
           if (_closed || generation != _generation) return;
@@ -130,6 +137,10 @@ class CavernCapture extends ChangeNotifier {
             _playingAsset = null;
             await player.stop();
           }
+        }
+        if (!audible || (microphone && !playbackWhenListening)) {
+          await _ambience?.stop();
+          _playingAsset = null;
         }
         if (_closed || generation != _generation) return;
         if (!author && (tilt || microphone)) {

@@ -109,6 +109,20 @@ class GouacheTerrain {
   }
 
   void _surface(Canvas canvas, Rect view, TerrainEdge edge, Map config) {
+    if (edge.ledge && config['ledgeSprite'] is String) {
+      assets.draw(
+        canvas,
+        config['ledgeSprite'] as String,
+        Rect.fromLTWH(
+          edge.start.dx,
+          edge.start.dy - 4,
+          edge.end.dx - edge.start.dx,
+          14,
+        ),
+        filterQuality: FilterQuality.high,
+      );
+      return;
+    }
     final row = config['surfaces'][edge.surface] as Map;
     final name = row['sprite'] as String, source = assets.source(name);
     final scale = (config['ribbonScale'] as num).toDouble();

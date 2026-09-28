@@ -1,4 +1,7 @@
 import 'dart:math' as math;
+
+import '../alpine/alpine_fallback.dart';
+
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -168,6 +171,7 @@ class GouacheScene extends CustomPainter {
       reducedMotion: reducedMotion,
     );
     _terrain();
+    paintAlpineFallback(c, world);
     if (!pasture && !ferry) {
       scenery.ceiling(roof: _caveRoof);
     }

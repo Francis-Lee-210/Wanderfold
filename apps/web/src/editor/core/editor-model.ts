@@ -1,5 +1,5 @@
-import { CHANNELS, COMPONENTS, V2_LIMITS, canonicalJson, componentDefaults, createLevelV2, parseLevelV2, validateLevelV2 } from '@journalocracy/contracts'
-import type { ChannelSource, ComponentKind, DecorationKind, GridPoint, GridRect, LevelChannel, LevelDocumentV2, LevelEntity, ParameterValue, SignalLink, TerrainKind, ValidationIssue } from '@journalocracy/contracts'
+import { LEVEL_THEMES, CHANNELS, COMPONENTS, V2_LIMITS, canonicalJson, componentDefaults, createLevelV2, parseLevelV2, validateLevelV2 } from '@journalocracy/contracts'
+import type { LevelThemeId, ChannelSource, ComponentKind, DecorationKind, GridPoint, GridRect, LevelChannel, LevelDocumentV2, LevelEntity, ParameterValue, SignalLink, TerrainKind, ValidationIssue } from '@journalocracy/contracts'
 import { contains, gridLine, rectangleCells } from './grid'
 
 type Mutable<T> = T extends readonly (infer U)[] ? Mutable<U>[] : T extends object ? { -readonly [K in keyof T]: Mutable<T[K]> } : T
@@ -105,9 +105,10 @@ export class EditorModel {
     this.state = this.snapshot(this.history[this.cursor].document, this.state.selectedIds)
     this.notify(); return true
   }
-  replace(document: LevelDocumentV2) { return this.commit('Import level', draft => Object.assign(draft, structuredClone(document)), []) }
+  replace(document: LevelDocumentV2) { return this.commit('Import level', draft => { delete draft.themeId; Object.assign(draft, structuredClone(document)) }, []) }
   setTitle(title: string) { return this.commit('Rename level', draft => { draft.title = title }) }
-  setAssetPack(assetPackId: LevelDocumentV2['assetPackId']) { return this.commit('Change art pack', draft => { draft.assetPackId = assetPackId }) }
+  setTheme(themeId: LevelThemeId) { return this.commit('Change theme', draft => { draft.themeId = themeId; draft.assetPackId = LEVEL_THEMES[themeId].assetPackId }) }
+  setAssetPack(assetPackId: LevelDocumentV2['assetPackId']) { return this.commit('Change art pack', draft => { draft.assetPackId = assetPackId; delete draft.themeId }) }
 
   private cellIndex(point: GridPoint, document = this.state.document): number {
     if (!Number.isInteger(point.x) || !Number.isInteger(point.y) || point.x < 0 || point.y < 0 || point.x >= document.dimensions.width || point.y >= document.dimensions.height) throw new Error('Choose a cell inside this map.')

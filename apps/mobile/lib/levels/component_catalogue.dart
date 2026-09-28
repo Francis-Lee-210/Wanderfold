@@ -42,6 +42,12 @@ enum ComponentKind {
   crumblingLedge,
   lowArch,
   fixedLamp,
+  rockfall,
+  avalanche,
+  blizzard,
+  climbWall,
+  piton,
+  fallZone,
 }
 
 enum ChannelSource {

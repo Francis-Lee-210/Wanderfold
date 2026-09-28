@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react'
-import { COMPONENTS, COMPONENT_KINDS, DECORATION_KINDS, V2_LIMITS, parseLevelV2, upgradeV1ToV2 } from '@journalocracy/contracts'
-import type { ComponentKind, DecorationKind, GridRect, TerrainKind } from '@journalocracy/contracts'
+import { LEVEL_THEMES, ALPINE_COMPONENTS, COMPONENTS, COMPONENT_KINDS, DECORATION_KINDS, V2_LIMITS, parseLevelV2, upgradeV1ToV2 } from '@journalocracy/contracts'
+import type { LevelThemeId, LevelDocumentV2, ComponentKind, DecorationKind, GridRect, TerrainKind } from '@journalocracy/contracts'
 import type { EditorClipboard, PaintBrush } from './core/editor-model'
 import { analyzeResize } from './core/resize-analysis'
 import type { ResizeAnalysis } from './core/resize-analysis'
@@ -59,6 +59,9 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { dra
   const resizeHeight = resizeDraftCurrent ? resizeDraft.height : String(dimensions.height)
   const visibleResizePreview = resizeDraftCurrent ? resizePreview : null
   const resizeConfirmationOpen = confirmResize && visibleResizePreview?.sourceRevision === snapshot.revision
+  const alpineTheme = snapshot.document.assetPackId === 'alpine-gouache-v1'
+  const availableComponents = PLACEABLE_COMPONENTS.filter(kind => !alpineTheme || (ALPINE_COMPONENTS as readonly string[]).includes(kind))
+  const outsideTheme = alpineTheme ? snapshot.document.entities.filter(e => !(ALPINE_COMPONENTS as readonly string[]).includes(e.kind)) : []
   const activeLabel = tool === 'place' ? COMPONENTS[component].label : tool === 'paste' ? 'Paste selection' : tool === 'activation' ? 'Place Marked shore' : TOOLS.find(item => item.id === tool)?.label
   function run(action: () => unknown) {
     setNotice('')
@@ -205,7 +208,7 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { dra
     {navigation}
     <header className="workshop-header">
       <a className="wordmark" href="#workshop" aria-label="Swaybound workshop"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34V18a12 12 0 0 1 24 0v16M13 34V18a7 7 0 0 1 14 0v16" fill="none" stroke="currentColor" strokeWidth="2"/><path d="m20 13 5 7-5 7-5-7Z" fill="#eab85f"/><path d="m5 32 30-8" stroke="currentColor" strokeWidth="2"/></svg><span>Swaybound<small>THE PAPER WORKSHOP</small></span></a>
-      <div className="document-heading"><label><span className="sr-only">Level title</span><input key={snapshot.document.title} defaultValue={snapshot.document.title} maxLength={80} placeholder="Name your fold" onBlur={event => run(() => model.setTitle(event.target.value))} onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur(); if (event.key === 'Escape') { event.currentTarget.value = snapshot.document.title; event.currentTarget.blur() } }} /></label><span className="document-location">{syncStatus ? 'DATABASE DRAFT' : 'BROWSER SKETCHBOOK'} <span> / </span> Paper theatre</span></div>
+      <div className="document-heading"><label><span className="sr-only">Level title</span><input key={snapshot.document.title} defaultValue={snapshot.document.title} maxLength={80} placeholder="Name your fold" onBlur={event => run(() => model.setTitle(event.target.value))} onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur(); if (event.key === 'Escape') { event.currentTarget.value = snapshot.document.title; event.currentTarget.blur() } }} /></label><span className="document-location">{syncStatus ? 'DATABASE DRAFT' : 'BROWSER SKETCHBOOK'} <span> / </span> {snapshot.document.themeId ? LEVEL_THEMES[snapshot.document.themeId].label : snapshot.document.assetPackId === 'glowworm-gouache-v1' ? 'Glowworm gouache' : snapshot.document.assetPackId === 'pixel-ruins-v1' ? 'Pixel ruins' : 'Paper theatre'}</span></div>
       <div className="header-actions"><button title="Clear this map as one undoable edit. Create a separate project in My stages." onClick={() => { run(() => model.replace(blankSheet())); setRegion(null) }}>New sheet</button><button onClick={() => fileInput.current?.click()}>Import</button><button className="primary-button" onClick={exportFile}>Export JSON <span aria-hidden="true">↗</span></button><DesktopPlaytest readDocument={() => { draft.commitPendingInputs(); return model.getSnapshot().document }} /><button className="icon-button" aria-label="Editor help" onClick={() => setHelp(!help)}>?</button></div>
       <input className="sr-only" tabIndex={-1} ref={fileInput} type="file" accept=".json,application/json" aria-label="Import level JSON" onChange={event => { void importFile(event.target.files?.[0]) }} />
     </header>
@@ -213,6 +216,21 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { dra
     {help && <section className="help-panel" aria-label="Editor help"><h2>Build a stage, one fold at a time.</h2><p>Choose terrain or a component on the left. Draw on the grid, then select a component to edit its properties on the right. Decorations never change collision.</p><p><strong>V</strong> select · <strong>B</strong> brush · <strong>L</strong> line · <strong>R</strong> rectangle · <strong>F</strong> fill · <strong>E</strong> erase · <strong>H</strong> pan. ⌘ / Ctrl + Z undoes; Shift + Z redoes. Copy and Paste use an internal editor clipboard. Escape cancels a gesture.</p><p>Scroll to pan; Ctrl / ⌘ + scroll to zoom. Arrow keys move selected components one tile. Changes stay in this browser’s local draft. Export JSON to carry a copy elsewhere.</p><button onClick={() => setHelp(false)}>Close help</button></section>}
     <div className="editor-body" id="workshop">
       <aside className="palette" aria-label="Tile palette"><div className="panel-heading"><span>01 / PALETTE</span><span>32 px</span></div>
+        <label className="theme-choice">Theme<select aria-label="Theme" value={snapshot.document.themeId ?? snapshot.document.assetPackId}
+          onChange={event => run(() => { const id = event.target.value; if (id in LEVEL_THEMES) model.setTheme(id as LevelThemeId); else model.setAssetPack(id as LevelDocumentV2['assetPackId']) })}>
+          <option value="paper-theatre-v1">Paper theatre</option><option value="pixel-ruins-v1">Pixel ruins</option><option value="glowworm-gouache-v1">Glowworm gouache</option><option value="alpine-gouache-v1" hidden>Alpine gouache</option>
+          {Object.entries(LEVEL_THEMES).map(([id, theme]) => <option key={id} value={id}>{theme.label}</option>)}
+        </select></label>
+        {outsideTheme.length > 0 && <p role="status">{outsideTheme.length} existing components use fallback artwork. Their behaviour and layout are preserved.</p>}
+        {alpineTheme && <button onClick={async () => {
+          const revision = model.getSnapshot().revision;
+          try { const zone = snapshot.document.themeId === 'alpine-rain' ? 'foothills' : snapshot.document.themeId === 'alpine-cliff' ? 'cliff' : snapshot.document.themeId === 'alpine-storm' ? 'upper' : 'snowline';
+            const response = await fetch(`/levels/alpine-${zone}.region.json`); if (!response.ok) throw new Error('Template unavailable.');
+            const template = parseLevelV2(await response.json());
+            if (model.getSnapshot().revision !== revision) throw new Error('Your map changed while the example loaded. Open the example again when ready.');
+            model.replace(template); setRegion(null); setNotice('Opened a vertical alpine route. Undo restores your previous map.');
+          } catch (error) { setNotice(error instanceof Error ? error.message : 'Could not open template.'); }
+        }}>Open vertical example · undoable</button>}
         <label className="palette-search"><span className="sr-only">Search palette</span><input type="search" placeholder="Search palette…" value={search} onChange={event => setSearch(event.target.value)} /></label>
         {search && <button className="palette-clear" onClick={() => setSearch('')}>Clear search</button>}
         <div className="palette-tabs" role="tablist" aria-label="Palette categories">{CATEGORIES.map(([id, label]) => <button key={id} id={`palette-tab-${id}`} ref={node => { categoryTabs.current[id] = node }} role="tab" aria-selected={category === id} aria-controls="palette-panel" tabIndex={focusedCategory === id ? 0 : -1} onFocus={() => setFocusedCategory(id)} onKeyDown={event => handleCategoryKey(event, id)} onClick={() => chooseCategory(id)}>{label}</button>)}</div>
@@ -221,7 +239,7 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { dra
             const query = search.trim().toLowerCase()
             const terrain = TERRAIN.filter(([, label]) => label.toLowerCase().includes(query))
             const decor = DECORATION_KINDS.filter(kind => DECOR_LABELS[kind].toLowerCase().includes(query))
-            const kinds = PLACEABLE_COMPONENTS.filter(kind => COMPONENTS[kind].label.toLowerCase().includes(query))
+            const kinds = availableComponents.filter(kind => COMPONENTS[kind].label.toLowerCase().includes(query))
             return terrain.length || decor.length || kinds.length ? <>
               {(terrain.length > 0 || decor.length > 0) && <section className="palette-section"><h2>Building blocks / decor</h2><div className="tile-options">{terrain.map(([kind, label]) => <button key={kind} onClick={() => chooseMaterial('terrain', kind)}><span aria-hidden="true" className={`tile-swatch terrain-${kind}`}/><span>{label}<small>Terrain</small></span></button>)}{decor.map(kind => <button key={kind} onClick={() => chooseMaterial(brush.layer === 'terrain' ? 'back' : brush.layer, kind)}><span className="decoration-symbol" aria-hidden="true">{DECOR_SYMBOLS[kind]}</span><span>{DECOR_LABELS[kind]}<small>{brush.layer === 'front' ? 'In front' : 'Behind'}</small></span></button>)}</div></section>}
               {CATEGORIES.filter(([id]) => id !== 'building').map(([id, label]) => { const matches = kinds.filter(kind => COMPONENTS[kind].category === id); return matches.length ? <section className="palette-section" key={id}><h2>{label}<small>{matches.length}</small></h2>{renderComponents(matches, true)}</section> : null })}
@@ -229,9 +247,9 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { dra
           })() : category === 'building' ? <section className="palette-section"><h2>Building blocks</h2><div className="layer-tabs" aria-label="Paint layer">{(['terrain', 'back', 'front'] as const).map(layer => <button key={layer} aria-pressed={brush.layer === layer} onClick={() => { setBrush(layer === 'terrain' ? { layer, value: 'solid' } : { layer, value: 'grass' }); chooseTool('brush') }}>{layer === 'terrain' ? 'Terrain' : layer === 'back' ? 'Behind' : 'In front'}</button>)}</div>
             <div className="tile-options">{brush.layer === 'terrain' ? TERRAIN.map(([kind, label]) => <button aria-pressed={tool !== 'place' && brush.value === kind} key={kind} onClick={() => chooseMaterial('terrain', kind)}><span aria-hidden="true" className={`tile-swatch terrain-${kind}`}/><span>{label}</span></button>) : DECORATION_KINDS.map(kind => <button key={kind} aria-pressed={tool !== 'place' && brush.value === kind} onClick={() => chooseMaterial(brush.layer, kind)}><span className="decoration-symbol" aria-hidden="true">{DECOR_SYMBOLS[kind]}</span><span>{DECOR_LABELS[kind]}</span></button>)}</div>
             {brush.layer !== 'terrain' && <p className="micro-copy">Grass and fan need ground below and one clear tile around marks and devices. Crossed leaves are hidden in play.</p>}
-          </section> : <section className="palette-section"><h2>{CATEGORIES.find(([id]) => id === category)?.[1]}</h2>{renderComponents(PLACEABLE_COMPONENTS.filter(kind => COMPONENTS[kind].category === category))}</section>}
+          </section> : <section className="palette-section"><h2>{CATEGORIES.find(([id]) => id === category)?.[1]}</h2>{renderComponents(availableComponents.filter(kind => COMPONENTS[kind].category === category))}</section>}
         </div>
-        <p className="palette-footnote">Paper theatre · authoring preview<br />One grid. Many ways to play.</p>
+        <p className="palette-footnote">{alpineTheme ? 'Alpine gouache · reusable terrain and mechanics' : 'Paper theatre · authoring preview'}<br />One grid. Many ways to play.</p>
       </aside>
       <section className="stage-column" aria-label="Map workspace"><div className="stage-heading"><span>02 / COMPOSE</span><div>{(['grid', 'back', 'front', 'links', 'activation'] as const).map(layer => <label key={layer}><input type="checkbox" checked={layers[layer]} onChange={event => setLayers({ ...layers, [layer]: event.target.checked })} />{layer === 'back' ? 'Behind' : layer === 'front' ? 'In front' : layer === 'links' ? 'Signals' : layer === 'activation' ? 'Marked shores' : 'Grid'}</label>)}</div></div>
         <MapCanvas model={model} snapshot={snapshot} tool={tool} brush={brush} component={component} clipboard={clipboard} region={region} layers={layers} resizePreview={visibleResizePreview} paletteDrag={paletteDrag} onPaletteDragChange={setPaletteDrag} onPaletteDragEnd={consumed => { if (consumed) suppressPaletteClick.current = true; setPaletteDrag(null) }} onRegion={setRegion} onActivationPlaced={() => chooseTool('select')} report={setNotice} run={run} />

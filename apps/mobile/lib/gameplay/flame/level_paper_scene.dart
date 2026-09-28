@@ -1,4 +1,7 @@
 import 'dart:math' as math;
+
+import '../alpine/alpine_fallback.dart';
+
 import 'dart:ui';
 
 import 'package:flame/components.dart';
@@ -115,6 +118,7 @@ class LevelPaperScene extends Component {
     paintPaperTerrain(canvas, atlas, terrain, columns, visible);
     // Foreground paper never hides the traveller, hazards or active devices.
     _decorations?.paint(canvas, 'front', visible, atlas);
+    paintAlpineFallback(canvas, simulation);
     if (documentV2 != null) {
       paintPaperMechanisms(
         canvas,

@@ -156,6 +156,16 @@ class LevelScreen extends StatefulWidget {
 enum _LevelMenu { pause, restart, leave, unsaved, guide, sensorHelp, completed }
 
 class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
+  final _climbPointers = <int, double>{};
+  bool _climbUp = false, _climbDown = false;
+  bool get _hasClimb =>
+      widget.documentV2?.entities.any(
+        (e) => e.kind == ComponentKind.climbWall,
+      ) ??
+      false;
+  double get _climbIntent => (_climbPointers.isNotEmpty
+      ? _climbPointers.values.last
+      : (_climbDown ? 1.0 : 0.0) - (_climbUp ? 1.0 : 0.0));
   final _keyboard = KeyboardInputAdapter();
   final _touch = TouchInputAdapter();
   late final LevelGame _game;
@@ -568,6 +578,7 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
         : LevelGame.v2(
             document: v2,
             checkpoint: widget.initialCheckpoint,
+            climbInputProvider: () => _climbIntent,
             runReplay: widget.runReplay,
             onReplayInput: (frame) {
               _usage.movement(MovementInputMode.replay, frame.movement);
@@ -945,6 +956,8 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
 
   void _clearAdapters() {
     _pendingMechanismSuccess = false;
+    _climbPointers.clear();
+    _climbUp = _climbDown = false;
     _releaseSensor(
       preserveColourIntent: _permissionIntentActive || _permissionResumePending,
     );
@@ -1027,7 +1040,19 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
     } else if (widget.runReplay == null &&
         !_game.simulation.paused &&
         (event is KeyDownEvent || event is KeyUpEvent)) {
-      _keyboard.handleKey(event.logicalKey, isDown: event is KeyDownEvent);
+      final key = event.logicalKey;
+      if (_hasClimb &&
+          [LogicalKeyboardKey.keyW, LogicalKeyboardKey.arrowUp].contains(key)) {
+        _climbUp = event is KeyDownEvent;
+      } else if (_hasClimb &&
+          [
+            LogicalKeyboardKey.keyS,
+            LogicalKeyboardKey.arrowDown,
+          ].contains(key)) {
+        _climbDown = event is KeyDownEvent;
+      } else {
+        _keyboard.handleKey(key, isDown: event is KeyDownEvent);
+      }
       if (_keyboard.takeResetRequest() && widget.restartEnabled) {
         unawaited(_restart());
       }
@@ -1660,7 +1685,52 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
     _menuOpenedFromPause = true;
   }
 
-  Widget _controls() => ThumbControls(
+  Widget _controls() => Stack(
+    clipBehavior: Clip.none,
+    children: [
+      Positioned.fill(child: _groundControls()),
+      if (_hasClimb)
+        Align(
+          alignment: Alignment.bottomCenter,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (final direction in [-1.0, 1.0])
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: Listener(
+                    onPointerDown: _tapControls
+                        ? null
+                        : (e) => setState(
+                            () => _climbPointers[e.pointer] = direction,
+                          ),
+                    onPointerUp: (e) =>
+                        setState(() => _climbPointers.remove(e.pointer)),
+                    onPointerCancel: (e) =>
+                        setState(() => _climbPointers.remove(e.pointer)),
+                    child: TouchActionButton(
+                      label: direction < 0 ? 'CLIMB UP' : 'CLIMB DOWN',
+                      icon: direction < 0
+                          ? Icons.arrow_upward
+                          : Icons.arrow_downward,
+                      held: _climbIntent == direction,
+                      size: 58,
+                      tapToHold: _tapControls,
+                      onToggle: () => setState(() {
+                        final active = _climbIntent == direction;
+                        _climbPointers.clear();
+                        if (!active) _climbPointers[-4] = direction;
+                      }),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+    ],
+  );
+
+  Widget _groundControls() => ThumbControls(
     input: _touch,
     tapToHold: _tapControls,
     mirrored: _preferences.mirrorControls,

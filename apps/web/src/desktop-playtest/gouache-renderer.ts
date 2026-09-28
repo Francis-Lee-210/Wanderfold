@@ -1,3 +1,4 @@
+import { paintAlpineFallback } from './alpine-fallback'
 import type { LevelDocumentV2 } from '@journalocracy/contracts'
 import { gouacheEntity, gouacheSprite, loadGouachePack } from '../art/gouache-pack'
 import type { DesktopState } from './types'
@@ -15,6 +16,7 @@ export function renderGouacheRuntime(ctx: CanvasRenderingContext2D, size: {width
   gouacheSprite(ctx,cave?'cave-background':'pasture-background',0,0,800,height)
   ctx.translate(-cameraX,-cameraY)
   drawGouacheTerrain(ctx,level,cave?'limestone':'pasture',{left:cameraX,top:cameraY,right:cameraX+800,bottom:cameraY+height})
+  paintAlpineFallback(ctx,level,state)
   for(const e of level.entities) {
     if(e.x*32>cameraX+1050||(e.x+e.width)*32<cameraX-250||e.kind==='playerSpawn'||e.kind==='slope')continue
     if(e.kind==='lightSwarm'&&state.cavern)continue

@@ -1011,3 +1011,6 @@
 .shore-place-button[aria-pressed=true] { background: #eab85f; }
 .map-canvas.tool-activation { cursor: crosshair; }
 .stage-heading > div { flex-wrap: wrap; }
+
+.theme-choice { display: grid; gap: 6px; margin: 14px 12px; font-size: 12px; font-weight: 700; }
+.theme-choice select { width: 100%; min-width: 0; padding: 8px; border: 1px solid var(--line); border-radius: 6px; background: #f9f3e6; color: #223c42; font: inherit; }

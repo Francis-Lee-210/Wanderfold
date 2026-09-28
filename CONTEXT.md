@@ -53,3 +53,19 @@ _Avoid_: Login identity, email profile
 **Community Report**:
 A signed-in reader's reason for requesting review of a specific Approved Version. Its handling record is visible to moderators and its reporter.
 _Avoid_: Completion report, playtest result
+
+## Alpine authoring and traversal
+
+**Theme**:
+An explicit presentation preset in a Level Snapshot, paired with its asset pack. It does not create physical hazards or change movement rules by itself.
+
+**Climb Intent**:
+The player's separate up/down request while contacting a Climb Wall. It does not replace horizontal Movement Intent or Ground Jump, and voice does not move the traveller upward.
+
+**Confirmed Piton**:
+An authored anchor secured by a fresh short sound while the traveller is within reach on a Climb Wall. The current anchor can arrest a downward fall through a Safety Rope. It becomes saved protection only when a checkpoint captures it.
+
+**Safety Rope**:
+The visible connection to the current Confirmed Piton. It limits a downward fall without requiring continuous voice and releases after safe landing or mantling. It is not an automatic permanent checkpoint.
+
+These additive terms and the official-only camp/sunrise boundary are defined by [ADR 0004](docs/adr/0004-alpine-ascent-and-reusable-themes.md).

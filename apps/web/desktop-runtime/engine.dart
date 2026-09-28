@@ -69,7 +69,11 @@ class DesktopPlaytestEngine {
             _setInput(_record(value), enableByDefault: true);
           }
         }
-        _advance(steps, movement);
+        final climb = command['climbIntent'] ?? 0;
+        if (climb is! num || !climb.isFinite || climb < -1 || climb > 1) {
+          throw ArgumentError('Invalid climbing intent.');
+        }
+        _advance(steps, movement, climb.toDouble());
       case 'input':
         _setInput(command);
       case 'transport':
@@ -130,7 +134,7 @@ class DesktopPlaytestEngine {
     return snapshot();
   }
 
-  void _advance(int steps, PlayerInputFrame movement) {
+  void _advance(int steps, PlayerInputFrame movement, double climbIntent) {
     var pending = movement;
     for (var index = 0; index < steps; index++) {
       final station = _station;
@@ -147,6 +151,7 @@ class DesktopPlaytestEngine {
       final events = simulation.step(
         pending,
         worldInput: _worldInput.takeFrame(simulation.ticks + 1),
+        climbIntent: climbIntent,
       );
       pending = PlayerInputFrame(
         horizontal: pending.horizontal,
@@ -158,6 +163,7 @@ class DesktopPlaytestEngine {
         _clearInput();
         simulation.clearInput();
         pending = PlayerInputFrame.idle;
+        climbIntent = 0;
       }
       _syncTransport();
     }
@@ -290,14 +296,60 @@ class DesktopPlaytestEngine {
         )
           if (simulation.isCheckpointVisited(index)) index,
       ],
-      'cavern': simulation.cavern == null ? null : {
-        'sliding': simulation.cavern!.sliding,
-        'facing': simulation.cavern!.facing,
-        'lampSeconds': simulation.cavern!.lampSeconds,
-        'lampRadius': simulation.cavern!.lampRadius,
-        'cracks': {for (final e in simulation.cavern!.of(ComponentKind.crumblingLedge)) e.id: simulation.cavern!.crackFraction(e)},
-        'swarms': [for (final s in simulation.cavern!.swarms) {'x': s.x, 'y': s.y, 'radius': s.radius, 'remaining': s.remaining}],
-      },
+      'alpine': simulation.alpine == null
+          ? null
+          : {
+              'climbing': simulation.alpine!.climbing,
+              'resisting': simulation.alpine!.resisting,
+              'ropeTaut': simulation.alpine!.ropeTaut,
+              'hammerSeconds': simulation.alpine!.hammerSeconds,
+              'confirmed': simulation.alpine!.confirmed.toList()..sort(),
+              'storm': simulation.alpine!.storm?.id,
+              'anchor': simulation.alpine!.anchor == null
+                  ? null
+                  : {
+                      'x': (simulation.alpine!.anchor!.x + .5) * 32,
+                      'y': (simulation.alpine!.anchor!.y + .5) * 32,
+                    },
+              'hazards': [
+                for (final h in simulation.alpine!.hazards)
+                  {
+                    'id': h.entity.id,
+                    'phase': h.phase.name,
+                    'front': h.front == null
+                        ? null
+                        : {
+                            'left': h.front!.left,
+                            'top': h.front!.top,
+                            'right': h.front!.right,
+                            'bottom': h.front!.bottom,
+                          },
+                  },
+              ],
+            },
+      'cavern': simulation.cavern == null
+          ? null
+          : {
+              'sliding': simulation.cavern!.sliding,
+              'facing': simulation.cavern!.facing,
+              'lampSeconds': simulation.cavern!.lampSeconds,
+              'lampRadius': simulation.cavern!.lampRadius,
+              'cracks': {
+                for (final e in simulation.cavern!.of(
+                  ComponentKind.crumblingLedge,
+                ))
+                  e.id: simulation.cavern!.crackFraction(e),
+              },
+              'swarms': [
+                for (final s in simulation.cavern!.swarms)
+                  {
+                    'x': s.x,
+                    'y': s.y,
+                    'radius': s.radius,
+                    'remaining': s.remaining,
+                  },
+              ],
+            },
       'mechanisms': [
         for (final view in mechanisms.views)
           {

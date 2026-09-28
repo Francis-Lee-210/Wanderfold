@@ -744,3 +744,30 @@ describe('Workshop input and persistence integration', () => {
     expect(screen.getByRole('alert')).toHaveTextContent(/schemaVersion/)
   })
 })
+
+describe('alpine theme workflow', () => {
+  it('selects a persistent theme and exposes reusable components without cinematic actors', () => {
+    const {model}=open()
+    fireEvent.change(screen.getByLabelText('Theme'),{target:{value:'alpine-cliff'}})
+    expect(model.getSnapshot().document.themeId).toBe('alpine-cliff')
+    fireEvent.change(screen.getByRole('searchbox',{name:'Search palette'}),{target:{value:'Piton'}})
+    expect(screen.getByRole('button',{name:/^Voice-set safety piton/})).toBeInTheDocument()
+    fireEvent.change(screen.getByRole('searchbox',{name:'Search palette'}),{target:{value:'Sherpa'}})
+    expect(screen.getByText(/No palette items match/)).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button',{name:/Undo/}))
+    expect(model.getSnapshot().document).not.toHaveProperty('themeId')
+  })
+  it('discards a delayed example response when the working map changed', async () => {
+    const {model}=open(), template=blankSheet()
+    let resolve!: (value: Response)=>void
+    // Keep artwork requests pending: this test isolates template replacement,
+    // and a concurrent image error must not replace its user-facing notice.
+    vi.stubGlobal('fetch',vi.fn((url:string)=>url.startsWith('/levels/')?new Promise<Response>(done=>{resolve=done}):new Promise<Response>(()=>{})))
+    fireEvent.change(screen.getByLabelText('Theme'),{target:{value:'alpine-snow'}})
+    fireEvent.click(screen.getByRole('button',{name:'Open vertical example · undoable'}))
+    act(()=>{model.setTitle('Keep my new edit')})
+    await act(async()=>{resolve({ok:true,json:async()=>template} as Response)})
+    expect(model.getSnapshot().document.title).toBe('Keep my new edit')
+    expect(screen.getByRole('alert')).toHaveTextContent('Your map changed while the example loaded')
+  })
+})

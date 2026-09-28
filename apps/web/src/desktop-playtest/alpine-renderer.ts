@@ -1,0 +1,59 @@
+import { drawPaperSprite } from '../art/paper-atlas'
+import { decorationVisibility } from '../art/decoration-visibility'
+import type { LevelDocumentV2, LevelEntity } from '@journalocracy/contracts'
+import type { DesktopState, MechanismState } from './types'
+import { alpineEntity, alpineOutcrops, alpineSprite, drawAlpineTerrain, loadAlpinePack } from '../art/alpine-pack'
+let loading=false
+export function renderAlpineRuntime(ctx:CanvasRenderingContext2D,size:{width:number;height:number},level:LevelDocumentV2,state:DesktopState, fallback: (e:LevelEntity,m:MechanismState,visible:{x:number;y:number;width:number;height:number}) => void) {
+  if(!loading){loading=true;void loadAlpinePack().catch(()=>{loading=false})}
+  const width=720,scale=size.width/width,height=size.height/scale,p=state.player
+  const x=Math.max(0,Math.min(level.dimensions.width*32-width,p.x-width*.5))
+  const y=Math.max(0,Math.min(level.dimensions.height*32-height,p.y-height*.72))
+  const rain=level.themeId==='alpine-rain',a=state.alpine,t=state.elapsedSeconds
+  ctx.save();ctx.clearRect(0,0,size.width,size.height);ctx.scale(scale,scale)
+  ctx.fillStyle='#788c9c';ctx.fillRect(0,0,width,height)
+  alpineSprite(ctx,rain?'rain-background':'snow-background',0,-32-y/(level.dimensions.height*32)*40,width,Math.max(height+80,width*2/3))
+  ctx.fillStyle='#7f97a825';ctx.fillRect(0,0,width,height)
+  ctx.translate(-x,-y)
+  alpineOutcrops(ctx,level,{left:x,top:y,right:x+width,bottom:y+height})
+  for(const e of level.entities.filter(e=>e.kind==='climbWall'))alpineEntity(ctx,e,state.mechanisms.find(m=>m.id===e.id),a)
+  const decorationPolicy=decorationVisibility(level)
+  const decorations=(layer:'back'|'front')=>{
+    for(let row=Math.max(0,Math.floor(y/32));row<Math.min(level.dimensions.height,Math.ceil((y+height)/32));row++)for(let col=Math.max(0,Math.floor(x/32));col<Math.min(level.dimensions.width,Math.ceil((x+width)/32));col++){const i=row*level.dimensions.width+col,kind=level.decorations[layer][i];if(kind!=='none'&&!decorationPolicy.hiddenReason(kind,i))drawPaperSprite(ctx,kind,col*32,row*32)}
+  }
+  decorations('back')
+  for(const h of a?.hazards??[]) {
+    const e=level.entities.find(e=>e.id===h.id)!,b={x:e.x*32,y:e.y*32,w:e.width*32,h:e.height*32}
+    if(e.kind==='rockfall')alpineSprite(ctx,rain?'rain-rock':'rock',b.x+b.w/2-20,b.y-26,40,36)
+    if(h.phase==='warning') {
+      ctx.fillStyle=rain?'#d8c39e':'#f2f3ed';for(let i=0;i<8;i++){ctx.beginPath();ctx.arc(b.x+b.w/2+Math.sin(i*7)*b.w*.33,Math.max(b.y,y+38)+(t*2+i*.17)%1*54,2,0,Math.PI*2);ctx.fill()}
+      ctx.font='11px sans-serif';ctx.textAlign='center';ctx.fillText(e.kind==='rockfall'?'Loose rock':'Snow gathering',b.x+b.w/2,Math.max(b.y,y+38)+62)
+    }
+    const f=h.front;if(!f)continue
+    if(e.kind==='rockfall')alpineSprite(ctx,rain?'rain-rock':'rock',f.left,f.top,f.right-f.left,f.bottom-f.top)
+    else {ctx.save();ctx.beginPath();ctx.rect(b.x,b.y,b.w,b.h);ctx.clip()
+      for(let i=0;i<28;i++){ctx.fillStyle=['#eef1ec','#d6e0e4','#94aabc'][i%3];ctx.beginPath();ctx.arc(f.left+(i*41%100)/100*(f.right-f.left),f.bottom-i*23%80,12+i%4*3,0,Math.PI*2);ctx.fill()}ctx.restore()}
+  }
+  drawAlpineTerrain(ctx,level,{left:x,top:y,right:x+width,bottom:y+height})
+  decorations('front')
+  for(const e of level.entities) {
+    if(e.kind==='playerSpawn'||e.kind==='climbWall'||e.kind==='slope')continue
+    if(e.kind==='crumblingLedge'&&(state.cavern?.cracks[e.id]??0)>=1)continue
+    const m=state.mechanisms.find(m=>m.id===e.id)
+    if(!alpineEntity(ctx,e,m,a,rain)&&m)fallback(e,m,{x,y,width,height})
+  }
+  if(a?.anchor){ctx.strokeStyle='#d6a859';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(a.anchor.x,a.anchor.y);ctx.quadraticCurveTo((a.anchor.x+p.x)/2-8,(a.anchor.y+p.y)/2+(a.ropeTaut?0:12),p.x,p.y+4);ctx.stroke()}
+  const torch=!rain&&!!state.cavern,walking=p.grounded&&Math.abs(p.velocityX)>8
+  const pose=a?.climbing?(a.hammerSeconds>0?'hero-hammer':`hero-climb-${Math.floor(t*3)%2}`)
+    :!p.grounded?(p.velocityY<0?'hero-jump':'hero-fall'):torch?(walking?`hero-torch-${Math.floor(t*6)%2}`:'hero-torch-idle'):walking?`hero-walk-${[0,1,2,1][Math.floor(t*8)%4]}`:'hero-idle'
+  ctx.save();ctx.translate(p.x,p.y+14);ctx.scale(state.cavern?.facing??(p.velocityX<0?-1:1),1)
+  alpineSprite(ctx,pose,-28.672,-(pose.includes('torch')||pose.includes('climb')||pose.includes('hammer')?494:484)*.112,57.344,57.344)
+  if(torch&&(state.cavern?.lampSeconds??0)>0&&!a?.climbing&&p.grounded){ctx.fillStyle='#ffd087';ctx.beginPath();ctx.moveTo(13,-37);ctx.quadraticCurveTo(9,-44,17,-54-Math.sin(t*19));ctx.quadraticCurveTo(23,-42,18,-37);ctx.fill()}
+  ctx.restore()
+  const storm=!!a?.storm,count=storm?130:rain?90:65
+  ctx.strokeStyle=storm?'#eef4f2aa':'#eef4f255';ctx.fillStyle='#eef4f2bb';ctx.lineWidth=rain?1:1.8
+  for(let i=0;i<count;i++){const px=x+((i*137.37+t*(storm?180:rain?-65:18))%width+width)%width,py=y+(i*97.13+t*(rain?360:storm?100:40))%height
+    if(rain||storm){ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px+(storm?18:-5),py+(rain?17:5));ctx.stroke()}else{ctx.beginPath();ctx.arc(px,py,.8+i%3*.45,0,Math.PI*2);ctx.fill()}}
+  if(torch){const glow=ctx.createRadialGradient(p.x+15,p.y-25,0,p.x+15,p.y-25,240);glow.addColorStop(.22,'#1f304300');glow.addColorStop(1,(state.cavern?.lampSeconds??0)>0?'#1f30431a':'#1f30434d');ctx.fillStyle=glow;ctx.fillRect(x,y,width,height)}
+  ctx.restore()
+}

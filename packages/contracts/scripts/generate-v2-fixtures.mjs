@@ -1,5 +1,5 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { CHANNELS, COMPONENTS, COMPONENT_KINDS, RULES_VERSION, ASSET_PACKS, TERRAIN_KINDS, DECORATION_KINDS, V2_LIMITS, componentDefaults, canonicalJson, canonicalHash, parseLevelV2 } from '../dist/index.js';
+import { LEVEL_THEMES, CHANNELS, COMPONENTS, COMPONENT_KINDS, RULES_VERSION, ASSET_PACKS, TERRAIN_KINDS, DECORATION_KINDS, V2_LIMITS, componentDefaults, canonicalJson, canonicalHash, parseLevelV2 } from '../dist/index.js';
 
 // Run explicitly after reviewing an intentional format change. Tests consume the
 // committed files and never rewrite expected values during a test run.
@@ -11,7 +11,7 @@ const document = {
   channels: [], entities: [], links: [],
 };
 // Historical catalogue identity remains fixed; new mechanics have additive fixtures.
-const additiveKinds = ['slope','slideZone','headlamp','lightSwarm','glowThread','sideCurrent','crumblingLedge','lowArch','fixedLamp', 'foldingBridge', 'compassBridge', 'ferryPlatform', 'tiltElevator', 'prismBridge'];
+const additiveKinds = ['rockfall', 'avalanche', 'blizzard', 'climbWall', 'piton', 'fallZone', 'slope','slideZone','headlamp','lightSwarm','glowThread','sideCurrent','crumblingLedge','lowArch','fixedLamp', 'foldingBridge', 'compassBridge', 'ferryPlatform', 'tiltElevator', 'prismBridge'];
 for (const [index, kind] of COMPONENT_KINDS.filter(kind => !additiveKinds.includes(kind)).entries()) {
   const definition = COMPONENTS[kind];
   const x = 2 + index % 7 * 12;
@@ -90,6 +90,7 @@ const schema = {
     links: { type: 'array', maxItems: V2_LIMITS.links, items: object({ id, from: id, output: { type: 'string', maxLength: 32 }, to: id, input: { type: 'string', maxLength: 32 } }) },
   }),
 };
+schema.properties.themeId = { enum: Object.keys(LEVEL_THEMES) };
 const folding = structuredClone(document);
 folding.title = 'Folding bridge contract fixture';
 folding.entities.push({ id: 'folding', kind: 'foldingBridge', definitionVersion: 1,
@@ -146,7 +147,20 @@ for (const [i, kind] of ['slope','slideZone','headlamp','lightSwarm','glowThread
 }
 cavern.channels = cavern.channels.filter(c => cavern.entities.some(e => e.binding === c.id));
 parseLevelV2(cavern, 'playable');
+const alpine = structuredClone(document);
+alpine.title = 'Reusable alpine mechanisms';
+alpine.assetPackId = 'alpine-gouache-v1';
+alpine.themeId = 'alpine-snow';
+for (const kind of ['rockfall', 'avalanche', 'blizzard', 'climbWall', 'piton', 'fallZone']) {
+  const d = COMPONENTS[kind], source = d.sources[0];
+  alpine.entities.push({ id: `alpine-${kind}`, kind, definitionVersion: 1,
+    x: 64, y: 0, width: d.width[2], height: d.height[2], rotation: 0,
+    parameters: componentDefaults(kind), binding: source ? `ch-${source}` : null,
+    activation: source ? { x: 63, y: 0, width: 4, height: 4 } : null, track: [] });
+}
+parseLevelV2(alpine, 'playable');
 const outputs = {
+  '../fixtures/v2/alpine.json': { document: alpine, canonical: canonicalJson(alpine), sha256: await canonicalHash(alpine) },
   '../fixtures/v2/glowworm.json': { document: cavern, canonical: canonicalJson(cavern), sha256: await canonicalHash(cavern) },
   '../fixtures/v2/canonical.json': [
     { title: '折纸 · 😀\n"Light"\u2028', enabled: true, value: 1000, unused: null },

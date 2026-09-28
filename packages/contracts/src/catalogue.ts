@@ -106,6 +106,12 @@ const definitions = {
   crumblingLedge: component('Cracking limestone ledge', 'hazard', { width: [1, 12, 3], parameters: { warningMs: integer('Cracking warning', 500, 3000, 1200, 'ms') } }),
   lowArch: component('Low limestone arch', 'hazard', { width: [2, 16, 5], height: [1, 12, 2] }),
   fixedLamp: component('Cave safety lamp', 'journey', { occupancy: 'region', terrain: 'any', parameters: { radius: integer('Safe light reach', 96, 480, 240, 'px') } }),
+  rockfall: component('Falling rock reach', 'hazard', { width: [1, 12, 3], height: [3, 64, 12], occupancy: 'region', terrain: 'any', parameters: { warningMs: integer('Pebble warning', 800, 4000, 1800, 'ms'), periodMs: integer('Repeat cycle', 4000, 20000, 8000, 'ms'), speed: integer('Fall speed', 80, 480, 240, 'px/s') } }),
+  avalanche: component('Avalanche chute', 'hazard', { width: [2, 16, 5], height: [4, 64, 20], occupancy: 'region', terrain: 'any', parameters: { warningMs: integer('Rumble warning', 1200, 5000, 2400, 'ms'), periodMs: integer('Repeat cycle', 8000, 30000, 16000, 'ms'), speed: integer('Snow front speed', 96, 480, 192, 'px/s') } }),
+  blizzard: component('Voice against the blizzard', 'hazard', { width: [2, 32, 8], height: [2, 64, 8], occupancy: 'region', terrain: 'any', sources: ['audioLevel'], parameters: { threshold: integer('Voice threshold', 100, 900, 400), force: integer('Wind strength', 100, 1600, 800, 'normalized'), blowsLeft: flag('Wind blows left', true), graceMs: integer('Breathing grace', 200, 2000, 900, 'ms') } }),
+  climbWall: component('Climbable rock wall', 'journey', { width: [1, 8, 2], height: [3, 64, 14], occupancy: 'region', terrain: 'any', parameters: { speed: integer('Climbing speed', 24, 120, 64, 'px/s') } }),
+  piton: component('Voice-set safety piton', 'mechanism', { occupancy: 'region', terrain: 'any', sources: ['audioPulse'], parameters: { ropeLength: integer('Safety rope length', 48, 240, 112, 'px') } }),
+  fallZone: component('Dangerous fall reach', 'hazard', { width: [1, 128, 24], height: [1, 64, 64], occupancy: 'region', terrain: 'any', parameters: { distance: integer('Fatal drop distance', 128, 640, 224, 'px') } }),
   quietCrystal: station('Quiet crystal', 'audioLevel', { threshold: integer('Quiet threshold', 0, 1000, 200), hysteresis: integer('Sound hysteresis', 10, 300, 100), dwellMs: integer('Quiet dwell', 100, 10000, 1000, 'ms'), latch }),
 } as const satisfies Readonly<Record<string, ComponentDefinition>>;
 export type ComponentKind = keyof typeof definitions;

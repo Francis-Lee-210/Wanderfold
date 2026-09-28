@@ -127,6 +127,7 @@ class LevelDocumentV2 {
   String get title => _json['title']! as String;
   String get rulesVersion => _json['rulesVersion']! as String;
   String get assetPackId => _json['assetPackId']! as String;
+  String? get themeId => _json['themeId'] as String?;
   Map<String, Object?> toJson() => _json;
   String get canonical => canonicalLevelJson(_json);
   String get contentHash => sha256.convert(utf8.encode(canonical)).toString();
@@ -257,6 +258,7 @@ List<LevelIssue> _validateLevelV2(
     'channels',
     'entities',
     'links',
+    if (value.containsKey('themeId')) 'themeId',
   ], r'$');
   if (value['schemaVersion'] != 2) {
     issue(r'$.schemaVersion', 'VERSION', 'Expected schemaVersion 2');
@@ -266,6 +268,16 @@ List<LevelIssue> _validateLevelV2(
   }
   if (!catalogue.assetPacks.contains(value['assetPackId'])) {
     issue(r'$.assetPackId', 'ASSET_PACK', 'Unknown asset pack');
+  }
+  if (value.containsKey('themeId') &&
+      (value['assetPackId'] != 'alpine-gouache-v1' ||
+          !const [
+            'alpine-rain',
+            'alpine-snow',
+            'alpine-storm',
+            'alpine-cliff',
+          ].contains(value['themeId']))) {
+    issue(r'$.themeId', 'THEME', 'Unknown theme or incompatible asset pack');
   }
   final title = value['title'];
   if (title is! String ||

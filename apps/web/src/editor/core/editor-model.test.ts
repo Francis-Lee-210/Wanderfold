@@ -406,3 +406,30 @@ describe('folding bridge authoring', () => {
     expect(canonicalJson(imported.getSnapshot().document)).toBe(before)
   })
 })
+
+describe('reusable alpine themes', () => {
+  it('persists an explicit theme as one undoable edit without changing geometry', () => {
+    const editor = model(), before = editor.getSnapshot().document
+    editor.setTheme('alpine-snow')
+    expect(editor.getSnapshot().document.themeId).toBe('alpine-snow')
+    expect(editor.getSnapshot().document.assetPackId).toBe('alpine-gouache-v1')
+    expect(editor.getSnapshot().document.terrain).toEqual(before.terrain)
+    expect(validateLevelV2(JSON.parse(canonicalJson(editor.getSnapshot().document)), 'draft')).toEqual([])
+    editor.undo(); expect(editor.getSnapshot().document).toEqual(before)
+    editor.redo(); expect(editor.getSnapshot().document.themeId).toBe('alpine-snow')
+    editor.setAssetPack('paper-theatre-v1'); expect(editor.getSnapshot().document).not.toHaveProperty('themeId')
+    editor.undo(); expect(editor.getSnapshot().document.themeId).toBe('alpine-snow')
+    editor.replace(createLevelV2()); expect(editor.getSnapshot().document).not.toHaveProperty('themeId')
+  })
+  it('imports every bounded vertical template with ordinary validation and restores the prior sheet', () => {
+    for(const zone of ['foothills','snowline','upper','cliff']) {
+      const template=JSON.parse(readFileSync(`public/levels/alpine-${zone}.region.json`,'utf8'))
+      expect(validateLevelV2(template, 'playable')).toEqual([])
+      const editor=model(), before=canonicalJson(editor.getSnapshot().document)
+      editor.replace(template)
+      expect(editor.getSnapshot().document.dimensions.height).toBe(64)
+      expect(canonicalJson(editor.getSnapshot().document)).toBe(canonicalJson(template))
+      editor.undo(); expect(canonicalJson(editor.getSnapshot().document)).toBe(before)
+    }
+  })
+})

@@ -1,8 +1,8 @@
 # Swaybound 5-2 雪山攀登制作指南 / Alpine Ascent Production Guide
 
-> **状态 / Status:** 第 2 步选图已完成；用户确认全部采用当前方向，C01-B 与其余 11 组参考构成已冻结美术基线，C01-A 保留对照。正式资产、运行时、地图和真机验收尚未完成。 / Step 2 selection is complete: the user accepted all current directions. C01-B and the 11 other reference groups form the frozen art baseline; C01-A remains a comparison. Production assets, runtime, maps and device acceptance are not complete.
+> **状态 / Status:** 第 3 步已交付独立测试版本：正式资产、六区路线、新机制、两段演出和编辑器主题已实现。自动检查与实际渲染证据见 [制作记录](ALPINE_PRODUCTION_WORKLOG.md)，入口见 [测试交接](ALPINE_PLAYTEST.md)。等待用户真机测试与修改；尚未接入第五章。 / Step 3 is delivered as an isolated inspection build with production assets, six regions, mechanics, both scenes and editor themes. See the worklog and playtest handoff for evidence and entry points. User device testing/revisions and Chapter 5 integration remain pending.
 >
-> **日期 / Date:** 2026-09-29 · v1
+> **日期 / Date:** 2026-09-29 · v2 production handoff
 >
 > **关联 / Tracking:** [Issue #55 — feat(campaign): add Mount Cook-inspired alpine ascent stage 5-2](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/issues/55)
 >
@@ -27,9 +27,9 @@
 | 制作建议 / Production proposal | 执行方案、控制映射、状态、配色、目录等可在原型和选图后调整。 / Proposed controls, states, palette, structure and paths may change through prototyping and selection. |
 | 待验证 / To validate | 参数、可玩性、输入可靠性和性能未实测，不能写成已通过。 / Tuning, traversal, input reliability and performance remain unmeasured. |
 
-**中文：** 本文保留中英文直到本关整体验收。5-1 的勾选、测试数量、时长和设备反馈不复制为 5-2 的完成证据。Issue #55 的编号与标题来自本次会话；本轮没有重新读取其远程正文/评论或修改 Issue，进入实现前仍需完整核对并记录冲突。历史 MVP 的 V1-only、美术 TBD 与早期功能排除不代表当前后续关卡范围。
+**中文：** 本文保留中英文直到本关整体验收。5-1 的勾选、测试数量、时长和设备反馈不复制为 5-2 的完成证据。制作开始时已读取 Issue #55 全文与评论；按用户后续要求，先独立测试再接入章节。未修改远程 Issue。历史 MVP 的 V1-only、美术 TBD 与早期功能排除不代表当前后续关卡范围。
 
-**English:** Keep both languages until this stage's acceptance. Do not inherit 5-1's checkmarks, test counts, timings or device approval as 5-2 evidence. Issue identity comes from this conversation; its remote body/comments were not reread or changed for this draft and must be checked before implementation. Historical V1-only/TBD-art MVP scope does not describe this later stage.
+**English:** Keep both languages until this stage's acceptance. Do not inherit 5-1's checkmarks, test counts, timings or device approval as 5-2 evidence. Issue #55 and its comments were read at production kickoff. The later user instruction requires isolated testing before chapter integration; the remote Issue was not changed. Historical V1-only/TBD-art MVP scope does not describe this later stage.
 
 ### 1.2 两处工作解释 / Two working interpretations
 
@@ -40,21 +40,21 @@
 
 | 用户步骤 / Step | 执行者工作 / Agent work | 用户参与与交付门槛 / User involvement and gate | 当前状态 / Current state |
 | --- | --- | --- | --- |
-| 1 · Guide | 整理本文件、需求追踪、机制复用和未决项。 / Prepare this guide, trace requirements and identify reuse/open decisions. | 核对核心设计与工作解释。 / Review core design and interpretations. | 已起草，待审阅 / Drafted, awaiting review |
+| 1 · Guide | 整理本文件、需求追踪、机制复用和未决项。 / Prepare this guide, trace requirements and identify reuse/open decisions. | 核对核心设计与工作解释。 / Review core design and interpretations. | 已用作选图与制作基线 / Used as the concept and production baseline |
 | 2 · 概念美术 / Concepts | 生成可比较的场景、同一主角的登山装束、NPC、地形与机制概念。 / Generate comparable scenes, alpine hero adaptations, NPC, terrain and mechanics. | 用户选图、提出调整，记录风格与角色基线。 / User selects and refines the art baseline. | 已完成；当前方向全部选定，基线已冻结 / Complete; all current directions selected and baseline frozen |
-| 3 · 完整制作 / Full production | 按已选方向制作全部正式资产与完整可玩 5-2，包含新机制、演出、音景、保存与检查。 / Produce all assets and the complete stage, including mechanics, scenes, audio, persistence and checks. | 选图和核心需求清楚后连续推进；只对实质设计变更补充决定。 / Proceed continuously after selection; ask only about material design changes. | 未开始 / Not started |
-| 4 · 整关测试与优化 / Whole-stage iteration | 交付完整版本，复现反馈、修复并回归，保留版本与证据。 / Deliver the full build, reproduce feedback, fix and retest with evidence. | 用户试玩完整路线与两段演出，最终接受明确版本。 / User tests the route and both scenes, then accepts a specific build. | 未开始 / Not started |
+| 3 · 完整制作 / Full production | 按已选方向制作全部正式资产与完整可玩 5-2，包含新机制、演出、音景、保存与检查。 / Produce all assets and the complete stage, including mechanics, scenes, audio, persistence and checks. | 选图和核心需求清楚后连续推进；只对实质设计变更补充决定。 / Proceed continuously after selection; ask only about material design changes. | 已实现，见测试交接；等待用户验收 / Implemented; see handoff, awaiting user acceptance |
+| 4 · 整关测试与优化 / Whole-stage iteration | 交付完整版本，复现反馈、修复并回归，保留版本与证据。 / Deliver the full build, reproduce feedback, fix and retest with evidence. | 用户试玩完整路线与两段演出，最终接受明确版本。 / User tests the route and both scenes, then accepts a specific build. | 等待用户测试与反馈 / Awaiting user testing and feedback |
 
-**中文：** 高风险验证是第 3 步的内部工作：先验证持续声音与风雪、真实竖向路线、攀爬与安全绳，再铺开全部资产和地图。不为每个普通原型新增用户签字关口；也不把只含开头的演示当作整关交付。当前已交付 guide 与概念图册，完整制作保持未开始。遵循通用指南的本地制作与少量已检查里程碑提交规则；本轮不提交，远程 push、PR、merge 和 Issue 写入不由本文自动授权。
+**中文：** 高风险验证是第 3 步的内部工作：先验证持续声音与风雪、真实竖向路线、攀爬与安全绳，再铺开全部资产和地图。不为每个普通原型新增用户签字关口；也不把只含开头的演示当作整关交付。当前已交付 guide、概念图册与独立整关测试版本。遵循用户授权，只保留少量已检查的本地里程碑提交；不 push、PR、merge 或写入 Issue。用户验收前不接入第五章。
 
-**English:** Risk validation belongs inside step 3: prove sustained sound/storms, vertical traversal and climbing/rope behaviour before scaling production. Do not add routine approval gates or substitute an opening demo for the complete stage. The guide and concept gallery are available; full production remains unstarted. Follow the shared local-work/milestone-commit policy, with no commit in this turn and no remote operation authorised merely by this document.
+**English:** Risk validation belongs inside step 3: prove sustained sound/storms, vertical traversal and climbing/rope behaviour before scaling production. Do not add routine approval gates or substitute an opening demo for the complete stage. The guide, concept gallery and isolated whole-stage build are available. Keep only a few checked local milestone commits under the user’s authorisation. No push, PR, merge or Issue write; chapter integration follows user acceptance.
 
 ## 2. 设计卡与已确认目标 / Brief and confirmed requirements
 
 | 项目 / Item | 制作基线 / Baseline |
 | --- | --- |
 | 关卡 / Stage | 第五章 5-2，一个正式离线关卡，接在 5-1 后。 / One official offline Chapter 5 stage after 5-1. |
-| 内容身份 / Identity | 候选稳定 ID 与 theme slug：`alpine-ascent`；正式名称和注册值在制作基线确定，当前未加入合同或资源。 / Proposed stable ID/theme slug: `alpine-ascent`; not yet registered. |
+| 内容身份 / Identity | 官方内容 ID：`alpine-ascent`；资产包：`alpine-gouache-v1`；主题：`alpine-rain` / `alpine-snow` / `alpine-storm` / `alpine-cliff`。 / Official stage ID, asset pack and four registered reusable themes. |
 | 核心路径 / Traversal | 整体净进度向上，局部允许左右折返、断桥跳跃和短下降；高处与低处是实际可玩坐标。 / Net upward progression with local traverses, gaps and short descents; elevation is real geometry. |
 | 画幅 / View | 工作解释：沿用横屏与二维侧视，改变推进方向及镜头；没有要求竖屏、俯视或旋转世界重力。 / Working interpretation: retain landscape and side view while changing route/camera direction. |
 | 画风 / Style | 与 5-1 一致的水粉绘本媒介、笔触、纸感与层次。 / Preserve 5-1's gouache medium, brush scale, paper texture and hierarchy. |
@@ -69,9 +69,9 @@
 
 ## 3. 竖向路线与六个分区 / Vertical route and six regions
 
-**中文：** R01–R06 是本文件的叙事与验收标识，尚不是 schema 字段或实际资源文件。路线必须让玩家持续感到山脚远离、雪线升高、山顶接近，而不是给长横向关卡更换雪山背景。横向桥梁解决局部峡谷，完成后继续升高。
+**中文：** R01–R06 是叙事与验收标识；实现映射为 foothills、snowline、camp、upper、cliff、summit 六份普通有界 V2 地图，由独立清单串联。路线必须让玩家持续感到山脚远离、雪线升高、山顶接近，而不是给长横向关卡更换雪山背景。横向桥梁解决局部峡谷，完成后继续升高。
 
-**English:** R01–R06 are narrative/acceptance labels, not schema fields or existing files. Real elevation, receding foothills and approaching summit must communicate ascent. Horizontal bridges solve local ravines before the route gains further height.
+**English:** R01–R06 remain narrative/acceptance labels. The implementation sequences six ordinary bounded V2 maps: foothills, snowline, camp, upper, cliff and summit. Real elevation, receding foothills and approaching summit must communicate ascent. Horizontal bridges solve local ravines before the route gains further height.
 
 | 分区 / Region | 路线与教学 / Route and teaching | 表现与出口 / Presentation and exit |
 | --- | --- | --- |
@@ -392,7 +392,7 @@ Evaluate recovery after foothill teaching, at the snowline, around camp, before 
 | 洞穴短声检测、原生采集与音景调度。 / Cave pulse detection, capture and audio coordination. | 风雪下持续声音、短声/持续状态分发、新音景回灌与硬件失效处理。 / Sustained detection, explicit routing, storm feedback rejection and capture-failure handling. |
 | 5-1 `SectionedRun` 与观景船的编排、恢复经验。 / Cave stage/scene lifecycle experience. | 本关区域与营地/日出的独立状态；共享必要生命周期，不复制船状态或假定现有清单通用。 / Alpine regions and camp/sunrise states with deliberate shared lifecycle extraction. |
 | 共享水粉地形基础与主题元数据。 / Shared gouache terrain and theme metadata. | 显式注册雪山主题、表面/填充/陷阱能力与两端所需导出；不能靠“含头灯”推断画风。 / Explicit alpine identity, terrain/hazard capabilities and required exports, without headlamp-based inference. |
-| 现有章节、菜单、设置与检查点继续。 / Existing campaign, menus, preferences and continuation. | 5-2 入口、5-1 后解锁、唯一结算、新恢复状态及旧记录兼容。 / Stage entry, unlocking, once-only completion and compatible recovery. |
+| 现有章节、菜单、设置与检查点继续。 / Existing campaign, menus, preferences and continuation. | 独立 5-2 测试入口、唯一结算及恢复；5-1 后解锁与章节卡片留待验收后。 / Isolated entry, once-only completion and recovery; unlocking and chapter cards follow acceptance. |
 
 ### 10.2 ADR 与地图约束 / ADR and map constraints
 
@@ -420,7 +420,7 @@ First evaluate ordinary bounded V2 submaps. If composition/taller regions are ne
 
 ### 10.4 目录、资源与来源 / Paths, resources and provenance
 
-以下是制作目录规划；guide 与 `art/alpine-ascent/p1/` 概念包已创建，production 和应用资产目录尚未创建。`alpine-ascent` 尚未注册为运行时主题。 / Planned layout: the guide and P1 concept package exist; production and application asset directories do not. The slug is not registered as a runtime theme.
+下列目录已落地；正式源图、导出清单、来源记录和两端资源已检查。主题与普通有界分区决策见 [ADR 0004](adr/0004-alpine-ascent-and-reusable-themes.md)。 / These production paths now exist and their exports/provenance are checked. ADR 0004 records explicit themes and bounded region composition.
 
 ```text
 docs/SWAYBOUND_CHAPTER_5_LEVEL_2_GUIDE.md
@@ -432,9 +432,11 @@ art/alpine-ascent/production/masters/
 art/alpine-ascent/production/prompts/
 art/alpine-ascent/production/manifest.json
 art/alpine-ascent/production/README.md
-apps/mobile/assets/art/alpine-ascent/
-apps/web/public/art/alpine-ascent/
-docs/evidence/<date>-alpine-ascent/
+apps/mobile/assets/art/alpine/
+apps/web/public/art/alpine/
+apps/mobile/assets/levels/alpine-ascent.stage.json
+apps/mobile/lib/alpine_main.dart
+docs/evidence/2026-09-29-alpine/
 ```
 
 **中文：** 每项资产记录语义 ID、版本、用途/状态、参考图角色、工具与已知模型、日期、完整提示词、原始输出、后处理、来源许可、像素/逻辑尺寸、锚点、透明/发光层、导出校验和使用范围。模型未报告就写未提供，不猜测。原图、概念与正式导出分离，只有本关所需资源随运行加载；保留 5-1 已选资产及记录。
@@ -482,30 +484,24 @@ docs/evidence/<date>-alpine-ascent/
 
 ### 12.2 实现阶段命令 / Commands for implementation
 
-**中文：** 以下沿用仓库与应用指南，是将来实现阶段的验证命令；本轮文档编写没有运行它们。先准备现有工具链与依赖，使用实际 `SWAYBOUND_FLUTTER_SDK` / `SWAYBOUND_NODE_BIN` 配置，不新增依赖来验证 Markdown。
+**中文：** 第 3 步已运行下列检查，精确工具链、结果与未验证项见 [制作记录](ALPINE_PRODUCTION_WORKLOG.md)。本地 SDK 位于 `/Users/rione1/flutter`，需设置 `SWAYBOUND_FLUTTER_SDK`；Node 配置同记录。真机启动由用户执行。
 
-**English:** These repository/application commands are for later implementation and were not run for this guide. Use the prepared pinned toolchain and actual SDK configuration; Markdown validation needs no new dependencies.
+**English:** These checks were run for production; the worklog records exact toolchain overrides, results and omissions. Device launch remains with the user.
 
 ```bash
-# Repository root: relevant complete suites before handing over the stage
 bash scripts/node-tool.sh npm run check
 bash scripts/node-tool.sh npm run test:desktop-playtest --workspace @journalocracy/web
 bash scripts/flutter-tool.sh analyze --no-pub
 bash scripts/flutter-tool.sh test --no-pub
-
-# Focused checks according to the implemented change
-bash scripts/node-tool.sh npm run test --workspace @journalocracy/contracts
-bash scripts/flutter-tool.sh test --no-pub test/campaign
-
-# Normal iOS entry, using the existing local signing configuration
-bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
+bash scripts/alpine/build-preview.sh
+bash scripts/flutter-tool.sh build ios --profile --no-codesign --no-pub --target lib/alpine_main.dart
 ```
 
-**中文：** 新增机制、地图与美术导出必须有对应专项检查和真实路线；旧 `check:art`、洞穴脚本和历史重放不自动覆盖 5-2。实现后把实际新命令、结果与未运行项写入证据。若触及 API、工具链或锁文件，再按对应 README 与维护规范验证；不为本次纯文档变更声称应用验证通过。
-
-**English:** New mechanics/maps/art need dedicated checks and actual traversal coverage. Existing art/cave/replay checks do not automatically cover 5-2. Record new commands and omissions after implementation, adding API/toolchain checks only when affected. This document change establishes no application pass.
+新资产、地图、音频复现检查已纳入 `check:alpine`；专项路线测试经过真实固定步长物理。截图测试设置演出状态以核对构图，不能代替路线测试、浏览器试玩或真机性能证据。 / `check:alpine` verifies art, maps and audio. Route tests traverse production fixed-step physics. Staged painter captures verify composition, not traversal, browser interaction or device performance.
 
 ### 12.3 整关完成清单 / Definition of done
+
+以下仍作为用户最终验收清单；实现与自动验证状态单独记录在制作记录中。正式章节入口按用户要求延后。 / Keep these as final user acceptance items; the worklog records implemented and automated evidence separately. Campaign entry is intentionally deferred.
 
 - [x] 用户选定主角登山装束与场景方向，菱形兜帽身份和 5-1 水粉绘本风格一致。 / Alpine outfit and references are selected and preserve the diamond-hood identity/style. — 2026-09-29: “全部采用当前方向”; see the P1 selection record.
 - [ ] 无雪雨岩山脚、积雪山腰、帐篷营地、上部攀登、峭壁与日出六段全部可从正式入口体验。 / All six regions work from the normal entry.
@@ -540,12 +536,12 @@ bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
 
 | 未决项 / Item | 解决阶段与方法 / Resolution |
 | --- | --- |
-| 正式名称、内容/theme/asset pack ID / Final identities | 第 3 步基线核对已有注册与保存身份后确定；当前 slug 为建议。 / Resolve against registered IDs/save identity at production baseline. |
+| 正式名称、内容/theme/asset pack ID / Final identities | 已实现：`alpine-ascent`、`alpine-gouache-v1` 与四个 `alpine-*` theme。 / Resolved in contracts and the isolated stage manifest. |
 | 装束、配色、NPC 母版、演出镜头 / Art and framing | 已解决：2026-09-29 当前方向全部选定，保持菱形兜帽与已选基线。 / Resolved: all current directions selected on 2026-09-29; preserve hood identity and baseline. |
-| 攀爬进入/退出、上下控制与停握 / Climbing controls | 第 3 步最小片段验证并记录；核心映射有多种明显不同体验时简短确认。 / Validate a minimal slice; resolve materially different control choices with the user. |
+| 攀爬进入/退出、上下控制与停握 / Climbing controls | 已实现独立 Up/Down 意图、接触入墙与支撑面翻越，等待真机手感反馈。 / Separate Up/Down intent, contact entry and supported mantles implemented; device feel pending. |
 | 火把在双手攀爬时如何收纳 / Torch during climbing | 第 2 步动作示意与第 3 步接触/照明原型共同确定。 / Resolve through poses and runtime contact/lighting. |
 | 高坠阈值、风力、声音阈值/缓冲、火把时长、钉距/绳长 / Tuning | 专项原型和真实路线记录；不从概念图或旧关卡常量直接认定。 / Measure risk slices/routes rather than treating art or old constants as proof. |
-| 地图边界、分区文件与保存版本 / Composition/save version | 第 3 步先评估有界 V2，必要时提出明确 ADR 与兼容设计。 / Evaluate bounded V2 first, with explicit ADR/compatibility work if needed. |
+| 地图边界、分区文件与保存版本 / Composition/save version | 已解决：四份 32×64 攀登地图、两份 32×18 演出地图、带 hash 的独立清单与恢复记录；见 ADR 0004。 / Resolved: four 32×64 traversal maps, two 32×18 scene maps, hashed manifest and isolated recovery; ADR 0004. |
 | 检查点数量、难度、路线/演出时长 / Pacing and checkpoints | 完整路线计时与用户试玩；不以空走路或强制等待凑时长。 / Full-route timing and playtesting without padding. |
 | iPhone/Android 型号、性能与最终范围 / Devices/performance | 交付前记录目标，验收时记录实际设备、结果与保留限制。 / Specify targets before handoff and actual evidence at acceptance. |
 
@@ -569,6 +565,6 @@ bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
 - [水粉规范 / Style bible](../art/glowworm-cavern/p1/STYLE_BIBLE_v1.md) · [已选角色与风格 / Selections](../art/glowworm-cavern/p1/SELECTION.md)：媒介与主角身份依据，不是雪山概念已获批准。 / Style/identity evidence, not alpine approval.
 - [Mobile README](../apps/mobile/README.md) · [Web README](../apps/web/README.md) · [主题地形方案 / Terrain themes](SWAYBOUND_TERRAIN_THEMES.md)：当前入口、工具与能力边界。 / Current entry, tooling and support boundaries.
 - [领域术语 / Domain language](../CONTEXT.md) · [贡献规范 / Contribution rules](../CONTRIBUTING.md) · [维护说明 / Maintenance](FOUNDATION_MAINTENANCE_NOTES.md)：术语、版本、生成物与验证要求。 / Terminology, versioning, generated files and verification.
-- [洞穴机制 / Cave mechanics](../apps/mobile/lib/gameplay/glowworm/cavern_mechanics.dart) · [声音特征 / Sound features](../apps/mobile/lib/gameplay/glowworm/cavern_sound_features.dart) · [分区生命周期 / Section lifecycle](../apps/mobile/lib/gameplay/glowworm/sectioned_run.dart)：可复用代码入口；雪山行为尚未实现。 / Reuse entry points; alpine behaviour is not implemented.
+- [洞穴机制 / Cave mechanics](../apps/mobile/lib/gameplay/glowworm/cavern_mechanics.dart) · [声音特征 / Sound features](../apps/mobile/lib/gameplay/glowworm/cavern_sound_features.dart) · [分区生命周期 / Section lifecycle](../apps/mobile/lib/gameplay/glowworm/sectioned_run.dart)：复用的输入与生命周期基础；新增行为见 [Alpine mechanics](../apps/mobile/lib/gameplay/alpine/alpine_mechanics.dart)。 / Reused input/lifecycle foundations; see Alpine mechanics for the implemented extension.
 
-**本轮状态 / This revision:** 概念包已生成：13 张当前图板、4 张修订历史、完整提示词、来源清单与本地图册；用户已确认全部当前方向，美术基线已冻结，第 2 步完成。正式美术、应用代码、地图与运行时测试尚未交付。图片、文档和链接检查不等于应用测试或用户验收。 / The concept package now includes 13 current boards, 4 earlier revisions, full prompts, provenance and a local gallery. The user selected all current directions; the art baseline is frozen and step 2 is complete. Production art, application changes, maps and runtime tests remain pending. Image/document validation is not application or user acceptance.
+**本轮状态 / This revision:** 选图基线保持冻结。已生成并导出 13 张正式母图、47 个命名帧和 3 段原创音景；六区完整路线、营地/登顶演出、保存与编辑器主题已实现。自动检查、实际画面和未验证项见 [制作记录](ALPINE_PRODUCTION_WORKLOG.md)。现在进入用户测试与优化，最终美术一致性、真机输入和性能仍待验收；用户接受后再接入第五章。 / The selected art baseline stays frozen. Production includes 13 masters, 47 named frames, three original sound beds, six regions, camp/summit scenes, recovery and reusable editor themes. See the worklog for automated/visual evidence and omissions. User testing and revision now follow; final aesthetic fidelity, native input and performance remain acceptance work. Chapter integration follows user sign-off.

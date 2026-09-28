@@ -144,3 +144,11 @@ use. `async-state.ts` scopes completions to the mounted account/query lifetime.
 account/draft-scoped tab storage for explicit uncertain retries. Public version
 links use ordinary navigation; the map preview shares the existing tile renderer.
 No additional runtime or test dependency was introduced.
+
+## Reusable alpine themes (Issue #55)
+
+The palette's **Theme** selector offers Alpine rain, snow, storm and cliff. A selection persists `themeId` and `alpine-gouache-v1` as one undoable edit. **Open vertical example** replaces the current sheet as an undoable transaction; if the map changes while the fetch is pending, the result is discarded. Import/export, local drafts and desktop playtesting retain the theme and bounded 32×64 templates.
+
+Rockfall, avalanche, blizzard, climb wall, piton and high-fall regions are ordinary catalogue components. Their positions, bounds and parameters—not theme selection—control physics. W/S or Up/Down climbs; Space remains jump. Short-sound and sustained-sound author controls feed the shared Dart engine. Existing components retain fallback artwork when themes change. Official camp/sunrise scenes are deliberately absent from the palette and templates.
+
+The published-map/API support gate is unchanged. Local theme support does not promise remote publication or mobile snapshot support through an unverified service. See [Alpine playtest handoff](../../docs/ALPINE_PLAYTEST.md).

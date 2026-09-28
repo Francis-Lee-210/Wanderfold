@@ -3,23 +3,27 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart';
 
+import '../../presentation/paper_atlas.dart';
+
 /// A production atlas keeps original generated pixels and named logical frames.
 /// Collision never uses these source rectangles or their alpha bounds.
 class GouacheAssets {
   GouacheAssets._(this.manifest, this.images);
   final Map<String, dynamic> manifest;
   final Map<String, ui.Image> images;
-  static Future<GouacheAssets> load({AssetBundle? bundle}) async {
+  final fallbackAtlas = PaperAtlas();
+  static Future<GouacheAssets> load({
+    AssetBundle? bundle,
+    String root = 'assets/art/glowworm',
+  }) async {
     final assets = bundle ?? rootBundle;
     final manifest = jsonDecode(
-      await assets.loadString('assets/art/glowworm/manifest.json'),
+      await assets.loadString('$root/manifest.json'),
     ) as Map<String, dynamic>;
     final images = <String, ui.Image>{};
     try {
       for (final entry in (manifest['files'] as Map<String, dynamic>).entries) {
-        final bytes = await assets.load(
-          'assets/art/glowworm/${entry.value['file']}',
-        );
+        final bytes = await assets.load('$root/${entry.value['file']}');
         final codec = await ui.instantiateImageCodec(
           bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes),
         );
@@ -67,6 +71,7 @@ class GouacheAssets {
   }
 
   void dispose() {
+    fallbackAtlas.dispose();
     for (final image in images.values) {
       image.dispose();
     }

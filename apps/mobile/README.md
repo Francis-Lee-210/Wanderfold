@@ -176,3 +176,15 @@ definitions. It does not import the wider official regions. `node scripts/glowwo
 the official `.region.json` maps and manifest after building contracts. Their
 official-only cap is 512×48 cells, 128 entities and 786432 canonical bytes; public
 V2 limits remain unchanged. Historical small maps live in test fixtures.
+
+## Chapter 5-2: Alpine Ascent inspection
+
+Issue #55 is intentionally **not registered in Chapter 5** until user testing and revisions are accepted. Its separate entry uses normal HUD, menus and preferences, with checkpoint storage isolated from the journey:
+
+```sh
+flutter run --profile --target lib/alpine_main.dart -d <device-id>
+```
+
+The six-region stage climbs upward through rain, snow, camp, avalanche/blizzard, protected cliff and sunrise. Up/Down buttons (or W/S) operate climbing; a short sound sets the nearby piton. Ground movement and jumping keep the existing controls. Native builds use real microphone/motion input; only the Web author entry exposes equivalents.
+
+See [Alpine playtest handoff](../../docs/ALPINE_PLAYTEST.md) for the build commands, section inspection, known evidence boundaries and manual scenarios. Shared mechanics remain in the deterministic Dart simulation. The camp and summit scenes belong only to the bundled stage, while the four alpine themes and their ordinary V2 components can be authored and played in the Web editor.
