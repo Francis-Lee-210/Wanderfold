@@ -39,75 +39,47 @@ class GouacheScenery {
     );
   }
 
-  void ceiling({required bool colony, required bool scenic}) {
-    final stride = scenic ? 185 : 155;
+  void ceiling({required bool colony, required double roof}) {
+    // An opaque connected roof remains solid when jumping raises the camera.
+    final band = Rect.fromLTRB(view.left - 1, 0, view.right + 1, roof + 16);
+    canvas.save();
+    canvas.clipRect(band);
+    canvas.drawRect(band, Paint()..color = const Color(0xff172d3a));
+    for (var y = (view.top / 128).floor() * 128.0; y < roof + 16; y += 128) {
+      for (
+        var x = (view.left / 240).floor() * 240.0;
+        x < view.right;
+        x += 240
+      ) {
+        sprite('cave-fill', Rect.fromLTWH(x, y, 241, 129));
+      }
+    }
+    canvas.restore();
+    const stride = 140;
     for (
       var i = (view.left / stride).floor() - 2;
       i * stride < view.right + 200;
       i++
     ) {
-      final x = i * stride + noise(i) * 65;
-      final width = 80 + noise(i + 5) * 160;
-      final height = 65 + noise(i + 13) * (scenic ? 210 : 100);
-      final bottom = (scenic ? 570 : 603) + noise(i + 29) * 38;
-      // A varied rock canopy anchored to the cave, never to the screen top.
-      canvas.save();
-      if (i.isOdd) {
-        canvas.translate(2 * x + width, 0);
-        canvas.scale(-1, 1);
-      }
-      sprite(
-        'stalactite',
-        Rect.fromLTWH(x, bottom - height, width, height),
-        opacity: scenic ? .55 : .7,
-      );
-      canvas.restore();
+      final x = i * stride + noise(i) * 35;
+      final width = 145 + noise(i + 5) * 65;
+      final height = 62 + noise(i + 13) * 68;
+      sprite('stalactite', Rect.fromLTWH(x, roof - 22, width, height));
       if (colony && i % 3 != 0) {
-        final patch = Offset(x + width * .45, bottom - 10);
-        final size = 16 + noise(i + 47) * 25;
-        sprite(
-          'larvae',
-          Rect.fromCenter(center: patch, width: size, height: size * .7),
-          opacity: .55,
-        );
-        halo(patch, 40 + size, teal, scenic ? .13 : .035);
+        // Stationary larvae are pinpoints, much smaller than flying guides.
+        for (var j = 0; j < 9; j++) {
+          final at = Offset(
+            x + width * (.24 + noise(i * 13 + j) * .35),
+            roof + 6 + noise(i * 17 + j) * 22,
+          );
+          halo(at, 3, teal, .16);
+          canvas.drawCircle(
+            at,
+            .7 + noise(i + j) * .35,
+            Paint()..color = const Color(0xffb6e7dc),
+          );
+        }
       }
-    }
-  }
-
-  void landmarks() {
-    for (
-      var i = (view.left / 235).floor() - 1;
-      i * 235 < view.right + 200;
-      i++
-    ) {
-      final x = i * 235 + noise(i) * 100;
-      final h = 65 + noise(i + 7) * 115;
-      final bottom = 753 - noise(i + 19) * 30;
-      canvas.save();
-      if (i.isOdd) {
-        canvas.translate(x * 2 + 150, 0);
-        canvas.scale(-1, 1);
-      }
-      sprite(
-        i % 4 == 0 ? 'arch' : 'rock-mouth',
-        Rect.fromLTWH(x, bottom - h, 95 + h * .35, h),
-        opacity: .2 + noise(i + 3) * .12,
-      );
-      canvas.restore();
-      // Faint mineral seams and scattered specks pass the player even when
-      // the lamp is dark; they do not reveal the whole hazard layout.
-      final seam = Path()
-        ..moveTo(x + 30, bottom - h)
-        ..lineTo(x + 44, bottom - h * .5)
-        ..lineTo(x + 36, bottom);
-      canvas.drawPath(
-        seam,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.2
-          ..color = teal.withValues(alpha: .09),
-      );
     }
   }
 
@@ -175,10 +147,6 @@ class GouacheScenery {
       }
     }
 
-    // Distant shore islands give scale without translucent, floating arches.
-    for (final x in [2380.0, 3260.0]) {
-      sprite('rock-mouth', Rect.fromLTWH(x, 713, 110, 78), opacity: .72);
-    }
     for (final fall in [(2640.0, 21.0), (3140.0, 43.0)]) {
       waterfall(fall.$1, fall.$2, density);
     }
@@ -215,7 +183,7 @@ class GouacheScenery {
     canvas.clipPath(bands);
     canvas.translate(0, 1590);
     canvas.scale(1, -1);
-    sprite('boat', Rect.fromLTWH(boatX - 90, 758, 180, 42), opacity: .22);
+    sprite('boat', Rect.fromLTWH(boatX - 90, 758, 180, 34), opacity: .22);
     canvas.restore();
     for (var i = 0; i < 14; i++) {
       final x = boatX - 90 - i * 6.0;
@@ -229,7 +197,10 @@ class GouacheScenery {
     }
     // Near pillars briefly frame reveals, with large gaps around the boat.
     for (final x in [2340.0, 2890.0, 3360.0]) {
-      sprite('stalactite', Rect.fromLTWH(x, 410, 70, 250), opacity: .85);
+      sprite(
+        'stalactite',
+        Rect.fromLTWH(x, view.top - 90, 70, 660 - view.top + 90),
+      );
     }
   }
 

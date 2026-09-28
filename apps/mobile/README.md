@@ -146,6 +146,11 @@ from the ordinary campaign/release route. Light footprints themselves now pass
 through terrain and low arches without tile-shaped shadows.
 The pause menu's **Copy test report** includes frame timings, stage identity and
 whether inspection lighting was active.
+The latest [cave-review revision](../../docs/evidence/2026-09-28-glowworm-cave-review/README.md)
+connects the cave roof, uses hanging stalactites for slide passages, removes
+lateral currents while retaining their assets, and redraws the ferry. **The mirror
+alcove** now has a required light bridge between level banks: stand on its gold
+mark, rotate like a steering wheel to align the beam, hold briefly, then cross.
 The official campaign remains `lib/main.dart`; the older P2 prototype remains
 `lib/glowworm_p2_main.dart`. Do not use P2 evidence as production acceptance.
 

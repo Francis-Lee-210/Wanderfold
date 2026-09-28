@@ -59,8 +59,8 @@
 | --- | --- | --- | --- |
 | S1 牧场与洞口 / Pasture to cave | 山脚羊群 → 多层爬升 → 山脊俯瞰 → 滑铲坑洞 → 折叠桥 → 罗盘桥。远山、谷地与镜头上移体现真实高度。 / Sheep below, layered ascent, ridge outlook, slide gaps, folding bridge and compass bridge. Valley parallax and vertical camera travel communicate altitude. | 约 3 分钟 / About 3 min | 山脊 CP1；洞口固定灯 CP2 / Ridge CP1; entrance lamp CP2 |
 | S2 进入黑暗 / Entering darkness | 在安全灯下学习声音点灯，再处理短小落差；前方由暗到隐约可见。 / Learn voice lighting at a safe lamp, then negotiate small drops and limited visibility. | 约 1.5 分钟 / About 1.5 min | 第一处近距离群落 CP3 / First close colony CP3 |
-| S3 丝线与水 / Threads and water | 先单独展示悬丝、光群引路、侧向水流，再轻度组合。 / Introduce threads, guided light and lateral water individually before combining them. | 约 2 分钟 / About 2 min | 安全岩台 CP4 / Safe ledge CP4 |
-| S4 深处探索 / Deeper exploration | 低岩拱、开裂岩台与已有危险形成两两组合；从 CP4 附近进入可选镜面岔路并返回。 / Pair low arches and cracking ledges with learned hazards; the optional mirror detour begins near CP4 and returns. | 主路约 2 分钟；岔路另计 / About 2 min main route; detour recorded separately | 最终挑战前 CP5 / CP5 before the final challenge |
+| S3 丝线与水 / Threads and water | 先展示悬丝、光群引路与岩岸缺口，再轻度组合；侧向水流已按复验反馈移除。 / Introduce threads, guided light and broken rock banks before combining them; lateral currents were removed after review. | 约 2 分钟 / About 2 min | 安全岩台 CP4 / Safe ledge CP4 |
+| S4 深处探索 / Deeper exploration | 大型垂下钟乳石、开裂岩台与已有危险形成两两组合；CP4 后通过平地镜面光桥跨沟。 / Pair giant hanging stalactites and cracking ledges with learned hazards; cross the level-ground prism bridge after CP4. | 主路约 2 分钟 / About 2 min main route | 最终挑战前 CP5 / CP5 before the final challenge |
 | S5 最后挑战 / Final challenge | 用已教过的滑行、观察与光群完成最后一组陷阱，不再突然增加新规则。 / Combine learned movement, observation and guided light without introducing a surprise rule. | 约 1.5 分钟 / About 1.5 min | 登船岸边 CP6 / Boarding shore CP6 |
 | S6 遇见摆渡人 / Meeting the guide | 安全的倾斜驾驶 → 中途岸边停稳 → NPC 登船并接管。 / Safe tilt steering, an intermediate mooring, then NPC boarding and takeover. | 手动约 20–35 秒，登船另计 / About 20–35 s manual steering, plus boarding | 最后陆地 CP6；接管完成内部续玩记录 / Last land CP6; internal resume after takeover |
 | S7 地下星河 / Underground stars | 低顶星廊 → 巨大萤光大厅 → 静水出口，加入瀑布、薄雾、滴水与倒影。 / Low star corridor, vast luminous hall, still-water exit, with waterfall, mist, droplets and reflections. | 先按 120 秒 / Start at 120 s | 接管、大厅、出口三个内部续玩节点 / Takeover, hall and exit resume milestones |
@@ -72,6 +72,8 @@
 
 
 ### 3.1 首轮真机反馈后的路线修订 / Route revision after the first device trial
+
+**历史记录 / Historical record:** 此轮的镜面岔路与水流设计已由下方 3.2 的用户复验修订替代。 / The mirror detour and currents in this revision are superseded by the user's follow-up in 3.2 below.
 
 **中文：** 24 个步行分区仍属于同一关；每段改为独立编排，横向总格数由 3,072 减至 1,974（减少 35.7%）。保留六个检查点和镜面岔路，移除重复长平地。新增石笋跳跃、低悬丝禁跳、断续开裂岩台、不同节奏的水流以及“滑行—站起—跳跃”的组合。石笋复用既有 `spikeUp` 逻辑，用同风格石灰岩表现，不引入另一套碰撞系统。正常步速的无支撑缺口最多三格；宽滑铲缺口保留足够助跑和落脚处。
 
@@ -86,6 +88,22 @@
 **English:** Scenic beats progress through a sparse corridor, guiding lights, a widening hall, waterfalls and stone windows, a warm exit and disembarkation. Scenery uses stable world/parallax positions; reduced motion removes zoom and decorative animation. The NPC pier is on the raised background bank, with a temporary boarding gangway retracted before sailing. The final bow stops before the bank and touch walking resumes.
 
 **复验记录 / Retest record:** [真机反馈修订与检查 / Device-feedback revision and checks](evidence/2026-09-28-glowworm-device-polish/README.md).
+
+### 3.2 洞穴复验后的当前设计 / Current design after cave review
+
+**中文：** 按最新九项反馈，移除半透明岩拱/出水口叠图，洞顶用连续不透明岩体连接；滑行障碍使用大型下垂钟乳石，碰撞向上接至洞顶，不能跳上悬空块。岩壁群落表现为约 0.7–1.05 世界像素的静止亮点；引路光群保留更大的移动亮点和照明范围。
+
+**English:** The latest nine-point review removes translucent arch/stream-mouth overlays and connects the roof with opaque rock. Giant hanging stalactites replace slide blocks, with ceiling-connected collision and no floating top to stand on. Stationary wall larvae are roughly 0.7–1.05 world-pixel light points; guiding swarms remain larger, moving and more illuminating.
+
+**中文：** The mirror alcove 改为主路线平地跨沟：两岸同高、缺口八格、激活区在左岸。复用原 Prism Observatory V2 的相对旋转目标 -250、容差 75、稳定 350 ms；进入标记时记录当前握姿，不重启洞内麦克风。光束角度与逻辑对准一致，锁定后桥保持。此修订明确替代“可选高处镜面岔路”。
+
+**English:** The mirror alcove is now a main-route crossing with level banks, an eight-cell gap and a left-bank activation mark. It reuses Prism Observatory V2's relative-rotation target -250, tolerance 75 and 350 ms dwell. Arrival establishes the playing-grip baseline without restarting cave microphone capture. Beam angle matches alignment logic and the solved bridge latches. This supersedes the optional raised mirror detour.
+
+**中文：** 侧向溪流从正式地图移除，美术与组件支持保留。摆渡人木台立于实心岩岸。重绘木船，船身与前景船舷使用同一原图，最终靠岸后依旧遮住船内摆渡人下半身。当前自动理想输入计时约步行 4 分 57 秒、全程 7 分 17 秒；真实试玩、观察与失败时间另行记录，不增加空路凑时长。测试入口继续默认全亮。
+
+**English:** Lateral currents are removed from the official maps while assets/component support remain. The guide's timber pier stands on solid rock. The redrawn boat and foreground hull use one master, keeping the guide's lower body inside the boat after docking. Synthetic ideal timing is about 4m57s on foot and 7m17s overall; human exploration and failures remain separate, without padding. The diagnostics entry still defaults to full cave lighting.
+
+**复验记录 / Retest record:** [九项修订、截图与验证 / Nine fixes, captures and verification](evidence/2026-09-28-glowworm-cave-review/README.md).
 
 ## 4. 美术风格规范 / Art direction bible
 
@@ -275,13 +293,13 @@ full-frame neon and unreadable hazard boundaries.
 
 **English:** Prototype slope grounding, joins, speed limits, jumping off slopes, low ceilings and stand-up clearance, thread contact and high-speed tunnelling. Tilt thresholds, friction, slope angles, stance dimensions and maximum speed are tuning values. Painting a hill over rectangular colliders does not implement true slopes. Bridge and boat regions route input to their mechanisms rather than simultaneously sliding the player.
 
-### 6.2 折叠桥、罗盘桥与镜面岔路 / Folding, compass and mirror bridges
+### 6.2 折叠桥、罗盘桥与镜面光桥 / Folding, compass and mirror bridges
 
 | 机制 / Mechanism | 行为 / Behaviour | 本关制作要求 / Level-specific work |
 | --- | --- | --- |
 | Folding Bridge & Dovetail Catch | 向落地方向侧倾，桥放下后卡入燕尾锁扣，锁定保持水平。 / Tilt toward the landing bank, lower the bridge into its dovetail catch and keep it locked flat. | 保留明确铰链、桥面与锁扣；锁定反馈可见且可听，后续检查点记录完成状态。 / Preserve hinge, deck and catch readability, visible/audible lock feedback and checkpoint persistence. |
 | Compass Disc Bridge | 使用绝对磁方位，在水平面转动手机；指针保持与桥面垂直，两者共用旋转角度并同步吸附，朝目标稳定后锁定。 / Rotate heading on a level plane using absolute magnetic direction; keep the pointer perpendicular to the deck, rotate and snap both together, and hold at the target before locking. | 第一版复用北向规则，N 上、E 右、S 下、W 左；锁扣位于环下方，不遮住方向字母。 / Initially retain north, with N above, E right, S below and W left; place the latch below the ring without obscuring labels. |
-| Paper Mirror & Light Bridge | 使用相对旋转调整镜面，把固定光束投向接收器，展开并锁定短桥。 / Use relative rotation to aim a fixed beam at a receiver, unfolding and latching a short bridge. | 从 CP4 附近进入可选短岔路，奖励景观；不消耗头灯资源，不增加必收物品。 / A short optional branch near CP4 rewards scenery, consumes no headlamp resource and adds no mandatory collectible. |
+| Paper Mirror & Light Bridge | 使用相对旋转调整镜面，把固定光束投向接收器，展开并锁定短桥。 / Use relative rotation to aim a fixed beam at a receiver, unfolding and latching a short bridge. | CP4 后同高岩岸之间的必经跨沟桥；左岸金色标记重新确定握姿基准，不消耗头灯资源。 / A required crossing between level banks after CP4; the left-bank gold mark establishes the grip baseline without consuming headlamp resources. |
 
 **中文：** 现有罗盘桥 version 2 的行为包括北向容差与稳定停留，完整环形占地需要留空；其具体参数与合同在实现前再从源码核对。镜面使用相对陀螺旋转而非磁方位。复用功能不等于复用现有美术，也不意味着为本关修改旧快照的含义。
 
@@ -347,21 +365,21 @@ Headlamp, swarm, fixed-lamp and checkpoint light footprints pass through terrain
 
 ### 6.5 五类陷阱 / Five hazard candidates
 
-**中文：** 五类全部进入制作与试玩候选，不把任一项偷偷删除。先为每类做可独立理解的教学实例，再组合；具体数量、摆放与最终保留形态依据试玩记录确认。第一版悬丝位置固定，轻微摆动只作表现；加入移动致命丝线需要新的明确玩法验证。
+**中文：** 原五类候选都已制作；最新真机反馈明确要求移除侧向水流，因此当前地图保留四类，溪流素材和组件留档。先为每类做可独立理解的教学实例，再组合；具体数量、摆放与最终保留形态依据试玩记录确认。第一版悬丝位置固定，轻微摆动只作表现；加入移动致命丝线需要新的明确玩法验证。
 
-**English:** Carry all five types into production/playtest candidates rather than silently dropping one. Teach each independently before combining them. Confirm counts, placement and final forms from playtest records. Initially thread positions are fixed and small sways are visual only; lethal moving threads would need a deliberate additional gameplay review.
+**English:** All five original candidates were implemented; the latest device feedback explicitly removes lateral currents, leaving four in the current maps while preserving current assets and component support. Teach each independently before combining them. Confirm counts, placement and final forms from playtest records. Initially thread positions are fixed and small sways are visual only; lethal moving threads would need a deliberate additional gameplay review.
 
 | 类型 / Type | 规则 / Rule | 制作与验证重点 / Build and verify |
 | --- | --- | --- |
 | 坑洞、断层 / Pits and gaps | 通过观察与跳跃/坡面速度跨越，跌入明确的深坑死亡。 / Cross using observation, jumping and slope momentum; explicit deep falls are lethal. | 起跳边与落点可辨；为首个滑铲跳保留学习空间。 / Readable take-off/landing edges and a forgiving first slide jump. |
 | 悬丝 / Hanging threads | 触及可交互丝线死亡；高度不同，允许规划跳跃或低姿态通过。 / Contact with gameplay threads is lethal; varied heights support planned jumps or low traversal. | 细碰撞形状与珠光一致；检查高速穿透和宽矩形误杀；背景丝不碰撞。 / Precise shapes, swept-contact checks and no broad invisible kill boxes; background threads are non-colliding. |
-| 间歇侧向水流 / Intermittent lateral current | 强弱周期可预读，水流施加实际推力；明确的深水跌落区致命。 / Readable strong/weak phases exert actual force; designated deep-water falls are lethal. | 水声、泡沫、水势同步；安全等待区不受推力；不默认加入游泳系统。 / Coordinate audio, foam and flow; safe waiting ledges stay outside force; no assumed swimming system. |
-| 低矮岩拱 / Low arches | 使用已学滑铲低姿态通过，出口有安全落点。 / Use the learned low slide through an arch to a safe exit. | 身体尺寸、顶面碰撞、退出姿态可预测；避免装饰与碰撞高度不符。 / Predictable stance/ceiling behaviour and matching art/collision height. |
+| 间歇侧向水流（留档） / Intermittent lateral current (archived) | 已按用户复验意见从正式路线移除。 / Removed from the official route at the user's request. | 保留美术资源及组件，不作为本轮通关或验收要求。 / Retain art and component support; not required for current completion or acceptance. |
+| 大型垂下钟乳石 / Giant hanging stalactites | 使用已学滑铲低姿态穿过最低尖端下方，出口有安全落点。 / Slide under the lowest tip to a safe exit. | 岩体和碰撞连至洞顶，无悬空顶面；最低处留 20 px、滑行身体高 16 px。 / Connect art/collision to the roof with no floating upper surface; 20 px minimum clearance for a 16 px sliding body. |
 | 开裂岩台 / Cracking ledges | 站上后先预警，再坍塌；要求及时离开。 / Warn after contact, then collapse unless the player leaves in time. | 裂纹、碎屑、声音与真实消失时刻一致；恢复与重放确定性明确。 / Align cracks, debris and sound with the real collapse; define deterministic reset/replay. |
 
-**中文：** 初始组合建议：头灯＋短坑；光群＋静态丝线；低拱滑铲＋短丝帘；间歇水流＋安全落点；开裂岩台＋已照亮跳跃。不要在第一次见到新规则时同时要求长跳、连续发声、判断三类陷阱和切换传感器。水声不能成为唯一危险提示，因为设备音量和声音输入可能变化。
+**中文：** 当前组合建议：头灯＋短坑；光群＋静态丝线；钟乳石下滑铲＋短丝帘；开裂岩台＋已照亮跳跃。不要在第一次见到新规则时同时要求长跳、连续发声、判断三类陷阱和切换传感器。水声不能成为唯一危险提示，因为设备音量和声音输入可能变化。
 
-**English:** Initial combinations: headlamp plus small gap; swarm plus static threads; low slide arch plus short thread curtain; intermittent current plus safe landing; cracking ledge plus an already illuminated jump. Do not introduce a rule while also requiring a long jump, repeated vocalisation, three hazard judgments and a sensor switch. Water audio cannot be the only warning because volume and input conditions vary.
+**English:** Current combinations: headlamp plus small gap; swarm plus static threads; slide under stalactites plus a short thread curtain; cracking ledge plus an already illuminated jump. Do not introduce a rule while also requiring a long jump, repeated vocalisation, three hazard judgments and a sensor switch. Water audio cannot be the only warning because volume and input conditions vary.
 
 ### 6.6 手动船、NPC 与观景 / Manual ferry, NPC and scenery
 
@@ -390,7 +408,7 @@ Headlamp, swarm, fixed-lamp and checkpoint light footprints pass through terrain
 | CP1 | 山脊、滑铲下坡前 / Ridge before the slide descent | 保护已完成的爬山 / Preserve completed ascent |
 | CP2 | 双桥之后的洞口固定灯 / Fixed entrance lamp after both bridges | 开始黑暗教学 / Begin darkness teaching |
 | CP3 | 第一处近距离 glowworm 群落 / First close glowworm colony | 开始丝线与光群挑战 / Begin thread/swarm challenges |
-| CP4 | 首组丝线与水流之后的安全岩台 / Safe ledge after the first thread/current sequence | 中段挑战与可选镜面岔路 / Mid-level challenges and optional mirror detour |
+| CP4 | 首组丝线与岩岸缺口之后的安全岩台 / Safe ledge after the first thread/broken-bank sequence | 中段挑战与平地镜面跨沟 / Mid-level challenges and level-ground mirror crossing |
 | CP5 | 最后一组复杂陷阱之前 / Before the final combined challenge | 独立练习最后难点 / Isolate practice of the final difficulty |
 | CP6 | 安全登船岸边 / Safe boarding shore | 最后可见陆地检查点 / Last visible land checkpoint |
 
@@ -407,7 +425,7 @@ Headlamp, swarm, fixed-lamp and checkpoint light footprints pass through terrain
 | 头灯 / Headlamp | 恢复完整可用时长。 / Restore a full usable duration. |
 | 当前挑战的光群 / Current-encounter swarms | 恢复明确的待唤醒位置。 / Return to defined wakeable resting positions. |
 | 当前挑战的水流、岩台 / Current-encounter water and ledges | 恢复预设的安全起始相位/完整岩台。 / Restore the defined safe phase and intact ledges. |
-| 可选镜面岔路 / Optional mirror branch | 遵循相同检查点回滚；到达下一检查点前完成，不保证跨失败永久记住。 / Follow normal checkpoint rollback; completion before reaching the next checkpoint is not a permanent discovery record. |
+| 镜面跨沟 / Mirror crossing | 遵循相同检查点回滚；到达下一检查点前完成，不保证跨失败永久记住。 / Follow normal checkpoint rollback; completion before reaching the next checkpoint is not a permanent discovery record. |
 | 麦克风与其他原生会话 / Native sessions | 不序列化采集会话或原始媒体；按前台权限与校准规则重新取得输入。 / Do not serialize sessions/raw media; reacquire input through foreground permission/calibration rules. |
 | 镜头与视觉效果 / Camera and effects | 从恢复点稳定构图；不保留导致眩晕的过渡中间态。 / Re-establish stable framing rather than preserving a disorienting transition midpoint. |
 
@@ -561,14 +579,14 @@ Headlamp, swarm, fixed-lamp and checkpoint light footprints pass through terrain
 
 **阶段完成条件 / Exit gate:** 在 iPhone 上自然发声可得到预期响应，照明差异服务于实际路线。 / Natural sounds work on iPhone and the two light roles materially support the route.
 
-### P7 — 陷阱、岔路与检查点 / Hazards, detour and checkpoints
+### P7 — 陷阱、镜面跨沟与检查点 / Hazards, mirror crossing and checkpoints
 
 - [x] 分别实现五类候选陷阱的几何、预警、触发、暂停和恢复。 / Implement each candidate's geometry, warning, trigger, pause and recovery.
 - [x] 先制作单项教学，再组装 S3–S5 与 CP3–CP6。 / Build individual teaching examples before assembling S3–S5 and CP3–CP6.
-- [x] 实现 CP4 附近的镜面观景岔路与明确返回路径。 / Build the mirror-view detour and clear return near CP4.
+- [x] 按复验修订，CP4 后镜面桥改为同高岩岸之间的主路跨沟。 / Following review, place the mirror bridge on the main route between level banks after CP4.
 - [x] 验证先前机关保持、后续操作回滚、光照补足与当前挑战安全重置。 / Verify retained latches, post-checkpoint rollback, light refill and safe encounter reset.
 
-**阶段完成条件 / Exit gate:** 危险可预判、失败成本合理、无不可恢复死局，岔路不会变成通关依赖。 / Hazards are predictable, replay cost is reasonable, no unrecoverable traps exist and the detour is optional.
+**阶段完成条件 / Exit gate:** 危险可预判、失败成本合理、无不可恢复死局，镜面桥可触发并实际支持跨沟。 / Hazards are predictable, replay cost is reasonable, no unrecoverable traps exist and the mirror bridge activates and supports the required crossing.
 
 ### P8 — 摆渡与观景切片 / Ferry and scenic slice
 
@@ -619,7 +637,7 @@ Headlamp, swarm, fixed-lamp and checkpoint light footprints pass through terrain
 ### 11.1 完成标准 / Definition of done
 
 - [ ] 三张关键场景、最终主角、船与摆渡人经过用户确认，正式素材保持同一美术体系。 / The user approves keyframes, final hero, boat and guide, and production art remains coherent.
-- [ ] 主路线完整通关，可选镜面岔路可完成且可返回；五类陷阱有实际试玩评估。 / The main route and returning optional detour work, and all five candidates have playtest evaluation.
+- [ ] 主路线与必经镜面桥完整通关；保留的四类陷阱有实际试玩评估，侧向水流按反馈移除且素材留档。 / The main route and required mirror crossing work; four retained hazard types receive playtest evaluation, with lateral currents removed and their assets preserved.
 - [ ] 实际爬升与滑铲不是视觉伪装；桥与传感器输入清晰、无串扰。 / Ascent/sliding are real behaviours and bridge/sensor ownership is clear without cross-triggering.
 - [ ] 头灯有限、光群显著扩大路线信息；黑暗中的致命危险可预判。 / The limited lamp and broader swarm provide different information, with readable lethal hazards.
 - [ ] 同声点灯与唤醒、环境音共存通过 iPhone 与 Android 真机验收。 / Shared sound activation and audible ambience pass on physical iPhone and Android.

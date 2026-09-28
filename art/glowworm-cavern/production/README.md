@@ -11,11 +11,11 @@ The manifest also records SHA-256, dimensions and hand-reviewed sprite source
 rectangles. Backgrounds are opaque; atlas backgrounds use alpha transparency.
 原始文件保留不变；清单记录选用版本、哈希、尺寸和检查过的运行时裁切区域。
 
-14 selected PNG files provide 61 named frames: 16 traveller poses, eight ferryman
+16 selected PNG files provide 62 named frames: 16 traveller poses, eight ferryman
 poses, boat/hull/oar/dock, terrain, bridge and mirror parts, natural cave props,
 and five background plates. The hero uses the approved cream hood and teal
 cloak. The ferryman is taller; passengers are drawn between the boat and its
-near hull. 14 张选用 PNG 共提供 61 个命名画面；逻辑碰撞与素材尺寸独立。
+near hull. 16 张选用 PNG 共提供 62 个命名画面；逻辑碰撞与素材尺寸独立。
 
 Terrain fill rectangles deliberately sample the opaque interior. Renderers tile
 those samples rather than stretching a cliff face to the bottom of the screen.
@@ -55,3 +55,21 @@ The dedicated walk strip avoids cross-row crop contamination. Rowing frames
 include the hands and paddle together; no independently floating oar is drawn.
 NPC boarding mirrors the right-facing walk sequence to face the actual path.
 新增行走条带和握桨动作保持原角色；划桨时手与桨属于同一帧，上船时朝向与移动一致。
+
+## Cave review revision / 洞穴复验修订
+
+`boat-v2` and `ceiling-pendant-v1` are OpenAI built-in imagegen outputs using
+the existing boat and cave-prop masters as style references. Exact requests are
+[`prompts/boat-v2.txt`](prompts/boat-v2.txt) and
+[`prompts/ceiling-pendant-v1.txt`](prompts/ceiling-pendant-v1.txt). Original outputs
+remain unchanged under `masters/`. The new shallow timber punt supplies both
+`boat` and `hull` rectangles from the same pixels; the near hull stays in front
+of passengers after docking. The giant pendant replaces rectangular slide
+obstructions, with a separate authored collision silhouette attached to the roof.
+新木船和大型垂下钟乳石通过内置 imagegen 生成，沿用已有素材风格；同一张船图提供船身和前景船舷，靠岸后仍保持正确遮挡。钟乳石视觉与独立碰撞轮廓连接洞顶。
+
+The old boat atlas remains for the dock/oar and provenance. Current, stream-mouth
+and larvae artwork is retained: lateral currents and stream-mouth decorations
+have been removed from the official 5-1 route. Stationary wall larvae now render
+as tiny fixed light points, distinct from the larger moving guiding swarms.
+保留旧船图、溪流、出水口和幼虫原图；本轮移除正式路线的侧向溪流及出水口装饰，固定群落改用细小静止光点。

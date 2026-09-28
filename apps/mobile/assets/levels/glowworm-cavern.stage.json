@@ -81,10 +81,10 @@
     {
       "id": "reach-9",
       "asset": "glowworm-09.v2.json",
-      "hash": "58814b91ffbf25a0be88b646c8c9ceb0314ecc5d3dd0e36d8f20da160eb96d67",
+      "hash": "fcb98ceca23bf3d0e0ac5e525c1fe8c61a7bdc203805adb31d4eb0883ad15894",
       "zone": "cave",
       "label": "The first stream",
-      "hint": "Watch each stream weaken, then cross and jump before its edge. Do not let strong water carry you into the gap.",
+      "hint": "Cross the broken limestone banks. Check each landing before jumping.",
       "checkpoint": null
     },
     {
@@ -117,10 +117,10 @@
     {
       "id": "reach-13",
       "asset": "glowworm-13.v2.json",
-      "hash": "808005c17792e8f058f3f8017c1bcc937b4a820b790cda77972411a72dcdc375",
+      "hash": "1b74b1f471866408be3ec004e77d9f43ae83166d4cdfea18f4a60349f3360e8b",
       "zone": "colony",
       "label": "A river in the rock",
-      "hint": "Wake the next colony before crossing the stream. Watch the high shelf and the second water outlet.",
+      "hint": "Wake the next colony, climb the high shelf, and plan each gap.",
       "checkpoint": null
     },
     {
@@ -144,10 +144,10 @@
     {
       "id": "reach-16",
       "asset": "glowworm-16.v2.json",
-      "hash": "91b15585afbd6596fbcc164127f000d019a5d34851c6245472cdc8ede467dd11",
+      "hash": "10f08552de15ed886cd65044c612ba5c0c838aa678fa6477efefdb403e8163a2",
       "zone": "colony",
       "label": "The mirror alcove",
-      "hint": "Two low steps lead to the optional mirror shelf. Rotate the phone to align the beam. The lower route stays open.",
+      "hint": "Stand on the gold mark on level ground. Twist the phone like a steering wheel to align the beam, hold briefly, then cross the light bridge.",
       "checkpoint": null
     },
     {
@@ -162,10 +162,10 @@
     {
       "id": "reach-18",
       "asset": "glowworm-18.v2.json",
-      "hash": "bfccb792f4ffa78e29f1f2df6d997e224c1e2dc71187136095ee2425c7166386",
+      "hash": "825c6d9ff59cb26976e42280e6c28d3d1f8ae76d505c1cb80f606d03d6d50808",
       "zone": "colony",
       "label": "The braided stream",
-      "hint": "The two outlets run at different rhythms. Find a quiet moment before each jump and a safe ledge afterward.",
+      "hint": "Read the next limestone bank before jumping. Move quickly across the cracked island.",
       "checkpoint": null
     },
     {
@@ -180,37 +180,37 @@
     {
       "id": "reach-20",
       "asset": "glowworm-20.v2.json",
-      "hash": "8ebe13e7dc24e01340102cd9fedd1d1b8f551213f16aeb7009ad2cbedccd9c42",
+      "hash": "9d5f518278ab5bfc337d36e3708420f4c1510bc47d6420a8c29b948e91f56f02",
       "zone": "trial",
       "label": "The last rest",
-      "hint": "Rest, wake the lights, then rehearse one stream and one low arch before the final challenge.",
+      "hint": "Rest, wake the lights, then cross a gap and slide beneath the hanging limestone.",
       "checkpoint": 5
     },
     {
       "id": "reach-21",
       "asset": "glowworm-21.v2.json",
-      "hash": "40d0a599548f076967576016d2a1e6662b7f9c7185dba59c5b536f60243f26ea",
+      "hash": "219fd1286ef1f3409bb75d5370a503ae6690d6cbe9579762be092acb2d3fb470",
       "zone": "trial",
       "label": "The narrow run",
-      "hint": "Slide, jump, cross cracking stone, then watch the last stream. Reset your grip at each gold mark.",
+      "hint": "Slide, jump, cross cracking stone, then clear the pointed rock. Reset your grip at each gold mark.",
       "checkpoint": null
     },
     {
       "id": "reach-22",
       "asset": "glowworm-22.v2.json",
-      "hash": "def8de81b148b9c5c180dc1099597dbf2e2170989104c760053e315894222067",
+      "hash": "fffca0e74b7b93cfe41251422dadf65984e3dc61964a8bcc31fa31347d641095",
       "zone": "trial",
       "label": "Water and stone",
-      "hint": "Cross the stream, step between crumbling islands, then climb toward the next colony.",
+      "hint": "Step between crumbling islands, then climb toward the next colony.",
       "checkpoint": null
     },
     {
       "id": "reach-23",
       "asset": "glowworm-23.v2.json",
-      "hash": "5a62a223e2ff60c1dadcd66e6a980df96fca63ad7ebd1e51af50b708aac35173",
+      "hash": "f0702ed0a3dba107301369b507fd2dd9e5cb8e0f49db591e751d336b966fc9ee",
       "zone": "trial",
       "label": "The final crossing",
-      "hint": "Use each safe ledge: low passage, cracking crossing, water, then the final low silk.",
+      "hint": "Use each safe ledge: low passage, cracking crossing, a gap, then the final low silk.",
       "checkpoint": null
     },
     {

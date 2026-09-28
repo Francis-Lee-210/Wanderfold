@@ -28,6 +28,24 @@ Aabb cavernBounds(LevelEntity e) => Aabb(
   bottom: (e.y + e.height) * 32.0,
 );
 
+double hangingRockRoot(LevelEntity e) => e.y * 32.0 - 256;
+
+/// Authored solid silhouette, independent of sprite pixels. Ceiling attachment
+/// extends to the map top, so players cannot jump onto a floating block.
+Iterable<Aabb> hangingRockSolids(LevelEntity e) sync* {
+  const depths = [.18, .38, .56, .72, .86, .98, 1.0, .92, .81, .69, .48, .30];
+  final b = cavernBounds(e), root = hangingRockRoot(e);
+  final height = b.bottom - 20 - root;
+  for (var i = 0; i < depths.length; i++) {
+    yield Aabb(
+      left: b.left + (b.right - b.left) * i / depths.length,
+      right: b.left + (b.right - b.left) * (i + 1) / depths.length,
+      top: 0,
+      bottom: root + height * depths[i],
+    );
+  }
+}
+
 class GuidingSwarm {
   GuidingSwarm(this.entity);
   final LevelEntity entity;
@@ -57,6 +75,7 @@ class CavernMechanics {
   int _slideDwell = 0;
   final _armedStations = <String>{};
   final _stationDwell = <String, int>{};
+  final _prismOrigins = <String, int>{};
   double lampSeconds = 0, lampRadius = 160, currentForce = 0, _slideSpeed = 360;
   int facing = 1, _lastPulse = -1, _minimumTick = 0, _age = 0;
   bool get enabled => entities.isNotEmpty;
@@ -307,6 +326,7 @@ class CavernMechanics {
       (e) => const {
         ComponentKind.foldingBridge,
         ComponentKind.compassBridge,
+        ComponentKind.prismBridge,
       }.contains(e.kind),
     )) {
       final a = e.activation;
@@ -317,7 +337,9 @@ class CavernMechanics {
         right: (a.x + a.width) * 32.0,
         bottom: (a.y + a.height) * 32.0,
       ).overlaps(body);
-      final source = e.kind == ComponentKind.foldingBridge
+      final source = e.kind == ComponentKind.prismBridge
+          ? ChannelSource.relativeRotation
+          : e.kind == ComponentKind.foldingBridge
           ? ChannelSource.tiltX
           : ChannelSource.heading;
       final value = frame
@@ -326,6 +348,24 @@ class CavernMechanics {
       if (!inside) {
         _armedStations.remove(e.id);
         _stationDwell.remove(e.id);
+        _prismOrigins.remove(e.id);
+        continue;
+      }
+      if (e.kind == ComponentKind.prismBridge) {
+        final sample = frame.usable(source, tick, minimumTick: _minimumTick);
+        if (sample != null) {
+          final origin = _prismOrigins.putIfAbsent(e.id, () => sample.value);
+          samples[source] = WorldSample(
+            value: (sample.value - origin + 1000) % 2000 - 1000,
+            tick: sample.tick,
+            sequence: sample.sequence,
+            quality: sample.quality,
+            confidence: sample.confidence,
+            saturation: sample.saturation,
+            readiness: sample.readiness,
+            origin: sample.origin,
+          );
+        }
         continue;
       }
       if (!_armedStations.contains(e.id)) {
@@ -353,6 +393,7 @@ class CavernMechanics {
     _slideDwell = 0;
     _armedStations.clear();
     _stationDwell.clear();
+    _prismOrigins.clear();
     _minimumTick = tick + 1;
     _lastPulse = -1;
   }
@@ -381,14 +422,9 @@ class CavernCollision extends SolidCollisionWorld {
   Iterable<Aabb> query(Aabb bounds) sync* {
     yield* base.query(bounds);
     for (final e in cavern.of(ComponentKind.lowArch)) {
-      final b = cavernBounds(e);
-      final arch = Aabb(
-        left: b.left,
-        top: b.top,
-        right: b.right,
-        bottom: b.bottom - 20,
-      );
-      if (bounds.overlaps(arch)) yield arch;
+      for (final rock in hangingRockSolids(e)) {
+        if (bounds.overlaps(rock)) yield rock;
+      }
     }
   }
 
@@ -396,14 +432,9 @@ class CavernCollision extends SolidCollisionWorld {
   Iterable<Aabb> queryLanding(Aabb bounds, double previousFeet) sync* {
     yield* base.queryLanding(bounds, previousFeet);
     for (final e in cavern.of(ComponentKind.lowArch)) {
-      final b = cavernBounds(e);
-      final arch = Aabb(
-        left: b.left,
-        top: b.top,
-        right: b.right,
-        bottom: b.bottom - 20,
-      );
-      if (bounds.overlaps(arch)) yield arch;
+      for (final rock in hangingRockSolids(e)) {
+        if (bounds.overlaps(rock)) yield rock;
+      }
     }
     for (final e in cavern.of(ComponentKind.crumblingLedge)) {
       if (cavern.collapsed(e)) continue;

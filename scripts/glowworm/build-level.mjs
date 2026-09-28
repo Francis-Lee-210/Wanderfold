@@ -29,7 +29,6 @@ async function section(index) {
   const slide=(x,w)=>add('slideZone',x,Math.min(...floors.slice(x,x+w))-5,w,12,{}, {x,y:Math.min(...floors.slice(x,x+w))-5,width:w,height:12});
   const swarm=(x)=>add('lightSwarm',x,floors[x]-2,2,2,{travel:360,durationMs:24000,radius:320},{x:Math.max(0,x-5),y:floors[x]-5,width:Math.min(14,width-Math.max(0,x-5)),height:5});
   const silk=(x,length=3,clearance=0,y=18)=>add('glowThread',x,y,1,length,{clearance});
-  const water=(x,w=6,force=900,period=6000)=>add('sideCurrent',x,floors[x]-2,w,2,{force,periodMs:period});
   const stone=(x)=>add('spikeUp',x,floors[x]-1,1,1);
   const arch=(x,w=6)=>{slide(x-6,w+12);add('lowArch',x,21,w,3);silk(x+2,5,18,19);};
   const crumble=(x,w,split=3)=>{gap(x,w);for(let i=0;i<w;i+=split)add('crumblingLedge',x+i,24,Math.min(split,w-i),1,{warningMs:1100});};
@@ -53,7 +52,7 @@ async function section(index) {
     case 7:
       gap(24,3);gap(45,3);stone(58);break;
     case 8:
-      water(18,7,650);gap(30,3);gap(48,3);water(58,7,900);gap(70,3);break;
+      gap(30,3);gap(48,3);gap(70,3);break;
     case 9:
       gap(24,8);for(const x of [24,29])for(let i=x;i<x+3;i++)d.terrain[24*width+i]='oneWay';
       ramp(38,9,2,true);down(65,9,2);stone(78);break;
@@ -62,33 +61,29 @@ async function section(index) {
     case 11:
       swarm(12);swarm(48);silk(26,3,0,20);stone(38);gap(55,3);silk(73,3,0,20);break;
     case 12:
-      swarm(14);water(20,6,950);gap(29,3);ramp(39,8,2,true);swarm(48);gap(54,3);water(62,6,1150);swarm(69);gap(73,3);down(81,8,2);break;
+      swarm(14);gap(29,3);ramp(39,8,2,true);swarm(48);gap(54,3);swarm(69);gap(73,3);down(81,8,2);break;
     case 13:
       swarm(12);arch(30,7);swarm(47);gap(53,3);stone(68);break;
     case 14:
       swarm(17);crumble(26,6);gap(49,3);silk(60,3,0,19);break;
     case 15:
-      swarm(16);gap(26,3);
-      for(let x=42;x<46;x++)d.terrain[23*width+x]='oneWay';
-      for(let x=46;x<50;x++)d.terrain[22*width+x]='oneWay';
-      add('prismBridge',50,20,6,3,{target:220,tolerance:80,dwellMs:800},{x:46,y:20,width:4,height:2});
-      for(let x=56;x<61;x++)d.terrain[22*width+x]='oneWay';
-      for(let x=61;x<64;x++)d.terrain[23*width+x]='oneWay';
-      add('fixedLamp',43,22,1,1,{radius:210});add('fixedLamp',58,21,1,1,{radius:240});break;
+      swarm(14);gap(20,2);gap(34,8);
+      add('prismBridge',34,22,8,3,{target:-250,tolerance:75,dwellMs:350},{x:30,y:22,width:4,height:2});
+      add('fixedLamp',28,23,1,1,{radius:220});add('fixedLamp',45,23,1,1,{radius:220});break;
     case 16:
       swarm(14);gap(26,8);for(const x of [26,29,32])add('crumblingLedge',x,24,2,1,{warningMs:1100});stone(43);swarm(54);crumble(61,6);silk(78,3,0,19);break;
     case 17:
-      swarm(13);water(20,5,900);gap(28,3);swarm(39);water(43,5,650,4500);gap(51,3);swarm(64);crumble(69,6);silk(84,3,0,18);break;
+      swarm(13);gap(28,3);swarm(39);gap(51,3);swarm(64);crumble(69,6);silk(84,3,0,18);break;
     case 18:
       swarm(12);arch(24,5);swarm(40);gap(46,3);stone(59);silk(72,3,0,20);gap(82,3);break;
     case 19:
-      swarm(12);water(20,5,900);gap(29,3);arch(45,5);break;
+      swarm(12);gap(29,3);arch(45,5);break;
     case 20:
-      swarm(12);arch(26,6);gap(44,3);swarm(53);crumble(61,6);water(76,6,1050);stone(88);break;
+      swarm(12);arch(26,6);gap(44,3);swarm(53);crumble(61,6);stone(88);break;
     case 21:
-      swarm(13);water(20,7,1050);gap(31,3);swarm(41);gap(47,8);for(const x of [47,50,53])add('crumblingLedge',x,24,2,1,{warningMs:1000});ramp(66,8,2,true);swarm(78);silk(87,3,0,17);gap(95,3);break;
+      swarm(13);gap(31,3);swarm(41);gap(47,8);for(const x of [47,50,53])add('crumblingLedge',x,24,2,1,{warningMs:1000});ramp(66,8,2,true);swarm(78);silk(87,3,0,17);gap(95,3);break;
     case 22:
-      swarm(10);arch(22,6);swarm(36);crumble(43,6);water(58,6,1100);swarm(65);gap(70,3);silk(83,3,0,20);break;
+      swarm(10);arch(22,6);swarm(36);crumble(43,6);swarm(65);gap(70,3);silk(83,3,0,20);break;
     case 23:
       swarm(12);down(18,12,2);add('fixedLamp',38,23,1,1,{radius:200});break;
   }
@@ -110,21 +105,21 @@ async function section(index) {
     'Stand at the compass ring. Turn away from N first, then return to magnetic north and hold until locked.',
     'Stay quiet for three seconds at the lantern. One short sound gives six seconds of warm headlamp light.',
     'Use short sounds before moving into darkness. Jump gaps and pointed stone; leave a quiet pause between sounds.',
-    'Watch each stream weaken, then cross and jump before its edge. Do not let strong water carry you into the gap.',
+    'Cross the broken limestone banks. Check each landing before jumping.',
     'Choose the next ledge before jumping. The path rises and falls through the echo shelves.',
     'Wake a nearby colony with a short sound. Its cool light reaches much farther than your headlamp.',
     'Walk below low silk; jump over stone only where the ceiling is clear.',
-    'Wake the next colony before crossing the stream. Watch the high shelf and the second water outlet.',
+    'Wake the next colony, climb the high shelf, and plan each gap.',
     'At the gold arrows, hold neutral, then tilt right to slide under the low rock and silk. Stand before the jump.',
     'The cracked ledges hold briefly. Keep moving to firm ground, then pause and plan the next crossing.',
-    'Two low steps lead to the optional mirror shelf. Rotate the phone to align the beam. The lower route stays open.',
+    'Stand on the gold mark on level ground. Twist the phone like a steering wheel to align the beam, hold briefly, then cross the light bridge.',
     'Cross small crumbling islands with short controlled jumps. There is firm ground before the next crossing.',
-    'The two outlets run at different rhythms. Find a quiet moment before each jump and a safe ledge afterward.',
+    'Read the next limestone bank before jumping. Move quickly across the cracked island.',
     'Slide beneath silk, stand for the stone jump, then walk under the next low thread.',
-    'Rest, wake the lights, then rehearse one stream and one low arch before the final challenge.',
-    'Slide, jump, cross cracking stone, then watch the last stream. Reset your grip at each gold mark.',
-    'Cross the stream, step between crumbling islands, then climb toward the next colony.',
-    'Use each safe ledge: low passage, cracking crossing, water, then the final low silk.',
+    'Rest, wake the lights, then cross a gap and slide beneath the hanging limestone.',
+    'Slide, jump, cross cracking stone, then clear the pointed rock. Reset your grip at each gold mark.',
+    'Step between crumbling islands, then climb toward the next colony.',
+    'Use each safe ledge: low passage, cracking crossing, a gap, then the final low silk.',
     'Follow the quiet slope to the warm shore lantern. The ferry is close.'
   ];
   const hint = hints[index];
@@ -147,7 +142,7 @@ console.log(`Validated ${sections.length} sections; stage hash ${await canonical
 
 const campaign=JSON.parse(readFileSync(new URL('campaign.json',root)));
 if(!campaign.chapters.some(c=>c.number===5))campaign.chapters.push({number:5,title:'Beneath the living stars'});
-const official={id:'glowworm-cavern',chapter:5,number:1,kind:'story',title:manifest.title,summary:'Climb a sheep trail, find light in the dark, and drift beneath living stars.',briefing:['Hold neutral before each marked passage, then tilt right to slide. Short sounds refresh a small warm headlamp and wake nearby guiding lights.','Avoid ceiling silk, watch the water cycle, and cross cracking ledges promptly. Six rest lanterns preserve progress.','Board the final ferry and tilt gently right. The ferryman takes over for a peaceful journey. Walk ashore to finish.'],asset:'glowworm-cavern.stage.json',contentHash:await canonicalHash(manifest)};
+const official={id:'glowworm-cavern',chapter:5,number:1,kind:'story',title:manifest.title,summary:'Climb a sheep trail, find light in the dark, and drift beneath living stars.',briefing:['Hold neutral before each marked passage, then tilt right to slide. Short sounds refresh a small warm headlamp and wake nearby guiding lights.','Avoid ceiling silk and pointed stone; cross cracking ledges promptly. Six rest lanterns preserve progress.','Board the final ferry and tilt gently right. The ferryman takes over for a peaceful journey. Walk ashore to finish.'],asset:'glowworm-cavern.stage.json',contentHash:await canonicalHash(manifest)};
 const index=campaign.levels.findIndex(l=>l.id===official.id);
 if(index<0)campaign.levels.push(official);else campaign.levels[index]=official;
 write(new URL('campaign.json',root),JSON.stringify(campaign,null,2)+'\n');

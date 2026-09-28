@@ -5,14 +5,126 @@ import 'package:journalocracy_mobile/sensors/sensor_signal.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:swaybound_sensors/swaybound_sensors.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/cavern_sound_features.dart';
+import 'package:journalocracy_mobile/gameplay/glowworm/cavern_capture.dart';
+import 'package:journalocracy_mobile/gameplay/glowworm/cavern_mechanics.dart';
+import 'package:journalocracy_mobile/gameplay/movement/solid_collision_world.dart';
 import 'package:journalocracy_mobile/gameplay/input/world_input_frame.dart';
 import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
 import 'package:journalocracy_mobile/gameplay/world/level_simulation.dart';
 import 'package:journalocracy_mobile/levels/component_catalogue.dart';
 
 import 'sectioned_run_test.dart' as fixture;
+import '../sensors/sensor_session_test.dart' show FakeDevice;
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  test('raw phone twist locks the flat prism without restarting the cave microphone', () async {
+    final d = FakeDevice();
+    final capture = CavernCapture(device: d, clockUs: () => d.time)
+      ..audible = false;
+    addTearDown(capture.close);
+    await capture.start(
+      microphone: true,
+      tilt: true,
+      rotation: true,
+      caveAmbience: true,
+    );
+    final w = LevelSimulation.fromV2(
+      (await fixture.load()).sections[15].document,
+    );
+    final prism = w.mechanisms!.views.singleWhere(
+      (v) => v.entity.kind == ComponentKind.prismBridge,
+    );
+    w.placeAtSafeSupport(x: 29 * 32.0, feet: 768);
+    void reading(double angle, {double horizontal = 0}) {
+      d.time += 20000;
+      d.emit(SensorReadingKind.gravity, [0, 0, -1]);
+      d.emit(SensorReadingKind.rotationRate, [0, 0, 0]);
+      d.emit(SensorReadingKind.attitude, [
+        0,
+        0,
+        math.sin(angle * math.pi / 360),
+        math.cos(angle * math.pi / 360),
+      ]);
+      for (var i = 0; i < 2; i++) {
+        w.step(
+          PlayerInputFrame(horizontal: horizontal),
+          worldInput: capture.frame(w.ticks + 1),
+        );
+      }
+    }
+
+    for (var i = 0; i < 45; i++) {
+      reading(0);
+    }
+    for (var i = 0; i < 30; i++) {
+      reading(30);
+    }
+    for (var i = 0; i < 22; i++) {
+      reading(30, horizontal: 1);
+    }
+    for (var i = 0; i < 10; i++) {
+      reading(30);
+    }
+    expect(w.nearbyStations, contains(prism.entity.id));
+    expect(w.mechanisms!.view(prism.entity.id).inputValue, closeTo(0, 1));
+    expect(w.mechanisms!.view(prism.entity.id).active, false);
+    for (var i = 0; i < 65; i++) {
+      reading(-15);
+    }
+    expect(w.mechanisms!.view(prism.entity.id).active, true);
+    expect(d.starts, 1);
+    expect(
+      d.requested,
+      containsAll([SensorFamily.gyroscope, SensorFamily.microphone]),
+    );
+    expect(capture.session.running, true);
+  });
+
+  test(
+    'official caves remove currents and hanging obstacles join the roof',
+    () async {
+      final stage = await fixture.load();
+      for (final section in stage.sections) {
+        expect(
+          section.document.entities.where(
+            (e) => e.kind == ComponentKind.sideCurrent,
+          ),
+          isEmpty,
+        );
+        final w = LevelSimulation.fromV2(section.document);
+        for (final e in section.document.entities.where(
+          (e) => e.kind == ComponentKind.lowArch,
+        )) {
+          final b = cavernBounds(e), x = (b.left + b.right) / 2;
+          expect(
+            w.geometry.collision.overlaps(
+              Aabb(
+                left: x - 4,
+                right: x + 4,
+                top: b.top - 140,
+                bottom: b.top - 100,
+              ),
+            ),
+            true,
+            reason: 'The former floating block top is inside an attached hanging rock.',
+          );
+          expect(
+            w.geometry.collision.overlaps(
+              Aabb(
+                left: x - 4,
+                right: x + 4,
+                top: b.bottom - 16,
+                bottom: b.bottom - 1,
+              ),
+            ),
+            false,
+            reason: 'Sliding retains the clear route under the lowest tip.',
+          );
+        }
+      }
+    },
+  );
   test(
     'flat-to-slope seams never stop or push a walking player backwards',
     () async {

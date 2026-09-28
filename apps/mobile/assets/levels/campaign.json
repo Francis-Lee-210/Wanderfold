@@ -340,11 +340,11 @@
       "summary": "Climb a sheep trail, find light in the dark, and drift beneath living stars.",
       "briefing": [
         "Hold neutral before each marked passage, then tilt right to slide. Short sounds refresh a small warm headlamp and wake nearby guiding lights.",
-        "Avoid ceiling silk, watch the water cycle, and cross cracking ledges promptly. Six rest lanterns preserve progress.",
+        "Avoid ceiling silk and pointed stone; cross cracking ledges promptly. Six rest lanterns preserve progress.",
         "Board the final ferry and tilt gently right. The ferryman takes over for a peaceful journey. Walk ashore to finish."
       ],
       "asset": "glowworm-cavern.stage.json",
-      "contentHash": "5560e9347d776b7d438ea7b38eb93e8e633d2db3dde2d60f77a3d854deabce3f"
+      "contentHash": "14d7860c1e193405ae11660489fabf08b63990241a7fa7a3bd2ff17dbaff958f"
     }
   ]
 }

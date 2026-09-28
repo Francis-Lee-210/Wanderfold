@@ -96,46 +96,41 @@ void main() {
       expect(run.deathSeconds, 0);
     },
   );
-  test(
-    'optional mirror alcove can be climbed, solved, and exited locally',
-    () async {
-      final stage = await fixture.load();
-      final world = LevelSimulation.fromV2(stage.sections[15].document);
-      world.placeAtSafeSupport(x: 1300, feet: 768);
-      for (final target in [1400.0, 1540.0]) {
-        for (var i = 0; i < 120; i++) {
-          final delta = target - world.player.x;
-          world.step(
-            PlayerInputFrame(
-              horizontal: delta.abs() < 3 ? 0 : delta.sign,
-              jumpPressed: i == 0,
-              jumpHeld: i < 75,
-            ),
-          );
-        }
-      }
-      expect(world.player.y + 14, closeTo(704, .1));
-      final prism = world.mechanisms!.views.singleWhere(
-        (v) => v.entity.kind == ComponentKind.prismBridge,
+  test('level-ground prism materializes a necessary crossing and holds after leaving', () async {
+    final stage = await fixture.load();
+    final world = LevelSimulation.fromV2(stage.sections[15].document);
+    world.placeAtSafeSupport(x: 31 * 32.0, feet: 768);
+    expect(world.player.y + 14, closeTo(768, .1));
+    world.step(
+      PlayerInputFrame.idle,
+      worldInput: WorldInputFrame({
+        ChannelSource.relativeRotation: WorldSample(
+          value: 0,
+          tick: world.ticks + 1,
+          origin: WorldInputOrigin.synthetic,
+        ),
+      }),
+    );
+    final prism = world.mechanisms!.views.singleWhere(
+      (v) => v.entity.kind == ComponentKind.prismBridge,
+    );
+    for (var i = 0; i < 160; i++) {
+      world.step(
+        PlayerInputFrame.idle,
+        worldInput: WorldInputFrame({
+          ChannelSource.relativeRotation: WorldSample(
+            value: -250,
+            tick: world.ticks + 1,
+            origin: WorldInputOrigin.synthetic,
+          ),
+        }),
       );
-      for (var i = 0; i < 160; i++) {
-        world.step(
-          PlayerInputFrame.idle,
-          worldInput: WorldInputFrame({
-            ChannelSource.relativeRotation: WorldSample(
-              value: 220,
-              tick: world.ticks + 1,
-              origin: WorldInputOrigin.synthetic,
-            ),
-          }),
-        );
-      }
-      expect(world.mechanisms!.view(prism.entity.id).active, true);
-      for (var i = 0; i < 360; i++) {
-        world.step(const PlayerInputFrame(horizontal: 1));
-      }
-      expect(world.player.x, greaterThan(64 * 32));
-      expect(world.deaths, 0);
-    },
-  );
+    }
+    expect(world.mechanisms!.view(prism.entity.id).active, true);
+    for (var i = 0; i < 360; i++) {
+      world.step(const PlayerInputFrame(horizontal: 1));
+    }
+    expect(world.player.x, greaterThan(42 * 32));
+    expect(world.deaths, 0);
+  });
 }

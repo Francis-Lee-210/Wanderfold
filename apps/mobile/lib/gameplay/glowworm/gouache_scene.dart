@@ -8,6 +8,8 @@ import '../../levels/level_document_v1.dart';
 import '../../levels/level_document_v2.dart';
 import '../world/level_simulation.dart';
 import '../world/mechanism_simulation.dart';
+import '../world/prism_bridge.dart';
+import 'cavern_mechanics.dart';
 import 'gouache_assets.dart';
 import 'gouache_scenery.dart';
 import 'sectioned_run.dart';
@@ -144,12 +146,15 @@ class GouacheScene extends CustomPainter {
       seed: run?.sectionIndex ?? 0,
       reducedMotion: reducedMotion,
     );
-    if (!pasture && !ferry) scenery.landmarks();
     _terrain();
     if (!pasture && !ferry) {
+      final level = world.mechanisms!.level;
+      final firstSolid = level.terrain.indexWhere(
+        (cell) => cell == TerrainKind.solid,
+      );
       scenery.ceiling(
-        colony: (run?.sectionIndex ?? 10) >= 10 || ferry,
-        scenic: false,
+        colony: (run?.sectionIndex ?? 10) >= 10,
+        roof: (firstSolid ~/ level.width) * 32.0 - 330,
       );
     }
     for (final v in world.mechanisms?.views ?? <MechanismView>[]) {
@@ -181,6 +186,7 @@ class GouacheScene extends CustomPainter {
     } else if (!(run?.onBoat ?? false)) {
       _hero();
     }
+    if (ferry) _ferryForeground();
     if (!pasture && !ferry) _darkness();
     if (!pasture) _waterGlints();
     if (run?.completed ?? false) {
@@ -366,20 +372,52 @@ class GouacheScene extends CustomPainter {
         sprite('catch', Rect.fromLTWH(b.center.dx - 14, b.bottom - 6, 28, 25));
         _shore(e);
       case ComponentKind.prismBridge:
-        sprite('mirror', Rect.fromLTWH(b.left, b.top, 32, 64));
-        sprite('receiver', Rect.fromLTWH(b.right - 24, b.top, 24, 64));
+        sprite('mirror', Rect.fromLTWH(b.left - 38, b.top, 32, 64));
+        sprite('receiver', Rect.fromLTWH(b.right + 6, b.top, 24, 64));
+        final origin = Offset(b.left - 18, b.top + 22);
+        final angle = v.active
+            ? 0.0
+            : PrismBridge.deflection(e, v.inputValue ?? 0);
+        final span = b.width + 35;
         canvas.drawLine(
-          Offset(b.left + 22, b.top + 23),
-          Offset(
-            b.right - 12,
-            b.top + 23 + (v.active ? 0 : (v.inputValue ?? 0) / 1000 * 65),
-          ),
+          origin,
+          origin + Offset(math.cos(angle), math.sin(angle)) * span,
           Paint()
             ..color = const Color(0xfff1d9ab)
             ..strokeWidth = 2,
         );
+        text(
+          v.active
+              ? 'CROSS'
+              : v.inputValue == null
+              ? 'Stand on the gold mark'
+              : 'ALIGN · ${(v.progress * 100).round()}%',
+          Offset(b.left - 76, b.top - 18),
+          size: 11,
+        );
         if (v.active) {
-          sprite('bridge', Rect.fromLTWH(b.left, b.bottom - 32, b.width, 15));
+          final deck = Rect.fromLTWH(b.left, b.bottom - 32, b.width, 12);
+          canvas.drawRect(
+            deck.inflate(6),
+            Paint()..color = teal.withValues(alpha: .15),
+          );
+          canvas.drawRect(
+            deck,
+            Paint()
+              ..shader = ui.Gradient.linear(deck.topLeft, deck.bottomLeft, [
+                const Color(0xffe8fff2),
+                const Color(0xff75c4c5).withValues(alpha: .65),
+              ]),
+          );
+          for (var x = b.left + 10; x < b.right; x += 22) {
+            canvas.drawLine(
+              Offset(x, deck.top + 2),
+              Offset(x + 9, deck.bottom - 2),
+              Paint()
+                ..color = const Color(0xffd4f3db)
+                ..strokeWidth = 1,
+            );
+          }
         }
         _shore(e);
       case ComponentKind.spikeUp:
@@ -454,10 +492,10 @@ class GouacheScene extends CustomPainter {
           }
         }
       case ComponentKind.lowArch:
-        // Painted rock ceiling ends at the exact 20 px logical clearance.
+        // The hanging mass joins the roof; its lowest tip leaves slide clearance.
         sprite(
-          'cave-fill',
-          Rect.fromLTWH(b.left, b.top, b.width, b.height - 20),
+          'ceiling-pendant',
+          Rect.fromLTRB(b.left, hangingRockRoot(e), b.right, b.bottom - 20),
         );
       case ComponentKind.lightSwarm:
         final swarm = cavern?.swarms
@@ -536,9 +574,11 @@ class GouacheScene extends CustomPainter {
     final x = r.boatX, y = 768.0;
     // The pier is on the raised BACK bank. Only a boarding gangway touches
     // the ferry; it retracts before the boat moves past the bank.
-    sprite('rock-mouth', const Rect.fromLTWH(1534, 714, 184, 83));
+    // Solid limestone bank. The retained stream-mouth artwork is not a shore.
+    sprite('cave-fill', const Rect.fromLTWH(1534, 716, 184, 81));
+    sprite('cave-top', const Rect.fromLTWH(1534, 711, 184, 50));
     sprite('dock', const Rect.fromLTWH(1540, 696, 150, 36));
-    sprite('boat', Rect.fromLTWH(x - 90, y - 10, 180, 42));
+    sprite('boat', Rect.fromLTWH(x - 90, y - 10, 180, 34));
     final boarding = r.ferryPhase == FerryPhase.boarding;
     final aboard = r.npcAboard;
     final nx = aboard
@@ -573,11 +613,17 @@ class GouacheScene extends CustomPainter {
     if (!aboard) canvas.scale(-1, 1);
     sprite(pose, Rect.fromLTWH(-w * (aboard ? .32 : .5), -h, w, h));
     canvas.restore();
-    // Hull is painted after the passengers in the final pass below.
-    if (r.onBoat) {
-      _hero();
-      sprite('hull', Rect.fromLTWH(x - 90, y + 3, 180, 28));
-    }
+    if (r.onBoat) _hero();
+  }
+
+  void _ferryForeground() {
+    final boat = assets.source('boat'), hull = assets.source('hull');
+    final top = 758 + (hull.top - boat.top) / boat.height * 34;
+    // Same source pixels and transform as the boat, including after docking.
+    sprite(
+      'hull',
+      Rect.fromLTWH(run!.boatX - 90, top, 180, hull.height / boat.height * 34),
+    );
   }
 
   double boardingProgress(SectionedRun r) =>

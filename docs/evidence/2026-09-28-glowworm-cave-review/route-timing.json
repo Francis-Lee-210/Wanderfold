@@ -1,0 +1,136 @@
+{
+  "evidence": "Synthetic ideal traversal, not human first-play or hardware evidence",
+  "stageHash": "14d7860c1e193405ae11660489fabf08b63990241a7fa7a3bd2ff17dbaff958f",
+  "sections": [
+    {
+      "section": 1,
+      "label": "The sheep trail",
+      "seconds": 9.775
+    },
+    {
+      "section": 2,
+      "label": "Limestone steps",
+      "seconds": 12.758333333333333
+    },
+    {
+      "section": 3,
+      "label": "The high ridge",
+      "seconds": 14.425
+    },
+    {
+      "section": 4,
+      "label": "The folded crossing",
+      "seconds": 11.625
+    },
+    {
+      "section": 5,
+      "label": "The windward descent",
+      "seconds": 10.458333333333334
+    },
+    {
+      "section": 6,
+      "label": "The north gate",
+      "seconds": 12.641666666666667
+    },
+    {
+      "section": 7,
+      "label": "A lantern at the threshold",
+      "seconds": 8.758333333333333
+    },
+    {
+      "section": 8,
+      "label": "Listen in the dark",
+      "seconds": 10.758333333333333
+    },
+    {
+      "section": 9,
+      "label": "The first stream",
+      "seconds": 13.091666666666667
+    },
+    {
+      "section": 10,
+      "label": "Echo shelves",
+      "seconds": 13.425
+    },
+    {
+      "section": 11,
+      "label": "The waking colony",
+      "seconds": 12.758333333333333
+    },
+    {
+      "section": 12,
+      "label": "Silk above the path",
+      "seconds": 13.758333333333333
+    },
+    {
+      "section": 13,
+      "label": "A river in the rock",
+      "seconds": 15.091666666666667
+    },
+    {
+      "section": 14,
+      "label": "The low passage",
+      "seconds": 11.408333333333333
+    },
+    {
+      "section": 15,
+      "label": "The resting ledge",
+      "seconds": 11.091666666666667
+    },
+    {
+      "section": 16,
+      "label": "The mirror alcove",
+      "seconds": 13.441666666666666
+    },
+    {
+      "section": 17,
+      "label": "Stone that remembers",
+      "seconds": 13.758333333333333
+    },
+    {
+      "section": 18,
+      "label": "The braided stream",
+      "seconds": 15.091666666666667
+    },
+    {
+      "section": 19,
+      "label": "A ceiling of silk",
+      "seconds": 13.225
+    },
+    {
+      "section": 20,
+      "label": "The last rest",
+      "seconds": 9.225
+    },
+    {
+      "section": 21,
+      "label": "The narrow run",
+      "seconds": 13.808333333333334
+    },
+    {
+      "section": 22,
+      "label": "Water and stone",
+      "seconds": 16.425
+    },
+    {
+      "section": 23,
+      "label": "The final crossing",
+      "seconds": 13.475
+    },
+    {
+      "section": 24,
+      "label": "A quieter shore",
+      "seconds": 7.091666666666667
+    }
+  ],
+  "walkingSeconds": 297.3666666666666,
+  "manualFerryMinimumSeconds": 16.875,
+  "boardingSeconds": 3,
+  "scenicSeconds": 120,
+  "idealTotalSeconds": 437.2416666666666,
+  "historicalHumanFirstPlayTargetSeconds": [
+    720,
+    900
+  ],
+  "humanTimingStatus": "Pending revised native playtest; do not pad the route to meet the historical target"
+}

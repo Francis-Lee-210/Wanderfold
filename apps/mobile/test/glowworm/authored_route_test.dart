@@ -24,13 +24,7 @@ void main() {
       ) {
         final p = world.player,
             feet = p.y + world.playerTuning.playerHalfHeight;
-        final nearby = world.nearbyStations
-            .where(
-              (id) =>
-                  world.mechanisms!.view(id).entity.kind !=
-                  ComponentKind.prismBridge,
-            )
-            .toList();
+        final nearby = world.nearbyStations;
         final solving = nearby.any((id) => !world.mechanisms!.view(id).active);
         stationTicks = solving ? stationTicks + 1 : 0;
         final inSlide = world.cavern!
@@ -81,6 +75,11 @@ void main() {
                   : slideTicks > 20
                   ? 1000
                   : 0,
+              tick: tick,
+              origin: WorldInputOrigin.synthetic,
+            ),
+            ChannelSource.relativeRotation: WorldSample(
+              value: stationTicks <= 24 ? 0 : -250,
               tick: tick,
               origin: WorldInputOrigin.synthetic,
             ),

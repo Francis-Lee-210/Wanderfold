@@ -81,3 +81,25 @@ Final Flutter regression: 810 passed, one existing skip; analyzer clean; shared
 Dart/compiled-JavaScript checks passed. Native comfort and input acceptance are
 still awaiting user retest. See [evidence](evidence/2026-09-28-glowworm-seams-lighting/README.md).
 本地关键阶段保存；未 push、未提 PR、未 merge。
+
+## 2026-09-28 · Cave, prism and ferry follow-up / 洞穴、光桥与渡船复验
+
+Implemented the user's nine follow-up items: removed translucent cave overlays
+and side currents while retaining assets, connected the roof, replaced slide
+blocks with a generated hanging stalactite, reduced fixed larvae to tiny points,
+and moved the prism to a required level-ground crossing using the original V2
+parameters and station-relative grip baseline. The NPC pier now rests on rock.
+A generated replacement boat shares pixels with its foreground hull, which
+continues occluding passengers after docking. The guide records these explicit
+changes to the earlier current and optional-detour designs.
+
+九项修订已实现；新船与大型钟乳石原图和提示词留档。固定光点、连续洞顶、平地光桥、
+删除侧向溪流、岩石码头和靠岸图层同步修正，测试入口继续默认全亮。
+
+Verification: 34 focused passes; 812 full Flutter passes, one existing skip;
+analyzer clean; 35 desktop checks and compiled JavaScript coverage passed.
+Generated art/levels and legacy fingerprints passed. The raw quaternion test
+verifies prism activation through the real feature pipeline without restarting
+microphone capture; it does not replace hardware acceptance. Final visual
+captures and exact commands are in the [cave-review evidence](evidence/2026-09-28-glowworm-cave-review/README.md).
+新版真机体验与美术确认仍待用户反馈；仅保存本地关键节点，未 push、未提 PR、未 merge。

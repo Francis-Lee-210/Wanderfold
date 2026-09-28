@@ -87,6 +87,18 @@
       "width": 1774,
       "height": 887,
       "sha256": "74895043fa26b4bf49a834209b1bd0cbd8ad1cf812b2423eb2ddcc89631f9a83"
+    },
+    "boat-v2": {
+      "file": "boat-v2.png",
+      "width": 1983,
+      "height": 793,
+      "sha256": "4b0ce81a1760ea551c71f8de4f595e873b1efaf4b6f4e1ceca7aebc8b8f452c0"
+    },
+    "ceiling-pendant-v1": {
+      "file": "ceiling-pendant-v1.png",
+      "width": 1227,
+      "height": 1282,
+      "sha256": "7efa5974e69ea9dcbd9438c9111faa2d3bfb1a63a3c0c8c0c46dae59857c13c3"
     }
   },
   "sprites": {
@@ -307,21 +319,21 @@
       ]
     },
     "boat": {
-      "asset": "boat-atlas-v1",
+      "asset": "boat-v2",
       "rect": [
-        29,
-        386,
-        570,
-        130
+        52,
+        256,
+        1879,
+        289
       ]
     },
     "hull": {
-      "asset": "boat-atlas-v1",
+      "asset": "boat-v2",
       "rect": [
-        656,
-        387,
-        569,
-        129
+        52,
+        395,
+        1879,
+        150
       ]
     },
     "oar": {
@@ -637,6 +649,15 @@
         40,
         760,
         820
+      ]
+    },
+    "ceiling-pendant": {
+      "asset": "ceiling-pendant-v1",
+      "rect": [
+        7,
+        30,
+        1212,
+        1145
       ]
     }
   }

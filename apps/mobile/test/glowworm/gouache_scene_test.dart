@@ -6,6 +6,8 @@ import 'package:journalocracy_mobile/gameplay/glowworm/gouache_assets.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/gouache_scene.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/sectioned_run.dart';
 import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
+import 'package:journalocracy_mobile/gameplay/input/world_input_frame.dart';
+import 'package:journalocracy_mobile/levels/component_catalogue.dart';
 
 import 'sectioned_run_test.dart' as fixture;
 
@@ -165,7 +167,7 @@ void main() {
     () async {
       final assets = await GouacheAssets.load();
       addTearDown(assets.dispose);
-      expect(assets.images.length, 14);
+      expect(assets.images.length, 16);
       final stage = await fixture.load();
       final evidence = Platform.environment['GLOWWORM_CAPTURE_DIR'];
       for (final spec in [
@@ -174,6 +176,10 @@ void main() {
         ('hall', 24),
         ('boarding', 24),
         ('inspection', 10),
+        ('ceiling-jump', 10),
+        ('low-pendant', 13),
+        ('mirror-crossing', 15),
+        ('docked-ferry', 24),
       ]) {
         final run = SectionedRun(stage)..inspectSection(spec.$2);
         if (spec.$1 == 'pasture') {
@@ -190,6 +196,45 @@ void main() {
         if (spec.$1 == 'hall') {
           run.restore(await fixture.rest(stage, 24, scenic: 1));
         }
+        if (spec.$1 == 'docked-ferry') {
+          run.restore(await fixture.rest(stage, 24, scenic: 3));
+        }
+        if (spec.$1 == 'ceiling-jump') {
+          run.world.placeAtSafeSupport(x: 600, feet: 768);
+          run.world.setPaused(false);
+          for (var i = 0; i < 40; i++) {
+            run.world.step(
+              PlayerInputFrame(jumpPressed: i == 0, jumpHeld: true),
+            );
+          }
+        }
+        if (spec.$1 == 'low-pendant') {
+          run.world.placeAtSafeSupport(x: 864, feet: 768);
+          run.world.setPaused(false);
+          run.world.step(PlayerInputFrame.idle, worldInput: fixture.signal(1));
+          for (var i = 0; i < 70; i++) {
+            run.world.step(
+              const PlayerInputFrame(horizontal: 1),
+              worldInput: fixture.signal(run.world.ticks + 1, tilt: 900),
+            );
+          }
+        }
+        if (spec.$1 == 'mirror-crossing') {
+          run.world.placeAtSafeSupport(x: 31 * 32.0, feet: 768);
+          run.world.setPaused(false);
+          for (var i = 0; i < 130; i++) {
+            run.world.step(
+              PlayerInputFrame.idle,
+              worldInput: WorldInputFrame({
+                ChannelSource.relativeRotation: WorldSample(
+                  value: i < 20 ? 0 : -250,
+                  tick: run.world.ticks + 1,
+                  origin: WorldInputOrigin.synthetic,
+                ),
+              }),
+            );
+          }
+        }
         if (spec.$1 == 'boarding') {
           run.ferryPhase = FerryPhase.boarding;
           run.boatX = 1440;
@@ -201,7 +246,12 @@ void main() {
           world: run.world,
           run: run,
           time: 12,
-          inspectionLighting: spec.$1 == 'inspection',
+          inspectionLighting: [
+            'inspection',
+            'ceiling-jump',
+            'low-pendant',
+            'mirror-crossing',
+          ].contains(spec.$1),
         ).paint(ui.Canvas(recorder), const ui.Size(1200, 650));
         final picture = recorder.endRecording(),
             image = await picture.toImage(1200, 650);
