@@ -309,3 +309,24 @@ and [theme follow-up](SWAYBOUND_TERRAIN_THEMES.md).
 The build installed with app data preserved and launched successfully on the
 paired iPhone, process 64653. Only a checked local milestone is saved; no push,
 PR or merge. / 新版已安装并启动，保留数据；仅本地阶段提交。
+
+## 2026-09-29 · Original limestone fill restored
+
+The user requested the earlier rock character. Reused the original terrain
+atlas's large limestone facets, moss and fissures at 240×128 world-pixel scale.
+Keep continuous masks and independent slope ribbons; stagger upright rows and
+blend their narrow overlaps to reduce hard cuts. Both clients share the new
+presentation parameters. Fine-grain bedrock v3 is archived, not loaded; source
+decoding falls by about 6 MiB to 120.01 MiB (20 images / 83 rectangles).
+按反馈恢复原图集岩石，保留连续填充与独立坡面；错位铺贴和窄重叠过渡减少接线，
+不修改原图像素、地图、输入或续玩身份，细颗粒 v3 留档而不加载。
+
+Verification: 12 focused and 841 full Mobile passes (one existing skip), clean
+analysis; 138 Web / 8 API / 45 contracts plus desktop runtime checks passed.
+Art/maps/legacy consistency passed. Six phone-aspect slopes and six real Web
+terrain views were inspected, with no browser page errors. Native appearance
+and frame pacing still need user review. See [commands and images](evidence/2026-09-29-glowworm-rock-material/README.md).
+
+The 20.8-second normal-entry profile build installed with app data preserved
+and launched on the paired iPhone, process 64753. One local milestone only;
+no push, PR or merge. / 新版已安装并启动，仅保存本地阶段提交。

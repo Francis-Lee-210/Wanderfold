@@ -11,11 +11,11 @@ The manifest also records SHA-256, dimensions and hand-reviewed sprite source
 rectangles. Backgrounds are opaque; atlas backgrounds use alpha transparency.
 原始文件保留不变；清单记录选用版本、哈希、尺寸和检查过的运行时裁切区域。
 
-21 selected PNG files provide 83 named frames: traveller poses and supplemental
+20 selected PNG files provide 83 named frames: traveller poses and supplemental
 walk sequences, ferryman poses, boat/hull/oar/dock, terrain, bridge and mirror parts, natural cave props,
 and five background plates. The hero uses the approved cream hood and teal
 cloak. The ferryman is taller; passengers are drawn between the boat and its
-near hull. 21 张选用 PNG 共提供 83 个命名画面；逻辑碰撞与素材尺寸独立。
+near hull. 20 张选用 PNG 共提供 83 个命名画面；逻辑碰撞与素材尺寸独立。
 
 Terrain fill rectangles deliberately sample the opaque interior. Renderers tile
 those samples rather than stretching a cliff face to the bottom of the screen.
@@ -148,7 +148,8 @@ overhead and is not native performance evidence. See the
 ## Continuous terrain and independent slopes / 连续地形与独立坡面
 
 The current pack selects `grass-surfaces-v2` for separate flat, uphill and
-downhill ribbons, and `grass-bedrock-v3` for the shared rock interior. All three
+downhill ribbons, and the original `terrain-atlas-v1` grass-fill rectangle for
+the shared rock interior (`pasture-bedrock` is an alias). All three
 surfaces retain a constant vertical scale and align their authored foot baselines
 to the actual terrain edge. A connected fill mask combines solid cells and slope
 triangles; world-anchored texture phase continues across the joins. Buried flat
@@ -162,13 +163,26 @@ local candidates at the start of this revision. Their masters and prompts are
 preserved unchanged. `grass-bedrock-v3` was generated with the built-in OpenAI
 image tool using v2 as reference; its exact request is
 [`prompts/grass-bedrock-v3.txt`](prompts/grass-bedrock-v3.txt). No source-pixel
-editing or external image download was used. Only surfaces v2 and bedrock v3
-are exported. The current count is **21 images / 83 rectangles**.
+editing or external image download was used. Bedrock v3 was subsequently
+rejected for its fine aggregate appearance; its master/prompt are archived,
+and it is no longer exported or decoded. The current count is
+**20 images / 83 rectangles**.
 表面 v2 与岩层 v2 是本轮开始前已有候选，保留原图和提示词；岩层 v3 是本轮内置
-imagegen 生成。两端仅加载表面 v2 与岩层 v3，当前共 21 图、83 个命名区域。
+imagegen 生成，后因颗粒过细的观感被替换，原图与提示词留档，不再导出加载。
+当前使用表面 v2 和旧图集岩层，共 20 图、83 个命名区域。
+
+The original rock restores large pale limestone faces, dark fissures and moss
+at the former 240×128 world-pixel scale. Staggered rows retain vertical
+orientation and blend across a 24-pixel overlap, avoiding four-way mirroring
+and hard horizontal cuts. Connected masks, independent slope surfaces and
+world texture phase remain intact. No master pixels were edited. Source RGBA
+decoding is now about 120.01 MiB, around 6 MiB below the v3-fill revision;
+this is not a measured native process-memory figure.
+恢复原先的大块浅色石灰岩、裂隙与苔藓，保持原岩块尺度；错位铺贴并在窄重叠带过渡，
+不倒置岩层。连续轮廓和独立坡面仍保留；不修改原图像素，源图解码约 120.01 MiB。
 
 The manifest's `terrainThemes` stores presentation metadata: fill sprite, world
-tile size, ribbon scale/depth, and flat/up/down sprite baselines. Mobile, Web
+tile size/pattern/overlap, ribbon scale/depth, and flat/up/down sprite baselines. Mobile, Web
 editor and desktop playtest consume these same values. This is preparation for
 theme palettes, not a completed theme selector or a new public publishing
 contract. See [the terrain plan](../../../docs/SWAYBOUND_TERRAIN_THEMES.md) and

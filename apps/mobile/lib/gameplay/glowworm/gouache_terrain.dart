@@ -18,6 +18,9 @@ class GouacheTerrain {
     final config = assets.manifest['terrainThemes'][theme] as Map;
     final width = (config['fillWidth'] as num).toDouble();
     final height = (config['fillHeight'] as num).toDouble();
+    final staggered = config['fillPattern'] == 'staggered';
+    final blend = (config['fillBlend'] as num? ?? 0).toDouble();
+    final rowStep = height - blend;
     canvas.save();
     canvas.clipPath(layout.fill, doAntiAlias: false);
     canvas.drawRect(
@@ -33,27 +36,56 @@ class GouacheTerrain {
     );
     // Both axes share one world-space phase, including underneath every slope.
     for (
-      var row = (view.top / height).floor();
-      row * height < view.bottom;
+      var row = (view.top / rowStep).floor() - (blend > 0 ? 1 : 0);
+      row * rowStep < view.bottom;
       row++
     ) {
+      // Rock strata keep their vertical direction. Offset alternate rows to
+      // avoid a repeated four-way mirror pattern in the original cliff art.
+      final shift = staggered && row.isOdd ? -width / 2 : 0.0;
+      final y = row * rowStep;
+      if (blend > 0) {
+        final rowBounds = Rect.fromLTRB(
+          view.left,
+          y,
+          view.right,
+          y + height + .5,
+        );
+        canvas.save();
+        canvas.clipRect(rowBounds);
+        canvas.saveLayer(rowBounds, Paint());
+      }
       for (
-        var col = (view.left / width).floor();
-        col * width < view.right;
+        var col = ((view.left - shift) / width).floor();
+        col * width + shift < view.right;
         col++
       ) {
-        final x = col * width, y = row * height;
+        final x = col * width + shift;
+        final flipX = (col + (staggered ? row : 0)).isOdd;
+        final flipY = !staggered && row.isOdd;
         canvas.save();
-        canvas.translate(
-          x + (col.isOdd ? width : 0),
-          y + (row.isOdd ? height : 0),
-        );
-        canvas.scale(col.isOdd ? -1 : 1, row.isOdd ? -1 : 1);
+        canvas.translate(x + (flipX ? width : 0), y + (flipY ? height : 0));
+        canvas.scale(flipX ? -1 : 1, flipY ? -1 : 1);
         assets.draw(
           canvas,
           config['fill'] as String,
           Rect.fromLTWH(0, 0, width + .5, height + .5),
         );
+        canvas.restore();
+      }
+      if (blend > 0) {
+        // Blend only the row overlap; the rest keeps the original sharp facets.
+        canvas.drawRect(
+          Rect.fromLTRB(view.left, y, view.right, y + height + .5),
+          Paint()
+            ..blendMode = BlendMode.dstIn
+            ..shader = Gradient.linear(
+              Offset(0, y),
+              Offset(0, y + blend),
+              const [Color(0x00ffffff), Color(0xffffffff)],
+            ),
+        );
+        canvas.restore();
         canvas.restore();
       }
     }

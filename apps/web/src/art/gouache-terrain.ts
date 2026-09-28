@@ -1,7 +1,25 @@
 import type { LevelDocumentV2 } from '@journalocracy/contracts'
-import { gouacheSource, gouacheSprite, gouacheTerrainTheme } from './gouache-pack'
+import { gouacheSource, gouacheSprite, gouacheTerrainTheme, type TerrainTheme } from './gouache-pack'
 import { terrainLayout } from './terrain-layout'
 const masks = new WeakMap<LevelDocumentV2, Path2D>()
+const blendedTiles = new WeakMap<TerrainTheme, HTMLCanvasElement>()
+
+function blendedTile(config: TerrainTheme): HTMLCanvasElement | undefined {
+  if (!config.fillBlend) return undefined
+  let tile = blendedTiles.get(config)
+  if (!tile) {
+    tile = document.createElement('canvas')
+    tile.width = Math.ceil(config.fillWidth); tile.height = Math.ceil(config.fillHeight)
+    const layer = tile.getContext('2d')!
+    gouacheSprite(layer, config.fill, 0, 0, tile.width, tile.height)
+    const fade = layer.createLinearGradient(0, 0, 0, config.fillBlend)
+    fade.addColorStop(0, 'rgba(255,255,255,0)'); fade.addColorStop(1, '#fff')
+    layer.globalCompositeOperation = 'destination-in'; layer.fillStyle = fade
+    layer.fillRect(0, 0, tile.width, tile.height)
+    blendedTiles.set(config, tile)
+  }
+  return tile
+}
 
 export function drawGouacheTerrain(ctx: CanvasRenderingContext2D, level: LevelDocumentV2, theme: 'pasture' | 'limestone', view: { left: number; top: number; right: number; bottom: number }) {
   const config = gouacheTerrainTheme(theme)
@@ -17,11 +35,16 @@ export function drawGouacheTerrain(ctx: CanvasRenderingContext2D, level: LevelDo
   ctx.save(); ctx.clip(mask)
   ctx.fillStyle = config.baseColor; ctx.fillRect(view.left, view.top, view.right - view.left, view.bottom - view.top)
   const { fillWidth: w, fillHeight: h } = config
-  for (let row = Math.floor(view.top / h); row * h < view.bottom; row++) {
-    for (let col = Math.floor(view.left / w); col * w < view.right; col++) {
-      const flipX = Math.abs(col % 2) === 1, flipY = Math.abs(row % 2) === 1
-      ctx.save(); ctx.translate(col * w + (flipX ? w : 0), row * h + (flipY ? h : 0)); ctx.scale(flipX ? -1 : 1, flipY ? -1 : 1)
-      gouacheSprite(ctx, config.fill, 0, 0, w + .5, h + .5); ctx.restore()
+  const staggered = config.fillPattern === 'staggered'
+  const blend = config.fillBlend ?? 0, step = h - blend, tile = blendedTile(config)
+  for (let row = Math.floor(view.top / step) - (blend > 0 ? 1 : 0); row * step < view.bottom; row++) {
+    const shift = staggered && Math.abs(row % 2) === 1 ? -w / 2 : 0
+    for (let col = Math.floor((view.left - shift) / w); col * w + shift < view.right; col++) {
+      const flipX = Math.abs((col + (staggered ? row : 0)) % 2) === 1, flipY = !staggered && Math.abs(row % 2) === 1
+      ctx.save(); ctx.translate(col * w + shift + (flipX ? w : 0), row * step + (flipY ? h : 0)); ctx.scale(flipX ? -1 : 1, flipY ? -1 : 1)
+      if (tile) ctx.drawImage(tile, 0, 0, w + .5, h + .5)
+      else gouacheSprite(ctx, config.fill, 0, 0, w + .5, h + .5)
+      ctx.restore()
     }
   }
   ctx.restore()
