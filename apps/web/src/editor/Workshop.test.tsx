@@ -3,12 +3,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Workshop } from './Workshop'
 import { BrowserDraft } from './view/browser-draft'
 import { RecoveryStore } from './core/recovery'
+import { blankSheet } from './view/browser-draft'
+import type { LevelDocumentV2 } from '@journalocracy/contracts'
 import { fitViewport, zoomViewport } from './view/viewport'
 
-function open() {
+function open(seed?: LevelDocumentV2) {
   const storage = new Map<string, string>()
   const store = new RecoveryStore({ getItem: key => storage.get(key) ?? null, setItem: (key, value) => { storage.set(key, value) }, removeItem: key => { storage.delete(key) } }, 'test', 'workshop')
-  const draft = new BrowserDraft(store, async action => action())
+  const draft = new BrowserDraft(store, async action => action(), seed ? { document: seed, baseRevision: null } : undefined)
   render(<Workshop draft={draft} />)
   return { model: draft.model, draft, store }
 }
@@ -23,6 +25,10 @@ function point(x: number, y: number) {
 function clickCell(x: number, y: number) {
   const canvas = screen.getByLabelText('Level map canvas')
   fireEvent.pointerDown(canvas, point(x, y)); fireEvent.pointerUp(canvas, point(x, y))
+}
+function setMapSize(width: number, height: number) {
+  fireEvent.change(screen.getByLabelText('Map columns'), { target: { value: String(width) } })
+  fireEvent.change(screen.getByLabelText('Map rows'), { target: { value: String(height) } })
 }
 function stroke(from: [number, number], to: [number, number], cancel = false) {
   const canvas = screen.getByLabelText('Level map canvas')
@@ -39,6 +45,10 @@ beforeEach(() => {
   HTMLCanvasElement.prototype.setPointerCapture = vi.fn()
   HTMLCanvasElement.prototype.hasPointerCapture = () => true
   HTMLCanvasElement.prototype.releasePointerCapture = vi.fn()
+  HTMLButtonElement.prototype.setPointerCapture = vi.fn()
+  HTMLButtonElement.prototype.hasPointerCapture = () => true
+  HTMLButtonElement.prototype.releasePointerCapture = vi.fn()
+  vi.spyOn(HTMLCanvasElement.prototype, 'getBoundingClientRect').mockReturnValue({ x: 0, y: 0, left: 0, top: 0, right: 800, bottom: 600, width: 800, height: 600, toJSON: () => ({}) })
 })
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.useRealTimers() })
 

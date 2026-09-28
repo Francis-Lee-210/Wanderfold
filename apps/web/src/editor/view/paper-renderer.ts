@@ -1,8 +1,8 @@
-import { COMPONENTS } from '@journalocracy/contracts'
 import type { ComponentKind, DecorationKind, GridPoint, GridRect, LevelDocumentV2, LevelEntity } from '@journalocracy/contracts'
 import { TILE } from './viewport'
 import { drawPaperPlatform, drawPaperSpike, drawPaperSprite, ledgeArtMask, solidArtMask, spikeHasSolidBacking } from '../../art/paper-atlas'
 import { decorationVisibility } from '../../art/decoration-visibility'
+import { gridLine } from '../core/grid'
 import type { SurfaceSize, Viewport } from './viewport'
 
 // Text palette symbols accompany shared Paper Theatre vector resources.
@@ -25,7 +25,7 @@ export interface RenderOverlay {
   points?: readonly GridPoint[]
   region?: GridRect | null
   hover?: GridPoint | null
-  placement?: ComponentKind | null
+  placement?: { entity: LevelEntity; valid: boolean } | null
   move?: { ids: readonly string[]; dx: number; dy: number }
 }
 function decoration(ctx: CanvasRenderingContext2D, kind: DecorationKind, x: number, y: number, hidden: boolean, diagnostic: boolean) {
@@ -221,7 +221,27 @@ export function renderPaperMap(ctx: CanvasRenderingContext2D, size: SurfaceSize,
   for (const point of overlay.points ?? []) ctx.fillRect(point.x * TILE, point.y * TILE, TILE, TILE)
   if (overlay.region) { const area = overlay.region; ctx.fillRect(area.x * TILE, area.y * TILE, area.width * TILE, area.height * TILE) }
   if (overlay.move) for (const item of document.entities) if (overlay.move.ids.includes(item.id)) entity(ctx, { ...item, x: item.x + overlay.move.dx, y: item.y + overlay.move.dy }, true, document.terrain[(item.y + overlay.move.dy) * width + item.x + overlay.move.dx] === 'solid', spikeHasSolidBacking(document.terrain, width, item.x + overlay.move.dx, item.y + overlay.move.dy, item.kind))
-  if (overlay.hover && overlay.placement) { const def = COMPONENTS[overlay.placement]; entity(ctx, { ...overlay.hover, kind: overlay.placement, definitionVersion: def.version, width: def.width[2], height: def.height[2] }, false, document.terrain[overlay.hover.y * width + overlay.hover.x] === 'solid', spikeHasSolidBacking(document.terrain, width, overlay.hover.x, overlay.hover.y, overlay.placement)) }
+  if (overlay.placement) {
+    const ghost = overlay.placement.entity
+    ctx.save(); ctx.globalAlpha = .65
+    if (ghost.kind === 'ferryPlatform' || ghost.kind === 'tiltElevator') vehicleTrack(ctx, ghost)
+    else if (ghost.track.length) { ctx.strokeStyle = overlay.placement.valid ? PAPER.moss : PAPER.danger; ctx.lineWidth = 2; ctx.setLineDash([5, 4]); ctx.beginPath(); ghost.track.forEach((point, index) => index ? ctx.lineTo((point.x + .5) * TILE, (point.y + .5) * TILE) : ctx.moveTo((point.x + .5) * TILE, (point.y + .5) * TILE)); ctx.stroke() }
+    if (ghost.activation) {
+      activationArea(ctx, ghost.activation, true)
+      if (ghost.kind === 'ferryPlatform' || ghost.kind === 'tiltElevator') {
+        ctx.save(); ctx.fillStyle = '#eab85f22'; ctx.strokeStyle = PAPER.light; ctx.setLineDash([3, 5]); ctx.lineWidth = 1.5
+        for (let index = 1; index < ghost.track.length; index++) for (const point of gridLine(ghost.track[index - 1], ghost.track[index]).slice(1)) {
+          const area = { ...ghost.activation, x: ghost.activation.x + point.x - ghost.x, y: ghost.activation.y + point.y - ghost.y }
+          ctx.fillRect(area.x * TILE, area.y * TILE, area.width * TILE, area.height * TILE)
+          ctx.strokeRect(area.x * TILE, area.y * TILE, area.width * TILE, area.height * TILE)
+        }
+        ctx.restore()
+      }
+    }
+    entity(ctx, ghost, false, document.terrain[ghost.y * width + ghost.x] === 'solid', spikeHasSolidBacking(document.terrain, width, ghost.x, ghost.y, ghost.kind))
+    ctx.globalAlpha = 1; ctx.strokeStyle = overlay.placement.valid ? PAPER.moss : PAPER.danger; ctx.lineWidth = 3 / view.scale; ctx.setLineDash([6 / view.scale, 4 / view.scale]); ctx.strokeRect(ghost.x * TILE, ghost.y * TILE, ghost.width * TILE, ghost.height * TILE)
+    ctx.restore()
+  }
   ctx.globalAlpha = 1
   if (overlay.activationPlacement) activationArea(ctx, overlay.activationPlacement, true)
   if (overlay.hover) { ctx.strokeStyle = PAPER.ink; ctx.lineWidth = 1 / view.scale; ctx.strokeRect(overlay.hover.x * TILE, overlay.hover.y * TILE, TILE, TILE) }

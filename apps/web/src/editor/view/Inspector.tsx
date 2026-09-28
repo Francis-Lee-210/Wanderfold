@@ -2,9 +2,32 @@ import { useId } from 'react'
 import { CHANNELS, COMPONENTS } from '@journalocracy/contracts'
 import type { ChannelSource, LevelDocumentV2, LevelEntity, ParameterDefinition } from '@journalocracy/contracts'
 import type { EditorModel, EditorSnapshot } from '../core/editor-model'
+import type { ResizeAnalysis } from '../core/resize-analysis'
 import { SYMBOLS } from './paper-renderer'
 
 type Run = (action: () => unknown) => void
+interface ResizeControls {
+  width: string; height: string; revision: number; preview: (ResizeAnalysis & { sourceRevision: number }) | null; error: string
+  onWidth: (value: string) => void; onHeight: (value: string) => void
+  onPreview: () => void; onCancel: () => void; onApply: () => void; onFocus: (id: string) => void
+}
+function ResizePanel({ document, resize }: { document: LevelDocumentV2; resize: ResizeControls }) {
+  const preview = resize.preview
+  const stale = !!preview && preview.sourceRevision !== resize.revision
+  return <section className="inspector-section resize-panel"><h3>Map size</h3>
+    <div className="field-pair"><label className="field"><span>Map columns</span><input type="number" required min={16} max={128} step={1} value={resize.width} onChange={event => resize.onWidth(event.target.value)} /></label><label className="field"><span>Map rows</span><input type="number" required min={12} max={64} step={1} value={resize.height} onChange={event => resize.onHeight(event.target.value)} /></label></div>
+    <p className="micro-copy">Current map: {document.dimensions.width} × {document.dimensions.height}. 32 logical pixels per tile. The top-left corner stays fixed.</p>
+    <div className="resize-actions"><button onClick={resize.onPreview}>Preview size</button><button onClick={resize.onCancel}>Cancel resize</button><button className="primary-button" disabled={!preview || (preview.blockers.length > 0 && !stale)} onClick={resize.onApply}>Apply resize</button></div>
+    {resize.error && <p className="resize-error" role="alert">{resize.error}</p>}
+    {stale && <p className="micro-copy">The map changed since this preview. Preview again or use Apply to refresh the analysis.</p>}
+    {preview && <div className="resize-analysis" aria-label="Resize analysis"><p>Proposed boundary: {preview.width} × {preview.height} cells.</p>
+      <p>Minimum structural size: {preview.minimumWidth} × {preview.minimumHeight} cells.</p>
+      <p className="micro-copy">Minimum size preserves structural objects only. It does not guarantee terrain preservation or playability.</p>
+      <ul className="resize-counts"><li>Terrain cells removed: {preview.cropped.terrain}</li><li>Rear decoration cells removed: {preview.cropped.back}</li><li>Front decoration cells removed: {preview.cropped.front}</li></ul>
+      {preview.blockers.length ? <><p>Resize blocked by {preview.blockers.length} structural footprint{preview.blockers.length === 1 ? '' : 's'}:</p><ul className="resize-blockers">{preview.blockers.map((blocker, index) => <li key={`${blocker.entityId}-${index}`}><span>{blocker.label} at ({blocker.location.x}, {blocker.location.y}): {blocker.reason}.</span><button onClick={() => resize.onFocus(blocker.entityId)}>Select {blocker.label}</button></li>)}</ul></> : <p className="micro-copy">No structural blockers. {Object.values(preview.cropped).some(count => count > 0) ? 'Apply requires confirmation for painted cells.' : 'Apply needs no content-loss confirmation.'}</p>}
+    </div>}
+  </section>
+}
 export function NumberField({ label, value, min, max, unit, commit }: { label: string; value: number; min: number; max: number; unit?: string; commit: (value: number) => void }) {
   const id = useId()
   function finish(input: HTMLInputElement) {
@@ -38,12 +61,13 @@ function Connections({ item, document, model, run }: { item: LevelEntity; docume
     <p className="micro-copy">Choose a source on the receiving component. Incompatible signals and loops are rejected.</p>
   </section>
 }
-export function Inspector({ snapshot, model, run, placingShore, onPlaceShore }: { snapshot: EditorSnapshot; model: EditorModel; run: Run; placingShore: boolean; onPlaceShore: () => void }) {
+export function Inspector({ snapshot, model, run, placingShore, onPlaceShore, resize }: { snapshot: EditorSnapshot; model: EditorModel; run: Run; placingShore: boolean; onPlaceShore: () => void; resize: ResizeControls }) {
   const document = snapshot.document
   const item = snapshot.selectedIds.length === 1 ? document.entities.find(item => item.id === snapshot.selectedIds[0]) : undefined
   const definition = item ? COMPONENTS[item.kind] : undefined
   return <aside className="inspector" aria-label="Map inspector">
     <div className="panel-heading"><span>03 / DETAILS</span><span>{snapshot.selectedIds.length ? `${snapshot.selectedIds.length} selected` : 'Map'}</span></div>
+    <ResizePanel document={document} resize={resize} />
     {item && definition ? <>
       <div className="inspector-title"><span className={`large-symbol category-${definition.category}`}>{SYMBOLS[item.kind]}</span><div><h2>{definition.label}</h2><p>{definition.category} · {item.width} × {item.height}</p></div></div>
       <section className="inspector-section"><h3>Placement</h3><div className="field-pair">
@@ -78,7 +102,6 @@ export function Inspector({ snapshot, model, run, placingShore, onPlaceShore }: 
       <button className="delete-button" onClick={() => run(() => model.remove([item.id]))}>Delete component</button>
     </> : <>
       <div className="inspector-title"><span className="large-symbol">▤</span><div><h2>{snapshot.selectedIds.length ? 'Group selection' : 'Your paper stage'}</h2><p>{document.entities.length} components · {document.links.length} links</p></div></div>
-      <section className="inspector-section"><h3>Map size</h3><div className="field-pair"><NumberField label="Map columns" value={document.dimensions.width} min={16} max={128} commit={width => run(() => model.resize(width, document.dimensions.height))} /><NumberField label="Map rows" value={document.dimensions.height} min={12} max={64} commit={height => run(() => model.resize(document.dimensions.width, height))} /></div><p className="micro-copy">32 logical pixels per tile. Resizing keeps the top-left corner; components must remain inside the map.</p></section>
       {snapshot.selectedIds.length > 1 && <section className="inspector-section"><p>Drag any selected component to move the group. Shift-click changes the selection.</p><button className="delete-button" onClick={() => run(() => model.remove(snapshot.selectedIds))}>Delete selected components</button></section>}
       <section className="inspector-section"><h3>Authoring checks</h3>{snapshot.playableIssues.length ? <ul className="issue-list">{snapshot.playableIssues.slice(0, 8).map((issue, index) => <li key={index}>{issue.message}</li>)}</ul> : <p className="micro-copy">Start, exit and layout checks pass.</p>}<p className="micro-copy">Play through this stage to check each jump and mechanism.</p></section>
     </>}

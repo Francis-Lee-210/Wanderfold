@@ -1,8 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent } from 'react'
-import type { ComponentKind, GridPoint, GridRect } from '@journalocracy/contracts'
+import { COMPONENTS } from '@journalocracy/contracts'
+import type { ComponentKind, GridPoint, GridRect, LevelEntity } from '@journalocracy/contracts'
 import { EditorModel } from '../core/editor-model'
 import type { EditorClipboard, EditorSnapshot, PaintBrush } from '../core/editor-model'
+import type { ResizeAnalysis } from '../core/resize-analysis'
 import { contains, gridLine, gridRectangle, rectangleCells } from '../core/grid'
 import { fitViewport, gridPoint, zoomViewport } from './viewport'
 import type { SurfaceSize, Viewport } from './viewport'
@@ -10,23 +12,84 @@ import { renderPaperMap } from './paper-renderer'
 
 export type EditorTool = 'select' | 'brush' | 'line' | 'rectangle' | 'fill' | 'erase' | 'pan' | 'place' | 'paste' | 'activation'
 export interface Layers { grid: boolean; back: boolean; front: boolean; links: boolean; activation: boolean }
+export interface PaletteDrag { kind: ComponentKind; pointerId: number; startX: number; startY: number; clientX: number; clientY: number; sourceRevision: number; active: boolean }
+function footprintDescription(entity: LevelEntity): string {
+  const details = [`Body ${entity.width} × ${entity.height}.`]
+  if (entity.track.length) details.push(`Track ${entity.track.map(point => `${point.x}, ${point.y}`).join(' to ')}.`)
+  if (entity.activation) details.push(`Marked shore ${entity.activation.width} × ${entity.activation.height}${entity.kind === 'ferryPlatform' || entity.kind === 'tiltElevator' ? ' travels with it' : ''}.`)
+  return details.join(' ')
+}
 interface Gesture {
   id: number; tool: EditorTool; start: GridPoint; last: GridPoint; points: GridPoint[]
   origin: GridPoint; view: Viewport; revision: number; moveIds: readonly string[]; extend: boolean
 }
 interface Props {
   model: EditorModel; snapshot: EditorSnapshot; tool: EditorTool; brush: PaintBrush; component: ComponentKind
-  clipboard: EditorClipboard | null; region: GridRect | null; layers: Layers
+  clipboard: EditorClipboard | null; region: GridRect | null; layers: Layers; resizePreview: ResizeAnalysis | null
+  paletteDrag: PaletteDrag | null; onPaletteDragChange: (drag: PaletteDrag | null) => void; onPaletteDragEnd: (consumed: boolean) => void
   onRegion: (region: GridRect | null) => void; onActivationPlaced: () => void; report: (message: string) => void; run: (action: () => unknown) => void
 }
-export function MapCanvas({ model, snapshot, tool, brush, component, clipboard, region, layers, onRegion, onActivationPlaced, report, run }: Props) {
+export function MapCanvas({ model, snapshot, tool, brush, component, clipboard, region, layers, resizePreview, paletteDrag, onPaletteDragChange, onPaletteDragEnd, onRegion, onActivationPlaced, report, run }: Props) {
   const host = useRef<HTMLDivElement>(null); const canvas = useRef<HTMLCanvasElement>(null)
   const [size, setSize] = useState<SurfaceSize>({ width: 800, height: 600 })
   const [manualView, setManualView] = useState<Viewport | null>(null)
   const [hover, setHover] = useState<GridPoint | null>(null)
+  const [dragLocal, setDragLocal] = useState<GridPoint | null>(null)
   const [gesture, setGesture] = useState<Gesture | null>(null)
   const active = useRef<Gesture | null>(null)
-  const view = manualView ?? fitViewport(size, snapshot.document.dimensions.width, snapshot.document.dimensions.height)
+  const dragRef = useRef(paletteDrag)
+  useEffect(() => { dragRef.current = paletteDrag }, [paletteDrag])
+  const view = resizePreview
+    ? fitViewport(size, Math.max(snapshot.document.dimensions.width, resizePreview.width), Math.max(snapshot.document.dimensions.height, resizePreview.height))
+    : manualView ?? fitViewport(size, snapshot.document.dimensions.width, snapshot.document.dimensions.height)
+  const paletteLocal = useCallback((clientX: number, clientY: number): GridPoint | null => {
+    const rect = canvas.current?.getBoundingClientRect()
+    if (!rect || clientX < rect.left || clientY < rect.top || clientX >= rect.right || clientY >= rect.bottom) return null
+    return { x: clientX - rect.left, y: clientY - rect.top }
+  }, [])
+  const palettePoint = useCallback((clientX: number, clientY: number): GridPoint | null => {
+    const local = paletteLocal(clientX, clientY)
+    return local ? gridPoint(local, view) : null
+  }, [paletteLocal, view])
+  const dragPoint = paletteDrag?.active && dragLocal ? gridPoint(dragLocal, view) : null
+  const dragPreview = dragPoint && paletteDrag ? model.previewPlacement(paletteDrag.kind, dragPoint) : null
+  const clickPreview = !paletteDrag && tool === 'place' && hover ? model.previewPlacement(component, hover) : null
+  const footprint = dragPreview?.entity ? ` ${footprintDescription(dragPreview.entity)}` : ''
+  useEffect(() => {
+    if (!paletteDrag) return
+    const moving = (event: PointerEvent) => {
+      const drag = dragRef.current
+      if (!drag || event.pointerId !== drag.pointerId) return
+      const active = drag.active || Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) >= 5
+      if (!active && event.clientX === drag.clientX && event.clientY === drag.clientY) return
+      const next = { ...drag, clientX: event.clientX, clientY: event.clientY, active }
+      dragRef.current = next; setDragLocal(active ? paletteLocal(event.clientX, event.clientY) : null); onPaletteDragChange(next)
+    }
+    const ending = (event: PointerEvent) => {
+      const drag = dragRef.current
+      if (!drag || event.pointerId !== drag.pointerId) return
+      if (drag.active) {
+        const point = palettePoint(event.clientX, event.clientY)
+        if (point) {
+          // Always use the current document and the release coordinate, even if
+          // the map or viewport changed after the last preview frame.
+          const changed = model.getSnapshot().revision !== drag.sourceRevision
+          const current = model.previewPlacement(drag.kind, point)
+          if (current.valid) run(() => model.place(drag.kind, point))
+          else report(`Cannot place ${COMPONENTS[drag.kind].label} here: ${changed ? 'The map changed during this drag. ' : ''}${current.reason}`)
+        }
+      }
+      dragRef.current = null; onPaletteDragEnd(drag.active)
+    }
+    const cancel = () => { if (dragRef.current) { dragRef.current = null; onPaletteDragEnd(true) } }
+    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') { event.preventDefault(); event.stopImmediatePropagation(); cancel() } }
+    window.addEventListener('pointermove', moving)
+    window.addEventListener('pointerup', ending)
+    window.addEventListener('pointercancel', cancel)
+    window.addEventListener('blur', cancel)
+    window.addEventListener('keydown', escape, true)
+    return () => { window.removeEventListener('pointermove', moving); window.removeEventListener('pointerup', ending); window.removeEventListener('pointercancel', cancel); window.removeEventListener('blur', cancel); window.removeEventListener('keydown', escape, true) }
+  }, [paletteDrag, paletteLocal, palettePoint, model, onPaletteDragChange, onPaletteDragEnd, report, run])
   useEffect(() => {
     const node = host.current
     if (!node) return
@@ -45,11 +108,38 @@ export function MapCanvas({ model, snapshot, tool, brush, component, clipboard, 
     if (gesture?.tool === 'line') points = gridLine(gesture.start, gesture.last)
     if (gesture?.tool === 'rectangle') points = rectangleCells(gridRectangle(gesture.start, gesture.last))
     const activation = snapshot.selectedIds.length === 1 ? snapshot.document.entities.find(item => item.id === snapshot.selectedIds[0])?.activation : null
-    renderPaperMap(ctx, size, view, snapshot.document, { ...layers, selectedIds: snapshot.selectedIds, hover, region: selected,
-      points, placement: tool === 'place' ? component : null,
+    renderPaperMap(ctx, size, view, snapshot.document, { ...layers, selectedIds: snapshot.selectedIds, hover: paletteDrag ? null : hover, region: selected,
+      points, placement: dragPreview?.entity ? { entity: dragPreview.entity, valid: dragPreview.valid } : clickPreview?.entity ? { entity: clickPreview.entity, valid: clickPreview.valid } : null,
       activationPlacement: tool === 'activation' && hover && activation ? { ...activation, ...hover } : null,
       move: gesture?.moveIds.length ? { ids: gesture.moveIds, dx: gesture.last.x - gesture.start.x, dy: gesture.last.y - gesture.start.y } : undefined })
-  }, [size, view, snapshot, layers, hover, gesture, region, tool, component])
+    if (dragPoint && dragPreview && !dragPreview.valid && !dragPreview.entity) {
+      ctx.save(); ctx.strokeStyle = '#aa5250'; ctx.fillStyle = '#aa525044'; ctx.lineWidth = 3; ctx.fillRect(view.x + dragPoint.x * 32 * view.scale, view.y + dragPoint.y * 32 * view.scale, 32 * view.scale, 32 * view.scale); ctx.strokeRect(view.x + dragPoint.x * 32 * view.scale, view.y + dragPoint.y * 32 * view.scale, 32 * view.scale, 32 * view.scale); ctx.restore()
+    }
+    if (resizePreview) {
+      const tile = 32 * view.scale
+      const old = snapshot.document.dimensions
+      ctx.save()
+      ctx.fillStyle = '#aa52504d'
+      if (resizePreview.width < old.width) ctx.fillRect(view.x + resizePreview.width * tile, view.y, (old.width - resizePreview.width) * tile, old.height * tile)
+      if (resizePreview.height < old.height) ctx.fillRect(view.x, view.y + resizePreview.height * tile, Math.min(old.width, resizePreview.width) * tile, (old.height - resizePreview.height) * tile)
+      ctx.fillStyle = '#5c8b7a38'
+      if (resizePreview.width > old.width) ctx.fillRect(view.x + old.width * tile, view.y, (resizePreview.width - old.width) * tile, Math.min(old.height, resizePreview.height) * tile)
+      if (resizePreview.height > old.height) ctx.fillRect(view.x, view.y + old.height * tile, resizePreview.width * tile, (resizePreview.height - old.height) * tile)
+      ctx.setLineDash([7, 5]); ctx.lineWidth = 2; ctx.strokeStyle = '#223c42'
+      ctx.strokeRect(view.x, view.y, resizePreview.width * tile, resizePreview.height * tile)
+      ctx.setLineDash([])
+      ctx.fillStyle = '#aa525055'; ctx.strokeStyle = '#aa5250'; ctx.lineWidth = 2
+      for (const blocker of resizePreview.blockers) {
+        const { x, y, width, height } = blocker.location
+        const focused = snapshot.selectedIds.includes(blocker.entityId)
+        ctx.strokeStyle = focused ? '#eab85f' : '#aa5250'
+        ctx.lineWidth = focused ? 4 : 2
+        ctx.fillRect(view.x + x * tile, view.y + y * tile, width * tile, height * tile)
+        ctx.strokeRect(view.x + x * tile, view.y + y * tile, width * tile, height * tile)
+      }
+      ctx.restore()
+    }
+  }, [size, view, snapshot, layers, hover, gesture, region, tool, component, resizePreview, paletteDrag, dragPoint, dragPreview, clickPreview])
   useEffect(() => {
     const node = canvas.current
     if (!node) return
@@ -138,6 +228,8 @@ export function MapCanvas({ model, snapshot, tool, brush, component, clipboard, 
     <canvas ref={canvas} tabIndex={0} aria-label="Level map canvas" className={`map-canvas tool-${tool}`} style={{ width: size.width, height: size.height }}
       onPointerDown={down} onPointerMove={move} onPointerUp={event => end(event)} onPointerCancel={event => end(event, true)} onLostPointerCapture={event => end(event, true)} onPointerLeave={() => { if (!active.current) setHover(null) }} />
     <div className="canvas-caption"><span>THE STAGE</span><span>{snapshot.document.dimensions.width} × {snapshot.document.dimensions.height} tiles · 32 px</span></div>
+    {resizePreview && <div className="resize-canvas-caption">Proposed {resizePreview.width} × {resizePreview.height} · top-left fixed{resizePreview.blockers.length ? ` · ${resizePreview.blockers.length} blocked` : ''}</div>}
+    {paletteDrag?.active && <div className={`palette-drag-caption${dragPreview && !dragPreview.valid ? ' is-invalid' : ''}`} role="status" aria-live="polite">{dragPoint ? dragPreview?.valid ? `Drop to place ${COMPONENTS[paletteDrag.kind].label} at ${dragPoint.x}, ${dragPoint.y}.${footprint}` : `Cannot place ${COMPONENTS[paletteDrag.kind].label} here: ${dragPreview?.reason ?? 'Invalid location.'}` : 'Move over the map to place this component.'}</div>}
     <div className="viewport-controls"><span aria-live="off">{hover ? `${hover.x}, ${hover.y}` : '—, —'}</span>
       <button aria-label="Zoom out" onClick={() => setManualView(zoomViewport(view, .8, { x: size.width / 2, y: size.height / 2 }))}>−</button>
       <span>{Math.round(view.scale * 100)}%</span>
