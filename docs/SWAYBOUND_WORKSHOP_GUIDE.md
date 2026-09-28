@@ -30,7 +30,7 @@ The anonymous sketchbook is intentionally separate. To move its content into an 
 
 ## Build and edit
 
-The left palette contains terrain, two decoration layers and 28 component choices. The legacy compass beacon remains importable and editable through Scene contents and the inspector, but is no longer offered for new placement. Earth blocks movement. Ledges represent one-way platforms. Behind/In front are visual layers and never become collision terrain.
+The left palette has category tabs for Building blocks / decor, Journey, Hazards, Moving mechanisms, Sensor stations and Device experiments. Only the selected category's choices are shown. Left/Right moves focus between tabs, Home/End jumps to the ends, and Enter/Space selects the focused tab. Search finds displayed component and material names across every category, with category labels on results; Clear search returns to the category selected before searching. The legacy compass beacon remains importable and editable through Scene contents and the inspector, but is no longer offered for new placement or search. Browsing and searching do not edit the map or add undo history. Within Building blocks, Terrain, Behind and In front still select the paint layer independently of the category tabs. Earth blocks movement. Ledges represent one-way platforms. Behind/In front are visual layers and never become collision terrain.
 
 | Tool | Shortcut | Action |
 | --- | --- | --- |
@@ -43,6 +43,7 @@ The left palette contains terrain, two decoration layers and 28 component choice
 | Pan | H | Drag the viewport; middle-button dragging also pans |
 
 Scroll pans. Ctrl/Command + scroll zooms around the pointer. The bottom controls zoom around the viewport centre or fit the map. Escape, pointer cancellation and window focus loss discard unfinished gestures. Invalid edits leave the document unchanged and show the validation error.
+The existing V/B/L/R/F/E/H keys are shown on the tool buttons. Editor shortcuts apply while working on the map; focused text fields, palette controls, dialogs and desktop playtest controls keep their own keyboard behavior.
 
 Select components to edit their position, footprint and parameters in the right inspector. Numeric fields commit on Enter or leaving the field; Escape restores the previous value. Arrows move the selected group one tile. Text inputs retain normal typing shortcuts. Scene contents provides a list for selecting components without aiming at small symbols.
 

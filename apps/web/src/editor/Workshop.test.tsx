@@ -12,6 +12,10 @@ function open() {
   render(<Workshop draft={draft} />)
   return { model: draft.model, draft, store }
 }
+function chooseComponent(label: string) {
+  fireEvent.change(screen.getByRole('searchbox', { name: 'Search palette' }), { target: { value: label } })
+  fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${label}`) }))
+}
 function point(x: number, y: number) {
   const view = fitViewport({ width: 800, height: 600 }, 32, 18)
   return { clientX: view.x + (x + .5) * 32 * view.scale, clientY: view.y + (y + .5) * 32 * view.scale, pointerId: 1, button: 0 }
@@ -39,6 +43,156 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.useRealTimers() })
 
 describe('Workshop input and persistence integration', () => {
+  it('shows all categories without changing the document, history, tool, or paint layer', async () => {
+    const { model, draft, store } = open()
+    await act(() => vi.advanceTimersByTimeAsync(250))
+    const before = model.getSnapshot()
+    const saved = store.load().record?.generation
+    const palette = within(screen.getByRole('complementary', { name: 'Tile palette' }))
+    const labels = ['Building blocks / decor', 'Journey', 'Hazards', 'Moving mechanisms', 'Sensor stations', 'Device experiments']
+    expect(palette.getAllByRole('tab').map(tab => tab.textContent)).toEqual(labels)
+    fireEvent.click(palette.getByRole('button', { name: 'In front' }))
+    expect(palette.getByRole('button', { name: 'In front' })).toHaveAttribute('aria-pressed', 'true')
+    const selectedBrush = screen.getByRole('button', { name: 'Brush tool' })
+    for (const label of labels.slice(1)) {
+      fireEvent.click(palette.getByRole('tab', { name: label }))
+      expect(palette.getByRole('tab', { name: label })).toHaveAttribute('aria-selected', 'true')
+      expect(selectedBrush).toHaveAttribute('aria-pressed', 'true')
+    }
+    fireEvent.click(palette.getByRole('tab', { name: labels[0] }))
+    expect(palette.getByRole('button', { name: 'In front' })).toHaveAttribute('aria-pressed', 'true')
+    expect(model.getSnapshot().document).toBe(before.document)
+    expect(model.getSnapshot().revision).toBe(before.revision)
+    expect(model.getSnapshot().undoLabel).toBe(before.undoLabel)
+    expect(draft.getSnapshot().kind).toBe('saved')
+    await act(() => vi.advanceTimersByTimeAsync(250))
+    expect(store.load().record?.generation).toBe(saved)
+  })
+
+  it('searches displayed material and component names across categories, then restores the prior tab', () => {
+    const { model } = open()
+    const palette = within(screen.getByRole('complementary', { name: 'Tile palette' }))
+    fireEvent.click(palette.getByRole('tab', { name: 'Hazards' }))
+    const before = model.getSnapshot()
+    const search = palette.getByRole('searchbox', { name: 'Search palette' })
+    fireEvent.change(search, { target: { value: 'Prism' } })
+    expect(palette.getByRole('button', { name: /^Prism wheel/ })).toBeInTheDocument()
+    expect(palette.getByRole('button', { name: /^Prism bridge/ })).toBeInTheDocument()
+    expect(palette.getByText(/Sensor stations · 1 × 1/)).toBeInTheDocument()
+    fireEvent.click(palette.getByRole('button', { name: /^Prism wheel/ }))
+    expect(screen.getByText('Prism wheel', { selector: '.stage-guidance strong' })).toBeInTheDocument()
+    fireEvent.change(search, { target: { value: 'Earth' } })
+    expect(palette.getByRole('button', { name: /Earth/ })).toBeInTheDocument()
+    fireEvent.click(palette.getByRole('button', { name: /Earth/ }))
+    expect(screen.getByRole('button', { name: 'Brush tool' })).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.change(search, { target: { value: 'Grass' } })
+    expect(palette.getByRole('button', { name: /Grass/ })).toBeInTheDocument()
+    fireEvent.change(search, { target: { value: 'railPlatform' } })
+    expect(palette.getByText(/No palette items match/)).toBeInTheDocument()
+    fireEvent.change(search, { target: { value: 'Compass windmill' } })
+    expect(palette.getByText(/No palette items match/)).toBeInTheDocument()
+    expect(palette.queryByRole('button', { name: /^Compass windmill/ })).not.toBeInTheDocument()
+    fireEvent.click(palette.getByRole('button', { name: 'Clear search' }))
+    expect(search).toHaveValue('')
+    expect(palette.getByRole('tab', { name: 'Hazards' })).toHaveAttribute('aria-selected', 'true')
+    expect(palette.getByRole('button', { name: /^Upward spikes/ })).toBeInTheDocument()
+    expect(model.getSnapshot().document).toBe(before.document)
+    expect(model.getSnapshot().revision).toBe(before.revision)
+    expect(model.getSnapshot().undoLabel).toBe(before.undoLabel)
+  })
+
+  it('navigates tabs by keyboard without nudging a selected component', () => {
+    const { model } = open()
+    act(() => { model.place('playerSpawn', { x: 6, y: 10 }) })
+    const entity = model.getSnapshot().document.entities.find(item => item.kind === 'playerSpawn')!
+    act(() => model.select([entity.id]))
+    const palette = within(screen.getByRole('complementary', { name: 'Tile palette' }))
+    const building = palette.getByRole('tab', { name: 'Building blocks / decor' })
+    act(() => building.focus())
+    fireEvent.keyDown(building, { key: 'ArrowRight' })
+    const journey = palette.getByRole('tab', { name: 'Journey' })
+    expect(journey).toHaveFocus()
+    expect(building).toHaveAttribute('aria-selected', 'true')
+    fireEvent.keyDown(journey, { key: 'Enter' })
+    expect(journey).toHaveAttribute('aria-selected', 'true')
+    fireEvent.keyDown(journey, { key: 'End' })
+    const device = palette.getByRole('tab', { name: 'Device experiments' })
+    expect(device).toHaveFocus()
+    fireEvent.keyDown(device, { key: ' ' })
+    expect(device).toHaveAttribute('aria-selected', 'true')
+    fireEvent.keyDown(device, { key: 'Home' })
+    expect(building).toHaveFocus()
+    fireEvent.keyDown(building, { key: 'ArrowLeft' })
+    expect(device).toHaveFocus()
+    expect(model.getSnapshot().document.entities.find(item => item.id === entity.id)).toEqual(entity)
+  })
+
+  it('shows each existing shortcut and routes it only from the canvas or noninteractive workspace', () => {
+    open()
+    const tools = [['v', 'Select'], ['b', 'Brush'], ['l', 'Line'], ['r', 'Rectangle'], ['f', 'Fill'], ['e', 'Erase'], ['h', 'Pan']] as const
+    const canvas = screen.getByLabelText('Level map canvas')
+    for (const [key, label] of tools) {
+      const button = screen.getByRole('button', { name: `${label} tool` })
+      expect(within(button).getByText(key.toUpperCase())).toBeVisible()
+      fireEvent.keyDown(canvas, { key })
+      expect(button).toHaveAttribute('aria-pressed', 'true')
+    }
+    const search = screen.getByRole('searchbox', { name: 'Search palette' })
+    fireEvent.keyDown(search, { key: 'v' })
+    expect(screen.getByRole('button', { name: 'Pan tool' })).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.compositionStart(canvas)
+    fireEvent.keyDown(canvas, { key: 'b', isComposing: true })
+    fireEvent.keyDown(canvas, { key: 'v' })
+    expect(screen.getByRole('button', { name: 'Pan tool' })).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.compositionEnd(canvas)
+    fireEvent.keyDown(canvas, { key: 'v' })
+    expect(screen.getByRole('button', { name: 'Select tool' })).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('protects focused text, modal, and runtime controls while preserving editor clipboard and history keys', () => {
+    const { model } = open()
+    chooseComponent('Tilt rail'); clickCell(6, 10)
+    const entity = model.getSnapshot().document.entities.find(item => item.kind === 'railPlatform')!
+    fireEvent.click(screen.getByRole('button', { name: 'Select tool' }))
+    act(() => model.select([entity.id]))
+    const canvas = screen.getByLabelText('Level map canvas')
+    const title = screen.getByRole('textbox', { name: 'Level title' })
+    fireEvent.keyDown(title, { key: 'Delete' })
+    fireEvent.keyDown(title, { key: 'ArrowRight' })
+    fireEvent.keyDown(title, { key: 'b' })
+    expect(model.getSnapshot().document.entities.find(item => item.id === entity.id)).toEqual(entity)
+    expect(screen.getByRole('button', { name: 'Select tool' })).toHaveAttribute('aria-pressed', 'true')
+    const modal = document.createElement('div'); modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true'); document.body.append(modal)
+    fireEvent.keyDown(canvas, { key: 'Delete' })
+    fireEvent.keyDown(canvas, { key: 'ArrowRight' })
+    fireEvent.keyDown(canvas, { key: 'h' })
+    modal.remove()
+    const runtime = document.createElement('div'); runtime.className = 'desktop-playtest-controls'; runtime.tabIndex = 0; document.body.append(runtime)
+    act(() => runtime.focus())
+    fireEvent.keyDown(runtime, { key: 'Escape' })
+    fireEvent.keyDown(runtime, { key: 'Delete' })
+    fireEvent.keyDown(runtime, { key: 'h' })
+    runtime.remove()
+    expect(model.getSnapshot().document.entities.find(item => item.id === entity.id)).toEqual(entity)
+    expect(screen.getByRole('button', { name: 'Select tool' })).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.keyDown(canvas, { key: 'c', ctrlKey: true })
+    expect(screen.getByRole('alert')).toHaveTextContent('Copied')
+    fireEvent.keyDown(canvas, { key: 'v', ctrlKey: true })
+    expect(screen.getByRole('button', { name: 'Paste' })).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.keyDown(canvas, { key: 'z', ctrlKey: true })
+    expect(model.getSnapshot().document.entities.some(item => item.id === entity.id)).toBe(false)
+    fireEvent.keyDown(canvas, { key: 'y', ctrlKey: true })
+    expect(model.getSnapshot().document.entities.some(item => item.id === entity.id)).toBe(true)
+    const selectTool = screen.getByRole('button', { name: 'Select tool' })
+    fireEvent.click(selectTool)
+    act(() => selectTool.focus())
+    fireEvent.keyDown(selectTool, { key: 'h' })
+    expect(selectTool).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.keyDown(selectTool, { key: 'z', ctrlKey: true })
+    expect(model.getSnapshot().document.entities.some(item => item.id === entity.id)).toBe(false)
+    fireEvent.keyDown(selectTool, { key: 'z', ctrlKey: true, shiftKey: true })
+    expect(model.getSnapshot().document.entities.some(item => item.id === entity.id)).toBe(true)
+  })
   it('exports the committed focused title in both the document and filename', () => {
     const { model } = open()
     const title = screen.getByLabelText('Level title')
@@ -57,7 +211,7 @@ describe('Workshop input and persistence integration', () => {
 
   it('places a visible Marked shore on the map without moving its mechanism and undoes the whole edit', () => {
     const { model } = open()
-    fireEvent.click(screen.getByRole('button', { name: /^Folding bridge/ })); clickCell(8, 10)
+    chooseComponent('Folding bridge'); clickCell(8, 10)
     const before = model.getSnapshot().document
     const bridge = before.entities.find(item => item.kind === 'foldingBridge')!
     expect(bridge.activation).toMatchObject({ width: 3, height: 2 })
@@ -92,7 +246,7 @@ describe('Workshop input and persistence integration', () => {
 
   it('keeps moving boarding areas custom-sized and cancels shore placement without editing', () => {
     const { model } = open()
-    fireEvent.click(screen.getByRole('button', { name: /^Sway ferry/ })); clickCell(6, 10)
+    chooseComponent('Sway ferry'); clickCell(6, 10)
     const before = model.getSnapshot().document
     expect(screen.queryByRole('button', { name: 'Use standard 3 × 2 size' })).not.toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Place Marked shore on map' }))
@@ -104,6 +258,7 @@ describe('Workshop input and persistence integration', () => {
   it('offers the new prefabs and retains imported compass beacon editing outside the palette', () => {
     const { model } = open()
     const palette = within(screen.getByRole('complementary', { name: 'Tile palette' }))
+    fireEvent.click(palette.getByRole('tab', { name: 'Moving mechanisms' }))
     expect(palette.getByRole('button', { name: /^Sway ferry/ })).toBeInTheDocument()
     expect(palette.getByRole('button', { name: /^Tilt elevator/ })).toBeInTheDocument()
     expect(palette.getByRole('button', { name: /^Prism bridge/ })).toBeInTheDocument()
@@ -121,7 +276,7 @@ describe('Workshop input and persistence integration', () => {
 
   it('moves the ferry and boarding area when its first track point is edited in the inspector', () => {
     const { model } = open()
-    fireEvent.click(screen.getByRole('button', { name: /^Sway ferry/ })); clickCell(6, 10)
+    chooseComponent('Sway ferry'); clickCell(6, 10)
     expect(screen.getByText(/return the phone to neutral/)).toBeInTheDocument()
     const pointOne = screen.getByLabelText('Point 1 column')
     fireEvent.change(pointOne, { target: { value: '7' } }); fireEvent.blur(pointOne)
@@ -173,7 +328,7 @@ describe('Workshop input and persistence integration', () => {
   })
   it('places a multi-cell sensor, commits numeric properties, moves the whole track and preserves text shortcuts', () => {
     const { model } = open()
-    fireEvent.click(screen.getByRole('button', { name: /^Tilt rail/ })); clickCell(6, 10)
+    chooseComponent('Tilt rail'); clickCell(6, 10)
     const rail = model.getSnapshot().document.entities.find(item => item.kind === 'railPlatform')!
     expect(rail.width).toBe(3); expect(rail.track).toEqual([{ x: 6, y: 10 }, { x: 12, y: 10 }])
     const speed = screen.getByLabelText(/Maximum speed/)
@@ -188,7 +343,7 @@ describe('Workshop input and persistence integration', () => {
   })
   it('places and inspects a folding bridge through the real palette and numeric/choice controls', () => {
     const { model } = open()
-    fireEvent.click(screen.getByRole('button', { name: /^Folding bridge/ })); clickCell(8, 10)
+    chooseComponent('Folding bridge'); clickCell(8, 10)
     const bridge = model.getSnapshot().document.entities.find(item => item.kind === 'foldingBridge')!
     const length = screen.getByLabelText('Bridge length')
     fireEvent.change(length, { target: { value: '6' } }); fireEvent.blur(length)
@@ -210,8 +365,8 @@ describe('Workshop input and persistence integration', () => {
   })
   it('connects compatible signal ports and removes the connection with its component', () => {
     const { model } = open()
-    fireEvent.click(screen.getByRole('button', { name: /^Prism wheel/ })); clickCell(5, 10)
-    fireEvent.click(screen.getByRole('button', { name: /^Paper gate/ })); clickCell(20, 10)
+    chooseComponent('Prism wheel'); clickCell(5, 10)
+    chooseComponent('Paper gate'); clickCell(20, 10)
     const select = screen.getByLabelText('open signal source')
     const source = model.getSnapshot().document.entities.find(item => item.kind === 'prismWheel')!
     fireEvent.change(select, { target: { value: `${source.id}/active` } })
