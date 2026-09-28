@@ -14,6 +14,10 @@ function open(seed?: LevelDocumentV2) {
   render(<Workshop draft={draft} />)
   return { model: draft.model, draft, store }
 }
+function chooseComponent(label: string) {
+  fireEvent.change(screen.getByRole('searchbox', { name: 'Search palette' }), { target: { value: label } })
+  fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${label}`) }))
+}
 function point(x: number, y: number) {
   const view = fitViewport({ width: 800, height: 600 }, 32, 18)
   return { clientX: view.x + (x + .5) * 32 * view.scale, clientY: view.y + (y + .5) * 32 * view.scale, pointerId: 1, button: 0 }
@@ -49,8 +53,10 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.useRealTimers() })
 
 describe('Workshop input and persistence integration', () => {
-  function paletteDrag(name: RegExp, destination: { clientX: number; clientY: number }, finish: 'up' | 'cancel' | 'outside' | 'escape' | 'lost' = 'up') {
-    const button = within(screen.getByRole('complementary', { name: 'Tile palette' })).getByRole('button', { name })
+  function dragComponent(label: string, destination: { clientX: number; clientY: number }, finish: 'up' | 'cancel' | 'outside' | 'escape' | 'lost' = 'up') {
+    const palette = within(screen.getByRole('complementary', { name: 'Tile palette' }))
+    fireEvent.change(palette.getByRole('searchbox', { name: 'Search palette' }), { target: { value: label } })
+    const button = palette.getByRole('button', { name: new RegExp(`^${label}`) })
     fireEvent.pointerDown(button, { clientX: 40, clientY: 40, pointerId: 7, button: 0 })
     fireEvent.pointerMove(window, { ...destination, pointerId: 7 })
     if (finish === 'cancel') fireEvent.pointerCancel(window, { ...destination, pointerId: 7 })
@@ -61,26 +67,64 @@ describe('Workshop input and persistence integration', () => {
     return button
   }
 
-  it('drags one component from palette, explains the preview, suppresses trailing click and undoes once', () => {
+  it('places one component from a searched palette result, suppresses the trailing click, and undoes once', () => {
     const { model } = open(blankSheet())
-    const button = paletteDrag(/^Rest lantern/, point(8, 8))
+    const button = dragComponent('Rest lantern', point(8, 8))
     fireEvent.click(button)
-    const entities = model.getSnapshot().document.entities.filter(item => item.kind === 'checkpoint')
-    expect(entities).toHaveLength(1)
-    expect(entities[0]).toMatchObject({ x: 8, y: 8 })
+    expect(model.getSnapshot().document.entities.filter(item => item.kind === 'checkpoint')).toMatchObject([{ x: 8, y: 8 }])
     expect(model.getSnapshot().revision).toBe(1)
     expect(model.getSnapshot().undoLabel).toBe('Place Rest lantern')
+    expect(screen.getByRole('button', { name: 'Brush tool' })).toHaveAttribute('aria-pressed', 'true')
     fireEvent.click(screen.getByRole('button', { name: /Undo/ }))
     expect(model.getSnapshot().document.entities).toHaveLength(0)
     expect(screen.getByRole('button', { name: 'Brush tool' })).toHaveAttribute('aria-pressed', 'true')
   })
 
-  it('moves existing spawn and goal through palette drops without duplicating identity', () => {
+  it.each([
+    { entry: 'category', modifier: 'Control', key: 'y' },
+    { entry: 'search', modifier: 'Meta', key: 'z' },
+  ])('focuses the canvas after a $entry drop so $modifier+Z undoes and redo restores it', ({ entry, modifier, key }) => {
     const { model } = open(blankSheet())
-    for (const [kind, label, start, end] of [['playerSpawn', /^Traveller/, 4, 8], ['goal', /^Exit light/, 6, 10]] as const) {
+    const palette = within(screen.getByRole('complementary', { name: 'Tile palette' }))
+    if (entry === 'category') fireEvent.click(palette.getByRole('tab', { name: 'Journey' }))
+    else fireEvent.change(palette.getByRole('searchbox', { name: 'Search palette' }), { target: { value: 'Rest lantern' } })
+    const button = palette.getByRole('button', { name: /^Rest lantern/ })
+    act(() => button.focus())
+    fireEvent.pointerDown(button, { clientX: 40, clientY: 40, pointerId: 7, button: 0 })
+    fireEvent.pointerMove(window, { ...point(8, 8), pointerId: 7 })
+    fireEvent.pointerUp(window, { ...point(8, 8), pointerId: 7 })
+    expect(model.getSnapshot().document.entities).toHaveLength(1)
+    const canvas = screen.getByLabelText('Level map canvas')
+    expect(canvas).toHaveFocus()
+    fireEvent.keyDown(document.activeElement!, { key: 'z', ctrlKey: modifier === 'Control', metaKey: modifier === 'Meta' })
+    expect(model.getSnapshot().document.entities).toHaveLength(0)
+    expect(canvas).toHaveFocus()
+    fireEvent.keyDown(document.activeElement!, { key, shiftKey: key === 'z', ctrlKey: modifier === 'Control', metaKey: modifier === 'Meta' })
+    expect(model.getSnapshot().document.entities).toHaveLength(1)
+  })
+
+  it('previews movement geometry from a category tab and validates the released map against current terrain', () => {
+    const { model } = open(blankSheet())
+    const palette = within(screen.getByRole('complementary', { name: 'Tile palette' }))
+    fireEvent.click(palette.getByRole('tab', { name: 'Moving mechanisms' }))
+    const button = palette.getByRole('button', { name: /^Sway ferry/ })
+    fireEvent.pointerDown(button, { clientX: 40, clientY: 40, pointerId: 7, button: 0 })
+    fireEvent.pointerMove(window, { ...point(7, 9), pointerId: 7 })
+    expect(screen.getByText(/Track 7, 9 to 13, 9.*Marked shore 3 × 2 travels with it/)).toBeInTheDocument()
+    expect(model.getSnapshot().revision).toBe(0)
+    act(() => model.paint([{ x: 7, y: 9 }], { layer: 'terrain', value: 'solid' }))
+    fireEvent.pointerUp(window, { ...point(7, 9), pointerId: 7 })
+    expect(model.getSnapshot().document.entities).toHaveLength(0)
+    expect(model.getSnapshot().revision).toBe(1)
+    expect(screen.getByRole('alert')).toHaveTextContent(/map changed during this drag/i)
+  })
+
+  it('moves existing spawn and goal IDs through palette drag', () => {
+    const { model } = open(blankSheet())
+    for (const [kind, label, start, end] of [['playerSpawn', 'Traveller start', 4, 8], ['goal', 'Exit light', 6, 10]] as const) {
       const id = model.place(kind, { x: start, y: 8 })
       const before = model.getSnapshot().document
-      paletteDrag(label, point(end, 8))
+      dragComponent(label, point(end, 8))
       expect(model.getSnapshot().document.entities.filter(item => item.kind === kind)).toHaveLength(1)
       expect(model.getSnapshot().document.entities.find(item => item.id === id)?.x).toBe(end)
       model.undo()
@@ -88,13 +132,64 @@ describe('Workshop input and persistence integration', () => {
     }
   })
 
+  it.each(['cancel', 'outside', 'escape', 'lost'] as const)('cancels a palette drag on %s without editing', finish => {
+    const { model } = open(blankSheet())
+    const before = model.getSnapshot()
+    dragComponent('Rest lantern', point(8, 8), finish)
+    expect(model.getSnapshot()).toBe(before)
+    expect(screen.queryByText(/Drop to place Rest lantern/)).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Brush tool' })).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('stages and cancels map resizing without editing, then applies one undoable resize', () => {
+    const { model } = open(blankSheet())
+    const before = model.getSnapshot()
+    setMapSize(40, 24)
+    fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))
+    expect(screen.getByText('Proposed 40 × 24 · top-left fixed')).toBeInTheDocument()
+    expect(model.getSnapshot()).toBe(before)
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel resize' }))
+    expect(model.getSnapshot()).toBe(before)
+    setMapSize(16, 12)
+    fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Apply resize' }))
+    expect(model.getSnapshot().document.dimensions).toMatchObject({ width: 16, height: 12 })
+    expect(model.getSnapshot().revision).toBe(before.revision + 1)
+    model.undo()
+    expect(model.getSnapshot().document).toEqual(before.document)
+  })
+
+  it('explains structural resize blockers and requires confirmation before cropping painted cells', () => {
+    const { model } = open()
+    setMapSize(16, 12)
+    fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))
+    expect(screen.getByText(/Resize blocked by/)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Apply resize' })).toBeDisabled()
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel resize' }))
+    fireEvent.click(screen.getByRole('button', { name: 'New sheet' }))
+    act(() => model.paint([{ x: 20, y: 9 }], { layer: 'terrain', value: 'solid' }))
+    const before = model.getSnapshot()
+    setMapSize(16, 12)
+    fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))
+    expect(screen.getByText('Terrain cells removed: 1')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Apply resize' }))
+    expect(screen.getByRole('dialog', { name: 'Remove painted cells?' })).toBeInTheDocument()
+    expect(model.getSnapshot()).toBe(before)
+    fireEvent.click(screen.getByRole('button', { name: 'Confirm resize' }))
+    expect(model.getSnapshot().document.dimensions).toMatchObject({ width: 16, height: 12 })
+    model.undo()
+    expect(model.getSnapshot().document).toEqual(before.document)
+  })
+
   it('rejects an invalid drop with text and revalidates against an intervening map edit', () => {
     const { model } = open(blankSheet())
     const before = model.getSnapshot()
-    paletteDrag(/^Sway ferry/, point(1, 0))
+    dragComponent('Sway ferry', point(1, 0))
     expect(screen.getByRole('alert')).toHaveTextContent(/row above/i)
     expect(model.getSnapshot()).toBe(before)
-    const button = within(screen.getByRole('complementary', { name: 'Tile palette' })).getByRole('button', { name: /^Rest lantern/ })
+    const palette = within(screen.getByRole('complementary', { name: 'Tile palette' }))
+    fireEvent.change(palette.getByRole('searchbox', { name: 'Search palette' }), { target: { value: 'Rest lantern' } })
+    const button = palette.getByRole('button', { name: /^Rest lantern/ })
     fireEvent.pointerDown(button, { clientX: 40, clientY: 40, pointerId: 7, button: 0 })
     fireEvent.pointerMove(window, { ...point(8, 8), pointerId: 7 })
     expect(screen.getByText(/Drop to place Rest lantern at 8, 8/)).toBeInTheDocument()
@@ -105,18 +200,9 @@ describe('Workshop input and persistence integration', () => {
     expect(screen.getByRole('alert')).toHaveTextContent(/Cannot place Rest lantern/i)
   })
 
-  it.each(['cancel', 'outside', 'escape', 'lost'] as const)('cancels palette drag on %s without history or tool changes', finish => {
-    const { model } = open(blankSheet())
-    const before = model.getSnapshot()
-    paletteDrag(/^Rest lantern/, point(8, 8), finish)
-    expect(model.getSnapshot()).toBe(before)
-    expect(screen.queryByText(/Drop to place Rest lantern/)).not.toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Brush tool' })).toHaveAttribute('aria-pressed', 'true')
-  })
-
   it('keeps ordinary palette click placement and terrain brush behavior', () => {
     const { model } = open(blankSheet())
-    fireEvent.click(screen.getByRole('button', { name: /^Rest lantern/ }))
+    chooseComponent('Rest lantern')
     clickCell(8, 8)
     expect(model.getSnapshot().document.entities.filter(item => item.kind === 'checkpoint')).toHaveLength(1)
     fireEvent.click(screen.getByRole('button', { name: 'Brush tool' }))
@@ -124,9 +210,12 @@ describe('Workshop input and persistence integration', () => {
     expect(model.getSnapshot().document.terrain.slice(8 * 32 + 2, 8 * 32 + 5)).toEqual(['solid', 'solid', 'solid'])
   })
 
+
   it('describes a moving body, complete track and travelling activation before drop', () => {
     const { model } = open(blankSheet())
-    const button = screen.getByRole('button', { name: /^Sway ferry/ })
+    const palette = within(screen.getByRole('complementary', { name: 'Tile palette' }))
+    fireEvent.click(palette.getByRole('tab', { name: 'Moving mechanisms' }))
+    const button = palette.getByRole('button', { name: /^Sway ferry/ })
     fireEvent.pointerDown(button, { clientX: 40, clientY: 40, pointerId: 7, button: 0 })
     fireEvent.pointerMove(window, { ...point(7, 9), pointerId: 7 })
     expect(screen.getByText(/Track 7, 9 to 13, 9.*Marked shore 3 × 2 travels with it/)).toBeInTheDocument()
@@ -137,12 +226,13 @@ describe('Workshop input and persistence integration', () => {
     expect(ferry.activation).toEqual({ x: 7, y: 7, width: 3, height: 2 })
   })
 
+
   it('uses the release cell after zoom and after a manually panned viewport', () => {
     const { model } = open(blankSheet())
     const base = fitViewport({ width: 800, height: 600 }, 32, 18)
     fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }))
     const zoomed = zoomViewport(base, 1.25, { x: 400, y: 300 })
-    paletteDrag(/^Rest lantern/, { clientX: zoomed.x + 8.5 * 32 * zoomed.scale, clientY: zoomed.y + 8.5 * 32 * zoomed.scale })
+    dragComponent('Rest lantern', { clientX: zoomed.x + 8.5 * 32 * zoomed.scale, clientY: zoomed.y + 8.5 * 32 * zoomed.scale })
     expect(model.getSnapshot().document.entities.find(item => item.kind === 'checkpoint')).toMatchObject({ x: 8, y: 8 })
     fireEvent.click(screen.getByRole('button', { name: 'Fit map' }))
     fireEvent.click(screen.getByRole('button', { name: 'Pan tool' }))
@@ -151,9 +241,10 @@ describe('Workshop input and persistence integration', () => {
     fireEvent.pointerDown(canvas, origin)
     fireEvent.pointerMove(canvas, { ...origin, clientX: origin.clientX + 80, clientY: origin.clientY + 40 })
     fireEvent.pointerUp(canvas, { ...origin, clientX: origin.clientX + 80, clientY: origin.clientY + 40 })
-    paletteDrag(/^Rest lantern/, { clientX: base.x + 12.5 * 32 * base.scale + 80, clientY: base.y + 8.5 * 32 * base.scale + 40 })
+    dragComponent('Rest lantern', { clientX: base.x + 12.5 * 32 * base.scale + 80, clientY: base.y + 8.5 * 32 * base.scale + 40 })
     expect(model.getSnapshot().document.entities.find(item => item.kind === 'checkpoint' && item.x === 12)).toMatchObject({ x: 12, y: 8 })
   })
+
 
   it('stages both dimensions, previews a top-left boundary, and cancels without dirtying the draft', async () => {
     const { model, draft, store } = open(blankSheet())
@@ -179,6 +270,7 @@ describe('Workshop input and persistence integration', () => {
     expect(model.getSnapshot()).toBe(before)
   })
 
+
   it('explains structural blockers and selects the named component without committing a resize', () => {
     const { model } = open()
     const before = model.getSnapshot()
@@ -199,6 +291,7 @@ describe('Workshop input and persistence integration', () => {
     expect(model.getSnapshot().undoLabel).toBe(before.undoLabel)
   })
 
+
   it('rejects invalid sizes and applies an empty-only shrink without a dialog', () => {
     const { model } = open(blankSheet())
     const before = model.getSnapshot()
@@ -214,6 +307,7 @@ describe('Workshop input and persistence integration', () => {
     expect(model.getSnapshot().revision).toBe(before.revision + 1)
     expect(model.getSnapshot().document.dimensions).toMatchObject({ width: 16, height: 12 })
   })
+
 
   it('refreshes a blocked preview after the map changes before offering confirmation', () => {
     const { model } = open()
@@ -232,6 +326,7 @@ describe('Workshop input and persistence integration', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Keep map' }))
     expect(model.getSnapshot()).toBe(before)
   })
+
 
   it('shows separate crop counts, requires confirmation, and commits one reversible resize', () => {
     const { model } = open(blankSheet())
@@ -268,6 +363,7 @@ describe('Workshop input and persistence integration', () => {
     expect(model.getSnapshot().document).toEqual(after.document)
   })
 
+
   it('invalidates a confirmed crop after another edit and avoids a no-op resize transaction', () => {
     const { model } = open(blankSheet())
     act(() => model.paint([{ x: 20, y: 9 }], { layer: 'terrain', value: 'solid' }))
@@ -291,6 +387,157 @@ describe('Workshop input and persistence integration', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Apply resize' }))
     expect(model.getSnapshot()).toBe(before)
   })
+
+  it('shows all categories without changing the document, history, tool, or paint layer', async () => {
+    const { model, draft, store } = open()
+    await act(() => vi.advanceTimersByTimeAsync(250))
+    const before = model.getSnapshot()
+    const saved = store.load().record?.generation
+    const palette = within(screen.getByRole('complementary', { name: 'Tile palette' }))
+    const labels = ['Building blocks / decor', 'Journey', 'Hazards', 'Moving mechanisms', 'Sensor stations', 'Device experiments']
+    expect(palette.getAllByRole('tab').map(tab => tab.textContent)).toEqual(labels)
+    fireEvent.click(palette.getByRole('button', { name: 'In front' }))
+    expect(palette.getByRole('button', { name: 'In front' })).toHaveAttribute('aria-pressed', 'true')
+    const selectedBrush = screen.getByRole('button', { name: 'Brush tool' })
+    for (const label of labels.slice(1)) {
+      fireEvent.click(palette.getByRole('tab', { name: label }))
+      expect(palette.getByRole('tab', { name: label })).toHaveAttribute('aria-selected', 'true')
+      expect(selectedBrush).toHaveAttribute('aria-pressed', 'true')
+    }
+    fireEvent.click(palette.getByRole('tab', { name: labels[0] }))
+    expect(palette.getByRole('button', { name: 'In front' })).toHaveAttribute('aria-pressed', 'true')
+    expect(model.getSnapshot().document).toBe(before.document)
+    expect(model.getSnapshot().revision).toBe(before.revision)
+    expect(model.getSnapshot().undoLabel).toBe(before.undoLabel)
+    expect(draft.getSnapshot().kind).toBe('saved')
+    await act(() => vi.advanceTimersByTimeAsync(250))
+    expect(store.load().record?.generation).toBe(saved)
+  })
+
+  it('searches displayed material and component names across categories, then restores the prior tab', () => {
+    const { model } = open()
+    const palette = within(screen.getByRole('complementary', { name: 'Tile palette' }))
+    fireEvent.click(palette.getByRole('tab', { name: 'Hazards' }))
+    const before = model.getSnapshot()
+    const search = palette.getByRole('searchbox', { name: 'Search palette' })
+    fireEvent.change(search, { target: { value: 'Prism' } })
+    expect(palette.getByRole('button', { name: /^Prism wheel/ })).toBeInTheDocument()
+    expect(palette.getByRole('button', { name: /^Prism bridge/ })).toBeInTheDocument()
+    expect(palette.getByText(/Sensor stations · 1 × 1/)).toBeInTheDocument()
+    fireEvent.click(palette.getByRole('button', { name: /^Prism wheel/ }))
+    expect(screen.getByText('Prism wheel', { selector: '.stage-guidance strong' })).toBeInTheDocument()
+    fireEvent.change(search, { target: { value: 'Earth' } })
+    expect(palette.getByRole('button', { name: /Earth/ })).toBeInTheDocument()
+    fireEvent.click(palette.getByRole('button', { name: /Earth/ }))
+    expect(screen.getByRole('button', { name: 'Brush tool' })).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.change(search, { target: { value: 'Grass' } })
+    expect(palette.getByRole('button', { name: /Grass/ })).toBeInTheDocument()
+    fireEvent.change(search, { target: { value: 'railPlatform' } })
+    expect(palette.getByText(/No palette items match/)).toBeInTheDocument()
+    fireEvent.change(search, { target: { value: 'Compass windmill' } })
+    expect(palette.getByText(/No palette items match/)).toBeInTheDocument()
+    expect(palette.queryByRole('button', { name: /^Compass windmill/ })).not.toBeInTheDocument()
+    fireEvent.click(palette.getByRole('button', { name: 'Clear search' }))
+    expect(search).toHaveValue('')
+    expect(palette.getByRole('tab', { name: 'Hazards' })).toHaveAttribute('aria-selected', 'true')
+    expect(palette.getByRole('button', { name: /^Upward spikes/ })).toBeInTheDocument()
+    expect(model.getSnapshot().document).toBe(before.document)
+    expect(model.getSnapshot().revision).toBe(before.revision)
+    expect(model.getSnapshot().undoLabel).toBe(before.undoLabel)
+  })
+
+  it('navigates tabs by keyboard without nudging a selected component', () => {
+    const { model } = open()
+    act(() => { model.place('playerSpawn', { x: 6, y: 10 }) })
+    const entity = model.getSnapshot().document.entities.find(item => item.kind === 'playerSpawn')!
+    act(() => model.select([entity.id]))
+    const palette = within(screen.getByRole('complementary', { name: 'Tile palette' }))
+    const building = palette.getByRole('tab', { name: 'Building blocks / decor' })
+    act(() => building.focus())
+    fireEvent.keyDown(building, { key: 'ArrowRight' })
+    const journey = palette.getByRole('tab', { name: 'Journey' })
+    expect(journey).toHaveFocus()
+    expect(building).toHaveAttribute('aria-selected', 'true')
+    fireEvent.keyDown(journey, { key: 'Enter' })
+    expect(journey).toHaveAttribute('aria-selected', 'true')
+    fireEvent.keyDown(journey, { key: 'End' })
+    const device = palette.getByRole('tab', { name: 'Device experiments' })
+    expect(device).toHaveFocus()
+    fireEvent.keyDown(device, { key: ' ' })
+    expect(device).toHaveAttribute('aria-selected', 'true')
+    fireEvent.keyDown(device, { key: 'Home' })
+    expect(building).toHaveFocus()
+    fireEvent.keyDown(building, { key: 'ArrowLeft' })
+    expect(device).toHaveFocus()
+    expect(model.getSnapshot().document.entities.find(item => item.id === entity.id)).toEqual(entity)
+  })
+
+  it('shows each existing shortcut and routes it only from the canvas or noninteractive workspace', () => {
+    open()
+    const tools = [['v', 'Select'], ['b', 'Brush'], ['l', 'Line'], ['r', 'Rectangle'], ['f', 'Fill'], ['e', 'Erase'], ['h', 'Pan']] as const
+    const canvas = screen.getByLabelText('Level map canvas')
+    for (const [key, label] of tools) {
+      const button = screen.getByRole('button', { name: `${label} tool` })
+      expect(within(button).getByText(key.toUpperCase())).toBeVisible()
+      fireEvent.keyDown(canvas, { key })
+      expect(button).toHaveAttribute('aria-pressed', 'true')
+    }
+    const search = screen.getByRole('searchbox', { name: 'Search palette' })
+    fireEvent.keyDown(search, { key: 'v' })
+    expect(screen.getByRole('button', { name: 'Pan tool' })).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.compositionStart(canvas)
+    fireEvent.keyDown(canvas, { key: 'b', isComposing: true })
+    fireEvent.keyDown(canvas, { key: 'v' })
+    expect(screen.getByRole('button', { name: 'Pan tool' })).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.compositionEnd(canvas)
+    fireEvent.keyDown(canvas, { key: 'v' })
+    expect(screen.getByRole('button', { name: 'Select tool' })).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('protects focused text, modal, and runtime controls while preserving editor clipboard and history keys', () => {
+    const { model } = open()
+    chooseComponent('Tilt rail'); clickCell(6, 10)
+    const entity = model.getSnapshot().document.entities.find(item => item.kind === 'railPlatform')!
+    fireEvent.click(screen.getByRole('button', { name: 'Select tool' }))
+    act(() => model.select([entity.id]))
+    const canvas = screen.getByLabelText('Level map canvas')
+    const title = screen.getByRole('textbox', { name: 'Level title' })
+    fireEvent.keyDown(title, { key: 'Delete' })
+    fireEvent.keyDown(title, { key: 'ArrowRight' })
+    fireEvent.keyDown(title, { key: 'b' })
+    expect(model.getSnapshot().document.entities.find(item => item.id === entity.id)).toEqual(entity)
+    expect(screen.getByRole('button', { name: 'Select tool' })).toHaveAttribute('aria-pressed', 'true')
+    const modal = document.createElement('div'); modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true'); document.body.append(modal)
+    fireEvent.keyDown(canvas, { key: 'Delete' })
+    fireEvent.keyDown(canvas, { key: 'ArrowRight' })
+    fireEvent.keyDown(canvas, { key: 'h' })
+    modal.remove()
+    const runtime = document.createElement('div'); runtime.className = 'desktop-playtest-controls'; runtime.tabIndex = 0; document.body.append(runtime)
+    act(() => runtime.focus())
+    fireEvent.keyDown(runtime, { key: 'Escape' })
+    fireEvent.keyDown(runtime, { key: 'Delete' })
+    fireEvent.keyDown(runtime, { key: 'h' })
+    runtime.remove()
+    expect(model.getSnapshot().document.entities.find(item => item.id === entity.id)).toEqual(entity)
+    expect(screen.getByRole('button', { name: 'Select tool' })).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.keyDown(canvas, { key: 'c', ctrlKey: true })
+    expect(screen.getByRole('alert')).toHaveTextContent('Copied')
+    fireEvent.keyDown(canvas, { key: 'v', ctrlKey: true })
+    expect(screen.getByRole('button', { name: 'Paste' })).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.keyDown(canvas, { key: 'z', ctrlKey: true })
+    expect(model.getSnapshot().document.entities.some(item => item.id === entity.id)).toBe(false)
+    fireEvent.keyDown(canvas, { key: 'y', ctrlKey: true })
+    expect(model.getSnapshot().document.entities.some(item => item.id === entity.id)).toBe(true)
+    const selectTool = screen.getByRole('button', { name: 'Select tool' })
+    fireEvent.click(selectTool)
+    act(() => selectTool.focus())
+    fireEvent.keyDown(selectTool, { key: 'h' })
+    expect(selectTool).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.keyDown(selectTool, { key: 'z', ctrlKey: true })
+    expect(model.getSnapshot().document.entities.some(item => item.id === entity.id)).toBe(false)
+    fireEvent.keyDown(selectTool, { key: 'z', ctrlKey: true, shiftKey: true })
+    expect(model.getSnapshot().document.entities.some(item => item.id === entity.id)).toBe(true)
+  })
   it('exports the committed focused title in both the document and filename', () => {
     const { model } = open()
     const title = screen.getByLabelText('Level title')
@@ -309,7 +556,7 @@ describe('Workshop input and persistence integration', () => {
 
   it('places a visible Marked shore on the map without moving its mechanism and undoes the whole edit', () => {
     const { model } = open()
-    fireEvent.click(screen.getByRole('button', { name: /^Folding bridge/ })); clickCell(8, 10)
+    chooseComponent('Folding bridge'); clickCell(8, 10)
     const before = model.getSnapshot().document
     const bridge = before.entities.find(item => item.kind === 'foldingBridge')!
     expect(bridge.activation).toMatchObject({ width: 3, height: 2 })
@@ -344,7 +591,7 @@ describe('Workshop input and persistence integration', () => {
 
   it('keeps moving boarding areas custom-sized and cancels shore placement without editing', () => {
     const { model } = open()
-    fireEvent.click(screen.getByRole('button', { name: /^Sway ferry/ })); clickCell(6, 10)
+    chooseComponent('Sway ferry'); clickCell(6, 10)
     const before = model.getSnapshot().document
     expect(screen.queryByRole('button', { name: 'Use standard 3 × 2 size' })).not.toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Place Marked shore on map' }))
@@ -356,6 +603,7 @@ describe('Workshop input and persistence integration', () => {
   it('offers the new prefabs and retains imported compass beacon editing outside the palette', () => {
     const { model } = open()
     const palette = within(screen.getByRole('complementary', { name: 'Tile palette' }))
+    fireEvent.click(palette.getByRole('tab', { name: 'Moving mechanisms' }))
     expect(palette.getByRole('button', { name: /^Sway ferry/ })).toBeInTheDocument()
     expect(palette.getByRole('button', { name: /^Tilt elevator/ })).toBeInTheDocument()
     expect(palette.getByRole('button', { name: /^Prism bridge/ })).toBeInTheDocument()
@@ -373,7 +621,7 @@ describe('Workshop input and persistence integration', () => {
 
   it('moves the ferry and boarding area when its first track point is edited in the inspector', () => {
     const { model } = open()
-    fireEvent.click(screen.getByRole('button', { name: /^Sway ferry/ })); clickCell(6, 10)
+    chooseComponent('Sway ferry'); clickCell(6, 10)
     expect(screen.getByText(/return the phone to neutral/)).toBeInTheDocument()
     const pointOne = screen.getByLabelText('Point 1 column')
     fireEvent.change(pointOne, { target: { value: '7' } }); fireEvent.blur(pointOne)
@@ -425,7 +673,7 @@ describe('Workshop input and persistence integration', () => {
   })
   it('places a multi-cell sensor, commits numeric properties, moves the whole track and preserves text shortcuts', () => {
     const { model } = open()
-    fireEvent.click(screen.getByRole('button', { name: /^Tilt rail/ })); clickCell(6, 10)
+    chooseComponent('Tilt rail'); clickCell(6, 10)
     const rail = model.getSnapshot().document.entities.find(item => item.kind === 'railPlatform')!
     expect(rail.width).toBe(3); expect(rail.track).toEqual([{ x: 6, y: 10 }, { x: 12, y: 10 }])
     const speed = screen.getByLabelText(/Maximum speed/)
@@ -440,7 +688,7 @@ describe('Workshop input and persistence integration', () => {
   })
   it('places and inspects a folding bridge through the real palette and numeric/choice controls', () => {
     const { model } = open()
-    fireEvent.click(screen.getByRole('button', { name: /^Folding bridge/ })); clickCell(8, 10)
+    chooseComponent('Folding bridge'); clickCell(8, 10)
     const bridge = model.getSnapshot().document.entities.find(item => item.kind === 'foldingBridge')!
     const length = screen.getByLabelText('Bridge length')
     fireEvent.change(length, { target: { value: '6' } }); fireEvent.blur(length)
@@ -462,8 +710,8 @@ describe('Workshop input and persistence integration', () => {
   })
   it('connects compatible signal ports and removes the connection with its component', () => {
     const { model } = open()
-    fireEvent.click(screen.getByRole('button', { name: /^Prism wheel/ })); clickCell(5, 10)
-    fireEvent.click(screen.getByRole('button', { name: /^Paper gate/ })); clickCell(20, 10)
+    chooseComponent('Prism wheel'); clickCell(5, 10)
+    chooseComponent('Paper gate'); clickCell(20, 10)
     const select = screen.getByLabelText('open signal source')
     const source = model.getSnapshot().document.entities.find(item => item.kind === 'prismWheel')!
     fireEvent.change(select, { target: { value: `${source.id}/active` } })

@@ -75,7 +75,10 @@ export function MapCanvas({ model, snapshot, tool, brush, component, clipboard, 
           // the map or viewport changed after the last preview frame.
           const changed = model.getSnapshot().revision !== drag.sourceRevision
           const current = model.previewPlacement(drag.kind, point)
-          if (current.valid) run(() => model.place(drag.kind, point))
+          if (current.valid) run(() => {
+            model.place(drag.kind, point)
+            canvas.current?.focus({ preventScroll: true })
+          })
           else report(`Cannot place ${COMPONENTS[drag.kind].label} here: ${changed ? 'The map changed during this drag. ' : ''}${current.reason}`)
         }
       }
