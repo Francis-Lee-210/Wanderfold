@@ -156,3 +156,21 @@ on the final full rerun; details are retained in the evidence. Full workspace,
 35 desktop plus compiled-JavaScript checks, generated assets/maps and legacy
 fingerprints pass. Native art, comfort and performance acceptance remain open.
 See [commands, captures and limits](evidence/2026-09-28-glowworm-ui-lighting/README.md).
+
+## 2026-09-28 · Low-step walk, slide-jump landing and two-second quiet preparation
+
+Lowered the seventh walking pose with a built-in imagegen v4 edit and added
+short weighted blends between adjacent poses. Airborne animation now overrides
+the slide flag; the original atlas supplies ascent, descent and a 0.14-second
+landing pose without an input lock. Native cave sessions explicitly ask for
+two quiet seconds, based on valid samples, before sound interaction. The game
+holds still during preparation; capture remains active. Old ordinary-stage
+detectors, collision and map/save identities are unchanged.
+
+降低抬腿幅度并平滑切帧；滑行起跳与落地衔接使用原图集；先显示两秒安静倒计时，
+完成校准才推进关卡并提示发声。新的两秒窗口取代 P2 三秒起始值，仍待真机可靠性复验。
+
+Validation: 54 focused checks, 824 full Flutter passes and one existing skip;
+analyzer clean; workspace and desktop checks passed; generation and legacy
+fingerprints passed. Signed profile build, installation and launch on the paired
+iPhone succeeded. No push, PR or merge. See [evidence, commands and limitations](evidence/2026-09-28-glowworm-motion-sound/README.md).

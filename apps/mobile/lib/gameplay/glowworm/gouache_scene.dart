@@ -527,32 +527,35 @@ class GouacheScene extends CustomPainter {
     canvas.drawRect(rect, paintFill..color = const Color(0xffe4c58c));
   }
 
-  void _hero() {
+  String get heroPose {
     final p = run?.player ?? world.player;
-    final slide = world.cavern?.sliding ?? false;
-    final facing = world.cavern?.facing ?? (p.velocityX < 0 ? -1 : 1);
     final frame = run?.completed ?? false
         ? 15
         : run?.onBoat ?? false
         ? ((run!.scenicStorySeconds > 30 && run!.scenicStorySeconds < 100)
               ? 14
               : 13)
-        : slide
-        ? 9
         : !p.grounded
         ? (p.velocityY < 0 ? 5 : 6)
+        : (run?.landingSeconds ?? 0) > 0
+        ? 7
+        : world.cavern?.sliding ?? false
+        ? 9
         : p.velocityX.abs() > 5
-        ? 1 + (time * 9).floor() % 4
+        ? -1
         : 0;
-    final walking =
-        !slide &&
-        p.grounded &&
-        p.velocityX.abs() > 5 &&
-        !(run?.onBoat ?? false);
     final distance = run?.walkDistance ?? time * p.velocityX.abs();
-    final name = walking
+    return frame == -1
         ? 'stride-${(distance / 112 * 8).floor() % 8}'
         : 'hero-$frame';
+  }
+
+  void _hero() {
+    final p = run?.player ?? world.player;
+    final slide = world.cavern?.sliding ?? false;
+    final facing = world.cavern?.facing ?? (p.velocityX < 0 ? -1 : 1);
+    final name = heroPose;
+    final walking = name.startsWith('stride-');
     final src = assets.source(name), idle = assets.source('hero-0');
     final h = walking ? 42 * 400 / 381 : 42 * src.height / idle.height,
         w = h * src.width / src.height;
@@ -566,15 +569,36 @@ class GouacheScene extends CustomPainter {
     canvas.save();
     canvas.translate(p.x, foot);
     canvas.scale(facing.toDouble(), 1);
-    sprite(
-      name,
-      Rect.fromLTWH(
-        -w * (walking ? 185 / 350 : .5),
-        -h * (walking ? 396 / 400 : 1),
-        w,
-        h,
-      ),
+    final target = Rect.fromLTWH(
+      -w * (walking ? 185 / 350 : .5),
+      -h * (walking ? 396 / 400 : 1),
+      w,
+      h,
     );
+    if (walking && !reducedMotion) {
+      final distance = run?.walkDistance ?? time * p.velocityX.abs();
+      final phase = distance / 112 * 8;
+      // A short smooth blend bridges neighbouring low-step silhouettes without
+      // stretching the body or changing the contact anchor.
+      final t = ((phase - phase.floor() - .5) * 2).clamp(0.0, 1.0);
+      final blend = t * t * (3 - 2 * t);
+      if (blend == 0) {
+        sprite(name, target);
+      } else {
+        canvas.saveLayer(target.inflate(1), Paint());
+        sprite(name, target, opacity: 1 - blend);
+        assets.draw(
+          canvas,
+          'stride-${(phase.floor() + 1) % 8}',
+          target,
+          opacity: blend,
+          blendMode: BlendMode.plus,
+        );
+        canvas.restore();
+      }
+    } else {
+      sprite(name, target);
+    }
     canvas.restore();
   }
 
@@ -654,15 +678,17 @@ class GouacheScene extends CustomPainter {
     final cavern = world.cavern;
     if (cavern == null) return;
     final p = world.player;
+    final lowPose =
+        p.grounded && (cavern.sliding || (run?.landingSeconds ?? 0) > 0);
     final origin = Offset(
       p.x +
           cavern.facing *
-              (cavern.sliding
+              (lowPose
                   ? 3
                   : p.velocityX.abs() > 5
                   ? 12
                   : 9),
-      p.y - (cavern.sliding ? 7 : 19),
+      p.y - (lowPose ? 7 : 19),
     );
     final speed = (p.velocityX.abs() / 200).clamp(0.0, 1.0);
     final travel = run?.walkDistance ?? time * p.velocityX.abs();

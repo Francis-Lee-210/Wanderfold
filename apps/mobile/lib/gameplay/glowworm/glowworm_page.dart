@@ -329,6 +329,10 @@ class _GlowwormPageState extends State<GlowwormPage>
           : 'Tilt gently right toward the waiting guide.';
     }
     if (r.section.ferry) return 'Walk onto the boat.';
+    if (controller.microphone) {
+      final preparation = controller.capture.soundPreparationHint;
+      if (preparation != null) return preparation;
+    }
     final stations = r.world.nearbyStations;
     if (stations.isNotEmpty) {
       final v = r.world.mechanisms!.view(stations.first);

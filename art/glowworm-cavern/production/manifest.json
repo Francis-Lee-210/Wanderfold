@@ -100,11 +100,11 @@
       "height": 1282,
       "sha256": "7efa5974e69ea9dcbd9438c9111faa2d3bfb1a63a3c0c8c0c46dae59857c13c3"
     },
-    "hero-walk-v3": {
-      "file": "hero-walk-v3.png",
+    "hero-walk-v4": {
+      "file": "hero-walk-v4.png",
       "width": 1774,
       "height": 887,
-      "sha256": "8eb1c43178347c7d64850304eb3d38a2449f5391776316136284d6944f358ecc"
+      "sha256": "dd068ed0e39203086071a152a8cf000895fcab83df12b44b6e833ae95626ed2d"
     }
   },
   "sprites": {
@@ -667,7 +667,7 @@
       ]
     },
     "stride-0": {
-      "asset": "hero-walk-v3",
+      "asset": "hero-walk-v4",
       "rect": [
         65,
         40,
@@ -676,7 +676,7 @@
       ]
     },
     "stride-1": {
-      "asset": "hero-walk-v3",
+      "asset": "hero-walk-v4",
       "rect": [
         508,
         40,
@@ -685,7 +685,7 @@
       ]
     },
     "stride-2": {
-      "asset": "hero-walk-v3",
+      "asset": "hero-walk-v4",
       "rect": [
         952,
         40,
@@ -694,7 +694,7 @@
       ]
     },
     "stride-3": {
-      "asset": "hero-walk-v3",
+      "asset": "hero-walk-v4",
       "rect": [
         1395,
         40,
@@ -703,7 +703,7 @@
       ]
     },
     "stride-4": {
-      "asset": "hero-walk-v3",
+      "asset": "hero-walk-v4",
       "rect": [
         65,
         450,
@@ -712,7 +712,7 @@
       ]
     },
     "stride-5": {
-      "asset": "hero-walk-v3",
+      "asset": "hero-walk-v4",
       "rect": [
         508,
         450,
@@ -721,7 +721,7 @@
       ]
     },
     "stride-6": {
-      "asset": "hero-walk-v3",
+      "asset": "hero-walk-v4",
       "rect": [
         952,
         450,
@@ -730,7 +730,7 @@
       ]
     },
     "stride-7": {
-      "asset": "hero-walk-v3",
+      "asset": "hero-walk-v4",
       "rect": [
         1395,
         450,

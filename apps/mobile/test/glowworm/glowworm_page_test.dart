@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:swaybound_sensors/swaybound_sensors.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/glowworm_page.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/glowworm_controller.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/cavern_capture.dart';
@@ -34,6 +35,87 @@ class _SlowStopDevice extends FakeDevice {
 
 void main() {
   setUpAll(loadSensorCaptureFonts);
+  testWidgets(
+    'native sound preparation shows two quiet seconds before either light can trigger',
+    (tester) async {
+      tester.view.physicalSize = const Size(844, 390);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final stage = (await tester.runAsync(fixture.load))!;
+      final device = FakeDevice();
+      final c = GlowwormController(
+        stage: stage,
+        capture: CavernCapture(device: device, clockUs: () => device.time),
+        saveCheckpoint: (_) async => true,
+        onCompleted: (_) {},
+      );
+      c.preferences = const PlayerPreferences(
+        music: false,
+        soundEffects: false,
+      );
+      c.assets = await tester.runAsync(GouacheAssets.load);
+      c.run.inspectSection(1);
+      c.run.world.placeAtSafeSupport(x: 54 * 32, feet: 768);
+      await tester.pumpWidget(
+        MaterialApp(
+          builder: sensorCaptureBuilder,
+          home: GlowwormPage(
+            stage: stage,
+            controller: c,
+            saveCheckpoint: (_) async => true,
+            onCompleted: (_) {},
+          ),
+        ),
+      );
+      await tester.tap(find.text('Continue'));
+      await tester.pump();
+      final heldAt = c.run.ticks;
+      Future<void> sample(double rms) async {
+        device.emit(SensorReadingKind.gravity, [0, 0, -1]);
+        device.emit(SensorReadingKind.attitude, [0, 0, 0, 1]);
+        device.emit(SensorReadingKind.audioFeatures, [rms, 0, 220, 1]);
+        await tester.pump(const Duration(milliseconds: 50));
+        device.time += 50000;
+      }
+
+      await sample(.001);
+      expect(
+        find.text('Stay quiet for 2 s. Listening to the cave.'),
+        findsOneWidget,
+      );
+      await captureSensorGame(tester, 'quiet-calibration');
+      for (var i = 1; i < 30; i++) {
+        await sample(.001);
+      }
+      expect(
+        find.text('Stay quiet for 1 s. Listening to the cave.'),
+        findsOneWidget,
+      );
+      expect(c.run.ticks, heldAt);
+      expect(c.run.world.cavern!.lampSeconds, 0);
+      expect(c.run.world.cavern!.swarms.every((s) => s.remaining == 0), true);
+      for (var i = 30; i <= 40; i++) {
+        await sample(.001);
+      }
+      expect(c.preparingSound, false);
+      expect(find.text('Make a short sound to light the way.'), findsOneWidget);
+      await sample(.025);
+      await sample(.025);
+      expect(c.run.world.cavern!.lampSeconds, greaterThan(0));
+      expect(c.run.world.cavern!.swarms.any((s) => s.remaining > 0), true);
+      await c.pause(save: false);
+      await c.resume();
+      await sample(.001);
+      expect(c.preparingSound, true);
+      expect(
+        find.text('Stay quiet for 2 s. Listening to the cave.'),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump();
+    },
+  );
   testWidgets(
     'menus share settings, retain pause after backgrounding and confirm failed-save exit',
     (tester) async {

@@ -68,6 +68,16 @@ visual acceptance; generation and automated rendering do not establish that.
 新增八帧以原角色图集为参考，由内置 imagegen 生成；原始透明图保留不变，统一脚底、
 尺寸和裁切范围，按落地移动距离切帧。保留旧版，新步态仍待真机视觉验收。
 
+The current export is `hero-walk-v4`, a built-in imagegen edit of v3 that lowers
+the seventh frame's raised knee into a shallow passing step. Its original RGBA
+output is preserved under `masters/`, with the complete edit request in
+[`prompts/hero-walk-v4.txt`](prompts/hero-walk-v4.txt). The renderer makes a short
+smooth, premultiplied blend between adjacent poses during the second half of
+each frame, retaining their common foot anchor. Reduced motion uses discrete
+frames. The v3 master is retained, but its unused client exports are removed.
+当前导出改用 v4，降低第七帧的抬膝幅度，并在相邻帧后半段短暂平滑过渡。
+不重新绘制起跳、下落和落地动作：继续使用原图集的 `hero-5/6/7`。
+
 ## Cave review revision / 洞穴复验修订
 
 `boat-v2` and `ceiling-pendant-v1` are OpenAI built-in imagegen outputs using

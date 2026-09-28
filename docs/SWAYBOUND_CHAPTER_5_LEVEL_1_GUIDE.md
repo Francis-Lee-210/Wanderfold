@@ -1,6 +1,6 @@
 # Swaybound 5-1 萤光洞窟制作指南 / Glowworm Cavern Production Guide
 
-> **状态 / Status:** 四区版本进入真机打磨。本轮统一 UI、修复菜单闪动与地下河白屏，增加八帧步态和头灯晃动，并加深无光区域；待用户再次真机复验。 / The four-region build is in device polish. This revision unifies UI, fixes menu flicker and the river-entry crash, adds eight walking poses and headlamp sway, and darkens unlit areas; another native review remains pending.
+> **状态 / Status:** 四区版本持续真机打磨。本轮降低突兀抬腿帧、平滑步态，补上滑行起跳与落地动作，进入声音会话时先显示两秒安静校准；待用户再次真机复验。 / Device polish continues with a lower passing step, smoother walking, slide-jump/landing poses and an explicit two-second quiet sound preparation; another native review remains pending.
 >
 > **日期 / Date:** 2026-09-28
 >
@@ -367,7 +367,9 @@ Headlamp, swarm, fixed-lamp and checkpoint light footprints pass through terrain
 
 **P2 迭代背景 / P2 iteration history — 2026-09-28：** 独立原型请求系统回声处理并允许音景与采集并行后，早期真机试验仍报告拒绝声音/音景误触发。随后增加 [流水与滴水试听版](../art/glowworm-cavern/p2-audio/README.md)，洞穴与观景房间均采用无旋律音景，并继续修正检测器；最终反馈见下段。 / Early device trials still rejected sounds or self-triggered after concurrent capture/playback and system echo processing were enabled. A water/drip audition replaced cave and scenic music, followed by detector corrections; the latest result follows.
 
-**最新真机反馈与迭代 / Latest device feedback and iteration：** 水声背景判定 v2 已完成 iPhone 复测，用户确认“现在已经完全没有问题”：水声不再误触发，主动发声及滑行时点灯正常。保留先播放后校准、至少 3 秒测量、连续短声确认及静音保留校准的实现；具体参数与 58 项专项测试见 [P2 证据](evidence/2026-09-28-glowworm-p2/README.md)。此为本轮条件下的用户定性验收，未提供系统音量或精确计数；普通关卡声音规则不变。 / The user reports no remaining problems after the iPhone v2 retest: water no longer self-triggers and intended sounds work, including during slide. Retain playback-first calibration, at least 3 seconds of measurement, sustained-short-sound confirmation and silence-tolerant calibration. Parameters and 58 focused tests are in the evidence file. This is qualitative acceptance under the tested conditions, without reported system volume or exact counts; ordinary campaign sound rules are unchanged.
+**P2 历史反馈 / Historical P2 feedback：** 水声背景判定 v2 曾完成 iPhone 复测，用户确认水声不再误触发、主动发声及滑行点灯正常。该版本采用先播放后校准、至少 3 秒测量、连续短声确认及静音保留校准；参数与 58 项专项测试见 [P2 证据](evidence/2026-09-28-glowworm-p2/README.md)。这不是当前正式版本的声音验收。 / The P2 v2 retest reported no remaining water feedback or intended-trigger problems. That historical version used playback-first calibration with at least 3 seconds of measurement, sustained-short-sound confirmation and silence-tolerant calibration; its evidence does not certify the current production build.
+
+**当前修订 / Current revision：** 根据最新真机反馈，每次洞穴声音会话开始时先显示“Stay quiet for 2 s”，以实际有效采样倒计时至准备完成。等待期间冻结关卡步进，避免消耗灯光或走入陷阱；完成后才提示短促发声。窗口改为两秒且至少 40 个样本，过载/缺失会重新等待；恢复新会话也重新校准。保持水声阈值、安全重置、短声连续窗口确认及重复触发间隔，普通章节检测器不变。 / Each cave capture session now starts with a visible two-second quiet countdown based on valid samples. Gameplay holds still during preparation, preserving light time and position. At least 40 samples over two seconds are required; invalid input restarts the window, and a new session recalibrates. Existing water thresholds and onset/rearm safeguards remain. These changes need another native water-feedback and intentional-trigger check.
 
 **组合输入 / Concurrent input**
 
@@ -628,6 +630,8 @@ Headlamp, swarm, fixed-lamp and checkpoint light footprints pass through terrain
 **English:** This stage commits to basic Web authoring for components/sections. A public whole-multi-section publication protocol and visual cinematic editor are not implicitly added; scope and design them separately if required. Official 5-1 must be fully playable offline.
 
 ### P10 — 真机打磨与完成 / Device polish and completion
+
+**步态与声音复验修订 / Motion and sound follow-up:** 低幅度抬脚替换突兀抬膝帧，相邻步态短暂平滑衔接；滑行起跳优先上升/下落动作，触地后显示原图集落地帧 0.14 秒，不锁定输入。两秒安静提示优先于机关提示，完成前不推进关卡。[本轮证据](evidence/2026-09-28-glowworm-motion-sound/README.md)保留测试与图稿来源。 / A shallow passing step and short pose blends smooth walking. Airborne poses override sliding, followed by 0.14 seconds of the original landing pose without blocking input. Quiet preparation takes priority over mechanism hints and holds the game until ready. See the linked evidence for checks and art provenance.
 
 **2026-09-28 修订 / Revision:** 5-1 与前四章共用顶部按钮和提示组件；后台保存不改变暂停菜单布局，自动传感器切换不再短暂弹出暂停菜单。新增八帧主角行走，以实际落地移动距离切换；头灯围绕灯口随步态上下约 ±3° 晃动，“减少动态效果”时关闭。无光区域接近黑色，固定幼虫只保留微小自发光点，光群及检查点仍提供局部照明，光源继续穿透地面。地下河入口已复现并修复无洞穴组件时读取提示的空值异常；实际切区和上船回归测试覆盖该路径。地图内容哈希未改变，现有四区续玩保留。详见 [本轮证据](evidence/2026-09-28-glowworm-ui-lighting/README.md)。
 

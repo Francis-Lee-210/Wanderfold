@@ -31,8 +31,8 @@ class SoundTrial {
   }
 
   void calibrate({double water = .001, bool drip = false}) {
-    for (var i = 0; i <= 60; i++) {
-      sample(drip && i == 55 ? water * 5 : water);
+    for (var i = 0; i <= 40; i++) {
+      sample(drip && i == 35 ? water * 5 : water);
     }
     expect(detector.threshold, isNotNull);
     expect(pulses, 0);
@@ -40,6 +40,30 @@ class SoundTrial {
 }
 
 void main() {
+  test('two seconds of fresh samples prepare sound, with no warmup pulse', () {
+    final t = SoundTrial();
+    expect(t.sample(.001).calibrationRemainingMs, 2000);
+    for (var i = 0; i < 39; i++) {
+      expect(t.sample(.001).state, SensorSignalState.calibrating);
+    }
+    expect(t.detector.threshold, isNull);
+    expect(t.sample(.001).state, SensorSignalState.ready);
+    expect(t.pulses, 0);
+    t.sample(.02);
+    t.sample(.02);
+    expect(t.pulses, 1);
+  });
+  test('clipped calibration restarts the quiet countdown', () {
+    final t = SoundTrial();
+    for (var i = 0; i < 30; i++) {
+      t.sample(.001);
+    }
+    final invalid = t.sample(.9, clipped: .03);
+    expect(invalid.calibrationPhase, SensorCalibrationPhase.audioNoiseFloor);
+    expect(t.sample(.001).calibrationRemainingMs, 2000);
+    expect(t.pulses, 0);
+    expect(t.detector.threshold, isNull);
+  });
   test(
     'steady water and calibrated drip peaks do not trigger, near sound does',
     () {

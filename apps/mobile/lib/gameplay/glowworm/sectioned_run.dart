@@ -28,6 +28,7 @@ class SectionedRun {
   double deathSeconds = 0;
   // Presentation distance: excludes pauses, air time and region/respawn jumps.
   double walkDistance = 0;
+  double landingSeconds = 0;
   PlayerKinematicState? deathPose;
   int? scenicMark;
   LevelCheckpoint? _rest;
@@ -68,6 +69,7 @@ class SectionedRun {
     if (lamp != null && world.cavern != null) world.cavern!.lampSeconds = lamp;
     sectionIndex = index;
     walkDistance = 0;
+    landingSeconds = 0;
     world.setPaused(paused);
     revision++;
   }
@@ -126,6 +128,12 @@ class SectionedRun {
     final before = world.player;
     final events = world.step(input, worldInput: signals);
     final after = world.player;
+    landingSeconds = math.max(0, landingSeconds - world.tuning.fixedStep);
+    if (!after.grounded || events.contains(LevelEvent.died)) {
+      landingSeconds = 0;
+    } else if (!before.grounded && before.velocityY > 40) {
+      landingSeconds = .14;
+    }
     if (before.grounded &&
         after.grounded &&
         !(world.cavern?.sliding ?? false) &&

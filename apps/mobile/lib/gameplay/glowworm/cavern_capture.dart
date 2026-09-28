@@ -49,6 +49,29 @@ class CavernCapture extends ChangeNotifier {
       error ??
       (author ? 'AUTHOR INPUT · not hardware evidence' : session.message);
 
+  bool get calibratingSound {
+    if (author) return false;
+    final s = session.signal(ChannelSource.audioPulse);
+    return s.state == SensorSignalState.calibrating ||
+        s.calibrationPhase == SensorCalibrationPhase.audioNoiseFloor;
+  }
+
+  String? get soundPreparationHint {
+    if (author) return null;
+    final s = session.signal(ChannelSource.audioPulse);
+    if (calibratingSound) {
+      if (s.state == SensorSignalState.degraded) {
+        return 'Stay quiet for 2 s. ${s.reason}';
+      }
+      final seconds = ((s.calibrationRemainingMs ?? 2000) / 1000).ceil().clamp(
+        1,
+        2,
+      );
+      return 'Stay quiet for $seconds s. Listening to the cave.';
+    }
+    return s.state == SensorSignalState.degraded ? s.reason : null;
+  }
+
   Future<void> permission(SensorFamily family) async {
     await stop();
     if (!_closed && !author) await session.requestAccess(family);

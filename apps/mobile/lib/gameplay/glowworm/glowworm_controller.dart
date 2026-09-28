@@ -44,6 +44,7 @@ class GlowwormController extends ChangeNotifier {
   // reach must not silently restart the already calibrated microphone.
   bool get heading => run.section.zone == 'pasture';
   bool get rotation => microphone;
+  bool get preparingSound => microphone && capture.calibratingSound;
   String get config =>
       '$microphone/$tilt/$heading/$rotation/${run.section.zone == 'pasture'}/${run.onBoat}';
   void _notify() {
@@ -118,6 +119,9 @@ class GlowwormController extends ChangeNotifier {
         unawaited(pause());
         return;
       }
+      // Native capture keeps collecting while the safe game view holds still.
+      // Calibration cannot consume lamp time or advance into an unseen hazard.
+      if (preparingSound) return;
     }
     final revision = run.revision, saveRevision = run.saveRevision;
     final events = run.step(

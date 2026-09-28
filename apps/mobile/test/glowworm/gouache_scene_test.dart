@@ -13,6 +13,51 @@ import 'sectioned_run_test.dart' as fixture;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test('slide jump uses rise, fall and the atlas landing pose without locking movement', () async {
+    final assets = await GouacheAssets.load();
+    addTearDown(assets.dispose);
+    final run = SectionedRun(await fixture.legacyStage())..inspectSection(13);
+    final arch = run.world.cavern!.of(ComponentKind.lowArch).first;
+    run.world.placeAtSafeSupport(x: (arch.x - 1) * 32.0, feet: 768);
+    run.setPaused(false);
+    void step({bool jump = false, bool held = false, int tilt = 800}) =>
+        run.step(
+          PlayerInputFrame(horizontal: 1, jumpPressed: jump, jumpHeld: held),
+          fixture.signal(run.ticks + 1, tilt: tilt),
+        );
+    step(tilt: 0);
+    for (var i = 0; i < 125; i++) {
+      step();
+    }
+    final scene = GouacheScene(assets: assets, world: run.world, run: run);
+    expect(run.world.cavern!.sliding, true);
+    expect(scene.heroPose, 'hero-9');
+    step(jump: true, held: true);
+    expect(run.world.player.grounded, false);
+    expect(scene.heroPose, 'hero-5');
+    var sawFall = false, sawLanding = false;
+    for (var i = 0; i < 180; i++) {
+      step(held: i < 35);
+      if (!run.player.grounded && run.player.velocityY > 0) {
+        expect(scene.heroPose, 'hero-6');
+        sawFall = true;
+      }
+      if (run.landingSeconds > 0) {
+        expect(scene.heroPose, 'hero-7');
+        sawLanding = true;
+        break;
+      }
+    }
+    expect(sawFall, true);
+    expect(sawLanding, true);
+    final landingAt = run.player.x;
+    for (var i = 0; i < 20; i++) {
+      step(tilt: 0);
+    }
+    expect(run.landingSeconds, 0);
+    expect(run.player.x, greaterThan(landingAt));
+    expect(scene.heroPose, isNot('hero-7'));
+  });
   test(
     'walking renders eight anchored poses and reduced motion steadies the lamp',
     () async {
@@ -79,6 +124,33 @@ void main() {
 
       expect(await lightDifference(false), greaterThan(.1));
       expect(await lightDifference(true), lessThan(.01));
+      Future<double> poseBoundaryDifference(bool steady) async {
+        final a = await render(27.9, steady: steady, inspection: true),
+            b = await render(28.1, steady: steady, inspection: true);
+        final aa = (await a.toByteData())!, bb = (await b.toByteData())!;
+        var total = 0;
+        for (var y = 245; y < 305; y++) {
+          for (var x = 255; x < 310; x++) {
+            for (var ch = 0; ch < 3; ch++) {
+              total +=
+                  (aa.getUint8((y * 800 + x) * 4 + ch) -
+                          bb.getUint8((y * 800 + x) * 4 + ch))
+                      .abs();
+            }
+          }
+        }
+        a.dispose();
+        b.dispose();
+        return total / (60 * 55 * 3);
+      }
+
+      final sharpChange = await poseBoundaryDifference(true);
+      expect(sharpChange, greaterThan(.1));
+      expect(
+        await poseBoundaryDifference(false),
+        lessThan(sharpChange * .15),
+        reason: 'Crossing a frame boundary should not visibly pop the legs.',
+      );
       final sheet = ui.PictureRecorder(), board = ui.Canvas(sheet);
       final silhouettes = <String>{};
       for (var i = 0; i < 8; i++) {

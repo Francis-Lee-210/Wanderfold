@@ -126,7 +126,7 @@ class CavernTiltDetector {
 }
 
 class CavernSoundDetector {
-  static const calibrationUs = 3000000;
+  static const calibrationUs = 2000000;
   static const minimumRms = .004;
   final _calibration = <double>[];
   int? _first, _last, _candidate, _quietSince;
@@ -188,7 +188,7 @@ class CavernSoundDetector {
         quality: state == SensorSignalState.ready ? r.quality : 0,
         reason: reason,
         issue: issue,
-        calibrationPhase: state == SensorSignalState.calibrating
+        calibrationPhase: _threshold == null
             ? SensorCalibrationPhase.audioNoiseFloor
             : null,
         calibrationRemainingMs: remaining,
@@ -228,11 +228,11 @@ class CavernSoundDetector {
       _calibration.add(rms);
       if (_calibration.length > 256) _calibration.removeAt(0);
       final remaining = math.max(0, calibrationUs - (r.timestampUs - _first!));
-      if (remaining > 0 || _calibration.length < 60) {
+      if (remaining > 0 || _calibration.length < 40) {
         return signals(
           state: SensorSignalState.calibrating,
           reason:
-              'Listening to water; stay quiet for ${((remaining + 999999) ~/ 1000000)} s.',
+              'Stay quiet for ${((remaining + 999999) ~/ 1000000)} s. Listening to the cave.',
           remaining: (remaining / 1000).ceil(),
         );
       }
