@@ -173,6 +173,15 @@ class GlowwormController extends ChangeNotifier {
     return op;
   }
 
+  Future<void> inspectSection(int index) async {
+    await pause(save: false);
+    run.restart();
+    run.inspectSection(index);
+    error = null;
+    await persist();
+    _notify();
+  }
+
   Future<void> restart() async {
     await pause(save: false);
     run.restart();

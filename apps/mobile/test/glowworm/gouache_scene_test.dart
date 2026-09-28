@@ -11,6 +11,55 @@ import 'sectioned_run_test.dart' as fixture;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test('voyage renders distinct corridor, reveal, hall, waterfall, exit and dock frames', () async {
+    final assets = await GouacheAssets.load();
+    addTearDown(assets.dispose);
+    final stage = await fixture.load();
+    final run = SectionedRun(stage)
+      ..restore(await fixture.rest(stage, 24, scenic: 0))
+      ..setPaused(false);
+    final sheet = ui.PictureRecorder(), reduced = ui.PictureRecorder();
+    final canvas = ui.Canvas(reduced);
+    // Draw from the actual fixed-step ferry trajectory at each story beat.
+    final board = ui.Canvas(sheet);
+    var panel = 0;
+    for (final seconds in [0, 24, 48, 76, 106, 120]) {
+      while (run.cruiseSeconds < seconds &&
+          run.ferryPhase == FerryPhase.cruise) {
+        run.step(PlayerInputFrame.idle, fixture.signal(run.ticks + 1));
+      }
+      board.save();
+      board.translate((panel % 2) * 600.0, (panel ~/ 2) * 300.0);
+      GouacheScene(
+        assets: assets,
+        world: run.world,
+        run: run,
+        time: run.elapsedSeconds,
+      ).paint(board, const ui.Size(600, 300));
+      board.restore();
+      panel++;
+      // Every beat must also work with reduced motion and a phone-shaped view.
+      GouacheScene(
+        assets: assets,
+        world: run.world,
+        run: run,
+        reducedMotion: true,
+      ).paint(canvas, const ui.Size(844, 320));
+    }
+    final picture = sheet.endRecording(),
+        image = await picture.toImage(1200, 900);
+    final evidence = Platform.environment['GLOWWORM_CAPTURE_DIR'];
+    if (evidence != null) {
+      final bytes = (await image.toByteData(format: ui.ImageByteFormat.png))!;
+      await File('$evidence/voyage-storyboard.png')
+          .writeAsBytes(bytes.buffer.asUint8List());
+    }
+    image.dispose();
+    picture.dispose();
+    reduced.endRecording().dispose();
+    expect(run.ferryPhase, FerryPhase.shore);
+    expect(run.completed, false);
+  });
   test('terrain texture remains at the same world position across a camera tile boundary', () async {
     final assets = await GouacheAssets.load();
     addTearDown(assets.dispose);
@@ -35,7 +84,7 @@ void main() {
       final aa = (await a.toByteData())!, bb = (await b.toByteData())!;
       var difference = 0;
       for (var y = 365; y < 420; y++) {
-        for (var x = 410; x < 470; x++) {
+        for (var x = 350; x < 410; x++) {
           for (var c = 0; c < 3; c++) {
             difference +=
                 (aa.getUint8((y * 800 + x) * 4 + c) -
@@ -61,7 +110,12 @@ void main() {
       expect(assets.images.length, 14);
       final stage = await fixture.load();
       final evidence = Platform.environment['GLOWWORM_CAPTURE_DIR'];
-      for (final spec in [('pasture', 0), ('cave', 10), ('hall', 24)]) {
+      for (final spec in [
+        ('pasture', 2),
+        ('cave', 10),
+        ('hall', 24),
+        ('boarding', 24),
+      ]) {
         final run = SectionedRun(stage)..inspectSection(spec.$2);
         if (spec.$1 == 'pasture') {
           run.world.placeAtSafeSupport(x: 1850, feet: 576);
@@ -76,6 +130,11 @@ void main() {
         }
         if (spec.$1 == 'hall') {
           run.restore(await fixture.rest(stage, 24, scenic: 1));
+        }
+        if (spec.$1 == 'boarding') {
+          run.ferryPhase = FerryPhase.boarding;
+          run.boatX = 1440;
+          run.boardingSeconds = 1.5;
         }
         final recorder = ui.PictureRecorder();
         GouacheScene(

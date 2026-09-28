@@ -339,12 +339,12 @@
       "title": "5-1 · Glowworm Cavern",
       "summary": "Climb a sheep trail, find light in the dark, and drift beneath living stars.",
       "briefing": [
-        "Tilt right on marked slopes to slide. Short sounds refresh a small warm headlamp and wake nearby guiding lights.",
+        "Hold neutral before each marked passage, then tilt right to slide. Short sounds refresh a small warm headlamp and wake nearby guiding lights.",
         "Avoid ceiling silk, watch the water cycle, and cross cracking ledges promptly. Six rest lanterns preserve progress.",
         "Board the final ferry and tilt gently right. The ferryman takes over for a peaceful journey. Walk ashore to finish."
       ],
       "asset": "glowworm-cavern.stage.json",
-      "contentHash": "7ca17b07b8f05b92a643fa33e3c7bdc269911393ace67daec6ad3eca68a86045"
+      "contentHash": "5560e9347d776b7d438ea7b38eb93e8e633d2db3dde2d60f77a3d854deabce3f"
     }
   ]
 }

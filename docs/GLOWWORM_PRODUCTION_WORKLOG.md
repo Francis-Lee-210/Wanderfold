@@ -41,3 +41,27 @@ The first commit preserves the art independently of gameplay implementation.
 Only meaningful checked milestones are committed; no remote operation was run.
 See [production verification](evidence/2026-09-28-glowworm-production/README.md)
 for exact commands, results, images and the pending device checklist.
+
+## 2026-09-28: first production device feedback / 首轮正式真机反馈
+
+The user reported 13 issues; this is a revision cycle, not final acceptance.
+Local milestone `2ac2837` repairs camera-relative terrain tiling, contaminated
+sprite crops, accidental continuous sensor activation, long/misaligned headlamp,
+mirror calibration/shelf height, NPC pose, and missing disembark controls. Its
+full Flutter check passed 805 tests with one existing skip. No remote action.
+
+The next milestone authors 24 distinct shorter encounters (1,974 rather than
+3,072 cells), varies terrain/cave dressing, reworks the scenic camera and layered
+colonies/waterfalls/reflections, raises the NPC pier behind the sailing lane and
+retracts its boarding gangway. Supplemental generated walking/rowing atlases
+preserve the selected characters. Preview-only section selection speeds native
+retests; obsolete preview checkpoints no longer prevent opening a revised map.
+
+首轮反馈修订保留本地回退点。路线不再靠空地凑时长，测试入口可直接选择段落。
+详见 [完整修订、命令与待复验项目](evidence/2026-09-28-glowworm-device-polish/README.md)。
+
+- **Second milestone checks:** 29 focused and 807 full Flutter passes, one existing
+  skip; analyzer clean; root `npm run check` passed; 35 desktop runtime checks and
+  compiled JS coverage passed. Generated maps/art and legacy fingerprints passed.
+  See the device-polish evidence report for commands, captures and all 13 mappings.
+  **第二阶段检查：** 专项 29、完整 807 通过，原有跳过 1；静态、仓库、桌面、生成物和旧内容指纹检查通过，真机体验待复验。

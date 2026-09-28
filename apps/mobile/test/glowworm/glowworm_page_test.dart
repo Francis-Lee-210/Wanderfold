@@ -11,6 +11,53 @@ import 'sectioned_run_test.dart' as fixture;
 import '../sensors/sensor_session_test.dart' show FakeDevice;
 
 void main() {
+  testWidgets(
+    'section inspection is explicit, paused and confined to diagnostics',
+    (tester) async {
+      tester.view.physicalSize = const Size(844, 390);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final stage = (await tester.runAsync(fixture.load))!;
+      final c = GlowwormController(
+        stage: stage,
+        capture: CavernCapture(author: true, device: FakeDevice()),
+        saveCheckpoint: (_) async => true,
+        onCompleted: (_) {},
+      );
+      c.preferences = const PlayerPreferences(
+        music: false,
+        soundEffects: false,
+      );
+      c.assets = await tester.runAsync(() => GouacheAssets.load());
+      await tester.pumpWidget(
+        MaterialApp(
+          home: GlowwormPage(
+            stage: stage,
+            controller: c,
+            diagnostics: true,
+            saveCheckpoint: (_) async => true,
+            onCompleted: (_) {},
+          ),
+        ),
+      );
+      final selector = find.byType(DropdownButton<int>);
+      await tester.ensureVisible(selector);
+      await tester.tap(selector);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 350));
+      await tester.tap(find.text('2. Limestone steps').last);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 350));
+      expect(c.run.sectionIndex, 1);
+      expect(c.run.paused, true);
+      expect(c.run.snapshot(), isNull);
+      expect(c.run.completed, false);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump();
+    },
+  );
   testWidgets('docked ferry restores touch controls and player walks ashore', (
     tester,
   ) async {

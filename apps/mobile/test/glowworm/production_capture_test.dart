@@ -61,7 +61,7 @@ void main() {
       );
       await c.initialize();
       c.run.ferryPhase = FerryPhase.manual;
-      c.run.boatX = 2099.9;
+      c.run.boatX = 1439.9;
       await c.resume();
       c.step(
         PlayerInputFrame.idle,

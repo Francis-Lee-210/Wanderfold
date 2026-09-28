@@ -511,6 +511,26 @@ class _GlowwormPageState extends State<GlowwormPage>
                         onPressed: controller.restart,
                         child: const Text('Restart stage'),
                       ),
+                      if (widget.diagnostics && !kReleaseMode)
+                        DropdownButton<int>(
+                          hint: const Text('Test section · fresh run'),
+                          items: [
+                            for (var i = 0; i < r.stage.sections.length; i++)
+                              DropdownMenuItem(
+                                value: i,
+                                child: Text(
+                                  '${i + 1}. ${r.stage.sections[i].label}',
+                                ),
+                              ),
+                          ],
+                          onChanged: controller.busy
+                              ? null
+                              : (index) async {
+                                  if (index == null) return;
+                                  _clear();
+                                  await controller.inspectSection(index);
+                                },
+                        ),
                       if (widget.diagnostics)
                         TextButton(
                           onPressed: _copyReport,

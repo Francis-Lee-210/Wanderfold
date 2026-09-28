@@ -38,7 +38,7 @@ void main() {
             .any((e) => p.x > e.x * 32 && p.x < (e.x + e.width) * 32);
         slideTicks = inSlide ? slideTicks + 1 : 0;
         // Inspect only the next foothold, not hidden puzzle solutions or player state mutation.
-        final ahead = p.x + (world.cavern!.sliding ? 48 : 35);
+        final ahead = p.x + (world.cavern!.sliding ? 48 : 20);
         final ground = world.geometry.collision
             .queryLanding(
               Aabb(
@@ -53,7 +53,19 @@ void main() {
         final onSlope = world.cavern!
             .of(ComponentKind.slope)
             .any((e) => p.x >= e.x * 32 && p.x <= (e.x + e.width) * 32);
-        final jump = p.grounded && !ground && !onSlope && !solving && held == 0;
+        final spikeAhead = world.geometry.hazards.any(
+          (b) =>
+              b.left - p.x < 62 &&
+              b.right > p.x &&
+              b.bottom > feet - 45 &&
+              b.top < feet + 5,
+        );
+        final jump =
+            p.grounded &&
+            (!ground || spikeAhead) &&
+            !onSlope &&
+            !solving &&
+            held == 0;
         if (jump) held = 75;
         final tick = world.ticks + 1;
         world.step(
@@ -116,11 +128,12 @@ void main() {
           'stageHash': stage.contentHash,
           'sections': times,
           'walkingSeconds': walking,
-          'manualFerryMinimumSeconds': 1740 / 64,
+          'manualFerryMinimumSeconds': 1080 / 64,
           'boardingSeconds': 3,
           'scenicSeconds': 120,
-          'idealTotalSeconds': walking + 1740 / 64 + 3 + 120,
-          'humanFirstPlayTargetSeconds': [720, 900],
+          'idealTotalSeconds': walking + 1080 / 64 + 3 + 120,
+          'historicalHumanFirstPlayTargetSeconds': [720, 900],
+          'humanTimingStatus': 'Pending revised native playtest; do not pad the route to meet the historical target',
         }),
       );
     }

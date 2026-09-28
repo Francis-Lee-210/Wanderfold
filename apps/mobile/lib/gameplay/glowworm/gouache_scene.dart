@@ -9,6 +9,7 @@ import '../../levels/level_document_v2.dart';
 import '../world/level_simulation.dart';
 import '../world/mechanism_simulation.dart';
 import 'gouache_assets.dart';
+import 'gouache_scenery.dart';
 import 'sectioned_run.dart';
 
 class GouacheScene extends CustomPainter {
@@ -59,60 +60,91 @@ class GouacheScene extends CustomPainter {
   void paint(Canvas c, Size size) {
     canvas = c;
     final player = run?.player ?? world.player;
-    final scale = size.width / 800;
+    final seconds = run?.cruiseSeconds ?? 0;
+    double smooth(double v) {
+      final t = v.clamp(0.0, 1.0);
+      return t * t * (3 - 2 * t);
+    }
+
+    final reveal = ferry && !reducedMotion
+        ? smooth((seconds - 24) / 16) * (1 - smooth((seconds - 94) / 22))
+        : 0.0;
+    final viewportWidth = 800 * (1 + reveal * .23);
+    final scale = size.width / viewportWidth;
     final height = size.height / scale;
-    final cameraX = (player.x - 280)
-        .clamp(0, math.max(0, world.geometry.width - 800))
+    final cameraX = (player.x - viewportWidth * .35)
+        .clamp(0, math.max(0, world.geometry.width - viewportWidth))
         .toDouble();
     final cameraY = (player.y - height * .63)
         .clamp(0, math.max(0, world.geometry.height - height))
         .toDouble();
-    view = Rect.fromLTWH(cameraX, cameraY, 800, height);
+    view = Rect.fromLTWH(cameraX, cameraY, viewportWidth, height);
     c.save();
     c.clipRect(Offset.zero & size);
     c.scale(scale);
-    final hall = ferry && (run?.cruiseSeconds ?? 0) >= 34;
-    sprite(
+    void backdrop(String name, double opacity) {
+      if (opacity <= 0) return;
+      final wide = viewportWidth * 1.75;
+      final offset = cameraX * .22;
+      for (
+        var i = (offset / wide).floor();
+        i * wide < offset + viewportWidth;
+        i++
+      ) {
+        c.save();
+        final x = i * wide - offset;
+        if (i.isOdd) {
+          c.translate(x * 2 + wide, 0);
+          c.scale(-1, 1);
+        }
+        sprite(
+          name,
+          Rect.fromLTWH(
+            x,
+            ferry ? 790 - cameraY - (height + 60) * .72 : -12,
+            wide + 1,
+            ferry ? height + 60 : height + 24,
+          ),
+          opacity: opacity,
+        );
+        c.restore();
+      }
+    }
+
+    backdrop(
       pasture
           ? 'pasture-background'
-          : hall
-          ? 'hall-background'
           : ferry
           ? 'corridor-background'
           : 'cave-background',
-      Rect.fromLTWH(
-        -24 - (reducedMotion ? 0 : cameraX * .012 % 24),
-        -12,
-        848,
-        height + 24,
-      ),
+      1,
     );
-    if (hall) {
-      final fade = (((run?.cruiseSeconds ?? 0) - 34) / 12).clamp(0.0, 1.0);
-      if (fade < 1) {
-        sprite(
-          'corridor-background',
-          Rect.fromLTWH(0, 0, 800, height),
-          opacity: 1 - fade,
-        );
-      }
-    }
-    if (ferry && (run?.cruiseSeconds ?? 0) >= 92) {
-      sprite(
-        'exit-background',
-        Rect.fromLTWH(0, 0, 800, height),
-        opacity: (((run?.cruiseSeconds ?? 0) - 92) / 12).clamp(0, 1),
-      );
+    if (ferry) {
+      backdrop('hall-background', smooth((seconds - 28) / 16));
+      backdrop('exit-background', smooth((seconds - 98) / 18));
     }
     c.translate(-cameraX, -cameraY);
-    if (!pasture) _caveLandmarks();
+    final scenery = GouacheScenery(
+      c,
+      assets,
+      view,
+      time: time,
+      seed: run?.sectionIndex ?? 0,
+      reducedMotion: reducedMotion,
+    );
+    if (!pasture && !ferry) scenery.landmarks();
     _terrain();
-    if (!pasture) _ceiling();
+    if (!pasture && !ferry) {
+      scenery.ceiling(
+        colony: (run?.sectionIndex ?? 10) >= 10 || ferry,
+        scenic: false,
+      );
+    }
     for (final v in world.mechanisms?.views ?? <MechanismView>[]) {
       if (box(v.entity).inflate(220).overlaps(view)) _entity(v);
     }
     if (ferry) {
-      _scenicAtmosphere();
+      scenery.voyage(seconds, run!.boatX);
       _ferry();
     }
     if ((run?.deathSeconds ?? 0) > 0) {
@@ -143,30 +175,6 @@ class GouacheScene extends CustomPainter {
       text('GLOWWORM CAVERN', Offset(player.x, player.y - 90), size: 22);
     }
     c.restore();
-  }
-
-  void _caveLandmarks() {
-    final seed = run?.sectionIndex ?? 0;
-    for (
-      var i = (view.left / 260).floor() - 1;
-      i * 260 < view.right + 120;
-      i++
-    ) {
-      final x = i * 260.0 + (i * 47 + seed * 31) % 100;
-      final h = 70.0 + (i * 31 + seed * 19) % 100;
-      final base = 750.0 - (i + seed) % 3 * 18;
-      canvas.save();
-      if ((i + seed).isOdd) {
-        canvas.translate(x * 2 + 110, 0);
-        canvas.scale(-1, 1);
-      }
-      sprite(
-        (i + seed) % 3 == 0 ? 'arch' : 'rock-mouth',
-        Rect.fromLTWH(x, base - h, 110 + h * .35, h),
-        opacity: .22,
-      );
-      canvas.restore();
-    }
   }
 
   void _terrain() {
@@ -205,28 +213,62 @@ class GouacheScene extends CustomPainter {
           runRect,
           paintFill..color = Color(pasture ? 0xff77715a : 0xff142b37),
         );
-        final firstTile =
-            ((math.max(runRect.left, view.left) - runRect.left) / 192).floor();
         for (
-          var tx = runRect.left + firstTile * 192;
-          tx < math.min(runRect.right, view.right);
-          tx += 192
+          var row = 0;
+          runRect.top + 48 + row * 128 <
+              math.min(runRect.bottom, view.bottom + 128);
+          row++
         ) {
+          final ty = runRect.top + 48 + row * 128;
+          final anchor = runRect.left - (row.isOdd ? 120 : 0);
+          final firstTile = ((math.max(runRect.left, view.left) - anchor) / 240)
+              .floor();
           for (
-            var ty = runRect.top + 48;
-            ty < math.min(runRect.bottom, view.bottom + 96);
-            ty += 96
+            var tile = firstTile;
+            anchor + tile * 240 < math.min(runRect.right, view.right);
+            tile++
           ) {
+            final tx = anchor + tile * 240;
+            canvas.save();
+            if ((tile + row).isOdd) {
+              canvas.translate(tx * 2 + 241, 0);
+              canvas.scale(-1, 1);
+            }
             sprite(
               pasture ? 'grass-fill' : 'cave-fill',
-              Rect.fromLTWH(tx, ty, 193, 97),
+              Rect.fromLTWH(tx, ty, 241, 129),
             );
+            canvas.restore();
+          }
+        }
+        final firstCap =
+            ((math.max(runRect.left, view.left) - runRect.left) / 288).floor();
+        for (
+          var tile = firstCap;
+          runRect.left + tile * 288 < math.min(runRect.right, view.right);
+          tile++
+        ) {
+          final tx = runRect.left + tile * 288;
+          canvas.save();
+          if (tile.isOdd) {
+            canvas.translate(tx * 2 + 289, 0);
+            canvas.scale(-1, 1);
           }
           sprite(
             pasture ? 'grass-top' : 'cave-top',
-            Rect.fromLTWH(tx, runRect.top - 3, 193, 85),
+            Rect.fromLTWH(tx, runRect.top - (pasture ? 10 : 3), 289, 85),
           );
+          canvas.restore();
         }
+        canvas.drawRect(
+          runRect,
+          Paint()
+            ..shader = ui.Gradient.linear(
+              runRect.topLeft,
+              runRect.topLeft + const Offset(0, 300),
+              [Colors.transparent, Color(pasture ? 0x66463f35 : 0x88101b2d)],
+            ),
+        );
         canvas.restore();
       }
     }
@@ -328,6 +370,42 @@ class GouacheScene extends CustomPainter {
           sprite('bridge', Rect.fromLTWH(b.left, b.bottom - 32, b.width, 15));
         }
         _shore(e);
+      case ComponentKind.spikeUp:
+        // A pointed limestone fang: silhouette and lethal bounds share the tile.
+        canvas.save();
+        canvas.translate(b.center.dx, b.bottom);
+        canvas.scale(1, -1);
+        sprite('stalactite', Rect.fromLTWH(-b.width / 2, 0, b.width, b.height));
+        canvas.restore();
+      case ComponentKind.slideZone:
+        final level = world.mechanisms!.level;
+        for (var i = 0; i < 3; i++) {
+          final gx = e.x + 1 + i * 2;
+          var gy = e.y;
+          while (gy < level.height &&
+              level.terrain[gy * level.width + gx] == TerrainKind.empty) {
+            gy++;
+          }
+          if (gy == level.height) continue;
+          final x = gx * 32.0;
+          var y = gy * 32.0 - 4;
+          for (final slope in cavern!.of(ComponentKind.slope)) {
+            if (x >= slope.x * 32 && x <= (slope.x + slope.width) * 32) {
+              y = cavern.slopeY(slope, x) - 4;
+            }
+          }
+          final arrow = Path()
+            ..moveTo(x - 5, y - 3)
+            ..lineTo(x + 4, y)
+            ..lineTo(x - 5, y + 3);
+          canvas.drawPath(
+            arrow,
+            Paint()
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 1.4
+              ..color = const Color(0xffe4c58c),
+          );
+        }
       case ComponentKind.glowThread:
         final length = b.height - e.integer('clearance');
         sprite('thread', Rect.fromLTWH(b.center.dx - 3, b.top, 6, length));
@@ -412,7 +490,7 @@ class GouacheScene extends CustomPainter {
     final frame = run?.completed ?? false
         ? 15
         : run?.onBoat ?? false
-        ? 13
+        ? ((run!.cruiseSeconds > 30 && run!.cruiseSeconds < 100) ? 14 : 13)
         : slide
         ? 9
         : !p.grounded
@@ -427,7 +505,11 @@ class GouacheScene extends CustomPainter {
         !(run?.onBoat ?? false);
     final name = walking ? 'walk-${(time * 8).floor() % 4}' : 'hero-$frame';
     final src = assets.source(name), idle = assets.source('hero-0');
-    final h = walking ? 42.0 : 42 * src.height / idle.height,
+    final h = slide
+            ? 18.0
+            : walking
+            ? 42.0
+            : 42 * src.height / idle.height,
         w = h * src.width / src.height;
     final foot = p.y + (slide ? 8 : 14);
     canvas.save();
@@ -440,26 +522,43 @@ class GouacheScene extends CustomPainter {
   void _ferry() {
     final r = run!;
     final x = r.boatX, y = 768.0;
+    // The pier is on the raised BACK bank. Only a boarding gangway touches
+    // the ferry; it retracts before the boat moves past the bank.
+    sprite('rock-mouth', const Rect.fromLTWH(1534, 714, 184, 83));
+    sprite('dock', const Rect.fromLTWH(1540, 696, 150, 36));
     sprite('boat', Rect.fromLTWH(x - 90, y - 10, 180, 42));
-    sprite('dock', const Rect.fromLTWH(2200, 768, 150, 36));
     final boarding = r.ferryPhase == FerryPhase.boarding;
     final aboard = r.npcAboard;
     final nx = aboard
         ? x + 32
         : boarding
-        ? 2250 - (boardingProgress(r) * (2250 - x - 32))
-        : 2250;
+        ? 1590 - (boardingProgress(r) * (1590 - x - 32))
+        : 1590;
     final pose = aboard
         ? 'npc-row-${reducedMotion ? 0 : (time * 1.4).floor() % 2}'
         : boarding
         ? 'npc-walk-${(time * 8).floor() % 4}'
         : 'npc-1';
+    if (boarding) {
+      final from = const Offset(1540, 716), to = Offset(x + 32, 765);
+      final delta = to - from;
+      canvas.save();
+      canvas.translate(from.dx, from.dy);
+      canvas.rotate(math.atan2(delta.dy, delta.dx));
+      sprite('bridge', Rect.fromLTWH(0, -3, delta.distance, 9));
+      canvas.restore();
+    }
     final source = assets.source(pose);
-    final h = aboard ? 48.0 : 56.0;
+    final h = aboard ? 68.0 : 56.0;
     final w = h * source.width / source.height;
     canvas.save();
-    canvas.translate(nx.toDouble(), y - 3);
-    if (boarding) canvas.scale(-1, 1);
+    final foot = aboard
+        ? y + 25
+        : boarding
+        ? 716 + ((boardingProgress(r) - 50 / 118) / (68 / 118)).clamp(0, 1) * 49
+        : 716.0;
+    canvas.translate(nx.toDouble(), foot.toDouble());
+    if (!aboard) canvas.scale(-1, 1);
     sprite(pose, Rect.fromLTWH(-w * (aboard ? .32 : .5), -h, w, h));
     canvas.restore();
     // Hull is painted after the passengers in the final pass below.
@@ -471,25 +570,6 @@ class GouacheScene extends CustomPainter {
 
   double boardingProgress(SectionedRun r) =>
       (r.boardingSeconds / 3).clamp(0, 1);
-  void _ceiling() {
-    if (pasture) return;
-    final colony = (run?.sectionIndex ?? 10) >= 10 || ferry;
-    for (var x = (view.left / 230).floor() * 230.0; x < view.right; x += 230) {
-      sprite(
-        'stalactite',
-        Rect.fromLTWH(x, view.top - 55, 180, 105),
-        opacity: .65,
-      );
-      if (colony) {
-        sprite(
-          'larvae',
-          Rect.fromLTWH(x + 50, view.top + 12, 45, 35),
-          opacity: .8,
-        );
-      }
-    }
-  }
-
   void _halo(Offset at, double radius, Color color, double alpha) {
     canvas.drawCircle(
       at,
@@ -547,8 +627,14 @@ class GouacheScene extends CustomPainter {
     if (cavern == null) return;
     final p = world.player;
     final origin = Offset(
-      p.x + cavern.facing * (cavern.sliding ? 15 : 9),
-      p.y - (cavern.sliding ? 9 : 19),
+      p.x +
+          cavern.facing *
+              (cavern.sliding
+                  ? 3
+                  : p.velocityX.abs() > 5
+                  ? 12
+                  : 9),
+      p.y - (cavern.sliding ? 7 : 19),
     );
     canvas.saveLayer(view, Paint());
     canvas.drawRect(view, paintFill..color = const Color(0xee101b2d));
@@ -629,127 +715,12 @@ class GouacheScene extends CustomPainter {
     }
   }
 
-  void _scenicAtmosphere() {
-    final r = run!, motion = reducedMotion ? 0.0 : time;
-    final hall = (r.cruiseSeconds / 42).clamp(0.0, 1.0);
-    // Slow layers share the same small palette; no strobing or camera shake.
-    for (var i = 0; i < 90; i++) {
-      final x = view.left + (i * 137.31) % 800;
-      final y = view.top + 12 + (i * 39.71) % (view.height * .43);
-      final alpha =
-          (.13 + hall * .3) * (.85 + .15 * math.sin(motion * .35 + i));
-      if (i % 4 == 0) _halo(Offset(x, y), 12 + hall * 5, teal, alpha * .25);
-      canvas.drawOval(
-        Rect.fromCenter(center: Offset(x, y), width: 1.8, height: 2.4),
-        Paint()..color = const Color(0xffd4f3db).withValues(alpha: alpha),
-      );
-      if (i % 3 == 0) {
-        canvas.drawLine(
-          Offset(x, 789 + i % 27),
-          Offset(x + 7, 789 + i % 27),
-          Paint()
-            ..strokeWidth = 1.4
-            ..color = teal.withValues(alpha: alpha * .2),
-        );
-      }
-    }
-    // Rippling reflection is clipped into soft horizontal bands below the hull.
-    canvas.save();
-    final bands = Path();
-    for (var i = 0; i < 8; i++) {
-      bands.addRect(
-        Rect.fromLTWH(
-          r.boatX - 110 + math.sin(motion + i) * 3,
-          795 + i * 5,
-          220,
-          3,
-        ),
-      );
-    }
-    canvas.clipPath(bands);
-    canvas.translate(0, 1588);
-    canvas.scale(1, -1);
-    sprite('boat', Rect.fromLTWH(r.boatX - 90, 758, 180, 42), opacity: .2);
-    canvas.restore();
-    if (hall > .6) {
-      final fallX = view.left + 665;
-      final fallTop = view.top + 95;
-      for (var strand = 0; strand < 7; strand++) {
-        final x = fallX + strand * 2.2;
-        final bend = reducedMotion ? 0.0 : math.sin(motion * .8 + strand) * 1.4;
-        final fall = Path()
-          ..moveTo(x, fallTop)
-          ..cubicTo(x + bend, fallTop + 70, x - bend, 735, x + bend, 785);
-        canvas.drawPath(
-          fall,
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = strand.isEven ? 1.8 : 1
-            ..shader = ui.Gradient.linear(
-              Offset(x, fallTop),
-              Offset(x, 785),
-              [
-                teal.withValues(alpha: .02),
-                const Color(0xffd4f3db).withValues(alpha: .17),
-                teal.withValues(alpha: .025),
-              ],
-              [0, .55, 1],
-            ),
-        );
-      }
-      _halo(Offset(fallX + 7, 787), 27, teal, .055);
-      for (var i = 0; i < 3; i++) {
-        final x =
-            view.left +
-            110 +
-            i * 250 +
-            (reducedMotion ? 0 : math.sin(motion * .08 + i) * 16);
-        canvas.drawOval(
-          Rect.fromCenter(center: Offset(x, 792), width: 270, height: 34),
-          Paint()
-            ..shader = ui.Gradient.radial(Offset(x, 792), 135, [
-              teal.withValues(alpha: .055),
-              Colors.transparent,
-            ]),
-        );
-      }
-    }
-    if (!reducedMotion) {
-      for (var i = 0; i < 4; i++) {
-        final phase = (time * .35 + i * .29) % 1;
-        final x = view.left + 140 + i * 175.0;
-        if (phase < .6) {
-          final y = view.top + (790 - view.top) * math.pow(phase / .6, 2);
-          canvas.drawLine(
-            Offset(x, y),
-            Offset(x, y + 5),
-            Paint()
-              ..color = teal.withValues(alpha: .17)
-              ..strokeWidth = 1,
-          );
-        } else {
-          final spread = (phase - .6) / .4;
-          canvas.drawOval(
-            Rect.fromCenter(
-              center: Offset(x, 790),
-              width: 8 + spread * 36,
-              height: 2 + spread * 8,
-            ),
-            Paint()
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = .8
-              ..color = teal.withValues(alpha: .16 * (1 - spread)),
-          );
-        }
-      }
-    }
-  }
-
   void _waterGlints() {
     if (!ferry) return;
     final motion = reducedMotion ? 0.0 : time;
     for (var i = 0; i < 35; i++) {
-      final x = view.left + (i * 79.3 + math.sin(motion + i) * 4) % 800;
+      final x =
+          ((view.left / 80).floor() + i) * 80.0 + math.sin(motion + i) * 4;
       final y = 800.0 + (i * 17) % 160;
       canvas.drawLine(
         Offset(x, y),

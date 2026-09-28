@@ -71,7 +71,10 @@ void main() {
       final run = SectionedRun(stage)
         ..restore(await fixture.rest(stage, 10))
         ..setPaused(false);
-      run.world.placeAtSafeSupport(x: 4010, feet: 768);
+      run.world.placeAtSafeSupport(
+        x: run.world.geometry.goal.left - 12,
+        feet: 768,
+      );
       for (var i = 0; i < 60 && run.sectionIndex == 10; i++) {
         run.step(const PlayerInputFrame(horizontal: 1), WorldInputFrame.empty);
       }

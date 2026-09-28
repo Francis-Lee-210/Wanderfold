@@ -25,6 +25,7 @@ class CavernSoundFeatures extends SensorFeatures {
           .toList();
     }
     final signals = super.ingest(reading);
+    if (signals.isEmpty) return signals;
     if (reading.kind != SensorReadingKind.gravity ||
         !sources.contains(ChannelSource.tiltX)) {
       return signals;

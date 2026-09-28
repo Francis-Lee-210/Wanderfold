@@ -99,8 +99,8 @@ void main() {
     double? first, last;
     for (var i = 0; i < 500; i++) {
       w.step(const PlayerInputFrame(horizontal: 1));
-      if (w.player.x >= 390 && first == null) first = w.player.y;
-      if (w.player.x >= 745) {
+      if (w.player.x >= 270 && first == null) first = w.player.y;
+      if (w.player.x >= 650) {
         last = w.player.y;
         break;
       }
@@ -115,7 +115,7 @@ void main() {
     w.placeAtSafeSupport(x: 600, feet: 768);
     w.step(PlayerInputFrame.idle, worldInput: signal(1, pulse: true));
     expect(w.cavern!.lampSeconds, 6);
-    expect(w.cavern!.swarms.first.remaining, greaterThan(34));
+    expect(w.cavern!.swarms.first.remaining, greaterThan(23));
     expect(w.cavern!.swarms.last.remaining, 0);
     for (var i = 0; i < 100; i++) {
       w.step(
@@ -127,7 +127,8 @@ void main() {
   });
   test('slide clears a twenty pixel arch while retaining sound input', () {
     final w = LevelSimulation.fromV2(stage.sections[13].document);
-    w.placeAtSafeSupport(x: 81 * 32.0, feet: 768);
+    final arch = w.cavern!.of(ComponentKind.lowArch).first;
+    w.placeAtSafeSupport(x: (arch.x - 1) * 32.0, feet: 768);
     w.step(PlayerInputFrame.idle, worldInput: signal(w.ticks + 1));
     for (var i = 0; i < 125; i++) {
       w.step(
@@ -136,16 +137,18 @@ void main() {
       );
     }
     expect(w.cavern!.sliding, true);
-    expect(w.player.x, greaterThan(89 * 32));
+    expect(w.player.x, greaterThan((arch.x + arch.width) * 32));
     expect(w.deaths, 0);
     expect(w.cavern!.lampSeconds, greaterThan(4));
   });
   test('thin silk uses a swept test, including fast crossing', () {
     final c = CavernMechanics(stage.sections[13].document);
+    final silk = c.of(ComponentKind.glowThread).first;
+    final x = (silk.x + .5) * 32;
     expect(
       c.hitsThread(
-        const PlayerKinematicState(x: 2700, y: 745),
-        const PlayerKinematicState(x: 2760, y: 745),
+        PlayerKinematicState(x: x - 35, y: 745),
+        PlayerKinematicState(x: x + 35, y: 745),
         const GameTuning(),
       ),
       true,

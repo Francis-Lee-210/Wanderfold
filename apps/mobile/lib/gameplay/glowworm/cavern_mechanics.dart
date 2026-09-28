@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import '../../levels/component_catalogue.dart';
 import '../../levels/level_document_v2.dart';
 import '../input/world_input_frame.dart';
+import '../world/compass_bridge.dart';
 import '../movement/game_tuning.dart';
 import '../movement/player_input_frame.dart';
 import '../movement/player_kinematic_state.dart';
@@ -325,7 +326,7 @@ class CavernMechanics {
             value != null &&
             (source == ChannelSource.tiltX
                 ? value.abs() < 120
-                : math.min(value, 1000 - value) > 90);
+                : CompassBridge.errorDegrees(value, e).abs() > 32);
         _stationDwell[e.id] = ready ? (_stationDwell[e.id] ?? 0) + 1 : 0;
         if (_stationDwell[e.id]! >= 18) _armedStations.add(e.id);
         samples.remove(source);

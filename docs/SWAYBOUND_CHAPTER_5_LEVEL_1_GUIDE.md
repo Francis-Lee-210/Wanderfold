@@ -1,6 +1,6 @@
 # Swaybound 5-1 萤光洞窟制作指南 / Glowworm Cavern Production Guide
 
-> **状态 / Status:** P1 已验收；P2 的 iPhone 声音与音景测试已获用户确认。正式美术与完整 5-1 已实现并通过自动检查，P3–P9 制作完成；剩余 P2 真机项目与 P10 按用户授权留到整关交付后验收。 / P1 accepted; P2 iPhone sound/ambience tests accepted by user report. Production art and the complete 5-1 are implemented and automatically checked; P3–P9 implementation is complete. Remaining P2 hardware items and P10 are deferred to whole-stage device acceptance as authorized.
+> **状态 / Status:** P1 已验收；P2 声音与音景已获用户确认。正式 5-1 首轮真机测试收到 13 项反馈，已进入 P10 打磨；本轮完成输入、渲染、上下船、路线节奏与观景修订，自动检查与新版本真机验收分开记录。 / P1 and the P2 sound trial were accepted. The first production device trial reported 13 issues; P10 polish is active. This revision covers input, rendering, ferry transitions, pacing and scenery, with automated checks separate from renewed device acceptance.
 >
 > **日期 / Date:** 2026-09-28
 >
@@ -33,7 +33,7 @@
 | 决策 / Decision | 制作基线 / Production baseline |
 | --- | --- |
 | 情绪 / Emotion · Q1 | 探险、适度紧张，最后由壮观景色带来放松与惊艳；不是恐怖关。 / Adventure and moderate tension, resolved by relief and visual wonder rather than horror. |
-| 时长 / Duration · Q2 | 无反复死亡的完整游玩暂定 12–15 分钟，观景约 90–120 秒、先按 120 秒编排；有足够内容变化才延长。 / Initially 12–15 minutes without repeated deaths; roughly 90–120 seconds of scenery, storyboarded at 120 seconds. Extend only when the visual progression supports it. |
+| 时长 / Duration · Q2 | 原 12–15 分钟为历史起始目标。首轮真机反馈后优先删除重复安全路段，以有效挑战和实际试玩节奏为准；观景保持 120 秒、可跳过，并增加逐段变化。 / The original 12–15 minutes is a historical starting target. Device feedback prioritises removing repetitive safe travel and measuring meaningful play; the skippable 120-second voyage now has staged visual progression. |
 | 范围 / Scope · Q4 | 保留全部设想，接受分阶段投入；没有在本次访谈中约定固定截止日期或工时预算。 / Retain all ideas and deliver in stages. No fixed deadline or labour budget was agreed in this interview. |
 | 公平性 / Fairness · Q5 | 危险在进入致命距离前可识别；黑暗制造压力，不依赖盲跳和必死试错。 / Hazards must be readable before lethal proximity. Darkness creates pressure without mandatory blind jumps or trial-by-death. |
 | 美术 / Art · Q3, Q8, Q9 | 本关独立的手绘水粉绘本方向；同时探索主角 A 和主角 B，由用户比较后选定。 / A distinct hand-painted gouache storybook direction for this level; explore protagonist A and B for user comparison. |
@@ -69,6 +69,23 @@
 **中文：** 配时合计只是灰盒参考，不能用强制等待凑满 12–15 分钟。主路线优先清晰；岔路奖励景色而非必须收集的物品。窄通道、岩拱或洞口适合掩护分区转换，但转换点必须安全，不发生在跳跃、急流、丝线或登船动作的中途。
 
 **English:** The pacing budget is a greybox reference, not a reason to pad the level with forced waiting. Keep the main route readable and reward detours with scenery rather than mandatory collectibles. Use narrow passages, arches or entrances to conceal section transitions, always at safe locations rather than during a jump, current, thread crossing or boarding animation.
+
+
+### 3.1 首轮真机反馈后的路线修订 / Route revision after the first device trial
+
+**中文：** 24 个步行分区仍属于同一关；每段改为独立编排，横向总格数由 3,072 减至 1,974（减少 35.7%）。保留六个检查点和镜面岔路，移除重复长平地。新增石笋跳跃、低悬丝禁跳、断续开裂岩台、不同节奏的水流以及“滑行—站起—跳跃”的组合。石笋复用既有 `spikeUp` 逻辑，用同风格石灰岩表现，不引入另一套碰撞系统。正常步速的无支撑缺口最多三格；宽滑铲缺口保留足够助跑和落脚处。
+
+**English:** The 24 walking sections remain one stage, now individually authored. Their total width drops from 3,072 to 1,974 cells (35.7%). Six checkpoints and the mirror detour remain. Encounters combine pointed limestone jumps, low silk that discourages jumping, interrupted cracking shelves, differently timed currents and slide–stand–jump sequences. Limestone fangs reuse `spikeUp` collision. Unsupported normal-speed gaps are at most three cells; wider slide gaps retain approach and landing room.
+
+**中文：** 合成理想输入主路约 4 分 56 秒，加最短手动划船、上船和 120 秒观景约 7 分 16 秒。这不是首次人类试玩时长；不会加等待或空路把数字拉回 12–15 分钟。观察、镜面岔路、失败和恢复时间由新版真机测试记录。
+
+**English:** Synthetic ideal input takes about 4m56s on foot and 7m16s including the shortest manual ferry, boarding and 120-second scenery. This is not a human first-play measurement. Do not add empty travel or waiting to restore the old target; measure exploration, detour, failures and recovery separately.
+
+**中文：** 观景编排为稀疏星廊 → 光群引路 → 大厅拉远 → 水帘与石窗 → 暖色洞口 → 靠岸步行。景物采用固定世界位置或不同深度的视差，不随镜头重新随机摆放；减少动态效果关闭缓慢拉远与装饰运动。NPC 码头位于后景高岸，上船跳板仅在登船时出现，自动航行前收起；终点船头停在岸前，恢复触控步行。
+
+**English:** Scenic beats progress through a sparse corridor, guiding lights, a widening hall, waterfalls and stone windows, a warm exit and disembarkation. Scenery uses stable world/parallax positions; reduced motion removes zoom and decorative animation. The NPC pier is on the raised background bank, with a temporary boarding gangway retracted before sailing. The final bow stops before the bank and touch walking resumes.
+
+**复验记录 / Retest record:** [真机反馈修订与检查 / Device-feedback revision and checks](evidence/2026-09-28-glowworm-device-polish/README.md).
 
 ## 4. 美术风格规范 / Art direction bible
 
@@ -274,8 +291,8 @@ full-frame neon and unreadable hazard boundaries.
 
 | 类型 / Type | 角色 / Role | 起始规则 / Starting rules |
 | --- | --- | --- |
-| 头灯 / Headlamp | 近距离、随身、方向性观察 / Near, personal and directional | 象牙暖白小扇形，约参考屏宽四分之一；15–20 秒；到期前渐暗；一声短音刷新到完整时长，不无限累加。 / Small ivory-warm cone, roughly one quarter of the reference viewport width; 15–20 seconds; fade warning; one short sound refreshes to full duration without unlimited stacking. |
-| 引路光群 / Guiding swarm | 看清前方一整段挑战 / Reveal a full challenge ahead | 蓝青柔光，范围更宽；沿预设短路线飞行并停留；30–40 秒；有效期结束收拢回巢，可再唤醒。 / Broader blue-green light; follow a short authored route and dwell for 30–40 seconds; gather and return when time expires, then become available again. |
+| 头灯 / Headlamp | 近距离、随身、方向性观察 / Near, personal and directional | 象牙暖白小扇形，约参考屏宽四分之一；真机反馈后改为 6 秒，最后 2 秒渐暗；一声短音刷新到完整时长，不无限累加。 / Small ivory-warm cone, roughly one quarter of the reference viewport width; six seconds after device feedback, fading during the last two seconds; one short sound refreshes to full duration without unlimited stacking. |
+| 引路光群 / Guiding swarm | 看清前方一整段挑战 / Reveal a full challenge ahead | 蓝青柔光，范围更宽；沿预设短路线飞行并停留；缩短路线后当前版本为 24 秒；有效期结束收拢回巢，可再唤醒。 / Broader blue-green light; follow a short authored route and dwell for 24 seconds in the shortened route revision; gather and return when time expires, then become available again. |
 | 洞顶群落与固定灯 / Colony and fixed lamps | 氛围、局部轮廓、可靠休息点 / Atmosphere, local silhouettes and safe rest | 群落微光只照亮部分岩体；洞口与检查点有稳定灯光。 / Colonies weakly illuminate parts of the rock; entrance and checkpoints have stable light. |
 
 **中文：** 朝向随角色面向变化，不要求额外瞄准。将“屏宽四分之一”转换为经过手机验证的有界逻辑距离，避免镜头缩放改变机制能力。头灯不能替代光群的大范围规划作用。头灯关闭时保留极弱近身轮廓；危险轮廓仍须在玩家做出不可逆跳跃前可理解。头灯、群落与光群不提供伤害或无敌效果。

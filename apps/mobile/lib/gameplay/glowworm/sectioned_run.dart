@@ -151,8 +151,8 @@ class SectionedRun {
         return events.where((e) => e != LevelEvent.completed).toList();
       case FerryPhase.manual:
         final tilt = signals.usable(ChannelSource.tiltX, ticks)?.value ?? 0;
-        boatX = (boatX + tilt / 1000 * 64 * dt).clamp(360, 2100);
-        if (boatX >= 2099.9) {
+        boatX = (boatX + tilt / 1000 * 64 * dt).clamp(360, 1440);
+        if (boatX >= 1439.9) {
           ferryPhase = FerryPhase.boarding;
           boardingSeconds = 0;
           revision++;
@@ -170,7 +170,7 @@ class SectionedRun {
           stage.scenicSeconds.toDouble(),
           cruiseSeconds + dt,
         );
-        boatX = 2100 + 1550 * (cruiseSeconds / stage.scenicSeconds);
+        boatX = 1440 + 2210 * (cruiseSeconds / stage.scenicSeconds);
         final mark = cruiseSeconds >= 100
             ? 2
             : cruiseSeconds >= 40
@@ -270,7 +270,7 @@ class SectionedRun {
         : mark == 1
         ? 40
         : 100;
-    boatX = 2100 + 1550 * (cruiseSeconds / stage.scenicSeconds);
+    boatX = 1440 + 2210 * (cruiseSeconds / stage.scenicSeconds);
     if (mark == 3) {
       cruiseSeconds = stage.scenicSeconds.toDouble();
       _dock();

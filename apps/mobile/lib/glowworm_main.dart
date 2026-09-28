@@ -14,6 +14,7 @@ import 'campaign/campaign_progress.dart';
 import 'campaign/campaign_storage.dart';
 import 'gameplay/glowworm/glowworm_page.dart';
 import 'gameplay/glowworm/glowworm_controller.dart';
+import 'gameplay/glowworm/sectioned_run.dart';
 
 /// Production-stage inspection target. Native saves use the same two-slot
 /// codec in a separate directory; this cannot unlock or overwrite the journey.
@@ -71,9 +72,18 @@ class _PreviewState extends State<_Preview> {
       return true;
     }
 
+    var resume = progress.resumes[level.id];
+    if (resume != null) {
+      try {
+        SectionedRun.validateSaved(level.sectioned!, resume);
+      } on FormatException {
+        // Keep the old slot on disk; changed layouts start a fresh preview.
+        resume = null;
+      }
+    }
     final controller = GlowwormController(
       stage: level.sectioned!,
-      checkpoint: progress.resumes[level.id],
+      checkpoint: resume,
       saveCheckpoint: save,
       onCompleted: (run) {
         progress = progress.completed(level, run);
