@@ -55,14 +55,14 @@ class GouacheScenery {
       }
     }
     canvas.restore();
-    const stride = 140;
+    const stride = 72;
     for (
       var i = (view.left / stride).floor() - 2;
       i * stride < view.right + 200;
       i++
     ) {
-      final x = i * stride + noise(i) * 35;
-      final width = 170 + noise(i + 5) * 65;
+      final x = i * stride + noise(i) * 16;
+      final width = 84 + noise(i + 5) * 24;
       final source = assets.source('stalactite');
       final height = width * source.height / source.width;
       sprite('stalactite', Rect.fromLTWH(x, roof - 22, width, height));
@@ -71,19 +71,19 @@ class GouacheScenery {
 
   /// Self-emitting larvae remain pinpoints in otherwise unlit rock.
   void colonyPoints({required double roof}) {
-    const stride = 140;
+    const stride = 72;
     for (
       var i = (view.left / stride).floor() - 2;
       i * stride < view.right + 200;
       i++
     ) {
       if (i % 3 == 0) continue;
-      final x = i * stride + noise(i) * 35;
-      final width = 170 + noise(i + 5) * 65;
+      final x = i * stride + noise(i) * 16;
+      final width = 84 + noise(i + 5) * 24;
       for (var j = 0; j < 9; j++) {
         final at = Offset(
-          x + width * (.24 + noise(i * 13 + j) * .35),
-          roof + 6 + noise(i * 17 + j) * 22,
+          x + width * (.46 + noise(i * 13 + j) * .20),
+          roof + 12 + noise(i * 17 + j) * 24,
         );
         halo(at, 3, teal, .16);
         canvas.drawCircle(

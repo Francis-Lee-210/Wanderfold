@@ -1,6 +1,6 @@
 # Swaybound 5-1 萤光洞窟制作指南 / Glowworm Cavern Production Guide
 
-> **状态 / Status:** 四区版本持续真机打磨。本轮降低突兀抬腿帧、平滑步态，补上滑行起跳与落地动作，进入声音会话时先显示两秒安静校准；待用户再次真机复验。 / Device polish continues with a lower passing step, smoother walking, slide-jump/landing poses and an explicit two-second quiet sound preparation; another native review remains pending.
+> **状态 / Status:** 四区版本持续真机打磨。本轮修正地下河音频会话切换，降低洞顶让站立时可见固定幼虫，仅滑铲起跳保留落地帧。行走连贯性先研究，不改行走代码与图集，待用户复验。 / Device polish: stable cave/river audio session, standing-visible ceiling colonies and landing poses only after slide jumps. Walking continuity is under study; walking code and atlases remain unchanged.
 >
 > **日期 / Date:** 2026-09-28
 >
@@ -630,6 +630,10 @@ Headlamp, swarm, fixed-lamp and checkpoint light footprints pass through terrain
 **English:** This stage commits to basic Web authoring for components/sections. A public whole-multi-section publication protocol and visual cinematic editor are not implicitly added; scope and design them separately if required. Official 5-1 must be fully playable offline.
 
 ### P10 — 真机打磨与完成 / Device polish and completion
+
+**地下河与动作规则复验 / River and pose follow-up:** 洞内和地下河恢复音景时保持相同的 iOS 播放/录制兼容配置；先等录音资源释放，地下河仍停止麦克风采集。固定幼虫随主要地面高度锚定的低洞顶显示，站立时即可看见；碰撞和地图身份不变。只有实际从滑铲状态起跳才保留 0.14 秒落地帧，普通跳跃直接回到站立/行走。 / Cave and river playback retain a compatible iOS audio category after capture teardown; microphone capture remains off on the river. Lower world-anchored colonies are visible while standing. Only an accepted slide-origin jump receives the 0.14-second landing pose; ordinary jumps return directly to idle/walk.
+
+**行走暂缓实现 / Walking implementation deferred:** 用户再次指出顿挫，当前八帧与整图混合未获体验验收。本轮只写[连贯步态研究](GLOWWORM_WALK_ANIMATION_STUDY.md)，推荐先做统一骨架导出序列帧的小样；未经下一步授权不替换当前步态。 / The user still reports jerky walking. The existing eight poses and crossfades are not accepted as smooth. This revision only studies a rig-authored sprite sequence; no walking implementation or art changes. See [verification](evidence/2026-09-28-glowworm-river-ceiling/README.md).
 
 **步态与声音复验修订 / Motion and sound follow-up:** 低幅度抬脚替换突兀抬膝帧，相邻步态短暂平滑衔接；滑行起跳优先上升/下落动作，触地后显示原图集落地帧 0.14 秒，不锁定输入。两秒安静提示优先于机关提示，完成前不推进关卡。[本轮证据](evidence/2026-09-28-glowworm-motion-sound/README.md)保留测试与图稿来源。 / A shallow passing step and short pose blends smooth walking. Airborne poses override sliding, followed by 0.14 seconds of the original landing pose without blocking input. Quiet preparation takes priority over mechanism hints and holds the game until ready. See the linked evidence for checks and art provenance.
 

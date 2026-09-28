@@ -1,7 +1,9 @@
 import 'dart:async';
 
 import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:swaybound_sensors/swaybound_sensors.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/cavern_capture.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/glowworm_controller.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/sectioned_run.dart';
@@ -14,6 +16,8 @@ class _Water extends Fake implements AudioPlayer {
   @override
   PlayerState state = PlayerState.stopped;
   int starts = 0;
+  final contexts = <AudioContext>[];
+  bool fail = false;
   Completer<void>? gate;
   @override
   Future<void> setReleaseMode(ReleaseMode mode) async {}
@@ -27,6 +31,13 @@ class _Water extends Fake implements AudioPlayer {
     PlayerMode? mode,
   }) async {
     starts++;
+    if (ctx != null) contexts.add(ctx);
+    if (fail) {
+      throw PlatformException(
+        code: 'DarwinAudioError',
+        message: 'Error configuring audio session: Code=561017449',
+      );
+    }
     await gate?.future;
     state = PlayerState.playing;
   }
@@ -42,8 +53,90 @@ class _Water extends Fake implements AudioPlayer {
   }
 }
 
+class _ReleasingDevice extends FakeDevice {
+  Completer<void>? releasing;
+  @override
+  Future<void> stop() async {
+    await releasing?.future;
+    await super.stop();
+  }
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test(
+    'cave to river retains the water route and stops microphone capture',
+    () async {
+      final water = _Water(), device = FakeDevice();
+      final capture = CavernCapture(
+        device: device,
+        ambienceFactory: () => water,
+      );
+      addTearDown(capture.close);
+      await capture.start(microphone: true, tilt: true, caveAmbience: true);
+      expect(device.requested, contains(SensorFamily.microphone));
+      await capture.start(microphone: false, tilt: true, caveAmbience: true);
+      expect(capture.error, isNull);
+      expect(device.requested, isNot(contains(SensorFamily.microphone)));
+      expect(water.starts, 1);
+      await capture.stop();
+      await capture.start(microphone: false, tilt: false, caveAmbience: true);
+      expect(water.starts, 2);
+      expect(device.active, false);
+      expect(
+        water.contexts.map((c) => c.iOS.category),
+        everyElement(AVAudioSessionCategory.playAndRecord),
+      );
+      expect(
+        water.contexts.last.iOS.options,
+        contains(AVAudioSessionOptions.defaultToSpeaker),
+      );
+    },
+  );
+  test(
+    'river restore waits for pending native teardown before playback',
+    () async {
+      final device = _ReleasingDevice()..releasing = Completer<void>();
+      final water = _Water();
+      final capture = CavernCapture(
+        device: device,
+        ambienceFactory: () => water,
+      );
+      addTearDown(capture.close);
+      final starting = capture.start(
+        microphone: false,
+        tilt: false,
+        caveAmbience: true,
+      );
+      await Future<void>.delayed(Duration.zero);
+      expect(water.starts, 0);
+      device.releasing!.complete();
+      await starting;
+      expect(water.state, PlayerState.playing);
+      expect(capture.error, isNull);
+    },
+  );
+  test(
+    'audio failure stays recoverable and keeps native detail out of the menu',
+    () async {
+      final water = _Water()..fail = true;
+      final capture = CavernCapture(
+        device: FakeDevice(),
+        ambienceFactory: () => water,
+      );
+      addTearDown(capture.close);
+      await capture.start(microphone: false, tilt: false, caveAmbience: true);
+      expect(capture.error, contains('Continue'));
+      expect(capture.error, isNot(contains('PlatformException')));
+      expect(capture.audioDiagnostic, contains('561017449'));
+      expect(water.state, PlayerState.stopped);
+      water.fail = false;
+      await capture.start(microphone: false, tilt: false, caveAmbience: true);
+      expect(capture.error, isNull);
+      expect(capture.audioDiagnostic, isNull);
+      expect(water.state, PlayerState.playing);
+    },
+  );
   test(
     'production NPC boarding and automatic takeover keep one water playback',
     () async {

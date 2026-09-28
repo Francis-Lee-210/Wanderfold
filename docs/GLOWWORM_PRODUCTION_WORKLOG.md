@@ -174,3 +174,28 @@ Validation: 54 focused checks, 824 full Flutter passes and one existing skip;
 analyzer clean; workspace and desktop checks passed; generation and legacy
 fingerprints passed. Signed profile build, installation and launch on the paired
 iPhone succeeded. No push, PR or merge. See [evidence, commands and limitations](evidence/2026-09-28-glowworm-motion-sound/README.md).
+
+## 2026-09-28 · River audio, ceiling visibility and jump scope
+
+The supplied iPhone error identifies an iOS audio-category configuration failure.
+Cave and river playback now retain a compatible category after awaiting capture
+teardown; the river still releases microphone capture, and active water is not
+restarted by boarding or automatic sailing. Actual hardware recovery remains
+for the user's next verification.
+地下河音频修正会话配置及资源释放顺序；停止麦克风但保持连续水声，实际听感待复验。
+
+Ceiling height now follows the dominant ground row instead of a raised shelf.
+Standing phone captures show tiny fixed colonies without jumping. Only an
+accepted slide-origin jump displays the original landing pose; ordinary jumps
+return directly to idle/walk. Maps, save identity and walking code/art are
+unchanged. Walking remains a research task per the user's explicit instruction;
+see [the bilingual study](GLOWWORM_WALK_ANIMATION_STUDY.md).
+洞顶降低后站立可见幼虫光点；仅滑铲起跳使用落地帧。步态只研究，不改代码或素材。
+
+Verification: 59 focused and 829 full Flutter tests passed, one existing skip;
+analyzer clean; root 136 Web / 8 API / 45 contracts passed; 35 desktop checks
+plus compiled JS passed; generated assets/maps and legacy checks passed. The
+normal campaign profile build completed in 20.5 seconds and was installed on
+the iPhone. Initial launch was blocked by the locked device, so the user was
+asked to unlock. No push, PR or merge. Detailed evidence and device follow-up:
+[river and ceiling verification](evidence/2026-09-28-glowworm-river-ceiling/README.md).

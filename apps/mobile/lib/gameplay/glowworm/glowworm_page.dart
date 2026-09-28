@@ -100,6 +100,7 @@ class _GlowwormPageState extends State<GlowwormPage>
             'Section: ${r.sectionIndex + 1}; rest: ${r.restNumber}; ferry: ${r.ferryPhase.name}; complete: ${r.completed}\n'
             'Ticks: ${r.ticks}; deaths: ${r.deaths}; attempts: ${r.attempts}; detector: water-envelope-v2\n'
             'Lighting: ${inspectionLighting ? "inspection (darkness off)" : "normal"}\n'
+            'Capture: ${controller.capture.status}; audio detail: ${controller.capture.audioDiagnostic ?? "none"}\n'
             'Frames: $frameCount; over 16.67ms: $overBudget; last ${buildMs.length} build p95=${_p95(buildMs).toStringAsFixed(2)}ms; raster p95=${_p95(rasterMs).toStringAsFixed(2)}ms\n'
             'Device/OS, audible water, false pulses, lifecycle recovery and comfort: MANUAL EVIDENCE REQUIRED',
       ),

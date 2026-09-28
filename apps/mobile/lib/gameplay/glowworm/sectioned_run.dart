@@ -29,6 +29,7 @@ class SectionedRun {
   // Presentation distance: excludes pauses, air time and region/respawn jumps.
   double walkDistance = 0;
   double landingSeconds = 0;
+  bool _slideJumpInFlight = false;
   PlayerKinematicState? deathPose;
   int? scenicMark;
   LevelCheckpoint? _rest;
@@ -70,6 +71,7 @@ class SectionedRun {
     sectionIndex = index;
     walkDistance = 0;
     landingSeconds = 0;
+    _slideJumpInFlight = false;
     world.setPaused(paused);
     revision++;
   }
@@ -126,13 +128,21 @@ class SectionedRun {
 
   List<LevelEvent> _walkStep(PlayerInputFrame input, WorldInputFrame signals) {
     final before = world.player;
+    final wasSliding = world.cavern?.sliding ?? false;
     final events = world.step(input, worldInput: signals);
     final after = world.player;
+    if (events.contains(LevelEvent.jumped)) {
+      _slideJumpInFlight = wasSliding;
+    }
     landingSeconds = math.max(0, landingSeconds - world.tuning.fixedStep);
-    if (!after.grounded || events.contains(LevelEvent.died)) {
+    if (events.contains(LevelEvent.died)) {
+      _slideJumpInFlight = false;
       landingSeconds = 0;
-    } else if (!before.grounded && before.velocityY > 40) {
-      landingSeconds = .14;
+    } else if (!after.grounded) {
+      landingSeconds = 0;
+    } else if (!before.grounded) {
+      if (_slideJumpInFlight && before.velocityY > 40) landingSeconds = .14;
+      _slideJumpInFlight = false;
     }
     if (before.grounded &&
         after.grounded &&

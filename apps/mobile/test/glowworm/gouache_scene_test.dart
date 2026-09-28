@@ -13,6 +13,80 @@ import 'sectioned_run_test.dart' as fixture;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test('standing phone view shows roof colonies without a lamp or a jump', () async {
+    final assets = await GouacheAssets.load();
+    addTearDown(assets.dispose);
+    final stage = await fixture.load();
+    final evidence = Platform.environment['GLOWWORM_CAPTURE_DIR'];
+    for (final section in [1, 2]) {
+      final run = SectionedRun(stage)..inspectSection(section);
+      final colony = run.world.cavern!.swarms.first.entity;
+      run.world.placeAtSafeSupport(x: colony.x * 32.0, feet: 768);
+      run.world.cavern!.lampSeconds = 0;
+      for (final inspection in [false, true]) {
+        final recorder = ui.PictureRecorder();
+        GouacheScene(
+          assets: assets,
+          world: run.world,
+          run: run,
+          inspectionLighting: inspection,
+        ).paint(ui.Canvas(recorder), const ui.Size(844, 390));
+        final picture = recorder.endRecording();
+        final image = await picture.toImage(844, 390);
+        if (!inspection) {
+          final rgba = (await image.toByteData())!;
+          var glowPixels = 0;
+          // Below the HUD and above the hero: bright teal larvae must remain
+          // visible in the normal, unlit standing view on a wide phone.
+          for (var y = 55; y < 135; y++) {
+            for (var x = 80; x < 764; x++) {
+              final at = (y * 844 + x) * 4;
+              final r = rgba.getUint8(at),
+                  g = rgba.getUint8(at + 1),
+                  b = rgba.getUint8(at + 2);
+              if (r > 60 && g > 100 && b > 100 && g > r * 1.15) glowPixels++;
+            }
+          }
+          expect(
+            glowPixels,
+            greaterThan(30),
+            reason: 'Standing colonies in section $section',
+          );
+        }
+        if (evidence != null) {
+          await Directory(evidence).create(recursive: true);
+          final png = (await image.toByteData(format: ui.ImageByteFormat.png))!;
+          await File(
+            '$evidence/standing-phone-$section-${inspection ? "inspection" : "dark"}.png',
+          ).writeAsBytes(png.buffer.asUint8List());
+        }
+        image.dispose();
+        picture.dispose();
+      }
+    }
+  });
+  test('ordinary jump lands directly in idle without a landing pose', () async {
+    final assets = await GouacheAssets.load();
+    addTearDown(assets.dispose);
+    final run = SectionedRun(await fixture.load())..inspectSection(1);
+    run.world.placeAtSafeSupport(x: 600, feet: 768);
+    run.setPaused(false);
+    final scene = GouacheScene(assets: assets, world: run.world, run: run);
+    var airborne = false, landed = false;
+    for (var i = 0; i < 160; i++) {
+      run.step(
+        PlayerInputFrame(jumpPressed: i == 0, jumpHeld: i < 35),
+        fixture.signal(run.ticks + 1),
+      );
+      expect(run.landingSeconds, 0);
+      expect(scene.heroPose, isNot('hero-7'));
+      if (!run.player.grounded) airborne = true;
+      if (airborne && run.player.grounded) landed = true;
+    }
+    expect(airborne, true);
+    expect(landed, true);
+    expect(scene.heroPose, 'hero-0');
+  });
   test('slide jump uses rise, fall and the atlas landing pose without locking movement', () async {
     final assets = await GouacheAssets.load();
     addTearDown(assets.dispose);

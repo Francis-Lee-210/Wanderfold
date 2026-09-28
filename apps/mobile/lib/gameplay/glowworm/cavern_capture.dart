@@ -37,6 +37,7 @@ class CavernCapture extends ChangeNotifier {
   int _generation = 0;
   bool _closed = false;
   String? error;
+  String? audioDiagnostic;
   bool audible = true;
   double volume = .25;
   int motionSensitivity = 100;
@@ -88,10 +89,15 @@ class CavernCapture extends ChangeNotifier {
     final op = _tail.then((_) async {
       if (_closed || generation != _generation) return;
       error = null;
+      audioDiagnostic = null;
       ambienceAsset = caveAmbience
           ? 'audio/glowworm-cave-water.wav'
           : 'audio/ambient.wav';
       try {
+        // Record's voice-processing engine shares AVAudioSession with playback.
+        // Finish its teardown before applying another playback configuration.
+        await session.stop();
+        if (_closed || generation != _generation) return;
         if (audible) {
           final player = _ambience ??= _ambienceFactory();
           await player.setReleaseMode(ReleaseMode.loop);
@@ -103,10 +109,13 @@ class CavernCapture extends ChangeNotifier {
               volume: volume.clamp(0, 1),
               ctx: AudioContext(
                 iOS: AudioContextIOS(
-                  category: microphone
+                  // Keep the same route throughout the cave, including the
+                  // river where capture is off. Switching to ambient after
+                  // voice processing can fail while iOS releases that route.
+                  category: microphone || caveAmbience
                       ? AVAudioSessionCategory.playAndRecord
                       : AVAudioSessionCategory.ambient,
-                  options: microphone
+                  options: microphone || caveAmbience
                       ? {
                           AVAudioSessionOptions.defaultToSpeaker,
                           AVAudioSessionOptions.allowBluetooth,
@@ -143,7 +152,8 @@ class CavernCapture extends ChangeNotifier {
           }
         }
       } catch (e) {
-        error = 'Capture/audio unavailable. Pause and retry. ($e)';
+        audioDiagnostic = e.toString();
+        error = 'Audio could not start. Tap Continue to retry.';
         await session.stop();
         await _ambience?.stop();
       }

@@ -247,7 +247,7 @@ void main() {
       );
       c.assets = await tester.runAsync(GouacheAssets.load);
       c.run.inspectSection(2);
-      c.run.world.placeAtSafeSupport(x: 333 * 32, feet: 768);
+      c.run.world.placeAtSafeSupport(x: 330 * 32, feet: 768);
       await tester.pumpWidget(
         MaterialApp(
           home: GlowwormPage(
@@ -258,8 +258,12 @@ void main() {
           ),
         ),
       );
-      device.stopGate = Completer<void>();
       await tester.tap(find.text('Continue'));
+      await tester.pump();
+      expect(c.run.paused, false);
+      // Delay only the region handoff, after initial audio ownership settles.
+      device.stopGate = Completer<void>();
+      c.run.world.placeAtSafeSupport(x: 333 * 32, feet: 768);
       for (var i = 0; i < 25; i++) {
         await tester.pump(const Duration(milliseconds: 16));
       }
