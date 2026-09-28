@@ -139,7 +139,13 @@ flutter run --profile --target lib/glowworm_main.dart -d <device-id>
 ```
 
 Native preview saves are separate under `swaybound/glowworm-production-preview`.
-The pause menu's **Copy test report** includes frame timings and stage identity.
+The inspection entry defaults to **Full cave lighting · test only** so the
+route and background can be reviewed without the darkness mask. Toggle it off
+in Pause to check normal lighting. This changes presentation only and is absent
+from the ordinary campaign/release route. Light footprints themselves now pass
+through terrain and low arches without tile-shaped shadows.
+The pause menu's **Copy test report** includes frame timings, stage identity and
+whether inspection lighting was active.
 The official campaign remains `lib/main.dart`; the older P2 prototype remains
 `lib/glowworm_p2_main.dart`. Do not use P2 evidence as production acceptance.
 

@@ -65,3 +65,19 @@ retests; obsolete preview checkpoints no longer prevent opening a revised map.
   compiled JS coverage passed. Generated maps/art and legacy fingerprints passed.
   See the device-polish evidence report for commands, captures and all 13 mappings.
   **第二阶段检查：** 专项 29、完整 807 通过，原有跳过 1；静态、仓库、桌面、生成物和旧内容指纹检查通过，真机体验待复验。
+
+## 2026-09-28 · Slope-seam retest and inspection lighting
+
+Reproduced a 42-pixel backward push on the first descent. Full-foot-width slope
+support now prevents flat/slope interpenetration; stance transitions use their
+updated height. All light footprints now pass through terrain and low arches.
+The dedicated diagnostics entry defaults to full cave lighting with a pause-menu
+toggle; the ordinary campaign retains darkness. Hazards/input are unchanged.
+
+复现并修复下坡入口回推；完整脚底贴坡，站立/滑铲切换使用新高度。光源完整穿透地面；
+专用测试入口默认全亮，可暂停切回黑暗，正式关卡保持原来的黑暗环境。
+
+Final Flutter regression: 810 passed, one existing skip; analyzer clean; shared
+Dart/compiled-JavaScript checks passed. Native comfort and input acceptance are
+still awaiting user retest. See [evidence](evidence/2026-09-28-glowworm-seams-lighting/README.md).
+本地关键阶段保存；未 push、未提 PR、未 merge。

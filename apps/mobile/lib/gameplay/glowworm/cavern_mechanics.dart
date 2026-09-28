@@ -235,11 +235,18 @@ class CavernMechanics {
     GameTuning tuning,
   ) {
     final half = movementTuning(tuning).playerHalfHeight;
+    // A rectangular foot rests on the highest surface under its full width.
+    // Lowering its centre as soon as it enters a descent embeds its rear edge
+    // in the preceding flat tile, which the horizontal sweep pushes backwards.
+    final footEdge = tuning.playerHalfWidth;
     for (final e in of(ComponentKind.slope)) {
       final box = cavernBounds(e);
-      if (next.x < box.left || next.x > box.right) continue;
-      final y = slopeY(e, next.x);
-      final oldY = slopeY(e, previous.x);
+      if (next.x + footEdge < box.left || next.x - footEdge > box.right) {
+        continue;
+      }
+      final edge = e.flag('risesRight') ? footEdge : -footEdge;
+      final y = slopeY(e, next.x + edge);
+      final oldY = slopeY(e, previous.x + edge);
       final onSlope = (previous.y + half - oldY).abs() < 6 && previous.grounded;
       if ((onSlope && next.velocityY >= 0) ||
           (previous.y + half <= oldY + 3 &&

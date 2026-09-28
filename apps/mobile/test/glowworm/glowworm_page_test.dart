@@ -4,6 +4,7 @@ import 'package:journalocracy_mobile/gameplay/glowworm/glowworm_page.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/glowworm_controller.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/cavern_capture.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/gouache_assets.dart';
+import 'package:journalocracy_mobile/gameplay/glowworm/gouache_scene.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/sectioned_run.dart';
 import 'package:journalocracy_mobile/preferences/player_preferences.dart';
 
@@ -12,7 +13,7 @@ import '../sensors/sensor_session_test.dart' show FakeDevice;
 
 void main() {
   testWidgets(
-    'section inspection is explicit, paused and confined to diagnostics',
+    'diagnostics default to full light, can restore darkness and inspect sections',
     (tester) async {
       tester.view.physicalSize = const Size(844, 390);
       tester.view.devicePixelRatio = 1;
@@ -41,6 +42,18 @@ void main() {
           ),
         ),
       );
+      GouacheScene scene() => tester
+          .widgetList<CustomPaint>(find.byType(CustomPaint))
+          .map((w) => w.painter)
+          .whereType<GouacheScene>()
+          .single;
+      expect(scene().inspectionLighting, true);
+      await tester.tap(find.text('Full cave lighting · test only'));
+      await tester.pump();
+      expect(scene().inspectionLighting, false);
+      await tester.tap(find.text('Full cave lighting · test only'));
+      await tester.pump();
+      expect(scene().inspectionLighting, true);
       final selector = find.byType(DropdownButton<int>);
       await tester.ensureVisible(selector);
       await tester.tap(selector);
@@ -144,6 +157,16 @@ void main() {
         ),
       );
       expect(tester.takeException(), isNull);
+      expect(find.text('Full cave lighting · test only'), findsNothing);
+      expect(
+        tester
+            .widgetList<CustomPaint>(find.byType(CustomPaint))
+            .map((w) => w.painter)
+            .whereType<GouacheScene>()
+            .single
+            .inspectionLighting,
+        false,
+      );
       await tester.tap(find.text('Continue'));
       await tester.pump();
       await tester.pump();

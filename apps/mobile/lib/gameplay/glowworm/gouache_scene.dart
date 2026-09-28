@@ -12,6 +12,16 @@ import 'gouache_assets.dart';
 import 'gouache_scenery.dart';
 import 'sectioned_run.dart';
 
+/// Full light footprints deliberately pass through terrain and low arches.
+Path glowwormLightFootprint(Offset origin, double radius, {double? direction}) {
+  final bounds = Rect.fromCircle(center: origin, radius: radius);
+  if (direction == null) return Path()..addOval(bounds);
+  return Path()
+    ..moveTo(origin.dx, origin.dy)
+    ..arcTo(bounds, direction - .42, .84, false)
+    ..close();
+}
+
 class GouacheScene extends CustomPainter {
   GouacheScene({
     required this.assets,
@@ -20,11 +30,13 @@ class GouacheScene extends CustomPainter {
     this.reducedMotion = false,
     this.time = 0,
     this.outdoor = false,
+    this.inspectionLighting = false,
   });
   final GouacheAssets assets;
   final LevelSimulation world;
   final SectionedRun? run;
   final bool reducedMotion, outdoor;
+  final bool inspectionLighting;
   final double time;
   final paintFill = Paint();
   late Canvas canvas;
@@ -582,46 +594,6 @@ class GouacheScene extends CustomPainter {
     );
   }
 
-  Path _light(Offset origin, double radius, {double? direction}) {
-    final result = Path();
-    final circle = direction == null;
-    final start = circle ? 0 : direction - .42;
-    final extent = circle ? math.pi * 2 : .84;
-    final count = circle ? 64 : 32;
-    if (!circle) result.moveTo(origin.dx, origin.dy);
-    final level = world.mechanisms!.level;
-    for (var i = 0; i <= count; i++) {
-      final angle = start + extent * i / count;
-      final dx = math.cos(angle), dy = math.sin(angle);
-      var distance = 12.0;
-      for (; distance < radius; distance += 12) {
-        final x = origin.dx + dx * distance, y = origin.dy + dy * distance;
-        final gx = (x / 32).floor(), gy = (y / 32).floor();
-        if (gx < 0 || gy < 0 || gx >= level.width || gy >= level.height) break;
-        if (level.terrain[gy * level.width + gx] == TerrainKind.solid) break;
-        if (world.cavern!
-            .of(ComponentKind.lowArch)
-            .any(
-              (e) => Rect.fromLTWH(
-                e.x * 32.0,
-                e.y * 32.0,
-                e.width * 32.0,
-                e.height * 32.0 - 20,
-              ).contains(Offset(x, y)),
-            )) {
-          break;
-        }
-      }
-      final point = origin + Offset(dx, dy) * math.min(distance, radius);
-      if (i == 0 && circle) {
-        result.moveTo(point.dx, point.dy);
-      } else {
-        result.lineTo(point.dx, point.dy);
-      }
-    }
-    return result..close();
-  }
-
   void _darkness() {
     final cavern = world.cavern;
     if (cavern == null) return;
@@ -636,75 +608,79 @@ class GouacheScene extends CustomPainter {
                   : 9),
       p.y - (cavern.sliding ? 7 : 19),
     );
-    canvas.saveLayer(view, Paint());
-    canvas.drawRect(view, paintFill..color = const Color(0xee101b2d));
-    void reveal(
-      Offset at,
-      double radius, {
-      double? direction,
-      double opacity = 1,
-    }) {
-      canvas.save();
-      canvas.clipPath(_light(at, radius, direction: direction));
-      canvas.drawCircle(
-        at,
-        radius,
-        Paint()
-          ..blendMode = BlendMode.dstOut
-          ..shader = ui.Gradient.radial(
-            at,
-            radius,
-            [
-              Colors.white.withValues(alpha: opacity),
-              Colors.white.withValues(alpha: opacity * .8),
-              Colors.transparent,
-            ],
-            [0, .6, 1],
-          ),
-      );
+    if (!inspectionLighting) {
+      canvas.saveLayer(view, Paint());
+      canvas.drawRect(view, paintFill..color = const Color(0xee101b2d));
+      void reveal(
+        Offset at,
+        double radius, {
+        double? direction,
+        double opacity = 1,
+      }) {
+        canvas.save();
+        canvas.clipPath(
+          glowwormLightFootprint(at, radius, direction: direction),
+        );
+        canvas.drawCircle(
+          at,
+          radius,
+          Paint()
+            ..blendMode = BlendMode.dstOut
+            ..shader = ui.Gradient.radial(
+              at,
+              radius,
+              [
+                Colors.white.withValues(alpha: opacity),
+                Colors.white.withValues(alpha: opacity * .8),
+                Colors.transparent,
+              ],
+              [0, .6, 1],
+            ),
+        );
+        canvas.restore();
+      }
+
+      reveal(Offset(p.x, p.y), 42, opacity: .35);
+      if (cavern.lampSeconds > 0) {
+        reveal(
+          origin,
+          cavern.lampRadius,
+          direction: cavern.facing == 1 ? 0 : math.pi,
+          opacity: (cavern.lampSeconds / 2).clamp(0, 1),
+        );
+      }
+      for (final s in cavern.swarms) {
+        if (s.remaining > 0) {
+          reveal(
+            Offset(s.x, s.y),
+            s.radius,
+            opacity: (s.remaining / 3).clamp(0, 1),
+          );
+        } else {
+          reveal(Offset(s.x, s.y), 60, opacity: .5);
+        }
+      }
+      for (final e in world.mechanisms!.level.entities.where(
+        (e) =>
+            e.kind == ComponentKind.fixedLamp ||
+            e.kind == ComponentKind.checkpoint,
+      )) {
+        if (box(e).inflate(300).overlaps(view)) {
+          reveal(
+            Offset((e.x + .5) * 32, e.y * 32.0 - 12),
+            e.kind == ComponentKind.fixedLamp
+                ? e.integer('radius').toDouble()
+                : 200,
+          );
+        }
+      }
       canvas.restore();
     }
-
-    reveal(Offset(p.x, p.y), 42, opacity: .35);
-    if (cavern.lampSeconds > 0) {
-      reveal(
-        origin,
-        cavern.lampRadius,
-        direction: cavern.facing == 1 ? 0 : math.pi,
-        opacity: (cavern.lampSeconds / 2).clamp(0, 1),
-      );
-    }
-    for (final s in cavern.swarms) {
-      if (s.remaining > 0) {
-        reveal(
-          Offset(s.x, s.y),
-          s.radius,
-          opacity: (s.remaining / 3).clamp(0, 1),
-        );
-      } else {
-        reveal(Offset(s.x, s.y), 60, opacity: .5);
-      }
-    }
-    for (final e in world.mechanisms!.level.entities.where(
-      (e) =>
-          e.kind == ComponentKind.fixedLamp ||
-          e.kind == ComponentKind.checkpoint,
-    )) {
-      if (box(e).inflate(300).overlaps(view)) {
-        reveal(
-          Offset((e.x + .5) * 32, e.y * 32.0 - 12),
-          e.kind == ComponentKind.fixedLamp
-              ? e.integer('radius').toDouble()
-              : 200,
-        );
-      }
-    }
-    canvas.restore();
     // Warm narrow cone and cool broad colony stay perceptually distinct.
     if (cavern.lampSeconds > 0) {
       canvas.save();
       canvas.clipPath(
-        _light(
+        glowwormLightFootprint(
           origin,
           cavern.lampRadius,
           direction: cavern.facing == 1 ? 0 : math.pi,

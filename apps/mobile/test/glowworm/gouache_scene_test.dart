@@ -11,6 +11,64 @@ import 'sectioned_run_test.dart' as fixture;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test('headlamp reveals terrain below the floor and inspection removes the dark mask', () async {
+    final assets = await GouacheAssets.load();
+    addTearDown(assets.dispose);
+    final run = SectionedRun(await fixture.load())..inspectSection(7);
+    run.world.placeAtSafeSupport(x: 600, feet: 768);
+    Future<(double, double)> sample({
+      required bool lamp,
+      bool inspection = false,
+    }) async {
+      run.world.cavern!.lampSeconds = lamp ? 6 : 0;
+      final recorder = ui.PictureRecorder();
+      final scene = GouacheScene(
+        assets: assets,
+        world: run.world,
+        run: run,
+        inspectionLighting: inspection,
+      );
+      scene.paint(ui.Canvas(recorder), const ui.Size(800, 450));
+      final picture = recorder.endRecording(),
+          image = await picture.toImage(800, 450);
+      final pixels = (await image.toByteData())!;
+      double brightness(ui.Offset world) {
+        final x = (world.dx - scene.view.left).round(),
+            y = (world.dy - scene.view.top).round();
+        var total = 0;
+        for (var yy = y - 2; yy <= y + 2; yy++) {
+          for (var xx = x - 2; xx <= x + 2; xx++) {
+            for (var channel = 0; channel < 3; channel++) {
+              total += pixels.getUint8((yy * 800 + xx) * 4 + channel);
+            }
+          }
+        }
+        return total / 75;
+      }
+
+      final values = (
+        brightness(const ui.Offset(710, 775)),
+        brightness(const ui.Offset(1000, 650)),
+      );
+      image.dispose();
+      picture.dispose();
+      return values;
+    }
+
+    final dark = await sample(lamp: false),
+        lit = await sample(lamp: true),
+        full = await sample(lamp: false, inspection: true);
+    expect(
+      lit.$1,
+      greaterThan(dark.$1 + 10),
+      reason: 'The complete cone reaches below solid terrain, not only its top edge.',
+    );
+    expect(
+      full.$2,
+      greaterThan(dark.$2 + 10),
+      reason: 'Distant background is visible without a sound pulse in inspection mode.',
+    );
+  });
   test('voyage renders distinct corridor, reveal, hall, waterfall, exit and dock frames', () async {
     final assets = await GouacheAssets.load();
     addTearDown(assets.dispose);
@@ -115,12 +173,13 @@ void main() {
         ('cave', 10),
         ('hall', 24),
         ('boarding', 24),
+        ('inspection', 10),
       ]) {
         final run = SectionedRun(stage)..inspectSection(spec.$2);
         if (spec.$1 == 'pasture') {
           run.world.placeAtSafeSupport(x: 1850, feet: 576);
         }
-        if (spec.$1 == 'cave') {
+        if (spec.$1 == 'cave' || spec.$1 == 'inspection') {
           run.world.placeAtSafeSupport(x: 600, feet: 768);
           run.world.setPaused(false);
           run.world.step(
@@ -142,6 +201,7 @@ void main() {
           world: run.world,
           run: run,
           time: 12,
+          inspectionLighting: spec.$1 == 'inspection',
         ).paint(ui.Canvas(recorder), const ui.Size(1200, 650));
         final picture = recorder.endRecording(),
             image = await picture.toImage(1200, 650);

@@ -289,6 +289,10 @@ full-frame neon and unreadable hazard boundaries.
 
 ### 6.3 三类光 / Three kinds of light
 
+**2026-09-28 真机复验修订 / Device retest revision:** 头灯、光群、固定灯与检查点的光域均穿透地面和低拱，使用完整圆形或平滑扇形，不按地块切出齿状阴影。专用 debug/profile 测试入口默认移除黑暗遮罩，并提供暂停菜单开关；正式关卡仍保留黑暗。全亮模式只改变画面，不关闭碰撞、陷阱或声音输入。
+
+Headlamp, swarm, fixed-lamp and checkpoint light footprints pass through terrain and low arches as complete circles or smooth cones. The dedicated debug/profile inspection entry defaults to darkness disabled, with a pause-menu toggle. The ordinary campaign retains darkness. Full lighting changes only presentation; collision, hazards and sound input remain active.
+
 | 类型 / Type | 角色 / Role | 起始规则 / Starting rules |
 | --- | --- | --- |
 | 头灯 / Headlamp | 近距离、随身、方向性观察 / Near, personal and directional | 象牙暖白小扇形，约参考屏宽四分之一；真机反馈后改为 6 秒，最后 2 秒渐暗；一声短音刷新到完整时长，不无限累加。 / Small ivory-warm cone, roughly one quarter of the reference viewport width; six seconds after device feedback, fading during the last two seconds; one short sound refreshes to full duration without unlimited stacking. |

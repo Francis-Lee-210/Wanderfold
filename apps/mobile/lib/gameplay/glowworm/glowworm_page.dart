@@ -53,6 +53,7 @@ class _GlowwormPageState extends State<GlowwormPage>
   double accumulator = 0, authorTilt = 0, authorHeading = 0, authorRotation = 0;
   int pulse = 0, sequence = 0;
   bool leaving = false;
+  bool inspectionLighting = false;
   int frameCount = 0, overBudget = 0;
   final buildMs = <double>[], rasterMs = <double>[];
   void _timings(List<FrameTiming> frames) {
@@ -89,6 +90,7 @@ class _GlowwormPageState extends State<GlowwormPage>
                 : "debug"}; input: ${controller.capture.author ? "AUTHOR" : "NATIVE"}\n'
             'Section: ${r.sectionIndex + 1}; rest: ${r.restNumber}; ferry: ${r.ferryPhase.name}; complete: ${r.completed}\n'
             'Ticks: ${r.ticks}; deaths: ${r.deaths}; attempts: ${r.attempts}; detector: water-envelope-v2\n'
+            'Lighting: ${inspectionLighting ? "inspection (darkness off)" : "normal"}\n'
             'Frames: $frameCount; over 16.67ms: $overBudget; last ${buildMs.length} build p95=${_p95(buildMs).toStringAsFixed(2)}ms; raster p95=${_p95(rasterMs).toStringAsFixed(2)}ms\n'
             'Device/OS, audible water, false pulses, lifecycle recovery and comfort: MANUAL EVIDENCE REQUIRED',
       ),
@@ -98,6 +100,7 @@ class _GlowwormPageState extends State<GlowwormPage>
   @override
   void initState() {
     super.initState();
+    inspectionLighting = widget.diagnostics && !kReleaseMode;
     controller =
         widget.controller ??
         GlowwormController(
@@ -311,7 +314,7 @@ class _GlowwormPageState extends State<GlowwormPage>
                       ),
                       Expanded(
                         child: Text(
-                          '5-1 · ${r.section.label}',
+                          '5-1 · ${r.section.label}${inspectionLighting ? " · FULL LIGHT TEST" : ""}',
                           style: const TextStyle(color: Color(0xffeee7d7)),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -352,6 +355,7 @@ class _GlowwormPageState extends State<GlowwormPage>
                               world: r.world,
                               run: r,
                               reducedMotion: p.reducedMotion,
+                              inspectionLighting: inspectionLighting,
                               time: r.elapsedSeconds,
                             ),
                           ),
@@ -464,6 +468,14 @@ class _GlowwormPageState extends State<GlowwormPage>
                   if (controller.saveError case final error?)
                     Text(error, style: const TextStyle(color: Colors.red)),
                   const SizedBox(height: 10),
+                  if (widget.diagnostics && !kReleaseMode)
+                    SwitchListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: const Text('Full cave lighting · test only'),
+                      value: inspectionLighting,
+                      onChanged: (value) =>
+                          setState(() => inspectionLighting = value),
+                    ),
                   Wrap(
                     spacing: 8,
                     runSpacing: 8,

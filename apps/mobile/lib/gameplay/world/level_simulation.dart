@@ -212,6 +212,7 @@ class LevelSimulation {
     final movementController = cavern == null
         ? _controller
         : PlayerMovementController(tuning: playerTuning);
+    final beforeMovement = _player;
     final movement = movementController.stepWithEvents(
       state: _player,
       input: movementInput,
@@ -222,7 +223,7 @@ class LevelSimulation {
       accelerationY: settlingAtGoal ? 0 : effects?.accelerationY ?? 0,
     );
     _player =
-        cavern?.settleSlope(previousPlayer, movement.state, tuning) ??
+        cavern?.settleSlope(beforeMovement, movement.state, tuning) ??
         movement.state;
     final openGates = _currentOpenGates();
     final gateOpened = openGates.difference(_openGates).isNotEmpty;

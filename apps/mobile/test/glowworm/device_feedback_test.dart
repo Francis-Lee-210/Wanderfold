@@ -13,6 +13,89 @@ import 'package:journalocracy_mobile/levels/component_catalogue.dart';
 import 'sectioned_run_test.dart' as fixture;
 
 void main() {
+  test(
+    'flat-to-slope seams never stop or push a walking player backwards',
+    () async {
+      final stage = await fixture.load();
+      for (final section in stage.sections.where((s) => !s.ferry)) {
+        for (final slope in section.document.entities.where(
+          (e) => e.kind == ComponentKind.slope,
+        )) {
+          final w = LevelSimulation.fromV2(section.document);
+          final left = slope.x * 32.0, right = (slope.x + slope.width) * 32.0;
+          final feet =
+              (slope.y + (slope.flag('risesRight') ? slope.height : 0)) * 32.0;
+          w.placeAtSafeSupport(x: left - 48, feet: feet);
+          var stopped = 0;
+          for (var i = 0; i < 1200 && w.player.x < right + 20; i++) {
+            final oldX = w.player.x;
+            w.step(
+              const PlayerInputFrame(horizontal: 1),
+              worldInput: fixture.signal(w.ticks + 1),
+            );
+            stopped = w.player.x <= oldX ? stopped + 1 : 0;
+            expect(
+              w.player.x,
+              greaterThanOrEqualTo(oldX - .001),
+              reason: '${section.label}: ${slope.id} at $oldX',
+            );
+            expect(
+              stopped,
+              lessThan(2),
+              reason: '${section.label}: ${slope.id} stalled at $oldX',
+            );
+          }
+          expect(w.deaths, 0, reason: section.label);
+          expect(
+            w.player.x,
+            greaterThanOrEqualTo(right + 20),
+            reason: section.label,
+          );
+        }
+      }
+    },
+  );
+  test(
+    'entering and releasing a slide on a descent preserves forward progress',
+    () async {
+      final stage = await fixture.load();
+      for (final index in [0, 4]) {
+        final document = stage.sections[index].document;
+        for (final slope in document.entities.where(
+          (e) => e.kind == ComponentKind.slope && !e.flag('risesRight'),
+        )) {
+          final w = LevelSimulation.fromV2(document);
+          final end = (slope.x + slope.width) * 32.0 + 20;
+          w.placeAtSafeSupport(x: slope.x * 32.0 - 48, feet: slope.y * 32.0);
+          var entered = false, stood = false;
+          for (var i = 0; i < 1200 && w.player.x < end; i++) {
+            final previous = w.player.x;
+            w.step(
+              const PlayerInputFrame(horizontal: 1),
+              worldInput: fixture.signal(
+                w.ticks + 1,
+                tilt: i >= 18 && i < 80 ? 900 : 0,
+              ),
+            );
+            entered |= w.cavern!.sliding;
+            stood |= entered && !w.cavern!.sliding;
+            expect(
+              w.player.x,
+              greaterThan(previous),
+              reason: 'section ${index + 1}, ${slope.id}, tick $i',
+            );
+            expect(
+              w.geometry.collision.overlaps(w.player.hitbox(w.playerTuning)),
+              false,
+            );
+          }
+          expect(entered && stood, true);
+          expect(w.deaths, 0);
+          expect(w.player.x, greaterThanOrEqualTo(end));
+        }
+      }
+    },
+  );
   test('upright stationary phone noise cannot become full right tilt', () {
     final detector = CavernTiltDetector();
     var time = 0;
