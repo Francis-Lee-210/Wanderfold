@@ -1,0 +1,31 @@
+{
+  "evidence": "Synthetic ideal traversal, not human first-play or hardware evidence",
+  "stageHash": "c298ffa3ac31b0ee656c2fd62d47d7d84b4f00622b1c855e49e29670779b33df",
+  "sections": [
+    {
+      "section": 1,
+      "label": "Outside the cave",
+      "seconds": 38.30833333333333
+    },
+    {
+      "section": 2,
+      "label": "The cave entrance",
+      "seconds": 39.94166666666667
+    },
+    {
+      "section": 3,
+      "label": "The cave depths",
+      "seconds": 53.55
+    }
+  ],
+  "walkingSeconds": 131.8,
+  "manualFerryMinimumSeconds": 14.0625,
+  "boardingSeconds": 3,
+  "scenicSeconds": 105,
+  "idealTotalSeconds": 253.8625,
+  "historicalHumanFirstPlayTargetSeconds": [
+    720,
+    900
+  ],
+  "humanTimingStatus": "Pending revised native playtest; do not pad the route to meet the historical target"
+}

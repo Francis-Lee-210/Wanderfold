@@ -1,0 +1,1334 @@
+{
+  "capturedAt": "2026-09-27T16:24:24.613045+00:00",
+  "head": "cd281823f467da32274700068ed4e3fb3fb7ae5c",
+  "branch": "feat/51-complex-mobile-level",
+  "gitStatusBeforeP0": "Only art/glowworm-cavern/ and docs/SWAYBOUND_CHAPTER_5_LEVEL_1_GUIDE.md were untracked; tracked worktree clean.",
+  "scope": "Tracked level, replay, save implementation/tests, contract and existing artwork baseline; no private device save files were accessed.",
+  "campaign": {
+    "schemaVersion": 1,
+    "campaignId": "swaybound",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "The waking shore"
+      },
+      {
+        "number": 2,
+        "title": "The needle gardens"
+      },
+      {
+        "number": 3,
+        "title": "The echo theatre"
+      },
+      {
+        "number": 4,
+        "title": "The homeward light"
+      }
+    ],
+    "levels": [
+      {
+        "id": "firstlight-quay",
+        "chapter": 1,
+        "number": 1,
+        "kind": "story",
+        "asset": "firstlight-quay.v2.json",
+        "contentHash": "56d1b7602f05363a59c8d383f3a59811f27ceb2ebd0d897d5b9c200090e1ac7b",
+        "title": "1-1 · Firstlight Quay"
+      },
+      {
+        "id": "sway-channel",
+        "chapter": 1,
+        "number": 2,
+        "kind": "story",
+        "asset": "sway-channel.v2.json",
+        "contentHash": "e5884f1c2e0e0b182608270aee98afb2b5b4ba5538904fd71d2c5abbf9534f9d",
+        "title": "1-2 · Sway Channel"
+      },
+      {
+        "id": "windridge-walk",
+        "chapter": 1,
+        "number": 3,
+        "kind": "story",
+        "asset": "windridge-walk.v2.json",
+        "contentHash": "fd65eba22039ef242622ad678c232ef2e5c773e39090c6efb1bc28f694d16fe2",
+        "title": "1-3 · Foldlift Walk"
+      },
+      {
+        "id": "prism-crossing",
+        "chapter": 1,
+        "number": 4,
+        "kind": "story",
+        "asset": "prism-crossing.v2.json",
+        "contentHash": "546efab9230b5849d0a23713d0b7abf4531664e9356bacd121e7327723032d7b",
+        "title": "1-4 · Folding Crossing"
+      },
+      {
+        "id": "north-garden",
+        "chapter": 2,
+        "number": 1,
+        "kind": "story",
+        "asset": "north-garden.v2.json",
+        "contentHash": "bd8a1f7060dce129f27df9c8ad19662a343014005674ca6e53b197eaf7c2be9b",
+        "title": "2-1 · North Garden"
+      },
+      {
+        "id": "prism-observatory",
+        "chapter": 2,
+        "number": 2,
+        "kind": "story",
+        "asset": "prism-observatory.v2.json",
+        "contentHash": "75f01cf0a57d2a4866571382f3d4fba90499e41d6d9760d6c1613a9837a34029",
+        "title": "2-3 · Prism Observatory"
+      },
+      {
+        "id": "chime-relay",
+        "chapter": 2,
+        "number": 3,
+        "kind": "story",
+        "asset": "chime-relay.v2.json",
+        "contentHash": "18d4a272d2dcf04213500efe279f3c05ce4797daf4ea24edb8c912086716e934",
+        "title": "2-4 · Chime Relay"
+      },
+      {
+        "id": "echo-workshop",
+        "chapter": 3,
+        "number": 1,
+        "kind": "story",
+        "asset": "echo-workshop.v2.json",
+        "contentHash": "7f1b889c4748fb8d98eecb79cd6f7e65da361fc7f72f8a03baa2041de5e04871",
+        "title": "3-1 · Echo Workshop"
+      },
+      {
+        "id": "quiet-gallery",
+        "chapter": 3,
+        "number": 2,
+        "kind": "story",
+        "asset": "quiet-gallery.v2.json",
+        "contentHash": "1c36220908b22afd3c543b763b9b3eace836e898d44dc67bb4f14cb4f6093a50",
+        "title": "3-2 · Quiet Gallery"
+      },
+      {
+        "id": "colour-garden",
+        "chapter": 3,
+        "number": 3,
+        "kind": "story",
+        "asset": "colour-garden.v2.json",
+        "contentHash": "347706cf42104cb3ead1248574f6fea61684c359fd1a25e2306b52d2347cbcbd",
+        "title": "3-3 · Colour Garden"
+      },
+      {
+        "id": "shadow-theatre",
+        "chapter": 3,
+        "number": 4,
+        "kind": "story",
+        "asset": "shadow-theatre.v2.json",
+        "contentHash": "288e2152acc9cd31581ec476bdb8240e10cc74bb194a868696bfa2560f99ecda",
+        "title": "3-4 · Shadow Theatre"
+      },
+      {
+        "id": "wind-and-colour",
+        "chapter": 4,
+        "number": 1,
+        "kind": "story",
+        "asset": "wind-and-colour.v2.json",
+        "contentHash": "cf831b18545b25947f479c3d619f017aae4f4b769302791e3324a95d1eb03f04",
+        "title": "4-1 · Colour and Lift"
+      },
+      {
+        "id": "needle-walk",
+        "chapter": 4,
+        "number": 2,
+        "kind": "story",
+        "asset": "needle-walk.v2.json",
+        "contentHash": "74ebae38904751af0ff58e07d48cbb2331dc8f8155accb70bd2e501946f1586b",
+        "title": "4-2 · Needle Walk"
+      },
+      {
+        "id": "resonant-isles",
+        "chapter": 4,
+        "number": 3,
+        "kind": "story",
+        "asset": "resonant-isles.v2.json",
+        "contentHash": "f9a3fb1d24ef342d72deb8715f8ae7f004243fc7e83fc727418d9e761e7e0359",
+        "title": "4-3 · Resonant Isles"
+      },
+      {
+        "id": "homeward-light",
+        "chapter": 4,
+        "number": 4,
+        "kind": "story",
+        "asset": "homeward-light.v2.json",
+        "contentHash": "cbd59cbaaab9da3cb18eecf3e138e84579562481c687913616fcf863ad4cd680",
+        "title": "4-4 · Homeward Light"
+      },
+      {
+        "id": "uncover-lab",
+        "chapter": 1,
+        "number": 1,
+        "kind": "laboratory",
+        "asset": "uncover-lab.v2.json",
+        "contentHash": "2a49e3ccb534ff300609fa41aacc4f0747598390ff88da53d5ecd2c1144a6d8b",
+        "title": "Lab · Uncover Ward"
+      },
+      {
+        "id": "ambient-lab",
+        "chapter": 1,
+        "number": 2,
+        "kind": "laboratory",
+        "asset": "ambient-lab.v2.json",
+        "contentHash": "19cee94160c138f571908a43a410f5b14c5b896fe4bc169dba215d5d39599f97",
+        "title": "Lab · Ambient Greenhouse"
+      },
+      {
+        "id": "pressure-lab",
+        "chapter": 1,
+        "number": 3,
+        "kind": "laboratory",
+        "asset": "pressure-lab.v2.json",
+        "contentHash": "f89014550d137cffcabe9030a52e1f50a3f965f4db2863af2f4841a841ad1df7",
+        "title": "Lab · Pressure Lighthouse"
+      },
+      {
+        "id": "region-lab",
+        "chapter": 1,
+        "number": 4,
+        "kind": "laboratory",
+        "asset": "region-lab.v2.json",
+        "contentHash": "9694557adafe2b545d68b2f30903814b4bf5c7637b5231b71a5d7326a6cf26ea",
+        "title": "Lab · Region Star Map"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "apps/mobile/assets/levels/ambient-lab.v2.json",
+      "bytes": 22173,
+      "sha256": "99eb4bff12914a7b43d3202910355b785e342e7a342214ae1c662631cfefbcaf"
+    },
+    {
+      "path": "apps/mobile/assets/levels/campaign.json",
+      "bytes": 24387,
+      "sha256": "7ce05b6ed14dd7610961e601bfd40d2a63e780d24dfb43f4357928ced568134d"
+    },
+    {
+      "path": "apps/mobile/assets/levels/chime-relay.v2.json",
+      "bytes": 39385,
+      "sha256": "b5ae8668667113904b4a9a7ad81eb4e3cca1f508670d9cfd6bb7aca6b2498b97"
+    },
+    {
+      "path": "apps/mobile/assets/levels/colour-garden.v2.json",
+      "bytes": 39325,
+      "sha256": "6d9a40f3977217b0f5941679c1e084096b38c931c2130b330a31fc9eca9ea4b9"
+    },
+    {
+      "path": "apps/mobile/assets/levels/echo-workshop.v2.json",
+      "bytes": 39991,
+      "sha256": "5a27d865608d5bec33ab19bb0324b3e3b882fa3a938c933accfe5b0009aa731a"
+    },
+    {
+      "path": "apps/mobile/assets/levels/first-fold.v1.json",
+      "bytes": 4770,
+      "sha256": "95d9c4684969f67cb7e3a1bc03c1d1346ca9abad8e73237f4742e9b39c207d78"
+    },
+    {
+      "path": "apps/mobile/assets/levels/firstlight-quay.v2.json",
+      "bytes": 25175,
+      "sha256": "21721e6a14d8d964163bb8f019b674ded6d17c6cc34700bd6a9b622976d12e18"
+    },
+    {
+      "path": "apps/mobile/assets/levels/homeward-light.v2.json",
+      "bytes": 85331,
+      "sha256": "73f34b8f1dd104a302306b440c74db2812277859e8eb8512877242f9800b565f"
+    },
+    {
+      "path": "apps/mobile/assets/levels/needle-walk.v2.json",
+      "bytes": 35837,
+      "sha256": "aeb1974d8b678c77afa88625cd1a20df79654ec898cb382210366399cfe5bce9"
+    },
+    {
+      "path": "apps/mobile/assets/levels/north-garden.v2.json",
+      "bytes": 30470,
+      "sha256": "7d4eeacf1770a8061bd8f3cceb52fd30b13c1ee3e57c66733851b6dac463d7a3"
+    },
+    {
+      "path": "apps/mobile/assets/levels/pressure-lab.v2.json",
+      "bytes": 23722,
+      "sha256": "7d26bbdbeed42f2896149875cba99b79186218d4e71f89f8d0d7280a97d4dfe5"
+    },
+    {
+      "path": "apps/mobile/assets/levels/prism-crossing.v2.json",
+      "bytes": 15779,
+      "sha256": "6192e26c84753bd5965228fb205df12665b9aac7a799d3ae719f14d763ce2c4c"
+    },
+    {
+      "path": "apps/mobile/assets/levels/prism-observatory.v2.json",
+      "bytes": 31827,
+      "sha256": "75ce8b0d70db7582f564f581aed68ec7db4b8c27ede7ebacb7b1ff691fd4b81d"
+    },
+    {
+      "path": "apps/mobile/assets/levels/quiet-gallery.v2.json",
+      "bytes": 36336,
+      "sha256": "4626fb33d6cc00b7bbe254fee26921568eea1da4c5a7d9391039fe73d7576974"
+    },
+    {
+      "path": "apps/mobile/assets/levels/region-lab.v2.json",
+      "bytes": 20378,
+      "sha256": "61b4e1b1b0dbbe3bd568668aef845847b57fcf3d005d4353d355b3028a44bade"
+    },
+    {
+      "path": "apps/mobile/assets/levels/resonant-isles.v2.json",
+      "bytes": 36446,
+      "sha256": "9075b221f70645d65fa272726f99dcec884d6ade06b9b73b5b55501922ae5971"
+    },
+    {
+      "path": "apps/mobile/assets/levels/shadow-theatre.v2.json",
+      "bytes": 50713,
+      "sha256": "4363d100b1685c44e2ad627a53fdf48cc0339f90347845a8d73914b0141b7e8a"
+    },
+    {
+      "path": "apps/mobile/assets/levels/sway-channel.v2.json",
+      "bytes": 25406,
+      "sha256": "70caa7f24586fb920c468046a0c0ea9ab701ce049266c784faf10ea57d9a0406"
+    },
+    {
+      "path": "apps/mobile/assets/levels/three-bearings.v2.json",
+      "bytes": 47567,
+      "sha256": "1cf8180328678a92bc3f57c63a6ac51c6f64785fc6a8aa7f212bc95d2f407b82"
+    },
+    {
+      "path": "apps/mobile/assets/levels/uncover-lab.v2.json",
+      "bytes": 21491,
+      "sha256": "58c634100269120521d600bcd3cf99e969eb9f016f3762e95b587d67c6296262"
+    },
+    {
+      "path": "apps/mobile/assets/levels/wind-and-colour.v2.json",
+      "bytes": 41974,
+      "sha256": "3015c4d63b2370509f50d78d44cc7e0b841f2f0a2b2085e2728c8544f0834f20"
+    },
+    {
+      "path": "apps/mobile/assets/levels/windridge-walk.v2.json",
+      "bytes": 27065,
+      "sha256": "93e750c272fbeeb71c5d75afaa574ab6c1e9d6247333aab63e77aaa02a68e97e"
+    },
+    {
+      "path": "apps/mobile/assets/levels/workshop-trial.v2.json",
+      "bytes": 25259,
+      "sha256": "4b02885afbf1dfa670d614f85d8b3729f976045c95bd6525a5a49003fc59ff06"
+    },
+    {
+      "path": "apps/mobile/assets/replays/firstlight-quay-legacy.json",
+      "bytes": 1028,
+      "sha256": "2b1758a852c71c0be35fa9847b75e35c73e4b06a52b1259a79773f1c8cfcab16"
+    },
+    {
+      "path": "apps/mobile/assets/replays/firstlight-quay.json",
+      "bytes": 1028,
+      "sha256": "033d728fcb66eed596fa4fad6c01c44edd5d8d132cdeeef06bdae350c8724817"
+    },
+    {
+      "path": "apps/mobile/assets/replays/prism-crossing-folding-shore.json",
+      "bytes": 902,
+      "sha256": "64d69642c05b2d476d2c60a2331c1da53e983f64dfa83c5f599a210d327246d1"
+    },
+    {
+      "path": "apps/mobile/assets/replays/prism-crossing-folding.json",
+      "bytes": 902,
+      "sha256": "aa151670bff0e5d1dc8adc33e439eb843d3e83bcb0431aa881a8628f429cd6f4"
+    },
+    {
+      "path": "apps/mobile/assets/replays/prism-crossing-v2.json",
+      "bytes": 1052,
+      "sha256": "a1f471ad02d208c1bed3fb07134a80fcfdb8fa64af81abd78a4373b17455b47c"
+    },
+    {
+      "path": "apps/mobile/assets/replays/prism-crossing.json",
+      "bytes": 1052,
+      "sha256": "453b4b272d923a4319f6d67a247b59c7c93f52c786399cdb9cb14ff3a7cdb1b5"
+    },
+    {
+      "path": "apps/mobile/assets/replays/sway-channel.json",
+      "bytes": 740,
+      "sha256": "535268b701ebcb4ddeb17a3549ba8fadc8ef5a84d6bbd3034de75224b9d5cbeb"
+    },
+    {
+      "path": "apps/mobile/lib/campaign/campaign_controller.dart",
+      "bytes": 5690,
+      "sha256": "9f5a7fb78a97634b8584edf7cb2064c90677a0a203dd8f0e9e880691ca70127d"
+    },
+    {
+      "path": "apps/mobile/lib/campaign/campaign_library.dart",
+      "bytes": 5575,
+      "sha256": "5c482bab2b26551282a04dce4be2e93d714805e6954f5304b0feea28c81c62cb"
+    },
+    {
+      "path": "apps/mobile/lib/campaign/campaign_page.dart",
+      "bytes": 22923,
+      "sha256": "db7f490e7c20cffc87f62b7c7d53a42a26e357149996682204fc541b5d12697d"
+    },
+    {
+      "path": "apps/mobile/lib/campaign/campaign_progress.dart",
+      "bytes": 10252,
+      "sha256": "6324dac4e3f9d3b1bb2c96035416e967bd23a3c443f07f636efe422a02b64396"
+    },
+    {
+      "path": "apps/mobile/lib/campaign/campaign_stage_card.dart",
+      "bytes": 4069,
+      "sha256": "128363ae9edf4e1040637dcf60a6572a4010ebb1a14b15dae36217734ef9eaa6"
+    },
+    {
+      "path": "apps/mobile/lib/campaign/campaign_stage_guide.dart",
+      "bytes": 4275,
+      "sha256": "236a16380df04fa792cc533025df5b410f2cc0dff051416ace7ffc0f27608812"
+    },
+    {
+      "path": "apps/mobile/lib/campaign/campaign_storage.dart",
+      "bytes": 3629,
+      "sha256": "562a20722923d2e8261efad9096abc486624e97a4cedf42241d4fe72e4c1c7c6"
+    },
+    {
+      "path": "apps/mobile/lib/gameplay/input/equivalent_world_input.dart",
+      "bytes": 2513,
+      "sha256": "efcfe385e1749f6b4b9582c9698d92fd5293e1b38820b1f74c43d20eeb29ddce"
+    },
+    {
+      "path": "apps/mobile/lib/gameplay/input/gameplay_sensor_input.dart",
+      "bytes": 11503,
+      "sha256": "97c62d3f82d5038d2c3b25e7d9c0a1942edaf1fca1a52dd1ff860cdfa58d9041"
+    },
+    {
+      "path": "apps/mobile/lib/gameplay/input/keyboard_input_adapter.dart",
+      "bytes": 1554,
+      "sha256": "2cb8967c6d6caac1adcd2d16e7dc35fa9333c99642b6e3ff41728cf879379382"
+    },
+    {
+      "path": "apps/mobile/lib/gameplay/input/player_input_aggregator.dart",
+      "bytes": 781,
+      "sha256": "1b230f19617f71df3ef70e96c9e6f4bbe7d36dac884404ca66b2dda3b3773669"
+    },
+    {
+      "path": "apps/mobile/lib/gameplay/input/run_replay.dart",
+      "bytes": 5297,
+      "sha256": "f2d4e7087e08649de6e46f15e6fc8825bc93324f3c3a9f5ecc29309989361097"
+    },
+    {
+      "path": "apps/mobile/lib/gameplay/input/touch_input_adapter.dart",
+      "bytes": 2194,
+      "sha256": "bafbae7d6471ee55664f30db35ada8277217f6d8497d67efe6da14d535c89f95"
+    },
+    {
+      "path": "apps/mobile/lib/gameplay/input/world_input_frame.dart",
+      "bytes": 2812,
+      "sha256": "5abf190a3e44cbb6cadfcd33453377f825a86d2ee102964c83540889a93df623"
+    },
+    {
+      "path": "apps/mobile/lib/gameplay/input/world_input_replay.dart",
+      "bytes": 9131,
+      "sha256": "4ee20ab44b66a1f03867e30adcdbbd3b27fb5cb3f8d5bc8e4368547c2dea7c9a"
+    },
+    {
+      "path": "apps/mobile/lib/gameplay/level_screen.dart",
+      "bytes": 63337,
+      "sha256": "e52f604529c0c676fcdaf7df483d2558a15347e021b22146a0296453db6a14b5"
+    },
+    {
+      "path": "apps/mobile/lib/gameplay/movement/game_tuning.dart",
+      "bytes": 1289,
+      "sha256": "a0c4995459632d67966e9868a6c6f1d2b016922da0ccb6832ddf117c43c7ec6e"
+    },
+    {
+      "path": "apps/mobile/lib/gameplay/movement/player_input_frame.dart",
+      "bytes": 438,
+      "sha256": "0c1011fcf9ab858fe16dab601a89eb6720ce633b0c7619fb2c12557658fd722e"
+    },
+    {
+      "path": "apps/mobile/lib/gameplay/movement/player_kinematic_state.dart",
+      "bytes": 1290,
+      "sha256": "5f2fc4948bd064fb8111e85eb6e9b897d887ca41c2851fb8a54e51d6710eb3b0"
+    },
+    {
+      "path": "apps/mobile/lib/gameplay/movement/player_movement_controller.dart",
+      "bytes": 6512,
+      "sha256": "2ce7bbe1c00f83fcad3be9c45cf58a1974a343136df4f410b4204843abb02cb7"
+    },
+    {
+      "path": "apps/mobile/lib/gameplay/movement/solid_collision_world.dart",
+      "bytes": 2842,
+      "sha256": "6103b35c34a218d3282d19b53679b5938b21567c04711493011cfb12e6539c97"
+    },
+    {
+      "path": "apps/mobile/lib/gameplay/world/level_checkpoint.dart",
+      "bytes": 3343,
+      "sha256": "09d9ac5342a0240403f6530ff6b0911b2185f84bfd128eeada8ffd9a341f1527"
+    },
+    {
+      "path": "apps/mobile/lib/gameplay/world/level_simulation.dart",
+      "bytes": 12143,
+      "sha256": "d357fa089dc70c880442ce4bf469f68f6a9732e556e89c251eff9f25ad296810"
+    },
+    {
+      "path": "apps/mobile/lib/gameplay/world/mechanism_simulation.dart",
+      "bytes": 39861,
+      "sha256": "9f62c56191e0ba9904f9d770117b9f33c912f8e98978cba2f758723269ed0f5c"
+    },
+    {
+      "path": "apps/mobile/lib/presentation/paper_atlas.dart",
+      "bytes": 3482,
+      "sha256": "f51b4ff272c47c1b2852bb9388fbc8e5b1ef2fdb484a7a0fd2c06167ebea2c44"
+    },
+    {
+      "path": "apps/mobile/lib/presentation/paper_pack.generated.dart",
+      "bytes": 115816,
+      "sha256": "0936aab0915916ab2eff6a5007527c87f4a81092c2dacf9688b5fefa3156deb1"
+    },
+    {
+      "path": "apps/mobile/lib/presentation/paper_palette.dart",
+      "bytes": 396,
+      "sha256": "f1d63bd279ab515f73be737e8ad3d1360892218525b5bb40d35e6dd8125a4d81"
+    },
+    {
+      "path": "apps/mobile/lib/sensors/media_channel_processor.dart",
+      "bytes": 9293,
+      "sha256": "5361dc1c116924d576dc585be0a4568d931a57cad96ab77f8494d553d4aebe9c"
+    },
+    {
+      "path": "apps/mobile/lib/sensors/media_features.dart",
+      "bytes": 9855,
+      "sha256": "5fb1b218ee67338ac42e24f3ef6201c7ef94b8ee19bc5a3f89fe49133bda3189"
+    },
+    {
+      "path": "apps/mobile/lib/sensors/media_sensor_device.dart",
+      "bytes": 14284,
+      "sha256": "3e3066073d064ba0aed9a150b952ca2bef3bd2a73d7fab1d6fd7d5884451d34e"
+    },
+    {
+      "path": "apps/mobile/lib/sensors/sensor_features.dart",
+      "bytes": 18083,
+      "sha256": "ebc3699f9b75ec01ea5913890eaf9109b4465bbbd2f9bfef750a2139866d429f"
+    },
+    {
+      "path": "apps/mobile/lib/sensors/sensor_lab_page.dart",
+      "bytes": 12247,
+      "sha256": "9c06b02a41b5ac06843983fc35bb21f3280c34bee36e761e95409ee78ac7a3b8"
+    },
+    {
+      "path": "apps/mobile/lib/sensors/sensor_session.dart",
+      "bytes": 17601,
+      "sha256": "fc9d063384b93c983673106b229579f749718bf708836e2728ccc524ead2faf0"
+    },
+    {
+      "path": "apps/mobile/lib/sensors/sensor_signal.dart",
+      "bytes": 1088,
+      "sha256": "ceffceb4cace903a48e0aa053a9a7c7cd1256072b8001fb9cecf5907b1b6cf61"
+    },
+    {
+      "path": "apps/mobile/lib/sensors/synthetic_sensor_device.dart",
+      "bytes": 7206,
+      "sha256": "25707095f175b2a3fc01199c24a0a196430848efda1b5e7aa41bbc3c4ad88c4a"
+    },
+    {
+      "path": "apps/mobile/pubspec.lock",
+      "bytes": 25911,
+      "sha256": "7758bd0dd500422c4b642af15a09c11a0f5aacdad67bebed957c820f487155fb"
+    },
+    {
+      "path": "apps/mobile/test/campaign/approved_campaign_routes.dart",
+      "bytes": 9314,
+      "sha256": "d221e6f18c903ded580b2f4768ac3748a8434df2aa85838332c621b37c953bd9"
+    },
+    {
+      "path": "apps/mobile/test/campaign/beacon_relay_test.dart",
+      "bytes": 3141,
+      "sha256": "2f9ac8ebcd191a704c387d1b9b5c84b62d67262b29a8480177e940660fdc3a3d"
+    },
+    {
+      "path": "apps/mobile/test/campaign/campaign_layout_test.dart",
+      "bytes": 10888,
+      "sha256": "2319980efe31f5c84f4d73760eeedc5a825ef11f79ecf156623316c91167d314"
+    },
+    {
+      "path": "apps/mobile/test/campaign/campaign_maps_test.dart",
+      "bytes": 6488,
+      "sha256": "c170450c9d3f92af7a4b5fa13ebd008348028f6b114ce8afbd2f6aa2f5d5ff66"
+    },
+    {
+      "path": "apps/mobile/test/campaign/campaign_storage_test.dart",
+      "bytes": 10485,
+      "sha256": "05e3ab50be3d3b7bde2cefb365484a661e0c86b327bc97578b6548442001ee30"
+    },
+    {
+      "path": "apps/mobile/test/campaign/campaign_test.dart",
+      "bytes": 19358,
+      "sha256": "302dcf078301a653b43c12eefb782c95cc52bc40d745fb3527ca3b699e5c7f1d"
+    },
+    {
+      "path": "apps/mobile/test/campaign/campaign_widget_test.dart",
+      "bytes": 16421,
+      "sha256": "8f63eb32149e8fc84286e396954daff8ba0f2750405d0f4069787c7ab508a1fe"
+    },
+    {
+      "path": "apps/mobile/test/campaign/checkpoint_resume_test.dart",
+      "bytes": 11920,
+      "sha256": "85cb025377dfa2c783b4b29ca78120daac01ef3033cacaaabdfa5203cb550339"
+    },
+    {
+      "path": "apps/mobile/test/campaign/checkpoint_resume_widget_test.dart",
+      "bytes": 20890,
+      "sha256": "929057bdb63ef00301590dd99095dca864799cd6f5ec43b91380b6e81cbc0ec3"
+    },
+    {
+      "path": "apps/mobile/test/campaign/device_laboratories_test.dart",
+      "bytes": 10113,
+      "sha256": "ed08297994e61655aafce948cb7c31227ed79077364cf1c8c275ad986b51c4c2"
+    },
+    {
+      "path": "apps/mobile/test/campaign/echo_theatre_test.dart",
+      "bytes": 17106,
+      "sha256": "1ac5d4794300f00ac8aba38a976a75319b52e7fbfd4ecfd09b42897ea00d5de2"
+    },
+    {
+      "path": "apps/mobile/test/campaign/homeward_light_test.dart",
+      "bytes": 4263,
+      "sha256": "c6190f6f53a7d879312e6df428e51b4209cf84adbe34cc1ed2b2d85c4b9c08dc"
+    },
+    {
+      "path": "apps/mobile/test/campaign/microphone_rhythm_test.dart",
+      "bytes": 6279,
+      "sha256": "3bcd23a98efdc83d34435beb641175f6765094fd0935ddeafa07d111edec0ad2"
+    },
+    {
+      "path": "apps/mobile/test/campaign/north_gardens_test.dart",
+      "bytes": 6867,
+      "sha256": "ad49e6da0a03fedb6c3d02f39c6afb7bcbeaaf9421138d009dcd7f8c29b6d60b"
+    },
+    {
+      "path": "apps/mobile/test/campaign/prism_crossing_test.dart",
+      "bytes": 8042,
+      "sha256": "add640390085d8325a4061750f8b6924bcfc12f180619c451493588e9b85cdfd"
+    },
+    {
+      "path": "apps/mobile/test/campaign/windridge_walk_test.dart",
+      "bytes": 2534,
+      "sha256": "ec463a06b5ef9757adf5506a37dfee3d3d05ef1d4acc0fc7808f9d0350e1f643"
+    },
+    {
+      "path": "apps/mobile/test/fixtures/north-garden-approved-v1.json",
+      "bytes": 30470,
+      "sha256": "38454e5edaae41609ca3e01bd399505849e60e3ffcc1625560125708c5728460"
+    },
+    {
+      "path": "apps/mobile/test/fixtures/prism-crossing-approved-v1.json",
+      "bytes": 27180,
+      "sha256": "a498d527fc15098781a09e32545a320cfa0278ca44625b51262615c00279f034"
+    },
+    {
+      "path": "apps/mobile/test/fixtures/prism-crossing-approved-v2.json",
+      "bytes": 27180,
+      "sha256": "479542ddb4d0c50b1867a92c664b347467e99d85853c2e89f721f029ac73fb10"
+    },
+    {
+      "path": "apps/mobile/test/fixtures/prism-crossing-folding-before-shore.json",
+      "bytes": 15779,
+      "sha256": "ac266408d1ca0cecca34e642d06c16eadc8619eee1edb70b9f2e0eeec71efcce"
+    },
+    {
+      "path": "apps/mobile/test/fixtures/qr/duplicate.png",
+      "bytes": 2696,
+      "sha256": "8d29b311805dd35f93332150e5a1a85df17e619a0a88c189c129db6eb35a1d69"
+    },
+    {
+      "path": "apps/mobile/test/fixtures/qr/external.png",
+      "bytes": 1473,
+      "sha256": "41f2173aabfe2f046f42c20a1adadd044ef1a6801a35bc9fa02b6f8589bea010"
+    },
+    {
+      "path": "apps/mobile/test/fixtures/qr/manifest.json",
+      "bytes": 450,
+      "sha256": "628863b4b8fccba9ab20c884c1340fc88cd54b8215da0e487e5dc369b0a041a2"
+    },
+    {
+      "path": "apps/mobile/test/fixtures/qr/pin.png",
+      "bytes": 892,
+      "sha256": "bc1a2494697693c995fff18f9a665495c2e51a082aff1661c55923c5095a48a9"
+    },
+    {
+      "path": "apps/mobile/test/fixtures/qr/valid.png",
+      "bytes": 1890,
+      "sha256": "8540c9409b33290d842b65e24a3c833b9784c47a265c88b2fe00a4bee74b9045"
+    },
+    {
+      "path": "apps/mobile/test/gameplay/input/equivalent_world_input_test.dart",
+      "bytes": 2773,
+      "sha256": "5cc3ad4dd555489d47aceff2e712f669599c1749872d64d1e1abc737647f67fb"
+    },
+    {
+      "path": "apps/mobile/test/gameplay/input/input_adapters_test.dart",
+      "bytes": 5392,
+      "sha256": "b18e9cc7bcbd5995bc8a6065586dc34e5d8ead15ded063162e68e82166a3989d"
+    },
+    {
+      "path": "apps/mobile/test/gameplay/input/run_replay_test.dart",
+      "bytes": 10134,
+      "sha256": "8cb35ac91454e49c9066fd5ca311132e093276b9a395395d079a444b59412256"
+    },
+    {
+      "path": "apps/mobile/test/gameplay/level_recovery_test.dart",
+      "bytes": 20985,
+      "sha256": "581552c10fb4a670f421060dffdffe8d1cb248888e148bb52f62f08d57b4a14c"
+    },
+    {
+      "path": "apps/web/src/art/decoration-visibility.test.ts",
+      "bytes": 5712,
+      "sha256": "7541a6c7cdb33988b7584e837887dd8c2bc36fee1f7e94937635faee66f289b0"
+    },
+    {
+      "path": "apps/web/src/art/decoration-visibility.ts",
+      "bytes": 3446,
+      "sha256": "80db9855db5df636e69bff88a68ac957c6f449fb7bbd74bcb10e9277efa953ce"
+    },
+    {
+      "path": "apps/web/src/art/paper-atlas.test.ts",
+      "bytes": 1138,
+      "sha256": "56f9b27902224709a246e2ec80c75738677f9e43ddc2214fe3f954ad4b9b2c1e"
+    },
+    {
+      "path": "apps/web/src/art/paper-atlas.ts",
+      "bytes": 4898,
+      "sha256": "3dc208980fb63d58ec2e0d360725a171395e56569278f54f781697c804b2f99f"
+    },
+    {
+      "path": "apps/web/src/art/paper-pack.generated.ts",
+      "bytes": 115840,
+      "sha256": "df573aabfe5c0eb5c59047effefa4cb936b957c5f92f7ecb155a42721ae07cc8"
+    },
+    {
+      "path": "art/audio/README.md",
+      "bytes": 7146,
+      "sha256": "c2fc7a52963efd6eb218fb3153613c812a883bf02daddaaa971e4f93964a408b"
+    },
+    {
+      "path": "art/audio/generate.mjs",
+      "bytes": 7473,
+      "sha256": "d06a9787bcbb64ebb069cb499c67b771cef33123a7dd58ae14c8fb1184bd673c"
+    },
+    {
+      "path": "art/audio/manifest.json",
+      "bytes": 7674,
+      "sha256": "0793cb522e5078ace09efac1c6b4e57bcf2415541df6465e5453f9f34408e74f"
+    },
+    {
+      "path": "art/audio/source.mjs",
+      "bytes": 5321,
+      "sha256": "e593f8046c3ae19284feaf5d8364ceaaf29e85f59df4f7a5cb094c5a22122979"
+    },
+    {
+      "path": "art/paper-theatre/README.md",
+      "bytes": 8498,
+      "sha256": "81013a2eb35c470960cf76d0dc2869bfc2a1f08f09da2efa2cc99714d5831765"
+    },
+    {
+      "path": "art/paper-theatre/pack.json",
+      "bytes": 354602,
+      "sha256": "64bee4a1720fb47bd086459cdddceeda87c12b66d9fec104b2d1ef9fcc928902"
+    },
+    {
+      "path": "art/paper-theatre/source.mjs",
+      "bytes": 14809,
+      "sha256": "7b9a31abf132fc2be3c0fbff7e06056a0418ed6fc529b555a3c99abdfc9e1b56"
+    },
+    {
+      "path": "art/paper-theatre/svg/backdrop.svg",
+      "bytes": 22978,
+      "sha256": "163de8570ecbf238e4356d9e185420f081adb79eda891579864d6bef4ef073e2"
+    },
+    {
+      "path": "art/paper-theatre/svg/badge.svg",
+      "bytes": 2790,
+      "sha256": "f52e17dc884530533572dcb67b5e7ac73c1fcd631506f12af00c12138c581f13"
+    },
+    {
+      "path": "art/paper-theatre/svg/checkpoint-lit.svg",
+      "bytes": 681,
+      "sha256": "2ea148c4c638a66d753cba60de87ee88cad56d5ca144fb9058546fdfbb3f77ce"
+    },
+    {
+      "path": "art/paper-theatre/svg/checkpoint-unlit.svg",
+      "bytes": 681,
+      "sha256": "c44e7057cddde024f2d96113bbfc98586e0193100c24280cb9420372025c93b2"
+    },
+    {
+      "path": "art/paper-theatre/svg/cloud.svg",
+      "bytes": 1739,
+      "sha256": "ca2bf416b687b92db1d4ce91d7be97120c57ecca40cc83a9abc802873745a2fe"
+    },
+    {
+      "path": "art/paper-theatre/svg/compass-bridge-clasp-closed.svg",
+      "bytes": 380,
+      "sha256": "ae3d901c177a84267c62223e2498af58473a23393f4ac1fe52fc6061e89e4ee6"
+    },
+    {
+      "path": "art/paper-theatre/svg/compass-bridge-clasp-open.svg",
+      "bytes": 292,
+      "sha256": "1a8d19f116d6b163001cd977c10160c74448bce57f66d541d1a0b68385f02ef0"
+    },
+    {
+      "path": "art/paper-theatre/svg/compass-bridge-deck.svg",
+      "bytes": 1273,
+      "sha256": "96aaf44fdc6108448719247fa26d36a9b76fc5ca4d8f832ddf5cfb8b40ee9c2b"
+    },
+    {
+      "path": "art/paper-theatre/svg/compass-bridge-hub.svg",
+      "bytes": 362,
+      "sha256": "c42a8ba40892947d8cf92ee9a7c31508aba33a22eedaabf5c88fb3ea6ac13e9e"
+    },
+    {
+      "path": "art/paper-theatre/svg/compass-bridge-needle.svg",
+      "bytes": 378,
+      "sha256": "d2d196c239b733e54ff2266da1c7e09104f130ba3a67d92db267e4ccfab7916c"
+    },
+    {
+      "path": "art/paper-theatre/svg/compass-bridge-ring.svg",
+      "bytes": 23354,
+      "sha256": "b2c2fd8e280c880b8a413dca3597d257a9e4a218581b6aaf3910cae8df3c7fa5"
+    },
+    {
+      "path": "art/paper-theatre/svg/fan.svg",
+      "bytes": 377,
+      "sha256": "f897842069ca7ee307ab638020d4ebf2afa6af45180a5e11143a2a29a1e7e830"
+    },
+    {
+      "path": "art/paper-theatre/svg/gate.svg",
+      "bytes": 662,
+      "sha256": "0e3bb3ba42824bbbd2b6b359eb07d8f7fabd6990f4eb73cb6a4e35deeaa9b1e5"
+    },
+    {
+      "path": "art/paper-theatre/svg/gear.svg",
+      "bytes": 1723,
+      "sha256": "6c9dd37f13d34dacca1a3df06cd2e4a4ebed2984c3c1214f5723210fc1630e01"
+    },
+    {
+      "path": "art/paper-theatre/svg/goal.svg",
+      "bytes": 3634,
+      "sha256": "d9a5bf10942c479d563d74f165cee6c07f2a58361683a17d1a6a632e323e2ab0"
+    },
+    {
+      "path": "art/paper-theatre/svg/grass.svg",
+      "bytes": 383,
+      "sha256": "e937eea681cec0a2d7036f7c19ac4a265313e1b611fc6e77adfb3d4cb06b0073"
+    },
+    {
+      "path": "art/paper-theatre/svg/ledge-0.svg",
+      "bytes": 1616,
+      "sha256": "87157e321c02b76a897cc9f3bed8ed1f86782b843432ccea53caf134ea4e39c6"
+    },
+    {
+      "path": "art/paper-theatre/svg/ledge-1.svg",
+      "bytes": 1554,
+      "sha256": "de72fb05cf41467b587cdeaae91ba7030789654b4f9b8809bff0c315bef6486d"
+    },
+    {
+      "path": "art/paper-theatre/svg/ledge-2.svg",
+      "bytes": 1550,
+      "sha256": "2d81de2ceff80c6b6774fe79c0be5002732feca8e5a5a81cb07bd98294a9fc78"
+    },
+    {
+      "path": "art/paper-theatre/svg/ledge-3.svg",
+      "bytes": 1488,
+      "sha256": "66d88f14f39a1004f7ed335074861a72c2c84f47d68646584db19ab415936ce0"
+    },
+    {
+      "path": "art/paper-theatre/svg/platform-0.svg",
+      "bytes": 1616,
+      "sha256": "e470ad86e67c6cf02e12d3f1f275b9e4ae2903ecde9c1c2487ee3672a7308778"
+    },
+    {
+      "path": "art/paper-theatre/svg/platform-1.svg",
+      "bytes": 1554,
+      "sha256": "c86afd027c820837154e359f9e232c6c1e0db0a31014cef3726514b429a39819"
+    },
+    {
+      "path": "art/paper-theatre/svg/platform-2.svg",
+      "bytes": 1550,
+      "sha256": "0ab36ce3942e2a611f2ca0576607171be0f3e89bc6fa89fa8d74645a6928962f"
+    },
+    {
+      "path": "art/paper-theatre/svg/platform-3.svg",
+      "bytes": 1488,
+      "sha256": "af90568c55ea8b57082cde39bf14d7411432cbbe68c9cd8753331c66a24ced79"
+    },
+    {
+      "path": "art/paper-theatre/svg/sign-ambientBloom.svg",
+      "bytes": 889,
+      "sha256": "11a8d58499b70a541e85632c1a892ba67c3ff4f225d22a2137bbfbbe26eff2f3"
+    },
+    {
+      "path": "art/paper-theatre/svg/sign-colourLens.svg",
+      "bytes": 431,
+      "sha256": "7abb4db9b58dbf8ad2eb8876b1d63f9422c79e4d0d2ad4dbb35b723c409cb272"
+    },
+    {
+      "path": "art/paper-theatre/svg/sign-compassBeacon.svg",
+      "bytes": 295,
+      "sha256": "40b40119085c685037e031f1bee40ed70e36e7fd73cafcd620acc3cce12893d6"
+    },
+    {
+      "path": "art/paper-theatre/svg/sign-compassBridge.svg",
+      "bytes": 360,
+      "sha256": "91cc867a5a71c346883dc58fb8eceb26651bc926c78ed06f39959226fb0ebe65"
+    },
+    {
+      "path": "art/paper-theatre/svg/sign-echoBellows.svg",
+      "bytes": 434,
+      "sha256": "6843361489a56574ef83f32352c6e77f757b57fce43386d43fe315e4c95c5139"
+    },
+    {
+      "path": "art/paper-theatre/svg/sign-pitchBloom.svg",
+      "bytes": 406,
+      "sha256": "66632f9a473dfbc24f7e927ae4eb85cc67ac8f56c998ff3bffde36de61c45785"
+    },
+    {
+      "path": "art/paper-theatre/svg/sign-pressureLift.svg",
+      "bytes": 300,
+      "sha256": "bc3ece7cdce5ac2452bd6220a68f3b7fe7d6f97143d2ae3a18c212d9c51fd600"
+    },
+    {
+      "path": "art/paper-theatre/svg/sign-prismWheel.svg",
+      "bytes": 308,
+      "sha256": "c1f9bc487b7e89a81cc3cab327f4f206a1837b28d691888bb871338979797cec"
+    },
+    {
+      "path": "art/paper-theatre/svg/sign-proximityWard.svg",
+      "bytes": 243,
+      "sha256": "48e9163c66a556845f4238408305f345d279daff742cb6d008ff098502265350"
+    },
+    {
+      "path": "art/paper-theatre/svg/sign-quietCrystal.svg",
+      "bytes": 475,
+      "sha256": "2f2a674308aa56274de47dbde3174884c0e249668290609ad7ebdfa3eb84437f"
+    },
+    {
+      "path": "art/paper-theatre/svg/sign-regionStar.svg",
+      "bytes": 469,
+      "sha256": "018bf886270c4c526c163091de9dfed46da80f63b141c55603ab3ff5ae8765d1"
+    },
+    {
+      "path": "art/paper-theatre/svg/sign-resonanceSwitch.svg",
+      "bytes": 392,
+      "sha256": "257052f3dfb2c97536ad0e6b8d5b11a368d3143bfb4493914268f976cac40b6a"
+    },
+    {
+      "path": "art/paper-theatre/svg/sign-rhythmLock.svg",
+      "bytes": 474,
+      "sha256": "abdc29c66e2c5b288e82b38da94481bf8cceec9174618551e4b54daa9fd81e26"
+    },
+    {
+      "path": "art/paper-theatre/svg/sign-shadowGate.svg",
+      "bytes": 233,
+      "sha256": "f62458089579287f6a8ece33f1feb1a74a4d5bc71d29949fbdb9b3987164b9b0"
+    },
+    {
+      "path": "art/paper-theatre/svg/sign-stabilityBridge.svg",
+      "bytes": 378,
+      "sha256": "75d21313f96a333bf7542b7b6724da511a21193b6eb33d0c2c5673b69a708dfc"
+    },
+    {
+      "path": "art/paper-theatre/svg/solid-0.svg",
+      "bytes": 3528,
+      "sha256": "17d1de97f4c9d5e14ec018fcf4da7389e856c6b26a8b8319816f555e10cbde99"
+    },
+    {
+      "path": "art/paper-theatre/svg/solid-1.svg",
+      "bytes": 3190,
+      "sha256": "3a120ae9851dde9227852368570b8bcf48dea8360b48afa4ce9fd4f36b1373ae"
+    },
+    {
+      "path": "art/paper-theatre/svg/solid-10.svg",
+      "bytes": 3308,
+      "sha256": "8dec991c07d4ff6d74095f2b77b18bef9fcf72b9ad65a1dd0f4b66865c596159"
+    },
+    {
+      "path": "art/paper-theatre/svg/solid-11.svg",
+      "bytes": 2970,
+      "sha256": "e21a4ff41a511fdde8825d6491d3dad48f656644752bc0299369dc3f234ec550"
+    },
+    {
+      "path": "art/paper-theatre/svg/solid-12.svg",
+      "bytes": 3201,
+      "sha256": "119fe07c5aa31f1889cd5dd78134813bb71e2af1bba791f8098a87099df2b1b3"
+    },
+    {
+      "path": "art/paper-theatre/svg/solid-13.svg",
+      "bytes": 2863,
+      "sha256": "2dda49266a4e78dca4cb21db9dd9a81babb9f8a534373568de8561c1125b51e8"
+    },
+    {
+      "path": "art/paper-theatre/svg/solid-14.svg",
+      "bytes": 3133,
+      "sha256": "4e264a10c71e8c45a67e3a8cce6d5c0db79847317611cd56e35cec79ff664c32"
+    },
+    {
+      "path": "art/paper-theatre/svg/solid-15.svg",
+      "bytes": 2795,
+      "sha256": "f1354e0f92b1fe16dbda1230845877497e2bcbeaa0154b3962fd3ed81100d406"
+    },
+    {
+      "path": "art/paper-theatre/svg/solid-2.svg",
+      "bytes": 3460,
+      "sha256": "d6a3700855ebf7ac9e086acc9a7f4ee0ed9fda7c0f3a3c6aaa873f3f4c38dcf1"
+    },
+    {
+      "path": "art/paper-theatre/svg/solid-3.svg",
+      "bytes": 3122,
+      "sha256": "dfeaac757711c510959bbd6e5095b35bd9c742ecd703431a9fbbfcbbb188f239"
+    },
+    {
+      "path": "art/paper-theatre/svg/solid-4.svg",
+      "bytes": 3353,
+      "sha256": "ff8dbe638c9f6d62a3343d61e93b27b8d7d01847728187029df8ce8c532de8f0"
+    },
+    {
+      "path": "art/paper-theatre/svg/solid-5.svg",
+      "bytes": 3015,
+      "sha256": "37cf3372e9ffb8f74f3e3a76e091c649970ba8fe18c974dd6d5fd8a49c04ed8d"
+    },
+    {
+      "path": "art/paper-theatre/svg/solid-6.svg",
+      "bytes": 3285,
+      "sha256": "b9adc8e16b08e4f3f6044b2bd84ce57fa9cbac1fefe8fcb3ac4ce9a71b4af495"
+    },
+    {
+      "path": "art/paper-theatre/svg/solid-7.svg",
+      "bytes": 2947,
+      "sha256": "65eda144c962bf38642f3c3fe1a42b7cc1ee8668d3ee724fd43817a0d5d8c7f3"
+    },
+    {
+      "path": "art/paper-theatre/svg/solid-8.svg",
+      "bytes": 3376,
+      "sha256": "99c5e8c7fc7a7d03f40f821bab6d50f82f0b99324c59fe9c04518c677d400622"
+    },
+    {
+      "path": "art/paper-theatre/svg/solid-9.svg",
+      "bytes": 3038,
+      "sha256": "df033b6678720193d5475d8e107149579864504ef3f7f87f07c1996e6ad68dee"
+    },
+    {
+      "path": "art/paper-theatre/svg/spike-backing.svg",
+      "bytes": 489,
+      "sha256": "9fa8df906b6db9242c512e71c47423e2c9f92baea67b0567fdd1f23a8b7df5ee"
+    },
+    {
+      "path": "art/paper-theatre/svg/spike.svg",
+      "bytes": 895,
+      "sha256": "8479358426d553b95abf346c4afb422c94707d93509dda67c8225297b4d3f602"
+    },
+    {
+      "path": "art/paper-theatre/svg/star.svg",
+      "bytes": 314,
+      "sha256": "3b10583b7519c8e1b5180bc34532561e2cf68860c02a99a06990950bc094da99"
+    },
+    {
+      "path": "art/paper-theatre/svg/traveller-death-0.svg",
+      "bytes": 441,
+      "sha256": "9548a512058bbaba66f4be5fc333bfa279c2677c4fe90096a65dd1aa4a6e54a7"
+    },
+    {
+      "path": "art/paper-theatre/svg/traveller-death-1.svg",
+      "bytes": 440,
+      "sha256": "6397f76f0110cab1c7006f7959c0121bfeaaff932bd07c2898f6f39fec9fc578"
+    },
+    {
+      "path": "art/paper-theatre/svg/traveller-death-2.svg",
+      "bytes": 439,
+      "sha256": "af1ef05bef2c749983cecb5383d30af9a64220e0a1fee1821cba4cf263234f36"
+    },
+    {
+      "path": "art/paper-theatre/svg/traveller-fall-0.svg",
+      "bytes": 1520,
+      "sha256": "55d131b7965bbcfa3786845ace30a1cb9ec213f5cf3eea9b3918add8d51a5d8c"
+    },
+    {
+      "path": "art/paper-theatre/svg/traveller-finish-0.svg",
+      "bytes": 1757,
+      "sha256": "cf900249140fff6c94debdc14144229361f22809c819aa04bb585e9bb93c7d77"
+    },
+    {
+      "path": "art/paper-theatre/svg/traveller-finish-1.svg",
+      "bytes": 1755,
+      "sha256": "1648706e038a46ba31d5bd0f7dc99ee3d31b7c09369a3fef99015b08db756fa3"
+    },
+    {
+      "path": "art/paper-theatre/svg/traveller-finish-2.svg",
+      "bytes": 1755,
+      "sha256": "b2809a3f74544a0b1fc3b31d381a4ac932af68cb3db7428adc80104522476d29"
+    },
+    {
+      "path": "art/paper-theatre/svg/traveller-idle-0.svg",
+      "bytes": 1457,
+      "sha256": "3e4c7c48c605cc4ab77b5b6d21a6b4f44399fe56bcb1b97967ae0321fe355307"
+    },
+    {
+      "path": "art/paper-theatre/svg/traveller-idle-1.svg",
+      "bytes": 1469,
+      "sha256": "6cae4033d6d777bef72c70e67c5cc6da4f1dfafcd342daac84bd07e26cad6508"
+    },
+    {
+      "path": "art/paper-theatre/svg/traveller-jump-0.svg",
+      "bytes": 1520,
+      "sha256": "55d131b7965bbcfa3786845ace30a1cb9ec213f5cf3eea9b3918add8d51a5d8c"
+    },
+    {
+      "path": "art/paper-theatre/svg/traveller-landing-0.svg",
+      "bytes": 1461,
+      "sha256": "24822257cbe1cf0895130d161d10ac6353d60c976211c127470afff19f9698c4"
+    },
+    {
+      "path": "art/paper-theatre/svg/traveller-landing-1.svg",
+      "bytes": 1458,
+      "sha256": "83d546cb569064156fca193727009d3179124584ca0f59cc62b3b432a2224745"
+    },
+    {
+      "path": "art/paper-theatre/svg/traveller-run-0.svg",
+      "bytes": 1469,
+      "sha256": "56639fdb6fdc7c60d804cb95dcc86b6b48ed5f04f5c763cacc6fd7ce545f9264"
+    },
+    {
+      "path": "art/paper-theatre/svg/traveller-run-1.svg",
+      "bytes": 1482,
+      "sha256": "a54955e38027877099c9bfab2606021fb3c8b725a0f4d47f77e8afd4dad8514e"
+    },
+    {
+      "path": "art/paper-theatre/svg/traveller-run-2.svg",
+      "bytes": 1482,
+      "sha256": "0a2e7836581fe5a92120f36c900e829bac45c8372decf20463f077bd0ab49740"
+    },
+    {
+      "path": "art/paper-theatre/svg/traveller-run-3.svg",
+      "bytes": 1469,
+      "sha256": "394510bb8c94b99eab00a6525a4e641cac51c84b3ab0697c8d11ea031ce9a57a"
+    },
+    {
+      "path": "art/paper-theatre/svg/traveller-run-4.svg",
+      "bytes": 1483,
+      "sha256": "4f064daeccdd8b4582e57185f3189a4a913ebf462da13cd99b70bb4a5ce13d1d"
+    },
+    {
+      "path": "art/paper-theatre/svg/traveller-run-5.svg",
+      "bytes": 1483,
+      "sha256": "1881f57a86da51f442778b58bb2e87a6e6fadf66ca4040d2025b205c202bc5e0"
+    },
+    {
+      "path": "art/paper-theatre/svg/wind-right.svg",
+      "bytes": 320,
+      "sha256": "645f206f92e23ab1957af02ab6f6ce055afbf42fa6f56e10bc4d978ca78da867"
+    },
+    {
+      "path": "art/paper-theatre/svg/wind-up.svg",
+      "bytes": 320,
+      "sha256": "b88805ed6912bc640d7e86f701fce83c48d0db676db3698ec2afc53935884d36"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 292179,
+      "sha256": "a458c4a7975c17163fec517b0c4d408d0bd0cd505f913524317412231642b309"
+    },
+    {
+      "path": "packages/contracts/fixtures/playtests/v1.json",
+      "bytes": 12959,
+      "sha256": "4e16210443ca94111d09a5a2719f3d3ab359ff51e04f4feb65f42340bbbd0c35"
+    },
+    {
+      "path": "packages/contracts/fixtures/playtests/v2.json",
+      "bytes": 379654,
+      "sha256": "a76efe53b276d61a461df465c1013cbb4f46bed3d757fcae4a507ed274f01077"
+    },
+    {
+      "path": "packages/contracts/fixtures/public-play/v1.json",
+      "bytes": 24277,
+      "sha256": "9314ce3ab288d1a61b24f70f62389f970ea7adcc9302290bb47d789524b53def"
+    },
+    {
+      "path": "packages/contracts/fixtures/public-play/v2.json",
+      "bytes": 684587,
+      "sha256": "e956e3747ecf2f916933890aa5ba1d5ff2af8c29075fef1d8ba453c429066518"
+    },
+    {
+      "path": "packages/contracts/fixtures/v1/invalid.json",
+      "bytes": 61389,
+      "sha256": "65fcd381b26f1fde74845afcb084c5d5cd097bef4ef3c6a35888f85f6cdbda6d"
+    },
+    {
+      "path": "packages/contracts/fixtures/v1/starter.json",
+      "bytes": 15024,
+      "sha256": "e142132dfebb95f0e22fab171588b0ef259842c9041de90e42030466561170d3"
+    },
+    {
+      "path": "packages/contracts/fixtures/v2/canonical.json",
+      "bytes": 543,
+      "sha256": "7570587063beef413a0039c020d35fb41d0b3e3e41ca34d007748f85303ada82"
+    },
+    {
+      "path": "packages/contracts/fixtures/v2/catalogue.json",
+      "bytes": 334222,
+      "sha256": "09553b79610318282966848b079b5ed1839d9026bf7c8ab4b295fb995d50f805"
+    },
+    {
+      "path": "packages/contracts/fixtures/v2/compass-bridge.json",
+      "bytes": 335106,
+      "sha256": "c481e8f02858e486c7f90db23443f54c702e55b41e1ea10ffa2d9340fae9b372"
+    },
+    {
+      "path": "packages/contracts/fixtures/v2/components.json",
+      "bytes": 22164,
+      "sha256": "27a389da4243a5c7b378503bfac49ad40c0f50243538615d36c070e51eae775e"
+    },
+    {
+      "path": "packages/contracts/fixtures/v2/folding-bridge.json",
+      "bytes": 335074,
+      "sha256": "9d10b842fb5ec4b101dc01c45c6c6fe48e6d0606b15fe7f41448be18cdbc5c0a"
+    },
+    {
+      "path": "packages/contracts/fixtures/v2/invalid.json",
+      "bytes": 1481,
+      "sha256": "9c914cc3598e7ce1734374ccd3fe032a6adc81fe5d3b8f9621872bab214077aa"
+    },
+    {
+      "path": "packages/contracts/fixtures/v2/travelling-invalid.json",
+      "bytes": 8081,
+      "sha256": "93974c960ecf50ca3123a3024d72f7bd5f0d25af3123677183ca48e950124d75"
+    },
+    {
+      "path": "packages/contracts/fixtures/v2/travelling-mechanisms.json",
+      "bytes": 336846,
+      "sha256": "f7655ca9c14a70d89d3c6720be5178148b8c9e72d1fcb31acf0d8030440494e6"
+    },
+    {
+      "path": "packages/contracts/schema/component-catalogue.json",
+      "bytes": 27583,
+      "sha256": "0bb81284df28a114c6436e31f07cd360fedf0f07eb0db12bd6289ad562907506"
+    },
+    {
+      "path": "packages/contracts/schema/level-v1.schema.json",
+      "bytes": 2518,
+      "sha256": "c915b26d36e67be445d5c9dbc2b97daa3cb1e55600130a7dd882e7f9d8c68fca"
+    },
+    {
+      "path": "packages/contracts/schema/level-v2.schema.json",
+      "bytes": 103808,
+      "sha256": "a0606b690fcb91f4695fdee0b5f49cf9ffe635da58ce12761f22f4b2032546fb"
+    },
+    {
+      "path": "packages/contracts/src/canonical-json.ts",
+      "bytes": 2395,
+      "sha256": "0f9ba0ae67cdc9202f72416931964ec4abd37ef8992384dae92e1ec548132f68"
+    },
+    {
+      "path": "packages/contracts/src/catalogue.ts",
+      "bytes": 12481,
+      "sha256": "1ad1e07752f6eefa37f6b33116f925a8d29312385f79b1838309ac9db7a59699"
+    },
+    {
+      "path": "packages/contracts/src/index.ts",
+      "bytes": 404,
+      "sha256": "2abe80419a8f2b992d3fef2c18693c17b0c2c30a78ba691c32160debf688cdc1"
+    },
+    {
+      "path": "packages/contracts/src/level-v1.ts",
+      "bytes": 5533,
+      "sha256": "c0ad856891a9aa88ce1563ad44d4645b0c9e6cee2b3f6438e4bd56745281655d"
+    },
+    {
+      "path": "packages/contracts/src/level-v2.ts",
+      "bytes": 22036,
+      "sha256": "c74a062c1e84bf5a984cb9d6641f863859158194ba2aeae2c2ecace52937c949"
+    },
+    {
+      "path": "packages/contracts/src/playtest.ts",
+      "bytes": 9221,
+      "sha256": "fb32cbeeb3c169b7e6ecd31a18e56d531e524d089be58b5ae28b9d8a8f893d30"
+    },
+    {
+      "path": "packages/contracts/src/public-play.ts",
+      "bytes": 7549,
+      "sha256": "dfd63156c01bf941dac244b9b05dcfcca998e0fa08b7f8bc797bf6b476f2cc85"
+    },
+    {
+      "path": "packages/contracts/src/publication.ts",
+      "bytes": 2681,
+      "sha256": "0767aa223c57564e54a6a4900488c47fe1d9b7c264a948256abb1b255e1a007c"
+    }
+  ],
+  "p1Assets": [
+    {
+      "id": "K02",
+      "imageFile": "images/k02-cave-lighting-v1.png",
+      "sha256": "7e06f05b66ef1f79f4432fbd9ffcbcb45ee38f7d69c7459cf01ab70d9660d8f5"
+    },
+    {
+      "id": "K01",
+      "imageFile": "images/k01-pasture-entrance-v1.png",
+      "sha256": "1e093bbd9064a8dc991194a2e9d46d14442bf5fe3bb56c97a93f42975b49d107"
+    },
+    {
+      "id": "C01-A",
+      "imageFile": "images/c01-a-traveller-v1.png",
+      "sha256": "1813ac3b19088a8d07df7a461627fbf7c96c0ebc0ec4a6beb4a121e705e476d4"
+    },
+    {
+      "id": "C01-B",
+      "imageFile": "images/c01-b-new-explorer-v1.png",
+      "sha256": "96f291bc41ccd3f69ccb67bdf978a6df9e4b49b9418a056e8602fe4df312a964"
+    },
+    {
+      "id": "B01",
+      "imageFile": "images/b01-ferry-guide-v1.png",
+      "sha256": "7c4bd043e501b77be1e95716c338cd434b53c730298ffd61817f27fccfcb5954"
+    },
+    {
+      "id": "K03",
+      "imageFile": "images/k03-glowworm-hall-v1.png",
+      "sha256": "62bd851a04c0890729394cb7ce07127eb562b61978022fc79031daf95d9b2740"
+    },
+    {
+      "id": "K01-v2",
+      "imageFile": "images/k01-pasture-entrance-v2.png",
+      "sha256": "8386d69b6b5aeaa1026baebf56f177145a95d89940be85e22e4af16f5e8cd91b"
+    },
+    {
+      "id": "M01",
+      "imageFile": "images/m01-material-studies-v1.png",
+      "sha256": "b1e8e9e662613eb3fa27aaf8d92f377931992aaaed6ce1c6c451c0d52f6c6f1c"
+    },
+    {
+      "id": "H01",
+      "imageFile": "images/h01-mechanisms-hazards-v1.png",
+      "sha256": "b5c8a94c3c682f301ee1d150b37ce17aab55c0abe64842a6ab4d6ba0eeb3c599"
+    },
+    {
+      "id": "D01",
+      "imageFile": "images/d01-failure-effects-v1.png",
+      "sha256": "702f4604c4dfb230748db15e522e38d3116bc2c8c89c03f7a82300b369dbb1b0"
+    },
+    {
+      "id": "K01-v3",
+      "imageFile": "images/k01-pasture-entrance-v3.png",
+      "sha256": "5f2c57c02e5966a1acc61415b21447f8032f710cf9203f8223babd017fa82ced"
+    },
+    {
+      "id": "H01-v2",
+      "imageFile": "images/h01-mechanisms-hazards-v2.png",
+      "sha256": "8909e7bd267d7f9d362c4634e09b8763a021444e40e3af95fdb6e4aab084017e"
+    },
+    {
+      "id": "H01-v3",
+      "imageFile": "images/h01-mechanisms-hazards-v3.png",
+      "sha256": "4d5d479ee2601989e225214602b7cf934a6b13c8a1cacb8270a8b56132dd8e4c"
+    }
+  ],
+  "reservedIdentity": {
+    "stageId": "glowworm-cavern",
+    "chapter": 5,
+    "number": 1,
+    "workingTitle": "5-1 · Glowworm Cavern",
+    "workingTitleZh": "5-1 · 萤光洞窟",
+    "implementationState": "documentation reservation only; not registered in campaign or runtime"
+  }
+}

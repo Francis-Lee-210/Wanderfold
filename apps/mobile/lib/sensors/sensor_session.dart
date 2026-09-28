@@ -18,6 +18,7 @@ class SensorSession extends ChangeNotifier {
     this.motionSensitivity = 100,
     this.rotationRangeDegrees = 25,
     int Function()? clockUs,
+    this.featuresFactory,
   }) : _clock = clockUs ?? _monotonicClock() {
     if (motionSensitivity < 50 || motionSensitivity > 200) {
       throw ArgumentError.value(motionSensitivity, 'motionSensitivity');
@@ -54,6 +55,9 @@ class SensorSession extends ChangeNotifier {
   final int motionSensitivity;
   final double rotationRangeDegrees;
   final int Function() _clock;
+
+  /// Optional isolated experiments. Defaults preserve campaign feature semantics.
+  final SensorFeatures Function(Set<ChannelSource>)? featuresFactory;
   late final StreamSubscription<Object> _subscription;
   Future<void> _operation = Future.value();
   SensorFeatures _features = SensorFeatures([]);
@@ -118,11 +122,13 @@ class SensorSession extends ChangeNotifier {
     _offsetUs = null;
     _pending.clear();
     _denied.clear();
-    _features = SensorFeatures(
-      selected,
-      motionSensitivity: motionSensitivity,
-      rotationRangeDegrees: rotationRangeDegrees,
-    );
+    _features =
+        featuresFactory?.call(selected) ??
+        SensorFeatures(
+          selected,
+          motionSensitivity: motionSensitivity,
+          rotationRangeDegrees: rotationRangeDegrees,
+        );
     clearInput();
     message = 'Starting selected sources…';
     notifyListeners();

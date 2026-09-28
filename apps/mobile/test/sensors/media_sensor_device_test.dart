@@ -185,6 +185,8 @@ void main() {
       expect(recorder.config!.sampleRate, 16000);
       expect(recorder.config!.numChannels, 1);
       expect(recorder.config!.autoGain, false);
+      expect(recorder.config!.echoCancel, false);
+      expect(recorder.config!.noiseSuppress, false);
       native.time = 100000;
       final bytes = ByteData(1600);
       for (var i = 0; i < 800; i++) {
@@ -203,6 +205,19 @@ void main() {
       expect(reading.values[3], greaterThan(0.95));
     },
   );
+  test('P2 processing is opt-in and keeps PCM derived-only capture', () async {
+    final experimental = MediaSensorDevice(
+      native: FixtureNative(),
+      experimentalEchoCancellation: true,
+      recorderFactory: () => recorder,
+    );
+    await experimental.start({SensorFamily.microphone}, 1);
+    expect(recorder.config!.echoCancel, true);
+    expect(recorder.config!.noiseSuppress, true);
+    expect(recorder.config!.autoGain, false);
+    expect(recorder.config!.encoder, AudioEncoder.pcm16bits);
+    await experimental.dispose();
+  });
   test(
     'stop immediately disposes a recorder whose startup is still pending',
     () async {

@@ -1,0 +1,290 @@
+import 'dart:math' as math;
+
+import 'package:swaybound_sensors/swaybound_sensors.dart';
+
+import '../../levels/component_catalogue.dart';
+import '../../sensors/sensor_features.dart';
+
+/// Water-envelope-v2, validated in the P2 native trial. This is an onset
+/// detector, not speech recognition. Older campaign stages keep their detector.
+class CavernSoundFeatures extends SensorFeatures {
+  CavernSoundFeatures(
+    super.sources, {
+    super.motionSensitivity,
+    super.rotationRangeDegrees = 180,
+  });
+  final tilt = CavernTiltDetector();
+  final sound = CavernSoundDetector();
+
+  @override
+  List<SensorSignal> ingest(SensorReading reading) {
+    if (reading.kind == SensorReadingKind.audioFeatures) {
+      return sound
+          .ingest(reading)
+          .where((s) => sources.contains(s.source))
+          .toList();
+    }
+    final signals = super.ingest(reading);
+    if (signals.isEmpty) return signals;
+    if (reading.kind != SensorReadingKind.gravity ||
+        !sources.contains(ChannelSource.tiltX)) {
+      return signals;
+    }
+    return [
+      for (final s in signals)
+        if (s.source != ChannelSource.tiltX) s,
+      tilt.ingest(reading, motionSensitivity),
+    ];
+  }
+
+  @override
+  void reset() {
+    super.reset();
+    sound.reset();
+    tilt.reset();
+  }
+}
+
+/// Lateral gravity stays well-conditioned when the phone is nearly upright.
+/// atan2(x, -z) cannot define roll there: both arguments approach zero.
+class CavernTiltDetector {
+  int? _orientation, _first, _last;
+  double? _neutral, _candidate;
+  double _sum = 0;
+  int _count = 0;
+  void reset() {
+    _orientation = _first = _last = null;
+    _neutral = _candidate = null;
+    _sum = 0;
+    _count = 0;
+  }
+
+  SensorSignal ingest(SensorReading r, int sensitivity) {
+    if (_orientation != r.quarterTurns ||
+        (_last != null && r.timestampUs - _last! > 500000)) {
+      reset();
+    }
+    _orientation = r.quarterTurns;
+    _last = r.timestampUs;
+    final g = r.values;
+    final norm = math.sqrt(g.fold<double>(0, (a, b) => a + b * b));
+    final valid = norm >= .7 && norm <= 1.3 && r.quality >= 500;
+    final lateral = switch (r.quarterTurns) {
+      1 => g[1],
+      2 => -g[0],
+      3 => -g[1],
+      _ => g[0],
+    };
+    final angle = valid ? math.asin((lateral / norm).clamp(-1.0, 1.0)) : 0.0;
+    if (!valid) {
+      _neutral = _candidate = null;
+      _first = null;
+      _sum = 0;
+      _count = 0;
+    }
+    if (valid && _neutral == null) {
+      if (_candidate == null || (angle - _candidate!).abs() > .035) {
+        _first = r.timestampUs;
+        _candidate = angle;
+        _sum = 0;
+        _count = 0;
+      }
+      _sum += angle;
+      _count++;
+      if (_count >= 20 && r.timestampUs - _first! >= 600000) {
+        _neutral = _sum / _count;
+      }
+    }
+    final degrees = _neutral == null
+        ? 0.0
+        : (angle - _neutral!) * 180 / math.pi;
+    final value =
+        (math.max(0, degrees.abs() - 3) *
+                sensitivity /
+                1200 *
+                degrees.sign *
+                1000)
+            .round()
+            .clamp(-1000, 1000);
+    return SensorSignal(
+      ChannelSource.tiltX,
+      value,
+      r.timestampUs,
+      quality: valid && _neutral != null ? r.quality : 0,
+      state: !valid
+          ? SensorSignalState.degraded
+          : _neutral == null
+          ? SensorSignalState.calibrating
+          : SensorSignalState.ready,
+      reason: !valid
+          ? 'Hold the phone still to recenter.'
+          : _neutral == null
+          ? 'Hold a comfortable pose for 0.6 seconds.'
+          : '',
+    );
+  }
+}
+
+class CavernSoundDetector {
+  static const calibrationUs = 2000000;
+  static const minimumRms = .004;
+  final _calibration = <double>[];
+  int? _first, _last, _candidate, _quietSince;
+  int _lastPulse = -1000000;
+  int _candidateSamples = 0;
+  double? _threshold;
+  double _rearm = 0;
+  bool _armed = false;
+
+  double? get threshold => _threshold;
+  void reset() {
+    _calibration.clear();
+    _first = _last = _candidate = _quietSince = null;
+    _lastPulse = -1000000;
+    _candidateSamples = 0;
+    _threshold = null;
+    _rearm = 0;
+    _armed = false;
+  }
+
+  /// Values are PCM-derived RMS/clipping, never retained audio buffers.
+  List<SensorSignal> ingest(SensorReading r) {
+    if (_last != null && r.timestampUs <= _last!) return const [];
+    final gap = _last == null ? 0 : r.timestampUs - _last!;
+    if (gap > 500000) reset();
+    if (gap > 100000) {
+      _candidate = null;
+      _candidateSamples = 0;
+      _quietSince = null;
+    }
+    _last = r.timestampUs;
+    final rms = r.values[0], clipped = r.values[1];
+    final level = (rms / (_threshold ?? minimumRms) * 500).round().clamp(
+      0,
+      1000,
+    );
+    List<SensorSignal> signals({
+      bool pulse = false,
+      SensorSignalState state = SensorSignalState.ready,
+      String reason = '',
+      SensorSignalIssue? issue,
+      int? remaining,
+    }) => [
+      SensorSignal(
+        ChannelSource.audioLevel,
+        level,
+        r.timestampUs,
+        state: state,
+        quality: state == SensorSignalState.ready ? r.quality : 0,
+        reason: reason,
+        issue: issue,
+        calibrationRemainingMs: remaining,
+      ),
+      SensorSignal(
+        ChannelSource.audioPulse,
+        pulse ? 1 : 0,
+        r.timestampUs,
+        state: state,
+        quality: state == SensorSignalState.ready ? r.quality : 0,
+        reason: reason,
+        issue: issue,
+        calibrationPhase: _threshold == null
+            ? SensorCalibrationPhase.audioNoiseFloor
+            : null,
+        calibrationRemainingMs: remaining,
+      ),
+    ];
+    if (r.quality < 500 || clipped >= .02) {
+      // One loud/clipped window must not erase an already measured background.
+      _candidate = null;
+      _candidateSamples = 0;
+      _quietSince = null;
+      _armed = false;
+      if (_threshold == null) {
+        _calibration.clear();
+        _first = null;
+      }
+      return signals(
+        state: SensorSignalState.degraded,
+        reason: clipped >= .02
+            ? 'Clipped input: use a softer short sound.'
+            : 'Low-quality input: wait for fresh samples.',
+        issue: clipped >= .02
+            ? SensorSignalIssue.audioClipped
+            : SensorSignalIssue.audioMissing,
+      );
+    }
+    if (_threshold == null) {
+      if (rms > .1) {
+        _calibration.clear();
+        _first = null;
+        return signals(
+          state: SensorSignalState.degraded,
+          reason: 'Background too loud for calibration. Lower playback volume and restart.',
+          issue: SensorSignalIssue.audioTooNoisy,
+        );
+      }
+      _first ??= r.timestampUs;
+      _calibration.add(rms);
+      if (_calibration.length > 256) _calibration.removeAt(0);
+      final remaining = math.max(0, calibrationUs - (r.timestampUs - _first!));
+      if (remaining > 0 || _calibration.length < 40) {
+        return signals(
+          state: SensorSignalState.calibrating,
+          reason:
+              'Stay quiet for ${((remaining + 999999) ~/ 1000000)} s. Listening to the cave.',
+          remaining: (remaining / 1000).ceil(),
+        );
+      }
+      final sorted = [..._calibration]..sort();
+      final upperBackground = sorted[((sorted.length - 1) * .90).round()];
+      // Learn both steady flow and the strongest drip heard during calibration.
+      _threshold = math.max(
+        minimumRms,
+        math.max(upperBackground * 4, sorted.last * 1.8),
+      );
+      _rearm = _threshold! * .5;
+      _calibration.clear();
+      _armed = true;
+      return signals(reason: 'Calibrated with water; make a short sound.');
+    }
+    if (rms <= _rearm) {
+      _candidate = null;
+      _candidateSamples = 0;
+      _quietSince ??= r.timestampUs;
+      if (r.timestampUs - _quietSince! >= 150000) _armed = true;
+      return signals(
+        reason: rms < 1 / 32768
+            ? 'Silent input buffers; waiting for sound.'
+            : 'Ready for a short sound.',
+      );
+    }
+    _quietSince = null;
+    if (rms < _threshold! || !_armed) {
+      _candidate = null;
+      _candidateSamples = 0;
+      return signals(
+        reason: _armed
+            ? 'Below trigger threshold.'
+            : 'Let the sound fall before repeating.',
+      );
+    }
+    _candidate ??= r.timestampUs;
+    _candidateSamples++;
+    // Each derived window is 50 ms. Require two fresh windows (~100 ms of
+    // sound), not repeated reads of one sample or a single leaking drip peak.
+    final sustained =
+        _candidateSamples >= 2 && r.timestampUs - _candidate! >= 45000;
+    final pulse = sustained && r.timestampUs - _lastPulse >= 450000;
+    if (sustained) {
+      _candidate = null;
+      _candidateSamples = 0;
+      _armed = false;
+      if (pulse) _lastPulse = r.timestampUs;
+    }
+    return signals(
+      pulse: pulse,
+      reason: pulse ? 'Short sound accepted.' : 'Confirming short sound.',
+    );
+  }
+}

@@ -1108,6 +1108,259 @@
         "active": "held"
       }
     },
+    "slope": {
+      "version": 1,
+      "supportedVersions": [1],
+      "label": "Limestone slope",
+      "category": "journey",
+      "visualId": "component.slope",
+      "width": [2,32,8],
+      "height": [1,16,3],
+      "occupancy": "exclusive",
+      "terrain": "empty",
+      "track": "none",
+      "sources": [],
+      "parameters": {
+        "risesRight": {
+          "type": "boolean",
+          "label": "Rise toward right",
+          "default": true
+        }
+      },
+      "inputs": {},
+      "outputs": {}
+    },
+    "slideZone": {
+      "version": 1,
+      "supportedVersions": [1],
+      "label": "Tilt slide reach",
+      "category": "journey",
+      "visualId": "component.slideZone",
+      "width": [2,128,12],
+      "height": [1,64,8],
+      "occupancy": "region",
+      "terrain": "any",
+      "track": "none",
+      "sources": ["tiltX"],
+      "parameters": {
+        "speed": {
+          "type": "integer",
+          "label": "Slide speed",
+          "min": 240,
+          "max": 520,
+          "default": 360,
+          "unit": "px/s"
+        }
+      },
+      "inputs": {},
+      "outputs": {}
+    },
+    "headlamp": {
+      "version": 1,
+      "supportedVersions": [1],
+      "label": "Sound headlamp reach",
+      "category": "journey",
+      "visualId": "component.headlamp",
+      "width": [2,128,32],
+      "height": [1,64,18],
+      "occupancy": "region",
+      "terrain": "any",
+      "track": "none",
+      "sources": ["audioPulse"],
+      "parameters": {
+        "durationMs": {
+          "type": "integer",
+          "label": "Lamp duration",
+          "min": 3000,
+          "max": 30000,
+          "default": 18000,
+          "unit": "ms"
+        },
+        "radius": {
+          "type": "integer",
+          "label": "Short lamp reach",
+          "min": 64,
+          "max": 240,
+          "default": 160,
+          "unit": "px"
+        }
+      },
+      "inputs": {},
+      "outputs": {}
+    },
+    "lightSwarm": {
+      "version": 1,
+      "supportedVersions": [1],
+      "label": "Guiding light colony",
+      "category": "journey",
+      "visualId": "component.lightSwarm",
+      "width": [1,4,2],
+      "height": [1,4,2],
+      "occupancy": "region",
+      "terrain": "any",
+      "track": "none",
+      "sources": ["audioPulse"],
+      "parameters": {
+        "travel": {
+          "type": "integer",
+          "label": "Flight to right",
+          "min": 32,
+          "max": 960,
+          "default": 480,
+          "unit": "px"
+        },
+        "durationMs": {
+          "type": "integer",
+          "label": "Light hold",
+          "min": 10000,
+          "max": 60000,
+          "default": 35000,
+          "unit": "ms"
+        },
+        "radius": {
+          "type": "integer",
+          "label": "Light reach",
+          "min": 160,
+          "max": 480,
+          "default": 320,
+          "unit": "px"
+        }
+      },
+      "inputs": {},
+      "outputs": {}
+    },
+    "glowThread": {
+      "version": 1,
+      "supportedVersions": [1],
+      "label": "Glowworm feeding thread",
+      "category": "hazard",
+      "visualId": "component.glowThread",
+      "width": [1,1,1],
+      "height": [1,24,4],
+      "occupancy": "region",
+      "terrain": "any",
+      "track": "none",
+      "sources": [],
+      "parameters": {
+        "inset": {
+          "type": "integer",
+          "label": "Thread inset from top",
+          "min": 0,
+          "max": 24,
+          "default": 0,
+          "unit": "px"
+        },
+        "clearance": {
+          "type": "integer",
+          "label": "Shorten thread tip",
+          "min": 0,
+          "max": 31,
+          "default": 0,
+          "unit": "px"
+        }
+      },
+      "inputs": {},
+      "outputs": {}
+    },
+    "sideCurrent": {
+      "version": 1,
+      "supportedVersions": [1],
+      "label": "Intermittent rock current",
+      "category": "hazard",
+      "visualId": "component.sideCurrent",
+      "width": [2,24,6],
+      "height": [1,8,2],
+      "occupancy": "region",
+      "terrain": "any",
+      "track": "none",
+      "sources": [],
+      "parameters": {
+        "force": {
+          "type": "integer",
+          "label": "Push right",
+          "min": 200,
+          "max": 2000,
+          "default": 1200,
+          "unit": "px/s²"
+        },
+        "periodMs": {
+          "type": "integer",
+          "label": "Water cycle",
+          "min": 3000,
+          "max": 12000,
+          "default": 6000,
+          "unit": "ms"
+        }
+      },
+      "inputs": {},
+      "outputs": {}
+    },
+    "crumblingLedge": {
+      "version": 1,
+      "supportedVersions": [1],
+      "label": "Cracking limestone ledge",
+      "category": "hazard",
+      "visualId": "component.crumblingLedge",
+      "width": [1,12,3],
+      "height": [1,1,1],
+      "occupancy": "exclusive",
+      "terrain": "empty",
+      "track": "none",
+      "sources": [],
+      "parameters": {
+        "warningMs": {
+          "type": "integer",
+          "label": "Cracking warning",
+          "min": 500,
+          "max": 3000,
+          "default": 1200,
+          "unit": "ms"
+        }
+      },
+      "inputs": {},
+      "outputs": {}
+    },
+    "lowArch": {
+      "version": 1,
+      "supportedVersions": [1],
+      "label": "Low limestone arch",
+      "category": "hazard",
+      "visualId": "component.lowArch",
+      "width": [2,16,5],
+      "height": [1,12,2],
+      "occupancy": "exclusive",
+      "terrain": "empty",
+      "track": "none",
+      "sources": [],
+      "parameters": {},
+      "inputs": {},
+      "outputs": {}
+    },
+    "fixedLamp": {
+      "version": 1,
+      "supportedVersions": [1],
+      "label": "Cave safety lamp",
+      "category": "journey",
+      "visualId": "component.fixedLamp",
+      "width": [1,1,1],
+      "height": [1,1,1],
+      "occupancy": "region",
+      "terrain": "any",
+      "track": "none",
+      "sources": [],
+      "parameters": {
+        "radius": {
+          "type": "integer",
+          "label": "Safe light reach",
+          "min": 96,
+          "max": 480,
+          "default": 240,
+          "unit": "px"
+        }
+      },
+      "inputs": {},
+      "outputs": {}
+    },
     "quietCrystal": {
       "version": 1,
       "supportedVersions": [1],

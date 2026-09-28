@@ -77,7 +77,7 @@ class SignalLink {
 }
 
 class LevelDocumentV2 {
-  LevelDocumentV2._(this._json) {
+  LevelDocumentV2._(this._json, {this.officialRegion = false}) {
     final dimensions = _json['dimensions']! as Map;
     width = dimensions['width'] as int;
     height = dimensions['height'] as int;
@@ -115,6 +115,9 @@ class LevelDocumentV2 {
     );
   }
   final Map<String, Object?> _json;
+  final bool officialRegion;
+  List<LevelIssue> validateForSimulation() =>
+      _validateLevelV2(_json, playable: true, officialGlowworm: officialRegion);
   late final int width;
   late final int height;
   late final List<TerrainKind> terrain;
@@ -133,6 +136,22 @@ class LevelDocumentV2 {
       throw LevelFormatException(List.unmodifiable(issues));
     }
     return LevelDocumentV2._(freezeLevelJson(value)! as Map<String, Object?>);
+  }
+
+  /// Trusted offline 5-1 regions only. Public/editor parsing keeps V2 limits.
+  factory LevelDocumentV2.officialGlowwormRegion(Object? value) {
+    final issues = _validateLevelV2(
+      value,
+      playable: true,
+      officialGlowworm: true,
+    );
+    if (issues.isNotEmpty) {
+      throw LevelFormatException(List.unmodifiable(issues));
+    }
+    return LevelDocumentV2._(
+      freezeLevelJson(value)! as Map<String, Object?>,
+      officialRegion: true,
+    );
   }
   List<LevelEntity> get signalOrder {
     final degrees = {for (final entity in entities) entity.id: 0};
@@ -160,7 +179,24 @@ class LevelDocumentV2 {
 }
 
 List<LevelIssue> validateLevelV2(Object? value, {bool playable = true}) {
+  return _validateLevelV2(value, playable: playable);
+}
+
+List<LevelIssue> _validateLevelV2(
+  Object? value, {
+  bool playable = true,
+  bool officialGlowworm = false,
+}) {
   final catalogue = ComponentCatalogue.standard;
+  int limit(String key) => officialGlowworm
+      ? switch (key) {
+          'maxWidth' => 512,
+          'maxHeight' => 48,
+          'entities' => 128,
+          'bytes' => 786432,
+          _ => catalogue.limit(key),
+        }
+      : catalogue.limit(key);
   final issues = <LevelIssue>[];
   void issue(String path, String code, String message) =>
       issues.add(LevelIssue(path, code, message));
@@ -182,11 +218,23 @@ List<LevelIssue> validateLevelV2(Object? value, {bool playable = true}) {
   if (value is! Map) {
     return [const LevelIssue(r'$', 'TYPE', 'Expected level object')];
   }
+  if (officialGlowworm && value['assetPackId'] != 'glowworm-gouache-v1') {
+    return [
+      const LevelIssue(
+        r'$.assetPackId',
+        'ASSET_PACK',
+        'Official Glowworm region required',
+      ),
+    ];
+  }
   try {
-    if (utf8.encode(canonicalLevelJson(value)).length >
-        catalogue.limit('bytes')) {
+    if (utf8.encode(canonicalLevelJson(value)).length > limit('bytes')) {
       return [
-        const LevelIssue(r'$', 'DOCUMENT_SIZE', 'Maximum 524288 UTF-8 bytes'),
+        LevelIssue(
+          r'$',
+          'DOCUMENT_SIZE',
+          'Maximum ${limit('bytes')} UTF-8 bytes',
+        ),
       ];
     }
   } on Object {
@@ -238,18 +286,18 @@ List<LevelIssue> validateLevelV2(Object? value, {bool playable = true}) {
   if (!boundedInteger(
         dimensions['width'],
         catalogue.limit('minWidth'),
-        catalogue.limit('maxWidth'),
+        limit('maxWidth'),
       ) ||
       !boundedInteger(
         dimensions['height'],
         catalogue.limit('minHeight'),
-        catalogue.limit('maxHeight'),
+        limit('maxHeight'),
       ) ||
       dimensions['tileSize'] != 32) {
     issue(
       r'$.dimensions',
       'DIMENSIONS',
-      'Expected integer dimensions 16–128 × 12–64 and tileSize 32',
+      'Expected integer dimensions 16–${limit('maxWidth')} × 12–${limit('maxHeight')} and tileSize 32',
     );
     return issues;
   }
@@ -287,13 +335,9 @@ List<LevelIssue> validateLevelV2(Object? value, {bool playable = true}) {
       );
     }
   }
-  List boundedArray(Object? items, String limit, String path) {
-    if (items is! List || items.length > catalogue.limit(limit)) {
-      issue(
-        path,
-        'COUNT',
-        'Expected at most ${catalogue.limit(limit)} entries',
-      );
+  List boundedArray(Object? items, String key, String path) {
+    if (items is! List || items.length > limit(key)) {
+      issue(path, 'COUNT', 'Expected at most ${limit(key)} entries');
       return [];
     }
     return items;

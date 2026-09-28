@@ -117,3 +117,62 @@ The game and Web canvas now render the same generated vector pack. Presentation
 uses named resources and cached pictures; maps and simulation remain independent
 of the skin. See the [editable art source and regeneration guide](../../art/paper-theatre/README.md)
 and its current production-candidate acceptance limits.
+
+## Chapter 5-1: Glowworm Cavern
+
+The official offline journey now includes `glowworm-cavern` after 4-4. It uses
+`assets/levels/glowworm-cavern.stage.json` to bind four continuous regions (outside, entrance, depths and underground river)
+under one completion identity, with six checkpoints inside those regions. See [the bilingual guide](../../docs/SWAYBOUND_CHAPTER_5_LEVEL_1_GUIDE.md),
+[four-region bounds decision](../../docs/adr/0003-bound-four-continuous-glowworm-regions.md)
+and [current verification and device checklist](../../docs/evidence/2026-09-28-glowworm-four-regions/README.md).
+
+`lib/gameplay/glowworm/` separates pure deterministic mechanics/stage lifecycle,
+native capture, controller ownership and gouache rendering. New mechanics also
+execute in the desktop Dart runtime. Existing ordinary levels retain their
+renderer and sensor defaults. Remote publication/PIN snapshot support has not
+been expanded by this offline addition.
+
+Run the full application with `flutter run --profile --target lib/main.dart -d <device-id>`.
+Home, journey, settings and earlier chapters remain available. Chapter 5 follows
+4-4 under the existing unlock rules; its paper menu includes guide, checkpoint
+recovery, full restart, settings and save/leave confirmation.
+
+For a debug/profile direct entry, without unlocking or changing journey saves:
+
+```bash
+flutter run --profile --target lib/glowworm_main.dart -d <device-id>
+```
+
+Native preview saves are separate under `swaybound/glowworm-production-preview`.
+The inspection entry defaults to **Full cave lighting · test only** so the
+route and background can be reviewed without the darkness mask. Toggle it off
+in Pause to check normal lighting. This changes presentation only and is absent
+from the ordinary campaign/release route. Light footprints themselves now pass
+through terrain and low arches without tile-shaped shadows.
+The pause menu's **Copy test report** includes frame timings, stage identity and
+whether inspection lighting was active.
+The latest [cave-review revision](../../docs/evidence/2026-09-28-glowworm-cave-review/README.md)
+connects the cave roof, uses hanging stalactites for slide passages, removes
+lateral currents while retaining their assets, and redraws the ferry. **The mirror
+alcove** now has a required light bridge between level banks: stand on its gold
+mark, rotate like a steering wheel to align the beam, hold briefly, then cross.
+The official campaign remains `lib/main.dart`; the older P2 prototype remains
+`lib/glowworm_p2_main.dart`. Do not use P2 evidence as production acceptance.
+
+From the repository root, check/export assets and build a local author preview:
+
+```bash
+node scripts/glowworm/build-art.mjs --check
+python3 scripts/glowworm/verify-legacy.py
+SWAYBOUND_FLUTTER_SDK=/path/to/flutter bash scripts/glowworm/build-preview.sh
+python3 -m http.server 8767 --bind 127.0.0.1 --directory apps/mobile/build/glowworm-production-web
+```
+
+Open `http://127.0.0.1:8767/`. `?section=1` opens the entrance, `?section=2` the depths and
+`?section=3` the underground river (zero-based author inspection). Browser controls
+are explicitly equivalent input with session-only saves, not hardware evidence.
+The Web editor still accepts ordinary bounded V2 maps and the nine component
+definitions. It does not import the wider official regions. `node scripts/glowworm/build-level.mjs` regenerates
+the official `.region.json` maps and manifest after building contracts. Their
+official-only cap is 512×48 cells, 128 entities and 786432 canonical bytes; public
+V2 limits remain unchanged. Historical small maps live in test fixtures.

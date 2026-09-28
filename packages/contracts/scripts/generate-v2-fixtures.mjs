@@ -11,7 +11,7 @@ const document = {
   channels: [], entities: [], links: [],
 };
 // Historical catalogue identity remains fixed; new mechanics have additive fixtures.
-const additiveKinds = ['foldingBridge', 'compassBridge', 'ferryPlatform', 'tiltElevator', 'prismBridge'];
+const additiveKinds = ['slope','slideZone','headlamp','lightSwarm','glowThread','sideCurrent','crumblingLedge','lowArch','fixedLamp', 'foldingBridge', 'compassBridge', 'ferryPlatform', 'tiltElevator', 'prismBridge'];
 for (const [index, kind] of COMPONENT_KINDS.filter(kind => !additiveKinds.includes(kind)).entries()) {
   const definition = COMPONENTS[kind];
   const x = 2 + index % 7 * 12;
@@ -131,7 +131,23 @@ const travellingInvalid = [
   const valid = structuredClone(travelling.entities[index]);
   return { name, kind, index, valid, invalid: { ...structuredClone(valid), ...patch }, code };
 });
+const cavern = structuredClone(document);
+cavern.title = 'Glowworm additive component fixture';
+cavern.assetPackId = 'glowworm-gouache-v1';
+cavern.entities = cavern.entities.filter(e => ['playerSpawn','goal'].includes(e.kind));
+cavern.links = [];
+for (const [i, kind] of ['slope','slideZone','headlamp','lightSwarm','glowThread','sideCurrent','crumblingLedge','lowArch','fixedLamp'].entries()) {
+  const d = COMPONENTS[kind], x = 2 + i % 3 * 30, y = 14 + Math.floor(i / 3) * 16;
+  const source = d.sources[0];
+  cavern.entities.push({id: `cavern-${kind}`, kind, definitionVersion: 1, x, y,
+    width: Math.min(d.width[2], 24), height: Math.min(d.height[2], 12), rotation: 0,
+    parameters: componentDefaults(kind), binding: source ? `ch-${source}` : null,
+    activation: source ? {x, y, width: 24, height: 12} : null, track: []});
+}
+cavern.channels = cavern.channels.filter(c => cavern.entities.some(e => e.binding === c.id));
+parseLevelV2(cavern, 'playable');
 const outputs = {
+  '../fixtures/v2/glowworm.json': { document: cavern, canonical: canonicalJson(cavern), sha256: await canonicalHash(cavern) },
   '../fixtures/v2/canonical.json': [
     { title: '折纸 · 😀\n"Light"\u2028', enabled: true, value: 1000, unused: null },
     { '\ue000': 1, '😀': 2, a: -0, array: [false, -1000, { z: 0, a: 1 }] },

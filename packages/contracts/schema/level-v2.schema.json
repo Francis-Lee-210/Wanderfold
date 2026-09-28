@@ -13,7 +13,7 @@
       "const": "swaybound-1"
     },
     "assetPackId": {
-      "enum": ["paper-theatre-v1","pixel-ruins-v1"]
+      "enum": ["paper-theatre-v1","pixel-ruins-v1","glowworm-gouache-v1"]
     },
     "title": {
       "type": "string",
@@ -3210,6 +3210,827 @@
                     "maximum": 64
                   }
                 }
+              },
+              "track": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["x","y"],
+                  "properties": {
+                    "x": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 127
+                    },
+                    "y": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 63
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id","kind","definitionVersion","x","y","width","height","rotation","parameters","binding","activation","track"],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "kind": {
+                "const": "slope"
+              },
+              "definitionVersion": {
+                "type": "integer",
+                "enum": [1]
+              },
+              "x": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "y": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 63
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 32
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 16
+              },
+              "rotation": {
+                "const": 0
+              },
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["risesRight"],
+                "properties": {
+                  "risesRight": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "binding": {
+                "type": "null"
+              },
+              "activation": {
+                "type": "null"
+              },
+              "track": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["x","y"],
+                  "properties": {
+                    "x": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 127
+                    },
+                    "y": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 63
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id","kind","definitionVersion","x","y","width","height","rotation","parameters","binding","activation","track"],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "kind": {
+                "const": "slideZone"
+              },
+              "definitionVersion": {
+                "type": "integer",
+                "enum": [1]
+              },
+              "x": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "y": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 63
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 128
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 64
+              },
+              "rotation": {
+                "const": 0
+              },
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["speed"],
+                "properties": {
+                  "speed": {
+                    "type": "integer",
+                    "minimum": 240,
+                    "maximum": 520
+                  }
+                }
+              },
+              "binding": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "activation": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["x","y","width","height"],
+                "properties": {
+                  "x": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 127
+                  },
+                  "y": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 63
+                  },
+                  "width": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 128
+                  },
+                  "height": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 64
+                  }
+                }
+              },
+              "track": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["x","y"],
+                  "properties": {
+                    "x": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 127
+                    },
+                    "y": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 63
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id","kind","definitionVersion","x","y","width","height","rotation","parameters","binding","activation","track"],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "kind": {
+                "const": "headlamp"
+              },
+              "definitionVersion": {
+                "type": "integer",
+                "enum": [1]
+              },
+              "x": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "y": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 63
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 128
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 64
+              },
+              "rotation": {
+                "const": 0
+              },
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["durationMs","radius"],
+                "properties": {
+                  "durationMs": {
+                    "type": "integer",
+                    "minimum": 3000,
+                    "maximum": 30000
+                  },
+                  "radius": {
+                    "type": "integer",
+                    "minimum": 64,
+                    "maximum": 240
+                  }
+                }
+              },
+              "binding": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "activation": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["x","y","width","height"],
+                "properties": {
+                  "x": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 127
+                  },
+                  "y": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 63
+                  },
+                  "width": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 128
+                  },
+                  "height": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 64
+                  }
+                }
+              },
+              "track": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["x","y"],
+                  "properties": {
+                    "x": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 127
+                    },
+                    "y": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 63
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id","kind","definitionVersion","x","y","width","height","rotation","parameters","binding","activation","track"],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "kind": {
+                "const": "lightSwarm"
+              },
+              "definitionVersion": {
+                "type": "integer",
+                "enum": [1]
+              },
+              "x": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "y": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 63
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4
+              },
+              "rotation": {
+                "const": 0
+              },
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["travel","durationMs","radius"],
+                "properties": {
+                  "travel": {
+                    "type": "integer",
+                    "minimum": 32,
+                    "maximum": 960
+                  },
+                  "durationMs": {
+                    "type": "integer",
+                    "minimum": 10000,
+                    "maximum": 60000
+                  },
+                  "radius": {
+                    "type": "integer",
+                    "minimum": 160,
+                    "maximum": 480
+                  }
+                }
+              },
+              "binding": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "activation": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["x","y","width","height"],
+                "properties": {
+                  "x": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 127
+                  },
+                  "y": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 63
+                  },
+                  "width": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 128
+                  },
+                  "height": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 64
+                  }
+                }
+              },
+              "track": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["x","y"],
+                  "properties": {
+                    "x": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 127
+                    },
+                    "y": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 63
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id","kind","definitionVersion","x","y","width","height","rotation","parameters","binding","activation","track"],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "kind": {
+                "const": "glowThread"
+              },
+              "definitionVersion": {
+                "type": "integer",
+                "enum": [1]
+              },
+              "x": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "y": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 63
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 24
+              },
+              "rotation": {
+                "const": 0
+              },
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["inset","clearance"],
+                "properties": {
+                  "inset": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 24
+                  },
+                  "clearance": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 31
+                  }
+                }
+              },
+              "binding": {
+                "type": "null"
+              },
+              "activation": {
+                "type": "null"
+              },
+              "track": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["x","y"],
+                  "properties": {
+                    "x": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 127
+                    },
+                    "y": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 63
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id","kind","definitionVersion","x","y","width","height","rotation","parameters","binding","activation","track"],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "kind": {
+                "const": "sideCurrent"
+              },
+              "definitionVersion": {
+                "type": "integer",
+                "enum": [1]
+              },
+              "x": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "y": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 63
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 24
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8
+              },
+              "rotation": {
+                "const": 0
+              },
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["force","periodMs"],
+                "properties": {
+                  "force": {
+                    "type": "integer",
+                    "minimum": 200,
+                    "maximum": 2000
+                  },
+                  "periodMs": {
+                    "type": "integer",
+                    "minimum": 3000,
+                    "maximum": 12000
+                  }
+                }
+              },
+              "binding": {
+                "type": "null"
+              },
+              "activation": {
+                "type": "null"
+              },
+              "track": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["x","y"],
+                  "properties": {
+                    "x": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 127
+                    },
+                    "y": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 63
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id","kind","definitionVersion","x","y","width","height","rotation","parameters","binding","activation","track"],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "kind": {
+                "const": "crumblingLedge"
+              },
+              "definitionVersion": {
+                "type": "integer",
+                "enum": [1]
+              },
+              "x": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "y": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 63
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1
+              },
+              "rotation": {
+                "const": 0
+              },
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["warningMs"],
+                "properties": {
+                  "warningMs": {
+                    "type": "integer",
+                    "minimum": 500,
+                    "maximum": 3000
+                  }
+                }
+              },
+              "binding": {
+                "type": "null"
+              },
+              "activation": {
+                "type": "null"
+              },
+              "track": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["x","y"],
+                  "properties": {
+                    "x": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 127
+                    },
+                    "y": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 63
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id","kind","definitionVersion","x","y","width","height","rotation","parameters","binding","activation","track"],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "kind": {
+                "const": "lowArch"
+              },
+              "definitionVersion": {
+                "type": "integer",
+                "enum": [1]
+              },
+              "x": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "y": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 63
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 16
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12
+              },
+              "rotation": {
+                "const": 0
+              },
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [],
+                "properties": {}
+              },
+              "binding": {
+                "type": "null"
+              },
+              "activation": {
+                "type": "null"
+              },
+              "track": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["x","y"],
+                  "properties": {
+                    "x": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 127
+                    },
+                    "y": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 63
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id","kind","definitionVersion","x","y","width","height","rotation","parameters","binding","activation","track"],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "kind": {
+                "const": "fixedLamp"
+              },
+              "definitionVersion": {
+                "type": "integer",
+                "enum": [1]
+              },
+              "x": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "y": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 63
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1
+              },
+              "rotation": {
+                "const": 0
+              },
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["radius"],
+                "properties": {
+                  "radius": {
+                    "type": "integer",
+                    "minimum": 96,
+                    "maximum": 480
+                  }
+                }
+              },
+              "binding": {
+                "type": "null"
+              },
+              "activation": {
+                "type": "null"
               },
               "track": {
                 "type": "array",

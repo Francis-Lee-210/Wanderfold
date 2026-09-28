@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../gameplay/level_screen.dart';
 import '../gameplay/level_menu.dart';
 import '../gameplay/world/level_checkpoint.dart';
+import '../gameplay/glowworm/glowworm_page.dart';
 import '../presentation/paper_palette.dart';
 import 'campaign_controller.dart';
 import 'campaign_library.dart';
@@ -639,6 +640,15 @@ class _CampaignPlayPageState extends State<_CampaignPlayPage> {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: widget.controller,
     builder: (context, _) {
+      if (widget.level.sectioned case final stage?) {
+        return GlowwormPage(
+          stage: stage,
+          checkpoint: widget.checkpoint,
+          saveCheckpoint: (checkpoint) =>
+              widget.controller.saveCheckpoint(widget.level, checkpoint),
+          onCompleted: (run) => widget.controller.complete(widget.level, run),
+        );
+      }
       final next = widget.controller.library!.next(widget.level);
       return LevelScreen.v2(
         key: ValueKey(widget.level.id),

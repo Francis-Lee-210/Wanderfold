@@ -16,6 +16,7 @@ import 'media_features.dart';
 /// clear the channel processor, because a platform can retain queued buffers.
 class MediaSensorDevice with WidgetsBindingObserver implements SensorDevice {
   MediaSensorDevice({
+    this.experimentalEchoCancellation = false,
     SensorDevice? native,
     AudioRecorder Function()? recorderFactory,
     Future<List<CameraDescription>> Function()? cameras,
@@ -48,6 +49,9 @@ class MediaSensorDevice with WidgetsBindingObserver implements SensorDevice {
     WidgetsBinding.instance.addObserver(this);
   }
   final SensorDevice _native;
+
+  /// Opt-in P2 capture experiment; existing campaign capture remains unchanged.
+  final bool experimentalEchoCancellation;
   final AudioRecorder Function() _recorderFactory;
   final Future<List<CameraDescription>> Function() _cameras;
   final CameraController Function(CameraDescription) _cameraFactory;
@@ -171,13 +175,13 @@ class MediaSensorDevice with WidgetsBindingObserver implements SensorDevice {
       }
       if (!_current(generation)) return;
       final stream = await recorder.startStream(
-        const RecordConfig(
+        RecordConfig(
           encoder: AudioEncoder.pcm16bits,
           sampleRate: PcmFeatureExtractor.sampleRate,
           numChannels: 1,
           autoGain: false,
-          echoCancel: false,
-          noiseSuppress: false,
+          echoCancel: experimentalEchoCancellation,
+          noiseSuppress: experimentalEchoCancellation,
           streamBufferSize: 1600,
         ),
       );

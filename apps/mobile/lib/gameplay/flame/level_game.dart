@@ -15,6 +15,8 @@ import '../world/level_geometry.dart';
 import '../world/level_simulation.dart';
 import '../world/level_checkpoint.dart';
 import 'level_paper_scene.dart';
+import '../glowworm/gouache_assets.dart';
+import '../glowworm/gouache_scene.dart';
 
 class LevelGame extends FlameGame {
   LevelGame({
@@ -95,6 +97,7 @@ class LevelGame extends FlameGame {
   double _accumulator = 0;
   PlayerInputFrame _pending = PlayerInputFrame.idle;
   bool _removed = false;
+  GouacheAssets? _gouache;
 
   @override
   Color backgroundColor() => PaperPalette.mist;
@@ -102,6 +105,15 @@ class LevelGame extends FlameGame {
   @override
   FutureOr<void> onLoad() async {
     await super.onLoad();
+    if (documentV2?.assetPackId == 'glowworm-gouache-v1') {
+      final assets = await GouacheAssets.load();
+      if (_removed) {
+        assets.dispose();
+      } else {
+        _gouache = assets;
+      }
+      return;
+    }
     world.add(
       LevelPaperScene(
         terrain: documentV2?.terrain ?? document!.terrain,
@@ -126,6 +138,21 @@ class LevelGame extends FlameGame {
         ),
       ),
     );
+  }
+
+  @override
+  void render(Canvas canvas) {
+    if (_gouache case final assets?) {
+      GouacheScene(
+        assets: assets,
+        world: simulation,
+        reducedMotion: reducedMotion,
+        outdoor: !documentV2!.entities.any((e) => e.kind.name == 'headlamp'),
+        time: simulation.elapsedSeconds,
+      ).paint(canvas, Size(canvasSize.x, canvasSize.y));
+    } else {
+      super.render(canvas);
+    }
   }
 
   @override
@@ -310,6 +337,7 @@ class LevelGame extends FlameGame {
     clearInput();
     _removed = true;
     hudRevision.dispose();
+    _gouache?.dispose();
     super.onRemove();
   }
 }

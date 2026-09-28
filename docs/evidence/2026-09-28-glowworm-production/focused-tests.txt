@@ -1,0 +1,23 @@
+00:00 +0: loading /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/glowworm/glowworm_page_test.dart
+00:00 +0: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/glowworm/authored_route_test.dart: author inputs traverse every authored walking section without teleporting
+00:00 +1: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/glowworm/authored_route_test.dart: author inputs traverse every authored walking section without teleporting
+00:00 +2: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/glowworm/authored_route_test.dart: author inputs traverse every authored walking section without teleporting
+00:01 +3: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/glowworm/authored_route_test.dart: author inputs traverse every authored walking section without teleporting
+00:01 +4: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/glowworm/authored_route_test.dart: author inputs traverse every authored walking section without teleporting
+00:01 +5: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/glowworm/authored_route_test.dart: author inputs traverse every authored walking section without teleporting
+00:01 +6: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/glowworm/glowworm_page_test.dart: production controls pause and clear held input at Size(568.0, 320.0)
+00:01 +7: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/glowworm/glowworm_page_test.dart: production controls pause and clear held input at Size(568.0, 320.0)
+00:01 +8: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/glowworm/glowworm_page_test.dart: production controls pause and clear held input at Size(568.0, 320.0)
+00:01 +9: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/glowworm/glowworm_page_test.dart: production controls pause and clear held input at Size(568.0, 320.0)
+00:01 +10: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/glowworm/glowworm_page_test.dart: production controls pause and clear held input at Size(568.0, 320.0)
+00:02 +11: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/glowworm/production_recovery_test.dart: cold two-slot restore survives a damaged newest file at every scenic anchor
+00:02 +12: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/glowworm/production_recovery_test.dart: cold two-slot restore survives a damaged newest file at every scenic anchor
+00:02 +13: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/glowworm/production_recovery_test.dart: cold two-slot restore survives a damaged newest file at every scenic anchor
+00:02 +14: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/glowworm/glowworm_page_test.dart: production controls pause and clear held input at Size(844.0, 390.0)
+00:02 +15: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/glowworm/glowworm_page_test.dart: production controls pause and clear held input at Size(844.0, 390.0)
+00:02 +16: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/glowworm/glowworm_page_test.dart: production controls pause and clear held input at Size(844.0, 390.0)
+00:02 +17: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/glowworm/glowworm_page_test.dart: production controls pause and clear held input at Size(844.0, 390.0)
+00:02 +18: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/glowworm/production_recovery_test.dart: death returns to the last visible rest across a section boundary
+00:02 +19: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/glowworm/glowworm_page_test.dart: production controls pause and clear held input at Size(390.0, 844.0)
+00:02 +20: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/glowworm/glowworm_page_test.dart: production controls pause and clear held input at Size(390.0, 844.0)
+00:03 +21: All tests passed!

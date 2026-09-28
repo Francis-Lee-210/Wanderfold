@@ -1,0 +1,28 @@
+{
+  "id": "glowworm-cave-water-p2-v1",
+  "authorship": "Original procedural synthesis by Codex for this project; no external samples",
+  "date": "2026-09-28",
+  "file": "apps/mobile/assets/audio/glowworm-cave-water.wav",
+  "sourceSha256": "0b8c1d1f6849c5748061aba2c655b05fbdeeb6b977c463a4e960040e2bcadbd3",
+  "sha256": "3d3b3e3c96ddb1dfe9b2ad4bcc01c05e1072d2f367f9657152c9343aedec3fc7",
+  "sampleRate": 44100,
+  "channels": 2,
+  "pcmBits": 16,
+  "seconds": 32,
+  "bytes": 5644844,
+  "peakDbFS": -17.720807,
+  "rmsDbFS": -30.637803,
+  "dcOffset": -0.000009,
+  "max50msRiseOverMedianDb": 1.875984,
+  "seamStepPcm": 858,
+  "maxAdjacentStepPcm": 1321,
+  "dropTimesSeconds": [
+    2.8,
+    7.9,
+    13.5,
+    20.4,
+    26.6,
+    29.4
+  ],
+  "evidenceBoundary": "Waveform metrics only; speaker/microphone feedback and auditory quality require device audition."
+}

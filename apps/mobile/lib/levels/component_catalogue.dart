@@ -33,6 +33,15 @@ enum ComponentKind {
   regionStar,
   quietCrystal,
   foldingBridge,
+  slope,
+  slideZone,
+  headlamp,
+  lightSwarm,
+  glowThread,
+  sideCurrent,
+  crumblingLedge,
+  lowArch,
+  fixedLamp,
 }
 
 enum ChannelSource {
