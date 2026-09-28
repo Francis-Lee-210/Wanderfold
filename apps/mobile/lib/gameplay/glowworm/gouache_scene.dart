@@ -45,6 +45,14 @@ class GouacheScene extends CustomPainter {
   late Rect view;
   bool get pasture => run?.section.zone == 'pasture' || outdoor;
   bool get ferry => run?.section.ferry ?? false;
+  double get _caveRoof {
+    final level = world.mechanisms!.level;
+    final firstSolid = level.terrain.indexWhere(
+      (cell) => cell == TerrainKind.solid,
+    );
+    return (firstSolid ~/ level.width) * 32.0 - 330;
+  }
+
   Color get teal => const Color(0xff68cec6);
   Rect box(LevelEntity e) =>
       Rect.fromLTWH(e.x * 32.0, e.y * 32.0, e.width * 32.0, e.height * 32.0);
@@ -74,7 +82,7 @@ class GouacheScene extends CustomPainter {
   void paint(Canvas c, Size size) {
     canvas = c;
     final player = run?.player ?? world.player;
-    final seconds = run?.cruiseSeconds ?? 0;
+    final seconds = run?.scenicStorySeconds ?? 0;
     double smooth(double v) {
       final t = v.clamp(0.0, 1.0);
       return t * t * (3 - 2 * t);
@@ -148,14 +156,7 @@ class GouacheScene extends CustomPainter {
     );
     _terrain();
     if (!pasture && !ferry) {
-      final level = world.mechanisms!.level;
-      final firstSolid = level.terrain.indexWhere(
-        (cell) => cell == TerrainKind.solid,
-      );
-      scenery.ceiling(
-        colony: (run?.sectionIndex ?? 10) >= 10,
-        roof: (firstSolid ~/ level.width) * 32.0 - 330,
-      );
+      scenery.ceiling(colony: (run?.sectionIndex ?? 10) >= 10, roof: _caveRoof);
     }
     for (final v in world.mechanisms?.views ?? <MechanismView>[]) {
       if (box(v.entity).inflate(220).overlaps(view)) _entity(v);
@@ -395,29 +396,19 @@ class GouacheScene extends CustomPainter {
           Offset(b.left - 76, b.top - 18),
           size: 11,
         );
-        if (v.active) {
+        if (v.foldProgress > 0) {
           final deck = Rect.fromLTWH(b.left, b.bottom - 32, b.width, 12);
-          canvas.drawRect(
-            deck.inflate(6),
-            Paint()..color = teal.withValues(alpha: .15),
+          canvas.save();
+          canvas.clipRect(
+            Rect.fromLTWH(
+              deck.left,
+              deck.top - 3,
+              deck.width * v.foldProgress,
+              deck.height + 6,
+            ),
           );
-          canvas.drawRect(
-            deck,
-            Paint()
-              ..shader = ui.Gradient.linear(deck.topLeft, deck.bottomLeft, [
-                const Color(0xffe8fff2),
-                const Color(0xff75c4c5).withValues(alpha: .65),
-              ]),
-          );
-          for (var x = b.left + 10; x < b.right; x += 22) {
-            canvas.drawLine(
-              Offset(x, deck.top + 2),
-              Offset(x + 9, deck.bottom - 2),
-              Paint()
-                ..color = const Color(0xffd4f3db)
-                ..strokeWidth = 1,
-            );
-          }
+          sprite('bridge', deck);
+          canvas.restore();
         }
         _shore(e);
       case ComponentKind.spikeUp:
@@ -457,6 +448,25 @@ class GouacheScene extends CustomPainter {
           );
         }
       case ComponentKind.glowThread:
+        final attachedToArch = cavern!
+            .of(ComponentKind.lowArch)
+            .any(
+              (arch) =>
+                  box(arch).left <= b.center.dx &&
+                  box(arch).right >= b.center.dx,
+            );
+        if (!attachedToArch) {
+          final roof = _caveRoof;
+          sprite(
+            'ceiling-pendant',
+            Rect.fromLTRB(
+              b.center.dx - 30,
+              roof - 24,
+              b.center.dx + 30,
+              b.top + 5,
+            ),
+          );
+        }
         final length = b.height - e.integer('clearance');
         sprite('thread', Rect.fromLTWH(b.center.dx - 3, b.top, 6, length));
         _halo(Offset(b.center.dx, b.top), 15, teal, .2);
@@ -540,7 +550,9 @@ class GouacheScene extends CustomPainter {
     final frame = run?.completed ?? false
         ? 15
         : run?.onBoat ?? false
-        ? ((run!.cruiseSeconds > 30 && run!.cruiseSeconds < 100) ? 14 : 13)
+        ? ((run!.scenicStorySeconds > 30 && run!.scenicStorySeconds < 100)
+              ? 14
+              : 13)
         : slide
         ? 9
         : !p.grounded
@@ -555,13 +567,15 @@ class GouacheScene extends CustomPainter {
         !(run?.onBoat ?? false);
     final name = walking ? 'walk-${(time * 8).floor() % 4}' : 'hero-$frame';
     final src = assets.source(name), idle = assets.source('hero-0');
-    final h = slide
-            ? 18.0
-            : walking
-            ? 42.0
-            : 42 * src.height / idle.height,
+    final h = walking ? 42.0 : 42 * src.height / idle.height,
         w = h * src.width / src.height;
-    final foot = p.y + (slide ? 8 : 14);
+    final onDeck = ferry && run!.ferryPhase == FerryPhase.shore;
+    final dockInset = onDeck
+        ? 18 * (1 - (p.x - run!.boatX - 45) / 45).clamp(0.0, 1.0)
+        : 0.0;
+    final foot = (run?.onBoat ?? false)
+        ? 786.0
+        : p.y + (slide ? 8 : 14) + dockInset;
     canvas.save();
     canvas.translate(p.x, foot);
     canvas.scale(facing.toDouble(), 1);
@@ -586,8 +600,9 @@ class GouacheScene extends CustomPainter {
         : boarding
         ? 1590 - (boardingProgress(r) * (1590 - x - 32))
         : 1590;
+    final rowing = r.ferryPhase == FerryPhase.cruise;
     final pose = aboard
-        ? 'npc-row-${reducedMotion ? 0 : (time * 1.4).floor() % 2}'
+        ? 'npc-row-${!rowing || reducedMotion ? 0 : (time * 1.4).floor() % 2}'
         : boarding
         ? 'npc-walk-${(time * 8).floor() % 4}'
         : 'npc-1';

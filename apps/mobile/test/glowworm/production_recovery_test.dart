@@ -34,7 +34,7 @@ void main() {
         expect(run.paused, true);
         expect(run.npcAboard, true);
         expect(run.completed, false);
-        expect(run.cruiseSeconds, [0, 40, 100, 120][mark]);
+        expect(run.scenicStorySeconds, [0, 40, 100, 120][mark]);
         expect(
           run.ferryPhase,
           mark == 3 ? FerryPhase.shore : FerryPhase.cruise,

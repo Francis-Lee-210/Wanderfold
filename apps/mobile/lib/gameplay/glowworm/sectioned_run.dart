@@ -55,6 +55,7 @@ class SectionedRun {
       ? PlayerKinematicState(x: boatX - 28, y: 754, grounded: true)
       : world.player;
   double get elapsedSeconds => ticks / 120;
+  double get scenicStorySeconds => cruiseSeconds * 120 / stage.scenicSeconds;
   void _load(int index) {
     final candidate = LevelSimulation.fromV2(stage.sections[index].document);
     final lamp = world.cavern?.lampSeconds;
@@ -151,7 +152,7 @@ class SectionedRun {
         return events.where((e) => e != LevelEvent.completed).toList();
       case FerryPhase.manual:
         final tilt = signals.usable(ChannelSource.tiltX, ticks)?.value ?? 0;
-        boatX = (boatX + tilt / 1000 * 64 * dt).clamp(360, 1440);
+        boatX = (boatX + tilt / 1000 * 76.8 * dt).clamp(360, 1440);
         if (boatX >= 1439.9) {
           ferryPhase = FerryPhase.boarding;
           boardingSeconds = 0;
@@ -171,9 +172,9 @@ class SectionedRun {
           cruiseSeconds + dt,
         );
         boatX = 1440 + 2210 * (cruiseSeconds / stage.scenicSeconds);
-        final mark = cruiseSeconds >= 100
+        final mark = scenicStorySeconds >= 100
             ? 2
-            : cruiseSeconds >= 40
+            : scenicStorySeconds >= 40
             ? 1
             : 0;
         if (scenicMark != mark) {
@@ -265,11 +266,14 @@ class SectionedRun {
   void _restoreScenic(int mark) {
     scenicMark = mark;
     ferryPhase = FerryPhase.cruise;
-    cruiseSeconds = mark == 0
-        ? 0
-        : mark == 1
-        ? 40
-        : 100;
+    cruiseSeconds =
+        (mark == 0
+            ? 0
+            : mark == 1
+            ? 40
+            : 100) *
+        stage.scenicSeconds /
+        120;
     boatX = 1440 + 2210 * (cruiseSeconds / stage.scenicSeconds);
     if (mark == 3) {
       cruiseSeconds = stage.scenicSeconds.toDouble();

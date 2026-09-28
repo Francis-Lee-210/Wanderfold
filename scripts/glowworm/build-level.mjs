@@ -136,7 +136,7 @@ for(let x=111;x<117;x++)ferry.terrain[24*128+x]='oneWay';
 for(const [kind,x,y] of [['playerSpawn',2,23],['checkpoint',5,23],['goal',126,23]])ferry.entities.push({id:kind,kind,definitionVersion:1,x,y,width:1,height:1,rotation:0,parameters:componentDefaults(kind),binding:null,activation:null,track:[]});
 parseLevelV2(ferry,'playable');const asset='glowworm-ferry.v2.json';write(new URL(asset,root),JSON.stringify(ferry)+'\n');
 sections.push({id:'starlit-water',asset,hash:await canonicalHash(ferry),zone:'ferry',label:'The starlit water',hint:'Walk onto the ferry, then tilt gently right. Stop by the waiting ferryman. Once he takes the helm, relax and watch the cave unfold.',checkpoint:6});
-const manifest={schemaVersion:1,id:'glowworm-cavern',rulesVersion:'swaybound-1/cavern-1',assetPackId:'glowworm-gouache-v1',title:'5-1 · Glowworm Cavern',scenicSeconds:120,sections};
+const manifest={schemaVersion:1,id:'glowworm-cavern',rulesVersion:'swaybound-1/cavern-1',assetPackId:'glowworm-gouache-v1',title:'5-1 · Glowworm Cavern',scenicSeconds:105,sections};
 write(new URL('glowworm-cavern.stage.json',root),JSON.stringify(manifest,null,2)+'\n');
 console.log(`Validated ${sections.length} sections; stage hash ${await canonicalHash(manifest)}`);
 

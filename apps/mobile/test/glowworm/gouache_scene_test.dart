@@ -84,7 +84,7 @@ void main() {
     final board = ui.Canvas(sheet);
     var panel = 0;
     for (final seconds in [0, 24, 48, 76, 106, 120]) {
-      while (run.cruiseSeconds < seconds &&
+      while (run.scenicStorySeconds < seconds &&
           run.ferryPhase == FerryPhase.cruise) {
         run.step(PlayerInputFrame.idle, fixture.signal(run.ticks + 1));
       }

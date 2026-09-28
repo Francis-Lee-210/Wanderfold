@@ -169,25 +169,28 @@ void main() {
       expect(() => run.restore(bad), throwsFormatException);
     },
   );
-  test('scenic cruise lasts 120 seconds; dock is not completion', () async {
-    final run = SectionedRun(stage)
-      ..restore(await rest(stage, 24, scenic: 0))
-      ..setPaused(false);
-    for (var i = 0; i < 120 * 120 - 1; i++) {
-      run.step(PlayerInputFrame.idle, WorldInputFrame.empty);
-    }
-    expect(run.ferryPhase, FerryPhase.cruise);
-    expect(run.completed, false);
-    for (var i = 0; i < 2; i++) {
-      run.step(PlayerInputFrame.idle, WorldInputFrame.empty);
-    }
-    expect(run.ferryPhase, FerryPhase.shore);
-    expect(run.completed, false);
-    for (var i = 0; i < 400 && !run.completed; i++) {
-      run.step(const PlayerInputFrame(horizontal: 1), WorldInputFrame.empty);
-    }
-    expect(run.completed, true);
-  });
+  test(
+    'scenic cruise follows its authored duration; dock is not completion',
+    () async {
+      final run = SectionedRun(stage)
+        ..restore(await rest(stage, 24, scenic: 0))
+        ..setPaused(false);
+      for (var i = 0; i < stage.scenicSeconds * 120 - 1; i++) {
+        run.step(PlayerInputFrame.idle, WorldInputFrame.empty);
+      }
+      expect(run.ferryPhase, FerryPhase.cruise);
+      expect(run.completed, false);
+      for (var i = 0; i < 2; i++) {
+        run.step(PlayerInputFrame.idle, WorldInputFrame.empty);
+      }
+      expect(run.ferryPhase, FerryPhase.shore);
+      expect(run.completed, false);
+      for (var i = 0; i < 400 && !run.completed; i++) {
+        run.step(const PlayerInputFrame(horizontal: 1), WorldInputFrame.empty);
+      }
+      expect(run.completed, true);
+    },
+  );
   test(
     'skip pauses on safe shore, returns without NPC boarding again',
     () async {
@@ -200,7 +203,7 @@ void main() {
       final fresh = SectionedRun(stage)..restore(run.snapshot()!);
       expect(fresh.npcAboard, true);
       expect(fresh.ferryPhase, FerryPhase.shore);
-      expect(fresh.cruiseSeconds, 120);
+      expect(fresh.cruiseSeconds, stage.scenicSeconds);
     },
   );
 }

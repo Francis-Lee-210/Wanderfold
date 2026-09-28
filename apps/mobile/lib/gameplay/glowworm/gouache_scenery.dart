@@ -62,8 +62,9 @@ class GouacheScenery {
       i++
     ) {
       final x = i * stride + noise(i) * 35;
-      final width = 145 + noise(i + 5) * 65;
-      final height = 62 + noise(i + 13) * 68;
+      final width = 170 + noise(i + 5) * 65;
+      final source = assets.source('stalactite');
+      final height = width * source.height / source.width;
       sprite('stalactite', Rect.fromLTWH(x, roof - 22, width, height));
       if (colony && i % 3 != 0) {
         // Stationary larvae are pinpoints, much smaller than flying guides.

@@ -103,3 +103,14 @@ verifies prism activation through the real feature pipeline without restarting
 microphone capture; it does not replace hardware acceptance. Final visual
 captures and exact commands are in the [cave-review evidence](evidence/2026-09-28-glowworm-cave-review/README.md).
 新版真机体验与美术确认仍待用户反馈；仅保存本地关键节点，未 push、未提 PR、未 merge。
+
+## 2026-09-28 · Four-region request, presentation milestone
+
+The user reports basic testing passed and requests four larger, denser regions
+and ordinary campaign menus. First corrected sliding scale, hanging ceiling/
+thread roots, extending wooden prism bridge, boat passenger placement and
+stationary ferryman at the dock. Boat speed increases modestly; scenic duration
+is now 105 seconds with proportional story/resume timing. Full Flutter checks:
+812 passes, one existing skip; analyzer and shared desktop checks passed.
+第一阶段先修正表现与船速，随后继续四区域和正式首页/章节/菜单接入。
+See [revision evidence](evidence/2026-09-28-glowworm-four-regions/README.md).
