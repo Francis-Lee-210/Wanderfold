@@ -160,10 +160,7 @@ class GouacheScene extends CustomPainter {
     );
     _terrain();
     if (!pasture && !ferry) {
-      scenery.ceiling(
-        colony: world.cavern!.swarms.any((s) => s.entity.x * 32 < view.right),
-        roof: _caveRoof,
-      );
+      scenery.ceiling(roof: _caveRoof);
     }
     for (final v in world.mechanisms?.views ?? <MechanismView>[]) {
       if (box(v.entity).inflate(220).overlaps(view)) _entity(v);
@@ -195,7 +192,12 @@ class GouacheScene extends CustomPainter {
       _hero();
     }
     if (ferry) _ferryForeground();
-    if (!pasture && !ferry) _darkness();
+    if (!pasture && !ferry) {
+      _darkness();
+      if (world.cavern!.swarms.any((s) => s.entity.x * 32 < view.right)) {
+        scenery.colonyPoints(roof: _caveRoof);
+      }
+    }
     if (!pasture) _waterGlints();
     if (run?.completed ?? false) {
       text('GLOWWORM CAVERN', Offset(player.x, player.y - 90), size: 22);
@@ -547,9 +549,12 @@ class GouacheScene extends CustomPainter {
         p.grounded &&
         p.velocityX.abs() > 5 &&
         !(run?.onBoat ?? false);
-    final name = walking ? 'walk-${(time * 8).floor() % 4}' : 'hero-$frame';
+    final distance = run?.walkDistance ?? time * p.velocityX.abs();
+    final name = walking
+        ? 'stride-${(distance / 112 * 8).floor() % 8}'
+        : 'hero-$frame';
     final src = assets.source(name), idle = assets.source('hero-0');
-    final h = walking ? 42.0 : 42 * src.height / idle.height,
+    final h = walking ? 42 * 400 / 381 : 42 * src.height / idle.height,
         w = h * src.width / src.height;
     final onDeck = ferry && run!.ferryPhase == FerryPhase.shore;
     final dockInset = onDeck
@@ -561,7 +566,15 @@ class GouacheScene extends CustomPainter {
     canvas.save();
     canvas.translate(p.x, foot);
     canvas.scale(facing.toDouble(), 1);
-    sprite(name, Rect.fromLTWH(-w * .5, -h, w, h));
+    sprite(
+      name,
+      Rect.fromLTWH(
+        -w * (walking ? 185 / 350 : .5),
+        -h * (walking ? 396 / 400 : 1),
+        w,
+        h,
+      ),
+    );
     canvas.restore();
   }
 
@@ -651,24 +664,29 @@ class GouacheScene extends CustomPainter {
                   : 9),
       p.y - (cavern.sliding ? 7 : 19),
     );
+    final speed = (p.velocityX.abs() / 200).clamp(0.0, 1.0);
+    final travel = run?.walkDistance ?? time * p.velocityX.abs();
+    final sway = reducedMotion || !p.grounded
+        ? 0.0
+        : math.sin(travel / 112 * math.pi * 4) * .055 * speed;
+    final direction =
+        (cavern.facing == 1 ? 0.0 : math.pi) + cavern.facing * sway;
     if (!inspectionLighting) {
       canvas.saveLayer(view, Paint());
-      canvas.drawRect(view, paintFill..color = const Color(0xee101b2d));
+      canvas.drawRect(view, paintFill..color = const Color(0xff010309));
       void reveal(
         Offset at,
         double radius, {
         double? direction,
         double opacity = 1,
       }) {
-        canvas.save();
-        canvas.clipPath(
+        canvas.drawPath(
           glowwormLightFootprint(at, radius, direction: direction),
-        );
-        canvas.drawCircle(
-          at,
-          radius,
           Paint()
             ..blendMode = BlendMode.dstOut
+            ..maskFilter = direction == null
+                ? null
+                : const MaskFilter.blur(BlurStyle.normal, 2.5)
             ..shader = ui.Gradient.radial(
               at,
               radius,
@@ -680,15 +698,14 @@ class GouacheScene extends CustomPainter {
               [0, .6, 1],
             ),
         );
-        canvas.restore();
       }
 
-      reveal(Offset(p.x, p.y), 42, opacity: .35);
+      reveal(Offset(p.x, p.y), 34, opacity: .18);
       if (cavern.lampSeconds > 0) {
         reveal(
           origin,
           cavern.lampRadius,
-          direction: cavern.facing == 1 ? 0 : math.pi,
+          direction: direction,
           opacity: (cavern.lampSeconds / 2).clamp(0, 1),
         );
       }
@@ -719,18 +736,18 @@ class GouacheScene extends CustomPainter {
       }
       canvas.restore();
     }
-    // Warm narrow cone and cool broad colony stay perceptually distinct.
+    // The warm fringe rotates around the exact same lamp pivot as its reveal.
     if (cavern.lampSeconds > 0) {
-      canvas.save();
-      canvas.clipPath(
-        glowwormLightFootprint(
-          origin,
-          cavern.lampRadius,
-          direction: cavern.facing == 1 ? 0 : math.pi,
-        ),
+      canvas.drawPath(
+        glowwormLightFootprint(origin, cavern.lampRadius, direction: direction),
+        Paint()
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2.5)
+          ..shader = ui.Gradient.radial(origin, cavern.lampRadius, [
+            const Color(0xfff1d9ab)
+                .withValues(alpha: .10 * (cavern.lampSeconds / 2).clamp(0, 1)),
+            const Color(0xfff1d9ab).withValues(alpha: 0),
+          ]),
       );
-      _halo(origin, cavern.lampRadius, const Color(0xfff1d9ab), .18);
-      canvas.restore();
     }
   }
 

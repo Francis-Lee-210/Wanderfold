@@ -39,7 +39,7 @@ class GouacheScenery {
     );
   }
 
-  void ceiling({required bool colony, required double roof}) {
+  void ceiling({required double roof}) {
     // An opaque connected roof remains solid when jumping raises the camera.
     final band = Rect.fromLTRB(view.left - 1, 0, view.right + 1, roof + 16);
     canvas.save();
@@ -66,20 +66,31 @@ class GouacheScenery {
       final source = assets.source('stalactite');
       final height = width * source.height / source.width;
       sprite('stalactite', Rect.fromLTWH(x, roof - 22, width, height));
-      if (colony && i % 3 != 0) {
-        // Stationary larvae are pinpoints, much smaller than flying guides.
-        for (var j = 0; j < 9; j++) {
-          final at = Offset(
-            x + width * (.24 + noise(i * 13 + j) * .35),
-            roof + 6 + noise(i * 17 + j) * 22,
-          );
-          halo(at, 3, teal, .16);
-          canvas.drawCircle(
-            at,
-            .7 + noise(i + j) * .35,
-            Paint()..color = const Color(0xffb6e7dc),
-          );
-        }
+    }
+  }
+
+  /// Self-emitting larvae remain pinpoints in otherwise unlit rock.
+  void colonyPoints({required double roof}) {
+    const stride = 140;
+    for (
+      var i = (view.left / stride).floor() - 2;
+      i * stride < view.right + 200;
+      i++
+    ) {
+      if (i % 3 == 0) continue;
+      final x = i * stride + noise(i) * 35;
+      final width = 170 + noise(i + 5) * 65;
+      for (var j = 0; j < 9; j++) {
+        final at = Offset(
+          x + width * (.24 + noise(i * 13 + j) * .35),
+          roof + 6 + noise(i * 17 + j) * 22,
+        );
+        halo(at, 3, teal, .16);
+        canvas.drawCircle(
+          at,
+          .7 + noise(i + j) * .35,
+          Paint()..color = const Color(0xff88b7ae),
+        );
       }
     }
   }

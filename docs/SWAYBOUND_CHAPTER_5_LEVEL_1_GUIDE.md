@@ -1,6 +1,6 @@
 # Swaybound 5-1 萤光洞窟制作指南 / Glowworm Cavern Production Guide
 
-> **状态 / Status:** 用户确认此前基本测试通过；最新九项修改已进入四区重构和正式 UI 接入。本次新布局仍需真机复验。 / The user accepted the previous basic tests. The latest nine changes restructure the stage into four regions and restore campaign UI; the new layout requires another native review.
+> **状态 / Status:** 四区版本进入真机打磨。本轮统一 UI、修复菜单闪动与地下河白屏，增加八帧步态和头灯晃动，并加深无光区域；待用户再次真机复验。 / The four-region build is in device polish. This revision unifies UI, fixes menu flicker and the river-entry crash, adds eight walking poses and headlamp sway, and darkens unlit areas; another native review remains pending.
 >
 > **日期 / Date:** 2026-09-28
 >
@@ -628,6 +628,19 @@ Headlamp, swarm, fixed-lamp and checkpoint light footprints pass through terrain
 **English:** This stage commits to basic Web authoring for components/sections. A public whole-multi-section publication protocol and visual cinematic editor are not implicitly added; scope and design them separately if required. Official 5-1 must be fully playable offline.
 
 ### P10 — 真机打磨与完成 / Device polish and completion
+
+**2026-09-28 修订 / Revision:** 5-1 与前四章共用顶部按钮和提示组件；后台保存不改变暂停菜单布局，自动传感器切换不再短暂弹出暂停菜单。新增八帧主角行走，以实际落地移动距离切换；头灯围绕灯口随步态上下约 ±3° 晃动，“减少动态效果”时关闭。无光区域接近黑色，固定幼虫只保留微小自发光点，光群及检查点仍提供局部照明，光源继续穿透地面。地下河入口已复现并修复无洞穴组件时读取提示的空值异常；实际切区和上船回归测试覆盖该路径。地图内容哈希未改变，现有四区续玩保留。详见 [本轮证据](evidence/2026-09-28-glowworm-ui-lighting/README.md)。
+
+5-1 now shares top controls and hint components with Chapters 1–4. Background
+saving keeps the pause menu stable; automatic capture reconfiguration no longer
+briefly opens it. Eight traveller poses follow actual grounded travel. The
+headlamp rotates about its lamp pivot by approximately ±3° with walking; reduced
+motion disables sway. Unlit terrain is nearly black, while tiny stationary
+larvae, swarms and checkpoints retain their distinct lighting roles. Light still
+passes through terrain. A reproduced null access in the river-entry hint is fixed
+and covered by a real region-transition/boarding widget test. The map content
+hash is unchanged, preserving current four-region resumes. See the evidence
+link above; these changes do not close the native acceptance items below.
 
 - [ ] iPhone 完成整关与故障场景后，完成 Android 对应矩阵。 / Complete the iPhone journey/failure matrix, then the Android equivalent.
 - [ ] 测量时长、死亡热点、发声频率、输入可靠性、帧时间与观景停留感。 / Measure duration, death hotspots, vocal frequency, input reliability, frame times and scenic engagement.

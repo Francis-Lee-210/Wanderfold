@@ -134,3 +134,25 @@ its native cleanup is stubbed, not hardware evidence. Changed 5-1 resumes restar
 under the new hash; previous completion and preferences remain. New device
 acceptance and performance measurement remain open. See
 [full evidence and native checklist](evidence/2026-09-28-glowworm-four-regions/README.md).
+
+## 2026-09-28 · Shared UI, eight-frame walk, darkness and river-entry fix
+
+Reproduced the underground-river white screen as a null cavern access in the
+walking hint after a successful region load. The hint now handles the ferry
+explicitly; a mounted depths→river→manual-boarding regression passes. Extracted
+the ordinary top row into shared `LevelHud` and reused `SensorGameplayHint`.
+Background saves keep the pause panel stable; automatic capture reconfiguration
+does not display it. Eight new imagegen poses reference `hero-atlas-v1.png` and
+share foot anchors; grounded travel drives animation. The lamp gains small
+gait-driven sway, disabled with reduced motion, and the unlit cave becomes
+nearly black. Self-emitting stationary larvae remain tiny and distinct.
+
+本轮修复五项反馈；八帧原图、提示词和游戏渲染留档。地图哈希与四区存档兼容保持不变。
+此前四章共用原 UI 的抽取组件，不改变机制、输入阈值或地图。
+
+Checks: analyzer clean; 41 focused passes; final full Flutter suite 820 passes
+and one existing skip. A first full-run balance timing failure passed alone and
+on the final full rerun; details are retained in the evidence. Full workspace,
+35 desktop plus compiled-JavaScript checks, generated assets/maps and legacy
+fingerprints pass. Native art, comfort and performance acceptance remain open.
+See [commands, captures and limits](evidence/2026-09-28-glowworm-ui-lighting/README.md).

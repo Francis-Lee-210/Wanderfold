@@ -32,6 +32,7 @@ class GlowwormController extends ChangeNotifier {
   GouacheAssets? assets;
   PlayerPreferences preferences = const PlayerPreferences();
   bool busy = false, closed = false, saving = false;
+  bool reconfiguring = false;
   String? error, saveError;
   int _generation = 0;
   String _configuration = '';
@@ -95,6 +96,7 @@ class GlowwormController extends ChangeNotifier {
   }
 
   Future<void> pause({bool save = true}) async {
+    reconfiguring = false;
     ++_generation;
     busy = false;
     run.setPaused(true);
@@ -143,6 +145,7 @@ class GlowwormController extends ChangeNotifier {
   }
 
   Future<void> _reconfigure() async {
+    reconfiguring = true;
     final generation = ++_generation;
     busy = true;
     run.setPaused(true);
@@ -151,6 +154,8 @@ class GlowwormController extends ChangeNotifier {
     if (closed || generation != _generation) return;
     busy = false;
     await resume();
+    reconfiguring = false;
+    _notify();
   }
 
   Future<void> persist() {

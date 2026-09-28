@@ -26,6 +26,8 @@ class SectionedRun {
   FerryPhase ferryPhase = FerryPhase.approach;
   double boatX = 360, boardingSeconds = 0, cruiseSeconds = 0;
   double deathSeconds = 0;
+  // Presentation distance: excludes pauses, air time and region/respawn jumps.
+  double walkDistance = 0;
   PlayerKinematicState? deathPose;
   int? scenicMark;
   LevelCheckpoint? _rest;
@@ -65,6 +67,7 @@ class SectionedRun {
     world = candidate;
     if (lamp != null && world.cavern != null) world.cavern!.lampSeconds = lamp;
     sectionIndex = index;
+    walkDistance = 0;
     world.setPaused(paused);
     revision++;
   }
@@ -101,7 +104,7 @@ class SectionedRun {
     if (section.ferry) return _stepFerry(input, signals);
     // Samples are timestamped on the whole-stage clock. Retimestamp only their
     // age, never stale data, into this section's independent fixed-step clock.
-    final events = world.step(input, worldInput: _localFrame(signals));
+    final events = _walkStep(input, _localFrame(signals));
     if (events.contains(LevelEvent.died)) {
       deaths++;
       attempts++;
@@ -115,6 +118,19 @@ class SectionedRun {
     if (events.contains(LevelEvent.completed)) {
       _load(sectionIndex + 1);
       return const [];
+    }
+    return events;
+  }
+
+  List<LevelEvent> _walkStep(PlayerInputFrame input, WorldInputFrame signals) {
+    final before = world.player;
+    final events = world.step(input, worldInput: signals);
+    final after = world.player;
+    if (before.grounded &&
+        after.grounded &&
+        !(world.cavern?.sliding ?? false) &&
+        !events.contains(LevelEvent.died)) {
+      walkDistance += (after.x - before.x).abs();
     }
     return events;
   }
@@ -144,7 +160,7 @@ class SectionedRun {
           revision++;
           return const [];
         }
-        final events = world.step(input, worldInput: _localFrame(signals));
+        final events = _walkStep(input, _localFrame(signals));
         if (events.contains(LevelEvent.checkpoint)) _capture();
         if (events.contains(LevelEvent.died)) {
           deaths++;
@@ -189,7 +205,7 @@ class SectionedRun {
           _capture();
         }
       case FerryPhase.shore:
-        final events = world.step(input, worldInput: WorldInputFrame.empty);
+        final events = _walkStep(input, WorldInputFrame.empty);
         if (events.contains(LevelEvent.completed)) {
           completed = true;
           ferryPhase = FerryPhase.complete;

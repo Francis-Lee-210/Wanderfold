@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/glowworm_page.dart';
@@ -6,6 +8,9 @@ import 'package:journalocracy_mobile/gameplay/glowworm/cavern_capture.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/gouache_assets.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/gouache_scene.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/sectioned_run.dart';
+import 'package:journalocracy_mobile/gameplay/level_hud.dart';
+import 'package:journalocracy_mobile/gameplay/sensor_gameplay_hint.dart';
+import 'package:journalocracy_mobile/presentation/paper_palette.dart';
 import 'package:journalocracy_mobile/preferences/player_preferences.dart';
 
 import 'sectioned_run_test.dart' as fixture;
@@ -18,6 +23,15 @@ import 'package:journalocracy_mobile/preferences/preferences_scope.dart';
 
 import '../sensors/sensor_session_test.dart' show FakeDevice;
 
+class _SlowStopDevice extends FakeDevice {
+  Completer<void>? stopGate;
+  @override
+  Future<void> stop() async {
+    await super.stop();
+    await stopGate?.future;
+  }
+}
+
 void main() {
   setUpAll(loadSensorCaptureFonts);
   testWidgets(
@@ -28,10 +42,14 @@ void main() {
       addTearDown(tester.view.reset);
       final stage = (await tester.runAsync(fixture.load))!;
       var saveSucceeds = true;
+      Completer<void>? pendingSave;
       final c = GlowwormController(
         stage: stage,
         capture: CavernCapture(author: true, device: FakeDevice()),
-        saveCheckpoint: (_) async => saveSucceeds,
+        saveCheckpoint: (_) async {
+          await pendingSave?.future;
+          return saveSucceeds;
+        },
         onCompleted: (_) {},
       );
       final prefs = PreferencesController(
@@ -45,6 +63,15 @@ void main() {
         PreferencesScope(
           controller: prefs,
           child: MaterialApp(
+            theme: ThemeData(
+              colorScheme: ColorScheme.fromSeed(
+                seedColor: PaperPalette.moss,
+                primary: PaperPalette.ink,
+                surface: PaperPalette.paper,
+                secondary: PaperPalette.light,
+              ),
+              useMaterial3: true,
+            ),
             builder: sensorCaptureBuilder,
             home: Builder(
               builder: (context) => Scaffold(
@@ -68,6 +95,20 @@ void main() {
         ),
       );
       await tapText(tester, 'Journey fixture');
+      final continueButton = find.widgetWithText(FilledButton, 'Continue');
+      final menuPosition = tester.getRect(continueButton);
+      pendingSave = Completer<void>();
+      final saving = c.persist();
+      await tester.pump();
+      expect(c.saving, true);
+      expect(find.text('Preparing…'), findsNothing);
+      expect(tester.getRect(continueButton), menuPosition);
+      expect(tester.widget<FilledButton>(continueButton).onPressed, isNotNull);
+      pendingSave.complete();
+      await saving;
+      pendingSave = null;
+      await tester.pump();
+      expect(tester.getRect(continueButton), menuPosition);
       await captureSensorGame(tester, 'glowworm-pause-menu');
       await tapText(tester, 'Stage guide');
       expect(find.textContaining('Outside the cave:'), findsOneWidget);
@@ -78,6 +119,8 @@ void main() {
       await routeFrames(tester);
       await tapText(tester, 'Continue');
       expect(c.run.paused, false);
+      expect(find.byType(LevelHud), findsOneWidget);
+      expect(find.byType(SensorGameplayHint), findsOneWidget);
       await captureSensorGame(tester, 'glowworm-game-hud');
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
       await tester.pump();
@@ -102,6 +145,71 @@ void main() {
       await tester.pump();
     },
   );
+  testWidgets(
+    'entering the river through the real region exit keeps a playable page',
+    (tester) async {
+      tester.view.physicalSize = const Size(844, 390);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final stage = (await tester.runAsync(fixture.load))!;
+      final device = _SlowStopDevice();
+      final c = GlowwormController(
+        stage: stage,
+        capture: CavernCapture(author: true, device: device),
+        saveCheckpoint: (_) async => true,
+        onCompleted: (_) {},
+      );
+      c.preferences = const PlayerPreferences(
+        music: false,
+        soundEffects: false,
+      );
+      c.assets = await tester.runAsync(GouacheAssets.load);
+      c.run.inspectSection(2);
+      c.run.world.placeAtSafeSupport(x: 333 * 32, feet: 768);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: GlowwormPage(
+            stage: stage,
+            controller: c,
+            saveCheckpoint: (_) async => true,
+            onCompleted: (_) {},
+          ),
+        ),
+      );
+      device.stopGate = Completer<void>();
+      await tester.tap(find.text('Continue'));
+      for (var i = 0; i < 25; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      expect(c.run.sectionIndex, 3);
+      expect(c.run.ferryPhase, FerryPhase.approach);
+      expect(c.reconfiguring, true);
+      expect(
+        find.text('Take a breath'),
+        findsNothing,
+        reason: 'Automatic capture changes must not flash the pause menu.',
+      );
+      device.stopGate!.complete();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 150));
+      expect(c.reconfiguring, false);
+      expect(c.run.paused, false);
+      expect(tester.takeException(), isNull);
+      expect(find.text('RIGHT'), findsOneWidget);
+      final right = await tester.startGesture(
+        tester.getCenter(find.text('RIGHT')),
+      );
+      for (var i = 0; i < 100; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      await right.up();
+      expect(c.run.ferryPhase, FerryPhase.manual);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump();
+    },
+  );
+
   testWidgets(
     'diagnostics default to full light, can restore darkness and inspect sections',
     (tester) async {

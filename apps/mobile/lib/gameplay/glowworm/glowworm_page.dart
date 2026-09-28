@@ -19,6 +19,8 @@ import '../input/world_input_frame.dart';
 import '../run_completion.dart';
 import '../thumb_controls.dart';
 import '../level_menu.dart';
+import '../level_hud.dart';
+import '../sensor_gameplay_hint.dart';
 import '../../presentation/paper_palette.dart';
 import '../world/level_checkpoint.dart';
 import 'glowworm_controller.dart';
@@ -248,7 +250,7 @@ class _GlowwormPageState extends State<GlowwormPage>
     setState(() {});
   }
 
-  bool get _menuBusy => controller.busy || controller.saving || actionBusy;
+  bool get _menuBusy => controller.busy || actionBusy;
 
   void _showMenu(_CaveMenu value) {
     returnsToPause = controller.run.paused;
@@ -326,6 +328,7 @@ class _GlowwormPageState extends State<GlowwormPage>
           ? 'Enjoy the underground river.'
           : 'Tilt gently right toward the waiting guide.';
     }
+    if (r.section.ferry) return 'Walk onto the boat.';
     final stations = r.world.nearbyStations;
     if (stations.isNotEmpty) {
       final v = r.world.mechanisms!.view(stations.first);
@@ -340,16 +343,18 @@ class _GlowwormPageState extends State<GlowwormPage>
         _ => r.section.hint,
       };
     }
-    if (r.world.cavern!
-        .of(ComponentKind.slideZone)
-        .any(
-          (e) => r.player.x >= e.x * 32 && r.player.x <= (e.x + e.width) * 32,
-        )) {
+    if (r.world.cavern
+            ?.of(ComponentKind.slideZone)
+            .any(
+              (e) =>
+                  r.player.x >= e.x * 32 && r.player.x <= (e.x + e.width) * 32,
+            ) ==
+        true) {
       return 'Hold neutral briefly, then tilt right to slide.';
     }
     return r.section.zone == 'pasture'
-        ? 'Climb toward the cave. Jump from the edge; gold arrows mark slide passages.'
-        : 'Make a short sound for light. Walk under silk; jump only where the roof is clear.';
+        ? 'Climb toward the cave. Jump over gaps.'
+        : 'Make a short sound to light the way.';
   }
 
   @override
@@ -433,88 +438,42 @@ class _GlowwormPageState extends State<GlowwormPage>
                       top: 8,
                       left: 12,
                       right: 12,
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          color: PaperPalette.paper.withValues(alpha: .94),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Row(
-                          children: [
-                            IconButton.filledTonal(
-                              tooltip: 'Exit level',
-                              onPressed: () => _showMenu(_CaveMenu.leave),
-                              icon: const Icon(Icons.arrow_back),
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                widget.stage.title,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                  color: PaperPalette.ink,
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                            ),
-                            Text(
-                              'Attempt ${r.attempts}',
-                              style: const TextStyle(color: PaperPalette.ink),
-                            ),
-                            IconButton.filledTonal(
-                              tooltip: 'Restart options',
-                              onPressed: () => _showMenu(_CaveMenu.restart),
-                              icon: const Icon(Icons.replay),
-                            ),
-                            IconButton.filledTonal(
-                              tooltip: r.paused
-                                  ? 'Resume level'
-                                  : 'Pause level',
-                              onPressed: r.completed
-                                  ? null
-                                  : r.paused
-                                  ? _resume
-                                  : () => _showMenu(_CaveMenu.pause),
-                              icon: Icon(
-                                r.paused ? Icons.play_arrow : Icons.pause,
-                              ),
-                            ),
-                          ],
-                        ),
+                      child: LevelHud(
+                        title: widget.stage.title,
+                        attempts: r.attempts,
+                        paused: r.paused,
+                        textColor: r.section.zone == 'pasture'
+                            ? PaperPalette.ink
+                            : PaperPalette.paper,
+                        onExit: () => _showMenu(_CaveMenu.leave),
+                        onRestart: () => _showMenu(_CaveMenu.restart),
+                        onTogglePause: r.completed || controller.reconfiguring
+                            ? null
+                            : r.paused
+                            ? _resume
+                            : () => _showMenu(_CaveMenu.pause),
                       ),
                     ),
-                    if (!r.paused)
+                    if (!r.paused && r.ferryPhase != FerryPhase.cruise)
                       Positioned(
-                        top: 66,
-                        right: 16,
-                        child: GestureDetector(
-                          onTap: () => _showMenu(_CaveMenu.help),
-                          child: Container(
-                            constraints: BoxConstraints(
-                              maxWidth: (MediaQuery.sizeOf(context).width * .50)
-                                  .clamp(180, 380),
-                            ),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                              vertical: 8,
-                            ),
-                            decoration: BoxDecoration(
-                              color: PaperPalette.light,
-                              border: Border.all(color: PaperPalette.ink),
-                              borderRadius: BorderRadius.circular(4),
-                            ),
-                            child: Text(
-                              _instruction,
-                              style: const TextStyle(
-                                color: PaperPalette.ink,
-                                fontSize: 12,
-                              ),
-                            ),
+                        top: 54,
+                        left: 12,
+                        right: 12,
+                        child: Align(
+                          alignment: Alignment.topRight,
+                          child: SensorGameplayHint(
+                            key: const ValueKey('sensor-gameplay-hint'),
+                            text: _instruction,
+                            icon: r.section.ferry
+                                ? Icons.sailing_outlined
+                                : r.section.zone == 'pasture'
+                                ? Icons.screen_rotation
+                                : Icons.mic_none,
+                            onTap: () => _showMenu(_CaveMenu.help),
                           ),
                         ),
                       ),
-                    if (!r.paused)
+                    if (widget.diagnostics && !r.paused)
                       Positioned(
                         top: 66,
                         left: 20,
@@ -557,7 +516,9 @@ class _GlowwormPageState extends State<GlowwormPage>
                           child: const Text('Progress not saved · retry'),
                         ),
                       ),
-                    if (r.paused || controller.busy) _menu(preferences),
+                    if ((r.paused || controller.busy) &&
+                        !controller.reconfiguring)
+                      _menu(preferences),
                   ],
                 ),
               ),
@@ -606,7 +567,6 @@ class _GlowwormPageState extends State<GlowwormPage>
                 Text(error, style: const TextStyle(color: PaperPalette.danger)),
               if (controller.saveError case final error?)
                 Text(error, style: const TextStyle(color: PaperPalette.danger)),
-              if (_menuBusy) const Text('Preparing…'),
               if (page == _CaveMenu.pause || page == _CaveMenu.completed) ...[
                 Text(
                   r.completed

@@ -13,6 +13,110 @@ import 'sectioned_run_test.dart' as fixture;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test(
+    'walking renders eight anchored poses and reduced motion steadies the lamp',
+    () async {
+      final assets = await GouacheAssets.load();
+      addTearDown(assets.dispose);
+      final run = SectionedRun(await fixture.load())..inspectSection(1);
+      run.world.placeAtSafeSupport(x: 600, feet: 768);
+      run.setPaused(false);
+      for (var i = 0; i < 10; i++) {
+        run.step(
+          const PlayerInputFrame(horizontal: 1),
+          fixture.signal(run.ticks + 1),
+        );
+      }
+      expect(run.world.player.grounded, true);
+      expect(run.walkDistance, greaterThan(0));
+      final travelled = run.walkDistance;
+      run.setPaused(true);
+      run.step(
+        const PlayerInputFrame(horizontal: 1),
+        fixture.signal(run.ticks + 1),
+      );
+      expect(run.walkDistance, travelled);
+      run.world.cavern!.lampSeconds = 2;
+      Future<ui.Image> render(
+        double distance, {
+        bool steady = false,
+        bool inspection = false,
+      }) async {
+        run.walkDistance = distance;
+        final recorder = ui.PictureRecorder();
+        GouacheScene(
+          assets: assets,
+          world: run.world,
+          run: run,
+          reducedMotion: steady,
+          inspectionLighting: inspection,
+        ).paint(ui.Canvas(recorder), const ui.Size(800, 450));
+        final picture = recorder.endRecording();
+        final image = await picture.toImage(800, 450);
+        picture.dispose();
+        return image;
+      }
+
+      Future<double> lightDifference(bool steady) async {
+        final a = await render(14, steady: steady),
+            b = await render(42, steady: steady);
+        final aa = (await a.toByteData())!, bb = (await b.toByteData())!;
+        var total = 0;
+        for (var y = 195; y < 335; y++) {
+          for (var x = 370; x < 475; x++) {
+            for (var ch = 0; ch < 3; ch++) {
+              total +=
+                  (aa.getUint8((y * 800 + x) * 4 + ch) -
+                          bb.getUint8((y * 800 + x) * 4 + ch))
+                      .abs();
+            }
+          }
+        }
+        a.dispose();
+        b.dispose();
+        return total / (140 * 105 * 3);
+      }
+
+      expect(await lightDifference(false), greaterThan(.1));
+      expect(await lightDifference(true), lessThan(.01));
+      final sheet = ui.PictureRecorder(), board = ui.Canvas(sheet);
+      final silhouettes = <String>{};
+      for (var i = 0; i < 8; i++) {
+        final frame = await render(i * 14 + 1, steady: true, inspection: true);
+        final pixels = (await frame.toByteData())!;
+        final signature = <int>[];
+        for (var y = 245; y < 305; y++) {
+          for (var x = 255; x < 310; x++) {
+            signature.add(pixels.getUint32((y * 800 + x) * 4));
+          }
+        }
+        silhouettes.add(signature.join(','));
+        board.drawImageRect(
+          frame,
+          const ui.Rect.fromLTWH(245, 230, 80, 90),
+          ui.Rect.fromLTWH((i % 4) * 240, (i ~/ 4) * 270, 240, 270),
+          ui.Paint(),
+        );
+        frame.dispose();
+      }
+      expect(
+        silhouettes,
+        hasLength(8),
+        reason: 'Every intermediate pose must be used.',
+      );
+      final picture = sheet.endRecording(),
+          image = await picture.toImage(960, 540);
+      final evidence = Platform.environment['GLOWWORM_CAPTURE_DIR'];
+      if (evidence != null) {
+        await Directory(evidence).create(recursive: true);
+        final bytes = (await image.toByteData(format: ui.ImageByteFormat.png))!;
+        await File('$evidence/walking-eight-poses.png')
+            .writeAsBytes(bytes.buffer.asUint8List());
+      }
+      image.dispose();
+      picture.dispose();
+    },
+  );
   test('headlamp reveals terrain below the floor and inspection removes the dark mask', () async {
     final assets = await GouacheAssets.load();
     addTearDown(assets.dispose);
@@ -60,6 +164,16 @@ void main() {
     final dark = await sample(lamp: false),
         lit = await sample(lamp: true),
         full = await sample(lamp: false, inspection: true);
+    expect(
+      dark.$2,
+      lessThan(6),
+      reason: 'Unlit distant rock should remain almost black.',
+    );
+    expect(
+      lit.$2,
+      lessThan(6),
+      reason: 'The short headlamp must not reveal distant rock.',
+    );
     expect(
       lit.$1,
       greaterThan(dark.$1 + 10),
@@ -168,12 +282,14 @@ void main() {
     () async {
       final assets = await GouacheAssets.load();
       addTearDown(assets.dispose);
-      expect(assets.images.length, 16);
+      expect(assets.images.length, 17);
       final stage = await fixture.load();
       final evidence = Platform.environment['GLOWWORM_CAPTURE_DIR'];
       for (final spec in [
         ('pasture', 0),
         ('cave', 1),
+        ('unlit-cave', 1),
+        ('headlamp-only', 1),
         ('hall', 3),
         ('boarding', 3),
         ('inspection', 1),
@@ -185,6 +301,10 @@ void main() {
         final run = SectionedRun(stage)..inspectSection(spec.$2);
         if (spec.$1 == 'pasture') {
           run.world.placeAtSafeSupport(x: 168 * 32, feet: 608);
+        }
+        if (spec.$1 == 'unlit-cave' || spec.$1 == 'headlamp-only') {
+          run.world.placeAtSafeSupport(x: 600, feet: 768);
+          run.world.cavern!.lampSeconds = spec.$1 == 'headlamp-only' ? 2 : 0;
         }
         if (spec.$1 == 'cave' || spec.$1 == 'inspection') {
           run.world.placeAtSafeSupport(x: 54 * 32, feet: 768);

@@ -18,6 +18,7 @@ import 'input/gameplay_sensor_input.dart';
 import 'input/world_input_frame.dart';
 import '../sensors/sensor_signal.dart';
 import 'sensor_gameplay_hint.dart';
+import 'level_hud.dart';
 import 'colour_camera_preview.dart';
 import 'microphone_gameplay_status.dart';
 import 'level_menu.dart';
@@ -1137,54 +1138,19 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
                           top: 8,
                           left: 12,
                           right: 12,
-                          child: Row(
-                            children: [
-                              IconButton.filledTonal(
-                                tooltip: 'Exit level',
-                                onPressed: widget.exitEnabled ? _exit : null,
-                                icon: const Icon(Icons.arrow_back),
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Text(
-                                  widget.title,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                    color: PaperPalette.ink,
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                              ),
-                              Text(
-                                'Attempt ${simulation.attempts}',
-                                style: const TextStyle(color: PaperPalette.ink),
-                              ),
-                              const SizedBox(width: 8),
-                              IconButton.filledTonal(
-                                tooltip: 'Restart options',
-                                onPressed:
-                                    widget.restartEnabled &&
-                                        widget.runReplay == null
-                                    ? _restart
-                                    : null,
-                                icon: const Icon(Icons.replay),
-                              ),
-                              IconButton.filledTonal(
-                                tooltip: simulation.paused
-                                    ? 'Resume level'
-                                    : 'Pause level',
-                                onPressed: _game.replayEnded
-                                    ? null
-                                    : _togglePause,
-                                icon: Icon(
-                                  simulation.paused
-                                      ? Icons.play_arrow
-                                      : Icons.pause,
-                                ),
-                              ),
-                            ],
+                          child: LevelHud(
+                            title: widget.title,
+                            attempts: simulation.attempts,
+                            paused: simulation.paused,
+                            onExit: widget.exitEnabled ? _exit : null,
+                            onRestart:
+                                widget.restartEnabled &&
+                                    widget.runReplay == null
+                                ? _restart
+                                : null,
+                            onTogglePause: _game.replayEnded
+                                ? null
+                                : _togglePause,
                           ),
                         ),
                         if (widget.runReplay == null &&
