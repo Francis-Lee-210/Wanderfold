@@ -199,3 +199,32 @@ normal campaign profile build completed in 20.5 seconds and was installed on
 the iPhone. Initial launch was blocked by the locked device, so the user was
 asked to unlock. No push, PR or merge. Detailed evidence and device follow-up:
 [river and ceiling verification](evidence/2026-09-28-glowworm-river-ceiling/README.md).
+
+
+## 2026-09-28 · Sheltered cove mooring; original walking retained
+
+Replaced the detached rectangular NPC bank with a generated connected limestone
+alcove and low timber landing. Wet roots, a small warm lantern and rope bollard
+establish a used mooring. The presentation deploys a short gangway while docked,
+walks the ferryman onto the boat, settles him behind the near hull and retracts
+the gangway before sailing. World geometry, berth, cinematic duration and save
+identity remain unchanged.
+泊位改为连接洞壁的凹湾岩岸与低木台，加入浸水边缘、暖灯和缆绳柱；短跳板只在停靠
+登船期间展开，人物坐稳后收回。地图与存档身份、航程时长不变。
+
+The user rejected the independently generated walking alternatives because they
+differed visibly from the old character. Restored the exact prior v4 walk art,
+eight frame definitions and playback; both clients' old PNGs are byte-identical
+to the preceding commit. Rejected frames are absent from the runtime pack.
+按用户最新意见保留旧版步态；新增姿势不接入，不宣称步态问题已解决。
+
+See [checks, screenshots and native acceptance limits](evidence/2026-09-28-glowworm-mooring/README.md).
+
+Verification: 61 focused tests, 831 full mobile tests (one existing skip), clean
+analysis; 136 Web / 8 API / 45 contracts and 35 desktop checks plus compiled JS
+passed. Art, maps and legacy hashes passed. The 24.5-second profile build was
+installed with app data preserved; launch is blocked by the locked iPhone and
+native review remains pending. Only a local milestone commit is authorized;
+no push, PR or merge.
+检查通过：专项 61、全量移动端 831（既有跳过 1），其余仓库检查通过；新版已安装，
+锁屏阻止启动，等待解锁与真机验收。

@@ -631,6 +631,8 @@ Headlamp, swarm, fixed-lamp and checkpoint light footprints pass through terrain
 
 ### P10 — 真机打磨与完成 / Device polish and completion
 
+**凹湾泊位与旧版步态 / Sheltered mooring and retained walk:** 地下河中途泊位采用连接洞壁的石灰岩凹湾、低木台、暖灯和缆绳柱。岩脚浸水并有破碎倒影，船沿岸前停靠；停稳后展开短跳板，NPC 登船坐稳后收回，再开始航行。用户否决本轮新生成的行走图集，继续使用旧版 `hero-walk-v4` 八帧及原播放逻辑，步态流畅度不视为已验收。 / The intermediate mooring now joins the cave wall with a low timber landing, warm lantern and rope bollard. Submerged roots and broken reflections connect it to the water. The boat docks in front; the short gangway deploys after docking and retracts after boarding. The user rejected the new walk alternatives: retain the previous `hero-walk-v4` eight frames and playback. Walking smoothness remains open. [本轮检查 / Verification](evidence/2026-09-28-glowworm-mooring/README.md).
+
 **地下河与动作规则复验 / River and pose follow-up:** 洞内和地下河恢复音景时保持相同的 iOS 播放/录制兼容配置；先等录音资源释放，地下河仍停止麦克风采集。固定幼虫随主要地面高度锚定的低洞顶显示，站立时即可看见；碰撞和地图身份不变。只有实际从滑铲状态起跳才保留 0.14 秒落地帧，普通跳跃直接回到站立/行走。 / Cave and river playback retain a compatible iOS audio category after capture teardown; microphone capture remains off on the river. Lower world-anchored colonies are visible while standing. Only an accepted slide-origin jump receives the 0.14-second landing pose; ordinary jumps return directly to idle/walk.
 
 **行走暂缓实现 / Walking implementation deferred:** 用户再次指出顿挫，当前八帧与整图混合未获体验验收。本轮只写[连贯步态研究](GLOWWORM_WALK_ANIMATION_STUDY.md)，推荐先做统一骨架导出序列帧的小样；未经下一步授权不替换当前步态。 / The user still reports jerky walking. The existing eight poses and crossfades are not accepted as smooth. This revision only studies a rig-authored sprite sequence; no walking implementation or art changes. See [verification](evidence/2026-09-28-glowworm-river-ceiling/README.md).

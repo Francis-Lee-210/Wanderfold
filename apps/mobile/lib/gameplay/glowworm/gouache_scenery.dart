@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 
 import 'gouache_assets.dart';
+import 'gouache_mooring.dart';
 
 /// Deterministic scenery in world/parallax space. Decorative silk never enters
 /// collision, and no feature is randomly relocated on a camera tile boundary.
@@ -212,6 +213,47 @@ class GouacheScenery {
       sprite(
         'stalactite',
         Rect.fromLTWH(x, view.top - 90, 70, 660 - view.top + 90),
+      );
+    }
+  }
+
+  void mooring() {
+    final bank = GouacheMooring.bank;
+    if (!bank.overlaps(view)) return;
+    canvas.save();
+    canvas.clipPath(GouacheMooring.bankOutline);
+    sprite('river-cove', bank);
+    canvas.restore();
+    canvas.save();
+    final reflections = Path();
+    for (var i = 0; i < 6; i++) {
+      reflections.addRect(
+        Rect.fromLTWH(
+          bank.left + 26 + i * 4,
+          GouacheMooring.waterY + 6 + i * 6,
+          bank.width - 52 - i * 8,
+          2,
+        ),
+      );
+    }
+    canvas.clipPath(reflections);
+    canvas.translate(0, GouacheMooring.waterY * 2);
+    canvas.scale(1, -1);
+    canvas.clipPath(GouacheMooring.bankOutline);
+    sprite('river-cove', bank, opacity: .13);
+    canvas.restore();
+    // Short broken water highlights cross the submerged roots. No rectangular
+    // river patch or separate floating rock is drawn over the foreground lane.
+    for (var i = 0; i < 18; i++) {
+      final x = bank.left + 22 + i * 29.0;
+      final y = GouacheMooring.waterY + 2 + i % 3 * 4.0;
+      final drift = reducedMotion ? 0.0 : math.sin(time * .7 + i) * 2;
+      canvas.drawLine(
+        Offset(x + drift, y),
+        Offset(x + drift + 8 + noise(i) * 12, y),
+        Paint()
+          ..strokeWidth = .8
+          ..color = teal.withValues(alpha: .18),
       );
     }
   }

@@ -105,6 +105,12 @@
       "width": 1774,
       "height": 887,
       "sha256": "dd068ed0e39203086071a152a8cf000895fcab83df12b44b6e833ae95626ed2d"
+    },
+    "river-cove-v2": {
+      "file": "river-cove-v2.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "ad5b290add965b27eb6379650d7974027a72a06d969812c13843eeb4a7e958de"
     }
   },
   "sprites": {
@@ -736,6 +742,15 @@
         450,
         350,
         400
+      ]
+    },
+    "river-cove": {
+      "asset": "river-cove-v2",
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
       ]
     }
   }

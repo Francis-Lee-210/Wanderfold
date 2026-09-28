@@ -11,6 +11,7 @@ import '../world/mechanism_simulation.dart';
 import '../world/prism_bridge.dart';
 import 'cavern_mechanics.dart';
 import 'gouache_assets.dart';
+import 'gouache_mooring.dart';
 import 'gouache_scenery.dart';
 import 'gouache_geometry.dart';
 import 'sectioned_run.dart';
@@ -167,6 +168,7 @@ class GouacheScene extends CustomPainter {
     }
     if (ferry) {
       scenery.voyage(seconds, run!.boatX);
+      scenery.mooring();
       _ferry();
     }
     if ((run?.deathSeconds ?? 0) > 0) {
@@ -605,29 +607,27 @@ class GouacheScene extends CustomPainter {
   void _ferry() {
     final r = run!;
     final x = r.boatX, y = 768.0;
-    // The pier is on the raised BACK bank. Only a boarding gangway touches
-    // the ferry; it retracts before the boat moves past the bank.
-    // Solid limestone bank. The retained stream-mouth artwork is not a shore.
-    sprite('cave-fill', const Rect.fromLTWH(1534, 716, 184, 81));
-    sprite('cave-top', const Rect.fromLTWH(1534, 711, 184, 50));
-    sprite('dock', const Rect.fromLTWH(1540, 696, 150, 36));
     sprite('boat', Rect.fromLTWH(x - 90, y - 10, 180, 34));
     final boarding = r.ferryPhase == FerryPhase.boarding;
-    final aboard = r.npcAboard;
-    final nx = aboard
-        ? x + 32
+    final progress = boardingProgress(r);
+    final settling = boarding ? GouacheMooring.settleProgress(progress) : 0.0;
+    final aboard = r.npcAboard || (boarding && progress >= .82);
+    final position = r.npcAboard
+        ? Offset(x + 32, y + 25)
         : boarding
-        ? 1590 - (boardingProgress(r) * (1590 - x - 32))
-        : 1590;
+        ? GouacheMooring.guideFoot(x, progress)
+        : GouacheMooring.waiting;
     final rowing = r.ferryPhase == FerryPhase.cruise;
     final pose = aboard
         ? 'npc-row-${!rowing || reducedMotion ? 0 : (time * 1.4).floor() % 2}'
-        : boarding
+        : boarding && GouacheMooring.walkProgress(progress) > 0
         ? 'npc-walk-${(time * 8).floor() % 4}'
         : 'npc-1';
     if (boarding) {
-      final from = const Offset(1540, 716), to = Offset(x + 32, 765);
-      final delta = to - from;
+      final from = GouacheMooring.bankEnd;
+      final delta =
+          (GouacheMooring.boatEnd(x) - from) *
+          GouacheMooring.gangwayExtension(progress);
       canvas.save();
       canvas.translate(from.dx, from.dy);
       canvas.rotate(math.atan2(delta.dy, delta.dx));
@@ -635,15 +635,10 @@ class GouacheScene extends CustomPainter {
       canvas.restore();
     }
     final source = assets.source(pose);
-    final h = aboard ? 68.0 : 56.0;
+    final h = r.npcAboard ? 68.0 : 56.0 + 12 * settling;
     final w = h * source.width / source.height;
     canvas.save();
-    final foot = aboard
-        ? y + 25
-        : boarding
-        ? 716 + ((boardingProgress(r) - 50 / 118) / (68 / 118)).clamp(0, 1) * 49
-        : 716.0;
-    canvas.translate(nx.toDouble(), foot.toDouble());
+    canvas.translate(position.dx, position.dy);
     if (!aboard) canvas.scale(-1, 1);
     sprite(pose, Rect.fromLTWH(-w * (aboard ? .32 : .5), -h, w, h));
     canvas.restore();

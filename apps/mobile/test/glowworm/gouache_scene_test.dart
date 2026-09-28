@@ -428,7 +428,7 @@ void main() {
     () async {
       final assets = await GouacheAssets.load();
       addTearDown(assets.dispose);
-      expect(assets.images.length, 17);
+      expect(assets.images.length, 18);
       final stage = await fixture.load();
       final evidence = Platform.environment['GLOWWORM_CAPTURE_DIR'];
       for (final spec in [
