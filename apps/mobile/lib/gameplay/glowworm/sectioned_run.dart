@@ -8,6 +8,7 @@ import '../movement/player_kinematic_state.dart';
 import '../run_completion.dart';
 import '../world/level_checkpoint.dart';
 import '../world/level_simulation.dart';
+import 'scenic_ferry.dart';
 
 enum FerryPhase { approach, manual, boarding, cruise, shore, complete }
 
@@ -207,7 +208,7 @@ class SectionedRun {
           stage.scenicSeconds.toDouble(),
           cruiseSeconds + dt,
         );
-        boatX = 1440 + 2210 * (cruiseSeconds / stage.scenicSeconds);
+        boatX = 1440 + 2210 * ScenicFerry.travelFraction(scenicStorySeconds);
         final mark = scenicStorySeconds >= 100
             ? 2
             : scenicStorySeconds >= 40
@@ -310,7 +311,7 @@ class SectionedRun {
             : 100) *
         stage.scenicSeconds /
         120;
-    boatX = 1440 + 2210 * (cruiseSeconds / stage.scenicSeconds);
+    boatX = 1440 + 2210 * ScenicFerry.travelFraction(scenicStorySeconds);
     if (mark == 3) {
       cruiseSeconds = stage.scenicSeconds.toDouble();
       _dock();

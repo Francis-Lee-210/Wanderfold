@@ -11,11 +11,11 @@ The manifest also records SHA-256, dimensions and hand-reviewed sprite source
 rectangles. Backgrounds are opaque; atlas backgrounds use alpha transparency.
 原始文件保留不变；清单记录选用版本、哈希、尺寸和检查过的运行时裁切区域。
 
-18 selected PNG files provide 71 named frames: traveller poses and supplemental
+19 selected PNG files provide 78 named frames: traveller poses and supplemental
 walk sequences, ferryman poses, boat/hull/oar/dock, terrain, bridge and mirror parts, natural cave props,
 and five background plates. The hero uses the approved cream hood and teal
 cloak. The ferryman is taller; passengers are drawn between the boat and its
-near hull. 18 张选用 PNG 共提供 71 个命名画面；逻辑碰撞与素材尺寸独立。
+near hull. 19 张选用 PNG 共提供 78 个命名画面；逻辑碰撞与素材尺寸独立。
 
 Terrain fill rectangles deliberately sample the opaque interior. Renderers tile
 those samples rather than stretching a cliff face to the bottom of the screen.
@@ -116,3 +116,31 @@ the selected source texture estimate to 108.01 MiB; it is culled outside view.
 This estimate excludes GPU copies, rendering surfaces and framework overhead.
 用户认为新步态与旧角色差异明显，因此继续沿用旧版 v4 八帧及原播放方式，不加载
 被否决的新姿势。凹湾新增 6 MiB 解码纹理；全包约 108.01 MiB，不等同于实际进程内存。
+
+
+## Ceiling variety and river gestures / 多样洞顶与船上动作
+
+`ceiling-variants-v1` is a 1254×1254 original transparent OpenAI built-in imagegen
+output, referenced to `cave-props-atlas-v2`. It supplies four different silhouettes:
+an asymmetric long fang cluster, folded curtain, forked pendant and broken needle
+shelf. Exact request: [`prompts/ceiling-variants-v1.txt`](prompts/ceiling-variants-v1.txt).
+Source rectangles were alpha-inspected without pixel edits. World-anchored
+arrangements vary shape, size and facing while preserving source proportions;
+roots overlap the opaque roof. These decorations do not alter hazard collision.
+新增四种钟乳石轮廓，原图像素保留；固定在世界坐标中，按原比例变化大小和朝向，
+根部与实心洞顶连接，不修改陷阱碰撞。
+
+Boat head turns reuse `hero-atlas-v1` pixels: `hero-boat-body`, `hero-head-right`
+and `hero-head-up` are new named rectangles in the existing texture. Left-looking
+mirrors only the head about its neck. The same body remains in place, with brief
+head-only blends; reduced motion disables idle scans. The ferryman points with
+`npc-6` (row 2, column 3 of `npc-atlas-v2`), rests in `npc-5`, and resumes the
+existing rowing poses. No character redraw or additional animation texture was
+needed. The retained v4 walking strip and its ground playback remain unchanged.
+主角左右看和仰望复用原图，仅头部转向，身体不翻转；摆渡人用原第二排第三格指引。
+不重绘角色、不新增角色纹理，继续保留旧版行走。
+
+The selected pack now has 19 textures / 78 rectangles, approximately 114.01 MiB
+of source decoded RGBA (+6 MiB for this atlas). This excludes GPU/framework
+overhead and is not native performance evidence. See the
+[river gesture verification](../../../docs/evidence/2026-09-28-glowworm-river-gestures/README.md).

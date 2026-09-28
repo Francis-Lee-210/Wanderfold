@@ -15,6 +15,7 @@ import 'gouache_mooring.dart';
 import 'gouache_scenery.dart';
 import 'gouache_geometry.dart';
 import 'sectioned_run.dart';
+import 'scenic_ferry.dart';
 
 /// Full light footprints deliberately pass through terrain and low arches.
 Path glowwormLightFootprint(Offset origin, double radius, {double? direction}) {
@@ -553,6 +554,10 @@ class GouacheScene extends CustomPainter {
   }
 
   void _hero() {
+    if (run?.onBoat ?? false) {
+      _boatHero();
+      return;
+    }
     final p = run?.player ?? world.player;
     final slide = world.cavern?.sliding ?? false;
     final facing = world.cavern?.facing ?? (p.velocityX < 0 ? -1 : 1);
@@ -604,6 +609,63 @@ class GouacheScene extends CustomPainter {
     canvas.restore();
   }
 
+  void _boatHero() {
+    // Reuse the old atlas pixels. Only the head changes; cloak, body and feet
+    // remain fixed, so looking back never flips the whole passenger.
+    const scale = 42 / 291;
+    final x = run!.player.x;
+    const neckY = 786 - 171 * scale;
+    sprite(
+      'hero-boat-body',
+      Rect.fromLTWH(x - 84 * scale, neckY, 168 * scale, 171 * scale),
+    );
+    final story = run!.scenicStorySeconds;
+    int look(double at) => reducedMotion
+        ? (at >= 55.5 && at < 61.4 ? 2 : 0)
+        : ScenicFerry.heroLook(at);
+    final now = look(story), before = look(story - .38);
+    // The change time is found on the deterministic story clock, never the
+    // wall clock. Pausing freezes both the gaze and its short transition.
+    var blend = 1.0;
+    if (now != before && !reducedMotion) {
+      var start = story - .38;
+      while (look(start) == before && start < story) {
+        start += .01;
+      }
+      final t = ((story - start) / .38).clamp(0.0, 1.0);
+      blend = t * t * (3 - 2 * t);
+    }
+    void head(int pose, double opacity, {bool additive = false}) {
+      final up = pose == 2;
+      final source = assets.source(up ? 'hero-head-up' : 'hero-head-right');
+      canvas.save();
+      canvas.translate(x + 15 * scale, neckY);
+      if (pose == 1) canvas.scale(-1, 1);
+      assets.draw(
+        canvas,
+        up ? 'hero-head-up' : 'hero-head-right',
+        Rect.fromLTWH(
+          -(up ? 75 : 81) * scale,
+          -source.height * scale,
+          source.width * scale,
+          source.height * scale,
+        ),
+        opacity: opacity,
+        blendMode: additive ? BlendMode.plus : BlendMode.srcOver,
+      );
+      canvas.restore();
+    }
+
+    if (blend < 1) {
+      canvas.saveLayer(Rect.fromLTWH(x - 16, neckY - 18, 34, 20), Paint());
+      head(before, 1 - blend);
+      head(now, blend, additive: true);
+      canvas.restore();
+    } else {
+      head(now, 1);
+    }
+  }
+
   void _ferry() {
     final r = run!;
     final x = r.boatX, y = 768.0;
@@ -617,9 +679,15 @@ class GouacheScene extends CustomPainter {
         : boarding
         ? GouacheMooring.guideFoot(x, progress)
         : GouacheMooring.waiting;
-    final rowing = r.ferryPhase == FerryPhase.cruise;
+    final story = r.scenicStorySeconds;
+    final cruising = r.ferryPhase == FerryPhase.cruise;
+    final rowing = cruising && ScenicFerry.rowing(story);
     final pose = aboard
-        ? 'npc-row-${!rowing || reducedMotion ? 0 : (time * 1.4).floor() % 2}'
+        ? rowing
+              ? 'npc-row-${reducedMotion ? 0 : (time * 1.4).floor() % 2}'
+              : cruising
+              ? ScenicFerry.guidePose(story)
+              : 'npc-row-0'
         : boarding && GouacheMooring.walkProgress(progress) > 0
         ? 'npc-walk-${(time * 8).floor() % 4}'
         : 'npc-1';
@@ -634,14 +702,57 @@ class GouacheScene extends CustomPainter {
       sprite('bridge', Rect.fromLTWH(0, -3, delta.distance, 9));
       canvas.restore();
     }
-    final source = assets.source(pose);
-    final h = r.npcAboard ? 68.0 : 56.0 + 12 * settling;
-    final w = h * source.width / source.height;
-    canvas.save();
-    canvas.translate(position.dx, position.dy);
-    if (!aboard) canvas.scale(-1, 1);
-    sprite(pose, Rect.fromLTWH(-w * (aboard ? .32 : .5), -h, w, h));
-    canvas.restore();
+    final previous = cruising ? ScenicFerry.guidePose(story - .28) : pose;
+    var blend = 1.0;
+    if (cruising &&
+        previous != ScenicFerry.guidePose(story) &&
+        !reducedMotion) {
+      var start = story - .28;
+      while (ScenicFerry.guidePose(start) == previous && start < story) {
+        start += .01;
+      }
+      blend = ((story - start) / .28).clamp(0.0, 1.0);
+    }
+    void guide(String frame, double opacity, {bool additive = false}) {
+      final source = assets.source(frame);
+      final h = frame == 'npc-5' || frame == 'npc-6'
+          ? 62.0
+          : r.npcAboard
+          ? 68.0
+          : 56.0 + 12 * settling;
+      final w = h * source.width / source.height;
+      canvas.save();
+      canvas.translate(position.dx, position.dy);
+      if (!aboard) canvas.scale(-1, 1);
+      assets.draw(
+        canvas,
+        frame,
+        Rect.fromLTWH(-w * (aboard ? .32 : .5), -h, w, h),
+        opacity: opacity,
+        blendMode: additive ? BlendMode.plus : BlendMode.srcOver,
+      );
+      canvas.restore();
+    }
+
+    if (cruising && story >= 55.5 && story < 60.5) {
+      // Rest the paddle visibly along the gunwale during the pointing gesture.
+      final oar = assets.source('oar');
+      sprite(
+        'oar',
+        Rect.fromLTWH(x - 12, 776, 92, 92 * oar.height / oar.width),
+      );
+    }
+    if (blend < 1) {
+      canvas.saveLayer(
+        Rect.fromLTWH(position.dx - 48, position.dy - 74, 140, 78),
+        Paint(),
+      );
+      guide(previous, 1 - blend);
+      guide(pose, blend, additive: true);
+      canvas.restore();
+    } else {
+      guide(pose, 1);
+    }
     if (r.onBoat) _hero();
   }
 

@@ -40,6 +40,41 @@ class GouacheScenery {
     );
   }
 
+  Iterable<(int, String, Rect)> ceilingPieces(double roof) sync* {
+    const stride = 94;
+    const arrangement = [0, 3, 1, 2, 3, 0, 2];
+    for (
+      var i = (view.left / stride).floor() - 2;
+      i * stride < view.right + 200;
+      i++
+    ) {
+      final variant = arrangement[(i + seed) % arrangement.length];
+      final name = 'ceiling-$variant', source = assets.source(name);
+      final height = [78.0, 72.0, 86.0, 58.0][variant] + noise(i * 11) * 6;
+      final width = height * source.width / source.height;
+      yield (
+        i,
+        name,
+        Rect.fromLTWH(
+          i * stride + noise(i * 3) * 22 - 11,
+          roof - 26 + noise(i * 7) * 5,
+          width,
+          height,
+        ),
+      );
+    }
+  }
+
+  void _ceilingPiece(String name, Rect rect, {required bool mirrored}) {
+    canvas.save();
+    if (mirrored) {
+      canvas.translate(rect.center.dx * 2, 0);
+      canvas.scale(-1, 1);
+    }
+    sprite(name, rect);
+    canvas.restore();
+  }
+
   void ceiling({required double roof}) {
     // An opaque connected roof remains solid when jumping raises the camera.
     final band = Rect.fromLTRB(view.left - 1, 0, view.right + 1, roof + 16);
@@ -56,34 +91,18 @@ class GouacheScenery {
       }
     }
     canvas.restore();
-    const stride = 72;
-    for (
-      var i = (view.left / stride).floor() - 2;
-      i * stride < view.right + 200;
-      i++
-    ) {
-      final x = i * stride + noise(i) * 16;
-      final width = 84 + noise(i + 5) * 24;
-      final source = assets.source('stalactite');
-      final height = width * source.height / source.width;
-      sprite('stalactite', Rect.fromLTWH(x, roof - 22, width, height));
+    for (final (i, name, rect) in ceilingPieces(roof)) {
+      _ceilingPiece(name, rect, mirrored: i.isOdd);
     }
   }
 
   /// Self-emitting larvae remain pinpoints in otherwise unlit rock.
   void colonyPoints({required double roof}) {
-    const stride = 72;
-    for (
-      var i = (view.left / stride).floor() - 2;
-      i * stride < view.right + 200;
-      i++
-    ) {
+    for (final (i, _, rect) in ceilingPieces(roof)) {
       if (i % 3 == 0) continue;
-      final x = i * stride + noise(i) * 16;
-      final width = 84 + noise(i + 5) * 24;
       for (var j = 0; j < 9; j++) {
         final at = Offset(
-          x + width * (.46 + noise(i * 13 + j) * .20),
+          rect.left + rect.width * (.46 + noise(i * 13 + j) * .20),
           roof + 12 + noise(i * 17 + j) * 24,
         );
         halo(at, 3, teal, .16);
@@ -209,10 +228,19 @@ class GouacheScenery {
       );
     }
     // Near pillars briefly frame reveals, with large gaps around the boat.
-    for (final x in [2340.0, 2890.0, 3360.0]) {
-      sprite(
-        'stalactite',
-        Rect.fromLTWH(x, view.top - 90, 70, 660 - view.top + 90),
+    for (final (x, variant, height) in [
+      (2340.0, 2, 214.0),
+      (2890.0, 1, 172.0),
+      (3360.0, 3, 190.0),
+    ]) {
+      final name = 'ceiling-$variant',
+          source = assets.source('ceiling-$variant');
+      final width = height * source.width / source.height;
+      if (x + width < view.left || x > view.right) continue;
+      _ceilingPiece(
+        name,
+        Rect.fromLTWH(x, 426, width, height),
+        mirrored: variant.isOdd,
       );
     }
   }

@@ -111,6 +111,12 @@
       "width": 1536,
       "height": 1024,
       "sha256": "ad5b290add965b27eb6379650d7974027a72a06d969812c13843eeb4a7e958de"
+    },
+    "ceiling-variants-v1": {
+      "file": "ceiling-variants-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "1d1a71a825e2e1ab2bfc6eb7cd3d564f490d5be7baacf979c219651147f2f1cb"
     }
   },
   "sprites": {
@@ -751,6 +757,69 @@
         0,
         1536,
         1024
+      ]
+    },
+    "ceiling-0": {
+      "asset": "ceiling-variants-v1",
+      "rect": [
+        43,
+        57,
+        552,
+        530
+      ]
+    },
+    "ceiling-1": {
+      "asset": "ceiling-variants-v1",
+      "rect": [
+        646,
+        60,
+        576,
+        495
+      ]
+    },
+    "ceiling-2": {
+      "asset": "ceiling-variants-v1",
+      "rect": [
+        43,
+        637,
+        560,
+        544
+      ]
+    },
+    "ceiling-3": {
+      "asset": "ceiling-variants-v1",
+      "rect": [
+        642,
+        671,
+        580,
+        369
+      ]
+    },
+    "hero-boat-body": {
+      "asset": "hero-atlas-v1",
+      "rect": [
+        382,
+        1042,
+        168,
+        171
+      ]
+    },
+    "hero-head-right": {
+      "asset": "hero-atlas-v1",
+      "rect": [
+        400,
+        930,
+        151,
+        112
+      ]
+    },
+    "hero-head-up": {
+      "asset": "hero-atlas-v1",
+      "rect": [
+        715,
+        937,
+        146,
+        110
       ]
     }
   }

@@ -228,3 +228,26 @@ native review remains pending. Only a local milestone commit is authorized;
 no push, PR or merge.
 检查通过：专项 61、全量移动端 831（既有跳过 1），其余仓库检查通过；新版已安装，
 锁屏阻止启动，等待解锁与真机验收。
+
+
+## 2026-09-28 · Ceiling silhouettes, passenger gaze and midpoint pointing
+
+Added four generated limestone roof silhouettes with fixed world placement,
+source proportions and opaque roof overlap. Boat-only head scans reuse the old
+hero atlas while leaving the body and v4 ground walk intact. The ferryman uses
+the explicitly requested `npc-6` pointing pose. A deterministic, eased midpoint
+stop lasts about 4.4 seconds within the unchanged 105-second scenic duration;
+the guide rests the oar, points, lowers the hand, retrieves the oar and resumes
+rowing. Pause, skip and existing scenic checkpoint anchors retain their contract.
+四种洞顶形状与船上观望接入；复用旧主角和指定摆渡人姿态。中段停船指引纳入原有
+105 秒航程，暂停、跳至岸边和安全节点续玩保持兼容。
+
+[Visual evidence, exact checks and native limits](evidence/2026-09-28-glowworm-river-gestures/README.md).
+
+Verification: 65 focused and 835 full mobile tests passed (one existing skip),
+clean static analysis; 136 Web / 8 API / 45 contracts, 35 desktop checks and
+compiled JavaScript passed. Generated art, map and legacy integrity checks
+passed. The 25.0-second profile build installed with app data retained. Initial
+launch was blocked by a locked iPhone; the user was asked to unlock for review.
+Only a local milestone is saved; no push, PR or merge.
+专项与全量检查通过，真机已安装但锁屏阻止启动，待解锁验收；仅保存本地阶段提交。
