@@ -11,8 +11,18 @@ const fixture = { id: '7505b2d1-c9a8-4c46-9c7a-6e93d19d8281', document: blankShe
 let lateOpen: (() => void) | null = null
 vi.mock('./projects/ProjectLibrary', () => ({ ProjectLibrary: ({ account, onOpen }: { account: Account; onOpen: (record: ServerDraft) => void }) => <main><h1>{account.name} collection</h1><button onClick={() => { onOpen(fixture); lateOpen = () => onOpen(fixture) }}>Open fixture</button></main> }))
 vi.mock('./projects/ProjectEditor', () => ({ ProjectEditor: ({ record }: { record: ServerDraft }) => <main><h1>Editing {record.title}</h1></main> }))
-afterEach(() => { cleanup(); vi.restoreAllMocks(); lateOpen = null; history.replaceState(null, '', '/') })
+afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); lateOpen = null; history.replaceState(null, '', '/') })
 describe('Workshop account lifetime', () => {
+  it('keeps public browsing and account navigation available at narrow viewport widths', async () => {
+    vi.stubGlobal('innerWidth', 360)
+    history.replaceState(null, '', '/community')
+    vi.spyOn(localApi, 'me').mockResolvedValue(null)
+    vi.spyOn(localApi, 'request').mockResolvedValue({ items: [], nextCursor: null })
+    render(<App />)
+    expect(screen.getByRole('link', { name: 'Published stages' })).toHaveAttribute('href', '/community')
+    expect(screen.getByRole('link', { name: 'Workshop account' })).toHaveAttribute('href', '/')
+    await screen.findByRole('heading', { name: 'No stages here yet.' })
+  })
   it('clears account A views on a verified session switch and ignores account A callbacks after the switch', async () => {
     const me = vi.spyOn(localApi, 'me').mockResolvedValue(alice)
     render(<App />)

@@ -5,6 +5,13 @@ import { localApi } from '../projects/api'
 
 afterEach(() => { cleanup(); vi.restoreAllMocks() })
 describe('Account forms', () => {
+  it('keeps account and local sketchbook navigation reachable in the narrow flow', () => {
+    render(<AuthGate onAuthenticated={async () => {}} onLocal={() => {}} resetToken={null} />)
+    expect(screen.getByRole('link', { name: /Swaybound/ })).toHaveAttribute('href', '/')
+    expect(screen.getByRole('button', { name: /browser-only sketchbook/ })).toBeEnabled()
+    expect(screen.getByRole('button', { name: 'Create an account' })).toBeEnabled()
+    expect(screen.getByRole('button', { name: 'Forgot password?' })).toBeEnabled()
+  })
   it('sends registration to Better Auth and shows local verification before signing in', async () => {
     const auth = vi.spyOn(localApi, 'auth').mockResolvedValue({}); const signed = vi.fn(async () => {})
     render(<AuthGate onAuthenticated={signed} onLocal={() => {}} resetToken={null} />)
