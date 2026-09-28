@@ -35,6 +35,8 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { dra
   const [tool, setTool] = useState<EditorTool>('brush')
   const [brush, setBrush] = useState<PaintBrush>({ layer: 'terrain', value: 'solid' })
   const [component, setComponent] = useState<ComponentKind>('railPlatform')
+  const [paletteDrag, setPaletteDrag] = useState<PaletteDrag | null>(null)
+  const suppressPaletteClick = useRef(false)
   const [category, setCategory] = useState<PaletteCategory>('building')
   const [focusedCategory, setFocusedCategory] = useState<PaletteCategory>('building')
   const [search, setSearch] = useState(''); const [clipboard, setClipboard] = useState<EditorClipboard | null>(null)
@@ -74,8 +76,62 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { dra
     setBrush(layer === 'terrain' ? { layer, value: value as TerrainKind } : { layer, value: value as DecorationKind })
     if (['select', 'place', 'paste', 'pan', 'activation'].includes(tool)) chooseTool('brush')
   }
+  function editResize(axis: 'width' | 'height', value: string) {
+    setResizeDraft({ width: axis === 'width' ? value : resizeWidth, height: axis === 'height' ? value : resizeHeight, committedWidth: dimensions.width, committedHeight: dimensions.height })
+    setResizePreview(null); setConfirmResize(false); setResizeError('')
+  }
+  function previewResize() {
+    try {
+      const current = model.getSnapshot()
+      setResizeDraft({ width: resizeWidth, height: resizeHeight, committedWidth: current.document.dimensions.width, committedHeight: current.document.dimensions.height })
+      setResizePreview({ ...analyzeResize(current.document, Number(resizeWidth), Number(resizeHeight)), sourceRevision: current.revision })
+      setResizeError(''); setConfirmResize(false)
+    } catch (error) { setResizePreview(null); setResizeError(error instanceof Error ? error.message : 'Choose valid map dimensions.') }
+  }
+  function cancelResize() {
+    const { width, height } = model.getSnapshot().document.dimensions
+    setResizeDraft({ width: String(width), height: String(height), committedWidth: width, committedHeight: height })
+    setResizePreview(null); setConfirmResize(false); setResizeError('')
+  }
+  function applyResize(confirmed = false) {
+    if (!visibleResizePreview || applyingResize.current) return
+    const current = model.getSnapshot()
+    if (current.document.dimensions.width === visibleResizePreview.width && current.document.dimensions.height === visibleResizePreview.height) { cancelResize(); return }
+    const analysis = analyzeResize(current.document, visibleResizePreview.width, visibleResizePreview.height)
+    if (current.revision !== visibleResizePreview.sourceRevision) {
+      setResizePreview({ ...analysis, sourceRevision: current.revision }); setConfirmResize(false)
+      setResizeError('The map changed after this preview. Review the updated analysis, then Apply again.')
+      return
+    }
+    setResizePreview({ ...analysis, sourceRevision: current.revision })
+    if (analysis.blockers.length) { setConfirmResize(false); setResizeError('Resolve the listed structural blockers before applying.'); return }
+    if (Object.values(analysis.cropped).some(count => count > 0) && !confirmed) { setConfirmResize(true); setResizeError(''); return }
+    applyingResize.current = true
+    try {
+      run(() => {
+        model.resize(analysis.width, analysis.height)
+        setResizeDraft({ width: String(analysis.width), height: String(analysis.height), committedWidth: analysis.width, committedHeight: analysis.height })
+        setResizePreview(null); setConfirmResize(false); setResizeError('')
+      })
+    } finally { applyingResize.current = false }
+  }
   function renderComponents(kinds: readonly ComponentKind[], showCategory = false) {
-    return <div className="component-options">{kinds.map(kind => <button key={kind} aria-pressed={tool === 'place' && component === kind} onClick={() => { setComponent(kind); chooseTool('place') }}><span className={`component-symbol category-${COMPONENTS[kind].category}`} aria-hidden="true">{SYMBOLS[kind]}</span><span>{COMPONENTS[kind].label}<small>{showCategory && `${CATEGORIES.find(([id]) => id === COMPONENTS[kind].category)?.[1]} · `}{COMPONENTS[kind].width[2]} × {COMPONENTS[kind].height[2]}{COMPONENTS[kind].sources.length ? ' · sensor' : ''}</small></span></button>)}</div>
+    return <div className="component-options">{kinds.map(kind => <button key={kind} aria-pressed={tool === 'place' && component === kind}
+      onPointerDown={event => {
+        if (event.button !== 0 || event.pointerType === 'touch') return
+        suppressPaletteClick.current = false
+        setPaletteDrag({ kind, pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, clientX: event.clientX, clientY: event.clientY, sourceRevision: model.getSnapshot().revision, active: false })
+        event.currentTarget.setPointerCapture(event.pointerId)
+      }}
+      onPointerCancel={() => setPaletteDrag(null)} onLostPointerCapture={() => setPaletteDrag(null)}
+      onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') suppressPaletteClick.current = false }}
+      onClick={() => {
+        if (suppressPaletteClick.current) { suppressPaletteClick.current = false; return }
+        setComponent(kind); chooseTool('place')
+      }}>
+      <span className={`component-symbol category-${COMPONENTS[kind].category}`} aria-hidden="true">{SYMBOLS[kind]}</span>
+      <span>{COMPONENTS[kind].label}<small>{showCategory && `${CATEGORIES.find(([id]) => id === COMPONENTS[kind].category)?.[1]} · `}{COMPONENTS[kind].width[2]} × {COMPONENTS[kind].height[2]}{COMPONENTS[kind].sources.length ? ' · sensor' : ''}</small></span>
+    </button>)}</div>
   }
   function copy() { run(() => { const copied = region ? model.copyRegion(region) : model.copyEntities(snapshot.selectedIds); setClipboard(copied); setNotice(`Copied ${copied.width} × ${copied.height} selection. Choose Paste, then click a destination.`) }) }
   function exportFile() {

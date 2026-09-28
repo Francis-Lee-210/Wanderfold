@@ -53,6 +53,108 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.useRealTimers() })
 
 describe('Workshop input and persistence integration', () => {
+  function dragComponent(label: string, destination: { clientX: number; clientY: number }, finish: 'up' | 'cancel' | 'outside' | 'escape' | 'lost' = 'up') {
+    const palette = within(screen.getByRole('complementary', { name: 'Tile palette' }))
+    fireEvent.change(palette.getByRole('searchbox', { name: 'Search palette' }), { target: { value: label } })
+    const button = palette.getByRole('button', { name: new RegExp(`^${label}`) })
+    fireEvent.pointerDown(button, { clientX: 40, clientY: 40, pointerId: 7, button: 0 })
+    fireEvent.pointerMove(window, { ...destination, pointerId: 7 })
+    if (finish === 'cancel') fireEvent.pointerCancel(window, { ...destination, pointerId: 7 })
+    else if (finish === 'escape') fireEvent.keyDown(window, { key: 'Escape' })
+    else if (finish === 'lost') fireEvent.lostPointerCapture(button, { pointerId: 7 })
+    else if (finish === 'outside') fireEvent.pointerUp(window, { clientX: 810, clientY: 610, pointerId: 7 })
+    else fireEvent.pointerUp(window, { ...destination, pointerId: 7 })
+    return button
+  }
+
+  it('places one component from a searched palette result, suppresses the trailing click, and undoes once', () => {
+    const { model } = open(blankSheet())
+    const button = dragComponent('Rest lantern', point(8, 8))
+    fireEvent.click(button)
+    expect(model.getSnapshot().document.entities.filter(item => item.kind === 'checkpoint')).toMatchObject([{ x: 8, y: 8 }])
+    expect(model.getSnapshot().revision).toBe(1)
+    expect(screen.getByRole('button', { name: 'Brush tool' })).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.click(screen.getByRole('button', { name: /Undo/ }))
+    expect(model.getSnapshot().document.entities).toHaveLength(0)
+  })
+
+  it('previews movement geometry from a category tab and validates the released map against current terrain', () => {
+    const { model } = open(blankSheet())
+    const palette = within(screen.getByRole('complementary', { name: 'Tile palette' }))
+    fireEvent.click(palette.getByRole('tab', { name: 'Moving mechanisms' }))
+    const button = palette.getByRole('button', { name: /^Sway ferry/ })
+    fireEvent.pointerDown(button, { clientX: 40, clientY: 40, pointerId: 7, button: 0 })
+    fireEvent.pointerMove(window, { ...point(7, 9), pointerId: 7 })
+    expect(screen.getByText(/Track 7, 9 to 13, 9.*Marked shore 3 × 2 travels with it/)).toBeInTheDocument()
+    expect(model.getSnapshot().revision).toBe(0)
+    act(() => model.paint([{ x: 7, y: 9 }], { layer: 'terrain', value: 'solid' }))
+    fireEvent.pointerUp(window, { ...point(7, 9), pointerId: 7 })
+    expect(model.getSnapshot().document.entities).toHaveLength(0)
+    expect(model.getSnapshot().revision).toBe(1)
+    expect(screen.getByRole('alert')).toHaveTextContent(/map changed during this drag/i)
+  })
+
+  it('moves existing spawn and goal IDs through palette drag', () => {
+    const { model } = open(blankSheet())
+    for (const [kind, label, start, end] of [['playerSpawn', 'Traveller start', 4, 8], ['goal', 'Exit light', 6, 10]] as const) {
+      const id = model.place(kind, { x: start, y: 8 })
+      const before = model.getSnapshot().document
+      dragComponent(label, point(end, 8))
+      expect(model.getSnapshot().document.entities.filter(item => item.kind === kind)).toHaveLength(1)
+      expect(model.getSnapshot().document.entities.find(item => item.id === id)?.x).toBe(end)
+      model.undo()
+      expect(model.getSnapshot().document).toEqual(before)
+    }
+  })
+
+  it.each(['cancel', 'outside', 'escape', 'lost'] as const)('cancels a palette drag on %s without editing', finish => {
+    const { model } = open(blankSheet())
+    const before = model.getSnapshot()
+    dragComponent('Rest lantern', point(8, 8), finish)
+    expect(model.getSnapshot()).toBe(before)
+    expect(screen.queryByText(/Drop to place Rest lantern/)).not.toBeInTheDocument()
+  })
+
+  it('stages and cancels map resizing without editing, then applies one undoable resize', () => {
+    const { model } = open(blankSheet())
+    const before = model.getSnapshot()
+    setMapSize(40, 24)
+    fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))
+    expect(screen.getByText('Proposed 40 × 24 · top-left fixed')).toBeInTheDocument()
+    expect(model.getSnapshot()).toBe(before)
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel resize' }))
+    expect(model.getSnapshot()).toBe(before)
+    setMapSize(16, 12)
+    fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Apply resize' }))
+    expect(model.getSnapshot().document.dimensions).toMatchObject({ width: 16, height: 12 })
+    expect(model.getSnapshot().revision).toBe(before.revision + 1)
+    model.undo()
+    expect(model.getSnapshot().document).toEqual(before.document)
+  })
+
+  it('explains structural resize blockers and requires confirmation before cropping painted cells', () => {
+    const { model } = open()
+    setMapSize(16, 12)
+    fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))
+    expect(screen.getByText(/Resize blocked by/)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Apply resize' })).toBeDisabled()
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel resize' }))
+    fireEvent.click(screen.getByRole('button', { name: 'New sheet' }))
+    act(() => model.paint([{ x: 20, y: 9 }], { layer: 'terrain', value: 'solid' }))
+    const before = model.getSnapshot()
+    setMapSize(16, 12)
+    fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))
+    expect(screen.getByText('Terrain cells removed: 1')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Apply resize' }))
+    expect(screen.getByRole('dialog', { name: 'Remove painted cells?' })).toBeInTheDocument()
+    expect(model.getSnapshot()).toBe(before)
+    fireEvent.click(screen.getByRole('button', { name: 'Confirm resize' }))
+    expect(model.getSnapshot().document.dimensions).toMatchObject({ width: 16, height: 12 })
+    model.undo()
+    expect(model.getSnapshot().document).toEqual(before.document)
+  })
+
   it('shows all categories without changing the document, history, tool, or paint layer', async () => {
     const { model, draft, store } = open()
     await act(() => vi.advanceTimersByTimeAsync(250))
