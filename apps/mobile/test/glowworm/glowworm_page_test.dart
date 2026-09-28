@@ -4,12 +4,64 @@ import 'package:journalocracy_mobile/gameplay/glowworm/glowworm_page.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/glowworm_controller.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/cavern_capture.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/gouache_assets.dart';
+import 'package:journalocracy_mobile/gameplay/glowworm/sectioned_run.dart';
 import 'package:journalocracy_mobile/preferences/player_preferences.dart';
 
 import 'sectioned_run_test.dart' as fixture;
 import '../sensors/sensor_session_test.dart' show FakeDevice;
 
 void main() {
+  testWidgets('docked ferry restores touch controls and player walks ashore', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(844, 390);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final stage = (await tester.runAsync(fixture.load))!;
+    final saved = (await tester.runAsync(
+      () => fixture.rest(stage, 24, scenic: 3),
+    ))!;
+    final c = GlowwormController(
+      stage: stage,
+      checkpoint: saved,
+      capture: CavernCapture(author: true, device: FakeDevice()),
+      saveCheckpoint: (_) async => true,
+      onCompleted: (_) {},
+    );
+    c.preferences = const PlayerPreferences(music: false, soundEffects: false);
+    c.assets = await tester.runAsync(() => GouacheAssets.load());
+    await tester.pumpWidget(
+      MaterialApp(
+        home: GlowwormPage(
+          stage: stage,
+          controller: c,
+          saveCheckpoint: (_) async => true,
+          onCompleted: (_) {},
+        ),
+      ),
+    );
+    await tester.tap(find.text('Continue'));
+    await tester.pump();
+    await tester.pump();
+    expect(c.run.ferryPhase, FerryPhase.shore);
+    expect(c.run.boatX + 90, lessThan(117 * 32));
+    expect(c.run.player.x, lessThan(117 * 32));
+    expect(find.text('RIGHT'), findsOneWidget);
+    expect(find.text('JUMP'), findsOneWidget);
+    final finger = await tester.startGesture(
+      tester.getCenter(find.text('RIGHT')),
+    );
+    for (var i = 0; i < 240 && !c.run.completed; i++) {
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    await finger.up();
+    expect(c.run.player.x, greaterThan(117 * 32));
+    expect(c.run.completed, true);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump();
+  });
   for (final size in [
     const Size(568, 320),
     const Size(844, 390),

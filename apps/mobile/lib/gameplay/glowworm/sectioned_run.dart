@@ -170,7 +170,7 @@ class SectionedRun {
           stage.scenicSeconds.toDouble(),
           cruiseSeconds + dt,
         );
-        boatX = 2100 + 1670 * (cruiseSeconds / stage.scenicSeconds);
+        boatX = 2100 + 1550 * (cruiseSeconds / stage.scenicSeconds);
         final mark = cruiseSeconds >= 100
             ? 2
             : cruiseSeconds >= 40
@@ -202,8 +202,8 @@ class SectionedRun {
 
   void _dock() {
     ferryPhase = FerryPhase.shore;
-    boatX = 3770;
-    world.placeAtSafeSupport(x: 3770, feet: 768);
+    boatX = 3650;
+    world.placeAtSafeSupport(x: boatX - 28, feet: 768);
     world.setPaused(paused);
     revision++;
   }
@@ -270,7 +270,7 @@ class SectionedRun {
         : mark == 1
         ? 40
         : 100;
-    boatX = 2100 + 1670 * (cruiseSeconds / stage.scenicSeconds);
+    boatX = 2100 + 1550 * (cruiseSeconds / stage.scenicSeconds);
     if (mark == 3) {
       cruiseSeconds = stage.scenicSeconds.toDouble();
       _dock();

@@ -11,11 +11,11 @@ The manifest also records SHA-256, dimensions and hand-reviewed sprite source
 rectangles. Backgrounds are opaque; atlas backgrounds use alpha transparency.
 原始文件保留不变；清单记录选用版本、哈希、尺寸和检查过的运行时裁切区域。
 
-11 selected PNG files provide 51 named frames: 16 traveller poses, eight ferryman
+14 selected PNG files provide 61 named frames: 16 traveller poses, eight ferryman
 poses, boat/hull/oar/dock, terrain, bridge and mirror parts, natural cave props,
 and five background plates. The hero uses the approved cream hood and teal
 cloak. The ferryman is taller; passengers are drawn between the boat and its
-near hull. 11 张选用 PNG 共提供 51 个命名画面；逻辑碰撞与素材尺寸独立。
+near hull. 14 张选用 PNG 共提供 61 个命名画面；逻辑碰撞与素材尺寸独立。
 
 Terrain fill rectangles deliberately sample the opaque interior. Renderers tile
 those samples rather than stretching a cliff face to the bottom of the screen.
@@ -45,3 +45,13 @@ Exports are identical in `apps/mobile/assets/art/glowworm/` and
 verifies master hashes, PNG dimensions, source rectangles and client copies.
 Mobile atlas decoding is covered by `test/glowworm/gouache_assets_test.dart`.
 脚本不会修改原图；检查模式核对原图、锚点范围和两端导出的一致性。
+
+## Device-feedback animation revision / 真机反馈动画修订
+
+`hero-walk-v2`, `npc-motion-v3` and `npc-row-v3` are supplemental OpenAI
+built-in imagegen outputs generated from the existing approved characters.
+Exact requests are under `prompts/`; masters preserve original alpha pixels.
+The dedicated walk strip avoids cross-row crop contamination. Rowing frames
+include the hands and paddle together; no independently floating oar is drawn.
+NPC boarding mirrors the right-facing walk sequence to face the actual path.
+新增行走条带和握桨动作保持原角色；划桨时手与桨属于同一帧，上船时朝向与移动一致。

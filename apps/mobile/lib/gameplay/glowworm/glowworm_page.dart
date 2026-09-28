@@ -20,6 +20,7 @@ import '../run_completion.dart';
 import '../thumb_controls.dart';
 import '../world/level_checkpoint.dart';
 import 'glowworm_controller.dart';
+import 'sectioned_run.dart';
 import 'gouache_scene.dart';
 
 class GlowwormPage extends StatefulWidget {
@@ -361,6 +362,14 @@ class _GlowwormPageState extends State<GlowwormPage>
                     ],
                   ),
                 ),
+                if (!r.paused && r.ferryPhase == FerryPhase.shore)
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 4),
+                    child: Text(
+                      'Walk right off the ferry and onto the shore.',
+                      style: TextStyle(color: Color(0xffeee7d7)),
+                    ),
+                  ),
                 if (!r.paused && !r.cinematic && r.world.ticks < 120 * 8)
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -388,7 +397,8 @@ class _GlowwormPageState extends State<GlowwormPage>
                       maxLines: 2,
                     ),
                   ),
-                if (!r.paused && !r.cinematic)
+                if (!r.paused &&
+                    (!r.cinematic || r.ferryPhase == FerryPhase.shore))
                   SizedBox(
                     height: p.controlHeight + p.controlLift,
                     child: Padding(
@@ -565,7 +575,9 @@ class _GlowwormPageState extends State<GlowwormPage>
         },
         child: const Text('Sound pulse'),
       ),
-      if (controller.heading)
+      if (controller.run.section.document.entities.any(
+        (e) => e.kind == ComponentKind.compassBridge,
+      ))
         SizedBox(
           width: 140,
           child: Slider(
@@ -575,7 +587,9 @@ class _GlowwormPageState extends State<GlowwormPage>
             onChanged: (v) => setState(() => authorHeading = v),
           ),
         ),
-      if (controller.rotation)
+      if (controller.run.section.document.entities.any(
+        (e) => e.kind == ComponentKind.prismBridge,
+      ))
         SizedBox(
           width: 140,
           child: Slider(

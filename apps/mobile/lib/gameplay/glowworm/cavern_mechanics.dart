@@ -52,6 +52,10 @@ class CavernMechanics {
   final List<GuidingSwarm> swarms = [];
   final Map<String, double> cracking = {};
   bool sliding = false;
+  bool _slideArmed = false;
+  int _slideDwell = 0;
+  final _armedStations = <String>{};
+  final _stationDwell = <String, int>{};
   double lampSeconds = 0, lampRadius = 160, currentForce = 0, _slideSpeed = 360;
   int facing = 1, _lastPulse = -1, _minimumTick = 0, _age = 0;
   bool get enabled => entities.isNotEmpty;
@@ -108,10 +112,16 @@ class CavernMechanics {
             .usable(ChannelSource.tiltX, tick, minimumTick: _minimumTick)
             ?.value ??
         0;
+    if (slideAreas.isEmpty || transport) {
+      _slideArmed = false;
+      _slideDwell = 0;
+    }
+    if (slideAreas.isNotEmpty && tilt.abs() < 120) _slideArmed = true;
+    _slideDwell = _slideArmed && tilt > 420 ? _slideDwell + 1 : 0;
     var wantsSlide =
         !transport &&
         slideAreas.isNotEmpty &&
-        tilt > 280 &&
+        (sliding ? tilt > 220 : _slideDwell >= 15) &&
         (player.grounded || sliding);
     if (sliding && !wantsSlide) {
       final standing = Aabb(
@@ -277,7 +287,64 @@ class CavernMechanics {
     return false;
   }
 
+  /// Preserve legacy bridge simulation, but require a deliberate gesture in
+  /// this continuous-input stage. Ordinary levels do this via Start aiming.
+  WorldInputFrame deliberateStations(
+    WorldInputFrame frame,
+    int tick,
+    Aabb body,
+  ) {
+    final samples = {...frame.samples};
+    for (final e in level.entities.where(
+      (e) => const {
+        ComponentKind.foldingBridge,
+        ComponentKind.compassBridge,
+      }.contains(e.kind),
+    )) {
+      final a = e.activation;
+      if (a == null) continue;
+      final inside = Aabb(
+        left: a.x * 32.0,
+        top: a.y * 32.0,
+        right: (a.x + a.width) * 32.0,
+        bottom: (a.y + a.height) * 32.0,
+      ).overlaps(body);
+      final source = e.kind == ComponentKind.foldingBridge
+          ? ChannelSource.tiltX
+          : ChannelSource.heading;
+      final value = frame
+          .usable(source, tick, minimumTick: _minimumTick)
+          ?.value;
+      if (!inside) {
+        _armedStations.remove(e.id);
+        _stationDwell.remove(e.id);
+        continue;
+      }
+      if (!_armedStations.contains(e.id)) {
+        final ready =
+            value != null &&
+            (source == ChannelSource.tiltX
+                ? value.abs() < 120
+                : math.min(value, 1000 - value) > 90);
+        _stationDwell[e.id] = ready ? (_stationDwell[e.id] ?? 0) + 1 : 0;
+        if (_stationDwell[e.id]! >= 18) _armedStations.add(e.id);
+        samples.remove(source);
+      }
+    }
+    return WorldInputFrame(
+      samples,
+      targets: {
+        for (final e in frame.targets.entries)
+          if (samples.containsKey(e.key)) e.key: e.value,
+      },
+    );
+  }
+
   void discardInput(int tick) {
+    _slideArmed = false;
+    _slideDwell = 0;
+    _armedStations.clear();
+    _stationDwell.clear();
     _minimumTick = tick + 1;
     _lastPulse = -1;
   }
@@ -287,7 +354,9 @@ class CavernMechanics {
     cracking.clear();
     _age = 0;
     currentForce = 0;
-    lampSeconds = replenish && of(ComponentKind.headlamp).isNotEmpty ? 18 : 0;
+    lampSeconds = replenish && of(ComponentKind.headlamp).isNotEmpty
+        ? of(ComponentKind.headlamp).first.integer('durationMs') / 1000
+        : 0;
     for (final s in swarms) {
       s.offset = 0;
       s.remaining = 0;

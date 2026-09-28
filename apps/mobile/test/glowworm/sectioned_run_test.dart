@@ -114,7 +114,7 @@ void main() {
     final w = LevelSimulation.fromV2(stage.sections[10].document);
     w.placeAtSafeSupport(x: 600, feet: 768);
     w.step(PlayerInputFrame.idle, worldInput: signal(1, pulse: true));
-    expect(w.cavern!.lampSeconds, 18);
+    expect(w.cavern!.lampSeconds, 6);
     expect(w.cavern!.swarms.first.remaining, greaterThan(34));
     expect(w.cavern!.swarms.last.remaining, 0);
     for (var i = 0; i < 100; i++) {
@@ -123,12 +123,13 @@ void main() {
         worldInput: signal(w.ticks + 1, pulse: true),
       );
     }
-    expect(w.cavern!.lampSeconds, lessThan(17.3));
+    expect(w.cavern!.lampSeconds, lessThan(5.3));
   });
   test('slide clears a twenty pixel arch while retaining sound input', () {
     final w = LevelSimulation.fromV2(stage.sections[13].document);
     w.placeAtSafeSupport(x: 81 * 32.0, feet: 768);
-    for (var i = 0; i < 110; i++) {
+    w.step(PlayerInputFrame.idle, worldInput: signal(w.ticks + 1));
+    for (var i = 0; i < 125; i++) {
       w.step(
         const PlayerInputFrame(horizontal: 1),
         worldInput: signal(w.ticks + 1, tilt: 800, pulse: i == 10),
@@ -137,7 +138,7 @@ void main() {
     expect(w.cavern!.sliding, true);
     expect(w.player.x, greaterThan(89 * 32));
     expect(w.deaths, 0);
-    expect(w.cavern!.lampSeconds, greaterThan(16));
+    expect(w.cavern!.lampSeconds, greaterThan(4));
   });
   test('thin silk uses a swept test, including fast crossing', () {
     final c = CavernMechanics(stage.sections[13].document);
@@ -157,7 +158,7 @@ void main() {
       final run = SectionedRun(stage)..restore(saved);
       expect(run.paused, true);
       expect(run.sectionIndex, 10);
-      expect(run.world.cavern!.lampSeconds, 18);
+      expect(run.world.cavern!.lampSeconds, 6);
       final bad = LevelCheckpoint.decode({
         ...saved.toJson(),
         'contentHash': 'a' * 64,

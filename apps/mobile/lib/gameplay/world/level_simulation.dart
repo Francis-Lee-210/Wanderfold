@@ -194,9 +194,17 @@ class LevelSimulation {
       movementInput = cavern!.movementInput(input);
     }
     _jumpHeld = movementInput.jumpHeld;
+    final mechanismInput =
+        cavern?.deliberateStations(
+          worldInput ?? WorldInputFrame.empty,
+          _ticks,
+          _player.hitbox(playerTuning),
+        ) ??
+        worldInput ??
+        WorldInputFrame.empty;
     final effects = mechanisms?.step(
       player: _player,
-      input: worldInput ?? WorldInputFrame.empty,
+      input: mechanismInput,
       tick: _ticks,
       tuning: tuning,
     );

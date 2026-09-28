@@ -58,7 +58,7 @@ class GouacheAssets {
       source(name),
       target,
       ui.Paint()
-        ..filterQuality = ui.FilterQuality.medium
+        ..filterQuality = ui.FilterQuality.low
         ..color = ui.Color.fromRGBO(255, 255, 255, opacity),
     );
   }

@@ -42,15 +42,15 @@ async function section(index) {
       gap(64,8);add('compassBridge',64,14,8,8,{}, {x:60,y:16,width:4,height:2});
     } else {gap(67,3);}
   } else {
-    add('headlamp',0,0,128,36,{}, {x:0,y:0,width:128,height:36});
+    add('headlamp',0,0,128,36,{durationMs:6000}, {x:0,y:0,width:128,height:36});
     const archX = index === 13 ? 82 : 80 + (index % 3) * 2;
     if(index>=13)add('slideZone',archX-4,18,15,8,{}, {x:archX-4,y:18,width:15,height:8});
     // First reach teaches small gaps before the later combined encounters.
     const gaps = index < 10
       ? [[28], [33,91], [27,65,101], [31,68,105]][index-6]
       : [26+(index%4)*2,64,99+(index%3)*2];
-    for(const x of gaps)gap(x,index<10?2:3);
-    if(index>=8) {
+    for(const x of gaps)if(index!==15 || x!==64)gap(x,index<10?2:3);
+    if(index>=8 && index!==15) {
       add('sideCurrent',44+(index%3)*2,22,6,2,{periodMs:5000+(index%3)*1000},null);gap(55,2);
     }
     if(index>=10) {
@@ -70,13 +70,13 @@ async function section(index) {
       add('glowThread',96,18,1,3);
     }
     if(index===15) {
-      // Optional upper alcove. Main route stays open underneath and returns locally.
-      for(let x=42;x<47;x++)d.terrain[22*width+x]='oneWay';
-      for(let x=47;x<51;x++)d.terrain[20*width+x]='oneWay';
-      for(let x=51;x<54;x++)d.terrain[18*width+x]='oneWay';
-      add('prismBridge',54,16,6,3,{target:0,tolerance:120,dwellMs:800},{x:51,y:16,width:3,height:2});
-      for(let x=60;x<67;x++)d.terrain[18*width+x]='oneWay';
-      add('fixedLamp',64,17,1,1,{radius:280});
+      // Optional side shelf sits just two tiles above the trail, with visible approach/return steps.
+      for(let x=42;x<46;x++)d.terrain[23*width+x]='oneWay';
+      for(let x=46;x<50;x++)d.terrain[22*width+x]='oneWay';
+      add('prismBridge',50,20,6,3,{target:220,tolerance:80,dwellMs:800},{x:46,y:20,width:4,height:2});
+      for(let x=56;x<61;x++)d.terrain[22*width+x]='oneWay';
+      for(let x=61;x<64;x++)d.terrain[23*width+x]='oneWay';
+      add('fixedLamp',58,21,1,1,{radius:220});
     }
   }
   const cp=({2:1,6:2,10:3,14:4,19:5})[index]??null;
@@ -88,9 +88,9 @@ async function section(index) {
   const asset=`glowworm-${String(index+1).padStart(2,'0')}.v2.json`;
   parseLevelV2(d,'playable');write(new URL(asset,root),JSON.stringify(d)+'\n');
   let hint=outdoor?'Climb the limestone trail. Tilt right on the downhill marks to slide; jump before a gap.':index<10?'Make one short sound, then leave a quiet pause. The headlamp reveals only the next few steps.':index<14?'Wake nearby light colonies with a short sound. The ceiling larvae stay attached: their silk is dangerous.':index<20?'Tilt to slide beneath low arches. Cross cracking stone promptly and watch the stream weaken.':'Combine what you learned. Rest before moving; wake a colony before committing to the next crossing.';
-  if(index===3)hint='Stand on the gold shore. Tilt right gently, align the deck with its dovetail catch and hold until locked.';
-  if(index===5)hint='Stand at the compass ring. Face the phone toward magnetic north and hold the pointer at N until the deck locks.';
-  if(index===15)hint='An optional mirror alcove rises above the main trail. Rotate your phone to aim its fixed beam; return to this path afterward.';
+  if(index===3)hint='Stand on the gold shore. Hold neutral briefly, then tilt right gently, align the deck with its dovetail catch and hold until locked.';
+  if(index===5)hint='Stand at the compass ring. Turn away from N first, then face magnetic north and hold until the deck locks.';
+  if(index===15)hint='Two low steps lead to an optional mirror shelf beside the main trail. Rotate your phone to aim its fixed beam; return to this path afterward.';
   sections.push({id:`reach-${index+1}`,asset,hash:await canonicalHash(d),zone:outdoor?'pasture':index===6?'entrance':index<10?'cave':index<19?'colony':'trial',label:names[index],hint,checkpoint:cp});
 }
 for(let i=0;i<24;i++)await section(i);
@@ -99,6 +99,8 @@ for(let i=0;i<24;i++)await section(i);
 const width=128,height=36;
 const ferry={schemaVersion:2,rulesVersion:'swaybound-1',assetPackId:'glowworm-gouache-v1',title:'Glowworm · The starlit water',dimensions:{width,height,tileSize:32},terrain:Array(width*height).fill('empty'),decorations:{back:Array(width*height).fill('none'),front:Array(width*height).fill('none')},channels:[],entities:[],links:[]};
 for(let x=0;x<128;x++)if(x<10||x>=117)for(let y=24;y<36;y++)ferry.terrain[y*128+x]='solid';
+// A docked boat deck and short gangway meet the bank at the same height.
+for(let x=111;x<117;x++)ferry.terrain[24*128+x]='oneWay';
 for(const [kind,x,y] of [['playerSpawn',2,23],['checkpoint',5,23],['goal',126,23]])ferry.entities.push({id:kind,kind,definitionVersion:1,x,y,width:1,height:1,rotation:0,parameters:componentDefaults(kind),binding:null,activation:null,track:[]});
 parseLevelV2(ferry,'playable');const asset='glowworm-ferry.v2.json';write(new URL(asset,root),JSON.stringify(ferry)+'\n');
 sections.push({id:'starlit-water',asset,hash:await canonicalHash(ferry),zone:'ferry',label:'The starlit water',hint:'Walk onto the ferry, then tilt gently right. Stop by the waiting ferryman. Once he takes the helm, relax and watch the cave unfold.',checkpoint:6});

@@ -105,6 +105,7 @@ class GouacheScene extends CustomPainter {
       );
     }
     c.translate(-cameraX, -cameraY);
+    if (!pasture) _caveLandmarks();
     _terrain();
     if (!pasture) _ceiling();
     for (final v in world.mechanisms?.views ?? <MechanismView>[]) {
@@ -144,68 +145,89 @@ class GouacheScene extends CustomPainter {
     c.restore();
   }
 
+  void _caveLandmarks() {
+    final seed = run?.sectionIndex ?? 0;
+    for (
+      var i = (view.left / 260).floor() - 1;
+      i * 260 < view.right + 120;
+      i++
+    ) {
+      final x = i * 260.0 + (i * 47 + seed * 31) % 100;
+      final h = 70.0 + (i * 31 + seed * 19) % 100;
+      final base = 750.0 - (i + seed) % 3 * 18;
+      canvas.save();
+      if ((i + seed).isOdd) {
+        canvas.translate(x * 2 + 110, 0);
+        canvas.scale(-1, 1);
+      }
+      sprite(
+        (i + seed) % 3 == 0 ? 'arch' : 'rock-mouth',
+        Rect.fromLTWH(x, base - h, 110 + h * .35, h),
+        opacity: .22,
+      );
+      canvas.restore();
+    }
+  }
+
   void _terrain() {
     final level = world.mechanisms!.level;
-    // Paint contiguous top runs; continuous fill covers tile seams beneath them.
-    final x0 = (view.left / 32).floor().clamp(0, level.width - 1),
-        x1 = (view.right / 32).ceil().clamp(0, level.width);
-    for (var x = x0; x < x1; x++) {
-      for (var y = 0; y < level.height; y++) {
+    // Discover runs in world coordinates, never at the viewport's first cell.
+    // A moving camera must not change texture phase or source scale.
+    for (var y = 0; y < level.height; y++) {
+      for (var x = 0; x < level.width;) {
         final cell = level.terrain[y * level.width + x];
-        if (cell == TerrainKind.empty) continue;
         final top =
             y == 0 ||
             level.terrain[(y - 1) * level.width + x] == TerrainKind.empty;
-        if (!top) continue;
-        if (cell == TerrainKind.oneWay) {
-          sprite(
-            pasture ? 'grass-top' : 'cave-top',
-            Rect.fromLTWH(x * 32.0, y * 32.0, 33, 12),
-          );
+        if (cell == TerrainKind.empty || !top) {
+          x++;
           continue;
         }
-        var end = x + 1;
-        while (end < x1 &&
-            level.terrain[y * level.width + end] == cell &&
+        final start = x;
+        while (x < level.width &&
+            level.terrain[y * level.width + x] == cell &&
             (y == 0 ||
-                level.terrain[(y - 1) * level.width + end] ==
+                level.terrain[(y - 1) * level.width + x] ==
                     TerrainKind.empty)) {
-          end++;
+          x++;
         }
-        final width = (end - x) * 32.0;
-        canvas.drawRect(
-          Rect.fromLTWH(
-            x * 32.0,
-            y * 32.0,
-            width,
-            world.geometry.height - y * 32,
-          ),
-          paintFill..color = Color(pasture ? 0xff465f54 : 0xff142b37),
+        if (ferry && cell == TerrainKind.oneWay) continue; // Docked ferry deck.
+        final runRect = Rect.fromLTRB(
+          start * 32.0,
+          y * 32.0,
+          x * 32.0,
+          cell == TerrainKind.oneWay ? y * 32.0 + 12 : world.geometry.height,
         );
-        for (var tx = x * 32.0; tx < end * 32; tx += 192) {
-          final w = math.min(192.0, end * 32 - tx);
-          canvas.save();
-          canvas.clipRect(
-            Rect.fromLTWH(tx, y * 32.0, w, world.geometry.height - y * 32),
-          );
-          final fillName = pasture ? 'grass-fill' : 'cave-fill';
-          final source = assets.source(fillName);
-          final tileHeight = 192 * source.height / source.width;
+        if (!runRect.overlaps(view)) continue;
+        canvas.save();
+        canvas.clipRect(runRect);
+        canvas.drawRect(
+          runRect,
+          paintFill..color = Color(pasture ? 0xff77715a : 0xff142b37),
+        );
+        final firstTile =
+            ((math.max(runRect.left, view.left) - runRect.left) / 192).floor();
+        for (
+          var tx = runRect.left + firstTile * 192;
+          tx < math.min(runRect.right, view.right);
+          tx += 192
+        ) {
           for (
-            var ty = y * 32.0 + 48;
-            ty < math.min(world.geometry.height, view.bottom + tileHeight);
-            ty += tileHeight
+            var ty = runRect.top + 48;
+            ty < math.min(runRect.bottom, view.bottom + 96);
+            ty += 96
           ) {
-            sprite(fillName, Rect.fromLTWH(tx, ty, 193, tileHeight + 1));
+            sprite(
+              pasture ? 'grass-fill' : 'cave-fill',
+              Rect.fromLTWH(tx, ty, 193, 97),
+            );
           }
           sprite(
             pasture ? 'grass-top' : 'cave-top',
-            Rect.fromLTWH(tx, y * 32.0, 192, 85),
+            Rect.fromLTWH(tx, runRect.top - 3, 193, 85),
           );
-          canvas.restore();
         }
-        x = end - 1;
-        break;
+        canvas.restore();
       }
     }
     for (final e in world.cavern?.of(ComponentKind.slope) ?? <LevelEntity>[]) {
@@ -219,9 +241,14 @@ class GouacheScene extends CustomPainter {
         ..close();
       canvas.save();
       canvas.clipPath(path);
-      sprite(pasture ? 'grass-fill' : 'cave-fill', b.inflate(2));
-      canvas.restore();
-      canvas.save();
+      canvas.drawPath(
+        path,
+        paintFill..color = Color(pasture ? 0xff77715a : 0xff142b37),
+      );
+      sprite(
+        pasture ? 'grass-fill' : 'cave-fill',
+        Rect.fromLTRB(b.left, b.top, b.right, b.bottom + 24),
+      );
       canvas.translate(b.left, rise ? b.bottom : b.top);
       canvas.rotate(math.atan2(rise ? -b.height : b.height, b.width));
       sprite(
@@ -393,13 +420,20 @@ class GouacheScene extends CustomPainter {
         : p.velocityX.abs() > 5
         ? 1 + (time * 9).floor() % 4
         : 0;
-    final src = assets.source('hero-$frame'), idle = assets.source('hero-0');
-    final h = 42 * src.height / idle.height, w = h * src.width / src.height;
+    final walking =
+        !slide &&
+        p.grounded &&
+        p.velocityX.abs() > 5 &&
+        !(run?.onBoat ?? false);
+    final name = walking ? 'walk-${(time * 8).floor() % 4}' : 'hero-$frame';
+    final src = assets.source(name), idle = assets.source('hero-0');
+    final h = walking ? 42.0 : 42 * src.height / idle.height,
+        w = h * src.width / src.height;
     final foot = p.y + (slide ? 8 : 14);
     canvas.save();
     canvas.translate(p.x, foot);
     canvas.scale(facing.toDouble(), 1);
-    sprite('hero-$frame', Rect.fromLTWH(-w * .5, -h, w, h));
+    sprite(name, Rect.fromLTWH(-w * .5, -h, w, h));
     canvas.restore();
   }
 
@@ -407,7 +441,7 @@ class GouacheScene extends CustomPainter {
     final r = run!;
     final x = r.boatX, y = 768.0;
     sprite('boat', Rect.fromLTWH(x - 90, y - 10, 180, 42));
-    sprite('dock', const Rect.fromLTWH(2100, 764, 150, 36));
+    sprite('dock', const Rect.fromLTWH(2200, 768, 150, 36));
     final boarding = r.ferryPhase == FerryPhase.boarding;
     final aboard = r.npcAboard;
     final nx = aboard
@@ -415,33 +449,19 @@ class GouacheScene extends CustomPainter {
         : boarding
         ? 2250 - (boardingProgress(r) * (2250 - x - 32))
         : 2250;
-    final frame = aboard
-        ? (reducedMotion
-              ? 4
-              : r.cruiseSeconds >= 44 && r.cruiseSeconds < 52
-              ? 6
-              : 4 + (time * .6).floor() % 2)
+    final pose = aboard
+        ? 'npc-row-${reducedMotion ? 0 : (time * 1.4).floor() % 2}'
         : boarding
-        ? 2
-        : 1;
-    final source = assets.source('npc-$frame');
-    final h = aboard ? 44.0 : 56.0;
-    sprite(
-      'npc-$frame',
-      Rect.fromLTWH(
-        nx - h * source.width / source.height / 2,
-        y - h - 3,
-        h * source.width / source.height,
-        h,
-      ),
-    );
-    if (aboard) {
-      canvas.save();
-      canvas.translate(x + 34, y - 7);
-      canvas.rotate(reducedMotion ? -.12 : math.sin(time * .8) * .12 - .12);
-      sprite('oar', const Rect.fromLTWH(-20, -3, 120, 9));
-      canvas.restore();
-    }
+        ? 'npc-walk-${(time * 8).floor() % 4}'
+        : 'npc-1';
+    final source = assets.source(pose);
+    final h = aboard ? 48.0 : 56.0;
+    final w = h * source.width / source.height;
+    canvas.save();
+    canvas.translate(nx.toDouble(), y - 3);
+    if (boarding) canvas.scale(-1, 1);
+    sprite(pose, Rect.fromLTWH(-w * (aboard ? .32 : .5), -h, w, h));
+    canvas.restore();
     // Hull is painted after the passengers in the final pass below.
     if (r.onBoat) {
       _hero();
@@ -526,8 +546,12 @@ class GouacheScene extends CustomPainter {
     final cavern = world.cavern;
     if (cavern == null) return;
     final p = world.player;
+    final origin = Offset(
+      p.x + cavern.facing * (cavern.sliding ? 15 : 9),
+      p.y - (cavern.sliding ? 9 : 19),
+    );
     canvas.saveLayer(view, Paint());
-    canvas.drawRect(view, paintFill..color = const Color(0xf5101b2d));
+    canvas.drawRect(view, paintFill..color = const Color(0xee101b2d));
     void reveal(
       Offset at,
       double radius, {
@@ -558,7 +582,7 @@ class GouacheScene extends CustomPainter {
     reveal(Offset(p.x, p.y), 42, opacity: .35);
     if (cavern.lampSeconds > 0) {
       reveal(
-        Offset(p.x, p.y - 18),
+        origin,
         cavern.lampRadius,
         direction: cavern.facing == 1 ? 0 : math.pi,
         opacity: (cavern.lampSeconds / 2).clamp(0, 1),
@@ -595,17 +619,12 @@ class GouacheScene extends CustomPainter {
       canvas.save();
       canvas.clipPath(
         _light(
-          Offset(p.x, p.y - 18),
+          origin,
           cavern.lampRadius,
           direction: cavern.facing == 1 ? 0 : math.pi,
         ),
       );
-      _halo(
-        Offset(p.x, p.y - 18),
-        cavern.lampRadius,
-        const Color(0xfff1d9ab),
-        .18,
-      );
+      _halo(origin, cavern.lampRadius, const Color(0xfff1d9ab), .18);
       canvas.restore();
     }
   }

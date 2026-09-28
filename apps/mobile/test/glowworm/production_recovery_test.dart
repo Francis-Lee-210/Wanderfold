@@ -86,7 +86,7 @@ void main() {
       }
       expect(run.sectionIndex, 10);
       expect(run.restNumber, 3);
-      expect(run.world.cavern!.lampSeconds, greaterThan(17));
+      expect(run.world.cavern!.lampSeconds, greaterThan(5));
       run.restart();
       expect(run.snapshot(), isNull);
       expect(run.usage.modes, isEmpty);
@@ -99,7 +99,7 @@ void main() {
       final stage = await fixture.load();
       final world = LevelSimulation.fromV2(stage.sections[15].document);
       world.placeAtSafeSupport(x: 1300, feet: 768);
-      for (final target in [1430.0, 1580.0, 1680.0]) {
+      for (final target in [1400.0, 1540.0]) {
         for (var i = 0; i < 120; i++) {
           final delta = target - world.player.x;
           world.step(
@@ -111,7 +111,7 @@ void main() {
           );
         }
       }
-      expect(world.player.y + 14, closeTo(576, .1));
+      expect(world.player.y + 14, closeTo(704, .1));
       final prism = world.mechanisms!.views.singleWhere(
         (v) => v.entity.kind == ComponentKind.prismBridge,
       );
@@ -120,7 +120,7 @@ void main() {
           PlayerInputFrame.idle,
           worldInput: WorldInputFrame({
             ChannelSource.relativeRotation: WorldSample(
-              value: 0,
+              value: 220,
               tick: world.ticks + 1,
               origin: WorldInputOrigin.synthetic,
             ),
@@ -131,7 +131,7 @@ void main() {
       for (var i = 0; i < 360; i++) {
         world.step(const PlayerInputFrame(horizontal: 1));
       }
-      expect(world.player.x, greaterThan(67 * 32));
+      expect(world.player.x, greaterThan(64 * 32));
       expect(world.deaths, 0);
     },
   );

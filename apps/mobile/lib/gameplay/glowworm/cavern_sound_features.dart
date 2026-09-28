@@ -8,19 +8,119 @@ import '../../sensors/sensor_features.dart';
 /// Water-envelope-v2, validated in the P2 native trial. This is an onset
 /// detector, not speech recognition. Older campaign stages keep their detector.
 class CavernSoundFeatures extends SensorFeatures {
-  CavernSoundFeatures(super.sources, {super.motionSensitivity});
+  CavernSoundFeatures(
+    super.sources, {
+    super.motionSensitivity,
+    super.rotationRangeDegrees = 180,
+  });
+  final tilt = CavernTiltDetector();
   final sound = CavernSoundDetector();
 
   @override
-  List<SensorSignal> ingest(SensorReading reading) =>
-      reading.kind == SensorReadingKind.audioFeatures
-      ? sound.ingest(reading).where((s) => sources.contains(s.source)).toList()
-      : super.ingest(reading);
+  List<SensorSignal> ingest(SensorReading reading) {
+    if (reading.kind == SensorReadingKind.audioFeatures) {
+      return sound
+          .ingest(reading)
+          .where((s) => sources.contains(s.source))
+          .toList();
+    }
+    final signals = super.ingest(reading);
+    if (reading.kind != SensorReadingKind.gravity ||
+        !sources.contains(ChannelSource.tiltX)) {
+      return signals;
+    }
+    return [
+      for (final s in signals)
+        if (s.source != ChannelSource.tiltX) s,
+      tilt.ingest(reading, motionSensitivity),
+    ];
+  }
 
   @override
   void reset() {
     super.reset();
     sound.reset();
+    tilt.reset();
+  }
+}
+
+/// Lateral gravity stays well-conditioned when the phone is nearly upright.
+/// atan2(x, -z) cannot define roll there: both arguments approach zero.
+class CavernTiltDetector {
+  int? _orientation, _first, _last;
+  double? _neutral, _candidate;
+  double _sum = 0;
+  int _count = 0;
+  void reset() {
+    _orientation = _first = _last = null;
+    _neutral = _candidate = null;
+    _sum = 0;
+    _count = 0;
+  }
+
+  SensorSignal ingest(SensorReading r, int sensitivity) {
+    if (_orientation != r.quarterTurns ||
+        (_last != null && r.timestampUs - _last! > 500000)) {
+      reset();
+    }
+    _orientation = r.quarterTurns;
+    _last = r.timestampUs;
+    final g = r.values;
+    final norm = math.sqrt(g.fold<double>(0, (a, b) => a + b * b));
+    final valid = norm >= .7 && norm <= 1.3 && r.quality >= 500;
+    final lateral = switch (r.quarterTurns) {
+      1 => g[1],
+      2 => -g[0],
+      3 => -g[1],
+      _ => g[0],
+    };
+    final angle = valid ? math.asin((lateral / norm).clamp(-1.0, 1.0)) : 0.0;
+    if (!valid) {
+      _neutral = _candidate = null;
+      _first = null;
+      _sum = 0;
+      _count = 0;
+    }
+    if (valid && _neutral == null) {
+      if (_candidate == null || (angle - _candidate!).abs() > .035) {
+        _first = r.timestampUs;
+        _candidate = angle;
+        _sum = 0;
+        _count = 0;
+      }
+      _sum += angle;
+      _count++;
+      if (_count >= 20 && r.timestampUs - _first! >= 600000) {
+        _neutral = _sum / _count;
+      }
+    }
+    final degrees = _neutral == null
+        ? 0.0
+        : (angle - _neutral!) * 180 / math.pi;
+    final value =
+        (math.max(0, degrees.abs() - 3) *
+                sensitivity /
+                1200 *
+                degrees.sign *
+                1000)
+            .round()
+            .clamp(-1000, 1000);
+    return SensorSignal(
+      ChannelSource.tiltX,
+      value,
+      r.timestampUs,
+      quality: valid && _neutral != null ? r.quality : 0,
+      state: !valid
+          ? SensorSignalState.degraded
+          : _neutral == null
+          ? SensorSignalState.calibrating
+          : SensorSignalState.ready,
+      reason: !valid
+          ? 'Hold the phone still to recenter.'
+          : _neutral == null
+          ? 'Hold a comfortable pose for 0.6 seconds.'
+          : '',
+    );
   }
 }
 

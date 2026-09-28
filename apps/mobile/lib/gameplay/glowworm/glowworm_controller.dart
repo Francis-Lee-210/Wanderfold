@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
-import '../../levels/component_catalogue.dart';
 import '../../levels/sectioned_stage.dart';
 import '../../preferences/player_preferences.dart';
 import '../input/world_input_frame.dart';
@@ -40,12 +39,10 @@ class GlowwormController extends ChangeNotifier {
   bool get microphone =>
       run.section.zone != 'pasture' && !run.cinematic && !run.section.ferry;
   bool get tilt => !run.cinematic;
-  bool get heading => run.section.document.entities.any(
-    (e) => e.kind == ComponentKind.compassBridge,
-  );
-  bool get rotation => run.section.document.entities.any(
-    (e) => e.kind == ComponentKind.prismBridge,
-  );
+  // Keep one continuous capture across each environment. Entering the mirror
+  // reach must not silently restart the already calibrated microphone.
+  bool get heading => run.section.zone == 'pasture';
+  bool get rotation => microphone;
   String get config =>
       '$microphone/$tilt/$heading/$rotation/${run.section.zone == 'pasture'}/${run.onBoat}';
   void _notify() {

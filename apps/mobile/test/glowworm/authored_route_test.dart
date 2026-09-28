@@ -16,7 +16,7 @@ void main() {
     final times = <Map<String, Object>>[];
     for (var index = 0; index < 24; index++) {
       final world = LevelSimulation.fromV2(stage.sections[index].document);
-      var held = 0;
+      var held = 0, stationTicks = 0, slideTicks = 0;
       for (
         var i = 0;
         i < 8000 && world.phase != LevelPhase.completed && world.deaths == 0;
@@ -32,6 +32,11 @@ void main() {
             )
             .toList();
         final solving = nearby.any((id) => !world.mechanisms!.view(id).active);
+        stationTicks = solving ? stationTicks + 1 : 0;
+        final inSlide = world.cavern!
+            .of(ComponentKind.slideZone)
+            .any((e) => p.x > e.x * 32 && p.x < (e.x + e.width) * 32);
+        slideTicks = inSlide ? slideTicks + 1 : 0;
         // Inspect only the next foothold, not hidden puzzle solutions or player state mutation.
         final ahead = p.x + (world.cavern!.sliding ? 48 : 35);
         final ground = world.geometry.collision
@@ -59,12 +64,16 @@ void main() {
           ),
           worldInput: WorldInputFrame({
             ChannelSource.tiltX: WorldSample(
-              value: solving ? 650 : 1000,
+              value: solving
+                  ? (stationTicks <= 24 ? 0 : 650)
+                  : slideTicks > 20
+                  ? 1000
+                  : 0,
               tick: tick,
               origin: WorldInputOrigin.synthetic,
             ),
             ChannelSource.heading: WorldSample(
-              value: 0,
+              value: stationTicks <= 24 ? 200 : 0,
               tick: tick,
               origin: WorldInputOrigin.synthetic,
             ),

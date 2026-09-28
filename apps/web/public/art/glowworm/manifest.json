@@ -69,6 +69,24 @@
       "width": 1672,
       "height": 941,
       "sha256": "524bea43a6943897f04c7cc17a944233ba9e74462f4821b59b39c78cbedf035f"
+    },
+    "hero-walk-v2": {
+      "file": "hero-walk-v2.png",
+      "width": 2172,
+      "height": 724,
+      "sha256": "4f75d5a1327a3fb3b4a58c5c60c56a3e8f895863d35ba181a1616c282bbb912b"
+    },
+    "npc-motion-v3": {
+      "file": "npc-motion-v3.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "78e245c9edb1bc7195289ee57413d3a2ebbe425618bb0ace6f6fdf0a95d89945"
+    },
+    "npc-row-v3": {
+      "file": "npc-row-v3.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "74895043fa26b4bf49a834209b1bd0cbd8ad1cf812b2423eb2ddcc89631f9a83"
     }
   },
   "sprites": {
@@ -112,36 +130,36 @@
       "asset": "hero-atlas-v1",
       "rect": [
         62,
-        314,
+        344,
         203,
-        312
+        282
       ]
     },
     "hero-5": {
       "asset": "hero-atlas-v1",
       "rect": [
         385,
-        314,
+        329,
         175,
-        270
+        255
       ]
     },
     "hero-6": {
       "asset": "hero-atlas-v1",
       "rect": [
         677,
-        314,
+        365,
         216,
-        313
+        262
       ]
     },
     "hero-7": {
       "asset": "hero-atlas-v1",
       "rect": [
         984,
-        314,
+        455,
         222,
-        310
+        169
       ]
     },
     "hero-8": {
@@ -166,9 +184,9 @@
       "asset": "hero-atlas-v1",
       "rect": [
         676,
-        627,
+        707,
         216,
-        313
+        233
       ]
     },
     "hero-11": {
@@ -529,6 +547,96 @@
         0,
         1672,
         941
+      ]
+    },
+    "walk-0": {
+      "asset": "hero-walk-v2",
+      "rect": [
+        65,
+        111,
+        435,
+        525
+      ]
+    },
+    "walk-1": {
+      "asset": "hero-walk-v2",
+      "rect": [
+        630,
+        111,
+        375,
+        525
+      ]
+    },
+    "walk-2": {
+      "asset": "hero-walk-v2",
+      "rect": [
+        1170,
+        111,
+        406,
+        525
+      ]
+    },
+    "walk-3": {
+      "asset": "hero-walk-v2",
+      "rect": [
+        1700,
+        111,
+        410,
+        525
+      ]
+    },
+    "npc-walk-0": {
+      "asset": "npc-motion-v3",
+      "rect": [
+        52,
+        54,
+        295,
+        466
+      ]
+    },
+    "npc-walk-1": {
+      "asset": "npc-motion-v3",
+      "rect": [
+        435,
+        54,
+        252,
+        466
+      ]
+    },
+    "npc-walk-2": {
+      "asset": "npc-motion-v3",
+      "rect": [
+        813,
+        54,
+        300,
+        466
+      ]
+    },
+    "npc-walk-3": {
+      "asset": "npc-motion-v3",
+      "rect": [
+        1202,
+        54,
+        264,
+        466
+      ]
+    },
+    "npc-row-0": {
+      "asset": "npc-row-v3",
+      "rect": [
+        28,
+        40,
+        913,
+        791
+      ]
+    },
+    "npc-row-1": {
+      "asset": "npc-row-v3",
+      "rect": [
+        968,
+        40,
+        760,
+        820
       ]
     }
   }
