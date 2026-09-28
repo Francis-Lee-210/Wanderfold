@@ -41,10 +41,120 @@ beforeEach(() => {
   HTMLCanvasElement.prototype.setPointerCapture = vi.fn()
   HTMLCanvasElement.prototype.hasPointerCapture = () => true
   HTMLCanvasElement.prototype.releasePointerCapture = vi.fn()
+  HTMLButtonElement.prototype.setPointerCapture = vi.fn()
+  HTMLButtonElement.prototype.hasPointerCapture = () => true
+  HTMLButtonElement.prototype.releasePointerCapture = vi.fn()
+  vi.spyOn(HTMLCanvasElement.prototype, 'getBoundingClientRect').mockReturnValue({ x: 0, y: 0, left: 0, top: 0, right: 800, bottom: 600, width: 800, height: 600, toJSON: () => ({}) })
 })
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.useRealTimers() })
 
 describe('Workshop input and persistence integration', () => {
+  function paletteDrag(name: RegExp, destination: { clientX: number; clientY: number }, finish: 'up' | 'cancel' | 'outside' | 'escape' | 'lost' = 'up') {
+    const button = within(screen.getByRole('complementary', { name: 'Tile palette' })).getByRole('button', { name })
+    fireEvent.pointerDown(button, { clientX: 40, clientY: 40, pointerId: 7, button: 0 })
+    fireEvent.pointerMove(window, { ...destination, pointerId: 7 })
+    if (finish === 'cancel') fireEvent.pointerCancel(window, { ...destination, pointerId: 7 })
+    else if (finish === 'escape') fireEvent.keyDown(window, { key: 'Escape' })
+    else if (finish === 'lost') fireEvent.lostPointerCapture(button, { pointerId: 7 })
+    else if (finish === 'outside') fireEvent.pointerUp(window, { clientX: 810, clientY: 610, pointerId: 7 })
+    else fireEvent.pointerUp(window, { ...destination, pointerId: 7 })
+    return button
+  }
+
+  it('drags one component from palette, explains the preview, suppresses trailing click and undoes once', () => {
+    const { model } = open(blankSheet())
+    const button = paletteDrag(/^Rest lantern/, point(8, 8))
+    fireEvent.click(button)
+    const entities = model.getSnapshot().document.entities.filter(item => item.kind === 'checkpoint')
+    expect(entities).toHaveLength(1)
+    expect(entities[0]).toMatchObject({ x: 8, y: 8 })
+    expect(model.getSnapshot().revision).toBe(1)
+    expect(model.getSnapshot().undoLabel).toBe('Place Rest lantern')
+    fireEvent.click(screen.getByRole('button', { name: /Undo/ }))
+    expect(model.getSnapshot().document.entities).toHaveLength(0)
+    expect(screen.getByRole('button', { name: 'Brush tool' })).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('moves existing spawn and goal through palette drops without duplicating identity', () => {
+    const { model } = open(blankSheet())
+    for (const [kind, label, start, end] of [['playerSpawn', /^Traveller/, 4, 8], ['goal', /^Exit light/, 6, 10]] as const) {
+      const id = model.place(kind, { x: start, y: 8 })
+      const before = model.getSnapshot().document
+      paletteDrag(label, point(end, 8))
+      expect(model.getSnapshot().document.entities.filter(item => item.kind === kind)).toHaveLength(1)
+      expect(model.getSnapshot().document.entities.find(item => item.id === id)?.x).toBe(end)
+      model.undo()
+      expect(model.getSnapshot().document).toEqual(before)
+    }
+  })
+
+  it('rejects an invalid drop with text and revalidates against an intervening map edit', () => {
+    const { model } = open(blankSheet())
+    const before = model.getSnapshot()
+    paletteDrag(/^Sway ferry/, point(1, 0))
+    expect(screen.getByRole('alert')).toHaveTextContent(/row above/i)
+    expect(model.getSnapshot()).toBe(before)
+    const button = within(screen.getByRole('complementary', { name: 'Tile palette' })).getByRole('button', { name: /^Rest lantern/ })
+    fireEvent.pointerDown(button, { clientX: 40, clientY: 40, pointerId: 7, button: 0 })
+    fireEvent.pointerMove(window, { ...point(8, 8), pointerId: 7 })
+    expect(screen.getByText(/Drop to place Rest lantern at 8, 8/)).toBeInTheDocument()
+    act(() => model.paint([{ x: 8, y: 8 }], { layer: 'terrain', value: 'solid' }))
+    fireEvent.pointerUp(window, { ...point(8, 8), pointerId: 7 })
+    expect(model.getSnapshot().document.entities).toHaveLength(0)
+    expect(model.getSnapshot().revision).toBe(1)
+    expect(screen.getByRole('alert')).toHaveTextContent(/Cannot place Rest lantern/i)
+  })
+
+  it.each(['cancel', 'outside', 'escape', 'lost'] as const)('cancels palette drag on %s without history or tool changes', finish => {
+    const { model } = open(blankSheet())
+    const before = model.getSnapshot()
+    paletteDrag(/^Rest lantern/, point(8, 8), finish)
+    expect(model.getSnapshot()).toBe(before)
+    expect(screen.queryByText(/Drop to place Rest lantern/)).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Brush tool' })).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('keeps ordinary palette click placement and terrain brush behavior', () => {
+    const { model } = open(blankSheet())
+    fireEvent.click(screen.getByRole('button', { name: /^Rest lantern/ }))
+    clickCell(8, 8)
+    expect(model.getSnapshot().document.entities.filter(item => item.kind === 'checkpoint')).toHaveLength(1)
+    fireEvent.click(screen.getByRole('button', { name: 'Brush tool' }))
+    stroke([2, 8], [4, 8])
+    expect(model.getSnapshot().document.terrain.slice(8 * 32 + 2, 8 * 32 + 5)).toEqual(['solid', 'solid', 'solid'])
+  })
+
+  it('describes a moving body, complete track and travelling activation before drop', () => {
+    const { model } = open(blankSheet())
+    const button = screen.getByRole('button', { name: /^Sway ferry/ })
+    fireEvent.pointerDown(button, { clientX: 40, clientY: 40, pointerId: 7, button: 0 })
+    fireEvent.pointerMove(window, { ...point(7, 9), pointerId: 7 })
+    expect(screen.getByText(/Track 7, 9 to 13, 9.*Marked shore 3 × 2 travels with it/)).toBeInTheDocument()
+    expect(model.getSnapshot().revision).toBe(0)
+    fireEvent.pointerUp(window, { ...point(7, 9), pointerId: 7 })
+    const ferry = model.getSnapshot().document.entities.find(item => item.kind === 'ferryPlatform')!
+    expect(ferry.track).toEqual([{ x: 7, y: 9 }, { x: 13, y: 9 }])
+    expect(ferry.activation).toEqual({ x: 7, y: 7, width: 3, height: 2 })
+  })
+
+  it('uses the release cell after zoom and after a manually panned viewport', () => {
+    const { model } = open(blankSheet())
+    const base = fitViewport({ width: 800, height: 600 }, 32, 18)
+    fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }))
+    const zoomed = zoomViewport(base, 1.25, { x: 400, y: 300 })
+    paletteDrag(/^Rest lantern/, { clientX: zoomed.x + 8.5 * 32 * zoomed.scale, clientY: zoomed.y + 8.5 * 32 * zoomed.scale })
+    expect(model.getSnapshot().document.entities.find(item => item.kind === 'checkpoint')).toMatchObject({ x: 8, y: 8 })
+    fireEvent.click(screen.getByRole('button', { name: 'Fit map' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Pan tool' }))
+    const canvas = screen.getByLabelText('Level map canvas')
+    const origin = point(5, 5)
+    fireEvent.pointerDown(canvas, origin)
+    fireEvent.pointerMove(canvas, { ...origin, clientX: origin.clientX + 80, clientY: origin.clientY + 40 })
+    fireEvent.pointerUp(canvas, { ...origin, clientX: origin.clientX + 80, clientY: origin.clientY + 40 })
+    paletteDrag(/^Rest lantern/, { clientX: base.x + 12.5 * 32 * base.scale + 80, clientY: base.y + 8.5 * 32 * base.scale + 40 })
+    expect(model.getSnapshot().document.entities.find(item => item.kind === 'checkpoint' && item.x === 12)).toMatchObject({ x: 12, y: 8 })
+  })
+
   it('stages both dimensions, previews a top-left boundary, and cancels without dirtying the draft', async () => {
     const { model, draft, store } = open(blankSheet())
     await act(() => vi.advanceTimersByTimeAsync(250))

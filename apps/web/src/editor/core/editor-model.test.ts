@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { canonicalJson, createLevelV2, validateLevelV2 } from '@journalocracy/contracts'
+import { COMPONENTS, canonicalJson, createLevelV2, validateLevelV2 } from '@journalocracy/contracts'
 import { EditorModel } from './editor-model'
 import { analyzeResize } from './resize-analysis'
 import { blankSheet } from '../view/browser-draft'
@@ -45,6 +45,50 @@ describe('transactional grid editing', () => {
 })
 
 describe('component and signal commands', () => {
+  it('previews final component, track, activation and channels without touching document or history', () => {
+    for (const kind of ['quietCrystal', 'railPlatform', 'ferryPlatform', 'tiltElevator'] as const) {
+      const editor = new EditorModel(blankSheet(), () => 'placed')
+      const before = editor.getSnapshot()
+      const preview = editor.previewPlacement(kind, { x: 7, y: 9 })
+      expect(preview.valid, kind).toBe(true)
+      expect(editor.getSnapshot()).toBe(before)
+      expect(before.document.channels).toEqual([])
+      expect(before.undoLabel).toBeNull()
+      if (!preview.valid) continue
+      const id = editor.place(kind, { x: 7, y: 9 })
+      const placed = editor.getSnapshot().document.entities.find(item => item.id === id)!
+      expect({ ...preview.entity, id: placed.id, binding: placed.binding }).toEqual(placed)
+      expect(editor.getSnapshot().revision).toBe(1)
+      expect(editor.getSnapshot().undoLabel).toBe(`Place ${COMPONENTS[kind].label}`)
+      editor.undo()
+      expect(editor.getSnapshot().document).toEqual(before.document)
+    }
+  })
+
+  it('returns placement failures as readable text without adding a transaction', () => {
+    const editor = new EditorModel(blankSheet())
+    const before = editor.getSnapshot()
+    expect(editor.previewPlacement('ferryPlatform', { x: 1, y: 0 })).toMatchObject({ valid: false, reason: expect.stringMatching(/row above/i) })
+    expect(editor.previewPlacement('checkpoint', { x: -1, y: 5 })).toMatchObject({ valid: false, reason: expect.stringMatching(/inside this map/i) })
+    expect(editor.getSnapshot()).toBe(before)
+  })
+
+  it('previews moving unique objects with stable IDs and one reversible move', () => {
+    for (const kind of ['playerSpawn', 'goal'] as const) {
+      const editor = new EditorModel(blankSheet(), () => 'unique')
+      const id = editor.place(kind, { x: 4, y: 8 })
+      const before = editor.getSnapshot()
+      const preview = editor.previewPlacement(kind, { x: 8, y: 8 })
+      expect(preview).toMatchObject({ valid: true, existingEntityId: id, entity: { id, x: 8, y: 8 } })
+      expect(editor.getSnapshot()).toBe(before)
+      expect(editor.place(kind, { x: 8, y: 8 })).toBe(id)
+      expect(editor.getSnapshot().document.entities.filter(item => item.kind === kind)).toHaveLength(1)
+      expect(editor.getSnapshot().revision).toBe(before.revision + 1)
+      editor.undo()
+      expect(editor.getSnapshot().document).toEqual(before.document)
+    }
+  })
+
   it('starts a fixed floor sensor with a standard shore at its feet instead of above the traveller', () => {
     const editor = model()
     const id = editor.place('quietCrystal', { x: 8, y: 11 })

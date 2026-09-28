@@ -32,6 +32,8 @@ The anonymous sketchbook is intentionally separate. To move its content into an 
 
 The left palette contains terrain, two decoration layers and 28 component choices. The legacy compass beacon remains importable and editable through Scene contents and the inspector, but is no longer offered for new placement. Earth blocks movement. Ledges represent one-way platforms. Behind/In front are visual layers and never become collision terrain.
 
+Click a component in the palette, then click the map to place it. On desktop, you can also drag a component button onto the map. The ghost shows its body, generated track and Marked shore; the message beside the map explains invalid locations. Release on the map to place it as one undoable edit. Escape, pointer cancellation, focus loss or release outside the map cancels without editing. Dragging an existing Traveller start or Exit light moves that object while keeping its identity.
+
 | Tool | Shortcut | Action |
 | --- | --- | --- |
 | Select | V | Click/drag a component; Shift-click adds/removes a group member; drag empty space for a region |

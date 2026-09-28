@@ -275,6 +275,7 @@
   text-align: left;
   gap: 10px;
   padding: 7px 8px;
+  user-select: none;
 }
 
 .component-options button>span:last-child {
@@ -407,6 +408,24 @@
   background: #f9f3e6ed;
   font-size: 10px;
   pointer-events: none;
+}
+
+.palette-drag-caption {
+  position: absolute;
+  left: 18px;
+  bottom: 52px;
+  max-width: min(420px, 70%);
+  padding: 7px 10px;
+  border: 1px solid #223c424d;
+  border-radius: 4px;
+  background: #f9f3e6f2;
+  font-size: 11px;
+  pointer-events: none;
+}
+
+.palette-drag-caption.is-invalid {
+  border-color: #aa5250;
+  color: #7e302f;
 }
 
 .viewport-controls {
