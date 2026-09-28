@@ -44,7 +44,7 @@ class LevelSimulation {
     LevelDocumentV2 level, {
     GameTuning tuning = const GameTuning(),
   }) {
-    final issues = validateLevelV2(level.toJson());
+    final issues = level.validateForSimulation();
     if (issues.isNotEmpty) throw LevelFormatException(issues);
     final geometry = LevelGeometry.fromV2(level, tuning: tuning);
     final cavern = CavernMechanics(level);

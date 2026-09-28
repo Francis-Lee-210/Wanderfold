@@ -117,7 +117,7 @@ for (const kind of ['ferryPlatform', 'tiltElevator']) {
 }
 console.log(`Compiled JavaScript bridge passed: ${names.length} V2 maps, ${stations} mechanism stations, 2 live vehicles, movement-to-goal, lifecycle, and error boundaries.`)
 
-const cavernRoom = JSON.parse(readFileSync(new URL('glowworm-14.v2.json', levels), 'utf8'))
+const cavernRoom = JSON.parse(readFileSync(new URL('../../mobile/test/fixtures/glowworm-sections-v1/glowworm-14.v2.json', import.meta.url), 'utf8'))
 cavernRoom.entities.find(e => e.kind === 'playerSpawn').x = 26
 const cavernRun = create(cavernRoom)
 cavernRun({type:'advance',steps:8})

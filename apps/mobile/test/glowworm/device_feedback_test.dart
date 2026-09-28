@@ -30,7 +30,7 @@ void main() {
       caveAmbience: true,
     );
     final w = LevelSimulation.fromV2(
-      (await fixture.load()).sections[15].document,
+      (await fixture.legacyStage()).sections[15].document,
     );
     final prism = w.mechanisms!.views.singleWhere(
       (v) => v.entity.kind == ComponentKind.prismBridge,
@@ -84,7 +84,7 @@ void main() {
   test(
     'official caves remove currents and hanging obstacles join the roof',
     () async {
-      final stage = await fixture.load();
+      final stage = await fixture.legacyStage();
       for (final section in stage.sections) {
         expect(
           section.document.entities.where(
@@ -128,7 +128,7 @@ void main() {
   test(
     'flat-to-slope seams never stop or push a walking player backwards',
     () async {
-      final stage = await fixture.load();
+      final stage = await fixture.legacyStage();
       for (final section in stage.sections.where((s) => !s.ferry)) {
         for (final slope in section.document.entities.where(
           (e) => e.kind == ComponentKind.slope,
@@ -170,7 +170,7 @@ void main() {
   test(
     'entering and releasing a slide on a descent preserves forward progress',
     () async {
-      final stage = await fixture.load();
+      final stage = await fixture.legacyStage();
       for (final index in [0, 4]) {
         final document = stage.sections[index].document;
         for (final slope in document.entities.where(
@@ -234,7 +234,7 @@ void main() {
   test(
     'constant tilted entry cannot slide; neutral then sustained tilt can',
     () async {
-      final stage = await fixture.load();
+      final stage = await fixture.legacyStage();
       final w = LevelSimulation.fromV2(stage.sections[13].document);
       final zone = w.cavern!.of(ComponentKind.slideZone).first;
       w.placeAtSafeSupport(x: (zone.x + 1) * 32.0, feet: 768);
@@ -259,7 +259,7 @@ void main() {
   test(
     'both outdoor bridges require deliberate input after arriving',
     () async {
-      final stage = await fixture.load();
+      final stage = await fixture.legacyStage();
       for (final spec in [
         (3, ChannelSource.tiltX),
         (5, ChannelSource.heading),
@@ -302,7 +302,7 @@ void main() {
 
   test('lamp expires six seconds after a single sound', () async {
     final w = LevelSimulation.fromV2(
-      (await fixture.load()).sections[15].document,
+      (await fixture.legacyStage()).sections[15].document,
     );
     w.step(PlayerInputFrame.idle, worldInput: fixture.signal(1, pulse: true));
     expect(w.cavern!.lampSeconds, 6);

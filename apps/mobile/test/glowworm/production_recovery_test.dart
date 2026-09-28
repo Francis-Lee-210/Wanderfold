@@ -16,7 +16,7 @@ import '../sensors/sensor_session_test.dart' show FakeDevice;
 
 void main() {
   test('cold two-slot restore survives a damaged newest file at every scenic anchor', () async {
-    final stage = await fixture.load();
+    final stage = await fixture.legacyStage();
     for (final mark in [0, 1, 2, 3]) {
       final directory = await Directory.systemTemp.createTemp('glowworm-save-');
       try {
@@ -47,7 +47,7 @@ void main() {
   test(
     'save failures remain visible until an explicit successful retry',
     () async {
-      final stage = await fixture.load();
+      final stage = await fixture.legacyStage();
       var fail = true;
       final controller = GlowwormController(
         stage: stage,
@@ -67,7 +67,7 @@ void main() {
   test(
     'death returns to the last visible rest across a section boundary',
     () async {
-      final stage = await fixture.load();
+      final stage = await fixture.legacyStage();
       final run = SectionedRun(stage)
         ..restore(await fixture.rest(stage, 10))
         ..setPaused(false);
@@ -97,7 +97,7 @@ void main() {
     },
   );
   test('level-ground prism materializes a necessary crossing and holds after leaving', () async {
-    final stage = await fixture.load();
+    final stage = await fixture.legacyStage();
     final world = LevelSimulation.fromV2(stage.sections[15].document);
     world.placeAtSafeSupport(x: 31 * 32.0, feet: 768);
     expect(world.player.y + 14, closeTo(768, .1));

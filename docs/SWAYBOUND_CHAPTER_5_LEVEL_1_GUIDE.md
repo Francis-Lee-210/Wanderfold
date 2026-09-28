@@ -1,6 +1,6 @@
 # Swaybound 5-1 萤光洞窟制作指南 / Glowworm Cavern Production Guide
 
-> **状态 / Status:** P1 已验收；P2 声音与音景已获用户确认。正式 5-1 首轮真机测试收到 13 项反馈，已进入 P10 打磨；本轮完成输入、渲染、上下船、路线节奏与观景修订，自动检查与新版本真机验收分开记录。 / P1 and the P2 sound trial were accepted. The first production device trial reported 13 issues; P10 polish is active. This revision covers input, rendering, ferry transitions, pacing and scenery, with automated checks separate from renewed device acceptance.
+> **状态 / Status:** 用户确认此前基本测试通过；最新九项修改已进入四区重构和正式 UI 接入。本次新布局仍需真机复验。 / The user accepted the previous basic tests. The latest nine changes restructure the stage into four regions and restore campaign UI; the new layout requires another native review.
 >
 > **日期 / Date:** 2026-09-28
 >
@@ -104,6 +104,24 @@
 **English:** Lateral currents are removed from the official maps while assets/component support remain. The guide's timber pier stands on solid rock. The redrawn boat and foreground hull use one master, keeping the guide's lower body inside the boat after docking. Synthetic ideal timing is about 4m57s on foot and 7m17s overall; human exploration and failures remain separate, without padding. The diagnostics entry still defaults to full cave lighting.
 
 **复验记录 / Retest record:** [九项修订、截图与验证 / Nine fixes, captures and verification](evidence/2026-09-28-glowworm-cave-review/README.md).
+
+### 3.3 当前四区版 / Current four-region revision
+
+**中文：** 本节替代上方历史小分区编排。实际地图只保留四个连续区域：洞穴外（252×36 格）、洞穴前段（260×36）、洞穴深处（336×36）、地下河区（128×36）。六个检查点在四区内按 1/2/2/1 分布。步行地图总宽由 1,974 格减至 848 格，减少约 57%；坑洞、石笋、低垂钟乳石、悬丝和开裂岩台交错布置，镜面木桥设在深处同高岩岸之间的必经跨沟位置。保留侧向溪流美术，地图不放置侧向溪流。不会为了恢复旧时长添加空走路或等待。
+
+**English:** This supersedes the historical small-section layout above. Four real continuous regions remain: outside (252×36 cells), entrance (260×36), depths (336×36), underground river (128×36). Six rests are distributed 1/2/2/1. Walking width falls from 1,974 to 848 cells, about 57%, with gaps, limestone fangs, hanging stalactites, silk and cracking shelves interleaved. The mirror-operated wooden bridge spans a required gap between level banks in the depths. Current artwork is retained without current hazards in these maps. Do not pad walking or waiting to restore the old duration.
+
+**中文：** 滑行动作与站立采用相同素材像素比例；洞顶钟乳石延长并保持比例，孤立丝线补接石灰岩根部；镜面机关锁定后木桥从左向右伸展。主角脚部降低至船舷内，并在上岸时平滑回到地面。摆渡人靠岸后停止划桨。手动船速增加 20%（76.8 逻辑像素/秒）；观景暂定 105 秒，演出与内部恢复点同比缩放。当前合成理想输入约 2 分 12 秒步行、加最短划船和观景共 4 分 14 秒；不代表真人首次游玩时间。
+
+**English:** Sliding and standing share source-pixel scale. Ceiling stalactites extend downward without distortion and isolated silk connects to limestone roots. The mirror mechanism extends a timber bridge left-to-right. Passenger feet sit inside the hull, then smoothly join the bank during landing; the guide stops rowing at the dock. Manual speed increases 20% to 76.8 logical px/s. Scenery takes 105 seconds with proportionally placed story/resume beats. Synthetic ideal traversal takes about 2m12s on foot or 4m14s including minimum sailing and scenery; this is not human first-play timing.
+
+**中文：** 第五章使用原首页、关卡选择和设置入口，正式启动目标为 `lib/main.dart`；暂停、指南、检查点恢复、整关重开和退出确认采用原关卡的纸质菜单。原有关卡解锁规则保留。独立检查入口仍可关闭黑暗并选择四个区域，不写入正式旅程进度。5-1 新布局身份改变会使旧的未完成续玩失效，但保留已完成章节与设置。
+
+**English:** Chapter 5 uses the original home, journey and settings via `lib/main.dart`. Pause, guide, checkpoint recovery, whole-stage restart and exit confirmation reuse the ordinary paper menu. Existing unlock rules remain. The separate inspection entry can disable darkness and select any of the four regions without writing campaign progress. Changed 5-1 content invalidates its old in-progress resume while preserving completed stages and settings.
+
+**中文：** 官方四区专用上限为 512×48 格、128 实体、786432 字节；公共/旧地图仍为原限制。地表轮廓、实体分组与低拱碰撞缓存，仅绘制镜头附近地表；背景按原始比例铺接。详细决策见 [ADR 0003](adr/0003-bound-four-continuous-glowworm-regions.md)，验证与新真机清单见[本轮证据](evidence/2026-09-28-glowworm-four-regions/README.md)。
+
+**English:** Official regions are bounded to 512×48 cells, 128 entities and 786432 bytes; public/legacy limits stay unchanged. Cached surfaces, entity groups and hanging-rock collision reduce repeated work; viewport culling and proportion-preserving backgrounds control drawing. See [ADR 0003](adr/0003-bound-four-continuous-glowworm-regions.md) and [current evidence](evidence/2026-09-28-glowworm-four-regions/README.md).
 
 ## 4. 美术风格规范 / Art direction bible
 

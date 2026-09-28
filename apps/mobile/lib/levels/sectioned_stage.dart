@@ -5,8 +5,8 @@ import 'package:crypto/crypto.dart';
 import 'level_document_v2.dart';
 import 'level_json.dart';
 
-/// Official offline composition. Individual sections remain ordinary editable
-/// V2 documents; this manifest owns ordering and whole-stage completion only.
+/// Official offline composition. Version 2 contains four bounded regions;
+/// ordinary V2 maps and the first-stage manifest retain their original limits.
 class StageSection {
   StageSection(this.metadata, this.document);
   final Map<String, Object?> metadata;
@@ -39,7 +39,7 @@ class SectionedStage {
     final raw = jsonDecode(text);
     if (raw is! Map<String, dynamic> ||
         raw.length != 7 ||
-        raw['schemaVersion'] != 1 ||
+        ![1, 2].contains(raw['schemaVersion']) ||
         raw['id'] != 'glowworm-cavern' ||
         raw['rulesVersion'] != 'swaybound-1/cavern-1' ||
         raw['assetPackId'] != 'glowworm-gouache-v1' ||
@@ -54,6 +54,10 @@ class SectionedStage {
       throw const FormatException('Unsupported sectioned stage.');
     }
     final sections = <StageSection>[];
+    final regions = raw['schemaVersion'] == 2;
+    if (regions && raw['sections'].length != 4) {
+      throw const FormatException('Glowworm requires four continuous regions.');
+    }
     final ids = <String>{};
     final checkpoints = <int>[];
     for (final row in raw['sections'] as List) {
@@ -62,7 +66,10 @@ class SectionedStage {
           row['id'] is! String ||
           !ids.add(row['id']) ||
           row['asset'] is! String ||
-          !RegExp(r'^glowworm-[a-z0-9-]+\.v2\.json$').hasMatch(row['asset']) ||
+          !(regions
+                  ? RegExp(r'^glowworm-[a-z0-9-]+\.region\.json$')
+                  : RegExp(r'^glowworm-[a-z0-9-]+\.v2\.json$'))
+              .hasMatch(row['asset']) ||
           row['hash'] is! String ||
           ![
             'pasture',
@@ -82,9 +89,10 @@ class SectionedStage {
                   row['checkpoint'] > 6))) {
         throw const FormatException('Invalid stage section.');
       }
-      final document = LevelDocumentV2.parse(
-        jsonDecode(await read(row['asset'])),
-      );
+      final data = jsonDecode(await read(row['asset']));
+      final document = regions
+          ? LevelDocumentV2.officialGlowwormRegion(data)
+          : LevelDocumentV2.parse(data);
       if (document.contentHash != row['hash'] ||
           document.assetPackId != raw['assetPackId']) {
         throw const FormatException('Section content changed.');
@@ -92,15 +100,24 @@ class SectionedStage {
       final count = document.entities
           .where((e) => e.kind.name == 'checkpoint')
           .length;
-      if (count != (row['checkpoint'] == null ? 0 : 1)) {
+      if (regions
+          ? (count == 0 || row['checkpoint'] == null)
+          : count != (row['checkpoint'] == null ? 0 : 1)) {
         throw const FormatException('Checkpoint metadata differs from map.');
       }
-      if (row['checkpoint'] != null) checkpoints.add(row['checkpoint']);
+      if (row['checkpoint'] != null) {
+        checkpoints.addAll(
+          List.generate(count, (i) => (row['checkpoint'] as int) + i),
+        );
+      }
       sections.add(
         StageSection(freezeLevelJson(row)! as Map<String, Object?>, document),
       );
     }
     if (checkpoints.join(',') != '1,2,3,4,5,6' ||
+        (regions &&
+            sections.map((s) => s.zone).join(',') !=
+                'pasture,entrance,colony,ferry') ||
         sections.last.zone != 'ferry' ||
         sections.where((s) => s.ferry).length != 1) {
       throw const FormatException(

@@ -50,7 +50,7 @@ void main() {
       final stage = await fixture.load(), water = _Water();
       final c = GlowwormController(
         stage: stage,
-        checkpoint: await fixture.rest(stage, 24),
+        checkpoint: await fixture.rest(stage, 3),
         capture: CavernCapture(
           author: true,
           device: FakeDevice(),

@@ -121,16 +121,21 @@ and its current production-candidate acceptance limits.
 ## Chapter 5-1: Glowworm Cavern
 
 The official offline journey now includes `glowworm-cavern` after 4-4. It uses
-`assets/levels/glowworm-cavern.stage.json` to bind 24 walking sections and a ferry
-section under one completion identity. See [the bilingual guide](../../docs/SWAYBOUND_CHAPTER_5_LEVEL_1_GUIDE.md),
-[composition decision](../../docs/adr/0002-compose-the-official-glowworm-stage-from-v2-sections.md)
-and [verification and device checklist](../../docs/evidence/2026-09-28-glowworm-production/README.md).
+`assets/levels/glowworm-cavern.stage.json` to bind four continuous regions (outside, entrance, depths and underground river)
+under one completion identity, with six checkpoints inside those regions. See [the bilingual guide](../../docs/SWAYBOUND_CHAPTER_5_LEVEL_1_GUIDE.md),
+[four-region bounds decision](../../docs/adr/0003-bound-four-continuous-glowworm-regions.md)
+and [current verification and device checklist](../../docs/evidence/2026-09-28-glowworm-four-regions/README.md).
 
 `lib/gameplay/glowworm/` separates pure deterministic mechanics/stage lifecycle,
 native capture, controller ownership and gouache rendering. New mechanics also
 execute in the desktop Dart runtime. Existing ordinary levels retain their
 renderer and sensor defaults. Remote publication/PIN snapshot support has not
 been expanded by this offline addition.
+
+Run the full application with `flutter run --profile --target lib/main.dart -d <device-id>`.
+Home, journey, settings and earlier chapters remain available. Chapter 5 follows
+4-4 under the existing unlock rules; its paper menu includes guide, checkpoint
+recovery, full restart, settings and save/leave confirmation.
 
 For a debug/profile direct entry, without unlocking or changing journey saves:
 
@@ -163,9 +168,11 @@ SWAYBOUND_FLUTTER_SDK=/path/to/flutter bash scripts/glowworm/build-preview.sh
 python3 -m http.server 8767 --bind 127.0.0.1 --directory apps/mobile/build/glowworm-production-web
 ```
 
-Open `http://127.0.0.1:8767/`. `?section=10` opens the first colony and
-`?section=24` the final ferry (zero-based author inspection). Browser controls
+Open `http://127.0.0.1:8767/`. `?section=1` opens the entrance, `?section=2` the depths and
+`?section=3` the underground river (zero-based author inspection). Browser controls
 are explicitly equivalent input with session-only saves, not hardware evidence.
-Use the nine component definitions and ordinary V2 JSON import/export in the Web
-editor for section authoring. `node scripts/glowworm/build-level.mjs` regenerates
-the official maps and their manifest after building contracts.
+The Web editor still accepts ordinary bounded V2 maps and the nine component
+definitions. It does not import the wider official regions. `node scripts/glowworm/build-level.mjs` regenerates
+the official `.region.json` maps and manifest after building contracts. Their
+official-only cap is 512×48 cells, 128 entities and 786432 canonical bytes; public
+V2 limits remain unchanged. Historical small maps live in test fixtures.

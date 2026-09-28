@@ -12,6 +12,7 @@ import '../world/prism_bridge.dart';
 import 'cavern_mechanics.dart';
 import 'gouache_assets.dart';
 import 'gouache_scenery.dart';
+import 'gouache_geometry.dart';
 import 'sectioned_run.dart';
 
 /// Full light footprints deliberately pass through terrain and low arches.
@@ -30,28 +31,26 @@ class GouacheScene extends CustomPainter {
     required this.world,
     this.run,
     this.reducedMotion = false,
-    this.time = 0,
+    double time = 0,
     this.outdoor = false,
     this.inspectionLighting = false,
-  });
+    super.repaint,
+    // Keep the existing public time argument while reading live run time per paint.
+    // ignore: prefer_initializing_formals
+  }) : _time = time;
   final GouacheAssets assets;
   final LevelSimulation world;
   final SectionedRun? run;
   final bool reducedMotion, outdoor;
   final bool inspectionLighting;
-  final double time;
+  final double _time;
+  double get time => run?.elapsedSeconds ?? _time;
   final paintFill = Paint();
   late Canvas canvas;
   late Rect view;
   bool get pasture => run?.section.zone == 'pasture' || outdoor;
   bool get ferry => run?.section.ferry ?? false;
-  double get _caveRoof {
-    final level = world.mechanisms!.level;
-    final firstSolid = level.terrain.indexWhere(
-      (cell) => cell == TerrainKind.solid,
-    );
-    return (firstSolid ~/ level.width) * 32.0 - 330;
-  }
+  double get _caveRoof => GouacheGeometry.of(world.mechanisms!.level).roof;
 
   Color get teal => const Color(0xff68cec6);
   Rect box(LevelEntity e) =>
@@ -106,7 +105,10 @@ class GouacheScene extends CustomPainter {
     c.scale(scale);
     void backdrop(String name, double opacity) {
       if (opacity <= 0) return;
-      final wide = viewportWidth * 1.75;
+      final source = assets.source(name);
+      final aspect = source.width / source.height;
+      final wide = math.max(viewportWidth * 1.2, (height + 60) * aspect);
+      final drawnHeight = wide / aspect;
       final offset = cameraX * .22;
       for (
         var i = (offset / wide).floor();
@@ -123,9 +125,11 @@ class GouacheScene extends CustomPainter {
           name,
           Rect.fromLTWH(
             x,
-            ferry ? 790 - cameraY - (height + 60) * .72 : -12,
+            ferry
+                ? 790 - cameraY - drawnHeight * .72
+                : (height - drawnHeight) / 2,
             wide + 1,
-            ferry ? height + 60 : height + 24,
+            drawnHeight,
           ),
           opacity: opacity,
         );
@@ -156,7 +160,10 @@ class GouacheScene extends CustomPainter {
     );
     _terrain();
     if (!pasture && !ferry) {
-      scenery.ceiling(colony: (run?.sectionIndex ?? 10) >= 10, roof: _caveRoof);
+      scenery.ceiling(
+        colony: world.cavern!.swarms.any((s) => s.entity.x * 32 < view.right),
+        roof: _caveRoof,
+      );
     }
     for (final v in world.mechanisms?.views ?? <MechanismView>[]) {
       if (box(v.entity).inflate(220).overlaps(view)) _entity(v);
@@ -198,98 +205,73 @@ class GouacheScene extends CustomPainter {
 
   void _terrain() {
     final level = world.mechanisms!.level;
-    // Discover runs in world coordinates, never at the viewport's first cell.
-    // A moving camera must not change texture phase or source scale.
-    for (var y = 0; y < level.height; y++) {
-      for (var x = 0; x < level.width;) {
-        final cell = level.terrain[y * level.width + x];
-        final top =
-            y == 0 ||
-            level.terrain[(y - 1) * level.width + x] == TerrainKind.empty;
-        if (cell == TerrainKind.empty || !top) {
-          x++;
-          continue;
-        }
-        final start = x;
-        while (x < level.width &&
-            level.terrain[y * level.width + x] == cell &&
-            (y == 0 ||
-                level.terrain[(y - 1) * level.width + x] ==
-                    TerrainKind.empty)) {
-          x++;
-        }
-        if (ferry && cell == TerrainKind.oneWay) continue; // Docked ferry deck.
-        final runRect = Rect.fromLTRB(
-          start * 32.0,
-          y * 32.0,
-          x * 32.0,
-          cell == TerrainKind.oneWay ? y * 32.0 + 12 : world.geometry.height,
-        );
-        if (!runRect.overlaps(view)) continue;
-        canvas.save();
-        canvas.clipRect(runRect);
-        canvas.drawRect(
-          runRect,
-          paintFill..color = Color(pasture ? 0xff77715a : 0xff142b37),
-        );
+    for (final surface in GouacheGeometry.of(level).surfaces) {
+      final runRect = surface.$1;
+      if (ferry && surface.$2) continue; // Docked ferry deck.
+      if (!runRect.overlaps(view)) continue;
+      canvas.save();
+      canvas.clipRect(runRect);
+      canvas.drawRect(
+        runRect,
+        paintFill..color = Color(pasture ? 0xff77715a : 0xff142b37),
+      );
+      for (
+        var row = 0;
+        runRect.top + 48 + row * 128 <
+            math.min(runRect.bottom, view.bottom + 128);
+        row++
+      ) {
+        final ty = runRect.top + 48 + row * 128;
+        final anchor = runRect.left - (row.isOdd ? 120 : 0);
+        final firstTile = ((math.max(runRect.left, view.left) - anchor) / 240)
+            .floor();
         for (
-          var row = 0;
-          runRect.top + 48 + row * 128 <
-              math.min(runRect.bottom, view.bottom + 128);
-          row++
-        ) {
-          final ty = runRect.top + 48 + row * 128;
-          final anchor = runRect.left - (row.isOdd ? 120 : 0);
-          final firstTile = ((math.max(runRect.left, view.left) - anchor) / 240)
-              .floor();
-          for (
-            var tile = firstTile;
-            anchor + tile * 240 < math.min(runRect.right, view.right);
-            tile++
-          ) {
-            final tx = anchor + tile * 240;
-            canvas.save();
-            if ((tile + row).isOdd) {
-              canvas.translate(tx * 2 + 241, 0);
-              canvas.scale(-1, 1);
-            }
-            sprite(
-              pasture ? 'grass-fill' : 'cave-fill',
-              Rect.fromLTWH(tx, ty, 241, 129),
-            );
-            canvas.restore();
-          }
-        }
-        final firstCap =
-            ((math.max(runRect.left, view.left) - runRect.left) / 288).floor();
-        for (
-          var tile = firstCap;
-          runRect.left + tile * 288 < math.min(runRect.right, view.right);
+          var tile = firstTile;
+          anchor + tile * 240 < math.min(runRect.right, view.right);
           tile++
         ) {
-          final tx = runRect.left + tile * 288;
+          final tx = anchor + tile * 240;
           canvas.save();
-          if (tile.isOdd) {
-            canvas.translate(tx * 2 + 289, 0);
+          if ((tile + row).isOdd) {
+            canvas.translate(tx * 2 + 241, 0);
             canvas.scale(-1, 1);
           }
           sprite(
-            pasture ? 'grass-top' : 'cave-top',
-            Rect.fromLTWH(tx, runRect.top - (pasture ? 10 : 3), 289, 85),
+            pasture ? 'grass-fill' : 'cave-fill',
+            Rect.fromLTWH(tx, ty, 241, 129),
           );
           canvas.restore();
         }
-        canvas.drawRect(
-          runRect,
-          Paint()
-            ..shader = ui.Gradient.linear(
-              runRect.topLeft,
-              runRect.topLeft + const Offset(0, 300),
-              [Colors.transparent, Color(pasture ? 0x66463f35 : 0x88101b2d)],
-            ),
+      }
+      final firstCap =
+          ((math.max(runRect.left, view.left) - runRect.left) / 288).floor();
+      for (
+        var tile = firstCap;
+        runRect.left + tile * 288 < math.min(runRect.right, view.right);
+        tile++
+      ) {
+        final tx = runRect.left + tile * 288;
+        canvas.save();
+        if (tile.isOdd) {
+          canvas.translate(tx * 2 + 289, 0);
+          canvas.scale(-1, 1);
+        }
+        sprite(
+          pasture ? 'grass-top' : 'cave-top',
+          Rect.fromLTWH(tx, runRect.top - (pasture ? 10 : 3), 289, 85),
         );
         canvas.restore();
       }
+      canvas.drawRect(
+        runRect,
+        Paint()
+          ..shader = ui.Gradient.linear(
+            runRect.topLeft,
+            runRect.topLeft + const Offset(0, 300),
+            [Colors.transparent, Color(pasture ? 0x66463f35 : 0x88101b2d)],
+          ),
+      );
+      canvas.restore();
     }
     for (final e in world.cavern?.of(ComponentKind.slope) ?? <LevelEntity>[]) {
       final b = box(e);

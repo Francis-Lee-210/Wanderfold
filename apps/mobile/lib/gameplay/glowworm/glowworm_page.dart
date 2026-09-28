@@ -18,10 +18,14 @@ import '../input/player_input_aggregator.dart';
 import '../input/world_input_frame.dart';
 import '../run_completion.dart';
 import '../thumb_controls.dart';
+import '../level_menu.dart';
+import '../../presentation/paper_palette.dart';
 import '../world/level_checkpoint.dart';
 import 'glowworm_controller.dart';
 import 'sectioned_run.dart';
 import 'gouache_scene.dart';
+
+enum _CaveMenu { pause, restart, leave, unsaved, guide, help, completed }
 
 class GlowwormPage extends StatefulWidget {
   const GlowwormPage({
@@ -52,7 +56,10 @@ class _GlowwormPageState extends State<GlowwormPage>
   Duration? last;
   double accumulator = 0, authorTilt = 0, authorHeading = 0, authorRotation = 0;
   int pulse = 0, sequence = 0;
-  bool leaving = false;
+  bool leaving = false, actionBusy = false, returnsToPause = true;
+  _CaveMenu menu = _CaveMenu.pause;
+  final paintTick = ValueNotifier<int>(0);
+  int lastUiMs = 0;
   bool inspectionLighting = false;
   int frameCount = 0, overBudget = 0;
   final buildMs = <double>[], rasterMs = <double>[];
@@ -178,52 +185,35 @@ class _GlowwormPageState extends State<GlowwormPage>
       accumulator -= 1 / 120;
       if (controller.run.revision != revision) {
         _clear();
+        if (mounted) setState(() {});
         break;
       }
     }
-    if (mounted) setState(() {});
+    paintTick.value++;
+    if (mounted && now.inMilliseconds - lastUiMs >= 100) {
+      lastUiMs = now.inMilliseconds;
+      setState(() {});
+    }
   }
 
-  Future<void> _pause() async {
+  Future<void> _pause({bool interrupted = false}) async {
     _clear();
+    if (interrupted) returnsToPause = true;
     await controller.pause();
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state != AppLifecycleState.resumed) unawaited(_pause());
+    if (state != AppLifecycleState.resumed) {
+      unawaited(_pause(interrupted: true));
+    }
   }
 
   @override
   void didChangeViewFocus(ViewFocusEvent event) {
-    if (event.state == ViewFocusState.unfocused) unawaited(_pause());
-  }
-
-  Future<void> _leave() async {
-    await _pause();
-    if (!mounted) return;
-    if (controller.saveError != null) {
-      final leave = await showDialog<bool>(
-        context: context,
-        builder: (c) => AlertDialog(
-          title: const Text('Progress is not saved'),
-          content: Text(controller.saveError!),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(c, false),
-              child: const Text('Stay and retry'),
-            ),
-            TextButton(
-              onPressed: () => Navigator.pop(c, true),
-              child: const Text('Leave without saving'),
-            ),
-          ],
-        ),
-      );
-      if (leave != true || !mounted) return;
+    if (event.state == ViewFocusState.unfocused) {
+      unawaited(_pause(interrupted: true));
     }
-    setState(() => leaving = true);
-    Navigator.pop(context);
   }
 
   Future<void> _permission(SensorFamily family) async {
@@ -258,6 +248,110 @@ class _GlowwormPageState extends State<GlowwormPage>
     setState(() {});
   }
 
+  bool get _menuBusy => controller.busy || controller.saving || actionBusy;
+
+  void _showMenu(_CaveMenu value) {
+    returnsToPause = controller.run.paused;
+    menu = value;
+    unawaited(_pause());
+    setState(() {});
+  }
+
+  Future<void> _resume() async {
+    _clear();
+    menu = _CaveMenu.pause;
+    await controller.resume();
+    focus.requestFocus();
+  }
+
+  void _backMenu() {
+    if (menu == _CaveMenu.unsaved) {
+      setState(() => menu = _CaveMenu.leave);
+    } else if (returnsToPause) {
+      setState(() => menu = _CaveMenu.pause);
+    } else {
+      unawaited(_resume());
+    }
+  }
+
+  Future<void> _recover({required bool entire}) async {
+    if (_menuBusy) return;
+    setState(() => actionBusy = true);
+    _clear();
+    if (entire) {
+      await controller.restart();
+    } else {
+      await controller.returnToRest();
+    }
+    if (!mounted) return;
+    setState(() {
+      actionBusy = false;
+      menu = _CaveMenu.pause;
+    });
+  }
+
+  Future<void> _confirmLeave({bool withoutSaving = false}) async {
+    if (_menuBusy) return;
+    setState(() => actionBusy = true);
+    if (!withoutSaving) await controller.persist();
+    if (!mounted) return;
+    if (!withoutSaving && controller.saveError != null) {
+      setState(() {
+        actionBusy = false;
+        menu = _CaveMenu.leave;
+      });
+      return;
+    }
+    setState(() => leaving = true);
+    Navigator.pop(context);
+  }
+
+  Future<void> _settings(PreferencesController preferences) async {
+    await _pause();
+    if (!mounted) return;
+    await Navigator.push<void>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => PreferencesPage(controller: preferences),
+      ),
+    );
+    if (mounted) setState(() => menu = _CaveMenu.pause);
+  }
+
+  String get _instruction {
+    final r = controller.run;
+    if (r.ferryPhase == FerryPhase.shore) return 'Walk right onto the shore.';
+    if (r.onBoat) {
+      return r.npcAboard
+          ? 'Enjoy the underground river.'
+          : 'Tilt gently right toward the waiting guide.';
+    }
+    final stations = r.world.nearbyStations;
+    if (stations.isNotEmpty) {
+      final v = r.world.mechanisms!.view(stations.first);
+      if (v.active) return 'The bridge is locked. Cross when ready.';
+      return switch (v.entity.kind) {
+        ComponentKind.foldingBridge =>
+          'Hold neutral, then tilt right until the bridge locks.',
+        ComponentKind.compassBridge =>
+          'Turn away from north, then return and hold.',
+        ComponentKind.prismBridge =>
+          'Rotate like a steering wheel. Align the beam and hold.',
+        _ => r.section.hint,
+      };
+    }
+    if (r.world.cavern!
+        .of(ComponentKind.slideZone)
+        .any(
+          (e) => r.player.x >= e.x * 32 && r.player.x <= (e.x + e.width) * 32,
+        )) {
+      return 'Hold neutral briefly, then tilt right to slide.';
+    }
+    return r.section.zone == 'pasture'
+        ? 'Climb toward the cave. Jump from the edge; gold arrows mark slide passages.'
+        : 'Make a short sound for light. Walk under silk; jump only where the roof is clear.';
+  }
+
   @override
   Widget build(BuildContext context) {
     final preferences = PreferencesScope.maybeOf(context);
@@ -266,165 +360,208 @@ class _GlowwormPageState extends State<GlowwormPage>
     return PopScope(
       canPop: leaving,
       onPopInvokedWithResult: (didPop, result) {
-        if (!didPop) unawaited(_leave());
+        if (!didPop) {
+          if (r.paused && menu != _CaveMenu.pause) {
+            _backMenu();
+          } else {
+            _showMenu(_CaveMenu.leave);
+          }
+        }
       },
       child: Scaffold(
-        backgroundColor: const Color(0xff101b2d),
-        body: SafeArea(
-          child: Focus(
-            focusNode: focus,
-            autofocus: true,
-            onKeyEvent: (node, event) {
-              if (event.logicalKey == LogicalKeyboardKey.escape &&
-                  event is KeyDownEvent) {
-                unawaited(_pause());
-                return KeyEventResult.handled;
+        backgroundColor: PaperPalette.mist,
+        body: Focus(
+          focusNode: focus,
+          autofocus: true,
+          onKeyEvent: (node, event) {
+            if (event is KeyDownEvent &&
+                event.logicalKey == LogicalKeyboardKey.escape) {
+              if (r.paused && menu != _CaveMenu.pause) {
+                _backMenu();
+              } else if (r.paused) {
+                unawaited(_resume());
+              } else {
+                _showMenu(_CaveMenu.pause);
               }
-              if (!{
-                LogicalKeyboardKey.arrowLeft,
-                LogicalKeyboardKey.arrowRight,
-                LogicalKeyboardKey.keyA,
-                LogicalKeyboardKey.keyD,
-                LogicalKeyboardKey.space,
-                LogicalKeyboardKey.arrowUp,
-                LogicalKeyboardKey.keyW,
-              }.contains(event.logicalKey)) {
-                return KeyEventResult.ignored;
-              }
+              return KeyEventResult.handled;
+            }
+            if (event is KeyDownEvent &&
+                event.logicalKey == LogicalKeyboardKey.keyR) {
+              _showMenu(_CaveMenu.restart);
+              return KeyEventResult.handled;
+            }
+            if (!{
+              LogicalKeyboardKey.arrowLeft,
+              LogicalKeyboardKey.arrowRight,
+              LogicalKeyboardKey.keyA,
+              LogicalKeyboardKey.keyD,
+              LogicalKeyboardKey.space,
+            }.contains(event.logicalKey)) {
+              return KeyEventResult.ignored;
+            }
+            if (!r.paused) {
               keyboard.handleKey(
                 event.logicalKey,
                 isDown: event is! KeyUpEvent,
               );
-              return KeyEventResult.handled;
-            },
-            child: Column(
-              children: [
-                Container(
-                  color: const Color(0xff101b2d),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 4,
-                  ),
-                  child: Row(
-                    children: [
-                      IconButton(
-                        tooltip: 'Pause',
-                        onPressed: _pause,
-                        icon: const Icon(Icons.pause, color: Colors.white),
-                      ),
-                      Expanded(
-                        child: Text(
-                          '5-1 · ${r.section.label}${inspectionLighting ? " · FULL LIGHT TEST" : ""}',
-                          style: const TextStyle(color: Color(0xffeee7d7)),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      if (r.section.zone != 'pasture' && !r.section.ferry)
-                        Text(
-                          'Lamp ${r.world.cavern!.lampSeconds.ceil()}s',
-                          style: const TextStyle(color: Color(0xfff1d9ab)),
-                        ),
-                      const SizedBox(width: 12),
-                      Text(
-                        'Rest ${r.restNumber}/6',
-                        style: const TextStyle(color: Colors.white70),
-                      ),
-                    ],
+            }
+            return KeyEventResult.handled;
+          },
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              if (controller.assets case final assets?)
+                RepaintBoundary(
+                  child: CustomPaint(
+                    painter: GouacheScene(
+                      assets: assets,
+                      world: r.world,
+                      run: r,
+                      reducedMotion: p.reducedMotion,
+                      inspectionLighting: inspectionLighting,
+                      repaint: paintTick,
+                    ),
                   ),
                 ),
-                if (controller.saveError != null && !r.paused)
-                  MaterialBanner(
-                    content: Text(controller.saveError!),
-                    actions: [
-                      TextButton(
-                        onPressed: controller.persist,
-                        child: const Text('Retry save'),
+              if (controller.assets == null)
+                const Center(child: CircularProgressIndicator()),
+              SafeArea(
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Positioned(
+                      top: 8,
+                      left: 12,
+                      right: 12,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: PaperPalette.paper.withValues(alpha: .94),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Row(
+                          children: [
+                            IconButton.filledTonal(
+                              tooltip: 'Exit level',
+                              onPressed: () => _showMenu(_CaveMenu.leave),
+                              icon: const Icon(Icons.arrow_back),
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                widget.stage.title,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  color: PaperPalette.ink,
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                            Text(
+                              'Attempt ${r.attempts}',
+                              style: const TextStyle(color: PaperPalette.ink),
+                            ),
+                            IconButton.filledTonal(
+                              tooltip: 'Restart options',
+                              onPressed: () => _showMenu(_CaveMenu.restart),
+                              icon: const Icon(Icons.replay),
+                            ),
+                            IconButton.filledTonal(
+                              tooltip: r.paused
+                                  ? 'Resume level'
+                                  : 'Pause level',
+                              onPressed: r.completed
+                                  ? null
+                                  : r.paused
+                                  ? _resume
+                                  : () => _showMenu(_CaveMenu.pause),
+                              icon: Icon(
+                                r.paused ? Icons.play_arrow : Icons.pause,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                    ],
-                  ),
-                Expanded(
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      if (controller.assets case final assets?)
-                        RepaintBoundary(
-                          child: CustomPaint(
-                            painter: GouacheScene(
-                              assets: assets,
-                              world: r.world,
-                              run: r,
-                              reducedMotion: p.reducedMotion,
-                              inspectionLighting: inspectionLighting,
-                              time: r.elapsedSeconds,
+                    ),
+                    if (!r.paused)
+                      Positioned(
+                        top: 66,
+                        right: 16,
+                        child: GestureDetector(
+                          onTap: () => _showMenu(_CaveMenu.help),
+                          child: Container(
+                            constraints: BoxConstraints(
+                              maxWidth: (MediaQuery.sizeOf(context).width * .50)
+                                  .clamp(180, 380),
+                            ),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 8,
+                            ),
+                            decoration: BoxDecoration(
+                              color: PaperPalette.light,
+                              border: Border.all(color: PaperPalette.ink),
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                            child: Text(
+                              _instruction,
+                              style: const TextStyle(
+                                color: PaperPalette.ink,
+                                fontSize: 12,
+                              ),
                             ),
                           ),
                         ),
-                      if (controller.assets == null)
-                        const Center(child: CircularProgressIndicator()),
-                      if (r.paused || controller.busy) _menu(preferences),
-                    ],
-                  ),
+                      ),
+                    if (!r.paused)
+                      Positioned(
+                        top: 66,
+                        left: 20,
+                        child: Text(
+                          '${r.section.label} · Rest ${r.restNumber}/6${inspectionLighting ? " · FULL LIGHT TEST" : ""}',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 11,
+                            shadows: [Shadow(blurRadius: 4)],
+                          ),
+                        ),
+                      ),
+                    if (!r.paused &&
+                        (!r.cinematic || r.ferryPhase == FerryPhase.shore))
+                      Positioned(
+                        left: ThumbControls.edgeInset + p.controlInset,
+                        right: ThumbControls.edgeInset + p.controlInset,
+                        bottom: ThumbControls.bottomInset + p.controlLift,
+                        height: p.controlHeight,
+                        child: ThumbControls(
+                          input: touch,
+                          onChanged: _changed,
+                          onToggle: _toggle,
+                          tapToHold: p.tapToHold,
+                          mirrored: p.mirrorControls,
+                        ),
+                      ),
+                    if (!r.paused && controller.capture.author && !r.cinematic)
+                      Positioned(
+                        left: 100,
+                        right: 100,
+                        bottom: p.controlHeight + p.controlLift + 12,
+                        child: _authorControls(),
+                      ),
+                    if (!r.paused && controller.saveError != null)
+                      Align(
+                        alignment: Alignment.center,
+                        child: FilledButton(
+                          onPressed: () => _showMenu(_CaveMenu.leave),
+                          child: const Text('Progress not saved · retry'),
+                        ),
+                      ),
+                    if (r.paused || controller.busy) _menu(preferences),
+                  ],
                 ),
-                if (!r.paused && r.ferryPhase == FerryPhase.shore)
-                  const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 4),
-                    child: Text(
-                      'Walk right off the ferry and onto the shore.',
-                      style: TextStyle(color: Color(0xffeee7d7)),
-                    ),
-                  ),
-                if (!r.paused && !r.cinematic && r.world.ticks < 120 * 8)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: Text(
-                      r.section.hint,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: Color(0xffeee7d7),
-                        fontSize: 12,
-                      ),
-                    ),
-                  ),
-                if (!r.paused && !r.cinematic)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: Text(
-                      controller.capture.author
-                          ? 'Author controls · session-only save · not hardware evidence'
-                          : controller.capture.status,
-                      style: const TextStyle(
-                        color: Colors.white70,
-                        fontSize: 11,
-                      ),
-                      maxLines: 2,
-                    ),
-                  ),
-                if (!r.paused &&
-                    (!r.cinematic || r.ferryPhase == FerryPhase.shore))
-                  SizedBox(
-                    height: p.controlHeight + p.controlLift,
-                    child: Padding(
-                      padding: EdgeInsets.fromLTRB(
-                        12 + p.controlInset.toDouble(),
-                        0,
-                        12 + p.controlInset.toDouble(),
-                        8 + p.controlLift.toDouble(),
-                      ),
-                      child: ThumbControls(
-                        input: touch,
-                        onChanged: _changed,
-                        onToggle: _toggle,
-                        tapToHold: p.tapToHold,
-                        mirrored: p.mirrorControls,
-                      ),
-                    ),
-                  ),
-                if (controller.capture.author && !r.paused && !r.cinematic)
-                  _authorControls(),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
@@ -433,155 +570,230 @@ class _GlowwormPageState extends State<GlowwormPage>
 
   Widget _menu(PreferencesController? preferences) {
     final r = controller.run;
-    return ColoredBox(
-      color: Colors.black54,
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 570),
-          child: Card(
-            color: const Color(0xffeee7d7),
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    r.completed
-                        ? 'The cave remembers your light'
-                        : r.section.label,
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    r.completed ? 'Glowworm Cavern complete.' : r.section.hint,
-                  ),
-                  if (!r.completed && r.section.zone != 'pasture')
-                    const Padding(
-                      padding: EdgeInsets.only(top: 8),
-                      child: Text(
-                        'Make a short sound, then pause. Keep quiet for the first 3 seconds of microphone calibration. Water and silk can be dangerous; rest lanterns are safe.',
-                      ),
+    final page = r.completed && menu == _CaveMenu.pause
+        ? _CaveMenu.completed
+        : menu;
+    final title = switch (page) {
+      _CaveMenu.pause => 'Take a breath',
+      _CaveMenu.restart => 'Restart options',
+      _CaveMenu.leave => 'Leave this level?',
+      _CaveMenu.unsaved => 'Leave without saving?',
+      _CaveMenu.guide => 'Stage guide',
+      _CaveMenu.help => 'Sensor help',
+      _CaveMenu.completed => 'Light restored',
+    };
+    return BlockSemantics(
+      child: Stack(
+        children: [
+          const ModalBarrier(
+            dismissible: false,
+            color: LevelMenuPanel.barrierColor,
+          ),
+          LevelMenuPanel(
+            page: page,
+            title: title,
+            footer: page == _CaveMenu.pause || page == _CaveMenu.completed
+                ? null
+                : OutlinedButton.icon(
+                    onPressed: _menuBusy ? null : _backMenu,
+                    icon: const Icon(Icons.arrow_back),
+                    label: Text(
+                      returnsToPause ? 'Back to pause' : 'Keep playing',
                     ),
-                  if (controller.error case final error?)
-                    Text(error, style: const TextStyle(color: Colors.red)),
-                  if (controller.saveError case final error?)
-                    Text(error, style: const TextStyle(color: Colors.red)),
-                  const SizedBox(height: 10),
-                  if (widget.diagnostics && !kReleaseMode)
-                    SwitchListTile(
+                  ),
+            children: [
+              if (controller.error case final error?)
+                Text(error, style: const TextStyle(color: PaperPalette.danger)),
+              if (controller.saveError case final error?)
+                Text(error, style: const TextStyle(color: PaperPalette.danger)),
+              if (_menuBusy) const Text('Preparing…'),
+              if (page == _CaveMenu.pause || page == _CaveMenu.completed) ...[
+                Text(
+                  r.completed
+                      ? '${r.attempts} attempts · ${r.elapsedSeconds.toStringAsFixed(1)} seconds'
+                      : 'Your place is waiting.',
+                ),
+                FilledButton(
+                  onPressed: _menuBusy || controller.assets == null
+                      ? null
+                      : r.completed
+                      ? () => _recover(entire: true)
+                      : _resume,
+                  child: Text(r.completed ? 'Play again' : 'Continue'),
+                ),
+                if (!r.completed)
+                  OutlinedButton.icon(
+                    onPressed: _menuBusy
+                        ? null
+                        : () => _showMenu(_CaveMenu.restart),
+                    icon: const Icon(Icons.restart_alt),
+                    label: const Text('Restart options'),
+                  ),
+                OutlinedButton.icon(
+                  onPressed: _menuBusy
+                      ? null
+                      : () => _showMenu(_CaveMenu.guide),
+                  icon: const Icon(Icons.menu_book),
+                  label: const Text('Stage guide'),
+                ),
+                if (preferences != null)
+                  OutlinedButton.icon(
+                    onPressed: _menuBusy ? null : () => _settings(preferences),
+                    icon: const Icon(Icons.tune),
+                    label: const Text('Settings'),
+                  ),
+                OutlinedButton.icon(
+                  onPressed: _menuBusy
+                      ? null
+                      : () => _showMenu(_CaveMenu.leave),
+                  icon: const Icon(Icons.arrow_back),
+                  label: const Text('Return to journey'),
+                ),
+                if (!r.completed && r.ferryPhase == FerryPhase.cruise)
+                  OutlinedButton(
+                    onPressed: _menuBusy ? null : controller.skip,
+                    child: const Text('Skip to dock'),
+                  ),
+                if (widget.diagnostics && !kReleaseMode) ...[
+                  Material(
+                    color: Colors.transparent,
+                    child: SwitchListTile(
                       contentPadding: EdgeInsets.zero,
                       title: const Text('Full cave lighting · test only'),
                       value: inspectionLighting,
-                      onChanged: (value) =>
-                          setState(() => inspectionLighting = value),
+                      onChanged: (v) => setState(() => inspectionLighting = v),
                     ),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      if (!r.completed)
-                        FilledButton(
-                          onPressed:
-                              controller.busy || controller.assets == null
-                              ? null
-                              : () {
-                                  _clear();
-                                  unawaited(controller.resume());
-                                  focus.requestFocus();
-                                },
+                  ),
+                  DropdownButton<int>(
+                    hint: const Text('Inspect region · fresh run'),
+                    isExpanded: true,
+                    items: [
+                      for (var i = 0; i < r.stage.sections.length; i++)
+                        DropdownMenuItem(
+                          value: i,
                           child: Text(
-                            controller.busy ? 'Preparing…' : 'Continue',
+                            '${i + 1}. ${r.stage.sections[i].label}',
+                            overflow: TextOverflow.ellipsis,
                           ),
                         ),
-                      TextButton(
-                        onPressed: _leave,
-                        child: const Text('Return to journey'),
-                      ),
-                      if (controller.saveError != null)
-                        TextButton(
-                          onPressed: controller.persist,
-                          child: const Text('Retry save'),
-                        ),
-                      if (!r.completed && r.snapshot() != null)
-                        TextButton(
-                          onPressed: () {
-                            _clear();
-                            unawaited(controller.returnToRest());
-                          },
-                          child: const Text('Return to last rest'),
-                        ),
-                      if (!r.completed && r.onBoat && r.npcAboard)
-                        TextButton(
-                          onPressed: () {
-                            _clear();
-                            unawaited(controller.skip());
-                          },
-                          child: const Text('Skip to dock'),
-                        ),
-                      TextButton(
-                        onPressed: controller.restart,
-                        child: const Text('Restart stage'),
-                      ),
-                      if (widget.diagnostics && !kReleaseMode)
-                        DropdownButton<int>(
-                          hint: const Text('Test section · fresh run'),
-                          items: [
-                            for (var i = 0; i < r.stage.sections.length; i++)
-                              DropdownMenuItem(
-                                value: i,
-                                child: Text(
-                                  '${i + 1}. ${r.stage.sections[i].label}',
-                                ),
-                              ),
-                          ],
-                          onChanged: controller.busy
-                              ? null
-                              : (index) async {
-                                  if (index == null) return;
-                                  _clear();
-                                  await controller.inspectSection(index);
-                                },
-                        ),
-                      if (widget.diagnostics)
-                        TextButton(
-                          onPressed: _copyReport,
-                          child: const Text('Copy test report'),
-                        ),
-                      if (preferences != null)
-                        TextButton(
-                          onPressed: () async {
-                            await _pause();
-                            if (!mounted) return;
-                            await Navigator.push(
-                              context,
-                              MaterialPageRoute<void>(
-                                builder: (_) =>
-                                    PreferencesPage(controller: preferences),
-                              ),
-                            );
-                            if (mounted) setState(() {});
-                          },
-                          child: const Text('Settings'),
-                        ),
-                      if (!controller.capture.author && !r.completed)
-                        TextButton(
-                          onPressed: () => _permission(SensorFamily.microphone),
-                          child: const Text('Microphone access'),
-                        ),
-                      if (!controller.capture.author && !r.completed)
-                        TextButton(
-                          onPressed: () =>
-                              _permission(SensorFamily.accelerometer),
-                          child: const Text('Motion access'),
-                        ),
                     ],
+                    onChanged: _menuBusy
+                        ? null
+                        : (i) async {
+                            if (i != null) {
+                              _clear();
+                              await controller.inspectSection(i);
+                            }
+                          },
+                  ),
+                  TextButton(
+                    onPressed: _copyReport,
+                    child: const Text('Copy test report'),
                   ),
                 ],
-              ),
-            ),
+                Text(
+                  'Local map · ${r.stage.contentHash.substring(0, 12)}',
+                  style: const TextStyle(fontSize: 11),
+                ),
+              ],
+              if (page == _CaveMenu.restart) ...[
+                Text(
+                  r.snapshot() == null ? 'No checkpoint reached yet.' : 'Restore your position and mechanisms to the last checkpoint.',
+                ),
+                FilledButton.icon(
+                  onPressed: _menuBusy || r.snapshot() == null
+                      ? null
+                      : () => _recover(entire: false),
+                  icon: const Icon(Icons.flag_outlined),
+                  label: const Text('Return to checkpoint'),
+                ),
+                const Text(
+                  'Clears this run’s checkpoints and mechanisms. Completed stages stay saved.',
+                ),
+                OutlinedButton.icon(
+                  style: LevelMenuPanel.warningStyle,
+                  onPressed: _menuBusy ? null : () => _recover(entire: true),
+                  icon: const Icon(Icons.restart_alt),
+                  label: const Text('Restart entire level'),
+                ),
+              ],
+              if (page == _CaveMenu.guide) ...[
+                Text(
+                  widget.stage.title,
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+                for (var i = 0; i < widget.stage.sections.length; i++)
+                  LevelGuideStep(
+                    number: i + 1,
+                    text:
+                        '${widget.stage.sections[i].label}: ${widget.stage.sections[i].hint}',
+                  ),
+                OutlinedButton(
+                  onPressed: () => _showMenu(_CaveMenu.help),
+                  child: const Text('Sensor help'),
+                ),
+              ],
+              if (page == _CaveMenu.help) ...[
+                const Text(
+                  'Hold your normal playing grip. Keep quiet for the first three seconds in the cave, then make a short sound and pause. The lamp is brief; nearby guiding lights reach farther.',
+                ),
+                Text(controller.capture.status),
+                if (!controller.capture.author) ...[
+                  OutlinedButton(
+                    onPressed: _menuBusy
+                        ? null
+                        : () => _permission(SensorFamily.microphone),
+                    child: const Text('Microphone access'),
+                  ),
+                  OutlinedButton(
+                    onPressed: _menuBusy
+                        ? null
+                        : () => _permission(SensorFamily.accelerometer),
+                    child: const Text('Motion access'),
+                  ),
+                ],
+              ],
+              if (page == _CaveMenu.leave) ...[
+                Text(
+                  r.snapshot() == null
+                      ? 'No checkpoint reached yet. Next time this stage starts from the beginning. Completed stages stay saved.'
+                      : 'Continue later from your last checkpoint. Changes after that checkpoint will be rolled back.',
+                ),
+                FilledButton.icon(
+                  onPressed: _menuBusy ? null : _confirmLeave,
+                  icon: const Icon(Icons.save_outlined),
+                  label: Text(
+                    controller.saveError != null
+                        ? 'Retry saving checkpoint'
+                        : r.snapshot() != null
+                        ? 'Save and leave'
+                        : 'Leave level',
+                  ),
+                ),
+                if (controller.saveError != null)
+                  OutlinedButton(
+                    style: LevelMenuPanel.warningStyle,
+                    onPressed: _menuBusy
+                        ? null
+                        : () => setState(() => menu = _CaveMenu.unsaved),
+                    child: const Text('Leave without saving'),
+                  ),
+              ],
+              if (page == _CaveMenu.unsaved) ...[
+                const Text(
+                  'Only the last successfully saved checkpoint will be available after closing the app. Go back to retry saving and protect this run.',
+                ),
+                OutlinedButton(
+                  style: LevelMenuPanel.warningStyle,
+                  onPressed: _menuBusy
+                      ? null
+                      : () => _confirmLeave(withoutSaving: true),
+                  child: const Text('Leave without saving'),
+                ),
+              ],
+            ],
           ),
-        ),
+        ],
       ),
     );
   }
@@ -640,6 +852,7 @@ class _GlowwormPageState extends State<GlowwormPage>
       SchedulerBinding.instance.removeTimingsCallback(_timings);
     }
     ticker.dispose();
+    paintTick.dispose();
     focus.dispose();
     controller.removeListener(_changed);
     unawaited(controller.close());

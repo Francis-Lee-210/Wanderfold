@@ -9,9 +9,99 @@ import 'package:journalocracy_mobile/gameplay/glowworm/sectioned_run.dart';
 import 'package:journalocracy_mobile/preferences/player_preferences.dart';
 
 import 'sectioned_run_test.dart' as fixture;
+import '../campaign/campaign_widget_test.dart' show routeFrames, tapText;
+import '../preferences/preferences_test.dart' show MemoryPreferencesStorage;
+import '../support/sensor_capture.dart';
+
+import 'package:journalocracy_mobile/preferences/preferences_controller.dart';
+import 'package:journalocracy_mobile/preferences/preferences_scope.dart';
+
 import '../sensors/sensor_session_test.dart' show FakeDevice;
 
 void main() {
+  setUpAll(loadSensorCaptureFonts);
+  testWidgets(
+    'menus share settings, retain pause after backgrounding and confirm failed-save exit',
+    (tester) async {
+      tester.view.physicalSize = const Size(844, 390);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final stage = (await tester.runAsync(fixture.load))!;
+      var saveSucceeds = true;
+      final c = GlowwormController(
+        stage: stage,
+        capture: CavernCapture(author: true, device: FakeDevice()),
+        saveCheckpoint: (_) async => saveSucceeds,
+        onCompleted: (_) {},
+      );
+      final prefs = PreferencesController(
+        storage: () async => MemoryPreferencesStorage()
+          ..value = const PlayerPreferences(music: false, soundEffects: false),
+      );
+      await prefs.load();
+      addTearDown(prefs.dispose);
+      c.assets = await tester.runAsync(GouacheAssets.load);
+      await tester.pumpWidget(
+        PreferencesScope(
+          controller: prefs,
+          child: MaterialApp(
+            builder: sensorCaptureBuilder,
+            home: Builder(
+              builder: (context) => Scaffold(
+                body: TextButton(
+                  onPressed: () => Navigator.push<void>(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => GlowwormPage(
+                        stage: stage,
+                        controller: c,
+                        saveCheckpoint: (_) async => saveSucceeds,
+                        onCompleted: (_) {},
+                      ),
+                    ),
+                  ),
+                  child: const Text('Journey fixture'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tapText(tester, 'Journey fixture');
+      await captureSensorGame(tester, 'glowworm-pause-menu');
+      await tapText(tester, 'Stage guide');
+      expect(find.textContaining('Outside the cave:'), findsOneWidget);
+      await tapText(tester, 'Back to pause');
+      await tapText(tester, 'Settings');
+      expect(c.run.paused, true);
+      await tester.pageBack();
+      await routeFrames(tester);
+      await tapText(tester, 'Continue');
+      expect(c.run.paused, false);
+      await captureSensorGame(tester, 'glowworm-game-hud');
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      await tester.pump();
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump();
+      expect(c.run.paused, true);
+      await tapText(tester, 'Restart options');
+      expect(find.text('No checkpoint reached yet.'), findsOneWidget);
+      await tapText(tester, 'Back to pause');
+      saveSucceeds = false;
+      await tapText(tester, 'Return to journey');
+      expect(find.text('Retry saving checkpoint'), findsOneWidget);
+      await tapText(tester, 'Leave without saving');
+      expect(find.text('Leave without saving?'), findsOneWidget);
+      await tapText(tester, 'Back to pause');
+      expect(find.text('Leave this level?'), findsOneWidget);
+      saveSucceeds = true;
+      await tapText(tester, 'Retry saving checkpoint');
+      expect(find.text('Journey fixture'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump();
+    },
+  );
   testWidgets(
     'diagnostics default to full light, can restore darkness and inspect sections',
     (tester) async {
@@ -48,9 +138,11 @@ void main() {
           .whereType<GouacheScene>()
           .single;
       expect(scene().inspectionLighting, true);
+      await tester.ensureVisible(find.text('Full cave lighting · test only'));
       await tester.tap(find.text('Full cave lighting · test only'));
       await tester.pump();
       expect(scene().inspectionLighting, false);
+      await tester.ensureVisible(find.text('Full cave lighting · test only'));
       await tester.tap(find.text('Full cave lighting · test only'));
       await tester.pump();
       expect(scene().inspectionLighting, true);
@@ -59,7 +151,7 @@ void main() {
       await tester.tap(selector);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 350));
-      await tester.tap(find.text('2. Limestone steps').last);
+      await tester.tap(find.text('2. The cave entrance').last);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 350));
       expect(c.run.sectionIndex, 1);
@@ -80,7 +172,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     final stage = (await tester.runAsync(fixture.load))!;
     final saved = (await tester.runAsync(
-      () => fixture.rest(stage, 24, scenic: 3),
+      () => fixture.rest(stage, 3, scenic: 3),
     ))!;
     final c = GlowwormController(
       stage: stage,
@@ -178,7 +270,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 16));
       }
       expect(c.run.player.x, greaterThan(start));
-      await tester.tap(find.byTooltip('Pause'));
+      await tester.tap(find.byTooltip('Pause level'));
       await tester.pump();
       expect(c.run.paused, true);
       await finger.up();

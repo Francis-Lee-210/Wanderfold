@@ -114,3 +114,23 @@ is now 105 seconds with proportional story/resume timing. Full Flutter checks:
 812 passes, one existing skip; analyzer and shared desktop checks passed.
 第一阶段先修正表现与船速，随后继续四区域和正式首页/章节/菜单接入。
 See [revision evidence](evidence/2026-09-28-glowworm-four-regions/README.md).
+
+## 2026-09-28 · Four continuous regions and normal campaign UI
+
+Replaced 25 short runtime maps with four continuous official regions and moved
+the former maps to regression fixtures. Six checkpoints remain inside the four
+regions. Public V2 map limits and prior campaign data are unchanged; ADR 0003
+records the explicit official-only parser and its finite limits. Cached surface
+runs, grouped cavern entities and hanging collision reduce repeated work. Art
+keeps its source aspect ratio. The ordinary home/journey/settings entry is
+`lib/main.dart`, and 5-1 reuses the paper menus and shared preferences.
+四区重构、六个内部检查点、专用有界解析、绘制缓存及正式菜单接入已完成。
+
+Validation: 818 Flutter passes with one existing skip; analyzer clean; full
+workspace checks passed (136 Web, 8 API, 45 contracts); 35 desktop checks plus
+compiled JavaScript; generated art/regions and 128 legacy content hashes passed.
+The full-app widget route covers home → Chapter 5 → 5-1 → settings → journey;
+its native cleanup is stubbed, not hardware evidence. Changed 5-1 resumes restart
+under the new hash; previous completion and preferences remain. New device
+acceptance and performance measurement remain open. See
+[full evidence and native checklist](evidence/2026-09-28-glowworm-four-regions/README.md).

@@ -13,6 +13,11 @@ import 'package:journalocracy_mobile/gameplay/movement/player_kinematic_state.da
 import 'package:journalocracy_mobile/gameplay/movement/game_tuning.dart';
 import 'package:journalocracy_mobile/levels/component_catalogue.dart';
 
+Future<SectionedStage> legacyStage() => SectionedStage.load(
+  File('test/fixtures/glowworm-sections-v1/glowworm-cavern.stage.json')
+      .readAsStringSync(),
+  (asset) => File('test/fixtures/glowworm-sections-v1/$asset').readAsString(),
+);
 Future<SectionedStage> load() => SectionedStage.load(
   File('assets/levels/glowworm-cavern.stage.json').readAsStringSync(),
   (asset) => File('assets/levels/$asset').readAsString(),
@@ -64,7 +69,7 @@ Future<LevelCheckpoint> rest(
 void main() {
   late SectionedStage stage;
   setUp(() async {
-    stage = await load();
+    stage = await legacyStage();
   });
   test('manifest binds all maps and exactly six visible rests', () {
     expect(stage.sections.length, 25);
@@ -83,13 +88,15 @@ void main() {
   });
   test('changed section hash rejects the entire manifest', () async {
     final raw = jsonDecode(
-      File('assets/levels/glowworm-cavern.stage.json').readAsStringSync(),
+      File('test/fixtures/glowworm-sections-v1/glowworm-cavern.stage.json')
+          .readAsStringSync(),
     );
     raw['sections'][1]['hash'] = '0' * 64;
     await expectLater(
       SectionedStage.load(
         jsonEncode(raw),
-        (asset) => File('assets/levels/$asset').readAsString(),
+        (asset) =>
+            File('test/fixtures/glowworm-sections-v1/$asset').readAsString(),
       ),
       throwsFormatException,
     );

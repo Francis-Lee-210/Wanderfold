@@ -283,7 +283,7 @@ void main() {
   });
 
   test('cavern live tilt and sound share Mobile state and pause clears both', () {
-    final text = levels.singleWhere((file) => file.path.endsWith('glowworm-14.v2.json')).readAsStringSync();
+    final text = File.fromUri(Platform.script.resolve('../../mobile/test/fixtures/glowworm-sections-v1/glowworm-14.v2.json')).readAsStringSync();
     final document = LevelDocumentV2.parse(jsonDecode(text));
     final desktop = DesktopPlaytestEngine(document), mobile = LevelSimulation.fromV2(document);
     // Begin in the revised approach to the low arch, with deliberate neutral

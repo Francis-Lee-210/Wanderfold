@@ -16,7 +16,7 @@ void main() {
   test('headlamp reveals terrain below the floor and inspection removes the dark mask', () async {
     final assets = await GouacheAssets.load();
     addTearDown(assets.dispose);
-    final run = SectionedRun(await fixture.load())..inspectSection(7);
+    final run = SectionedRun(await fixture.load())..inspectSection(1);
     run.world.placeAtSafeSupport(x: 600, feet: 768);
     Future<(double, double)> sample({
       required bool lamp,
@@ -50,7 +50,7 @@ void main() {
 
       final values = (
         brightness(const ui.Offset(710, 775)),
-        brightness(const ui.Offset(1000, 650)),
+        brightness(const ui.Offset(1100, 790)),
       );
       image.dispose();
       picture.dispose();
@@ -68,7 +68,7 @@ void main() {
     expect(
       full.$2,
       greaterThan(dark.$2 + 10),
-      reason: 'Distant background is visible without a sound pulse in inspection mode.',
+      reason: 'Distant terrain is visible without a sound pulse in inspection mode.',
     );
   });
   test('voyage renders distinct corridor, reveal, hall, waterfall, exit and dock frames', () async {
@@ -76,7 +76,7 @@ void main() {
     addTearDown(assets.dispose);
     final stage = await fixture.load();
     final run = SectionedRun(stage)
-      ..restore(await fixture.rest(stage, 24, scenic: 0))
+      ..restore(await fixture.rest(stage, 3, scenic: 0))
       ..setPaused(false);
     final sheet = ui.PictureRecorder(), reduced = ui.PictureRecorder();
     final canvas = ui.Canvas(reduced);
@@ -110,6 +110,7 @@ void main() {
         image = await picture.toImage(1200, 900);
     final evidence = Platform.environment['GLOWWORM_CAPTURE_DIR'];
     if (evidence != null) {
+      await Directory(evidence).create(recursive: true);
       final bytes = (await image.toByteData(format: ui.ImageByteFormat.png))!;
       await File('$evidence/voyage-storyboard.png')
           .writeAsBytes(bytes.buffer.asUint8List());
@@ -124,10 +125,10 @@ void main() {
     final assets = await GouacheAssets.load();
     addTearDown(assets.dispose);
     final stage = await fixture.load();
-    for (final section in [0, 10]) {
+    for (final section in [0, 1]) {
       final run = SectionedRun(stage)..inspectSection(section);
       Future<ui.Image> render(double x) async {
-        run.world.placeAtSafeSupport(x: x, feet: section == 0 ? 672 : 768);
+        run.world.placeAtSafeSupport(x: x, feet: 768);
         final recorder = ui.PictureRecorder();
         GouacheScene(
           assets: assets,
@@ -140,7 +141,7 @@ void main() {
         return image;
       }
 
-      final a = await render(1050), b = await render(1082);
+      final a = await render(1700), b = await render(1732);
       final aa = (await a.toByteData())!, bb = (await b.toByteData())!;
       var difference = 0;
       for (var y = 365; y < 420; y++) {
@@ -171,22 +172,22 @@ void main() {
       final stage = await fixture.load();
       final evidence = Platform.environment['GLOWWORM_CAPTURE_DIR'];
       for (final spec in [
-        ('pasture', 2),
-        ('cave', 10),
-        ('hall', 24),
-        ('boarding', 24),
-        ('inspection', 10),
-        ('ceiling-jump', 10),
-        ('low-pendant', 13),
-        ('mirror-crossing', 15),
-        ('docked-ferry', 24),
+        ('pasture', 0),
+        ('cave', 1),
+        ('hall', 3),
+        ('boarding', 3),
+        ('inspection', 1),
+        ('ceiling-jump', 1),
+        ('low-pendant', 1),
+        ('mirror-crossing', 2),
+        ('docked-ferry', 3),
       ]) {
         final run = SectionedRun(stage)..inspectSection(spec.$2);
         if (spec.$1 == 'pasture') {
-          run.world.placeAtSafeSupport(x: 1850, feet: 576);
+          run.world.placeAtSafeSupport(x: 168 * 32, feet: 608);
         }
         if (spec.$1 == 'cave' || spec.$1 == 'inspection') {
-          run.world.placeAtSafeSupport(x: 600, feet: 768);
+          run.world.placeAtSafeSupport(x: 54 * 32, feet: 768);
           run.world.setPaused(false);
           run.world.step(
             const PlayerInputFrame(),
@@ -194,13 +195,13 @@ void main() {
           );
         }
         if (spec.$1 == 'hall') {
-          run.restore(await fixture.rest(stage, 24, scenic: 1));
+          run.restore(await fixture.rest(stage, 3, scenic: 1));
         }
         if (spec.$1 == 'docked-ferry') {
-          run.restore(await fixture.rest(stage, 24, scenic: 3));
+          run.restore(await fixture.rest(stage, 3, scenic: 3));
         }
         if (spec.$1 == 'ceiling-jump') {
-          run.world.placeAtSafeSupport(x: 600, feet: 768);
+          run.world.placeAtSafeSupport(x: 54 * 32, feet: 768);
           run.world.setPaused(false);
           for (var i = 0; i < 40; i++) {
             run.world.step(
@@ -209,7 +210,7 @@ void main() {
           }
         }
         if (spec.$1 == 'low-pendant') {
-          run.world.placeAtSafeSupport(x: 864, feet: 768);
+          run.world.placeAtSafeSupport(x: 83 * 32, feet: 768);
           run.world.setPaused(false);
           run.world.step(PlayerInputFrame.idle, worldInput: fixture.signal(1));
           for (var i = 0; i < 70; i++) {
@@ -220,7 +221,7 @@ void main() {
           }
         }
         if (spec.$1 == 'mirror-crossing') {
-          run.world.placeAtSafeSupport(x: 31 * 32.0, feet: 768);
+          run.world.placeAtSafeSupport(x: 55 * 32.0, feet: 768);
           run.world.setPaused(false);
           for (var i = 0; i < 130; i++) {
             run.world.step(

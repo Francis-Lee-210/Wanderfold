@@ -62,12 +62,26 @@ class CavernMechanics {
     : entities = level.entities
           .where((e) => cavernKinds.contains(e.kind))
           .toList(growable: false) {
+    for (final e in entities) {
+      (_byKind[e.kind] ??= []).add(e);
+    }
+    _stations = level.entities
+        .where(
+          (e) => const {
+            ComponentKind.foldingBridge,
+            ComponentKind.compassBridge,
+            ComponentKind.prismBridge,
+          }.contains(e.kind),
+        )
+        .toList(growable: false);
     for (final e in entities.where((e) => e.kind == ComponentKind.lightSwarm)) {
       swarms.add(GuidingSwarm(e));
     }
   }
   final LevelDocumentV2 level;
   final List<LevelEntity> entities;
+  final _byKind = <ComponentKind, List<LevelEntity>>{};
+  late final List<LevelEntity> _stations;
   final List<GuidingSwarm> swarms = [];
   final Map<String, double> cracking = {};
   bool sliding = false;
@@ -80,7 +94,7 @@ class CavernMechanics {
   int facing = 1, _lastPulse = -1, _minimumTick = 0, _age = 0;
   bool get enabled => entities.isNotEmpty;
   Iterable<LevelEntity> of(ComponentKind kind) =>
-      entities.where((e) => e.kind == kind);
+      _byKind[kind] ?? const <LevelEntity>[];
   double currentStrength(LevelEntity e) {
     final period = e.integer('periodMs') / 1000;
     final phase = (_age / 120) % period / period;
@@ -322,13 +336,7 @@ class CavernMechanics {
     Aabb body,
   ) {
     final samples = {...frame.samples};
-    for (final e in level.entities.where(
-      (e) => const {
-        ComponentKind.foldingBridge,
-        ComponentKind.compassBridge,
-        ComponentKind.prismBridge,
-      }.contains(e.kind),
-    )) {
+    for (final e in _stations) {
       final a = e.activation;
       if (a == null) continue;
       final inside = Aabb(
@@ -415,26 +423,27 @@ class CavernMechanics {
 }
 
 class CavernCollision extends SolidCollisionWorld {
-  CavernCollision(this.base, this.cavern);
+  CavernCollision(this.base, this.cavern)
+    : _rocks = cavern
+          .of(ComponentKind.lowArch)
+          .expand(hangingRockSolids)
+          .toList(growable: false);
   final SolidCollisionWorld base;
   final CavernMechanics cavern;
+  final List<Aabb> _rocks;
   @override
   Iterable<Aabb> query(Aabb bounds) sync* {
     yield* base.query(bounds);
-    for (final e in cavern.of(ComponentKind.lowArch)) {
-      for (final rock in hangingRockSolids(e)) {
-        if (bounds.overlaps(rock)) yield rock;
-      }
+    for (final rock in _rocks) {
+      if (bounds.overlaps(rock)) yield rock;
     }
   }
 
   @override
   Iterable<Aabb> queryLanding(Aabb bounds, double previousFeet) sync* {
     yield* base.queryLanding(bounds, previousFeet);
-    for (final e in cavern.of(ComponentKind.lowArch)) {
-      for (final rock in hangingRockSolids(e)) {
-        if (bounds.overlaps(rock)) yield rock;
-      }
+    for (final rock in _rocks) {
+      if (bounds.overlaps(rock)) yield rock;
     }
     for (final e in cavern.of(ComponentKind.crumblingLedge)) {
       if (cavern.collapsed(e)) continue;

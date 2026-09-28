@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "id": "glowworm-cavern",
   "rulesVersion": "swaybound-1/cavern-1",
   "assetPackId": "glowworm-gouache-v1",
@@ -7,228 +7,39 @@
   "scenicSeconds": 105,
   "sections": [
     {
-      "id": "reach-1",
-      "asset": "glowworm-01.v2.json",
-      "hash": "cc0dc6ccaab31f4ebcbdce9e2493644cea5ef0d69c47c37ac6c8147bb703efbb",
+      "id": "outside",
+      "asset": "glowworm-outside.region.json",
+      "hash": "efec47911840fab4b46459a12accb271a96c44f6a913a07d7c0fa0a87450503d",
       "zone": "pasture",
-      "label": "The sheep trail",
-      "hint": "Climb the sheep trail. At the gold arrows, hold neutral briefly, then tilt right to slide and jump the gap.",
-      "checkpoint": null
-    },
-    {
-      "id": "reach-2",
-      "asset": "glowworm-02.v2.json",
-      "hash": "57800a6fd9b7b52a8bbc0d3c14b895dda3d75d9d41f94eb0966d746452b10d09",
-      "zone": "pasture",
-      "label": "Limestone steps",
-      "hint": "Climb the limestone steps. Jump over the pointed stone; leave room to land.",
-      "checkpoint": null
-    },
-    {
-      "id": "reach-3",
-      "asset": "glowworm-03.v2.json",
-      "hash": "2c1868fd72095d85e1053cf070fc9a3bb1bd11a70f20bf516a21b67d32c5c544",
-      "zone": "pasture",
-      "label": "The high ridge",
-      "hint": "Rest at the lantern, then climb three higher terraces toward the ridge.",
+      "label": "Outside the cave",
+      "hint": "Climb from the sheep trail to the ridge. At gold arrows, hold neutral, then tilt right to slide. Lower the folding bridge; turn away from north then return to lock the compass crossing.",
       "checkpoint": 1
     },
     {
-      "id": "reach-4",
-      "asset": "glowworm-04.v2.json",
-      "hash": "3f16167b41fd3a5867d5b60140555afd47961ff8c591f868451c49b7c594b1b2",
-      "zone": "pasture",
-      "label": "The folded crossing",
-      "hint": "Stand on the gold shore. Hold neutral briefly, then tilt right and hold until the dovetail locks.",
-      "checkpoint": null
-    },
-    {
-      "id": "reach-5",
-      "asset": "glowworm-05.v2.json",
-      "hash": "2fca53035aa76af4b6e9809a73adeefffe6e36781e82368a46966bb5cd1a124e",
-      "zone": "pasture",
-      "label": "The windward descent",
-      "hint": "Two descents, two slide jumps. Return to neutral before the second gold mark, then tilt right again.",
-      "checkpoint": null
-    },
-    {
-      "id": "reach-6",
-      "asset": "glowworm-06.v2.json",
-      "hash": "dac2ee42f9908adfadda32191316c8799a3ed5227ca78a20a8d0a8634f9be890",
-      "zone": "pasture",
-      "label": "The north gate",
-      "hint": "Stand at the compass ring. Turn away from N first, then return to magnetic north and hold until locked.",
-      "checkpoint": null
-    },
-    {
-      "id": "reach-7",
-      "asset": "glowworm-07.v2.json",
-      "hash": "ec8e443a7456c43c75b43fb4f62a98831d28d34ce1fe0e5e556d3cec19199ae4",
+      "id": "entrance",
+      "asset": "glowworm-entrance.region.json",
+      "hash": "ec995583a0eb36bccf57e8d6cdd1466bb3145a1b588bc0bc8acc714d7e87d17a",
       "zone": "entrance",
-      "label": "A lantern at the threshold",
-      "hint": "Stay quiet for three seconds at the lantern. One short sound gives six seconds of warm headlamp light.",
+      "label": "The cave entrance",
+      "hint": "Calibrate quietly at the lantern, then make short sounds for light. Small fixed glowworms mark the roof; the larger guiding swarm flies ahead. Walk under silk, slide below hanging stone, and cross cracking ledges promptly.",
       "checkpoint": 2
     },
     {
-      "id": "reach-8",
-      "asset": "glowworm-08.v2.json",
-      "hash": "dbe21077ad3b7346e38362679c16ce4c3695fef7885cdbecbb9198e41fadb265",
-      "zone": "cave",
-      "label": "Listen in the dark",
-      "hint": "Use short sounds before moving into darkness. Jump gaps and pointed stone; leave a quiet pause between sounds.",
-      "checkpoint": null
-    },
-    {
-      "id": "reach-9",
-      "asset": "glowworm-09.v2.json",
-      "hash": "fcb98ceca23bf3d0e0ac5e525c1fe8c61a7bdc203805adb31d4eb0883ad15894",
-      "zone": "cave",
-      "label": "The first stream",
-      "hint": "Cross the broken limestone banks. Check each landing before jumping.",
-      "checkpoint": null
-    },
-    {
-      "id": "reach-10",
-      "asset": "glowworm-10.v2.json",
-      "hash": "b2e6bdb8cc264b43edb6679bb41af94e0b1651227f14f861090c3f1e27c4472a",
-      "zone": "cave",
-      "label": "Echo shelves",
-      "hint": "Choose the next ledge before jumping. The path rises and falls through the echo shelves.",
-      "checkpoint": null
-    },
-    {
-      "id": "reach-11",
-      "asset": "glowworm-11.v2.json",
-      "hash": "586f73f85c15ac62cf5e400104a42e131432ad13a5ae6613a103a3d939e2f5bd",
+      "id": "depths",
+      "asset": "glowworm-depths.region.json",
+      "hash": "b52d63749d0308ee70ce197f82ce7ef0b6001f1eb4746bf357385e83371bf0d7",
       "zone": "colony",
-      "label": "The waking colony",
-      "hint": "Wake a nearby colony with a short sound. Its cool light reaches much farther than your headlamp.",
-      "checkpoint": 3
-    },
-    {
-      "id": "reach-12",
-      "asset": "glowworm-12.v2.json",
-      "hash": "522c6a63ac1b5f9e64cc3ff9e440c7e39622bcc24ef621e91f22a8bdfa8ee446",
-      "zone": "colony",
-      "label": "Silk above the path",
-      "hint": "Walk below low silk; jump over stone only where the ceiling is clear.",
-      "checkpoint": null
-    },
-    {
-      "id": "reach-13",
-      "asset": "glowworm-13.v2.json",
-      "hash": "1b74b1f471866408be3ec004e77d9f43ae83166d4cdfea18f4a60349f3360e8b",
-      "zone": "colony",
-      "label": "A river in the rock",
-      "hint": "Wake the next colony, climb the high shelf, and plan each gap.",
-      "checkpoint": null
-    },
-    {
-      "id": "reach-14",
-      "asset": "glowworm-14.v2.json",
-      "hash": "109d8cfc4157628e0ccfeebbd7eeb0ed90f22a5a2ef85b305cec6abcbe75cd27",
-      "zone": "colony",
-      "label": "The low passage",
-      "hint": "At the gold arrows, hold neutral, then tilt right to slide under the low rock and silk. Stand before the jump.",
-      "checkpoint": null
-    },
-    {
-      "id": "reach-15",
-      "asset": "glowworm-15.v2.json",
-      "hash": "8cbf81bc9e4dc05a18eaff0f22d951b0bd20bfe4af194b954aa2f6e16d2fb160",
-      "zone": "colony",
-      "label": "The resting ledge",
-      "hint": "The cracked ledges hold briefly. Keep moving to firm ground, then pause and plan the next crossing.",
+      "label": "The cave depths",
+      "hint": "Combine light, slide passages and short jumps. On the mirror mark, rotate like a steering wheel to align the beam; let the wooden bridge extend before crossing. Rest at the lantern before the final sequence.",
       "checkpoint": 4
     },
     {
-      "id": "reach-16",
-      "asset": "glowworm-16.v2.json",
-      "hash": "10f08552de15ed886cd65044c612ba5c0c838aa678fa6477efefdb403e8163a2",
-      "zone": "colony",
-      "label": "The mirror alcove",
-      "hint": "Stand on the gold mark on level ground. Twist the phone like a steering wheel to align the beam, hold briefly, then cross the light bridge.",
-      "checkpoint": null
-    },
-    {
-      "id": "reach-17",
-      "asset": "glowworm-17.v2.json",
-      "hash": "0ab61456ae56e102177ae5f0a8f8734988bd6975c6b3af8905d370c8dfbc09d1",
-      "zone": "colony",
-      "label": "Stone that remembers",
-      "hint": "Cross small crumbling islands with short controlled jumps. There is firm ground before the next crossing.",
-      "checkpoint": null
-    },
-    {
-      "id": "reach-18",
-      "asset": "glowworm-18.v2.json",
-      "hash": "825c6d9ff59cb26976e42280e6c28d3d1f8ae76d505c1cb80f606d03d6d50808",
-      "zone": "colony",
-      "label": "The braided stream",
-      "hint": "Read the next limestone bank before jumping. Move quickly across the cracked island.",
-      "checkpoint": null
-    },
-    {
-      "id": "reach-19",
-      "asset": "glowworm-19.v2.json",
-      "hash": "0c46e81da2210d99cf32d759f78cfe0a119bc719cbaf020a7c1a6ff41c2acc25",
-      "zone": "colony",
-      "label": "A ceiling of silk",
-      "hint": "Slide beneath silk, stand for the stone jump, then walk under the next low thread.",
-      "checkpoint": null
-    },
-    {
-      "id": "reach-20",
-      "asset": "glowworm-20.v2.json",
-      "hash": "9d5f518278ab5bfc337d36e3708420f4c1510bc47d6420a8c29b948e91f56f02",
-      "zone": "trial",
-      "label": "The last rest",
-      "hint": "Rest, wake the lights, then cross a gap and slide beneath the hanging limestone.",
-      "checkpoint": 5
-    },
-    {
-      "id": "reach-21",
-      "asset": "glowworm-21.v2.json",
-      "hash": "219fd1286ef1f3409bb75d5370a503ae6690d6cbe9579762be092acb2d3fb470",
-      "zone": "trial",
-      "label": "The narrow run",
-      "hint": "Slide, jump, cross cracking stone, then clear the pointed rock. Reset your grip at each gold mark.",
-      "checkpoint": null
-    },
-    {
-      "id": "reach-22",
-      "asset": "glowworm-22.v2.json",
-      "hash": "fffca0e74b7b93cfe41251422dadf65984e3dc61964a8bcc31fa31347d641095",
-      "zone": "trial",
-      "label": "Water and stone",
-      "hint": "Step between crumbling islands, then climb toward the next colony.",
-      "checkpoint": null
-    },
-    {
-      "id": "reach-23",
-      "asset": "glowworm-23.v2.json",
-      "hash": "f0702ed0a3dba107301369b507fd2dd9e5cb8e0f49db591e751d336b966fc9ee",
-      "zone": "trial",
-      "label": "The final crossing",
-      "hint": "Use each safe ledge: low passage, cracking crossing, a gap, then the final low silk.",
-      "checkpoint": null
-    },
-    {
-      "id": "reach-24",
-      "asset": "glowworm-24.v2.json",
-      "hash": "038026c82192a51c94a28e1d30953a8bed22a77826809aae47b4befa751d8981",
-      "zone": "trial",
-      "label": "A quieter shore",
-      "hint": "Follow the quiet slope to the warm shore lantern. The ferry is close.",
-      "checkpoint": null
-    },
-    {
-      "id": "starlit-water",
-      "asset": "glowworm-ferry.v2.json",
-      "hash": "c34f6fbe18e814d565d8070cedab35be8c48a90adbae34db822e4c447868ecb5",
+      "id": "river",
+      "asset": "glowworm-river.region.json",
+      "hash": "8f2991e9c6fd94e8443cd7f099ff17407d008b4a64979e0dad725841e2719be4",
       "zone": "ferry",
-      "label": "The starlit water",
-      "hint": "Walk onto the ferry, then tilt gently right. Stop by the waiting ferryman. Once he takes the helm, relax and watch the cave unfold.",
+      "label": "The underground river",
+      "hint": "Walk onto the ferry and tilt gently right. Stop beside the waiting guide. Once he takes over, enjoy the cave; after arrival, walk right onto the shore.",
       "checkpoint": 6
     }
   ]

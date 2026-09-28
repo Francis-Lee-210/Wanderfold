@@ -30,8 +30,10 @@ class SectionedRun {
   int? scenicMark;
   LevelCheckpoint? _rest;
   var usage = RunInputUsage();
-  int get restNumber =>
-      _rest == null ? 0 : stage.sections[_rest!.section].checkpoint!;
+  int get restNumber => _rest == null
+      ? 0
+      : stage.sections[_rest!.section].checkpoint! +
+            (_rest!.local?.checkpoint ?? 0);
   StageSection get section => stage.sections[sectionIndex];
   bool get onBoat =>
       section.ferry &&

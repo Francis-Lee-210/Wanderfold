@@ -14,12 +14,12 @@ void main() {
   test('author inputs traverse every authored walking section without teleporting', () async {
     final stage = await fixture.load();
     final times = <Map<String, Object>>[];
-    for (var index = 0; index < 24; index++) {
+    for (var index = 0; index < stage.sections.length - 1; index++) {
       final world = LevelSimulation.fromV2(stage.sections[index].document);
       var held = 0, stationTicks = 0, slideTicks = 0;
       for (
         var i = 0;
-        i < 8000 && world.phase != LevelPhase.completed && world.deaths == 0;
+        i < 24000 && world.phase != LevelPhase.completed && world.deaths == 0;
         i++
       ) {
         final p = world.player,
@@ -117,6 +117,7 @@ void main() {
     }
     final directory = Platform.environment['GLOWWORM_CAPTURE_DIR'];
     if (directory != null) {
+      await Directory(directory).create(recursive: true);
       final walking = times.fold<double>(
         0,
         (total, row) => total + (row['seconds'] as double),

@@ -4,6 +4,10 @@ status: accepted
 
 # Compose the official Glowworm stage from bounded V2 sections
 
+The section count and ordinary-map bounds below are superseded by
+[ADR 0003](0003-bound-four-continuous-glowworm-regions.md). Other lifecycle and
+identity decisions remain in force.
+
 The approved Chapter 5-1 guide requires a long offline journey, simultaneous
 movement and sound, six visible checkpoints and a safe scenic ferry. Preserve
 ADR 0001's fixed-step pure Dart movement instead of introducing another physics
