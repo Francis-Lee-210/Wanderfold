@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { communityRoute } from './navigation'
 import { clearPlaytestAccess } from '../playtests/access-vault'
-import { errorMessage, localApi } from '../projects/api'
+import { ACCESS_CHANGED_EVENT, errorMessage, localApi } from '../projects/api'
 import type { Account } from '../projects/api'
 import { CommunityApi } from './api'
 import { AuthorPage } from './AuthorPage'
@@ -31,9 +31,11 @@ export function CommunityApp() {
     const focus = () => { void refresh() }; const interval = setInterval(focus, 30000)
     const channel = typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel('swaybound-session')
     if (channel) channel.onmessage = focus
+    const accessChanged = () => { setSessionValid(false); void refresh() }
     window.addEventListener('focus', focus)
+    window.addEventListener(ACCESS_CHANGED_EVENT, accessChanged)
     const invalidate = () => { generation.current++ }
-    return () => { invalidate(); clearInterval(interval); window.removeEventListener('focus', focus); channel?.close() }
+    return () => { invalidate(); clearInterval(interval); window.removeEventListener('focus', focus); window.removeEventListener(ACCESS_CHANGED_EVENT, accessChanged); channel?.close() }
   }, [refresh])
   const accountId = account?.id
   const accountApi = useMemo(() => accountId ? new CommunityApi(localApi.forAccount(accountId)) : null, [accountId])
@@ -45,8 +47,7 @@ export function CommunityApp() {
     catch (failure) { setError(errorMessage(failure)) }
   }
   let page
-  if (privateRoute && account === undefined) page = <p role="status">Checking account access…</p>
-  else if (privateRoute && (!account || !accountApi)) page = <section className="community-empty"><h1>Open your author’s desk.</h1><p>Sign in to your verified workshop account, then return here.</p><a href="/">Sign in at the workshop ↗</a></section>
+  if (privateRoute && (account === undefined || !account)) page = <section className="community-empty"><h1>Open your author’s desk.</h1><p>Sign in to your verified workshop account, then return here.</p><a href="/">Sign in at the workshop ↗</a></section>
   else if (moderatorRoute && account?.role !== 'admin') page = <section className="community-empty"><h1>Independent review</h1><p>This area is for configured moderators. Follow your own submissions from the author’s desk.</p><a href="/community/authoring">Your publications ↗</a></section>
   else if (route.kind === 'browse' || route.kind === 'author') page = <BrowsePage api={api} authorId={route.kind === 'author' ? route.id : undefined} />
   else if (route.kind === 'stage') page = <StagePage api={api} accountApi={accountApi} id={route.id} number={route.number} account={account} sessionValid={sessionValid} />
@@ -57,5 +58,5 @@ export function CommunityApp() {
   else if (route.kind === 'review' && accountApi) page = <ReviewPage key={account!.id} api={accountApi} id={route.id} />
   else if (route.kind === 'reports' && accountApi) page = <MyReportsPage key={account!.id} api={accountApi} />
   else page = <section className="community-empty"><h1>That stage link is incomplete.</h1><a href="/community">Return to published stages ↗</a></section>
-  return <div className="community-page"><header className="community-header"><a href="/" className="account-wordmark">Swaybound<span>THE PAPER WORKSHOP</span></a><nav aria-label="Community navigation"><a href="/community" aria-current={route.kind === 'browse' ? 'page' : undefined}>Published stages</a>{account ? <><a href="/community/authoring">Author’s desk</a><a href="/community/reports">Your reports</a>{account.role === 'admin' && <a href="/community/moderation">Review table</a>}<button disabled={!sessionValid} onClick={() => { void signOut() }}>Sign out</button></> : <a href="/">Workshop account</a>}</nav></header>{error && <p className="account-error" role="alert">{error}<button onClick={() => { void refresh() }}>Check connection / session</button></p>}<main className="community-main">{privateRoute ? <fieldset disabled={!sessionValid} className="community-private-surface">{page}</fieldset> : page}</main><footer className="community-page-footer">Local community · Each approved version retains its original map.<a href="/">Open My stages ↗</a></footer></div>
+  return <div className="community-page"><header className="community-header"><a href="/" className="account-wordmark">Swaybound<span>THE PAPER WORKSHOP</span></a><nav aria-label="Community navigation"><a href="/community" aria-current={route.kind === 'browse' ? 'page' : undefined}>Published stages</a>{account && sessionValid ? <><a href="/community/authoring">Author’s desk</a><a href="/community/reports">Your reports</a>{account.role === 'admin' && <a href="/community/moderation">Review table</a>}<span className="community-role" role="status">{account.role === 'admin' ? 'Administrator · author and independent review' : 'Author · your work and reports'}</span><button onClick={() => { void signOut() }}>Sign out</button></> : <a href="/">Workshop account</a>}</nav></header>{error && <p className="account-error" role="alert">{error}<button onClick={() => { void refresh() }}>Check connection / session</button></p>}<main className="community-main">{privateRoute ? <>{!sessionValid && <p role="status">Checking account access…</p>}<fieldset disabled={!sessionValid} hidden={!sessionValid} className="community-private-surface">{page}</fieldset></> : page}</main><footer className="community-page-footer">Local community · Each approved version retains its original map.<a href="/">Open My stages ↗</a></footer></div>
 }

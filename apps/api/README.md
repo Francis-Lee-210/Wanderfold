@@ -49,6 +49,8 @@ bash scripts/node-tool.sh node apps/api/scripts/public-play-http-smoke.mjs
 
 The default suite includes unit tests and the foundation health check. `test:integration` is a separate mandatory local database suite; it fails when `TEST_DATABASE_URL` is missing or does not name the loopback `swaybound_test` database. It does not silently skip. It creates random fictional test identities and removes only those records. The HTTP smoke test uses the actual listener, creates one disposable identity in the app database, verifies its captured email, saves the browser-exported map, checks a conflict and cleans up its own account/map/mail.
 
+`ADMIN_USER_IDS` is a comma-separated server configuration allowlist of verified user IDs, obtainable from `/api/v1/me` after sign-in. Change it only in the trusted API environment and restart the API; changing a browser field, profile, or registration body does not grant moderator authority. Administrators retain owner-scoped author access to their own drafts and results. They may inspect fixed submissions for review, but independent review and report conflict checks still apply to direct HTTP requests. The [issue #49 evidence](../../docs/evidence/2026-09-29-issue49/README.md) records the role boundary checks.
+
 The playtest HTTP smoke additionally creates a snapshot, edits the draft, resolves the original version through PIN and QR token, submits an explicitly synthetic protocol report, checks idempotency and revocation, and removes only its own fixture. It does not simulate a real gameplay completion. Public resolution limits apply to this smoke script too; do not run it repeatedly within a short window and misclassify 429 as a service outage.
 
 ## Routes and source boundaries

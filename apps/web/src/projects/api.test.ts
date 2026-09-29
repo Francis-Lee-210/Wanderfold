@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { canonicalHash } from '@journalocracy/contracts'
 import { blankSheet } from '../editor/view/browser-draft'
-import { LocalApi, readServerDraft } from './api'
+import { ACCESS_CHANGED_EVENT, LocalApi, readServerDraft } from './api'
 
 describe('Local API browser boundary', () => {
   it('checks the downloaded content hash before exposing an editable map', async () => {
@@ -16,6 +16,17 @@ describe('Local API browser boundary', () => {
     const api = new LocalApi(transport).forAccount('alice')
     await expect(api.create(blankSheet(), crypto.randomUUID())).rejects.toMatchObject({ status: 409, code: 'SESSION_CHANGED' })
     expect(transport.mock.calls[0][1]).toMatchObject({ credentials: 'include', cache: 'no-store', headers: { 'X-Swaybound-Account': 'alice', 'Content-Type': 'application/json' } })
+  })
+  it('requests a role refresh when a protected request finds an expired session or revoked moderator authority', async () => {
+    const changed = vi.fn()
+    window.addEventListener(ACCESS_CHANGED_EVENT, changed)
+    try {
+      for (const [status, code] of [[401, 'UNAUTHENTICATED'], [403, 'MODERATOR_REQUIRED']] as const) {
+        const api = new LocalApi(vi.fn<typeof fetch>().mockResolvedValue(new Response(JSON.stringify({ code, message: 'Access changed' }), { status }))).forAccount('alice')
+        await expect(api.request('/api/v1/moderation/submissions')).rejects.toMatchObject({ status, code })
+      }
+      expect(changed).toHaveBeenCalledTimes(2)
+    } finally { window.removeEventListener(ACCESS_CHANGED_EVENT, changed) }
   })
   it('uses the server retry header for rate limits and leaves missing guidance unspecified', async () => {
     const before = Date.now()

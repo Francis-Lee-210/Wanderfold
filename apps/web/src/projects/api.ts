@@ -2,6 +2,7 @@ import { canonicalHash, parseLevelV1, parseLevelV2 } from '@journalocracy/contra
 import type { LevelDocumentV1, LevelDocumentV2 } from '@journalocracy/contracts'
 
 export const API_ORIGIN = 'http://127.0.0.1:3000'
+export const ACCESS_CHANGED_EVENT = 'swaybound-access-changed'
 export interface Account { id: string; name: string; email: string; emailVerified: true; role: 'author' | 'admin' }
 export interface DraftSummary { id: string; title: string; schemaVersion: 1 | 2; revision: number; contentHash: string; archivedAt: string | null; createdAt: string; updatedAt: string }
 export interface ServerDraft extends DraftSummary { document: LevelDocumentV1 | LevelDocumentV2 }
@@ -54,7 +55,11 @@ export class LocalApi {
     const value: unknown = await response.json().catch(() => null)
     if (!response.ok) {
       const error = value && typeof value === 'object' ? value as Record<string, unknown> : {}
-      throw new RequestError(response.status, typeof error.code === 'string' ? error.code : 'REQUEST_FAILED', typeof error.message === 'string' ? error.message : 'The local server could not complete this request.', response.status === 429 ? retryTime(response) : null)
+      const code = typeof error.code === 'string' ? error.code : 'REQUEST_FAILED'
+      if (this.owner && (response.status === 401 || ['EMAIL_UNVERIFIED', 'MODERATOR_REQUIRED', 'SESSION_CHANGED'].includes(code))) {
+        window.dispatchEvent(new Event(ACCESS_CHANGED_EVENT))
+      }
+      throw new RequestError(response.status, code, typeof error.message === 'string' ? error.message : 'The local server could not complete this request.', response.status === 429 ? retryTime(response) : null)
     }
     return value
   }

@@ -1,6 +1,7 @@
 .community-page { min-height: 100dvh; background: #faf5e9; color: #223c42; padding: 0 clamp(20px,5vw,78px) 35px; }
 .community-header { min-height: 104px; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid #223c4230; flex-wrap: wrap; padding: 18px 0; }
 .community-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; font-size: 13px; }
+.community-role { color: #35565b; font-size: 12px; }
 .community-page a,.community-dialog a { color: inherit; text-underline-offset: 4px; }
 .community-header a[aria-current="page"] { font-weight: 700; text-decoration-thickness: 2px; }
 .community-main { max-width: 1160px; margin: 0 auto; }
