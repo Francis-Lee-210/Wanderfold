@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { AsyncLocalStorage } from 'node:async_hooks'
 import { mkdir, readFile, readdir, rename, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
@@ -12,8 +13,11 @@ export interface CapturedMail {
 
 /** Local delivery adapter. Nothing in this module opens an external connection. */
 export class MailCapture {
-  private pending = new Set<Promise<void>>()
+  private pending = new Map<number, Promise<boolean>>()
+  private failures = new Set<number>()
+  private sequence = 0
   private failed = false
+  private requestOperations = new AsyncLocalStorage<Promise<boolean>[]>()
 
   readonly directory: string
   private origins: readonly string[]
@@ -23,13 +27,32 @@ export class MailCapture {
   }
 
   enqueue(message: Pick<CapturedMail, 'to' | 'subject' | 'url'>): void {
-    const operation = this.write(message).catch(() => { this.failed = true })
-    this.pending.add(operation)
-    void operation.finally(() => this.pending.delete(operation))
+    const sequence = ++this.sequence
+    const operation = this.write(message).then(() => true, () => { this.failed = true; this.failures.add(sequence); return false })
+    this.pending.set(sequence, operation)
+    this.requestOperations.getStore()?.push(operation)
+    void operation.finally(() => this.pending.delete(sequence))
+  }
+
+  async withRequest<T>(work: () => Promise<T>): Promise<{ result: T; flush: () => Promise<void> }> {
+    const operations: Promise<boolean>[] = []
+    const result = await this.requestOperations.run(operations, work)
+    return { result, flush: async () => {
+      const outcomes = await Promise.all(operations)
+      if (outcomes.some(success => !success)) throw new Error('Local email capture failed')
+    } }
+  }
+
+  checkpoint() { return this.sequence }
+
+  async flushSince(checkpoint: number): Promise<void> {
+    const operations = [...this.pending].filter(([sequence]) => sequence > checkpoint).map(([, operation]) => operation)
+    const outcomes = await Promise.all(operations)
+    if (outcomes.some(success => !success) || [...this.failures].some(sequence => sequence > checkpoint)) throw new Error('Local email capture failed')
   }
 
   async flush(): Promise<void> {
-    await Promise.all(this.pending)
+    await Promise.all(this.pending.values())
     if (this.failed) throw new Error('Local email capture failed')
   }
 

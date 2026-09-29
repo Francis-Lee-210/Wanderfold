@@ -39,7 +39,7 @@ export function AuthGate({ onAuthenticated, onLocal, resetToken, onResetComplete
       } else if (mode === 'signup') {
         await localApi.auth('sign-up/email', { name: data.get('name'), email, password: data.get('password'), callbackURL: `${location.origin}/?verified=1` })
         setMode('verifyPending')
-        setNotice('Registration accepted. A verification message was captured for the local inbox. No session has started. Follow its link, then sign in.')
+        setNotice('If a new account was created, a verification message is available in the local inbox. If you already have an account, sign in or request another verification message. No session has started.')
       } else if (mode === 'requestReset') {
         await localApi.auth('request-password-reset', { email, redirectTo: `${location.origin}/reset-password` })
         setNotice('Request accepted. If this address has an account, check the local inbox for a recovery link. No external email is sent.')
@@ -67,7 +67,7 @@ export function AuthGate({ onAuthenticated, onLocal, resetToken, onResetComplete
   }
   return <main className="account-page">
     <section className="account-story"><a className="account-wordmark" href="/">Swaybound <span>THE PAPER WORKSHOP</span></a><div className="paper-emblem" aria-hidden="true"><i/><b>✦</b><i/></div><p className="eyebrow">A SMALL STAGE. A WORLD IN MOTION.</p><h1>Make a world.<br/>Give it a little sway.</h1><p>Fold a path, place a mechanism, and build the next room of your journey. Your stages live on this computer.</p><button onClick={onLocal} disabled={busy}>Open the browser-only sketchbook <span aria-hidden="true">↗</span></button></section>
-    <section className="account-form-panel" aria-label="Account access" aria-busy={busy}><p className="eyebrow">YOUR LOCAL WORKSHOP</p><h2>{({ signin: 'Welcome back.', signup: 'Take your place.', verifyPending: 'Check your local inbox.', requestReset: 'Find your way back.', reset: 'A fresh beginning.' })[mode]}</h2><p>{mode === 'signup' ? 'Create an account to keep separate projects in the local database.' : mode === 'signin' ? 'Sign in to open your saved stages.' : mode === 'verifyPending' ? `Verification is pending for ${email}. Opening a message does not sign you in.` : 'Recover access through the local mail viewer.'}</p>
+    <section className="account-form-panel" aria-label="Account access" aria-busy={busy}><p className="eyebrow">YOUR LOCAL WORKSHOP</p><h2>{({ signin: 'Welcome back.', signup: 'Take your place.', verifyPending: 'Check your local inbox.', requestReset: 'Find your way back.', reset: 'A fresh beginning.' })[mode]}</h2><p>{mode === 'signup' ? 'Create an account to keep separate projects in the local database.' : mode === 'signin' ? 'Sign in to open your saved stages.' : mode === 'verifyPending' ? 'If a new account was created, verification is pending. Check the local inbox, or sign in or request another verification message if you already have an account.' : 'Recover access through the local mail viewer.'}</p>
       {mode !== 'verifyPending' && <form ref={form} onSubmit={event => { void submit(event) }}><fieldset disabled={busy}>
         {mode === 'signup' && <label>Your name<input name="name" autoComplete="name" maxLength={80} required /></label>}
         {mode !== 'reset' && <label>Email address<input name="email" type="email" autoComplete="email" required maxLength={320} value={email} onChange={event => setEmail(event.target.value)} /></label>}

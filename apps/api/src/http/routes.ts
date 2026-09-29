@@ -35,11 +35,11 @@ export async function productRoutes(app: FastifyInstance, services: Services) {
   }
 
   app.route({ method: ['GET', 'POST'], url: '/api/auth/*', handler: async (request, reply) => {
-    const response = await auth.handler(new Request(new URL(request.url, config.authUrl), { method: request.method, headers: authHeaders(request), ...(request.body === undefined ? {} : { body: JSON.stringify(request.body) }) }))
+    const { result: response, flush: flushRequestMail } = await services.mail.withRequest(() => auth.handler(new Request(new URL(request.url, config.authUrl), { method: request.method, headers: authHeaders(request), ...(request.body === undefined ? {} : { body: JSON.stringify(request.body) }) })))
     // Better Auth may swallow mail callback errors. Confirm the local capture
     // before reporting that a send request was accepted by this local API.
     if (response.ok && request.method === 'POST' && ['/api/auth/sign-up/email', '/api/auth/send-verification-email', '/api/auth/request-password-reset'].includes(request.url)) {
-      try { await services.mail.flush() }
+      try { await flushRequestMail() }
       catch { throw new ApiError(503, 'MAIL_CAPTURE_UNAVAILABLE', 'Local mail capture is unavailable. Check the local inbox service before retrying.') }
     }
     reply.code(response.status)

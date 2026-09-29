@@ -1,5 +1,5 @@
 import { createHmac, randomBytes, randomUUID } from 'node:crypto'
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, rm, unlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
@@ -228,6 +228,12 @@ describe('real Better Auth / PostgreSQL / authoring transactions', () => {
       const response = await broken.inject({ method: 'POST', url: '/api/auth/sign-up/email', remoteAddress: `${ipPrefix}.${address++}`, headers: { host: '127.0.0.1:3000', origin: services.config.webOrigin, 'content-type': 'application/json' }, payload: JSON.stringify({ name: 'Mail failure', email, password, callbackURL: services.config.webOrigin }) })
       expect(response.statusCode).toBe(503)
       expect(response.json().code).toBe('MAIL_CAPTURE_UNAVAILABLE')
+      expect(isolated.mail.healthy).toBe(false)
+      await unlink(blocked)
+      await mkdir(blocked)
+      const retry = await broken.inject({ method: 'POST', url: '/api/auth/send-verification-email', remoteAddress: `${ipPrefix}.${address++}`, headers: { host: '127.0.0.1:3000', origin: services.config.webOrigin, 'content-type': 'application/json' }, payload: JSON.stringify({ email, callbackURL: services.config.webOrigin }) })
+      expect(retry.statusCode).toBe(200)
+      expect(await isolated.mail.list()).toHaveLength(1)
       expect(isolated.mail.healthy).toBe(false)
     } finally {
       const created = await isolated.database.user.findUnique({ where: { email } })

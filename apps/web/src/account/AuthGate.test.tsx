@@ -21,7 +21,7 @@ describe('Account forms', () => {
     fireEvent.change(screen.getByLabelText('Email address'), { target: { value: 'paper@swaybound.test' } })
     fireEvent.change(screen.getByLabelText(/Password/), { target: { value: 'Fictional-password-734!' } })
     fireEvent.submit(screen.getByRole('button', { name: /Create account/ }).closest('form')!)
-    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Registration accepted'))
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('If a new account was created'))
     expect(screen.getByRole('heading', { name: 'Check your local inbox.' })).toBeInTheDocument()
     expect(screen.getByText(/No session has started/)).toBeInTheDocument()
     expect(auth).toHaveBeenCalledWith('sign-up/email', expect.objectContaining({ name: 'Paper author', email: 'paper@swaybound.test' }))
@@ -53,6 +53,19 @@ describe('Account forms', () => {
     fireEvent.submit(form)
     await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Password updated'))
     expect(auth).toHaveBeenCalledWith('reset-password', { token: 'fixture-token', newPassword: 'A-fictional-new-password' })
+  })
+  it('keeps duplicate-registration guidance neutral and offers sign-in and resend', async () => {
+    vi.spyOn(localApi, 'auth').mockResolvedValue({ user: { id: 'existing-user' }, token: null })
+    render(<AuthGate onAuthenticated={async () => {}} onLocal={() => {}} resetToken={null} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Create an account' }))
+    fireEvent.change(screen.getByLabelText('Your name'), { target: { value: 'Paper author' } })
+    fireEvent.change(screen.getByLabelText('Email address'), { target: { value: 'paper@swaybound.test' } })
+    fireEvent.change(screen.getByLabelText(/Password/), { target: { value: 'Fictional-password-734!' } })
+    fireEvent.submit(screen.getByRole('button', { name: /Create account/ }).closest('form')!)
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('If a new account was created'))
+    expect(screen.queryByText(/verification message was captured/)).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Back to sign in' })).toBeEnabled()
+    expect(screen.getByRole('button', { name: 'Resend verification' })).toBeEnabled()
   })
   it('keeps resend single-flight, preserves the address and uses server retry guidance', async () => {
     let reject!: (reason: Error) => void
