@@ -4,6 +4,9 @@ import { Workshop } from './Workshop'
 import { BrowserDraft } from './view/browser-draft'
 import { RecoveryStore } from './core/recovery'
 import { blankSheet } from './view/browser-draft'
+import { ProjectEditor } from '../projects/ProjectEditor'
+import { RemoteDraft } from '../projects/remote-draft'
+import type { ServerDraft } from '../projects/api'
 import type { LevelDocumentV2 } from '@journalocracy/contracts'
 import { fitViewport, zoomViewport } from './view/viewport'
 
@@ -51,6 +54,54 @@ beforeEach(() => {
   vi.spyOn(HTMLCanvasElement.prototype, 'getBoundingClientRect').mockReturnValue({ x: 0, y: 0, left: 0, top: 0, right: 800, bottom: 600, width: 800, height: 600, toJSON: () => ({}) })
 })
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.useRealTimers() })
+
+describe('Workshop responsive fallback', () => {
+  it('keeps the same draft, selection, history and recovery through viewport changes, with export available', () => {
+    let width = 1280
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(max-width: 899px)' && width < 900 }))
+    const { model, draft } = open(blankSheet('Responsive draft'))
+    const record: ServerDraft = { id: '7505b2d1-c9a8-4c46-9c7a-6e93d19d8281', document: model.getSnapshot().document, title: 'Responsive draft', schemaVersion: 2, revision: 1, contentHash: '0'.repeat(64), archivedAt: null, createdAt: '2026-09-28T00:00:00Z', updatedAt: '2026-09-28T00:00:00Z' }
+    const remote = new RemoteDraft('owner', record, { save: async () => record, create: async () => record }, draft)
+    const stopRemote = remote.start()
+    const canvas = screen.getByLabelText('Level map canvas')
+    const entity = model.place('checkpoint', { x: 8, y: 8 })
+    act(() => model.select([entity]))
+    act(() => model.setTitle('Edited draft'))
+    act(() => model.undo())
+    const before = model.getSnapshot()
+    const recovery = draft.getSnapshot()
+    expect(before.redoLabel).toBeTruthy()
+    expect(recovery.kind).toBe('pending')
+    expect(remote.getSnapshot().dirty).toBe(true)
+    width = 390; act(() => { window.dispatchEvent(new Event('resize')) })
+    expect(screen.getByRole('heading', { name: 'Continue editing on a wider screen.' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Export JSON/ })).toBeInTheDocument()
+    expect(screen.getByLabelText('Level map canvas')).toBe(canvas)
+    expect(model.getSnapshot()).toEqual(before)
+    expect(draft.getSnapshot()).toEqual(recovery)
+    expect(remote.getSnapshot().dirty).toBe(true)
+    width = 1280; act(() => { window.dispatchEvent(new Event('resize')) })
+    expect(screen.getByLabelText('Level map canvas')).toBe(canvas)
+    expect(model.getSnapshot().selectedIds).toEqual([entity])
+    act(() => model.redo())
+    expect(model.getSnapshot().document.title).toBe('Edited draft')
+    expect(remote.getSnapshot().dirty).toBe(true)
+    stopRemote()
+  })
+
+  it('uses the existing recovery leave guard from narrow Workshop navigation', async () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(max-width: 899px)' }))
+    const flush = vi.spyOn(BrowserDraft.prototype, 'flush').mockResolvedValue(false)
+    const back = vi.fn()
+    render(<ProjectEditor account={null} record={null} onBack={back} onOpen={() => {}} leaveGuardRef={{ current: null }} sessionValid />)
+    fireEvent.click(screen.getByRole('button', { name: '← Account access' }))
+    await act(async () => { await Promise.resolve() })
+    expect(flush).toHaveBeenCalledOnce()
+    expect(back).not.toHaveBeenCalled()
+    expect(screen.getByRole('alert')).toHaveTextContent('Export JSON before leaving')
+    expect(screen.getByRole('button', { name: /Export JSON/ })).toBeInTheDocument()
+  })
+})
 
 describe('Workshop input and persistence integration', () => {
   function dragComponent(label: string, destination: { clientX: number; clientY: number }, finish: 'up' | 'cancel' | 'outside' | 'escape' | 'lost' = 'up') {

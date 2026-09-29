@@ -96,6 +96,16 @@ completion, draft/history retention and the North Garden compass crossing.
 entry is not part of the production build. See the [local verification
 record](../../docs/evidence/2026-09-10-desktop-playtest/README.md).
 
+For responsive layout regression, install the Playwright Chromium and WebKit
+browsers once with `npx playwright install chromium webkit`, then run
+`npm run test:responsive --workspace @journalocracy/web` from the repository root.
+The command starts its own Vite server, uses isolated signed-out and empty
+community API responses, and checks account/community horizontal overflow at
+360, 390, 768, 899, 900, 1280 and 1440 CSS pixels. It also checks that the
+Workshop fallback appears at 899px, the same editor returns at 900px, export
+and guarded navigation remain visible, and the document does not overflow.
+This browser command is separate from the jsdom unit suite.
+
 To remove this feature: remove the one import and JSX mount from `Workshop.tsx`,
 delete `src/desktop-playtest/`, `desktop-runtime/`, and
 `scripts/build-desktop-playtest.sh`, remove the desktop build script and its
