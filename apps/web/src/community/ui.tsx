@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import type { KeyboardEvent, ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import { useModalDialog } from '../dialog/use-modal-dialog'
 import { CHANNELS, upgradeV1ToV2 } from '@journalocracy/contracts'
 import type { ChannelSource, LevelDocumentV1, LevelDocumentV2 } from '@journalocracy/contracts'
 import { renderPaperMap } from '../editor/view/paper-renderer'
@@ -14,22 +15,9 @@ export function Sources({ sources }: { sources: readonly ChannelSource[] }) {
 export function VersionIdentity({ id, contentHash, rulesVersion, assetPackId }: { id: string; contentHash: string; rulesVersion: string; assetPackId: string }) {
   return <details className="community-identity"><summary>Version identity</summary><p>Snapshot <code>{id}</code></p><p>SHA-256 <code>{contentHash}</code></p><p>{rulesVersion} · {assetPackId}</p></details>
 }
-export function Dialog({ title, onClose, busy, children }: { title: string; onClose: () => void; busy: boolean; children: ReactNode }) {
-  const ref = useRef<HTMLElement>(null)
-  useEffect(() => {
-    const previous = document.activeElement as HTMLElement | null; const overflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'; ref.current?.querySelector<HTMLButtonElement>('button')?.focus()
-    return () => { document.body.style.overflow = overflow; if (previous?.isConnected) previous.focus() }
-  }, [])
-  function keys(event: KeyboardEvent<HTMLElement>) {
-    if (event.key === 'Escape' && !busy) { event.stopPropagation(); onClose() }
-    if (event.key !== 'Tab') return
-    const controls = [...event.currentTarget.querySelectorAll<HTMLElement>('button:not(:disabled), a[href], input:not(:disabled), textarea:not(:disabled), select:not(:disabled), summary, [tabindex="0"]')].filter(node => !node.closest('[inert]'))
-    const first = controls[0]; const last = controls.at(-1)
-    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus() }
-    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus() }
-  }
-  return <div className="community-backdrop"><section role="dialog" aria-modal="true" aria-label={title} className="community-dialog" onKeyDown={keys} ref={ref}><header><div><p className="eyebrow">PAPER WORKSHOP · PUBLICATION</p><h2>{title}</h2></div><button aria-label={`Close ${title}`} disabled={busy} onClick={onClose}>Close ×</button></header>{children}</section></div>
+export function Dialog({ title, onClose, busy, returnFocus, children }: { title: string; onClose: () => void; busy: boolean; returnFocus?: () => HTMLElement | null; children: ReactNode }) {
+  const modal = useModalDialog(onClose, busy, true, returnFocus)
+  return <div className="community-backdrop"><section role="dialog" aria-modal="true" aria-label={title} className="community-dialog" {...modal}><header><div><p className="eyebrow">PAPER WORKSHOP · PUBLICATION</p><h2>{title}</h2></div><button aria-label={`Close ${title}`} disabled={busy} onClick={onClose}>Close ×</button></header>{children}</section></div>
 }
 export function MapPreview({ document, title }: { document: LevelDocumentV1 | LevelDocumentV2; title: string }) {
   const map = document.schemaVersion === 2 ? document : upgradeV1ToV2(document, title)

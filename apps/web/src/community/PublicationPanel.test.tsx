@@ -19,6 +19,13 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); sessionStorage.clear() })
 
 describe('author publication controls', () => {
+  it('shows failed browser recovery without hiding saved publication history', async () => {
+    vi.mocked(CommunityApi.prototype.forDraft).mockResolvedValue(publication)
+    render(<PublicationPanel owner={owner} draftId={draftId} sync={{ ...sync, dirty: true }} recoveryFailed onClose={() => {}} />)
+    expect(screen.getByRole('alert')).toHaveTextContent('Local recovery failed')
+    expect(await screen.findByText('An original description.')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Submit saved revision 1' })).toBeDisabled()
+  })
   it('does not submit unsaved edits even if the form is submitted directly', async () => {
     const send = vi.spyOn(CommunityApi.prototype, 'submit')
     render(<PublicationPanel owner={owner} draftId={draftId} sync={{ ...sync, dirty: true }} onClose={() => {}} />)
@@ -36,7 +43,7 @@ describe('author publication controls', () => {
     await screen.findByRole('alert'); expect(screen.getByLabelText('Stage description')).toBeDisabled()
     const original = send.mock.calls[0][1]; expect(original.expectedRevision).toBe(1)
     first.unmount()
-    render(<PublicationPanel owner={owner} draftId={draftId} sync={{ ...sync, revision: 2, dirty: true }} onClose={() => {}} />)
+    render(<PublicationPanel owner={owner} draftId={draftId} sync={{ ...sync, revision: 2, dirty: true }} recoveryConflict onClose={() => {}} />)
     const retry = await screen.findByRole('button', { name: 'Retry submission · revision 1' })
     await waitFor(() => expect(retry).not.toBeDisabled())
     fireEvent.click(retry)

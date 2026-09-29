@@ -63,6 +63,20 @@ export class BrowserDraft {
     await this.persist()
     return this.state.kind as RecoveryStatus['kind'] === 'saved'
   }
+  /** Explicit discard removes only the recovery generation this tab opened. */
+  async clearForReload(): Promise<boolean> {
+    if (!this.store || !this.lock || this.state.kind === 'conflict') return false
+    let cleared = false
+    try {
+      await this.lock(() => {
+        if ((this.store!.load().record?.generation ?? null) !== this.generation) { this.externalChange(); return }
+        this.store!.clear()
+        cleared = true
+      })
+    } catch { this.status({ kind: 'error', text: 'Could not clear local recovery. Export JSON before closing.' }) }
+    if (cleared) { this.running = false; clearTimeout(this.timer); this.unsubscribe?.() }
+    return cleared
+  }
   start() {
     this.running = true
     this.unsubscribe = this.model.subscribe(() => {

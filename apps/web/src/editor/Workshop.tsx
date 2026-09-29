@@ -13,6 +13,7 @@ import type { EditorTool, Layers, PaletteDrag } from './view/MapCanvas'
 import { Inspector } from './view/Inspector'
 import { SYMBOLS } from './view/paper-renderer'
 import { DesktopPlaytest } from '../desktop-playtest'
+import { useModalDialog } from '../dialog/use-modal-dialog'
 
 const TOOLS: readonly { id: EditorTool; label: string; symbol: string; key: string }[] = [
   { id: 'select', label: 'Select', symbol: '↖', key: 'V' }, { id: 'brush', label: 'Brush', symbol: '✎', key: 'B' },
@@ -59,6 +60,7 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { dra
   const resizeHeight = resizeDraftCurrent ? resizeDraft.height : String(dimensions.height)
   const visibleResizePreview = resizeDraftCurrent ? resizePreview : null
   const resizeConfirmationOpen = confirmResize && visibleResizePreview?.sourceRevision === snapshot.revision
+  const resizeDialog = useModalDialog(() => setConfirmResize(false), false, Boolean(resizeConfirmationOpen), () => workshopRoot.current?.querySelector<HTMLButtonElement>('.resize-actions .primary-button') ?? null)
   const activeLabel = tool === 'place' ? COMPONENTS[component].label : tool === 'paste' ? 'Paste selection' : tool === 'activation' ? 'Place Marked shore' : TOOLS.find(item => item.id === tool)?.label
   function run(action: () => unknown) {
     setNotice('')
@@ -246,8 +248,8 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { dra
       </section>
       <Inspector model={model} snapshot={snapshot} run={run} placingShore={tool === 'activation'} onPlaceShore={() => { setLayers(previous => ({ ...previous, activation: true })); chooseTool(tool === 'activation' ? 'select' : 'activation') }} resize={{ width: resizeWidth, height: resizeHeight, revision: snapshot.revision, preview: visibleResizePreview, error: resizeDraftCurrent ? resizeError : '', onWidth: value => editResize('width', value), onHeight: value => editResize('height', value), onPreview: previewResize, onCancel: cancelResize, onApply: () => applyResize(), onFocus: id => model.select([id]) }} />
     </div>
-    <footer className="workshop-status"><div className={`recovery-status is-${recovery.kind}`} role="status"><span aria-hidden="true">●</span>{recovery.text}</div><span>{syncStatus ?? 'Browser sketchbook · no database sync'}</span></footer>
+    <footer className="workshop-status"><div className={`recovery-status is-${recovery.kind}`} role="status"><span aria-hidden="true">●</span>{recovery.text}{recovery.kind === 'error' && <button type="button" onClick={() => { void draft.flush() }}>Retry browser recovery</button>}</div><span>{syncStatus ?? 'Browser sketchbook · no database sync'}</span></footer>
     {notice && <div className="notice" role="alert"><span>{notice}</span><button aria-label="Dismiss message" onClick={() => setNotice('')}>×</button></div>}
-    {resizeConfirmationOpen && visibleResizePreview && <div className="decision-backdrop"><section role="dialog" aria-modal="true" aria-labelledby="resize-confirm-title" onKeyDown={event => { if (event.key === 'Escape') { event.stopPropagation(); setConfirmResize(false) } }}><h2 id="resize-confirm-title">Remove painted cells?</h2><p>Applying {visibleResizePreview.width} × {visibleResizePreview.height} will remove nonempty cells outside the proposed boundary.</p><ul><li>Terrain cells removed: {visibleResizePreview.cropped.terrain}</li><li>Rear decoration cells removed: {visibleResizePreview.cropped.back}</li><li>Front decoration cells removed: {visibleResizePreview.cropped.front}</li></ul><button autoFocus onClick={() => setConfirmResize(false)}>Keep map</button><button className="primary-button" onClick={() => applyResize(true)}>Confirm resize</button></section></div>}
+    {resizeConfirmationOpen && visibleResizePreview && <div className="decision-backdrop"><section role="dialog" aria-modal="true" aria-labelledby="resize-confirm-title" {...resizeDialog}><h2 id="resize-confirm-title">Remove painted cells?</h2><p>Applying {visibleResizePreview.width} × {visibleResizePreview.height} will remove nonempty cells outside the proposed boundary.</p><ul><li>Terrain cells removed: {visibleResizePreview.cropped.terrain}</li><li>Rear decoration cells removed: {visibleResizePreview.cropped.back}</li><li>Front decoration cells removed: {visibleResizePreview.cropped.front}</li></ul><button onClick={() => setConfirmResize(false)}>Keep map</button><button className="primary-button" onClick={() => applyResize(true)}>Confirm resize</button></section></div>}
   </main>
 }
