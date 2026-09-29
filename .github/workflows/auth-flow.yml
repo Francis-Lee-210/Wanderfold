@@ -1,0 +1,62 @@
+name: Local auth flow
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/auth-flow.yml'
+      - 'apps/api/src/auth/**'
+      - 'apps/api/src/http/routes.ts'
+      - 'apps/api/src/mail/**'
+      - 'apps/api/test/integration/auth-drafts.test.ts'
+      - 'apps/web/src/account/**'
+      - 'apps/web/src/App.tsx'
+      - 'apps/web/src/projects/api.ts'
+      - 'apps/web/scripts/auth-browser-check.mjs'
+      - 'package-lock.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  auth-flow:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: swaybound_test
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d swaybound_test"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+    env:
+      TEST_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/swaybound_test
+      BETTER_AUTH_SECRET: fictional-ci-only-auth-key-for-isolated-test-database-734
+      PLAYTEST_PIN_HMAC_SECRET: fictional-ci-only-separate-pin-key-for-isolated-test-database-734
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm install --global npm@11.19.0
+      - run: npm ci
+      - run: npm run db:migrate:test --workspace @journalocracy/api
+      - run: npm run test:integration --workspace @journalocracy/api
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node apps/web/scripts/auth-browser-check.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: auth-flow-browser-evidence
+          path: docs/evidence/2026-09-29-issue48/*.png
+          if-no-files-found: ignore

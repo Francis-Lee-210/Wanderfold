@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { AuthGate } from './AuthGate'
 import { localApi } from '../projects/api'
+import { RequestError } from '../projects/api'
 
 afterEach(() => { cleanup(); vi.restoreAllMocks() })
 describe('Account forms', () => {
@@ -20,13 +21,16 @@ describe('Account forms', () => {
     fireEvent.change(screen.getByLabelText('Email address'), { target: { value: 'paper@swaybound.test' } })
     fireEvent.change(screen.getByLabelText(/Password/), { target: { value: 'Fictional-password-734!' } })
     fireEvent.submit(screen.getByRole('button', { name: /Create account/ }).closest('form')!)
-    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('ready for verification'))
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Registration accepted'))
+    expect(screen.getByRole('heading', { name: 'Check your local inbox.' })).toBeInTheDocument()
+    expect(screen.getByText(/No session has started/)).toBeInTheDocument()
     expect(auth).toHaveBeenCalledWith('sign-up/email', expect.objectContaining({ name: 'Paper author', email: 'paper@swaybound.test' }))
     expect(signed).not.toHaveBeenCalled()
     expect(screen.getByRole('link', { name: /Open local inbox/ })).toHaveAttribute('href', 'http://127.0.0.1:8025/')
   })
   it('preserves input and exposes sign-in errors, then only refreshes identity after successful sign-in', async () => {
     const auth = vi.spyOn(localApi, 'auth').mockRejectedValueOnce(new Error('Verify your local email first')).mockResolvedValue({})
+    vi.spyOn(localApi, 'me').mockResolvedValue({ id: 'author', name: 'Paper author', email: 'paper@swaybound.test', emailVerified: true, role: 'author' })
     const signed = vi.fn(async () => {})
     render(<AuthGate onAuthenticated={signed} onLocal={() => {}} resetToken={null} />)
     fireEvent.change(screen.getByLabelText('Email address'), { target: { value: 'paper@swaybound.test' } })
@@ -49,5 +53,47 @@ describe('Account forms', () => {
     fireEvent.submit(form)
     await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Password updated'))
     expect(auth).toHaveBeenCalledWith('reset-password', { token: 'fixture-token', newPassword: 'A-fictional-new-password' })
+  })
+  it('keeps resend single-flight, preserves the address and uses server retry guidance', async () => {
+    let reject!: (reason: Error) => void
+    const auth = vi.spyOn(localApi, 'auth').mockImplementationOnce(() => new Promise((_resolve, no) => { reject = no })).mockResolvedValue({})
+    render(<AuthGate onAuthenticated={async () => {}} onLocal={() => {}} resetToken={null} />)
+    fireEvent.change(screen.getByLabelText('Email address'), { target: { value: 'paper@swaybound.test' } })
+    const resend = screen.getByRole('button', { name: 'Resend verification' })
+    fireEvent.click(resend); fireEvent.click(resend)
+    expect(auth).toHaveBeenCalledTimes(1)
+    expect(resend).toBeDisabled()
+    reject(new RequestError(429, 'RATE_LIMITED', 'Too many requests', Date.now() + 60000))
+    await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('Try again after'))
+    expect(screen.getByLabelText('Email address')).toHaveValue('paper@swaybound.test')
+    fireEvent.click(resend)
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('If verification is still needed'))
+    expect(auth).toHaveBeenCalledTimes(2)
+  })
+  it('keeps recovery responses neutral and offers a retry after a rate limit without a server time', async () => {
+    const auth = vi.spyOn(localApi, 'auth').mockRejectedValueOnce(new RequestError(429, 'RATE_LIMITED', 'Too many requests')).mockResolvedValue({ status: true })
+    render(<AuthGate onAuthenticated={async () => {}} onLocal={() => {}} resetToken={null} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Forgot password?' }))
+    fireEvent.change(screen.getByLabelText('Email address'), { target: { value: 'unknown@swaybound.test' } })
+    const form = screen.getByRole('button', { name: /Send recovery link/ }).closest('form')!
+    fireEvent.submit(form)
+    await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('Please try again later'))
+    expect(screen.getByLabelText('Email address')).toHaveValue('unknown@swaybound.test')
+    fireEvent.submit(form)
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('If this address has an account'))
+    expect(auth).toHaveBeenCalledTimes(2)
+  })
+  it('guides invalid reset tokens to a new request and does not claim a password change', async () => {
+    const auth = vi.spyOn(localApi, 'auth').mockRejectedValue(new RequestError(400, 'INVALID_TOKEN', 'Invalid token'))
+    const completed = vi.fn(async () => {})
+    render(<AuthGate onAuthenticated={async () => {}} onLocal={() => {}} resetToken="invalid-fixture" onResetComplete={completed} />)
+    fireEvent.change(screen.getByLabelText(/^New password/), { target: { value: 'A-fictional-new-password' } })
+    fireEvent.change(screen.getByLabelText('Confirm new password'), { target: { value: 'A-fictional-new-password' } })
+    fireEvent.submit(screen.getByRole('button', { name: /Update password/ }).closest('form')!)
+    await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('invalid, expired, or already used'))
+    expect(completed).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByRole('button', { name: 'Request a new recovery link' }))
+    expect(screen.getByRole('heading', { name: 'Find your way back.' })).toBeInTheDocument()
+    expect(auth).toHaveBeenCalledTimes(1)
   })
 })

@@ -51,4 +51,12 @@ describe('Workshop account lifetime', () => {
     await waitFor(() => expect(location.search).toBe(''))
     expect(screen.getByLabelText('Confirm new password')).toBeInTheDocument()
   })
+  it('does not treat a forged verified query parameter as server verification', async () => {
+    history.replaceState(null, '', '/?verified=1')
+    vi.spyOn(localApi, 'me').mockResolvedValue(null)
+    render(<App />)
+    expect(await screen.findByText(/Sign in to let the server confirm/)).toBeInTheDocument()
+    expect(screen.queryByText(/email is verified/i)).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Welcome back.' })).toBeInTheDocument()
+  })
 })
