@@ -49,6 +49,19 @@ it('shows the fixed version and input provenance, restores tab access, and remov
   expect(screen.queryByLabelText('Playtest PIN')).not.toBeInTheDocument()
   expect(screen.getByText('Client-reported pass')).toBeInTheDocument()
 })
+it('shows failed browser recovery while keeping saved playtest history available', async () => {
+  transport()
+  render(<PlaytestPanel owner="alice" draftId={draftId} sync={{ ...sync, dirty: true }} recoveryFailed onClose={() => {}} />)
+  expect(await screen.findByRole('alert')).toHaveTextContent('Local recovery failed')
+  expect(screen.getByRole('heading', { name: 'Results for revision 2' })).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Create replacement' })).toBeDisabled()
+})
+it('blocks a new snapshot after a cross-tab recovery conflict', async () => {
+  transport(false)
+  render(<PlaytestPanel owner="alice" draftId={draftId} sync={sync} recoveryConflict onClose={() => {}} />)
+  expect(await screen.findByRole('alert')).toHaveTextContent('Another tab changed')
+  expect(screen.getByRole('button', { name: 'Create playtest' })).toBeDisabled()
+})
 it('requires an explicit replacement decision and keeps keyboard focus inside the panel', async () => {
   const fetcher = transport(); const close = vi.fn()
   const previousOverflow = document.body.style.overflow
