@@ -4,7 +4,7 @@ import { drawPaperSprite } from '../art/paper-atlas'
 import { decorationVisibility } from '../art/decoration-visibility'
 import type { LevelDocumentV2, LevelEntity } from '@journalocracy/contracts'
 import type { DesktopState, MechanismState } from './types'
-import { alpineEntity, alpineRockFill, alpineOutcrops, alpineSprite, drawAlpineTerrain, loadAlpinePack } from '../art/alpine-pack'
+import { alpineHero, alpineEntity, alpineRockFill, alpineOutcrops, alpineSprite, drawAlpineTerrain, loadAlpinePack } from '../art/alpine-pack'
 let loading=false
 export function renderAlpineRuntime(ctx:CanvasRenderingContext2D,size:{width:number;height:number},level:LevelDocumentV2,state:DesktopState, fallback: (e:LevelEntity,m:MechanismState,visible:{x:number;y:number;width:number;height:number}) => void) {
   if(!loading){loading=true;void loadAlpinePack().catch(()=>{loading=false})}
@@ -54,10 +54,10 @@ export function renderAlpineRuntime(ctx:CanvasRenderingContext2D,size:{width:num
   }
   if(a?.anchor){ctx.strokeStyle='#d6a859';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(a.anchor.x,a.anchor.y);ctx.quadraticCurveTo((a.anchor.x+p.x)/2-8,(a.anchor.y+p.y)/2+(a.ropeTaut?0:12),p.x,p.y+4);ctx.stroke()}
   const torch=!rain&&!!state.cavern,walking=p.grounded&&Math.abs(p.velocityX)>8
-  const pose=a?.storm?(a.resisting?`hero-storm-${Math.floor(Math.abs(p.y)/20)%2}`:'hero-storm-2'):a?.climbing?(a.hammerSeconds>0?'hero-hammer':`hero-climb-${Math.floor(t*3)%2}`)
-    :!p.grounded?(p.velocityY<0?'hero-jump':'hero-fall'):torch?(walking?`hero-torch-${Math.floor(t*6)%2}`:'hero-torch-idle'):walking?`hero-walk-${[0,1,2,1][Math.floor(t*8)%4]}`:'hero-idle'
+  const pose=a?.storm?(a.resisting?`hero-storm-${Math.floor(Math.abs(p.x)/20)%2}`:'hero-storm-2'):a?.climbing?(a.hammerSeconds>0?'hero-hammer':`hero-climb-${Math.floor(t*3)%2}`)
+    :!p.grounded?(p.velocityY<0?'hero-jump':'hero-fall'):torch?(walking?`hero-torch-${Math.floor(t*6)%2}`:'hero-torch-idle'):walking?`hero-walk-${Math.floor(t*8)%4}`:'hero-idle'
   ctx.save();ctx.translate(p.x,p.y+14);ctx.scale(a?.storm?(level.entities.find(e=>e.id===a.storm)?.parameters.blowsLeft?1:-1):state.cavern?.facing??(p.velocityX<0?-1:1),1)
-  alpineSprite(ctx,pose,-28.672,-(pose.startsWith('hero-storm')?(pose.endsWith('2')?536:546):pose.includes('torch')||pose.includes('climb')||pose.includes('hammer')?494:484)*.112,57.344,pose.startsWith('hero-storm')?64.96:57.344)
+  alpineHero(ctx,pose)
   if(torch&&(state.cavern?.lampSeconds??0)>0&&!a?.climbing&&!a?.storm&&p.grounded){ctx.fillStyle='#ffd087';ctx.beginPath();ctx.moveTo(13,-37);ctx.quadraticCurveTo(9,-44,17,-54-Math.sin(t*19));ctx.quadraticCurveTo(23,-42,18,-37);ctx.fill()}
   ctx.restore()
   alpineWeather(ctx,level,state,{x,y,width,height})

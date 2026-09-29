@@ -302,5 +302,58 @@
     "date": "2026-09-29",
     "tool": "built-in image_gen",
     "model": "not reported"
+  },
+  {
+    "id": "traveller-ground-v3",
+    "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-97849a04-8892-492d-9be9-3a48b62445b7.png",
+    "file": "traveller-ground-v3.png",
+    "prompt": "prompts/traveller-ground-v3.txt",
+    "refs": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/alpine-ascent/production/masters/traveller-ground-v1.png"
+    ],
+    "transparent": true,
+    "date": "2026-09-29",
+    "tool": "built-in image_gen",
+    "model": "not reported"
+  },
+  {
+    "id": "camp-npc-v3",
+    "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-b2dd9e32-57ed-4690-9855-c9d71d3204be.png",
+    "file": "camp-npc-v3.png",
+    "prompt": "prompts/camp-npc-v3.txt",
+    "refs": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/alpine-ascent/production/masters/camp-movement-v2.png"
+    ],
+    "transparent": true,
+    "date": "2026-09-29",
+    "tool": "built-in image_gen",
+    "model": "not reported"
+  },
+  {
+    "id": "camp-hospitality-v4",
+    "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-ded7efb1-2b94-44ad-96c1-945e0ee62e8e.png",
+    "file": "camp-hospitality-v4.png",
+    "prompt": "prompts/camp-hospitality-v4.txt",
+    "refs": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/alpine-ascent/production/masters/camp-hospitality-v3.png"
+    ],
+    "transparent": true,
+    "date": "2026-09-29",
+    "tool": "built-in image_gen",
+    "model": "not reported",
+    "archivedReference": "alternates/camp-hospitality-v3.png"
+  },
+  {
+    "id": "snow-slope-v1",
+    "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-0aa2ed40-3d18-4a9d-9eee-6f0fb1416a66.png",
+    "file": "snow-slope-v1.png",
+    "prompt": "prompts/snow-slope-v1.txt",
+    "refs": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/alpine-ascent/p1/images/h02-hazards-protection-v1.png"
+    ],
+    "transparent": false,
+    "date": "2026-09-29",
+    "tool": "built-in image_gen",
+    "model": "not reported"
   }
 ]

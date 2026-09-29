@@ -48,10 +48,11 @@ function ascent(zone) {
   for (const p of points) {
     if (zone === 'upper' && [24,22,20,18,16].includes(p[1])) {
       if (p[1] === 24) {
-        entity('climbWall','wind-face',17,18,{width:2,height:8});
-        route.push({x:592,feet:576,kind:'wall',wall:'wind-face'});
-        ledge(15,18,2,true);
-        ledge(13,16,3);
+        // A continuous left-rising snow slope, separated from jumping and ropes.
+        entity('slope','wind-slope',6,18,{width:12,height:8,parameters:{risesRight:false}});
+        route.push({x:194,feet:576,kind:'slope',slope:'wind-slope'});
+        ledge(4,18,2,true);
+        ledge(8,16,3);
       }
       continue;
     }
@@ -80,7 +81,7 @@ function ascent(zone) {
       m.solid(15,43,3); // Snow accumulates at the cornice above the chute.
       entity('avalanche', 'snow-chute', 16, 43, { width: 4, height: 12,
         parameters: { warningMs: 2800, speed: 160, periodMs: 14000 } });
-      entity('blizzard', 'exposed-traverse', 17, 18, { width: 3, height: 10,
+      entity('blizzard', 'exposed-traverse', 6, 17, { width: 12, height: 10,
         parameters: { blowsLeft: false, threshold: 380, graceMs: 1100 } });
     }
   }
@@ -121,7 +122,7 @@ const copy = [
   ['foothills','Rain on the foothills','Climb the wet stone steps. Pebbles warn of falling rock; wait beneath a ledge.'],
   ['snowline','The first snow','Use a short sound to light your torch. Rotate the mirror until the beam meets its receiver; hold to form the light bridge.'],
   ['camp','A warm welcome','Approach the mountaineer and share a moment of shelter.'],
-  ['upper','Above the shelter','Wait for the avalanche to clear. Hold Up on the exposed face and sustain your voice to climb against the blizzard. Brief breathing pauses are safe.'],
+  ['upper','Above the shelter','Wait for the avalanche to clear. Walk uphill on the snow slope and sustain your voice against the wind. Brief breathing pauses are safe.'],
   ['cliff','A thread of safety','Climb and clip in with a short sound. Jump right, then left between peaks. If the rope catches you, hold Up to return to the wall.'],
   ['summit','First light','Walk to the summit and watch the morning arrive.'],
 ];

@@ -139,6 +139,30 @@
       "width": 1536,
       "height": 1024,
       "sha256": "f3523c54b3851cc3240582b89652c49bf9758f7c8b9a7101086241fed39e8fda"
+    },
+    "traveller-ground-v3": {
+      "file": "traveller-ground-v3.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "b1a0c32fd1e037217458c7f8516cd1720f5996aca795e1a0f171c340d8394784"
+    },
+    "camp-npc-v3": {
+      "file": "camp-npc-v3.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "ee5554fc80fa4b74bc315b1c1dcc70c439fb118a07da17e315c0a639af760566"
+    },
+    "camp-hospitality-v4": {
+      "file": "camp-hospitality-v4.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "b15a0a07860ff1dcf7e614c8c6bdb7daaa7a83c7e0d048ec8bc53315546f9880"
+    },
+    "snow-slope-v1": {
+      "file": "snow-slope-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "2bb56e85b3735d5fe016214c29d21a831f5a1e0d2d30318ecdb889ed3a6f22f5"
     }
   },
   "sprites": {
@@ -215,57 +239,57 @@
       ]
     },
     "hero-idle": {
-      "asset": "traveller-ground-v1",
+      "asset": "traveller-ground-v3",
       "rect": [
         0,
         0,
-        512,
-        512
+        443,
+        443
       ]
     },
     "hero-walk-0": {
-      "asset": "traveller-ground-v1",
+      "asset": "traveller-ground-v3",
       "rect": [
-        512,
+        443,
         0,
-        512,
-        512
+        443,
+        443
       ]
     },
     "hero-walk-1": {
-      "asset": "traveller-ground-v1",
+      "asset": "traveller-ground-v3",
       "rect": [
-        1024,
+        886,
         0,
-        512,
-        512
+        443,
+        443
       ]
     },
     "hero-walk-2": {
-      "asset": "traveller-ground-v1",
+      "asset": "traveller-ground-v3",
       "rect": [
+        1329,
         0,
-        512,
-        512,
-        512
+        443,
+        443
       ]
     },
     "hero-jump": {
-      "asset": "traveller-ground-v1",
+      "asset": "traveller-ground-v3",
       "rect": [
-        512,
-        512,
-        512,
-        512
+        443,
+        443,
+        443,
+        443
       ]
     },
     "hero-fall": {
-      "asset": "traveller-ground-v1",
+      "asset": "traveller-ground-v3",
       "rect": [
-        1024,
-        512,
-        512,
-        512
+        886,
+        443,
+        443,
+        443
       ]
     },
     "hero-torch-idle": {
@@ -323,39 +347,39 @@
       ]
     },
     "camp-handshake": {
-      "asset": "camp-hospitality-v1",
+      "asset": "camp-hospitality-v4",
       "rect": [
         0,
         0,
-        512,
-        512
+        627,
+        627
       ]
     },
     "camp-pour": {
-      "asset": "camp-hospitality-v1",
+      "asset": "camp-hospitality-v4",
       "rect": [
-        512,
+        627,
         0,
-        512,
-        512
+        627,
+        627
       ]
     },
     "camp-handoff": {
-      "asset": "camp-hospitality-v1",
+      "asset": "camp-hospitality-v4",
       "rect": [
-        1024,
         0,
-        512,
-        512
+        627,
+        627,
+        627
       ]
     },
     "camp-sip": {
-      "asset": "camp-hospitality-v1",
+      "asset": "camp-hospitality-v4",
       "rect": [
-        0,
-        512,
-        512,
-        512
+        627,
+        627,
+        627,
+        627
       ]
     },
     "camp-walk": {
@@ -413,21 +437,21 @@
       ]
     },
     "npc-point": {
-      "asset": "camp-movement-v1",
+      "asset": "camp-npc-v3",
       "rect": [
-        512,
-        512,
-        512,
-        512
+        886,
+        0,
+        443,
+        443
       ]
     },
     "npc-idle": {
-      "asset": "camp-movement-v1",
+      "asset": "camp-npc-v3",
       "rect": [
-        1024,
-        512,
-        512,
-        512
+        1329,
+        0,
+        443,
+        443
       ]
     },
     "summit-stand": {
@@ -485,21 +509,21 @@
       ]
     },
     "npc-wave": {
-      "asset": "camp-movement-v2",
+      "asset": "camp-npc-v3",
       "rect": [
+        443,
         0,
-        512,
-        512,
-        512
+        443,
+        443
       ]
     },
     "npc-rest": {
-      "asset": "camp-movement-v2",
+      "asset": "camp-npc-v3",
       "rect": [
-        512,
-        512,
-        512,
-        512
+        0,
+        0,
+        443,
+        443
       ]
     },
     "npc-wave-away": {
@@ -512,75 +536,75 @@
       ]
     },
     "camp-hero-stride-0": {
-      "asset": "camp-hero-stride-v1",
+      "asset": "traveller-ground-v3",
       "rect": [
+        443,
         0,
-        0,
-        627,
-        627
+        443,
+        443
       ]
     },
     "camp-hero-stride-1": {
-      "asset": "camp-hero-stride-v1",
+      "asset": "traveller-ground-v3",
       "rect": [
-        627,
+        886,
         0,
-        627,
-        627
+        443,
+        443
       ]
     },
     "camp-hero-stride-2": {
-      "asset": "camp-hero-stride-v1",
+      "asset": "traveller-ground-v3",
       "rect": [
+        1329,
         0,
-        627,
-        627,
-        627
+        443,
+        443
       ]
     },
     "camp-hero-stride-3": {
-      "asset": "camp-hero-stride-v1",
+      "asset": "traveller-ground-v3",
       "rect": [
-        627,
-        627,
-        627,
-        627
+        0,
+        443,
+        443,
+        443
       ]
     },
     "camp-npc-stride-0": {
-      "asset": "camp-npc-stride-v1",
+      "asset": "camp-npc-v3",
       "rect": [
         0,
-        0,
-        627,
-        627
+        443,
+        443,
+        443
       ]
     },
     "camp-npc-stride-1": {
-      "asset": "camp-npc-stride-v1",
+      "asset": "camp-npc-v3",
       "rect": [
-        627,
-        0,
-        627,
-        627
+        443,
+        443,
+        443,
+        443
       ]
     },
     "camp-npc-stride-2": {
-      "asset": "camp-npc-stride-v1",
+      "asset": "camp-npc-v3",
       "rect": [
-        0,
-        627,
-        627,
-        627
+        886,
+        443,
+        443,
+        443
       ]
     },
     "camp-npc-stride-3": {
-      "asset": "camp-npc-stride-v1",
+      "asset": "camp-npc-v3",
       "rect": [
-        627,
-        627,
-        627,
-        627
+        1329,
+        443,
+        443,
+        443
       ]
     },
     "crag-0": {
@@ -861,6 +885,24 @@
         1536,
         345
       ]
+    },
+    "hero-walk-3": {
+      "asset": "traveller-ground-v3",
+      "rect": [
+        0,
+        443,
+        443,
+        443
+      ]
+    },
+    "snow-fill": {
+      "asset": "snow-slope-v1",
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ]
     }
   },
   "terrainThemes": {
@@ -947,52 +989,120 @@
           "baselineEnd": 288
         }
       }
+    },
+    "snow-slope": {
+      "fill": "snow-fill",
+      "baseColor": "#e8edf2",
+      "fillWidth": 512,
+      "fillHeight": 342,
+      "fillPattern": "staggered",
+      "fillBlend": 32,
+      "ribbonScale": 0.25,
+      "ribbonDepth": 32,
+      "ribbonRise": 7,
+      "surfaces": {
+        "flat": {
+          "sprite": "snow-flat",
+          "baselineStart": 43,
+          "baselineEnd": 43
+        },
+        "up": {
+          "sprite": "snow-up",
+          "baselineStart": 220,
+          "baselineEnd": 38
+        },
+        "down": {
+          "sprite": "snow-down",
+          "baselineStart": 40,
+          "baselineEnd": 288
+        }
+      }
     }
   },
   "sceneFeet": {
-    "camp-handshake": 488,
-    "camp-pour": 472,
-    "camp-handoff": 475,
-    "camp-sip": 434,
+    "camp-handshake": 582,
+    "camp-pour": 580,
+    "camp-handoff": 528,
+    "camp-sip": 530,
     "camp-point": 442,
     "camp-step-0": 485,
     "camp-step-1": 484,
     "camp-step-2": 482,
-    "npc-wave": 456,
-    "npc-rest": 457,
-    "npc-point": 460,
+    "npc-wave": 438,
+    "npc-rest": 439,
+    "npc-point": 439,
     "summit-stand": 535,
     "summit-bend": 535,
     "summit-crouch": 535,
     "summit-sit": 430,
     "summit-point": 430,
     "summit-rest": 430,
-    "camp-hero-stride-0": 589,
-    "camp-hero-stride-1": 597,
-    "camp-hero-stride-2": 565,
-    "camp-hero-stride-3": 574,
-    "camp-npc-stride-0": 621,
-    "camp-npc-stride-1": 621,
-    "camp-npc-stride-2": 586,
-    "camp-npc-stride-3": 590,
+    "camp-hero-stride-0": 425,
+    "camp-hero-stride-1": 428,
+    "camp-hero-stride-2": 426,
+    "camp-hero-stride-3": 428,
+    "camp-npc-stride-0": 412,
+    "camp-npc-stride-1": 412,
+    "camp-npc-stride-2": 412,
+    "camp-npc-stride-3": 412,
     "hero-storm-0": 546,
     "hero-storm-1": 546,
-    "hero-storm-2": 536
+    "hero-storm-2": 536,
+    "npc-idle": 438,
+    "hero-idle": 429,
+    "hero-walk-0": 425,
+    "hero-walk-1": 428,
+    "hero-walk-2": 426,
+    "hero-walk-3": 428,
+    "hero-jump": 378,
+    "hero-fall": 393
   },
   "scenePivots": {
-    "camp-hero-stride-0": 350,
-    "camp-hero-stride-1": 335,
-    "camp-hero-stride-2": 352,
-    "camp-hero-stride-3": 345,
-    "camp-npc-stride-0": 335,
-    "camp-npc-stride-1": 328,
-    "camp-npc-stride-2": 333,
-    "camp-npc-stride-3": 330
+    "camp-hero-stride-0": 240,
+    "camp-hero-stride-1": 237,
+    "camp-hero-stride-2": 231,
+    "camp-hero-stride-3": 244,
+    "camp-npc-stride-0": 230,
+    "camp-npc-stride-1": 218,
+    "camp-npc-stride-2": 216,
+    "camp-npc-stride-3": 236,
+    "hero-idle": 242,
+    "hero-walk-0": 240,
+    "hero-walk-1": 237,
+    "hero-walk-2": 231,
+    "hero-walk-3": 244,
+    "hero-jump": 230,
+    "hero-fall": 222,
+    "npc-rest": 210,
+    "npc-wave": 216,
+    "npc-point": 218,
+    "npc-idle": 228
   },
   "animation": {
     "groundFeet": 484,
     "alpineFeet": 494,
     "cellSize": 512,
     "worldScale": 0.112
+  },
+  "sceneHeights": {
+    "npc-rest": 427,
+    "npc-wave": 424,
+    "npc-point": 425,
+    "npc-idle": 425,
+    "hero-idle": 413,
+    "hero-walk-0": 409,
+    "hero-walk-1": 412,
+    "hero-walk-2": 410,
+    "hero-walk-3": 410,
+    "hero-jump": 366,
+    "hero-fall": 352,
+    "camp-hero-stride-0": 409,
+    "camp-npc-stride-0": 403,
+    "camp-hero-stride-1": 412,
+    "camp-npc-stride-1": 401,
+    "camp-hero-stride-2": 410,
+    "camp-npc-stride-2": 403,
+    "camp-hero-stride-3": 410,
+    "camp-npc-stride-3": 400
   }
 }

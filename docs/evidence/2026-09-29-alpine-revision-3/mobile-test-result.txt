@@ -1,0 +1,8 @@
+00:42 +859 ~2: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/presentation/paper_terrain_test.dart: bottom-grounded paper reaches the viewport without filling authored pits
+00:42 +860 ~2: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/presentation/paper_terrain_test.dart: bottom-grounded paper reaches the viewport without filling authored pits
+00:42 +861 ~2: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/campaign/campaign_widget_test.dart: renumbered chapter two cards, guides and games share a title without changing map identity
+00:42 +862 ~2: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/campaign/campaign_widget_test.dart: renumbered chapter two cards, guides and games share a title without changing map identity
+00:42 +863 ~2: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/campaign/campaign_widget_test.dart: renumbered chapter two cards, guides and games share a title without changing map identity
+00:42 +864 ~2: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/campaign/campaign_widget_test.dart: small landscape supports briefing, explicit reset cancellation and visible save failure
+00:42 +865 ~2: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/campaign/campaign_widget_test.dart: (tearDownAll)
+00:42 +865 ~2: All tests passed!

@@ -246,6 +246,8 @@ Use a bounded hazardous front distinct from background powder. Contact fails; au
 
 ### 6.7 持续发声抵抗强暴风雪 / Sustained sound against blizzards
 
+**2026-09-29 playtest revision:** Resistance belongs to a dedicated, fully snow-covered Slope. It is active only while the traveller stands on that slope inside the authored Blizzard region. Left/right movement follows the incline; voice counters downhill wind. Jumping ledges, airborne movement, Climb Walls and Safety Rope hangs have no resistance requirement. This supersedes the earlier upper-face prototype. The same explicit Slope + Blizzard combination is reusable in the Web editor.
+
 **已确认结果 / Confirmed outcome:** 玩家在指定强暴风雪区持续发声，与风雪对抗；停止或不足时受到反向推力，可能被吹离立足点并高坠。持续发声不是自动向上飞行，也不直接移动角色。
 
 The player sustains sound in marked blizzard stretches. Without sufficient input, opposing wind can push the traveller off footing into a fatal fall. Sound resists force; it does not levitate or automatically move the character.

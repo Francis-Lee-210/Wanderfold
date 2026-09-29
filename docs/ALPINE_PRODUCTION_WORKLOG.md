@@ -1,6 +1,6 @@
 # Alpine Ascent production worklog
 
-**Current revision:** the user's second six-item device feedback is addressed in [revision 2 evidence](evidence/2026-09-29-alpine-revision-2/README.md): attached mountain masses, independent walk cycles, cliff-sourced rockfall, upward storm resistance, the shared 5-1 prism composition with a rock deck, natural climbing holds, and a higher sunrise view with birds. The [first revision](evidence/2026-09-29-alpine-revision-1/README.md), local commit `e7a7b1e`, remains the previous rollback milestone. Both supersede the baseline details below; user acceptance is pending.
+**Current revision:** [revision 3 evidence](evidence/2026-09-29-alpine-revision-3/README.md) addresses the latest four findings: canonical camp costumes, stable full-depth mountain roots with sloping flanks, and voice resistance restricted to a dedicated snow slope. A complete avalanche motion preview is supplied for approval; production avalanche behavior is unchanged. Local `dfca6e9` (revision 2) remains the previous rollback milestone. Chapter integration and physical-device acceptance remain pending.
 
 ## Authority and delivery boundary
 

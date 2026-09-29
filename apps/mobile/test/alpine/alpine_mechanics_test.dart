@@ -188,6 +188,7 @@ void main() {
       entity(ComponentKind.piton, 'pin', 4, 61),
       entity(ComponentKind.headlamp, 'torch', 0, 0, width: 24, height: 64),
       entity(ComponentKind.blizzard, 'storm', 10, 59, width: 4, height: 3),
+      entity(ComponentKind.slope, 'slope', 10, 59, width: 4, height: 3),
     ]);
     final climbing = LevelSimulation.fromV2(map)
       ..placeAtSafeSupport(x: 144, feet: 1984);
@@ -206,11 +207,14 @@ void main() {
     );
     expect(walking.cavern!.lampSeconds, greaterThan(0));
     final storm = LevelSimulation.fromV2(map)
-      ..placeAtSafeSupport(x: 352, feet: 1984);
-    storm.step(
-      PlayerInputFrame.idle,
-      worldInput: sound(1, level: 700, pulse: 1, sequence: 1),
-    );
+      ..placeAtSafeSupport(x: 310, feet: 1984);
+    storm.step(PlayerInputFrame.idle, worldInput: sound(1, level: 700));
+    for (var i = 0; i < 35; i++) {
+      storm.step(
+        const PlayerInputFrame(horizontal: 1),
+        worldInput: sound(storm.ticks + 1, level: 700, pulse: 0),
+      );
+    }
     expect(storm.alpine!.resisting, true);
     expect(storm.cavern!.lampSeconds, 0);
   });
@@ -391,18 +395,16 @@ void main() {
       true,
     );
   });
-  test('upward storm climbing needs both voice resistance and Up intent', () {
+  test('overlapping storm never overrides cliff climbing', () {
     final rules = AlpineMechanics(
       level([wall, entity(ComponentKind.blizzard, 'storm', 4, 10, height: 30)]),
     );
     const p = PlayerKinematicState(x: 144, y: 688);
     rules.prepare(p, PlayerInputFrame.idle, -1, sound(1), 1, tuning);
     expect(rules.climbing, true);
-    expect(
-      rules.settle(p, p, -1, tuning, empty).y,
-      greaterThan(p.y),
-      reason: 'Holding Up in silence is pushed down the exposed face',
-    );
+    expect(rules.storm, isNull);
+    expect(rules.resisting, false);
+    expect(rules.settle(p, p, -1, tuning, empty).y, lessThan(p.y));
     rules.prepare(
       p,
       PlayerInputFrame.idle,
@@ -411,29 +413,53 @@ void main() {
       2,
       tuning,
     );
-    expect(rules.settle(p, p, -1, tuning, empty).y, lessThan(p.y));
-    expect(
-      rules.settle(p, p, 0, tuning, empty).y,
-      p.y,
-      reason: 'Voice alone resists; it must not move the player automatically',
-    );
-    rules.prepare(p, PlayerInputFrame.idle, -1, sound(3), 3, tuning);
-    expect(
-      rules.settle(p, p, -1, tuning, empty).y,
-      lessThan(p.y),
-      reason: 'The existing breathing grace allows a short pause',
-    );
-    for (var tick = 4; tick < 250; tick++) {
-      rules.prepare(p, PlayerInputFrame.idle, -1, sound(tick), tick, tuning);
-    }
     expect(rules.resisting, false);
-    expect(rules.settle(p, p, -1, tuning, empty).y, greaterThan(p.y));
+    expect(rules.settle(p, p, 0, tuning, empty).y, p.y);
+  });
+  test('storm affects grounded slope contact only, not flat ground, jumping or ropes', () {
+    final rules = AlpineMechanics(
+      level([
+        entity(ComponentKind.slope, 'snow-slope', 4, 10, width: 6, height: 3),
+        entity(ComponentKind.blizzard, 'storm', 4, 10, width: 6, height: 8),
+      ]),
+    );
+    final p = PlayerKinematicState(
+      x: 160,
+      y: 416 - (32 + tuning.playerHalfWidth) * .5 - tuning.playerHalfHeight,
+      grounded: true,
+    );
+    void prepare(
+      PlayerKinematicState player, {
+      PlayerInputFrame input = PlayerInputFrame.idle,
+    }) => rules.prepare(player, input, 0, sound(1, level: 700), 1, tuning);
+    prepare(p);
+    expect(rules.resisting, true);
+    expect(
+      rules.groundInput(const PlayerInputFrame(horizontal: 1)).horizontal,
+      1,
+    );
+    prepare(p.copyWith(y: p.y + 60));
+    expect(rules.storm, isNull);
+    prepare(p.copyWith(grounded: false));
+    expect(rules.resisting, false);
+    prepare(p, input: const PlayerInputFrame(horizontal: 1, jumpPressed: true));
+    expect(rules.storm, isNull);
+    rules.ropeTaut = true;
+    prepare(p);
+    expect(rules.resisting, false);
   });
   test('blizzard requires maintained sound with breathing grace and clears on pause', () {
     final rules = AlpineMechanics(
-      level([entity(ComponentKind.blizzard, 'storm', 4, 10)]),
+      level([
+        entity(ComponentKind.slope, 'snow-slope', 4, 10, width: 6, height: 3),
+        entity(ComponentKind.blizzard, 'storm', 4, 10),
+      ]),
     );
-    const p = PlayerKinematicState(x: 160, y: 360);
+    final p = PlayerKinematicState(
+      x: 160,
+      y: 416 - (32 + tuning.playerHalfWidth) * .5 - tuning.playerHalfHeight,
+      grounded: true,
+    );
     rules.prepare(p, PlayerInputFrame.idle, 0, sound(1), 1, tuning);
     expect(
       rules.groundInput(const PlayerInputFrame(horizontal: 1)).horizontal,

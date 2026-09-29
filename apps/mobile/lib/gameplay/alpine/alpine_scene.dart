@@ -112,6 +112,7 @@ class AlpineScene extends CustomPainter {
           ? 'ice-rock'
           : 'snow-rock',
     ).paint(c, view);
+    AlpineLandscape.snowSlopes(c, assets, level, view);
     decorations.paint(c, 'front', view, assets.fallbackAtlas);
     paintPaperMechanisms(
       c,
@@ -463,7 +464,7 @@ class AlpineScene extends CustomPainter {
         pose ??
         (alpine?.storm != null
             ? alpine!.resisting
-                  ? 'hero-storm-${((run?.climbDistance ?? time * 64) / 20).floor() % 2}'
+                  ? 'hero-storm-${((run?.walkDistance ?? time * 64) / 20).floor() % 2}'
                   : 'hero-storm-2'
             : alpine?.climbing == true
             ? alpine!.hammerSeconds > 0
@@ -476,7 +477,7 @@ class AlpineScene extends CustomPainter {
                   ? 'hero-torch-${(distance / 20).floor() % 2}'
                   : 'hero-torch-idle')
             : walking
-            ? 'hero-walk-${[0, 1, 2, 1][(distance / 18).floor() % 4]}'
+            ? 'hero-walk-${(distance / 18).floor() % 4}'
             : 'hero-idle');
     c.save();
     c.translate(x, feet);
@@ -489,14 +490,18 @@ class AlpineScene extends CustomPainter {
                 frame == 'hero-hammer'
             ? 494.0
             : 484.0);
+    final unit = 57.344 / source.width;
+    final pivot =
+        (assets.manifest['scenePivots']?[frame] as num?)?.toDouble() ??
+        source.width / 2;
     sprite(
       c,
       frame,
       Rect.fromLTWH(
-        -28.672,
-        -feetY * .112,
-        source.width * .112,
-        source.height * .112,
+        -pivot * unit,
+        -feetY * unit,
+        source.width * unit,
+        source.height * unit,
       ),
     );
     if (torch &&
@@ -669,6 +674,39 @@ class AlpineScene extends CustomPainter {
     );
   }
 
+  void _campActor(
+    Canvas c,
+    String id,
+    double x,
+    double feet, {
+    double opacity = 1,
+    double face = 1,
+  }) {
+    final source = assets.source(id);
+    final height = id.startsWith('npc') || id.startsWith('camp-npc')
+        ? 174.0
+        : 118.0;
+    final unit =
+        height / (assets.manifest['sceneHeights'][id] as num).toDouble();
+    final pivot = (assets.manifest['scenePivots'][id] as num).toDouble();
+    final foot = (assets.manifest['sceneFeet'][id] as num).toDouble();
+    c.save();
+    c.translate(x, feet);
+    c.scale(face, 1);
+    sprite(
+      c,
+      id,
+      Rect.fromLTWH(
+        -pivot * unit,
+        -foot * unit,
+        source.width * unit,
+        source.height * unit,
+      ),
+      opacity: opacity,
+    );
+    c.restore();
+  }
+
   void _campWalk(
     Canvas c,
     double npcX,
@@ -682,32 +720,11 @@ class AlpineScene extends CustomPainter {
       final index = phase.floor() % 4, next = (index + 1) % 4;
       final blend = reducedMotion
           ? 0.0
-          : ((phase - phase.floor() - .65) / .35).clamp(0.0, 1.0);
-      final scale = who == 'npc' ? .32 : .24, x = who == 'npc' ? npcX : heroX;
-      void draw(int i, double opacity) {
-        final id = 'camp-$who-stride-$i', source = assets.source(id);
-        final pivot = (assets.manifest['scenePivots'][id] as num).toDouble();
-        final foot = (assets.manifest['sceneFeet'][id] as num).toDouble();
-        sprite(
-          c,
-          id,
-          Rect.fromLTWH(
-            x - pivot * scale,
-            feet - foot * scale,
-            source.width * scale,
-            source.height * scale,
-          ),
-          opacity: opacity,
-        );
-      }
-
-      if (blend == 0) {
-        draw(index, 1);
-      } else {
-        c.saveLayer(Rect.fromLTWH(x - 120, feet - 225, 250, 250), Paint());
-        draw(index, 1 - blend);
-        draw(next, blend);
-        c.restore();
+          : ((phase - phase.floor() - .75) / .25).clamp(0.0, 1.0);
+      final x = who == 'npc' ? npcX : heroX;
+      _campActor(c, 'camp-$who-stride-$index', x, feet, opacity: 1 - blend);
+      if (blend > 0) {
+        _campActor(c, 'camp-$who-stride-$next', x, feet, opacity: blend);
       }
     }
   }
@@ -787,43 +804,47 @@ class AlpineScene extends CustomPainter {
           'camp-pour',
           'camp-handoff',
           'camp-sip',
-          'camp-walk',
-          'camp-point',
         ];
         final walk = ((t - 18) / 6).clamp(0.0, 1.0);
-        final x = phase >= 4 ? 300 + walk * 260 : 300.0;
-        if (r.sceneDone) {
-          _sceneSprite(c, 'npc-point', x - 35, feet);
+        if (phase < 4) {
+          _sceneSprite(c, frames[phase], 268, feet, scale: .34);
+          if (phase > 0) {
+            for (var i = 0; i < 3; i++) {
+              final age = (time * .4 + i * .33) % 1;
+              c.drawCircle(
+                Offset(374 + math.sin(age * 7) * 3, feet - 60 - age * 30),
+                2 + age * 2,
+                Paint()..color = Color.fromRGBO(246, 239, 215, (1 - age) * .28),
+              );
+            }
+          }
         } else if (phase == 4) {
-          _campWalk(c, x + 75, x + 185, feet, t - 18);
+          _campWalk(c, 430 + walk * 400, 330 + walk * 400, feet, t - 18);
         } else {
-          final frame = frames[phase];
-          if (phase == 0) {
-            c.save();
-            c.translate(820, 0);
-            c.scale(-1, 1);
-          }
-          _sceneSprite(c, frame, x, feet);
-          if (phase == 0) c.restore();
-        }
-        if (phase >= 1 && phase <= 3) {
-          for (var i = 0; i < 3; i++) {
-            final age = (time * .4 + i * .33) % 1;
-            c.drawCircle(
-              Offset(x + 126 + math.sin(age * 7) * 3, feet - 77 - age * 30),
-              3 + age * 3,
-              Paint()..color = Color.fromRGBO(246, 239, 215, (1 - age) * .28),
-            );
-          }
-        }
-        if (r.sceneDone) {
-          _hero(c, r.player.x, feet, scale: 2.8, face: r.facing);
+          _campActor(c, 'npc-point', 830, feet);
+          if (!r.sceneDone) _campActor(c, 'hero-idle', 730, feet);
         }
       } else {
-        // A raised greeting hand is distinct from the proximity-triggered handshake.
         final greeting = (time % 3) < 2 ? 'npc-wave' : 'npc-rest';
-        _sceneSprite(c, greeting, 340, feet);
-        _hero(c, r.player.x, feet, scale: 2.8, face: r.facing);
+        _campActor(
+          c,
+          greeting,
+          426,
+          feet,
+          face: greeting == 'npc-rest' ? -1 : 1,
+        );
+      }
+      if (!r.sceneStarted || r.sceneDone) {
+        final walking = r.player.grounded && r.player.velocityX.abs() > 8;
+        _campActor(
+          c,
+          walking
+              ? 'hero-walk-${(r.walkDistance / 18).floor() % 4}'
+              : 'hero-idle',
+          r.player.x,
+          feet,
+          face: r.facing,
+        );
       }
       _weather(c, Rect.fromLTWH(0, 0, 1024, height));
     } else {

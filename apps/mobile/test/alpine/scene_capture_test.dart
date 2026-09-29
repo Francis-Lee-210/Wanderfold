@@ -99,22 +99,22 @@ void main() {
       }
       for (final voice in [false, true]) {
         final run = AlpineRun(stage)..inspectSection(3);
-        run.world.placeAtSafeSupport(x: 592, feet: 832);
+        run.world.placeAtSafeSupport(x: 620, feet: 832);
         run.world.setPaused(false);
-        for (var i = 0; i < 400; i++) {
+        for (var i = 0; i < 330; i++) {
           run.world.step(
-            PlayerInputFrame.idle,
-            climbIntent: -1,
+            PlayerInputFrame(horizontal: i < 180 ? -1 : 0),
+            climbIntent: 0,
             worldInput: WorldInputFrame({
               ChannelSource.audioLevel: WorldSample(
-                value: voice || i < 220 ? 700 : 0,
+                value: voice || i < 180 ? 700 : 0,
                 tick: run.world.ticks + 1,
                 origin: WorldInputOrigin.synthetic,
               ),
             }),
           );
         }
-        expect(run.world.alpine!.climbing, true);
+        expect(run.world.alpine!.climbing, false);
         expect(run.world.alpine!.resisting, voice);
         await capture(run, voice ? 'storm-resist' : 'storm-slide');
       }

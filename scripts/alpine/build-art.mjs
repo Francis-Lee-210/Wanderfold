@@ -46,19 +46,42 @@ sprite('rain-down','rain-surfaces-v1',[0,680,1536,330]);
 sprite('snow-flat','snow-surfaces-v1',[0,110,1536,215]);
 sprite('snow-up','snow-surfaces-v1',[0,360,1536,305]);
 sprite('snow-down','snow-surfaces-v1',[0,650,1536,345]);
+// Canonical wardrobe: every camp pose and ordinary ground movement share these masters.
+const groundFeet=[429,425,428,426,428,378,393,427], groundHeights=[413,409,412,410,410,366,352,414];
+function cell(name,asset,index,columns,rows) {
+  const w=Math.floor(files[asset].width/columns),h=Math.floor(files[asset].height/rows);
+  sprite(name,asset,[(index%columns)*w,Math.floor(index/columns)*h,w,h]);
+}
+for(const [name,index] of Object.entries({'hero-idle':0,'hero-walk-0':1,'hero-walk-1':2,'hero-walk-2':3,'hero-walk-3':4,'hero-jump':5,'hero-fall':6})) cell(name,'traveller-ground-v3',index,4,2);
+for(let i=0;i<4;i++) {cell(`camp-hero-stride-${i}`,'traveller-ground-v3',i+1,4,2);cell(`camp-npc-stride-${i}`,'camp-npc-v3',i+4,4,2);}
+for(const [name,index] of Object.entries({'npc-rest':0,'npc-wave':1,'npc-point':2,'npc-idle':3}))cell(name,'camp-npc-v3',index,4,2);
+for(const [i,name] of ['camp-handshake','camp-pour','camp-handoff','camp-sip'].entries())cell(name,'camp-hospitality-v4',i,2,2);
+full('snow-fill','snow-slope-v1');
 const terrain = (prefix, baselines) => ({ fill:'rock-fill',baseColor:'#343e48',fillWidth:512,fillHeight:342,
   fillPattern:'staggered',fillBlend:32,ribbonScale:.25,ribbonDepth:32,ribbonRise:7,
   surfaces:Object.fromEntries(['flat','up','down'].map((shape,i)=>[shape,{sprite:`${prefix}-${shape}`,baselineStart:baselines[i][0],baselineEnd:baselines[i][1]}])) });
 const manifest = { schemaVersion:1,id:'alpine-gouache-v1',files,sprites,
   terrainThemes:{'wet-rock':terrain('rain',[[42,42],[220,44],[40,275]]),
     'snow-rock':terrain('snow',[[43,43],[220,38],[40,288]]),
-    'ice-rock':terrain('snow',[[43,43],[220,38],[40,288]])},
+    'ice-rock':terrain('snow',[[43,43],[220,38],[40,288]]),
+    'snow-slope':{...terrain('snow',[[43,43],[220,38],[40,288]]),fill:'snow-fill',baseColor:'#e8edf2'}},
   sceneFeet:{'camp-handshake':488,'camp-pour':472,'camp-handoff':475,'camp-sip':434,'camp-point':442,'camp-step-0':485,'camp-step-1':484,'camp-step-2':482,'npc-wave':456,'npc-rest':457,'npc-point':460,'summit-stand':535,'summit-bend':535,'summit-crouch':535,'summit-sit':430,'summit-point':430,'summit-rest':430,
     ...Object.fromEntries([['hero',[589,597,565,574]],['npc',[621,621,586,590]]].flatMap(([who,feet])=>feet.map((y,i)=>[`camp-${who}-stride-${i}`,y]))),
     'hero-storm-0':546,'hero-storm-1':546,'hero-storm-2':536},
   scenePivots: {'camp-hero-stride-0':350,'camp-hero-stride-1':335,'camp-hero-stride-2':352,'camp-hero-stride-3':345,'camp-npc-stride-0':335,'camp-npc-stride-1':328,'camp-npc-stride-2':333,'camp-npc-stride-3':330},
   animation:{groundFeet:484,alpineFeet:494,cellSize:512,worldScale:.112},
 };
+Object.assign(manifest.sceneFeet,{'camp-handshake':582,'camp-pour':580,'camp-handoff':528,'camp-sip':530,'npc-rest':439,'npc-wave':438,'npc-point':439,'npc-idle':438});
+manifest.sceneHeights={'npc-rest':427,'npc-wave':424,'npc-point':425,'npc-idle':425};
+for(const [name,index] of Object.entries({'hero-idle':0,'hero-walk-0':1,'hero-walk-1':2,'hero-walk-2':3,'hero-walk-3':4,'hero-jump':5,'hero-fall':6})) {
+ manifest.sceneFeet[name]=groundFeet[index];manifest.sceneHeights[name]=groundHeights[index];manifest.scenePivots[name]=[242,240,237,231,244,230,222,216][index];
+}
+for(let i=0;i<4;i++) {
+ const hero=`camp-hero-stride-${i}`,npc=`camp-npc-stride-${i}`;
+ manifest.sceneFeet[hero]=groundFeet[i+1];manifest.sceneHeights[hero]=groundHeights[i+1];manifest.scenePivots[hero]=[240,237,231,244][i];
+ manifest.sceneFeet[npc]=412;manifest.sceneHeights[npc]=[403,401,403,400][i];manifest.scenePivots[npc]=[230,218,216,236][i];
+}
+Object.assign(manifest.scenePivots,{'npc-rest':210,'npc-wave':216,'npc-point':218,'npc-idle':228});
 function output(url, bytes) {
   const data = Buffer.isBuffer(bytes) ? bytes : Buffer.from(bytes);
   if (check) { if (!readFileSync(url).equals(data)) throw Error(`Stale alpine artwork: ${url}`); }

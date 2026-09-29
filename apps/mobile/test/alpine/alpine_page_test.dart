@@ -62,7 +62,10 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 30));
       expect(c.run.paused, false);
-      expect(find.text('CLIMB UP'), findsOneWidget);
+      expect(
+        find.text('CLIMB UP'),
+        section == 4 ? findsOneWidget : findsNothing,
+      );
       final before = c.run.player.y;
       await tester.sendKeyDownEvent(LogicalKeyboardKey.keyW);
       for (var i = 0; i < 20; i++) {
@@ -71,11 +74,11 @@ void main() {
       if (section == 4) {
         expect(c.run.player.y, lessThan(before));
       } else {
-        expect(c.run.world.alpine!.climbing, true);
+        expect(c.run.world.alpine!.climbing, false);
         expect(
           c.run.player.y,
           greaterThanOrEqualTo(before),
-          reason: 'The exposed ascent rejects silent Up input',
+          reason: 'Up is not a slope movement control',
         );
       }
       await tester.sendKeyUpEvent(LogicalKeyboardKey.keyW);

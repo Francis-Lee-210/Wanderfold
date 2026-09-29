@@ -1,10 +1,10 @@
-import { alpineCliff, alpineMountainRoots } from './alpine-landscape'
+import { alpineCliff, alpineMountainRoots, alpineSnowSlopes } from './alpine-landscape'
 import type { LevelDocumentV2, LevelEntity } from '@journalocracy/contracts'
 import type { DesktopState, MechanismState } from '../desktop-playtest/types'
 import type { TerrainTheme } from './gouache-pack'
 import { drawGouacheTerrain, drawGouacheFill, type TerrainArt } from './gouache-terrain'
 
-interface Pack { files: Record<string, { file: string }>; sprites: Record<string, { asset: string; rect: [number, number, number, number] }>; terrainThemes: Record<string, TerrainTheme> }
+interface Pack { sceneFeet: Record<string,number>; scenePivots: Record<string,number>; files: Record<string, { file: string }>; sprites: Record<string, { asset: string; rect: [number, number, number, number] }>; terrainThemes: Record<string, TerrainTheme> }
 let pack: Pack | null = null
 let pending: Promise<void> | null = null
 const images = new Map<string, HTMLImageElement>()
@@ -37,10 +37,16 @@ export function alpineSprite(ctx: CanvasRenderingContext2D, name: string, x: num
   } else ctx.drawImage(image,...sprite.rect,x,y,w,h)
   return true
 }
+export function alpineHero(ctx:CanvasRenderingContext2D,pose:string) {
+  const r=pack?.sprites[pose]?.rect;if(!r)return
+  const unit=57.344/r[2],feet=pack?.sceneFeet[pose]??(pose.includes('torch')||pose.includes('climb')||pose.includes('hammer')?494:484),pivot=pack?.scenePivots[pose]??r[2]/2
+  alpineSprite(ctx,pose,-pivot*unit,-feet*unit,r[2]*unit,r[3]*unit)
+}
 const art: TerrainArt = { sprite: alpineSprite, source: name => pack?.sprites[name]?.rect, theme: name => pack?.terrainThemes[name] }
 export const alpineMaterial = (level: LevelDocumentV2) => level.themeId === 'alpine-rain' ? 'wet-rock' : level.themeId === 'alpine-cliff' ? 'ice-rock' : 'snow-rock'
 export function drawAlpineTerrain(ctx: CanvasRenderingContext2D, level: LevelDocumentV2, view: {left:number;top:number;right:number;bottom:number}) {
   drawGouacheTerrain(ctx,level,alpineMaterial(level),view,art)
+  const snow=pack?.terrainThemes['snow-slope'];if(snow)alpineSnowSlopes(ctx,level,view,(c,v)=>drawGouacheFill(c,snow,v,art))
 }
 export function alpineEntity(ctx: CanvasRenderingContext2D, e: LevelEntity, state?: MechanismState, alpine?: DesktopState['alpine'], rainy = false, level?: LevelDocumentV2): boolean {
   const x=e.x*32,y=e.y*32,w=e.width*32,h=e.height*32
@@ -79,7 +85,7 @@ export function alpineEntity(ctx: CanvasRenderingContext2D, e: LevelEntity, stat
 }
 
 export function alpineOutcrops(ctx: CanvasRenderingContext2D, level: LevelDocumentV2, view: {left:number;top:number;right:number;bottom:number}) {
-  if(pack)alpineMountainRoots(ctx,level,view,alpineSprite,alpineRockFill)
+  if(pack)alpineMountainRoots(ctx,level,view,alpineRockFill)
 }
 export function alpineRockFill(ctx:CanvasRenderingContext2D,view:{left:number;top:number;right:number;bottom:number}) {
   const config=pack?.terrainThemes['ice-rock'];if(config)drawGouacheFill(ctx,config,view,art)

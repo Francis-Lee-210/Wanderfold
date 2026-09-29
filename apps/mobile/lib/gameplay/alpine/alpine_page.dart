@@ -241,11 +241,6 @@ class _AlpinePageState extends State<AlpinePage>
       return controller.capture.soundPreparationHint ??
           'Stay quiet while sound calibrates.';
     }
-    if (alpine?.storm != null && alpine?.climbing == true) {
-      return alpine!.resisting
-          ? 'Hold Up to climb. Keep your voice steady; brief breathing pauses are safe.'
-          : 'The gust is pushing you down. Sustain your voice, then hold Up to climb.';
-    }
     if (alpine?.climbing == true) {
       return alpine!.anchorId == null
           ? 'Up / Down to climb. A short sound beside a piton secures your rope.'
@@ -256,8 +251,8 @@ class _AlpinePageState extends State<AlpinePage>
     }
     if (alpine?.storm != null) {
       return alpine!.resisting
-          ? 'Your voice is holding the wind. Brief breathing pauses are safe.'
-          : 'Keep your voice steady to resist the wind.';
+          ? 'Keep walking uphill. Your voice resists the wind; brief breathing pauses are safe.'
+          : 'On this snow slope, keep your voice steady to resist sliding downhill.';
     }
     if (r.world.nearbyStations.isNotEmpty) {
       final bridge = r.world.mechanisms!.view(r.world.nearbyStations.first);
@@ -661,7 +656,7 @@ class _AlpinePageState extends State<AlpinePage>
               ],
               if (menu == _Menu.help) ...[
                 const Text(
-                  'Keep quiet during microphone calibration. Short sounds light the torch and set a nearby piton. In a blizzard, maintain a comfortable voice; brief pauses let you breathe. Up/Down climbs, while sound never moves you. Jump releases the wall.',
+                  'Keep quiet during microphone calibration. Short sounds light the torch and set a nearby piton. On the exposed snow slope, maintain a comfortable voice; brief pauses let you breathe. Wind resistance ends when jumping or climbing. Up/Down climbs walls, while sound never moves you. Jump releases the wall.',
                 ),
                 Text(controller.capture.status),
                 if (controller.capture.author)

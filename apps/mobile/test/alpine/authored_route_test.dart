@@ -41,9 +41,16 @@ void main() {
         final p = world.player,
             feet = p.y + world.playerTuning.playerHalfHeight;
         if (p.grounded &&
-            (feet - (points[target]['feet'] as num)).abs() < 2 &&
+            ((feet - (points[target]['feet'] as num)).abs() < 2 ||
+                target + 1 < points.length &&
+                    points[target + 1]['kind'] == 'slope' &&
+                    world.alpine!.slopeUnder(p, world.playerTuning) != null) &&
             (p.x - (points[target]['x'] as num)).abs() <
-                (points[target]['kind'] == 'wall' ? 100 : 18) &&
+                (points[target]['kind'] == 'wall' ||
+                        target + 1 < points.length &&
+                            points[target + 1]['kind'] == 'slope'
+                    ? 100
+                    : 18) &&
             target < points.length - 1) {
           target++;
         }
@@ -96,6 +103,7 @@ void main() {
             .isEmpty;
         final launch =
             p.grounded &&
+            next['kind'] != 'slope' &&
             (higher || gap) &&
             (gap || dx.abs() < 104) &&
             p.velocityX * dx.sign >= 100 &&

@@ -62,6 +62,27 @@ class AlpineMechanics {
     return null;
   }
 
+  /// Contact with an authored slope, independent of its decorative theme.
+  LevelEntity? slopeUnder(PlayerKinematicState player, GameTuning tuning) {
+    if (!player.grounded || climbing || ropeTaut) return null;
+    for (final e in level.entities) {
+      if (e.kind != ComponentKind.slope) continue;
+      final left = e.x * 32.0, right = (e.x + e.width) * 32.0;
+      if (player.x + tuning.playerHalfWidth < left ||
+          player.x - tuning.playerHalfWidth > right) {
+        continue;
+      }
+      final edge = e.flag('risesRight')
+          ? tuning.playerHalfWidth
+          : -tuning.playerHalfWidth;
+      final t = ((player.x + edge - left) / (right - left)).clamp(0.0, 1.0);
+      final surface =
+          (e.y + e.height * (e.flag('risesRight') ? 1 - t : t)) * 32;
+      if ((player.y + tuning.playerHalfHeight - surface).abs() < 6) return e;
+    }
+    return null;
+  }
+
   bool ownsSoundPulse(
     PlayerKinematicState player,
     double climbIntent,
@@ -71,7 +92,8 @@ class AlpineMechanics {
     final body = player.hitbox(tuning);
     return entities.any(
       (e) =>
-          (e.kind == ComponentKind.blizzard ||
+          (e.kind == ComponentKind.blizzard &&
+                  slopeUnder(player, tuning) != null ||
               e.kind == ComponentKind.climbWall && climbIntent != 0) &&
           cavernBounds(e).overlaps(body),
     );
@@ -106,7 +128,16 @@ class AlpineMechanics {
     hammerSeconds = math.max(0, hammerSeconds - tuning.fixedStep);
     storm = null;
     for (final e in entities) {
-      if (e.kind == ComponentKind.blizzard && cavernBounds(e).overlaps(body)) {
+      if (e.kind == ComponentKind.blizzard &&
+          !input.jumpPressed &&
+          slopeUnder(player, tuning) != null &&
+          !entities.any(
+            (candidate) =>
+                candidate.kind == ComponentKind.climbWall &&
+                climbIntent != 0 &&
+                cavernBounds(candidate).overlaps(body),
+          ) &&
+          cavernBounds(e).overlaps(body)) {
         storm = e;
         final sound = world.usable(
           ChannelSource.audioLevel,
@@ -250,11 +281,7 @@ class AlpineMechanics {
     }
     if (wall != null) {
       final bounds = cavernBounds(wall!);
-      // Wind on a climbing face pushes down the ascent. Voice resists the
-      // gust; Up remains the movement input and silence cannot auto-climb.
-      final intent = storm != null && !resisting
-          ? math.max(.65, climbIntent)
-          : climbIntent.clamp(-1.0, 1.0);
+      final intent = climbIntent.clamp(-1.0, 1.0);
       final dy = intent * wall!.integer('speed') * tuning.fixedStep;
       final candidate = before.copyWith(
         x: before.x.clamp(
@@ -343,6 +370,13 @@ class AlpineMechanics {
         ropeTaut = true;
         _fallTop = null;
       }
+    }
+    if (storm != null &&
+        (slopeUnder(moved, tuning) == null ||
+            !cavernBounds(storm!).overlaps(moved.hitbox(tuning)))) {
+      storm = null;
+      resisting = false;
+      _breath = 0;
     }
     return moved;
   }
