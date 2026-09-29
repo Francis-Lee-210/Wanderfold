@@ -1,0 +1,61 @@
+
+> @journalocracy/contracts@0.0.0 test
+> npm run build && node --test test/*.test.mjs && node scripts/generate-v2-fixtures.mjs --check && node scripts/generate-public-play-fixtures.mjs --check
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+✔ compass bridge is additive, canonical, and requires explicit runtime support (43.750708ms)
+✔ compass authors choose cardinals and bounded forgiving holds, reserving the whole disc (51.23625ms)
+✔ folding bridge additive fixture has canonical identity and an explicit runtime gate (37.56325ms)
+✔ both hinge directions reserve the full sweep against terrain, occupants and map edges (49.321875ms)
+✔ folding length, direction, alignment and source reject unsupported values (16.507916ms)
+✔ compiled contracts package can be imported (6.955542ms)
+✔ published cross-client fixtures keep their canonical bytes, hashes and rejection reasons (12.180583ms)
+✔ V1 keeps the historical room dimensions, terrain and playable spawn/goal contract (0.479041ms)
+✔ V1 rejects extensions, unknown fields, missing goals, bounds and ambiguous occupancy (13.820833ms)
+✔ canonical serialization sorts UTF-16 keys recursively and preserves array order (0.240167ms)
+✔ V1 bounds serialized input and rejects non-JSON values before traversing structure (2.717459ms)
+✔ canonical serialization refuses lossy, malformed or non-JSON input (0.740541ms)
+✔ SHA256 is independent of property insertion order and changes with level content (16.734ms)
+✔ the full catalogue fixture keeps its shared canonical identity (34.403458ms)
+✔ every component has a valid example and a rejected parameter or footprint example (147.485417ms)
+✔ V1 migration preserves the source, tile semantics and directional objects (2.106334ms)
+✔ incomplete drafts remain saveable while playable and runtime gates fail closed (2.378417ms)
+✔ tall spikes have a distinct hash and require explicit version support without changing legacy maps (123.167916ms)
+✔ full-circle bridges add version 2 without changing historical snapshot identity (30.050208ms)
+✔ multi-cell occupancy, terrain overlap and blocked rail tracks are validated (5.822792ms)
+✔ quiet crystal is additive and a previous runtime rejects it despite matching rules (4.77675ms)
+✔ links reject cycles, incompatible ports, ambiguous inputs and excessive fan-out (11.497667ms)
+✔ signal evaluation respects dependencies and survives authoring-array reordering (0.858208ms)
+✔ dimension, entity, channel, link, track and byte limits are enforced at boundaries (11.607208ms)
+✔ malformed JSON and references yield issues rather than throwing incidental errors (27.519458ms)
+✔ run replay retains its distinct movement and derived-world provenance (1.052916ms)
+✔ shared mobile envelopes and reports keep the same V1/V2 protocol meaning (27.952292ms)
+✔ QR links accept only the Swaybound capability format and cannot redirect API traffic (0.614833ms)
+✔ legacy snapshot envelopes remain valid while tall spikes cannot reuse their content hash (61.394083ms)
+✔ playtest results retain actual input origins while rejecting media, unknown fields and invalid bounds (0.5515ms)
+✔ download verifies exact document hash, metadata, support and expiry before exposing a playable snapshot (47.55975ms)
+✔ public V1/V2 grants retain a distinct publication identity and canonical completion (51.892625ms)
+✔ public metadata rejects private account information and unapproved/impossible fields (5.362833ms)
+✔ download checks content, channel declarations and runtime support before public play (30.505458ms)
+✔ a start acknowledgement cannot replace the chosen version or extend a result lifetime (49.077166ms)
+✔ public completions retain provenance and reject media, mutable ownership and non-claimed receipts (1.551708ms)
+✔ published schemas compile in strict 2020-12 mode and accept their fixtures (247.007125ms)
+✔ published catalogue matches immutable runtime-neutral definitions and stable visual IDs (0.969042ms)
+✔ travelling fixture mutations retain explicit cross-client rejection codes (70.344167ms)
+✔ travelling vehicles and prism bridge are additive and require compiled support (25.206375ms)
+✔ new vehicles enforce their channel, size and speed contracts (39.325041ms)
+✔ new tracks are monotonic in either direction and do not change legacy track acceptance (22.750125ms)
+✔ prism bridge reserves three rows and has a fixed permanent-success contract (16.455625ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 478.1915
+V2 generated artifacts match.
+Public play V1/V2 fixtures match their canonical envelopes.

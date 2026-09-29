@@ -17,6 +17,29 @@ class LevelCheckpoint {
       throw const FormatException('Checkpoint is too large.');
     }
     final row = checkpointMap(jsonDecode(encoded));
+    if (row['version'] == 2) {
+      if (row.length != 10 ||
+          row['rules'] != 'swaybound-1/section-checkpoint-1' ||
+          row['contentHash'] is! String ||
+          !RegExp(r'^[a-f0-9]{64}$').hasMatch(row['contentHash'] as String)) {
+        throw const FormatException('Unsupported section checkpoint.');
+      }
+      checkpointInt(row['section'], 0, 47);
+      checkpointInt(row['ticks'], 0, 72576000);
+      checkpointInt(row['attempts'], 1, 999999);
+      checkpointInt(row['deaths'], 0, 999999);
+      if (row['local'] != null &&
+          LevelCheckpoint.decode(row['local']).sectioned) {
+        throw const FormatException('Nested stage checkpoint.');
+      }
+      if (row['scenicMark'] != null) checkpointInt(row['scenicMark'], 0, 3);
+      if (row['inputModes'] is! List ||
+          (row['inputModes'] as List).any((e) => e is! String)) {
+        throw const FormatException('Invalid stage input modes.');
+      }
+      RunInputUsage.fromModes((row['inputModes'] as List).cast<String>());
+      return LevelCheckpoint._(row);
+    }
     if (row.length != 10 ||
         row['version'] != formatVersion ||
         row['rules'] != rulesVersion ||
@@ -50,6 +73,12 @@ class LevelCheckpoint {
     RunInputUsage.fromModes(modes.cast<String>());
     return LevelCheckpoint._(row);
   }
+
+  bool get sectioned => _data['version'] == 2;
+  int get section => _data['section'] as int;
+  int? get scenicMark => _data['scenicMark'] as int?;
+  LevelCheckpoint? get local =>
+      _data['local'] == null ? null : LevelCheckpoint.decode(_data['local']);
 
   String get contentHash => _data['contentHash'] as String;
   int get checkpoint => _data['checkpoint'] as int;

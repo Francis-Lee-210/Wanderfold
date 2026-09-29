@@ -1,0 +1,36 @@
+中文模板（使用时替换所有占位内容）
+为 Swaybound 第五章第一关“萤光洞窟”制作 {{单一资产/状态/场景}}。
+当前状态：{{用户已确认 / 候选探索}}。
+参考图片 1：{{图片路径和版本}}，作用为 {{风格 / 身份 / 材质 / 构图 / 编辑目标}}。
+参考图片 2：{{图片路径和版本}}，作用为 {{明确作用}}。
+统一媒介：二维侧视手绘不透明水粉绘本，大色块、细纸纹、自然边缘，
+克制的水彩晕染，无粗黑描边；布木岩为哑光，湿石仅少量窄高光。
+保持母版的形体、比例、笔触尺度和远近细节关系。
+洞外暖绿奶白，洞内深靛与冷青；头灯是有限暖光，光群是更宽的冷光。
+当前对象：{{造型、姿态、状态、锚点需求、画面大小与功能}}。
+输出：{{概念图或生产分层素材；明确画幅、留白、背景或真实透明需求}}。
+必须保留：{{身份、衣服、脚底基线、材质或相邻结构}}。
+只改变：{{本次变化}}。
+避免：写实照片、3D 光泽、像素风、矢量纸片、霓虹全屏光、任意文字与水印。
+游戏平面侧视；可交互轮廓清楚；不把视觉装饰写成新机制。
+生成后对照母版检查，不能仅凭提示词宣称一致。
+用户未选定前不得写“已确认母版”。
+
+English template (replace every placeholder)
+Create {{one asset/state/scene}} for Swaybound chapter 5-1, Glowworm Cavern.
+Status: {{user-approved / provisional exploration}}.
+Reference image 1: {{path and version}}, role: {{style / identity / material / composition / edit target}}.
+Reference image 2: {{path and version}}, role: {{explicit role}}.
+Medium: 2D side-on hand-painted opaque gouache storybook; broad shapes, fine paper grain,
+natural edges, restrained watercolor bleeding, no heavy black contour lines.
+Cloth, timber and stone are matte; wet rock uses sparse narrow highlights.
+Keep master proportions, brush scale and near/far detail hierarchy.
+Warm green/cream outdoors; indigo/cool teal caves; limited warm headlamp versus wider cool swarm.
+Subject: {{form, pose, state, anchor needs, scale and visual function}}.
+Output: {{concept or production layers; framing, margins, background or genuine alpha requirements}}.
+Preserve: {{identity, costume, feet baseline, materials or neighboring structures}}.
+Change only: {{requested difference}}.
+Avoid photography, glossy 3D, pixel art, vector cutouts, full-screen neon, arbitrary text and watermarks.
+Keep gameplay side-on and interactive silhouettes clear. Do not invent behaviour from decoration.
+Inspect outputs against actual references; prompt consistency alone is not proof.
+Do not call a master approved before the user selects it.

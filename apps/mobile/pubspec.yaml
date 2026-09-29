@@ -68,6 +68,7 @@ flutter:
   uses-material-design: true
 
   assets:
+    - assets/art/glowworm/
     - assets/audio/
     - assets/replays/
     - assets/levels/

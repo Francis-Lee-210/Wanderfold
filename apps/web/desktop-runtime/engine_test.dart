@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import '../../mobile/lib/gameplay/input/equivalent_world_input.dart';
+import '../../mobile/lib/gameplay/glowworm/cavern_mechanics.dart';
 import '../../mobile/lib/gameplay/movement/player_input_frame.dart';
 import '../../mobile/lib/gameplay/world/compass_bridge.dart';
 import '../../mobile/lib/gameplay/world/level_simulation.dart';
@@ -281,7 +282,42 @@ void main() {
     stdout.writeln('  ${levels.length} authored maps executed');
   });
 
+  test('cavern live tilt and sound share Mobile state and pause clears both', () {
+    final text = File.fromUri(Platform.script.resolve('../../mobile/test/fixtures/glowworm-sections-v1/glowworm-14.v2.json')).readAsStringSync();
+    final document = LevelDocumentV2.parse(jsonDecode(text));
+    final desktop = DesktopPlaytestEngine(document), mobile = LevelSimulation.fromV2(document);
+    // Begin in the revised approach to the low arch, with deliberate neutral
+    // input before the slide gesture (the old x=81 is now the section exit).
+    desktop.simulation.placeAtSafeSupport(x: 26 * 32.0, feet: 768);
+    mobile.placeAtSafeSupport(x: 26 * 32.0, feet: 768);
+    final input = EquivalentWorldInput(document.channels.map((c) => c.source));
+    for (final source in [ChannelSource.tiltX, ChannelSource.audioPulse]) {
+      input.setEnabled(source, true);
+      desktop.invoke({'type':'input','source':source.name,'enabled':true});
+    }
+    for (var tick = 0; tick < 100; tick++) {
+      if (tick == 18) {
+        input.setValue(ChannelSource.tiltX, 800);
+        desktop.invoke({'type':'input','source':'tiltX','value':800});
+      }
+      if (tick == 40) {
+        input.pulse(ChannelSource.audioPulse);
+        desktop.invoke({'type':'input','source':'audioPulse','pulse':true});
+      }
+      const intent = PlayerInputFrame(horizontal:1);
+      desktop.invoke({'type':'step','movement':movement(intent)});
+      mobile.step(intent,worldInput:input.takeFrame(mobile.ticks+1));
+      sameRuntime(desktop,mobile);
+      equal(desktop.simulation.cavern!.lampSeconds,mobile.cavern!.lampSeconds,'Same light clock');
+    }
+    check(mobile.cavern!.sliding && mobile.cavern!.lampSeconds > 5,'Sound remains active while sliding');
+    check(mobile.deaths == 0,'Slide clears silk and low arch');
+    desktop.invoke({'type':'pause','paused':true});
+    check((desktop.snapshot()['inputs'] as List).every((row) => row['enabled'] == false),'Pause clears equivalent input');
+  });
+
   for (final kind in ComponentKind.values) {
+    if (cavernKinds.contains(kind)) continue;
     if ([
       ComponentKind.playerSpawn,
       ComponentKind.goal,

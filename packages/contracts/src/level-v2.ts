@@ -6,7 +6,7 @@ import type { GridPoint, TerrainKind, ValidationIssue } from './level-v1.js';
 
 export const V2_LIMITS = { minWidth: 16, maxWidth: 128, minHeight: 12, maxHeight: 64, entities: 256, channels: 32, links: 512, fanOut: 8, trackPoints: 8, bytes: 524288 } as const;
 export const RULES_VERSION = 'swaybound-1';
-export const ASSET_PACKS = ['paper-theatre-v1', 'pixel-ruins-v1'] as const;
+export const ASSET_PACKS = ['paper-theatre-v1', 'pixel-ruins-v1', 'glowworm-gouache-v1'] as const;
 export const DECORATION_KINDS = ['none', 'grass', 'fan', 'cloud', 'gear', 'star'] as const;
 export type DecorationKind = typeof DECORATION_KINDS[number];
 export interface GridRect extends GridPoint { readonly width: number; readonly height: number }
@@ -42,6 +42,12 @@ const owns = (value: object, key: unknown): key is string => typeof key === 'str
 
 /** Drafts may omit spawn/goal, but never contain corrupt entities or references. */
 export function validateLevelV2(value: unknown, mode: ValidationMode = 'draft'): readonly ValidationIssue[] {
+  return validateWithLimits(value, mode);
+}
+
+// Explicit trusted caller, never selected from a submitted document's fields.
+function validateWithLimits(value: unknown, mode: ValidationMode, officialGlowworm = false): readonly ValidationIssue[] {
+  const limits = officialGlowworm ? { ...V2_LIMITS, maxWidth: 512, maxHeight: 48, entities: 128, bytes: 786432 } : V2_LIMITS;
   const issues: ValidationIssue[] = [];
   const issue = (path: string, code: string, message: string) => issues.push({ path, code, message });
   const exact = (value: Record<string, unknown>, keys: readonly string[], path: string) => {
@@ -49,8 +55,9 @@ export function validateLevelV2(value: unknown, mode: ValidationMode = 'draft'):
     for (const key of keys) if (!Object.hasOwn(value, key)) issue(`${path}.${key}`, 'REQUIRED', 'Required field');
   };
   if (!record(value)) return [{ path: '$', code: 'TYPE', message: 'Expected level object' }];
+  if (officialGlowworm && value.assetPackId !== 'glowworm-gouache-v1') return [{ path: '$.assetPackId', code: 'ASSET_PACK', message: 'Official Glowworm region required' }];
   try {
-    if (new TextEncoder().encode(canonicalJson(value)).length > V2_LIMITS.bytes) return [{ path: '$', code: 'DOCUMENT_SIZE', message: `Maximum ${V2_LIMITS.bytes} UTF-8 bytes` }];
+    if (new TextEncoder().encode(canonicalJson(value)).length > limits.bytes) return [{ path: '$', code: 'DOCUMENT_SIZE', message: `Maximum ${limits.bytes} UTF-8 bytes` }];
   } catch {
     return [{ path: '$', code: 'JSON_DATA', message: 'Expected finite, acyclic Unicode JSON data' }];
   }
@@ -62,8 +69,8 @@ export function validateLevelV2(value: unknown, mode: ValidationMode = 'draft'):
   if (!record(value.dimensions)) { issue('$.dimensions', 'DIMENSIONS', 'Expected dimensions'); return issues; }
   exact(value.dimensions, ['width', 'height', 'tileSize'], '$.dimensions');
   const { width, height, tileSize } = value.dimensions;
-  if (!integer(width, V2_LIMITS.minWidth, V2_LIMITS.maxWidth) || !integer(height, V2_LIMITS.minHeight, V2_LIMITS.maxHeight) || tileSize !== 32) {
-    issue('$.dimensions', 'DIMENSIONS', 'Expected integer dimensions 16–128 × 12–64 and tileSize 32'); return issues;
+  if (!integer(width, limits.minWidth, limits.maxWidth) || !integer(height, limits.minHeight, limits.maxHeight) || tileSize !== 32) {
+    issue('$.dimensions', 'DIMENSIONS', `Expected integer dimensions 16–${limits.maxWidth} × 12–${limits.maxHeight} and tileSize 32`); return issues;
   }
   const cells = width * height;
   const terrain = value.terrain;
@@ -105,7 +112,7 @@ export function validateLevelV2(value: unknown, mode: ValidationMode = 'draft'):
   const occupied = new Map<string, string>();
   let spawns = 0;
   let goals = 0;
-  for (const [index, entity] of boundedArray(value.entities, V2_LIMITS.entities, '$.entities').entries()) {
+  for (const [index, entity] of boundedArray(value.entities, limits.entities, '$.entities').entries()) {
     const path = `$.entities[${index}]`;
     if (!record(entity)) { issue(path, 'TYPE', 'Expected entity'); continue; }
     exact(entity, ['id', 'kind', 'definitionVersion', 'x', 'y', 'width', 'height', 'rotation', 'parameters', 'binding', 'activation', 'track'], path);
@@ -247,6 +254,13 @@ export function validateLevelV2(value: unknown, mode: ValidationMode = 'draft'):
 
 export function parseLevelV2(value: unknown, mode: ValidationMode = 'draft'): LevelDocumentV2 {
   const issues = validateLevelV2(value, mode);
+  if (issues.length) throw new LevelValidationError(issues);
+  return structuredClone(value) as LevelDocumentV2;
+}
+
+/** Offline stage authoring only; public snapshots retain ordinary V2 limits. */
+export function parseOfficialGlowwormRegion(value: unknown): LevelDocumentV2 {
+  const issues = validateWithLimits(value, 'playable', true);
   if (issues.length) throw new LevelValidationError(issues);
   return structuredClone(value) as LevelDocumentV2;
 }

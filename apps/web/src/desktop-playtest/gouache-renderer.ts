@@ -1,0 +1,65 @@
+import type { LevelDocumentV2 } from '@journalocracy/contracts'
+import { gouacheEntity, gouacheSprite, loadGouachePack } from '../art/gouache-pack'
+import type { DesktopState } from './types'
+import { drawGouacheTerrain } from '../art/gouache-terrain'
+let loading = false
+let lightLayer: HTMLCanvasElement | null = null
+export function renderGouacheRuntime(ctx: CanvasRenderingContext2D, size: {width: number; height: number}, level: LevelDocumentV2, state: DesktopState) {
+  if (!loading) { loading = true; void loadGouachePack().catch(() => { loading = false }) }
+  const scale=size.width/800, height=size.height/scale
+  const cameraX=Math.max(0,Math.min(level.dimensions.width*32-800,state.player.x-280))
+  const cameraY=Math.max(0,Math.min(level.dimensions.height*32-height,state.player.y-height*.63))
+  const cave=level.entities.some(e=>e.kind==='headlamp')
+  ctx.save();ctx.clearRect(0,0,size.width,size.height);ctx.scale(scale,scale)
+  ctx.fillStyle=cave?'#101b2d':'#718791';ctx.fillRect(0,0,800,height)
+  gouacheSprite(ctx,cave?'cave-background':'pasture-background',0,0,800,height)
+  ctx.translate(-cameraX,-cameraY)
+  drawGouacheTerrain(ctx,level,cave?'limestone':'pasture',{left:cameraX,top:cameraY,right:cameraX+800,bottom:cameraY+height})
+  for(const e of level.entities) {
+    if(e.x*32>cameraX+1050||(e.x+e.width)*32<cameraX-250||e.kind==='playerSpawn'||e.kind==='slope')continue
+    if(e.kind==='lightSwarm'&&state.cavern)continue
+    if(e.kind==='crumblingLedge'&&(state.cavern?.cracks[e.id]??0)>=1)continue
+    gouacheEntity(ctx,e,state.mechanisms.find(v=>v.id===e.id))
+  }
+  const c=state.cavern
+  for(const swarm of c?.swarms??[]) {
+    for(let i=0;i<9;i++) {ctx.fillStyle='#d4f3db';ctx.beginPath();ctx.arc(swarm.x+Math.sin(i*2.1+state.elapsedSeconds)*14,swarm.y+Math.cos(i*1.7+state.elapsedSeconds*.6)*12,2,0,Math.PI*2);ctx.fill()}
+  }
+  const frame=c?.sliding?9:!state.player.grounded?(state.player.velocityY<0?5:6):Math.abs(state.player.velocityX)>5?1+Math.floor(state.elapsedSeconds*9)%4:0
+  ctx.save();ctx.translate(state.player.x,state.player.y+(c?.sliding?8:14));ctx.scale(c?.facing??1,1)
+  gouacheSprite(ctx,`hero-${frame}`,-18,c?.sliding?-24:-42,36,c?.sliding?24:42);ctx.restore()
+  if(cave&&c) {
+    // Subtract each source on a separate layer: overlapping lights form a union.
+    lightLayer ??= document.createElement('canvas')
+    lightLayer.width=800;lightLayer.height=Math.ceil(height)
+    const light=lightLayer.getContext('2d')!
+    light.translate(-cameraX,-cameraY);light.fillStyle='#101b2df5';light.fillRect(cameraX,cameraY,800,height)
+    light.globalCompositeOperation='destination-out'
+
+    function hole(x:number,y:number,radius:number,direction?:number) {
+      const mask=new Path2D()
+      const full=direction===undefined,count=full?64:32,start=full?0:direction!-.42,extent=full?Math.PI*2:.84
+      if(!full)mask.moveTo(x,y)
+      for(let i=0;i<=count;i++) {
+        const a=start+extent*i/count,dx=Math.cos(a),dy=Math.sin(a);let d=12
+        for(;d<radius;d+=12){
+          const px=x+dx*d,py=y+dy*d,gx=Math.floor(px/32),gy=Math.floor(py/32)
+          if(gx<0||gy<0||gx>=level.dimensions.width||gy>=level.dimensions.height||level.terrain[gy*level.dimensions.width+gx]==='solid'||level.entities.some(e=>e.kind==='lowArch'&&px>=e.x*32&&px<(e.x+e.width)*32&&py>=e.y*32&&py<(e.y+e.height)*32-20))break
+        }
+        const px=x+dx*Math.min(d,radius),py=y+dy*Math.min(d,radius)
+        if(i===0&&full)mask.moveTo(px,py);else mask.lineTo(px,py)
+      }mask.closePath()
+      light.save();light.clip(mask)
+      const gradient=light.createRadialGradient(x,y,0,x,y,radius)
+      gradient.addColorStop(0,'#fff');gradient.addColorStop(.6,'#ffffffcc');gradient.addColorStop(1,'#ffffff00')
+      light.fillStyle=gradient;light.beginPath();light.arc(x,y,radius,0,Math.PI*2);light.fill();light.restore()
+
+    }
+    hole(state.player.x,state.player.y,34)
+    if(c.lampSeconds>0)hole(state.player.x,state.player.y-18,c.lampRadius,c.facing===1?0:Math.PI)
+    for(const s of c.swarms)hole(s.x,s.y,s.remaining>0?s.radius:50)
+    for(const e of level.entities)if(e.kind==='fixedLamp'||e.kind==='checkpoint')hole((e.x+.5)*32,e.y*32-12,Number(e.parameters.radius??200))
+    ctx.drawImage(lightLayer,cameraX,cameraY,800,height)
+  }
+  ctx.restore()
+}

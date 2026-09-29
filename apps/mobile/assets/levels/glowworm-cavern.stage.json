@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 2,
+  "id": "glowworm-cavern",
+  "rulesVersion": "swaybound-1/cavern-1",
+  "assetPackId": "glowworm-gouache-v1",
+  "title": "5-1 · Glowworm Cavern",
+  "scenicSeconds": 105,
+  "sections": [
+    {
+      "id": "outside",
+      "asset": "glowworm-outside.region.json",
+      "hash": "d10aaf6516f4e79c4d408351a5ef3d780c0e1d1b17cba538fea3feffb77acd30",
+      "zone": "pasture",
+      "label": "Outside the cave",
+      "hint": "Climb from the sheep trail to the ridge. At gold arrows, hold neutral, then tilt right to slide. Lower the folding bridge; turn away from north then return to lock the compass crossing.",
+      "checkpoint": 1
+    },
+    {
+      "id": "entrance",
+      "asset": "glowworm-entrance.region.json",
+      "hash": "535e3d530aec461652f5b889221e0159cd0a66a0a453416e2a2cb9e7d5276f0a",
+      "zone": "entrance",
+      "label": "The cave entrance",
+      "hint": "Calibrate quietly at the lantern, then make short sounds for light. Small fixed glowworms mark the roof; the larger guiding swarm flies ahead. Walk under silk, slide below hanging stone, and cross cracking ledges promptly.",
+      "checkpoint": 2
+    },
+    {
+      "id": "depths",
+      "asset": "glowworm-depths.region.json",
+      "hash": "62a16f1ddaa26c2e3252da7dd8d7b1495c0400e760a196856a195c89827ac57e",
+      "zone": "colony",
+      "label": "The cave depths",
+      "hint": "Combine light, slide passages and short jumps. On the mirror mark, rotate like a steering wheel to align the beam; let the wooden bridge extend before crossing. Rest at the lantern before the final sequence.",
+      "checkpoint": 4
+    },
+    {
+      "id": "river",
+      "asset": "glowworm-river.region.json",
+      "hash": "8f2991e9c6fd94e8443cd7f099ff17407d008b4a64979e0dad725841e2719be4",
+      "zone": "ferry",
+      "label": "The underground river",
+      "hint": "Walk onto the ferry and tilt gently right. Stop beside the waiting guide. Once he takes over, enjoy the cave; after arrival, walk right onto the shore.",
+      "checkpoint": 6
+    }
+  ]
+}

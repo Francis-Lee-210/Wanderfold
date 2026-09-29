@@ -20,6 +20,8 @@ export interface RiddenTransport {
   enabled: boolean; value: number
 }
 export interface DesktopState {
+  cavern?: { sliding: boolean; facing: number; lampSeconds: number; lampRadius: number;
+    cracks: Record<string, number>; swarms: {x: number; y: number; radius: number; remaining: number}[] } | null
   phase: 'playing' | 'respawning' | 'completed'
   paused: boolean; tick: number; fixedStep: number; elapsedSeconds: number
   attempts: number; deaths: number

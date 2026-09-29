@@ -9,6 +9,7 @@ import { contains, gridLine, gridRectangle, rectangleCells } from '../core/grid'
 import { fitViewport, gridPoint, zoomViewport } from './viewport'
 import type { SurfaceSize, Viewport } from './viewport'
 import { renderPaperMap } from './paper-renderer'
+import { loadGouachePack } from '../../art/gouache-pack'
 
 export type EditorTool = 'select' | 'brush' | 'line' | 'rectangle' | 'fill' | 'erase' | 'pan' | 'place' | 'paste' | 'activation'
 export interface Layers { grid: boolean; back: boolean; front: boolean; links: boolean; activation: boolean }
@@ -37,6 +38,13 @@ export function MapCanvas({ model, snapshot, tool, brush, component, clipboard, 
   const [dragLocal, setDragLocal] = useState<GridPoint | null>(null)
   const [gesture, setGesture] = useState<Gesture | null>(null)
   const active = useRef<Gesture | null>(null)
+  const [artRevision, setArtRevision] = useState(0)
+  useEffect(() => {
+    if (snapshot.document.assetPackId !== 'glowworm-gouache-v1') return
+    let alive = true
+    void loadGouachePack().then(() => { if (alive) setArtRevision(1) }).catch(() => { if (alive) report('Gouache artwork could not load. Reload to retry.') })
+    return () => { alive = false }
+  }, [snapshot.document.assetPackId, report])
   const dragRef = useRef(paletteDrag)
   useEffect(() => { dragRef.current = paletteDrag }, [paletteDrag])
   const view = resizePreview
@@ -142,7 +150,7 @@ export function MapCanvas({ model, snapshot, tool, brush, component, clipboard, 
       }
       ctx.restore()
     }
-  }, [size, view, snapshot, layers, hover, gesture, region, tool, component, resizePreview, paletteDrag, dragPoint, dragPreview, clickPreview])
+  }, [size, view, snapshot, layers, hover, gesture, region, tool, component, resizePreview, paletteDrag, dragPoint, dragPreview, clickPreview, artRevision])
   useEffect(() => {
     const node = canvas.current
     if (!node) return

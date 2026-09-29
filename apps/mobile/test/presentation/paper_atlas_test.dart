@@ -1,3 +1,5 @@
+import 'package:journalocracy_mobile/gameplay/glowworm/cavern_mechanics.dart';
+
 import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
@@ -24,7 +26,9 @@ void main() {
         'prismBridge',
       };
       for (final kind in ComponentKind.values) {
-        if (kind.name.startsWith('spike') || custom.contains(kind.name)) {
+        if (cavernKinds.contains(kind) ||
+            kind.name.startsWith('spike') ||
+            custom.contains(kind.name)) {
           continue;
         }
         expect(

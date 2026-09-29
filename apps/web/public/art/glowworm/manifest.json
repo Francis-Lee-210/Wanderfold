@@ -1,0 +1,932 @@
+{
+  "pack": "glowworm-gouache-v1",
+  "version": 1,
+  "generator": "OpenAI imagegen",
+  "references": "../p1/STYLE_BIBLE_v1.md",
+  "files": {
+    "hero-atlas-v1": {
+      "file": "hero-atlas-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "450a125a0492714d345e59ff288996e1852ff8a6c7b9ae03ccd25dbb5d1b7671"
+    },
+    "npc-atlas-v2": {
+      "file": "npc-atlas-v2.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "86e1cbe486dece70cecbfe63327bef33c7c70c1d726b0ea232ecd1cab7e19513"
+    },
+    "boat-atlas-v1": {
+      "file": "boat-atlas-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "64402c83118d5baf209b70dc273e6ede7e4179d21c7ae74bd0f7f0537d526399"
+    },
+    "terrain-atlas-v1": {
+      "file": "terrain-atlas-v1.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "c74f7232fd9fc824b5a594071c34602273a26d750c63aa17fb163c88d9333a54"
+    },
+    "mechanisms-atlas-v1": {
+      "file": "mechanisms-atlas-v1.png",
+      "width": 1671,
+      "height": 941,
+      "sha256": "3973554208d55d9104b13e679d8873e0579e4a6172b8662ee432dd3e1be29056"
+    },
+    "cave-props-atlas-v2": {
+      "file": "cave-props-atlas-v2.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "95a1bfd5fb9f88b4d7b5b22aa5868d1ed0f4a12a7806828f51ad57fbc53e0f69"
+    },
+    "pasture-background-v1": {
+      "file": "pasture-background-v1.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "edb42aeb0419a1874ba3c354894decaa70c2f70908c44dd3e338057fb03c5a0d"
+    },
+    "cave-background-v1": {
+      "file": "cave-background-v1.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "b1ef7f9f8fe38d2936a64bed406aaa4171b6a232fde08f25792e0fe733035766"
+    },
+    "hall-background-v1": {
+      "file": "hall-background-v1.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "14fc713312a96b458921c29ce5828d54cbe754e14eb330fb818cce1bc4ca21ac"
+    },
+    "corridor-background-v1": {
+      "file": "corridor-background-v1.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "92358af9d07d2ff90587cf03ea32ff34b298bc5336c437ce416f5a9a9e0f93ca"
+    },
+    "exit-background-v1": {
+      "file": "exit-background-v1.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "524bea43a6943897f04c7cc17a944233ba9e74462f4821b59b39c78cbedf035f"
+    },
+    "hero-walk-v2": {
+      "file": "hero-walk-v2.png",
+      "width": 2172,
+      "height": 724,
+      "sha256": "4f75d5a1327a3fb3b4a58c5c60c56a3e8f895863d35ba181a1616c282bbb912b"
+    },
+    "npc-motion-v3": {
+      "file": "npc-motion-v3.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "78e245c9edb1bc7195289ee57413d3a2ebbe425618bb0ace6f6fdf0a95d89945"
+    },
+    "npc-row-v3": {
+      "file": "npc-row-v3.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "74895043fa26b4bf49a834209b1bd0cbd8ad1cf812b2423eb2ddcc89631f9a83"
+    },
+    "boat-v2": {
+      "file": "boat-v2.png",
+      "width": 1983,
+      "height": 793,
+      "sha256": "4b0ce81a1760ea551c71f8de4f595e873b1efaf4b6f4e1ceca7aebc8b8f452c0"
+    },
+    "ceiling-pendant-v1": {
+      "file": "ceiling-pendant-v1.png",
+      "width": 1227,
+      "height": 1282,
+      "sha256": "7efa5974e69ea9dcbd9438c9111faa2d3bfb1a63a3c0c8c0c46dae59857c13c3"
+    },
+    "hero-walk-v4": {
+      "file": "hero-walk-v4.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "dd068ed0e39203086071a152a8cf000895fcab83df12b44b6e833ae95626ed2d"
+    },
+    "river-cove-v2": {
+      "file": "river-cove-v2.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "ad5b290add965b27eb6379650d7974027a72a06d969812c13843eeb4a7e958de"
+    },
+    "ceiling-variants-v1": {
+      "file": "ceiling-variants-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "1d1a71a825e2e1ab2bfc6eb7cd3d564f490d5be7baacf979c219651147f2f1cb"
+    },
+    "grass-surfaces-v3": {
+      "file": "grass-surfaces-v3.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "5d4cd29002d442b104a907c12e5bc6432340a727a617def99dece212f0a11d10"
+    }
+  },
+  "sprites": {
+    "hero-0": {
+      "asset": "hero-atlas-v1",
+      "rect": [
+        73,
+        28,
+        168,
+        291
+      ]
+    },
+    "hero-1": {
+      "asset": "hero-atlas-v1",
+      "rect": [
+        382,
+        28,
+        208,
+        291
+      ]
+    },
+    "hero-2": {
+      "asset": "hero-atlas-v1",
+      "rect": [
+        681,
+        37,
+        205,
+        284
+      ]
+    },
+    "hero-3": {
+      "asset": "hero-atlas-v1",
+      "rect": [
+        993,
+        44,
+        205,
+        274
+      ]
+    },
+    "hero-4": {
+      "asset": "hero-atlas-v1",
+      "rect": [
+        60,
+        347,
+        207,
+        281
+      ]
+    },
+    "hero-5": {
+      "asset": "hero-atlas-v1",
+      "rect": [
+        383,
+        330,
+        179,
+        256
+      ]
+    },
+    "hero-6": {
+      "asset": "hero-atlas-v1",
+      "rect": [
+        675,
+        365,
+        220,
+        265
+      ]
+    },
+    "hero-7": {
+      "asset": "hero-atlas-v1",
+      "rect": [
+        982,
+        464,
+        226,
+        162
+      ]
+    },
+    "hero-8": {
+      "asset": "hero-atlas-v1",
+      "rect": [
+        31,
+        723,
+        229,
+        179
+      ]
+    },
+    "hero-9": {
+      "asset": "hero-atlas-v1",
+      "rect": [
+        344,
+        750,
+        253,
+        153
+      ]
+    },
+    "hero-10": {
+      "asset": "hero-atlas-v1",
+      "rect": [
+        674,
+        714,
+        220,
+        187
+      ]
+    },
+    "hero-11": {
+      "asset": "hero-atlas-v1",
+      "rect": [
+        993,
+        657,
+        227,
+        249
+      ]
+    },
+    "hero-12": {
+      "asset": "hero-atlas-v1",
+      "rect": [
+        70,
+        930,
+        180,
+        283
+      ]
+    },
+    "hero-13": {
+      "asset": "hero-atlas-v1",
+      "rect": [
+        382,
+        930,
+        168,
+        283
+      ]
+    },
+    "hero-14": {
+      "asset": "hero-atlas-v1",
+      "rect": [
+        715,
+        937,
+        167,
+        276
+      ]
+    },
+    "hero-15": {
+      "asset": "hero-atlas-v1",
+      "rect": [
+        1016,
+        930,
+        182,
+        283
+      ]
+    },
+    "npc-0": {
+      "asset": "npc-atlas-v2",
+      "rect": [
+        65,
+        56,
+        211,
+        469
+      ]
+    },
+    "npc-1": {
+      "asset": "npc-atlas-v2",
+      "rect": [
+        440,
+        59,
+        278,
+        467
+      ]
+    },
+    "npc-2": {
+      "asset": "npc-atlas-v2",
+      "rect": [
+        839,
+        71,
+        249,
+        455
+      ]
+    },
+    "npc-3": {
+      "asset": "npc-atlas-v2",
+      "rect": [
+        1213,
+        68,
+        258,
+        456
+      ]
+    },
+    "npc-4": {
+      "asset": "npc-atlas-v2",
+      "rect": [
+        49,
+        594,
+        312,
+        379
+      ]
+    },
+    "npc-5": {
+      "asset": "npc-atlas-v2",
+      "rect": [
+        441,
+        599,
+        314,
+        374
+      ]
+    },
+    "npc-6": {
+      "asset": "npc-atlas-v2",
+      "rect": [
+        809,
+        600,
+        316,
+        374
+      ]
+    },
+    "npc-7": {
+      "asset": "npc-atlas-v2",
+      "rect": [
+        1213,
+        599,
+        296,
+        375
+      ]
+    },
+    "boat": {
+      "asset": "boat-v2",
+      "rect": [
+        52,
+        256,
+        1879,
+        289
+      ]
+    },
+    "hull": {
+      "asset": "boat-v2",
+      "rect": [
+        52,
+        395,
+        1879,
+        150
+      ]
+    },
+    "oar": {
+      "asset": "boat-atlas-v1",
+      "rect": [
+        50,
+        914,
+        552,
+        70
+      ]
+    },
+    "dock": {
+      "asset": "boat-atlas-v1",
+      "rect": [
+        679,
+        876,
+        522,
+        144
+      ]
+    },
+    "grass-top": {
+      "asset": "terrain-atlas-v1",
+      "rect": [
+        101,
+        116,
+        667,
+        302
+      ]
+    },
+    "cave-top": {
+      "asset": "terrain-atlas-v1",
+      "rect": [
+        911,
+        148,
+        663,
+        271
+      ]
+    },
+    "cave-fill": {
+      "asset": "terrain-atlas-v1",
+      "rect": [
+        129,
+        545,
+        575,
+        301
+      ]
+    },
+    "grass-fill": {
+      "asset": "terrain-atlas-v1",
+      "rect": [
+        893,
+        545,
+        671,
+        300
+      ]
+    },
+    "bridge": {
+      "asset": "mechanisms-atlas-v1",
+      "rect": [
+        50,
+        207,
+        459,
+        174
+      ]
+    },
+    "catch": {
+      "asset": "mechanisms-atlas-v1",
+      "rect": [
+        635,
+        229,
+        109,
+        119
+      ]
+    },
+    "ring": {
+      "asset": "mechanisms-atlas-v1",
+      "rect": [
+        844,
+        47,
+        425,
+        408
+      ]
+    },
+    "pointer": {
+      "asset": "mechanisms-atlas-v1",
+      "rect": [
+        1455,
+        115,
+        62,
+        299
+      ]
+    },
+    "lamp": {
+      "asset": "mechanisms-atlas-v1",
+      "rect": [
+        122,
+        493,
+        228,
+        395
+      ]
+    },
+    "mirror": {
+      "asset": "mechanisms-atlas-v1",
+      "rect": [
+        519,
+        504,
+        211,
+        380
+      ]
+    },
+    "receiver": {
+      "asset": "mechanisms-atlas-v1",
+      "rect": [
+        903,
+        556,
+        125,
+        330
+      ]
+    },
+    "cracked": {
+      "asset": "mechanisms-atlas-v1",
+      "rect": [
+        1166,
+        648,
+        461,
+        229
+      ]
+    },
+    "stalactite": {
+      "asset": "cave-props-atlas-v2",
+      "rect": [
+        54,
+        43,
+        494,
+        427
+      ]
+    },
+    "rock-mouth": {
+      "asset": "cave-props-atlas-v2",
+      "rect": [
+        548,
+        60,
+        543,
+        436
+      ]
+    },
+    "thread": {
+      "asset": "cave-props-atlas-v2",
+      "rect": [
+        1248,
+        57,
+        69,
+        417
+      ]
+    },
+    "larvae": {
+      "asset": "cave-props-atlas-v2",
+      "rect": [
+        42,
+        559,
+        397,
+        313
+      ]
+    },
+    "current": {
+      "asset": "cave-props-atlas-v2",
+      "rect": [
+        453,
+        627,
+        527,
+        323
+      ]
+    },
+    "arch": {
+      "asset": "cave-props-atlas-v2",
+      "rect": [
+        980,
+        545,
+        540,
+        414
+      ]
+    },
+    "pasture-background": {
+      "asset": "pasture-background-v1",
+      "rect": [
+        0,
+        0,
+        1672,
+        941
+      ]
+    },
+    "cave-background": {
+      "asset": "cave-background-v1",
+      "rect": [
+        0,
+        0,
+        1672,
+        941
+      ]
+    },
+    "hall-background": {
+      "asset": "hall-background-v1",
+      "rect": [
+        0,
+        0,
+        1672,
+        941
+      ]
+    },
+    "corridor-background": {
+      "asset": "corridor-background-v1",
+      "rect": [
+        0,
+        0,
+        1672,
+        941
+      ]
+    },
+    "exit-background": {
+      "asset": "exit-background-v1",
+      "rect": [
+        0,
+        0,
+        1672,
+        941
+      ]
+    },
+    "walk-0": {
+      "asset": "hero-walk-v2",
+      "rect": [
+        65,
+        111,
+        435,
+        525
+      ]
+    },
+    "walk-1": {
+      "asset": "hero-walk-v2",
+      "rect": [
+        630,
+        111,
+        375,
+        525
+      ]
+    },
+    "walk-2": {
+      "asset": "hero-walk-v2",
+      "rect": [
+        1170,
+        111,
+        406,
+        525
+      ]
+    },
+    "walk-3": {
+      "asset": "hero-walk-v2",
+      "rect": [
+        1700,
+        111,
+        410,
+        525
+      ]
+    },
+    "npc-walk-0": {
+      "asset": "npc-motion-v3",
+      "rect": [
+        52,
+        54,
+        295,
+        466
+      ]
+    },
+    "npc-walk-1": {
+      "asset": "npc-motion-v3",
+      "rect": [
+        435,
+        54,
+        252,
+        466
+      ]
+    },
+    "npc-walk-2": {
+      "asset": "npc-motion-v3",
+      "rect": [
+        813,
+        54,
+        300,
+        466
+      ]
+    },
+    "npc-walk-3": {
+      "asset": "npc-motion-v3",
+      "rect": [
+        1202,
+        54,
+        264,
+        466
+      ]
+    },
+    "npc-row-0": {
+      "asset": "npc-row-v3",
+      "rect": [
+        28,
+        40,
+        913,
+        791
+      ]
+    },
+    "npc-row-1": {
+      "asset": "npc-row-v3",
+      "rect": [
+        968,
+        40,
+        760,
+        820
+      ]
+    },
+    "ceiling-pendant": {
+      "asset": "ceiling-pendant-v1",
+      "rect": [
+        7,
+        30,
+        1212,
+        1145
+      ]
+    },
+    "stride-0": {
+      "asset": "hero-walk-v4",
+      "rect": [
+        65,
+        40,
+        350,
+        400
+      ]
+    },
+    "stride-1": {
+      "asset": "hero-walk-v4",
+      "rect": [
+        508,
+        40,
+        350,
+        400
+      ]
+    },
+    "stride-2": {
+      "asset": "hero-walk-v4",
+      "rect": [
+        952,
+        40,
+        350,
+        400
+      ]
+    },
+    "stride-3": {
+      "asset": "hero-walk-v4",
+      "rect": [
+        1395,
+        40,
+        350,
+        400
+      ]
+    },
+    "stride-4": {
+      "asset": "hero-walk-v4",
+      "rect": [
+        65,
+        450,
+        350,
+        400
+      ]
+    },
+    "stride-5": {
+      "asset": "hero-walk-v4",
+      "rect": [
+        508,
+        450,
+        350,
+        400
+      ]
+    },
+    "stride-6": {
+      "asset": "hero-walk-v4",
+      "rect": [
+        952,
+        450,
+        350,
+        400
+      ]
+    },
+    "stride-7": {
+      "asset": "hero-walk-v4",
+      "rect": [
+        1395,
+        450,
+        350,
+        400
+      ]
+    },
+    "river-cove": {
+      "asset": "river-cove-v2",
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ]
+    },
+    "ceiling-0": {
+      "asset": "ceiling-variants-v1",
+      "rect": [
+        43,
+        57,
+        552,
+        530
+      ]
+    },
+    "ceiling-1": {
+      "asset": "ceiling-variants-v1",
+      "rect": [
+        646,
+        60,
+        576,
+        495
+      ]
+    },
+    "ceiling-2": {
+      "asset": "ceiling-variants-v1",
+      "rect": [
+        43,
+        637,
+        560,
+        544
+      ]
+    },
+    "ceiling-3": {
+      "asset": "ceiling-variants-v1",
+      "rect": [
+        642,
+        671,
+        580,
+        369
+      ]
+    },
+    "hero-boat-body": {
+      "asset": "hero-atlas-v1",
+      "rect": [
+        382,
+        1042,
+        168,
+        171
+      ]
+    },
+    "hero-head-right": {
+      "asset": "hero-atlas-v1",
+      "rect": [
+        400,
+        930,
+        151,
+        112
+      ]
+    },
+    "hero-head-up": {
+      "asset": "hero-atlas-v1",
+      "rect": [
+        715,
+        937,
+        146,
+        110
+      ]
+    },
+    "pasture-bedrock": {
+      "asset": "terrain-atlas-v1",
+      "rect": [
+        893,
+        545,
+        671,
+        300
+      ]
+    },
+    "pasture-flat": {
+      "asset": "grass-surfaces-v3",
+      "rect": [
+        128,
+        54,
+        1280,
+        184
+      ]
+    },
+    "pasture-up": {
+      "asset": "grass-surfaces-v3",
+      "rect": [
+        128,
+        260,
+        1280,
+        385
+      ]
+    },
+    "pasture-down": {
+      "asset": "grass-surfaces-v3",
+      "rect": [
+        128,
+        654,
+        1280,
+        360
+      ]
+    },
+    "limestone-rim": {
+      "asset": "terrain-atlas-v1",
+      "rect": [
+        930,
+        149,
+        620,
+        112
+      ]
+    }
+  },
+  "terrainThemes": {
+    "pasture": {
+      "fill": "pasture-bedrock",
+      "fillWidth": 240,
+      "fillHeight": 128,
+      "baseColor": "#77715a",
+      "ribbonScale": 0.3,
+      "ribbonDepth": 28,
+      "surfaces": {
+        "flat": {
+          "sprite": "pasture-flat",
+          "baselineStart": 82,
+          "baselineEnd": 82
+        },
+        "up": {
+          "sprite": "pasture-up",
+          "baselineStart": 315,
+          "baselineEnd": 95
+        },
+        "down": {
+          "sprite": "pasture-down",
+          "baselineStart": 95,
+          "baselineEnd": 265
+        }
+      },
+      "fillPattern": "staggered",
+      "fillBlend": 24,
+      "ribbonRise": 20
+    },
+    "limestone": {
+      "fill": "cave-fill",
+      "fillWidth": 240,
+      "fillHeight": 128,
+      "baseColor": "#142b37",
+      "ribbonScale": 0.3,
+      "ribbonDepth": 36,
+      "surfaces": {
+        "flat": {
+          "sprite": "limestone-rim",
+          "baselineStart": 6,
+          "baselineEnd": 6
+        },
+        "up": {
+          "sprite": "limestone-rim",
+          "baselineStart": 6,
+          "baselineEnd": 6
+        },
+        "down": {
+          "sprite": "limestone-rim",
+          "baselineStart": 6,
+          "baselineEnd": 6
+        }
+      }
+    }
+  }
+}

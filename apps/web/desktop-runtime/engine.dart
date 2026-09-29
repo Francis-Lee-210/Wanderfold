@@ -290,6 +290,14 @@ class DesktopPlaytestEngine {
         )
           if (simulation.isCheckpointVisited(index)) index,
       ],
+      'cavern': simulation.cavern == null ? null : {
+        'sliding': simulation.cavern!.sliding,
+        'facing': simulation.cavern!.facing,
+        'lampSeconds': simulation.cavern!.lampSeconds,
+        'lampRadius': simulation.cavern!.lampRadius,
+        'cracks': {for (final e in simulation.cavern!.of(ComponentKind.crumblingLedge)) e.id: simulation.cavern!.crackFraction(e)},
+        'swarms': [for (final s in simulation.cavern!.swarms) {'x': s.x, 'y': s.y, 'radius': s.radius, 'remaining': s.remaining}],
+      },
       'mechanisms': [
         for (final view in mechanisms.views)
           {

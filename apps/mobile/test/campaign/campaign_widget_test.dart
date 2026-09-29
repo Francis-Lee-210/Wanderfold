@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -14,6 +16,10 @@ import 'package:journalocracy_mobile/preferences/preferences_controller.dart';
 import 'package:journalocracy_mobile/preferences/preferences_scope.dart';
 
 import '../support/level_recovery.dart';
+import '../support/sensor_capture.dart';
+
+import 'package:journalocracy_mobile/gameplay/glowworm/glowworm_page.dart';
+
 import '../preferences/preferences_test.dart' show MemoryPreferencesStorage;
 import 'campaign_test.dart'
     show CampaignFileBundle, MemoryCampaignStorage, campaignRun;
@@ -84,6 +90,17 @@ void main() {
   late CampaignLibrary library;
   late PreferencesController prefs;
   setUpAll(() async {
+    await loadSensorCaptureFonts();
+    if (Platform.environment['SWAYBOUND_SENSOR_CAPTURE'] != null) {
+      // Desktop fixture stand-in for the device's Georgia title face.
+      final sdk = Platform.environment['SWAYBOUND_FLUTTER_SDK']!;
+      await (FontLoader('Georgia')..addFont(
+            File('$sdk/bin/cache/artifacts/material_fonts/Roboto-Regular.ttf')
+                .readAsBytes()
+                .then(ByteData.sublistView),
+          ))
+          .load();
+    }
     library = await CampaignLibrary.bundled(bundle: CampaignFileBundle());
   });
   setUp(() async {
@@ -95,6 +112,83 @@ void main() {
     await prefs.load();
     addTearDown(prefs.dispose);
   });
+  testWidgets(
+    'normal home opens chapter five, its guide and the full campaign menu',
+    (tester) async {
+      tester.view.physicalSize = const Size(844, 390);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final store = MemoryCampaignStorage();
+      final controller = CampaignController(
+        library: () async => library,
+        storage: () async => store,
+      );
+      await controller.load();
+      addTearDown(controller.dispose);
+      for (final name in [
+        'swaybound/sensors/methods',
+        'swaybound/sensors/events',
+      ]) {
+        final channel = MethodChannel(name);
+        tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+          channel,
+          (_) async => null,
+        );
+        addTearDown(
+          () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+            channel,
+            null,
+          ),
+        );
+      }
+      // Test-owned history only; production unlocking and real saved progress are unchanged.
+      for (final level in library.story.where((e) => e.chapter < 5)) {
+        controller.complete(level, campaignRun());
+      }
+      await controller.retrySave();
+      await tester.pumpWidget(
+        RepaintBoundary(
+          key: sensorCaptureKey,
+          child: SwayboundApp(campaign: controller, preferences: prefs),
+        ),
+      );
+      await routeFrames(tester);
+      await captureSensorGame(tester, 'normal-home');
+      await tapText(tester, 'Play official levels');
+      await tester.tap(find.byTooltip('5 · ${library.chapters[5]}'));
+      await routeFrames(tester);
+      expect(
+        find.byKey(const ValueKey('campaign-card-glowworm-cavern')),
+        findsOneWidget,
+      );
+      expect(find.text('Start stage'), findsOneWidget);
+      await captureSensorGame(tester, 'chapter-five');
+      await tapText(tester, 'Start stage');
+      expect(find.byType(GlowwormPage), findsOneWidget);
+      expect(find.text('Take a breath'), findsOneWidget);
+      await tapText(tester, 'Stage guide');
+      expect(find.textContaining('The cave depths:'), findsOneWidget);
+      await tapText(tester, 'Back to pause');
+      await tapText(tester, 'Settings');
+      for (
+        var i = 0;
+        i < 60 && find.text('Settings ready.').evaluate().isEmpty;
+        i++
+      ) {
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      expect(find.text('Settings ready.'), findsOneWidget);
+      await tester.pageBack();
+      await routeFrames(tester);
+      await tapText(tester, 'Return to journey');
+      await tapText(tester, 'Leave level');
+      expect(find.text('Your journey'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+      await routeFrames(tester);
+    },
+  );
+
   testWidgets(
     'real offline campaign completion unlocks the next stage and restores through a new app owner',
     (tester) async {
@@ -251,7 +345,7 @@ void main() {
         ),
       );
       await routeFrames(tester);
-      expect(find.text('0 / 15'), findsOneWidget);
+      expect(find.text('0 / 16'), findsOneWidget);
       expect(
         find.text('The remaining chapters are still being made.'),
         findsNothing,

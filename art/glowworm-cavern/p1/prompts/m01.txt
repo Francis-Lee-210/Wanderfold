@@ -1,0 +1,15 @@
+Use case: stylized-concept. Generate ONE 16:9 landscape MATERIAL REFERENCE BOARD M01 for the same hand-painted 2D game world. This is a visual style sample sheet for consistent future asset creation, NOT a texture atlas.
+REFERENCE ROLES: Image 1 establishes outdoor gouache color, limestone and grass; Image 2 establishes cave rock, silk and restrained glow; Image 3 establishes the traveler's cloth finish. Match their broad opaque gouache shapes, matte handmade edges and fine subtle paper grain throughout. No alternative medium.
+LAYOUT: exactly EIGHT equal sized rectangular painted swatches in a clean FOUR COLUMNS by TWO ROWS grid, ample warm cream paper gutters. Every swatch fills most of its cell with a close-up material study, no characters, no miniature landscapes, no writing.
+TOP ROW, left to right:
+1. Dry pale limestone: chunky blue-gray shadow planes and warm cream broken edges, readable broad rock facets, restrained fine cracks.
+2. Wet cave limestone: substantial deep indigo and muted teal rock, just a few narrow cold reflective highlights, no plastic glossy surface.
+3. Grass and moss edge: muted warm green short grass growing along a limestone ledge lip, clumped soft brushwork, a little dark moss, not a photoreal lawn.
+4. Cream hood cloth: thick matte cream #EEE7D7 folded fabric, angular but soft fabric folds, visible fine gouache tooth, no garment/person.
+BOTTOM ROW, left to right:
+5. Muted teal coat cloth: matte teal #465F54 folds with one modest warm-gold stitched/trim accent, restrained painterly wear.
+6. Weathered boat timber: broad matte brown #725B4A planks with a dark seam and one simple wooden joint, softened pale edges, no overdrawn woodgrain.
+7. Glowworm silk: a small attached cyan colony near the upper edge of a deep indigo rock sample, several delicate vertical feeding strands of VARIED lengths with tiny spaced sticky bead highlights; fine strands, not spiderweb or thick neon ropes, no flying swarm.
+8. Dark river water: horizontal indigo brush strokes, broken cyan reflected dashes, one subtle circular droplet ripple, no mirror photograph or ocean waves.
+Shared palette daylight #E4C58C, moss #465F54, cave #101B2D and #294653, restrained bioluminescence #68CEC6 and bright cores #D4F3DB. Make material differences clear while maintaining identical brush scale, hand-painted finish and detail restraint.
+No text, hex codes, labels, numbers, arrows, borders beyond natural paper gutters, HUD, watermark, sprites, photorealism, 3D gloss or vector outlines. One polished coherent material board.
