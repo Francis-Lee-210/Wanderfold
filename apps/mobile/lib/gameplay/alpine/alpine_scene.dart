@@ -10,8 +10,9 @@ import '../glowworm/gouache_terrain.dart';
 import '../world/level_simulation.dart';
 import '../flame/paper_mechanisms.dart';
 import '../flame/paper_decorations.dart';
-import '../flame/paper_prism_bridge.dart';
+import '../glowworm/gouache_prism_bridge.dart';
 import 'alpine_mechanics.dart';
+import 'alpine_landscape.dart';
 import 'alpine_run.dart';
 
 /// The same themed terrain, sprites and hazard telegraphs used by V2 snapshots.
@@ -94,54 +95,11 @@ class AlpineScene extends CustomPainter {
       Paint()..color = const Color(0x257f97a8),
     );
     c.translate(-x, -y);
-    _outcrops(c, view);
-    // Each climbable face belongs to a tapered crag with an open ravine beside it.
+    AlpineLandscape.paint(c, assets, level, view);
     for (final e in level.entities.where(
       (e) => e.kind == ComponentKind.climbWall,
     )) {
-      final b = box(e);
-      final leftShelf =
-          e.x > 0 && level.terrain[e.y * level.width + e.x - 1].name == 'solid';
-      final direction = leftShelf ? 1.0 : -1.0;
-      final edge = leftShelf ? b.left + 18 : b.right - 18;
-      final depth = b.height + 240;
-      final points = [
-        Offset(edge, b.bottom + 80),
-        Offset(edge - direction * 10, b.bottom - 80),
-        Offset(edge + direction * 7, b.top + b.height * .63),
-        Offset(edge - direction * 4, b.top + b.height * .3),
-        Offset(edge + direction * 10, b.top + 5),
-        Offset(edge + direction * 45, b.top - 30),
-        Offset(edge + direction * 73, b.top - 5),
-        Offset(edge + direction * 110, b.top + 180),
-        Offset(edge + direction * 155, b.top + depth),
-      ];
-      final path = Path()..addPolygon(points, true);
-      c.save();
-      c.clipPath(path);
-      for (double ry = b.top - 35; ry < b.top + depth; ry += 300) {
-        sprite(c, 'rock-fill', Rect.fromLTWH(edge - 180, ry, 450, 300));
-      }
-      c.restore();
-      c.drawPath(
-        Path()..addPolygon(points.sublist(4, 7), false),
-        Paint()
-          ..color = const Color(0xffe3e8e8)
-          ..strokeWidth = 7
-          ..strokeJoin = StrokeJoin.round
-          ..style = PaintingStyle.stroke,
-      );
-      for (var n = 0; n < e.height; n++) {
-        final at = Offset(edge, b.bottom - n * 32 - 12);
-        c.drawLine(
-          at - const Offset(7, 0),
-          at + const Offset(12, -3),
-          Paint()
-            ..color = const Color(0xffdbe1de)
-            ..strokeWidth = 4
-            ..strokeCap = StrokeCap.round,
-        );
-      }
+      AlpineLandscape.cliff(c, assets, level, e, view);
     }
     _hazards(c, view);
     decorations.paint(c, 'back', view, assets.fallbackAtlas);
@@ -204,7 +162,9 @@ class AlpineScene extends CustomPainter {
       c,
       p.x,
       p.y + world.tuning.playerHalfHeight,
-      face: run?.facing ?? (p.velocityX < -.1 ? -1 : 1),
+      face: world.alpine?.storm != null
+          ? (world.alpine!.storm!.flag('blowsLeft') ? 1 : -1)
+          : run?.facing ?? (p.velocityX < -.1 ? -1 : 1),
     );
     _weather(c, view, storm: world.alpine?.storm != null);
     if (!rainy && world.cavern != null) {
@@ -258,100 +218,34 @@ class AlpineScene extends CustomPainter {
         );
         c.restore();
       case ComponentKind.prismBridge:
-        // Share the existing full-circle mirror/ray model with the ordinary
-        // prism bridge. Its deck materialises only after alignment and dwell.
-        final beam = PaperPrismBeam.fromView(
+        paintGouachePrismBridge(
+          c,
           state,
-          visibleBounds: b.inflate(500),
+          sprite: (id, rect) {
+            if (id == 'bridge') {
+              sprite(
+                c,
+                rainy ? 'rain-flat' : 'snow-flat',
+                Rect.fromLTWH(rect.left, rect.top - 3, rect.width, 22),
+              );
+            } else {
+              sprite(c, id, rect);
+            }
+          },
+          label: (value, at) => _label(c, value, at),
         );
-        sprite(
-          c,
-          'mirror',
-          Rect.fromLTWH(beam.mirror.dx - 18, b.top + 7, 36, 57),
-        );
-        sprite(
-          c,
-          'receiver',
-          Rect.fromLTWH(beam.receiver.dx - 14, b.top + 5, 28, 59),
-        );
-        for (final ray in [
-          (beam.source, beam.mirror),
-          (beam.mirror, beam.end),
-        ]) {
-          c.drawLine(
-            ray.$1,
-            ray.$2,
-            Paint()
-              ..color = const Color(0x55ffde91)
-              ..strokeWidth = 7,
-          );
-          c.drawLine(
-            ray.$1,
-            ray.$2,
-            Paint()
-              ..color = const Color(0xffffedbd)
-              ..strokeWidth = 2,
-          );
-        }
-        c.save();
-        c.translate(beam.mirror.dx, beam.mirror.dy);
-        c.rotate(beam.mirrorRotation);
-        c.drawLine(
-          const Offset(-13, 0),
-          const Offset(13, 0),
-          Paint()
-            ..color = const Color(0xff253f4a)
-            ..strokeWidth = 6,
-        );
-        c.drawLine(
-          const Offset(-12, -2),
-          const Offset(12, -2),
-          Paint()
-            ..color = const Color(0xfff6efd9)
-            ..strokeWidth = 2,
-        );
-        c.restore();
-        c.drawArc(
-          Rect.fromCircle(center: beam.receiver, radius: 13),
-          -math.pi / 2,
-          state.progress * math.pi * 2,
-          false,
-          Paint()
-            ..color = const Color(0xffffedbd)
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 2,
-        );
-        if (state.foldProgress > 0) {
-          final deck = state.bounds;
+        final activation = e.activation;
+        if (activation != null) {
           c.drawRect(
             Rect.fromLTWH(
-              deck.left,
-              deck.top,
-              (deck.right - deck.left) * state.foldProgress,
-              12,
+              activation.x * 32.0,
+              (activation.y + activation.height) * 32.0 - 3,
+              activation.width * 32.0,
+              3,
             ),
-            Paint()..color = const Color(0xffeedca5),
-          );
-          c.drawLine(
-            Offset(deck.left, deck.top),
-            Offset(
-              deck.left + (deck.right - deck.left) * state.foldProgress,
-              deck.top,
-            ),
-            Paint()
-              ..color = const Color(0xfffff5cf)
-              ..strokeWidth = 3,
+            Paint()..color = const Color(0xffe4c58c),
           );
         }
-        _label(
-          c,
-          state.active
-              ? 'CROSS'
-              : beam.aimed
-              ? 'HOLD · ${(state.progress * 100).round()}%'
-              : 'ALIGN THE BEAM',
-          Offset(b.center.dx, b.top - 14),
-        );
       case ComponentKind.crumblingLedge:
         final fraction = world.cavern?.crackFraction(e) ?? 0;
         if (fraction < 1) {
@@ -442,16 +336,52 @@ class AlpineScene extends CustomPainter {
       final b = box(h.entity);
       if (!b.overlaps(view)) continue;
       if (h.entity.kind == ComponentKind.rockfall) {
-        // The source shares its foot with the authored shelf edge. Hide it while
-        // that same chunk is falling rather than duplicating a floating rock.
+        // The loose chunk occupies a fractured pocket in a substantial cliff.
+        // The cliff remains in place while that same chunk falls out of it.
+        final rightRoot =
+            (h.entity.x + h.entity.width / 2).floor() + 1 < level.width &&
+            level
+                    .terrain[h.entity.y * level.width +
+                        (h.entity.x + h.entity.width / 2).floor() +
+                        1]
+                    .name ==
+                'solid';
+        c.save();
+        c.translate(b.center.dx, b.top - 14);
+        c.scale(rightRoot ? -1 : 1, 1);
+        const sourceRect = Rect.fromLTWH(-166, -118, 210, 226);
+        c.saveLayer(sourceRect, Paint());
+        sprite(c, 'rock-source', sourceRect);
+        c.drawRect(
+          sourceRect,
+          Paint()
+            ..blendMode = BlendMode.dstIn
+            ..shader = ui.Gradient.linear(
+              const Offset(0, 38),
+              const Offset(0, 108),
+              [Colors.white, Colors.transparent],
+            ),
+        );
+        c.drawRect(
+          sourceRect,
+          Paint()
+            ..blendMode = BlendMode.dstIn
+            ..shader = ui.Gradient.linear(
+              const Offset(-166, 0),
+              const Offset(-126, 0),
+              [Colors.transparent, Colors.white],
+            ),
+        );
+        c.restore();
+        c.restore();
         if (h.phase != AlpineHazardPhase.falling) {
           final shake = h.phase == AlpineHazardPhase.warning && !reducedMotion
-              ? math.sin(time * 31) * 1.5
+              ? math.sin(time * 31) * 1.2
               : 0.0;
           sprite(
             c,
-            'rock',
-            Rect.fromLTWH(b.center.dx - 20 + shake, b.top - 32, 40, 36),
+            'loose-boulder',
+            Rect.fromLTWH(b.center.dx - 22 + shake, b.top - 36, 44, 44),
           );
         }
       }
@@ -479,7 +409,25 @@ class AlpineScene extends CustomPainter {
       final f = h.front;
       if (f == null) continue;
       if (h.entity.kind == ComponentKind.rockfall) {
-        sprite(c, 'rock', Rect.fromLTRB(f.left, f.top, f.right, f.bottom));
+        c.save();
+        c.translate(b.center.dx, f.bottom - 14);
+        c.rotate(reducedMotion ? 0 : (f.bottom - b.top) / 110);
+        sprite(c, 'loose-boulder', const Rect.fromLTWH(-22, -22, 44, 44));
+        c.restore();
+        for (var i = 0; i < 5; i++) {
+          final lag = 15 + i * 12.0;
+          sprite(
+            c,
+            'loose-boulder',
+            Rect.fromLTWH(
+              b.center.dx + math.sin(i * 4.1) * 25,
+              f.bottom - lag - 35,
+              5 + i % 2 * 3,
+              6 + i % 3 * 2,
+            ),
+            opacity: .6,
+          );
+        }
       } else {
         c.save();
         c.clipRect(b);
@@ -492,84 +440,6 @@ class AlpineScene extends CustomPainter {
           Rect.fromLTWH(b.left - 14, f.bottom - 220, b.width + 28, 220),
           opacity: (travel / 45).clamp(0.0, 1.0),
         );
-        c.restore();
-      }
-    }
-  }
-
-  // Recessed rock roots join the small collision shelves into a mountain face.
-  // Their muted value distinguishes the back wall from the bright walkable lip.
-  void _outcrops(Canvas c, Rect view) {
-    final columns = level.width;
-    for (
-      var row = math.max(0, ((view.top - 420) / 32).floor());
-      row < math.min(level.height, (view.bottom / 32).ceil());
-      row++
-    ) {
-      var col = 0;
-      while (col < columns) {
-        if (level.terrain[row * columns + col].name != 'solid' ||
-            row > 0 &&
-                level.terrain[(row - 1) * columns + col].name == 'solid') {
-          col++;
-          continue;
-        }
-        final start = col;
-        while (col < columns &&
-            level.terrain[row * columns + col].name == 'solid') {
-          col++;
-        }
-        final left = start * 32.0,
-            right = col * 32.0,
-            top = row * 32.0 + 20,
-            depth = 350.0 + row % 3 * 24;
-        final bounds = Rect.fromLTRB(
-          left - 16,
-          top,
-          right + 28,
-          top + depth + 40,
-        );
-        final path = Path()
-          ..addPolygon([
-            Offset(left + 3, top),
-            Offset(right - 2, top),
-            Offset(right + 10, top + 57),
-            Offset(right - 7, top + 127),
-            Offset(right + 28, top + depth),
-            Offset(left + 15, top + depth + 40),
-            Offset(left - 13, top + 119),
-            Offset(left + 4, top + 61),
-          ], true);
-        c.save();
-        c.clipPath(path);
-        c.saveLayer(bounds, Paint());
-        c.drawRect(bounds, Paint()..color = const Color(0xff52636b));
-        for (var r = (top / 342).floor(); r * 342 < bounds.bottom; r++) {
-          for (
-            var x = (bounds.left / 512).floor();
-            x * 512 < bounds.right;
-            x++
-          ) {
-            sprite(
-              c,
-              'rock-fill',
-              Rect.fromLTWH(x * 512.0, r * 342.0, 512, 342),
-              opacity: .72,
-            );
-          }
-        }
-        c.drawRect(
-          bounds,
-          Paint()
-            ..blendMode = BlendMode.dstIn
-            ..shader = ui.Gradient.linear(
-              bounds.topCenter,
-              bounds.bottomCenter,
-              const [Colors.white, Colors.white, Colors.transparent],
-              const [0, .45, 1],
-            ),
-        );
-        c.restore();
         c.restore();
       }
     }
@@ -591,7 +461,11 @@ class AlpineScene extends CustomPainter {
     final distance = run?.walkDistance ?? time * 80;
     final frame =
         pose ??
-        (alpine?.climbing == true
+        (alpine?.storm != null
+            ? alpine!.resisting
+                  ? 'hero-storm-${((run?.climbDistance ?? time * 64) / 20).floor() % 2}'
+                  : 'hero-storm-2'
+            : alpine?.climbing == true
             ? alpine!.hammerSeconds > 0
                   ? 'hero-hammer'
                   : 'hero-climb-${((run?.climbDistance ?? time * 64) / 22).floor() % 2}'
@@ -628,6 +502,7 @@ class AlpineScene extends CustomPainter {
     if (torch &&
         (world.cavern?.lampSeconds ?? 0) > 0 &&
         alpine?.climbing != true &&
+        alpine?.storm == null &&
         p.grounded) {
       final at = const Offset(16, -40),
           flicker = reducedMotion ? 1.0 : 1 + .12 * math.sin(time * 19);
@@ -657,56 +532,100 @@ class AlpineScene extends CustomPainter {
   }
 
   void _weather(Canvas c, Rect view, {bool storm = false}) {
+    final t = reducedMotion ? 0.0 : time;
+    var strength = storm ? 1.0 : 0.0;
+    var direction = -1.0;
+    for (final e in level.entities.where(
+      (e) => e.kind == ComponentKind.blizzard,
+    )) {
+      final b = box(e), p = world.player;
+      final dx = math.max(b.left - p.x, math.max(0.0, p.x - b.right));
+      final dy = math.max(b.top - p.y, math.max(0.0, p.y - b.bottom));
+      final proximity = (1 - math.sqrt(dx * dx + dy * dy) / 128).clamp(
+        0.0,
+        1.0,
+      );
+      if (proximity >= strength) {
+        strength = proximity;
+        direction = e.flag('blowsLeft') ? -1 : 1;
+      }
+    }
     final count = reducedMotion
         ? 28
-        : storm
-        ? 130
         : rainy
         ? 90
         : 65;
-    final t = reducedMotion ? 0.0 : time;
     final paint = Paint()
-      ..color = Color.fromRGBO(
-        238,
-        244,
-        242,
-        storm
-            ? .68
-            : rainy
-            ? .30
-            : .72,
-      )
+      ..color = Color.fromRGBO(238, 244, 242, rainy ? .30 : .65)
       ..strokeWidth = rainy ? 1 : 1.8
       ..strokeCap = StrokeCap.round;
     for (var i = 0; i < count; i++) {
-      final x =
-          view.left +
-          (i * 137.37 +
-                  t *
-                      (storm
-                          ? 180
-                          : rainy
-                          ? -65
-                          : 18)) %
-              view.width;
-      final y =
-          view.top +
-          (i * 97.13 +
-                  t *
-                      (rainy
-                          ? 360
-                          : storm
-                          ? 100
-                          : 40)) %
-              view.height;
-      if (rainy || storm) {
-        c.drawLine(
-          Offset(x, y),
-          Offset(x + (storm ? 18 : -5), y + (rainy ? 17 : 5)),
-          paint,
-        );
+      final x = view.left + (i * 137.37 + t * (rainy ? -65 : 18)) % view.width;
+      final y = view.top + (i * 97.13 + t * (rainy ? 360 : 40)) % view.height;
+      if (rainy) {
+        c.drawLine(Offset(x, y), Offset(x - 5, y + 17), paint);
       } else {
         c.drawCircle(Offset(x, y), .8 + i % 3 * .45, paint);
+      }
+    }
+    if (strength == 0) return;
+    final gust = .78 + .22 * math.sin(t * 1.7);
+    c.drawRect(
+      view,
+      Paint()..color = Color.fromRGBO(207, 224, 234, strength * .12),
+    );
+    // Broad translucent sheets carry finer snow at different depths/speeds.
+    for (var i = 0; i < 4; i++) {
+      final y = view.top + (i * 113 + t * 36) % view.height;
+      final band = Path()
+        ..moveTo(view.left - 60, y)
+        ..quadraticBezierTo(view.center.dx, y - 45, view.right + 60, y + 80)
+        ..lineTo(view.right + 60, y + 110)
+        ..quadraticBezierTo(view.center.dx, y + 8, view.left - 60, y + 28)
+        ..close();
+      c.drawPath(
+        band,
+        Paint()..color = Color.fromRGBO(224, 237, 242, strength * gust * .045),
+      );
+    }
+    for (var i = 0; i < (reducedMotion ? 35 : 185); i++) {
+      final depth = i % 3, speed = 170.0 + depth * 120;
+      final x = view.left + (i * 89.73 + direction * t * speed) % view.width;
+      final y =
+          view.top +
+          (i * 53.19 + t * (75 + depth * 38) + math.sin(t + i) * 9) %
+              view.height;
+      final length = (10.0 + depth * 15 + i % 5) * strength * gust;
+      final curve = Path()
+        ..moveTo(x, y)
+        ..quadraticBezierTo(
+          x + direction * length * .55,
+          y + length * .13,
+          x + direction * length,
+          y + length * .43,
+        );
+      c.drawPath(
+        curve,
+        Paint()
+          ..color = Color.fromRGBO(
+            245,
+            248,
+            245,
+            strength * (.22 + depth * .15),
+          )
+          ..strokeWidth = .7 + depth * .6
+          ..strokeCap = StrokeCap.round
+          ..style = PaintingStyle.stroke,
+      );
+      if (i % 4 == 0) {
+        c.drawOval(
+          Rect.fromCenter(
+            center: Offset(x, y),
+            width: 3 + depth * 1.5,
+            height: 1.5,
+          ),
+          Paint()..color = Color.fromRGBO(249, 249, 242, strength * .7),
+        );
       }
     }
   }
@@ -750,6 +669,84 @@ class AlpineScene extends CustomPainter {
     );
   }
 
+  void _campWalk(
+    Canvas c,
+    double npcX,
+    double heroX,
+    double feet,
+    double elapsed,
+  ) {
+    final cycle = elapsed / 1.12 * 4;
+    for (final who in ['npc', 'hero']) {
+      final phase = cycle + (who == 'hero' ? .28 : 0);
+      final index = phase.floor() % 4, next = (index + 1) % 4;
+      final blend = reducedMotion
+          ? 0.0
+          : ((phase - phase.floor() - .65) / .35).clamp(0.0, 1.0);
+      final scale = who == 'npc' ? .32 : .24, x = who == 'npc' ? npcX : heroX;
+      void draw(int i, double opacity) {
+        final id = 'camp-$who-stride-$i', source = assets.source(id);
+        final pivot = (assets.manifest['scenePivots'][id] as num).toDouble();
+        final foot = (assets.manifest['sceneFeet'][id] as num).toDouble();
+        sprite(
+          c,
+          id,
+          Rect.fromLTWH(
+            x - pivot * scale,
+            feet - foot * scale,
+            source.width * scale,
+            source.height * scale,
+          ),
+          opacity: opacity,
+        );
+      }
+
+      if (blend == 0) {
+        draw(index, 1);
+      } else {
+        c.saveLayer(Rect.fromLTWH(x - 120, feet - 225, 250, 250), Paint());
+        draw(index, 1 - blend);
+        draw(next, blend);
+        c.restore();
+      }
+    }
+  }
+
+  void _summitBirds(Canvas c, double top, double seconds) {
+    if (seconds < 9 || seconds > 21.5) return;
+    final progress = reducedMotion
+        ? .5
+        : ((seconds - 9) / 12.5).clamp(0.0, 1.0);
+    for (var i = 0; i < 7; i++) {
+      final x = -190 + progress * 1510 + i * 34;
+      final y = top + 14 + (i - 3).abs() * 13 + math.sin(seconds * .65 + i) * 4;
+      final wing = reducedMotion
+          ? 1
+          : [0, 1, 2, 1][(seconds * 7 + i * .7).floor() % 4];
+      sprite(
+        c,
+        'bird-$wing',
+        Rect.fromLTWH(x, y, 24 + i % 3 * 3, 21 + i % 3 * 2),
+      );
+    }
+  }
+
+  void _summitPlate(Canvas c, String id, double top, {double opacity = 1}) {
+    final rect = Rect.fromLTWH(0, top, 1024, 683);
+    c.saveLayer(rect, Paint()..color = Color.fromRGBO(255, 255, 255, opacity));
+    sprite(c, id, rect);
+    c.drawRect(
+      rect,
+      Paint()
+        ..blendMode = BlendMode.dstIn
+        ..shader = ui.Gradient.linear(Offset(0, top), Offset(0, top + 30), [
+          Colors.transparent,
+          Colors.white,
+        ]),
+    );
+    c.restore();
+  }
+
   void _scenic(Canvas c, Size size) {
     final r = run!, camp = r.section.zone == 'camp';
     final scale = size.width / 1024, height = size.height / scale;
@@ -762,20 +759,14 @@ class AlpineScene extends CustomPainter {
       Rect.fromLTWH(0, 0, 1024, math.max(height, 683)),
     );
     // Fixed scenic framing preserves the approved full mountain vista.
-    final top = math.min(0.0, height - 576);
+    final top = camp ? math.min(0.0, height - 576) : height * .83 - 279;
     final plate = camp ? 'camp-plate' : 'summit-plate';
-    // Extend only sky above the fixed composition; no second mountain horizon.
-    if (top > 0) {
-      final source = assets.source(plate);
-      final image = assets.images[assets.manifest['sprites'][plate]['asset']]!;
-      c.drawImageRect(
-        image,
-        Rect.fromLTWH(0, 0, source.width, top * 1.5 + 1),
-        Rect.fromLTWH(0, 0, 1024, top + 1),
-        Paint()..filterQuality = FilterQuality.high,
-      );
+    if (camp) {
+      sprite(c, plate, Rect.fromLTWH(0, top, 1024, 683));
+    } else {
+      sprite(c, 'summit-sky', Rect.fromLTWH(0, top - 300, 1024, 683));
+      _summitPlate(c, plate, top);
     }
-    sprite(c, plate, Rect.fromLTWH(0, top, 1024, 683));
     if (camp) {
       final feet = top + 420;
       if (r.sceneStarted) {
@@ -801,19 +792,18 @@ class AlpineScene extends CustomPainter {
         ];
         final walk = ((t - 18) / 6).clamp(0.0, 1.0);
         final x = phase >= 4 ? 300 + walk * 260 : 300.0;
-        final bob = phase == 4 && !reducedMotion ? math.sin(t * 10) * 1.2 : 0.0;
         if (r.sceneDone) {
           _sceneSprite(c, 'npc-point', x - 35, feet);
+        } else if (phase == 4) {
+          _campWalk(c, x + 75, x + 185, feet, t - 18);
         } else {
-          final frame = phase == 4
-              ? 'camp-step-${[0, 1, 2, 1][(t * 5).floor() % 4]}'
-              : frames[phase];
+          final frame = frames[phase];
           if (phase == 0) {
             c.save();
             c.translate(820, 0);
             c.scale(-1, 1);
           }
-          _sceneSprite(c, frame, x, feet + bob);
+          _sceneSprite(c, frame, x, feet);
           if (phase == 0) c.restore();
         }
         if (phase >= 1 && phase <= 3) {
@@ -862,14 +852,9 @@ class AlpineScene extends CustomPainter {
         Rect.fromLTWH(0, 0, 1024, height),
         Paint()..color = Color.fromRGBO(22, 42, 76, (1 - dawn) * .72),
       );
-      sprite(
-        c,
-        'summit-daylight',
-        Rect.fromLTWH(0, top, 1024, 683),
-        opacity: daylight,
-      );
-      final x = r.player.x;
-      final feet = top + 285 + math.max(0, 255 - x) * .015;
+      _summitPlate(c, 'summit-daylight', top, opacity: daylight);
+      final x = r.player.x * .75;
+      final feet = top + 275 + x * .02;
       _hero(
         c,
         x,
@@ -890,6 +875,7 @@ class AlpineScene extends CustomPainter {
                   : 'summit-rest'
             : null,
       );
+      _summitBirds(c, top, r.sceneSeconds);
     }
     c.restore();
   }

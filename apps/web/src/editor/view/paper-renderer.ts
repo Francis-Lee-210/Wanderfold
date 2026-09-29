@@ -1,4 +1,5 @@
-import { alpineEntity, alpineSprite, drawAlpineTerrain } from '../../art/alpine-pack'
+import { alpineCliff } from '../../art/alpine-landscape'
+import { alpineEntity, alpineRockFill, alpineOutcrops, alpineSprite, drawAlpineTerrain } from '../../art/alpine-pack'
 import { gouacheEntity, gouacheSprite } from '../../art/gouache-pack'
 import { drawGouacheTerrain } from '../../art/gouache-terrain'
 import type { ComponentKind, DecorationKind, GridPoint, GridRect, LevelDocumentV2, LevelEntity } from '@journalocracy/contracts'
@@ -193,7 +194,9 @@ export function renderPaperMap(ctx: CanvasRenderingContext2D, size: SurfaceSize,
     decoration(ctx, kind, x * TILE, y * TILE, decorationPolicy.hiddenReason(kind, index) !== null, false)
   }
   const drawEntity = (item: LevelEntity, selected: boolean, preview = false) => {
-    if (gouache && item.kind === 'slope') {
+    if (alpine && item.kind === 'climbWall' && !preview) {
+      // Painted with the mountain background, selected bounds remain editable.
+    } else if (gouache && item.kind === 'slope') {
       // Placed slopes already belong to the continuous terrain pass. A ghost
       // needs its own slope-only pass so it keeps the same fill and surface.
       if (preview && alpine) drawAlpineTerrain(ctx, { ...document, terrain: Array(document.terrain.length).fill('empty'), entities: [item] }, { left: item.x*TILE, top: item.y*TILE, right:(item.x+item.width)*TILE, bottom:(item.y+item.height)*TILE })
@@ -211,7 +214,11 @@ export function renderPaperMap(ctx: CanvasRenderingContext2D, size: SurfaceSize,
     if (!gouache && kind === 'solid') drawPaperSprite(ctx, `solid-${solidArtMask(document.terrain, width, x, y)}`, px, py)
     else if (!gouache && kind === 'oneWay') drawPaperSprite(ctx, `ledge-${ledgeArtMask(document.terrain, width, x, y)}`, px, py)
   }
-  if (alpine) drawAlpineTerrain(ctx, document, {left:x0*TILE,top:y0*TILE,right:x1*TILE,bottom:y1*TILE})
+  if (alpine) {
+    alpineOutcrops(ctx, document, {left:x0*TILE,top:y0*TILE,right:x1*TILE,bottom:y1*TILE})
+    for(const e of document.entities.filter(e=>e.kind==='climbWall'))alpineCliff(ctx,document,e,alpineSprite,alpineRockFill,{left:x0*TILE,top:y0*TILE,right:x1*TILE,bottom:y1*TILE})
+    drawAlpineTerrain(ctx, document, {left:x0*TILE,top:y0*TILE,right:x1*TILE,bottom:y1*TILE})
+  }
   else if (gouache) drawGouacheTerrain(ctx, document, cave ? 'limestone' : 'pasture', { left: x0*TILE, top: y0*TILE, right: x1*TILE, bottom: y1*TILE })
 
   if (overlay.grid && view.scale >= .3) {

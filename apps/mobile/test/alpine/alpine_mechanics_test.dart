@@ -391,6 +391,44 @@ void main() {
       true,
     );
   });
+  test('upward storm climbing needs both voice resistance and Up intent', () {
+    final rules = AlpineMechanics(
+      level([wall, entity(ComponentKind.blizzard, 'storm', 4, 10, height: 30)]),
+    );
+    const p = PlayerKinematicState(x: 144, y: 688);
+    rules.prepare(p, PlayerInputFrame.idle, -1, sound(1), 1, tuning);
+    expect(rules.climbing, true);
+    expect(
+      rules.settle(p, p, -1, tuning, empty).y,
+      greaterThan(p.y),
+      reason: 'Holding Up in silence is pushed down the exposed face',
+    );
+    rules.prepare(
+      p,
+      PlayerInputFrame.idle,
+      -1,
+      sound(2, level: 700),
+      2,
+      tuning,
+    );
+    expect(rules.settle(p, p, -1, tuning, empty).y, lessThan(p.y));
+    expect(
+      rules.settle(p, p, 0, tuning, empty).y,
+      p.y,
+      reason: 'Voice alone resists; it must not move the player automatically',
+    );
+    rules.prepare(p, PlayerInputFrame.idle, -1, sound(3), 3, tuning);
+    expect(
+      rules.settle(p, p, -1, tuning, empty).y,
+      lessThan(p.y),
+      reason: 'The existing breathing grace allows a short pause',
+    );
+    for (var tick = 4; tick < 250; tick++) {
+      rules.prepare(p, PlayerInputFrame.idle, -1, sound(tick), tick, tuning);
+    }
+    expect(rules.resisting, false);
+    expect(rules.settle(p, p, -1, tuning, empty).y, greaterThan(p.y));
+  });
   test('blizzard requires maintained sound with breathing grace and clears on pause', () {
     final rules = AlpineMechanics(
       level([entity(ComponentKind.blizzard, 'storm', 4, 10)]),

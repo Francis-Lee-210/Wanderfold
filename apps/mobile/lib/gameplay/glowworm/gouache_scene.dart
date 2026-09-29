@@ -11,7 +11,7 @@ import '../../levels/level_document_v1.dart';
 import '../../levels/level_document_v2.dart';
 import '../world/level_simulation.dart';
 import '../world/mechanism_simulation.dart';
-import '../world/prism_bridge.dart';
+import 'gouache_prism_bridge.dart';
 import 'cavern_mechanics.dart';
 import 'gouache_assets.dart';
 import 'gouache_dissolve.dart';
@@ -360,43 +360,12 @@ class GouacheScene extends CustomPainter {
         sprite('catch', Rect.fromLTWH(b.center.dx - 14, b.bottom - 6, 28, 25));
         _shore(e);
       case ComponentKind.prismBridge:
-        sprite('mirror', Rect.fromLTWH(b.left - 38, b.top, 32, 64));
-        sprite('receiver', Rect.fromLTWH(b.right + 6, b.top, 24, 64));
-        final origin = Offset(b.left - 18, b.top + 22);
-        final angle = v.active
-            ? 0.0
-            : PrismBridge.deflection(e, v.inputValue ?? 0);
-        final span = b.width + 35;
-        canvas.drawLine(
-          origin,
-          origin + Offset(math.cos(angle), math.sin(angle)) * span,
-          Paint()
-            ..color = const Color(0xfff1d9ab)
-            ..strokeWidth = 2,
+        paintGouachePrismBridge(
+          canvas,
+          v,
+          sprite: (id, rect) => sprite(id, rect),
+          label: (value, at) => text(value, at, size: 11),
         );
-        text(
-          v.active
-              ? 'CROSS'
-              : v.inputValue == null
-              ? 'Stand on the gold mark'
-              : 'ALIGN · ${(v.progress * 100).round()}%',
-          Offset(b.left - 76, b.top - 18),
-          size: 11,
-        );
-        if (v.foldProgress > 0) {
-          final deck = Rect.fromLTWH(b.left, b.bottom - 32, b.width, 12);
-          canvas.save();
-          canvas.clipRect(
-            Rect.fromLTWH(
-              deck.left,
-              deck.top - 3,
-              deck.width * v.foldProgress,
-              deck.height + 6,
-            ),
-          );
-          sprite('bridge', deck);
-          canvas.restore();
-        }
         _shore(e);
       case ComponentKind.spikeUp:
         // A pointed limestone fang: silhouette and lethal bounds share the tile.

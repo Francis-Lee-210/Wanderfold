@@ -40,8 +40,12 @@ void main() {
       c.assets = await tester.runAsync(
         () => GouacheAssets.load(root: 'assets/art/alpine'),
       );
-      c.run.inspectSection(4);
-      c.run.world.placeAtSafeSupport(x: 304, feet: 1856);
+      final section = size.width == 844 ? 4 : 3;
+      c.run.inspectSection(section);
+      c.run.world.placeAtSafeSupport(
+        x: section == 4 ? 304 : 592,
+        feet: section == 4 ? 1856 : 832,
+      );
       final boundaryKey = GlobalKey();
       await tester.pumpWidget(
         MaterialApp(
@@ -64,7 +68,16 @@ void main() {
       for (var i = 0; i < 20; i++) {
         await tester.pump(const Duration(milliseconds: 16));
       }
-      expect(c.run.player.y, lessThan(before));
+      if (section == 4) {
+        expect(c.run.player.y, lessThan(before));
+      } else {
+        expect(c.run.world.alpine!.climbing, true);
+        expect(
+          c.run.player.y,
+          greaterThanOrEqualTo(before),
+          reason: 'The exposed ascent rejects silent Up input',
+        );
+      }
       await tester.sendKeyUpEvent(LogicalKeyboardKey.keyW);
       final dir = Platform.environment['ALPINE_CAPTURE_DIR'];
       if (dir != null) {
@@ -77,8 +90,9 @@ void main() {
             format: ui.ImageByteFormat.png,
           ))!.buffer.asUint8List();
           await Directory(dir).create(recursive: true);
-          await File('$dir/cliff-ui-${size.width.toInt()}.png')
-              .writeAsBytes(bytes);
+          await File(
+            '$dir/${section == 4 ? 'cliff' : 'upper'}-ui-${size.width.toInt()}.png',
+          ).writeAsBytes(bytes);
           image.dispose();
         });
       }

@@ -103,6 +103,42 @@
       "width": 1254,
       "height": 1254,
       "sha256": "1c49f84e3b2e16db824a0ebab3f4755516183a74b52bf274cf7a9a162c6396ae"
+    },
+    "camp-hero-stride-v1": {
+      "file": "camp-hero-stride-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "c207efaebcaf07c4f4294072591c90ac97932988173a9f187fb8dc9a64ff5324"
+    },
+    "camp-npc-stride-v1": {
+      "file": "camp-npc-stride-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "aaa6ffbbd7ddb960b578377e966aacecfcf9767216209a54fc547ae3cae60532"
+    },
+    "alpine-crags-v1": {
+      "file": "alpine-crags-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "682190f88a9a2764c8aeef3319eb7e0a1433e05ba421e1d9a30a998eb4290f62"
+    },
+    "alpine-hazard-rock-v1": {
+      "file": "alpine-hazard-rock-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "d6e5c847992c699ae3498560fd0130ec9a371cf7b2612e5c242c3d9d57c0e8b3"
+    },
+    "traveller-storm-birds-v1": {
+      "file": "traveller-storm-birds-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "a1770bf133f9b92010d5a6ecda65df39d6e5ee43ceb70886a7e32bf953bfb39d"
+    },
+    "summit-sky-v1": {
+      "file": "summit-sky-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "f3523c54b3851cc3240582b89652c49bf9758f7c8b9a7101086241fed39e8fda"
     }
   },
   "sprites": {
@@ -153,6 +189,15 @@
     },
     "summit-daylight": {
       "asset": "summit-daylight-v2",
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ]
+    },
+    "summit-sky": {
+      "asset": "summit-sky-v1",
       "rect": [
         0,
         0,
@@ -466,6 +511,195 @@
         512
       ]
     },
+    "camp-hero-stride-0": {
+      "asset": "camp-hero-stride-v1",
+      "rect": [
+        0,
+        0,
+        627,
+        627
+      ]
+    },
+    "camp-hero-stride-1": {
+      "asset": "camp-hero-stride-v1",
+      "rect": [
+        627,
+        0,
+        627,
+        627
+      ]
+    },
+    "camp-hero-stride-2": {
+      "asset": "camp-hero-stride-v1",
+      "rect": [
+        0,
+        627,
+        627,
+        627
+      ]
+    },
+    "camp-hero-stride-3": {
+      "asset": "camp-hero-stride-v1",
+      "rect": [
+        627,
+        627,
+        627,
+        627
+      ]
+    },
+    "camp-npc-stride-0": {
+      "asset": "camp-npc-stride-v1",
+      "rect": [
+        0,
+        0,
+        627,
+        627
+      ]
+    },
+    "camp-npc-stride-1": {
+      "asset": "camp-npc-stride-v1",
+      "rect": [
+        627,
+        0,
+        627,
+        627
+      ]
+    },
+    "camp-npc-stride-2": {
+      "asset": "camp-npc-stride-v1",
+      "rect": [
+        0,
+        627,
+        627,
+        627
+      ]
+    },
+    "camp-npc-stride-3": {
+      "asset": "camp-npc-stride-v1",
+      "rect": [
+        627,
+        627,
+        627,
+        627
+      ]
+    },
+    "crag-0": {
+      "asset": "alpine-crags-v1",
+      "rect": [
+        0,
+        0,
+        512,
+        1024
+      ]
+    },
+    "hero-storm-0": {
+      "asset": "traveller-storm-birds-v1",
+      "rect": [
+        0,
+        0,
+        512,
+        580
+      ]
+    },
+    "bird-0": {
+      "asset": "traveller-storm-birds-v1",
+      "rect": [
+        0,
+        580,
+        512,
+        444
+      ]
+    },
+    "crag-1": {
+      "asset": "alpine-crags-v1",
+      "rect": [
+        512,
+        0,
+        512,
+        1024
+      ]
+    },
+    "hero-storm-1": {
+      "asset": "traveller-storm-birds-v1",
+      "rect": [
+        512,
+        0,
+        512,
+        580
+      ]
+    },
+    "bird-1": {
+      "asset": "traveller-storm-birds-v1",
+      "rect": [
+        512,
+        580,
+        512,
+        444
+      ]
+    },
+    "crag-2": {
+      "asset": "alpine-crags-v1",
+      "rect": [
+        1024,
+        0,
+        512,
+        1024
+      ]
+    },
+    "hero-storm-2": {
+      "asset": "traveller-storm-birds-v1",
+      "rect": [
+        1024,
+        0,
+        512,
+        580
+      ]
+    },
+    "bird-2": {
+      "asset": "traveller-storm-birds-v1",
+      "rect": [
+        1024,
+        580,
+        512,
+        444
+      ]
+    },
+    "rock-source": {
+      "asset": "alpine-hazard-rock-v1",
+      "rect": [
+        0,
+        0,
+        720,
+        765
+      ]
+    },
+    "loose-boulder": {
+      "asset": "alpine-hazard-rock-v1",
+      "rect": [
+        730,
+        120,
+        524,
+        600
+      ]
+    },
+    "hold-0": {
+      "asset": "alpine-hazard-rock-v1",
+      "rect": [
+        0,
+        790,
+        770,
+        450
+      ]
+    },
+    "hold-1": {
+      "asset": "alpine-hazard-rock-v1",
+      "rect": [
+        800,
+        750,
+        450,
+        495
+      ]
+    },
     "bridge": {
       "asset": "alpine-props-v1",
       "rect": [
@@ -732,7 +966,28 @@
     "summit-crouch": 535,
     "summit-sit": 430,
     "summit-point": 430,
-    "summit-rest": 430
+    "summit-rest": 430,
+    "camp-hero-stride-0": 589,
+    "camp-hero-stride-1": 597,
+    "camp-hero-stride-2": 565,
+    "camp-hero-stride-3": 574,
+    "camp-npc-stride-0": 621,
+    "camp-npc-stride-1": 621,
+    "camp-npc-stride-2": 586,
+    "camp-npc-stride-3": 590,
+    "hero-storm-0": 546,
+    "hero-storm-1": 546,
+    "hero-storm-2": 536
+  },
+  "scenePivots": {
+    "camp-hero-stride-0": 350,
+    "camp-hero-stride-1": 335,
+    "camp-hero-stride-2": 352,
+    "camp-hero-stride-3": 345,
+    "camp-npc-stride-0": 335,
+    "camp-npc-stride-1": 328,
+    "camp-npc-stride-2": 333,
+    "camp-npc-stride-3": 330
   },
   "animation": {
     "groundFeet": 484,

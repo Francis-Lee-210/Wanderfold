@@ -241,6 +241,11 @@ class _AlpinePageState extends State<AlpinePage>
       return controller.capture.soundPreparationHint ??
           'Stay quiet while sound calibrates.';
     }
+    if (alpine?.storm != null && alpine?.climbing == true) {
+      return alpine!.resisting
+          ? 'Hold Up to climb. Keep your voice steady; brief breathing pauses are safe.'
+          : 'The gust is pushing you down. Sustain your voice, then hold Up to climb.';
+    }
     if (alpine?.climbing == true) {
       return alpine!.anchorId == null
           ? 'Up / Down to climb. A short sound beside a piton secures your rope.'
@@ -258,7 +263,7 @@ class _AlpinePageState extends State<AlpinePage>
       final bridge = r.world.mechanisms!.view(r.world.nearbyStations.first);
       if (bridge.active) {
         return bridge.entity.kind == ComponentKind.prismBridge
-            ? 'The light bridge is formed. Cross when ready.'
+            ? 'The rock bridge is formed. Cross when ready.'
             : 'The timber bridge is locked. Cross when ready.';
       }
       return bridge.entity.kind == ComponentKind.foldingBridge
@@ -400,7 +405,11 @@ class _AlpinePageState extends State<AlpinePage>
                           mirrored: p.mirrorControls,
                         ),
                       ),
-                    if (!r.paused && !r.cinematic && r.section.zone == 'cliff')
+                    if (!r.paused &&
+                        !r.cinematic &&
+                        r.section.document.entities.any(
+                          (e) => e.kind == ComponentKind.climbWall,
+                        ))
                       Positioned(
                         bottom: p.controlHeight + p.controlLift + 18,
                         left: p.mirrorControls ? null : 16,

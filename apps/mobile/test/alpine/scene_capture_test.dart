@@ -91,6 +91,33 @@ void main() {
         }
         await capture(run, '${run.section.zone}-falling');
       }
+      for (var i = 0; i < 4; i++) {
+        final run = AlpineRun(stage)..inspectSection(2);
+        run.sceneStarted = true;
+        run.sceneSeconds = 19.12 + i * .28;
+        await capture(run, 'camp-stride-$i');
+      }
+      for (final voice in [false, true]) {
+        final run = AlpineRun(stage)..inspectSection(3);
+        run.world.placeAtSafeSupport(x: 592, feet: 832);
+        run.world.setPaused(false);
+        for (var i = 0; i < 400; i++) {
+          run.world.step(
+            PlayerInputFrame.idle,
+            climbIntent: -1,
+            worldInput: WorldInputFrame({
+              ChannelSource.audioLevel: WorldSample(
+                value: voice || i < 220 ? 700 : 0,
+                tick: run.world.ticks + 1,
+                origin: WorldInputOrigin.synthetic,
+              ),
+            }),
+          );
+        }
+        expect(run.world.alpine!.climbing, true);
+        expect(run.world.alpine!.resisting, voice);
+        await capture(run, voice ? 'storm-resist' : 'storm-slide');
+      }
       final cliff = AlpineRun(stage)..inspectSection(4);
       cliff.world.placeAtSafeSupport(x: 336, feet: 1408);
       await capture(cliff, 'cliff-gap');

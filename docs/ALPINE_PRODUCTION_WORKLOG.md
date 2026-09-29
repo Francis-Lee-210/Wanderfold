@@ -1,6 +1,6 @@
 # Alpine Ascent production worklog
 
-**Current revision:** the user's first nine device-playtest findings are addressed in [revision 1 evidence](evidence/2026-09-29-alpine-revision-1/README.md). That revision supersedes the baseline's two-wall route, ten pitons, shared scene baseline and 48-second sunrise described below. The original evidence is preserved as the previous rollback milestone.
+**Current revision:** the user's second six-item device feedback is addressed in [revision 2 evidence](evidence/2026-09-29-alpine-revision-2/README.md): attached mountain masses, independent walk cycles, cliff-sourced rockfall, upward storm resistance, the shared 5-1 prism composition with a rock deck, natural climbing holds, and a higher sunrise view with birds. The [first revision](evidence/2026-09-29-alpine-revision-1/README.md), local commit `e7a7b1e`, remains the previous rollback milestone. Both supersede the baseline details below; user acceptance is pending.
 
 ## Authority and delivery boundary
 

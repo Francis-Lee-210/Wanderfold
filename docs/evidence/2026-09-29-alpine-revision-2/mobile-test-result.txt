@@ -1,0 +1,8 @@
+00:43 +856 ~1: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/campaign/campaign_widget_test.dart: all chapter tabs and independent experiments are reachable in a fresh journey
+00:43 +857 ~1: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/campaign/campaign_widget_test.dart: all chapter tabs and independent experiments are reachable in a fresh journey
+00:43 +858 ~1: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/campaign/campaign_widget_test.dart: all chapter tabs and independent experiments are reachable in a fresh journey
+00:43 +859 ~1: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/campaign/campaign_widget_test.dart: all chapter tabs and independent experiments are reachable in a fresh journey
+00:43 +860 ~1: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/campaign/campaign_widget_test.dart: renumbered chapter two cards, guides and games share a title without changing map identity
+00:44 +861 ~1: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/campaign/campaign_widget_test.dart: small landscape supports briefing, explicit reset cancellation and visible save failure
+00:44 +862 ~1: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/campaign/campaign_widget_test.dart: (tearDownAll)
+00:44 +862 ~1: All tests passed!

@@ -223,5 +223,84 @@
     "date": "2026-09-29",
     "tool": "built-in image_gen",
     "model": "not reported"
+  },
+  {
+    "id": "camp-hero-stride-v1",
+    "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-5bf4c71e-0b5e-4cfa-8201-5f062fd1f29a.png",
+    "file": "camp-hero-stride-v1.png",
+    "prompt": "prompts/camp-hero-stride-v1.txt",
+    "refs": [
+      "art/alpine-ascent/production/masters/camp-movement-v2.png"
+    ],
+    "transparent": true,
+    "date": "2026-09-29",
+    "tool": "built-in image_gen",
+    "model": "not reported"
+  },
+  {
+    "id": "camp-npc-stride-v1",
+    "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-c536e83f-d726-4b49-9832-902e1da966c5.png",
+    "file": "camp-npc-stride-v1.png",
+    "prompt": "prompts/camp-npc-stride-v1.txt",
+    "refs": [
+      "art/alpine-ascent/production/masters/camp-movement-v2.png"
+    ],
+    "transparent": true,
+    "date": "2026-09-29",
+    "tool": "built-in image_gen",
+    "model": "not reported"
+  },
+  {
+    "id": "alpine-crags-v1",
+    "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-4f280e6c-c535-4127-9025-c5482360e9e9.png",
+    "file": "alpine-crags-v1.png",
+    "prompt": "prompts/alpine-crags-v1.txt",
+    "refs": [
+      "art/alpine-ascent/p1/images/h02-hazards-protection-v1.png"
+    ],
+    "transparent": true,
+    "date": "2026-09-29",
+    "tool": "built-in image_gen",
+    "model": "not reported"
+  },
+  {
+    "id": "alpine-hazard-rock-v1",
+    "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-121f783a-aefc-4f29-ba33-9d93cd0b22af.png",
+    "file": "alpine-hazard-rock-v1.png",
+    "prompt": "prompts/alpine-hazard-rock-v1.txt",
+    "refs": [
+      "art/alpine-ascent/p1/images/h02-hazards-protection-v1.png"
+    ],
+    "transparent": true,
+    "date": "2026-09-29",
+    "tool": "built-in image_gen",
+    "model": "not reported"
+  },
+  {
+    "id": "traveller-storm-birds-v1",
+    "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-cf1a81ef-d038-4d20-9718-3e499fd15d9c.png",
+    "file": "traveller-storm-birds-v1.png",
+    "prompt": "prompts/traveller-storm-birds-v1.txt",
+    "refs": [
+      "art/alpine-ascent/p1/images/h02-hazards-protection-v1.png",
+      "art/alpine-ascent/production/masters/camp-movement-v2.png"
+    ],
+    "transparent": true,
+    "date": "2026-09-29",
+    "tool": "built-in image_gen",
+    "model": "not reported"
+  },
+  {
+    "id": "summit-sky-v1",
+    "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-ceee4c67-80f1-4fb9-a198-6d86c1e4b316.png",
+    "file": "summit-sky-v1.png",
+    "prompt": "prompts/summit-sky-v1.txt",
+    "refs": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/alpine-ascent/production/masters/summit-daylight-v2.png"
+    ],
+    "transparent": false,
+    "date": "2026-09-29",
+    "tool": "built-in image_gen",
+    "model": "not reported"
   }
 ]

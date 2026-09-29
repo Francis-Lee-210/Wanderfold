@@ -250,10 +250,12 @@ class AlpineMechanics {
     }
     if (wall != null) {
       final bounds = cavernBounds(wall!);
-      final dy =
-          climbIntent.clamp(-1.0, 1.0) *
-          wall!.integer('speed') *
-          tuning.fixedStep;
+      // Wind on a climbing face pushes down the ascent. Voice resists the
+      // gust; Up remains the movement input and silence cannot auto-climb.
+      final intent = storm != null && !resisting
+          ? math.max(.65, climbIntent)
+          : climbIntent.clamp(-1.0, 1.0);
+      final dy = intent * wall!.integer('speed') * tuning.fixedStep;
       final candidate = before.copyWith(
         x: before.x.clamp(
           bounds.left + tuning.playerHalfWidth + 1,
@@ -270,8 +272,7 @@ class AlpineMechanics {
       moved = collision.overlaps(candidate.hitbox(tuning))
           ? candidate.copyWith(y: before.y, velocityY: 0)
           : candidate;
-      if (moved.y - tuning.playerHalfHeight <= bounds.top + 2 &&
-          climbIntent < 0) {
+      if (moved.y - tuning.playerHalfHeight <= bounds.top + 2 && intent < 0) {
         // Mantle only when the head reaches the top and adjacent footing exists.
         for (final x in [
           bounds.left - tuning.playerHalfWidth - 1,

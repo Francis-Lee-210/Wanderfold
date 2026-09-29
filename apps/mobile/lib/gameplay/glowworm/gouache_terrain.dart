@@ -16,13 +16,29 @@ class GouacheTerrain {
   void paint(Canvas canvas, Rect view) {
     final layout = TerrainLayout.of(level);
     final config = assets.manifest['terrainThemes'][theme] as Map;
+    canvas.save();
+    canvas.clipPath(layout.fill, doAntiAlias: false);
+    paintFill(canvas, view);
+    canvas.restore();
+    for (final edge in layout.edges) {
+      if (edge.end.dx < view.left ||
+          edge.start.dx > view.right ||
+          math.min(edge.start.dy, edge.end.dy) > view.bottom + 8 ||
+          math.max(edge.start.dy, edge.end.dy) < view.top - 48) {
+        continue;
+      }
+      _surface(canvas, view, edge, config);
+    }
+  }
+
+  /// World-aligned fill also joins decorative Alpine buttresses to terrain.
+  void paintFill(Canvas canvas, Rect view) {
+    final config = assets.manifest['terrainThemes'][theme] as Map;
     final width = (config['fillWidth'] as num).toDouble();
     final height = (config['fillHeight'] as num).toDouble();
     final staggered = config['fillPattern'] == 'staggered';
     final blend = (config['fillBlend'] as num? ?? 0).toDouble();
     final rowStep = height - blend;
-    canvas.save();
-    canvas.clipPath(layout.fill, doAntiAlias: false);
     canvas.drawRect(
       view,
       Paint()
@@ -95,16 +111,6 @@ class GouacheTerrain {
         canvas.restore();
         canvas.restore();
       }
-    }
-    canvas.restore();
-    for (final edge in layout.edges) {
-      if (edge.end.dx < view.left ||
-          edge.start.dx > view.right ||
-          math.min(edge.start.dy, edge.end.dy) > view.bottom + 8 ||
-          math.max(edge.start.dy, edge.end.dy) < view.top - 48) {
-        continue;
-      }
-      _surface(canvas, view, edge, config);
     }
   }
 

@@ -31,6 +31,8 @@
 
 **English:** Keep both languages until this stage's acceptance. Do not inherit 5-1's checkmarks, test counts, timings or device approval as 5-2 evidence. Issue #55 and its comments were read at production kickoff. The later user instruction requires isolated testing before chapter integration; the remote Issue was not changed. Historical V1-only/TBD-art MVP scope does not describe this later stage.
 
+**第二轮真机反馈修订 / Second device-feedback revision:** 岩台后方补上相连的山体，峭壁使用不同山峰与突出岩块；营地两人分别使用四相行走循环；落石从崖壁裂隙脱落，暴风雪改为向上攀登时持续发声抵抗下滑；5-2 直接共用 5-1 的水粉光桥绘制，只替换为岩石桥面；日出取景上移、主角位于左下，增加扑翼飞过的鸟群。 / Attached mountain roots, varied crags and natural holds, separate four-phase camp walks, cliff-shed rockfall, upward storm climbing with voice resistance, the actual shared 5-1 prism renderer with a rock deck, and higher sunrise framing with a bottom-left hero and animated birds are implemented. See [revision 2 evidence](evidence/2026-09-29-alpine-revision-2/README.md); device acceptance remains pending.
+
 ### 1.2 两处工作解释 / Two working interpretations
 
 1. **分区：** 用户前文明确要求无雪、岩石多、背景下雨的山脚，最后简写分区时未列出。本文保留该明确要求，采用 **山脚 → 山腰 → 休息区 → 向山顶攀登区 → 峭壁区 → 登顶演出区** 六个叙事分区。叙事分区不强制对应六份地图文件。 / **Regions:** The final abbreviated list omits the explicitly requested rainy, snow-free rocky foothills. Preserve them as the first of six narrative regions; narrative regions need not equal six map files.

@@ -42,20 +42,7 @@ export function drawGouacheTerrain(ctx: CanvasRenderingContext2D, level: LevelDo
     masks.set(level, mask)
   }
   ctx.save(); ctx.clip(mask); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'
-  ctx.fillStyle = config.baseColor; ctx.fillRect(view.left, view.top, view.right - view.left, view.bottom - view.top)
-  const { fillWidth: w, fillHeight: h } = config
-  const staggered = config.fillPattern === 'staggered'
-  const blend = config.fillBlend ?? 0, step = h - blend, tile = blendedTile(config, art)
-  for (let row = Math.floor(view.top / step) - (blend > 0 ? 1 : 0); row * step < view.bottom; row++) {
-    const shift = staggered && Math.abs(row % 2) === 1 ? -w / 2 : 0
-    for (let col = Math.floor((view.left - shift) / w); col * w + shift < view.right; col++) {
-      const flipX = Math.abs((col + (staggered ? row : 0)) % 2) === 1, flipY = !staggered && Math.abs(row % 2) === 1
-      ctx.save(); ctx.translate(col * w + shift + (flipX ? w : 0), row * step + (flipY ? h : 0)); ctx.scale(flipX ? -1 : 1, flipY ? -1 : 1)
-      if (tile) ctx.drawImage(tile, 0, 0, w + .5, h + .5)
-      else gouacheSprite(ctx, config.fill, 0, 0, w + .5, h + .5)
-      ctx.restore()
-    }
-  }
+  drawGouacheFill(ctx, config, view, art)
   ctx.restore()
   for (const e of layout.edges) {
     if (e.endX < view.left || e.x > view.right || Math.min(e.y, e.endY) > view.bottom + 8 || Math.max(e.y, e.endY) < view.top - 48) continue
@@ -72,5 +59,24 @@ export function drawGouacheTerrain(ctx: CanvasRenderingContext2D, level: LevelDo
       gouacheSprite(ctx, surface.sprite, 0, 0, source[2], source[3]); ctx.restore()
     }
     ctx.restore()
+  }
+}
+
+/** World-phase fill for both collidable terrain and decorative mountain roots. */
+export function drawGouacheFill(ctx:CanvasRenderingContext2D, config:TerrainTheme, view:{left:number;top:number;right:number;bottom:number}, art:TerrainArt) {
+  const {sprite:gouacheSprite}=art
+  ctx.fillStyle = config.baseColor; ctx.fillRect(view.left, view.top, view.right - view.left, view.bottom - view.top)
+  const { fillWidth: w, fillHeight: h } = config
+  const staggered = config.fillPattern === 'staggered'
+  const blend = config.fillBlend ?? 0, step = h - blend, tile = blendedTile(config, art)
+  for (let row = Math.floor(view.top / step) - (blend > 0 ? 1 : 0); row * step < view.bottom; row++) {
+    const shift = staggered && Math.abs(row % 2) === 1 ? -w / 2 : 0
+    for (let col = Math.floor((view.left - shift) / w); col * w + shift < view.right; col++) {
+      const flipX = Math.abs((col + (staggered ? row : 0)) % 2) === 1, flipY = !staggered && Math.abs(row % 2) === 1
+      ctx.save(); ctx.translate(col * w + shift + (flipX ? w : 0), row * step + (flipY ? h : 0)); ctx.scale(flipX ? -1 : 1, flipY ? -1 : 1)
+      if (tile) ctx.drawImage(tile, 0, 0, w + .5, h + .5)
+      else gouacheSprite(ctx, config.fill, 0, 0, w + .5, h + .5)
+      ctx.restore()
+    }
   }
 }

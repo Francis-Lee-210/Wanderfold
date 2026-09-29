@@ -39,13 +39,24 @@ function map(zone, height = 64) {
   return { d, solid, entity, ledge, route };
 }
 function ascent(zone) {
-  const m = map(zone), { entity, ledge, d } = m;
+  const m = map(zone), { entity, ledge, d, route } = m;
   const points = [[3,60,5,true],[10,60],[13,58],[16,56],[19,54],[22,52,5],
     [19,50],[16,48,3,false,true],[13,46],[10,44],[7,42],[3,40,4,true],
     [7,38],[16,38,4],[20,36],[23,34],[26,32,4,true],
     [23,30],[20,28],[17,26],[14,24],[11,22],[8,20],[5,18,4,true],
     [8,16],[10,14,4],[20,14,4],[24,12],[27,10],[24,8],[21,6,3]];
-  for (const p of points) ledge(...p);
+  for (const p of points) {
+    if (zone === 'upper' && [24,22,20,18,16].includes(p[1])) {
+      if (p[1] === 24) {
+        entity('climbWall','wind-face',17,18,{width:2,height:8});
+        route.push({x:592,feet:576,kind:'wall',wall:'wind-face'});
+        ledge(15,18,2,true);
+        ledge(13,16,3);
+      }
+      continue;
+    }
+    ledge(...p);
+  }
   entity('playerSpawn', 'spawn', 3, 59);
   entity('goal', 'exit', 22, 5);
   entity('fallZone', 'fall-risk', 0, 0, { width: 32, height: 64, parameters: { distance: 224 } });
@@ -69,7 +80,7 @@ function ascent(zone) {
       m.solid(15,43,3); // Snow accumulates at the cornice above the chute.
       entity('avalanche', 'snow-chute', 16, 43, { width: 4, height: 12,
         parameters: { warningMs: 2800, speed: 160, periodMs: 14000 } });
-      entity('blizzard', 'exposed-traverse', 10, 21, { width: 12, height: 9,
+      entity('blizzard', 'exposed-traverse', 17, 18, { width: 3, height: 10,
         parameters: { blowsLeft: false, threshold: 380, graceMs: 1100 } });
     }
   }
@@ -110,7 +121,7 @@ const copy = [
   ['foothills','Rain on the foothills','Climb the wet stone steps. Pebbles warn of falling rock; wait beneath a ledge.'],
   ['snowline','The first snow','Use a short sound to light your torch. Rotate the mirror until the beam meets its receiver; hold to form the light bridge.'],
   ['camp','A warm welcome','Approach the mountaineer and share a moment of shelter.'],
-  ['upper','Above the shelter','Wait for the avalanche to clear. Sustain your voice against the blizzard, with short breathing pauses.'],
+  ['upper','Above the shelter','Wait for the avalanche to clear. Hold Up on the exposed face and sustain your voice to climb against the blizzard. Brief breathing pauses are safe.'],
   ['cliff','A thread of safety','Climb and clip in with a short sound. Jump right, then left between peaks. If the rope catches you, hold Up to return to the wall.'],
   ['summit','First light','Walk to the summit and watch the morning arrive.'],
 ];
