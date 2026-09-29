@@ -775,6 +775,13 @@
   gap: 7px;
 }
 
+.recovery-status button {
+  margin-left: 6px;
+  text-decoration: underline;
+  font: inherit;
+  color: inherit;
+}
+
 .is-saved>span {
   color: #5c8b7a;
 }
