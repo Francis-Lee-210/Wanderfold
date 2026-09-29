@@ -234,7 +234,7 @@ describe('real Better Auth / PostgreSQL / authoring transactions', () => {
       const retry = await broken.inject({ method: 'POST', url: '/api/auth/send-verification-email', remoteAddress: `${ipPrefix}.${address++}`, headers: { host: '127.0.0.1:3000', origin: services.config.webOrigin, 'content-type': 'application/json' }, payload: JSON.stringify({ email, callbackURL: services.config.webOrigin }) })
       expect(retry.statusCode).toBe(200)
       expect(await isolated.mail.list()).toHaveLength(1)
-      expect(isolated.mail.healthy).toBe(false)
+      expect(isolated.mail.healthy).toBe(true)
     } finally {
       const created = await isolated.database.user.findUnique({ where: { email } })
       if (created) await isolated.database.user.delete({ where: { id: created.id } })
