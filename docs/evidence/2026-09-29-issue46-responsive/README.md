@@ -22,6 +22,7 @@ Screenshots:
 
 ## Automated checks
 
+- `npm run test:responsive --workspace @journalocracy/web` — Chromium and WebKit passed at the 899/900px Workshop boundary and seven widths for account/community horizontal overflow. This scripted regression was added after the initial manual captures.
 - `npm run lint --workspace @journalocracy/web` — pass.
 - `npm run typecheck --workspace @journalocracy/web` — pass.
 - `npm run test --workspace @journalocracy/web` — 172 passed.

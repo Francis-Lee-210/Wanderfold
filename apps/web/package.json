@@ -9,6 +9,7 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "test": "vitest run",
+    "test:responsive": "node scripts/responsive-browser-check.mjs",
     "test:watch": "vitest",
     "preview": "vite preview",
     "build:desktop-playtest": "bash ../../scripts/build-desktop-playtest.sh",
@@ -16,6 +17,7 @@
     "predev": "npm run build --workspace @journalocracy/contracts && npm run build:desktop-playtest",
     "pretypecheck": "npm run build --workspace @journalocracy/contracts",
     "pretest": "npm run build --workspace @journalocracy/contracts",
+    "pretest:responsive": "npm run build --workspace @journalocracy/contracts",
     "prebuild": "npm run build --workspace @journalocracy/contracts && npm run build:desktop-playtest",
     "pretest:watch": "npm run build --workspace @journalocracy/contracts"
   },
@@ -40,6 +42,7 @@
     "globals": "^17.11.0",
     "jsdom": "30.0.1",
     "jsqr": "1.4.0",
+    "playwright": "1.63.0",
     "typescript": "6.0.2",
     "typescript-eslint": "^8.67.0",
     "vite": "^8.2.2",
