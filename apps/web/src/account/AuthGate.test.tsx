@@ -67,6 +67,22 @@ describe('Account forms', () => {
     await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Password updated'))
     expect(auth).toHaveBeenCalledWith('reset-password', { token: 'fixture-token', newPassword: 'A-fictional-new-password' })
   })
+  it('keeps duplicate-registration guidance neutral and offers sign-in and resend', async () => {
+    vi.spyOn(localApi, 'auth').mockResolvedValue({ user: { id: 'existing-user' }, token: null })
+    render(<AuthGate onAuthenticated={async () => {}} onLocal={() => {}} resetToken={null} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Create an account' }))
+    fireEvent.change(screen.getByLabelText('Your name'), { target: { value: 'Paper author' } })
+    fireEvent.change(screen.getByLabelText('Email address'), { target: { value: 'paper@swaybound.test' } })
+    fireEvent.change(screen.getByLabelText(/Password/), { target: { value: 'Fictional-password-734!' } })
+    fireEvent.submit(screen.getByRole('button', { name: /Create account/ }).closest('form')!)
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('If a new account was created'))
+    expect(screen.queryByText(/verification message was captured/)).not.toBeInTheDocument()
+    // An accepted request must not promise that a message exists, because a
+    // local capture failure keeps the same neutral reply.
+    expect(screen.getByRole('status')).not.toHaveTextContent(/message is available/)
+    expect(screen.getByRole('button', { name: 'Back to sign in' })).toBeEnabled()
+    expect(screen.getByRole('button', { name: 'Resend verification' })).toBeEnabled()
+  })
   it('keeps resend single-flight, preserves the address and uses server retry guidance', async () => {
     let reject!: (reason: Error) => void
     const auth = vi.spyOn(localApi, 'auth').mockImplementationOnce(() => new Promise((_resolve, no) => { reject = no })).mockResolvedValue({})

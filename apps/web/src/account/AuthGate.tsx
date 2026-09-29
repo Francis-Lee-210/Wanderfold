@@ -39,7 +39,7 @@ export function AuthGate({ onAuthenticated, onLocal, resetToken, onResetComplete
       } else if (mode === 'signup') {
         await localApi.auth('sign-up/email', { name: data.get('name'), email, password: data.get('password'), callbackURL: `${location.origin}/?verified=1` })
         setMode('verifyPending')
-        setNotice('If a new account was created, a verification message is available in the local inbox. If you already have an account, sign in or request another verification message. No session has started.')
+        setNotice('Request accepted. If a new account was created, check the local inbox for a verification message. If you already have an account, sign in or request another verification message. No session has started.')
       } else if (mode === 'requestReset') {
         await localApi.auth('request-password-reset', { email, redirectTo: `${location.origin}/reset-password` })
         setNotice('Request accepted. If this address has an account, check the local inbox for a recovery link. No external email is sent.')
