@@ -64,6 +64,9 @@ describe('Account forms', () => {
     fireEvent.submit(screen.getByRole('button', { name: /Create account/ }).closest('form')!)
     await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('If a new account was created'))
     expect(screen.queryByText(/verification message was captured/)).not.toBeInTheDocument()
+    // An accepted request must not promise that a message exists, because a
+    // local capture failure keeps the same neutral reply.
+    expect(screen.getByRole('status')).not.toHaveTextContent(/message is available/)
     expect(screen.getByRole('button', { name: 'Back to sign in' })).toBeEnabled()
     expect(screen.getByRole('button', { name: 'Resend verification' })).toBeEnabled()
   })

@@ -217,18 +217,29 @@ describe('real Better Auth / PostgreSQL / authoring transactions', () => {
     expect(await services.database.verification.updateMany({ where: { identifier: `reset-password:${expiredToken}` }, data: { expiresAt: new Date(0) } })).toMatchObject({ count: 1 })
     expect((await request(bob, 'POST', '/api/auth/reset-password', { token: expiredToken, newPassword: nextPassword })).statusCode).toBe(400)
   })
-  it('does not report accepted local mail when capture storage fails', async () => {
+  it('keeps the accepted local reply neutral when capture storage fails and reports the failure on the health surface', async () => {
     const blocked = join(directory, 'blocked-mail-directory')
     await writeFile(blocked, '')
     const isolated = createServices({ ...services.config, mailDirectory: blocked })
     const broken = buildApp({}, isolated)
     const email = `capture-failure-${run}@swaybound.test`
+    const signup = () => broken.inject({ method: 'POST', url: '/api/auth/sign-up/email', remoteAddress: `${ipPrefix}.${address++}`, headers: { host: '127.0.0.1:3000', origin: services.config.webOrigin, 'content-type': 'application/json' }, payload: JSON.stringify({ name: 'Mail failure', email, password, callbackURL: services.config.webOrigin }) })
     try {
       await broken.ready()
-      const response = await broken.inject({ method: 'POST', url: '/api/auth/sign-up/email', remoteAddress: `${ipPrefix}.${address++}`, headers: { host: '127.0.0.1:3000', origin: services.config.webOrigin, 'content-type': 'application/json' }, payload: JSON.stringify({ name: 'Mail failure', email, password, callbackURL: services.config.webOrigin }) })
-      expect(response.statusCode).toBe(503)
-      expect(response.json().code).toBe('MAIL_CAPTURE_UNAVAILABLE')
+      // A registration that needed a captured message and a repeat
+      // registration that needed none must not answer differently, or the
+      // reply itself reports whether the account already existed.
+      const created = await signup()
+      const duplicate = await signup()
+      expect(created.statusCode).toBe(200)
+      expect(duplicate.statusCode).toBe(created.statusCode)
+      expect(created.json().code).toBeUndefined()
+      expect(duplicate.json().code).toBeUndefined()
+      // The verified capture failure stays truthful where it is not a reply.
       expect(isolated.mail.healthy).toBe(false)
+      const readiness = await broken.inject({ method: 'GET', url: '/api/v1/ready', headers: { host: '127.0.0.1:3000' } })
+      expect(readiness.statusCode).toBe(503)
+      expect(readiness.json()).toEqual({ status: 'mail_unavailable' })
       await unlink(blocked)
       await mkdir(blocked)
       const retry = await broken.inject({ method: 'POST', url: '/api/auth/send-verification-email', remoteAddress: `${ipPrefix}.${address++}`, headers: { host: '127.0.0.1:3000', origin: services.config.webOrigin, 'content-type': 'application/json' }, payload: JSON.stringify({ email, callbackURL: services.config.webOrigin }) })
@@ -242,6 +253,58 @@ describe('real Better Auth / PostgreSQL / authoring transactions', () => {
     }
   })
 
+  it('answers recovery and verification requests identically for known and unknown addresses through capture failure and recovery', async () => {
+    const resetTarget = await register('neutral-reset-target')
+    const verifyTarget = await register('neutral-verify-target', false)
+    const unknownEmail = `neutral-absent-${run}@swaybound.test`
+    const blocked = join(directory, 'blocked-neutral-mail-directory')
+    await writeFile(blocked, '')
+    const isolated = createServices({ ...services.config, mailDirectory: blocked })
+    const broken = buildApp({}, isolated)
+    const post = (url: string, payload: Record<string, unknown>) => broken.inject({
+      method: 'POST', url, remoteAddress: `${ipPrefix}.${address++}`,
+      headers: { host: '127.0.0.1:3000', origin: services.config.webOrigin, 'content-type': 'application/json' },
+      payload: JSON.stringify(payload),
+    })
+    const reset = (email: string) => post('/api/auth/request-password-reset', { email, redirectTo: `${services.config.webOrigin}/reset-password` })
+    const resend = (email: string) => post('/api/auth/send-verification-email', { email, callbackURL: services.config.webOrigin })
+    try {
+      await broken.ready()
+      // A known address must not answer differently from an unknown one just
+      // because only the known one produced a mail write that then failed.
+      const unknownReset = await reset(unknownEmail)
+      const knownReset = await reset(resetTarget.email)
+      const unknownResend = await resend(unknownEmail)
+      const knownResend = await resend(verifyTarget.email)
+      expect({ known: knownReset.statusCode, unknown: unknownReset.statusCode }).toEqual({ known: 200, unknown: 200 })
+      expect({ known: knownResend.statusCode, unknown: unknownResend.statusCode }).toEqual({ known: 200, unknown: 200 })
+      expect(knownReset.body).toBe(unknownReset.body)
+      expect(knownResend.body).toBe(unknownResend.body)
+      expect(knownReset.json().code).toBeUndefined()
+      expect(knownResend.json().code).toBeUndefined()
+      // The verified write failure stays truthful on the service surface.
+      expect(isolated.mail.healthy).toBe(false)
+      const readiness = await broken.inject({ method: 'GET', url: '/api/v1/ready', headers: { host: '127.0.0.1:3000' } })
+      expect(readiness.statusCode).toBe(503)
+      expect(readiness.json()).toEqual({ status: 'mail_unavailable' })
+      // Recovery publishes captured mail again without changing either reply.
+      await unlink(blocked)
+      await mkdir(blocked)
+      const recoveredUnknownReset = await reset(unknownEmail)
+      const recoveredKnownReset = await reset(resetTarget.email)
+      const recoveredUnknownResend = await resend(unknownEmail)
+      const recoveredKnownResend = await resend(verifyTarget.email)
+      expect({ known: recoveredKnownReset.statusCode, unknown: recoveredUnknownReset.statusCode }).toEqual({ known: 200, unknown: 200 })
+      expect({ known: recoveredKnownResend.statusCode, unknown: recoveredUnknownResend.statusCode }).toEqual({ known: 200, unknown: 200 })
+      expect(recoveredKnownReset.body).toBe(recoveredUnknownReset.body)
+      expect(recoveredKnownResend.body).toBe(recoveredUnknownResend.body)
+      expect(isolated.mail.healthy).toBe(true)
+      expect((await isolated.mail.list()).filter((mail) => mail.to === resetTarget.email && mail.subject.startsWith('Reset')).length).toBeGreaterThan(0)
+      expect((await isolated.mail.list()).filter((mail) => mail.to === verifyTarget.email && mail.subject.startsWith('Verify')).length).toBeGreaterThan(0)
+    } finally {
+      await broken.close().catch(() => {})
+    }
+  })
   it('enforces stored invariants in PostgreSQL and revokes logout sessions', async () => {
     await expect(services.database.$executeRaw`UPDATE draft SET revision = 0 WHERE id = ${draftId}::uuid`).rejects.toThrow()
     expect((await request(alice, 'GET', `/api/v1/drafts/${draftId}`)).json().revision).toBe(5)
