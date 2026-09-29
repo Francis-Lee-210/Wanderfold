@@ -28,4 +28,12 @@ describe('Local API browser boundary', () => {
       expect(changed).toHaveBeenCalledTimes(2)
     } finally { window.removeEventListener(ACCESS_CHANGED_EVENT, changed) }
   })
+  it('uses the server retry header for rate limits and leaves missing guidance unspecified', async () => {
+    const before = Date.now()
+    const limited = new LocalApi(vi.fn<typeof fetch>().mockResolvedValue(new Response(JSON.stringify({ message: 'Too many requests' }), { status: 429, headers: { 'X-Retry-After': '45' } })))
+    await expect(limited.auth('send-verification-email', { email: 'paper@example.test' })).rejects.toMatchObject({ status: 429, retryAt: expect.any(Number) })
+    try { await limited.auth('send-verification-email', { email: 'paper@example.test' }) } catch (error) { expect((error as { retryAt: number }).retryAt).toBeGreaterThanOrEqual(before + 45000) }
+    const unknown = new LocalApi(vi.fn<typeof fetch>().mockResolvedValue(new Response(null, { status: 429 })))
+    await expect(unknown.auth('request-password-reset', { email: 'paper@example.test' })).rejects.toMatchObject({ status: 429, retryAt: null })
+  })
 })

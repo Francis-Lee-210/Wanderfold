@@ -9,7 +9,18 @@ export interface ServerDraft extends DraftSummary { document: LevelDocumentV1 | 
 export class RequestError extends Error {
   readonly status: number
   readonly code: string
-  constructor(status: number, code: string, message: string) { super(message); this.status = status; this.code = code }
+  readonly retryAt: number | null
+  constructor(status: number, code: string, message: string, retryAt: number | null = null) { super(message); this.status = status; this.code = code; this.retryAt = retryAt }
+}
+function retryTime(response: Response): number | null {
+  const value = response.headers.get('X-Retry-After') ?? response.headers.get('Retry-After')
+  if (!value) return null
+  if (/^\d+$/.test(value)) {
+    const seconds = Number(value)
+    return Number.isSafeInteger(seconds) && seconds > 0 && seconds <= 86400 ? Date.now() + seconds * 1000 : null
+  }
+  const date = Date.parse(value)
+  return Number.isFinite(date) && date > Date.now() && date <= Date.now() + 86400000 ? date : null
 }
 type Transport = typeof fetch
 function object(value: unknown): Record<string, unknown> {
@@ -48,7 +59,7 @@ export class LocalApi {
       if (this.owner && (response.status === 401 || ['EMAIL_UNVERIFIED', 'MODERATOR_REQUIRED', 'SESSION_CHANGED'].includes(code))) {
         window.dispatchEvent(new Event(ACCESS_CHANGED_EVENT))
       }
-      throw new RequestError(response.status, code, typeof error.message === 'string' ? error.message : 'The local server could not complete this request.')
+      throw new RequestError(response.status, code, typeof error.message === 'string' ? error.message : 'The local server could not complete this request.', response.status === 429 ? retryTime(response) : null)
     }
     return value
   }

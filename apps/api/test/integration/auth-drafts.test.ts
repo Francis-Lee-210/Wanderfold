@@ -1,5 +1,5 @@
-import { randomBytes, randomUUID } from 'node:crypto'
-import { mkdtemp, readFile, rm } from 'node:fs/promises'
+import { createHmac, randomBytes, randomUUID } from 'node:crypto'
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
@@ -99,6 +99,16 @@ describe('real Better Auth / PostgreSQL / authoring transactions', () => {
     }
     await services.mail.flush()
     const url = new URL((await services.mail.list()).find((mail) => mail.to === alice.email)!.url)
+    const token = url.searchParams.get('token')!
+    const payload = JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString('utf8')) as { email: string; iat: number; exp: number }
+    expect(payload.exp - payload.iat).toBe(3600)
+    const [header] = token.split('.')
+    const expiredPayload = Buffer.from(JSON.stringify({ ...payload, exp: payload.iat - 1 })).toString('base64url')
+    const signed = `${header}.${expiredPayload}`
+    const expiredToken = `${signed}.${createHmac('sha256', services.config.authSecret).update(signed).digest('base64url')}`
+    const expired = new URL(url); expired.searchParams.set('token', expiredToken)
+    expect([400, 302]).toContain((await request(alice, 'GET', expired.pathname + expired.search)).statusCode)
+    expect((await services.database.user.findUniqueOrThrow({ where: { id: alice.id } })).emailVerified).toBe(false)
     const bad = new URL(url); bad.searchParams.set('token', 'tampered')
     const rejected = await request(alice, 'GET', bad.pathname + bad.search)
     expect(rejected.statusCode === 400 || rejected.statusCode === 302).toBe(true)
@@ -188,6 +198,9 @@ describe('real Better Auth / PostgreSQL / authoring transactions', () => {
   it('resets through captured recovery mail, invalidates old sessions and rejects expired sessions', async () => {
     const oldCookie = bob.cookie
     expect((await request(bob, 'POST', '/api/auth/request-password-reset', { email: bob.email, redirectTo: `${services.config.webOrigin}/reset-password` })).statusCode).toBe(200)
+    const unknown = await request(bob, 'POST', '/api/auth/request-password-reset', { email: `absent-${run}@swaybound.test`, redirectTo: `${services.config.webOrigin}/reset-password` })
+    expect(unknown.statusCode).toBe(200)
+    expect(unknown.json().message).toBe('If this email exists in our system, check your email for the reset link')
     await services.mail.flush()
     const mail = (await services.mail.list()).find((mail) => mail.to === bob.email && mail.subject.startsWith('Reset'))!
     expect(mail).toBeDefined()
@@ -200,6 +213,30 @@ describe('real Better Auth / PostgreSQL / authoring transactions', () => {
     await services.database.session.updateMany({ where: { userId: bob.id }, data: { expiresAt: new Date(0) } })
     expect((await request(bob, 'GET', '/api/v1/me')).statusCode).toBe(401)
     expect((await request(bob, 'POST', '/api/auth/reset-password', { token, newPassword: nextPassword })).statusCode).toBe(400)
+    expect((await request(bob, 'POST', '/api/auth/request-password-reset', { email: bob.email, redirectTo: `${services.config.webOrigin}/reset-password` })).statusCode).toBe(200)
+    await services.mail.flush()
+    const newest = (await services.mail.list()).find((item) => item.to === bob.email && item.subject.startsWith('Reset') && item.url !== mail.url)!
+    const expiredToken = new URL(newest.url).pathname.split('/').at(-1)!
+    expect(await services.database.verification.updateMany({ where: { identifier: `reset-password:${expiredToken}` }, data: { expiresAt: new Date(0) } })).toMatchObject({ count: 1 })
+    expect((await request(bob, 'POST', '/api/auth/reset-password', { token: expiredToken, newPassword: nextPassword })).statusCode).toBe(400)
+  })
+  it('does not report accepted local mail when capture storage fails', async () => {
+    const blocked = join(directory, 'blocked-mail-directory')
+    await writeFile(blocked, '')
+    const isolated = createServices({ ...services.config, mailDirectory: blocked })
+    const broken = buildApp({}, isolated)
+    const email = `capture-failure-${run}@swaybound.test`
+    try {
+      await broken.ready()
+      const response = await broken.inject({ method: 'POST', url: '/api/auth/sign-up/email', remoteAddress: `${ipPrefix}.${address++}`, headers: { host: '127.0.0.1:3000', origin: services.config.webOrigin, 'content-type': 'application/json' }, payload: JSON.stringify({ name: 'Mail failure', email, password, callbackURL: services.config.webOrigin }) })
+      expect(response.statusCode).toBe(503)
+      expect(response.json().code).toBe('MAIL_CAPTURE_UNAVAILABLE')
+      expect(isolated.mail.healthy).toBe(false)
+    } finally {
+      const created = await isolated.database.user.findUnique({ where: { email } })
+      if (created) await isolated.database.user.delete({ where: { id: created.id } })
+      await broken.close().catch(() => {})
+    }
   })
 
   it('enforces stored invariants in PostgreSQL and revokes logout sessions', async () => {

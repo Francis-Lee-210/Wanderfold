@@ -61,6 +61,14 @@ describe('Workshop account lifetime', () => {
     expect(screen.queryByRole('heading', { name: 'Alice collection' })).not.toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Browse published stages/ })).toHaveAttribute('href', '/community')
   })
+  it('does not treat a forged verified query parameter as server verification', async () => {
+    history.replaceState(null, '', '/?verified=1')
+    vi.spyOn(localApi, 'me').mockResolvedValue(null)
+    render(<App />)
+    expect(await screen.findByText(/Sign in to let the server confirm/)).toBeInTheDocument()
+    expect(screen.queryByText(/email is verified/i)).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Welcome back.' })).toBeInTheDocument()
+  })
   it('refreshes a changed administrator role without waiting for a focus event', async () => {
     const admin = { ...alice, role: 'admin' as const }
     const me = vi.spyOn(localApi, 'me').mockResolvedValue(admin)
