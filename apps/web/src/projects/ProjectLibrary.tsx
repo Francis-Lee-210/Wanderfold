@@ -4,7 +4,7 @@ import type { LevelDocumentV2 } from '@journalocracy/contracts'
 import { errorMessage, localApi } from './api'
 import type { Account, DraftSummary, ServerDraft } from './api'
 
-export function ProjectLibrary({ account, accessAvailable, onOpen, onLocal, onSignOut }: { account: Account; accessAvailable: boolean; onOpen: (record: ServerDraft) => void; onLocal: () => void; onSignOut: () => Promise<void> }) {
+export function ProjectLibrary({ account, accessAvailable, onOpen, onLocal, onSignOut }: { account: Account; accessAvailable: boolean; onOpen: (record: ServerDraft) => boolean; onLocal: () => void; onSignOut: () => Promise<void> }) {
   const [api] = useState(() => localApi.forAccount(account.id))
   const [archived, setArchived] = useState(false); const [rows, setRows] = useState<DraftSummary[]>([])
   const [cursor, setCursor] = useState<string | null>(null); const [busy, setBusy] = useState(true); const [error, setError] = useState('')
@@ -24,10 +24,13 @@ export function ProjectLibrary({ account, accessAvailable, onOpen, onLocal, onSi
   }
   async function create() {
     if (!creation.current) { creation.current = { requestId: crypto.randomUUID(), document: blankSheet(title.trim() || 'Untitled fold') }; setRetryCreate(true) }
-    const generation = lifetime.current
-    const record = await api.create(creation.current.document, creation.current.requestId)
-    if (generation !== lifetime.current) return
-    creation.current = null; setRetryCreate(false); onOpen(record)
+    const pending = creation.current; const generation = lifetime.current
+    const record = await api.create(pending.document, pending.requestId)
+    // Keep the idempotency key and payload until the editor actually opens. A response
+    // that lands after access was lost, or after an account switch, must neither reveal
+    // account-private state nor forget the retry that prevents a duplicate stage.
+    if (generation !== lifetime.current || creation.current !== pending || !onOpen(record)) return
+    creation.current = null; setRetryCreate(false)
   }
   async function open(id: string) { const generation = lifetime.current; const record = await api.get(id); if (generation === lifetime.current) onOpen(record) }
   function reload(nextArchived = archived) { lifetime.current++; setBusy(true); setError(''); setRows([]); setCursor(null); setArchived(nextArchived); setRefresh(value => value + 1) }
