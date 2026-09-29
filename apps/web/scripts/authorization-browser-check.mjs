@@ -40,19 +40,24 @@ async function check(name, browserType, origin) {
 
     role = 'author'
     await page.goto(`${origin}/`)
-    await page.getByText('author@swaybound.test · Author').waitFor()
+    await page.getByText('author@swaybound.test · Verified email · Signed in · Author').waitFor()
     assert.equal(await page.getByRole('link', { name: 'Review table' }).count(), 0)
     await page.screenshot({ path: `${evidence}${name.toLowerCase()}-author.png`, fullPage: true })
 
     role = 'admin'
     await page.reload()
-    await page.getByText('author@swaybound.test · Administrator').waitFor()
+    await page.getByText('author@swaybound.test · Verified email · Signed in · Administrator').waitFor()
     assert.ok(await page.getByRole('link', { name: 'Review table' }).isVisible())
     await page.screenshot({ path: `${evidence}${name.toLowerCase()}-admin.png`, fullPage: true })
 
     await page.goto(`${origin}/community/moderation`)
     await page.getByRole('heading', { name: 'Keep the stage welcoming.' }).waitFor()
+    await page.getByText('No pending submissions in this queue.').waitFor()
     role = 'author'; rejected = true
+    await page.waitForFunction(() => {
+      const button = [...document.querySelectorAll('button')].find(item => item.textContent?.includes('Refresh queue'))
+      return button !== undefined && !button.disabled
+    })
     await page.getByRole('button', { name: 'Refresh queue' }).click()
     await page.getByText('Author · your work and reports').waitFor()
     await page.getByText('This area is for configured moderators.').waitFor()
