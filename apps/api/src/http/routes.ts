@@ -9,6 +9,14 @@ import { publicPlayRoutes } from '../public-play/routes.js'
 
 export async function productRoutes(app: FastifyInstance, services: Services) {
   const { config, auth, drafts } = services
+  // With required email verification Better Auth answers a known, an unknown
+  // and an existing address with the same accepted reply, and it only writes
+  // mail for the address that needs it. Turning this request's capture failure
+  // into an error reply would therefore report whether an account exists, or
+  // already existed, so these routes keep the accepted reply and let the
+  // verified failure reach operators through the /api/v1/ready health surface
+  // and the request log instead.
+  const mailRoutes = ['/api/auth/sign-up/email', '/api/auth/send-verification-email', '/api/auth/request-password-reset']
   await app.register(cors, { origin: [config.webOrigin, config.authUrl], credentials: true, methods: ['GET', 'POST', 'PUT', 'PATCH', 'OPTIONS'], allowedHeaders: ['Content-Type', 'X-Swaybound-Account', 'Authorization'] })
   app.addHook('onRequest', async (request, reply) => {
     reply.headers({ 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer' })
@@ -35,7 +43,14 @@ export async function productRoutes(app: FastifyInstance, services: Services) {
   }
 
   app.route({ method: ['GET', 'POST'], url: '/api/auth/*', handler: async (request, reply) => {
-    const response = await auth.handler(new Request(new URL(request.url, config.authUrl), { method: request.method, headers: authHeaders(request), ...(request.body === undefined ? {} : { body: JSON.stringify(request.body) }) }))
+    const { result: response, flush: flushRequestMail } = await services.mail.withRequest(() => auth.handler(new Request(new URL(request.url, config.authUrl), { method: request.method, headers: authHeaders(request), ...(request.body === undefined ? {} : { body: JSON.stringify(request.body) }) })))
+    // Better Auth may swallow mail callback errors, so confirm the local
+    // capture. Its outcome never changes the reply: the reply is identical for
+    // every address, so a per-request error would expose account existence.
+    if (response.ok && request.method === 'POST' && mailRoutes.includes(request.url)) {
+      try { await flushRequestMail() }
+      catch { request.log.error({ code: 'MAIL_CAPTURE_UNAVAILABLE', url: request.url }, 'Local mail capture failed; the accepted reply was kept account-neutral') }
+    }
     reply.code(response.status)
     for (const [key, value] of response.headers) if (key !== 'set-cookie') reply.header(key, value)
     const cookies = response.headers.getSetCookie()
