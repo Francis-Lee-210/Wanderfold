@@ -94,6 +94,9 @@ describe('real Better Auth / PostgreSQL / authoring transactions', () => {
     alice = await register('alice', false)
     expect((await signIn(alice)).statusCode).toBe(403)
     expect((await request(alice, 'GET', '/api/v1/me')).statusCode).toBe(401)
+    for (const path of ['/api/v1/drafts', '/api/v1/author/publications', '/api/v1/community/my-reports', '/api/v1/moderation/submissions']) {
+      expect((await request(alice, 'GET', path)).statusCode).toBe(401)
+    }
     await services.mail.flush()
     const url = new URL((await services.mail.list()).find((mail) => mail.to === alice.email)!.url)
     const bad = new URL(url); bad.searchParams.set('token', 'tampered')

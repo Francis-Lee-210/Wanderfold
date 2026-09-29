@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:responsive": "node scripts/responsive-browser-check.mjs",
+    "test:authorization": "node scripts/authorization-browser-check.mjs",
     "test:watch": "vitest",
     "preview": "vite preview",
     "build:desktop-playtest": "bash ../../scripts/build-desktop-playtest.sh",

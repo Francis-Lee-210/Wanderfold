@@ -1,7 +1,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
-import { localApi } from './projects/api'
+import { ACCESS_CHANGED_EVENT, localApi } from './projects/api'
 import type { Account, ServerDraft } from './projects/api'
 import { blankSheet } from './editor/view/browser-draft'
 
@@ -50,5 +50,25 @@ describe('Workshop account lifetime', () => {
     await screen.findByRole('heading', { name: 'A fresh beginning.' })
     await waitFor(() => expect(location.search).toBe(''))
     expect(screen.getByLabelText('Confirm new password')).toBeInTheDocument()
+  })
+  it('removes the private collection after a protected request discovers an expired session', async () => {
+    const me = vi.spyOn(localApi, 'me').mockResolvedValue(alice)
+    render(<App />)
+    await screen.findByRole('heading', { name: 'Alice collection' })
+    me.mockResolvedValue(null)
+    act(() => { window.dispatchEvent(new Event(ACCESS_CHANGED_EVENT)) })
+    await screen.findByRole('heading', { name: 'Welcome back.' })
+    expect(screen.queryByRole('heading', { name: 'Alice collection' })).not.toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Browse published stages/ })).toHaveAttribute('href', '/community')
+  })
+  it('refreshes a changed administrator role without waiting for a focus event', async () => {
+    const admin = { ...alice, role: 'admin' as const }
+    const me = vi.spyOn(localApi, 'me').mockResolvedValue(admin)
+    render(<App />)
+    await screen.findByRole('heading', { name: 'Alice collection' })
+    me.mockResolvedValue(alice)
+    act(() => { window.dispatchEvent(new Event(ACCESS_CHANGED_EVENT)) })
+    await waitFor(() => expect(me).toHaveBeenCalledTimes(2))
+    expect(screen.getByRole('heading', { name: 'Alice collection' })).toBeInTheDocument()
   })
 })

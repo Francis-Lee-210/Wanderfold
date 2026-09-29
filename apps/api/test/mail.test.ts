@@ -12,7 +12,7 @@ it('captures local messages durably, rejects outside links and reports write fai
     await mail.flush()
     const saved = await new MailCapture(directory, ['http://127.0.0.1:3000']).list()
     expect(saved).toHaveLength(1)
-    expect((await stat(join(directory, `${saved[0].id}.json`))).mode & 0o777).toBe(0o600)
+    if (process.platform !== 'win32') expect((await stat(join(directory, `${saved[0].id}.json`))).mode & 0o777).toBe(0o600)
     mail.enqueue({ to: 'fictional@swaybound.test', subject: 'Bad link', url: 'https://example.com/' })
     await expect(mail.flush()).rejects.toThrow('Local email capture failed')
     expect(await mail.list()).toHaveLength(1)
