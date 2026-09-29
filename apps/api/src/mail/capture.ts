@@ -14,9 +14,9 @@ export interface CapturedMail {
 /** Local delivery adapter. Nothing in this module opens an external connection. */
 export class MailCapture {
   private pending = new Map<number, Promise<boolean>>()
-  private failures = new Set<number>()
   private sequence = 0
-  private failed = false
+  private latestOutcomeSequence = 0
+  private latestOutcomeSucceeded = true
   private requestOperations = new AsyncLocalStorage<Promise<boolean>[]>()
 
   readonly directory: string
@@ -28,7 +28,7 @@ export class MailCapture {
 
   enqueue(message: Pick<CapturedMail, 'to' | 'subject' | 'url'>): void {
     const sequence = ++this.sequence
-    const operation = this.write(message).then(() => true, () => { this.failed = true; this.failures.add(sequence); return false })
+    const operation = this.write(message).then(() => { this.recordOutcome(sequence, true); return true }, () => { this.recordOutcome(sequence, false); return false })
     this.pending.set(sequence, operation)
     this.requestOperations.getStore()?.push(operation)
     void operation.finally(() => this.pending.delete(sequence))
@@ -43,20 +43,19 @@ export class MailCapture {
     } }
   }
 
-  checkpoint() { return this.sequence }
-
-  async flushSince(checkpoint: number): Promise<void> {
-    const operations = [...this.pending].filter(([sequence]) => sequence > checkpoint).map(([, operation]) => operation)
-    const outcomes = await Promise.all(operations)
-    if (outcomes.some(success => !success) || [...this.failures].some(sequence => sequence > checkpoint)) throw new Error('Local email capture failed')
-  }
-
   async flush(): Promise<void> {
-    await Promise.all(this.pending.values())
-    if (this.failed) throw new Error('Local email capture failed')
+    const outcomes = await Promise.all(this.pending.values())
+    if (outcomes.some(success => !success)) throw new Error('Local email capture failed')
   }
 
-  get healthy() { return !this.failed }
+  get healthy() { return this.latestOutcomeSucceeded }
+
+  private recordOutcome(sequence: number, succeeded: boolean) {
+    if (sequence >= this.latestOutcomeSequence) {
+      this.latestOutcomeSequence = sequence
+      this.latestOutcomeSucceeded = succeeded
+    }
+  }
 
   private async write(message: Pick<CapturedMail, 'to' | 'subject' | 'url'>) {
     if (!this.origins.includes(new URL(message.url).origin) || message.to.length > 320 || message.subject.length > 160) {
