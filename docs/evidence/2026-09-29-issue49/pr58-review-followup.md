@@ -4,11 +4,17 @@ The private community page remains mounted by account identity while session con
 
 PR #57's local verification/recovery flow and account-neutral signup response are integrated in this branch. Merge conflicts in shared account and API files were resolved with both changes retained. Mail-send results are scoped to the originating request, including concurrent sends, and readiness recovers after a successful retry. The account-keyed project library now stays mounted but hidden and inert during a temporary session check, preserving its uncertain create request until the same account is confirmed.
 
+## Late create response repair
+
+A successful create response could previously open the private editor after session confirmation failed and discard its retry identity. `App` now checks the current session confirmation and account identity when opening a project, and reports whether opening succeeded. `ProjectLibrary` clears its pending payload and request ID only after a successful open. Same-account recovery retries the identical payload and request ID; a confirmed account switch isolates the new account's state.
+
+Regression tests cover a successful create resolving during an unconfirmed session, retry after recovery, and an old-account response resolving after an account switch. The focused race regression failed on `671a95d` and passes with this repair. PR #57's account-neutral mail-failure fix and its regression coverage are also incorporated.
+
 ## Verification
 
-- `npm run test --workspace @journalocracy/web -- --run src/App.test.tsx src/projects/ProjectLibrary.session.test.tsx src/community/CommunityApp.test.tsx src/community/PublicationPanel.test.tsx`: passed, 4 files and 14 tests. Covers retaining an edited biography while private UI is hidden, same-account workshop recovery, retrying the same uncertain create payload and request ID after session loss, account isolation after a confirmed switch, and publication retry after remount.
-- Web lint and typecheck passed.
-- API mail unit test passed; API and Web lint and typecheck passed after resolving the shared-file merge.
-- `npm run test:authorization --workspace @journalocracy/web`: passed in Chromium and WebKit after updating the browser assertions for the combined role label and waiting for session checks to re-enable the private page.
-- The publication retry component test verifies the saved request ID and payload survive a remount and newer edits. A full browser check remains outstanding.
-- The repository's database integration suite was not run because `DATABASE_URL` and `TEST_DATABASE_URL` are not configured in this environment. The browser auth check has the same dedicated-database requirement.
+- Before integrating the shared auth fix, full `npm run check` passed: Web 196, API 8 and contracts 45 tests, plus art validation, lint, typecheck and production builds.
+- The independent Sol reviewer cleared the repaired source and focused session regressions.
+- Earlier authorization browser checks passed in Chromium and WebKit. The new deferred-response race is verified by React component tests, not a new full-browser race check.
+- The shared auth repair passed real registration, local mail, verification, session and recovery in Chromium and WebKit on PR #57 using an isolated PostgreSQL database. See [auth evidence](../2026-09-29-pr57-review-followup.md).
+
+- After integrating the shared auth fix, full `npm run check` passed again: Web 197, API 8 and contracts 45 tests, lint, typecheck, art validation and builds. The full PostgreSQL integration suite passed 46/46 against the isolated test database.
