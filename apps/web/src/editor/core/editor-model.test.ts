@@ -408,6 +408,30 @@ describe('folding bridge authoring', () => {
 })
 
 describe('reusable alpine themes', () => {
+  it('preserves legacy vertical snapshots when changing the authoring theme', () => {
+    for(const zone of ['upper','cliff']) {
+      const legacy=JSON.parse(readFileSync(`../mobile/assets/levels/alpine-${zone}.region.json`,'utf8'))
+      const editor=model()
+      editor.replace(legacy)
+      editor.setTheme('alpine-snow')
+      expect(editor.getSnapshot().document.entities).toEqual(legacy.entities)
+      expect(editor.getSnapshot().document.terrain).toEqual(legacy.terrain)
+      expect(validateLevelV2(JSON.parse(canonicalJson(editor.getSnapshot().document)),'playable')).toEqual([])
+      editor.undo()
+      expect(canonicalJson(editor.getSnapshot().document)).toBe(canonicalJson(legacy))
+    }
+  })
+  it('exports shared materials without official mountain plates', () => {
+    const web=JSON.parse(readFileSync('public/art/alpine/manifest.json','utf8'))
+    const mobile=JSON.parse(readFileSync('../mobile/assets/art/alpine/manifest.json','utf8'))
+    expect(Object.keys(web.files).filter(id=>id.startsWith('stage-'))).toEqual([])
+    expect(Object.keys(mobile.files).some(id=>id.startsWith('stage-'))).toBe(true)
+    for(const name of ['rain-flat','snow-flat','bridge','mirror','receiver','rock-fill']) {
+      expect(web.sprites[name]).toEqual(mobile.sprites[name])
+      const id=web.sprites[name].asset
+      expect(web.files[id].sha256).toBe(mobile.files[id].sha256)
+    }
+  })
   it('persists an explicit theme as one undoable edit without changing geometry', () => {
     const editor = model(), before = editor.getSnapshot().document
     editor.setTheme('alpine-snow')
@@ -421,13 +445,13 @@ describe('reusable alpine themes', () => {
     editor.undo(); expect(editor.getSnapshot().document.themeId).toBe('alpine-snow')
     editor.replace(createLevelV2()); expect(editor.getSnapshot().document).not.toHaveProperty('themeId')
   })
-  it('imports every bounded vertical template with ordinary validation and restores the prior sheet', () => {
-    for(const zone of ['foothills','snowline','upper','cliff']) {
-      const template=JSON.parse(readFileSync(`public/levels/alpine-${zone}.region.json`,'utf8'))
+  it('imports each horizontal material example with ordinary validation and restores the prior sheet', () => {
+    for(const zone of ['rain','snow']) {
+      const template=JSON.parse(readFileSync(`public/levels/alpine-${zone}.horizontal.json`,'utf8'))
       expect(validateLevelV2(template, 'playable')).toEqual([])
       const editor=model(), before=canonicalJson(editor.getSnapshot().document)
       editor.replace(template)
-      expect(editor.getSnapshot().document.dimensions.height).toBe(64)
+      expect(editor.getSnapshot().document.dimensions.height).toBe(18)
       expect(canonicalJson(editor.getSnapshot().document)).toBe(canonicalJson(template))
       editor.undo(); expect(canonicalJson(editor.getSnapshot().document)).toBe(before)
     }

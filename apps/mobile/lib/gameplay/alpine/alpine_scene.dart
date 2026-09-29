@@ -15,8 +15,8 @@ import 'alpine_mechanics.dart';
 import 'alpine_landscape.dart';
 import 'alpine_run.dart';
 
-/// The same themed terrain, sprites and hazard telegraphs used by V2 snapshots.
-/// Only the optional official run supplies the camp and summit cinematics.
+/// Ordinary snapshots share materials and mechanisms. The official run alone
+/// adds the bespoke mountain mattes, camp and summit cinematics.
 class AlpineScene extends CustomPainter {
   AlpineScene({
     required this.assets,
@@ -95,11 +95,17 @@ class AlpineScene extends CustomPainter {
       Paint()..color = const Color(0x257f97a8),
     );
     c.translate(-x, -y);
-    AlpineLandscape.paint(c, assets, level, view);
+    AlpineLandscape.paint(
+      c,
+      assets,
+      level,
+      view,
+      officialZone: run?.section.zone,
+    );
     for (final e in level.entities.where(
       (e) => e.kind == ComponentKind.climbWall,
     )) {
-      AlpineLandscape.cliff(c, assets, level, e, view);
+      AlpineLandscape.cliff(c, assets, level, e, view, official: run != null);
     }
     _hazards(c, view);
     decorations.paint(c, 'back', view, assets.fallbackAtlas);
@@ -111,7 +117,7 @@ class AlpineScene extends CustomPainter {
           : level.themeId == 'alpine-cliff'
           ? 'ice-rock'
           : 'snow-rock',
-    ).paint(c, view);
+    ).paint(c, view, surfacesOnly: run != null);
     AlpineLandscape.snowSlopes(c, assets, level, view);
     decorations.paint(c, 'front', view, assets.fallbackAtlas);
     paintPaperMechanisms(

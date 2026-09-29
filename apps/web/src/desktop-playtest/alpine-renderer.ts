@@ -1,10 +1,9 @@
-import { alpineCliff } from '../art/alpine-landscape'
 import { alpineWeather } from '../art/alpine-weather'
 import { drawPaperSprite } from '../art/paper-atlas'
 import { decorationVisibility } from '../art/decoration-visibility'
 import type { LevelDocumentV2, LevelEntity } from '@journalocracy/contracts'
 import type { DesktopState, MechanismState } from './types'
-import { alpineHero, alpineEntity, alpineRockFill, alpineOutcrops, alpineSprite, drawAlpineTerrain, loadAlpinePack } from '../art/alpine-pack'
+import { alpineHero, alpineEntity, alpineSprite, drawAlpineTerrain, loadAlpinePack } from '../art/alpine-pack'
 let loading=false
 export function renderAlpineRuntime(ctx:CanvasRenderingContext2D,size:{width:number;height:number},level:LevelDocumentV2,state:DesktopState, fallback: (e:LevelEntity,m:MechanismState,visible:{x:number;y:number;width:number;height:number}) => void) {
   if(!loading){loading=true;void loadAlpinePack().catch(()=>{loading=false})}
@@ -17,8 +16,6 @@ export function renderAlpineRuntime(ctx:CanvasRenderingContext2D,size:{width:num
   alpineSprite(ctx,rain?'rain-background':'snow-background',0,-32-y/(level.dimensions.height*32)*40,width,Math.max(height+80,width*2/3))
   ctx.fillStyle='#7f97a825';ctx.fillRect(0,0,width,height)
   ctx.translate(-x,-y)
-  alpineOutcrops(ctx,level,{left:x,top:y,right:x+width,bottom:y+height})
-  for(const e of level.entities.filter(e=>e.kind==='climbWall'))alpineCliff(ctx,level,e,alpineSprite,alpineRockFill,{left:x,top:y,right:x+width,bottom:y+height})
   const decorationPolicy=decorationVisibility(level)
   const decorations=(layer:'back'|'front')=>{
     for(let row=Math.max(0,Math.floor(y/32));row<Math.min(level.dimensions.height,Math.ceil((y+height)/32));row++)for(let col=Math.max(0,Math.floor(x/32));col<Math.min(level.dimensions.width,Math.ceil((x+width)/32));col++){const i=row*level.dimensions.width+col,kind=level.decorations[layer][i];if(kind!=='none'&&!decorationPolicy.hiddenReason(kind,i))drawPaperSprite(ctx,kind,col*32,row*32)}
@@ -47,10 +44,10 @@ export function renderAlpineRuntime(ctx:CanvasRenderingContext2D,size:{width:num
   drawAlpineTerrain(ctx,level,{left:x,top:y,right:x+width,bottom:y+height})
   decorations('front')
   for(const e of level.entities) {
-    if(e.kind==='playerSpawn'||e.kind==='climbWall'||e.kind==='slope')continue
+    if(e.kind==='playerSpawn'||e.kind==='slope')continue
     if(e.kind==='crumblingLedge'&&(state.cavern?.cracks[e.id]??0)>=1)continue
     const m=state.mechanisms.find(m=>m.id===e.id)
-    if(!alpineEntity(ctx,e,m,a,rain,level)&&m)fallback(e,m,{x,y,width,height})
+    if(!alpineEntity(ctx,e,m,a,rain)&&m)fallback(e,m,{x,y,width,height})
   }
   if(a?.anchor){ctx.strokeStyle='#d6a859';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(a.anchor.x,a.anchor.y);ctx.quadraticCurveTo((a.anchor.x+p.x)/2-8,(a.anchor.y+p.y)/2+(a.ropeTaut?0:12),p.x,p.y+4);ctx.stroke()}
   const torch=!rain&&!!state.cavern,walking=p.grounded&&Math.abs(p.velocityX)>8

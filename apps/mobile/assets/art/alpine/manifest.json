@@ -163,6 +163,36 @@
       "width": 1536,
       "height": 1024,
       "sha256": "2bb56e85b3735d5fe016214c29d21a831f5a1e0d2d30318ecdb889ed3a6f22f5"
+    },
+    "stage-cliff-mountain-v1": {
+      "file": "stage-cliff-mountain-v1.png",
+      "width": 887,
+      "height": 1774,
+      "sha256": "445c37e2572f72ebb25e2501d7d862f3998c06ca824e411ef4b3d283dc853390"
+    },
+    "stage-snow-mountain-v1": {
+      "file": "stage-snow-mountain-v1.png",
+      "width": 887,
+      "height": 1774,
+      "sha256": "f8e4579edf9d88d716ad3a6ffba5d31e505f3acf27963e20287aaf36ddc0ade7"
+    },
+    "stage-rain-mountain-v1": {
+      "file": "stage-rain-mountain-v1.png",
+      "width": 887,
+      "height": 1774,
+      "sha256": "17cd8c881a63bcc058881201f4a6dfa6887459cd93418e14fca1365611b9d084"
+    },
+    "stage-snow-buttresses-v1": {
+      "file": "stage-snow-buttresses-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "576d3dfb72ffd596e5007af10e0fe74746774c80f6d3793afeeed3e8da88c324"
+    },
+    "stage-rain-buttresses-v1": {
+      "file": "stage-rain-buttresses-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "f5ecff807896d90aa22795f7140a968508374e9bed53e3e5e124f8c9603e006e"
     }
   },
   "sprites": {
@@ -902,6 +932,87 @@
         0,
         1536,
         1024
+      ]
+    },
+    "stage-rain-mountain": {
+      "asset": "stage-rain-mountain-v1",
+      "rect": [
+        0,
+        0,
+        887,
+        1774
+      ]
+    },
+    "stage-snow-mountain": {
+      "asset": "stage-snow-mountain-v1",
+      "rect": [
+        0,
+        0,
+        887,
+        1774
+      ]
+    },
+    "stage-cliff-mountain": {
+      "asset": "stage-cliff-mountain-v1",
+      "rect": [
+        0,
+        0,
+        887,
+        1774
+      ]
+    },
+    "stage-rain-buttress-0": {
+      "asset": "stage-rain-buttresses-v1",
+      "rect": [
+        0,
+        0,
+        418,
+        1254
+      ]
+    },
+    "stage-rain-buttress-1": {
+      "asset": "stage-rain-buttresses-v1",
+      "rect": [
+        418,
+        0,
+        418,
+        1254
+      ]
+    },
+    "stage-rain-buttress-2": {
+      "asset": "stage-rain-buttresses-v1",
+      "rect": [
+        836,
+        0,
+        418,
+        1254
+      ]
+    },
+    "stage-snow-buttress-0": {
+      "asset": "stage-snow-buttresses-v1",
+      "rect": [
+        0,
+        0,
+        418,
+        1254
+      ]
+    },
+    "stage-snow-buttress-1": {
+      "asset": "stage-snow-buttresses-v1",
+      "rect": [
+        418,
+        0,
+        418,
+        1254
+      ]
+    },
+    "stage-snow-buttress-2": {
+      "asset": "stage-snow-buttresses-v1",
+      "rect": [
+        836,
+        0,
+        418,
+        1254
       ]
     }
   },

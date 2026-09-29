@@ -4,29 +4,25 @@ import 'dart:ui' as ui;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/gameplay/alpine/alpine_landscape.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/gouache_assets.dart';
-import 'package:journalocracy_mobile/levels/component_catalogue.dart';
 
 import 'authored_route_test.dart' show loadStage;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  test('cliff roots remain identical as the camera passes the old culling edge', () async {
+  test('official mountain stays continuous through vertical camera movement', () async {
     final stage = await loadStage(), level = stage.sections[4].document;
     final assets = await GouacheAssets.load(root: 'assets/art/alpine');
     addTearDown(assets.dispose);
-    final wall = level.entities.firstWhere(
-      (e) => e.kind == ComponentKind.climbWall,
-    );
-    final top = (wall.y + wall.height) * 32.0 + 129;
+    const top = 1600.0;
     Future<Uint8List> capture(double y) async {
       final recorder = ui.PictureRecorder(), canvas = ui.Canvas(recorder);
       canvas.translate(0, -y);
-      AlpineLandscape.cliff(
+      AlpineLandscape.paint(
         canvas,
         assets,
         level,
-        wall,
         ui.Rect.fromLTWH(0, y, 1024, 100),
+        officialZone: 'cliff',
       );
       final picture = recorder.endRecording(),
           image = await picture.toImage(1024, 100);
@@ -60,17 +56,28 @@ void main() {
     );
   });
   test(
-    'every decorative shelf root reaches the map base in world coordinates',
+    'a snow theme never opts a custom snapshot into official scenery',
     () async {
-      final stage = await loadStage();
-      for (final section in stage.sections.where((s) => !s.scenic)) {
-        final level = section.document;
-        for (final (shelf, root, _) in AlpineLandscape.supports(level)) {
-          expect(root.top, greaterThan(level.height * 32));
-          expect(AlpineLandscape.supportBounds(shelf, root).bottom, root.top);
-          expect(root.width, greaterThan(shelf.width));
-        }
-      }
+      final stage = await loadStage(),
+          assets = await GouacheAssets.load(root: 'assets/art/alpine');
+      addTearDown(assets.dispose);
+      final recorder = ui.PictureRecorder(), canvas = ui.Canvas(recorder);
+      AlpineLandscape.paint(
+        canvas,
+        assets,
+        stage.sections[1].document,
+        const ui.Rect.fromLTWH(0, 1400, 1024, 500),
+      );
+      final picture = recorder.endRecording(),
+          image = await picture.toImage(1024, 500);
+      final pixels = (await image.toByteData())!.buffer.asUint8List();
+      expect(
+        pixels.every((b) => b == 0),
+        true,
+        reason: 'Only an official run may paint the ascent mountain',
+      );
+      image.dispose();
+      picture.dispose();
     },
   );
 }

@@ -130,10 +130,29 @@ const sections = maps.map((m, i) => {
   parseLevelV2(m.d, 'playable');
   const [zone, label, hint] = copy[i], file = `alpine-${zone}.region.json`;
   output(`apps/mobile/assets/levels/${file}`, m.d);
-  if (['foothills','snowline','upper','cliff'].includes(zone)) output(`apps/web/public/levels/${file}`, m.d);
   return { id: `alpine-${zone}`, zone, label, hint, asset: `assets/levels/${file}`, sha256: hash(m.d), scenic: zone === 'camp' || zone === 'summit' };
 });
 output('apps/mobile/assets/levels/alpine-ascent.stage.json', { schemaVersion: 1, id: 'alpine-ascent',
   rulesVersion: 'swaybound-1/alpine-1', assetPackId: 'alpine-gouache-v1', sections });
 output('art/alpine-ascent/production/route-anchors.json', Object.fromEntries(maps.map((m,i) => [copy[i][0], m.route])));
 console.log(`${check ? 'Checked' : 'Built'} six bounded alpine regions; campaign registration unchanged.`);
+
+// A separate horizontal material example, never the official ascent geometry.
+for(const theme of ['rain','snow']) {
+  const d=map('snowline',18).d;
+  d.dimensions.width=64;d.themeId=`alpine-${theme}`;d.title=`Alpine ${theme} · horizontal workshop`;
+  d.terrain=Array(64*18).fill('empty');d.decorations={back:Array(64*18).fill('none'),front:Array(64*18).fill('none')};
+  for(const [a,b] of [[0,12],[16,28],[34,47],[51,64]])for(let y=15;y<18;y++)for(let x=a;x<b;x++)d.terrain[y*64+x]='solid';
+  for(let x=38;x<42;x++)d.terrain[12*64+x]='oneWay';
+  for(let x=43;x<46;x++)d.terrain[10*64+x]='oneWay';
+  function add(kind,id,x,y,width,height,activation) {
+    const def=COMPONENTS[kind],source=def.sources[0],binding=source?`ch-${source}`:null;
+    if(source&&!d.channels.some(c=>c.id===binding))d.channels.push({id:binding,source,fallback:CHANNELS[source].fallback});
+    d.entities.push({id,kind,definitionVersion:def.version,x,y,width:width??def.width[2],height:height??def.height[2],rotation:0,parameters:componentDefaults(kind),binding,activation:source?activation:null,track:[]});
+  }
+  add('playerSpawn','spawn',2,14);add('goal','exit',61,14);add('checkpoint','rest',36,14);
+  add('foldingBridge','snow-bridge',12,15,4,1,{x:10,y:12,width:2,height:3});
+  add('prismBridge','snow-light-bridge',28,13,6,3,{x:25,y:12,width:3,height:3});
+  add('crumblingLedge','stone-slabs',47,15,4,1);
+  parseLevelV2(d,'playable');output(`apps/web/public/levels/alpine-${theme}.horizontal.json`,d);
+}

@@ -34,3 +34,21 @@ Contracts, schema, Dart validation, editor import/export, desktop playtest and
 rendering must evolve together. Legacy fixtures and campaign tests remain
 regression gates. Production images carry provenance and bounded sprite frames;
 terrain collision remains authored geometry, never inferred from image pixels.
+
+## 2026-09-29 scope amendment — official mountains and horizontal authoring
+
+The user rejected the long polygon edges in the reusable mountain system and
+explicitly removed mountain composition from Web authoring scope. Stage 5-2
+now owns its painted mountain masses and their world-space placement. A Theme
+alone must never synthesize mountains from terrain or opt a snapshot into the
+official composition. Mountain plates are excluded from the Web asset export.
+
+The Web alpine palette offers wet/snowy rock material, one-way stone slabs,
+ordinary slopes, folding and prism bridges, crumbling ledges, lights and the
+normal spawn/checkpoint/goal markers. Rain and snow examples are horizontal.
+Climb walls, pitons, alpine hazards and high-fall regions are no longer offered
+by that palette. Existing four theme IDs and component contracts remain valid
+for old imports, selection/property editing and the shared Dart runtime; no
+saved content is removed. Camp/sunrise and mountain staging remain official-only.
+This amendment supersedes earlier commitments to reusable vertical mountain
+composition without changing deterministic movement or publication scope.

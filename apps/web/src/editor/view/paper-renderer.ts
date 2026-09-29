@@ -1,5 +1,4 @@
-import { alpineCliff } from '../../art/alpine-landscape'
-import { alpineEntity, alpineRockFill, alpineOutcrops, alpineSprite, drawAlpineTerrain } from '../../art/alpine-pack'
+import { alpineEntity, alpineSprite, drawAlpineTerrain } from '../../art/alpine-pack'
 import { gouacheEntity, gouacheSprite } from '../../art/gouache-pack'
 import { drawGouacheTerrain } from '../../art/gouache-terrain'
 import type { ComponentKind, DecorationKind, GridPoint, GridRect, LevelDocumentV2, LevelEntity } from '@journalocracy/contracts'
@@ -194,16 +193,14 @@ export function renderPaperMap(ctx: CanvasRenderingContext2D, size: SurfaceSize,
     decoration(ctx, kind, x * TILE, y * TILE, decorationPolicy.hiddenReason(kind, index) !== null, false)
   }
   const drawEntity = (item: LevelEntity, selected: boolean, preview = false) => {
-    if (alpine && item.kind === 'climbWall' && !preview) {
-      // Painted with the mountain background, selected bounds remain editable.
-    } else if (gouache && item.kind === 'slope') {
+    if (gouache && item.kind === 'slope') {
       // Placed slopes already belong to the continuous terrain pass. A ghost
       // needs its own slope-only pass so it keeps the same fill and surface.
       if (preview && alpine) drawAlpineTerrain(ctx, { ...document, terrain: Array(document.terrain.length).fill('empty'), entities: [item] }, { left: item.x*TILE, top: item.y*TILE, right:(item.x+item.width)*TILE, bottom:(item.y+item.height)*TILE })
       else if (preview) drawGouacheTerrain(ctx, { ...document, terrain: Array(document.terrain.length).fill('empty'), entities: [item] }, cave ? 'limestone' : 'pasture', {
         left: item.x * TILE, top: item.y * TILE, right: (item.x + item.width) * TILE, bottom: (item.y + item.height) * TILE,
       })
-    } else if (!gouache || !(alpine ? alpineEntity(ctx, item, undefined, undefined, document.themeId === 'alpine-rain', document) : gouacheEntity(ctx, item))) {
+    } else if (!gouache || !(alpine ? alpineEntity(ctx, item, undefined, undefined, document.themeId === 'alpine-rain') : gouacheEntity(ctx, item))) {
       entity(ctx, item, selected, document.terrain[item.y * width + item.x] === 'solid', spikeHasSolidBacking(document.terrain, width, item.x, item.y, item.kind))
     }
     if (selected && gouache) { ctx.strokeStyle = '#e4c58c'; ctx.lineWidth = 2; ctx.strokeRect(item.x * TILE - 2, item.y * TILE - 2, item.width * TILE + 4, item.height * TILE + 4) }
@@ -215,8 +212,6 @@ export function renderPaperMap(ctx: CanvasRenderingContext2D, size: SurfaceSize,
     else if (!gouache && kind === 'oneWay') drawPaperSprite(ctx, `ledge-${ledgeArtMask(document.terrain, width, x, y)}`, px, py)
   }
   if (alpine) {
-    alpineOutcrops(ctx, document, {left:x0*TILE,top:y0*TILE,right:x1*TILE,bottom:y1*TILE})
-    for(const e of document.entities.filter(e=>e.kind==='climbWall'))alpineCliff(ctx,document,e,alpineSprite,alpineRockFill,{left:x0*TILE,top:y0*TILE,right:x1*TILE,bottom:y1*TILE})
     drawAlpineTerrain(ctx, document, {left:x0*TILE,top:y0*TILE,right:x1*TILE,bottom:y1*TILE})
   }
   else if (gouache) drawGouacheTerrain(ctx, document, cave ? 'limestone' : 'pasture', { left: x0*TILE, top: y0*TILE, right: x1*TILE, bottom: y1*TILE })

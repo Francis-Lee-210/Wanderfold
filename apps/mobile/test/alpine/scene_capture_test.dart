@@ -121,6 +121,17 @@ void main() {
       final cliff = AlpineRun(stage)..inspectSection(4);
       cliff.world.placeAtSafeSupport(x: 336, feet: 1408);
       await capture(cliff, 'cliff-gap');
+      for (final (index, x, feet, name) in <(int, double, double, String)>[
+        (0, 272, 1216, 'foothills-crossing'),
+        (1, 464, 768, 'snowline-high'),
+        (3, 656, 896, 'upper-high'),
+        (4, 400, 864, 'cliff-second'),
+        (4, 336, 288, 'cliff-third'),
+      ]) {
+        final run = AlpineRun(stage)..inspectSection(index);
+        run.world.placeAtSafeSupport(x: x, feet: feet);
+        await capture(run, name);
+      }
       final prism = AlpineRun(stage)..inspectSection(1);
       prism.world.placeAtSafeSupport(x: 272, feet: 1216);
       prism.world.setPaused(false);

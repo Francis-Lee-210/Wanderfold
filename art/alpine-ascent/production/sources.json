@@ -355,5 +355,75 @@
     "date": "2026-09-29",
     "tool": "built-in image_gen",
     "model": "not reported"
+  },
+  {
+    "id": "stage-cliff-mountain-v1",
+    "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-33504794-270e-4ab1-bff0-f749ccbec62d.png",
+    "file": "stage-cliff-mountain-v1.png",
+    "prompt": "prompts/stage-cliff-mountain-v1.txt",
+    "refs": [
+      "art/alpine-ascent/p1/images/k05-protected-cliff-v1.png"
+    ],
+    "transparent": true,
+    "date": "2026-09-29",
+    "tool": "built-in image_gen",
+    "model": "not reported",
+    "scope": "official-stage"
+  },
+  {
+    "id": "stage-snow-mountain-v1",
+    "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-54ae579d-b56c-4236-a8ed-73c8d1518848.png",
+    "file": "stage-snow-mountain-v1.png",
+    "prompt": "prompts/stage-snow-mountain-v1.txt",
+    "refs": [
+      "art/alpine-ascent/p1/images/k02-snowline-torch-v1.png"
+    ],
+    "transparent": true,
+    "date": "2026-09-29",
+    "tool": "built-in image_gen",
+    "model": "not reported",
+    "scope": "official-stage"
+  },
+  {
+    "id": "stage-rain-mountain-v1",
+    "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-7e50ef25-435f-4404-b1c0-521791ef44ab.png",
+    "file": "stage-rain-mountain-v1.png",
+    "prompt": "prompts/stage-rain-mountain-v1.txt",
+    "refs": [
+      "art/alpine-ascent/p1/images/k01-rainy-foothills-v2.png"
+    ],
+    "transparent": true,
+    "date": "2026-09-29",
+    "tool": "built-in image_gen",
+    "model": "not reported",
+    "scope": "official-stage"
+  },
+  {
+    "id": "stage-snow-buttresses-v1",
+    "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-01ed84d8-460d-4357-9909-d73d7ce7fddf.png",
+    "file": "stage-snow-buttresses-v1.png",
+    "prompt": "prompts/stage-snow-buttresses-v1.txt",
+    "refs": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/alpine-ascent/production/masters/stage-snow-mountain-v1.png"
+    ],
+    "transparent": true,
+    "date": "2026-09-29",
+    "tool": "built-in image_gen",
+    "model": "not reported",
+    "scope": "official-stage"
+  },
+  {
+    "id": "stage-rain-buttresses-v1",
+    "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-0d236709-7dc1-4429-b931-90cd0e927b47.png",
+    "file": "stage-rain-buttresses-v1.png",
+    "prompt": "prompts/stage-rain-buttresses-v1.txt",
+    "refs": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/alpine-ascent/production/masters/stage-rain-mountain-v1.png"
+    ],
+    "transparent": true,
+    "date": "2026-09-29",
+    "tool": "built-in image_gen",
+    "model": "not reported",
+    "scope": "official-stage"
   }
 ]

@@ -57,6 +57,8 @@ for(let i=0;i<4;i++) {cell(`camp-hero-stride-${i}`,'traveller-ground-v3',i+1,4,2
 for(const [name,index] of Object.entries({'npc-rest':0,'npc-wave':1,'npc-point':2,'npc-idle':3}))cell(name,'camp-npc-v3',index,4,2);
 for(const [i,name] of ['camp-handshake','camp-pour','camp-handoff','camp-sip'].entries())cell(name,'camp-hospitality-v4',i,2,2);
 full('snow-fill','snow-slope-v1');
+for(const name of ['rain','snow','cliff'])full(`stage-${name}-mountain`,`stage-${name}-mountain-v1`);
+for(const name of ['rain','snow'])for(let i=0;i<3;i++)cell(`stage-${name}-buttress-${i}`,`stage-${name}-buttresses-v1`,i,3,1);
 const terrain = (prefix, baselines) => ({ fill:'rock-fill',baseColor:'#343e48',fillWidth:512,fillHeight:342,
   fillPattern:'staggered',fillBlend:32,ribbonScale:.25,ribbonDepth:32,ribbonRise:7,
   surfaces:Object.fromEntries(['flat','up','down'].map((shape,i)=>[shape,{sprite:`${prefix}-${shape}`,baselineStart:baselines[i][0],baselineEnd:baselines[i][1]}])) });
@@ -95,7 +97,10 @@ const manifestText=JSON.stringify(manifest,null,2)+'\n';
 output(new URL('manifest.json',source),manifestText);
 for(const target of ['apps/mobile/assets/art/alpine/','apps/web/public/art/alpine/']) {
   const dir=new URL(target,root); if(!check)mkdirSync(dir,{recursive:true});
-  for(const f of Object.values(files)) output(new URL(f.file,dir),readFileSync(new URL(`masters/${f.file}`,source)));
-  output(new URL('manifest.json',dir),manifestText);
+  const web=target.startsWith('apps/web');
+  const exportedFiles=Object.fromEntries(Object.entries(files).filter(([id])=>!web||!id.startsWith('stage-')));
+  const exportedSprites=Object.fromEntries(Object.entries(sprites).filter(([,s])=>s.asset in exportedFiles));
+  for(const f of Object.values(exportedFiles)) output(new URL(f.file,dir),readFileSync(new URL(`masters/${f.file}`,source)));
+  output(new URL('manifest.json',dir),JSON.stringify({...manifest,files:exportedFiles,sprites:exportedSprites},null,2)+'\n');
 }
-console.log(`${check?'Checked':'Exported'} ${Object.keys(files).length} alpine masters and ${Object.keys(sprites).length} frames, byte-for-byte to both clients.`);
+console.log(`${check?'Checked':'Exported'} ${Object.keys(files).length} alpine masters and ${Object.keys(sprites).length} frames; shared material bytes match, official mountain mattes stay in Mobile.`);

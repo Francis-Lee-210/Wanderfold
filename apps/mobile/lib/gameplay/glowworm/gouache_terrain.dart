@@ -13,13 +13,15 @@ class GouacheTerrain {
   final LevelDocumentV2 level;
   final String theme;
 
-  void paint(Canvas canvas, Rect view) {
+  void paint(Canvas canvas, Rect view, {bool surfacesOnly = false}) {
     final layout = TerrainLayout.of(level);
     final config = assets.manifest['terrainThemes'][theme] as Map;
-    canvas.save();
-    canvas.clipPath(layout.fill, doAntiAlias: false);
-    paintFill(canvas, view);
-    canvas.restore();
+    if (!surfacesOnly) {
+      canvas.save();
+      canvas.clipPath(layout.fill, doAntiAlias: false);
+      paintFill(canvas, view);
+      canvas.restore();
+    }
     for (final edge in layout.edges) {
       if (edge.end.dx < view.left ||
           edge.start.dx > view.right ||
@@ -27,7 +29,7 @@ class GouacheTerrain {
           math.max(edge.start.dy, edge.end.dy) < view.top - 48) {
         continue;
       }
-      _surface(canvas, view, edge, config);
+      _surface(canvas, view, edge, config, maxDepth: surfacesOnly ? 8 : null);
     }
   }
 
@@ -114,7 +116,13 @@ class GouacheTerrain {
     }
   }
 
-  void _surface(Canvas canvas, Rect view, TerrainEdge edge, Map config) {
+  void _surface(
+    Canvas canvas,
+    Rect view,
+    TerrainEdge edge,
+    Map config, {
+    double? maxDepth,
+  }) {
     if (edge.ledge && config['ledgeSprite'] is String) {
       assets.draw(
         canvas,
@@ -135,7 +143,9 @@ class GouacheTerrain {
     final baseline = (row['baselineStart'] as num).toDouble();
     final sourceRise = (row['baselineEnd'] as num).toDouble() - baseline;
     final width = source.width * scale;
-    final depth = edge.ledge ? 12.0 : (config['ribbonDepth'] as num).toDouble();
+    final depth =
+        maxDepth ??
+        (edge.ledge ? 12.0 : (config['ribbonDepth'] as num).toDouble());
     final rise = (config['ribbonRise'] as num? ?? 5).toDouble();
     canvas.save();
     canvas.clipPath(

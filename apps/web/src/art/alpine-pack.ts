@@ -1,4 +1,4 @@
-import { alpineCliff, alpineMountainRoots, alpineSnowSlopes } from './alpine-landscape'
+import { alpineSnowSlopes } from './alpine-landscape'
 import type { LevelDocumentV2, LevelEntity } from '@journalocracy/contracts'
 import type { DesktopState, MechanismState } from '../desktop-playtest/types'
 import type { TerrainTheme } from './gouache-pack'
@@ -15,7 +15,7 @@ export function loadAlpinePack(): Promise<void> {
     if (!response.ok) throw new Error('Alpine artwork unavailable')
     const metadata = await response.json() as Pack
     // Official-only scenic actors and plates do not belong to the editor.
-    await Promise.all(Object.entries(metadata.files).filter(([id]) => !/camp|summit/.test(id)).map(([id, file]) => new Promise<void>((resolve, reject) => {
+    await Promise.all(Object.entries(metadata.files).filter(([id]) => !/camp|summit|^stage-/.test(id)).map(([id, file]) => new Promise<void>((resolve, reject) => {
       const image = new Image(); image.onload = () => { images.set(id,image); resolve() }
       image.onerror = () => reject(new Error(`Artwork missing: ${id}`)); image.src = `/art/alpine/${file.file}`
     })))
@@ -48,7 +48,7 @@ export function drawAlpineTerrain(ctx: CanvasRenderingContext2D, level: LevelDoc
   drawGouacheTerrain(ctx,level,alpineMaterial(level),view,art)
   const snow=pack?.terrainThemes['snow-slope'];if(snow)alpineSnowSlopes(ctx,level,view,(c,v)=>drawGouacheFill(c,snow,v,art))
 }
-export function alpineEntity(ctx: CanvasRenderingContext2D, e: LevelEntity, state?: MechanismState, alpine?: DesktopState['alpine'], rainy = false, level?: LevelDocumentV2): boolean {
+export function alpineEntity(ctx: CanvasRenderingContext2D, e: LevelEntity, state?: MechanismState, alpine?: DesktopState['alpine'], rainy = false): boolean {
   const x=e.x*32,y=e.y*32,w=e.width*32,h=e.height*32
   const draw: typeof alpineSprite = (ctx, id, ...rect) => alpineSprite(ctx, rainy && ['bridge','mirror','receiver','rock','piton','lantern'].includes(id) ? `rain-${id}` : id, ...rect)
   switch(e.kind) {
@@ -76,17 +76,11 @@ export function alpineEntity(ctx: CanvasRenderingContext2D, e: LevelEntity, stat
     case 'piton':
       ctx.save();ctx.globalAlpha=alpine?.confirmed.includes(e.id)?1:.65;draw(ctx,'piton',x+7,y+5,20,27);ctx.restore();return true
     case 'climbWall':
-      if(level)alpineCliff(ctx,level,e,alpineSprite,alpineRockFill)
+      draw(ctx,'rock-fill',x,y,w,h);
+      for(let n=0;n<e.height;n++)draw(ctx,`hold-${n%2}`,x+w/2-14,y+n*32,28,22)
       return true
     case 'rockfall': case 'avalanche': case 'blizzard': case 'fallZone': case 'headlamp':
       if(!state){ctx.save();ctx.strokeStyle=e.kind==='fallZone'?'#bc6f59':'#d8caa6';ctx.setLineDash([6,8]);ctx.strokeRect(x,y,w,h);ctx.restore()}return true
     default:return false
   }
-}
-
-export function alpineOutcrops(ctx: CanvasRenderingContext2D, level: LevelDocumentV2, view: {left:number;top:number;right:number;bottom:number}) {
-  if(pack)alpineMountainRoots(ctx,level,view,alpineRockFill)
-}
-export function alpineRockFill(ctx:CanvasRenderingContext2D,view:{left:number;top:number;right:number;bottom:number}) {
-  const config=pack?.terrainThemes['ice-rock'];if(config)drawGouacheFill(ctx,config,view,art)
 }

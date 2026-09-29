@@ -1,6 +1,6 @@
 # Alpine Ascent production worklog
 
-**Current revision:** [revision 3 evidence](evidence/2026-09-29-alpine-revision-3/README.md) addresses the latest four findings: canonical camp costumes, stable full-depth mountain roots with sloping flanks, and voice resistance restricted to a dedicated snow slope. A complete avalanche motion preview is supplied for approval; production avalanche behavior is unchanged. Local `dfca6e9` (revision 2) remains the previous rollback milestone. Chapter integration and physical-device acceptance remain pending.
+**Current revision:** [revision 4 evidence](evidence/2026-09-29-alpine-revision-4/README.md) separates bespoke official mountain artwork from horizontal Web theme materials. It replaces the long polygon mountain contours, adds fixed painted rock shoulders and continuous lower masses, and replaces the four vertical editor examples with two horizontal examples. Legacy maps remain compatible. Local `dce8f8b` (revision 3) is the previous rollback milestone. The avalanche proposal, Chapter integration and physical-device acceptance remain pending.
 
 ## Authority and delivery boundary
 

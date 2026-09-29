@@ -56,7 +56,7 @@
 | 项目 / Item | 制作基线 / Baseline |
 | --- | --- |
 | 关卡 / Stage | 第五章 5-2，一个正式离线关卡，接在 5-1 后。 / One official offline Chapter 5 stage after 5-1. |
-| 内容身份 / Identity | 官方内容 ID：`alpine-ascent`；资产包：`alpine-gouache-v1`；主题：`alpine-rain` / `alpine-snow` / `alpine-storm` / `alpine-cliff`。 / Official stage ID, asset pack and four registered reusable themes. |
+| 内容身份 / Identity | 官方内容 ID：`alpine-ascent`；资产包：`alpine-gouache-v1`；主题：`alpine-rain` / `alpine-snow` / `alpine-storm` / `alpine-cliff`。 / Official stage ID and asset pack; four registered theme IDs retained for compatibility, two offered for horizontal authoring. |
 | 核心路径 / Traversal | 整体净进度向上，局部允许左右折返、断桥跳跃和短下降；高处与低处是实际可玩坐标。 / Net upward progression with local traverses, gaps and short descents; elevation is real geometry. |
 | 画幅 / View | 工作解释：沿用横屏与二维侧视，改变推进方向及镜头；没有要求竖屏、俯视或旋转世界重力。 / Working interpretation: retain landscape and side view while changing route/camera direction. |
 | 画风 / Style | 与 5-1 一致的水粉绘本媒介、笔触、纸感与层次。 / Preserve 5-1's gouache medium, brush scale, paper texture and hierarchy. |
@@ -246,7 +246,7 @@ Use a bounded hazardous front distinct from background powder. Contact fails; au
 
 ### 6.7 持续发声抵抗强暴风雪 / Sustained sound against blizzards
 
-**2026-09-29 playtest revision:** Resistance belongs to a dedicated, fully snow-covered Slope. It is active only while the traveller stands on that slope inside the authored Blizzard region. Left/right movement follows the incline; voice counters downhill wind. Jumping ledges, airborne movement, Climb Walls and Safety Rope hangs have no resistance requirement. This supersedes the earlier upper-face prototype. The same explicit Slope + Blizzard combination is reusable in the Web editor.
+**2026-09-29 playtest revision:** Resistance belongs to a dedicated, fully snow-covered Slope. It is active only while the traveller stands on that slope inside the authored Blizzard region. Left/right movement follows the incline; voice counters downhill wind. Jumping ledges, airborne movement, Climb Walls and Safety Rope hangs have no resistance requirement. This supersedes the earlier upper-face prototype. The later horizontal-authoring decision removes Blizzard from the Web palette; legacy documents remain supported by the shared runtime.
 
 **已确认结果 / Confirmed outcome:** 玩家在指定强暴风雪区持续发声，与风雪对抗；停止或不足时受到反向推力，可能被吹离立足点并高坠。持续发声不是自动向上飞行，也不直接移动角色。
 
@@ -413,6 +413,8 @@ Evaluate recovery after foothill teaching, at the snowline, around camp, before 
 First evaluate ordinary bounded V2 submaps. If composition/taller regions are needed, record an explicit official-stage contract and supplemental ADR covering bounds, anchors, altitude continuity, identity and saves while preserving cave compatibility. No unbounded world or public-validator bypass is implied, and this guide changes no accepted ADR/schema.
 
 ### 10.3 Web 与公开能力边界 / Authoring and public-support scope
+
+**最新用户决定 / Latest user decision (2026-09-29):** 取消山体兼容 Web 编辑器的要求。5-2 山体采用关卡专用水粉画稿与构图，移除自动拼接的线性多边形轮廓。Web 雪山主题仅提供普通横版关卡可复用的岩石材质、单向石板、坡面、雪景桥和光桥、碎裂岩台及灯等基础元素；提供雨岩和雪景两个横版示例。攀爬墙、固定钉、雪山灾害和高坠区域不再出现在该素材栏，旧地图导入与属性编辑继续兼容。此决定覆盖本指南早期纵向地形复用承诺，不改变官方向上攀登路线。 / Mountains become bespoke official-stage artwork and composition. Web offers horizontal rain/snow materials and ordinary mechanisms, with horizontal examples. Vertical alpine mechanics are no longer palette entries; legacy imports remain compatible. This supersedes earlier vertical authoring commitments while preserving 5-2's upward route.
 
 **中文：** 按通用主题指南，为本关可复用地形/机制定义有界参数和对应素材。共享组件应覆盖 schema/catalogue、Dart 支持、Web 基本放置/属性/撤销重做/导入导出、作者等效声音与真实 Dart 试玩。能在本地画出新主题，不等于已经可以发布或通过 QR/PIN 载入。
 
