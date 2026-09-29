@@ -228,7 +228,7 @@ void main() {
     final raw = File('apps/mobile/assets/levels/alpine-cliff.region.json')
         .readAsStringSync();
     final desktop = DesktopPlaytestEngine.parse(raw);
-    desktop.simulation.placeAtSafeSupport(x: 496, feet: 1792);
+    desktop.simulation.placeAtSafeSupport(x: 304, feet: 1856);
     final y = desktop.simulation.player.y;
     desktop.invoke({'type': 'advance', 'steps': 8, 'climbIntent': -1});
     check(desktop.simulation.player.y < y, 'Up must climb');

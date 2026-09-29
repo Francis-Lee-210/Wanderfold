@@ -30,7 +30,9 @@ function map(zone, height = 64) {
   }
   function ledge(x, y, w = 3, rest = false, crumble = false) {
     if (crumble) entity('crumblingLedge', `crumble-${y}`, x, y, { width: w });
-    else solid(x, y, w, 1);
+    else if (zone !== 'cliff' && !rest && y !== 6 && y !== 14 && y !== 38) {
+      for (let dx = 0; dx < w; dx++) d.terrain[y * width + x + dx] = 'oneWay';
+    } else solid(x, y, w, 1);
     route.push({ x: (x + w / 2) * 32, feet: y * 32, kind: crumble ? 'crumble' : 'ledge' });
     if (rest) entity('checkpoint', `rest-${y}`, x + 1, y - 1);
   }
@@ -47,7 +49,7 @@ function ascent(zone) {
   entity('playerSpawn', 'spawn', 3, 59);
   entity('goal', 'exit', 22, 5);
   entity('fallZone', 'fall-risk', 0, 0, { width: 32, height: 64, parameters: { distance: 224 } });
-  // One-way timber remnants form a real two-tile jump, not an invisible bridge.
+  // Thin rock shelves allow an upward jump; the open two-tile gap remains real.
   d.terrain[60 * 32 + 7] = 'oneWay';
   d.terrain[60 * 32 + 10] = 'oneWay';
   const optical = zone !== 'foothills';
@@ -57,12 +59,14 @@ function ascent(zone) {
   entity(optical ? 'foldingBridge' : 'prismBridge', 'high-crossing', 14, optical ? 14 : 12,
     { width: 6, activation: {x: 11, y: 12, width: 3, height: 2}, parameters: optical ? {target:650,dwellMs:500} : {target:-250,tolerance:120,dwellMs:700} });
   if (zone === 'foothills') {
+    m.solid(18,43,3); // The loose rock rests on the lip, then drops beyond it.
     entity('rockfall', 'loose-rock', 16, 43, { width: 3, height: 12 });
   } else {
     entity('headlamp', 'torch-reach', 0, 0, { width: 32, height: 64,
       parameters: { durationMs: 18000, radius: 180 } });
-    if (zone === 'snowline') entity('rockfall', 'ice-fall', 19, 25, { width: 3, height: 10 });
+    if (zone === 'snowline') { m.solid(25,25,3); entity('rockfall', 'ice-fall', 23, 25, { width: 3, height: 10 }); }
     else {
+      m.solid(15,43,3); // Snow accumulates at the cornice above the chute.
       entity('avalanche', 'snow-chute', 16, 43, { width: 4, height: 12,
         parameters: { warningMs: 2800, speed: 160, periodMs: 14000 } });
       entity('blizzard', 'exposed-traverse', 10, 21, { width: 12, height: 9,
@@ -72,16 +76,23 @@ function ascent(zone) {
   return m;
 }
 function cliff() {
-  const m = map('cliff'), { entity, ledge } = m;
-  ledge(4,60,6,true); ledge(9,58); ledge(12,56,4);
+  const m = map('cliff'), { entity, ledge, route } = m;
+  ledge(4,60,6,true); ledge(8,58,3);
   entity('playerSpawn','spawn',4,59);
-  entity('climbWall','first-wall',15,36,{width:2,height:20});
-  for (const y of [53,49,45,41,37]) entity('piton',`first-pin-${y}`,15,y);
-  ledge(12,36,3,true); ledge(9,34); ledge(5,32,4,true);
-  entity('climbWall','second-wall',5,12,{width:2,height:20});
-  for (const y of [29,25,21,17,13]) entity('piton',`second-pin-${y}`,6,y);
-  ledge(7,12,3,true); ledge(10,10); ledge(13,8); ledge(16,6,5);
-  entity('goal','exit',19,5);
+  // Three successively higher crags. Their summits have no connecting ledges:
+  // leave the first to the right, then the second to the left, using the rope.
+  for (const [id,x,y,h,pins,landingX] of [
+    ['first',8,44,14,[56,52,48,45],10],
+    ['second',13,27,19,[40,36,32,28],12],
+    ['third',8,9,20,[23,19,15,10],10],
+  ]) {
+    entity('climbWall',`${id}-wall`,x,y,{width:2,height:h});
+    for (const py of pins) entity('piton',`${id}-pin-${py}`,id==='second'?x:x+1,py,{parameters:{ropeLength:176}});
+    route.push({x:(x+1)*32,feet:y*32,kind:'wall',wall:`${id}-wall`});
+    ledge(landingX,y,1);
+  }
+  ledge(12,7,3,true); ledge(15,5,5);
+  entity('goal','exit',18,4);
   entity('fallZone','fall-risk',0,0,{width:32,height:64});
   entity('headlamp','torch-reach',0,0,{width:32,height:64});
   return m;
@@ -97,10 +108,10 @@ function scenic(zone) {
 const maps = [ascent('foothills'), ascent('snowline'), scenic('camp'), ascent('upper'), cliff(), scenic('summit')];
 const copy = [
   ['foothills','Rain on the foothills','Climb the wet stone steps. Pebbles warn of falling rock; wait beneath a ledge.'],
-  ['snowline','The first snow','Use a short sound to light your torch. Align the mirror to unfold the timber bridge.'],
+  ['snowline','The first snow','Use a short sound to light your torch. Rotate the mirror until the beam meets its receiver; hold to form the light bridge.'],
   ['camp','A warm welcome','Approach the mountaineer and share a moment of shelter.'],
   ['upper','Above the shelter','Wait for the avalanche to clear. Sustain your voice against the blizzard, with short breathing pauses.'],
-  ['cliff','A thread of safety','At the rock wall, use Up/Down to climb. Make a short sound beside a piton to secure your rope.'],
+  ['cliff','A thread of safety','Climb and clip in with a short sound. Jump right, then left between peaks. If the rope catches you, hold Up to return to the wall.'],
   ['summit','First light','Walk to the summit and watch the morning arrive.'],
 ];
 const sections = maps.map((m, i) => {

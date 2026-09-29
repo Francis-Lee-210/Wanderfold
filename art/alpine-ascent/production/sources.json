@@ -171,6 +171,57 @@
     "date": "2026-09-29",
     "tool": "built-in image_gen",
     "model": "not reported"
+  },
+  {
+    "id": "summit-traveller-v1",
+    "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-2e6f82e9-45a2-4f51-8e2c-3854e93617c3.png",
+    "file": "summit-traveller-v1.png",
+    "prompt": "prompts/summit-traveller-v1.txt",
+    "refs": [
+      "art/alpine-ascent/production/masters/camp-hospitality-v1.png"
+    ],
+    "transparent": true,
+    "date": "2026-09-29",
+    "tool": "built-in image_gen",
+    "model": "not reported"
+  },
+  {
+    "id": "camp-movement-v2",
+    "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-4de5fe7e-965b-4d76-afa7-c9e11e734c26.png",
+    "file": "camp-movement-v2.png",
+    "prompt": "prompts/camp-movement-v2.txt",
+    "refs": [
+      "art/alpine-ascent/production/masters/camp-movement-v1.png"
+    ],
+    "transparent": true,
+    "date": "2026-09-29",
+    "tool": "built-in image_gen",
+    "model": "not reported"
+  },
+  {
+    "id": "summit-daylight-v2",
+    "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-69d03456-cb70-485a-b27c-41bca38061cb.png",
+    "file": "summit-daylight-v2.png",
+    "prompt": "prompts/summit-daylight-v2.txt",
+    "refs": [
+      "art/alpine-ascent/production/masters/summit-plate-v1.png"
+    ],
+    "transparent": false,
+    "date": "2026-09-29",
+    "tool": "built-in image_gen",
+    "model": "not reported"
+  },
+  {
+    "id": "avalanche-plume-v1",
+    "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-1f59954f-40e7-4b0d-89dc-9f364a4b82ed.png",
+    "file": "avalanche-plume-v1.png",
+    "prompt": "prompts/avalanche-plume-v1.txt",
+    "refs": [
+      "art/alpine-ascent/production/masters/summit-plate-v1.png"
+    ],
+    "transparent": true,
+    "date": "2026-09-29",
+    "tool": "built-in image_gen",
+    "model": "not reported"
   }
 ]
-

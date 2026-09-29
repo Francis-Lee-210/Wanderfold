@@ -79,6 +79,30 @@
       "width": 1536,
       "height": 1024,
       "sha256": "a4782d7ec5be63bdc64fe23dcb4a6c1f8009ea59e09a3eae93348e916e6fb67b"
+    },
+    "summit-traveller-v1": {
+      "file": "summit-traveller-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "2e25a74333428cfeed05d86a448ce4e52059d144957463bf090ba528c45cd08c"
+    },
+    "camp-movement-v2": {
+      "file": "camp-movement-v2.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "f5d58b9ceb5f346a01381f3a097bddfc554fb955d7a426325c24980347f39675"
+    },
+    "summit-daylight-v2": {
+      "file": "summit-daylight-v2.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "60650dd8802e5bd316e06cd9f3a81ffbe0ea243a3ab8ab69216a94ace529d755"
+    },
+    "avalanche-plume-v1": {
+      "file": "avalanche-plume-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "1c49f84e3b2e16db824a0ebab3f4755516183a74b52bf274cf7a9a162c6396ae"
     }
   },
   "sprites": {
@@ -125,6 +149,24 @@
         0,
         1536,
         1024
+      ]
+    },
+    "summit-daylight": {
+      "asset": "summit-daylight-v2",
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ]
+    },
+    "avalanche-plume": {
+      "asset": "avalanche-plume-v1",
+      "rect": [
+        0,
+        0,
+        1254,
+        1254
       ]
     },
     "hero-idle": {
@@ -290,30 +332,30 @@
       ]
     },
     "camp-step-0": {
-      "asset": "camp-movement-v1",
+      "asset": "camp-movement-v2",
       "rect": [
         0,
         0,
-        512,
-        512
+        536,
+        504
       ]
     },
     "camp-step-1": {
-      "asset": "camp-movement-v1",
+      "asset": "camp-movement-v2",
       "rect": [
-        512,
+        536,
         0,
         512,
-        512
+        504
       ]
     },
     "camp-step-2": {
-      "asset": "camp-movement-v1",
+      "asset": "camp-movement-v2",
       "rect": [
-        1024,
+        1048,
         0,
-        512,
-        512
+        488,
+        504
       ]
     },
     "npc-welcome": {
@@ -336,6 +378,87 @@
     },
     "npc-idle": {
       "asset": "camp-movement-v1",
+      "rect": [
+        1024,
+        512,
+        512,
+        512
+      ]
+    },
+    "summit-stand": {
+      "asset": "summit-traveller-v1",
+      "rect": [
+        0,
+        0,
+        512,
+        560
+      ]
+    },
+    "summit-bend": {
+      "asset": "summit-traveller-v1",
+      "rect": [
+        512,
+        0,
+        512,
+        560
+      ]
+    },
+    "summit-crouch": {
+      "asset": "summit-traveller-v1",
+      "rect": [
+        1024,
+        0,
+        512,
+        560
+      ]
+    },
+    "summit-sit": {
+      "asset": "summit-traveller-v1",
+      "rect": [
+        0,
+        560,
+        512,
+        464
+      ]
+    },
+    "summit-point": {
+      "asset": "summit-traveller-v1",
+      "rect": [
+        512,
+        560,
+        512,
+        464
+      ]
+    },
+    "summit-rest": {
+      "asset": "summit-traveller-v1",
+      "rect": [
+        1024,
+        560,
+        512,
+        464
+      ]
+    },
+    "npc-wave": {
+      "asset": "camp-movement-v2",
+      "rect": [
+        0,
+        512,
+        512,
+        512
+      ]
+    },
+    "npc-rest": {
+      "asset": "camp-movement-v2",
+      "rect": [
+        512,
+        512,
+        512,
+        512
+      ]
+    },
+    "npc-wave-away": {
+      "asset": "camp-movement-v2",
       "rect": [
         1024,
         512,
@@ -512,7 +635,6 @@
       "baseColor": "#343e48",
       "fillWidth": 512,
       "fillHeight": 342,
-      "ledgeSprite": "rain-bridge",
       "fillPattern": "staggered",
       "fillBlend": 32,
       "ribbonScale": 0.25,
@@ -541,7 +663,6 @@
       "baseColor": "#343e48",
       "fillWidth": 512,
       "fillHeight": 342,
-      "ledgeSprite": "bridge",
       "fillPattern": "staggered",
       "fillBlend": 32,
       "ribbonScale": 0.25,
@@ -570,7 +691,6 @@
       "baseColor": "#343e48",
       "fillWidth": 512,
       "fillHeight": 342,
-      "ledgeSprite": "bridge",
       "fillPattern": "staggered",
       "fillBlend": 32,
       "ribbonScale": 0.25,
@@ -594,6 +714,25 @@
         }
       }
     }
+  },
+  "sceneFeet": {
+    "camp-handshake": 488,
+    "camp-pour": 472,
+    "camp-handoff": 475,
+    "camp-sip": 434,
+    "camp-point": 442,
+    "camp-step-0": 485,
+    "camp-step-1": 484,
+    "camp-step-2": 482,
+    "npc-wave": 456,
+    "npc-rest": 457,
+    "npc-point": 460,
+    "summit-stand": 535,
+    "summit-bend": 535,
+    "summit-crouch": 535,
+    "summit-sit": 430,
+    "summit-point": 430,
+    "summit-rest": 430
   },
   "animation": {
     "groundFeet": 484,

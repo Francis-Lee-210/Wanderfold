@@ -98,6 +98,90 @@ void main() {
   final empty = SolidTileCollisionWorld.empty();
   final wall = entity(ComponentKind.climbWall, 'wall', 4, 10, height: 30);
   final pin = entity(ComponentKind.piton, 'pin', 4, 21);
+  test(
+    'thin alpine rock shelves can be jumped through from below and landed on',
+    () {
+      final raw = level([]).toJson();
+      final terrain = List<String>.from(raw['terrain'] as List);
+      for (var x = 3; x < 7; x++) {
+        terrain[60 * 24 + x] = 'oneWay';
+      }
+      final world = LevelSimulation.fromV2(
+        LevelDocumentV2.parse({...raw, 'terrain': terrain}),
+      )..placeAtSafeSupport(x: 144, feet: 1984);
+      var above = false;
+      for (var i = 0; i < 130; i++) {
+        world.step(PlayerInputFrame(jumpPressed: i == 0, jumpHeld: i < 90));
+        if (world.player.y + 14 < 1920) above = true;
+      }
+      expect(above, true);
+      expect(world.player.grounded, true);
+      expect(world.player.y + 14, closeTo(1920, .1));
+    },
+  );
+  test('direction and Jump pushes off, catches the other wall, or returns on the rope', () {
+    final map = level([
+      entity(ComponentKind.climbWall, 'departure', 4, 35, width: 2, height: 27),
+      entity(ComponentKind.climbWall, 'arrival', 8, 25, width: 2, height: 37),
+      entity(
+        ComponentKind.piton,
+        'clip',
+        4,
+        45,
+        parameters: {'ropeLength': 176},
+      ),
+      entity(ComponentKind.fallZone, 'fall', 0, 0, width: 24, height: 64),
+    ]);
+    LevelSimulation begin() {
+      final world = LevelSimulation.fromV2(map)
+        ..placeAtSafeSupport(x: 144, feet: 1984);
+      for (var i = 0; i < 1100 && world.player.y > 1456; i++) {
+        world.step(PlayerInputFrame.idle, climbIntent: -1);
+      }
+      world.step(
+        PlayerInputFrame.idle,
+        climbIntent: -1,
+        worldInput: sound(world.ticks + 1, pulse: 1, sequence: 1),
+      );
+      expect(world.alpine!.anchorId, 'clip');
+      world.step(
+        const PlayerInputFrame(
+          horizontal: 1,
+          jumpPressed: true,
+          jumpHeld: true,
+        ),
+      );
+      expect(world.player.velocityY, lessThan(-500));
+      expect(world.alpine!.climbing, false);
+      return world;
+    }
+
+    final crossed = begin();
+    for (var i = 0; i < 100 && crossed.alpine!.wall?.id != 'arrival'; i++) {
+      crossed.step(
+        const PlayerInputFrame(horizontal: 1, jumpHeld: true),
+        climbIntent: -1,
+      );
+    }
+    expect(crossed.alpine!.wall?.id, 'arrival');
+    expect(crossed.deaths, 0);
+    final missed = begin();
+    for (var i = 0; i < 240 && !missed.alpine!.ropeTaut; i++) {
+      missed.step(PlayerInputFrame(horizontal: i < 26 ? 1 : 0, jumpHeld: true));
+    }
+    expect(missed.alpine!.ropeTaut, true);
+    expect(missed.deaths, 0);
+    for (var i = 0; i < 400 && !missed.alpine!.climbing; i++) {
+      missed.step(PlayerInputFrame.idle, climbIntent: -1);
+    }
+    expect(
+      missed.alpine!.climbing,
+      true,
+      reason:
+          'Up regains a reachable wall after the rope catches the missed jump',
+    );
+    expect(missed.deaths, 0);
+  });
   test('wall and storm voice actions do not also ignite the carried torch', () {
     final map = level([
       entity(ComponentKind.climbWall, 'wall', 4, 48, width: 2, height: 14),
@@ -259,6 +343,12 @@ void main() {
       restored.reset(5);
       expect(restored.confirmed, {'pin'});
       restored.fatal(p, p.copyWith(grounded: true), tuning, empty);
+      expect(
+        restored.anchorId,
+        'pin',
+        reason: 'A departure shelf keeps the clip for the next leap',
+      );
+      restored.fatal(p, p.copyWith(x: 400, grounded: true), tuning, empty);
       expect(
         restored.anchorId,
         isNull,

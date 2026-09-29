@@ -1,0 +1,12 @@
+00:39 +851 ~1: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/campaign/campaign_widget_test.dart: all chapter tabs and independent experiments are reachable in a fresh journey
+00:39 +852 ~1: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/campaign/campaign_widget_test.dart: all chapter tabs and independent experiments are reachable in a fresh journey
+00:39 +853 ~1: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/campaign/campaign_widget_test.dart: all chapter tabs and independent experiments are reachable in a fresh journey
+00:39 +854 ~1: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/campaign/campaign_widget_test.dart: all chapter tabs and independent experiments are reachable in a fresh journey
+00:39 +855 ~1: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/campaign/campaign_widget_test.dart: all chapter tabs and independent experiments are reachable in a fresh journey
+00:40 +856 ~1: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/campaign/campaign_widget_test.dart: all chapter tabs and independent experiments are reachable in a fresh journey
+00:40 +857 ~1: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/campaign/campaign_widget_test.dart: all chapter tabs and independent experiments are reachable in a fresh journey
+00:40 +858 ~1: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/campaign/campaign_widget_test.dart: all chapter tabs and independent experiments are reachable in a fresh journey
+00:40 +859 ~1: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/campaign/campaign_widget_test.dart: renumbered chapter two cards, guides and games share a title without changing map identity
+00:40 +860 ~1: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/campaign/campaign_widget_test.dart: small landscape supports briefing, explicit reset cancellation and visible save failure
+00:40 +861 ~1: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/campaign/campaign_widget_test.dart: (tearDownAll)
+00:40 +861 ~1: All tests passed!

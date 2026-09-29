@@ -1,5 +1,7 @@
 # Alpine Ascent production worklog
 
+**Current revision:** the user's first nine device-playtest findings are addressed in [revision 1 evidence](evidence/2026-09-29-alpine-revision-1/README.md). That revision supersedes the baseline's two-wall route, ten pitons, shared scene baseline and 48-second sunrise described below. The original evidence is preserved as the previous rollback milestone.
+
 ## Authority and delivery boundary
 
 2026-09-29: the user approved all current P1 directions and authorised full local implementation on `feat/55-mount-cook-ascent-stage-5-2`. The short ochre parka, diamond hood, gouache mountain environments and official-only camp/sunrise compositions remain the baseline. The playable route gains altitude through real world geometry; lateral crossings are local. Ordinary terrain and mechanisms are reusable through explicit Web editor themes. Existing HUD, paper menus and preferences are retained.
@@ -10,11 +12,11 @@ The complete six-region stage is delivered through an **isolated inspection entr
 
 - Baseline `a8c7a46`: merged 5-1. Only the alpine P1 package and guide were untracked at kickoff. Issue #55 and its comments were read through the authenticated GitHub API; no remote tracker changes were made.
 - Local art milestone **`45b3335` — `feat(art): establish approved alpine production pack`**: selected P1 references and guide, 13 production masters, 47 named frames, reproducible byte-identical exports for both clients, three original synthesised sound beds and provenance. Art/audio export checks passed before this commit.
-- The second local milestone, **`feat(campaign): implement isolated alpine ascent stage`**, contains this worklog, complete stage/runtime/editor implementation and verified evidence. It is the handoff build; use `git log -2 --oneline` to locate both local rollback points.
+- The second local milestone, **`c528fba` — `feat(campaign): implement isolated alpine ascent stage`**, contains the initial complete stage/runtime/editor implementation and baseline evidence.
 
 ADR 0001's shared deterministic Dart simulation remains authoritative. [ADR 0004](adr/0004-alpine-ascent-and-reusable-themes.md) records ordinary V2 bounds, explicit themes and the isolated delivery boundary. ADR 0003's large cave-map exception is unchanged.
 
-## Delivered implementation
+## Initial delivered implementation (c528fba)
 
 - Six regions: rainy foothills, snowline, camp, upper ascent, protected cliff and summit. Four traversal maps are 32×64; two scenic maps are 32×18. The hashed stage manifest includes the rules version and every region hash.
 - Real upward movement and camera following, broken timber crossing, folding/prism bridges, crumbling ledges, rockfall, avalanche, high-fall recovery, a sound-lit torch, sustained-voice blizzard resistance, two climb walls and ten voice-set pitons. The safety rope arrests falls without replacing checkpoints; supported mantles release protection.
@@ -24,7 +26,7 @@ ADR 0001's shared deterministic Dart simulation remains authoritative. [ADR 0004
 - Four persistent editor themes, bounded component properties, normal history/import/export, undoable vertical examples and shared Dart desktop playtests. Late example responses cannot overwrite intervening edits. Old-theme fallbacks keep new mechanisms visible when the theme changes; existing components/decorations remain usable with fallback art.
 - Campaign registration/unlocks, public service allowlists and API publication support are unchanged. Cinematic actors and choreography are excluded from the editor palette.
 
-## Verification
+## Initial verification (c528fba)
 
 All commands below ran from the repository root with these installed toolchain overrides:
 

@@ -27,7 +27,7 @@ class AlpineRun {
   AlpineSection get section => stage.sections[sectionIndex];
   PlayerKinematicState get player => world.player;
   bool get cinematic => section.scenic && sceneStarted && !sceneDone;
-  double get sceneDuration => section.zone == 'camp' ? 30 : 48;
+  double get sceneDuration => section.zone == 'camp' ? 30 : 22;
   double get elapsedSeconds => ticks / 120;
   bool get hasRest => _rest != null;
 

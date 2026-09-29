@@ -1,3 +1,4 @@
+import { paperPrismBeam } from '../desktop-playtest/paper-prefabs'
 import type { LevelDocumentV2, LevelEntity } from '@journalocracy/contracts'
 import type { DesktopState, MechanismState } from '../desktop-playtest/types'
 import type { TerrainTheme } from './gouache-pack'
@@ -30,32 +31,41 @@ export const alpineMaterial = (level: LevelDocumentV2) => level.themeId === 'alp
 export function drawAlpineTerrain(ctx: CanvasRenderingContext2D, level: LevelDocumentV2, view: {left:number;top:number;right:number;bottom:number}) {
   drawGouacheTerrain(ctx,level,alpineMaterial(level),view,art)
 }
-export function alpineEntity(ctx: CanvasRenderingContext2D, e: LevelEntity, state?: MechanismState, alpine?: DesktopState['alpine'], rainy = false): boolean {
+export function alpineEntity(ctx: CanvasRenderingContext2D, e: LevelEntity, state?: MechanismState, alpine?: DesktopState['alpine'], rainy = false, level?: LevelDocumentV2): boolean {
   const x=e.x*32,y=e.y*32,w=e.width*32,h=e.height*32
   const draw: typeof alpineSprite = (ctx, id, ...rect) => alpineSprite(ctx, rainy && ['bridge','mirror','receiver','rock','piton','lantern'].includes(id) ? `rain-${id}` : id, ...rect)
   switch(e.kind) {
     case 'slope': return true
     case 'playerSpawn': return draw(ctx,'hero-idle',x-12,y-22,57,57)
     case 'goal': case 'checkpoint': case 'fixedLamp': return draw(ctx,'lantern',x-4,y-22,40,54)
-    case 'foldingBridge': case 'prismBridge': {
-      const deck=e.kind==='prismBridge'?y+h-32:y
-      const progress=e.kind==='foldingBridge'?(state?.foldProgress??0):(state?.materialized?1:state?.progress??0)
-      ctx.save();ctx.translate(x,deck);ctx.rotate(-(1-progress)*Math.PI/2)
-      draw(ctx,'bridge',-4,-7,w+8,30);ctx.restore()
-      if(e.kind==='prismBridge') {
-        draw(ctx,'mirror',x-25,y-3,32,65);draw(ctx,'receiver',x+w-5,y+11,29,50)
-        ctx.strokeStyle='#ffedbd';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x-8,y+17)
-        ctx.lineTo(x+w+9,y+29+(state?.active?0:Math.sin(((state?.inputValue??0)-Number(e.parameters.target))/1000*.55)*95));ctx.stroke()
-      }return true
+    case 'foldingBridge': {
+      ctx.save();ctx.translate(x,y);ctx.rotate(-(1-(state?.foldProgress??0))*Math.PI/2)
+      draw(ctx,'bridge',-4,-7,w+8,30);ctx.restore();return true
+    }
+    case 'prismBridge': {
+      if(!state) {draw(ctx,'mirror',x+10,y+7,36,57);draw(ctx,'receiver',x+w-27,y+5,28,59);return true}
+      const beam=paperPrismBeam(e,state,{x:x-500,y:y-500,width:w+1000,height:h+1000}),[mx,my]=beam.mirror,[rx,ry]=beam.receiver
+      draw(ctx,'mirror',mx-18,y+7,36,57);draw(ctx,'receiver',rx-14,y+5,28,59)
+      for(const [a,b] of [[beam.source,beam.mirror],[beam.mirror,beam.end]]) {
+        ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.strokeStyle='#ffde9155';ctx.lineWidth=7;ctx.stroke();ctx.strokeStyle='#ffedbd';ctx.lineWidth=2;ctx.stroke()
+      }
+      ctx.save();ctx.translate(mx,my);ctx.rotate(beam.rotation);ctx.beginPath();ctx.moveTo(-13,0);ctx.lineTo(13,0);ctx.strokeStyle='#253f4a';ctx.lineWidth=6;ctx.stroke();ctx.beginPath();ctx.moveTo(-12,-2);ctx.lineTo(12,-2);ctx.strokeStyle='#f6efd9';ctx.lineWidth=2;ctx.stroke();ctx.restore()
+      ctx.beginPath();ctx.arc(rx,ry,13,-Math.PI/2,-Math.PI/2+state.progress*Math.PI*2);ctx.strokeStyle='#ffedbd';ctx.lineWidth=2;ctx.stroke()
+      if(state.foldProgress>0){ctx.fillStyle='#eedca5';ctx.fillRect(x,y+h-32,w*state.foldProgress,12);ctx.fillStyle='#fff5cf';ctx.fillRect(x,y+h-33,w*state.foldProgress,3)}
+      return true
     }
     case 'crumblingLedge': draw(ctx,'rock-fill',x,y,w,24);ctx.fillStyle='#e8e7df';ctx.fillRect(x,y,w,3);return true
     case 'piton':
       ctx.save();ctx.globalAlpha=alpine?.confirmed.includes(e.id)?1:.65;draw(ctx,'piton',x+7,y+5,20,27);ctx.restore();return true
-    case 'climbWall':
-      ctx.save();ctx.beginPath();ctx.rect(x+24,y,w+196,h);ctx.clip()
-      for(let ry=y;ry<y+h;ry+=300)draw(ctx,'rock-fill',x+24,ry,450,300)
-      ctx.restore();ctx.strokeStyle='#dbe1de';ctx.lineWidth=4
-      for(let n=0;n<e.height;n++){ctx.beginPath();ctx.moveTo(x+15,y+h-n*32-12);ctx.lineTo(x+34,y+h-n*32-15);ctx.stroke()}return true
+    case 'climbWall': {
+      const left=!!level&&e.x>0&&level.terrain[e.y*level.dimensions.width+e.x-1]==='solid',sign=left?1:-1,edge=left?x+18:x+w-18
+      const points=[[edge,y+h+80],[edge-sign*10,y+h-80],[edge+sign*7,y+h*.63],[edge-sign*4,y+h*.3],[edge+sign*10,y+5],[edge+sign*45,y-30],[edge+sign*73,y-5],[edge+sign*110,y+180],[edge+sign*155,y+h+240]]
+      ctx.save();ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);for(const p of points.slice(1))ctx.lineTo(p[0],p[1]);ctx.closePath();ctx.clip()
+      for(let ry=y-35;ry<y+h+240;ry+=300)draw(ctx,'rock-fill',edge-180,ry,450,300)
+      ctx.restore();ctx.strokeStyle='#e3e8e8';ctx.lineWidth=7;ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(...points[4] as [number,number]);for(const p of points.slice(5,7))ctx.lineTo(p[0],p[1]);ctx.stroke()
+      ctx.strokeStyle='#dbe1de';ctx.lineWidth=4
+      for(let n=0;n<e.height;n++){ctx.beginPath();ctx.moveTo(edge-7,y+h-n*32-12);ctx.lineTo(edge+12,y+h-n*32-15);ctx.stroke()}return true
+    }
     case 'rockfall': case 'avalanche': case 'blizzard': case 'fallZone': case 'headlamp':
       if(!state){ctx.save();ctx.strokeStyle=e.kind==='fallZone'?'#bc6f59':'#d8caa6';ctx.setLineDash([6,8]);ctx.strokeRect(x,y,w,h);ctx.restore()}return true
     default:return false

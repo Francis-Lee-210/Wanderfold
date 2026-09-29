@@ -5,11 +5,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/gameplay/alpine/alpine_run.dart';
 import 'package:journalocracy_mobile/gameplay/alpine/alpine_scene.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/gouache_assets.dart';
+import 'package:journalocracy_mobile/gameplay/input/world_input_frame.dart';
+import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
+import 'package:journalocracy_mobile/levels/component_catalogue.dart';
 
 import 'authored_route_test.dart' show loadStage;
+import '../support/sensor_capture.dart' show loadSensorCaptureFonts;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(loadSensorCaptureFonts);
   test(
     'production painter renders every environment and official scene pose',
     () async {
@@ -18,6 +23,26 @@ void main() {
       addTearDown(assets.dispose);
       final directory = Platform.environment['ALPINE_CAPTURE_DIR'];
       if (directory != null) await Directory(directory).create(recursive: true);
+      Future<void> capture(AlpineRun run, String name) async {
+        final recorder = ui.PictureRecorder();
+        AlpineScene(
+          assets: assets,
+          world: run.world,
+          run: run,
+        ).paint(ui.Canvas(recorder), const ui.Size(960, 540));
+        final picture = recorder.endRecording();
+        final image = await picture.toImage(960, 540);
+        final bytes = (await image.toByteData(format: ui.ImageByteFormat.png))!
+            .buffer
+            .asUint8List();
+        expect(bytes.length, greaterThan(10000));
+        if (directory != null) {
+          await File('$directory/$name.png').writeAsBytes(bytes);
+        }
+        image.dispose();
+        picture.dispose();
+      }
+
       final frames = <(int, double?)>[
         (0, null),
         (1, null),
@@ -32,8 +57,12 @@ void main() {
         (2, 28),
         (2, 31),
         (5, 2),
-        (5, 25),
-        (5, 44),
+        (5, 6),
+        (5, 7.5),
+        (5, 8.5),
+        (5, 11),
+        (5, 15),
+        (5, 21),
       ];
       for (final (index, scene) in frames) {
         final run = AlpineRun(stage)..inspectSection(index);
@@ -47,26 +76,75 @@ void main() {
             run.world.placeAtSafeSupport(x: 730, feet: 480);
           }
         }
-        final recorder = ui.PictureRecorder();
-        AlpineScene(
-          assets: assets,
-          world: run.world,
-          run: run,
-        ).paint(ui.Canvas(recorder), const ui.Size(960, 540));
-        final picture = recorder.endRecording();
-        final image = await picture.toImage(960, 540);
-        final bytes = (await image.toByteData(format: ui.ImageByteFormat.png))!
-            .buffer
-            .asUint8List();
-        expect(bytes.length, greaterThan(10000));
-        if (directory != null) {
-          await File(
-            '$directory/${run.section.zone}-${scene?.round() ?? 0}.png',
-          ).writeAsBytes(bytes);
-        }
-        image.dispose();
-        picture.dispose();
+        await capture(run, '${run.section.zone}-${scene?.round() ?? 0}');
       }
+      for (final index in [0, 3]) {
+        final run = AlpineRun(stage)..inspectSection(index);
+        run.world.placeAtSafeSupport(x: 656, feet: 1600);
+        run.world.setPaused(false);
+        for (var i = 0; i < 60; i++) {
+          run.world.step(PlayerInputFrame.idle);
+        }
+        await capture(run, '${run.section.zone}-warning');
+        for (var i = 0; i < (index == 0 ? 250 : 430); i++) {
+          run.world.step(PlayerInputFrame.idle);
+        }
+        await capture(run, '${run.section.zone}-falling');
+      }
+      final cliff = AlpineRun(stage)..inspectSection(4);
+      cliff.world.placeAtSafeSupport(x: 336, feet: 1408);
+      await capture(cliff, 'cliff-gap');
+      final prism = AlpineRun(stage)..inspectSection(1);
+      prism.world.placeAtSafeSupport(x: 272, feet: 1216);
+      prism.world.setPaused(false);
+      for (var i = 0; i < 24; i++) {
+        prism.world.step(
+          PlayerInputFrame.idle,
+          worldInput: WorldInputFrame({
+            ChannelSource.relativeRotation: WorldSample(
+              value: 0,
+              tick: prism.world.ticks + 1,
+              origin: WorldInputOrigin.synthetic,
+            ),
+          }),
+        );
+      }
+      await capture(prism, 'prism-aim');
+      for (var i = 0; i < 150; i++) {
+        prism.world.step(
+          PlayerInputFrame.idle,
+          worldInput: WorldInputFrame({
+            ChannelSource.tiltX: WorldSample(
+              value: 650,
+              tick: prism.world.ticks + 1,
+              origin: WorldInputOrigin.synthetic,
+            ),
+          }),
+        );
+      }
+      expect(
+        prism.world.mechanisms!.view('crossing').active,
+        false,
+        reason: 'A tilt alone cannot align a prism bridge',
+      );
+      for (var i = 0; i < 200; i++) {
+        prism.world.step(
+          PlayerInputFrame.idle,
+          worldInput: WorldInputFrame({
+            ChannelSource.relativeRotation: WorldSample(
+              value: -250,
+              tick: prism.world.ticks + 1,
+              origin: WorldInputOrigin.synthetic,
+            ),
+          }),
+        );
+      }
+      expect(
+        prism.world.mechanisms!.view('crossing').active,
+        true,
+        reason: 'Mirror target + dwell forms a horizontal light bridge',
+      );
+      await capture(prism, 'prism-formed');
     },
   );
 }

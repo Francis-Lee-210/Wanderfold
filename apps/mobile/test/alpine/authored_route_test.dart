@@ -26,10 +26,6 @@ void main() {
       final section = stage.sections[index];
       final world = LevelSimulation.fromV2(section.document);
       final points = (routes[section.zone] as List).cast<Map>().toList();
-      if (index == 4) {
-        points.insert(3, {'x': 496, 'feet': 1152, 'kind': 'wall'});
-        points.insert(7, {'x': 208, 'feet': 384, 'kind': 'wall'});
-      }
       final goalX =
           (section.document.entities
                   .singleWhere((e) => e.kind == ComponentKind.goal)
@@ -103,8 +99,7 @@ void main() {
             (higher || gap) &&
             (gap || dx.abs() < 104) &&
             p.velocityX * dx.sign >= 100 &&
-            !waiting &&
-            !onWall;
+            !waiting;
         if (launch) held = 80;
         final tick = world.ticks + 1;
         world.step(
@@ -134,9 +129,9 @@ void main() {
               origin: WorldInputOrigin.synthetic,
             ),
             ChannelSource.audioPulse: WorldSample(
-              value: i % 150 == 0 ? 1 : 0,
+              value: i % 60 == 0 ? 1 : 0,
               tick: tick,
-              sequence: i ~/ 150,
+              sequence: i ~/ 60,
               origin: WorldInputOrigin.synthetic,
             ),
           }),
@@ -156,12 +151,20 @@ void main() {
         reason:
             '${section.zone} target=$target x=${world.player.x} feet=${world.player.y + 14}',
       );
-      if (index == 4) expect(world.alpine!.confirmed.length, 10);
+      if (index == 4) {
+        expect(
+          world.alpine!.confirmed,
+          section.document.entities
+              .where((e) => e.kind == ComponentKind.piton)
+              .map((e) => e.id)
+              .toSet(),
+        );
+      }
       timings.add({
         'region': section.zone,
         'seconds': world.ticks / 120,
         'deaths': world.deaths,
-        'verticalGain': 1728,
+        'verticalGain': index == 4 ? 1760 : 1728,
       });
     }
     final directory = Platform.environment['ALPINE_CAPTURE_DIR'];
@@ -173,7 +176,7 @@ void main() {
           'stageHash': stage.contentHash,
           'regions': timings,
           'campSceneSeconds': 30,
-          'sunriseSeconds': 48,
+          'sunriseSeconds': 22,
         }),
       );
     }

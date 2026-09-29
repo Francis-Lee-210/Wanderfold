@@ -41,7 +41,7 @@ void main() {
         () => GouacheAssets.load(root: 'assets/art/alpine'),
       );
       c.run.inspectSection(4);
-      c.run.world.placeAtSafeSupport(x: 496, feet: 1792);
+      c.run.world.placeAtSafeSupport(x: 304, feet: 1856);
       final boundaryKey = GlobalKey();
       await tester.pumpWidget(
         MaterialApp(

@@ -12,13 +12,21 @@ for (const row of provenance) {
 function sprite(name, asset, rect) { sprites[name] = { asset, rect }; }
 function full(name, asset) { sprite(name, asset, [0,0,files[asset].width,files[asset].height]); }
 for (const [name, asset] of [['rain-background','rain-mountains-v1'],['snow-background','snow-mountains-v1'],
-    ['rock-fill','alpine-rock-fill-v1'],['camp-plate','camp-plate-v1'],['summit-plate','summit-plate-v1']]) full(name,asset);
+    ['rock-fill','alpine-rock-fill-v1'],['camp-plate','camp-plate-v1'],['summit-plate','summit-plate-v1'],['summit-daylight','summit-daylight-v2'],['avalanche-plume','avalanche-plume-v1']]) full(name,asset);
 for (const [asset, names] of [
   ['traveller-ground-v1',['hero-idle','hero-walk-0','hero-walk-1','hero-walk-2','hero-jump','hero-fall']],
   ['traveller-alpine-v1',['hero-torch-idle','hero-torch-0','hero-torch-1','hero-climb-0','hero-climb-1','hero-hammer']],
   ['camp-hospitality-v1',['camp-handshake','camp-pour','camp-handoff','camp-sip','camp-walk','camp-point']],
   ['camp-movement-v1',['camp-step-0','camp-step-1','camp-step-2','npc-welcome','npc-point','npc-idle']],
 ]) names.forEach((name,i) => sprite(name,asset,[(i%3)*512,Math.floor(i/3)*512,512,512]));
+// Revised scene frames use measured source bounds/foot anchors, not a shared
+// square-cell baseline that makes seated characters float above the tent floor.
+for (const [i,name] of ['summit-stand','summit-bend','summit-crouch','summit-sit','summit-point','summit-rest'].entries()) {
+  sprite(name,'summit-traveller-v1',[(i%3)*512,i<3?0:560,512,i<3?560:464]);
+}
+for (const [i,name] of ['npc-wave','npc-rest','npc-wave-away'].entries()) sprite(name,'camp-movement-v2',[i*512,512,512,512]);
+// Pair walking frames have hand-painted spacing; their bounds are measured below.
+for (const [i,name] of ['camp-step-0','camp-step-1','camp-step-2'].entries()) sprite(name,'camp-movement-v2',[[0,0,536,504],[536,0,512,504],[1048,0,488,504]][i]);
 for(const [name, rect] of Object.entries({ bridge:[30,175,650,195],mirror:[710,35,250,460],
   receiver:[1165,155,240,355],rock:[80,545,420,440],piton:[680,550,320,425],lantern:[1100,550,335,445]})) { sprite(name,'alpine-props-v1',rect); sprite(`rain-${name}`,'rain-props-v1',rect); }
 sprite('rain-flat','rain-surfaces-v1',[0,115,1536,205]);
@@ -28,12 +36,13 @@ sprite('snow-flat','snow-surfaces-v1',[0,110,1536,215]);
 sprite('snow-up','snow-surfaces-v1',[0,360,1536,305]);
 sprite('snow-down','snow-surfaces-v1',[0,650,1536,345]);
 const terrain = (prefix, baselines) => ({ fill:'rock-fill',baseColor:'#343e48',fillWidth:512,fillHeight:342,
-  ledgeSprite:prefix === 'rain' ? 'rain-bridge' : 'bridge',fillPattern:'staggered',fillBlend:32,ribbonScale:.25,ribbonDepth:32,ribbonRise:7,
+  fillPattern:'staggered',fillBlend:32,ribbonScale:.25,ribbonDepth:32,ribbonRise:7,
   surfaces:Object.fromEntries(['flat','up','down'].map((shape,i)=>[shape,{sprite:`${prefix}-${shape}`,baselineStart:baselines[i][0],baselineEnd:baselines[i][1]}])) });
 const manifest = { schemaVersion:1,id:'alpine-gouache-v1',files,sprites,
   terrainThemes:{'wet-rock':terrain('rain',[[42,42],[220,44],[40,275]]),
     'snow-rock':terrain('snow',[[43,43],[220,38],[40,288]]),
     'ice-rock':terrain('snow',[[43,43],[220,38],[40,288]])},
+  sceneFeet:{'camp-handshake':488,'camp-pour':472,'camp-handoff':475,'camp-sip':434,'camp-point':442,'camp-step-0':485,'camp-step-1':484,'camp-step-2':482,'npc-wave':456,'npc-rest':457,'npc-point':460,'summit-stand':535,'summit-bend':535,'summit-crouch':535,'summit-sit':430,'summit-point':430,'summit-rest':430},
   animation:{groundFeet:484,alpineFeet:494,cellSize:512,worldScale:.112},
 };
 function output(url, bytes) {

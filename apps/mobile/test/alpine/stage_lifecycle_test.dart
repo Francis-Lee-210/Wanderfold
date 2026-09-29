@@ -95,7 +95,7 @@ void main() {
     expect(run.cinematic, true);
     run.skipScene();
     expect(run.completed, false);
-    for (var i = 0; i < 5761; i++) {
+    for (var i = 0; i < 2641; i++) {
       run.step(PlayerInputFrame.idle, WorldInputFrame.empty);
     }
     expect(run.completed, true);

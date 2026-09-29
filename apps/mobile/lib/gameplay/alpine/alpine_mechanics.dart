@@ -49,6 +49,9 @@ class AlpineMechanics {
   double? _fallTop;
   bool resisting = false, ropeTaut = false;
   double hammerSeconds = 0;
+  double _wallJumpDirection = 0;
+  String? _detachedWall;
+  int _detachTicks = 0;
   List<AlpineHazardView> hazards = const [];
   bool get climbing => wall != null;
   Set<String> get confirmed => Set.unmodifiable(_confirmed);
@@ -98,6 +101,8 @@ class AlpineMechanics {
     GameTuning tuning,
   ) {
     final body = player.hitbox(tuning);
+    _wallJumpDirection = 0;
+    if (_detachTicks > 0) _detachTicks--;
     hammerSeconds = math.max(0, hammerSeconds - tuning.fixedStep);
     storm = null;
     for (final e in entities) {
@@ -121,6 +126,7 @@ class AlpineMechanics {
     if (wall == null && climbIntent != 0 && !input.jumpPressed) {
       for (final e in entities) {
         if (e.kind == ComponentKind.climbWall &&
+            (e.id != _detachedWall || _detachTicks == 0) &&
             cavernBounds(e).overlaps(body)) {
           wall = e;
           _fallTop = null;
@@ -128,7 +134,12 @@ class AlpineMechanics {
         }
       }
     }
-    if (input.jumpPressed) wall = null;
+    if (input.jumpPressed && wall != null) {
+      _detachedWall = wall!.id;
+      _detachTicks = 48;
+      _wallJumpDirection = input.horizontal.sign;
+      wall = null;
+    }
     if (wall != null) {
       final pulse = world.usable(
         ChannelSource.audioPulse,
@@ -141,7 +152,7 @@ class AlpineMechanics {
         double nearestDistance = 56;
         for (final e in entities) {
           if (e.kind != ComponentKind.piton ||
-              _confirmed.contains(e.id) ||
+              e.id == anchorId ||
               world.usable(
                     ChannelSource.audioPulse,
                     tick,
@@ -189,7 +200,8 @@ class AlpineMechanics {
     if (start == null) {
       return AlpineHazardView(e, AlpineHazardPhase.dormant, null);
     }
-    final flight = (bounds.bottom - bounds.top + 80) / e.integer('speed');
+    final depth = e.kind == ComponentKind.rockfall ? 28.0 : 160.0;
+    final flight = (bounds.bottom - bounds.top + depth) / e.integer('speed');
     final warning = e.integer('warningMs') / 1000;
     // Always leave a safe crossing interval, even with extreme editor values.
     final cycle = math.max(e.integer('periodMs') / 1000, warning + flight + 3);
@@ -209,7 +221,7 @@ class AlpineMechanics {
       Aabb(
         left: rock ? center - 14 : bounds.left,
         right: rock ? center + 14 : bounds.right,
-        top: y - (rock ? 28 : 80),
+        top: math.max(bounds.top, y - depth),
         bottom: y,
       ),
     );
@@ -223,6 +235,19 @@ class AlpineMechanics {
     SolidCollisionWorld collision,
   ) {
     ropeTaut = false;
+    if (_wallJumpDirection != 0) {
+      // A deliberate direction + Jump pushes off the wall. Ordinary ground
+      // jumping still belongs to the shared movement controller.
+      moved = before.copyWith(
+        velocityX: _wallJumpDirection * tuning.moveSpeed,
+        velocityY: tuning.jumpVelocity,
+        grounded: false,
+        coyoteTimeRemaining: 0,
+        jumpBufferTimeRemaining: 0,
+        stepCount: moved.stepCount,
+      );
+      _wallJumpDirection = 0;
+    }
     if (wall != null) {
       final bounds = cavernBounds(wall!);
       final dy =
@@ -265,7 +290,6 @@ class AlpineMechanics {
                   .queryLanding(box.translated(0, 1), box.bottom)
                   .any(box.translated(0, 1).overlaps)) {
             wall = null;
-            anchorId = null;
             _fallTop = null;
             return top;
           }
@@ -276,6 +300,24 @@ class AlpineMechanics {
     final pin = anchor;
     if (pin != null && !moved.grounded) {
       final ax = (pin.x + .5) * 32, ay = (pin.y + .5) * 32;
+      if (!climbing && climbIntent < 0 && before.y > ay + 24) {
+        // Recover along the attached rope, so a missed cross-peak jump is
+        // retryable even when the hanging body no longer touches the wall.
+        final dx = ax - before.x, dy = ay - before.y;
+        final distance = math.sqrt(dx * dx + dy * dy);
+        final step = math.min(distance, 96 * tuning.fixedStep);
+        final hauled = before.copyWith(
+          x: before.x + dx / distance * step,
+          y: before.y + dy / distance * step,
+          velocityX: 0,
+          velocityY: 0,
+          grounded: false,
+          stepCount: moved.stepCount,
+        );
+        if (!collision.overlaps(hauled.hitbox(tuning))) moved = hauled;
+        ropeTaut = true;
+        _fallTop = null;
+      }
       final dx = moved.x - ax, dy = moved.y - ay;
       final distance = math.sqrt(dx * dx + dy * dy);
       // Rope can pay out while climbing above a pin. It arrests downward falls.
@@ -332,7 +374,13 @@ class AlpineMechanics {
           overhead.bottom > overhead.top && coveredTo >= body.right;
       if (!sheltered) return true;
     }
-    if (player.grounded && !climbing) anchorId = null;
+    if (player.grounded && !climbing && anchor != null) {
+      final dx = player.x - (anchor!.x + .5) * 32;
+      final dy = player.y - (anchor!.y + .5) * 32;
+      // Keep the last clip on its departure shelf for the cross-peak leap.
+      // A safe landing elsewhere releases it instead of granting immunity.
+      if (dx * dx + dy * dy > 96 * 96) anchorId = null;
+    }
     if (climbing || ropeTaut || anchor != null) {
       _fallTop = null;
       return false;
@@ -384,6 +432,9 @@ class AlpineMechanics {
   void discardInput(int tick) {
     _minimumTick = tick + 1;
     _lastPulse = -1;
+    _wallJumpDirection = 0;
+    _detachedWall = null;
+    _detachTicks = 0;
     _breath = 0;
   }
 

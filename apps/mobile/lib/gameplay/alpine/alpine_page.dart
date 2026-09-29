@@ -244,7 +244,7 @@ class _AlpinePageState extends State<AlpinePage>
     if (alpine?.climbing == true) {
       return alpine!.anchorId == null
           ? 'Up / Down to climb. A short sound beside a piton secures your rope.'
-          : 'Rope secured. Climb to the next piton; use a fresh short sound to clip in.';
+          : 'Rope secured. Hold Left / Right + Jump to cross to the next peak; Up grips the wall.';
     }
     if (alpine?.ropeTaut == true) {
       return 'The rope caught you. Hold Up to regain the wall.';
@@ -257,7 +257,9 @@ class _AlpinePageState extends State<AlpinePage>
     if (r.world.nearbyStations.isNotEmpty) {
       final bridge = r.world.mechanisms!.view(r.world.nearbyStations.first);
       if (bridge.active) {
-        return 'The timber bridge is locked. Cross when ready.';
+        return bridge.entity.kind == ComponentKind.prismBridge
+            ? 'The light bridge is formed. Cross when ready.'
+            : 'The timber bridge is locked. Cross when ready.';
       }
       return bridge.entity.kind == ComponentKind.foldingBridge
           ? 'Hold neutral briefly, then tilt right to unfold the bridge.'

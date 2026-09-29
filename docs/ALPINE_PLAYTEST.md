@@ -12,7 +12,7 @@ From the repository root, using the repository's prepared toolchain:
 bash scripts/flutter-tool.sh run --profile --target lib/alpine_main.dart -d <device-id>
 ```
 
-This workstation also has compatible Flutter at `/Users/rione1/flutter`; prefix the command with `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter` when using that installation. Obtain the device identifier with `bash scripts/flutter-tool.sh devices` (with the same override if needed). The user performs the device launch and physical acceptance.
+This workstation also has compatible Flutter at `/Users/rione1/flutter`; prefix the command with `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter` when using that installation. Obtain the device identifier with `bash scripts/flutter-tool.sh devices` (with the same override if needed). Codex can build and launch on the connected device when requested; physical playtesting and acceptance belong to the user.
 
 For the Web author inspection build:
 
@@ -27,12 +27,12 @@ Open [Alpine inspection](http://127.0.0.1:8769/). The debug/profile pause panel 
 | --- | --- |
 | 0 · Rainy foothills | Broken timber jump, wet rock shelves, crumbling ledge, falling-rock warning/refuge, folding bridge and prism bridge. |
 | 1 · Snowline | Short sound lights a carried torch. Snow terrain, both bridges and an ice-fall lane. |
-| 2 · Camp | A short approach starts handshake, pouring, cup handoff, drinking, walking out and pointing. Pause/skip remains available. |
+| 2 · Camp | The NPC waves before approach. Reaching him starts handshake, pouring, cup handoff, drinking, walking right out of the tent and pointing. Pause/skip remains available. |
 | 3 · Upper ascent | Wait for the avalanche to clear. Sustain voice in the exposed blizzard; brief breathing pauses have a grace interval. |
-| 4 · Protected cliff | Climb two walls with Up/Down. Short sounds secure ten individual pitons. The rope arrests downward falls; a safe landing/mantle releases it. |
-| 5 · Summit | A short final arrival triggers a 48-second sunrise and lookback, then the stage's only completion. |
+| 4 · Protected cliff | Climb three staggered peaks with Up/Down and twelve voice-set pitons. Jump right from the first peak and left from the second; the departure clip remains attached. A missed jump is caught by the rope; hold Up to return to a reachable wall. A distant safe landing releases protection. |
+| 5 · Summit | A short arrival triggers a 22-second sunrise. The sun rises in six seconds, the full daylight plate settles by eight, and the right-facing traveller crouches, sits, points toward the sun and rests before completion. |
 
-All four traversal maps use ordinary 32×64 V2 bounds, with 1,728 world pixels of net altitude gain each. Fixed-step traversal tests use normal movement and synthetic author signals, including hazard waits and bridge gestures, without teleporting the traveller. Their measured times are an ideal lower bound; they are not a human difficulty or duration claim.
+All four traversal maps use ordinary 32×64 V2 bounds. The first three gain 1,728 world pixels; the cliff gains 1,760. Ordinary traversal mixes solid rock with thin one-way rock shelves: jump through the latter from below and land on top. Rockfall starts at a shelf lip; avalanche uses one continuous growing powder front. Fixed-step traversal tests use normal movement and synthetic author signals, including hazard waits and bridge gestures, without teleporting the traveller. Their measured times are an ideal lower bound; they are not a human difficulty or duration claim.
 
 Ground controls remain Left/Right and Jump. On a keyboard: A/D or arrows move, Space jumps, W/S or Up/Down climbs, Escape pauses. In the **author preview only**, short V or **Short sound** supplies a pulse; held V or **Sustain voice** supplies sustained sound. The two bridge controls are Tilt and Mirror. Return Tilt to neutral briefly before aligning right; turn Mirror left until the beam meets the receiver and hold it there.
 
@@ -49,9 +49,9 @@ Cinematic actors, tents and sunrise choreography are official-stage composition,
 1. Play from foothills to summit in one run. Check upward camera framing, foothold contrast, character feet and the feel of the two bridge gestures.
 2. Deliberately miss a high jump; verify the most recent lantern/region entry restores the run. Restarting the stage must clear its own checkpoints and anchors.
 3. Try short and sustained sounds in a quiet room. Check torch ignition, breathing pauses in wind, and one fresh sound per nearby piton. Confirm normal speech volume is sufficient.
-4. Release a wall with Jump after securing a pin. The visible rope should arrest the fall, and Up should regain the wall. Check mantle transitions at both wall tops.
+4. Secure the last pin before each peak top. Use Right + Jump, then Left + Jump for the next crossing. Deliberately miss once; verify rope arrest, Up recovery and retry without death. Check all three mantles and the final distant landing.
 5. Pause, background, lock/unlock and resume at a bridge, during a warning, on a rope, and in both scenes. No held input or stale sound should continue after resuming.
-6. Inspect handshake/tea ownership, walking and pointing, then the cold-to-warm sunrise/lookback. Test pause, skip and relaunch around safe scene checkpoints.
+6. Inspect initial greeting, proximity-triggered handshake, tea ownership and foot contact, rightward walking and pointing. At the summit check the faster sunrise, right-facing sit/point/rest poses and full sun. Test pause, skip and relaunch around safe scene checkpoints.
 7. In the editor, choose each theme, import/export, undo the example replacement, edit a hazard region and play the edited map. Cinematic content should never appear in the palette.
 
 Report the region, last lantern, action/input, device/orientation and a screenshot or short recording for any issue. A specific production commit can then be revised or restored without discarding the earlier art milestone.
