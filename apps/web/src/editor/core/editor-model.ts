@@ -1,6 +1,7 @@
-import { LEVEL_THEMES, CHANNELS, COMPONENTS, V2_LIMITS, validV2Dimensions, canonicalJson, componentDefaults, createLevelV2, parseLevelV2, validateLevelV2 } from '@journalocracy/contracts'
+import { LEVEL_THEMES, CHANNELS, COMPONENTS, V2_LIMITS, canonicalJson, componentDefaults, createLevelV2, parseLevelV2, validateLevelV2 } from '@journalocracy/contracts'
 import type { LevelThemeId, ChannelSource, ComponentKind, DecorationKind, GridPoint, GridRect, LevelChannel, LevelDocumentV2, LevelEntity, ParameterValue, SignalLink, TerrainKind, ValidationIssue } from '@journalocracy/contracts'
 import { contains, gridLine, rectangleCells } from './grid'
+import { analyzeResize, type ResizeTarget } from './resize-analysis'
 
 type Mutable<T> = T extends readonly (infer U)[] ? Mutable<U>[] : T extends object ? { -readonly [K in keyof T]: Mutable<T[K]> } : T
 type Draft = Mutable<LevelDocumentV2>
@@ -365,18 +366,22 @@ export class EditorModel {
     }, [...ids.values()])
     return [...ids.values()]
   }
-  resize(width: number, height: number) {
-    if (!validV2Dimensions(width, height)) throw new Error('Use whole-number dimensions of at least 16 × 12, within 16,384 total cells.')
+  resize(widthOrTarget: number | ResizeTarget, height?: number) {
+    const target = analyzeResize(this.state.document, widthOrTarget, height)
+    if (target.blockers.length) throw new Error('Resize would strand structural content. Review the boundary blockers before applying.')
+    const { originX, originY, width, height: rows } = target
+    if (originX === 0 && originY === 0 && width === this.state.document.dimensions.width && rows === this.state.document.dimensions.height) return false
     return this.commit('Resize map', draft => {
       const old = draft.dimensions
-      const resize = <T>(cells: T[], fill: T): T[] => Array.from({ length: width * height }, (_, index) => {
-        const x = index % width; const y = Math.floor(index / width)
-        return x < old.width && y < old.height ? cells[y * old.width + x] : fill
+      const resize = <T>(cells: T[], fill: T): T[] => Array.from({ length: width * rows }, (_, index) => {
+        const x = index % width + originX, y = Math.floor(index / width) + originY
+        return x >= 0 && y >= 0 && x < old.width && y < old.height ? cells[y * old.width + x] : fill
       })
       draft.terrain = resize(draft.terrain, 'empty')
       draft.decorations.back = resize(draft.decorations.back, 'none')
       draft.decorations.front = resize(draft.decorations.front, 'none')
-      draft.dimensions = { width, height, tileSize: 32 }
+      for (const entity of draft.entities) shift(entity, -originX, -originY)
+      draft.dimensions = { width, height: rows, tileSize: 32 }
     })
   }
 }
