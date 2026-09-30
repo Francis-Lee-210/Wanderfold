@@ -144,8 +144,11 @@ for (const zone of ['foothills','snowline','upper','cliff']) {
 }
 console.log('PASS four bounded alpine snapshots through compiled JavaScript bridge')
 
-for (const zone of ['hobbiton','ash','causeway','companions','pursuit','return','feast']) {
-  const doc = JSON.parse(readFileSync(new URL(`round-door-${zone}.region.json`, levels), 'utf8'))
+const roundDoorStage = JSON.parse(readFileSync(new URL('round-door-journey.stage.json', levels), 'utf8'))
+assert.deepEqual(roundDoorStage.sections.map(s => s.zone), ['village','threshold','ash','causeway','companions','return','feast'])
+for (const section of roundDoorStage.sections) {
+  assert.ok(section.asset.startsWith('assets/levels/'))
+  const doc = JSON.parse(readFileSync(new URL(section.asset.slice('assets/levels/'.length), levels), 'utf8'))
   const call = create(doc), phases = new Set()
   for (let i = 0; i < 160; i++) {
     const state = call({type:'advance', steps:8})

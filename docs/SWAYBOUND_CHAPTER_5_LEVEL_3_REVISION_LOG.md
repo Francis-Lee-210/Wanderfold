@@ -61,6 +61,8 @@ Local rollback point for Milestone C: `7ee58e4`.
 
 Checks: focused `... test --no-pub test/round_door --reporter expanded` passed 28 tests; `... test --no-pub --reporter expanded` passed 906 tests with 1 existing skip. `... analyze` passed with no issues. `npm run check:round-door` passed. Normal-input traversal and four lava-arrival variants passed with zero deaths. Tests also cover thermal ceiling, release/rearm, no-cloak gating, pause, pressure warning/contact/unseal/reset, tide damage and dry refuges, and shared rockfall contact/retry. Real painter captures are in the production gallery. The built-in generation output is recorded in `sources.json`; this milestone does not claim new physical-device testing.
 
+Local rollback point for Milestone D: `0f7f907`.
+
 ## Milestone D: cooperative rescue, echo pursuit and reverse crossing
 
 - M07 waits for both actual companion counterweights before allowing the shared bridge to lock. The visible entry grate protects stationary calibration. Both friends then walk and hop along a finite authored route.
@@ -74,4 +76,26 @@ Checked: focused tests passed **33**; full Mobile tests passed **911**, with **1
 
 ## Final handoff checks
 
-Preview build, browser smoke check, signed iPhone installation and physical-device/user acceptance are recorded here when actually performed. No push, pull request or merge.
+Final checked commands, all executed from the repository root with Node 24.20.0 and Flutter 3.47.2:
+
+| Command | Actual result |
+| --- | --- |
+| `python3 scripts/round-door/measure-art.py --check` | PASS: 34 byte-identical source masters and reference hashes |
+| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/round_door --reporter expanded` | PASS: 33 focused tests |
+| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub --reporter expanded` | PASS: 911 tests, 1 existing skip |
+| `SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-rescue-review ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-rescue-review SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/round_door/scene_capture_test.dart --reporter expanded` | PASS after strengthening to actual per-region controller asset sets; 29 scene captures |
+| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/round_door/route_test.dart --reporter expanded` | PASS after broadening pursuit arrival offsets to 0 / 30 / 60 / 90 / 120 ticks; 3 tests including full normal-input traversal |
+| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze` | PASS: no issues |
+| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run check` | PASS: art/level/audio checks, lint/typecheck/build, Web 216 / API 8 / contracts 50 tests |
+| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/build-desktop-playtest.sh --test` | PASS on rerun: 38 Dart runtime checks; compiled JS bridge checks 21 V2 maps, 19 stations, 2 vehicles, cavern, 4 Alpine snapshots and all 7 current round-door maps. Initial smoke run exposed obsolete `hobbiton` / `pursuit` fixture names; the test now reads the stage manifest and asserts the current region order. |
+| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/round-door/build-preview.sh` | PASS: rebuilt `apps/mobile/build/round-door-production-web`; temporary wrapper dependency resolution did not change repository lockfiles |
+| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/round_door_main.dart` | PASS: signed `Runner.app`, 310.5 MB |
+| `xcrun devicectl device install app --device <paired-iPhone> apps/mobile/build/ios/iphoneos/Runner.app` | PASS: installed `nz.ac.auckland.cs734.swaybound` on RIO’s iPhone 16 Pro |
+| `xcrun devicectl device process launch --device <paired-iPhone> --terminate-existing nz.ac.auckland.cs734.swaybound` | NOT VERIFIED RUNNING: iOS rejected launch because the phone was locked. Installation succeeded; the user can unlock and open Swaybound. |
+| `git diff --check` | PASS |
+
+The iOS and preview bundles were read back: the stage JSON, foreground cottage and rescue gate have identical SHA-256 bytes to the source files. No stale bundle is claimed as the revised build. The isolated target uses separate preview storage; old-route continuation is rejected explicitly without deleting normal journey records.
+
+Browser interaction was **not completed**: the browser permission check rejected opening `http://127.0.0.1:8771/` because the user denied access. No alternate browser or indirect workaround was attempted. The old `review/browser-preview.png` is historical baseline evidence only. Current review images are actual painter renders, not screenshots of a newly verified browser session.
+
+Still pending: opening/running on the unlocked phone, a complete human playthrough, native tilt comfort, chase difficulty, sustained frame timings, device interruption/audio behavior and the user's acceptance of the artwork. Installation and automated traversal do not establish those results. No push, pull request or merge.
