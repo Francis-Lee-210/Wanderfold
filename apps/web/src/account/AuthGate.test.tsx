@@ -6,16 +6,17 @@ import { RequestError } from '../projects/api'
 
 afterEach(() => { cleanup(); vi.restoreAllMocks() })
 describe('Account forms', () => {
-  it('keeps account and local sketchbook navigation reachable in the narrow flow', () => {
-    render(<AuthGate onAuthenticated={async () => {}} onLocal={() => {}} resetToken={null} />)
+  it('keeps public browsing and account navigation reachable without anonymous editing', () => {
+    render(<AuthGate onAuthenticated={async () => {}} resetToken={null} />)
     expect(screen.getByRole('link', { name: /Swaybound/ })).toHaveAttribute('href', '/')
-    expect(screen.getByRole('button', { name: /browser-only sketchbook/ })).toBeEnabled()
+    expect(screen.getByRole('link', { name: /Browse published stages/ })).toHaveAttribute('href', '/community')
+    expect(screen.queryByRole('button', { name: /sketchbook/i })).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Create an account' })).toBeEnabled()
     expect(screen.getByRole('button', { name: 'Forgot password?' })).toBeEnabled()
   })
   it('sends registration to Better Auth and shows local verification before signing in', async () => {
     const auth = vi.spyOn(localApi, 'auth').mockResolvedValue({}); const signed = vi.fn(async () => {})
-    render(<AuthGate onAuthenticated={signed} onLocal={() => {}} resetToken={null} />)
+    render(<AuthGate onAuthenticated={signed} resetToken={null} />)
     fireEvent.click(screen.getByRole('button', { name: 'Create an account' }))
     fireEvent.change(screen.getByLabelText('Your name'), { target: { value: 'Paper author' } })
     fireEvent.change(screen.getByLabelText('Email address'), { target: { value: 'paper@swaybound.test' } })
@@ -30,7 +31,7 @@ describe('Account forms', () => {
   })
   it('keeps duplicate-registration guidance neutral and offers sign-in and resend', async () => {
     vi.spyOn(localApi, 'auth').mockResolvedValue({ user: { id: 'existing-user' }, token: null })
-    render(<AuthGate onAuthenticated={async () => {}} onLocal={() => {}} resetToken={null} />)
+    render(<AuthGate onAuthenticated={async () => {}} resetToken={null} />)
     fireEvent.click(screen.getByRole('button', { name: 'Create an account' }))
     fireEvent.change(screen.getByLabelText('Your name'), { target: { value: 'Paper author' } })
     fireEvent.change(screen.getByLabelText('Email address'), { target: { value: 'paper@swaybound.test' } })
@@ -45,7 +46,7 @@ describe('Account forms', () => {
     const auth = vi.spyOn(localApi, 'auth').mockRejectedValueOnce(new Error('Verify your local email first')).mockResolvedValue({})
     vi.spyOn(localApi, 'me').mockResolvedValue({ id: 'author', name: 'Paper author', email: 'paper@swaybound.test', emailVerified: true, role: 'author' })
     const signed = vi.fn(async () => {})
-    render(<AuthGate onAuthenticated={signed} onLocal={() => {}} resetToken={null} />)
+    render(<AuthGate onAuthenticated={signed} resetToken={null} />)
     fireEvent.change(screen.getByLabelText('Email address'), { target: { value: 'paper@swaybound.test' } })
     fireEvent.change(screen.getByLabelText(/Password/), { target: { value: 'Fictional-password-734!' } })
     const form = screen.getByRole('button', { name: /Sign in/ }).closest('form')!
@@ -56,7 +57,7 @@ describe('Account forms', () => {
   })
   it('requires matching passwords and submits the captured reset token without storing it', async () => {
     const auth = vi.spyOn(localApi, 'auth').mockResolvedValue({})
-    render(<AuthGate onAuthenticated={async () => {}} onLocal={() => {}} resetToken="fixture-token" />)
+    render(<AuthGate onAuthenticated={async () => {}} resetToken="fixture-token" />)
     fireEvent.change(screen.getByLabelText(/^New password/), { target: { value: 'A-fictional-new-password' } })
     fireEvent.change(screen.getByLabelText('Confirm new password'), { target: { value: 'Different-test-password' } })
     const form = screen.getByRole('button', { name: /Update password/ }).closest('form')!
@@ -69,7 +70,7 @@ describe('Account forms', () => {
   })
   it('keeps duplicate-registration guidance neutral and offers sign-in and resend', async () => {
     vi.spyOn(localApi, 'auth').mockResolvedValue({ user: { id: 'existing-user' }, token: null })
-    render(<AuthGate onAuthenticated={async () => {}} onLocal={() => {}} resetToken={null} />)
+    render(<AuthGate onAuthenticated={async () => {}} resetToken={null} />)
     fireEvent.click(screen.getByRole('button', { name: 'Create an account' }))
     fireEvent.change(screen.getByLabelText('Your name'), { target: { value: 'Paper author' } })
     fireEvent.change(screen.getByLabelText('Email address'), { target: { value: 'paper@swaybound.test' } })
@@ -86,7 +87,7 @@ describe('Account forms', () => {
   it('keeps resend single-flight, preserves the address and uses server retry guidance', async () => {
     let reject!: (reason: Error) => void
     const auth = vi.spyOn(localApi, 'auth').mockImplementationOnce(() => new Promise((_resolve, no) => { reject = no })).mockResolvedValue({})
-    render(<AuthGate onAuthenticated={async () => {}} onLocal={() => {}} resetToken={null} />)
+    render(<AuthGate onAuthenticated={async () => {}} resetToken={null} />)
     fireEvent.change(screen.getByLabelText('Email address'), { target: { value: 'paper@swaybound.test' } })
     const resend = screen.getByRole('button', { name: 'Resend verification' })
     fireEvent.click(resend); fireEvent.click(resend)
@@ -101,7 +102,7 @@ describe('Account forms', () => {
   })
   it('keeps recovery responses neutral and offers a retry after a rate limit without a server time', async () => {
     const auth = vi.spyOn(localApi, 'auth').mockRejectedValueOnce(new RequestError(429, 'RATE_LIMITED', 'Too many requests')).mockResolvedValue({ status: true })
-    render(<AuthGate onAuthenticated={async () => {}} onLocal={() => {}} resetToken={null} />)
+    render(<AuthGate onAuthenticated={async () => {}} resetToken={null} />)
     fireEvent.click(screen.getByRole('button', { name: 'Forgot password?' }))
     fireEvent.change(screen.getByLabelText('Email address'), { target: { value: 'unknown@swaybound.test' } })
     const form = screen.getByRole('button', { name: /Send recovery link/ }).closest('form')!
@@ -115,7 +116,7 @@ describe('Account forms', () => {
   it('guides invalid reset tokens to a new request and does not claim a password change', async () => {
     const auth = vi.spyOn(localApi, 'auth').mockRejectedValue(new RequestError(400, 'INVALID_TOKEN', 'Invalid token'))
     const completed = vi.fn(async () => {})
-    render(<AuthGate onAuthenticated={async () => {}} onLocal={() => {}} resetToken="invalid-fixture" onResetComplete={completed} />)
+    render(<AuthGate onAuthenticated={async () => {}} resetToken="invalid-fixture" onResetComplete={completed} />)
     fireEvent.change(screen.getByLabelText(/^New password/), { target: { value: 'A-fictional-new-password' } })
     fireEvent.change(screen.getByLabelText('Confirm new password'), { target: { value: 'A-fictional-new-password' } })
     fireEvent.submit(screen.getByRole('button', { name: /Update password/ }).closest('form')!)

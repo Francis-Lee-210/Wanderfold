@@ -1,7 +1,14 @@
 import { canonicalHash, parseLevelV1, parseLevelV2 } from '@journalocracy/contracts'
 import type { LevelDocumentV1, LevelDocumentV2 } from '@journalocracy/contracts'
 
-export const API_ORIGIN = 'http://127.0.0.1:3000'
+export function configuredApiOrigin(value: unknown): string {
+  if (value === undefined) return 'http://127.0.0.1:3000'
+  let url: URL
+  try { url = new URL(String(value)) } catch { throw new Error('VITE_API_ORIGIN must be an HTTP loopback origin.') }
+  if (url.protocol !== 'http:' || !['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname) || url.username || url.password || url.pathname !== '/' || url.search || url.hash || url.port === '0') throw new Error('VITE_API_ORIGIN must be an HTTP loopback origin.')
+  return url.origin
+}
+export const API_ORIGIN = configuredApiOrigin(import.meta.env.VITE_API_ORIGIN)
 export const ACCESS_CHANGED_EVENT = 'swaybound-access-changed'
 export interface Account { id: string; name: string; email: string; emailVerified: true; role: 'author' | 'admin' }
 export interface DraftSummary { id: string; title: string; schemaVersion: 1 | 2; revision: number; contentHash: string; archivedAt: string | null; createdAt: string; updatedAt: string }

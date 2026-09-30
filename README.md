@@ -18,7 +18,7 @@ GitHub publication does not change the application's local-only API transport.
 | Route | Experience | Requirements |
 |---|---|---|
 | [Offline App](docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#1-play-the-offline-app) | Story stages, touch movement, device puzzles, settings and local progress | Flutter plus Android tooling, or a Mac with Xcode for iOS |
-| [Browser sketchbook](docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#2-try-the-web-sketchbook) | Create/import a map, edit it, export JSON and use **Play here** | Node/npm, Flutter's Dart compiler and Bash; no API/database account needed |
+| [Web editor](docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#2-prepare-the-web-editor) | Create/import an account stage, edit it, export JSON and use **Play here** | Node/npm, Flutter's Dart compiler and Bash; verified local account and backend |
 | [Full local workshop](docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#3-run-the-full-local-workshop) | Accounts, saved revisions, phone playtest snapshots/results and reviewed community stages | Web tools plus Python 3 and PostgreSQL 16; supported local device connection |
 
 The bundled campaign currently contains **15 story stages and 4 device labs**.

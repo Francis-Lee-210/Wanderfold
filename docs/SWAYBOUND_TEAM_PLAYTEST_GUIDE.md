@@ -208,11 +208,14 @@ is unavailable or permission is denied, record the hint and choose another
 stage/lab that you can access. See [sensor interaction](SWAYBOUND_SENSOR_INTERACTION.md)
 for the detailed mechanism behaviour.
 
-## 2. Try the Web sketchbook
+<a id="2-try-the-web-sketchbook"></a>
 
-The sketchbook and **Play here** work without PostgreSQL, an API server or a
-login. They still need Node/npm, Bash and Flutter's Dart compiler during
-startup/build, because Web uses the same game simulation as the App.
+## 2. Prepare the Web editor
+
+Current team authoring requires a verified local account and the backend in
+section 3. Public Community browsing and previous-draft export remain available
+while signed out. Web still needs Node/npm, Bash and Flutter's Dart compiler
+during startup/build, because it uses the same game simulation as the App.
 
 ### macOS Terminal, or a Linux shell inside WSL
 
@@ -236,8 +239,10 @@ on `PATH`.
 
 Open **[http://127.0.0.1:5173/](http://127.0.0.1:5173/)** in a desktop browser.
 Use that exact address: `localhost` or a fallback port has different storage,
-cookies and Origin. With the API stopped, an account-connection warning is
-expected. Choose **Open the browser-only sketchbook** to continue.
+cookies and Origin. Start the local services in section 3, create and verify
+an account, then choose **Create stage**. With the API stopped, the account
+connection warning remains visible; previous browser drafts can still be exported.
+The earlier anonymous sketchbook entrance has been removed from team authoring.
 
 ### Windows: separate WSL route for Web/backend
 
@@ -263,7 +268,7 @@ Android route if you need a straightforward first trial.
 
 ### A useful 10-minute Web tour
 
-1. In the sketchbook choose **Import** and select
+1. In an account stage choose **Import** and select
    `apps/mobile/assets/levels/firstlight-quay.v2.json` from your clone. This
    gives you a complete map to inspect without building one from scratch.
 2. Choose **Play here**. Move with A/D or Left/Right and jump with Space.
@@ -280,7 +285,7 @@ Android route if you need a straightforward first trial.
    that file and inspect your map. Browser recovery and database saving are
    different states; exporting keeps a portable copy even if storage is blocked.
 
-Avoid opening the same sketchbook in multiple tabs during the first tour;
+Avoid opening the same account stage in multiple tabs during the first tour;
 the editor deliberately reports cross-tab recovery conflicts. For detailed
 authoring operations, use the [Workshop Guide](SWAYBOUND_WORKSHOP_GUIDE.md).
 
@@ -344,8 +349,9 @@ Separately open the [mail viewer](http://127.0.0.1:8025/) to check its UI.
    and follow the verification link before signing in. No external mail is sent.
 2. Choose **Create stage** in **My stages**. Import the bundled
    `firstlight-quay.v2.json`, then choose **Save to database** and wait for the
-   acknowledged revision. Anonymous sketchbook content is not assigned to an
-   account automatically; export/import it if you want to transfer it.
+   acknowledged revision. Previous browser content is not assigned on sign-in. Use its preservation
+   card to export it or explicitly import it into the verified account; both
+   original recovery copies are retained.
 3. Open **Phone playtest & results** and create a playtest. It fixes the saved
    revision for 24 hours. New unsaved edits do not change that snapshot. Keep
    this panel open so you can inspect the returned result.

@@ -4,6 +4,7 @@ import App from './App'
 import { ACCESS_CHANGED_EVENT, localApi } from './projects/api'
 import type { Account, ServerDraft } from './projects/api'
 import { blankSheet } from './editor/view/browser-draft'
+import { RecoveryStore } from './editor/core/recovery'
 
 const alice: Account = { id: 'alice', name: 'Alice', email: 'alice@swaybound.test', emailVerified: true, role: 'author' }
 const bob: Account = { ...alice, id: 'bob', name: 'Bob', email: 'bob@swaybound.test' }
@@ -11,8 +12,28 @@ const fixture = { id: '7505b2d1-c9a8-4c46-9c7a-6e93d19d8281', document: blankShe
 let lateOpen: (() => void) | null = null
 vi.mock('./projects/ProjectLibrary', () => ({ ProjectLibrary: ({ account, onOpen }: { account: Account; onOpen: (record: ServerDraft) => void }) => <main><h1>{account.name} collection</h1><button onClick={() => { onOpen(fixture); lateOpen = () => onOpen(fixture) }}>Open fixture</button></main> }))
 vi.mock('./projects/ProjectEditor', () => ({ ProjectEditor: ({ record }: { record: ServerDraft }) => <main><h1>Editing {record.title}</h1></main> }))
-afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); lateOpen = null; history.replaceState(null, '', '/') })
+afterEach(() => { cleanup(); localStorage.clear(); vi.restoreAllMocks(); vi.unstubAllGlobals(); lateOpen = null; history.replaceState(null, '', '/') })
 describe('Workshop account lifetime', () => {
+  it('keeps signed-out authoring behind account access without seeding a browser editor', async () => {
+    history.replaceState(null, '', '/?local=1')
+    vi.spyOn(localApi, 'me').mockResolvedValue(null)
+    render(<App />)
+    await screen.findByRole('heading', { name: 'Welcome back.' })
+    expect(screen.queryByRole('button', { name: /sketchbook/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: /^Editing / })).not.toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Previous browser draft' })).not.toBeInTheDocument()
+    expect(localStorage.length).toBe(0)
+  })
+  it('offers a read-only export of existing browser work while signed out', async () => {
+    new RecoveryStore(localStorage, 'local', 'workshop').save(blankSheet('Unowned old work'), null)
+    const original = localStorage.getItem('swaybound:recovery:local:workshop:0')
+    vi.spyOn(localApi, 'me').mockResolvedValue(null)
+    render(<App />)
+    expect(await screen.findByRole('button', { name: 'Export previous draft JSON' })).toBeEnabled()
+    expect(screen.queryByRole('button', { name: 'Import into this account' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: /^Editing / })).not.toBeInTheDocument()
+    expect(localStorage.getItem('swaybound:recovery:local:workshop:0')).toBe(original)
+  })
   it('keeps public browsing and account navigation available at narrow viewport widths', async () => {
     vi.stubGlobal('innerWidth', 360)
     history.replaceState(null, '', '/community')

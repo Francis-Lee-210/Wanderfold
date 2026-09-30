@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { execFileSync } from 'node:child_process'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
+import { installAccountBrowserFixture } from './account-browser-fixture.mjs'
 import { componentDefaults, createLevelV2, parseLevelV2, validateLevelV2 } from '@journalocracy/contracts'
 import { MEASUREMENT_VERSION, measure, waitForPlayableRuntime } from './issue50-browser-utils.mjs'
 
@@ -47,8 +48,9 @@ try {
   for (let sample = 1; sample <= 3; sample++) for (const [name, document] of fixtures) {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
     try {
+      await installAccountBrowserFixture(page, origin)
       await page.goto(origin)
-      await page.getByRole('button', { name: /browser-only sketchbook/ }).click()
+      await page.getByRole('button', { name: /Open stage/ }).click()
       await page.getByLabel('Import level JSON').setInputFiles({ name: `${name}.json`, mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(document)) })
       await page.getByText('Imported as an editable V2 document.').waitFor()
       const point = await tile(page, document)

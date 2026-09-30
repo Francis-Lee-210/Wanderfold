@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { errorMessage, localApi, RequestError } from '../projects/api'
+import { LegacyDraftRecovery } from '../projects/LegacyDraftRecovery'
 
 type Mode = 'signin' | 'signup' | 'verifyPending' | 'requestReset' | 'reset'
 type Action = 'signin' | 'signup' | 'resend' | 'requestReset' | 'reset'
@@ -19,7 +20,7 @@ function actionError(failure: unknown, action: Action): string {
   return errorMessage(failure)
 }
 
-export function AuthGate({ onAuthenticated, onLocal, resetToken, onResetComplete }: { onAuthenticated: () => Promise<void>; onLocal: () => void; resetToken: string | null; onResetComplete?: () => Promise<void> }) {
+export function AuthGate({ onAuthenticated, resetToken, onResetComplete }: { onAuthenticated: () => Promise<void>; resetToken: string | null; onResetComplete?: () => Promise<void> }) {
   const [mode, setMode] = useState<Mode>(resetToken ? 'reset' : 'signin')
   const [busy, setBusy] = useState(false); const [notice, setNotice] = useState(''); const [error, setError] = useState('')
   const [email, setEmail] = useState(''); const form = useRef<HTMLFormElement>(null)
@@ -66,7 +67,7 @@ export function AuthGate({ onAuthenticated, onLocal, resetToken, onResetComplete
     finally { finish() }
   }
   return <main className="account-page">
-    <section className="account-story"><a className="account-wordmark" href="/">Swaybound <span>THE PAPER WORKSHOP</span></a><div className="paper-emblem" aria-hidden="true"><i/><b>✦</b><i/></div><p className="eyebrow">A SMALL STAGE. A WORLD IN MOTION.</p><h1>Make a world.<br/>Give it a little sway.</h1><p>Browse published stages or sketch locally without an account. Sign in with a verified account to save private drafts, see results, submit stages and report published work.</p><a href="/community">Browse published stages ↗</a><button onClick={onLocal} disabled={busy}>Open the browser-only sketchbook <span aria-hidden="true">↗</span></button></section>
+    <section className="account-story"><a className="account-wordmark" href="/">Swaybound <span>THE PAPER WORKSHOP</span></a><div className="paper-emblem" aria-hidden="true"><i/><b>✦</b><i/></div><p className="eyebrow">A SMALL STAGE. A WORLD IN MOTION.</p><h1>Make a world.<br/>Give it a little sway.</h1><p>Browse published stages without an account. Sign in with a verified account to save private drafts, see results, submit stages and report published work.</p><a href="/community">Browse published stages ↗</a><LegacyDraftRecovery /></section>
     <section className="account-form-panel" aria-label="Account access" aria-busy={busy}><p className="eyebrow">YOUR LOCAL WORKSHOP</p><h2>{({ signin: 'Welcome back.', signup: 'Take your place.', verifyPending: 'Check your local inbox.', requestReset: 'Find your way back.', reset: 'A fresh beginning.' })[mode]}</h2><p>{mode === 'signup' ? 'Create an account to keep separate projects in the local database.' : mode === 'signin' ? 'Sign in to open your saved stages. Still unverified? Use Resend verification and the local inbox below.' : mode === 'verifyPending' ? 'If a new account was created, verification is pending. Check the local inbox, or sign in or request another verification message if you already have an account.' : 'Recover access through the local mail viewer.'}</p>
       {mode !== 'verifyPending' && <form ref={form} onSubmit={event => { void submit(event) }}><fieldset disabled={busy}>
         {mode === 'signup' && <label>Your name<input name="name" autoComplete="name" maxLength={80} required /></label>}
