@@ -81,9 +81,9 @@ class RoundDoorScene extends CustomPainter {
             : 'Beyond this round door lies the Cinder Reach. Go carefully.',
       'companions' =>
         t < 3
-            ? 'Tavi: The crossing is open! Come on, Brin.'
+            ? 'Tavi: The bridge is shut. We are safe.'
             : t < 8
-            ? 'The companions cross into the sheltered passage.'
+            ? 'Brin: You waited for both of us. Thank you.'
             : 'Brin: Thank you. May your road lead safely home.',
       _ =>
         t < 5
@@ -123,7 +123,7 @@ class RoundDoorScene extends CustomPainter {
     final scale = math.max(size.width / 960, size.height / 576) * zoom;
     final width = size.width / scale, height = size.height / scale;
     final sceneFocus = run.section.zone == 'companions'
-        ? 690.0
+        ? run.sceneAnchor + 98
         : run.section.zone == 'feast'
         ? (giftCloseup ? 645.0 : 560.0)
         : 420.0;
@@ -186,6 +186,7 @@ class RoundDoorScene extends CustomPainter {
     _village(c);
     _volcanicCourse(c);
     _mechanisms(c, view);
+    _rescueMachinery(c);
     if (run.section.zone == 'ash') {
       sprite(c, 'door-open', const Rect.fromLTWH(36, 354, 125, 126));
     }
@@ -209,7 +210,7 @@ class RoundDoorScene extends CustomPainter {
     if (run.section.zone == 'companions') _companions(c);
     if (run.section.zone == 'feast') _feast(c);
     // The pursuer is introduced in the friends' encounter, never here.
-    if (run.section.zone == 'pursuit') {
+    if (run.section.zone == 'companions') {
       final g = run.pursuit;
       final pose = !g.active || g.seconds < 1.4
           ? 'watch'
@@ -218,20 +219,27 @@ class RoundDoorScene extends CustomPainter {
           : g.leaping
           ? 'leap'
           : 'run-${(g.x / 22).floor() % 2}';
-      actor(c, 'beast-$pose', g.x, g.feet, 42);
+      actor(
+        c,
+        'beast-$pose',
+        g.x,
+        g.feet,
+        42,
+        flip: pose == 'stop' ? g.facing > 0 : g.facing < 0,
+      );
     }
     if (!run.cinematic) {
       _hero(c, world.player.x, world.player.y + 14);
     } else if (run.section.zone == 'threshold') {
       _cloakScene(c);
     } else if (run.section.zone == 'companions') {
+      final u = (run.sceneSeconds / 1.8).clamp(0.0, 1.0);
       _hero(
         c,
-        530 + (run.sceneSeconds - 8).clamp(0.0, 2.0) * 160,
+        run.player.x + (run.sceneAnchor + 35 - run.player.x) * u,
         480,
-        pose: run.sceneSeconds < 8
-            ? 'idle'
-            : 'walk-${(run.sceneSeconds * 6).floor() % 4}',
+        idle: u == 1,
+        pose: u < 1 ? 'walk-${(run.sceneSeconds * 6).floor() % 4}' : null,
       );
     }
     _flames(c, view);
@@ -508,6 +516,19 @@ class RoundDoorScene extends CustomPainter {
       if (!b.inflate(220).overlaps(view)) continue;
       final state = world.mechanisms!.view(e.id);
       switch (e.kind) {
+        case ComponentKind.gate:
+          sprite(
+            c,
+            'gate-frame',
+            Rect.fromLTWH(b.center.dx - 48, b.bottom - 150, 96, 150),
+          );
+          if (!state.active) {
+            sprite(
+              c,
+              'gate-leaf',
+              Rect.fromLTWH(b.left - 3, b.top - 4, b.width + 6, b.height + 4),
+            );
+          }
         case ComponentKind.foldingBridge:
           c.save();
           c.translate(b.left, b.top);
@@ -602,6 +623,91 @@ class RoundDoorScene extends CustomPainter {
                 ? const Color(0xffb9d5ad)
                 : const Color(0xfff6c76e),
         );
+      }
+    }
+  }
+
+  void _rescueMachinery(Canvas c) {
+    final rescue = run.rescue;
+    if (rescue == null) return;
+    final course = rescue.course, m = world.mechanisms!;
+    for (var i = 0; i < 2; i++) {
+      final x = course.plates[i],
+          occupied = (rescue.friends[i].x - x).abs() < 1;
+      sprite(c, 'bridge', Rect.fromLTWH(x - 21, occupied ? 477 : 472, 42, 8));
+      final wire = Path()
+        ..moveTo(x, 480)
+        ..lineTo(x, 491)
+        ..lineTo(535, 491)
+        ..lineTo(535, 468);
+      c.drawPath(
+        wire,
+        Paint()
+          ..color = occupied ? const Color(0xffe2b576) : const Color(0xff716059)
+          ..strokeWidth = 2
+          ..style = PaintingStyle.stroke,
+      );
+    }
+    if (!run.cinematic) {
+      _label(
+        c,
+        m.view(course.coopBridge).active
+            ? 'COUNTERWEIGHTS LOCKED'
+            : 'TWO FRIENDS · ONE CRANK',
+        const Offset(396, 397),
+      );
+    }
+    final far = course.farCheckpoint, bridge = m.view(course.rescueBridge);
+    sprite(c, 'bridge-control', Rect.fromLTWH(far - 19, 435, 38, 45));
+    c.drawLine(
+      Offset(bridge.bounds.right, 486),
+      Offset(far, 473),
+      Paint()
+        ..color = const Color(0xffbb9567)
+        ..strokeWidth = 2,
+    );
+    if (!run.cinematic) {
+      _label(
+        c,
+        rescue.closed ? 'CROSSING SECURED' : 'TILT LEFT · RAISE BRIDGE',
+        Offset(far - 52, 414),
+      );
+    }
+    if (rescue.winchProtected && !rescue.closed) {
+      _label(
+        c,
+        bridge.active
+            ? 'GRATE RELEASES · KEEP MOVING'
+            : 'GRATE HOLDS · LOWER BRIDGE',
+        const Offset(3020, 314),
+      );
+    }
+    for (var i = 0; i < course.echoes.length; i++) {
+      final x = course.echoes[i];
+      sprite(
+        c,
+        'echo-stone',
+        Rect.fromLTWH(x - 22, 436, 44, 44),
+        opacity: rescue.usedEchoes.contains(i) ? .55 : 1,
+      );
+      sprite(c, 'echo-stone', Rect.fromLTWH(x - 16, 352, 32, 32));
+      _label(
+        c,
+        rescue.usedEchoes.contains(i) ? 'ECHO SPENT' : 'STRIKE ECHO',
+        Offset(x - 36, 419),
+      );
+      if (rescue.lastEcho == i && rescue.echoSeconds > 0) {
+        for (var j = 0; j < 3; j++) {
+          final u = ((2.8 - rescue.echoSeconds) * 1.1 + j / 3) % 1;
+          c.drawCircle(
+            Offset(x, 364),
+            8 + u * 40,
+            Paint()
+              ..color = Color.fromRGBO(175, 225, 221, 1 - u)
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 2,
+          );
+        }
       }
     }
   }
@@ -732,15 +838,17 @@ class RoundDoorScene extends CustomPainter {
   }
 
   void _companions(Canvas c) {
-    final t = run.sceneSeconds;
-    for (final pair in [('tavi', 0.0), ('brin', 1.1)]) {
-      final u = ((t - 1 - pair.$2) / 5).clamp(0.0, 1.0), x = 490 + u * 360;
-      final pose = !run.sceneStarted
-          ? 'idle'
-          : u == 1
+    final rescue = run.rescue!;
+    for (var i = 0; i < rescue.friends.length; i++) {
+      final friend = rescue.friends[i];
+      final u = run.cinematic ? (run.sceneSeconds / 1.8).clamp(0.0, 1.0) : 0.0;
+      final x = friend.x + (run.sceneAnchor + 103 + i * 58 - friend.x) * u;
+      final pose = run.cinematic && u == 1
           ? 'wave'
-          : 'walk-${(t * 6).floor() % 2}';
-      actor(c, '${pair.$1}-$pose', x - (pair.$1 == 'brin' ? 55 : 0), 480, 50);
+          : friend.walking || run.cinematic
+          ? 'walk-${(x / 16).floor() % 2}'
+          : 'idle';
+      actor(c, '${friend.name}-$pose', x, friend.feet, 50);
     }
   }
 

@@ -54,6 +54,11 @@ class RoundDoorController extends ChangeNotifier {
   bool get artReady => assets != null && _zone == run.section.zone;
   ComponentKind? get stationKind {
     if (run.cinematic) return null;
+    if (run.rescue case final rescue?) {
+      if (!rescue.closed && !rescue.closing && rescue.atFarControl(run.world)) {
+        return ComponentKind.foldingBridge;
+      }
+    }
     if (run.section.course.watermill case final id?) {
       final state = run.world.mechanisms!.view(id);
       if (run.player.grounded &&
@@ -102,8 +107,11 @@ class RoundDoorController extends ChangeNotifier {
           : 'meadow-village-day-v2',
     } else
       'mordor-distance-v1',
-    if (run.section.zone == 'companions') 'village-friends-v4',
-    if (['pursuit'].contains(run.section.zone)) 'cinder-beast-v3',
+    if (run.section.zone == 'companions') ...{
+      'village-friends-v4',
+      'rescue-gate-v1',
+    },
+    if (run.section.zone == 'companions') 'cinder-beast-v3',
   };
   Future<void> initialize() async {
     if (_loading case final pending?) await pending;
@@ -240,6 +248,14 @@ class RoundDoorController extends ChangeNotifier {
     }
     if (configuration != _configuration || events.contains(LevelEvent.died)) {
       unawaited(_reconfigure());
+    }
+  }
+
+  void strikeEcho() {
+    if (closed || busy || run.paused) return;
+    if (run.strikeEcho()) {
+      unawaited(audio.play(SoundCue.mechanismSuccess));
+      _notify();
     }
   }
 

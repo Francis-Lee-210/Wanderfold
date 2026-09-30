@@ -33,6 +33,8 @@ for(let i=0;i<6;i++)cell(`flame-${i}`,'flame-frames-v1',i);
 cell('village-day','meadow-village-day-v2',0);
 cell('village-night','meadow-village-night-v2',0);
 cell('feast-cottage','feast-cottage-v1',0);
+ink('gate-frame','rescue-gate-v1',0);
+ink('gate-leaf','rescue-gate-v1',1);
 cell('lava-face','painted-fluids-v1',0);
 cell('water-face','painted-fluids-v1',1);
 ink('orchard-cellar','orchard-fittings-v1',0);

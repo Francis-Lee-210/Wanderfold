@@ -205,6 +205,10 @@ class _RoundDoorPageState extends State<RoundDoorPage>
 
   KeyEventResult _key(FocusNode node, KeyEvent event) {
     final key = event.logicalKey;
+    if (event is KeyDownEvent && key == LogicalKeyboardKey.keyE) {
+      c.strikeEcho();
+      return KeyEventResult.handled;
+    }
     if (event is KeyDownEvent && key == LogicalKeyboardKey.escape) {
       if (c.run.paused && menu != _Menu.pause) {
         setState(() => menu = _Menu.pause);
@@ -275,6 +279,17 @@ class _RoundDoorPageState extends State<RoundDoorPage>
       return c.run.glide.inThermal
           ? 'Hold Jump: the warm ash lifts your cloak.'
           : 'Hold Jump to glide. Release to descend.';
+    }
+    if (c.run.rescue case final rescue?) {
+      if (rescue.closing) return 'The bridge is rising. Everyone is clear.';
+      if (!rescue.closed && rescue.atFarControl(c.run.world)) {
+        return rescue.allFar(c.run.world)
+            ? 'Hold neutral, then tilt left to raise the bridge.'
+            : 'Wait for both friends to reach this bank.';
+      }
+      if (rescue.nearbyEcho(c.run.world) != null) {
+        return 'Strike the echo stone to draw the beast onto the ledge.';
+      }
     }
     if (c.verticalTilt) {
       return 'Hold neutral, then tilt forward to raise the water. Tilt back to lower it.';
@@ -418,6 +433,19 @@ class _RoundDoorPageState extends State<RoundDoorPage>
                               ),
                             ],
                           ),
+                        ),
+                      ),
+                    if (!r.paused &&
+                        !r.cinematic &&
+                        !c.busy &&
+                        r.rescue?.nearbyEcho(r.world) != null)
+                      Positioned(
+                        right: 24.0 + p.controlInset,
+                        bottom: p.controlHeight + p.controlLift + 20.0,
+                        child: FilledButton.icon(
+                          onPressed: c.strikeEcho,
+                          icon: const Icon(Icons.hearing),
+                          label: const Text('Strike echo · E'),
                         ),
                       ),
                     if (!r.paused && c.saveError != null)

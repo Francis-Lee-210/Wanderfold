@@ -13,10 +13,51 @@ import '../sensors/sensor_session_test.dart' show FakeDevice;
 import '../support/game_audio.dart' show AudioProbe;
 import '../support/sensor_capture.dart'
     show loadSensorCaptureFonts, sensorCaptureBuilder;
-import 'route_test.dart' show loadStage, zoneIndex;
+import 'route_test.dart' show loadStage, zoneIndex, drive;
 
 void main() {
   setUpAll(loadSensorCaptureFonts);
+  testWidgets('muted echo action is visible, reachable and consumed once', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(667, 375);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final stage = (await tester.runAsync(loadStage))!;
+    final c = RoundDoorController(
+      stage: stage,
+      capture: CavernCapture(author: true, device: FakeDevice()),
+      audio: AudioProbe(),
+      saveCheckpoint: (_) async => true,
+      onCompleted: (_) {},
+    )..preferences = const PlayerPreferences(music: false, soundEffects: false);
+    c.run.inspectSection(zoneIndex(stage, 'companions'));
+    c.run.setPaused(false);
+    drive(c.run, stopWhen: (r) => r.rescue!.nearbyEcho(r.world) != null);
+    c.run.setPaused(true);
+    await tester.runAsync(c.initialize);
+    await tester.pumpWidget(
+      MaterialApp(
+        builder: sensorCaptureBuilder,
+        home: RoundDoorPage(controller: c),
+      ),
+    );
+    await tester.tap(find.text('Continue'));
+    await tester.pump();
+    final action = find.text('Strike echo · E');
+    expect(action, findsOneWidget);
+    expect(tester.getRect(action).bottom, lessThan(375));
+    await tester.tap(action);
+    await tester.pump();
+    expect(c.run.rescue!.usedEchoes, hasLength(1));
+    expect(c.run.rescue!.echoSeconds, greaterThan(0));
+    expect(c.run.pursuit.diverted, true);
+    expect(action, findsNothing);
+    expect(find.text('Take a breath'), findsNothing);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump();
+  });
   testWidgets(
     'automatic story/save transition stays in the game; explicit pause wins',
     (tester) async {

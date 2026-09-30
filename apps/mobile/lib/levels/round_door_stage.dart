@@ -31,7 +31,6 @@ class RoundDoorStage {
     'ash',
     'causeway',
     'companions',
-    'pursuit',
     'return',
     'feast',
   ];

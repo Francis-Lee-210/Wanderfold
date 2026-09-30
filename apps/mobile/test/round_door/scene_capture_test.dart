@@ -9,10 +9,13 @@ import 'dart:ui' as ui;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/gameplay/round_door/round_door_run.dart';
 import 'package:journalocracy_mobile/gameplay/round_door/round_door_scene.dart';
-import 'package:journalocracy_mobile/gameplay/glowworm/gouache_assets.dart';
+import 'package:journalocracy_mobile/gameplay/round_door/round_door_controller.dart';
+import 'package:journalocracy_mobile/gameplay/glowworm/cavern_capture.dart';
 
 import '../support/sensor_capture.dart' show loadSensorCaptureFonts;
-import 'route_test.dart' show loadStage;
+import '../sensors/sensor_session_test.dart' show FakeDevice;
+import '../support/game_audio.dart' show AudioProbe;
+import 'route_test.dart' show loadStage, drive;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -20,9 +23,15 @@ void main() {
   test(
     'production art renders all regions, gift stages and actor scale',
     () async {
-      final stage = await loadStage(),
-          assets = await GouacheAssets.load(root: 'assets/art/round-door');
-      addTearDown(assets.dispose);
+      final stage = await loadStage();
+      final controller = RoundDoorController(
+        stage: stage,
+        capture: CavernCapture(author: true, device: FakeDevice()),
+        audio: AudioProbe(),
+        saveCheckpoint: (_) async => true,
+        onCompleted: (_) {},
+      );
+      addTearDown(() => controller.close(save: false));
       final dir = Platform.environment['ROUND_DOOR_CAPTURE_DIR'];
       if (dir != null) await Directory(dir).create(recursive: true);
       for (final frame in <(String, double?, String)>[
@@ -44,8 +53,12 @@ void main() {
         ('causeway', 1, 'lava-warning'),
         ('causeway', 2, 'lava-high'),
         ('causeway', null, 'causeway'),
+        ('companions', 0, 'cooperation'),
+        ('companions', 1, 'echo-detour'),
+        ('companions', 2, 'pursuit'),
+        ('companions', 3, 'bridge-closing'),
+        ('companions', 4, 'bridge-closed'),
         ('companions', 5, 'companions'),
-        ('pursuit', null, 'pursuit'),
         ('return', null, 'return'),
         ('feast', 8, 'feast-serving'),
         ('feast', 13, 'feast-toast'),
@@ -55,22 +68,38 @@ void main() {
         final r = RoundDoorRun(
           stage,
         )..inspectSection(stage.sections.indexWhere((s) => s.zone == frame.$1));
+        // Exercise the actual per-region asset set, not an all-assets fixture
+        // that could conceal a missing foreground or cinematic master.
+        controller.run.inspectSection(r.sectionIndex);
+        await controller.initialize();
+        expect(controller.artReady, true, reason: controller.error);
         if (frame.$1 == 'companions') {
           r.setPaused(false);
-          r.world.placeAtSafeSupport(x: 530, feet: 480);
-          for (var i = 0; i < 300 && !r.cinematic; i++) {
-            r.step(
-              PlayerInputFrame.idle,
-              WorldInputFrame({
-                ChannelSource.tiltX: WorldSample(
-                  value: i < 30 ? 0 : 650,
-                  tick: r.ticks + 1,
-                  origin: WorldInputOrigin.synthetic,
-                ),
-              }),
-            );
+          if (frame.$2 == 0) {
+            r.world.placeAtSafeSupport(x: 500, feet: 480);
+            for (var i = 0; i < 60; i++) {
+              r.step(PlayerInputFrame.idle, WorldInputFrame.empty);
+            }
+          } else if (frame.$2 == 1) {
+            drive(r, stopWhen: (r) => r.rescue!.nearbyEcho(r.world) != null);
+            r.strikeEcho();
+            drive(r, stopWhen: (r) => r.player.x > 1100);
+            for (var i = 0; i < 600 && r.pursuit.feet > 385; i++) {
+              r.step(PlayerInputFrame.idle, WorldInputFrame.empty);
+            }
+            expect(r.deaths, 0);
+            expect(r.pursuit.feet, lessThanOrEqualTo(385));
+          } else if (frame.$2 == 2) {
+            drive(r, stopWhen: (r) => r.player.x > 890);
+          } else if (frame.$2 == 3) {
+            drive(r, stopWhen: (r) => r.rescue!.closing);
+            for (var i = 0; i < 24; i++) {
+              r.step(PlayerInputFrame.idle, WorldInputFrame.empty);
+            }
+          } else {
+            drive(r, stopWhen: (r) => r.cinematic);
+            r.sceneSeconds = frame.$2 == 4 ? 0 : 5;
           }
-          expect(r.world.mechanisms!.view('aid-crossing').active, true);
         }
         if (frame.$1 == 'village' && frame.$2 != null) {
           r.world.setPaused(false);
@@ -122,20 +151,15 @@ void main() {
         } else if (frame.$1 == 'ash' && frame.$2 != null) {
           r.world.placeAtSafeSupport(x: 560, feet: 480);
           r.world.flames!.ticks = frame.$2 == 0 ? 500 : 570;
-        } else if (frame.$2 case final t?) {
+        } else if (frame.$1 != 'companions' && frame.$2 != null) {
+          final t = frame.$2!;
           r.sceneStarted = true;
           r.sceneSeconds = t;
           r.ticks = (t * 120).round();
         }
-        if (frame.$1 == 'pursuit') {
-          r.world.placeAtSafeSupport(x: 810, feet: 480);
-          r.pursuit.start();
-          r.pursuit.x = 500;
-          r.pursuit.seconds = 4;
-        }
         final recorder = ui.PictureRecorder();
         RoundDoorScene(
-          assets: assets,
+          assets: controller.assets!,
           run: r,
         ).paint(ui.Canvas(recorder), const ui.Size(960, 540));
         final picture = recorder.endRecording(),

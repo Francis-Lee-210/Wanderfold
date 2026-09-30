@@ -49,6 +49,8 @@ Local rollback point for Milestone B: `2548958`.
 
 Checks: `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze` passed with no issues; `... test --no-pub test/round_door --reporter expanded` passed 18 tests; `... test --no-pub --reporter expanded` passed 896 tests with 1 existing skip. `npm run check:round-door` passed. After the additional storage/checkpoint artwork, `python3 scripts/round-door/measure-art.py` validated 32 masters, `node scripts/round-door/build-art.mjs` exported 19 native masters / 94 sprites, and the focused tests and painter capture were rerun. Shared-engine tests verify opt-in bank control, legacy boarding, pause/stale-input stop, neutral rearming, riding, checkpoint restoration and native motion-only capture. Complete normal-input traversal includes the new orchard, without position overrides or altered physics. Captures in `production/review/` include raised water, deliveries and both feast closeups. Physical-device testing is still pending.
 
+Local rollback point for Milestone C: `7ee58e4`.
+
 ## Milestone C: volcanic traversal, linked pressure and environmental hazards
 
 - M03: hold the existing Jump control while airborne in an authored thermal to unfold the cloak. Lift has a fixed ceiling; outside the thermal the same flight descends at a bounded speed. Release ends the flight until landing. Shared movement/collision still resolves the trajectory, and the hero uses dedicated profile poses.
@@ -59,6 +61,17 @@ Checks: `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.s
 
 Checks: focused `... test --no-pub test/round_door --reporter expanded` passed 28 tests; `... test --no-pub --reporter expanded` passed 906 tests with 1 existing skip. `... analyze` passed with no issues. `npm run check:round-door` passed. Normal-input traversal and four lava-arrival variants passed with zero deaths. Tests also cover thermal ceiling, release/rearm, no-cloak gating, pause, pressure warning/contact/unseal/reset, tide damage and dry refuges, and shared rockfall contact/retry. Real painter captures are in the production gallery. The built-in generation output is recorded in `sources.json`; this milestone does not claim new physical-device testing.
 
-## Remaining implementation
+## Milestone D: cooperative rescue, echo pursuit and reverse crossing
 
-M07–M08 and the reorganized route, cooperative passage, faster pursuit, visible echo detour, far-bank reverse bridge operation, safe post-closure save/thanks state, updated guide, complete route regression, preview build and iPhone installation are still required. The first art milestone does not claim these are finished.
+- M07 waits for both actual companion counterweights before allowing the shared bridge to lock. The visible entry grate protects stationary calibration. Both friends then walk and hop along a finite authored route.
+- The former standalone pursuit region is merged into the aid region. Faster pursuit (208 world units/s; traveller 192), hedges, gaps, a crumbling crossing, vents and shared rockfalls create pressure. No beast appears in the causeway or reappears after the raised final bridge.
+- M08 is a context touch button / E action with no microphone. Each of three stones is consumed once per attempt. The animal approaches and climbs continuously onto a real one-way shelf, investigates for a bounded interval and resumes chasing. Visual echo rings work with audio muted.
+- A second physical grate protects final bridge calibration, then releases. At the far bank, fresh neutral followed by left tilt releases the same shared bridge latch and reverses its fold. Protected bodies prevent raising through the traveller, a companion or the animal. The animal is stopped on the left bank from the start of raising.
+- Mid-route, open far-bank, closed-before-thanks and completed-thanks states restore safely. Pause invalidates reverse input and requires fresh neutral. Forged completed-thanks marks with an unsecured bridge are rejected. Same-scene thanks has spaced characters and no overlapping gameplay label.
+- Updated the authoritative GUIDE, original names, campaign copy and reuse report. The separate obsolete pursuit map is removed. Added a painted gate master; generation provenance remains byte-identical.
+
+Checked: focused tests passed **33**; full Mobile tests passed **911**, with **1 existing skip**. The scene capture test was then strengthened and rerun against the controller's actual per-region asset sets (rather than loading every master), and all frames passed. Root `npm run check` passed: Web **216**, API **8**, contracts **50**, plus lint/typecheck/build and art checks. Master validation passed **34** unchanged originals. Exact commands are the same as milestones A–C; final build/device evidence follows below. Review captures show cooperation, actual echo detour, raising, grounded blocked animal, thanks and the restored cottage/lantern supports.
+
+## Final handoff checks
+
+Preview build, browser smoke check, signed iPhone installation and physical-device/user acceptance are recorded here when actually performed. No push, pull request or merge.

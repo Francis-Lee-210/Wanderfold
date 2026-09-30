@@ -705,5 +705,36 @@
       1,
       2
     ]
+  },
+  {
+    "id": "rescue-gate-v1",
+    "file": "rescue-gate-v1.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-95f1208e-55c6-4539-923f-1c0ff69667de.png",
+    "prompt": "prompts/rescue-gate-v1.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/volcanic-props-v2.png"
+    ],
+    "transparent_background": true,
+    "status": "current",
+    "grid": [
+      2,
+      1
+    ],
+    "cells": [
+      [
+        0,
+        0,
+        938,
+        1024
+      ],
+      [
+        940,
+        0,
+        596,
+        1024
+      ]
+    ]
   }
 ]

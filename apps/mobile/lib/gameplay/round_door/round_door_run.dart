@@ -8,6 +8,7 @@ import '../world/level_simulation.dart';
 import 'cave_pursuit.dart';
 import 'round_door_encounters.dart';
 import 'cloak_glide.dart';
+import 'round_door_rescue.dart';
 
 /// Story ownership only: movement, bridges, crumbling stones and retry physics
 /// remain in LevelSimulation. The portable section checkpoint is reused.
@@ -19,7 +20,8 @@ class RoundDoorRun {
   late LevelSimulation world;
   late RoundDoorEncounters encounters;
   late CloakGlide glide;
-  final pursuit = CavePursuit();
+  late CavePursuit pursuit;
+  RoundDoorRescue? rescue;
   int sectionIndex = 0,
       ticks = 0,
       deaths = 0,
@@ -32,6 +34,7 @@ class RoundDoorRun {
       sceneDone = false;
   double sceneSeconds = 0, walkDistance = 0, facing = 1;
   LevelCheckpoint? _rest;
+  int _minimumInputTick = 0;
   RunInputUsage usage = RunInputUsage();
   RoundDoorSection get section => stage.sections[sectionIndex];
   PlayerKinematicState get player => world.player;
@@ -49,9 +52,10 @@ class RoundDoorRun {
     'companions' => 10,
     _ => 32,
   };
-  double get sceneAnchor => section.zone == 'companions' ? 530 : 350;
-  double get afterSceneAnchor => section.zone == 'companions' ? 850 : 650;
+  double get sceneAnchor => section.course.rescue?.farCheckpoint ?? 350;
+  double get afterSceneAnchor => section.course.rescue?.afterScene ?? 650;
   void _load(int index) {
+    _minimumInputTick = ticks + 1;
     sectionIndex = index;
     world = LevelSimulation.fromV2(
       section.document,
@@ -59,6 +63,10 @@ class RoundDoorRun {
     )..setPaused(paused);
     encounters = RoundDoorEncounters(section.course);
     glide = CloakGlide(section.course.thermals);
+    pursuit = CavePursuit(hops: section.course.rescue?.hops ?? const []);
+    rescue = section.course.rescue == null
+        ? null
+        : RoundDoorRescue(section.course.rescue!, pursuit);
     sceneStarted = sceneDone = false;
     sceneSeconds = walkDistance = 0;
     facing = 1;
@@ -67,6 +75,10 @@ class RoundDoorRun {
   }
 
   void setPaused(bool value) {
+    if (value) {
+      _minimumInputTick = ticks + 1;
+      rescue?.clearInput();
+    }
     paused = value;
     world.setPaused(value);
   }
@@ -85,10 +97,11 @@ class RoundDoorRun {
       if (sceneSeconds >= sceneDuration) return _finishScene();
       return const [];
     }
-    final local = WorldInputFrame(
+    var local = WorldInputFrame(
       {
         for (final e in signals.samples.entries)
-          if (signals.usable(e.key, ticks) != null &&
+          if (e.value.tick >= _minimumInputTick &&
+              signals.usable(e.key, ticks) != null &&
               ticks - e.value.tick <= world.ticks + 1)
             e.key: WorldSample(
               value: e.value.value,
@@ -102,7 +115,8 @@ class RoundDoorRun {
       },
       targets: {
         for (final e in signals.targets.entries)
-          if (signals.usable(e.key, ticks) != null &&
+          if (signals.samples[e.key]!.tick >= _minimumInputTick &&
+              signals.usable(e.key, ticks) != null &&
               ticks - signals.samples[e.key]!.tick <= world.ticks + 1)
             e.key: e.value,
       },
@@ -113,12 +127,21 @@ class RoundDoorRun {
       encounters.step();
       encounters.preparePressure(world);
       lift = glide.prepare(player, input, world.tuning, hasCloak: hasCloak);
+      local = rescue?.prepare(world, local) ?? local;
+      rescue?.afterStep(world);
     }
     final events = world
         .step(
-          input,
+          rescue?.closing == true ? PlayerInputFrame.idle : input,
           worldInput: local,
-          encounterHazards: encounters.hazards,
+          encounterHazards: [
+            ...encounters.hazards,
+            if (rescue != null &&
+                !rescue!.closed &&
+                pursuit.active &&
+                pursuit.seconds >= 1.2)
+              pursuit.hitbox,
+          ],
           accelerationY: lift,
         )
         .toList();
@@ -129,32 +152,24 @@ class RoundDoorRun {
         !events.contains(LevelEvent.died)) {
       walkDistance += (player.x - before.x).abs();
     }
-    if (section.zone == 'pursuit' && world.phase == LevelPhase.playing) {
-      if (player.grounded && player.x >= 500) pursuit.start();
-      pursuit.step(world.flames?.views ?? const []);
-      if (pursuit.active &&
-          pursuit.hitbox.overlaps(player.hitbox(world.tuning)) &&
-          world.defeatByActor()) {
-        events.add(LevelEvent.died);
-      }
-    }
     if (events.contains(LevelEvent.died)) {
       encounters.reset();
       glide.reset();
       deaths++;
       attempts++;
-      pursuit.reset();
       revision++;
     }
+    if (events.contains(LevelEvent.respawned)) {
+      rescue?.restoreAtCheckpoint(world);
+    }
     if (events.contains(LevelEvent.checkpoint)) _capture();
-    final bridgeReady =
-        section.zone != 'companions' ||
-        world.mechanisms!.view('aid-crossing').active;
-    if (section.scenic &&
-        !sceneStarted &&
-        bridgeReady &&
-        player.grounded &&
-        player.x >= sceneAnchor) {
+    final storyReady = rescue != null
+        ? rescue!.canThank(world)
+        : player.grounded && player.x >= sceneAnchor;
+    if (section.scenic && !sceneStarted && storyReady) {
+      if (rescue != null && !world.captureScenicCheckpoint()) {
+        throw StateError('Closed crossing must save at its far-bank control.');
+      }
       sceneStarted = true;
       sceneSeconds = 0;
       world.clearInput();
@@ -189,6 +204,12 @@ class RoundDoorRun {
     _capture();
     return const [];
   }
+
+  bool strikeEcho() =>
+      !paused &&
+      !cinematic &&
+      world.phase == LevelPhase.playing &&
+      (rescue?.strikeEcho(world) ?? false);
 
   void skipScene() {
     if (cinematic && sceneSeconds >= 3) _finishScene();
@@ -232,9 +253,21 @@ class RoundDoorRun {
         'Checkpoint does not match round-door stage.',
       );
     }
+    final section = stage.sections[saved.section];
+    final restored = LevelSimulation.fromV2(section.document);
     if (saved.local case final local?) {
-      LevelSimulation.fromV2(stage.sections[saved.section].document)
-          .restoreSavedCheckpoint(local);
+      restored.restoreSavedCheckpoint(local);
+    }
+    if (section.course.rescue case final rescue?) {
+      final bridge = restored.mechanisms!.view(rescue.rescueBridge);
+      if (saved.scenicMark == 1 &&
+          (saved.local == null ||
+              restored.player.x < rescue.afterScene - 32 ||
+              bridge.active ||
+              bridge.foldProgress > .001 ||
+              !restored.mechanisms!.view(rescue.exitGate).active)) {
+        throw const FormatException('Aid scene requires a secured crossing.');
+      }
     }
   }
 
@@ -257,6 +290,7 @@ class RoundDoorRun {
       sceneSeconds = sceneDuration;
       world.placeAtSafeSupport(x: afterSceneAnchor, feet: 480);
     }
+    rescue?.restoreAtCheckpoint(world);
     setPaused(true);
   }
 

@@ -205,6 +205,6 @@ will be prepared after user confirmation.
 
 ## Chapter 5-3: Beyond the Round Door
 
-The normal `lib/main.dart` campaign adds **5-3** after Alpine Ascent. It includes the cloak gift, seven connected regions, the companions’ crossing, fire cycles, Gollum’s pursuit, the return feast and the magic paintbrush finale. Completing 5-2 unlocks it; no real progress is pre-cleared.
+The normal `lib/main.dart` campaign adds **5-3** after Alpine Ascent. It includes seven connected regions: a watermill orchard, Orren’s cloak gift, thermal flight, linked vents, lava tide, basalt rockfall, Brin and Tavi’s cooperative crossing and echo-assisted escape, a final bridge raised from the far bank, and the return feast/paintbrush finale. Completing 5-2 unlocks it; no real progress is pre-cleared.
 
 See the [implementation and playtest handoff](../../docs/SWAYBOUND_CHAPTER_5_LEVEL_3_IMPLEMENTATION.md) for the isolated preview, exact checks and remaining device acceptance, and the [Chapter 5 reuse audit](../../docs/SWAYBOUND_CHAPTER_5_REUSE_REPORT.md) for shared code and the remaining orchestration duplication.

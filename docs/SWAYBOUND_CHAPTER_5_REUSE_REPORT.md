@@ -29,10 +29,16 @@ A future scoped refactor could move the common stage shell and diagnostics into 
 ## 5-3 additions and boundaries
 
 - `FlameMechanics` is an additive common-runtime hazard with deterministic phases, contact bounds and a clear retry interval. Native paper and Web renderers have a fallback so changing a workshop theme cannot hide active fire.
-- `GollumPursuit` is an official-stage actor simulation read by its painter; it does not replace player physics or use camera position for defeat.
+- `CavePursuit` is an official-stage actor simulation read by its painter; it does not replace player physics or use camera position for defeat.
 - `captureScenicCheckpoint` captures an occupied authored checkpoint without advancing a paused world; the existing checkpoint codec remains authoritative.
 - New maps stay within ordinary V2 dimensions. The special 5-1 large-map allowance is not copied.
-- Workshop exports include generic materials, traveller and fire. Gandalf, Frodo, Sam, Gollum, official background plates and narrative portals stay outside that export. Theme selection creates no actors or hazards.
+- Workshop exports include generic materials, traveller and fire. Orren, Brin, Tavi, the cave animal, official background plates and narrative portals stay outside that export. Theme selection creates no actors or hazards.
 - Public/API capability allowlists are unchanged. Editor validity is not publication or device-support authorization.
 
 No 5-1 or 5-2 official map, native stage implementation, production art, route tuning or saved identity was rewritten. The two existing Web theme renderers receive only the shared additive fire painting call for user-authored maps; their original stages contain no such entity. Existing catalogue and campaign tests were updated for the explicit new type and eighteenth story stage while retaining legacy identity assertions.
+
+## Approved feedback implementation addendum
+
+M01 opts into bank-controlled transport while old maps retain boarding. M03 passes explicit vertical acceleration to the same movement controller; its glide state does not copy the slide collider. M04 extends shared vent timing, M05 passes timed lava bounds to shared contact handling, and M06 directly reuses AlpineMechanics rockfall. M07/M08 add finite official-stage companion/animal routes and call explicit gate/bridge operations on MechanismSimulation. Ordinary latched bridges never reverse without that call. The shared engine receives delivery/tide/animal bodies before checkpoint/goal handling; no second damage lifecycle is introduced.
+
+CavernCapture adds an optional tilt-Y configuration for the watermill with unchanged defaults. No 5-1/5-2 route, art or story was refactored. Their full test suite remains part of the regression commands in the 5-3 revision log.

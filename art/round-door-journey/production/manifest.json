@@ -121,6 +121,12 @@
       "width": 1536,
       "height": 1024,
       "sha256": "a03ea7b76ce2553b20210087c27a39bccbb51ee185c26f390a392fd71cb4a38c"
+    },
+    "rescue-gate-v1": {
+      "file": "rescue-gate-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "833c6a14739ffcb9d59d0856853ab59db07942e165f89980e2bbae5cea5269c9"
     }
   },
   "sprites": {
@@ -707,6 +713,24 @@
         0,
         1536,
         1024
+      ]
+    },
+    "gate-frame": {
+      "asset": "rescue-gate-v1",
+      "rect": [
+        36,
+        26,
+        890,
+        917
+      ]
+    },
+    "gate-leaf": {
+      "asset": "rescue-gate-v1",
+      "rect": [
+        949,
+        30,
+        515,
+        906
       ]
     },
     "lava-face": {

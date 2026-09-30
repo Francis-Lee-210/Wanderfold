@@ -3501,5 +3501,50 @@
         "pivot": 768.0
       }
     ]
+  },
+  "rescue-gate-v1": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "833c6a14739ffcb9d59d0856853ab59db07942e165f89980e2bbae5cea5269c9",
+    "promptSha256": "ba0a89163ab519c5f5bc584b6dd6d82c43af45b0d50c2a2a09398789ff92741e",
+    "referenceHashes": {
+      "art/round-door-journey/production/masters/volcanic-props-v2.png": "7f97191c598e45d35b409b655604de2b13e2cb3dac354bb11c6effd0be22dcac"
+    },
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          938,
+          1024
+        ],
+        "inkBounds": [
+          36,
+          26,
+          926,
+          943
+        ],
+        "feet": 943,
+        "height": 917,
+        "pivot": 481.0
+      },
+      {
+        "rect": [
+          940,
+          0,
+          596,
+          1024
+        ],
+        "inkBounds": [
+          9,
+          30,
+          524,
+          936
+        ],
+        "feet": 936,
+        "height": 906,
+        "pivot": 266.5
+      }
+    ]
   }
 }

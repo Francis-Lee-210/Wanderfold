@@ -39,10 +39,19 @@ m.e('foldingBridge','fold',18,15,{width:6,activation:{x:15,y:13,width:3,height:2
 m.e('prismBridge','prism',43,13,{width:6,activation:{x:40,y:13,width:3,height:2},parameters:{target:-250,tolerance:120,dwellMs:700}});
 m.e('crumblingLedge','crumble',65,15,{width:4});m.rest(26);m.rest(51);m.rest(70);m.rest(91);m.vent(100);
 m.e('rockfall','causeway-rockfall',112,2,{width:2,height:13,parameters:{warningMs:1400,speed:260,periodMs:5500}});maps.push(m.finish());
-m=map('companions',48);m.floor(0,18);m.floor(24,48);m.rest(14);m.rest(26);
-m.e('foldingBridge','aid-crossing',18,15,{width:6,activation:{x:15,y:13,width:3,height:2},parameters:{target:650,dwellMs:500}});
-maps.push(m.finish());
-m=map('pursuit',64);m.floor(0,28);m.floor(31,43);m.floor(46,64);m.rest(16);m.vent(37,700);m.vent(53,1900);maps.push(m.finish(15));
+m=map('companions',128);
+m.floor(0,18);m.floor(24,43);m.floor(46,57);m.floor(60,72);m.floor(75,86);m.floor(89,101);m.floor(109,128);
+for(const x of [32,50,66,82,95])m.floor(x,x+1,14);
+// Echo alcoves are genuine one-way shelves, also usable by the traveller.
+for(const x of [28,63,80])for(let dx=0;dx<6;dx++)m.d.terrain[12*128+x+dx]='oneWay';
+m.e('foldingBridge','cooperative-crossing',18,15,{width:6,activation:{x:15,y:13,width:3,height:2},parameters:{target:650,dwellMs:500}});
+m.e('foldingBridge','aid-crossing',101,15,{width:8,activation:{x:98,y:13,width:3,height:2},parameters:{target:650,dwellMs:500}});
+m.e('gate','entry-grate',7,11,{height:4});
+m.e('gate','winch-grate',96,11,{height:4,parameters:{initiallyOpen:true}});
+m.e('gate','safe-exit',119,11,{height:4});
+m.e('crumblingLedge','chase-crumble',57,15,{width:3,parameters:{warningMs:900}});
+for(const x of [30,68])m.e('rockfall',`chase-rock-${x}`,x,2,{width:2,height:13,parameters:{warningMs:1400,speed:260,periodMs:5500}});
+m.vent(38,700);m.vent(80,1200);m.rest(11);m.rest(61);m.rest(111);m.rest(115);maps.push(m.finish(10,124));
 m=map('return',48);m.floor(0,18);m.floor(21,48);m.rest(6);m.vent(28,600);maps.push(m.finish());
 m=map('feast',32,true);m.floor(0,32);m.rest(6);maps.push(m.finish(3,28));
 const copy=[
@@ -50,12 +59,15 @@ const copy=[
  ['threshold','Before the round door','Meet Orren beside the green door. A small kindness begins a long journey.',true],
  ['ash','The ash road','Watch the vents. Jump into rising ash and hold Jump to unfold your cloak; release to descend. A stone plate seals one vent and diverts pressure to the next.',false],
  ['causeway','The broken causeway','Tilt to lower obsidian bridges. Rotate the mirror to align its beam. Keep moving across cracking shelves; use high shelves when lava rises. Watch falling-rock warnings.',false],
- ['companions','A passage for friends','Stand on the gold mark and tilt to open the crossing for Brin and Tavi.',true],
- ['pursuit','Footsteps behind','the cave beast is coming. Run, jump the marked gaps and read the familiar vents.',false],
+ ['companions','A passage for friends','Join both counterweights and tilt. Strike echo stones to divert the cave beast. Lower the final bridge, cross together, then tilt left at its far-bank crank to close it.',true],
  ['return','A light in the stone','The warm round door is ahead. Cross the final vent and reach its threshold.',false],
  ['feast','Home among the lanterns','Join the feast. Orren has one more gift for the traveller.',true],
 ];
-const courseFor = zone => ({thermals:zone==='ash'?[[704,270,880,500]]:[],
+const courseFor = zone => ({rescue:zone==='companions'?{
+ coopBridge:'cooperative-crossing',rescueBridge:'aid-crossing',entryGate:'entry-grate',winchGate:'winch-grate',exitGate:'safe-exit',
+ plates:[416,464],farControl:[3552,432,3584,484],echoes:[1040,2140,2700],midCheckpoint:1968,afterScene:3696,
+ hops:[[1000,1080,56],[1350,1490,90],[1560,1660,56],[1810,1940,72],[2070,2170,56],[2280,2420,90],[2580,2680,56],[2740,2870,90],[3000,3100,56]],
+}:null,thermals:zone==='ash'?[[704,270,880,500]]:[],
  pressure:zone==='ash'?{plate:[1248,452,1372,482],sealed:'vent-43',redirected:'vent-49'}:null,
  tide:zone==='causeway'?{bounds:[2336,400,2848,576],high:448,low:526,periodMs:12000}:null,
  watermill:zone==='village'?'mill-float':null, deliveries:zone==='village'?[
@@ -70,10 +82,10 @@ const entry={id:stage.id,chapter:5,number:3,kind:'story',asset:'round-door-journ
  summary:'Accept Orren’s cloak, help Brin and Tavi, escape the cave beast and return to a lantern-lit feast.',
  briefing:['Begin in Willowmead without a cloak. Raise the watermill float and cross the orchard deliveries. Meet Orren and enter the round door after his gift.',
  'Vents cycle through a clear mouth, warning sparks, active flames and cooling. Watch from safe ground, then cross. Lanterns save your latest safe position.',
- 'Tilt to unfold obsidian bridges and rotate to align the mirror bridge. Open the companions’ crossing before the pursuit begins. Run and jump to escape the cave beast.',
+ 'Tilt to unfold obsidian bridges and rotate to align the mirror bridge. Help both companions balance their crossing as the beast approaches. Strike echo stones, lower the rescue bridge and close it from the far bank once everyone is safe.',
  'Return through the warm door, share the feast and receive a magic gouache paintbrush. Only the final scene completes this stage.']};
 const index=campaign.levels.findIndex(e=>e.id===stage.id);if(index<0)campaign.levels.push(entry);else campaign.levels[index]=entry;
 output('apps/mobile/assets/levels/campaign.json',campaign,true);
 // Ordinary bounded, horizontal workshop examples contain no named story actors.
 for(const pastoral of [true,false]){m=map('workshop',48,pastoral);m.floor(0,18);m.floor(24,48);m.e('foldingBridge','crossing',18,15,{width:6,activation:{x:15,y:13,width:3,height:2}});m.rest(27);m.vent(34);output(`apps/web/public/levels/round-door-${pastoral?'pastoral':'volcanic'}.horizontal.json`,m.finish());}
-console.log(`${check?'Checked':'Built'} eight bounded round-door regions, two workshop examples and Chapter 5-3.`);
+console.log(`${check?'Checked':'Built'} seven bounded round-door regions, two workshop examples and Chapter 5-3.`);

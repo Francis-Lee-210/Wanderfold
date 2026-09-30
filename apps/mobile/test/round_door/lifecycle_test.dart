@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:journalocracy_mobile/levels/component_catalogue.dart';
 import 'package:journalocracy_mobile/gameplay/round_door/round_door_run.dart';
 import 'package:journalocracy_mobile/gameplay/input/world_input_frame.dart';
 import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
@@ -7,7 +6,7 @@ import 'package:journalocracy_mobile/gameplay/world/flame_mechanics.dart';
 import 'package:journalocracy_mobile/gameplay/world/level_checkpoint.dart';
 import 'package:journalocracy_mobile/gameplay/world/level_simulation.dart';
 
-import 'route_test.dart' show loadStage, zoneIndex;
+import 'route_test.dart' show loadStage, zoneIndex, drive;
 
 void advance(RoundDoorRun r, int n) {
   for (var i = 0; i < n; i++) {
@@ -81,41 +80,30 @@ void main() {
     },
   );
   test(
-    'helping saves the open bridge and restores beyond the crossing',
+    'helping saves the closed bridge and restores all friends safely',
     () async {
       final stage = await loadStage();
       final r = RoundDoorRun(stage)
         ..inspectSection(zoneIndex(stage, 'companions'))
         ..setPaused(false);
-      r.world.placeAtSafeSupport(x: 530, feet: 480);
-      for (var i = 0; i < 300 && !r.cinematic; i++) {
-        r.step(
-          const PlayerInputFrame(horizontal: 0),
-          WorldInputFrame({
-            ChannelSource.tiltX: WorldSample(
-              value: i < 30 ? 0 : 650,
-              tick: r.ticks + 1,
-              origin: WorldInputOrigin.synthetic,
-            ),
-          }),
-        );
-      }
-      expect(r.cinematic, true);
-      advance(r, 1300);
-      final saved = r.snapshot()!;
-      final restored = RoundDoorRun(stage)..restore(saved);
+      drive(r, stopWhen: (r) => r.sceneDone);
+      final restored = RoundDoorRun(stage)..restore(r.snapshot()!);
       expect(restored.sceneDone, true);
-      expect(restored.world.mechanisms!.view('aid-crossing').active, true);
-      expect(restored.player.x, 850);
+      expect(restored.world.mechanisms!.view('aid-crossing').active, false);
+      expect(restored.world.mechanisms!.view('aid-crossing').foldProgress, 0);
+      expect(restored.world.mechanisms!.view('safe-exit').active, true);
+      expect(restored.rescue!.allFar(restored.world), true);
+      expect(restored.player.x, r.afterSceneAnchor);
       expect(restored.paused, true);
       restored.returnToRest();
       expect(restored.sceneDone, true);
-      expect(restored.world.mechanisms!.view('aid-crossing').active, true);
+      expect(restored.rescue!.closed, true);
     },
   );
   test('only the final feast grants brush and completion, once', () async {
-    final r = RoundDoorRun(await loadStage())
-      ..inspectSection(7)
+    final stage = await loadStage();
+    final r = RoundDoorRun(stage)
+      ..inspectSection(zoneIndex(stage, 'feast'))
       ..setPaused(false);
     r.world.placeAtSafeSupport(x: 350, feet: 480);
     advance(r, 1);
