@@ -122,7 +122,12 @@ it('holds a create that succeeds while access is unavailable and opens it only a
   await act(async () => { delayed.resolve(new Response(JSON.stringify(created))) })
   // A create that lands while access is unconfirmed must neither open the private
   // editor nor forget the request, so the retry can never create a second stage.
-  await waitFor(() => expect(libraryState()).toEqual({ editors: [], create: 'Retry creating stage' }))
+  // The retry label appears before response/hash validation finishes. Settle the
+  // held create while access is still unavailable before confirming the session.
+  await waitFor(() => {
+    expect(libraryState()).toEqual({ editors: [], create: 'Retry creating stage' })
+    expect(privateLibrary?.querySelector('.new-stage button[type="submit"]')).toBeEnabled()
+  })
   expect(privateLibrary).toHaveAttribute('hidden')
   expect(screen.getByLabelText('Name a new stage')).toHaveValue('Alice delayed stage')
 
