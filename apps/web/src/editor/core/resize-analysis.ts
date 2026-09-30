@@ -1,4 +1,4 @@
-import { COMPONENTS, V2_LIMITS } from '@journalocracy/contracts'
+import { COMPONENTS, V2_LIMITS, validV2Dimensions } from '@journalocracy/contracts'
 import type { ComponentKind, GridRect, LevelDocumentV2 } from '@journalocracy/contracts'
 
 export interface ResizeBlocker {
@@ -20,8 +20,8 @@ export interface ResizeAnalysis {
 
 /** Read-only analysis of the same top-left-anchored rectangles checked by V2 validation. */
 export function analyzeResize(document: LevelDocumentV2, width: number, height: number): ResizeAnalysis {
-  if (!Number.isInteger(width) || !Number.isInteger(height) || width < V2_LIMITS.minWidth || width > V2_LIMITS.maxWidth || height < V2_LIMITS.minHeight || height > V2_LIMITS.maxHeight) {
-    throw new Error('Map dimensions must be 16–128 × 12–64 cells.')
+  if (!validV2Dimensions(width, height)) {
+    throw new Error('Use whole-number dimensions of at least 16 × 12, within 16,384 total cells.')
   }
   const blockers: ResizeBlocker[] = []
   let minimumWidth: number = V2_LIMITS.minWidth

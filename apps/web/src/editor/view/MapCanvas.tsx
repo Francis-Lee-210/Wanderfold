@@ -7,7 +7,7 @@ import { EditorModel } from '../core/editor-model'
 import type { EditorClipboard, EditorSnapshot, PaintBrush } from '../core/editor-model'
 import type { ResizeAnalysis } from '../core/resize-analysis'
 import { contains, gridLine, gridRectangle, rectangleCells } from '../core/grid'
-import { fitViewport, gridPoint, zoomViewport } from './viewport'
+import { fitViewport, gridPoint, zoomViewport, OVERVIEW_ZOOM } from './viewport'
 import type { SurfaceSize, Viewport } from './viewport'
 import { renderPaperMap } from './paper-renderer'
 import { loadGouachePack } from '../../art/gouache-pack'
@@ -244,9 +244,10 @@ export function MapCanvas({ model, snapshot, tool, brush, component, clipboard, 
     {paletteDrag?.active && <div className={`palette-drag-caption${dragPreview && !dragPreview.valid ? ' is-invalid' : ''}`} role="status" aria-live="polite">{dragPoint ? dragPreview?.valid ? `Drop to place ${COMPONENTS[paletteDrag.kind].label} at ${dragPoint.x}, ${dragPoint.y}.${footprint}` : `Cannot place ${COMPONENTS[paletteDrag.kind].label} here: ${dragPreview?.reason ?? 'Invalid location.'}` : 'Move over the map to place this component.'}</div>}
     <div className="viewport-controls"><span aria-live="off">{hover ? `${hover.x}, ${hover.y}` : '—, —'}</span>
       <button aria-label="Zoom out" onClick={() => setManualView(zoomViewport(view, .8, { x: size.width / 2, y: size.height / 2 }))}>−</button>
-      <span>{Math.round(view.scale * 100)}%</span>
+      <span>{view.scale < .01 ? (view.scale * 100).toFixed(1) : Math.round(view.scale * 100)}%</span>
       <button aria-label="Zoom in" onClick={() => setManualView(zoomViewport(view, 1.25, { x: size.width / 2, y: size.height / 2 }))}>+</button>
       <button onClick={() => setManualView(null)}>Fit map</button>
+      {view.scale < OVERVIEW_ZOOM && <span role="status">Overview · zoom in for detail</span>}
     </div>
   </div>
 }

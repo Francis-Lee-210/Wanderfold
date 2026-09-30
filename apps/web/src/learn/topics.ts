@@ -20,9 +20,9 @@ export const BASE_TOPICS: readonly GuideTopic[] = [
     section('4 · Keep a copy', 'Save the account Working Draft explicitly. Export JSON keeps a portable copy of the open stage. Browser recovery is a safety copy on this browser, separate from a database save.'),
   ]),
   topic('map-size', editor, 'Map size and the grid', 'Preview dimensions before applying. Cropping can remove painted cells.', 'first-level', [
-    section('Tile coordinates', 'Each tile is 32 logical pixels. Columns increase to the right; rows increase downward from the fixed top-left corner. Current limits are 16–128 columns and 12–64 rows.'),
+    section('Tile coordinates', 'Each tile is 32 logical pixels. Columns increase to the right; rows increase downward from the fixed top-left corner. Use at least 16 columns and 12 rows, up to 16,384 cells in total and 512 KiB of canonical map JSON. Each axis maximum depends on the other: 512 × 32 and 16 × 1024 share the same cell budget. New large maps need updated Web and phone validators.'),
     section('Resize safely', 'Enter Map columns and Map rows, then choose Preview size. Inspect removed terrain/decor and structural blockers. Select a listed blocker to find it. Apply resize is one undoable edit; painted content loss requires confirmation. Cancel resize discards the proposed dimensions.'),
-    section('Design for the camera', 'A bigger map provides more space, not a longer guaranteed jump. Use Pan or scroll to move the view and Ctrl / ⌘ + wheel to zoom. Test the route at its authored size.'),
+    section('Design for the camera', 'A bigger map provides more space, not a longer guaranteed jump. Use Pan or scroll to move the view and Ctrl / ⌘ + wheel to zoom. Fit map shows the complete sheet. Below 12.5% zoom, a structural overview replaces detailed artwork; zoom in to inspect mechanisms. Test the route at its authored size.'),
   ]),
   topic('tools', editor, 'Tools, palette and selection', 'Paint terrain; select a component to edit it. Decorations do not change collision.', 'terrain', [
     section('Build and select', 'V selects, B brushes, L draws a line, R draws a rectangle, F fills, E erases and H pans. Search the palette by name, or choose a category. Click a component then an empty map position, or drag a palette component onto the map.'),

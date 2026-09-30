@@ -5,7 +5,20 @@ import type { ChannelSource, ComponentDefinition, ComponentKind, FallbackControl
 import { createEmptyLevelV1, LevelValidationError, parseLevelV1, TERRAIN_KINDS } from './level-v1.js';
 import type { GridPoint, TerrainKind, ValidationIssue } from './level-v1.js';
 
-export const V2_LIMITS = { minWidth: 16, maxWidth: 128, minHeight: 12, maxHeight: 64, entities: 256, channels: 32, links: 512, fanOut: 8, trackPoints: 8, bytes: 524288 } as const;
+// Axis ceilings are derived safety bounds, not independent map-size allowances.
+// A submitted width and height must also fit the shared total-cell budget.
+export const V2_LIMITS = { minWidth: 16, maxWidth: Math.floor(16384 / 12), minHeight: 12, maxHeight: Math.floor(16384 / 16), cells: 16384, entities: 256, channels: 32, links: 512, fanOut: 8, trackPoints: 8, bytes: 524288, issues: 128 } as const;
+export function validV2Dimensions(width: unknown, height: unknown): width is number {
+  return typeof width === 'number' && typeof height === 'number'
+    && Number.isSafeInteger(width) && Number.isSafeInteger(height)
+    && width >= V2_LIMITS.minWidth && height >= V2_LIMITS.minHeight
+    && width <= Math.floor(V2_LIMITS.cells / height);
+}
+/** Maximum editable axis for the proposed opposite dimension. */
+export function maxV2Dimension(other: number, axis: 'width' | 'height'): number {
+  const minimum = axis === 'width' ? V2_LIMITS.minHeight : V2_LIMITS.minWidth;
+  return Math.floor(V2_LIMITS.cells / (Number.isSafeInteger(other) && other >= minimum ? other : minimum));
+}
 export const RULES_VERSION = 'swaybound-1';
 export const ASSET_PACKS = ['paper-theatre-v1', 'pixel-ruins-v1', 'glowworm-gouache-v1', 'alpine-gouache-v1'] as const;
 export const DECORATION_KINDS = ['none', 'grass', 'fan', 'cloud', 'gear', 'star'] as const;
@@ -38,7 +51,7 @@ export interface LevelDocumentV2 {
 }
 export type ValidationMode = 'draft' | 'playable';
 const record = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === 'object' && !Array.isArray(value);
-const integer = (value: unknown, min: number, max: number): value is number => typeof value === 'number' && Number.isInteger(value) && value >= min && value <= max;
+const integer = (value: unknown, min: number, max: number): value is number => typeof value === 'number' && Number.isSafeInteger(value) && value >= min && value <= max;
 const identifier = (value: unknown): value is string => typeof value === 'string' && /^[A-Za-z][A-Za-z0-9_-]{0,63}$/.test(value);
 const owns = (value: object, key: unknown): key is string => typeof key === 'string' && Object.hasOwn(value, key);
 
@@ -49,9 +62,12 @@ export function validateLevelV2(value: unknown, mode: ValidationMode = 'draft'):
 
 // Explicit trusted caller, never selected from a submitted document's fields.
 function validateWithLimits(value: unknown, mode: ValidationMode, officialGlowworm = false): readonly ValidationIssue[] {
-  const limits = officialGlowworm ? { ...V2_LIMITS, maxWidth: 512, maxHeight: 48, entities: 128, bytes: 786432 } : V2_LIMITS;
+  const limits = officialGlowworm ? { ...V2_LIMITS, maxWidth: 512, maxHeight: 48, cells: 512 * 48, entities: 128, bytes: 786432 } : V2_LIMITS;
   const issues: ValidationIssue[] = [];
-  const issue = (path: string, code: string, message: string) => issues.push({ path, code, message });
+  const issue = (path: string, code: string, message: string) => {
+    if (issues.length < V2_LIMITS.issues - 1) issues.push({ path, code, message });
+    else if (issues.length === V2_LIMITS.issues - 1) issues.push({ path: '$', code: 'ISSUE_LIMIT', message: 'Further issues omitted; fix the reported issues and validate again' });
+  };
   const exact = (value: Record<string, unknown>, keys: readonly string[], path: string) => {
     for (const key of Object.keys(value)) if (!keys.includes(key)) issue(`${path}.${key}`, 'UNKNOWN_FIELD', 'Unknown field');
     for (const key of keys) if (!Object.hasOwn(value, key)) issue(`${path}.${key}`, 'REQUIRED', 'Required field');
@@ -72,14 +88,14 @@ function validateWithLimits(value: unknown, mode: ValidationMode, officialGlowwo
   if (!record(value.dimensions)) { issue('$.dimensions', 'DIMENSIONS', 'Expected dimensions'); return issues; }
   exact(value.dimensions, ['width', 'height', 'tileSize'], '$.dimensions');
   const { width, height, tileSize } = value.dimensions;
-  if (!integer(width, limits.minWidth, limits.maxWidth) || !integer(height, limits.minHeight, limits.maxHeight) || tileSize !== 32) {
-    issue('$.dimensions', 'DIMENSIONS', `Expected integer dimensions 16–${limits.maxWidth} × 12–${limits.maxHeight} and tileSize 32`); return issues;
+  if (!integer(width, limits.minWidth, limits.maxWidth) || !integer(height, limits.minHeight, limits.maxHeight) || width > Math.floor(limits.cells / height) || tileSize !== 32) {
+    issue('$.dimensions', 'DIMENSIONS', `Expected integer dimensions at least 16 × 12, at most ${limits.cells} cells, and tileSize 32${officialGlowworm ? '; official regions are at most 512 × 48' : ''}`); return issues;
   }
   const cells = width * height;
   const terrain = value.terrain;
   const checkLayer = (layer: unknown, kinds: readonly string[], path: string) => {
     if (!Array.isArray(layer) || layer.length !== cells) { issue(path, 'TILE_COUNT', `Expected ${cells} row-major cells`); return; }
-    for (let index = 0; index < layer.length; index++) if (!kinds.includes(layer[index] as string)) issue(`${path}[${index}]`, 'TILE_KIND', 'Unknown tile');
+    for (let index = 0; index < layer.length && issues.length < V2_LIMITS.issues; index++) if (!kinds.includes(layer[index] as string)) issue(`${path}[${index}]`, 'TILE_KIND', 'Unknown tile');
   };
   checkLayer(terrain, TERRAIN_KINDS, '$.terrain');
   if (!record(value.decorations)) issue('$.decorations', 'TYPE', 'Expected decoration layers');
@@ -97,6 +113,25 @@ function validateWithLimits(value: unknown, mode: ValidationMode, officialGlowwo
     if (!valid) issue(path, 'BOUNDS', 'Expected a positive integer rectangle inside the map');
     return valid;
   };
+  // A summed-area table turns a long rail's entire swept rectangle into one
+  // occupancy query. It is built once per validation, never once per entity.
+  const stride = width + 1;
+  const solid = new Uint32Array(stride * (height + 1));
+  const solidOrLedge = new Uint32Array(solid.length);
+  if (Array.isArray(terrain) && terrain.length === cells) {
+    for (let y = 0; y < height; y++) {
+      let rowSolid = 0; let rowBlocked = 0;
+      for (let x = 0; x < width; x++) {
+        const tile: unknown = terrain[y * width + x];
+        rowSolid += Number(tile === 'solid'); rowBlocked += Number(tile === 'solid' || tile === 'oneWay');
+        const index = (y + 1) * stride + x + 1;
+        solid[index] = solid[index - stride]! + rowSolid;
+        solidOrLedge[index] = solidOrLedge[index - stride]! + rowBlocked;
+      }
+    }
+  }
+  const terrainCount = (table: Uint32Array, x: number, y: number, w: number, h: number) =>
+    table[(y + h) * stride + x + w]! - table[y * stride + x + w]! - table[(y + h) * stride + x]! + table[y * stride + x]!;
   const channelMap = new Map<string, LevelChannel>();
   for (const [index, channel] of boundedArray(value.channels, V2_LIMITS.channels, '$.channels').entries()) {
     const path = `$.channels[${index}]`;
@@ -131,21 +166,20 @@ function validateWithLimits(value: unknown, mode: ValidationMode, officialGlowwo
     if (entity.kind === 'playerSpawn') spawns++;
     if (entity.kind === 'goal') goals++;
     const boundsValid = rectangle(entity, path);
-    if (!integer(entity.width, definition.width[0], definition.width[1]) || !integer(entity.height, definition.height[0], definition.height[1])) issue(path, 'FOOTPRINT', 'Dimensions do not match the component definition');
+    const footprintValid = integer(entity.width, definition.width[0], definition.width[1]) && integer(entity.height, definition.height[0], definition.height[1]);
+    if (!footprintValid) issue(path, 'FOOTPRINT', 'Dimensions do not match the component definition');
     const checkTerrain = (x: number, y: number, w: number, h: number, location: string) => {
-      if (!Array.isArray(terrain) || terrain.length !== cells || definition.terrain === 'any') return;
-      for (let dy = 0; dy < h; dy++) for (let dx = 0; dx < w; dx++) {
-        const kind: unknown = terrain[(y + dy) * width + x + dx];
-        if (kind === 'solid' || (definition.terrain === 'empty' && kind === 'oneWay')) { issue(location, 'TERRAIN_OCCUPANCY', 'Component footprint intersects incompatible terrain'); return; }
-      }
+      if (definition.terrain === 'any') return;
+      const table = definition.terrain === 'empty' ? solidOrLedge : solid;
+      if (terrainCount(table, x, y, w, h)) issue(location, 'TERRAIN_OCCUPANCY', 'Component footprint intersects incompatible terrain');
     };
-    if (boundsValid) {
+    if (boundsValid && footprintValid) {
       const sweep = entity.kind === 'foldingBridge'
         ? { x: entity.x, y: entity.y - entity.width, width: entity.width, height: entity.width + entity.height }
         : entity;
       if (sweep.y < 0) issue(path, 'SWEEP_BOUNDS', 'The upright bridge and its complete folding area must remain inside the map');
       else checkTerrain(sweep.x, sweep.y, sweep.width, sweep.height, path);
-      if (definition.occupancy === 'exclusive') {
+      if (sweep.y >= 0 && definition.occupancy === 'exclusive') {
         let collision = false;
         for (let dy = 0; dy < sweep.height; dy++) for (let dx = 0; dx < sweep.width; dx++) {
           const cell = `${sweep.x + dx},${sweep.y + dy}`;
@@ -190,7 +224,7 @@ function validateWithLimits(value: unknown, mode: ValidationMode, officialGlowwo
         const pointPath = `${path}.track[${pointIndex}]`;
         if (!record(point)) { issue(pointPath, 'TYPE', 'Expected track point'); continue; }
         exact(point, ['x', 'y'], pointPath);
-        if (!boundsValid || !integer(point.x, 0, width - entity.width) || !integer(point.y, 0, height - entity.height)) { issue(pointPath, 'TRACK_BOUNDS', 'Track footprint must remain inside the map'); continue; }
+        if (!boundsValid || !footprintValid || !integer(point.x, 0, width - entity.width) || !integer(point.y, 0, height - entity.height)) { issue(pointPath, 'TRACK_BOUNDS', 'Track footprint must remain inside the map'); continue; }
         if ((definition.track === 'horizontal' && point.y !== entity.y) || (definition.track === 'vertical' && point.x !== entity.x)) issue(pointPath, 'TRACK_AXIS', 'Track must follow its declared axis');
         if (pointIndex === 0 && (point.x !== entity.x || point.y !== entity.y)) issue(pointPath, 'TRACK_ANCHOR', 'Track starts at the entity anchor');
         if (travellingArea) {
@@ -205,8 +239,7 @@ function validateWithLimits(value: unknown, mode: ValidationMode, officialGlowwo
             if (direction) travelDirection = direction;
           }
           if (point.x === previous.x || point.y === previous.y) {
-            const distance = Math.max(Math.abs(point.x - previous.x), Math.abs(point.y - previous.y));
-            for (let step = 0; step <= distance; step++) checkTerrain(previous.x + Math.sign(point.x - previous.x) * step, previous.y + Math.sign(point.y - previous.y) * step, entity.width, entity.height, pointPath);
+            checkTerrain(Math.min(previous.x, point.x), Math.min(previous.y, point.y), Math.abs(point.x - previous.x) + entity.width, Math.abs(point.y - previous.y) + entity.height, pointPath);
           }
         }
         previous = { x: point.x, y: point.y };
