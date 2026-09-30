@@ -41,7 +41,7 @@ function summary(value: unknown): DraftSummary {
 }
 export async function readServerDraft(value: unknown): Promise<ServerDraft> {
   const metadata = summary(value); const raw = object(value).document
-  const document = metadata.schemaVersion === 1 ? parseLevelV1(raw) : parseLevelV2(raw)
+  const document = metadata.schemaVersion === 1 ? parseLevelV1(raw) : parseLevelV2(raw, 'draft')
   if (await canonicalHash(document) !== metadata.contentHash) throw new Error('The downloaded map does not match its content hash. Your editor has not been replaced.')
   if (document.schemaVersion === 2 && document.title !== metadata.title) throw new Error('The map title does not match its metadata.')
   return { ...metadata, document }
@@ -83,7 +83,7 @@ export class LocalApi {
     return { drafts: result.drafts.map(summary), nextCursor: result.nextCursor as string | null }
   }
   async get(id: string) { return readServerDraft(await this.request(`/api/v1/drafts/${encodeURIComponent(id)}`)) }
-  async create(document: LevelDocumentV2, requestId: string) { return readServerDraft(await this.request('/api/v1/drafts', { requestId, document })) }
+  async create(document: LevelDocumentV1 | LevelDocumentV2, requestId: string) { return readServerDraft(await this.request('/api/v1/drafts', { requestId, document })) }
   async save(id: string, expectedRevision: number, document: LevelDocumentV2) { return readServerDraft(await this.request(`/api/v1/drafts/${encodeURIComponent(id)}`, { expectedRevision, document }, 'PUT')) }
   async archive(draft: DraftSummary, archived: boolean) { return readServerDraft(await this.request(`/api/v1/drafts/${encodeURIComponent(draft.id)}/archive`, { expectedRevision: draft.revision, archived }, 'PATCH')) }
   auth(path: string, body: Record<string, unknown>) { return this.request(`/api/auth/${path}`, body) }

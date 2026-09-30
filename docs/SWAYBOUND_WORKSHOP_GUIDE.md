@@ -20,17 +20,23 @@ Create a local test account, open the local inbox and follow its verification li
 
 My stages lists only the current account's projects with revision and save time. Create, open, archive and restore use actual PostgreSQL data. Archive keeps the document; both archive and restore advance the revision. Pagination loads additional stages without replacing the current page.
 
-The editor shows **browser recovery** separately from **database revision/unsaved changes**. Click **Save to database** to save; changes made while a request is pending remain unsaved after that earlier request succeeds. Saves use the last acknowledged database revision, not the latest revision guessed from another response. Downloaded documents and their canonical hashes must match before opening.
+The editor shows **browser recovery** separately from **database revision/unsaved changes**. Click **Save draft** to save; changes made while a request is pending remain unsaved after that earlier request succeeds. Saves use the last acknowledged database revision, not the latest revision guessed from another response. Downloaded documents and their canonical hashes must match before opening.
 
 If browser recovery fails, the footer offers **Retry browser recovery**. Export JSON before closing if the retry still fails. Opening Phone playtest & results or Publish shows the same failure inside the panel; saved playtest results and publication history remain inspectable. A new Level Snapshot or Submission still requires a valid account session and a clean, acknowledged database revision. An uncertain retry keeps its original request and saved revision even if the Working Draft has changed since then.
 
 Reload and resize confirmations keep keyboard focus inside the dialog. Escape cancels when the dialog is idle, and closing returns focus to the control that opened it. A busy operation cannot be cancelled by Escape. Reloading a conflicting Working Draft checks that another tab has not changed its browser recovery before discarding the open edits.
 
-On a conflict, current edits remain visible. **Save a new copy** creates a separate project and keeps the current editor open. Failed copy requests retain the same request key and submitted document for retry, so a lost response does not create duplicates. Later edits stay in the current editor; find the acknowledged copy in My stages. **Reload database version** requires explicitly discarding current edits; export or save a separate copy first if needed. There is no automatic merge.
+On a conflict, current edits remain visible. **Duplicate level** creates a separate project and keeps the current editor open. Failed copy requests retain the same request key and submitted document for retry, so a lost response does not create duplicates. Later edits stay in the current editor; find the acknowledged copy in My stages. **Reload database version** requires explicitly discarding current edits; export or save a separate copy first if needed. There is no automatic merge.
 
 Local recovery is keyed by account ID and project ID, including its base database revision. Stale recovery opens as an explicit conflict. Leaving the editor flushes the latest recovery before navigation, and failures leave the map open for export or an explicit decision to leave. Another tab changing the signed-in account triggers a session refresh and recovery flush. Requests also carry an account precondition checked by the server against the actual session, preventing an old tab's map from being created under a new account after shared cookies change.
 
 A previous browser draft appears as a preservation card at account access and in My stages. Export its newest valid JSON while signed out, or sign in and explicitly confirm **Import into this account**. Cancellation, failure and success retain both original browser copies. An uncertain retry uses the same stored request, and **Open imported stage** opens the acknowledged project without duplicating it. Damaged copies offer a raw recovery export. There is no automatic assignment on sign-in. V1 files/maps open as editable V2 copies; saving explicitly upgrades the mutable draft. No immutable published version is changed by this authoring operation.
+
+## Saved Versions
+
+After **Save draft** is acknowledged, open **Saved Versions**, enter a name and optional notes, then choose **Save version**. Each entry preserves its exact document, source revision, thumbnail and save time. Structurally valid unfinished maps can be saved and previewed; **Play here** needs playable content and always reads the selected fixed version. **Duplicate level** creates an independent project from that version.
+
+**Restore to draft…** advances the mutable Working Draft revision while preserving all fixed versions, phone results and Approved Versions. With unsaved edits, **Save backup version, then restore** first saves and captures a named backup; **Discard unsaved edits and restore** explicitly replaces them. **Cancel restore** leaves editor history and content intact. Conflicts or account changes retain open work and offer recovery; they never apply a late response to a different account. The panel's **?** opens the relevant guide without clearing its form or selection.
 
 ## Build and edit
 
@@ -152,7 +158,7 @@ model changed.
 | Inspector and Scene contents | Retained: numeric precision and list selection complement direct canvas editing. Marked shore placement now works directly on the map, has bounded numbers, explicit standard-size reset and undo. |
 | Undo/redo, copy/paste, import/export | Retained: reversible edits, regional reuse and portable copies. Export flushes focused fields before reading the document. |
 | New sheet versus Create stage | Both retained: New sheet clears the current map as an undoable edit; Create stage creates a separate project. New sheet's tooltip now explains the distinction. |
-| Browser recovery versus Save to database | Both retained: local crash recovery and acknowledged account revisions are different states. Existing explicit conflict/retry paths remain. |
+| Browser recovery versus Save draft | Both retained: local crash recovery and acknowledged account revisions are different states. Existing explicit conflict/retry paths remain. |
 | Play here versus Phone playtest & results | Both retained: current unsaved draft on this computer versus a saved immutable phone-test snapshot and returned reports. The latter button now names the phone explicitly. |
 | Live sensor controls versus isolated preview | One primary live author panel. The optional paused transaction is collapsed and labelled by its inspection purpose. E focuses live controls; it no longer unexpectedly pauses the game. |
 | Vehicle control | Retained in the same panel and shown only on boarding, because a moving vehicle needs hold/release input during play. |
