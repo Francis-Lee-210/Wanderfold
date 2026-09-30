@@ -313,8 +313,19 @@ class _State {
 /// Deterministic processed-input and signal-graph simulation. No Flutter,
 /// native sensor subscriptions, wall clock, randomness or rendering calls.
 class MechanismSimulation {
-  MechanismSimulation(this.level, this.staticWorld) {
+  MechanismSimulation(
+    this.level,
+    this.staticWorld, {
+    this.remotelyControlledTransports = const {},
+  }) {
     _states = {for (final entity in level.entities) entity.id: _State(entity)};
+    for (final id in remotelyControlledTransports) {
+      if (_states[id]?.transport == null) {
+        throw ArgumentError(
+          'Remote control requires an existing transport: $id',
+        );
+      }
+    }
     for (final state in _states.values) {
       if (state.entity.kind == ComponentKind.gate) {
         state.active = state.gateOpen;
@@ -334,6 +345,9 @@ class MechanismSimulation {
   }
   final LevelDocumentV2 level;
   final SolidCollisionWorld staticWorld;
+
+  /// Official opt-in only. Ordinary editor transports still require boarding.
+  final Set<String> remotelyControlledTransports;
   late final SolidCollisionWorld collision;
   late Map<String, _State> _states;
   late Map<String, _State> _checkpoint;
@@ -423,7 +437,9 @@ class MechanismSimulation {
       state.enabled = _input(id, 'enabled') ?? true;
       final inArea =
           (state.activationBounds?.overlaps(body) ?? false) &&
-          (state.transport == null || _riding(state, carried, tuning));
+          (state.transport == null ||
+              _riding(state, carried, tuning) ||
+              (remotelyControlledTransports.contains(id) && carried.grounded));
       state.inputValue = inArea && state.enabled ? observed?.value : null;
       if (stationEntities == null &&
           state.stationGrace > 0 &&
@@ -530,7 +546,11 @@ class MechanismSimulation {
           final amount = transport.requestDelta(
             distance: before,
             input: sample?.value,
-            riding: _riding(state, carried, tuning),
+            riding:
+                _riding(state, carried, tuning) ||
+                (remotelyControlledTransports.contains(id) &&
+                    inArea &&
+                    carried.grounded),
             ashore:
                 carried.grounded &&
                 staticWorld

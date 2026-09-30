@@ -7,7 +7,7 @@ import 'package:journalocracy_mobile/gameplay/world/flame_mechanics.dart';
 import 'package:journalocracy_mobile/gameplay/world/level_checkpoint.dart';
 import 'package:journalocracy_mobile/gameplay/world/level_simulation.dart';
 
-import 'route_test.dart' show loadStage;
+import 'route_test.dart' show loadStage, zoneIndex;
 
 void advance(RoundDoorRun r, int n) {
   for (var i = 0; i < n; i++) {
@@ -20,7 +20,9 @@ void main() {
     'cloak gift is absent at start, displayed, saved and restored paused',
     () async {
       final stage = await loadStage(),
-          r = RoundDoorRun(await loadStage())..setPaused(false);
+          r = RoundDoorRun(stage)
+            ..inspectSection(zoneIndex(stage, 'threshold'))
+            ..setPaused(false);
       expect(r.hasCloak, false);
       r.world.placeAtSafeSupport(x: 350, feet: 480);
       advance(r, 1);
@@ -51,7 +53,9 @@ void main() {
     'mid-scene restore restarts safe choreography; early skip never completes',
     () async {
       final stage = await loadStage(),
-          r = RoundDoorRun(await loadStage())..setPaused(false);
+          r = RoundDoorRun(stage)
+            ..inspectSection(zoneIndex(stage, 'threshold'))
+            ..setPaused(false);
       r.world.placeAtSafeSupport(x: 350, feet: 480);
       advance(r, 1);
       advance(r, 100);
@@ -81,7 +85,7 @@ void main() {
     () async {
       final stage = await loadStage();
       final r = RoundDoorRun(stage)
-        ..inspectSection(3)
+        ..inspectSection(zoneIndex(stage, 'companions'))
         ..setPaused(false);
       r.world.placeAtSafeSupport(x: 530, feet: 480);
       for (var i = 0; i < 300 && !r.cinematic; i++) {
@@ -111,7 +115,7 @@ void main() {
   );
   test('only the final feast grants brush and completion, once', () async {
     final r = RoundDoorRun(await loadStage())
-      ..inspectSection(6)
+      ..inspectSection(7)
       ..setPaused(false);
     r.world.placeAtSafeSupport(x: 350, feet: 480);
     advance(r, 1);
@@ -131,7 +135,11 @@ void main() {
   });
   test('flame phases are shared, warning is harmless, pauses freeze and retries clear', () async {
     final stage = await loadStage(),
-        w = LevelSimulation.fromV2((await loadStage()).sections[1].document);
+        w = LevelSimulation.fromV2(
+          (await loadStage()).sections
+              .firstWhere((s) => s.zone == 'ash')
+              .document,
+        );
     final f = w.flames!, e = f.entities.first;
     w.placeAtSafeSupport(x: e.x * 32 + 16, feet: 480);
     for (var i = 0; i < 180 + 216 + 140; i++) {
@@ -164,7 +172,11 @@ void main() {
   test(
     'every fire cycle boundary has a visible nonlethal warning before contact',
     () async {
-      final f = FlameMechanics((await loadStage()).sections[1].document),
+      final f = FlameMechanics(
+            (await loadStage()).sections
+                .firstWhere((s) => s.zone == 'ash')
+                .document,
+          ),
           e = f.entities.first;
       final transitions = <FlamePhase>[];
       FlamePhase? prior;

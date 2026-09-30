@@ -25,24 +25,29 @@ void main() {
       addTearDown(assets.dispose);
       final dir = Platform.environment['ROUND_DOOR_CAPTURE_DIR'];
       if (dir != null) await Directory(dir).create(recursive: true);
-      for (final frame in <(int, double?, String)>[
-        (0, null, 'start-no-cloak'),
-        (0, 9.5, 'cloak-magic'),
-        (0, 12, 'cloak-front'),
-        (1, null, 'ash-entry'),
-        (1, 0, 'flame-warning'),
-        (1, 1, 'flame-active'),
-        (2, null, 'causeway'),
-        (3, 5, 'companions'),
-        (4, null, 'pursuit'),
-        (5, null, 'return'),
-        (6, 8, 'feast-serving'),
-        (6, 13, 'feast-toast'),
-        (6, 24, 'brush-magic'),
-        (6, 28, 'brush-front'),
+      for (final frame in <(String, double?, String)>[
+        ('village', null, 'village'),
+        ('village', 1, 'village-water-raised'),
+        ('village', 2, 'orchard-deliveries'),
+        ('threshold', null, 'start-no-cloak'),
+        ('threshold', 9.5, 'cloak-magic'),
+        ('threshold', 12, 'cloak-front'),
+        ('ash', null, 'ash-entry'),
+        ('ash', 0, 'flame-warning'),
+        ('ash', 1, 'flame-active'),
+        ('causeway', null, 'causeway'),
+        ('companions', 5, 'companions'),
+        ('pursuit', null, 'pursuit'),
+        ('return', null, 'return'),
+        ('feast', 8, 'feast-serving'),
+        ('feast', 13, 'feast-toast'),
+        ('feast', 24, 'brush-magic'),
+        ('feast', 28, 'brush-front'),
       ]) {
-        final r = RoundDoorRun(stage)..inspectSection(frame.$1);
-        if (frame.$1 == 3) {
+        final r = RoundDoorRun(
+          stage,
+        )..inspectSection(stage.sections.indexWhere((s) => s.zone == frame.$1));
+        if (frame.$1 == 'companions') {
           r.setPaused(false);
           r.world.placeAtSafeSupport(x: 530, feet: 480);
           for (var i = 0; i < 300 && !r.cinematic; i++) {
@@ -59,7 +64,26 @@ void main() {
           }
           expect(r.world.mechanisms!.view('aid-crossing').active, true);
         }
-        if (frame.$1 == 1 && frame.$2 != null) {
+        if (frame.$1 == 'village' && frame.$2 != null) {
+          r.world.setPaused(false);
+          r.world.placeAtSafeSupport(x: 344, feet: 480);
+          for (var i = 0; i < 250; i++) {
+            r.world.step(
+              PlayerInputFrame.idle,
+              worldInput: WorldInputFrame({
+                ChannelSource.tiltY: WorldSample(
+                  value: i < 30 ? 0 : 650,
+                  tick: r.world.ticks + 1,
+                  origin: WorldInputOrigin.synthetic,
+                ),
+              }),
+            );
+          }
+          if (frame.$2 == 2) {
+            r.world.placeAtSafeSupport(x: 1100, feet: 480);
+            r.encounters.ticks = 420;
+          }
+        } else if (frame.$1 == 'ash' && frame.$2 != null) {
           r.world.placeAtSafeSupport(x: 560, feet: 480);
           r.world.flames!.ticks = frame.$2 == 0 ? 500 : 570;
         } else if (frame.$2 case final t?) {
@@ -67,7 +91,7 @@ void main() {
           r.sceneSeconds = t;
           r.ticks = (t * 120).round();
         }
-        if (frame.$1 == 4) {
+        if (frame.$1 == 'pursuit') {
           r.world.placeAtSafeSupport(x: 810, feet: 480);
           r.pursuit.start();
           r.pursuit.x = 500;

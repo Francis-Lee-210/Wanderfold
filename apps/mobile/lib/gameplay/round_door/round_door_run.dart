@@ -6,6 +6,7 @@ import '../run_completion.dart';
 import '../world/level_checkpoint.dart';
 import '../world/level_simulation.dart';
 import 'cave_pursuit.dart';
+import 'round_door_encounters.dart';
 
 /// Story ownership only: movement, bridges, crumbling stones and retry physics
 /// remain in LevelSimulation. The portable section checkpoint is reused.
@@ -15,6 +16,7 @@ class RoundDoorRun {
   }
   final RoundDoorStage stage;
   late LevelSimulation world;
+  late RoundDoorEncounters encounters;
   final pursuit = CavePursuit();
   int sectionIndex = 0,
       ticks = 0,
@@ -34,12 +36,14 @@ class RoundDoorRun {
   bool get cinematic => sceneStarted && !sceneDone;
   bool get hasRest => _rest != null;
   bool get hasCloak =>
-      sectionIndex > 0 || sceneDone || (cinematic && sceneSeconds >= 11);
+      sectionIndex > 1 ||
+      (section.zone == 'threshold' &&
+          (sceneDone || (cinematic && sceneSeconds >= 11)));
   bool get hasBrush =>
       completed || (section.zone == 'feast' && sceneSeconds >= 26);
   double get elapsedSeconds => ticks / 120;
   double get sceneDuration => switch (section.zone) {
-    'hobbiton' => 18,
+    'threshold' => 18,
     'companions' => 10,
     _ => 32,
   };
@@ -47,7 +51,11 @@ class RoundDoorRun {
   double get afterSceneAnchor => section.zone == 'companions' ? 850 : 650;
   void _load(int index) {
     sectionIndex = index;
-    world = LevelSimulation.fromV2(section.document)..setPaused(paused);
+    world = LevelSimulation.fromV2(
+      section.document,
+      remotelyControlledTransports: {?section.course.watermill},
+    )..setPaused(paused);
+    encounters = RoundDoorEncounters(section.course);
     sceneStarted = sceneDone = false;
     sceneSeconds = walkDistance = 0;
     facing = 1;
@@ -97,7 +105,10 @@ class RoundDoorRun {
       },
     );
     final before = player;
-    final events = world.step(input, worldInput: local).toList();
+    if (world.phase == LevelPhase.playing) encounters.step();
+    final events = world
+        .step(input, worldInput: local, encounterHazards: encounters.hazards)
+        .toList();
     if (input.horizontal != 0) facing = input.horizontal.sign;
     if (before.grounded &&
         player.grounded &&
@@ -114,6 +125,7 @@ class RoundDoorRun {
       }
     }
     if (events.contains(LevelEvent.died)) {
+      encounters.reset();
       deaths++;
       attempts++;
       pursuit.reset();
@@ -199,7 +211,8 @@ class RoundDoorRun {
         (saved.scenicMark != null &&
             (!stage.sections[saved.section].scenic ||
                 saved.scenicMark! > 1 ||
-                saved.section == 6 && saved.scenicMark == 1))) {
+                stage.sections[saved.section].zone == 'feast' &&
+                    saved.scenicMark == 1))) {
       throw const FormatException(
         'Checkpoint does not match round-door stage.',
       );

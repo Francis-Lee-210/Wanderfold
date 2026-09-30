@@ -54,6 +54,16 @@ class RoundDoorController extends ChangeNotifier {
   bool get artReady => assets != null && _zone == run.section.zone;
   ComponentKind? get stationKind {
     if (run.cinematic) return null;
+    if (run.section.course.watermill case final id?) {
+      final state = run.world.mechanisms!.view(id);
+      if (run.player.grounded &&
+          (state.activationBounds?.overlaps(
+                run.player.hitbox(run.world.tuning),
+              ) ??
+              false)) {
+        return ComponentKind.tiltElevator;
+      }
+    }
     for (final id in run.world.nearbyStations) {
       final v = run.world.mechanisms!.view(id);
       if (!v.active) return v.entity.kind;
@@ -61,6 +71,7 @@ class RoundDoorController extends ChangeNotifier {
     return null;
   }
 
+  bool get verticalTilt => stationKind == ComponentKind.tiltElevator;
   bool get tilt => stationKind == ComponentKind.foldingBridge;
   bool get rotation => stationKind == ComponentKind.prismBridge;
   String get configuration =>
@@ -77,15 +88,17 @@ class RoundDoorController extends ChangeNotifier {
     'basalt-crumble-v2',
     'terrain-props-v1',
     'portal-feast-v1',
+    'orchard-fittings-v1',
+    if (run.section.zone == 'feast') 'feast-cottage-v1',
     'flame-frames-v1',
-    if (run.section.zone == 'hobbiton' || run.section.zone == 'feast') ...{
+    if (['village', 'threshold', 'feast'].contains(run.section.zone)) ...{
       'hero-bare-v1',
       'hero-gifts-v1',
       'grey-wizard-v5',
       'hero-story-v2',
-      run.section.zone == 'hobbiton'
-          ? 'meadow-village-day-v2'
-          : 'meadow-village-night-v2',
+      run.section.zone == 'feast'
+          ? 'meadow-village-night-v2'
+          : 'meadow-village-day-v2',
     } else
       'mordor-distance-v1',
     if (run.section.zone == 'companions') 'village-friends-v4',
@@ -158,7 +171,9 @@ class RoundDoorController extends ChangeNotifier {
         microphone: false,
         tilt: tilt || rotation,
         rotation: rotation,
-        ambienceAssetOverride: run.section.zone == 'hobbiton'
+        verticalTilt: verticalTilt,
+        ambienceAssetOverride:
+            ['village', 'threshold'].contains(run.section.zone)
             ? 'audio/round-door-meadow.wav'
             : run.section.zone == 'feast'
             ? 'audio/round-door-feast.wav'

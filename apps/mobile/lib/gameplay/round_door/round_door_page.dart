@@ -127,6 +127,11 @@ class _RoundDoorPageState extends State<RoundDoorPage>
                   tick: c.run.ticks + 1,
                   origin: WorldInputOrigin.equivalent,
                 ),
+                ChannelSource.tiltY: WorldSample(
+                  value: (authorTilt * 1000).round(),
+                  tick: c.run.ticks + 1,
+                  origin: WorldInputOrigin.equivalent,
+                ),
                 ChannelSource.relativeRotation: WorldSample(
                   value: authorRotation.round(),
                   tick: c.run.ticks + 1,
@@ -266,13 +271,16 @@ class _RoundDoorPageState extends State<RoundDoorPage>
 
   String get instruction {
     if (c.run.cinematic) return RoundDoorScene.caption(c.run);
+    if (c.verticalTilt) {
+      return 'Hold neutral, then tilt forward to raise the water. Tilt back to lower it.';
+    }
     if (c.tilt) {
       return 'Hold neutral briefly, then tilt right to unfold the bridge.';
     }
     if (c.rotation) {
       return 'Rotate like a steering wheel. Align the beam and hold.';
     }
-    if (c.run.sceneDone && c.run.section.zone == 'hobbiton') {
+    if (c.run.sceneDone && c.run.section.zone == 'threshold') {
       return 'The cloak is yours. Climb the steps and enter the glowing round door.';
     }
     if (c.run.sceneDone && c.run.section.zone == 'companions') {
@@ -372,7 +380,9 @@ class _RoundDoorPageState extends State<RoundDoorPage>
                           mirrored: p.mirrorControls,
                         ),
                       ),
-                    if (!r.paused && c.capture.author && (c.tilt || c.rotation))
+                    if (!r.paused &&
+                        c.capture.author &&
+                        (c.tilt || c.verticalTilt || c.rotation))
                       Positioned(
                         left: 16,
                         top: 100,
@@ -383,16 +393,18 @@ class _RoundDoorPageState extends State<RoundDoorPage>
                           child: Column(
                             children: [
                               Text(
-                                c.tilt
+                                (c.tilt || c.verticalTilt)
                                     ? 'Tilt · equivalent input'
                                     : 'Mirror · equivalent input',
                               ),
                               Slider(
-                                value: c.tilt ? authorTilt : authorRotation,
-                                min: c.tilt ? -1 : -1000,
-                                max: c.tilt ? 1 : 1000,
+                                value: (c.tilt || c.verticalTilt)
+                                    ? authorTilt
+                                    : authorRotation,
+                                min: (c.tilt || c.verticalTilt) ? -1 : -1000,
+                                max: (c.tilt || c.verticalTilt) ? 1 : 1000,
                                 onChanged: (v) => setState(() {
-                                  if (c.tilt) {
+                                  if (c.tilt || c.verticalTilt) {
                                     authorTilt = v;
                                   } else {
                                     authorRotation = v;

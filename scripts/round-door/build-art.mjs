@@ -32,6 +32,9 @@ for(let i=0;i<6;i++)cell(`crumble-${i}`,'basalt-crumble-v2',i);
 for(let i=0;i<6;i++)cell(`flame-${i}`,'flame-frames-v1',i);
 cell('village-day','meadow-village-day-v2',0);
 cell('village-night','meadow-village-night-v2',0);
+cell('feast-cottage','feast-cottage-v1',0);
+ink('orchard-cellar','orchard-fittings-v1',0);
+ink('checkpoint-lamp','orchard-fittings-v1',1);
 cell('cinder-distance','mordor-distance-v1',0);
 ['waterwheel','sluice','float-deck','apple-barrel','apple-cart','orchard-exit'].forEach((name,i)=>ink(name,'village-props-v2',i));
 // Explicit material windows avoid the transparent outskirts of atlas cells.

@@ -633,5 +633,59 @@
       4,
       2
     ]
+  },
+  {
+    "id": "feast-cottage-v1",
+    "file": "feast-cottage-v1.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-609049d5-13e0-44e7-b178-3dd932d5f37f.png",
+    "prompt": "prompts/feast-cottage-v1.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/meadow-village-night-v2.png",
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/hobbiton-night-v1.png"
+    ],
+    "transparent_background": true,
+    "status": "current",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "orchard-fittings-v1",
+    "file": "orchard-fittings-v1.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-0b10677f-d3e3-4384-be69-ee6f65f4a5ab.png",
+    "prompt": "prompts/orchard-fittings-v1.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/village-props-v2.png",
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/feast-cottage-v1.png"
+    ],
+    "toolReferences": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/village-props-v2.png",
+      "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-609049d5-13e0-44e7-b178-3dd932d5f37f.png"
+    ],
+    "transparent_background": true,
+    "status": "current",
+    "cells": [
+      [
+        0,
+        0,
+        1020,
+        1024
+      ],
+      [
+        1020,
+        0,
+        516,
+        1024
+      ]
+    ],
+    "grid": [
+      2,
+      1
+    ]
   }
 ]

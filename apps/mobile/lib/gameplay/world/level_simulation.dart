@@ -4,6 +4,7 @@ import '../glowworm/cavern_mechanics.dart';
 import '../movement/player_input_frame.dart';
 import '../movement/player_kinematic_state.dart';
 import '../movement/player_movement_controller.dart';
+import '../movement/solid_collision_world.dart';
 import '../input/world_input_frame.dart';
 import '../../levels/level_document_v2.dart';
 import '../../levels/component_catalogue.dart';
@@ -47,6 +48,7 @@ class LevelSimulation {
   factory LevelSimulation.fromV2(
     LevelDocumentV2 level, {
     GameTuning tuning = const GameTuning(),
+    Set<String> remotelyControlledTransports = const {},
   }) {
     final issues = level.validateForSimulation();
     if (issues.isNotEmpty) throw LevelFormatException(issues);
@@ -59,6 +61,7 @@ class LevelSimulation {
       cavern.enabled
           ? CavernCollision(geometry.collision, cavern)
           : geometry.collision,
+      remotelyControlledTransports: remotelyControlledTransports,
     );
     return LevelSimulation(
       geometry: geometry.withCollision(mechanisms.collision),
@@ -184,6 +187,8 @@ class LevelSimulation {
     PlayerInputFrame input, {
     WorldInputFrame? worldInput,
     double climbIntent = 0,
+    double accelerationY = 0,
+    Iterable<Aabb> encounterHazards = const [],
   }) {
     if (_paused || _phase == LevelPhase.completed) return const [];
     _ticks++;
@@ -249,7 +254,9 @@ class LevelSimulation {
       accelerationX: settlingAtGoal
           ? 0
           : (effects?.accelerationX ?? 0) + (cavern?.currentForce ?? 0),
-      accelerationY: settlingAtGoal ? 0 : effects?.accelerationY ?? 0,
+      accelerationY: settlingAtGoal
+          ? 0
+          : (effects?.accelerationY ?? 0) + accelerationY,
     );
     _player =
         cavern?.settleSlope(beforeMovement, movement.state, tuning) ??
@@ -273,7 +280,8 @@ class LevelSimulation {
     _successfulMechanisms = successful;
     final hitbox = _player.hitbox(playerTuning);
     // Death wins over a goal/checkpoint reached on the same tick.
-    if ((flames?.hits(hitbox) ?? false) ||
+    if (encounterHazards.any(hitbox.overlaps) ||
+        (flames?.hits(hitbox) ?? false) ||
         (alpine?.fatal(previousPlayer, _player, tuning, geometry.collision) ??
             false) ||
         (cavern?.hitsThread(previousPlayer, _player, tuning) ?? false) ||

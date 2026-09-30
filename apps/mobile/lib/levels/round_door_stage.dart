@@ -4,11 +4,14 @@ import 'package:crypto/crypto.dart';
 
 import 'level_document_v2.dart';
 import 'level_json.dart';
+import 'round_door_course.dart';
 
 class RoundDoorSection {
-  RoundDoorSection(this.metadata, this.document);
+  RoundDoorSection(this.metadata, this.document)
+    : course = RoundDoorCourse.parse(metadata['course'], document);
   final Map<String, dynamic> metadata;
   final LevelDocumentV2 document;
+  final RoundDoorCourse course;
   String get zone => metadata['zone'] as String;
   String get label => metadata['label'] as String;
   String get hint => metadata['hint'] as String;
@@ -23,7 +26,8 @@ class RoundDoorStage {
   String get title => 'Beyond the Round Door';
   String get id => 'round-door-journey';
   static const zones = [
-    'hobbiton',
+    'village',
+    'threshold',
     'ash',
     'causeway',
     'companions',
@@ -41,7 +45,7 @@ class RoundDoorStage {
         raw.length != 5 ||
         raw['schemaVersion'] != 1 ||
         raw['id'] != 'round-door-journey' ||
-        raw['rulesVersion'] != 'swaybound-1/round-door-1' ||
+        raw['rulesVersion'] != 'swaybound-1/round-door-2' ||
         raw['assetPackId'] != 'round-door-gouache-v1' ||
         raw['sections'] is! List ||
         (raw['sections'] as List).length != zones.length) {
@@ -51,11 +55,12 @@ class RoundDoorStage {
     for (var i = 0; i < zones.length; i++) {
       final row = raw['sections'][i];
       if (row is! Map<String, dynamic> ||
-          row.length != 7 ||
+          row.length != 8 ||
           row['zone'] != zones[i] ||
           row['id'] != 'round-door-${zones[i]}' ||
           row['asset'] != 'assets/levels/round-door-${zones[i]}.region.json' ||
-          row['scenic'] != [0, 3, 6].contains(i) ||
+          row['scenic'] !=
+              ['threshold', 'companions', 'feast'].contains(zones[i]) ||
           row['label'] is! String ||
           row['hint'] is! String) {
         throw const FormatException('Invalid round-door region.');

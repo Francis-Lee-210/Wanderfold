@@ -3380,5 +3380,80 @@
         "pivot": 208.0
       }
     ]
+  },
+  "feast-cottage-v1": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "5fd355e8a11f9911845b585fcae838ef08c40b392aae684c6e641def54a9fb52",
+    "promptSha256": "7dcb28b1429ec7c7ec3674f63df3263690738f4b5a863d53c2e1211d38087a5d",
+    "referenceHashes": {
+      "art/round-door-journey/production/masters/meadow-village-night-v2.png": "d630d6fbc34f591cd3d4a89f410c30b97abc4832383a9c92be5d66abfa47f444",
+      "art/round-door-journey/production/masters/hobbiton-night-v1.png": "1dac2287d8bc4506e97560af7951f4df0d4321d8fce54fd044a342dfb64a3f7e"
+    },
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          1536,
+          1024
+        ],
+        "inkBounds": [
+          19,
+          142,
+          1531,
+          876
+        ],
+        "feet": 876,
+        "height": 734,
+        "pivot": 775.0
+      }
+    ]
+  },
+  "orchard-fittings-v1": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "5b968e231faed7b97909aa99f7d8f367abf14ed64f37a8f051ec51d6ca546efa",
+    "promptSha256": "ead2a99c22c5893fa7a384e85f0647a5e77ab597ad785f3e0b103af44af1db02",
+    "referenceHashes": {
+      "art/round-door-journey/production/masters/village-props-v2.png": "174f3d234632a6269cc60bae8416c687d891c5d7feeeea893d39af9e873394ee",
+      "art/round-door-journey/production/masters/feast-cottage-v1.png": "5fd355e8a11f9911845b585fcae838ef08c40b392aae684c6e641def54a9fb52"
+    },
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          1020,
+          1024
+        ],
+        "inkBounds": [
+          29,
+          284,
+          999,
+          845
+        ],
+        "feet": 845,
+        "height": 561,
+        "pivot": 514.0
+      },
+      {
+        "rect": [
+          1020,
+          0,
+          516,
+          1024
+        ],
+        "inkBounds": [
+          8,
+          170,
+          468,
+          863
+        ],
+        "feet": 863,
+        "height": 693,
+        "pivot": 238.0
+      }
+    ]
   }
 }

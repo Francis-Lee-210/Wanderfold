@@ -103,6 +103,18 @@
       "width": 1536,
       "height": 1024,
       "sha256": "d66aa82ddc9b8b800d1438cca01265603b2c793bd24cea7a49c48ca820425795"
+    },
+    "feast-cottage-v1": {
+      "file": "feast-cottage-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "5fd355e8a11f9911845b585fcae838ef08c40b392aae684c6e641def54a9fb52"
+    },
+    "orchard-fittings-v1": {
+      "file": "orchard-fittings-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "5b968e231faed7b97909aa99f7d8f367abf14ed64f37a8f051ec51d6ca546efa"
     }
   },
   "sprites": {
@@ -682,6 +694,33 @@
         941
       ]
     },
+    "feast-cottage": {
+      "asset": "feast-cottage-v1",
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ]
+    },
+    "orchard-cellar": {
+      "asset": "orchard-fittings-v1",
+      "rect": [
+        29,
+        284,
+        970,
+        561
+      ]
+    },
+    "checkpoint-lamp": {
+      "asset": "orchard-fittings-v1",
+      "rect": [
+        1028,
+        170,
+        460,
+        693
+      ]
+    },
     "cinder-distance": {
       "asset": "mordor-distance-v1",
       "rect": [
@@ -1247,6 +1286,11 @@
       "height": 941,
       "pivot": 836
     },
+    "feast-cottage": {
+      "feet": 876,
+      "height": 734,
+      "pivot": 775
+    },
     "cinder-distance": {
       "feet": 887,
       "height": 887,
@@ -1637,6 +1681,12 @@
       0,
       1672,
       941
+    ],
+    "feast-cottage": [
+      19,
+      142,
+      1531,
+      876
     ],
     "cinder-distance": [
       0,

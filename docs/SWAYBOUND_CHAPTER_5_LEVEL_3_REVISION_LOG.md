@@ -4,6 +4,8 @@ Date: 2026-10-01. Branch: `feat/66-hobbiton-mordor-journey-stage-5-3`.
 
 The [approved feedback](SWAYBOUND_CHAPTER_5_LEVEL_3_PLAYTEST_FEEDBACK.md) remains the acceptance checklist. This log distinguishes checked implementation milestones from unfinished work. Local commits are permitted at useful rollback boundaries; no push, pull request or merge is authorized.
 
+Local rollback point: `f43798f`.
+
 ## Milestone A: artwork, scene presentation and uninterrupted transitions
 
 The runtime now uses Orren, a warm, long-bearded grey-robed mentor; Brin and Tavi, two original short, curly-haired, barefoot travellers; and a pale mineral-backed cave animal. Their identities, costume details and dialogue are original. The user explicitly retained the literary high-fantasy silhouette and halfling characteristics after rejecting the first redesign. Chapter 5-1/5-2 production atlases were used as style references for the broad, opaque gouache treatment. This is an art direction record, not a legal clearance claim.
@@ -35,6 +37,16 @@ Checked commands (existing Flutter SDK `/Users/rione1/flutter`, Node 24.20.0):
 
 The new lifecycle regression holds an internal transition open, verifies no pause panel, verifies a visible failed-save message, pauses during that transition, then checks that background/resume cannot implicitly continue gameplay. Captures use the real game painter; capture fixtures select a scene time and are separate from normal-input traversal tests. Device acceptance remains pending.
 
+## Milestone B: playable watermill/orchard and restored feast foreground
+
+- Added Willowmead before the threshold. Water level, sluice leaf and buoyant deck share one platform position; bank control opts into the existing elevator/transport engine. Existing levels still require ordinary boarding. Capturing tilt Y uses the existing native sensor session without microphone access.
+- Added deterministic moving apple barrels and delivery carts, hedges, ditches and safe checkpoints. Storage-cellar mouths mark the delivery endpoints. Hazard views are also the damage bounds passed to the shared simulation, preserving death-before-checkpoint/goal ordering and a clear interval after retry.
+- Added explicit bounded encounter metadata to the stage hash. The new stage revision rejects stale route saves rather than misreading changed section indices.
+- Addressed the user's screenshot: restored a full foreground cottage/pergola behind the feast; ropes connect lanterns to its beam. Checkpoint lanterns now have a painted post, hook and stone base. Sources, exact prompts and unchanged generated masters are recorded, including the two new built-in image generation outputs.
+- Pastoral scenery now covers scrolling village views. The costume stays bare throughout the new region and until the threshold gift.
+
+Checks: `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze` passed with no issues; `... test --no-pub test/round_door --reporter expanded` passed 18 tests; `... test --no-pub --reporter expanded` passed 896 tests with 1 existing skip. `npm run check:round-door` passed. After the additional storage/checkpoint artwork, `python3 scripts/round-door/measure-art.py` validated 32 masters, `node scripts/round-door/build-art.mjs` exported 19 native masters / 94 sprites, and the focused tests and painter capture were rerun. Shared-engine tests verify opt-in bank control, legacy boarding, pause/stale-input stop, neutral rearming, riding, checkpoint restoration and native motion-only capture. Complete normal-input traversal includes the new orchard, without position overrides or altered physics. Captures in `production/review/` include raised water, deliveries and both feast closeups. Physical-device testing is still pending.
+
 ## Remaining implementation
 
-M01–M08 and the reorganized route, cooperative passage, faster pursuit, visible echo detour, far-bank reverse bridge operation, safe post-closure save/thanks state, updated guide, complete route regression, preview build and iPhone installation are still required. The first art milestone does not claim these are finished.
+M03–M08 and the reorganized route, cooperative passage, faster pursuit, visible echo detour, far-bank reverse bridge operation, safe post-closure save/thanks state, updated guide, complete route regression, preview build and iPhone installation are still required. The first art milestone does not claim these are finished.

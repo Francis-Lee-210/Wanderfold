@@ -13,7 +13,7 @@ import '../sensors/sensor_session_test.dart' show FakeDevice;
 import '../support/game_audio.dart' show AudioProbe;
 import '../support/sensor_capture.dart'
     show loadSensorCaptureFonts, sensorCaptureBuilder;
-import 'route_test.dart' show loadStage;
+import 'route_test.dart' show loadStage, zoneIndex;
 
 void main() {
   setUpAll(loadSensorCaptureFonts);
@@ -37,6 +37,7 @@ void main() {
               music: false,
               soundEffects: false,
             );
+      c.run.inspectSection(zoneIndex(stage, 'threshold'));
       await tester.runAsync(c.initialize);
       await tester.pumpWidget(
         MaterialApp(

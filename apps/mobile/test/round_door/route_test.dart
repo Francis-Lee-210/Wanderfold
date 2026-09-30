@@ -15,6 +15,9 @@ import 'package:journalocracy_mobile/gameplay/world/level_simulation.dart';
 Future<RoundDoorStage> loadStage() =>
     RoundDoorStage.load((p) => File(p).readAsString());
 
+int zoneIndex(RoundDoorStage stage, String zone) =>
+    stage.sections.indexWhere((s) => s.zone == zone);
+
 /// A normal-input traversal: no position edits, skips, altered physics or
 /// mechanism state writes. Synthetic tilt/rotation substitute only hardware.
 void drive(RoundDoorRun r, {int maxTicks = 60000, int extraWait = 0}) {
@@ -22,9 +25,18 @@ void drive(RoundDoorRun r, {int maxTicks = 60000, int extraWait = 0}) {
   final timings = <Map<String, Object>>[];
   for (var i = 0; i < maxTicks && !r.completed && r.deaths == 0; i++) {
     final w = r.world, p = r.player, feet = p.y + 14;
-    final solving = w.nearbyStations.any(
-      (id) => !w.mechanisms!.view(id).active,
-    );
+    final mill = r.section.course.watermill;
+    final millSolving =
+        mill != null &&
+        p.grounded &&
+        w.mechanisms!
+            .view(mill)
+            .activationBounds!
+            .overlaps(p.hitbox(w.tuning)) &&
+        w.mechanisms!.view(mill).bounds.top > 416.01;
+    final solving =
+        millSolving ||
+        w.nearbyStations.any((id) => !w.mechanisms!.view(id).active);
     stationTicks = solving ? stationTicks + 1 : 0;
     final danger =
         w.flames?.views.any(
@@ -53,7 +65,14 @@ void drive(RoundDoorRun r, {int maxTicks = 60000, int extraWait = 0}) {
     final jump =
         !r.cinematic &&
         p.grounded &&
-        (gap || higher) &&
+        (gap ||
+            higher ||
+            r.encounters.deliveries.any(
+              (d) =>
+                  d.bounds.left - p.x < 45 &&
+                  d.bounds.right > p.x &&
+                  (d.bounds.bottom - feet).abs() < 20,
+            )) &&
         !waiting &&
         p.velocityX >= 100;
     if (jump) held = 90;
@@ -64,6 +83,11 @@ void drive(RoundDoorRun r, {int maxTicks = 60000, int extraWait = 0}) {
         jumpHeld: held > 0,
       ),
       WorldInputFrame({
+        ChannelSource.tiltY: WorldSample(
+          value: stationTicks < 30 ? 0 : 650,
+          tick: r.ticks + 1,
+          origin: WorldInputOrigin.synthetic,
+        ),
         ChannelSource.tiltX: WorldSample(
           value: stationTicks < 30 ? 0 : 650,
           tick: r.ticks + 1,
@@ -86,7 +110,7 @@ void drive(RoundDoorRun r, {int maxTicks = 60000, int extraWait = 0}) {
     r.deaths,
     0,
     reason:
-        '${r.section.zone} x=${r.player.x} feet=${r.player.y + 14} gollum=${r.pursuit.x}',
+        '${r.section.zone} x=${r.player.x} feet=${r.player.y + 14} beast=${r.pursuit.x}',
   );
   expect(
     r.completed,
@@ -103,7 +127,7 @@ void drive(RoundDoorRun r, {int maxTicks = 60000, int extraWait = 0}) {
 
 void main() {
   test(
-    'complete seven-region journey through normal movement and bridges',
+    'complete authored journey through normal movement and bridges',
     () async {
       final r = RoundDoorRun(await loadStage())..setPaused(false);
       drive(r);
@@ -116,14 +140,14 @@ void main() {
     'pursuit tolerates a one-second hesitation on the start platform',
     () async {
       final r = RoundDoorRun(await loadStage())
-        ..inspectSection(4)
+        ..inspectSection(RoundDoorStage.zones.indexOf('pursuit'))
         ..setPaused(false);
       drive(r, extraWait: 120);
     },
   );
-  test('Gollum uses actual contact, retries safely, and freezes on pause', () async {
+  test('Cave beast uses actual contact, retries safely, and freezes on pause', () async {
     final r = RoundDoorRun(await loadStage())
-      ..inspectSection(4)
+      ..inspectSection(RoundDoorStage.zones.indexOf('pursuit'))
       ..setPaused(false);
     for (var i = 0; i < 900 && r.deaths == 0; i++) {
       r.step(const PlayerInputFrame(horizontal: 0), WorldInputFrame.empty);

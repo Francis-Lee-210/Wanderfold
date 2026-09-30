@@ -23,7 +23,8 @@ class RoundDoorScene extends CustomPainter {
   final RoundDoorRun run;
   final bool reducedMotion;
   LevelSimulation get world => run.world;
-  bool get pastoral => run.sectionIndex == 0 || run.sectionIndex == 6;
+  bool get pastoral =>
+      ['village', 'threshold', 'feast'].contains(run.section.zone);
   double get time => run.elapsedSeconds;
   void sprite(Canvas c, String name, Rect target, {double opacity = 1}) =>
       assets.draw(
@@ -67,7 +68,7 @@ class RoundDoorScene extends CustomPainter {
   static String caption(RoundDoorRun r) {
     final t = r.sceneSeconds;
     return switch (r.section.zone) {
-      'hobbiton' =>
+      'threshold' =>
         t < 4
             ? 'Orren: A traveller! There is still time.'
             : t < 8
@@ -139,8 +140,13 @@ class RoundDoorScene extends CustomPainter {
     if (pastoral) {
       sprite(
         c,
-        run.sectionIndex == 0 ? 'village-day' : 'village-night',
-        Rect.fromLTWH(-x, -y - 25, 1024, 535),
+        run.section.zone == 'feast' ? 'village-night' : 'village-day',
+        Rect.fromLTWH(
+          -x / world.geometry.width * 180,
+          -y - 25,
+          math.max(1024, width + 180),
+          535,
+        ),
       );
     } else {
       sprite(
@@ -171,6 +177,12 @@ class RoundDoorScene extends CustomPainter {
       run.section.document,
       pastoral ? 'grass-earth' : 'ash-basalt',
     ).paint(c, view);
+    if (run.section.zone == 'feast') {
+      // One world-space facade: its porch feet meet the terrain at y=480.
+      // Recessed doorway and lantern ropes share this same transform.
+      sprite(c, 'feast-cottage', const Rect.fromLTWH(140, -2, 860.16, 573.44));
+    }
+    _village(c);
     _mechanisms(c, view);
     if (run.section.zone == 'ash') {
       sprite(c, 'door-open', const Rect.fromLTWH(36, 354, 125, 126));
@@ -178,7 +190,7 @@ class RoundDoorScene extends CustomPainter {
     if (run.section.zone == 'return') {
       sprite(c, 'door-open', const Rect.fromLTWH(1360, 340, 140, 140));
     }
-    if (run.section.zone == 'hobbiton') {
+    if (run.section.zone == 'threshold') {
       sprite(c, 'door-closed', const Rect.fromLTWH(712, 258, 145, 158));
       if (run.sceneDone || run.sceneSeconds >= 15) {
         sprite(
@@ -208,7 +220,7 @@ class RoundDoorScene extends CustomPainter {
     }
     if (!run.cinematic) {
       _hero(c, world.player.x, world.player.y + 14);
-    } else if (run.section.zone == 'hobbiton') {
+    } else if (run.section.zone == 'threshold') {
       _cloakScene(c);
     } else if (run.section.zone == 'companions') {
       _hero(
@@ -257,6 +269,7 @@ class RoundDoorScene extends CustomPainter {
         text: text,
         style: const TextStyle(
           fontSize: 11,
+          fontFamily: 'Roboto',
           color: Color(0xffffe3a5),
           shadows: [Shadow(color: Color(0xff24232b), blurRadius: 4)],
         ),
@@ -264,6 +277,82 @@ class RoundDoorScene extends CustomPainter {
       textDirection: TextDirection.ltr,
     )..layout(maxWidth: 230);
     p.paint(c, at);
+  }
+
+  void _village(Canvas c) {
+    final id = run.section.course.watermill;
+    if (id == null) return;
+    final state = world.mechanisms!.view(id), b = state.bounds;
+    final water = b.top + 8;
+    c.drawRect(
+      Rect.fromLTRB(b.left, water, b.right, 576),
+      Paint()..color = const Color(0xd04f9c9d),
+    );
+    for (var i = 0; i < 5; i++) {
+      c.drawLine(
+        Offset(b.left + 6 + i * 37, water + 3),
+        Offset(b.left + 28 + i * 37, water + 3),
+        Paint()
+          ..color = const Color(0xffc3e0ca)
+          ..strokeWidth = 2,
+      );
+    }
+    sprite(c, 'waterwheel', const Rect.fromLTWH(230, 366, 82, 114));
+    sprite(c, 'sluice', const Rect.fromLTWH(309, 417, 56, 63));
+    c.drawLine(
+      const Offset(347, 454),
+      Offset(b.left + 10, water),
+      Paint()
+        ..color = const Color(0xffbc9461)
+        ..strokeWidth = 2,
+    );
+    sprite(
+      c,
+      'float-deck',
+      Rect.fromLTWH(b.left, b.top - 2, b.right - b.left, 27),
+    );
+    // The moving sluice leaf follows the same normalized water height.
+    final rise = (512 - b.top) / 96;
+    c.drawRect(
+      const Rect.fromLTWH(323, 446, 23, 24),
+      Paint()..color = const Color(0xff273c32),
+    );
+    c.save();
+    c.clipRect(const Rect.fromLTWH(322, 435, 25, 35));
+    sprite(c, 'float-deck', Rect.fromLTWH(322, 445 - rise * 15, 25, 24));
+    c.restore();
+    _label(c, 'WATER LEVEL', const Offset(286, 399));
+    // Storage-cellar mouths explain where the repeated deliveries enter/leave.
+    for (final route in run.section.course.deliveries) {
+      for (final x in [route.left, route.right]) {
+        sprite(
+          c,
+          'orchard-cellar',
+          Rect.fromLTWH(x - 60, route.feet - 78, 120, 78),
+        );
+      }
+      _label(
+        c,
+        route.kind == 'barrel' ? 'APPLE CELLAR' : 'DELIVERY LANE',
+        Offset(route.right - 50, route.feet - 84),
+      );
+    }
+    for (final d in run.encounters.deliveries) {
+      final b = d.bounds;
+      if (d.route.kind == 'barrel') {
+        c.save();
+        c.translate((b.left + b.right) / 2, (b.top + b.bottom) / 2);
+        c.rotate(d.rolling);
+        sprite(c, 'apple-barrel', Rect.fromLTWH(-14, -14, 28, 28));
+        c.restore();
+      } else {
+        sprite(
+          c,
+          'apple-cart',
+          Rect.fromLTRB(b.left, b.top, b.right, b.bottom),
+        );
+      }
+    }
   }
 
   void _mechanisms(Canvas c, Rect view) {
@@ -317,15 +406,15 @@ class RoundDoorScene extends CustomPainter {
           );
           sprite(
             c,
-            'lanterns',
-            Rect.fromLTWH(b.left + 2, b.bottom - 48, 26, 48),
+            'checkpoint-lamp',
+            Rect.fromLTWH(b.left, b.bottom - 50, 31, 50),
             opacity: lit ? 1 : .5,
           );
         case ComponentKind.goal:
-          if (!['hobbiton', 'return', 'feast'].contains(run.section.zone)) {
+          if (!['threshold', 'return', 'feast'].contains(run.section.zone)) {
             sprite(
               c,
-              'trail-exit',
+              pastoral ? 'orchard-exit' : 'trail-exit',
               Rect.fromLTWH(b.center.dx - 44, b.bottom - 87, 96, 87),
             );
           }
@@ -509,6 +598,15 @@ class RoundDoorScene extends CustomPainter {
   void _feast(Canvas c) {
     final t = run.sceneSeconds;
     sprite(c, 'door-closed', const Rect.fromLTWH(770, 320, 140, 160));
+    for (final tie in [(516.0, 285.0), (544.0, 295.0), (572.0, 289.0)]) {
+      c.drawLine(
+        Offset(tie.$1, 258),
+        Offset(tie.$1, tie.$2 + 6),
+        Paint()
+          ..color = const Color(0xff55402a)
+          ..strokeWidth = 1.4,
+      );
+    }
     sprite(c, 'lanterns', const Rect.fromLTWH(500, 285, 90, 120));
     // Chair behind the hero. Its seat is at y=460, matching the seated hip.
     sprite(c, 'chair', const Rect.fromLTWH(430, 440, 42, 40));
