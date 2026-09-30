@@ -1,0 +1,57 @@
+{
+  "runtimeSha256": "749905efec8f0dc4535c09d6da8d026898faf97a60e2349c49e0299660bf1801",
+  "node": "v24.20.0",
+  "conditions": "Paper Theatre flat ground; zero initial horizontal speed; horizontal intent +1 from takeoff until first same-height landing; 32 px tiles; fixed step 1/120 s; no mechanisms or external forces. Held jump versus release after one step. No run-up; these are not maximum running-jump distances.",
+  "samples": [
+    {
+      "mode": "held",
+      "fixedStep": 0.008333333333333333,
+      "tilePixels": 32,
+      "steps": 84,
+      "airSeconds": 0.7,
+      "risePixels": 94.08000000000004,
+      "riseTiles": 2.9400000000000013,
+      "horizontalPixels": 115.91666666666742,
+      "horizontalTiles": 3.622395833333357,
+      "start": {
+        "x": 528,
+        "y": 530,
+        "velocityX": 0,
+        "velocityY": 0,
+        "grounded": true
+      },
+      "end": {
+        "x": 643.9166666666674,
+        "y": 530,
+        "velocityX": 192,
+        "velocityY": 0,
+        "grounded": true
+      }
+    },
+    {
+      "mode": "released-after-one-step",
+      "fixedStep": 0.008333333333333333,
+      "tilePixels": 32,
+      "steps": 40,
+      "airSeconds": 0.3333333333333333,
+      "risePixels": 22.042666666666662,
+      "riseTiles": 0.6888333333333332,
+      "horizontalPixels": 45.516666666666424,
+      "horizontalTiles": 1.4223958333333258,
+      "start": {
+        "x": 528,
+        "y": 530,
+        "velocityX": 0,
+        "velocityY": 0,
+        "grounded": true
+      },
+      "end": {
+        "x": 573.5166666666664,
+        "y": 530,
+        "velocityX": 192,
+        "velocityY": 0,
+        "grounded": true
+      }
+    }
+  ]
+}

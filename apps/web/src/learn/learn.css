@@ -1,0 +1,55 @@
+.guide-help-anchor { position: relative; display: inline-flex; vertical-align: middle; margin-left: .4rem; }
+.guide-help-button { display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid #55736c; border-radius: 50%; background: #f6eedf; color: #223c42; font-weight: 700; }
+.guide-short-hint { position: absolute; top: calc(100% + .35rem); right: 0; width: min(17rem, 75vw); padding: .6rem .8rem; background: #223c42; color: #fff8eb; border-radius: .35rem; box-shadow: 0 4px 16px #223c4222; z-index: 90; font: 400 .8rem/1.45 system-ui, sans-serif; white-space: normal; overflow-wrap: anywhere; pointer-events: none; opacity: 0; visibility: hidden; }
+.guide-help-anchor:hover .guide-short-hint, .guide-help-anchor:focus-within .guide-short-hint { opacity: 1; visibility: visible; }
+.guide-help-button:focus-visible, .guide-sidebar :focus-visible, .learn-page :focus-visible, .guide-checklist :focus-visible { outline: 3px solid #ab7c27; outline-offset: 3px; }
+.guide-sidebar { position: fixed; right: 0; top: 0; bottom: 0; z-index: 100; width: min(30rem, 100vw); background: #faf5e9; color: #223c42; border-left: 1px solid #bdc9bc; box-shadow: -12px 0 40px #223c4222; display: flex; flex-direction: column; text-align: left; }
+.guide-sidebar > header, .guide-checklist header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 1.2rem; border-bottom: 1px solid #bdc9bc; }
+.guide-sidebar .guide-close { padding: .35rem .7rem; font-size: 1.5rem; }
+.guide-sidebar-scroll { overflow-y: auto; overscroll-behavior: contain; padding: 1.2rem; }
+.guide-search, .guide-category { display: grid; gap: .3rem; margin-bottom: .75rem; font-size: .8rem; font-weight: 700; }
+.guide-search input, .guide-category select { width: 100%; min-width: 0; box-sizing: border-box; border: 1px solid #9cae9f; border-radius: .25rem; padding: .6rem; color: #223c42; background: #fffcf4; }
+.guide-chapters { max-height: 10rem; overflow-y: auto; display: grid; margin-bottom: 1.5rem; border-bottom: 1px solid #bdc9bc; }
+.guide-chapters button, .learn-index nav a { display: block; padding: .55rem .65rem; text-align: left; font-size: .85rem; border: 0; background: transparent; border-radius: .2rem; color: #223c42; text-decoration: none; }
+.guide-chapters [aria-current], .learn-index [aria-current] { background: #dae5d8; font-weight: 700; }
+.guide-content { min-width: 0; line-height: 1.7; font-size: .94rem; }
+.guide-content h2 { font-family: Georgia, serif; font-size: clamp(1.65rem, 3vw, 2.6rem); line-height: 1.2; margin: .5rem 0; }
+.guide-content h3 { font-size: 1rem; margin: 1.6rem 0 .4rem; }
+.guide-content p { margin: .5rem 0 .9rem; overflow-wrap: anywhere; }
+.guide-eyebrow { text-transform: uppercase; letter-spacing: .15em; font-size: .7rem; font-weight: 700; color: #57736a; }
+.guide-lead { font-size: 1.03rem; color: #526d65; }
+.guide-art { margin: 1.25rem 0; border: 1px solid #d4d9c9; border-radius: .35rem; overflow: hidden; }
+.guide-art svg { display: block; width: 100%; height: auto; }
+.guide-art text { font: 12px system-ui, sans-serif; fill: #223c42; }
+.guide-art figcaption { padding: .6rem .8rem; font-size: .75rem; line-height: 1.4; background: #f0e6d2; }
+.guide-footnote { color: #526d65; font-size: .75rem; }
+.guide-full-link { display: inline-block; margin-top: 1.5rem; color: #176d72; }
+.learn-page { max-width: 1200px; margin: 0 auto; padding: 0 2rem 4rem; color: #223c42; }
+.learn-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.5rem 0; border-bottom: 1px solid #bdc9bc; }
+.learn-header > a { font: 700 1.6rem Georgia, serif; text-decoration: none; color: #223c42; }
+.learn-header nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+.learn-header nav a, .learn-public-entry a { color: #176d72; }
+.learn-intro { margin: 3rem 0; max-width: 650px; }
+.learn-intro h1 { font: 2.6rem/1.2 Georgia, serif; }
+.learn-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 3rem; align-items: start; }
+.learn-index { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; padding-right: .75rem; }
+.learn-index h2 { margin: 1.2rem 0 .4rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; }
+.learn-public-entry { padding: .7rem 1.5rem; text-align: right; background: #f0e6d2; }
+.guide-checklist-toggle { margin: .5rem 1.5rem; font-size: .8rem; }
+.guide-checklist { margin: .75rem 1.5rem; max-width: 650px; border: 1px solid #bdc9bc; background: #faf5e9; }
+.guide-checklist h2 { font-size: 1rem; margin: 0; }
+.guide-checklist p, .guide-checklist ol { margin: .7rem 1.2rem; font-size: .8rem; }
+.guide-checklist ol { padding-left: 1.2rem; }
+.guide-checklist li { padding: .3rem 0; }
+.guide-checklist li label { display: inline-flex; align-items: center; gap: .5rem; margin-right: .5rem; }
+.guide-checklist li button { padding: .2rem .5rem; }
+@media (max-width: 700px) { .learn-page { padding: 0 1rem 2rem; } .learn-layout { display: block; } .learn-index { position: static; max-height: 22rem; margin-bottom: 2rem; } .learn-intro { margin: 2rem 0; } .learn-header { flex-wrap: wrap; } }
+
+.guide-component-option { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem; align-items: center; }
+.component-options .guide-component-option > button { display: flex; align-items: center; gap: .65rem; text-align: left; padding: .6rem; width: 100%; }
+.component-options .guide-component-option > button > span:last-child { min-width: 0; }
+.component-options .guide-component-option > button small { display: block; font-size: .68rem; color: #68776a; }
+.component-options .guide-component-option > button[aria-pressed=true] { background: #dae5d8; }
+
+.guide-heading { display: flex; align-items: center; gap: .25rem; }
+.component-options .guide-help-button { width: 2rem; height: 2rem; padding: 0; display: grid; place-items: center; }
