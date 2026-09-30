@@ -6,6 +6,8 @@ import '../gameplay/level_screen.dart';
 import '../gameplay/level_menu.dart';
 import '../gameplay/world/level_checkpoint.dart';
 import '../gameplay/glowworm/glowworm_page.dart';
+import '../gameplay/alpine/alpine_controller.dart';
+import '../gameplay/alpine/alpine_page.dart';
 import '../presentation/paper_palette.dart';
 import 'campaign_controller.dart';
 import 'campaign_library.dart';
@@ -636,10 +638,66 @@ class _CampaignPlayPage extends StatefulWidget {
 
 class _CampaignPlayPageState extends State<_CampaignPlayPage> {
   bool _opening = false;
+  AlpineController? _alpine;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.level.alpine case final stage?) {
+      _alpine = AlpineController(
+        stage: stage,
+        checkpoint: widget.checkpoint,
+        saveCheckpoint: (checkpoint) =>
+            widget.controller.saveCheckpoint(widget.level, checkpoint),
+        onCompleted: (run) => widget.controller.complete(widget.level, run),
+      );
+    }
+  }
+
+  Widget _completionDetails(BuildContext context) {
+    final next = widget.controller.library!.next(widget.level);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        CampaignSaveStatus(controller: widget.controller),
+        if (next != null)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: FilledButton(
+              onPressed: _opening || !widget.controller.canPlay(next)
+                  ? null
+                  : () async {
+                      setState(() => _opening = true);
+                      try {
+                        await openOfficialLevel(
+                          context,
+                          widget.controller,
+                          next,
+                          replace: true,
+                        );
+                      } finally {
+                        if (mounted) setState(() => _opening = false);
+                      }
+                    },
+              child: Text('Next · ${next.title}'),
+            ),
+          ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: widget.controller,
     builder: (context, _) {
+      if (_alpine case final controller?) {
+        return AlpinePage(
+          controller: controller,
+          title: widget.level.title,
+          exitLabel: 'Return to journey',
+          completionDetails: _completionDetails(context),
+        );
+      }
       if (widget.level.sectioned case final stage?) {
         return GlowwormPage(
           stage: stage,
@@ -647,9 +705,9 @@ class _CampaignPlayPageState extends State<_CampaignPlayPage> {
           saveCheckpoint: (checkpoint) =>
               widget.controller.saveCheckpoint(widget.level, checkpoint),
           onCompleted: (run) => widget.controller.complete(widget.level, run),
+          completionDetails: _completionDetails(context),
         );
       }
-      final next = widget.controller.library!.next(widget.level);
       return LevelScreen.v2(
         key: ValueKey(widget.level.id),
         document: widget.level.document,
@@ -660,34 +718,7 @@ class _CampaignPlayPageState extends State<_CampaignPlayPage> {
         instructions: widget.level.briefing,
         exitLabel: 'Return to journey',
         onCompleted: (run) => widget.controller.complete(widget.level, run),
-        completionDetails: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            CampaignSaveStatus(controller: widget.controller),
-            if (next != null)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                child: FilledButton(
-                  onPressed: _opening || !widget.controller.canPlay(next)
-                      ? null
-                      : () async {
-                          setState(() => _opening = true);
-                          try {
-                            await openOfficialLevel(
-                              context,
-                              widget.controller,
-                              next,
-                              replace: true,
-                            );
-                          } finally {
-                            if (mounted) setState(() => _opening = false);
-                          }
-                        },
-                  child: Text('Next · ${next.title}'),
-                ),
-              ),
-          ],
-        ),
+        completionDetails: _completionDetails(context),
       );
     },
   );

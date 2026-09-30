@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'dart:ui' show ViewFocusEvent, ViewFocusState;
+import 'dart:ui' show ViewFocusEvent, ViewFocusState, FrameTiming;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -30,9 +30,14 @@ class AlpinePage extends StatefulWidget {
     super.key,
     required this.controller,
     this.diagnostics = false,
+    this.title = 'Alpine Ascent',
+    this.exitLabel = 'Leave level',
+    this.completionDetails,
   });
   final AlpineController controller;
   final bool diagnostics;
+  final String title, exitLabel;
+  final Widget? completionDetails;
   @override
   State<AlpinePage> createState() => _AlpinePageState();
 }
@@ -50,6 +55,56 @@ class _AlpinePageState extends State<AlpinePage>
   double accumulator = 0, authorTilt = 0, authorRotation = 0, climbToggle = 0;
   bool authorVoice = false, leaving = false, actionBusy = false;
   int pulse = 0, sequence = 0, lastUi = 0;
+  int frameCount = 0, overBudget = 0;
+  final buildMs = <double>[], rasterMs = <double>[];
+  void _timings(List<FrameTiming> frames) {
+    if (controller.run.paused || controller.busy) return;
+    for (final frame in frames) {
+      final build = frame.buildDuration.inMicroseconds / 1000;
+      final raster = frame.rasterDuration.inMicroseconds / 1000;
+      frameCount++;
+      if (build > 16.67 || raster > 16.67) overBudget++;
+      buildMs.add(build);
+      rasterMs.add(raster);
+      if (buildMs.length > 3600) {
+        buildMs.removeAt(0);
+        rasterMs.removeAt(0);
+      }
+    }
+  }
+
+  double _p95(List<double> values) {
+    if (values.isEmpty) return 0;
+    final sorted = [...values]..sort();
+    return sorted[((sorted.length - 1) * .95).round()];
+  }
+
+  Future<void> _copyReport() async {
+    final r = controller.run;
+    final bytes =
+        controller.assets?.images.values.fold<int>(
+          0,
+          (sum, image) => sum + image.width * image.height * 4,
+        ) ??
+        0;
+    await Clipboard.setData(
+      ClipboardData(
+        text:
+            'Alpine revision 5 | ${r.stage.contentHash}\n'
+            'Build: ${kProfileMode
+                ? "profile"
+                : kReleaseMode
+                ? "release"
+                : "debug"}; input: ${controller.capture.author ? "AUTHOR" : "NATIVE"}\n'
+            'Section: ${r.section.zone}; ticks: ${r.ticks}; deaths: ${r.deaths}\n'
+            'Decoded source RGBA: ${(bytes / 1048576).toStringAsFixed(1)} MiB; landscape: ${((controller.landscape?.rgbaBytes ?? 0) / 1048576).toStringAsFixed(1)} MiB (not process RSS)\n'
+            'Active-play frames: $frameCount; over 16.67ms: $overBudget; last ${buildMs.length} build p95=${_p95(buildMs).toStringAsFixed(2)}ms; raster p95=${_p95(rasterMs).toStringAsFixed(2)}ms\n'
+            'Capture: ${controller.capture.status}; audio: ${controller.capture.audioDiagnostic ?? "none"}\n'
+            'Device/OS, input feel and visual acceptance: MANUAL EVIDENCE REQUIRED',
+      ),
+    );
+  }
+
   _Menu menu = _Menu.pause;
   double get climbIntent {
     if (climbPointers.isNotEmpty) return climbPointers.values.last;
@@ -68,6 +123,9 @@ class _AlpinePageState extends State<AlpinePage>
     super.initState();
     controller.addListener(_changed);
     WidgetsBinding.instance.addObserver(this);
+    if (widget.diagnostics) {
+      SchedulerBinding.instance.addTimingsCallback(_timings);
+    }
     unawaited(controller.initialize());
     ticker = createTicker(_tick)..start();
   }
@@ -334,19 +392,21 @@ class _AlpinePageState extends State<AlpinePage>
           child: Stack(
             fit: StackFit.expand,
             children: [
-              if (controller.assets case final assets?)
+              if (controller.artReady && controller.assets != null)
                 RepaintBoundary(
                   child: CustomPaint(
                     painter: AlpineScene(
-                      assets: assets,
+                      assets: controller.assets!,
+                      landscape: controller.landscape,
                       world: r.world,
                       run: r,
                       reducedMotion: p.reducedMotion,
+                      devicePixelRatio: MediaQuery.devicePixelRatioOf(context),
                       repaint: paintTick,
                     ),
                   ),
                 ),
-              if (controller.assets == null)
+              if (!controller.artReady)
                 const Center(child: CircularProgressIndicator()),
               SafeArea(
                 child: Stack(
@@ -357,7 +417,7 @@ class _AlpinePageState extends State<AlpinePage>
                       left: 12,
                       right: 12,
                       child: LevelHud(
-                        title: 'Alpine Ascent · ${r.section.label}',
+                        title: '${widget.title} · ${r.section.label}',
                         attempts: r.attempts,
                         paused: r.paused,
                         textColor: PaperPalette.paper,
@@ -551,6 +611,8 @@ class _AlpinePageState extends State<AlpinePage>
               if (controller.saveError case final text?)
                 Text(text, style: const TextStyle(color: PaperPalette.danger)),
               if (menu == _Menu.pause) ...[
+                if (r.completed && widget.completionDetails != null)
+                  widget.completionDetails!,
                 Text(
                   r.completed
                       ? '${r.attempts} attempts · ${r.elapsedSeconds.toStringAsFixed(1)} seconds'
@@ -600,12 +662,18 @@ class _AlpinePageState extends State<AlpinePage>
                       ? null
                       : () => setState(() => menu = _Menu.leave),
                   icon: const Icon(Icons.arrow_back),
-                  label: const Text('Leave level'),
+                  label: Text(widget.exitLabel),
                 ),
                 if (r.cinematic && r.sceneSeconds >= 3)
                   OutlinedButton(
                     onPressed: busy ? null : controller.skip,
                     child: const Text('Skip scene'),
+                  ),
+                if (widget.diagnostics && !kReleaseMode)
+                  OutlinedButton.icon(
+                    onPressed: _copyReport,
+                    icon: const Icon(Icons.copy),
+                    label: const Text('Copy diagnostic report'),
                   ),
                 if (widget.diagnostics && !kReleaseMode)
                   DropdownButton<int>(
@@ -690,7 +758,7 @@ class _AlpinePageState extends State<AlpinePage>
                   child: Text(
                     controller.saveError != null
                         ? 'Retry saving checkpoint'
-                        : 'Save and leave',
+                        : 'Leave level',
                   ),
                 ),
                 if (controller.saveError != null)
@@ -720,6 +788,9 @@ class _AlpinePageState extends State<AlpinePage>
 
   @override
   void dispose() {
+    if (widget.diagnostics) {
+      SchedulerBinding.instance.removeTimingsCallback(_timings);
+    }
     ticker.dispose();
     WidgetsBinding.instance.removeObserver(this);
     controller.removeListener(_changed);

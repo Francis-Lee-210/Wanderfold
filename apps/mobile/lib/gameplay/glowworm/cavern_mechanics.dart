@@ -218,6 +218,7 @@ class CavernMechanics {
     for (final e in of(ComponentKind.crumblingLedge)) {
       final box = cavernBounds(e);
       final supported =
+          player.grounded &&
           feet >= box.top - 1 &&
           feet <= box.top + 2 &&
           body.right > box.left &&

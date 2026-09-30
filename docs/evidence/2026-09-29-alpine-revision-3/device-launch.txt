@@ -1,4 +1,0 @@
-Xcode build done.                                           21.5s
-Installing and launching...
-[IMPORTANT:flutter/shell/platform/darwin/graphics/FlutterDarwinContextMetalImpeller.mm(45)] Using the Impeller rendering backend (Metal).
-Installing and launching...                                         9.4s

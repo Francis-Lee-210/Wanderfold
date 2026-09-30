@@ -6,6 +6,7 @@ import '../gameplay/run_completion.dart';
 import '../gameplay/world/level_checkpoint.dart';
 import '../gameplay/world/level_simulation.dart';
 import '../gameplay/glowworm/sectioned_run.dart';
+import '../gameplay/alpine/alpine_run.dart';
 import 'campaign_library.dart';
 import 'campaign_progress.dart';
 import 'campaign_storage.dart';
@@ -56,7 +57,9 @@ class CampaignController extends ChangeNotifier {
       for (final entry in progress.resumes.entries.toList()) {
         try {
           final level = library!.byId(entry.key);
-          if (level.sectioned case final stage?) {
+          if (level.alpine case final stage?) {
+            AlpineRun.validateSaved(stage, entry.value);
+          } else if (level.sectioned case final stage?) {
             SectionedRun.validateSaved(stage, entry.value);
           } else {
             LevelSimulation.fromV2(level.document)

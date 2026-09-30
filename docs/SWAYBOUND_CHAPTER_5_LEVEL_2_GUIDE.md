@@ -1,6 +1,8 @@
 # Swaybound 5-2 雪山攀登制作指南 / Alpine Ascent Production Guide
 
-> **状态 / Status:** 第 3 步已交付独立测试版本：正式资产、六区路线、新机制、两段演出和编辑器主题已实现。自动检查与实际渲染证据见 [制作记录](ALPINE_PRODUCTION_WORKLOG.md)，入口见 [测试交接](ALPINE_PLAYTEST.md)。等待用户真机测试与修改；尚未接入第五章。 / Step 3 is delivered as an isolated inspection build with production assets, six regions, mechanics, both scenes and editor themes. See the worklog and playtest handoff for evidence and entry points. User device testing/revisions and Chapter 5 integration remain pending.
+> **当前范围修订 / Current scope amendment (2026-09-30):** 本轮已获授权接入第五章；第 6.6 节旧雪崩方案由大雪球坠落替代。碎裂石采用少量连续 2–3 块组合。本文早期集成时序和雪崩描述以末尾当前实现说明为准。 / Chapter 5 integration is now authorized. Falling snowballs supersede the avalanche design, with short 2–3-stone crumble runs. The current implementation note below supersedes earlier integration timing and avalanche descriptions.
+
+> **状态 / Status:** 第 3 步已交付独立测试版本：正式资产、六区路线、新机制、两段演出和编辑器主题已实现。自动检查与实际渲染证据见 [制作记录](ALPINE_PLAYTEST.md)，入口见 [测试交接](ALPINE_PLAYTEST.md)。等待用户真机测试与修改；尚未接入第五章。 / Step 3 is delivered as an isolated inspection build with production assets, six regions, mechanics, both scenes and editor themes. See the worklog and playtest handoff for evidence and entry points. User device testing/revisions and Chapter 5 integration remain pending.
 >
 > **日期 / Date:** 2026-09-29 · v2 production handoff
 >
@@ -31,7 +33,7 @@
 
 **English:** Keep both languages until this stage's acceptance. Do not inherit 5-1's checkmarks, test counts, timings or device approval as 5-2 evidence. Issue #55 and its comments were read at production kickoff. The later user instruction requires isolated testing before chapter integration; the remote Issue was not changed. Historical V1-only/TBD-art MVP scope does not describe this later stage.
 
-**第二轮真机反馈修订 / Second device-feedback revision:** 岩台后方补上相连的山体，峭壁使用不同山峰与突出岩块；营地两人分别使用四相行走循环；落石从崖壁裂隙脱落，暴风雪改为向上攀登时持续发声抵抗下滑；5-2 直接共用 5-1 的水粉光桥绘制，只替换为岩石桥面；日出取景上移、主角位于左下，增加扑翼飞过的鸟群。 / Attached mountain roots, varied crags and natural holds, separate four-phase camp walks, cliff-shed rockfall, upward storm climbing with voice resistance, the actual shared 5-1 prism renderer with a rock deck, and higher sunrise framing with a bottom-left hero and animated birds are implemented. See [revision 2 evidence](evidence/2026-09-29-alpine-revision-2/README.md); device acceptance remains pending.
+**第二轮真机反馈修订 / Second device-feedback revision:** 岩台后方补上相连的山体，峭壁使用不同山峰与突出岩块；营地两人分别使用四相行走循环；落石从崖壁裂隙脱落，暴风雪改为向上攀登时持续发声抵抗下滑；5-2 直接共用 5-1 的水粉光桥绘制，只替换为岩石桥面；日出取景上移、主角位于左下，增加扑翼飞过的鸟群。 / Attached mountain roots, varied crags and natural holds, separate four-phase camp walks, cliff-shed rockfall, upward storm climbing with voice resistance, the actual shared 5-1 prism renderer with a rock deck, and higher sunrise framing with a bottom-left hero and animated birds are implemented. Historical evidence was removed at the user's request.
 
 ### 1.2 两处工作解释 / Two working interpretations
 
@@ -46,6 +48,8 @@
 | 2 · 概念美术 / Concepts | 生成可比较的场景、同一主角的登山装束、NPC、地形与机制概念。 / Generate comparable scenes, alpine hero adaptations, NPC, terrain and mechanics. | 用户选图、提出调整，记录风格与角色基线。 / User selects and refines the art baseline. | 已完成；当前方向全部选定，基线已冻结 / Complete; all current directions selected and baseline frozen |
 | 3 · 完整制作 / Full production | 按已选方向制作全部正式资产与完整可玩 5-2，包含新机制、演出、音景、保存与检查。 / Produce all assets and the complete stage, including mechanics, scenes, audio, persistence and checks. | 选图和核心需求清楚后连续推进；只对实质设计变更补充决定。 / Proceed continuously after selection; ask only about material design changes. | 已实现，见测试交接；等待用户验收 / Implemented; see handoff, awaiting user acceptance |
 | 4 · 整关测试与优化 / Whole-stage iteration | 交付完整版本，复现反馈、修复并回归，保留版本与证据。 / Deliver the full build, reproduce feedback, fix and retest with evidence. | 用户试玩完整路线与两段演出，最终接受明确版本。 / User tests the route and both scenes, then accepts a specific build. | 等待用户测试与反馈 / Awaiting user testing and feedback |
+
+**最新提交约束 / Current commit constraint:** 本轮优化完成后不 commit；用户完成所有优化后一起提交。 / Keep revision 5 uncommitted; the user will consolidate the optimizations later.
 
 **中文：** 高风险验证是第 3 步的内部工作：先验证持续声音与风雪、真实竖向路线、攀爬与安全绳，再铺开全部资产和地图。不为每个普通原型新增用户签字关口；也不把只含开头的演示当作整关交付。当前已交付 guide、概念图册与独立整关测试版本。遵循用户授权，只保留少量已检查的本地里程碑提交；不 push、PR、merge 或写入 Issue。用户验收前不接入第五章。
 
@@ -442,7 +446,6 @@ apps/mobile/assets/art/alpine/
 apps/web/public/art/alpine/
 apps/mobile/assets/levels/alpine-ascent.stage.json
 apps/mobile/lib/alpine_main.dart
-docs/evidence/2026-09-29-alpine/
 ```
 
 **中文：** 每项资产记录语义 ID、版本、用途/状态、参考图角色、工具与已知模型、日期、完整提示词、原始输出、后处理、来源许可、像素/逻辑尺寸、锚点、透明/发光层、导出校验和使用范围。模型未报告就写未提供，不猜测。原图、概念与正式导出分离，只有本关所需资源随运行加载；保留 5-1 已选资产及记录。
@@ -490,7 +493,7 @@ docs/evidence/2026-09-29-alpine/
 
 ### 12.2 实现阶段命令 / Commands for implementation
 
-**中文：** 第 3 步已运行下列检查，精确工具链、结果与未验证项见 [制作记录](ALPINE_PRODUCTION_WORKLOG.md)。本地 SDK 位于 `/Users/rione1/flutter`，需设置 `SWAYBOUND_FLUTTER_SDK`；Node 配置同记录。真机启动由用户执行。
+**中文：** 第 3 步已运行下列检查，精确工具链、结果与未验证项见 [制作记录](ALPINE_PLAYTEST.md)。本地 SDK 位于 `/Users/rione1/flutter`，需设置 `SWAYBOUND_FLUTTER_SDK`；Node 配置同记录。真机启动由用户执行。
 
 **English:** These checks were run for production; the worklog records exact toolchain overrides, results and omissions. Device launch remains with the user.
 
@@ -573,6 +576,6 @@ bash scripts/flutter-tool.sh build ios --profile --no-codesign --no-pub --target
 - [领域术语 / Domain language](../CONTEXT.md) · [贡献规范 / Contribution rules](../CONTRIBUTING.md) · [维护说明 / Maintenance](FOUNDATION_MAINTENANCE_NOTES.md)：术语、版本、生成物与验证要求。 / Terminology, versioning, generated files and verification.
 - [洞穴机制 / Cave mechanics](../apps/mobile/lib/gameplay/glowworm/cavern_mechanics.dart) · [声音特征 / Sound features](../apps/mobile/lib/gameplay/glowworm/cavern_sound_features.dart) · [分区生命周期 / Section lifecycle](../apps/mobile/lib/gameplay/glowworm/sectioned_run.dart)：复用的输入与生命周期基础；新增行为见 [Alpine mechanics](../apps/mobile/lib/gameplay/alpine/alpine_mechanics.dart)。 / Reused input/lifecycle foundations; see Alpine mechanics for the implemented extension.
 
-**本轮状态 / This revision:** 选图基线保持冻结。已生成并导出 17 张正式母图、58 个命名帧和 3 段原创音景；六区完整路线、营地/登顶演出、保存与编辑器主题已实现。自动检查、实际画面和未验证项见 [制作记录](ALPINE_PRODUCTION_WORKLOG.md)。现在进入用户测试与优化，最终美术一致性、真机输入和性能仍待验收；用户接受后再接入第五章。 / The selected art baseline stays frozen. Production includes 17 masters, 58 named frames, three original sound beds, six regions, camp/summit scenes, recovery and reusable editor themes. See the worklog for automated/visual evidence and omissions. User testing and revision now follow; final aesthetic fidelity, native input and performance remain acceptance work. Chapter integration follows user sign-off.
+**当前实现 / Current implementation:** 用户已接受当前美术方向并授权接入第 5 章。5-2 使用正式入口、既有纸质 UI、战役检查点和完成记录，5-1 完成后解锁。雨山、初雪、上山区域各有一组两块及一组三块连续碎裂石，保留桥头、检查点和雪坡的稳定支撑。雪崩被带预警、明确碰撞和安全间隙的大雪球坠落替换。峭壁及营地/日出保持当前设计。 / The user accepted the current art direction and authorized Chapter 5 integration. Stage 5-2 follows 5-1 with normal paper UI and campaign persistence. Rain, snowline and upper ascent each contain a two-stone and a three-stone crumble run; bridge stations, checkpoints and the wind slope retain stable support. Discrete falling snowballs replace the avalanche front. Cliff, camp and sunrise staging remain.
 
-**首次试玩修订 / First playtest revision:** 营地先挥手、接近后握手，校正动作脚底与向右行走；峭壁改为三座高峰、左右跨峰跳跃与十二枚固定钉，保留出发峰的绳索保护并支持 Up 回收；普通路面混合硬岩和单向岩台；恢复光桥对准视觉，落石从岩缘出发、雪崩使用连续雪雾；日出缩短至 22 秒并补齐面向右侧的坐下、指日和完整太阳画面。 / The revision adds a greeting before the proximity-triggered handshake, corrected scene grounding and rightward walking; three peaks with alternating lateral jumps, twelve pitons and retained departure ropes with Up recovery; one-way rock shelves alongside solid rock; shared prism aiming, shelf-edge rock sources and continuous avalanche powder; and a 22-second sunrise with right-facing sit/point/rest poses and a full-sun plate. See [revision evidence](evidence/2026-09-29-alpine-revision-1/README.md).
+**美术与清理 / Artwork and cleanup:** 保留最终运行资产、48 段专用边缘与 6 张山腹原图、必要合成输入、生成提示和概念图；删除未使用试验及历轮 5-2 evidence。前景继续采用原始水粉素材、认可的双峰轮廓和离线分块。用户确认本轮后再制作最终 evidence；保持未提交。 / Retain active assets, 48 selected rims, six interior originals, required composition inputs, prompts and concepts. Remove unused experiments and historical 5-2 evidence. Native gouache materials, accepted dual-peak silhouettes and offline row export remain. Final evidence follows user confirmation; changes remain uncommitted.

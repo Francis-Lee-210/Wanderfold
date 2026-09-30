@@ -8,7 +8,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/gameplay/alpine/alpine_page.dart';
 import 'package:journalocracy_mobile/gameplay/alpine/alpine_controller.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/cavern_capture.dart';
-import 'package:journalocracy_mobile/gameplay/glowworm/gouache_assets.dart';
 import 'package:journalocracy_mobile/gameplay/level_hud.dart';
 import 'package:journalocracy_mobile/preferences/player_preferences.dart';
 
@@ -37,11 +36,9 @@ void main() {
         music: false,
         soundEffects: false,
       );
-      c.assets = await tester.runAsync(
-        () => GouacheAssets.load(root: 'assets/art/alpine'),
-      );
       final section = size.width == 844 ? 4 : 3;
       c.run.inspectSection(section);
+      await tester.runAsync(c.initialize);
       c.run.world.placeAtSafeSupport(
         x: section == 4 ? 304 : 592,
         feet: section == 4 ? 1856 : 832,

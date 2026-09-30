@@ -1,5 +1,0 @@
-00:00 +0: loading /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/alpine/horizontal_example_test.dart
-00:00 +0: (setUpAll)
-00:00 +0: horizontal examples cross both bridges with ordinary movement
-00:00 +1: (tearDownAll)
-00:00 +1: All tests passed!

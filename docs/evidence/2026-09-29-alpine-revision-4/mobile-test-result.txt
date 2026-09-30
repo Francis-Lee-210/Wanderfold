@@ -1,4 +1,0 @@
-00:51 +864 ~2: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/campaign/campaign_widget_test.dart: renumbered chapter two cards, guides and games share a title without changing map identity
-00:51 +865 ~2: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/campaign/campaign_widget_test.dart: small landscape supports briefing, explicit reset cancellation and visible save failure
-00:51 +866 ~2: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/campaign/campaign_widget_test.dart: (tearDownAll)
-00:51 +866 ~2: All tests passed!

@@ -57,6 +57,10 @@ blob-report/
 /output/playwright/
 /output/paper-runtime-qa/
 
+# Alpine offline bake intermediates; final source rows and originals stay tracked.
+/art/alpine-ascent/painted-edges-v1/baked/
+/art/alpine-ascent/painted-edges-v1/guides/
+
 # Flutter and Dart generated output and caches
 .dart_tool/
 .packages

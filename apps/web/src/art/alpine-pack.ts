@@ -48,7 +48,7 @@ export function drawAlpineTerrain(ctx: CanvasRenderingContext2D, level: LevelDoc
   drawGouacheTerrain(ctx,level,alpineMaterial(level),view,art)
   const snow=pack?.terrainThemes['snow-slope'];if(snow)alpineSnowSlopes(ctx,level,view,(c,v)=>drawGouacheFill(c,snow,v,art))
 }
-export function alpineEntity(ctx: CanvasRenderingContext2D, e: LevelEntity, state?: MechanismState, alpine?: DesktopState['alpine'], rainy = false): boolean {
+export function alpineEntity(ctx: CanvasRenderingContext2D, e: LevelEntity, state?: MechanismState, alpine?: DesktopState['alpine'], rainy = false, crackFraction = 0): boolean {
   const x=e.x*32,y=e.y*32,w=e.width*32,h=e.height*32
   const draw: typeof alpineSprite = (ctx, id, ...rect) => alpineSprite(ctx, rainy && ['bridge','mirror','receiver','rock','piton','lantern'].includes(id) ? `rain-${id}` : id, ...rect)
   switch(e.kind) {
@@ -68,11 +68,13 @@ export function alpineEntity(ctx: CanvasRenderingContext2D, e: LevelEntity, stat
       ctx.strokeStyle='#f1d9ab';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-18,y+22);ctx.lineTo(x-18+Math.cos(angle)*(w+35),y+22+Math.sin(angle)*(w+35));ctx.stroke()
       if(state){ctx.font='600 11px sans-serif';ctx.textAlign='center';ctx.fillStyle='#f3eddc';ctx.fillText(state.active?'CROSS':state.inputValue===null?'Stand on the gold mark':`ALIGN · ${Math.round(state.progress*100)}%`,x-76,y-18)}
       const progress=state?.foldProgress??.4
-      if(progress>0){ctx.save();ctx.beginPath();ctx.rect(x,y+h-35,w*progress,18);ctx.clip();draw(ctx,rainy?'rain-flat':'snow-flat',x,y+h-35,w,22);ctx.restore()}
+      if(progress>0){ctx.save();ctx.beginPath();ctx.rect(x,y+h-35,w*progress,18);ctx.clip();draw(ctx,rainy?'rain-rock-flat':'snow-rock-flat',x,y+h-35,w,22);ctx.restore()}
       if(e.activation){ctx.fillStyle='#e4c58c';ctx.fillRect(e.activation.x*32,(e.activation.y+e.activation.height)*32-3,e.activation.width*32,3)}
       return true
     }
-    case 'crumblingLedge': draw(ctx,'rock-fill',x,y,w,24);ctx.fillStyle='#e8e7df';ctx.fillRect(x,y,w,3);return true
+    case 'crumblingLedge':
+      if(crackFraction<1)draw(ctx,`${rainy?'rain':'snow'}-crumble-${Math.min(5,Math.floor(Math.max(0,crackFraction)*6))}`,x-8,y-14,w+16,88)
+      return true
     case 'piton':
       ctx.save();ctx.globalAlpha=alpine?.confirmed.includes(e.id)?1:.65;draw(ctx,'piton',x+7,y+5,20,27);ctx.restore();return true
     case 'climbWall':

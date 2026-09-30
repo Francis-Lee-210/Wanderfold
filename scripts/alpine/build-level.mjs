@@ -56,7 +56,10 @@ function ascent(zone) {
       }
       continue;
     }
-    ledge(...p);
+    // Keep bridge stations and rest lanterns stable; two short valley runs
+    // reuse the existing dissolving rock shelves without moving the route.
+    const [x,y,w=3,rest=false] = p;
+    ledge(x,y,w,rest,[48,46,44,28,26].includes(y));
   }
   entity('playerSpawn', 'spawn', 3, 59);
   entity('goal', 'exit', 22, 5);
@@ -119,10 +122,10 @@ function scenic(zone) {
 }
 const maps = [ascent('foothills'), ascent('snowline'), scenic('camp'), ascent('upper'), cliff(), scenic('summit')];
 const copy = [
-  ['foothills','Rain on the foothills','Climb the wet stone steps. Pebbles warn of falling rock; wait beneath a ledge.'],
+  ['foothills','Rain on the foothills','Keep moving across cracking stones. Pebbles warn of falling rock; wait on a stable ledge before crossing.'],
   ['snowline','The first snow','Use a short sound to light your torch. Rotate the mirror until the beam meets its receiver; hold to form the light bridge.'],
   ['camp','A warm welcome','Approach the mountaineer and share a moment of shelter.'],
-  ['upper','Above the shelter','Wait for the avalanche to clear. Walk uphill on the snow slope and sustain your voice against the wind. Brief breathing pauses are safe.'],
+  ['upper','Above the shelter','Wait for the large snowball to fall, then cross. Keep moving across cracking stones. On the snow slope, sustain your voice against the wind; brief breathing pauses are safe.'],
   ['cliff','A thread of safety','Climb and clip in with a short sound. Jump right, then left between peaks. If the rope catches you, hold Up to return to the wall.'],
   ['summit','First light','Walk to the summit and watch the morning arrive.'],
 ];
@@ -132,10 +135,27 @@ const sections = maps.map((m, i) => {
   output(`apps/mobile/assets/levels/${file}`, m.d);
   return { id: `alpine-${zone}`, zone, label, hint, asset: `assets/levels/${file}`, sha256: hash(m.d), scenic: zone === 'camp' || zone === 'summit' };
 });
-output('apps/mobile/assets/levels/alpine-ascent.stage.json', { schemaVersion: 1, id: 'alpine-ascent',
-  rulesVersion: 'swaybound-1/alpine-1', assetPackId: 'alpine-gouache-v1', sections });
+const stage = { schemaVersion: 1, id: 'alpine-ascent',
+  rulesVersion: 'swaybound-1/alpine-1', assetPackId: 'alpine-gouache-v1', sections };
+output('apps/mobile/assets/levels/alpine-ascent.stage.json', stage);
 output('art/alpine-ascent/production/route-anchors.json', Object.fromEntries(maps.map((m,i) => [copy[i][0], m.route])));
-console.log(`${check ? 'Checked' : 'Built'} six bounded alpine regions; campaign registration unchanged.`);
+const campaignPath = new URL('apps/mobile/assets/levels/campaign.json', root);
+const campaign = JSON.parse(readFileSync(campaignPath));
+const entry = { id: stage.id, chapter: 5, number: 2, kind: 'story',
+  asset: 'alpine-ascent.stage.json', title: 'Alpine Ascent', contentHash: hash(stage),
+  summary: 'Climb rain-worn twin peaks, share tea at a mountain camp, and reach the sunrise.',
+  briefing: [
+    'Climb through rain, first snow, a sheltered camp, the upper mountain, a protected cliff and the summit. Lanterns save your latest safe rest.',
+    'Move promptly over consecutive cracking stones. Wait on stable ground for loose rocks and large snowballs to fall, then cross during the clear interval.',
+    'Tilt to lower timber bridges; rotate to align light bridges. Short sounds light your torch. Sustain your voice only on the exposed snow slope to resist the wind.',
+    'Use Up/Down on climbable walls. A short sound beside a piton secures a safety rope; jump right, then left between peaks. Reach the summit and watch the sunrise to finish.',
+  ] };
+const index = campaign.levels.findIndex(level => level.id === stage.id);
+if (index < 0) campaign.levels.push(entry); else campaign.levels[index] = entry;
+const campaignText = JSON.stringify(campaign, null, 2) + '\n';
+if (check) { if (readFileSync(campaignPath, 'utf8') !== campaignText) throw Error('Stale Alpine campaign entry'); }
+else writeFileSync(campaignPath, campaignText);
+console.log(`${check ? 'Checked' : 'Built'} six bounded alpine regions and Chapter 5-2.`);
 
 // A separate horizontal material example, never the official ascent geometry.
 for(const theme of ['rain','snow']) {

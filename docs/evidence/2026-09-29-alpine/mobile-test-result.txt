@@ -1,7 +1,0 @@
-Command: ALPINE_CAPTURE_DIR=/tmp/alpine-qa SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub
-
-00:44 +856 ~1: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/campaign/campaign_widget_test.dart: renumbered chapter two cards, guides and games share a title without changing map identity
-00:44 +857 ~1: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/campaign/campaign_widget_test.dart: renumbered chapter two cards, guides and games share a title without changing map identity
-00:44 +858 ~1: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/campaign/campaign_widget_test.dart: small landscape supports briefing, explicit reset cancellation and visible save failure
-00:44 +859 ~1: /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/test/campaign/campaign_widget_test.dart: (tearDownAll)
-00:44 +859 ~1: All tests passed!

@@ -7,12 +7,14 @@ import '../../levels/component_catalogue.dart';
 import '../../levels/level_document_v2.dart';
 import '../glowworm/gouache_assets.dart';
 import '../glowworm/gouache_terrain.dart';
+import '../glowworm/terrain_layout.dart';
 import '../world/level_simulation.dart';
 import '../flame/paper_mechanisms.dart';
 import '../flame/paper_decorations.dart';
 import '../glowworm/gouache_prism_bridge.dart';
 import 'alpine_mechanics.dart';
 import 'alpine_landscape.dart';
+import 'alpine_landscape_cache.dart';
 import 'alpine_run.dart';
 
 /// Ordinary snapshots share materials and mechanisms. The official run alone
@@ -22,13 +24,21 @@ class AlpineScene extends CustomPainter {
     required this.assets,
     required this.world,
     this.run,
+    this.landscape,
     this.reducedMotion = false,
-    super.repaint,
-  });
+    this.devicePixelRatio = 1,
+    this.cameraTopForInspection,
+    Listenable? repaint,
+  }) : super(repaint: Listenable.merge([repaint, landscape]));
   final GouacheAssets assets;
   final LevelSimulation world;
   final AlpineRun? run;
+  final AlpineLandscapeCache? landscape;
   final bool reducedMotion;
+  final double devicePixelRatio;
+
+  /// Renderer inspection only; ordinary play follows the simulated player.
+  final double Function()? cameraTopForInspection;
   late final decorations = PaperDecorations(level);
   LevelDocumentV2 get level => world.mechanisms!.level;
   double get time => run?.elapsedSeconds ?? world.elapsedSeconds;
@@ -46,11 +56,25 @@ class AlpineScene extends CustomPainter {
                   'rock',
                   'piton',
                   'lantern',
+                  'loose-boulder',
                 }.contains(id)
             ? 'rain-$id'
             : id,
         target,
         opacity: opacity,
+        colorFilter:
+            const {
+              'bridge',
+              'mirror',
+              'receiver',
+              'rock',
+              'piton',
+              'lantern',
+              'rock-source',
+              'loose-boulder',
+            }.contains(id)
+            ? AlpineLandscape.opaqueRock
+            : null,
         filterQuality: FilterQuality.high,
       );
   @override
@@ -66,7 +90,7 @@ class AlpineScene extends CustomPainter {
         .clamp(0.0, math.max(0.0, world.geometry.width - width))
         .toDouble();
     // Upward look-ahead keeps the next few landings and hazard warnings visible.
-    final y = (p.y - height * .72)
+    final y = (cameraTopForInspection?.call() ?? p.y - height * .72)
         .clamp(0.0, math.max(0.0, world.geometry.height - height))
         .toDouble();
     final view = Rect.fromLTWH(x, y, width, height);
@@ -95,17 +119,30 @@ class AlpineScene extends CustomPainter {
       Paint()..color = const Color(0x257f97a8),
     );
     c.translate(-x, -y);
-    AlpineLandscape.paint(
-      c,
-      assets,
-      level,
-      view,
-      officialZone: run?.section.zone,
-    );
+    if (landscape case final cached?) {
+      cached.paint(c, view, pixelsPerWorldUnit: scale * devicePixelRatio);
+    } else {
+      AlpineLandscape.paint(
+        c,
+        assets,
+        level,
+        view,
+        officialZone: run?.section.zone,
+      );
+    }
+    // Grips stay in front of both the preview and streamed mountain rows.
+    // Baking them into the preview would let a decoded row cover them later.
     for (final e in level.entities.where(
       (e) => e.kind == ComponentKind.climbWall,
     )) {
       AlpineLandscape.cliff(c, assets, level, e, view, official: run != null);
+    }
+    // Falling bodies pass through one-way crumbling shelves. Draw them above
+    // those shelves so the visible ball agrees with its active collision.
+    for (final e in level.entities.where(
+      (e) => e.kind == ComponentKind.crumblingLedge,
+    )) {
+      if (box(e).inflate(160).overlaps(view)) _entity(c, e);
     }
     _hazards(c, view);
     decorations.paint(c, 'back', view, assets.fallbackAtlas);
@@ -117,8 +154,28 @@ class AlpineScene extends CustomPainter {
           : level.themeId == 'alpine-cliff'
           ? 'ice-rock'
           : 'snow-rock',
-    ).paint(c, view, surfacesOnly: run != null);
-    AlpineLandscape.snowSlopes(c, assets, level, view);
+    ).paint(
+      c,
+      view,
+      surfacesOnly: run != null,
+      surfaceDepth: 30,
+      flatOnly: run?.section.zone == 'upper',
+      edges: run?.section.zone == 'cliff'
+          ? TerrainLayout.of(level).edges.map((edge) {
+              // Short exit decks continue into the supporting mountain. The
+              // canyon-facing end and all physical support remain unchanged.
+              if (edge.gradient != 0 || edge.end.dx - edge.start.dx > 32) {
+                return edge;
+              }
+              final leftPeak = edge.start.dx < 360;
+              return TerrainEdge(
+                edge.start - Offset(leftPeak ? 72 : 0, 0),
+                edge.end + Offset(leftPeak ? 0 : 72, 0),
+              );
+            })
+          : null,
+    );
+    if (run == null) AlpineLandscape.snowSlopes(c, assets, level, view);
     decorations.paint(c, 'front', view, assets.fallbackAtlas);
     paintPaperMechanisms(
       c,
@@ -136,7 +193,10 @@ class AlpineScene extends CustomPainter {
       },
     );
     for (final e in level.entities) {
-      if (box(e).inflate(160).overlaps(view)) _entity(c, e);
+      if (e.kind != ComponentKind.crumblingLedge &&
+          box(e).inflate(160).overlaps(view)) {
+        _entity(c, e);
+      }
     }
     final anchor = world.alpine?.anchor;
     if (anchor != null) {
@@ -232,7 +292,7 @@ class AlpineScene extends CustomPainter {
             if (id == 'bridge') {
               sprite(
                 c,
-                rainy ? 'rain-flat' : 'snow-flat',
+                rainy ? 'rain-rock-flat' : 'snow-rock-flat',
                 Rect.fromLTWH(rect.left, rect.top - 3, rect.width, 22),
               );
             } else {
@@ -256,36 +316,16 @@ class AlpineScene extends CustomPainter {
       case ComponentKind.crumblingLedge:
         final fraction = world.cavern?.crackFraction(e) ?? 0;
         if (fraction < 1) {
-          sprite(c, 'rock-fill', Rect.fromLTWH(b.left, b.top, b.width, 24));
-          c.drawLine(
-            b.topLeft,
-            b.topRight,
-            Paint()
-              ..color = rainy
-                  ? const Color(0xffa4a49c)
-                  : const Color(0xffe8e7df)
-              ..strokeWidth = 4,
+          final frame = (fraction * 6).floor().clamp(0, 5);
+          sprite(
+            c,
+            '${rainy ? 'rain' : 'snow'}-crumble-$frame',
+            Rect.fromLTWH(b.left - 8, b.top - 14, b.width + 16, 88),
           );
-          if (fraction > 0) {
-            for (var i = 1; i < 5; i++) {
-              c.drawLine(
-                Offset(b.left + b.width * i / 5, b.top),
-                Offset(b.left + b.width * i / 5 - 8, b.top + 22 * fraction),
-                Paint()
-                  ..color = const Color(0xff192d38)
-                  ..strokeWidth = 2,
-              );
-            }
-          }
         }
       case ComponentKind.piton:
         final confirmed = world.alpine?.confirmed.contains(e.id) ?? false;
-        sprite(
-          c,
-          'piton',
-          Rect.fromLTWH(b.left + 7, b.top + 5, 20, 27),
-          opacity: confirmed ? 1 : .58,
-        );
+        sprite(c, 'piton', Rect.fromLTWH(b.left + 7, b.top + 5, 20, 27));
         if (!confirmed) {
           c.drawCircle(
             b.center,
@@ -342,45 +382,37 @@ class AlpineScene extends CustomPainter {
     for (final h in world.alpine?.hazards ?? <AlpineHazardView>[]) {
       final b = box(h.entity);
       if (!b.overlaps(view)) continue;
+      final snowball = h.entity.kind == ComponentKind.avalanche;
+      if (snowball &&
+          h.phase != AlpineHazardPhase.falling &&
+          h.phase != AlpineHazardPhase.clear) {
+        final shake = h.phase == AlpineHazardPhase.warning && !reducedMotion
+            ? math.sin(time * 24) * 1.5
+            : 0.0;
+        sprite(
+          c,
+          'snowball',
+          Rect.fromLTWH(b.center.dx - 36 + shake, b.top - 70, 72, 72),
+        );
+      }
       if (h.entity.kind == ComponentKind.rockfall) {
-        // The loose chunk occupies a fractured pocket in a substantial cliff.
-        // The cliff remains in place while that same chunk falls out of it.
-        final rightRoot =
-            (h.entity.x + h.entity.width / 2).floor() + 1 < level.width &&
-            level
-                    .terrain[h.entity.y * level.width +
-                        (h.entity.x + h.entity.width / 2).floor() +
-                        1]
-                    .name ==
-                'solid';
-        c.save();
-        c.translate(b.center.dx, b.top - 14);
-        c.scale(rightRoot ? -1 : 1, 1);
-        const sourceRect = Rect.fromLTWH(-166, -118, 210, 226);
-        c.saveLayer(sourceRect, Paint());
-        sprite(c, 'rock-source', sourceRect);
-        c.drawRect(
-          sourceRect,
-          Paint()
-            ..blendMode = BlendMode.dstIn
-            ..shader = ui.Gradient.linear(
-              const Offset(0, 38),
-              const Offset(0, 108),
-              [Colors.white, Colors.transparent],
-            ),
-        );
-        c.drawRect(
-          sourceRect,
-          Paint()
-            ..blendMode = BlendMode.dstIn
-            ..shader = ui.Gradient.linear(
-              const Offset(-166, 0),
-              const Offset(-126, 0),
-              [Colors.transparent, Colors.white],
-            ),
-        );
-        c.restore();
-        c.restore();
+        // The official outlet is part of the cached regional mountain. The
+        // old freestanding cutout only remains for imported legacy snapshots.
+        if (run == null) {
+          final rightRoot =
+              (h.entity.x + h.entity.width / 2).floor() + 1 < level.width &&
+              level
+                      .terrain[h.entity.y * level.width +
+                          (h.entity.x + h.entity.width / 2).floor() +
+                          1]
+                      .name ==
+                  'solid';
+          c.save();
+          c.translate(b.center.dx, b.top - 14);
+          c.scale(rightRoot ? -1 : 1, 1);
+          sprite(c, 'rock-source', const Rect.fromLTWH(-166, -118, 210, 226));
+          c.restore();
+        }
         if (h.phase != AlpineHazardPhase.falling) {
           final shake = h.phase == AlpineHazardPhase.warning && !reducedMotion
               ? math.sin(time * 31) * 1.2
@@ -409,7 +441,7 @@ class AlpineScene extends CustomPainter {
           c,
           h.entity.kind == ComponentKind.rockfall
               ? 'Loose rock'
-              : 'Snow gathering',
+              : 'Falling snowball',
           center + const Offset(0, 62),
         );
       }
@@ -437,17 +469,18 @@ class AlpineScene extends CustomPainter {
         }
       } else {
         c.save();
-        c.clipRect(b);
-        // One continuous powder front grows out of the cornice. The long
-        // translucent upper tail is spray; the dense lower 160px is the hazard.
-        final travel = (f.bottom - b.top).clamp(0.0, 220.0);
-        sprite(
-          c,
-          'avalanche-plume',
-          Rect.fromLTWH(b.left - 14, f.bottom - 220, b.width + 28, 220),
-          opacity: (travel / 45).clamp(0.0, 1.0),
-        );
+        c.translate(b.center.dx, f.bottom - 36);
+        c.rotate(reducedMotion ? 0 : (f.bottom - b.top) / 100);
+        sprite(c, 'snowball', const Rect.fromLTWH(-36, -36, 72, 72));
         c.restore();
+        // Small opaque flecks follow the compact ball, never a falling sheet.
+        for (var i = 0; i < 5; i++) {
+          c.drawCircle(
+            Offset(b.center.dx + math.sin(i * 4.1) * 18, f.top - 6 - i * 9),
+            1.5 + i % 2,
+            Paint()..color = const Color(0xffecf1f5),
+          );
+        }
       }
     }
   }
@@ -685,7 +718,6 @@ class AlpineScene extends CustomPainter {
     String id,
     double x,
     double feet, {
-    double opacity = 1,
     double face = 1,
   }) {
     final source = assets.source(id);
@@ -708,7 +740,6 @@ class AlpineScene extends CustomPainter {
         source.width * unit,
         source.height * unit,
       ),
-      opacity: opacity,
     );
     c.restore();
   }
@@ -720,18 +751,14 @@ class AlpineScene extends CustomPainter {
     double feet,
     double elapsed,
   ) {
-    final cycle = elapsed / 1.12 * 4;
+    final cycle = elapsed / 1.28 * 4;
     for (final who in ['npc', 'hero']) {
       final phase = cycle + (who == 'hero' ? .28 : 0);
-      final index = phase.floor() % 4, next = (index + 1) % 4;
-      final blend = reducedMotion
-          ? 0.0
-          : ((phase - phase.floor() - .75) / .25).clamp(0.0, 1.0);
+      final index = phase.floor() % 4;
       final x = who == 'npc' ? npcX : heroX;
-      _campActor(c, 'camp-$who-stride-$index', x, feet, opacity: 1 - blend);
-      if (blend > 0) {
-        _campActor(c, 'camp-$who-stride-$next', x, feet, opacity: blend);
-      }
+      // A complete opaque pose. Cross-fading silhouettes exposes the tent
+      // through both actors and makes every leg change flash.
+      _campActor(c, 'camp-$who-stride-$index', x, feet);
     }
   }
 
@@ -845,7 +872,7 @@ class AlpineScene extends CustomPainter {
         _campActor(
           c,
           walking
-              ? 'hero-walk-${(r.walkDistance / 18).floor() % 4}'
+              ? 'hero-walk-${(r.walkDistance / 29).floor() % 4}'
               : 'hero-idle',
           r.player.x,
           feet,

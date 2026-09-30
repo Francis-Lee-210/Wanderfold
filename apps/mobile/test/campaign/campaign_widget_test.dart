@@ -19,6 +19,7 @@ import '../support/level_recovery.dart';
 import '../support/sensor_capture.dart';
 
 import 'package:journalocracy_mobile/gameplay/glowworm/glowworm_page.dart';
+import 'package:journalocracy_mobile/gameplay/alpine/alpine_page.dart';
 
 import '../preferences/preferences_test.dart' show MemoryPreferencesStorage;
 import 'campaign_test.dart'
@@ -180,6 +181,46 @@ void main() {
       expect(find.text('Settings ready.'), findsOneWidget);
       await tester.pageBack();
       await routeFrames(tester);
+      await tapText(tester, 'Return to journey');
+      await tapText(tester, 'Leave level');
+      expect(find.text('Your journey'), findsOneWidget);
+      controller.complete(library.byId('glowworm-cavern'), campaignRun());
+      await controller.retrySave();
+      await tester.pump();
+      final alpineCard = find.byKey(
+        const ValueKey('campaign-select-alpine-ascent'),
+      );
+      await tester.ensureVisible(alpineCard);
+      await tester.tap(alpineCard);
+      await routeFrames(tester);
+      await captureSensorGame(tester, 'chapter-five-alpine-selected');
+      await tapText(tester, 'Start stage');
+      expect(find.byType(AlpinePage), findsOneWidget);
+      expect(find.text('Take a breath'), findsOneWidget);
+      expect(find.text('Inspect region · fresh run'), findsNothing);
+      expect(find.text('Copy diagnostic report'), findsNothing);
+      if (Platform.environment['SWAYBOUND_SENSOR_CAPTURE'] != null) {
+        final alpine = tester.widget<AlpinePage>(find.byType(AlpinePage));
+        // Let image decoding and the widget test's asset-channel callbacks both
+        // progress; awaiting the fake-zone initialization alone can deadlock.
+        for (
+          var frame = 0;
+          frame < 180 && !alpine.controller.artReady;
+          frame++
+        ) {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 20)),
+          );
+          await tester.pump();
+        }
+        expect(alpine.controller.artReady, true);
+        await tester.pump();
+      }
+      await captureSensorGame(tester, 'alpine-campaign-pause');
+      await tapText(tester, 'Stage guide');
+      expect(find.textContaining('Rain on the foothills:'), findsOneWidget);
+      await captureSensorGame(tester, 'alpine-campaign-guide');
+      await tapText(tester, 'Back to pause');
       await tapText(tester, 'Return to journey');
       await tapText(tester, 'Leave level');
       expect(find.text('Your journey'), findsOneWidget);
@@ -345,7 +386,7 @@ void main() {
         ),
       );
       await routeFrames(tester);
-      expect(find.text('0 / 16'), findsOneWidget);
+      expect(find.text('0 / 17'), findsOneWidget);
       expect(
         find.text('The remaining chapters are still being made.'),
         findsNothing,

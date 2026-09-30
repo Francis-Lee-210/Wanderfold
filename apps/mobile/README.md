@@ -177,14 +177,27 @@ the official `.region.json` maps and manifest after building contracts. Their
 official-only cap is 512×48 cells, 128 entities and 786432 canonical bytes; public
 V2 limits remain unchanged. Historical small maps live in test fixtures.
 
-## Chapter 5-2: Alpine Ascent inspection
+## Chapter 5-2: Alpine Ascent
 
-Issue #55 is intentionally **not registered in Chapter 5** until user testing and revisions are accepted. Its separate entry uses normal HUD, menus and preferences, with checkpoint storage isolated from the journey:
+The official journey includes **5-2 · Alpine Ascent** after Glowworm Cavern.
+Use `flutter run --profile --target lib/main.dart -d <device-id>` for Home,
+Chapter 5, ordinary paper menus and journey saves. Completing 5-1 unlocks 5-2;
+its checkpoints and final sunrise completion use the same campaign storage.
 
-```sh
-flutter run --profile --target lib/alpine_main.dart -d <device-id>
-```
+Six bounded regions climb through rain, snow, camp, the upper mountain,
+protected cliffs and sunrise. Three ordinary climbing regions include short
+consecutive crumbling-stone runs. Upper-mountain snowballs use readable warnings
+and clear crossing intervals. Up/Down climbs walls; short sounds set pitons or
+light the torch. Sustained voice resists wind only on the authored snow slope.
 
-The six-region stage climbs upward through rain, snow, camp, avalanche/blizzard, protected cliff and sunrise. Up/Down buttons (or W/S) operate climbing; a short sound sets the nearby piton. Ground movement and jumping keep the existing controls. Native builds use real microphone/motion input; only the Web author entry exposes equivalents.
+The separate `lib/alpine_main.dart` debug/profile entry keeps isolated saves,
+region inspection and diagnostic reports. It does not unlock campaign stages.
+See [playtest instructions](../../docs/ALPINE_PLAYTEST.md) and the
+[guide](../../docs/SWAYBOUND_CHAPTER_5_LEVEL_2_GUIDE.md).
 
-See [Alpine playtest handoff](../../docs/ALPINE_PLAYTEST.md) for the build commands, section inspection, known evidence boundaries and manual scenarios. Shared mechanics remain in the deterministic Dart simulation. Painted mountain composition, camp and summit scenes belong only to the bundled stage. Web offers horizontal wet-rock/snow materials and ordinary mechanisms; legacy storm/cliff snapshots remain compatible without the official mountain composition.
+Web themes reuse horizontal materials, timber/rock bridges and crumbling stones.
+Official mountains and camp/summit scenes remain outside the editor. Current art,
+concept references, prompts and reproduction instructions live in
+[the production pack](../../art/alpine-ascent/production/README.md).
+Historical 5-2 evidence and unused art trials have been removed; final evidence
+will be prepared after user confirmation.

@@ -78,7 +78,7 @@ void paintAlpineFallback(Canvas canvas, LevelSimulation world) {
       canvas.drawRRect(
         RRect.fromRectAndRadius(
           Rect.fromLTRB(f.left, f.top, f.right, f.bottom),
-          const Radius.circular(9),
+          Radius.circular(e.kind == ComponentKind.avalanche ? 36 : 9),
         ),
         Paint()
           ..color = e.kind == ComponentKind.rockfall

@@ -7,10 +7,59 @@ import 'package:journalocracy_mobile/gameplay/input/world_input_frame.dart';
 import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
 import 'package:journalocracy_mobile/gameplay/world/level_checkpoint.dart';
 import 'package:journalocracy_mobile/levels/alpine_stage.dart';
+import 'package:journalocracy_mobile/levels/component_catalogue.dart';
+import 'package:journalocracy_mobile/levels/level_document_v1.dart';
 
 import 'authored_route_test.dart' show loadStage;
 
 void main() {
+  test('ordinary valleys include two- and three-stone crumble runs with stable rest and bridge areas', () async {
+    final stage = await loadStage();
+    for (final index in [0, 1, 3]) {
+      final level = stage.sections[index].document;
+      final stones = level.entities
+          .where((e) => e.kind == ComponentKind.crumblingLedge)
+          .toList();
+      expect(stones.map((e) => e.y), [48, 46, 44, 28, 26]);
+      for (final stone in stones) {
+        for (var x = stone.x; x < stone.x + stone.width; x++) {
+          expect(level.terrain[stone.y * level.width + x], TerrainKind.empty);
+        }
+      }
+      for (final bridge in level.entities.where(
+        (e) =>
+            e.kind == ComponentKind.prismBridge ||
+            e.kind == ComponentKind.foldingBridge,
+      )) {
+        final a = bridge.activation!;
+        expect(
+          stones.any(
+            (e) =>
+                e.y == a.y + a.height &&
+                e.x < a.x + a.width &&
+                e.x + e.width > a.x,
+          ),
+          false,
+        );
+      }
+      for (final rest in level.entities.where(
+        (e) => e.kind == ComponentKind.checkpoint,
+      )) {
+        expect(
+          level.terrain[(rest.y + 1) * level.width + rest.x],
+          TerrainKind.solid,
+        );
+      }
+    }
+    for (final index in [2, 4, 5]) {
+      expect(
+        stage.sections[index].document.entities.any(
+          (e) => e.kind == ComponentKind.crumblingLedge,
+        ),
+        false,
+      );
+    }
+  });
   test(
     'bundled route stays bounded and rejects modified region bytes',
     () async {

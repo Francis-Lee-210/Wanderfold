@@ -231,7 +231,9 @@ class AlpineMechanics {
     if (start == null) {
       return AlpineHazardView(e, AlpineHazardPhase.dormant, null);
     }
-    final depth = e.kind == ComponentKind.rockfall ? 28.0 : 160.0;
+    // A discrete packed snowball replaces the old powder front, retaining
+    // the stable avalanche identifier and authored timing in saved V2 maps.
+    final depth = e.kind == ComponentKind.rockfall ? 28.0 : 72.0;
     final flight = (bounds.bottom - bounds.top + depth) / e.integer('speed');
     final warning = e.integer('warningMs') / 1000;
     // Always leave a safe crossing interval, even with extreme editor values.
@@ -244,15 +246,14 @@ class AlpineMechanics {
       return AlpineHazardView(e, AlpineHazardPhase.clear, null);
     }
     final y = bounds.top + (age - warning) * e.integer('speed');
-    final rock = e.kind == ComponentKind.rockfall;
     final center = (bounds.left + bounds.right) / 2;
     return AlpineHazardView(
       e,
       AlpineHazardPhase.falling,
       Aabb(
-        left: rock ? center - 14 : bounds.left,
-        right: rock ? center + 14 : bounds.right,
-        top: math.max(bounds.top, y - depth),
+        left: center - depth / 2,
+        right: center + depth / 2,
+        top: y - depth,
         bottom: y,
       ),
     );
@@ -390,6 +391,13 @@ class AlpineMechanics {
     final body = player.hitbox(tuning);
     for (final view in hazards) {
       if (view.front == null || !view.front!.overlaps(body)) continue;
+      if (view.entity.kind == ComponentKind.avalanche) {
+        final f = view.front!;
+        final cx = (f.left + f.right) / 2, cy = (f.top + f.bottom) / 2;
+        final dx = cx - cx.clamp(body.left, body.right);
+        final dy = cy - cy.clamp(body.top, body.bottom);
+        if (dx * dx + dy * dy >= 36 * 36) continue;
+      }
       final bounds = cavernBounds(view.entity);
       final overhead = Aabb(
         left: body.left,

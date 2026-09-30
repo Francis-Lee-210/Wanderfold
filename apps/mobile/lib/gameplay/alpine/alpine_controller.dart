@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' show Rect;
 
 import 'package:flutter/foundation.dart';
 
@@ -12,6 +13,8 @@ import '../run_completion.dart';
 import '../world/level_checkpoint.dart';
 import '../world/level_simulation.dart';
 import 'alpine_run.dart';
+import 'alpine_art.dart';
+import 'alpine_landscape_cache.dart';
 
 class AlpineController extends ChangeNotifier {
   AlpineController({
@@ -37,6 +40,10 @@ class AlpineController extends ChangeNotifier {
   final Future<bool> Function(LevelCheckpoint?) saveCheckpoint;
   final void Function(RunCompletion) onCompleted;
   GouacheAssets? assets;
+  AlpineLandscapeCache? landscape;
+  String? _assetZone;
+  Future<void>? _artLoad;
+  bool get artReady => assets != null && _assetZone == run.section.zone;
   PlayerPreferences preferences = const PlayerPreferences();
   bool busy = false, closed = false, saving = false;
   String? error, saveError, resumeNotice;
@@ -54,18 +61,57 @@ class AlpineController extends ChangeNotifier {
   }
 
   Future<void> initialize() async {
-    if (assets != null || closed) return;
+    if (artReady || closed) return;
     try {
-      final result = await GouacheAssets.load(root: 'assets/art/alpine');
-      if (closed) {
-        result.dispose();
-        return;
-      }
-      assets = result;
+      await _prepareScene();
     } catch (_) {
       error = 'Artwork could not be loaded. Leave and reopen the stage.';
     }
     _notify();
+  }
+
+  Future<void> _prepareScene() async {
+    if (_artLoad case final pending?) await pending;
+    if (closed || artReady) return;
+    final zone = run.section.zone, level = run.section.document;
+    final operation = () async {
+      final next = await GouacheAssets.load(
+        root: 'assets/art/alpine',
+        assetIds: AlpineArt.assetsFor(zone),
+      );
+      AlpineLandscapeCache? baked;
+      try {
+        baked = await AlpineLandscapeCache.build(next, level, zone);
+        if (baked?.streamsWholePainting == true) {
+          final top = (run.world.player.y - 450 * .72).clamp(
+            0.0,
+            level.height * 32.0 - 450,
+          );
+          await baked!.prepare(Rect.fromLTWH(0, top, 1024, 450), 3);
+        }
+        if (closed || run.section.zone != zone) {
+          baked?.dispose();
+          next.dispose();
+          return;
+        }
+        final previous = assets, previousLandscape = landscape;
+        assets = next;
+        landscape = baked;
+        _assetZone = zone;
+        previousLandscape?.dispose();
+        previous?.dispose();
+      } catch (_) {
+        baked?.dispose();
+        next.dispose();
+        rethrow;
+      }
+    }();
+    _artLoad = operation;
+    try {
+      await operation;
+    } finally {
+      if (identical(_artLoad, operation)) _artLoad = null;
+    }
   }
 
   Future<void> resume() async {
@@ -75,6 +121,18 @@ class AlpineController extends ChangeNotifier {
     error = null;
     resumeNotice = null;
     _notify();
+    try {
+      await _prepareScene();
+    } catch (_) {
+      if (!closed && generation == _generation) {
+        busy = false;
+        error = 'Artwork could not be loaded. Retry or leave the stage.';
+        run.setPaused(true);
+        _notify();
+      }
+      return;
+    }
+    if (closed || generation != _generation) return;
     capture.audible = run.section.scenic
         ? preferences.music
         : preferences.soundEffects;
@@ -170,6 +228,7 @@ class AlpineController extends ChangeNotifier {
   Future<void> restart() async {
     await pause(save: false);
     run.restart();
+    await initialize();
     await persist();
     _notify();
   }
@@ -177,6 +236,7 @@ class AlpineController extends ChangeNotifier {
   Future<void> returnToRest() async {
     await pause();
     run.returnToRest();
+    await initialize();
     _notify();
   }
 
@@ -184,6 +244,7 @@ class AlpineController extends ChangeNotifier {
     await pause(save: false);
     run.restart();
     run.inspectSection(index);
+    await initialize();
     await persist();
     _notify();
   }
@@ -193,6 +254,7 @@ class AlpineController extends ChangeNotifier {
     await pause();
     if (!run.cinematic) return;
     run.skipScene();
+    await initialize();
     await persist();
     if (run.completed) onCompleted(run.completion);
     _notify();
@@ -205,6 +267,7 @@ class AlpineController extends ChangeNotifier {
     capture.removeListener(_notify);
     await capture.close();
     assets?.dispose();
+    landscape?.dispose();
     super.dispose();
   }
 }

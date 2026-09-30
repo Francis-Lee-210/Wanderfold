@@ -1,0 +1,670 @@
+{
+  "foothills": {
+    "source": "rain-painted-edge-composite",
+    "bounds": [
+      0,
+      0,
+      1024,
+      2176
+    ],
+    "density": 3,
+    "rowHeight": 128,
+    "preview": "stage-painted-rain-v1-preview",
+    "rows": [
+      {
+        "asset": "stage-painted-rain-v1-row-00",
+        "rect": [
+          0,
+          0,
+          1024,
+          128.33333333333334
+        ]
+      },
+      {
+        "asset": "stage-painted-rain-v1-row-01",
+        "rect": [
+          0,
+          127.66666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-rain-v1-row-02",
+        "rect": [
+          0,
+          255.66666666666666,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-rain-v1-row-03",
+        "rect": [
+          0,
+          383.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-rain-v1-row-04",
+        "rect": [
+          0,
+          511.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-rain-v1-row-05",
+        "rect": [
+          0,
+          639.6666666666666,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-rain-v1-row-06",
+        "rect": [
+          0,
+          767.6666666666666,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-rain-v1-row-07",
+        "rect": [
+          0,
+          895.6666666666666,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-rain-v1-row-08",
+        "rect": [
+          0,
+          1023.6666666666666,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-rain-v1-row-09",
+        "rect": [
+          0,
+          1151.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-rain-v1-row-10",
+        "rect": [
+          0,
+          1279.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-rain-v1-row-11",
+        "rect": [
+          0,
+          1407.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-rain-v1-row-12",
+        "rect": [
+          0,
+          1535.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-rain-v1-row-13",
+        "rect": [
+          0,
+          1663.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-rain-v1-row-14",
+        "rect": [
+          0,
+          1791.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-rain-v1-row-15",
+        "rect": [
+          0,
+          1919.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-rain-v1-row-16",
+        "rect": [
+          0,
+          2047.6666666666667,
+          1024,
+          128.33333333333334
+        ]
+      }
+    ]
+  },
+  "snowline": {
+    "source": "snow-painted-edge-composite",
+    "bounds": [
+      0,
+      0,
+      1024,
+      2176
+    ],
+    "density": 3,
+    "rowHeight": 128,
+    "preview": "stage-painted-snow-v1-preview",
+    "rows": [
+      {
+        "asset": "stage-painted-snow-v1-row-00",
+        "rect": [
+          0,
+          0,
+          1024,
+          128.33333333333334
+        ]
+      },
+      {
+        "asset": "stage-painted-snow-v1-row-01",
+        "rect": [
+          0,
+          127.66666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-snow-v1-row-02",
+        "rect": [
+          0,
+          255.66666666666666,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-snow-v1-row-03",
+        "rect": [
+          0,
+          383.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-snow-v1-row-04",
+        "rect": [
+          0,
+          511.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-snow-v1-row-05",
+        "rect": [
+          0,
+          639.6666666666666,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-snow-v1-row-06",
+        "rect": [
+          0,
+          767.6666666666666,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-snow-v1-row-07",
+        "rect": [
+          0,
+          895.6666666666666,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-snow-v1-row-08",
+        "rect": [
+          0,
+          1023.6666666666666,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-snow-v1-row-09",
+        "rect": [
+          0,
+          1151.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-snow-v1-row-10",
+        "rect": [
+          0,
+          1279.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-snow-v1-row-11",
+        "rect": [
+          0,
+          1407.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-snow-v1-row-12",
+        "rect": [
+          0,
+          1535.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-snow-v1-row-13",
+        "rect": [
+          0,
+          1663.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-snow-v1-row-14",
+        "rect": [
+          0,
+          1791.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-snow-v1-row-15",
+        "rect": [
+          0,
+          1919.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-snow-v1-row-16",
+        "rect": [
+          0,
+          2047.6666666666667,
+          1024,
+          128.33333333333334
+        ]
+      }
+    ]
+  },
+  "upper": {
+    "source": "upper-painted-edge-composite",
+    "bounds": [
+      0,
+      0,
+      1024,
+      2176
+    ],
+    "density": 3,
+    "rowHeight": 128,
+    "preview": "stage-painted-upper-v1-preview",
+    "rows": [
+      {
+        "asset": "stage-painted-upper-v1-row-00",
+        "rect": [
+          0,
+          0,
+          1024,
+          128.33333333333334
+        ]
+      },
+      {
+        "asset": "stage-painted-upper-v1-row-01",
+        "rect": [
+          0,
+          127.66666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-upper-v1-row-02",
+        "rect": [
+          0,
+          255.66666666666666,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-upper-v1-row-03",
+        "rect": [
+          0,
+          383.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-upper-v1-row-04",
+        "rect": [
+          0,
+          511.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-upper-v1-row-05",
+        "rect": [
+          0,
+          639.6666666666666,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-upper-v1-row-06",
+        "rect": [
+          0,
+          767.6666666666666,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-upper-v1-row-07",
+        "rect": [
+          0,
+          895.6666666666666,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-upper-v1-row-08",
+        "rect": [
+          0,
+          1023.6666666666666,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-upper-v1-row-09",
+        "rect": [
+          0,
+          1151.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-upper-v1-row-10",
+        "rect": [
+          0,
+          1279.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-upper-v1-row-11",
+        "rect": [
+          0,
+          1407.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-upper-v1-row-12",
+        "rect": [
+          0,
+          1535.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-upper-v1-row-13",
+        "rect": [
+          0,
+          1663.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-upper-v1-row-14",
+        "rect": [
+          0,
+          1791.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-upper-v1-row-15",
+        "rect": [
+          0,
+          1919.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-upper-v1-row-16",
+        "rect": [
+          0,
+          2047.6666666666667,
+          1024,
+          128.33333333333334
+        ]
+      }
+    ]
+  },
+  "cliff": {
+    "source": "cliff-painted-edge-composite",
+    "bounds": [
+      0,
+      0,
+      1024,
+      2176
+    ],
+    "density": 3,
+    "rowHeight": 128,
+    "preview": "stage-painted-cliff-v1-preview",
+    "rows": [
+      {
+        "asset": "stage-painted-cliff-v1-row-00",
+        "rect": [
+          0,
+          0,
+          1024,
+          128.33333333333334
+        ]
+      },
+      {
+        "asset": "stage-painted-cliff-v1-row-01",
+        "rect": [
+          0,
+          127.66666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-cliff-v1-row-02",
+        "rect": [
+          0,
+          255.66666666666666,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-cliff-v1-row-03",
+        "rect": [
+          0,
+          383.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-cliff-v1-row-04",
+        "rect": [
+          0,
+          511.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-cliff-v1-row-05",
+        "rect": [
+          0,
+          639.6666666666666,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-cliff-v1-row-06",
+        "rect": [
+          0,
+          767.6666666666666,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-cliff-v1-row-07",
+        "rect": [
+          0,
+          895.6666666666666,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-cliff-v1-row-08",
+        "rect": [
+          0,
+          1023.6666666666666,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-cliff-v1-row-09",
+        "rect": [
+          0,
+          1151.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-cliff-v1-row-10",
+        "rect": [
+          0,
+          1279.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-cliff-v1-row-11",
+        "rect": [
+          0,
+          1407.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-cliff-v1-row-12",
+        "rect": [
+          0,
+          1535.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-cliff-v1-row-13",
+        "rect": [
+          0,
+          1663.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-cliff-v1-row-14",
+        "rect": [
+          0,
+          1791.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-cliff-v1-row-15",
+        "rect": [
+          0,
+          1919.6666666666667,
+          1024,
+          128.66666666666666
+        ]
+      },
+      {
+        "asset": "stage-painted-cliff-v1-row-16",
+        "rect": [
+          0,
+          2047.6666666666667,
+          1024,
+          128.33333333333334
+        ]
+      }
+    ]
+  }
+}

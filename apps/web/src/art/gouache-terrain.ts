@@ -50,7 +50,7 @@ export function drawGouacheTerrain(ctx: CanvasRenderingContext2D, level: LevelDo
     const gradient = (e.endY - e.y) / (e.endX - e.x), surface = config.surfaces[gradient < 0 ? 'up' : gradient > 0 ? 'down' : 'flat']
     const source = gouacheSource(surface.sprite)
     if (!source) continue
-    const scale = config.ribbonScale, width = source[2] * scale, depth = e.ledge ? 12 : config.ribbonDepth
+    const scale = surface.scale ?? config.ribbonScale, width = source[2] * scale, depth = surface.depth ?? (e.ledge ? 12 : config.ribbonDepth)
     const rise = config.ribbonRise ?? 5
     ctx.save(); ctx.beginPath(); ctx.moveTo(e.x, e.y - rise); ctx.lineTo(e.endX, e.endY - rise); ctx.lineTo(e.endX, e.endY + depth); ctx.lineTo(e.x, e.y + depth); ctx.closePath(); ctx.clip()
     for (let tile = Math.floor(Math.max(view.left, e.x) / width); tile * width < Math.min(view.right, e.endX); tile++) {

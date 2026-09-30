@@ -13,7 +13,14 @@ class GouacheTerrain {
   final LevelDocumentV2 level;
   final String theme;
 
-  void paint(Canvas canvas, Rect view, {bool surfacesOnly = false}) {
+  void paint(
+    Canvas canvas,
+    Rect view, {
+    bool surfacesOnly = false,
+    double surfaceDepth = 8,
+    bool flatOnly = false,
+    Iterable<TerrainEdge>? edges,
+  }) {
     final layout = TerrainLayout.of(level);
     final config = assets.manifest['terrainThemes'][theme] as Map;
     if (!surfacesOnly) {
@@ -22,14 +29,21 @@ class GouacheTerrain {
       paintFill(canvas, view);
       canvas.restore();
     }
-    for (final edge in layout.edges) {
-      if (edge.end.dx < view.left ||
+    for (final edge in edges ?? layout.edges) {
+      if ((flatOnly && edge.gradient != 0) ||
+          edge.end.dx < view.left ||
           edge.start.dx > view.right ||
           math.min(edge.start.dy, edge.end.dy) > view.bottom + 8 ||
           math.max(edge.start.dy, edge.end.dy) < view.top - 48) {
         continue;
       }
-      _surface(canvas, view, edge, config, maxDepth: surfacesOnly ? 8 : null);
+      _surface(
+        canvas,
+        view,
+        edge,
+        config,
+        maxDepth: surfacesOnly ? surfaceDepth : null,
+      );
     }
   }
 
@@ -139,12 +153,14 @@ class GouacheTerrain {
     }
     final row = config['surfaces'][edge.surface] as Map;
     final name = row['sprite'] as String, source = assets.source(name);
-    final scale = (config['ribbonScale'] as num).toDouble();
+    final scale = (row['scale'] as num? ?? config['ribbonScale'] as num)
+        .toDouble();
     final baseline = (row['baselineStart'] as num).toDouble();
     final sourceRise = (row['baselineEnd'] as num).toDouble() - baseline;
     final width = source.width * scale;
     final depth =
         maxDepth ??
+        (row['depth'] as num?)?.toDouble() ??
         (edge.ledge ? 12.0 : (config['ribbonDepth'] as num).toDouble());
     final rise = (config['ribbonRise'] as num? ?? 5).toDouble();
     canvas.save();

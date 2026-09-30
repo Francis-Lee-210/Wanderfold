@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/gameplay/alpine/alpine_mechanics.dart';
+import 'package:journalocracy_mobile/gameplay/glowworm/cavern_mechanics.dart';
 import 'package:journalocracy_mobile/gameplay/input/world_input_frame.dart';
 import 'package:journalocracy_mobile/gameplay/movement/game_tuning.dart';
 import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
@@ -96,6 +97,89 @@ WorldInputFrame sound(
 void main() {
   const tuning = GameTuning();
   final empty = SolidTileCollisionWorld.empty();
+  test(
+    'snowballs warn, fall as a compact round body, then leave a clear interval',
+    () {
+      final rules = AlpineMechanics(
+        level([
+          entity(
+            ComponentKind.avalanche,
+            'snowball',
+            4,
+            10,
+            width: 4,
+            height: 12,
+          ),
+        ]),
+      );
+      const p = PlayerKinematicState(x: 192, y: 480);
+      rules.prepare(p, PlayerInputFrame.idle, 0, sound(1), 1, tuning);
+      expect(rules.hazards.single.phase, AlpineHazardPhase.warning);
+      expect(rules.fatal(p, p, tuning, empty), false);
+      rules.prepare(p, PlayerInputFrame.idle, 0, sound(400), 400, tuning);
+      final f = rules.hazards.single.front!;
+      expect((f.right - f.left, f.bottom - f.top), (72, 72));
+      final center = PlayerKinematicState(
+        x: (f.left + f.right) / 2,
+        y: (f.top + f.bottom) / 2,
+      );
+      expect(rules.fatal(center, center, tuning, empty), true);
+      final beside = center.copyWith(x: f.right + tuning.playerHalfWidth + 1);
+      expect(rules.fatal(beside, beside, tuning, empty), false);
+      final corner = center.copyWith(
+        x: f.right + tuning.playerHalfWidth - 1,
+        y: f.top - tuning.playerHalfHeight + 1,
+      );
+      expect(rules.fatal(corner, corner, tuning, empty), false);
+      rules.prepare(p, PlayerInputFrame.idle, 0, sound(700), 700, tuning);
+      expect(rules.hazards.single.phase, AlpineHazardPhase.clear);
+    },
+  );
+  test(
+    'a crumble timer starts on support, never while jumping up through it',
+    () {
+      final rules = CavernMechanics(
+        level([entity(ComponentKind.crumblingLedge, 'ledge', 4, 10)]),
+      );
+      final rock = rules.of(ComponentKind.crumblingLedge).single;
+      const rising = PlayerKinematicState(x: 160, y: 306, velocityY: -200);
+      rules.prepare(
+        rising,
+        PlayerInputFrame.idle,
+        WorldInputFrame.empty,
+        1,
+        tuning,
+        empty,
+        transport: false,
+      );
+      expect(rules.crackFraction(rock), 0);
+      final landed = rising.copyWith(grounded: true, velocityY: 0);
+      rules.prepare(
+        landed,
+        PlayerInputFrame.idle,
+        WorldInputFrame.empty,
+        2,
+        tuning,
+        empty,
+        transport: false,
+      );
+      expect(rules.crackFraction(rock), greaterThan(0));
+      for (var tick = 3; tick < 160; tick++) {
+        rules.prepare(
+          rising.copyWith(x: 300),
+          PlayerInputFrame.idle,
+          WorldInputFrame.empty,
+          tick,
+          tuning,
+          empty,
+          transport: false,
+        );
+      }
+      expect(rules.collapsed(rock), true);
+      rules.reset(160);
+      expect(rules.collapsed(rock), false);
+    },
+  );
   final wall = entity(ComponentKind.climbWall, 'wall', 4, 10, height: 30);
   final pin = entity(ComponentKind.piton, 'pin', 4, 21);
   test(

@@ -10,7 +10,7 @@ export function paintAlpineFallback(ctx: CanvasRenderingContext2D, level: LevelD
   }
   for(const h of a.hazards){const e=level.entities.find(e=>e.id===h.id)!
     if(h.phase==='warning'){ctx.fillStyle='#f8cf75';for(let i=0;i<5;i++){ctx.beginPath();ctx.arc((e.x+e.width/2)*32+Math.sin(i*7)*18,e.y*32+(state.elapsedSeconds*35+i*9)%48,2,0,Math.PI*2);ctx.fill()}}
-    if(h.front){const f=h.front;ctx.fillStyle=e.kind==='rockfall'?'#555663':'#e0e8ee';ctx.beginPath();ctx.roundRect(f.left,f.top,f.right-f.left,f.bottom-f.top,9);ctx.fill()}
+    if(h.front){const f=h.front;ctx.fillStyle=e.kind==='rockfall'?'#555663':'#e0e8ee';ctx.beginPath();ctx.roundRect(f.left,f.top,f.right-f.left,f.bottom-f.top,e.kind==='avalanche'?36:9);ctx.fill()}
   }
   if(a.anchor){ctx.strokeStyle='#d6a859';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(a.anchor.x,a.anchor.y);ctx.lineTo(state.player.x,state.player.y+4);ctx.stroke()}
 }
