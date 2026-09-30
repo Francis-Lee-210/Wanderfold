@@ -1,5 +1,12 @@
 # Web optimization specification
 
+> Follow-up scope: the owner approved the [account authoring and learning
+> plan](WEB_AUTHORING_PLAN.md) on 1 October 2026. This document records the earlier
+> #43–#50 iteration. The follow-up changes account authoring, durable versions,
+> learning and map capacity; W02 real mail is explicitly deferred by the owner.
+> Read the newer plan for those decisions and retain this matrix as historical
+> acceptance evidence.
+
 Status: specification for review; this change edits documentation only.
 
 Planning reference: [GitHub Issue #41](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/issues/41).

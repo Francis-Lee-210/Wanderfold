@@ -49,7 +49,7 @@ describe('Workshop account lifetime', () => {
     render(<App />)
     await screen.findByRole('heading', { name: 'A fresh beginning.' })
     await waitFor(() => expect(location.search).toBe(''))
-    expect(screen.getByLabelText('Confirm new password')).toBeInTheDocument()
+    expect(screen.getByLabelText('Confirm password')).toBeInTheDocument()
   })
   it('keeps the same account editor mounted during a temporary session-check failure and recovery', async () => {
     const me = vi.spyOn(localApi, 'me').mockResolvedValue(alice)
