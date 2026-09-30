@@ -1,53 +1,83 @@
 import { useRef, useState } from 'react'
-import { errorMessage, localApi } from '../projects/api'
+import type { FormEvent } from 'react'
+import { errorMessage, localApi, RequestError } from '../projects/api'
 
-type Mode = 'signin' | 'signup' | 'requestReset' | 'reset'
+type Mode = 'signin' | 'signup' | 'verifyPending' | 'requestReset' | 'reset'
+type Action = 'signin' | 'signup' | 'resend' | 'requestReset' | 'reset'
+
+function actionError(failure: unknown, action: Action): string {
+  if (!(failure instanceof RequestError)) return errorMessage(failure)
+  if (failure.status === 429) return failure.retryAt
+    ? `Too many requests. Try again after ${new Date(failure.retryAt).toLocaleTimeString()}.`
+    : 'Too many requests. Please try again later.'
+  if (action === 'reset' && [400, 401].includes(failure.status)) return 'This recovery link is invalid, expired, or already used. Request a new link.'
+  if (action === 'signin' && failure.status === 403) return 'Email verification is still pending. Open the local inbox or request another verification message.'
+  if (failure.status === 0) return 'Connection lost. The request may have arrived; check the local inbox before trying again.'
+  if (failure.status >= 500) return 'The local account service could not complete the request. Check the local API and inbox, then try again.'
+  if (action === 'resend' || action === 'requestReset') return 'The request could not be accepted. Check the address and try again.'
+  if (action === 'signup') return 'The account request could not be completed. If you registered earlier, try signing in or request another verification message.'
+  return errorMessage(failure)
+}
+
 export function AuthGate({ onAuthenticated, onLocal, resetToken, onResetComplete }: { onAuthenticated: () => Promise<void>; onLocal: () => void; resetToken: string | null; onResetComplete?: () => Promise<void> }) {
   const [mode, setMode] = useState<Mode>(resetToken ? 'reset' : 'signin')
   const [busy, setBusy] = useState(false); const [notice, setNotice] = useState(''); const [error, setError] = useState('')
   const [email, setEmail] = useState(''); const form = useRef<HTMLFormElement>(null)
-  function switchMode(next: Mode) { setMode(next); setNotice(''); setError(''); form.current?.reset() }
-  async function submit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault(); if (busy) return
-    const data = new FormData(event.currentTarget); setBusy(true); setError(''); setNotice('')
+  const inFlight = useRef(false)
+  function switchMode(next: Mode) { if (inFlight.current) return; setMode(next); setNotice(''); setError(''); form.current?.reset() }
+  function begin() { if (inFlight.current) return false; inFlight.current = true; setBusy(true); setError(''); setNotice(''); return true }
+  function finish() { inFlight.current = false; setBusy(false) }
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault(); if (!begin()) return
+    const action = mode as Action
+    const data = new FormData(event.currentTarget)
     try {
       if (mode === 'signin') {
-        await localApi.auth('sign-in/email', { email, password: data.get('password') }); await onAuthenticated()
+        await localApi.auth('sign-in/email', { email, password: data.get('password') })
+        if (!await localApi.me()) throw new Error('Sign-in was not confirmed by the server. Check your session and try again.')
+        await onAuthenticated()
       } else if (mode === 'signup') {
         await localApi.auth('sign-up/email', { name: data.get('name'), email, password: data.get('password'), callbackURL: `${location.origin}/?verified=1` })
-        setNotice('Your account is ready for verification. Open the local inbox, follow the verification link, then sign in.'); setMode('signin'); form.current?.reset()
+        setMode('verifyPending')
+        setNotice('Request accepted. If a new account was created, check the local inbox for a verification message. If you already have an account, sign in or request another verification message. No session has started.')
       } else if (mode === 'requestReset') {
         await localApi.auth('request-password-reset', { email, redirectTo: `${location.origin}/reset-password` })
-        setNotice('If this address has an account, a password recovery link is in the local inbox. No external email is sent.')
-      } else {
+        setNotice('Request accepted. If this address has an account, check the local inbox for a recovery link. No external email is sent.')
+      } else if (mode === 'reset') {
         const password = String(data.get('password'))
         if (password !== data.get('confirmPassword')) throw new Error('The two passwords do not match.')
         await localApi.auth('reset-password', { token: resetToken, newPassword: password })
-        setMode('signin'); setNotice('Password updated. Sign in with your new password.'); form.current?.reset()
+        setMode('signin')
+        setNotice('Password updated by the server. Existing sessions were revoked; sign in with your new password.')
+        form.current?.reset()
         await onResetComplete?.()
       }
-    } catch (failure) { setError(errorMessage(failure)) }
-    finally { setBusy(false) }
+    } catch (failure) { setError(actionError(failure, action)) }
+    finally { finish() }
   }
   async function resend() {
-    if (!email || busy) { setError('Enter your email address first.'); return }
-    setBusy(true); setError('')
-    try { await localApi.auth('send-verification-email', { email, callbackURL: `${location.origin}/?verified=1` }); setNotice('If verification is needed, the link is in the local inbox.') }
-    catch (failure) { setError(errorMessage(failure)) } finally { setBusy(false) }
+    if (inFlight.current) return
+    if (!email) { setError('Enter your email address first.'); return }
+    if (!begin()) return
+    try {
+      await localApi.auth('send-verification-email', { email, callbackURL: `${location.origin}/?verified=1` })
+      setNotice('Request accepted. If verification is still needed, check the local inbox. No external email is sent.')
+    } catch (failure) { setError(actionError(failure, 'resend')) }
+    finally { finish() }
   }
   return <main className="account-page">
-    <section className="account-story"><a className="account-wordmark" href="/">Swaybound <span>THE PAPER WORKSHOP</span></a><div className="paper-emblem" aria-hidden="true"><i/><b>✦</b><i/></div><p className="eyebrow">A SMALL STAGE. A WORLD IN MOTION.</p><h1>Make a world.<br/>Give it a little sway.</h1><p>Fold a path, place a mechanism, and build the next room of your journey. Your stages live on this computer.</p><button onClick={onLocal} disabled={busy}>Open the browser-only sketchbook <span aria-hidden="true">↗</span></button></section>
-    <section className="account-form-panel" aria-label="Account access"><p className="eyebrow">YOUR LOCAL WORKSHOP</p><h2>{({ signin: 'Welcome back.', signup: 'Take your place.', requestReset: 'Find your way back.', reset: 'A fresh beginning.' })[mode]}</h2><p>{mode === 'signup' ? 'Create an account to keep separate projects in the local database.' : mode === 'signin' ? 'Sign in to open your saved stages.' : 'Recover access through the local mail viewer.'}</p>
-      <form ref={form} onSubmit={event => { void submit(event) }}><fieldset disabled={busy}>
+    <section className="account-story"><a className="account-wordmark" href="/">Swaybound <span>THE PAPER WORKSHOP</span></a><div className="paper-emblem" aria-hidden="true"><i/><b>✦</b><i/></div><p className="eyebrow">A SMALL STAGE. A WORLD IN MOTION.</p><h1>Make a world.<br/>Give it a little sway.</h1><p>Browse published stages or sketch locally without an account. Sign in with a verified account to save private drafts, see results, submit stages and report published work.</p><a href="/community">Browse published stages ↗</a><button onClick={onLocal} disabled={busy}>Open the browser-only sketchbook <span aria-hidden="true">↗</span></button></section>
+    <section className="account-form-panel" aria-label="Account access" aria-busy={busy}><p className="eyebrow">YOUR LOCAL WORKSHOP</p><h2>{({ signin: 'Welcome back.', signup: 'Take your place.', verifyPending: 'Check your local inbox.', requestReset: 'Find your way back.', reset: 'A fresh beginning.' })[mode]}</h2><p>{mode === 'signup' ? 'Create an account to keep separate projects in the local database.' : mode === 'signin' ? 'Sign in to open your saved stages. Still unverified? Use Resend verification and the local inbox below.' : mode === 'verifyPending' ? 'If a new account was created, verification is pending. Check the local inbox, or sign in or request another verification message if you already have an account.' : 'Recover access through the local mail viewer.'}</p>
+      {mode !== 'verifyPending' && <form ref={form} onSubmit={event => { void submit(event) }}><fieldset disabled={busy}>
         {mode === 'signup' && <label>Your name<input name="name" autoComplete="name" maxLength={80} required /></label>}
         {mode !== 'reset' && <label>Email address<input name="email" type="email" autoComplete="email" required maxLength={320} value={email} onChange={event => setEmail(event.target.value)} /></label>}
         {mode !== 'requestReset' && <label>{mode === 'reset' ? 'New password' : 'Password'}<input name="password" type="password" autoComplete={mode === 'signin' ? 'current-password' : 'new-password'} minLength={12} maxLength={128} required /><small>At least 12 characters.</small></label>}
         {mode === 'reset' && <label>Confirm new password<input name="confirmPassword" type="password" autoComplete="new-password" minLength={12} maxLength={128} required /></label>}
         <button className="primary-button auth-submit" type="submit">{busy ? 'Working…' : ({ signin: 'Sign in', signup: 'Create account', requestReset: 'Send recovery link', reset: 'Update password' })[mode]} <span aria-hidden="true">→</span></button>
-      </fieldset></form>
+      </fieldset></form>}
       {error && <p role="alert" className="account-error">{error}</p>}{notice && <p role="status" className="account-notice">{notice}</p>}
-      <div className="auth-links">{mode !== 'signin' && <button disabled={busy} onClick={() => switchMode('signin')}>Back to sign in</button>}{mode === 'signin' && <><button disabled={busy} onClick={() => switchMode('signup')}>Create an account</button><button disabled={busy} onClick={() => switchMode('requestReset')}>Forgot password?</button><button disabled={busy} onClick={() => { void resend() }}>Resend verification</button></>}</div>
-      <a className="mail-link" href="http://127.0.0.1:8025/" target="_blank" rel="noreferrer">Open local inbox ↗</a><p className="account-footnote">Local development · Email stays on this computer.<br/>Use a test address and a password unique to this workshop.</p>
+      <div className="auth-links">{mode !== 'signin' && <button disabled={busy} onClick={() => switchMode('signin')}>Back to sign in</button>}{mode === 'signin' && <><button disabled={busy} onClick={() => switchMode('signup')}>Create an account</button><button disabled={busy} onClick={() => switchMode('requestReset')}>Forgot password?</button></>}{(mode === 'signin' || mode === 'verifyPending') && <button disabled={busy} onClick={() => { void resend() }}>Resend verification</button>}{mode === 'reset' && <button disabled={busy} onClick={() => switchMode('requestReset')}>Request a new recovery link</button>}</div>
+      <a className="mail-link" href="http://127.0.0.1:8025/" target="_blank" rel="noreferrer">Open local inbox ↗</a><p className="account-footnote">This inbox is for local development and testing. No external email is sent.<br/>Use a test address and a password unique to this workshop.</p>
     </section>
   </main>
 }

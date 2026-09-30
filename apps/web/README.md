@@ -6,6 +6,8 @@ For first-time setup and the personal-repository trial, start with the [Team Pla
 
 The application opens account access and the local stage collection. Registration, verification, password recovery, sessions, project creation/listing, revision saves and archive/restore use the real local API. The Canvas workshop retains its palette, inspector, undo/redo, internal clipboard, JSON import/export and browser recovery. The Phone playtest & results panel creates real immutable snapshots of saved revisions, generates QR/PIN access locally, restores tab-scoped access after authenticated confirmation, and displays version-specific client reports. Mobile playtest entry/results are connected. The Community, Author’s desk and Review table use actual local publication APIs; mobile fixed-public-version entry and owner-visible results are also connected. See the [joint local evidence](../../docs/evidence/2026-09-09-publication-api/README.md) for that milestone's checks and limits.
 
+Account access distinguishes anonymous browsing and local sketching from verified author work. The collection and Community header show the server-reported author or administrator role. A protected request that detects an expired session, account switch, or removed moderator authority immediately rechecks `/api/v1/me`; private Community content is hidden during that check. The API remains the authority for every write and private read. See [issue #49 evidence](../../docs/evidence/2026-09-29-issue49/README.md) for browser and direct-request checks.
+
 `EditorModel` provides validated V2 transactions, bounded undo/redo, interpolated brush/line strokes, rectangle/fill/erase, atomic multi-cell placement/movement/deletion, properties, channel bindings, typed signal links, grouped/regional copy/paste and map resizing. `RecoveryStore` provides two local recovery copies through an injected storage adapter; `BrowserDraft` uses an exclusive Web Lock and generation checks to prevent other workshop tabs from silently overwriting a draft. `RemoteDraft` correlates real API acknowledgements through `SaveTracker`, keeps edits made during saves dirty, and preserves conflicting edits. See the [editor engine reference](../../docs/SWAYBOUND_EDITOR_ENGINE.md), [workshop guide](../../docs/SWAYBOUND_WORKSHOP_GUIDE.md) and [account/browser evidence](../../docs/evidence/2026-09-08-account-workshop/README.md).
 
 Use `http://127.0.0.1:5173/` consistently; `localhost` is a different origin. Account drafts have separate owner/project recovery keys. The pre-existing browser sketchbook remains available under its original anonymous key and is never assigned to the signed-in account automatically. Recovery and database-save statuses are separate. Unavailable/full storage and cross-tab conflicts remain explicit; JSON export provides a portable copy. Database save does not imply a completed mobile playtest.
@@ -95,6 +97,28 @@ completion, draft/history retention and the North Garden compass crossing.
 **Show locked compass scene** keeps that stage open for visual inspection. The
 entry is not part of the production build. See the [local verification
 record](../../docs/evidence/2026-09-10-desktop-playtest/README.md).
+
+For responsive layout regression, install the Playwright Chromium and WebKit
+browsers once with `npx playwright install chromium webkit`, then run
+`npm run test:responsive --workspace @journalocracy/web` from the repository root.
+The command starts its own Vite server, uses isolated signed-out and empty
+community API responses, and checks account/community horizontal overflow at
+360, 390, 768, 899, 900, 1280 and 1440 CSS pixels. It also checks that the
+Workshop fallback appears at 899px, the same editor returns at 900px, export
+and guarded navigation remain visible, and the document does not overflow.
+This browser command is separate from the jsdom unit suite.
+
+For the version-identity integration journey, prepare the isolated
+`swaybound_test` PostgreSQL database, apply its migrations, and build the API and
+Web (including the desktop Dart bridge) as described above. Set
+`TEST_DATABASE_URL` to that loopback database; `apps/web/scripts/issue50-browser-journey.mjs`
+runs Chromium and automated WebKit against real local API persistence with fresh
+verified author and independent moderator accounts. It removes those accounts
+afterward. Its stored completion report is deliberately synthetic protocol
+evidence, not a phone playthrough. `apps/web/scripts/issue50-performance.mjs`
+measures validated representative and maximum maps in Chromium. See the
+[issue #50 evidence](../../docs/evidence/2026-09-29-issue50/README.md) for
+commands, fixtures, screenshots, measurements and open acceptance items.
 
 To remove this feature: remove the one import and JSX mount from `Workshop.tsx`,
 delete `src/desktop-playtest/`, `desktop-runtime/`, and

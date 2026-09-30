@@ -1,6 +1,7 @@
 .community-page { min-height: 100dvh; background: #faf5e9; color: #223c42; padding: 0 clamp(20px,5vw,78px) 35px; }
 .community-header { min-height: 104px; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid #223c4230; flex-wrap: wrap; padding: 18px 0; }
 .community-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; font-size: 13px; }
+.community-role { color: #35565b; font-size: 12px; }
 .community-page a,.community-dialog a { color: inherit; text-underline-offset: 4px; }
 .community-header a[aria-current="page"] { font-weight: 700; text-decoration-thickness: 2px; }
 .community-main { max-width: 1160px; margin: 0 auto; }
@@ -89,3 +90,16 @@
 .community-toolbar { display: flex; flex-wrap: wrap; gap: 15px; align-items: center; justify-content: space-between; margin: 25px 0; }
 .community-page-footer { border-top: 1px solid #223c4230; margin-top: 50px; padding-top: 24px; font-size: 12px; }
 @media (max-width: 700px) { .community-header nav { gap: 12px; } .community-header .account-wordmark { font-size: 25px; } .community-filter { padding: 16px; } .community-filter label { flex: 1; min-width: 130px; } .community-dialog { padding: 20px; } .community-backdrop { padding: 10px; } .community-dialog { max-height: calc(100dvh - 20px); } .community-dialog>header h2 { font-size: 27px; } .submission-list>article { grid-template-columns: 1fr; } .submission-actions { flex-direction: row; flex-wrap: wrap; } .publication-visibility { align-items: stretch; flex-direction: column; gap: 5px; } .publication-visibility>div { flex-direction: row; align-items: center; flex-wrap: wrap; } .community-profile { padding: 20px; } .community-inspection { padding: 14px; } }
+
+.community-page, .community-dialog { overflow-wrap: anywhere; }
+.community-card, .community-card > header, .community-card footer, .community-filter label { min-width: 0; }
+.community-version-stamp { white-space: normal; }
+.community-version-links a { overflow-wrap: anywhere; }
+.community-page-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 480px) {
+  .community-page { padding: 0 16px 28px; }
+  .community-filter label, .community-filter label:first-child { flex-basis: 100%; min-width: 0; }
+  .community-card { padding: 18px; }
+  .community-card > header, .community-card footer, .community-dialog > header, .publication-history > header { flex-wrap: wrap; }
+  .community-share input { flex-basis: 100%; }
+}

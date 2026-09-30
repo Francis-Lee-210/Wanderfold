@@ -9,6 +9,18 @@ function storage() {
 beforeEach(() => vi.useFakeTimers())
 afterEach(() => vi.useRealTimers())
 describe('Browser draft lifecycle', () => {
+  it('clears only the opened recovery generation on explicit reload', async () => {
+    const store = new RecoveryStore(storage(), 'alice', 'map')
+    const first = new BrowserDraft(store, async action => action()); const stop = first.start()
+    first.model.setTitle('Mine'); expect(await first.flush()).toBe(true)
+    const second = new BrowserDraft(store, async action => action()); const stopSecond = second.start()
+    first.model.setTitle('Another tab'); expect(await first.flush()).toBe(true)
+    expect(await second.clearForReload()).toBe(false)
+    expect(store.load().record?.document.title).toBe('Another tab')
+    expect(await first.clearForReload()).toBe(true)
+    expect(store.load().record).toBeNull()
+    stop(); stopSecond()
+  })
   it('detects another writer inside the exclusive lock and preserves both the local edits and stored copy', async () => {
     const store = new RecoveryStore(storage(), 'local', 'workshop')
     const first = new BrowserDraft(store, async action => action()); const stopFirst = first.start()

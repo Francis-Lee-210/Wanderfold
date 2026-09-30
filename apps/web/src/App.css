@@ -775,6 +775,13 @@
   gap: 7px;
 }
 
+.recovery-status button {
+  margin-left: 6px;
+  text-decoration: underline;
+  font: inherit;
+  color: inherit;
+}
+
 .is-saved>span {
   color: #5c8b7a;
 }
@@ -1014,3 +1021,33 @@
 
 .theme-choice { display: grid; gap: 6px; margin: 14px 12px; font-size: 12px; font-weight: 700; }
 .theme-choice select { width: 100%; min-width: 0; padding: 8px; border: 1px solid var(--line); border-radius: 6px; background: #f9f3e6; color: #223c42; font: inherit; }
+
+.workshop-fallback { display: none; }
+
+/* Side panels occupy 386px here; the map and its controls need roughly 500px. */
+@media (max-width: 899px) {
+  .workshop { height: auto; min-height: 100dvh; }
+  .workshop-fallback { display: block; max-width: 640px; padding: clamp(24px, 5vw, 48px); margin: auto; overflow-wrap: anywhere; }
+  .workshop-fallback h1 { font: clamp(30px, 5vw, 42px)/1.15 Georgia,serif; margin: 16px 0; }
+  .workshop-fallback p { line-height: 1.65; }
+  .workshop-header { flex-wrap: wrap; gap: 10px; }
+  .workshop-header .wordmark { min-width: 0; }
+  .workshop-header .document-heading { display: none; }
+  .workshop-header .header-actions { margin-left: auto; }
+  .workshop-header .header-actions > :not(.workshop-export) { display: none; }
+  .workshop-header .header-actions .primary-button { white-space: nowrap; }
+  .workshop .tool-strip, .workshop .editor-body, .workshop .help-panel { display: none; }
+  .workshop-status { flex-wrap: wrap; overflow-wrap: anywhere; }
+  .workshop-status > span { white-space: normal; }
+  .project-bar { overflow-wrap: anywhere; }
+  .project-bar .sync-message { margin-left: 0; max-width: none; }
+}
+
+@media (max-width: 480px) {
+  .workshop-header .wordmark > span { font-size: 20px; }
+  .workshop-header .wordmark svg { width: 28px; }
+  .workshop-header .header-actions { margin-left: 0; }
+  .project-message { left: 12px; right: 12px; bottom: 12px; padding: 16px; }
+  .decision-backdrop { padding: 12px; }
+  .decision-backdrop section { max-width: 100%; padding: 22px; }
+}

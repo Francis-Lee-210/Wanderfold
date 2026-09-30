@@ -19,6 +19,21 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); sessionStorage.clear() })
 
 describe('author publication controls', () => {
+  it('distinguishes the fixed submission from the current Approved Version in history', async () => {
+    vi.mocked(CommunityApi.prototype.forDraft).mockResolvedValue({ ...publication, currentVersionId: submission.id })
+    vi.mocked(CommunityApi.prototype.history).mockResolvedValue({ publication: { ...publication, currentVersionId: submission.id }, items: [{ ...submission, status: 'approved' }], nextCursor: null })
+    render(<PublicationPanel owner={owner} draftId={draftId} sync={{ ...sync, revision: 2 }} onClose={() => {}} />)
+    expect(await screen.findByText('Current Approved Version · fixed public content')).toBeInTheDocument()
+    expect(screen.getByText(/Working Draft · saved revision 2/)).toBeInTheDocument()
+    expect(screen.getByText(/Later Working Draft edits do not change it/)).toBeInTheDocument()
+  })
+  it('shows failed browser recovery without hiding saved publication history', async () => {
+    vi.mocked(CommunityApi.prototype.forDraft).mockResolvedValue(publication)
+    render(<PublicationPanel owner={owner} draftId={draftId} sync={{ ...sync, dirty: true }} recoveryFailed onClose={() => {}} />)
+    expect(screen.getByRole('alert')).toHaveTextContent('Local recovery failed')
+    expect(await screen.findByText('An original description.')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Submit saved revision 1' })).toBeDisabled()
+  })
   it('does not submit unsaved edits even if the form is submitted directly', async () => {
     const send = vi.spyOn(CommunityApi.prototype, 'submit')
     render(<PublicationPanel owner={owner} draftId={draftId} sync={{ ...sync, dirty: true }} onClose={() => {}} />)
@@ -27,6 +42,8 @@ describe('author publication controls', () => {
     expect(button).toBeDisabled()
     fireEvent.submit(button.closest('form')!)
     expect(send).not.toHaveBeenCalled()
+    expect(screen.getByText(/Working Draft · saved revision 1/)).toBeInTheDocument()
+    expect(screen.getByText(/Unsaved edits are in the editor/)).toBeInTheDocument()
   })
   it('retains the exact uncertain request through remount and newer edits, then disables duplicate pending submissions', async () => {
     const send = vi.spyOn(CommunityApi.prototype, 'submit').mockRejectedValueOnce(new RequestError(0, 'CONNECTION_FAILED', 'Connection interrupted.')).mockResolvedValue({ publication, submission })
@@ -36,11 +53,11 @@ describe('author publication controls', () => {
     await screen.findByRole('alert'); expect(screen.getByLabelText('Stage description')).toBeDisabled()
     const original = send.mock.calls[0][1]; expect(original.expectedRevision).toBe(1)
     first.unmount()
-    render(<PublicationPanel owner={owner} draftId={draftId} sync={{ ...sync, revision: 2, dirty: true }} onClose={() => {}} />)
+    render(<PublicationPanel owner={owner} draftId={draftId} sync={{ ...sync, revision: 2, dirty: true }} recoveryConflict onClose={() => {}} />)
     const retry = await screen.findByRole('button', { name: 'Retry submission · revision 1' })
     await waitFor(() => expect(retry).not.toBeDisabled())
     fireEvent.click(retry)
-    await screen.findByText('Version 1 is pending. The fixed saved revision is 1.')
+    await screen.findByText('Submission version 1 is pending. It contains fixed saved revision 1; later Working Draft edits cannot change it.')
     expect(send.mock.calls[1][1]).toEqual(original)
     expect(screen.getByRole('button', { name: 'Submit saved revision 2' })).toBeDisabled()
     expect(sessionStorage.getItem(`swaybound.publication-attempt.v1:${owner}:${draftId}`)).toBeNull()

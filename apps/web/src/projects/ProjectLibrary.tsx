@@ -4,7 +4,7 @@ import type { LevelDocumentV2 } from '@journalocracy/contracts'
 import { errorMessage, localApi } from './api'
 import type { Account, DraftSummary, ServerDraft } from './api'
 
-export function ProjectLibrary({ account, onOpen, onLocal, onSignOut }: { account: Account; onOpen: (record: ServerDraft) => void; onLocal: () => void; onSignOut: () => Promise<void> }) {
+export function ProjectLibrary({ account, accessAvailable, onOpen, onLocal, onSignOut }: { account: Account; accessAvailable: boolean; onOpen: (record: ServerDraft) => boolean; onLocal: () => void; onSignOut: () => Promise<void> }) {
   const [api] = useState(() => localApi.forAccount(account.id))
   const [archived, setArchived] = useState(false); const [rows, setRows] = useState<DraftSummary[]>([])
   const [cursor, setCursor] = useState<string | null>(null); const [busy, setBusy] = useState(true); const [error, setError] = useState('')
@@ -24,15 +24,18 @@ export function ProjectLibrary({ account, onOpen, onLocal, onSignOut }: { accoun
   }
   async function create() {
     if (!creation.current) { creation.current = { requestId: crypto.randomUUID(), document: blankSheet(title.trim() || 'Untitled fold') }; setRetryCreate(true) }
-    const generation = lifetime.current
-    const record = await api.create(creation.current.document, creation.current.requestId)
-    if (generation !== lifetime.current) return
-    creation.current = null; setRetryCreate(false); onOpen(record)
+    const pending = creation.current; const generation = lifetime.current
+    const record = await api.create(pending.document, pending.requestId)
+    // Keep the idempotency key and payload until the editor actually opens. A response
+    // that lands after access was lost, or after an account switch, must neither reveal
+    // account-private state nor forget the retry that prevents a duplicate stage.
+    if (generation !== lifetime.current || creation.current !== pending || !onOpen(record)) return
+    creation.current = null; setRetryCreate(false)
   }
   async function open(id: string) { const generation = lifetime.current; const record = await api.get(id); if (generation === lifetime.current) onOpen(record) }
   function reload(nextArchived = archived) { lifetime.current++; setBusy(true); setError(''); setRows([]); setCursor(null); setArchived(nextArchived); setRefresh(value => value + 1) }
-  return <main className="library-page"><header className="library-header"><a href="/" className="account-wordmark">Swaybound <span>THE PAPER WORKSHOP</span></a><a href="/community">Community</a><a href="/community/authoring">Author’s desk</a>{account.role === 'admin' && <a href="/community/moderation">Review table</a>}<div><span>{account.name}</span><small>{account.email}</small></div><button disabled={busy} onClick={() => { void run(onSignOut) }}>Sign out</button></header>
-    <section className="library-intro"><p className="eyebrow">YOUR LOCAL COLLECTION</p><h1>Every journey begins<br/>with a blank stage.</h1><p>Compose with tiles. Bring mechanisms to life. Return whenever an idea unfolds.</p></section>
+  return <main hidden={!accessAvailable} inert={!accessAvailable} aria-busy={!accessAvailable} className="library-page"><header className="library-header"><a href="/" className="account-wordmark">Swaybound <span>THE PAPER WORKSHOP</span></a><a href="/community">Community</a><a href="/community/authoring">Author’s desk</a>{account.role === 'admin' && <a href="/community/moderation">Review table</a>}<div><span>{account.name}</span><small>{account.email} · Verified email · Signed in · {account.role === 'admin' ? 'Administrator' : 'Author'}</small></div><button disabled={busy || !accessAvailable} onClick={() => { void run(onSignOut) }}>Sign out</button></header>
+    <section className="library-intro"><p className="eyebrow">YOUR LOCAL COLLECTION</p><h1>Every journey begins<br/>with a blank stage.</h1><p>Your drafts and test results belong to this account. Use Author’s desk for submissions and your reports.{account.role === 'admin' ? ' Review table contains independent moderation; your own work needs another administrator.' : ''}</p></section>
     <form className="new-stage" onSubmit={event => { event.preventDefault(); void run(create) }}><label>Name a new stage<input value={title} onChange={event => setTitle(event.target.value)} placeholder="The lantern garden" maxLength={80} disabled={busy || retryCreate} /></label><button className="primary-button" disabled={busy} type="submit">{retryCreate ? 'Retry creating stage' : 'Create stage'} <span aria-hidden="true">＋</span></button></form>
     <div className="collection-toolbar"><div role="group" aria-label="Project collection"><button disabled={busy} aria-pressed={!archived} onClick={() => reload(false)}>My stages</button><button disabled={busy} aria-pressed={archived} onClick={() => reload(true)}>Archived</button></div><button disabled={busy} onClick={() => reload()}>Refresh</button><button disabled={busy} onClick={onLocal}>Browser sketchbook ↗</button></div>
     {error && <p role="alert" className="account-error">{error}</p>}

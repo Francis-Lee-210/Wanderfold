@@ -69,3 +69,24 @@
 .decision-backdrop h2 { font: 30px Georgia,serif; }
 .decision-backdrop p { line-height: 1.6; }
 @media (max-width: 1000px) { .account-story { padding: 30px; } .account-form-panel { padding: 32px; } .paper-emblem { height: 210px; margin-top: 32px; } .account-story h1 { font-size: 39px; } .project-bar .sync-message { max-width: 240px; } }
+
+@media (max-width: 700px) {
+  .account-page { grid-template-columns: minmax(0, 1fr); }
+  .account-story { padding: 24px; }
+  .account-story h1 { font-size: clamp(32px, 9vw, 39px); }
+  .paper-emblem { display: none; }
+  .account-form-panel { width: 100%; padding: 28px 24px 40px; }
+  .library-page { padding: 0 20px 24px; }
+  .library-header { flex-wrap: wrap; gap: 12px 18px; padding: 18px 0; }
+  .library-header > div { margin-left: 0; text-align: left; min-width: 0; overflow-wrap: anywhere; }
+  .library-intro { padding: 32px 0 20px; }
+  .library-intro h1 { font-size: clamp(32px, 9vw, 46px); }
+  .new-stage { flex-wrap: wrap; padding: 18px; }
+  .new-stage label { flex-basis: 100%; min-width: 0; }
+  .collection-toolbar { flex-wrap: wrap; }
+  .collection-toolbar > button:last-child { margin-left: 0; }
+  .stage-collection { grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
+  .stage-card-content > div, .library-footer { flex-wrap: wrap; }
+}
+
+.account-page, .library-page { overflow-wrap: anywhere; }

@@ -1,0 +1,94 @@
+import assert from 'node:assert/strict'
+import { fileURLToPath } from 'node:url'
+import { chromium, webkit } from 'playwright'
+import { createServer } from 'vite'
+
+const root = fileURLToPath(new URL('..', import.meta.url))
+const widths = [360, 390, 768, 899, 900, 1280, 1440]
+
+async function settleLayout(page) {
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+}
+
+async function assertNoPageOverflow(page, description) {
+  await settleLayout(page)
+  const { viewport, content } = await page.evaluate(() => ({ viewport: window.innerWidth, content: document.documentElement.scrollWidth }))
+  assert.ok(content <= viewport, `${description}: document scroll width ${content}px exceeds viewport ${viewport}px`)
+}
+
+async function checkBrowser(name, browserType, origin) {
+  const browser = await browserType.launch({ headless: true })
+  try {
+    const page = await browser.newPage({ viewport: { width: 900, height: 900 } })
+    const errors = []
+    page.on('pageerror', error => errors.push(error.message))
+    await page.route('http://127.0.0.1:3000/**', async route => {
+      const path = new URL(route.request().url()).pathname
+      const signedOut = path === '/api/v1/me'
+      const emptyCommunity = path === '/api/v1/community/publications'
+      await route.fulfill({
+        status: signedOut ? 401 : emptyCommunity ? 200 : 404,
+        contentType: 'application/json',
+        headers: { 'access-control-allow-origin': origin, 'access-control-allow-credentials': 'true' },
+        body: JSON.stringify(signedOut ? { code: 'UNAUTHORIZED', message: 'Sign in' } : emptyCommunity ? { items: [], nextCursor: null } : { code: 'NOT_FOUND', message: path }),
+      })
+    })
+
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto(`${origin}/`)
+      await page.getByRole('heading', { name: 'Welcome back.' }).waitFor()
+      assert.ok(await page.getByRole('button', { name: /browser-only sketchbook/ }).isVisible())
+      await assertNoPageOverflow(page, `${name} account at ${width}px`)
+
+      await page.goto(`${origin}/community`)
+      await page.getByRole('heading', { name: 'No stages here yet.' }).waitFor()
+      assert.ok(await page.getByRole('link', { name: 'Workshop account' }).isVisible())
+      await assertNoPageOverflow(page, `${name} community at ${width}px`)
+    }
+
+    await page.setViewportSize({ width: 900, height: 900 })
+    await page.goto(`${origin}/`)
+    await page.getByRole('button', { name: /browser-only sketchbook/ }).click()
+    const editor = page.locator('.editor-body')
+    const fallback = page.locator('.workshop-fallback')
+    assert.ok(await editor.isVisible(), `${name}: editor should be visible at 900px`)
+    assert.ok(!await fallback.isVisible(), `${name}: fallback should be hidden at 900px`)
+    const canvas = await page.locator('.map-canvas').elementHandle()
+    assert.ok(canvas, `${name}: missing editor canvas`)
+    await page.getByLabel('Level title').fill('Responsive browser regression')
+    await page.getByLabel('Level title').blur()
+    await assertNoPageOverflow(page, `${name} workshop at 900px`)
+
+    await page.setViewportSize({ width: 899, height: 900 })
+    await settleLayout(page)
+    assert.ok(await fallback.isVisible(), `${name}: fallback should be visible at 899px`)
+    assert.ok(!await editor.isVisible(), `${name}: editor should be hidden at 899px`)
+    assert.ok(await page.locator('.workshop-export').isVisible(), `${name}: export should remain visible`)
+    assert.ok(await page.locator('.project-bar button').first().isVisible(), `${name}: guarded navigation should remain visible`)
+    await assertNoPageOverflow(page, `${name} workshop at 899px`)
+
+    await page.setViewportSize({ width: 900, height: 900 })
+    await settleLayout(page)
+    assert.ok(await editor.isVisible(), `${name}: editor should return at 900px`)
+    assert.ok(!await fallback.isVisible(), `${name}: fallback should hide at 900px`)
+    assert.equal(await page.getByLabel('Level title').inputValue(), 'Responsive browser regression')
+    assert.ok(await page.evaluate(node => document.querySelector('.map-canvas') === node, canvas), `${name}: resizing remounted the canvas`)
+    await assertNoPageOverflow(page, `${name} restored workshop at 900px`)
+    assert.deepEqual(errors, [], `${name}: uncaught browser errors`)
+    console.log(`${name}: responsive browser checks passed`)
+  } finally {
+    await browser.close()
+  }
+}
+
+const server = await createServer({ root, logLevel: 'error', server: { host: '127.0.0.1', port: 0 } })
+try {
+  await server.listen()
+  const address = server.httpServer.address()
+  assert.ok(address && typeof address !== 'string')
+  const origin = `http://127.0.0.1:${address.port}`
+  for (const [name, browserType] of [['Chromium', chromium], ['WebKit', webkit]]) await checkBrowser(name, browserType, origin)
+} finally {
+  await server.close()
+}

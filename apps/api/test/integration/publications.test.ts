@@ -141,6 +141,44 @@ describe('local publication lifecycle on PostgreSQL', () => {
     await expect(services.publishing.visibility(moderator.id, own.publication.id, { expectedRevision: 2, blocked: false, reason: 'I should not unblock my own level.' }, true)).rejects.toMatchObject({ code: 'SELF_REVIEW_FORBIDDEN' })
   })
 
+  it('enforces visitor, owner, administrator and expired-session boundaries on direct requests', async () => {
+    const map = await draft(alice)
+    const pending = await submit(map.id)
+    const ownAdminMap = await draft(moderator)
+    const adminPending = await submit(ownAdminMap.id, input(), moderator)
+    const privateReads = [
+      `/api/v1/drafts/${map.id}`,
+      `/api/v1/drafts/${map.id}/playtest-sessions`,
+      `/api/v1/author/publications/${pending.publication.id}/submissions`,
+      `/api/v1/author/publications/${pending.publication.id}/play-results`,
+      '/api/v1/community/my-reports',
+    ]
+    for (const path of privateReads) expect((await request(guest(), 'GET', path)).statusCode).toBe(401)
+    for (const path of privateReads.slice(0, 4)) {
+      expect((await request(alice, 'GET', path)).statusCode).toBe(200)
+      expect((await request(bob, 'GET', path)).statusCode).toBe(404)
+      expect((await request(moderator, 'GET', path)).statusCode).toBe(404)
+    }
+    expect((await request(guest(), 'GET', '/api/v1/community/publications')).statusCode).toBe(200)
+    expect((await request(bob, 'GET', `/api/v1/submissions/${pending.submission.id}`)).statusCode).toBe(404)
+    expect((await request(moderator, 'GET', `/api/v1/submissions/${pending.submission.id}`)).statusCode).toBe(200)
+    expect((await request(guest(), 'POST', `/api/v1/drafts/${map.id}/submissions`, input())).statusCode).toBe(401)
+    expect((await request(bob, 'POST', `/api/v1/drafts/${map.id}/submissions`, input())).statusCode).toBe(404)
+    expect((await request(bob, 'GET', '/api/v1/moderation/reports')).statusCode).toBe(403)
+    const decision = { decision: 'approved', reason: '' }
+    expect((await request(bob, 'POST', `/api/v1/moderation/submissions/${pending.submission.id}/decision`, decision)).statusCode).toBe(403)
+    expect((await request(moderator, 'POST', `/api/v1/moderation/submissions/${adminPending.submission.id}/decision`, decision)).json().code).toBe('SELF_REVIEW_FORBIDDEN')
+    expect((await request(moderator, 'PATCH', `/api/v1/moderation/publications/${adminPending.publication.id}/visibility`, { expectedRevision: 1, blocked: true, reason: 'Independent review is required.' })).json().code).toBe('SELF_REVIEW_FORBIDDEN')
+    expect((await request(otherModerator, 'POST', `/api/v1/moderation/submissions/${pending.submission.id}/decision`, decision)).statusCode).toBe(200)
+
+    const expired = await register('publication-expired-session')
+    const staleCookie = expired.cookie
+    expect((await request(expired, 'POST', '/api/auth/sign-out', {})).statusCode).toBe(200)
+    expired.cookie = staleCookie
+    expect((await request(expired, 'GET', '/api/v1/drafts')).statusCode).toBe(401)
+    expect((await request(expired, 'GET', '/api/v1/moderation/submissions')).statusCode).toBe(401)
+  })
+
   it('records rejection/withdrawal and permits numbered resubmission without rewriting a final decision', async () => {
     const map = await draft(); const first = await submit(map.id)
     await expect(services.publishing.decide(moderator.id, first.submission.id, { decision: 'rejected', reason: '' })).rejects.toMatchObject({ status: 400 })
@@ -303,6 +341,11 @@ describe('local publication lifecycle on PostgreSQL', () => {
     const resolution = { status: 'dismissed', reason: 'The fixed snapshot works as described.' }
     await expect(services.publishing.resolveReport(moderator.id, report.report.id, resolution)).rejects.toMatchObject({ code: 'SELF_REVIEW_FORBIDDEN' })
     await expect(services.publishing.resolveReport(otherModerator.id, report.report.id, resolution)).rejects.toMatchObject({ code: 'SELF_REVIEW_FORBIDDEN' })
+    for (const client of [moderator, otherModerator]) {
+      const denied = await request(client, 'POST', `/api/v1/moderation/reports/${report.report.id}/resolution`, resolution)
+      expect(denied.statusCode).toBe(403)
+      expect(denied.json().code).toBe('SELF_REVIEW_FORBIDDEN')
+    }
     const third = await register('publication-independent-reviewer'); admins.add(third.id)
     const completed = await services.publishing.resolveReport(third.id, report.report.id, resolution)
     expect(completed.report.status).toBe('dismissed')

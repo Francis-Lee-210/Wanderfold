@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { AsyncLocalStorage } from 'node:async_hooks'
 import { mkdir, readFile, readdir, rename, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
@@ -12,8 +13,11 @@ export interface CapturedMail {
 
 /** Local delivery adapter. Nothing in this module opens an external connection. */
 export class MailCapture {
-  private pending = new Set<Promise<void>>()
-  private failed = false
+  private pending = new Map<number, Promise<boolean>>()
+  private sequence = 0
+  private latestOutcomeSequence = 0
+  private latestOutcomeSucceeded = true
+  private requestOperations = new AsyncLocalStorage<Promise<boolean>[]>()
 
   readonly directory: string
   private origins: readonly string[]
@@ -23,17 +27,35 @@ export class MailCapture {
   }
 
   enqueue(message: Pick<CapturedMail, 'to' | 'subject' | 'url'>): void {
-    const operation = this.write(message).catch(() => { this.failed = true })
-    this.pending.add(operation)
-    void operation.finally(() => this.pending.delete(operation))
+    const sequence = ++this.sequence
+    const operation = this.write(message).then(() => { this.recordOutcome(sequence, true); return true }, () => { this.recordOutcome(sequence, false); return false })
+    this.pending.set(sequence, operation)
+    this.requestOperations.getStore()?.push(operation)
+    void operation.finally(() => this.pending.delete(sequence))
+  }
+
+  async withRequest<T>(work: () => Promise<T>): Promise<{ result: T; flush: () => Promise<void> }> {
+    const operations: Promise<boolean>[] = []
+    const result = await this.requestOperations.run(operations, work)
+    return { result, flush: async () => {
+      const outcomes = await Promise.all(operations)
+      if (outcomes.some(success => !success)) throw new Error('Local email capture failed')
+    } }
   }
 
   async flush(): Promise<void> {
-    await Promise.all(this.pending)
-    if (this.failed) throw new Error('Local email capture failed')
+    const outcomes = await Promise.all(this.pending.values())
+    if (outcomes.some(success => !success)) throw new Error('Local email capture failed')
   }
 
-  get healthy() { return !this.failed }
+  get healthy() { return this.latestOutcomeSucceeded }
+
+  private recordOutcome(sequence: number, succeeded: boolean) {
+    if (sequence >= this.latestOutcomeSequence) {
+      this.latestOutcomeSequence = sequence
+      this.latestOutcomeSucceeded = succeeded
+    }
+  }
 
   private async write(message: Pick<CapturedMail, 'to' | 'subject' | 'url'>) {
     if (!this.origins.includes(new URL(message.url).origin) || message.to.length > 320 || message.subject.length > 160) {
