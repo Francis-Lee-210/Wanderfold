@@ -1,0 +1,1072 @@
+{
+  "schemaVersion": 1,
+  "id": "round-door-gouache-v1",
+  "files": {
+    "hero-bare-v1": {
+      "file": "hero-bare-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "d8d8bfbb6a5674ef7e752f95c99e6589e96907b575e6df6e23ae5aa20e47d7bc"
+    },
+    "hero-cloak-v1": {
+      "file": "hero-cloak-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "15e176a42de0f1a2f5327e1debba7c8214707242c346f9b99567867dd06b8288"
+    },
+    "hero-gifts-v1": {
+      "file": "hero-gifts-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "ebfd1d190660e69955c613c731b9950e54b877492a5e217a05be108c608599ea"
+    },
+    "gandalf-v1": {
+      "file": "gandalf-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "ec74f3770c573cdb0087ac0b915cfd8024634b24e16a211d4de4430360576248"
+    },
+    "hobbiton-day-v1": {
+      "file": "hobbiton-day-v1.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "989b15125c1a673a6f354e831096d047c5a81cc3eace30db56d8c4c5b52dc27c"
+    },
+    "mordor-distance-v1": {
+      "file": "mordor-distance-v1.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "813976bc2986d13fe669d4b7c88248228ffc29688d5c76d46f933313c34ed294"
+    },
+    "companions-v1": {
+      "file": "companions-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "a5956d7551defb20e697815bbead2247b32e0bc4da044307833e24a1d9747ca6"
+    },
+    "terrain-props-v1": {
+      "file": "terrain-props-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "efefbaab94136e2bd9ad683ac209474570ea14672707e670899cbf83fa415748"
+    },
+    "portal-feast-v1": {
+      "file": "portal-feast-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "f5bab55107ac1ae759e8f8017dc9eaeca28ea9ce3950126c47b67c4edeb226bb"
+    },
+    "hobbiton-night-v1": {
+      "file": "hobbiton-night-v1.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "1dac2287d8bc4506e97560af7951f4df0d4321d8fce54fd044a342dfb64a3f7e"
+    },
+    "gollum-v2": {
+      "file": "gollum-v2.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "a69bd0fa9190f355c72537ddd5a447b7e4a2a65c7fc34b9fd9e2a0ce2b9b99a9"
+    },
+    "gandalf-cast-v1": {
+      "file": "gandalf-cast-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "85c824086e2654696e9dbc7974ca1383a754043d48ab67423d94956b490ab452"
+    },
+    "flame-frames-v1": {
+      "file": "flame-frames-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "d0fecfe3ca330a93b999cc326edfe10c794d30c418d82062c4519ce43e4c604c"
+    }
+  },
+  "sprites": {
+    "hero-bare-idle": {
+      "asset": "hero-bare-v1",
+      "rect": [
+        0,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-bare-walk-0": {
+      "asset": "hero-bare-v1",
+      "rect": [
+        384,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-bare-walk-1": {
+      "asset": "hero-bare-v1",
+      "rect": [
+        768,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-bare-walk-2": {
+      "asset": "hero-bare-v1",
+      "rect": [
+        1152,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-bare-walk-3": {
+      "asset": "hero-bare-v1",
+      "rect": [
+        0,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-bare-jump": {
+      "asset": "hero-bare-v1",
+      "rect": [
+        384,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-bare-fall": {
+      "asset": "hero-bare-v1",
+      "rect": [
+        768,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-bare-sit": {
+      "asset": "hero-bare-v1",
+      "rect": [
+        1152,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-idle": {
+      "asset": "hero-cloak-v1",
+      "rect": [
+        0,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-walk-0": {
+      "asset": "hero-cloak-v1",
+      "rect": [
+        384,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-walk-1": {
+      "asset": "hero-cloak-v1",
+      "rect": [
+        768,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-walk-2": {
+      "asset": "hero-cloak-v1",
+      "rect": [
+        1152,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-walk-3": {
+      "asset": "hero-cloak-v1",
+      "rect": [
+        0,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-jump": {
+      "asset": "hero-cloak-v1",
+      "rect": [
+        384,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-fall": {
+      "asset": "hero-cloak-v1",
+      "rect": [
+        768,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-sit": {
+      "asset": "hero-cloak-v1",
+      "rect": [
+        1152,
+        512,
+        384,
+        512
+      ]
+    },
+    "front-bare": {
+      "asset": "hero-gifts-v1",
+      "rect": [
+        0,
+        0,
+        384,
+        560
+      ]
+    },
+    "front-cloak": {
+      "asset": "hero-gifts-v1",
+      "rect": [
+        384,
+        0,
+        384,
+        560
+      ]
+    },
+    "front-brush": {
+      "asset": "hero-gifts-v1",
+      "rect": [
+        768,
+        0,
+        384,
+        560
+      ]
+    },
+    "front-brush-raised": {
+      "asset": "hero-gifts-v1",
+      "rect": [
+        1152,
+        0,
+        384,
+        560
+      ]
+    },
+    "toast": {
+      "asset": "hero-gifts-v1",
+      "rect": [
+        0,
+        560,
+        384,
+        464
+      ]
+    },
+    "plate": {
+      "asset": "hero-gifts-v1",
+      "rect": [
+        384,
+        560,
+        384,
+        464
+      ]
+    },
+    "floating-cloak": {
+      "asset": "hero-gifts-v1",
+      "rect": [
+        768,
+        560,
+        384,
+        464
+      ]
+    },
+    "brush": {
+      "asset": "hero-gifts-v1",
+      "rect": [
+        1152,
+        560,
+        384,
+        464
+      ]
+    },
+    "gandalf-idle": {
+      "asset": "gandalf-v1",
+      "rect": [
+        0,
+        0,
+        384,
+        512
+      ]
+    },
+    "gandalf-walk-0": {
+      "asset": "gandalf-v1",
+      "rect": [
+        384,
+        0,
+        384,
+        512
+      ]
+    },
+    "gandalf-walk-1": {
+      "asset": "gandalf-v1",
+      "rect": [
+        768,
+        0,
+        384,
+        512
+      ]
+    },
+    "gandalf-request": {
+      "asset": "gandalf-v1",
+      "rect": [
+        1152,
+        0,
+        384,
+        512
+      ]
+    },
+    "gandalf-unused-cast": {
+      "asset": "gandalf-v1",
+      "rect": [
+        0,
+        512,
+        384,
+        512
+      ]
+    },
+    "gandalf-offer": {
+      "asset": "gandalf-v1",
+      "rect": [
+        384,
+        512,
+        384,
+        512
+      ]
+    },
+    "gandalf-toast": {
+      "asset": "gandalf-v1",
+      "rect": [
+        768,
+        512,
+        384,
+        512
+      ]
+    },
+    "gandalf-rest": {
+      "asset": "gandalf-v1",
+      "rect": [
+        1152,
+        512,
+        384,
+        512
+      ]
+    },
+    "gandalf-cast": {
+      "asset": "gandalf-cast-v1",
+      "rect": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    "frodo-idle": {
+      "asset": "companions-v1",
+      "rect": [
+        0,
+        0,
+        384,
+        512
+      ]
+    },
+    "frodo-walk-0": {
+      "asset": "companions-v1",
+      "rect": [
+        384,
+        0,
+        384,
+        512
+      ]
+    },
+    "frodo-walk-1": {
+      "asset": "companions-v1",
+      "rect": [
+        768,
+        0,
+        384,
+        512
+      ]
+    },
+    "frodo-wave": {
+      "asset": "companions-v1",
+      "rect": [
+        1152,
+        0,
+        384,
+        512
+      ]
+    },
+    "sam-idle": {
+      "asset": "companions-v1",
+      "rect": [
+        0,
+        512,
+        384,
+        512
+      ]
+    },
+    "sam-walk-0": {
+      "asset": "companions-v1",
+      "rect": [
+        384,
+        512,
+        384,
+        512
+      ]
+    },
+    "sam-walk-1": {
+      "asset": "companions-v1",
+      "rect": [
+        768,
+        512,
+        384,
+        512
+      ]
+    },
+    "sam-wave": {
+      "asset": "companions-v1",
+      "rect": [
+        1152,
+        512,
+        384,
+        512
+      ]
+    },
+    "gollum-watch": {
+      "asset": "gollum-v2",
+      "rect": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    "gollum-run-0": {
+      "asset": "gollum-v2",
+      "rect": [
+        512,
+        0,
+        512,
+        512
+      ]
+    },
+    "gollum-run-1": {
+      "asset": "gollum-v2",
+      "rect": [
+        1024,
+        0,
+        512,
+        512
+      ]
+    },
+    "gollum-leap": {
+      "asset": "gollum-v2",
+      "rect": [
+        0,
+        512,
+        512,
+        512
+      ]
+    },
+    "gollum-land": {
+      "asset": "gollum-v2",
+      "rect": [
+        512,
+        512,
+        512,
+        512
+      ]
+    },
+    "gollum-stop": {
+      "asset": "gollum-v2",
+      "rect": [
+        1024,
+        512,
+        512,
+        512
+      ]
+    },
+    "flame-0": {
+      "asset": "flame-frames-v1",
+      "rect": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    "flame-1": {
+      "asset": "flame-frames-v1",
+      "rect": [
+        512,
+        0,
+        512,
+        512
+      ]
+    },
+    "flame-2": {
+      "asset": "flame-frames-v1",
+      "rect": [
+        1024,
+        0,
+        512,
+        512
+      ]
+    },
+    "flame-3": {
+      "asset": "flame-frames-v1",
+      "rect": [
+        0,
+        512,
+        512,
+        512
+      ]
+    },
+    "flame-4": {
+      "asset": "flame-frames-v1",
+      "rect": [
+        512,
+        512,
+        512,
+        512
+      ]
+    },
+    "flame-5": {
+      "asset": "flame-frames-v1",
+      "rect": [
+        1024,
+        512,
+        512,
+        512
+      ]
+    },
+    "hobbiton-day": {
+      "asset": "hobbiton-day-v1",
+      "rect": [
+        0,
+        0,
+        1774,
+        887
+      ]
+    },
+    "hobbiton-night": {
+      "asset": "hobbiton-night-v1",
+      "rect": [
+        0,
+        0,
+        1774,
+        887
+      ]
+    },
+    "mordor-distance": {
+      "asset": "mordor-distance-v1",
+      "rect": [
+        0,
+        0,
+        1774,
+        887
+      ]
+    },
+    "grass-surface": {
+      "asset": "terrain-props-v1",
+      "rect": [
+        25,
+        238,
+        462,
+        198
+      ]
+    },
+    "ash-surface": {
+      "asset": "terrain-props-v1",
+      "rect": [
+        541,
+        241,
+        455,
+        215
+      ]
+    },
+    "grass-fill": {
+      "asset": "terrain-props-v1",
+      "rect": [
+        120,
+        318,
+        250,
+        110
+      ]
+    },
+    "ash-fill": {
+      "asset": "terrain-props-v1",
+      "rect": [
+        650,
+        315,
+        270,
+        120
+      ]
+    },
+    "bridge": {
+      "asset": "terrain-props-v1",
+      "rect": [
+        1040,
+        254,
+        480,
+        171
+      ]
+    },
+    "vent": {
+      "asset": "terrain-props-v1",
+      "rect": [
+        10,
+        750,
+        500,
+        205
+      ]
+    },
+    "crumble": {
+      "asset": "terrain-props-v1",
+      "rect": [
+        545,
+        691,
+        465,
+        250
+      ]
+    },
+    "mirror": {
+      "asset": "terrain-props-v1",
+      "rect": [
+        1066,
+        532,
+        322,
+        405
+      ]
+    },
+    "receiver": {
+      "asset": "terrain-props-v1",
+      "rect": [
+        1360,
+        770,
+        150,
+        172
+      ]
+    },
+    "door-closed": {
+      "asset": "portal-feast-v1",
+      "rect": [
+        0,
+        0,
+        500,
+        505
+      ]
+    },
+    "door-open": {
+      "asset": "portal-feast-v1",
+      "rect": [
+        510,
+        0,
+        455,
+        505
+      ]
+    },
+    "table": {
+      "asset": "portal-feast-v1",
+      "rect": [
+        965,
+        175,
+        560,
+        330
+      ]
+    },
+    "chair": {
+      "asset": "portal-feast-v1",
+      "rect": [
+        118,
+        574,
+        300,
+        397
+      ]
+    },
+    "lanterns": {
+      "asset": "portal-feast-v1",
+      "rect": [
+        570,
+        517,
+        363,
+        470
+      ]
+    },
+    "host-serve": {
+      "asset": "portal-feast-v1",
+      "rect": [
+        1000,
+        551,
+        255,
+        432
+      ]
+    },
+    "host-toast": {
+      "asset": "portal-feast-v1",
+      "rect": [
+        1260,
+        548,
+        265,
+        428
+      ]
+    }
+  },
+  "anchors": {
+    "hero-bare-idle": {
+      "feet": 499,
+      "height": 454,
+      "pivot": 197
+    },
+    "hero-bare-walk-0": {
+      "feet": 494,
+      "height": 453,
+      "pivot": 206.5
+    },
+    "hero-bare-walk-1": {
+      "feet": 497,
+      "height": 450,
+      "pivot": 198.5
+    },
+    "hero-bare-walk-2": {
+      "feet": 496,
+      "height": 450,
+      "pivot": 202.5
+    },
+    "hero-bare-walk-3": {
+      "feet": 489,
+      "height": 446,
+      "pivot": 216
+    },
+    "hero-bare-jump": {
+      "feet": 419,
+      "height": 388,
+      "pivot": 205
+    },
+    "hero-bare-fall": {
+      "feet": 483,
+      "height": 424,
+      "pivot": 220
+    },
+    "hero-bare-sit": {
+      "feet": 479,
+      "height": 382,
+      "pivot": 201.5
+    },
+    "hero-cloak-idle": {
+      "feet": 506,
+      "height": 446,
+      "pivot": 192
+    },
+    "hero-cloak-walk-0": {
+      "feet": 504,
+      "height": 446,
+      "pivot": 185.5
+    },
+    "hero-cloak-walk-1": {
+      "feet": 504,
+      "height": 442,
+      "pivot": 176
+    },
+    "hero-cloak-walk-2": {
+      "feet": 504,
+      "height": 442,
+      "pivot": 186.5
+    },
+    "hero-cloak-walk-3": {
+      "feet": 467,
+      "height": 426,
+      "pivot": 222
+    },
+    "hero-cloak-jump": {
+      "feet": 409,
+      "height": 370,
+      "pivot": 193
+    },
+    "hero-cloak-fall": {
+      "feet": 459,
+      "height": 405,
+      "pivot": 204.5
+    },
+    "hero-cloak-sit": {
+      "feet": 470,
+      "height": 308,
+      "pivot": 203
+    },
+    "front-bare": {
+      "feet": 544,
+      "height": 508,
+      "pivot": 209.5
+    },
+    "front-cloak": {
+      "feet": 544,
+      "height": 504,
+      "pivot": 202
+    },
+    "front-brush": {
+      "feet": 544,
+      "height": 507,
+      "pivot": 191.5
+    },
+    "front-brush-raised": {
+      "feet": 544,
+      "height": 531,
+      "pivot": 197.5
+    },
+    "toast": {
+      "feet": 405,
+      "height": 365,
+      "pivot": 205
+    },
+    "plate": {
+      "feet": 407,
+      "height": 361,
+      "pivot": 192
+    },
+    "floating-cloak": {
+      "feet": 400,
+      "height": 338,
+      "pivot": 192
+    },
+    "brush": {
+      "feet": 403,
+      "height": 367,
+      "pivot": 132
+    },
+    "gandalf-idle": {
+      "feet": 502,
+      "height": 487,
+      "pivot": 201
+    },
+    "gandalf-walk-0": {
+      "feet": 500,
+      "height": 486,
+      "pivot": 196.5
+    },
+    "gandalf-walk-1": {
+      "feet": 500,
+      "height": 486,
+      "pivot": 188.5
+    },
+    "gandalf-request": {
+      "feet": 502,
+      "height": 487,
+      "pivot": 201.5
+    },
+    "gandalf-unused-cast": {
+      "feet": 472,
+      "height": 467,
+      "pivot": 199
+    },
+    "gandalf-offer": {
+      "feet": 479,
+      "height": 474,
+      "pivot": 171
+    },
+    "gandalf-toast": {
+      "feet": 479,
+      "height": 359,
+      "pivot": 193.5
+    },
+    "gandalf-rest": {
+      "feet": 477,
+      "height": 345,
+      "pivot": 182.5
+    },
+    "gandalf-cast": {
+      "feet": 1189,
+      "height": 1126,
+      "pivot": 633
+    },
+    "frodo-idle": {
+      "feet": 486,
+      "height": 446,
+      "pivot": 197.5
+    },
+    "frodo-walk-0": {
+      "feet": 480,
+      "height": 434,
+      "pivot": 185
+    },
+    "frodo-walk-1": {
+      "feet": 481,
+      "height": 435,
+      "pivot": 188
+    },
+    "frodo-wave": {
+      "feet": 488,
+      "height": 447,
+      "pivot": 190.5
+    },
+    "sam-idle": {
+      "feet": 471,
+      "height": 449,
+      "pivot": 193
+    },
+    "sam-walk-0": {
+      "feet": 468,
+      "height": 449,
+      "pivot": 194.5
+    },
+    "sam-walk-1": {
+      "feet": 468,
+      "height": 448,
+      "pivot": 185.5
+    },
+    "sam-wave": {
+      "feet": 473,
+      "height": 451,
+      "pivot": 193.5
+    },
+    "gollum-watch": {
+      "feet": 429,
+      "height": 284,
+      "pivot": 243.5
+    },
+    "gollum-run-0": {
+      "feet": 415,
+      "height": 300,
+      "pivot": 252
+    },
+    "gollum-run-1": {
+      "feet": 415,
+      "height": 298,
+      "pivot": 250
+    },
+    "gollum-leap": {
+      "feet": 347,
+      "height": 305,
+      "pivot": 295.5
+    },
+    "gollum-land": {
+      "feet": 411,
+      "height": 279,
+      "pivot": 274
+    },
+    "gollum-stop": {
+      "feet": 415,
+      "height": 380,
+      "pivot": 265.5
+    },
+    "flame-0": {
+      "feet": 499,
+      "height": 350,
+      "pivot": 265.5
+    },
+    "flame-1": {
+      "feet": 499,
+      "height": 433,
+      "pivot": 252.5
+    },
+    "flame-2": {
+      "feet": 500,
+      "height": 477,
+      "pivot": 264
+    },
+    "flame-3": {
+      "feet": 488,
+      "height": 454,
+      "pivot": 287.5
+    },
+    "flame-4": {
+      "feet": 488,
+      "height": 433,
+      "pivot": 283
+    },
+    "flame-5": {
+      "feet": 487,
+      "height": 386,
+      "pivot": 281.5
+    },
+    "hobbiton-day": {
+      "feet": 887,
+      "height": 887,
+      "pivot": 887
+    },
+    "hobbiton-night": {
+      "feet": 887,
+      "height": 887,
+      "pivot": 887
+    },
+    "mordor-distance": {
+      "feet": 887,
+      "height": 887,
+      "pivot": 887
+    }
+  },
+  "terrainThemes": {
+    "grass-earth": {
+      "fill": "grass-fill",
+      "baseColor": "#695339",
+      "fillWidth": 150,
+      "fillHeight": 80,
+      "fillPattern": "staggered",
+      "ribbonScale": 0.4,
+      "ribbonDepth": 70,
+      "ribbonRise": 8,
+      "surfaces": {
+        "flat": {
+          "sprite": "grass-surface",
+          "baselineStart": 34,
+          "baselineEnd": 34
+        },
+        "up": {
+          "sprite": "grass-surface",
+          "baselineStart": 34,
+          "baselineEnd": 34
+        },
+        "down": {
+          "sprite": "grass-surface",
+          "baselineStart": 34,
+          "baselineEnd": 34
+        }
+      }
+    },
+    "ash-basalt": {
+      "fill": "ash-fill",
+      "baseColor": "#30303a",
+      "fillWidth": 150,
+      "fillHeight": 80,
+      "fillPattern": "staggered",
+      "ribbonScale": 0.4,
+      "ribbonDepth": 70,
+      "ribbonRise": 8,
+      "surfaces": {
+        "flat": {
+          "sprite": "ash-surface",
+          "baselineStart": 35,
+          "baselineEnd": 35
+        },
+        "up": {
+          "sprite": "ash-surface",
+          "baselineStart": 35,
+          "baselineEnd": 35
+        },
+        "down": {
+          "sprite": "ash-surface",
+          "baselineStart": 35,
+          "baselineEnd": 35
+        }
+      }
+    }
+  }
+}

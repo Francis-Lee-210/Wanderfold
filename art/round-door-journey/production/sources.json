@@ -1,0 +1,186 @@
+[
+  {
+    "id": "hero-bare-v1",
+    "file": "hero-bare-v1.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-d03265d1-0553-4a12-aba0-589f42ee6c2e.png",
+    "prompt": "prompts/hero-bare-v1.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/p1/images/c01-c-shire-wayfarer-v1.png"
+    ],
+    "transparent_background": true,
+    "status": "current"
+  },
+  {
+    "id": "hero-cloak-v1",
+    "file": "hero-cloak-v1.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-d8811668-be3f-4f8d-8b01-dc8f9840b8c0.png",
+    "prompt": "prompts/hero-cloak-v1.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/p1/images/c01-c-shire-wayfarer-v1.png"
+    ],
+    "transparent_background": true,
+    "status": "current"
+  },
+  {
+    "id": "hero-gifts-v1",
+    "file": "hero-gifts-v1.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-c91d891d-2a27-43b9-be33-e1cc836a8007.png",
+    "prompt": "prompts/hero-gifts-v1.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/p1/images/c01-c-shire-wayfarer-v1.png"
+    ],
+    "transparent_background": true,
+    "status": "current"
+  },
+  {
+    "id": "gandalf-v1",
+    "file": "gandalf-v1.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-cd073fe4-693c-454f-9544-e2e9c66643c2.png",
+    "prompt": "prompts/gandalf-v1.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/p1/images/n01-s01-gandalf-request-v1.png"
+    ],
+    "transparent_background": true,
+    "status": "current"
+  },
+  {
+    "id": "hobbiton-day-v1",
+    "file": "hobbiton-day-v1.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-1a1a646c-282f-40f2-b6ac-8ee05c8d1cd6.png",
+    "prompt": "prompts/hobbiton-day-v1.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/p1/images/k01-hobbiton-daylight-v1.png"
+    ],
+    "transparent_background": false,
+    "status": "current"
+  },
+  {
+    "id": "mordor-distance-v1",
+    "file": "mordor-distance-v1.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-c6b7ffde-0d9d-4c7f-9139-cc087dfb39d5.png",
+    "prompt": "prompts/mordor-distance-v1.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/p1/images/k03-h01-mordor-flame-cycle-v2.png"
+    ],
+    "transparent_background": false,
+    "status": "current"
+  },
+  {
+    "id": "companions-v1",
+    "file": "companions-v1.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-efc59dcf-8bda-48ed-ad2b-653b493053a8.png",
+    "prompt": "prompts/companions-v1.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/p1/images/k04-n02-frodo-sam-crossing-v1.png"
+    ],
+    "transparent_background": true,
+    "status": "current"
+  },
+  {
+    "id": "gollum-v1",
+    "file": "gollum-v1.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-8f2bbab1-4de7-4f68-a02a-288443094dcc.png",
+    "prompt": "prompts/gollum-v1.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/p1/images/k05-h02-gollum-pursuit-v3.png"
+    ],
+    "transparent_background": true,
+    "status": "archived"
+  },
+  {
+    "id": "terrain-props-v1",
+    "file": "terrain-props-v1.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-f6d5a0ea-ddc9-4b80-a213-882760448a2c.png",
+    "prompt": "prompts/terrain-props-v1.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/p1/images/k01-hobbiton-daylight-v1.png",
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/p1/images/k03-h01-mordor-flame-cycle-v2.png"
+    ],
+    "transparent_background": true,
+    "status": "current"
+  },
+  {
+    "id": "portal-feast-v1",
+    "file": "portal-feast-v1.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-0219b2e9-7453-48ba-8758-e80e3409b903.png",
+    "prompt": "prompts/portal-feast-v1.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/p1/images/k06-s02-hobbiton-feast-v1.png"
+    ],
+    "transparent_background": true,
+    "status": "current"
+  },
+  {
+    "id": "hobbiton-night-v1",
+    "file": "hobbiton-night-v1.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-98216417-ea95-4a39-9f5c-bb1436b1d9c4.png",
+    "prompt": "prompts/hobbiton-night-v1.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/hobbiton-day-v1.png",
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/p1/images/k06-s02-hobbiton-feast-v1.png"
+    ],
+    "transparent_background": false,
+    "status": "current"
+  },
+  {
+    "id": "gollum-v2",
+    "file": "gollum-v2.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-b922fae0-78f6-469b-8967-ff475e146088.png",
+    "prompt": "prompts/gollum-v2.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/p1/images/k05-h02-gollum-pursuit-v3.png"
+    ],
+    "transparent_background": true,
+    "status": "current"
+  },
+  {
+    "id": "gandalf-cast-v1",
+    "file": "gandalf-cast-v1.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-df8baa95-121f-48c4-85fb-8675ad027fe8.png",
+    "prompt": "prompts/gandalf-cast-v1.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/p1/images/n01-s01-gandalf-request-v1.png"
+    ],
+    "transparent_background": true,
+    "status": "current"
+  },
+  {
+    "id": "flame-frames-v1",
+    "file": "flame-frames-v1.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-16ca9755-ffc9-42c4-af50-bec6d1df91c3.png",
+    "prompt": "prompts/flame-frames-v1.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/p1/images/k03-h01-mordor-flame-cycle-v2.png"
+    ],
+    "transparent_background": true,
+    "status": "current"
+  }
+]

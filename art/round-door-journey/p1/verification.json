@@ -1,0 +1,44 @@
+{
+  "date": "2026-10-01",
+  "artifactChecks": {
+    "result": "PASS",
+    "imagesDecoded": 16,
+    "toolOriginalHashesMatched": 16,
+    "referenceHashesChecked": 38,
+    "localLinksResolved": 87,
+    "textFilesWhitespaceChecked": 23,
+    "commands": [
+      "python3 /private/tmp/verify-round-door-concepts.py",
+      "git diff --no-index --check /dev/null <each new text file>",
+      "git diff --check"
+    ]
+  },
+  "runtimeChecks": "not run; art-only change",
+  "browserReviewBeforeAdditionalHeroes": {
+    "result": "PASS for observed gallery layout",
+    "url": "http://127.0.0.1:8770/art/round-door-journey/p1/index.html#hero",
+    "observed": [
+      "Gallery title, pending-selection status and all 10 current board entries appeared in browser accessibility state.",
+      "Hero navigation opened the A/B section; original artwork loaded, captions were readable and the narrow viewport stacked the two candidates without clipping.",
+      "The tab was marked as a deliverable and left open for user selection."
+    ],
+    "notVerified": [
+      "Wide-viewport side-by-side layout was not visually checked.",
+      "No game runtime was opened or tested."
+    ],
+    "previewCommand": "python3 -m http.server 8770 --bind 127.0.0.1 --directory .",
+    "previewNote": "Initial sandbox socket bind was denied; the permitted localhost-only retry succeeded."
+  },
+  "browserReview": {
+    "result": "PASS for observed C/D gallery section",
+    "url": "http://127.0.0.1:8770/art/round-door-journey/p1/index.html#new-heroes",
+    "observed": [
+      "Reloaded the existing gallery; all 12 current board entries and new C01-C/C01-D labels were present.",
+      "Clicked the new C/D navigation link and visually confirmed the settled section, loaded concept artwork and readable captions in the narrow viewport.",
+      "Gallery tab marked as a deliverable and left open at the new concepts."
+    ],
+    "notVerified": [
+      "Wide-viewport layout and game runtime were not tested."
+    ]
+  }
+}

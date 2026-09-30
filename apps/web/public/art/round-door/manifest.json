@@ -1,0 +1,381 @@
+{
+  "schemaVersion": 1,
+  "id": "round-door-gouache-v1",
+  "files": {
+    "hero-cloak-v1": {
+      "file": "hero-cloak-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "15e176a42de0f1a2f5327e1debba7c8214707242c346f9b99567867dd06b8288"
+    },
+    "mordor-distance-v1": {
+      "file": "mordor-distance-v1.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "813976bc2986d13fe669d4b7c88248228ffc29688d5c76d46f933313c34ed294"
+    },
+    "terrain-props-v1": {
+      "file": "terrain-props-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "efefbaab94136e2bd9ad683ac209474570ea14672707e670899cbf83fa415748"
+    },
+    "flame-frames-v1": {
+      "file": "flame-frames-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "d0fecfe3ca330a93b999cc326edfe10c794d30c418d82062c4519ce43e4c604c"
+    }
+  },
+  "sprites": {
+    "hero-cloak-idle": {
+      "asset": "hero-cloak-v1",
+      "rect": [
+        0,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-walk-0": {
+      "asset": "hero-cloak-v1",
+      "rect": [
+        384,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-walk-1": {
+      "asset": "hero-cloak-v1",
+      "rect": [
+        768,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-walk-2": {
+      "asset": "hero-cloak-v1",
+      "rect": [
+        1152,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-walk-3": {
+      "asset": "hero-cloak-v1",
+      "rect": [
+        0,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-jump": {
+      "asset": "hero-cloak-v1",
+      "rect": [
+        384,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-fall": {
+      "asset": "hero-cloak-v1",
+      "rect": [
+        768,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-sit": {
+      "asset": "hero-cloak-v1",
+      "rect": [
+        1152,
+        512,
+        384,
+        512
+      ]
+    },
+    "flame-0": {
+      "asset": "flame-frames-v1",
+      "rect": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    "flame-1": {
+      "asset": "flame-frames-v1",
+      "rect": [
+        512,
+        0,
+        512,
+        512
+      ]
+    },
+    "flame-2": {
+      "asset": "flame-frames-v1",
+      "rect": [
+        1024,
+        0,
+        512,
+        512
+      ]
+    },
+    "flame-3": {
+      "asset": "flame-frames-v1",
+      "rect": [
+        0,
+        512,
+        512,
+        512
+      ]
+    },
+    "flame-4": {
+      "asset": "flame-frames-v1",
+      "rect": [
+        512,
+        512,
+        512,
+        512
+      ]
+    },
+    "flame-5": {
+      "asset": "flame-frames-v1",
+      "rect": [
+        1024,
+        512,
+        512,
+        512
+      ]
+    },
+    "mordor-distance": {
+      "asset": "mordor-distance-v1",
+      "rect": [
+        0,
+        0,
+        1774,
+        887
+      ]
+    },
+    "grass-surface": {
+      "asset": "terrain-props-v1",
+      "rect": [
+        25,
+        238,
+        462,
+        198
+      ]
+    },
+    "ash-surface": {
+      "asset": "terrain-props-v1",
+      "rect": [
+        541,
+        241,
+        455,
+        215
+      ]
+    },
+    "grass-fill": {
+      "asset": "terrain-props-v1",
+      "rect": [
+        120,
+        318,
+        250,
+        110
+      ]
+    },
+    "ash-fill": {
+      "asset": "terrain-props-v1",
+      "rect": [
+        650,
+        315,
+        270,
+        120
+      ]
+    },
+    "bridge": {
+      "asset": "terrain-props-v1",
+      "rect": [
+        1040,
+        254,
+        480,
+        171
+      ]
+    },
+    "vent": {
+      "asset": "terrain-props-v1",
+      "rect": [
+        10,
+        750,
+        500,
+        205
+      ]
+    },
+    "crumble": {
+      "asset": "terrain-props-v1",
+      "rect": [
+        545,
+        691,
+        465,
+        250
+      ]
+    },
+    "mirror": {
+      "asset": "terrain-props-v1",
+      "rect": [
+        1066,
+        532,
+        322,
+        405
+      ]
+    },
+    "receiver": {
+      "asset": "terrain-props-v1",
+      "rect": [
+        1360,
+        770,
+        150,
+        172
+      ]
+    }
+  },
+  "anchors": {
+    "hero-cloak-idle": {
+      "feet": 506,
+      "height": 446,
+      "pivot": 192
+    },
+    "hero-cloak-walk-0": {
+      "feet": 504,
+      "height": 446,
+      "pivot": 185.5
+    },
+    "hero-cloak-walk-1": {
+      "feet": 504,
+      "height": 442,
+      "pivot": 176
+    },
+    "hero-cloak-walk-2": {
+      "feet": 504,
+      "height": 442,
+      "pivot": 186.5
+    },
+    "hero-cloak-walk-3": {
+      "feet": 467,
+      "height": 426,
+      "pivot": 222
+    },
+    "hero-cloak-jump": {
+      "feet": 409,
+      "height": 370,
+      "pivot": 193
+    },
+    "hero-cloak-fall": {
+      "feet": 459,
+      "height": 405,
+      "pivot": 204.5
+    },
+    "hero-cloak-sit": {
+      "feet": 470,
+      "height": 308,
+      "pivot": 203
+    },
+    "flame-0": {
+      "feet": 499,
+      "height": 350,
+      "pivot": 265.5
+    },
+    "flame-1": {
+      "feet": 499,
+      "height": 433,
+      "pivot": 252.5
+    },
+    "flame-2": {
+      "feet": 500,
+      "height": 477,
+      "pivot": 264
+    },
+    "flame-3": {
+      "feet": 488,
+      "height": 454,
+      "pivot": 287.5
+    },
+    "flame-4": {
+      "feet": 488,
+      "height": 433,
+      "pivot": 283
+    },
+    "flame-5": {
+      "feet": 487,
+      "height": 386,
+      "pivot": 281.5
+    },
+    "mordor-distance": {
+      "feet": 887,
+      "height": 887,
+      "pivot": 887
+    }
+  },
+  "terrainThemes": {
+    "grass-earth": {
+      "fill": "grass-fill",
+      "baseColor": "#695339",
+      "fillWidth": 150,
+      "fillHeight": 80,
+      "fillPattern": "staggered",
+      "ribbonScale": 0.4,
+      "ribbonDepth": 70,
+      "ribbonRise": 8,
+      "surfaces": {
+        "flat": {
+          "sprite": "grass-surface",
+          "baselineStart": 34,
+          "baselineEnd": 34
+        },
+        "up": {
+          "sprite": "grass-surface",
+          "baselineStart": 34,
+          "baselineEnd": 34
+        },
+        "down": {
+          "sprite": "grass-surface",
+          "baselineStart": 34,
+          "baselineEnd": 34
+        }
+      }
+    },
+    "ash-basalt": {
+      "fill": "ash-fill",
+      "baseColor": "#30303a",
+      "fillWidth": 150,
+      "fillHeight": 80,
+      "fillPattern": "staggered",
+      "ribbonScale": 0.4,
+      "ribbonDepth": 70,
+      "ribbonRise": 8,
+      "surfaces": {
+        "flat": {
+          "sprite": "ash-surface",
+          "baselineStart": 35,
+          "baselineEnd": 35
+        },
+        "up": {
+          "sprite": "ash-surface",
+          "baselineStart": 35,
+          "baselineEnd": 35
+        },
+        "down": {
+          "sprite": "ash-surface",
+          "baselineStart": 35,
+          "baselineEnd": 35
+        }
+      }
+    }
+  }
+}

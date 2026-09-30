@@ -2,11 +2,9 @@
 
 > **版本 / Version:** v1 · 2026-09-30。
 >
-> **状态 / Status:** 需求与制作指南已整理；概念图尚未生成或选定，正式美术、机制和关卡尚未实现。 / Brief documented; concepts are not generated or selected, and production art, mechanics and the stage are not implemented.
+> **状态 / Status:** C01-C 与场景方向已确认；第二步正式美术与完整关卡制作中。 / C01-C and the environment direction are selected; full production is in progress.
 >
-> **暂定标题 / Working title:** `5-3 · Beyond the Round Door` / 圆门彼端。标题、内容 ID 和 theme ID 为制作建议，尚未注册。 / Display title and identifiers are proposals, not registered content.
->
-> **本轮范围 / Current scope:** 仅新增本指南。未创建 Issue、切换分支、修改运行代码、生成美术、commit、push、提 PR 或 merge；不更改 5-1、5-2 及其验收材料。 / This request creates the guide only; no issue, branch operation, runtime change, image generation or Git publication is included.
+> **当前授权 / Current authorization:** 在当前分支完成第二步，并在关键阶段通过检查后进行少量本地 commit；不 push 至 main、不提 PR、不 merge。 / Complete production on the current branch with a few verified local milestone commits; no push to main, PR or merge.
 >
 > **依据 / Basis:** 用户本轮故事与机制要求、[通用主题指南](THEME_LEVEL_GUIDE.md)、[5-1 指南](SWAYBOUND_CHAPTER_5_LEVEL_1_GUIDE.md)、[5-2 指南](SWAYBOUND_CHAPTER_5_LEVEL_2_GUIDE.md)及其[最终版本记录](evidence/2026-09-30-alpine-final/README.md)。旧指南中等待接入、旧雪崩和历史流程等表述不覆盖用户最新决定。 / Follow current user decisions and final implementation records rather than superseded passages in older guides.
 
@@ -26,7 +24,7 @@
 
 保留用户指定的 Frodo、Sam、Gollum 和魔多，不将其悄悄改为泛化角色或另一套世界观。巫师目前的要求是“类似甘道夫”，并未确定其必须叫 Gandalf；指南暂称“灰袍巫师”。这是一段为 Swaybound 编排的虚构援助故事，不声称重现小说或电影中的既定事件。
 
-Keep the named characters and Mordor. The wizard is Gandalf-like, but his exact identity is not fixed; use “Grey Wizard” provisionally. The quest is a fictional Swaybound episode rather than a claim of canonical events.
+Keep the named characters and Mordor. The user subsequently confirmed direct use of Gandalf, Frodo and Sam. The quest is a fictional Swaybound episode rather than a claim of canonical events.
 
 ### 1.2 三步制作流程 / Three delivery steps
 
@@ -468,3 +466,7 @@ Treat 60 FPS as a target, measure the device and distinguish estimates from obse
 - [Hobbiton 官方介绍](https://www.hobbitontours.com/)：真实电影布景的地点与景观参考；不作为本关虚构门户、魔多冒险或机制的事实依据。
 
 **本指南的证据边界 / Evidence boundary:** 本轮仅完成文档与文档检查。以上待办、概念清单、参数、路径和实现命令均不表示已生成美术、已实现玩法或已通过真机测试。 / This pass validates documentation only; proposed assets, parameters, paths and checks are not implementation or device evidence.
+
+## 11. Confirmed production amendments — 2026-10-01
+
+The user selected C01-C and authorized full production. The traveller starts without a cloak. Before entering the round door, Gandalf magically grants the selected sage cloak; animate the transformation and hold a front-facing cloak reveal. After the return feast, Gandalf gives a magic gouache paintbrush; present the cloaked traveller from the front again. Gollum must be approximately the traveller’s scale. Preserve shared movement, input, mechanisms, paper menus and campaign storage. Report existing 5-1/5-2 reuse without an unrelated rewrite. Make a small number of local commits only at checked milestones; do not push to main, open a PR or merge.

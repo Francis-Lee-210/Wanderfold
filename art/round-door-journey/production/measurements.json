@@ -1,0 +1,1450 @@
+{
+  "hero-bare-v1": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "d8d8bfbb6a5674ef7e752f95c99e6589e96907b575e6df6e23ae5aa20e47d7bc",
+    "promptSha256": "1e76a56a3d36a590f7ec00c085d0b21727e31687ce1346ed27685a9197277f5f",
+    "referenceHashes": {
+      "art/round-door-journey/p1/images/c01-c-shire-wayfarer-v1.png": "d47ccee0b1b473f6fb60e35e7ca8a48960848b80078db2f9cf9229e4d7ddc6cd"
+    },
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          97,
+          45,
+          297,
+          499
+        ],
+        "feet": 499,
+        "height": 454,
+        "pivot": 197.0
+      },
+      {
+        "rect": [
+          384,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          77,
+          41,
+          336,
+          494
+        ],
+        "feet": 494,
+        "height": 453,
+        "pivot": 206.5
+      },
+      {
+        "rect": [
+          768,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          91,
+          47,
+          306,
+          497
+        ],
+        "feet": 497,
+        "height": 450,
+        "pivot": 198.5
+      },
+      {
+        "rect": [
+          1152,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          69,
+          46,
+          336,
+          496
+        ],
+        "feet": 496,
+        "height": 450,
+        "pivot": 202.5
+      },
+      {
+        "rect": [
+          0,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          74,
+          43,
+          358,
+          489
+        ],
+        "feet": 489,
+        "height": 446,
+        "pivot": 216.0
+      },
+      {
+        "rect": [
+          384,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          78,
+          31,
+          332,
+          419
+        ],
+        "feet": 419,
+        "height": 388,
+        "pivot": 205.0
+      },
+      {
+        "rect": [
+          768,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          75,
+          59,
+          365,
+          483
+        ],
+        "feet": 483,
+        "height": 424,
+        "pivot": 220.0
+      },
+      {
+        "rect": [
+          1152,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          76,
+          97,
+          327,
+          479
+        ],
+        "feet": 479,
+        "height": 382,
+        "pivot": 201.5
+      }
+    ]
+  },
+  "hero-cloak-v1": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "15e176a42de0f1a2f5327e1debba7c8214707242c346f9b99567867dd06b8288",
+    "promptSha256": "e31d4a12c96535b45085327246aad56abd44041361cdc57483d9961d5a13341b",
+    "referenceHashes": {
+      "art/round-door-journey/p1/images/c01-c-shire-wayfarer-v1.png": "d47ccee0b1b473f6fb60e35e7ca8a48960848b80078db2f9cf9229e4d7ddc6cd"
+    },
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          71,
+          60,
+          313,
+          506
+        ],
+        "feet": 506,
+        "height": 446,
+        "pivot": 192.0
+      },
+      {
+        "rect": [
+          384,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          43,
+          58,
+          328,
+          504
+        ],
+        "feet": 504,
+        "height": 446,
+        "pivot": 185.5
+      },
+      {
+        "rect": [
+          768,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          39,
+          62,
+          313,
+          504
+        ],
+        "feet": 504,
+        "height": 442,
+        "pivot": 176.0
+      },
+      {
+        "rect": [
+          1152,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          49,
+          62,
+          324,
+          504
+        ],
+        "feet": 504,
+        "height": 442,
+        "pivot": 186.5
+      },
+      {
+        "rect": [
+          0,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          61,
+          41,
+          383,
+          467
+        ],
+        "feet": 467,
+        "height": 426,
+        "pivot": 222.0
+      },
+      {
+        "rect": [
+          384,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          47,
+          39,
+          339,
+          409
+        ],
+        "feet": 409,
+        "height": 370,
+        "pivot": 193.0
+      },
+      {
+        "rect": [
+          768,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          34,
+          54,
+          375,
+          459
+        ],
+        "feet": 459,
+        "height": 405,
+        "pivot": 204.5
+      },
+      {
+        "rect": [
+          1152,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          33,
+          162,
+          373,
+          470
+        ],
+        "feet": 470,
+        "height": 308,
+        "pivot": 203.0
+      }
+    ]
+  },
+  "hero-gifts-v1": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "ebfd1d190660e69955c613c731b9950e54b877492a5e217a05be108c608599ea",
+    "promptSha256": "9abef520488473a3f80e1bf755bc1af8f4ba6ddc6e5aba05080aab1ccf4ef94f",
+    "referenceHashes": {
+      "art/round-door-journey/p1/images/c01-c-shire-wayfarer-v1.png": "d47ccee0b1b473f6fb60e35e7ca8a48960848b80078db2f9cf9229e4d7ddc6cd"
+    },
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          384,
+          560
+        ],
+        "inkBounds": [
+          45,
+          36,
+          374,
+          544
+        ],
+        "feet": 544,
+        "height": 508,
+        "pivot": 209.5
+      },
+      {
+        "rect": [
+          384,
+          0,
+          384,
+          560
+        ],
+        "inkBounds": [
+          39,
+          40,
+          365,
+          544
+        ],
+        "feet": 544,
+        "height": 504,
+        "pivot": 202.0
+      },
+      {
+        "rect": [
+          768,
+          0,
+          384,
+          560
+        ],
+        "inkBounds": [
+          26,
+          37,
+          357,
+          544
+        ],
+        "feet": 544,
+        "height": 507,
+        "pivot": 191.5
+      },
+      {
+        "rect": [
+          1152,
+          0,
+          384,
+          560
+        ],
+        "inkBounds": [
+          42,
+          13,
+          353,
+          544
+        ],
+        "feet": 544,
+        "height": 531,
+        "pivot": 197.5
+      },
+      {
+        "rect": [
+          0,
+          560,
+          384,
+          464
+        ],
+        "inkBounds": [
+          26,
+          40,
+          384,
+          405
+        ],
+        "feet": 405,
+        "height": 365,
+        "pivot": 205.0
+      },
+      {
+        "rect": [
+          384,
+          560,
+          384,
+          464
+        ],
+        "inkBounds": [
+          0,
+          46,
+          384,
+          407
+        ],
+        "feet": 407,
+        "height": 361,
+        "pivot": 192.0
+      },
+      {
+        "rect": [
+          768,
+          560,
+          384,
+          464
+        ],
+        "inkBounds": [
+          0,
+          62,
+          384,
+          400
+        ],
+        "feet": 400,
+        "height": 338,
+        "pivot": 192.0
+      },
+      {
+        "rect": [
+          1152,
+          560,
+          384,
+          464
+        ],
+        "inkBounds": [
+          0,
+          36,
+          264,
+          403
+        ],
+        "feet": 403,
+        "height": 367,
+        "pivot": 132.0
+      }
+    ]
+  },
+  "gandalf-v1": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "ec74f3770c573cdb0087ac0b915cfd8024634b24e16a211d4de4430360576248",
+    "promptSha256": "76d4c341a89068d6b77dc62bfe7c66bd293d897b3b5dd95af77d3f3576e99acc",
+    "referenceHashes": {
+      "art/round-door-journey/p1/images/n01-s01-gandalf-request-v1.png": "fa282a36779808a9b5d7dfac37c5134d7889192cf3c899a35a630d38e82687f0"
+    },
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          47,
+          15,
+          355,
+          502
+        ],
+        "feet": 502,
+        "height": 487,
+        "pivot": 201.0
+      },
+      {
+        "rect": [
+          384,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          29,
+          14,
+          364,
+          500
+        ],
+        "feet": 500,
+        "height": 486,
+        "pivot": 196.5
+      },
+      {
+        "rect": [
+          768,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          27,
+          14,
+          350,
+          500
+        ],
+        "feet": 500,
+        "height": 486,
+        "pivot": 188.5
+      },
+      {
+        "rect": [
+          1152,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          38,
+          15,
+          365,
+          502
+        ],
+        "feet": 502,
+        "height": 487,
+        "pivot": 201.5
+      },
+      {
+        "rect": [
+          0,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          14,
+          5,
+          384,
+          472
+        ],
+        "feet": 472,
+        "height": 467,
+        "pivot": 199.0
+      },
+      {
+        "rect": [
+          384,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          0,
+          5,
+          342,
+          479
+        ],
+        "feet": 479,
+        "height": 474,
+        "pivot": 171.0
+      },
+      {
+        "rect": [
+          768,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          3,
+          120,
+          384,
+          479
+        ],
+        "feet": 479,
+        "height": 359,
+        "pivot": 193.5
+      },
+      {
+        "rect": [
+          1152,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          0,
+          132,
+          365,
+          477
+        ],
+        "feet": 477,
+        "height": 345,
+        "pivot": 182.5
+      }
+    ]
+  },
+  "hobbiton-day-v1": {
+    "width": 1774,
+    "height": 887,
+    "sha256": "989b15125c1a673a6f354e831096d047c5a81cc3eace30db56d8c4c5b52dc27c",
+    "promptSha256": "e65e7d9dba68f1ad43b95d3740af4d639133ecd7d4fa8a3bbe425455c5f7a339",
+    "referenceHashes": {
+      "art/round-door-journey/p1/images/k01-hobbiton-daylight-v1.png": "077853a99c6f1a23882fba8fa0c5afe30b20503021752040adc6cf2824c0239b"
+    },
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          1774,
+          887
+        ],
+        "inkBounds": [
+          0,
+          0,
+          1774,
+          887
+        ],
+        "feet": 887,
+        "height": 887,
+        "pivot": 887.0
+      }
+    ]
+  },
+  "mordor-distance-v1": {
+    "width": 1774,
+    "height": 887,
+    "sha256": "813976bc2986d13fe669d4b7c88248228ffc29688d5c76d46f933313c34ed294",
+    "promptSha256": "a3892a3eced7bc99e56731151f15e02171d31e70a3253b7543ac096942dd9ae6",
+    "referenceHashes": {
+      "art/round-door-journey/p1/images/k03-h01-mordor-flame-cycle-v2.png": "aeeaf19c33f252f24352e3f81395b26ab02a078d8d9bda78c3e492131f0a30bf"
+    },
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          1774,
+          887
+        ],
+        "inkBounds": [
+          0,
+          0,
+          1774,
+          887
+        ],
+        "feet": 887,
+        "height": 887,
+        "pivot": 887.0
+      }
+    ]
+  },
+  "companions-v1": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "a5956d7551defb20e697815bbead2247b32e0bc4da044307833e24a1d9747ca6",
+    "promptSha256": "15786288bc4bd3c21c40cfd7b25c15827e477db2754b7d5cfada660541084409",
+    "referenceHashes": {
+      "art/round-door-journey/p1/images/k04-n02-frodo-sam-crossing-v1.png": "d569a28b3063cf1f3992bc2f411eafbc615f1a09f35bc596ab19969651f3d19f"
+    },
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          67,
+          40,
+          328,
+          486
+        ],
+        "feet": 486,
+        "height": 446,
+        "pivot": 197.5
+      },
+      {
+        "rect": [
+          384,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          33,
+          46,
+          337,
+          480
+        ],
+        "feet": 480,
+        "height": 434,
+        "pivot": 185.0
+      },
+      {
+        "rect": [
+          768,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          36,
+          46,
+          340,
+          481
+        ],
+        "feet": 481,
+        "height": 435,
+        "pivot": 188.0
+      },
+      {
+        "rect": [
+          1152,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          36,
+          41,
+          345,
+          488
+        ],
+        "feet": 488,
+        "height": 447,
+        "pivot": 190.5
+      },
+      {
+        "rect": [
+          0,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          40,
+          22,
+          346,
+          471
+        ],
+        "feet": 471,
+        "height": 449,
+        "pivot": 193.0
+      },
+      {
+        "rect": [
+          384,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          28,
+          19,
+          361,
+          468
+        ],
+        "feet": 468,
+        "height": 449,
+        "pivot": 194.5
+      },
+      {
+        "rect": [
+          768,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          15,
+          20,
+          356,
+          468
+        ],
+        "feet": 468,
+        "height": 448,
+        "pivot": 185.5
+      },
+      {
+        "rect": [
+          1152,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          29,
+          22,
+          358,
+          473
+        ],
+        "feet": 473,
+        "height": 451,
+        "pivot": 193.5
+      }
+    ]
+  },
+  "gollum-v1": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "3e80e0e7a51999ec485444b8a0e29e9410a68e87acd079a6bc3a3f78449c876b",
+    "promptSha256": "c2c6c11e0ee1357422fb0fbf08984f55e566c0896ff2248c8895302dbb9f04b8",
+    "referenceHashes": {
+      "art/round-door-journey/p1/images/k05-h02-gollum-pursuit-v3.png": "bcd5a37060ab42bec488ffd52670e2d41e200cec9f864952dfefbc8da6dea7d6"
+    },
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          31,
+          233,
+          384,
+          493
+        ],
+        "feet": 493,
+        "height": 260,
+        "pivot": 207.5
+      },
+      {
+        "rect": [
+          384,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          0,
+          191,
+          384,
+          474
+        ],
+        "feet": 474,
+        "height": 283,
+        "pivot": 192.0
+      },
+      {
+        "rect": [
+          768,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          0,
+          190,
+          376,
+          479
+        ],
+        "feet": 479,
+        "height": 289,
+        "pivot": 188.0
+      },
+      {
+        "rect": [
+          1152,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          21,
+          202,
+          361,
+          473
+        ],
+        "feet": 473,
+        "height": 271,
+        "pivot": 191.0
+      },
+      {
+        "rect": [
+          0,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          26,
+          71,
+          384,
+          358
+        ],
+        "feet": 358,
+        "height": 287,
+        "pivot": 205.0
+      },
+      {
+        "rect": [
+          384,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          0,
+          86,
+          384,
+          390
+        ],
+        "feet": 390,
+        "height": 304,
+        "pivot": 192.0
+      },
+      {
+        "rect": [
+          768,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          0,
+          180,
+          384,
+          445
+        ],
+        "feet": 445,
+        "height": 265,
+        "pivot": 192.0
+      },
+      {
+        "rect": [
+          1152,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          0,
+          84,
+          332,
+          430
+        ],
+        "feet": 430,
+        "height": 346,
+        "pivot": 166.0
+      }
+    ]
+  },
+  "terrain-props-v1": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "efefbaab94136e2bd9ad683ac209474570ea14672707e670899cbf83fa415748",
+    "promptSha256": "35ae6e782e9f0158d3ba4301afa0d8bd212bf2de1d4b04cbc5b3be430137d734",
+    "referenceHashes": {
+      "art/round-door-journey/p1/images/k01-hobbiton-daylight-v1.png": "077853a99c6f1a23882fba8fa0c5afe30b20503021752040adc6cf2824c0239b",
+      "art/round-door-journey/p1/images/k03-h01-mordor-flame-cycle-v2.png": "aeeaf19c33f252f24352e3f81395b26ab02a078d8d9bda78c3e492131f0a30bf"
+    },
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "inkBounds": [
+          14,
+          197,
+          512,
+          457
+        ],
+        "feet": 457,
+        "height": 260,
+        "pivot": 263.0
+      },
+      {
+        "rect": [
+          512,
+          0,
+          512,
+          512
+        ],
+        "inkBounds": [
+          19,
+          213,
+          492,
+          471
+        ],
+        "feet": 471,
+        "height": 258,
+        "pivot": 255.5
+      },
+      {
+        "rect": [
+          1024,
+          0,
+          512,
+          512
+        ],
+        "inkBounds": [
+          2,
+          243,
+          494,
+          427
+        ],
+        "feet": 427,
+        "height": 184,
+        "pivot": 248.0
+      },
+      {
+        "rect": [
+          0,
+          512,
+          512,
+          512
+        ],
+        "inkBounds": [
+          13,
+          252,
+          512,
+          437
+        ],
+        "feet": 437,
+        "height": 185,
+        "pivot": 262.5
+      },
+      {
+        "rect": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "inkBounds": [
+          0,
+          171,
+          494,
+          435
+        ],
+        "feet": 435,
+        "height": 264,
+        "pivot": 247.0
+      },
+      {
+        "rect": [
+          1024,
+          512,
+          512,
+          512
+        ],
+        "inkBounds": [
+          14,
+          29,
+          492,
+          429
+        ],
+        "feet": 429,
+        "height": 400,
+        "pivot": 253.0
+      }
+    ]
+  },
+  "portal-feast-v1": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "f5bab55107ac1ae759e8f8017dc9eaeca28ea9ce3950126c47b67c4edeb226bb",
+    "promptSha256": "0e5e4e1f265612d2f499d8d90ac7ab8dcf967ca3264a31144066f9fef8c1e1f9",
+    "referenceHashes": {
+      "art/round-door-journey/p1/images/k06-s02-hobbiton-feast-v1.png": "bc94a7e2fd7633f2c8442f870844591a3ea67424d00edb80f23c27d4f331b0e3"
+    },
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "inkBounds": [
+          19,
+          26,
+          512,
+          495
+        ],
+        "feet": 495,
+        "height": 469,
+        "pivot": 265.5
+      },
+      {
+        "rect": [
+          512,
+          0,
+          512,
+          512
+        ],
+        "inkBounds": [
+          0,
+          26,
+          512,
+          500
+        ],
+        "feet": 500,
+        "height": 474,
+        "pivot": 256.0
+      },
+      {
+        "rect": [
+          1024,
+          0,
+          512,
+          512
+        ],
+        "inkBounds": [
+          0,
+          185,
+          493,
+          500
+        ],
+        "feet": 500,
+        "height": 315,
+        "pivot": 246.5
+      },
+      {
+        "rect": [
+          0,
+          512,
+          512,
+          512
+        ],
+        "inkBounds": [
+          126,
+          75,
+          406,
+          452
+        ],
+        "feet": 452,
+        "height": 377,
+        "pivot": 266.0
+      },
+      {
+        "rect": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "inkBounds": [
+          66,
+          5,
+          512,
+          467
+        ],
+        "feet": 467,
+        "height": 462,
+        "pivot": 289.0
+      },
+      {
+        "rect": [
+          1024,
+          512,
+          512,
+          512
+        ],
+        "inkBounds": [
+          0,
+          43,
+          490,
+          463
+        ],
+        "feet": 463,
+        "height": 420,
+        "pivot": 245.0
+      }
+    ]
+  },
+  "hobbiton-night-v1": {
+    "width": 1774,
+    "height": 887,
+    "sha256": "1dac2287d8bc4506e97560af7951f4df0d4321d8fce54fd044a342dfb64a3f7e",
+    "promptSha256": "3101c2d591b691a44a8d94c7f3aced48df1700639326cf6f76398bc554a157ca",
+    "referenceHashes": {
+      "art/round-door-journey/production/masters/hobbiton-day-v1.png": "989b15125c1a673a6f354e831096d047c5a81cc3eace30db56d8c4c5b52dc27c",
+      "art/round-door-journey/p1/images/k06-s02-hobbiton-feast-v1.png": "bc94a7e2fd7633f2c8442f870844591a3ea67424d00edb80f23c27d4f331b0e3"
+    },
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          1774,
+          887
+        ],
+        "inkBounds": [
+          0,
+          0,
+          1774,
+          887
+        ],
+        "feet": 887,
+        "height": 887,
+        "pivot": 887.0
+      }
+    ]
+  },
+  "gollum-v2": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "a69bd0fa9190f355c72537ddd5a447b7e4a2a65c7fc34b9fd9e2a0ce2b9b99a9",
+    "promptSha256": "890afdd8115ab02734f5561ea329f757cc561d7eae8f3c75e509ca7f56781455",
+    "referenceHashes": {
+      "art/round-door-journey/p1/images/k05-h02-gollum-pursuit-v3.png": "bcd5a37060ab42bec488ffd52670e2d41e200cec9f864952dfefbc8da6dea7d6"
+    },
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "inkBounds": [
+          104,
+          145,
+          383,
+          429
+        ],
+        "feet": 429,
+        "height": 284,
+        "pivot": 243.5
+      },
+      {
+        "rect": [
+          512,
+          0,
+          512,
+          512
+        ],
+        "inkBounds": [
+          8,
+          115,
+          496,
+          415
+        ],
+        "feet": 415,
+        "height": 300,
+        "pivot": 252.0
+      },
+      {
+        "rect": [
+          1024,
+          0,
+          512,
+          512
+        ],
+        "inkBounds": [
+          38,
+          117,
+          462,
+          415
+        ],
+        "feet": 415,
+        "height": 298,
+        "pivot": 250.0
+      },
+      {
+        "rect": [
+          0,
+          512,
+          512,
+          512
+        ],
+        "inkBounds": [
+          81,
+          42,
+          510,
+          347
+        ],
+        "feet": 347,
+        "height": 305,
+        "pivot": 295.5
+      },
+      {
+        "rect": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "inkBounds": [
+          55,
+          132,
+          493,
+          411
+        ],
+        "feet": 411,
+        "height": 279,
+        "pivot": 274.0
+      },
+      {
+        "rect": [
+          1024,
+          512,
+          512,
+          512
+        ],
+        "inkBounds": [
+          147,
+          35,
+          384,
+          415
+        ],
+        "feet": 415,
+        "height": 380,
+        "pivot": 265.5
+      }
+    ]
+  },
+  "gandalf-cast-v1": {
+    "width": 1254,
+    "height": 1254,
+    "sha256": "85c824086e2654696e9dbc7974ca1383a754043d48ab67423d94956b490ab452",
+    "promptSha256": "faa6adefcc5d634feed9e027c4c9e1ccc722e9dd5b425f5efbdb21e43a320d07",
+    "referenceHashes": {
+      "art/round-door-journey/p1/images/n01-s01-gandalf-request-v1.png": "fa282a36779808a9b5d7dfac37c5134d7889192cf3c899a35a630d38e82687f0"
+    },
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          1254,
+          1254
+        ],
+        "inkBounds": [
+          195,
+          63,
+          1071,
+          1189
+        ],
+        "feet": 1189,
+        "height": 1126,
+        "pivot": 633.0
+      }
+    ]
+  },
+  "flame-frames-v1": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "d0fecfe3ca330a93b999cc326edfe10c794d30c418d82062c4519ce43e4c604c",
+    "promptSha256": "3912b5697118bce35a64772634a7c25a1dda32a751c6182e33278fcd5e4708dd",
+    "referenceHashes": {
+      "art/round-door-journey/p1/images/k03-h01-mordor-flame-cycle-v2.png": "aeeaf19c33f252f24352e3f81395b26ab02a078d8d9bda78c3e492131f0a30bf"
+    },
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "inkBounds": [
+          178,
+          149,
+          353,
+          499
+        ],
+        "feet": 499,
+        "height": 350,
+        "pivot": 265.5
+      },
+      {
+        "rect": [
+          512,
+          0,
+          512,
+          512
+        ],
+        "inkBounds": [
+          96,
+          66,
+          409,
+          499
+        ],
+        "feet": 499,
+        "height": 433,
+        "pivot": 252.5
+      },
+      {
+        "rect": [
+          1024,
+          0,
+          512,
+          512
+        ],
+        "inkBounds": [
+          134,
+          23,
+          394,
+          500
+        ],
+        "feet": 500,
+        "height": 477,
+        "pivot": 264.0
+      },
+      {
+        "rect": [
+          0,
+          512,
+          512,
+          512
+        ],
+        "inkBounds": [
+          127,
+          34,
+          448,
+          488
+        ],
+        "feet": 488,
+        "height": 454,
+        "pivot": 287.5
+      },
+      {
+        "rect": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "inkBounds": [
+          99,
+          55,
+          467,
+          488
+        ],
+        "feet": 488,
+        "height": 433,
+        "pivot": 283.0
+      },
+      {
+        "rect": [
+          1024,
+          512,
+          512,
+          512
+        ],
+        "inkBounds": [
+          204,
+          101,
+          359,
+          487
+        ],
+        "feet": 487,
+        "height": 386,
+        "pivot": 281.5
+      }
+    ]
+  }
+}
