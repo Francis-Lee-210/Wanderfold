@@ -10,13 +10,13 @@ From the repository root, run:
 bash scripts/node-tool.sh npm run dev --workspace @journalocracy/web -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Start the database, API on `127.0.0.1:3000` and mail viewer on `127.0.0.1:8025` using [the local backend guide](SWAYBOUND_LOCAL_BACKEND.md). Open `http://127.0.0.1:5173/`. Use the same browser profile and origin to recover the same draft. Account access includes a browser-only sketchbook entrance that still works without signing in. That sketchbook retains its original recovery key and initial floor/start/exit. New database projects begin empty.
+Start the database, API on `127.0.0.1:3000` and mail viewer on `127.0.0.1:8025` using [the local backend guide](SWAYBOUND_LOCAL_BACKEND.md). Open `http://127.0.0.1:5173/`. Use the same browser profile and origin to recover the same draft. Sign in with a verified account to create or open a stage. Public Community browsing remains available without an account. New database projects begin empty; normal authoring entry does not create anonymous local data.
 
 **New sheet** replaces the open project's content with an empty sheet as one undoable operation; it does not create a separate database project. Use **My stages → Create stage** for a separate project. Import is also undoable within the current session. Undo history is bounded and is not restored after a reload.
 
 ## Accounts and database saves
 
-Create a local test account, open the local inbox and follow its verification link, then sign in. Passwords require at least 12 characters. Forgot password sends a recovery link only to the local mail capture; it sends no external email. Resetting the password revokes existing sessions. Reset tokens are removed from the Web address bar and never stored in browser recovery.
+Create a local test account, open the local inbox and follow its verification link, then sign in. New and reset passwords require 8–128 characters with an ASCII uppercase letter, lowercase letter and digit. Enter the same value in Password and Confirm password; each field has its own Show/Hide control. Existing account passwords remain accepted at sign-in. Forgot password sends a recovery link only to the local mail capture; it sends no external email. Resetting the password revokes existing sessions. Reset tokens are removed from the Web address bar and never stored in browser recovery.
 
 My stages lists only the current account's projects with revision and save time. Create, open, archive and restore use actual PostgreSQL data. Archive keeps the document; both archive and restore advance the revision. Pagination loads additional stages without replacing the current page.
 
@@ -30,7 +30,7 @@ On a conflict, current edits remain visible. **Save a new copy** creates a separ
 
 Local recovery is keyed by account ID and project ID, including its base database revision. Stale recovery opens as an explicit conflict. Leaving the editor flushes the latest recovery before navigation, and failures leave the map open for export or an explicit decision to leave. Another tab changing the signed-in account triggers a session refresh and recovery flush. Requests also carry an account precondition checked by the server against the actual session, preventing an old tab's map from being created under a new account after shared cookies change.
 
-The anonymous sketchbook is intentionally separate. To move its content into an account project, export JSON, create a database project, import the JSON, then save. V1 files/maps open as editable V2 copies; saving explicitly upgrades the mutable draft. No immutable published version is changed by this authoring operation.
+A previous browser draft appears as a preservation card at account access and in My stages. Export its newest valid JSON while signed out, or sign in and explicitly confirm **Import into this account**. Cancellation, failure and success retain both original browser copies. An uncertain retry uses the same stored request, and **Open imported stage** opens the acknowledged project without duplicating it. Damaged copies offer a raw recovery export. There is no automatic assignment on sign-in. V1 files/maps open as editable V2 copies; saving explicitly upgrades the mutable draft. No immutable published version is changed by this authoring operation.
 
 ## Build and edit
 
@@ -82,8 +82,8 @@ Copy/Paste buttons and Ctrl/Command + C/V use an **internal workshop clipboard**
 Choose **Play here** in the workshop header. This opens a playable copy of the
 current map, including unsaved edits and any focused property/title value. Add
 one traveller start and one exit first; missing or invalid playable content is
-reported without opening a broken run. Browser sketchbooks can play without
-an account or API server.
+reported without opening a broken run. The open account project supplies this
+copy; playing it does not save or publish the draft.
 
 Move with **A/D** or **Left/Right**, jump with **Space**, restart with **R**, and
 pause with **Escape**. **W/Up** do not jump. **Return to editor** restores the

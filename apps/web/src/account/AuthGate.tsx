@@ -1,6 +1,9 @@
-import { useRef, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
+import { checkPasswordRequirements, isCreationPasswordValid, PASSWORD_POLICY_ERROR } from '@journalocracy/contracts'
 import { errorMessage, localApi, RequestError } from '../projects/api'
+import { LegacyDraftRecovery } from '../projects/LegacyDraftRecovery'
+import { PasswordField } from './PasswordField'
 
 type Mode = 'signin' | 'signup' | 'verifyPending' | 'requestReset' | 'reset'
 type Action = 'signin' | 'signup' | 'resend' | 'requestReset' | 'reset'
@@ -10,6 +13,7 @@ function actionError(failure: unknown, action: Action): string {
   if (failure.status === 429) return failure.retryAt
     ? `Too many requests. Try again after ${new Date(failure.retryAt).toLocaleTimeString()}.`
     : 'Too many requests. Please try again later.'
+  if (failure.code === 'INVALID_PASSWORD_POLICY') return PASSWORD_POLICY_ERROR
   if (action === 'reset' && [400, 401].includes(failure.status)) return 'This recovery link is invalid, expired, or already used. Request a new link.'
   if (action === 'signin' && failure.status === 403) return 'Email verification is still pending. Open the local inbox or request another verification message.'
   if (failure.status === 0) return 'Connection lost. The request may have arrived; check the local inbox before trying again.'
@@ -19,12 +23,17 @@ function actionError(failure: unknown, action: Action): string {
   return errorMessage(failure)
 }
 
-export function AuthGate({ onAuthenticated, onLocal, resetToken, onResetComplete }: { onAuthenticated: () => Promise<void>; onLocal: () => void; resetToken: string | null; onResetComplete?: () => Promise<void> }) {
+export function AuthGate({ onAuthenticated, resetToken, onResetComplete }: { onAuthenticated: () => Promise<void>; resetToken: string | null; onResetComplete?: () => Promise<void> }) {
   const [mode, setMode] = useState<Mode>(resetToken ? 'reset' : 'signin')
   const [busy, setBusy] = useState(false); const [notice, setNotice] = useState(''); const [error, setError] = useState('')
   const [email, setEmail] = useState(''); const form = useRef<HTMLFormElement>(null)
+  const [password, setPassword] = useState('')
+  const requirementsId = useId()
+  const specialCharactersId = useId()
+  const errorId = useId()
+  const creating = mode === 'signup' || mode === 'reset'
   const inFlight = useRef(false)
-  function switchMode(next: Mode) { if (inFlight.current) return; setMode(next); setNotice(''); setError(''); form.current?.reset() }
+  function switchMode(next: Mode) { if (inFlight.current) return; setMode(next); setNotice(''); setError(''); setPassword(''); form.current?.reset() }
   function begin() { if (inFlight.current) return false; inFlight.current = true; setBusy(true); setError(''); setNotice(''); return true }
   function finish() { inFlight.current = false; setBusy(false) }
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -32,6 +41,12 @@ export function AuthGate({ onAuthenticated, onLocal, resetToken, onResetComplete
     const action = mode as Action
     const data = new FormData(event.currentTarget)
     try {
+      const submittedPassword = String(data.get('password') ?? '')
+      if (creating) {
+        setPassword(submittedPassword)
+        if (submittedPassword !== data.get('confirmPassword')) throw new Error('Passwords do not match.')
+        if (!isCreationPasswordValid(submittedPassword)) throw new Error(PASSWORD_POLICY_ERROR)
+      }
       if (mode === 'signin') {
         await localApi.auth('sign-in/email', { email, password: data.get('password') })
         if (!await localApi.me()) throw new Error('Sign-in was not confirmed by the server. Check your session and try again.')
@@ -39,15 +54,15 @@ export function AuthGate({ onAuthenticated, onLocal, resetToken, onResetComplete
       } else if (mode === 'signup') {
         await localApi.auth('sign-up/email', { name: data.get('name'), email, password: data.get('password'), callbackURL: `${location.origin}/?verified=1` })
         setMode('verifyPending')
+        setPassword('')
         setNotice('Request accepted. If a new account was created, check the local inbox for a verification message. If you already have an account, sign in or request another verification message. No session has started.')
       } else if (mode === 'requestReset') {
         await localApi.auth('request-password-reset', { email, redirectTo: `${location.origin}/reset-password` })
         setNotice('Request accepted. If this address has an account, check the local inbox for a recovery link. No external email is sent.')
       } else if (mode === 'reset') {
-        const password = String(data.get('password'))
-        if (password !== data.get('confirmPassword')) throw new Error('The two passwords do not match.')
-        await localApi.auth('reset-password', { token: resetToken, newPassword: password })
+        await localApi.auth('reset-password', { token: resetToken, newPassword: submittedPassword })
         setMode('signin')
+        setPassword('')
         setNotice('Password updated by the server. Existing sessions were revoked; sign in with your new password.')
         form.current?.reset()
         await onResetComplete?.()
@@ -66,16 +81,28 @@ export function AuthGate({ onAuthenticated, onLocal, resetToken, onResetComplete
     finally { finish() }
   }
   return <main className="account-page">
-    <section className="account-story"><a className="account-wordmark" href="/">Swaybound <span>THE PAPER WORKSHOP</span></a><div className="paper-emblem" aria-hidden="true"><i/><b>✦</b><i/></div><p className="eyebrow">A SMALL STAGE. A WORLD IN MOTION.</p><h1>Make a world.<br/>Give it a little sway.</h1><p>Browse published stages or sketch locally without an account. Sign in with a verified account to save private drafts, see results, submit stages and report published work.</p><a href="/community">Browse published stages ↗</a><button onClick={onLocal} disabled={busy}>Open the browser-only sketchbook <span aria-hidden="true">↗</span></button></section>
+    <section className="account-story"><a className="account-wordmark" href="/">Swaybound <span>THE PAPER WORKSHOP</span></a><div className="paper-emblem" aria-hidden="true"><i/><b>✦</b><i/></div><p className="eyebrow">A SMALL STAGE. A WORLD IN MOTION.</p><h1>Make a world.<br/>Give it a little sway.</h1><p>Browse published stages without an account. Sign in with a verified account to save private drafts, see results, submit stages and report published work.</p><a href="/community">Browse published stages ↗</a><LegacyDraftRecovery /></section>
     <section className="account-form-panel" aria-label="Account access" aria-busy={busy}><p className="eyebrow">YOUR LOCAL WORKSHOP</p><h2>{({ signin: 'Welcome back.', signup: 'Take your place.', verifyPending: 'Check your local inbox.', requestReset: 'Find your way back.', reset: 'A fresh beginning.' })[mode]}</h2><p>{mode === 'signup' ? 'Create an account to keep separate projects in the local database.' : mode === 'signin' ? 'Sign in to open your saved stages. Still unverified? Use Resend verification and the local inbox below.' : mode === 'verifyPending' ? 'If a new account was created, verification is pending. Check the local inbox, or sign in or request another verification message if you already have an account.' : 'Recover access through the local mail viewer.'}</p>
       {mode !== 'verifyPending' && <form ref={form} onSubmit={event => { void submit(event) }}><fieldset disabled={busy}>
         {mode === 'signup' && <label>Your name<input name="name" autoComplete="name" maxLength={80} required /></label>}
         {mode !== 'reset' && <label>Email address<input name="email" type="email" autoComplete="email" required maxLength={320} value={email} onChange={event => setEmail(event.target.value)} /></label>}
-        {mode !== 'requestReset' && <label>{mode === 'reset' ? 'New password' : 'Password'}<input name="password" type="password" autoComplete={mode === 'signin' ? 'current-password' : 'new-password'} minLength={12} maxLength={128} required /><small>At least 12 characters.</small></label>}
-        {mode === 'reset' && <label>Confirm new password<input name="confirmPassword" type="password" autoComplete="new-password" minLength={12} maxLength={128} required /></label>}
+        {mode !== 'requestReset' && <PasswordField key={`${mode}-password`} name="password" label="Password" creating={creating}
+          describedBy={creating ? `${requirementsId} ${specialCharactersId}` : undefined}
+          onInput={event => setPassword(event.currentTarget.value)} />}
+        {creating && <>
+          <div className="password-requirements"><p>Password requirements</p>
+            <ul id={requirementsId} aria-label="Password requirements" aria-live="polite" aria-atomic="true">
+              {checkPasswordRequirements(password).map(requirement => <li key={requirement.id} className={requirement.met ? 'is-met' : undefined}>
+                <span aria-hidden="true">{requirement.met ? '✓' : '○'}</span> <span className="password-rule-state">{requirement.met ? 'Met: ' : 'Needed: '}</span>{requirement.label}
+              </li>)}
+            </ul><p id={specialCharactersId}>Special characters are allowed.</p>
+          </div>
+          <PasswordField key={`${mode}-confirm`} name="confirmPassword" label="Confirm password" creating
+            invalid={error === 'Passwords do not match.'} describedBy={error === 'Passwords do not match.' ? errorId : undefined} />
+        </>}
         <button className="primary-button auth-submit" type="submit">{busy ? 'Working…' : ({ signin: 'Sign in', signup: 'Create account', requestReset: 'Send recovery link', reset: 'Update password' })[mode]} <span aria-hidden="true">→</span></button>
       </fieldset></form>}
-      {error && <p role="alert" className="account-error">{error}</p>}{notice && <p role="status" className="account-notice">{notice}</p>}
+      {error && <p id={errorId} role="alert" className="account-error">{error}</p>}{notice && <p role="status" className="account-notice">{notice}</p>}
       <div className="auth-links">{mode !== 'signin' && <button disabled={busy} onClick={() => switchMode('signin')}>Back to sign in</button>}{mode === 'signin' && <><button disabled={busy} onClick={() => switchMode('signup')}>Create an account</button><button disabled={busy} onClick={() => switchMode('requestReset')}>Forgot password?</button></>}{(mode === 'signin' || mode === 'verifyPending') && <button disabled={busy} onClick={() => { void resend() }}>Resend verification</button>}{mode === 'reset' && <button disabled={busy} onClick={() => switchMode('requestReset')}>Request a new recovery link</button>}</div>
       <a className="mail-link" href="http://127.0.0.1:8025/" target="_blank" rel="noreferrer">Open local inbox ↗</a><p className="account-footnote">This inbox is for local development and testing. No external email is sent.<br/>Use a test address and a password unique to this workshop.</p>
     </section>

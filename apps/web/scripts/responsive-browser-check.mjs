@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { fileURLToPath } from 'node:url'
 import { chromium, webkit } from 'playwright'
 import { createServer } from 'vite'
+import { installAccountBrowserFixture } from './account-browser-fixture.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const widths = [360, 390, 768, 899, 900, 1280, 1440]
@@ -22,23 +23,14 @@ async function checkBrowser(name, browserType, origin) {
     const page = await browser.newPage({ viewport: { width: 900, height: 900 } })
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
-    await page.route('http://127.0.0.1:3000/**', async route => {
-      const path = new URL(route.request().url()).pathname
-      const signedOut = path === '/api/v1/me'
-      const emptyCommunity = path === '/api/v1/community/publications'
-      await route.fulfill({
-        status: signedOut ? 401 : emptyCommunity ? 200 : 404,
-        contentType: 'application/json',
-        headers: { 'access-control-allow-origin': origin, 'access-control-allow-credentials': 'true' },
-        body: JSON.stringify(signedOut ? { code: 'UNAUTHORIZED', message: 'Sign in' } : emptyCommunity ? { items: [], nextCursor: null } : { code: 'NOT_FOUND', message: path }),
-      })
-    })
+    const accountFixture = await installAccountBrowserFixture(page, origin, { signedIn: false })
 
     for (const width of widths) {
       await page.setViewportSize({ width, height: 900 })
       await page.goto(`${origin}/`)
       await page.getByRole('heading', { name: 'Welcome back.' }).waitFor()
-      assert.ok(await page.getByRole('button', { name: /browser-only sketchbook/ }).isVisible())
+      assert.ok(await page.getByRole('button', { name: 'Create an account' }).isVisible())
+      assert.equal(await page.getByRole('button', { name: /sketchbook/i }).count(), 0)
       await assertNoPageOverflow(page, `${name} account at ${width}px`)
 
       await page.goto(`${origin}/community`)
@@ -48,10 +40,12 @@ async function checkBrowser(name, browserType, origin) {
     }
 
     await page.setViewportSize({ width: 900, height: 900 })
+    accountFixture.signIn()
     await page.goto(`${origin}/`)
-    await page.getByRole('button', { name: /browser-only sketchbook/ }).click()
+    await page.getByRole('button', { name: /Open stage/ }).click()
     const editor = page.locator('.editor-body')
     const fallback = page.locator('.workshop-fallback')
+    await editor.waitFor({ state: 'visible' })
     assert.ok(await editor.isVisible(), `${name}: editor should be visible at 900px`)
     assert.ok(!await fallback.isVisible(), `${name}: fallback should be hidden at 900px`)
     const canvas = await page.locator('.map-canvas').elementHandle()
