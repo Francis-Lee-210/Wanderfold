@@ -491,6 +491,7 @@ class MechanismSimulation {
         case ComponentKind.blizzard:
         case ComponentKind.climbWall:
         case ComponentKind.piton:
+        case ComponentKind.flameVent:
         case ComponentKind.fallZone:
         case ComponentKind.playerSpawn:
         case ComponentKind.goal:

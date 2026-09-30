@@ -386,7 +386,7 @@ void main() {
         ),
       );
       await routeFrames(tester);
-      expect(find.text('0 / 17'), findsOneWidget);
+      expect(find.text('0 / 18'), findsOneWidget);
       expect(
         find.text('The remaining chapters are still being made.'),
         findsNothing,

@@ -361,6 +361,22 @@
         "Tilt to lower timber bridges; rotate to align light bridges. Short sounds light your torch. Sustain your voice only on the exposed snow slope to resist the wind.",
         "Use Up/Down on climbable walls. A short sound beside a piton secures a safety rope; jump right, then left between peaks. Reach the summit and watch the sunrise to finish."
       ]
+    },
+    {
+      "id": "round-door-journey",
+      "chapter": 5,
+      "number": 3,
+      "kind": "story",
+      "asset": "round-door-journey.stage.json",
+      "title": "Beyond the Round Door",
+      "contentHash": "ccc85878ed3b644538a7fc2e0e5c8c09652636a2200b46cb9d5e9fd5468b21b3",
+      "summary": "Accept Gandalf’s cloak, help Frodo and Sam, escape Gollum and return to a lantern-lit feast.",
+      "briefing": [
+        "Begin in Hobbiton without a cloak. Meet Gandalf and enter the round door after his gift.",
+        "Vents cycle through a clear mouth, warning sparks, active flames and cooling. Watch from safe ground, then cross. Lanterns save your latest safe position.",
+        "Tilt to unfold timber bridges and rotate to align the mirror bridge. Open the companions’ crossing before the pursuit begins. Run and jump to escape Gollum.",
+        "Return through the warm door, share the feast and receive a magic gouache paintbrush. Only the final scene completes this stage."
+      ]
     }
   ]
 }

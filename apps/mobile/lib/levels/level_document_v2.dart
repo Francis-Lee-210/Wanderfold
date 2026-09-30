@@ -269,14 +269,17 @@ List<LevelIssue> _validateLevelV2(
   if (!catalogue.assetPacks.contains(value['assetPackId'])) {
     issue(r'$.assetPackId', 'ASSET_PACK', 'Unknown asset pack');
   }
+  const themePacks = {
+    'alpine-rain': 'alpine-gouache-v1',
+    'alpine-snow': 'alpine-gouache-v1',
+    'alpine-storm': 'alpine-gouache-v1',
+    'alpine-cliff': 'alpine-gouache-v1',
+    'round-door-pastoral': 'round-door-gouache-v1',
+    'round-door-volcanic': 'round-door-gouache-v1',
+  };
   if (value.containsKey('themeId') &&
-      (value['assetPackId'] != 'alpine-gouache-v1' ||
-          !const [
-            'alpine-rain',
-            'alpine-snow',
-            'alpine-storm',
-            'alpine-cliff',
-          ].contains(value['themeId']))) {
+      (!themePacks.containsKey(value['themeId']) ||
+          themePacks[value['themeId']] != value['assetPackId'])) {
     issue(r'$.themeId', 'THEME', 'Unknown theme or incompatible asset pack');
   }
   final title = value['title'];

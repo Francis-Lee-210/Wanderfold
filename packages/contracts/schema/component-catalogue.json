@@ -1539,6 +1539,63 @@
       "inputs": {},
       "outputs": {}
     },
+    "flameVent": {
+      "version": 1,
+      "supportedVersions": [1],
+      "label": "Flame vent",
+      "category": "hazard",
+      "visualId": "component.flameVent",
+      "width": [1,4,1],
+      "height": [1,6,3],
+      "occupancy": "region",
+      "terrain": "any",
+      "track": "none",
+      "sources": [],
+      "parameters": {
+        "dormantMs": {
+          "type": "integer",
+          "label": "Clear interval",
+          "min": 800,
+          "max": 10000,
+          "default": 1800,
+          "unit": "ms"
+        },
+        "warningMs": {
+          "type": "integer",
+          "label": "Warning",
+          "min": 600,
+          "max": 4000,
+          "default": 1200,
+          "unit": "ms"
+        },
+        "activeMs": {
+          "type": "integer",
+          "label": "Eruption",
+          "min": 300,
+          "max": 3000,
+          "default": 700,
+          "unit": "ms"
+        },
+        "coolingMs": {
+          "type": "integer",
+          "label": "Cooling",
+          "min": 200,
+          "max": 3000,
+          "default": 500,
+          "unit": "ms"
+        },
+        "phaseMs": {
+          "type": "integer",
+          "label": "Cycle offset",
+          "min": 0,
+          "max": 10000,
+          "default": 0,
+          "unit": "ms"
+        }
+      },
+      "inputs": {},
+      "outputs": {}
+    },
     "fallZone": {
       "version": 1,
       "supportedVersions": [1],

@@ -1,0 +1,284 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+
+import '../../levels/component_catalogue.dart';
+import '../../levels/round_door_stage.dart';
+import '../../preferences/player_preferences.dart';
+import '../../sensors/synthetic_sensor_device.dart';
+import '../glowworm/cavern_capture.dart';
+import '../audio/game_audio.dart';
+import '../audio/audioplayers_game_audio.dart';
+import '../glowworm/gouache_assets.dart';
+import '../input/world_input_frame.dart';
+import '../movement/player_input_frame.dart';
+import '../run_completion.dart';
+import '../world/level_checkpoint.dart';
+import '../world/level_simulation.dart';
+import 'round_door_run.dart';
+
+class RoundDoorController extends ChangeNotifier {
+  RoundDoorController({
+    required RoundDoorStage stage,
+    LevelCheckpoint? checkpoint,
+    this.resumeNotice,
+    CavernCapture? capture,
+    GameAudio? audio,
+    required this.saveCheckpoint,
+    required this.onCompleted,
+  }) : run = RoundDoorRun(stage),
+       audio = audio ?? AudioplayersGameAudio(),
+       capture =
+           capture ??
+           CavernCapture(
+             author: kIsWeb,
+             device: kIsWeb ? SyntheticSensorDevice() : null,
+             soundEnvironment: 'the round door',
+           ) {
+    if (checkpoint != null) run.restore(checkpoint);
+    this.capture.addListener(_notify);
+  }
+  final RoundDoorRun run;
+  final CavernCapture capture;
+  final GameAudio audio;
+  final Future<bool> Function(LevelCheckpoint?) saveCheckpoint;
+  final void Function(RunCompletion) onCompleted;
+  PlayerPreferences preferences = const PlayerPreferences();
+  GouacheAssets? assets;
+  bool busy = false, closed = false, saving = false, _notified = false;
+  String? error, saveError, resumeNotice, _zone;
+  int _generation = 0;
+  String _configuration = '';
+  Future<void> _saveTail = Future.value();
+  Future<void>? _loading;
+  bool get artReady => assets != null && _zone == run.section.zone;
+  ComponentKind? get stationKind {
+    if (run.cinematic) return null;
+    for (final id in run.world.nearbyStations) {
+      final v = run.world.mechanisms!.view(id);
+      if (!v.active) return v.entity.kind;
+    }
+    return null;
+  }
+
+  bool get tilt => stationKind == ComponentKind.foldingBridge;
+  bool get rotation => stationKind == ComponentKind.prismBridge;
+  String get configuration =>
+      '${run.section.zone}/${run.cinematic}/$stationKind';
+  void _notify() {
+    if (!closed) notifyListeners();
+  }
+
+  Set<String> get _assetIds => {
+    'hero-cloak-v1',
+    'terrain-props-v1',
+    'portal-feast-v1',
+    'flame-frames-v1',
+    if (run.section.zone == 'hobbiton' || run.section.zone == 'feast') ...{
+      'hero-bare-v1',
+      'hero-gifts-v1',
+      'gandalf-v1',
+      'gandalf-cast-v1',
+      run.section.zone == 'hobbiton' ? 'hobbiton-day-v1' : 'hobbiton-night-v1',
+    } else
+      'mordor-distance-v1',
+    if (run.section.zone == 'companions') 'companions-v1',
+    if (['causeway', 'pursuit', 'return'].contains(run.section.zone))
+      'gollum-v2',
+  };
+  Future<void> initialize() async {
+    if (_loading case final pending?) await pending;
+    if (closed || artReady) return;
+    final zone = run.section.zone;
+    final operation = () async {
+      try {
+        final next = await GouacheAssets.load(
+          root: 'assets/art/round-door',
+          assetIds: _assetIds,
+        );
+        if (closed || run.section.zone != zone) {
+          next.dispose();
+          return;
+        }
+        final old = assets;
+        assets = next;
+        _zone = zone;
+        old?.dispose();
+        error = null;
+      } catch (_) {
+        error = 'Artwork could not load. Tap Continue to retry.';
+      }
+    }();
+    _loading = operation;
+    await operation;
+    if (identical(_loading, operation)) _loading = null;
+    _notify();
+  }
+
+  Future<void> resume() async {
+    if (closed || busy || run.completed) return;
+    final generation = ++_generation;
+    busy = true;
+    error = null;
+    resumeNotice = null;
+    _notify();
+    await initialize();
+    if (closed || generation != _generation) return;
+    if (!artReady) {
+      busy = false;
+      run.setPaused(true);
+      _notify();
+      return;
+    }
+    capture.audible = preferences.music;
+    capture.volume = .23 * preferences.volume / 100;
+    capture.motionSensitivity = preferences.motionSensitivity;
+    await audio.configure(preferences);
+    await audio.setScene(active: true, music: false);
+    await capture.start(
+      microphone: false,
+      tilt: tilt || rotation,
+      rotation: rotation,
+      ambienceAssetOverride: run.section.zone == 'hobbiton'
+          ? 'audio/round-door-meadow.wav'
+          : run.section.zone == 'feast'
+          ? 'audio/round-door-feast.wav'
+          : 'audio/round-door-ash.wav',
+    );
+    if (closed || generation != _generation) return;
+    _configuration = configuration;
+    busy = false;
+    error = capture.error;
+    run.setPaused(error != null);
+    _notify();
+  }
+
+  Future<void> pause({bool save = true}) async {
+    ++_generation;
+    busy = false;
+    run.setPaused(true);
+    _notify();
+    await capture.stop();
+    await audio.stop();
+    if (save) await persist();
+  }
+
+  void step(
+    PlayerInputFrame input, {
+    WorldInputFrame? authorInput,
+    MovementInputMode movementMode = MovementInputMode.touch,
+  }) {
+    if (closed || busy || run.paused || !artReady) return;
+    final saveRevision = run.saveRevision, sceneBefore = run.sceneSeconds;
+    final events = run.step(
+      input,
+      authorInput ?? capture.frame(run.ticks + 1),
+      movementMode: movementMode,
+    );
+    for (final event in events) {
+      final cue = switch (event) {
+        LevelEvent.jumped => SoundCue.jump,
+        LevelEvent.landed => SoundCue.landing,
+        LevelEvent.checkpoint => SoundCue.checkpoint,
+        LevelEvent.died => SoundCue.death,
+        LevelEvent.mechanismActivated => SoundCue.mechanismSuccess,
+        _ => null,
+      };
+      if (cue != null) unawaited(audio.play(cue));
+    }
+    if (run.cinematic &&
+        ((sceneBefore < 11 && run.sceneSeconds >= 11) ||
+            (sceneBefore < 26 && run.sceneSeconds >= 26))) {
+      unawaited(audio.play(SoundCue.gate));
+    }
+    if (run.saveRevision != saveRevision) unawaited(persist());
+    if (run.completed) {
+      _complete();
+      return;
+    }
+    if (configuration != _configuration || events.contains(LevelEvent.died)) {
+      unawaited(_reconfigure());
+    }
+  }
+
+  Future<void> _reconfigure() async {
+    final generation = _generation + 1;
+    await pause(save: false);
+    if (!closed && generation == _generation) await resume();
+  }
+
+  void _complete() {
+    if (_notified) return;
+    _notified = true;
+    onCompleted(run.completion);
+    unawaited(audio.play(SoundCue.completion));
+    unawaited(capture.stop());
+    _notify();
+  }
+
+  Future<void> persist() {
+    final snapshot = run.snapshot();
+    final operation = _saveTail.then((_) async {
+      if (closed) return;
+      saving = true;
+      _notify();
+      try {
+        saveError = await saveCheckpoint(snapshot)
+            ? null
+            : 'Progress could not be saved. Retry before leaving.';
+      } catch (_) {
+        saveError = 'Progress could not be saved. Retry before leaving.';
+      }
+      saving = false;
+      _notify();
+    });
+    _saveTail = operation.catchError((Object _) {});
+    return operation;
+  }
+
+  Future<void> restart() async {
+    await pause(save: false);
+    _notified = false;
+    run.restart();
+    await initialize();
+    await persist();
+    _notify();
+  }
+
+  Future<void> returnToRest() async {
+    await pause();
+    run.returnToRest();
+    await initialize();
+    _notify();
+  }
+
+  Future<void> inspectSection(int index) async {
+    await pause(save: false);
+    _notified = false;
+    run.restart();
+    run.inspectSection(index);
+    await initialize();
+    await persist();
+    _notify();
+  }
+
+  Future<void> skip() async {
+    if (!run.cinematic || run.sceneSeconds < 3) return;
+    await pause();
+    run.skipScene();
+    await persist();
+    if (run.completed) _complete();
+    _notify();
+  }
+
+  Future<void> close({bool save = true}) async {
+    if (closed) return;
+    await pause(save: save);
+    closed = true;
+    capture.removeListener(_notify);
+    await capture.close();
+    await audio.dispose();
+    assets?.dispose();
+    super.dispose();
+  }
+}

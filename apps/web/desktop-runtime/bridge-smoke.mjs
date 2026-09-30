@@ -143,3 +143,23 @@ for (const zone of ['foothills','snowline','upper','cliff']) {
   call({type:'dispose'})
 }
 console.log('PASS four bounded alpine snapshots through compiled JavaScript bridge')
+
+for (const zone of ['hobbiton','ash','causeway','companions','pursuit','return','feast']) {
+  const doc = JSON.parse(readFileSync(new URL(`round-door-${zone}.region.json`, levels), 'utf8'))
+  const call = create(doc), phases = new Set()
+  for (let i = 0; i < 160; i++) {
+    const state = call({type:'advance', steps:8})
+    assert.equal(state.error, undefined)
+    for (const fire of state.flames) {
+      phases.add(fire.phase)
+      assert.ok(fire.bounds.bottom > fire.bounds.top)
+      assert.ok(fire.progress >= 0 && fire.progress <= 1)
+    }
+  }
+  if (doc.entities.some(e => e.kind === 'flameVent')) assert.deepEqual([...phases].sort(), ['active','cooling','dormant','warning'])
+  const frozen = call({type:'pause',paused:true}).flames
+  assert.deepEqual(call({type:'advance',steps:8}).flames, frozen)
+  assert.ok(call({type:'restart'}).flames.every(f => f.phase === 'dormant'))
+  call({type:'dispose'})
+}
+console.log('PASS seven bounded round-door maps, compiled fire phases, pause and retry')

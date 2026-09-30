@@ -1,3 +1,4 @@
+import { paintFlameVents } from './flame-renderer'
 import { alpineWeather } from '../art/alpine-weather'
 import { drawPaperSprite } from '../art/paper-atlas'
 import { decorationVisibility } from '../art/decoration-visibility'
@@ -69,5 +70,6 @@ export function renderAlpineRuntime(ctx:CanvasRenderingContext2D,size:{width:num
   ctx.restore()
   alpineWeather(ctx,level,state,{x,y,width,height})
   if(torch){const glow=ctx.createRadialGradient(p.x+15,p.y-25,0,p.x+15,p.y-25,240);glow.addColorStop(.22,'#1f304300');glow.addColorStop(1,(state.cavern?.lampSeconds??0)>0?'#1f30431a':'#1f30434d');ctx.fillStyle=glow;ctx.fillRect(x,y,width,height)}
+  paintFlameVents(ctx,state)
   ctx.restore()
 }

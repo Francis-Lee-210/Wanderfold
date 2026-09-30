@@ -1,0 +1,64 @@
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { canonicalJson, COMPONENTS, CHANNELS, componentDefaults, parseLevelV2 } from '../../packages/contracts/dist/index.js';
+const root = new URL('../../', import.meta.url), check = process.argv.includes('--check');
+const hash = d => createHash('sha256').update(canonicalJson(d)).digest('hex');
+function output(path,d,pretty=false) {
+  const url=new URL(path,root),text=JSON.stringify(d,null,pretty?2:0)+'\n';
+  if(check){if(readFileSync(url,'utf8')!==text)throw Error(`Stale round-door file: ${path}`);}
+  else {mkdirSync(new URL('.',url),{recursive:true});writeFileSync(url,text);}
+}
+function map(zone,width=64,pastoral=false) {
+  const height=18;
+  const d={schemaVersion:2,rulesVersion:'swaybound-1',assetPackId:'round-door-gouache-v1',themeId:`round-door-${pastoral?'pastoral':'volcanic'}`,
+    title:`Beyond the Round Door · ${zone}`,dimensions:{width,height,tileSize:32},terrain:Array(width*height).fill('empty'),
+    decorations:{back:Array(width*height).fill('none'),front:Array(width*height).fill('none')},channels:[],entities:[],links:[]};
+  const floor=(a,b,y=15)=>{for(let x=a;x<b;x++)for(let row=y;row<height;row++)d.terrain[row*width+x]='solid';};
+  const e=(kind,id,x,y,options={})=>{
+    const def=COMPONENTS[kind],source=def.sources[0],binding=source?`ch-${source}`:null;
+    if(source&&!d.channels.some(c=>c.id===binding))d.channels.push({id:binding,source,fallback:CHANNELS[source].fallback});
+    d.entities.push({id,kind,definitionVersion:def.version,x,y,width:options.width??def.width[2],height:options.height??def.height[2],rotation:0,
+      parameters:{...componentDefaults(kind),...options.parameters},binding,activation:source?options.activation:null,track:[]});
+  };
+  const vent=(x,phaseMs=0)=>e('flameVent',`vent-${x}`,x,12,{parameters:{phaseMs}});
+  const rest=x=>e('checkpoint',`rest-${x}`,x,14);
+  const finish=(spawn=3,goal=width-4,goalY=14)=>{e('playerSpawn','spawn',spawn,14);e('goal','exit',goal,goalY);parseLevelV2(d,'playable');return d;};
+  return {d,floor,e,vent,rest,finish};
+}
+const maps=[];
+let m=map('hobbiton',32,true);m.floor(0,32);m.floor(21,23,14);m.floor(23,32,13);m.rest(7);m.rest(20);maps.push(m.finish(3,24,12));
+m=map('ash',64);m.floor(0,27);m.floor(30,64);m.rest(12);m.rest(33);m.vent(20);m.vent(44,1400);maps.push(m.finish());
+m=map('causeway',96);m.floor(0,18);m.floor(24,43);m.floor(49,65);m.floor(69,96);
+m.e('foldingBridge','fold',18,15,{width:6,activation:{x:15,y:13,width:3,height:2},parameters:{target:650,dwellMs:500}});
+m.e('prismBridge','prism',43,13,{width:6,activation:{x:40,y:13,width:3,height:2},parameters:{target:-250,tolerance:120,dwellMs:700}});
+m.e('crumblingLedge','crumble',65,15,{width:4});m.rest(26);m.rest(51);m.vent(81);maps.push(m.finish());
+m=map('companions',48);m.floor(0,18);m.floor(24,48);m.rest(14);m.rest(26);
+m.e('foldingBridge','aid-crossing',18,15,{width:6,activation:{x:15,y:13,width:3,height:2},parameters:{target:650,dwellMs:500}});
+maps.push(m.finish());
+m=map('pursuit',64);m.floor(0,28);m.floor(31,43);m.floor(46,64);m.rest(16);m.vent(37,700);m.vent(53,1900);maps.push(m.finish(15));
+m=map('return',48);m.floor(0,18);m.floor(21,48);m.rest(6);m.vent(28,600);maps.push(m.finish());
+m=map('feast',32,true);m.floor(0,32);m.rest(6);maps.push(m.finish(3,28));
+const copy=[
+ ['hobbiton','Before the round door','Meet Gandalf beside the green door. A small kindness begins a long journey.',true],
+ ['ash','The ash road','Watch the vent: dark, warning sparks, flame, then cooling. Cross while the mouth is clear.',false],
+ ['causeway','The broken causeway','Tilt to lower timber bridges. Rotate the mirror to align its beam. Keep moving across cracking shelves.',false],
+ ['companions','A passage for friends','Stand on the gold mark and tilt to open the crossing for Frodo and Sam.',true],
+ ['pursuit','Footsteps behind','Gollum is coming. Run, jump the marked gaps and read the familiar vents.',false],
+ ['return','A light in the stone','The warm round door is ahead. Cross the final vent and reach its threshold.',false],
+ ['feast','Home among the lanterns','Join the feast. Gandalf has one more gift for the traveller.',true],
+];
+const sections=maps.map((d,i)=>{const [zone,label,hint,scenic]=copy[i],asset=`assets/levels/round-door-${zone}.region.json`;output(`apps/mobile/${asset}`,d);return {id:`round-door-${zone}`,zone,label,hint,scenic,asset,sha256:hash(d)};});
+const stage={schemaVersion:1,id:'round-door-journey',rulesVersion:'swaybound-1/round-door-1',assetPackId:'round-door-gouache-v1',sections};
+output('apps/mobile/assets/levels/round-door-journey.stage.json',stage);
+const campaign=JSON.parse(readFileSync(new URL('apps/mobile/assets/levels/campaign.json',root)));
+const entry={id:stage.id,chapter:5,number:3,kind:'story',asset:'round-door-journey.stage.json',title:'Beyond the Round Door',contentHash:hash(stage),
+ summary:'Accept Gandalf’s cloak, help Frodo and Sam, escape Gollum and return to a lantern-lit feast.',
+ briefing:['Begin in Hobbiton without a cloak. Meet Gandalf and enter the round door after his gift.',
+ 'Vents cycle through a clear mouth, warning sparks, active flames and cooling. Watch from safe ground, then cross. Lanterns save your latest safe position.',
+ 'Tilt to unfold timber bridges and rotate to align the mirror bridge. Open the companions’ crossing before the pursuit begins. Run and jump to escape Gollum.',
+ 'Return through the warm door, share the feast and receive a magic gouache paintbrush. Only the final scene completes this stage.']};
+const index=campaign.levels.findIndex(e=>e.id===stage.id);if(index<0)campaign.levels.push(entry);else campaign.levels[index]=entry;
+output('apps/mobile/assets/levels/campaign.json',campaign,true);
+// Ordinary bounded, horizontal workshop examples contain no named story actors.
+for(const pastoral of [true,false]){m=map('workshop',48,pastoral);m.floor(0,18);m.floor(24,48);m.e('foldingBridge','crossing',18,15,{width:6,activation:{x:15,y:13,width:3,height:2}});m.rest(27);m.vent(34);output(`apps/web/public/levels/round-door-${pastoral?'pastoral':'volcanic'}.horizontal.json`,m.finish());}
+console.log(`${check?'Checked':'Built'} seven bounded round-door regions, two workshop examples and Chapter 5-3.`);

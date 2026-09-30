@@ -2,7 +2,7 @@
 
 > **版本 / Version:** v1 · 2026-09-30。
 >
-> **状态 / Status:** C01-C 与场景方向已确认；第二步正式美术与完整关卡制作中。 / C01-C and the environment direction are selected; full production is in progress.
+> **状态 / Status:** C01-C 与场景方向已确认；第二步已实现并通过自动检查，等待第三步用户真机体验。 / Step two is implemented and checked; step-three user/device acceptance is pending.
 >
 > **当前授权 / Current authorization:** 在当前分支完成第二步，并在关键阶段通过检查后进行少量本地 commit；不 push 至 main、不提 PR、不 merge。 / Complete production on the current branch with a few verified local milestone commits; no push to main, PR or merge.
 >
@@ -465,8 +465,13 @@ Treat 60 FPS as a target, measure the device and distinguish estimates from obse
 - [领域术语](../CONTEXT.md)、[Mobile README](../apps/mobile/README.md)、[Web README](../apps/web/README.md)：当前术语、运行入口和工程边界。
 - [Hobbiton 官方介绍](https://www.hobbitontours.com/)：真实电影布景的地点与景观参考；不作为本关虚构门户、魔多冒险或机制的事实依据。
 
-**本指南的证据边界 / Evidence boundary:** 本轮仅完成文档与文档检查。以上待办、概念清单、参数、路径和实现命令均不表示已生成美术、已实现玩法或已通过真机测试。 / This pass validates documentation only; proposed assets, parameters, paths and checks are not implementation or device evidence.
+**本指南的证据边界 / Evidence boundary:** 上述正文保留原始制作要求。2026-10-01 的实现和检查结果以 [implementation handoff](SWAYBOUND_CHAPTER_5_LEVEL_3_IMPLEMENTATION.md) 为准；用户真机验收仍未完成。 / The body preserves the original brief. The implementation handoff records delivered behavior and checks; user/device acceptance remains pending.
 
-## 11. Confirmed production amendments — 2026-10-01
+## 15. Confirmed production amendments — 2026-10-01
 
 The user selected C01-C and authorized full production. The traveller starts without a cloak. Before entering the round door, Gandalf magically grants the selected sage cloak; animate the transformation and hold a front-facing cloak reveal. After the return feast, Gandalf gives a magic gouache paintbrush; present the cloaked traveller from the front again. Gollum must be approximately the traveller’s scale. Preserve shared movement, input, mechanisms, paper menus and campaign storage. Report existing 5-1/5-2 reuse without an unrelated rewrite. Make a small number of local commits only at checked milestones; do not push to main, open a PR or merge.
+
+
+## 16. Production handoff
+
+Step two is implemented on the current feature branch. See [implementation and checks](SWAYBOUND_CHAPTER_5_LEVEL_3_IMPLEMENTATION.md) and the requested [5-1/5-2 reuse audit](SWAYBOUND_CHAPTER_5_REUSE_REPORT.md). Historical proposals and unchecked user-acceptance items above are not claims that step three has been accepted.

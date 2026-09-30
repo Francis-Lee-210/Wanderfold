@@ -6,7 +6,7 @@ The offline campaign needs neither Node nor a backend. The author reports
 manually checking levels 1-1 through 2-2; other levels need polishing. Current
 campaign numbering skips 2-2, so report the stage title and commit as well.
 
-This package contains the Android and iOS Flutter application. It uses Flutter 3.47.2 / Dart 3.13.2, Flame for presentation, and pure Dart movement/level simulation. **Play official levels** opens the offline journey with fifteen story stages, four independent device experiments, guides, completion unlocks and persisted progress. The nineteen official maps use the same editor-exported V2 format; the retired Garden Steps asset remains available for historical compatibility; physical sensor and final whole-product acceptance remain separate. See [campaign operation and modification boundaries](../../docs/SWAYBOUND_CAMPAIGN.md). Debug builds retain **The first fold**, a bundled V1 integration room. **Built-in workshop sample** opens the fixed offline demo bundled as `assets/levels/workshop-trial.v2.json`. To test a map saved in the Web editor, use **Enter workshop playtest** with its QR code, test code or Swaybound link.
+This package contains the Android and iOS Flutter application. It uses Flutter 3.47.2 / Dart 3.13.2, Flame for presentation, and pure Dart movement/level simulation. **Play official levels** opens the offline journey with eighteen story stages across five chapters, four independent device experiments, guides, completion unlocks and persisted progress. Ordinary maps and bounded Chapter 5 regions use the same editor-exported V2 format; the retired Garden Steps asset remains available for historical compatibility; physical sensor and final whole-product acceptance remain separate. See [campaign operation and modification boundaries](../../docs/SWAYBOUND_CAMPAIGN.md). Debug builds retain **The first fold**, a bundled V1 integration room. **Built-in workshop sample** opens the fixed offline demo bundled as `assets/levels/workshop-trial.v2.json`. To test a map saved in the Web editor, use **Enter workshop playtest** with its QR code, test code or Swaybound link.
 
 For normal play, choose **Play official levels → 1-1 · Firstlight Quay → Start stage**. **Begin · The first fold** is a retained debug fixture. The bottom SafeArea controls move left/right and jump; tapping and holding jump have different heights. Keyboard A/D or Left/Right moves, Space jumps, R opens restart options and Escape pauses. Pause, losing native window focus and backgrounding clear input; returning from the background requires Continue. In Settings, **Tap to hold controls** optionally makes each control a toggle: tap again to release, or tap the opposite direction to switch. This also exposes enabled accessibility actions. The default remains pointer-held movement and jump.
 
@@ -201,3 +201,10 @@ concept references, prompts and reproduction instructions live in
 [the production pack](../../art/alpine-ascent/production/README.md).
 Historical 5-2 evidence and unused art trials have been removed; final evidence
 will be prepared after user confirmation.
+
+
+## Chapter 5-3: Beyond the Round Door
+
+The normal `lib/main.dart` campaign adds **5-3** after Alpine Ascent. It includes the cloak gift, seven connected regions, the companions’ crossing, fire cycles, Gollum’s pursuit, the return feast and the magic paintbrush finale. Completing 5-2 unlocks it; no real progress is pre-cleared.
+
+See the [implementation and playtest handoff](../../docs/SWAYBOUND_CHAPTER_5_LEVEL_3_IMPLEMENTATION.md) for the isolated preview, exact checks and remaining device acceptance, and the [Chapter 5 reuse audit](../../docs/SWAYBOUND_CHAPTER_5_REUSE_REPORT.md) for shared code and the remaining orchestration duplication.

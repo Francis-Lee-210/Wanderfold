@@ -1,3 +1,4 @@
+import { roundEntity, roundSprite, roundTerrain } from '../../art/round-door-pack'
 import { alpineEntity, alpineSprite, drawAlpineTerrain } from '../../art/alpine-pack'
 import { gouacheEntity, gouacheSprite } from '../../art/gouache-pack'
 import { drawGouacheTerrain } from '../../art/gouache-terrain'
@@ -12,7 +13,7 @@ import type { SurfaceSize, Viewport } from './viewport'
 // Document geometry, hit testing and simulation remain independent.
 export const PAPER = { ink: '#223c42', paper: '#f0e6d2', mist: '#b9cdcb', moss: '#5c8b7a', light: '#eab85f', danger: '#aa5250' }
 export const SYMBOLS: Record<ComponentKind, string> = {
-  rockfall: '⬟', avalanche: '❄', blizzard: '≋', climbWall: '⋮', piton: '⚓', fallZone: '⇣',
+  flameVent: '♨', rockfall: '⬟', avalanche: '❄', blizzard: '≋', climbWall: '⋮', piton: '⚓', fallZone: '⇣',
   playerSpawn: '↟', goal: '◡', checkpoint: '◇', spikeUp: '▲', spikeDown: '▼', spikeLeft: '◀', spikeRight: '▶',
   gate: 'Ⅱ', railPlatform: '↔', windField: '≋', stabilityBridge: '═', resonanceSwitch: '◉', prismWheel: '✧', compassBeacon: '✣', compassBridge: '⊕',
   ferryPlatform: '⛵', tiltElevator: '↕', prismBridge: '⟐',
@@ -174,15 +175,17 @@ export function renderPaperMap(ctx: CanvasRenderingContext2D, size: SurfaceSize,
   ctx.fillStyle = '#d8d6c9'; ctx.fillRect(0, 0, size.width, size.height)
   ctx.save(); ctx.translate(view.x, view.y); ctx.scale(view.scale, view.scale)
   const { width, height } = document.dimensions
+  const round = document.assetPackId === 'round-door-gouache-v1'
   const alpine = document.assetPackId === 'alpine-gouache-v1'
-  const gouache = alpine || document.assetPackId === 'glowworm-gouache-v1'
+  const gouache = round || alpine || document.assetPackId === 'glowworm-gouache-v1'
   const cave = document.entities.some(e => e.kind === 'headlamp')
   const mapW = width * TILE; const mapH = height * TILE
   ctx.fillStyle = PAPER.paper; ctx.fillRect(0, 0, mapW, mapH)
   ctx.save(); ctx.beginPath(); ctx.rect(0, 0, mapW, mapH); ctx.clip()
   // The same repeatable folded backdrop is used by the mobile scene.
   ctx.fillStyle = '#AC9DC5'; ctx.fillRect(0, 0, mapW, mapH)
-  if (alpine) { for (let y = 0; y < mapH; y += mapW * 2/3) alpineSprite(ctx, document.themeId === 'alpine-rain' ? 'rain-background' : 'snow-background', 0, y, mapW, mapW*2/3) }
+  if (round) { ctx.fillStyle = document.themeId === 'round-door-pastoral' ? '#8ba9ab' : '#6b6477'; ctx.fillRect(0,0,mapW,mapH); if(document.themeId !== 'round-door-pastoral') roundSprite(ctx,'mordor-distance',0,0,mapW,mapH) }
+  else if (alpine) { for (let y = 0; y < mapH; y += mapW * 2/3) alpineSprite(ctx, document.themeId === 'alpine-rain' ? 'rain-background' : 'snow-background', 0, y, mapW, mapW*2/3) }
   else if (gouache) gouacheSprite(ctx, cave ? 'cave-background' : 'pasture-background', 0, 0, mapW, mapH)
   else for (let x = 0; x < mapW; x += 512) drawPaperSprite(ctx, 'backdrop', x, mapH - 256)
   const x0 = Math.max(0, Math.floor(-view.x / view.scale / TILE)); const x1 = Math.min(width, Math.ceil((size.width - view.x) / view.scale / TILE))
@@ -196,11 +199,12 @@ export function renderPaperMap(ctx: CanvasRenderingContext2D, size: SurfaceSize,
     if (gouache && item.kind === 'slope') {
       // Placed slopes already belong to the continuous terrain pass. A ghost
       // needs its own slope-only pass so it keeps the same fill and surface.
-      if (preview && alpine) drawAlpineTerrain(ctx, { ...document, terrain: Array(document.terrain.length).fill('empty'), entities: [item] }, { left: item.x*TILE, top: item.y*TILE, right:(item.x+item.width)*TILE, bottom:(item.y+item.height)*TILE })
+      if (preview && round) roundTerrain(ctx,{...document,terrain:Array(document.terrain.length).fill('empty'),entities:[item]},{left:item.x*TILE,top:item.y*TILE,right:(item.x+item.width)*TILE,bottom:(item.y+item.height)*TILE})
+      else if (preview && alpine) drawAlpineTerrain(ctx, { ...document, terrain: Array(document.terrain.length).fill('empty'), entities: [item] }, { left: item.x*TILE, top: item.y*TILE, right:(item.x+item.width)*TILE, bottom:(item.y+item.height)*TILE })
       else if (preview) drawGouacheTerrain(ctx, { ...document, terrain: Array(document.terrain.length).fill('empty'), entities: [item] }, cave ? 'limestone' : 'pasture', {
         left: item.x * TILE, top: item.y * TILE, right: (item.x + item.width) * TILE, bottom: (item.y + item.height) * TILE,
       })
-    } else if (!gouache || !(alpine ? alpineEntity(ctx, item, undefined, undefined, document.themeId === 'alpine-rain') : gouacheEntity(ctx, item))) {
+    } else if (!gouache || !(round ? roundEntity(ctx,item) : alpine ? alpineEntity(ctx, item, undefined, undefined, document.themeId === 'alpine-rain') : gouacheEntity(ctx, item))) {
       entity(ctx, item, selected, document.terrain[item.y * width + item.x] === 'solid', spikeHasSolidBacking(document.terrain, width, item.x, item.y, item.kind))
     }
     if (selected && gouache) { ctx.strokeStyle = '#e4c58c'; ctx.lineWidth = 2; ctx.strokeRect(item.x * TILE - 2, item.y * TILE - 2, item.width * TILE + 4, item.height * TILE + 4) }
@@ -211,7 +215,8 @@ export function renderPaperMap(ctx: CanvasRenderingContext2D, size: SurfaceSize,
     if (!gouache && kind === 'solid') drawPaperSprite(ctx, `solid-${solidArtMask(document.terrain, width, x, y)}`, px, py)
     else if (!gouache && kind === 'oneWay') drawPaperSprite(ctx, `ledge-${ledgeArtMask(document.terrain, width, x, y)}`, px, py)
   }
-  if (alpine) {
+  if (round) { roundTerrain(ctx,document,{left:x0*TILE,top:y0*TILE,right:x1*TILE,bottom:y1*TILE}) }
+  else if (alpine) {
     drawAlpineTerrain(ctx, document, {left:x0*TILE,top:y0*TILE,right:x1*TILE,bottom:y1*TILE})
   }
   else if (gouache) drawGouacheTerrain(ctx, document, cave ? 'limestone' : 'pasture', { left: x0*TILE, top: y0*TILE, right: x1*TILE, bottom: y1*TILE })

@@ -8,6 +8,8 @@ import '../gameplay/world/level_checkpoint.dart';
 import '../gameplay/glowworm/glowworm_page.dart';
 import '../gameplay/alpine/alpine_controller.dart';
 import '../gameplay/alpine/alpine_page.dart';
+import '../gameplay/round_door/round_door_page.dart';
+import '../gameplay/round_door/round_door_controller.dart';
 import '../presentation/paper_palette.dart';
 import 'campaign_controller.dart';
 import 'campaign_library.dart';
@@ -639,10 +641,20 @@ class _CampaignPlayPage extends StatefulWidget {
 class _CampaignPlayPageState extends State<_CampaignPlayPage> {
   bool _opening = false;
   AlpineController? _alpine;
+  RoundDoorController? _roundDoor;
 
   @override
   void initState() {
     super.initState();
+    if (widget.level.roundDoor case final stage?) {
+      _roundDoor = RoundDoorController(
+        stage: stage,
+        checkpoint: widget.checkpoint,
+        saveCheckpoint: (checkpoint) =>
+            widget.controller.saveCheckpoint(widget.level, checkpoint),
+        onCompleted: (run) => widget.controller.complete(widget.level, run),
+      );
+    }
     if (widget.level.alpine case final stage?) {
       _alpine = AlpineController(
         stage: stage,
@@ -690,6 +702,14 @@ class _CampaignPlayPageState extends State<_CampaignPlayPage> {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: widget.controller,
     builder: (context, _) {
+      if (_roundDoor case final controller?) {
+        return RoundDoorPage(
+          controller: controller,
+          title: widget.level.title,
+          exitLabel: 'Return to journey',
+          completionDetails: _completionDetails(context),
+        );
+      }
       if (_alpine case final controller?) {
         return AlpinePage(
           controller: controller,

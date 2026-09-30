@@ -1,3 +1,4 @@
+import { loadRoundDoorPack } from '../../art/round-door-pack'
 import { loadAlpinePack } from '../../art/alpine-pack'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent } from 'react'
@@ -41,9 +42,9 @@ export function MapCanvas({ model, snapshot, tool, brush, component, clipboard, 
   const active = useRef<Gesture | null>(null)
   const [artRevision, setArtRevision] = useState(0)
   useEffect(() => {
-    if (!['glowworm-gouache-v1','alpine-gouache-v1'].includes(snapshot.document.assetPackId)) return
+    if (!['glowworm-gouache-v1','alpine-gouache-v1','round-door-gouache-v1'].includes(snapshot.document.assetPackId)) return
     let alive = true
-    void (snapshot.document.assetPackId === 'alpine-gouache-v1' ? loadAlpinePack() : loadGouachePack()).then(() => { if (alive) setArtRevision(v => v + 1) }).catch(() => { if (alive) report('Gouache artwork could not load. Reload to retry.') })
+    void (snapshot.document.assetPackId === 'round-door-gouache-v1' ? loadRoundDoorPack() : snapshot.document.assetPackId === 'alpine-gouache-v1' ? loadAlpinePack() : loadGouachePack()).then(() => { if (alive) setArtRevision(v => v + 1) }).catch(() => { if (alive) report('Gouache artwork could not load. Reload to retry.') })
     return () => { alive = false }
   }, [snapshot.document.assetPackId, report])
   const dragRef = useRef(paletteDrag)

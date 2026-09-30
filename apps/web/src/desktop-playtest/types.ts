@@ -20,6 +20,7 @@ export interface RiddenTransport {
   enabled: boolean; value: number
 }
 export interface DesktopState {
+  flames?: { id:string; phase:'dormant'|'warning'|'active'|'cooling'; progress:number; bounds:{left:number;top:number;right:number;bottom:number} }[]
   alpine?: { climbing: boolean; resisting: boolean; ropeTaut: boolean; hammerSeconds: number;
     confirmed: string[]; anchor: { x: number; y: number } | null; storm: string | null;
     hazards: { id: string; phase: 'dormant' | 'warning' | 'falling' | 'clear'; front: { left: number; top: number; right: number; bottom: number } | null }[] } | null

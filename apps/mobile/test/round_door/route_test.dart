@@ -1,0 +1,156 @@
+import 'dart:io';
+import 'dart:convert';
+import 'dart:math' as math;
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:journalocracy_mobile/levels/round_door_stage.dart';
+import 'package:journalocracy_mobile/levels/component_catalogue.dart';
+import 'package:journalocracy_mobile/gameplay/round_door/round_door_run.dart';
+import 'package:journalocracy_mobile/gameplay/input/world_input_frame.dart';
+import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
+import 'package:journalocracy_mobile/gameplay/movement/solid_collision_world.dart';
+import 'package:journalocracy_mobile/gameplay/world/flame_mechanics.dart';
+import 'package:journalocracy_mobile/gameplay/world/level_simulation.dart';
+
+Future<RoundDoorStage> loadStage() =>
+    RoundDoorStage.load((p) => File(p).readAsString());
+
+/// A normal-input traversal: no position edits, skips, altered physics or
+/// mechanism state writes. Synthetic tilt/rotation substitute only hardware.
+void drive(RoundDoorRun r, {int maxTicks = 60000, int extraWait = 0}) {
+  var held = 0, stationTicks = 0, wait = extraWait, previous = r.sectionIndex;
+  final timings = <Map<String, Object>>[];
+  for (var i = 0; i < maxTicks && !r.completed && r.deaths == 0; i++) {
+    final w = r.world, p = r.player, feet = p.y + 14;
+    final solving = w.nearbyStations.any(
+      (id) => !w.mechanisms!.view(id).active,
+    );
+    stationTicks = solving ? stationTicks + 1 : 0;
+    final danger =
+        w.flames?.views.any(
+          (f) =>
+              f.bounds.left - p.x < 80 &&
+              f.bounds.right > p.x + 10 &&
+              (f.phase == FlamePhase.warning || f.phase == FlamePhase.active),
+        ) ??
+        false;
+    final gap = w.geometry.collision
+        .queryLanding(
+          Aabb(
+            left: p.x + 23,
+            top: feet - 1,
+            right: p.x + 27,
+            bottom: feet + 4,
+          ),
+          feet - 1,
+        )
+        .isEmpty;
+    final pauseForError = r.section.zone == 'pursuit' && wait-- > 0;
+    final waiting = solving || danger || pauseForError;
+    final higher = w.geometry.collision.overlaps(
+      Aabb(left: p.x + 20, top: feet - 30, right: p.x + 26, bottom: feet - 4),
+    );
+    final jump =
+        !r.cinematic &&
+        p.grounded &&
+        (gap || higher) &&
+        !waiting &&
+        p.velocityX >= 100;
+    if (jump) held = 90;
+    r.step(
+      PlayerInputFrame(
+        horizontal: waiting ? 0 : 1,
+        jumpPressed: jump,
+        jumpHeld: held > 0,
+      ),
+      WorldInputFrame({
+        ChannelSource.tiltX: WorldSample(
+          value: stationTicks < 30 ? 0 : 650,
+          tick: r.ticks + 1,
+          origin: WorldInputOrigin.synthetic,
+        ),
+        ChannelSource.relativeRotation: WorldSample(
+          value: stationTicks < 30 ? 0 : -250,
+          tick: r.ticks + 1,
+          origin: WorldInputOrigin.synthetic,
+        ),
+      }),
+    );
+    held = math.max(0, held - 1);
+    if (r.sectionIndex != previous) {
+      timings.add({'section': previous, 'stageSeconds': r.ticks / 120});
+      previous = r.sectionIndex;
+    }
+  }
+  expect(
+    r.deaths,
+    0,
+    reason:
+        '${r.section.zone} x=${r.player.x} feet=${r.player.y + 14} gollum=${r.pursuit.x}',
+  );
+  expect(
+    r.completed,
+    true,
+    reason: '${r.section.zone} x=${r.player.x} ticks=${r.ticks}',
+  );
+  final path = Platform.environment['ROUND_DOOR_ROUTE_REPORT'];
+  if (path != null) {
+    File(path).writeAsStringSync(
+      '${jsonEncode({'syntheticInput': true, 'positionOverrides': false, 'extraPursuitWaitTicks': extraWait, 'ticks': r.ticks, 'deaths': r.deaths, 'transitions': timings})}\n',
+    );
+  }
+}
+
+void main() {
+  test(
+    'complete seven-region journey through normal movement and bridges',
+    () async {
+      final r = RoundDoorRun(await loadStage())..setPaused(false);
+      drive(r);
+      expect(r.hasCloak, true);
+      expect(r.hasBrush, true);
+      expect(r.snapshot(), isNull);
+    },
+  );
+  test(
+    'pursuit tolerates a one-second hesitation on the start platform',
+    () async {
+      final r = RoundDoorRun(await loadStage())
+        ..inspectSection(4)
+        ..setPaused(false);
+      drive(r, extraWait: 120);
+    },
+  );
+  test('Gollum uses actual contact, retries safely, and freezes on pause', () async {
+    final r = RoundDoorRun(await loadStage())
+      ..inspectSection(4)
+      ..setPaused(false);
+    for (var i = 0; i < 900 && r.deaths == 0; i++) {
+      r.step(const PlayerInputFrame(horizontal: 0), WorldInputFrame.empty);
+    }
+    // Spawn is just behind the trigger, so walk a few pixels to visibly begin.
+    for (var i = 0; i < 40; i++) {
+      r.step(const PlayerInputFrame(horizontal: 1), WorldInputFrame.empty);
+    }
+    final x = r.pursuit.x;
+    r.setPaused(true);
+    for (var i = 0; i < 240; i++) {
+      r.step(const PlayerInputFrame(horizontal: 0), WorldInputFrame.empty);
+    }
+    expect(r.pursuit.x, x);
+    r.setPaused(false);
+    for (var i = 0; i < 1000 && r.deaths == 0; i++) {
+      r.step(const PlayerInputFrame(horizontal: 0), WorldInputFrame.empty);
+    }
+    expect(r.deaths, 1);
+    expect(r.world.phase, LevelPhase.respawning);
+    for (var i = 0; i < 45; i++) {
+      r.step(const PlayerInputFrame(horizontal: 0), WorldInputFrame.empty);
+    }
+    expect(r.pursuit.x, 160);
+    expect(
+      r.world.flames!.views.every((f) => f.phase == FlamePhase.dormant),
+      true,
+    );
+  });
+}

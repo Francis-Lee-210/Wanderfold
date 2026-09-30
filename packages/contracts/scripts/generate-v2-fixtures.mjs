@@ -11,7 +11,7 @@ const document = {
   channels: [], entities: [], links: [],
 };
 // Historical catalogue identity remains fixed; new mechanics have additive fixtures.
-const additiveKinds = ['rockfall', 'avalanche', 'blizzard', 'climbWall', 'piton', 'fallZone', 'slope','slideZone','headlamp','lightSwarm','glowThread','sideCurrent','crumblingLedge','lowArch','fixedLamp', 'foldingBridge', 'compassBridge', 'ferryPlatform', 'tiltElevator', 'prismBridge'];
+const additiveKinds = ['flameVent', 'rockfall', 'avalanche', 'blizzard', 'climbWall', 'piton', 'fallZone', 'slope','slideZone','headlamp','lightSwarm','glowThread','sideCurrent','crumblingLedge','lowArch','fixedLamp', 'foldingBridge', 'compassBridge', 'ferryPlatform', 'tiltElevator', 'prismBridge'];
 for (const [index, kind] of COMPONENT_KINDS.filter(kind => !additiveKinds.includes(kind)).entries()) {
   const definition = COMPONENTS[kind];
   const x = 2 + index % 7 * 12;
@@ -159,7 +159,12 @@ for (const kind of ['rockfall', 'avalanche', 'blizzard', 'climbWall', 'piton', '
     activation: source ? { x: 63, y: 0, width: 4, height: 4 } : null, track: [] });
 }
 parseLevelV2(alpine, 'playable');
+const flame = structuredClone(document);
+flame.title = 'Reusable flame vent'; flame.assetPackId = 'round-door-gouache-v1'; flame.themeId = 'round-door-volcanic';
+flame.entities.push({id:'flame-vent',kind:'flameVent',definitionVersion:1,x:64,y:14,width:1,height:3,rotation:0,parameters:componentDefaults('flameVent'),binding:null,activation:null,track:[]});
+parseLevelV2(flame,'playable');
 const outputs = {
+  '../fixtures/v2/flame-vent.json': {document:flame,canonical:canonicalJson(flame),sha256:await canonicalHash(flame)},
   '../fixtures/v2/alpine.json': { document: alpine, canonical: canonicalJson(alpine), sha256: await canonicalHash(alpine) },
   '../fixtures/v2/glowworm.json': { document: cavern, canonical: canonicalJson(cavern), sha256: await canonicalHash(cavern) },
   '../fixtures/v2/canonical.json': [

@@ -3,6 +3,14 @@ import { createHash } from 'node:crypto';
 const root=new URL('../../',import.meta.url),pack=new URL('art/round-door-journey/production/',root),check=process.argv.includes('--check');
 const sources=JSON.parse(readFileSync(new URL('sources.json',pack))),measure=JSON.parse(readFileSync(new URL('measurements.json',pack)));
 const files={},sprites={},anchors={};
+const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+for (const row of sources) {
+  const m = measure[row.id];
+  if (hash(readFileSync(new URL(row.prompt, pack))) !== m.promptSha256) throw Error(`Changed prompt ${row.id}`);
+  for (const [path, expected] of Object.entries(m.referenceHashes)) {
+    if (hash(readFileSync(new URL(path, root))) !== expected) throw Error(`Changed reference ${path}`);
+  }
+}
 for(const row of sources.filter(s=>s.status==='current')){const m=measure[row.id],bytes=readFileSync(new URL(`masters/${row.file}`,pack));
   if(createHash('sha256').update(bytes).digest('hex')!==m.sha256)throw Error(`Changed master ${row.id}`);
   files[row.id]={file:row.file,width:m.width,height:m.height,sha256:m.sha256};
@@ -34,6 +42,12 @@ rect('chair','portal-feast-v1',[118,574,300,397]);
 rect('lanterns','portal-feast-v1',[570,517,363,470]);
 rect('host-serve','portal-feast-v1',[1000,551,255,432]);
 rect('host-toast','portal-feast-v1',[1260,548,265,428]);
+for (const [name, sprite] of Object.entries(sprites)) {
+  const [x, y, w, h] = sprite.rect, file = files[sprite.asset];
+  if (!file || x < 0 || y < 0 || w <= 0 || h <= 0 || x + w > file.width || y + h > file.height) throw Error(`Invalid crop ${name}`);
+  const anchor = anchors[name];
+  if (anchor && (anchor.height <= 0 || anchor.feet > h || anchor.pivot < 0 || anchor.pivot > w)) throw Error(`Invalid anchor ${name}`);
+}
 const terrain=(prefix,color)=>({fill:`${prefix}-fill`,baseColor:color,fillWidth:150,fillHeight:80,fillPattern:'staggered',ribbonScale:.4,ribbonDepth:70,ribbonRise:8,
   surfaces:Object.fromEntries(['flat','up','down'].map(s=>[s,{sprite:`${prefix}-surface`,baselineStart:prefix==='grass'?34:35,baselineEnd:prefix==='grass'?34:35}]))});
 const manifest={schemaVersion:1,id:'round-door-gouache-v1',files,sprites,anchors,terrainThemes:{'grass-earth':terrain('grass','#695339'),'ash-basalt':terrain('ash','#30303a')}};

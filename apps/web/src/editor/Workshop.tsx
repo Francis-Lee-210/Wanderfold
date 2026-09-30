@@ -228,18 +228,20 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { dra
       <aside className="palette" aria-label="Tile palette"><div className="panel-heading"><span>01 / PALETTE</span><span>32 px</span></div>
         <label className="theme-choice">Theme<select aria-label="Theme" value={snapshot.document.themeId ?? snapshot.document.assetPackId}
           onChange={event => run(() => { const id = event.target.value; if (id in LEVEL_THEMES) model.setTheme(id as LevelThemeId); else model.setAssetPack(id as LevelDocumentV2['assetPackId']); chooseTool('brush'); setPaletteDrag(null) })}>
-          <option value="paper-theatre-v1">Paper theatre</option><option value="pixel-ruins-v1">Pixel ruins</option><option value="glowworm-gouache-v1">Glowworm gouache</option><option value="alpine-gouache-v1" hidden>Alpine gouache</option>
+          <option value="paper-theatre-v1">Paper theatre</option><option value="pixel-ruins-v1">Pixel ruins</option><option value="glowworm-gouache-v1">Glowworm gouache</option><option value="alpine-gouache-v1" hidden>Alpine gouache</option><option value="round-door-gouache-v1" hidden>Round door gouache</option>
+          {(['round-door-pastoral','round-door-volcanic'] as const).map(id => <option key={id} value={id}>{LEVEL_THEMES[id].label}</option>)}
           {ALPINE_AUTHORING_THEMES.map(id => <option key={id} value={id}>{id === 'alpine-rain' ? 'Alpine · wet rock' : 'Alpine · snow'}</option>)}
-          {snapshot.document.themeId && !(ALPINE_AUTHORING_THEMES as readonly string[]).includes(snapshot.document.themeId) && <option value={snapshot.document.themeId} hidden>{LEVEL_THEMES[snapshot.document.themeId].label} · imported</option>}
+          {snapshot.document.themeId && ![...ALPINE_AUTHORING_THEMES, 'round-door-pastoral', 'round-door-volcanic'].includes(snapshot.document.themeId) && <option value={snapshot.document.themeId} hidden>{LEVEL_THEMES[snapshot.document.themeId].label} · imported</option>}
         </select></label>
         {outsideTheme.length > 0 && <p role="status">{outsideTheme.length} existing components use fallback artwork. Their behaviour and layout are preserved.</p>}
-        {alpineTheme && <button onClick={async () => {
+        {(alpineTheme || snapshot.document.assetPackId === 'round-door-gouache-v1') && <button onClick={async () => {
           const revision = model.getSnapshot().revision;
           try { const zone = snapshot.document.themeId === 'alpine-rain' ? 'rain' : 'snow';
-            const response = await fetch(`/levels/alpine-${zone}.horizontal.json`); if (!response.ok) throw new Error('Template unavailable.');
+            const path = snapshot.document.assetPackId === 'round-door-gouache-v1' ? `/levels/${snapshot.document.themeId}.horizontal.json` : `/levels/alpine-${zone}.horizontal.json`;
+            const response = await fetch(path); if (!response.ok) throw new Error('Template unavailable.');
             const template = parseLevelV2(await response.json());
             if (model.getSnapshot().revision !== revision) throw new Error('Your map changed while the example loaded. Open the example again when ready.');
-            model.replace(template); setRegion(null); setNotice('Opened a horizontal alpine example. Undo restores your previous map.');
+            model.replace(template); setRegion(null); setNotice('Opened a horizontal material example. Undo restores your previous map.');
           } catch (error) { setNotice(error instanceof Error ? error.message : 'Could not open template.'); }
         }}>Open horizontal example · undoable</button>}
         <label className="palette-search"><span className="sr-only">Search palette</span><input type="search" placeholder="Search palette…" value={search} onChange={event => setSearch(event.target.value)} /></label>

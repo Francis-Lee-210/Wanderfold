@@ -457,3 +457,32 @@ describe('reusable alpine themes', () => {
     }
   })
 })
+
+
+describe('round-door reusable themes and explicit flame authoring', () => {
+  it('theme switches preserve geometry and never create official story actors or hazards', () => {
+    for (const theme of ['round-door-pastoral', 'round-door-volcanic'] as const) {
+      const editor = model(), before = editor.getSnapshot().document
+      editor.setTheme(theme)
+      const after = editor.getSnapshot().document
+      expect(after.assetPackId).toBe('round-door-gouache-v1')
+      expect(after.terrain).toEqual(before.terrain)
+      expect(after.entities).toEqual(before.entities)
+      expect(validateLevelV2(JSON.parse(canonicalJson(after)), 'draft')).toEqual([])
+      editor.undo(); expect(editor.getSnapshot().document).toEqual(before)
+    }
+  })
+  it('horizontal templates use normal V2 validation and roundtrip through undo', () => {
+    for (const theme of ['pastoral', 'volcanic']) {
+      const example = JSON.parse(readFileSync(`public/levels/round-door-${theme}.horizontal.json`, 'utf8'))
+      expect(validateLevelV2(example, 'playable')).toEqual([])
+      expect(example.entities.some((e: {kind:string}) => e.kind === 'flameVent')).toBe(true)
+      const editor = model(), before = editor.getSnapshot().document
+      editor.replace(example)
+      expect(canonicalJson(editor.getSnapshot().document)).toBe(canonicalJson(example))
+      editor.undo(); expect(editor.getSnapshot().document).toEqual(before)
+    }
+    const pack = JSON.parse(readFileSync('public/art/round-door/manifest.json', 'utf8'))
+    expect(Object.keys(pack.files).sort()).toEqual(['flame-frames-v1', 'hero-cloak-v1', 'mordor-distance-v1', 'terrain-props-v1'])
+  })
+})
