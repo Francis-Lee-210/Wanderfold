@@ -3,7 +3,7 @@ import type { LevelDocumentV2 } from '@journalocracy/contracts'
 import { SaveTracker } from '../editor/core/save-tracker'
 import { openScopedDraft } from '../editor/view/browser-draft'
 import type { BrowserDraft } from '../editor/view/browser-draft'
-import { errorMessage, RequestError } from './api'
+import { ACCESS_CHANGED_EVENT, errorMessage, RequestError } from './api'
 import type { LocalApi, ServerDraft } from './api'
 
 export interface SyncState { kind: 'ready' | 'saving' | 'conflict' | 'error'; text: string; dirty: boolean; revision: number }
@@ -21,6 +21,7 @@ export class RemoteDraft {
   private active = false
   private generation = 0
   private originalIsV1: boolean
+  private copying: Promise<ServerDraft> | null = null
   private copyAttempt: { document: LevelDocumentV2; requestId: string } | null = null
   constructor(owner: string, record: ServerDraft, api: Pick<LocalApi, 'save' | 'create'>, draft?: BrowserDraft) {
     this.owner = owner; this.record = record; this.api = api
@@ -30,18 +31,22 @@ export class RemoteDraft {
     this.originalIsV1 = record.schemaVersion === 1
     const recovered = this.draft.recovered
     const stale = recovered !== null && recovered.baseRevision !== record.revision && canonicalJson(recovered.document) !== canonicalJson(document)
-    this.state = { kind: stale || record.archivedAt ? 'conflict' : 'ready', text: record.archivedAt ? 'This map is archived. Restore it from My stages, or save a new copy.' : stale ? `Recovered edits are based on revision ${recovered.baseRevision ?? 'unknown'}; the database is at revision ${record.revision}. Save a copy to keep both versions.` : this.originalIsV1 ? 'V1 opened as an editable V2 copy. Save explicitly to upgrade this draft.' : `Database revision ${record.revision}`, dirty: this.isDirty(), revision: record.revision }
+    this.state = { kind: stale || record.archivedAt ? 'conflict' : 'ready', text: record.archivedAt ? 'This map is archived. Restore it from My stages, or duplicate this level.' : stale ? `Recovered edits are based on revision ${recovered.baseRevision ?? 'unknown'}; the database is at revision ${record.revision}. Save a copy to keep both versions.` : this.originalIsV1 ? 'V1 opened as an editable V2 copy. Save explicitly to upgrade this draft.' : `Database revision ${record.revision}`, dirty: this.isDirty(), revision: record.revision }
   }
   get id() { return this.record.id }
+  requireReload(text: string) { if (this.active) this.update({ kind: 'conflict', text }) }
   getSnapshot = () => this.state
   subscribe = (listener: () => void) => { this.listeners.add(listener); return () => this.listeners.delete(listener) }
   private isDirty() { return this.originalIsV1 || this.tracker.isDirty(this.draft.model.getSnapshot().document) }
   private update(state: Partial<SyncState> = {}) { this.state = { ...this.state, ...state, dirty: this.isDirty() }; for (const listener of this.listeners) listener() }
   start() {
     this.active = true
+    if (this.state.kind === 'saving') this.update({ kind: 'conflict', text: 'A save was interrupted by an account change. Reload the database revision before saving again.' })
     if (this.state.kind !== 'conflict' && this.draft.recovered && this.draft.recovered.baseRevision !== this.record.revision) this.draft.setBaseRevision(this.record.revision)
     const stop = this.draft.model.subscribe(() => this.update())
-    return () => { this.active = false; this.generation++; stop() }
+    const invalidate = () => { this.active = false; this.generation++; this.update({ kind: 'conflict', text: 'The account session changed. Check account access and reload before saving.' }) }
+    window.addEventListener(ACCESS_CHANGED_EVENT, invalidate)
+    return () => { this.active = false; this.generation++; stop(); window.removeEventListener(ACCESS_CHANGED_EVENT, invalidate) }
   }
   async save() {
     if (!this.active || this.state.kind === 'saving' || this.state.kind === 'conflict' || !this.isDirty()) return
@@ -57,14 +62,23 @@ export class RemoteDraft {
     } catch (error) {
       if (!this.active || generation !== this.generation) return
       this.tracker.fail(ticket.sequence)
-      this.update({ kind: error instanceof RequestError && [404, 409].includes(error.status) ? 'conflict' : 'error', text: error instanceof RequestError && error.code === 'DRAFT_CONFLICT' ? 'The database changed while you were editing. Your edits are preserved. Save a new copy, or reload the database version.' : errorMessage(error) })
+      this.update({ kind: error instanceof RequestError && [404, 409].includes(error.status) ? 'conflict' : 'error', text: error instanceof RequestError && error.code === 'DRAFT_CONFLICT' ? 'The database changed while you were editing. Your edits are preserved. Duplicate level, or reload the database version.' : errorMessage(error) })
     }
   }
   /** A failed create retains its key/content so retry cannot create duplicates. */
-  async saveCopy(): Promise<ServerDraft> {
+  saveCopy(): Promise<ServerDraft> {
+    if (this.copying) return this.copying
+    this.copying = this.copyOnce().finally(() => { this.copying = null })
+    return this.copying
+  }
+  private async copyOnce(): Promise<ServerDraft> {
+    if (!this.active || this.state.kind === 'saving') throw new Error('Check the active account before duplicating this level.')
+    const generation = this.generation
     if (!this.copyAttempt) this.copyAttempt = { document: this.draft.model.getSnapshot().document, requestId: crypto.randomUUID() }
-    const result = await this.api.create(this.copyAttempt.document, this.copyAttempt.requestId)
-    if (canonicalJson(result.document) !== canonicalJson(this.copyAttempt.document)) throw new Error('The new copy did not match the submitted map.')
+    const attempt = this.copyAttempt
+    const result = await this.api.create(attempt.document, attempt.requestId)
+    if (!this.active || generation !== this.generation) throw new Error('The account or project changed. Any completed copy remains in its owner’s My stages.')
+    if (canonicalJson(result.document) !== canonicalJson(attempt.document)) throw new Error('The new copy did not match the submitted map.')
     this.copyAttempt = null
     return result
   }
