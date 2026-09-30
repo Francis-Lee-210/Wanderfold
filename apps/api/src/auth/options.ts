@@ -1,4 +1,5 @@
 import type { BetterAuthOptions } from 'better-auth'
+import { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from '@journalocracy/contracts'
 
 // Shared by runtime and the official schema generator. No user-submitted role
 // or external identity provider is enabled by this local configuration.
@@ -7,7 +8,8 @@ export const authOptions = {
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: true,
-    minPasswordLength: 12,
+    minPasswordLength: PASSWORD_MIN_LENGTH,
+    maxPasswordLength: PASSWORD_MAX_LENGTH,
     revokeSessionsOnPasswordReset: true,
   },
   emailVerification: { sendOnSignUp: true, sendOnSignIn: true, expiresIn: 3600 },

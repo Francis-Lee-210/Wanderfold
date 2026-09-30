@@ -2,9 +2,10 @@ import assert from 'node:assert/strict'
 import { fileURLToPath } from 'node:url'
 import { chromium, webkit } from 'playwright'
 import { createServer } from 'vite'
+import { installAccountBrowserFixture } from './account-browser-fixture.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
-const evidence = fileURLToPath(new URL('../../../docs/evidence/2026-09-29-issue47/', import.meta.url))
+const evidence = process.env.DIALOG_EVIDENCE_DIRECTORY ?? fileURLToPath(new URL('../../../docs/evidence/2026-09-29-issue47/', import.meta.url))
 const server = await createServer({ root, logLevel: 'error', server: { host: '127.0.0.1', port: 0 } })
 try {
   await server.listen()
@@ -17,9 +18,9 @@ try {
       const page = await browser.newPage({ viewport: { width: 1440, height: 960 } })
       const errors = []
       page.on('pageerror', error => errors.push(error.message))
-      await page.route('http://127.0.0.1:3000/**', route => route.fulfill({ status: 401, contentType: 'application/json', headers: { 'access-control-allow-origin': origin, 'access-control-allow-credentials': 'true' }, body: JSON.stringify({ code: 'UNAUTHORIZED', message: 'Sign in' }) }))
+      await installAccountBrowserFixture(page, origin)
       await page.goto(origin)
-      await page.getByRole('button', { name: /browser-only sketchbook/ }).click()
+      await page.getByRole('button', { name: /Open stage/ }).click()
       await page.getByRole('button', { name: 'Select tool' }).click()
       await page.getByLabel('Map columns').fill('31')
       await page.getByRole('button', { name: 'Preview size' }).click()
@@ -36,7 +37,7 @@ try {
       assert.equal(await page.evaluate(() => document.activeElement?.textContent?.trim()), 'Keep map')
       await page.keyboard.press('b')
       assert.equal(await page.getByRole('button', { name: 'Select tool' }).getAttribute('aria-pressed'), 'true')
-      await page.screenshot({ path: `${evidence}${name}-resize-dialog.png` })
+      await page.screenshot({ path: `${evidence}/${name}-resize-dialog.png` })
       await page.keyboard.press('Escape')
       await dialog.waitFor({ state: 'detached' })
       assert.equal(await trigger.evaluate(node => node === document.activeElement), true)

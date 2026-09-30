@@ -15,6 +15,10 @@ import { Inspector } from './view/Inspector'
 import { SYMBOLS } from './view/paper-renderer'
 import { DesktopPlaytest } from '../desktop-playtest'
 import { useModalDialog } from '../dialog/use-modal-dialog'
+import { GuideSidebar } from '../learn/GuideSidebar'
+import { HelpButton } from '../learn/HelpButton'
+import { FirstLevelChecklist } from '../learn/FirstLevelChecklist'
+import { topicForComponent } from '../learn/topics'
 
 const TOOLS: readonly { id: EditorTool; label: string; symbol: string; key: string }[] = [
   { id: 'select', label: 'Select', symbol: '↖', key: 'V' }, { id: 'brush', label: 'Brush', symbol: '✎', key: 'B' },
@@ -44,7 +48,7 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { dra
   const [search, setSearch] = useState(''); const [clipboard, setClipboard] = useState<EditorClipboard | null>(null)
   const [region, setRegion] = useState<GridRect | null>(null)
   const [layers, setLayers] = useState<Layers>({ grid: true, back: true, front: true, links: true, activation: true })
-  const [notice, setNotice] = useState(''); const [help, setHelp] = useState(false)
+  const [notice, setNotice] = useState(''); const [help, setHelp] = useState<string | null>(null)
   const [resizeDraft, setResizeDraft] = useState(() => ({ width: String(model.getSnapshot().document.dimensions.width), height: String(model.getSnapshot().document.dimensions.height), committedWidth: model.getSnapshot().document.dimensions.width, committedHeight: model.getSnapshot().document.dimensions.height }))
   const [resizePreview, setResizePreview] = useState<ResizePreview | null>(null)
   const [resizeError, setResizeError] = useState('')
@@ -122,7 +126,7 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { dra
     } finally { applyingResize.current = false }
   }
   function renderComponents(kinds: readonly ComponentKind[], showCategory = false) {
-    return <div className="component-options">{kinds.map(kind => <button key={kind} aria-pressed={tool === 'place' && component === kind}
+    return <div className="component-options">{kinds.map(kind => <div className="guide-component-option" key={kind}><button aria-pressed={tool === 'place' && component === kind}
       onPointerDown={event => {
         if (event.button !== 0 || event.pointerType === 'touch') return
         suppressPaletteClick.current = false
@@ -137,7 +141,7 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { dra
       }}>
       <span className={`component-symbol category-${COMPONENTS[kind].category}`} aria-hidden="true">{SYMBOLS[kind]}</span>
       <span>{COMPONENTS[kind].label}<small>{showCategory && `${CATEGORIES.find(([id]) => id === COMPONENTS[kind].category)?.[1]} · `}{COMPONENTS[kind].width[2]} × {COMPONENTS[kind].height[2]}{COMPONENTS[kind].sources.length ? ' · sensor' : ''}</small></span>
-    </button>)}</div>
+    </button><HelpButton topic={topicForComponent(kind)} onOpen={setHelp} /></div>)}</div>
   }
   function copy() { run(() => { const copied = region ? model.copyRegion(region) : model.copyEntities(snapshot.selectedIds); setClipboard(copied); setNotice(`Copied ${copied.width} × ${copied.height} selection. Choose Paste, then click a destination.`) }) }
   function exportFile() {
@@ -213,7 +217,7 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { dra
     <header className="workshop-header">
       <a className="wordmark" href="#workshop" aria-label="Swaybound workshop"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34V18a12 12 0 0 1 24 0v16M13 34V18a7 7 0 0 1 14 0v16" fill="none" stroke="currentColor" strokeWidth="2"/><path d="m20 13 5 7-5 7-5-7Z" fill="#eab85f"/><path d="m5 32 30-8" stroke="currentColor" strokeWidth="2"/></svg><span>Swaybound<small>THE PAPER WORKSHOP</small></span></a>
       <div className="document-heading"><label><span className="sr-only">Level title</span><input key={snapshot.document.title} defaultValue={snapshot.document.title} maxLength={80} placeholder="Name your fold" onBlur={event => run(() => model.setTitle(event.target.value))} onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur(); if (event.key === 'Escape') { event.currentTarget.value = snapshot.document.title; event.currentTarget.blur() } }} /></label><span className="document-location">{syncStatus ? 'DATABASE DRAFT' : 'BROWSER SKETCHBOOK'} <span> / </span> {snapshot.document.themeId ? LEVEL_THEMES[snapshot.document.themeId].label : snapshot.document.assetPackId === 'glowworm-gouache-v1' ? 'Glowworm gouache' : snapshot.document.assetPackId === 'pixel-ruins-v1' ? 'Pixel ruins' : 'Paper theatre'}</span></div>
-      <div className="header-actions"><button title="Clear this map as one undoable edit. Create a separate project in My stages." onClick={() => { run(() => model.replace(blankSheet())); setRegion(null) }}>New sheet</button><button onClick={() => fileInput.current?.click()}>Import</button><button className="primary-button workshop-export" onClick={exportFile}>Export JSON <span aria-hidden="true">↗</span></button><DesktopPlaytest readDocument={() => { draft.commitPendingInputs(); return model.getSnapshot().document }} /><button className="icon-button" aria-label="Editor help" onClick={() => setHelp(!help)}>?</button></div>
+      <div className="header-actions"><button title="Clear this map as one undoable edit. Create a separate project in My stages." onClick={() => { run(() => model.replace(blankSheet())); setRegion(null) }}>New sheet</button><button onClick={() => fileInput.current?.click()}>Import</button><button className="primary-button workshop-export" onClick={exportFile}>Export JSON <span aria-hidden="true">↗</span></button><DesktopPlaytest readDocument={() => { draft.commitPendingInputs(); return model.getSnapshot().document }} /><HelpButton topic="tools" label="Editor help" onOpen={setHelp} /><HelpButton topic="save" label="Help: save and versions" onOpen={setHelp} /></div>
       <input className="sr-only" tabIndex={-1} ref={fileInput} type="file" accept=".json,application/json" aria-label="Import level JSON" onChange={event => { void importFile(event.target.files?.[0]) }} />
     </header>
     <section className="workshop-fallback" aria-labelledby="workshop-fallback-title">
@@ -222,10 +226,11 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { dra
       <p>The Paper Workshop needs at least 900px of viewport width for its palette, map and inspector. Widen this window or use a desktop browser to continue. Your current draft, selection and edit history stay here.</p>
       <p>Export JSON above to keep a portable copy. Use the navigation above to return to your stages or account; unsaved work is checked before leaving.</p>
     </section>
+    <FirstLevelChecklist onOpen={setHelp} />
     <div className="tool-strip" role="toolbar" aria-label="Editing tools"><div className="tool-group">{TOOLS.map(item => <button key={item.id} aria-label={`${item.label} tool`} aria-pressed={tool === item.id} title={`${item.label} (${item.key})`} onClick={() => chooseTool(item.id)}><span aria-hidden="true">{item.symbol}</span><span>{item.label}</span><kbd aria-hidden="true">{item.key}</kbd></button>)}</div><div className="tool-group history-tools"><button disabled={!snapshot.undoLabel} title={snapshot.undoLabel ?? 'Nothing to undo'} onClick={() => { run(() => model.undo()); setRegion(null) }}>↶ Undo</button><button disabled={!snapshot.redoLabel} title={snapshot.redoLabel ?? 'Nothing to redo'} onClick={() => { run(() => model.redo()); setRegion(null) }}>↷ Redo</button><button disabled={!region && !snapshot.selectedIds.length} onClick={copy}>Copy</button><button aria-pressed={tool === 'paste'} disabled={!clipboard} onClick={() => chooseTool('paste')}>Paste</button></div></div>
-    {help && <section className="help-panel" aria-label="Editor help"><h2>Build a stage, one fold at a time.</h2><p>Choose terrain or a component on the left. Draw on the grid, then select a component to edit its properties on the right. Decorations never change collision.</p><p><strong>V</strong> select · <strong>B</strong> brush · <strong>L</strong> line · <strong>R</strong> rectangle · <strong>F</strong> fill · <strong>E</strong> erase · <strong>H</strong> pan. ⌘ / Ctrl + Z undoes; Shift + Z redoes. Copy and Paste use an internal editor clipboard. Escape cancels a gesture.</p><p>Scroll to pan; Ctrl / ⌘ + scroll to zoom. Arrow keys move selected components one tile. Changes stay in this browser’s local draft. Export JSON to carry a copy elsewhere.</p><button onClick={() => setHelp(false)}>Close help</button></section>}
+    {help && <GuideSidebar topicId={help} onTopic={setHelp} onClose={() => setHelp(null)} />}
     <div className="editor-body" id="workshop">
-      <aside className="palette" aria-label="Tile palette"><div className="panel-heading"><span>01 / PALETTE</span><span>32 px</span></div>
+      <aside className="palette" aria-label="Tile palette"><div className="panel-heading"><span>01 / PALETTE</span><HelpButton topic="tools" label="Help: palette" onOpen={setHelp} /><span>32 px</span></div>
         <label className="theme-choice">Theme<select aria-label="Theme" value={snapshot.document.themeId ?? snapshot.document.assetPackId}
           onChange={event => run(() => { const id = event.target.value; if (id in LEVEL_THEMES) model.setTheme(id as LevelThemeId); else model.setAssetPack(id as LevelDocumentV2['assetPackId']); chooseTool('brush'); setPaletteDrag(null) })}>
           <option value="paper-theatre-v1">Paper theatre</option><option value="pixel-ruins-v1">Pixel ruins</option><option value="glowworm-gouache-v1">Glowworm gouache</option><option value="alpine-gouache-v1" hidden>Alpine gouache</option>
@@ -266,7 +271,7 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { dra
         <MapCanvas model={model} snapshot={snapshot} tool={tool} brush={brush} component={component} clipboard={clipboard} region={region} layers={layers} resizePreview={visibleResizePreview} paletteDrag={paletteDrag} onPaletteDragChange={setPaletteDrag} onPaletteDragEnd={consumed => { if (consumed) suppressPaletteClick.current = true; setPaletteDrag(null) }} onRegion={setRegion} onActivationPlaced={() => chooseTool('select')} report={setNotice} run={run} />
         <div className="stage-guidance"><strong>{activeLabel}</strong><span>{HINTS[tool]}</span></div>
       </section>
-      <Inspector model={model} snapshot={snapshot} run={run} placingShore={tool === 'activation'} onPlaceShore={() => { setLayers(previous => ({ ...previous, activation: true })); chooseTool(tool === 'activation' ? 'select' : 'activation') }} resize={{ width: resizeWidth, height: resizeHeight, revision: snapshot.revision, preview: visibleResizePreview, error: resizeDraftCurrent ? resizeError : '', onWidth: value => editResize('width', value), onHeight: value => editResize('height', value), onPreview: previewResize, onCancel: cancelResize, onApply: () => applyResize(), onFocus: id => model.select([id]) }} />
+      <Inspector onHelp={setHelp} model={model} snapshot={snapshot} run={run} placingShore={tool === 'activation'} onPlaceShore={() => { setLayers(previous => ({ ...previous, activation: true })); chooseTool(tool === 'activation' ? 'select' : 'activation') }} resize={{ width: resizeWidth, height: resizeHeight, revision: snapshot.revision, preview: visibleResizePreview, error: resizeDraftCurrent ? resizeError : '', onWidth: value => editResize('width', value), onHeight: value => editResize('height', value), onPreview: previewResize, onCancel: cancelResize, onApply: () => applyResize(), onFocus: id => model.select([id]) }} />
     </div>
     <footer className="workshop-status"><div className={`recovery-status is-${recovery.kind}`} role="status"><span aria-hidden="true">●</span>{recovery.text}{recovery.kind === 'error' && <button type="button" onClick={() => { void draft.flush() }}>Retry browser recovery</button>}</div><span>{syncStatus ?? 'Browser sketchbook · no database sync'}</span></footer>
     {notice && <div className="notice" role="alert"><span>{notice}</span><button aria-label="Dismiss message" onClick={() => setNotice('')}>×</button></div>}
