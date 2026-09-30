@@ -102,22 +102,27 @@ pause with **Escape**. **W/Up** do not jump. **Return to editor** restores the
 same map and undo history. Edit the map, then open **Play here** again to play
 that new copy. A restart retries the copy already open.
 
-For stationary sensor mechanics, use **Author sensor controls**: enable a
-channel and adjust its value, select a compass direction, or send a pulse. Only
-channels used by the map appear. **E** focuses this panel without pausing or
-starting another interaction. Stand inside a gold Marked shore on solid ground
-for its mechanism to respond. The panel lists the nearby mechanisms; live
-values apply to all eligible mechanisms using that channel. **Stop all sensor
-input** releases the stationary channels without stopping movement or the
-separate hold-to-tilt vehicle controls.
+Use **Sensor controls** for equivalent input. The first slider change, compass
+choice, tilt hold or pulse starts that source immediately. **E** focuses the
+panel while the stage keeps running. Choose North/East/South/West or a heading
+angle on the compass dial; hold a tilt direction with the pointer, Enter or
+Space, releasing to return to neutral. Precise values remain available.
 
-For deliberate inspection, expand **Pause & inspect one mechanism** below the
-live controls. This optional tool pauses the traveller and isolates a named
-mechanism's preview, so an author can inspect it and its linked response before
-choosing **Keep result & play** or **Cancel preview**. It replaces the ambiguous
-parallel Open/Use entries; it is not required to activate sensors during normal
-play. Changing windows pauses the room, clears input and cancels an unconfirmed
-preview; **Continue** resumes explicitly.
+Every responding object is listed, including objects sharing the same source
+or channel. Each shows its authored location, Marked shore, required action and
+runtime feedback. Stand inside a stationary gold Marked shore on solid ground.
+Hold progress, bridge unfolding, track position and wind input strength mean
+different things; an input flag alone never proves activation or calibration.
+**Stop** releases one source; **Stop all sensor input** releases every used
+source, including aboard tilt, without leaving a held button to re-enable it.
+
+For deliberate inspection, expand **Advanced tools → Inspect mechanism**. This
+optional tool pauses the traveller and isolates one mechanism and its linked
+response. **Keep result & play** retains a ready result; **Cancel preview**
+discards it. Other same-source objects are labelled outside this isolated
+preview. Opening Help cancels an unconfirmed preview, pauses and releases held
+input. Closing Help keeps the run paused until explicit Resume. Changing
+windows pauses the room and clears input too.
 
 For a **Sway ferry** or **Tilt elevator**, jump onto the deck to reveal live
 direction buttons. Boarding starts at Neutral; wait briefly for the departure

@@ -1,0 +1,4 @@
+chromium: blocked desktop runtime correctly rejected
+chromium: real browser authoring, rendered desktop runtime, fixed snapshot with synthetic client report, independent review and immutable public version passed
+webkit: blocked desktop runtime correctly rejected
+webkit: real browser authoring, rendered desktop runtime, fixed snapshot with synthetic client report, independent review and immutable public version passed

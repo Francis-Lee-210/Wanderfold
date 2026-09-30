@@ -1,0 +1,140 @@
+{
+  "suite": "734-w08-sensor-controls",
+  "status": "passed",
+  "startedAt": "2026-09-30T16:07:14.292Z",
+  "finishedAt": "2026-09-30T16:07:48.545Z",
+  "sourceState": "Working-tree content; source hashes identify the executed implementation.",
+  "sourceSha256": {
+    "apps/web/src/desktop-playtest/PlaytestDialog.tsx": "e99df9f2576ce768ebbc8bec97602e1d627c48bb15e6c1b31ad39fd9e63878c2",
+    "apps/web/src/desktop-playtest/SensorControls.tsx": "8ad0af30f5056f3a0e35222635a6029e157448b09f2f2e287ae6f0c154b361e9",
+    "apps/web/src/desktop-playtest/sensor-feedback.ts": "a74a1671f36da9f910b0c37668254b6d758c9683166b688dbd4dd1151e8cd763",
+    "apps/web/src/desktop-playtest/sensor-controls.css": "c177345de64861f5cfbf3779851350c1b8394bf076f94f397db428cf5c67d431",
+    "apps/web/src/desktop-playtest/TransportControls.tsx": "5fd45785ad2e1326e345784154263f0c4430eccff2fed7b8e828bc3ce1f3388c"
+  },
+  "scope": "Browser equivalent controls only. Authentication is a verified-owner transport fixture; hardware sensing remains untested.",
+  "runtimeSha256": "019d8e1a274566350f70367e5413e231e605b7bd3a794bd10b9efac26732667f",
+  "results": [
+    {
+      "browser": "chromium",
+      "fixture": "compass",
+      "rooms": 1,
+      "runtimeCommands": 270,
+      "milestones": [
+        "player-open",
+        "before-E",
+        "actual-compass-hold",
+        "actual-compass-activated",
+        "before-inspection-help",
+        "inspection-help-return-still-paused"
+      ],
+      "passed": true
+    },
+    {
+      "browser": "chromium",
+      "fixture": "tilt",
+      "rooms": 2,
+      "runtimeCommands": 221,
+      "milestones": [
+        "player-open",
+        "pointerup-centred",
+        "synthetic-pointercancel-stopped",
+        "button-blur-stopped",
+        "tiltY-key-release-centred",
+        "before-movement-and-hold",
+        "pause-released-held-input",
+        "synthetic-window-blur-released",
+        "help-cleared-held-keys-and-input",
+        "before-explicit-resume",
+        "unmounted-no-command-leak",
+        "player-open"
+      ],
+      "passed": true
+    },
+    {
+      "browser": "chromium",
+      "fixture": "pulse",
+      "rooms": 1,
+      "runtimeCommands": 67,
+      "milestones": [
+        "player-open",
+        "real-pulses-received",
+        "pulse-stop-and-restart-valid-commands"
+      ],
+      "passed": true
+    },
+    {
+      "browser": "chromium",
+      "fixture": "transport",
+      "rooms": 1,
+      "runtimeCommands": 129,
+      "milestones": [
+        "player-open",
+        "actual-transport-waiting-for-neutral",
+        "before-aboard-stop-all",
+        "transport-stop-stays-disabled-after-late-release"
+      ],
+      "passed": true
+    },
+    {
+      "browser": "webkit",
+      "fixture": "compass",
+      "rooms": 1,
+      "runtimeCommands": 303,
+      "milestones": [
+        "player-open",
+        "before-E",
+        "actual-compass-hold",
+        "actual-compass-activated",
+        "before-inspection-help",
+        "inspection-help-return-still-paused"
+      ],
+      "passed": true
+    },
+    {
+      "browser": "webkit",
+      "fixture": "tilt",
+      "rooms": 2,
+      "runtimeCommands": 265,
+      "milestones": [
+        "player-open",
+        "pointerup-centred",
+        "synthetic-pointercancel-stopped",
+        "button-blur-stopped",
+        "tiltY-key-release-centred",
+        "before-movement-and-hold",
+        "pause-released-held-input",
+        "synthetic-window-blur-released",
+        "help-cleared-held-keys-and-input",
+        "before-explicit-resume",
+        "unmounted-no-command-leak",
+        "player-open"
+      ],
+      "passed": true
+    },
+    {
+      "browser": "webkit",
+      "fixture": "pulse",
+      "rooms": 1,
+      "runtimeCommands": 64,
+      "milestones": [
+        "player-open",
+        "real-pulses-received",
+        "pulse-stop-and-restart-valid-commands"
+      ],
+      "passed": true
+    },
+    {
+      "browser": "webkit",
+      "fixture": "transport",
+      "rooms": 1,
+      "runtimeCommands": 148,
+      "milestones": [
+        "player-open",
+        "actual-transport-waiting-for-neutral",
+        "before-aboard-stop-all",
+        "transport-stop-stays-disabled-after-late-release"
+      ],
+      "passed": true
+    }
+  ]
+}
