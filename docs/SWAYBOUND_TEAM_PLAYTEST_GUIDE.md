@@ -345,7 +345,8 @@ Separately open the [mail viewer](http://127.0.0.1:8025/) to check its UI.
 
 1. At the [Web workshop](http://127.0.0.1:5173/), create an account using a
    fictional address such as `playtester@example.test` and a unique local
-   password of at least 12 characters. Open the local inbox, refresh if needed,
+   password of 8–128 characters containing uppercase, lowercase and a digit,
+   then repeat it in Confirm password. Open the local inbox, refresh if needed,
    and follow the verification link before signing in. No external mail is sent.
 2. Choose **Create stage** in **My stages**. Import the bundled
    `firstlight-quay.v2.json`, then choose **Save to database** and wait for the

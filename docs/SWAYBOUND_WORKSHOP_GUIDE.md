@@ -16,7 +16,7 @@ Start the database, API on `127.0.0.1:3000` and mail viewer on `127.0.0.1:8025` 
 
 ## Accounts and database saves
 
-Create a local test account, open the local inbox and follow its verification link, then sign in. Passwords require at least 12 characters. Forgot password sends a recovery link only to the local mail capture; it sends no external email. Resetting the password revokes existing sessions. Reset tokens are removed from the Web address bar and never stored in browser recovery.
+Create a local test account, open the local inbox and follow its verification link, then sign in. New and reset passwords require 8–128 characters with an ASCII uppercase letter, lowercase letter and digit. Enter the same value in Password and Confirm password; each field has its own Show/Hide control. Existing account passwords remain accepted at sign-in. Forgot password sends a recovery link only to the local mail capture; it sends no external email. Resetting the password revokes existing sessions. Reset tokens are removed from the Web address bar and never stored in browser recovery.
 
 My stages lists only the current account's projects with revision and save time. Create, open, archive and restore use actual PostgreSQL data. Archive keeps the document; both archive and restore advance the revision. Pagination loads additional stages without replacing the current page.
 

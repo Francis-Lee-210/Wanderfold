@@ -1,5 +1,15 @@
 # Swaybound Paper Workshop
 
+Registration and password recovery use Password and Confirm password with
+independent Show/Hide controls. New passwords need 8–128 characters, an ASCII
+uppercase letter, a lowercase letter and a digit; special characters are
+allowed. The live checklist and server use the same policy. Existing-account
+sign-in does not apply these creation requirements. Run
+`node apps/web/scripts/password-browser-check.mjs` from the prepared root for
+isolated Chromium/WebKit confirmation, visibility and responsive-reset checks.
+See [password evidence](../../docs/evidence/2026-10-01-passwords/README.md)
+and the [approved follow-up plan](../../docs/WEB_AUTHORING_PLAN.md).
+
 This workspace contains the desktop-first React and TypeScript Web application. Vite provides the local development server and production build.
 
 For first-time setup, start with the [Team Playtest Guide](../../docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#2-prepare-the-web-editor). The current team authoring entry requires a verified local account and backend. Windows/WSL and human acceptance remain separately recorded.

@@ -60,3 +60,7 @@ adapted and syntax checked; that entire publication journey was not rerun here.
 The parent inspected confirmation and reloaded-editor screenshots. These checks
 establish local browser/account persistence. External mail (W02), deployment,
 native phone sensors and independent team approval remain separate acceptance.
+
+W03 was subsequently integrated with the verified W01 branch as its PR
+prerequisite. The combined auth/App/recovery tests and the real account browser
+journey were rerun before pushing this dependency integration.
