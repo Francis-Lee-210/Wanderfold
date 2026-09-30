@@ -1446,5 +1446,1939 @@
         "pivot": 281.5
       }
     ]
+  },
+  "grey-wizard-v2": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "fe63e098e76456e6ac330f155a05c9397d0de184c253d708d4253a6602d5693e",
+    "promptSha256": "b8ae58cce1d4d0a97401e959ca3bd117470320c4c0306a6bfaab19ab87a02edc",
+    "referenceHashes": {},
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          50,
+          35,
+          334,
+          454
+        ],
+        "feet": 454,
+        "height": 419,
+        "pivot": 192.0
+      },
+      {
+        "rect": [
+          384,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          0,
+          55,
+          349,
+          457
+        ],
+        "feet": 457,
+        "height": 402,
+        "pivot": 174.5
+      },
+      {
+        "rect": [
+          768,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          11,
+          62,
+          348,
+          458
+        ],
+        "feet": 458,
+        "height": 396,
+        "pivot": 179.5
+      },
+      {
+        "rect": [
+          1152,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          23,
+          51,
+          357,
+          465
+        ],
+        "feet": 465,
+        "height": 414,
+        "pivot": 190.0
+      },
+      {
+        "rect": [
+          0,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          37,
+          26,
+          384,
+          439
+        ],
+        "feet": 439,
+        "height": 413,
+        "pivot": 210.5
+      },
+      {
+        "rect": [
+          384,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          0,
+          1,
+          384,
+          438
+        ],
+        "feet": 438,
+        "height": 437,
+        "pivot": 192.0
+      },
+      {
+        "rect": [
+          768,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          0,
+          50,
+          377,
+          434
+        ],
+        "feet": 434,
+        "height": 384,
+        "pivot": 188.5
+      },
+      {
+        "rect": [
+          1152,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          48,
+          47,
+          343,
+          436
+        ],
+        "feet": 436,
+        "height": 389,
+        "pivot": 195.5
+      }
+    ]
+  },
+  "village-friends-v2": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "ca20c014adba5e27bda548d09f57046cf6422ae72f7fdad2df9711ca731b2d70",
+    "promptSha256": "a654c37747f4063993567a226ae673fd9998af42ea21014f6c8a777f313be1c2",
+    "referenceHashes": {},
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          76,
+          17,
+          261,
+          512
+        ],
+        "feet": 512,
+        "height": 495,
+        "pivot": 168.5
+      },
+      {
+        "rect": [
+          384,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          61,
+          20,
+          352,
+          512
+        ],
+        "feet": 512,
+        "height": 492,
+        "pivot": 206.5
+      },
+      {
+        "rect": [
+          768,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          60,
+          24,
+          373,
+          512
+        ],
+        "feet": 512,
+        "height": 488,
+        "pivot": 216.5
+      },
+      {
+        "rect": [
+          1152,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          147,
+          16,
+          330,
+          512
+        ],
+        "feet": 512,
+        "height": 496,
+        "pivot": 238.5
+      },
+      {
+        "rect": [
+          0,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          71,
+          0,
+          287,
+          482
+        ],
+        "feet": 482,
+        "height": 482,
+        "pivot": 179.0
+      },
+      {
+        "rect": [
+          384,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          42,
+          0,
+          372,
+          481
+        ],
+        "feet": 481,
+        "height": 481,
+        "pivot": 207.0
+      },
+      {
+        "rect": [
+          768,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          57,
+          0,
+          380,
+          478
+        ],
+        "feet": 478,
+        "height": 478,
+        "pivot": 218.5
+      },
+      {
+        "rect": [
+          1152,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          104,
+          0,
+          321,
+          482
+        ],
+        "feet": 482,
+        "height": 482,
+        "pivot": 212.5
+      }
+    ]
+  },
+  "cinder-beast-v2": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "9b70a958544fda4ee61395c356c83a0907507be71c99717ff2b75510328dfb91",
+    "promptSha256": "d043aa0581fcc885d61dd8c12126f8d1e2306fbf362c3ffe9e5af70acfe4de74",
+    "referenceHashes": {},
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "inkBounds": [
+          26,
+          154,
+          512,
+          434
+        ],
+        "feet": 434,
+        "height": 280,
+        "pivot": 269.0
+      },
+      {
+        "rect": [
+          512,
+          0,
+          512,
+          512
+        ],
+        "inkBounds": [
+          0,
+          142,
+          512,
+          431
+        ],
+        "feet": 431,
+        "height": 289,
+        "pivot": 256.0
+      },
+      {
+        "rect": [
+          1024,
+          0,
+          512,
+          512
+        ],
+        "inkBounds": [
+          0,
+          153,
+          494,
+          448
+        ],
+        "feet": 448,
+        "height": 295,
+        "pivot": 247.0
+      },
+      {
+        "rect": [
+          0,
+          512,
+          512,
+          512
+        ],
+        "inkBounds": [
+          13,
+          86,
+          512,
+          305
+        ],
+        "feet": 305,
+        "height": 219,
+        "pivot": 262.5
+      },
+      {
+        "rect": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "inkBounds": [
+          0,
+          99,
+          512,
+          407
+        ],
+        "feet": 407,
+        "height": 308,
+        "pivot": 256.0
+      },
+      {
+        "rect": [
+          1024,
+          512,
+          512,
+          512
+        ],
+        "inkBounds": [
+          0,
+          100,
+          501,
+          396
+        ],
+        "feet": 396,
+        "height": 296,
+        "pivot": 250.5
+      }
+    ]
+  },
+  "grey-wizard-v3": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "a6a8dd3cc0fa03f924dc6b11f2b38862addb05fbe675597d2ddf5be4f2609a5a",
+    "promptSha256": "e7ae6c275f31805707b28b42de095801a157747dfe2a20d36a0c5d2ddd78d872",
+    "referenceHashes": {},
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          47,
+          19,
+          302,
+          492
+        ],
+        "feet": 492,
+        "height": 473,
+        "pivot": 174.5
+      },
+      {
+        "rect": [
+          384,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          13,
+          19,
+          329,
+          491
+        ],
+        "feet": 491,
+        "height": 472,
+        "pivot": 171.0
+      },
+      {
+        "rect": [
+          768,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          23,
+          20,
+          332,
+          493
+        ],
+        "feet": 493,
+        "height": 473,
+        "pivot": 177.5
+      },
+      {
+        "rect": [
+          1152,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          52,
+          20,
+          358,
+          493
+        ],
+        "feet": 493,
+        "height": 473,
+        "pivot": 205.0
+      },
+      {
+        "rect": [
+          0,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          30,
+          16,
+          384,
+          472
+        ],
+        "feet": 472,
+        "height": 456,
+        "pivot": 207.0
+      },
+      {
+        "rect": [
+          384,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          0,
+          14,
+          384,
+          471
+        ],
+        "feet": 471,
+        "height": 457,
+        "pivot": 192.0
+      },
+      {
+        "rect": [
+          768,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          0,
+          16,
+          379,
+          469
+        ],
+        "feet": 469,
+        "height": 453,
+        "pivot": 189.5
+      },
+      {
+        "rect": [
+          1152,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          74,
+          38,
+          344,
+          465
+        ],
+        "feet": 465,
+        "height": 427,
+        "pivot": 209.0
+      }
+    ]
+  },
+  "village-friends-v3": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "f1876a65185723ef6652b29d8e28d5afce53d0e20f10c8db738089ef79a648a0",
+    "promptSha256": "378395d19beeb81644b85c40cdafd00f43a96d3133641fec56f6d80be55f064c",
+    "referenceHashes": {},
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          79,
+          9,
+          331,
+          512
+        ],
+        "feet": 512,
+        "height": 503,
+        "pivot": 205.0
+      },
+      {
+        "rect": [
+          384,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          79,
+          14,
+          364,
+          512
+        ],
+        "feet": 512,
+        "height": 498,
+        "pivot": 221.5
+      },
+      {
+        "rect": [
+          768,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          61,
+          11,
+          360,
+          512
+        ],
+        "feet": 512,
+        "height": 501,
+        "pivot": 210.5
+      },
+      {
+        "rect": [
+          1152,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          64,
+          13,
+          312,
+          512
+        ],
+        "feet": 512,
+        "height": 499,
+        "pivot": 188.0
+      },
+      {
+        "rect": [
+          0,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          49,
+          0,
+          347,
+          475
+        ],
+        "feet": 475,
+        "height": 475,
+        "pivot": 198.0
+      },
+      {
+        "rect": [
+          384,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          42,
+          0,
+          384,
+          472
+        ],
+        "feet": 472,
+        "height": 472,
+        "pivot": 213.0
+      },
+      {
+        "rect": [
+          768,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          0,
+          0,
+          384,
+          471
+        ],
+        "feet": 471,
+        "height": 471,
+        "pivot": 192.0
+      },
+      {
+        "rect": [
+          1152,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          0,
+          0,
+          349,
+          472
+        ],
+        "feet": 472,
+        "height": 472,
+        "pivot": 174.5
+      }
+    ]
+  },
+  "cinder-beast-v3": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "c85701153dd40053b16e7fafe8e8383bb537b2e5e9f985766b990cb0dd5d51c6",
+    "promptSha256": "d0fd7f27c73604584e8ff20ebcff910d29ce2a594c37f089079a7cd626b62a27",
+    "referenceHashes": {
+      "art/round-door-journey/production/masters/mordor-distance-v1.png": "813976bc2986d13fe669d4b7c88248228ffc29688d5c76d46f933313c34ed294",
+      "art/round-door-journey/production/masters/cinder-beast-v2.png": "9b70a958544fda4ee61395c356c83a0907507be71c99717ff2b75510328dfb91"
+    },
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "inkBounds": [
+          34,
+          159,
+          512,
+          446
+        ],
+        "feet": 446,
+        "height": 287,
+        "pivot": 273.0
+      },
+      {
+        "rect": [
+          512,
+          0,
+          512,
+          512
+        ],
+        "inkBounds": [
+          0,
+          146,
+          512,
+          447
+        ],
+        "feet": 447,
+        "height": 301,
+        "pivot": 256.0
+      },
+      {
+        "rect": [
+          1024,
+          0,
+          512,
+          512
+        ],
+        "inkBounds": [
+          0,
+          160,
+          498,
+          452
+        ],
+        "feet": 452,
+        "height": 292,
+        "pivot": 249.0
+      },
+      {
+        "rect": [
+          0,
+          512,
+          512,
+          512
+        ],
+        "inkBounds": [
+          17,
+          67,
+          512,
+          298
+        ],
+        "feet": 298,
+        "height": 231,
+        "pivot": 264.5
+      },
+      {
+        "rect": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "inkBounds": [
+          0,
+          91,
+          512,
+          407
+        ],
+        "feet": 407,
+        "height": 316,
+        "pivot": 256.0
+      },
+      {
+        "rect": [
+          1024,
+          512,
+          512,
+          512
+        ],
+        "inkBounds": [
+          0,
+          76,
+          507,
+          396
+        ],
+        "feet": 396,
+        "height": 320,
+        "pivot": 253.5
+      }
+    ]
+  },
+  "hero-motion-v2": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "b86cbe5a6cd7507b522bb8b00746c47d8583f3c0bb24644ca53201921e1d8885",
+    "promptSha256": "4412aaa5aae7515817b7ee6b8fefadd8183966925ac0eb692ac473898e703de2",
+    "referenceHashes": {
+      "art/round-door-journey/production/masters/hero-cloak-v1.png": "15e176a42de0f1a2f5327e1debba7c8214707242c346f9b99567867dd06b8288"
+    },
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          40,
+          48,
+          372,
+          509
+        ],
+        "feet": 509,
+        "height": 461,
+        "pivot": 206.0
+      },
+      {
+        "rect": [
+          384,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          55,
+          50,
+          319,
+          509
+        ],
+        "feet": 509,
+        "height": 459,
+        "pivot": 187.0
+      },
+      {
+        "rect": [
+          768,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          28,
+          53,
+          362,
+          509
+        ],
+        "feet": 509,
+        "height": 456,
+        "pivot": 195.0
+      },
+      {
+        "rect": [
+          1152,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          42,
+          53,
+          355,
+          509
+        ],
+        "feet": 509,
+        "height": 456,
+        "pivot": 198.5
+      },
+      {
+        "rect": [
+          0,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          23,
+          43,
+          384,
+          465
+        ],
+        "feet": 465,
+        "height": 422,
+        "pivot": 203.5
+      },
+      {
+        "rect": [
+          384,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          0,
+          35,
+          374,
+          410
+        ],
+        "feet": 410,
+        "height": 375,
+        "pivot": 187.0
+      },
+      {
+        "rect": [
+          768,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          32,
+          82,
+          384,
+          382
+        ],
+        "feet": 382,
+        "height": 300,
+        "pivot": 208.0
+      },
+      {
+        "rect": [
+          1152,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          0,
+          118,
+          347,
+          468
+        ],
+        "feet": 468,
+        "height": 350,
+        "pivot": 173.5
+      }
+    ]
+  },
+  "hero-story-v2": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "6a0a95feb292cd7cbbb06f5885e5ee5426d21efffb33afc5ef9dce86151f4bfc",
+    "promptSha256": "044546f7f2732b4516911cd9912af5dacc011f56210d261af4b3bd2d091a2cbb",
+    "referenceHashes": {
+      "art/round-door-journey/production/masters/hero-cloak-v1.png": "15e176a42de0f1a2f5327e1debba7c8214707242c346f9b99567867dd06b8288"
+    },
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          384,
+          550
+        ],
+        "inkBounds": [
+          59,
+          19,
+          345,
+          550
+        ],
+        "feet": 550,
+        "height": 531,
+        "pivot": 202.0
+      },
+      {
+        "rect": [
+          384,
+          0,
+          384,
+          550
+        ],
+        "inkBounds": [
+          29,
+          18,
+          351,
+          550
+        ],
+        "feet": 550,
+        "height": 532,
+        "pivot": 190.0
+      },
+      {
+        "rect": [
+          768,
+          0,
+          384,
+          550
+        ],
+        "inkBounds": [
+          37,
+          22,
+          369,
+          527
+        ],
+        "feet": 527,
+        "height": 505,
+        "pivot": 203.0
+      },
+      {
+        "rect": [
+          1152,
+          0,
+          384,
+          550
+        ],
+        "inkBounds": [
+          16,
+          22,
+          334,
+          526
+        ],
+        "feet": 526,
+        "height": 504,
+        "pivot": 175.0
+      },
+      {
+        "rect": [
+          0,
+          550,
+          384,
+          474
+        ],
+        "inkBounds": [
+          36,
+          0,
+          373,
+          440
+        ],
+        "feet": 440,
+        "height": 440,
+        "pivot": 204.5
+      },
+      {
+        "rect": [
+          384,
+          550,
+          384,
+          474
+        ],
+        "inkBounds": [
+          38,
+          0,
+          374,
+          438
+        ],
+        "feet": 438,
+        "height": 438,
+        "pivot": 206.0
+      },
+      {
+        "rect": [
+          768,
+          550,
+          384,
+          474
+        ],
+        "inkBounds": [
+          55,
+          49,
+          384,
+          372
+        ],
+        "feet": 372,
+        "height": 323,
+        "pivot": 219.5
+      },
+      {
+        "rect": [
+          1152,
+          550,
+          384,
+          474
+        ],
+        "inkBounds": [
+          0,
+          18,
+          249,
+          412
+        ],
+        "feet": 412,
+        "height": 394,
+        "pivot": 124.5
+      }
+    ]
+  },
+  "basalt-crumble-v2": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "9bafc4e643fc4b5aa993562f41d32b76f2ffc9ce14d96cf60451d71d1f27f6f4",
+    "promptSha256": "dfa749ba706d168c997ce913ffe780b69c1f3915562ee766f7f778accdc73d0b",
+    "referenceHashes": {},
+    "cells": [
+      {
+        "rect": [
+          0,
+          220,
+          512,
+          370
+        ],
+        "inkBounds": [
+          34,
+          32,
+          491,
+          149
+        ],
+        "feet": 149,
+        "height": 117,
+        "pivot": 262.5
+      },
+      {
+        "rect": [
+          512,
+          220,
+          512,
+          370
+        ],
+        "inkBounds": [
+          28,
+          32,
+          487,
+          174
+        ],
+        "feet": 174,
+        "height": 142,
+        "pivot": 257.5
+      },
+      {
+        "rect": [
+          1024,
+          220,
+          512,
+          370
+        ],
+        "inkBounds": [
+          23,
+          31,
+          482,
+          200
+        ],
+        "feet": 200,
+        "height": 169,
+        "pivot": 252.5
+      },
+      {
+        "rect": [
+          0,
+          630,
+          512,
+          370
+        ],
+        "inkBounds": [
+          31,
+          36,
+          491,
+          264
+        ],
+        "feet": 264,
+        "height": 228,
+        "pivot": 261.0
+      },
+      {
+        "rect": [
+          512,
+          630,
+          512,
+          370
+        ],
+        "inkBounds": [
+          29,
+          36,
+          487,
+          325
+        ],
+        "feet": 325,
+        "height": 289,
+        "pivot": 258.0
+      },
+      {
+        "rect": [
+          1024,
+          630,
+          512,
+          370
+        ],
+        "inkBounds": [
+          27,
+          37,
+          482,
+          327
+        ],
+        "feet": 327,
+        "height": 290,
+        "pivot": 254.5
+      }
+    ]
+  },
+  "volcanic-props-v2": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "7f97191c598e45d35b409b655604de2b13e2cb3dac354bb11c6effd0be22dcac",
+    "promptSha256": "25e36c556005be7ab7d95f4b34e393056cb617d3fb823fb24686e1a793f58b13",
+    "referenceHashes": {},
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          610,
+          495
+        ],
+        "inkBounds": [
+          15,
+          208,
+          590,
+          401
+        ],
+        "feet": 401,
+        "height": 193,
+        "pivot": 302.5
+      },
+      {
+        "rect": [
+          610,
+          0,
+          404,
+          495
+        ],
+        "inkBounds": [
+          1,
+          76,
+          404,
+          447
+        ],
+        "feet": 447,
+        "height": 371,
+        "pivot": 202.5
+      },
+      {
+        "rect": [
+          1014,
+          0,
+          522,
+          495
+        ],
+        "inkBounds": [
+          0,
+          166,
+          508,
+          453
+        ],
+        "feet": 453,
+        "height": 287,
+        "pivot": 254.0
+      },
+      {
+        "rect": [
+          0,
+          495,
+          610,
+          529
+        ],
+        "inkBounds": [
+          19,
+          5,
+          569,
+          446
+        ],
+        "feet": 446,
+        "height": 441,
+        "pivot": 294.0
+      },
+      {
+        "rect": [
+          610,
+          495,
+          404,
+          529
+        ],
+        "inkBounds": [
+          0,
+          79,
+          376,
+          445
+        ],
+        "feet": 445,
+        "height": 366,
+        "pivot": 188.0
+      },
+      {
+        "rect": [
+          1014,
+          495,
+          522,
+          529
+        ],
+        "inkBounds": [
+          27,
+          42,
+          498,
+          449
+        ],
+        "feet": 449,
+        "height": 407,
+        "pivot": 262.5
+      }
+    ]
+  },
+  "village-props-v2": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "174f3d234632a6269cc60bae8416c687d891c5d7feeeea893d39af9e873394ee",
+    "promptSha256": "98b246adfb6ade97c61d82d38f76ef64173434ff05bb63c559edf154c599868c",
+    "referenceHashes": {
+      "art/glowworm-cavern/production/masters/npc-motion-v3.png": "78e245c9edb1bc7195289ee57413d3a2ebbe425618bb0ace6f6fdf0a95d89945",
+      "art/alpine-ascent/production/masters/alpine-crumble-frames-v1.png": "2244a982419097ae38b3abec09b991ddccbd7f4c2fe713a1cd9c659dcde33a5e"
+    },
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          522,
+          555
+        ],
+        "inkBounds": [
+          28,
+          76,
+          501,
+          543
+        ],
+        "feet": 543,
+        "height": 467,
+        "pivot": 264.5
+      },
+      {
+        "rect": [
+          522,
+          0,
+          518,
+          555
+        ],
+        "inkBounds": [
+          29,
+          153,
+          518,
+          543
+        ],
+        "feet": 543,
+        "height": 390,
+        "pivot": 273.5
+      },
+      {
+        "rect": [
+          1010,
+          0,
+          526,
+          555
+        ],
+        "inkBounds": [
+          0,
+          218,
+          506,
+          545
+        ],
+        "feet": 545,
+        "height": 327,
+        "pivot": 253.0
+      },
+      {
+        "rect": [
+          0,
+          570,
+          465,
+          454
+        ],
+        "inkBounds": [
+          42,
+          51,
+          446,
+          372
+        ],
+        "feet": 372,
+        "height": 321,
+        "pivot": 244.0
+      },
+      {
+        "rect": [
+          470,
+          570,
+          580,
+          454
+        ],
+        "inkBounds": [
+          18,
+          54,
+          575,
+          363
+        ],
+        "feet": 363,
+        "height": 309,
+        "pivot": 296.5
+      },
+      {
+        "rect": [
+          1050,
+          570,
+          486,
+          454
+        ],
+        "inkBounds": [
+          16,
+          37,
+          436,
+          380
+        ],
+        "feet": 380,
+        "height": 343,
+        "pivot": 226.0
+      }
+    ]
+  },
+  "meadow-village-day-v2": {
+    "width": 1672,
+    "height": 941,
+    "sha256": "ef38c9b002044d53c5c9961ab9c842154305e1e10af3ecd8a059fb8aa3a37712",
+    "promptSha256": "d4cc807fe5bc8795413cc7aa6dd78522b482c819924284bd4bbbefc28bdae848",
+    "referenceHashes": {},
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          1672,
+          941
+        ],
+        "inkBounds": [
+          0,
+          0,
+          1672,
+          941
+        ],
+        "feet": 941,
+        "height": 941,
+        "pivot": 836.0
+      }
+    ]
+  },
+  "grey-wizard-v4": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "26d00544c3d39a1b3495794fbdec4fe4e7610bcc204ddcd35ec9666a63fb61d8",
+    "promptSha256": "24e74fb11f06d8aa99ab5827e7fa1a167239abcb48e2f5e4e6200c5041cf6b2f",
+    "referenceHashes": {
+      "art/round-door-journey/production/masters/grey-wizard-v3.png": "a6a8dd3cc0fa03f924dc6b11f2b38862addb05fbe675597d2ddf5be4f2609a5a",
+      "art/glowworm-cavern/production/masters/npc-motion-v3.png": "78e245c9edb1bc7195289ee57413d3a2ebbe425618bb0ace6f6fdf0a95d89945",
+      "art/alpine-ascent/production/masters/camp-hospitality-v4.png": "b15a0a07860ff1dcf7e614c8c6bdb7daaa7a83c7e0d048ec8bc53315546f9880"
+    },
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          49,
+          14,
+          329,
+          496
+        ],
+        "feet": 496,
+        "height": 482,
+        "pivot": 189.0
+      },
+      {
+        "rect": [
+          384,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          11,
+          13,
+          336,
+          496
+        ],
+        "feet": 496,
+        "height": 483,
+        "pivot": 173.5
+      },
+      {
+        "rect": [
+          768,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          11,
+          10,
+          329,
+          497
+        ],
+        "feet": 497,
+        "height": 487,
+        "pivot": 170.0
+      },
+      {
+        "rect": [
+          1152,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          16,
+          9,
+          353,
+          499
+        ],
+        "feet": 499,
+        "height": 490,
+        "pivot": 184.5
+      },
+      {
+        "rect": [
+          0,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          27,
+          2,
+          384,
+          479
+        ],
+        "feet": 479,
+        "height": 477,
+        "pivot": 205.5
+      },
+      {
+        "rect": [
+          384,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          0,
+          3,
+          384,
+          479
+        ],
+        "feet": 479,
+        "height": 476,
+        "pivot": 192.0
+      },
+      {
+        "rect": [
+          768,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          0,
+          18,
+          382,
+          472
+        ],
+        "feet": 472,
+        "height": 454,
+        "pivot": 191.0
+      },
+      {
+        "rect": [
+          1152,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          55,
+          8,
+          358,
+          474
+        ],
+        "feet": 474,
+        "height": 466,
+        "pivot": 206.5
+      }
+    ]
+  },
+  "meadow-village-night-v2": {
+    "width": 1672,
+    "height": 941,
+    "sha256": "d630d6fbc34f591cd3d4a89f410c30b97abc4832383a9c92be5d66abfa47f444",
+    "promptSha256": "ef04c428752b8f808d2f6fc12776813e6e995627e73ba3cf85a1b1d491628f41",
+    "referenceHashes": {
+      "art/round-door-journey/production/masters/meadow-village-day-v2.png": "ef38c9b002044d53c5c9961ab9c842154305e1e10af3ecd8a059fb8aa3a37712"
+    },
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          1672,
+          941
+        ],
+        "inkBounds": [
+          0,
+          0,
+          1672,
+          941
+        ],
+        "feet": 941,
+        "height": 941,
+        "pivot": 836.0
+      }
+    ]
+  },
+  "village-friends-v4": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "f6dd3b619a14e5c96687475ef60bd1a0c82512ff1d9a527a98484f8dae867cc6",
+    "promptSha256": "3c1dd8c7ce228bf860186f61f661dbee9e827fb23d1a5f83111637be7ac2a10b",
+    "referenceHashes": {
+      "art/round-door-journey/production/masters/village-friends-v3.png": "f1876a65185723ef6652b29d8e28d5afce53d0e20f10c8db738089ef79a648a0",
+      "art/glowworm-cavern/production/masters/npc-motion-v3.png": "78e245c9edb1bc7195289ee57413d3a2ebbe425618bb0ace6f6fdf0a95d89945",
+      "art/alpine-ascent/production/masters/camp-hospitality-v4.png": "b15a0a07860ff1dcf7e614c8c6bdb7daaa7a83c7e0d048ec8bc53315546f9880"
+    },
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          72,
+          13,
+          340,
+          512
+        ],
+        "feet": 512,
+        "height": 499,
+        "pivot": 206.0
+      },
+      {
+        "rect": [
+          384,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          64,
+          15,
+          384,
+          512
+        ],
+        "feet": 512,
+        "height": 497,
+        "pivot": 224.0
+      },
+      {
+        "rect": [
+          768,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          0,
+          13,
+          384,
+          512
+        ],
+        "feet": 512,
+        "height": 499,
+        "pivot": 192.0
+      },
+      {
+        "rect": [
+          1152,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          0,
+          17,
+          346,
+          495
+        ],
+        "feet": 495,
+        "height": 478,
+        "pivot": 173.0
+      },
+      {
+        "rect": [
+          0,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          33,
+          0,
+          360,
+          492
+        ],
+        "feet": 492,
+        "height": 492,
+        "pivot": 196.5
+      },
+      {
+        "rect": [
+          384,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          34,
+          0,
+          384,
+          490
+        ],
+        "feet": 490,
+        "height": 490,
+        "pivot": 209.0
+      },
+      {
+        "rect": [
+          768,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          0,
+          0,
+          384,
+          490
+        ],
+        "feet": 490,
+        "height": 490,
+        "pivot": 192.0
+      },
+      {
+        "rect": [
+          1152,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          0,
+          0,
+          363,
+          491
+        ],
+        "feet": 491,
+        "height": 491,
+        "pivot": 181.5
+      }
+    ]
+  },
+  "grey-wizard-v5": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "d66aa82ddc9b8b800d1438cca01265603b2c793bd24cea7a49c48ca820425795",
+    "promptSha256": "232bc3d71c432da05158bfd87dd7d7c7622e90df7fe386c10e4918fb23d36672",
+    "referenceHashes": {
+      "art/round-door-journey/production/masters/grey-wizard-v4.png": "26d00544c3d39a1b3495794fbdec4fe4e7610bcc204ddcd35ec9666a63fb61d8"
+    },
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          45,
+          11,
+          332,
+          498
+        ],
+        "feet": 498,
+        "height": 487,
+        "pivot": 188.5
+      },
+      {
+        "rect": [
+          384,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          9,
+          10,
+          340,
+          497
+        ],
+        "feet": 497,
+        "height": 487,
+        "pivot": 174.5
+      },
+      {
+        "rect": [
+          768,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          7,
+          8,
+          333,
+          499
+        ],
+        "feet": 499,
+        "height": 491,
+        "pivot": 170.0
+      },
+      {
+        "rect": [
+          1152,
+          0,
+          384,
+          512
+        ],
+        "inkBounds": [
+          16,
+          8,
+          354,
+          500
+        ],
+        "feet": 500,
+        "height": 492,
+        "pivot": 185.0
+      },
+      {
+        "rect": [
+          0,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          22,
+          1,
+          384,
+          481
+        ],
+        "feet": 481,
+        "height": 480,
+        "pivot": 203.0
+      },
+      {
+        "rect": [
+          384,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          0,
+          1,
+          384,
+          483
+        ],
+        "feet": 483,
+        "height": 482,
+        "pivot": 192.0
+      },
+      {
+        "rect": [
+          768,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          0,
+          16,
+          384,
+          474
+        ],
+        "feet": 474,
+        "height": 458,
+        "pivot": 192.0
+      },
+      {
+        "rect": [
+          1152,
+          512,
+          384,
+          512
+        ],
+        "inkBounds": [
+          52,
+          2,
+          364,
+          476
+        ],
+        "feet": 476,
+        "height": 474,
+        "pivot": 208.0
+      }
+    ]
   }
 }

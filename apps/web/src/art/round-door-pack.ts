@@ -3,7 +3,7 @@ import type { MechanismState } from '../desktop-playtest/types'
 import type { TerrainTheme } from './gouache-pack'
 import { drawGouacheTerrain, type TerrainArt } from './gouache-terrain'
 
-interface Pack { files: Record<string,{file:string}>; sprites: Record<string,{asset:string;rect:[number,number,number,number]}>; anchors: Record<string,{feet:number;height:number;pivot:number}>; terrainThemes: Record<string,TerrainTheme> }
+interface Pack { inkBounds: Record<string,[number,number,number,number]>; files: Record<string,{file:string}>; sprites: Record<string,{asset:string;rect:[number,number,number,number]}>; anchors: Record<string,{feet:number;height:number;pivot:number}>; terrainThemes: Record<string,TerrainTheme> }
 let pack: Pack | null = null, pending: Promise<void> | null = null
 const images = new Map<string,HTMLImageElement>()
 export function loadRoundDoorPack(): Promise<void> {
@@ -27,6 +27,13 @@ export function roundActor(c:CanvasRenderingContext2D,name:string,x:number,feet:
   const unit = height/a.height
   return roundSprite(c,name,x-a.pivot*unit,feet-a.feet*unit,s.rect[2]*unit,s.rect[3]*unit)
 }
+/** Fit painted ink, including its tip and root, without atlas-margin clipping. */
+export function roundInkSprite(c:CanvasRenderingContext2D,name:string,x:number,y:number,w:number,h:number):boolean {
+  const s=pack?.sprites[name],b=pack?.inkBounds[name]
+  if(!s||!b)return false
+  const sx=w/(b[2]-b[0]),sy=h/(b[3]-b[1])
+  return roundSprite(c,name,x-b[0]*sx,y-b[1]*sy,s.rect[2]*sx,s.rect[3]*sy)
+}
 const art: TerrainArt = { sprite:roundSprite, source:name => pack?.sprites[name]?.rect, theme:name => pack?.terrainThemes[name] }
 export function roundTerrain(c:CanvasRenderingContext2D,d:LevelDocumentV2,view:{left:number;top:number;right:number;bottom:number}) {
   drawGouacheTerrain(c,d,d.themeId==='round-door-pastoral'?'grass-earth':'ash-basalt',view,art)
@@ -41,7 +48,7 @@ export function roundEntity(c:CanvasRenderingContext2D,e:LevelEntity,m?:Mechanis
     case 'flameVent':
       roundSprite(c,'vent',x+w/2-25,y+h-12,50,23)
       if(!m){c.save();c.strokeStyle='#e7b170';c.setLineDash([4,5]);c.strokeRect(x+3,y,w-6,h);c.restore()}return true
-    case 'crumblingLedge': if(crack<1)roundSprite(c,'crumble',x,y-4,w,43);return true
+    case 'crumblingLedge': if(crack<1)roundSprite(c,`crumble-${Math.min(5,Math.floor(crack*6))}`,x,y-30*w/512,w,370*w/512);return true
     case 'foldingBridge': c.save();c.translate(x,y);c.rotate(-(1-(m?.foldProgress??0))*Math.PI/2);roundSprite(c,'bridge',0,-3,w,34);c.restore();return true
     case 'prismBridge': {
       roundSprite(c,'mirror',x-38,y,32,64);roundSprite(c,'receiver',x+w+6,y,24,64)

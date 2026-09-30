@@ -71,20 +71,25 @@ class RoundDoorController extends ChangeNotifier {
 
   Set<String> get _assetIds => {
     'hero-cloak-v1',
+    'hero-motion-v2',
+    'volcanic-props-v2',
+    'village-props-v2',
+    'basalt-crumble-v2',
     'terrain-props-v1',
     'portal-feast-v1',
     'flame-frames-v1',
     if (run.section.zone == 'hobbiton' || run.section.zone == 'feast') ...{
       'hero-bare-v1',
       'hero-gifts-v1',
-      'gandalf-v1',
-      'gandalf-cast-v1',
-      run.section.zone == 'hobbiton' ? 'hobbiton-day-v1' : 'hobbiton-night-v1',
+      'grey-wizard-v5',
+      'hero-story-v2',
+      run.section.zone == 'hobbiton'
+          ? 'meadow-village-day-v2'
+          : 'meadow-village-night-v2',
     } else
       'mordor-distance-v1',
-    if (run.section.zone == 'companions') 'companions-v1',
-    if (['causeway', 'pursuit', 'return'].contains(run.section.zone))
-      'gollum-v2',
+    if (run.section.zone == 'companions') 'village-friends-v4',
+    if (['pursuit'].contains(run.section.zone)) 'cinder-beast-v3',
   };
   Future<void> initialize() async {
     if (_loading case final pending?) await pending;
@@ -117,40 +122,61 @@ class RoundDoorController extends ChangeNotifier {
 
   Future<void> resume() async {
     if (closed || busy || run.completed) return;
+    await _activate();
+  }
+
+  // Resource/input transitions freeze stepping through busy, without claiming
+  // the user's pause state. A real pause invalidates the pending activation.
+  Future<void> _activate({bool reconfigure = false}) async {
     final generation = ++_generation;
     busy = true;
     error = null;
     resumeNotice = null;
     _notify();
-    await initialize();
-    if (closed || generation != _generation) return;
-    if (!artReady) {
+    try {
+      if (reconfigure) {
+        await capture.stop();
+        await audio.stop();
+        if (closed || generation != _generation) return;
+      }
+      await initialize();
+      if (closed || generation != _generation) return;
+      if (!artReady) {
+        busy = false;
+        run.setPaused(true);
+        _notify();
+        return;
+      }
+      capture.audible = preferences.music;
+      capture.volume = .23 * preferences.volume / 100;
+      capture.motionSensitivity = preferences.motionSensitivity;
+      await audio.configure(preferences);
+      if (closed || generation != _generation) return;
+      await audio.setScene(active: true, music: false);
+      if (closed || generation != _generation) return;
+      await capture.start(
+        microphone: false,
+        tilt: tilt || rotation,
+        rotation: rotation,
+        ambienceAssetOverride: run.section.zone == 'hobbiton'
+            ? 'audio/round-door-meadow.wav'
+            : run.section.zone == 'feast'
+            ? 'audio/round-door-feast.wav'
+            : 'audio/round-door-ash.wav',
+      );
+      if (closed || generation != _generation) return;
+      _configuration = configuration;
       busy = false;
+      error = capture.error;
+      run.setPaused(error != null);
+      _notify();
+    } catch (_) {
+      if (closed || generation != _generation) return;
+      busy = false;
+      error = 'The journey could not resume. Tap Continue to retry.';
       run.setPaused(true);
       _notify();
-      return;
     }
-    capture.audible = preferences.music;
-    capture.volume = .23 * preferences.volume / 100;
-    capture.motionSensitivity = preferences.motionSensitivity;
-    await audio.configure(preferences);
-    await audio.setScene(active: true, music: false);
-    await capture.start(
-      microphone: false,
-      tilt: tilt || rotation,
-      rotation: rotation,
-      ambienceAssetOverride: run.section.zone == 'hobbiton'
-          ? 'audio/round-door-meadow.wav'
-          : run.section.zone == 'feast'
-          ? 'audio/round-door-feast.wav'
-          : 'audio/round-door-ash.wav',
-    );
-    if (closed || generation != _generation) return;
-    _configuration = configuration;
-    busy = false;
-    error = capture.error;
-    run.setPaused(error != null);
-    _notify();
   }
 
   Future<void> pause({bool save = true}) async {
@@ -202,9 +228,8 @@ class RoundDoorController extends ChangeNotifier {
   }
 
   Future<void> _reconfigure() async {
-    final generation = _generation + 1;
-    await pause(save: false);
-    if (!closed && generation == _generation) await resume();
+    if (closed || busy || run.paused) return;
+    await _activate(reconfigure: true);
   }
 
   void _complete() {

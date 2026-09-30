@@ -39,23 +39,23 @@ m=map('pursuit',64);m.floor(0,28);m.floor(31,43);m.floor(46,64);m.rest(16);m.ven
 m=map('return',48);m.floor(0,18);m.floor(21,48);m.rest(6);m.vent(28,600);maps.push(m.finish());
 m=map('feast',32,true);m.floor(0,32);m.rest(6);maps.push(m.finish(3,28));
 const copy=[
- ['hobbiton','Before the round door','Meet Gandalf beside the green door. A small kindness begins a long journey.',true],
+ ['hobbiton','Before the round door','Meet Orren beside the green door. A small kindness begins a long journey.',true],
  ['ash','The ash road','Watch the vent: dark, warning sparks, flame, then cooling. Cross while the mouth is clear.',false],
- ['causeway','The broken causeway','Tilt to lower timber bridges. Rotate the mirror to align its beam. Keep moving across cracking shelves.',false],
- ['companions','A passage for friends','Stand on the gold mark and tilt to open the crossing for Frodo and Sam.',true],
- ['pursuit','Footsteps behind','Gollum is coming. Run, jump the marked gaps and read the familiar vents.',false],
+ ['causeway','The broken causeway','Tilt to lower obsidian bridges. Rotate the mirror to align its beam. Keep moving across cracking shelves.',false],
+ ['companions','A passage for friends','Stand on the gold mark and tilt to open the crossing for Brin and Tavi.',true],
+ ['pursuit','Footsteps behind','the cave beast is coming. Run, jump the marked gaps and read the familiar vents.',false],
  ['return','A light in the stone','The warm round door is ahead. Cross the final vent and reach its threshold.',false],
- ['feast','Home among the lanterns','Join the feast. Gandalf has one more gift for the traveller.',true],
+ ['feast','Home among the lanterns','Join the feast. Orren has one more gift for the traveller.',true],
 ];
 const sections=maps.map((d,i)=>{const [zone,label,hint,scenic]=copy[i],asset=`assets/levels/round-door-${zone}.region.json`;output(`apps/mobile/${asset}`,d);return {id:`round-door-${zone}`,zone,label,hint,scenic,asset,sha256:hash(d)};});
 const stage={schemaVersion:1,id:'round-door-journey',rulesVersion:'swaybound-1/round-door-1',assetPackId:'round-door-gouache-v1',sections};
 output('apps/mobile/assets/levels/round-door-journey.stage.json',stage);
 const campaign=JSON.parse(readFileSync(new URL('apps/mobile/assets/levels/campaign.json',root)));
 const entry={id:stage.id,chapter:5,number:3,kind:'story',asset:'round-door-journey.stage.json',title:'Beyond the Round Door',contentHash:hash(stage),
- summary:'Accept Gandalf’s cloak, help Frodo and Sam, escape Gollum and return to a lantern-lit feast.',
- briefing:['Begin in Hobbiton without a cloak. Meet Gandalf and enter the round door after his gift.',
+ summary:'Accept Orren’s cloak, help Brin and Tavi, escape the cave beast and return to a lantern-lit feast.',
+ briefing:['Begin in Willowmead without a cloak. Meet Orren and enter the round door after his gift.',
  'Vents cycle through a clear mouth, warning sparks, active flames and cooling. Watch from safe ground, then cross. Lanterns save your latest safe position.',
- 'Tilt to unfold timber bridges and rotate to align the mirror bridge. Open the companions’ crossing before the pursuit begins. Run and jump to escape Gollum.',
+ 'Tilt to unfold obsidian bridges and rotate to align the mirror bridge. Open the companions’ crossing before the pursuit begins. Run and jump to escape the cave beast.',
  'Return through the warm door, share the feast and receive a magic gouache paintbrush. Only the final scene completes this stage.']};
 const index=campaign.levels.findIndex(e=>e.id===stage.id);if(index<0)campaign.levels.push(entry);else campaign.levels[index]=entry;
 output('apps/mobile/assets/levels/campaign.json',campaign,true);

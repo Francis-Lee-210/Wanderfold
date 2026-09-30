@@ -5,7 +5,7 @@ import '../movement/player_kinematic_state.dart';
 import '../run_completion.dart';
 import '../world/level_checkpoint.dart';
 import '../world/level_simulation.dart';
-import 'gollum_pursuit.dart';
+import 'cave_pursuit.dart';
 
 /// Story ownership only: movement, bridges, crumbling stones and retry physics
 /// remain in LevelSimulation. The portable section checkpoint is reused.
@@ -15,7 +15,7 @@ class RoundDoorRun {
   }
   final RoundDoorStage stage;
   late LevelSimulation world;
-  final pursuit = GollumPursuit();
+  final pursuit = CavePursuit();
   int sectionIndex = 0,
       ticks = 0,
       deaths = 0,

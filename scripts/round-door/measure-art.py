@@ -16,12 +16,14 @@ for row in json.loads((pack/'sources.json').read_text()):
     cols=3 if row['id'] in ['terrain-props-v1','portal-feast-v1','flame-frames-v1','gollum-v2'] else 4
     rows=2
     if row['id'] in ['hobbiton-day-v1','hobbiton-night-v1','mordor-distance-v1','gandalf-cast-v1']: cols=rows=1
+    if 'grid' in row: cols,rows=row['grid']
     cells=[]
     for i in range(cols*rows):
         x=i%cols*im.width//cols
         y=i//cols*im.height//rows
         w=im.width//cols;ht=im.height//rows
         if row['id']=='hero-gifts-v1': y=0 if i<4 else 560;ht=560 if i<4 else im.height-560
+        if 'cells' in row: x,y,w,ht=row['cells'][i]
         box=(x,y,x+w,y+ht)
         alpha=im.getchannel('A').crop(box) if im.mode=='RGBA' else Image.new('L',(w,ht),255)
         bounds=alpha.point(lambda a:255 if a>100 else 0).getbbox()

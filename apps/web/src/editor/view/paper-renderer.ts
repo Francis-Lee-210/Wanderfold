@@ -184,7 +184,7 @@ export function renderPaperMap(ctx: CanvasRenderingContext2D, size: SurfaceSize,
   ctx.save(); ctx.beginPath(); ctx.rect(0, 0, mapW, mapH); ctx.clip()
   // The same repeatable folded backdrop is used by the mobile scene.
   ctx.fillStyle = '#AC9DC5'; ctx.fillRect(0, 0, mapW, mapH)
-  if (round) { ctx.fillStyle = document.themeId === 'round-door-pastoral' ? '#8ba9ab' : '#6b6477'; ctx.fillRect(0,0,mapW,mapH); if(document.themeId !== 'round-door-pastoral') roundSprite(ctx,'mordor-distance',0,0,mapW,mapH) }
+  if (round) { ctx.fillStyle = document.themeId === 'round-door-pastoral' ? '#8ba9ab' : '#6b6477'; ctx.fillRect(0,0,mapW,mapH); if(document.themeId !== 'round-door-pastoral') roundSprite(ctx,'cinder-distance',0,0,mapW,mapH) }
   else if (alpine) { for (let y = 0; y < mapH; y += mapW * 2/3) alpineSprite(ctx, document.themeId === 'alpine-rain' ? 'rain-background' : 'snow-background', 0, y, mapW, mapW*2/3) }
   else if (gouache) gouacheSprite(ctx, cave ? 'cave-background' : 'pasture-background', 0, 0, mapW, mapH)
   else for (let x = 0; x < mapW; x += 512) drawPaperSprite(ctx, 'backdrop', x, mapH - 256)

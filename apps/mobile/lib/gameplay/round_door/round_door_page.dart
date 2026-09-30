@@ -403,7 +403,20 @@ class _RoundDoorPageState extends State<RoundDoorPage>
                           ),
                         ),
                       ),
-                    if (r.paused || c.busy) _panel(),
+                    if (!r.paused && c.saveError != null)
+                      Positioned(
+                        top: 92,
+                        left: 16,
+                        right: 16,
+                        child: Text(
+                          '${c.saveError} Pause to review your save.',
+                          style: const TextStyle(
+                            color: PaperPalette.paper,
+                            backgroundColor: Color(0xee4c3030),
+                          ),
+                        ),
+                      ),
+                    if (r.paused) _panel(),
                   ],
                 ),
               ),
@@ -566,7 +579,7 @@ class _RoundDoorPageState extends State<RoundDoorPage>
               ],
               if (menu == _Menu.help) ...[
                 const Text(
-                  'Stand on the gold mark. Hold the device neutral briefly, then tilt to unfold a timber bridge or rotate like a steering wheel to align a mirror. Once locked, bridges stay open. Movement and jumping use the ordinary controls; this journey needs no voice input.',
+                  'Stand on the gold mark. Hold the device neutral briefly, then tilt to unfold a obsidian bridge or rotate like a steering wheel to align a mirror. Once locked, bridges stay open. Movement and jumping use the ordinary controls; this journey needs no voice input.',
                 ),
                 Text(c.capture.status),
                 if (c.capture.author)

@@ -1,25 +1,15 @@
 # Beyond the Round Door — production
 
-Status: step-two production implemented and checked; user/device acceptance pending. See the [handoff](../../../docs/SWAYBOUND_CHAPTER_5_LEVEL_3_IMPLEMENTATION.md), [reuse report](../../../docs/SWAYBOUND_CHAPTER_5_REUSE_REPORT.md) and [review gallery](index.html). Selected source: [C01-C and confirmed amendments](../p1/SELECTION.md).
+Playtest revision in progress. See the [approved feedback](../../../docs/SWAYBOUND_CHAPTER_5_LEVEL_3_PLAYTEST_FEEDBACK.md), [revision log](../../../docs/SWAYBOUND_CHAPTER_5_LEVEL_3_REVISION_LOG.md) and [review gallery](index.html). The original implementation handoff is a historical baseline.
 
-This pack uses the built-in image generation tool. Exact prompts live in `prompts/`; original generated pixels are copied to `masters/`. `sources.json` records actual tool output paths, source hashes and reference hashes. Unknown model metadata remains null. Runtime crops use measured atlas rectangles and preserve source pixels and alpha.
+The current cast is Orren, Brin, Tavi and an original pale cave animal. C01-C keeps the cream angular hood, sage cloak and ordinary side-view movement. The cloak appears only after the wizard's gift; the pointed artist paintbrush appears only after the final feast. Original role names replace the baseline's named literary characters in visible copy. Legacy asset/region IDs remain provenance or compatibility details, not public character identities.
 
-## Delivery milestones
+The user retained classic high-fantasy silhouettes, short curly-haired barefoot companions, and the **opaque gouache** treatment of Chapters 5-1 and 5-2. The first short-bearded/capped wizard and ordinary-human travellers were rejected. Later wizard revisions aligned the pigment facets with those chapters and softened his expression. These drafts remain archived and are never exported as current art.
 
-1. Selected art, production masters, reproducible exports and visual inspection.
-2. Shared flame mechanism, bounded maps, authored story/pursuit, campaign and workshop integration.
-3. Full validation, route checks, visual review and reuse report.
+All images use the built-in image generation tool. `sources.json` records exact tool output paths, prompts, reference files and current/archive status; `toolReferences`, where present, records original external paths before byte-identical reference copies were placed in the repository. Unknown model metadata stays null. `measure-art.py` only reads pixels to measure alpha and anchors. Generated pixels are not recolored, repainted, composited or resized by scripts. Runtime crops and transforms are declared in manifests.
 
-Only checked milestones are committed locally. No push, pull request or merge is part of this work. User playtesting and final acceptance remain a separate third production step.
+There are 30 preserved generation masters, 17 current native masters / 91 logical sprites and 7 generic Web masters / 38 sprites at the first revision milestone. Superseded named movie-like character masters are removed from runtime export directories; history remains under `masters/` with archived status. Exact counts are checked by the build scripts.
 
-## Story state
+The gameplay route and M01–M08 are a separate ongoing milestone. Prepared village/gliding assets do not by themselves implement those mechanics. `review/` contains actual painter captures, not proof of device input, performance or user acceptance.
 
-The traveller starts without a cloak. Gandalf conjures the sage cloak before the round door, followed by a front-facing display. The companions cross the bridge after the player opens it. The pursuit uses an actual visible Gollum, about traveller-sized. After the return feast, Gandalf presents a magic gouache paintbrush and the traveller displays the cloak from the front again. Only that finale (or its valid skip) completes the stage.
-
-## Art verification
-
-Fourteen original generated PNGs were decoded and matched to their tool outputs; thirteen current masters supply 72 native sprites. The superseded Gollum atlas remains archived. The workshop export contains four generic masters and 24 sprites, excluding named characters and official scenes. `python3 scripts/round-door/measure-art.py --check` reads alpha only to verify frame anchors; it never edits PNGs. `node scripts/round-door/build-art.mjs --check` verifies byte-identical exports. Scene capture tests rendered all seven environments and both gift sequences. User/device acceptance is pending.
-
-Three original 12-second audio loops are synthesized by `python3 scripts/round-door/build-audio.py`; existing shared game cues supply movement, checkpoint, mechanism and completion feedback. No external samples or songs are used.
-
-The `review/` images are compact internal production checks, not a final user-acceptance archive. Browser preview uses isolated session data and equivalent sensor input.
+Only checked stages are committed locally. No push, pull request or merge is part of this work. Original synthesized audio and shared game cues are retained.

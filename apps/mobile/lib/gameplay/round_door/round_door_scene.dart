@@ -69,20 +69,20 @@ class RoundDoorScene extends CustomPainter {
     return switch (r.section.zone) {
       'hobbiton' =>
         t < 4
-            ? 'Gandalf: A traveller! There is still time.'
+            ? 'Orren: A traveller! There is still time.'
             : t < 8
-            ? 'Frodo and Sam need a safe passage. Will you help?'
+            ? 'Brin and Tavi need a safe passage. Will you help?'
             : t < 11
             ? 'A little shelter for a difficult road.'
             : t < 15
             ? 'A cloak for courage, and a friend at the far door.'
-            : 'Beyond this round door lies Mordor. Go carefully.',
+            : 'Beyond this round door lies the Cinder Reach. Go carefully.',
       'companions' =>
         t < 3
-            ? 'Sam: The crossing is open! Come on, Mr Frodo.'
+            ? 'Tavi: The crossing is open! Come on, Brin.'
             : t < 8
             ? 'The companions cross into the sheltered passage.'
-            : 'Frodo: Thank you. May your road lead safely home.',
+            : 'Brin: Thank you. May your road lead safely home.',
       _ =>
         t < 5
             ? 'Home again, beneath the lanterns.'
@@ -91,7 +91,7 @@ class RoundDoorScene extends CustomPainter {
             : t < 17
             ? 'To kindness on unfamiliar roads.'
             : t < 22
-            ? 'Gandalf: There is one more thing.'
+            ? 'Orren: There is one more thing.'
             : t < 26
             ? 'A brush to carry a little of this wonder with you.'
             : 'A magic gouache paintbrush — for the next journey.',
@@ -100,18 +100,36 @@ class RoundDoorScene extends CustomPainter {
 
   @override
   void paint(Canvas c, Size size) {
-    final scale = math.max(size.width / 960, size.height / 576);
+    final t = run.sceneSeconds;
+    final sceneWeight = !run.cinematic
+        ? 0.0
+        : reducedMotion
+        ? 1.0
+        : math.min(
+            (t / 1.2).clamp(0.0, 1.0),
+            ((run.sceneDuration - t) / 1.2).clamp(0.0, 1.0),
+          );
+    final giftCloseup = run.section.zone == 'feast' && t >= 22;
+    final zoom =
+        1 +
+        sceneWeight *
+            (giftCloseup
+                ? 1.5
+                : run.section.zone == 'feast'
+                ? .75
+                : 1.3);
+    final scale = math.max(size.width / 960, size.height / 576) * zoom;
     final width = size.width / scale, height = size.height / scale;
     final sceneFocus = run.section.zone == 'companions'
-        ? 640.0
+        ? 690.0
         : run.section.zone == 'feast'
-        ? 420 + (run.sceneSeconds / 5).clamp(0.0, 1.0) * 140
+        ? (giftCloseup ? 645.0 : 560.0)
         : 420.0;
     final x =
         (run.cinematic ? sceneFocus - width * .5 : world.player.x - width * .42)
             .clamp(0.0, math.max(0.0, world.geometry.width - width))
             .toDouble();
-    final y = (480 - height * .73)
+    final y = (480 - height * (run.cinematic ? .83 : .73))
         .clamp(0.0, math.max(0.0, 576 - height))
         .toDouble();
     final view = Rect.fromLTWH(x, y, width, height);
@@ -121,13 +139,13 @@ class RoundDoorScene extends CustomPainter {
     if (pastoral) {
       sprite(
         c,
-        run.sectionIndex == 0 ? 'hobbiton-day' : 'hobbiton-night',
+        run.sectionIndex == 0 ? 'village-day' : 'village-night',
         Rect.fromLTWH(-x, -y - 25, 1024, 535),
       );
     } else {
       sprite(
         c,
-        'mordor-distance',
+        'cinder-distance',
         Rect.fromLTWH(
           -x / world.geometry.width * 180,
           -12,
@@ -161,6 +179,7 @@ class RoundDoorScene extends CustomPainter {
       sprite(c, 'door-open', const Rect.fromLTWH(1360, 340, 140, 140));
     }
     if (run.section.zone == 'hobbiton') {
+      sprite(c, 'door-closed', const Rect.fromLTWH(712, 258, 145, 158));
       if (run.sceneDone || run.sceneSeconds >= 15) {
         sprite(
           c,
@@ -171,11 +190,11 @@ class RoundDoorScene extends CustomPainter {
               : ((run.sceneSeconds - 15) / 2).clamp(0.0, 1.0),
         );
       }
-      _gandalf(c);
+      _wizard(c);
     }
     if (run.section.zone == 'companions') _companions(c);
     if (run.section.zone == 'feast') _feast(c);
-    if (run.section.zone == 'causeway') actor(c, 'gollum-watch', 2880, 430, 42);
+    // The pursuer is introduced in the friends' encounter, never here.
     if (run.section.zone == 'pursuit') {
       final g = run.pursuit;
       final pose = !g.active || g.seconds < 1.4
@@ -185,7 +204,7 @@ class RoundDoorScene extends CustomPainter {
           : g.leaping
           ? 'leap'
           : 'run-${(g.x / 22).floor() % 2}';
-      actor(c, 'gollum-$pose', g.x, g.feet, 42);
+      actor(c, 'beast-$pose', g.x, g.feet, 42);
     }
     if (!run.cinematic) {
       _hero(c, world.player.x, world.player.y + 14);
@@ -203,14 +222,6 @@ class RoundDoorScene extends CustomPainter {
     }
     _flames(c, view);
     c.restore();
-    // A deliberate portrait cut-in gives the front cloak its own readable hold.
-    if (run.cinematic &&
-        ((run.section.zone == 'hobbiton' &&
-                run.sceneSeconds >= 11 &&
-                run.sceneSeconds < 15) ||
-            (run.section.zone == 'feast' && run.sceneSeconds >= 26))) {
-      _reveal(c, size);
-    }
   }
 
   void _hero(
@@ -282,45 +293,69 @@ class RoundDoorScene extends CustomPainter {
         case ComponentKind.crumblingLedge:
           final crack = world.cavern?.crackFraction(e) ?? 0;
           if (crack < 1) {
+            final frame = (crack * 6).floor().clamp(0, 5);
+            final factor = b.width / 512;
             sprite(
               c,
-              'crumble',
-              Rect.fromLTWH(b.left, b.top - 4, b.width, 43),
-              opacity: 1 - crack * .3,
+              'crumble-$frame',
+              Rect.fromLTWH(b.left, b.top - 30 * factor, b.width, 370 * factor),
             );
-            if (crack > 0) {
-              for (var i = 0; i < 4; i++) {
-                c.drawLine(
-                  Offset(b.left + 12 + i * 25, b.top + 3),
-                  Offset(b.left + 8 + i * 25, b.top + 8 + crack * 22),
-                  Paint()
-                    ..color = const Color(0xff292432)
-                    ..strokeWidth = 1 + crack * 2,
-                );
-              }
-            }
           }
         case ComponentKind.checkpoint:
+          final checkpoints = run.section.document.entities
+              .where((entity) => entity.kind == ComponentKind.checkpoint)
+              .toList();
+          final lit = world.isCheckpointVisited(checkpoints.indexOf(e));
+          c.drawOval(
+            Rect.fromCenter(
+              center: Offset(b.center.dx, b.bottom),
+              width: 30,
+              height: 7,
+            ),
+            Paint()
+              ..color = lit ? const Color(0xaaeed89c) : const Color(0x6659544a),
+          );
           sprite(
             c,
             'lanterns',
             Rect.fromLTWH(b.left + 2, b.bottom - 48, 26, 48),
+            opacity: lit ? 1 : .5,
           );
         case ComponentKind.goal:
           if (!['hobbiton', 'return', 'feast'].contains(run.section.zone)) {
-            c.drawLine(
-              Offset(b.center.dx, 480),
-              Offset(b.center.dx, 426),
-              Paint()
-                ..color = const Color(0xffd4b674)
-                ..strokeWidth = 3,
+            sprite(
+              c,
+              'trail-exit',
+              Rect.fromLTWH(b.center.dx - 44, b.bottom - 87, 96, 87),
             );
-            _label(c, '→', Offset(b.center.dx, 427));
           }
         default:
           break;
       }
       if (e.activation case final mark?) {
+        if (e.kind == ComponentKind.foldingBridge) {
+          final station = Offset(
+            (mark.x + .5) * 32,
+            (mark.y + mark.height) * 32.0,
+          );
+          c.drawLine(
+            station.translate(12, -7),
+            Offset(b.left, b.top + 5),
+            Paint()
+              ..color = const Color(0xffb69166)
+              ..strokeWidth = 2,
+          );
+          sprite(
+            c,
+            'bridge-control',
+            Rect.fromLTWH(station.dx - 17, station.dy - 45, 38, 45),
+          );
+          c.drawCircle(
+            Offset(b.left + 3, b.top + 7),
+            7,
+            Paint()..color = const Color(0xff9f805c),
+          );
+        }
         c.drawRRect(
           RRect.fromRectAndRadius(
             Rect.fromLTWH(
@@ -345,14 +380,27 @@ class RoundDoorScene extends CustomPainter {
       final b = f.bounds;
       if (b.right < view.left || b.left > view.right) continue;
       final x = (b.left + b.right) / 2, feet = b.bottom;
-      sprite(c, 'vent', Rect.fromLTWH(x - 25, feet - 12, 50, 23));
+      sprite(c, 'vent', Rect.fromLTWH(x - 29, feet - 10, 58, 23));
       if (f.phase == FlamePhase.active) {
         final frame = 1 + (world.flames!.ticks ~/ 7) % 4;
-        // Painted flame body is confined to the actual damaging rectangle.
-        c.save();
-        c.clipRect(Rect.fromLTRB(b.left, b.top, b.right, b.bottom));
-        actor(c, 'flame-$frame', x, feet, b.bottom - b.top);
-        c.restore();
+        // Fit the measured opaque ink into the SAME bounds used for damage.
+        // This preserves the full flame tip/root instead of clipping a wide atlas cell.
+        final name = 'flame-$frame';
+        final src = assets.source(name),
+            anchor = assets.manifest['anchors'][name] as Map;
+        final ink = assets.manifest['inkBounds'][name] as List;
+        final sx = (b.right - b.left) / ((ink[2] as num) - (ink[0] as num));
+        final sy = (b.bottom - b.top) / (anchor['height'] as num);
+        sprite(
+          c,
+          name,
+          Rect.fromLTWH(
+            b.left - (ink[0] as num) * sx,
+            b.top - (ink[1] as num) * sy,
+            src.width * sx,
+            src.height * sy,
+          ),
+        );
       } else if (f.phase == FlamePhase.warning) {
         final beat = reducedMotion ? 1.0 : .6 + .4 * math.sin(time * 10).abs();
         c.drawOval(
@@ -381,32 +429,25 @@ class RoundDoorScene extends CustomPainter {
     }
   }
 
-  void _gandalf(Canvas c) {
+  void _wizard(Canvas c) {
     final t = run.sceneSeconds;
     if (!run.cinematic) {
-      actor(c, 'gandalf-request', 590, 480, 96, flip: true);
+      actor(c, 'wizard-request', 590, 480, 96, flip: true);
       return;
     }
     if (t < 3) {
       actor(
         c,
-        'gandalf-walk-${(t * 5).floor() % 2}',
+        'wizard-walk-${(t * 5).floor() % 2}',
         590 - t * 34,
         480,
         96,
         flip: true,
       );
     } else if (t >= 8 && t < 11) {
-      actor(c, 'gandalf-cast', 488, 480, 96);
+      actor(c, 'wizard-cast', 488, 480, 96, flip: true);
     } else {
-      actor(
-        c,
-        t < 8 ? 'gandalf-request' : 'gandalf-offer',
-        488,
-        480,
-        96,
-        flip: true,
-      );
+      actor(c, 'wizard-request', 488, 480, 96, flip: true);
     }
   }
 
@@ -454,82 +495,60 @@ class RoundDoorScene extends CustomPainter {
 
   void _companions(Canvas c) {
     final t = run.sceneSeconds;
-    for (final pair in [('sam', 0.0), ('frodo', 1.1)]) {
+    for (final pair in [('tavi', 0.0), ('brin', 1.1)]) {
       final u = ((t - 1 - pair.$2) / 5).clamp(0.0, 1.0), x = 490 + u * 360;
       final pose = !run.sceneStarted
           ? 'idle'
           : u == 1
           ? 'wave'
           : 'walk-${(t * 6).floor() % 2}';
-      actor(c, '${pair.$1}-$pose', x - (pair.$1 == 'frodo' ? 55 : 0), 480, 50);
+      actor(c, '${pair.$1}-$pose', x - (pair.$1 == 'brin' ? 55 : 0), 480, 50);
     }
   }
 
   void _feast(Canvas c) {
     final t = run.sceneSeconds;
+    sprite(c, 'door-closed', const Rect.fromLTWH(770, 320, 140, 160));
     sprite(c, 'lanterns', const Rect.fromLTWH(500, 285, 90, 120));
-    sprite(c, 'chair', const Rect.fromLTWH(440, 432, 45, 48));
-    sprite(c, 'chair', const Rect.fromLTWH(665, 432, 45, 48));
+    // Chair behind the hero. Its seat is at y=460, matching the seated hip.
+    sprite(c, 'chair', const Rect.fromLTWH(430, 440, 42, 40));
     actor(
       c,
       t >= 22
-          ? 'gandalf-cast'
+          ? 'wizard-cast'
           : t >= 11 && t < 17
-          ? 'gandalf-toast'
-          : 'gandalf-rest',
-      694,
+          ? 'wizard-toast'
+          : 'wizard-rest',
+      700,
       480,
       t >= 22 ? 96 : 78,
-      flip: t < 22,
+      flip: true,
     );
-    sprite(
-      c,
-      'host-toast',
-      Rect.fromLTWH(590, 409 + math.sin(t * 1.4) * .8, 40, 71),
-    );
-    sprite(
-      c,
-      'host-serve',
-      Rect.fromLTWH(
-        525 + (t > 5 && t < 10 ? math.sin((t - 5) / 5 * math.pi) * 12 : 0),
-        409,
-        40,
-        71,
-      ),
-    );
-    if (run.cinematic) {
-      if (t < 5) {
-        _hero(c, 350 + 110 * (t / 5), 480, pose: 'walk-${(t * 5).floor() % 4}');
-      } else if (t < 11) {
-        actor(c, 'plate', 463, 477, 47);
-      } else if (t < 17) {
-        actor(c, 'toast', 463, 477, 47);
-      } else if (t < 22) {
-        _hero(c, 463 + (t - 17) * 13, 480, pose: 'walk-${(t * 5).floor() % 4}');
-      } else if (t < 26) {
-        actor(c, 'front-cloak', 530, 480, 52);
-        actor(c, 'brush', 650 - (t - 22) * 30, 420, 29);
-        _magic(c, const Offset(690, 425), const Offset(540, 444), (t - 22) / 4);
-      } else {
-        actor(c, 'front-brush', 530, 480, 52);
-      }
+    sprite(c, 'host-toast', const Rect.fromLTWH(590, 409, 40, 71));
+    sprite(c, 'host-serve', const Rect.fromLTWH(525, 409, 40, 71));
+    if (run.cinematic && t >= 5 && t < 17) {
+      actor(c, t < 11 ? 'plate' : 'toast', 461, 480, 46);
     }
     sprite(c, 'table', const Rect.fromLTWH(482, 420, 194, 60));
-  }
-
-  void _reveal(Canvas c, Size size) {
-    final brush = run.section.zone == 'feast',
-        h = math.min(size.height * .68, 330.0),
-        w = h * .9;
-    final x = size.width * .73, y = size.height * .88;
-    c.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(x - w * .65, y - h - 12, w * 1.3, h + 24),
-        const Radius.circular(18),
-      ),
-      Paint()..color = const Color(0xeef2e7cc),
-    );
-    actor(c, brush ? 'front-brush' : 'front-cloak', x, y, h);
+    // Walking/receiving figures stand on the near side of the table.
+    if (!run.cinematic) return;
+    if (t < 5) {
+      _hero(c, 350 + 110 * t / 5, 482, pose: 'walk-${(t * 5).floor() % 4}');
+    } else if (t >= 17 && t < 22) {
+      _hero(
+        c,
+        461 + (t - 17) / 5 * 140,
+        486,
+        pose: 'walk-${(t * 5).floor() % 4}',
+      );
+    } else if (t >= 22 && t < 26) {
+      actor(c, 'receive', 601, 486, 52);
+      final u = ((t - 22) / 4).clamp(0.0, 1.0);
+      actor(c, 'brush', 673 - 46 * u, 438 + 17 * u, 24);
+      _magic(c, const Offset(684, 421), const Offset(627, 452), u);
+    } else if (t >= 26) {
+      actor(c, 'inspect-brush', 601, 486, 52);
+    }
   }
 
   @override

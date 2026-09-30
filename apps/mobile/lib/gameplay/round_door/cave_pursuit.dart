@@ -5,7 +5,7 @@ import '../world/flame_mechanics.dart';
 
 /// Authored ground route, shared by collision and presentation. Never follows
 /// the camera or teleports to the traveller. Jumps span real causeway gaps.
-class GollumPursuit {
+class CavePursuit {
   bool active = false;
   double seconds = 0, x = 160, feet = 480;
   bool leaping = false, waiting = false;

@@ -1,5 +1,7 @@
 # Beyond the Round Door: step-two handoff
 
+This document records the original `e5646e5` playtest baseline. The subsequent [approved feedback](SWAYBOUND_CHAPTER_5_LEVEL_3_PLAYTEST_FEEDBACK.md) supersedes its cast, route and presentation decisions. Current work and fresh validation are tracked in the [revision log](SWAYBOUND_CHAPTER_5_LEVEL_3_REVISION_LOG.md); historical test counts below are not evidence for the revision.
+
 Date: 2026-10-01. Branch: `feat/66-hobbiton-mordor-journey-stage-5-3`. Step two implements the full stage; user/device acceptance is still step three.
 
 ## Delivered behavior

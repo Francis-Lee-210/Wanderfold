@@ -49,7 +49,7 @@
       "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/p1/images/n01-s01-gandalf-request-v1.png"
     ],
     "transparent_background": true,
-    "status": "current"
+    "status": "archived"
   },
   {
     "id": "hobbiton-day-v1",
@@ -62,7 +62,7 @@
       "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/p1/images/k01-hobbiton-daylight-v1.png"
     ],
     "transparent_background": false,
-    "status": "current"
+    "status": "archived"
   },
   {
     "id": "mordor-distance-v1",
@@ -88,7 +88,7 @@
       "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/p1/images/k04-n02-frodo-sam-crossing-v1.png"
     ],
     "transparent_background": true,
-    "status": "current"
+    "status": "archived"
   },
   {
     "id": "gollum-v1",
@@ -142,7 +142,7 @@
       "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/p1/images/k06-s02-hobbiton-feast-v1.png"
     ],
     "transparent_background": false,
-    "status": "current"
+    "status": "archived"
   },
   {
     "id": "gollum-v2",
@@ -155,7 +155,7 @@
       "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/p1/images/k05-h02-gollum-pursuit-v3.png"
     ],
     "transparent_background": true,
-    "status": "current"
+    "status": "archived"
   },
   {
     "id": "gandalf-cast-v1",
@@ -168,7 +168,7 @@
       "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/p1/images/n01-s01-gandalf-request-v1.png"
     ],
     "transparent_background": true,
-    "status": "current"
+    "status": "archived"
   },
   {
     "id": "flame-frames-v1",
@@ -182,5 +182,456 @@
     ],
     "transparent_background": true,
     "status": "current"
+  },
+  {
+    "id": "grey-wizard-v2",
+    "file": "grey-wizard-v2.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-0e43416c-40e3-4bd8-84eb-675457e70d8e.png",
+    "prompt": "prompts/grey-wizard-v2.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [],
+    "toolReferences": [],
+    "transparent_background": true,
+    "status": "archived",
+    "grid": [
+      4,
+      2
+    ]
+  },
+  {
+    "id": "village-friends-v2",
+    "file": "village-friends-v2.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-2b3a4293-0048-4c27-9e27-4918fb4e36e6.png",
+    "prompt": "prompts/village-friends-v2.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [],
+    "toolReferences": [],
+    "transparent_background": true,
+    "status": "archived",
+    "grid": [
+      4,
+      2
+    ]
+  },
+  {
+    "id": "cinder-beast-v2",
+    "file": "cinder-beast-v2.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-04cd084b-edeb-472f-b7be-dd510255bea1.png",
+    "prompt": "prompts/cinder-beast-v2.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [],
+    "toolReferences": [],
+    "transparent_background": true,
+    "status": "archived",
+    "grid": [
+      3,
+      2
+    ]
+  },
+  {
+    "id": "grey-wizard-v3",
+    "file": "grey-wizard-v3.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-0add13b1-ed12-4950-9b84-885155004573.png",
+    "prompt": "prompts/grey-wizard-v3.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [],
+    "toolReferences": [],
+    "transparent_background": true,
+    "status": "archived",
+    "grid": [
+      4,
+      2
+    ]
+  },
+  {
+    "id": "village-friends-v3",
+    "file": "village-friends-v3.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-b97bd27e-89b6-41c4-bb59-eeeb9224429c.png",
+    "prompt": "prompts/village-friends-v3.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [],
+    "toolReferences": [],
+    "transparent_background": true,
+    "status": "archived",
+    "grid": [
+      4,
+      2
+    ]
+  },
+  {
+    "id": "cinder-beast-v3",
+    "file": "cinder-beast-v3.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-61dd9a1d-4395-4df2-b530-8c48e02d6095.png",
+    "prompt": "prompts/cinder-beast-v3.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/mordor-distance-v1.png",
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/cinder-beast-v2.png"
+    ],
+    "toolReferences": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/mordor-distance-v1.png",
+      "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-04cd084b-edeb-472f-b7be-dd510255bea1.png"
+    ],
+    "transparent_background": true,
+    "status": "current",
+    "grid": [
+      3,
+      2
+    ]
+  },
+  {
+    "id": "hero-motion-v2",
+    "file": "hero-motion-v2.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-de523653-2fb8-4956-b76f-a54cd34ef404.png",
+    "prompt": "prompts/hero-motion-v2.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/hero-cloak-v1.png"
+    ],
+    "transparent_background": true,
+    "status": "current",
+    "grid": [
+      4,
+      2
+    ]
+  },
+  {
+    "id": "hero-story-v2",
+    "file": "hero-story-v2.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-678d04d2-9ec4-4c87-aa83-597a0566ae9d.png",
+    "prompt": "prompts/hero-story-v2.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/hero-cloak-v1.png"
+    ],
+    "transparent_background": true,
+    "status": "current",
+    "grid": [
+      4,
+      2
+    ],
+    "cells": [
+      [
+        0,
+        0,
+        384,
+        550
+      ],
+      [
+        384,
+        0,
+        384,
+        550
+      ],
+      [
+        768,
+        0,
+        384,
+        550
+      ],
+      [
+        1152,
+        0,
+        384,
+        550
+      ],
+      [
+        0,
+        550,
+        384,
+        474
+      ],
+      [
+        384,
+        550,
+        384,
+        474
+      ],
+      [
+        768,
+        550,
+        384,
+        474
+      ],
+      [
+        1152,
+        550,
+        384,
+        474
+      ]
+    ]
+  },
+  {
+    "id": "basalt-crumble-v2",
+    "file": "basalt-crumble-v2.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-057393c1-fa45-4523-b124-1d320ff63f53.png",
+    "prompt": "prompts/basalt-crumble-v2.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [],
+    "transparent_background": true,
+    "status": "current",
+    "grid": [
+      3,
+      2
+    ],
+    "cells": [
+      [
+        0,
+        220,
+        512,
+        370
+      ],
+      [
+        512,
+        220,
+        512,
+        370
+      ],
+      [
+        1024,
+        220,
+        512,
+        370
+      ],
+      [
+        0,
+        630,
+        512,
+        370
+      ],
+      [
+        512,
+        630,
+        512,
+        370
+      ],
+      [
+        1024,
+        630,
+        512,
+        370
+      ]
+    ]
+  },
+  {
+    "id": "volcanic-props-v2",
+    "file": "volcanic-props-v2.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-da2af8d0-0d05-48ff-875f-efb8c947d05a.png",
+    "prompt": "prompts/volcanic-props-v2.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [],
+    "transparent_background": true,
+    "status": "current",
+    "grid": [
+      3,
+      2
+    ],
+    "cells": [
+      [
+        0,
+        0,
+        610,
+        495
+      ],
+      [
+        610,
+        0,
+        404,
+        495
+      ],
+      [
+        1014,
+        0,
+        522,
+        495
+      ],
+      [
+        0,
+        495,
+        610,
+        529
+      ],
+      [
+        610,
+        495,
+        404,
+        529
+      ],
+      [
+        1014,
+        495,
+        522,
+        529
+      ]
+    ]
+  },
+  {
+    "id": "village-props-v2",
+    "file": "village-props-v2.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-b8e7f463-251a-481c-934b-6d3046ec1778.png",
+    "prompt": "prompts/village-props-v2.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/glowworm-cavern/production/masters/npc-motion-v3.png",
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/alpine-ascent/production/masters/alpine-crumble-frames-v1.png"
+    ],
+    "transparent_background": true,
+    "status": "current",
+    "grid": [
+      3,
+      2
+    ],
+    "cells": [
+      [
+        0,
+        0,
+        522,
+        555
+      ],
+      [
+        522,
+        0,
+        518,
+        555
+      ],
+      [
+        1010,
+        0,
+        526,
+        555
+      ],
+      [
+        0,
+        570,
+        465,
+        454
+      ],
+      [
+        470,
+        570,
+        580,
+        454
+      ],
+      [
+        1050,
+        570,
+        486,
+        454
+      ]
+    ]
+  },
+  {
+    "id": "meadow-village-day-v2",
+    "file": "meadow-village-day-v2.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-a9d51b53-128d-4f30-ae9a-780bdbb0fe86.png",
+    "prompt": "prompts/meadow-village-day-v2.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [],
+    "transparent_background": false,
+    "status": "current",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "grey-wizard-v4",
+    "file": "grey-wizard-v4.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-14e85aea-0037-4602-aefb-5ad60fd819ca.png",
+    "prompt": "prompts/grey-wizard-v4.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/grey-wizard-v3.png",
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/glowworm-cavern/production/masters/npc-motion-v3.png",
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/alpine-ascent/production/masters/camp-hospitality-v4.png"
+    ],
+    "toolReferences": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/grey-wizard-v3.png",
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/glowworm-cavern/production/masters/npc-motion-v3.png",
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/alpine-ascent/production/masters/camp-hospitality-v4.png"
+    ],
+    "transparent_background": true,
+    "status": "archived",
+    "grid": [
+      4,
+      2
+    ]
+  },
+  {
+    "id": "meadow-village-night-v2",
+    "file": "meadow-village-night-v2.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-983121fa-80af-40ec-9b44-4194414d7aae.png",
+    "prompt": "prompts/meadow-village-night-v2.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/meadow-village-day-v2.png"
+    ],
+    "toolReferences": [
+      "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-a9d51b53-128d-4f30-ae9a-780bdbb0fe86.png"
+    ],
+    "transparent_background": false,
+    "status": "current",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "village-friends-v4",
+    "file": "village-friends-v4.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-33f464d5-1260-40d1-8e2c-9de15f72b497.png",
+    "prompt": "prompts/village-friends-v4.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/village-friends-v3.png",
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/glowworm-cavern/production/masters/npc-motion-v3.png",
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/alpine-ascent/production/masters/camp-hospitality-v4.png"
+    ],
+    "toolReferences": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/village-friends-v3.png",
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/glowworm-cavern/production/masters/npc-motion-v3.png",
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/alpine-ascent/production/masters/camp-hospitality-v4.png"
+    ],
+    "transparent_background": true,
+    "status": "current",
+    "grid": [
+      4,
+      2
+    ]
+  },
+  {
+    "id": "grey-wizard-v5",
+    "file": "grey-wizard-v5.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-f8b56f11-a2d3-4fe0-ad1a-7633ebe567c0.png",
+    "prompt": "prompts/grey-wizard-v5.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/grey-wizard-v4.png"
+    ],
+    "toolReferences": [
+      "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-14e85aea-0037-4602-aefb-5ad60fd819ca.png"
+    ],
+    "transparent_background": true,
+    "status": "current",
+    "grid": [
+      4,
+      2
+    ]
   }
 ]

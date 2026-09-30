@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -5,6 +7,7 @@ import 'package:journalocracy_mobile/gameplay/round_door/round_door_page.dart';
 import 'package:journalocracy_mobile/gameplay/round_door/round_door_controller.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/cavern_capture.dart';
 import 'package:journalocracy_mobile/preferences/player_preferences.dart';
+import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
 
 import '../sensors/sensor_session_test.dart' show FakeDevice;
 import '../support/game_audio.dart' show AudioProbe;
@@ -14,6 +17,80 @@ import 'route_test.dart' show loadStage;
 
 void main() {
   setUpAll(loadSensorCaptureFonts);
+  testWidgets(
+    'automatic story/save transition stays in the game; explicit pause wins',
+    (tester) async {
+      tester.view.physicalSize = const Size(844, 390);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final stage = (await tester.runAsync(loadStage))!, audio = AudioProbe();
+      var saveSucceeds = true;
+      final c =
+          RoundDoorController(
+              stage: stage,
+              capture: CavernCapture(author: true, device: FakeDevice()),
+              audio: audio,
+              saveCheckpoint: (_) async => saveSucceeds,
+              onCompleted: (_) {},
+            )
+            ..preferences = const PlayerPreferences(
+              music: false,
+              soundEffects: false,
+            );
+      await tester.runAsync(c.initialize);
+      await tester.pumpWidget(
+        MaterialApp(
+          builder: sensorCaptureBuilder,
+          home: RoundDoorPage(controller: c),
+        ),
+      );
+      await tester.tap(find.text('Continue'));
+      await tester.pump();
+      audio.stopGate = Completer<void>();
+      c.run.world.placeAtSafeSupport(x: c.run.sceneAnchor, feet: 480);
+      c.step(const PlayerInputFrame(horizontal: 0));
+      await tester.pump();
+      expect(c.run.cinematic, true);
+      expect(c.busy, true);
+      expect(c.run.paused, false);
+      expect(find.text('Take a breath'), findsNothing);
+      // Saving failures are visible without changing the user's pause state.
+      saveSucceeds = false;
+      await c.persist();
+      await tester.pump();
+      expect(
+        find.textContaining('Progress could not be saved.'),
+        findsOneWidget,
+      );
+      expect(find.text('Take a breath'), findsNothing);
+      final pendingPause = c.pause(save: false);
+      await tester.pump();
+      expect(find.text('Take a breath'), findsOneWidget);
+      audio.stopGate!.complete();
+      await pendingPause;
+      await tester.pump();
+      expect(c.run.paused, true);
+      expect(c.busy, false);
+      expect(audio.active, false);
+      saveSucceeds = true;
+      await c.persist();
+      await tester.tap(find.text('Continue'));
+      await tester.pump();
+      expect(c.run.paused, false);
+      expect(find.text('Take a breath'), findsNothing);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      await tester.pump();
+      final pausedTick = c.run.ticks;
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump(const Duration(seconds: 1));
+      expect(c.run.paused, true);
+      expect(c.run.ticks, pausedTick);
+      expect(find.text('Take a breath'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump();
+    },
+  );
   for (final size in [const Size(844, 390), const Size(667, 375)]) {
     testWidgets('shared menu/input lifecycle at $size', (tester) async {
       tester.view.physicalSize = size;

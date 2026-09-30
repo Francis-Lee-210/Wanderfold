@@ -483,6 +483,6 @@ describe('round-door reusable themes and explicit flame authoring', () => {
       editor.undo(); expect(editor.getSnapshot().document).toEqual(before)
     }
     const pack = JSON.parse(readFileSync('public/art/round-door/manifest.json', 'utf8'))
-    expect(Object.keys(pack.files).sort()).toEqual(['flame-frames-v1', 'hero-cloak-v1', 'mordor-distance-v1', 'terrain-props-v1'])
+    expect(Object.keys(pack.files).sort()).toEqual(['basalt-crumble-v2', 'flame-frames-v1', 'hero-cloak-v1', 'hero-motion-v2', 'mordor-distance-v1', 'terrain-props-v1', 'volcanic-props-v2'])
   })
 })
