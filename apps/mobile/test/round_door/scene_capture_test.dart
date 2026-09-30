@@ -35,6 +35,14 @@ void main() {
         ('ash', null, 'ash-entry'),
         ('ash', 0, 'flame-warning'),
         ('ash', 1, 'flame-active'),
+        ('ash', 10, 'thermal-lift'),
+        ('ash', 11, 'cloak-glide'),
+        ('ash', 12, 'pressure-warning'),
+        ('ash', 13, 'pressure-release'),
+        ('ash', 14, 'rockfall-warning'),
+        ('ash', 15, 'rockfall-falling'),
+        ('causeway', 1, 'lava-warning'),
+        ('causeway', 2, 'lava-high'),
         ('causeway', null, 'causeway'),
         ('companions', 5, 'companions'),
         ('pursuit', null, 'pursuit'),
@@ -83,6 +91,34 @@ void main() {
             r.world.placeAtSafeSupport(x: 1100, feet: 480);
             r.encounters.ticks = 420;
           }
+        } else if (frame.$1 == 'ash' && frame.$2 != null && frame.$2! >= 10) {
+          r.setPaused(false);
+          if (frame.$2! < 12) {
+            r.world.placeAtSafeSupport(x: 750, feet: 480);
+            for (var i = 0; i < (frame.$2 == 10 ? 60 : 145); i++) {
+              r.step(
+                PlayerInputFrame(
+                  horizontal: 1,
+                  jumpPressed: i == 0,
+                  jumpHeld: true,
+                ),
+                WorldInputFrame.empty,
+              );
+            }
+          } else if (frame.$2! < 14) {
+            r.world.placeAtSafeSupport(x: 1310, feet: 480);
+            for (var i = 0; i < (frame.$2 == 12 ? 60 : 175); i++) {
+              r.step(PlayerInputFrame.idle, WorldInputFrame.empty);
+            }
+          } else {
+            r.world.placeAtSafeSupport(x: 2272, feet: 480);
+            for (var i = 0; i < (frame.$2 == 14 ? 60 : 285); i++) {
+              r.step(PlayerInputFrame.idle, WorldInputFrame.empty);
+            }
+          }
+        } else if (frame.$1 == 'causeway' && frame.$2 != null) {
+          r.world.placeAtSafeSupport(x: 2450, feet: 416);
+          r.encounters.ticks = frame.$2 == 1 ? 570 : 1000;
         } else if (frame.$1 == 'ash' && frame.$2 != null) {
           r.world.placeAtSafeSupport(x: 560, feet: 480);
           r.world.flames!.ticks = frame.$2 == 0 ? 500 : 570;

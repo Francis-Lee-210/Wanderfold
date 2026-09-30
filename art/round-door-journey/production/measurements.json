@@ -3455,5 +3455,51 @@
         "pivot": 238.0
       }
     ]
+  },
+  "painted-fluids-v1": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "a03ea7b76ce2553b20210087c27a39bccbb51ee185c26f390a392fd71cb4a38c",
+    "promptSha256": "f47e9d87e9e2a9dd258980df166abf1605b59659d4c46e66770d5de875c87aa5",
+    "referenceHashes": {
+      "art/round-door-journey/production/masters/mordor-distance-v1.png": "813976bc2986d13fe669d4b7c88248228ffc29688d5c76d46f933313c34ed294",
+      "art/glowworm-cavern/production/masters/river-cove-v2.png": "ad5b290add965b27eb6379650d7974027a72a06d969812c13843eeb4a7e958de"
+    },
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          1536,
+          512
+        ],
+        "inkBounds": [
+          0,
+          0,
+          1536,
+          512
+        ],
+        "feet": 512,
+        "height": 512,
+        "pivot": 768.0
+      },
+      {
+        "rect": [
+          0,
+          512,
+          1536,
+          512
+        ],
+        "inkBounds": [
+          0,
+          0,
+          1536,
+          512
+        ],
+        "feet": 512,
+        "height": 512,
+        "pivot": 768.0
+      }
+    ]
   }
 }

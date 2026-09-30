@@ -271,6 +271,11 @@ class _RoundDoorPageState extends State<RoundDoorPage>
 
   String get instruction {
     if (c.run.cinematic) return RoundDoorScene.caption(c.run);
+    if (c.run.glide.active) {
+      return c.run.glide.inThermal
+          ? 'Hold Jump: the warm ash lifts your cloak.'
+          : 'Hold Jump to glide. Release to descend.';
+    }
     if (c.verticalTilt) {
       return 'Hold neutral, then tilt forward to raise the water. Tilt back to lower it.';
     }

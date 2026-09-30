@@ -687,5 +687,23 @@
       2,
       1
     ]
+  },
+  {
+    "id": "painted-fluids-v1",
+    "file": "painted-fluids-v1.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-4a400685-f091-4b48-a9b1-392f14c9e603.png",
+    "prompt": "prompts/painted-fluids-v1.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/mordor-distance-v1.png",
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/glowworm-cavern/production/masters/river-cove-v2.png"
+    ],
+    "transparent_background": false,
+    "status": "current",
+    "grid": [
+      1,
+      2
+    ]
   }
 ]

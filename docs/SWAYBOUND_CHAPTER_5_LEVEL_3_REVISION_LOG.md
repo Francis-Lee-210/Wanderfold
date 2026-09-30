@@ -37,6 +37,8 @@ Checked commands (existing Flutter SDK `/Users/rione1/flutter`, Node 24.20.0):
 
 The new lifecycle regression holds an internal transition open, verifies no pause panel, verifies a visible failed-save message, pauses during that transition, then checks that background/resume cannot implicitly continue gameplay. Captures use the real game painter; capture fixtures select a scene time and are separate from normal-input traversal tests. Device acceptance remains pending.
 
+Local rollback point for Milestone B: `2548958`.
+
 ## Milestone B: playable watermill/orchard and restored feast foreground
 
 - Added Willowmead before the threshold. Water level, sluice leaf and buoyant deck share one platform position; bank control opts into the existing elevator/transport engine. Existing levels still require ordinary boarding. Capturing tilt Y uses the existing native sensor session without microphone access.
@@ -47,6 +49,16 @@ The new lifecycle regression holds an internal transition open, verifies no paus
 
 Checks: `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze` passed with no issues; `... test --no-pub test/round_door --reporter expanded` passed 18 tests; `... test --no-pub --reporter expanded` passed 896 tests with 1 existing skip. `npm run check:round-door` passed. After the additional storage/checkpoint artwork, `python3 scripts/round-door/measure-art.py` validated 32 masters, `node scripts/round-door/build-art.mjs` exported 19 native masters / 94 sprites, and the focused tests and painter capture were rerun. Shared-engine tests verify opt-in bank control, legacy boarding, pause/stale-input stop, neutral rearming, riding, checkpoint restoration and native motion-only capture. Complete normal-input traversal includes the new orchard, without position overrides or altered physics. Captures in `production/review/` include raised water, deliveries and both feast closeups. Physical-device testing is still pending.
 
+## Milestone C: volcanic traversal, linked pressure and environmental hazards
+
+- M03: hold the existing Jump control while airborne in an authored thermal to unfold the cloak. Lift has a fixed ceiling; outside the thermal the same flight descends at a bounded speed. Release ends the flight until landing. Shared movement/collision still resolves the trajectory, and the hero uses dedicated profile poses.
+- M04: a ground pressure plate temporarily seals one vent and redirects pressure into another. The other vent always starts with its full warning, and both restart into clear cycles when the seal expires. The stone lid, painted vent, linkage and flame damage read the same state.
+- M05: deterministic lava tide with advance warning, rising and falling liquid bounds, a low road and permanently supported dry islands. The first refuge begins before the flood boundary. All four tested arrival offsets can traverse the high route with normal input.
+- M06: volcanic rockfalls use the unchanged AlpineMechanics warning, falling body, damage and retry rules with basalt art and ground landing cues.
+- Painted lava and water faces now match the gouache palette and brush treatment; the original generation sheet, prompt and references remain unchanged. The liquid texture transform follows the actual water/hazard surface.
+
+Checks: focused `... test --no-pub test/round_door --reporter expanded` passed 28 tests; `... test --no-pub --reporter expanded` passed 906 tests with 1 existing skip. `... analyze` passed with no issues. `npm run check:round-door` passed. Normal-input traversal and four lava-arrival variants passed with zero deaths. Tests also cover thermal ceiling, release/rearm, no-cloak gating, pause, pressure warning/contact/unseal/reset, tide damage and dry refuges, and shared rockfall contact/retry. Real painter captures are in the production gallery. The built-in generation output is recorded in `sources.json`; this milestone does not claim new physical-device testing.
+
 ## Remaining implementation
 
-M03–M08 and the reorganized route, cooperative passage, faster pursuit, visible echo detour, far-bank reverse bridge operation, safe post-closure save/thanks state, updated guide, complete route regression, preview build and iPhone installation are still required. The first art milestone does not claim these are finished.
+M07–M08 and the reorganized route, cooperative passage, faster pursuit, visible echo detour, far-bank reverse bridge operation, safe post-closure save/thanks state, updated guide, complete route regression, preview build and iPhone installation are still required. The first art milestone does not claim these are finished.

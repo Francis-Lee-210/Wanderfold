@@ -7,6 +7,7 @@ import '../glowworm/gouache_assets.dart';
 import '../glowworm/gouache_terrain.dart';
 import '../glowworm/gouache_prism_bridge.dart';
 import '../world/flame_mechanics.dart';
+import '../alpine/alpine_mechanics.dart';
 import '../world/level_simulation.dart';
 import 'round_door_run.dart';
 
@@ -183,6 +184,7 @@ class RoundDoorScene extends CustomPainter {
       sprite(c, 'feast-cottage', const Rect.fromLTWH(140, -2, 860.16, 573.44));
     }
     _village(c);
+    _volcanicCourse(c);
     _mechanisms(c, view);
     if (run.section.zone == 'ash') {
       sprite(c, 'door-open', const Rect.fromLTWH(36, 354, 125, 126));
@@ -233,6 +235,7 @@ class RoundDoorScene extends CustomPainter {
       );
     }
     _flames(c, view);
+    _rockfalls(c);
     c.restore();
   }
 
@@ -246,7 +249,13 @@ class RoundDoorScene extends CustomPainter {
     final p = world.player;
     final gait =
         pose ??
-        (idle
+        (run.glide.active
+            ? (run.glide.flightTicks < 16
+                  ? 'unfold'
+                  : run.glide.inThermal
+                  ? 'thermal'
+                  : 'glide')
+            : idle
             ? 'idle'
             : !p.grounded
             ? (p.velocityY < 0 ? 'jump' : 'fall')
@@ -284,19 +293,7 @@ class RoundDoorScene extends CustomPainter {
     if (id == null) return;
     final state = world.mechanisms!.view(id), b = state.bounds;
     final water = b.top + 8;
-    c.drawRect(
-      Rect.fromLTRB(b.left, water, b.right, 576),
-      Paint()..color = const Color(0xd04f9c9d),
-    );
-    for (var i = 0; i < 5; i++) {
-      c.drawLine(
-        Offset(b.left + 6 + i * 37, water + 3),
-        Offset(b.left + 28 + i * 37, water + 3),
-        Paint()
-          ..color = const Color(0xffc3e0ca)
-          ..strokeWidth = 2,
-      );
-    }
+    _fluid(c, 'water-face', Rect.fromLTRB(b.left, water, b.right, 576));
     sprite(c, 'waterwheel', const Rect.fromLTWH(230, 366, 82, 114));
     sprite(c, 'sluice', const Rect.fromLTWH(309, 417, 56, 63));
     c.drawLine(
@@ -349,6 +346,151 @@ class RoundDoorScene extends CustomPainter {
         sprite(
           c,
           'apple-cart',
+          Rect.fromLTRB(b.left, b.top, b.right, b.bottom),
+        );
+      }
+    }
+  }
+
+  void _volcanicCourse(Canvas c) {
+    for (final thermal in run.section.course.thermals) {
+      final width = thermal.right - thermal.left;
+      c.drawOval(
+        Rect.fromLTWH(thermal.left, 476, width, 8),
+        Paint()..color = const Color(0x99e4c99b),
+      );
+      for (var i = 0; i < 14; i++) {
+        final u = reducedMotion ? i / 14 : (time * .34 + i / 14) % 1;
+        final x = thermal.left + 12 + (i * 41) % (width - 24);
+        final y = 476 - u * (476 - thermal.top);
+        final curve = Path()
+          ..moveTo(x, y + 24)
+          ..quadraticBezierTo(x - 8, y + 12, x + 1, y);
+        c.drawPath(
+          curve,
+          Paint()
+            ..color = Color.fromRGBO(238, 216, 170, .48 * (1 - u))
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 2.8
+            ..strokeCap = StrokeCap.round,
+        );
+      }
+      _label(c, 'HOLD JUMP · RISING ASH', Offset(thermal.left - 10, 410));
+    }
+    final pressure = run.section.course.pressure;
+    if (pressure != null) {
+      final center = (pressure.plate.left + pressure.plate.right) / 2;
+      final sealed = world.flames!.isSealed(pressure.sealed);
+      final vents = world.flames!.entities
+          .where((e) => e.id == pressure.sealed || e.id == pressure.redirected)
+          .toList();
+      final pipe = Path()
+        ..moveTo(center, 476)
+        ..lineTo(center, 489);
+      for (final vent in vents) {
+        final x = (vent.x + vent.width / 2) * 32;
+        pipe.lineTo(x, 489);
+        pipe.lineTo(x, 478);
+        pipe.moveTo(x, 489);
+      }
+      c.drawPath(
+        pipe,
+        Paint()
+          ..color = const Color(0xff594743)
+          ..strokeWidth = 8
+          ..style = PaintingStyle.stroke,
+      );
+      c.drawPath(
+        pipe,
+        Paint()
+          ..color = sealed ? const Color(0xffe4a364) : const Color(0xffa28365)
+          ..strokeWidth = 3
+          ..style = PaintingStyle.stroke,
+      );
+      sprite(
+        c,
+        'bridge',
+        Rect.fromLTWH(
+          pressure.plate.left,
+          sealed ? 476 : 471,
+          pressure.plate.right - pressure.plate.left,
+          sealed ? 7 : 12,
+        ),
+      );
+      _label(
+        c,
+        sealed ? 'SEALED → WATCH THE NEXT VENT' : 'PRESSURE PLATE',
+        Offset(center - 55, 431),
+      );
+    }
+    final lava = run.encounters.tideBounds;
+    if (lava != null) {
+      final rect = Rect.fromLTRB(lava.left, lava.top, lava.right, lava.bottom);
+      _fluid(c, 'lava-face', rect);
+      _label(
+        c,
+        run.encounters.tideWarning
+            ? 'LAVA RISING · CLIMB'
+            : 'HIGH STONES STAY DRY',
+        Offset(lava.left - 100, 371),
+      );
+      if (run.encounters.tideWarning) {
+        for (var i = 0; i < 9; i++) {
+          c.drawCircle(
+            Offset(lava.left + 20 + i * 57, lava.top - 5),
+            3,
+            Paint()..color = const Color(0xfff5b35a),
+          );
+        }
+      }
+    }
+  }
+
+  void _fluid(Canvas c, String name, Rect bounds) {
+    // Painted source pixels are unchanged; only the surface transform moves.
+    final width = math.max(600.0, bounds.width + 96);
+    final drift = reducedMotion ? 24.0 : 24 + 18 * math.sin(time * .6);
+    c.save();
+    c.clipRect(bounds);
+    sprite(
+      c,
+      name,
+      Rect.fromLTWH(bounds.left - drift, bounds.top, width, width / 3),
+    );
+    c.restore();
+  }
+
+  void _rockfalls(Canvas c) {
+    for (final h in world.alpine?.hazards ?? <AlpineHazardView>[]) {
+      final e = h.entity,
+          x = (e.x + e.width / 2) * 32,
+          feet = (e.y + e.height) * 32.0;
+      if (h.phase == AlpineHazardPhase.warning ||
+          h.phase == AlpineHazardPhase.falling) {
+        c.drawOval(
+          Rect.fromCenter(center: Offset(x, feet - 2), width: 42, height: 7),
+          Paint()..color = const Color(0x88edb77e),
+        );
+      }
+      if (h.phase == AlpineHazardPhase.warning) {
+        c.drawOval(
+          Rect.fromCenter(center: Offset(x, feet - 2), width: 42, height: 7),
+          Paint()..color = const Color(0x88edb77e),
+        );
+        _label(c, 'FALLING ROCK', Offset(x - 42, feet - 41));
+        for (var i = 0; i < 7; i++) {
+          final u = reducedMotion ? i / 7 : (time + i / 7) % 1;
+          c.drawCircle(
+            Offset(x + math.sin(i * 3) * 13, e.y * 32 + u * 64),
+            1.8,
+            Paint()..color = const Color(0xffc5b7a4),
+          );
+        }
+      }
+      if (h.front case final b?) {
+        sprite(
+          c,
+          'basalt-rock',
           Rect.fromLTRB(b.left, b.top, b.right, b.bottom),
         );
       }
@@ -470,7 +612,14 @@ class RoundDoorScene extends CustomPainter {
       if (b.right < view.left || b.left > view.right) continue;
       final x = (b.left + b.right) / 2, feet = b.bottom;
       sprite(c, 'vent', Rect.fromLTWH(x - 29, feet - 10, 58, 23));
-      if (f.phase == FlamePhase.active) {
+      if (world.flames!.isSealed(f.entity.id)) {
+        final p = world.flames!.sealProgress(f.entity.id);
+        sprite(
+          c,
+          'basalt-rock',
+          Rect.fromLTWH(x - 23, feet - 36 + 28 * p, 46, 18),
+        );
+      } else if (f.phase == FlamePhase.active) {
         final frame = 1 + (world.flames!.ticks ~/ 7) % 4;
         // Fit the measured opaque ink into the SAME bounds used for damage.
         // This preserves the full flame tip/root instead of clipping a wide atlas cell.

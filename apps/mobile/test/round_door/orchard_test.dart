@@ -118,6 +118,7 @@ void main() {
       );
       expect(
         () => RoundDoorCourse.parse({
+          ...s.metadata['course'],
           'watermill': null,
           'deliveries': [
             {...row, 'right': 9999},

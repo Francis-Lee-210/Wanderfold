@@ -7,6 +7,7 @@ import '../world/level_checkpoint.dart';
 import '../world/level_simulation.dart';
 import 'cave_pursuit.dart';
 import 'round_door_encounters.dart';
+import 'cloak_glide.dart';
 
 /// Story ownership only: movement, bridges, crumbling stones and retry physics
 /// remain in LevelSimulation. The portable section checkpoint is reused.
@@ -17,6 +18,7 @@ class RoundDoorRun {
   final RoundDoorStage stage;
   late LevelSimulation world;
   late RoundDoorEncounters encounters;
+  late CloakGlide glide;
   final pursuit = CavePursuit();
   int sectionIndex = 0,
       ticks = 0,
@@ -56,6 +58,7 @@ class RoundDoorRun {
       remotelyControlledTransports: {?section.course.watermill},
     )..setPaused(paused);
     encounters = RoundDoorEncounters(section.course);
+    glide = CloakGlide(section.course.thermals);
     sceneStarted = sceneDone = false;
     sceneSeconds = walkDistance = 0;
     facing = 1;
@@ -105,10 +108,21 @@ class RoundDoorRun {
       },
     );
     final before = player;
-    if (world.phase == LevelPhase.playing) encounters.step();
+    var lift = 0.0;
+    if (world.phase == LevelPhase.playing) {
+      encounters.step();
+      encounters.preparePressure(world);
+      lift = glide.prepare(player, input, world.tuning, hasCloak: hasCloak);
+    }
     final events = world
-        .step(input, worldInput: local, encounterHazards: encounters.hazards)
+        .step(
+          input,
+          worldInput: local,
+          encounterHazards: encounters.hazards,
+          accelerationY: lift,
+        )
         .toList();
+    glide.settle(player);
     if (input.horizontal != 0) facing = input.horizontal.sign;
     if (before.grounded &&
         player.grounded &&
@@ -126,6 +140,7 @@ class RoundDoorRun {
     }
     if (events.contains(LevelEvent.died)) {
       encounters.reset();
+      glide.reset();
       deaths++;
       attempts++;
       pursuit.reset();

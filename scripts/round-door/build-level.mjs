@@ -31,11 +31,14 @@ m.floor(0,12);m.floor(18,24,13);m.floor(24,26,14);m.floor(26,36);m.floor(39,50);
 m.e('tiltElevator','mill-float',12,16,{width:6,activation:{x:10,y:10,width:10,height:8},track:[{x:12,y:16},{x:12,y:13}],parameters:{speed:96}});
 m.rest(8);m.rest(28);m.rest(54);maps.push(m.finish());
 m=map('threshold',32,true);m.floor(0,32);m.floor(21,23,14);m.floor(23,32,13);m.rest(7);m.rest(20);maps.push(m.finish(3,24,12));
-m=map('ash',64);m.floor(0,27);m.floor(30,64);m.rest(12);m.rest(33);m.vent(20);m.vent(44,1400);maps.push(m.finish());
-m=map('causeway',96);m.floor(0,18);m.floor(24,43);m.floor(49,65);m.floor(69,96);
+m=map('ash',96);m.floor(0,25);m.floor(34,96);m.rest(10);m.rest(37);m.rest(60);m.rest(82);m.vent(15);m.vent(43);m.vent(49,1400);
+m.e('rockfall','ash-rockfall',70,2,{width:2,height:13,parameters:{warningMs:1400,speed:260,periodMs:5500}});maps.push(m.finish());
+m=map('causeway',128);m.floor(0,18);m.floor(24,43);m.floor(49,65);m.floor(69,128);
+m.floor(72,77,13);m.floor(80,83,13);m.floor(86,89,13);
 m.e('foldingBridge','fold',18,15,{width:6,activation:{x:15,y:13,width:3,height:2},parameters:{target:650,dwellMs:500}});
 m.e('prismBridge','prism',43,13,{width:6,activation:{x:40,y:13,width:3,height:2},parameters:{target:-250,tolerance:120,dwellMs:700}});
-m.e('crumblingLedge','crumble',65,15,{width:4});m.rest(26);m.rest(51);m.vent(81);maps.push(m.finish());
+m.e('crumblingLedge','crumble',65,15,{width:4});m.rest(26);m.rest(51);m.rest(70);m.rest(91);m.vent(100);
+m.e('rockfall','causeway-rockfall',112,2,{width:2,height:13,parameters:{warningMs:1400,speed:260,periodMs:5500}});maps.push(m.finish());
 m=map('companions',48);m.floor(0,18);m.floor(24,48);m.rest(14);m.rest(26);
 m.e('foldingBridge','aid-crossing',18,15,{width:6,activation:{x:15,y:13,width:3,height:2},parameters:{target:650,dwellMs:500}});
 maps.push(m.finish());
@@ -45,14 +48,17 @@ m=map('feast',32,true);m.floor(0,32);m.rest(6);maps.push(m.finish(3,28));
 const copy=[
  ['village','The watermill orchard','At the sluice, hold neutral then tilt forward to raise the water and float. Jump across; watch for orchard deliveries.',false],
  ['threshold','Before the round door','Meet Orren beside the green door. A small kindness begins a long journey.',true],
- ['ash','The ash road','Watch the vent: dark, warning sparks, flame, then cooling. Cross while the mouth is clear.',false],
- ['causeway','The broken causeway','Tilt to lower obsidian bridges. Rotate the mirror to align its beam. Keep moving across cracking shelves.',false],
+ ['ash','The ash road','Watch the vents. Jump into rising ash and hold Jump to unfold your cloak; release to descend. A stone plate seals one vent and diverts pressure to the next.',false],
+ ['causeway','The broken causeway','Tilt to lower obsidian bridges. Rotate the mirror to align its beam. Keep moving across cracking shelves; use high shelves when lava rises. Watch falling-rock warnings.',false],
  ['companions','A passage for friends','Stand on the gold mark and tilt to open the crossing for Brin and Tavi.',true],
  ['pursuit','Footsteps behind','the cave beast is coming. Run, jump the marked gaps and read the familiar vents.',false],
  ['return','A light in the stone','The warm round door is ahead. Cross the final vent and reach its threshold.',false],
  ['feast','Home among the lanterns','Join the feast. Orren has one more gift for the traveller.',true],
 ];
-const courseFor = zone => ({watermill:zone==='village'?'mill-float':null, deliveries:zone==='village'?[
+const courseFor = zone => ({thermals:zone==='ash'?[[704,270,880,500]]:[],
+ pressure:zone==='ash'?{plate:[1248,452,1372,482],sealed:'vent-43',redirected:'vent-49'}:null,
+ tide:zone==='causeway'?{bounds:[2336,400,2848,576],high:448,low:526,periodMs:12000}:null,
+ watermill:zone==='village'?'mill-float':null, deliveries:zone==='village'?[
  {id:'orchard-barrel',kind:'barrel',left:850,right:1100,feet:480,periodMs:4200,phaseMs:0},
  {id:'delivery-cart',kind:'cart',left:1320,right:1560,feet:480,periodMs:5000,phaseMs:1200},
 ]:[]});

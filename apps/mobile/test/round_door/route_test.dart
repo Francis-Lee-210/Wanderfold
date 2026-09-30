@@ -74,8 +74,8 @@ void drive(RoundDoorRun r, {int maxTicks = 60000, int extraWait = 0}) {
                   (d.bounds.bottom - feet).abs() < 20,
             )) &&
         !waiting &&
-        p.velocityX >= 100;
-    if (jump) held = 90;
+        (higher || p.velocityX >= 100);
+    if (jump) held = r.section.course.thermals.isNotEmpty ? 600 : 90;
     r.step(
       PlayerInputFrame(
         horizontal: waiting ? 0 : 1,
