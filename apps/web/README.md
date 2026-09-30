@@ -108,6 +108,18 @@ Workshop fallback appears at 899px, the same editor returns at 900px, export
 and guarded navigation remain visible, and the document does not overflow.
 This browser command is separate from the jsdom unit suite.
 
+For the version-identity integration journey, prepare the isolated
+`swaybound_test` PostgreSQL database, apply its migrations, and build the API and
+Web (including the desktop Dart bridge) as described above. Set
+`TEST_DATABASE_URL` to that loopback database; `apps/web/scripts/issue50-browser-journey.mjs`
+runs Chromium and automated WebKit against real local API persistence with fresh
+verified author and independent moderator accounts. It removes those accounts
+afterward. Its stored completion report is deliberately synthetic protocol
+evidence, not a phone playthrough. `apps/web/scripts/issue50-performance.mjs`
+measures validated representative and maximum maps in Chromium. See the
+[issue #50 evidence](../../docs/evidence/2026-09-29-issue50/README.md) for
+commands, fixtures, screenshots, measurements and open acceptance items.
+
 To remove this feature: remove the one import and JSX mount from `Workshop.tsx`,
 delete `src/desktop-playtest/`, `desktop-runtime/`, and
 `scripts/build-desktop-playtest.sh`, remove the desktop build script and its
