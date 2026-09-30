@@ -1,0 +1,112 @@
+name: Issue 50 acceptance
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - '.github/workflows/issue50-acceptance.yml'
+      - 'apps/web/scripts/issue50-*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: issue50-acceptance-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  acceptance:
+    name: Issue 50 browser evidence
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # One sequential, path-scoped job is needed to replace the reviewed invalid
+    # browser/performance evidence. No deployment, native build or matrix runs.
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: swaybound_test
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d swaybound_test"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+    env:
+      TEST_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/swaybound_test
+      BETTER_AUTH_SECRET: fictional-ci-only-auth-key-for-isolated-test-database-734
+      PLAYTEST_PIN_HMAC_SECRET: fictional-ci-only-separate-pin-key-for-isolated-test-database-734
+      ISSUE50_EVIDENCE_DIRECTORY: ${{ runner.temp }}/issue50-evidence
+      BASELINE_REF: 21adeadc89a3155402e4e984ad74aeed06e7c0f4
+    steps:
+      - name: Check out the tested source
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm install --global npm@11.19.0
+      - run: npm ci
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.2'
+          channel: stable
+          cache: true
+          pub-cache-key: flutter-pub-${{ runner.os }}-${{ runner.arch }}-3.47.2-${{ hashFiles('apps/mobile/pubspec.lock') }}
+      - name: Resolve the existing runtime dependencies
+        working-directory: apps/mobile
+        run: flutter pub get --enforce-lockfile
+      - name: Build the API and shared desktop runtime
+        run: |
+          npm run build --workspace @journalocracy/api
+          npm run build:desktop-playtest --workspace @journalocracy/web
+          npm run db:migrate:test --workspace @journalocracy/api
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Run instrumentation regression checks
+        run: |
+          mkdir -p "$ISSUE50_EVIDENCE_DIRECTORY"
+          node --test apps/web/scripts/issue50-*.check.mjs | tee "$ISSUE50_EVIDENCE_DIRECTORY/regression.log"
+      - name: Run real Chromium and WebKit journeys including blocked-runtime checks
+        run: node apps/web/scripts/issue50-browser-journey.mjs | tee "$ISSUE50_EVIDENCE_DIRECTORY/journey.log"
+      - name: Measure baseline and branch twice with the same corrected harness
+        run: |
+          # Sharing compiled dependencies is safe only while these sources match.
+          git diff --exit-code "$BASELINE_REF" HEAD -- package.json package-lock.json packages/contracts apps/mobile apps/web/desktop-runtime apps/web/src/desktop-playtest scripts/build-desktop-playtest.sh
+          baseline="$RUNNER_TEMP/issue50-baseline"
+          git worktree add --detach "$baseline" "$BASELINE_REF"
+          trap 'git worktree remove --force "$baseline"' EXIT
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$baseline/node_modules"
+          cp -R apps/web/public/desktop-playtest "$baseline/apps/web/public/"
+          for output in performance-baseline.json performance-baseline-repeat.json; do
+            ISSUE50_WEB_ROOT="$baseline/apps/web" ISSUE50_PERFORMANCE_OUTPUT="$ISSUE50_EVIDENCE_DIRECTORY/$output" node apps/web/scripts/issue50-performance.mjs
+          done
+          for output in performance.json performance-after-repeat.json; do
+            ISSUE50_PERFORMANCE_OUTPUT="$ISSUE50_EVIDENCE_DIRECTORY/$output" node apps/web/scripts/issue50-performance.mjs
+          done
+          node apps/web/scripts/issue50-performance-summary.mjs "$ISSUE50_EVIDENCE_DIRECTORY" > "$ISSUE50_EVIDENCE_DIRECTORY/performance-summary.md"
+          cat "$ISSUE50_EVIDENCE_DIRECTORY/performance-summary.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Record the evidence source
+        if: always()
+        run: |
+          mkdir -p "$ISSUE50_EVIDENCE_DIRECTORY"
+          printf 'Source: %s\nRun: %s/%s/actions/runs/%s\n' "$(git rev-parse HEAD)" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > "$ISSUE50_EVIDENCE_DIRECTORY/source.txt"
+          printf 'Only a successful workflow run establishes completion. Partial artifacts are diagnostic, not passing acceptance evidence.\n' >> "$ISSUE50_EVIDENCE_DIRECTORY/source.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: issue50-acceptance-evidence
+          path: ${{ runner.temp }}/issue50-evidence
+          if-no-files-found: error
+          retention-days: 30
