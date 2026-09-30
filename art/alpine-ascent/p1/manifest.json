@@ -1,0 +1,705 @@
+{
+  "schema_version": 1,
+  "stage": "5-2",
+  "issue": 55,
+  "phase": "concept-selection-complete",
+  "approval": "All 12 current direction references selected on 2026-09-29: C01-B plus 11 other groups. C01-A and superseded revisions are excluded.",
+  "tool_mode": "built-in",
+  "use": "Selected concept references for production; no runtime asset or map integration.",
+  "input_provenance": "Existing repository art and newly generated derivatives. No external photographs used. Existing reference licensing is inherited from repository records, not independently re-audited here.",
+  "assets": [
+    {
+      "id": "C01-A",
+      "slug": "c01-a-alpine-traveller-v1",
+      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-caa3cc98-cd9d-4a57-90f3-f31adf7b6c93.png",
+      "role": "Hero outfit candidate A: teal field shell",
+      "refs": [
+        "art/glowworm-cavern/p1/images/c01-a-traveller-v1.png",
+        "art/glowworm-cavern/p1/images/k01-pasture-entrance-v3.png"
+      ],
+      "status": "unselected-outfit-alternative",
+      "title": "Traveller A · Teal shell",
+      "subtitle": "青绿长款外套 · 保留对照",
+      "caption": "服装候选 A；未选用。",
+      "image": "images/c01-a-alpine-traveller-v1.png",
+      "prompt": "prompts/c01-a-alpine-traveller-v1.txt",
+      "tool": "built-in image_gen",
+      "model": "not reported by tool",
+      "generated_date": "2026-09-29",
+      "post_processing": "None; original PNG copied byte-for-byte",
+      "reference_roles": [
+        {
+          "path": "art/glowworm-cavern/p1/images/c01-a-traveller-v1.png",
+          "role": "hero identity / outfit reference"
+        },
+        {
+          "path": "art/glowworm-cavern/p1/images/k01-pasture-entrance-v3.png",
+          "role": "style / material / scene reference"
+        }
+      ],
+      "pixel_dimensions": [
+        1536,
+        1024
+      ],
+      "pixel_mode": "RGB",
+      "sha256": "8b9043a9e313ed4f2525a98b5a4f8bbd472d06c7bd34bd1cf28df5dadbf812dd",
+      "logical_dimensions": null,
+      "pivot": null,
+      "layers": "Flattened opaque concept board; no independent alpha or emission layers"
+    },
+    {
+      "id": "C01-B",
+      "slug": "c01-b-alpine-traveller-v1",
+      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-350f912a-17d7-4718-85c1-f26cf2dd9813.png",
+      "role": "Hero outfit candidate B: ochre short parka",
+      "refs": [
+        "art/alpine-ascent/p1/images/c01-a-alpine-traveller-v1.png",
+        "art/glowworm-cavern/p1/images/c01-a-traveller-v1.png"
+      ],
+      "status": "selected-outfit-direction",
+      "title": "Traveller B · Ochre parka",
+      "subtitle": "暖赭短款登山服 · 已选定",
+      "caption": "保留菱形兜帽；露出裤装、安全带与登山装备。",
+      "image": "images/c01-b-alpine-traveller-v1.png",
+      "prompt": "prompts/c01-b-alpine-traveller-v1.txt",
+      "tool": "built-in image_gen",
+      "model": "not reported by tool",
+      "generated_date": "2026-09-29",
+      "post_processing": "None; original PNG copied byte-for-byte",
+      "reference_roles": [
+        {
+          "path": "art/alpine-ascent/p1/images/c01-a-alpine-traveller-v1.png",
+          "role": "hero identity / outfit reference"
+        },
+        {
+          "path": "art/glowworm-cavern/p1/images/c01-a-traveller-v1.png",
+          "role": "hero identity / outfit reference"
+        }
+      ],
+      "pixel_dimensions": [
+        1536,
+        1024
+      ],
+      "pixel_mode": "RGB",
+      "sha256": "da7e951be70d76af1f08c84224499488be9ce47aaadf02935580b790815f5e8c",
+      "logical_dimensions": null,
+      "pivot": null,
+      "layers": "Flattened opaque concept board; no independent alpha or emission layers",
+      "selection_date": "2026-09-29",
+      "selection_record": "selections/2026-09-29-all-directions.md"
+    },
+    {
+      "id": "K01",
+      "slug": "k01-rainy-foothills-v1",
+      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-3a94bcab-24f0-4c90-8185-c8b5d8b27939.png",
+      "role": "Rainy foothill direction; provisional hero A to be updated",
+      "refs": [
+        "art/glowworm-cavern/p1/images/k01-pasture-entrance-v3.png",
+        "art/alpine-ascent/p1/images/c01-a-alpine-traveller-v1.png"
+      ],
+      "status": "superseded-hero",
+      "title": "Rainy foothills",
+      "subtitle": "山脚 · 雨岩攀登",
+      "caption": "无雪前景、断桥、收放桥与落石源。v2 仅统一主角 B 服装。",
+      "image": "images/k01-rainy-foothills-v1.png",
+      "prompt": "prompts/k01-rainy-foothills-v1.txt",
+      "tool": "built-in image_gen",
+      "model": "not reported by tool",
+      "generated_date": "2026-09-29",
+      "post_processing": "None; original PNG copied byte-for-byte",
+      "reference_roles": [
+        {
+          "path": "art/glowworm-cavern/p1/images/k01-pasture-entrance-v3.png",
+          "role": "style / material / scene reference"
+        },
+        {
+          "path": "art/alpine-ascent/p1/images/c01-a-alpine-traveller-v1.png",
+          "role": "hero identity / outfit reference"
+        }
+      ],
+      "pixel_dimensions": [
+        1672,
+        941
+      ],
+      "pixel_mode": "RGB",
+      "sha256": "4a251c0a18189561d46c297a2b18c7ea9aebae141627af5ec9a75f8a2c16e2e2",
+      "logical_dimensions": null,
+      "pivot": null,
+      "layers": "Flattened opaque concept board; no independent alpha or emission layers"
+    },
+    {
+      "id": "N01",
+      "slug": "n01-sherpa-mountaineer-v1",
+      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-1ee6903b-728d-4b85-9fc7-11a613b94f3c.png",
+      "role": "NPC candidate and contact studies",
+      "refs": [
+        "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png",
+        "art/glowworm-cavern/p1/images/k01-pasture-entrance-v3.png"
+      ],
+      "status": "selected-art-direction",
+      "title": "The mountaineer",
+      "subtitle": "夏尔巴向导 · NPC",
+      "caption": "专业登山装备、亲切表情、与主角的体型及接触关系。",
+      "image": "images/n01-sherpa-mountaineer-v1.png",
+      "prompt": "prompts/n01-sherpa-mountaineer-v1.txt",
+      "tool": "built-in image_gen",
+      "model": "not reported by tool",
+      "generated_date": "2026-09-29",
+      "post_processing": "None; original PNG copied byte-for-byte",
+      "reference_roles": [
+        {
+          "path": "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png",
+          "role": "hero identity / outfit reference"
+        },
+        {
+          "path": "art/glowworm-cavern/p1/images/k01-pasture-entrance-v3.png",
+          "role": "style / material / scene reference"
+        }
+      ],
+      "pixel_dimensions": [
+        1536,
+        1024
+      ],
+      "pixel_mode": "RGB",
+      "sha256": "df4a99237089de4b1f59032bc47119e56c81dcabad3d59612a447a0e1b614299",
+      "logical_dimensions": null,
+      "pivot": null,
+      "layers": "Flattened opaque concept board; no independent alpha or emission layers",
+      "selection_date": "2026-09-29",
+      "selection_record": "selections/2026-09-29-all-directions.md"
+    },
+    {
+      "id": "K02",
+      "slug": "k02-snowline-torch-v1",
+      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-8035fafb-0fb9-486d-93be-de06bc601a0f.png",
+      "role": "Snowy mid-slope and torch candidate",
+      "refs": [
+        "art/glowworm-cavern/p1/images/k01-pasture-entrance-v3.png",
+        "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png"
+      ],
+      "status": "selected-art-direction",
+      "title": "Across the snowline",
+      "subtitle": "山腰 · 火把与雪桥",
+      "caption": "冷蓝雪景、局部暖火、光学机关驱动的实体桥。",
+      "image": "images/k02-snowline-torch-v1.png",
+      "prompt": "prompts/k02-snowline-torch-v1.txt",
+      "tool": "built-in image_gen",
+      "model": "not reported by tool",
+      "generated_date": "2026-09-29",
+      "post_processing": "None; original PNG copied byte-for-byte",
+      "reference_roles": [
+        {
+          "path": "art/glowworm-cavern/p1/images/k01-pasture-entrance-v3.png",
+          "role": "style / material / scene reference"
+        },
+        {
+          "path": "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png",
+          "role": "hero identity / outfit reference"
+        }
+      ],
+      "pixel_dimensions": [
+        1672,
+        941
+      ],
+      "pixel_mode": "RGB",
+      "sha256": "1e55d3990e2e6ce8880ffc93589cf228a00c7ec2faed1f701f665c5d47e8f1eb",
+      "logical_dimensions": null,
+      "pivot": null,
+      "layers": "Flattened opaque concept board; no independent alpha or emission layers",
+      "selection_date": "2026-09-29",
+      "selection_record": "selections/2026-09-29-all-directions.md"
+    },
+    {
+      "id": "K03",
+      "slug": "k03-warm-camp-v1",
+      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-caf5be49-66ca-403b-a3cb-b56fba0efc79.png",
+      "role": "Tent camp environment candidate",
+      "refs": [
+        "art/glowworm-cavern/p1/images/k01-pasture-entrance-v3.png",
+        "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png",
+        "art/alpine-ascent/p1/images/n01-sherpa-mountaineer-v1.png"
+      ],
+      "status": "selected-art-direction",
+      "title": "A warm pause",
+      "subtitle": "休息区 · 帐篷与热茶",
+      "caption": "以暖赭帐篷对照冷蓝雪山，建立旅途中的停歇感。",
+      "image": "images/k03-warm-camp-v1.png",
+      "prompt": "prompts/k03-warm-camp-v1.txt",
+      "tool": "built-in image_gen",
+      "model": "not reported by tool",
+      "generated_date": "2026-09-29",
+      "post_processing": "None; original PNG copied byte-for-byte",
+      "reference_roles": [
+        {
+          "path": "art/glowworm-cavern/p1/images/k01-pasture-entrance-v3.png",
+          "role": "style / material / scene reference"
+        },
+        {
+          "path": "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png",
+          "role": "hero identity / outfit reference"
+        },
+        {
+          "path": "art/alpine-ascent/p1/images/n01-sherpa-mountaineer-v1.png",
+          "role": "NPC identity reference"
+        }
+      ],
+      "pixel_dimensions": [
+        1672,
+        941
+      ],
+      "pixel_mode": "RGB",
+      "sha256": "e1be71c15beb28ac4046d8f5d114039967672a94fe1848d6a790a92d9fde48db",
+      "logical_dimensions": null,
+      "pivot": null,
+      "layers": "Flattened opaque concept board; no independent alpha or emission layers",
+      "selection_date": "2026-09-29",
+      "selection_record": "selections/2026-09-29-all-directions.md"
+    },
+    {
+      "id": "K04",
+      "slug": "k04-avalanche-blizzard-v1",
+      "role": "Avalanche shelter and opposing blizzard candidate",
+      "refs": [
+        "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png",
+        "art/alpine-ascent/p1/images/k02-snowline-torch-v1.png"
+      ],
+      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-1be27def-f990-4244-b0a2-c0be701ebd6c.png",
+      "status": "selected-art-direction",
+      "title": "Shelter and resistance",
+      "subtitle": "上部攀登 · 雪崩与暴风雪",
+      "caption": "左：岩壁凹处躲避雪崩；右：迎着风雪向上。",
+      "image": "images/k04-avalanche-blizzard-v1.png",
+      "prompt": "prompts/k04-avalanche-blizzard-v1.txt",
+      "tool": "built-in image_gen",
+      "model": "not reported by tool",
+      "generated_date": "2026-09-29",
+      "post_processing": "None; original PNG copied byte-for-byte",
+      "reference_roles": [
+        {
+          "path": "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png",
+          "role": "hero identity / outfit reference"
+        },
+        {
+          "path": "art/alpine-ascent/p1/images/k02-snowline-torch-v1.png",
+          "role": "style / material / scene reference"
+        }
+      ],
+      "pixel_dimensions": [
+        1672,
+        941
+      ],
+      "pixel_mode": "RGB",
+      "sha256": "125e6eda22698da3ecbd03cf544f248aeb0216b285a38ef9315202558201fbbb",
+      "logical_dimensions": null,
+      "pivot": null,
+      "layers": "Flattened opaque concept board; no independent alpha or emission layers",
+      "selection_date": "2026-09-29",
+      "selection_record": "selections/2026-09-29-all-directions.md"
+    },
+    {
+      "id": "K05",
+      "slug": "k05-protected-cliff-v1",
+      "role": "Cliff piton and safety-rope candidate",
+      "refs": [
+        "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png",
+        "art/alpine-ascent/p1/images/k02-snowline-torch-v1.png"
+      ],
+      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-c3d14f24-f9b4-441f-81cf-dacb9f98bad0.png",
+      "status": "superseded-rope",
+      "title": "A secure ascent",
+      "subtitle": "峭壁 · 固定钉与安全绳",
+      "caption": "v2 补清了固定钉—绳索—腰部安全带的连续连接。",
+      "image": "images/k05-protected-cliff-v1.png",
+      "prompt": "prompts/k05-protected-cliff-v1.txt",
+      "tool": "built-in image_gen",
+      "model": "not reported by tool",
+      "generated_date": "2026-09-29",
+      "post_processing": "None; original PNG copied byte-for-byte",
+      "reference_roles": [
+        {
+          "path": "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png",
+          "role": "hero identity / outfit reference"
+        },
+        {
+          "path": "art/alpine-ascent/p1/images/k02-snowline-torch-v1.png",
+          "role": "style / material / scene reference"
+        }
+      ],
+      "pixel_dimensions": [
+        1672,
+        941
+      ],
+      "pixel_mode": "RGB",
+      "sha256": "3a4ccf0c970c0ab44d25e268cb2eb72f507fbc132180834e894e96d2516e0b77",
+      "logical_dimensions": null,
+      "pivot": null,
+      "layers": "Flattened opaque concept board; no independent alpha or emission layers"
+    },
+    {
+      "id": "K01",
+      "slug": "k01-rainy-foothills-v2",
+      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-f223d2a9-c18f-47d7-8740-3d7977164cdc.png",
+      "role": "Rainy bare-rock foothills with selected hero B",
+      "refs": [
+        "art/alpine-ascent/p1/images/k01-rainy-foothills-v1.png",
+        "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png"
+      ],
+      "status": "selected-art-direction",
+      "title": "Rainy foothills",
+      "subtitle": "山脚 · 雨岩攀登",
+      "caption": "无雪前景、断桥、收放桥与落石源。v2 仅统一主角 B 服装。",
+      "image": "images/k01-rainy-foothills-v2.png",
+      "prompt": "prompts/k01-rainy-foothills-v2.txt",
+      "tool": "built-in image_gen",
+      "model": "not reported by tool",
+      "generated_date": "2026-09-29",
+      "post_processing": "None; original PNG copied byte-for-byte",
+      "reference_roles": [
+        {
+          "path": "art/alpine-ascent/p1/images/k01-rainy-foothills-v1.png",
+          "role": "edit target"
+        },
+        {
+          "path": "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png",
+          "role": "hero identity / outfit reference"
+        }
+      ],
+      "pixel_dimensions": [
+        1672,
+        941
+      ],
+      "pixel_mode": "RGB",
+      "sha256": "63ab51105fa52e01e45c4992bd371f45fbbd933c5bc1012414e2d23734753d6b",
+      "logical_dimensions": null,
+      "pivot": null,
+      "layers": "Flattened opaque concept board; no independent alpha or emission layers",
+      "selection_date": "2026-09-29",
+      "selection_record": "selections/2026-09-29-all-directions.md"
+    },
+    {
+      "id": "K05",
+      "slug": "k05-protected-cliff-v2",
+      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-5816aa37-8b6e-42d8-b543-1aa233b0817e.png",
+      "role": "Cliff protection with explicit rope-to-harness connection",
+      "refs": [
+        "art/alpine-ascent/p1/images/k05-protected-cliff-v1.png"
+      ],
+      "status": "selected-art-direction",
+      "title": "A secure ascent",
+      "subtitle": "峭壁 · 固定钉与安全绳",
+      "caption": "v2 补清了固定钉—绳索—腰部安全带的连续连接。",
+      "image": "images/k05-protected-cliff-v2.png",
+      "prompt": "prompts/k05-protected-cliff-v2.txt",
+      "tool": "built-in image_gen",
+      "model": "not reported by tool",
+      "generated_date": "2026-09-29",
+      "post_processing": "None; original PNG copied byte-for-byte",
+      "reference_roles": [
+        {
+          "path": "art/alpine-ascent/p1/images/k05-protected-cliff-v1.png",
+          "role": "edit target"
+        }
+      ],
+      "pixel_dimensions": [
+        1672,
+        941
+      ],
+      "pixel_mode": "RGB",
+      "sha256": "0613bce543e4afdf1ea6618873ce9ea5d952343f87101634e725edc56e060858",
+      "logical_dimensions": null,
+      "pivot": null,
+      "layers": "Flattened opaque concept board; no independent alpha or emission layers",
+      "selection_date": "2026-09-29",
+      "selection_record": "selections/2026-09-29-all-directions.md"
+    },
+    {
+      "id": "S01",
+      "slug": "s01-camp-hospitality-v1",
+      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-1ab55201-19d3-461d-8eba-59548cf7370e.png",
+      "role": "Camp interaction sequence: greeting, tea and route guidance",
+      "refs": [
+        "art/alpine-ascent/p1/images/k03-warm-camp-v1.png",
+        "art/alpine-ascent/p1/images/n01-sherpa-mountaineer-v1.png",
+        "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png"
+      ],
+      "status": "selected-art-direction",
+      "title": "Hospitality, in six beats",
+      "subtitle": "营地演出 · 六格分镜",
+      "caption": "从左到右、从上到下：握手 → 倒茶 → 递茶 → 暖手 → 出帐篷 → 指路。",
+      "image": "images/s01-camp-hospitality-v1.png",
+      "prompt": "prompts/s01-camp-hospitality-v1.txt",
+      "tool": "built-in image_gen",
+      "model": "not reported by tool",
+      "generated_date": "2026-09-29",
+      "post_processing": "None; original PNG copied byte-for-byte",
+      "reference_roles": [
+        {
+          "path": "art/alpine-ascent/p1/images/k03-warm-camp-v1.png",
+          "role": "style / material / scene reference"
+        },
+        {
+          "path": "art/alpine-ascent/p1/images/n01-sherpa-mountaineer-v1.png",
+          "role": "NPC identity reference"
+        },
+        {
+          "path": "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png",
+          "role": "hero identity / outfit reference"
+        }
+      ],
+      "pixel_dimensions": [
+        1536,
+        1024
+      ],
+      "pixel_mode": "RGB",
+      "sha256": "3b5ca8916e51faf3b7c35e53e261e771a028ee2ba6ab96cdd2f11e49a85091db",
+      "logical_dimensions": null,
+      "pivot": null,
+      "layers": "Flattened opaque concept board; no independent alpha or emission layers",
+      "selection_date": "2026-09-29",
+      "selection_record": "selections/2026-09-29-all-directions.md"
+    },
+    {
+      "id": "K06/S02",
+      "slug": "k06-s02-summit-sunrise-v1",
+      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-f57a750d-a46c-43e5-aad1-c2d356e57227.png",
+      "role": "Summit sunrise keyframe and three-stage light progression",
+      "refs": [
+        "art/alpine-ascent/p1/images/k02-snowline-torch-v1.png",
+        "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png"
+      ],
+      "status": "superseded-lookback",
+      "title": "First light on the summit",
+      "subtitle": "登顶 · 日出与回望",
+      "caption": "上方主画面；下方依次为登顶、天光渐暖、回望来路。",
+      "image": "images/k06-s02-summit-sunrise-v1.png",
+      "prompt": "prompts/k06-s02-summit-sunrise-v1.txt",
+      "tool": "built-in image_gen",
+      "model": "not reported by tool",
+      "generated_date": "2026-09-29",
+      "post_processing": "None; original PNG copied byte-for-byte",
+      "reference_roles": [
+        {
+          "path": "art/alpine-ascent/p1/images/k02-snowline-torch-v1.png",
+          "role": "style / material / scene reference"
+        },
+        {
+          "path": "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png",
+          "role": "hero identity / outfit reference"
+        }
+      ],
+      "pixel_dimensions": [
+        1536,
+        1024
+      ],
+      "pixel_mode": "RGB",
+      "sha256": "e5d9b1b45f7102c5416f607736617b41ab13d511e24cbba0556f0535646671f7",
+      "logical_dimensions": null,
+      "pivot": null,
+      "layers": "Flattened opaque concept board; no independent alpha or emission layers"
+    },
+    {
+      "id": "T01",
+      "slug": "t01-terrain-materials-v1",
+      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-ed8474c1-92b3-41d4-8e7e-78faf16682fe.png",
+      "role": "Rain-rock to snow-rock material and terrain join studies",
+      "refs": [
+        "art/alpine-ascent/p1/images/k01-rainy-foothills-v2.png",
+        "art/alpine-ascent/p1/images/k02-snowline-torch-v1.png"
+      ],
+      "status": "selected-art-direction",
+      "title": "One mountain, two surfaces",
+      "subtitle": "地形 · 雨岩到雪岩",
+      "caption": "连续地形轮廓、平台边缘、坡面、峭壁与材质研究。",
+      "image": "images/t01-terrain-materials-v1.png",
+      "prompt": "prompts/t01-terrain-materials-v1.txt",
+      "tool": "built-in image_gen",
+      "model": "not reported by tool",
+      "generated_date": "2026-09-29",
+      "post_processing": "None; original PNG copied byte-for-byte",
+      "reference_roles": [
+        {
+          "path": "art/alpine-ascent/p1/images/k01-rainy-foothills-v2.png",
+          "role": "style / material / scene reference"
+        },
+        {
+          "path": "art/alpine-ascent/p1/images/k02-snowline-torch-v1.png",
+          "role": "style / material / scene reference"
+        }
+      ],
+      "pixel_dimensions": [
+        1536,
+        1024
+      ],
+      "pixel_mode": "RGB",
+      "sha256": "d20dfec6392137d61798e883432652f7e84ae611442bed628891b4c2d4ae9706",
+      "logical_dimensions": null,
+      "pivot": null,
+      "layers": "Flattened opaque concept board; no independent alpha or emission layers",
+      "selection_date": "2026-09-29",
+      "selection_record": "selections/2026-09-29-all-directions.md"
+    },
+    {
+      "id": "H01",
+      "slug": "h01-reused-mechanisms-v1",
+      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-bcc54fe8-acc8-4151-a540-cf1883023d94.png",
+      "role": "Reused bridge, optical bridge, fragile ledge and torch state studies",
+      "refs": [
+        "art/alpine-ascent/p1/images/k02-snowline-torch-v1.png",
+        "art/alpine-ascent/p1/images/t01-terrain-materials-v1.png"
+      ],
+      "status": "selected-art-direction",
+      "title": "Familiar mechanisms, alpine materials",
+      "subtitle": "复用机制 · 状态研究",
+      "caption": "各行从左到右：桥收放、光桥激活、裂岩崩落、火把明灭。",
+      "image": "images/h01-reused-mechanisms-v1.png",
+      "prompt": "prompts/h01-reused-mechanisms-v1.txt",
+      "tool": "built-in image_gen",
+      "model": "not reported by tool",
+      "generated_date": "2026-09-29",
+      "post_processing": "None; original PNG copied byte-for-byte",
+      "reference_roles": [
+        {
+          "path": "art/alpine-ascent/p1/images/k02-snowline-torch-v1.png",
+          "role": "style / material / scene reference"
+        },
+        {
+          "path": "art/alpine-ascent/p1/images/t01-terrain-materials-v1.png",
+          "role": "style / material / scene reference"
+        }
+      ],
+      "pixel_dimensions": [
+        1448,
+        1086
+      ],
+      "pixel_mode": "RGB",
+      "sha256": "e3bd490f0d41b85e39cf455b35aa15040602a5012f44852ec40f601d6db5c3a9",
+      "logical_dimensions": null,
+      "pivot": null,
+      "layers": "Flattened opaque concept board; no independent alpha or emission layers",
+      "selection_date": "2026-09-29",
+      "selection_record": "selections/2026-09-29-all-directions.md"
+    },
+    {
+      "id": "H02",
+      "slug": "h02-hazards-protection-v1",
+      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-3b8a5864-b0c3-4cb6-80f4-ac9295706764.png",
+      "role": "Rockfall, avalanche, piton protection and wind-response studies",
+      "refs": [
+        "art/alpine-ascent/p1/images/k04-avalanche-blizzard-v1.png",
+        "art/alpine-ascent/p1/images/k05-protected-cliff-v2.png",
+        "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png"
+      ],
+      "status": "superseded-avalanche-states",
+      "title": "Read the mountain",
+      "subtitle": "新机制 · 危险与保护",
+      "caption": "各行从左到右：落石、雪崩、固定钉／绳索、抗风／被吹退。",
+      "image": "images/h02-hazards-protection-v1.png",
+      "prompt": "prompts/h02-hazards-protection-v1.txt",
+      "tool": "built-in image_gen",
+      "model": "not reported by tool",
+      "generated_date": "2026-09-29",
+      "post_processing": "None; original PNG copied byte-for-byte",
+      "reference_roles": [
+        {
+          "path": "art/alpine-ascent/p1/images/k04-avalanche-blizzard-v1.png",
+          "role": "style / material / scene reference"
+        },
+        {
+          "path": "art/alpine-ascent/p1/images/k05-protected-cliff-v2.png",
+          "role": "style / material / scene reference"
+        },
+        {
+          "path": "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png",
+          "role": "hero identity / outfit reference"
+        }
+      ],
+      "pixel_dimensions": [
+        1536,
+        1024
+      ],
+      "pixel_mode": "RGB",
+      "sha256": "a3241ff54d47ea79627526d47ba73b1bed92d3b38dcea40a851605592fe649f6",
+      "logical_dimensions": null,
+      "pivot": null,
+      "layers": "Flattened opaque concept board; no independent alpha or emission layers"
+    },
+    {
+      "id": "H02",
+      "slug": "h02-hazards-protection-v2",
+      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-1a968708-eba1-4435-9d03-37665aaeb5a1.png",
+      "role": "Hazard states with distinct avalanche warning, active and cleared states",
+      "refs": [
+        "art/alpine-ascent/p1/images/h02-hazards-protection-v1.png"
+      ],
+      "status": "selected-art-direction",
+      "title": "Read the mountain",
+      "subtitle": "新机制 · 危险与保护",
+      "caption": "各行从左到右：落石、雪崩、固定钉／绳索、抗风／被吹退。",
+      "image": "images/h02-hazards-protection-v2.png",
+      "prompt": "prompts/h02-hazards-protection-v2.txt",
+      "tool": "built-in image_gen",
+      "model": "not reported by tool",
+      "generated_date": "2026-09-29",
+      "post_processing": "None; original PNG copied byte-for-byte",
+      "reference_roles": [
+        {
+          "path": "art/alpine-ascent/p1/images/h02-hazards-protection-v1.png",
+          "role": "edit target"
+        }
+      ],
+      "pixel_dimensions": [
+        1536,
+        1024
+      ],
+      "pixel_mode": "RGB",
+      "sha256": "5658524ea70ea61f7ad27e1d32a8f05fd8f8b50c184a9482c8f2c8ac96ac6b35",
+      "logical_dimensions": null,
+      "pivot": null,
+      "layers": "Flattened opaque concept board; no independent alpha or emission layers",
+      "selection_date": "2026-09-29",
+      "selection_record": "selections/2026-09-29-all-directions.md"
+    },
+    {
+      "id": "K06/S02",
+      "slug": "k06-s02-summit-sunrise-v2",
+      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-86603eb1-5edd-4280-a0f5-02d682b548d7.png",
+      "role": "Summit sunrise and storyboard with explicit final look back",
+      "refs": [
+        "art/alpine-ascent/p1/images/k06-s02-summit-sunrise-v1.png"
+      ],
+      "status": "selected-art-direction",
+      "title": "First light on the summit",
+      "subtitle": "登顶 · 日出与回望",
+      "caption": "上方主画面；下方依次为登顶、天光渐暖、回望来路。",
+      "image": "images/k06-s02-summit-sunrise-v2.png",
+      "prompt": "prompts/k06-s02-summit-sunrise-v2.txt",
+      "tool": "built-in image_gen",
+      "model": "not reported by tool",
+      "generated_date": "2026-09-29",
+      "post_processing": "None; original PNG copied byte-for-byte",
+      "reference_roles": [
+        {
+          "path": "art/alpine-ascent/p1/images/k06-s02-summit-sunrise-v1.png",
+          "role": "edit target"
+        }
+      ],
+      "pixel_dimensions": [
+        1536,
+        1024
+      ],
+      "pixel_mode": "RGB",
+      "sha256": "b6d8ca05977f32a60a365426a3ad723e7a350f62c2bb73cfe6f61dd36ac6257e",
+      "logical_dimensions": null,
+      "pivot": null,
+      "layers": "Flattened opaque concept board; no independent alpha or emission layers",
+      "selection_date": "2026-09-29",
+      "selection_record": "selections/2026-09-29-all-directions.md"
+    }
+  ],
+  "selection_decision": {
+    "date": "2026-09-29",
+    "user_quote": "全部采用当前方向",
+    "record": "selections/2026-09-29-all-directions.md",
+    "baseline": "v1"
+  }
+}

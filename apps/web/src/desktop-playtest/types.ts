@@ -20,6 +20,9 @@ export interface RiddenTransport {
   enabled: boolean; value: number
 }
 export interface DesktopState {
+  alpine?: { climbing: boolean; resisting: boolean; ropeTaut: boolean; hammerSeconds: number;
+    confirmed: string[]; anchor: { x: number; y: number } | null; storm: string | null;
+    hazards: { id: string; phase: 'dormant' | 'warning' | 'falling' | 'clear'; front: { left: number; top: number; right: number; bottom: number } | null }[] } | null
   cavern?: { sliding: boolean; facing: number; lampSeconds: number; lampRadius: number;
     cracks: Record<string, number>; swarms: {x: number; y: number; radius: number; remaining: number}[] } | null
   phase: 'playing' | 'respawning' | 'completed'
@@ -39,7 +42,7 @@ export type DesktopCommand =
   | { type: 'station'; id: string }
   | { type: 'input'; source: ChannelSource; enabled?: boolean; value?: number; pulse?: boolean }
   | { type: 'transport'; id: string; value: number | null }
-  | { type: 'advance'; steps: number; movement: MovementIntent }
+  | { type: 'advance'; steps: number; movement: MovementIntent; climbIntent?: number }
 
 export interface DesktopRuntime {
   invoke(command: DesktopCommand): DesktopState

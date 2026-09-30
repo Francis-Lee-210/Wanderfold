@@ -40,7 +40,7 @@ class LevelCheckpoint {
       RunInputUsage.fromModes((row['inputModes'] as List).cast<String>());
       return LevelCheckpoint._(row);
     }
-    if (row.length != 10 ||
+    if (row.length != (row.containsKey('alpine') ? 11 : 10) ||
         row['version'] != formatVersion ||
         row['rules'] != rulesVersion ||
         row['contentHash'] is! String ||
@@ -66,6 +66,7 @@ class LevelCheckpoint {
     if (mechanisms.length > 256) {
       throw const FormatException('Too many checkpoint mechanisms.');
     }
+    if (row.containsKey('alpine')) checkpointMap(row['alpine']);
     final modes = row['inputModes'];
     if (modes is! List || modes.any((e) => e is! String)) {
       throw const FormatException('Invalid checkpoint input modes.');
@@ -87,6 +88,8 @@ class LevelCheckpoint {
   int get deaths => _data['deaths'] as int;
   List<int> get visited => List<int>.from(_data['visited'] as List);
   List<String> get inputModes => List<String>.from(_data['inputModes'] as List);
+  Map<String, Object?>? get alpine =>
+      _data['alpine'] == null ? null : checkpointMap(toJson()['alpine']);
   Map<String, Object?> get mechanisms => checkpointMap(toJson()['mechanisms']);
   Map<String, Object?> toJson() => checkpointMap(jsonDecode(jsonEncode(_data)));
 }

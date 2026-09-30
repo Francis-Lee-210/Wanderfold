@@ -1,0 +1,1059 @@
+{
+  "foothills": {
+    "bounds": [
+      0,
+      0,
+      1024,
+      2176
+    ],
+    "decks": [
+      {
+        "left": 672,
+        "right": 768,
+        "y": 192,
+        "kind": "solid"
+      },
+      {
+        "left": 768,
+        "right": 864,
+        "y": 256,
+        "kind": "oneWay"
+      },
+      {
+        "left": 864,
+        "right": 960,
+        "y": 320,
+        "kind": "oneWay"
+      },
+      {
+        "left": 768,
+        "right": 864,
+        "y": 384,
+        "kind": "oneWay"
+      },
+      {
+        "left": 320,
+        "right": 448,
+        "y": 448,
+        "kind": "solid"
+      },
+      {
+        "left": 640,
+        "right": 768,
+        "y": 448,
+        "kind": "solid"
+      },
+      {
+        "left": 256,
+        "right": 352,
+        "y": 512,
+        "kind": "oneWay"
+      },
+      {
+        "left": 160,
+        "right": 288,
+        "y": 576,
+        "kind": "solid"
+      },
+      {
+        "left": 256,
+        "right": 352,
+        "y": 640,
+        "kind": "oneWay"
+      },
+      {
+        "left": 352,
+        "right": 448,
+        "y": 704,
+        "kind": "oneWay"
+      },
+      {
+        "left": 448,
+        "right": 544,
+        "y": 768,
+        "kind": "oneWay"
+      },
+      {
+        "left": 544,
+        "right": 640,
+        "y": 832,
+        "kind": "oneWay"
+      },
+      {
+        "left": 640,
+        "right": 736,
+        "y": 896,
+        "kind": "oneWay"
+      },
+      {
+        "left": 736,
+        "right": 832,
+        "y": 960,
+        "kind": "oneWay"
+      },
+      {
+        "left": 832,
+        "right": 960,
+        "y": 1024,
+        "kind": "solid"
+      },
+      {
+        "left": 736,
+        "right": 832,
+        "y": 1088,
+        "kind": "oneWay"
+      },
+      {
+        "left": 640,
+        "right": 736,
+        "y": 1152,
+        "kind": "oneWay"
+      },
+      {
+        "left": 224,
+        "right": 320,
+        "y": 1216,
+        "kind": "solid"
+      },
+      {
+        "left": 512,
+        "right": 640,
+        "y": 1216,
+        "kind": "solid"
+      },
+      {
+        "left": 96,
+        "right": 224,
+        "y": 1280,
+        "kind": "solid"
+      },
+      {
+        "left": 224,
+        "right": 320,
+        "y": 1344,
+        "kind": "oneWay"
+      },
+      {
+        "left": 576,
+        "right": 672,
+        "y": 1376,
+        "kind": "solid"
+      },
+      {
+        "left": 320,
+        "right": 416,
+        "y": 1408,
+        "kind": "oneWay"
+      },
+      {
+        "left": 416,
+        "right": 512,
+        "y": 1472,
+        "kind": "oneWay"
+      },
+      {
+        "left": 608,
+        "right": 704,
+        "y": 1600,
+        "kind": "oneWay"
+      },
+      {
+        "left": 704,
+        "right": 864,
+        "y": 1664,
+        "kind": "oneWay"
+      },
+      {
+        "left": 608,
+        "right": 704,
+        "y": 1728,
+        "kind": "oneWay"
+      },
+      {
+        "left": 512,
+        "right": 608,
+        "y": 1792,
+        "kind": "oneWay"
+      },
+      {
+        "left": 416,
+        "right": 512,
+        "y": 1856,
+        "kind": "oneWay"
+      },
+      {
+        "left": 96,
+        "right": 224,
+        "y": 1920,
+        "kind": "solid"
+      },
+      {
+        "left": 224,
+        "right": 256,
+        "y": 1920,
+        "kind": "oneWay"
+      },
+      {
+        "left": 320,
+        "right": 416,
+        "y": 1920,
+        "kind": "oneWay"
+      }
+    ],
+    "anchors": [
+      {
+        "id": "rest-60",
+        "kind": "checkpoint",
+        "definitionVersion": 1,
+        "x": 4,
+        "y": 59,
+        "width": 1,
+        "height": 1,
+        "rotation": 0,
+        "parameters": {},
+        "binding": null,
+        "activation": null,
+        "track": []
+      },
+      {
+        "id": "rest-40",
+        "kind": "checkpoint",
+        "definitionVersion": 1,
+        "x": 4,
+        "y": 39,
+        "width": 1,
+        "height": 1,
+        "rotation": 0,
+        "parameters": {},
+        "binding": null,
+        "activation": null,
+        "track": []
+      },
+      {
+        "id": "rest-32",
+        "kind": "checkpoint",
+        "definitionVersion": 1,
+        "x": 27,
+        "y": 31,
+        "width": 1,
+        "height": 1,
+        "rotation": 0,
+        "parameters": {},
+        "binding": null,
+        "activation": null,
+        "track": []
+      },
+      {
+        "id": "rest-18",
+        "kind": "checkpoint",
+        "definitionVersion": 1,
+        "x": 6,
+        "y": 17,
+        "width": 1,
+        "height": 1,
+        "rotation": 0,
+        "parameters": {},
+        "binding": null,
+        "activation": null,
+        "track": []
+      },
+      {
+        "id": "spawn",
+        "kind": "playerSpawn",
+        "definitionVersion": 1,
+        "x": 3,
+        "y": 59,
+        "width": 1,
+        "height": 1,
+        "rotation": 0,
+        "parameters": {},
+        "binding": null,
+        "activation": null,
+        "track": []
+      },
+      {
+        "id": "exit",
+        "kind": "goal",
+        "definitionVersion": 1,
+        "x": 22,
+        "y": 5,
+        "width": 1,
+        "height": 1,
+        "rotation": 0,
+        "parameters": {},
+        "binding": null,
+        "activation": null,
+        "track": []
+      },
+      {
+        "id": "crossing",
+        "kind": "foldingBridge",
+        "definitionVersion": 1,
+        "x": 10,
+        "y": 38,
+        "width": 6,
+        "height": 1,
+        "rotation": 0,
+        "parameters": {
+          "foldDirection": "right",
+          "target": 650,
+          "tolerance": 100,
+          "dwellMs": 500
+        },
+        "binding": "ch-tiltX",
+        "activation": {
+          "x": 7,
+          "y": 36,
+          "width": 3,
+          "height": 2
+        },
+        "track": []
+      },
+      {
+        "id": "high-crossing",
+        "kind": "prismBridge",
+        "definitionVersion": 2,
+        "x": 14,
+        "y": 12,
+        "width": 6,
+        "height": 3,
+        "rotation": 0,
+        "parameters": {
+          "target": -250,
+          "tolerance": 120,
+          "dwellMs": 700
+        },
+        "binding": "ch-relativeRotation",
+        "activation": {
+          "x": 11,
+          "y": 12,
+          "width": 3,
+          "height": 2
+        },
+        "track": []
+      },
+      {
+        "id": "loose-rock",
+        "kind": "rockfall",
+        "definitionVersion": 1,
+        "x": 16,
+        "y": 43,
+        "width": 3,
+        "height": 12,
+        "rotation": 0,
+        "parameters": {
+          "warningMs": 1800,
+          "periodMs": 8000,
+          "speed": 240
+        },
+        "binding": null,
+        "activation": null,
+        "track": []
+      }
+    ]
+  },
+  "snowline": {
+    "bounds": [
+      0,
+      0,
+      1024,
+      2176
+    ],
+    "decks": [
+      {
+        "left": 672,
+        "right": 768,
+        "y": 192,
+        "kind": "solid"
+      },
+      {
+        "left": 768,
+        "right": 864,
+        "y": 256,
+        "kind": "oneWay"
+      },
+      {
+        "left": 864,
+        "right": 960,
+        "y": 320,
+        "kind": "oneWay"
+      },
+      {
+        "left": 768,
+        "right": 864,
+        "y": 384,
+        "kind": "oneWay"
+      },
+      {
+        "left": 320,
+        "right": 448,
+        "y": 448,
+        "kind": "solid"
+      },
+      {
+        "left": 640,
+        "right": 768,
+        "y": 448,
+        "kind": "solid"
+      },
+      {
+        "left": 256,
+        "right": 352,
+        "y": 512,
+        "kind": "oneWay"
+      },
+      {
+        "left": 160,
+        "right": 288,
+        "y": 576,
+        "kind": "solid"
+      },
+      {
+        "left": 256,
+        "right": 352,
+        "y": 640,
+        "kind": "oneWay"
+      },
+      {
+        "left": 352,
+        "right": 448,
+        "y": 704,
+        "kind": "oneWay"
+      },
+      {
+        "left": 448,
+        "right": 544,
+        "y": 768,
+        "kind": "oneWay"
+      },
+      {
+        "left": 800,
+        "right": 896,
+        "y": 800,
+        "kind": "solid"
+      },
+      {
+        "left": 544,
+        "right": 640,
+        "y": 832,
+        "kind": "oneWay"
+      },
+      {
+        "left": 640,
+        "right": 736,
+        "y": 896,
+        "kind": "oneWay"
+      },
+      {
+        "left": 736,
+        "right": 832,
+        "y": 960,
+        "kind": "oneWay"
+      },
+      {
+        "left": 832,
+        "right": 960,
+        "y": 1024,
+        "kind": "solid"
+      },
+      {
+        "left": 736,
+        "right": 832,
+        "y": 1088,
+        "kind": "oneWay"
+      },
+      {
+        "left": 640,
+        "right": 736,
+        "y": 1152,
+        "kind": "oneWay"
+      },
+      {
+        "left": 224,
+        "right": 320,
+        "y": 1216,
+        "kind": "solid"
+      },
+      {
+        "left": 512,
+        "right": 640,
+        "y": 1216,
+        "kind": "solid"
+      },
+      {
+        "left": 96,
+        "right": 224,
+        "y": 1280,
+        "kind": "solid"
+      },
+      {
+        "left": 224,
+        "right": 320,
+        "y": 1344,
+        "kind": "oneWay"
+      },
+      {
+        "left": 320,
+        "right": 416,
+        "y": 1408,
+        "kind": "oneWay"
+      },
+      {
+        "left": 416,
+        "right": 512,
+        "y": 1472,
+        "kind": "oneWay"
+      },
+      {
+        "left": 608,
+        "right": 704,
+        "y": 1600,
+        "kind": "oneWay"
+      },
+      {
+        "left": 704,
+        "right": 864,
+        "y": 1664,
+        "kind": "oneWay"
+      },
+      {
+        "left": 608,
+        "right": 704,
+        "y": 1728,
+        "kind": "oneWay"
+      },
+      {
+        "left": 512,
+        "right": 608,
+        "y": 1792,
+        "kind": "oneWay"
+      },
+      {
+        "left": 416,
+        "right": 512,
+        "y": 1856,
+        "kind": "oneWay"
+      },
+      {
+        "left": 96,
+        "right": 224,
+        "y": 1920,
+        "kind": "solid"
+      },
+      {
+        "left": 224,
+        "right": 256,
+        "y": 1920,
+        "kind": "oneWay"
+      },
+      {
+        "left": 320,
+        "right": 416,
+        "y": 1920,
+        "kind": "oneWay"
+      }
+    ],
+    "anchors": [
+      {
+        "id": "rest-60",
+        "kind": "checkpoint",
+        "definitionVersion": 1,
+        "x": 4,
+        "y": 59,
+        "width": 1,
+        "height": 1,
+        "rotation": 0,
+        "parameters": {},
+        "binding": null,
+        "activation": null,
+        "track": []
+      },
+      {
+        "id": "rest-40",
+        "kind": "checkpoint",
+        "definitionVersion": 1,
+        "x": 4,
+        "y": 39,
+        "width": 1,
+        "height": 1,
+        "rotation": 0,
+        "parameters": {},
+        "binding": null,
+        "activation": null,
+        "track": []
+      },
+      {
+        "id": "rest-32",
+        "kind": "checkpoint",
+        "definitionVersion": 1,
+        "x": 27,
+        "y": 31,
+        "width": 1,
+        "height": 1,
+        "rotation": 0,
+        "parameters": {},
+        "binding": null,
+        "activation": null,
+        "track": []
+      },
+      {
+        "id": "rest-18",
+        "kind": "checkpoint",
+        "definitionVersion": 1,
+        "x": 6,
+        "y": 17,
+        "width": 1,
+        "height": 1,
+        "rotation": 0,
+        "parameters": {},
+        "binding": null,
+        "activation": null,
+        "track": []
+      },
+      {
+        "id": "spawn",
+        "kind": "playerSpawn",
+        "definitionVersion": 1,
+        "x": 3,
+        "y": 59,
+        "width": 1,
+        "height": 1,
+        "rotation": 0,
+        "parameters": {},
+        "binding": null,
+        "activation": null,
+        "track": []
+      },
+      {
+        "id": "exit",
+        "kind": "goal",
+        "definitionVersion": 1,
+        "x": 22,
+        "y": 5,
+        "width": 1,
+        "height": 1,
+        "rotation": 0,
+        "parameters": {},
+        "binding": null,
+        "activation": null,
+        "track": []
+      },
+      {
+        "id": "crossing",
+        "kind": "prismBridge",
+        "definitionVersion": 2,
+        "x": 10,
+        "y": 36,
+        "width": 6,
+        "height": 3,
+        "rotation": 0,
+        "parameters": {
+          "target": -250,
+          "tolerance": 120,
+          "dwellMs": 700
+        },
+        "binding": "ch-relativeRotation",
+        "activation": {
+          "x": 7,
+          "y": 36,
+          "width": 3,
+          "height": 2
+        },
+        "track": []
+      },
+      {
+        "id": "high-crossing",
+        "kind": "foldingBridge",
+        "definitionVersion": 1,
+        "x": 14,
+        "y": 14,
+        "width": 6,
+        "height": 1,
+        "rotation": 0,
+        "parameters": {
+          "foldDirection": "right",
+          "target": 650,
+          "tolerance": 100,
+          "dwellMs": 500
+        },
+        "binding": "ch-tiltX",
+        "activation": {
+          "x": 11,
+          "y": 12,
+          "width": 3,
+          "height": 2
+        },
+        "track": []
+      },
+      {
+        "id": "ice-fall",
+        "kind": "rockfall",
+        "definitionVersion": 1,
+        "x": 23,
+        "y": 25,
+        "width": 3,
+        "height": 10,
+        "rotation": 0,
+        "parameters": {
+          "warningMs": 1800,
+          "periodMs": 8000,
+          "speed": 240
+        },
+        "binding": null,
+        "activation": null,
+        "track": []
+      }
+    ]
+  },
+  "upper": {
+    "bounds": [
+      0,
+      0,
+      1024,
+      2176
+    ],
+    "decks": [
+      {
+        "left": 672,
+        "right": 768,
+        "y": 192,
+        "kind": "solid"
+      },
+      {
+        "left": 768,
+        "right": 864,
+        "y": 256,
+        "kind": "oneWay"
+      },
+      {
+        "left": 864,
+        "right": 960,
+        "y": 320,
+        "kind": "oneWay"
+      },
+      {
+        "left": 768,
+        "right": 864,
+        "y": 384,
+        "kind": "oneWay"
+      },
+      {
+        "left": 320,
+        "right": 448,
+        "y": 448,
+        "kind": "solid"
+      },
+      {
+        "left": 640,
+        "right": 768,
+        "y": 448,
+        "kind": "solid"
+      },
+      {
+        "left": 256,
+        "right": 352,
+        "y": 512,
+        "kind": "oneWay"
+      },
+      {
+        "left": 128,
+        "right": 192,
+        "y": 576,
+        "kind": "solid"
+      },
+      {
+        "left": 544,
+        "right": 640,
+        "y": 832,
+        "kind": "oneWay"
+      },
+      {
+        "left": 640,
+        "right": 736,
+        "y": 896,
+        "kind": "oneWay"
+      },
+      {
+        "left": 736,
+        "right": 832,
+        "y": 960,
+        "kind": "oneWay"
+      },
+      {
+        "left": 832,
+        "right": 960,
+        "y": 1024,
+        "kind": "solid"
+      },
+      {
+        "left": 736,
+        "right": 832,
+        "y": 1088,
+        "kind": "oneWay"
+      },
+      {
+        "left": 640,
+        "right": 736,
+        "y": 1152,
+        "kind": "oneWay"
+      },
+      {
+        "left": 224,
+        "right": 320,
+        "y": 1216,
+        "kind": "solid"
+      },
+      {
+        "left": 512,
+        "right": 640,
+        "y": 1216,
+        "kind": "solid"
+      },
+      {
+        "left": 96,
+        "right": 224,
+        "y": 1280,
+        "kind": "solid"
+      },
+      {
+        "left": 224,
+        "right": 320,
+        "y": 1344,
+        "kind": "oneWay"
+      },
+      {
+        "left": 480,
+        "right": 576,
+        "y": 1376,
+        "kind": "solid"
+      },
+      {
+        "left": 320,
+        "right": 416,
+        "y": 1408,
+        "kind": "oneWay"
+      },
+      {
+        "left": 416,
+        "right": 512,
+        "y": 1472,
+        "kind": "oneWay"
+      },
+      {
+        "left": 608,
+        "right": 704,
+        "y": 1600,
+        "kind": "oneWay"
+      },
+      {
+        "left": 704,
+        "right": 864,
+        "y": 1664,
+        "kind": "oneWay"
+      },
+      {
+        "left": 608,
+        "right": 704,
+        "y": 1728,
+        "kind": "oneWay"
+      },
+      {
+        "left": 512,
+        "right": 608,
+        "y": 1792,
+        "kind": "oneWay"
+      },
+      {
+        "left": 416,
+        "right": 512,
+        "y": 1856,
+        "kind": "oneWay"
+      },
+      {
+        "left": 96,
+        "right": 224,
+        "y": 1920,
+        "kind": "solid"
+      },
+      {
+        "left": 224,
+        "right": 256,
+        "y": 1920,
+        "kind": "oneWay"
+      },
+      {
+        "left": 320,
+        "right": 416,
+        "y": 1920,
+        "kind": "oneWay"
+      }
+    ],
+    "anchors": [
+      {
+        "id": "rest-60",
+        "kind": "checkpoint",
+        "definitionVersion": 1,
+        "x": 4,
+        "y": 59,
+        "width": 1,
+        "height": 1,
+        "rotation": 0,
+        "parameters": {},
+        "binding": null,
+        "activation": null,
+        "track": []
+      },
+      {
+        "id": "rest-40",
+        "kind": "checkpoint",
+        "definitionVersion": 1,
+        "x": 4,
+        "y": 39,
+        "width": 1,
+        "height": 1,
+        "rotation": 0,
+        "parameters": {},
+        "binding": null,
+        "activation": null,
+        "track": []
+      },
+      {
+        "id": "rest-32",
+        "kind": "checkpoint",
+        "definitionVersion": 1,
+        "x": 27,
+        "y": 31,
+        "width": 1,
+        "height": 1,
+        "rotation": 0,
+        "parameters": {},
+        "binding": null,
+        "activation": null,
+        "track": []
+      },
+      {
+        "id": "wind-slope",
+        "kind": "slope",
+        "definitionVersion": 1,
+        "x": 6,
+        "y": 18,
+        "width": 12,
+        "height": 8,
+        "rotation": 0,
+        "parameters": {
+          "risesRight": false
+        },
+        "binding": null,
+        "activation": null,
+        "track": []
+      },
+      {
+        "id": "rest-18",
+        "kind": "checkpoint",
+        "definitionVersion": 1,
+        "x": 5,
+        "y": 17,
+        "width": 1,
+        "height": 1,
+        "rotation": 0,
+        "parameters": {},
+        "binding": null,
+        "activation": null,
+        "track": []
+      },
+      {
+        "id": "spawn",
+        "kind": "playerSpawn",
+        "definitionVersion": 1,
+        "x": 3,
+        "y": 59,
+        "width": 1,
+        "height": 1,
+        "rotation": 0,
+        "parameters": {},
+        "binding": null,
+        "activation": null,
+        "track": []
+      },
+      {
+        "id": "exit",
+        "kind": "goal",
+        "definitionVersion": 1,
+        "x": 22,
+        "y": 5,
+        "width": 1,
+        "height": 1,
+        "rotation": 0,
+        "parameters": {},
+        "binding": null,
+        "activation": null,
+        "track": []
+      },
+      {
+        "id": "crossing",
+        "kind": "prismBridge",
+        "definitionVersion": 2,
+        "x": 10,
+        "y": 36,
+        "width": 6,
+        "height": 3,
+        "rotation": 0,
+        "parameters": {
+          "target": -250,
+          "tolerance": 120,
+          "dwellMs": 700
+        },
+        "binding": "ch-relativeRotation",
+        "activation": {
+          "x": 7,
+          "y": 36,
+          "width": 3,
+          "height": 2
+        },
+        "track": []
+      },
+      {
+        "id": "high-crossing",
+        "kind": "foldingBridge",
+        "definitionVersion": 1,
+        "x": 14,
+        "y": 14,
+        "width": 6,
+        "height": 1,
+        "rotation": 0,
+        "parameters": {
+          "foldDirection": "right",
+          "target": 650,
+          "tolerance": 100,
+          "dwellMs": 500
+        },
+        "binding": "ch-tiltX",
+        "activation": {
+          "x": 11,
+          "y": 12,
+          "width": 3,
+          "height": 2
+        },
+        "track": []
+      },
+      {
+        "id": "snow-chute",
+        "kind": "avalanche",
+        "definitionVersion": 1,
+        "x": 16,
+        "y": 43,
+        "width": 4,
+        "height": 12,
+        "rotation": 0,
+        "parameters": {
+          "warningMs": 2800,
+          "periodMs": 14000,
+          "speed": 160
+        },
+        "binding": null,
+        "activation": null,
+        "track": []
+      }
+    ]
+  }
+}

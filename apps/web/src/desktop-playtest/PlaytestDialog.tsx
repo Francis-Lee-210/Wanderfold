@@ -32,7 +32,7 @@ export default function PlaytestDialog({ document: level, onClose }: { document:
   return createPortal(<dialog ref={dialog} className="desktop-playtest-dialog" aria-labelledby="desktop-playtest-title" onCancel={event => { event.preventDefault(); session?.command({ type: 'pause', paused: true }) }}>
     <header className="desktop-playtest-header"><div><span className="desktop-playtest-eyebrow">DESKTOP PLAYTEST · CURRENT DRAFT</span><h2 id="desktop-playtest-title">{level.title}</h2></div><button onClick={onClose}>Return to editor ↗</button></header>
     {session ? <PlaytestRun level={level} session={session} /> : <div className="desktop-playtest-loading" role={error ? 'alert' : 'status'}><p>{error || 'Preparing your stage…'}</p>{error && <button onClick={() => { setError(''); setRetry(value => value + 1) }}>Retry loading</button>}</div>}
-    <footer className="desktop-playtest-footer">A / D or ← / → move · Space jumps · R restarts · Escape pauses · E focuses sensor controls</footer>
+    <footer className="desktop-playtest-footer">A / D or ← / → move · Space jumps{level.entities.some(e => e.kind === 'climbWall') && ' · W / S or ↑ / ↓ climb'} · R restarts · Escape pauses · E focuses sensor controls</footer>
   </dialog>, document.body)
 }
 
@@ -115,10 +115,10 @@ function PlaytestRun({ level, session }: { level: LevelDocumentV2; session: Desk
     <div className="desktop-playtest-body">
       <section className="desktop-playtest-stage">
         <div className="desktop-playtest-runbar"><span role="status">{state.phase === 'completed' ? 'Light restored' : state.station ? 'Isolated sensor preview' : paused ? 'Paused' : state.phase === 'respawning' ? 'Returning to your checkpoint…' : 'Playing'} · Attempt {state.attempts} · {state.elapsedSeconds.toFixed(1)} s</span><div><button disabled={!!state.station || state.phase === 'completed'} onClick={() => send({ type: 'pause', paused: !state.paused }, state.paused)}>{paused ? 'Resume' : 'Pause'}</button><button onClick={() => send({ type: 'restart' }, true)}>Restart</button></div></div>
-        <div className="desktop-playtest-scene"><canvas ref={canvas} tabIndex={0} aria-label="Playable level. A or D to move, Space to jump." onPointerDown={() => canvas.current?.focus()} />
+        <div className="desktop-playtest-scene"><canvas ref={canvas} tabIndex={0} aria-label={level.entities.some(e => e.kind === 'climbWall') ? 'Playable level. A or D to move, Space to jump. W or S to climb an alpine wall.' : 'Playable level. A or D to move, Space to jump.'} onPointerDown={() => canvas.current?.focus()} />
           {(paused || state.phase === 'completed') && <div className="desktop-playtest-overlay"><div><h3>{state.phase === 'completed' ? 'Light restored' : 'Paused'}</h3><p>{state.phase === 'completed' ? `${state.attempts} attempt${state.attempts === 1 ? '' : 's'} · ${state.deaths} deaths · ${state.elapsedSeconds.toFixed(1)} seconds` : 'Continue when you are ready.'}</p><button className="primary-button" onClick={() => send(state.phase === 'completed' ? { type: 'restart' } : { type: 'pause', paused: false }, true)}>{state.phase === 'completed' ? 'Play again' : 'Continue'}</button></div></div>}
         </div>
-        <div className="desktop-playtest-caption"><span>Playing the draft as it was when you opened this player.</span><span>{state.checkpoints.length} checkpoint{state.checkpoints.length === 1 ? '' : 's'} reached</span></div>
+        <div className="desktop-playtest-caption"><span>{state.alpine?.ropeTaut ? 'Rope holding · Up to regain the wall' : state.alpine?.climbing ? 'Climbing · short sound sets the nearest piton' : state.alpine?.storm ? state.alpine.resisting ? 'Voice steady · walk uphill on the snow slope' : 'On the slope · sustain sound to resist downhill wind' : 'Playing the draft as it was when you opened this player.'}</span><span>{state.checkpoints.length} checkpoint{state.checkpoints.length === 1 ? '' : 's'} reached</span></div>
       </section>
       <aside ref={controls} tabIndex={-1} className="desktop-playtest-controls" aria-label="Author sensor controls">
         <h3>{activeEntity ? `Preview · ${COMPONENTS[activeEntity.kind].label}` : 'Author sensor controls'}</h3>

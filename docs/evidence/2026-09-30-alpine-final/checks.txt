@@ -1,0 +1,444 @@
+[focused_capture]
+Scope: current evidence pass
+Command: SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter ALPINE_CAPTURE_DIR=/tmp/alpine-accepted-captures SWAYBOUND_SENSOR_CAPTURE=/tmp/alpine-accepted-captures bash scripts/flutter-tool.sh test --no-pub test/alpine test/campaign/alpine_campaign_test.dart test/campaign/campaign_widget_test.dart test/campaign/campaign_layout_test.dart
+Result: 42 passed
+
+00:00 +0: loading <repository>/apps/mobile/test/alpine/art_lifecycle_test.dart
+00:00 +0: <repository>/apps/mobile/test/alpine/alpine_mechanics_test.dart: snowballs warn, fall as a compact round body, then leave a clear interval
+00:00 +1: <repository>/apps/mobile/test/alpine/landscape_cache_test.dart: whole-painting source rows stay bounded while scrolling and resizing
+00:00 +2: <repository>/apps/mobile/test/alpine/landscape_cache_test.dart: whole-painting source rows stay bounded while scrolling and resizing
+00:00 +3: <repository>/apps/mobile/test/alpine/landscape_cache_test.dart: whole-painting source rows stay bounded while scrolling and resizing
+00:00 +4: <repository>/apps/mobile/test/alpine/landscape_cache_test.dart: whole-painting source rows stay bounded while scrolling and resizing
+00:00 +5: <repository>/apps/mobile/test/alpine/landscape_cache_test.dart: whole-painting source rows stay bounded while scrolling and resizing
+00:00 +6: <repository>/apps/mobile/test/alpine/landscape_cache_test.dart: whole-painting source rows stay bounded while scrolling and resizing
+00:00 +7: <repository>/apps/mobile/test/alpine/landscape_cache_test.dart: whole-painting source rows stay bounded while scrolling and resizing
+00:00 +8: <repository>/apps/mobile/test/alpine/landscape_cache_test.dart: whole-painting source rows stay bounded while scrolling and resizing
+00:00 +9: <repository>/apps/mobile/test/alpine/landscape_cache_test.dart: whole-painting source rows stay bounded while scrolling and resizing
+00:00 +10: <repository>/apps/mobile/test/alpine/landscape_cache_test.dart: whole-painting source rows stay bounded while scrolling and resizing
+00:00 +11: <repository>/apps/mobile/test/alpine/landscape_cache_test.dart: whole-painting source rows stay bounded while scrolling and resizing
+00:00 +12: <repository>/apps/mobile/test/alpine/landscape_cache_test.dart: whole-painting source rows stay bounded while scrolling and resizing
+00:00 +13: <repository>/apps/mobile/test/alpine/landscape_cache_test.dart: whole-painting source rows stay bounded while scrolling and resizing
+00:00 +14: <repository>/apps/mobile/test/alpine/landscape_cache_test.dart: whole-painting source rows stay bounded while scrolling and resizing
+00:00 +15: <repository>/apps/mobile/test/alpine/landscape_cache_test.dart: whole-painting source rows stay bounded while scrolling and resizing
+00:00 +16: <repository>/apps/mobile/test/alpine/landscape_cache_test.dart: whole-painting source rows stay bounded while scrolling and resizing
+00:00 +17: <repository>/apps/mobile/test/alpine/landscape_cache_test.dart: whole-painting source rows stay bounded while scrolling and resizing
+00:00 +18: <repository>/apps/mobile/test/alpine/landscape_cache_test.dart: whole-painting source rows stay bounded while scrolling and resizing
+00:00 +19: <repository>/apps/mobile/test/alpine/art_lifecycle_test.dart: region changes release old art; same-region initialization reuses it
+00:01 +20: <repository>/apps/mobile/test/alpine/alpine_page_test.dart: shared menus and climb controls remain usable at Size(844.0, 390.0)
+00:01 +21: <repository>/apps/mobile/test/alpine/alpine_page_test.dart: shared menus and climb controls remain usable at Size(844.0, 390.0)
+00:01 +22: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:01 +23: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:01 +24: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:01 +25: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:02 +26: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:02 +27: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:02 +28: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:03 +29: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:03 +30: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:04 +31: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:04 +32: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:05 +33: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:05 +34: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:05 +35: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:05 +36: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:05 +37: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:05 +38: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:06 +39: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:06 +40: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:06 +41: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:14 +42: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: (tearDownAll)
+00:14 +42: All tests passed!
+
+[final_menu_capture]
+Scope: current evidence pass after the bounded art-load capture hook
+Command: SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter SWAYBOUND_SENSOR_CAPTURE=/tmp/alpine-accepted-captures bash scripts/flutter-tool.sh test --no-pub test/campaign/campaign_widget_test.dart
+Result: 5 passed
+
+00:00 +0: loading <repository>/apps/mobile/test/campaign/campaign_widget_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: normal home opens chapter five, its guide and the full campaign menu
+00:01 +1: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:02 +2: all chapter tabs and independent experiments are reachable in a fresh journey
+00:02 +3: renumbered chapter two cards, guides and games share a title without changing map identity
+00:03 +4: small landscape supports briefing, explicit reset cancellation and visible save failure
+00:03 +5: (tearDownAll)
+00:03 +5: All tests passed!
+
+[analysis]
+Scope: current evidence pass
+Command: SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze --no-pub
+Result: No issues found
+
+Analyzing mobile...
+No issues found! (ran in 1.0s)
+
+[asset_consistency]
+Scope: current evidence pass
+Command: SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh npm run check:alpine
+Result: passed
+
+> @journalocracy/root@0.0.0 check:alpine
+> npm run build --workspace @journalocracy/contracts && node scripts/alpine/build-art.mjs --check && node scripts/alpine/build-level.mjs --check && python3 scripts/alpine/build-audio.py --check
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+apps/mobile/assets/art/alpine/: 96 masters / 91 frames
+apps/web/public/art/alpine/: 17 masters / 65 frames
+Checked 105 alpine masters and 91 source frames; only current assets and composition inputs are retained.
+Checked six bounded alpine regions and Chapter 5-2.
+Checked original alpine ambience.
+
+[legacy]
+Scope: current evidence pass
+Command: python3 scripts/glowworm/verify-legacy.py
+Result: passed
+
+PASS: 128 immutable hashes; 13 P1 images; 19 previous campaign entries and 4 chapter labels unchanged; Chapter 5 contains 5-1 and 5-2.
+
+[full_mobile]
+Scope: preceding implementation pass, before final painter ordering and capture-only test changes; affected scenes and menus were subsequently rechecked
+Command: SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub
+Result: 878 passed, 1 existing skip
+
+00:53 +877 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: small landscape supports briefing, explicit reset cancellation and visible save failure
+00:53 +878 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: (tearDownAll)
+00:53 +878 ~1: All tests passed!
+
+[root_check]
+Scope: preceding final implementation pass; runtime source unchanged since
+Command: SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh npm run check
+Result: 185 Web, 8 API, 47 contracts tests; lint, types, generated assets and builds passed
+
+> @journalocracy/root@0.0.0 check
+> npm run check:art && npm run check:alpine && npm run lint && npm run typecheck && npm run test && npm run build
+
+
+> @journalocracy/root@0.0.0 check:art
+> node scripts/generate-paper-art.mjs --check && node scripts/generate-brand.mjs --check
+
+Verified 78 shared sprites, 82 files; pack SHA-256 a8734d091c92ef77fa1044135859457ad4c2470f4ed3a96fc89c54e74a6d94cf
+Verified 35 brand files; selected light-cradle.
+
+> @journalocracy/root@0.0.0 check:alpine
+> npm run build --workspace @journalocracy/contracts && node scripts/alpine/build-art.mjs --check && node scripts/alpine/build-level.mjs --check && python3 scripts/alpine/build-audio.py --check
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+apps/mobile/assets/art/alpine/: 96 masters / 91 frames
+apps/web/public/art/alpine/: 17 masters / 65 frames
+Checked 105 alpine masters and 91 source frames; only current assets and composition inputs are retained.
+Checked six bounded alpine regions and Chapter 5-2.
+Checked original alpine ambience.
+
+> @journalocracy/root@0.0.0 lint
+> npm run lint --workspaces --if-present
+
+
+> @journalocracy/web@0.0.0 lint
+> eslint .
+
+
+> @journalocracy/api@0.0.0 lint
+> eslint .
+
+
+> @journalocracy/root@0.0.0 typecheck
+> npm run typecheck --workspaces --if-present
+
+
+> @journalocracy/web@0.0.0 pretypecheck
+> npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/web@0.0.0 typecheck
+> tsc -b --pretty false
+
+
+> @journalocracy/api@0.0.0 pretypecheck
+> npm run prepare:source
+
+
+> @journalocracy/api@0.0.0 prepare:source
+> npm run db:generate && npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/api@0.0.0 db:generate
+> prisma generate
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+
+✔ Generated Prisma Client (7.10.0) to ./src/generated/prisma in 60ms
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/api@0.0.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> @journalocracy/contracts@0.0.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> @journalocracy/root@0.0.0 test
+> npm run test --workspaces --if-present
+
+
+> @journalocracy/web@0.0.0 pretest
+> npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/web@0.0.0 test
+> vitest run
+
+
+ RUN  v4.1.11 <repository>/apps/web
+
+
+ Test Files  24 passed (24)
+      Tests  185 passed (185)
+   Start at  21:34:07
+   Duration  5.43s (transform 2.50s, setup 2.05s, import 3.86s, tests 8.77s, environment 14.70s)
+
+
+> @journalocracy/api@0.0.0 pretest
+> npm run prepare:source
+
+
+> @journalocracy/api@0.0.0 prepare:source
+> npm run db:generate && npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/api@0.0.0 db:generate
+> prisma generate
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+
+✔ Generated Prisma Client (7.10.0) to ./src/generated/prisma in 58ms
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/api@0.0.0 test
+> vitest run
+
+
+ RUN  v4.1.11 <repository>/apps/api
+
+
+ Test Files  6 passed (6)
+      Tests  8 passed (8)
+   Start at  21:34:14
+   Duration  268ms (transform 171ms, setup 0ms, import 314ms, tests 110ms, environment 0ms)
+
+
+> @journalocracy/contracts@0.0.0 test
+> npm run build && node --test test/*.test.mjs && node scripts/generate-v2-fixtures.mjs --check && node scripts/generate-public-play-fixtures.mjs --check
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+✔ alpine fixture roundtrips, every theme is explicit and legacy hashes stay unchanged (56.290625ms)
+✔ all alpine controls reject out-of-range authored parameters (75.513667ms)
+✔ compass bridge is additive, canonical, and requires explicit runtime support (31.259ms)
+✔ compass authors choose cardinals and bounded forgiving holds, reserving the whole disc (49.744ms)
+✔ folding bridge additive fixture has canonical identity and an explicit runtime gate (42.453875ms)
+✔ both hinge directions reserve the full sweep against terrain, occupants and map edges (87.72325ms)
+✔ folding length, direction, alignment and source reject unsupported values (23.624334ms)
+✔ official regions have explicit bounded parsing without widening public V2 (167.7495ms)
+✔ compiled contracts package can be imported (5.796583ms)
+✔ published cross-client fixtures keep their canonical bytes, hashes and rejection reasons (14.835292ms)
+✔ V1 keeps the historical room dimensions, terrain and playable spawn/goal contract (1.50875ms)
+✔ V1 rejects extensions, unknown fields, missing goals, bounds and ambiguous occupancy (5.258958ms)
+✔ canonical serialization sorts UTF-16 keys recursively and preserves array order (0.233459ms)
+✔ V1 bounds serialized input and rejects non-JSON values before traversing structure (1.891875ms)
+✔ canonical serialization refuses lossy, malformed or non-JSON input (4.398167ms)
+✔ SHA256 is independent of property insertion order and changes with level content (8.349666ms)
+✔ the full catalogue fixture keeps its shared canonical identity (35.738375ms)
+✔ every component has a valid example and a rejected parameter or footprint example (217.23825ms)
+✔ V1 migration preserves the source, tile semantics and directional objects (3.704791ms)
+✔ incomplete drafts remain saveable while playable and runtime gates fail closed (1.983ms)
+✔ tall spikes have a distinct hash and require explicit version support without changing legacy maps (220.292292ms)
+✔ full-circle bridges add version 2 without changing historical snapshot identity (32.2275ms)
+✔ multi-cell occupancy, terrain overlap and blocked rail tracks are validated (6.8745ms)
+✔ quiet crystal is additive and a previous runtime rejects it despite matching rules (5.517916ms)
+✔ links reject cycles, incompatible ports, ambiguous inputs and excessive fan-out (14.556458ms)
+✔ signal evaluation respects dependencies and survives authoring-array reordering (0.859417ms)
+✔ dimension, entity, channel, link, track and byte limits are enforced at boundaries (13.022333ms)
+✔ malformed JSON and references yield issues rather than throwing incidental errors (29.45375ms)
+✔ glowworm additive fixture preserves canonical bytes and rejects invalid parameters (20.557792ms)
+✔ run replay retains its distinct movement and derived-world provenance (1.248875ms)
+✔ shared mobile envelopes and reports keep the same V1/V2 protocol meaning (41.071792ms)
+✔ QR links accept only the Swaybound capability format and cannot redirect API traffic (2.572167ms)
+✔ legacy snapshot envelopes remain valid while tall spikes cannot reuse their content hash (105.357833ms)
+✔ playtest results retain actual input origins while rejecting media, unknown fields and invalid bounds (1.211666ms)
+✔ download verifies exact document hash, metadata, support and expiry before exposing a playable snapshot (48.694875ms)
+✔ public V1/V2 grants retain a distinct publication identity and canonical completion (57.064292ms)
+✔ public metadata rejects private account information and unapproved/impossible fields (3.21475ms)
+✔ download checks content, channel declarations and runtime support before public play (66.179ms)
+✔ a start acknowledgement cannot replace the chosen version or extend a result lifetime (87.125292ms)
+✔ public completions retain provenance and reject media, mutable ownership and non-claimed receipts (1.987792ms)
+✔ published schemas compile in strict 2020-12 mode and accept their fixtures (414.496792ms)
+✔ published catalogue matches immutable runtime-neutral definitions and stable visual IDs (1.867ms)
+✔ travelling fixture mutations retain explicit cross-client rejection codes (76.766709ms)
+✔ travelling vehicles and prism bridge are additive and require compiled support (22.292333ms)
+✔ new vehicles enforce their channel, size and speed contracts (51.385583ms)
+✔ new tracks are monotonic in either direction and do not change legacy track acceptance (23.226875ms)
+✔ prism bridge reserves three rows and has a fixed permanent-success contract (23.681208ms)
+ℹ tests 47
+ℹ suites 0
+ℹ pass 47
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 677.821958
+V2 generated artifacts match.
+Public play V1/V2 fixtures match their canonical envelopes.
+
+> @journalocracy/root@0.0.0 build
+> npm run build --workspaces --if-present
+
+
+> @journalocracy/web@0.0.0 prebuild
+> npm run build --workspace @journalocracy/contracts && npm run build:desktop-playtest
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/web@0.0.0 build:desktop-playtest
+> bash ../../scripts/build-desktop-playtest.sh
+
+Compiled 11,012,276 input bytes (5,571,372 characters source) to 202,194 characters JavaScript in 1.02 seconds
+
+> @journalocracy/web@0.0.0 build
+> tsc -b && vite build
+
+vite v8.2.2 building client environment for production...
+transforming...
+✓ 114 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.79 kB │ gzip:   0.41 kB
+dist/assets/index-Dl8n3Eq5.css   37.99 kB │ gzip:   8.38 kB
+dist/assets/index-COzP-5h4.js   587.52 kB │ gzip: 162.66 kB
+
+✓ built in 213ms
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+> @journalocracy/api@0.0.0 prebuild
+> npm run prepare:source
+
+
+> @journalocracy/api@0.0.0 prepare:source
+> npm run db:generate && npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/api@0.0.0 db:generate
+> prisma generate
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+
+✔ Generated Prisma Client (7.10.0) to ./src/generated/prisma in 91ms
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/api@0.0.0 build
+> tsc -p tsconfig.build.json
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+[desktop_runtime]
+Scope: preceding implementation pass; shared mechanics unchanged since; later presentation ordering checked by root suite and scene capture
+Command: SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/node-tool.sh npm run test:desktop-playtest --workspace @journalocracy/web
+Result: 36 Dart checks and compiled JavaScript bridge passed
+
+> @journalocracy/web@0.0.0 test:desktop-playtest
+> bash ../../scripts/build-desktop-playtest.sh --test
+
+PASS alpine climb input uses the production simulation and rejects nonfinite intents
+  21 authored maps executed
+PASS every bundled V2 map matches Mobile with identical movement and neutral aboard input for 480 ticks
+PASS cavern live tilt and sound share Mobile state and pause clears both
+PASS checkpoint uses the production mechanism and station transaction
+PASS spikeUp uses the production mechanism and station transaction
+PASS spikeDown uses the production mechanism and station transaction
+PASS spikeLeft uses the production mechanism and station transaction
+PASS spikeRight uses the production mechanism and station transaction
+PASS gate uses the production mechanism and station transaction
+PASS railPlatform uses the production mechanism and station transaction
+PASS windField uses the production mechanism and station transaction
+PASS stabilityBridge uses the production mechanism and station transaction
+PASS resonanceSwitch uses the production mechanism and station transaction
+PASS prismWheel uses the production mechanism and station transaction
+PASS prismBridge uses the production mechanism and station transaction
+PASS compassBeacon uses the production mechanism and station transaction
+PASS compassBridge uses the production mechanism and station transaction
+PASS echoBellows uses the production mechanism and station transaction
+PASS rhythmLock uses the production mechanism and station transaction
+PASS pitchBloom uses the production mechanism and station transaction
+PASS colourLens uses the production mechanism and station transaction
+PASS shadowGate uses the production mechanism and station transaction
+PASS proximityWard uses the production mechanism and station transaction
+PASS ambientBloom uses the production mechanism and station transaction
+PASS pressureLift uses the production mechanism and station transaction
+PASS regionStar uses the production mechanism and station transaction
+PASS quietCrystal uses the production mechanism and station transaction
+PASS foldingBridge uses the production mechanism and station transaction
+PASS batching preserves one jump edge and the fixed-step movement state
+PASS ferryPlatform accepts live aboard controls and clears them on leaving or pausing
+PASS tiltElevator accepts live aboard controls and clears them on leaving or pausing
+PASS ferry docking holds against a still-held direction until reboarding
+PASS death restores checkpoint, clears equivalent inputs, and retry resets room
+PASS goal completion requires the real landing and freezes the game clock
+PASS station readiness, cancellation, focus pause and disposal preserve ownership
+PASS heading starts opposite its authored target and malformed commands fail
+36 desktop runtime checks passed.
+Compiled 11,012,276 input bytes (5,571,372 characters source) to 202,194 characters JavaScript in 0.61 seconds
+Compiled JavaScript bridge passed: 21 V2 maps, 19 mechanism stations, 2 live vehicles, movement-to-goal, lifecycle, and error boundaries.
+PASS compiled cavern tilt, simultaneous sound, silk clearance, and pause
+PASS four bounded alpine snapshots through compiled JavaScript bridge
+
+[ios_build]
+Scope: preceding final implementation pass; this bundle was installed and launched
+Command: SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
+Result: Built Runner.app (262.7MB)
+
+Building nz.ac.auckland.cs734.swaybound for device (ios-profile)...
+Running Xcode build...
+Xcode build done.                                           22.8s
+✓ Built build/ios/iphoneos/Runner.app (262.7MB)

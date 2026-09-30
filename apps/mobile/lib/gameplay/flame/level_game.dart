@@ -17,6 +17,7 @@ import '../world/level_checkpoint.dart';
 import 'level_paper_scene.dart';
 import '../glowworm/gouache_assets.dart';
 import '../glowworm/gouache_scene.dart';
+import '../alpine/alpine_scene.dart';
 
 class LevelGame extends FlameGame {
   LevelGame({
@@ -28,6 +29,7 @@ class LevelGame extends FlameGame {
   }) : document = document,
        documentV2 = null,
        worldInputProvider = null,
+       climbInputProvider = null,
        runReplay = null,
        onReplayInput = null,
        simulation = LevelSimulation(geometry: LevelGeometry.fromV1(document)),
@@ -41,6 +43,7 @@ class LevelGame extends FlameGame {
     required this.inputProvider,
     required this.onInputClear,
     required this.worldInputProvider,
+    this.climbInputProvider,
     this.runReplay,
     this.onReplayInput,
     this.onCompleted,
@@ -75,6 +78,7 @@ class LevelGame extends FlameGame {
   final LevelDocumentV2? documentV2;
   final WorldInputFrame Function(int tick)? worldInputProvider;
   final RunReplay? runReplay;
+  final double Function()? climbInputProvider;
   final ValueChanged<RunReplayFrame>? onReplayInput;
   bool get replayEnded =>
       runReplay != null &&
@@ -105,8 +109,13 @@ class LevelGame extends FlameGame {
   @override
   FutureOr<void> onLoad() async {
     await super.onLoad();
-    if (documentV2?.assetPackId == 'glowworm-gouache-v1') {
-      final assets = await GouacheAssets.load();
+    if (documentV2?.assetPackId == 'glowworm-gouache-v1' ||
+        documentV2?.assetPackId == 'alpine-gouache-v1') {
+      final assets = await GouacheAssets.load(
+        root: documentV2!.assetPackId == 'alpine-gouache-v1'
+            ? 'assets/art/alpine'
+            : 'assets/art/glowworm',
+      );
       if (_removed) {
         assets.dispose();
       } else {
@@ -143,6 +152,14 @@ class LevelGame extends FlameGame {
   @override
   void render(Canvas canvas) {
     if (_gouache case final assets?) {
+      if (documentV2!.assetPackId == 'alpine-gouache-v1') {
+        AlpineScene(
+          assets: assets,
+          world: simulation,
+          reducedMotion: reducedMotion,
+        ).paint(canvas, Size(canvasSize.x, canvasSize.y));
+        return;
+      }
       GouacheScene(
         assets: assets,
         world: simulation,
@@ -194,6 +211,7 @@ class LevelGame extends FlameGame {
         final stationCue = simulation.nearbyStations.join('\u0000');
         final events = simulation.step(
           replay?.movement ?? _pending,
+          climbIntent: climbInputProvider?.call() ?? 0,
           worldInput:
               replay?.world ?? worldInputProvider?.call(simulation.ticks + 1),
         );

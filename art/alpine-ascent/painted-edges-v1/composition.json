@@ -1,0 +1,1235 @@
+{
+  "foothills": {
+    "materials": [
+      "stage-rain-quiet-buttress-v1",
+      "stage-rain-buttress-0-v2",
+      "stage-rain-buttress-1-v2",
+      "stage-rain-buttress-2-v2"
+    ],
+    "shapeOnly": "art/alpine-ascent/painted-edges-v1/contours/rain-registered.png",
+    "paintedEdges": [
+      {
+        "id": "rain-left-0",
+        "source": "rain-left-0",
+        "rect": [
+          0,
+          0,
+          352,
+          384
+        ],
+        "nativeSize": [
+          1201,
+          1310
+        ],
+        "nativePixelsPerWorldUnit": [
+          3.4119318181818183,
+          3.4114583333333335
+        ],
+        "lateralTranslation": -10.661115736885904,
+        "macroContourDeviationRange": [
+          -15.897641132389708,
+          19.38218151540383
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "rain-left-1",
+        "source": "rain-left-1",
+        "rect": [
+          136,
+          352,
+          424,
+          384
+        ],
+        "nativeSize": [
+          1318,
+          1193
+        ],
+        "nativePixelsPerWorldUnit": [
+          3.108490566037736,
+          3.1067708333333335
+        ],
+        "lateralTranslation": -21.685209408194254,
+        "macroContourDeviationRange": [
+          -41.558421851289836,
+          65.31579059180578
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "rain-left-2",
+        "source": "rain-left-2",
+        "rect": [
+          280,
+          704,
+          280,
+          384
+        ],
+        "nativeSize": [
+          1071,
+          1469
+        ],
+        "nativePixelsPerWorldUnit": [
+          3.825,
+          3.8255208333333335
+        ],
+        "lateralTranslation": -0.6601307189542354,
+        "macroContourDeviationRange": [
+          -30.901627450980413,
+          48.836267973856195
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "rain-left-3",
+        "source": "rain-left-3-v2",
+        "rect": [
+          240,
+          1056,
+          312,
+          384
+        ],
+        "nativeSize": [
+          1131,
+          1391
+        ],
+        "nativePixelsPerWorldUnit": [
+          3.625,
+          3.6223958333333335
+        ],
+        "lateralTranslation": -19.068965517241395,
+        "macroContourDeviationRange": [
+          -25.942862068965525,
+          42.59803448275861
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "rain-left-4",
+        "source": "rain-left-4",
+        "rect": [
+          248,
+          1408,
+          272,
+          384
+        ],
+        "nativeSize": [
+          1055,
+          1490
+        ],
+        "nativePixelsPerWorldUnit": [
+          3.8786764705882355,
+          3.8802083333333335
+        ],
+        "lateralTranslation": -3.34472511848341,
+        "macroContourDeviationRange": [
+          -13.014218009478668,
+          15.248691943127966
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "rain-left-5",
+        "source": "rain-left-5",
+        "rect": [
+          336,
+          1760,
+          240,
+          416
+        ],
+        "nativeSize": [
+          953,
+          1651
+        ],
+        "nativePixelsPerWorldUnit": [
+          3.970833333333333,
+          3.96875
+        ],
+        "lateralTranslation": -1.4935456453305278,
+        "macroContourDeviationRange": [
+          -9.715951731374616,
+          36.781058761804815
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "rain-right-0",
+        "source": "rain-right-0",
+        "rect": [
+          552,
+          0,
+          440,
+          384
+        ],
+        "nativeSize": [
+          1342,
+          1172
+        ],
+        "nativePixelsPerWorldUnit": [
+          3.05,
+          3.0520833333333335
+        ],
+        "lateralTranslation": 0.9672131147540881,
+        "macroContourDeviationRange": [
+          -82.05431147540983,
+          58.257163934426245
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "rain-right-1",
+        "source": "rain-right-1",
+        "rect": [
+          528,
+          352,
+          312,
+          384
+        ],
+        "nativeSize": [
+          1131,
+          1391
+        ],
+        "nativePixelsPerWorldUnit": [
+          3.625,
+          3.6223958333333335
+        ],
+        "lateralTranslation": -0.17241379310344485,
+        "macroContourDeviationRange": [
+          -16.505413793103443,
+          51.712310344827586
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "rain-right-2",
+        "source": "rain-right-2",
+        "rect": [
+          512,
+          704,
+          312,
+          384
+        ],
+        "nativeSize": [
+          1131,
+          1391
+        ],
+        "nativePixelsPerWorldUnit": [
+          3.625,
+          3.6223958333333335
+        ],
+        "lateralTranslation": 2.1379310344827474,
+        "macroContourDeviationRange": [
+          -28.401965517241365,
+          39.58620689655174
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "rain-right-3",
+        "source": "rain-right-3-v2",
+        "rect": [
+          424,
+          1056,
+          352,
+          384
+        ],
+        "nativeSize": [
+          1201,
+          1310
+        ],
+        "nativePixelsPerWorldUnit": [
+          3.4119318181818183,
+          3.4114583333333335
+        ],
+        "lateralTranslation": 3.213988343047447,
+        "macroContourDeviationRange": [
+          -14.440410491257275,
+          40.72850374687761
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "rain-right-4",
+        "source": "rain-right-4",
+        "rect": [
+          488,
+          1408,
+          272,
+          384
+        ],
+        "nativeSize": [
+          1055,
+          1490
+        ],
+        "nativePixelsPerWorldUnit": [
+          3.8786764705882355,
+          3.8802083333333335
+        ],
+        "lateralTranslation": -0.7864312796208566,
+        "macroContourDeviationRange": [
+          -26.50456398104265,
+          52.09987677725118
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "rain-right-5",
+        "source": "rain-right-5",
+        "rect": [
+          456,
+          1760,
+          248,
+          416
+        ],
+        "nativeSize": [
+          968,
+          1624
+        ],
+        "nativePixelsPerWorldUnit": [
+          3.903225806451613,
+          3.9038461538461537
+        ],
+        "lateralTranslation": -13.01410743801653,
+        "macroContourDeviationRange": [
+          -22.61399173553719,
+          31.245512396694217
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      }
+    ],
+    "newInteriorVariants": [
+      "rain-face-0",
+      "rain-face-1",
+      "rain-face-2"
+    ],
+    "registration": "single affine placement for each complete patch; original natural alpha; minimum-error rock seam; no scanline warping or rim clipping",
+    "sourcePixelsPerWorldUnit": "3.77-4.11 (local rock faces); see per-edge native density",
+    "outputPixelsPerWorldUnit": 3,
+    "superResolution": false
+  },
+  "snowline": {
+    "materials": [
+      "stage-snow-quiet-buttress-v1",
+      "stage-snow-buttress-0-v2",
+      "stage-snow-buttress-1-v2",
+      "stage-snow-buttress-2-v2"
+    ],
+    "shapeOnly": "art/alpine-ascent/painted-edges-v1/contours/snow-registered.png",
+    "paintedEdges": [
+      {
+        "id": "snow-left-0",
+        "source": "snow-left-0",
+        "rect": [
+          0,
+          0,
+          352,
+          384
+        ],
+        "nativeSize": [
+          1201,
+          1310
+        ],
+        "nativePixelsPerWorldUnit": [
+          3.4119318181818183,
+          3.4114583333333335
+        ],
+        "lateralTranslation": -17.064890091590343,
+        "macroContourDeviationRange": [
+          -17.941826810990847,
+          12.004884263114064
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "snow-left-1",
+        "source": "snow-left-1",
+        "rect": [
+          144,
+          352,
+          416,
+          384
+        ],
+        "nativeSize": [
+          1305,
+          1205
+        ],
+        "nativePixelsPerWorldUnit": [
+          3.137019230769231,
+          3.1380208333333335
+        ],
+        "lateralTranslation": -7.339796934865888,
+        "macroContourDeviationRange": [
+          -53.26020306513411,
+          25.490321839080423
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "snow-left-2",
+        "source": "snow-left-2",
+        "rect": [
+          280,
+          704,
+          288,
+          384
+        ],
+        "nativeSize": [
+          1086,
+          1448
+        ],
+        "nativePixelsPerWorldUnit": [
+          3.7708333333333335,
+          3.7708333333333335
+        ],
+        "lateralTranslation": 2.037165745856356,
+        "macroContourDeviationRange": [
+          -54.389248618784535,
+          29.505779005524857
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "snow-left-3",
+        "source": "snow-left-3",
+        "rect": [
+          248,
+          1056,
+          312,
+          384
+        ],
+        "nativeSize": [
+          1131,
+          1391
+        ],
+        "nativePixelsPerWorldUnit": [
+          3.625,
+          3.6223958333333335
+        ],
+        "lateralTranslation": -19.758620689655174,
+        "macroContourDeviationRange": [
+          -26.333,
+          135.78127586206898
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "snow-left-4",
+        "source": "snow-left-4",
+        "rect": [
+          256,
+          1408,
+          264,
+          384
+        ],
+        "nativeSize": [
+          1040,
+          1512
+        ],
+        "nativePixelsPerWorldUnit": [
+          3.9393939393939394,
+          3.9375
+        ],
+        "lateralTranslation": -3.461538461538481,
+        "macroContourDeviationRange": [
+          -13.346153846153811,
+          18.0
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "snow-left-5",
+        "source": "snow-left-5",
+        "rect": [
+          344,
+          1760,
+          232,
+          416
+        ],
+        "nativeSize": [
+          937,
+          1678
+        ],
+        "nativePixelsPerWorldUnit": [
+          4.038793103448276,
+          4.033653846153846
+        ],
+        "lateralTranslation": -1.9786776947705391,
+        "macroContourDeviationRange": [
+          -21.493018143009607,
+          21.454642475987185
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "snow-right-0",
+        "source": "snow-right-0",
+        "rect": [
+          544,
+          0,
+          448,
+          384
+        ],
+        "nativeSize": [
+          1355,
+          1161
+        ],
+        "nativePixelsPerWorldUnit": [
+          3.0245535714285716,
+          3.0234375
+        ],
+        "lateralTranslation": -3.253295202952046,
+        "macroContourDeviationRange": [
+          -80.57933579335793,
+          33.785398523985265
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "snow-right-1",
+        "source": "snow-right-1",
+        "rect": [
+          520,
+          352,
+          320,
+          384
+        ],
+        "nativeSize": [
+          1145,
+          1374
+        ],
+        "nativePixelsPerWorldUnit": [
+          3.578125,
+          3.578125
+        ],
+        "lateralTranslation": -7.022956331877722,
+        "macroContourDeviationRange": [
+          -32.31441048034935,
+          64.95308733624454
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "snow-right-2",
+        "source": "snow-right-2",
+        "rect": [
+          504,
+          704,
+          320,
+          384
+        ],
+        "nativeSize": [
+          1145,
+          1374
+        ],
+        "nativePixelsPerWorldUnit": [
+          3.578125,
+          3.578125
+        ],
+        "lateralTranslation": -4.572052401746731,
+        "macroContourDeviationRange": [
+          -37.898441048034925,
+          37.19213973799127
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "snow-right-3",
+        "source": "snow-right-3",
+        "rect": [
+          424,
+          1056,
+          352,
+          384
+        ],
+        "nativeSize": [
+          1201,
+          1310
+        ],
+        "nativePixelsPerWorldUnit": [
+          3.4119318181818183,
+          3.4114583333333335
+        ],
+        "lateralTranslation": -6.483819317235657,
+        "macroContourDeviationRange": [
+          -38.54121565362196,
+          42.17824063280601
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "snow-right-4",
+        "source": "snow-right-4",
+        "rect": [
+          488,
+          1408,
+          272,
+          384
+        ],
+        "nativeSize": [
+          1055,
+          1490
+        ],
+        "nativePixelsPerWorldUnit": [
+          3.8786764705882355,
+          3.8802083333333335
+        ],
+        "lateralTranslation": 4.01327014218009,
+        "macroContourDeviationRange": [
+          -45.92481990521327,
+          51.060014218009485
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "snow-right-5",
+        "source": "snow-right-5",
+        "rect": [
+          456,
+          1760,
+          248,
+          416
+        ],
+        "nativeSize": [
+          968,
+          1624
+        ],
+        "nativePixelsPerWorldUnit": [
+          3.903225806451613,
+          3.9038461538461537
+        ],
+        "lateralTranslation": -5.630520661157021,
+        "macroContourDeviationRange": [
+          -32.388429752066116,
+          26.49002479338843
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      }
+    ],
+    "newInteriorVariants": [
+      "snow-face-0",
+      "snow-face-1",
+      "snow-face-2"
+    ],
+    "registration": "single affine placement for each complete patch; original natural alpha; minimum-error rock seam; no scanline warping or rim clipping",
+    "sourcePixelsPerWorldUnit": "3.77-4.11 (local rock faces); see per-edge native density",
+    "outputPixelsPerWorldUnit": 3,
+    "superResolution": false
+  },
+  "upper": {
+    "materials": [
+      "stage-snow-quiet-buttress-v1",
+      "stage-snow-buttress-0-v2",
+      "stage-snow-buttress-1-v2",
+      "stage-snow-buttress-2-v2",
+      "stage-snow-slope-v2"
+    ],
+    "shapeOnly": "art/alpine-ascent/painted-edges-v1/contours/upper-registered.png",
+    "paintedEdges": [
+      {
+        "id": "upper-left-0",
+        "source": "upper-left-0",
+        "rect": [
+          0,
+          0,
+          368,
+          384
+        ],
+        "nativeSize": [
+          1227,
+          1281
+        ],
+        "nativePixelsPerWorldUnit": [
+          3.3342391304347827,
+          3.3359375
+        ],
+        "lateralTranslation": -12.113617766911148,
+        "macroContourDeviationRange": [
+          -14.140660961695204,
+          13.810920945395253
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "upper-left-1",
+        "source": "upper-left-1",
+        "rect": [
+          152,
+          352,
+          368,
+          384
+        ],
+        "nativeSize": [
+          1227,
+          1281
+        ],
+        "nativePixelsPerWorldUnit": [
+          3.3342391304347827,
+          3.3359375
+        ],
+        "lateralTranslation": -7.132844335778316,
+        "macroContourDeviationRange": [
+          -34.02167155664225,
+          22.98158842705783
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "upper-left-2",
+        "source": "upper-left-2",
+        "rect": [
+          312,
+          704,
+          304,
+          384
+        ],
+        "nativeSize": [
+          1116,
+          1409
+        ],
+        "nativePixelsPerWorldUnit": [
+          3.6710526315789473,
+          3.6692708333333335
+        ],
+        "lateralTranslation": 6.634408602150529,
+        "macroContourDeviationRange": [
+          -36.250562724014316,
+          7.738351254480278
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "upper-left-3",
+        "source": "upper-left-3",
+        "rect": [
+          256,
+          1056,
+          312,
+          384
+        ],
+        "nativeSize": [
+          1131,
+          1391
+        ],
+        "nativePixelsPerWorldUnit": [
+          3.625,
+          3.6223958333333335
+        ],
+        "lateralTranslation": -7.850241379310347,
+        "macroContourDeviationRange": [
+          -59.3684827586207,
+          41.103448275862064
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "upper-left-4",
+        "source": "upper-left-4",
+        "rect": [
+          256,
+          1408,
+          272,
+          384
+        ],
+        "nativeSize": [
+          1055,
+          1490
+        ],
+        "nativePixelsPerWorldUnit": [
+          3.8786764705882355,
+          3.8802083333333335
+        ],
+        "lateralTranslation": 1.9731611374407407,
+        "macroContourDeviationRange": [
+          -25.64490047393363,
+          16.37535545023698
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "upper-left-5",
+        "source": "upper-left-5",
+        "rect": [
+          352,
+          1760,
+          200,
+          416
+        ],
+        "nativeSize": [
+          870,
+          1808
+        ],
+        "nativePixelsPerWorldUnit": [
+          4.35,
+          4.346153846153846
+        ],
+        "lateralTranslation": 6.540563218390815,
+        "macroContourDeviationRange": [
+          -9.563551724137938,
+          11.103114942528734
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "upper-right-0",
+        "source": "upper-right-0",
+        "rect": [
+          520,
+          0,
+          456,
+          384
+        ],
+        "nativeSize": [
+          1367,
+          1150
+        ],
+        "nativePixelsPerWorldUnit": [
+          2.9978070175438596,
+          2.9947916666666665
+        ],
+        "lateralTranslation": -9.739730065837591,
+        "macroContourDeviationRange": [
+          -45.32830212143381,
+          93.90197512801754
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "upper-right-1",
+        "source": "upper-right-1",
+        "rect": [
+          496,
+          352,
+          328,
+          384
+        ],
+        "nativeSize": [
+          1159,
+          1357
+        ],
+        "nativePixelsPerWorldUnit": [
+          3.533536585365854,
+          3.5338541666666665
+        ],
+        "lateralTranslation": -0.8861544434857649,
+        "macroContourDeviationRange": [
+          -29.568593615185506,
+          50.14926660914581
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "upper-right-2",
+        "source": "upper-right-2",
+        "rect": [
+          488,
+          704,
+          320,
+          384
+        ],
+        "nativeSize": [
+          1145,
+          1374
+        ],
+        "nativePixelsPerWorldUnit": [
+          3.578125,
+          3.578125
+        ],
+        "lateralTranslation": 7.240174672489076,
+        "macroContourDeviationRange": [
+          -30.48908296943231,
+          24.21509606986899
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "upper-right-3",
+        "source": "upper-right-3",
+        "rect": [
+          392,
+          1056,
+          368,
+          384
+        ],
+        "nativeSize": [
+          1227,
+          1281
+        ],
+        "nativePixelsPerWorldUnit": [
+          3.3342391304347827,
+          3.3359375
+        ],
+        "lateralTranslation": -9.062754686226555,
+        "macroContourDeviationRange": [
+          -42.44383944580278,
+          41.84400244498775
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "upper-right-4",
+        "source": "upper-right-4",
+        "rect": [
+          472,
+          1408,
+          264,
+          384
+        ],
+        "nativeSize": [
+          1040,
+          1512
+        ],
+        "nativePixelsPerWorldUnit": [
+          3.9393939393939394,
+          3.9375
+        ],
+        "lateralTranslation": -2.597769230769231,
+        "macroContourDeviationRange": [
+          -28.13846153846154,
+          36.21092307692308
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "upper-right-5",
+        "source": "upper-right-5",
+        "rect": [
+          456,
+          1760,
+          232,
+          416
+        ],
+        "nativeSize": [
+          936,
+          1680
+        ],
+        "nativePixelsPerWorldUnit": [
+          4.0344827586206895,
+          4.038461538461538
+        ],
+        "lateralTranslation": -5.7606837606837615,
+        "macroContourDeviationRange": [
+          -13.974358974358964,
+          20.264957264957268
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      }
+    ],
+    "newInteriorVariants": [
+      "snow-face-0",
+      "snow-face-1",
+      "snow-face-2"
+    ],
+    "registration": "single affine placement for each complete patch; original natural alpha; minimum-error rock seam; no scanline warping or rim clipping",
+    "sourcePixelsPerWorldUnit": "3.77-4.11 (local rock faces); see per-edge native density",
+    "outputPixelsPerWorldUnit": 3,
+    "superResolution": false
+  },
+  "cliff": {
+    "materials": [
+      "stage-snow-quiet-buttress-v1",
+      "stage-snow-buttress-0-v2",
+      "stage-snow-buttress-1-v2",
+      "stage-snow-buttress-2-v2"
+    ],
+    "shapeOnly": "art/alpine-ascent/painted-edges-v1/contours/cliff-registered.png",
+    "paintedEdges": [
+      {
+        "id": "cliff-left-0",
+        "source": "cliff-left-0",
+        "rect": [
+          168,
+          0,
+          200,
+          384
+        ],
+        "nativeSize": [
+          905,
+          1738
+        ],
+        "nativePixelsPerWorldUnit": [
+          4.525,
+          4.526041666666667
+        ],
+        "lateralTranslation": 21.863386740331492,
+        "macroContourDeviationRange": [
+          -26.074839779005515,
+          6.711198895027636
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "cliff-left-1",
+        "source": "cliff-left-1",
+        "rect": [
+          176,
+          352,
+          192,
+          384
+        ],
+        "nativeSize": [
+          887,
+          1774
+        ],
+        "nativePixelsPerWorldUnit": [
+          4.619791666666667,
+          4.619791666666667
+        ],
+        "lateralTranslation": 5.291995490417122,
+        "macroContourDeviationRange": [
+          -17.069480270574957,
+          28.811015783540043
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "cliff-left-2",
+        "source": "cliff-left-2",
+        "rect": [
+          184,
+          704,
+          184,
+          384
+        ],
+        "nativeSize": [
+          869,
+          1810
+        ],
+        "nativePixelsPerWorldUnit": [
+          4.7228260869565215,
+          4.713541666666667
+        ],
+        "lateralTranslation": 6.366654775604161,
+        "macroContourDeviationRange": [
+          -20.551208285385513,
+          32.12543153049481
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "cliff-left-3",
+        "source": "cliff-left-3",
+        "rect": [
+          184,
+          1056,
+          192,
+          384
+        ],
+        "nativeSize": [
+          887,
+          1774
+        ],
+        "nativePixelsPerWorldUnit": [
+          4.619791666666667,
+          4.619791666666667
+        ],
+        "lateralTranslation": 0.794395715896286,
+        "macroContourDeviationRange": [
+          -13.987180383314552,
+          25.247736189402474
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "cliff-left-4",
+        "source": "cliff-left-4",
+        "rect": [
+          184,
+          1408,
+          192,
+          384
+        ],
+        "nativeSize": [
+          887,
+          1774
+        ],
+        "nativePixelsPerWorldUnit": [
+          4.619791666666667,
+          4.619791666666667
+        ],
+        "lateralTranslation": 5.907553551296502,
+        "macroContourDeviationRange": [
+          -18.92333709131904,
+          28.71547801578356
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "cliff-left-5",
+        "source": "cliff-left-5",
+        "rect": [
+          184,
+          1760,
+          192,
+          416
+        ],
+        "nativeSize": [
+          852,
+          1846
+        ],
+        "nativePixelsPerWorldUnit": [
+          4.4375,
+          4.4375
+        ],
+        "lateralTranslation": 5.089535211267616,
+        "macroContourDeviationRange": [
+          -11.672028169014084,
+          21.398394366197167
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "cliff-right-0",
+        "source": "cliff-right-0",
+        "rect": [
+          376,
+          0,
+          192,
+          384
+        ],
+        "nativeSize": [
+          887,
+          1774
+        ],
+        "nativePixelsPerWorldUnit": [
+          4.619791666666667,
+          4.619791666666667
+        ],
+        "lateralTranslation": 0.9939447576099241,
+        "macroContourDeviationRange": [
+          -12.498599774520862,
+          17.437138669673054
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "cliff-right-1",
+        "source": "cliff-right-1",
+        "rect": [
+          376,
+          352,
+          192,
+          384
+        ],
+        "nativeSize": [
+          887,
+          1774
+        ],
+        "nativePixelsPerWorldUnit": [
+          4.619791666666667,
+          4.619791666666667
+        ],
+        "lateralTranslation": -2.313416009019164,
+        "macroContourDeviationRange": [
+          -8.554678692220975,
+          12.229279594137537
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "cliff-right-2",
+        "source": "cliff-right-2",
+        "rect": [
+          376,
+          704,
+          184,
+          384
+        ],
+        "nativeSize": [
+          868,
+          1811
+        ],
+        "nativePixelsPerWorldUnit": [
+          4.717391304347826,
+          4.716145833333333
+        ],
+        "lateralTranslation": -4.3652580645161265,
+        "macroContourDeviationRange": [
+          -9.929672811059909,
+          12.626728110599078
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "cliff-right-3",
+        "source": "cliff-right-3",
+        "rect": [
+          376,
+          1056,
+          192,
+          384
+        ],
+        "nativeSize": [
+          887,
+          1774
+        ],
+        "nativePixelsPerWorldUnit": [
+          4.619791666666667,
+          4.619791666666667
+        ],
+        "lateralTranslation": -2.456595264937995,
+        "macroContourDeviationRange": [
+          -10.917700112739574,
+          11.424319052987599
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "cliff-right-4",
+        "source": "cliff-right-4",
+        "rect": [
+          376,
+          1408,
+          192,
+          384
+        ],
+        "nativeSize": [
+          887,
+          1774
+        ],
+        "nativePixelsPerWorldUnit": [
+          4.619791666666667,
+          4.619791666666667
+        ],
+        "lateralTranslation": -2.3262356257046264,
+        "macroContourDeviationRange": [
+          -9.438138669673052,
+          12.143179255918831
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      },
+      {
+        "id": "cliff-right-5",
+        "source": "cliff-right-5",
+        "rect": [
+          376,
+          1760,
+          176,
+          416
+        ],
+        "nativeSize": [
+          816,
+          1928
+        ],
+        "nativePixelsPerWorldUnit": [
+          4.636363636363637,
+          4.634615384615385
+        ],
+        "lateralTranslation": 3.058490196078427,
+        "macroContourDeviationRange": [
+          -12.215686274509803,
+          10.216019607843144
+        ],
+        "registration": "single affine placement; original painted alpha retained"
+      }
+    ],
+    "newInteriorVariants": [
+      "snow-face-0",
+      "snow-face-1",
+      "snow-face-2"
+    ],
+    "registration": "single affine placement for each complete patch; original natural alpha; minimum-error rock seam; no scanline warping or rim clipping",
+    "sourcePixelsPerWorldUnit": "3.77-4.11 (local rock faces); see per-edge native density",
+    "outputPixelsPerWorldUnit": 3,
+    "superResolution": false
+  }
+}

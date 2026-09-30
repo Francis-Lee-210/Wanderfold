@@ -1,0 +1,2345 @@
+{
+  "schemaVersion": 1,
+  "id": "alpine-gouache-v1",
+  "files": {
+    "rain-mountains-v1": {
+      "file": "rain-mountains-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "8d314189fe658a360750002d0c9db81f40e69a532873548b2acac46669a91f18"
+    },
+    "snow-mountains-v1": {
+      "file": "snow-mountains-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "299f0593247168aa013f12993397b0186ff383c7749be4bed1693135c4dca789"
+    },
+    "alpine-rock-fill-v1": {
+      "file": "alpine-rock-fill-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "17803fc9b47767526c2b2a4018e32e2eb98b8cf8920c4f6ce8bde461a10a2c3a"
+    },
+    "rain-surfaces-v1": {
+      "file": "rain-surfaces-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "620f454edcc8f064a45a00f02a4edaaebcf6b441cb2410374305901badbb583f"
+    },
+    "snow-surfaces-v1": {
+      "file": "snow-surfaces-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "1e0bbb3e240a9f22439d172e19edc637b0fd16030ea120380a6d9dadfa271318"
+    },
+    "camp-plate-v1": {
+      "file": "camp-plate-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "fdd7e296f6980726cbff4b4c13dedd62b7c511546fedb4e2aaea72f9f455679a"
+    },
+    "summit-plate-v1": {
+      "file": "summit-plate-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "c8024d7e750189d910707462fbeaee3c11d21eca641be76eac3d85536fa07afa"
+    },
+    "summit-traveller-v1": {
+      "file": "summit-traveller-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "2e25a74333428cfeed05d86a448ce4e52059d144957463bf090ba528c45cd08c"
+    },
+    "summit-daylight-v2": {
+      "file": "summit-daylight-v2.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "60650dd8802e5bd316e06cd9f3a81ffbe0ea243a3ab8ab69216a94ace529d755"
+    },
+    "alpine-hazard-rock-v1": {
+      "file": "alpine-hazard-rock-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "d6e5c847992c699ae3498560fd0130ec9a371cf7b2612e5c242c3d9d57c0e8b3"
+    },
+    "traveller-storm-birds-v1": {
+      "file": "traveller-storm-birds-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "a1770bf133f9b92010d5a6ecda65df39d6e5ee43ceb70886a7e32bf953bfb39d"
+    },
+    "summit-sky-v1": {
+      "file": "summit-sky-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "f3523c54b3851cc3240582b89652c49bf9758f7c8b9a7101086241fed39e8fda"
+    },
+    "traveller-ground-v3": {
+      "file": "traveller-ground-v3.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "b1a0c32fd1e037217458c7f8516cd1720f5996aca795e1a0f171c340d8394784"
+    },
+    "camp-npc-v3": {
+      "file": "camp-npc-v3.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "ee5554fc80fa4b74bc315b1c1dcc70c439fb118a07da17e315c0a639af760566"
+    },
+    "camp-hospitality-v4": {
+      "file": "camp-hospitality-v4.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "b15a0a07860ff1dcf7e614c8c6bdb7daaa7a83c7e0d048ec8bc53315546f9880"
+    },
+    "snow-slope-v1": {
+      "file": "snow-slope-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "2bb56e85b3735d5fe016214c29d21a831f5a1e0d2d30318ecdb889ed3a6f22f5"
+    },
+    "alpine-props-v2": {
+      "file": "alpine-props-v2.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "8d12d7ca30dd39dba78e3d57740d96737517d0eb5ea742bca928c7691f032555"
+    },
+    "rain-props-v2": {
+      "file": "rain-props-v2.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "ca12979208d6e89ff364d356f336a8c19de80f1a3cd0da14f174f7e8d12efd2e"
+    },
+    "alpine-footholds-v2": {
+      "file": "alpine-footholds-v2.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "0628150747ba54ea0298c9102f65c434af30d748ef1bbbbc0c12c1e39c259c88"
+    },
+    "alpine-boardwalk-v1": {
+      "file": "alpine-boardwalk-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "08adce0c312197fb7752c3d566f8155a6e1204ab82017d21d74d353b3d58384b"
+    },
+    "alpine-loose-rocks-v2": {
+      "file": "alpine-loose-rocks-v2.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "124abb823b0a2ae93f2576366689f3c1df3a26be61a6e4ccd6fd9a27cfe42947"
+    },
+    "alpine-crumble-frames-v1": {
+      "file": "alpine-crumble-frames-v1.png",
+      "width": 1086,
+      "height": 1448,
+      "sha256": "2244a982419097ae38b3abec09b991ddccbd7f4c2fe713a1cd9c659dcde33a5e"
+    },
+    "stage-painted-rain-v1-preview": {
+      "file": "stage-painted-rain-v1-preview.png",
+      "width": 512,
+      "height": 1088,
+      "sha256": "0031ed305d7133658fbb0dcba2d6e425e90b8ab4a03ce3549b5287bf2a3edeb5"
+    },
+    "stage-painted-rain-v1-row-00": {
+      "file": "stage-painted-rain-v1-row-00.png",
+      "width": 3072,
+      "height": 385,
+      "sha256": "d644bf37b10ef1f679ebbc965d0a0a7ef290eb2bed89b953bc767c8d514d15bd",
+      "deferred": true
+    },
+    "stage-painted-rain-v1-row-01": {
+      "file": "stage-painted-rain-v1-row-01.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "672f838b3d2e2832d65f6961b541666f562d57bd9fef1e318a252a7e74567c3b",
+      "deferred": true
+    },
+    "stage-painted-rain-v1-row-02": {
+      "file": "stage-painted-rain-v1-row-02.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "7ded4fa730279d2aea3cb04ee50f49e654a8c344b068252079e912679288ce5e",
+      "deferred": true
+    },
+    "stage-painted-rain-v1-row-03": {
+      "file": "stage-painted-rain-v1-row-03.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "d7a8e781d988a7c6f64d71b0ffc75eaec6cb77b9dee5a9d0e8efe6335537cdf1",
+      "deferred": true
+    },
+    "stage-painted-rain-v1-row-04": {
+      "file": "stage-painted-rain-v1-row-04.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "a8ccb866c0d02cc64dad757f21dc50692ee781cc2f405803e6524e8f3c837442",
+      "deferred": true
+    },
+    "stage-painted-rain-v1-row-05": {
+      "file": "stage-painted-rain-v1-row-05.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "a9a55ab699cb162a8cebb4263d3b256a8eaf847ae2ec831e8e7d20de2de6a4ad",
+      "deferred": true
+    },
+    "stage-painted-rain-v1-row-06": {
+      "file": "stage-painted-rain-v1-row-06.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "10f399511e07bf79bfd1dda40a6c9be02ef2adbb897d9cea15bbe444791776f6",
+      "deferred": true
+    },
+    "stage-painted-rain-v1-row-07": {
+      "file": "stage-painted-rain-v1-row-07.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "affa8faf83feeed68eb3ff5b63aac724e0c8ba9cbc081597fa1a50784bfa4398",
+      "deferred": true
+    },
+    "stage-painted-rain-v1-row-08": {
+      "file": "stage-painted-rain-v1-row-08.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "f5a9b4225c9b8aeaab77403ca32bbd7d4858bceca40ccc92b4d8d31cf15c72f9",
+      "deferred": true
+    },
+    "stage-painted-rain-v1-row-09": {
+      "file": "stage-painted-rain-v1-row-09.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "a782a19986d3a63083928f32399ad528c0787f69854fca63481905dc3ab07702",
+      "deferred": true
+    },
+    "stage-painted-rain-v1-row-10": {
+      "file": "stage-painted-rain-v1-row-10.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "48a6f2521ec41e12a9c1296ed5c65d9367d2ea4c865b70937cad8dea76ff667b",
+      "deferred": true
+    },
+    "stage-painted-rain-v1-row-11": {
+      "file": "stage-painted-rain-v1-row-11.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "d92dd2e92750d7a642eb6cbbef3a967dea0d2d6b498d4f733d1bd43e956c3734",
+      "deferred": true
+    },
+    "stage-painted-rain-v1-row-12": {
+      "file": "stage-painted-rain-v1-row-12.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "72cf84448a8df5525fc290193724ec74da75e69f374500c6a502f7a0d06cbf4f",
+      "deferred": true
+    },
+    "stage-painted-rain-v1-row-13": {
+      "file": "stage-painted-rain-v1-row-13.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "b81577b92812f1df652e31fd8413c2e48399deaf55a195b68d195c4abf5567a1",
+      "deferred": true
+    },
+    "stage-painted-rain-v1-row-14": {
+      "file": "stage-painted-rain-v1-row-14.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "b1b6b5e2c90ac2c44f433afbf816fada6b45ce401322d9de68de43a1c5ee449c",
+      "deferred": true
+    },
+    "stage-painted-rain-v1-row-15": {
+      "file": "stage-painted-rain-v1-row-15.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "77d5588d7282c38f598335254486a9fb1b4f73a86cd71af4ae9152d57f7c1bb4",
+      "deferred": true
+    },
+    "stage-painted-rain-v1-row-16": {
+      "file": "stage-painted-rain-v1-row-16.png",
+      "width": 3072,
+      "height": 385,
+      "sha256": "19fb6252b726b510ad5e8b6841b8c6a231ee6c216520188e96b74a084d10bce8",
+      "deferred": true
+    },
+    "stage-painted-snow-v1-preview": {
+      "file": "stage-painted-snow-v1-preview.png",
+      "width": 512,
+      "height": 1088,
+      "sha256": "6d032b422c202f3656aa91937226777fe0c65c97a8e7064c6530fc2fc9fadcd3"
+    },
+    "stage-painted-snow-v1-row-00": {
+      "file": "stage-painted-snow-v1-row-00.png",
+      "width": 3072,
+      "height": 385,
+      "sha256": "5bc975443a3c794971683dedbbee187a982f6caf7449a97899efcfdf3a215bed",
+      "deferred": true
+    },
+    "stage-painted-snow-v1-row-01": {
+      "file": "stage-painted-snow-v1-row-01.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "b5088c5a2075e7d85ca79166587a741e421da41f7ed7e1f48b0892df6850a9ee",
+      "deferred": true
+    },
+    "stage-painted-snow-v1-row-02": {
+      "file": "stage-painted-snow-v1-row-02.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "f857e677597637653986d13d49bde562e10a2d2768c9221f57373909e2035d33",
+      "deferred": true
+    },
+    "stage-painted-snow-v1-row-03": {
+      "file": "stage-painted-snow-v1-row-03.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "b5f7af73494c8a1ba14ad9ade1201d428b0e9a9713c40f5253aeb53a19eead97",
+      "deferred": true
+    },
+    "stage-painted-snow-v1-row-04": {
+      "file": "stage-painted-snow-v1-row-04.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "0f66167ba88bc086c89c06f07e520477fcdaf06c59e81da746fee162b1fa4375",
+      "deferred": true
+    },
+    "stage-painted-snow-v1-row-05": {
+      "file": "stage-painted-snow-v1-row-05.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "c9ab9a1c6ee46b3c158b30c0d4bec7ce8c18ecb865caa06cc1b04d28a86e8921",
+      "deferred": true
+    },
+    "stage-painted-snow-v1-row-06": {
+      "file": "stage-painted-snow-v1-row-06.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "d68de70ab057fbb03235c21d7604b069c7a9f1fc2e7c7aef2627c770d5510e7e",
+      "deferred": true
+    },
+    "stage-painted-snow-v1-row-07": {
+      "file": "stage-painted-snow-v1-row-07.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "a8e77a1fe1ca855de5eb4797918019ee583d4d3418608c8d35a832b70d052638",
+      "deferred": true
+    },
+    "stage-painted-snow-v1-row-08": {
+      "file": "stage-painted-snow-v1-row-08.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "674238009b71ac1003f90a973f41f71447386fb255f7dd730a3f7cf1344f3888",
+      "deferred": true
+    },
+    "stage-painted-snow-v1-row-09": {
+      "file": "stage-painted-snow-v1-row-09.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "216be6a0fc7393a7ab216e07470491359585fc01ce5b183b9d65a9511563d526",
+      "deferred": true
+    },
+    "stage-painted-snow-v1-row-10": {
+      "file": "stage-painted-snow-v1-row-10.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "fb4b25463890bbc9eb48782653c2f76b47d7323f85e511c233236842302bc8e7",
+      "deferred": true
+    },
+    "stage-painted-snow-v1-row-11": {
+      "file": "stage-painted-snow-v1-row-11.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "8c95bd413c8a26fc19acc7c32449c83d067bb7c7dc9794df592df75ee65c969f",
+      "deferred": true
+    },
+    "stage-painted-snow-v1-row-12": {
+      "file": "stage-painted-snow-v1-row-12.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "fba55f7b406b3e0b27dd93b01ac80532c277129abaa556e45476c1d316163ef7",
+      "deferred": true
+    },
+    "stage-painted-snow-v1-row-13": {
+      "file": "stage-painted-snow-v1-row-13.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "753a85f6c6425732d38fa0fa4c7a5fcf68261e8a39def7eef7288d4c179a6872",
+      "deferred": true
+    },
+    "stage-painted-snow-v1-row-14": {
+      "file": "stage-painted-snow-v1-row-14.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "f319118c85b318e76e2ce71be6bdfc17025aa95cf33d91312944871aefd680e2",
+      "deferred": true
+    },
+    "stage-painted-snow-v1-row-15": {
+      "file": "stage-painted-snow-v1-row-15.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "2da5ada9769778c8cef40dd20c803d6477f5a0e4d7319b84847a05771fc6cd44",
+      "deferred": true
+    },
+    "stage-painted-snow-v1-row-16": {
+      "file": "stage-painted-snow-v1-row-16.png",
+      "width": 3072,
+      "height": 385,
+      "sha256": "61e42f65b08c088041f000a8db145d53e37d094731e067e0e262bae468894ad7",
+      "deferred": true
+    },
+    "stage-painted-upper-v1-preview": {
+      "file": "stage-painted-upper-v1-preview.png",
+      "width": 512,
+      "height": 1088,
+      "sha256": "36f5f928009f0ddd6e240be2e0d16265b2195f991dc2055283073f036e668e39"
+    },
+    "stage-painted-upper-v1-row-00": {
+      "file": "stage-painted-upper-v1-row-00.png",
+      "width": 3072,
+      "height": 385,
+      "sha256": "c1579f70e6d5a7894eec8a6295cc1d99fd87dc9458fb779e7f97305df70c923a",
+      "deferred": true
+    },
+    "stage-painted-upper-v1-row-01": {
+      "file": "stage-painted-upper-v1-row-01.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "5d2224a296f7fac086bfcb0fadeb2df88ee594b6d3f80bda4b9929e89798d815",
+      "deferred": true
+    },
+    "stage-painted-upper-v1-row-02": {
+      "file": "stage-painted-upper-v1-row-02.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "ff9acdd056eb81bd30c31433616e62828e976ea46197b335d75360f5518ecab1",
+      "deferred": true
+    },
+    "stage-painted-upper-v1-row-03": {
+      "file": "stage-painted-upper-v1-row-03.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "351f01eb3b3b451346f6a2cec41ea6b9ee467bad2cce91619c2c341533d3c211",
+      "deferred": true
+    },
+    "stage-painted-upper-v1-row-04": {
+      "file": "stage-painted-upper-v1-row-04.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "a5df93aeca9446dde92f4f85c84bfa64c91ef18f4c4aa442a91a68df660d537d",
+      "deferred": true
+    },
+    "stage-painted-upper-v1-row-05": {
+      "file": "stage-painted-upper-v1-row-05.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "b524b563333aec72379f51a6b401dba865305cfd06d44b2c1ad50b81e639bd78",
+      "deferred": true
+    },
+    "stage-painted-upper-v1-row-06": {
+      "file": "stage-painted-upper-v1-row-06.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "7422d2ae6cf871e699c5691f09eb9fade7385c143772088ea0c5a9c081865331",
+      "deferred": true
+    },
+    "stage-painted-upper-v1-row-07": {
+      "file": "stage-painted-upper-v1-row-07.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "66cbe8de3829f928692faa1ab2b8a6d32f588dd5e9dfcaa0582424f8a99ed36c",
+      "deferred": true
+    },
+    "stage-painted-upper-v1-row-08": {
+      "file": "stage-painted-upper-v1-row-08.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "764000db3888198272ab2e3b6d730de3c2f51c5595458733ff4e8320a285c81e",
+      "deferred": true
+    },
+    "stage-painted-upper-v1-row-09": {
+      "file": "stage-painted-upper-v1-row-09.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "62bc926561ab244834862652096b7e71a7ef4eea4b348d89c96ef2336cd6d068",
+      "deferred": true
+    },
+    "stage-painted-upper-v1-row-10": {
+      "file": "stage-painted-upper-v1-row-10.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "5eab820a7d9d0e24e453c84e103eefa31ded417442fffa2bb5f614d4163fb7ee",
+      "deferred": true
+    },
+    "stage-painted-upper-v1-row-11": {
+      "file": "stage-painted-upper-v1-row-11.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "c1159bbf8c5cf5404512066e2a6de95ef287b000bc33a302fa842e5686c1d16b",
+      "deferred": true
+    },
+    "stage-painted-upper-v1-row-12": {
+      "file": "stage-painted-upper-v1-row-12.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "57af487c2bfb02bb9b69dc5cc3be014bb557cfed88d044531606ebd499d25c81",
+      "deferred": true
+    },
+    "stage-painted-upper-v1-row-13": {
+      "file": "stage-painted-upper-v1-row-13.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "c882e7f63c7164fceb9e10e5d9fcd2861f1c9c674fe863b47eedd865e2767dcd",
+      "deferred": true
+    },
+    "stage-painted-upper-v1-row-14": {
+      "file": "stage-painted-upper-v1-row-14.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "69bdadf655b6247ae17648e06d01c0ca0019b4259e5d963a1f4c3b0fd931a24c",
+      "deferred": true
+    },
+    "stage-painted-upper-v1-row-15": {
+      "file": "stage-painted-upper-v1-row-15.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "5ee658e1112bd957223d421e3bb8dd3ca33986d467aebe542cd211da6b1b1880",
+      "deferred": true
+    },
+    "stage-painted-upper-v1-row-16": {
+      "file": "stage-painted-upper-v1-row-16.png",
+      "width": 3072,
+      "height": 385,
+      "sha256": "8935428dda825867fa3f17026535063f5fbf936eb7adda75efe1e38c53ba9c79",
+      "deferred": true
+    },
+    "stage-painted-cliff-v1-preview": {
+      "file": "stage-painted-cliff-v1-preview.png",
+      "width": 512,
+      "height": 1088,
+      "sha256": "95aa24afe89fcdc726705ed7d4e5563230e4ac97d4069099e80edebaae15da30"
+    },
+    "stage-painted-cliff-v1-row-00": {
+      "file": "stage-painted-cliff-v1-row-00.png",
+      "width": 3072,
+      "height": 385,
+      "sha256": "fde13e949d44c781f0b3828c4ac931a379f6d277ff8e1c733065b1440ba54f56",
+      "deferred": true
+    },
+    "stage-painted-cliff-v1-row-01": {
+      "file": "stage-painted-cliff-v1-row-01.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "d67d25c9ee9094161f52713dc851f92e7c2106860ec6700a128f2656ff19ee56",
+      "deferred": true
+    },
+    "stage-painted-cliff-v1-row-02": {
+      "file": "stage-painted-cliff-v1-row-02.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "fec689762bdb2c16604eeef5e91901c5e948ff3bab429f24c13d70e727c359e9",
+      "deferred": true
+    },
+    "stage-painted-cliff-v1-row-03": {
+      "file": "stage-painted-cliff-v1-row-03.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "fb4432a914984ca805b4aa07347ae535b442817ce2638244bb6f3187422851c0",
+      "deferred": true
+    },
+    "stage-painted-cliff-v1-row-04": {
+      "file": "stage-painted-cliff-v1-row-04.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "84fb0d4b24fffd81b4cb9b31a27918fe5a473195139178958ca23a046261c596",
+      "deferred": true
+    },
+    "stage-painted-cliff-v1-row-05": {
+      "file": "stage-painted-cliff-v1-row-05.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "d1f2f9d50d0482e90be6dd86234c7980f5b333785a1cd0089458ef986ba1bc44",
+      "deferred": true
+    },
+    "stage-painted-cliff-v1-row-06": {
+      "file": "stage-painted-cliff-v1-row-06.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "c638a0adc63b4258324fcd18bdb0cf411f4813e0fec08615c9fc3ae45f5d1a88",
+      "deferred": true
+    },
+    "stage-painted-cliff-v1-row-07": {
+      "file": "stage-painted-cliff-v1-row-07.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "f4b08938119a5b574decd9ae6acf5bbc0e464c6ae79ad9849d26eb3b0b1a9e12",
+      "deferred": true
+    },
+    "stage-painted-cliff-v1-row-08": {
+      "file": "stage-painted-cliff-v1-row-08.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "f34dfd6f120655dc2317c1240216e05985f0ad69e24d4f8a6f4eb54fd0bb704a",
+      "deferred": true
+    },
+    "stage-painted-cliff-v1-row-09": {
+      "file": "stage-painted-cliff-v1-row-09.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "42aefb0f6250bfe30e82754e0eddea0f88e75bd4bbd01aa070d73da89757d5e9",
+      "deferred": true
+    },
+    "stage-painted-cliff-v1-row-10": {
+      "file": "stage-painted-cliff-v1-row-10.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "92cf19217c8618a7ce8a8137c725c1978e40754348ea4f129cd641b489dcab33",
+      "deferred": true
+    },
+    "stage-painted-cliff-v1-row-11": {
+      "file": "stage-painted-cliff-v1-row-11.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "6a08afd7d734fd82e5d976b32631a366b14414fbf825ad288a65bd07996a737e",
+      "deferred": true
+    },
+    "stage-painted-cliff-v1-row-12": {
+      "file": "stage-painted-cliff-v1-row-12.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "bc93abf39803947745b8a3d7c7406034280edd53c1409c1c0573f1a6aa687978",
+      "deferred": true
+    },
+    "stage-painted-cliff-v1-row-13": {
+      "file": "stage-painted-cliff-v1-row-13.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "d29747fb1c4a5f2d3813fbdef3ce4c4b1d3320555e72afd0045646cb48ec2331",
+      "deferred": true
+    },
+    "stage-painted-cliff-v1-row-14": {
+      "file": "stage-painted-cliff-v1-row-14.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "d5cfd37e4d65e71a2b0fd19364d4303cb4099b18c89599b232a298a389305e43",
+      "deferred": true
+    },
+    "stage-painted-cliff-v1-row-15": {
+      "file": "stage-painted-cliff-v1-row-15.png",
+      "width": 3072,
+      "height": 386,
+      "sha256": "dd35ab0b10be8dd450eee5c1348a6dce4968805160066dfb691ae6f234cf073b",
+      "deferred": true
+    },
+    "stage-painted-cliff-v1-row-16": {
+      "file": "stage-painted-cliff-v1-row-16.png",
+      "width": 3072,
+      "height": 385,
+      "sha256": "c60342b1e370e695e9824c41109129ac9db2166d05777f6e75fd873c983684a7",
+      "deferred": true
+    },
+    "alpine-snowball-v1": {
+      "file": "alpine-snowball-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "d84bc31ab9110fbf5abd8eec80af89185d8f4dedf51526bf96c429bbb10d3867"
+    },
+    "traveller-alpine-v1": {
+      "file": "traveller-alpine-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "26b5cef7512bfe879832e0c4c640775a2936af873713995513495f52efcaf76a"
+    }
+  },
+  "sprites": {
+    "hero-torch-idle": {
+      "asset": "traveller-alpine-v1",
+      "rect": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    "hero-torch-0": {
+      "asset": "traveller-alpine-v1",
+      "rect": [
+        512,
+        0,
+        512,
+        512
+      ]
+    },
+    "hero-torch-1": {
+      "asset": "traveller-alpine-v1",
+      "rect": [
+        1024,
+        0,
+        512,
+        512
+      ]
+    },
+    "hero-climb-0": {
+      "asset": "traveller-alpine-v1",
+      "rect": [
+        0,
+        512,
+        512,
+        512
+      ]
+    },
+    "hero-climb-1": {
+      "asset": "traveller-alpine-v1",
+      "rect": [
+        512,
+        512,
+        512,
+        512
+      ]
+    },
+    "hero-hammer": {
+      "asset": "traveller-alpine-v1",
+      "rect": [
+        1024,
+        512,
+        512,
+        512
+      ]
+    },
+    "rain-background": {
+      "asset": "rain-mountains-v1",
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ]
+    },
+    "snow-background": {
+      "asset": "snow-mountains-v1",
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ]
+    },
+    "rock-fill": {
+      "asset": "alpine-rock-fill-v1",
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ]
+    },
+    "camp-plate": {
+      "asset": "camp-plate-v1",
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ]
+    },
+    "summit-plate": {
+      "asset": "summit-plate-v1",
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ]
+    },
+    "summit-daylight": {
+      "asset": "summit-daylight-v2",
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ]
+    },
+    "summit-sky": {
+      "asset": "summit-sky-v1",
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ]
+    },
+    "snowball": {
+      "asset": "alpine-snowball-v1",
+      "rect": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    "summit-stand": {
+      "asset": "summit-traveller-v1",
+      "rect": [
+        0,
+        0,
+        512,
+        560
+      ]
+    },
+    "summit-bend": {
+      "asset": "summit-traveller-v1",
+      "rect": [
+        512,
+        0,
+        512,
+        560
+      ]
+    },
+    "summit-crouch": {
+      "asset": "summit-traveller-v1",
+      "rect": [
+        1024,
+        0,
+        512,
+        560
+      ]
+    },
+    "summit-sit": {
+      "asset": "summit-traveller-v1",
+      "rect": [
+        0,
+        560,
+        512,
+        464
+      ]
+    },
+    "summit-point": {
+      "asset": "summit-traveller-v1",
+      "rect": [
+        512,
+        560,
+        512,
+        464
+      ]
+    },
+    "summit-rest": {
+      "asset": "summit-traveller-v1",
+      "rect": [
+        1024,
+        560,
+        512,
+        464
+      ]
+    },
+    "hero-storm-0": {
+      "asset": "traveller-storm-birds-v1",
+      "rect": [
+        0,
+        0,
+        512,
+        580
+      ]
+    },
+    "bird-0": {
+      "asset": "traveller-storm-birds-v1",
+      "rect": [
+        0,
+        580,
+        512,
+        444
+      ]
+    },
+    "hero-storm-1": {
+      "asset": "traveller-storm-birds-v1",
+      "rect": [
+        512,
+        0,
+        512,
+        580
+      ]
+    },
+    "bird-1": {
+      "asset": "traveller-storm-birds-v1",
+      "rect": [
+        512,
+        580,
+        512,
+        444
+      ]
+    },
+    "hero-storm-2": {
+      "asset": "traveller-storm-birds-v1",
+      "rect": [
+        1024,
+        0,
+        512,
+        580
+      ]
+    },
+    "bird-2": {
+      "asset": "traveller-storm-birds-v1",
+      "rect": [
+        1024,
+        580,
+        512,
+        444
+      ]
+    },
+    "rock-source": {
+      "asset": "alpine-hazard-rock-v1",
+      "rect": [
+        0,
+        0,
+        720,
+        765
+      ]
+    },
+    "rain-loose-boulder": {
+      "asset": "alpine-loose-rocks-v2",
+      "rect": [
+        10,
+        190,
+        790,
+        740
+      ]
+    },
+    "loose-boulder": {
+      "asset": "alpine-loose-rocks-v2",
+      "rect": [
+        825,
+        190,
+        700,
+        750
+      ]
+    },
+    "hold-0": {
+      "asset": "alpine-hazard-rock-v1",
+      "rect": [
+        0,
+        790,
+        770,
+        450
+      ]
+    },
+    "hold-1": {
+      "asset": "alpine-hazard-rock-v1",
+      "rect": [
+        800,
+        750,
+        450,
+        495
+      ]
+    },
+    "bridge": {
+      "asset": "alpine-props-v2",
+      "rect": [
+        20,
+        150,
+        710,
+        225
+      ]
+    },
+    "rain-bridge": {
+      "asset": "rain-props-v2",
+      "rect": [
+        20,
+        150,
+        710,
+        225
+      ]
+    },
+    "mirror": {
+      "asset": "alpine-props-v2",
+      "rect": [
+        740,
+        30,
+        245,
+        490
+      ]
+    },
+    "rain-mirror": {
+      "asset": "rain-props-v2",
+      "rect": [
+        740,
+        30,
+        245,
+        490
+      ]
+    },
+    "receiver": {
+      "asset": "alpine-props-v2",
+      "rect": [
+        1140,
+        145,
+        305,
+        360
+      ]
+    },
+    "rain-receiver": {
+      "asset": "rain-props-v2",
+      "rect": [
+        1140,
+        145,
+        305,
+        360
+      ]
+    },
+    "rock": {
+      "asset": "alpine-props-v2",
+      "rect": [
+        60,
+        535,
+        480,
+        455
+      ]
+    },
+    "rain-rock": {
+      "asset": "rain-props-v2",
+      "rect": [
+        60,
+        535,
+        480,
+        455
+      ]
+    },
+    "piton": {
+      "asset": "alpine-props-v2",
+      "rect": [
+        640,
+        535,
+        375,
+        450
+      ]
+    },
+    "rain-piton": {
+      "asset": "rain-props-v2",
+      "rect": [
+        640,
+        535,
+        375,
+        450
+      ]
+    },
+    "lantern": {
+      "asset": "alpine-props-v2",
+      "rect": [
+        1070,
+        530,
+        400,
+        470
+      ]
+    },
+    "rain-lantern": {
+      "asset": "rain-props-v2",
+      "rect": [
+        1070,
+        530,
+        400,
+        470
+      ]
+    },
+    "rain-rock-flat": {
+      "asset": "alpine-footholds-v2",
+      "rect": [
+        0,
+        180,
+        1536,
+        310
+      ]
+    },
+    "rain-flat": {
+      "asset": "alpine-boardwalk-v1",
+      "rect": [
+        20,
+        230,
+        1496,
+        160
+      ]
+    },
+    "rain-up": {
+      "asset": "rain-surfaces-v1",
+      "rect": [
+        0,
+        390,
+        1536,
+        280
+      ]
+    },
+    "rain-down": {
+      "asset": "rain-surfaces-v1",
+      "rect": [
+        0,
+        680,
+        1536,
+        330
+      ]
+    },
+    "snow-rock-flat": {
+      "asset": "alpine-footholds-v2",
+      "rect": [
+        0,
+        610,
+        1536,
+        310
+      ]
+    },
+    "snow-flat": {
+      "asset": "alpine-boardwalk-v1",
+      "rect": [
+        20,
+        580,
+        1496,
+        180
+      ]
+    },
+    "snow-up": {
+      "asset": "snow-surfaces-v1",
+      "rect": [
+        0,
+        360,
+        1536,
+        305
+      ]
+    },
+    "snow-down": {
+      "asset": "snow-surfaces-v1",
+      "rect": [
+        0,
+        650,
+        1536,
+        345
+      ]
+    },
+    "hero-idle": {
+      "asset": "traveller-ground-v3",
+      "rect": [
+        0,
+        0,
+        443,
+        443
+      ]
+    },
+    "hero-walk-0": {
+      "asset": "traveller-ground-v3",
+      "rect": [
+        443,
+        0,
+        443,
+        443
+      ]
+    },
+    "hero-walk-1": {
+      "asset": "traveller-ground-v3",
+      "rect": [
+        886,
+        0,
+        443,
+        443
+      ]
+    },
+    "hero-walk-2": {
+      "asset": "traveller-ground-v3",
+      "rect": [
+        1329,
+        0,
+        443,
+        443
+      ]
+    },
+    "hero-walk-3": {
+      "asset": "traveller-ground-v3",
+      "rect": [
+        0,
+        443,
+        443,
+        443
+      ]
+    },
+    "hero-jump": {
+      "asset": "traveller-ground-v3",
+      "rect": [
+        443,
+        443,
+        443,
+        443
+      ]
+    },
+    "hero-fall": {
+      "asset": "traveller-ground-v3",
+      "rect": [
+        886,
+        443,
+        443,
+        443
+      ]
+    },
+    "camp-hero-stride-0": {
+      "asset": "traveller-ground-v3",
+      "rect": [
+        443,
+        0,
+        443,
+        443
+      ]
+    },
+    "camp-npc-stride-0": {
+      "asset": "camp-npc-v3",
+      "rect": [
+        0,
+        443,
+        443,
+        443
+      ]
+    },
+    "camp-hero-stride-1": {
+      "asset": "traveller-ground-v3",
+      "rect": [
+        886,
+        0,
+        443,
+        443
+      ]
+    },
+    "camp-npc-stride-1": {
+      "asset": "camp-npc-v3",
+      "rect": [
+        443,
+        443,
+        443,
+        443
+      ]
+    },
+    "camp-hero-stride-2": {
+      "asset": "traveller-ground-v3",
+      "rect": [
+        1329,
+        0,
+        443,
+        443
+      ]
+    },
+    "camp-npc-stride-2": {
+      "asset": "camp-npc-v3",
+      "rect": [
+        886,
+        443,
+        443,
+        443
+      ]
+    },
+    "camp-hero-stride-3": {
+      "asset": "traveller-ground-v3",
+      "rect": [
+        0,
+        443,
+        443,
+        443
+      ]
+    },
+    "camp-npc-stride-3": {
+      "asset": "camp-npc-v3",
+      "rect": [
+        1329,
+        443,
+        443,
+        443
+      ]
+    },
+    "npc-rest": {
+      "asset": "camp-npc-v3",
+      "rect": [
+        0,
+        0,
+        443,
+        443
+      ]
+    },
+    "npc-wave": {
+      "asset": "camp-npc-v3",
+      "rect": [
+        443,
+        0,
+        443,
+        443
+      ]
+    },
+    "npc-point": {
+      "asset": "camp-npc-v3",
+      "rect": [
+        886,
+        0,
+        443,
+        443
+      ]
+    },
+    "npc-idle": {
+      "asset": "camp-npc-v3",
+      "rect": [
+        1329,
+        0,
+        443,
+        443
+      ]
+    },
+    "camp-handshake": {
+      "asset": "camp-hospitality-v4",
+      "rect": [
+        0,
+        0,
+        627,
+        627
+      ]
+    },
+    "camp-pour": {
+      "asset": "camp-hospitality-v4",
+      "rect": [
+        627,
+        0,
+        627,
+        627
+      ]
+    },
+    "camp-handoff": {
+      "asset": "camp-hospitality-v4",
+      "rect": [
+        0,
+        627,
+        627,
+        627
+      ]
+    },
+    "camp-sip": {
+      "asset": "camp-hospitality-v4",
+      "rect": [
+        627,
+        627,
+        627,
+        627
+      ]
+    },
+    "snow-fill": {
+      "asset": "snow-slope-v1",
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ]
+    },
+    "stage-painted-rain-v1-preview": {
+      "asset": "stage-painted-rain-v1-preview",
+      "rect": [
+        0,
+        0,
+        512,
+        1088
+      ]
+    },
+    "stage-painted-snow-v1-preview": {
+      "asset": "stage-painted-snow-v1-preview",
+      "rect": [
+        0,
+        0,
+        512,
+        1088
+      ]
+    },
+    "stage-painted-upper-v1-preview": {
+      "asset": "stage-painted-upper-v1-preview",
+      "rect": [
+        0,
+        0,
+        512,
+        1088
+      ]
+    },
+    "stage-painted-cliff-v1-preview": {
+      "asset": "stage-painted-cliff-v1-preview",
+      "rect": [
+        0,
+        0,
+        512,
+        1088
+      ]
+    },
+    "rain-crumble-0": {
+      "asset": "alpine-crumble-frames-v1",
+      "rect": [
+        0,
+        110,
+        362,
+        300
+      ]
+    },
+    "rain-crumble-1": {
+      "asset": "alpine-crumble-frames-v1",
+      "rect": [
+        362,
+        110,
+        362,
+        300
+      ]
+    },
+    "rain-crumble-2": {
+      "asset": "alpine-crumble-frames-v1",
+      "rect": [
+        724,
+        110,
+        362,
+        300
+      ]
+    },
+    "rain-crumble-3": {
+      "asset": "alpine-crumble-frames-v1",
+      "rect": [
+        0,
+        432,
+        362,
+        300
+      ]
+    },
+    "rain-crumble-4": {
+      "asset": "alpine-crumble-frames-v1",
+      "rect": [
+        362,
+        432,
+        362,
+        300
+      ]
+    },
+    "rain-crumble-5": {
+      "asset": "alpine-crumble-frames-v1",
+      "rect": [
+        724,
+        432,
+        362,
+        300
+      ]
+    },
+    "snow-crumble-0": {
+      "asset": "alpine-crumble-frames-v1",
+      "rect": [
+        0,
+        807,
+        362,
+        300
+      ]
+    },
+    "snow-crumble-1": {
+      "asset": "alpine-crumble-frames-v1",
+      "rect": [
+        362,
+        807,
+        362,
+        300
+      ]
+    },
+    "snow-crumble-2": {
+      "asset": "alpine-crumble-frames-v1",
+      "rect": [
+        724,
+        807,
+        362,
+        300
+      ]
+    },
+    "snow-crumble-3": {
+      "asset": "alpine-crumble-frames-v1",
+      "rect": [
+        0,
+        1133,
+        362,
+        300
+      ]
+    },
+    "snow-crumble-4": {
+      "asset": "alpine-crumble-frames-v1",
+      "rect": [
+        362,
+        1133,
+        362,
+        300
+      ]
+    },
+    "snow-crumble-5": {
+      "asset": "alpine-crumble-frames-v1",
+      "rect": [
+        724,
+        1133,
+        362,
+        300
+      ]
+    }
+  },
+  "terrainThemes": {
+    "wet-rock": {
+      "fill": "rock-fill",
+      "baseColor": "#343e48",
+      "fillWidth": 512,
+      "fillHeight": 342,
+      "fillPattern": "staggered",
+      "fillBlend": 32,
+      "ribbonScale": 0.25,
+      "ribbonDepth": 32,
+      "ribbonRise": 7,
+      "surfaces": {
+        "flat": {
+          "sprite": "rain-flat",
+          "baselineStart": 13,
+          "baselineEnd": 13,
+          "scale": 0.2,
+          "depth": 32
+        },
+        "up": {
+          "sprite": "rain-up",
+          "baselineStart": 220,
+          "baselineEnd": 44
+        },
+        "down": {
+          "sprite": "rain-down",
+          "baselineStart": 40,
+          "baselineEnd": 275
+        }
+      }
+    },
+    "snow-rock": {
+      "fill": "rock-fill",
+      "baseColor": "#343e48",
+      "fillWidth": 512,
+      "fillHeight": 342,
+      "fillPattern": "staggered",
+      "fillBlend": 32,
+      "ribbonScale": 0.25,
+      "ribbonDepth": 32,
+      "ribbonRise": 7,
+      "surfaces": {
+        "flat": {
+          "sprite": "snow-flat",
+          "baselineStart": 22,
+          "baselineEnd": 22,
+          "scale": 0.2,
+          "depth": 32
+        },
+        "up": {
+          "sprite": "snow-up",
+          "baselineStart": 220,
+          "baselineEnd": 38
+        },
+        "down": {
+          "sprite": "snow-down",
+          "baselineStart": 40,
+          "baselineEnd": 288
+        }
+      }
+    },
+    "ice-rock": {
+      "fill": "rock-fill",
+      "baseColor": "#343e48",
+      "fillWidth": 512,
+      "fillHeight": 342,
+      "fillPattern": "staggered",
+      "fillBlend": 32,
+      "ribbonScale": 0.25,
+      "ribbonDepth": 32,
+      "ribbonRise": 7,
+      "surfaces": {
+        "flat": {
+          "sprite": "snow-flat",
+          "baselineStart": 22,
+          "baselineEnd": 22,
+          "scale": 0.2,
+          "depth": 32
+        },
+        "up": {
+          "sprite": "snow-up",
+          "baselineStart": 220,
+          "baselineEnd": 38
+        },
+        "down": {
+          "sprite": "snow-down",
+          "baselineStart": 40,
+          "baselineEnd": 288
+        }
+      }
+    },
+    "snow-slope": {
+      "fill": "snow-fill",
+      "baseColor": "#e8edf2",
+      "fillWidth": 512,
+      "fillHeight": 342,
+      "fillPattern": "staggered",
+      "fillBlend": 32,
+      "ribbonScale": 0.25,
+      "ribbonDepth": 32,
+      "ribbonRise": 7,
+      "surfaces": {
+        "flat": {
+          "sprite": "snow-flat",
+          "baselineStart": 22,
+          "baselineEnd": 22,
+          "scale": 0.2,
+          "depth": 32
+        },
+        "up": {
+          "sprite": "snow-up",
+          "baselineStart": 220,
+          "baselineEnd": 38
+        },
+        "down": {
+          "sprite": "snow-down",
+          "baselineStart": 40,
+          "baselineEnd": 288
+        }
+      }
+    }
+  },
+  "sceneFeet": {
+    "camp-handshake": 582,
+    "camp-pour": 580,
+    "camp-handoff": 528,
+    "camp-sip": 530,
+    "npc-wave": 438,
+    "npc-rest": 439,
+    "npc-point": 439,
+    "summit-stand": 535,
+    "summit-bend": 535,
+    "summit-crouch": 535,
+    "summit-sit": 430,
+    "summit-point": 430,
+    "summit-rest": 430,
+    "camp-hero-stride-0": 425,
+    "camp-hero-stride-1": 428,
+    "camp-hero-stride-2": 426,
+    "camp-hero-stride-3": 428,
+    "camp-npc-stride-0": 412,
+    "camp-npc-stride-1": 412,
+    "camp-npc-stride-2": 412,
+    "camp-npc-stride-3": 412,
+    "hero-storm-0": 546,
+    "hero-storm-1": 546,
+    "hero-storm-2": 536,
+    "npc-idle": 438,
+    "hero-idle": 429,
+    "hero-walk-0": 425,
+    "hero-walk-1": 428,
+    "hero-walk-2": 426,
+    "hero-walk-3": 428,
+    "hero-jump": 378,
+    "hero-fall": 393
+  },
+  "scenePivots": {
+    "camp-hero-stride-0": 240,
+    "camp-hero-stride-1": 237,
+    "camp-hero-stride-2": 231,
+    "camp-hero-stride-3": 244,
+    "camp-npc-stride-0": 230,
+    "camp-npc-stride-1": 218,
+    "camp-npc-stride-2": 216,
+    "camp-npc-stride-3": 236,
+    "hero-idle": 242,
+    "hero-walk-0": 240,
+    "hero-walk-1": 237,
+    "hero-walk-2": 231,
+    "hero-walk-3": 244,
+    "hero-jump": 230,
+    "hero-fall": 222,
+    "npc-rest": 210,
+    "npc-wave": 216,
+    "npc-point": 218,
+    "npc-idle": 228
+  },
+  "animation": {
+    "groundFeet": 484,
+    "alpineFeet": 494,
+    "cellSize": 512,
+    "worldScale": 0.112
+  },
+  "sceneHeights": {
+    "npc-rest": 427,
+    "npc-wave": 424,
+    "npc-point": 425,
+    "npc-idle": 425,
+    "hero-idle": 413,
+    "hero-walk-0": 409,
+    "hero-walk-1": 412,
+    "hero-walk-2": 410,
+    "hero-walk-3": 410,
+    "hero-jump": 366,
+    "hero-fall": 352,
+    "camp-hero-stride-0": 409,
+    "camp-npc-stride-0": 403,
+    "camp-hero-stride-1": 412,
+    "camp-npc-stride-1": 401,
+    "camp-hero-stride-2": 410,
+    "camp-npc-stride-2": 403,
+    "camp-hero-stride-3": 410,
+    "camp-npc-stride-3": 400
+  },
+  "landscapes": {
+    "foothills": {
+      "source": "rain-painted-edge-composite",
+      "bounds": [
+        0,
+        0,
+        1024,
+        2176
+      ],
+      "density": 3,
+      "rowHeight": 128,
+      "preview": "stage-painted-rain-v1-preview",
+      "rows": [
+        {
+          "asset": "stage-painted-rain-v1-row-00",
+          "rect": [
+            0,
+            0,
+            1024,
+            128.33333333333334
+          ]
+        },
+        {
+          "asset": "stage-painted-rain-v1-row-01",
+          "rect": [
+            0,
+            127.66666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-rain-v1-row-02",
+          "rect": [
+            0,
+            255.66666666666666,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-rain-v1-row-03",
+          "rect": [
+            0,
+            383.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-rain-v1-row-04",
+          "rect": [
+            0,
+            511.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-rain-v1-row-05",
+          "rect": [
+            0,
+            639.6666666666666,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-rain-v1-row-06",
+          "rect": [
+            0,
+            767.6666666666666,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-rain-v1-row-07",
+          "rect": [
+            0,
+            895.6666666666666,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-rain-v1-row-08",
+          "rect": [
+            0,
+            1023.6666666666666,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-rain-v1-row-09",
+          "rect": [
+            0,
+            1151.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-rain-v1-row-10",
+          "rect": [
+            0,
+            1279.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-rain-v1-row-11",
+          "rect": [
+            0,
+            1407.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-rain-v1-row-12",
+          "rect": [
+            0,
+            1535.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-rain-v1-row-13",
+          "rect": [
+            0,
+            1663.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-rain-v1-row-14",
+          "rect": [
+            0,
+            1791.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-rain-v1-row-15",
+          "rect": [
+            0,
+            1919.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-rain-v1-row-16",
+          "rect": [
+            0,
+            2047.6666666666667,
+            1024,
+            128.33333333333334
+          ]
+        }
+      ]
+    },
+    "snowline": {
+      "source": "snow-painted-edge-composite",
+      "bounds": [
+        0,
+        0,
+        1024,
+        2176
+      ],
+      "density": 3,
+      "rowHeight": 128,
+      "preview": "stage-painted-snow-v1-preview",
+      "rows": [
+        {
+          "asset": "stage-painted-snow-v1-row-00",
+          "rect": [
+            0,
+            0,
+            1024,
+            128.33333333333334
+          ]
+        },
+        {
+          "asset": "stage-painted-snow-v1-row-01",
+          "rect": [
+            0,
+            127.66666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-snow-v1-row-02",
+          "rect": [
+            0,
+            255.66666666666666,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-snow-v1-row-03",
+          "rect": [
+            0,
+            383.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-snow-v1-row-04",
+          "rect": [
+            0,
+            511.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-snow-v1-row-05",
+          "rect": [
+            0,
+            639.6666666666666,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-snow-v1-row-06",
+          "rect": [
+            0,
+            767.6666666666666,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-snow-v1-row-07",
+          "rect": [
+            0,
+            895.6666666666666,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-snow-v1-row-08",
+          "rect": [
+            0,
+            1023.6666666666666,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-snow-v1-row-09",
+          "rect": [
+            0,
+            1151.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-snow-v1-row-10",
+          "rect": [
+            0,
+            1279.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-snow-v1-row-11",
+          "rect": [
+            0,
+            1407.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-snow-v1-row-12",
+          "rect": [
+            0,
+            1535.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-snow-v1-row-13",
+          "rect": [
+            0,
+            1663.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-snow-v1-row-14",
+          "rect": [
+            0,
+            1791.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-snow-v1-row-15",
+          "rect": [
+            0,
+            1919.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-snow-v1-row-16",
+          "rect": [
+            0,
+            2047.6666666666667,
+            1024,
+            128.33333333333334
+          ]
+        }
+      ]
+    },
+    "upper": {
+      "source": "upper-painted-edge-composite",
+      "bounds": [
+        0,
+        0,
+        1024,
+        2176
+      ],
+      "density": 3,
+      "rowHeight": 128,
+      "preview": "stage-painted-upper-v1-preview",
+      "rows": [
+        {
+          "asset": "stage-painted-upper-v1-row-00",
+          "rect": [
+            0,
+            0,
+            1024,
+            128.33333333333334
+          ]
+        },
+        {
+          "asset": "stage-painted-upper-v1-row-01",
+          "rect": [
+            0,
+            127.66666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-upper-v1-row-02",
+          "rect": [
+            0,
+            255.66666666666666,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-upper-v1-row-03",
+          "rect": [
+            0,
+            383.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-upper-v1-row-04",
+          "rect": [
+            0,
+            511.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-upper-v1-row-05",
+          "rect": [
+            0,
+            639.6666666666666,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-upper-v1-row-06",
+          "rect": [
+            0,
+            767.6666666666666,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-upper-v1-row-07",
+          "rect": [
+            0,
+            895.6666666666666,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-upper-v1-row-08",
+          "rect": [
+            0,
+            1023.6666666666666,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-upper-v1-row-09",
+          "rect": [
+            0,
+            1151.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-upper-v1-row-10",
+          "rect": [
+            0,
+            1279.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-upper-v1-row-11",
+          "rect": [
+            0,
+            1407.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-upper-v1-row-12",
+          "rect": [
+            0,
+            1535.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-upper-v1-row-13",
+          "rect": [
+            0,
+            1663.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-upper-v1-row-14",
+          "rect": [
+            0,
+            1791.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-upper-v1-row-15",
+          "rect": [
+            0,
+            1919.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-upper-v1-row-16",
+          "rect": [
+            0,
+            2047.6666666666667,
+            1024,
+            128.33333333333334
+          ]
+        }
+      ]
+    },
+    "cliff": {
+      "source": "cliff-painted-edge-composite",
+      "bounds": [
+        0,
+        0,
+        1024,
+        2176
+      ],
+      "density": 3,
+      "rowHeight": 128,
+      "preview": "stage-painted-cliff-v1-preview",
+      "rows": [
+        {
+          "asset": "stage-painted-cliff-v1-row-00",
+          "rect": [
+            0,
+            0,
+            1024,
+            128.33333333333334
+          ]
+        },
+        {
+          "asset": "stage-painted-cliff-v1-row-01",
+          "rect": [
+            0,
+            127.66666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-cliff-v1-row-02",
+          "rect": [
+            0,
+            255.66666666666666,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-cliff-v1-row-03",
+          "rect": [
+            0,
+            383.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-cliff-v1-row-04",
+          "rect": [
+            0,
+            511.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-cliff-v1-row-05",
+          "rect": [
+            0,
+            639.6666666666666,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-cliff-v1-row-06",
+          "rect": [
+            0,
+            767.6666666666666,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-cliff-v1-row-07",
+          "rect": [
+            0,
+            895.6666666666666,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-cliff-v1-row-08",
+          "rect": [
+            0,
+            1023.6666666666666,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-cliff-v1-row-09",
+          "rect": [
+            0,
+            1151.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-cliff-v1-row-10",
+          "rect": [
+            0,
+            1279.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-cliff-v1-row-11",
+          "rect": [
+            0,
+            1407.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-cliff-v1-row-12",
+          "rect": [
+            0,
+            1535.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-cliff-v1-row-13",
+          "rect": [
+            0,
+            1663.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-cliff-v1-row-14",
+          "rect": [
+            0,
+            1791.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-cliff-v1-row-15",
+          "rect": [
+            0,
+            1919.6666666666667,
+            1024,
+            128.66666666666666
+          ]
+        },
+        {
+          "asset": "stage-painted-cliff-v1-row-16",
+          "rect": [
+            0,
+            2047.6666666666667,
+            1024,
+            128.33333333333334
+          ]
+        }
+      ]
+    }
+  }
+}

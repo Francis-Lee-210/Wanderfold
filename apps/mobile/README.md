@@ -176,3 +176,28 @@ definitions. It does not import the wider official regions. `node scripts/glowwo
 the official `.region.json` maps and manifest after building contracts. Their
 official-only cap is 512×48 cells, 128 entities and 786432 canonical bytes; public
 V2 limits remain unchanged. Historical small maps live in test fixtures.
+
+## Chapter 5-2: Alpine Ascent
+
+The official journey includes **5-2 · Alpine Ascent** after Glowworm Cavern.
+Use `flutter run --profile --target lib/main.dart -d <device-id>` for Home,
+Chapter 5, ordinary paper menus and journey saves. Completing 5-1 unlocks 5-2;
+its checkpoints and final sunrise completion use the same campaign storage.
+
+Six bounded regions climb through rain, snow, camp, the upper mountain,
+protected cliffs and sunrise. Three ordinary climbing regions include short
+consecutive crumbling-stone runs. Upper-mountain snowballs use readable warnings
+and clear crossing intervals. Up/Down climbs walls; short sounds set pitons or
+light the torch. Sustained voice resists wind only on the authored snow slope.
+
+The separate `lib/alpine_main.dart` debug/profile entry keeps isolated saves,
+region inspection and diagnostic reports. It does not unlock campaign stages.
+See [playtest instructions](../../docs/ALPINE_PLAYTEST.md) and the
+[guide](../../docs/SWAYBOUND_CHAPTER_5_LEVEL_2_GUIDE.md).
+
+Web themes reuse horizontal materials, timber/rock bridges and crumbling stones.
+Official mountains and camp/summit scenes remain outside the editor. Current art,
+concept references, prompts and reproduction instructions live in
+[the production pack](../../art/alpine-ascent/production/README.md).
+Historical 5-2 evidence and unused art trials have been removed; final evidence
+will be prepared after user confirmation.

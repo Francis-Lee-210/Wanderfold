@@ -134,6 +134,7 @@ class CavernMechanics {
     GameTuning tuning,
     SolidCollisionWorld collision, {
     required bool transport,
+    bool suppressSoundPulse = false,
   }) {
     _age++;
     final dt = tuning.fixedStep;
@@ -188,12 +189,13 @@ class CavernMechanics {
     );
     if (pulse != null && pulse.value == 1 && pulse.sequence > _lastPulse) {
       _lastPulse = pulse.sequence;
-      if (lampAreas.isNotEmpty) {
+      if (!suppressSoundPulse && lampAreas.isNotEmpty) {
         final lamp = lampAreas.first;
         lampSeconds = lamp.integer('durationMs') / 1000;
         lampRadius = lamp.integer('radius').toDouble();
       }
       for (final swarm in swarms) {
+        if (suppressSoundPulse) continue;
         final activation = swarm.entity.activation;
         if (activation != null &&
             Aabb(
@@ -216,6 +218,7 @@ class CavernMechanics {
     for (final e in of(ComponentKind.crumblingLedge)) {
       final box = cavernBounds(e);
       final supported =
+          player.grounded &&
           feet >= box.top - 1 &&
           feet <= box.top + 2 &&
           body.right > box.left &&

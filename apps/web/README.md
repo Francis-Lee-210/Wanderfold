@@ -168,3 +168,11 @@ use. `async-state.ts` scopes completions to the mounted account/query lifetime.
 account/draft-scoped tab storage for explicit uncertain retries. Public version
 links use ordinary navigation; the map preview shares the existing tile renderer.
 No additional runtime or test dependency was introduced.
+
+## Reusable alpine themes (Issue #55)
+
+The palette's **Theme** selector offers Alpine wet rock and snow for ordinary horizontal maps. A selection persists `themeId` and `alpine-gouache-v1` as one undoable edit. **Open horizontal example** loads a 64×18 material example as an undoable transaction; if the map changes while the fetch is pending, the result is discarded. Import/export, local drafts and desktop playtesting retain the theme.
+
+The curated alpine palette supplies rock material, stone slabs, slopes, folding/prism bridges, crumbling ledges and lights alongside spawn/checkpoint/goal markers. It does not generate mountains or offer vertical alpine hazards/climbing components. Legacy storm/cliff themes and their entities remain importable and editable, with shared Dart behavior and bounded fallback artwork. Official mountain composition and camp/sunrise scenes are absent from the palette/templates; mountain masters are excluded from the Web asset export. See the scope amendment in [ADR 0004](../../docs/adr/0004-alpine-ascent-and-reusable-themes.md).
+
+The published-map/API support gate is unchanged. Local theme support does not promise remote publication or mobile snapshot support through an unverified service. See [Alpine playtest handoff](../../docs/ALPINE_PLAYTEST.md).

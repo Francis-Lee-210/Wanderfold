@@ -38,6 +38,7 @@ class GlowwormPage extends StatefulWidget {
     required this.onCompleted,
     this.controller,
     this.diagnostics = false,
+    this.completionDetails,
   });
   final SectionedStage stage;
   final LevelCheckpoint? checkpoint;
@@ -45,6 +46,7 @@ class GlowwormPage extends StatefulWidget {
   final ValueChanged<RunCompletion> onCompleted;
   final GlowwormController? controller;
   final bool diagnostics;
+  final Widget? completionDetails;
   @override
   State<GlowwormPage> createState() => _GlowwormPageState();
 }
@@ -573,6 +575,8 @@ class _GlowwormPageState extends State<GlowwormPage>
               if (controller.saveError case final error?)
                 Text(error, style: const TextStyle(color: PaperPalette.danger)),
               if (page == _CaveMenu.pause || page == _CaveMenu.completed) ...[
+                if (r.completed && widget.completionDetails != null)
+                  widget.completionDetails!,
                 Text(
                   r.completed
                       ? '${r.attempts} attempts · ${r.elapsedSeconds.toStringAsFixed(1)} seconds'

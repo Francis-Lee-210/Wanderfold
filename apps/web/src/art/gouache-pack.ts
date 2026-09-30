@@ -1,7 +1,7 @@
 import type { LevelEntity } from '@journalocracy/contracts'
 import type { MechanismState } from '../desktop-playtest/types'
-export interface TerrainSurface { sprite: string; baselineStart: number; baselineEnd: number }
-export interface TerrainTheme { fill: string; fillWidth: number; fillHeight: number; fillPattern?: 'mirrored' | 'staggered'; fillBlend?: number; baseColor: string; ribbonScale: number; ribbonDepth: number; ribbonRise?: number; surfaces: Record<'flat' | 'up' | 'down', TerrainSurface> }
+export interface TerrainSurface { sprite: string; baselineStart: number; baselineEnd: number; scale?: number; depth?: number }
+export interface TerrainTheme { ledgeSprite?: string; fill: string; fillWidth: number; fillHeight: number; fillPattern?: 'mirrored' | 'staggered'; fillBlend?: number; baseColor: string; ribbonScale: number; ribbonDepth: number; ribbonRise?: number; surfaces: Record<'flat' | 'up' | 'down', TerrainSurface> }
 interface Pack { files: Record<string, { file: string }>; sprites: Record<string, { asset: string; rect: [number, number, number, number] }>; terrainThemes: Record<string, TerrainTheme> }
 let pack: Pack | null = null
 const images = new Map<string, HTMLImageElement>()

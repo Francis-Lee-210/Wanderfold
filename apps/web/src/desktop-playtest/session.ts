@@ -21,7 +21,8 @@ export class DesktopSession {
     this.notify()
   }
   key(code: string, down: boolean) {
-    if (!['KeyA', 'KeyD', 'ArrowLeft', 'ArrowRight', 'Space'].includes(code)) return false
+    if (['KeyW', 'KeyS', 'ArrowUp', 'ArrowDown'].includes(code) && !this.state.alpine) return false
+    if (!['KeyA', 'KeyD', 'ArrowLeft', 'ArrowRight', 'Space', 'KeyW', 'KeyS', 'ArrowUp', 'ArrowDown'].includes(code)) return false
     if (this.stopped || this.state.paused || this.state.phase !== 'playing') return true
     const changed = down ? !this.keys.has(code) : this.keys.has(code)
     if (down) this.keys.add(code); else this.keys.delete(code)
@@ -43,7 +44,7 @@ export class DesktopSession {
     const right = this.keys.has('KeyD') || this.keys.has('ArrowRight')
     const movement: MovementIntent = { horizontal: left === right ? 0 : left ? -1 : 1, jumpPressed: this.jumpPressed, jumpHeld: this.keys.has('Space'), jumpReleased: this.jumpReleased }
     const previous = this.state
-    this.state = this.runtime.invoke({ type: 'advance', steps, movement })
+    this.state = this.runtime.invoke({ type: 'advance', steps, movement, ...(this.state.alpine ? { climbIntent: Number(this.keys.has('KeyS') || this.keys.has('ArrowDown')) - Number(this.keys.has('KeyW') || this.keys.has('ArrowUp')) } : {}) })
     this.jumpPressed = false; this.jumpReleased = false
     if (previous.deaths !== this.state.deaths || previous.attempts !== this.state.attempts || previous.phase !== this.state.phase) this.clearKeys()
   }

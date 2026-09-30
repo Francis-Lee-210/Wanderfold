@@ -1,3 +1,4 @@
+import 'package:journalocracy_mobile/gameplay/alpine/alpine_mechanics.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/cavern_mechanics.dart';
 
 import 'dart:convert';
@@ -15,6 +16,17 @@ Object? fixture(String name) => jsonDecode(
 Map<String, dynamic> document() =>
     (fixture('catalogue') as Map)['document'] as Map<String, dynamic>;
 void main() {
+  test('alpine fixture matches canonical TypeScript identity and theme', () {
+    final source = fixture('alpine') as Map;
+    final level = LevelDocumentV2.parse(source['document']);
+    expect(level.canonical, source['canonical']);
+    expect(level.contentHash, source['sha256']);
+    expect(
+      level.entities.map((e) => e.kind).toSet().containsAll(alpineKinds),
+      true,
+    );
+    expect(level.themeId, 'alpine-snow');
+  });
   test('glowworm additive fixture matches TypeScript bytes and hash', () {
     final source = fixture('glowworm') as Map;
     final level = LevelDocumentV2.parse(source['document']);
@@ -36,6 +48,7 @@ void main() {
           .where(
             (kind) =>
                 !cavernKinds.contains(kind) &&
+                !alpineKinds.contains(kind) &&
                 kind != ComponentKind.foldingBridge &&
                 kind != ComponentKind.compassBridge &&
                 kind != ComponentKind.ferryPlatform &&
@@ -136,7 +149,11 @@ void main() {
   );
   test('every component valid/invalid fixture and shared mutation agrees with TypeScript rejection codes', () {
     for (final example in fixture('components') as List) {
-      final valid = document();
+      final valid =
+          (alpineKinds.any((k) => k.name == example['valid']['kind'])
+                  ? (fixture('alpine') as Map)['document']
+                  : document())
+              as Map<String, dynamic>;
       (valid['entities'] as List)[example['index'] as int] = example['valid'];
       expect(
         validateLevelV2(valid),

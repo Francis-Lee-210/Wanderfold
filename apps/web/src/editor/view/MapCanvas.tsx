@@ -1,3 +1,4 @@
+import { loadAlpinePack } from '../../art/alpine-pack'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent } from 'react'
 import { COMPONENTS } from '@journalocracy/contracts'
@@ -40,9 +41,9 @@ export function MapCanvas({ model, snapshot, tool, brush, component, clipboard, 
   const active = useRef<Gesture | null>(null)
   const [artRevision, setArtRevision] = useState(0)
   useEffect(() => {
-    if (snapshot.document.assetPackId !== 'glowworm-gouache-v1') return
+    if (!['glowworm-gouache-v1','alpine-gouache-v1'].includes(snapshot.document.assetPackId)) return
     let alive = true
-    void loadGouachePack().then(() => { if (alive) setArtRevision(1) }).catch(() => { if (alive) report('Gouache artwork could not load. Reload to retry.') })
+    void (snapshot.document.assetPackId === 'alpine-gouache-v1' ? loadAlpinePack() : loadGouachePack()).then(() => { if (alive) setArtRevision(v => v + 1) }).catch(() => { if (alive) report('Gouache artwork could not load. Reload to retry.') })
     return () => { alive = false }
   }, [snapshot.document.assetPackId, report])
   const dragRef = useRef(paletteDrag)

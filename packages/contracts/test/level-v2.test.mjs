@@ -13,7 +13,7 @@ test('the full catalogue fixture keeps its shared canonical identity', async () 
   assert.deepEqual(validateLevelV2(expected.document, 'playable'), []);
   assert.equal(canonicalJson(expected.document), expected.canonical);
   assert.equal(await canonicalHash(expected.document), expected.sha256);
-  assert.deepEqual(expected.document.entities.map(entity => entity.kind).sort(), COMPONENT_KINDS.filter(kind => ![...cavernKinds, 'foldingBridge', 'compassBridge', 'ferryPlatform', 'tiltElevator', 'prismBridge'].includes(kind)).sort());
+  assert.deepEqual(expected.document.entities.map(entity => entity.kind).sort(), COMPONENT_KINDS.filter(kind => ![...cavernKinds, 'rockfall', 'avalanche', 'blizzard', 'climbWall', 'piton', 'fallZone', 'foldingBridge', 'compassBridge', 'ferryPlatform', 'tiltElevator', 'prismBridge'].includes(kind)).sort());
   const families = new Set(Object.values(CHANNELS).flatMap(channel => channel.families));
   assert.deepEqual([...families].sort(), [...SENSOR_FAMILIES].sort());
   assert.notDeepEqual(CHANNELS.cameraLuminance.families, CHANNELS.ambientLux.families);
@@ -102,7 +102,7 @@ test('tall spikes have a distinct hash and require explicit version support with
   for (const kind of COMPONENT_KINDS.filter(kind => !kind.startsWith('spike') && !['compassBridge', 'prismBridge'].includes(kind))) {
     assert.equal(COMPONENTS[kind].version, 1);
     assert.deepEqual(COMPONENTS[kind].supportedVersions, [1]);
-    const future = structuredClone(fixture(cavernKinds.includes(kind) ? 'glowworm' : ['ferryPlatform', 'tiltElevator', 'prismBridge'].includes(kind) ? 'travelling-mechanisms' : kind === 'compassBridge' ? 'compass-bridge' : 'folding-bridge').document);
+    const future = structuredClone(fixture(['rockfall','avalanche','blizzard','climbWall','piton','fallZone'].includes(kind) ? 'alpine' : cavernKinds.includes(kind) ? 'glowworm' : ['ferryPlatform', 'tiltElevator', 'prismBridge'].includes(kind) ? 'travelling-mechanisms' : kind === 'compassBridge' ? 'compass-bridge' : 'folding-bridge').document);
     future.entities.find(entity => entity.kind === kind).definitionVersion = 2;
     hasCode(future, 'DEFINITION_VERSION');
   }

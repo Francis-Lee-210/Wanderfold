@@ -53,7 +53,7 @@ void main() {
   test('official fixed sensor marks provide uniform clear standing room on solid ground', () {
     var fixedMarks = 0;
     for (final stage in library.levels.where(
-      (stage) => stage.sectioned == null,
+      (stage) => stage.sectioned == null && stage.alpine == null,
     )) {
       final document = stage.document;
       final sim = LevelSimulation.fromV2(document);

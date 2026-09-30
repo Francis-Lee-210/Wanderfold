@@ -23,6 +23,7 @@ void paintPaperMechanisms(
   Rect? beamVisibleBounds,
   String? activeTargetId,
   Set<String> nearbyTargetIds = const {},
+  Set<ComponentKind> excludedKinds = const {},
 }) {
   final fill = Paint();
   final stroke = Paint()
@@ -32,6 +33,7 @@ void paintPaperMechanisms(
   for (final state in simulation.views) {
     final entity = state.entity;
     final kind = entity.kind;
+    if (excludedKinds.contains(kind)) continue;
     if (const {
       ComponentKind.playerSpawn,
       ComponentKind.goal,

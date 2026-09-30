@@ -3,35 +3,64 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart';
 
+import '../../presentation/paper_atlas.dart';
+
 /// A production atlas keeps original generated pixels and named logical frames.
 /// Collision never uses these source rectangles or their alpha bounds.
 class GouacheAssets {
-  GouacheAssets._(this.manifest, this.images);
+  GouacheAssets._(this.manifest, this.images, this._bundle, this._root);
   final Map<String, dynamic> manifest;
   final Map<String, ui.Image> images;
-  static Future<GouacheAssets> load({AssetBundle? bundle}) async {
+  final AssetBundle _bundle;
+  final String _root;
+  final fallbackAtlas = PaperAtlas();
+  static Future<GouacheAssets> load({
+    AssetBundle? bundle,
+    String root = 'assets/art/glowworm',
+    Set<String>? assetIds,
+  }) async {
     final assets = bundle ?? rootBundle;
     final manifest = jsonDecode(
-      await assets.loadString('assets/art/glowworm/manifest.json'),
+      await assets.loadString('$root/manifest.json'),
     ) as Map<String, dynamic>;
+    final files = manifest['files'] as Map<String, dynamic>;
+    if (assetIds != null && !files.keys.toSet().containsAll(assetIds)) {
+      throw StateError(
+        'Missing artwork masters: ${assetIds.difference(files.keys.toSet())}',
+      );
+    }
     final images = <String, ui.Image>{};
     try {
-      for (final entry in (manifest['files'] as Map<String, dynamic>).entries) {
-        final bytes = await assets.load(
-          'assets/art/glowworm/${entry.value['file']}',
-        );
+      for (final entry in files.entries) {
+        if (assetIds != null && !assetIds.contains(entry.key)) continue;
+        if (assetIds == null && entry.value['deferred'] == true) continue;
+        final bytes = await assets.load('$root/${entry.value['file']}');
         final codec = await ui.instantiateImageCodec(
           bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes),
         );
         images[entry.key] = (await codec.getNextFrame()).image;
         codec.dispose();
       }
-      return GouacheAssets._(manifest, images);
+      return GouacheAssets._(manifest, images, assets, root);
     } catch (_) {
       for (final image in images.values) {
         image.dispose();
       }
       rethrow;
+    }
+  }
+
+  /// Decodes one deferred image. The caller owns and disposes the result.
+  Future<ui.Image> decodeImage(String id) async {
+    final file = manifest['files'][id]['file'];
+    final bytes = await _bundle.load('$_root/$file');
+    final codec = await ui.instantiateImageCodec(
+      bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes),
+    );
+    try {
+      return (await codec.getNextFrame()).image;
+    } finally {
+      codec.dispose();
     }
   }
 
@@ -50,6 +79,7 @@ class GouacheAssets {
     String name,
     ui.Rect target, {
     double opacity = 1,
+    ui.ColorFilter? colorFilter,
     ui.BlendMode blendMode = ui.BlendMode.srcOver,
     ui.FilterQuality filterQuality = ui.FilterQuality.low,
   }) {
@@ -61,12 +91,14 @@ class GouacheAssets {
       target,
       ui.Paint()
         ..filterQuality = filterQuality
+        ..colorFilter = colorFilter
         ..blendMode = blendMode
         ..color = ui.Color.fromRGBO(255, 255, 255, opacity),
     );
   }
 
   void dispose() {
+    fallbackAtlas.dispose();
     for (final image in images.values) {
       image.dispose();
     }

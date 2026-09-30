@@ -795,3 +795,46 @@ describe('Workshop input and persistence integration', () => {
     expect(screen.getByRole('alert')).toHaveTextContent(/schemaVersion/)
   })
 })
+
+describe('alpine theme workflow', () => {
+  it('clears a prior vertical placement tool when switching to an alpine theme', () => {
+    const {model}=open()
+    chooseComponent('Climbable rock wall')
+    fireEvent.change(screen.getByLabelText('Theme'),{target:{value:'alpine-snow'}})
+    clickCell(8,10)
+    expect(model.getSnapshot().document.entities.some(e=>e.kind==='climbWall')).toBe(false)
+    expect(model.getSnapshot().document.terrain[10*32+8]).toBe('solid')
+  })
+  it('offers horizontal alpine materials without vertical mechanics or actors', () => {
+    const {model}=open()
+    fireEvent.change(screen.getByLabelText('Theme'),{target:{value:'alpine-snow'}})
+    expect(model.getSnapshot().document.themeId).toBe('alpine-snow')
+    expect(screen.queryByRole('option',{name:'Alpine · climbing wall'})).not.toBeInTheDocument()
+    expect(screen.queryByRole('option',{name:'Alpine · upper mountain'})).not.toBeInTheDocument()
+    for(const term of ['Avalanche','Blizzard','Climb','Piton','Rockfall','Fall zone']) {
+      fireEvent.change(screen.getByRole('searchbox',{name:'Search palette'}),{target:{value:term}})
+      expect(screen.getByText(/No palette items match/)).toBeInTheDocument()
+    }
+    fireEvent.change(screen.getByRole('searchbox',{name:'Search palette'}),{target:{value:'Piton'}})
+    expect(screen.queryByRole('button',{name:/^Voice-set safety piton/})).not.toBeInTheDocument()
+    fireEvent.change(screen.getByRole('searchbox',{name:'Search palette'}),{target:{value:'bridge'}})
+    expect(screen.getByRole('button',{name:/^Prism bridge/})).toBeInTheDocument()
+    fireEvent.change(screen.getByRole('searchbox',{name:'Search palette'}),{target:{value:'Sherpa'}})
+    expect(screen.getByText(/No palette items match/)).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button',{name:/Undo/}))
+    expect(model.getSnapshot().document).not.toHaveProperty('themeId')
+  })
+  it('discards a delayed example response when the working map changed', async () => {
+    const {model}=open(), template=blankSheet()
+    let resolve!: (value: Response)=>void
+    // Keep artwork requests pending: this test isolates template replacement,
+    // and a concurrent image error must not replace its user-facing notice.
+    vi.stubGlobal('fetch',vi.fn((url:string)=>url.startsWith('/levels/')?new Promise<Response>(done=>{resolve=done}):new Promise<Response>(()=>{})))
+    fireEvent.change(screen.getByLabelText('Theme'),{target:{value:'alpine-snow'}})
+    fireEvent.click(screen.getByRole('button',{name:'Open horizontal example · undoable'}))
+    act(()=>{model.setTitle('Keep my new edit')})
+    await act(async()=>{resolve({ok:true,json:async()=>template} as Response)})
+    expect(model.getSnapshot().document.title).toBe('Keep my new edit')
+    expect(screen.getByRole('alert')).toHaveTextContent('Your map changed while the example loaded')
+  })
+})

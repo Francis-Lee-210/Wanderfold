@@ -486,6 +486,12 @@ class MechanismSimulation {
         case ComponentKind.crumblingLedge:
         case ComponentKind.lowArch:
         case ComponentKind.fixedLamp:
+        case ComponentKind.rockfall:
+        case ComponentKind.avalanche:
+        case ComponentKind.blizzard:
+        case ComponentKind.climbWall:
+        case ComponentKind.piton:
+        case ComponentKind.fallZone:
         case ComponentKind.playerSpawn:
         case ComponentKind.goal:
         case ComponentKind.checkpoint:

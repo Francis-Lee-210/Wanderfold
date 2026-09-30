@@ -44,6 +44,10 @@ Ask only for missing material decisions, changes to approved identity/core play,
 
 The cave, headlamp, threads, ferry, four regions, six checkpoints and historical timing targets belong to 5-1. They are not mandatory features of later stages. Meaningful play and measured pacing determine length.
 
+**2026-09-29 编辑器范围修订：** Web 主要服务普通横版关卡。主题复用的是岩石材质、石板、坡面、雪景桥、雪景光桥等横版素材与机制，不要求复用官方关卡的整座山体或纵向构图。5-2 山体改为官方专用水粉美术；编辑器选择雪山主题不会自动生成山峰。原有地图与组件合同保留兼容。
+
+**Editor scope amendment:** Web primarily serves ordinary horizontal stages. Reuse materials, stone slabs, slopes and snowy bridges/prism bridges rather than whole official mountains or vertical composition. Stage 5-2 owns bespoke gouache mountain scenery; choosing an alpine theme does not generate mountains. Preserve existing maps and component contracts.
+
 早期 MVP 文档中的“美术 TBD”、V1-only 和早期功能排除是历史范围，不用于否定已获授权的后续 V2 关卡。新制作仍遵循当前贡献规范、领域术语、已接受 ADR 和适用应用 README；若有冲突，明确指出。
 
 Historical MVP placeholders do not override the approved later V2 work. Continue to follow current repository rules, domain terms, accepted ADRs and application documentation, surfacing any conflict.

@@ -321,11 +321,21 @@ void main() {
     await tester.pump();
     expect(native.starts, hasLength(2));
     expect(native.active, isTrue);
-    for (var frame = 0; frame < 30; frame++) {
+    // Expire the old 500 ms hold on the game clock without fresh readings.
+    // Real sensor time is deliberately independent of the pumped game clock:
+    // 30 delayed samples can exceed the 800 ms calibration window under load.
+    for (var tick = 0; tick < 60; tick++) {
+      game.update(1 / 60);
+    }
+    await tester.pump();
+    expect(world.view('mechanism').active, isFalse);
+    expect(world.view('mechanism').progress, 0);
+    // Five fresh samples cannot span a complete stability window: a gap above
+    // 100 ms resets it. Check recalibration without assuming wall-clock speed.
+    for (var frame = 0; frame < 5; frame++) {
       await native.balance();
     }
-    // The old held balance cannot recharge a bridge while a fresh session
-    // is still collecting its stability window.
+    // The old held balance cannot recharge the fresh session.
     expect(world.view('mechanism').active, isFalse);
     expect(world.view('mechanism').progress, 0);
     for (var frame = 0; frame < 70; frame++) {

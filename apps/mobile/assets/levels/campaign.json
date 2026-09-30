@@ -345,6 +345,22 @@
       ],
       "asset": "glowworm-cavern.stage.json",
       "contentHash": "1a28ea49efc5d4e7745fd666ab109a351e543813973cf20e044c509f692108e7"
+    },
+    {
+      "id": "alpine-ascent",
+      "chapter": 5,
+      "number": 2,
+      "kind": "story",
+      "asset": "alpine-ascent.stage.json",
+      "title": "Alpine Ascent",
+      "contentHash": "1893065eaa5c657aaf4073e26374cde32a276040ed7e10dfb299a651babe2e8c",
+      "summary": "Climb rain-worn twin peaks, share tea at a mountain camp, and reach the sunrise.",
+      "briefing": [
+        "Climb through rain, first snow, a sheltered camp, the upper mountain, a protected cliff and the summit. Lanterns save your latest safe rest.",
+        "Move promptly over consecutive cracking stones. Wait on stable ground for loose rocks and large snowballs to fall, then cross during the clear interval.",
+        "Tilt to lower timber bridges; rotate to align light bridges. Short sounds light your torch. Sustain your voice only on the exposed snow slope to resist the wind.",
+        "Use Up/Down on climbable walls. A short sound beside a piton secures a safety rope; jump right, then left between peaks. Reach the summit and watch the sunrise to finish."
+      ]
     }
   ]
 }

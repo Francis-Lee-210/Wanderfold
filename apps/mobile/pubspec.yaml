@@ -69,6 +69,7 @@ flutter:
 
   assets:
     - assets/art/glowworm/
+    - assets/art/alpine/
     - assets/audio/
     - assets/replays/
     - assets/levels/

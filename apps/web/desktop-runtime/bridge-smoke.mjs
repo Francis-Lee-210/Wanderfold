@@ -47,7 +47,7 @@ const catalogue = JSON.parse(readFileSync(new URL('../../../packages/contracts/s
 let stations = 0
 for (const [kind, definition] of Object.entries(catalogue.components)) {
   if (!definition.sources.length) continue
-  if (['ferryPlatform', 'tiltElevator', 'slideZone', 'headlamp', 'lightSwarm'].includes(kind)) continue
+  if (['ferryPlatform', 'tiltElevator', 'slideZone', 'headlamp', 'lightSwarm', 'blizzard', 'piton'].includes(kind)) continue
   const room = structuredClone(source)
   const channel = definition.sources[0]
   const metadata = catalogue.channels[channel]
@@ -132,3 +132,14 @@ assert.ok(cavernState.cavern.lampSeconds>5)
 assert.equal(cavernState.deaths,0)
 assert.equal(cavernRun({type:'pause',paused:true}).inputs.some(i=>i.enabled),false)
 console.log('PASS compiled cavern tilt, simultaneous sound, silk clearance, and pause')
+
+for (const zone of ['foothills','snowline','upper','cliff']) {
+  const doc=JSON.parse(readFileSync(new URL(`alpine-${zone}.region.json`,levels),'utf8'))
+  const call=create(doc), state=call({type:'state'})
+  assert.ok(state.alpine,zone)
+  assert.equal(call({type:'advance',steps:8,climbIntent:-1}).tick,8)
+  assert.equal(call({type:'pause',paused:true}).paused,true)
+  assert.match(call({type:'advance',steps:8,climbIntent:2}).error,/climbing/)
+  call({type:'dispose'})
+}
+console.log('PASS four bounded alpine snapshots through compiled JavaScript bridge')

@@ -23,7 +23,9 @@ for original, actual in zip(old['levels'], current['levels'], strict=False):
 original_campaign = json.loads(subprocess.check_output(['git', 'show', baseline['head'] + ':apps/mobile/assets/levels/campaign.json'], cwd=root))
 assert current['levels'][:19] == original_campaign['levels']
 assert current['chapters'][:len(old['chapters'])] == old['chapters']
-assert len(current['levels']) == 20
-assert current['levels'][-1]['id'] == 'glowworm-cavern'
-assert current['levels'][-1]['chapter'] == 5 and current['levels'][-1]['number'] == 1
-print(f'PASS: {checked} immutable content hashes; 13 P1 images; all 19 previous campaign entries and 4 chapter labels unchanged; only 5-1 appended.')
+cave = next(entry for entry in current['levels'] if entry['id'] == 'glowworm-cavern')
+assert cave['chapter'] == 5 and cave['number'] == 1
+assert len(current['levels']) == 21
+alpine = current['levels'][-1]
+assert alpine['id'] == 'alpine-ascent' and (alpine['chapter'], alpine['number']) == (5, 2)
+print(f'PASS: {checked} immutable hashes; 13 P1 images; 19 previous campaign entries and 4 chapter labels unchanged; Chapter 5 contains 5-1 and 5-2.')

@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 
 import '../levels/level_document_v2.dart';
 import '../levels/sectioned_stage.dart';
+import '../levels/alpine_stage.dart';
 
 class OfficialLevel {
   OfficialLevel({
@@ -15,6 +16,7 @@ class OfficialLevel {
     required Iterable<String> briefing,
     required this.document,
     this.sectioned,
+    this.alpine,
   }) : briefing = List.unmodifiable(briefing);
   final String id, summary;
   final int chapter, number;
@@ -22,16 +24,18 @@ class OfficialLevel {
   final List<String> briefing;
   final LevelDocumentV2 document;
   final SectionedStage? sectioned;
+  final AlpineStage? alpine;
   static final _storyTitlePrefix = RegExp(r'^[1-9][0-9]*-[1-9][0-9]* · ');
 
   /// Journey positions can change without rewriting a map or its saved hash.
   String get title => laboratory
       ? document.title
-      : (sectioned?.title ?? document.title).replaceFirst(
-          _storyTitlePrefix,
-          '$chapter-$number · ',
-        );
-  String get contentHash => sectioned?.contentHash ?? document.contentHash;
+      : (alpine != null
+                ? '$chapter-$number · ${alpine!.title}'
+                : sectioned?.title ?? document.title)
+            .replaceFirst(_storyTitlePrefix, '$chapter-$number · ');
+  String get contentHash =>
+      alpine?.contentHash ?? sectioned?.contentHash ?? document.contentHash;
 }
 
 /// Curated metadata surrounds ordinary editor documents; it adds no world rules.
@@ -125,18 +129,28 @@ class CampaignLibrary {
       if (utf8.encode(mapText).length > 2097152) {
         throw const FormatException('Official map is too large.');
       }
-      final sectioned = (row['asset'] as String).endsWith('.stage.json')
+      final alpine =
+          row['id'] == 'alpine-ascent' &&
+              row['asset'] == 'alpine-ascent.stage.json'
+          ? await AlpineStage.load(assets.loadString)
+          : null;
+      final sectioned =
+          alpine == null && (row['asset'] as String).endsWith('.stage.json')
           ? await SectionedStage.load(
               mapText,
               (asset) => assets.loadString('assets/levels/$asset'),
             )
           : null;
       final document =
+          alpine?.sections.first.document ??
           sectioned?.sections.first.document ??
           LevelDocumentV2.parse(jsonDecode(mapText));
-      if ((sectioned?.contentHash ?? document.contentHash) !=
+      if ((alpine?.contentHash ??
+                  sectioned?.contentHash ??
+                  document.contentHash) !=
               row['contentHash'] ||
-          (sectioned?.title ?? document.title) != row['title']) {
+          (alpine?.title ?? sectioned?.title ?? document.title) !=
+              row['title']) {
         throw const FormatException('Official map identity mismatch.');
       }
       levels.add(
@@ -149,6 +163,7 @@ class CampaignLibrary {
           briefing: (row['briefing'] as List).cast<String>(),
           document: document,
           sectioned: sectioned,
+          alpine: alpine,
         ),
       );
     }

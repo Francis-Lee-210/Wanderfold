@@ -1,3 +1,4 @@
+import 'package:journalocracy_mobile/gameplay/alpine/alpine_mechanics.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/cavern_mechanics.dart';
 
 import 'dart:ui' as ui;
@@ -26,7 +27,8 @@ void main() {
         'prismBridge',
       };
       for (final kind in ComponentKind.values) {
-        if (cavernKinds.contains(kind) ||
+        if (alpineKinds.contains(kind) ||
+            cavernKinds.contains(kind) ||
             kind.name.startsWith('spike') ||
             custom.contains(kind.name)) {
           continue;

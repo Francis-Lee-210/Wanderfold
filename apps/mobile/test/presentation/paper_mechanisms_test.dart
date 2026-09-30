@@ -1,3 +1,4 @@
+import 'package:journalocracy_mobile/gameplay/alpine/alpine_mechanics.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/cavern_mechanics.dart';
 
 import 'dart:convert';
@@ -274,6 +275,7 @@ void main() {
           .where(
             (definition) =>
                 !cavernKinds.contains(definition.kind) &&
+                !alpineKinds.contains(definition.kind) &&
                 definition.sources.isNotEmpty &&
                 !(Platform.environment['SWAYBOUND_MECHANISM_CAPTURE']?.endsWith(
                           '/before.png',

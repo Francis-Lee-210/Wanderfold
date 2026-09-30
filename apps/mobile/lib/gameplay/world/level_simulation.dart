@@ -1,3 +1,4 @@
+import '../alpine/alpine_mechanics.dart';
 import '../movement/game_tuning.dart';
 import '../glowworm/cavern_mechanics.dart';
 import '../movement/player_input_frame.dart';
@@ -33,6 +34,7 @@ class LevelSimulation {
     this.tuning = const GameTuning(),
     this.mechanisms,
     this.cavern,
+    this.alpine,
   }) : _player = geometry.spawn,
        _respawn = geometry.spawn,
        _controller = PlayerMovementController(tuning: tuning) {
@@ -48,6 +50,7 @@ class LevelSimulation {
     if (issues.isNotEmpty) throw LevelFormatException(issues);
     final geometry = LevelGeometry.fromV2(level, tuning: tuning);
     final cavern = CavernMechanics(level);
+    final alpine = AlpineMechanics(level);
     final mechanisms = MechanismSimulation(
       level,
       cavern.enabled
@@ -59,6 +62,7 @@ class LevelSimulation {
       tuning: tuning,
       mechanisms: mechanisms,
       cavern: cavern.enabled ? cavern : null,
+      alpine: alpine.enabled ? alpine : null,
     );
   }
 
@@ -68,6 +72,7 @@ class LevelSimulation {
   final GameTuning tuning;
   final MechanismSimulation? mechanisms;
   final CavernMechanics? cavern;
+  final AlpineMechanics? alpine;
   GameTuning get playerTuning => cavern?.movementTuning(tuning) ?? tuning;
   final PlayerMovementController _controller;
   PlayerKinematicState _player;
@@ -154,6 +159,7 @@ class LevelSimulation {
     return [
       for (final view in world.views)
         if (!cavernKinds.contains(view.entity.kind) &&
+            !alpineKinds.contains(view.entity.kind) &&
             view.entity.binding != null &&
             !isRideableTransport(view.entity.kind) &&
             view.entity.activation != null &&
@@ -169,7 +175,11 @@ class LevelSimulation {
     return mechanisms!.beginStation(id, _player, tuning);
   }
 
-  List<LevelEvent> step(PlayerInputFrame input, {WorldInputFrame? worldInput}) {
+  List<LevelEvent> step(
+    PlayerInputFrame input, {
+    WorldInputFrame? worldInput,
+    double climbIntent = 0,
+  }) {
     if (_paused || _phase == LevelPhase.completed) return const [];
     _ticks++;
     if (_phase == LevelPhase.respawning) {
@@ -190,8 +200,21 @@ class LevelSimulation {
         tuning,
         geometry.collision,
         transport: riddenTransport != null || nearbyStations.isNotEmpty,
+        suppressSoundPulse:
+            alpine?.ownsSoundPulse(_player, climbIntent, tuning) ?? false,
       );
       movementInput = cavern!.movementInput(input);
+    }
+    if (alpine != null && !settlingAtGoal) {
+      alpine!.prepare(
+        _player,
+        input,
+        climbIntent,
+        worldInput ?? WorldInputFrame.empty,
+        _ticks,
+        tuning,
+      );
+      movementInput = alpine!.groundInput(movementInput);
     }
     _jumpHeld = movementInput.jumpHeld;
     final mechanismInput =
@@ -225,6 +248,15 @@ class LevelSimulation {
     _player =
         cavern?.settleSlope(beforeMovement, movement.state, tuning) ??
         movement.state;
+    if (alpine != null && !settlingAtGoal) {
+      _player = alpine!.settle(
+        beforeMovement,
+        _player,
+        climbIntent,
+        tuning,
+        geometry.collision,
+      );
+    }
     final openGates = _currentOpenGates();
     final gateOpened = openGates.difference(_openGates).isNotEmpty;
     _openGates = openGates;
@@ -235,7 +267,9 @@ class LevelSimulation {
     _successfulMechanisms = successful;
     final hitbox = _player.hitbox(playerTuning);
     // Death wins over a goal/checkpoint reached on the same tick.
-    if ((cavern?.hitsThread(previousPlayer, _player, tuning) ?? false) ||
+    if ((alpine?.fatal(previousPlayer, _player, tuning, geometry.collision) ??
+            false) ||
+        (cavern?.hitsThread(previousPlayer, _player, tuning) ?? false) ||
         hitbox.right < 0 ||
         hitbox.left > geometry.width ||
         hitbox.top > geometry.height ||
@@ -281,6 +315,7 @@ class LevelSimulation {
         );
         _lastCheckpoint = index;
         mechanisms?.captureCheckpoint();
+        alpine?.captureCheckpoint();
         events.add(LevelEvent.checkpoint);
       }
     }
@@ -304,6 +339,7 @@ class LevelSimulation {
       'attempts': _attempts,
       'deaths': _deaths,
       'mechanisms': world.exportCheckpoint(),
+      if (alpine != null) 'alpine': alpine!.exportCheckpoint(),
       'inputModes': inputModes.toList(),
     });
   }
@@ -318,6 +354,12 @@ class LevelSimulation {
       throw const FormatException('Checkpoint does not match this level.');
     }
     mechanisms!.importCheckpoint(saved.mechanisms, throughTick: saved.ticks);
+    if (saved.alpine != null) {
+      if (alpine == null) {
+        throw const FormatException('Unexpected alpine state.');
+      }
+      alpine!.importCheckpoint(saved.alpine!);
+    }
     final marker = geometry.checkpoints[saved.checkpoint];
     _respawn = PlayerKinematicState(
       x: (marker.left + marker.right) / 2,
@@ -355,6 +397,7 @@ class LevelSimulation {
   void clearInput() {
     mechanisms?.discardInput(throughTick: _ticks);
     cavern?.discardInput(_ticks);
+    alpine?.discardInput(_ticks);
     _player = _player.copyWith(
       jumpBufferTimeRemaining: 0,
       velocityY: _jumpHeld && _player.velocityY < 0
@@ -387,6 +430,7 @@ class LevelSimulation {
     _respawnTime = 0;
     mechanisms?.restoreCheckpoint(throughTick: _ticks);
     cavern?.reset(_ticks);
+    alpine?.reset(_ticks);
     _openGates = _currentOpenGates();
     _successfulMechanisms = _currentSuccessfulMechanisms();
   }
@@ -405,6 +449,7 @@ class LevelSimulation {
     _attempts++;
     mechanisms?.reset();
     cavern?.reset(_ticks, replenish: false);
+    alpine?.reset(_ticks, restart: true);
     _openGates = _currentOpenGates();
     _successfulMechanisms = _currentSuccessfulMechanisms();
   }

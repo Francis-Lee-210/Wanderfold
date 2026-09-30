@@ -1,0 +1,313 @@
+{
+  "created_at": "2026-09-30T22:02:39+13:00",
+  "issue": 55,
+  "branch": "feat/55-mount-cook-ascent-stage-5-2",
+  "acceptance": {
+    "type": "user_reported",
+    "statement": "这一关基本满意了，可以创建evidence了",
+    "translation": "Broadly satisfied with this level; evidence creation is authorized.",
+    "device_context": "iPhone 16 Pro, following the successful install and launch recorded here",
+    "limits": "General satisfaction, not a per-scenario checklist, measured frame-rate result or independent full hardware acceptance."
+  },
+  "baseline_git_status": {
+    "total": 572,
+    "modified": 47,
+    "deleted": 206,
+    "untracked": 319,
+    "existing": 366,
+    "groups": {
+      "already_deleted": {
+        "entries": 206,
+        "bytes": 0
+      },
+      "art_prompts": {
+        "entries": 70,
+        "bytes": 115780
+      },
+      "code_tests_docs_metadata": {
+        "entries": 60,
+        "bytes": 1829552
+      },
+      "contour_inputs": {
+        "entries": 4,
+        "bytes": 94638680
+      },
+      "optional_authoring_tools": {
+        "entries": 2,
+        "bytes": 6698
+      },
+      "painted_edge_originals": {
+        "entries": 54,
+        "bytes": 118208656
+      },
+      "production_masters": {
+        "entries": 88,
+        "bytes": 172784587
+      },
+      "runtime_art_exports": {
+        "entries": 88,
+        "bytes": 160415852
+      }
+    }
+  },
+  "asset_audit": {
+    "runtime": {
+      "apps/mobile/assets/art/alpine": {
+        "files": 96,
+        "bytes": 186431420,
+        "all_manifest_hashes_match": true,
+        "all_exact_source_copies": true
+      },
+      "apps/web/public/art/alpine": {
+        "files": 17,
+        "bytes": 36942542,
+        "all_manifest_hashes_match": true,
+        "all_exact_source_copies": true
+      }
+    },
+    "production_masters": {
+      "files": 105,
+      "bytes": 212205848
+    },
+    "selected_originals": 54,
+    "selected_rim_paintings": 48,
+    "selected_interior_paintings": 6,
+    "production_prompts": 33,
+    "edge_prompts": 54,
+    "unreferenced_selected_pngs": 0,
+    "unused_prompt_files": 0
+  },
+  "bundle": {
+    "bundle_id": "nz.ac.auckland.cs734.swaybound",
+    "version": "1.0.0",
+    "build": "1",
+    "entry": "lib/main.dart",
+    "mode": "profile",
+    "app_binary_sha256": "1e721e39339c7225f2a8acdc729b8f80fdc14fce3bd6bef7873000a4df29ac7d",
+    "runner_sha256": "d62a0fa59d66d2fc1273897051d3dd9db447bf7409188176264fccc1be3424c8",
+    "alpine_pngs_match_current_source": true,
+    "alpine_png_count": 96,
+    "campaign_and_stage_documents_match": true,
+    "receipts": [
+      {
+        "operation": "install",
+        "outcome": "success",
+        "timestamp": "2026-09-30T21:47:11+13:00",
+        "original_receipt_sha256": "faa206dac050c2996a247a03328d9955cb298bf3156e634b1df41d6198c29ead",
+        "note": "Device identifiers, process identifiers and container URLs omitted"
+      },
+      {
+        "operation": "launch",
+        "outcome": "success",
+        "timestamp": "2026-09-30T21:47:26+13:00",
+        "original_receipt_sha256": "b1e607cb6e1f6e2f7e7ea36e94bb16a5b56cd4e7bfcd7b3a6d3d4adb94ecfed4",
+        "note": "Device identifiers, process identifiers and container URLs omitted"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "focused_capture",
+      "command": "SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter ALPINE_CAPTURE_DIR=/tmp/alpine-accepted-captures SWAYBOUND_SENSOR_CAPTURE=/tmp/alpine-accepted-captures bash scripts/flutter-tool.sh test --no-pub test/alpine test/campaign/alpine_campaign_test.dart test/campaign/campaign_widget_test.dart test/campaign/campaign_layout_test.dart",
+      "cwd": "repository root",
+      "scope": "current evidence pass",
+      "result": "42 passed",
+      "original_log_sha256": "5e21e7dc73ef7ffcf2cba15bf5c051857b263e364f0c76158edbdce6dcd6337a",
+      "original_log_time": "2026-09-30T21:54:13+13:00"
+    },
+    {
+      "id": "final_menu_capture",
+      "command": "SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter SWAYBOUND_SENSOR_CAPTURE=/tmp/alpine-accepted-captures bash scripts/flutter-tool.sh test --no-pub test/campaign/campaign_widget_test.dart",
+      "cwd": "repository root",
+      "scope": "current evidence pass after the bounded art-load capture hook",
+      "result": "5 passed",
+      "original_log_sha256": "10718bd1af32b329d5f55900e8bbdf3ee8b59b700dd469455902d719d10b9ff8",
+      "original_log_time": "2026-09-30T21:57:17+13:00"
+    },
+    {
+      "id": "analysis",
+      "command": "SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze --no-pub",
+      "cwd": "repository root",
+      "scope": "current evidence pass",
+      "result": "No issues found",
+      "original_log_sha256": "ba6e10eccbfc76c01072d875ca4f25ff799cd7eda7987b4b8fa0574ad89f8012",
+      "original_log_time": "2026-09-30T21:59:05+13:00"
+    },
+    {
+      "id": "asset_consistency",
+      "command": "SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh npm run check:alpine",
+      "cwd": "repository root",
+      "scope": "current evidence pass",
+      "result": "passed",
+      "original_log_sha256": "4fd978b082916059c323cdf5eb89f425c5df43febb2d044787f117b2b9a7c791",
+      "original_log_time": "2026-09-30T21:59:50+13:00"
+    },
+    {
+      "id": "legacy",
+      "command": "python3 scripts/glowworm/verify-legacy.py",
+      "cwd": "repository root",
+      "scope": "current evidence pass",
+      "result": "passed",
+      "original_log_sha256": "3adc75d347173394247f8778d506dc4ef20afce80284ec80ba9fec1b0616cd18",
+      "original_log_time": "2026-09-30T21:59:50+13:00"
+    },
+    {
+      "id": "full_mobile",
+      "command": "SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub",
+      "cwd": "repository root",
+      "scope": "preceding implementation pass, before final painter ordering and capture-only test changes; affected scenes and menus were subsequently rechecked",
+      "result": "878 passed, 1 existing skip",
+      "original_log_sha256": "59e8668191923537f705b6beb56190debca88bae0023ef07b423c0dd43af4f71",
+      "original_log_time": "2026-09-30T21:29:25+13:00"
+    },
+    {
+      "id": "root_check",
+      "command": "SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh npm run check",
+      "cwd": "repository root",
+      "scope": "preceding final implementation pass; runtime source unchanged since",
+      "result": "185 Web, 8 API, 47 contracts tests; lint, types, generated assets and builds passed",
+      "original_log_sha256": "789833823f4d778da00947087278dbf416f0a0099cdd38abcd67db1d40876daf",
+      "original_log_time": "2026-09-30T21:34:23+13:00"
+    },
+    {
+      "id": "desktop_runtime",
+      "command": "SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/node-tool.sh npm run test:desktop-playtest --workspace @journalocracy/web",
+      "cwd": "repository root",
+      "scope": "preceding implementation pass; shared mechanics unchanged since; later presentation ordering checked by root suite and scene capture",
+      "result": "36 Dart checks and compiled JavaScript bridge passed",
+      "original_log_sha256": "83bbd42c66263d3294f9164c1e7feff268a8948b70702e458d63a0dd1b279e9e",
+      "original_log_time": "2026-09-30T21:31:17+13:00"
+    },
+    {
+      "id": "ios_build",
+      "command": "SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart",
+      "cwd": "repository root",
+      "scope": "preceding final implementation pass; this bundle was installed and launched",
+      "result": "Built Runner.app (262.7MB)",
+      "original_log_sha256": "e6e7e751239ecb839dd51e8ddd7c00a5c785051cc77cbcea5db060e7e038e1c7",
+      "original_log_time": "2026-09-30T21:38:30+13:00"
+    }
+  ],
+  "route": {
+    "evidence": "Synthetic ideal inputs through production physics; not human first-play timing or hardware evidence",
+    "stageHash": "1893065eaa5c657aaf4073e26374cde32a276040ed7e10dfb299a651babe2e8c",
+    "regions": [
+      {
+        "region": "foothills",
+        "seconds": 28.116666666666667,
+        "deaths": 0,
+        "verticalGain": 1728
+      },
+      {
+        "region": "snowline",
+        "seconds": 27.633333333333333,
+        "deaths": 0,
+        "verticalGain": 1728
+      },
+      {
+        "region": "upper",
+        "seconds": 29.533333333333335,
+        "deaths": 0,
+        "verticalGain": 1728
+      },
+      {
+        "region": "cliff",
+        "seconds": 24.425,
+        "deaths": 0,
+        "verticalGain": 1760
+      }
+    ],
+    "campSceneSeconds": 30,
+    "sunriseSeconds": 22
+  },
+  "images": [
+    {
+      "file": "01-chapter-five.png",
+      "source_capture": "chapter-five-alpine-selected.png",
+      "sha256": "cf986f3dea88a47204a676b6be9b60be3e7b4d84acbecef648964b8953844628",
+      "bytes": 28260,
+      "provenance": "Widget fixture: Chapter 5 after test-owned 5-1 completion; no real saves changed",
+      "device_screenshot": false
+    },
+    {
+      "file": "02-campaign-pause.png",
+      "source_capture": "alpine-campaign-pause.png",
+      "sha256": "420e62a7755fd25121a12f6e203764825c652b9339c6896fd3065479d2b3663e",
+      "bytes": 495030,
+      "provenance": "Widget fixture: shared normal campaign pause menu after asset loading",
+      "device_screenshot": false
+    },
+    {
+      "file": "03-rain-bridge.png",
+      "source_capture": "foothills-wood-open.png",
+      "sha256": "f7ef63038e547a0dcd7e77f22c2122c5ee825d4d077ed6dc1bb6c66d9150efb2",
+      "bytes": 1232573,
+      "provenance": "Production painter fixture: deployed folding bridge and rainy dual peaks",
+      "device_screenshot": false
+    },
+    {
+      "file": "04-crumbling-stones.png",
+      "source_capture": "foothills-crumble-3.png",
+      "sha256": "c27307dd91f38cbedbbdec53b3a91e03f422b9534efce2c729f96c135171333d",
+      "bytes": 1233560,
+      "provenance": "Production painter fixture: injected intermediate crumble animation frame",
+      "device_screenshot": false
+    },
+    {
+      "file": "05-first-snow.png",
+      "source_capture": "snowline-0.png",
+      "sha256": "eddc45df14db0bcdddbc491ba6b19f9e5c4a705328230f8be18316a1f261b730",
+      "bytes": 1044013,
+      "provenance": "Production painter fixture: first snow region entry",
+      "device_screenshot": false
+    },
+    {
+      "file": "06-camp-tea.png",
+      "source_capture": "camp-11.png",
+      "sha256": "0e48c124862123daf99db8da52545dce375dfb4fb119ae3e92868e3125222867",
+      "bytes": 1180696,
+      "provenance": "Production painter fixture: camp scene at authored second 11",
+      "device_screenshot": false
+    },
+    {
+      "file": "07-falling-snowball.png",
+      "source_capture": "upper-falling.png",
+      "sha256": "5ab91e55db69760d4427c0afbec29846d7eb249a0b9c41aca2167f5ddbce71bb",
+      "bytes": 1051355,
+      "provenance": "Production painter fixture: discrete snowball during the falling phase",
+      "device_screenshot": false
+    },
+    {
+      "file": "08-storm-slope.png",
+      "source_capture": "storm-resist.png",
+      "sha256": "bd30642b9f91333bb4d39b4caa18c1345a8ddf3c5968ed60c19e966283f5395d",
+      "bytes": 1028585,
+      "provenance": "Production painter fixture: synthetic sustained-voice resistance on the snow slope",
+      "device_screenshot": false
+    },
+    {
+      "file": "09-cliff-crossing.png",
+      "source_capture": "cliff-gap.png",
+      "sha256": "10b434e61fd02578f3d3cd3050f6dfb09d5bb0ca9fe4a3d27f0669df01723b44",
+      "bytes": 1056424,
+      "provenance": "Production painter fixture: valley crossing between cliff faces",
+      "device_screenshot": false
+    },
+    {
+      "file": "10-summit-sunrise.png",
+      "source_capture": "summit-15.png",
+      "sha256": "67c1965bb724b238222ca91f7fcce1de7196550f4eb7e85714788c16aecfe767",
+      "bytes": 1001924,
+      "provenance": "Production painter fixture: summit at authored second 15, full sun and birds",
+      "device_screenshot": false
+    }
+  ],
+  "limitations": [
+    "Images are Flutter widget/painter fixtures, not iPhone screenshots.",
+    "Selected camera/scene states use inspection fixtures; only authored_route_test validates uninterrupted physics traversal.",
+    "Synthetic signals do not validate microphone, tilt, compass or physical sensor accuracy.",
+    "No new native frame-time, thermal, RSS, Android or live browser end-to-end measurements were performed for this evidence pass.",
+    "Full Mobile result is carried forward with its timing boundary; the final capture hooks and affected menus were separately checked.",
+    "No commit, push, PR, merge or deletion was performed in this evidence/audit pass."
+  ]
+}

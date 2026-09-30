@@ -1,3 +1,4 @@
+import { LEVEL_THEMES, type LevelThemeId } from './themes.js';
 import { canonicalJson } from './canonical-json.js';
 import { CHANNELS, COMPONENTS, componentDefaults } from './catalogue.js';
 import type { ChannelSource, ComponentDefinition, ComponentKind, FallbackControl, ParameterValue } from './catalogue.js';
@@ -6,7 +7,7 @@ import type { GridPoint, TerrainKind, ValidationIssue } from './level-v1.js';
 
 export const V2_LIMITS = { minWidth: 16, maxWidth: 128, minHeight: 12, maxHeight: 64, entities: 256, channels: 32, links: 512, fanOut: 8, trackPoints: 8, bytes: 524288 } as const;
 export const RULES_VERSION = 'swaybound-1';
-export const ASSET_PACKS = ['paper-theatre-v1', 'pixel-ruins-v1', 'glowworm-gouache-v1'] as const;
+export const ASSET_PACKS = ['paper-theatre-v1', 'pixel-ruins-v1', 'glowworm-gouache-v1', 'alpine-gouache-v1'] as const;
 export const DECORATION_KINDS = ['none', 'grass', 'fan', 'cloud', 'gear', 'star'] as const;
 export type DecorationKind = typeof DECORATION_KINDS[number];
 export interface GridRect extends GridPoint { readonly width: number; readonly height: number }
@@ -26,6 +27,7 @@ export interface LevelDocumentV2 {
   readonly schemaVersion: 2;
   readonly rulesVersion: typeof RULES_VERSION;
   readonly assetPackId: typeof ASSET_PACKS[number];
+  readonly themeId?: LevelThemeId;
   readonly title: string;
   readonly dimensions: { readonly width: number; readonly height: number; readonly tileSize: 32 };
   readonly terrain: readonly TerrainKind[];
@@ -61,10 +63,11 @@ function validateWithLimits(value: unknown, mode: ValidationMode, officialGlowwo
   } catch {
     return [{ path: '$', code: 'JSON_DATA', message: 'Expected finite, acyclic Unicode JSON data' }];
   }
-  exact(value, ['schemaVersion', 'rulesVersion', 'assetPackId', 'title', 'dimensions', 'terrain', 'decorations', 'channels', 'entities', 'links'], '$');
+  exact(value, ['schemaVersion', 'rulesVersion', 'assetPackId', 'title', 'dimensions', 'terrain', 'decorations', 'channels', 'entities', 'links', ...(Object.hasOwn(value, 'themeId') ? ['themeId'] : [])], '$');
   if (value.schemaVersion !== 2) issue('$.schemaVersion', 'VERSION', 'Expected schemaVersion 2');
   if (value.rulesVersion !== RULES_VERSION) issue('$.rulesVersion', 'RULES_VERSION', 'Unsupported rules version');
   if (!ASSET_PACKS.includes(value.assetPackId as typeof ASSET_PACKS[number])) issue('$.assetPackId', 'ASSET_PACK', 'Unknown asset pack');
+  if (Object.hasOwn(value, 'themeId') && (!owns(LEVEL_THEMES, value.themeId) || LEVEL_THEMES[value.themeId as LevelThemeId].assetPackId !== value.assetPackId)) issue('$.themeId', 'THEME', 'Unknown theme or incompatible asset pack');
   if (typeof value.title !== 'string' || value.title.length > 80 || (mode === 'playable' && value.title.trim().length === 0)) issue('$.title', 'TITLE', 'Expected a title of at most 80 UTF-16 units; playable levels need a name');
   if (!record(value.dimensions)) { issue('$.dimensions', 'DIMENSIONS', 'Expected dimensions'); return issues; }
   exact(value.dimensions, ['width', 'height', 'tileSize'], '$.dimensions');

@@ -101,57 +101,85 @@ class ThumbControls extends StatelessWidget {
   );
 
   Widget _button(String label, IconData icon, bool held, double size) =>
-      SizedBox.square(
-        dimension: size,
-        child: Semantics(
-          label: tapToHold
-              ? '$label · ${held ? 'tap to release' : 'tap to hold'}'
-              : label,
-          button: tapToHold,
-          enabled: tapToHold ? true : null,
-          toggled: tapToHold ? held : null,
-          onTap: tapToHold ? () => onToggle(label) : null,
-          excludeSemantics: true,
-          child: GestureDetector(
-            excludeFromSemantics: true,
-            onTap: tapToHold ? () => onToggle(label) : null,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: (held ? PaperPalette.light : PaperPalette.paper)
-                    .withValues(alpha: held ? .95 : .76),
-                borderRadius: BorderRadius.circular(22),
-                border: Border.all(
-                  color: PaperPalette.ink.withValues(alpha: held ? .7 : .3),
-                  width: 1.5,
-                ),
-                boxShadow: const [
-                  BoxShadow(color: Color(0x18223C42), offset: Offset(0, 3)),
-                ],
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(6),
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(icon, size: 28, color: PaperPalette.ink),
-                      const SizedBox(height: 2),
-                      Text(
-                        label,
-                        style: const TextStyle(
-                          color: PaperPalette.ink,
-                          fontSize: 10,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: .7,
-                        ),
-                      ),
-                    ],
+      TouchActionButton(
+        label: label,
+        icon: icon,
+        held: held,
+        size: size,
+        tapToHold: tapToHold,
+        onToggle: () => onToggle(label),
+      );
+}
+
+/// Shared touch appearance for ground and contextual climbing actions.
+class TouchActionButton extends StatelessWidget {
+  const TouchActionButton({
+    super.key,
+    required this.label,
+    required this.icon,
+    required this.held,
+    required this.size,
+    required this.tapToHold,
+    required this.onToggle,
+  });
+  final String label;
+  final IconData icon;
+  final bool held, tapToHold;
+  final double size;
+  final VoidCallback onToggle;
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: size,
+    child: Semantics(
+      label: tapToHold
+          ? '$label · ${held ? 'tap to release' : 'tap to hold'}'
+          : label,
+      button: tapToHold,
+      enabled: tapToHold ? true : null,
+      toggled: tapToHold ? held : null,
+      onTap: tapToHold ? onToggle : null,
+      excludeSemantics: true,
+      child: GestureDetector(
+        excludeFromSemantics: true,
+        onTap: tapToHold ? onToggle : null,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: (held ? PaperPalette.light : PaperPalette.paper).withValues(
+              alpha: held ? .95 : .76,
+            ),
+            borderRadius: BorderRadius.circular(22),
+            border: Border.all(
+              color: PaperPalette.ink.withValues(alpha: held ? .7 : .3),
+              width: 1.5,
+            ),
+            boxShadow: const [
+              BoxShadow(color: Color(0x18223C42), offset: Offset(0, 3)),
+            ],
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(6),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(icon, size: 28, color: PaperPalette.ink),
+                  const SizedBox(height: 2),
+                  Text(
+                    label,
+                    style: const TextStyle(
+                      color: PaperPalette.ink,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: .7,
+                    ),
                   ),
-                ),
+                ],
               ),
             ),
           ),
         ),
-      );
+      ),
+    ),
+  );
 }

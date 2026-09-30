@@ -7,4 +7,3 @@ The database reload dialog now disables both “Keep editing” and the reload a
 - `npm run test --workspace @journalocracy/web -- --run src/projects/ProjectEditor.test.tsx`: passed, 3 tests. Includes delayed success, button and Escape busy behavior, and failed reload preserving browser recovery.
 - `npm run lint --workspace @journalocracy/web`: passed.
 - `npm run typecheck --workspace @journalocracy/web`: passed.
-

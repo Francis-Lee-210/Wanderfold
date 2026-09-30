@@ -158,3 +158,17 @@ describe('desktop movement input and clock boundaries', () => {
     expect(listener).not.toHaveBeenCalled()
   })
 })
+
+describe('separate alpine climb intent', () => {
+  it('combines Up and Down and clears them on pause without making a ground jump', () => {
+    const alpine: NonNullable<DesktopState['alpine']> = { climbing:false,resisting:false,ropeTaut:false,hammerSeconds:0,confirmed:[],anchor:null,storm:null,hazards:[] }
+    const { session, invoke } = open({alpine})
+    expect(session.key('KeyW',true)).toBe(true)
+    session.advance(1/120)
+    expect(invoke).toHaveBeenLastCalledWith(expect.objectContaining({climbIntent:-1,movement:expect.objectContaining({jumpPressed:false})}))
+    session.key('ArrowDown',true); session.advance(1/120)
+    expect(invoke).toHaveBeenLastCalledWith(expect.objectContaining({climbIntent:0}))
+    session.command({type:'pause',paused:true}); session.command({type:'pause',paused:false}); session.advance(1/120)
+    expect(invoke).toHaveBeenLastCalledWith(expect.objectContaining({climbIntent:0}))
+  })
+})

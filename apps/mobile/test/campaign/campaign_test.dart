@@ -108,6 +108,7 @@ void main() {
       'resonant-isles',
       'homeward-light',
       'glowworm-cavern',
+      'alpine-ascent',
     ]);
     expect(
       library.levels
@@ -115,14 +116,14 @@ void main() {
           .map((level) => level.id),
       ['uncover-lab', 'ambient-lab', 'pressure-lab', 'region-lab'],
     );
-    expect(library.levels, hasLength(20));
+    expect(library.levels, hasLength(21));
     for (final chapter in library.chapters.keys) {
       expect(
         library.story
             .where((level) => level.chapter == chapter)
             .map((level) => level.number),
         chapter == 5
-            ? [1]
+            ? [1, 2]
             : chapter == 2
             ? [1, 2, 3]
             : [1, 2, 3, 4],
@@ -303,10 +304,11 @@ void main() {
       progress = progress.completed(level, campaignRun());
       if (next != null) expect(progress.unlocked(library, next), true);
     }
-    expect(progress.cleared, hasLength(16));
+    expect(progress.cleared, hasLength(17));
     expect(library.next(library.byId('homeward-light'))!.id, 'glowworm-cavern');
-    expect(library.next(library.byId('glowworm-cavern')), isNull);
-    expect(progress.suggested(library).id, 'glowworm-cavern');
+    expect(library.next(library.byId('glowworm-cavern'))!.id, 'alpine-ascent');
+    expect(library.next(library.byId('alpine-ascent')), isNull);
+    expect(progress.suggested(library).id, 'alpine-ascent');
     for (final lab in library.levels.where((level) => level.laboratory)) {
       expect(progress.cleared.containsKey(lab.id), false);
       expect(progress.unlocked(library, lab), true);
