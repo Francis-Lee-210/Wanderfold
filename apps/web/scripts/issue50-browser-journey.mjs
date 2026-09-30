@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { randomBytes, randomUUID } from 'node:crypto'
-import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises'
+import { mkdir, mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -9,10 +9,11 @@ import { createServer } from 'vite'
 import { loadLocalEnvironment, readConfig } from '../../api/dist/config.js'
 import { buildApp } from '../../api/dist/app.js'
 import { createServices } from '../../api/dist/services.js'
+import { waitForPlayableRuntime } from './issue50-browser-utils.mjs'
 
 const root = fileURLToPath(new URL('../../..', import.meta.url))
 const webRoot = fileURLToPath(new URL('..', import.meta.url))
-const evidence = join(root, 'docs/evidence/2026-09-29-issue50')
+const evidence = process.env.ISSUE50_EVIDENCE_DIRECTORY ?? join(root, 'docs/evidence/2026-09-29-issue50')
 loadLocalEnvironment()
 const databaseUrl = new URL(process.env.TEST_DATABASE_URL ?? '')
 assert.equal(databaseUrl.hostname, '127.0.0.1')
@@ -53,6 +54,22 @@ async function signIn(page, client) {
   try { await page.getByRole('button', { name: /Create stage/ }).waitFor({ timeout: 10000 }) }
   catch { throw new Error(`Sign-in did not open the stage collection: ${(await page.locator('body').innerText()).slice(0, 1000)}`) }
 }
+async function rejectBlockedRuntime(browser) {
+  // Isolate this negative check so a cached runtime cannot conceal a failed load.
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } })
+  try {
+    const page = await context.newPage()
+    let blocked = false
+    await page.route('**/desktop-playtest/runtime.js', route => { blocked = true; return route.abort() })
+    await page.goto(config.webOrigin)
+    await page.getByRole('button', { name: /browser-only sketchbook/ }).click()
+    await page.getByLabel('Import level JSON').setInputFiles(join(root, 'docs/evidence/2026-09-08-editor/authored-map.v2.json'))
+    await page.getByText('Imported as an editable V2 document.').waitFor()
+    await page.getByRole('button', { name: 'Play here' }).click()
+    await assert.rejects(waitForPlayableRuntime(page), /Desktop playtest failed:.*could not load/)
+    assert.equal(blocked, true, 'The runtime request must actually have been blocked')
+  } finally { await context.close() }
+}
 async function journey(browserType, name) {
   const browser = await browserType.launch({ headless: true })
   const authorContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true })
@@ -61,10 +78,12 @@ async function journey(browserType, name) {
   const moderatorPage = await moderatorContext.newPage()
   const errors = []
   for (const page of [authorPage, moderatorPage]) page.on('pageerror', error => errors.push(error.message))
-  const author = await register(`issue50-${name}-author`)
-  const moderator = await register(`issue50-${name}-moderator`)
-  administrators.add(moderator.id)
   try {
+    await rejectBlockedRuntime(browser)
+    console.log(`${name}: blocked desktop runtime correctly rejected`)
+    const author = await register(`issue50-${name}-author`)
+    const moderator = await register(`issue50-${name}-moderator`)
+    administrators.add(moderator.id)
     await request(author, '/api/v1/author-profile', { expectedRevision: 0, displayName: `${name} journey author`, bio: 'Disposable integration fixture.' }, 'PUT')
     await signIn(authorPage, author)
     await authorPage.getByLabel('Name a new stage').fill(`${name} fixed journey`)
@@ -95,7 +114,7 @@ async function journey(browserType, name) {
     await authorPage.screenshot({ path: join(evidence, `${name}-working-draft.png`), fullPage: true })
 
     await authorPage.getByRole('button', { name: 'Play here' }).click()
-    await authorPage.getByRole('dialog').waitFor()
+    await waitForPlayableRuntime(authorPage)
     await authorPage.screenshot({ path: join(evidence, `${name}-browser-playtest.png`), fullPage: true })
     await authorPage.getByRole('button', { name: 'Return to editor ↗' }).click()
     await authorPage.getByRole('button', { name: 'Phone playtest & results' }).click()
@@ -153,9 +172,9 @@ async function journey(browserType, name) {
     await authorPage.getByText('Client-reported pass').waitFor()
     await authorPage.screenshot({ path: join(evidence, `${name}-result-after-draft-edit.png`), fullPage: true })
     await authorPage.getByRole('button', { name: 'Close playtest' }).click()
-    assert.deepEqual(await (await request(null, `/api/v1/community/publications/${history.publication.id}/versions/1`)).json(), publicBefore)
+    assert.deepEqual(await (await request(author, `/api/v1/community/publications/${history.publication.id}/versions/1`)).json(), publicBefore)
     assert.deepEqual(errors, [], `${name}: browser errors`)
-    console.log(`${name}: real browser authoring, fixed snapshot with synthetic client report, independent review and immutable public version passed`)
+    console.log(`${name}: real browser authoring, rendered desktop runtime, fixed snapshot with synthetic client report, independent review and immutable public version passed`)
   } finally {
     await authorContext.close(); await moderatorContext.close(); await browser.close()
   }
