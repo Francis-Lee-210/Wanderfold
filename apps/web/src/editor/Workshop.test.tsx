@@ -8,7 +8,7 @@ import { ProjectEditor } from '../projects/ProjectEditor'
 import { RemoteDraft } from '../projects/remote-draft'
 import type { ServerDraft } from '../projects/api'
 import type { LevelDocumentV2 } from '@journalocracy/contracts'
-import { fitViewport, zoomViewport } from './view/viewport'
+import { fitViewport, MIN_ZOOM, zoomViewport } from './view/viewport'
 
 function open(seed?: LevelDocumentV2) {
   const storage = new Map<string, string>()
@@ -348,7 +348,7 @@ describe('Workshop input and persistence integration', () => {
     const before = model.getSnapshot()
     setMapSize(15, 11)
     fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))
-    expect(screen.getByRole('alert')).toHaveTextContent(/16–128 × 12–64/)
+    expect(screen.getByRole('alert')).toHaveTextContent(/16,384 total cells/)
     expect(model.getSnapshot()).toBe(before)
     setMapSize(16, 12)
     fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))
@@ -778,7 +778,7 @@ describe('Workshop input and persistence integration', () => {
     expect((anchor.x - zoomed.x) / zoomed.scale).toBe((anchor.x - original.x) / original.scale)
     expect((anchor.y - zoomed.y) / zoomed.scale).toBe((anchor.y - original.y) / original.scale)
     expect(zoomViewport(original, 100, anchor).scale).toBe(3)
-    expect(zoomViewport(original, .0001, anchor).scale).toBe(.15)
+    expect(zoomViewport(original, .000001, anchor).scale).toBe(MIN_ZOOM)
   })
   it('includes the release cell even without a final pointer move event', () => {
     const { model } = open(); const canvas = screen.getByLabelText('Level map canvas')

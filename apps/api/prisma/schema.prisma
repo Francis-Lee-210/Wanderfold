@@ -101,6 +101,8 @@ model Draft {
   snapshots PlaytestSnapshot[]
   playtests PlaytestSession[]
   publication Publication?
+  savedVersions SavedVersion[]
+  versionRestores SavedVersionRestore[]
 
   @@unique([ownerId, createKey])
   @@index([ownerId, archivedAt, createdAt, id])
@@ -305,4 +307,42 @@ model CommunityReport {
   @@unique([reporterId, versionId])
   @@index([status, createdAt, id])
   @@map("community_report")
+}
+
+// Named checkpoints may contain incomplete but structurally valid V2 drafts.
+model SavedVersion {
+  id String @id @default(uuid()) @db.Uuid
+  draftId String @map("draft_id") @db.Uuid
+  draft Draft @relation(fields: [draftId], references: [id], onDelete: Cascade)
+  requestId String @map("request_id") @db.Uuid
+  requestHash String @map("request_hash") @db.Char(64)
+  name String @db.VarChar(80)
+  notes String @db.VarChar(1000)
+  draftTitle String @map("draft_title") @db.VarChar(80)
+  document Json
+  schemaVersion Int @map("schema_version")
+  contentHash String @map("content_hash") @db.Char(64)
+  sourceRevision Int @map("source_revision")
+  createdAt DateTime @default(now()) @map("created_at")
+  restores SavedVersionRestore[]
+
+  @@unique([draftId, requestId])
+  @@unique([id, draftId])
+  @@index([draftId, createdAt, id])
+  @@map("saved_version")
+}
+
+model SavedVersionRestore {
+  id String @id @default(uuid()) @db.Uuid
+  draftId String @map("draft_id") @db.Uuid
+  draft Draft @relation(fields: [draftId], references: [id], onDelete: Cascade)
+  versionId String @map("version_id") @db.Uuid
+  version SavedVersion @relation(fields: [versionId, draftId], references: [id, draftId], onDelete: Cascade)
+  requestId String @map("request_id") @db.Uuid
+  requestHash String @map("request_hash") @db.Char(64)
+  result Json
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@unique([draftId, requestId])
+  @@map("saved_version_restore")
 }

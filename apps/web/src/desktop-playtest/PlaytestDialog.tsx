@@ -8,6 +8,10 @@ import { renderDesktopPlaytest } from './renderer'
 import { TransportControls } from './TransportControls'
 import type { DesktopCommand } from './types'
 import './desktop-playtest.css'
+import { GuideSidebar } from '../learn/GuideSidebar'
+import { HelpButton } from '../learn/HelpButton'
+import { topicForComponent } from '../learn/topics'
+import { pauseForGuide } from '../learn/playtest-help'
 
 export default function PlaytestDialog({ document: level, onClose }: { document: LevelDocumentV2; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
@@ -41,6 +45,8 @@ function PlaytestRun({ level, session }: { level: LevelDocumentV2; session: Desk
   const canvas = useRef<HTMLCanvasElement>(null)
   const controls = useRef<HTMLElement>(null)
   const [error, setError] = useState('')
+  const [help, setHelp] = useState<string | null>(null)
+  function openGuide(id: string) { pauseForGuide(session); setHelp(id) }
   const sources = [...new Set(level.channels.map(channel => channel.source))]
   const hasTransport = level.entities.some(entity => entity.kind === 'ferryPlatform' || entity.kind === 'tiltElevator')
   const otherSources = sources.filter(source => level.entities.some(entity => entity.kind !== 'ferryPlatform' && entity.kind !== 'tiltElevator' && level.channels.find(channel => channel.id === entity.binding)?.source === source))
@@ -87,6 +93,7 @@ function PlaytestRun({ level, session }: { level: LevelDocumentV2; session: Desk
     const keydown = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey || failed) return
       const target = event.target
+      if (root.querySelector('.guide-sidebar')) return
       if (target instanceof HTMLElement && target.closest('input, select, textarea, button, a')) return
       if (session.key(event.code, true)) { event.preventDefault(); event.stopPropagation() }
       else if (!event.repeat && event.code === 'KeyR') { event.preventDefault(); event.stopPropagation(); session.command({ type: 'restart' }) }
@@ -112,16 +119,17 @@ function PlaytestRun({ level, session }: { level: LevelDocumentV2; session: Desk
   }, [level, session])
   const paused = state.paused && !state.station
   return <>
+    {help && <GuideSidebar topicId={help} onTopic={setHelp} onClose={() => setHelp(null)} />}
     <div className="desktop-playtest-body">
       <section className="desktop-playtest-stage">
-        <div className="desktop-playtest-runbar"><span role="status">{state.phase === 'completed' ? 'Light restored' : state.station ? 'Isolated sensor preview' : paused ? 'Paused' : state.phase === 'respawning' ? 'Returning to your checkpoint…' : 'Playing'} · Attempt {state.attempts} · {state.elapsedSeconds.toFixed(1)} s</span><div><button disabled={!!state.station || state.phase === 'completed'} onClick={() => send({ type: 'pause', paused: !state.paused }, state.paused)}>{paused ? 'Resume' : 'Pause'}</button><button onClick={() => send({ type: 'restart' }, true)}>Restart</button></div></div>
+        <div className="desktop-playtest-runbar"><span role="status">{state.phase === 'completed' ? 'Light restored' : state.station ? 'Isolated sensor preview' : paused ? 'Paused' : state.phase === 'respawning' ? 'Returning to your checkpoint…' : 'Playing'} · Attempt {state.attempts} · {state.elapsedSeconds.toFixed(1)} s</span><div><HelpButton topic="playtest" label="Help: desktop playtest" onOpen={openGuide} /><button disabled={!!help || !!state.station || state.phase === 'completed'} onClick={() => send({ type: 'pause', paused: !state.paused }, state.paused)}>{paused ? 'Resume' : 'Pause'}</button><button disabled={!!help} onClick={() => send({ type: 'restart' }, true)}>Restart</button></div></div>
         <div className="desktop-playtest-scene"><canvas ref={canvas} tabIndex={0} aria-label={level.entities.some(e => e.kind === 'climbWall') ? 'Playable level. A or D to move, Space to jump. W or S to climb an alpine wall.' : 'Playable level. A or D to move, Space to jump.'} onPointerDown={() => canvas.current?.focus()} />
-          {(paused || state.phase === 'completed') && <div className="desktop-playtest-overlay"><div><h3>{state.phase === 'completed' ? 'Light restored' : 'Paused'}</h3><p>{state.phase === 'completed' ? `${state.attempts} attempt${state.attempts === 1 ? '' : 's'} · ${state.deaths} deaths · ${state.elapsedSeconds.toFixed(1)} seconds` : 'Continue when you are ready.'}</p><button className="primary-button" onClick={() => send(state.phase === 'completed' ? { type: 'restart' } : { type: 'pause', paused: false }, true)}>{state.phase === 'completed' ? 'Play again' : 'Continue'}</button></div></div>}
+          {(paused || state.phase === 'completed') && <div className="desktop-playtest-overlay"><div><h3>{state.phase === 'completed' ? 'Light restored' : 'Paused'}</h3><p>{state.phase === 'completed' ? `${state.attempts} attempt${state.attempts === 1 ? '' : 's'} · ${state.deaths} deaths · ${state.elapsedSeconds.toFixed(1)} seconds` : 'Continue when you are ready.'}</p><button className="primary-button" disabled={!!help} onClick={() => send(state.phase === 'completed' ? { type: 'restart' } : { type: 'pause', paused: false }, true)}>{state.phase === 'completed' ? 'Play again' : 'Continue'}</button></div></div>}
         </div>
         <div className="desktop-playtest-caption"><span>{state.alpine?.ropeTaut ? 'Rope holding · Up to regain the wall' : state.alpine?.climbing ? 'Climbing · short sound sets the nearest piton' : state.alpine?.storm ? state.alpine.resisting ? 'Voice steady · walk uphill on the snow slope' : 'On the slope · sustain sound to resist downhill wind' : 'Playing the draft as it was when you opened this player.'}</span><span>{state.checkpoints.length} checkpoint{state.checkpoints.length === 1 ? '' : 's'} reached</span></div>
       </section>
       <aside ref={controls} tabIndex={-1} className="desktop-playtest-controls" aria-label="Author sensor controls">
-        <h3>{activeEntity ? `Preview · ${COMPONENTS[activeEntity.kind].label}` : 'Author sensor controls'}</h3>
+        <div className="guide-heading"><h3>{activeEntity ? `Preview · ${COMPONENTS[activeEntity.kind].label}` : 'Author sensor controls'}</h3><HelpButton topic={activeEntity ? topicForComponent(activeEntity.kind) : 'activation'} onOpen={openGuide} /></div>
         <p>{activeEntity ? 'The traveller is paused. Only this mechanism and its linked response are previewed.' : 'Equivalent phone input, directly in the running stage.'}</p>
         {!state.station && state.riddenTransport && <TransportControls key={state.riddenTransport.id} transport={state.riddenTransport} disabled={paused || state.phase !== 'playing'} send={send} />}
         {!state.station && hasTransport && !state.riddenTransport && <p className="desktop-playtest-boarding">Board a ferry or elevator to use its live tilt controls.</p>}

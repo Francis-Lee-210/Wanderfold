@@ -1,0 +1,35 @@
+{
+  "runtime": "compiled shared Dart",
+  "measurements": [
+    {
+      "width": 512,
+      "height": 32,
+      "entities": 2,
+      "buildMs": 51.474625
+    },
+    {
+      "width": 1024,
+      "height": 16,
+      "entities": 2,
+      "buildMs": 33.678
+    },
+    {
+      "width": 16,
+      "height": 1024,
+      "entities": 2,
+      "buildMs": 28.968957999999986
+    },
+    {
+      "width": 1365,
+      "height": 12,
+      "entities": 2,
+      "buildMs": 25.370584000000008
+    },
+    {
+      "width": 1365,
+      "height": 12,
+      "entities": 256,
+      "buildMs": 59.919916
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "scope": "Local Chromium and WebKit browser acceptance; no physical phone or publication claim",
+  "testedAt": "2026-09-30T14:14:50.762Z",
+  "sourceBaseCommit": "f165c74b0910b25809db675e691e25f7fb00b7bf",
+  "sourceState": "Applied W05 working tree; feature source committed after successful verification",
+  "runtimeSha256": "749905efec8f0dc4535c09d6da8d026898faf97a60e2349c49e0299660bf1801",
+  "results": [
+    {
+      "browser": "chromium",
+      "draftId": "afae0998-9166-48ed-93fa-39554b0f6e56",
+      "draftRevision": 6,
+      "fixedVersions": [
+        {
+          "id": "a2d125bd-dfbf-45d8-ba7e-aac0d7e61cc2",
+          "name": "V1 playable chromium",
+          "sourceRevision": 2,
+          "contentHash": "0eb6dc181973015242eda96ac26b44dc6ad35c921da6e9a8154680b2b058a607",
+          "createdAt": "2026-09-30T14:14:43.162Z"
+        },
+        {
+          "id": "41e14cb0-77cb-4a37-8cca-d0afacf19c70",
+          "name": "V2 playable chromium",
+          "sourceRevision": 3,
+          "contentHash": "182d467571dd9e8bd55a0108e672a629e892c7ffcd894548061c316c1c9cfdf3",
+          "createdAt": "2026-09-30T14:14:43.743Z"
+        },
+        {
+          "id": "1971c39d-5d8e-4706-9e08-88bbf7c0f03a",
+          "name": "Before restoring V1 playable chromium",
+          "sourceRevision": 5,
+          "contentHash": "ab08bf868f86857ab30dbaf49409cef472f9f7465a44ee2685c8ca47641f19f7",
+          "createdAt": "2026-09-30T14:14:45.378Z"
+        }
+      ],
+      "duplicateId": "015a7b25-a370-42a0-a030-72481c885307",
+      "duplicateRevision": 2,
+      "incompleteVersionId": "966d1d26-467f-4b68-9400-aa7f881fc31a",
+      "compiledRuntimeFixedInputVerified": true,
+      "restoreRequests": 2
+    },
+    {
+      "browser": "webkit",
+      "draftId": "c95558af-0fd5-44a4-af1c-cad959249c19",
+      "draftRevision": 6,
+      "fixedVersions": [
+        {
+          "id": "687b17b0-5766-4130-a51b-3148a16758ba",
+          "name": "V1 playable webkit",
+          "sourceRevision": 2,
+          "contentHash": "e185a86e47a650555dd0850259ace652a74a11d6f5f449f107d8cf26fd80483b",
+          "createdAt": "2026-09-30T14:14:48.113Z"
+        },
+        {
+          "id": "3e4f8582-5dcf-4031-b039-bfaad8c42ff4",
+          "name": "V2 playable webkit",
+          "sourceRevision": 3,
+          "contentHash": "811a932e08808324aebfd461063bc8db7f67ef58eeccdc6a2e3e7a23767660f8",
+          "createdAt": "2026-09-30T14:14:48.541Z"
+        },
+        {
+          "id": "7ec18806-1f43-4bdf-aa52-afe40244bc92",
+          "name": "Before restoring V1 playable webkit",
+          "sourceRevision": 5,
+          "contentHash": "57540321a41240be07096321e6905d34417902f630b035df512f02cb57c89b44",
+          "createdAt": "2026-09-30T14:14:49.850Z"
+        }
+      ],
+      "duplicateId": "23072f4c-aee6-431d-a107-107c1f6c2b30",
+      "duplicateRevision": 2,
+      "incompleteVersionId": "9a39704f-b9f5-454c-ae24-d34dd757b2e4",
+      "compiledRuntimeFixedInputVerified": true,
+      "restoreRequests": 2
+    }
+  ]
+}

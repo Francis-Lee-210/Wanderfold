@@ -4,6 +4,8 @@ status: accepted
 
 # Bound four continuous regions in the official Glowworm stage
 
+The ordinary authoring axis limits below are superseded by [ADR 0006](0006-bound-authoring-by-resource-budget.md). The trusted official-region limits and provenance boundary remain in force.
+
 The 2026-09-28 device review requests exactly four continuous regions, denser
 encounters, less empty walking and larger maps scoped to 5-1. This supersedes
 ADR 0002's 25 ordinary-sized section documents, while retaining its deterministic

@@ -62,6 +62,10 @@ The playtest HTTP smoke additionally creates a snapshot, edits the draft, resolv
 - `GET /api/v1/drafts/:id`: owner's complete stored authoring document.
 - `PUT /api/v1/drafts/:id`: `{expectedRevision, document}`; transactionally compares and increments revision.
 - `PATCH /api/v1/drafts/:id/archive`: `{expectedRevision, archived}`; reversible archive or restore with revision checks.
+- `GET /api/v1/drafts/:id/saved-versions?limit=10&cursor=...`: active owner draft's named version metadata, maximum 20 per page.
+- `POST /api/v1/drafts/:id/saved-versions`: `{requestId, expectedRevision, name, notes}` captures the exact stored revision, including incomplete V2 authoring data.
+- `GET /api/v1/drafts/:id/saved-versions/:versionId`: fixed authoring document with its content hash and version metadata.
+- `POST /api/v1/drafts/:id/saved-versions/:versionId/restore`: `{requestId, expectedRevision}` advances the draft atomically; repeated identical requests return the original acknowledgement without restoring again.
 - `POST /api/v1/playtest-sessions`: `{draftId, expectedRevision, requestId}`; creates an immutable saved snapshot/session, replaces only that map's prior session, returns raw access credentials once.
 - `GET /api/v1/drafts/:id/playtest-sessions?cursor=...`: owner-only session history, 20 per page.
 - `GET /api/v1/playtest-sessions/:id`: owner-only state, exact snapshot metadata, current draft revision and bounded client reports.
@@ -84,3 +88,18 @@ snapshot/rules/input-source checks with temporary playtests. Public and temporar
 credentials are not interchangeable. See the public-play section of the
 [publication protocol](../../docs/SWAYBOUND_PUBLICATIONS.md) for expiry,
 visibility, limits and precise receipt semantics.
+
+`versions/` owns named Saved Versions and immutable restore receipts, independently
+of playable snapshots. Apply the Saved Versions migration before starting this
+API; startup checks both tables. See [Saved Versions protocol](../../docs/SWAYBOUND_SAVED_VERSIONS.md)
+for exact retry/reconciliation, ownership, recovery and verification rules.
+
+## Authoring map capacity
+
+Ordinary V2 draft and fixed-snapshot validation shares the contracts resource
+budget: minimum 16 × 12, maximum 16,384 cells, maximum 524,288 canonical UTF-8
+bytes. Counts for entities/channels/links/tracks remain bounded as before. The
+2 MiB HTTP body limit is a transport ceiling, not an expanded document allowance.
+`test/integration/large-maps.test.ts` checks four extreme aspect ratios through
+HTTP, persistence, later revision edits and fixed playtest resolution; invalid
+updates must leave the stored revision and content hash unchanged.
