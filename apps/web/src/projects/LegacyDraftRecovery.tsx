@@ -14,12 +14,12 @@ export function LegacyDraftRecovery({ account, accessAvailable = false, onOpen }
   const [confirming, setConfirming] = useState(false), [busy, setBusy] = useState(false), [error, setError] = useState('')
   const [receipt, setReceipt] = useState<{ owner: string; fingerprint: string } | null>(null)
   const lifetime = useRef(0), inFlight = useRef(false)
-  const allowed = useRef(!!account?.emailVerified && accessAvailable)
+  const allowed = useRef(!!account && accessAvailable)
   const currentOwner = useRef(account?.id)
   useLayoutEffect(() => {
     currentOwner.current = account?.id
-    allowed.current = !!account?.emailVerified && accessAvailable
-  }, [account?.id, account?.emailVerified, accessAvailable])
+    allowed.current = !!account && accessAvailable
+  }, [account, accessAvailable])
   const imported = !!account && 'fingerprint' in source && receipt?.owner === account.id && receipt.fingerprint === source.fingerprint
   useEffect(() => {
     const changed = (event: StorageEvent) => {
@@ -69,10 +69,10 @@ export function LegacyDraftRecovery({ account, accessAvailable = false, onOpen }
       <div className="legacy-draft-actions"><button disabled={busy} onClick={exportCopy}>{source.record ? 'Export previous draft JSON' : 'Export recovery files'}</button>
         {account && source.record && <button disabled={busy || !accessAvailable} onClick={() => { setConfirming(true); setError('') }}>{imported ? 'Open imported stage' : 'Import into this account'}</button>}
       </div>
-      {!account && source.record && <p>Sign in with a verified account to import this copy into an owned stage.</p>}
+      {!account && source.record && <p>Sign in to import this copy into an owned stage.</p>}
       {imported && <p>This copy has already been imported into this account. Its browser original is retained for export.</p>}
       {confirming && account && <div className="legacy-import-confirmation" role="group" aria-label="Confirm browser draft import">
-        <p>{imported ? 'Open the previously imported stage' : 'Save a separate stage'} for {account.name} ({account.email}). {imported ? 'No new stage will be created.' : 'No existing account stage will be replaced.'}</p>
+        <p>{imported ? 'Open the previously imported stage' : 'Save a separate stage'} for {account.name} ({account.username || account.email || 'your account'}). {imported ? 'No new stage will be created.' : 'No existing account stage will be replaced.'}</p>
         <button disabled={busy} onClick={() => setConfirming(false)}>Cancel import</button><button className="primary-button" disabled={busy || !accessAvailable} onClick={() => { void importCopy() }}>{busy ? 'Importing…' : imported ? 'Confirm open' : 'Confirm import'}</button>
       </div>}
     </>}

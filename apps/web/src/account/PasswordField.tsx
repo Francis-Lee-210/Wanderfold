@@ -3,7 +3,7 @@ import type { FormEvent } from 'react'
 import { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from '@journalocracy/contracts'
 
 export function PasswordField({ name, label, creating, describedBy, invalid, onInput }: {
-  name: 'password' | 'confirmPassword'
+  name: 'password' | 'confirmPassword' | 'currentPassword' | 'newPassword'
   label: string
   creating: boolean
   describedBy?: string

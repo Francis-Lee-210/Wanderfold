@@ -75,7 +75,7 @@ async function accountFlow(name, browserType) {
     await inbox.getByRole('button', { name: 'Update password' }).click()
     await inbox.getByRole('status').getByText(/Existing sessions were revoked/).waitFor()
     await inbox.screenshot({ path: join(screenshots, `${name.toLowerCase()}-password-reset.png`), fullPage: true })
-    await inbox.getByLabel('Email address').fill(email)
+    await inbox.getByLabel('Username or email').fill(email)
     await inbox.locator('input[name="password"]').fill(newPassword)
     await inbox.getByRole('button', { name: /Sign in/ }).click()
     await inbox.getByText(`${email} · Verified email · Signed in`).waitFor()

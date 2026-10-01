@@ -13,7 +13,7 @@ import { createServices } from '../../api/dist/services.js'
 
 const root = fileURLToPath(new URL('../../..', import.meta.url))
 const webRoot = fileURLToPath(new URL('..', import.meta.url))
-const evidence = join(root, 'docs/evidence/2026-10-01-account-authoring')
+const evidence = join(root, 'docs/evidence/2026-10-01-flexible-identity/account-authoring')
 const legacyPrefix = 'swaybound:recovery:local:workshop:'
 loadLocalEnvironment()
 const databaseUrl = new URL(process.env.TEST_DATABASE_URL ?? '')
@@ -51,15 +51,12 @@ async function journey(browserType, name) {
     await page.getByRole('heading', { name: 'Welcome back.' }).waitFor()
     await page.evaluate(({ prefix, copies }) => copies.forEach((copy, slot) => localStorage.setItem(`${prefix}${slot}`, copy)), { prefix: legacyPrefix, copies })
     await page.reload()
-    await page.getByRole('button', { name: 'Export previous draft JSON' }).waitFor()
+    await page.getByRole('heading', { name: 'Welcome back.' }).waitFor()
+    assert.equal(await page.getByRole('button', { name: 'Export previous draft JSON' }).count(), 0)
     assert.equal(await page.getByRole('button', { name: /sketchbook/i }).count(), 0)
     assert.equal(await page.getByRole('button', { name: 'Import into this account' }).count(), 0)
-    const downloaded = page.waitForEvent('download')
-    await page.getByRole('button', { name: 'Export previous draft JSON' }).click()
-    const download = await downloaded
-    assert.deepEqual(parseLevelV2(JSON.parse(await readFile(await download.path(), 'utf8'))), document)
     assert.deepEqual(await originals(), copies)
-    await page.screenshot({ path: join(evidence, `${name}-signed-out-export.png`), fullPage: true })
+    await page.screenshot({ path: join(evidence, `${name}-signed-out-preserved.png`), fullPage: true })
 
     await page.getByRole('button', { name: 'Create an account' }).click()
     await page.getByLabel('Your name').fill(`${name} author`)
@@ -67,11 +64,13 @@ async function journey(browserType, name) {
     await page.locator('input[name="password"]').fill(password)
     const confirmation = page.locator('input[name="confirmPassword"]')
     if (await confirmation.count()) await confirmation.fill(password)
-    const registered = page.waitForResponse(response => new URL(response.url()).pathname === '/api/auth/sign-up/email')
+    const registered = page.waitForResponse(response => new URL(response.url()).pathname === '/api/auth/sign-up/identity')
     await page.getByRole('button', { name: /Create account/ }).click()
     const signup = await registered
     assert.equal(signup.status(), 200)
-    account = (await signup.json()).user
+    assert.equal((await signup.json()).status, true)
+    account = await services.database.user.findUnique({ where: { email } })
+    assert.ok(account, 'The fictional test registration must persist an account')
     await page.getByRole('heading', { name: 'Check your local inbox.' }).waitFor()
     await services.mail.flush()
     const verification = (await services.mail.list()).find(mail => mail.to === email)
@@ -83,6 +82,11 @@ async function journey(browserType, name) {
     await page.locator('input[name="password"]').fill(password)
     await page.getByRole('button', { name: /Sign in/ }).click()
     await page.getByRole('button', { name: 'Import into this account' }).waitFor()
+    const downloaded = page.waitForEvent('download')
+    await page.getByRole('button', { name: 'Export previous draft JSON' }).click()
+    const download = await downloaded
+    assert.deepEqual(parseLevelV2(JSON.parse(await readFile(await download.path(), 'utf8'))), document)
+    assert.deepEqual(await originals(), copies)
     assert.equal((await drafts()).length, 0, 'Signing in must not silently assign anonymous work')
     await page.getByRole('button', { name: 'Import into this account' }).click()
     await page.getByRole('button', { name: 'Cancel import' }).click()
@@ -115,7 +119,7 @@ async function journey(browserType, name) {
     assert.equal((await drafts()).length, 1, 'Opening an acknowledged import must not duplicate it')
     assert.deepEqual(await originals(), copies)
     assert.deepEqual(errors, [])
-    console.log(`${name}: signed-out export, explicit owner import, cancellation, persistence, reload and deduplicated opening passed`)
+    console.log(`${name}: signed-out preservation, signed-in export, explicit owner import, cancellation, persistence, reload and deduplicated opening passed`)
   } finally { await context.close(); await browser.close() }
 }
 

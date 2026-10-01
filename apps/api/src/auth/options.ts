@@ -5,6 +5,12 @@ import { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from '@journalocracy/contrac
 // or external identity provider is enabled by this local configuration.
 export const authOptions = {
   appName: 'Swaybound',
+  user: {
+    additionalFields: {
+      username: { type: 'string', required: false, unique: true, input: false },
+      emailEnabled: { type: 'boolean', required: true, defaultValue: true, input: false, returned: false },
+    },
+  },
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: true,
@@ -23,7 +29,13 @@ export const authOptions = {
     customRules: {
       '/sign-in/email': { window: 60, max: 5 },
       '/sign-up/email': { window: 60, max: 5 },
+      '/sign-in/identity': { window: 60, max: 5 },
+      '/sign-up/identity': { window: 60, max: 5 },
+      '/account/username': { window: 60, max: 5 },
+      '/account/email': { window: 60, max: 3 },
+      '/account/password': { window: 60, max: 5 },
       '/request-password-reset': { window: 60, max: 3 },
+      '/request-identity-password-reset': { window: 60, max: 3 },
     },
   },
   logger: { disabled: true },

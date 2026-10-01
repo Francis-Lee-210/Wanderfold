@@ -49,7 +49,7 @@ async function register(name) {
 }
 async function signIn(page, client) {
   await page.goto(config.webOrigin)
-  await page.getByLabel('Email address').fill(client.email)
+  await page.getByLabel('Username or email').fill(client.email)
   await page.locator('input[name="password"]').fill(client.password)
   await page.getByRole('button', { name: /Sign in/ }).click()
   try { await page.getByRole('button', { name: /Create stage/ }).waitFor({ timeout: 10000 }) }
