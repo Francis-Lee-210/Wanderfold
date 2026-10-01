@@ -4060,5 +4060,50 @@
         "pivot": 947.0
       }
     ]
+  },
+  "pressure-plate-v1": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "203b7f0cea931b26d46152b483003aeb9810cb08ada1714625b29917337b64ec",
+    "promptSha256": "c67b11507defba81ee759bb0802825ac3da41dae382a963c8631f7013c80076b",
+    "referenceHashes": {
+      "art/round-door-journey/production/masters/volcanic-props-v2.png": "7f97191c598e45d35b409b655604de2b13e2cb3dac354bb11c6effd0be22dcac"
+    },
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          768,
+          1024
+        ],
+        "inkBounds": [
+          42,
+          393,
+          760,
+          649
+        ],
+        "feet": 649,
+        "height": 256,
+        "pivot": 401.0
+      },
+      {
+        "rect": [
+          768,
+          0,
+          768,
+          1024
+        ],
+        "inkBounds": [
+          25,
+          444,
+          727,
+          649
+        ],
+        "feet": 649,
+        "height": 205,
+        "pivot": 376.0
+      }
+    ]
   }
 }

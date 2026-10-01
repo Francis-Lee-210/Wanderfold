@@ -26,25 +26,25 @@ function map(zone,width=64,pastoral=false) {
   return {d,floor,e,vent,rest,finish};
 }
 const maps=[];
-let m=map('village',108,true);
-m.floor(0,12);m.floor(18,24,13);m.floor(24,26,14);m.floor(26,52);m.floor(55,89);m.floor(92,108);
-// Raised stone refuges let deliveries pass below without clipping through rock.
-for(const [a,b] of [[33,37],[43,47],[63,68],[76,81]])for(let x=a;x<b;x++)m.d.terrain[13*108+x]='oneWay';
+let m=map('village',124,true);
+m.floor(0,12);m.floor(18,24,13);m.floor(24,26,14);m.floor(26,60);m.floor(63,105);m.floor(108,124);
+// Each delivery lane starts beyond its own clear checkpoint approach.
+// Raised rear terraces share ground materials; deliveries stay in front.
+for(const [a,b] of [[41,45],[51,55],[79,84],[92,97]])for(let x=a;x<b;x++)m.d.terrain[13*124+x]='oneWay';
 m.e('tiltElevator','mill-float',12,16,{width:6,activation:{x:10,y:10,width:10,height:8},track:[{x:12,y:16},{x:12,y:15}],parameters:{speed:96}});
-m.rest(8);m.rest(28);m.rest(56);m.rest(93);maps.push(m.finish());
+m.rest(8);m.rest(28);m.rest(64);m.rest(109);maps.push(m.finish());
 m=map('threshold',32,true);m.floor(0,32);m.floor(21,23,14);m.floor(23,32,13);m.rest(7);m.rest(20);maps.push(m.finish(3,29,12));
 m=map('ash',96);m.floor(0,25);m.floor(34,96);m.rest(10);m.rest(37);m.rest(60);m.rest(82);m.vent(15);m.vent(43);m.vent(49,1400);
-m.e('rockfall','ash-rockfall',70,2,{width:2,height:13,parameters:{warningMs:1400,speed:260,periodMs:5500}});maps.push(m.finish());
+m.e('rockfall','ash-rockfall',70,2,{width:2,height:13,parameters:{warningMs:1400,speed:300,periodMs:5500}});maps.push(m.finish());
 m=map('causeway',128);m.floor(0,18);m.floor(24,43);m.floor(49,61);m.floor(69,128);
 m.floor(69,73,13);m.floor(76,78,13);m.floor(81,83,13);m.floor(86,88,13);m.floor(91,95,13);
 m.e('foldingBridge','fold',18,15,{width:6,activation:{x:15,y:13,width:3,height:2},parameters:{target:650,dwellMs:500}});
 m.e('prismBridge','prism',43,13,{width:6,activation:{x:40,y:13,width:3,height:2},parameters:{target:-250,tolerance:120,dwellMs:700}});
 for(let i=0;i<4;i++)m.e('crumblingLedge',`crumble-${i}`,61+i*2,15,{width:2,parameters:{warningMs:650}});m.rest(26);m.rest(51);m.rest(70,12);m.rest(91,12);m.vent(100);
-m.e('rockfall','causeway-rockfall',112,2,{width:2,height:13,parameters:{warningMs:1400,speed:260,periodMs:5500}});maps.push(m.finish());
+m.e('rockfall','causeway-rockfall',112,2,{width:2,height:13,parameters:{warningMs:1400,speed:300,periodMs:5500}});maps.push(m.finish());
 m=map('companions',176);
 m.floor(0,18);m.floor(24,51);m.floor(54,75);m.floor(81,101);m.floor(104,128);m.floor(131,149);m.floor(157,176);
 for(const x of [36,62,93,121])m.floor(x,x+1,14);
-m.d.terrain[14*176+137]='oneWay';
 for(let x=138;x<142;x++)m.d.terrain[13*176+x]='oneWay';
 m.e('foldingBridge','cooperative-crossing',18,15,{width:6,activation:{x:15,y:13,width:3,height:2},parameters:{target:650,dwellMs:500}});
 m.e('foldingBridge','aid-crossing',149,15,{width:8,activation:{x:147,y:13,width:2,height:2},parameters:{target:650,dwellMs:500}});
@@ -52,7 +52,7 @@ m.e('gate','entry-grate',7,11,{height:4});
 m.e('flameVent','protective-fire',136,14,{width:2,height:1});
 m.e('gate','safe-exit',167,11,{height:4});
 for(let i=0;i<3;i++)m.e('crumblingLedge',`chase-crumble-${i}`,75+i*2,15,{width:2,parameters:{warningMs:650}});
-for(const x of [68,124])m.e('rockfall',`chase-rock-${x}`,x,2,{width:2,height:13,parameters:{warningMs:1400,speed:260,periodMs:5500}});
+for(const x of [68,124])m.e('rockfall',`chase-rock-${x}`,x,2,{width:2,height:13,parameters:{warningMs:1400,speed:300,periodMs:5500}});
 m.vent(44,700);m.vent(117,1200);m.rest(11);m.rest(86);m.rest(159);m.rest(163);maps.push(m.finish(10,174));
 m=map('return',48);m.floor(0,18);m.floor(21,48);m.rest(6);m.vent(28,600);maps.push(m.finish());
 m=map('feast',32,true);m.floor(0,32);m.rest(6);m.rest(20);maps.push(m.finish(3,26));
@@ -73,8 +73,8 @@ const courseFor = zone => ({rescue:zone==='companions'?{
  pressure:zone==='ash'?{plate:[1248,452,1372,482],sealed:'vent-43',redirected:'vent-49'}:null,
  tide:zone==='causeway'?{bounds:[2336,400,2912,576],trigger:[2432,416,2496,432],high:416,low:526,periodMs:12000}:null,
  watermill:zone==='village'?'mill-float':null, deliveries:zone==='village'?[
- {id:'orchard-barrel',kind:'barrel',left:950,right:1630,feet:480,periodMs:5200,phaseMs:0},
- {id:'delivery-cart',kind:'cart',left:1824,right:2816,feet:480,periodMs:7600,phaseMs:1200},
+ {id:'orchard-barrel',kind:'barrel',left:1206,right:1886,feet:480,periodMs:5200,phaseMs:0},
+ {id:'delivery-cart',kind:'cart',left:2336,right:3328,feet:480,periodMs:7600,phaseMs:1200},
 ]:[]});
 const sections=maps.map((d,i)=>{const [zone,label,hint,scenic]=copy[i],asset=`assets/levels/round-door-${zone}.region.json`;output(`apps/mobile/${asset}`,d);return {id:`round-door-${zone}`,zone,label,hint,scenic,asset,sha256:hash(d),course:courseFor(zone)};});
 const stage={schemaVersion:1,id:'round-door-journey',rulesVersion:'swaybound-1/round-door-2',assetPackId:'round-door-gouache-v1',sections};

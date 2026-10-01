@@ -53,6 +53,7 @@ ink('trail-exit','volcanic-props-v2',3);
 ink('basalt-rock','volcanic-props-v2',4);
 ink('echo-stone','volcanic-props-v2',5);
 ink('vent','volcanic-props-v2',2);
+['idle','pressed'].forEach((state,i)=>ink(`pressure-plate-${state}`,'pressure-plate-v1',i));
 rect('crumble','terrain-props-v1',[545,691,465,250]);
 rect('mirror','terrain-props-v1',[1066,532,322,405]);
 rect('receiver','terrain-props-v1',[1360,770,150,172]);

@@ -39,6 +39,8 @@ void main() {
         ('village', 1, 'village-water-raised'),
         ('village', 2, 'orchard-deliveries'),
         ('village', 3, 'delivery-refuges'),
+        ('village', 4, 'orchard-checkpoint-spacing'),
+        ('village', 5, 'delivery-checkpoint-spacing'),
         ('threshold', null, 'start-no-cloak'),
         ('threshold', 20, 'round-door-endpoint'),
         ('threshold', 9.5, 'cloak-magic'),
@@ -49,6 +51,7 @@ void main() {
         ('ash', 10, 'thermal-lift'),
         ('ash', 11, 'cloak-glide'),
         ('ash', 12, 'pressure-warning'),
+        ('ash', 16, 'pressure-idle'),
         ('ash', 13, 'pressure-release'),
         ('ash', 14, 'rockfall-warning'),
         ('ash', 15, 'rockfall-falling'),
@@ -159,10 +162,20 @@ void main() {
           }
           if (frame.$2 == 2 || frame.$2 == 3) {
             r.world.placeAtSafeSupport(
-              x: frame.$2 == 2 ? 1130 : 2100,
+              x: frame.$2 == 2 ? 1386 : 2612,
               feet: 416,
             );
             r.encounters.ticks = frame.$2 == 2 ? 639 : 694;
+          } else if (frame.$2 == 4 || frame.$2 == 5) {
+            r.world.placeAtSafeSupport(
+              x: frame.$2 == 4 ? 912 : 2064,
+              feet: 480,
+            );
+            r.world.step(PlayerInputFrame.idle);
+            r.world.placeAtSafeSupport(
+              x: frame.$2 == 4 ? 1040 : 2190,
+              feet: 480,
+            );
           }
         } else if (frame.$1 == 'ash' && frame.$2 != null && frame.$2! >= 10) {
           r.setPaused(false);
@@ -178,6 +191,8 @@ void main() {
                 WorldInputFrame.empty,
               );
             }
+          } else if (frame.$2 == 16) {
+            r.world.placeAtSafeSupport(x: 1210, feet: 480);
           } else if (frame.$2! < 14) {
             r.world.placeAtSafeSupport(x: 1310, feet: 480);
             for (var i = 0; i < (frame.$2 == 12 ? 60 : 175); i++) {

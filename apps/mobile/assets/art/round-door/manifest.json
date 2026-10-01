@@ -151,6 +151,12 @@
       "width": 1902,
       "height": 827,
       "sha256": "bb60f7ef013f4f8c6f5b083f42daa7493dff4b588f02da926f1376c9a251666a"
+    },
+    "pressure-plate-v1": {
+      "file": "pressure-plate-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "203b7f0cea931b26d46152b483003aeb9810cb08ada1714625b29917337b64ec"
     }
   },
   "sprites": {
@@ -980,6 +986,24 @@
         166,
         508,
         287
+      ]
+    },
+    "pressure-plate-idle": {
+      "asset": "pressure-plate-v1",
+      "rect": [
+        42,
+        393,
+        718,
+        256
+      ]
+    },
+    "pressure-plate-pressed": {
+      "asset": "pressure-plate-v1",
+      "rect": [
+        793,
+        444,
+        702,
+        205
       ]
     },
     "crumble": {

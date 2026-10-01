@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/gameplay/input/world_input_frame.dart';
+import 'package:journalocracy_mobile/levels/component_catalogue.dart';
 import 'package:journalocracy_mobile/gameplay/movement/game_tuning.dart';
 import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
 import 'package:journalocracy_mobile/gameplay/movement/player_kinematic_state.dart';
@@ -189,6 +190,51 @@ void main() {
       drive(r);
     });
   }
+  test(
+    'all four long volcanic falls move faster after the full warning',
+    () async {
+      final stage = await loadStage();
+      var count = 0;
+      for (final s in stage.sections) {
+        for (final rock in s.document.entities.where(
+          (e) => e.kind == ComponentKind.rockfall,
+        )) {
+          count++;
+          final mechanics = AlpineMechanics(s.document);
+          final player = PlayerKinematicState(
+            x: rock.x * 32 - 120,
+            y: 466,
+            grounded: true,
+          );
+          void step(int tick) => mechanics.prepare(
+            player,
+            PlayerInputFrame.idle,
+            0,
+            WorldInputFrame.empty,
+            tick,
+            const GameTuning(),
+          );
+          step(1);
+          step(168);
+          expect(
+            mechanics.hazards.firstWhere((h) => h.entity.id == rock.id).phase,
+            AlpineHazardPhase.warning,
+          );
+          step(170);
+          final first = mechanics.hazards
+              .firstWhere((h) => h.entity.id == rock.id)
+              .front!;
+          step(290);
+          final second = mechanics.hazards
+              .firstWhere((h) => h.entity.id == rock.id)
+              .front!;
+          expect(second.bottom - first.bottom, closeTo(300, .001));
+        }
+      }
+      expect(count, 4);
+    },
+  );
+
   test(
     'volcanic rockfall reuses warning, falling contact and retry grace',
     () async {

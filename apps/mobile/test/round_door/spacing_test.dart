@@ -51,7 +51,7 @@ void main() {
     'all four long orchard refuges are jumpable and safe for a delivery cycle',
     () async {
       final s = (await loadStage()).sections.first;
-      for (final tile in [33, 43, 63, 76]) {
+      for (final tile in [41, 51, 79, 92]) {
         final w = LevelSimulation.fromV2(s.document)
           ..placeAtSafeSupport(x: tile * 32 - 35, feet: 480);
         w.step(PlayerInputFrame.idle);
@@ -74,6 +74,71 @@ void main() {
         expect(w.deaths, 0, reason: 'refuge $tile');
         expect(w.player.y + 14, 416);
       }
+    },
+  );
+
+  test(
+    'both delivery lanes leave a distinct safe checkpoint approach',
+    () async {
+      final s = (await loadStage()).sections.first;
+      expect(s.document.width, 124);
+      final checkpoints = s.document.entities
+          .where((e) => e.kind == ComponentKind.checkpoint)
+          .toList();
+      for (final route in s.course.deliveries) {
+        final checkpoint = checkpoints.lastWhere(
+          (e) => (e.x + 1) * 32 < route.left,
+        );
+        // Painted cellar extends 60 units before its route, lamp is 31 units wide.
+        expect(route.left - 60 - (checkpoint.x * 32 + 31), greaterThan(190));
+        final w = LevelSimulation.fromV2(s.document)
+          ..placeAtSafeSupport(x: checkpoint.x * 32 + 16, feet: 480);
+        final encounters = RoundDoorEncounters(s.course);
+        for (var i = 0; i < 1200; i++) {
+          encounters.step();
+          w.step(PlayerInputFrame.idle, encounterHazards: encounters.hazards);
+        }
+        expect(w.deaths, 0);
+        expect(w.player.grounded, true);
+        expect(w.exportCheckpoint(), isNotNull);
+      }
+    },
+  );
+
+  test(
+    'final fire mouth is unobstructed and the upper escape shelf remains',
+    () async {
+      final s = (await loadStage()).sections.firstWhere(
+        (s) => s.zone == 'companions',
+      );
+      final rescue = s.course.rescue!;
+      final vent = s.document.entities.firstWhere(
+        (e) => e.id == rescue.protectionVent,
+      );
+      final w = LevelSimulation.fromV2(s.document);
+      expect(
+        w.geometry.collision.overlaps(
+          Aabb(
+            left: vent.x * 32.0,
+            right: (vent.x + vent.width) * 32.0,
+            top: 416,
+            bottom: 479,
+          ),
+        ),
+        false,
+      );
+      expect(
+        w.geometry.collision.queryLanding(
+          Aabb(
+            left: rescue.fireShelf.left + 10,
+            right: rescue.fireShelf.right - 10,
+            top: 415,
+            bottom: 417,
+          ),
+          415,
+        ),
+        isNotEmpty,
+      );
     },
   );
 

@@ -261,3 +261,28 @@ Milestone H device delivery follow-up (2026-10-01):
 - `xcrun devicectl --timeout 45 device process launch --device <paired-iPhone> --terminate-existing nz.ac.auckland.cs734.swaybound`: PASS; the installed application launched successfully.
 
 This supersedes the disconnected-phone delivery status above. Installation and process launch are confirmed; the user's physical playthrough and visual/audio acceptance remain separate. No push, PR or merge.
+
+## Milestone I: R42–R45 pressure plates, clear approaches and faster rockfalls
+
+- Removed the single one-way tile above the final rescue fire mouth. The four-cell upper escape shelf and all fire/animal/bridge behavior remain; the player and companions still cross safely above the ground route.
+- Generated `pressure-plate-v1` with the built-in image tool. The byte-identical master and exact prompt are tracked in the production pack. The two states show an inactive raised brass tread and a depressed tread with an amber indicator in the same basalt base. M04 and both NPC counterweights now share this atlas and `_pressurePlate`; artwork keeps its aspect ratio and its recessed base alignment. Existing pressure and occupancy rules remain authoritative.
+- Extended the orchard from 108 to 124 cells, adding eight clear cells before each delivery lane. The first checkpoint remains at cell 28; the second approach checkpoint is now at cell 64. Painted lamps are over 190 world units clear of the cellar art on their right. Delivery spans remain 680/992 units, with the same periods and phases. Four grounded one-way refuges retain their lengths and relative lane positions.
+- Increased all four authored 5-3 rockfall speeds from 260 to 300 (~15%), preserving the full 1400 ms warning, existing routes and shared safe-cycle bound. No 5-2 parameter or common hazard-engine changes.
+- Regenerated the affected maps, stage and campaign hashes. Older 5-3 continuation snapshots follow the existing mismatch/restart flow; other campaign records remain unchanged. No dependency or public capability changes.
+
+Checks (2026-10-01), run from repository root:
+
+| Exact command | Result |
+| --- | --- |
+| `python3 scripts/round-door/measure-art.py` | PASS: 43 unchanged original PNGs and their reference hashes. |
+| `node scripts/round-door/build-art.mjs` | PASS: 26 native masters / 111 sprites; 7 Web masters / 38 sprites. |
+| `node scripts/round-door/build-level.mjs` | PASS: regenerated seven official regions, stage/campaign hashes; workshop examples unchanged. |
+| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-i-review ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-i-review bash scripts/flutter-tool.sh test --no-pub test/round_door --reporter expanded` | PASS: 54 tests; 52 painter captures. |
+| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze` | PASS: no issues. |
+| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub --reporter expanded` | PASS: 932 tests, 1 existing skip. |
+| `PATH=/Users/rione1/.nvm/versions/node/v24.20.0/bin:$PATH SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run check` | PASS: art/audio/map reproducibility, lint, typecheck, Web 216 / API 8 / contracts 51 tests and all production builds including compiled Dart desktop runtime. |
+| `git diff --check` | PASS. |
+
+New regression checks cover safe waiting at both independently spaced orchard checkpoints for longer than a delivery cycle, clear collision space above the final fire with the upper shelf retained, and all four falls retaining the full warning then travelling 300 units in one second. Complete ordinary-input route traversal, pursuit hesitation variants and existing lava/bridge/checkpoint scenarios all pass. Refreshed painter evidence shows both checkpoint approaches, raised/pressed plates, NPC reuse and the unobstructed fire. Actual phone feel and user artwork acceptance remain separate from these automated results.
+
+The branch remains `feat/66-hobbiton-mordor-journey-stage-5-3`. No push, PR or merge. Preview/device delivery follows below.

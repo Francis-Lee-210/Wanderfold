@@ -455,15 +455,11 @@ class RoundDoorScene extends CustomPainter {
           ..strokeWidth = 3
           ..style = PaintingStyle.stroke,
       );
-      sprite(
+      _pressurePlate(
         c,
-        'bridge',
-        Rect.fromLTWH(
-          pressure.plate.left,
-          sealed ? 476 : 471,
-          pressure.plate.right - pressure.plate.left,
-          sealed ? 7 : 12,
-        ),
+        center,
+        width: pressure.plate.right - pressure.plate.left,
+        pressed: sealed,
       );
       _label(
         c,
@@ -677,6 +673,26 @@ class RoundDoorScene extends CustomPainter {
     }
   }
 
+  // Both pressure transfer and companion counterweights use the same device.
+  // Its small tread lip sits above the walk surface; its base is recessed into
+  // the ground face. Keep the source aspect ratio and the full pressed state.
+  void _pressurePlate(
+    Canvas c,
+    double center, {
+    required double width,
+    required bool pressed,
+  }) {
+    final name = 'pressure-plate-${pressed ? 'pressed' : 'idle'}';
+    final source = assets.source(name);
+    final height = width * source.height / source.width;
+    final base = 480 + 26 * width / 124;
+    sprite(
+      c,
+      name,
+      Rect.fromLTWH(center - width / 2, base - height, width, height),
+    );
+  }
+
   void _rescueMachinery(Canvas c) {
     final rescue = run.rescue;
     if (rescue == null) return;
@@ -684,7 +700,7 @@ class RoundDoorScene extends CustomPainter {
     for (var i = 0; i < 2; i++) {
       final x = course.plates[i],
           occupied = (rescue.friends[i].x - x).abs() < 1;
-      sprite(c, 'bridge', Rect.fromLTWH(x - 21, occupied ? 477 : 472, 42, 8));
+      _pressurePlate(c, x, width: 42, pressed: occupied);
       final wire = Path()
         ..moveTo(x, 480)
         ..lineTo(x, 491)

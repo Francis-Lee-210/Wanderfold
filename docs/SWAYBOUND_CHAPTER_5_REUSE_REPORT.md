@@ -47,3 +47,6 @@ CavernCapture adds an optional tilt-Y configuration for the watermill with uncha
 ## R37–R41 presentation reuse
 
 `paintWindParticles` now contains the existing Alpine fine wind/snow loop. Alpine calls it with the same parameters and 5-3 selects a smaller upward variant; Alpine weather bands, maps, tuning and story are unchanged. Orchard refuge supports use `GouacheTerrain.paintFill` and its ordinary exposed-edge rendering rather than new terrain art or a separate collision system. Profile brush frames and the threshold mound are specific to 5-3. The optional approach bell reuses audioplayers and the existing recording route, with a controller-side self-pulse guard; M08 still shares `SoundPulseTrigger` and capture with 5-2. The full Mobile regression suite covers these shared changes.
+
+
+R42–R45: both NPC counterweights and the ash-road pressure transfer now call one `_pressurePlate` painter with the same two-state production atlas. Existing occupancy/pressure rules still own activation; the art does not create a new mechanism type. Faster 5-3 rockfalls change only authored speeds; all four continue to use AlpineMechanics, and 5-2 parameters are untouched. Longer orchard approaches and removal of the single fire-covering ledge are ordinary map edits with the existing content-hash boundary.
