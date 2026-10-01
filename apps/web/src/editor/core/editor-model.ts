@@ -1,4 +1,4 @@
-import { LEVEL_THEMES, CHANNELS, COMPONENTS, V2_LIMITS, canonicalJson, componentDefaults, createLevelV2, parseLevelV2, validateLevelV2 } from '@journalocracy/contracts'
+import { LEVEL_THEMES, CHANNELS, COMPONENTS, V2_LIMITS, validV2Dimensions, canonicalJson, componentDefaults, createLevelV2, parseLevelV2, validateLevelV2 } from '@journalocracy/contracts'
 import type { LevelThemeId, ChannelSource, ComponentKind, DecorationKind, GridPoint, GridRect, LevelChannel, LevelDocumentV2, LevelEntity, ParameterValue, SignalLink, TerrainKind, ValidationIssue } from '@journalocracy/contracts'
 import { contains, gridLine, rectangleCells } from './grid'
 
@@ -366,7 +366,7 @@ export class EditorModel {
     return [...ids.values()]
   }
   resize(width: number, height: number) {
-    if (!Number.isInteger(width) || !Number.isInteger(height) || width < V2_LIMITS.minWidth || width > V2_LIMITS.maxWidth || height < V2_LIMITS.minHeight || height > V2_LIMITS.maxHeight) throw new Error('Map dimensions must be 16–128 × 12–64 cells.')
+    if (!validV2Dimensions(width, height)) throw new Error('Use whole-number dimensions of at least 16 × 12, within 16,384 total cells.')
     return this.commit('Resize map', draft => {
       const old = draft.dimensions
       const resize = <T>(cells: T[], fill: T): T[] => Array.from({ length: width * height }, (_, index) => {

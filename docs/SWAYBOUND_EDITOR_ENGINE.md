@@ -61,3 +61,20 @@ area, and it must fit inside the map. Place its activation area on a solid shore
 The generic channel, parameter, signal, undo and JSON export tools apply normally;
 its `active` output can open a gate after locking. The editor preview is authoring
 geometry, not evidence of an executed or completed bridge.
+
+## Resource-bounded map dimensions
+
+Ordinary V2 maps have integer dimensions of at least 16 columns and 12 rows,
+with at most 16,384 total cells and 524,288 canonical UTF-8 bytes. Each axis
+maximum is derived from the chosen other dimension. For example, 512 × 32,
+1024 × 16 and 16 × 1024 are valid; 512 × 33 is rejected before new dense
+layers are allocated. Entity, channel, link and track counts retain their
+existing bounds. `rectangleCells` independently checks area before allocation.
+
+Fit map can show the complete legal width or height. Below 12.5% zoom the
+canvas displays a cached structural overview and labels it as such. The cache
+is built once per immutable document and visible-layer choice; pointer feedback
+and panning reuse it. Detailed terrain and repeated backgrounds visit only the
+visible viewport. Rails use segment geometry instead of iterating every tile
+position. See [ADR 0006](adr/0006-bound-authoring-by-resource-budget.md) for
+format compatibility, official-level provenance and measurement boundaries.

@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 
@@ -193,14 +194,27 @@ List<LevelIssue> _validateLevelV2(
       ? switch (key) {
           'maxWidth' => 512,
           'maxHeight' => 48,
+          'cells' => 512 * 48,
           'entities' => 128,
           'bytes' => 786432,
           _ => catalogue.limit(key),
         }
       : catalogue.limit(key);
   final issues = <LevelIssue>[];
-  void issue(String path, String code, String message) =>
+  void issue(String path, String code, String message) {
+    if (issues.length < limit('issues') - 1) {
       issues.add(LevelIssue(path, code, message));
+    } else if (issues.length == limit('issues') - 1) {
+      issues.add(
+        const LevelIssue(
+          r'$',
+          'ISSUE_LIMIT',
+          'Further issues omitted; fix the reported issues and validate again',
+        ),
+      );
+    }
+  }
+
   void exact(Map record, List<String> keys, String path) {
     for (final key in record.keys) {
       if (!keys.contains(key)) {
@@ -305,11 +319,13 @@ List<LevelIssue> _validateLevelV2(
         catalogue.limit('minHeight'),
         limit('maxHeight'),
       ) ||
+      (dimensions['width'] as num) >
+          limit('cells') ~/ (dimensions['height'] as num) ||
       dimensions['tileSize'] != 32) {
     issue(
       r'$.dimensions',
       'DIMENSIONS',
-      'Expected integer dimensions 16–${limit('maxWidth')} × 12–${limit('maxHeight')} and tileSize 32',
+      'Expected integer dimensions at least 16 × 12, at most ${limit('cells')} cells, and tileSize 32${officialGlowworm ? '; official regions are at most 512 × 48' : ''}',
     );
     return issues;
   }
@@ -322,7 +338,11 @@ List<LevelIssue> _validateLevelV2(
       issue(path, 'TILE_COUNT', 'Expected $cells row-major cells');
       return;
     }
-    for (var index = 0; index < layer.length; index++) {
+    for (
+      var index = 0;
+      index < layer.length && issues.length < limit('issues');
+      index++
+    ) {
       if (!kinds.contains(layer[index])) {
         issue('$path[$index]', 'TILE_KIND', 'Unknown tile');
       }
@@ -347,6 +367,30 @@ List<LevelIssue> _validateLevelV2(
       );
     }
   }
+  // Constant-time swept-rectangle checks after one bounded terrain pass.
+  final stride = width + 1;
+  final solid = Uint32List(stride * (height + 1));
+  final solidOrLedge = Uint32List(solid.length);
+  if (terrain is List && terrain.length == cells) {
+    for (var y = 0; y < height; y++) {
+      var rowSolid = 0;
+      var rowBlocked = 0;
+      for (var x = 0; x < width; x++) {
+        final tile = terrain[y * width + x];
+        if (tile == 'solid') rowSolid++;
+        if (tile == 'solid' || tile == 'oneWay') rowBlocked++;
+        final index = (y + 1) * stride + x + 1;
+        solid[index] = solid[index - stride] + rowSolid;
+        solidOrLedge[index] = solidOrLedge[index - stride] + rowBlocked;
+      }
+    }
+  }
+  int terrainCount(Uint32List table, int x, int y, int w, int h) =>
+      table[(y + h) * stride + x + w] -
+      table[y * stride + x + w] -
+      table[(y + h) * stride + x] +
+      table[y * stride + x];
+
   List boundedArray(Object? items, String key, String path) {
     if (items is! List || items.length > limit(key)) {
       issue(path, 'COUNT', 'Expected at most ${limit(key)} entries');
@@ -478,16 +522,18 @@ List<LevelIssue> _validateLevelV2(
     if (kind == ComponentKind.playerSpawn) spawns++;
     if (kind == ComponentKind.goal) goals++;
     final boundsValid = rectangle(entity, path);
-    if (!boundedInteger(
+    final footprintValid =
+        boundedInteger(
           entity['width'],
           definition.width[0],
           definition.width[1],
-        ) ||
-        !boundedInteger(
+        ) &&
+        boundedInteger(
           entity['height'],
           definition.height[0],
           definition.height[1],
-        )) {
+        );
+    if (!footprintValid) {
       issue(
         path,
         'FOOTPRINT',
@@ -495,29 +541,19 @@ List<LevelIssue> _validateLevelV2(
       );
     }
     void checkTerrain(int x, int y, int w, int h, String location) {
-      if (terrain is! List ||
-          terrain.length != cells ||
-          definition.terrain == 'any') {
-        return;
-      }
-      for (var dy = 0; dy < h; dy++) {
-        for (var dx = 0; dx < w; dx++) {
-          final tile = terrain[(y + dy) * width + x + dx];
-          if (tile == 'solid' ||
-              (definition.terrain == 'empty' && tile == 'oneWay')) {
-            issue(
-              location,
-              'TERRAIN_OCCUPANCY',
-              'Component footprint intersects incompatible terrain',
-            );
-            return;
-          }
-        }
+      if (definition.terrain == 'any') return;
+      final table = definition.terrain == 'empty' ? solidOrLedge : solid;
+      if (terrainCount(table, x, y, w, h) > 0) {
+        issue(
+          location,
+          'TERRAIN_OCCUPANCY',
+          'Component footprint intersects incompatible terrain',
+        );
       }
     }
 
     GridRect? bounds;
-    if (boundsValid) {
+    if (boundsValid && footprintValid) {
       bounds = GridRect.fromJson(entity);
       final sweep = kind == ComponentKind.foldingBridge
           ? GridRect(
@@ -536,7 +572,7 @@ List<LevelIssue> _validateLevelV2(
       } else {
         checkTerrain(sweep.x, sweep.y, sweep.width, sweep.height, path);
       }
-      if (definition.occupancy == 'exclusive') {
+      if (sweep.y >= 0 && definition.occupancy == 'exclusive') {
         var collision = false;
         for (var dy = 0; dy < sweep.height; dy++) {
           for (var dx = 0; dx < sweep.width; dx++) {
@@ -707,19 +743,13 @@ List<LevelIssue> _validateLevelV2(
             if (direction != 0) travelDirection = direction;
           }
           if (current.x == previous.x || current.y == previous.y) {
-            final distance = math.max(
-              (current.x - previous.x).abs(),
-              (current.y - previous.y).abs(),
+            checkTerrain(
+              math.min(previous.x, current.x),
+              math.min(previous.y, current.y),
+              (current.x - previous.x).abs() + bounds.width,
+              (current.y - previous.y).abs() + bounds.height,
+              pointPath,
             );
-            for (var step = 0; step <= distance; step++) {
-              checkTerrain(
-                previous.x + (current.x - previous.x).sign * step,
-                previous.y + (current.y - previous.y).sign * step,
-                bounds.width,
-                bounds.height,
-                pointPath,
-              );
-            }
           }
         }
         previous = current;

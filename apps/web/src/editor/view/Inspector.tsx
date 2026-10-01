@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { CHANNELS, COMPONENTS } from '@journalocracy/contracts'
+import { CHANNELS, COMPONENTS, V2_LIMITS, maxV2Dimension } from '@journalocracy/contracts'
 import type { ChannelSource, LevelDocumentV2, LevelEntity, ParameterDefinition } from '@journalocracy/contracts'
 import type { EditorModel, EditorSnapshot } from '../core/editor-model'
 import type { ResizeAnalysis } from '../core/resize-analysis'
@@ -17,8 +17,8 @@ function ResizePanel({ document, resize, onHelp }: { document: LevelDocumentV2; 
   const preview = resize.preview
   const stale = !!preview && preview.sourceRevision !== resize.revision
   return <section className="inspector-section resize-panel"><div className="guide-heading"><h3>Map size</h3><HelpButton topic="map-size" onOpen={onHelp} /></div>
-    <div className="field-pair"><label className="field"><span>Map columns</span><input type="number" required min={16} max={128} step={1} value={resize.width} onChange={event => resize.onWidth(event.target.value)} /></label><label className="field"><span>Map rows</span><input type="number" required min={12} max={64} step={1} value={resize.height} onChange={event => resize.onHeight(event.target.value)} /></label></div>
-    <p className="micro-copy">Current map: {document.dimensions.width} × {document.dimensions.height}. 32 logical pixels per tile. The top-left corner stays fixed.</p>
+    <div className="field-pair"><label className="field"><span>Map columns</span><input type="number" required min={V2_LIMITS.minWidth} max={maxV2Dimension(Number(resize.height), 'width')} step={1} value={resize.width} onChange={event => resize.onWidth(event.target.value)} /></label><label className="field"><span>Map rows</span><input type="number" required min={V2_LIMITS.minHeight} max={maxV2Dimension(Number(resize.width), 'height')} step={1} value={resize.height} onChange={event => resize.onHeight(event.target.value)} /></label></div>
+    <p className="micro-copy">Current map: {document.dimensions.width} × {document.dimensions.height}. 32 logical pixels per tile. The top-left corner stays fixed. Up to 16,384 total cells; the maximum on each axis depends on the other.</p>
     <div className="resize-actions"><button onClick={resize.onPreview}>Preview size</button><button onClick={resize.onCancel}>Cancel resize</button><button className="primary-button" disabled={!preview || (preview.blockers.length > 0 && !stale)} onClick={resize.onApply}>Apply resize</button></div>
     {resize.error && <p className="resize-error" role="alert">{resize.error}</p>}
     {stale && <p className="micro-copy">The map changed since this preview. Preview again or use Apply to refresh the analysis.</p>}

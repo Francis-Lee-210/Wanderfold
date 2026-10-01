@@ -264,3 +264,24 @@ The current editor stays open and the copy appears in My stages.
 The [Saved Versions protocol](../../docs/SWAYBOUND_SAVED_VERSIONS.md) contains the
 API contract and database/browser acceptance checklist. New Web regression suites
 are under `src/versions/`; no runtime or test dependency was added.
+
+## Large map resource budget
+
+Map size accepts at least 16 × 12 cells, up to 16,384 total cells and 512 KiB
+of canonical JSON. Width and height share that budget; the inspector updates
+the permitted maximum for each axis when the other changes. Fit map shows the
+whole document, including long and tall maps. At less than 12.5% zoom a cached
+structural overview replaces detailed artwork; zoom in to inspect individual
+mechanisms. The V2 dense format, canonical hashes and fixed snapshot identities
+are preserved. See [ADR 0006](../../docs/adr/0006-bound-authoring-by-resource-budget.md).
+
+After building contracts and the desktop runtime, exercise capacity with:
+
+```bash
+node packages/contracts/scripts/measure-large-maps.mjs
+node apps/web/desktop-runtime/large-map-smoke.mjs
+```
+
+Run these commands from the repository root using the pinned Node toolchain.
+The compiled-runtime check completes a route at the far map edge for each
+extreme aspect ratio and a room with 254 long moving-platform tracks.

@@ -171,11 +171,13 @@ python3 -m http.server 8767 --bind 127.0.0.1 --directory apps/mobile/build/gloww
 Open `http://127.0.0.1:8767/`. `?section=1` opens the entrance, `?section=2` the depths and
 `?section=3` the underground river (zero-based author inspection). Browser controls
 are explicitly equivalent input with session-only saves, not hardware evidence.
-The Web editor still accepts ordinary bounded V2 maps and the nine component
-definitions. It does not import the wider official regions. `node scripts/glowworm/build-level.mjs` regenerates
+The Web editor accepts ordinary V2 maps within 16,384 cells and 512 KiB of
+canonical JSON, including the nine component definitions. A region document may
+be imported only if it independently satisfies those ordinary limits; importing
+a document does not confer official stage identity or trusted provenance. `node scripts/glowworm/build-level.mjs` regenerates
 the official `.region.json` maps and manifest after building contracts. Their
 official-only cap is 512×48 cells, 128 entities and 786432 canonical bytes; public
-V2 limits remain unchanged. Historical small maps live in test fixtures.
+V2 uses the separate [authoring resource budget](../../docs/adr/0006-bound-authoring-by-resource-budget.md). Historical small maps live in test fixtures.
 
 ## Chapter 5-2: Alpine Ascent
 
