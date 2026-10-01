@@ -610,5 +610,226 @@
       1,
       1
     ]
+  },
+  {
+    "id": "view-street-calm",
+    "file": "view-street-calm-v1.png",
+    "sha256": "bb0ae1271a2b94467564a60ae9ae9b76723a172ffe34f35b0bc369796bc82db5",
+    "source": "exec-0d506ef3-347b-4de1-ae43-06fe7089f7ec.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/refinement/view-street-calm.txt",
+    "promptSha256": "1746be04ab4f5496cdad740dc0c400c28664ac0a24633f172e7e7a8d4d4a2d2d",
+    "references": {
+      "art/nz-scenic-journey/production/masters/view-street-v1.png": "0aefa3d0198da9c9cde51b6bd4c9503ddf15ef4f552c84b434c739fe622c7d91"
+    },
+    "grid": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "view-tower-outside",
+    "file": "view-tower-outside-v1.png",
+    "sha256": "a480616c8545771c84df6eddb4bcd846a8e894e5edbb281690064f4b6622911c",
+    "source": "exec-808bd4d2-67e3-4cdc-9802-21b3d9b6bc2d.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/refinement/view-tower-outside.txt",
+    "promptSha256": "1bd999401676ee6e65d51619d21236e33124c3457a8edb08e6bacd37f267e9de",
+    "references": {
+      "art/nz-scenic-journey/production/masters/view-tower-v1.png": "da231674967fe901d9f3855dd270873e7cd8727c5b55107115cca978389ae655"
+    },
+    "grid": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "view-open-sea",
+    "file": "view-open-sea-v1.png",
+    "sha256": "33f80fd035eb682ae24a7f4ef44a756fab2cab0dbbfe2fc58457636bb396e028",
+    "source": "exec-993fa4bb-bbcb-4202-964e-ca4d3b0183c8.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/refinement/view-open-sea.txt",
+    "promptSha256": "2d104227429c34bf6fea3632d4a7e7f13306fc02ae0d47ea2d8b6429fb2c6910",
+    "references": {
+      "art/nz-scenic-journey/production/masters/view-beach-v1.png": "9924f19e4904d6eda7a450c430dd69ead8997ef03fc15fc85d0e77eddeafd956"
+    },
+    "grid": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "walk-forest",
+    "file": "walk-forest-v1.png",
+    "sha256": "4b51528f67b1976119e6ee5cbadbc6daffd111cc6da1956725c9a74d9aa63795",
+    "source": "exec-7b6c671d-90ba-4083-bc98-229a535fc94a.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "prompts/refinement/walk-forest.txt",
+    "promptSha256": "7a402e4d6fda33f70ba3ca4da050492b85c2410c3c7b18b369f0c0fe7d223dfc",
+    "references": {
+      "art/nz-scenic-journey/production/masters/hero-forest-v1.png": "ff85661950c9e6766919299ee48891bbf6febf2b2b51763e1c7f90d5db63773a",
+      "art/alpine-ascent/production/masters/traveller-alpine-v1.png": "26b5cef7512bfe879832e0c4c640775a2936af873713995513495f52efcaf76a"
+    },
+    "grid": [
+      3,
+      2
+    ]
+  },
+  {
+    "id": "walk-dunes",
+    "file": "walk-dunes-v1.png",
+    "sha256": "c94d8322758c18a2289bd0c5041b80f37a84a512575b79605c24d9bc1f78f5ed",
+    "source": "exec-4c29b6fc-5b31-490b-92df-403dbba61631.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "prompts/refinement/walk-dunes.txt",
+    "promptSha256": "1d292b441d6ce11b0539465dc579e60f8bd590877a9ddaabebb9323b7a39836c",
+    "references": {
+      "art/nz-scenic-journey/production/masters/hero-dunes-v1.png": "67b294c21f837a3cffcaae8976b5fcbc7f8b9b3162f818e1b683ad2679197335",
+      "art/nz-scenic-journey/production/masters/walk-forest-v1.png": "4b51528f67b1976119e6ee5cbadbc6daffd111cc6da1956725c9a74d9aa63795",
+      "art/alpine-ascent/production/masters/traveller-alpine-v1.png": "26b5cef7512bfe879832e0c4c640775a2936af873713995513495f52efcaf76a"
+    },
+    "grid": [
+      3,
+      2
+    ]
+  },
+  {
+    "id": "walk-beach",
+    "file": "walk-beach-v1.png",
+    "sha256": "e286ec9b4a4ed3d1b0be4b9044054afc15d7bc076db604570442d3d05faa25cd",
+    "source": "exec-b000a3ff-8beb-40f5-8d43-c70ce083b329.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "prompts/refinement/walk-beach.txt",
+    "promptSha256": "f53744e1b493916cc40764c0b9c4ca4e300c60f779dd8474e7db116f91847a44",
+    "references": {
+      "art/nz-scenic-journey/production/masters/hero-beach-v1.png": "44c256989bf896146cf8c63a12214030ecb7ece22955c0b7c5d13d1c543f9b7c",
+      "art/nz-scenic-journey/production/masters/walk-forest-v1.png": "4b51528f67b1976119e6ee5cbadbc6daffd111cc6da1956725c9a74d9aa63795",
+      "art/alpine-ascent/production/masters/traveller-alpine-v1.png": "26b5cef7512bfe879832e0c4c640775a2936af873713995513495f52efcaf76a"
+    },
+    "grid": [
+      3,
+      2
+    ]
+  },
+  {
+    "id": "walk-napier",
+    "file": "walk-napier-v1.png",
+    "sha256": "fe079d17f59dd27b6c9d7aff2570502dd121d7fdac10466b00b548ef7b27490e",
+    "source": "exec-d57142f7-878e-48fd-ba80-db094fd80afd.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "prompts/refinement/walk-napier.txt",
+    "promptSha256": "4e037ba92550b81133731a4dd7b620f4cc8e53d70648ea886ced9768747708bf",
+    "references": {
+      "art/nz-scenic-journey/production/masters/hero-napier-v1.png": "2be815cc05feceb867d3f9137e279f245c9fad8d122c320199852cf3f3f88637",
+      "art/nz-scenic-journey/production/masters/walk-forest-v1.png": "4b51528f67b1976119e6ee5cbadbc6daffd111cc6da1956725c9a74d9aa63795",
+      "art/alpine-ascent/production/masters/traveller-alpine-v1.png": "26b5cef7512bfe879832e0c4c640775a2936af873713995513495f52efcaf76a"
+    },
+    "grid": [
+      3,
+      2
+    ]
+  },
+  {
+    "id": "walk-queenstown",
+    "file": "walk-queenstown-v1.png",
+    "sha256": "1f83ec699c6fd337f7ce14e81b62130a964491e3eb79f6fc924266fc571e634c",
+    "source": "exec-3f5c3e18-4044-472a-b63a-1bac670f1ac5.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "prompts/refinement/walk-queenstown.txt",
+    "promptSha256": "f81e6c04948d46dd92d63eff7daee39fbf69560b4d898b2643105a8dc606b346",
+    "references": {
+      "art/nz-scenic-journey/production/masters/hero-queenstown-v1.png": "9e3cf674e6f199f69200cb83b0379539630695ebbbba0f56df5c092b0c415d8e",
+      "art/nz-scenic-journey/production/masters/walk-forest-v1.png": "4b51528f67b1976119e6ee5cbadbc6daffd111cc6da1956725c9a74d9aa63795",
+      "art/alpine-ascent/production/masters/traveller-alpine-v1.png": "26b5cef7512bfe879832e0c4c640775a2936af873713995513495f52efcaf76a"
+    },
+    "grid": [
+      3,
+      2
+    ]
+  },
+  {
+    "id": "walk-milford",
+    "file": "walk-milford-v1.png",
+    "sha256": "02d11ae1522376c91cc8ed277bf95fbe138ecc2ecafdf89653603b09bd4e1aae",
+    "source": "exec-57bbeb6f-77c3-4942-a60d-a73577ecc531.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "prompts/refinement/walk-milford.txt",
+    "promptSha256": "b63aee0ec46e7a6079fad0af3376b31dbf11414d41c6bee2258c9d3f6a168a75",
+    "references": {
+      "art/nz-scenic-journey/production/masters/hero-milford-v1.png": "078f97da0058066b69dc23d2be964f130f71ca0edaec92633b0d0cb95cb4a611",
+      "art/nz-scenic-journey/production/masters/walk-forest-v1.png": "4b51528f67b1976119e6ee5cbadbc6daffd111cc6da1956725c9a74d9aa63795",
+      "art/alpine-ascent/production/masters/traveller-alpine-v1.png": "26b5cef7512bfe879832e0c4c640775a2936af873713995513495f52efcaf76a"
+    },
+    "grid": [
+      3,
+      2
+    ]
+  },
+  {
+    "id": "walk-tekapo",
+    "file": "walk-tekapo-v1.png",
+    "sha256": "e98fbabf1e4d594edbc387f93f5c69f9708d9d2e432c0ff909af57bfb1b33962",
+    "source": "exec-9d267bb3-775c-4fe7-9bc8-3b712ba33607.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "prompts/refinement/walk-tekapo.txt",
+    "promptSha256": "f3a98ad8b545174343c1b883b06058ec36d5b7e9c0bf5325df1c9ee2d991b6c5",
+    "references": {
+      "art/nz-scenic-journey/production/masters/hero-tekapo-v1.png": "af9925740f5943b54c735c4cc889f564782e91e8eb60c7e95495a348c07177f3",
+      "art/nz-scenic-journey/production/masters/walk-forest-v1.png": "4b51528f67b1976119e6ee5cbadbc6daffd111cc6da1956725c9a74d9aa63795",
+      "art/alpine-ascent/production/masters/traveller-alpine-v1.png": "26b5cef7512bfe879832e0c4c640775a2936af873713995513495f52efcaf76a"
+    },
+    "grid": [
+      3,
+      2
+    ]
+  },
+  {
+    "id": "walk-street",
+    "file": "walk-street-v1.png",
+    "sha256": "9c45436b330370554354aa03b592b3b57cd3555afa3418a74f891a990edd5b1d",
+    "source": "exec-832736a4-9d5d-4ff7-a649-c7921745c2db.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "prompts/refinement/walk-street.txt",
+    "promptSha256": "ad4c6082ef8eb7035950869d4bba0825da30b1c54c149d056106205a90cc6023",
+    "references": {
+      "art/nz-scenic-journey/production/masters/hero-street-v1.png": "4d176db9b3c94752ff8eb21b025be6444a7ae93941e1dbd8f10004d3e3419bf7",
+      "art/nz-scenic-journey/production/masters/walk-forest-v1.png": "4b51528f67b1976119e6ee5cbadbc6daffd111cc6da1956725c9a74d9aa63795",
+      "art/alpine-ascent/production/masters/traveller-alpine-v1.png": "26b5cef7512bfe879832e0c4c640775a2936af873713995513495f52efcaf76a"
+    },
+    "grid": [
+      3,
+      2
+    ]
+  },
+  {
+    "id": "walk-tower",
+    "file": "walk-tower-v1.png",
+    "sha256": "766a8a326b114ce0cf1fc62a5b985dc1aa7b0107667874f5c9ef57e8e4dcfc4c",
+    "source": "exec-50f8554f-a7e9-4b8e-9b35-4f4748c2dc36.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "prompts/refinement/walk-tower.txt",
+    "promptSha256": "7ea3391941d33068f1f2e8174b1f995ae7bcb3afd342773bac95ed62bc23b22d",
+    "references": {
+      "art/nz-scenic-journey/production/masters/hero-tower-v1.png": "037e45f8d46ef06049f99f760cee9ddf99d853509a42251574021156b7ed9418",
+      "art/nz-scenic-journey/production/masters/walk-forest-v1.png": "4b51528f67b1976119e6ee5cbadbc6daffd111cc6da1956725c9a74d9aa63795",
+      "art/alpine-ascent/production/masters/traveller-alpine-v1.png": "26b5cef7512bfe879832e0c4c640775a2936af873713995513495f52efcaf76a"
+    },
+    "grid": [
+      3,
+      2
+    ]
   }
 ]
