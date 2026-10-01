@@ -8,10 +8,13 @@ import 'package:journalocracy_mobile/gameplay/scenic/scenic_page.dart';
 import 'package:journalocracy_mobile/levels/scenic_stage.dart';
 
 import '../support/game_audio.dart';
+import '../campaign/campaign_test.dart' show CampaignFileBundle;
+
+import 'package:journalocracy_mobile/gameplay/glowworm/gouache_assets.dart';
 
 void main() {
   testWidgets(
-    'Sky Tower touch travel survives both moments and reaches the hill exit',
+    'Sky Tower centre interaction finishes naturally then orchard exits alone',
     (tester) async {
       tester.view.physicalSize = const Size(874, 402);
       tester.view.devicePixelRatio = 1;
@@ -19,18 +22,34 @@ void main() {
       final stage = await tester.runAsync(
         () => ScenicStage.load((p) => File(p).readAsString()),
       );
+      final artwork = await tester.runAsync(
+        () async => {
+          for (final section in stage!.sections.skip(9))
+            section.zone: await GouacheAssets.load(
+              bundle: CampaignFileBundle(),
+              root: 'assets/art/scenic',
+              assetIds: section.artIds,
+              maxDecodeWidth: 1024,
+            ),
+        },
+      );
       var completions = 0;
       final c = ScenicController(
         stage: stage!,
         audio: AudioProbe(),
         saveCheckpoint: (_) async => true,
         onCompleted: (_) => completions++,
+        loadArt: (section) async => artwork![section.zone]!,
       );
       c.run.inspect(9);
       await tester.runAsync(c.initialize);
       await tester.pumpWidget(MaterialApp(home: ScenicPage(controller: c)));
       await tester.tap(find.text('Continue'));
       await tester.pump();
+      expect(find.text('JUMP'), findsNothing);
+      expect(find.text('Take a moment'), findsNothing);
+      expect(find.text('Continue walking'), findsNothing);
+      expect(find.text('INTERACT'), findsOneWidget);
       var gesture = await tester.startGesture(
         tester.getCenter(find.text('RIGHT')),
       );
@@ -40,16 +59,25 @@ void main() {
         if (c.run.nearbyMoment != null && !c.run.cinematic) {
           await gesture.up();
           await tester.pump();
-          await tester.tap(find.text('Take a moment'));
+          await tester.tap(find.text('INTERACT'));
           await tester.pump();
           expect(c.run.cinematic, isTrue);
           for (var f = 0; f < 140 && c.run.cinematic; f++) {
             await tester.pump(const Duration(milliseconds: 100));
           }
+          await tester.runAsync(() async {
+            for (var n = 0; n < 500 && c.busy; n++) {
+              await Future<void>.delayed(const Duration(milliseconds: 10));
+            }
+          });
+          for (var f = 0; f < 60 && c.transitioning; f++) {
+            await tester.pump(const Duration(milliseconds: 100));
+          }
           expect(
             c.run.cinematic,
             isFalse,
-            reason: 'Moment stuck at ${c.run.x}, target ${c.run.activeMoment}',
+            reason:
+                'Moment stuck x=${c.run.x} target=${c.run.activeMoment} seconds=${c.run.momentSeconds} paused=${c.run.paused} cover=${c.cover} busy=${c.busy} error=${c.error}',
           );
           moments++;
           gesture = await tester.startGesture(
@@ -66,7 +94,7 @@ void main() {
             'Stopped at ${c.run.x}; paused=${c.run.paused}, '
             'cinematic=${c.run.cinematic}, phase=${c.run.world.phase}',
       );
-      expect(moments, 2);
+      expect(moments, 1);
       expect(completions, 1);
       expect(find.text('The next page awaits'), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
@@ -97,6 +125,10 @@ void main() {
       await tester.pumpWidget(MaterialApp(home: ScenicPage(controller: c)));
       await tester.tap(find.text('Continue'));
       await tester.pump();
+      expect(find.text('JUMP'), findsNothing);
+      expect(find.text('Take a moment'), findsNothing);
+      expect(find.text('Continue walking'), findsNothing);
+      expect(find.text('INTERACT'), findsOneWidget);
       await tester.sendKeyDownEvent(LogicalKeyboardKey.arrowRight);
       for (var frame = 0; frame < 40; frame++) {
         await tester.pump(const Duration(milliseconds: 16));
@@ -120,6 +152,10 @@ void main() {
       }
       await tester.tap(find.text('Continue'));
       await tester.pump();
+      expect(find.text('JUMP'), findsNothing);
+      expect(find.text('Take a moment'), findsNothing);
+      expect(find.text('Continue walking'), findsNothing);
+      expect(find.text('INTERACT'), findsOneWidget);
       for (var frame = 0; frame < 20; frame++) {
         await tester.pump(const Duration(milliseconds: 16));
       }

@@ -4,7 +4,7 @@ import '../../preferences/player_preferences.dart';
 import 'game_audio.dart';
 
 /// The only platform backend. A fixed pool bounds overlapping feedback.
-class AudioplayersGameAudio implements RegionalGameAudio {
+class AudioplayersGameAudio implements RegionalGameAudio, PerformanceGameAudio {
   AudioplayersGameAudio({
     AudioPlayer Function()? createPlayer,
     Future<void> Function(AudioContext)? preparePlatform,
@@ -20,6 +20,8 @@ class AudioplayersGameAudio implements RegionalGameAudio {
   bool _ready = false;
   int _generation = 0, _nextEffect = 0, _musicIndex = 0;
   String _ambience = 'audio/ambient.wav';
+  AudioPlayer? _performance;
+  int _performanceGeneration = 0;
 
   static final context = AudioContext(
     iOS: AudioContextIOS(category: AVAudioSessionCategory.ambient),
@@ -53,7 +55,10 @@ class AudioplayersGameAudio implements RegionalGameAudio {
   Future<void> _stopPlayers() async {
     _looping = false;
     // Wait for all stops even if one fails; callers must not start capture on error.
-    await Future.wait(_players.map((player) => player.stop()));
+    await Future.wait([
+      for (final player in _players) player.stop(),
+      if (_performance != null) _performance!.stop(),
+    ]);
   }
 
   Future<void> _syncMusic(int generation) async {
@@ -175,6 +180,53 @@ class AudioplayersGameAudio implements RegionalGameAudio {
   }
 
   @override
+  Future<void> playPerformance(String asset, {required Duration position}) {
+    if (_disposed || !_active || !_settings.music || _settings.volume == 0) {
+      return Future.value();
+    }
+    final generation = _generation, performance = ++_performanceGeneration;
+    return _enqueue(() async {
+      if (_disposed ||
+          !_active ||
+          generation != _generation ||
+          performance != _performanceGeneration) {
+        return;
+      }
+      await _prepare(generation);
+      if (_disposed ||
+          !_active ||
+          generation != _generation ||
+          performance != _performanceGeneration) {
+        return;
+      }
+      final player = _performance ??= _createPlayer();
+      await player.setAudioContext(context);
+      await player.setReleaseMode(ReleaseMode.stop);
+      await player.stop();
+      if (_disposed ||
+          !_active ||
+          generation != _generation ||
+          performance != _performanceGeneration) {
+        return;
+      }
+      await player.play(
+        AssetSource(asset),
+        position: position,
+        volume: _settings.volume / 100,
+        ctx: context,
+      );
+    });
+  }
+
+  @override
+  Future<void> stopPerformance() {
+    ++_performanceGeneration;
+    return _enqueue(() async {
+      await _performance?.stop();
+    });
+  }
+
+  @override
   Future<void> stop() {
     _active = false;
     _music = false;
@@ -194,6 +246,8 @@ class AudioplayersGameAudio implements RegionalGameAudio {
       } finally {
         await Future.wait(_players.map((player) => player.dispose()));
         _players.clear();
+        await _performance?.dispose();
+        _performance = null;
       }
     });
   }

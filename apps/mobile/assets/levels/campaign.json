@@ -385,13 +385,13 @@
       "kind": "story",
       "asset": "nz-scenic-journey.stage.json",
       "title": "The Colours Along the Way",
-      "contentHash": "56be6341c81326812890fa46c9e6f4b0955756b7c49955a03ba388ff1c460f3d",
-      "summary": "A safe gouache journey through nine New Zealand inspirations: walk, sandboard, surf and row toward the next page.",
+      "contentHash": "4afe1e533e3ee329e77bcf8de29a231be18b5b1f02c1a667e8b6e5c03f650c56",
+      "summary": "A brief, safe gouache journey through New Zealand, from giant forests to a quiet watermill orchard.",
       "briefing": [
-        "Take your time. There are no traps, deaths or required sensor inputs. Touch or keyboard controls complete the journey.",
-        "Board at a marked landing. Right moves forward, release coasts, left brakes and returns. Disembark beside either landing.",
-        "Optional moments can be enjoyed or skipped. Painted waves, sand and kiwi hide each change of scenery.",
-        "Only the final green-hill exit completes 5-3. Continue to 5-4, Beyond the Round Door."
+        "Walk with the arrows or A/D. Use Interact, E or Space to enjoy each scene; this scenic journey has no jumping or traps.",
+        "Performances finish naturally. Forest, geothermal, music and telescope moments can be enjoyed again.",
+        "Sandboard to the sea, surf with the tide, and tilt right to row at Milford. Painted transitions carry you onwards.",
+        "Only reaching the orchard exit alone completes 5-3 and unlocks 5-4, Beyond the Round Door."
       ]
     }
   ]

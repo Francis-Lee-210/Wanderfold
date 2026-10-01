@@ -45,7 +45,7 @@ void main() {
     for (final section in [8, 9]) {
       await c.inspect(section);
       final r = c.run;
-      r.world.placeAtSafeSupport(x: 800, feet: 480);
+      r.world.placeAtSafeSupport(x: 160, feet: 480);
       final before = await render('${r.section.zone}-before-walk');
       r.setPaused(false);
       for (var tick = 0; tick < 360; tick++) {
@@ -54,7 +54,7 @@ void main() {
       for (var tick = 0; tick < 30; tick++) {
         r.step(PlayerInputFrame.idle);
       }
-      expect(r.x, greaterThan(1300));
+      expect(r.x, greaterThan(500));
       final after = await render('${r.section.zone}-after-walk');
       expect(
         after,
@@ -66,7 +66,7 @@ void main() {
     }
   });
   test(
-    'all ten production scenes and loading covers render within the image budget',
+    'all eleven production scenes and loading covers render within the image budget',
     () async {
       final stage = await ScenicStage.load((p) => File(p).readAsString());
       final c = ScenicController(
@@ -106,7 +106,7 @@ void main() {
         picture.dispose();
       }
 
-      for (var i = 0; i < 10; i++) {
+      for (var i = 0; i < stage.sections.length; i++) {
         await c.inspect(i);
         expect(c.error, isNull);
         final r = c.run;

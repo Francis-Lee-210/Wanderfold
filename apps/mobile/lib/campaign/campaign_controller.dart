@@ -60,7 +60,12 @@ class CampaignController extends ChangeNotifier {
         try {
           final level = library!.byId(entry.key);
           if (level.scenic case final stage?) {
-            ScenicRun.validateSaved(stage, entry.value);
+            final migrated = ScenicRun.migrateSaved(stage, entry.value);
+            ScenicRun.validateSaved(stage, migrated);
+            if (!identical(migrated, entry.value)) {
+              _progress = _progress.checkpointSaved(entry.key, migrated);
+              resumeWarnings[entry.key] = 'This scenic route has been refined. Resume at the entrance to your saved scene; completed stages are kept.';
+            }
           } else if (level.roundDoor case final stage?) {
             RoundDoorRun.validateSaved(stage, entry.value);
             if (progress.legacyResumePending &&

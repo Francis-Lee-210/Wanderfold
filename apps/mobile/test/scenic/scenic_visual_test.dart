@@ -1,0 +1,96 @@
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:journalocracy_mobile/gameplay/scenic/scenic_controller.dart';
+import 'package:journalocracy_mobile/gameplay/scenic/scenic_run.dart';
+import 'package:journalocracy_mobile/gameplay/scenic/scenic_scene.dart';
+import 'package:journalocracy_mobile/gameplay/glowworm/gouache_assets.dart';
+import 'package:journalocracy_mobile/levels/scenic_stage.dart';
+
+import '../campaign/campaign_test.dart' show CampaignFileBundle;
+import '../support/game_audio.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  test(
+    'all regional shots resolve their production sprites at phone sizes',
+    () async {
+      final stage = await ScenicStage.load((p) => File(p).readAsString());
+      final c = ScenicController(
+        stage: stage,
+        audio: AudioProbe(),
+        loadArt: (s) => GouacheAssets.load(
+          bundle: CampaignFileBundle(),
+          root: 'assets/art/scenic',
+          assetIds: s.artIds,
+          maxDecodeWidth: 1024,
+        ),
+        saveCheckpoint: (_) async => true,
+        onCompleted: (_) {},
+      );
+      addTearDown(c.close);
+      final folder = Platform.environment['SCENIC_CAPTURE_DIR'];
+      Future<void> shot(String name) async {
+        for (final size in [
+          const ui.Size(874, 402),
+          const ui.Size(1194, 834),
+        ]) {
+          final recorder = ui.PictureRecorder();
+          ScenicScene(controller: c).paint(ui.Canvas(recorder), size);
+          final picture = recorder.endRecording();
+          if (folder != null && size.width == 874) {
+            final image = await picture.toImage(
+              size.width.toInt(),
+              size.height.toInt(),
+            );
+            final data = (await image.toByteData(
+              format: ui.ImageByteFormat.png,
+            ))!;
+            final file = File('$folder/$name.png');
+            await file.parent.create(recursive: true);
+            await file.writeAsBytes(data.buffer.asUint8List());
+            image.dispose();
+          }
+          picture.dispose();
+        }
+      }
+
+      for (var i = 0; i < stage.sections.length; i++) {
+        await c.inspect(i);
+        await shot('${c.run.section.zone}-entry');
+        c.run.world.placeAtSafeSupport(x: c.run.momentX(0), feet: 480);
+        c.run.setPaused(false);
+        c.run.interact();
+        c.run.momentSeconds = 2;
+        await shot('${c.run.section.zone}-moment');
+        if (i == 2) {
+          c.run.sequence = ScenicSequence.surf;
+          await shot('beach-surf');
+          c.run.sequence = ScenicSequence.carry;
+          await shot('beach-carry');
+        }
+        if (i == 7) {
+          c.run.sequence = ScenicSequence.aurora;
+          c.run.activeMoment = 1;
+          c.run.world.placeAtSafeSupport(x: c.run.momentX(1), feet: 480);
+          await shot('tekapo-aurora');
+        }
+        if (i == 8) {
+          c.run.sequence = ScenicSequence.fireworks;
+          c.run.momentSeconds = 5;
+          await shot('street-fireworks');
+        }
+        if (i == 9) {
+          c.run.momentSeconds = 10;
+          await shot('tower-full-panorama');
+        }
+        if (i == 10) {
+          c.run.world.placeAtSafeSupport(x: c.run.width - 140, feet: 480);
+          c.run.furthestX = c.run.x;
+          await shot('orchard-alone');
+        }
+      }
+    },
+  );
+}

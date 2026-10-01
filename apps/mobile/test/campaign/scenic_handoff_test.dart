@@ -65,7 +65,7 @@ void main() {
     await c.initialize();
     expect(c.run.section.zone, 'tower');
     expect(c.run.paused, isTrue);
-    expect(c.run.x, greaterThan(1000));
+    expect(c.run.x, greaterThan(300));
     await c.resume();
     final resumedX = c.run.x;
     for (var tick = 0; tick < 120; tick++) {
@@ -78,6 +78,7 @@ void main() {
     expect(c.run.x, pausedX);
     await c.resume();
     for (var tick = 0; tick < 10000 && !c.run.completed; tick++) {
+      if (c.run.canInteract) c.interact();
       c.step(right);
       // Let normal checkpoint writes settle as they do between real frames.
       if (tick % 120 == 0) await c.persist();

@@ -18,6 +18,7 @@ class GouacheAssets {
     AssetBundle? bundle,
     String root = 'assets/art/glowworm',
     Set<String>? assetIds,
+    int? maxDecodeWidth,
   }) async {
     final assets = bundle ?? rootBundle;
     final manifest = jsonDecode(
@@ -37,6 +38,8 @@ class GouacheAssets {
         final bytes = await assets.load('$root/${entry.value['file']}');
         final codec = await ui.instantiateImageCodec(
           bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes),
+          targetWidth: maxDecodeWidth,
+          allowUpscaling: false,
         );
         images[entry.key] = (await codec.getNextFrame()).image;
         codec.dispose();
@@ -85,9 +88,21 @@ class GouacheAssets {
   }) {
     final row = manifest['sprites'][name];
     if (row == null) return;
+    final image = images[row['asset']]!;
+    final original = manifest['files'][row['asset']];
+    final width =
+        (original['width'] as num?)?.toDouble() ?? image.width.toDouble();
+    final height =
+        (original['height'] as num?)?.toDouble() ?? image.height.toDouble();
+    final rect = source(name);
     canvas.drawImageRect(
-      images[row['asset']]!,
-      source(name),
+      image,
+      ui.Rect.fromLTWH(
+        rect.left * image.width / width,
+        rect.top * image.height / height,
+        rect.width * image.width / width,
+        rect.height * image.height / height,
+      ),
       target,
       ui.Paint()
         ..filterQuality = filterQuality

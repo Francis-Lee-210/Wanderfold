@@ -6,11 +6,11 @@ Source of requirements: [the full scenic refinement specification](SWAYBOUND_CHA
 
 ## Milestones
 
-- In progress: shared Interact control, no-jump input boundary, natural/repeatable performances, short routes, coherent checkpoint migration.
+- Complete: shared Interact control, no-jump input boundary, natural/repeatable performances, short routes, coherent checkpoint migration.
 - Complete: ten expanded wardrobe walk cycles and the complete formal scene-asset set, checked against the accepted references.
-- Pending: Waipoua/Te Paki staging and Abel Tasman/Rotorua sequences.
-- Pending: Napier duet/dance, Queenstown automatic lookout, Milford native tilt rowing.
-- Pending: Tekapo painted meteors/aurora, Auckland countdown/fireworks, Sky Tower panorama, short orchard ending.
+- Complete: Waipoua/Te Paki staging and Abel Tasman/Rotorua sequences.
+- Implemented and adapter-tested: Napier duet/dance, Queenstown automatic lookout, Milford native tilt rowing. Physical tilt feel and audio balance await device playtesting.
+- Complete: Tekapo telescope/meteors followed by explicit church/aurora interaction and a final departure walk; Auckland tower-shaft countdown/fireworks; Sky Tower panorama; short orchard ending.
 - Pending: continuous route, save/lifecycle regression, visual inspection, signed iPhone build and installation.
 
 Each completed and checked milestone receives a local commit. Exact checks, commit IDs, asset provenance, acceptance coverage and remaining device observations will be recorded here as work completes. This progress record is not a declaration of final acceptance.
@@ -32,3 +32,34 @@ Validation: `python3 scripts/scenic/build-art.py --check` passed for 39 original
 The remaining geothermal walking cycle, two distinct piers, continuous forest/geothermal paths, surf wake and board-carry poses, Napier duet/dance poses, Queenstown seated-pointing poses, painted meteor/aurora/firework frames, the watermill-orchard plate and modern tourists are now registered. The orchard terrain uses the exact existing 5-4 grass surface/fill sprites. The old production hill plate and prompt are removed; all accepted concept collections remain intact. The new eight-second accordion/guitar duet and fireworks cue are deterministic original synthesis with their source retained in `scripts/scenic/build-audio.py`.
 
 Checks: `python3 scripts/scenic/build-art.py --check` passed (50 unchanged master images, 232 sprites, prompts, references and transparent atlases); `python3 scripts/scenic/build-audio.py --check` passed (10 regional loops, five effects and the duet); `git diff --check` passed. The final fireworks atlas contains painted light on transparency so the accepted skyline, tower, terrace and bystanders remain fixed throughout the show. Runtime integration and whole-route evidence follow in separate checkpoints.
+
+## Checkpoint C — integrated eleven-scene journey
+
+The shared scene runner and Interact input now drive all eleven short scenes. Ordinary walking speed is unchanged. There is no jump, performance skip, separate boarding button, or exit-interaction button. Forest, geothermal, music and Tekapo moments can repeat after natural completion. Scene-changing terminal performances finish once; only the orchard endpoint clears 5-3.
+
+- Waipoua: low continuous boardwalk, edge-attached plants, visible background drift, two passing kiwi and one seed-garden interaction.
+- Te Paki: no added foreground plants; fast sand-ridge descent reveals the sea fully; Interact dismounts at the endpoint.
+- Abel Tasman: new barnacled pier and dry entry; automatic open-sea surf shot with painted waves; carry the board to the bench, Interact to put it down, then a short exit walk.
+- Rotorua: new continuous walkway and one steam-clearing interaction.
+- Napier: actors contact the painted promenade; an eight-second close-up accordion/guitar duet accompanies the protagonist's dance. Pause stops audio, and Continue resumes at the sequence position.
+- Queenstown: immediate six-second seated mountain-pointing performance on the background rock, followed by transition.
+- Milford: separate clean pier, bench and pre-moored boat; wide mountain framing; native rightward tilt rows to an off-screen exit. Denied/unavailable motion has a labelled arrow fallback; pause/exit stops capture.
+- Tekapo: retain telescope and five-second painted meteors; walk briefly to the central church, press Interact for eight-second painted aurora, then walk normally to the far-right endpoint. Arrival alone never starts the aurora.
+- Auckland: calm terrace with people retained; ten one-second digits appear directly on the lower Sky Tower shaft; eight seconds of painted fireworks preserve the underlying city composition.
+- Sky Tower: one central interaction, no telescope/bench; eleven-second exterior sequence starts close, pans right, then widens to the full harbour panorama before the orchard transition.
+- Orchard: watermill-inspired 5-4 opening, exact reused 5-4 grass surface, four modern tourist layers disappearing with maximum forward travel. Reversing direction does not repopulate them. The short route uses ordinary speed and ends alone at the far right.
+
+The old exact scenic content hash can migrate to the same scene's safe entrance. Unknown hashes are rejected; new checkpoints preserve interaction completion and orchard disappearance. Surf restores safely at boarding if unfinished; sandboard/boat checkpoints restore aboard. Pause/lifecycle and asset-load failures cannot commit a half-loaded scene. Opaque covers retain the old scene until the next art is ready. Scenic images decode to at most 1024 px wide without changing production PNG pixels or other chapters' default decode policy.
+
+Validation for this milestone:
+
+```bash
+SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh node scripts/scenic/build-level.mjs
+SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/scenic test/campaign
+SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze --no-pub
+git diff --check
+```
+
+Results: eleven safe regions and campaign identity generated; 180 focused tests passed; analysis reported no issues; whitespace check passed. The normal continuous controller test traverses actual production assets from forest to orchard with no scene teleporting, completes exactly once, and uses an explicitly synthetic author-input fallback for rowing. The Tekapo regression separately proves retained meteors, explicit church interaction, restored walking and endpoint-only departure. Automated motion tests are not physical sensor evidence.
+
+Local rollback history so far: `5e2691a` prepares initial walk cycles/backgrounds; `5f7d0bf` adds the remaining formal art/audio. The integrated runtime milestone follows those commits; full-suite, visual and device-delivery evidence is recorded separately below when complete.

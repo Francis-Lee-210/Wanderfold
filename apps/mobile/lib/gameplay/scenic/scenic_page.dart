@@ -100,9 +100,6 @@ class _ScenicPageState extends State<ScenicPage>
       c.step(
         PlayerInputFrame(
           horizontal: (a.horizontal + b.horizontal).clamp(-1.0, 1.0),
-          jumpPressed: a.jumpPressed || b.jumpPressed,
-          jumpHeld: a.jumpHeld || b.jumpHeld,
-          jumpReleased: a.jumpReleased || b.jumpReleased,
         ),
         movementMode: a.horizontal != 0 || a.jumpHeld
             ? MovementInputMode.keyboard
@@ -156,7 +153,7 @@ class _ScenicPageState extends State<ScenicPage>
       return KeyEventResult.handled;
     }
     if (event is KeyDownEvent &&
-        key == LogicalKeyboardKey.keyE &&
+        (key == LogicalKeyboardKey.keyE || key == LogicalKeyboardKey.space) &&
         !c.run.paused) {
       _clear();
       c.interact();
@@ -168,7 +165,6 @@ class _ScenicPageState extends State<ScenicPage>
       LogicalKeyboardKey.arrowRight,
       LogicalKeyboardKey.keyA,
       LogicalKeyboardKey.keyD,
-      LogicalKeyboardKey.space,
     }.contains(key)) {
       keyboard.handleKey(key, isDown: event is! KeyUpEvent);
       return KeyEventResult.handled;
@@ -231,13 +227,6 @@ class _ScenicPageState extends State<ScenicPage>
     if (preferences != null) c.preferences = preferences.value;
     final p = c.preferences, r = c.run;
     final reduced = p.reducedMotion || MediaQuery.disableAnimationsOf(context);
-    final action = r.canBoard
-        ? 'Board'
-        : r.canLand
-        ? 'Disembark'
-        : r.nearbyMoment != null
-        ? 'Take a moment'
-        : null;
     return PopScope(
       canPop: leaving,
       onPopInvokedWithResult: (didPop, _) {
@@ -268,33 +257,45 @@ class _ScenicPageState extends State<ScenicPage>
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    Positioned(
-                      top: 8,
-                      left: 12,
-                      right: 12,
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          color: PaperPalette.paper.withValues(alpha: .84),
-                          borderRadius: BorderRadius.circular(24),
-                        ),
-                        child: LevelHud(
-                          title: r.section.label,
-                          attempts: r.attempts,
-                          paused: r.paused,
-                          textColor: PaperPalette.ink,
-                          onExit: () => _pause(_Menu.leave),
-                          onRestart: () => _pause(_Menu.restart),
-                          onTogglePause: !c.artReady || r.completed
-                              ? null
-                              : r.paused
-                              ? _resume
-                              : _pause,
+                    if (!r.cinematic)
+                      Positioned(
+                        top: 8,
+                        left: 12,
+                        right: 12,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: PaperPalette.paper.withValues(alpha: .84),
+                            borderRadius: BorderRadius.circular(24),
+                          ),
+                          child: LevelHud(
+                            title: r.section.label,
+                            attempts: r.attempts,
+                            paused: r.paused,
+                            textColor: PaperPalette.ink,
+                            onExit: () => _pause(_Menu.leave),
+                            onRestart: () => _pause(_Menu.restart),
+                            onTogglePause: !c.artReady || r.completed
+                                ? null
+                                : r.paused
+                                ? _resume
+                                : _pause,
+                          ),
                         ),
                       ),
-                    ),
+                    if (r.cinematic && !r.paused)
+                      Positioned(
+                        top: 8,
+                        right: 12,
+                        child: IconButton.filledTonal(
+                          tooltip: 'Pause',
+                          onPressed: () => _pause(),
+                          icon: const Icon(Icons.pause),
+                        ),
+                      ),
                     if (!r.paused && !c.transitioning)
                       Positioned(
-                        top: 62,
+                        top: r.cinematic ? null : 62,
+                        bottom: r.cinematic ? 18 : null,
                         left: 16,
                         right: 16,
                         child: Align(
@@ -312,7 +313,9 @@ class _ScenicPageState extends State<ScenicPage>
                                     vertical: 8,
                                   ),
                                   child: Text(
-                                    r.cinematic ? r.caption : r.section.hint,
+                                    r.cinematic
+                                        ? r.caption
+                                        : c.rowingHint ?? r.interactionHint,
                                     textAlign: TextAlign.center,
                                     style: const TextStyle(
                                       color: PaperPalette.ink,
@@ -337,50 +340,12 @@ class _ScenicPageState extends State<ScenicPage>
                           onToggle: _toggle,
                           tapToHold: p.tapToHold,
                           mirrored: p.mirrorControls,
-                        ),
-                      ),
-                    if (!r.paused &&
-                        !c.transitioning &&
-                        (action != null || r.cinematic))
-                      Positioned(
-                        bottom: p.controlHeight + p.controlLift + 24,
-                        left: 20,
-                        right: 20,
-                        child: Center(
-                          child: Wrap(
-                            spacing: 12,
-                            alignment: WrapAlignment.center,
-                            children: [
-                              FilledButton.icon(
-                                onPressed: () {
-                                  _clear();
-                                  if (r.cinematic) {
-                                    c.skip();
-                                  } else {
-                                    c.interact();
-                                  }
-                                },
-                                icon: Icon(
-                                  r.cinematic
-                                      ? Icons.skip_next
-                                      : Icons.auto_awesome,
-                                ),
-                                label: Text(
-                                  r.cinematic ? 'Continue walking' : action!,
-                                ),
-                              ),
-                              if (!r.cinematic &&
-                                  r.canBoard &&
-                                  r.nearbyMoment != null)
-                                OutlinedButton(
-                                  onPressed: () {
-                                    _clear();
-                                    c.enjoy();
-                                  },
-                                  child: const Text('Take a moment'),
-                                ),
-                            ],
-                          ),
+                          actionLabel: 'INTERACT',
+                          actionIcon: Icons.auto_awesome,
+                          onAction: () {
+                            _clear();
+                            c.interact();
+                          },
                         ),
                       ),
                     if (c.transitioning && !r.paused)
@@ -460,7 +425,7 @@ class _ScenicPageState extends State<ScenicPage>
           ),
         ] else if (r.completed) ...[
           const Text(
-            'Nine places, a pocketful of colours. Beyond the green hills, a round door is waiting.',
+            'A pocketful of colours, and a quiet orchard. The next page is yours.',
           ),
           if (widget.completionDetails != null) widget.completionDetails!,
           FilledButton(
@@ -506,7 +471,7 @@ class _ScenicPageState extends State<ScenicPage>
           const SizedBox(height: 12),
           if (menu == _Menu.help)
             const Text(
-              'Touch arrows or A/D to move. Space/Jump hops on land. E or the action button boards, disembarks or starts an optional moment. Release direction to coast; the opposite direction brakes and returns. All routes are safe. Pause freezes travel, moments and transitions. Only the final hill exit finishes the stage.',
+              'Touch arrows or A/D to walk. Interact, E or Space starts the nearby experience. There is no jumping. Performances finish naturally; forest, geothermal, music and telescope moments can be repeated. Tilt right to row at Milford. Pause freezes travel, performances and transitions. Only reaching the orchard exit alone finishes 5-3.',
             ),
 
           TextButton(

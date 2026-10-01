@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../../levels/scenic_stage.dart';
+import '../../levels/component_catalogue.dart';
+import '../glowworm/cavern_capture.dart';
 import '../../preferences/player_preferences.dart';
 import '../audio/game_audio.dart';
 import '../audio/audioplayers_game_audio.dart';
@@ -23,6 +25,7 @@ const _ambience = [
   'stars',
   'city',
   'tower',
+  'forest',
 ];
 
 enum ScenicCover { none, closing, holding, opening }
@@ -39,12 +42,16 @@ class ScenicController extends ChangeNotifier {
     LevelCheckpoint? checkpoint,
     ScenicArtLoader? loadArt,
     GameAudio? audio,
+    CavernCapture Function()? captureFactory,
   }) : run = ScenicRun(stage),
+       _captureFactory =
+           captureFactory ?? (() => CavernCapture(author: kIsWeb)),
        _loadArt =
            loadArt ??
            ((s) => GouacheAssets.load(
              root: 'assets/art/scenic',
              assetIds: s.artIds,
+             maxDecodeWidth: 1024,
            )),
        audio = audio ?? AudioplayersGameAudio() {
     if (checkpoint != null) {
@@ -55,7 +62,84 @@ class ScenicController extends ChangeNotifier {
       }
     }
   }
+  bool _performanceActive = false;
+  Future<void> _syncPerformance() async {
+    final playing =
+        !run.paused &&
+        !transitioning &&
+        run.section.zone == 'napier' &&
+        run.sequence == ScenicSequence.moment &&
+        !run.approachingMoment;
+    if (playing == _performanceActive) return;
+    _performanceActive = playing;
+    if (audio case final PerformanceGameAudio performance) {
+      final token = _activity;
+      if (playing) {
+        await _audio(audio.setScene(active: true, music: false));
+        if (closed || token != _activity || !_performanceActive) return;
+        await _audio(
+          performance.playPerformance(
+            'audio/scenic-duet.wav',
+            position: Duration(
+              milliseconds: (run.momentSeconds * 1000).round(),
+            ),
+          ),
+        );
+      } else {
+        await _audio(performance.stopPerformance());
+        if (closed || token != _activity || run.paused) return;
+        await _audio(audio.setScene(active: true, music: true));
+      }
+    }
+  }
+
   final ScenicRun run;
+  final CavernCapture Function() _captureFactory;
+  CavernCapture? _capture;
+  int _motionGeneration = 0;
+  bool _motionRequested = false, motionStarting = false;
+  bool get rowing =>
+      run.section.zone == 'milford' && run.ride == ScenicRide.riding;
+  String? get rowingHint => !rowing
+      ? null
+      : motionStarting
+      ? 'Hold still briefly to prepare tilt rowing'
+      : _capture?.author == true || _capture?.error != null
+      ? 'Tilt unavailable · use the arrows to row'
+      : 'Tilt right to row toward the open water';
+
+  Future<void> _startRowing() async {
+    if (_motionRequested || closed || run.paused || !rowing) return;
+    final generation = ++_motionGeneration;
+    _motionRequested = true;
+    motionStarting = true;
+    final capture = _capture ??= _captureFactory();
+    capture.audible = false;
+    capture.motionSensitivity = preferences.motionSensitivity;
+    try {
+      await capture.start(microphone: false, tilt: true);
+    } catch (_) {
+      capture.error = 'Tilt could not start. Use arrows to row.';
+    } finally {
+      if (!closed && generation == _motionGeneration) {
+        motionStarting = false;
+        _notify();
+      }
+    }
+  }
+
+  Future<void> _stopRowing() async {
+    ++_motionGeneration;
+    _motionRequested = false;
+    motionStarting = false;
+    try {
+      await _capture?.stop();
+    } catch (_) {
+      resumeNotice =
+          'Tilt capture is unavailable. Your journey can continue with arrows.';
+    }
+  }
+
   final ScenicArtLoader _loadArt;
   final GameAudio audio;
   final Future<bool> Function(LevelCheckpoint?) saveCheckpoint;
@@ -120,6 +204,7 @@ class ScenicController extends ChangeNotifier {
       if (!closed && token == _generation) {
         error = 'This painted scene could not be loaded. Retry, or return to the journey. Your last committed region is kept.';
         run.setPaused(true);
+        unawaited(_stopRowing());
         unawaited(_audio(audio.stop()));
       }
     } finally {
@@ -148,13 +233,17 @@ class ScenicController extends ChangeNotifier {
     await _audio(audio.setScene(active: true, music: true));
     if (closed || token != _activity) return;
     run.setPaused(false);
+    if (rowing) await _startRowing();
+    await _syncPerformance();
     _notify();
   }
 
   Future<void> pause({bool save = true}) async {
     ++_activity;
+    _performanceActive = false;
     run.setPaused(true);
     _notify();
+    await _stopRowing();
     await _audio(audio.stop());
     if (save) await persist();
   }
@@ -203,21 +292,56 @@ class ScenicController extends ChangeNotifier {
       }
       return;
     }
+    if (rowing && !_motionRequested) {
+      unawaited(_startRowing());
+      return;
+    }
+    if (motionStarting) return;
     final save = run.saveRevision;
-    run.step(input, movementMode: movementMode);
+    var delivered = input;
+    if (rowing &&
+        _capture != null &&
+        !_capture!.author &&
+        _capture!.error == null) {
+      final frame = _capture!.frame(run.ticks);
+      final value = frame.usable(ChannelSource.tiltX, run.ticks)?.value ?? 0;
+      // The established cave ferry maps a positive tiltX to rightward rowing.
+      // Deadband removes resting drift; stale/denied samples never move the boat.
+      delivered = PlayerInputFrame(
+        horizontal: value.abs() <= 100 ? 0 : value / 1000,
+      );
+      run.usage.world(frame, run.ticks);
+    }
+    run.step(delivered, movementMode: movementMode);
+    unawaited(_syncPerformance());
     if (run.sectionIndex < run.stage.sections.length - 1 &&
         run.x > run.width - 1000 &&
         !busy &&
         _pending == null) {
       unawaited(_decode(run.sectionIndex + 1));
     }
-    if (run.world.player.velocityX.abs() > 20 &&
+    final surf = run.sequence == ScenicSequence.surf;
+    final fireworks = run.sequence == ScenicSequence.fireworks;
+    if ((surf ||
+            fireworks ||
+            (run.world.player.velocityX.abs() > 20 && !run.cinematic)) &&
         ambientSeconds >= _cueAt &&
-        !run.cinematic &&
         audio is RegionalGameAudio) {
       final riding = run.ride == ScenicRide.riding;
-      final cue = riding ? run.section.travel : 'footstep';
-      _cueAt = ambientSeconds + (riding ? 1.5 : .4);
+      final cue = fireworks
+          ? 'fireworks'
+          : surf
+          ? 'surf'
+          : riding
+          ? run.section.travel
+          : 'footstep';
+      _cueAt =
+          ambientSeconds +
+          (fireworks
+              ? 2
+              : riding
+              ? 1.2
+              : .4);
       unawaited(
         _audio(
           (audio as RegionalGameAudio).playAmbientCue('audio/scenic-$cue.wav'),
@@ -226,6 +350,7 @@ class ScenicController extends ChangeNotifier {
     }
     if (run.saveRevision != save) unawaited(persist());
     if (run.departure) {
+      unawaited(_stopRowing());
       if (run.sectionIndex == run.stage.sections.length - 1) {
         run.finish();
         onCompleted(run.completion);
@@ -245,37 +370,18 @@ class ScenicController extends ChangeNotifier {
   }
 
   void interact() {
-    if (run.paused || transitioning) return;
-    if (run.cinematic) {
-      skip();
-    } else if (run.canBoard) {
-      run.board();
-    } else if (run.canLand) {
-      run.land();
-    } else {
-      run.enjoy();
-    }
+    if (run.paused || transitioning || !artReady) return;
+    run.interact();
     _notify();
   }
 
-  void enjoy() {
-    if (run.paused || transitioning) return;
-    run.enjoy();
-    _notify();
-  }
-
-  void skip() {
-    if (run.paused || transitioning) return;
-    run.finishMoment();
-    unawaited(persist());
-    _notify();
-  }
+  void enjoy() => interact();
 
   Future<void> persist() {
     if (closed || run.completed) return _saveTail;
     final snapshot = run.snapshot();
     _saveTail = _saveTail.then((_) async {
-      if (closed) return;
+      if (closed || run.completed) return;
       try {
         saveError = await saveCheckpoint(snapshot) ? null : 'Progress could not be saved. Retry before leaving, or leave without saving.';
       } catch (_) {
@@ -318,9 +424,17 @@ class ScenicController extends ChangeNotifier {
   Future<void> close() async {
     if (closed) return;
     ++_activity;
+    _performanceActive = false;
     run.setPaused(true);
     closed = true;
     ++_generation;
+    await _stopRowing();
+    try {
+      await _capture?.close();
+    } catch (_) {
+      // Adapter invalidation above already prevents late motion from arriving.
+      // Still release audio and images if the native plugin cannot tear down.
+    }
     await _saveTail;
     await _audio(audio.dispose());
     assets?.dispose();

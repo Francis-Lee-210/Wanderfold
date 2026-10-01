@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../glowworm/gouache_assets.dart';
+import '../glowworm/gouache_terrain.dart';
 import 'scenic_controller.dart';
 import 'scenic_run.dart';
 
@@ -63,331 +64,379 @@ class ScenicScene extends CustomPainter {
     );
   }
 
+  // The complete painted composition fits the viewport. Actor and prop scale
+  // use uniform logical units; support points follow the plate's vertical frame.
+  Size page = const Size(1000, 562.5);
+  String get zone => r.section.zone;
+  double get progress => ((r.x - 112) / (r.width - 240)).clamp(0, 1);
+  double sx(double x) => 55 + (x - 112) / (r.width - 240) * 890;
+  double get base => switch (zone) {
+    'forest' => page.height - 22,
+    'geothermal' => page.height - 38,
+    'napier' => page.height * .652,
+    'queenstown' => page.height * .933,
+    'milford' => page.height * .82,
+    'street' => page.height * .95,
+    'tower' => page.height * .84,
+    'tekapo' => page.height - 24,
+    'orchard' => page.height - 42,
+    _ => page.height * .86,
+  };
+  String get plate => zone == 'street'
+      ? 'view-street-calm'
+      : zone == 'beach' && r.sequence == ScenicSequence.surf
+      ? 'view-open-sea'
+      : 'view-$zone';
+  double get shotWeight {
+    if (r.approachingMoment || !r.cinematic) return 0;
+    final duration = zone == 'napier' ? 8.0 : 5.0;
+    return math.min(
+      (r.momentSeconds / .8).clamp(0, 1),
+      ((duration - r.momentSeconds) / .8).clamp(0, 1),
+    );
+  }
+
   @override
   void paint(Canvas c, Size size) {
     c.save();
     c.clipRect(Offset.zero & size);
-    final zoom = r.cinematic && !reducedMotion && !r.approachingMoment
-        ? 1 + .12 * math.sin(math.pi * (r.momentSeconds / 9).clamp(0, 1))
+    page = Size(1000, size.height * 1000 / size.width);
+    c.scale(size.width / 1000);
+    c.save();
+    c.clipRect(Offset.zero & page);
+    final zoom = reducedMotion
+        ? 1.0
+        : zone == 'napier'
+        ? 1 + shotWeight * 1.6
+        : r.sequence == ScenicSequence.aurora
+        ? 1 + .16 * math.sin(math.pi * (r.momentSeconds / 3).clamp(0.0, 1.0))
         : 1.0;
-    final scale = math.max(size.width / 1000, size.height / 600) * zoom,
-        vw = size.width / scale,
-        vh = size.height / scale;
-    c.scale(scale);
-    final composed = r.section.zone == 'street' || r.section.zone == 'tower';
-    final camera = composed
-        ? 0.0
-        : (r.x - vw * .4).clamp(0.0, math.max(0, r.width - vw)).toDouble();
-    // These plates depict one complete terrace/room, not a scrolling corridor.
-    // Following the actor while keeping a viewport-wide plate stationary made
-    // real travel render as walking in place. Project the supported route into
-    // the composition, including its interaction props and final exit.
-    double screenX(double worldX) =>
-        composed ? 90 + (vw - 180) * worldX / r.width : worldX - camera;
-    final projection = r.profile(r.x);
-    final baseline = r.section.zone == 'street'
-        ? .94
-        : r.section.zone == 'tower'
-        ? .77
-        : r.section.zone == 'milford'
-        ? .82
-        : .72;
-    double floor(double x) => vh * baseline + r.profile(x) - projection;
-    final plate = 'view-${r.section.zone}';
-    final source = art.source(plate),
-        plateHeight = math.max(
-          vh,
-          (vw + (composed ? 0 : 40)) * source.height / source.width,
-        ),
-        plateWidth = plateHeight * source.width / source.height;
-    sprite(
-      c,
-      plate,
-      Rect.fromLTWH(
-        -(plateWidth - vw) * (camera / (r.width - vw)).clamp(0.0, 1.0),
-        0,
-        plateWidth,
-        plateHeight,
-      ),
+    final focus = Offset(
+      r.sequence == ScenicSequence.aurora
+          ? page.width * .5
+          : sx(r.momentX(0)) + 58,
+      base - 28,
     );
-    // Tower finishes with a painted hillside, still in the same safe corridor.
-    final hills = r.section.zone == 'tower'
-        ? ((r.x / r.width - .77) / .12).clamp(0.0, 1.0)
-        : 0.0;
-    if (hills > 0) {
-      sprite(c, 'view-hills', Rect.fromLTWH(0, 0, vw, vh), opacity: hills);
+    c.translate(focus.dx * (1 - zoom), focus.dy * (1 - zoom));
+    c.scale(zoom);
+    _composition(c);
+    c.restore();
+    _curtain(c, page);
+    c.restore();
+  }
+
+  void _paintedSequence(
+    Canvas c,
+    String name,
+    double duration, {
+    double? skyBottom,
+  }) {
+    final phase = (r.momentSeconds / duration * 3).clamp(0.0, 3.0);
+    final frame = phase.floor();
+    c.saveLayer(Offset.zero & page, Paint());
+    final target = name == 'sky-fireworks'
+        ? Rect.fromLTWH(
+            page.width * .25,
+            -page.height * .03,
+            page.width * .74,
+            page.height * .62,
+          )
+        : Offset.zero & page;
+    final transparent = name == 'sky-fireworks';
+    final blend = reducedMotion || frame == 3 ? 0.0 : phase - frame;
+    sprite(c, '$name-$frame', target, opacity: transparent ? 1 - blend : 1);
+    if (frame < 3 && !reducedMotion) {
+      sprite(c, '$name-${frame + 1}', target, opacity: blend);
     }
-    final ground = Path()..moveTo(0, vh + 100);
-    for (var sx = 0.0; sx <= vw + 20; sx += 20) {
-      ground.lineTo(sx, floor(camera + sx));
+    if (skyBottom != null && !transparent) {
+      c.drawRect(
+        Offset.zero & page,
+        Paint()
+          ..blendMode = BlendMode.dstIn
+          ..shader = LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: const [
+              Colors.white,
+              Colors.white,
+              Colors.transparent,
+              Colors.transparent,
+            ],
+            stops: [
+              0,
+              skyBottom / page.height * .6,
+              skyBottom / page.height,
+              1,
+            ],
+          ).createShader(Offset.zero & page),
+      );
     }
-    ground
-      ..lineTo(vw + 20, vh + 100)
-      ..close();
-    final water = r.transport && r.section.travel != 'sand';
-    // Painted ground materials are clipped to route geometry. Forest walkways
-    // and water preserve the full landscape below, rather than covering it.
-    final material = switch (r.section.zone) {
-      'queenstown' => 'stone-ground',
-      'napier' => 'paving-ground',
-      'tekapo' => 'shingle-ground',
-      _ => null,
-    };
-    if (r.section.zone == 'dunes') {
-      // The close sand ridge hides the ocean until the final descent. Its
-      // silhouette lowers continuously; no scene swap or camera cut is used.
-      final reveal = ((r.x / r.width - .62) / .16).clamp(0.0, 1.0);
-      final crest = vh * (.23 + .26 * reveal);
+    c.restore();
+  }
+
+  void _composition(Canvas c) {
+    final w = page.width, h = page.height;
+    sprite(c, plate, Offset.zero & page);
+    if (zone == 'forest') {
+      // Preserve the complete plate while giving travel a visible distant drift.
+      final inset = 16.0;
+      sprite(c, plate, Rect.fromLTWH(inset * (1 - progress), 0, w - inset, h));
+    }
+    if (r.sequence == ScenicSequence.panorama && !r.approachingMoment) {
+      final t = r.momentSeconds;
+      final reveal = (t / 1.2).clamp(0.0, 1.0);
+      final wide = ((t - 7) / 3).clamp(0.0, 1.0);
+      final zoom = reducedMotion ? 1.0 : 1.65 - .65 * wide;
+      final pan = reducedMotion ? .5 : ((t - 1.2) / 5.8).clamp(0.0, 1.0);
+      sprite(
+        c,
+        'view-tower-outside',
+        Rect.fromLTWH(
+          -(w * zoom - w) * pan,
+          -(h * zoom - h) * .38,
+          w * zoom,
+          h * zoom,
+        ),
+        opacity: reveal,
+      );
+      if (reveal >= 1) return;
+    }
+    if (r.sequence == ScenicSequence.meteor && !r.approachingMoment) {
+      _paintedSequence(c, 'sky-meteor', 5, skyBottom: h * .27);
+    }
+    if (r.sequence == ScenicSequence.aurora && !r.approachingMoment) {
+      _paintedSequence(c, 'sky-aurora', 8, skyBottom: h * .27);
+    }
+    if (r.sequence == ScenicSequence.fireworks) {
+      _paintedSequence(c, 'sky-fireworks', 8, skyBottom: h * .63);
+    }
+    if (r.sequence == ScenicSequence.countdown && !r.approachingMoment) {
+      final digit = (10 - r.momentSeconds.floor()).clamp(1, 10);
+      // The countdown is fixed directly to the painted lower tower shaft.
+      final panel = Rect.fromLTWH(w * .614, h * .593, w * .023, h * .074);
+      c.drawRect(panel, Paint()..color = const Color(0xbb28306b));
+      final text = TextPainter(
+        text: TextSpan(
+          text: '$digit',
+          style: const TextStyle(
+            color: Color(0xffffedd0),
+            fontSize: 12,
+            fontWeight: FontWeight.w700,
+            shadows: [Shadow(color: Color(0xffef93f1), blurRadius: 5)],
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      text.paint(c, panel.center - Offset(text.width / 2, text.height / 2));
+    }
+    var feet = base;
+    final px = sx(r.x);
+    if (zone == 'forest' || zone == 'geothermal') {
+      // One continuous strip spans the screen: no mismatched repeated joins.
+      final path = zone == 'forest' ? 'paths-2' : 'paths-3';
+      sprite(c, path, Rect.fromLTWH(-15, base - 4, w + 30, h - base + 5));
+    }
+    if (zone == 'dunes') {
+      final descent =
+          ((r.x - r.leftLanding) / (r.rightLanding - r.leftLanding - 25)).clamp(
+            0.0,
+            1.0,
+          );
+      final crest = h * (.36 + .70 * descent);
       final ridge = Path()
-        ..moveTo(-20, vh + 10)
-        ..lineTo(-20, crest + 40)
-        ..cubicTo(
-          vw * .28,
-          crest - 35,
-          vw * .6,
-          crest + 105,
-          vw + 20,
-          crest + 25,
-        )
-        ..lineTo(vw + 20, vh + 10)
+        ..moveTo(-20, h + 100)
+        ..lineTo(-20, crest)
+        ..cubicTo(w * .3, crest - 22, w * .65, crest + 22, w + 20, crest + 12)
+        ..lineTo(w + 20, h + 100)
         ..close();
       c.save();
       c.clipPath(ridge);
-      sprite(c, 'sand-ground', Rect.fromLTWH(-10, crest - 60, vw + 20, vh));
+      sprite(c, 'sand-ground', Rect.fromLTWH(-20, crest - 30, w + 40, h));
       c.restore();
+      feet = math.min(crest + 7, h * .9);
     }
-    if (material != null) {
+    if (zone == 'tekapo') {
+      sprite(c, 'shingle-ground', Rect.fromLTWH(0, base - 2, w, 90));
+      prop(c, 'telescope', sx(r.momentX(0)) + 28, base, 65);
+      prop(c, 'church', w * .5, base + 1, 180);
+    }
+    if (zone == 'orchard') {
       c.save();
-      c.clipPath(ground);
-      for (
-        var tile = (camera / 400).floor();
-        tile * 400 < camera + vw + 400;
-        tile++
-      ) {
-        c.save();
-        c.translate(tile * 400 - camera, vh * baseline - 30);
-        // Mirrored neighbours share exactly the same painted edge. All tiles
-        // use one vertical origin, even when the route rises and falls.
-        if (tile.isOdd) {
-          c.translate(400, 0);
-          c.scale(-1, 1);
-        }
-        sprite(c, material, const Rect.fromLTWH(0, 0, 400.5, 267));
+      c.translate(0, base - 480);
+      c.clipRect(Rect.fromLTWH(0, 476, w, 110));
+      c.scale(w / r.width, 1);
+      GouacheTerrain(
+        art,
+        r.section.document,
+        'orchard',
+      ).paint(c, Rect.fromLTWH(0, 476, r.width, 110), flatOnly: true);
+      c.restore();
+      for (var i = 0; i < 4; i++) {
+        final opacity = (1 - (r.touristProgress - i * .15) / .38).clamp(
+          0.0,
+          1.0,
+        );
+        if (opacity <= 0) continue;
+        c.saveLayer(
+          Offset.zero & page,
+          Paint()..color = Colors.white.withValues(alpha: opacity),
+        );
+        prop(c, 'orchard-visitors-$i', 230 + i * 158, base, 32);
         c.restore();
       }
-      c.restore();
     }
-    if (water) {
-      // The board/boat follows the same broad water surface shown beneath it.
-      for (var i = 0; i < 15; i++) {
-        final xx = (i * 103.0 - camera * .6 - time * 9) % (vw + 160) - 80;
-        final yy = floor(camera + xx) + 18 + i % 5 * 29;
-        c.drawOval(
-          Rect.fromCenter(center: Offset(xx, yy), width: 55, height: 3),
-          Paint()..color = const Color(0xffd6e8db).withValues(alpha: .2),
-        );
-      }
-      if (r.section.travel == 'surf') {
-        final foam = Rect.fromLTWH(
-          r.x - camera - 110,
-          floor(r.x) + r.ridingBob - 35,
-          250,
+    if (zone == 'geothermal') _steam(c, w, h, progress * 300, (_) => base);
+    if (zone == 'forest') {
+      final growth = r.activeMoment != null
+          ? (r.momentSeconds / 5).clamp(.1, 1.0)
+          : r.momentBits > 0
+          ? 1.0
+          : .1;
+      prop(c, 'seed', sx(r.momentX(0)) + 42, base, 24 + growth * 24);
+    }
+    if (zone == 'napier') {
+      final f = r.sequence == ScenicSequence.moment && !r.approachingMoment
+          ? (r.momentSeconds * 4).floor() % 4
+          : 0;
+      actor(c, 'napier-performance-${f * 3}', sx(r.momentX(0)) + 63, base, 48);
+      actor(
+        c,
+        'napier-performance-${f * 3 + 1}',
+        sx(r.momentX(0)) + 109,
+        base,
+        48,
+      );
+    }
+    if (zone == 'queenstown') {
+      final frame = (r.momentSeconds / 1.5).floor().clamp(0, 3);
+      actor(c, 'lookout-queenstown-$frame', w * .545, h * .947, 82);
+      return;
+    }
+    if (zone == 'beach') {
+      if (r.sequence == ScenicSequence.surf) {
+        final f = (r.momentSeconds * 5).floor() % 4;
+        final bob = reducedMotion ? 0.0 : r.ridingBob;
+        prop(c, 'surf-waves-$f', w * .43, h * .88 + bob, 430);
+        actor(
+          c,
+          'ride-surf-${1 + (r.momentSeconds * 3).floor() % 3}',
+          w * .56 + math.sin(r.momentSeconds * .8) * 35,
+          h * .78 + bob,
           100,
         );
-        c.saveLayer(foam, Paint());
-        sprite(c, 'foam', foam);
-        c.drawRect(
-          foam,
-          Paint()
-            ..blendMode = BlendMode.dstIn
-            ..shader = const RadialGradient(
-              colors: [Colors.white, Colors.white, Colors.transparent],
-              stops: [0, .5, 1],
-            ).createShader(foam),
-        );
-        c.restore();
+        return;
       }
-    }
-    final boardwalk = ['forest', 'geothermal'].contains(r.section.zone);
-    if (boardwalk) {
-      for (
-        var wx = (camera / 200).floor() * 200.0;
-        wx < camera + vw + 200;
-        wx += 200
-      ) {
-        sprite(c, 'plank', Rect.fromLTWH(wx - camera, floor(wx) - 2, 202, 55));
+      sprite(
+        c,
+        'paths-0',
+        Rect.fromLTWH(-30, base - 4, sx(r.leftLanding) + 60, 42),
+      );
+      prop(c, 'bench', sx(r.rightLanding + 48) + 50, base, 90);
+      if ([
+        ScenicSequence.carry,
+        ScenicSequence.boardReady,
+        ScenicSequence.putDown,
+      ].contains(r.sequence)) {
+        final frame = r.sequence == ScenicSequence.carry
+            ? (r.walkDistance / 20).floor() % 2
+            : r.sequence == ScenicSequence.putDown
+            ? 3
+            : 2;
+        actor(c, 'carry-surf-$frame', px, base, 76);
+        return;
       }
-    }
-    // Region-specific landmarks and scenic activities remain in world space.
-    for (var i = 0; i < 2; i++) {
-      final wx = r.momentX(i), px = screenX(wx);
-      if (px < -500 || px > vw + 500) continue;
-      final y = floor(wx);
-      final name = switch (r.section.zone) {
-        'forest' => 'seed',
-        'napier' => 'band',
-        'tekapo' => i == 0 ? 'church' : 'telescope',
-        'street' => 'lamp',
-        'tower' => i == 0 ? 'telescope' : 'bench',
-        _ => 'bench',
-      };
-      final w = name == 'church'
-          ? 290.0
-          : name == 'band'
-          ? 125.0
-          : name == 'lamp'
-          ? 35.0
-          : name == 'seed'
-          ? 65.0
-          : 120.0;
-      final offset = r.section.zone == 'milford'
-          ? (i == 0 ? -120.0 : 120.0)
-          : 65.0;
-      prop(c, name, px + offset, y - 2, w);
-      if ((r.momentBits & (1 << i)) == 0) {
-        c.drawCircle(
-          Offset(px, y - 92),
-          5,
-          Paint()..color = const Color(0xfff5db93),
-        );
-      }
-      if (r.section.zone == 'forest' &&
-          (r.momentBits & (1 << i) != 0 || r.activeMoment == i)) {
-        final growth = r.activeMoment == i
-            ? (r.momentSeconds / 5).clamp(.1, 1.0)
-            : 1.0;
-        prop(c, 'seed', px + 65, y, 60 + growth * 50);
-      }
-    }
-    if (r.section.zone == 'napier') {
-      for (
-        var wx = (camera / 800).floor() * 800.0 + 400;
-        wx < camera + vw + 800;
-        wx += 800
-      ) {
-        prop(c, 'lamp', wx - camera, floor(wx), 65);
-      }
-    }
-    if (r.section.zone == 'geothermal') _steam(c, vw, vh, camera, floor);
-    if (r.section.zone == 'tekapo' || r.section.zone == 'street') {
-      _sky(c, vw, vh);
-    }
-    if (r.transport) {
-      if (water) {
-        for (
-          var wx = (camera / 195).floor() * 195.0;
-          wx < camera + vw + 195;
-          wx += 195
-        ) {
-          if (wx < r.leftLanding || wx > r.rightLanding - 195) {
-            sprite(
-              c,
-              'plank',
-              Rect.fromLTWH(wx - camera, floor(wx) - 2, 197, 52),
-            );
-          }
-        }
-      }
-      for (final wx in [r.leftLanding, r.rightLanding]) {
-        if (r.ride == ScenicRide.ashore && (r.x - wx).abs() < 500) {
-          actor(
-            c,
-            'ride-${r.section.travel}-0',
-            wx - camera + 20,
-            floor(wx) + 7,
-            65,
-          );
-        }
-      }
-    }
-    final px = screenX(r.x),
-        feet =
-            floor(r.x) +
-            (r.world.player.y + r.world.tuning.playerHalfHeight - 480);
-    if (r.ride == ScenicRide.riding) {
-      final moving = r.world.player.velocityX.abs() > 8 && r.drive != 0;
-      final frame = moving
-          ? 1 +
-                ((r.walkDistance / (r.section.travel == 'row' ? 130 : 65))
-                        .floor() %
-                    3)
-          : 1;
-      final h = r.section.travel == 'sand'
-          ? 52.0
-          : r.section.travel == 'row'
-          ? 92.0
-          : 90.0;
       actor(
         c,
-        'ride-${r.section.travel}-$frame',
+        'ride-surf-0',
+        sx(r.momentBits > 0 ? r.rightLanding + 48 : r.leftLanding) + 35,
+        base + 4,
+        70,
+      );
+    }
+    if (zone == 'milford') {
+      sprite(
+        c,
+        'paths-1',
+        Rect.fromLTWH(-25, base - 18, sx(r.leftLanding) + 30, 33),
+      );
+      prop(c, 'bench', 91, base - 18, 58);
+      final boatX = r.ride == ScenicRide.riding
+          ? 190 + (r.x - r.leftLanding) / (r.width - 180 - r.leftLanding) * 930
+          : sx(r.leftLanding) + 39;
+      final rowing = r.ride == ScenicRide.riding;
+      actor(
+        c,
+        'ride-row-${rowing ? 1 + (r.walkDistance / 75).floor() % 3 : 0}',
+        boatX,
+        base + (reducedMotion ? 0 : r.ridingBob),
+        50,
+      );
+      if (rowing) return;
+      feet = base - 18;
+    }
+    if (zone == 'dunes' && r.ride == ScenicRide.riding) {
+      actor(
+        c,
+        'ride-sand-${1 + (r.walkDistance / 45).floor() % 3}',
         px,
-        feet + (reducedMotion ? 0 : r.ridingBob) + 8,
-        h,
-        flip: r.facing < 0,
-        angle: r.section.travel == 'sand' ? math.atan(r.slope(r.x)) : 0,
+        feet,
+        55,
+        angle: .055,
       );
     } else {
-      var frame = r.world.player.velocityX.abs() > 8
-          ? 1 + (r.walkDistance / 18).floor() % 4
-          : 0;
-      if ((r.ride == ScenicRide.boarding || r.ride == ScenicRide.landing) &&
-          !r.approachingRide) {
-        frame = 5;
+      final outfit = zone == 'orchard' ? 'forest' : zone;
+      final moving = r.world.player.velocityX.abs() > 8 && !r.cinematic;
+      final walkingToMoment = r.approachingMoment || r.approachingRide;
+      var name = (moving || walkingToMoment)
+          ? 'walk-$outfit-${(r.walkDistance / 14).floor() % 6}'
+          : 'hero-$outfit-0';
+      if (zone == 'napier' &&
+          r.sequence == ScenicSequence.moment &&
+          !r.approachingMoment) {
+        name =
+            'napier-performance-${(r.momentSeconds * 4).floor() % 4 * 3 + 2}';
       }
-      if (r.cinematic && !r.approachingMoment) {
-        frame = ['queenstown', 'milford'].contains(r.section.zone)
-            ? 6
-            : r.momentSeconds > 6
-            ? 7
-            : 0;
+      if (zone == 'forest' &&
+          r.sequence == ScenicSequence.moment &&
+          !r.approachingMoment) {
+        name = 'hero-forest-5';
       }
       actor(
         c,
-        'hero-${r.section.zone}-$frame',
+        name,
         px,
-        feet - (frame == 6 ? 14 : 0),
-        78,
-        flip: r.facing < 0,
+        feet,
+        zone == 'napier'
+            ? 49
+            : zone == 'milford'
+            ? 48
+            : zone == 'street'
+            ? 92
+            : 76,
+        flip: (moving || walkingToMoment) && r.facing < 0,
       );
     }
-    // Foreground foliage moves faster than distant painting; kiwi WALK through
-    // the lower forest, their feet alternate instead of flying across the sky.
-    if (r.section.zone == 'forest') {
-      for (var i = 0; i < 6; i++) {
-        final wx = (camera / 390).floor() * 390 + i * 390.0;
-        prop(c, 'fern', wx - camera - 30, floor(wx) + 112, 180);
+    if (zone == 'forest') {
+      for (var i = 0; i < 5; i++) {
+        prop(c, 'fern', i * 280 - 75 - progress * 85, h + 1, 85);
       }
-      for (var i = 0; i < 3; i++) {
-        final wx =
-            (camera / 1500).floor() * 1500 + 350 + i * 165 + time * 15 % 600;
+      for (var i = 0; i < 2; i++) {
         prop(
           c,
-          'kiwi-${(time * 4 + i).floor() % 2}',
-          wx - camera,
-          floor(wx) + 76,
-          54,
+          'kiwi-${(time * 5 + i).floor() % 2}',
+          (220 + i * 145 + time * 22) % (w + 100) - 50,
+          base + 4,
+          36,
         );
       }
-    } else if (['dunes', 'queenstown', 'tekapo'].contains(r.section.zone)) {
-      for (
-        var wx = (camera / 570).floor() * 570.0;
-        wx < camera + vw + 570;
-        wx += 570
-      ) {
-        prop(c, 'grass', wx - camera, floor(wx) + 105, 115);
-      }
     }
-    if (r.section.zone == 'tower' && r.x > r.width * .86) {
-      prop(
-        c,
-        'round-hill',
-        screenX(r.width - 160),
-        floor(r.width - 160) + 8,
-        330,
+    if (r.canInteract) {
+      c.drawCircle(
+        Offset(px, feet - 93),
+        4,
+        Paint()..color = const Color(0xfff8dda2),
       );
     }
-    _curtain(c, Size(vw, vh));
-    c.restore();
   }
 
   void _steam(
@@ -421,47 +470,6 @@ class ScenicScene extends CustomPainter {
         ),
         Paint()..color = const Color(0xfff5e3a9).withValues(alpha: .6),
       );
-    }
-  }
-
-  void _sky(Canvas c, double w, double h) {
-    if (r.section.zone == 'tekapo') {
-      for (var i = 0; i < 65; i++) {
-        final x = (i * 107.1) % w, y = 30 + (i * 37.1) % (h * .45);
-        c.drawCircle(
-          Offset(x, y),
-          i % 7 == 0 ? 1.8 : 1,
-          Paint()
-            ..color = const Color(0xfff6ecc6)
-                .withValues(alpha: .45 + .35 * math.sin(time * .4 + i).abs()),
-        );
-      }
-      return;
-    }
-    final active = r.cinematic || r.momentBits > 0;
-    if (!active) return;
-    for (var j = 0; j < 4; j++) {
-      final t = (time * .32 + j * .27) % 1,
-          centre = Offset(w * (.3 + j * .16), h * (.18 + (j % 2) * .1));
-      for (var i = 0; i < 18; i++) {
-        final angle = i * math.pi * 2 / 18;
-        final radius = 15 + t * 100;
-        final p =
-            centre +
-            Offset(
-              math.cos(angle) * radius,
-              math.sin(angle) * radius + t * t * 35,
-            );
-        c.drawLine(
-          p,
-          p + Offset(math.cos(angle) * 8, math.sin(angle) * 8),
-          Paint()
-            ..color =
-                (j.isEven ? const Color(0xfff6d08b) : const Color(0xffe9b4c8))
-                    .withValues(alpha: (1 - t) * .8)
-            ..strokeWidth = 2,
-        );
-      }
     }
   }
 

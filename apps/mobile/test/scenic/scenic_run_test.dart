@@ -34,118 +34,226 @@ void main() {
   setUpAll(() async {
     stage = await ScenicStage.load((p) => File(p).readAsString());
   });
-  test('touch-only full route boards, travels, lands, commits ten scenes and finishes only at final exit', () {
+  test('known legacy checkpoints recover within the same scene only', () {
+    final original = ScenicRun(stage)..inspect(9);
+    final data = original.snapshot()!.toJson()
+      ..remove('scenicFurthest')
+      ..['contentHash'] =
+          '56be6341c81326812890fa46c9e6f4b0955756b7c49955a03ba388ff1c460f3d'
+      ..['local'] = null
+      ..['ticks'] = 4200
+      ..['attempts'] = 2;
+    final legacy = LevelCheckpoint.decode(data);
+    final migrated = ScenicRun.migrateSaved(stage, legacy);
+    ScenicRun.validateSaved(stage, migrated);
+    final restored = ScenicRun(stage)..restore(migrated);
+    expect(restored.section.zone, 'tower');
+    expect(restored.x, 112);
+    expect(restored.ticks, 4200);
+    expect(restored.attempts, 3);
+    expect(restored.paused, true);
+    expect(() => ScenicRun.validateSaved(stage, legacy), throwsFormatException);
+    final unknown = LevelCheckpoint.decode({...data, 'contentHash': 'a' * 64});
+    expect(() => ScenicRun(stage).restore(unknown), throwsFormatException);
+  });
+
+  test('all eleven short scenes finish through normal movement and required interactions', () {
     final r = ScenicRun(stage)..setPaused(false);
-    var total = 0;
-    for (var i = 0; i < 10; i++) {
-      for (var tick = 0; tick < 14000 && !r.departure; tick++) {
-        if (r.canBoard && r.x < r.leftLanding + 50) r.board();
-        if (r.canLand && r.x > r.rightLanding - 110) r.land();
-        r.step(const PlayerInputFrame(horizontal: 1));
-        total++;
+    var walkedTicks = 0;
+    for (var i = 0; i < stage.sections.length; i++) {
+      for (var tick = 0; tick < 6000 && !r.departure; tick++) {
+        if (r.canBoard ||
+            r.canLand ||
+            r.sequence == ScenicSequence.boardReady ||
+            (r.nearbyMoment != null &&
+                (r.momentBits & (1 << r.nearbyMoment!)) == 0)) {
+          r.interact();
+        }
+        if (!r.movementOwned) walkedTicks++;
+        r.step(
+          const PlayerInputFrame(
+            horizontal: 1,
+            jumpPressed: true,
+            jumpHeld: true,
+          ),
+        );
+        expect(
+          r.world.player.y + r.world.tuning.playerHalfHeight,
+          closeTo(480, .01),
+        );
       }
       expect(
         r.departure,
-        true,
-        reason: 'Could not finish ${r.section.zone} at ${r.x}, ${r.ride}',
+        isTrue,
+        reason:
+            '${r.section.zone}: x=${r.x} ride=${r.ride} sequence=${r.sequence}',
       );
       expect(r.world.deaths, 0);
-      expect(r.completed, false);
-      if (i < 9) {
+      expect(r.completed, isFalse);
+      if (i + 1 < stage.sections.length) {
         r.commitNext();
-        expect(r.sectionIndex, i + 1);
-        expect(r.snapshot()!.section, i + 1);
       } else {
         r.finish();
       }
     }
-    expect(r.completed, true);
-    expect(r.snapshot(), null);
-    expect(total / 120, greaterThan(500));
-    expect(r.completion.movement, isNotEmpty);
+    expect(r.completed, isTrue);
+    expect(r.snapshot(), isNull);
+    expect(r.elapsedSeconds, lessThan(180));
+    expect(walkedTicks / 120, lessThan(70));
   });
-  test('all scenes remain safe while idle, reversing and jumping at either boundary', () {
-    final r = ScenicRun(stage);
-    for (var i = 0; i < 10; i++) {
-      r.inspect(i);
-      r.setPaused(false);
-      for (var tick = 0; tick < 1800; tick++) {
-        r.step(
-          PlayerInputFrame(
-            horizontal: tick < 900 ? -1 : 0,
-            jumpPressed: tick % 120 == 0,
-            jumpHeld: tick % 120 < 30,
-          ),
-        );
-      }
-      expect(r.world.deaths, 0, reason: r.section.zone);
-      expect(r.world.player.x, greaterThanOrEqualTo(32));
-      expect(r.completed, false);
+  test('one forest interaction repeats, ignores extra presses, and pause freezes its clock', () {
+    final r = ScenicRun(stage)..setPaused(false);
+    while (r.nearbyMoment == null) {
+      r.step(const PlayerInputFrame(horizontal: 1));
     }
-  });
-  test('pause freezes ride, moment and time; natural and skipped moments commit the same flags', () {
-    final a = ScenicRun(stage)..setPaused(false),
-        b = ScenicRun(stage)..setPaused(false);
-    for (final r in [a, b]) {
-      r.world.placeAtSafeSupport(x: r.momentX(0), feet: 480);
-      r.enjoy();
-      expect(r.cinematic, true);
-    }
-    a.setPaused(true);
-    for (var t = 0; t < 120; t++) {
-      a.step(const PlayerInputFrame(horizontal: 1));
-    }
-    expect(a.ticks, 0);
-    expect(a.momentSeconds, 0);
-    a.setPaused(false);
-    a.finishMoment();
-    for (var t = 0; t < 1081; t++) {
-      b.step(PlayerInputFrame.idle);
-    }
-    expect(a.momentBits, b.momentBits);
-    expect(a.x, b.x);
-    expect(a.completed, false);
-    expect(b.completed, false);
-  });
-  test('vehicle coast, brake, reverse and restore share safe movement instead of walking input', () {
-    for (final index in [1, 2, 6]) {
-      final r = ScenicRun(stage)
-        ..inspect(index)
-        ..setPaused(false);
-      r.world.placeAtSafeSupport(x: r.leftLanding, feet: 480);
-      r.board();
-      for (var t = 0; t < 80; t++) {
-        r.step(PlayerInputFrame.idle);
-      }
-      expect(r.ride, ScenicRide.riding);
-      for (var t = 0; t < 600; t++) {
-        r.step(const PlayerInputFrame(horizontal: 1));
-      }
-      final x = r.x;
+    r.interact();
+    for (var i = 0; i < 360; i++) {
       r.step(PlayerInputFrame.idle);
-      expect(r.x, greaterThan(x));
-      for (var t = 0; t < 500; t++) {
-        r.step(PlayerInputFrame.idle);
-      }
-      expect(r.world.player.velocityX.abs(), lessThan(.01));
-      final stopped = r.x;
-      for (var t = 0; t < 150; t++) {
-        r.step(const PlayerInputFrame(horizontal: -1));
-      }
-      expect(r.x, lessThan(stopped));
-      expect(r.world.deaths, 0);
-      final saved = r.snapshot()!;
-      final restored = ScenicRun(stage)..restore(saved);
-      expect(restored.paused, true);
-      expect(restored.sectionIndex, index);
-      expect(restored.world.deaths, 0);
     }
+    final time = r.momentSeconds;
+    r.interact();
+    expect(r.momentSeconds, time);
+    r.setPaused(true);
+    for (var i = 0; i < 500; i++) {
+      r.step(const PlayerInputFrame(horizontal: 1));
+    }
+    expect(r.momentSeconds, time);
+    r.setPaused(false);
+    while (r.cinematic) {
+      r.step(PlayerInputFrame.idle);
+    }
+    expect(r.momentCount, 1);
+    expect(r.momentBits, 1);
+    expect(r.nearbyMoment, 0);
+    r.interact();
+    expect(r.cinematic, isTrue);
+    expect(r.momentSeconds, 0);
   });
+  test('Tekapo preserves meteors, requires church interaction, and ends only after the departure walk', () {
+    final r = ScenicRun(stage)
+      ..inspect(7)
+      ..setPaused(false);
+    r.world.placeAtSafeSupport(x: r.momentX(1), feet: 480);
+    expect(r.nearbyMoment, isNull, reason: 'Church follows the telescope');
+    r.interact();
+    expect(r.sequence, ScenicSequence.none);
+    r.world.placeAtSafeSupport(x: r.momentX(0), feet: 480);
+    r.interact();
+    expect(r.sequence, ScenicSequence.meteor);
+    for (var tick = 0; tick < 601; tick++) {
+      r.step(PlayerInputFrame.idle);
+    }
+    expect(r.momentBits, 1);
+    expect(r.readyToLeave, false);
+    while (r.x < r.momentX(1)) {
+      r.step(const PlayerInputFrame(horizontal: 1));
+    }
+    for (var tick = 0; tick < 120; tick++) {
+      r.step(PlayerInputFrame.idle);
+    }
+    expect(
+      r.sequence,
+      ScenicSequence.none,
+      reason: 'Arrival cannot start aurora',
+    );
+    expect(r.nearbyMoment, 1);
+    r.interact();
+    expect(r.sequence, ScenicSequence.aurora);
+    r.interact();
+    expect(r.departure, false);
+    for (var tick = 0; tick < 1100; tick++) {
+      r.step(const PlayerInputFrame(horizontal: 1, jumpPressed: true));
+    }
+    expect(r.sequence, ScenicSequence.none);
+    expect(r.momentBits, 3);
+    expect(r.readyToLeave, true);
+    expect(r.departure, false, reason: 'Aurora restores walking');
+    final restored = ScenicRun(stage)
+      ..restore(r.snapshot()!)
+      ..setPaused(false);
+    expect(restored.readyToLeave, true);
+    for (var tick = 0; tick < 1200 && !restored.departure; tick++) {
+      restored.step(const PlayerInputFrame(horizontal: 1));
+    }
+    expect(restored.departure, true);
+    expect(restored.x, greaterThan(restored.width - 160));
+  });
+  test('surfing owns direction then carries the board until the player puts it down', () {
+    final r = ScenicRun(stage)
+      ..inspect(2)
+      ..setPaused(false);
+    while (!r.canBoard) {
+      r.step(const PlayerInputFrame(horizontal: 1));
+    }
+    r.interact();
+    for (var i = 0; i < 2400 && r.sequence != ScenicSequence.boardReady; i++) {
+      r.step(const PlayerInputFrame(horizontal: -1, jumpPressed: true));
+    }
+    expect(r.sequence, ScenicSequence.boardReady);
+    final x = r.x;
+    for (var i = 0; i < 200; i++) {
+      r.step(const PlayerInputFrame(horizontal: 1));
+    }
+    expect(r.x, x);
+    expect(r.departure, isFalse);
+    r.interact();
+    for (var i = 0; i < 120; i++) {
+      r.step(PlayerInputFrame.idle);
+    }
+    expect(r.sequence, ScenicSequence.none);
+    expect(r.ride, ScenicRide.ashore);
+    expect(r.readyToLeave, isTrue);
+  });
+  test('orchard keeps ordinary speed, fades visitors with travel and completes only at the far edge', () {
+    final r = ScenicRun(stage)
+      ..inspect(10)
+      ..setPaused(false);
+    expect(r.momentCount, 0);
+    for (var i = 0; i < 200; i++) {
+      r.step(PlayerInputFrame.idle);
+    }
+    expect(r.touristProgress, 0);
+    for (var i = 0; i < 180; i++) {
+      r.step(const PlayerInputFrame(horizontal: 1));
+    }
+    expect(r.x, greaterThan(360));
+    final progress = r.touristProgress;
+    expect(progress, greaterThan(0));
+    for (var i = 0; i < 60; i++) {
+      r.step(const PlayerInputFrame(horizontal: -1));
+    }
+    expect(r.touristProgress, greaterThanOrEqualTo(progress));
+    while (!r.departure) {
+      r.step(const PlayerInputFrame(horizontal: 1));
+    }
+    expect(r.touristProgress, 1);
+    expect(r.elapsedSeconds, lessThan(8));
+  });
+  test(
+    'orchard save preserves disappearance after backtracking and reload',
+    () {
+      final run = ScenicRun(stage)
+        ..inspect(10)
+        ..setPaused(false);
+      for (var i = 0; i < 240; i++) {
+        run.step(const PlayerInputFrame(horizontal: 1));
+      }
+      final before = run.touristProgress;
+      for (var i = 0; i < 120; i++) {
+        run.step(const PlayerInputFrame(horizontal: -1));
+      }
+      final restored = ScenicRun(stage)..restore(run.snapshot()!);
+      expect(restored.touristProgress, greaterThanOrEqualTo(before));
+      expect(restored.completed, false);
+      expect(restored.paused, true);
+    },
+  );
+
   test('damaged, future-region and cross-stage resumes fail explicitly', () {
     final r = ScenicRun(stage);
     final row = r.snapshot()!.toJson();
     for (final change in [
-      {'section': 10},
+      {'section': 11},
       {'contentHash': '0' * 64},
       {'deaths': 1},
     ]) {

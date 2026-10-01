@@ -18,7 +18,7 @@ class LevelCheckpoint {
     }
     final row = checkpointMap(jsonDecode(encoded));
     if (row['version'] == 2) {
-      if (row.length != 10 ||
+      if (row.length != (row.containsKey('scenicFurthest') ? 11 : 10) ||
           row['rules'] != 'swaybound-1/section-checkpoint-1' ||
           row['contentHash'] is! String ||
           !RegExp(r'^[a-f0-9]{64}$').hasMatch(row['contentHash'] as String)) {
@@ -33,6 +33,12 @@ class LevelCheckpoint {
         throw const FormatException('Nested stage checkpoint.');
       }
       if (row['scenicMark'] != null) checkpointInt(row['scenicMark'], 0, 3);
+      if (row.containsKey('scenicFurthest')) {
+        if (row['scenicMark'] == null) {
+          throw const FormatException('Missing scenic marker.');
+        }
+        checkpointNumber(row['scenicFurthest'], min: 0, max: 2048);
+      }
       if (row['inputModes'] is! List ||
           (row['inputModes'] as List).any((e) => e is! String)) {
         throw const FormatException('Invalid stage input modes.');
@@ -77,6 +83,7 @@ class LevelCheckpoint {
 
   bool get sectioned => _data['version'] == 2;
   int get section => _data['section'] as int;
+  double? get scenicFurthest => (_data['scenicFurthest'] as num?)?.toDouble();
   int? get scenicMark => _data['scenicMark'] as int?;
   LevelCheckpoint? get local =>
       _data['local'] == null ? null : LevelCheckpoint.decode(_data['local']);

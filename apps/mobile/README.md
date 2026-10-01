@@ -227,7 +227,9 @@ See the [current guide](../../docs/SWAYBOUND_CHAPTER_5_LEVEL_4_GUIDE.md) and [re
 
 ## Chapter 5-3: The Colours Along the Way
 
-The normal campaign now includes ten connected scene views across nine NZ-inspired regions: Waipoua, Te Paki, Abel Tasman, Rotorua, Napier, Queenstown, Milford, Tekapo, Auckland street and Sky Tower interior, followed by the green-hill exit. This is a safe, touch-only-capable scenic journey with scene outfits, sandboarding, surfing, rowing, optional moments, regional sound and opaque painted loading transitions. It does not request sensor permission. The existing round-door journey remains 5-4 with unchanged content identity.
+The normal campaign includes eleven short, safe scenic scenes: Waipoua, Te Paki, Abel Tasman, Rotorua, Napier, Queenstown, Milford, Tekapo, Auckland street, Sky Tower interior and a separate watermill-orchard closing scene. The former Jump control is Interact; this stage never jumps. Performances finish naturally, while the forest, geothermal, music and telescope moments remain repeatable. Milford uses the established native rightward-tilt rowing capture, with a labelled arrow fallback when hardware is unavailable. Scene outfits, painted sky-animation frames, an original accordion/guitar duet and opaque themed loading transitions complete the route. The round-door journey remains 5-4 with unchanged content identity and progress. Known pre-refinement 5-3 saves recover at the entrance of the same scene.
+
+Implementation, local checkpoints and verification are recorded in [the refinement implementation record](../../docs/SWAYBOUND_SCENIC_REFINEMENT_IMPLEMENTATION.md).
 
 Run the normal app using `lib/main.dart`. A separate inspection target uses isolated native preview saves and never unlocks campaign progress:
 
@@ -242,6 +244,6 @@ SWAYBOUND_FLUTTER_SDK=/path/to/flutter bash scripts/scenic/build-preview.sh
 python3 -m http.server 8769 --bind 127.0.0.1 --directory apps/mobile/build/scenic-production-web
 ```
 
-The temporary browser wrapper leaves the mobile platform configuration unchanged. Browser preview saves are session-only; native preview saves use `swaybound/scenic-production-preview`. Use touch arrows or A/D, Space to hop on land, and **Board / Disembark / Take a moment** near their anchors. E performs the main action. **Continue walking** skips an optional performance without clearing the stage. On transport, release to coast and press the opposite direction to brake or return. Only the final hill exit completes 5-3.
+The temporary browser wrapper leaves the mobile platform configuration unchanged. Browser preview saves are session-only; native preview saves use `swaybound/scenic-production-preview`. Use touch arrows or A/D to move, and the single **Interact** button, E or Space for contextual actions. This stage has no jumping or skip control. Surfing owns its movement; Milford uses rightward tilt with an arrow fallback when motion is unavailable. Tekapo retains its telescope/meteor interaction, followed by an explicit church/aurora interaction and a walk to the far-right endpoint. Only the solitary orchard exit completes 5-3.
 
 See the [implementation and test handoff](../../docs/SWAYBOUND_SCENIC_IMPLEMENTATION.md), [production gallery](../../art/nz-scenic-journey/production/index.html), and [design guide](../../docs/SWAYBOUND_CHAPTER_5_LEVEL_3_SCENIC_JOURNEY_GUIDE.md). Device performance and the user's complete playtest remain separate acceptance steps.

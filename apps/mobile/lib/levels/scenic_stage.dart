@@ -18,12 +18,20 @@ class ScenicSection {
   String get transition => metadata['transition'] as String;
   List<String> get moments => (metadata['moments'] as List).cast<String>();
   Set<String> get artIds => {
-    'hero-$zone',
-    'view-$zone',
+    'hero-${zone == 'orchard' ? 'forest' : zone}',
+    'walk-${zone == 'orchard' ? 'forest' : zone}',
+    zone == 'street' ? 'view-street-calm' : 'view-$zone',
     'nature',
     'town',
     'terrain',
-    if (zone == 'tower') 'view-hills',
+    'paths',
+    if (zone == 'tower') 'view-tower-outside',
+    if (zone == 'street') 'sky-fireworks',
+    if (zone == 'tekapo') ...{'sky-meteor', 'sky-aurora'},
+    if (zone == 'napier') 'napier-performance',
+    if (zone == 'queenstown') 'lookout-queenstown',
+    if (zone == 'beach') ...{'view-open-sea', 'carry-surf', 'surf-waves'},
+    if (zone == 'orchard') ...{'orchard-visitors', 'orchard-terrain-props-v1'},
     if (travel != 'walk') 'ride-$travel',
   };
 }
@@ -46,6 +54,7 @@ class ScenicStage {
     'tekapo',
     'street',
     'tower',
+    'orchard',
   ];
   static Future<ScenicStage> load(Future<String> Function(String) read) async {
     final text = await read('assets/levels/nz-scenic-journey.stage.json');
@@ -57,7 +66,7 @@ class ScenicStage {
         raw.length != 5 ||
         raw['schemaVersion'] != 1 ||
         raw['id'] != 'nz-scenic-journey' ||
-        raw['rulesVersion'] != 'swaybound-1/scenic-1' ||
+        raw['rulesVersion'] != 'swaybound-1/scenic-2' ||
         raw['assetPackId'] != 'nz-scenic-gouache-v1' ||
         raw['sections'] is! List ||
         (raw['sections'] as List).length != zones.length) {
@@ -87,7 +96,7 @@ class ScenicStage {
             'leaves',
           ].contains(row['transition']) ||
           row['moments'] is! List ||
-          (row['moments'] as List).length != 2 ||
+          (row['moments'] as List).length > 2 ||
           (row['moments'] as List).any((e) => e is! String || e.length > 160)) {
         throw const FormatException('Invalid scenic region.');
       }
@@ -96,7 +105,8 @@ class ScenicStage {
         throw const FormatException('Scenic map is too large.');
       }
       final document = LevelDocumentV2.parse(jsonDecode(mapText));
-      if (document.width != 384 ||
+      if (document.width < 16 ||
+          document.width > 64 ||
           document.height != 18 ||
           document.contentHash != row['sha256'] ||
           document.entities.any(

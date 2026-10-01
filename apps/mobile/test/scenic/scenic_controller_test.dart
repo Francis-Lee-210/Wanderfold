@@ -25,6 +25,7 @@ void ticks(ScenicController c, int count) {
 }
 
 void reachExit(ScenicController c) {
+  c.run.momentBits = 1;
   c.run.world.placeAtSafeSupport(x: c.run.width - 110, feet: 480);
   for (var i = 0; i < 200 && !c.transitioning && !c.run.completed; i++) {
     c.step(const PlayerInputFrame(horizontal: 1));
