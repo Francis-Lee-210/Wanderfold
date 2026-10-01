@@ -3917,5 +3917,148 @@
         "pivot": 992.0
       }
     ]
+  },
+  "hero-brush-motion-v1": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "b13bfd026b3002a95a5ac0ccbe1f71659383bbf1f8679d61e11579c87c4bfa16",
+    "promptSha256": "07a35b33f55905428460006617da0dff62f88c28654831163dd2d2cbac62b1a0",
+    "referenceHashes": {
+      "art/round-door-journey/production/masters/hero-motion-v2.png": "b86cbe5a6cd7507b522bb8b00746c47d8583f3c0bb24644ca53201921e1d8885",
+      "art/round-door-journey/production/masters/hero-brush-raise-v2.png": "6227e856a814b043bf5c1794863afee31d3036e5866ecb9374211156bba3d37c"
+    },
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "inkBounds": [
+          58,
+          19,
+          440,
+          493
+        ],
+        "feet": 493,
+        "height": 474,
+        "pivot": 249.0
+      },
+      {
+        "rect": [
+          512,
+          0,
+          512,
+          512
+        ],
+        "inkBounds": [
+          58,
+          18,
+          420,
+          495
+        ],
+        "feet": 495,
+        "height": 477,
+        "pivot": 239.0
+      },
+      {
+        "rect": [
+          1024,
+          0,
+          512,
+          512
+        ],
+        "inkBounds": [
+          53,
+          18,
+          410,
+          495
+        ],
+        "feet": 495,
+        "height": 477,
+        "pivot": 231.5
+      },
+      {
+        "rect": [
+          0,
+          512,
+          512,
+          512
+        ],
+        "inkBounds": [
+          72,
+          14,
+          465,
+          493
+        ],
+        "feet": 493,
+        "height": 479,
+        "pivot": 268.5
+      },
+      {
+        "rect": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "inkBounds": [
+          68,
+          8,
+          421,
+          405
+        ],
+        "feet": 405,
+        "height": 397,
+        "pivot": 244.5
+      },
+      {
+        "rect": [
+          1024,
+          512,
+          512,
+          512
+        ],
+        "inkBounds": [
+          25,
+          38,
+          421,
+          475
+        ],
+        "feet": 475,
+        "height": 437,
+        "pivot": 223.0
+      }
+    ]
+  },
+  "threshold-mound-v1": {
+    "width": 1902,
+    "height": 827,
+    "sha256": "bb60f7ef013f4f8c6f5b083f42daa7493dff4b588f02da926f1376c9a251666a",
+    "promptSha256": "9acbe7b4c59464d5ba1882442975d0ea6d1445e2ba61760dae5c3cc3462f0afc",
+    "referenceHashes": {
+      "art/round-door-journey/production/masters/feast-cottage-v1.png": "5fd355e8a11f9911845b585fcae838ef08c40b392aae684c6e641def54a9fb52",
+      "art/round-door-journey/production/masters/portal-feast-v1.png": "f5bab55107ac1ae759e8f8017dc9eaeca28ea9ce3950126c47b67c4edeb226bb"
+    },
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          1902,
+          827
+        ],
+        "inkBounds": [
+          37,
+          127,
+          1857,
+          680
+        ],
+        "feet": 680,
+        "height": 553,
+        "pivot": 947.0
+      }
+    ]
   }
 }

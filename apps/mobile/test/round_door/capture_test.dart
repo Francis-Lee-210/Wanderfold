@@ -7,6 +7,7 @@ import 'package:swaybound_sensors/swaybound_sensors.dart';
 
 import '../sensors/sensor_session_test.dart' show FakeDevice;
 import '../support/game_audio.dart' show AudioProbe;
+import '../support/echo_chime.dart' show EchoChimeProbe;
 import 'route_test.dart' show loadStage, drive, zoneIndex;
 
 void main() {
@@ -120,6 +121,7 @@ void main() {
         stage: stage,
         capture: CavernCapture(device: device, playbackWhenListening: false),
         audio: AudioProbe(),
+        echoChime: EchoChimeProbe(),
         saveCheckpoint: (_) async => true,
         onCompleted: (_) {},
       )..preferences = const PlayerPreferences(music: false);

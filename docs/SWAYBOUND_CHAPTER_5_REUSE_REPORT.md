@@ -42,3 +42,8 @@ No 5-1 or 5-2 official map, native stage implementation, production art, route t
 M01 opts into bank-controlled transport while old maps retain boarding. M03 passes explicit vertical acceleration to the same movement controller; its glide state does not copy the slide collider. M04 extends shared vent timing, M05 passes timed lava bounds to shared contact handling, and M06 directly reuses AlpineMechanics rockfall. M07/M08 add finite official-stage companion/animal routes and call explicit gate/bridge operations on MechanismSimulation. Ordinary latched bridges never reverse without that call. The shared engine receives delivery/tide/animal bodies before checkpoint/goal handling; no second damage lifecycle is introduced.
 
 CavernCapture adds an optional tilt-Y configuration for the watermill with unchanged defaults. No 5-1/5-2 route, art or story was refactored. Their full test suite remains part of the regression commands in the 5-3 revision log.
+
+
+## R37–R41 presentation reuse
+
+`paintWindParticles` now contains the existing Alpine fine wind/snow loop. Alpine calls it with the same parameters and 5-3 selects a smaller upward variant; Alpine weather bands, maps, tuning and story are unchanged. Orchard refuge supports use `GouacheTerrain.paintFill` and its ordinary exposed-edge rendering rather than new terrain art or a separate collision system. Profile brush frames and the threshold mound are specific to 5-3. The optional approach bell reuses audioplayers and the existing recording route, with a controller-side self-pulse guard; M08 still shares `SoundPulseTrigger` and capture with 5-2. The full Mobile regression suite covers these shared changes.

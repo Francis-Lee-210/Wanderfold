@@ -28,3 +28,18 @@ for kind in ['meadow','ash','feast']:
     if '--check' in sys.argv:assert p.read_bytes()==data, p
     else:p.write_bytes(data)
 print('Verified three original 12-second mono PCM loops.' if '--check' in sys.argv else 'Built three original 12-second mono PCM loops.')
+
+# A short original bell announces a nearby echo stone without a control overlay.
+out=io.BytesIO()
+with wave.open(out,'wb') as w:
+    w.setnchannels(1);w.setsampwidth(2);w.setframerate(rate)
+    samples=[]
+    for i in range(round(rate*.14)):
+        t=i/rate; env=math.sin(math.pi*t/.14)**2*math.exp(-t*14)
+        value=.3*env*(math.sin(2*math.pi*988*t)+.3*math.sin(2*math.pi*2717*t))
+        samples.append(struct.pack('<h',round(value*32767)))
+    w.writeframes(b''.join(samples))
+p=root/'apps/mobile/assets/audio/round-door-echo-ready.wav';data=out.getvalue()
+if '--check' in sys.argv:assert p.read_bytes()==data,p
+else:p.write_bytes(data)
+print('Verified original 140 ms echo bell.' if '--check' in sys.argv else 'Built original 140 ms echo bell.')

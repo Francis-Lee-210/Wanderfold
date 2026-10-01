@@ -844,11 +844,12 @@
     "model": null,
     "references": [],
     "transparent_background": true,
-    "status": "current",
+    "status": "archived",
     "grid": [
       2,
       2
-    ]
+    ],
+    "rejectionNote": "User requested fine upward particles matching Alpine wind instead of large painted swashes."
   },
   {
     "id": "feast-table-v3",
@@ -859,6 +860,63 @@
     "model": null,
     "references": [
       "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/feast-table-v2.png"
+    ],
+    "transparent_background": true,
+    "status": "current",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "hero-brush-motion-v1",
+    "file": "hero-brush-motion-v1.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-7fb3c6f3-f45a-4592-8266-22f3d7495924.png",
+    "prompt": "prompts/hero-brush-motion-v1.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/hero-motion-v2.png",
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/hero-brush-raise-v2.png"
+    ],
+    "transparent_background": true,
+    "status": "current",
+    "grid": [
+      3,
+      2
+    ],
+    "anchorOverrides": [
+      {
+        "height": 476
+      },
+      {
+        "height": 476
+      },
+      {
+        "height": 476
+      },
+      {
+        "height": 476
+      },
+      {
+        "height": 476
+      },
+      {
+        "height": 476
+      }
+    ],
+    "anchorNote": "One standing body scale across walking and compact airborne poses; the held brush is painted inside each hand."
+  },
+  {
+    "id": "threshold-mound-v1",
+    "file": "threshold-mound-v1.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-79f8efc6-cbb3-43e7-b88d-c8fa8258524a.png",
+    "prompt": "prompts/threshold-mound-v1.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/feast-cottage-v1.png",
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/portal-feast-v1.png"
     ],
     "transparent_background": true,
     "status": "current",

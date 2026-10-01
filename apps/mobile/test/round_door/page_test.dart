@@ -46,7 +46,7 @@ void main() {
     await tester.pump();
     expect(find.text('Strike echo · E'), findsNothing);
     final status = find.text('Listening · clap to echo');
-    expect(status, findsOneWidget);
+    expect(status, findsNothing);
     await tester.sendKeyEvent(LogicalKeyboardKey.keyE);
     expect(c.run.rescue!.usedEchoes, isEmpty);
     sound(c.run);

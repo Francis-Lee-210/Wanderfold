@@ -288,7 +288,7 @@ class _RoundDoorPageState extends State<RoundDoorPage>
       }
       if (rescue.nearbyEcho(c.run.world) != null) {
         return c.capture.soundPreparationHint ??
-            'Listening · clap or make a short sound. The echo calls from the far bank.';
+            'Clap once near the glowing stone. The echo calls from the far bank.';
       }
     }
     if (c.verticalTilt) {
@@ -436,18 +436,6 @@ class _RoundDoorPageState extends State<RoundDoorPage>
                               ),
                             ],
                           ),
-                        ),
-                      ),
-                    if (!r.paused &&
-                        !r.cinematic &&
-                        !c.busy &&
-                        r.rescue?.nearbyEcho(r.world) != null)
-                      Positioned(
-                        right: 24.0 + p.controlInset,
-                        bottom: p.controlHeight + p.controlLift + 20.0,
-                        child: const Chip(
-                          avatar: Icon(Icons.hearing),
-                          label: Text('Listening · clap to echo'),
                         ),
                       ),
                     if (!r.paused && c.saveError != null)
@@ -626,7 +614,7 @@ class _RoundDoorPageState extends State<RoundDoorPage>
               ],
               if (menu == _Menu.help) ...[
                 const Text(
-                  'Hold neutral at a crank, then tilt right to lower its bridge. On the final far bank, tilt left to raise it. Rotate to align a mirror. In the friends’ passage, clap or make one short sound near an echo marker. Echo stones respond only to your voice or clap. Stay quiet for the initial sound calibration. Audio playback is muted while listening.',
+                  'Hold neutral at a crank, then tilt right to lower its bridge. On the final far bank, tilt left to raise it. Rotate to align a mirror. In the friends’ passage, clap or make one short sound near an echo marker. Echo stones respond only to your voice or clap. Stay quiet for the initial sound calibration. A brief bell and a glowing stone announce an unused echo. Music and other effects stay muted while listening.',
                 ),
                 Text(c.capture.status),
                 if (c.capture.author)

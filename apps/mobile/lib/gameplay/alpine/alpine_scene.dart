@@ -3,11 +3,13 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
+import '../paint_wind_particles.dart';
+import '../glowworm/terrain_layout.dart';
+
 import '../../levels/component_catalogue.dart';
 import '../../levels/level_document_v2.dart';
 import '../glowworm/gouache_assets.dart';
 import '../glowworm/gouache_terrain.dart';
-import '../glowworm/terrain_layout.dart';
 import '../world/level_simulation.dart';
 import '../flame/paper_mechanisms.dart';
 import '../flame/paper_decorations.dart';
@@ -632,46 +634,14 @@ class AlpineScene extends CustomPainter {
         Paint()..color = Color.fromRGBO(224, 237, 242, strength * gust * .045),
       );
     }
-    for (var i = 0; i < (reducedMotion ? 35 : 185); i++) {
-      final depth = i % 3, speed = 170.0 + depth * 120;
-      final x = view.left + (i * 89.73 + direction * t * speed) % view.width;
-      final y =
-          view.top +
-          (i * 53.19 + t * (75 + depth * 38) + math.sin(t + i) * 9) %
-              view.height;
-      final length = (10.0 + depth * 15 + i % 5) * strength * gust;
-      final curve = Path()
-        ..moveTo(x, y)
-        ..quadraticBezierTo(
-          x + direction * length * .55,
-          y + length * .13,
-          x + direction * length,
-          y + length * .43,
-        );
-      c.drawPath(
-        curve,
-        Paint()
-          ..color = Color.fromRGBO(
-            245,
-            248,
-            245,
-            strength * (.22 + depth * .15),
-          )
-          ..strokeWidth = .7 + depth * .6
-          ..strokeCap = StrokeCap.round
-          ..style = PaintingStyle.stroke,
-      );
-      if (i % 4 == 0) {
-        c.drawOval(
-          Rect.fromCenter(
-            center: Offset(x, y),
-            width: 3 + depth * 1.5,
-            height: 1.5,
-          ),
-          Paint()..color = Color.fromRGBO(249, 249, 242, strength * .7),
-        );
-      }
-    }
+    paintWindParticles(
+      c,
+      view,
+      time: time,
+      reducedMotion: reducedMotion,
+      strength: strength,
+      direction: direction,
+    );
   }
 
   void _label(Canvas c, String text, Offset at) {

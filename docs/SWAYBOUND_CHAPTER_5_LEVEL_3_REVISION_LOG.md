@@ -216,3 +216,30 @@ Milestone G delivery checks:
 - `xcrun devicectl --timeout 45 device process launch --device <paired-iPhone> --terminate-existing nz.ac.auckland.cs734.swaybound`: PASS; installed application launched. This confirms process launch, not a complete human playthrough or device frame-time acceptance.
 
 The branch remains `feat/66-hobbiton-mordor-journey-stage-5-3`. No push, PR or merge. The remaining acceptance is the user's actual phone playthrough: wind readability, refuge timing, extended pursuit pacing and the remade feast table.
+
+## Milestone H: R37–R41 grounded scenery, held brush and fine upward wind
+
+- Grounded all four orchard refuges with the existing `GouacheTerrain` soil/rock fill and grass edge. The rear terraces extend to the floor; barrels and carts render in the foreground lane and remain visible. Existing one-way collision and delivery timing are unchanged.
+- Added a broad grassy mound and stone arch around the threshold's endpoint door. The mound meets the high bank; the same doorway still contains the exit trigger.
+- Removed the right-side Listening chip. Each unused echo announces itself once on approach with a short original bell; the stone glows in the world. Effects/volume settings apply. The bell is preloaded before microphone capture, then reuses the recording route without restarting capture or changing context at a stone. A bounded onset/tail guard discards bell-generated pulses and delayed copies of those sequences. Fresh subsequent voice/claps still trigger M08; no button or keyboard shortcut was introduced.
+- Replaced the separately offset brush with dedicated C01-C held-brush walk/jump/fall frames, shared by the post-gift closeup and controlled movement. Left-facing motion mirrors the whole hand/brush pose.
+- Superseded the large painted gouache wind swashes at the user's request. Extracted the existing 5-2 fine wind/snow loop into `paintWindParticles`; 5-2 keeps its original density, trajectories, widths and shapes. 5-3 uses shorter, thinner upward particles with mild lateral drift and endpoint fades. Reduced motion uses fewer stationary particles. No cloak physics or thermal volume changes.
+- Preserved both generated PNGs byte-for-byte, with exact prompts/references and body/crop metadata. The rejected `updraft-wind-v2` remains an archived production original, excluded from runtime. Current pack: **42** preserved masters; **25 / 109** native masters/sprites; **7 / 38** generic Web masters/sprites. No maps, content hashes, saved stage identity or dependencies changed.
+
+Verification (2026-10-01):
+
+| Exact command from repository root | Result |
+| --- | --- |
+| `python3 scripts/round-door/measure-art.py` | PASS: 42 unchanged masters and reference hashes; metadata only. |
+| `node scripts/round-door/build-art.mjs` | PASS: generated reproducible native/Web manifests and unchanged source PNG copies. |
+| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze` | PASS: no issues after final import cleanup. |
+| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-h-review ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-h-review bash scripts/flutter-tool.sh test --no-pub --reporter expanded` | PASS: 929 tests, 1 existing skip; 49 round-door painter captures. |
+| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/round_door --reporter expanded` | PASS: 51 tests after strengthening the cue test to use calibrated native-equivalent capture. |
+| `PATH=/Users/rione1/.nvm/versions/node/v24.20.0/bin:$PATH SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run check` | Art/audio/map checks, lint, typecheck and Web 216 / API 8 / contracts 51 tests passed. The build step encountered a sandbox denial writing Dart's telemetry file. |
+| `PATH=/Users/rione1/.nvm/versions/node/v24.20.0/bin:$PATH SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run build` | PASS when rerun with normal SDK/cache access; includes compiled Dart desktop runtime and Web/API/contracts builds. |
+| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/alpine --reporter expanded` | PASS: 33 tests after final import cleanup. |
+| `git diff --check` | PASS. |
+
+Focused coverage includes bell/mute configuration, preloaded-route reuse, cancellation of pending/queued playback on pause, non-blocking output failure, self-pulse and delayed-sequence rejection, subsequent voice activation, unchanged native session counts and the removed HUD overlay. Painter review covered ground contact with both deliveries directly in front of their refuges, the threshold mound/door, upward fine particles, all four closeup walk poses and held-brush left/jump/fall views. The production review directory contains the 49 current captures.
+
+An initial focused run found a test trying to instantiate the native audio plugin; the capture fixture now injects the optional cue probe. Later import cleanup temporarily removed an Alpine terrain import; it was restored and static analysis plus the Alpine suite rerun. These failures were fixed before the milestone commit. Physical microphone/bell interaction, wind appearance in motion and the complete phone playthrough remain user acceptance checks; synthetic input and painter captures do not establish them. Browser interaction remains unverified after the earlier access denial; no retry or workaround was attempted. Device delivery is recorded separately below.

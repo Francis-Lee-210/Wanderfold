@@ -1,6 +1,10 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+
+import '../paint_wind_particles.dart';
+import '../glowworm/terrain_layout.dart';
 
 import '../../levels/component_catalogue.dart';
 import '../glowworm/gouache_assets.dart';
@@ -173,6 +177,7 @@ class RoundDoorScene extends CustomPainter {
       }
     }
     c.translate(-x, -y);
+    _orchardBanks(c, view);
     GouacheTerrain(
       assets,
       run.section.document,
@@ -194,6 +199,17 @@ class RoundDoorScene extends CustomPainter {
       sprite(c, 'door-open', const Rect.fromLTWH(1360, 340, 140, 140));
     }
     if (run.section.zone == 'threshold') {
+      c.save();
+      c.clipRect(const Rect.fromLTWH(736, 0, 800, 416));
+      final mound = assets.source('threshold-mound');
+      const moundWidth = 720.0;
+      final moundHeight = moundWidth * mound.height / mound.width;
+      sprite(
+        c,
+        'threshold-mound',
+        Rect.fromLTWH(576, 416 - moundHeight, moundWidth, moundHeight),
+      );
+      c.restore();
       sprite(c, 'door-closed', const Rect.fromLTWH(864, 258, 145, 158));
       if (run.sceneDone || run.sceneSeconds >= 15) {
         sprite(
@@ -277,21 +293,17 @@ class RoundDoorScene extends CustomPainter {
             ? 'walk-${(run.walkDistance / 14).floor() % 4}'
             : 'idle');
     final direction = facing ?? run.facing;
-    final carryingBrush =
-        run.hasBrush && run.section.zone == 'feast' && run.sceneDone;
+    final carryingBrush = run.hasBrush && run.section.zone == 'feast';
     actor(
       c,
-      carryingBrush && gait == 'idle'
-          ? 'brush-raise-3'
+      carryingBrush
+          ? (gait == 'idle' ? 'brush-raise-3' : 'hero-brush-$gait')
           : 'hero-${run.hasCloak ? 'cloak' : 'bare'}-$gait',
       x,
       feet,
       52,
       flip: direction < 0,
     );
-    if (carryingBrush && gait != 'idle') {
-      actor(c, 'brush', x + direction * 12, feet - 13, 23, flip: direction < 0);
-    }
   }
 
   void _label(Canvas c, String text, Offset at) {
@@ -308,6 +320,30 @@ class RoundDoorScene extends CustomPainter {
       textDirection: TextDirection.ltr,
     )..layout(maxWidth: 230);
     p.paint(c, at);
+  }
+
+  void _orchardBanks(Canvas c, Rect view) {
+    if (run.section.zone != 'village') return;
+    final terrain = GouacheTerrain(assets, run.section.document, 'grass-earth');
+    final terraces = TerrainLayout.of(run.section.document).edges
+        .where((e) => e.ledge && e.start.dy == 416);
+    // Raised rear terraces meet the ground; deliveries use the foreground lane.
+    // Reuse the exact world-aligned soil, rock and grass of the main terrain.
+    for (final e in terraces) {
+      final face = Rect.fromLTRB(e.start.dx, e.start.dy, e.end.dx, 480);
+      if (!face.overlaps(view)) continue;
+      c.save();
+      c.clipRect(face);
+      terrain.paintFill(c, face);
+      c.restore();
+    }
+    terrain.paint(
+      c,
+      view,
+      surfacesOnly: true,
+      surfaceDepth: 64,
+      edges: terraces,
+    );
   }
 
   void _village(Canvas c) {
@@ -376,33 +412,17 @@ class RoundDoorScene extends CustomPainter {
 
   void _volcanicCourse(Canvas c) {
     for (final thermal in run.section.course.thermals) {
-      final width = thermal.right - thermal.left;
-      // Independent, open brush swashes rise like air rather than a smoke plume.
-      // Deterministic spacing needs no particle objects or extra animation ticker.
-      for (var i = 0; i < 9; i++) {
-        final phase = ((reducedMotion ? 0 : time * .32) + i * .618) % 1;
-        final name = 'wind-particle-${i % 4}', source = assets.source(name);
-        final height = 40.0 + (i % 3) * 10;
-        final particleWidth = height * source.width / source.height;
-        final x =
-            thermal.left +
-            10 +
-            ((i * .381) % 1) * (width - 20) +
-            math.sin(phase * math.pi * 2 + i) * 5;
-        final y = 480 - phase * (480 - thermal.top);
-        final opacity = math.sin(phase * math.pi) * .85;
-        sprite(
-          c,
-          name,
-          Rect.fromLTWH(
-            x - particleWidth / 2,
-            y - height,
-            particleWidth,
-            height,
-          ),
-          opacity: opacity,
-        );
-      }
+      final area = Rect.fromLTRB(thermal.left, thermal.top, thermal.right, 480);
+      c.save();
+      c.clipRect(area);
+      paintWindParticles(
+        c,
+        area,
+        time: time,
+        reducedMotion: reducedMotion,
+        upward: true,
+      );
+      c.restore();
       _label(c, 'HOLD JUMP · RISING WIND', Offset(thermal.left - 10, 410));
     }
     final pressure = run.section.course.pressure;
@@ -740,6 +760,18 @@ class RoundDoorScene extends CustomPainter {
     }
     for (var i = 0; i < course.echoes.length; i++) {
       final x = course.echoes[i];
+      if (rescue.nearbyEcho(world) == i) {
+        final glow = reducedMotion ? .38 : .32 + .10 * math.sin(time * 5);
+        c.drawCircle(
+          Offset(x, 453),
+          31,
+          Paint()
+            ..shader = ui.Gradient.radial(Offset(x, 453), 31, [
+              Color.fromRGBO(193, 230, 209, glow),
+              const Color(0x00c1e6d1),
+            ]),
+        );
+      }
       sprite(
         c,
         'echo-stone',
@@ -1000,7 +1032,6 @@ class RoundDoorScene extends CustomPainter {
       final x =
           640 + (run.afterSceneAnchor - 640) * ((t - 30) / 2).clamp(0.0, 1.0);
       _hero(c, x, 490, pose: 'walk-${(t * 5).floor() % 4}', facing: 1);
-      actor(c, 'brush', x + 12, 477, 23);
     }
   }
 

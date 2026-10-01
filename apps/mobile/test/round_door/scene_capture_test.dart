@@ -76,7 +76,14 @@ void main() {
         ('feast', 27.3, 'brush-lift'),
         ('feast', 28, 'brush-raised'),
         ('feast', 29.7, 'brush-lowered'),
+        ('feast', 30.1, 'brush-walk-close-0'),
+        ('feast', 30.3, 'brush-walk-close-1'),
+        ('feast', 30.5, 'brush-walk-close-2'),
+        ('feast', 30.7, 'brush-walk-close-3'),
         ('feast', 33, 'brush-walk-to-door'),
+        ('feast', 34, 'brush-walk-left'),
+        ('feast', 35, 'brush-jump'),
+        ('feast', 36, 'brush-fall'),
       ]) {
         final r = RoundDoorRun(
           stage,
@@ -155,7 +162,7 @@ void main() {
               x: frame.$2 == 2 ? 1130 : 2100,
               feet: 416,
             );
-            r.encounters.ticks = 420;
+            r.encounters.ticks = frame.$2 == 2 ? 639 : 694;
           }
         } else if (frame.$1 == 'ash' && frame.$2 != null && frame.$2! >= 10) {
           r.setPaused(false);
@@ -222,9 +229,29 @@ void main() {
           r.sceneStarted = true;
           r.sceneSeconds = t;
           r.ticks = (t * 120).round();
-          if (frame.$1 == 'feast' && t == 33) {
+          if (frame.$1 == 'feast' && t >= 33) {
             r.sceneDone = true;
             r.world.placeAtSafeSupport(x: 740, feet: 480);
+            if (t >= 34) {
+              r.setPaused(false);
+              final steps = t == 34
+                  ? 12
+                  : t == 35
+                  ? 8
+                  : 43;
+              for (var i = 0; i < steps; i++) {
+                r.step(
+                  PlayerInputFrame(
+                    horizontal: t == 34 ? -1 : 1,
+                    jumpPressed: t > 34 && i == 0,
+                    jumpHeld: t > 34,
+                  ),
+                  WorldInputFrame.empty,
+                );
+              }
+              expect(r.hasBrush, true);
+              expect(r.player.grounded, t == 34);
+            }
           }
         }
         final recorder = ui.PictureRecorder();

@@ -134,17 +134,23 @@
       "height": 1536,
       "sha256": "6227e856a814b043bf5c1794863afee31d3036e5866ecb9374211156bba3d37c"
     },
-    "updraft-wind-v2": {
-      "file": "updraft-wind-v2.png",
-      "width": 1254,
-      "height": 1254,
-      "sha256": "a41d8e13bf47e0dcd2a6f07680d4b539c91746b0beb6143c6cdecd47c788e2f0"
-    },
     "feast-table-v3": {
       "file": "feast-table-v3.png",
       "width": 1983,
       "height": 793,
       "sha256": "48bd98965c6b9c215c45b474dc4ada2234279e8a414ed921f4950e08b7c131e8"
+    },
+    "hero-brush-motion-v1": {
+      "file": "hero-brush-motion-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "b13bfd026b3002a95a5ac0ccbe1f71659383bbf1f8679d61e11579c87c4bfa16"
+    },
+    "threshold-mound-v1": {
+      "file": "threshold-mound-v1.png",
+      "width": 1902,
+      "height": 827,
+      "sha256": "bb60f7ef013f4f8c6f5b083f42daa7493dff4b588f02da926f1376c9a251666a"
     }
   },
   "sprites": {
@@ -1030,40 +1036,67 @@
         321
       ]
     },
-    "wind-particle-0": {
-      "asset": "updraft-wind-v2",
+    "hero-brush-walk-0": {
+      "asset": "hero-brush-motion-v1",
       "rect": [
-        196,
-        46,
-        263,
-        534
+        0,
+        0,
+        512,
+        512
       ]
     },
-    "wind-particle-1": {
-      "asset": "updraft-wind-v2",
+    "hero-brush-walk-1": {
+      "asset": "hero-brush-motion-v1",
       "rect": [
-        818,
-        56,
-        291,
-        533
+        512,
+        0,
+        512,
+        512
       ]
     },
-    "wind-particle-2": {
-      "asset": "updraft-wind-v2",
+    "hero-brush-walk-2": {
+      "asset": "hero-brush-motion-v1",
       "rect": [
-        226,
-        670,
-        239,
-        538
+        1024,
+        0,
+        512,
+        512
       ]
     },
-    "wind-particle-3": {
-      "asset": "updraft-wind-v2",
+    "hero-brush-walk-3": {
+      "asset": "hero-brush-motion-v1",
       "rect": [
-        823,
-        633,
-        277,
-        582
+        0,
+        512,
+        512,
+        512
+      ]
+    },
+    "hero-brush-jump": {
+      "asset": "hero-brush-motion-v1",
+      "rect": [
+        512,
+        512,
+        512,
+        512
+      ]
+    },
+    "hero-brush-fall": {
+      "asset": "hero-brush-motion-v1",
+      "rect": [
+        1024,
+        512,
+        512,
+        512
+      ]
+    },
+    "threshold-mound": {
+      "asset": "threshold-mound-v1",
+      "rect": [
+        37,
+        127,
+        1820,
+        553
       ]
     },
     "chair": {
@@ -1463,6 +1496,36 @@
       "feet": 887,
       "height": 887,
       "pivot": 887
+    },
+    "hero-brush-walk-0": {
+      "feet": 493,
+      "height": 476,
+      "pivot": 249
+    },
+    "hero-brush-walk-1": {
+      "feet": 495,
+      "height": 476,
+      "pivot": 239
+    },
+    "hero-brush-walk-2": {
+      "feet": 495,
+      "height": 476,
+      "pivot": 231.5
+    },
+    "hero-brush-walk-3": {
+      "feet": 493,
+      "height": 476,
+      "pivot": 268.5
+    },
+    "hero-brush-jump": {
+      "feet": 405,
+      "height": 476,
+      "pivot": 244.5
+    },
+    "hero-brush-fall": {
+      "feet": 475,
+      "height": 476,
+      "pivot": 223
     }
   },
   "inkBounds": {
@@ -1897,6 +1960,42 @@
       0,
       1774,
       887
+    ],
+    "hero-brush-walk-0": [
+      58,
+      19,
+      440,
+      493
+    ],
+    "hero-brush-walk-1": [
+      58,
+      18,
+      420,
+      495
+    ],
+    "hero-brush-walk-2": [
+      53,
+      18,
+      410,
+      495
+    ],
+    "hero-brush-walk-3": [
+      72,
+      14,
+      465,
+      493
+    ],
+    "hero-brush-jump": [
+      68,
+      8,
+      421,
+      405
+    ],
+    "hero-brush-fall": [
+      25,
+      38,
+      421,
+      475
     ]
   },
   "terrainThemes": {
