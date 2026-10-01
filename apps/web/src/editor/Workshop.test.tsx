@@ -104,6 +104,29 @@ describe('Workshop responsive fallback', () => {
 })
 
 describe('Workshop input and persistence integration', () => {
+  it('focuses the editable title from its validation issue without inventing targets for missing components', () => {
+    const { model } = open(blankSheet())
+    const title = screen.getByRole('textbox', { name: 'Level title' })
+    fireEvent.change(title, { target: { value: '   ' } })
+    fireEvent.blur(title)
+    expect(model.getSnapshot().document.title).toBe('   ')
+
+    const checks = within(screen.getByRole('region', { name: 'Authoring checks' }))
+    expect(checks.getByText('3 to resolve')).toBeInTheDocument()
+    for (const issue of model.getSnapshot().playableIssues.filter(issue => issue.path === '$.entities')) {
+      expect(checks.getByText(issue.message).closest('button')).toBeNull()
+    }
+    fireEvent.click(checks.getByRole('button', { name: /Edit level title/ }))
+    expect(screen.getByRole('textbox', { name: 'Level title' })).toHaveFocus()
+    expect(model.getSnapshot().selectedIds).toEqual([])
+
+    const focusedTitle = screen.getByRole('textbox', { name: 'Level title' })
+    fireEvent.change(focusedTitle, { target: { value: 'A named stage' } })
+    fireEvent.blur(focusedTitle)
+    expect(checks.queryByRole('button')).not.toBeInTheDocument()
+    expect(checks.getByText('2 to resolve')).toBeInTheDocument()
+  })
+
   function dragComponent(label: string, destination: { clientX: number; clientY: number }, finish: 'up' | 'cancel' | 'outside' | 'escape' | 'lost' = 'up') {
     const palette = within(screen.getByRole('complementary', { name: 'Tile palette' }))
     fireEvent.change(palette.getByRole('searchbox', { name: 'Search palette' }), { target: { value: label } })

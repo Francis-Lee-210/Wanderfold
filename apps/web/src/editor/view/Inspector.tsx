@@ -4,6 +4,7 @@ import type { ChannelSource, LevelDocumentV2, LevelEntity, ParameterDefinition }
 import type { EditorModel, EditorSnapshot } from '../core/editor-model'
 import type { ResizeAnalysis } from '../core/resize-analysis'
 import { SYMBOLS } from './paper-renderer'
+import type { ValidationIssue } from '@journalocracy/contracts'
 import { HelpButton } from '../../learn/HelpButton'
 import { topicForComponent } from '../../learn/topics'
 
@@ -39,6 +40,49 @@ function ResizePanel({ document, resize, onHelp }: { document: LevelDocumentV2; 
     </div>}
   </section>
 }
+
+function issueEntityIds(issue: ValidationIssue, document: LevelDocumentV2): string[] {
+  const entity = /^\$\.entities\[(\d+)\]/.exec(issue.path)
+  if (entity) {
+    const item = document.entities[Number(entity[1])]
+    return item ? [item.id] : []
+  }
+  const link = /^\$\.links\[(\d+)\]/.exec(issue.path)
+  if (link) {
+    const item = document.links[Number(link[1])]
+    return item ? [item.from, item.to] : []
+  }
+  if (issue.path === '$.entities' && ['SPAWN_COUNT', 'GOAL_COUNT'].includes(issue.code)) {
+    const kind = issue.code === 'SPAWN_COUNT' ? 'playerSpawn' : 'goal'
+    return document.entities.filter(item => item.kind === kind).slice(1).map(item => item.id)
+  }
+  return []
+}
+
+function AuthoringChecks({ issues, document, model, onFocusTitle }: { issues: readonly ValidationIssue[]; document: LevelDocumentV2; model: EditorModel; onFocusTitle: () => void }) {
+  const visible = issues.slice(0, 8)
+  const remaining = issues.slice(8)
+  function renderIssue(issue: ValidationIssue, index: number) {
+    const ids = issueEntityIds(issue, document)
+    const target = ids.map(id => document.entities.find(item => item.id === id)).filter((item): item is LevelEntity => !!item)
+    const message = `${issue.path}: ${issue.message}`
+    return <li key={`${issue.path}-${issue.code}-${index}`}>
+      {target.length ? <button type="button" title={message} onClick={() => { model.select(ids); globalThis.document.querySelector<HTMLElement>('.map-canvas')?.focus({ preventScroll: true }) }}>
+        <span>{issue.message}</span><small>Select {target.map(item => COMPONENTS[item.kind].label).join(' and ')}</small>
+      </button> : issue.path === '$.title' && issue.code === 'TITLE' ? <button type="button" title={message} onClick={onFocusTitle}>
+        <span>{issue.message}</span><small>Edit level title</small>
+      </button> : <span title={issue.path}>{issue.message}</span>}
+    </li>
+  }
+  return <section className="inspector-section authoring-checks" aria-label="Authoring checks">
+    <h3>Authoring checks <span>{issues.length ? `${issues.length} to resolve` : 'Ready'}</span></h3>
+    {issues.length ? <>
+      <ul className="issue-list">{visible.map(renderIssue)}</ul>
+      {!!remaining.length && <details className="remaining-issues"><summary>Show {remaining.length} more</summary><ul className="issue-list">{remaining.map((issue, index) => renderIssue(issue, index + 8))}</ul></details>}
+    </> : <p className="micro-copy">Start, exit and layout checks pass.</p>}
+    <p className="micro-copy">Play through this stage to check each jump and mechanism.</p>
+  </section>
+}
 export function NumberField({ label, value, min, max, unit, commit }: { label: string; value: number; min: number; max: number; unit?: string; commit: (value: number) => void }) {
   const id = useId()
   function finish(input: HTMLInputElement) {
@@ -72,12 +116,13 @@ function Connections({ item, document, model, run }: { item: LevelEntity; docume
     <p className="micro-copy">Choose a source on the receiving component. Incompatible signals and loops are rejected.</p>
   </section>
 }
-export function Inspector({ snapshot, model, run, placingShore, onPlaceShore, resize, onHelp }: { snapshot: EditorSnapshot; model: EditorModel; run: Run; placingShore: boolean; onPlaceShore: () => void; resize: ResizeControls; onHelp: (id: string) => void }) {
+export function Inspector({ snapshot, model, run, placingShore, onPlaceShore, resize, onHelp, onFocusTitle }: { snapshot: EditorSnapshot; model: EditorModel; run: Run; placingShore: boolean; onPlaceShore: () => void; resize: ResizeControls; onHelp: (id: string) => void; onFocusTitle: () => void }) {
   const document = snapshot.document
   const item = snapshot.selectedIds.length === 1 ? document.entities.find(item => item.id === snapshot.selectedIds[0]) : undefined
   const definition = item ? COMPONENTS[item.kind] : undefined
   return <aside className="inspector" aria-label="Map inspector">
     <div className="panel-heading"><span>03 / DETAILS</span><span>{snapshot.selectedIds.length ? `${snapshot.selectedIds.length} selected` : 'Map'}</span></div>
+    <AuthoringChecks issues={snapshot.playableIssues} document={document} model={model} onFocusTitle={onFocusTitle} />
     <ResizePanel document={document} resize={resize} onHelp={onHelp} />
     {item && definition ? <>
       <div className="inspector-title"><span className={`large-symbol category-${definition.category}`}>{SYMBOLS[item.kind]}</span><div><div className="guide-heading"><h2>{definition.label}</h2><HelpButton topic={topicForComponent(item.kind)} onOpen={onHelp} /></div><p>{definition.category} · {item.width} × {item.height}</p></div></div>
@@ -115,7 +160,6 @@ export function Inspector({ snapshot, model, run, placingShore, onPlaceShore, re
     </> : <>
       <div className="inspector-title"><span className="large-symbol">▤</span><div><h2>{snapshot.selectedIds.length ? 'Group selection' : 'Your paper stage'}</h2><p>{document.entities.length} components · {document.links.length} links</p></div></div>
       {snapshot.selectedIds.length > 1 && <section className="inspector-section"><p>Drag any selected component to move the group. Shift-click changes the selection.</p><button className="delete-button" onClick={() => run(() => model.remove(snapshot.selectedIds))}>Delete selected components</button></section>}
-      <section className="inspector-section"><h3>Authoring checks</h3>{snapshot.playableIssues.length ? <ul className="issue-list">{snapshot.playableIssues.slice(0, 8).map((issue, index) => <li key={index}>{issue.message}</li>)}</ul> : <p className="micro-copy">Start, exit and layout checks pass.</p>}<p className="micro-copy">Play through this stage to check each jump and mechanism.</p></section>
     </>}
     <details className="inspector-section entity-list"><summary>Scene contents ({document.entities.length})</summary>{document.entities.length ? document.entities.map(entity => <button key={entity.id} aria-pressed={snapshot.selectedIds.includes(entity.id)} onClick={() => model.select([entity.id])}><span>{SYMBOLS[entity.kind]} {COMPONENTS[entity.kind].label}</span><small>{entity.x},{entity.y}</small></button>) : <p className="micro-copy">Choose a component from the palette, then click the map.</p>}</details>
   </aside>

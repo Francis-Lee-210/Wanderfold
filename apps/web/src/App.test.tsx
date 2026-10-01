@@ -1,7 +1,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
-import { ACCESS_CHANGED_EVENT, localApi } from './projects/api'
+import { ACCESS_CHANGED_EVENT, LocalApi, localApi, RequestError } from './projects/api'
 import type { Account, ServerDraft } from './projects/api'
 import { blankSheet } from './editor/view/browser-draft'
 import { RecoveryStore } from './editor/core/recovery'
@@ -73,6 +73,48 @@ describe('Workshop account lifetime', () => {
     await waitFor(() => expect(location.search).toBe(''))
     expect(screen.getByLabelText('Confirm password')).toBeInTheDocument()
   })
+  it('loads an account project from its direct URL only after session confirmation', async () => {
+    history.replaceState(null, '', `/projects/${fixture.id}`)
+    vi.spyOn(localApi, 'me').mockResolvedValue(alice)
+    const get = vi.spyOn(LocalApi.prototype, 'get').mockResolvedValue(fixture)
+    render(<App />)
+    await screen.findByRole('heading', { name: 'Editing Alice map' })
+    expect(get).toHaveBeenCalledWith(fixture.id)
+    expect(location.pathname).toBe(`/projects/${fixture.id}`)
+  })
+  it('rechecks the session before retrying a direct project link after initial account confirmation fails', async () => {
+    history.replaceState(null, '', `/projects/${fixture.id}`)
+    const me = vi.spyOn(localApi, 'me').mockRejectedValueOnce(new Error('Account check offline')).mockResolvedValue(alice)
+    const get = vi.spyOn(LocalApi.prototype, 'get').mockResolvedValue(fixture)
+    render(<App />)
+    await screen.findByText('Account check offline')
+    expect(get).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByRole('button', { name: 'Check connection / session' }))
+    await screen.findByRole('heading', { name: 'Editing Alice map' })
+    expect(me).toHaveBeenCalledTimes(2)
+    expect(get).toHaveBeenCalledWith(fixture.id)
+    expect(location.pathname).toBe(`/projects/${fixture.id}`)
+  })
+  it('keeps a rejected project link out of the editor for another account', async () => {
+    history.replaceState(null, '', `/projects/${fixture.id}`)
+    vi.spyOn(localApi, 'me').mockResolvedValue(bob)
+    vi.spyOn(LocalApi.prototype, 'get').mockRejectedValue(new RequestError(404, 'DRAFT_NOT_FOUND', 'This project link is unavailable in this account.'))
+    render(<App />)
+    await screen.findByText('This project link is unavailable in this account.')
+    expect(screen.queryByRole('heading', { name: 'Editing Alice map' })).not.toBeInTheDocument()
+    expect(location.pathname).toBe(`/projects/${fixture.id}`)
+  })
+  it('keeps project URL and view in sync when browser back returns to the collection', async () => {
+    vi.spyOn(localApi, 'me').mockResolvedValue(alice)
+    render(<App />)
+    await screen.findByRole('heading', { name: 'Alice collection' })
+    fireEvent.click(screen.getByRole('button', { name: 'Open fixture' }))
+    expect(location.pathname).toBe(`/projects/${fixture.id}`)
+    await screen.findByRole('heading', { name: 'Editing Alice map' })
+    act(() => { history.back() })
+    await screen.findByRole('heading', { name: 'Alice collection' })
+    expect(location.pathname).toBe('/')
+  })
   it('keeps the same account editor mounted during a temporary session-check failure and recovery', async () => {
     const me = vi.spyOn(localApi, 'me').mockResolvedValue(alice)
     render(<App />)
@@ -122,6 +164,19 @@ describe('Workshop account lifetime', () => {
     expect(screen.getByRole('link', { name: 'My stages' })).toHaveAttribute('href', '/')
     expect(screen.getByRole('form', { name: 'Update email' })).toBeInTheDocument()
     expect(screen.queryByText('Verified email')).not.toBeInTheDocument()
+  })
+  it('keeps account settings and the collection in sync with Back and Forward', async () => {
+    history.replaceState({ swayboundApp: true, swayboundIndex: 0 }, '', '/')
+    history.pushState({ swayboundApp: true, swayboundIndex: 1 }, '', '/account')
+    vi.spyOn(localApi, 'me').mockResolvedValue(alice)
+    render(<App />)
+    await screen.findByRole('heading', { name: 'Account settings' })
+    act(() => { history.back() })
+    await screen.findByRole('heading', { name: 'Alice collection' })
+    expect(location.pathname).toBe('/')
+    act(() => { history.forward() })
+    await screen.findByRole('heading', { name: 'Account settings' })
+    expect(location.pathname).toBe('/account')
   })
   it('closes account settings when a protected request discovers an expired session', async () => {
     history.replaceState(null, '', '/account')
