@@ -298,7 +298,7 @@
         768,
         0,
         384,
-        550
+        512
       ]
     },
     "inspect-brush": {
@@ -307,43 +307,43 @@
         1152,
         0,
         384,
-        550
+        512
       ]
     },
     "toast": {
       "asset": "hero-story-v2",
       "rect": [
         0,
-        550,
+        512,
         384,
-        474
+        512
       ]
     },
     "plate": {
       "asset": "hero-story-v2",
       "rect": [
         384,
-        550,
+        512,
         384,
-        474
+        512
       ]
     },
     "floating-cloak": {
       "asset": "hero-story-v2",
       "rect": [
         768,
-        550,
+        512,
         384,
-        474
+        512
       ]
     },
     "brush": {
       "asset": "hero-story-v2",
       "rect": [
-        1152,
-        550,
-        384,
-        474
+        1272,
+        544,
+        184,
+        432
       ]
     },
     "hero-cloak-unfold": {
@@ -1105,34 +1105,34 @@
       "pivot": 202
     },
     "receive": {
-      "feet": 527,
-      "height": 505,
+      "feet": 512,
+      "height": 490,
       "pivot": 203
     },
     "inspect-brush": {
-      "feet": 526,
-      "height": 504,
+      "feet": 512,
+      "height": 490,
       "pivot": 175
     },
     "toast": {
-      "feet": 440,
-      "height": 440,
+      "feet": 478,
+      "height": 478,
       "pivot": 204.5
     },
     "plate": {
-      "feet": 438,
-      "height": 438,
+      "feet": 476,
+      "height": 476,
       "pivot": 206
     },
     "floating-cloak": {
-      "feet": 372,
-      "height": 323,
+      "feet": 410,
+      "height": 410,
       "pivot": 219.5
     },
     "brush": {
-      "feet": 412,
+      "feet": 418,
       "height": 394,
-      "pivot": 124.5
+      "pivot": 89.5
     },
     "hero-cloak-unfold": {
       "feet": 465,
@@ -1468,37 +1468,37 @@
       37,
       22,
       369,
-      527
+      512
     ],
     "inspect-brush": [
       16,
       22,
       334,
-      526
+      512
     ],
     "toast": [
       36,
       0,
       373,
-      440
+      478
     ],
     "plate": [
       38,
       0,
       374,
-      438
+      476
     ],
     "floating-cloak": [
       55,
-      49,
+      0,
       384,
-      372
+      410
     ],
     "brush": [
-      0,
-      18,
-      249,
-      412
+      50,
+      24,
+      129,
+      418
     ],
     "hero-cloak-unfold": [
       23,

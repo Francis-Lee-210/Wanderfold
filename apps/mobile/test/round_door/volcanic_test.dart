@@ -107,31 +107,40 @@ void main() {
     expect(f.isSealed(p.sealed), false);
     expect(f.views.every((v) => v.phase == FlamePhase.dormant), true);
   });
-  test('lava damage follows visible tide; raised islands remain safe at all phases', () async {
-    final s = (await loadStage()).sections.firstWhere(
-      (s) => s.zone == 'causeway',
-    );
-    final encounters = RoundDoorEncounters(s.course);
-    var sawWarning = false, sawFlood = false;
-    for (var t = 0; t < 1440; t++) {
-      encounters.step();
-      sawWarning |= encounters.tideWarning;
-      final b = encounters.tideBounds!;
-      expect(b.top, closeTo(encounters.tideTop, 1e-9));
-      expect(b.top, greaterThan(416));
-      sawFlood |= b.top < 480;
-    }
-    expect(sawWarning && sawFlood, true);
-    encounters.ticks = 1000;
-    final w = LevelSimulation.fromV2(s.document)
-      ..placeAtSafeSupport(x: 2500, feet: 480);
-    expect(
-      w.step(PlayerInputFrame.idle, encounterHazards: encounters.hazards),
-      contains(LevelEvent.died),
-    );
-  });
+  test(
+    'lava reaches every shelf; equal-height banks remain outside its bounds',
+    () async {
+      final s = (await loadStage()).sections.firstWhere(
+        (s) => s.zone == 'causeway',
+      );
+      final encounters = RoundDoorEncounters(s.course);
+      var sawWarning = false, sawFlood = false;
+      for (var t = 0; t < 1440; t++) {
+        encounters.step();
+        sawWarning |= encounters.tideWarning;
+        final b = encounters.tideBounds!;
+        expect(b.top, closeTo(encounters.tideTop, .011));
+        expect(b.top, greaterThanOrEqualTo(415.99));
+        sawFlood |= b.top < 480;
+      }
+      expect(sawWarning && sawFlood, true);
+      encounters.ticks = 1000;
+      for (final x in [2250.0, 2450.0, 2610.0, 2770.0, 2950.0]) {
+        final w = LevelSimulation.fromV2(s.document)
+          ..placeAtSafeSupport(x: x, feet: 416);
+        w.step(PlayerInputFrame.idle);
+        expect(w.player.grounded, true);
+        expect(w.player.y + 14, 416);
+        final events = w.step(
+          PlayerInputFrame.idle,
+          encounterHazards: encounters.hazards,
+        );
+        expect(events.contains(LevelEvent.died), x > 2336 && x < 2912);
+      }
+    },
+  );
   for (final delay in [0, 240, 600, 1000]) {
-    test('normal-input high route survives arrival delay $delay', () async {
+    test('normal-input timed crossing survives arrival delay $delay', () async {
       final stage = await loadStage();
       final r = RoundDoorRun(stage)
         ..inspectSection(zoneIndex(stage, 'causeway'))

@@ -3,8 +3,8 @@ import 'dart:math' as math;
 import '../movement/solid_collision_world.dart';
 import '../world/flame_mechanics.dart';
 
-/// One visible, bounded ground route. Echo detours use continuous motion;
-/// gates and flame mouths stop the animal at their actual authored positions.
+/// An authored lower route. Echoes reverse its continuous travel; it cannot
+/// take the travellers' upper fire shelf. Neither response teleports the body.
 class CavePursuit {
   CavePursuit({this.hops = const []});
   final List<(double, double, double)> hops;
@@ -12,9 +12,9 @@ class CavePursuit {
   double seconds = 0, x = 144, feet = 480, facing = 1;
   bool leaping = false, waiting = false;
   static const speed = 208.0;
-  final _detour = <(double, double)>[];
+  double? _echoTarget, _fearTarget;
   int _listenTicks = 0;
-  bool get diverted => _detour.isNotEmpty;
+  bool get diverted => _echoTarget != null;
   void reset({double startX = 144}) {
     active = false;
     seconds = 0;
@@ -22,24 +22,17 @@ class CavePursuit {
     feet = routeFeet(x);
     facing = 1;
     leaping = waiting = false;
-    _detour.clear();
+    _echoTarget = _fearTarget = null;
     _listenTicks = 0;
   }
 
-  void start() {
-    active = true;
-  }
+  void start() => active = true;
 
   bool divert(double stoneX) {
-    if (!active || diverted || (x - stoneX).abs() > 360 || x > stoneX + 20) {
+    if (!active || diverted || x <= stoneX + 24 || x - stoneX > 800) {
       return false;
     }
-    _detour.addAll([
-      (stoneX - 130, routeFeet(stoneX - 130)),
-      (stoneX - 70, 384),
-      (stoneX, 384),
-      (stoneX + 48, routeFeet(stoneX + 48)),
-    ]);
+    _echoTarget = stoneX;
     return true;
   }
 
@@ -53,47 +46,40 @@ class CavePursuit {
     return 480;
   }
 
-  void step(List<FlameView> vents, {double? barrierX}) {
+  void step(List<FlameView> vents, {double? barrierX, double? fearAt}) {
     if (!active) return;
     seconds += 1 / 120;
     if (seconds < 1.2) return;
-    if (diverted) {
-      if (_listenTicks > 0) {
-        _listenTicks--;
-        waiting = true;
-        leaping = false;
-        return;
-      }
-      final target = _detour.first, dx = target.$1 - x, dy = target.$2 - feet;
-      final length = math.sqrt(dx * dx + dy * dy), distance = 150 / 120;
-      if (dx != 0) facing = dx.sign;
-      if (length <= distance) {
-        x = target.$1;
-        feet = target.$2;
-        _detour.removeAt(0);
-        // One short, visible investigation of the hollow rock; never an
-        // indefinitely refreshed stun. The stone is already consumed.
-        if (_detour.length == 1) _listenTicks = 90;
+    if (_echoTarget case final target?) {
+      facing = -1;
+      if (x > target) {
+        x = math.max(target, x - speed / 120);
+        if (x == target) _listenTicks = 90;
+        waiting = false;
       } else {
-        x += dx / length * distance;
-        feet += dy / length * distance;
+        waiting = true;
+        if (--_listenTicks <= 0) _echoTarget = null;
       }
-      waiting = false;
-      leaping = feet < 477;
-      return;
-    }
-    facing = 1;
-    waiting =
-        (barrierX != null && x + 13 >= barrierX) ||
-        vents.any(
-          (v) =>
-              v.phase == FlamePhase.active &&
-              v.bounds.left > x &&
-              v.bounds.left - x < 42,
-        );
-    if (!waiting) {
-      x += speed / 120;
-      if (barrierX != null) x = math.min(x, barrierX - 13);
+    } else if (fearAt != null && (x >= fearAt - 72 || _fearTarget != null)) {
+      _fearTarget ??= fearAt - 160;
+      facing = -1;
+      x = math.max(_fearTarget!, x - 130 / 120);
+      waiting = x == _fearTarget;
+    } else {
+      _fearTarget = null;
+      facing = 1;
+      waiting =
+          (barrierX != null && x + 13 >= barrierX) ||
+          vents.any(
+            (v) =>
+                v.phase == FlamePhase.active &&
+                v.bounds.left > x &&
+                v.bounds.left - x < 42,
+          );
+      if (!waiting) {
+        x += speed / 120;
+        if (barrierX != null) x = math.min(x, barrierX - 13);
+      }
     }
     feet = routeFeet(x);
     leaping = feet < 477;

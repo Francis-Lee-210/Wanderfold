@@ -369,12 +369,12 @@
       "kind": "story",
       "asset": "round-door-journey.stage.json",
       "title": "Beyond the Round Door",
-      "contentHash": "1935c834ee10585eba4e9c841f972e6e72889d84f35ed98b9b92a8615c87eb4d",
+      "contentHash": "4058cbccb9dfd855503a108c65e0ee006c5cb858111d3db1dd2f5f8846e019a5",
       "summary": "Accept Orren’s cloak, help Brin and Tavi, escape the cave beast and return to a lantern-lit feast.",
       "briefing": [
         "Begin in Willowmead without a cloak. Raise the watermill float and cross the orchard deliveries. Meet Orren and enter the round door after his gift.",
         "Vents cycle through a clear mouth, warning sparks, active flames and cooling. Watch from safe ground, then cross. Lanterns save your latest safe position.",
-        "Tilt to unfold obsidian bridges and rotate to align the mirror bridge. Help both companions balance their crossing as the beast approaches. Strike echo stones, lower the rescue bridge and close it from the far bank once everyone is safe.",
+        "Tilt to unfold obsidian bridges and rotate to align the mirror bridge. Help both companions balance their crossing as the beast approaches. Call to echo stones, lower the rescue bridge and close it from the far bank once everyone is safe.",
         "Return through the warm door, share the feast and receive a magic gouache paintbrush. Only the final scene completes this stage."
       ]
     }

@@ -205,10 +205,6 @@ class _RoundDoorPageState extends State<RoundDoorPage>
 
   KeyEventResult _key(FocusNode node, KeyEvent event) {
     final key = event.logicalKey;
-    if (event is KeyDownEvent && key == LogicalKeyboardKey.keyE) {
-      c.strikeEcho();
-      return KeyEventResult.handled;
-    }
     if (event is KeyDownEvent && key == LogicalKeyboardKey.escape) {
       if (c.run.paused && menu != _Menu.pause) {
         setState(() => menu = _Menu.pause);
@@ -274,6 +270,7 @@ class _RoundDoorPageState extends State<RoundDoorPage>
   }
 
   String get instruction {
+    if (c.preparingSound) return c.capture.soundPreparationHint!;
     if (c.run.cinematic) return RoundDoorScene.caption(c.run);
     if (c.run.glide.active) {
       return c.run.glide.inThermal
@@ -288,7 +285,8 @@ class _RoundDoorPageState extends State<RoundDoorPage>
             : 'Wait for both friends to reach this bank.';
       }
       if (rescue.nearbyEcho(c.run.world) != null) {
-        return 'Strike the echo stone to draw the beast onto the ledge.';
+        return c.capture.soundPreparationHint ??
+            'Listening · clap or make a short sound. The echo calls from the far bank.';
       }
     }
     if (c.verticalTilt) {
@@ -442,10 +440,9 @@ class _RoundDoorPageState extends State<RoundDoorPage>
                       Positioned(
                         right: 24.0 + p.controlInset,
                         bottom: p.controlHeight + p.controlLift + 20.0,
-                        child: FilledButton.icon(
-                          onPressed: c.strikeEcho,
-                          icon: const Icon(Icons.hearing),
-                          label: const Text('Strike echo · E'),
+                        child: const Chip(
+                          avatar: Icon(Icons.hearing),
+                          label: Text('Listening · clap to echo'),
                         ),
                       ),
                     if (!r.paused && c.saveError != null)
@@ -624,7 +621,7 @@ class _RoundDoorPageState extends State<RoundDoorPage>
               ],
               if (menu == _Menu.help) ...[
                 const Text(
-                  'Stand on the gold mark. Hold the device neutral briefly, then tilt to unfold a obsidian bridge or rotate like a steering wheel to align a mirror. Once locked, bridges stay open. Movement and jumping use the ordinary controls; this journey needs no voice input.',
+                  'Hold neutral at a crank, then tilt right to lower its bridge. On the final far bank, tilt left to raise it. Rotate to align a mirror. In the friends’ passage, clap or make one short sound near an echo marker. Echo stones respond only to your voice or clap. Stay quiet for the initial sound calibration. Audio playback is muted while listening.',
                 ),
                 Text(c.capture.status),
                 if (c.capture.author)
@@ -638,6 +635,13 @@ class _RoundDoorPageState extends State<RoundDoorPage>
                         : () =>
                               c.capture.permission(SensorFamily.accelerometer),
                     child: const Text('Motion access'),
+                  ),
+                if (!c.capture.author && c.microphone)
+                  OutlinedButton(
+                    onPressed: busy
+                        ? null
+                        : () => c.capture.permission(SensorFamily.microphone),
+                    child: const Text('Microphone access'),
                   ),
               ],
               if (menu == _Menu.leave) ...[

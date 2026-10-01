@@ -99,3 +99,32 @@ The iOS and preview bundles were read back: the stage JSON, foreground cottage a
 Browser interaction was **not completed**: the browser permission check rejected opening `http://127.0.0.1:8771/` because the user denied access. No alternate browser or indirect workaround was attempted. The old `review/browser-preview.png` is historical baseline evidence only. Current review images are actual painter renders, not screenshots of a newly verified browser session.
 
 Still pending: opening/running on the unlocked phone, a complete human playthrough, native tilt comfort, chase difficulty, sustained frame timings, device interruption/audio behavior and the user's acceptance of the artwork. Installation and automated traversal do not establish those results. No push, pull request or merge.
+
+## Milestone E: follow-up phone feedback R17–R23
+
+The latest feedback supersedes the earlier dry-island lava route, button/E echoes and final protective grate. The user explicitly chose **voice/clap only, no echo button**.
+
+- Watermill maximum water/deck height now matches the left bank (480). The right bank remains 64 units higher and is reachable by ordinary jumping; the painted deck is aligned with its support plane.
+- The threshold portal and actual exit now occupy the far-right endpoint.
+- Both lava banks and all three islands have their landing surface at 416. The high tide reaches that surface and causes contact damage; only the outer banks are safe waiting places. Normal-input tests wait for low tide and cross rather than indefinitely sheltering on an island.
+- Hint/station/story changes retain one native capture/audio session for the region, eliminating their repeated asynchronous stop/start freeze. True region transitions, explicit pause/resume and microphone-active retries still cleanly release/restart resources. Retries flush queued native audio callbacks. Sustained physical-device frame timing is not claimed from these tests.
+- M08 uses the existing calibrated short-sound detector. The incoming audio pulse is fresh, sequence-checked and consumed once. No touch or keyboard echo action remains. Initial quiet calibration holds the safe entry, denied microphone access pauses with sensor help, and playback is disabled while listening. The current browser inspection mode still has synthetic motion only; voice must be checked on the phone.
+- Echo targets are on the previous banks, with continuously reversed animal movement and a finite listening delay. Rockfall positions are separated from echo markers. The final grate becomes a warning-first floor fire (1.2-second warning, 10-second burn) below a one-way upper shelf. Travellers use the upper route; the animal recoils along the lower route. The upper shelf is within the lowering crank's activation volume; both waiting companions have supported feet. Once it expires, the fire's label says to keep moving. The existing protected-body reverse bridge and checkpoint flow remain in use.
+- Feast table, companions, wizard/seat and traveller now share the visible grass contact line. A smaller chair puts its seat under the traveller's seated hip. Walking/receiving stays in front of the table. Tightened the declared brush crop to exclude the neighboring cloak fragment; all 34 original image masters remain byte-identical.
+
+Regression additions cover region-stable native sessions, denied microphone access, raw sensor-feature calibration/onset through the controller, microphone retry teardown, stale post-pause sound rejection, backward echo continuity, bounded warning/burn/expiry, lower animal versus upper companions, equal-height banks/islands and lethal peak-tide contact. Existing complete route, five chase arrival variants, four lava arrival offsets, bridge reversal and save/restore tests remain.
+
+Milestone E checks (Node 24.20.0, Flutter 3.47.2):
+
+| Command | Actual result |
+| --- | --- |
+| `python3 scripts/round-door/measure-art.py --check` | PASS: 34 unchanged source masters and references |
+| `SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-followup ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-followup SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/round_door --reporter expanded` | PASS: 37 focused tests; 32 real per-region painter captures with fonts |
+| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/round_door/capture_test.dart --reporter expanded` | PASS: 3 tests, including the added microphone retry flush assertion |
+| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze` | PASS: no issues |
+| `SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-followup ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-followup SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub --reporter expanded` | PASS on final source: 915 tests, 1 existing skip; refreshed all 32 round-door captures |
+| `PATH=/Users/rione1/.nvm/versions/node/v24.20.0/bin:$PATH SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run check` | PASS: art/level/audio checks, lint/typecheck/build, Web 216 / API 8 / contracts 50 |
+| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/build-desktop-playtest.sh --test` | PASS: 38 Dart runtime checks; compiled JS bridge, cavern, four Alpine and seven revised round-door maps |
+| `git diff --check` | PASS |
+
+The initial sandboxed Flutter/root-build attempts could not write the external SDK cache; the authorized escalated checks above completed successfully. No repository dependency or toolchain upgrade was made. Physical voice sensitivity, motion comfort and sustained frame timing remain device acceptance, not inferred from fake sensor readings or these captures.

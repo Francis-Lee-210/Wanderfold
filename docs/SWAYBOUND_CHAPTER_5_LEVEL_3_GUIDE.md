@@ -24,8 +24,8 @@ These changes reduce direct association with a specific adaptation. They are not
 | 01 · The watermill orchard | Start without cloak; operate the sluice/float, cross delivery lanes, hedges and ditches. | Learn ordinary movement and M01–M02 before the story gift. |
 | 02 · Before the round door | Meet Orren; closeup request, visible cloak magic, one frontal cloak pose, then walk into the door. | Cloak earned; no automatic pause menu. |
 | 03 · The ash road | Observe fire; jump into thermal air and hold Jump; use a pressure plate and avoid falling basalt. | Learn M03, M04 and M06 without a pursuer. |
-| 04 · The broken causeway | Lower obsidian bridge; align a mirror bridge; cross breaking lava crust; use high dry islands during lava tide. | Combine existing bridges/crumble with M05; no cave-animal cameo. |
-| 05 · A passage for friends | Both companions occupy counterweights; open the cooperative bridge; run a combined echo/vent/rockfall/ditch route; operate the protected rescue crank. | All three cross the final bridge; the player raises it from the far bank; safe thank-you closeup follows. |
+| 04 · The broken causeway | Lower obsidian bridge; align a mirror bridge; cross breaking lava crust; wait on the bank for low lava, then quickly cross three equal-height islands. | Combine existing bridges/crumble with M05; no cave-animal cameo. |
+| 05 · A passage for friends | Both companions occupy counterweights; open the cooperative bridge; call backward echoes, cross separated rockfall/vent/ditch challenges; operate the protected rescue crank. | All three cross the final bridge; the player raises it from the far bank; safe thank-you closeup follows. |
 | 06 · A light in the stone | A short final crossing to the warm return door. | The animal stays behind the raised bridge; it does not reappear here. |
 | 07 · Home among the lanterns | Approach, sit, share food, toast, stand, walk in front of the table, receive the brush from Orren in a closeup. | Only the final scene or its explicit skip completes 5-3. |
 
@@ -33,18 +33,18 @@ These changes reduce direct association with a specific adaptation. They are not
 
 ## 3. Controls and encounters
 
-Touch controls retain ordinary left/right movement and Jump. Keyboard preview uses A/D or arrows, Space to jump and E for the context echo action. Sensor mechanisms use the existing native capture/calibration and safe station rules. The browser's author controls are synthetic substitutes, not proof of hardware operation.
+Touch controls retain ordinary left/right movement and Jump. Keyboard preview uses A/D or arrows, Space to jump. Echo stones use only a short voice sound or clap on the phone; there is no echo button or E shortcut. Sensor mechanisms use the existing native capture/calibration and safe station rules. The browser's motion author controls are synthetic substitutes, not proof of hardware operation. Voice-only echoes require the phone; the current browser inspection capture does not provide microphone input or an echo substitute.
 
 | ID | Operation | Actual effect and limits |
 | --- | --- | --- |
-| M01 · Watermill sluice | At the bank control, hold neutral, then tilt forward. | Water level, sluice leaf and buoyant deck move together. Board the raised deck and cross. Pause/missing or stale input stops control and requires neutral rearming. |
+| M01 · Watermill sluice | At the bank control, hold neutral, then tilt forward. | Water level, sluice leaf and buoyant deck move together. The maximum water/deck surface meets the left bank at y=480; jump to the right bank at y=416 (64 units higher). Pause/missing or stale input stops control and requires neutral rearming. |
 | M02 · Orchard deliveries | Jump apple barrels; judge the cart's opening; cross hedges/ditches. | Deterministic moving contact bodies enter from storage-cellar mouths. Retry gives a clear initial interval. No sensor required. |
 | M03 · Thermal cloak | After receiving the cloak, jump into the rising ash and hold Jump. Release to fold. | Shared vertical acceleration raises the traveller to a bounded ceiling; outside the thermal the cloak limits descent. Releasing consumes that flight until landing. No extra air jump or repeated lift pumping. |
 | M04 · Pressure transfer | Step onto the linked stone plate. | One vent is temporarily sealed; the connected outlet gives a full warning before releasing diverted pressure. Painted lid, linkage, flame and damage use the same state. |
-| M05 · Lava tide | Read the rise warning; choose a low crossing or stable high islands. | Liquid height determines the real damage bounds. High islands stay solid and dry. Four arrival offsets are covered by traversal regression. |
+| M05 · Lava tide | Wait on the bank for low lava; quickly cross all three islands. | Both banks and three islands have their top at y=416. Lava reaches that exact height; surface contact is lethal. The banks lie outside the flood area, while the islands cannot shelter the player indefinitely. Four arrival offsets are covered by traversal regression. |
 | M06 · Falling basalt | Observe overhead dust and the ground landing mark; move through the safe interval. | The same AlpineMechanics warning/falling body/contact/retry logic used by 5-2, with volcanic art and new route positions. |
 | M07 · Companion counterweights | Wait for both friends to stand on their plates; neutral, then tilt at the third crank. | Both plates enable the crossing. Once locked, the companions leave and follow their finite authored route. This is separate from the final rescue bridge. |
-| M08 · Echo stones | Tap **Strike echo** near an unused stone, or press E. | The animal continuously approaches and climbs onto the corresponding shelf, investigates briefly, then resumes. Each stone works once per encounter attempt. Rings and movement communicate the effect even with audio muted. No microphone calibration. |
+| M08 · Echo stones | Make one short sound or clap near an unused listening marker while the animal is within reach. | The paired stone on the previous bank emits rings; the animal turns back continuously, investigates briefly and resumes chasing. Each pair works once per attempt. Shared microphone noise-floor calibration occurs at safe entry; no button or keyboard trigger. Denied access pauses with sensor help. |
 
 **M03 and the existing slide:** reuse movement, collision, external force, lifecycle and state-exit infrastructure. Do not copy the slide's low collider or horizontal impulse. Ordinary 5-1 slide and 5-2 movement semantics remain unchanged.
 
@@ -56,7 +56,7 @@ Touch controls retain ordinary left/right movement and Jump. Keyboard preview us
 
 The initial gate gives a physical barrier during cooperative calibration. It releases shortly after the crossing locks. The animal is faster than the traveller on open ground; echoes, obstacles and correct movement provide the margin. Normal-input traversal and an additional one-second hesitation are regression scenarios; actual phone comfort still needs user testing.
 
-The final approach has a visible grate protecting the lowering station. It holds while the player calibrates and lowers the bridge, then releases after a short readable delay. The player and both companions must cross. At the far-bank crank, stop, hold neutral, then tilt left to raise the same bridge in reverse.
+The final approach has a floor-level fire with a full 1.2-second warning and a bounded 10-second burn. The traveller and companions jump onto an upper stone shelf; the animal stays on the lower floor and recoils from the fire. This buys time for calibration, lowering, crossing and raising. The lowering activation includes the upper shelf. Echo and rockfall positions are separated. The player and both companions must cross. At the far-bank crank, stop, hold neutral, then tilt left to raise the same bridge in reverse.
 
 - Closing is refused while a protected actor occupies the crossing, including an airborne body over the deck.
 - The pursuer is stopped at the left bank from the start of raising, not only after the leaf becomes upright.
@@ -67,13 +67,13 @@ The final approach has a visible grate protecting the lowering station. It holds
 
 ## 5. Scene presentation
 
-**Cloak gift:** Orren approaches visibly, explains the request and casts. Show the cloak's magic travel and settling onto the traveller. Hold one frontal cloak frame inside the world, then resume profile movement. There is no separate right-side character card.
+**Cloak gift:** Orren approaches visibly, explains the request and casts. Show the cloak's magic travel and settling onto the traveller. Hold one frontal cloak frame inside the world, then resume profile movement. There is no separate right-side character card. The round door sits at the far-right endpoint and surrounds the actual exit trigger.
 
 **Thanks:** begin only after the shared crossing is secured. Freeze the threat, walk into clear positions and frame the companions and traveller together. A legal skip reaches the same safe saved result.
 
-**Feast:** foreground house, seated hip/chair contact, table, crockery and hands must have consistent depth. After standing, render the traveller in front of the table while walking toward Orren. The brush transfer uses a closeup containing both characters, visible magic and a thin shaft/ferrule/tapered bristles. The final hand-held pose stays within this scene; there is no detached frontal showcase.
+**Feast:** foreground house, seated hip/chair contact, table, crockery and hands must have consistent depth. After standing, render the traveller in front of the table while walking toward Orren. The brush transfer uses a closeup containing both characters, visible magic and a thin shaft/ferrule/tapered bristles. Furniture and actor feet meet the visible grass contact line, and a shorter chair supports the seated hip. The brush crop excludes the adjacent cloak fragment without changing the original source pixels. The final hand-held pose stays within this scene; there is no detached frontal showcase.
 
-**Pause and saves:** automatic checkpoint writes and asset/input transitions do not open `Take a breath`. The controller can internally freeze while busy. Explicit Pause or backgrounding still opens the menu and wins over pending activation. Failed saves stay visible and retryable. Only the feast can complete the stage; early scene skips cannot bypass the route.
+**Pause and saves:** automatic checkpoint writes and asset/input transitions do not open `Take a breath`. The controller only reconfigures native input/audio on region changes, explicit resume or a microphone-active retry; changing a hint or entering a story no longer tears down the session. Microphone retries still invalidate native queued buffers. True region asset/input loads can still use an internal busy freeze. Sound calibration holds simulation at safe entry and live listening suppresses playback to avoid self-triggering. Explicit Pause or backgrounding still opens the menu and wins over pending activation. Failed saves stay visible and retryable. Only the feast can complete the stage; early scene skips cannot bypass the route.
 
 ## 6. Shared runtime and storage boundaries
 

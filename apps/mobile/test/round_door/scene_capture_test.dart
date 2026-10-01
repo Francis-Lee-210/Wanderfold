@@ -15,7 +15,7 @@ import 'package:journalocracy_mobile/gameplay/glowworm/cavern_capture.dart';
 import '../support/sensor_capture.dart' show loadSensorCaptureFonts;
 import '../sensors/sensor_session_test.dart' show FakeDevice;
 import '../support/game_audio.dart' show AudioProbe;
-import 'route_test.dart' show loadStage, drive;
+import 'route_test.dart' show loadStage, drive, sound;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -39,6 +39,7 @@ void main() {
         ('village', 1, 'village-water-raised'),
         ('village', 2, 'orchard-deliveries'),
         ('threshold', null, 'start-no-cloak'),
+        ('threshold', 20, 'round-door-endpoint'),
         ('threshold', 9.5, 'cloak-magic'),
         ('threshold', 12, 'cloak-front'),
         ('ash', null, 'ash-entry'),
@@ -59,6 +60,8 @@ void main() {
         ('companions', 3, 'bridge-closing'),
         ('companions', 4, 'bridge-closed'),
         ('companions', 5, 'companions'),
+        ('companions', 6, 'fire-shelf'),
+        ('companions', 7, 'fire-shelf-active'),
         ('return', null, 'return'),
         ('feast', 8, 'feast-serving'),
         ('feast', 13, 'feast-toast'),
@@ -82,19 +85,32 @@ void main() {
             }
           } else if (frame.$2 == 1) {
             drive(r, stopWhen: (r) => r.rescue!.nearbyEcho(r.world) != null);
-            r.strikeEcho();
-            drive(r, stopWhen: (r) => r.player.x > 1100);
-            for (var i = 0; i < 600 && r.pursuit.feet > 385; i++) {
+            sound(r);
+            for (var i = 0; i < 18; i++) {
               r.step(PlayerInputFrame.idle, WorldInputFrame.empty);
             }
             expect(r.deaths, 0);
-            expect(r.pursuit.feet, lessThanOrEqualTo(385));
+            expect(r.pursuit.facing, -1);
           } else if (frame.$2 == 2) {
             drive(r, stopWhen: (r) => r.player.x > 890);
           } else if (frame.$2 == 3) {
             drive(r, stopWhen: (r) => r.rescue!.closing);
             for (var i = 0; i < 24; i++) {
               r.step(PlayerInputFrame.idle, WorldInputFrame.empty);
+            }
+          } else if (frame.$2 == 6 || frame.$2 == 7) {
+            drive(
+              r,
+              stopWhen: (r) =>
+                  r.rescue!.fireStarted &&
+                  r.player.grounded &&
+                  r.player.x > 3160 &&
+                  r.player.y + 14 < 420,
+            );
+            if (frame.$2 == 7) {
+              for (var i = 0; i < 150; i++) {
+                r.step(PlayerInputFrame.idle, WorldInputFrame.empty);
+              }
             }
           } else {
             drive(r, stopWhen: (r) => r.cinematic);
@@ -151,6 +167,9 @@ void main() {
         } else if (frame.$1 == 'ash' && frame.$2 != null) {
           r.world.placeAtSafeSupport(x: 560, feet: 480);
           r.world.flames!.ticks = frame.$2 == 0 ? 500 : 570;
+        } else if (frame.$1 == 'threshold' && frame.$2 == 20) {
+          r.sceneStarted = r.sceneDone = true;
+          r.world.placeAtSafeSupport(x: 896, feet: 416);
         } else if (frame.$1 != 'companions' && frame.$2 != null) {
           final t = frame.$2!;
           r.sceneStarted = true;

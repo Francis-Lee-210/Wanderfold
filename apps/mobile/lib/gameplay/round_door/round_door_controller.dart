@@ -34,6 +34,7 @@ class RoundDoorController extends ChangeNotifier {
              author: kIsWeb,
              device: kIsWeb ? SyntheticSensorDevice() : null,
              soundEnvironment: 'the round door',
+             playbackWhenListening: false,
            ) {
     if (checkpoint != null) run.restore(checkpoint);
     this.capture.addListener(_notify);
@@ -79,8 +80,11 @@ class RoundDoorController extends ChangeNotifier {
   bool get verticalTilt => stationKind == ComponentKind.tiltElevator;
   bool get tilt => stationKind == ComponentKind.foldingBridge;
   bool get rotation => stationKind == ComponentKind.prismBridge;
-  String get configuration =>
-      '${run.section.zone}/${run.cinematic}/$stationKind';
+  bool get microphone => run.rescue != null;
+  bool get preparingSound => microphone && capture.calibratingSound;
+  // Keep the native session alive across hint/station/scene changes. The
+  // mechanism itself still owns proximity and fresh-neutral requirements.
+  String get configuration => run.section.zone;
   void _notify() {
     if (!closed) notifyListeners();
   }
@@ -174,13 +178,13 @@ class RoundDoorController extends ChangeNotifier {
       capture.motionSensitivity = preferences.motionSensitivity;
       await audio.configure(preferences);
       if (closed || generation != _generation) return;
-      await audio.setScene(active: true, music: false);
+      await audio.setScene(active: !microphone, music: false);
       if (closed || generation != _generation) return;
       await capture.start(
-        microphone: false,
-        tilt: tilt || rotation,
-        rotation: rotation,
-        verticalTilt: verticalTilt,
+        microphone: microphone,
+        tilt: ['causeway', 'companions'].contains(run.section.zone),
+        rotation: run.section.zone == 'causeway',
+        verticalTilt: run.section.zone == 'village',
         ambienceAssetOverride:
             ['village', 'threshold'].contains(run.section.zone)
             ? 'audio/round-door-meadow.wav'
@@ -218,7 +222,7 @@ class RoundDoorController extends ChangeNotifier {
     WorldInputFrame? authorInput,
     MovementInputMode movementMode = MovementInputMode.touch,
   }) {
-    if (closed || busy || run.paused || !artReady) return;
+    if (closed || busy || run.paused || !artReady || preparingSound) return;
     final saveRevision = run.saveRevision, sceneBefore = run.sceneSeconds;
     final events = run.step(
       input,
@@ -246,16 +250,11 @@ class RoundDoorController extends ChangeNotifier {
       _complete();
       return;
     }
-    if (configuration != _configuration || events.contains(LevelEvent.died)) {
+    // A microphone retry still invalidates native callbacks/buffers. Ordinary
+    // hint and cinematic changes keep the same region session uninterrupted.
+    if (configuration != _configuration ||
+        (microphone && events.contains(LevelEvent.died))) {
       unawaited(_reconfigure());
-    }
-  }
-
-  void strikeEcho() {
-    if (closed || busy || run.paused) return;
-    if (run.strikeEcho()) {
-      unawaited(audio.play(SoundCue.mechanismSuccess));
-      _notify();
     }
   }
 

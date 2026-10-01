@@ -205,12 +205,6 @@ class RoundDoorRun {
     return const [];
   }
 
-  bool strikeEcho() =>
-      !paused &&
-      !cinematic &&
-      world.phase == LevelPhase.playing &&
-      (rescue?.strikeEcho(world) ?? false);
-
   void skipScene() {
     if (cinematic && sceneSeconds >= 3) _finishScene();
   }

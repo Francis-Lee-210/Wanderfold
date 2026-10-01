@@ -30,13 +30,15 @@ class RoundDoorRescue {
   final CavePursuit pursuit;
   final List<RescueFriend> friends;
   final Set<int> usedEchoes = {};
-  bool winchProtected = false, closing = false, closed = false;
-  double gateReleaseSeconds = 0, entryReleaseSeconds = 0;
+  bool fireStarted = false, closing = false, closed = false;
+  double entryReleaseSeconds = 0;
+  int _lastPulse = -1;
   int neutralTicks = 0, reverseTicks = 0;
   bool reverseReady = false;
   double echoSeconds = 0;
   int? lastEcho;
   void clearInput() {
+    _lastPulse = -1;
     neutralTicks = reverseTicks = 0;
     reverseReady = false;
   }
@@ -58,17 +60,18 @@ class RoundDoorRescue {
       final x = course.echoes[i];
       if (!usedEchoes.contains(i) &&
           (w.player.x - x).abs() < 66 &&
-          (pursuit.x - x).abs() < 360 &&
-          pursuit.x <= x + 20) {
+          pursuit.x > course.echoTargets[i] + 24 &&
+          pursuit.x - course.echoTargets[i] <= 800 &&
+          pursuit.x < w.player.x - 20) {
         return i;
       }
     }
     return null;
   }
 
-  bool strikeEcho(LevelSimulation w) {
+  bool _strikeEcho(LevelSimulation w) {
     final i = nearbyEcho(w);
-    if (i == null || !pursuit.divert(course.echoes[i])) return false;
+    if (i == null || !pursuit.divert(course.echoTargets[i])) return false;
     usedEchoes.add(i);
     lastEcho = i;
     echoSeconds = 2.8;
@@ -81,8 +84,8 @@ class RoundDoorRescue {
     closing = false;
     neutralTicks = reverseTicks = 0;
     reverseReady = false;
-    winchProtected = false;
-    gateReleaseSeconds = 0;
+    fireStarted = false;
+    _lastPulse = -1;
     echoSeconds = 0;
     lastEcho = null;
     entryReleaseSeconds = m.view(course.coopBridge).active ? .7 : 0;
@@ -97,7 +100,6 @@ class RoundDoorRescue {
       );
       pursuit.start();
       pursuit.seconds = 2;
-      winchProtected = true;
     } else if (x >= course.midCheckpoint - 32) {
       friends[0].x = course.midCheckpoint + 45;
       friends[1].x = course.midCheckpoint + 95;
@@ -113,11 +115,25 @@ class RoundDoorRescue {
       pursuit.reset();
     }
     for (final f in friends) {
-      f.feet = pursuit.routeFeet(f.x);
+      f.feet = friendFeet(f.x);
       f.walking = false;
     }
     m.setGateOpen(course.entryGate, m.view(course.coopBridge).active);
     m.setGateOpen(course.exitGate, closed);
+  }
+
+  /// Companions use the upper fire shelf; the cave animal stays on the floor.
+  double friendFeet(double x) {
+    final shelf = course.fireShelf;
+    if (x >= shelf.left - 80 && x <= shelf.right + 64) {
+      if (x < shelf.left) {
+        return 480 - 64 * math.sin((x - shelf.left + 80) / 80 * math.pi / 2);
+      }
+      if (x <= shelf.right) return shelf.top;
+      return shelf.top +
+          64 * (1 - math.cos((x - shelf.right) / 64 * math.pi / 2));
+    }
+    return pursuit.routeFeet(x);
   }
 
   WorldInputFrame prepare(LevelSimulation w, WorldInputFrame signals) {
@@ -126,6 +142,15 @@ class RoundDoorRescue {
         bridge = m.view(course.rescueBridge);
     if (w.player.x >= 344) pursuit.start();
     echoSeconds = math.max(0, echoSeconds - dt);
+    final pulse = signals.usable(ChannelSource.audioPulse, w.ticks + 1);
+    if (pulse != null && pulse.value == 1 && pulse.sequence > _lastPulse) {
+      _lastPulse = pulse.sequence;
+      _strikeEcho(w);
+    }
+    if (!fireStarted && !closed && w.player.x >= course.fireShelf.left - 100) {
+      w.flames!.warnAndBurn(course.protectionVent);
+      fireStarted = true;
+    }
     for (var i = 0; i < friends.length; i++) {
       final f = friends[i];
       final target = !coop.active
@@ -134,43 +159,25 @@ class RoundDoorRescue {
           ? bridge.bounds.right + 50 + i * 55
           : math.min(
               w.player.x + 80 + i * 40,
-              bridge.bounds.left - 80 + i * 35,
+              course.fireShelf.right - 112 + i * 40,
             );
       final waiting =
           w.flames?.views.any(
             (v) =>
                 (v.phase == FlamePhase.warning ||
                     v.phase == FlamePhase.active) &&
+                v.entity.id != course.protectionVent &&
                 v.bounds.left > f.x &&
                 v.bounds.left - f.x < 48,
           ) ??
           false;
       final before = f.x;
       if (!waiting && f.x < target) f.x = math.min(target, f.x + 228 * dt);
-      f.feet = pursuit.routeFeet(f.x);
+      f.feet = friendFeet(f.x);
       f.walking = f.x > before;
     }
     if (coop.active) entryReleaseSeconds += dt;
     m.setGateOpen(course.entryGate, coop.active && entryReleaseSeconds >= .7);
-    final grate = m.view(course.winchGate);
-    if (!winchProtected &&
-        !bridge.active &&
-        w.player.x > grate.bounds.right + 20 &&
-        pursuit.x < grate.bounds.left - 15) {
-      winchProtected = m.setGateOpen(
-        course.winchGate,
-        false,
-        protectedBodies: [
-          w.player.hitbox(w.tuning),
-          pursuit.hitbox,
-          ...friends.map((f) => f.body),
-        ],
-      );
-    }
-    if (winchProtected && bridge.active && !closing && !closed) {
-      gateReleaseSeconds += dt;
-      if (gateReleaseSeconds >= 2) m.setGateOpen(course.winchGate, true);
-    }
     if (atFarControl(w) &&
         w.player.velocityX.abs() < 8 &&
         allFar(w) &&
@@ -219,7 +226,7 @@ class RoundDoorRescue {
     }
     m.setGateOpen(course.exitGate, closed);
     double? barrier;
-    for (final id in [course.entryGate, course.winchGate]) {
+    for (final id in [course.entryGate]) {
       final gate = m.view(id);
       if (!gate.active && gate.bounds.left > pursuit.x) {
         barrier = barrier == null
@@ -230,6 +237,16 @@ class RoundDoorRescue {
     // Reserve the left bank as soon as the latch is released. Waiting until
     // the leaf is upright lets the animal enter the unsupported span mid-fold.
     if (closing || closed) barrier = bridge.bounds.left - 8;
-    pursuit.step(w.flames?.views ?? const [], barrierX: barrier);
+    final fire = w.flames!.views.firstWhere(
+      (v) => v.entity.id == course.protectionVent,
+    );
+    final fear =
+        fireStarted &&
+        (fire.phase == FlamePhase.warning || fire.phase == FlamePhase.active);
+    pursuit.step(
+      w.flames?.views ?? const [],
+      barrierX: barrier,
+      fearAt: fear ? fire.bounds.left : null,
+    );
   }
 }

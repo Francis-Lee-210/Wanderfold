@@ -40,7 +40,7 @@ void main() {
       tilt(w, 0, count: 30);
       tilt(w, 650, count: 100);
     }
-    expect(remote.mechanisms!.view('mill-float').bounds.top, lessThan(470));
+    expect(remote.mechanisms!.view('mill-float').bounds.top, lessThan(500));
     expect(legacy.mechanisms!.view('mill-float').bounds.top, 512);
     final top = remote.mechanisms!.view('mill-float').bounds.top;
     remote.setPaused(true);
@@ -56,7 +56,7 @@ void main() {
     tilt(remote, 650, count: 200);
     expect(
       remote.mechanisms!.view('mill-float').bounds.top,
-      closeTo(416, .001),
+      closeTo(480, .001),
     );
   });
   test(
@@ -70,7 +70,7 @@ void main() {
       w.placeAtSafeSupport(x: 470, feet: 512);
       tilt(w, 0, count: 30);
       tilt(w, 650, count: 200);
-      expect(w.player.y + 14, closeTo(416, .01));
+      expect(w.player.y + 14, closeTo(480, .01));
       w.placeAtSafeSupport(x: 912, feet: 480);
       w.step(PlayerInputFrame.idle);
       final saved = w.exportCheckpoint()!;
@@ -80,7 +80,7 @@ void main() {
       )..restoreSavedCheckpoint(saved);
       expect(
         restored.mechanisms!.view('mill-float').bounds.top,
-        closeTo(416, .01),
+        closeTo(480, .01),
       );
       expect(restored.player.y + 14, 480);
     },

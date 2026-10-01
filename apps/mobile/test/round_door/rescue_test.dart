@@ -1,14 +1,13 @@
-import 'dart:math' as math;
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/gameplay/input/world_input_frame.dart';
 import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
 import 'package:journalocracy_mobile/gameplay/movement/solid_collision_world.dart';
 import 'package:journalocracy_mobile/gameplay/round_door/round_door_run.dart';
 import 'package:journalocracy_mobile/gameplay/world/level_checkpoint.dart';
+import 'package:journalocracy_mobile/gameplay/world/flame_mechanics.dart';
 import 'package:journalocracy_mobile/levels/component_catalogue.dart';
 
-import 'route_test.dart' show loadStage, drive, zoneIndex;
+import 'route_test.dart' show loadStage, drive, zoneIndex, sound;
 
 Future<RoundDoorRun> rescueRun() async {
   final stage = await loadStage();
@@ -43,23 +42,69 @@ void main() {
       expect(r.world.mechanisms!.view(s.course.coopBridge).active, false);
       drive(r, stopWhen: (r) => s.nearbyEcho(r.world) != null);
       expect(s.platesOccupied, false); // Both have left the locked crossing.
-      expect(r.strikeEcho(), true);
-      expect(r.strikeEcho(), false);
-      final stone = s.course.echoes[s.lastEcho!];
-      var reachedShelf = false;
+      final stale = r.ticks;
+      r.setPaused(true);
+      r.setPaused(false);
+      sound(r, tick: stale);
+      expect(s.usedEchoes, isEmpty);
+      sound(r);
+      expect(s.usedEchoes, hasLength(1));
+      sound(r);
+      expect(s.usedEchoes, hasLength(1));
+      final stone = s.course.echoTargets[s.lastEcho!];
+      final initial = r.pursuit.x;
       for (var i = 0; i < 900 && r.pursuit.diverted; i++) {
-        final x = r.pursuit.x, feet = r.pursuit.feet;
+        final x = r.pursuit.x;
         // Unit-test the route independently of the player's nearby rockfall.
         r.pursuit.step(const []);
-        final dx = r.pursuit.x - x, dy = r.pursuit.feet - feet;
-        expect(math.sqrt(dx * dx + dy * dy), lessThanOrEqualTo(1.251));
-        reachedShelf |= (r.pursuit.feet - 384).abs() < .01;
+        expect((r.pursuit.x - x).abs(), lessThanOrEqualTo(208 / 120 + .001));
+        expect(r.pursuit.x, lessThanOrEqualTo(x));
       }
-      expect(reachedShelf, true);
+      expect(r.pursuit.x, lessThan(initial));
       expect(r.pursuit.diverted, false);
-      expect(r.pursuit.x, closeTo(stone + 48, .01));
+      expect(r.pursuit.x, closeTo(stone, .01));
       expect(s.usedEchoes, hasLength(1));
-      expect(s.strikeEcho(r.world), false);
+      sound(r);
+      expect(s.usedEchoes, hasLength(1));
+    },
+  );
+
+  test(
+    'floor fire warns, frightens the lower-route animal and expires',
+    () async {
+      final r = await rescueRun(), s = r.rescue!, fire = r.world.flames!;
+      final vent = fire.entities.firstWhere(
+        (e) => e.id == s.course.protectionVent,
+      );
+      fire.warnAndBurn(vent.id);
+      r.pursuit
+        ..x = 3010
+        ..seconds = 2
+        ..start();
+      for (var i = 0; i < 144; i++) {
+        expect(fire.view(vent).phase, FlamePhase.warning);
+        expect(fire.hits(fire.view(vent).bounds), false);
+        r.pursuit.step(fire.views, fearAt: fire.view(vent).bounds.left);
+        expect(r.pursuit.feet, 480);
+        fire.step();
+      }
+      expect(r.pursuit.x, lessThan(2950));
+      expect(fire.view(vent).phase, FlamePhase.active);
+      expect(fire.hits(fire.view(vent).bounds), true);
+      expect(s.friendFeet(3100), 416);
+      expect(
+        fire.hits(Aabb(left: 3090, right: 3110, top: 388, bottom: 416)),
+        false,
+      );
+      for (var i = 0; i < 1260; i++) {
+        fire.step();
+      }
+      expect(fire.view(vent).phase, FlamePhase.dormant);
+      final before = r.pursuit.x;
+      r.pursuit.step(fire.views);
+      expect(r.pursuit.x, greaterThan(before));
+      fire.reset();
+      expect(fire.view(vent).phase, FlamePhase.dormant);
     },
   );
 
@@ -167,12 +212,13 @@ void main() {
     'story gate refuses overlap and ordinary bridge latches stay permanent',
     () async {
       final r = await rescueRun(), m = r.world.mechanisms!;
-      final gate = m.view('winch-grate').bounds;
+      m.setGateOpen('entry-grate', true);
+      final gate = m.view('entry-grate').bounds;
       expect(
-        m.setGateOpen('winch-grate', false, protectedBodies: [gate]),
+        m.setGateOpen('entry-grate', false, protectedBodies: [gate]),
         false,
       );
-      expect(m.view('winch-grate').active, true);
+      expect(m.view('entry-grate').active, true);
       drive(r, stopWhen: (r) => m.view('cooperative-crossing').active);
       // Shared bridge default: input release never reverses the latched deck.
       for (var i = 0; i < 120; i++) {

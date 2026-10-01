@@ -199,32 +199,39 @@ class RoundDoorRescueCourse {
     required this.coopBridge,
     required this.rescueBridge,
     required this.entryGate,
-    required this.winchGate,
+    required this.protectionVent,
     required this.exitGate,
     required this.plates,
     required this.farControl,
     required this.echoes,
+    required this.echoTargets,
+    required this.fireShelf,
     required this.hops,
     required this.midCheckpoint,
     required this.afterScene,
   });
-  final String coopBridge, rescueBridge, entryGate, winchGate, exitGate;
-  final List<double> plates, echoes;
+  final String coopBridge, rescueBridge, entryGate, protectionVent, exitGate;
+  final List<double> plates, echoes, echoTargets;
   final List<(double, double, double)> hops;
-  final Aabb farControl;
+  final Aabb farControl, fireShelf;
   final double midCheckpoint, afterScene;
   double get farCheckpoint => (farControl.left + farControl.right) / 2;
   factory RoundDoorRescueCourse.parse(Object? raw, LevelDocumentV2 level) {
     if (raw is! Map<String, dynamic> ||
-        raw.length != 11 ||
-        ['plates', 'echoes', 'hops'].any((k) => raw[k] is! List)) {
+        raw.length != 13 ||
+        [
+          'plates',
+          'echoes',
+          'echoTargets',
+          'hops',
+        ].any((k) => raw[k] is! List)) {
       throw const FormatException('Invalid rescue course.');
     }
     for (final key in [
       'coopBridge',
       'rescueBridge',
       'entryGate',
-      'winchGate',
+      'protectionVent',
       'exitGate',
     ]) {
       final bridge = key.endsWith('Bridge');
@@ -232,7 +239,11 @@ class RoundDoorRescueCourse {
         (e) =>
             e.id == raw[key] &&
             e.kind ==
-                (bridge ? ComponentKind.foldingBridge : ComponentKind.gate),
+                (bridge
+                    ? ComponentKind.foldingBridge
+                    : key == 'protectionVent'
+                    ? ComponentKind.flameVent
+                    : ComponentKind.gate),
       )) {
         throw const FormatException('Rescue machinery is missing.');
       }
@@ -284,14 +295,21 @@ class RoundDoorRescueCourse {
     )) {
       throw const FormatException('Far-bank control needs its checkpoint.');
     }
+    final echoes = positions('echoes', 3),
+        targets = positions('echoTargets', 3);
+    if (List.generate(3, (i) => targets[i] >= echoes[i] - 128).any((v) => v)) {
+      throw const FormatException('Echo must call back to the previous bank.');
+    }
     return RoundDoorRescueCourse(
       coopBridge: raw['coopBridge'],
       rescueBridge: raw['rescueBridge'],
       entryGate: raw['entryGate'],
-      winchGate: raw['winchGate'],
+      protectionVent: raw['protectionVent'],
       exitGate: raw['exitGate'],
       plates: positions('plates', 2),
-      echoes: positions('echoes', 3),
+      echoes: echoes,
+      echoTargets: targets,
+      fireShelf: courseBounds(raw['fireShelf'], level),
       hops: List.unmodifiable(hops),
       farControl: far,
       midCheckpoint: (raw['midCheckpoint'] as int).toDouble(),

@@ -18,6 +18,19 @@ Future<RoundDoorStage> loadStage() =>
 int zoneIndex(RoundDoorStage stage, String zone) =>
     stage.sections.indexWhere((s) => s.zone == zone);
 
+/// Synthetic sound event exercises the same input path as native clap detection.
+void sound(RoundDoorRun r, {int? tick, int? sequence}) => r.step(
+  PlayerInputFrame.idle,
+  WorldInputFrame({
+    ChannelSource.audioPulse: WorldSample(
+      value: 1,
+      tick: tick ?? r.ticks + 1,
+      sequence: sequence ?? r.ticks + 1,
+      origin: WorldInputOrigin.synthetic,
+    ),
+  }),
+);
+
 /// A normal-input traversal: no position edits, skips, altered physics or
 /// mechanism state writes. Synthetic tilt/rotation substitute only hardware.
 void drive(
@@ -47,10 +60,9 @@ void drive(
             .view(mill)
             .activationBounds!
             .overlaps(p.hitbox(w.tuning)) &&
-        w.mechanisms!.view(mill).bounds.top > 416.01;
+        w.mechanisms!.view(mill).bounds.top > 480.01;
     final closingStation =
         r.rescue != null && !r.rescue!.closed && r.rescue!.atFarControl(w);
-    r.strikeEcho();
     final solving =
         closingStation ||
         millSolving ||
@@ -59,6 +71,8 @@ void drive(
     final danger =
         w.flames?.views.any(
           (f) =>
+              f.entity.id != r.rescue?.course.protectionVent &&
+              feet > f.bounds.top &&
               f.bounds.left - p.x < 80 &&
               f.bounds.right > p.x + 10 &&
               (f.phase == FlamePhase.warning || f.phase == FlamePhase.active),
@@ -70,7 +84,7 @@ void drive(
             left: p.x + 23,
             top: feet - 1,
             right: p.x + 27,
-            bottom: feet + 4,
+            bottom: feet + (r.section.zone == 'village' ? 68 : 4),
           ),
           feet - 1,
         )
@@ -79,10 +93,41 @@ void drive(
         r.rescue != null &&
         w.mechanisms!.view(r.rescue!.course.coopBridge).active &&
         wait-- > 0;
-    final waiting = solving || danger || pauseForError;
-    final higher = w.geometry.collision.overlaps(
-      Aabb(left: p.x + 20, top: feet - 30, right: p.x + 26, bottom: feet - 4),
-    );
+    final tide = r.section.course.tide;
+    final waitForTide =
+        tide != null &&
+        p.grounded &&
+        p.x > tide.bounds.left - 100 &&
+        p.x < tide.bounds.left - 20 &&
+        r.encounters.tideCycle >= .12;
+    // Look down from the orchard step before dropping into moving deliveries.
+    final deliveryBelow =
+        p.grounded &&
+        r.encounters.deliveries.any(
+          (d) =>
+              feet < d.bounds.top &&
+              feet > d.bounds.top - 35 &&
+              d.bounds.left - p.x < 170 &&
+              d.bounds.right > p.x,
+        );
+    final waiting =
+        solving || danger || pauseForError || waitForTide || deliveryBelow;
+    final fireShelf = r.rescue?.course.fireShelf;
+    final takeShelf =
+        fireShelf != null &&
+        feet > 450 &&
+        p.x >= fireShelf.left - 78 &&
+        p.x < fireShelf.left - 35;
+    final higher =
+        takeShelf ||
+        w.geometry.collision.overlaps(
+          Aabb(
+            left: p.x + 20,
+            top: feet - 30,
+            right: p.x + 26,
+            bottom: feet - 4,
+          ),
+        );
     final jump =
         !r.cinematic &&
         p.grounded &&
@@ -104,6 +149,13 @@ void drive(
         jumpHeld: held > 0,
       ),
       WorldInputFrame({
+        if (r.rescue?.nearbyEcho(w) != null)
+          ChannelSource.audioPulse: WorldSample(
+            value: 1,
+            sequence: r.ticks + 1,
+            tick: r.ticks + 1,
+            origin: WorldInputOrigin.synthetic,
+          ),
         ChannelSource.tiltY: WorldSample(
           value: stationTicks < 30 ? 0 : 650,
           tick: r.ticks + 1,
@@ -136,7 +188,7 @@ void drive(
     r.deaths,
     initialDeaths,
     reason:
-        '${r.section.zone} x=${r.player.x} feet=${r.player.y + 14} beast=${r.pursuit.x} echoes=${r.rescue?.usedEchoes} reverse=${r.rescue?.neutralTicks}/${r.rescue?.reverseTicks} protect=${r.rescue?.winchProtected} friends=${r.rescue?.friends.map((f) => f.x).toList()} gates=${r.world.mechanisms?.views.where((v) => v.entity.kind == ComponentKind.gate).map((v) => [v.entity.id, v.active]).toList()}',
+        '${r.section.zone} x=${r.player.x} feet=${r.player.y + 14} beast=${r.pursuit.x} echoes=${r.rescue?.usedEchoes} reverse=${r.rescue?.neutralTicks}/${r.rescue?.reverseTicks} protect=${r.rescue?.fireStarted} friends=${r.rescue?.friends.map((f) => f.x).toList()} gates=${r.world.mechanisms?.views.where((v) => v.entity.kind == ComponentKind.gate).map((v) => [v.entity.id, v.active]).toList()}',
   );
   expect(
     stopWhen?.call(r) ?? r.completed,

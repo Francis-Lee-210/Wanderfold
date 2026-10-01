@@ -13,11 +13,11 @@ import '../sensors/sensor_session_test.dart' show FakeDevice;
 import '../support/game_audio.dart' show AudioProbe;
 import '../support/sensor_capture.dart'
     show loadSensorCaptureFonts, sensorCaptureBuilder;
-import 'route_test.dart' show loadStage, zoneIndex, drive;
+import 'route_test.dart' show loadStage, zoneIndex, drive, sound;
 
 void main() {
   setUpAll(loadSensorCaptureFonts);
-  testWidgets('muted echo action is visible, reachable and consumed once', (
+  testWidgets('voice echo listens without a button or keyboard shortcut', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(667, 375);
@@ -44,15 +44,16 @@ void main() {
     );
     await tester.tap(find.text('Continue'));
     await tester.pump();
-    final action = find.text('Strike echo · E');
-    expect(action, findsOneWidget);
-    expect(tester.getRect(action).bottom, lessThan(375));
-    await tester.tap(action);
+    expect(find.text('Strike echo · E'), findsNothing);
+    final status = find.text('Listening · clap to echo');
+    expect(status, findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyE);
+    expect(c.run.rescue!.usedEchoes, isEmpty);
+    sound(c.run);
     await tester.pump();
     expect(c.run.rescue!.usedEchoes, hasLength(1));
     expect(c.run.rescue!.echoSeconds, greaterThan(0));
     expect(c.run.pursuit.diverted, true);
-    expect(action, findsNothing);
     expect(find.text('Take a breath'), findsNothing);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
@@ -93,7 +94,7 @@ void main() {
       c.step(const PlayerInputFrame(horizontal: 0));
       await tester.pump();
       expect(c.run.cinematic, true);
-      expect(c.busy, true);
+      expect(c.busy, false);
       expect(c.run.paused, false);
       expect(find.text('Take a breath'), findsNothing);
       // Saving failures are visible without changing the user's pause state.
@@ -105,6 +106,12 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('Take a breath'), findsNothing);
+      c.run.sceneSeconds = 4;
+      c.run.skipScene();
+      c.run.world.placeAtSafeSupport(x: 944, feet: 416);
+      c.step(const PlayerInputFrame(horizontal: 0));
+      await tester.pump();
+      expect(c.busy, true);
       final pendingPause = c.pause(save: false);
       await tester.pump();
       expect(find.text('Take a breath'), findsOneWidget);
@@ -115,6 +122,7 @@ void main() {
       expect(c.busy, false);
       expect(audio.active, false);
       saveSucceeds = true;
+      await tester.runAsync(c.initialize);
       await c.persist();
       await tester.tap(find.text('Continue'));
       await tester.pump();

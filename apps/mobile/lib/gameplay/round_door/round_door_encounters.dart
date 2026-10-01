@@ -61,7 +61,8 @@ class RoundDoorEncounters {
         : Aabb(
             left: tide.bounds.left,
             right: tide.bounds.right,
-            top: tideTop,
+            // Standing exactly on a flooded shelf is contact, not safe overlap.
+            top: tideTop - .01,
             bottom: tide.bounds.bottom,
           );
   }

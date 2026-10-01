@@ -31,6 +31,19 @@ class FlameMechanics {
   void step() => ticks++;
   final _transfers = <String, ({String redirected, int start, int end})>{};
   final _restarted = <String, int>{};
+  final _burns = <String, ({int start, int hold})>{};
+
+  /// Explicit official-route fire: warn once, burn for a bounded interval,
+  /// then extinguish. Ordinary authored vent cycles are unchanged.
+  void warnAndBurn(String id, {int holdTicks = 1200}) {
+    if (!entities.any((e) => e.id == id) ||
+        holdTicks < 120 ||
+        holdTicks > 2400) {
+      throw ArgumentError('Invalid protective fire.');
+    }
+    _burns.putIfAbsent(id, () => (start: ticks, hold: holdTicks));
+  }
+
   bool isSealed(String id) => (_transfers[id]?.end ?? -1) > ticks;
   double sealProgress(String id) =>
       isSealed(id) ? ((ticks - _transfers[id]!.start) / 36).clamp(0.0, 1.0) : 0;
@@ -63,10 +76,33 @@ class FlameMechanics {
     ticks = 0;
     _transfers.clear();
     _restarted.clear();
+    _burns.clear();
   }
 
   List<FlameView> get views => entities.map(view).toList(growable: false);
   FlameView view(LevelEntity entity) {
+    if (_burns[entity.id] case final burn?) {
+      final age = ticks - burn.start;
+      final warning = entity.integer('warningMs') * 120 / 1000;
+      if (age < warning) {
+        return FlameView(entity, FlamePhase.warning, age / warning);
+      }
+      if (age < warning + burn.hold) {
+        return FlameView(
+          entity,
+          FlamePhase.active,
+          (age - warning) / burn.hold,
+        );
+      }
+      if (age < warning + burn.hold + 60) {
+        return FlameView(
+          entity,
+          FlamePhase.cooling,
+          (age - warning - burn.hold) / 60,
+        );
+      }
+      return FlameView(entity, FlamePhase.dormant, 0);
+    }
     if (isSealed(entity.id)) return FlameView(entity, FlamePhase.dormant, 0);
     for (final link in _transfers.values) {
       if (link.redirected != entity.id || ticks >= link.end) continue;

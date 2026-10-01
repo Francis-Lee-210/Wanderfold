@@ -194,12 +194,12 @@ class RoundDoorScene extends CustomPainter {
       sprite(c, 'door-open', const Rect.fromLTWH(1360, 340, 140, 140));
     }
     if (run.section.zone == 'threshold') {
-      sprite(c, 'door-closed', const Rect.fromLTWH(712, 258, 145, 158));
+      sprite(c, 'door-closed', const Rect.fromLTWH(864, 258, 145, 158));
       if (run.sceneDone || run.sceneSeconds >= 15) {
         sprite(
           c,
           'door-open',
-          const Rect.fromLTWH(712, 258, 145, 158),
+          const Rect.fromLTWH(864, 258, 145, 158),
           opacity: run.sceneDone
               ? 1
               : ((run.sceneSeconds - 15) / 2).clamp(0.0, 1.0),
@@ -300,7 +300,7 @@ class RoundDoorScene extends CustomPainter {
     final id = run.section.course.watermill;
     if (id == null) return;
     final state = world.mechanisms!.view(id), b = state.bounds;
-    final water = b.top + 8;
+    final water = b.top;
     _fluid(c, 'water-face', Rect.fromLTRB(b.left, water, b.right, 576));
     sprite(c, 'waterwheel', const Rect.fromLTWH(230, 366, 82, 114));
     sprite(c, 'sluice', const Rect.fromLTWH(309, 417, 56, 63));
@@ -314,10 +314,10 @@ class RoundDoorScene extends CustomPainter {
     sprite(
       c,
       'float-deck',
-      Rect.fromLTWH(b.left, b.top - 2, b.right - b.left, 27),
+      Rect.fromLTWH(b.left, b.top - 14, b.right - b.left, 27),
     );
     // The moving sluice leaf follows the same normalized water height.
-    final rise = (512 - b.top) / 96;
+    final rise = (512 - b.top) / 32;
     c.drawRect(
       const Rect.fromLTWH(323, 446, 23, 24),
       Paint()..color = const Color(0xff273c32),
@@ -438,8 +438,10 @@ class RoundDoorScene extends CustomPainter {
       _label(
         c,
         run.encounters.tideWarning
-            ? 'LAVA RISING · CLIMB'
-            : 'HIGH STONES STAY DRY',
+            ? 'LAVA RISING · KEEP MOVING'
+            : run.encounters.tideHigh
+            ? 'FLOODED · WAIT ON THE BANK'
+            : 'LOW TIDE · CROSS ALL THREE',
         Offset(lava.left - 100, 371),
       );
       if (run.encounters.tideWarning) {
@@ -673,12 +675,18 @@ class RoundDoorScene extends CustomPainter {
         Offset(far - 52, 414),
       );
     }
-    if (rescue.winchProtected && !rescue.closed) {
+    if (rescue.fireStarted && !rescue.closed) {
+      final phase = world.flames!.views
+          .firstWhere((v) => v.entity.id == course.protectionVent)
+          .phase;
+      final holding = phase == FlamePhase.warning || phase == FlamePhase.active;
       _label(
         c,
-        bridge.active
-            ? 'GRATE RELEASES · KEEP MOVING'
-            : 'GRATE HOLDS · LOWER BRIDGE',
+        !holding
+            ? 'FIRE FADES · KEEP MOVING'
+            : bridge.active
+            ? 'GROUND FIRE · CROSS TOGETHER'
+            : 'FIRE HOLDS · LOWER BRIDGE',
         const Offset(3020, 314),
       );
     }
@@ -690,17 +698,18 @@ class RoundDoorScene extends CustomPainter {
         Rect.fromLTWH(x - 22, 436, 44, 44),
         opacity: rescue.usedEchoes.contains(i) ? .55 : 1,
       );
-      sprite(c, 'echo-stone', Rect.fromLTWH(x - 16, 352, 32, 32));
+      final source = course.echoTargets[i];
+      sprite(c, 'echo-stone', Rect.fromLTWH(source - 20, 436, 40, 44));
       _label(
         c,
-        rescue.usedEchoes.contains(i) ? 'ECHO SPENT' : 'STRIKE ECHO',
+        rescue.usedEchoes.contains(i) ? 'ECHO SPENT' : 'CLAP TO ECHO',
         Offset(x - 36, 419),
       );
       if (rescue.lastEcho == i && rescue.echoSeconds > 0) {
         for (var j = 0; j < 3; j++) {
           final u = ((2.8 - rescue.echoSeconds) * 1.1 + j / 3) % 1;
           c.drawCircle(
-            Offset(x, 364),
+            Offset(source, 447),
             8 + u * 40,
             Paint()
               ..color = Color.fromRGBO(175, 225, 221, 1 - u)
@@ -865,8 +874,9 @@ class RoundDoorScene extends CustomPainter {
       );
     }
     sprite(c, 'lanterns', const Rect.fromLTWH(500, 285, 90, 120));
-    // Chair behind the hero. Its seat is at y=460, matching the seated hip.
-    sprite(c, 'chair', const Rect.fromLTWH(430, 440, 42, 40));
+    // The shorter chair seat meets the seated hip; all feast props share
+    // the visible grass contact line at y=490. Physics remains at y=480.
+    sprite(c, 'chair', const Rect.fromLTWH(441, 460, 30, 30));
     actor(
       c,
       t >= 22
@@ -875,34 +885,34 @@ class RoundDoorScene extends CustomPainter {
           ? 'wizard-toast'
           : 'wizard-rest',
       700,
-      480,
+      490,
       t >= 22 ? 96 : 78,
       flip: true,
     );
-    sprite(c, 'host-toast', const Rect.fromLTWH(590, 409, 40, 71));
-    sprite(c, 'host-serve', const Rect.fromLTWH(525, 409, 40, 71));
+    sprite(c, 'host-toast', const Rect.fromLTWH(590, 419, 40, 71));
+    sprite(c, 'host-serve', const Rect.fromLTWH(525, 419, 40, 71));
     if (run.cinematic && t >= 5 && t < 17) {
-      actor(c, t < 11 ? 'plate' : 'toast', 461, 480, 46);
+      actor(c, t < 11 ? 'plate' : 'toast', 461, 490, 46);
     }
-    sprite(c, 'table', const Rect.fromLTWH(482, 420, 194, 60));
+    sprite(c, 'table', const Rect.fromLTWH(482, 430, 194, 60));
     // Walking/receiving figures stand on the near side of the table.
     if (!run.cinematic) return;
     if (t < 5) {
-      _hero(c, 350 + 110 * t / 5, 482, pose: 'walk-${(t * 5).floor() % 4}');
+      _hero(c, 350 + 110 * t / 5, 490, pose: 'walk-${(t * 5).floor() % 4}');
     } else if (t >= 17 && t < 22) {
       _hero(
         c,
         461 + (t - 17) / 5 * 140,
-        486,
+        490,
         pose: 'walk-${(t * 5).floor() % 4}',
       );
     } else if (t >= 22 && t < 26) {
-      actor(c, 'receive', 601, 486, 52);
+      actor(c, 'receive', 601, 490, 52);
       final u = ((t - 22) / 4).clamp(0.0, 1.0);
       actor(c, 'brush', 673 - 46 * u, 438 + 17 * u, 24);
       _magic(c, const Offset(684, 421), const Offset(627, 452), u);
     } else if (t >= 26) {
-      actor(c, 'inspect-brush', 601, 486, 52);
+      actor(c, 'inspect-brush', 601, 490, 52);
     }
   }
 
