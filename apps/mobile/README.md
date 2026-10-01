@@ -205,6 +205,20 @@ will be prepared after user confirmation.
 
 ## Chapter 5-3: Beyond the Round Door
 
+Use **`lib/main.dart`** for the integrated application: Home → Play official
+levels → Chapter 5 → **5-3 · Beyond the Round Door**, unlocked after 5-2.
+For a signed device test package, run from the repository root:
+
+```bash
+SWAYBOUND_FLUTTER_SDK=/path/to/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
+```
+
+`lib/round_door_main.dart` is an isolated inspection entry with separate saves;
+installing that target opens only the preview, without Home or the journey.
+Both entries now use the same `paperTheme()` and the stage reuses `LevelHud`,
+`ThumbControls`, `LevelMenuPanel`, settings and campaign save/completion handling.
+See [campaign/UI verification](../../docs/evidence/2026-10-01-round-door-campaign/README.md).
+
 The normal `lib/main.dart` campaign adds **5-3** after Alpine Ascent. It includes seven connected regions: a watermill orchard, Orren’s cloak gift, thermal flight, linked vents, lava tide, basalt rockfall, Brin and Tavi’s cooperative crossing and echo-assisted escape, a final bridge raised from the far bank, and the return feast/paintbrush finale. The orchard is now 108 cells wide with four raised refuges, and the rescue route is 176 cells wide. Official long-map parsing reuses the existing bounded 5-1 path without changing public editor limits. Upward gouache wind particles mark the cloak lift; three/four-rock crumbling sequences require quick passage. Landing on the first lava island starts the irregular-surface rise. Echo stones share the headlamp sound input; the final bridge has a wider reverse crank. After the brush-raising scene, control returns and entering the last round door completes the stage. Completing 5-2 unlocks it; no real progress is pre-cleared.
 
 See the [current guide](../../docs/SWAYBOUND_CHAPTER_5_LEVEL_3_GUIDE.md) and [revision log](../../docs/SWAYBOUND_CHAPTER_5_LEVEL_3_REVISION_LOG.md) for the isolated preview, exact checks and remaining device acceptance, and the [Chapter 5 reuse audit](../../docs/SWAYBOUND_CHAPTER_5_REUSE_REPORT.md) for shared code and the remaining orchestration duplication.

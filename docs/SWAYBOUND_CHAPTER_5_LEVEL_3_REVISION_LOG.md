@@ -359,3 +359,27 @@ Milestone K device delivery on 2026-10-01:
 - `xcrun devicectl --timeout 45 device process launch --device <paired-iPhone> --terminate-existing nz.ac.auckland.cs734.swaybound`: PASS.
 
 Installation and process launch are confirmed; the animation's physical phone appearance remains the user's acceptance. The branch stays `feat/66-hobbiton-mordor-journey-stage-5-3`. No browser-access retry, push, PR or merge.
+
+## Milestone L — official campaign entry and shared UI (2026-10-01)
+
+The user reported that 5-3 still behaved like a standalone inspection. The
+campaign registration, unlock and persistence wiring were present, but all recent
+device packages selected `lib/round_door_main.dart`. That entry omitted the main
+navigation and used Flutter's default theme. Extracted the official app's exact
+paper theme for reuse by both entry points; aligned the existing shared HUD,
+thumb controls and paper menu actions with 5-1/5-2. Corrected the campaign guide
+to explain 5-3's motion controls and voice-only echo interaction.
+
+Extended Home → Chapter 5 widget coverage through 5-2 and 5-3, including unlock,
+guide, settings, restart availability, return navigation and no inspection-only
+actions. Added campaign checkpoint/gift/completion regression coverage and tested
+ordinary/mirrored touch movement. All test unlocks remain in memory; real saves,
+level hashes, artwork and numbering are unchanged.
+
+Focused tests: 10 passed. Full Flutter suite: 938 passed, 1 existing skip.
+Static analysis: no issues. Built the signed 325.3 MB iOS Profile app explicitly
+from `lib/main.dart`, verified the generated target and ten packaged asset files.
+This revision has not been installed on a phone. Exact commands, evidence limits
+and five real-widget screenshots are recorded in
+[the campaign/UI verification record](evidence/2026-10-01-round-door-campaign/README.md).
+No main conflict resolution or remote update is included in this milestone.

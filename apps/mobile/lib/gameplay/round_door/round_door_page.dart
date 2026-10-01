@@ -353,29 +353,26 @@ class _RoundDoorPageState extends State<RoundDoorPage>
                       top: 8,
                       left: 12,
                       right: 12,
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          color: const Color(0x9928272e),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: LevelHud(
-                          title: '${widget.title} · ${r.section.label}',
-                          attempts: r.attempts,
-                          paused: r.paused,
-                          textColor: PaperPalette.paper,
-                          onExit: () => _pause(_Menu.leave),
-                          onRestart: () => _pause(_Menu.restart),
-                          onTogglePause: c.busy || r.completed
-                              ? null
-                              : r.paused
-                              ? _resume
-                              : _pause,
-                        ),
+                      child: LevelHud(
+                        title: '${widget.title} · ${r.section.label}',
+                        attempts: r.attempts,
+                        paused: r.paused,
+                        textColor:
+                            ['village', 'threshold'].contains(r.section.zone)
+                            ? PaperPalette.ink
+                            : PaperPalette.paper,
+                        onExit: () => _pause(_Menu.leave),
+                        onRestart: () => _pause(_Menu.restart),
+                        onTogglePause: c.busy || r.completed
+                            ? null
+                            : r.paused
+                            ? _resume
+                            : _pause,
                       ),
                     ),
                     if (!r.paused)
                       Positioned(
-                        top: 56,
+                        top: 54,
                         left: 12,
                         right: 12,
                         child: Align(
@@ -391,9 +388,9 @@ class _RoundDoorPageState extends State<RoundDoorPage>
                       ),
                     if (!r.paused && !r.cinematic)
                       Positioned(
-                        left: 12.0 + p.controlInset,
-                        right: 12.0 + p.controlInset,
-                        bottom: 8.0 + p.controlLift,
+                        left: ThumbControls.edgeInset + p.controlInset,
+                        right: ThumbControls.edgeInset + p.controlInset,
+                        bottom: ThumbControls.bottomInset + p.controlLift,
                         height: p.controlHeight,
                         child: ThumbControls(
                           input: touch,
@@ -487,11 +484,12 @@ class _RoundDoorPageState extends State<RoundDoorPage>
             title: title,
             footer: menu == _Menu.pause
                 ? null
-                : OutlinedButton(
+                : OutlinedButton.icon(
                     onPressed: busy
                         ? null
                         : () => setState(() => menu = _Menu.pause),
-                    child: const Text('Back to pause'),
+                    icon: const Icon(Icons.arrow_back),
+                    label: const Text('Back to pause'),
                   ),
             children: [
               if (c.resumeNotice case final text?) Text(text),
@@ -516,20 +514,22 @@ class _RoundDoorPageState extends State<RoundDoorPage>
                       : _resume,
                   child: Text(r.completed ? 'Play again' : 'Continue'),
                 ),
-                OutlinedButton(
+                OutlinedButton.icon(
                   onPressed: busy
                       ? null
                       : () => setState(() => menu = _Menu.restart),
-                  child: const Text('Restart options'),
+                  icon: const Icon(Icons.restart_alt),
+                  label: const Text('Restart options'),
                 ),
-                OutlinedButton(
+                OutlinedButton.icon(
                   onPressed: busy
                       ? null
                       : () => setState(() => menu = _Menu.guide),
-                  child: const Text('Stage guide'),
+                  icon: const Icon(Icons.menu_book),
+                  label: const Text('Stage guide'),
                 ),
                 if (prefs != null)
-                  OutlinedButton(
+                  OutlinedButton.icon(
                     onPressed: busy
                         ? null
                         : () async {
@@ -542,13 +542,15 @@ class _RoundDoorPageState extends State<RoundDoorPage>
                             );
                             _changed();
                           },
-                    child: const Text('Settings'),
+                    icon: const Icon(Icons.tune),
+                    label: const Text('Settings'),
                   ),
-                OutlinedButton(
+                OutlinedButton.icon(
                   onPressed: busy
                       ? null
                       : () => setState(() => menu = _Menu.leave),
-                  child: Text(widget.exitLabel),
+                  icon: const Icon(Icons.arrow_back),
+                  label: Text(widget.exitLabel),
                 ),
                 if (r.cinematic && r.sceneSeconds >= 3)
                   OutlinedButton(
@@ -647,7 +649,7 @@ class _RoundDoorPageState extends State<RoundDoorPage>
                   onPressed: busy ? null : _leave,
                   child: Text(
                     c.saveError == null
-                        ? 'Save and leave'
+                        ? 'Leave level'
                         : 'Retry saving checkpoint',
                   ),
                 ),

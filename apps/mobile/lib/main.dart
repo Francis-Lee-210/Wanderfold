@@ -9,6 +9,7 @@ import 'campaign/campaign_controller.dart';
 import 'campaign/campaign_page.dart';
 import 'gameplay/movement_test_room_screen.dart';
 import 'presentation/paper_palette.dart';
+import 'presentation/paper_theme.dart';
 import 'preferences/preferences_controller.dart';
 import 'preferences/preferences_page.dart';
 import 'preferences/preferences_scope.dart';
@@ -198,16 +199,7 @@ class _SwayboundAppState extends State<SwayboundApp>
         ),
       ],
       routes: {Navigator.defaultRouteName: _home},
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: PaperPalette.moss,
-          primary: PaperPalette.ink,
-          surface: PaperPalette.paper,
-          secondary: PaperPalette.light,
-        ),
-        scaffoldBackgroundColor: PaperPalette.mist,
-        useMaterial3: true,
-      ),
+      theme: paperTheme(),
     ),
   );
 }

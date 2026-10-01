@@ -8,11 +8,13 @@ import 'package:journalocracy_mobile/gameplay/round_door/round_door_controller.d
 import 'package:journalocracy_mobile/gameplay/glowworm/cavern_capture.dart';
 import 'package:journalocracy_mobile/preferences/player_preferences.dart';
 import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
+import 'package:journalocracy_mobile/gameplay/thumb_controls.dart';
+import 'package:journalocracy_mobile/presentation/paper_theme.dart';
 
 import '../sensors/sensor_session_test.dart' show FakeDevice;
 import '../support/game_audio.dart' show AudioProbe;
 import '../support/sensor_capture.dart'
-    show loadSensorCaptureFonts, sensorCaptureBuilder;
+    show captureSensorGame, loadSensorCaptureFonts, sensorCaptureBuilder;
 import 'route_test.dart' show loadStage, zoneIndex, drive, sound;
 
 void main() {
@@ -154,13 +156,15 @@ void main() {
         saveCheckpoint: (_) async => true,
         onCompleted: (_) {},
       );
-      c.preferences = const PlayerPreferences(
+      c.preferences = PlayerPreferences(
         music: false,
         soundEffects: false,
+        mirrorControls: size.width == 667,
       );
       await tester.runAsync(c.initialize);
       await tester.pumpWidget(
         MaterialApp(
+          theme: paperTheme(),
           builder: sensorCaptureBuilder,
           home: RoundDoorPage(controller: c),
         ),
@@ -171,6 +175,24 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 40));
       expect(c.run.paused, false);
+      expect(find.byType(ThumbControls), findsOneWidget);
+      final right = find.widgetWithText(TouchActionButton, 'RIGHT');
+      final jump = find.widgetWithText(TouchActionButton, 'JUMP');
+      expect(
+        tester.getCenter(right).dx > tester.getCenter(jump).dx,
+        c.preferences.mirrorControls,
+      );
+      final startX = c.run.player.x;
+      final movement = await tester.startGesture(tester.getCenter(right));
+      for (var i = 0; i < 12; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      await movement.up();
+      expect(c.run.player.x, greaterThan(startX));
+      await captureSensorGame(
+        tester,
+        'round-door-controls-${size.width.toInt()}',
+      );
       await tester.sendKeyDownEvent(LogicalKeyboardKey.keyD);
       for (var i = 0; i < 15; i++) {
         await tester.pump(const Duration(milliseconds: 16));

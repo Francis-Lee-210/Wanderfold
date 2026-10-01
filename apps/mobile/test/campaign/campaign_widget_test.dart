@@ -20,6 +20,10 @@ import '../support/sensor_capture.dart';
 
 import 'package:journalocracy_mobile/gameplay/glowworm/glowworm_page.dart';
 import 'package:journalocracy_mobile/gameplay/alpine/alpine_page.dart';
+import 'package:journalocracy_mobile/gameplay/round_door/round_door_page.dart';
+import 'package:journalocracy_mobile/gameplay/level_hud.dart';
+import 'package:journalocracy_mobile/gameplay/level_menu.dart';
+import 'package:journalocracy_mobile/presentation/paper_palette.dart';
 
 import '../preferences/preferences_test.dart' show MemoryPreferencesStorage;
 import 'campaign_test.dart'
@@ -129,6 +133,8 @@ void main() {
       for (final name in [
         'swaybound/sensors/methods',
         'swaybound/sensors/events',
+        // Playback is disabled, but the real backend subscribes on creation.
+        'xyz.luan/audioplayers.global/events',
       ]) {
         final channel = MethodChannel(name);
         tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
@@ -224,6 +230,70 @@ void main() {
       await tapText(tester, 'Return to journey');
       await tapText(tester, 'Leave level');
       expect(find.text('Your journey'), findsOneWidget);
+      final roundDoorLevel = library.byId('round-door-journey');
+      expect(controller.canPlay(roundDoorLevel), false);
+      controller.complete(library.byId('alpine-ascent'), campaignRun());
+      await controller.retrySave();
+      await tester.pump();
+      expect(controller.canPlay(roundDoorLevel), true);
+      final roundDoorCard = find.byKey(
+        const ValueKey('campaign-select-round-door-journey'),
+      );
+      await tester.ensureVisible(roundDoorCard);
+      await tester.tap(roundDoorCard);
+      await routeFrames(tester);
+      await captureSensorGame(tester, 'chapter-five-round-door-selected');
+      await tapText(tester, 'Start stage');
+      expect(find.byType(RoundDoorPage), findsOneWidget);
+      final roundDoor = tester.widget<RoundDoorPage>(
+        find.byType(RoundDoorPage),
+      );
+      expect(roundDoor.title, '5-3 · Beyond the Round Door');
+      expect(roundDoor.diagnostics, false);
+      expect(find.text('Inspect region · fresh run'), findsNothing);
+      expect(find.text('Copy diagnostic report'), findsNothing);
+      expect(find.byType(LevelHud), findsOneWidget);
+      expect(find.byType(LevelMenuPanel), findsOneWidget);
+      expect(
+        Theme.of(tester.element(find.byType(LevelHud))).colorScheme.primary,
+        PaperPalette.ink,
+      );
+      for (
+        var frame = 0;
+        frame < 180 && !roundDoor.controller.artReady;
+        frame++
+      ) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pump();
+      }
+      expect(roundDoor.controller.artReady, true);
+      await captureSensorGame(tester, 'round-door-campaign-pause');
+      await tapText(tester, 'Restart options');
+      expect(
+        tester
+            .widget<FilledButton>(
+              find.widgetWithText(FilledButton, 'Return to checkpoint'),
+            )
+            .onPressed,
+        isNull,
+      );
+      await tapText(tester, 'Back to pause');
+      await tapText(tester, 'Stage guide');
+      expect(find.textContaining('The watermill orchard:'), findsOneWidget);
+      expect(find.byType(LevelMenuPanel), findsOneWidget);
+      await captureSensorGame(tester, 'round-door-campaign-guide');
+      await tapText(tester, 'Back to pause');
+      await tapText(tester, 'Settings');
+      expect(find.text('Settings ready.'), findsOneWidget);
+      await tester.pageBack();
+      await routeFrames(tester);
+      expect(roundDoor.controller.run.paused, true);
+      await tapText(tester, 'Return to journey');
+      await tapText(tester, 'Leave level');
+      expect(find.text('Your journey'), findsOneWidget);
+      expect(controller.progress.cleared.containsKey(roundDoorLevel.id), false);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
       await routeFrames(tester);

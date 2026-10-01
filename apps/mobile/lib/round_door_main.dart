@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'levels/round_door_stage.dart';
+import 'presentation/paper_theme.dart';
 import 'preferences/preferences_controller.dart';
 import 'preferences/preferences_scope.dart';
 import 'preferences/preferences_storage.dart';
@@ -33,7 +34,7 @@ Future<void> main() async {
       controller: preferences,
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(useMaterial3: true),
+        theme: paperTheme(),
         home: kReleaseMode
             ? const Scaffold(
                 body: Center(

@@ -110,6 +110,18 @@ SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/round-door/build-previe
 
 The isolated debug/profile target is `lib/round_door_main.dart`; it uses separate preview save storage and does not pre-clear the campaign. The normal target remains `lib/main.dart`, with 5-3 unlocked by completion of 5-2. Browser inspection can select `?section=0` through `?section=6`; it is not a normal progression shortcut.
 
+For integrated Chapter 5 acceptance, build **`lib/main.dart`**, not the isolated
+inspection target:
+
+```bash
+SWAYBOUND_FLUTTER_SDK=/path/to/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
+```
+
+Home, Chapter 5 selection, the 5-2 unlock, shared paper controls/menus, settings,
+checkpoint recovery and final-door completion must be checked through this route.
+The inspection entry shares `paperTheme()` with the main app but retains separate
+saves and diagnostics. See [campaign integration evidence](evidence/2026-10-01-round-door-campaign/README.md).
+
 Automated checks establish deterministic state and rendered composition. They do not establish touch comfort, motion calibration, sustained physical-device performance or visual acceptance. Record those separately in the revision log after actual testing.
 
 Local checked milestones may be committed whenever useful for rollback. **Do not push, open a PR or merge.**
