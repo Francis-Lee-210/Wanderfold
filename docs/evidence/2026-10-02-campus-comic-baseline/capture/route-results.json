@@ -1,0 +1,74 @@
+[
+  {
+    "id": "sway-channel",
+    "contentHash": "e5884f1c2e0e0b182608270aee98afb2b5b4ba5538904fd71d2c5abbf9534f9d",
+    "ticks": 784,
+    "deaths": 0,
+    "attempts": 1,
+    "checkpointCount": 1,
+    "inputOrigin": "equivalent derived input; no hardware acquisition"
+  },
+  {
+    "id": "windridge-walk",
+    "contentHash": "fd65eba22039ef242622ad678c232ef2e5c773e39090c6efb1bc28f694d16fe2",
+    "ticks": 736,
+    "deaths": 0,
+    "attempts": 1,
+    "checkpointCount": 2,
+    "inputOrigin": "equivalent derived input; no hardware acquisition"
+  },
+  {
+    "id": "prism-observatory",
+    "contentHash": "75f01cf0a57d2a4866571382f3d4fba90499e41d6d9760d6c1613a9837a34029",
+    "ticks": 893,
+    "deaths": 0,
+    "attempts": 1,
+    "checkpointCount": 2,
+    "inputOrigin": "equivalent derived input; no hardware acquisition"
+  },
+  {
+    "id": "chime-relay",
+    "contentHash": "18d4a272d2dcf04213500efe279f3c05ce4797daf4ea24edb8c912086716e934",
+    "ticks": 869,
+    "deaths": 0,
+    "attempts": 1,
+    "checkpointCount": 4,
+    "inputOrigin": "equivalent derived input; no hardware acquisition"
+  },
+  {
+    "id": "wind-and-colour",
+    "contentHash": "cf831b18545b25947f479c3d619f017aae4f4b769302791e3324a95d1eb03f04",
+    "ticks": 1118,
+    "deaths": 0,
+    "attempts": 1,
+    "checkpointCount": 3,
+    "inputOrigin": "equivalent derived input; no hardware acquisition"
+  },
+  {
+    "id": "needle-walk",
+    "contentHash": "74ebae38904751af0ff58e07d48cbb2331dc8f8155accb70bd2e501946f1586b",
+    "ticks": 1130,
+    "deaths": 0,
+    "attempts": 1,
+    "checkpointCount": 3,
+    "inputOrigin": "equivalent derived input; no hardware acquisition"
+  },
+  {
+    "id": "resonant-isles",
+    "contentHash": "f9a3fb1d24ef342d72deb8715f8ae7f004243fc7e83fc727418d9e761e7e0359",
+    "ticks": 1127,
+    "deaths": 0,
+    "attempts": 1,
+    "checkpointCount": 4,
+    "inputOrigin": "equivalent derived input; no hardware acquisition"
+  },
+  {
+    "id": "homeward-light",
+    "contentHash": "cbd59cbaaab9da3cb18eecf3e138e84579562481c687913616fcf863ad4cd680",
+    "ticks": 2251,
+    "deaths": 0,
+    "attempts": 1,
+    "checkpointCount": 6,
+    "inputOrigin": "equivalent derived input; no hardware acquisition"
+  }
+]

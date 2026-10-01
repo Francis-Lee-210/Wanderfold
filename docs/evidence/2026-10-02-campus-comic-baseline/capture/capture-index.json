@@ -1,0 +1,220 @@
+{
+  "sourceCommit": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd",
+  "evidenceKind": "Flutter test renderer, real LevelScreen and LevelPaperScene",
+  "hardware": "Injected FakeDevice without readings; AudioProbe; no physical play",
+  "saveProvenance": "Synthetic codec/route fixtures; not a backup of user progress",
+  "screens": "844x390 at DPR 1; safe area 47/0/47/21; entry only",
+  "maps": "Full map at tile size 32; idle input for 120 ticks; initial mechanism states",
+  "files": [
+    {
+      "path": "saves/fresh-v2.json",
+      "sha256": "6d0b3a7bc5563e9908bb56cda7097edef116d3a1a25a0ec858478effe4dd85c0",
+      "bytes": 155
+    },
+    {
+      "path": "saves/all-fifteen-cleared-v2.json",
+      "sha256": "adad32ab69c3b2459a4dfa111222caee1d259f5ab171bac466241a113ce86a3c",
+      "bytes": 3354
+    },
+    {
+      "path": "saves/legacy-v1-with-retired-garden.json",
+      "sha256": "d1caa79ead5515fa01542531877525c624ac14950a2ce5a9d4c6f0d001d5396a",
+      "bytes": 3554
+    },
+    {
+      "path": "saves/sway-channel-checkpoint-v2.json",
+      "sha256": "f2c78034d77f90b511942a2596b415b0f27b48cfa6b5e0b72a56a8eee5c8160e",
+      "bytes": 2426
+    },
+    {
+      "path": "saves/windridge-walk-checkpoint-v2.json",
+      "sha256": "5cdabc8701cf6396b540ff5c64670a3e1a6891b0fea47d47824a4c06e53feef5",
+      "bytes": 5307
+    },
+    {
+      "path": "saves/prism-observatory-checkpoint-v2.json",
+      "sha256": "a453f006ade3a06a23fe62bb9879f7c5cd02a03e78e6e95e78f0c7f316a20a11",
+      "bytes": 4173
+    },
+    {
+      "path": "saves/chime-relay-checkpoint-v2.json",
+      "sha256": "4b5963a11563d2bcbec4b26f8d2cc435fb11f77607b4f8f05d56f1492d2f8321",
+      "bytes": 5685
+    },
+    {
+      "path": "saves/wind-and-colour-checkpoint-v2.json",
+      "sha256": "9a63f38b79943c4e0fceb56f1dba70ded75c5ce8944c206f8deb83e147637335",
+      "bytes": 6355
+    },
+    {
+      "path": "saves/needle-walk-checkpoint-v2.json",
+      "sha256": "ee69e23633581e624983dc47f9f6050a9ebee74d90028e32cebc5b1cdf081ba9",
+      "bytes": 6130
+    },
+    {
+      "path": "saves/resonant-isles-checkpoint-v2.json",
+      "sha256": "6d1791a806144410477122265488539756735304b942d2db7181088bf0c10d8b",
+      "bytes": 7239
+    },
+    {
+      "path": "saves/homeward-light-checkpoint-v2.json",
+      "sha256": "6fab422c2f9148731d36e83be87758e647685cb535380e25d7a90b62140fdadb",
+      "bytes": 10179
+    },
+    {
+      "path": "route-results.json",
+      "sha256": "0a452e458b230f2d34963e019fef9c2dfe2a0bdf9d39a334e269be4152d4f3c6",
+      "bytes": 2203
+    },
+    {
+      "path": "maps/firstlight-quay.png",
+      "sha256": "24159e52544fa67a3cd01ed83acb6652ac069672d5de393d276feac6d846b9f9",
+      "bytes": 23037
+    },
+    {
+      "path": "maps/sway-channel.png",
+      "sha256": "76acad56946009eb37daaca34ce78cd310cadd16eab9a87c217379315d71dc2a",
+      "bytes": 25678
+    },
+    {
+      "path": "maps/windridge-walk.png",
+      "sha256": "f8b5e6f6cdf6ac2aab7cb740e201b60cdf3d193fd3227bc4ae12c300fd9e43f2",
+      "bytes": 36963
+    },
+    {
+      "path": "maps/prism-crossing.png",
+      "sha256": "a40720cae7af53dc1a374996cb4517ea22184038a957e36e3c1fbf11885749f3",
+      "bytes": 27026
+    },
+    {
+      "path": "maps/north-garden.png",
+      "sha256": "e47f363c2f2073977ab6c4f36d1d4ac7b58f5907d968f5ca276b2e040dec67a2",
+      "bytes": 65950
+    },
+    {
+      "path": "maps/prism-observatory.png",
+      "sha256": "d68e74915d4e4c2b7549c62cef4557b4d0c70865e2ff2b5386b64d289de311c0",
+      "bytes": 45821
+    },
+    {
+      "path": "maps/chime-relay.png",
+      "sha256": "e50a962c081243e33e33db19767549dae2fb158cebabedb2fb8dba3c943e1341",
+      "bytes": 38428
+    },
+    {
+      "path": "maps/echo-workshop.png",
+      "sha256": "927d3470f0a498f63f6402c0bf2f4222db0ff9841f7ca15d8e1e4ae6a5df9aee",
+      "bytes": 42569
+    },
+    {
+      "path": "maps/quiet-gallery.png",
+      "sha256": "42136d534339fe9b3e19caabb91ad77f1d2e30389bed6a906aebc56ff8fd7d99",
+      "bytes": 41692
+    },
+    {
+      "path": "maps/colour-garden.png",
+      "sha256": "fa0b6e178b2ef3c7a4c1a492f556e6e9126f9a5f1b1b0ae96c23824fe2320424",
+      "bytes": 45171
+    },
+    {
+      "path": "maps/shadow-theatre.png",
+      "sha256": "1a82e9056294ddcf474b15a08c1f16302896d0b9f03fbe2cd05599067494ead7",
+      "bytes": 53452
+    },
+    {
+      "path": "maps/wind-and-colour.png",
+      "sha256": "be7f847d8396bca0a0c9cc5edd1d18f5101e32b67058a0032cf3a3bd539254b6",
+      "bytes": 52577
+    },
+    {
+      "path": "maps/needle-walk.png",
+      "sha256": "03837ad021642f6d3c3693e640f1b3f532a5b694eaf8e19d4fa7160a7d47722e",
+      "bytes": 41680
+    },
+    {
+      "path": "maps/resonant-isles.png",
+      "sha256": "2f868a6204a6183950ec16fa18bcdf0a26e6e3476de455584b0a16613ee4a03c",
+      "bytes": 38533
+    },
+    {
+      "path": "maps/homeward-light.png",
+      "sha256": "96dc8831ea7920a620c327daf5fbf6908edc01aa4a6769950c43515477f92ab4",
+      "bytes": 80071
+    },
+    {
+      "path": "screens/firstlight-quay.png",
+      "sha256": "0b51ef181778c1b8a78309c72995003ed7c96d2f4fdb1f45426765aff589b622",
+      "bytes": 65533
+    },
+    {
+      "path": "screens/sway-channel.png",
+      "sha256": "963d690da85a45f2bdb20ee1a9236f2184498d1ebac41a93948a2f368d2957fe",
+      "bytes": 71187
+    },
+    {
+      "path": "screens/windridge-walk.png",
+      "sha256": "1268dc5bd1fcea3feae98f115e291ff678f0c852082f9e08e92661e48336cca9",
+      "bytes": 95068
+    },
+    {
+      "path": "screens/prism-crossing.png",
+      "sha256": "877e49b83482bdba4a94bde62362695bc716ce6c862212d5b992233e86cec7e9",
+      "bytes": 73740
+    },
+    {
+      "path": "screens/north-garden.png",
+      "sha256": "d8a65b627ff9d7de8ee4d75292eb1c8430a9d3c0c406fedbcac5fc2e6a894829",
+      "bytes": 103205
+    },
+    {
+      "path": "screens/prism-observatory.png",
+      "sha256": "c9994802ebfcc032528f7af574170c1aabe85bb2e00eef293d6a779db201f02f",
+      "bytes": 80551
+    },
+    {
+      "path": "screens/chime-relay.png",
+      "sha256": "75eec87df6aa0d8dd95b6fb8845dccadeb302bef33e6b1e22d53ad740ed4c245",
+      "bytes": 81598
+    },
+    {
+      "path": "screens/echo-workshop.png",
+      "sha256": "243aae427e3f21fe0243040138c15b8d69a1c8ef244e7dbd40877b5d1e28de03",
+      "bytes": 89179
+    },
+    {
+      "path": "screens/quiet-gallery.png",
+      "sha256": "35d441e806a5c13da22f379d31e4d65dfa3a2441b37b226f87a2549c469ee12f",
+      "bytes": 89139
+    },
+    {
+      "path": "screens/colour-garden.png",
+      "sha256": "ce62bf69bad50db6f0a67fc27b785ca05fb386f064f52f4f5ffd9226743f0b9f",
+      "bytes": 80166
+    },
+    {
+      "path": "screens/shadow-theatre.png",
+      "sha256": "a6cf6c10dfa8e1d509037e6faa0a4332f14496f3f11609294e1239b98f20d39c",
+      "bytes": 92695
+    },
+    {
+      "path": "screens/wind-and-colour.png",
+      "sha256": "89e78850d157e260b80e6713ece571333cc0b0c4a084b3d703cc5f0d1945802d",
+      "bytes": 99897
+    },
+    {
+      "path": "screens/needle-walk.png",
+      "sha256": "57c6148f1a0ee3df5e648d893de50442e823b018987147caee8ec04c6acf3113",
+      "bytes": 78915
+    },
+    {
+      "path": "screens/resonant-isles.png",
+      "sha256": "e63b1b17b4b33d75a654c33583d78687bd1681a743535d481b7cc53e9d566bd6",
+      "bytes": 72758
+    },
+    {
+      "path": "screens/homeward-light.png",
+      "sha256": "8809cef7f4f214bc68ee303c9bc39697d4e7f0cbe2d390f3bf969b5527fc692f",
+      "bytes": 96924
+    }
+  ]
+}

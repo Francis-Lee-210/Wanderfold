@@ -2,6 +2,24 @@
 
 编写日期：2026-10-01。状态：**后续制作指南；尚未生成概念图、制作资产或修改游戏。**
 
+**2026-10-02 scope amendment:** The user now intends to remove camera
+colour-matching teaching from Chapters 1–4 and keep these chapters focused on
+foundations; theme-specific Chapter 5 mechanisms need no separate earlier
+tutorial. This supersedes the colour-preservation requirements below and in
+Issue #90. The fifteen-stage mapping below records the pre-change campaign,
+not the approved final stage count. Stage retirement/replacement, map/hash and
+save-continuation changes require a separate gameplay-delta design; none has
+been implemented. Camera luminance in Shadow Theatre is a distinct mechanism,
+not implicitly removed by the colour decision.
+
+The [P0 baseline](evidence/2026-10-02-campus-comic-baseline/README.md) preserves
+the current maps, hashes, teaching text, renderer images and synthetic save
+fixtures. The user waived real-phone save backup on 2026-10-02; it is not a P0
+requirement or blocker. Physical-device acceptance remains a later stage. Concept selection,
+bulk artwork, scenic 5-3/5-4 work and the three excluded CG sequences have not
+started. The existing [scenic guide](SWAYBOUND_CHAPTER_5_LEVEL_3_SCENIC_JOURNEY_GUIDE.md)
+continues to hold the separate future Chapter 5 plan.
+
 本指南把现有前四章教学关卡重新表现为一位 University of Auckland 学生行走于校园和 Auckland City 的美式漫画世界。范围是可玩关卡的美术、角色动作、环境表现与必要的接入工作。第五章保持水粉绘本风格；新增风景关和编号安排见[新 5-3 指南](SWAYBOUND_CHAPTER_5_LEVEL_3_SCENIC_JOURNEY_GUIDE.md)。
 
 ## 1. 决策状态与范围
