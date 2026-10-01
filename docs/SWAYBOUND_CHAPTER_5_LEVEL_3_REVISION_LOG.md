@@ -252,3 +252,12 @@ Milestone H local rollback point: **`5a2f520`**. Delivery preparation:
 - The first install attempt could not locate the previously available paired phone. A fresh CoreDevice listing showed it as **unavailable**. The new build is ready; installation and launch are not yet confirmed. No browser interaction was attempted.
 
 The branch remains `feat/66-hobbiton-mordor-journey-stage-5-3`; no push, PR or merge.
+
+
+Milestone H device delivery follow-up (2026-10-01):
+
+- The paired iPhone reconnected. Rechecked the app bundle identifier and all 12 selected asset/map files against current source: PASS.
+- `xcrun devicectl --timeout 60 device install app --device <paired-iPhone> apps/mobile/build/ios/iphoneos/Runner.app`: PASS; installed the existing signed 316.9 MB Profile build containing implementation commit `5a2f520`.
+- `xcrun devicectl --timeout 45 device process launch --device <paired-iPhone> --terminate-existing nz.ac.auckland.cs734.swaybound`: PASS; the installed application launched successfully.
+
+This supersedes the disconnected-phone delivery status above. Installation and process launch are confirmed; the user's physical playthrough and visual/audio acceptance remain separate. No push, PR or merge.
