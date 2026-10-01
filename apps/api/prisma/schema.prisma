@@ -13,6 +13,8 @@ model User {
   id            String    @id
   name          String
   email         String
+  username      String?   @unique @db.VarChar(30)
+  emailEnabled  Boolean   @default(true) @map("email_enabled")
   emailVerified Boolean   @default(false) @map("email_verified")
   image         String?
   createdAt     DateTime  @default(now()) @map("created_at")
@@ -22,9 +24,21 @@ model User {
   drafts        Draft[]
   authorProfile AuthorProfile?
   communityReports CommunityReport[]
+  emailChange   EmailChange?
 
   @@unique([email])
   @@map("user")
+}
+
+// One pending, single-use email replacement per stable account identity.
+model EmailChange {
+  userId    String   @id @map("user_id")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  email     String
+  tokenHash String   @unique @map("token_hash") @db.Char(64)
+  expiresAt DateTime @map("expires_at")
+
+  @@map("email_change")
 }
 
 model Session {
@@ -101,6 +115,8 @@ model Draft {
   snapshots PlaytestSnapshot[]
   playtests PlaytestSession[]
   publication Publication?
+  savedVersions SavedVersion[]
+  versionRestores SavedVersionRestore[]
 
   @@unique([ownerId, createKey])
   @@index([ownerId, archivedAt, createdAt, id])
@@ -305,4 +321,42 @@ model CommunityReport {
   @@unique([reporterId, versionId])
   @@index([status, createdAt, id])
   @@map("community_report")
+}
+
+// Named checkpoints may contain incomplete but structurally valid V2 drafts.
+model SavedVersion {
+  id String @id @default(uuid()) @db.Uuid
+  draftId String @map("draft_id") @db.Uuid
+  draft Draft @relation(fields: [draftId], references: [id], onDelete: Cascade)
+  requestId String @map("request_id") @db.Uuid
+  requestHash String @map("request_hash") @db.Char(64)
+  name String @db.VarChar(80)
+  notes String @db.VarChar(1000)
+  draftTitle String @map("draft_title") @db.VarChar(80)
+  document Json
+  schemaVersion Int @map("schema_version")
+  contentHash String @map("content_hash") @db.Char(64)
+  sourceRevision Int @map("source_revision")
+  createdAt DateTime @default(now()) @map("created_at")
+  restores SavedVersionRestore[]
+
+  @@unique([draftId, requestId])
+  @@unique([id, draftId])
+  @@index([draftId, createdAt, id])
+  @@map("saved_version")
+}
+
+model SavedVersionRestore {
+  id String @id @default(uuid()) @db.Uuid
+  draftId String @map("draft_id") @db.Uuid
+  draft Draft @relation(fields: [draftId], references: [id], onDelete: Cascade)
+  versionId String @map("version_id") @db.Uuid
+  version SavedVersion @relation(fields: [versionId, draftId], references: [id, draftId], onDelete: Cascade)
+  requestId String @map("request_id") @db.Uuid
+  requestHash String @map("request_hash") @db.Char(64)
+  result Json
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@unique([draftId, requestId])
+  @@map("saved_version_restore")
 }

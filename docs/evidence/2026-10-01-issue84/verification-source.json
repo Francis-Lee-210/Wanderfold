@@ -1,0 +1,60 @@
+{
+  "main_base": "9bcafa6813e0aa6258ad2f3b1d55124d4d385786",
+  "original_pr_head": "8cdce06d6b5a981b1ca7c0013966e51e6b6cb7ca",
+  "date": "2026-10-01",
+  "toolchain": {
+    "node": "24.20.0",
+    "npm": "11.19.0",
+    "flutter": "3.47.2",
+    "dart": "3.13.2",
+    "playwright": "1.63.0"
+  },
+  "results": {
+    "semantic_merge_regressions": {
+      "failed": 7,
+      "passed": 19,
+      "reproduced_runs": 2
+    },
+    "fixed_focused_tests": {
+      "passed": 26
+    },
+    "web_tests": {
+      "passed": 349,
+      "files": 48
+    },
+    "lint": "passed",
+    "typecheck": "passed",
+    "production_build": "passed",
+    "project_navigation": {
+      "Chromium": "passed",
+      "WebKit": "passed"
+    },
+    "responsive": {
+      "Chromium": "passed",
+      "WebKit": "passed"
+    }
+  },
+  "commands": [
+    "npm run lint --workspace @journalocracy/web",
+    "npm run typecheck --workspace @journalocracy/web",
+    "npm run test --workspace @journalocracy/web",
+    "npm run build --workspace @journalocracy/web",
+    "npm run test:responsive --workspace @journalocracy/web",
+    "npm run test:project-navigation --workspace @journalocracy/web"
+  ],
+  "boundary": "Local browser API/account fixtures and isolated contexts; no live team API, database or account writes; CI server/database acceptance recorded separately in the PR.",
+  "source_sha256": {
+    "apps/web/src/App.tsx": "73e0f1106ff24766dcf04eee5be4cd24c36e5b57206d0fd282e3b7ca00a74c3a",
+    "apps/web/src/app-navigation.ts": "71270bf4d93fbdca6df0a238fdb2fa7ae2e85e751bad5fd2fc7bfb74c9a18262",
+    "apps/web/src/App.test.tsx": "7a7be3fdeea0b4198f26dd51ddf6dc71df28fb2353fdcc90cf4fddfba6961fd7",
+    "apps/web/src/projects/ProjectEditor.tsx": "76b52728286bba8ea9383d740832a10ddb8e3e619d744f79f58b08b405129d9e",
+    "apps/web/src/projects/ProjectEditor.test.tsx": "8563b1373543a1c0bdea0f9047a9bfee0d0b8b484c0c3588299496df8d652de1",
+    "apps/web/src/projects/ProjectEditor.navigation.test.tsx": "5b32a553c12251ffb5bf93b858d78551be5bfdbafd59d28c13f91df74d66d59a",
+    "apps/web/src/editor/view/Inspector.tsx": "a5b81fd88d85ed12474715d5d97ff4e2babb3af8d89cb2173e6c243928180053",
+    "apps/web/src/editor/view/Inspector.test.tsx": "60db86861eb2a62799e93760fb95397cda88be60e07c9c653161a41cfa39c910",
+    "apps/web/scripts/project-navigation-browser-check.mjs": "bdc167ec0063f8607fdcae91f21c061739404cecc4b591780a706b85c561b609",
+    "apps/web/scripts/responsive-browser-check.mjs": "09db0fc759716157b16133d7a0cbac230faf1be34df5c14bbe4300145613b612",
+    "apps/web/package.json": "a53f58da69539dd6fd7b90630ad125d4415f76c4efab8f2074d026e1a6eb9f84",
+    ".github/workflows/auth-flow.yml": "fa5e5aadeca561cfa8ba8d19c4a4ebc2439b016b76d64682f217b8e676cf0f31"
+  }
+}

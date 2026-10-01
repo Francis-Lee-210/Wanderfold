@@ -50,7 +50,7 @@ const components = document.entities.map((valid, index) => {
 const indexOf = kind => document.entities.findIndex(entity => entity.kind === kind);
 const invalid = [
   { name: 'unknown-rules', path: ['rulesVersion'], value: 'future', code: 'RULES_VERSION' },
-  { name: 'oversize-map', path: ['dimensions', 'width'], value: 129, code: 'DIMENSIONS' },
+  { name: 'oversize-map', path: ['dimensions', 'width'], value: Math.floor(V2_LIMITS.cells / document.dimensions.height) + 1, code: 'DIMENSIONS' },
   { name: 'fractional-anchor', path: ['entities', 0, 'x'], value: 0.5, code: 'BOUNDS' },
   { name: 'missing-channel', path: ['entities', indexOf('railPlatform'), 'binding'], value: 'missing', code: 'BINDING' },
   { name: 'wrong-source', path: ['entities', indexOf('railPlatform'), 'binding'], value: 'ch-audioPulse', code: 'BINDING' },
@@ -66,9 +66,9 @@ const invalid = [
 const id = { type: 'string', pattern: '^[A-Za-z][A-Za-z0-9_-]{0,63}$' };
 const int = (minimum, maximum) => ({ type: 'integer', minimum, maximum });
 const object = properties => ({ type: 'object', additionalProperties: false, required: Object.keys(properties), properties });
-const point = object({ x: int(0, 127), y: int(0, 63) });
-const rect = object({ ...point.properties, width: int(1, 128), height: int(1, 64) });
-const layer = kinds => ({ type: 'array', minItems: 192, maxItems: 8192, items: { enum: kinds } });
+const point = object({ x: int(0, V2_LIMITS.maxWidth - 1), y: int(0, V2_LIMITS.maxHeight - 1) });
+const rect = object({ ...point.properties, width: int(1, V2_LIMITS.maxWidth), height: int(1, V2_LIMITS.maxHeight) });
+const layer = kinds => ({ type: 'array', minItems: V2_LIMITS.minWidth * V2_LIMITS.minHeight, maxItems: V2_LIMITS.cells, items: { enum: kinds } });
 const entities = COMPONENT_KINDS.map(kind => {
   const definition = COMPONENTS[kind];
   const parameters = Object.fromEntries(Object.entries(definition.parameters).map(([key, parameter]) => [key,
@@ -82,9 +82,9 @@ const entities = COMPONENT_KINDS.map(kind => {
 });
 const schema = {
   $schema: 'https://json-schema.org/draft/2020-12/schema', $id: 'urn:swaybound:level:v2',
-  $comment: 'Authoring structure only. Runtime validation also checks exact layer counts, UTF-16 title length, occupancy, activation/track map bounds, channel compatibility, references, link topology and byte limits. Playable and runtime-support gates are separate.',
+  $comment: 'Authoring structure only. Runtime validation also checks the total-cell budget, exact layer counts, UTF-16 title length, occupancy, activation/track map bounds, channel compatibility, references, link topology and byte limits. Playable and runtime-support gates are separate.',
   ...object({ schemaVersion: { const: 2 }, rulesVersion: { const: RULES_VERSION }, assetPackId: { enum: ASSET_PACKS }, title: { type: 'string', maxLength: 80 },
-    dimensions: object({ width: int(16, 128), height: int(12, 64), tileSize: { const: 32 } }), terrain: layer(TERRAIN_KINDS), decorations: object({ back: layer(DECORATION_KINDS), front: layer(DECORATION_KINDS) }),
+    dimensions: object({ width: int(V2_LIMITS.minWidth, V2_LIMITS.maxWidth), height: int(V2_LIMITS.minHeight, V2_LIMITS.maxHeight), tileSize: { const: 32 } }), terrain: layer(TERRAIN_KINDS), decorations: object({ back: layer(DECORATION_KINDS), front: layer(DECORATION_KINDS) }),
     channels: { type: 'array', maxItems: V2_LIMITS.channels, items: { oneOf: Object.entries(CHANNELS).map(([source, definition]) => object({ id, source: { const: source }, fallback: { const: definition.fallback } })) } },
     entities: { type: 'array', maxItems: V2_LIMITS.entities, items: { oneOf: entities } },
     links: { type: 'array', maxItems: V2_LIMITS.links, items: object({ id, from: id, output: { type: 'string', maxLength: 32 }, to: id, input: { type: 'string', maxLength: 32 } }) },

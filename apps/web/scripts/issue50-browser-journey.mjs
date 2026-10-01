@@ -49,7 +49,7 @@ async function register(name) {
 }
 async function signIn(page, client) {
   await page.goto(config.webOrigin)
-  await page.getByLabel('Email address').fill(client.email)
+  await page.getByLabel('Username or email').fill(client.email)
   await page.locator('input[name="password"]').fill(client.password)
   await page.getByRole('button', { name: /Sign in/ }).click()
   try { await page.getByRole('button', { name: /Create stage/ }).waitFor({ timeout: 10000 }) }
@@ -65,7 +65,7 @@ async function rejectBlockedRuntime(browser, client) {
     await signIn(page, client)
     await page.getByLabel('Name a new stage').fill('Blocked runtime fixture')
     await page.getByRole('button', { name: /Create stage/ }).click()
-    await page.getByRole('button', { name: 'Save to database' }).waitFor()
+    await page.getByRole('button', { name: 'Save draft' }).waitFor()
     await page.getByLabel('Import level JSON').setInputFiles(join(root, 'docs/evidence/2026-09-08-editor/authored-map.v2.json'))
     await page.getByText('Imported as an editable V2 document.').waitFor()
     await page.getByRole('button', { name: 'Play here' }).click()
@@ -93,7 +93,7 @@ async function journey(browserType, name) {
     const createdResponse = authorPage.waitForResponse(response => response.url().endsWith('/api/v1/drafts') && response.request().method() === 'POST')
     await authorPage.getByRole('button', { name: /Create stage/ }).click()
     const draft = await (await createdResponse).json()
-    await authorPage.getByRole('button', { name: 'Save to database' }).waitFor()
+    await authorPage.getByRole('button', { name: 'Save draft' }).waitFor()
 
     // Import a known playable map through the editor, then make a visible component edit.
     await authorPage.getByLabel('Import level JSON').setInputFiles(join(root, 'docs/evidence/2026-09-08-editor/authored-map.v2.json'))
@@ -105,10 +105,10 @@ async function journey(browserType, name) {
     await authorPage.getByPlaceholder('Search palette…').fill('')
     await authorPage.getByLabel('Map columns').fill('34')
     await authorPage.getByRole('button', { name: 'Preview size' }).click()
-    await authorPage.getByText('Proposed boundary: 34 × 18 cells.').waitFor()
+    await authorPage.locator('.resize-analysis').getByText(/^Proposed boundary:.*34 × 18 cells\.$/).waitFor()
     await authorPage.getByRole('button', { name: 'Apply resize' }).click()
     await authorPage.getByText('Current map: 34 × 18.').waitFor()
-    await authorPage.getByRole('button', { name: 'Save to database' }).click()
+    await authorPage.getByRole('button', { name: 'Save draft' }).click()
     await authorPage.getByText('Saved to the local database · revision 2').waitFor()
     const saved = await (await request(author, `/api/v1/drafts/${draft.id}`)).json()
     assert.equal(saved.revision, 2)
@@ -162,7 +162,7 @@ async function journey(browserType, name) {
     await authorPage.getByRole('button', { name: 'Close Publish your stage' }).click()
     await authorPage.getByLabel('Level title').fill(`${name} later draft edit`)
     await authorPage.getByLabel('Level title').press('Tab')
-    await authorPage.getByRole('button', { name: 'Save to database' }).click()
+    await authorPage.getByRole('button', { name: 'Save draft' }).click()
     await authorPage.getByText('Saved to the local database · revision 3').waitFor()
     const detail = await (await request(author, `/api/v1/playtest-sessions/${sessions.sessions[0].id}`)).json()
     assert.equal(detail.currentDraftRevision, 3)

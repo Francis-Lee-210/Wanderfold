@@ -32,7 +32,9 @@ export function GuideSidebar({ topicId, onTopic, onClose }: { topicId: string; o
   }, [])
   const matches = searchTopics(query, category)
   return <aside ref={panel} className="guide-sidebar" aria-label="Contextual guide" onKeyDown={event => {
-    event.stopPropagation()
+    // Let an enclosing modal handle its Tab boundary. Other shortcuts belong
+    // to help, while Escape is captured above before reaching either surface.
+    if (event.key !== 'Tab') event.stopPropagation()
   }}>
     <header><strong>Swaybound · Learn</strong><button type="button" className="guide-close" onClick={onClose} aria-label="Close guide">×</button></header>
     <div className="guide-sidebar-scroll"><label className="guide-search"><span>Search guides</span><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Jump, checkpoint, prism…" /></label>

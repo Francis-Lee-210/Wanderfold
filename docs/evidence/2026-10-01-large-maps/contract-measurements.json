@@ -1,0 +1,44 @@
+{
+  "node": "v24.20.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "samples": 20,
+  "warmups": 5,
+  "result": [
+    {
+      "name": "wide-512x32",
+      "cells": 16384,
+      "canonicalBytes": 361019,
+      "validationP50Ms": 4.596625000000003,
+      "validationP95Ms": 5.365167
+    },
+    {
+      "name": "wide-1024x16",
+      "cells": 16384,
+      "canonicalBytes": 361020,
+      "validationP50Ms": 4.37175000000002,
+      "validationP95Ms": 4.703666999999996
+    },
+    {
+      "name": "tall-16x1024",
+      "cells": 16384,
+      "canonicalBytes": 361020,
+      "validationP50Ms": 4.362209000000007,
+      "validationP95Ms": 4.508042000000046
+    },
+    {
+      "name": "long-1365x12",
+      "cells": 16380,
+      "canonicalBytes": 360932,
+      "validationP50Ms": 4.186666000000002,
+      "validationP95Ms": 4.645916
+    },
+    {
+      "name": "254-long-rails",
+      "cells": 16380,
+      "canonicalBytes": 448694,
+      "validationP50Ms": 6.522416999999905,
+      "validationP95Ms": 6.9524169999999685
+    }
+  ]
+}

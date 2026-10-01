@@ -16,13 +16,13 @@ For first-time setup, start with the [Team Playtest Guide](../../docs/SWAYBOUND_
 
 The application opens account access and the local stage collection. Registration, verification, password recovery, sessions, project creation/listing, revision saves and archive/restore use the real local API. The Canvas workshop retains its palette, inspector, undo/redo, internal clipboard, JSON import/export and browser recovery. The Phone playtest & results panel creates real immutable snapshots of saved revisions, generates QR/PIN access locally, restores tab-scoped access after authenticated confirmation, and displays version-specific client reports. Mobile playtest entry/results are connected. The Community, Author’s desk and Review table use actual local publication APIs; mobile fixed-public-version entry and owner-visible results are also connected. See the [joint local evidence](../../docs/evidence/2026-09-09-publication-api/README.md) for that milestone's checks and limits.
 
-Account access distinguishes public browsing from verified author work. The collection and Community header show the server-reported author or administrator role. A protected request that detects an expired session, account switch, or removed moderator authority immediately rechecks `/api/v1/me`; private Community content is hidden during that check. The API remains the authority for every write and private read. See [issue #49 evidence](../../docs/evidence/2026-09-29-issue49/README.md) for browser and direct-request checks.
+Account access distinguishes public browsing from authenticated author work. Email-bearing accounts verify their address first; username-only accounts can own stages without claiming verified email. The collection and Community header show the server-reported author or administrator role. A protected request that detects an expired session, account switch, or removed moderator authority immediately rechecks `/api/v1/me`; private Community content is hidden during that check. The API remains the authority for every write and private read. See [issue #49 evidence](../../docs/evidence/2026-09-29-issue49/README.md) for browser and direct-request checks.
 
 `EditorModel` provides validated V2 transactions, bounded undo/redo, interpolated brush/line strokes, rectangle/fill/erase, atomic multi-cell placement/movement/deletion, properties, channel bindings, typed signal links, grouped/regional copy/paste and map resizing. `RecoveryStore` provides two local recovery copies through an injected storage adapter; `BrowserDraft` uses an exclusive Web Lock and generation checks to prevent other workshop tabs from silently overwriting a draft. `RemoteDraft` correlates real API acknowledgements through `SaveTracker`, keeps edits made during saves dirty, and preserves conflicting edits. See the [editor engine reference](../../docs/SWAYBOUND_EDITOR_ENGINE.md), [workshop guide](../../docs/SWAYBOUND_WORKSHOP_GUIDE.md) and [account/browser evidence](../../docs/evidence/2026-09-08-account-workshop/README.md).
 
 `VITE_API_ORIGIN` optionally selects another HTTP loopback API origin for isolated local verification; it rejects paths, credentials and remote hosts and defaults to `http://127.0.0.1:3000`. Set it before starting Vite.
 
-Use `http://127.0.0.1:5173/` consistently; `localhost` is a different origin. Account drafts have separate owner/project recovery keys. Normal entry no longer opens an anonymous editor. Previous browser drafts remain under their original keys: signed-out users can export the newest valid map (or both damaged raw copies); a verified account must explicitly confirm import. Owner/content-scoped durable request IDs and Web Locks prevent duplicate imports after uncertain responses or simultaneous tabs. Import preserves both original copies. An acknowledged receipt opens the existing account stage on later visits. Recovery and database-save statuses are separate. Unavailable/full storage and cross-tab conflicts remain explicit; JSON export provides a portable copy. Database save does not imply a completed mobile playtest.
+Use `http://127.0.0.1:5173/` consistently; `localhost` is a different origin. Account drafts have separate owner/project recovery keys. Normal entry no longer opens an anonymous editor. Previous browser drafts remain under their original keys. Their recovery card is shown only in the signed-in collection, where an authenticated account can export the newest valid map (or both damaged raw copies) and must explicitly confirm import. Owner/content-scoped durable request IDs and Web Locks prevent duplicate imports after uncertain responses or simultaneous tabs. Import preserves both original copies. An acknowledged receipt opens the existing account stage on later visits. Recovery and database-save statuses are separate. Unavailable/full storage and cross-tab conflicts remain explicit; JSON export provides a portable copy. Database save does not imply a completed mobile playtest.
 
 The shared Paper Theatre pack supplies current authoring and runtime visuals. Its final dynamic/performance acceptance remains open. Runtime collision remains independent of these drawings.
 
@@ -65,7 +65,7 @@ self-reported ticks rather than automatic completion or save claims.
 Inside the existing desktop playtest modal, `pauseForGuide` cancels an
 unconfirmed station, pauses and releases held/equivalent input. Closing help
 keeps the run paused until the author explicitly chooses Resume. The guide is
-an aside inside that modal, not a second modal. Future sensor panels can call
+an aside inside that modal, not a second modal. Sensor responder panels call
 `openGuide(topicForComponent(entity.kind))` through an `onHelp` callback; they
 must keep this pause boundary rather than opening their own navigation surface.
 
@@ -93,14 +93,19 @@ document. Closing the player retains the draft, selection and undo history;
 opening it again copies the latest changes.
 
 Use A/D or Left/Right to move, Space to jump, R to restart, Escape to pause and
-E to focus **Author sensor controls**. W/Up do not jump. This one panel
-offers used stationary sensor channels as explicit equivalent values or pulses
-while the stage keeps running, plus **Stop all sensor input**. Nearby gold
-Marked shores identify the responding mechanisms. The optional **Pause & inspect
-one mechanism** disclosure opens an isolated preview with cancellation and
-**Keep result & play**; only ready results can be kept. It starts collapsed and
-is separate from the ordinary live-input path. Leaving the browser pauses the run, clears held input and
-discards an unconfirmed station. Completion shows attempts, deaths and time
+E to focus **Sensor controls**. W/Up do not jump. A slider, compass choice,
+held tilt direction or pulse starts equivalent input on first operation. The
+panel lists all same-source responders, authored reach, required action and
+runtime feedback. Track position and signed wind input strength are distinct
+from hold/calibration completion; bridges report availability after actual
+materialization. Per-source Stop and Stop all release input, including aboard
+tilt, without a later held-key release restarting it.
+
+The collapsed **Advanced tools → Inspect mechanism** opens an optional isolated
+preview with cancellation and **Keep result & play**. Other responders are
+explicitly outside that preview. Contextual Help cancels unconfirmed inspection,
+pauses, clears held input and requires explicit Resume after closing. Leaving
+the browser pauses the run and releases input as well. Completion shows attempts, deaths and time
 inside the player. Desktop runs do not save account revisions, publish levels,
 or send mobile playtest reports. Sensor controls are equivalent inputs;
 physical sensor operation still requires a phone. These author controls remain
@@ -206,6 +211,14 @@ and read world state without owning collision. See the [editable art source and
 regeneration guide](../../art/paper-theatre/README.md). `npm run check:art` at the
 root detects drift between the master, exported SVGs and client constants.
 
+## Account access and management
+
+The signed-out page focuses on sign-in and registration; it no longer displays the historical browser-draft recovery card or the public Community link. Existing Community routes/navigation and signed-in recovery remain available.
+
+Choose **Username**, **Email**, or **Username + email** when registering. Sign in with **Username or email** and a password. Email-bearing registrations verify the supplied email before first sign-in. A username-only account can start authoring immediately, has no public email/verified-email badge, and can later add a recovery address. Usernames contain 3–30 letters/numbers/dots/hyphens/underscores, start with a letter or number, and are case-insensitive.
+
+The collection's **Account settings** link opens `/account`. Add/change a username or email, or change the password, using the current password. A new email stays pending until confirmed from Local Inbox; its link lasts one hour. The original login works meanwhile, and confirmation signs sessions out before the new email is used. The account ID and owned stages are retained. Changing password keeps this session and revokes other sessions. **Forgot password?** accepts an email only; recovery is available after that real email has been verified.
+
 ## Local community
 
 Use **Publish** on a saved account draft to choose a public byline and submit a
@@ -230,3 +243,84 @@ The palette's **Theme** selector offers Alpine wet rock and snow for ordinary ho
 The curated alpine palette supplies rock material, stone slabs, slopes, folding/prism bridges, crumbling ledges and lights alongside spawn/checkpoint/goal markers. It does not generate mountains or offer vertical alpine hazards/climbing components. Legacy storm/cliff themes and their entities remain importable and editable, with shared Dart behavior and bounded fallback artwork. Official mountain composition and camp/sunrise scenes are absent from the palette/templates; mountain masters are excluded from the Web asset export. See the scope amendment in [ADR 0004](../../docs/adr/0004-alpine-ascent-and-reusable-themes.md).
 
 The published-map/API support gate is unchanged. Local theme support does not promise remote publication or mobile snapshot support through an unverified service. See [Alpine playtest handoff](../../docs/ALPINE_PLAYTEST.md).
+
+## Saved Versions
+
+**Save draft** writes the mutable account Working Draft. **Saved Versions** opens
+named checkpoint history; **Save version** requires a clean saved revision and
+accepts incomplete structurally valid V2 maps. Names are limited to 80 characters
+and optional notes to 1,000. Each history row shows the capture time, source
+revision and a tile thumbnail derived from the fixed hash-checked document.
+Selecting it opens the existing pan/zoom preview. **Play here** copies that fixed
+version into the existing desktop runtime and still requires playable validation.
+
+**Restore to draft…** requires explicit confirmation. With unsaved edits,
+**Save backup version, then restore** saves the current edits and captures a
+named backup before restoration; **Discard unsaved edits and restore** explicitly
+replaces them. Cancellation changes nothing. A storage conflict or failed recovery
+flush blocks restoration: close the panel, export JSON and resolve the recovery
+problem. Every previous Saved Version remains available. Phone playtest results
+and Approved Versions continue to refer to their original Level Snapshots.
+
+After a lost response, retry the original request. A restore retry acknowledges
+the original write; the UI reads the current draft again and only replaces the
+editor if revision and content still match. A later database edit or browser
+storage conflict leaves the open editor and recovery intact. Pending request IDs
+are scoped to the account and draft in tab storage. Unavailable storage produces
+an explicit warning, and account changes invalidate late responses.
+
+**Duplicate level** in the editor creates an independent project from the open
+map. The same action in Saved Versions copies that exact fixed V1 or V2 document,
+including incomplete V2 content, without copying publication or playtest identity.
+The current editor stays open and the copy appears in My stages.
+
+The [Saved Versions protocol](../../docs/SWAYBOUND_SAVED_VERSIONS.md) contains the
+API contract and database/browser acceptance checklist. New Web regression suites
+are under `src/versions/`; no runtime or test dependency was added.
+
+## Large map resource budget
+
+Map size accepts at least 16 × 12 cells, up to 16,384 total cells and 512 KiB
+of canonical JSON. Width and height share that budget; the inspector updates
+the permitted maximum for each axis when the other changes. Fit map shows the
+whole document, including long and tall maps. At less than 12.5% zoom a cached
+structural overview replaces detailed artwork; zoom in to inspect individual
+mechanisms. The V2 dense format, canonical hashes and fixed snapshot identities
+are preserved. See [ADR 0006](../../docs/adr/0006-bound-authoring-by-resource-budget.md).
+
+After building contracts and the desktop runtime, exercise capacity with:
+
+```bash
+node packages/contracts/scripts/measure-large-maps.mjs
+node apps/web/desktop-runtime/large-map-smoke.mjs
+```
+
+Run these commands from the repository root using the pinned Node toolchain.
+The compiled-runtime check completes a route at the far map edge for each
+extreme aspect ratio and a room with 254 long moving-platform tracks.
+
+
+## Staged map boundaries
+
+Map size can add space on any side, fit all painted/structural content with a
+margin, or accept an exact origin and width/height. **Edit map boundary** adds
+eight grid-snapped pointer handles; focus a handle for arrows (one tile),
+Shift + arrows (ten tiles), or Escape to cancel. The proposal keeps the current
+map, camera and selection until **Apply resize**. Structural loss blocks Apply;
+paint loss shows separate terrain/back/front counts and requires confirmation.
+A successful resize translates all geometry and uses one undo/redo transaction.
+The V2 format and existing immutable snapshots remain unchanged. See the
+[workshop guide](../../docs/SWAYBOUND_WORKSHOP_GUIDE.md#build-and-edit) and
+[engine details](../../docs/SWAYBOUND_EDITOR_ENGINE.md#map-boundary-windows).
+
+## Direct sensor controls acceptance
+
+After contracts and the shared Dart desktop runtime are built, run
+`node apps/web/scripts/sensor-controls-browser-check.mjs`. It starts a strict
+loopback Vite on 5193 and intercepts an owner-bound API fixture at 3008; no API
+listener, real account, mail or database record is created. Chromium/WebKit
+exercise compass, tilt, pulse and aboard transport against the actual compiled
+Dart bridge. Lifecycle edges include explicit synthetic pointercancel/window
+blur and boarding key events; raw evidence identifies those boundaries.
+This establishes equivalent browser controls, not physical phone sensing.
+See [sensor-control and combined regression evidence](../../docs/evidence/2026-10-01-sensor-controls/README.md).

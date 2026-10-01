@@ -123,10 +123,10 @@ async function closePlayer() {
 
 async function keepCompass() {
   await openPlayer(COMPASS_TITLE)
-  const panel = requireValue(dialog().querySelector<HTMLElement>('[aria-label="Author sensor controls"]'), 'The author sensor panel is missing.')
+  const panel = requireValue(dialog().querySelector<HTMLElement>('[aria-label="Sensor controls"]'), 'The author sensor panel is missing.')
   key(canvas(), 'KeyE', true); key(canvas(), 'KeyE', false)
   assert(document.activeElement === panel && runStatus().startsWith('Playing'), 'E should focus live sensor controls without pausing the stage.')
-  const previewButton = () => [...panel.querySelectorAll<HTMLButtonElement>('button')].find(node => node.textContent?.startsWith('Preview Compass bridge'))
+  const previewButton = () => [...panel.querySelectorAll<HTMLButtonElement>('button')].find(node => node.textContent?.startsWith('Inspect Compass bridge'))
   await until(() => !!previewButton(), 'compass activation on the static shore')
   const optional = requireValue(panel.querySelector<HTMLDetailsElement>('details'), 'The optional preview disclosure is missing.')
   assert(!optional.open, 'Isolated previews should start collapsed.')
@@ -134,7 +134,7 @@ async function keepCompass() {
   requireValue(previewButton(), 'Compass preview entry is missing.').click()
   await until(() => !!dialog().querySelector('.desktop-playtest-station'), 'compass station opening')
   assert(button('Keep result & play', dialog()).disabled, 'The unsolved compass unexpectedly allows confirmation.')
-  button('N', dialog()).click()
+  button('North', dialog()).click()
   await until(() => !button('Keep result & play', dialog()).disabled, 'north alignment and one-second hold', 8000)
   assert(dialog().querySelector('.desktop-playtest-station-progress')?.textContent === 'Ready to keep', 'The compass did not report a solved preview.')
   button('Keep result & play', dialog()).click()

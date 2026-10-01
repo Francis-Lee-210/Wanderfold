@@ -3,6 +3,7 @@ import { clearPlaytestAccess, retainPlaytestOwner } from './playtests/access-vau
 import './account/account.css'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AuthGate } from './account/AuthGate'
+import { AccountSettings } from './account/AccountSettings'
 import { ProjectLibrary } from './projects/ProjectLibrary'
 import { ProjectEditor } from './projects/ProjectEditor'
 import { ACCESS_CHANGED_EVENT, errorMessage, localApi } from './projects/api'
@@ -27,11 +28,14 @@ function WorkshopApp() {
   const markSession = useCallback((confirmed: boolean) => { sessionConfirmed.current = confirmed; setSessionValid(confirmed) }, [])
   const [entry, setEntry] = useState(() => {
     const params = new URLSearchParams(location.search)
-    return { token: location.pathname === '/reset-password' ? params.get('token') : null, error: params.get('error'), verified: params.has('verified') }
+    return { token: location.pathname === '/reset-password' ? params.get('token') : null, error: params.get('error'), verified: params.has('verified'), emailLinkReturned: params.get('accountEmail') === 'verified' }
   })
   const showView = useCallback((next: AppView) => { viewRef.current = next; setView(next) }, [])
   const navigate = useCallback((next: AppView, replace = false) => {
-    const index = replace ? historyIndex.current : historyIndex.current + 1
+    navigationGeneration.current++
+    setNavigationBusy(false)
+    const currentIndex = typeof history.state?.swayboundIndex === 'number' ? history.state.swayboundIndex as number : historyIndex.current
+    const index = replace ? currentIndex : currentIndex + 1
     const state = { ...(history.state && typeof history.state === 'object' ? history.state : {}), swayboundApp: true, swayboundIndex: index }
     history[replace ? 'replaceState' : 'pushState'](state, '', appPathForView(next))
     historyIndex.current = index
@@ -56,7 +60,7 @@ function WorkshopApp() {
         if (ticket !== generation.current) return
         const current = viewRef.current
         if (current.type === 'project' && current.record) navigate(appViewFromPath('/', current.key + 1), true)
-        else if (!(current.type === 'project' && !current.record)) showView({ type: 'library', key: current.key + 1 })
+        else if (current.type !== 'project') showView({ ...current, key: current.key + 1 })
       }
       knownAccount.current = next; setAccount(next); markSession(true); setError('')
     } catch (failure) { if (ticket === generation.current) { setError(errorMessage(failure)); markSession(false); setAccount(current => current === undefined ? null : current) } }
@@ -76,40 +80,35 @@ function WorkshopApp() {
     return () => { invalidate(); window.removeEventListener('focus', refresh); window.removeEventListener(ACCESS_CHANGED_EVENT, accessChanged); clearInterval(interval); channel?.close() }
   }, [markSession, refreshAccount])
   useEffect(() => {
-    let inFlight = false
     const pop = (event: PopStateEvent) => {
+      // Returning to the still-mounted editor also cancels older leave attempts.
+      const ticket = ++navigationGeneration.current
       const previous = viewRef.current
       const next = appViewFromPath(location.pathname, previous.key + 1)
+      const targetIndex = typeof event.state?.swayboundIndex === 'number' ? event.state.swayboundIndex as number : null
       const same = previous.type === next.type && (previous.type !== 'project' || next.type === 'project' && previous.id === next.id)
-      if (same) { historyIndex.current = typeof event.state?.swayboundIndex === 'number' ? event.state.swayboundIndex : historyIndex.current; return }
-      if (inFlight) {
-        const index = historyIndex.current + 1
-        history.pushState({ swayboundApp: true, swayboundIndex: index }, '', appPathForView(previous))
-        historyIndex.current = index
-        return
-      }
-      inFlight = true; setNavigationBusy(true)
-      const targetIndex = typeof event.state?.swayboundIndex === 'number' ? event.state.swayboundIndex : Math.max(0, historyIndex.current - 1)
-      const ticket = ++navigationGeneration.current
+      if (same) { historyIndex.current = targetIndex ?? historyIndex.current; setNavigationBusy(false); return }
+      setNavigationBusy(true)
       void (async () => {
-        const canLeave = !leaveGuardRef.current || await leaveGuardRef.current()
-        if (ticket !== navigationGeneration.current) { inFlight = false; setNavigationBusy(false); return }
+        let canLeave = false
+        try { canLeave = !leaveGuardRef.current || await leaveGuardRef.current() } catch { /* Failed recovery keeps the editor open. */ }
+        if (ticket !== navigationGeneration.current) return
         if (!canLeave) {
           setError('The latest changes could not be saved to browser recovery. Export JSON, then try navigation again.')
-          const index = historyIndex.current + 1
-          history.pushState({ swayboundApp: true, swayboundIndex: index }, '', appPathForView(previous))
-          historyIndex.current = index
+          // Keep existing Back/Forward entries when this history belongs to the app.
+          if (targetIndex !== null && targetIndex !== historyIndex.current) history.go(historyIndex.current - targetIndex)
+          else navigate(previous, true)
         } else {
-          historyIndex.current = targetIndex
+          historyIndex.current = targetIndex ?? historyIndex.current
           showView(next)
           setError('')
         }
-        inFlight = false; setNavigationBusy(false)
+        setNavigationBusy(false)
       })()
     }
     window.addEventListener('popstate', pop)
-    return () => window.removeEventListener('popstate', pop)
-  }, [leaveGuardRef, showView])
+    return () => { navigationGeneration.current++; window.removeEventListener('popstate', pop) }
+  }, [navigate, showView])
   useEffect(() => {
     if (view.type !== 'project' || view.record || !account || !sessionValid) return
     let active = true
@@ -125,20 +124,28 @@ function WorkshopApp() {
   }, [account, sessionValid, view, projectLoadAttempt, showView])
   function changed() { if (typeof BroadcastChannel !== 'undefined') { const channel = new BroadcastChannel('swaybound-session'); channel.postMessage('changed'); channel.close() } }
   const open = (record: ServerDraft) => {
-    if (!sessionConfirmed.current || !account || account.id !== knownAccount.current?.id) return false
-    navigate({ type: 'project', id: record.id, record, key: viewRef.current.key + 1 })
+    if (!sessionConfirmed.current || !account || account.id !== knownAccount.current?.id || viewRef.current.key !== view.key) return false
+    const current = viewRef.current
+    navigate({ type: 'project', id: record.id, record, key: current.key + 1 }, current.type === 'project' && current.id === record.id)
     return true
   }
-  const back = () => {
-    if (history.state?.swayboundApp && historyIndex.current > 0) history.back()
+  const back = (discardRecovery = false) => {
+    if (viewRef.current.key !== view.key) return
+    // This explicit choice applies to this transition only; future popstate
+    // navigation still runs the editor's recovery guard.
+    if (discardRecovery) { navigate({ type: 'library', key: viewRef.current.key + 1 }); setError('') }
+    else if (history.state?.swayboundApp && historyIndex.current > 0) history.back()
     else navigate({ type: 'library', key: viewRef.current.key + 1 })
   }
-  const checkConnection = () => {
-    if (viewRef.current.type === 'project' && !viewRef.current.record) setProjectLoadAttempt(value => value + 1)
-    else void refreshAccount()
+  const checkConnection = async () => {
+    const requested = viewRef.current
+    await refreshAccount()
+    if (sessionConfirmed.current && requested.type === 'project' && !requested.record && viewRef.current.key === requested.key) setProjectLoadAttempt(value => value + 1)
   }
+  async function signOut() { await localApi.auth('sign-out', {}); clearPlaytestAccess(); changed(); await refreshAccount() }
+  async function identityChanged() { changed(); await refreshAccount() }
   const currentProjectId = view.type === 'project' ? view.id : null
-  return <>{view.type === 'library' && <nav className="learn-public-entry" aria-label="Learning navigation"><a href="/learn">Learn · editor, gameplay and mechanisms ↗</a></nav>}{error && <div className="session-error" role="alert">{error}<button onClick={checkConnection}>Check connection / session</button></div>}{account === undefined ? <main className="opening-workshop" role="status">Opening your local workshop…</main> : currentProjectId && account && view.type === 'project' && view.record ? <ProjectEditor key={view.key} account={account} record={view.record} leaveGuardRef={leaveGuardRef} sessionValid={sessionValid} onOpen={open} onBack={back} /> : currentProjectId && account && view.type === 'project' ? <main className="opening-workshop" role="status">{navigationBusy ? 'Saving browser recovery before navigation…' : error ? <><p>This project link could not be opened in this account.</p><button onClick={back}>My stages</button></> : 'Opening this Working Draft…'}</main> : account && !entry.token ? <><ProjectLibrary key={`${account.id}-${view.key}`} account={account} accessAvailable={sessionValid} onOpen={open} onSignOut={async () => { await localApi.auth('sign-out', {}); clearPlaytestAccess(); changed(); await refreshAccount() }} />{!sessionValid && <p className="opening-workshop" role="status">Checking account access…</p>}</> : <>{entry.error && <p className="session-error" role="alert">{entry.error}. Request a new verification or recovery link below.</p>}{entry.verified && !entry.error && <p className="verification-banner" role="status">Verification link returned. Sign in to let the server confirm your email and session.</p>}<AuthGate resetToken={entry.token} onResetComplete={async () => { changed(); await refreshAccount(); setEntry(current => ({ ...current, token: null })) }} onAuthenticated={async () => { changed(); await refreshAccount() }} /></>}</>
+  return <>{view.type === 'library' && <nav className="learn-public-entry" aria-label="Learning navigation"><a href="/learn">Learn · editor, gameplay and mechanisms ↗</a></nav>}{error && <div className="session-error" role="alert">{error}<button onClick={() => { void checkConnection() }}>Check connection / session</button></div>}{account === undefined ? <main className="opening-workshop" role="status">Opening your local workshop…</main> : currentProjectId && account && view.type === 'project' && view.record ? <ProjectEditor key={view.key} account={account} record={view.record} leaveGuardRef={leaveGuardRef} sessionValid={sessionValid} onOpen={open} onBack={back} /> : currentProjectId && account && view.type === 'project' ? <main className="opening-workshop" role="status">{navigationBusy ? 'Saving browser recovery before navigation…' : error ? <><p>This project link could not be opened in this account.</p><button onClick={() => back()}>My stages</button></> : 'Opening this Working Draft…'}</main> : account && !entry.token ? <>{view.type === 'account' ? <AccountSettings key={account.id} account={account} accessAvailable={sessionValid} onChanged={identityChanged} onSignOut={signOut} emailLinkReturned={entry.emailLinkReturned} /> : <ProjectLibrary key={`${account.id}-${view.key}`} account={account} accessAvailable={sessionValid} onOpen={open} onSignOut={signOut} />}{!sessionValid && <p className="opening-workshop" role="status">Checking account access…</p>}</> : <>{entry.error && <p className="session-error" role="alert">{entry.error}. Request a new verification or recovery link below.</p>}{(entry.verified || entry.emailLinkReturned) && !entry.error && <p className="verification-banner" role="status">Verification link returned. Sign in to let the server confirm your email and session.</p>}<AuthGate resetToken={entry.token} onResetComplete={async () => { changed(); await refreshAccount(); setEntry(current => ({ ...current, token: null })) }} onAuthenticated={identityChanged} /></>}</>
 }
 
 export default function App() {

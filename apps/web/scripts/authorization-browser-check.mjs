@@ -33,7 +33,7 @@ async function check(name, browserType, origin) {
 
     await page.goto(`${origin}/`)
     await page.getByRole('heading', { name: 'Welcome back.' }).waitFor()
-    assert.ok(await page.getByRole('link', { name: /Browse published stages/ }).isVisible())
+    assert.equal(await page.getByRole('link', { name: /Browse published stages/ }).count(), 0)
     await page.goto(`${origin}/community`)
     await page.getByRole('heading', { name: 'No stages here yet.' }).waitFor()
     assert.equal(await page.getByRole('link', { name: 'Review table' }).count(), 0)

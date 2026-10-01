@@ -1,0 +1,31 @@
+{
+  "baseCommit": "8c0b7076638e830aad0fc244a51037d38efa0f6f",
+  "sourceState": "Verified working-tree implementation; documentation and evidence committed afterwards.",
+  "sourceSha256": {
+    "apps/web/src/desktop-playtest/PlaytestDialog.tsx": "e99df9f2576ce768ebbc8bec97602e1d627c48bb15e6c1b31ad39fd9e63878c2",
+    "apps/web/src/desktop-playtest/SensorControls.tsx": "8ad0af30f5056f3a0e35222635a6029e157448b09f2f2e287ae6f0c154b361e9",
+    "apps/web/src/desktop-playtest/sensor-feedback.ts": "a74a1671f36da9f910b0c37668254b6d758c9683166b688dbd4dd1151e8cd763",
+    "apps/web/src/desktop-playtest/sensor-controls.css": "c177345de64861f5cfbf3779851350c1b8394bf076f94f397db428cf5c67d431",
+    "apps/web/src/desktop-playtest/TransportControls.tsx": "5fd45785ad2e1326e345784154263f0c4430eccff2fed7b8e828bc3ce1f3388c",
+    "apps/web/scripts/sensor-controls-browser-check.mjs": "3ccb83bc7be61668a3d5decc996117207dae046b06edfc31025e9217190e540e",
+    "apps/web/scripts/sensor-fixtures.mjs": "4ace8daaf0f8ff3964b032b94d3e1bcd7166a9dff0e5967a45d6f97aad153837",
+    "apps/web/scripts/learn-browser-check.mjs": "57496f9833cb87ecf581caee0b1825e9069b0679fb4a1a83e045d8548af2e57d",
+    "apps/web/scripts/saved-versions-browser-check.mjs": "e9d3eb3681913e5da04e2d023585a427316774841716a1ce02a306608ea2be8a"
+  },
+  "runtimeSha256": "019d8e1a274566350f70367e5413e231e605b7bd3a794bd10b9efac26732667f",
+  "rootCheck": {
+    "exitCode": 0,
+    "web": 316,
+    "api": 8,
+    "contracts": 58
+  },
+  "apiPostgresIntegration": {
+    "exitCode": 0,
+    "tests": 72
+  },
+  "sensorBrowserMatrix": {
+    "exitCode": 0,
+    "cases": 8
+  },
+  "combinedRegressionBoundary": "Learn, Saved Versions and Issue 50 passed before the final sensor-status layout/text corrections. The dedicated eight-case matrix and root checks above verify those final corrections; Contracts, API and Dart runtime source did not change."
+}

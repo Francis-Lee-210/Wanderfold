@@ -18,8 +18,12 @@ model User {
   sessions      Session[]
   accounts      Account[]
 
+  username     String?
+  emailEnabled Boolean @default(true)
+
   @@unique([email])
   @@map("user")
+  @@unique([username])
 }
 
 model Session {

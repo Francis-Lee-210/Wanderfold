@@ -35,10 +35,28 @@ async function checkBrowser(name, browserType, origin) {
     const apiRequests = []
     const records = new Map([[originalId, original]])
     let activeUser = author
+    let failSessionCheck = false
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } })
     await context.addInitScript(() => {
       window.__copiedProjectLink = ''
       Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async value => { window.__copiedProjectLink = value } } })
+      window.__holdRecovery = false
+      window.__heldRecovery = []
+      window.__failRecovery = false
+      const setItem = Storage.prototype.setItem
+      Storage.prototype.setItem = function (key, value) {
+        if (window.__failRecovery && key.startsWith('swaybound:recovery:')) throw new DOMException('Fixture recovery storage unavailable', 'QuotaExceededError')
+        return setItem.call(this, key, value)
+      }
+      if (navigator.locks) {
+        const request = navigator.locks.request.bind(navigator.locks)
+        navigator.locks.request = (name, ...args) => {
+          if (window.__holdRecovery && name.startsWith('swaybound:recovery:')) {
+            return new Promise((resolve, reject) => window.__heldRecovery.push(() => request(name, ...args).then(resolve, reject)))
+          }
+          return request(name, ...args)
+        }
+      }
     })
     const page = await context.newPage()
     page.on('pageerror', error => errors.push(error.message))
@@ -56,8 +74,12 @@ async function checkBrowser(name, browserType, origin) {
       if (request.method() === 'OPTIONS') return route.fulfill({ status: 204, headers })
       const json = (status, body) => route.fulfill({ status, contentType: 'application/json', headers, body: JSON.stringify(body) })
 
-      if (path === '/api/v1/me') return json(200, activeUser)
+      if (path === '/api/v1/me') {
+        if (failSessionCheck) return route.abort('failed')
+        return activeUser ? json(200, activeUser) : json(401, { code: 'SIGN_IN_REQUIRED', message: 'Sign in to open account projects.' })
+      }
       if (path === '/api/v1/drafts' && request.method() === 'GET') {
+        if (!activeUser) return json(401, { code: 'SIGN_IN_REQUIRED', message: 'Sign in to open account projects.' })
         const drafts = [...records.values()].filter(record => record.owner === activeUser.id).map(summary)
         return json(200, { drafts, nextCursor: null })
       }
@@ -65,7 +87,7 @@ async function checkBrowser(name, browserType, origin) {
       if (draft) {
         const record = records.get(draft[1])
         const owner = request.headers()['x-swaybound-account']
-        if (!record || owner !== activeUser.id || (record.owner && record.owner !== owner)) return json(404, { code: 'DRAFT_NOT_FOUND', message: 'This Working Draft could not be opened in this account.' })
+        if (!record || !activeUser || owner !== activeUser.id || (record.owner && record.owner !== owner)) return json(404, { code: 'DRAFT_NOT_FOUND', message: 'This Working Draft could not be opened in this account.' })
         return json(200, record)
       }
       return json(404, { code: 'NOT_FOUND', message: path })
@@ -95,6 +117,39 @@ async function checkBrowser(name, browserType, origin) {
     await page.getByLabel('Level title').waitFor()
     assert.equal(new URL(page.url()).pathname, `/projects/${originalId}`)
 
+    // Delay the actual BrowserDraft Web Lock, then traverse back to the still
+    // mounted editor before its older navigation continuation can settle.
+    await page.evaluate(() => { window.__holdRecovery = true })
+    await page.getByLabel('Level title').fill('Retained through rapid history')
+    await page.evaluate(() => history.back())
+    await page.waitForFunction(() => window.__heldRecovery.length > 0)
+    await page.evaluate(() => history.forward())
+    await page.waitForFunction(id => location.pathname === '/projects/' + id, originalId)
+    await page.evaluate(async () => {
+      window.__holdRecovery = false
+      await Promise.all(window.__heldRecovery.splice(0).map(release => release()))
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+    })
+    assert.equal(new URL(page.url()).pathname, '/projects/' + originalId)
+    assert.equal(await page.getByLabel('Level title').inputValue(), 'Retained through rapid history')
+
+    failSessionCheck = true
+    await page.goto(origin + '/projects/' + originalId)
+    await page.getByRole('button', { name: 'Check connection / session' }).waitFor()
+    assert.equal(await page.getByLabel('Level title').count(), 0)
+    failSessionCheck = false
+    await page.getByRole('button', { name: 'Check connection / session' }).click()
+    await page.getByLabel('Level title').waitFor()
+    assert.equal(new URL(page.url()).pathname, '/projects/' + originalId)
+
+    activeUser = null
+    const beforeSignedOut = apiRequests.length
+    await page.goto(origin + '/projects/' + originalId)
+    await page.getByRole('heading', { name: 'Welcome back.' }).waitFor()
+    assert.equal(await page.getByLabel('Level title').count(), 0)
+    assert.equal(await page.getByText(original.title, { exact: true }).count(), 0)
+    assert.ok(!apiRequests.slice(beforeSignedOut).includes('GET /api/v1/drafts/' + originalId), 'Signed-out entry must confirm access before requesting the private draft')
+
     activeUser = anotherAuthor
     await page.goto(`${origin}/projects/${originalId}`)
     await page.getByText('This Working Draft could not be opened in this account.').waitFor()
@@ -102,6 +157,30 @@ async function checkBrowser(name, browserType, origin) {
     assert.equal(await page.getByText(original.title, { exact: true }).count(), 0, `${name}: another account must not see the private map title`)
 
     activeUser = author
+    await page.goto(origin)
+    await page.getByRole('button', { name: /Open stage/ }).click()
+    await page.getByLabel('Level title').waitFor()
+    await page.evaluate(() => { window.__failRecovery = true })
+    await page.getByLabel('Level title').fill('Explicit recovery failure')
+    await page.getByRole('button', { name: /^← My stages$/ }).click()
+    await page.getByRole('button', { name: 'Leave without saving browser recovery' }).waitFor()
+    assert.equal(new URL(page.url()).pathname, '/projects/' + originalId)
+    assert.equal(await page.getByLabel('Level title').inputValue(), 'Explicit recovery failure')
+    if (name === 'Chromium') await page.screenshot({ path: evidence + 'guarded-navigation-chromium.png', fullPage: true })
+    await page.getByRole('button', { name: 'Leave without saving browser recovery' }).click()
+    await page.getByRole('button', { name: /Open stage/ }).waitFor()
+    assert.equal(new URL(page.url()).pathname, '/')
+    assert.equal(await page.getByLabel('Level title').count(), 0)
+    // Explicit discard is scoped to that leave; a later ordinary history
+    // traversal must still reject a recovery failure and retain the editor.
+    await page.getByRole('button', { name: /Open stage/ }).click()
+    await page.getByLabel('Level title').waitFor()
+    await page.getByLabel('Level title').fill('Recovery guard remains active')
+    await page.evaluate(() => history.back())
+    await page.getByText(/latest changes could not be saved to browser recovery/i).waitFor()
+    assert.equal(new URL(page.url()).pathname, '/projects/' + originalId)
+    assert.equal(await page.getByLabel('Level title').inputValue(), 'Recovery guard remains active')
+
     await page.goto(`${origin}/projects/${originalId}`)
     await page.getByLabel('Level title').waitFor()
     await page.getByRole('button', { name: 'New sheet' }).click()
@@ -119,7 +198,7 @@ async function checkBrowser(name, browserType, origin) {
     if (name === 'Chromium') await page.screenshot({ path: `${evidence}authoring-checks-with-selection-chromium.png`, fullPage: true })
 
     assert.deepEqual(errors, [], `${name}: uncaught browser errors`)
-    console.log(`${name}: direct project links, copied URL, history, access denial and selected-component authoring checks passed`)
+    console.log(`${name}: direct links, clipboard, history/async recovery, session retry, signed-out/wrong-account denial, explicit leave and retained recovery guard, selected-component authoring checks passed`)
     await context.close()
   } finally {
     await browser.close()

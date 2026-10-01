@@ -1,6 +1,6 @@
 # Swaybound local API
 
-This expanded branch runs Fastify, Better Auth 1.7.3, Prisma 7.10.0 and real PostgreSQL. It implements verified identity/local recovery mail, server-owned multi-map drafts, revision checks, archive/restore, immutable snapshots, temporary PIN/QR-token sessions and idempotent client reports. Web/mobile playtests are connected. Local publication/moderation APIs support fixed approved versions, public profiles, visibility controls and private community reports; the Web author/community/moderation interface is connected. Public-play APIs issue separate seven-day result capabilities and expose owner-only version-correlated results. Mobile fixed-version loading, public gameplay and result delivery are connected; see the [joint local evidence](../../docs/evidence/2026-09-09-publication-api/README.md) for the checks and remaining physical-device limits.
+This expanded branch runs Fastify, Better Auth 1.7.3, Prisma 7.10.0 and real PostgreSQL. It implements username or verified-email identity/local recovery mail, server-owned multi-map drafts, revision checks, archive/restore, immutable snapshots, temporary PIN/QR-token sessions and idempotent client reports. Web/mobile playtests are connected. Local publication/moderation APIs support fixed approved versions, public profiles, visibility controls and private community reports; the Web author/community/moderation interface is connected. Public-play APIs issue separate seven-day result capabilities and expose owner-only version-correlated results. Mobile fixed-version loading, public gameplay and result delivery are connected; see the [joint local evidence](../../docs/evidence/2026-09-09-publication-api/README.md) for the checks and remaining physical-device limits.
 
 For a first-time clone, follow the [Team Playtest Guide](../../docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#3-run-the-full-local-workshop). Publishing this source on GitHub does not expose the API: it still accepts only the configured loopback transport.
 
@@ -32,6 +32,16 @@ API: `http://127.0.0.1:3000`. Local inbox: `http://127.0.0.1:8025`. No SMTP or e
 
 The compiled entry point is `npm run start --workspace @journalocracy/api` after a build. Generate Prisma source before compilation; it is intentionally ignored. Normal API prebuild/pretest/pretypecheck/predev scripts do this and build the shared contracts automatically. Do not run migrations implicitly when the HTTP listener starts.
 
+## Flexible account identity
+
+Registration supports username only, email only, or both. `POST /api/auth/sign-up/identity` accepts `name`, `password`, optional `username` and/or `email`, and optional local `callbackURL`; it returns a neutral acceptance without creating a session. `POST /api/auth/sign-in/identity` accepts `identifier` and `password`. Usernames are case-insensitive, normalized lowercase, 3–30 ASCII letters/numbers/`.`/`_`/`-`, with an alphanumeric first character.
+
+Username-only users can sign in and own drafts immediately. Their public email is `null`, their email verification is false, and they cannot recover by email until adding and verifying a real address. Email-bearing registration requires verification before sign-in. Recovery only sends to verified real addresses and keeps the same neutral public reply for ineligible or unknown addresses.
+
+Authenticated `/api/auth/account/username`, `/account/email` and `/account/password` require the current password and accept the corresponding new login field. Email replacement remains pending until its one-hour single-use captured confirmation is followed; existing login information remains active meanwhile. Confirmation preserves the account ID/drafts and signs all sessions out. Password replacement keeps the current session and revokes other sessions and obsolete reset/email-change requests. See [identity design and migration](../../docs/SWAYBOUND_LOCAL_BACKEND.md#identity-transport-and-local-mail).
+
+Apply `20261001130000_flexible_identity` explicitly to both app and dedicated test databases before starting the updated API. It adds schema/constraints without rewriting account IDs, credentials or draft ownership. Back up first; invalid historical identity rows fail rather than being merged silently. The original email-provider registration and sign-in paths retain their verified-email behavior; sign-in returns a safe status and normal session cookie.
+
 ## Verify
 
 ```sh
@@ -55,13 +65,17 @@ The playtest HTTP smoke additionally creates a snapshot, edits the draft, resolv
 
 ## Routes and source boundaries
 
-- `/api/auth/*`: official Better Auth handler, verification, recovery and sessions. Secrets/cookies are not implemented by custom auth code.
-- `GET /api/v1/me`: authenticated public identity fields and server-configured role, without session tokens.
+- `/api/auth/*`: Better Auth handler plus the scoped identity plugin for username/email registration, login and password-confirmed account changes. Provider password/session/cookie primitives are retained. Generic identity mutations and public session-object reads cannot bypass the safe account contract.
+- `GET /api/v1/me`: authenticated ID/name/role, nullable username/email/pendingEmail and real-email verification status, without session tokens or internal adapter email.
 - `GET /api/v1/drafts?state=active|archived&limit=20&cursor=...`: owner-only metadata list, maximum 50 per page.
 - `POST /api/v1/drafts`: `{requestId: UUID, document}`; duplicate identical first-create retries return the same map. Reusing a request ID for different/edited content returns conflict.
 - `GET /api/v1/drafts/:id`: owner's complete stored authoring document.
 - `PUT /api/v1/drafts/:id`: `{expectedRevision, document}`; transactionally compares and increments revision.
 - `PATCH /api/v1/drafts/:id/archive`: `{expectedRevision, archived}`; reversible archive or restore with revision checks.
+- `GET /api/v1/drafts/:id/saved-versions?limit=10&cursor=...`: active owner draft's named version metadata, maximum 20 per page.
+- `POST /api/v1/drafts/:id/saved-versions`: `{requestId, expectedRevision, name, notes}` captures the exact stored revision, including incomplete V2 authoring data.
+- `GET /api/v1/drafts/:id/saved-versions/:versionId`: fixed authoring document with its content hash and version metadata.
+- `POST /api/v1/drafts/:id/saved-versions/:versionId/restore`: `{requestId, expectedRevision}` advances the draft atomically; repeated identical requests return the original acknowledgement without restoring again.
 - `POST /api/v1/playtest-sessions`: `{draftId, expectedRevision, requestId}`; creates an immutable saved snapshot/session, replaces only that map's prior session, returns raw access credentials once.
 - `GET /api/v1/drafts/:id/playtest-sessions?cursor=...`: owner-only session history, 20 per page.
 - `GET /api/v1/playtest-sessions/:id`: owner-only state, exact snapshot metadata, current draft revision and bounded client reports.
@@ -84,3 +98,18 @@ snapshot/rules/input-source checks with temporary playtests. Public and temporar
 credentials are not interchangeable. See the public-play section of the
 [publication protocol](../../docs/SWAYBOUND_PUBLICATIONS.md) for expiry,
 visibility, limits and precise receipt semantics.
+
+`versions/` owns named Saved Versions and immutable restore receipts, independently
+of playable snapshots. Apply the Saved Versions migration before starting this
+API; startup checks both tables. See [Saved Versions protocol](../../docs/SWAYBOUND_SAVED_VERSIONS.md)
+for exact retry/reconciliation, ownership, recovery and verification rules.
+
+## Authoring map capacity
+
+Ordinary V2 draft and fixed-snapshot validation shares the contracts resource
+budget: minimum 16 × 12, maximum 16,384 cells, maximum 524,288 canonical UTF-8
+bytes. Counts for entities/channels/links/tracks remain bounded as before. The
+2 MiB HTTP body limit is a transport ceiling, not an expanded document allowance.
+`test/integration/large-maps.test.ts` checks four extreme aspect ratios through
+HTTP, persistence, later revision edits and fixed playtest resolution; invalid
+updates must leave the stored revision and content hash unchanged.

@@ -1,0 +1,180 @@
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { canonicalJson, upgradeV1ToV2 } from '@journalocracy/contracts'
+import { useModalDialog } from '../dialog/use-modal-dialog'
+import { DesktopPlaytest } from '../desktop-playtest'
+import { MapPreview } from '../community/ui'
+import { ACCESS_CHANGED_EVENT, errorMessage, localApi, RequestError } from '../projects/api'
+import type { ServerDraft } from '../projects/api'
+import type { RemoteDraft, SyncState } from '../projects/remote-draft'
+import { SavedVersionsApi } from './api'
+import type { SavedVersion, SavedVersionSummary } from './api'
+import { VersionAttempts, versionTabStorage } from './attempts'
+import { TileThumbnail } from './TileThumbnail'
+import { HelpButton } from '../learn/HelpButton'
+import { GuideSidebar } from '../learn/GuideSidebar'
+import '../community/community.css'
+import './saved-versions.css'
+
+export function SavedVersionsPanel({ remote, sync, sessionValid, onClose, onRestored, returnFocus }: { remote: RemoteDraft; sync: SyncState; sessionValid: boolean; onClose: () => void; onRestored: (draft: ServerDraft) => void; returnFocus: () => HTMLElement | null }) {
+  const [api] = useState(() => new SavedVersionsApi(localApi.forAccount(remote.owner)))
+  const [attempts] = useState(() => new VersionAttempts(remote.owner, remote.id, versionTabStorage()))
+  const [items, setItems] = useState<SavedVersionSummary[]>([])
+  const [documents, setDocuments] = useState<Record<string, SavedVersion>>({})
+  const [selected, setSelected] = useState<SavedVersion | null>(null)
+  const [cursor, setCursor] = useState<string | null>(null)
+  const [loaded, setLoaded] = useState(false)
+  const [name, setName] = useState(attempts.value?.kind === 'capture' ? attempts.value.input.name : '')
+  const [notes, setNotes] = useState(attempts.value?.kind === 'capture' ? attempts.value.input.notes : '')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [notice, setNotice] = useState('')
+  const [confirm, setConfirm] = useState(false)
+  const [accessLost, setAccessLost] = useState(false)
+  const [help, setHelp] = useState<string | null>(null)
+  const alive = useRef(false); const enabled = useRef(sessionValid); const generation = useRef(0); const running = useRef(false)
+  // Once invalidated, this panel must be reopened even if /me later succeeds.
+  if (!sessionValid && !accessLost) setAccessLost(true)
+  useLayoutEffect(() => {
+    enabled.current = sessionValid && !accessLost
+    if (!enabled.current) { generation.current++; running.current = false }
+  }, [sessionValid, accessLost])
+  const invalidateLifetime = () => { generation.current++; running.current = false }
+  const valid = (ticket: number) => alive.current && enabled.current && ticket === generation.current
+  const modal = useModalDialog(onClose, busy && !accessLost, true, returnFocus)
+
+  async function run(work: (current: () => boolean) => Promise<void>) {
+    if (running.current || !alive.current || !enabled.current) return
+    running.current = true
+    const ticket = generation.current
+    setBusy(true); setError(''); setNotice('')
+    try { await work(() => valid(ticket)) }
+    catch (failure) { if (valid(ticket)) setError(errorMessage(failure)) }
+    finally { if (ticket === generation.current) running.current = false; if (valid(ticket)) setBusy(false) }
+  }
+  async function load(current: () => boolean, next?: string) {
+    const page = await api.list(remote.id, next)
+    // At most ten bounded authoring documents per page. Thumbnails are derived
+    // from these hash-checked fixed documents and cached for preview/play.
+    const fixed = await Promise.all(page.versions.map(row => api.get(remote.id, row.id)))
+    if (!current()) return
+    setItems(previous => next ? [...previous, ...page.versions.filter(row => !previous.some(item => item.id === row.id))] : page.versions)
+    setDocuments(previous => ({ ...previous, ...Object.fromEntries(fixed.map(row => [row.id, row])) }))
+    setCursor(page.nextCursor); setLoaded(true)
+    if (attempts.value && attempts.value.kind !== 'capture') {
+      const versionId = attempts.value.versionId
+      const saved = fixed.find(row => row.id === versionId) ?? await api.get(remote.id, versionId)
+      if (current()) { setSelected(saved); setConfirm(attempts.value?.kind === 'restore') }
+    }
+  }
+  useEffect(() => {
+    alive.current = true
+    const invalidate = () => { enabled.current = false; generation.current++; running.current = false; setAccessLost(true); setBusy(false); setError('The account session changed. Return to account access before continuing.') }
+    window.addEventListener(ACCESS_CHANGED_EVENT, invalidate)
+    void run(current => load(current))
+    return () => { alive.current = false; invalidateLifetime(); window.removeEventListener(ACCESS_CHANGED_EVENT, invalidate) }
+    // One mounted owner/project lifetime; changing it requires a new panel.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  const pending = attempts.value
+  const blocked = !sessionValid || accessLost || busy || !loaded
+  const recovery = remote.draft.getSnapshot()
+  const mayCapture = !blocked && (pending?.kind === 'capture' || (!pending && !sync.dirty && sync.kind === 'ready' && recovery.kind !== 'conflict' && name.trim().length > 0))
+
+  function capture() {
+    if (!mayCapture) return
+    void run(async current => {
+      const attempt = attempts.keep({ kind: 'capture', input: { requestId: crypto.randomUUID(), expectedRevision: remote.getSnapshot().revision, name: name.trim(), notes: notes.trim() } })
+      if (attempt.kind !== 'capture') throw new Error('Resolve the pending request first.')
+      let saved: SavedVersion
+      try { saved = await api.capture(remote.id, attempt.input) }
+      catch (failure) {
+        if (current() && failure instanceof RequestError && failure.status >= 400 && failure.status < 500 && failure.status !== 429) {
+          attempts.clear()
+          if (failure.status === 404 || failure.code === 'DRAFT_CONFLICT') remote.requireReload('The saved map changed. Your editor is preserved; reload the current database revision before capturing a version.')
+        }
+        throw failure
+      }
+      if (!current()) return
+      attempts.clear(); setSelected(saved); setDocuments(previous => ({ ...previous, [saved.id]: saved })); setName(''); setNotes('')
+      await load(current)
+      if (current()) setNotice(`Saved “${saved.name}” from revision ${saved.sourceRevision}. Later edits cannot change it.`)
+    })
+  }
+  async function restore(current: () => boolean, saveFirst: boolean) {
+    if (!selected) return
+    if (!await remote.draft.flush() || remote.draft.getSnapshot().kind === 'conflict') throw new Error('Browser recovery could not safely preserve your edits. Keep editing, export JSON, and resolve the storage conflict before restoring.')
+    if (!current()) return
+    if (saveFirst) {
+      await remote.save()
+      if (!current()) return
+      if (remote.getSnapshot().dirty || remote.getSnapshot().kind !== 'ready') throw new Error('The Working Draft was not saved. Your edits remain open; resolve the save error before restoring.')
+      // A mutable draft save would be overwritten by restore. Capture a named
+      // backup as well, so choosing preservation really retains those edits.
+      const backupAttempt = attempts.keep({ kind: 'capture', input: { requestId: crypto.randomUUID(), expectedRevision: remote.getSnapshot().revision, name: `Before restoring ${selected.name}`.slice(0, 80), notes: `Preserved the open edits before restoring Saved Version ${selected.id}.` } })
+      if (backupAttempt.kind !== 'capture') throw new Error('Resolve the pending request first.')
+      const backup = await api.capture(remote.id, backupAttempt.input)
+      if (!current()) return
+      attempts.clear()
+      setItems(previous => [backup, ...previous.filter(row => row.id !== backup.id)])
+      setDocuments(previous => ({ ...previous, [backup.id]: backup }))
+    }
+    const state = remote.getSnapshot()
+    if (state.kind !== 'ready' && attempts.value?.kind !== 'restore') throw new Error('Resolve the Working Draft save state before restoring.')
+    const before = canonicalJson(remote.draft.model.getSnapshot().document)
+    const attempt = attempts.keep({ kind: 'restore', versionId: selected.id, input: { requestId: crypto.randomUUID(), expectedRevision: state.revision } })
+    if (attempt.kind !== 'restore' || attempt.versionId !== selected.id) throw new Error('Resolve the pending request first.')
+    let restored: ServerDraft
+    try { restored = await api.restore(remote.id, selected, attempt.input) }
+    catch (failure) {
+      if (current() && failure instanceof RequestError && failure.status >= 400 && failure.status < 500 && failure.status !== 429) {
+        attempts.clear()
+        if ([404, 409].includes(failure.status)) remote.requireReload('The saved map changed. Your editor and recovery are preserved; duplicate or reload before restoring.')
+      }
+      throw failure
+    }
+    if (!current()) return
+    // A restore retry acknowledges its original result. A later save or archive
+    // must never be silently replaced by that older acknowledgement in the UI.
+    const latest = await api.current(remote.id)
+    if (!current()) return
+    if (latest.id !== remote.id || latest.archivedAt || latest.revision !== restored.revision || latest.contentHash !== restored.contentHash) {
+      attempts.clear(); remote.requireReload('The restore completed, then the saved map changed again. Your editor is preserved. Reload the current database version.')
+      throw new Error('The restore was acknowledged, but a newer database revision exists. Your open edits have been kept.')
+    }
+    const unchanged = () => current() && canonicalJson(remote.draft.model.getSnapshot().document) === before
+    if (!unchanged() || !await remote.draft.clearForReload(unchanged)) {
+      remote.requireReload('The server restored the version, but your local edits could not be safely replaced. Export JSON, then reload the database version.')
+      throw new Error('The server restored the version. This editor and its recovery were kept because local storage or the open map changed. Export your edits before reloading.')
+    }
+    if (!current()) return
+    attempts.clear(); onRestored(latest)
+  }
+  function duplicate() {
+    if (!selected || blocked || (pending && pending.kind !== 'duplicate')) return
+    const saved = selected
+    void run(async current => {
+      const attempt = attempts.keep({ kind: 'duplicate', versionId: saved.id, requestId: crypto.randomUUID() })
+      if (attempt.kind !== 'duplicate' || attempt.versionId !== saved.id) throw new Error('Resolve the pending request first.')
+      const copy = await api.duplicate(saved, attempt.requestId)
+      if (!current()) return
+      attempts.clear(); setNotice(`Duplicated “${copy.title || 'Untitled fold'}” as an independent level. Find it in My stages; your editor stays open.`)
+    })
+  }
+  return <div className="community-backdrop"><section className="community-dialog saved-versions-dialog" role="dialog" aria-modal="true" aria-label="Saved Versions" {...modal}>
+    <header><div><p className="eyebrow">WORKING DRAFT · SAVED VERSIONS</p><h2>Saved Versions</h2></div><div><HelpButton topic="save" label="Help: Saved Versions" onOpen={setHelp} /><button disabled={busy && !accessLost} aria-label="Close Saved Versions" onClick={onClose}>Close ×</button></div></header>
+    <p>Name a fixed copy of a saved revision, including an unfinished map. Preview, play, restore or duplicate it later. Phone results and Approved Versions keep their original content.</p>
+    {error && <p role="alert" className="account-error">{error}</p>}{notice && <p role="status">{notice}</p>}
+    {!sessionValid && <p role="alert">Account access changed. Close this panel and check your session.</p>}
+    {attempts.warning && <p className="community-warning">{attempts.warning}</p>}
+    {(recovery.kind === 'conflict' || recovery.kind === 'error') && <p role="alert">Browser recovery needs attention. Export JSON and resolve the storage problem before restoring.</p>}
+    <form onSubmit={event => { event.preventDefault(); capture() }}><fieldset disabled={blocked || !!pending}><legend>Save version</legend><label>Version name<input maxLength={80} required value={name} onChange={event => setName(event.target.value)} /></label><label>Notes (optional)<textarea maxLength={1000} value={notes} onChange={event => setNotes(event.target.value)} /></label></fieldset><p>Working Draft · saved revision {sync.revision}{sync.dirty ? ' · Close this panel and Save draft to include your latest edits.' : ''}</p><button className="primary-button" disabled={!mayCapture}>{pending?.kind === 'capture' ? 'Retry Save version' : 'Save version'}</button></form>
+    {pending && <div className="community-warning"><p>A {pending.kind} request is awaiting acknowledgement. Retry the original request; its request ID prevents duplicate writes.</p><button disabled={blocked} onClick={() => { attempts.clear(); setConfirm(false); setNotice('Retry cleared locally. Any completed server action remains in history; refresh before continuing.') }}>Clear pending retry</button></div>}
+    <div className="saved-versions-layout"><section aria-label="Version history"><h3>Version history</h3><button disabled={busy || !sessionValid || accessLost} onClick={() => { void run(current => load(current)) }}>Refresh history</button>{loaded && !items.length && <p>No Saved Versions yet.</p>}
+      <ul>{items.map(item => <li key={item.id}><button disabled={blocked || !!pending} aria-pressed={selected?.id === item.id} onClick={() => { setSelected(documents[item.id]); setConfirm(false) }}>{documents[item.id] && <TileThumbnail document={documents[item.id].document} title={item.name} />}<strong>{item.name}</strong><time dateTime={item.createdAt}>{new Date(item.createdAt).toLocaleString()}</time><span>From revision {item.sourceRevision}</span>{item.notes && <span>{item.notes}</span>}</button></li>)}</ul>
+      {cursor && <button disabled={busy || !sessionValid || accessLost} onClick={() => { void run(current => load(current, cursor)) }}>Load older versions</button>}
+    </section><section aria-label="Saved Version preview">{selected ? <><h3>{selected.name}</h3><p>{selected.notes}</p><MapPreview key={selected.id} document={selected.document} title={selected.draftTitle} /><p>Fixed Saved Version · {selected.id} · from revision {selected.sourceRevision}</p><div className="saved-version-actions"><div inert={busy || !sessionValid || accessLost}><DesktopPlaytest readDocument={() => selected.document.schemaVersion === 2 ? selected.document : upgradeV1ToV2(selected.document, selected.draftTitle)} /></div><button disabled={blocked || !!pending || sync.kind !== 'ready' || recovery.kind === 'conflict'} onClick={() => setConfirm(true)}>Restore to draft…</button><button disabled={blocked || (!!pending && pending.kind !== 'duplicate')} onClick={duplicate}>{pending?.kind === 'duplicate' ? 'Retry Duplicate level' : 'Duplicate level'}</button></div>
+      {confirm && <section className="community-warning" aria-label="Confirm restore"><h4>Restore “{selected.name}” to the Working Draft?</h4><p>The saved draft advances to a new revision. All Saved Versions remain. {sync.dirty ? 'Your editor has unsaved changes. Save them as a named backup version first, or explicitly discard them.' : 'The current draft will be replaced.'}</p><button disabled={busy} onClick={() => setConfirm(false)}>Cancel restore</button>{sync.dirty && !pending && <button disabled={blocked} onClick={() => { void run(current => restore(current, true)) }}>Save backup version, then restore</button>}<button disabled={blocked || (!!pending && pending.kind !== 'restore')} onClick={() => { void run(current => restore(current, false)) }}>{pending?.kind === 'restore' ? 'Retry restore' : sync.dirty ? 'Discard unsaved edits and restore' : 'Confirm restore'}</button></section>}
+    </> : <p>Select a version to inspect its fixed map.</p>}</section></div>
+    {help && <GuideSidebar topicId={help} onTopic={setHelp} onClose={() => setHelp(null)} />}
+  </section></div>
+}

@@ -1,0 +1,477 @@
+{
+  "suite": "734-w06-large-maps",
+  "startedAt": "2026-09-30T14:34:50.122Z",
+  "status": "passed",
+  "boundary": {
+    "transport": "Fictional verified owner; intercepted requests and in-memory revision records. No real account, database, external API, email, publication, or physical sensor.",
+    "hooks": "Canvas transforms/drawImage and compiled Dart bridge calls are observed without changing arguments, outputs, state, clock or physics.",
+    "runtime": "Production compiled Dart plus real browser keyboard; no fabricated runtime state.",
+    "screenshots": "Only fictional fixture maps/account details."
+  },
+  "runtimeSha256": "019d8e1a274566350f70367e5413e231e605b7bd3a794bd10b9efac26732667f",
+  "uiLabels": {
+    "save": "Save draft",
+    "duplicate": "Duplicate level"
+  },
+  "sourceSha256": {
+    "packages/contracts/src/level-v2.ts": "2da53d9a2221863b3e48f5d9385ecbcf928c7897434cfe6289210f809d3b2ecb",
+    "apps/web/src/editor/core/editor-model.ts": "a0c27ad66eae35db4ca4fff37bf05de7f931744546214d9ff261f6598dd1224b",
+    "apps/web/src/editor/view/viewport.ts": "8a875944c304049673527e3e724e5b5e678cd34d9590836e917a300fe0d19a7e",
+    "apps/web/src/editor/view/paper-renderer.ts": "7b9ed31ad8f722012c5e09765149679a0c3211fb299e45b0c49651ad37448f4c",
+    "apps/web/src/editor/view/map-overview.ts": "dff8331cea5189ee0082dc205a80db2d80372202556b8e781cf6dcf64dda7630",
+    "apps/web/src/editor/view/MapCanvas.tsx": "018f12f336e6fb0c9c6b4547aed0f3e354074b3cf6c27207b914d3b48fdcd211",
+    "apps/web/src/projects/ProjectEditor.tsx": "5afde74f00468fe0222ceee94c938a12b811631a64c129008d45b10068ed790e"
+  },
+  "results": [
+    {
+      "browser": "chromium",
+      "scenario": "512x32",
+      "status": "passed",
+      "timingsMs": {
+        "open": 975.1,
+        "fitWholeMap": 62.7,
+        "focusFarEdge": 232.5,
+        "paintThreeFarEdgeCells": 546.7,
+        "fixtureSaveAndReload": 870.8,
+        "keyboardGoalCompletion": 2004.7
+      },
+      "fit": {
+        "view": {
+          "x": 32,
+          "y": 340.3125,
+          "scale": 0.0628662109375
+        },
+        "box": {
+          "x": 236,
+          "y": 273,
+          "width": 1094,
+          "height": 745
+        }
+      },
+      "overview": {
+        "actualDraws": [
+          {
+            "width": 512,
+            "height": 32
+          }
+        ],
+        "labelled": true
+      },
+      "transport": {
+        "scope": "In-memory owner-bound UI fixture, not a database or auth acceptance",
+        "revision": 2,
+        "contentHash": "255395933ff027767fac8d718d2ae14c26f677dad786ecc47b0ea55d09157c6a"
+      },
+      "runtime": {
+        "phase": "completed",
+        "deaths": 0,
+        "tick": 196,
+        "keyboardAdvances": 96
+      },
+      "exactArraysAfterExportAndReload": true,
+      "cellCount": 16384,
+      "canonicalBytes": 361041,
+      "servedRuntimeHashes": [
+        "019d8e1a274566350f70367e5413e231e605b7bd3a794bd10b9efac26732667f"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "scenario": "1024x16",
+      "status": "passed",
+      "timingsMs": {
+        "open": 666.2,
+        "fitWholeMap": 59.1,
+        "focusFarEdge": 232.7,
+        "paintThreeFarEdgeCells": 546.3,
+        "fixtureSaveAndReload": 871.2,
+        "keyboardGoalCompletion": 2006.8
+      },
+      "fit": {
+        "view": {
+          "x": 32,
+          "y": 364.453125,
+          "scale": 0.03143310546875
+        },
+        "box": {
+          "x": 236,
+          "y": 273,
+          "width": 1094,
+          "height": 745
+        }
+      },
+      "overview": {
+        "actualDraws": [
+          {
+            "width": 1024,
+            "height": 16
+          }
+        ],
+        "labelled": true
+      },
+      "transport": {
+        "scope": "In-memory owner-bound UI fixture, not a database or auth acceptance",
+        "revision": 2,
+        "contentHash": "19d3930069cee4d8c57d64cd8a894efeba9de69cde26a5cefebcbdb02cc8315c"
+      },
+      "runtime": {
+        "phase": "completed",
+        "deaths": 0,
+        "tick": 197,
+        "keyboardAdvances": 96
+      },
+      "exactArraysAfterExportAndReload": true,
+      "cellCount": 16384,
+      "canonicalBytes": 361045,
+      "servedRuntimeHashes": [
+        "019d8e1a274566350f70367e5413e231e605b7bd3a794bd10b9efac26732667f"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "scenario": "16x1024",
+      "status": "passed",
+      "timingsMs": {
+        "open": 699.6,
+        "fitWholeMap": 57.8,
+        "focusFarEdge": 234.2,
+        "paintThreeFarEdgeCells": 529.3,
+        "fixtureSaveAndReload": 864.2,
+        "keyboardGoalCompletion": 2107.8
+      },
+      "fit": {
+        "view": {
+          "x": 541.6796875,
+          "y": 32,
+          "scale": 0.020782470703125
+        },
+        "box": {
+          "x": 236,
+          "y": 273,
+          "width": 1094,
+          "height": 745
+        }
+      },
+      "overview": {
+        "actualDraws": [
+          {
+            "width": 16,
+            "height": 1024
+          }
+        ],
+        "labelled": true
+      },
+      "transport": {
+        "scope": "In-memory owner-bound UI fixture, not a database or auth acceptance",
+        "revision": 2,
+        "contentHash": "a7088a34c1df50b92764b4dd6bf68bc5828ef270392bc0ea740ad15556eae789"
+      },
+      "runtime": {
+        "phase": "completed",
+        "deaths": 0,
+        "tick": 197,
+        "keyboardAdvances": 96
+      },
+      "exactArraysAfterExportAndReload": true,
+      "cellCount": 16384,
+      "canonicalBytes": 361044,
+      "servedRuntimeHashes": [
+        "019d8e1a274566350f70367e5413e231e605b7bd3a794bd10b9efac26732667f"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "scenario": "1365x12",
+      "status": "passed",
+      "timingsMs": {
+        "open": 700.2,
+        "fitWholeMap": 61.1,
+        "focusFarEdge": 232.6,
+        "paintThreeFarEdgeCells": 532.7,
+        "fixtureSaveAndReload": 871.3,
+        "keyboardGoalCompletion": 2005.4
+      },
+      "fit": {
+        "view": {
+          "x": 32,
+          "y": 367.9725274725275,
+          "scale": 0.02358058608058608
+        },
+        "box": {
+          "x": 236,
+          "y": 273,
+          "width": 1094,
+          "height": 745
+        }
+      },
+      "overview": {
+        "actualDraws": [
+          {
+            "width": 1365,
+            "height": 12
+          }
+        ],
+        "labelled": true
+      },
+      "transport": {
+        "scope": "In-memory owner-bound UI fixture, not a database or auth acceptance",
+        "revision": 2,
+        "contentHash": "698fe8071512986f62efc52d7e4d6fa56754c339e2aac0e7192e31695da3f1bb"
+      },
+      "runtime": {
+        "phase": "completed",
+        "deaths": 0,
+        "tick": 194,
+        "keyboardAdvances": 96
+      },
+      "exactArraysAfterExportAndReload": true,
+      "cellCount": 16380,
+      "canonicalBytes": 360957,
+      "servedRuntimeHashes": [
+        "019d8e1a274566350f70367e5413e231e605b7bd3a794bd10b9efac26732667f"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "scenario": "invalid-resource-guards",
+      "status": "passed",
+      "timingsMs": {
+        "open": 546
+      },
+      "rejections": {
+        "overArea": "No document/history/recovery/dirty change",
+        "overBytes": "Area-valid V2 input rejected without replacement",
+        "canonicalBytes": 524675
+      },
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "webkit",
+      "scenario": "512x32",
+      "status": "passed",
+      "timingsMs": {
+        "open": 773.1,
+        "fitWholeMap": 55.8,
+        "focusFarEdge": 133.4,
+        "paintThreeFarEdgeCells": 526,
+        "fixtureSaveAndReload": 861.8,
+        "keyboardGoalCompletion": 1949
+      },
+      "fit": {
+        "view": {
+          "x": 32,
+          "y": 340.046875,
+          "scale": 0.0628662109375
+        },
+        "box": {
+          "x": 236,
+          "y": 273.53125,
+          "width": 1094,
+          "height": 744.46875
+        }
+      },
+      "overview": {
+        "actualDraws": [
+          {
+            "width": 512,
+            "height": 32
+          }
+        ],
+        "labelled": true
+      },
+      "transport": {
+        "scope": "In-memory owner-bound UI fixture, not a database or auth acceptance",
+        "revision": 2,
+        "contentHash": "255395933ff027767fac8d718d2ae14c26f677dad786ecc47b0ea55d09157c6a"
+      },
+      "runtime": {
+        "phase": "completed",
+        "deaths": 0,
+        "tick": 196,
+        "keyboardAdvances": 115
+      },
+      "exactArraysAfterExportAndReload": true,
+      "cellCount": 16384,
+      "canonicalBytes": 361041,
+      "servedRuntimeHashes": [
+        "019d8e1a274566350f70367e5413e231e605b7bd3a794bd10b9efac26732667f"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "scenario": "1024x16",
+      "status": "passed",
+      "timingsMs": {
+        "open": 715.9,
+        "fitWholeMap": 55.1,
+        "focusFarEdge": 132.4,
+        "paintThreeFarEdgeCells": 553.7,
+        "fixtureSaveAndReload": 897.4,
+        "keyboardGoalCompletion": 1948.7
+      },
+      "fit": {
+        "view": {
+          "x": 32,
+          "y": 364.1875,
+          "scale": 0.03143310546875
+        },
+        "box": {
+          "x": 236,
+          "y": 273.53125,
+          "width": 1094,
+          "height": 744.46875
+        }
+      },
+      "overview": {
+        "actualDraws": [
+          {
+            "width": 1024,
+            "height": 16
+          }
+        ],
+        "labelled": true
+      },
+      "transport": {
+        "scope": "In-memory owner-bound UI fixture, not a database or auth acceptance",
+        "revision": 2,
+        "contentHash": "19d3930069cee4d8c57d64cd8a894efeba9de69cde26a5cefebcbdb02cc8315c"
+      },
+      "runtime": {
+        "phase": "completed",
+        "deaths": 0,
+        "tick": 196,
+        "keyboardAdvances": 115
+      },
+      "exactArraysAfterExportAndReload": true,
+      "cellCount": 16384,
+      "canonicalBytes": 361045,
+      "servedRuntimeHashes": [
+        "019d8e1a274566350f70367e5413e231e605b7bd3a794bd10b9efac26732667f"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "scenario": "16x1024",
+      "status": "passed",
+      "timingsMs": {
+        "open": 717.9,
+        "fitWholeMap": 51.5,
+        "focusFarEdge": 138.4,
+        "paintThreeFarEdgeCells": 512,
+        "fixtureSaveAndReload": 945.5,
+        "keyboardGoalCompletion": 1934.8
+      },
+      "fit": {
+        "view": {
+          "x": 541.683837890625,
+          "y": 32,
+          "scale": 0.020766258239746094
+        },
+        "box": {
+          "x": 236,
+          "y": 273.53125,
+          "width": 1094,
+          "height": 744.46875
+        }
+      },
+      "overview": {
+        "actualDraws": [
+          {
+            "width": 16,
+            "height": 1024
+          }
+        ],
+        "labelled": true
+      },
+      "transport": {
+        "scope": "In-memory owner-bound UI fixture, not a database or auth acceptance",
+        "revision": 2,
+        "contentHash": "a7088a34c1df50b92764b4dd6bf68bc5828ef270392bc0ea740ad15556eae789"
+      },
+      "runtime": {
+        "phase": "completed",
+        "deaths": 0,
+        "tick": 196,
+        "keyboardAdvances": 115
+      },
+      "exactArraysAfterExportAndReload": true,
+      "cellCount": 16384,
+      "canonicalBytes": 361044,
+      "servedRuntimeHashes": [
+        "019d8e1a274566350f70367e5413e231e605b7bd3a794bd10b9efac26732667f"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "scenario": "1365x12",
+      "status": "passed",
+      "timingsMs": {
+        "open": 724.2,
+        "fitWholeMap": 54.6,
+        "focusFarEdge": 135.4,
+        "paintThreeFarEdgeCells": 553.7,
+        "fixtureSaveAndReload": 876.1,
+        "keyboardGoalCompletion": 1950.1
+      },
+      "fit": {
+        "view": {
+          "x": 32,
+          "y": 367.7069024725275,
+          "scale": 0.02358058608058608
+        },
+        "box": {
+          "x": 236,
+          "y": 273.53125,
+          "width": 1094,
+          "height": 744.46875
+        }
+      },
+      "overview": {
+        "actualDraws": [
+          {
+            "width": 1365,
+            "height": 12
+          }
+        ],
+        "labelled": true
+      },
+      "transport": {
+        "scope": "In-memory owner-bound UI fixture, not a database or auth acceptance",
+        "revision": 2,
+        "contentHash": "698fe8071512986f62efc52d7e4d6fa56754c339e2aac0e7192e31695da3f1bb"
+      },
+      "runtime": {
+        "phase": "completed",
+        "deaths": 0,
+        "tick": 197,
+        "keyboardAdvances": 115
+      },
+      "exactArraysAfterExportAndReload": true,
+      "cellCount": 16380,
+      "canonicalBytes": 360957,
+      "servedRuntimeHashes": [
+        "019d8e1a274566350f70367e5413e231e605b7bd3a794bd10b9efac26732667f"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "scenario": "invalid-resource-guards",
+      "status": "passed",
+      "timingsMs": {
+        "open": 569.8
+      },
+      "rejections": {
+        "overArea": "No document/history/recovery/dirty change",
+        "overBytes": "Area-valid V2 input rejected without replacement",
+        "canonicalBytes": 524675
+      },
+      "servedRuntimeHashes": []
+    }
+  ],
+  "requestedBrowsers": [
+    "chromium",
+    "webkit"
+  ],
+  "completeBrowserMatrix": true,
+  "finishedAt": "2026-09-30T14:35:33.695Z"
+}

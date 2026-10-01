@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { CHANNELS, COMPONENTS } from '@journalocracy/contracts'
+import { CHANNELS, COMPONENTS, V2_LIMITS, maxV2Dimension } from '@journalocracy/contracts'
 import type { ChannelSource, LevelDocumentV2, LevelEntity, ParameterDefinition } from '@journalocracy/contracts'
 import type { EditorModel, EditorSnapshot } from '../core/editor-model'
 import type { ResizeAnalysis } from '../core/resize-analysis'
@@ -10,24 +10,33 @@ import { topicForComponent } from '../../learn/topics'
 
 type Run = (action: () => unknown) => void
 interface ResizeControls {
-  width: string; height: string; revision: number; preview: (ResizeAnalysis & { sourceRevision: number }) | null; error: string
+  originX: string; originY: string; width: string; height: string; margin: string; space: string; boundaryEditing: boolean; revision: number; preview: (ResizeAnalysis & { sourceRevision: number }) | null; error: string
   onWidth: (value: string) => void; onHeight: (value: string) => void
+  onOriginX: (value: string) => void; onOriginY: (value: string) => void; onMargin: (value: string) => void; onSpace: (value: string) => void
+  onFit: () => void; onAddSpace: (side: 'left' | 'right' | 'top' | 'bottom') => void; onBoundary: () => void
   onPreview: () => void; onCancel: () => void; onApply: () => void; onFocus: (id: string) => void
 }
 function ResizePanel({ document, resize, onHelp }: { document: LevelDocumentV2; resize: ResizeControls; onHelp: (id: string) => void }) {
   const preview = resize.preview
   const stale = !!preview && preview.sourceRevision !== resize.revision
   return <section className="inspector-section resize-panel"><div className="guide-heading"><h3>Map size</h3><HelpButton topic="map-size" onOpen={onHelp} /></div>
-    <div className="field-pair"><label className="field"><span>Map columns</span><input type="number" required min={16} max={128} step={1} value={resize.width} onChange={event => resize.onWidth(event.target.value)} /></label><label className="field"><span>Map rows</span><input type="number" required min={12} max={64} step={1} value={resize.height} onChange={event => resize.onHeight(event.target.value)} /></label></div>
-    <p className="micro-copy">Current map: {document.dimensions.width} × {document.dimensions.height}. 32 logical pixels per tile. The top-left corner stays fixed.</p>
+    <div className="field-pair"><label className="field"><span>Boundary left</span><input type="number" required step={1} value={resize.originX} onChange={event => resize.onOriginX(event.target.value)} /></label><label className="field"><span>Boundary top</span><input type="number" required step={1} value={resize.originY} onChange={event => resize.onOriginY(event.target.value)} /></label></div>
+    <div className="field-pair"><label className="field"><span>Map columns</span><input type="number" required min={V2_LIMITS.minWidth} max={maxV2Dimension(Number(resize.height), 'width')} step={1} value={resize.width} onChange={event => resize.onWidth(event.target.value)} /></label><label className="field"><span>Map rows</span><input type="number" required min={V2_LIMITS.minHeight} max={maxV2Dimension(Number(resize.width), 'height')} step={1} value={resize.height} onChange={event => resize.onHeight(event.target.value)} /></label></div>
+    <p className="micro-copy">Current map: {document.dimensions.width} × {document.dimensions.height}. 32 logical pixels per tile. Left and top use the current map grid; negative values add space before the map. Applying moves the chosen top-left to (0, 0). Up to 16,384 total cells.</p>
+    <button aria-pressed={resize.boundaryEditing} onClick={resize.onBoundary}>Edit map boundary</button>
+    <p className="micro-copy">Drag an edge or corner handle, or focus it and use arrow keys. Changes stay in preview until Apply. Pan and zoom to inspect the proposed boundary.</p>
+    <div className="field-pair"><label className="field"><span>Fit margin</span><input type="number" min={0} step={1} value={resize.margin} onChange={event => resize.onMargin(event.target.value)} /></label><button onClick={resize.onFit}>Fit to content</button></div>
+    <label className="field"><span>Add space cells</span><input type="number" min={1} step={1} value={resize.space} onChange={event => resize.onSpace(event.target.value)} /></label>
+    <div className="resize-actions" aria-label="Add map space">{(['left', 'right', 'top', 'bottom'] as const).map(side => <button key={side} onClick={() => resize.onAddSpace(side)}>Add {side}</button>)}</div>
     <div className="resize-actions"><button onClick={resize.onPreview}>Preview size</button><button onClick={resize.onCancel}>Cancel resize</button><button className="primary-button" disabled={!preview || (preview.blockers.length > 0 && !stale)} onClick={resize.onApply}>Apply resize</button></div>
     {resize.error && <p className="resize-error" role="alert">{resize.error}</p>}
     {stale && <p className="micro-copy">The map changed since this preview. Preview again or use Apply to refresh the analysis.</p>}
-    {preview && <div className="resize-analysis" aria-label="Resize analysis"><p>Proposed boundary: {preview.width} × {preview.height} cells.</p>
-      <p>Minimum structural size: {preview.minimumWidth} × {preview.minimumHeight} cells.</p>
-      <p className="micro-copy">Minimum size preserves structural objects only. It does not guarantee terrain preservation or playability.</p>
+    {preview && <div className="resize-analysis" aria-label="Resize analysis"><p>Proposed boundary: ({preview.originX}, {preview.originY}) to ({preview.originX + preview.width}, {preview.originY + preview.height}) · {preview.width} × {preview.height} cells.</p>
+      {preview.canonicalBytes !== null && <p className="micro-copy">Document size after Apply: {(preview.canonicalBytes / 1024).toFixed(1)} / 512 KiB.</p>}
+      <p>Minimum span from this origin: {preview.minimumWidth} × {preview.minimumHeight} cells.</p>
+      <p className="micro-copy">A left/top blocker requires moving that boundary. This span excludes painted cells and does not guarantee playability. Fit to content also preserves paint and complete movement/folding areas.</p>
       <ul className="resize-counts"><li>Terrain cells removed: {preview.cropped.terrain}</li><li>Rear decoration cells removed: {preview.cropped.back}</li><li>Front decoration cells removed: {preview.cropped.front}</li></ul>
-      {preview.blockers.length ? <><p>Resize blocked by {preview.blockers.length} structural footprint{preview.blockers.length === 1 ? '' : 's'}:</p><ul className="resize-blockers">{preview.blockers.map((blocker, index) => <li key={`${blocker.entityId}-${index}`}><span>{blocker.label} at ({blocker.location.x}, {blocker.location.y}): {blocker.reason}.</span><button onClick={() => resize.onFocus(blocker.entityId)}>Select {blocker.label}</button></li>)}</ul></> : <p className="micro-copy">No structural blockers. {Object.values(preview.cropped).some(count => count > 0) ? 'Apply requires confirmation for painted cells.' : 'Apply needs no content-loss confirmation.'}</p>}
+      {preview.blockers.length ? <><p>Resize blocked by {preview.blockerCount} structural footprint{preview.blockerCount === 1 ? '' : 's'}:</p><ul className="resize-blockers">{preview.blockers.map((blocker, index) => <li key={`${blocker.entityId}-${index}`}><span>{blocker.label} at ({blocker.location.x}, {blocker.location.y}): {blocker.reason}.</span><button onClick={() => resize.onFocus(blocker.entityId)}>Select {blocker.label}</button></li>)}</ul>{preview.blockerCount > preview.blockers.length && <p className="micro-copy">Showing the first {preview.blockers.length} blockers. All {preview.blockerCount} must fit before Apply.</p>}</> : <p className="micro-copy">No structural blockers. {Object.values(preview.cropped).some(count => count > 0) ? 'Apply requires confirmation for painted cells.' : 'Apply needs no content-loss confirmation.'}</p>}
     </div>}
   </section>
 }
