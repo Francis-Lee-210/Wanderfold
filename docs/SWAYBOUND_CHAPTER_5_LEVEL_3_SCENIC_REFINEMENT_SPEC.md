@@ -4,11 +4,11 @@ Date: 2026-10-02 (Pacific/Auckland). Issue: #91.
 
 Stage: **5-3 · The Colours Along the Way** (`nz-scenic-journey`).
 
-Status: **Requested design, documented for implementation.** This document records the user's latest playtest feedback and requested design in English. It does not claim that the changes, new artwork, animations, music, or bug fixes have been implemented or accepted on a physical device.
+Status: **Requirements specification; implementation and iPhone delivery recorded separately.** This document preserves the user's requested design in English. See the linked implementation and verification records for actual results; user acceptance on a physical device remains distinct.
 
 Initial repair update: the [Sky Tower movement and downstream progression record](evidence/2026-10-02-sky-tower-progression/README.md) documents the fixed-composition rendering repair, automated checks and iPhone delivery. That evidence remains the baseline repair, separate from the later refinement. Current implementation and verification are recorded in the [refinement implementation record](SWAYBOUND_SCENIC_REFINEMENT_IMPLEMENTATION.md); final visual acceptance remains the user's device playtest.
 
-Latest design addition — 2026-10-02: Sections 5.10–5.11 now specify the user's Sky Tower exterior-night panorama and the separate orchard closing scene with disappearing modern-day tourists. This replaces the earlier placeholder for future tower design and the existing green-hill ending. This update records requirements only; it does not generate or delete artwork or implement these sequences.
+Latest design addition — 2026-10-02: Sections 5.10–5.11 now specify the user's Sky Tower exterior-night panorama and the separate orchard closing scene with disappearing modern-day tourists. This replaces the earlier placeholder for future tower design and the existing green-hill ending. Latest clarifications also require the Auckland countdown directly on the tower shaft, and a central-church Interact trigger for Tekapo's aurora followed by walking to the right endpoint. Preserve the already-produced telescope and meteor sequence. Implementation evidence is linked above.
 
 ## 1. Authority, scope, and relationship to existing documents
 

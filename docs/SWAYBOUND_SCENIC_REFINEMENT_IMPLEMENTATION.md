@@ -11,7 +11,7 @@ Source of requirements: [the full scenic refinement specification](SWAYBOUND_CHA
 - Complete: Waipoua/Te Paki staging and Abel Tasman/Rotorua sequences.
 - Implemented and adapter-tested: Napier duet/dance, Queenstown automatic lookout, Milford native tilt rowing. Physical tilt feel and audio balance await device playtesting.
 - Complete: Tekapo telescope/meteors followed by explicit church/aurora interaction and a final departure walk; Auckland tower-shaft countdown/fireworks; Sky Tower panorama; short orchard ending.
-- Pending: continuous route, save/lifecycle regression, visual inspection, signed iPhone build and installation.
+- Complete: continuous route, save/lifecycle regression, desktop visual inspection, signed integrated iPhone build, overwrite installation and confirmed launch. User playtest and phone performance profiling remain separate.
 
 Each completed and checked milestone receives a local commit. Exact checks, commit IDs, asset provenance, acceptance coverage and remaining device observations will be recorded here as work completes. This progress record is not a declaration of final acceptance.
 
@@ -63,3 +63,13 @@ git diff --check
 Results: eleven safe regions and campaign identity generated; 180 focused tests passed; analysis reported no issues; whitespace check passed. The normal continuous controller test traverses actual production assets from forest to orchard with no scene teleporting, completes exactly once, and uses an explicitly synthetic author-input fallback for rowing. The Tekapo regression separately proves retained meteors, explicit church interaction, restored walking and endpoint-only departure. Automated motion tests are not physical sensor evidence.
 
 Local rollback history so far: `5e2691a` prepares initial walk cycles/backgrounds; `5f7d0bf` adds the remaining formal art/audio. The integrated runtime milestone follows those commits; full-suite, visual and device-delivery evidence is recorded separately below when complete.
+
+## Checkpoint D — regression evidence and iPhone delivery
+
+Runtime commit: `949831f`. Full mobile suite: 974 passed, one existing Web-only skip; focused scenic/campaign suite: 180 passed; analysis: no issues. The final continuous recording includes the latest central-church Interact and departure walk. A subsequent test-only addition verifies the native audio wrapper's non-looping duet, seek/resume, cancellation and music settings; all seven audio-backend tests passed without production-code changes.
+
+The signed integrated `lib/main.dart` profile build passed and was installed/launched on the paired iPhone 16 Pro. The newly installed process was confirmed running. Both campaign save slots were byte-identical before and after installation/launch, preserving the user's existing 5-4 progress. No reset, teleport, fabricated completion or save upload was used.
+
+See [the verification record and full route recording](evidence/2026-10-02-scenic-refinement/README.md) for exact commands, scene captures, acceptance coverage and desktop decoded-image measurements. Actual iPhone motion feel, audio balance, full visual acceptance and memory/frame-time profiling remain unverified here; the implementation is ready for the user's device test.
+
+Rollback checkpoints are separate: `5e2691a` for initial art preparation; `5f7d0bf` for the remaining formal assets/audio; `949831f` for the complete playable integration; the following evidence/test commit adds no production changes. The art commits are asset preparation checkpoints, not complete playable refinement releases. Use `949831f` as the first complete refined-runtime baseline, or recover individual asset files from the earlier milestones. All commits remain local; no push, PR or merge was performed.
