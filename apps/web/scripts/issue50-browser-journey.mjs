@@ -105,7 +105,7 @@ async function journey(browserType, name) {
     await authorPage.getByPlaceholder('Search palette…').fill('')
     await authorPage.getByLabel('Map columns').fill('34')
     await authorPage.getByRole('button', { name: 'Preview size' }).click()
-    await authorPage.getByText('Proposed boundary: 34 × 18 cells.').waitFor()
+    await authorPage.locator('.resize-analysis').getByText(/^Proposed boundary:.*34 × 18 cells\.$/).waitFor()
     await authorPage.getByRole('button', { name: 'Apply resize' }).click()
     await authorPage.getByText('Current map: 34 × 18.').waitFor()
     await authorPage.getByRole('button', { name: 'Save draft' }).click()

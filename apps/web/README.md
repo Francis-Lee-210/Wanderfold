@@ -285,3 +285,17 @@ node apps/web/desktop-runtime/large-map-smoke.mjs
 Run these commands from the repository root using the pinned Node toolchain.
 The compiled-runtime check completes a route at the far map edge for each
 extreme aspect ratio and a room with 254 long moving-platform tracks.
+
+
+## Staged map boundaries
+
+Map size can add space on any side, fit all painted/structural content with a
+margin, or accept an exact origin and width/height. **Edit map boundary** adds
+eight grid-snapped pointer handles; focus a handle for arrows (one tile),
+Shift + arrows (ten tiles), or Escape to cancel. The proposal keeps the current
+map, camera and selection until **Apply resize**. Structural loss blocks Apply;
+paint loss shows separate terrain/back/front counts and requires confirmation.
+A successful resize translates all geometry and uses one undo/redo transaction.
+The V2 format and existing immutable snapshots remain unchanged. See the
+[workshop guide](../../docs/SWAYBOUND_WORKSHOP_GUIDE.md#build-and-edit) and
+[engine details](../../docs/SWAYBOUND_EDITOR_ENGINE.md#map-boundary-windows).

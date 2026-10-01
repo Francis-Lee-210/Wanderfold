@@ -1,0 +1,347 @@
+{
+  "suite": "734-w07-map-boundary",
+  "startedAt": "2026-09-30T14:43:50.205Z",
+  "status": "passed",
+  "boundary": {
+    "transport": "Fictional verified owner; intercepted requests and in-memory revision records. No real account, database, external API, email, publication, or physical sensor.",
+    "hooks": "Canvas transforms/drawImage and compiled Dart bridge calls are observed without changing arguments, outputs, state, clock or physics.",
+    "runtime": "Production compiled Dart plus real browser keyboard; no fabricated runtime state.",
+    "screenshots": "Only fictional fixture maps/account details."
+  },
+  "runtimeSha256": "019d8e1a274566350f70367e5413e231e605b7bd3a794bd10b9efac26732667f",
+  "uiLabels": {
+    "save": "Save draft",
+    "duplicate": "Duplicate level"
+  },
+  "sourceSha256": {
+    "apps/web/src/editor/core/editor-model.ts": "523d16eea1c6817c79ca10747435380dc96bb5e5e9ad1b2657929da5ad56e0b2",
+    "apps/web/src/editor/core/resize-analysis.ts": "b33e26486ee4028902969083706956f81c6e2f1e2b366f992bf058091bcff57b",
+    "apps/web/src/editor/Workshop.tsx": "b460ad7cec81cec9390e1fd5b7f816766feb7d4e7ebac10588695ca6e7d9b816",
+    "apps/web/src/editor/view/Inspector.tsx": "11a2f0620bc52c2d1f336b5b51b2f4c8de7780230daef8e0ca5f42795d6e0801",
+    "apps/web/src/editor/view/BoundaryHandles.tsx": "c79ff3ddab0b13bc4ba2c9f08fcce86a4370c2106c768835c409c2f9b2d71fc2",
+    "apps/web/src/editor/view/MapCanvas.tsx": "a22347f48251a469927a043bc6c32eb3f0f2c39f17ede8b2b26563b193921453",
+    "apps/web/src/projects/ProjectEditor.tsx": "5afde74f00468fe0222ceee94c938a12b811631a64c129008d45b10068ed790e"
+  },
+  "results": [
+    {
+      "browser": "chromium",
+      "scenario": "left-top-atomic-translation",
+      "status": "passed",
+      "timingsMs": {
+        "open": 981.2,
+        "apply": 73.9,
+        "fixtureSaveAndReload": 798,
+        "rebasedKeyboardGoal": 1445.4
+      },
+      "singleUndoRedo": true,
+      "transport": {
+        "scope": "In-memory owner-bound UI fixture, not a database or auth acceptance",
+        "revision": 2,
+        "contentHash": "acc9e869d51a9aa570c423a12d3bd9f8d714f38d3b818217647c78aaac7e1e1f"
+      },
+      "runtime": {
+        "phase": "completed",
+        "deaths": 0,
+        "tick": 116,
+        "keyboardAdvances": 56
+      },
+      "preserved": [
+        "terrain",
+        "rear decorations",
+        "front decorations",
+        "anchors",
+        "all track points",
+        "activation rectangles",
+        "IDs",
+        "bindings",
+        "parameters",
+        "link order",
+        "selected entity during preview/apply",
+        "camera during preview"
+      ],
+      "servedRuntimeHashes": [
+        "019d8e1a274566350f70367e5413e231e605b7bd3a794bd10b9efac26732667f"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "scenario": "fit-complete-content",
+      "status": "passed",
+      "timingsMs": {
+        "open": 598.7
+      },
+      "singleUndoRedo": true,
+      "expectedFit": {
+        "originX": 3,
+        "originY": 1,
+        "width": 62,
+        "height": 47
+      },
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "chromium",
+      "scenario": "fit-folding-sweep",
+      "status": "passed",
+      "timingsMs": {
+        "open": 923.9
+      },
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "chromium",
+      "scenario": "same-size-origin-translation",
+      "status": "passed",
+      "timingsMs": {
+        "open": 716.7
+      },
+      "singleUndoRedo": true,
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "chromium",
+      "scenario": "eight-pointer-and-keyboard-handles",
+      "status": "passed",
+      "timingsMs": {
+        "open": 562.2
+      },
+      "singleUndoRedo": true,
+      "pointerHandles": [
+        "top-left",
+        "top",
+        "top-right",
+        "left",
+        "right",
+        "bottom-left",
+        "bottom",
+        "bottom-right"
+      ],
+      "keyboardHandles": [
+        "top-left",
+        "top",
+        "top-right",
+        "left",
+        "right",
+        "bottom-left",
+        "bottom",
+        "bottom-right"
+      ],
+      "keyboardStep": {
+        "arrows": 1,
+        "shiftArrows": 10
+      },
+      "cameraUnchangedDuringPreview": true,
+      "manualRemaining": "OS-level focus loss/pointer cancellation from hardware is outside this synthetic desktop pointer run.",
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "chromium",
+      "scenario": "structural-crop-blockers",
+      "status": "passed",
+      "timingsMs": {
+        "open": 631.7
+      },
+      "blockers": [
+        "folding swing",
+        "full movement footprint",
+        "travelling boarding area"
+      ],
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "chromium",
+      "scenario": "paint-loss-confirmation",
+      "status": "passed",
+      "timingsMs": {
+        "open": 743
+      },
+      "singleUndoRedo": true,
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "chromium",
+      "scenario": "empty-fit-noop-invalid-and-stale",
+      "status": "passed",
+      "timingsMs": {
+        "open": 791.9
+      },
+      "invalidNoopCancelHistory": "unchanged",
+      "staleRevision": "re-analysis and explicit second Apply",
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "chromium",
+      "scenario": "byte-preflight-and-stale-budget",
+      "status": "passed",
+      "timingsMs": {
+        "open": 855.5
+      },
+      "canonicalBytes": 524406,
+      "cellBudgetValid": true,
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "webkit",
+      "scenario": "left-top-atomic-translation",
+      "status": "passed",
+      "timingsMs": {
+        "open": 879.6,
+        "apply": 105.7,
+        "fixtureSaveAndReload": 874.2,
+        "rebasedKeyboardGoal": 1315
+      },
+      "singleUndoRedo": true,
+      "transport": {
+        "scope": "In-memory owner-bound UI fixture, not a database or auth acceptance",
+        "revision": 2,
+        "contentHash": "acc9e869d51a9aa570c423a12d3bd9f8d714f38d3b818217647c78aaac7e1e1f"
+      },
+      "runtime": {
+        "phase": "completed",
+        "deaths": 0,
+        "tick": 117,
+        "keyboardAdvances": 67
+      },
+      "preserved": [
+        "terrain",
+        "rear decorations",
+        "front decorations",
+        "anchors",
+        "all track points",
+        "activation rectangles",
+        "IDs",
+        "bindings",
+        "parameters",
+        "link order",
+        "selected entity during preview/apply",
+        "camera during preview"
+      ],
+      "servedRuntimeHashes": [
+        "019d8e1a274566350f70367e5413e231e605b7bd3a794bd10b9efac26732667f"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "scenario": "fit-complete-content",
+      "status": "passed",
+      "timingsMs": {
+        "open": 810.7
+      },
+      "singleUndoRedo": true,
+      "expectedFit": {
+        "originX": 3,
+        "originY": 1,
+        "width": 62,
+        "height": 47
+      },
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "webkit",
+      "scenario": "fit-folding-sweep",
+      "status": "passed",
+      "timingsMs": {
+        "open": 639.3
+      },
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "webkit",
+      "scenario": "same-size-origin-translation",
+      "status": "passed",
+      "timingsMs": {
+        "open": 652.2
+      },
+      "singleUndoRedo": true,
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "webkit",
+      "scenario": "eight-pointer-and-keyboard-handles",
+      "status": "passed",
+      "timingsMs": {
+        "open": 637.3
+      },
+      "singleUndoRedo": true,
+      "pointerHandles": [
+        "top-left",
+        "top",
+        "top-right",
+        "left",
+        "right",
+        "bottom-left",
+        "bottom",
+        "bottom-right"
+      ],
+      "keyboardHandles": [
+        "top-left",
+        "top",
+        "top-right",
+        "left",
+        "right",
+        "bottom-left",
+        "bottom",
+        "bottom-right"
+      ],
+      "keyboardStep": {
+        "arrows": 1,
+        "shiftArrows": 10
+      },
+      "cameraUnchangedDuringPreview": true,
+      "manualRemaining": "OS-level focus loss/pointer cancellation from hardware is outside this synthetic desktop pointer run.",
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "webkit",
+      "scenario": "structural-crop-blockers",
+      "status": "passed",
+      "timingsMs": {
+        "open": 619.9
+      },
+      "blockers": [
+        "folding swing",
+        "full movement footprint",
+        "travelling boarding area"
+      ],
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "webkit",
+      "scenario": "paint-loss-confirmation",
+      "status": "passed",
+      "timingsMs": {
+        "open": 782.5
+      },
+      "singleUndoRedo": true,
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "webkit",
+      "scenario": "empty-fit-noop-invalid-and-stale",
+      "status": "passed",
+      "timingsMs": {
+        "open": 596.3
+      },
+      "invalidNoopCancelHistory": "unchanged",
+      "staleRevision": "re-analysis and explicit second Apply",
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "webkit",
+      "scenario": "byte-preflight-and-stale-budget",
+      "status": "passed",
+      "timingsMs": {
+        "open": 778.2
+      },
+      "canonicalBytes": 524406,
+      "cellBudgetValid": true,
+      "servedRuntimeHashes": []
+    }
+  ],
+  "requestedBrowsers": [
+    "chromium",
+    "webkit"
+  ],
+  "completeBrowserMatrix": true,
+  "finishedAt": "2026-09-30T14:44:36.951Z"
+}

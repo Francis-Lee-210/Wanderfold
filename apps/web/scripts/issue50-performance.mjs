@@ -88,7 +88,9 @@ try {
         const proposed = document.dimensions.width === 128 ? 127 : document.dimensions.width + 1
         await page.getByLabel('Map columns').fill(String(proposed))
         await page.getByRole('button', { name: 'Preview size' }).click()
-        await page.getByText(`Proposed boundary: ${proposed} × ${document.dimensions.height} cells.`).waitFor()
+        // Both the historical origin-zero UI and the new window preview report
+        // these dimensions; require the proposed-boundary paragraph in either.
+        await page.locator('.resize-analysis').getByText(new RegExp(`^Proposed boundary:.*${proposed} × ${document.dimensions.height} cells\\.$`)).waitFor()
         await page.getByRole('button', { name: 'Cancel resize' }).click()
       })
       observations.previewOpening = await measure(page, async () => {

@@ -26,7 +26,7 @@ History stores immutable document checkpoints with at most 41 entries, additiona
 | Delete | Removes selected components, affected signal links and channels orphaned by that deletion; unrelated unused imported channels are retained |
 | Group copy/paste | Allocates fresh entity/link IDs, remaps internal links and excludes external links; compatible processed channels are shared |
 | Region copy/paste | Copies all three tile layers and complete components contained in the rectangle; partially intersecting components are excluded intact |
-| Resize | Preserves top-left coordinates and existing layers, fills new cells, and rejects crops that strand any component, activation area or track |
+| Resize | Applies an editor-only origin/extent window atomically; remaps all three layers and translates every anchor, track point and activation area; rejects stranded structural geometry and over-budget proposals |
 
 The clipboard is currently application-local data, not an operating-system clipboard protocol. Pasting a copied unique start/goal into a document that already has one is rejected by validation; use movement or whole-document import for those cases. Relative activation areas and tracks are retained on copy, so pasting near a boundary may correctly fail even if the component sprite alone would fit.
 
@@ -78,3 +78,36 @@ and panning reuse it. Detailed terrain and repeated backgrounds visit only the
 visible viewport. Rails use segment geometry instead of iterating every tile
 position. See [ADR 0006](adr/0006-bound-authoring-by-resource-budget.md) for
 format compatibility, official-level provenance and measurement boundaries.
+
+
+## Map boundary windows
+
+`ResizeTarget { originX, originY, width, height }` is an editor-only window in
+old document coordinates. The serialized V2 document still starts at (0, 0):
+`newX = oldX - originX`, `newY = oldY - originY`. Passing width/height alone
+retains the original top-left-anchored API. A nonzero origin at the same extent
+is a real translation. A canonical no-op keeps history and the redo branch.
+
+`resize-analysis.ts` shares geometry between fit and blocker reporting: each
+full authored footprint; the folding bridge's `(x, y - width, width,
+height + width)` swing; every track point plus body size; and each activation
+rectangle, translated to every ferry/elevator track point. Axis-aligned segments
+need only their endpoints for bounds. Fit also scans terrain and both decoration
+layers. It adds the requested margin; an empty document starts with 16 × 12.
+No structural object is implicitly removed. At most 128 diagnostic entries are
+rendered while the full blocker count is retained.
+
+Cell and safe-integer checks precede allocation. Exact canonical UTF-8 size is
+calculated using enum string lengths for the retained/default dense layers,
+normal canonical serialization for translated entities/dimensions, and cached
+unchanged bytes per immutable document. This rejects the 512 KiB limit before
+cloning the candidate or constructing replacement layers. The final candidate
+still passes the shared parser before publication.
+
+The UI owns the staged target, source revision and painted-loss confirmation.
+Numeric fields, four-side add-space, fit and eight pointer/keyboard handles use
+the same analysis. Preview never changes the model, selection or viewport. Apply
+rechecks the current revision and analysis, then publishes one `Resize map`
+transaction. Cancel, invalid proposals and true no-ops do not dirty recovery or
+consume undo. Actual browser and persistence acceptance is separate from the
+core/DOM evidence in [large-map verification](evidence/2026-10-01-large-maps/README.md).
