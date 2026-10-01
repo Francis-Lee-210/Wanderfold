@@ -1,0 +1,428 @@
+{
+  "schemaVersion": 1,
+  "note": "Source rectangles only; generated PNG bytes stay unchanged. Sprite anchors relative to each rect, in source pixels. Soles measured separately for each pose. Prop rects follow actual atlas placement, not requested grid.",
+  "sprites": {
+    "student-idle": {
+      "asset": "student-locomotion-v1",
+      "rect": [
+        0,
+        0,
+        384,
+        512
+      ],
+      "anchor": [
+        174,
+        490
+      ],
+      "referenceHeight": 467
+    },
+    "student-run-0": {
+      "asset": "student-locomotion-v1",
+      "rect": [
+        384,
+        0,
+        384,
+        512
+      ],
+      "anchor": [
+        223,
+        490
+      ],
+      "referenceHeight": 467
+    },
+    "student-run-1": {
+      "asset": "student-locomotion-v1",
+      "rect": [
+        768,
+        0,
+        384,
+        512
+      ],
+      "anchor": [
+        228,
+        490
+      ],
+      "referenceHeight": 467
+    },
+    "student-run-2": {
+      "asset": "student-locomotion-v1",
+      "rect": [
+        1152,
+        0,
+        384,
+        512
+      ],
+      "anchor": [
+        230,
+        490
+      ],
+      "referenceHeight": 467
+    },
+    "student-run-3": {
+      "asset": "student-locomotion-v1",
+      "rect": [
+        0,
+        512,
+        384,
+        512
+      ],
+      "anchor": [
+        190,
+        460
+      ],
+      "referenceHeight": 467
+    },
+    "student-jump": {
+      "asset": "student-locomotion-v1",
+      "rect": [
+        384,
+        512,
+        384,
+        512
+      ],
+      "anchor": [
+        208,
+        362
+      ],
+      "referenceHeight": 467
+    },
+    "student-fall": {
+      "asset": "student-locomotion-v1",
+      "rect": [
+        768,
+        512,
+        384,
+        512
+      ],
+      "anchor": [
+        211,
+        446
+      ],
+      "referenceHeight": 467
+    },
+    "student-landing": {
+      "asset": "student-locomotion-v1",
+      "rect": [
+        1152,
+        512,
+        384,
+        512
+      ],
+      "anchor": [
+        222,
+        461
+      ],
+      "referenceHeight": 467
+    },
+    "student-idle-alt": {
+      "asset": "student-actions-v1",
+      "rect": [
+        0,
+        0,
+        384,
+        512
+      ],
+      "anchor": [
+        192,
+        494
+      ],
+      "referenceHeight": 483
+    },
+    "student-operate": {
+      "asset": "student-actions-v1",
+      "rect": [
+        384,
+        0,
+        384,
+        512
+      ],
+      "anchor": [
+        200,
+        492
+      ],
+      "referenceHeight": 483
+    },
+    "student-ride": {
+      "asset": "student-actions-v1",
+      "rect": [
+        768,
+        0,
+        384,
+        512
+      ],
+      "anchor": [
+        195,
+        494
+      ],
+      "referenceHeight": 483
+    },
+    "student-board": {
+      "asset": "student-actions-v1",
+      "rect": [
+        1152,
+        0,
+        384,
+        512
+      ],
+      "anchor": [
+        202,
+        492
+      ],
+      "referenceHeight": 483
+    },
+    "student-setback": {
+      "asset": "student-actions-v1",
+      "rect": [
+        0,
+        512,
+        384,
+        512
+      ],
+      "anchor": [
+        200,
+        485
+      ],
+      "referenceHeight": 483
+    },
+    "student-recover": {
+      "asset": "student-actions-v1",
+      "rect": [
+        384,
+        512,
+        384,
+        512
+      ],
+      "anchor": [
+        201,
+        474
+      ],
+      "referenceHeight": 483
+    },
+    "student-finish-0": {
+      "asset": "student-actions-v1",
+      "rect": [
+        768,
+        512,
+        384,
+        512
+      ],
+      "anchor": [
+        205,
+        490
+      ],
+      "referenceHeight": 483
+    },
+    "student-finish-1": {
+      "asset": "student-actions-v1",
+      "rect": [
+        1152,
+        512,
+        384,
+        512
+      ],
+      "anchor": [
+        205,
+        490
+      ],
+      "referenceHeight": 483
+    },
+    "material-concrete": {
+      "asset": "campus-materials-v1",
+      "rect": [
+        3,
+        3,
+        506,
+        506
+      ]
+    },
+    "material-brick": {
+      "asset": "campus-materials-v1",
+      "rect": [
+        515,
+        3,
+        506,
+        506
+      ]
+    },
+    "material-steel": {
+      "asset": "campus-materials-v1",
+      "rect": [
+        1027,
+        3,
+        506,
+        506
+      ]
+    },
+    "material-limestone": {
+      "asset": "campus-materials-v1",
+      "rect": [
+        3,
+        515,
+        506,
+        506
+      ]
+    },
+    "material-timber": {
+      "asset": "campus-materials-v1",
+      "rect": [
+        515,
+        515,
+        506,
+        506
+      ]
+    },
+    "material-theatre": {
+      "asset": "campus-materials-v1",
+      "rect": [
+        1027,
+        515,
+        506,
+        506
+      ]
+    },
+    "backdrop-courtyard": {
+      "asset": "courtyard-backdrop-v1",
+      "rect": [
+        0,
+        0,
+        1844,
+        853
+      ]
+    },
+    "backdrop-clocktower": {
+      "asset": "clocktower-backdrop-v1",
+      "rect": [
+        0,
+        0,
+        1844,
+        853
+      ]
+    },
+    "backdrop-hiwa": {
+      "asset": "hiwa-backdrop-v1",
+      "rect": [
+        0,
+        0,
+        1844,
+        853
+      ]
+    },
+    "backdrop-city": {
+      "asset": "city-backdrop-v1",
+      "rect": [
+        0,
+        0,
+        1844,
+        853
+      ]
+    },
+    "backdrop-harbour": {
+      "asset": "harbour-backdrop-v1",
+      "rect": [
+        0,
+        0,
+        1844,
+        853
+      ]
+    },
+    "backdrop-workshop": {
+      "asset": "interiors-backdrops-v1",
+      "rect": [
+        0,
+        0,
+        1536,
+        340
+      ]
+    },
+    "backdrop-library": {
+      "asset": "interiors-backdrops-v1",
+      "rect": [
+        0,
+        356,
+        1536,
+        318
+      ]
+    },
+    "backdrop-theatre": {
+      "asset": "interiors-backdrops-v1",
+      "rect": [
+        0,
+        691,
+        1536,
+        333
+      ]
+    },
+    "checkpoint-unlit": {
+      "asset": "campus-props-v1",
+      "rect": [
+        141,
+        96,
+        151,
+        391
+      ]
+    },
+    "checkpoint-lit": {
+      "asset": "campus-props-v1",
+      "rect": [
+        462,
+        96,
+        156,
+        391
+      ]
+    },
+    "goal": {
+      "asset": "campus-props-v1",
+      "rect": [
+        730,
+        91,
+        368,
+        395
+      ]
+    },
+    "goal-lit": {
+      "asset": "campus-props-v1",
+      "rect": [
+        1139,
+        91,
+        369,
+        395
+      ]
+    },
+    "spike": {
+      "asset": "campus-props-v1",
+      "rect": [
+        47,
+        667,
+        132,
+        191
+      ]
+    },
+    "console": {
+      "asset": "campus-props-v1",
+      "rect": [
+        520,
+        591,
+        219,
+        313
+      ]
+    },
+    "console-sound": {
+      "asset": "campus-props-v1",
+      "rect": [
+        873,
+        585,
+        240,
+        319
+      ]
+    },
+    "console-quiet": {
+      "asset": "campus-props-v1",
+      "rect": [
+        1220,
+        582,
+        220,
+        322
+      ]
+    }
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "hiwaReference": {
+    "url": "https://www.thermosash.co.nz/project-gallery/education/university-of-auckland-recreation-and-wellness-centre-hiwa/",
+    "imageUrl": "https://www.thermosash.co.nz/media/tyxdj2nd/uoa-rwc-310-05.jpg",
+    "role": "Exterior massing only; not bundled in game"
+  },
+  "sources": [
+    {
+      "id": "student-locomotion-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-f6c4e4d2-db27-4890-95a1-880eed4fe303.png",
+      "master": "masters/student-locomotion-v1.png",
+      "prompt": "prompts/student-locomotion-v1.txt",
+      "references": [
+        "art/campus-comic/p1/images/c01-a-v4.png",
+        "art/campus-comic/p1/images/k03-v1.png"
+      ],
+      "status": "integration-review",
+      "transparent": true,
+      "sha256": "ffea4f07e69477d673c4e4e3accc17794ca09c74369238413b6b40ba92cffd01",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2121210,
+      "promptSha256": "727950ff2bf4fc272bf123317016f91d4c0969feec9287efcd0cb0b925e40ccb",
+      "referenceHashes": {
+        "art/campus-comic/p1/images/c01-a-v4.png": "1ecfd81137bf9b8621dfd418423456fa604c62e7431004449a6b1d605a84e130",
+        "art/campus-comic/p1/images/k03-v1.png": "bd64b9a7e58f9f84269b952a9eb0a76ffc527a5548c267f6b8f0d0c0ac9a5db8"
+      },
+      "promptVerbatim": "Production artwork for Swaybound's approved original UoA campus comic game. Match the supplied approved reference: confident variable ink outlines, angular cel-shaded warm/cool colour planes, selective Ben-Day halftones, controlled cyan/magenta print edges. Contemporary American urban comic inspired by Across the Spider-Verse, not watercolor, not glossy 3D. No brand logos or superhero motifs.\nGenerate a PRODUCTION SPRITE SHEET on a truly transparent alpha background, 4 equally sized columns by 2 equally sized rows, landscape 1536x1024. Exactly EIGHT isolated whole-body sprites, one centred inside each 384x512 cell, never touching cell boundaries; 35px clear padding. No grid lines, labels, ground, backdrops, text or shadows cast on a surface.\nInput 1 is authoritative C01-A v4 character identity and clothes. Input 2 supplies the desired subtle dark violet/cyan halftone edge shadow: integrate only a narrow fine stippled fringe immediately around the silhouette, no opaque square or large halo.\nKeep EXACT original v4 face, short dark hair under cream hood, teal jacket, rust backpack, charcoal trousers, narrow cream/deep-teal/rust high-top trainers WITHOUT logos. Adult student proportions. All eight are strictly SIDE PROFILE facing RIGHT, same body scale and same head size. Backpack remains behind their body, straps consistent, feet fully visible. Each upright body from hood to sole about 400 source pixels high.\nCell order left-to-right then next row:\n1 calm standing idle, slight natural forward attention, both feet grounded.\n2 run cycle contact A: right leg long forward, left leg back, opposite arms.\n3 run cycle passing A: supporting right leg under body, left knee coming forward.\n4 run cycle contact B: left leg long forward, right leg back, opposite arms.\n5 run cycle passing B: supporting left leg under body, right knee coming forward.\n6 rising jump: hips lift, knees comfortably bent, arms balance forward, whole body side profile.\n7 falling: legs reaching down for landing, arms out slightly for balance, whole body side profile.\n8 landing: moderate knee bend and lowered hips, grounded feet, backpack weight settling.\nAlign grounded soles of cells 1-5 and 8 to roughly 470px within each cell. Jump/fall soles also inside safe cell margins. Real anatomical motion, distinct poses, no duplicate pasted poses, no flipping one pose to fake stride, no merged limbs or cropped hood. Do not draw any reference sheet captions, architecture or portrait insets.\n\n",
+      "promptVerbatimSha256": "3e60aceb58d2f6021d6e8661fbb3b275e1a342be323badcef0f01582ca1dd92b"
+    },
+    {
+      "id": "student-actions-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-e22dc9f8-1fb6-4af8-9019-73b69e32aa9c.png",
+      "master": "masters/student-actions-v1.png",
+      "prompt": "prompts/student-actions-v1.txt",
+      "references": [
+        "art/campus-comic/p1/images/c01-a-v4.png",
+        "art/campus-comic/p1/images/k03-v1.png"
+      ],
+      "status": "integration-review",
+      "transparent": true,
+      "sha256": "ad05edfb1db6c79281f8f432f32af68d121b1b38ddc614fb926e93925df1ab2d",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2254459,
+      "promptSha256": "8fa2cca4730aa615156a723341a1552b2c43037f2dba1cfa84f8dd3fbd37e966",
+      "referenceHashes": {
+        "art/campus-comic/p1/images/c01-a-v4.png": "1ecfd81137bf9b8621dfd418423456fa604c62e7431004449a6b1d605a84e130",
+        "art/campus-comic/p1/images/k03-v1.png": "bd64b9a7e58f9f84269b952a9eb0a76ffc527a5548c267f6b8f0d0c0ac9a5db8"
+      },
+      "promptVerbatim": "Production artwork for Swaybound's approved original UoA campus comic game. Match the supplied approved reference: confident variable ink outlines, angular cel-shaded warm/cool colour planes, selective Ben-Day halftones, controlled cyan/magenta print edges. Contemporary American urban comic inspired by Across the Spider-Verse, not watercolor, not glossy 3D. No brand logos or superhero motifs.\nGenerate a PRODUCTION SPRITE SHEET with genuinely transparent alpha background. EXACTLY 8 isolated full-body sprites in a regular 4-column 2-row grid, 1536x1024 landscape, each 384x512 cell with 35px clear padding, no visible grid. All sprites same scale (standing height about400px), whole feet/hood/hands visible. No text, surface, scenery or ground shadow.\nInput 1 C01-A v4 defines exact character face, hairstyle, cream hood, teal jacket, rust backpack, charcoal trousers and slim debranded cream/teal/rust high-tops. Input 2 defines narrow halftone edge vignette treatment: a subtle violet/cyan stipple immediately outside/along the outline. Do not copy any other scene content.\nAll poses face RIGHT in strict side view, no frontal hero pose. Cell order:\n1 steady standing idle with attentive slightly tired expression and relaxed hands.\n2 operating pose: one arm reaches forward at waist height to a nearby control, other balances; DO NOT draw the control itself.\n3 steady riding pose: feet apart on same plane, knees soft, arms balance subtly.\n4 boarding/disembarking step: one foot extends forward, trailing foot still planted, no boat or platform drawn.\n5 brief nonviolent setback pose: recoiling slightly with hands near torso, no injury.\n6 recovering pose: a small crouch then rising, face visible, not lying down.\n7 completion pose A: upright with one small relaxed fist raised near shoulder.\n8 completion pose B: same position with fist slightly higher and a modest relieved smile.\nPreserve natural anatomy, same size head and bag, deliberate separate arms/legs. Grounded soles at about470px within each cell; crouch/recovery body height may shorten without scaling the head. No logo, letters, extra objects, paper background, checkered background or ambient opaque halo.\n\n",
+      "promptVerbatimSha256": "d2451eb7cebbe980667b9e1b12a730274de263b2fe65e5e30f411503abc9988a"
+    },
+    {
+      "id": "courtyard-backdrop-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-15fec13b-6aca-4bbf-8429-b032c71d7203.png",
+      "master": "masters/courtyard-backdrop-v1.png",
+      "prompt": "prompts/courtyard-backdrop-v1.txt",
+      "references": [
+        "art/campus-comic/p1/images/k01-v2.png"
+      ],
+      "status": "integration-review",
+      "transparent": false,
+      "sha256": "bf60625a365bd7443ba4b016695078374fb63f3c63b359c7cfaf72c58cb0d8fe",
+      "width": 1844,
+      "height": 853,
+      "bytes": 3214017,
+      "promptSha256": "73ba6d49062156cbfc6907e0f1f4515521345012ff0067212ee328cd518499aa",
+      "referenceHashes": {
+        "art/campus-comic/p1/images/k01-v2.png": "1de3509cd824a83d031d15d5e8b5faad86fcded60d508fdd8ec7c52dd3e9f9e8"
+      },
+      "promptVerbatim": "Production artwork for Swaybound's approved original UoA campus comic game. Match the supplied approved reference: confident variable ink outlines, angular cel-shaded warm/cool colour planes, selective Ben-Day halftones, controlled cyan/magenta print edges. Contemporary American urban comic inspired by Across the Spider-Verse, not watercolor, not glossy 3D. No brand logos or superhero motifs.\nCreate a wide LANDSCAPE ENVIRONMENT BACKGROUND PLATE, approximately 2.16:1. It is a single background layer for a side-scrolling game, not a complete game screenshot.\nUse the approved K01 courtyard image as the architecture/style reference. Show its recognizable modern UoA silver-white glazed building with vertical fins, glass circulation shaft, dark horizontal classroom block, triangular shade canopy, picnic lawn, trees and distant planted beds. Keep the bright clear sky and cream/teal/sunny foliage palette.\nREMOVE ALL foreground gameplay geometry: no cutaway concrete wall, no horizontal playable deck, no floating platforms, no pits, no spikes, no checkpoint lamps, no hero, no compass, no title or UI. Fill that former foreground portion with coherent distant courtyard lawn and low background architecture receding gently, never adding a distinct dark walkable edge. Picnic tables belong only to the middle distance and are grounded.\nBuildings belong across the middle 60% of the image, open sky in upper35%; lower20% remains low-contrast lawn/paving, suitable for being covered by separately rendered terrain. No clock tower in this courtyard. Architecture signage only \"UNIVERSITY OF AUCKLAND\", correctly spelled, optional small. Bold ink detail in buildings, but overall background contrasts softer than a future foreground player. No foreground framing foliage that could obscure gameplay. Full-bleed environment, no border or captions.\n\n",
+      "promptVerbatimSha256": "b5078f75af51aed02e0fa642cd64717fcfcdced258cdb9dcd2adcd136dc1a13c"
+    },
+    {
+      "id": "clocktower-backdrop-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-765e93aa-fa09-43bb-be25-6e73a827c13c.png",
+      "master": "masters/clocktower-backdrop-v1.png",
+      "prompt": "prompts/clocktower-backdrop-v1.txt",
+      "references": [
+        "art/campus-comic/p1/images/k03-v1.png"
+      ],
+      "status": "integration-review",
+      "transparent": false,
+      "sha256": "f0720086df5676503f3d5944bd37ec6584b571571998139cc3923cfeaeaf8055",
+      "width": 1844,
+      "height": 853,
+      "bytes": 3189274,
+      "promptSha256": "69958d81de9202592bf159d7e000db7805d9da7e82bfaa897f57439e6cee957e",
+      "referenceHashes": {
+        "art/campus-comic/p1/images/k03-v1.png": "bd64b9a7e58f9f84269b952a9eb0a76ffc527a5548c267f6b8f0d0c0ac9a5db8"
+      },
+      "promptVerbatim": "Production artwork for Swaybound's approved original UoA campus comic game. Match the supplied approved reference: confident variable ink outlines, angular cel-shaded warm/cool colour planes, selective Ben-Day halftones, controlled cyan/magenta print edges. Contemporary American urban comic inspired by Across the Spider-Verse, not watercolor, not glossy 3D. No brand logos or superhero motifs.\nCreate a production BACKGROUND PLATE only, landscape 2.16:1. Repaint the approved ClockTower K03 scene as the distant environment, preserving the FULL white University of Auckland ClockTower, its slender carved vertical stonework, pointed crown, tall arched windows, entrance and rooflines. Never clip the tower tip. Keep calm pale teal sky, white limestone, honey foliage, grass courtyard. Softer ink contrast than a foreground player. Architecture belongs to middle distance. REMOVE the foreground cutaway terrain, all mechanical bridges, compass dials, player, UI, checkpoint and floating platforms. The lower20% becomes low-contrast lawn and distant garden paving, without a dark horizontal playable ledge. No words or labels. One complete landmark only, not a repeat texture.\n",
+      "promptVerbatimSha256": "69958d81de9202592bf159d7e000db7805d9da7e82bfaa897f57439e6cee957e"
+    },
+    {
+      "id": "city-backdrop-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-9113e361-5c11-4707-ac5b-1d3b653aa863.png",
+      "master": "masters/city-backdrop-v1.png",
+      "prompt": "prompts/city-backdrop-v1.txt",
+      "references": [
+        "art/campus-comic/p1/images/k05-v2.png"
+      ],
+      "status": "integration-review",
+      "transparent": false,
+      "sha256": "f39cddc583af6d3f5a00dded4a48d4d8f3f0e89ab6d6bd7c52adff2df049ca82",
+      "width": 1844,
+      "height": 853,
+      "bytes": 2486726,
+      "promptSha256": "e742d4bd291f9398e875e52551a5ab7e318b8883cc2a53e2e1efe603a43b9715",
+      "referenceHashes": {
+        "art/campus-comic/p1/images/k05-v2.png": "aefa50e584d2ba3a816170d29aff8c244b2bd86d738f9f1c5eac2f48463fcb9a"
+      },
+      "promptVerbatim": "Production artwork for Swaybound's approved original UoA campus comic game. Match the supplied approved reference: confident variable ink outlines, angular cel-shaded warm/cool colour planes, selective Ben-Day halftones, controlled cyan/magenta print edges. Contemporary American urban comic inspired by Across the Spider-Verse, not watercolor, not glossy 3D. No brand logos or superhero motifs.\nProduction background plate, landscape approximately2.16:1, from approved K05 v2's Auckland skyline. Preserve full Sky Tower with the complete antenna, recognizable slender concrete shaft and circular observation bulge, generous sky above its tip, dusk apricot-to-violet sky, teal-purple city silhouettes with small warm windows. Buildings in middle distance with soft outlined shapes; painterly print halftones but NOT watercolor. REMOVE the player, all foreground walkable terrain, gaps, bridges, UI, signs, checkpoints, and mechanism structures. Lowerquarter is soft layered city silhouettes, no distinct horizontal surface. One skyline, no repeated towers. Fullbleed no labels/caption/frame.\n",
+      "promptVerbatimSha256": "e742d4bd291f9398e875e52551a5ab7e318b8883cc2a53e2e1efe603a43b9715"
+    },
+    {
+      "id": "harbour-backdrop-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-400d1477-ef96-40fe-871d-d1611f4f4328.png",
+      "master": "masters/harbour-backdrop-v1.png",
+      "prompt": "prompts/harbour-backdrop-v1.txt",
+      "references": [
+        "art/campus-comic/p1/images/k05-v2.png"
+      ],
+      "status": "integration-review",
+      "transparent": false,
+      "sha256": "9c0866ae26f1289d1803850f2c5dea72c71555c0bfdb6197f3729049f1600389",
+      "width": 1844,
+      "height": 853,
+      "bytes": 2693804,
+      "promptSha256": "80ef650cf73a3af1349cf72826609f0d107ff79f5d40fa9078ab90b9fccda7ed",
+      "referenceHashes": {
+        "art/campus-comic/p1/images/k05-v2.png": "aefa50e584d2ba3a816170d29aff8c244b2bd86d738f9f1c5eac2f48463fcb9a"
+      },
+      "promptVerbatim": "Production artwork for Swaybound's approved original UoA campus comic game. Match the supplied approved reference: confident variable ink outlines, angular cel-shaded warm/cool colour planes, selective Ben-Day halftones, controlled cyan/magenta print edges. Contemporary American urban comic inspired by Across the Spider-Verse, not watercolor, not glossy 3D. No brand logos or superhero motifs.\nProduction side-scrolling background plate, wide landscape2.16:1. Auckland waterfront viewed from a campus student's afternoon walk: pale blue sky and long white clouds, darkteal low city and harbour silhouettes faraway, calm turquoise water and low distant marina piers, tiny white sailboats, cream dock buildings and redbrown coastal retaining walls in middle distance. Open clear spacious composition, warm honey daylight, limited magentacyan halftone shadow accents. No SkyTower required in this view. No close boats/platforms/foreground walkway/terrain/hazards/player/UI/text. Water lower45%, low contrast; horizon upperthird, ground will be supplied by runtime. Architecture distant enough not confused with playable surfaces. No frame. Referenceimage only defines comic rendering style.\n",
+      "promptVerbatimSha256": "80ef650cf73a3af1349cf72826609f0d107ff79f5d40fa9078ab90b9fccda7ed"
+    },
+    {
+      "id": "interiors-backdrops-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-4c3379c4-51e8-4f60-be15-4802a4036db9.png",
+      "master": "masters/interiors-backdrops-v1.png",
+      "prompt": "prompts/interiors-backdrops-v1.txt",
+      "references": [
+        "art/campus-comic/p1/images/k01-v2.png"
+      ],
+      "status": "integration-review",
+      "transparent": false,
+      "sha256": "d0c58429cd72e813c6837fd906d94d27578dad941857185d1dc7867f80ddc233",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 3191590,
+      "promptSha256": "0c5deeb9f0ae2a9c48ae7b16527d741136bc61cf8bd1f3b2afaa554f26a76c8d",
+      "referenceHashes": {
+        "art/campus-comic/p1/images/k01-v2.png": "1de3509cd824a83d031d15d5e8b5faad86fcded60d508fdd8ec7c52dd3e9f9e8"
+      },
+      "promptVerbatim": "Production artwork for Swaybound's approved original UoA campus comic game. Match the supplied approved reference: confident variable ink outlines, angular cel-shaded warm/cool colour planes, selective Ben-Day halftones, controlled cyan/magenta print edges. Contemporary American urban comic inspired by Across the Spider-Verse, not watercolor, not glossy 3D. No brand logos or superhero motifs.\nCreate an ENVIRONMENT ATLAS: THREE wide horizontal panorama strips stacked vertically, 1536x1024 total. Each strip independent seamless edge-to-edge scene, with a narrow 12px empty cream gutter between strips. No captions, people, UI, icons or foreground gameplay platforms. One strip TOP(0..333px): UoA-inspired student sound workshop/rehearsal room, teal acoustic wall panels, small rust-orange padded panels, warm wood slats, a few grounded instrument cases and a bulletin board with NO legible text, warm daylight left. Strip MIDDLE(345..678px): tranquil university library gallery, cream shelves, dark teal books, large window overlooking a green courtyard, golden reading lamps and distant grounded tables, restrained honeygreen light. Strip BOTTOM(690..1024px): campus black-box student theatre, indigo stage curtains, darkviolet rafters and side lights, cream sculptural paper stage scenery in distant background, soft amber pools of light, comfortable mysterious atmosphere not horror. Every strip side-scrolling BACKGROUND only, architectural depth modest. Bottom20% of each strip stays subdued wall/floor with no hard dark ledge. No floating objects, no unsupported seats. Coherent approved comic style across three different rooms. Use the reference solely for visual vocabulary, not its building.\n",
+      "promptVerbatimSha256": "0c5deeb9f0ae2a9c48ae7b16527d741136bc61cf8bd1f3b2afaa554f26a76c8d"
+    },
+    {
+      "id": "campus-materials-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-f460ee1f-330b-4515-bd33-539431e511cb.png",
+      "master": "masters/campus-materials-v1.png",
+      "prompt": "prompts/campus-materials-v1.txt",
+      "references": [
+        "art/campus-comic/p1/images/k03-v1.png"
+      ],
+      "status": "integration-review",
+      "transparent": false,
+      "sha256": "3530012def701ea8c7860427c75362c32a59f5229a220368d3dbdab379f94163",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 3309310,
+      "promptSha256": "f58b1eada168c31ffe9f43b16a71cde0b985af4e19326551ca2295ab9651ecff",
+      "referenceHashes": {
+        "art/campus-comic/p1/images/k03-v1.png": "bd64b9a7e58f9f84269b952a9eb0a76ffc527a5548c267f6b8f0d0c0ac9a5db8"
+      },
+      "promptVerbatim": "Production artwork for Swaybound's approved original UoA campus comic game. Match the supplied approved reference: confident variable ink outlines, angular cel-shaded warm/cool colour planes, selective Ben-Day halftones, controlled cyan/magenta print edges. Contemporary American urban comic inspired by Across the Spider-Verse, not watercolor, not glossy 3D. No brand logos or superhero motifs.\nProduction game material texture ATLAS, 1536x1024 landscape, exact 3 columns x 2 rows of six edge-to-edge rectangular texture swatches, each512x512. No gaps or labels. Orthographic flat elevation, no perspective, no objects, no background scenes, no platforms. Top row left: cream grey campus poured concrete wall with sparse warm ink seams, restrained blue-violet shadow patches and fine halftone. Topmiddle: redbrown campus brick retaining wall with consistent horizontal courses, ink edges and small warm shadows. Topright: deepteal painted steel panel with small rivets, thin black ink seam and sparse cyan scuff marks. Bottomleft: square pale limestone pavement slabs, restrained grey seams and cream highlight. Bottommiddle: warm honey timber decking side elevation, slender parallel horizontal board grain, dark outlined joints. Bottomright: very dark indigo theatre structural panel, quiet purple halftone accents. All six fairly low frequency texture, readable when scaled to128worldpixels; no text or symbols, no diagonal hazard markings. Swatches entirely full bleed rects; do not create tile outlines across scene beyond natural seams.\n",
+      "promptVerbatimSha256": "f58b1eada168c31ffe9f43b16a71cde0b985af4e19326551ca2295ab9651ecff"
+    },
+    {
+      "id": "campus-props-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-5e900be5-4a31-4034-9f05-726b2a6a5c8e.png",
+      "master": "masters/campus-props-v1.png",
+      "prompt": "prompts/campus-props-v1.txt",
+      "references": [
+        "art/campus-comic/p1/images/k03-v1.png"
+      ],
+      "status": "integration-review",
+      "transparent": true,
+      "sha256": "9b2b7bb3621e4511921d30c9dbe0756957ef79f5c8ac3b9786626719a40644ad",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1944232,
+      "promptSha256": "15abc03fc3e84d6fc2fbdd918cca3d4eec364e2b584861176437cace8eb299df",
+      "referenceHashes": {
+        "art/campus-comic/p1/images/k03-v1.png": "bd64b9a7e58f9f84269b952a9eb0a76ffc527a5548c267f6b8f0d0c0ac9a5db8"
+      },
+      "promptVerbatim": "Production artwork for Swaybound's approved original UoA campus comic game. Match the supplied approved reference: confident variable ink outlines, angular cel-shaded warm/cool colour planes, selective Ben-Day halftones, controlled cyan/magenta print edges. Contemporary American urban comic inspired by Across the Spider-Verse, not watercolor, not glossy 3D. No brand logos or superhero motifs.\nTransparent production PROP ATLAS 1536x1024 with exactly eight isolated items in regular4column2row grid (384x512 each), all side elevation or front flatgameplane, generous40px transparent margin, no text/labels/background/floor/characters. Original campus industrial design: cream painted metal, deepteal housings, rust trim, sparse precise halftone ink. Each object complete, strong simple silhouette. Cellorder:\n1 unlit checkpoint: narrow darkteal campus pathlight pillar with cream square lamp and visible flat supporting foot, 330px tall.\n2 exact same checkpoint with amber warm lamp illuminated, no giant opaque glow.\n3 goal: open campus doorway framed by cream limestone piers and teal lintel, door open clear central passage, solid threshold but NO enclosing back wall, 400px tall.\n4 same goal doorway with small amber light and rust pennant above, no words.\n5 row of THREE SHARP mechanical triangular spikes, silver/cream blades, blackinkoutline, rusty red dangerous innertriangle, small continuous steel base; frontal flat sideview, width290height170.\n6 low campus control pedestal with darkteal solid base and blank cream face area, rounded corners, rustsmallbolts, 240px tall. Face blank for dynamic symbols.\n7 compact sound-instrument console: darkteal metal base, accordionlike amber grill on lowerhalf, blank cream screen above, 240px tall, no microphoneicon.\n8 quiet gallery light-instrument console: same scale, cream and teal pedestal with violet crystalshaped illuminated area in center, contained glow, solidfoot.\nNo overlap of adjacentcells, no atmospheric haze, no fake checkered background, no drop shadows. Keep transparent alpha clean around every object.\n",
+      "promptVerbatimSha256": "15abc03fc3e84d6fc2fbdd918cca3d4eec364e2b584861176437cace8eb299df"
+    },
+    {
+      "id": "hiwa-backdrop-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-16d86823-d2fd-42ae-801e-e25e6de5b5bb.png",
+      "master": "masters/hiwa-backdrop-v2.png",
+      "prompt": "prompts/hiwa-backdrop-v2.txt",
+      "references": [
+        "art/campus-comic/production/masters/hiwa-backdrop-v1.png",
+        "art/campus-comic/production/hiwa-facade-reference.jpg"
+      ],
+      "status": "integration-review",
+      "transparent": false,
+      "sha256": "8b4cf8743229ff1a7c2ddb48a1f728a1fdf3bc9704e2a2cb23ba50880341505a",
+      "width": 1844,
+      "height": 853,
+      "bytes": 2784379,
+      "promptSha256": "6ebc16d83e32798b6a76d0a25cd6b7ea03669f2188fac0a93034ddc5a2d40903",
+      "referenceHashes": {
+        "art/campus-comic/production/masters/hiwa-backdrop-v1.png": "c742460d8cbea6ca9905b276dc134ff53a087b8dfa82b4bb7220269d93618b9c",
+        "art/campus-comic/production/hiwa-facade-reference.jpg": "a3710a81b94a89772be34b32d1423530ee8c1f9755e86a805f6858b5435201c1"
+      },
+      "promptVerbatim": "Edit this exact Hiwa campus comic background with one localized change only: add the real University signage to the large pale silver facade panel on the upper LEFT portion of the main Hiwa building, matching the position and dark navy raised letter look of reference2. The sign must read exactly, using these three lines:\nUNIVERSITY OF\nAUCKLAND\nWaipapa Taumata Rau\nThe top two lines are bold uppercase sans-serif, the third is smaller mixed case. Spelling and exact capitalization are critical; M\u0101ori line is directly below AUCKLAND, with enough space and clear legibility. Keep all wording together on that facade, perspective aligned with its existing rectangular panels. Preserve EVERYTHING ELSE: building size, fins, rooftop enclosure, grass, sky, trees, celshading, halftone style, image dimensions, framing and camera. Do not crop, zoom, reposition or redesign anything else. No other text or logo. This is an architectural sign, not a caption or UI.\n",
+      "promptVerbatimSha256": "6ebc16d83e32798b6a76d0a25cd6b7ea03669f2188fac0a93034ddc5a2d40903"
+    },
+    {
+      "id": "hiwa-backdrop-v1-superseded",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-9c94c8f9-a96b-44d6-a270-f1215d873888.png",
+      "master": "masters/hiwa-backdrop-v1.png",
+      "prompt": "prompts/hiwa-backdrop-v1.txt",
+      "references": [
+        "art/campus-comic/production/hiwa-facade-reference.jpg",
+        "art/campus-comic/p1/images/k01-v2.png"
+      ],
+      "status": "superseded",
+      "transparent": false,
+      "sha256": "c742460d8cbea6ca9905b276dc134ff53a087b8dfa82b4bb7220269d93618b9c",
+      "width": 1844,
+      "height": 853,
+      "bytes": 2880359,
+      "promptSha256": "c0395c558e3253fad083095a0ff267bf467a449850b4b963476432ac75b12d2c",
+      "referenceHashes": {
+        "art/campus-comic/production/hiwa-facade-reference.jpg": "a3710a81b94a89772be34b32d1423530ee8c1f9755e86a805f6858b5435201c1",
+        "art/campus-comic/p1/images/k01-v2.png": "1de3509cd824a83d031d15d5e8b5faad86fcded60d508fdd8ec7c52dd3e9f9e8"
+      },
+      "promptVerbatim": "Production artwork for Swaybound's approved original UoA campus comic game. Match the supplied approved reference: confident variable ink outlines, angular cel-shaded warm/cool colour planes, selective Ben-Day halftones, controlled cyan/magenta print edges. Contemporary American urban comic inspired by Across the Spider-Verse, not watercolor, not glossy 3D. No brand logos or superhero motifs.\nProduction environment BACKGROUND plate, wide2.16:1 landscape. Reference1 is verified exterior of Hiwa Recreation Centre at UoA, supplied by facade manufacturer Thermosash. Retain its particular silver-white steel facade, very strong thin vertical fins alternating with turquoise glazed strips, recessed central glass stair tower, huge open rectangular steel rooftop sport enclosure, and low sloping planted lawn in middle distance. Reference2 sets the approved campus comic ink/cel/halftone language. Compose this recognizable whole building in the middle distance so rooftop enclosure remains fully in frame with ample sky; place main building from30% to85% imagewidth and add low university courtyard buildings at left. Warm earlyafternoon light, cream, silver, turquoise, honeygreen. Distinctive fullrooftop steelcage cannot be omitted. No text, logos, people, gameplay platforms, elevators, bridges, UI, foreground cutawayground or pits. These game objects will be added separately at runtime. Lowerquarter lowcontrast lawn/paving with no dark horizontal walkable outline. No imageframe. Interpret as game illustration based on the building, not an exact campus navigation map.\n",
+      "promptVerbatimSha256": "c0395c558e3253fad083095a0ff267bf467a449850b4b963476432ac75b12d2c"
+    }
+  ]
+}
