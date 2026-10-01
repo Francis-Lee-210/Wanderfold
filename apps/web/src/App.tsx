@@ -3,6 +3,7 @@ import { clearPlaytestAccess, retainPlaytestOwner } from './playtests/access-vau
 import './account/account.css'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AuthGate } from './account/AuthGate'
+import { AccountSettings } from './account/AccountSettings'
 import { ProjectLibrary } from './projects/ProjectLibrary'
 import { ProjectEditor } from './projects/ProjectEditor'
 import { ACCESS_CHANGED_EVENT, errorMessage, localApi } from './projects/api'
@@ -11,6 +12,7 @@ import { CommunityApp } from './community/CommunityApp'
 import { LearnPage } from './learn/LearnPage'
 
 function WorkshopApp() {
+  const accountRoute = location.pathname === '/account' || location.pathname === '/account/'
   const [account, setAccount] = useState<Account | null | undefined>(undefined)
   const [view, setView] = useState<{ type: 'library' | 'project'; record: ServerDraft | null; key: number }>({ type: 'library', record: null, key: 0 })
   const [error, setError] = useState(''); const [sessionValid, setSessionValid] = useState(true)
@@ -22,7 +24,7 @@ function WorkshopApp() {
   const markSession = useCallback((confirmed: boolean) => { sessionConfirmed.current = confirmed; setSessionValid(confirmed) }, [])
   const [entry, setEntry] = useState(() => {
     const params = new URLSearchParams(location.search)
-    return { token: location.pathname === '/reset-password' ? params.get('token') : null, error: params.get('error'), verified: params.has('verified') }
+    return { token: location.pathname === '/reset-password' ? params.get('token') : null, error: params.get('error'), verified: params.has('verified'), emailLinkReturned: params.get('accountEmail') === 'verified' }
   })
   useEffect(() => { if (location.search) history.replaceState(null, '', location.pathname) }, [])
   const refreshAccount = useCallback(async () => {
@@ -64,7 +66,9 @@ function WorkshopApp() {
     setView(current => ({ type: 'project', record, key: current.key + 1 }))
     return true
   }
-  return <>{view.type === 'library' && <nav className="learn-public-entry" aria-label="Learning navigation"><a href="/learn">Learn · editor, gameplay and mechanisms ↗</a></nav>}{error && <div className="session-error" role="alert">{error}<button onClick={() => { void refreshAccount() }}>Check connection / session</button></div>}{account === undefined ? <main className="opening-workshop" role="status">Opening your local workshop…</main> : view.type === 'project' && account && view.record ? <ProjectEditor key={view.key} account={account} record={view.record} leaveGuardRef={leaveGuardRef} sessionValid={sessionValid} onOpen={open} onBack={() => { setView(current => ({ type: 'library', record: null, key: current.key + 1 })); void refreshAccount() }} /> : account && !entry.token ? <><ProjectLibrary key={account.id} account={account} accessAvailable={sessionValid} onOpen={open} onSignOut={async () => { await localApi.auth('sign-out', {}); clearPlaytestAccess(); changed(); await refreshAccount() }} />{!sessionValid && <p className="opening-workshop" role="status">Checking account access…</p>}</> : <>{entry.error && <p className="session-error" role="alert">{entry.error}. Request a new verification or recovery link below.</p>}{entry.verified && !entry.error && <p className="verification-banner" role="status">Verification link returned. Sign in to let the server confirm your email and session.</p>}<AuthGate resetToken={entry.token} onResetComplete={async () => { changed(); await refreshAccount(); setEntry(current => ({ ...current, token: null })) }} onAuthenticated={async () => { changed(); await refreshAccount() }} /></>}</>
+  async function signOut() { await localApi.auth('sign-out', {}); clearPlaytestAccess(); changed(); await refreshAccount() }
+  async function identityChanged() { changed(); await refreshAccount() }
+  return <>{view.type === 'library' && <nav className="learn-public-entry" aria-label="Learning navigation"><a href="/learn">Learn · editor, gameplay and mechanisms ↗</a></nav>}{error && <div className="session-error" role="alert">{error}<button onClick={() => { void refreshAccount() }}>Check connection / session</button></div>}{account === undefined ? <main className="opening-workshop" role="status">Opening your local workshop…</main> : view.type === 'project' && account && view.record ? <ProjectEditor key={view.key} account={account} record={view.record} leaveGuardRef={leaveGuardRef} sessionValid={sessionValid} onOpen={open} onBack={() => { setView(current => ({ type: 'library', record: null, key: current.key + 1 })); void refreshAccount() }} /> : account && !entry.token ? <>{accountRoute ? <AccountSettings key={account.id} account={account} accessAvailable={sessionValid} onChanged={identityChanged} onSignOut={signOut} emailLinkReturned={entry.emailLinkReturned} /> : <ProjectLibrary key={account.id} account={account} accessAvailable={sessionValid} onOpen={open} onSignOut={signOut} />}{!sessionValid && <p className="opening-workshop" role="status">Checking account access…</p>}</> : <>{entry.error && <p className="session-error" role="alert">{entry.error}. Request a new verification or recovery link below.</p>}{(entry.verified || entry.emailLinkReturned) && !entry.error && <p className="verification-banner" role="status">Verification link returned. Sign in to let the server confirm your email and session.</p>}<AuthGate resetToken={entry.token} onResetComplete={async () => { changed(); await refreshAccount(); setEntry(current => ({ ...current, token: null })) }} onAuthenticated={identityChanged} /></>}</>
 }
 
 export default function App() {

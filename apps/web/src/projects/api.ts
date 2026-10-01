@@ -10,7 +10,7 @@ export function configuredApiOrigin(value: unknown): string {
 }
 export const API_ORIGIN = configuredApiOrigin(import.meta.env.VITE_API_ORIGIN)
 export const ACCESS_CHANGED_EVENT = 'swaybound-access-changed'
-export interface Account { id: string; name: string; email: string; emailVerified: true; role: 'author' | 'admin' }
+export interface Account { id: string; name: string; username?: string | null; email: string | null; emailVerified: boolean; pendingEmail?: string | null; role: 'author' | 'admin' }
 export interface DraftSummary { id: string; title: string; schemaVersion: 1 | 2; revision: number; contentHash: string; archivedAt: string | null; createdAt: string; updatedAt: string }
 export interface ServerDraft extends DraftSummary { document: LevelDocumentV1 | LevelDocumentV2 }
 export class RequestError extends Error {
@@ -73,8 +73,9 @@ export class LocalApi {
   async me(signal?: AbortSignal): Promise<Account | null> {
     try {
       const value = object(await this.request('/api/v1/me', undefined, 'GET', signal))
-      if (![value.id, value.name, value.email].every(item => typeof item === 'string') || value.emailVerified !== true || !['author', 'admin'].includes(String(value.role))) throw new Error('Invalid account response.')
-      return value as unknown as Account
+      const nullableString = (item: unknown) => item === null || typeof item === 'string'
+      if (![value.id, value.name].every(item => typeof item === 'string') || !nullableString(value.email) || typeof value.emailVerified !== 'boolean' || !nullableString(value.username ?? null) || !nullableString(value.pendingEmail ?? null) || !['author', 'admin'].includes(String(value.role)) || (value.email === null && value.emailVerified)) throw new Error('Invalid account response.')
+      return { ...value, username: value.username ?? null, pendingEmail: value.pendingEmail ?? null } as unknown as Account
     } catch (error) { if (error instanceof RequestError && error.status === 401) return null; throw error }
   }
   async list(archived = false, cursor?: string) {

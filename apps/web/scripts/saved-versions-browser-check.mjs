@@ -256,11 +256,13 @@ async function journey(browserType, name) {
     await page.locator('input[name="password"]').fill(password)
     const confirmation = page.locator('input[name="confirmPassword"]')
     if (await confirmation.count()) await confirmation.fill(password)
-    const registering = responseFor('POST', '/api/auth/sign-up/email')
+    const registering = responseFor('POST', '/api/auth/sign-up/identity')
     await page.getByRole('button', { name: /^Create account/ }).click()
     const registration = await registering
     assert.equal(registration.status(), 200)
-    account = (await registration.json()).user
+    assert.equal((await registration.json()).status, true)
+    account = await services.database.user.findUnique({ where: { email } })
+    assert.ok(account, 'The fictional test registration must persist an account')
     await page.getByRole('heading', { name: 'Check your local inbox.', exact: true }).waitFor()
     await services.mail.flush()
     const verification = (await services.mail.list()).find(mail => mail.to === email)
@@ -272,7 +274,7 @@ async function journey(browserType, name) {
     catch { throw new Error('The local verification request failed; token URL withheld') }
     assert.ok([200, 302].includes(verified.status()))
     await page.getByRole('button', { name: 'Back to sign in', exact: true }).click()
-    await page.getByLabel('Email address', { exact: true }).fill(email)
+    await page.getByLabel('Username or email', { exact: true }).fill(email)
     await page.locator('input[name="password"]').fill(password)
     await page.getByRole('button', { name: /^Sign in/ }).click()
     await page.getByRole('button', { name: /^Create stage/ }).waitFor()
