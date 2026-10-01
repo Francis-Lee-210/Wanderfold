@@ -1,0 +1,134 @@
+{
+  "suite": "editor-placement-input-after",
+  "startedAt": "2026-10-01T09:06:52.023Z",
+  "status": "passed",
+  "boundary": {
+    "transport": "Fictional verified owner; intercepted requests and in-memory revision records. No real account, database, external API, email, publication, or physical sensor.",
+    "hooks": "Canvas transforms/drawImage and compiled Dart bridge calls are observed without changing arguments, outputs, state, clock or physics.",
+    "runtime": "Production compiled Dart plus real browser keyboard; no fabricated runtime state.",
+    "screenshots": "Only fictional fixture maps/account details."
+  },
+  "runtimeSha256": "019d8e1a274566350f70367e5413e231e605b7bd3a794bd10b9efac26732667f",
+  "uiLabels": {
+    "save": "Save draft",
+    "duplicate": "Duplicate level"
+  },
+  "sourceSha256": {
+    "apps/web/src/editor/Workshop.tsx": "d34c65beefd3b10a3b281789534be2562c726bbd44b29ce6270e610ac55e439b",
+    "apps/web/src/editor/view/MapCanvas.tsx": "7ce63a173521539a252928c1b54de9897d8e61dae39708a2b5ea458ee0bd3fcd",
+    "apps/web/src/editor/core/placement-config.ts": "77f9cd7e120a818e9cc537c1e92fd7b464c5af40e1e16eeb275fbcb7e4a891bf",
+    "apps/web/src/editor/core/editor-model.ts": "be8b5f2ff41a30be8eca4b354625e704efc8ec9d5aa14f4db927e29abb46b514"
+  },
+  "results": [
+    {
+      "browser": "chromium",
+      "scenario": "click-pending-height",
+      "status": "passed",
+      "timingsMs": {
+        "open": 894.7
+      },
+      "pendingInput": "12",
+      "ghostBeforeCommit": {
+        "width": 24,
+        "height": 18
+      },
+      "inputAfterCommit": "12",
+      "ghostAfterCommit": {
+        "width": 24,
+        "height": 12
+      },
+      "committed": {
+        "x": 0,
+        "y": 0,
+        "width": 24,
+        "height": 12
+      },
+      "usedLatestSize": true,
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "chromium",
+      "scenario": "palette-drag-pending-height",
+      "status": "passed",
+      "timingsMs": {
+        "open": 548.8
+      },
+      "pendingInput": "12",
+      "ghostBeforeCommit": {
+        "width": 24,
+        "height": 12
+      },
+      "inputAfterCommit": "12",
+      "ghostAfterCommit": {
+        "width": 24,
+        "height": 12
+      },
+      "committed": {
+        "x": 0,
+        "y": 0,
+        "width": 24,
+        "height": 12
+      },
+      "usedLatestSize": true,
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "webkit",
+      "scenario": "click-pending-height",
+      "status": "passed",
+      "timingsMs": {
+        "open": 698.7
+      },
+      "pendingInput": "12",
+      "ghostBeforeCommit": {
+        "width": 24,
+        "height": 18
+      },
+      "inputAfterCommit": "12",
+      "ghostAfterCommit": {
+        "width": 24,
+        "height": 12
+      },
+      "committed": {
+        "x": 0,
+        "y": 0,
+        "width": 24,
+        "height": 12
+      },
+      "usedLatestSize": true,
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "webkit",
+      "scenario": "palette-drag-pending-height",
+      "status": "passed",
+      "timingsMs": {
+        "open": 546.1
+      },
+      "pendingInput": "12",
+      "ghostBeforeCommit": {
+        "width": 24,
+        "height": 12
+      },
+      "inputAfterCommit": "12",
+      "ghostAfterCommit": {
+        "width": 24,
+        "height": 12
+      },
+      "committed": {
+        "x": 0,
+        "y": 0,
+        "width": 24,
+        "height": 12
+      },
+      "usedLatestSize": true,
+      "servedRuntimeHashes": []
+    }
+  ],
+  "requestedBrowsers": [
+    "chromium",
+    "webkit"
+  ],
+  "completeBrowserMatrix": true,
+  "finishedAt": "2026-10-01T09:06:58.339Z"
+}
