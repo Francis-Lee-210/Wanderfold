@@ -10,7 +10,13 @@ import 'package:journalocracy_mobile/levels/level_document_v2.dart';
 
 LevelSimulation _load(String name) => LevelSimulation.fromV2(
   LevelDocumentV2.parse(
-    jsonDecode(File('assets/levels/$name.v2.json').readAsStringSync()),
+    jsonDecode(
+      File(
+        name == 'legacy-colour-garden'
+            ? '../../docs/evidence/2026-10-02-campus-comic-baseline/maps/colour-garden.v2.json'
+            : 'assets/levels/$name.v2.json',
+      ).readAsStringSync(),
+    ),
   ),
 );
 
@@ -207,11 +213,11 @@ void _shadowFinish(LevelSimulation sim) {
 }
 
 void main() {
-  test('every chapter-three entrance remains blocked without its required sensor result', () {
+  test('sensor-gated chapter-three and legacy colour entrances require their sensor result', () {
     for (final entry in [
       ('echo-workshop', 'echo-first-gate', 341.0),
       ('quiet-gallery', 'voice-gate', 309.0),
-      ('colour-garden', 'red-gate', 277.0),
+      ('legacy-colour-garden', 'red-gate', 277.0),
       ('shadow-theatre', 'first-curtain', 309.0),
     ]) {
       final sim = _load(entry.$1);
@@ -225,7 +231,7 @@ void main() {
     }
   });
 
-  test('all four normalized origins complete the four distinct microphone/camera routes', () {
+  test('all four origins complete sound, shadow and legacy colour routes', () {
     for (final origin in WorldInputOrigin.values) {
       final echo = _load('echo-workshop');
       _walk(echo, 176);
@@ -249,7 +255,7 @@ void main() {
       );
       expect(quiet.deaths, 0);
 
-      final colour = _load('colour-garden');
+      final colour = _load('legacy-colour-garden');
       _walk(colour, 176);
       _open(colour, 'red-lens', 'red-gate', origin, value: 0);
       _colourSecond(colour);
@@ -359,8 +365,8 @@ void main() {
     expect(sim.phase, LevelPhase.completed);
   });
 
-  test('Colour Garden rejects denied access, grey samples and wrong hues before a confirmed colour persists', () {
-    final sim = _load('colour-garden');
+  test('Legacy Colour Garden rejects denied access, grey samples and wrong hues before a confirmed colour persists', () {
+    final sim = _load('legacy-colour-garden');
     _walk(sim, 176);
     _stop(sim);
     sim.setPaused(true);
@@ -497,7 +503,7 @@ void main() {
             finish: _quietFinish,
           ),
           (
-            name: 'colour-garden',
+            name: 'legacy-colour-garden',
             prepare: (sim) {
               _walk(sim, 176);
               _open(

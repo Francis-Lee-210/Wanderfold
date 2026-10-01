@@ -129,7 +129,7 @@ in that mechanism revision. The later uniform-mark revision below updates only
 their authored activation rectangles and corresponding content identities.
 North Garden and Prism Observatory opt into their current version-2 bridge
 definitions; the archived Garden Steps and later prism lessons retain their
-previous definitions. Existing sound, colour, rhythm and stability settings in
+previous definitions. Existing sound, rhythm and stability settings in
 the revised maps are preserved; their linked output or access route changes only
 where the approved transport/bridge replacement requires it.
 
@@ -139,16 +139,34 @@ where the approved transport/bridge replacement requires it.
 | 1-3 · Foldlift Walk (`windridge-walk`) | Ride the elevator from row 22 to row 18; jump from its right edge to the broad first column | The original two higher-column jumps and spike-lined deep pits; upper lantern recovery |
 | 2-2 · Prism Observatory (`prism-observatory`) | Reflect light leftward to build the local bridge, cross it, then jump the thorn and short final break | Relative rotation target −250, tolerance 75 and 350 ms hold; the far lantern saves the bridge |
 | 2-3 · Chime Relay (`chime-relay`) | Climb the sound terrace, fill the bellows, pass its door, jump the short break and final thorn | Existing sound threshold 120, 250 ms charge and latch; the repeated heading detour is removed |
-| 4-1 · Colour and Lift (`wind-and-colour`) | Match green, pass the colour door, board the enabled elevator and ascend to the ridge | Existing hue/saturation checks, normal ridge jumps and a checkpoint after the lift |
+| 4-1 · Campus Lift (`wind-and-colour`) | Board the enabled elevator and ascend to the ridge | Boarding control, normal ridge jumps and the existing checkpoints; camera colour gate removed |
 | 4-2 · Needle Walk (`needle-walk`) | Form the prism bridge, cross to a safe lantern, then charge and cross the separate temporary stability bridge | Existing 600 ms stability charge and 3.5 s hold; recharge from the safe shore if it expires |
 | 4-3 · Resonant Isles (`resonant-isles`) | Complete two beats, board the enabled ferry, ride to the middle island, then jump to the higher shore | Existing 500 ms rhythm interval and tolerance, island lanterns and final thorn |
-| 4-4 · Homeward Light (`homeward-light`) | Elevator → local prism bridge → rhythm terrace → blue colour terrace → harbour jumps | Earlier results are saved at later lanterns; the repeated heading gate is removed |
+| 4-4 · Homeward Light (`homeward-light`) | Elevator → local prism bridge → rhythm terrace → upper city terrace → harbour jumps | Earlier results are saved at later lanterns; the repeated heading gate is removed |
 
 Coordinates above are zero-based tile rows. All spikes in the current bundle use
 definition 2 tall teeth. Foldlift retains full spike floors at x=14–15 and x=18–19,
 y=21, and adds a visible thorn beside the elevator exit. Terrain columns
 extend through the map bottom; empty elevator shafts and crossing gaps remain
 intentional physical openings.
+
+### Campus comic colour retirement (2026-10-02)
+
+The official Chapters 1–4 retain all fifteen IDs and positions. `colour-garden`
+is now **3-3 · Campus Walk**, a movement/checkpoint review. **4-1 · Campus Lift**
+retains the `wind-and-colour` ID and its existing elevator. Homeward Light retains
+its elevator, prism bridge and rhythm door. These three maps remove only colour
+lenses, hue channels and their dependent gates/links; all other authored geometry,
+tracks, thresholds and checkpoint IDs remain unchanged. The other twelve maps
+are byte-identical to the frozen baseline. Shadow Theatre still teaches camera
+**luminance**. Public colour components and their legacy regression tests remain.
+
+The three changed maps have new canonical hashes. Existing completed-stage
+records remain keyed by stable ID; incompatible resumes use the existing
+start-again warning. No save-format migration or renumbering is introduced.
+The existing generator owns 4-1 and 4-4; Campus Walk remains a hand-authored JSON
+map validated by the campaign library and the frozen-delta regression test.
+See [art and retirement verification](evidence/2026-10-02-campus-comic-integration/README.md).
 
 ### Uniform marked shores
 
@@ -194,7 +212,7 @@ mobile play has no separate **Use/Open… controls**, **Touch controls** or
 | Prism bridge | Rotate from the calibrated grip to aim reflected light at its receiver | The sections unfold and lock after a valid hold |
 | Temporary stability bridge | Hold still on its gold mark | Charge the crossing, then cross during its timed hold |
 | Microphone | Allow access through the hint if needed, stay quiet for two seconds, then make the required sound | A latched mechanism stops capture and keeps its result; missing sound data never means quiet |
-| Camera | Allow access through the hint if needed; show a clear colour to the rear camera, or establish a lit reference then shade the lens | Rings or shutters respond directly; dark/grey/unavailable colour input does not count |
+| Camera | In official 3-4, establish a lit reference then shade the lens; colour sampling remains available only where authored in public/legacy maps | Shutters respond to measured brightness; background art never supplies sensor input |
 | Proximity | Briefly cover and uncover the proximity area while standing on the mark | The ward starts immediately with its authored five-second duration; an iPhone screen may darken while covered |
 | Pressure | Remain on the mark while real pressure settles and moves the island; step off to stop it | Movement depends on pressure versus authored ballast; no hand-height tracking or mobile ballast slider |
 | Ambient light | Let ordinary room light reach a supported device's light sensor | iPhone native ambient light is unavailable; camera brightness is a different source |
@@ -246,8 +264,8 @@ to the running level and stops capture. Leaving or pausing releases native input
 return to the mark in active play to continue an unfinished crossing.
 
 North Garden (`north-garden`) is the official north-facing compass-disc lesson.
-N is at the top, W at the left, and E at the right. The target is the upper N;
-the gold arc accepts ±30 degrees. The version-2 board follows the needle
+The official Mobile comic appearance uses 12 at the top, 9 at the left and 3 at the right. The target is 12 (north); the generic public renderer retains N/W/E.
+The gold arc accepts ±30 degrees. The version-2 board follows the needle
 through full turns while aiming; entering the arc does not flatten it early. Hold inside the arc for one second to fill the ring; the board then
 settles level with the banks and the clasps lock. The whole 8 × 8 footprint is kept
 free of terrain; the deck is four rows below the component origin. An unlocked disc supplies no

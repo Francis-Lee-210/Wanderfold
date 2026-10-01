@@ -51,3 +51,55 @@ real-phone save backup; no real-phone save was accessed.
 
 Raw command logs are local ignored files alongside this record. The commands,
 counts and committed screenshots are the portable verification evidence.
+
+## Colour retirement milestone
+
+3-3 is now Campus Walk, 4-1 is Campus Lift, and 4-4 retains lift, prism and rhythm.
+The four colour lenses, four dependent colour gates, hue channels and their
+links have been removed. All other entity records, terrain, tracks and settings
+are unchanged. The [map delta](map-delta.json) records before/after hashes and
+removed IDs. Twelve of fifteen maps remain byte-identical to P0. North Garden's
+guide now explains 12 (north) without changing its map hash.
+
+The new delta tests compare every retained field against P0, complete Campus
+Walk with movement only, cold-resume at its checkpoints, and load old saves.
+All fifteen old clears survive; only the three changed maps' resumes are dropped
+with the existing start-again warning. An unchanged Windridge resume survives.
+Legacy colour input rejection/acceptance tests still run against the frozen
+Colour Garden, protecting public content support. Shadow Theatre's brightness
+channel and complete route remain covered.
+
+Additional commands and results:
+
+```sh
+SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/campaign/campus_colour_retirement_test.dart test/campaign/homeward_light_test.dart test/campaign/echo_theatre_test.dart test/campaign/checkpoint_resume_test.dart --reporter expanded
+SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh npm ci
+SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh npm run build --workspace @journalocracy/contracts
+SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh node scripts/generate-campaign-levels.mjs --check
+SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/node-tool.sh npm run check
+SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/build-desktop-playtest.sh --test
+SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze --no-pub
+SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub --reporter expanded
+git diff --check
+```
+
+- Focused colour/routes/resume suite: 50 passed.
+- Reproducible authored maps: all eight generated maps and manifest verified.
+- Root `npm run check`: passed local-service, art, Chapter 5, lint, typecheck,
+  test and build checks; Web 353 tests and API 8 tests passed, contracts passed.
+- Desktop runtime: passed 21 map comparisons, 19 mechanism stations, two live
+  vehicles, compiled movement/lifecycle, and all three Chapter 5 routes.
+- Mobile analysis: no issues. Complete suite: **956 passed, 2 opt-in skipped**.
+- Asset hash/export verification and `git diff --check`: passed.
+
+The final art capture used the same art test command with output directory
+`../../art/campus-comic/production/review/final`; it passed and produced all fifteen
+screens. The review gallery now points to these final screens and hashes. P2
+screens remain as the pre-colour-removal art checkpoint. Gallery was opened in
+the in-app browser: character motion, image loading and console errors checked
+(none). This browser viewer is for art review, not a second game runtime.
+
+Local rollback milestones so far: `76a01a8` approved concept record, `47551f2`
+production masters/atlas, `68ae6c6` runtime art integration with original maps.
+The next commit records colour retirement independently. Use individual reverts
+or inspect a commit in a separate worktree; avoid discarding later unrelated work.

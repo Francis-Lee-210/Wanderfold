@@ -19,21 +19,22 @@ void main() {
     }
   }
 
-  test('Colour and Lift retains hue and saturation checks before enabling its elevator', () {
-    final route = ApprovedCampaignRoute('wind-and-colour');
-    route.walkTo(144);
-    route.stop();
-    final world = route.sim.mechanisms!;
-    final colour = route.source('colour-lock');
-    route.signal(colour, 650, 80);
-    expect(world.view('colour-door').active, false);
-    expect(world.view('coloured-elevator').enabled, false);
-    route.signal(colour, 330, 80, saturation: 299);
-    expect(world.view('colour-door').active, false);
-    route.signal(colour, 330, 80);
-    expect(world.view('colour-door').active, true);
-    expect(world.view('coloured-elevator').enabled, true);
-  });
+  test(
+    'Campus Lift is enabled without camera input and still requires boarding',
+    () {
+      final route = ApprovedCampaignRoute('wind-and-colour');
+      route.walkTo(144);
+      route.stop();
+      final world = route.sim.mechanisms!;
+      final before = world.view('coloured-elevator').y;
+      route.signal(ChannelSource.tiltY, 1000, 180);
+      expect(world.view('coloured-elevator').enabled, true);
+      expect(world.view('coloured-elevator').y, before);
+      route.walkTo(464);
+      route.ride('coloured-elevator', 1000);
+      expect(world.view('coloured-elevator').y, lessThan(before));
+    },
+  );
 
   test('Needle keeps its existing temporary stability bridge behind the local prism deck', () {
     final route = ApprovedCampaignRoute('needle-walk');
@@ -87,7 +88,6 @@ void main() {
     route.walkTo(1524);
     route.jumpForward();
     route.walkTo(1680);
-    route.activate('home-colour', 650, ticks: 80);
     route.walkTo(2060);
     for (var i = 0; i < 400 && route.sim.deaths == 0; i++) {
       route.step(horizontal: 1);
@@ -97,7 +97,7 @@ void main() {
       route.step();
     }
     expect(route.sim.player.x, closeTo(2032, .02));
-    for (final id in ['home-prism', 'home-rhythm', 'home-colour']) {
+    for (final id in ['home-prism', 'home-rhythm']) {
       expect(route.sim.mechanisms!.view(id).active, true, reason: id);
     }
     expect(route.sim.mechanisms!.view('home-elevator').y, closeTo(640, .02));

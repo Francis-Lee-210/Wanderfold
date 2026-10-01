@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "rulesVersion": "swaybound-1",
   "assetPackId": "paper-theatre-v1",
-  "title": "4-1 · Colour and Lift",
+  "title": "4-1 · Campus Lift",
   "dimensions": {
     "width": 36,
     "height": 26,
@@ -2826,11 +2826,6 @@
   },
   "channels": [
     {
-      "id": "colour-lock-input",
-      "source": "cameraHue",
-      "fallback": "colour"
-    },
-    {
       "id": "coloured-elevator-input",
       "source": "tiltY",
       "fallback": "slider"
@@ -2908,47 +2903,6 @@
       "track": []
     },
     {
-      "id": "colour-lock",
-      "kind": "colourLens",
-      "definitionVersion": 1,
-      "x": 5,
-      "y": 23,
-      "width": 1,
-      "height": 1,
-      "rotation": 0,
-      "parameters": {
-        "target": 330,
-        "tolerance": 90,
-        "minSaturation": 300,
-        "dwellMs": 400,
-        "latch": true
-      },
-      "binding": "colour-lock-input",
-      "activation": {
-        "x": 4,
-        "y": 22,
-        "width": 3,
-        "height": 2
-      },
-      "track": []
-    },
-    {
-      "id": "colour-door",
-      "kind": "gate",
-      "definitionVersion": 1,
-      "x": 9,
-      "y": 18,
-      "width": 1,
-      "height": 6,
-      "rotation": 0,
-      "parameters": {
-        "initiallyOpen": false
-      },
-      "binding": null,
-      "activation": null,
-      "track": []
-    },
-    {
       "id": "coloured-elevator",
       "kind": "tiltElevator",
       "definitionVersion": 1,
@@ -2979,20 +2933,5 @@
       ]
     }
   ],
-  "links": [
-    {
-      "id": "colour-lock-colour-door",
-      "from": "colour-lock",
-      "output": "active",
-      "to": "colour-door",
-      "input": "open"
-    },
-    {
-      "id": "colour-lock-coloured-elevator",
-      "from": "colour-lock",
-      "output": "active",
-      "to": "coloured-elevator",
-      "input": "enabled"
-    }
-  ]
+  "links": []
 }

@@ -96,12 +96,12 @@
       "asset": "north-garden.v2.json",
       "contentHash": "bd8a1f7060dce129f27df9c8ad19662a343014005674ca6e53b197eaf7c2be9b",
       "title": "2-1 · North Garden",
-      "summary": "Turn towards north. Hold the gold arc to lock a compass bridge across the garden.",
+      "summary": "Point the clock hand to 12 (north). Hold the gold arc to lock the bridge across the garden.",
       "briefing": [
-        "Walk to the rest lantern at the near shore and stand on its gold mark. Hold the phone flat and wait for the yellow hint to show ready input; tap it if access is needed. N stays at the top, S at the bottom, W at the left and E at the right of the disc.",
-        "Turn the phone in the horizontal plane like a compass. Aim into the gold north arc; anywhere within 30 degrees counts. The needle and central board turn together. Hold in the arc for 1 second to fill the ring, then the board settles level with both banks and the clasps close.",
+        "Walk to the rest lantern at the near shore and stand on its gold mark. Hold the phone flat and wait for the yellow hint to show ready input; tap it if access is needed. The clock shows 12 (north) at the top, 6 at the bottom, 9 at the left and 3 at the right.",
+        "Turn the phone in the horizontal plane like a compass. Aim the hand into the gold arc at 12 (north); anywhere within 30 degrees counts. The clock hand and central board turn together. Hold in the arc for 1 second to fill the ring, then the board settles level with both banks and the clasps close.",
         "Once locked, the bridge stays flat after you turn away. Walk across, touch the far lantern, jump the single low block and enter the exit. Missing, weak or off-target readings reset an unfinished hold.",
-        "The unlatched board and compass ring do not support the traveller. The thorn-lined gap returns you to the latest lantern. The far lantern saves the locked bridge; Retry resets the room. Return to the gold mark after pausing or leaving if the bridge is unfinished."
+        "The unlatched board and clock ring do not support the traveller. The thorn-lined gap returns you to the latest lantern. The far lantern saves the locked bridge; Retry resets the room. Return to the gold mark after pausing or leaving if the bridge is unfinished."
       ]
     },
     {
@@ -174,14 +174,13 @@
       "number": 3,
       "kind": "story",
       "asset": "colour-garden.v2.json",
-      "contentHash": "347706cf42104cb3ead1248574f6fea61684c359fd1a25e2306b52d2347cbcbd",
-      "title": "3-3 · Colour Garden",
-      "summary": "Borrow red and green from your surroundings to descend through the garden.",
+      "contentHash": "1abd8d4b3599047910a9d35043d1db378ccaffd1eb5f47a6b25cd0a46ac634e9",
+      "title": "3-3 · Campus Walk",
+      "summary": "Follow the campus garden paths and practise familiar jumps and checkpoints.",
       "briefing": [
-        "Stand on the gold mark by the red lens on the upper terrace. Tap the yellow hint if camera access is needed, then point the rear camera at a clearly coloured red object. The game stays visible while the camera samples its central area.",
-        "Watch the red target ring close as you hold that colour in view. Its door opens directly in the world when the ring locks. Grey, dark or unavailable images do not count; the camera stops after the colour locks.",
-        "Descend to the rest lantern and stand on the gold mark by the green lens. Point the rear camera at a clear green object and hold until its ring locks and the connected gate opens.",
-        "Descend through the green gate to the next lantern. Jump the low block, then use the thin ledge over the thorns to reach the exit. Confirmed colours stay lit after capture stops. A death restores the last lantern and saved gates; Retry clears both colours."
+        "Walk down the campus terraces and touch the first path light. This stage reviews movement without a sensor task.",
+        "Continue down to the second path light. The low block and sharp thorn still need ordinary jumps; touch each light before moving on.",
+        "Jump the low block, then use the thin ledge or jump over the thorn and reach the exit. The ledge lets you pass through from below and catches you from above. A fall or thorn returns you to the latest path light; Retry restarts the room."
       ]
     },
     {
@@ -207,14 +206,13 @@
       "number": 1,
       "kind": "story",
       "asset": "wind-and-colour.v2.json",
-      "contentHash": "cf831b18545b25947f479c3d619f017aae4f4b769302791e3324a95d1eb03f04",
-      "title": "4-1 · Colour and Lift",
-      "summary": "Match a colour to release the elevator, then ride up and cross the ridge.",
+      "contentHash": "42f823e1356eecb4d3cdacb2ba24a7ed9c892424852d153e87dd8f92b1f151f7",
+      "title": "4-1 · Campus Lift",
+      "summary": "Board the campus elevator, ride up and cross the ridge.",
       "briefing": [
-        "Stand on the gold mark at the first lantern. Tap the yellow hint if camera access is needed, then point the rear camera at a clear green object. Hold until the target ring locks and the door opens in the running world.",
-        "Pass the opened colour door and touch the lift lantern. Walk onto the elevator; the completed colour now enables its control.",
+        "Walk along the campus path and touch the lift lantern. Walk onto the elevator to enter its gold control area.",
         "Onboard, hold a comfortable grip while phone tilt calibrates. When the yellow hint shows ready input, centre briefly, then tilt forward to rise. The upper floor catches the elevator automatically.",
-        "From the right edge of the stopped elevator, jump onto the ridge and its lantern. Use normal held jumps across the last two shallow gaps to the exit. Falling after the ridge restores the colour and elevator state saved at that lantern."
+        "From the right edge of the stopped elevator, jump onto the ridge and its lantern. Use normal held jumps across the last two shallow gaps to the exit. Falling after the ridge restores the elevator state saved at that lantern."
       ]
     },
     {
@@ -256,15 +254,15 @@
       "number": 4,
       "kind": "story",
       "asset": "homeward-light.v2.json",
-      "contentHash": "cbd59cbaaab9da3cb18eecf3e138e84579562481c687913616fcf863ad4cd680",
+      "contentHash": "a385e216b34e5be119bfc133ac5df258b823cca8a2d389a6d9cc5bd3373a49f0",
       "title": "4-4 · Homeward Light",
-      "summary": "Ride the lift, reflect light, keep a rhythm and borrow colour through the final terraces.",
+      "summary": "Ride the lift, reflect light and keep a rhythm through the final city terraces.",
       "briefing": [
         "Walk onto the starting elevator. Hold a comfortable grip while phone tilt calibrates; tap the yellow hint if access is needed. Once ready, centre briefly, then tilt forward to rise. The upper floor catches the elevator.",
         "Jump right from its stopped deck onto the prism terrace and touch the lantern. Stand on the gold mark and hold your grip steady for calibration. Rotate right until the beam reaches the receiver and hold until all bridge sections unfold and lock.",
         "The prism bridge stays open after input stops. Cross it, touch the next lantern and continue to the gold listening mark.",
-        "Tap the yellow hint if microphone access is needed. Stay quiet for two seconds, then make two soft beats about half a second apart. The rhythm locks and opens its door directly in the world. Capture stops automatically; pass the door and jump onto the colour terrace.",
-        "Stand on the gold colour mark, tap the hint if camera access is needed and point the rear camera at a clear blue object. Hold until the lens locks, then pass the colour door and touch the harbour lantern.",
+        "Tap the yellow hint if microphone access is needed. Stay quiet for two seconds, then make two soft beats about half a second apart. The rhythm locks and opens its door directly in the world. Capture stops automatically; pass the door and jump onto the upper terrace.",
+        "Follow the upper terrace toward the city skyline and touch the harbour lantern.",
         "Jump the last break to the higher landing, then jump over the thorn and walk into the exit. Later lanterns retain earlier completed actions. Retry resets the room."
       ]
     },

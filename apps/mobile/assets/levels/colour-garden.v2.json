@@ -1,28 +1,6 @@
 {
-  "links": [
-    {
-      "id": "red-lens-to-red-gate",
-      "from": "red-lens",
-      "output": "active",
-      "to": "red-gate",
-      "input": "open"
-    },
-    {
-      "id": "green-lens-to-green-gate",
-      "from": "green-lens",
-      "output": "active",
-      "to": "green-gate",
-      "input": "open"
-    },
-    {
-      "id": "red-lens-to-green-lens",
-      "from": "red-lens",
-      "output": "active",
-      "to": "green-lens",
-      "input": "enabled"
-    }
-  ],
-  "title": "3-3 · Colour Garden",
+  "links": [],
+  "title": "3-3 · Campus Walk",
   "terrain": [
     "empty",
     "empty",
@@ -889,13 +867,7 @@
     "solid",
     "solid"
   ],
-  "channels": [
-    {
-      "id": "input-cameraHue",
-      "source": "cameraHue",
-      "fallback": "colour"
-    }
-  ],
+  "channels": [],
   "entities": [
     {
       "id": "colour-start",
@@ -963,88 +935,6 @@
       "height": 1,
       "rotation": 0,
       "parameters": {},
-      "binding": null,
-      "activation": null,
-      "track": []
-    },
-    {
-      "id": "red-lens",
-      "kind": "colourLens",
-      "definitionVersion": 1,
-      "x": 5,
-      "y": 15,
-      "width": 1,
-      "height": 1,
-      "rotation": 0,
-      "parameters": {
-        "target": 0,
-        "tolerance": 100,
-        "minSaturation": 350,
-        "dwellMs": 500,
-        "latch": true
-      },
-      "binding": "input-cameraHue",
-      "activation": {
-        "x": 4,
-        "y": 14,
-        "width": 3,
-        "height": 2
-      },
-      "track": []
-    },
-    {
-      "id": "green-lens",
-      "kind": "colourLens",
-      "definitionVersion": 1,
-      "x": 16,
-      "y": 17,
-      "width": 1,
-      "height": 1,
-      "rotation": 0,
-      "parameters": {
-        "target": 333,
-        "tolerance": 100,
-        "minSaturation": 350,
-        "dwellMs": 600,
-        "latch": true
-      },
-      "binding": "input-cameraHue",
-      "activation": {
-        "x": 15,
-        "y": 16,
-        "width": 3,
-        "height": 2
-      },
-      "track": []
-    },
-    {
-      "id": "red-gate",
-      "kind": "gate",
-      "definitionVersion": 1,
-      "x": 9,
-      "y": 8,
-      "width": 1,
-      "height": 8,
-      "rotation": 0,
-      "parameters": {
-        "initiallyOpen": false
-      },
-      "binding": null,
-      "activation": null,
-      "track": []
-    },
-    {
-      "id": "green-gate",
-      "kind": "gate",
-      "definitionVersion": 1,
-      "x": 20,
-      "y": 10,
-      "width": 1,
-      "height": 8,
-      "rotation": 0,
-      "parameters": {
-        "initiallyOpen": false
-      },
       "binding": null,
       "activation": null,
       "track": []
