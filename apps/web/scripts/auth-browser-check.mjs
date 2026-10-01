@@ -40,6 +40,10 @@ async function accountFlow(name, browserType) {
     await page.getByLabel('Your name').fill(`${name} author`)
     await page.getByLabel('Email address').fill(email)
     await page.locator('input[name="password"]').fill(password)
+    // Creation confirmation was added in #67. Keep this journey compatible
+    // with independently reviewed follow-up branches based on earlier main.
+    const confirmation = page.locator('input[name="confirmPassword"]')
+    if (await confirmation.count()) await confirmation.fill(password)
     await page.getByRole('button', { name: /Create account/ }).click()
     await page.getByRole('heading', { name: 'Check your local inbox.' }).waitFor()
     assert.equal((await page.evaluate(async url => (await fetch(`${url}/api/v1/me`, { credentials: 'include' })).status, apiOrigin)), 401)
@@ -71,7 +75,7 @@ async function accountFlow(name, browserType) {
     await inbox.getByRole('button', { name: 'Update password' }).click()
     await inbox.getByRole('status').getByText(/Existing sessions were revoked/).waitFor()
     await inbox.screenshot({ path: join(screenshots, `${name.toLowerCase()}-password-reset.png`), fullPage: true })
-    await inbox.getByLabel('Email address').fill(email)
+    await inbox.getByLabel('Username or email').fill(email)
     await inbox.locator('input[name="password"]').fill(newPassword)
     await inbox.getByRole('button', { name: /Sign in/ }).click()
     await inbox.getByText(`${email} · Verified email · Signed in`).waitFor()

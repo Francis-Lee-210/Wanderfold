@@ -10,42 +10,38 @@ import 'package:journalocracy_mobile/gameplay/round_door/round_door_encounters.d
 import 'route_test.dart' show loadStage;
 
 void main() {
-  test(
-    'long official maps cannot opt public or another official parser in',
-    () async {
-      final stage = await loadStage();
-      final data = stage.sections
-          .firstWhere((s) => s.zone == 'companions')
-          .document
-          .toJson();
-      expect(LevelDocumentV2.officialRoundDoorRegion(data).width, 180);
+  test('round-door maps within the public budget retain explicit official identity', () async {
+    final stage = await loadStage();
+    final data = stage.sections
+        .firstWhere((s) => s.zone == 'companions')
+        .document
+        .toJson();
+    expect(LevelDocumentV2.officialRoundDoorRegion(data).width, 180);
+    expect(LevelDocumentV2.parse(data).width, 180);
+    expect(LevelDocumentV2.parse(data).officialRegion, false);
+    expect(LevelDocumentV2.officialRoundDoorRegion(data).officialRegion, true);
+    expect(
+      () => LevelDocumentV2.officialGlowwormRegion(data),
+      throwsA(isA<LevelFormatException>()),
+    );
+    for (final invalid in [
+      {...data, 'officialRegion': true},
+      {...data, 'assetPackId': 'glowworm-gouache-v1'},
+      {
+        ...data,
+        'dimensions': {...data['dimensions']! as Map, 'width': 513},
+      },
+      {
+        ...data,
+        'dimensions': {...data['dimensions']! as Map, 'height': 49},
+      },
+    ]) {
       expect(
-        () => LevelDocumentV2.parse(data),
+        () => LevelDocumentV2.officialRoundDoorRegion(invalid),
         throwsA(isA<LevelFormatException>()),
       );
-      expect(
-        () => LevelDocumentV2.officialGlowwormRegion(data),
-        throwsA(isA<LevelFormatException>()),
-      );
-      for (final invalid in [
-        {...data, 'officialRegion': true},
-        {...data, 'assetPackId': 'glowworm-gouache-v1'},
-        {
-          ...data,
-          'dimensions': {...data['dimensions']! as Map, 'width': 513},
-        },
-        {
-          ...data,
-          'dimensions': {...data['dimensions']! as Map, 'height': 49},
-        },
-      ]) {
-        expect(
-          () => LevelDocumentV2.officialRoundDoorRegion(invalid),
-          throwsA(isA<LevelFormatException>()),
-        );
-      }
-    },
-  );
+    }
+  });
 
   test(
     'all four long orchard refuges are jumpable and safe for a delivery cycle',

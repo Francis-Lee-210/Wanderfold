@@ -288,7 +288,7 @@ sky-tower-fireworks-close.jpeg
 
 建议新增一个官方 stage 的编排对象，分别管理 **场景数据、确定性运动状态、资源/输入生命周期、只读 painter**。名字/目录待实施时定；不要为了这份指南引入新的 Provider、DI 或序列化依赖。若要抽取通用 stage shell，应先覆盖旧关 lifecycle，再做最小迁移，不以“去重复”为由把 5-1/5-2/旧 5-3 全部改写。
 
-本关不新增 Web palette、Web 主题导出、API allowlist 或公开关卡格式。内部可使用分区 V2 与官方 manifest；优先每区在普通 128×64 边界内。确需更宽时不能冒用 `officialRoundDoorRegion` 或随意放宽公共 parser，须提出单独的受信任官方边界及 ADR。
+本关不新增 Web palette、Web 主题导出、API allowlist 或公开关卡格式。内部可使用分区 V2 与官方 manifest；优先每区满足 main 的普通 V2 资源预算（至少 16×12，总计不超过 16384 格，规范化 UTF-8 文档不超过 524288 字节，并满足实体等上限）。超出普通预算时不能冒用 `officialRoundDoorRegion` 或随意放宽公共 parser，须提出单独的受信任官方边界及 ADR。此处按已合并的 PR #80 更新，较宽本身不再意味着需要官方特例。
 
 ## 11. 旧 5-3 → 5-4 的编号与存档计划
 

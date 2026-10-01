@@ -1,3 +1,4 @@
+import { SavedVersionsPanel } from '../versions/SavedVersionsPanel'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import type { MutableRefObject } from 'react'
 import { useModalDialog } from '../dialog/use-modal-dialog'
@@ -10,7 +11,7 @@ import { errorMessage, localApi } from './api'
 import type { Account, ServerDraft } from './api'
 
 export type LeaveGuard = MutableRefObject<(() => Promise<boolean>) | null>
-export function ProjectEditor({ account, record, onBack, onOpen, leaveGuardRef, sessionValid }: { account: Account | null; record: ServerDraft | null; onBack: () => void; onOpen: (record: ServerDraft) => void; leaveGuardRef: LeaveGuard; sessionValid: boolean }) {
+export function ProjectEditor({ account, record, onBack, onOpen, leaveGuardRef, sessionValid }: { account: Account | null; record: ServerDraft | null; onBack: (discardRecovery?: boolean) => void; onOpen: (record: ServerDraft) => void; leaveGuardRef: LeaveGuard; sessionValid: boolean }) {
   const [remote] = useState(() => account && record ? new RemoteDraft(account.id, record, localApi.forAccount(account.id)) : null)
   const [draft] = useState(() => remote?.draft ?? openBrowserDraft())
   const state = useSyncExternalStore(remote?.subscribe ?? (() => () => {}), remote?.getSnapshot ?? (() => null))
@@ -18,14 +19,16 @@ export function ProjectEditor({ account, record, onBack, onOpen, leaveGuardRef, 
   const [busy, setBusy] = useState(false); const [error, setError] = useState(''); const [discard, setDiscard] = useState(false)
   const [playtest, setPlaytest] = useState(false)
   const [publication, setPublication] = useState(false)
+  const [versions, setVersions] = useState(false)
   const [leaveFailed, setLeaveFailed] = useState(false)
   const [recoveryFailed, setRecoveryFailed] = useState(false)
   const modalTrigger = useRef<HTMLElement | null>(null)
   const opening = useRef(false)
+  const actionRunning = useRef(false)
   const session = useRef(sessionValid)
   useEffect(() => { session.current = sessionValid }, [sessionValid])
   const discardDialog = useModalDialog(() => setDiscard(false), busy, discard, () => modalTrigger.current)
-  useEffect(() => remote?.start(), [remote])
+  useEffect(() => { if (sessionValid && (!remote || account?.id === remote.owner)) return remote?.start() }, [remote, sessionValid, account?.id])
   useEffect(() => { const guard = () => draft.flush(); leaveGuardRef.current = guard; return () => { if (leaveGuardRef.current === guard) leaveGuardRef.current = null } }, [draft, leaveGuardRef])
   useEffect(() => {
     const unload = (event: BeforeUnloadEvent) => { if (state?.kind === 'saving') { event.preventDefault(); event.returnValue = '' } }
@@ -35,8 +38,8 @@ export function ProjectEditor({ account, record, onBack, onOpen, leaveGuardRef, 
     if (await draft.flush()) onBack()
     else { setLeaveFailed(true); setError('The latest changes are not safely stored in browser recovery. Export JSON before leaving, or explicitly leave without those changes.') }
   }
-  async function openPanel(panel: 'playtest' | 'publication', trigger: HTMLElement) {
-    if (opening.current || playtest || publication) return
+  async function openPanel(panel: 'playtest' | 'publication' | 'versions', trigger: HTMLElement) {
+    if (opening.current || playtest || publication || versions) return
     opening.current = true
     modalTrigger.current = trigger
     try {
@@ -44,13 +47,15 @@ export function ProjectEditor({ account, record, onBack, onOpen, leaveGuardRef, 
       if (!session.current) return
       setRecoveryFailed(!recovered)
       if (panel === 'playtest') setPlaytest(true)
-      else setPublication(true)
+      else if (panel === 'publication') setPublication(true)
+      else setVersions(true)
     } finally { opening.current = false }
   }
   async function action(work: () => Promise<void>) {
-    if (busy) return
+    if (actionRunning.current) return
+    actionRunning.current = true
     setBusy(true); setError('')
-    try { await work() } catch (failure) { setError(errorMessage(failure)) } finally { setBusy(false) }
+    try { await work() } catch (failure) { setError(errorMessage(failure)) } finally { actionRunning.current = false; setBusy(false) }
   }
   async function copy() {
     if (!account || !sessionValid) return
@@ -63,16 +68,22 @@ export function ProjectEditor({ account, record, onBack, onOpen, leaveGuardRef, 
       throw new Error('Return to My stages and create a project, then import your exported sketchbook JSON.')
     }
   }
+  async function copyProjectLink() {
+    if (!remote) return
+    await navigator.clipboard.writeText(`${location.origin}/projects/${remote.id}`)
+    setError('Project link copied. It opens this Working Draft after the account is confirmed.')
+  }
   return <div className="project-editor" aria-busy={busy}>
-    <div inert={busy && !discard && !playtest && !publication} className="editor-surface"><Workshop draft={draft} syncStatus={state ? `Working Draft · ${state.dirty ? 'unsaved edits · ' : ''}saved revision ${state.revision}${state.kind === 'conflict' ? ' · conflict' : ''}` : undefined} navigation={<div className="project-bar"><button disabled={state?.kind === 'saving'} onClick={() => { void back() }}>← {account ? 'My stages' : 'Account access'}</button><span>{remote ? account?.email : 'Browser-only sketchbook'}</span>{remote && <><span className={`sync-message is-${state?.kind}`} role="status">{state?.text}</span><button disabled={!sessionValid || state?.kind === 'saving' || state?.kind === 'conflict'} className="primary-button" onClick={() => { void remote.save() }}>Save to database</button><button disabled={!sessionValid || state?.kind === 'saving'} onClick={() => { void action(copy) }}>Save a new copy</button><button disabled={!sessionValid || state?.kind === 'saving'} onClick={event => { void openPanel('playtest', event.currentTarget) }}>Phone playtest & results</button><button disabled={!sessionValid || state?.kind === 'saving'} onClick={event => { void openPanel('publication', event.currentTarget) }}>Publish</button>{state?.kind === 'conflict' && <button disabled={!sessionValid} onClick={event => { modalTrigger.current = event.currentTarget; setDiscard(true) }}>Reload database version</button>}</>}</div>} /></div>
-    {error && <div className="project-message" role="alert"><p>{error}</p>{leaveFailed && <button onClick={onBack}>Leave without saving browser recovery</button>}<button onClick={() => { setError(''); setLeaveFailed(false) }}>Keep editing</button></div>}
+    <div inert={busy && !discard && !playtest && !publication && !versions} className="editor-surface"><Workshop draft={draft} syncStatus={state ? `Working Draft · ${state.dirty ? 'unsaved edits · ' : ''}saved revision ${state.revision}${state.kind === 'conflict' ? ' · conflict' : ''}` : undefined} navigation={<div className="project-bar"><button disabled={state?.kind === 'saving'} onClick={() => { void back() }}>← {account ? 'My stages' : 'Account access'}</button><span>{remote ? account?.email : 'Browser-only sketchbook'}</span>{remote && <><span className={`sync-message is-${state?.kind}`} role="status">{state?.text}</span><button disabled={!sessionValid || state?.kind === 'saving' || state?.kind === 'conflict'} className="primary-button" onClick={() => { void remote.save() }}>Save draft</button><button disabled={!sessionValid || state?.kind === 'saving'} onClick={() => { void action(copy) }}>Duplicate level</button><button disabled={!sessionValid} onClick={() => { void action(copyProjectLink) }}>Copy project link</button><button disabled={!sessionValid || state?.kind === 'saving'} onClick={event => { void openPanel('versions', event.currentTarget) }}>Saved Versions</button><button disabled={!sessionValid || state?.kind === 'saving'} onClick={event => { void openPanel('playtest', event.currentTarget) }}>Phone playtest & results</button><button disabled={!sessionValid || state?.kind === 'saving'} onClick={event => { void openPanel('publication', event.currentTarget) }}>Publish</button>{state?.kind === 'conflict' && <button disabled={!sessionValid} onClick={event => { modalTrigger.current = event.currentTarget; setDiscard(true) }}>Reload database version</button>}</>}</div>} /></div>
+    {error && <div className="project-message" role="alert"><p>{error}</p>{leaveFailed && <button onClick={() => onBack(true)}>Leave without saving browser recovery</button>}<button onClick={() => { setError(''); setLeaveFailed(false) }}>Keep editing</button></div>}
     {playtest && account && remote && state && <PlaytestPanel owner={remote.owner} draftId={remote.id} sync={state} recoveryFailed={recoveryFailed} recoveryConflict={recovery.kind === 'conflict'} sessionValid={sessionValid && account.id === remote.owner} returnFocus={() => modalTrigger.current} onClose={() => setPlaytest(false)} />}
+    {versions && account && remote && state && <SavedVersionsPanel key={`${remote.owner}:${remote.id}`} remote={remote} sync={state} sessionValid={sessionValid && account.id === remote.owner} returnFocus={() => modalTrigger.current} onClose={() => setVersions(false)} onRestored={onOpen} />}
     {publication && account && remote && state && <PublicationPanel owner={remote.owner} draftId={remote.id} sync={state} recoveryFailed={recoveryFailed} recoveryConflict={recovery.kind === 'conflict'} sessionValid={sessionValid && account.id === remote.owner} returnFocus={() => modalTrigger.current} onClose={() => setPublication(false)} />}
-    {discard && <div className="decision-backdrop"><section role="dialog" {...discardDialog} aria-modal="true" aria-labelledby="discard-title"><h2 id="discard-title">Replace the open map?</h2><p>Reloading discards this editor’s changes. Export JSON or save a new copy first if you want to keep them.</p><button disabled={busy} onClick={() => setDiscard(false)}>Keep editing</button><button className="primary-button" disabled={busy} onClick={() => { void action(async () => {
+    {discard && <div className="decision-backdrop"><section role="dialog" {...discardDialog} aria-modal="true" aria-labelledby="discard-title"><h2 id="discard-title">Replace the open map?</h2><p>Reloading discards this editor’s changes. Export JSON or duplicate this level first if you want to keep them.</p><button disabled={busy} onClick={() => setDiscard(false)}>Keep editing</button><button className="primary-button" disabled={busy} onClick={() => { void action(async () => {
       if (!remote) return
       const latest = await localApi.forAccount(remote.owner).get(remote.id)
       if (!session.current || account?.id !== remote.owner) throw new Error('The account session changed. Check your session before reloading.')
-      if (!await draft.clearForReload()) throw new Error('Another tab or a storage error prevented replacement. Export your copy and close the other tab, then reopen this project.')
+      if (!await draft.clearForReload(() => session.current && account?.id === remote.owner)) throw new Error('Another tab or a storage error prevented replacement. Export your copy and close the other tab, then reopen this project.')
       onOpen(latest)
     }) }}>Discard changes and reload</button></section></div>}
   </div>

@@ -27,7 +27,7 @@ export function buildApp(options: FastifyServerOptions = {}, services?: Services
 
   if (services) {
     app.register(async (routes) => productRoutes(routes, services))
-    app.addHook('onReady', async () => { await services.database.draft.findFirst({ select: { id: true } }); await services.database.playtestSession.findFirst({ select: { id: true } }); await services.database.publication.findFirst({ select: { id: true } }); await services.database.communityReport.findFirst({ select: { id: true } }); await services.database.publicationPlayGrant.findFirst({ select: { id: true } }); await services.database.publicationPlayResult.findFirst({ select: { id: true } }) })
+    app.addHook('onReady', async () => { await services.database.user.findFirst({ select: { username: true, emailEnabled: true } }); await services.database.emailChange.findFirst({ select: { userId: true } }); await services.database.draft.findFirst({ select: { id: true } }); await services.database.savedVersion.findFirst({ select: { id: true } }); await services.database.savedVersionRestore.findFirst({ select: { id: true } }); await services.database.playtestSession.findFirst({ select: { id: true } }); await services.database.publication.findFirst({ select: { id: true } }); await services.database.communityReport.findFirst({ select: { id: true } }); await services.database.publicationPlayGrant.findFirst({ select: { id: true } }); await services.database.publicationPlayResult.findFirst({ select: { id: true } }) })
     app.addHook('onClose', async () => {
       try { await services.mail.flush() } finally { await services.database.$disconnect() }
     })

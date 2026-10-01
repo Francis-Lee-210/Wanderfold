@@ -8,7 +8,7 @@ import { ProjectEditor } from '../projects/ProjectEditor'
 import { RemoteDraft } from '../projects/remote-draft'
 import type { ServerDraft } from '../projects/api'
 import type { LevelDocumentV2 } from '@journalocracy/contracts'
-import { fitViewport, zoomViewport } from './view/viewport'
+import { fitViewport, MIN_ZOOM, zoomViewport } from './view/viewport'
 
 function open(seed?: LevelDocumentV2) {
   const storage = new Map<string, string>()
@@ -104,6 +104,29 @@ describe('Workshop responsive fallback', () => {
 })
 
 describe('Workshop input and persistence integration', () => {
+  it('focuses the editable title from its validation issue without inventing targets for missing components', () => {
+    const { model } = open(blankSheet())
+    const title = screen.getByRole('textbox', { name: 'Level title' })
+    fireEvent.change(title, { target: { value: '   ' } })
+    fireEvent.blur(title)
+    expect(model.getSnapshot().document.title).toBe('   ')
+
+    const checks = within(screen.getByRole('region', { name: 'Authoring checks' }))
+    expect(checks.getByText('3 to resolve')).toBeInTheDocument()
+    for (const issue of model.getSnapshot().playableIssues.filter(issue => issue.path === '$.entities')) {
+      expect(checks.getByText(issue.message).closest('button')).toBeNull()
+    }
+    fireEvent.click(checks.getByRole('button', { name: /Edit level title/ }))
+    expect(screen.getByRole('textbox', { name: 'Level title' })).toHaveFocus()
+    expect(model.getSnapshot().selectedIds).toEqual([])
+
+    const focusedTitle = screen.getByRole('textbox', { name: 'Level title' })
+    fireEvent.change(focusedTitle, { target: { value: 'A named stage' } })
+    fireEvent.blur(focusedTitle)
+    expect(checks.queryByRole('button')).not.toBeInTheDocument()
+    expect(checks.getByText('2 to resolve')).toBeInTheDocument()
+  })
+
   function dragComponent(label: string, destination: { clientX: number; clientY: number }, finish: 'up' | 'cancel' | 'outside' | 'escape' | 'lost' = 'up') {
     const palette = within(screen.getByRole('complementary', { name: 'Tile palette' }))
     fireEvent.change(palette.getByRole('searchbox', { name: 'Search palette' }), { target: { value: label } })
@@ -197,7 +220,7 @@ describe('Workshop input and persistence integration', () => {
     const before = model.getSnapshot()
     setMapSize(40, 24)
     fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))
-    expect(screen.getByText('Proposed 40 × 24 · top-left fixed')).toBeInTheDocument()
+    expect(screen.getByText('Proposed 40 × 24 · origin (0, 0)')).toBeInTheDocument()
     expect(model.getSnapshot()).toBe(before)
     fireEvent.click(screen.getByRole('button', { name: 'Cancel resize' }))
     expect(model.getSnapshot()).toBe(before)
@@ -307,9 +330,9 @@ describe('Workshop input and persistence integration', () => {
     fireEvent.blur(columns); fireEvent.keyDown(columns, { key: 'Enter' })
     expect(model.getSnapshot()).toBe(before)
     fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))
-    expect(screen.getByText('Proposed 40 × 24 · top-left fixed')).toBeInTheDocument()
-    expect(screen.getByText('Minimum structural size: 16 × 12 cells.')).toBeInTheDocument()
-    expect(screen.getByText(/Minimum size preserves structural objects only/)).toBeInTheDocument()
+    expect(screen.getByText('Proposed 40 × 24 · origin (0, 0)')).toBeInTheDocument()
+    expect(screen.getByText('Minimum span from this origin: 16 × 12 cells.')).toBeInTheDocument()
+    expect(screen.getByText(/This span excludes painted cells/)).toBeInTheDocument()
     expect(model.getSnapshot()).toBe(before)
     expect(draft.getSnapshot().kind).toBe('saved')
     fireEvent.click(screen.getByRole('button', { name: 'Cancel resize' }))
@@ -332,7 +355,7 @@ describe('Workshop input and persistence integration', () => {
     expect(screen.getByRole('button', { name: 'Apply resize' })).toBeDisabled()
     expect(screen.getByLabelText('Map columns')).toHaveValue(16)
     expect(screen.getByLabelText('Map rows')).toHaveValue(12)
-    expect(screen.getByText('Proposed 16 × 12 · top-left fixed · 2 blocked')).toBeInTheDocument()
+    expect(screen.getByText('Proposed 16 × 12 · origin (0, 0) · 2 blocked')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Select Exit light' }))
     expect(model.getSnapshot().selectedIds).toHaveLength(1)
     expect(screen.getByRole('heading', { name: 'Exit light' })).toBeInTheDocument()
@@ -348,7 +371,7 @@ describe('Workshop input and persistence integration', () => {
     const before = model.getSnapshot()
     setMapSize(15, 11)
     fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))
-    expect(screen.getByRole('alert')).toHaveTextContent(/16–128 × 12–64/)
+    expect(screen.getByRole('alert')).toHaveTextContent(/16,384 total cells/)
     expect(model.getSnapshot()).toBe(before)
     setMapSize(16, 12)
     fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))
@@ -778,7 +801,7 @@ describe('Workshop input and persistence integration', () => {
     expect((anchor.x - zoomed.x) / zoomed.scale).toBe((anchor.x - original.x) / original.scale)
     expect((anchor.y - zoomed.y) / zoomed.scale).toBe((anchor.y - original.y) / original.scale)
     expect(zoomViewport(original, 100, anchor).scale).toBe(3)
-    expect(zoomViewport(original, .0001, anchor).scale).toBe(.15)
+    expect(zoomViewport(original, .000001, anchor).scale).toBe(MIN_ZOOM)
   })
   it('includes the release cell even without a final pointer move event', () => {
     const { model } = open(); const canvas = screen.getByLabelText('Level map canvas')

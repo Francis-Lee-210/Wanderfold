@@ -10,27 +10,33 @@ From the repository root, run:
 bash scripts/node-tool.sh npm run dev --workspace @journalocracy/web -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Start the database, API on `127.0.0.1:3000` and mail viewer on `127.0.0.1:8025` using [the local backend guide](SWAYBOUND_LOCAL_BACKEND.md). Open `http://127.0.0.1:5173/`. Use the same browser profile and origin to recover the same draft. Account access includes a browser-only sketchbook entrance that still works without signing in. That sketchbook retains its original recovery key and initial floor/start/exit. New database projects begin empty.
+Start the database, API on `127.0.0.1:3000` and mail viewer on `127.0.0.1:8025` using [the local backend guide](SWAYBOUND_LOCAL_BACKEND.md). Open `http://127.0.0.1:5173/`. Use the same browser profile and origin to recover the same draft. Sign in with a verified account to create or open a stage. Public Community browsing remains available without an account. New database projects begin empty; normal authoring entry does not create anonymous local data.
 
 **New sheet** replaces the open project's content with an empty sheet as one undoable operation; it does not create a separate database project. Use **My stages → Create stage** for a separate project. Import is also undoable within the current session. Undo history is bounded and is not restored after a reload.
 
 ## Accounts and database saves
 
-Create a local test account, open the local inbox and follow its verification link, then sign in. Passwords require at least 12 characters. Forgot password sends a recovery link only to the local mail capture; it sends no external email. Resetting the password revokes existing sessions. Reset tokens are removed from the Web address bar and never stored in browser recovery.
+Create a local test account, open the local inbox and follow its verification link, then sign in. New and reset passwords require 8–128 characters with an ASCII uppercase letter, lowercase letter and digit. Enter the same value in Password and Confirm password; each field has its own Show/Hide control. Existing account passwords remain accepted at sign-in. Forgot password sends a recovery link only to the local mail capture; it sends no external email. Resetting the password revokes existing sessions. Reset tokens are removed from the Web address bar and never stored in browser recovery.
 
 My stages lists only the current account's projects with revision and save time. Create, open, archive and restore use actual PostgreSQL data. Archive keeps the document; both archive and restore advance the revision. Pagination loads additional stages without replacing the current page.
 
-The editor shows **browser recovery** separately from **database revision/unsaved changes**. Click **Save to database** to save; changes made while a request is pending remain unsaved after that earlier request succeeds. Saves use the last acknowledged database revision, not the latest revision guessed from another response. Downloaded documents and their canonical hashes must match before opening.
+The editor shows **browser recovery** separately from **database revision/unsaved changes**. Click **Save draft** to save; changes made while a request is pending remain unsaved after that earlier request succeeds. Saves use the last acknowledged database revision, not the latest revision guessed from another response. Downloaded documents and their canonical hashes must match before opening.
 
 If browser recovery fails, the footer offers **Retry browser recovery**. Export JSON before closing if the retry still fails. Opening Phone playtest & results or Publish shows the same failure inside the panel; saved playtest results and publication history remain inspectable. A new Level Snapshot or Submission still requires a valid account session and a clean, acknowledged database revision. An uncertain retry keeps its original request and saved revision even if the Working Draft has changed since then.
 
 Reload and resize confirmations keep keyboard focus inside the dialog. Escape cancels when the dialog is idle, and closing returns focus to the control that opened it. A busy operation cannot be cancelled by Escape. Reloading a conflicting Working Draft checks that another tab has not changed its browser recovery before discarding the open edits.
 
-On a conflict, current edits remain visible. **Save a new copy** creates a separate project and keeps the current editor open. Failed copy requests retain the same request key and submitted document for retry, so a lost response does not create duplicates. Later edits stay in the current editor; find the acknowledged copy in My stages. **Reload database version** requires explicitly discarding current edits; export or save a separate copy first if needed. There is no automatic merge.
+On a conflict, current edits remain visible. **Duplicate level** creates a separate project and keeps the current editor open. Failed copy requests retain the same request key and submitted document for retry, so a lost response does not create duplicates. Later edits stay in the current editor; find the acknowledged copy in My stages. **Reload database version** requires explicitly discarding current edits; export or save a separate copy first if needed. There is no automatic merge.
 
 Local recovery is keyed by account ID and project ID, including its base database revision. Stale recovery opens as an explicit conflict. Leaving the editor flushes the latest recovery before navigation, and failures leave the map open for export or an explicit decision to leave. Another tab changing the signed-in account triggers a session refresh and recovery flush. Requests also carry an account precondition checked by the server against the actual session, preventing an old tab's map from being created under a new account after shared cookies change.
 
-The anonymous sketchbook is intentionally separate. To move its content into an account project, export JSON, create a database project, import the JSON, then save. V1 files/maps open as editable V2 copies; saving explicitly upgrades the mutable draft. No immutable published version is changed by this authoring operation.
+A previous browser draft appears as a preservation card at account access and in My stages. Export its newest valid JSON while signed out, or sign in and explicitly confirm **Import into this account**. Cancellation, failure and success retain both original browser copies. An uncertain retry uses the same stored request, and **Open imported stage** opens the acknowledged project without duplicating it. Damaged copies offer a raw recovery export. There is no automatic assignment on sign-in. V1 files/maps open as editable V2 copies; saving explicitly upgrades the mutable draft. No immutable published version is changed by this authoring operation.
+
+## Saved Versions
+
+After **Save draft** is acknowledged, open **Saved Versions**, enter a name and optional notes, then choose **Save version**. Each entry preserves its exact document, source revision, thumbnail and save time. Structurally valid unfinished maps can be saved and previewed; **Play here** needs playable content and always reads the selected fixed version. **Duplicate level** creates an independent project from that version.
+
+**Restore to draft…** advances the mutable Working Draft revision while preserving all fixed versions, phone results and Approved Versions. With unsaved edits, **Save backup version, then restore** first saves and captures a named backup; **Discard unsaved edits and restore** explicitly replaces them. **Cancel restore** leaves editor history and content intact. Conflicts or account changes retain open work and offer recovery; they never apply a late response to a different account. The panel's **?** opens the relevant guide without clearing its form or selection.
 
 ## Build and edit
 
@@ -53,7 +59,13 @@ The existing V/B/L/R/F/E/H keys are shown on the tool buttons. Editor shortcuts 
 
 Select components to edit their position, footprint and parameters in the right inspector. Numeric fields commit on Enter or leaving the field; Escape restores the previous value. Arrows move the selected group one tile. Text inputs retain normal typing shortcuts. Scene contents provides a list for selecting components without aiming at small symbols.
 
-Map columns and rows use a staged resize flow. Enter both values, then choose **Preview size** to see the proposed top-left-anchored boundary on the map. The preview lists structural blockers and their locations, offers a selection button for each, and counts nonempty terrain, rear decoration and front decoration cells that would be cropped. The displayed minimum preserves structural objects only; it does not guarantee terrain preservation or playability. Resolve blockers before **Apply resize**. If painted cells would be lost, confirm the counts in the dialog; otherwise Apply resizes directly. **Cancel resize** restores the committed dimensions without an edit. One successful resize is one undo step, and Undo restores cropped content.
+Map size uses a staged boundary flow. Enter **Boundary left**, **Boundary top**, **Map columns** and **Map rows**, then choose **Preview size**. Left/top refer to the current map's grid: negative values add space before existing content, while positive values crop from that side. After Apply, the chosen top-left becomes (0, 0), and all paint, component anchors, track points and activation areas move together. Component IDs, channel bindings and signal links stay intact.
+
+For direct editing, choose **Edit map boundary**, then drag an edge or corner handle. Handles snap to tiles. Focus a handle and use arrow keys for one tile, or Shift + arrow for ten. **Add left/right/top/bottom** extends the proposed window by **Add space cells**. **Fit to content** encloses all three paint layers, component footprints, complete folding swings, tracks and travelling boarding areas, plus **Fit margin** on every side. An empty map fits a 16 × 12 base plus that margin. Fit to content changes the proposed bounds; **Fit map** only changes the camera.
+
+Preview preserves the current document, selection and camera. It shades added space green and cropped space red, lists structural blockers with selection buttons, and separately counts lost terrain, rear decoration and front decoration cells. The displayed minimum span from the proposed origin includes structural objects; a left/top blocker requires moving that boundary. Resolve blockers before **Apply resize**. Lost paint requires explicit confirmation. **Cancel resize** or Escape restores the committed boundary without adding history or dirtying the draft. Cancelling an unfinished drag restores its earlier preview. One successful Apply is one undo step; Undo restores all cropped paint and original coordinates, and Redo restores the resized document. A preview made before another edit is checked again before Apply.
+
+Maps need at least 16 × 12 cells and share a 16,384-cell / 512 KiB canonical-document budget. Invalid dimensions, unsafe coordinates and over-budget proposals are rejected before allocating replacement layers. If the content plus fit margin exceeds either budget, reduce the margin or adjust the map explicitly. Newly added cells are empty; structural components are never silently cropped or removed.
 
 Sensor components expose compatible processed channels, equivalent-control metadata and **Marked shore** activation rectangles. Gold areas are visible with the **Marked shores** layer toggle. Select a sensor, choose **Place Marked shore on map** in the inspector, and click the new top-left tile. The gold area moves while the mechanism stays in place; arrow keys nudge the area while this tool is active, Escape cancels, and Undo restores the previous geometry. Position and size can also be edited numerically, with bounds that account for the remaining map space.
 
@@ -82,30 +94,35 @@ Copy/Paste buttons and Ctrl/Command + C/V use an **internal workshop clipboard**
 Choose **Play here** in the workshop header. This opens a playable copy of the
 current map, including unsaved edits and any focused property/title value. Add
 one traveller start and one exit first; missing or invalid playable content is
-reported without opening a broken run. Browser sketchbooks can play without
-an account or API server.
+reported without opening a broken run. The open account project supplies this
+copy; playing it does not save or publish the draft.
 
 Move with **A/D** or **Left/Right**, jump with **Space**, restart with **R**, and
 pause with **Escape**. **W/Up** do not jump. **Return to editor** restores the
 same map and undo history. Edit the map, then open **Play here** again to play
 that new copy. A restart retries the copy already open.
 
-For stationary sensor mechanics, use **Author sensor controls**: enable a
-channel and adjust its value, select a compass direction, or send a pulse. Only
-channels used by the map appear. **E** focuses this panel without pausing or
-starting another interaction. Stand inside a gold Marked shore on solid ground
-for its mechanism to respond. The panel lists the nearby mechanisms; live
-values apply to all eligible mechanisms using that channel. **Stop all sensor
-input** releases the stationary channels without stopping movement or the
-separate hold-to-tilt vehicle controls.
+Use **Sensor controls** for equivalent input. The first slider change, compass
+choice, tilt hold or pulse starts that source immediately. **E** focuses the
+panel while the stage keeps running. Choose North/East/South/West or a heading
+angle on the compass dial; hold a tilt direction with the pointer, Enter or
+Space, releasing to return to neutral. Precise values remain available.
 
-For deliberate inspection, expand **Pause & inspect one mechanism** below the
-live controls. This optional tool pauses the traveller and isolates a named
-mechanism's preview, so an author can inspect it and its linked response before
-choosing **Keep result & play** or **Cancel preview**. It replaces the ambiguous
-parallel Open/Use entries; it is not required to activate sensors during normal
-play. Changing windows pauses the room, clears input and cancels an unconfirmed
-preview; **Continue** resumes explicitly.
+Every responding object is listed, including objects sharing the same source
+or channel. Each shows its authored location, Marked shore, required action and
+runtime feedback. Stand inside a stationary gold Marked shore on solid ground.
+Hold progress, bridge unfolding, track position and wind input strength mean
+different things; an input flag alone never proves activation or calibration.
+**Stop** releases one source; **Stop all sensor input** releases every used
+source, including aboard tilt, without leaving a held button to re-enable it.
+
+For deliberate inspection, expand **Advanced tools → Inspect mechanism**. This
+optional tool pauses the traveller and isolates one mechanism and its linked
+response. **Keep result & play** retains a ready result; **Cancel preview**
+discards it. Other same-source objects are labelled outside this isolated
+preview. Opening Help cancels an unconfirmed preview, pauses and releases held
+input. Closing Help keeps the run paused until explicit Resume. Changing
+windows pauses the room and clears input too.
 
 For a **Sway ferry** or **Tilt elevator**, jump onto the deck to reveal live
 direction buttons. Boarding starts at Neutral; wait briefly for the departure
@@ -152,7 +169,7 @@ model changed.
 | Inspector and Scene contents | Retained: numeric precision and list selection complement direct canvas editing. Marked shore placement now works directly on the map, has bounded numbers, explicit standard-size reset and undo. |
 | Undo/redo, copy/paste, import/export | Retained: reversible edits, regional reuse and portable copies. Export flushes focused fields before reading the document. |
 | New sheet versus Create stage | Both retained: New sheet clears the current map as an undoable edit; Create stage creates a separate project. New sheet's tooltip now explains the distinction. |
-| Browser recovery versus Save to database | Both retained: local crash recovery and acknowledged account revisions are different states. Existing explicit conflict/retry paths remain. |
+| Browser recovery versus Save draft | Both retained: local crash recovery and acknowledged account revisions are different states. Existing explicit conflict/retry paths remain. |
 | Play here versus Phone playtest & results | Both retained: current unsaved draft on this computer versus a saved immutable phone-test snapshot and returned reports. The latter button now names the phone explicitly. |
 | Live sensor controls versus isolated preview | One primary live author panel. The optional paused transaction is collapsed and labelled by its inspection purpose. E focuses live controls; it no longer unexpectedly pauses the game. |
 | Vehicle control | Retained in the same panel and shown only on boarding, because a moving vehicle needs hold/release input during play. |

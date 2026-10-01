@@ -1,0 +1,120 @@
+{
+  "mode": "Real browser keyboard through production session and compiled Dart runtime",
+  "initial": {
+    "phase": "playing",
+    "paused": false,
+    "player": {
+      "x": 1872,
+      "y": 1522,
+      "velocityX": 0,
+      "velocityY": 0,
+      "grounded": true
+    },
+    "tick": 6,
+    "deaths": 0,
+    "attempts": 1,
+    "mechanismCount": 7
+  },
+  "starts": [
+    {
+      "dimensions": {
+        "height": 51,
+        "tileSize": 32,
+        "width": 68
+      },
+      "entityCount": 7
+    }
+  ],
+  "initialCommands": [
+    {
+      "command": {
+        "type": "state"
+      },
+      "state": {
+        "phase": "playing",
+        "paused": false,
+        "player": {
+          "x": 1872,
+          "y": 1522,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": false
+        },
+        "tick": 0,
+        "deaths": 0,
+        "attempts": 1,
+        "mechanismCount": 7
+      }
+    },
+    {
+      "command": {
+        "type": "advance",
+        "steps": 1,
+        "movement": {
+          "horizontal": 0,
+          "jumpPressed": false,
+          "jumpHeld": false,
+          "jumpReleased": false
+        }
+      },
+      "state": {
+        "phase": "playing",
+        "paused": false,
+        "player": {
+          "x": 1872,
+          "y": 1522,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "tick": 1,
+        "deaths": 0,
+        "attempts": 1,
+        "mechanismCount": 7
+      }
+    },
+    {
+      "command": {
+        "type": "advance",
+        "steps": 1,
+        "movement": {
+          "horizontal": 0,
+          "jumpPressed": false,
+          "jumpHeld": false,
+          "jumpReleased": false
+        }
+      },
+      "state": {
+        "phase": "playing",
+        "paused": false,
+        "player": {
+          "x": 1872,
+          "y": 1522,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "tick": 2,
+        "deaths": 0,
+        "attempts": 1,
+        "mechanismCount": 7
+      }
+    }
+  ],
+  "last": {
+    "phase": "completed",
+    "paused": false,
+    "player": {
+      "x": 2038.8666666666577,
+      "y": 1522,
+      "velocityX": 0,
+      "velocityY": 0,
+      "grounded": true
+    },
+    "tick": 117,
+    "deaths": 0,
+    "attempts": 1,
+    "mechanismCount": 7
+  },
+  "advances": 67
+}

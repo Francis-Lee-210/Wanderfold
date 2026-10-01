@@ -12,6 +12,9 @@ on:
       - 'apps/web/src/App.tsx'
       - 'apps/web/src/projects/api.ts'
       - 'apps/web/scripts/auth-browser-check.mjs'
+      - 'apps/web/scripts/project-navigation-browser-check.mjs'
+      - 'apps/web/src/projects/**'
+      - 'apps/web/src/editor/**'
       - 'package-lock.json'
   workflow_dispatch:
 
@@ -54,9 +57,12 @@ jobs:
       - run: npm run test:integration --workspace @journalocracy/api
       - run: npx playwright install --with-deps chromium webkit
       - run: node apps/web/scripts/auth-browser-check.mjs
+      - run: npm run test:project-navigation --workspace @journalocracy/web
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: auth-flow-browser-evidence
-          path: docs/evidence/2026-09-29-issue48/*.png
+          path: |
+            docs/evidence/2026-09-29-issue48/*.png
+            docs/evidence/2026-10-01-issue84/*.png
           if-no-files-found: ignore

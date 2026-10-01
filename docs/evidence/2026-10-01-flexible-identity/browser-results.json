@@ -1,0 +1,35 @@
+{
+  "capturedAt": "2026-10-01T01:24:41.659Z",
+  "database": "dedicated swaybound_test",
+  "rateCounters": "only named local auth paths reset between UI steps; rate limiting tested independently",
+  "results": [
+    {
+      "browser": "chromium",
+      "threeRegistrationMethods": true,
+      "usernameAndEmailLogin": true,
+      "usernameOnlyPrivateDraft": true,
+      "wrongCurrentPasswordRejected": true,
+      "addAndVerifyEmail": true,
+      "stableOwnerAndDraft": true,
+      "changeUsername": true,
+      "changePassword": true,
+      "capturedEmailRecovery": true,
+      "settings390NoOverflow": true,
+      "uncaughtErrors": 0
+    },
+    {
+      "browser": "webkit",
+      "threeRegistrationMethods": true,
+      "usernameAndEmailLogin": true,
+      "usernameOnlyPrivateDraft": true,
+      "wrongCurrentPasswordRejected": true,
+      "addAndVerifyEmail": true,
+      "stableOwnerAndDraft": true,
+      "changeUsername": true,
+      "changePassword": true,
+      "capturedEmailRecovery": true,
+      "settings390NoOverflow": true,
+      "uncaughtErrors": 0
+    }
+  ]
+}

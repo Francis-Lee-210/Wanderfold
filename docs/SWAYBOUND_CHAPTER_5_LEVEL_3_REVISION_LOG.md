@@ -2,7 +2,7 @@
 
 Date: 2026-10-01. Branch: `feat/66-hobbiton-mordor-journey-stage-5-3`.
 
-The [approved feedback](SWAYBOUND_CHAPTER_5_LEVEL_3_PLAYTEST_FEEDBACK.md) remains the acceptance checklist. This log distinguishes checked implementation milestones from unfinished work. Local commits are permitted at useful rollback boundaries; no push, pull request or merge is authorized.
+The [approved feedback](SWAYBOUND_CHAPTER_5_LEVEL_3_PLAYTEST_FEEDBACK.md) remains the acceptance checklist. This log distinguishes checked implementation milestones from unfinished work. The original milestones allowed local commits only. The user's later delivery instructions authorize pushing the feature branch to PR #88 and integrating main into it; merging the PR into main remains outside this task. Historical milestone restrictions below describe their original delivery scope.
 
 Local rollback point: `f43798f`.
 
@@ -383,3 +383,23 @@ This revision has not been installed on a phone. Exact commands, evidence limits
 and five real-widget screenshots are recorded in
 [the campaign/UI verification record](evidence/2026-10-01-round-door-campaign/README.md).
 No main conflict resolution or remote update is included in this milestone.
+
+## Milestone M — integrate main without losing the round-door stage (2026-10-01)
+
+Integrate main `464efb4` into the existing feature branch based on `5dda6a7`.
+Combine the ordinary resource budget, overview renderer and local-service checks
+with the official round-door callers, artwork and stage checks. Regenerate the
+shared catalogue/schema/fixtures. Correct stale diagnostic variables, old width
+expectations (including the compiled desktop test), and the missing flame-vent
+help topic. Update current budget documentation while retaining ADR 0006's
+proposed status. Stage/map/art identities are unchanged by this integration.
+
+Full checks: Web 353, API unit 8, contracts 63, local services 7, Flutter 947
+(1 existing skip), API database integration 95; static analysis, generated assets,
+production builds, 38 desktop-runtime checks and compiled bridge/large-map smoke
+checks pass. Signed normal-entry iOS Profile build: 325.3 MB; not installed in
+this milestone. See [exact commands and evidence limits](evidence/2026-10-01-round-door-main-integration/README.md).
+
+The user authorized a normal feature-branch push to PR #88. No main push, history
+rewriting or PR merge is part of this milestone. Fresh review and required CI
+remain separate delivery gates.

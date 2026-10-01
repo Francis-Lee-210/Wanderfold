@@ -327,8 +327,8 @@ describe('history, regional clipboard and resize', () => {
     const before = editor.getSnapshot()
     expect(analyzeResize(before.document, 16, 12).cropped).toEqual({ terrain: 1, back: 1, front: 2 })
     expect(analyzeResize(before.document, 128, 64)).toMatchObject({ minimumWidth: 16, minimumHeight: 12, cropped: { terrain: 0, back: 0, front: 0 }, blockers: [] })
-    expect(() => analyzeResize(before.document, 15, 12)).toThrow(/16–128/)
-    expect(() => analyzeResize(before.document, 128, 65)).toThrow(/12–64/)
+    expect(() => analyzeResize(before.document, 15, 12)).toThrow(/16,384/)
+    expect(() => analyzeResize(before.document, 128, 129)).toThrow(/16,384/)
     expect(editor.getSnapshot()).toBe(before)
   })
 

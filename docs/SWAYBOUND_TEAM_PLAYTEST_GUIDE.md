@@ -208,11 +208,14 @@ is unavailable or permission is denied, record the hint and choose another
 stage/lab that you can access. See [sensor interaction](SWAYBOUND_SENSOR_INTERACTION.md)
 for the detailed mechanism behaviour.
 
-## 2. Try the Web sketchbook
+<a id="2-try-the-web-sketchbook"></a>
 
-The sketchbook and **Play here** work without PostgreSQL, an API server or a
-login. They still need Node/npm, Bash and Flutter's Dart compiler during
-startup/build, because Web uses the same game simulation as the App.
+## 2. Prepare the Web editor
+
+Current team authoring requires a verified local account and the backend in
+section 3. Public Community browsing and previous-draft export remain available
+while signed out. Web still needs Node/npm, Bash and Flutter's Dart compiler
+during startup/build, because it uses the same game simulation as the App.
 
 ### macOS Terminal, or a Linux shell inside WSL
 
@@ -236,8 +239,10 @@ on `PATH`.
 
 Open **[http://127.0.0.1:5173/](http://127.0.0.1:5173/)** in a desktop browser.
 Use that exact address: `localhost` or a fallback port has different storage,
-cookies and Origin. With the API stopped, an account-connection warning is
-expected. Choose **Open the browser-only sketchbook** to continue.
+cookies and Origin. Start the local services in section 3, create and verify
+an account, then choose **Create stage**. With the API stopped, the account
+connection warning remains visible; previous browser drafts can still be exported.
+The earlier anonymous sketchbook entrance has been removed from team authoring.
 
 ### Windows: separate WSL route for Web/backend
 
@@ -263,7 +268,7 @@ Android route if you need a straightforward first trial.
 
 ### A useful 10-minute Web tour
 
-1. In the sketchbook choose **Import** and select
+1. In an account stage choose **Import** and select
    `apps/mobile/assets/levels/firstlight-quay.v2.json` from your clone. This
    gives you a complete map to inspect without building one from scratch.
 2. Choose **Play here**. Move with A/D or Left/Right and jump with Space.
@@ -280,7 +285,7 @@ Android route if you need a straightforward first trial.
    that file and inspect your map. Browser recovery and database saving are
    different states; exporting keeps a portable copy even if storage is blocked.
 
-Avoid opening the same sketchbook in multiple tabs during the first tour;
+Avoid opening the same account stage in multiple tabs during the first tour;
 the editor deliberately reports cross-tab recovery conflicts. For detailed
 authoring operations, use the [Workshop Guide](SWAYBOUND_WORKSHOP_GUIDE.md).
 
@@ -312,18 +317,24 @@ when absent. It preserves existing settings. Do not copy `.env.example` over
 the generated file: that example contains placeholders, not working secrets.
 Migrations are an explicit step and must finish before starting the API.
 
-Keep three service terminals open, each at the repository root. If Web is
-already running on port 5173, keep that terminal instead of starting another:
+Start all three application services from the repository root:
 
-| Terminal | Command |
-|---|---|
-| API | `bash scripts/node-tool.sh npm run start --workspace @journalocracy/api` |
-| Local mail viewer | `bash scripts/node-tool.sh npm run mail --workspace @journalocracy/api` |
-| Web | `bash scripts/node-tool.sh npm run dev --workspace @journalocracy/web -- --host 127.0.0.1 --port 5173 --strictPort` |
+```bash
+bash scripts/node-tool.sh npm run local:start
+bash scripts/node-tool.sh npm run local:status
+```
 
-Web needs the Flutter SDK environment described above. The compiled API needs
-a rebuild and restart after an API source edit; use `npm run dev:api` through
-the Node wrapper if you intentionally want its development watcher instead.
+The launcher starts API, Web and Local Inbox together, with protected local logs
+and a readiness check for each. Repeating `local:start` reuses an already running
+managed set. It refuses occupied ports; stop any identified manually started
+service terminal first. It never creates, migrates or deletes a database. Use
+the addresses printed by `local:status`: existing private configurations may
+choose an API port other than the fresh-clone default of 3000.
+
+Web needs the Flutter SDK environment described above. The launcher uses the API
+development watcher; restart managed services after configuration or migrations
+change. If running the compiled API manually instead, rebuild and restart after
+an API source edit.
 
 Check the listeners:
 
@@ -338,14 +349,21 @@ Separately open the [mail viewer](http://127.0.0.1:8025/) to check its UI.
 
 ### Account, saved map, phone run and returned result
 
-1. At the [Web workshop](http://127.0.0.1:5173/), create an account using a
-   fictional address such as `playtester@example.test` and a unique local
-   password of at least 12 characters. Open the local inbox, refresh if needed,
-   and follow the verification link before signing in. No external mail is sent.
+1. At the [Web workshop](http://127.0.0.1:5173/), choose **Username**, **Email**,
+   or **Username + email** and use a unique local password of 8–128 characters
+   containing uppercase, lowercase and a digit, then repeat it in Confirm password.
+   A username-only account can sign in immediately. For email registration, use a
+   fictional address such as `playtester@example.test`, open Local Inbox and follow
+   the verification link first. Sign in with either linked username or email and
+   your password. **Account settings** lets you add/change login information with
+   your current password. Email recovery becomes available after a real email is
+   verified; a changed email requires confirmation and a fresh sign-in. No external
+   mail is sent.
 2. Choose **Create stage** in **My stages**. Import the bundled
-   `firstlight-quay.v2.json`, then choose **Save to database** and wait for the
-   acknowledged revision. Anonymous sketchbook content is not assigned to an
-   account automatically; export/import it if you want to transfer it.
+   `firstlight-quay.v2.json`, then choose **Save draft** and wait for the
+   acknowledged revision. Previous browser content is not assigned on sign-in. Use its preservation
+   card in the signed-in collection to export it or explicitly import it into the account; both
+   original recovery copies are retained.
 3. Open **Phone playtest & results** and create a playtest. It fixes the saved
    revision for 24 hours. New unsaved edits do not change that snapshot. Keep
    this panel open so you can inspect the returned result.
@@ -431,15 +449,16 @@ passwords, PIN/token links and raw result-queue files out of public feedback.
 
 ### Stop and retain your work
 
-Export any browser map you want a portable copy of. Stop Web, API and mail
-terminals with Ctrl+C, then from the repository root run:
+Export any browser map you want a portable copy of. From the repository root run:
 
 ```bash
+bash scripts/node-tool.sh npm run local:stop
 python3 scripts/local-db.py stop
 ```
 
-This stops the dedicated cluster without deleting your data. Next time, start
-the cluster and service terminals again. Browser recovery belongs to that
+These stop the managed application services and dedicated cluster without deleting
+accounts, drafts or captured messages. Manually started service terminals still
+require Ctrl+C. Next time, start the cluster and run `local:start` again. Browser recovery belongs to that
 browser profile and exact origin; App progress belongs to its installed app.
 Clearing site data, deleting the app, resetting an emulator or deleting `.cache`
 can remove trial data. Use the [backend backup procedure](SWAYBOUND_LOCAL_BACKEND.md#private-backup-and-restore-verification)
@@ -457,6 +476,7 @@ before an intentional database reset or migration/recovery experiment.
 | Xcode cannot find the `Flutter` module after an interrupted launch | From `apps/mobile`, regenerate with `flutter build ios --debug --config-only --no-codesign --no-pub`, then build again in Xcode; see the [recorded recovery](../apps/mobile/README.md#xcode-after-an-interrupted-phone-launch) |
 | Database tools are missing or port 55437 is occupied | Check `SWAYBOUND_PG_BIN` and `python3 scripts/local-db.py status`; find the existing process before stopping anything, and avoid running two checkout clusters on the same port |
 | API reports missing tables or is not ready | Start the project database, run `db:migrate`, rebuild/restart the API and check `/api/v1/ready` plus the local inbox |
+| Local Inbox does not open | Run `local:status` and `local:start` through the Node wrapper; the mail viewer is a separate service on 8025 and must be running |
 | Verification mail never arrives externally | Refresh the local viewer at `127.0.0.1:8025`; this trial captures mail and sends none to external inboxes |
 | Login/save receives an Origin error | Use exactly `http://127.0.0.1:5173/`, with the documented API ports; `localhost` or Vite's fallback port is different |
 | Web port is occupied | Keep an existing correct server or stop that identified process; `--strictPort` deliberately refuses a silent change to 5174 |

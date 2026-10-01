@@ -9,6 +9,16 @@ import { readConfig } from '../../src/config.js'
 import { createServices } from '../../src/services.js'
 
 const password = 'Fictional-local-account-734!'
+const weakPasswords = [
+  ['too short', 'Abcdef1'],
+  ['no uppercase letter', 'abcdefg1'],
+  ['no lowercase letter', 'ABCDEFG1'],
+  ['no number', 'Abcdefgh'],
+  ['non-ASCII uppercase only', 'Äbcdefg1'],
+  ['non-ASCII lowercase only', 'Aääääää1'],
+  ['non-ASCII number only', 'Abcdefg١'],
+  ['too long', `A1${'a'.repeat(127)}`],
+] as const
 const run = randomUUID()
 const ipPrefix = `127.${randomBytes(1)[0]}.${randomBytes(1)[0]}`
 let address = 1
@@ -34,9 +44,9 @@ async function signIn(client: Client, value = password) {
   return response
 }
 
-async function register(name: string, verify = true): Promise<Client> {
+async function register(name: string, verify = true, accountPassword = password): Promise<Client> {
   const client = { email: `${name}-${run}@swaybound.test`, id: '', ip: `${ipPrefix}.${address++}` }
-  const signup = await request(client, 'POST', '/api/auth/sign-up/email', { name, email: client.email, password, callbackURL: services.config.webOrigin })
+  const signup = await request(client, 'POST', '/api/auth/sign-up/email', { name, email: client.email, password: accountPassword, callbackURL: services.config.webOrigin })
   expect(signup.statusCode).toBe(200)
   client.id = signup.json().user.id
   createdUsers.push(client.id)
@@ -48,7 +58,7 @@ async function register(name: string, verify = true): Promise<Client> {
     const url = new URL(mail.url)
     const verified = await request(client, 'GET', url.pathname + url.search)
     expect([200, 302]).toContain(verified.statusCode)
-    expect((await signIn(client)).statusCode).toBe(200)
+    expect((await signIn(client, accountPassword)).statusCode).toBe(200)
   }
   return client
 }
@@ -73,6 +83,35 @@ describe('real Better Auth / PostgreSQL / authoring transactions', () => {
   let alice: Client
   let bob: Client
   let draftId: string
+
+  it.each(weakPasswords)('rejects direct weak signup (%s) without creating an account or returning the password', async (_reason, weakPassword) => {
+    const client = { email: `weak-signup-${address}-${run}@swaybound.test`, id: '', ip: `${ipPrefix}.${address++}` }
+    const response = await request(client, 'POST', '/api/auth/sign-up/email', { name: 'Password policy fixture', email: client.email, password: weakPassword })
+    expect(response.statusCode).toBe(400)
+    expect(response.json()).toMatchObject({ code: 'INVALID_PASSWORD_POLICY' })
+    expect(response.body).not.toContain(weakPassword)
+    expect(await services.database.user.count({ where: { email: client.email } })).toBe(0)
+    await services.mail.flush()
+    expect((await services.mail.list()).some(mail => mail.to === client.email)).toBe(false)
+  })
+
+  it.each(['Abcdefg1', 'Abcdef1!'])('registers and verifies an 8-character password through the actual auth API', async validPassword => {
+    const client = await register(`valid-eight-${address}`, true, validPassword)
+    expect((await request(client, 'GET', '/api/v1/me')).json().id).toBe(client.id)
+    const credential = await services.database.account.findFirstOrThrow({ where: { userId: client.id, providerId: 'credential' } })
+    expect(credential.password).not.toBe(validPassword)
+  })
+
+  it('continues signing in an existing account whose password predates the creation policy', async () => {
+    const client = await register('legacy-password')
+    const legacyPassword = 'oldpass'
+    // Seed the historical credential with Better Auth's own hash function;
+    // the application still never implements hashing or compares plaintext.
+    const context = await services.auth.$context
+    await services.database.account.updateMany({ where: { userId: client.id, providerId: 'credential' }, data: { password: await context.password.hash(legacyPassword) } })
+    expect((await signIn(client, legacyPassword)).statusCode).toBe(200)
+    expect((await request(client, 'GET', '/api/v1/me')).json().id).toBe(client.id)
+  })
 
   it('rejects a stale account precondition before creating, reading or modifying any project', async () => {
     const owner = await register('tab-owner')
@@ -117,7 +156,7 @@ describe('real Better Auth / PostgreSQL / authoring transactions', () => {
     expect(String(signedIn.headers['set-cookie'])).toMatch(/samesite=lax/i)
     const me = await request(alice, 'GET', '/api/v1/me')
     expect(me.statusCode).toBe(200)
-    expect(Object.keys(me.json()).sort()).toEqual(['email', 'emailVerified', 'id', 'name', 'role'])
+    expect(Object.keys(me.json()).sort()).toEqual(['email', 'emailVerified', 'id', 'name', 'pendingEmail', 'role', 'username'])
     expect(me.json().role).toBe('author')
     const credential = await services.database.account.findFirstOrThrow({ where: { userId: alice.id } })
     expect(credential.password).not.toBe(password)
@@ -202,7 +241,17 @@ describe('real Better Auth / PostgreSQL / authoring transactions', () => {
     const mail = (await services.mail.list()).find((mail) => mail.to === bob.email && mail.subject.startsWith('Reset'))!
     expect(mail).toBeDefined()
     const token = new URL(mail.url).pathname.split('/').at(-1)!
-    const nextPassword = 'Fictional-recovered-password-734!'
+    const credential = await services.database.account.findFirstOrThrow({ where: { userId: bob.id, providerId: 'credential' } })
+    for (const [, weakPassword] of weakPasswords) {
+      const rejected = await request(bob, 'POST', '/api/auth/reset-password', { token, newPassword: weakPassword })
+      expect(rejected.statusCode).toBe(400)
+      expect(rejected.json()).toMatchObject({ code: 'INVALID_PASSWORD_POLICY' })
+      expect(rejected.body).not.toContain(weakPassword)
+      expect(await services.database.account.findFirstOrThrow({ where: { id: credential.id } })).toMatchObject({ password: credential.password })
+      expect(await services.database.verification.count({ where: { identifier: `reset-password:${token}` } })).toBe(1)
+      expect((await request({ ...bob, cookie: oldCookie }, 'GET', '/api/v1/me')).statusCode).toBe(200)
+    }
+    const nextPassword = 'Abcdef1!'
     expect((await request(bob, 'POST', '/api/auth/reset-password', { token, newPassword: nextPassword })).statusCode).toBe(200)
     expect((await request({ ...bob, cookie: oldCookie }, 'GET', '/api/v1/me')).statusCode).toBe(401)
     expect((await signIn(bob, password)).statusCode).toBe(401)

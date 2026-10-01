@@ -64,11 +64,12 @@ export class BrowserDraft {
     return this.state.kind as RecoveryStatus['kind'] === 'saved'
   }
   /** Explicit discard removes only the recovery generation this tab opened. */
-  async clearForReload(): Promise<boolean> {
+  async clearForReload(canClear: () => boolean = () => true): Promise<boolean> {
     if (!this.store || !this.lock || this.state.kind === 'conflict') return false
     let cleared = false
     try {
       await this.lock(() => {
+        if (!canClear()) return
         if ((this.store!.load().record?.generation ?? null) !== this.generation) { this.externalChange(); return }
         this.store!.clear()
         cleared = true

@@ -12,9 +12,9 @@ function region(width = 512, height = 48) {
   return data;
 }
 
-test('official regions have explicit bounded parsing without widening public V2', () => {
-  assert.equal(V2_LIMITS.maxWidth, 128);
-  assert.equal(V2_LIMITS.maxHeight, 64);
+test('official regions have explicit bounded parsing independent of the public cell budget', () => {
+  assert.equal(V2_LIMITS.cells, 16384);
+  assert.equal(V2_LIMITS.bytes, 524288);
   assert.equal(parseOfficialGlowwormRegion(region()).dimensions.width, 512);
   assert.throws(() => parseLevelV2(region()));
   for (const invalid of [region(513), region(512, 49), { ...region(), assetPackId: 'paper-theatre-v1' }, { ...region(), officialRegion: true }]) {
@@ -24,4 +24,11 @@ test('official regions have explicit bounded parsing without widening public V2'
   crowded.entities = Array.from({ length: 129 }, (_, i) => ({ ...crowded.entities[0], id: `copy-${i}` }));
   assert.throws(() => parseOfficialGlowwormRegion(crowded));
   assert.throws(() => parseOfficialGlowwormRegion({ ...region(), title: 'x'.repeat(786432) }));
+});
+
+test('all four bundled official regions retain their unchanged document bytes', () => {
+  for (const name of ['outside', 'entrance', 'depths', 'river']) {
+    const data = JSON.parse(readFileSync(new URL(`../../../apps/mobile/assets/levels/glowworm-${name}.region.json`, import.meta.url), 'utf8'));
+    assert.deepEqual(parseOfficialGlowwormRegion(data), data);
+  }
 });

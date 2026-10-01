@@ -24,6 +24,21 @@ function submitLabel() { const button = document.querySelector('.new-stage butto
 function openedEditors() { return screen.queryAllByRole('heading', { name: /^Editing / }).map(node => (node.textContent ?? '').replace('Editing ', '')) }
 function libraryState() { return { editors: openedEditors(), create: submitLabel() } }
 
+async function readyCreateButton(name = 'Create stage') {
+  const button = await screen.findByRole('button', { name })
+  // Account text and button labels can appear before the list or request settles.
+  await waitFor(() => expect(button).toBeEnabled())
+  return button
+}
+
+async function createStage(title: string) {
+  const button = await readyCreateButton()
+  const input = screen.getByLabelText('Name a new stage')
+  expect(input).toBeEnabled()
+  fireEvent.change(input, { target: { value: title } })
+  fireEvent.click(button)
+}
+
 it('retains an uncertain create request across transient session loss but isolates it after an account switch', async () => {
   let identity = alice
   let failNextSessionCheck = false
@@ -44,10 +59,8 @@ it('retains an uncertain create request across transient session loss but isolat
   }))
 
   render(<App />)
-  await screen.findByRole('button', { name: 'Create stage' })
-  fireEvent.change(screen.getByLabelText('Name a new stage'), { target: { value: 'Alice uncertain stage' } })
-  fireEvent.click(screen.getByRole('button', { name: 'Create stage' }))
-  await screen.findByRole('button', { name: 'Retry creating stage' })
+  await createStage('Alice uncertain stage')
+  await readyCreateButton('Retry creating stage')
   expect(createRequests).toHaveLength(1)
 
   failNextSessionCheck = true
@@ -60,17 +73,18 @@ it('retains an uncertain create request across transient session loss but isolat
   fireEvent.focus(window)
   await waitFor(() => expect(privateLibrary).not.toHaveAttribute('hidden'))
   expect(screen.getByLabelText('Name a new stage')).toHaveValue('Alice uncertain stage')
-  fireEvent.click(screen.getByRole('button', { name: 'Retry creating stage' }))
+  fireEvent.click(await readyCreateButton('Retry creating stage'))
   await screen.findByText('Retry fixture')
+  expect(createRequests).toHaveLength(2)
   expect(createRequests[1]).toEqual(createRequests[0])
 
   identity = bob
   fireEvent.focus(window)
   await screen.findByText('bob@swaybound.test · Verified email · Signed in · Author')
   expect(screen.getByLabelText('Name a new stage')).toHaveValue('')
-  fireEvent.change(screen.getByLabelText('Name a new stage'), { target: { value: 'Bob separate stage' } })
-  fireEvent.click(screen.getByRole('button', { name: 'Create stage' }))
+  await createStage('Bob separate stage')
   await screen.findByText('Retry fixture')
+  expect(createRequests).toHaveLength(3)
   expect(createRequests[2].requestId).not.toBe(createRequests[0].requestId)
   expect(createRequests[2].document.title).toBe('Bob separate stage')
 })
@@ -96,10 +110,7 @@ it('holds a create that succeeds while access is unavailable and opens it only a
   }))
 
   render(<App />)
-  const title = await screen.findByLabelText('Name a new stage')
-  await waitFor(() => expect(title).not.toBeDisabled())
-  fireEvent.change(title, { target: { value: 'Alice delayed stage' } })
-  fireEvent.click(screen.getByRole('button', { name: 'Create stage' }))
+  await createStage('Alice delayed stage')
   await waitFor(() => expect(createRequests).toHaveLength(1))
 
   failNextSessionCheck = true
@@ -111,13 +122,18 @@ it('holds a create that succeeds while access is unavailable and opens it only a
   await act(async () => { delayed.resolve(new Response(JSON.stringify(created))) })
   // A create that lands while access is unconfirmed must neither open the private
   // editor nor forget the request, so the retry can never create a second stage.
-  await waitFor(() => expect(libraryState()).toEqual({ editors: [], create: 'Retry creating stage' }))
+  // The retry label appears before response/hash validation finishes. Settle the
+  // held create while access is still unavailable before confirming the session.
+  await waitFor(() => {
+    expect(libraryState()).toEqual({ editors: [], create: 'Retry creating stage' })
+    expect(privateLibrary?.querySelector('.new-stage button[type="submit"]')).toBeEnabled()
+  })
   expect(privateLibrary).toHaveAttribute('hidden')
   expect(screen.getByLabelText('Name a new stage')).toHaveValue('Alice delayed stage')
 
   fireEvent.focus(window)
   await waitFor(() => expect(privateLibrary).not.toHaveAttribute('hidden'))
-  fireEvent.click(screen.getByRole('button', { name: 'Retry creating stage' }))
+  fireEvent.click(await readyCreateButton('Retry creating stage'))
   await waitFor(() => expect(createRequests).toHaveLength(2))
   expect(createRequests[1]).toEqual(createRequests[0])
   await waitFor(() => expect(openedEditors()).toEqual(['Alice delayed stage']))
@@ -146,10 +162,7 @@ it('ignores a create that lands after a confirmed account switch and keeps the n
   }))
 
   render(<App />)
-  const title = await screen.findByLabelText('Name a new stage')
-  await waitFor(() => expect(title).not.toBeDisabled())
-  fireEvent.change(title, { target: { value: 'Alice private stage' } })
-  fireEvent.click(screen.getByRole('button', { name: 'Create stage' }))
+  await createStage('Alice private stage')
   await waitFor(() => expect(createRequests).toHaveLength(1))
 
   failNextSessionCheck = true
@@ -174,8 +187,7 @@ it('ignores a create that lands after a confirmed account switch and keeps the n
   expect(submitLabel()).toBe('Create stage')
   expect(screen.getByLabelText('Name a new stage')).toHaveValue('')
 
-  fireEvent.change(screen.getByLabelText('Name a new stage'), { target: { value: 'Bob independent stage' } })
-  fireEvent.click(screen.getByRole('button', { name: 'Create stage' }))
+  await createStage('Bob independent stage')
   await screen.findByText('Retry fixture')
   expect(createRequests[1].requestId).not.toBe(createRequests[0].requestId)
   expect(createRequests[1].document.title).toBe('Bob independent stage')

@@ -19,7 +19,8 @@ const databaseUrl = new URL(process.env.TEST_DATABASE_URL ?? '')
 assert.equal(databaseUrl.hostname, '127.0.0.1')
 assert.equal(databaseUrl.pathname, '/swaybound_test', 'Use only the dedicated test database')
 const mailDirectory = await mkdtemp(join(tmpdir(), 'swaybound-issue50-'))
-const config = readConfig({ ...process.env, DATABASE_URL: databaseUrl.href, PORT: '3000', BETTER_AUTH_URL: 'http://127.0.0.1:3000', BETTER_AUTH_SECRET: randomBytes(48).toString('base64url'), PLAYTEST_PIN_HMAC_SECRET: randomBytes(48).toString('base64url'), LOCAL_MAIL_DIRECTORY: mailDirectory, ADMIN_USER_IDS: '' })
+const apiPort = process.env.ISSUE50_API_PORT ?? '3001'
+const config = readConfig({ ...process.env, DATABASE_URL: databaseUrl.href, PORT: apiPort, BETTER_AUTH_URL: `http://127.0.0.1:${apiPort}`, BETTER_AUTH_SECRET: randomBytes(48).toString('base64url'), PLAYTEST_PIN_HMAC_SECRET: randomBytes(48).toString('base64url'), LOCAL_MAIL_DIRECTORY: mailDirectory, ADMIN_USER_IDS: '' })
 const administrators = new Set()
 const services = createServices({ ...config, adminUserIds: administrators })
 const app = buildApp({}, services)
@@ -34,7 +35,7 @@ async function request(client, path, body, method = body === undefined ? 'GET' :
 }
 async function register(name) {
   const email = `${name}-${run}@swaybound.test`; emails.push(email)
-  const password = randomBytes(24).toString('base64url')
+  const password = `Ab1!${randomBytes(24).toString('base64url')}`
   const signup = await request(null, '/api/auth/sign-up/email', { name, email, password })
   const client = { id: (await signup.json()).user.id, email, password, cookie: '' }
   await services.mail.flush()
@@ -48,21 +49,23 @@ async function register(name) {
 }
 async function signIn(page, client) {
   await page.goto(config.webOrigin)
-  await page.getByLabel('Email address').fill(client.email)
+  await page.getByLabel('Username or email').fill(client.email)
   await page.locator('input[name="password"]').fill(client.password)
   await page.getByRole('button', { name: /Sign in/ }).click()
   try { await page.getByRole('button', { name: /Create stage/ }).waitFor({ timeout: 10000 }) }
   catch { throw new Error(`Sign-in did not open the stage collection: ${(await page.locator('body').innerText()).slice(0, 1000)}`) }
 }
-async function rejectBlockedRuntime(browser) {
+async function rejectBlockedRuntime(browser, client) {
   // Isolate this negative check so a cached runtime cannot conceal a failed load.
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } })
   try {
     const page = await context.newPage()
     let blocked = false
     await page.route('**/desktop-playtest/runtime.js', route => { blocked = true; return route.abort() })
-    await page.goto(config.webOrigin)
-    await page.getByRole('button', { name: /browser-only sketchbook/ }).click()
+    await signIn(page, client)
+    await page.getByLabel('Name a new stage').fill('Blocked runtime fixture')
+    await page.getByRole('button', { name: /Create stage/ }).click()
+    await page.getByRole('button', { name: 'Save draft' }).waitFor()
     await page.getByLabel('Import level JSON').setInputFiles(join(root, 'docs/evidence/2026-09-08-editor/authored-map.v2.json'))
     await page.getByText('Imported as an editable V2 document.').waitFor()
     await page.getByRole('button', { name: 'Play here' }).click()
@@ -79,9 +82,9 @@ async function journey(browserType, name) {
   const errors = []
   for (const page of [authorPage, moderatorPage]) page.on('pageerror', error => errors.push(error.message))
   try {
-    await rejectBlockedRuntime(browser)
-    console.log(`${name}: blocked desktop runtime correctly rejected`)
     const author = await register(`issue50-${name}-author`)
+    await rejectBlockedRuntime(browser, author)
+    console.log(`${name}: blocked desktop runtime correctly rejected`)
     const moderator = await register(`issue50-${name}-moderator`)
     administrators.add(moderator.id)
     await request(author, '/api/v1/author-profile', { expectedRevision: 0, displayName: `${name} journey author`, bio: 'Disposable integration fixture.' }, 'PUT')
@@ -90,22 +93,22 @@ async function journey(browserType, name) {
     const createdResponse = authorPage.waitForResponse(response => response.url().endsWith('/api/v1/drafts') && response.request().method() === 'POST')
     await authorPage.getByRole('button', { name: /Create stage/ }).click()
     const draft = await (await createdResponse).json()
-    await authorPage.getByRole('button', { name: 'Save to database' }).waitFor()
+    await authorPage.getByRole('button', { name: 'Save draft' }).waitFor()
 
     // Import a known playable map through the editor, then make a visible component edit.
     await authorPage.getByLabel('Import level JSON').setInputFiles(join(root, 'docs/evidence/2026-09-08-editor/authored-map.v2.json'))
     await authorPage.getByText('Imported as an editable V2 document.').waitFor()
     await authorPage.getByPlaceholder('Search palette…').fill('Folded wind')
-    await authorPage.getByRole('button', { name: /Folded wind/ }).click()
+    await authorPage.getByRole('button', { name: /^Folded wind/ }).click()
     const canvas = authorPage.locator('.stage-column canvas').first()
     await canvas.click({ position: { x: 500, y: 125 } })
     await authorPage.getByPlaceholder('Search palette…').fill('')
     await authorPage.getByLabel('Map columns').fill('34')
     await authorPage.getByRole('button', { name: 'Preview size' }).click()
-    await authorPage.getByText('Proposed boundary: 34 × 18 cells.').waitFor()
+    await authorPage.locator('.resize-analysis').getByText(/^Proposed boundary:.*34 × 18 cells\.$/).waitFor()
     await authorPage.getByRole('button', { name: 'Apply resize' }).click()
     await authorPage.getByText('Current map: 34 × 18.').waitFor()
-    await authorPage.getByRole('button', { name: 'Save to database' }).click()
+    await authorPage.getByRole('button', { name: 'Save draft' }).click()
     await authorPage.getByText('Saved to the local database · revision 2').waitFor()
     const saved = await (await request(author, `/api/v1/drafts/${draft.id}`)).json()
     assert.equal(saved.revision, 2)
@@ -159,7 +162,7 @@ async function journey(browserType, name) {
     await authorPage.getByRole('button', { name: 'Close Publish your stage' }).click()
     await authorPage.getByLabel('Level title').fill(`${name} later draft edit`)
     await authorPage.getByLabel('Level title').press('Tab')
-    await authorPage.getByRole('button', { name: 'Save to database' }).click()
+    await authorPage.getByRole('button', { name: 'Save draft' }).click()
     await authorPage.getByText('Saved to the local database · revision 3').waitFor()
     const detail = await (await request(author, `/api/v1/playtest-sessions/${sessions.sessions[0].id}`)).json()
     assert.equal(detail.currentDraftRevision, 3)
@@ -183,7 +186,7 @@ async function journey(browserType, name) {
 try {
   await mkdir(evidence, { recursive: true })
   await app.listen({ host: config.host, port: config.port })
-  vite = await createServer({ root: webRoot, logLevel: 'error', server: { host: '127.0.0.1', port: 5173, strictPort: true } })
+  vite = await createServer({ root: webRoot, logLevel: 'error', define: { 'import.meta.env.VITE_API_ORIGIN': JSON.stringify(config.authUrl) }, server: { host: '127.0.0.1', port: Number(new URL(config.webOrigin).port || '80'), strictPort: true } })
   await vite.listen()
   for (const [name, type] of [['chromium', chromium], ['webkit', webkit]]) {
     // This database is dedicated to test runs; previous runs can leave auth throttling rows.

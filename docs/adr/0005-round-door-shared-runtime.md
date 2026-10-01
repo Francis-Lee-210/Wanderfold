@@ -2,6 +2,19 @@
 
 Status: accepted for implementation, 2026-10-01, under the user's explicit production request.
 
+Main integration amendment, 2026-10-01: merged PR #80 supersedes the historical
+128×64 public/editor limit below. Ordinary V2 now permits at least 16×12 with
+at most 16,384 cells and 524,288 canonical UTF-8 bytes; derived axis guards are
+not an independently permitted rectangle. The current 180×18 rescue region
+fits this budget and also parses through the ordinary entry point. Preserve the
+explicit official callers and their shared validator for bundled-stage identity
+and bounded 512×48 / 128-entity / 786,432-byte compatibility. Neither an art pack
+nor a JSON flag grants that exception to public callers. See
+[ADR 0006](0006-bound-authoring-by-resource-budget.md) for the resource-budget
+proposal implemented by #80; its recorded proposed review status is unchanged.
+The user's later delivery authorization permits commits and pushes to the
+existing feature PR #88; merging that PR into main remains outside this task.
+
 Chapter 5-3 needs bounded horizontal story regions, an additional playable village, environmental encounters and one visible pursuer. The approved playtest feedback supersedes the original seven-region ordering and named cast. Preserve C01-C artwork, native movement and established campaign persistence. No 5-1/5-2 refactor is commissioned.
 
 Use bounded V2-shaped official maps and `LevelSimulation` for movement, one-way collision, Folding Bridge, Prism Bridge, crumbling shelves, checkpoints and retries. Add `flameVent` as a theme-independent fixed-step hazard, shared by native and desktop. Warning and cooling are nonlethal; every reset has a clear arrival interval. Themes change materials only. Publication allowlists remain unchanged.

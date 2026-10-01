@@ -83,13 +83,16 @@ jobs:
         run: node apps/web/scripts/issue50-browser-journey.mjs | tee "$ISSUE50_EVIDENCE_DIRECTORY/journey.log"
       - name: Measure baseline and branch twice with the same corrected harness
         run: |
-          # Sharing compiled dependencies is safe only while these sources match.
-          git diff --exit-code "$BASELINE_REF" HEAD -- package.json package-lock.json packages/contracts apps/mobile apps/web/desktop-runtime apps/web/src/desktop-playtest scripts/build-desktop-playtest.sh
+          # Share installed dependencies only, never compiled source outputs.
+          # Each revision builds its own validator and Dart runtime below.
+          git diff --exit-code "$BASELINE_REF" HEAD -- package-lock.json apps/mobile/pubspec.lock .nvmrc
           baseline="$RUNNER_TEMP/issue50-baseline"
           git worktree add --detach "$baseline" "$BASELINE_REF"
           trap 'git worktree remove --force "$baseline"' EXIT
           ln -s "$GITHUB_WORKSPACE/node_modules" "$baseline/node_modules"
-          cp -R apps/web/public/desktop-playtest "$baseline/apps/web/public/"
+          (cd "$baseline" && npm run build --workspace @journalocracy/contracts)
+          (cd "$baseline/apps/mobile" && flutter pub get --enforce-lockfile)
+          (cd "$baseline" && npm run build:desktop-playtest --workspace @journalocracy/web)
           for output in performance-baseline.json performance-baseline-repeat.json; do
             ISSUE50_WEB_ROOT="$baseline/apps/web" ISSUE50_PERFORMANCE_OUTPUT="$ISSUE50_EVIDENCE_DIRECTORY/$output" node apps/web/scripts/issue50-performance.mjs
           done

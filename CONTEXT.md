@@ -30,6 +30,10 @@ _Avoid_: Ground tile, collider tile
 The author's editable map, with a sequence of saved revisions. Archiving a Working Draft keeps it recoverable.
 _Avoid_: Published map, live level
 
+**Saved Version**:
+The author's named immutable copy of a saved Working Draft, with optional notes. It can retain an unfinished but structurally valid V2 map. Restoring one creates a new Working Draft revision and preserves every Saved Version.
+_Avoid_: Autosave history, Approved Version, playable snapshot
+
 **Level Snapshot**:
 The fixed content and identity of one saved map revision, used for testing or publication.
 _Avoid_: Current draft, latest map
