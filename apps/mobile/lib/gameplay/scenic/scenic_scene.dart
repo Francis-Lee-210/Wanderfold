@@ -74,11 +74,17 @@ class ScenicScene extends CustomPainter {
         vw = size.width / scale,
         vh = size.height / scale;
     c.scale(scale);
-    final camera = (r.x - vw * .4)
-        .clamp(0.0, math.max(0, r.width - vw))
-        .toDouble();
-    final projection = r.profile(r.x);
     final composed = r.section.zone == 'street' || r.section.zone == 'tower';
+    final camera = composed
+        ? 0.0
+        : (r.x - vw * .4).clamp(0.0, math.max(0, r.width - vw)).toDouble();
+    // These plates depict one complete terrace/room, not a scrolling corridor.
+    // Following the actor while keeping a viewport-wide plate stationary made
+    // real travel render as walking in place. Project the supported route into
+    // the composition, including its interaction props and final exit.
+    double screenX(double worldX) =>
+        composed ? 90 + (vw - 180) * worldX / r.width : worldX - camera;
+    final projection = r.profile(r.x);
     final baseline = r.section.zone == 'street'
         ? .94
         : r.section.zone == 'tower'
@@ -214,7 +220,7 @@ class ScenicScene extends CustomPainter {
     }
     // Region-specific landmarks and scenic activities remain in world space.
     for (var i = 0; i < 2; i++) {
-      final wx = r.momentX(i), px = wx - camera;
+      final wx = r.momentX(i), px = screenX(wx);
       if (px < -500 || px > vw + 500) continue;
       final y = floor(wx);
       final name = switch (r.section.zone) {
@@ -294,7 +300,7 @@ class ScenicScene extends CustomPainter {
         }
       }
     }
-    final px = r.x - camera,
+    final px = screenX(r.x),
         feet =
             floor(r.x) +
             (r.world.player.y + r.world.tuning.playerHalfHeight - 480);
@@ -375,7 +381,7 @@ class ScenicScene extends CustomPainter {
       prop(
         c,
         'round-hill',
-        r.width - 160 - camera,
+        screenX(r.width - 160),
         floor(r.width - 160) + 8,
         330,
       );

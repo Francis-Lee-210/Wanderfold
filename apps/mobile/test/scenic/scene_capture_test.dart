@@ -12,6 +12,59 @@ import '../support/game_audio.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test('walking across a composed city view visibly changes the traveller position', () async {
+    final stage = await ScenicStage.load((p) => File(p).readAsString());
+    final c = ScenicController(
+      stage: stage,
+      audio: AudioProbe(),
+      saveCheckpoint: (_) async => true,
+      onCompleted: (_) {},
+    );
+    addTearDown(c.close);
+    Future<List<int>> render(String name) async {
+      final recorder = ui.PictureRecorder();
+      ScenicScene(
+        controller: c,
+        reducedMotion: true,
+      ).paint(ui.Canvas(recorder), const ui.Size(1280, 720));
+      final picture = recorder.endRecording();
+      final image = await picture.toImage(1280, 720);
+      final bytes = (await image.toByteData(format: ui.ImageByteFormat.png))!
+          .buffer
+          .asUint8List();
+      if (Platform.environment['SCENIC_CAPTURE_DIR']
+          case final String directory) {
+        await Directory(directory).create(recursive: true);
+        await File('$directory/$name.png').writeAsBytes(bytes);
+      }
+      image.dispose();
+      picture.dispose();
+      return bytes;
+    }
+
+    for (final section in [8, 9]) {
+      await c.inspect(section);
+      final r = c.run;
+      r.world.placeAtSafeSupport(x: 800, feet: 480);
+      final before = await render('${r.section.zone}-before-walk');
+      r.setPaused(false);
+      for (var tick = 0; tick < 360; tick++) {
+        r.step(const PlayerInputFrame(horizontal: 1));
+      }
+      for (var tick = 0; tick < 30; tick++) {
+        r.step(PlayerInputFrame.idle);
+      }
+      expect(r.x, greaterThan(1300));
+      final after = await render('${r.section.zone}-after-walk');
+      expect(
+        after,
+        isNot(orderedEquals(before)),
+        reason:
+            '${r.section.zone}: real forward travel must not render '
+            'as the same stationary traveller against the same background',
+      );
+    }
+  });
   test(
     'all ten production scenes and loading covers render within the image budget',
     () async {

@@ -6,6 +6,8 @@ Stage: **5-3 · The Colours Along the Way** (`nz-scenic-journey`).
 
 Status: **Requested design, documented for implementation.** This document records the user's latest playtest feedback and requested design in English. It does not claim that the changes, new artwork, animations, music, or bug fixes have been implemented or accepted on a physical device.
 
+Initial repair update: the [Sky Tower movement and downstream progression record](evidence/2026-10-02-sky-tower-progression/README.md) documents the fixed-composition rendering repair, automated checks and iPhone delivery. The user's post-fix device acceptance and the remaining design in this specification are still pending.
+
 ## 1. Authority, scope, and relationship to existing documents
 
 This specification supplements the [original scenic journey guide](SWAYBOUND_CHAPTER_5_LEVEL_3_SCENIC_JOURNEY_GUIDE.md). Where they conflict, the requirements in this document take precedence for the next revision of 5-3. The [implementation handoff](SWAYBOUND_SCENIC_IMPLEMENTATION.md) describes the existing build and its earlier verification; it is not evidence that these refinements are complete.

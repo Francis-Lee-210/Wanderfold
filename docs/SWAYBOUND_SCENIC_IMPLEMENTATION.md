@@ -2,6 +2,8 @@
 
 Date: 2026-10-02. Issue #91. Branch: `feat/91-nz-scenic-stage-5-3-round-door-5-4`.
 
+Playtest follow-up: the [Sky Tower progression repair](evidence/2026-10-02-sky-tower-progression/README.md) fixes apparently stationary travel in the fixed Auckland street and tower compositions, with tower continuation, completion and downstream 5-4 regression checks. The broader [scenic refinement specification](SWAYBOUND_CHAPTER_5_LEVEL_3_SCENIC_REFINEMENT_SPEC.md) remains separate pending work.
+
 The normal offline campaign now contains **19 story stages and four device labs**. Chapter 5 runs through Glowworm Cavern, Alpine Ascent, **The Colours Along the Way (5-3)**, and **Beyond the Round Door (5-4)**. No campaign progress is pre-cleared. All work is local: no push, pull request or merge.
 
 ## Play the implementation
