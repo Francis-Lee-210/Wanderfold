@@ -43,6 +43,46 @@ npm run test --workspace @journalocracy/web
 npm run build --workspace @journalocracy/web
 ```
 
+## Learn and contextual guides (Issue #69)
+
+`/learn` is an English public field guide with Editor Guide, Gameplay Basics and
+Mechanism Guide. Chapters use stable `/learn#topic-id` links and searchable
+content. `src/learn/topics.ts` defines the content and exhaustive catalogue
+coverage; catalogue labels, parameter ranges and defaults are read from the
+shared contracts. New catalogue kinds need reviewed effect/action/failure copy.
+Physical sensor support remains device-dependent; equivalent desktop controls
+are not hardware evidence. Proposed mechanisms from design storyboards are not
+included as implemented behavior.
+
+The Workshop’s `?` buttons show short focus/hover hints and open the same guide
+in a complementary sidebar. The editor stays mounted, preserving the map,
+selection, pending dimensions, palette search, camera and undo/redo history.
+Escape or Close guide restores focus to the opener; guide chapter navigation
+does not navigate the browser away from the stage. Open this chapter in Learn
+opens a separate tab. The first-level checklist is opt-in and dismissible, with
+self-reported ticks rather than automatic completion or save claims.
+
+Inside the existing desktop playtest modal, `pauseForGuide` cancels an
+unconfirmed station, pauses and releases held/equivalent input. Closing help
+keeps the run paused until the author explicitly chooses Resume. The guide is
+an aside inside that modal, not a second modal. Future sensor panels can call
+`openGuide(topicForComponent(entity.kind))` through an `onHelp` callback; they
+must keep this pause boundary rather than opening their own navigation surface.
+
+Movement examples were measured through the compiled shared Dart runtime on
+flat Paper Theatre terrain: 32 px tiles, 1/120 s steps, no mechanism forces,
+zero initial horizontal speed and rightward movement from takeoff to a
+same-height landing. Full hold: 94.08 px rise / 115.92 px travel. Release after
+one step: 22.04 px rise / 45.52 px travel. These are no-run-up examples, not
+maximum running reach; landing geometry and other forces change the result.
+Leave clearance margins and play the authored route.
+
+The new `src/learn/` tests cover stable topic links, catalogue completeness,
+search, sidebar/focus semantics, checklist, Workshop DOM/state retention and
+playtest input release plus explicit resume. Normal Web checks include them.
+Browser checks must additionally verify hover/touch help, real viewport
+retention, readable artwork and opening/closing help inside the native dialog.
+
 ## Local playtesting
 
 **Play here** opens the current draft directly in the desktop browser, including

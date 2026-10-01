@@ -99,7 +99,7 @@ async function journey(browserType, name) {
     await authorPage.getByLabel('Import level JSON').setInputFiles(join(root, 'docs/evidence/2026-09-08-editor/authored-map.v2.json'))
     await authorPage.getByText('Imported as an editable V2 document.').waitFor()
     await authorPage.getByPlaceholder('Search palette…').fill('Folded wind')
-    await authorPage.getByRole('button', { name: /Folded wind/ }).click()
+    await authorPage.getByRole('button', { name: /^Folded wind/ }).click()
     const canvas = authorPage.locator('.stage-column canvas').first()
     await canvas.click({ position: { x: 500, y: 125 } })
     await authorPage.getByPlaceholder('Search palette…').fill('')

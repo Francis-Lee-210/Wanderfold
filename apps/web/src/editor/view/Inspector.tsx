@@ -4,6 +4,8 @@ import type { ChannelSource, LevelDocumentV2, LevelEntity, ParameterDefinition }
 import type { EditorModel, EditorSnapshot } from '../core/editor-model'
 import type { ResizeAnalysis } from '../core/resize-analysis'
 import { SYMBOLS } from './paper-renderer'
+import { HelpButton } from '../../learn/HelpButton'
+import { topicForComponent } from '../../learn/topics'
 
 type Run = (action: () => unknown) => void
 interface ResizeControls {
@@ -11,10 +13,10 @@ interface ResizeControls {
   onWidth: (value: string) => void; onHeight: (value: string) => void
   onPreview: () => void; onCancel: () => void; onApply: () => void; onFocus: (id: string) => void
 }
-function ResizePanel({ document, resize }: { document: LevelDocumentV2; resize: ResizeControls }) {
+function ResizePanel({ document, resize, onHelp }: { document: LevelDocumentV2; resize: ResizeControls; onHelp: (id: string) => void }) {
   const preview = resize.preview
   const stale = !!preview && preview.sourceRevision !== resize.revision
-  return <section className="inspector-section resize-panel"><h3>Map size</h3>
+  return <section className="inspector-section resize-panel"><div className="guide-heading"><h3>Map size</h3><HelpButton topic="map-size" onOpen={onHelp} /></div>
     <div className="field-pair"><label className="field"><span>Map columns</span><input type="number" required min={16} max={128} step={1} value={resize.width} onChange={event => resize.onWidth(event.target.value)} /></label><label className="field"><span>Map rows</span><input type="number" required min={12} max={64} step={1} value={resize.height} onChange={event => resize.onHeight(event.target.value)} /></label></div>
     <p className="micro-copy">Current map: {document.dimensions.width} × {document.dimensions.height}. 32 logical pixels per tile. The top-left corner stays fixed.</p>
     <div className="resize-actions"><button onClick={resize.onPreview}>Preview size</button><button onClick={resize.onCancel}>Cancel resize</button><button className="primary-button" disabled={!preview || (preview.blockers.length > 0 && !stale)} onClick={resize.onApply}>Apply resize</button></div>
@@ -61,15 +63,15 @@ function Connections({ item, document, model, run }: { item: LevelEntity; docume
     <p className="micro-copy">Choose a source on the receiving component. Incompatible signals and loops are rejected.</p>
   </section>
 }
-export function Inspector({ snapshot, model, run, placingShore, onPlaceShore, resize }: { snapshot: EditorSnapshot; model: EditorModel; run: Run; placingShore: boolean; onPlaceShore: () => void; resize: ResizeControls }) {
+export function Inspector({ snapshot, model, run, placingShore, onPlaceShore, resize, onHelp }: { snapshot: EditorSnapshot; model: EditorModel; run: Run; placingShore: boolean; onPlaceShore: () => void; resize: ResizeControls; onHelp: (id: string) => void }) {
   const document = snapshot.document
   const item = snapshot.selectedIds.length === 1 ? document.entities.find(item => item.id === snapshot.selectedIds[0]) : undefined
   const definition = item ? COMPONENTS[item.kind] : undefined
   return <aside className="inspector" aria-label="Map inspector">
     <div className="panel-heading"><span>03 / DETAILS</span><span>{snapshot.selectedIds.length ? `${snapshot.selectedIds.length} selected` : 'Map'}</span></div>
-    <ResizePanel document={document} resize={resize} />
+    <ResizePanel document={document} resize={resize} onHelp={onHelp} />
     {item && definition ? <>
-      <div className="inspector-title"><span className={`large-symbol category-${definition.category}`}>{SYMBOLS[item.kind]}</span><div><h2>{definition.label}</h2><p>{definition.category} · {item.width} × {item.height}</p></div></div>
+      <div className="inspector-title"><span className={`large-symbol category-${definition.category}`}>{SYMBOLS[item.kind]}</span><div><div className="guide-heading"><h2>{definition.label}</h2><HelpButton topic={topicForComponent(item.kind)} onOpen={onHelp} /></div><p>{definition.category} · {item.width} × {item.height}</p></div></div>
       <section className="inspector-section"><h3>Placement</h3><div className="field-pair">
         <NumberField label="Column" value={item.x} min={0} max={document.dimensions.width - item.width} commit={x => run(() => model.move([item.id], x - item.x, 0))} />
         <NumberField label="Row" value={item.y} min={0} max={document.dimensions.height - item.height} commit={y => run(() => model.move([item.id], 0, y - item.y))} />
@@ -82,7 +84,7 @@ export function Inspector({ snapshot, model, run, placingShore, onPlaceShore, re
       {item.kind === 'prismBridge' && <p className="micro-copy">The bottom row contains a 12 px bridge deck. The mirror and receiver occupy opposite ends. Rotate from the calibrated phone pose until the light reaches the receiver, then hold briefly. The deck becomes solid and stays locked after success.</p>}
       {item.kind === 'blizzard' && <p className="micro-copy">Place this region over a Slope and aim its wind downhill. Voice protects the traveller only while their feet touch that slope. Jumping, flat ledges, wall climbing and rope hangs are unaffected. Snow themes paint the slope with deep snow.</p>}
       {item.kind === 'compassBeacon' && <p className="micro-copy">Legacy compass beacon: this imported component remains editable. Use Compass bridge for new direction mechanisms.</p>}
-      {!!definition.sources.length && <section className="inspector-section"><h3>Sensor input</h3>
+      {!!definition.sources.length && <section className="inspector-section"><div className="guide-heading"><h3>Sensor input</h3><HelpButton topic="activation" onOpen={onHelp} /></div>
         <label className="field"><span>Processed channel</span><select value={document.channels.find(channel => channel.id === item.binding)?.source ?? ''} onChange={event => run(() => model.bind(item.id, event.target.value as ChannelSource))}>{definition.sources.map(source => <option key={source} value={source}>{CHANNELS[source].label}</option>)}</select></label>
         {(() => { const channel = document.channels.find(channel => channel.id === item.binding); if (!channel) return null; return <p className="micro-copy">{CHANNELS[channel.source].families.join(' + ')}<br />Equivalent control: {channel.fallback}</p> })()}
         {(item.kind === 'ferryPlatform' || item.kind === 'tiltElevator') && <p className="micro-copy">The activation rectangle is saved at the starting position and follows this vehicle during play. Moving the vehicle or its first track point moves that rectangle too.</p>}
