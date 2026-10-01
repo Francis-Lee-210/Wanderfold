@@ -89,7 +89,7 @@ class ScenicScene extends CustomPainter {
       : 'view-$zone';
   double get shotWeight {
     if (r.approachingMoment || !r.cinematic) return 0;
-    final duration = zone == 'napier' ? 8.0 : 5.0;
+    final duration = r.momentDuration;
     return math.min(
       (r.momentSeconds / .8).clamp(0, 1),
       ((duration - r.momentSeconds) / .8).clamp(0, 1),
@@ -106,17 +106,32 @@ class ScenicScene extends CustomPainter {
     c.clipRect(Offset.zero & page);
     final zoom = reducedMotion
         ? 1.0
+        : zone == 'milford'
+        ? 1 +
+              1.2 *
+                  (1 -
+                      (r.ride == ScenicRide.riding ? r.rideSeconds / 3 : 0)
+                          .clamp(0.0, 1.0))
+        : zone == 'geothermal' && r.cinematic && !r.approachingMoment
+        ? 1 +
+              .12 *
+                  math.sin(
+                    math.pi *
+                        (r.momentSeconds / r.momentDuration).clamp(0.0, 1.0),
+                  )
         : zone == 'napier'
         ? 1 + shotWeight * 1.6
         : r.sequence == ScenicSequence.aurora
         ? 1 + .16 * math.sin(math.pi * (r.momentSeconds / 3).clamp(0.0, 1.0))
         : 1.0;
-    final focus = Offset(
-      r.sequence == ScenicSequence.aurora
-          ? page.width * .5
-          : sx(r.momentX(0)) + 58,
-      base - 28,
-    );
+    final focus = zone == 'milford'
+        ? Offset(0, page.height)
+        : Offset(
+            r.sequence == ScenicSequence.aurora
+                ? page.width * .5
+                : sx(r.momentX(0)) + 58,
+            base - 28,
+          );
     c.translate(focus.dx * (1 - zoom), focus.dy * (1 - zoom));
     c.scale(zoom);
     _composition(c);
@@ -285,14 +300,17 @@ class ScenicScene extends CustomPainter {
         c.restore();
       }
     }
-    if (zone == 'geothermal') _steam(c, w, h, progress * 300, (_) => base);
+    if (zone == 'geothermal') {
+      prop(c, 'bench', sx(r.momentX(0)) + 65, base, 82);
+      _steam(c, w, h, progress * 300, (_) => base);
+    }
     if (zone == 'forest') {
-      final growth = r.activeMoment != null
+      final growth = r.activeMoment != null && !r.approachingMoment
           ? (r.momentSeconds / 5).clamp(.1, 1.0)
           : r.momentBits > 0
           ? 1.0
           : .1;
-      prop(c, 'seed', sx(r.momentX(0)) + 42, base, 24 + growth * 24);
+      prop(c, 'seed', sx(r.momentX(0)) + 65, base, 60 + growth * 50);
     }
     if (zone == 'napier') {
       final f = r.sequence == ScenicSequence.moment && !r.approachingMoment
@@ -343,6 +361,7 @@ class ScenicScene extends CustomPainter {
             ? 3
             : 2;
         actor(c, 'carry-surf-$frame', px, base, 76);
+        _markers(c, base);
         return;
       }
       actor(
@@ -359,7 +378,7 @@ class ScenicScene extends CustomPainter {
         'paths-1',
         Rect.fromLTWH(-25, base - 18, sx(r.leftLanding) + 30, 33),
       );
-      prop(c, 'bench', 91, base - 18, 58);
+      prop(c, 'bench', 91, base - 14, 58);
       final boatX = r.ride == ScenicRide.riding
           ? 190 + (r.x - r.leftLanding) / (r.width - 180 - r.leftLanding) * 930
           : sx(r.leftLanding) + 39;
@@ -372,7 +391,11 @@ class ScenicScene extends CustomPainter {
         50,
       );
       if (rowing) return;
-      feet = base - 18;
+      feet = base - 14;
+    }
+    if (zone == 'dunes' && r.ride != ScenicRide.riding) {
+      final boardX = r.momentBits > 0 ? r.rightLanding : r.leftLanding;
+      actor(c, 'ride-sand-0', sx(boardX), feet, 90);
     }
     if (zone == 'dunes' && r.ride == ScenicRide.riding) {
       actor(
@@ -396,10 +419,11 @@ class ScenicScene extends CustomPainter {
         name =
             'napier-performance-${(r.momentSeconds * 4).floor() % 4 * 3 + 2}';
       }
-      if (zone == 'forest' &&
-          r.sequence == ScenicSequence.moment &&
-          !r.approachingMoment) {
-        name = 'hero-forest-5';
+      if (zone == 'geothermal' &&
+          r.cinematic &&
+          !r.approachingMoment &&
+          r.momentSeconds > 6) {
+        name = 'hero-geothermal-7';
       }
       actor(
         c,
@@ -418,7 +442,10 @@ class ScenicScene extends CustomPainter {
     }
     if (zone == 'forest') {
       for (var i = 0; i < 5; i++) {
-        prop(c, 'fern', i * 280 - 75 - progress * 85, h + 1, 85);
+        final fernX = i * 280 - 75 - progress * 85;
+        // Preserve an unobstructed view of the original growing seedling.
+        if ((fernX - (sx(r.momentX(0)) + 65)).abs() < 115) continue;
+        prop(c, 'fern', fernX, h + 1, 85);
       }
       for (var i = 0; i < 2; i++) {
         prop(
@@ -430,11 +457,18 @@ class ScenicScene extends CustomPainter {
         );
       }
     }
-    if (r.canInteract) {
+    _markers(c, feet);
+  }
+
+  void _markers(Canvas c, double feet) {
+    for (final anchor in r.interactionAnchors) {
+      final anchorFeet = zone == 'dunes' && r.ride == ScenicRide.riding
+          ? page.height * .9
+          : feet;
       c.drawCircle(
-        Offset(px, feet - 93),
-        4,
-        Paint()..color = const Color(0xfff8dda2),
+        Offset(sx(anchor), anchorFeet - 92),
+        5,
+        Paint()..color = const Color(0xfff5db93),
       );
     }
   }
@@ -447,7 +481,7 @@ class ScenicScene extends CustomPainter {
     double Function(double) floor,
   ) {
     final clearing = r.cinematic
-        ? r.momentSeconds / 9
+        ? r.momentSeconds / r.momentDuration
         : (r.momentBits > 0 ? 1.0 : 0.0);
     for (var i = 0; i < 18; i++) {
       final xx = ((i * 211 - camera * .25 + time * 12) % (w + 300)) - 150;

@@ -118,6 +118,14 @@ void main() {
     }
     expect(c.run.x, greaterThan(start + 100));
     expect(c.run.usage.modes, contains('tiltX:synthetic'));
+    motion.value = -1000;
+    final rightmost = c.run.x;
+    for (var i = 0; i < 300; i++) {
+      c.step(const PlayerInputFrame(horizontal: -1));
+    }
+    expect(c.run.x, greaterThanOrEqualTo(rightmost));
+    expect(c.run.world.player.velocityX, 0);
+    motion.value = 1000;
     motion.stale = true;
     for (var i = 0; i < 300; i++) {
       c.step(const PlayerInputFrame(horizontal: 1));

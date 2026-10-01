@@ -308,7 +308,7 @@ class ScenicController extends ChangeNotifier {
       // The established cave ferry maps a positive tiltX to rightward rowing.
       // Deadband removes resting drift; stale/denied samples never move the boat.
       delivered = PlayerInputFrame(
-        horizontal: value.abs() <= 100 ? 0 : value / 1000,
+        horizontal: value <= 100 ? 0 : (value / 1000).clamp(0.0, 1.0),
       );
       run.usage.world(frame, run.ticks);
     }

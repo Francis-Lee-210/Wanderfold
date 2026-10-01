@@ -64,6 +64,24 @@ void main() {
         c.run.interact();
         c.run.momentSeconds = 2;
         await shot('${c.run.section.zone}-moment');
+        if (i == 0 || i == 3) {
+          c.run.momentSeconds = .1;
+          await shot('${c.run.section.zone}-before-growth');
+          c.run.momentSeconds = c.run.momentDuration - .1;
+          await shot('${c.run.section.zone}-revealed');
+        }
+        if (i == 4) {
+          for (var pose = 0; pose < 4; pose++) {
+            c.run.momentSeconds = 2 + pose / 4;
+            await shot('napier-pose-$pose');
+          }
+        }
+        if (i == 6) {
+          c.run.ride = ScenicRide.riding;
+          c.run.rideSeconds = 3;
+          c.run.world.placeAtSafeSupport(x: c.run.leftLanding + 200, feet: 480);
+          await shot('milford-wide');
+        }
         if (i == 2) {
           c.run.sequence = ScenicSequence.surf;
           await shot('beach-surf');

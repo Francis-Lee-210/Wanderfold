@@ -59,7 +59,8 @@ for row in sources:
             sprites[name] = dict(asset=asset, rect=cell)
             # All poses use the same scale as standing/riding, including crouches
             # and empty vehicles. Alpha measures baseline and horizontal pivot.
-            reference = bounds[1] if asset.startswith("ride-") else bounds[0]
+            reference_index = row.get("anchorReferences", [1 if asset.startswith("ride-") else 0] * len(cells))[i]
+            reference = bounds[reference_index]
             anchors[name] = dict(feet=ink[3], height=reference[3]-reference[1], pivot=(ink[0]+ink[2])/2)
     if asset == "ride-row":
         # The waterline follows the hull, never the moving oar's alpha bounds.

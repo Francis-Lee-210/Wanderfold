@@ -178,6 +178,69 @@ void main() {
     expect(restored.departure, true);
     expect(restored.x, greaterThan(restored.width - 160));
   });
+  test('interaction markers stay at their authored locations while the player approaches', () {
+    for (final section in [0, 1, 2, 3, 4, 6, 7, 8, 9]) {
+      final r = ScenicRun(stage)
+        ..inspect(section)
+        ..setPaused(false);
+      final anchors = r.interactionAnchors;
+      expect(anchors, isNotEmpty);
+      for (var i = 0; i < 45; i++) {
+        r.step(const PlayerInputFrame(horizontal: 1));
+      }
+      expect(r.x, greaterThan(112));
+      expect(r.interactionAnchors, anchors);
+    }
+  });
+  test('geothermal reveal retains its full nine-second performance', () {
+    final r = ScenicRun(stage)
+      ..inspect(3)
+      ..setPaused(false);
+    r.world.placeAtSafeSupport(x: r.momentX(0), feet: 480);
+    r.interact();
+    for (var i = 0; i < 720; i++) {
+      r.step(PlayerInputFrame.idle);
+    }
+    expect(r.cinematic, true);
+    expect(r.momentBits, 0);
+    for (var i = 0; i < 361; i++) {
+      r.step(PlayerInputFrame.idle);
+    }
+    expect(r.cinematic, false);
+    expect(r.momentBits, 1);
+    r.interact();
+    expect(r.momentSeconds, 0);
+    expect(r.cinematic, true);
+  });
+  test('Milford ignores negative rowing intent and preserves its wide restored shot', () {
+    final r = ScenicRun(stage)
+      ..inspect(6)
+      ..setPaused(false);
+    r.world.placeAtSafeSupport(x: r.leftLanding, feet: 480);
+    r.interact();
+    for (var i = 0; i < 90; i++) {
+      r.step(PlayerInputFrame.idle);
+    }
+    expect(r.ride, ScenicRide.riding);
+    final x = r.x;
+    for (var i = 0; i < 240; i++) {
+      r.step(const PlayerInputFrame(horizontal: -1));
+    }
+    expect(r.x, x);
+    for (var i = 0; i < 240; i++) {
+      r.step(const PlayerInputFrame(horizontal: 1));
+    }
+    expect(r.x, greaterThan(x + 100));
+    final after = r.x;
+    for (var i = 0; i < 240; i++) {
+      r.step(const PlayerInputFrame(horizontal: -1));
+    }
+    expect(r.x, greaterThanOrEqualTo(after));
+    expect(r.world.player.velocityX, 0);
+    final restored = ScenicRun(stage)..restore(r.snapshot()!);
+    expect(restored.ride, ScenicRide.riding);
+    expect(restored.rideSeconds, greaterThanOrEqualTo(3));
+  });
   test('surfing owns direction then carries the board until the player puts it down', () {
     final r = ScenicRun(stage)
       ..inspect(2)

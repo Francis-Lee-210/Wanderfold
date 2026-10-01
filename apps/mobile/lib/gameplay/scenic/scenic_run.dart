@@ -82,6 +82,27 @@ class ScenicRun {
           canLand ||
           sequence == ScenicSequence.boardReady ||
           nearbyMoment != null);
+
+  /// Stable world-space interaction locations, independent of player position.
+  List<double> get interactionAnchors {
+    if (cinematic || departure) return const [];
+    if (sequence == ScenicSequence.boardReady) return [rightLanding + 48];
+    if (transport) {
+      if (ride == ScenicRide.ashore && (momentBits & 1) == 0) {
+        return [leftLanding];
+      }
+      if (section.zone == 'dunes' && ride == ScenicRide.riding) {
+        return [rightLanding];
+      }
+      return const [];
+    }
+    return [
+      for (var i = 0; i < momentCount; i++)
+        if (section.zone != 'tekapo' || i == 0 || (momentBits & 1) != 0)
+          momentX(i),
+    ];
+  }
+
   int get momentCount => switch (section.zone) {
     'forest' || 'geothermal' || 'napier' || 'street' || 'tower' => 1,
     'tekapo' => 2,
@@ -106,6 +127,11 @@ class ScenicRun {
       : section.zone == 'tower'
       ? width * .5
       : 352;
+  double get momentDuration => section.zone == 'geothermal'
+      ? 9
+      : section.zone == 'napier'
+      ? 8
+      : 5;
   double get nearestLanding => x < width / 2 ? leftLanding : rightLanding;
   double get momentAnchor => momentX(activeMoment ?? 0);
   bool get approachingMoment =>
@@ -279,7 +305,7 @@ class ScenicRun {
     momentSeconds += 1 / 120;
     switch (sequence) {
       case ScenicSequence.moment:
-        if (momentSeconds >= (section.zone == 'napier' ? 8 : 5)) {
+        if (momentSeconds >= momentDuration) {
           _finishMoment();
         }
       case ScenicSequence.meteor:
@@ -353,6 +379,10 @@ class ScenicRun {
       horizontal = 0;
     }
     final riding = ride == ScenicRide.riding;
+    if (riding) rideSeconds += 1 / 120;
+    if (riding && section.zone == 'milford') {
+      horizontal = horizontal.clamp(0.0, 1.0);
+    }
     if (riding && section.zone == 'dunes') {
       if (horizontal > 0) {
         horizontal *= ((rightLanding - x) / 100).clamp(0.0, 1.0);
@@ -483,6 +513,7 @@ class ScenicRun {
         ride = ScenicRide.ashore;
       } else {
         ride = ScenicRide.riding;
+        if (section.zone == 'milford') rideSeconds = 3;
       }
     }
     setPaused(true);
