@@ -85,6 +85,8 @@ export async function paintCell(page, layer, material, x, y) {
   await choice.click(); await clickCell(page, x, y)
 }
 export async function stageWindow(page, target) {
+  const settings = page.locator('.map-settings')
+  if (!await settings.evaluate(node => node.open)) await settings.locator('summary').click()
   for (const [key, label] of [['originX', 'Boundary left'], ['originY', 'Boundary top'], ['width', 'Map columns'], ['height', 'Map rows']]) if (target[key] !== undefined) await page.getByLabel(label, { exact: true }).fill(String(target[key]))
   await page.getByRole('button', { name: 'Preview size', exact: true }).click(); await twoFrames(page)
 }

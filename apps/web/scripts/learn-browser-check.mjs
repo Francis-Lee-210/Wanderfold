@@ -154,6 +154,7 @@ async function editorAndRuntime(browser, name, results) {
     await page.mouse.down(); await page.mouse.move(panBox.x + panBox.width / 2 + 27, panBox.y + panBox.height / 2 - 19, { steps: 3 }); await page.mouse.up()
     await page.getByRole('button', { name: 'Select tool' }).click()
     await page.getByRole('searchbox', { name: 'Search palette' }).fill('compass')
+    await page.locator('.map-settings > summary').click()
     await page.getByLabel('Map columns').fill('72')
     await page.getByLabel('Map rows').fill('20')
     await canvas.evaluate(node => { window.__guideOriginalCanvas = node })
@@ -182,19 +183,20 @@ async function editorAndRuntime(browser, name, results) {
     for (const [trigger, title] of [[page.getByRole('button', { name: 'Help: palette', exact: true }), 'Tools, palette and selection'], [inspector.getByRole('button', { name: 'Help: Compass windmill', exact: true }), 'Compass windmill'], [page.getByRole('button', { name: 'Help: save and versions', exact: true }), 'Keep your Working Draft']]) {
       await trigger.click(); await guide(page, title); await closeGuide(page)
     }
-    await page.getByRole('button', { name: 'Create your first level · checklist' }).click()
+    await page.getByRole('button', { name: /^Create your first level ·/ }).click()
     const checklist = page.getByRole('region', { name: 'Create your first level checklist' })
-    await checklist.getByRole('checkbox', { name: 'Choose your map size' }).check()
-    await checklist.getByRole('listitem').filter({ hasText: 'Play the whole route' }).getByRole('button', { name: 'Guide' }).click()
-    await guide(page, 'Play here and test on a phone'); await closeGuide(page)
+    const ground = checklist.getByRole('listitem').filter({ hasText: 'Paint ground' })
+    assert.equal(await ground.getAttribute('data-complete'), 'true')
+    await checklist.getByRole('button', { name: 'Read the full first-level guide' }).click()
+    await guide(page, 'Create your first level'); await closeGuide(page)
     await page.getByRole('button', { name: 'Dismiss first level checklist' }).click()
-    await page.getByRole('button', { name: 'Create your first level · checklist' }).click()
-    assert.equal(await checklist.getByRole('checkbox', { name: 'Choose your map size' }).isChecked(), true)
+    await page.getByRole('button', { name: /^Create your first level ·/ }).click()
+    assert.equal(await ground.getAttribute('data-complete'), 'true', 'Reopened guidance derives ground from the retained map')
     await page.getByRole('button', { name: /Redo/ }).click()
     assert.equal((await exportMap(page)).title, 'Guide retention two')
     await page.getByRole('button', { name: /Undo/ }).click()
     assert.deepEqual(await exportMap(page), original)
-    results.editor = { correctTopics: ['map-size', 'tools', 'mechanism-compassBeacon', 'save', 'playtest'], tooltipHoverAndFocus: 'passed', keyboardOpenAndEscapeFocusRestore: 'passed', touchOpenAndFocusRestore: 'passed', nonmodal: true, retained: ['pending dimensions', 'palette search', 'selected entity', 'canvas DOM', 'zoom and pan', 'exact authored JSON', 'Undo and Redo'], checklistDismissReopen: 'passed' }
+    results.editor = { correctTopics: ['map-size', 'tools', 'mechanism-compassBeacon', 'save', 'first-level'], tooltipHoverAndFocus: 'passed', keyboardOpenAndEscapeFocusRestore: 'passed', touchOpenAndFocusRestore: 'passed', nonmodal: true, retained: ['pending dimensions', 'palette search', 'selected entity', 'canvas DOM', 'zoom and pan', 'exact authored JSON', 'Undo and Redo'], checklistDismissReopen: 'passed' }
 
     await page.getByRole('button', { name: 'Play here', exact: true }).click()
     const dialog = page.getByRole('dialog', { name: original.title })

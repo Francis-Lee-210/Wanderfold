@@ -633,6 +633,62 @@
   margin: 8px 0;
 }
 
+.map-settings {
+  border-top: 1px solid var(--line);
+}
+
+.map-settings > summary {
+  padding: 12px 16px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  color: #223c42;
+}
+
+.map-settings[open] > summary {
+  background: #f0e6d2;
+}
+
+.map-settings > .inspector-section {
+  padding-top: 12px;
+}
+
+.slope-direction {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.slope-direction > p {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #526864;
+  font-size: 10px;
+}
+
+.slope-direction button {
+  flex: 1;
+  padding: 7px 6px;
+  border: 1px solid #526864;
+  background: #fff9ed;
+  color: #223c42;
+  font-size: 10px;
+}
+
+.slope-direction button[aria-pressed="true"],
+.slope-direction button[aria-pressed="true"]:hover:not(:disabled) {
+  background: #dae5d8;
+  color: #223c42;
+  border-color: #223c42;
+  box-shadow: inset 0 -2px #223c42;
+}
+
+.slope-direction button:focus-visible {
+  outline: 3px solid #5c8b7a;
+  outline-offset: 2px;
+}
+
 .resize-actions button,
 .resize-blockers button {
   padding: 6px 8px;
@@ -1021,6 +1077,36 @@
   }
 }
 
+/* Keep the title editable at the smallest supported desktop size. Compact
+   rows give each action its own spacing without borrowing title width. */
+@media (min-width: 900px) and (max-width: 1200px) {
+  .workshop-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    min-height: 0;
+    padding: 8px 14px;
+  }
+
+  .workshop-header .wordmark { min-width: 0; gap: 7px; }
+  .workshop-header .wordmark svg { width: 28px; height: 31px; }
+  .workshop-header .wordmark > span { font-size: 21px; }
+  .workshop-header .wordmark small { margin-top: 2px; font-size: 6px; letter-spacing: 1.4px; }
+  .workshop-header .document-heading { grid-column: 1 / -1; grid-row: 2; min-width: 0; padding: 0; border: 0; }
+  .workshop-header .document-heading label { display: block; }
+  .workshop-header .document-heading input { width: 100%; font-size: 18px; line-height: 1.2; padding: 0 0 2px; }
+  .workshop-header .document-location { font-size: 8px; line-height: 1.2; letter-spacing: .8px; }
+  .workshop-header .header-actions { gap: 8px; font-size: 11px; }
+  .workshop-header .header-actions > button { padding: 7px 9px; }
+  .workshop-header .header-actions .primary-button span { margin-left: 7px; }
+  .workshop-header .header-actions .guide-help-anchor { margin-left: 0; }
+  .workshop .project-bar { min-height: 38px; gap: 6px 8px; padding: 4px 12px; }
+  .workshop .tool-strip { padding-top: 5px; padding-bottom: 5px; }
+  .workshop .stage-heading { min-height: 35px; }
+  .workshop .stage-guidance { min-height: 40px; padding-top: 6px; padding-bottom: 6px; }
+  .workshop .workshop-status { min-height: 28px; padding-top: 4px; padding-bottom: 4px; }
+}
+
 .marked-shore-editor { margin-top: 14px; padding: 12px; background: #eab85f18; border: 1px solid #b894514d; border-radius: 6px; }
 .marked-shore-editor h4 { margin-top: 0; }
 .shore-place-button { width: 100%; border: 1px solid #9d803e; margin-bottom: 12px; white-space: normal; }
@@ -1030,6 +1116,17 @@
 
 .theme-choice { display: grid; gap: 6px; margin: 14px 12px; font-size: 12px; font-weight: 700; }
 .theme-choice select { width: 100%; min-width: 0; padding: 8px; border: 1px solid var(--line); border-radius: 6px; background: #f9f3e6; color: #223c42; font: inherit; }
+.theme-guidance { margin: -4px 12px 10px; font-size: 10px; line-height: 1.45; }
+.placement-settings { margin: 12px; padding: 10px; border: 1px solid #5c8b7a; border-radius: 5px; background: #fff9ed; }
+.placement-settings h2 { margin: 0 0 6px; font-size: 11px; line-height: 1.3; }
+.placement-settings .micro-copy { margin: 6px 0; font-size: 10px; line-height: 1.4; }
+.placement-settings .field { margin-bottom: 4px; }
+.placement-settings .field input { height: 28px; padding: 4px 6px; }
+.placement-size-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-top: 8px; }
+.placement-size-actions button { min-width: 0; padding: 6px 4px; border: 1px solid #526864; background: #f0e6d2; color: #223c42; font-size: 10px; line-height: 1.3; }
+.placement-size-actions button:hover:not(:disabled) { background: #dae5d8; color: #223c42; }
+.placement-size-actions button:focus-visible { outline: 3px solid #5c8b7a; outline-offset: 2px; }
+.placement-size-actions button:disabled { opacity: 1; color: #526864; border-style: dashed; }
 
 .workshop-fallback { display: none; }
 

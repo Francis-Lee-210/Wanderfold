@@ -59,8 +59,21 @@ in a complementary sidebar. The editor stays mounted, preserving the map,
 selection, pending dimensions, palette search, camera and undo/redo history.
 Escape or Close guide restores focus to the opener; guide chapter navigation
 does not navigate the browser away from the stage. Open this chapter in Learn
-opens a separate tab. The first-level checklist is opt-in and dismissible, with
-self-reported ticks rather than automatic completion or save claims.
+opens a separate tab. Blank stages open the dismissible first-level checklist; existing maps show a
+compact reopen button. Ground, one start and one exit come from the current
+document. Preview loading and route completion come from successful production
+runtime frames and apply only to the captured document/revision. Account Save
+completes only after the active server tracker confirms the current map; local
+recovery, pending/failed/conflicting saves and expired sessions cannot complete it.
+The explicit Tilt rail practice action replaces the canvas as one Undo edit.
+Selected component fields precede the collapsed Map size and boundary controls;
+Next width / Next height configure click and palette-drag placement together.
+Alpine retains its curated horizontal palette, and existing direction limits are
+explained without changing physics. Help hints use a viewport-bounded fixed portal
+inside their owning modal or the editor body.
+
+Issue #87 browser and engine evidence is in
+[the novice authoring report](../../docs/evidence/2026-10-01-issue87/README.md).
 
 Inside the existing desktop playtest modal, `pauseForGuide` cancels an
 unconfirmed station, pauses and releases held/equivalent input. Closing help

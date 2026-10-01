@@ -6,6 +6,7 @@ import { BrowserDraft, starterSheet } from '../editor/view/browser-draft'
 import { RecoveryStore } from '../editor/core/recovery'
 import { DesktopPlaytest } from './index'
 import { loadDesktopRuntime } from './runtime'
+import { renderDesktopPlaytest } from './renderer'
 import type { DesktopCommand, DesktopState, RuntimeFactory } from './types'
 
 vi.mock('./runtime', () => ({ loadDesktopRuntime: vi.fn() }))
@@ -32,7 +33,7 @@ function runtime(initial: Partial<DesktopState> = {}) {
     if (command.type === 'advance') state = { ...state, tick: state.tick + command.steps }
     return state
   })
-  return { invoke }
+  return { invoke, setState: (next: Partial<DesktopState>) => { state = { ...state, ...next } } }
 }
 
 function openWorkshop() {
@@ -288,6 +289,64 @@ describe('desktop playtest workshop integration', () => {
 })
 
 describe('desktop runtime loading lifetime', () => {
+  it('reports first rendered preview and actual completion separately for the captured editor revision', async () => {
+    const source = starterSheet(); let revision = 2
+    const progress = vi.fn(); const player = runtime()
+    const create = vi.fn<RuntimeFactory>(() => player)
+    vi.mocked(loadDesktopRuntime).mockResolvedValue(create)
+    render(<DesktopPlaytest readDocument={() => { revision = 3; return source }} readRevision={() => revision} onProgress={progress} />)
+    await launch()
+    expect(progress).not.toHaveBeenCalled()
+    expect(create.mock.calls[0][0]).not.toBe(source)
+    frame(1000)
+    expect(progress).toHaveBeenCalledExactlyOnceWith({ document: source, revision: 3, status: 'loaded' })
+    expect(progress.mock.calls[0][0].document).toBe(source)
+    player.setState({ phase: 'completed' }); frame(1020)
+    expect(progress).toHaveBeenLastCalledWith({ document: source, revision: 3, status: 'completed' })
+    frame(1100); frame(1200)
+    expect(progress).toHaveBeenCalledTimes(2)
+  })
+
+  it('keeps callbacks tied to the launched document when authoring changes during a slow load', async () => {
+    let finish!: (create: RuntimeFactory) => void
+    vi.mocked(loadDesktopRuntime).mockReturnValue(new Promise(resolve => { finish = resolve }))
+    let source = starterSheet(); const captured = source; let revision = 7
+    const progress = vi.fn()
+    const view = render(<DesktopPlaytest readDocument={() => source} readRevision={() => revision} onProgress={progress} />)
+    await launch()
+    source = { ...source, title: 'Later edit' }; revision = 8
+    view.rerender(<DesktopPlaytest readDocument={() => source} readRevision={() => revision} onProgress={progress} />)
+    await act(async () => { finish(() => runtime()) })
+    frame(1000)
+    expect(progress).toHaveBeenCalledExactlyOnceWith({ document: captured, revision: 7, status: 'loaded' })
+    expect(progress.mock.calls[0][0].document).toBe(captured)
+  })
+
+  it('does not report progress for a failed render or a cancelled animation callback', async () => {
+    const progress = vi.fn()
+    vi.mocked(loadDesktopRuntime).mockResolvedValueOnce(() => runtime({ phase: 'completed' }))
+    vi.mocked(renderDesktopPlaytest).mockImplementationOnce(() => { throw new Error('Drawing failed') })
+    render(<DesktopPlaytest readDocument={starterSheet} onProgress={progress} />)
+    await launch()
+    frame(1000)
+    expect(progress).not.toHaveBeenCalled()
+    expect(screen.getByRole('alert')).toHaveTextContent('Drawing failed')
+    fireEvent.click(screen.getByRole('button', { name: /Return to editor/ }))
+    await launch()
+    const cancelled = [...frames.values()]
+    fireEvent.click(screen.getByRole('button', { name: /Return to editor/ }))
+    act(() => { for (const callback of cancelled) callback(2000) })
+    expect(progress).not.toHaveBeenCalled()
+  })
+
+  it('lets the guide use the existing play button through its ref', async () => {
+    const buttonRef = { current: null as HTMLButtonElement | null }
+    render(<DesktopPlaytest readDocument={starterSheet} buttonRef={buttonRef} />)
+    expect(buttonRef.current).toBe(screen.getByRole('button', { name: 'Play here' }))
+    await act(async () => { buttonRef.current!.click() })
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
+  })
+
   it.each(['hidden tab', 'window without focus'])('starts paused when loading finishes in a %s and never catches up hidden time', async condition => {
     let finish!: (create: RuntimeFactory) => void
     vi.mocked(loadDesktopRuntime).mockReturnValue(new Promise(resolve => { finish = resolve }))
@@ -321,12 +380,14 @@ describe('desktop runtime loading lifetime', () => {
     let finish!: (create: RuntimeFactory) => void
     vi.mocked(loadDesktopRuntime).mockReturnValue(new Promise(resolve => { finish = resolve }))
     const create = vi.fn<RuntimeFactory>(() => runtime())
-    render(<DesktopPlaytest readDocument={starterSheet} />)
+    const progress = vi.fn()
+    render(<DesktopPlaytest readDocument={starterSheet} onProgress={progress} />)
     await launch()
     expect(screen.getByRole('status')).toHaveTextContent('Preparing your stage')
     fireEvent.click(screen.getByRole('button', { name: /Return to editor/ }))
     await act(async () => { finish(create) })
     expect(create).not.toHaveBeenCalled()
+    expect(progress).not.toHaveBeenCalled()
     expect(frames.size).toBe(0)
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
@@ -335,9 +396,11 @@ describe('desktop runtime loading lifetime', () => {
     const create = vi.fn<RuntimeFactory>(() => runtime())
     vi.mocked(loadDesktopRuntime).mockRejectedValueOnce(new Error('Player bundle is unavailable')).mockResolvedValueOnce(create)
     let draft: LevelDocumentV2 = starterSheet()
-    render(<DesktopPlaytest readDocument={() => draft} />)
+    const progress = vi.fn()
+    render(<DesktopPlaytest readDocument={() => draft} onProgress={progress} />)
     await launch()
     expect(screen.getByRole('alert')).toHaveTextContent('Player bundle is unavailable')
+    expect(progress).not.toHaveBeenCalled()
     draft = { ...draft, title: 'Changed outside this player' }
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Retry loading' })) })
     expect(loadDesktopRuntime).toHaveBeenCalledTimes(2)

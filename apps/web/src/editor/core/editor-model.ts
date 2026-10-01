@@ -2,6 +2,7 @@ import { LEVEL_THEMES, CHANNELS, COMPONENTS, V2_LIMITS, canonicalJson, component
 import type { LevelThemeId, ChannelSource, ComponentKind, DecorationKind, GridPoint, GridRect, LevelChannel, LevelDocumentV2, LevelEntity, ParameterValue, SignalLink, TerrainKind, ValidationIssue } from '@journalocracy/contracts'
 import { contains, gridLine, rectangleCells } from './grid'
 import { analyzeResize, type ResizeTarget } from './resize-analysis'
+import { normalizePlacementSize, type PlacementSize } from './placement-config'
 
 type Mutable<T> = T extends readonly (infer U)[] ? Mutable<U>[] : T extends object ? { -readonly [K in keyof T]: Mutable<T[K]> } : T
 type Draft = Mutable<LevelDocumentV2>
@@ -193,14 +194,15 @@ export class EditorModel {
     }
     throw new Error('This platform needs at least one clear adjacent track cell.')
   }
-  private preparePlacement(draft: Draft, kind: ComponentKind, point: GridPoint, id: string, channelId: () => string, capture?: (entity: Mutable<LevelEntity>) => void): Mutable<LevelEntity> {
+  private preparePlacement(draft: Draft, kind: ComponentKind, point: GridPoint, id: string, channelId: () => string, size?: PlacementSize, capture?: (entity: Mutable<LevelEntity>) => void): Mutable<LevelEntity> {
     const definition = COMPONENTS[kind]
+    const dimensions = normalizePlacementSize(kind, size)
     const source = definition.sources[0]
     const areaX = Math.min(draft.dimensions.width - FIXED_MARKED_SHORE.width, Math.max(0, point.x - 2))
     const deck = ['railPlatform', 'pressureLift', 'stabilityBridge', 'foldingBridge'].includes(kind)
-    const feetRow = point.y + (deck ? 0 : definition.height[2])
+    const feetRow = point.y + (deck ? 0 : dimensions.height)
     const areaY = Math.min(draft.dimensions.height - FIXED_MARKED_SHORE.height, Math.max(0, feetRow - FIXED_MARKED_SHORE.height))
-    const entity: Mutable<LevelEntity> = { id, kind, definitionVersion: definition.version, ...point, width: definition.width[2], height: definition.height[2], rotation: 0,
+    const entity: Mutable<LevelEntity> = { id, kind, definitionVersion: definition.version, ...point, ...dimensions, rotation: 0,
       parameters: componentDefaults(kind), binding: source ? this.channel(draft, source, channelId) : null,
       activation: source ? { x: areaX, y: areaY, ...FIXED_MARKED_SHORE } : null, track: [] }
     if (kind === 'compassBridge') {
@@ -223,17 +225,18 @@ export class EditorModel {
     draft.entities.push(entity)
     return entity
   }
-  previewPlacement(kind: ComponentKind, point: GridPoint): PlacementPreview {
+  previewPlacement(kind: ComponentKind, point: GridPoint, size?: PlacementSize): PlacementPreview {
     const draft = structuredClone(this.state.document) as Draft
     const existing = (kind === 'playerSpawn' || kind === 'goal') ? draft.entities.find(entity => entity.kind === kind) : undefined
     let entity: Mutable<LevelEntity> | undefined
     try {
       this.cellIndex(point)
+      normalizePlacementSize(kind, size)
       if (existing) { shift(existing, point.x - existing.x, point.y - existing.y); entity = existing }
       else {
         let suffix = 0
         const unused = (prefix: string, ids: readonly string[]) => { let id: string; do { id = `${prefix}-preview-${suffix++}` } while (ids.includes(id)); return id }
-        entity = this.preparePlacement(draft, kind, point, unused('e', draft.entities.map(item => item.id)), () => unused('c', draft.channels.map(item => item.id)), candidate => { entity = candidate })
+        entity = this.preparePlacement(draft, kind, point, unused('e', draft.entities.map(item => item.id)), () => unused('c', draft.channels.map(item => item.id)), size, candidate => { entity = candidate })
       }
       parseLevelV2(draft)
       return { valid: true, entity, ...(existing ? { existingEntityId: existing.id } : {}) }
@@ -241,13 +244,14 @@ export class EditorModel {
       return { valid: false, reason: error instanceof Error ? error.message : 'This component cannot be placed here.', ...(entity ? { entity } : {}), ...(existing ? { existingEntityId: existing.id } : {}) }
     }
   }
-  place(kind: ComponentKind, point: GridPoint): string {
+  place(kind: ComponentKind, point: GridPoint, size?: PlacementSize): string {
     this.cellIndex(point)
+    normalizePlacementSize(kind, size)
     const existing = (kind === 'playerSpawn' || kind === 'goal') ? this.state.document.entities.find(entity => entity.kind === kind) : undefined
     if (existing) { this.move([existing.id], point.x - existing.x, point.y - existing.y); this.select([existing.id]); return existing.id }
     const id = `e-${this.idFactory()}`
     this.commit(`Place ${COMPONENTS[kind].label}`, draft => {
-      this.preparePlacement(draft, kind, point, id, () => `c-${this.idFactory()}`)
+      this.preparePlacement(draft, kind, point, id, () => `c-${this.idFactory()}`, size)
     }, [id])
     return id
   }

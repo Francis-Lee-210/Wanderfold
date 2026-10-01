@@ -5,6 +5,7 @@ import type { ComponentKind, DecorationKind, GridPoint, GridRect, LevelDocumentV
 import { TILE, OVERVIEW_ZOOM } from './viewport'
 import { drawPaperPlatform, drawPaperSpike, drawPaperSprite, ledgeArtMask, solidArtMask, spikeHasSolidBacking } from '../../art/paper-atlas'
 import { decorationVisibility } from '../../art/decoration-visibility'
+import { drawPaperAuthoringMark } from '../../art/paper-authoring-marks'
 import { mapOverview } from './map-overview'
 import type { SurfaceSize, Viewport } from './viewport'
 
@@ -164,7 +165,9 @@ function entity(ctx: CanvasRenderingContext2D, item: Pick<LevelEntity, 'kind' | 
     for (let row = 0; row < item.height; row++) for (let column = 0; column < item.width; column++) drawPaperSprite(ctx, 'gate', x + column * TILE, y + row * TILE)
   } else {
     drawPaperSprite(ctx, 'badge', x, y, w, h)
-    drawPaperSprite(ctx, `sign-${kind}`, x + w / 2 - 13, y + h / 2 - 13, 26, 26)
+    if (!drawPaperAuthoringMark(ctx, kind, x + w / 2 - 13, y + h / 2 - 13, 26, item.parameters)) {
+      drawPaperSprite(ctx, `sign-${kind}`, x + w / 2 - 13, y + h / 2 - 13, 26, 26)
+    }
   }
   if (selected) { ctx.strokeStyle = PAPER.ink; ctx.lineWidth = 2; ctx.strokeRect(x - 2, y - 2, w + 4, h + 4); ctx.fillStyle = PAPER.light; for (const [dx, dy] of [[0, 0], [w, 0], [0, h], [w, h]]) ctx.fillRect(x + dx - 3, y + dy - 3, 6, 6) }
 }
