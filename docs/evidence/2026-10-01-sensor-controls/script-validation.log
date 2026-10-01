@@ -1,0 +1,8 @@
+compass: playable schema valid; sha256 00c338fbf2149a28a2c57573bd1d16698d294ff759477a5016f2ac3c152a305f
+tilt: playable schema valid; sha256 9b52204cb67e9b1a063c8a999449456eee3426e9ff027f7e2e6210d8343624aa
+pulse: playable schema valid; sha256 a64facacc95454dcb6a15da4bfaeb515e9726bf605bfc8b734c15394918595ce
+transport: playable schema valid; sha256 e812f7ec8e91489fce69cbafdb888209411c5b8009187c1a1ff6843559b83b37
+sensor-controls-browser-check.mjs: 0 errors; 0 warnings
+sensor-fixtures.mjs: 0 errors; 0 warnings
+learn-browser-check.mjs: 0 errors; 0 warnings
+saved-versions-browser-check.mjs: 0 errors; 0 warnings

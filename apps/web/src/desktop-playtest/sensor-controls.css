@@ -1,0 +1,25 @@
+.sensor-channel { margin-bottom: 22px; }
+.sensor-channel .desktop-playtest-channel { margin-bottom: 9px; }
+.sensor-channel .desktop-playtest-channel > label { display: block; }
+.sensor-input-status { color: #526864; font-size: 11px; margin-top: 8px; min-height: 3em; }
+.sensor-stop-button { margin-top: 10px; border: 1px solid #223c4233; }
+.sensor-pulse-button { width: 100%; min-height: 40px; background: #eab85f55; border: 1px solid #9d803e; }
+.sensor-heading-dial { position: relative; width: 94px; height: 94px; border: 1px solid #52686466; border-radius: 50%; margin: 5px auto 15px; background: #fffaf066; }
+.sensor-heading-dial > span { position: absolute; font-size: 10px; }
+.sensor-heading-north { left: 43px; top: 3px; }.sensor-heading-east { right: 5px; top: 39px; }.sensor-heading-south { bottom: 3px; left: 43px; }.sensor-heading-west { left: 5px; top: 39px; }
+.sensor-heading-dial .sensor-heading-needle { left: 30px; top: 19px; width: 32px; height: 54px; text-align: center; line-height: 54px; font-size: 42px; color: #9d803e; transform-origin: center; }
+.sensor-channel .desktop-playtest-cardinals { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.sensor-tilt-buttons { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; margin-top: 10px; }
+.sensor-tilt-buttons button { border: 1px solid #526864; min-height: 45px; padding: 8px 3px; white-space: normal; touch-action: none; font-size: 11px; }
+.sensor-tilt-buttons button[aria-pressed=true] { background: #eab85f; color: #173e48; }
+.sensor-tilt-buttons p { grid-column: 1 / -1; font-size: 10px; color: #526864; margin: 4px 0; }
+.sensor-responders > strong { font-size: 11px; color: #526864; }
+.sensor-responders ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.sensor-responder { padding: 10px 0; border-top: 1px solid #223c4226; overflow-wrap: anywhere; }
+.sensor-responder-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 5px; font-weight: 600; }
+.sensor-responder p { margin: 5px 0; }
+.sensor-shared-binding, .sensor-location { font-size: 10px; color: #526864; }
+.sensor-responder-feedback { font-weight: 600; color: #34594d; }
+/* Input blur changes feedback before pointerup. Keep later Help targets still. */
+.sensor-responder-status { min-height: 4.5em; }
+.sensor-responder progress { width: 100%; height: 8px; accent-color: #5c8b7a; margin-top: 6px; }

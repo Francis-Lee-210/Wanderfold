@@ -19,7 +19,7 @@ const { loadLocalEnvironment, readConfig } = await fromRoot('apps/api/dist/confi
 const { buildApp } = await fromRoot('apps/api/dist/app.js')
 const { createServices } = await fromRoot('apps/api/dist/services.js')
 const { waitForPlayableRuntime } = await fromRoot('apps/web/scripts/issue50-browser-utils.mjs')
-const evidence = join(root, 'docs/evidence/2026-10-01-saved-versions')
+const evidence = resolve(process.env.SAVED_VERSIONS_EVIDENCE_DIRECTORY ?? join(root, 'docs/evidence/2026-10-01-saved-versions'))
 const fixture = parseLevelV2(JSON.parse(await readFile(join(root,
   'docs/evidence/2026-09-08-editor/authored-map.v2.json'), 'utf8')), 'playable')
 

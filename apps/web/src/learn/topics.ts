@@ -43,7 +43,7 @@ export const BASE_TOPICS: readonly GuideTopic[] = [
   ]),
   topic('playtest', editor, 'Play here and test on a phone', 'Play here copies your current draft. Phone playtests freeze a saved account revision.', 'movement', [
     section('Play here', 'A valid Traveller start, Exit light and playable document are required. A / D or Left / Right move; Space jumps; R restarts; Escape pauses. W / Up do not jump. Desktop runs use the shared simulation. They do not save revisions, publish levels or send phone results.'),
-    section('Sensor author controls', 'E focuses Author sensor controls. Enable a used stationary channel and adjust its slider or send a pulse at a gold Marked shore. Board a ferry or elevator for live hold-to-tilt controls. Pause & inspect one mechanism is an optional isolated preview; Cancel discards an unconfirmed result.'),
+    section('Sensor controls', 'E focuses Sensor controls. The first slider, compass direction, tilt hold or pulse starts equivalent input immediately. Each responding object shows its authored reach, required action and actual feedback. Stand inside a gold Marked shore on ground; board a ferry or elevator for aboard tilt controls. Release a held direction to return to neutral. Stop a source or all sensor input when finished. Advanced tools → Inspect mechanism is an optional isolated preview; Cancel discards an unconfirmed result.'),
     section('Phone snapshot', 'Save the account draft, then open Phone playtest & results. Create its 24-hour session and use the QR or PIN in the phone app. New edits do not alter the snapshot. Completion results belong to that exact revision and are client claims, not proof of physical sensor operation.'),
     section('Help during a run', 'Opening a guide pauses the traveller, releases movement and sensor input, and cancels an unconfirmed isolated preview. Closing the guide keeps the run paused. Choose Resume explicitly to continue.'),
   ]),
@@ -121,14 +121,14 @@ const COPY: Record<ComponentKind, MechanismCopy> = {
 }
 
 const SENSOR: Record<ChannelSource, { physical: string; desktop: string }> = {
-  tiltX: { physical: 'Accelerometer: calibrate your normal landscape pose, then tilt left/right.', desktop: 'Left/right slider; aboard a ferry, hold Tilt left / Tilt right and release to neutral.' },
-  tiltY: { physical: 'Accelerometer: calibrate, then tilt forward/back.', desktop: 'Forward/back slider; aboard an elevator, hold Tilt forward / Tilt back and release to neutral.' },
+  tiltX: { physical: 'Accelerometer: calibrate your normal landscape pose, then tilt left/right.', desktop: 'Hold Tilt left / Tilt right with the pointer, Enter or Space, or adjust the precise value. Release returns to neutral. Aboard a ferry, use its dedicated tilt buttons.' },
+  tiltY: { physical: 'Accelerometer: calibrate, then tilt forward/back.', desktop: 'Hold Tilt forward / Tilt back, or adjust the precise value. Release returns to neutral. Aboard an elevator, use its dedicated tilt buttons.' },
   stability: { physical: 'Motion sensors measure steadiness after calibration.', desktop: 'Raise the Hold steady slider, hold through charging, then cross.' },
-  motionPulse: { physical: 'A fresh motion/shake detected by the accelerometer.', desktop: 'Enable Gentle motion pulse and send a pulse, respecting cooldown.' },
+  motionPulse: { physical: 'A fresh motion/shake detected by the accelerometer.', desktop: 'Send Gentle motion pulse to start input immediately, respecting cooldown.' },
   relativeRotation: { physical: 'Rotation sensing measures movement from the calibrated phone pose.', desktop: 'Adjust Relative rotation toward the target and hold.' },
-  heading: { physical: 'Compass heading with adequate quality; move away from magnets.', desktop: 'Magnetic heading slider or N / E / S / W shortcuts.' },
+  heading: { physical: 'Compass heading with adequate quality; move away from magnets.', desktop: 'Choose North / East / South / West or adjust Heading angle. The dial shows the angle and named direction; the first operation starts input.' },
   audioLevel: { physical: 'Microphone: calibrate quietly, then use sustained sound or silence as instructed.', desktop: 'Relative sound level slider; hold above/below the authored threshold.' },
-  audioPulse: { physical: 'Microphone detects a fresh short sound after quiet calibration.', desktop: 'Enable Sound rhythm and send each pulse at the required time.' },
+  audioPulse: { physical: 'Microphone detects a fresh short sound after quiet calibration.', desktop: 'Send Sound rhythm to start input immediately, then send each pulse at the required time.' },
   pitch: { physical: 'Microphone pitch estimate from a steady confident note.', desktop: 'Calibrated pitch slider toward the target value.' },
   cameraHue: { physical: 'Camera colour processing; permission, sufficient light and saturation are required.', desktop: 'Camera colour slider toward the target value.' },
   cameraLuminance: { physical: 'Camera brightness processing, calibrated against a lit surface.', desktop: 'Camera brightness slider below the threshold.' },

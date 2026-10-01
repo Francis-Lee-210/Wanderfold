@@ -65,7 +65,7 @@ self-reported ticks rather than automatic completion or save claims.
 Inside the existing desktop playtest modal, `pauseForGuide` cancels an
 unconfirmed station, pauses and releases held/equivalent input. Closing help
 keeps the run paused until the author explicitly chooses Resume. The guide is
-an aside inside that modal, not a second modal. Future sensor panels can call
+an aside inside that modal, not a second modal. Sensor responder panels call
 `openGuide(topicForComponent(entity.kind))` through an `onHelp` callback; they
 must keep this pause boundary rather than opening their own navigation surface.
 
@@ -93,14 +93,19 @@ document. Closing the player retains the draft, selection and undo history;
 opening it again copies the latest changes.
 
 Use A/D or Left/Right to move, Space to jump, R to restart, Escape to pause and
-E to focus **Author sensor controls**. W/Up do not jump. This one panel
-offers used stationary sensor channels as explicit equivalent values or pulses
-while the stage keeps running, plus **Stop all sensor input**. Nearby gold
-Marked shores identify the responding mechanisms. The optional **Pause & inspect
-one mechanism** disclosure opens an isolated preview with cancellation and
-**Keep result & play**; only ready results can be kept. It starts collapsed and
-is separate from the ordinary live-input path. Leaving the browser pauses the run, clears held input and
-discards an unconfirmed station. Completion shows attempts, deaths and time
+E to focus **Sensor controls**. W/Up do not jump. A slider, compass choice,
+held tilt direction or pulse starts equivalent input on first operation. The
+panel lists all same-source responders, authored reach, required action and
+runtime feedback. Track position and signed wind input strength are distinct
+from hold/calibration completion; bridges report availability after actual
+materialization. Per-source Stop and Stop all release input, including aboard
+tilt, without a later held-key release restarting it.
+
+The collapsed **Advanced tools → Inspect mechanism** opens an optional isolated
+preview with cancellation and **Keep result & play**. Other responders are
+explicitly outside that preview. Contextual Help cancels unconfirmed inspection,
+pauses, clears held input and requires explicit Resume after closing. Leaving
+the browser pauses the run and releases input as well. Completion shows attempts, deaths and time
 inside the player. Desktop runs do not save account revisions, publish levels,
 or send mobile playtest reports. Sensor controls are equivalent inputs;
 physical sensor operation still requires a phone. These author controls remain
@@ -299,3 +304,15 @@ A successful resize translates all geometry and uses one undo/redo transaction.
 The V2 format and existing immutable snapshots remain unchanged. See the
 [workshop guide](../../docs/SWAYBOUND_WORKSHOP_GUIDE.md#build-and-edit) and
 [engine details](../../docs/SWAYBOUND_EDITOR_ENGINE.md#map-boundary-windows).
+
+## Direct sensor controls acceptance
+
+After contracts and the shared Dart desktop runtime are built, run
+`node apps/web/scripts/sensor-controls-browser-check.mjs`. It starts a strict
+loopback Vite on 5193 and intercepts an owner-bound API fixture at 3008; no API
+listener, real account, mail or database record is created. Chromium/WebKit
+exercise compass, tilt, pulse and aboard transport against the actual compiled
+Dart bridge. Lifecycle edges include explicit synthetic pointercancel/window
+blur and boarding key events; raw evidence identifies those boundaries.
+This establishes equivalent browser controls, not physical phone sensing.
+See [sensor-control and combined regression evidence](../../docs/evidence/2026-10-01-sensor-controls/README.md).

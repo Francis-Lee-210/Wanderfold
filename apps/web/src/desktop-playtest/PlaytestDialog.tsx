@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
-import { CHANNELS, COMPONENTS } from '@journalocracy/contracts'
-import type { LevelDocumentV2, LevelEntity } from '@journalocracy/contracts'
+import { COMPONENTS } from '@journalocracy/contracts'
+import type { LevelDocumentV2 } from '@journalocracy/contracts'
 import { loadDesktopRuntime } from './runtime'
 import { DesktopSession } from './session'
 import { renderDesktopPlaytest } from './renderer'
 import { TransportControls } from './TransportControls'
+import { SensorControls } from './SensorControls'
+import { requiredSensorAction } from './sensor-feedback'
 import type { DesktopCommand } from './types'
 import './desktop-playtest.css'
 import { GuideSidebar } from '../learn/GuideSidebar'
@@ -47,9 +49,8 @@ function PlaytestRun({ level, session }: { level: LevelDocumentV2; session: Desk
   const [error, setError] = useState('')
   const [help, setHelp] = useState<string | null>(null)
   function openGuide(id: string) { pauseForGuide(session); setHelp(id) }
-  const sources = [...new Set(level.channels.map(channel => channel.source))]
   const hasTransport = level.entities.some(entity => entity.kind === 'ferryPlatform' || entity.kind === 'tiltElevator')
-  const otherSources = sources.filter(source => level.entities.some(entity => entity.kind !== 'ferryPlatform' && entity.kind !== 'tiltElevator' && level.channels.find(channel => channel.id === entity.binding)?.source === source))
+  const hasStationarySensor = level.entities.some(entity => entity.binding && entity.kind !== 'ferryPlatform' && entity.kind !== 'tiltElevator')
   const activeEntity = level.entities.find(entity => entity.id === state.station?.id)
   function send(command: DesktopCommand, focus = false) {
     try { session.command(command); setError(''); if (focus) canvas.current?.focus() }
@@ -128,53 +129,22 @@ function PlaytestRun({ level, session }: { level: LevelDocumentV2; session: Desk
         </div>
         <div className="desktop-playtest-caption"><span>{state.alpine?.ropeTaut ? 'Rope holding · Up to regain the wall' : state.alpine?.climbing ? 'Climbing · short sound sets the nearest piton' : state.alpine?.storm ? state.alpine.resisting ? 'Voice steady · walk uphill on the snow slope' : 'On the slope · sustain sound to resist downhill wind' : 'Playing the draft as it was when you opened this player.'}</span><span>{state.checkpoints.length} checkpoint{state.checkpoints.length === 1 ? '' : 's'} reached</span></div>
       </section>
-      <aside ref={controls} tabIndex={-1} className="desktop-playtest-controls" aria-label="Author sensor controls">
-        <div className="guide-heading"><h3>{activeEntity ? `Preview · ${COMPONENTS[activeEntity.kind].label}` : 'Author sensor controls'}</h3><HelpButton topic={activeEntity ? topicForComponent(activeEntity.kind) : 'activation'} onOpen={openGuide} /></div>
+      <aside ref={controls} tabIndex={-1} className="desktop-playtest-controls" aria-label="Sensor controls">
+        <div className="guide-heading"><h3>{activeEntity ? `Preview · ${COMPONENTS[activeEntity.kind].label}` : 'Sensor controls'}</h3><HelpButton topic={activeEntity ? topicForComponent(activeEntity.kind) : 'activation'} onOpen={openGuide} /></div>
         <p>{activeEntity ? 'The traveller is paused. Only this mechanism and its linked response are previewed.' : 'Equivalent phone input, directly in the running stage.'}</p>
         {!state.station && state.riddenTransport && <TransportControls key={state.riddenTransport.id} transport={state.riddenTransport} disabled={paused || state.phase !== 'playing'} send={send} />}
         {!state.station && hasTransport && !state.riddenTransport && <p className="desktop-playtest-boarding">Board a ferry or elevator to use its live tilt controls.</p>}
-        {activeEntity ? <section className="desktop-playtest-station"><p>{stationHint(activeEntity)}</p><div className="desktop-playtest-station-progress">{state.station?.ready ? 'Ready to keep' : 'Adjust the input and hold the target.'}</div><button className="primary-button" disabled={!state.station?.canConfirm} onClick={() => send({ type: 'confirm' }, true)}>Keep result & play</button><button onClick={() => send({ type: 'cancel' }, true)}>Cancel preview</button></section> : <>
-          {!!otherSources.length && <div className="desktop-playtest-live-status">
-            <strong>{state.nearbyStations.length ? 'Marked shore reached' : 'Find a gold Marked shore'}</strong>
-            <p>{state.nearbyStations.length ? state.nearbyStations.map(id => { const entity = level.entities.find(item => item.id === id)!; return `${COMPONENTS[entity.kind].label} (${entity.x}, ${entity.y})` }).join(' · ') : 'Walk into the gold area on solid ground. Enabled inputs apply while you play.'}</p>
-            <button disabled={paused || !state.inputs.some(input => input.enabled && otherSources.includes(input.source) && input.source !== state.riddenTransport?.source)} onClick={() => { for (const source of otherSources) if (source !== state.riddenTransport?.source) send({ type: 'input', source, enabled: false }) }}>Stop all sensor input</button>
-          </div>}
-        </>}
-        {!sources.length && <p className="desktop-playtest-muted">This stage uses movement and jumping only.</p>}
-        {(state.station ? [state.station.source] : otherSources.filter(source => source !== state.riddenTransport?.source)).map(source => {
-          const input = state.inputs.find(item => item.source === source)
-          const definition = CHANNELS[source]
-          const disabled = paused || state.phase !== 'playing'
-          return <fieldset key={source} className="desktop-playtest-channel" disabled={disabled}>
-            <legend>{definition.label}</legend>
-            <label className="desktop-playtest-enable"><input type="checkbox" checked={input?.enabled ?? false} onChange={event => send({ type: 'input', source, enabled: event.target.checked })} /> Enable {definition.label}</label>
-            {definition.signal === 'pulse' ? <button disabled={!input?.enabled} onClick={() => send({ type: 'input', source, pulse: true })}>Send {definition.label}</button> : <>
-              <label><span className="sr-only">{definition.label} value</span><input type="range" min={definition.min} max={definition.max} step={1} value={input?.value ?? 0} disabled={!input?.enabled} onChange={event => send({ type: 'input', source, value: Number(event.target.value) })} /></label>
-              <div className="desktop-playtest-input-value"><span>{definition.min}</span><output aria-label={`${definition.label} value`}>{source === 'heading' ? `${Math.round((input?.value ?? 0) * .36)}°` : input?.value ?? 0}</output><span>{definition.max}</span></div>
-              {source === 'heading' && <div className="desktop-playtest-cardinals">{(['N', 'E', 'S', 'W'] as const).map((label, index) => <button disabled={!input?.enabled} key={label} onClick={() => send({ type: 'input', source, value: index * 250 })}>{label}</button>)}</div>}
-            </>}
-          </fieldset>
-        })}
-        {!state.station && !!otherSources.length && <details className="desktop-playtest-inspect">
-          <summary>Pause & inspect one mechanism</summary>
+        {activeEntity ? <section className="desktop-playtest-station"><p>{requiredSensorAction(activeEntity)}</p><div className="desktop-playtest-station-progress">{state.station?.ready ? 'Ready to keep' : 'Adjust the input and hold the target.'}</div><button className="primary-button" disabled={!state.station?.canConfirm} onClick={() => send({ type: 'confirm' }, true)}>Keep result & play</button><button onClick={() => send({ type: 'cancel' }, true)}>Cancel preview</button></section> : null}
+        <SensorControls level={level} state={state} disabled={paused || state.phase !== 'playing'} send={send} onHelp={openGuide} />
+        {!state.station && hasStationarySensor && <details className="desktop-playtest-inspect">
+          <summary>Advanced tools</summary>
+          <h4>Inspect mechanism</h4>
           <p>Optional author tool: freeze the traveller, inspect one mechanism, then keep or discard the result. Use the live controls above to test the normal journey.</p>
-          {state.nearbyStations.length ? state.nearbyStations.map(id => { const entity = level.entities.find(item => item.id === id)!; return <button className="desktop-playtest-station-entry" key={id} disabled={paused || state.phase !== 'playing'} onClick={() => send({ type: 'station', id })}>Preview {COMPONENTS[entity.kind].label} ({entity.x}, {entity.y})</button> }) : <p className="desktop-playtest-muted">Stand inside a Marked shore to choose a mechanism.</p>}
+          {state.nearbyStations.length ? state.nearbyStations.map(id => { const entity = level.entities.find(item => item.id === id)!; return <button className="desktop-playtest-station-entry" key={id} disabled={paused || state.phase !== 'playing'} onClick={() => send({ type: 'station', id })}>Inspect {COMPONENTS[entity.kind].label} ({entity.x}, {entity.y})</button> }) : <p className="desktop-playtest-muted">Stand inside a Marked shore to choose a mechanism.</p>}
         </details>}
         <p className="desktop-playtest-muted">Return to the editor to make changes, then choose Play here again to try the updated draft.</p>
       </aside>
     </div>
     {error && <p className="desktop-playtest-error" role="alert">{error}</p>}
   </>
-}
-
-function stationHint(entity: LevelEntity): string {
-  const p = entity.parameters
-  if (entity.kind === 'compassBridge') return `Face ${p.direction} and hold within ±${p.toleranceDegrees}° for ${Number(p.dwellMs) / 1000} seconds.`
-  if (entity.kind === 'compassBeacon') return `Face ${Math.round(Number(p.target) * .36)}° (±${Math.round(Number(p.tolerance) * .36)}°) and hold for ${Number(p.dwellMs) / 1000} seconds.`
-  if (entity.kind === 'foldingBridge') return `Align the tilt near ${p.foldDirection === 'left' ? -Number(p.target) : p.target} (±${p.tolerance}) and hold for ${Number(p.dwellMs) / 1000} seconds.`
-  if (entity.kind === 'rhythmLock') return `Send ${p.beats} beats, about ${Number(p.intervalMs) / 1000} seconds apart.`
-  if (entity.kind === 'resonanceSwitch') return 'Send a motion pulse to change the linked mechanism.'
-  if ('target' in p) return `Target ${p.target} · tolerance ${p.tolerance ?? '—'} · hold ${Number(p.dwellMs ?? 0) / 1000} seconds.`
-  if ('threshold' in p) return `Threshold ${p.threshold} · hold ${Number(p.dwellMs ?? p.chargeMs ?? 0) / 1000} seconds.`
-  return 'Adjust the input until the mechanism is in the position you want, then keep the result.'
 }

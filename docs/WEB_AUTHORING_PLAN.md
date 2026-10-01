@@ -74,3 +74,37 @@ cannot claim the complete external-email journey passed.
 Use pinned Node/npm and Flutter/Dart. Do not run iOS builds or unrelated Android
 CI. Record actual commands/results, browser engines, source commit and unrun
 acceptance items in each PR's evidence.
+
+## Delivered work packages
+
+The seven authorized packages are implemented and locally verified in the
+original team checkout. W02 remains deferred by the owner. Each package has a
+focused PR; base dependencies keep the review diffs separate. All seven are
+in review, with nonauthor team approval and merge still outstanding. The PR
+pages are authoritative for the latest commit and remote check status.
+
+| Package | Delivery PR | Base dependency | Actual evidence |
+| --- | --- | --- | --- |
+| W01 | [#74](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/74) | `main` | [Passwords](evidence/2026-10-01-passwords/README.md) |
+| W03 | [#75](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/75) | #74 | [Account authoring and preserved legacy work](evidence/2026-10-01-account-authoring/README.md) |
+| W04 | [#77](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/77) | #75 | [Learn and contextual Help](evidence/2026-10-01-learning/README.md) |
+| W05 | [#79](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/79) | #77 | [Named fixed versions](evidence/2026-10-01-saved-versions/README.md) |
+| W06 | [#80](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/80) | #79 | [Shared map capacity](evidence/2026-10-01-large-maps/README.md) |
+| W07 | [#81](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/81) | #80 | [Complete boundary rebase](evidence/2026-10-01-map-boundary/README.md) |
+| W08 | [#82](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/82) | #81 | [Direct sensors and combined regression](evidence/2026-10-01-sensor-controls/README.md) |
+
+Final combined source checks passed Web **316**, API **8** and Contracts **58**,
+with generated assets/catalogue, lint/typecheck, actual shared Dart compilation
+and production builds. The real PostgreSQL/API suite passed **72/72**. Both
+Chromium and WebKit passed the eight-case sensor matrix, Learn/editor Help,
+real saved-version/restore journey and existing local Issue 50 journey. The
+sensor evidence distinguishes verified-owner fixtures, real account/database
+flows and explicitly synthetic lifecycle/client-report events. W06 separately
+records the full Dart parser/runtime tests and measured large-map cases; no
+native platform build was run.
+
+Land these PRs in dependency order. After a predecessor lands, synchronize and
+retarget the next PR to latest `main`, rerun applicable checks and obtain fresh
+review. Issues remain open until the normal delivery workflow completes.
+Real inbox receipt, physical phone sensors and deployment retain their separate
+acceptance boundaries.
