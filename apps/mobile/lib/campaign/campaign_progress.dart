@@ -37,6 +37,8 @@ class CampaignProgress {
   CampaignProgress({
     this.generation = 0,
     this.lastStage,
+    this.legacyRoundDoorAccess = false,
+    this.legacyResumePending = false,
     Iterable<ClearedStage> cleared = const [],
     Map<String, LevelCheckpoint> resumes = const {},
     Iterable<String> changedRuns = const [],
@@ -46,16 +48,23 @@ class CampaignProgress {
        changedRuns = Set.unmodifiable(changedRuns),
        invalidResumes = Set.unmodifiable(invalidResumes);
   final int generation;
+  final bool legacyRoundDoorAccess;
+  // A legacy resume grants access only after the controller validates its map.
+  final bool legacyResumePending;
   final String? lastStage;
   final Map<String, ClearedStage> cleared;
   final Map<String, LevelCheckpoint> resumes;
   // Session-only tombstones prevent a delayed reload reviving a completed or
   // explicitly restarted run. They are not part of the disk format.
   final Set<String> changedRuns, invalidResumes;
-  static const schemaVersion = 2;
+  static const schemaVersion = 3;
   static const maxBytes = 2097152;
   bool unlocked(CampaignLibrary library, OfficialLevel level) {
-    if (level.laboratory || cleared.containsKey(level.id)) return true;
+    if (level.laboratory ||
+        cleared.containsKey(level.id) ||
+        (level.id == 'round-door-journey' && legacyRoundDoorAccess)) {
+      return true;
+    }
     final story = library.story;
     final index = story.indexWhere((e) => e.id == level.id);
     return index == 0 ||
@@ -81,7 +90,19 @@ class CampaignProgress {
     );
   }
 
+  CampaignProgress grantLegacyRoundDoorAccess() => CampaignProgress(
+    generation: generation + 1,
+    legacyRoundDoorAccess: true,
+    lastStage: lastStage,
+    cleared: cleared.values,
+    resumes: resumes,
+    changedRuns: changedRuns,
+    invalidResumes: invalidResumes,
+  );
+
   CampaignProgress entered(String id) => CampaignProgress(
+    legacyRoundDoorAccess: legacyRoundDoorAccess,
+    legacyResumePending: legacyResumePending,
     generation: generation + 1,
     lastStage: id,
     cleared: cleared.values,
@@ -92,6 +113,8 @@ class CampaignProgress {
 
   CampaignProgress checkpointSaved(String id, LevelCheckpoint? checkpoint) =>
       CampaignProgress(
+        legacyRoundDoorAccess: legacyRoundDoorAccess,
+        legacyResumePending: legacyResumePending,
         generation: generation + 1,
         lastStage: lastStage,
         cleared: cleared.values,
@@ -129,6 +152,8 @@ class CampaignProgress {
     );
     final updated = {...cleared, level.id: record};
     return CampaignProgress(
+      legacyRoundDoorAccess: legacyRoundDoorAccess,
+      legacyResumePending: legacyResumePending,
       generation: generation + 1,
       lastStage: level.id,
       cleared: updated.values,
@@ -161,6 +186,9 @@ class CampaignProgress {
           : current;
     }
     return CampaignProgress(
+      legacyRoundDoorAccess:
+          legacyRoundDoorAccess || session.legacyRoundDoorAccess,
+      legacyResumePending: legacyResumePending || session.legacyResumePending,
       generation: math.max(generation, session.generation) + 1,
       lastStage: session.lastStage ?? lastStage,
       cleared: merged.values,
@@ -181,6 +209,7 @@ class CampaignProgress {
     final rows = cleared.values.toList()..sort((a, b) => a.id.compareTo(b.id));
     final body = {
       'schemaVersion': schemaVersion,
+      'legacyRoundDoorAccess': legacyRoundDoorAccess,
       'generation': generation,
       'lastStage': lastStage,
       'cleared': rows.map((e) => e.toJson()).toList(),
@@ -206,8 +235,13 @@ class CampaignProgress {
     if (utf8.encode(text).length > maxBytes) throw invalid;
     final row = jsonDecode(text);
     if (row is! Map<String, dynamic> ||
-        ![1, schemaVersion].contains(row['schemaVersion']) ||
-        row.length != (row['schemaVersion'] == 1 ? 5 : 6) ||
+        ![1, 2, schemaVersion].contains(row['schemaVersion']) ||
+        row.length !=
+            (row['schemaVersion'] == 1
+                ? 5
+                : row['schemaVersion'] == 2
+                ? 6
+                : 7) ||
         row['generation'] is! int ||
         (row['generation'] as int) < 0 ||
         (row['generation'] as int) > 9007199254740000 ||
@@ -264,7 +298,7 @@ class CampaignProgress {
     }
     final resumes = <String, LevelCheckpoint>{};
     final invalidResumes = <String>{};
-    if (row['schemaVersion'] == schemaVersion) {
+    if (row['schemaVersion'] != 1) {
       final savedRuns = checkpointMap(row['resumes']);
       if (savedRuns.length > 64 || savedRuns.keys.any((key) => !id(key))) {
         throw invalid;
@@ -277,7 +311,19 @@ class CampaignProgress {
         }
       }
     }
+    if (row['schemaVersion'] == schemaVersion &&
+        row['legacyRoundDoorAccess'] is! bool) {
+      throw invalid;
+    }
     return CampaignProgress(
+      legacyRoundDoorAccess: row['schemaVersion'] == schemaVersion
+          ? row['legacyRoundDoorAccess'] as bool
+          : records.any(
+              (e) => e.id == 'alpine-ascent' || e.id == 'round-door-journey',
+            ),
+      legacyResumePending:
+          row['schemaVersion'] != schemaVersion &&
+          resumes.containsKey('round-door-journey'),
       generation: row['generation'] as int,
       lastStage: row['lastStage'] as String?,
       cleared: records,

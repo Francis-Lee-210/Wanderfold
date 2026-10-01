@@ -6,6 +6,7 @@ import '../levels/level_document_v2.dart';
 import '../levels/sectioned_stage.dart';
 import '../levels/alpine_stage.dart';
 import '../levels/round_door_stage.dart';
+import '../levels/scenic_stage.dart';
 
 class OfficialLevel {
   OfficialLevel({
@@ -19,6 +20,7 @@ class OfficialLevel {
     this.sectioned,
     this.alpine,
     this.roundDoor,
+    this.scenic,
   }) : briefing = List.unmodifiable(briefing);
   final String id, summary;
   final int chapter, number;
@@ -28,18 +30,22 @@ class OfficialLevel {
   final SectionedStage? sectioned;
   final AlpineStage? alpine;
   final RoundDoorStage? roundDoor;
+  final ScenicStage? scenic;
   static final _storyTitlePrefix = RegExp(r'^[1-9][0-9]*-[1-9][0-9]* · ');
 
   /// Journey positions can change without rewriting a map or its saved hash.
   String get title => laboratory
       ? document.title
-      : (roundDoor != null
+      : (scenic != null
+                ? '$chapter-$number · ${scenic!.title}'
+                : roundDoor != null
                 ? '$chapter-$number · ${roundDoor!.title}'
                 : alpine != null
                 ? '$chapter-$number · ${alpine!.title}'
                 : sectioned?.title ?? document.title)
             .replaceFirst(_storyTitlePrefix, '$chapter-$number · ');
   String get contentHash =>
+      scenic?.contentHash ??
       roundDoor?.contentHash ??
       alpine?.contentHash ??
       sectioned?.contentHash ??
@@ -142,13 +148,19 @@ class CampaignLibrary {
               row['asset'] == 'alpine-ascent.stage.json'
           ? await AlpineStage.load(assets.loadString)
           : null;
+      final scenic =
+          row['id'] == 'nz-scenic-journey' &&
+              row['asset'] == 'nz-scenic-journey.stage.json'
+          ? await ScenicStage.load(assets.loadString)
+          : null;
       final roundDoor =
           row['id'] == 'round-door-journey' &&
               row['asset'] == 'round-door-journey.stage.json'
           ? await RoundDoorStage.load(assets.loadString)
           : null;
       final sectioned =
-          alpine == null &&
+          scenic == null &&
+              alpine == null &&
               roundDoor == null &&
               (row['asset'] as String).endsWith('.stage.json')
           ? await SectionedStage.load(
@@ -157,16 +169,19 @@ class CampaignLibrary {
             )
           : null;
       final document =
+          scenic?.sections.first.document ??
           roundDoor?.sections.first.document ??
           alpine?.sections.first.document ??
           sectioned?.sections.first.document ??
           LevelDocumentV2.parse(jsonDecode(mapText));
-      if ((roundDoor?.contentHash ??
+      if ((scenic?.contentHash ??
+                  roundDoor?.contentHash ??
                   alpine?.contentHash ??
                   sectioned?.contentHash ??
                   document.contentHash) !=
               row['contentHash'] ||
-          (roundDoor?.title ??
+          (scenic?.title ??
+                  roundDoor?.title ??
                   alpine?.title ??
                   sectioned?.title ??
                   document.title) !=
@@ -185,6 +200,7 @@ class CampaignLibrary {
           sectioned: sectioned,
           alpine: alpine,
           roundDoor: roundDoor,
+          scenic: scenic,
         ),
       );
     }

@@ -1756,23 +1756,23 @@
       "pivot": 384.0
     },
     "ride-row-0": {
-      "feet": 476,
-      "height": 446,
+      "feet": 456,
+      "height": 400,
       "pivot": 386.0
     },
     "ride-row-1": {
-      "feet": 504,
-      "height": 446,
+      "feet": 456,
+      "height": 400,
       "pivot": 385.0
     },
     "ride-row-2": {
-      "feet": 446,
-      "height": 446,
+      "feet": 440,
+      "height": 400,
       "pivot": 385.5
     },
     "ride-row-3": {
-      "feet": 446,
-      "height": 446,
+      "feet": 440,
+      "height": 400,
       "pivot": 384.5
     },
     "view-street": {

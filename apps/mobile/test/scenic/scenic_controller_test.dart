@@ -1,0 +1,198 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:journalocracy_mobile/gameplay/scenic/scenic_controller.dart';
+import 'package:journalocracy_mobile/gameplay/glowworm/gouache_assets.dart';
+import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
+import 'package:journalocracy_mobile/gameplay/world/level_checkpoint.dart';
+import 'package:journalocracy_mobile/levels/scenic_stage.dart';
+
+import '../campaign/campaign_test.dart' show CampaignFileBundle;
+import '../support/game_audio.dart';
+
+Future<GouacheAssets> emptyArt() => GouacheAssets.load(
+  bundle: CampaignFileBundle(
+    overrides: {
+      'assets/art/glowworm/manifest.json': '{"files":{},"sprites":{}}',
+    },
+  ),
+);
+void ticks(ScenicController c, int count) {
+  for (var i = 0; i < count; i++) {
+    c.step(PlayerInputFrame.idle);
+  }
+}
+
+void reachExit(ScenicController c) {
+  c.run.world.placeAtSafeSupport(x: c.run.width - 110, feet: 480);
+  for (var i = 0; i < 200 && !c.transitioning && !c.run.completed; i++) {
+    c.step(const PlayerInputFrame(horizontal: 1));
+  }
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late ScenicStage stage;
+  setUpAll(() async {
+    stage = await ScenicStage.load((p) => File(p).readAsString());
+  });
+  test(
+    'opaque cover plus ready art is required; pause wins over delayed decode',
+    () async {
+      final decoded = Completer<GouacheAssets>();
+      final saved = <LevelCheckpoint>[];
+      final c = ScenicController(
+        stage: stage,
+        audio: AudioProbe(),
+        loadArt: (s) => s.zone == 'forest' ? emptyArt() : decoded.future,
+        saveCheckpoint: (value) async {
+          if (value != null) saved.add(value);
+          return true;
+        },
+        onCompleted: (_) => fail('Intermediate exit must not complete stage'),
+      );
+      addTearDown(c.close);
+      await c.initialize();
+      await c.resume();
+      reachExit(c);
+      expect(c.cover, ScenicCover.closing);
+      ticks(c, 600);
+      expect(c.cover, ScenicCover.holding);
+      expect(c.run.sectionIndex, 0);
+      await c.pause();
+      final time = c.ambientSeconds;
+      decoded.complete(await emptyArt());
+      await Future<void>.delayed(Duration.zero);
+      ticks(c, 600);
+      expect(c.run.sectionIndex, 0);
+      expect(c.ambientSeconds, time);
+      expect(saved.last.section, 0);
+      await c.resume();
+      ticks(c, 1);
+      expect(c.run.sectionIndex, 1);
+      expect(c.cover, ScenicCover.opening);
+      await c.persist();
+      expect(saved.last.section, 1);
+      ticks(c, 120);
+      expect(c.cover, ScenicCover.none);
+      expect(c.run.world.player.velocityX, 0);
+    },
+  );
+  test(
+    'failed next scene keeps old region; explicit retry does not auto-resume',
+    () async {
+      var failLoad = true;
+      final c = ScenicController(
+        stage: stage,
+        audio: AudioProbe(),
+        loadArt: (s) async {
+          if (s.zone == 'dunes' && failLoad) {
+            throw StateError('fixture missing image');
+          }
+          return emptyArt();
+        },
+        saveCheckpoint: (_) async => true,
+        onCompleted: (_) {},
+      );
+      addTearDown(c.close);
+      await c.initialize();
+      await c.resume();
+      reachExit(c);
+      await Future<void>.delayed(Duration.zero);
+      expect(c.error, isNotNull);
+      expect(c.run.paused, true);
+      expect(c.run.sectionIndex, 0);
+      failLoad = false;
+      await c.retry();
+      expect(c.run.paused, true);
+      expect(c.error, isNull);
+      await c.resume();
+      ticks(c, 300);
+      expect(c.run.sectionIndex, 1);
+    },
+  );
+  test(
+    'save failure is explicit, retry succeeds and writes remain serialized',
+    () async {
+      var failSave = true, concurrent = 0, peak = 0;
+      final gate = Completer<void>();
+      final c = ScenicController(
+        stage: stage,
+        audio: AudioProbe(),
+        loadArt: (_) => emptyArt(),
+        saveCheckpoint: (_) async {
+          concurrent++;
+          if (concurrent > peak) peak = concurrent;
+          await gate.future;
+          concurrent--;
+          return !failSave;
+        },
+        onCompleted: (_) {},
+      );
+      addTearDown(c.close);
+      await c.initialize();
+      final a = c.persist(), b = c.persist();
+      gate.complete();
+      await Future.wait([a, b]);
+      expect(c.saveError, isNotNull);
+      expect(peak, 1);
+      failSave = false;
+      await c.persist();
+      expect(c.saveError, isNull);
+    },
+  );
+  test(
+    'audio failure still pauses and saves; restart invalidates prefetch',
+    () async {
+      final pending = Completer<GouacheAssets>();
+      final audio = AudioProbe()..failStop = true;
+      var writes = 0;
+      final c = ScenicController(
+        stage: stage,
+        audio: audio,
+        loadArt: (s) => s.zone == 'dunes' ? pending.future : emptyArt(),
+        saveCheckpoint: (_) async {
+          writes++;
+          return true;
+        },
+        onCompleted: (_) {},
+      );
+      addTearDown(c.close);
+      await c.initialize();
+      await c.resume();
+      c.run.world.placeAtSafeSupport(x: c.run.width - 800, feet: 480);
+      ticks(c, 1);
+      expect(c.busy, true);
+      await c.pause();
+      expect(c.run.paused, true);
+      expect(c.resumeNotice, contains('silently'));
+      expect(writes, greaterThan(0));
+      await c.restart();
+      pending.complete(await emptyArt());
+      await Future<void>.delayed(Duration.zero);
+      expect(c.run.sectionIndex, 0);
+      expect(c.cover, ScenicCover.none);
+      expect(c.run.paused, true);
+      expect(c.error, null);
+      expect(c.artReady, true);
+    },
+  );
+  test('closing during decode cannot activate scene or audio', () async {
+    final ready = Completer<GouacheAssets>(), audio = AudioProbe();
+    final c = ScenicController(
+      stage: stage,
+      audio: audio,
+      loadArt: (_) => ready.future,
+      saveCheckpoint: (_) async => true,
+      onCompleted: (_) {},
+    );
+    final loading = c.initialize();
+    await c.close();
+    ready.complete(await emptyArt());
+    await loading;
+    expect(c.closed, true);
+    expect(c.assets, isNull);
+    expect(audio.disposed, true);
+  });
+}

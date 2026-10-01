@@ -61,6 +61,10 @@ for row in sources:
             # and empty vehicles. Alpha measures baseline and horizontal pivot.
             reference = bounds[1] if asset.startswith("ride-") else bounds[0]
             anchors[name] = dict(feet=ink[3], height=reference[3]-reference[1], pivot=(ink[0]+ink[2])/2)
+    if asset == "ride-row":
+        # The waterline follows the hull, never the moving oar's alpha bounds.
+        for i, feet in enumerate([456, 456, 440, 440]):
+            anchors[f"ride-row-{i}"].update(feet=feet, height=400)
     measurements[asset] = dict(width=im.width, height=im.height, inkBounds=bounds)
     output(TARGET / row["file"], master.read_bytes())
 

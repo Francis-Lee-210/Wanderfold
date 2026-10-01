@@ -109,6 +109,7 @@ void main() {
       'homeward-light',
       'glowworm-cavern',
       'alpine-ascent',
+      'nz-scenic-journey',
       'round-door-journey',
     ]);
     expect(
@@ -117,14 +118,14 @@ void main() {
           .map((level) => level.id),
       ['uncover-lab', 'ambient-lab', 'pressure-lab', 'region-lab'],
     );
-    expect(library.levels, hasLength(22));
+    expect(library.levels, hasLength(23));
     for (final chapter in library.chapters.keys) {
       expect(
         library.story
             .where((level) => level.chapter == chapter)
             .map((level) => level.number),
         chapter == 5
-            ? [1, 2, 4]
+            ? [1, 2, 3, 4]
             : chapter == 2
             ? [1, 2, 3]
             : [1, 2, 3, 4],
@@ -305,12 +306,12 @@ void main() {
       progress = progress.completed(level, campaignRun());
       if (next != null) expect(progress.unlocked(library, next), true);
     }
-    expect(progress.cleared, hasLength(18));
+    expect(progress.cleared, hasLength(19));
     expect(library.next(library.byId('homeward-light'))!.id, 'glowworm-cavern');
     expect(library.next(library.byId('glowworm-cavern'))!.id, 'alpine-ascent');
     expect(
       library.next(library.byId('alpine-ascent'))!.id,
-      'round-door-journey',
+      'nz-scenic-journey',
     );
     expect(library.next(library.byId('round-door-journey')), isNull);
     expect(progress.suggested(library).id, 'round-door-journey');

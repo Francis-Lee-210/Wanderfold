@@ -20,6 +20,7 @@ import '../support/sensor_capture.dart';
 
 import 'package:journalocracy_mobile/gameplay/glowworm/glowworm_page.dart';
 import 'package:journalocracy_mobile/gameplay/alpine/alpine_page.dart';
+import 'package:journalocracy_mobile/gameplay/scenic/scenic_page.dart';
 import 'package:journalocracy_mobile/gameplay/round_door/round_door_page.dart';
 import 'package:journalocracy_mobile/gameplay/level_hud.dart';
 import 'package:journalocracy_mobile/gameplay/level_menu.dart';
@@ -233,6 +234,30 @@ void main() {
       final roundDoorLevel = library.byId('round-door-journey');
       expect(controller.canPlay(roundDoorLevel), false);
       controller.complete(library.byId('alpine-ascent'), campaignRun());
+      await controller.retrySave();
+      await tester.pump();
+      final scenicCard = find.byKey(
+        const ValueKey('campaign-select-nz-scenic-journey'),
+      );
+      await tester.ensureVisible(scenicCard);
+      await tester.tap(scenicCard);
+      await routeFrames(tester);
+      await tapText(tester, 'Start stage');
+      expect(find.byType(ScenicPage), findsOneWidget);
+      expect(
+        tester.widget<ScenicPage>(find.byType(ScenicPage)).diagnostics,
+        false,
+      );
+      expect(controller.canPlay(roundDoorLevel), false);
+      await tester.tap(find.byTooltip('Exit level'));
+      await routeFrames(tester);
+      await tapText(tester, 'Return to journey');
+      expect(find.text('Your journey'), findsOneWidget);
+      expect(
+        controller.resumeFor(library.byId('nz-scenic-journey')),
+        isNotNull,
+      );
+      controller.complete(library.byId('nz-scenic-journey'), campaignRun());
       await controller.retrySave();
       await tester.pump();
       expect(controller.canPlay(roundDoorLevel), true);
@@ -456,7 +481,7 @@ void main() {
         ),
       );
       await routeFrames(tester);
-      expect(find.text('0 / 18'), findsOneWidget);
+      expect(find.text('0 / 19'), findsOneWidget);
       expect(
         find.text('The remaining chapters are still being made.'),
         findsNothing,

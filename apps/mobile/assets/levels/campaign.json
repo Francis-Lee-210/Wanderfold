@@ -377,6 +377,22 @@
         "Tilt to unfold obsidian bridges and rotate to align the mirror bridge. Help both companions balance their crossing as the beast approaches. Call to echo stones, lower the rescue bridge and close it from the far bank once everyone is safe.",
         "Return through the warm door, share the feast and receive a magic gouache paintbrush. Raise the brush, then walk into the final round door to complete this stage."
       ]
+    },
+    {
+      "id": "nz-scenic-journey",
+      "chapter": 5,
+      "number": 3,
+      "kind": "story",
+      "asset": "nz-scenic-journey.stage.json",
+      "title": "The Colours Along the Way",
+      "contentHash": "884c3271017110da0d3f9400b2d050cc085ed7403ab9e3f32d8662b7c89b4f5e",
+      "summary": "A safe gouache journey through nine New Zealand inspirations: walk, sandboard, surf and row toward the next page.",
+      "briefing": [
+        "Take your time. There are no traps, deaths or required sensor inputs. Touch or keyboard controls complete the journey.",
+        "Board at a marked landing. Right moves forward, release coasts, left brakes and returns. Disembark beside either landing.",
+        "Optional moments can be enjoyed or skipped. Painted waves, sand and kiwi hide each change of scenery.",
+        "Only the final green-hill exit completes 5-3. Continue to 5-4, Beyond the Round Door."
+      ]
     }
   ]
 }
