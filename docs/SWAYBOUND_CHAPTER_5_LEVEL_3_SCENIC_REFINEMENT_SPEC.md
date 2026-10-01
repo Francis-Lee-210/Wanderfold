@@ -8,6 +8,8 @@ Status: **Requested design, documented for implementation.** This document recor
 
 Initial repair update: the [Sky Tower movement and downstream progression record](evidence/2026-10-02-sky-tower-progression/README.md) documents the fixed-composition rendering repair, automated checks and iPhone delivery. The user's post-fix device acceptance and the remaining design in this specification are still pending.
 
+Latest design addition — 2026-10-02: Sections 5.10–5.11 now specify the user's Sky Tower exterior-night panorama and the separate orchard closing scene with disappearing modern-day tourists. This replaces the earlier placeholder for future tower design and the existing green-hill ending. This update records requirements only; it does not generate or delete artwork or implement these sequences.
+
 ## 1. Authority, scope, and relationship to existing documents
 
 This specification supplements the [original scenic journey guide](SWAYBOUND_CHAPTER_5_LEVEL_3_SCENIC_JOURNEY_GUIDE.md). Where they conflict, the requirements in this document take precedence for the next revision of 5-3. The [implementation handoff](SWAYBOUND_SCENIC_IMPLEMENTATION.md) describes the existing build and its earlier verification; it is not evidence that these refinements are complete.
@@ -29,12 +31,14 @@ The purpose of the revision is to make the journey concise, visually complete, a
 | Milford controlled only by horizontal touch movement, with a far landing | Reuse rightward device-tilt rowing. Sail out of the right edge of the screen and transition directly. |
 | Particle-based meteor or fireworks presentation | Use newly painted background frames for Tekapo's meteors and Auckland's fireworks; also create Tekapo's aurora background animation. |
 | Auckland · A familiar city | Rename this scene to **Auckland · The sky city**. |
+| Sky Tower telescope and bench moments, followed by an in-room hillside overlay | Remove both props and their interactions. One central Interact trigger moves the camera outside for a local night view, a rightward pan, and a full panorama, followed automatically by the next scene. |
+| `view-hills-v1.png` and the existing hill-ending interaction | Retire that production image and ending. Create a separate closing scene matching the opening of 5-4, with modern-day tourists disappearing as the protagonist walks right; complete 5-3 only when the protagonist reaches the far-right edge alone. |
 
 ### 1.2 Continuing constraints
 
 - Keep the established Chapter 5 **gouache** style and approved scene-specific clothing, character identity, skin colour, and hood direction.
 - Keep 5-3 free of traps, damage, death challenges, dangerous water, or timing penalties. Auckland's countdown is a visual performance, not a player deadline.
-- Keep the existing scenic order. Auckland street and the Sky Tower interior remain separate scenes.
+- Keep the existing order through Auckland street and the Sky Tower interior, which remain separate scenes. Follow the tower with the new orchard closing scene in Section 5.11, replacing its former green-hill tail. This creates eleven presentation scenes; the runtime section layout is an implementation choice.
 - Keep the original round-door journey as **5-4**, with stable identity `round-door-journey` and its existing progression records.
 - Preserve approved concept art, including scene concepts and multi-scene character concept sheets. New production frames do not replace those references.
 - Do not expand this work into the Web level editor, public level contracts, or a new backend feature.
@@ -60,7 +64,7 @@ Arrival → brief walk → scenic interaction → brief departure → themed tra
 - Do not add an extra walk or confirmation after a scene that explicitly ends with an automatic transition.
 - Do not choose new fixed distances or durations as if the user had supplied them. Tune these during implementation and device review.
 
-The scene-specific rules in Section 5 override this default rhythm. Queenstown starts with its performance immediately; Milford ends by sailing off-screen; Tekapo ends after the aurora; Auckland ends after the fireworks.
+The scene-specific rules in Section 5 override this default rhythm. Queenstown starts with its performance immediately; Milford ends by sailing off-screen; Tekapo ends after the aurora; Auckland ends after the fireworks; Sky Tower ends after the full exterior night panorama. The final orchard has a short walking sequence with disappearing tourists and no required interaction.
 
 ### 2.2 One Interact button replaces Jump
 
@@ -79,7 +83,7 @@ Once started, an interaction plays to its authored end. Remove the existing in-s
 
 Where the scene remains playable after an interaction, pressing Interact again at the same location must allow the player to enjoy it again. A saved “seen” flag may record progress, but must not permanently consume the interaction or disable its hotspot. Repeated performances must return the character and props to coherent start/end states without duplicating actors or audio.
 
-The user's explicit terminal sequences are exceptions to remaining in the same scene: Queenstown's seated sequence, Milford's off-screen departure, Tekapo's aurora, and Auckland's fireworks proceed directly to their next transition. Do not add a replay prompt or waiting phase that contradicts those endings. Their performance can be experienced again by replaying the scene or stage. The detailed repeat policy for Abel Tasman's complete multi-part surfing sequence remains a tuning/design detail; the player must at least be able to perform every required contextual action in order using the same button.
+The user's explicit terminal sequences are exceptions to remaining in the same scene: Queenstown's seated sequence, Milford's off-screen departure, Tekapo's aurora, Auckland's fireworks, and Sky Tower's exterior night panorama proceed directly to their next transition. The orchard's far-right endpoint completes the stage. Do not add a replay prompt or waiting phase that contradicts those endings. These sequences can be experienced again by replaying the scene or stage. The detailed repeat policy for Abel Tasman's complete multi-part surfing sequence remains a tuning/design detail; the player must at least be able to perform every required contextual action in order using the same button.
 
 Pause and backgrounding must freeze the current sequence and resume it coherently. They must not silently skip the performance or count it as completed. Normal application lifecycle handling remains available; removing an interaction-exit control does not justify an unresponsive application.
 
@@ -131,7 +135,8 @@ Use the [approved wardrobe references](../art/nz-scenic-journey/p1/SELECTION.md)
 | 7 | Milford · Beneath the falls | Short dock approach, board a boat already on the water, tilt right to row, sail out of the right edge, then automatic transition. |
 | 8 | Tekapo · A sky full of stories | Telescope interaction with painted meteor frames, short walk to the church, pull back for an aurora animation, then automatic transition. |
 | 9 | Auckland · The sky city | Start on the painted observation platform; Interact starts the tower-screen countdown and painted fireworks animation; transition automatically. |
-| 10 | Sky Tower · All the roads | Fix movement/progression first, check all subsequent progression, then obtain the user's test feedback before defining further scene-specific polish. |
+| 10 | Sky Tower · All the roads | Short walk to the centre, Interact, camera moves outside to a matching night view, local framing, rightward pan, full panorama, automatic transition. |
+| 11 | Orchard closing scene (display title not yet specified) | Match 5-4's opening watermill orchard with modern-day tourists; they gradually disappear as the protagonist walks right; at the far-right edge the protagonist is alone and 5-3 ends. |
 
 ## 5. Detailed scene requirements
 
@@ -291,20 +296,52 @@ The user specified the order and presentation, but not whether the church sequen
 
 ### 5.10 Sky Tower · All the roads
 
-**Reported blocker:** The protagonist can move forward only a small distance before becoming unable to move and unable to reach the following content.
+**Reference:** The exterior night view visible through the windows in [view-tower-v1.png](../art/nz-scenic-journey/production/masters/view-tower-v1.png).
 
-**First implementation priority:**
+**Progression baseline:** The earlier apparent movement stall was traced to the fixed background and following-camera combination. The initial repair and downstream checks are recorded separately in the [repair evidence](evidence/2026-10-02-sky-tower-progression/README.md). Preserve visible movement and reachable exits while implementing the new design below. The repair's automated checks and installation do not establish acceptance of this new performance.
 
-1. Reproduce the stall using the normal integrated application and a valid Sky Tower entry or continuation.
-2. Find and fix its actual cause. Check input ownership, interaction approach/finish states, support/collision, movement locks, camera/world position consistency, and transition eligibility. These are investigation areas, not an asserted diagnosis.
-3. Verify movement after entry, after any interaction, and after pause/resume or checkpoint restoration. The character must not remain locked in a completed or unreachable interaction.
-4. Traverse the rest of the Sky Tower route, the green-hill departure, the 5-3 completion boundary, and the handoff to 5-4. Check subsequent playable progression for the same inability to move or advance; record any additional blocker with its exact scene and trigger.
-5. Retest the earlier user-reported Waipoua and Auckland stalls as part of the progression audit. A successful checkpoint skip does not establish that either bug has been fixed.
-6. Deliver the fix for the user's physical-device test **before specifying or applying further Sky Tower-specific visual/interaction redesign**. The user will decide additional optimisation after testing.
+**Required composition and sequence:**
 
-Global no-jump, shared-control, and animation requirements still apply to the stage. They do not authorise inventing a new tower performance or replacing its composition before the requested test feedback.
+1. Remove the astronomical telescope and the bench from this scene, including their existing interaction hotspots. Do not leave invisible triggers or obsolete prompts at those positions.
+2. Keep the observation-deck setting and the approved formal protagonist outfit. After a short walk, the player reaches **the centre of the scene**.
+3. Place **one interaction location at the centre**. Pressing the shared Interact button begins the authored viewing sequence; merely walking past must not silently start it.
+4. Move the camera **outside the window**, shifting the focus from the interior and protagonist to the exterior night landscape. Make this a coherent camera transition from the existing view.
+5. Create a dedicated exterior night-view composition that matches the scenery visible through `view-tower-v1.png`: the same city, harbour, distant landforms, landmark relationships, night lighting, colours, and gouache treatment. It must feel like looking out through that window, not switching to an unrelated city panorama. The outside shot should show the landscape without the interior window frame obstructing it.
+6. Begin outside with **a partial/local view** of that night landscape.
+7. **Pan the camera to the right** across the night view. The scene artwork must support that travel without exposed edges, abrupt jumps, inconsistent landmarks, or a visibly stretched backdrop.
+8. After the rightward pan, **pull back to show the complete night panorama**. Preserve this explicit order: local view first, rightward travel second, full view last. Do not begin with the full panorama or omit the final wide reveal.
+9. Once the full panorama has been presented, automatically play the transition into the new orchard closing scene in Section 5.11. Do not return to an extra tower walk, restore the removed telescope/bench interactions, or ask for another Interact press.
+10. The viewing performance finishes naturally and cannot be cancelled or skipped. Normal pause/background handling still freezes and restores it coherently. This is an automatic departure sequence, so it does not offer an in-place repeat before leaving.
 
-The previous manual change of the phone's continuation to the tower was a testing workaround. It is not a traversal test, a game fix, or evidence that the Auckland-to-tower transition works.
+**Flow:** Tower arrival → brief walk to the centre → Interact → camera moves outside → local night view → rightward pan → complete night panorama → automatic transition to the orchard closing scene.
+
+**Acceptance:** No telescope, bench, or old hotspot remains; the central Interact trigger is reachable; the exterior art matches the view through the approved windows; the three exterior shots occur in the specified order; and the sequence transitions exactly once without locking movement or completing 5-3 early. Camera travel distance, shot duration, and transition motif remain tuning choices.
+
+### 5.11 Orchard closing scene — modern visitors disappear
+
+**Reference:** The scene encountered immediately on entering **5-4 · Beyond the Round Door**, **The watermill orchard**. See the [5-4 guide](SWAYBOUND_CHAPTER_5_LEVEL_4_GUIDE.md) and the existing [daytime village master](../art/round-door-journey/production/masters/meadow-village-day-v2.png). This scene remains part of **5-3** until its final exit; it does not start or complete the playable 5-4 course on the player's behalf.
+
+**Replacement and artwork:**
+
+1. Delete the current **`view-hills-v1.png` production artwork** and remove the old hillside overlay/ending and its associated interaction behaviour when implementing this replacement. Update runtime references, exports, and production-gallery entries so the retired image is no longer used. Preserve approved scene and multi-scene concept references; they are not part of this deletion.
+2. Generate a new scene that matches the environment and visual composition at the **opening of the current 5-4**, while adding **several tourists in modern clothing**. Keep the same Chapter 5 gouache style and a recognisable connection to The watermill orchard, rather than substituting another generic hill landscape.
+3. Reuse suitable scenery from The watermill orchard where useful, including its landscape, orchard, buildings, watermill, and decorative fittings. Reuse the visual assets without importing the playable obstacle course or its mechanism state.
+4. Stage the modern visitors at appropriate sizes and with credible ground contact. Keep them visually separate from the protagonist so their progressive disappearance can be authored cleanly. They are scenic characters, not blocking colliders or interaction targets.
+5. Prepare the clean underlying environment and independently removable tourist layers, or equivalent registered artwork states, so visitors can disappear without leaving erased patches, silhouettes, or changes in the scenery. This is a production safeguard for the requested effect, not a new story event.
+
+**Required movement and ending:**
+
+1. Enter this scene directly after Sky Tower's completed panorama and transition, with the modern-day tourists initially visible.
+2. Let the player **walk the protagonist forward/right** along a short, continuous, safe path. Keep movement perceptible and supported throughout the scene.
+3. As the protagonist advances, the tourists **gradually disappear**. Tie this progression to the protagonist's forward travel, so it tells the story during the walk instead of removing everyone at arrival or waiting for an unrelated timer.
+4. By the time the protagonist reaches **the far-right edge of the screen**, every tourist has disappeared and **only the protagonist remains**. The disappearance must be visibly staged across the approach; ordinary camera scrolling that merely moves a still-populated crowd off-screen is not a substitute for the requested effect.
+5. Reaching that rightmost endpoint alone **ends 5-3** through the normal completion flow, with one completion event and the normal 5-4 unlock/handoff. Do not end 5-3 when the panorama finishes, when this scene loads, or while tourists remain visible.
+6. This closing scene has **no scenic interaction requirement, traps, hazards, puzzles, or mechanisms**. Do not carry over the deleted hill interaction or require Interact at the final edge. In particular, do not import the 5-4 sluice/float puzzle, delivery-barrel/cart encounters, or gaps requiring jumping. The global no-jump rule still applies.
+7. The actual 5-4 opening remains its existing playable stage. Sharing scenery does not change its maps, obstacles, gifts, completion record, or save identity.
+
+**Flow:** Tower transition → familiar watermill-orchard setting with modern tourists → short rightward walk as visitors progressively disappear → far-right endpoint with the protagonist alone → 5-3 completion → normal access to 5-4.
+
+**Acceptance:** The replacement clearly matches 5-4's opening; modern tourists are present at arrival, disappear progressively during forward travel, and are all absent before the endpoint completes the level. Only the protagonist remains as a visible character in that final shot. No retired hill artwork, old hill hotspot, trap, or gameplay mechanism is active. The closing scene's displayed title, visitor count, disappearance treatment, and exact distances are not yet specified.
 
 ## 6. Production deliverables
 
@@ -324,9 +361,11 @@ The previous manual change of the phone's continuation to the tower was a testin
 | Milford pier and boat staging | A separate new timber pier without barnacles; retained bench; visible moored boat; correct waterline and small-boat/large-mountain framing. |
 | Tekapo sky sequences | Registered painted meteor background frames and an authored aurora background animation, with telescope-first/church-second staging. |
 | Auckland base and show | Firework-free derivative of the accepted street background; lower-tower countdown from 10 through 1; registered painted fireworks frames preserving the platform and people. |
-| Sky Tower repair | A verified movement/progression fix first; further scene-specific art remains pending the user's test feedback. |
+| Sky Tower panorama | Remove the telescope and bench; retain one central interaction; create exterior night art matching `view-tower-v1.png` and the camera sequence from local view through rightward pan to full panorama, then transition automatically. |
+| Orchard closing scene | New composition matching the opening of 5-4 with modern tourists, a clean environment and removable visitor layers/states; progressive disappearance during a short walk; solitary far-right completion. Reuse suitable orchard scenery without its traps or mechanisms. |
+| Retired hill-ending assets | Remove `view-hills-v1.png` from production use and remove its old overlay/interaction references. Preserve approved concept collections and update affected manifests, exports, and gallery records. |
 
-For multi-frame background production, keep the static composition locked between frames. New frames must not introduce landmark drift, changing perspective, disappearing people, texture flicker, or unintended rescaling. Derive variants from the accepted master/reference rather than treating each frame as a new composition.
+For multi-frame background production, keep the static composition locked between frames. New frames must not introduce landmark drift, changing perspective, unintended disappearing people, texture flicker, or unintended rescaling. The orchard tourists' explicitly authored disappearance is an intentional exception; its scenery must remain stable. Sky Tower's deliberate pan and pullback must preserve a coherent landscape. Derive variants from the accepted master/reference rather than treating each frame as a new composition.
 
 Keep source masters, prompts, references, revision identifiers, and export metadata. Preserve approved concepts. Confirm representative motion and framing on a phone before generating a large batch. Frame counts, image sizes, atlas layout, decode strategy, and texture-memory limits are engineering choices to be measured, not user-specified numbers.
 
@@ -349,21 +388,22 @@ The following are implementation safeguards derived from the requested design, r
 - Preserve the established opaque themed transition contract: keep the outgoing scene until the cover is complete and the next scene is ready, then commit the change once. Shorter routes require earlier asset preparation; do not hide slow loading by extending walking distance.
 - Save stable sequence boundaries and coherent support positions. Do not restore a half-boarded character, a missing surfboard, a floating boat, or a permanently locked performance.
 - Reconcile existing scenic checkpoints with shortened/repositioned routes. Provide a validated mapping or an explicit safe recovery within the same intended scene; preserve unrelated progress and explain any invalidated scenic continuation.
+- Replace the old tower/hill-tail continuation boundary with validated restoration for the tower panorama and the separate orchard closing scene. Restoring a late orchard checkpoint must produce the corresponding tourist visibility state; it must not repopulate the final shot or trigger completion while visitors remain. Define how backtracking affects disappearance consistently during implementation; do not let input reversal bypass the final solitary endpoint.
 - Keep all previous 5-4 clears, access rights, and valid continuations attached to `round-door-journey`. Do not mark 5-3 complete merely to bypass a blocker.
-- Completing an intermediate performance or leaving an intermediate scene is not completion of the whole stage. Keep one final 5-3 completion event at the intended final exit.
+- Completing an intermediate performance or leaving an intermediate scene is not completion of the whole stage. Sky Tower's full panorama triggers only the orchard transition. Keep one final 5-3 completion event at the orchard's far-right endpoint, after all tourists have disappeared.
 
 Use the existing shared movement, input, audio, asset, and persistence foundations described in the original guide and [Chapter 5 reuse report](SWAYBOUND_CHAPTER_5_REUSE_REPORT.md). Scene-specific camera and animation changes do not require a new physics engine or changes to ordinary stages' jump controls.
 
 ## 8. Implementation order and review gates
 
-This section describes the next implementation sequence. Writing this document does not complete any of these steps.
+This section describes the remaining implementation sequence, using the separately delivered movement repair as its baseline. Documenting the new design does not implement or verify it.
 
-1. **Restore progression first.** Fix the Sky Tower movement blocker; check later progression and the earlier forest/Auckland reports. Verify with focused regression tests and the integrated iPhone build. Let the user test before further Sky Tower-specific polish.
+1. **Retain the progression repair as a baseline.** The initial Sky Tower repair has been checked and delivered separately. Preserve its input-to-visible-movement and continuation guarantees while applying the newly supplied tower and orchard design. Earlier Waipoua/Auckland reports and downstream progression remain regression targets.
 2. **Establish the shared interaction and pacing revision.** Replace Jump with Interact, remove the extra buttons and skip path, implement repeatable applicable moments, and shorten scene routes while retaining the exceptions in Section 5.
 3. **Validate representative motion and framing.** Produce a representative improved walking cycle, resolve support/scale anchors, and prove that the revised background composition works at phone aspect ratios before multiplying assets.
-4. **Implement regional batches.** Complete Waipoua/Te Paki; Abel Tasman/Rotorua; Napier/Queenstown; Milford/Tekapo; Auckland. Each batch must include its full entry, interaction, departure, transition, and safe restoration behaviour.
-5. **Verify the continuous journey.** Traverse the revised route from a normal start and from existing/new continuations; verify 5-3 completion and the 5-4 handoff; install for the user's full test.
-6. **Apply further Sky Tower polish only after feedback.** Keep that follow-up separate from the initial blocker repair.
+4. **Implement regional batches.** Complete Waipoua/Te Paki; Abel Tasman/Rotorua; Napier/Queenstown; Milford/Tekapo; Auckland; then Sky Tower and the orchard closing scene. Each batch must include its full entry, interaction where applicable, departure, transition, and safe restoration behaviour. Keep the tower/orchard redesign separate from the earlier movement-fix commit.
+5. **Verify the continuous journey.** Traverse all eleven presentation scenes from a normal start and from existing/new continuations; verify the tower panorama-to-orchard transition, solitary orchard endpoint, 5-3 completion and the 5-4 handoff; install for the user's full test.
+6. **Tune from the user's device feedback.** The tower and orchard design is now specified; their actual visual, pacing, and interaction acceptance remains a later device-review step, like the other revised scenes.
 
 Make local commits when a meaningful stage is complete and has passed its relevant checks. Keep useful rollback points without committing every small edit or forcing all work into two oversized commits. The standing restrictions remain: **do not push to main, open a pull request, or merge**. This document does not authorise publishing the work.
 
@@ -373,7 +413,7 @@ All items below are **pending implementation and verification** for this refinem
 
 | ID | Acceptance scenario |
 | --- | --- |
-| G01 | Each normal walking scene reaches its main interaction after a brief approach and its exit shortly afterwards; there is no padding to preserve the earlier total-duration target. |
+| G01 | Each walking scene with an interaction reaches it after a brief approach and its exit shortly afterwards; the interaction-free orchard uses a short closing walk; no scene adds padding to preserve the earlier total-duration target. |
 | G02 | The former Jump position contains the only Interact control; no separate interaction/exit-interaction buttons remain; no input path produces a player jump in 5-3. |
 | G03 | A running performance cannot be skipped/cancelled; repeated button presses cannot overlap or queue unintended actions; normal pause/resume preserves its state. |
 | G04 | Applicable completed interactions can be played again; explicitly automatic terminal scenes leave promptly instead of offering an extra replay/exit step. |
@@ -392,14 +432,21 @@ All items below are **pending implementation and verification** for this refinem
 | T02 | The church shot pulls back for the aurora background animation and transitions immediately after its natural end. |
 | A01 | The displayed name is Auckland · The sky city; the firework-free base retains the source platform, people, and overall composition. |
 | A02 | Interact triggers lower-tower-screen digits 10 through 1, then composition-consistent painted fireworks frames, then the automatic tower-interior transition. |
-| S01 | Sky Tower entry, movement, interactions, pause/resume, continuation, green-hill exit, stage completion, and later progression have no unresolved movement lock. |
-| S02 | The user tests the initial Sky Tower repair before additional scene-specific redesign is treated as settled. |
+| S01 | Sky Tower entry, central interaction, pause/resume, continuation, panorama-to-orchard transition, final orchard exit, stage completion, and later progression have no unresolved movement lock. |
+| S02 | The initial repair evidence remains distinct from device acceptance of the newly specified tower panorama and orchard ending. |
+| S03 | Sky Tower contains no telescope, bench, or associated old hotspot; a short walk reaches one central Interact trigger. |
+| S04 | The camera moves outside to night art matching the approved window view, shows a local view, pans right, then reveals the complete panorama in that order. |
+| S05 | The full night panorama triggers the orchard transition automatically and exactly once, without an extra walk/button, a return to the old hill overlay, or premature 5-3 completion. |
+| O01 | The orchard closing scene matches the opening of 5-4 and adds modern-day tourists; reused scenery introduces no traps, puzzles, mechanisms, or required jump. |
+| O02 | Tourists are visible at arrival and progressively disappear as the protagonist walks forward; at the far-right edge all are gone and only the protagonist remains. |
+| O03 | The solitary far-right endpoint completes 5-3 exactly once without an interaction; the normal 5-4 handoff and its existing progress remain intact. |
+| O04 | `view-hills-v1.png` and its obsolete ending/interaction are retired from production use; references and gallery entries are updated while approved concepts remain preserved. |
 | X01 | All transitions survive delayed loading and lifecycle interruption; outgoing inputs cannot leak into the next scene; progress is committed only once. |
 | X02 | Existing and new saves recover safely on shortened routes; unrelated campaign progress and 5-4 identity/access remain intact. |
 
 ### 9.1 Future implementation checks
 
-Use targeted unit/widget tests for the revised state and input rules, especially natural performance completion, repeated interaction, endpoint actions, tilt ownership, and recovery. Add regression cases that reproduce actual movement locks. Existing tests that only teleport directly to exits are not sufficient evidence for the complete input-to-transition journey.
+Use targeted unit/widget tests for the revised state and input rules, especially natural performance completion, repeated interaction, endpoint actions, tilt ownership, and recovery. Cover the tower's ordered camera sequence and automatic orchard entry, travel-linked tourist disappearance, pause/restore and reversal, and completion only at the empty far-right endpoint. Add regression cases that reproduce actual movement locks. Existing tests that only teleport directly to exits are not sufficient evidence for the complete input-to-transition journey.
 
 From the repository root, relevant existing validation entry points include:
 
@@ -412,10 +459,10 @@ git diff --check
 
 Run affected shared-runtime and asset-export checks when those areas change. Before device delivery, build the integrated `lib/main.dart` target and verify installation/launch. Record the exact commands, commit, device, results, and any unrun checks in the implementation evidence.
 
-For visual acceptance, capture the representative entry, interaction, and exit of each revised scene, plus motion recordings for walking, surfing, the duet/dance, rowing, meteors, aurora, and fireworks. Measure background-frame loading and memory on the phone. Automated tests, successful installation, and the user's full playtest are separate evidence categories.
+For visual acceptance, capture the representative entry, interaction where applicable, and exit of each revised scene, plus motion recordings for walking, surfing, the duet/dance, rowing, meteors, aurora, fireworks, the tower's exterior pan/full-view reveal, and the orchard tourists' disappearance. Compare the exterior panorama against the night scenery in `view-tower-v1.png` and the orchard against the actual 5-4 opening. Measure background-frame loading and memory on the phone. Automated tests, successful installation, and the user's full playtest are separate evidence categories.
 
 ### 9.2 Details deliberately left open
 
-The user has not specified exact approach/exit distances, per-scene durations, walk-cycle frame counts, cinematic frame rates, tilt thresholds, camera coordinates, countdown cadence, duet length, or fireworks/aurora durations. These are tuning decisions, not missing permission to document the design. Also settle the church-sequence trigger and the repeat boundary of the full surfing sequence without contradicting the explicit sequence requirements above.
+The user has not specified exact approach/exit distances, per-scene durations, walk-cycle frame counts, cinematic frame rates, tilt thresholds, camera coordinates, countdown cadence, duet length, or fireworks/aurora durations. For the new ending, the tower-pan speed and extent, wide-view hold time, transition motif, orchard scene title, number and clothing details of tourists, disappearance treatment, and backtracking policy also remain open. These are tuning decisions, not missing permission to document the design. Also settle the church-sequence trigger and the repeat boundary of the full surfing sequence without contradicting the explicit sequence requirements above.
 
-Do not use these open values to change the required scene order, reintroduce jumping or skip controls, add long travel, remove requested art, or postpone the Sky Tower progression fix behind visual production.
+Do not use these open values to change the required scene order, reintroduce jumping or skip controls, add long travel, remove requested art, or regress the repaired Sky Tower progression while producing the new visuals.
