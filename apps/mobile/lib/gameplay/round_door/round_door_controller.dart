@@ -101,9 +101,11 @@ class RoundDoorController extends ChangeNotifier {
     'painted-fluids-v1',
     if (run.section.zone == 'feast') ...{
       'feast-cottage-v1',
+      'feast-table-v3',
       'hero-brush-raise-v2',
     },
     'flame-frames-v1',
+    if (run.section.zone == 'ash') 'updraft-wind-v2',
     if (['village', 'threshold', 'feast'].contains(run.section.zone)) ...{
       'hero-bare-v1',
       'hero-gifts-v1',

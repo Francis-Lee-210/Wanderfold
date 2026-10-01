@@ -1,0 +1,144 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:journalocracy_mobile/levels/level_document_v2.dart';
+import 'package:journalocracy_mobile/levels/level_document_v1.dart';
+import 'package:journalocracy_mobile/levels/component_catalogue.dart';
+import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
+import 'package:journalocracy_mobile/gameplay/movement/solid_collision_world.dart';
+import 'package:journalocracy_mobile/gameplay/world/level_simulation.dart';
+import 'package:journalocracy_mobile/gameplay/round_door/round_door_encounters.dart';
+
+import 'route_test.dart' show loadStage;
+
+void main() {
+  test(
+    'long official maps cannot opt public or another official parser in',
+    () async {
+      final stage = await loadStage();
+      final data = stage.sections
+          .firstWhere((s) => s.zone == 'companions')
+          .document
+          .toJson();
+      expect(LevelDocumentV2.officialRoundDoorRegion(data).width, 176);
+      expect(
+        () => LevelDocumentV2.parse(data),
+        throwsA(isA<LevelFormatException>()),
+      );
+      expect(
+        () => LevelDocumentV2.officialGlowwormRegion(data),
+        throwsA(isA<LevelFormatException>()),
+      );
+      for (final invalid in [
+        {...data, 'officialRegion': true},
+        {...data, 'assetPackId': 'glowworm-gouache-v1'},
+        {
+          ...data,
+          'dimensions': {...data['dimensions']! as Map, 'width': 513},
+        },
+        {
+          ...data,
+          'dimensions': {...data['dimensions']! as Map, 'height': 49},
+        },
+      ]) {
+        expect(
+          () => LevelDocumentV2.officialRoundDoorRegion(invalid),
+          throwsA(isA<LevelFormatException>()),
+        );
+      }
+    },
+  );
+
+  test(
+    'all four long orchard refuges are jumpable and safe for a delivery cycle',
+    () async {
+      final s = (await loadStage()).sections.first;
+      for (final tile in [33, 43, 63, 76]) {
+        final w = LevelSimulation.fromV2(s.document)
+          ..placeAtSafeSupport(x: tile * 32 - 35, feet: 480);
+        w.step(PlayerInputFrame.idle);
+        for (var i = 0; i < 120; i++) {
+          w.step(
+            PlayerInputFrame(
+              horizontal: i < 48 ? 1 : 0,
+              jumpPressed: i == 0,
+              jumpHeld: true,
+            ),
+          );
+        }
+        expect(w.player.grounded, true);
+        expect(w.player.y + 14, 416, reason: 'refuge $tile');
+        final encounters = RoundDoorEncounters(s.course);
+        for (var i = 0; i < 1120; i++) {
+          encounters.step();
+          w.step(PlayerInputFrame.idle, encounterHazards: encounters.hazards);
+        }
+        expect(w.deaths, 0, reason: 'refuge $tile');
+        expect(w.player.y + 14, 416);
+      }
+    },
+  );
+
+  for (final zone in ['causeway', 'companions']) {
+    test(
+      '$zone has consecutive independently cracking stones; running beats collapse',
+      () async {
+        final s = (await loadStage()).sections.firstWhere(
+          (s) => s.zone == zone,
+        );
+        final rocks = s.document.entities
+            .where((e) => e.kind == ComponentKind.crumblingLedge)
+            .toList();
+        expect(rocks.length, inInclusiveRange(3, 4));
+        for (var i = 1; i < rocks.length; i++) {
+          expect(rocks[i].x, rocks[i - 1].x + rocks[i - 1].width);
+        }
+        final first = rocks.first, last = rocks.last;
+        final w = LevelSimulation.fromV2(s.document)
+          ..placeAtSafeSupport(x: first.x * 32 - 40, feet: 480);
+        for (
+          var i = 0;
+          i < 300 && w.player.x < (last.x + last.width) * 32 - 22;
+          i++
+        ) {
+          w.step(const PlayerInputFrame(horizontal: 1));
+        }
+        expect(w.deaths, 0);
+        expect(w.player.y + 14, 480);
+        expect(w.player.x, greaterThan(last.x * 32));
+        expect(w.cavern!.collapsed(first), true);
+        expect(w.cavern!.collapsed(last), false);
+        final idle = LevelSimulation.fromV2(s.document)
+          ..placeAtSafeSupport(x: first.x * 32 + 32, feet: 480);
+        for (var i = 0; i < 100; i++) {
+          idle.step(PlayerInputFrame.idle);
+        }
+        expect(idle.cavern!.collapsed(first), true);
+        expect(idle.player.y + 14, greaterThan(480));
+      },
+    );
+  }
+
+  test(
+    'irregular lava stays below its ceiling and contacts every flooded stance',
+    () async {
+      final s = (await loadStage()).sections.firstWhere(
+        (s) => s.zone == 'causeway',
+      );
+      final e = RoundDoorEncounters(s.course);
+      final w = LevelSimulation.fromV2(s.document)
+        ..placeAtSafeSupport(x: 2450, feet: 416);
+      e.prepareTide(w);
+      e.ticks = 500;
+      final surface = e.tideSurface;
+      expect(surface.map((b) => b.top).toSet().length, greaterThan(3));
+      expect(surface.every((b) => b.top >= e.tideBounds!.top), true);
+      for (var x = e.tideBounds!.left; x < e.tideBounds!.right - 20; x++) {
+        final body = Aabb(left: x, right: x + 20, top: 388, bottom: 416);
+        expect(
+          surface.any((b) => b.overlaps(body)),
+          true,
+          reason: 'flooded x=$x',
+        );
+      }
+    },
+  );
+}

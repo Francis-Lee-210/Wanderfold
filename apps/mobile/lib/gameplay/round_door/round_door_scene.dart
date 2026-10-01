@@ -377,27 +377,33 @@ class RoundDoorScene extends CustomPainter {
   void _volcanicCourse(Canvas c) {
     for (final thermal in run.section.course.thermals) {
       final width = thermal.right - thermal.left;
-      c.drawOval(
-        Rect.fromLTWH(thermal.left, 476, width, 8),
-        Paint()..color = const Color(0x99e4c99b),
-      );
-      for (var i = 0; i < 14; i++) {
-        final u = reducedMotion ? i / 14 : (time * .34 + i / 14) % 1;
-        final x = thermal.left + 12 + (i * 41) % (width - 24);
-        final y = 476 - u * (476 - thermal.top);
-        final curve = Path()
-          ..moveTo(x, y + 24)
-          ..quadraticBezierTo(x - 8, y + 12, x + 1, y);
-        c.drawPath(
-          curve,
-          Paint()
-            ..color = Color.fromRGBO(238, 216, 170, .48 * (1 - u))
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 2.8
-            ..strokeCap = StrokeCap.round,
+      // Independent, open brush swashes rise like air rather than a smoke plume.
+      // Deterministic spacing needs no particle objects or extra animation ticker.
+      for (var i = 0; i < 9; i++) {
+        final phase = ((reducedMotion ? 0 : time * .32) + i * .618) % 1;
+        final name = 'wind-particle-${i % 4}', source = assets.source(name);
+        final height = 40.0 + (i % 3) * 10;
+        final particleWidth = height * source.width / source.height;
+        final x =
+            thermal.left +
+            10 +
+            ((i * .381) % 1) * (width - 20) +
+            math.sin(phase * math.pi * 2 + i) * 5;
+        final y = 480 - phase * (480 - thermal.top);
+        final opacity = math.sin(phase * math.pi) * .85;
+        sprite(
+          c,
+          name,
+          Rect.fromLTWH(
+            x - particleWidth / 2,
+            y - height,
+            particleWidth,
+            height,
+          ),
+          opacity: opacity,
         );
       }
-      _label(c, 'HOLD JUMP · RISING ASH', Offset(thermal.left - 10, 410));
+      _label(c, 'HOLD JUMP · RISING WIND', Offset(thermal.left - 10, 410));
     }
     final pressure = run.section.course.pressure;
     if (pressure != null) {
@@ -448,7 +454,18 @@ class RoundDoorScene extends CustomPainter {
     final lava = run.encounters.tideBounds;
     if (lava != null) {
       final rect = Rect.fromLTRB(lava.left, lava.top, lava.right, lava.bottom);
+      final edge = Path()..moveTo(lava.left, lava.bottom);
+      for (final surface in run.encounters.tideSurface) {
+        edge.lineTo(surface.left, surface.top);
+        edge.lineTo(surface.right, surface.top);
+      }
+      edge
+        ..lineTo(lava.right, lava.bottom)
+        ..close();
+      c.save();
+      c.clipPath(edge);
       _fluid(c, 'lava-face', rect);
+      c.restore();
       _label(
         c,
         run.encounters.tideWarning
@@ -458,15 +475,6 @@ class RoundDoorScene extends CustomPainter {
             : 'LOW TIDE · CROSS ALL THREE',
         Offset(lava.left - 100, 371),
       );
-      if (run.encounters.tideWarning) {
-        for (var i = 0; i < 9; i++) {
-          c.drawCircle(
-            Offset(lava.left + 20 + i * 57, lava.top - 5),
-            3,
-            Paint()..color = const Color(0xfff5b35a),
-          );
-        }
-      }
     }
   }
 
@@ -727,7 +735,7 @@ class RoundDoorScene extends CustomPainter {
             : bridge.active
             ? 'GROUND FIRE · CROSS TOGETHER'
             : 'FIRE HOLDS · LOWER BRIDGE',
-        const Offset(3020, 314),
+        Offset(run.rescue!.course.fireShelf.left - 20, 314),
       );
     }
     for (var i = 0; i < course.echoes.length; i++) {
@@ -946,7 +954,14 @@ class RoundDoorScene extends CustomPainter {
     if (run.cinematic && t >= 5 && t < 17) {
       actor(c, t < 11 ? 'plate' : 'toast', 461, 490, 46);
     }
-    sprite(c, 'table', const Rect.fromLTWH(482, 430, 194, 60));
+    final table = assets.source('table');
+    const tableWidth = 210.0, tableFeet = 490.0;
+    final tableHeight = tableWidth * table.height / table.width;
+    sprite(
+      c,
+      'table',
+      Rect.fromLTWH(474, tableFeet - tableHeight, tableWidth, tableHeight),
+    );
     // Walking/receiving figures stand on the near side of the table.
     if (!run.cinematic) return;
     if (t < 5) {

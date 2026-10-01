@@ -48,8 +48,8 @@ export function validateLevelV2(value: unknown, mode: ValidationMode = 'draft'):
 }
 
 // Explicit trusted caller, never selected from a submitted document's fields.
-function validateWithLimits(value: unknown, mode: ValidationMode, officialGlowworm = false): readonly ValidationIssue[] {
-  const limits = officialGlowworm ? { ...V2_LIMITS, maxWidth: 512, maxHeight: 48, entities: 128, bytes: 786432 } : V2_LIMITS;
+function validateWithLimits(value: unknown, mode: ValidationMode, officialAssetPack?: 'glowworm-gouache-v1' | 'round-door-gouache-v1'): readonly ValidationIssue[] {
+  const limits = officialAssetPack ? { ...V2_LIMITS, maxWidth: 512, maxHeight: 48, entities: 128, bytes: 786432 } : V2_LIMITS;
   const issues: ValidationIssue[] = [];
   const issue = (path: string, code: string, message: string) => issues.push({ path, code, message });
   const exact = (value: Record<string, unknown>, keys: readonly string[], path: string) => {
@@ -57,7 +57,7 @@ function validateWithLimits(value: unknown, mode: ValidationMode, officialGlowwo
     for (const key of keys) if (!Object.hasOwn(value, key)) issue(`${path}.${key}`, 'REQUIRED', 'Required field');
   };
   if (!record(value)) return [{ path: '$', code: 'TYPE', message: 'Expected level object' }];
-  if (officialGlowworm && value.assetPackId !== 'glowworm-gouache-v1') return [{ path: '$.assetPackId', code: 'ASSET_PACK', message: 'Official Glowworm region required' }];
+  if (officialAssetPack && value.assetPackId !== officialAssetPack) return [{ path: '$.assetPackId', code: 'ASSET_PACK', message: 'Matching official region asset pack required' }];
   try {
     if (new TextEncoder().encode(canonicalJson(value)).length > limits.bytes) return [{ path: '$', code: 'DOCUMENT_SIZE', message: `Maximum ${limits.bytes} UTF-8 bytes` }];
   } catch {
@@ -263,7 +263,14 @@ export function parseLevelV2(value: unknown, mode: ValidationMode = 'draft'): Le
 
 /** Offline stage authoring only; public snapshots retain ordinary V2 limits. */
 export function parseOfficialGlowwormRegion(value: unknown): LevelDocumentV2 {
-  const issues = validateWithLimits(value, 'playable', true);
+  const issues = validateWithLimits(value, 'playable', 'glowworm-gouache-v1');
+  if (issues.length) throw new LevelValidationError(issues);
+  return structuredClone(value) as LevelDocumentV2;
+}
+
+/** Offline 5-3 authoring only. Public/editor callers still use parseLevelV2. */
+export function parseOfficialRoundDoorRegion(value: unknown): LevelDocumentV2 {
+  const issues = validateWithLimits(value, 'playable', 'round-door-gouache-v1');
   if (issues.length) throw new LevelValidationError(issues);
   return structuredClone(value) as LevelDocumentV2;
 }

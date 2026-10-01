@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import '../../levels/round_door_course.dart';
 import '../movement/solid_collision_world.dart';
 import '../world/level_simulation.dart';
@@ -89,6 +91,27 @@ class RoundDoorEncounters {
           );
   }
 
+  /// Painted and damaging surfaces share these shallow irregular crests.
+  /// A crest every 24 units makes a flooded 20-unit-wide body unsafe anywhere.
+  List<Aabb> get tideSurface {
+    final b = tideBounds;
+    if (b == null) return const [];
+    return [
+      for (var x = b.left, i = 0; x < b.right; x += 3, i++)
+        Aabb(
+          left: x,
+          right: math.min(x + 3, b.right),
+          top:
+              b.top +
+              (i % 8 < 2
+                  ? 0
+                  : (7 + 3 * math.sin(ticks / 100 + (i ~/ 8) * 1.7)) *
+                        math.pow(math.sin((i % 8 - 1) / 7 * math.pi), 2)),
+          bottom: b.bottom,
+        ),
+    ];
+  }
+
   List<DeliveryView> get deliveries {
     if (ticks < 180) return const [];
     return [for (final r in course.deliveries) _delivery(r)];
@@ -112,6 +135,6 @@ class RoundDoorEncounters {
 
   Iterable<Aabb> get hazards => [
     ...deliveries.map((d) => d.bounds),
-    ?tideBounds,
+    ...tideSurface,
   ];
 }

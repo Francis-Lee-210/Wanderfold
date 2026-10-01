@@ -77,7 +77,7 @@ class SignalLink {
 }
 
 class LevelDocumentV2 {
-  LevelDocumentV2._(this._json, {this.officialRegion = false}) {
+  LevelDocumentV2._(this._json, [this._officialAssetPack]) {
     final dimensions = _json['dimensions']! as Map;
     width = dimensions['width'] as int;
     height = dimensions['height'] as int;
@@ -115,9 +115,13 @@ class LevelDocumentV2 {
     );
   }
   final Map<String, Object?> _json;
-  final bool officialRegion;
-  List<LevelIssue> validateForSimulation() =>
-      _validateLevelV2(_json, playable: true, officialGlowworm: officialRegion);
+  final String? _officialAssetPack;
+  bool get officialRegion => _officialAssetPack != null;
+  List<LevelIssue> validateForSimulation() => _validateLevelV2(
+    _json,
+    playable: true,
+    officialAssetPack: _officialAssetPack,
+  );
   late final int width;
   late final int height;
   late final List<TerrainKind> terrain;
@@ -140,18 +144,25 @@ class LevelDocumentV2 {
   }
 
   /// Trusted offline 5-1 regions only. Public/editor parsing keeps V2 limits.
-  factory LevelDocumentV2.officialGlowwormRegion(Object? value) {
+  factory LevelDocumentV2.officialGlowwormRegion(Object? value) =>
+      LevelDocumentV2._official(value, 'glowworm-gouache-v1');
+
+  /// Explicit offline 5-3 caller; neither a theme nor a JSON flag opts in.
+  factory LevelDocumentV2.officialRoundDoorRegion(Object? value) =>
+      LevelDocumentV2._official(value, 'round-door-gouache-v1');
+
+  factory LevelDocumentV2._official(Object? value, String pack) {
     final issues = _validateLevelV2(
       value,
       playable: true,
-      officialGlowworm: true,
+      officialAssetPack: pack,
     );
     if (issues.isNotEmpty) {
       throw LevelFormatException(List.unmodifiable(issues));
     }
     return LevelDocumentV2._(
       freezeLevelJson(value)! as Map<String, Object?>,
-      officialRegion: true,
+      pack,
     );
   }
   List<LevelEntity> get signalOrder {
@@ -186,10 +197,10 @@ List<LevelIssue> validateLevelV2(Object? value, {bool playable = true}) {
 List<LevelIssue> _validateLevelV2(
   Object? value, {
   bool playable = true,
-  bool officialGlowworm = false,
+  String? officialAssetPack,
 }) {
   final catalogue = ComponentCatalogue.standard;
-  int limit(String key) => officialGlowworm
+  int limit(String key) => officialAssetPack != null
       ? switch (key) {
           'maxWidth' => 512,
           'maxHeight' => 48,
@@ -219,12 +230,12 @@ List<LevelIssue> _validateLevelV2(
   if (value is! Map) {
     return [const LevelIssue(r'$', 'TYPE', 'Expected level object')];
   }
-  if (officialGlowworm && value['assetPackId'] != 'glowworm-gouache-v1') {
+  if (officialAssetPack != null && value['assetPackId'] != officialAssetPack) {
     return [
       const LevelIssue(
         r'$.assetPackId',
         'ASSET_PACK',
-        'Official Glowworm region required',
+        'Matching official region asset pack required',
       ),
     ];
   }

@@ -64,7 +64,7 @@ class RoundDoorStage {
           row['hint'] is! String) {
         throw const FormatException('Invalid round-door region.');
       }
-      final level = LevelDocumentV2.parse(
+      final level = LevelDocumentV2.officialRoundDoorRegion(
         jsonDecode(await read(row['asset'] as String)),
       );
       if (level.contentHash != row['sha256'] ||

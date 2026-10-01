@@ -182,7 +182,10 @@ void main() {
     expect(f.views.every((v) => v.phase == FlamePhase.dormant), true);
     expect(
       stage.sections.every(
-        (s) => s.document.width <= 128 && s.document.height <= 64,
+        (s) =>
+            s.document.officialRegion &&
+            s.document.width <= 512 &&
+            s.document.height <= 48,
       ),
       true,
     );

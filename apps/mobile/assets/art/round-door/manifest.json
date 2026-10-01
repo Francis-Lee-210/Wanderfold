@@ -133,6 +133,18 @@
       "width": 1024,
       "height": 1536,
       "sha256": "6227e856a814b043bf5c1794863afee31d3036e5866ecb9374211156bba3d37c"
+    },
+    "updraft-wind-v2": {
+      "file": "updraft-wind-v2.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "a41d8e13bf47e0dcd2a6f07680d4b539c91746b0beb6143c6cdecd47c788e2f0"
+    },
+    "feast-table-v3": {
+      "file": "feast-table-v3.png",
+      "width": 1983,
+      "height": 793,
+      "sha256": "48bd98965c6b9c215c45b474dc4ada2234279e8a414ed921f4950e08b7c131e8"
     }
   },
   "sprites": {
@@ -1010,12 +1022,48 @@
       ]
     },
     "table": {
-      "asset": "portal-feast-v1",
+      "asset": "feast-table-v3",
       "rect": [
-        965,
-        175,
-        560,
-        330
+        45,
+        264,
+        1894,
+        321
+      ]
+    },
+    "wind-particle-0": {
+      "asset": "updraft-wind-v2",
+      "rect": [
+        196,
+        46,
+        263,
+        534
+      ]
+    },
+    "wind-particle-1": {
+      "asset": "updraft-wind-v2",
+      "rect": [
+        818,
+        56,
+        291,
+        533
+      ]
+    },
+    "wind-particle-2": {
+      "asset": "updraft-wind-v2",
+      "rect": [
+        226,
+        670,
+        239,
+        538
+      ]
+    },
+    "wind-particle-3": {
+      "asset": "updraft-wind-v2",
+      "rect": [
+        823,
+        633,
+        277,
+        582
       ]
     },
     "chair": {

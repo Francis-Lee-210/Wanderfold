@@ -90,7 +90,10 @@ void main() {
       expect(c.run.pursuit.diverted, true);
       // A second native onset works even while the earlier diversion is active
       // and the animal has not reached the next opposite-bank source yet.
-      c.run.world.placeAtSafeSupport(x: 1540, feet: 480);
+      c.run.world.placeAtSafeSupport(
+        x: c.run.rescue!.course.echoes[1],
+        feet: 480,
+      );
       for (var i = 0; i < 30; i++) {
         device.time += 50000;
         device.emit(SensorReadingKind.audioFeatures, [.001, 0, 220, 1]);

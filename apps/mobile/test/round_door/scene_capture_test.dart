@@ -38,6 +38,7 @@ void main() {
         ('village', null, 'village'),
         ('village', 1, 'village-water-raised'),
         ('village', 2, 'orchard-deliveries'),
+        ('village', 3, 'delivery-refuges'),
         ('threshold', null, 'start-no-cloak'),
         ('threshold', 20, 'round-door-endpoint'),
         ('threshold', 9.5, 'cloak-magic'),
@@ -54,6 +55,9 @@ void main() {
         ('causeway', 1, 'lava-warning'),
         ('causeway', 2, 'lava-high'),
         ('causeway', null, 'causeway'),
+        ('causeway', 3, 'crumble-group-intact'),
+        ('causeway', 4, 'crumble-group-cracking'),
+        ('causeway', 5, 'crumble-group-fallen'),
         ('companions', 0, 'cooperation'),
         ('companions', 1, 'echo-detour'),
         ('companions', 2, 'pursuit'),
@@ -110,7 +114,7 @@ void main() {
               stopWhen: (r) =>
                   r.rescue!.fireStarted &&
                   r.player.grounded &&
-                  r.player.x > 3070 &&
+                  r.player.x > r.rescue!.course.fireShelf.left + 60 &&
                   r.player.y + 14 < 420,
             );
             if (frame.$2 == 7) {
@@ -146,8 +150,11 @@ void main() {
               }),
             );
           }
-          if (frame.$2 == 2) {
-            r.world.placeAtSafeSupport(x: 1100, feet: 480);
+          if (frame.$2 == 2 || frame.$2 == 3) {
+            r.world.placeAtSafeSupport(
+              x: frame.$2 == 2 ? 1130 : 2100,
+              feet: 416,
+            );
             r.encounters.ticks = 420;
           }
         } else if (frame.$1 == 'ash' && frame.$2 != null && frame.$2! >= 10) {
@@ -176,9 +183,34 @@ void main() {
             }
           }
         } else if (frame.$1 == 'causeway' && frame.$2 != null) {
-          r.world.placeAtSafeSupport(x: 2450, feet: 416);
-          r.encounters.prepareTide(r.world);
-          r.encounters.ticks = frame.$2 == 1 ? 160 : 500;
+          if (frame.$2! >= 3) {
+            r.world.setPaused(false);
+            r.world.placeAtSafeSupport(x: 1975, feet: 480);
+            for (
+              var i = 0;
+              i <
+                  (frame.$2 == 3
+                      ? 1
+                      : frame.$2 == 4
+                      ? 50
+                      : 90);
+              i++
+            ) {
+              r.world.step(PlayerInputFrame.idle);
+            }
+            final rock = r.world.cavern!.of(ComponentKind.crumblingLedge).first;
+            expect(r.world.cavern!.collapsed(rock), frame.$2 == 5);
+            if (frame.$2 == 4) {
+              expect(
+                r.world.cavern!.crackFraction(rock),
+                inExclusiveRange(.3, 1),
+              );
+            }
+          } else {
+            r.world.placeAtSafeSupport(x: 2450, feet: 416);
+            r.encounters.prepareTide(r.world);
+            r.encounters.ticks = frame.$2 == 1 ? 160 : 500;
+          }
         } else if (frame.$1 == 'ash' && frame.$2 != null) {
           r.world.placeAtSafeSupport(x: 560, feet: 480);
           r.world.flames!.ticks = frame.$2 == 0 ? 500 : 570;

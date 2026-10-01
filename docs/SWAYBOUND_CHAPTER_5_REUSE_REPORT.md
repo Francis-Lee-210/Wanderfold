@@ -31,7 +31,7 @@ A future scoped refactor could move the common stage shell and diagnostics into 
 - `FlameMechanics` is an additive common-runtime hazard with deterministic phases, contact bounds and a clear retry interval. Native paper and Web renderers have a fallback so changing a workshop theme cannot hide active fire.
 - `CavePursuit` is an official-stage actor simulation read by its painter; it does not replace player physics or use camera position for defeat.
 - `captureScenicCheckpoint` captures an occupied authored checkpoint without advancing a paused world; the existing checkpoint codec remains authoritative.
-- New maps stay within ordinary V2 dimensions. The special 5-1 large-map allowance is not copied.
+- After R31/R34, the 176-cell rescue map reuses the existing 5-1 bounded official parser implementation through an explicit 5-3 factory and asset-pack check. Ordinary V2 remains 128×64; neither a theme nor a JSON flag widens it. ADR 0005 records this scoped change.
 - Workshop exports include generic materials, traveller and fire. Orren, Brin, Tavi, the cave animal, official background plates and narrative portals stay outside that export. Theme selection creates no actors or hazards.
 - Public/API capability allowlists are unchanged. Editor validity is not publication or device-support authorization.
 

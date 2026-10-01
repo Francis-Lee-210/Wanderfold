@@ -180,3 +180,39 @@ Local implementation rollback point: `4671228` (`fix(round-door): refine sound r
 - `xcrun devicectl --timeout 45 device process launch --device <paired-iPhone> --terminate-existing nz.ac.auckland.cs734.swaybound`: PASS; the installed app launched successfully.
 
 The changed stage content hash rejects older 5-3 preview resumes with a restart notice; the separate preview storage leaves normal campaign records intact. Installation and launch are verified, not a physical playthrough. Please validate short voice/clap sensitivity, left-tilt comfort, first-island timing, rescue margin and the overhead brush/final-door sequence on the phone. Branch remains `feat/66-hobbiton-mordor-journey-stage-5-3`; no push, PR or merge.
+
+## Milestone G: R31–R36 route spacing, upward wind and proportional feast
+
+- Extended the continuous orchard from 72 to 108 cells and the rescue from 128 to 176. Cellar/cart paths now span 680/992 units; four 128–160-unit one-way refuges give room to wait above moving deliveries. Rescue echoes, rockfalls, vents, gaps and the final fire/cranks are spread along the longer route. Echoes remain voice-only, and chase speed remains 208 against player speed 192.
+- Reused the existing bounded official 5-1 validator through an explicit asset-checked 5-3 factory in Dart/TypeScript. Public/editor limits remain 128×64; a submitted flag or theme cannot widen them. Added rejection coverage and preserved the old official entry point. ADR 0005 and the reuse report record the scope change; 5-1/5-2 maps and art are untouched.
+- Four consecutive causeway slabs and three rescue slabs share existing independently timed cavern cracking and six basalt frames, with 650 ms warning each. Running crosses successfully; waiting loses support.
+- Removed floating lava dots. Fine irregular surface strips now drive both the painted clipping edge and damage, with crests capped at the previous high-water line. The crest spacing keeps every flooded 20-unit-wide stance unsafe. First-island activation and arrival-delay crossings remain covered.
+- Replaced the rejected smoke-like updraft with four mint/white gouache wind sprites, animated as nine sparse independent upward particles. Gentle lateral drift and fades use the existing stage clock; reduced motion holds them still. The lift volume/physics is unchanged. The smoke atlas remains archived, excluded from runtime.
+- Remade the feast table at a naturally low, wide ratio, kept source proportions in the painter, and grounded its feet at y=490 with the actors. The tall first replacement was rejected during actual painter review because it obscured the companions; the selected low table leaves their faces and serving/toast poses visible. Generation originals and prompts remain preserved without pixel changes.
+
+Verified commands (Node 24.20.0 / Flutter 3.47.2):
+
+| Command | Actual result |
+| --- | --- |
+| `python3 scripts/round-door/measure-art.py --check` | PASS: 40 preserved generation masters, prompt/reference hashes |
+| `node scripts/round-door/build-art.mjs --check` | PASS: 24 native masters / 106 sprites; 7 Web masters / 38 sprites |
+| `node scripts/round-door/build-level.mjs --check` | PASS: seven regions, two workshop maps and campaign hash |
+| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze` | PASS: no issues |
+| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-spacing-review ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-spacing-review bash scripts/flutter-tool.sh test --no-pub --reporter expanded` | PASS: 924 tests, 1 existing skip; includes 46 round-door checks and 42 real painter frames |
+| `PATH=/Users/rione1/.nvm/versions/node/v24.20.0/bin:$PATH SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run check` | PASS: Web 216, API 8, contracts 51; lint, typecheck, builds and generated checks. Final table export was rechecked afterward. |
+| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/build-desktop-playtest.sh --test` | PASS: 38 runtime checks plus compiled JavaScript smoke, old cavern/Alpine regressions, bounded round-door maps and rejection of the official long map by the public bridge |
+| `git diff --check` | PASS |
+
+Updated hard-coded sensor/fire capture positions for the longer authored route. The first regression run exposed stale coordinates and the former 128-cell assumption; those fixtures now read course metadata. A new parser test initially expected the wrong exception type and now checks `LevelFormatException`. Static-analysis style feedback was corrected. Painter review also caught a paused crumble screenshot fixture; it now advances the real world and asserts partial/complete collapse. The final `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-spacing-review ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-spacing-review bash scripts/flutter-tool.sh test --no-pub test/round_door --reporter expanded` passed all 46 checks and refreshed 42 frames after that fixture correction. No failing check was waived.
+
+`production/review/` contains refreshed 42-frame painter evidence. Manual inspection covered upward wind on dark terrain, irregular lava, both refuge lanes, consecutive crumble phases, the separated fire/crank approach, closing bridge, and the low grounded table. Browser interaction remains unverified after the earlier access denial; no retry or workaround. Synthetic traversal and fake microphone samples do not establish physical microphone sensitivity or handheld tilt feel. Device delivery is recorded separately below. No push, PR or merge.
+
+
+Milestone G delivery checks:
+
+- `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/round-door/build-preview.sh`: PASS; isolated preview rebuilt. Selected maps, manifest, wind and table assets match source bytes.
+- `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/round_door_main.dart`: PASS; signed 313.9 MB Runner.app. The preview entry point retains isolated saves; existing campaign progression is not cleared. Layout hashes change, so old 5-3 in-progress checkpoints do not resume against different terrain.
+- `xcrun devicectl --timeout 60 device install app --device <paired-iPhone> apps/mobile/build/ios/iphoneos/Runner.app`: PASS; installed the new build on the paired iPhone. Bundled maps, manifest and selected wind/table images match repository bytes.
+- `xcrun devicectl --timeout 45 device process launch --device <paired-iPhone> --terminate-existing nz.ac.auckland.cs734.swaybound`: PASS; installed application launched. This confirms process launch, not a complete human playthrough or device frame-time acceptance.
+
+The branch remains `feat/66-hobbiton-mordor-journey-stage-5-3`. No push, PR or merge. The remaining acceptance is the user's actual phone playthrough: wind readability, refuge timing, extended pursuit pacing and the remade feast table.

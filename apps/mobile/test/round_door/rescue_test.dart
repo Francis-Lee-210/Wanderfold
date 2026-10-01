@@ -86,7 +86,7 @@ void main() {
       );
       fire.warnAndBurn(vent.id);
       r.pursuit
-        ..x = 2930
+        ..x = fire.view(vent).bounds.left - 80
         ..seconds = 2
         ..start();
       for (var i = 0; i < 144; i++) {
@@ -96,12 +96,19 @@ void main() {
         expect(r.pursuit.feet, 480);
         fire.step();
       }
-      expect(r.pursuit.x, inInclusiveRange(2848, 2900));
+      expect(r.pursuit.x, inInclusiveRange(vent.x * 32 - 90, vent.x * 32 - 38));
       expect(fire.view(vent).phase, FlamePhase.active);
       expect(fire.hits(fire.view(vent).bounds), true);
-      expect(s.friendFeet(3100), 416);
+      expect(s.friendFeet(s.course.fireShelf.left + 40), 416);
       expect(
-        fire.hits(Aabb(left: 3090, right: 3110, top: 388, bottom: 416)),
+        fire.hits(
+          Aabb(
+            left: s.course.fireShelf.left + 30,
+            right: s.course.fireShelf.left + 50,
+            top: 388,
+            bottom: 416,
+          ),
+        ),
         false,
       );
       for (var i = 0; i < 1260; i++) {

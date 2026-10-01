@@ -150,6 +150,10 @@ for (const section of roundDoorStage.sections) {
   assert.ok(section.asset.startsWith('assets/levels/'))
   const doc = JSON.parse(readFileSync(new URL(section.asset.slice('assets/levels/'.length), levels), 'utf8'))
   const call = create(doc), phases = new Set()
+  if (doc.dimensions.width > 128) {
+    assert.match(call({type:'state'}).error, /dimensions|width|DIMENSIONS/i)
+    continue
+  }
   for (let i = 0; i < 160; i++) {
     const state = call({type:'advance', steps:8})
     assert.equal(state.error, undefined)
@@ -165,4 +169,4 @@ for (const section of roundDoorStage.sections) {
   assert.ok(call({type:'restart'}).flames.every(f => f.phase === 'dormant'))
   call({type:'dispose'})
 }
-console.log('PASS seven bounded round-door maps, compiled fire phases, pause and retry')
+console.log('PASS bounded round-door maps, official-long-region rejection, compiled fire phases, pause and retry')

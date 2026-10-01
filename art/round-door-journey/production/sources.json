@@ -798,5 +798,73 @@
       }
     ],
     "anchorNote": "Fixed hood-to-feet body scale across all poses, independent of raised brush height."
+  },
+  {
+    "id": "feast-table-v2",
+    "file": "feast-table-v2.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-dcebba7e-0437-466f-b4fa-d396bed8e48d.png",
+    "prompt": "prompts/feast-table-v2.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/portal-feast-v1.png"
+    ],
+    "transparent_background": true,
+    "status": "archived",
+    "grid": [
+      1,
+      1
+    ],
+    "rejectionNote": "Painter review found the tall table and large food obscured the short companions; replaced by a naturally low table."
+  },
+  {
+    "id": "rising-ash-v1",
+    "file": "rising-ash-v1.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-6fbf4fa6-f7e6-4715-a81c-f20827c5676b.png",
+    "prompt": "prompts/rising-ash-v1.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/mordor-distance-v1.png"
+    ],
+    "transparent_background": true,
+    "status": "archived",
+    "grid": [
+      2,
+      2
+    ],
+    "rejectionNote": "User rejected the plume as dangerous-looking smoke; superseded by separate harmless upward wind particles."
+  },
+  {
+    "id": "updraft-wind-v2",
+    "file": "updraft-wind-v2.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-8e932977-b877-4b77-b6c2-1eaf7772a44e.png",
+    "prompt": "prompts/updraft-wind-v2.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [],
+    "transparent_background": true,
+    "status": "current",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  {
+    "id": "feast-table-v3",
+    "file": "feast-table-v3.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-44d4deb0-7a9b-4193-8af3-aa36eaba9088.png",
+    "prompt": "prompts/feast-table-v3.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/feast-table-v2.png"
+    ],
+    "transparent_background": true,
+    "status": "current",
+    "grid": [
+      1,
+      1
+    ]
   }
 ]
