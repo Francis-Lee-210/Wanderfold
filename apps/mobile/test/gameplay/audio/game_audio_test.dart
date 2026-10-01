@@ -142,6 +142,31 @@ void main() {
     },
   );
 
+  test(
+    'regional crossfade uses one extra player; stop cancels the overlap',
+    () async {
+      await audio.setAmbience('audio/scenic-forest.wav');
+      await audio.setScene(active: true, music: true);
+      expect(players.first.plays, ['audio/scenic-forest.wav']);
+      await audio.setAmbience('audio/scenic-dunes.wav');
+      expect(players, hasLength(5));
+      expect(players[4].plays, ['audio/scenic-dunes.wav']);
+      expect(players.first.audible, false);
+      expect(players[4].audible, true);
+      expect(players[4].volumes.last, .7);
+      final switching = audio.setAmbience('audio/scenic-sea.wav');
+      await Future<void>.delayed(const Duration(milliseconds: 30));
+      final stopped = audio.stop();
+      await Future.wait([switching, stopped]);
+      expect(players.every((p) => !p.audible), true);
+      await audio.setScene(active: true, music: true);
+      expect(players.expand((p) => p.plays).last, isNotEmpty);
+      expect(players.where((p) => p.audible), hasLength(1));
+      await audio.playAmbientCue('audio/scenic-row.wav');
+      expect(players[1].plays.last, 'audio/scenic-row.wav');
+    },
+  );
+
   test('a stop error propagates after all players are stopped', () async {
     await audio.setScene(active: true, music: true);
     players[1].failStop = true;

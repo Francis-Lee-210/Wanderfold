@@ -4,7 +4,7 @@ import '../../preferences/player_preferences.dart';
 import 'game_audio.dart';
 
 /// The only platform backend. A fixed pool bounds overlapping feedback.
-class AudioplayersGameAudio implements GameAudio {
+class AudioplayersGameAudio implements RegionalGameAudio {
   AudioplayersGameAudio({
     AudioPlayer Function()? createPlayer,
     Future<void> Function(AudioContext)? preparePlatform,
@@ -18,7 +18,8 @@ class AudioplayersGameAudio implements GameAudio {
   PlayerPreferences _settings = const PlayerPreferences();
   bool _active = false, _music = false, _looping = false, _disposed = false;
   bool _ready = false;
-  int _generation = 0, _nextEffect = 0;
+  int _generation = 0, _nextEffect = 0, _musicIndex = 0;
+  String _ambience = 'audio/ambient.wav';
 
   static final context = AudioContext(
     iOS: AudioContextIOS(category: AVAudioSessionCategory.ambient),
@@ -58,17 +59,17 @@ class AudioplayersGameAudio implements GameAudio {
   Future<void> _syncMusic(int generation) async {
     if (_disposed || generation != _generation) return;
     if (!_active || !_music || !_settings.music || _settings.volume == 0) {
-      if (_players.isNotEmpty) await _players.first.stop();
+      if (_players.isNotEmpty) await _players[_musicIndex].stop();
       _looping = false;
       return;
     }
     await _prepare(generation);
     if (_disposed || generation != _generation) return;
     if (_looping) {
-      await _players.first.setVolume(_settings.volume / 100);
+      await _players[_musicIndex].setVolume(_settings.volume / 100);
     } else {
-      await _players.first.play(
-        AssetSource('audio/ambient.wav'),
+      await _players[_musicIndex].play(
+        AssetSource(_ambience),
         volume: _settings.volume / 100,
         ctx: context,
       );
@@ -104,7 +105,53 @@ class AudioplayersGameAudio implements GameAudio {
   }
 
   @override
-  Future<void> play(SoundCue cue) {
+  Future<void> setAmbience(String asset) {
+    if (_disposed || asset == _ambience) return Future.value();
+    _ambience = asset;
+    final generation = ++_generation;
+    return _enqueue(() async {
+      if (_disposed || generation != _generation) return;
+      if (!_looping) {
+        await _syncMusic(generation);
+        return;
+      }
+      // Only regional journeys allocate a fifth player, for two-loop overlap.
+      if (_players.length == 4) {
+        final next = _createPlayer();
+        _players.add(next);
+        await next.setAudioContext(context);
+        await next.setReleaseMode(ReleaseMode.loop);
+      }
+      if (_disposed || generation != _generation) return;
+      final oldIndex = _musicIndex, nextIndex = _musicIndex == 0 ? 4 : 0;
+      await _players[nextIndex].play(
+        AssetSource(asset),
+        volume: 0,
+        ctx: context,
+      );
+      if (_disposed || generation != _generation) return;
+      _musicIndex = nextIndex;
+      for (var frame = 1; frame <= 20; frame++) {
+        if (_disposed || generation != _generation) return;
+        await _players[nextIndex].setVolume(
+          _settings.volume / 100 * frame / 20,
+        );
+        await _players[oldIndex].setVolume(
+          _settings.volume / 100 * (1 - frame / 20),
+        );
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
+      await _players[oldIndex].stop();
+    });
+  }
+
+  @override
+  Future<void> play(SoundCue cue) => playAmbientCue(
+    'audio/${cue == SoundCue.mechanismSuccess ? 'mechanism-success' : cue.name}.wav',
+  );
+
+  @override
+  Future<void> playAmbientCue(String asset) {
     if (_disposed ||
         !_active ||
         !_settings.soundEffects ||
@@ -119,11 +166,8 @@ class AudioplayersGameAudio implements GameAudio {
       final player = _players[1 + _nextEffect++ % 3];
       await player.stop();
       if (_disposed || !_active || generation != _generation) return;
-      final name = cue == SoundCue.mechanismSuccess
-          ? 'mechanism-success'
-          : cue.name;
       await player.play(
-        AssetSource('audio/$name.wav'),
+        AssetSource(asset),
         volume: _settings.volume / 100,
         ctx: context,
       );

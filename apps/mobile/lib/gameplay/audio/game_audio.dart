@@ -19,3 +19,10 @@ abstract interface class GameAudio {
   Future<void> stop();
   Future<void> dispose();
 }
+
+/// Optional named ambience for bundled scenic stages. Ordinary levels continue
+/// using the default soundtrack and the same fixed feedback pool.
+abstract interface class RegionalGameAudio implements GameAudio {
+  Future<void> setAmbience(String asset);
+  Future<void> playAmbientCue(String asset);
+}
