@@ -234,7 +234,10 @@ class ScenicScene extends CustomPainter {
           : name == 'seed'
           ? 65.0
           : 120.0;
-      prop(c, name, px + 65, y - 2, w);
+      final offset = r.section.zone == 'milford'
+          ? (i == 0 ? -120.0 : 120.0)
+          : 65.0;
+      prop(c, name, px + offset, y - 2, w);
       if ((r.momentBits & (1 << i)) == 0) {
         c.drawCircle(
           Offset(px, y - 92),
@@ -336,7 +339,7 @@ class ScenicScene extends CustomPainter {
         c,
         'hero-${r.section.zone}-$frame',
         px,
-        feet,
+        feet - (frame == 6 ? 14 : 0),
         78,
         flip: r.facing < 0,
       );
@@ -469,6 +472,7 @@ class ScenicScene extends CustomPainter {
       'sand' => const Color(0xffd5ad68),
       'wave' => const Color(0xff3c969b),
       'stars' => const Color(0xff303d68),
+      'waterfall' => const Color(0xff8aafb4),
       'confetti' || 'light' => const Color(0xffcfa787),
       _ => const Color(0xffdedbc4),
     };
@@ -496,6 +500,55 @@ class ScenicScene extends CustomPainter {
         Offset(xx + 45 + i % 60, yy - 12),
         Paint()..color = Color.lerp(base, const Color(0xfff0dfb6), .18)!,
       );
+    }
+    if (kind == 'waterfall' || kind == 'mist' || kind == 'steam') {
+      for (var i = 0; i < (reducedMotion ? 12 : 30); i++) {
+        final x = (i * 89.0 + math.sin(time * .2 + i) * 18) % w;
+        final y =
+            (i * 43 + time * (kind == 'waterfall' ? 85 : -18)) % (h + 200) -
+            100;
+        c.drawLine(
+          Offset(x, y),
+          Offset(x + 8, y + 170),
+          Paint()
+            ..strokeWidth = kind == 'waterfall' ? 7 : 38
+            ..strokeCap = StrokeCap.round
+            ..color = const Color(0xfff0eddd).withValues(alpha: .24),
+        );
+      }
+    }
+    if (kind == 'stars') {
+      for (var i = 0; i < (reducedMotion ? 35 : 100); i++) {
+        c.drawCircle(
+          Offset((i * 83.7) % w, (i * 61.3) % h),
+          1 + i % 3.toDouble(),
+          Paint()
+            ..color = const Color(0xfff7e2af)
+                .withValues(alpha: .45 + .3 * math.sin(time + i).abs()),
+        );
+      }
+    }
+    if (kind == 'confetti') {
+      const colours = [Color(0xffe3aaa2), Color(0xffbdd2c0), Color(0xfff4dc8c)];
+      for (var i = 0; i < (reducedMotion ? 25 : 70); i++) {
+        c.drawRect(
+          Rect.fromLTWH(
+            (i * 97.0 + time * 22) % w,
+            (i * 53.0 + time * 35) % h,
+            5,
+            13,
+          ),
+          Paint()..color = colours[i % 3],
+        );
+      }
+    }
+    if (kind == 'light') {
+      for (var i = 1; i < 6; i++) {
+        c.drawRect(
+          Rect.fromLTWH(i * w / 6, 0, 6, h),
+          Paint()..color = const Color(0xffefe0bd).withValues(alpha: .4),
+        );
+      }
     }
     if (kind == 'kiwi' || kind == 'leaves') {
       for (var i = 0; i < 12; i++) {

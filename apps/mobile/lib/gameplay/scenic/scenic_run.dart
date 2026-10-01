@@ -63,7 +63,11 @@ class ScenicRun {
   double get nearestLanding => x < width / 2 ? leftLanding : rightLanding;
   double get momentAnchor =>
       momentX(activeMoment!) +
-      (['queenstown', 'milford'].contains(section.zone) ? 65 : 0);
+      (section.zone == 'milford'
+          ? (activeMoment == 0 ? -120 : 120)
+          : section.zone == 'queenstown'
+          ? 65
+          : 0);
   bool get approachingMoment => cinematic && (x - momentAnchor).abs() > 3;
   bool get approachingRide =>
       (ride == ScenicRide.boarding || ride == ScenicRide.landing) &&

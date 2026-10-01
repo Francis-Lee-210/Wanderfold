@@ -25,7 +25,7 @@ const sections=rows.map(([zone,label,travel,transition,hint,...moments])=>{
  function entity(kind,id,x){const def=COMPONENTS[kind];d.entities.push({id,kind,definitionVersion:def.version,x,y:14,width:def.width[2],height:def.height[2],rotation:0,parameters:componentDefaults(kind),binding:null,activation:null,track:[]});}
  entity('playerSpawn','arrival',3);entity('goal','departure',width-4);
  // Landings and optional scenic anchors use ordinary, authored safe markers.
- for(const x of [5,22,40,80,115,117,120,160,200,240,280,282,320,358,360])entity('checkpoint',`rest-${x}`,x);
+ for(const x of [5,18,22,40,80,115,117,120,160,200,240,280,282,320,358,360,362])entity('checkpoint',`rest-${x}`,x);
  parseLevelV2(d,'playable');
  const asset=`assets/levels/scenic-${zone}.region.json`;output(`apps/mobile/${asset}`,d);
  return {zone,label,travel,transition,hint,moments,asset,sha256:hash(d)};

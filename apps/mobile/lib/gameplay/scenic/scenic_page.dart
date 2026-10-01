@@ -513,7 +513,7 @@ class _ScenicPageState extends State<ScenicPage>
             onPressed: () => setState(
               () => menu = menu == _Menu.help ? _Menu.pause : _Menu.help,
             ),
-            child: Text(menu == _Menu.help ? 'Back' : 'Controls and journey'),
+            child: Text(menu == _Menu.help ? 'Back' : 'Stage guide'),
           ),
           if (preferences != null)
             TextButton(
