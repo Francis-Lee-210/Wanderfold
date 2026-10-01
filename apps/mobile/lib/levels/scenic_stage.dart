@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
 
+import '../gameplay/scenic/scenic_fireworks.dart';
 import 'component_catalogue.dart';
 import 'level_document_v2.dart';
 import 'level_json.dart';
@@ -17,6 +18,20 @@ class ScenicSection {
   String get travel => metadata['travel'] as String;
   String get transition => metadata['transition'] as String;
   List<String> get moments => (metadata['moments'] as List).cast<String>();
+  // The incoming curtain must survive disposal of the previous region's art.
+  String? get incomingTransition => switch (zone) {
+    'dunes' => 'kiwi',
+    'beach' => 'sand',
+    'geothermal' => 'wave',
+    'napier' => 'steam',
+    'queenstown' => 'confetti',
+    'milford' => 'mist',
+    'tekapo' => 'waterfall',
+    'street' => 'stars',
+    'tower' => 'light',
+    'orchard' => 'leaves',
+    _ => null,
+  };
   Set<String> get artIds => {
     'hero-${zone == 'orchard' ? 'forest' : zone}',
     'walk-${zone == 'orchard' ? 'forest' : zone}',
@@ -26,7 +41,9 @@ class ScenicSection {
     'terrain',
     'paths',
     if (zone == 'tower') 'view-tower-outside',
-    if (zone == 'street') 'sky-fireworks',
+    if (zone == 'street') ...ScenicFireworks.artIds,
+    'transition-$transition',
+    if (incomingTransition != null) 'transition-$incomingTransition',
     if (zone == 'tekapo') ...{'sky-meteor', 'sky-aurora'},
     if (zone == 'napier') 'napier-performance',
     if (zone == 'queenstown') 'lookout-queenstown',

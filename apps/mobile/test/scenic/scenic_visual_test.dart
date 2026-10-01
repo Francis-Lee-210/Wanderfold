@@ -59,6 +59,23 @@ void main() {
       for (var i = 0; i < stage.sections.length; i++) {
         await c.inspect(i);
         await shot('${c.run.section.zone}-entry');
+        c.transitionKind = c.run.section.transition;
+        c.cover = ScenicCover.closing;
+        c.coverSeconds = .6;
+        await shot('${c.run.section.zone}-closing');
+        c.cover = ScenicCover.holding;
+        c.coverSeconds = .65;
+        await shot('${c.run.section.zone}-covered');
+        c.cover = ScenicCover.none;
+        if (i > 0) {
+          final outgoing = stage.sections[i - 1].transition;
+          expect(c.assets!.images, contains('transition-$outgoing'));
+          c.transitionKind = outgoing;
+          c.cover = ScenicCover.opening;
+          c.coverSeconds = .45;
+          await shot('${c.run.section.zone}-opening');
+          c.cover = ScenicCover.none;
+        }
         c.run.world.placeAtSafeSupport(x: c.run.momentX(0), feet: 480);
         c.run.setPaused(false);
         c.run.interact();
@@ -77,6 +94,12 @@ void main() {
           }
         }
         if (i == 6) {
+          c.run.world.placeAtSafeSupport(x: c.run.leftLanding, feet: 480);
+          c.run.ride = ScenicRide.ashore;
+          await shot('milford-moored');
+          c.run.ride = ScenicRide.riding;
+          c.run.rideSeconds = 0;
+          await shot('milford-boarded');
           c.run.ride = ScenicRide.riding;
           c.run.rideSeconds = 3;
           c.run.world.placeAtSafeSupport(x: c.run.leftLanding + 200, feet: 480);
@@ -96,8 +119,10 @@ void main() {
         }
         if (i == 8) {
           c.run.sequence = ScenicSequence.fireworks;
-          c.run.momentSeconds = 5;
-          await shot('street-fireworks');
+          for (final beat in [1.0, 2.5, 4.5, 7.0, 9.5, 11.5]) {
+            c.run.momentSeconds = beat;
+            await shot('street-fireworks-$beat');
+          }
         }
         if (i == 9) {
           c.run.momentSeconds = 10;

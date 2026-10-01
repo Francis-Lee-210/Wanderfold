@@ -41,3 +41,9 @@ The export validates 27 masters and 123 named sprites, all prompt/reference
 hashes, PNG dimensions, source bounds and alpha transparency. Runtime loading
 and composition are separately checked by the scenic scene capture test.
 Device playtesting remains a separate acceptance step.
+
+## Device-feedback artwork revision
+
+The production gallery includes seven new full-city Auckland plates: tower-shaft 3/2/1, launch, bloom, a local tower-centred expanded climax, and its matching afterglow. The original `view-street-v1.png` remains a performance beat. The discarded sky-wide climax is not shipped; its generation identifier/hash is retained only as provenance for the accepted lighting reference. `sky-fireworks` is a historical unused atlas and is no longer decoded by Auckland.
+
+Ten opaque 2×2 transition atlases provide forty generated gouache keyframes. SC-T01-W supplies the wave/foam/mist style reference. The renderer loads only the current outgoing and prior incoming transition themes, retains the incoming atlas across scene commit, and crossfades full paintings under a moving clip boundary. No transition particle or repeated kiwi-sprite renderer remains. Local Waipoua wildlife is preserved. All selected PNGs are unchanged built-in image-generation outputs; final prompts are in `prompts/playtest/` and source/reference hashes are in `sources.json`.

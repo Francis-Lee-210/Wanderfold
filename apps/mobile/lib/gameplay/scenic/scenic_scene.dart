@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../glowworm/gouache_assets.dart';
 import '../glowworm/gouache_terrain.dart';
 import 'scenic_controller.dart';
+import 'scenic_fireworks.dart';
 import 'scenic_run.dart';
 
 /// Layered gouache composition. Landmark plates are never tiled; foreground
@@ -149,21 +150,13 @@ class ScenicScene extends CustomPainter {
     final phase = (r.momentSeconds / duration * 3).clamp(0.0, 3.0);
     final frame = phase.floor();
     c.saveLayer(Offset.zero & page, Paint());
-    final target = name == 'sky-fireworks'
-        ? Rect.fromLTWH(
-            page.width * .25,
-            -page.height * .03,
-            page.width * .74,
-            page.height * .62,
-          )
-        : Offset.zero & page;
-    final transparent = name == 'sky-fireworks';
+    final target = Offset.zero & page;
     final blend = reducedMotion || frame == 3 ? 0.0 : phase - frame;
-    sprite(c, '$name-$frame', target, opacity: transparent ? 1 - blend : 1);
+    sprite(c, '$name-$frame', target);
     if (frame < 3 && !reducedMotion) {
       sprite(c, '$name-${frame + 1}', target, opacity: blend);
     }
-    if (skyBottom != null && !transparent) {
+    if (skyBottom != null) {
       c.drawRect(
         Offset.zero & page,
         Paint()
@@ -223,26 +216,16 @@ class ScenicScene extends CustomPainter {
       _paintedSequence(c, 'sky-aurora', 8, skyBottom: h * .27);
     }
     if (r.sequence == ScenicSequence.fireworks) {
-      _paintedSequence(c, 'sky-fireworks', 8, skyBottom: h * .63);
+      final frame = ScenicFireworks.frame(r.momentSeconds);
+      sprite(c, frame.from, Offset.zero & page);
+      sprite(c, frame.to, Offset.zero & page, opacity: frame.mix);
     }
     if (r.sequence == ScenicSequence.countdown && !r.approachingMoment) {
-      final digit = (10 - r.momentSeconds.floor()).clamp(1, 10);
-      // The countdown is fixed directly to the painted lower tower shaft.
-      final panel = Rect.fromLTWH(w * .614, h * .593, w * .023, h * .074);
-      c.drawRect(panel, Paint()..color = const Color(0xbb28306b));
-      final text = TextPainter(
-        text: TextSpan(
-          text: '$digit',
-          style: const TextStyle(
-            color: Color(0xffffedd0),
-            fontSize: 12,
-            fontWeight: FontWeight.w700,
-            shadows: [Shadow(color: Color(0xffef93f1), blurRadius: 5)],
-          ),
-        ),
-        textDirection: TextDirection.ltr,
-      )..layout();
-      text.paint(c, panel.center - Offset(text.width / 2, text.height / 2));
+      sprite(
+        c,
+        ScenicFireworks.countdown[r.momentSeconds.floor().clamp(0, 2)],
+        Offset.zero & page,
+      );
     }
     var feet = base;
     final px = sx(r.x);
@@ -373,25 +356,44 @@ class ScenicScene extends CustomPainter {
       );
     }
     if (zone == 'milford') {
-      sprite(
-        c,
-        'paths-1',
-        Rect.fromLTWH(-25, base - 18, sx(r.leftLanding) + 30, 33),
-      );
-      prop(c, 'bench', 91, base - 14, 58);
-      final boatX = r.ride == ScenicRide.riding
-          ? 190 + (r.x - r.leftLanding) / (r.width - 180 - r.leftLanding) * 930
-          : sx(r.leftLanding) + 39;
+      final dockEdge = sx(r.leftLanding) + 8;
+      final deckFeet = base - 7;
+      sprite(c, 'paths-1', Rect.fromLTWH(-25, base - 18, dockEdge + 25, 33));
+      prop(c, 'bench', 91, deckFeet, 58);
+      // One shared mooring position avoids the old jump on boarding. The stern
+      // overlaps the pier edge slightly, while the hull sits below deck level.
+      final mooredX = dockEdge + 38;
       final rowing = r.ride == ScenicRide.riding;
+      final boatX =
+          mooredX +
+          (rowing
+              ? (r.x - r.leftLanding) /
+                    (r.width - 180 - r.leftLanding) *
+                    (1120 - mooredX)
+              : 0);
+      final waterline = base + 7 + (reducedMotion ? 0 : r.ridingBob * .35);
+      c.drawOval(
+        Rect.fromCenter(
+          center: Offset(boatX, waterline - 1),
+          width: 83,
+          height: 5,
+        ),
+        Paint()..color = const Color(0x5534575d),
+      );
       actor(
         c,
         'ride-row-${rowing ? 1 + (r.walkDistance / 75).floor() % 3 : 0}',
         boatX,
-        base + (reducedMotion ? 0 : r.ridingBob),
+        waterline,
         50,
       );
+      // The existing painted water occludes the very bottom of the hull.
+      c.save();
+      c.clipRect(Rect.fromLTWH(boatX - 44, waterline - 1, 88, 9));
+      sprite(c, plate, Offset.zero & page);
+      c.restore();
       if (rowing) return;
-      feet = base - 14;
+      feet = deckFeet;
     }
     if (zone == 'dunes' && r.ride != ScenicRide.riding) {
       final boardX = r.momentBits > 0 ? r.rightLanding : r.leftLanding;
@@ -510,143 +512,48 @@ class ScenicScene extends CustomPainter {
   void _curtain(Canvas c, Size size) {
     final state = controller.cover;
     if (state == ScenicCover.none) return;
-    final progress = controller.coverProgress,
-        w = size.width,
-        h = size.height,
-        opening = state == ScenicCover.opening;
-    final kind = controller.transitionKind;
-    var base = switch (kind) {
-      'kiwi' || 'leaves' => const Color(0xff53684c),
-      'sand' => const Color(0xffd5ad68),
-      'wave' => const Color(0xff3c969b),
-      'stars' => const Color(0xff303d68),
-      'waterfall' => const Color(0xff8aafb4),
-      'confetti' || 'light' => const Color(0xffcfa787),
-      _ => const Color(0xffdedbc4),
+    final p = controller.coverProgress;
+    final opening = state == ScenicCover.opening;
+    final phase = switch (state) {
+      ScenicCover.closing => p,
+      ScenicCover.holding =>
+        1 + (controller.coverSeconds / .65).clamp(0.0, 1.0),
+      ScenicCover.opening => 3 - p,
+      ScenicCover.none => 0.0,
     };
-    if (kind == 'wave' && (state == ScenicCover.holding || opening)) {
-      base = Color.lerp(
-        base,
-        const Color(0xffe6e2cd),
-        opening ? 1 : (controller.coverSeconds / .6).clamp(0.0, 1.0),
-      )!;
-    }
-    final edge = opening ? w * (1 - progress) : w * progress;
-    // Full-coverage states draw an unconditional opaque rectangle. Decorative
-    // sprites and brush edges can never expose the loading world underneath.
     c.save();
-    c.clipRect(
-      state == ScenicCover.holding
-          ? Offset.zero & size
-          : Rect.fromLTRB(opening ? edge : 0, 0, opening ? w : edge, h),
-    );
-    c.drawRect(Offset.zero & size, Paint()..color = base);
-    for (var i = 0; i < 90; i++) {
-      final xx = (i * 87.13 + time * 18) % (w + 140) - 70, yy = (i * 53.23) % h;
-      c.drawLine(
-        Offset(xx, yy),
-        Offset(xx + 45 + i % 60, yy - 12),
-        Paint()..color = Color.lerp(base, const Color(0xfff0dfb6), .18)!,
+    if (state != ScenicCover.holding && p < 1) {
+      final edge = size.width * (opening ? 1 - p : p);
+      final bend = reducedMotion ? 0.0 : 36 * math.sin(math.pi * p);
+      // Only the clipping boundary is geometric; all visible pigment, birds,
+      // foam and motion keyframes belong to the generated full-frame atlas.
+      final clip = Path()
+        ..moveTo(opening ? size.width : 0, 0)
+        ..lineTo(edge, 0)
+        ..cubicTo(
+          edge + bend,
+          size.height * .3,
+          edge - bend,
+          size.height * .7,
+          edge,
+          size.height,
+        )
+        ..lineTo(opening ? size.width : 0, size.height)
+        ..close();
+      c.clipPath(clip);
+    }
+    final frame = phase.floor().clamp(0, 3);
+    final name = 'transition-${controller.transitionKind}';
+    sprite(c, '$name-$frame', Offset.zero & size);
+    if (frame < 3) {
+      sprite(
+        c,
+        '$name-${frame + 1}',
+        Offset.zero & size,
+        opacity: phase - frame,
       );
     }
-    if (kind == 'waterfall' || kind == 'mist' || kind == 'steam') {
-      for (var i = 0; i < (reducedMotion ? 12 : 30); i++) {
-        final x = (i * 89.0 + math.sin(time * .2 + i) * 18) % w;
-        final y =
-            (i * 43 + time * (kind == 'waterfall' ? 85 : -18)) % (h + 200) -
-            100;
-        c.drawLine(
-          Offset(x, y),
-          Offset(x + 8, y + 170),
-          Paint()
-            ..strokeWidth = kind == 'waterfall' ? 7 : 38
-            ..strokeCap = StrokeCap.round
-            ..color = const Color(0xfff0eddd).withValues(alpha: .24),
-        );
-      }
-    }
-    if (kind == 'stars') {
-      for (var i = 0; i < (reducedMotion ? 35 : 100); i++) {
-        c.drawCircle(
-          Offset((i * 83.7) % w, (i * 61.3) % h),
-          1 + i % 3.toDouble(),
-          Paint()
-            ..color = const Color(0xfff7e2af)
-                .withValues(alpha: .45 + .3 * math.sin(time + i).abs()),
-        );
-      }
-    }
-    if (kind == 'confetti') {
-      const colours = [Color(0xffe3aaa2), Color(0xffbdd2c0), Color(0xfff4dc8c)];
-      for (var i = 0; i < (reducedMotion ? 25 : 70); i++) {
-        c.drawRect(
-          Rect.fromLTWH(
-            (i * 97.0 + time * 22) % w,
-            (i * 53.0 + time * 35) % h,
-            5,
-            13,
-          ),
-          Paint()..color = colours[i % 3],
-        );
-      }
-    }
-    if (kind == 'light') {
-      for (var i = 1; i < 6; i++) {
-        c.drawRect(
-          Rect.fromLTWH(i * w / 6, 0, 6, h),
-          Paint()..color = const Color(0xffefe0bd).withValues(alpha: .4),
-        );
-      }
-    }
-    if (kind == 'kiwi' || kind == 'leaves') {
-      for (var i = 0; i < 12; i++) {
-        prop(c, 'fern', i * w / 9 - 50, h + 30, 270);
-      }
-      for (var i = 0; i < 8; i++) {
-        prop(
-          c,
-          'kiwi-${(time * 5 + i).floor() % 2}',
-          (i * 170 + time * 90) % (w + 180) - 90,
-          h - 45,
-          90,
-        );
-      }
-    }
-    if (kind == 'wave') {
-      for (var i = 0; i < 6; i++) {
-        prop(
-          c,
-          'foam',
-          i * w / 4 - 60 + math.sin(time + i) * 25,
-          h * (.25 + (i % 3) * .3),
-          w * .6,
-        );
-      }
-    }
-    if (kind == 'sand') {
-      for (var i = 0; i < 150; i++) {
-        final xx = (i * 91 + time * 180) % (w + 40),
-            yy = (i * 43 + math.sin(time + i) * 12) % h;
-        c.drawCircle(
-          Offset(xx, yy),
-          1 + i % 3.toDouble(),
-          Paint()..color = const Color(0xfff0cf91),
-        );
-      }
-    }
     c.restore();
-    if (state != ScenicCover.holding) {
-      for (var y = 0.0; y < h; y += 26) {
-        c.drawOval(
-          Rect.fromCenter(
-            center: Offset(edge, y),
-            width: reducedMotion ? 8 : 38 + 10 * math.sin(time + y),
-            height: 40,
-          ),
-          Paint()..color = base,
-        );
-      }
-    }
   }
 
   @override

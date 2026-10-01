@@ -36,6 +36,9 @@ for row in sources:
     if row["transparent_background"]:
         assert im.mode == "RGBA" and im.getchannel("A").getextrema()[0] == 0, asset
     files[asset] = dict(file=row["file"], width=im.width, height=im.height, sha256=row["sha256"])
+    if asset.startswith("transition-"):
+        assert row["grid"] == [2, 2] and not row["transparent_background"], asset
+        assert im.mode == "RGB" or im.getchannel("A").getextrema() == (255, 255), asset
     cols, rows = row["grid"]
     cells = row.get("cells", [
         [i % cols * im.width // cols, i // cols * im.height // rows, im.width // cols, im.height // rows]

@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/levels/scenic_stage.dart';
 import 'package:journalocracy_mobile/levels/level_json.dart';
 import 'package:journalocracy_mobile/gameplay/scenic/scenic_run.dart';
+import 'package:journalocracy_mobile/gameplay/scenic/scenic_fireworks.dart';
 import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
 import 'package:journalocracy_mobile/gameplay/world/level_checkpoint.dart';
 import 'package:journalocracy_mobile/campaign/campaign_library.dart';
@@ -101,6 +102,59 @@ void main() {
     expect(r.elapsedSeconds, lessThan(180));
     expect(walkedTicks / 120, lessThan(70));
   });
+  test('Auckland counts three seconds, preserves the original show beat and finishes after its afterglow', () {
+    final r = ScenicRun(stage)
+      ..inspect(8)
+      ..setPaused(false);
+    r.world.placeAtSafeSupport(x: r.momentX(0), feet: 480);
+    r.interact();
+    final digits = <String>{};
+    for (var tick = 0; tick < 359; tick++) {
+      expect(r.sequence, ScenicSequence.countdown);
+      digits.add(ScenicFireworks.countdown[r.momentSeconds.floor()]);
+      r.step(PlayerInputFrame.idle);
+    }
+    expect(digits.toList(), [
+      'view-street-count-3',
+      'view-street-count-2',
+      'view-street-count-1',
+    ]);
+    final pausedTime = r.momentSeconds;
+    r.setPaused(true);
+    for (var tick = 0; tick < 600; tick++) {
+      r.step(PlayerInputFrame.idle);
+    }
+    expect(r.momentSeconds, pausedTime);
+    r.setPaused(false);
+    for (var tick = 0; tick < 3; tick++) {
+      r.step(PlayerInputFrame.idle);
+    }
+    expect(r.sequence, ScenicSequence.fireworks);
+    final shown = <String>{};
+    while (!r.departure) {
+      final frame = ScenicFireworks.frame(r.momentSeconds);
+      if (frame.mix == 1) shown.add(frame.to);
+      final seconds = r.momentSeconds;
+      r.interact();
+      expect(
+        r.momentSeconds,
+        seconds,
+        reason: 'Extra presses cannot skip the show',
+      );
+      r.step(PlayerInputFrame.idle);
+      expect(r.momentSeconds, lessThan(13));
+    }
+    expect(shown.toList(), [
+      'view-street-fireworks-launch',
+      'view-street-fireworks-bloom',
+      'view-street',
+      'view-street-fireworks-grand',
+      'view-street-fireworks-afterglow',
+      'view-street-calm',
+    ]);
+    expect(r.completed, false);
+  });
+
   test('one forest interaction repeats, ignores extra presses, and pause freezes its clock', () {
     final r = ScenicRun(stage)..setPaused(false);
     while (r.nearbyMoment == null) {

@@ -8,7 +8,7 @@ Status: **Requirements specification; implementation and iPhone delivery recorde
 
 Initial repair update: the [Sky Tower movement and downstream progression record](evidence/2026-10-02-sky-tower-progression/README.md) documents the fixed-composition rendering repair, automated checks and iPhone delivery. That evidence remains the baseline repair, separate from the later refinement. Current implementation and verification are recorded in the [refinement implementation record](SWAYBOUND_SCENIC_REFINEMENT_IMPLEMENTATION.md); final visual acceptance remains the user's device playtest.
 
-Latest design addition — 2026-10-02: Sections 5.10–5.11 now specify the user's Sky Tower exterior-night panorama and the separate orchard closing scene with disappearing modern-day tourists. This replaces the earlier placeholder for future tower design and the existing green-hill ending. Latest clarifications also require the Auckland countdown directly on the tower shaft, and a central-church Interact trigger for Tekapo's aurora followed by walking to the right endpoint. Preserve the already-produced telescope and meteor sequence. Implementation evidence is linked above.
+Latest design addition — 2026-10-02: Sections 5.10–5.11 now specify the user's Sky Tower exterior-night panorama and the separate orchard closing scene with disappearing modern-day tourists. This replaces the earlier placeholder for future tower design and the existing green-hill ending. Latest clarifications also require the Auckland countdown directly on the tower shaft, and a central-church Interact trigger for Tekapo's aurora followed by walking to the right endpoint. Preserve the already-produced telescope and meteor sequence. Implementation evidence is linked above. The later device-feedback requirements below preserve the existing plant-growth and geothermal performances, restore fixed interaction markers, correct actor/prop contact, and replace procedural curtains and Auckland overlays with generated full-scene animation frames.
 
 ## 1. Authority, scope, and relationship to existing documents
 
@@ -70,6 +70,7 @@ The scene-specific rules in Section 5 override this default rhythm. Queenstown s
 
 - Use the existing Jump control's position as the new **Interact** control in 5-3, respecting the current control layout and handedness preferences.
 - Remove the separate Board, Disembark, Take a moment, and Continue walking button widgets. Contextual actions may use the single Interact control and a short contextual hint; they must not create extra action buttons.
+- Restore the established gold interaction markers at fixed authored world positions. They must not follow the protagonist’s head. Te Paki must show the empty sandboard with its boarding marker before interaction.
 - Interact starts a nearby scenic action, boards an available vehicle, performs the explicitly required end-of-ride dismount, or puts down a carried board, according to the current scene state.
 - Disable player jumping at the gameplay-input boundary, including touch, keyboard, and any other supported control path. Removing the visible Jump label alone is insufficient.
 - Keep left/right walking where that scene allows walking. Automatic sequences own character motion while they are running.
@@ -156,6 +157,8 @@ Use the [approved wardrobe references](../art/nz-scenic-journey/p1/SELECTION.md)
 6. Add **a small number of kiwi birds walking past near the protagonist**. These are local living details, distinct from the outgoing kiwi/fern transition. They do not block movement or act as hazards.
 7. Retain **exactly one interaction location**. Keep the forest/nature activity associated with that location; do not retain a second generic hotspot elsewhere in the scene.
 
+**Preserved performance:** Keep the original visible plant-growth animation at the single hotspot, with the seedling growing in front of the path and remaining unobscured by foreground ferns. A crouching protagonist alone does not satisfy this interaction.
+
 **Flow:** Arrival → short walk on the lowered continuous boardwalk → Interact for the single forest moment → natural completion and optional repeat → short walk → kiwi/fern transition to Te Paki.
 
 **Acceptance:** The walkway and vegetation meet the viewport's lower edge; the forest composition is substantially more visible; camera travel is perceptible; joins are aligned; a few kiwi pass beside the traveller; one interaction can be used again; the exit follows shortly afterwards.
@@ -207,6 +210,8 @@ The user has not requested that Te Paki become an automatic cinematic. Retain it
 
 **Acceptance:** The path is visibly appropriate for the scene, feet contact it correctly, the pools and important background forms are not lost to the crop, and only one interaction hotspot remains.
 
+**Preserved performance:** Retain Rotorua’s original nine-second steam-clearing reveal, its gentle camera emphasis, and the protagonist’s late viewing/waving pose. Reducing the hotspot count and replacing the path do not authorize removing or shortening this established interaction.
+
 ### 5.5 Napier · A paper city at dusk
 
 **Reference:** [view-napier-v1.png](../art/nz-scenic-journey/production/masters/view-napier-v1.png).
@@ -246,14 +251,14 @@ The user has not requested that Te Paki become an automatic cinematic. Retain it
 2. Keep the bench in this scene and anchor it convincingly to the dock/shore.
 3. Place the boat **in the water before the player interacts**. Boarding must not make the boat suddenly appear.
 4. Put the boat's hull at the correct waterline before, during, and after boarding. The seated protagonist and oars must move with it; the boat must not hover above the fjord.
-5. Pull the camera farther back. Reduce the on-screen scale of the **boat, pier, and protagonist together** so the mountains feel enormous.
+5. **Begin close to the dock**, with the bench feet on the wooden deck and the boat immediately alongside its edge. After boarding, gradually pull the camera farther back. Reduce the on-screen scale of the **boat, pier, and protagonist together** so the mountains feel enormous.
 6. Show the complete intended fjord background, including the mountains and waterfall composition. Avoid zooming in so far that the scenery's scale is lost.
 7. Use Interact to board after a short approach. Once aboard, **reuse the earlier rightward device-tilt rowing control**. This supersedes the existing touch-only horizontal-rowing presentation for the intended iPhone experience.
-8. Reuse the established tilt ownership, neutral handling, and lifecycle behaviour where applicable. Do not treat tilting as a timed challenge or introduce a failure state. Non-sensor testing or accessibility fallback details remain an implementation decision; they must not replace the requested real-device tilt behaviour.
+8. Only rightward tilt may propel the boat. Leftward tilt must never reverse it, and the arrow fallback must obey the same one-way rule. Reuse the established tilt ownership, neutral handling, and lifecycle behaviour where applicable. Do not treat tilting as a timed challenge or introduce a failure state. Non-sensor testing or accessibility fallback details remain an implementation decision; they must not replace the requested real-device tilt behaviour.
 9. Let the boat travel toward the right edge of the screen and **continue until it disappears off-screen**. Camera behaviour must permit that departure instead of keeping the boat permanently centred.
 10. Trigger the next transition directly after the boat leaves the screen. Do not add a far-bank docking, disembarking, or walking phase.
 
-**Flow:** Wide fjord view with visible moored boat → brief approach and Interact → tilt-controlled rowing → boat exits screen right → waterfall transition to Tekapo.
+**Flow:** Near dock view with grounded bench and adjacent floating boat → brief approach and Interact → gradual camera pullback to the complete fjord → rightward-only tilt-controlled rowing → boat exits screen right → waterfall transition to Tekapo.
 
 **Acceptance:** The two scenes use visibly distinct piers; the bench remains; the boat is visible on the water before boarding; the wide composition establishes mountain scale; rightward physical tilt moves the boat; sailing off-screen triggers the transition without another action.
 
@@ -284,15 +289,17 @@ Latest user clarification: preserve the already-produced telescope and painted m
 2. Preserve the tower, buildings, observation platform, bystanders, camera angle, lighting character, and established gouache treatment. Do not remove the platform or people as happened in an earlier rejected production image.
 3. Start the protagonist **directly on the observation platform painted into this background**. Do not require a long street approach or add a mismatched floating platform.
 4. Pressing Interact starts the performance.
-5. Display the countdown **10 → 9 → 8 → 7 → 6 → 5 → 4 → 3 → 2 → 1** on the decorative illuminated screen area directly **on the lower shaft/body of the Sky Tower itself**. It must read as part of the tower, not as a floating HUD timer or a label beside the protagonist.
+5. Display the countdown **3 → 2 → 1** on the decorative illuminated screen area directly **on the lower shaft/body of the Sky Tower itself**. It must read as part of the tower, not as a floating HUD timer or a label beside the protagonist.
 6. After 1, play the fireworks show using **additional painted background frames**. Keep the overall scene consistent with `view-street-v1.png` throughout the sequence.
 7. Show a coherent progression of fireworks rather than swapping unrelated paintings. Keep static landmarks and bystanders registered between frames; avoid buildings shifting, the terrace disappearing, or the tower changing shape.
 8. Let the fireworks show finish naturally. The user cannot cancel it through a separate exit button or another Interact press.
 9. At its end, automatically trigger the transition to the Sky Tower interior. Do not require another walk or confirmation.
 
-**Flow:** Firework-free platform view → Interact → tower-screen countdown from 10 to 1 → painted fireworks sequence → automatic interior transition.
+**Whole-scene frames and local climax:** Generate each countdown numeral into a full city painting, directly on the lower tower-shaft display. Use complete painted backgrounds for launch, bloom, climax and ending so fireworks illuminate both the sky and the buildings, trees, terrace paving and spectators. Retain and actually show the original `view-street-v1.png` as a middle performance beat. Follow it with fully exploded, round, spreading blooms concentrated around Sky Tower, not fireworks covering the whole sky. Keep the successful warm reflected illumination even outside that local burst footprint. Derive the ending frame from this corrected peak: the same local blooms fall into sparse embers and dim afterglow, then return to calm night. Do not render runtime digit text or substitute a transparent fireworks overlay for these full paintings.
 
-**Acceptance:** The title is correct; the base scene has no premature fireworks; the platform and bystanders remain; the countdown appears on the lower tower screen; frame-based fireworks preserve the source composition; the sequence finishes and advances without a movement lock. Digit cadence, show duration, and frame count are not yet fixed.
+**Flow:** Firework-free platform view → Interact → tower-screen countdown from 3 to 1 → painted fireworks sequence → automatic interior transition.
+
+**Acceptance:** The title is correct; the base scene has no premature fireworks; the platform and bystanders remain; the countdown appears on the lower tower screen; full-scene painted fireworks include the original view, a local tower-centred expanded climax and its matching illuminated afterglow while preserving the source composition; the sequence finishes and advances without a movement lock. Use approximately one second per digit. The exact show duration remains a tuning choice; the fully expanded peak must have a readable hold before its matching afterglow.
 
 ### 5.10 Sky Tower · All the roads
 
@@ -345,6 +352,12 @@ Latest user clarification: preserve the already-produced telescope and painted m
 
 **Acceptance:** The replacement clearly matches 5-4's opening and reuses its supported walking path. The scene is brief at normal protagonist movement speed, with no deliberate slowdown, padded distance, or wait for the disappearance effect. Modern tourists are present at arrival, disappear progressively during forward travel, and are all absent before the endpoint completes the level. Only the protagonist remains as a visible character in that final shot. No retired hill artwork, old hill hotspot, trap, or gameplay mechanism is active. The closing scene's displayed title, visitor count, disappearance treatment, and exact short distance are not yet specified.
 
+### 5.12 Generated painted transitions
+
+Replace the procedural particle curtains, repeated kiwi cutouts, synthetic foam and coloured rectangles with generated gouache animation keyframes. The wave cover and cream-foam-to-steam reveal must closely follow the approved `SC-T01-W` concept (`art/nz-scenic-journey/p1/images/sc-t01-w-wave-to-steam-v1.png`). Match its broad turquoise/cream curls, pale mint mist and picture-book brushwork in both phases. Other transitions retain their respective forest/kiwi, sand, geothermal steam, Napier paper/confetti, lake mist, waterfall, starry sky, city light and orchard leaf themes in the same style.
+
+Each transition uses authored frames for covering, full opaque cover, material evolution and reveal. A simple moving clip boundary may reveal those paintings, but visible transition content must come from the generated frames. Fully cover the outgoing scene while loading; retain that transition’s atlas after committing the incoming scene so the reveal continues coherently. Pause/background interruption must preserve the same timing and transactional scene commit. Nearby walking kiwi inside Waipoua remain ordinary scene details and are not removed by this transition replacement.
+
 ## 6. Production deliverables
 
 ### 6.1 Artwork and animation inventory
@@ -362,7 +375,7 @@ Latest user clarification: preserve the already-produced telescope and painted m
 | Queenstown rock performance | Seated and mountain-pointing animation on the existing background rock; removal of the added footholds, bench, and plants. |
 | Milford pier and boat staging | A separate new timber pier without barnacles; retained bench; visible moored boat; correct waterline and small-boat/large-mountain framing. |
 | Tekapo sky sequences | Registered painted meteor background frames and an authored aurora background animation, with telescope-first/church-second staging, an explicit church Interact trigger, central church framing, and a final walk to the right endpoint. |
-| Auckland base and show | Firework-free derivative of the accepted street background; lower-tower countdown from 10 through 1; registered painted fireworks frames preserving the platform and people. |
+| Auckland base and show | Firework-free derivative of the accepted street background; lower-tower countdown from 3 through 1; registered painted fireworks frames preserving the platform and people. |
 | Sky Tower panorama | Remove the telescope and bench; retain one central interaction; create exterior night art matching `view-tower-v1.png` and the camera sequence from local view through rightward pan to full panorama, then transition automatically. |
 | Orchard closing scene | New composition matching the opening of 5-4 with modern tourists, a clean environment and removable visitor layers/states; progressive disappearance during a brief normal-speed walk; solitary far-right completion. Reuse the opening's supported walking path and suitable orchard scenery without its traps or mechanisms. |
 | Retired hill-ending assets | Remove `view-hills-v1.png` from production use and remove its old overlay/interaction references. Preserve approved concept collections and update affected manifests, exports, and gallery records. |
@@ -428,12 +441,12 @@ The matrix below defines the required acceptance scenarios. See the [implementat
 | R01 | Rotorua has its own appropriate walkway, a complete intended background composition, and only one repeatable interaction. |
 | N01 | Napier's protagonist and NPCs stand on the background promenade at correct relative scale; the one interaction gives a close-up duet and dance with both instruments audible. |
 | Q01 | Queenstown removes added platforms/bench/plants, starts seated on the background rock, points toward the mountains, and transitions automatically. |
-| M01 | Milford uses a separate barnacle-free pier, retains the bench, and shows the boat already afloat before boarding; the wide framing makes the mountains dominant. |
-| M02 | On the physical iPhone, rightward tilt rows the boat until it disappears off the right edge, triggering transition without a far landing or dismount. |
+| M01 | Milford starts near a separate barnacle-free pier with the bench grounded on its deck and the boat immediately adjacent in the water; after boarding, gradual pullback reveals the full mountain scale without a boat-position jump. |
+| M02 | Leftward tilt cannot reverse the boat. On the physical iPhone, rightward tilt rows the boat until it disappears off the right edge, triggering transition without a far landing or dismount. |
 | T01 | Tekapo's lowered rocky path has no foreground plants; telescope interaction precedes the short walk to the church; meteors use painted background frames. |
 | T02 | The church is central at its trigger; Interact starts the wider aurora shot; walking resumes after its natural end and the far-right endpoint triggers departure. The telescope and meteor sequence remain intact. |
 | A01 | The displayed name is Auckland · The sky city; the firework-free base retains the source platform, people, and overall composition. |
-| A02 | Interact triggers lower-tower-screen digits 10 through 1, then composition-consistent painted fireworks frames, then the automatic tower-interior transition. |
+| A02 | Interact triggers lower-tower-screen digits 3 through 1, then composition-consistent painted fireworks frames, then the automatic tower-interior transition. |
 | S01 | Sky Tower entry, central interaction, pause/resume, continuation, panorama-to-orchard transition, final orchard exit, stage completion, and later progression have no unresolved movement lock. |
 | S02 | The initial repair evidence remains distinct from device acceptance of the newly specified tower panorama and orchard ending. |
 | S03 | Sky Tower contains no telescope, bench, or associated old hotspot; a short walk reaches one central Interact trigger. |
@@ -444,7 +457,7 @@ The matrix below defines the required acceptance scenarios. See the [implementat
 | O03 | The solitary far-right endpoint completes 5-3 exactly once without an interaction; the normal 5-4 handoff and its existing progress remain intact. |
 | O04 | `view-hills-v1.png` and its obsolete ending/interaction are retired from production use; references and gallery entries are updated while approved concepts remain preserved. |
 | O05 | The closing scene reuses 5-4's supported walking path and remains brief at normal walking speed; tourist disappearance fits the short route without slowing the protagonist, padding the route, or adding a wait. |
-| X01 | All transitions survive delayed loading and lifecycle interruption; outgoing inputs cannot leak into the next scene; progress is committed only once. |
+| X01 | Generated gouache transition frames replace procedural particles and repeated kiwi cutouts; the wave/steam phases match SC-T01-W. All transitions survive delayed loading and lifecycle interruption; outgoing inputs cannot leak into the next scene; progress is committed only once. |
 | X02 | Existing and new saves recover safely on shortened routes; unrelated campaign progress and 5-4 identity/access remain intact. |
 
 ### 9.1 Implementation checks

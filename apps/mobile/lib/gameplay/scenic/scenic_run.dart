@@ -1,3 +1,5 @@
+import 'scenic_fireworks.dart';
+
 import 'dart:math' as math;
 
 import '../../levels/scenic_stage.dart';
@@ -315,9 +317,9 @@ class ScenicRun {
       case ScenicSequence.lookout:
         if (momentSeconds >= 6) _depart();
       case ScenicSequence.countdown:
-        if (momentSeconds >= 10) _start(ScenicSequence.fireworks);
+        if (momentSeconds >= 3) _start(ScenicSequence.fireworks);
       case ScenicSequence.fireworks:
-        if (momentSeconds >= 8) _depart();
+        if (momentSeconds >= ScenicFireworks.duration) _depart();
       case ScenicSequence.panorama:
         if (momentSeconds >= 11) _depart();
       case ScenicSequence.surf:

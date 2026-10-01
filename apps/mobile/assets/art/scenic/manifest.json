@@ -296,6 +296,108 @@
       "height": 941,
       "sha256": "8b52be38666076f497c4a45b7c91248899db38685fb78b9894db34fcf12ea041"
     },
+    "view-street-count-3": {
+      "file": "view-street-count-3-v1.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "cde684a428304927ce91abb847339f8e8de416faa025d1469043787a68e2e52c"
+    },
+    "view-street-count-2": {
+      "file": "view-street-count-2-v1.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "df1170e02e345480712abaa04b4d95556408baf94b36cc2ee46323517a163dca"
+    },
+    "view-street-count-1": {
+      "file": "view-street-count-1-v1.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "5f51fdb7618a777a9c46ce91ff318bbee5261e0a4a3ed4afdba18f455eb9bb0d"
+    },
+    "view-street-fireworks-launch": {
+      "file": "view-street-fireworks-launch-v1.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "325e734fbc2bb27544b42dd1f852dfd5e38de232465cd824dfff91a17da2dbef"
+    },
+    "view-street-fireworks-bloom": {
+      "file": "view-street-fireworks-bloom-v1.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "adfd15c3f857740b11ce19a073daf913e7b05e339a4169fc6976f9c956762b7f"
+    },
+    "view-street-fireworks-grand": {
+      "file": "view-street-fireworks-grand-v2.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "79ae195603de2810cb07881b0d479239ad13a666219db9cae711e3d9fb8ef048"
+    },
+    "view-street-fireworks-afterglow": {
+      "file": "view-street-fireworks-afterglow-v2.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "67364a83a740a11c1a4c76075cf86afd85a87e5ba14c4764053b0741d050893e"
+    },
+    "transition-confetti": {
+      "file": "transition-confetti-v1.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "13b962a1daabb9e5cd6966ac3fd23edadcafca692e72c5bc4a336126a6a6994c"
+    },
+    "transition-kiwi": {
+      "file": "transition-kiwi-v1.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "ab42f036b799d087e4b7217728cdc9c8ba6ca7915e4f37f18253fe1ed665c5ab"
+    },
+    "transition-leaves": {
+      "file": "transition-leaves-v1.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "9726d9c8cba0ea4c578d8cc8f06cd203d07be29a80bf87b24ce3de8975af635b"
+    },
+    "transition-light": {
+      "file": "transition-light-v1.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "6a8ede43a62ce37ffbb45eac626ffe949d64411b6a9dd42aaa74fd7628af250e"
+    },
+    "transition-mist": {
+      "file": "transition-mist-v1.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "b500618dca17105284660588aa0f06fc1a0a595a176458e7c55e1e1c87726522"
+    },
+    "transition-sand": {
+      "file": "transition-sand-v1.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "289057a49c8a490844767b28fbe07e8eb6446ea7a9d3d65460a525866b34b0a9"
+    },
+    "transition-stars": {
+      "file": "transition-stars-v1.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "76178fb8b49abe255c6d1bb867ff1d1938cb2072f5000f0a8b3861dedbfc56f6"
+    },
+    "transition-steam": {
+      "file": "transition-steam-v1.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "7cd94f30dfd37a465698d8a8178f82fdfad4af34f782914d906b12ac419cda3c"
+    },
+    "transition-waterfall": {
+      "file": "transition-waterfall-v1.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "f692c575ffefee299260a4084e9806a52e834e16bbac97c11299eff4502ae883"
+    },
+    "transition-wave": {
+      "file": "transition-wave-v1.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "1731580becdcbc652fb64fbb6559b56124240a83001b5d0b67304ca39def6bd9"
+    },
     "orchard-terrain-props-v1": {
       "file": "orchard-terrain-props-v1.png",
       "width": 1536,
@@ -2374,13 +2476,427 @@
         834
       ]
     },
-    "orchard-grass-surface": {
-      "asset": "orchard-terrain-props-v1",
+    "view-street-count-3": {
+      "asset": "view-street-count-3",
       "rect": [
-        25,
-        238,
-        462,
-        198
+        0,
+        0,
+        1672,
+        941
+      ]
+    },
+    "view-street-count-2": {
+      "asset": "view-street-count-2",
+      "rect": [
+        0,
+        0,
+        1672,
+        941
+      ]
+    },
+    "view-street-count-1": {
+      "asset": "view-street-count-1",
+      "rect": [
+        0,
+        0,
+        1672,
+        941
+      ]
+    },
+    "view-street-fireworks-launch": {
+      "asset": "view-street-fireworks-launch",
+      "rect": [
+        0,
+        0,
+        1672,
+        941
+      ]
+    },
+    "view-street-fireworks-bloom": {
+      "asset": "view-street-fireworks-bloom",
+      "rect": [
+        0,
+        0,
+        1672,
+        941
+      ]
+    },
+    "view-street-fireworks-grand": {
+      "asset": "view-street-fireworks-grand",
+      "rect": [
+        0,
+        0,
+        1672,
+        941
+      ]
+    },
+    "view-street-fireworks-afterglow": {
+      "asset": "view-street-fireworks-afterglow",
+      "rect": [
+        0,
+        0,
+        1672,
+        941
+      ]
+    },
+    "transition-confetti-0": {
+      "asset": "transition-confetti",
+      "rect": [
+        0,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-confetti-1": {
+      "asset": "transition-confetti",
+      "rect": [
+        836,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-confetti-2": {
+      "asset": "transition-confetti",
+      "rect": [
+        0,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-confetti-3": {
+      "asset": "transition-confetti",
+      "rect": [
+        836,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-kiwi-0": {
+      "asset": "transition-kiwi",
+      "rect": [
+        0,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-kiwi-1": {
+      "asset": "transition-kiwi",
+      "rect": [
+        836,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-kiwi-2": {
+      "asset": "transition-kiwi",
+      "rect": [
+        0,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-kiwi-3": {
+      "asset": "transition-kiwi",
+      "rect": [
+        836,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-leaves-0": {
+      "asset": "transition-leaves",
+      "rect": [
+        0,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-leaves-1": {
+      "asset": "transition-leaves",
+      "rect": [
+        836,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-leaves-2": {
+      "asset": "transition-leaves",
+      "rect": [
+        0,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-leaves-3": {
+      "asset": "transition-leaves",
+      "rect": [
+        836,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-light-0": {
+      "asset": "transition-light",
+      "rect": [
+        0,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-light-1": {
+      "asset": "transition-light",
+      "rect": [
+        836,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-light-2": {
+      "asset": "transition-light",
+      "rect": [
+        0,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-light-3": {
+      "asset": "transition-light",
+      "rect": [
+        836,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-mist-0": {
+      "asset": "transition-mist",
+      "rect": [
+        0,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-mist-1": {
+      "asset": "transition-mist",
+      "rect": [
+        836,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-mist-2": {
+      "asset": "transition-mist",
+      "rect": [
+        0,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-mist-3": {
+      "asset": "transition-mist",
+      "rect": [
+        836,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-sand-0": {
+      "asset": "transition-sand",
+      "rect": [
+        0,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-sand-1": {
+      "asset": "transition-sand",
+      "rect": [
+        836,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-sand-2": {
+      "asset": "transition-sand",
+      "rect": [
+        0,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-sand-3": {
+      "asset": "transition-sand",
+      "rect": [
+        836,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-stars-0": {
+      "asset": "transition-stars",
+      "rect": [
+        0,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-stars-1": {
+      "asset": "transition-stars",
+      "rect": [
+        836,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-stars-2": {
+      "asset": "transition-stars",
+      "rect": [
+        0,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-stars-3": {
+      "asset": "transition-stars",
+      "rect": [
+        836,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-steam-0": {
+      "asset": "transition-steam",
+      "rect": [
+        0,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-steam-1": {
+      "asset": "transition-steam",
+      "rect": [
+        836,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-steam-2": {
+      "asset": "transition-steam",
+      "rect": [
+        0,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-steam-3": {
+      "asset": "transition-steam",
+      "rect": [
+        836,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-waterfall-0": {
+      "asset": "transition-waterfall",
+      "rect": [
+        0,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-waterfall-1": {
+      "asset": "transition-waterfall",
+      "rect": [
+        836,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-waterfall-2": {
+      "asset": "transition-waterfall",
+      "rect": [
+        0,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-waterfall-3": {
+      "asset": "transition-waterfall",
+      "rect": [
+        836,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-wave-0": {
+      "asset": "transition-wave",
+      "rect": [
+        0,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-wave-1": {
+      "asset": "transition-wave",
+      "rect": [
+        836,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-wave-2": {
+      "asset": "transition-wave",
+      "rect": [
+        0,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-wave-3": {
+      "asset": "transition-wave",
+      "rect": [
+        836,
+        470,
+        836,
+        470
       ]
     },
     "orchard-grass-fill": {
@@ -2390,6 +2906,15 @@
         318,
         250,
         110
+      ]
+    },
+    "orchard-grass-surface": {
+      "asset": "orchard-terrain-props-v1",
+      "rect": [
+        25,
+        238,
+        462,
+        198
       ]
     }
   },
@@ -3403,6 +3928,241 @@
       "feet": 941,
       "height": 941,
       "pivot": 836.0
+    },
+    "view-street-count-3": {
+      "feet": 941,
+      "height": 941,
+      "pivot": 836.0
+    },
+    "view-street-count-2": {
+      "feet": 941,
+      "height": 941,
+      "pivot": 836.0
+    },
+    "view-street-count-1": {
+      "feet": 941,
+      "height": 941,
+      "pivot": 836.0
+    },
+    "view-street-fireworks-launch": {
+      "feet": 941,
+      "height": 941,
+      "pivot": 836.0
+    },
+    "view-street-fireworks-bloom": {
+      "feet": 941,
+      "height": 941,
+      "pivot": 836.0
+    },
+    "view-street-fireworks-grand": {
+      "feet": 941,
+      "height": 941,
+      "pivot": 836.0
+    },
+    "view-street-fireworks-afterglow": {
+      "feet": 941,
+      "height": 941,
+      "pivot": 836.0
+    },
+    "transition-confetti-0": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-confetti-1": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-confetti-2": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-confetti-3": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-kiwi-0": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-kiwi-1": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-kiwi-2": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-kiwi-3": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-leaves-0": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-leaves-1": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-leaves-2": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-leaves-3": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-light-0": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-light-1": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-light-2": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-light-3": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-mist-0": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-mist-1": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-mist-2": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-mist-3": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-sand-0": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-sand-1": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-sand-2": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-sand-3": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-stars-0": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-stars-1": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-stars-2": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-stars-3": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-steam-0": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-steam-1": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-steam-2": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-steam-3": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-waterfall-0": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-waterfall-1": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-waterfall-2": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-waterfall-3": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-wave-0": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-wave-1": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-wave-2": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-wave-3": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
     }
   },
   "terrainThemes": {
