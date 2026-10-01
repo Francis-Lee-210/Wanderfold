@@ -53,7 +53,7 @@ for row in sources:
     names = row.get("names", [asset] if cols * rows == 1 else [f"{asset}-{i}" for i in range(len(cells))])
     for i, (name, cell, ink) in enumerate(zip(names, cells, bounds)):
         x, y, w, h = cell
-        if asset in ["nature", "town"]:
+        if asset in ["nature", "town"] or row.get("cropInk", False):
             sprites[name] = dict(asset=asset, rect=[x+ink[0], y+ink[1], ink[2]-ink[0], ink[3]-ink[1]])
         else:
             sprites[name] = dict(asset=asset, rect=cell)
@@ -68,7 +68,24 @@ for row in sources:
     measurements[asset] = dict(width=im.width, height=im.height, inkBounds=bounds)
     output(TARGET / row["file"], master.read_bytes())
 
-manifest = dict(schemaVersion=1, id="nz-scenic-gouache-v1", files=files, sprites=sprites, anchors=anchors)
+# Reuse the exact 5-4 orchard walking terrain, including measured baselines.
+round_root = ROOT / "apps/mobile/assets/art/round-door"
+round_manifest = json.loads((round_root / "manifest.json").read_text())
+terrain = round_manifest["terrainThemes"]["grass-earth"]
+for name in {terrain["fill"], *[s["sprite"] for s in terrain["surfaces"].values()]}:
+    sprite = round_manifest["sprites"][name]
+    original = round_manifest["files"][sprite["asset"]]
+    key = "orchard-" + sprite["asset"]
+    file = "orchard-" + original["file"]
+    data = (round_root / original["file"]).read_bytes()
+    files[key] = {**original, "file": file, "sha256": hashlib.sha256(data).hexdigest()}
+    sprites["orchard-" + name] = {**sprite, "asset": key}
+    output(TARGET / file, data)
+terrain["fill"] = "orchard-" + terrain["fill"]
+for row in terrain["surfaces"].values():
+    row["sprite"] = "orchard-" + row["sprite"]
+manifest = dict(schemaVersion=1, id="nz-scenic-gouache-v1", files=files,
+    sprites=sprites, anchors=anchors, terrainThemes={"orchard": terrain})
 text = json.dumps(manifest, indent=2) + "\n"
 output(PACK / "manifest.json", text)
 output(TARGET / "manifest.json", text)

@@ -595,23 +595,6 @@
     ]
   },
   {
-    "id": "view-hills",
-    "file": "view-hills-v1.png",
-    "sha256": "335fdf76096494e4ede104cded834b47b71b54858bb964135540951f9ed2d8ac",
-    "source": "exec-cab7336f-1ac4-4ab7-88e8-16189d171fee.png",
-    "tool": "built-in image_gen",
-    "transparent_background": false,
-    "prompt": "prompts/view-hills.txt",
-    "promptSha256": "d5bc05a1a08e8f9a55f474a8b4df595812f8cd3b4cf7da84a6d279e631338f83",
-    "references": {
-      "art/nz-scenic-journey/production/masters/view-queenstown-v1.png": "ff55bf11a961e2eea48b8598830b8d78a0e808e895cb5dd5e17c317beeebbc85"
-    },
-    "grid": [
-      1,
-      1
-    ]
-  },
-  {
     "id": "view-street-calm",
     "file": "view-street-calm-v1.png",
     "sha256": "bb0ae1271a2b94467564a60ae9ae9b76723a172ffe34f35b0bc369796bc82db5",
@@ -831,5 +814,200 @@
       3,
       2
     ]
+  },
+  {
+    "id": "walk-geothermal",
+    "file": "walk-geothermal-v1.png",
+    "sha256": "e62fc44a13f5e009342d1cf088810ab1166eb637061dd4f84e127cc24347d9f9",
+    "source": "exec-d350c817-e123-4b99-8d3d-21f1a516cbd6.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "prompts/refinement/walk-geothermal.txt",
+    "promptSha256": "85bf250cbb3766c9eaf523cc1209c9274716e01a4324e4fe237d376ef9cc6c34",
+    "references": {
+      "art/nz-scenic-journey/production/masters/hero-geothermal-v1.png": "fc1ed826c5053eb34ff4f78169ec20e9dfb5c135fca66686a97f36fd74c20268",
+      "art/alpine-ascent/production/masters/traveller-alpine-v1.png": "26b5cef7512bfe879832e0c4c640775a2936af873713995513495f52efcaf76a"
+    },
+    "grid": [
+      3,
+      2
+    ]
+  },
+  {
+    "id": "paths",
+    "file": "paths-v1.png",
+    "sha256": "56374a1200d1251d8832a9eab6b8e70f9d95928a5ea25c3e77a7ee00d05f4391",
+    "source": "exec-0b809b6e-4d46-4160-b368-2005f4adeb47.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "prompts/refinement/paths.txt",
+    "promptSha256": "131a81955d947b4e9a317ac8a324f4275cab5d94d60ba0d94f2efc06c2957aaf",
+    "references": {
+      "art/nz-scenic-journey/production/masters/terrain-v1.png": "13ec1706b77e336f13d5edd45b6b31fedd9b0e08d5dc67a3a4cc697a40ea54a1"
+    },
+    "grid": [
+      1,
+      4
+    ],
+    "cropInk": true
+  },
+  {
+    "id": "sky-meteor",
+    "file": "sky-meteor-v1.png",
+    "sha256": "cd27a73e26172aecaef4d8a6fc8e6ffb6c253b62d41ea99dbaf329cf58b34cb7",
+    "source": "exec-9fbeca05-f033-4e45-921a-408c6aef64c1.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/refinement/sky-meteor.txt",
+    "promptSha256": "3ce9d32783bf48b4e83d414450920d2a0ad276fb43636b797234ebe05eab0414",
+    "references": {
+      "art/nz-scenic-journey/production/masters/view-tekapo-v1.png": "74959d183ff4fafd8e2ddc5bed73cb356b799ac6eb69ba49448a49656a5f4e16"
+    },
+    "grid": [
+      2,
+      2
+    ]
+  },
+  {
+    "id": "sky-aurora",
+    "file": "sky-aurora-v1.png",
+    "sha256": "b84d2d37c49b1ade68f8f8e9c25ad1803171670a9d77fad433b5e31b218bd48e",
+    "source": "exec-0a6e9173-0b6a-4590-9eb9-f7788ec7cc74.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/refinement/sky-aurora.txt",
+    "promptSha256": "79e1179d5ca9671a2677df2e77065f72c15f17bbbba8015d5f77e66451e93915",
+    "references": {
+      "art/nz-scenic-journey/production/masters/view-tekapo-v1.png": "74959d183ff4fafd8e2ddc5bed73cb356b799ac6eb69ba49448a49656a5f4e16"
+    },
+    "grid": [
+      2,
+      2
+    ]
+  },
+  {
+    "id": "sky-fireworks",
+    "file": "sky-fireworks-v1.png",
+    "sha256": "24564ff31fda8f9ceeeb9cbe85f41319d99cad40cff090594d54d85d58790e0d",
+    "source": "exec-66291a31-6a2f-4053-a332-c4fa1b3420bf.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "prompts/refinement/sky-fireworks.txt",
+    "promptSha256": "bd0095f37281bc4c13719ba38cf732a7264970f3116804a219568537d18ff259",
+    "references": {
+      "art/nz-scenic-journey/production/masters/view-street-calm-v1.png": "bb0ae1271a2b94467564a60ae9ae9b76723a172ffe34f35b0bc369796bc82db5"
+    },
+    "grid": [
+      2,
+      2
+    ]
+  },
+  {
+    "id": "carry-surf",
+    "file": "carry-surf-v1.png",
+    "sha256": "f725ccd6ff3512458b6d69d17b7ef20c6f04cf542d64d40ed700a5a1e95d5965",
+    "source": "exec-97e4cdd7-5e93-40a6-89d5-4939b385d933.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "prompts/refinement/carry-surf.txt",
+    "promptSha256": "483e3dea819a6b9985b61f4bcd80003398b806d0dda011e7d3f8c4ae7007de28",
+    "references": {
+      "art/nz-scenic-journey/production/masters/hero-beach-v1.png": "44c256989bf896146cf8c63a12214030ecb7ece22955c0b7c5d13d1c543f9b7c",
+      "art/nz-scenic-journey/production/masters/ride-surf-v1.png": "90bd7a8c18475b534cb87af198f8bbb3b0c4ee80c3de0047a37f39040947692d"
+    },
+    "grid": [
+      2,
+      2
+    ]
+  },
+  {
+    "id": "napier-performance",
+    "file": "napier-performance-v1.png",
+    "sha256": "e7381167956ac98371c92a58bb6875a2a7d781570223e2e0d6e1b6260eedb729",
+    "source": "exec-130e9cd5-8367-4f5c-a4b0-b15a121fd540.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "prompts/refinement/napier-performance.txt",
+    "promptSha256": "43e568223e0e305f55da43fb6c64c77e77499d77770c3efe1691db26bbcbd549",
+    "references": {
+      "art/nz-scenic-journey/production/masters/town-v1.png": "c6f048eeff6c46680b1716a78f73889c028d58ad01ea5a2ee4d971c3f4593be7",
+      "art/nz-scenic-journey/production/masters/hero-napier-v1.png": "2be815cc05feceb867d3f9137e279f245c9fad8d122c320199852cf3f3f88637"
+    },
+    "grid": [
+      3,
+      4
+    ]
+  },
+  {
+    "id": "lookout-queenstown",
+    "file": "lookout-queenstown-v1.png",
+    "sha256": "3f3428d586b307d6879b694bdeefe0651110c32aefea0bef61ad7b911fd7c589",
+    "source": "exec-4131efc2-1565-4532-b15c-ce5785895374.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "prompts/refinement/lookout-queenstown.txt",
+    "promptSha256": "2ef8c234f064abe94524516c456a300f21a097c00abf5bbd0a0871079c5cd063",
+    "references": {
+      "art/nz-scenic-journey/production/masters/hero-queenstown-v1.png": "9e3cf674e6f199f69200cb83b0379539630695ebbbba0f56df5c092b0c415d8e",
+      "art/nz-scenic-journey/production/masters/view-queenstown-v1.png": "ff55bf11a961e2eea48b8598830b8d78a0e808e895cb5dd5e17c317beeebbc85"
+    },
+    "grid": [
+      2,
+      2
+    ]
+  },
+  {
+    "id": "surf-waves",
+    "file": "surf-waves-v1.png",
+    "sha256": "2485d2c72a95d651e3aee7df46658c87774f245ea5349e0623ab604862c818c2",
+    "source": "exec-94558d49-7eba-4436-a0cc-2c35852b2da6.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "prompts/refinement/surf-waves.txt",
+    "promptSha256": "85f24e225ed5ea4536568680d81e5f661cc0188ee11f5b717d095876927bb61e",
+    "references": {
+      "art/nz-scenic-journey/production/masters/view-open-sea-v1.png": "33f80fd035eb682ae24a7f4ef44a756fab2cab0dbbfe2fc58457636bb396e028",
+      "art/nz-scenic-journey/production/masters/ride-surf-v1.png": "90bd7a8c18475b534cb87af198f8bbb3b0c4ee80c3de0047a37f39040947692d"
+    },
+    "grid": [
+      2,
+      2
+    ],
+    "cropInk": true
+  },
+  {
+    "id": "view-orchard",
+    "file": "view-orchard-v1.png",
+    "sha256": "a3b1707813909e0b1329eac5857076f287d6ad40fdbc8a9289ff5ebc7a81113f",
+    "source": "exec-57beea21-e30b-4afb-a214-6665cc975f79.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/refinement/view-orchard.txt",
+    "promptSha256": "e60fb193e1b10ddc801a37ce1a9670a65f3753477a1df37cf185c4ee4a068838",
+    "references": {
+      "art/round-door-journey/production/masters/meadow-village-day-v2.png": "ef38c9b002044d53c5c9961ab9c842154305e1e10af3ecd8a059fb8aa3a37712"
+    },
+    "grid": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "orchard-visitors",
+    "file": "orchard-visitors-v1.png",
+    "sha256": "8b52be38666076f497c4a45b7c91248899db38685fb78b9894db34fcf12ea041",
+    "source": "exec-1656ea3d-11d0-4d04-82d7-f39d70930a47.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "prompts/refinement/orchard-visitors.txt",
+    "promptSha256": "2517dfc8527a7307dc8bb9067c178212726777330bd68c1a372180705e954b86",
+    "references": {
+      "art/round-door-journey/production/masters/meadow-village-day-v2.png": "ef38c9b002044d53c5c9961ab9c842154305e1e10af3ecd8a059fb8aa3a37712"
+    },
+    "grid": [
+      4,
+      1
+    ],
+    "cropInk": true
   }
 ]

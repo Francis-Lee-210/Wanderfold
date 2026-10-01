@@ -158,12 +158,6 @@
       "height": 1024,
       "sha256": "13ec1706b77e336f13d5edd45b6b31fedd9b0e08d5dc67a3a4cc697a40ea54a1"
     },
-    "view-hills": {
-      "file": "view-hills-v1.png",
-      "width": 1672,
-      "height": 941,
-      "sha256": "335fdf76096494e4ede104cded834b47b71b54858bb964135540951f9ed2d8ac"
-    },
     "view-street-calm": {
       "file": "view-street-calm-v1.png",
       "width": 1672,
@@ -235,6 +229,78 @@
       "width": 1536,
       "height": 1024,
       "sha256": "766a8a326b114ce0cf1fc62a5b985dc1aa7b0107667874f5c9ef57e8e4dcfc4c"
+    },
+    "walk-geothermal": {
+      "file": "walk-geothermal-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "e62fc44a13f5e009342d1cf088810ab1166eb637061dd4f84e127cc24347d9f9"
+    },
+    "paths": {
+      "file": "paths-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "56374a1200d1251d8832a9eab6b8e70f9d95928a5ea25c3e77a7ee00d05f4391"
+    },
+    "sky-meteor": {
+      "file": "sky-meteor-v1.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "cd27a73e26172aecaef4d8a6fc8e6ffb6c253b62d41ea99dbaf329cf58b34cb7"
+    },
+    "sky-aurora": {
+      "file": "sky-aurora-v1.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "b84d2d37c49b1ade68f8f8e9c25ad1803171670a9d77fad433b5e31b218bd48e"
+    },
+    "sky-fireworks": {
+      "file": "sky-fireworks-v1.png",
+      "width": 1671,
+      "height": 941,
+      "sha256": "24564ff31fda8f9ceeeb9cbe85f41319d99cad40cff090594d54d85d58790e0d"
+    },
+    "carry-surf": {
+      "file": "carry-surf-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "f725ccd6ff3512458b6d69d17b7ef20c6f04cf542d64d40ed700a5a1e95d5965"
+    },
+    "napier-performance": {
+      "file": "napier-performance-v1.png",
+      "width": 1086,
+      "height": 1448,
+      "sha256": "e7381167956ac98371c92a58bb6875a2a7d781570223e2e0d6e1b6260eedb729"
+    },
+    "lookout-queenstown": {
+      "file": "lookout-queenstown-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "3f3428d586b307d6879b694bdeefe0651110c32aefea0bef61ad7b911fd7c589"
+    },
+    "surf-waves": {
+      "file": "surf-waves-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "2485d2c72a95d651e3aee7df46658c87774f245ea5349e0623ab604862c818c2"
+    },
+    "view-orchard": {
+      "file": "view-orchard-v1.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "a3b1707813909e0b1329eac5857076f287d6ad40fdbc8a9289ff5ebc7a81113f"
+    },
+    "orchard-visitors": {
+      "file": "orchard-visitors-v1.png",
+      "width": 1671,
+      "height": 941,
+      "sha256": "8b52be38666076f497c4a45b7c91248899db38685fb78b9894db34fcf12ea041"
+    },
+    "orchard-terrain-props-v1": {
+      "file": "orchard-terrain-props-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "efefbaab94136e2bd9ad683ac209474570ea14672707e670899cbf83fa415748"
     }
   },
   "sprites": {
@@ -1336,15 +1402,6 @@
         512
       ]
     },
-    "view-hills": {
-      "asset": "view-hills",
-      "rect": [
-        0,
-        0,
-        1672,
-        941
-      ]
-    },
     "view-street-calm": {
       "asset": "view-street-calm",
       "rect": [
@@ -1856,6 +1913,483 @@
         512,
         512,
         512
+      ]
+    },
+    "walk-geothermal-0": {
+      "asset": "walk-geothermal",
+      "rect": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    "walk-geothermal-1": {
+      "asset": "walk-geothermal",
+      "rect": [
+        512,
+        0,
+        512,
+        512
+      ]
+    },
+    "walk-geothermal-2": {
+      "asset": "walk-geothermal",
+      "rect": [
+        1024,
+        0,
+        512,
+        512
+      ]
+    },
+    "walk-geothermal-3": {
+      "asset": "walk-geothermal",
+      "rect": [
+        0,
+        512,
+        512,
+        512
+      ]
+    },
+    "walk-geothermal-4": {
+      "asset": "walk-geothermal",
+      "rect": [
+        512,
+        512,
+        512,
+        512
+      ]
+    },
+    "walk-geothermal-5": {
+      "asset": "walk-geothermal",
+      "rect": [
+        1024,
+        512,
+        512,
+        512
+      ]
+    },
+    "paths-0": {
+      "asset": "paths",
+      "rect": [
+        18,
+        63,
+        1501,
+        188
+      ]
+    },
+    "paths-1": {
+      "asset": "paths",
+      "rect": [
+        21,
+        326,
+        1495,
+        155
+      ]
+    },
+    "paths-2": {
+      "asset": "paths",
+      "rect": [
+        11,
+        576,
+        1515,
+        132
+      ]
+    },
+    "paths-3": {
+      "asset": "paths",
+      "rect": [
+        24,
+        796,
+        1491,
+        156
+      ]
+    },
+    "sky-meteor-0": {
+      "asset": "sky-meteor",
+      "rect": [
+        0,
+        0,
+        836,
+        470
+      ]
+    },
+    "sky-meteor-1": {
+      "asset": "sky-meteor",
+      "rect": [
+        836,
+        0,
+        836,
+        470
+      ]
+    },
+    "sky-meteor-2": {
+      "asset": "sky-meteor",
+      "rect": [
+        0,
+        470,
+        836,
+        470
+      ]
+    },
+    "sky-meteor-3": {
+      "asset": "sky-meteor",
+      "rect": [
+        836,
+        470,
+        836,
+        470
+      ]
+    },
+    "sky-aurora-0": {
+      "asset": "sky-aurora",
+      "rect": [
+        0,
+        0,
+        836,
+        470
+      ]
+    },
+    "sky-aurora-1": {
+      "asset": "sky-aurora",
+      "rect": [
+        836,
+        0,
+        836,
+        470
+      ]
+    },
+    "sky-aurora-2": {
+      "asset": "sky-aurora",
+      "rect": [
+        0,
+        470,
+        836,
+        470
+      ]
+    },
+    "sky-aurora-3": {
+      "asset": "sky-aurora",
+      "rect": [
+        836,
+        470,
+        836,
+        470
+      ]
+    },
+    "sky-fireworks-0": {
+      "asset": "sky-fireworks",
+      "rect": [
+        0,
+        0,
+        835,
+        470
+      ]
+    },
+    "sky-fireworks-1": {
+      "asset": "sky-fireworks",
+      "rect": [
+        835,
+        0,
+        835,
+        470
+      ]
+    },
+    "sky-fireworks-2": {
+      "asset": "sky-fireworks",
+      "rect": [
+        0,
+        470,
+        835,
+        470
+      ]
+    },
+    "sky-fireworks-3": {
+      "asset": "sky-fireworks",
+      "rect": [
+        835,
+        470,
+        835,
+        470
+      ]
+    },
+    "carry-surf-0": {
+      "asset": "carry-surf",
+      "rect": [
+        0,
+        0,
+        768,
+        512
+      ]
+    },
+    "carry-surf-1": {
+      "asset": "carry-surf",
+      "rect": [
+        768,
+        0,
+        768,
+        512
+      ]
+    },
+    "carry-surf-2": {
+      "asset": "carry-surf",
+      "rect": [
+        0,
+        512,
+        768,
+        512
+      ]
+    },
+    "carry-surf-3": {
+      "asset": "carry-surf",
+      "rect": [
+        768,
+        512,
+        768,
+        512
+      ]
+    },
+    "napier-performance-0": {
+      "asset": "napier-performance",
+      "rect": [
+        0,
+        0,
+        362,
+        362
+      ]
+    },
+    "napier-performance-1": {
+      "asset": "napier-performance",
+      "rect": [
+        362,
+        0,
+        362,
+        362
+      ]
+    },
+    "napier-performance-2": {
+      "asset": "napier-performance",
+      "rect": [
+        724,
+        0,
+        362,
+        362
+      ]
+    },
+    "napier-performance-3": {
+      "asset": "napier-performance",
+      "rect": [
+        0,
+        362,
+        362,
+        362
+      ]
+    },
+    "napier-performance-4": {
+      "asset": "napier-performance",
+      "rect": [
+        362,
+        362,
+        362,
+        362
+      ]
+    },
+    "napier-performance-5": {
+      "asset": "napier-performance",
+      "rect": [
+        724,
+        362,
+        362,
+        362
+      ]
+    },
+    "napier-performance-6": {
+      "asset": "napier-performance",
+      "rect": [
+        0,
+        724,
+        362,
+        362
+      ]
+    },
+    "napier-performance-7": {
+      "asset": "napier-performance",
+      "rect": [
+        362,
+        724,
+        362,
+        362
+      ]
+    },
+    "napier-performance-8": {
+      "asset": "napier-performance",
+      "rect": [
+        724,
+        724,
+        362,
+        362
+      ]
+    },
+    "napier-performance-9": {
+      "asset": "napier-performance",
+      "rect": [
+        0,
+        1086,
+        362,
+        362
+      ]
+    },
+    "napier-performance-10": {
+      "asset": "napier-performance",
+      "rect": [
+        362,
+        1086,
+        362,
+        362
+      ]
+    },
+    "napier-performance-11": {
+      "asset": "napier-performance",
+      "rect": [
+        724,
+        1086,
+        362,
+        362
+      ]
+    },
+    "lookout-queenstown-0": {
+      "asset": "lookout-queenstown",
+      "rect": [
+        0,
+        0,
+        768,
+        512
+      ]
+    },
+    "lookout-queenstown-1": {
+      "asset": "lookout-queenstown",
+      "rect": [
+        768,
+        0,
+        768,
+        512
+      ]
+    },
+    "lookout-queenstown-2": {
+      "asset": "lookout-queenstown",
+      "rect": [
+        0,
+        512,
+        768,
+        512
+      ]
+    },
+    "lookout-queenstown-3": {
+      "asset": "lookout-queenstown",
+      "rect": [
+        768,
+        512,
+        768,
+        512
+      ]
+    },
+    "surf-waves-0": {
+      "asset": "surf-waves",
+      "rect": [
+        19,
+        214,
+        738,
+        214
+      ]
+    },
+    "surf-waves-1": {
+      "asset": "surf-waves",
+      "rect": [
+        779,
+        160,
+        738,
+        270
+      ]
+    },
+    "surf-waves-2": {
+      "asset": "surf-waves",
+      "rect": [
+        15,
+        601,
+        744,
+        270
+      ]
+    },
+    "surf-waves-3": {
+      "asset": "surf-waves",
+      "rect": [
+        783,
+        657,
+        740,
+        217
+      ]
+    },
+    "view-orchard": {
+      "asset": "view-orchard",
+      "rect": [
+        0,
+        0,
+        1672,
+        941
+      ]
+    },
+    "orchard-visitors-0": {
+      "asset": "orchard-visitors",
+      "rect": [
+        58,
+        93,
+        342,
+        785
+      ]
+    },
+    "orchard-visitors-1": {
+      "asset": "orchard-visitors",
+      "rect": [
+        465,
+        30,
+        358,
+        846
+      ]
+    },
+    "orchard-visitors-2": {
+      "asset": "orchard-visitors",
+      "rect": [
+        874,
+        84,
+        353,
+        784
+      ]
+    },
+    "orchard-visitors-3": {
+      "asset": "orchard-visitors",
+      "rect": [
+        1276,
+        40,
+        311,
+        834
+      ]
+    },
+    "orchard-grass-surface": {
+      "asset": "orchard-terrain-props-v1",
+      "rect": [
+        25,
+        238,
+        462,
+        198
+      ]
+    },
+    "orchard-grass-fill": {
+      "asset": "orchard-terrain-props-v1",
+      "rect": [
+        120,
+        318,
+        250,
+        110
       ]
     }
   },
@@ -2390,11 +2924,6 @@
       "height": 512,
       "pivot": 384.0
     },
-    "view-hills": {
-      "feet": 941,
-      "height": 941,
-      "pivot": 836.0
-    },
     "view-street-calm": {
       "feet": 941,
       "height": 941,
@@ -2679,6 +3208,230 @@
       "feet": 481,
       "height": 470,
       "pivot": 285.5
+    },
+    "walk-geothermal-0": {
+      "feet": 507,
+      "height": 459,
+      "pivot": 288.5
+    },
+    "walk-geothermal-1": {
+      "feet": 509,
+      "height": 459,
+      "pivot": 262.5
+    },
+    "walk-geothermal-2": {
+      "feet": 510,
+      "height": 459,
+      "pivot": 232.5
+    },
+    "walk-geothermal-3": {
+      "feet": 483,
+      "height": 459,
+      "pivot": 292.5
+    },
+    "walk-geothermal-4": {
+      "feet": 483,
+      "height": 459,
+      "pivot": 269.5
+    },
+    "walk-geothermal-5": {
+      "feet": 484,
+      "height": 459,
+      "pivot": 234.0
+    },
+    "sky-meteor-0": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "sky-meteor-1": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "sky-meteor-2": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "sky-meteor-3": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "sky-aurora-0": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "sky-aurora-1": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "sky-aurora-2": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "sky-aurora-3": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "sky-fireworks-0": {
+      "feet": 470,
+      "height": 454,
+      "pivot": 600.0
+    },
+    "sky-fireworks-1": {
+      "feet": 356,
+      "height": 454,
+      "pivot": 444.0
+    },
+    "sky-fireworks-2": {
+      "feet": 384,
+      "height": 454,
+      "pivot": 424.0
+    },
+    "sky-fireworks-3": {
+      "feet": 314,
+      "height": 454,
+      "pivot": 437.5
+    },
+    "carry-surf-0": {
+      "feet": 511,
+      "height": 489,
+      "pivot": 405.0
+    },
+    "carry-surf-1": {
+      "feet": 511,
+      "height": 489,
+      "pivot": 363.5
+    },
+    "carry-surf-2": {
+      "feet": 468,
+      "height": 489,
+      "pivot": 407.5
+    },
+    "carry-surf-3": {
+      "feet": 464,
+      "height": 489,
+      "pivot": 386.5
+    },
+    "napier-performance-0": {
+      "feet": 362,
+      "height": 345,
+      "pivot": 219.0
+    },
+    "napier-performance-1": {
+      "feet": 362,
+      "height": 345,
+      "pivot": 193.5
+    },
+    "napier-performance-2": {
+      "feet": 362,
+      "height": 345,
+      "pivot": 174.0
+    },
+    "napier-performance-3": {
+      "feet": 362,
+      "height": 345,
+      "pivot": 212.5
+    },
+    "napier-performance-4": {
+      "feet": 362,
+      "height": 345,
+      "pivot": 185.0
+    },
+    "napier-performance-5": {
+      "feet": 362,
+      "height": 345,
+      "pivot": 178.5
+    },
+    "napier-performance-6": {
+      "feet": 361,
+      "height": 345,
+      "pivot": 196.5
+    },
+    "napier-performance-7": {
+      "feet": 361,
+      "height": 345,
+      "pivot": 192.5
+    },
+    "napier-performance-8": {
+      "feet": 362,
+      "height": 345,
+      "pivot": 187.5
+    },
+    "napier-performance-9": {
+      "feet": 349,
+      "height": 345,
+      "pivot": 210.0
+    },
+    "napier-performance-10": {
+      "feet": 349,
+      "height": 345,
+      "pivot": 194.5
+    },
+    "napier-performance-11": {
+      "feet": 349,
+      "height": 345,
+      "pivot": 177.5
+    },
+    "lookout-queenstown-0": {
+      "feet": 501,
+      "height": 482,
+      "pivot": 471.0
+    },
+    "lookout-queenstown-1": {
+      "feet": 501,
+      "height": 482,
+      "pivot": 314.5
+    },
+    "lookout-queenstown-2": {
+      "feet": 486,
+      "height": 482,
+      "pivot": 499.5
+    },
+    "lookout-queenstown-3": {
+      "feet": 486,
+      "height": 482,
+      "pivot": 336.0
+    },
+    "view-orchard": {
+      "feet": 941,
+      "height": 941,
+      "pivot": 836.0
+    }
+  },
+  "terrainThemes": {
+    "orchard": {
+      "fill": "orchard-grass-fill",
+      "baseColor": "#695339",
+      "fillWidth": 150,
+      "fillHeight": 80,
+      "fillPattern": "staggered",
+      "ribbonScale": 0.4,
+      "ribbonDepth": 70,
+      "ribbonRise": 8,
+      "surfaces": {
+        "flat": {
+          "sprite": "orchard-grass-surface",
+          "baselineStart": 34,
+          "baselineEnd": 34
+        },
+        "up": {
+          "sprite": "orchard-grass-surface",
+          "baselineStart": 34,
+          "baselineEnd": 34
+        },
+        "down": {
+          "sprite": "orchard-grass-surface",
+          "baselineStart": 34,
+          "baselineEnd": 34
+        }
+      }
     }
   }
 }
