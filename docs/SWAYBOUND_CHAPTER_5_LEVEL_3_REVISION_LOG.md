@@ -128,3 +128,15 @@ Milestone E checks (Node 24.20.0, Flutter 3.47.2):
 | `git diff --check` | PASS |
 
 The initial sandboxed Flutter/root-build attempts could not write the external SDK cache; the authorized escalated checks above completed successfully. No repository dependency or toolchain upgrade was made. Physical voice sensitivity, motion comfort and sustained frame timing remain device acceptance, not inferred from fake sensor readings or these captures.
+
+Local rollback point for Milestone E: `6182633` (`fix(round-door): address follow-up traversal and scene feedback`).
+
+### Follow-up build and iPhone handoff
+
+- `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/round-door/build-preview.sh`: PASS. The rebuilt preview stage bytes match the current source. Browser interaction was not retried after the prior access denial.
+- `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/round_door_main.dart`: PASS, signed `Runner.app` (310.6 MB).
+- Read back the iOS bundle: stage JSON, companions map, art manifest and foreground cottage match source SHA-256 bytes.
+- `xcrun devicectl device install app --device <paired-iPhone> apps/mobile/build/ios/iphoneos/Runner.app`: PASS on RIO’s iPhone 16 Pro.
+- `xcrun devicectl device process launch --device <paired-iPhone> --terminate-existing nz.ac.auckland.cs734.swaybound`: PASS, application launched. This supersedes the earlier locked-phone launch failure; it does not establish a completed human playthrough.
+
+Branch remains `feat/66-hobbiton-mordor-journey-stage-5-3`. No push, PR or merge. Remaining human checks: short-sound sensitivity, hint-change smoothness on the phone, timed lava crossing, chase/bridge margin and acceptance of grounded feast/brush art.

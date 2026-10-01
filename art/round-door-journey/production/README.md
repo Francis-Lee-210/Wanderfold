@@ -14,6 +14,6 @@ M01 watermill and M02 orchard deliveries now form the playable pre-cloak region.
 
 Only checked stages are committed locally. No push, pull request or merge is part of this work. Original synthesized audio and shared game cues are retained.
 
-The final preview and signed iPhone Profile package were built and installed. Device launch was blocked by the lock screen; user acceptance remains pending. Browser access was denied during this handoff, so `review/browser-preview.png` remains historical evidence only. Current captures use the real painter with each region’s actual loaded asset set. See the revision log for exact commands and limits.
+The R17–R23 preview and signed iPhone Profile package were built, installed and successfully launched. User playthrough acceptance remains pending; the earlier lock-screen failure is historical. Browser access was denied during this handoff, so `review/browser-preview.png` remains historical evidence only. Current captures use the real painter with each region’s actual loaded asset set. See the revision log for exact commands and limits.
 
 Latest follow-up: the watermill maximum now meets its left bank; the threshold portal contains the final exit; lava reaches three equal-height islands. Feast seating/contact anchors and the brush-only crop were corrected without changing any master pixels. Updated painter evidence includes the endpoint and warning/active fire shelf. See the revision log for current verification rather than treating the earlier device build as current.
