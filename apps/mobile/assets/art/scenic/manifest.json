@@ -1,0 +1,1814 @@
+{
+  "schemaVersion": 1,
+  "id": "nz-scenic-gouache-v1",
+  "files": {
+    "view-forest": {
+      "file": "view-forest-v1.png",
+      "width": 1659,
+      "height": 948,
+      "sha256": "eb3e9cf21a8c5fea68b43fd1833a8fc954af80830b0c1c4228f78c662826fdc0"
+    },
+    "view-dunes": {
+      "file": "view-dunes-v1.png",
+      "width": 1659,
+      "height": 948,
+      "sha256": "6e2c348dfb31eb6e5188320edace8de174577262aab66318f690a7e501ba2b13"
+    },
+    "view-beach": {
+      "file": "view-beach-v1.png",
+      "width": 1659,
+      "height": 948,
+      "sha256": "9924f19e4904d6eda7a450c430dd69ead8997ef03fc15fc85d0e77eddeafd956"
+    },
+    "view-geothermal": {
+      "file": "view-geothermal-v1.png",
+      "width": 1659,
+      "height": 948,
+      "sha256": "348389ef8cf826a2aee244e667dd7b86b87cd9bfe4002a2727330e4a8adaa249"
+    },
+    "view-napier": {
+      "file": "view-napier-v1.png",
+      "width": 1659,
+      "height": 948,
+      "sha256": "e1f535de4ae311794754efb4c778391b20595b39b251ccfbf7e818f29bb88b3d"
+    },
+    "view-queenstown": {
+      "file": "view-queenstown-v1.png",
+      "width": 1660,
+      "height": 948,
+      "sha256": "ff55bf11a961e2eea48b8598830b8d78a0e808e895cb5dd5e17c317beeebbc85"
+    },
+    "view-milford": {
+      "file": "view-milford-v1.png",
+      "width": 1659,
+      "height": 948,
+      "sha256": "e0816170a1f0925ddab234fbef8c28810176a7c952eda0ee5cd5be45603ce832"
+    },
+    "view-tekapo": {
+      "file": "view-tekapo-v1.png",
+      "width": 1659,
+      "height": 948,
+      "sha256": "74959d183ff4fafd8e2ddc5bed73cb356b799ac6eb69ba49448a49656a5f4e16"
+    },
+    "nature": {
+      "file": "nature-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "ce09b1315d4d1f5d586dcb151ca6947217ab00ff07c31ab9a9c4f5e0f5f2d0bb"
+    },
+    "town": {
+      "file": "town-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "c6f048eeff6c46680b1716a78f73889c028d58ad01ea5a2ee4d971c3f4593be7"
+    },
+    "hero-forest": {
+      "file": "hero-forest-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "ff85661950c9e6766919299ee48891bbf6febf2b2b51763e1c7f90d5db63773a"
+    },
+    "hero-dunes": {
+      "file": "hero-dunes-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "67b294c21f837a3cffcaae8976b5fcbc7f8b9b3162f818e1b683ad2679197335"
+    },
+    "hero-beach": {
+      "file": "hero-beach-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "44c256989bf896146cf8c63a12214030ecb7ece22955c0b7c5d13d1c543f9b7c"
+    },
+    "hero-geothermal": {
+      "file": "hero-geothermal-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "fc1ed826c5053eb34ff4f78169ec20e9dfb5c135fca66686a97f36fd74c20268"
+    },
+    "hero-napier": {
+      "file": "hero-napier-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "2be815cc05feceb867d3f9137e279f245c9fad8d122c320199852cf3f3f88637"
+    },
+    "hero-queenstown": {
+      "file": "hero-queenstown-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "9e3cf674e6f199f69200cb83b0379539630695ebbbba0f56df5c092b0c415d8e"
+    },
+    "hero-milford": {
+      "file": "hero-milford-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "078f97da0058066b69dc23d2be964f130f71ca0edaec92633b0d0cb95cb4a611"
+    },
+    "hero-tekapo": {
+      "file": "hero-tekapo-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "af9925740f5943b54c735c4cc889f564782e91e8eb60c7e95495a348c07177f3"
+    },
+    "hero-street": {
+      "file": "hero-street-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "4d176db9b3c94752ff8eb21b025be6444a7ae93941e1dbd8f10004d3e3419bf7"
+    },
+    "hero-tower": {
+      "file": "hero-tower-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "037e45f8d46ef06049f99f760cee9ddf99d853509a42251574021156b7ed9418"
+    },
+    "ride-sand": {
+      "file": "ride-sand-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "2aedbbfc9e18489ab7adef5cc0c1b944c991e283937cbaf903658727c09a30f8"
+    },
+    "ride-surf": {
+      "file": "ride-surf-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "90bd7a8c18475b534cb87af198f8bbb3b0c4ee80c3de0047a37f39040947692d"
+    },
+    "ride-row": {
+      "file": "ride-row-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "aff148a20701207dcb901c0d4be846cb91ad52b852fc1cde11040bb59b7e8bd7"
+    },
+    "view-street": {
+      "file": "view-street-v1.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "0aefa3d0198da9c9cde51b6bd4c9503ddf15ef4f552c84b434c739fe622c7d91"
+    },
+    "view-tower": {
+      "file": "view-tower-v1.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "da231674967fe901d9f3855dd270873e7cd8727c5b55107115cca978389ae655"
+    },
+    "terrain": {
+      "file": "terrain-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "13ec1706b77e336f13d5edd45b6b31fedd9b0e08d5dc67a3a4cc697a40ea54a1"
+    },
+    "view-hills": {
+      "file": "view-hills-v1.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "335fdf76096494e4ede104cded834b47b71b54858bb964135540951f9ed2d8ac"
+    }
+  },
+  "sprites": {
+    "view-forest": {
+      "asset": "view-forest",
+      "rect": [
+        0,
+        0,
+        1659,
+        948
+      ]
+    },
+    "view-dunes": {
+      "asset": "view-dunes",
+      "rect": [
+        0,
+        0,
+        1659,
+        948
+      ]
+    },
+    "view-beach": {
+      "asset": "view-beach",
+      "rect": [
+        0,
+        0,
+        1659,
+        948
+      ]
+    },
+    "view-geothermal": {
+      "asset": "view-geothermal",
+      "rect": [
+        0,
+        0,
+        1659,
+        948
+      ]
+    },
+    "view-napier": {
+      "asset": "view-napier",
+      "rect": [
+        0,
+        0,
+        1659,
+        948
+      ]
+    },
+    "view-queenstown": {
+      "asset": "view-queenstown",
+      "rect": [
+        0,
+        0,
+        1660,
+        948
+      ]
+    },
+    "view-milford": {
+      "asset": "view-milford",
+      "rect": [
+        0,
+        0,
+        1659,
+        948
+      ]
+    },
+    "view-tekapo": {
+      "asset": "view-tekapo",
+      "rect": [
+        0,
+        0,
+        1659,
+        948
+      ]
+    },
+    "fern": {
+      "asset": "nature",
+      "rect": [
+        17,
+        149,
+        386,
+        354
+      ]
+    },
+    "grass": {
+      "asset": "nature",
+      "rect": [
+        416,
+        90,
+        352,
+        399
+      ]
+    },
+    "kiwi-0": {
+      "asset": "nature",
+      "rect": [
+        803,
+        236,
+        322,
+        237
+      ]
+    },
+    "kiwi-1": {
+      "asset": "nature",
+      "rect": [
+        1184,
+        246,
+        322,
+        234
+      ]
+    },
+    "seed": {
+      "asset": "nature",
+      "rect": [
+        43,
+        627,
+        299,
+        270
+      ]
+    },
+    "plank": {
+      "asset": "nature",
+      "rect": [
+        388,
+        707,
+        376,
+        176
+      ]
+    },
+    "ledge": {
+      "asset": "nature",
+      "rect": [
+        780,
+        709,
+        361,
+        170
+      ]
+    },
+    "foam": {
+      "asset": "nature",
+      "rect": [
+        1160,
+        720,
+        360,
+        132
+      ]
+    },
+    "bench": {
+      "asset": "town",
+      "rect": [
+        66,
+        345,
+        352,
+        194
+      ]
+    },
+    "lamp": {
+      "asset": "town",
+      "rect": [
+        500,
+        61,
+        102,
+        475
+      ]
+    },
+    "band": {
+      "asset": "town",
+      "rect": [
+        742,
+        252,
+        306,
+        285
+      ]
+    },
+    "church": {
+      "asset": "town",
+      "rect": [
+        1059,
+        129,
+        462,
+        409
+      ]
+    },
+    "telescope": {
+      "asset": "town",
+      "rect": [
+        85,
+        617,
+        219,
+        347
+      ]
+    },
+    "window": {
+      "asset": "town",
+      "rect": [
+        485,
+        580,
+        119,
+        387
+      ]
+    },
+    "railing": {
+      "asset": "town",
+      "rect": [
+        701,
+        746,
+        387,
+        203
+      ]
+    },
+    "round-hill": {
+      "asset": "town",
+      "rect": [
+        1104,
+        656,
+        419,
+        320
+      ]
+    },
+    "hero-forest-0": {
+      "asset": "hero-forest",
+      "rect": [
+        0,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-forest-1": {
+      "asset": "hero-forest",
+      "rect": [
+        384,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-forest-2": {
+      "asset": "hero-forest",
+      "rect": [
+        768,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-forest-3": {
+      "asset": "hero-forest",
+      "rect": [
+        1152,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-forest-4": {
+      "asset": "hero-forest",
+      "rect": [
+        0,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-forest-5": {
+      "asset": "hero-forest",
+      "rect": [
+        384,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-forest-6": {
+      "asset": "hero-forest",
+      "rect": [
+        768,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-forest-7": {
+      "asset": "hero-forest",
+      "rect": [
+        1152,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-dunes-0": {
+      "asset": "hero-dunes",
+      "rect": [
+        0,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-dunes-1": {
+      "asset": "hero-dunes",
+      "rect": [
+        384,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-dunes-2": {
+      "asset": "hero-dunes",
+      "rect": [
+        768,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-dunes-3": {
+      "asset": "hero-dunes",
+      "rect": [
+        1152,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-dunes-4": {
+      "asset": "hero-dunes",
+      "rect": [
+        0,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-dunes-5": {
+      "asset": "hero-dunes",
+      "rect": [
+        384,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-dunes-6": {
+      "asset": "hero-dunes",
+      "rect": [
+        768,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-dunes-7": {
+      "asset": "hero-dunes",
+      "rect": [
+        1152,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-beach-0": {
+      "asset": "hero-beach",
+      "rect": [
+        0,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-beach-1": {
+      "asset": "hero-beach",
+      "rect": [
+        384,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-beach-2": {
+      "asset": "hero-beach",
+      "rect": [
+        768,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-beach-3": {
+      "asset": "hero-beach",
+      "rect": [
+        1152,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-beach-4": {
+      "asset": "hero-beach",
+      "rect": [
+        0,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-beach-5": {
+      "asset": "hero-beach",
+      "rect": [
+        384,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-beach-6": {
+      "asset": "hero-beach",
+      "rect": [
+        768,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-beach-7": {
+      "asset": "hero-beach",
+      "rect": [
+        1152,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-geothermal-0": {
+      "asset": "hero-geothermal",
+      "rect": [
+        0,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-geothermal-1": {
+      "asset": "hero-geothermal",
+      "rect": [
+        384,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-geothermal-2": {
+      "asset": "hero-geothermal",
+      "rect": [
+        768,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-geothermal-3": {
+      "asset": "hero-geothermal",
+      "rect": [
+        1152,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-geothermal-4": {
+      "asset": "hero-geothermal",
+      "rect": [
+        0,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-geothermal-5": {
+      "asset": "hero-geothermal",
+      "rect": [
+        384,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-geothermal-6": {
+      "asset": "hero-geothermal",
+      "rect": [
+        768,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-geothermal-7": {
+      "asset": "hero-geothermal",
+      "rect": [
+        1152,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-napier-0": {
+      "asset": "hero-napier",
+      "rect": [
+        0,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-napier-1": {
+      "asset": "hero-napier",
+      "rect": [
+        384,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-napier-2": {
+      "asset": "hero-napier",
+      "rect": [
+        768,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-napier-3": {
+      "asset": "hero-napier",
+      "rect": [
+        1152,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-napier-4": {
+      "asset": "hero-napier",
+      "rect": [
+        0,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-napier-5": {
+      "asset": "hero-napier",
+      "rect": [
+        384,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-napier-6": {
+      "asset": "hero-napier",
+      "rect": [
+        768,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-napier-7": {
+      "asset": "hero-napier",
+      "rect": [
+        1152,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-queenstown-0": {
+      "asset": "hero-queenstown",
+      "rect": [
+        0,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-queenstown-1": {
+      "asset": "hero-queenstown",
+      "rect": [
+        384,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-queenstown-2": {
+      "asset": "hero-queenstown",
+      "rect": [
+        768,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-queenstown-3": {
+      "asset": "hero-queenstown",
+      "rect": [
+        1152,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-queenstown-4": {
+      "asset": "hero-queenstown",
+      "rect": [
+        0,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-queenstown-5": {
+      "asset": "hero-queenstown",
+      "rect": [
+        384,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-queenstown-6": {
+      "asset": "hero-queenstown",
+      "rect": [
+        768,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-queenstown-7": {
+      "asset": "hero-queenstown",
+      "rect": [
+        1152,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-milford-0": {
+      "asset": "hero-milford",
+      "rect": [
+        0,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-milford-1": {
+      "asset": "hero-milford",
+      "rect": [
+        384,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-milford-2": {
+      "asset": "hero-milford",
+      "rect": [
+        768,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-milford-3": {
+      "asset": "hero-milford",
+      "rect": [
+        1152,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-milford-4": {
+      "asset": "hero-milford",
+      "rect": [
+        0,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-milford-5": {
+      "asset": "hero-milford",
+      "rect": [
+        384,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-milford-6": {
+      "asset": "hero-milford",
+      "rect": [
+        768,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-milford-7": {
+      "asset": "hero-milford",
+      "rect": [
+        1152,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-tekapo-0": {
+      "asset": "hero-tekapo",
+      "rect": [
+        0,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-tekapo-1": {
+      "asset": "hero-tekapo",
+      "rect": [
+        384,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-tekapo-2": {
+      "asset": "hero-tekapo",
+      "rect": [
+        768,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-tekapo-3": {
+      "asset": "hero-tekapo",
+      "rect": [
+        1152,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-tekapo-4": {
+      "asset": "hero-tekapo",
+      "rect": [
+        0,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-tekapo-5": {
+      "asset": "hero-tekapo",
+      "rect": [
+        384,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-tekapo-6": {
+      "asset": "hero-tekapo",
+      "rect": [
+        768,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-tekapo-7": {
+      "asset": "hero-tekapo",
+      "rect": [
+        1152,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-street-0": {
+      "asset": "hero-street",
+      "rect": [
+        0,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-street-1": {
+      "asset": "hero-street",
+      "rect": [
+        384,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-street-2": {
+      "asset": "hero-street",
+      "rect": [
+        768,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-street-3": {
+      "asset": "hero-street",
+      "rect": [
+        1152,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-street-4": {
+      "asset": "hero-street",
+      "rect": [
+        0,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-street-5": {
+      "asset": "hero-street",
+      "rect": [
+        384,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-street-6": {
+      "asset": "hero-street",
+      "rect": [
+        768,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-street-7": {
+      "asset": "hero-street",
+      "rect": [
+        1152,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-tower-0": {
+      "asset": "hero-tower",
+      "rect": [
+        0,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-tower-1": {
+      "asset": "hero-tower",
+      "rect": [
+        384,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-tower-2": {
+      "asset": "hero-tower",
+      "rect": [
+        768,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-tower-3": {
+      "asset": "hero-tower",
+      "rect": [
+        1152,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-tower-4": {
+      "asset": "hero-tower",
+      "rect": [
+        0,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-tower-5": {
+      "asset": "hero-tower",
+      "rect": [
+        384,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-tower-6": {
+      "asset": "hero-tower",
+      "rect": [
+        768,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-tower-7": {
+      "asset": "hero-tower",
+      "rect": [
+        1152,
+        512,
+        384,
+        512
+      ]
+    },
+    "ride-sand-0": {
+      "asset": "ride-sand",
+      "rect": [
+        0,
+        0,
+        768,
+        512
+      ]
+    },
+    "ride-sand-1": {
+      "asset": "ride-sand",
+      "rect": [
+        768,
+        0,
+        768,
+        512
+      ]
+    },
+    "ride-sand-2": {
+      "asset": "ride-sand",
+      "rect": [
+        0,
+        512,
+        768,
+        512
+      ]
+    },
+    "ride-sand-3": {
+      "asset": "ride-sand",
+      "rect": [
+        768,
+        512,
+        768,
+        512
+      ]
+    },
+    "ride-surf-0": {
+      "asset": "ride-surf",
+      "rect": [
+        0,
+        0,
+        768,
+        512
+      ]
+    },
+    "ride-surf-1": {
+      "asset": "ride-surf",
+      "rect": [
+        768,
+        0,
+        768,
+        512
+      ]
+    },
+    "ride-surf-2": {
+      "asset": "ride-surf",
+      "rect": [
+        0,
+        512,
+        768,
+        512
+      ]
+    },
+    "ride-surf-3": {
+      "asset": "ride-surf",
+      "rect": [
+        768,
+        512,
+        768,
+        512
+      ]
+    },
+    "ride-row-0": {
+      "asset": "ride-row",
+      "rect": [
+        0,
+        0,
+        768,
+        512
+      ]
+    },
+    "ride-row-1": {
+      "asset": "ride-row",
+      "rect": [
+        768,
+        0,
+        768,
+        512
+      ]
+    },
+    "ride-row-2": {
+      "asset": "ride-row",
+      "rect": [
+        0,
+        512,
+        768,
+        512
+      ]
+    },
+    "ride-row-3": {
+      "asset": "ride-row",
+      "rect": [
+        768,
+        512,
+        768,
+        512
+      ]
+    },
+    "view-street": {
+      "asset": "view-street",
+      "rect": [
+        0,
+        0,
+        1672,
+        941
+      ]
+    },
+    "view-tower": {
+      "asset": "view-tower",
+      "rect": [
+        0,
+        0,
+        1672,
+        941
+      ]
+    },
+    "sand-ground": {
+      "asset": "terrain",
+      "rect": [
+        0,
+        0,
+        768,
+        512
+      ]
+    },
+    "stone-ground": {
+      "asset": "terrain",
+      "rect": [
+        768,
+        0,
+        768,
+        512
+      ]
+    },
+    "paving-ground": {
+      "asset": "terrain",
+      "rect": [
+        0,
+        512,
+        768,
+        512
+      ]
+    },
+    "shingle-ground": {
+      "asset": "terrain",
+      "rect": [
+        768,
+        512,
+        768,
+        512
+      ]
+    },
+    "view-hills": {
+      "asset": "view-hills",
+      "rect": [
+        0,
+        0,
+        1672,
+        941
+      ]
+    }
+  },
+  "anchors": {
+    "view-forest": {
+      "feet": 948,
+      "height": 948,
+      "pivot": 829.5
+    },
+    "view-dunes": {
+      "feet": 948,
+      "height": 948,
+      "pivot": 829.5
+    },
+    "view-beach": {
+      "feet": 948,
+      "height": 948,
+      "pivot": 829.5
+    },
+    "view-geothermal": {
+      "feet": 948,
+      "height": 948,
+      "pivot": 829.5
+    },
+    "view-napier": {
+      "feet": 948,
+      "height": 948,
+      "pivot": 829.5
+    },
+    "view-queenstown": {
+      "feet": 948,
+      "height": 948,
+      "pivot": 830.0
+    },
+    "view-milford": {
+      "feet": 948,
+      "height": 948,
+      "pivot": 829.5
+    },
+    "view-tekapo": {
+      "feet": 948,
+      "height": 948,
+      "pivot": 829.5
+    },
+    "hero-forest-0": {
+      "feet": 498,
+      "height": 448,
+      "pivot": 173.5
+    },
+    "hero-forest-1": {
+      "feet": 499,
+      "height": 448,
+      "pivot": 185.5
+    },
+    "hero-forest-2": {
+      "feet": 501,
+      "height": 448,
+      "pivot": 190.0
+    },
+    "hero-forest-3": {
+      "feet": 499,
+      "height": 448,
+      "pivot": 202.0
+    },
+    "hero-forest-4": {
+      "feet": 462,
+      "height": 448,
+      "pivot": 203.5
+    },
+    "hero-forest-5": {
+      "feet": 433,
+      "height": 448,
+      "pivot": 199.5
+    },
+    "hero-forest-6": {
+      "feet": 460,
+      "height": 448,
+      "pivot": 207.0
+    },
+    "hero-forest-7": {
+      "feet": 470,
+      "height": 448,
+      "pivot": 204.5
+    },
+    "hero-dunes-0": {
+      "feet": 491,
+      "height": 442,
+      "pivot": 194.5
+    },
+    "hero-dunes-1": {
+      "feet": 491,
+      "height": 442,
+      "pivot": 205.0
+    },
+    "hero-dunes-2": {
+      "feet": 491,
+      "height": 442,
+      "pivot": 199.0
+    },
+    "hero-dunes-3": {
+      "feet": 491,
+      "height": 442,
+      "pivot": 204.5
+    },
+    "hero-dunes-4": {
+      "feet": 464,
+      "height": 442,
+      "pivot": 207.5
+    },
+    "hero-dunes-5": {
+      "feet": 452,
+      "height": 442,
+      "pivot": 197.5
+    },
+    "hero-dunes-6": {
+      "feet": 463,
+      "height": 442,
+      "pivot": 202.5
+    },
+    "hero-dunes-7": {
+      "feet": 465,
+      "height": 442,
+      "pivot": 202.0
+    },
+    "hero-beach-0": {
+      "feet": 504,
+      "height": 474,
+      "pivot": 223.0
+    },
+    "hero-beach-1": {
+      "feet": 502,
+      "height": 474,
+      "pivot": 214.5
+    },
+    "hero-beach-2": {
+      "feet": 503,
+      "height": 474,
+      "pivot": 206.5
+    },
+    "hero-beach-3": {
+      "feet": 505,
+      "height": 474,
+      "pivot": 191.5
+    },
+    "hero-beach-4": {
+      "feet": 473,
+      "height": 474,
+      "pivot": 228.0
+    },
+    "hero-beach-5": {
+      "feet": 442,
+      "height": 474,
+      "pivot": 223.0
+    },
+    "hero-beach-6": {
+      "feet": 462,
+      "height": 474,
+      "pivot": 214.5
+    },
+    "hero-beach-7": {
+      "feet": 474,
+      "height": 474,
+      "pivot": 187.5
+    },
+    "hero-geothermal-0": {
+      "feet": 498,
+      "height": 441,
+      "pivot": 232.0
+    },
+    "hero-geothermal-1": {
+      "feet": 495,
+      "height": 441,
+      "pivot": 205.5
+    },
+    "hero-geothermal-2": {
+      "feet": 500,
+      "height": 441,
+      "pivot": 186.5
+    },
+    "hero-geothermal-3": {
+      "feet": 498,
+      "height": 441,
+      "pivot": 178.5
+    },
+    "hero-geothermal-4": {
+      "feet": 464,
+      "height": 441,
+      "pivot": 224.5
+    },
+    "hero-geothermal-5": {
+      "feet": 455,
+      "height": 441,
+      "pivot": 215.5
+    },
+    "hero-geothermal-6": {
+      "feet": 463,
+      "height": 441,
+      "pivot": 191.0
+    },
+    "hero-geothermal-7": {
+      "feet": 474,
+      "height": 441,
+      "pivot": 187.0
+    },
+    "hero-napier-0": {
+      "feet": 501,
+      "height": 473,
+      "pivot": 212.5
+    },
+    "hero-napier-1": {
+      "feet": 499,
+      "height": 473,
+      "pivot": 207.0
+    },
+    "hero-napier-2": {
+      "feet": 501,
+      "height": 473,
+      "pivot": 198.5
+    },
+    "hero-napier-3": {
+      "feet": 499,
+      "height": 473,
+      "pivot": 195.0
+    },
+    "hero-napier-4": {
+      "feet": 480,
+      "height": 473,
+      "pivot": 211.0
+    },
+    "hero-napier-5": {
+      "feet": 472,
+      "height": 473,
+      "pivot": 228.0
+    },
+    "hero-napier-6": {
+      "feet": 481,
+      "height": 473,
+      "pivot": 220.5
+    },
+    "hero-napier-7": {
+      "feet": 486,
+      "height": 473,
+      "pivot": 200.5
+    },
+    "hero-queenstown-0": {
+      "feet": 494,
+      "height": 456,
+      "pivot": 199.0
+    },
+    "hero-queenstown-1": {
+      "feet": 489,
+      "height": 456,
+      "pivot": 202.0
+    },
+    "hero-queenstown-2": {
+      "feet": 493,
+      "height": 456,
+      "pivot": 189.5
+    },
+    "hero-queenstown-3": {
+      "feet": 493,
+      "height": 456,
+      "pivot": 190.0
+    },
+    "hero-queenstown-4": {
+      "feet": 468,
+      "height": 456,
+      "pivot": 202.5
+    },
+    "hero-queenstown-5": {
+      "feet": 456,
+      "height": 456,
+      "pivot": 218.5
+    },
+    "hero-queenstown-6": {
+      "feet": 466,
+      "height": 456,
+      "pivot": 205.0
+    },
+    "hero-queenstown-7": {
+      "feet": 470,
+      "height": 456,
+      "pivot": 199.5
+    },
+    "hero-milford-0": {
+      "feet": 510,
+      "height": 458,
+      "pivot": 210.5
+    },
+    "hero-milford-1": {
+      "feet": 507,
+      "height": 458,
+      "pivot": 208.0
+    },
+    "hero-milford-2": {
+      "feet": 511,
+      "height": 458,
+      "pivot": 183.0
+    },
+    "hero-milford-3": {
+      "feet": 509,
+      "height": 458,
+      "pivot": 195.5
+    },
+    "hero-milford-4": {
+      "feet": 479,
+      "height": 458,
+      "pivot": 196.5
+    },
+    "hero-milford-5": {
+      "feet": 448,
+      "height": 458,
+      "pivot": 197.0
+    },
+    "hero-milford-6": {
+      "feet": 477,
+      "height": 458,
+      "pivot": 182.5
+    },
+    "hero-milford-7": {
+      "feet": 478,
+      "height": 458,
+      "pivot": 195.0
+    },
+    "hero-tekapo-0": {
+      "feet": 497,
+      "height": 469,
+      "pivot": 196.5
+    },
+    "hero-tekapo-1": {
+      "feet": 496,
+      "height": 469,
+      "pivot": 195.5
+    },
+    "hero-tekapo-2": {
+      "feet": 498,
+      "height": 469,
+      "pivot": 193.5
+    },
+    "hero-tekapo-3": {
+      "feet": 494,
+      "height": 469,
+      "pivot": 190.5
+    },
+    "hero-tekapo-4": {
+      "feet": 475,
+      "height": 469,
+      "pivot": 197.5
+    },
+    "hero-tekapo-5": {
+      "feet": 457,
+      "height": 469,
+      "pivot": 202.0
+    },
+    "hero-tekapo-6": {
+      "feet": 471,
+      "height": 469,
+      "pivot": 205.5
+    },
+    "hero-tekapo-7": {
+      "feet": 475,
+      "height": 469,
+      "pivot": 198.5
+    },
+    "hero-street-0": {
+      "feet": 500,
+      "height": 480,
+      "pivot": 189.0
+    },
+    "hero-street-1": {
+      "feet": 500,
+      "height": 480,
+      "pivot": 201.0
+    },
+    "hero-street-2": {
+      "feet": 500,
+      "height": 480,
+      "pivot": 191.0
+    },
+    "hero-street-3": {
+      "feet": 500,
+      "height": 480,
+      "pivot": 205.5
+    },
+    "hero-street-4": {
+      "feet": 488,
+      "height": 480,
+      "pivot": 199.5
+    },
+    "hero-street-5": {
+      "feet": 470,
+      "height": 480,
+      "pivot": 205.5
+    },
+    "hero-street-6": {
+      "feet": 487,
+      "height": 480,
+      "pivot": 197.5
+    },
+    "hero-street-7": {
+      "feet": 488,
+      "height": 480,
+      "pivot": 189.5
+    },
+    "hero-tower-0": {
+      "feet": 490,
+      "height": 460,
+      "pivot": 224.5
+    },
+    "hero-tower-1": {
+      "feet": 490,
+      "height": 460,
+      "pivot": 213.0
+    },
+    "hero-tower-2": {
+      "feet": 491,
+      "height": 460,
+      "pivot": 196.0
+    },
+    "hero-tower-3": {
+      "feet": 490,
+      "height": 460,
+      "pivot": 192.0
+    },
+    "hero-tower-4": {
+      "feet": 460,
+      "height": 460,
+      "pivot": 226.0
+    },
+    "hero-tower-5": {
+      "feet": 455,
+      "height": 460,
+      "pivot": 225.0
+    },
+    "hero-tower-6": {
+      "feet": 459,
+      "height": 460,
+      "pivot": 212.0
+    },
+    "hero-tower-7": {
+      "feet": 463,
+      "height": 460,
+      "pivot": 196.5
+    },
+    "ride-sand-0": {
+      "feet": 429,
+      "height": 259,
+      "pivot": 386.0
+    },
+    "ride-sand-1": {
+      "feet": 429,
+      "height": 259,
+      "pivot": 383.5
+    },
+    "ride-sand-2": {
+      "feet": 399,
+      "height": 259,
+      "pivot": 386.0
+    },
+    "ride-sand-3": {
+      "feet": 399,
+      "height": 259,
+      "pivot": 383.5
+    },
+    "ride-surf-0": {
+      "feet": 483,
+      "height": 433,
+      "pivot": 395.0
+    },
+    "ride-surf-1": {
+      "feet": 483,
+      "height": 433,
+      "pivot": 384.0
+    },
+    "ride-surf-2": {
+      "feet": 477,
+      "height": 433,
+      "pivot": 395.0
+    },
+    "ride-surf-3": {
+      "feet": 477,
+      "height": 433,
+      "pivot": 384.0
+    },
+    "ride-row-0": {
+      "feet": 476,
+      "height": 446,
+      "pivot": 386.0
+    },
+    "ride-row-1": {
+      "feet": 504,
+      "height": 446,
+      "pivot": 385.0
+    },
+    "ride-row-2": {
+      "feet": 446,
+      "height": 446,
+      "pivot": 385.5
+    },
+    "ride-row-3": {
+      "feet": 446,
+      "height": 446,
+      "pivot": 384.5
+    },
+    "view-street": {
+      "feet": 941,
+      "height": 941,
+      "pivot": 836.0
+    },
+    "view-tower": {
+      "feet": 941,
+      "height": 941,
+      "pivot": 836.0
+    },
+    "sand-ground": {
+      "feet": 512,
+      "height": 512,
+      "pivot": 384.0
+    },
+    "stone-ground": {
+      "feet": 512,
+      "height": 512,
+      "pivot": 384.0
+    },
+    "paving-ground": {
+      "feet": 512,
+      "height": 512,
+      "pivot": 384.0
+    },
+    "shingle-ground": {
+      "feet": 512,
+      "height": 512,
+      "pivot": 384.0
+    },
+    "view-hills": {
+      "feet": 941,
+      "height": 941,
+      "pivot": 836.0
+    }
+  }
+}

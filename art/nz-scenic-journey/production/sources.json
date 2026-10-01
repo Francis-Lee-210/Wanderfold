@@ -1,0 +1,614 @@
+[
+  {
+    "id": "view-forest",
+    "file": "view-forest-v1.png",
+    "sha256": "eb3e9cf21a8c5fea68b43fd1833a8fc954af80830b0c1c4228f78c662826fdc0",
+    "source": "exec-e2549651-fa42-4cd1-a49d-f36a6cb73396.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/view-forest.txt",
+    "promptSha256": "1bcc55bdfb39861ecede49551dffa284e29e91c2ffc74b6bd458546ae43b4f77",
+    "references": {
+      "art/nz-scenic-journey/p1/images/sc-k01-waipoua-forest-v1.png": "9578662a03e252477c99e2aa25149e2d157a97f95207ab11c3bb7ce35db6c3a8"
+    },
+    "grid": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "view-dunes",
+    "file": "view-dunes-v1.png",
+    "sha256": "6e2c348dfb31eb6e5188320edace8de174577262aab66318f690a7e501ba2b13",
+    "source": "exec-1435dd72-ce75-4c67-b0c9-302d94ee6cd4.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/view-dunes.txt",
+    "promptSha256": "a8368a5d27cfb76f80b6a592107afeb484204af2e6c9c7a29ba5539df7498ec8",
+    "references": {
+      "art/nz-scenic-journey/p1/images/sc-k02-te-paki-sandboard-v1.png": "32eed65cf9ef710761d77e15d0691f57a732622b511610149365f550822ad3b1"
+    },
+    "grid": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "view-beach",
+    "file": "view-beach-v1.png",
+    "sha256": "9924f19e4904d6eda7a450c430dd69ead8997ef03fc15fc85d0e77eddeafd956",
+    "source": "exec-d247965f-2c9c-459a-a31d-38d8b72ef314.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/view-beach.txt",
+    "promptSha256": "dd85e52c80dc8ee30cf3fbbe43967e89f1d015b109755157b5ccdd01c01e3942",
+    "references": {
+      "art/nz-scenic-journey/p1/images/sc-k03-abel-tasman-surf-v2.png": "6e9671f8dc8e85f1155a49eb0d652dccf23bc795b2c88258d20cc2fbf8d65bcd"
+    },
+    "grid": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "view-geothermal",
+    "file": "view-geothermal-v1.png",
+    "sha256": "348389ef8cf826a2aee244e667dd7b86b87cd9bfe4002a2727330e4a8adaa249",
+    "source": "exec-e34d2f0e-5def-4412-a6f7-52abebd1e451.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/view-geothermal.txt",
+    "promptSha256": "edd369591b638c0a18647c2f5003606c42852b85ceaae1688addb388ad4a562d",
+    "references": {
+      "art/nz-scenic-journey/p1/images/sc-t01-w-wave-to-steam-v1.png": "d7e11554f9b5b940a8265abe5117c3d861615252f41d90d873dc04c12a558f20"
+    },
+    "grid": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "view-napier",
+    "file": "view-napier-v1.png",
+    "sha256": "e1f535de4ae311794754efb4c778391b20595b39b251ccfbf7e818f29bb88b3d",
+    "source": "exec-3b95ae96-32f6-485f-b43b-f49113eaae23.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/view-napier.txt",
+    "promptSha256": "03883a1f2e972b4454d754b65a5c07ae46dbf751160c8d2a36ebc4c798b3c19d",
+    "references": {
+      "art/nz-scenic-journey/p1/images/sc-k03-abel-tasman-surf-v2.png": "6e9671f8dc8e85f1155a49eb0d652dccf23bc795b2c88258d20cc2fbf8d65bcd"
+    },
+    "grid": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "view-queenstown",
+    "file": "view-queenstown-v1.png",
+    "sha256": "ff55bf11a961e2eea48b8598830b8d78a0e808e895cb5dd5e17c317beeebbc85",
+    "source": "exec-0ddb6ae7-0203-4ff2-8df5-bd5de1982904.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/view-queenstown.txt",
+    "promptSha256": "34dabbb0691bfac66a95409cdd70831d95dde2fdd96c0e8b0eb65a2397cfd85b",
+    "references": {
+      "art/nz-scenic-journey/p1/images/sc-k03-abel-tasman-surf-v2.png": "6e9671f8dc8e85f1155a49eb0d652dccf23bc795b2c88258d20cc2fbf8d65bcd"
+    },
+    "grid": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "view-milford",
+    "file": "view-milford-v1.png",
+    "sha256": "e0816170a1f0925ddab234fbef8c28810176a7c952eda0ee5cd5be45603ce832",
+    "source": "exec-d8d90d4b-1dba-4e9d-bed7-3a792bdc47f6.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/view-milford.txt",
+    "promptSha256": "9376366851417769f8d8e500ad9c321f1fcf331d4775c970308e8c9ff42bf491",
+    "references": {
+      "art/nz-scenic-journey/p1/images/sc-k01-waipoua-forest-v1.png": "9578662a03e252477c99e2aa25149e2d157a97f95207ab11c3bb7ce35db6c3a8"
+    },
+    "grid": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "view-tekapo",
+    "file": "view-tekapo-v1.png",
+    "sha256": "74959d183ff4fafd8e2ddc5bed73cb356b799ac6eb69ba49448a49656a5f4e16",
+    "source": "exec-192f3aef-3283-432c-a3bf-ed9250a0c320.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/view-tekapo.txt",
+    "promptSha256": "6cbe5a179ebcfc3bbd156447f74e3e6a752d2ab6c4048afbbbaacdb9bc8f4e8d",
+    "references": {
+      "art/nz-scenic-journey/p1/images/sc-k03-abel-tasman-surf-v2.png": "6e9671f8dc8e85f1155a49eb0d652dccf23bc795b2c88258d20cc2fbf8d65bcd"
+    },
+    "grid": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "nature",
+    "file": "nature-v1.png",
+    "sha256": "ce09b1315d4d1f5d586dcb151ca6947217ab00ff07c31ab9a9c4f5e0f5f2d0bb",
+    "source": "exec-2775e7e0-24f8-4254-bb1b-2a080c17df49.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "prompts/nature.txt",
+    "promptSha256": "f227940d6f1f8e9089aeff4a82e23576c22694a02bc32bb20b7835dc52d05f37",
+    "references": {
+      "art/nz-scenic-journey/p1/images/sc-k01-waipoua-forest-v1.png": "9578662a03e252477c99e2aa25149e2d157a97f95207ab11c3bb7ce35db6c3a8"
+    },
+    "grid": [
+      4,
+      2
+    ],
+    "names": [
+      "fern",
+      "grass",
+      "kiwi-0",
+      "kiwi-1",
+      "seed",
+      "plank",
+      "ledge",
+      "foam"
+    ],
+    "cells": [
+      [
+        0,
+        0,
+        404,
+        512
+      ],
+      [
+        404,
+        0,
+        364,
+        512
+      ],
+      [
+        768,
+        0,
+        384,
+        512
+      ],
+      [
+        1152,
+        0,
+        384,
+        512
+      ],
+      [
+        0,
+        512,
+        384,
+        512
+      ],
+      [
+        384,
+        512,
+        384,
+        512
+      ],
+      [
+        768,
+        512,
+        384,
+        512
+      ],
+      [
+        1152,
+        512,
+        384,
+        512
+      ]
+    ]
+  },
+  {
+    "id": "town",
+    "file": "town-v1.png",
+    "sha256": "c6f048eeff6c46680b1716a78f73889c028d58ad01ea5a2ee4d971c3f4593be7",
+    "source": "exec-7bf782e1-b360-48d9-a693-c0f13a4928dc.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "prompts/town.txt",
+    "promptSha256": "661a5f0f9bd1f71706a68f5da10c58893ca07a33a9d48774065fdd81e6ced4ab",
+    "references": {
+      "art/nz-scenic-journey/p1/images/sc-k09-auckland-street-fireworks-v1.png": "8d61e5125208ce341b7b22802a016b210cb1357be1650c6eadd8a54267f4072d"
+    },
+    "grid": [
+      4,
+      2
+    ],
+    "names": [
+      "bench",
+      "lamp",
+      "band",
+      "church",
+      "telescope",
+      "window",
+      "railing",
+      "round-hill"
+    ],
+    "cells": [
+      [
+        0,
+        0,
+        440,
+        550
+      ],
+      [
+        440,
+        0,
+        260,
+        550
+      ],
+      [
+        700,
+        0,
+        355,
+        550
+      ],
+      [
+        1055,
+        0,
+        481,
+        550
+      ],
+      [
+        0,
+        550,
+        440,
+        474
+      ],
+      [
+        440,
+        550,
+        260,
+        474
+      ],
+      [
+        700,
+        550,
+        390,
+        474
+      ],
+      [
+        1090,
+        550,
+        446,
+        474
+      ]
+    ]
+  },
+  {
+    "id": "hero-forest",
+    "file": "hero-forest-v1.png",
+    "sha256": "ff85661950c9e6766919299ee48891bbf6febf2b2b51763e1c7f90d5db63773a",
+    "source": "exec-3633a397-6a50-417b-83c8-20ac91d09d0d.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "prompts/hero-forest.txt",
+    "promptSha256": "b43d3c6d8960c3772ea129ceac305b6746f95eaaff7b0488c7beda1ad03dfd50",
+    "references": {
+      "art/alpine-ascent/production/masters/traveller-alpine-v1.png": "26b5cef7512bfe879832e0c4c640775a2936af873713995513495f52efcaf76a",
+      "art/nz-scenic-journey/p1/images/sc-c02-01-forest-dunes-beach-v3.png": "5823397f937f25dae509d6f7297d81c3748ea992af97ca81da4fbfa45f6f62f5",
+      "art/nz-scenic-journey/production/references/user-eighth-forest.png": "9144bb8ff40d2e9142af740825052b4088b4600f16fa49a8b4261636f7112d4c"
+    },
+    "grid": [
+      4,
+      2
+    ],
+    "supersededInputSha256": "bbdabc6517c2339268eddbe5fb995809e73f9647ab34873aac2308c94429c076"
+  },
+  {
+    "id": "hero-dunes",
+    "file": "hero-dunes-v1.png",
+    "sha256": "67b294c21f837a3cffcaae8976b5fcbc7f8b9b3162f818e1b683ad2679197335",
+    "source": "exec-97172e11-9367-4bc5-9d22-1ffe4460e126.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "prompts/hero-dunes.txt",
+    "promptSha256": "5fecbcc17e8dc56cdb745e3c067b2158ad01798d4f497b6479c04cb481f058c2",
+    "references": {
+      "art/alpine-ascent/production/masters/traveller-alpine-v1.png": "26b5cef7512bfe879832e0c4c640775a2936af873713995513495f52efcaf76a",
+      "art/nz-scenic-journey/p1/images/sc-c02-01-forest-dunes-beach-v3.png": "5823397f937f25dae509d6f7297d81c3748ea992af97ca81da4fbfa45f6f62f5",
+      "art/nz-scenic-journey/production/references/user-eighth-dunes.png": "a3d66293b5f88cbb46482c591a0098dd6b63100c25f714ca4a8e6eafa5755b40"
+    },
+    "grid": [
+      4,
+      2
+    ],
+    "supersededInputSha256": "b659ef1243363391b75c3fa8aacf52e490b4c946f999629ccff118bdd67c5b74"
+  },
+  {
+    "id": "hero-beach",
+    "file": "hero-beach-v1.png",
+    "sha256": "44c256989bf896146cf8c63a12214030ecb7ece22955c0b7c5d13d1c543f9b7c",
+    "source": "exec-e61e13ef-f46f-439d-b8fd-05cad31c212c.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "prompts/hero-beach.txt",
+    "promptSha256": "62512a7d4e4d82b3579effe01bb28db2d77a3c854cba3399f9006390f6a4c829",
+    "references": {
+      "art/alpine-ascent/production/masters/traveller-alpine-v1.png": "26b5cef7512bfe879832e0c4c640775a2936af873713995513495f52efcaf76a",
+      "art/nz-scenic-journey/p1/images/sc-c02-01-forest-dunes-beach-v3.png": "5823397f937f25dae509d6f7297d81c3748ea992af97ca81da4fbfa45f6f62f5",
+      "art/nz-scenic-journey/production/references/user-eighth-beach.png": "386958f961bbc1411fb717ecf6bdc649acff0ffe5de7e79643a27f49881c9365"
+    },
+    "grid": [
+      4,
+      2
+    ]
+  },
+  {
+    "id": "hero-geothermal",
+    "file": "hero-geothermal-v1.png",
+    "sha256": "fc1ed826c5053eb34ff4f78169ec20e9dfb5c135fca66686a97f36fd74c20268",
+    "source": "exec-6089902a-5529-4fa3-b083-b8f89e7e30e9.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "prompts/hero-geothermal.txt",
+    "promptSha256": "aed297976b0d8d592bd7b9ccfb9087b21d3488b094e87095793c790f8dfe1cc7",
+    "references": {
+      "art/alpine-ascent/production/masters/traveller-alpine-v1.png": "26b5cef7512bfe879832e0c4c640775a2936af873713995513495f52efcaf76a",
+      "art/nz-scenic-journey/p1/images/sc-c02-02-geothermal-napier-queenstown-v1.png": "21d4074ab6522615a11db375b1177ee6f1efe1d8494818980045ce0b76b3f2f4",
+      "art/nz-scenic-journey/production/references/user-eighth-forest.png": "9144bb8ff40d2e9142af740825052b4088b4600f16fa49a8b4261636f7112d4c"
+    },
+    "grid": [
+      4,
+      2
+    ]
+  },
+  {
+    "id": "hero-napier",
+    "file": "hero-napier-v1.png",
+    "sha256": "2be815cc05feceb867d3f9137e279f245c9fad8d122c320199852cf3f3f88637",
+    "source": "exec-1babce62-f0af-43c7-a072-d232098b6aa0.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "prompts/hero-napier.txt",
+    "promptSha256": "4450e3f6a7dd1c3e943e43eb1e72556ab6402188482a846454530417b46582d5",
+    "references": {
+      "art/alpine-ascent/production/masters/traveller-alpine-v1.png": "26b5cef7512bfe879832e0c4c640775a2936af873713995513495f52efcaf76a",
+      "art/nz-scenic-journey/p1/images/sc-c02-02-geothermal-napier-queenstown-v1.png": "21d4074ab6522615a11db375b1177ee6f1efe1d8494818980045ce0b76b3f2f4",
+      "art/nz-scenic-journey/production/references/user-eighth-forest.png": "9144bb8ff40d2e9142af740825052b4088b4600f16fa49a8b4261636f7112d4c"
+    },
+    "grid": [
+      4,
+      2
+    ]
+  },
+  {
+    "id": "hero-queenstown",
+    "file": "hero-queenstown-v1.png",
+    "sha256": "9e3cf674e6f199f69200cb83b0379539630695ebbbba0f56df5c092b0c415d8e",
+    "source": "exec-7351f2d7-59f8-4a30-9c18-cca7f840f20e.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "prompts/hero-queenstown.txt",
+    "promptSha256": "250af7e590b5a583ab1f06db8c57c219b962350ee2bdd236d3afb4a6ca418bb5",
+    "references": {
+      "art/alpine-ascent/production/masters/traveller-alpine-v1.png": "26b5cef7512bfe879832e0c4c640775a2936af873713995513495f52efcaf76a",
+      "art/nz-scenic-journey/p1/images/sc-c02-02-geothermal-napier-queenstown-v1.png": "21d4074ab6522615a11db375b1177ee6f1efe1d8494818980045ce0b76b3f2f4",
+      "art/nz-scenic-journey/production/references/user-eighth-forest.png": "9144bb8ff40d2e9142af740825052b4088b4600f16fa49a8b4261636f7112d4c"
+    },
+    "grid": [
+      4,
+      2
+    ]
+  },
+  {
+    "id": "hero-milford",
+    "file": "hero-milford-v1.png",
+    "sha256": "078f97da0058066b69dc23d2be964f130f71ca0edaec92633b0d0cb95cb4a611",
+    "source": "exec-7efd6706-ceee-4bd3-9b6e-9df326639345.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "prompts/hero-milford.txt",
+    "promptSha256": "179e940a47c0306b21314a9e04ea2e0163097d82421f8e6c13b199d53382898a",
+    "references": {
+      "art/alpine-ascent/production/masters/traveller-alpine-v1.png": "26b5cef7512bfe879832e0c4c640775a2936af873713995513495f52efcaf76a",
+      "art/nz-scenic-journey/p1/images/sc-c02-03-milford-tekapo-v1.png": "2245cdf221764d0cf133b00a976b6af67fb6f5e65506fc68653ca9686f9c7614",
+      "art/nz-scenic-journey/production/references/user-eighth-forest.png": "9144bb8ff40d2e9142af740825052b4088b4600f16fa49a8b4261636f7112d4c"
+    },
+    "grid": [
+      4,
+      2
+    ],
+    "supersededInputSha256": "3e09ac1962a1b6949c39a1f7ecfcc9e2fa63c9c2072f75e73c1c9a74a2bb4856"
+  },
+  {
+    "id": "hero-tekapo",
+    "file": "hero-tekapo-v1.png",
+    "sha256": "af9925740f5943b54c735c4cc889f564782e91e8eb60c7e95495a348c07177f3",
+    "source": "exec-5dffcc81-ae7d-4269-bcdf-2a2734836e95.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "prompts/hero-tekapo.txt",
+    "promptSha256": "8e0e70f5d961635ba0a907dd2b70916b407ab91156229dd48bde9281a4e46a24",
+    "references": {
+      "art/alpine-ascent/production/masters/traveller-alpine-v1.png": "26b5cef7512bfe879832e0c4c640775a2936af873713995513495f52efcaf76a",
+      "art/nz-scenic-journey/p1/images/sc-c02-03-milford-tekapo-v1.png": "2245cdf221764d0cf133b00a976b6af67fb6f5e65506fc68653ca9686f9c7614",
+      "art/nz-scenic-journey/production/references/user-eighth-forest.png": "9144bb8ff40d2e9142af740825052b4088b4600f16fa49a8b4261636f7112d4c"
+    },
+    "grid": [
+      4,
+      2
+    ]
+  },
+  {
+    "id": "hero-street",
+    "file": "hero-street-v1.png",
+    "sha256": "4d176db9b3c94752ff8eb21b025be6444a7ae93941e1dbd8f10004d3e3419bf7",
+    "source": "exec-b5bb6e9a-b561-4844-91ec-64cc6b7b6b7e.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "prompts/hero-street.txt",
+    "promptSha256": "8e802fb69a810c50ca6c61276862fc8c8b25c12ea6c9f83d97b48b3c8cf0a01b",
+    "references": {
+      "art/alpine-ascent/production/masters/traveller-alpine-v1.png": "26b5cef7512bfe879832e0c4c640775a2936af873713995513495f52efcaf76a",
+      "art/nz-scenic-journey/p1/images/sc-c02-04-auckland-street-formal-v3.png": "2de15619b649e31b4afff9c2d4807db7ef646295ecddef2c243c366a8674dc48",
+      "art/nz-scenic-journey/production/references/user-eighth-forest.png": "9144bb8ff40d2e9142af740825052b4088b4600f16fa49a8b4261636f7112d4c"
+    },
+    "grid": [
+      4,
+      2
+    ],
+    "supersededInputSha256": "3f60d29456d95dcef1ccd39e1d98063ec79c826cb6b34b0ee11c7f43c2c3ca70"
+  },
+  {
+    "id": "hero-tower",
+    "file": "hero-tower-v1.png",
+    "sha256": "037e45f8d46ef06049f99f760cee9ddf99d853509a42251574021156b7ed9418",
+    "source": "exec-1fc1bfc9-98f2-4f1d-99e5-1d3ee688562f.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "prompts/hero-tower.txt",
+    "promptSha256": "a22d6e9e5ff69182b01e8c60a095a32ce6dff9645d2792d64a389ac52e7687b5",
+    "references": {
+      "art/alpine-ascent/production/masters/traveller-alpine-v1.png": "26b5cef7512bfe879832e0c4c640775a2936af873713995513495f52efcaf76a",
+      "art/nz-scenic-journey/p1/images/sc-c02-04-auckland-street-formal-v3.png": "2de15619b649e31b4afff9c2d4807db7ef646295ecddef2c243c366a8674dc48",
+      "art/nz-scenic-journey/production/references/user-eighth-forest.png": "9144bb8ff40d2e9142af740825052b4088b4600f16fa49a8b4261636f7112d4c"
+    },
+    "grid": [
+      4,
+      2
+    ]
+  },
+  {
+    "id": "ride-sand",
+    "file": "ride-sand-v1.png",
+    "sha256": "2aedbbfc9e18489ab7adef5cc0c1b944c991e283937cbaf903658727c09a30f8",
+    "source": "exec-f8160cc0-674e-4940-a71f-f9f0a0ce7fec.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "prompts/ride-sand.txt",
+    "promptSha256": "4ade08c4eaedeb8917899ba349e136f76f7563064c8a4e5c2d25f1bb681797cc",
+    "references": {
+      "art/alpine-ascent/production/masters/traveller-alpine-v1.png": "26b5cef7512bfe879832e0c4c640775a2936af873713995513495f52efcaf76a",
+      "art/nz-scenic-journey/p1/images/sc-c02-01-forest-dunes-beach-v3.png": "5823397f937f25dae509d6f7297d81c3748ea992af97ca81da4fbfa45f6f62f5"
+    },
+    "grid": [
+      2,
+      2
+    ]
+  },
+  {
+    "id": "ride-surf",
+    "file": "ride-surf-v1.png",
+    "sha256": "90bd7a8c18475b534cb87af198f8bbb3b0c4ee80c3de0047a37f39040947692d",
+    "source": "exec-afa645e1-4428-413f-a314-5c9ed55e9c4b.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "prompts/ride-surf.txt",
+    "promptSha256": "c8a47846c54d46dd2119874ac19616c9c958d13f515d26979bb75c51cee996c2",
+    "references": {
+      "art/alpine-ascent/production/masters/traveller-alpine-v1.png": "26b5cef7512bfe879832e0c4c640775a2936af873713995513495f52efcaf76a",
+      "art/nz-scenic-journey/p1/images/sc-c02-01-forest-dunes-beach-v3.png": "5823397f937f25dae509d6f7297d81c3748ea992af97ca81da4fbfa45f6f62f5"
+    },
+    "grid": [
+      2,
+      2
+    ]
+  },
+  {
+    "id": "ride-row",
+    "file": "ride-row-v1.png",
+    "sha256": "aff148a20701207dcb901c0d4be846cb91ad52b852fc1cde11040bb59b7e8bd7",
+    "source": "exec-45e8facf-4d25-4bc6-8e69-8445888b209b.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "prompts/ride-row.txt",
+    "promptSha256": "ff71215c409cf8cca819963eb68d298f95a129d19dd18a70db244f9d92254bf5",
+    "references": {
+      "art/alpine-ascent/production/masters/traveller-alpine-v1.png": "26b5cef7512bfe879832e0c4c640775a2936af873713995513495f52efcaf76a",
+      "art/nz-scenic-journey/p1/images/sc-c02-03-milford-tekapo-v1.png": "2245cdf221764d0cf133b00a976b6af67fb6f5e65506fc68653ca9686f9c7614"
+    },
+    "grid": [
+      2,
+      2
+    ]
+  },
+  {
+    "id": "view-street",
+    "file": "view-street-v1.png",
+    "sha256": "0aefa3d0198da9c9cde51b6bd4c9503ddf15ef4f552c84b434c739fe622c7d91",
+    "source": "exec-c67d896d-bbec-4325-8ee0-56e36ccb412c.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/view-street.txt",
+    "promptSha256": "46d1dde7fbffbe6d386c2919a5ed7b56592f043666264a5a6d05dd651934a736",
+    "references": {
+      "art/nz-scenic-journey/p1/images/sc-k09-auckland-street-fireworks-v1.png": "8d61e5125208ce341b7b22802a016b210cb1357be1650c6eadd8a54267f4072d"
+    },
+    "grid": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "view-tower",
+    "file": "view-tower-v1.png",
+    "sha256": "da231674967fe901d9f3855dd270873e7cd8727c5b55107115cca978389ae655",
+    "source": "exec-4e1e23c9-5247-4cd4-8d8b-4bec4f1fd455.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/view-tower.txt",
+    "promptSha256": "2d63e2c4d345432bc7853369b30acc428cea2a569bc5987e2b6b506312e71315",
+    "references": {
+      "art/nz-scenic-journey/p1/images/sc-k09b-auckland-observation-deck-v1.png": "a3dc9d6249e92d3152e0a5c2b68c84c9549021e83b81327091eff4139e816b6e"
+    },
+    "grid": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "terrain",
+    "file": "terrain-v1.png",
+    "sha256": "13ec1706b77e336f13d5edd45b6b31fedd9b0e08d5dc67a3a4cc697a40ea54a1",
+    "source": "exec-545dc68a-b3c1-4d09-b24d-8ec3dcd66b5f.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/terrain.txt",
+    "promptSha256": "a4cd39ad502e5554009d5eacb5508a6b08012dc1c56eba4eb515e913cf0d69cf",
+    "references": {
+      "art/nz-scenic-journey/production/masters/view-dunes-v1.png": "6e2c348dfb31eb6e5188320edace8de174577262aab66318f690a7e501ba2b13"
+    },
+    "grid": [
+      2,
+      2
+    ],
+    "names": [
+      "sand-ground",
+      "stone-ground",
+      "paving-ground",
+      "shingle-ground"
+    ]
+  },
+  {
+    "id": "view-hills",
+    "file": "view-hills-v1.png",
+    "sha256": "335fdf76096494e4ede104cded834b47b71b54858bb964135540951f9ed2d8ac",
+    "source": "exec-cab7336f-1ac4-4ab7-88e8-16189d171fee.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/view-hills.txt",
+    "promptSha256": "d5bc05a1a08e8f9a55f474a8b4df595812f8cd3b4cf7da84a6d279e631338f83",
+    "references": {
+      "art/nz-scenic-journey/production/masters/view-queenstown-v1.png": "ff55bf11a961e2eea48b8598830b8d78a0e808e895cb5dd5e17c317beeebbc85"
+    },
+    "grid": [
+      1,
+      1
+    ]
+  }
+]
