@@ -44,6 +44,10 @@ void main() {
         ('village', 5, 'delivery-checkpoint-spacing'),
         ('village', 6, 'orchard-cellar-ground'),
         ('village', 7, 'delivery-cellar-ground'),
+        ('village', 8, 'orchard-stream-0'),
+        ('village', 9, 'orchard-stream-1'),
+        ('village', 10, 'orchard-stream-reduced'),
+        ('village', 11, 'delivery-stream'),
         ('threshold', null, 'start-no-cloak'),
         ('threshold', 20, 'round-door-endpoint'),
         ('threshold', 9.5, 'cloak-magic'),
@@ -194,6 +198,10 @@ void main() {
           } else if (frame.$2 == 6 || frame.$2 == 7) {
             final route = r.section.course.deliveries[frame.$2 == 6 ? 0 : 1];
             r.world.placeAtSafeSupport(x: route.right + 24, feet: 480);
+          } else if (frame.$2! >= 8) {
+            final route = r.section.course.deliveries[frame.$2 == 11 ? 1 : 0];
+            r.world.placeAtSafeSupport(x: route.right + 50, feet: 480);
+            r.ticks = frame.$2 == 8 ? 0 : 90;
           }
         } else if (frame.$1 == 'return' && frame.$2 != null) {
           r.setPaused(false);
@@ -315,6 +323,7 @@ void main() {
         RoundDoorScene(
           assets: controller.assets!,
           run: r,
+          reducedMotion: frame.$1 == 'village' && frame.$2 == 10,
         ).paint(ui.Canvas(recorder), const ui.Size(960, 540));
         final picture = recorder.endRecording(),
             image = await picture.toImage(960, 540),

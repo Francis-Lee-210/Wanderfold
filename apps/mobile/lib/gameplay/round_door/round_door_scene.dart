@@ -177,6 +177,7 @@ class RoundDoorScene extends CustomPainter {
       }
     }
     c.translate(-x, -y);
+    _orchardWater(c, view);
     _orchardBanks(c, view);
     GouacheTerrain(
       assets,
@@ -359,12 +360,90 @@ class RoundDoorScene extends CustomPainter {
     );
   }
 
+  void _orchardWater(Canvas c, Rect view) {
+    final id = run.section.course.watermill;
+    if (id == null) return;
+    final mill = world.mechanisms!.view(id).bounds;
+    // Terrain masks the stream into the authored ditches. The controlled mill
+    // basin is excluded so its water can still rise and fall with the float.
+    for (final span in [(0.0, mill.left), (mill.right, world.geometry.width)]) {
+      final left = math.max(span.$1, view.left),
+          right = math.min(span.$2, view.right);
+      if (right > left) {
+        _water(c, Rect.fromLTRB(left, 502, right, world.geometry.height));
+      }
+    }
+  }
+
+  void _water(Canvas c, Rect bounds) {
+    final motion = reducedMotion ? 0.0 : time;
+    // Crests stay below the nominal level, including the mill's bank-height
+    // ceiling. World-space phases keep the stream stable while the camera pans.
+    double surface(double x) =>
+        bounds.top +
+        3 +
+        2 * math.sin(x * .072 - motion * 2.2) +
+        math.sin(x * .163 - motion * 3.5);
+    final edge = Path()..moveTo(bounds.left, surface(bounds.left));
+    for (var x = bounds.left + 3; x < bounds.right; x += 3) {
+      edge.lineTo(x, surface(x));
+    }
+    edge.lineTo(bounds.right, surface(bounds.right));
+    final fill = Path.from(edge)
+      ..lineTo(bounds.right, bounds.bottom)
+      ..lineTo(bounds.left, bounds.bottom)
+      ..close();
+    c.save();
+    c.clipPath(fill);
+    // Adjacent mirrored copies meet on the same painted edge; a two-tile
+    // period loops the current without a visible reset or a texture seam.
+    const width = 600.0;
+    final drift = (motion * 18) % (width * 2);
+    for (
+      var col = ((bounds.left - drift) / width).floor();
+      col * width + drift < bounds.right;
+      col++
+    ) {
+      final x = col * width + drift;
+      c.save();
+      c.translate(x + (col.isOdd ? width : 0), bounds.top - 8);
+      c.scale(col.isOdd ? -1 : 1, 1);
+      sprite(c, 'water-face', const Rect.fromLTWH(0, 0, width, width / 3));
+      c.restore();
+    }
+    for (
+      var i = ((bounds.left - motion * 25) / 64).floor();
+      i * 64 + motion * 25 < bounds.right;
+      i++
+    ) {
+      final x = i * 64 + motion * 25, y = bounds.top + 12 + (i % 3) * 10;
+      c.drawPath(
+        Path()
+          ..moveTo(x, y)
+          ..quadraticBezierTo(x + 9, y - 1.5, x + 22, y + .5),
+        Paint()
+          ..color = const Color(0x66d1e7d1)
+          ..style = PaintingStyle.stroke
+          ..strokeCap = StrokeCap.round
+          ..strokeWidth = 1.1,
+      );
+    }
+    c.restore();
+    c.drawPath(
+      edge,
+      Paint()
+        ..color = const Color(0x99c6dfd2)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.3,
+    );
+  }
+
   void _village(Canvas c) {
     final id = run.section.course.watermill;
     if (id == null) return;
     final state = world.mechanisms!.view(id), b = state.bounds;
     final water = b.top;
-    _fluid(c, 'water-face', Rect.fromLTRB(b.left, water, b.right, 576));
+    _water(c, Rect.fromLTRB(b.left, water, b.right, 576));
     sprite(c, 'waterwheel', const Rect.fromLTWH(230, 366, 82, 114));
     sprite(c, 'sluice', const Rect.fromLTWH(309, 417, 56, 63));
     c.drawLine(

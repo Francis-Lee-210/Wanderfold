@@ -333,3 +333,29 @@ Milestone J rollback point: **`eacb8b8`**. Delivery completed on 2026-10-01:
 - `xcrun devicectl --timeout 45 device process launch --device <paired-iPhone> --terminate-existing nz.ac.auckland.cs734.swaybound`: PASS; installed app launched.
 
 Installation and launch are confirmed. The complete physical playthrough and acceptance of flame visibility, glide feel and new art remain the user's check. Browser access was not retried. No push, PR or merge.
+
+## Milestone K: R51 flowing gouache water below the orchard ditches
+
+Replaced the exposed lower background in both orchard jumping ditches with the existing painted water material. A shared `_water` painter scrolls adjacent mirrored copies horizontally, adds small moving highlights, and clips them to two overlapping low-amplitude waves. The surface stays between y=502 and y=508, below the banks. World-space phases avoid camera-relative swimming; terrain masks the stream beneath the banks. The watermill also uses this painter, with its original float-controlled level and crests below its bank-height ceiling. Pause freezes the simulation clock; reduced motion freezes the current and retains an irregular silhouette. No new image generation or changes to maps, collision, hazards, movement, assets, manifests, content hashes or checkpoint compatibility.
+
+Checks on 2026-10-01 from repository root:
+
+| Exact command | Result |
+| --- | --- |
+| `/Users/rione1/flutter/bin/dart format apps/mobile/lib/gameplay/round_door/round_door_scene.dart apps/mobile/test/round_door/scene_capture_test.dart` | PASS. |
+| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-k-review bash scripts/flutter-tool.sh test --no-pub test/round_door/scene_capture_test.dart --reporter expanded` | PASS: 64 painter frames. The first standalone capture lacked production review fonts; the full run below regenerated those frames with fonts. |
+| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze` | PASS: no issues. |
+| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-k-review ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-k-review bash scripts/flutter-tool.sh test --no-pub --reporter expanded` | PASS: 937 tests, 1 existing skip; 64 stage frames with production review fonts. |
+| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/round-door/build-preview.sh` | PASS: refreshed local preview. |
+| `git diff --check` | PASS. |
+
+Visual review covered both ditches at the shoreline, two times 0.75 seconds apart, reduced motion, and the raised watermill. Read-only pixel comparison in the first ditch's water rectangle found 6,693 changed pixels between the two times and zero changed pixels between reduced motion and the frozen initial time. Twelve orchard captures were refreshed; other stage captures remain from the prior milestone. Original generated pixels remain unmodified. Root Web/API/contracts checks were not rerun for this mobile-painter-only change; their last full result is Milestone J. Actual animation feel on the phone remains user acceptance.
+
+Milestone K device delivery on 2026-10-01:
+
+- `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/round_door_main.dart`: PASS; signed 322.2 MB Profile package.
+- Compared all eight round-door map/stage files, campaign, art manifest and the reused water master with both preview and iPhone bundles: all 11 files match source bytes. No content hash or checkpoint migration is introduced.
+- `xcrun devicectl --timeout 60 device install app --device <paired-iPhone> apps/mobile/build/ios/iphoneos/Runner.app`: PASS.
+- `xcrun devicectl --timeout 45 device process launch --device <paired-iPhone> --terminate-existing nz.ac.auckland.cs734.swaybound`: PASS.
+
+Installation and process launch are confirmed; the animation's physical phone appearance remains the user's acceptance. The branch stays `feat/66-hobbiton-mordor-journey-stage-5-3`. No browser-access retry, push, PR or merge.
