@@ -136,7 +136,7 @@ Use the [approved wardrobe references](../art/nz-scenic-journey/p1/SELECTION.md)
 | 8 | Tekapo · A sky full of stories | Telescope interaction with painted meteor frames, short walk to the church, pull back for an aurora animation, then automatic transition. |
 | 9 | Auckland · The sky city | Start on the painted observation platform; Interact starts the tower-screen countdown and painted fireworks animation; transition automatically. |
 | 10 | Sky Tower · All the roads | Short walk to the centre, Interact, camera moves outside to a matching night view, local framing, rightward pan, full panorama, automatic transition. |
-| 11 | Orchard closing scene (display title not yet specified) | Match 5-4's opening watermill orchard with modern-day tourists; they gradually disappear as the protagonist walks right; at the far-right edge the protagonist is alone and 5-3 ends. |
+| 11 | Orchard closing scene (display title not yet specified) | Match 5-4's opening watermill orchard and reuse its walking path; take a brief walk at normal speed as modern-day tourists disappear; at the far-right edge the protagonist is alone and 5-3 ends. |
 
 ## 5. Detailed scene requirements
 
@@ -326,22 +326,24 @@ The user specified the order and presentation, but not whether the church sequen
 1. Delete the current **`view-hills-v1.png` production artwork** and remove the old hillside overlay/ending and its associated interaction behaviour when implementing this replacement. Update runtime references, exports, and production-gallery entries so the retired image is no longer used. Preserve approved scene and multi-scene concept references; they are not part of this deletion.
 2. Generate a new scene that matches the environment and visual composition at the **opening of the current 5-4**, while adding **several tourists in modern clothing**. Keep the same Chapter 5 gouache style and a recognisable connection to The watermill orchard, rather than substituting another generic hill landscape.
 3. Reuse suitable scenery from The watermill orchard where useful, including its landscape, orchard, buildings, watermill, and decorative fittings. Reuse the visual assets without importing the playable obstacle course or its mechanism state.
+   **Reuse the supported walking path/ground from 5-4's opening for the protagonist's footing.** Select and arrange its safe path segments into a short continuous route with matching perspective and foot contact. This path reuse is required; it must not import the original course's full length, gaps, traps, or mechanisms.
 4. Stage the modern visitors at appropriate sizes and with credible ground contact. Keep them visually separate from the protagonist so their progressive disappearance can be authored cleanly. They are scenic characters, not blocking colliders or interaction targets.
 5. Prepare the clean underlying environment and independently removable tourist layers, or equivalent registered artwork states, so visitors can disappear without leaving erased patches, silhouettes, or changes in the scenery. This is a production safeguard for the requested effect, not a new story event.
 
 **Required movement and ending:**
 
 1. Enter this scene directly after Sky Tower's completed panorama and transition, with the modern-day tourists initially visible.
-2. Let the player **walk the protagonist forward/right** along a short, continuous, safe path. Keep movement perceptible and supported throughout the scene.
+2. Let the player **walk the protagonist forward/right at normal walking speed** along a short, continuous, safe path reused from 5-4's opening. This independent closing scene must remain **brief**. **Do not deliberately slow the protagonist** to prolong the ending, and do not retain a long route merely because the scene is separate. Keep movement perceptible and supported throughout.
 3. As the protagonist advances, the tourists **gradually disappear**. Tie this progression to the protagonist's forward travel, so it tells the story during the walk instead of removing everyone at arrival or waiting for an unrelated timer.
+   Fit the disappearance staging into that brief, normal-speed walk. Adjust tourist placement and disappearance timing to the short route; do not lengthen the route, reduce movement speed, or add an idle wait to finish the effect.
 4. By the time the protagonist reaches **the far-right edge of the screen**, every tourist has disappeared and **only the protagonist remains**. The disappearance must be visibly staged across the approach; ordinary camera scrolling that merely moves a still-populated crowd off-screen is not a substitute for the requested effect.
 5. Reaching that rightmost endpoint alone **ends 5-3** through the normal completion flow, with one completion event and the normal 5-4 unlock/handoff. Do not end 5-3 when the panorama finishes, when this scene loads, or while tourists remain visible.
 6. This closing scene has **no scenic interaction requirement, traps, hazards, puzzles, or mechanisms**. Do not carry over the deleted hill interaction or require Interact at the final edge. In particular, do not import the 5-4 sluice/float puzzle, delivery-barrel/cart encounters, or gaps requiring jumping. The global no-jump rule still applies.
 7. The actual 5-4 opening remains its existing playable stage. Sharing scenery does not change its maps, obstacles, gifts, completion record, or save identity.
 
-**Flow:** Tower transition → familiar watermill-orchard setting with modern tourists → short rightward walk as visitors progressively disappear → far-right endpoint with the protagonist alone → 5-3 completion → normal access to 5-4.
+**Flow:** Tower transition → familiar watermill-orchard setting with modern tourists → brief rightward walk at normal speed on the reused 5-4 path as visitors progressively disappear → far-right endpoint with the protagonist alone → 5-3 completion → normal access to 5-4.
 
-**Acceptance:** The replacement clearly matches 5-4's opening; modern tourists are present at arrival, disappear progressively during forward travel, and are all absent before the endpoint completes the level. Only the protagonist remains as a visible character in that final shot. No retired hill artwork, old hill hotspot, trap, or gameplay mechanism is active. The closing scene's displayed title, visitor count, disappearance treatment, and exact distances are not yet specified.
+**Acceptance:** The replacement clearly matches 5-4's opening and reuses its supported walking path. The scene is brief at normal protagonist movement speed, with no deliberate slowdown, padded distance, or wait for the disappearance effect. Modern tourists are present at arrival, disappear progressively during forward travel, and are all absent before the endpoint completes the level. Only the protagonist remains as a visible character in that final shot. No retired hill artwork, old hill hotspot, trap, or gameplay mechanism is active. The closing scene's displayed title, visitor count, disappearance treatment, and exact short distance are not yet specified.
 
 ## 6. Production deliverables
 
@@ -362,7 +364,7 @@ The user specified the order and presentation, but not whether the church sequen
 | Tekapo sky sequences | Registered painted meteor background frames and an authored aurora background animation, with telescope-first/church-second staging. |
 | Auckland base and show | Firework-free derivative of the accepted street background; lower-tower countdown from 10 through 1; registered painted fireworks frames preserving the platform and people. |
 | Sky Tower panorama | Remove the telescope and bench; retain one central interaction; create exterior night art matching `view-tower-v1.png` and the camera sequence from local view through rightward pan to full panorama, then transition automatically. |
-| Orchard closing scene | New composition matching the opening of 5-4 with modern tourists, a clean environment and removable visitor layers/states; progressive disappearance during a short walk; solitary far-right completion. Reuse suitable orchard scenery without its traps or mechanisms. |
+| Orchard closing scene | New composition matching the opening of 5-4 with modern tourists, a clean environment and removable visitor layers/states; progressive disappearance during a brief normal-speed walk; solitary far-right completion. Reuse the opening's supported walking path and suitable orchard scenery without its traps or mechanisms. |
 | Retired hill-ending assets | Remove `view-hills-v1.png` from production use and remove its old overlay/interaction references. Preserve approved concept collections and update affected manifests, exports, and gallery records. |
 
 For multi-frame background production, keep the static composition locked between frames. New frames must not introduce landmark drift, changing perspective, unintended disappearing people, texture flicker, or unintended rescaling. The orchard tourists' explicitly authored disappearance is an intentional exception; its scenery must remain stable. Sky Tower's deliberate pan and pullback must preserve a coherent landscape. Derive variants from the accepted master/reference rather than treating each frame as a new composition.
@@ -441,6 +443,7 @@ All items below are **pending implementation and verification** for this refinem
 | O02 | Tourists are visible at arrival and progressively disappear as the protagonist walks forward; at the far-right edge all are gone and only the protagonist remains. |
 | O03 | The solitary far-right endpoint completes 5-3 exactly once without an interaction; the normal 5-4 handoff and its existing progress remain intact. |
 | O04 | `view-hills-v1.png` and its obsolete ending/interaction are retired from production use; references and gallery entries are updated while approved concepts remain preserved. |
+| O05 | The closing scene reuses 5-4's supported walking path and remains brief at normal walking speed; tourist disappearance fits the short route without slowing the protagonist, padding the route, or adding a wait. |
 | X01 | All transitions survive delayed loading and lifecycle interruption; outgoing inputs cannot leak into the next scene; progress is committed only once. |
 | X02 | Existing and new saves recover safely on shortened routes; unrelated campaign progress and 5-4 identity/access remain intact. |
 
