@@ -50,8 +50,6 @@ void main() {
     ComponentKind.rhythmLock,
     ComponentKind.pitchBloom,
     ComponentKind.quietCrystal,
-    ComponentKind.colourLens,
-    ComponentKind.shadowGate,
     ComponentKind.proximityWard,
     ComponentKind.ambientBloom,
     ComponentKind.pressureLift,
@@ -99,11 +97,6 @@ void main() {
         await _flush(tester);
         expect(game.simulation.nearbyStations, contains('mechanism'));
         _expectCleanGame(game);
-        if (kind == ComponentKind.colourLens) {
-          expect(devices, isEmpty);
-          await tester.tap(find.text('Start aiming'));
-          await _flush(tester);
-        }
         final captures = devices.where((device) => device.starts > 0);
         expect(captures, hasLength(1));
         final source =
@@ -127,7 +120,6 @@ void main() {
   }
 
   for (final (kind, family, label) in [
-    (ComponentKind.colourLens, SensorFamily.camera, 'camera'),
     (ComponentKind.echoBellows, SensorFamily.microphone, 'microphone'),
     (ComponentKind.regionStar, SensorFamily.location, 'device region'),
   ]) {
@@ -163,22 +155,11 @@ void main() {
         }
         await _flush(tester);
         _expectCleanGame(game);
-        expect(
-          find.text(
-            kind == ComponentKind.colourLens
-                ? 'Start aiming'
-                : 'Tap to allow $label',
-          ),
-          findsOneWidget,
-        );
+        expect(find.text('Tap to allow $label'), findsOneWidget);
         expect(devices.every((device) => device.starts == 0), isTrue);
         expect(devices.every((device) => device.accessRequests == 0), isTrue);
 
-        await tester.tap(
-          kind == ComponentKind.colourLens
-              ? find.text('Start aiming')
-              : find.byKey(const ValueKey('sensor-gameplay-hint')),
-        );
+        await tester.tap(find.byKey(const ValueKey('sensor-gameplay-hint')));
         await _flush(tester);
         _expectCleanGame(game);
         expect(

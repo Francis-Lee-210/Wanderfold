@@ -101,7 +101,6 @@ void main() {
       'chime-relay',
       'echo-workshop',
       'quiet-gallery',
-      'colour-garden',
       'shadow-theatre',
       'wind-and-colour',
       'needle-walk',
@@ -118,7 +117,7 @@ void main() {
           .map((level) => level.id),
       ['uncover-lab', 'ambient-lab', 'pressure-lab', 'region-lab'],
     );
-    expect(library.levels, hasLength(23));
+    expect(library.levels, hasLength(22));
     for (final chapter in library.chapters.keys) {
       expect(
         library.story
@@ -126,7 +125,7 @@ void main() {
             .map((level) => level.number),
         chapter == 5
             ? [1, 2, 3, 4]
-            : chapter == 2
+            : chapter == 2 || chapter == 3
             ? [1, 2, 3]
             : [1, 2, 3, 4],
       );
@@ -306,7 +305,7 @@ void main() {
       progress = progress.completed(level, campaignRun());
       if (next != null) expect(progress.unlocked(library, next), true);
     }
-    expect(progress.cleared, hasLength(19));
+    expect(progress.cleared, hasLength(18));
     expect(library.next(library.byId('homeward-light'))!.id, 'glowworm-cavern');
     expect(library.next(library.byId('glowworm-cavern'))!.id, 'alpine-ascent');
     expect(

@@ -90,8 +90,8 @@ void main() {
         );
       }
     }
-    // Four camera-colour stations were retired from the official tutorials.
-    expect(fixedMarks, 20);
+    // Four colour and two brightness stations were retired from the official tutorials.
+    expect(fixedMarks, 18);
   });
   test('editor-authored Firstlight Quay supports a grounded route across obstacles and one-way ledges', () {
     final sim = LevelSimulation.fromV2(

@@ -25,7 +25,6 @@ class CampusAppearance {
     'chime-relay': CampusAppearance('workshop', 'steel'),
     'echo-workshop': CampusAppearance('workshop', 'steel'),
     'quiet-gallery': CampusAppearance('library', 'limestone'),
-    'colour-garden': CampusAppearance('courtyard', 'brick'),
     'shadow-theatre': CampusAppearance('theatre', 'theatre'),
     'wind-and-colour': CampusAppearance('hiwa', 'concrete'),
     'needle-walk': CampusAppearance('city', 'concrete'),

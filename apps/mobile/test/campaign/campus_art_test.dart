@@ -59,7 +59,7 @@ void main() {
   }
 
   test(
-    'artwork is explicitly limited to the fifteen foundational story stages',
+    'artwork is explicitly limited to the fourteen foundational story stages',
     () {
       expect(
         CampusAppearance.stages.keys.toSet(),
@@ -250,7 +250,7 @@ void main() {
   });
 
   testWidgets(
-    'fifteen official entry screens load comic art without changing maps or input lifecycle',
+    'fourteen official entry screens load comic art without changing maps or input lifecycle',
     (tester) async {
       tester.view.physicalSize = const Size(844, 390);
       tester.view.devicePixelRatio = 1;

@@ -170,7 +170,7 @@ void main() {
           expect(find.text(level.summary), findsNothing);
           expect(find.text(level.briefing.first), findsNothing);
         }
-        expect(find.text('2 / 19'), findsOneWidget);
+        expect(find.text('2 / 18'), findsOneWidget);
         expectLaunchVisible();
         expect(tester.takeException(), isNull);
         await _capture(tester, layout.name, layout.size);

@@ -34,9 +34,12 @@ void settle(SensorFeatures f, {int turns = 1}) {
 }
 
 void main() {
-  test('all fifteen channels map to the nine real hardware families', () {
-    expect(familiesFor(ChannelSource.values), SensorFamily.values.toSet());
-    expect(familiesFor([ChannelSource.cameraLuminance]), {SensorFamily.camera});
+  test('active gameplay channels use eight hardware families and exclude the camera', () {
+    expect(
+      familiesFor(ChannelSource.values),
+      SensorFamily.values.toSet()..remove(SensorFamily.camera),
+    );
+    expect(familiesFor([ChannelSource.cameraLuminance]), isEmpty);
     expect(familiesFor([ChannelSource.ambientLux]), {
       SensorFamily.ambientLight,
     });

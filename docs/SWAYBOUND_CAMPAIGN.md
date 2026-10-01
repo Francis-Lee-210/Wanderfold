@@ -1,7 +1,7 @@
 # Official journey and local progress
 
 The Home action **Play official levels** opens the offline journey. Its current
-content contains nineteen story stages in five chapters and four independent
+content contains eighteen story stages in five chapters and four independent
 device experiments. Chapter 5 uses sectioned stages around the shared V2 runtime. The original workshop exports remain historical
 authoring evidence; the eight active revised stages have a reproducible generator.
 Final whole-product acceptance remains separate. The shared Paper Theatre production
@@ -150,23 +150,30 @@ y=21, and adds a visible thorn beside the elevator exit. Terrain columns
 extend through the map bottom; empty elevator shafts and crossing gaps remain
 intentional physical openings.
 
-### Campus comic colour retirement (2026-10-02)
+### Campus comic camera retirement (2026-10-02)
 
-The official Chapters 1–4 retain all fifteen IDs and positions. `colour-garden`
-is now **3-3 · Campus Walk**, a movement/checkpoint review. **4-1 · Campus Lift**
-retains the `wind-and-colour` ID and its existing elevator. Homeward Light retains
-its elevator, prism bridge and rhythm door. These three maps remove only colour
-lenses, hue channels and their dependent gates/links; all other authored geometry,
-tracks, thresholds and checkpoint IDs remain unchanged. The other twelve maps
-are byte-identical to the frozen baseline. Shadow Theatre still teaches camera
-**luminance**. Public colour components and their legacy regression tests remain.
+Chapters 1–4 now contain fourteen stages. The camera-only `colour-garden` is
+removed from the bundle and journey. Former 3-4 retains the `shadow-theatre` ID
+as **3-3 · Rhythm Theatre**, with its rhythm station, final gate, traversal,
+hazards and checkpoints intact. Both brightness stations, their gates, channels
+and links are removed. **4-1 · Campus Lift** retains its elevator; Homeward Light
+retains elevator, prism and rhythm. These mixed rooms remove only camera devices
+and dependencies. The other eleven retained tutorial maps remain byte-identical
+to the frozen baseline.
 
-The three changed maps have new canonical hashes. Existing completed-stage
-records remain keyed by stable ID; incompatible resumes use the existing
-start-again warning. No save-format migration or renumbering is introduced.
-The existing generator owns 4-1 and 4-4; Campus Walk remains a hand-authored JSON
-map validated by the campaign library and the frozen-delta regression test.
-See [art and retirement verification](evidence/2026-10-02-campus-comic-integration/README.md).
+Existing clears, including `colour-garden`, remain in history. Active-order
+unlock and Next skip the removed stage. Removed-stage resumes and old hashes for
+`shadow-theatre`, `wind-and-colour` and `homeward-light` use the existing warning
+and restart path; other resumes survive. No save-format migration is needed.
+The 4-1/4-4 generator remains unchanged by the brightness follow-up; Rhythm
+Theatre is hand-authored and checked against the frozen map by a delta test.
+
+Camera capture, feature extraction, previews and game input are removed. Legacy
+wire identities stay readable for old drafts/history, but cannot run on Mobile or
+desktop or create new shared snapshots. The Web palette hides both retired
+components; old drafts remain editable. QR scanning keeps its independent camera
+owner, frame decoder, permissions and PIN fallback. See the
+[correction evidence](evidence/2026-10-02-campus-comic-review/README.md).
 
 ### Uniform marked shores
 
@@ -212,7 +219,6 @@ mobile play has no separate **Use/Open… controls**, **Touch controls** or
 | Prism bridge | Rotate from the calibrated grip to aim reflected light at its receiver | The sections unfold and lock after a valid hold |
 | Temporary stability bridge | Hold still on its gold mark | Charge the crossing, then cross during its timed hold |
 | Microphone | Allow access through the hint if needed, stay quiet for two seconds, then make the required sound | A latched mechanism stops capture and keeps its result; missing sound data never means quiet |
-| Camera | In official 3-4, establish a lit reference then shade the lens; colour sampling remains available only where authored in public/legacy maps | Shutters respond to measured brightness; background art never supplies sensor input |
 | Proximity | Briefly cover and uncover the proximity area while standing on the mark | The ward starts immediately with its authored five-second duration; an iPhone screen may darken while covered |
 | Pressure | Remain on the mark while real pressure settles and moves the island; step off to stop it | Movement depends on pressure versus authored ballast; no hand-height tracking or mobile ballast slider |
 | Ambient light | Let ordinary room light reach a supported device's light sensor | iPhone native ambient light is unavailable; camera brightness is a different source |

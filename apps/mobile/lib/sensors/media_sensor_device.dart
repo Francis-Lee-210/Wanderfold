@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:camera/camera.dart';
-import 'package:flutter/foundation.dart';
+import 'dart:typed_data';
+
 import 'package:flutter/widgets.dart';
 import 'package:record/record.dart';
 import 'package:swaybound_sensors/swaybound_sensors.dart';
@@ -19,13 +19,9 @@ class MediaSensorDevice with WidgetsBindingObserver implements SensorDevice {
     this.experimentalEchoCancellation = false,
     SensorDevice? native,
     AudioRecorder Function()? recorderFactory,
-    Future<List<CameraDescription>> Function()? cameras,
-    CameraController Function(CameraDescription)? cameraFactory,
     int Function()? clockUs,
   }) : _native = native ?? NativeSensorDevice(),
        _recorderFactory = recorderFactory ?? AudioRecorder.new,
-       _cameras = cameras ?? availableCameras,
-       _cameraFactory = cameraFactory ?? _makeCamera,
        _clock = clockUs ?? _clockFunction() {
     _nativeSubscription = _native.events.listen(
       (event) {
@@ -53,14 +49,10 @@ class MediaSensorDevice with WidgetsBindingObserver implements SensorDevice {
   /// Opt-in P2 capture experiment; existing campaign capture remains unchanged.
   final bool experimentalEchoCancellation;
   final AudioRecorder Function() _recorderFactory;
-  final Future<List<CameraDescription>> Function() _cameras;
-  final CameraController Function(CameraDescription) _cameraFactory;
   final int Function() _clock;
   final _events = StreamController<Object>.broadcast(sync: true);
-  final preview = ValueNotifier<CameraController?>(null);
   late final StreamSubscription<Object> _nativeSubscription;
   AudioRecorder? _recorder;
-  CameraController? _camera;
   StreamSubscription<Uint8List>? _audioSubscription;
   StreamSubscription<RecordState>? _recordState;
   Future<void> _cleanup = Future.value();
@@ -70,16 +62,29 @@ class MediaSensorDevice with WidgetsBindingObserver implements SensorDevice {
   @override
   Stream<Object> get events => _events.stream;
   @override
-  Future<Map<SensorFamily, SensorCapability>> probe() => _native.probe();
+  Future<Map<SensorFamily, SensorCapability>> probe() async => {
+    ...await _native.probe(),
+    SensorFamily.camera: const SensorCapability(
+      SensorFamily.camera,
+      SensorSupport.unimplemented,
+      SensorPermission.notRequired,
+      'Gameplay camera mechanisms are retired. QR scanning has its own capture.',
+    ),
+  };
   @override
   Future<void> requestAccess(SensorFamily family) =>
-      _native.requestAccess(family);
+      family == SensorFamily.camera
+      ? Future.error(UnsupportedError('Gameplay camera capture is retired'))
+      : _native.requestAccess(family);
   @override
   Future<int> readClock() => _native.readClock();
 
   @override
   Future<void> start(Set<SensorFamily> families, int session) async {
     if (_closed) throw StateError('Media device is closed');
+    if (families.contains(SensorFamily.camera)) {
+      throw UnsupportedError('Gameplay camera capture is retired');
+    }
     final stopping = stop();
     final generation = _generation;
     await stopping;
@@ -99,7 +104,7 @@ class MediaSensorDevice with WidgetsBindingObserver implements SensorDevice {
     }
     _offset = boot - (before + after) ~/ 2;
     _uncertainty = (after - before) ~/ 2;
-    for (final family in [SensorFamily.microphone, SensorFamily.camera]) {
+    for (final family in [SensorFamily.microphone]) {
       if (!families.contains(family)) continue;
       final capability = table[family];
       if (capability?.support != SensorSupport.available ||
@@ -113,11 +118,7 @@ class MediaSensorDevice with WidgetsBindingObserver implements SensorDevice {
         );
         continue;
       }
-      if (family == SensorFamily.microphone) {
-        await _startAudio(generation);
-      } else {
-        await _startCamera(generation);
-      }
+      await _startAudio(generation);
       if (!_current(generation)) return;
     }
   }
@@ -132,7 +133,7 @@ class MediaSensorDevice with WidgetsBindingObserver implements SensorDevice {
         kind: kind,
         timestampUs: _receivedTime(receivedAt),
         values: values,
-        // Central ROI and audio features are independent of grip orientation.
+        // Audio features are independent of grip orientation.
         // Keep media separate from native orientation reset semantics.
         quarterTurns: _orientation,
       ),
@@ -277,125 +278,22 @@ class MediaSensorDevice with WidgetsBindingObserver implements SensorDevice {
     }
   }
 
-  Future<void> _startCamera(int generation) async {
-    CameraController? controller;
-    try {
-      final cameras = await _cameras();
-      if (!_current(generation)) return;
-      if (cameras.isEmpty) {
-        _fault(SensorFamily.camera, 'No camera is available on this device.');
-        return;
-      }
-      final description = cameras.firstWhere(
-        (c) => c.lensDirection == CameraLensDirection.back,
-        orElse: () => cameras.first,
-      );
-      controller = _camera = _cameraFactory(description);
-      await controller.initialize();
-      if (!_current(generation)) return;
-      final activeCamera = controller;
-      controller.addListener(() {
-        if (_current(generation) && activeCamera.value.hasError) {
-          _fault(
-            SensorFamily.camera,
-            'Camera stream interrupted. Restart to retry.',
-            terminal: true,
-          );
-          unawaited(stop());
-        }
-      });
-      preview.value = controller;
-      var last = -1000000;
-      var processing = false;
-      await controller.startImageStream((image) {
-        final received = _clock();
-        if (!_current(generation) || processing || received - last < 100000) {
-          return;
-        }
-        last = received;
-        processing = true;
-        try {
-          final format = switch (image.format.group) {
-            ImageFormatGroup.bgra8888 => CameraRasterFormat.bgra8888,
-            ImageFormatGroup.yuv420 => CameraRasterFormat.yuv420,
-            ImageFormatGroup.nv21 => CameraRasterFormat.nv21,
-            _ => throw const FormatException('Unsupported camera format'),
-          };
-          final f = extractCameraFeatures(
-            width: image.width,
-            height: image.height,
-            format: format,
-            planes: image.planes
-                .map(
-                  (p) => CameraPlane(
-                    p.bytes,
-                    rowStride: p.bytesPerRow,
-                    pixelStride:
-                        p.bytesPerPixel ??
-                        (format == CameraRasterFormat.bgra8888 ? 4 : 1),
-                  ),
-                )
-                .toList(),
-          );
-          _emit(SensorReadingKind.cameraFeatures, [
-            f.luminance,
-            f.hue,
-            f.saturation,
-            f.colourConfidence,
-            f.darkFraction,
-            f.overexposedFraction,
-          ], received);
-        } catch (_) {
-          _fault(
-            SensorFamily.camera,
-            'Camera frame layout is unsupported. Use equivalent input or restart.',
-            terminal: true,
-          );
-          unawaited(stop());
-        } finally {
-          processing = false;
-        }
-      });
-    } catch (error) {
-      if (_current(generation)) {
-        final denied =
-            error is CameraException &&
-            [
-              'CameraAccessDenied',
-              'CameraAccessDeniedWithoutPrompt',
-              'CameraAccessRestricted',
-            ].contains(error.code);
-        _fault(
-          SensorFamily.camera,
-          'Camera could not start. Check access or use equivalent input.',
-          denied: denied,
-        );
-        preview.value = null;
-        _camera = null;
-        await controller?.dispose();
-      }
-    }
-  }
-
   @override
   Future<void> stop() {
     ++_generation;
     _session = 0;
     _orientation = 0;
-    final recorder = _recorder, camera = _camera;
+    final recorder = _recorder;
     final audio = _audioSubscription, state = _recordState;
     _recorder = null;
-    _camera = null;
     _audioSubscription = null;
     _recordState = null;
-    if (!_closed) preview.value = null;
     final cleanup = Future.wait<void>([
       _cleanup,
       Future<void>.sync(_native.stop),
       if (audio != null) audio.cancel(),
       if (state != null) state.cancel(),
       if (recorder != null) Future<void>.sync(recorder.dispose),
-      if (camera != null) Future<void>.sync(camera.dispose),
     ]).then((_) {});
     _cleanup = cleanup.catchError((Object _) {});
     return cleanup;
@@ -409,11 +307,6 @@ class MediaSensorDevice with WidgetsBindingObserver implements SensorDevice {
         'App inactive. Start explicitly to collect again.',
         terminal: true,
       );
-      _fault(
-        SensorFamily.camera,
-        'App inactive. Start explicitly to collect again.',
-        terminal: true,
-      );
       unawaited(stop());
     }
   }
@@ -421,7 +314,6 @@ class MediaSensorDevice with WidgetsBindingObserver implements SensorDevice {
   @override
   Future<void> dispose() async {
     if (_closed) return;
-    preview.value = null;
     _closed = true;
     WidgetsBinding.instance.removeObserver(this);
     try {
@@ -432,19 +324,9 @@ class MediaSensorDevice with WidgetsBindingObserver implements SensorDevice {
       ]);
     } finally {
       await _events.close();
-      preview.dispose();
     }
   }
 }
-
-CameraController _makeCamera(CameraDescription description) => CameraController(
-  description,
-  ResolutionPreset.low,
-  enableAudio: false,
-  imageFormatGroup: defaultTargetPlatform == TargetPlatform.iOS
-      ? ImageFormatGroup.bgra8888
-      : ImageFormatGroup.yuv420,
-);
 
 int Function() _clockFunction() {
   final watch = Stopwatch()..start();

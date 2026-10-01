@@ -574,7 +574,7 @@ void main() {
         ),
       );
       await routeFrames(tester);
-      expect(find.text('0 / 19'), findsOneWidget);
+      expect(find.text('0 / 18'), findsOneWidget);
       expect(
         find.text('The remaining chapters are still being made.'),
         findsNothing,
@@ -592,7 +592,7 @@ void main() {
             findsOneWidget,
           );
         }
-        expect(find.text('Locked'), findsNWidgets(chapter == 2 ? 3 : 4));
+        expect(find.text('Locked'), findsNWidgets(chapter == 4 ? 4 : 3));
         expect(
           find.byKey(const ValueKey('campaign-card-three-bearings')),
           findsNothing,

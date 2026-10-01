@@ -72,16 +72,8 @@
     "phase": "playing"
   },
   {
-    "stage": "colour-garden",
-    "contentHash": "1abd8d4b3599047910a9d35043d1db378ccaffd1eb5f47a6b25cd0a46ac634e9",
-    "art": "courtyard",
-    "playerX": 80.0,
-    "playerY": 498.0,
-    "phase": "playing"
-  },
-  {
     "stage": "shadow-theatre",
-    "contentHash": "288e2152acc9cd31581ec476bdb8240e10cc74bb194a868696bfa2560f99ecda",
+    "contentHash": "1baf080efd634c9495d28a3aae52f9c3a4a743c3f3965a21204e74b6dfdb0340",
     "art": "theatre",
     "playerX": 80.0,
     "playerY": 690.0,

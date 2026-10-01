@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
@@ -8,7 +7,6 @@ import 'package:flutter/services.dart';
 import '../levels/component_catalogue.dart';
 import '../presentation/paper_palette.dart';
 import '../preferences/player_preferences.dart';
-import '../sensors/media_sensor_device.dart';
 import '../sensors/synthetic_sensor_device.dart';
 import 'mechanism_lesson.dart';
 import 'station_compass_control.dart';
@@ -411,7 +409,6 @@ class _StationPageState extends State<StationPage>
                                             : c.sensor!.message,
                                         style: const TextStyle(fontSize: 12),
                                       ),
-                                      _cameraPreview(c),
                                     ],
                                     if (c.pressureSampling)
                                       _pressureControls(c),
@@ -684,39 +681,6 @@ class _StationPageState extends State<StationPage>
         ),
     ],
   );
-
-  Widget _cameraPreview(StationController c) {
-    if (c.sensor?.device case final MediaSensorDevice device) {
-      return ValueListenableBuilder<CameraController?>(
-        valueListenable: device.preview,
-        builder: (context, camera, _) => camera == null
-            ? const SizedBox.shrink()
-            : SizedBox(
-                height: 120,
-                child: Center(
-                  child: AspectRatio(
-                    aspectRatio: camera.value.aspectRatio,
-                    child: CameraPreview(
-                      camera,
-                      child: Center(
-                        child: FractionallySizedBox(
-                          widthFactor: .5,
-                          heightFactor: .5,
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
-                              border: Border.all(color: Colors.white, width: 2),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-      );
-    }
-    return const SizedBox.shrink();
-  }
 }
 
 /// The editing controller lives through the dialog's exit animation.

@@ -5,121 +5,152 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/campaign/campaign_controller.dart';
 import 'package:journalocracy_mobile/campaign/campaign_library.dart';
 import 'package:journalocracy_mobile/campaign/campaign_progress.dart';
-import 'package:journalocracy_mobile/gameplay/input/world_input_frame.dart';
-import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
+import 'package:journalocracy_mobile/gameplay/input/gameplay_sensor_input.dart';
 import 'package:journalocracy_mobile/gameplay/world/level_simulation.dart';
+import 'package:journalocracy_mobile/gameplay/world/level_checkpoint.dart';
 import 'package:journalocracy_mobile/levels/component_catalogue.dart';
+import 'package:journalocracy_mobile/levels/level_document_v1.dart';
 import 'package:journalocracy_mobile/levels/level_document_v2.dart';
+import 'package:journalocracy_mobile/playtests/protocol.dart';
 
-import 'approved_campaign_routes.dart';
 import 'campaign_test.dart' show CampaignFileBundle, MemoryCampaignStorage;
 
 const _baseline = '../../docs/evidence/2026-10-02-campus-comic-baseline';
 const _retired = {
-  'colour-garden': {'red-lens', 'green-lens', 'red-gate', 'green-gate'},
   'wind-and-colour': {'colour-lock', 'colour-door'},
   'homeward-light': {'home-colour', 'colour-door'},
+  'shadow-theatre': {
+    'first-shade',
+    'second-shade',
+    'first-curtain',
+    'second-curtain',
+  },
 };
-
+const _camera = {'cameraHue', 'cameraLuminance'};
 Map<String, dynamic> _read(String path) =>
     jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('only the three approved colour deltas differ from the frozen maps', () {
-    final stages = _read('$_baseline/stage-baseline.json')['stages'] as List;
-    for (final stage in stages) {
-      final id = stage['id'] as String, asset = stage['asset'] as String;
-      final old = _read('$_baseline/maps/$asset');
-      final current = _read('assets/levels/$asset');
-      if (_retired[id] case final removed?) {
-        expect(current['title'], isNotEmpty);
-        old['title'] = current['title'];
-        old['entities'] = (old['entities'] as List)
-            .where((e) => !removed.contains(e['id']))
-            .toList();
-        old['channels'] = (old['channels'] as List)
-            .where((c) => c['source'] != 'cameraHue')
-            .toList();
-        old['links'] = (old['links'] as List)
-            .where(
-              (l) => !removed.contains(l['from']) && !removed.contains(l['to']),
-            )
-            .toList();
+  test(
+    'remove the camera-only room and only camera dependencies from mixed rooms',
+    () {
+      final stages = _read('$_baseline/stage-baseline.json')['stages'] as List;
+      for (final stage in stages) {
+        final id = stage['id'] as String, asset = stage['asset'] as String;
+        if (id == 'colour-garden') {
+          expect(File('assets/levels/$asset').existsSync(), false);
+          continue;
+        }
+        final old = _read('$_baseline/maps/$asset');
+        final current = _read('assets/levels/$asset');
+        if (_retired[id] case final removed?) {
+          old['title'] = current['title'];
+          old['entities'] = (old['entities'] as List)
+              .where((e) => !removed.contains(e['id']))
+              .toList();
+          old['channels'] = (old['channels'] as List)
+              .where((c) => !_camera.contains(c['source']))
+              .toList();
+          old['links'] = (old['links'] as List)
+              .where(
+                (l) =>
+                    !removed.contains(l['from']) && !removed.contains(l['to']),
+              )
+              .toList();
+          expect(
+            current,
+            old,
+            reason: '$id preserves all unrelated geometry and mechanisms',
+          );
+        } else {
+          expect(
+            File('assets/levels/$asset').readAsBytesSync(),
+            File('$_baseline/maps/$asset').readAsBytesSync(),
+            reason: id,
+          );
+        }
         expect(
-          current,
-          old,
-          reason: '$id preserves every other authored field',
+          (current['channels'] as List).any(
+            (c) => _camera.contains(c['source']),
+          ),
+          false,
+          reason: id,
         );
-      } else {
+      }
+    },
+  );
+
+  test(
+    'legacy camera maps remain readable but cannot execute or enable capture',
+    () {
+      for (final id in ['colour-garden', 'shadow-theatre']) {
+        final level = LevelDocumentV2.parse(
+          _read('$_baseline/maps/$id.v2.json'),
+        );
         expect(
-          File('assets/levels/$asset').readAsBytesSync(),
-          File('$_baseline/maps/$asset').readAsBytesSync(),
-          reason: '$id remains byte-identical',
+          level.validateForSimulation().map((i) => i.code),
+          contains('RETIRED_MECHANISM'),
+        );
+        expect(
+          () => LevelSimulation.fromV2(level),
+          throwsA(isA<LevelFormatException>()),
         );
       }
       expect(
-        (current['channels'] as List).any((c) => c['source'] == 'cameraHue'),
-        false,
-        reason: id,
+        localPlaytestComponents,
+        isNot(contains(ComponentKind.colourLens)),
       );
-    }
-    final shadow = LevelDocumentV2.parse(
-      _read('assets/levels/shadow-theatre.v2.json'),
-    );
+      expect(
+        localPlaytestComponents,
+        isNot(contains(ComponentKind.shadowGate)),
+      );
+      for (final source in [
+        ChannelSource.cameraHue,
+        ChannelSource.cameraLuminance,
+      ]) {
+        expect(GameplaySensorInput.supports(source), false);
+      }
+    },
+  );
+
+  test('retired stage disappears, numbering closes, previous clears and Chapter 5 unlock survive', () async {
+    final library = await CampaignLibrary.bundled(bundle: CampaignFileBundle());
+    expect(library.story.where((s) => s.chapter <= 4), hasLength(14));
+    expect(() => library.byId('colour-garden'), throwsStateError);
+    expect(library.byId('shadow-theatre').title, '3-3 · Rhythm Theatre');
+    expect(library.next(library.byId('quiet-gallery'))!.id, 'shadow-theatre');
+    final old = _read('$_baseline/maps/campaign.json');
+    final current = _read('assets/levels/campaign.json');
     expect(
-      shadow.channels.any((c) => c.source == ChannelSource.cameraLuminance),
-      true,
+      (current['levels'] as List).map((e) => e['id']).toList(),
+      (old['levels'] as List)
+          .where((e) => e['id'] != 'colour-garden')
+          .map((e) => e['id'])
+          .toList(),
+    );
+    final storage = MemoryCampaignStorage()
+      ..value = CampaignProgress.decode(
+        File('$_baseline/capture/saves/all-fifteen-cleared-v2.json')
+            .readAsStringSync(),
+      );
+    final controller = CampaignController(
+      library: () async => library,
+      storage: () async => storage,
+    );
+    addTearDown(controller.dispose);
+    await controller.load();
+    expect(controller.progress.cleared.length, 15);
+    expect(controller.progress.cleared, contains('colour-garden'));
+    expect(controller.canPlay(library.byId('glowworm-cavern')), true);
+    expect(
+      controller.progress.entered('colour-garden').suggested(library).id,
+      isNot('colour-garden'),
     );
   });
 
-  test(
-    'Campus Walk completes with movement only and visits both checkpoints',
-    () {
-      final route = ApprovedCampaignRoute('colour-garden')..complete();
-      expect(route.document.channels, isEmpty);
-      expect(route.sim.isCheckpointVisited(0), true);
-      expect(route.sim.isCheckpointVisited(1), true);
-    },
-  );
-
-  test(
-    'stage identities and all fifteen previous clears survive the update',
-    () async {
-      final library = await CampaignLibrary.bundled(
-        bundle: CampaignFileBundle(),
-      );
-      final old = _read('$_baseline/maps/campaign.json');
-      final current = _read('assets/levels/campaign.json');
-      expect(
-        (current['levels'] as List)
-            .map((e) => [e['id'], e['chapter'], e['number'], e['kind']])
-            .toList(),
-        (old['levels'] as List)
-            .map((e) => [e['id'], e['chapter'], e['number'], e['kind']])
-            .toList(),
-      );
-      final storage = MemoryCampaignStorage()
-        ..value = CampaignProgress.decode(
-          File('$_baseline/capture/saves/all-fifteen-cleared-v2.json')
-              .readAsStringSync(),
-        );
-      final controller = CampaignController(
-        library: () async => library,
-        storage: () async => storage,
-      );
-      addTearDown(controller.dispose);
-      await controller.load();
-      expect(controller.progress.cleared.length, 15);
-      expect(controller.canPlay(library.byId('glowworm-cavern')), true);
-      for (final id in _retired.keys) {
-        expect(controller.progress.cleared, contains(id));
-      }
-    },
-  );
-
-  test('only changed stages lose old resumable checkpoints; clears remain', () async {
+  test('removed and changed rooms discard incompatible resumes without losing other progress', () async {
     final library = await CampaignLibrary.bundled(bundle: CampaignFileBundle());
     var progress = CampaignProgress.decode(
       File('$_baseline/capture/saves/all-fifteen-cleared-v2.json')
@@ -132,34 +163,22 @@ void main() {
       );
       progress = progress.checkpointSaved(id, saved.resumes[id]);
     }
-    // Reach the first checkpoint in the immutable old colour room through
-    // ordinary movement and a valid camera sample, then cold-load the new map.
-    final old = LevelSimulation.fromV2(
-      LevelDocumentV2.parse(_read('$_baseline/maps/colour-garden.v2.json')),
-    );
-    for (var i = 0; i < 1500 && old.player.x < 416; i++) {
-      old.step(
-        const PlayerInputFrame(horizontal: 1),
-        worldInput: WorldInputFrame({
-          ChannelSource.cameraHue: WorldSample(
-            value: 0,
-            tick: old.ticks + 1,
-            sequence: old.ticks + 1,
-            origin: WorldInputOrigin.synthetic,
-            saturation: 1000,
-            quality: 1000,
-            confidence: 1000,
-          ),
-        }),
-      );
-    }
-    for (var i = 0; i < 30; i++) {
-      old.step(PlayerInputFrame.idle);
-    }
-    expect(old.hasCheckpoint, true);
+    // A syntactically valid continuation under a removed stage ID must be
+    // discarded before its map is consulted. This fixture never runs on a phone.
     progress = progress.checkpointSaved(
       'colour-garden',
-      old.exportCheckpoint()!,
+      progress.resumes['windridge-walk'],
+    );
+    // Exercise the hash barrier for the newly changed theatre independently of
+    // camera simulation, which can no longer construct the historical room.
+    final oldTheatre = LevelDocumentV2.parse(
+      _read('$_baseline/maps/shadow-theatre.v2.json'),
+    );
+    final oldResume = progress.resumes['windridge-walk']!.toJson()
+      ..['contentHash'] = oldTheatre.contentHash;
+    progress = progress.checkpointSaved(
+      'shadow-theatre',
+      LevelCheckpoint.decode(oldResume),
     );
     final storage = MemoryCampaignStorage()..value = progress;
     final controller = CampaignController(
@@ -168,7 +187,12 @@ void main() {
     );
     addTearDown(controller.dispose);
     await controller.load();
-    expect(controller.resumeWarnings.keys.toSet(), _retired.keys.toSet());
+    expect(controller.resumeWarnings.keys.toSet(), {
+      'colour-garden',
+      'wind-and-colour',
+      'homeward-light',
+      'shadow-theatre',
+    });
     expect(controller.progress.resumes.keys, ['windridge-walk']);
     expect(controller.progress.cleared.length, 15);
   });

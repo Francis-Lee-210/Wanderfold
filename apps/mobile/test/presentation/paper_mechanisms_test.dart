@@ -275,6 +275,8 @@ void main() {
           .where(
             (definition) =>
                 !cavernKinds.contains(definition.kind) &&
+                definition.kind != ComponentKind.colourLens &&
+                definition.kind != ComponentKind.shadowGate &&
                 !alpineKinds.contains(definition.kind) &&
                 definition.sources.isNotEmpty &&
                 !(Platform.environment['SWAYBOUND_MECHANISM_CAPTURE']?.endsWith(

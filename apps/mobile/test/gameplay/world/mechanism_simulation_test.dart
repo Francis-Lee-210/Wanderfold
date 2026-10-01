@@ -140,8 +140,6 @@ void main() {
       (ComponentKind.compassBeacon, ChannelSource.heading, 250, 'dwellMs'),
       (ComponentKind.echoBellows, ChannelSource.audioLevel, 600, 'chargeMs'),
       (ComponentKind.pitchBloom, ChannelSource.pitch, 750, 'dwellMs'),
-      (ComponentKind.colourLens, ChannelSource.cameraHue, 990, 'dwellMs'),
-      (ComponentKind.shadowGate, ChannelSource.cameraLuminance, 200, 'dwellMs'),
       (ComponentKind.ambientBloom, ChannelSource.ambientLux, 800, 'dwellMs'),
     ];
     for (final (kind, source, value, duration) in examples) {
@@ -183,53 +181,62 @@ void main() {
     advance(simulation, 13, frame(13, ChannelSource.relativeRotation, 1000));
     expect(simulation.output('station', 'active'), isFalse);
   });
-  test('heading quality, pitch confidence, colour saturation and brightness hysteresis are meaningful', () {
-    for (final kind in [
-      ComponentKind.compassBeacon,
-      ComponentKind.pitchBloom,
-      ComponentKind.colourLens,
-    ]) {
+  test(
+    'heading quality, pitch confidence and quiet hysteresis are meaningful',
+    () {
+      for (final kind in [
+        ComponentKind.compassBeacon,
+        ComponentKind.pitchBloom,
+      ]) {
+        final room = V2Room()
+          ..add(kind, 'station', 6, 13, parameters: {'dwellMs': 100});
+        final simulation = engine(room);
+        final source =
+            ComponentCatalogue.standard.components[kind]!.sources.first;
+        final value = room.level.entities
+            .singleWhere((e) => e.id == 'station')
+            .integer('target');
+        for (var tick = 1; tick <= 30; tick++) {
+          advance(
+            simulation,
+            tick,
+            frame(
+              tick,
+              source,
+              value,
+              quality: 1,
+              confidence: 1,
+              saturation: 1,
+            ),
+          );
+        }
+        expect(
+          simulation.output('station', 'active'),
+          isFalse,
+          reason: kind.name,
+        );
+      }
       final room = V2Room()
-        ..add(kind, 'station', 6, 13, parameters: {'dwellMs': 100});
+        ..add(
+          ComponentKind.quietCrystal,
+          'shadow',
+          6,
+          13,
+          parameters: {'dwellMs': 100, 'latch': false},
+        );
       final simulation = engine(room);
-      final source =
-          ComponentCatalogue.standard.components[kind]!.sources.first;
-      final value = room.level.entities
-          .singleWhere((e) => e.id == 'station')
-          .integer('target');
-      for (var tick = 1; tick <= 30; tick++) {
+      for (var tick = 1; tick <= 12; tick++) {
         advance(
           simulation,
           tick,
-          frame(tick, source, value, quality: 1, confidence: 1, saturation: 1),
+          frame(tick, ChannelSource.audioLevel, tick == 1 ? 200 : 250),
         );
       }
-      expect(
-        simulation.output('station', 'active'),
-        isFalse,
-        reason: kind.name,
-      );
-    }
-    final room = V2Room()
-      ..add(
-        ComponentKind.shadowGate,
-        'shadow',
-        6,
-        13,
-        parameters: {'dwellMs': 100, 'latch': false},
-      );
-    final simulation = engine(room);
-    for (var tick = 1; tick <= 12; tick++) {
-      advance(
-        simulation,
-        tick,
-        frame(tick, ChannelSource.cameraLuminance, tick == 1 ? 200 : 350),
-      );
-    }
-    expect(simulation.output('shadow', 'active'), isTrue);
-    advance(simulation, 13, frame(13, ChannelSource.cameraLuminance, 450));
-    expect(simulation.output('shadow', 'active'), isFalse);
-  });
+      expect(simulation.output('shadow', 'active'), isTrue);
+      advance(simulation, 13, frame(13, ChannelSource.audioLevel, 450));
+      expect(simulation.output('shadow', 'active'), isFalse);
+    },
+  );
   test('one pulse broadcasts to all consumers once, respects cooldown and never activates after entering its area late', () {
     final room = V2Room()
       ..add(

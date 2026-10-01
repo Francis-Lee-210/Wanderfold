@@ -118,11 +118,38 @@ class LevelDocumentV2 {
   final Map<String, Object?> _json;
   final String? _officialAssetPack;
   bool get officialRegion => _officialAssetPack != null;
-  List<LevelIssue> validateForSimulation() => _validateLevelV2(
-    _json,
-    playable: true,
-    officialAssetPack: _officialAssetPack,
-  );
+  List<LevelIssue> validateForSimulation() => [
+    ..._validateLevelV2(
+      _json,
+      playable: true,
+      officialAssetPack: _officialAssetPack,
+    ),
+    ...retiredCameraIssues,
+  ];
+
+  /// Historical documents remain readable; retired camera input cannot run.
+  List<LevelIssue> get retiredCameraIssues => [
+    for (var i = 0; i < entities.length; i++)
+      if ({
+        ComponentKind.colourLens,
+        ComponentKind.shadowGate,
+      }.contains(entities[i].kind))
+        LevelIssue(
+          '\$.entities[$i]',
+          'RETIRED_MECHANISM',
+          'Camera colour and brightness mechanisms have been retired. Remove this mechanism and its dependent gate before playing.',
+        ),
+    for (var i = 0; i < channels.length; i++)
+      if ({
+        ChannelSource.cameraHue,
+        ChannelSource.cameraLuminance,
+      }.contains(channels[i].source))
+        LevelIssue(
+          '\$.channels[$i]',
+          'RETIRED_CHANNEL',
+          'Camera gameplay input is no longer supported.',
+        ),
+  ];
   late final int width;
   late final int height;
   late final List<TerrainKind> terrain;

@@ -2,6 +2,8 @@
 
 Date: 2026-10-02. Local feature branch only. No push, PR or merge.
 
+This is historical milestone evidence. The later [review corrections](../2026-10-02-campus-comic-review/README.md) supersede its fifteen-stage count, retained brightness gameplay, mechanism art and character outline.
+
 ## Art integration milestone
 
 All fifteen official tutorial stages use the approved campus comic direction.

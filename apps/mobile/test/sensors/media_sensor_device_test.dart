@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:camera/camera.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -75,55 +74,18 @@ class FixtureRecorder extends Fake implements AudioRecorder {
   }
 }
 
-class FixtureCamera extends CameraController {
-  FixtureCamera(CameraDescription description)
-    : super(description, ResolutionPreset.low, enableAudio: false);
-  Completer<void>? gate;
-  bool disposed = false;
-  int streamStarts = 0;
-  @override
-  Future<void> initialize() async {
-    await gate?.future;
-    if (!disposed) {
-      value = value.copyWith(
-        isInitialized: true,
-        previewSize: const Size(64, 48),
-      );
-    }
-  }
-
-  @override
-  Future<void> startImageStream(onAvailable) async {
-    streamStarts++;
-  }
-
-  @override
-  Future<void> dispose() async {
-    disposed = true;
-    await super.dispose();
-  }
-}
-
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const description = CameraDescription(
-    name: 'fixture',
-    lensDirection: CameraLensDirection.back,
-    sensorOrientation: 90,
-  );
   late FixtureNative native;
   late FixtureRecorder recorder;
-  late FixtureCamera camera;
   late MediaSensorDevice device;
   late List<Object> events;
   late StreamSubscription<Object> subscription;
-  var recorderCreations = 0, cameraQueries = 0;
+  var recorderCreations = 0;
   setUp(() {
     native = FixtureNative();
     recorder = FixtureRecorder();
-    camera = FixtureCamera(description);
     recorderCreations = 0;
-    cameraQueries = 0;
     device = MediaSensorDevice(
       native: native,
       clockUs: () => native.time,
@@ -131,11 +93,6 @@ void main() {
         recorderCreations++;
         return recorder;
       },
-      cameras: () async {
-        cameraQueries++;
-        return [description];
-      },
-      cameraFactory: (_) => camera,
     );
     events = [];
     subscription = device.events.listen(events.add);
@@ -155,7 +112,6 @@ void main() {
       expect(native.requests, 1);
       expect(native.starts, 0);
       expect(recorderCreations, 0);
-      expect(cameraQueries, 0);
     },
   );
   test(
@@ -166,9 +122,8 @@ void main() {
         SensorPermission.denied,
       ]) {
         native.permission = permission;
-        await device.start({SensorFamily.microphone, SensorFamily.camera}, 1);
+        await device.start({SensorFamily.microphone}, 1);
         expect(recorderCreations, 0);
-        expect(cameraQueries, 0);
         expect(native.requests, 0);
         expect(
           events.whereType<SensorFault>().last.denied,
@@ -235,34 +190,33 @@ void main() {
     },
   );
   test(
-    'stop during camera initialization never starts a late stream or preview',
+    'retired gameplay camera cannot request access or start native capture',
     () async {
-      camera.gate = Completer<void>();
-      final starting = device.start({SensorFamily.camera}, 1);
-      await Future<void>.delayed(Duration.zero);
-      expect(cameraQueries, 1);
-      final stopping = device.stop();
-      expect(camera.disposed, true);
-      camera.gate!.complete();
-      await starting;
-      await stopping;
-      expect(camera.streamStarts, 0);
-      expect(device.preview.value, isNull);
+      expect(
+        (await device.probe())[SensorFamily.camera]!.support,
+        SensorSupport.unimplemented,
+      );
+      await expectLater(
+        device.requestAccess(SensorFamily.camera),
+        throwsUnsupportedError,
+      );
+      await expectLater(
+        device.start({SensorFamily.camera}, 1),
+        throwsUnsupportedError,
+      );
+      expect(native.requests, 0);
+      expect(native.starts, 0);
+      expect(recorderCreations, 0);
     },
   );
   test(
-    'background releases both resources; foreground never restarts capture',
+    'background releases audio; foreground never restarts capture',
     () async {
-      await device.start({SensorFamily.camera, SensorFamily.microphone}, 1);
-      expect(camera.streamStarts, 1);
-      expect(device.preview.value, camera);
+      await device.start({SensorFamily.microphone}, 1);
       device.didChangeAppLifecycleState(AppLifecycleState.inactive);
       expect(recorder.disposed, true);
-      expect(camera.disposed, true);
-      expect(device.preview.value, isNull);
       await Future<void>.delayed(Duration.zero);
       device.didChangeAppLifecycleState(AppLifecycleState.resumed);
-      expect(camera.streamStarts, 1);
       expect(recorderCreations, 1);
     },
   );

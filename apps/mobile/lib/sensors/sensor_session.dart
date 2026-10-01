@@ -543,7 +543,6 @@ int _readingLifetime(SensorReadingKind kind) => switch (kind) {
 
 bool _needsExplicitAccess(SensorCapability capability) =>
     (capability.family == SensorFamily.microphone ||
-        capability.family == SensorFamily.camera ||
         capability.family == SensorFamily.location) &&
     capability.support == SensorSupport.available &&
     capability.permission == SensorPermission.required;

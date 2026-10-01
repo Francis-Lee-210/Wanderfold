@@ -10,13 +10,7 @@ import 'package:journalocracy_mobile/levels/level_document_v2.dart';
 
 LevelSimulation _load(String name) => LevelSimulation.fromV2(
   LevelDocumentV2.parse(
-    jsonDecode(
-      File(
-        name == 'legacy-colour-garden'
-            ? '../../docs/evidence/2026-10-02-campus-comic-baseline/maps/colour-garden.v2.json'
-            : 'assets/levels/$name.v2.json',
-      ).readAsStringSync(),
-    ),
+    jsonDecode(File('assets/levels/$name.v2.json').readAsStringSync()),
   ),
 );
 
@@ -174,23 +168,6 @@ void _quietFinish(LevelSimulation sim) {
   _walk(sim, 1098);
 }
 
-void _colourSecond(LevelSimulation sim) {
-  _walk(sim, 416);
-  _stop(sim);
-  expect(sim.isCheckpointVisited(0), true);
-  _walk(sim, 528);
-}
-
-void _colourFinish(LevelSimulation sim) {
-  _walk(sim, 804);
-  expect(sim.isCheckpointVisited(1), true);
-  _jump(sim);
-  _walk(sim, 922);
-  _jump(sim);
-  expect(sim.player.y + sim.tuning.playerHalfHeight, closeTo(576, .02));
-  _walk(sim, 1120);
-}
-
 void _shadowSecond(LevelSimulation sim) {
   _walk(sim, 360);
   _jump(sim);
@@ -213,12 +190,10 @@ void _shadowFinish(LevelSimulation sim) {
 }
 
 void main() {
-  test('sensor-gated chapter-three and legacy colour entrances require their sensor result', () {
+  test('sensor-gated chapter-three entrances require their sensor result', () {
     for (final entry in [
       ('echo-workshop', 'echo-first-gate', 341.0),
       ('quiet-gallery', 'voice-gate', 309.0),
-      ('legacy-colour-garden', 'red-gate', 277.0),
-      ('shadow-theatre', 'first-curtain', 309.0),
     ]) {
       final sim = _load(entry.$1);
       _walk(sim, entry.$3);
@@ -231,7 +206,7 @@ void main() {
     }
   });
 
-  test('all four origins complete sound, shadow and legacy colour routes', () {
+  test('all four origins complete sound and rhythm routes', () {
     for (final origin in WorldInputOrigin.values) {
       final echo = _load('echo-workshop');
       _walk(echo, 176);
@@ -255,24 +230,9 @@ void main() {
       );
       expect(quiet.deaths, 0);
 
-      final colour = _load('legacy-colour-garden');
-      _walk(colour, 176);
-      _open(colour, 'red-lens', 'red-gate', origin, value: 0);
-      _colourSecond(colour);
-      _open(colour, 'green-lens', 'green-gate', origin, value: 333);
-      _colourFinish(colour);
-      expect(
-        colour.phase,
-        LevelPhase.completed,
-        reason: 'Colour / ${origin.name}',
-      );
-      expect(colour.deaths, 0);
-
       final shadow = _load('shadow-theatre');
       _walk(shadow, 176);
-      _open(shadow, 'first-shade', 'first-curtain', origin, value: 150);
       _shadowSecond(shadow);
-      _open(shadow, 'second-shade', 'second-curtain', origin, value: 100);
       _shadowRhythm(shadow);
       _open(shadow, 'final-rhythm', 'final-curtain', origin);
       _shadowFinish(shadow);
@@ -365,82 +325,16 @@ void main() {
     expect(sim.phase, LevelPhase.completed);
   });
 
-  test('Legacy Colour Garden rejects denied access, grey samples and wrong hues before a confirmed colour persists', () {
-    final sim = _load('legacy-colour-garden');
-    _walk(sim, 176);
-    _stop(sim);
-    sim.setPaused(true);
-    final red = sim.beginStation('red-lens');
-    for (var tick = 0; tick < 120; tick++) {
-      red.step(_value(red, 0, readiness: InputReadiness.denied));
-    }
-    expect(red.canConfirm, false);
-    _charge(red, 0, WorldInputOrigin.equivalent, saturation: 349);
-    expect(red.view.active, false);
-    _charge(red, 333, WorldInputOrigin.equivalent);
-    expect(red.view.progress, 0);
-    _charge(red, 980, WorldInputOrigin.equivalent, saturation: 350);
-    expect(red.view.active, true);
-    expect(sim.mechanisms!.view('red-gate').active, false);
-    red.cancel();
-    sim.setPaused(false);
-    _open(sim, 'red-lens', 'red-gate', WorldInputOrigin.equivalent, value: 0);
-    for (var tick = 0; tick < 400; tick++) {
-      sim.step(PlayerInputFrame.idle);
-    }
-    expect(sim.mechanisms!.view('red-gate').active, true);
-    _colourSecond(sim);
-    _open(
-      sim,
-      'green-lens',
-      'green-gate',
-      WorldInputOrigin.equivalent,
-      value: 333,
-    );
-    _colourFinish(sim);
-    expect(sim.phase, LevelPhase.completed);
-  });
-
-  test('Shadow Theatre requires two confirmed shade stations before its separate rhythm finale', () {
+  test('Rhythm Theatre opens its camera-free route but still requires the final rhythm', () {
     final sim = _load('shadow-theatre');
-    _walk(sim, 176);
-    _stop(sim);
-    sim.setPaused(true);
-    final shade = sim.beginStation('first-shade');
-    for (var tick = 0; tick < 120; tick++) {
-      shade.step(WorldInputFrame.empty);
-    }
-    expect(shade.canConfirm, false);
-    _charge(shade, 800, WorldInputOrigin.equivalent);
-    expect(shade.view.active, false);
-    _charge(shade, 200, WorldInputOrigin.equivalent, ticks: 30);
-    expect(shade.view.progress, closeTo(.5, .001));
-    shade.step(_value(shade, 401));
-    expect(shade.view.progress, 0);
-    shade.cancel();
-    sim.setPaused(false);
-    _open(
-      sim,
-      'first-shade',
-      'first-curtain',
-      WorldInputOrigin.equivalent,
-      value: 150,
-    );
     _shadowSecond(sim);
-    expect(sim.mechanisms!.view('second-curtain').active, false);
-    expect(sim.mechanisms!.view('final-rhythm').enabled, false);
-    _open(
-      sim,
-      'second-shade',
-      'second-curtain',
-      WorldInputOrigin.equivalent,
-      value: 100,
-    );
     _shadowRhythm(sim);
+    expect(sim.mechanisms!.view('final-rhythm').enabled, true);
     expect(sim.mechanisms!.view('final-curtain').active, false);
     _open(sim, 'final-rhythm', 'final-curtain', WorldInputOrigin.equivalent);
     _shadowFinish(sim);
     expect(sim.phase, LevelPhase.completed);
+    expect(sim.deaths, 0);
   });
 
   test('each chapter-three thorn restores the authored checkpoint and opened mechanisms', () {
@@ -503,50 +397,10 @@ void main() {
             finish: _quietFinish,
           ),
           (
-            name: 'legacy-colour-garden',
-            prepare: (sim) {
-              _walk(sim, 176);
-              _open(
-                sim,
-                'red-lens',
-                'red-gate',
-                WorldInputOrigin.equivalent,
-                value: 0,
-              );
-              _colourSecond(sim);
-              _open(
-                sim,
-                'green-lens',
-                'green-gate',
-                WorldInputOrigin.equivalent,
-                value: 333,
-              );
-              _walk(sim, 804);
-              _jump(sim);
-            },
-            gate: 'green-gate',
-            respawn: 784,
-            finish: _colourFinish,
-          ),
-          (
             name: 'shadow-theatre',
             prepare: (sim) {
               _walk(sim, 176);
-              _open(
-                sim,
-                'first-shade',
-                'first-curtain',
-                WorldInputOrigin.equivalent,
-                value: 150,
-              );
               _shadowSecond(sim);
-              _open(
-                sim,
-                'second-shade',
-                'second-curtain',
-                WorldInputOrigin.equivalent,
-                value: 100,
-              );
               _shadowRhythm(sim);
               _open(
                 sim,

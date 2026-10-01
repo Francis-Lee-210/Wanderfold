@@ -201,13 +201,10 @@ class Room {
 int solveValue(LevelEntity entity, ChannelSource source) {
   if (source == ChannelSource.heading) return compassTarget(entity);
   if (source == ChannelSource.relativeRotation ||
-      source == ChannelSource.pitch ||
-      source == ChannelSource.cameraHue) {
+      source == ChannelSource.pitch) {
     return entity.integer('target');
   }
-  if (entity.kind == ComponentKind.quietCrystal ||
-      entity.kind == ComponentKind.shadowGate)
-    return 0;
+  if (entity.kind == ComponentKind.quietCrystal) return 0;
   return ComponentCatalogue.standard.channels[source]!['max']! as int;
 }
 
@@ -419,8 +416,28 @@ void main() {
     );
   });
 
+  for (final kind in [ComponentKind.colourLens, ComponentKind.shadowGate]) {
+    test('${kind.name} is readable for legacy drafts but cannot run', () {
+      final room = Room()..add(kind, 'retired', 12, 8);
+      equal(
+        room.level.entities.last.kind.name,
+        kind.name,
+        'Legacy identity survives parsing',
+      );
+      check(
+        room.level.retiredCameraIssues.isNotEmpty,
+        'Retirement must be explicit',
+      );
+      rejects(() => room.desktop, 'Retired camera gameplay must not start');
+    });
+  }
+
   for (final kind in ComponentKind.values) {
-    if (cavernKinds.contains(kind) || alpineKinds.contains(kind)) continue;
+    if (cavernKinds.contains(kind) ||
+        alpineKinds.contains(kind) ||
+        kind == ComponentKind.colourLens ||
+        kind == ComponentKind.shadowGate)
+      continue;
     if ([
       ComponentKind.playerSpawn,
       ComponentKind.goal,

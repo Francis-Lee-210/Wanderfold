@@ -13,7 +13,6 @@ const approvedCampaignIds = [
   'windridge-walk',
   'prism-observatory',
   'chime-relay',
-  'colour-garden',
   'wind-and-colour',
   'needle-walk',
   'resonant-isles',
@@ -276,14 +275,6 @@ class ApprovedCampaignRoute {
         walkTo(2172);
         jumpForward();
         walkTo(2288);
-      case 'colour-garden':
-        walkTo(416);
-        stop();
-        walkTo(804);
-        jumpForward();
-        walkTo(922);
-        jumpForward();
-        walkTo(1120);
       default:
         fail('No approved traversal was authored');
     }

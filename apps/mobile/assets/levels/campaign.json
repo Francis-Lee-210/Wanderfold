@@ -169,35 +169,19 @@
       ]
     },
     {
-      "id": "colour-garden",
+      "id": "shadow-theatre",
       "chapter": 3,
       "number": 3,
       "kind": "story",
-      "asset": "colour-garden.v2.json",
-      "contentHash": "1abd8d4b3599047910a9d35043d1db378ccaffd1eb5f47a6b25cd0a46ac634e9",
-      "title": "3-3 · Campus Walk",
-      "summary": "Follow the campus garden paths and practise familiar jumps and checkpoints.",
-      "briefing": [
-        "Walk down the campus terraces and touch the first path light. This stage reviews movement without a sensor task.",
-        "Continue down to the second path light. The low block and sharp thorn still need ordinary jumps; touch each light before moving on.",
-        "Jump the low block, then use the thin ledge or jump over the thorn and reach the exit. The ledge lets you pass through from below and catches you from above. A fall or thorn returns you to the latest path light; Retry restarts the room."
-      ]
-    },
-    {
-      "id": "shadow-theatre",
-      "chapter": 3,
-      "number": 4,
-      "kind": "story",
       "asset": "shadow-theatre.v2.json",
-      "contentHash": "288e2152acc9cd31581ec476bdb8240e10cc74bb194a868696bfa2560f99ecda",
-      "title": "3-4 · Shadow Theatre",
-      "summary": "Raise two curtains with shade, then finish with a separate gentle rhythm.",
+      "contentHash": "1baf080efd634c9495d28a3aae52f9c3a4a743c3f3965a21204e74b6dfdb0340",
+      "title": "3-3 · Rhythm Theatre",
+      "summary": "Climb the theatre terraces and open the final curtain with a gentle rhythm.",
       "briefing": [
-        "Stand on the first gold camera mark. Tap the yellow hint if camera access is needed. Point the rear camera at a normally lit surface for calibration, then gently shade the lens while watching the game.",
-        "Watch the shutter close as the camera image darkens. Hold until the first curtain opens directly in the world. Climb the two shallow steps and touch the lantern.",
-        "At the second gold camera mark, let the camera establish a lit reference again, then shade the lens until the next curtain opens. A bright or missing image interrupts an unfinished hold. Completed curtains stay open after capture stops.",
-        "Climb to the next lantern and its separate gold listening mark. Tap the yellow hint if microphone access is needed and stay quiet for two seconds. Make three soft beats about one second apart, within 0.4 seconds. The rhythm opens its gate and stops microphone capture when locked.",
-        "Pass the final lantern, jump the thorns and reach the exit. Camera and rhythm inputs use separate gold areas. A death restores the last lantern and its saved curtains; Retry clears the full sequence."
+        "Walk through the open theatre and climb the two shallow steps. Touch each rest lantern before continuing.",
+        "Stand on the gold listening mark at the upper terrace. Tap the yellow hint if microphone access is needed and stay quiet for two seconds while it calibrates.",
+        "Make three soft beats about one second apart, within 0.4 seconds. The rhythm opens the final curtain and stops microphone capture when locked.",
+        "Pass the final lantern, jump the thorns and reach the exit. A death restores the last lantern and its saved rhythm; Retry restarts the stage."
       ]
     },
     {

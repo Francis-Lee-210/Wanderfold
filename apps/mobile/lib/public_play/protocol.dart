@@ -194,7 +194,8 @@ class PublicStage extends PublicPublication {
         final level = LevelDocumentV2.parse(row['document']);
         document = level;
         hash = level.contentHash;
-        if (level.title != version.title ||
+        if (level.retiredCameraIssues.isNotEmpty ||
+            level.title != version.title ||
             level.rulesVersion != version.rulesVersion ||
             level.entities.any((entity) => !components.contains(entity.kind)) ||
             level.assetPackId != version.snapshot['assetPackId']) {

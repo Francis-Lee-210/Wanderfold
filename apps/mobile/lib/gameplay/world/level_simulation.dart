@@ -119,8 +119,6 @@ class LevelSimulation {
         ComponentKind.echoBellows ||
         ComponentKind.rhythmLock ||
         ComponentKind.pitchBloom ||
-        ComponentKind.colourLens ||
-        ComponentKind.shadowGate ||
         ComponentKind.proximityWard ||
         ComponentKind.ambientBloom ||
         ComponentKind.regionStar ||

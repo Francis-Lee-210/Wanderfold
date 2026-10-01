@@ -102,18 +102,6 @@ class MechanismLesson {
       'Flower open',
       Icons.graphic_eq,
     ),
-    ComponentKind.colourLens => const MechanismLesson(
-      'Show the camera the target colour',
-      'Match the colour in the lens to its marked ring, then keep the object in view.',
-      'Colour matched',
-      Icons.palette_outlined,
-    ),
-    ComponentKind.shadowGate => const MechanismLesson(
-      'Shade the camera square',
-      'Watch the shutter close as the image darkens. Keep it shaded until the door responds.',
-      'Shadow held',
-      Icons.tonality,
-    ),
     ComponentKind.proximityWard => const MechanismLesson(
       'Cover, then uncover the sensor',
       'Uncovering opens a protective ring. Move through the thorns while the ring lasts.',
