@@ -18,7 +18,7 @@ application database migrations changed.
 | Large component defaults cannot fit the initial map | Next width / Next height and explicit Fit size to map configure both click and drag placement without changing defaults | [Placement API and browser matrix](materials/README.md) |
 | A pending dimension is ignored on immediate placement | Four real before cases used height 18 after typing 12; the same four after cases use 12, including drag ghost and commit | [Before](materials/placement-input-before/browser-results.json), [after](materials/placement-input-after/browser-results.json) |
 | Mechanism setup lacks a small teaching example | Explicit Tilt rail practice map, one-edit Undo/Redo, adjustable speed/track, stationary gold shore and actual equivalent controls | [Engine and browser checks](first-level/README.md) |
-| Title/actions are cramped at 1024 × 768 | Full-width title row, 87.19px header and 8px Export/Play gap; existing <900px notice retained | [1024 layout](help-visual/chromium-editor-1024.png) |
+| Title/actions are cramped at 1024 × 768 | Full-width title row, 87.19px header and 8px Export/Play gap; expanded blank-stage guidance retains about 270px canvas at 1024px; below 900px editing actions are hidden | [1024 layout](help-visual/chromium-editor-1024.png) |
 | Five non-avalanche sprite lookups may crash | All five were independently reproduced before repair. Explicit vector marks fix their editor paths; 120 after cases and six Play here cases passed | [Before/after material evidence](materials/README.md) |
 
 `rockfall`, `blizzard`, `climbWall`, `piton` and `fallZone` are the only added
@@ -59,6 +59,13 @@ consistency checks, workspace lint/typecheck, 402 Web tests in 56 files,
 builds. The desktop bundle was rebuilt from unchanged Dart source; its SHA-256
 is recorded in the browser/engine reports.
 
+The optional real-browser harness also passed 14 independent resource fault
+checks: already-signalled exit, failed spawn, bounded forced termination,
+browser setup/diagnostic failures, report I/O failures, and independent cleanup
+of its database/process/listener/scratch resources. This later lifecycle patch
+does not change the accepted editor journey; the original run fingerprints are
+retained and described in [first-level evidence](first-level/README.md).
+
 Chromium and WebKit also passed the existing responsive, project-navigation,
 Learn/help lifecycle and resize-dialog checks. The latter fixtures validate UI
 boundaries and use fictional HTTP responses; they are separate from the real
@@ -66,6 +73,7 @@ database journey above.
 
 ```sh
 bash scripts/node-tool.sh npm run check
+bash scripts/node-tool.sh node --test apps/web/scripts/novice-authoring-lifecycle.check.mjs
 bash docs/evidence/2026-10-01-issue87/help-visual/reproduce.sh
 bash scripts/node-tool.sh node apps/web/scripts/editor-material-browser-check.mjs after
 bash scripts/node-tool.sh node apps/web/scripts/editor-material-playhere-check.mjs
@@ -77,7 +85,9 @@ For the real database journey, use the explicit ignored environment/API entry
 configuration in [first-level reproduction instructions](first-level/README.md).
 The script rejects any database outside `127.0.0.1/swaybound_test`, runs no
 migration, and never changes the environment file. Source fingerprints and
-served runtime hashes record the code actually observed in each phase.
+served runtime hashes record the code actually observed in each phase. Archived
+map payloads and fixture request logs use compact JSON; their complete values
+and canonical map identities are preserved.
 
 ## Deferred and unverified
 

@@ -1142,7 +1142,8 @@
   .workshop-header .header-actions { margin-left: auto; }
   .workshop-header .header-actions > :not(.workshop-export) { display: none; }
   .workshop-header .header-actions .primary-button { white-space: nowrap; }
-  .workshop .tool-strip, .workshop .editor-body, .workshop .help-panel { display: none; }
+  .workshop .tool-strip, .workshop .editor-body, .workshop .help-panel,
+  .workshop .first-level, .workshop .first-level-toggle { display: none; }
   .workshop-status { flex-wrap: wrap; overflow-wrap: anywhere; }
   .workshop-status > span { white-space: normal; }
   .project-bar { overflow-wrap: anywhere; }

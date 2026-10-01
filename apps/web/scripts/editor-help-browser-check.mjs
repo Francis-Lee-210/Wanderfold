@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import { chromium, webkit } from 'playwright'
 import { createServer } from 'vite'
+import { createLevelV2 } from '../../../packages/contracts/dist/index.js'
 import { installAccountBrowserFixture } from './account-browser-fixture.mjs'
 
 // Focused CSS/geometry regression checks. The harness imports the production
@@ -14,7 +15,16 @@ const root = fileURLToPath(new URL('..', import.meta.url))
 const repository = fileURLToPath(new URL('../../..', import.meta.url))
 const evidence = process.env.EDITOR_HELP_EVIDENCE_DIRECTORY ?? await mkdtemp(`${tmpdir()}/swaybound-editor-help-`)
 const report = { date: new Date().toISOString(), commit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: repository }).toString().trim(), fixtureBoundary: 'Production HelpButton geometry harness and fictional owner editor transport; no real account, API, database or gameplay acceptance.', browsers: [] }
-report.sourceSha256 = Object.fromEntries(await Promise.all(['src/learn/HelpButton.tsx', 'src/learn/learn.css', 'src/App.css'].map(async path => [path, createHash('sha256').update(await readFile(`${root}/${path}`)).digest('hex')])))
+report.sourceSha256 = Object.fromEntries(await Promise.all(['src/learn/HelpButton.tsx', 'src/learn/learn.css', 'src/learn/first-level.css', 'src/editor/Workshop.tsx', 'src/App.css'].map(async path => [path, createHash('sha256').update(await readFile(`${root}/${path}`)).digest('hex')])))
+const layoutPhase = process.env.EDITOR_HELP_LAYOUT_PHASE ?? 'after'
+const resultFilename = process.env.EDITOR_HELP_LAYOUT_ONLY === '1' ? `checklist-layout-${layoutPhase}.json` : 'browser-results.json'
+if (layoutPhase === 'before') {
+  // Do not let a later reproducer label repaired CSS as historical evidence.
+  for (const path of ['src/App.css', 'src/learn/first-level.css']) {
+    const original = execFileSync('git', ['show', `31ccd9e:apps/web/${path}`], { cwd: repository })
+    assert.equal(report.sourceSha256[path], createHash('sha256').update(original).digest('hex'), 'Before capture requires the original CSS from 31ccd9e; use the normal after check for repaired code')
+  }
+}
 const harness = `<!doctype html><html><head><title>Help geometry check</title></head><body><div id="root"></div><script type="module">
 import React from 'react';
 import { createRoot } from 'react-dom/client';
@@ -196,6 +206,141 @@ async function editor(browser, origin, name) {
   } finally { await page.close() }
 }
 
+async function checklistLayouts(browser, origin, name) {
+  const beforeRepair = layoutPhase === 'before', starter = createLevelV2('Blank checklist layout')
+  const blank = { ...starter, terrain: starter.terrain.map(() => 'empty'), decorations: { back: starter.decorations.back.map(() => 'none'), front: starter.decorations.front.map(() => 'none') }, entities: [], channels: [], links: [] }
+  const layouts = [], reachability = [], narrow = {}
+  const page = await browser.newPage({ viewport: { width: 1024, height: 768 }, acceptDownloads: true })
+  const errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  await installAccountBrowserFixture(page, origin, { document: blank })
+  async function measure(scenario) {
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+    const result = await page.evaluate(() => {
+      const bounds = selector => { const node = document.querySelector(selector); if (!node) return null; const box = node.getBoundingClientRect(), style = getComputedStyle(node); return { left: box.left, right: box.right, top: box.top, bottom: box.bottom, width: box.width, height: box.height, clientHeight: node.clientHeight, scrollHeight: node.scrollHeight, display: style.display, overflowY: style.overflowY } }
+      return { viewport: { width: innerWidth, height: innerHeight }, document: { width: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight }, body: bounds('.editor-body'), canvas: bounds('.map-surface'), checklist: bounds('.first-level'), toggle: bounds('.first-level-toggle'), example: bounds('.first-level-example'), stepColumns: document.querySelector('.first-level-steps') ? getComputedStyle(document.querySelector('.first-level-steps')).gridTemplateColumns : null }
+    })
+    layouts.push({ scenario, ...result })
+    await page.screenshot({ path: `${evidence}/${name}-${layoutPhase}-${scenario}.png` })
+    if (!beforeRepair && result.viewport.width >= 900) {
+      assert.ok(result.canvas.height >= 260, `${scenario}: canvas retains at least 260px height`)
+      assert.ok(result.body.height >= 335, `${scenario}: workspace retains usable map controls and guidance`)
+      assert.ok(result.document.width <= result.viewport.width + 1, `${scenario}: no horizontal page overflow`)
+      assert.ok(result.document.height <= result.viewport.height + 1, `${scenario}: checklist scroll stays inside the desktop viewport`)
+    }
+    return result
+  }
+  async function exported() {
+    const [download] = await Promise.all([page.waitForEvent('download'), page.locator('.workshop-export').click()])
+    return JSON.parse(await readFile(await download.path(), 'utf8'))
+  }
+  try {
+    await page.goto(origin); await page.getByRole('button', { name: /Open stage/ }).click()
+    await page.getByLabel('Level map canvas').waitFor()
+    const automaticOpen = await page.locator('.first-level').isVisible()
+    assert.equal(automaticOpen, true, 'A genuinely empty map opens its first-level guidance automatically')
+    for (const width of [1024, 900]) {
+      await page.setViewportSize({ width, height: 768 })
+      if (await page.locator('.first-level-toggle').isVisible()) await page.locator('.first-level-toggle').click()
+      if (await page.locator('.first-level-example').evaluate(node => node.open)) await page.locator('.first-level-example summary').click()
+      await measure(`${width}-checklist-open`)
+      await page.getByRole('button', { name: 'Dismiss first level checklist' }).click()
+      await measure(`${width}-checklist-closed`)
+      await page.locator('.first-level-toggle').click()
+      await page.locator('.first-level-example summary').click()
+      await measure(`${width}-example-expanded`)
+      if (!beforeRepair) {
+        const count = await page.locator('.first-level button, .first-level summary').count()
+        await page.getByRole('button', { name: 'Dismiss first level checklist' }).focus()
+        const reached = []
+        for (let index = 0; index < count; index++) {
+          await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+          const item = await page.evaluate(() => {
+            const node = document.activeElement, box = node.getBoundingClientRect(), checklist = document.querySelector('.first-level').getBoundingClientRect()
+            const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)
+            return { label: node.getAttribute('aria-label') ?? node.textContent.trim(), insideChecklist: !!node.closest('.first-level'), visible: box.top >= checklist.top && box.bottom <= checklist.bottom && (hit === node || node.contains(hit)), bounds: { top: box.top, bottom: box.bottom }, hit: hit?.tagName }
+          })
+          assert.equal(item.insideChecklist, true, `${width}: every checklist action is in its keyboard order`)
+          assert.equal(item.visible, true, `${width}: ${item.label} scrolls into view on keyboard focus: ${JSON.stringify(item)}`)
+          reached.push(item)
+          if (name === 'chromium' && index === count - 1) await page.screenshot({ path: `${evidence}/${name}-${layoutPhase}-${width}-example-action-focused.png` })
+          await page.keyboard.press('Tab')
+        }
+        assert.ok(reached.some(item => item.label === 'Play this draft'))
+        assert.ok(reached.some(item => item.label.startsWith('Open Tilt rail example')))
+        reachability.push({ width, reached })
+      }
+    }
+    await page.setViewportSize({ width: 1024, height: 768 })
+    await page.getByRole('button', { name: 'Dismiss first level checklist' }).click()
+    await page.setViewportSize({ width: 899, height: 768 })
+    narrow.closed = await measure('899-checklist-closed')
+    if (!beforeRepair) {
+      const toggle = page.locator('.first-level-toggle')
+      await toggle.focus()
+      assert.equal(await toggle.evaluate(node => node === document.activeElement), false, 'The hidden closed-checklist toggle cannot receive focus')
+      let blocked = false
+      try { await toggle.click({ timeout: 350 }) } catch { blocked = true }
+      assert.equal(blocked, true, 'The hidden closed-checklist toggle cannot receive a pointer click')
+      narrow.toggleBlocked = true
+    }
+    await page.setViewportSize({ width: 1024, height: 768 })
+    await page.locator('.first-level-toggle').click()
+    await page.locator('.first-level-example summary').click()
+    await page.setViewportSize({ width: 899, height: 768 })
+    narrow.expanded = await measure('899-example-expanded')
+    const play = page.locator('.first-level').getByRole('button', { name: 'Play this draft', includeHidden: true })
+    const example = page.locator('.first-level').getByRole('button', { name: 'Open Tilt rail example · undoable', includeHidden: true })
+    await page.locator('.header-actions > button').filter({ hasText: 'Play here' }).evaluate(node => { window.__narrowHiddenPlayClicks = 0; node.addEventListener('click', () => { window.__narrowHiddenPlayClicks++ }) })
+    if (beforeRepair) {
+      narrow.toggleVisible = narrow.closed.toggle.display !== 'none'
+      narrow.checklistVisible = await page.locator('.first-level').isVisible()
+      await play.click()
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+      narrow.hiddenPlayClicks = await page.evaluate(() => window.__narrowHiddenPlayClicks)
+      narrow.playtestDialogVisible = await page.locator('dialog[open]').count() > 0
+      narrow.playtestError = await page.locator('.desktop-playtest-launch-error').count() ? await page.locator('.desktop-playtest-launch-error').textContent() : null
+      if (narrow.playtestDialogVisible) await page.getByRole('button', { name: /Return to editor/ }).click()
+      await example.click()
+      await page.getByRole('button', { name: 'Close guide' }).click()
+      narrow.replacedDocument = await exported()
+      narrow.undoVisible = await page.locator('.history-tools button').first().isVisible()
+      await page.screenshot({ path: `${evidence}/${name}-before-899-example-replaced.png` })
+    } else {
+      assert.equal(narrow.closed.toggle.display, 'none')
+      assert.equal(narrow.expanded.checklist.display, 'none')
+      assert.equal(await page.getByLabel('Level map canvas').isVisible(), false)
+      narrow.blockedActions = []
+      for (const action of [play, example]) {
+        let blocked = false
+        try { await action.click({ timeout: 350 }) } catch { blocked = true }
+        assert.equal(blocked, true, 'Narrow-screen authoring action cannot receive a pointer click')
+        await action.focus()
+        assert.equal(await action.evaluate(node => node === document.activeElement), false, 'Hidden authoring action cannot receive focus')
+        narrow.blockedActions.push(await action.textContent())
+      }
+      await page.locator('.wordmark').focus()
+      const focused = []
+      for (let index = 0; index < 18; index++) {
+        await page.keyboard.press('Tab')
+        const item = await page.evaluate(() => ({ label: document.activeElement?.textContent?.trim().slice(0, 60), authoring: !!document.activeElement?.closest('.first-level, .first-level-toggle, .editor-body, .tool-strip') }))
+        assert.equal(item.authoring, false, 'Narrow-screen tab order excludes authoring controls')
+        focused.push(item)
+      }
+      narrow.tabOrder = focused
+      narrow.hiddenPlayClicks = await page.evaluate(() => window.__narrowHiddenPlayClicks)
+      assert.equal(narrow.hiddenPlayClicks, 0)
+      assert.deepEqual(await exported(), blank, 'Blocked narrow actions preserve the exact blank map')
+      narrow.mapUnchanged = true
+    }
+    assert.deepEqual(errors, [])
+    return { phase: layoutPhase, fixture: { automaticOpen, terrainCells: blank.terrain.length, nonemptyTerrain: blank.terrain.filter(tile => tile !== 'empty').length, entityCount: blank.entities.length }, layouts, reachability, narrow }
+  } catch (error) {
+    await writeFile(`${evidence}/${name}-${layoutPhase}-layout-failure.json`, JSON.stringify({ error: error.message, layouts, reachability, narrow }, null, 2) + '\n')
+    throw error
+  } finally { await page.close() }
+}
+
 await mkdir(evidence, { recursive: true })
 const server = await createServer({ root, logLevel: 'error', server: { host: '127.0.0.1', port: 0 }, plugins: [{ name: 'help-check-harness', configureServer(server) { server.middlewares.use('/__editor-help-check.html', async (_request, response) => { response.setHeader('Content-Type', 'text/html'); response.end(await server.transformIndexHtml('/__editor-help-check.html', harness)) }) } }] })
 try {
@@ -206,12 +351,15 @@ try {
   for (const [name, type] of [['chromium', chromium], ['webkit', webkit]].filter(([name]) => !process.env.EDITOR_HELP_BROWSERS || process.env.EDITOR_HELP_BROWSERS.split(',').includes(name))) {
     const browser = await type.launch({ headless: true })
     try {
-      const result = { name, geometry: await geometry(browser, origin, name) }
+      const result = process.env.EDITOR_HELP_LAYOUT_ONLY === '1' ? { name, checklistLayouts: await checklistLayouts(browser, origin, name) } : { name, geometry: await geometry(browser, origin, name) }
       report.browsers.push(result)
-      await writeFile(`${evidence}/browser-results.json`, JSON.stringify(report, null, 2) + '\n')
-      if (process.env.EDITOR_HELP_GEOMETRY_ONLY !== '1') result.editor = await editor(browser, origin, name)
-      await writeFile(`${evidence}/browser-results.json`, JSON.stringify(report, null, 2) + '\n')
-      console.log(`${name}: tooltip edges, nested scroll, resize and modal focus passed${result.editor ? '; palette contrast and compact desktop layout passed' : ''}`)
+      await writeFile(`${evidence}/${resultFilename}`, JSON.stringify(report, null, 2) + '\n')
+      if (process.env.EDITOR_HELP_GEOMETRY_ONLY !== '1' && process.env.EDITOR_HELP_LAYOUT_ONLY !== '1') {
+        result.editor = await editor(browser, origin, name)
+        result.checklistLayouts = await checklistLayouts(browser, origin, name)
+      }
+      await writeFile(`${evidence}/${resultFilename}`, JSON.stringify(report, null, 2) + '\n')
+      console.log(`${name}: ${result.checklistLayouts ? `blank checklist layout ${layoutPhase} recorded` : 'tooltip checks passed'}${result.editor ? '; tooltip, palette and compact desktop checks passed' : ''}`)
     } finally { await browser.close() }
   }
   console.log(`Evidence: ${evidence}`)

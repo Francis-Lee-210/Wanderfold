@@ -205,7 +205,7 @@ async function checkBrowser(name, browserType, origin) {
     await page.getByRole('button', { name: 'Leave without saving browser recovery' }).waitFor()
     assert.equal(new URL(page.url()).pathname, '/projects/' + originalId)
     assert.equal(await page.getByLabel('Level title').inputValue(), 'Explicit recovery failure')
-    if (name === 'Chromium') await page.screenshot({ path: evidence + 'guarded-navigation-chromium.png', fullPage: true })
+    if (name === 'Chromium') await page.screenshot({ path: `${evidence}/guarded-navigation-chromium.png`, fullPage: true })
     await page.getByRole('button', { name: 'Leave without saving browser recovery' }).click()
     await page.getByRole('button', { name: /Open stage/ }).waitFor()
     assert.equal(new URL(page.url()).pathname, '/')

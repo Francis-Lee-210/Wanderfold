@@ -2,6 +2,8 @@
 
 `browser-results.json` records a complete Chromium and WebKit pass on 2026-10-01 at a 1440 × 1000 viewport. It includes source SHA-256 fingerprints, the served compiled Dart runtime hash, HTTP status observations, document hashes, QA identities and cleanup receipts. Each browser directory contains its result, exported documents and selected screenshots.
 
+That completed run used the harness committed in `31ccd9e`, with SHA-256 `a04f0b96d80efd4079ca4e15dde89aca98f22c06065ee0508c566ab83e31a60b`. Subsequent review hardened only its resource lifecycle: handling already signalled or failed child processes, closing acquired browsers after setup/report failures, and attempting every root cleanup independently. Those changes passed all 14 checks in `apps/web/scripts/novice-authoring-lifecycle.check.mjs`, including actual disposable processes and simulated ENOSPC/EACCES failures. The real database journey was not rerun for this lifecycle-only patch; the archived run and its original fingerprints remain unchanged.
+
 The journey used the production React editor and compiled Dart runtime against an isolated Fastify process and the existing PostgreSQL `swaybound_test` database on `127.0.0.1`. Registration and sign-in used the real authentication API with new random username-only QA accounts. The authoring, playtest, save and collection reopen actions used the visible UI. There were no HTTP fixtures, clock overrides or physics changes.
 
 | Check | Chromium | WebKit |
@@ -34,6 +36,12 @@ node apps/web/scripts/novice-authoring-browser-check.mjs
 `SWAYBOUND_QA_BROWSERS=chromium,webkit` is the default; `SWAYBOUND_QA_HEADED=1` shows the browser. The script rejects missing configuration and any `TEST_DATABASE_URL` outside `127.0.0.1/swaybound_test`. Child processes load the environment file; the script does not change it. It starts its own ports, performs no migrations and does not restart existing services. Local listener, browser and database access must be permitted by the execution environment.
 
 `apps/web/scripts/tilt-rail-runtime-check.mjs` separately generates `engine-result.json` from the real example factory and compiled engine. That deterministic check covers signed tilt, neutral hold, track endpoints, marked-shore gating and route completion. It is engine evidence; the browser run above supplies the visible UI and real save evidence.
+
+Run the independent resource fault checks without a database or browser:
+
+```sh
+node --test apps/web/scripts/novice-authoring-lifecycle.check.mjs
+```
 
 ## Cleanup and boundaries
 

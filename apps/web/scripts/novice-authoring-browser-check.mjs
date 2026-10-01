@@ -18,6 +18,7 @@ import { createServer } from 'vite'
 import { canonicalHash } from '@journalocracy/contracts'
 import { createTiltRailExample, TILT_RAIL_EXAMPLE_ID } from '../src/learn/tilt-rail-example.ts'
 import { canvas, clickCell, exportMap, fitView, inspector, redo, twoFrames, undo, viewState, writeJson } from './map-browser-utils.mjs'
+import { finalizeResources, manageChild, runBrowserSession } from './novice-authoring-lifecycle.mjs'
 
 const webRoot = fileURLToPath(new URL('..', import.meta.url))
 const evidence = fileURLToPath(new URL('../../../docs/evidence/2026-10-01-issue87/first-level/', import.meta.url))
@@ -37,7 +38,7 @@ report.qaIdentities = { name: qaName, accounts }
 const hash = value => createHash('sha256').update(value).digest('hex')
 const checkpoint = () => writeJson(join(evidence, 'browser-results.json'), report)
 report.runtimeSha256 = hash(await readFile(join(webRoot, 'public/desktop-playtest/runtime.js')))
-report.sourceSha256 = Object.fromEntries(await Promise.all(['src/editor/Workshop.tsx', 'src/editor/view/Inspector.tsx', 'src/learn/FirstLevelChecklist.tsx', 'src/learn/first-level-progress.ts', 'src/learn/tilt-rail-example.ts', 'src/desktop-playtest/index.tsx', 'src/desktop-playtest/PlaytestDialog.tsx', 'src/projects/ProjectEditor.tsx', 'scripts/novice-authoring-browser-check.mjs'].map(async path => [path, hash(await readFile(join(webRoot, path)))])))
+report.sourceSha256 = Object.fromEntries(await Promise.all(['src/editor/Workshop.tsx', 'src/editor/view/Inspector.tsx', 'src/learn/FirstLevelChecklist.tsx', 'src/learn/first-level-progress.ts', 'src/learn/tilt-rail-example.ts', 'src/desktop-playtest/index.tsx', 'src/desktop-playtest/PlaytestDialog.tsx', 'src/projects/ProjectEditor.tsx', 'scripts/novice-authoring-browser-check.mjs', 'scripts/novice-authoring-lifecycle.mjs'].map(async path => [path, hash(await readFile(join(webRoot, path)))])))
 
 const environmentGuard = `
 import { loadEnvFile } from 'node:process';
@@ -117,22 +118,14 @@ async function unusedPort() {
   return port
 }
 
-async function waitApi(origin, child) {
+async function waitApi(origin, managed) {
   for (let attempt = 0; attempt < 100; attempt++) {
-    if (child.exitCode !== null) throw new Error(`Isolated QA API exited before readiness (${child.exitCode})`)
+    if (managed.error) throw new Error(`Isolated QA API process failed${managed.error.code ? ` (${managed.error.code})` : ''}`)
+    if (managed.exited) throw new Error(`Isolated QA API exited before readiness (${managed.child.exitCode ?? managed.child.signalCode})`)
     try { const response = await fetch(`${origin}/api/v1/ready`, { signal: AbortSignal.timeout(1000) }); if (response.ok) return } catch { /* Wait for this newly launched listener only. */ }
     await delay(100)
   }
   throw new Error('Isolated QA API did not become ready')
-}
-
-async function stopChild(child) {
-  if (!child || child.exitCode !== null) return { stopped: true, exitCode: child?.exitCode ?? null }
-  child.kill('SIGTERM')
-  let forced = false
-  const timer = setTimeout(() => { forced = true; child.kill('SIGKILL') }, 5000)
-  await new Promise(resolve => child.once('exit', resolve)); clearTimeout(timer)
-  return { stopped: true, forced, exitCode: child.exitCode, signal: child.signalCode }
 }
 
 async function observe(page) {
@@ -238,22 +231,20 @@ async function journey(browserName, browserType, origin, apiOrigin) {
   const directory = join(evidence, browserName); await mkdir(directory, { recursive: true })
   const result = { browser: browserName, status: 'running', scope: 'New random username-only QA owner; real HTTP and dedicated test database', api: [] }
   report.browsers.push(result)
-  const browser = await browserType.launch({ headless: process.env.SWAYBOUND_QA_HEADED !== '1' })
-  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, acceptDownloads: true, serviceWorkers: 'block' })
-  const page = await context.newPage(), errors = [], runtimeHashes = []
-  page.setDefaultTimeout(10000)
-  page.on('pageerror', error => errors.push(error.message))
-  page.on('dialog', dialog => { void (dialog.type() === 'beforeunload' ? dialog.accept() : dialog.dismiss()) })
-  page.on('response', response => {
-    const url = new URL(response.url())
-    if (url.origin === apiOrigin) result.api.push({ method: response.request().method(), path: url.pathname, status: response.status() })
-    if (url.pathname === '/desktop-playtest/runtime.js' && response.status() === 200) runtimeHashes.push(response.body().then(hash).catch(() => null))
-  })
-  await observe(page)
-  const account = { username: `qa87${browserName[0]}${run}` }; accounts.push(account)
-  await checkpoint()
-  const password = `Qa87-${randomBytes(18).toString('base64url')}!`
-  try {
+  const errors = [], runtimeHashes = []
+  const runJourney = async ({ page, context }) => {
+    page.setDefaultTimeout(10000)
+    page.on('pageerror', error => errors.push(error.message))
+    page.on('dialog', dialog => { void (dialog.type() === 'beforeunload' ? dialog.accept() : dialog.dismiss()).catch(() => {}) })
+    page.on('response', response => {
+      const url = new URL(response.url())
+      if (url.origin === apiOrigin) result.api.push({ method: response.request().method(), path: url.pathname, status: response.status() })
+      if (url.pathname === '/desktop-playtest/runtime.js' && response.status() === 200) runtimeHashes.push(response.body().then(hash).catch(() => null))
+    })
+    await observe(page)
+    const account = { username: `qa87${browserName[0]}${run}` }; accounts.push(account)
+    await checkpoint()
+    const password = `Qa87-${randomBytes(18).toString('base64url')}!`
     const registered = await context.request.post(`${apiOrigin}/api/auth/sign-up/identity`, { headers: { origin }, data: { name: qaName, username: account.username, password, callbackURL: origin } })
     assert.equal(registered.status(), 200, 'Real username-only QA registration')
     const signedIn = await context.request.post(`${apiOrigin}/api/auth/sign-in/identity`, { headers: { origin }, data: { identifier: account.username, password } })
@@ -369,20 +360,24 @@ async function journey(browserName, browserType, origin, apiOrigin) {
     assert.deepEqual(errors, [])
     result.pageErrors = errors; result.status = 'passed'
     await rm(join(directory, 'failure.png'), { force: true })
-  } catch (error) {
-    result.status = 'failed'; result.error = error.message
-    await page.screenshot({ path: join(directory, 'failure.png'), fullPage: true, timeout: 5000 }).catch(() => {})
-    result.failureObservation = await page.evaluate(() => ({ url: location.pathname, body: document.body.innerText, camera: window.__mapCamera, runtime: window.__noviceBridge?.last, alerts: [...document.querySelectorAll('[role="alert"]')].map(node => node.textContent) })).catch(() => null)
-    result.pageErrors = errors
-  } finally {
-    await writeJson(join(directory, 'browser-result.json'), result)
-    await checkpoint()
-    await context.close(); await browser.close()
   }
+  await runBrowserSession({
+    browserType,
+    launchOptions: { headless: process.env.SWAYBOUND_QA_HEADED !== '1' },
+    contextOptions: { viewport: { width: 1440, height: 1000 }, acceptDownloads: true, serviceWorkers: 'block' },
+    result,
+    run: runJourney,
+    onFailure: async page => {
+      await page.screenshot({ path: join(directory, 'failure.png'), fullPage: true, timeout: 5000 }).catch(() => {})
+      result.failureObservation = await page.evaluate(() => ({ url: location.pathname, body: document.body.innerText, camera: window.__mapCamera, runtime: window.__noviceBridge?.last, alerts: [...document.querySelectorAll('[role="alert"]')].map(node => node.textContent) })).catch(() => null)
+      result.pageErrors = errors
+    },
+    reports: { browser: () => writeJson(join(directory, 'browser-result.json'), result), checkpoint },
+  })
   console.log(`novice-authoring ${browserName}: ${result.status}${result.error ? ` (${result.error.split('\n')[0]})` : ''}`)
 }
 
-let scratch, vite, apiChild
+let scratch, vite, apiProcess
 await mkdir(evidence, { recursive: true })
 try {
   report.databasePreflight = await databaseOperation('preflight')
@@ -400,10 +395,10 @@ process.env.LOCAL_MAIL_DIRECTORY = process.env.SWAYBOUND_QA_MAIL;
 process.env.ADMIN_USER_IDS = '';
 await import(pathToFileURL(process.env.SWAYBOUND_QA_API_ENTRY).href);
 `
-  apiChild = spawn(process.execPath, ['--input-type=module', '-e', apiProgram], { cwd: dirname(apiEntry), env: childEnvironment({ SWAYBOUND_QA_API_PORT: String(apiPort), SWAYBOUND_QA_API_ORIGIN: apiOrigin, SWAYBOUND_QA_WEB_ORIGIN: origin, SWAYBOUND_QA_MAIL: join(scratch, 'mail') }), stdio: ['ignore', 'ignore', 'ignore'] })
-  report.cleanupReceipt.apiPid = apiChild.pid
+  apiProcess = manageChild(spawn(process.execPath, ['--input-type=module', '-e', apiProgram], { cwd: dirname(apiEntry), env: childEnvironment({ SWAYBOUND_QA_API_PORT: String(apiPort), SWAYBOUND_QA_API_ORIGIN: apiOrigin, SWAYBOUND_QA_WEB_ORIGIN: origin, SWAYBOUND_QA_MAIL: join(scratch, 'mail') }), stdio: ['ignore', 'ignore', 'ignore'] }))
+  report.cleanupReceipt.apiPid = apiProcess.child.pid
   await checkpoint()
-  await waitApi(apiOrigin, apiChild)
+  await waitApi(apiOrigin, apiProcess)
   vite = await createServer({ root: webRoot, configLoader: 'runner', envDir: false, cacheDir: join(scratch, 'vite'), logLevel: 'error', define: { 'import.meta.env.VITE_API_ORIGIN': JSON.stringify(apiOrigin) }, server: { host: '127.0.0.1', port: webPort, strictPort: true } })
   await vite.listen()
   report.listeners = { origin, apiOrigin, isolatedProcesses: true }
@@ -411,12 +406,17 @@ await import(pathToFileURL(process.env.SWAYBOUND_QA_API_ENTRY).href);
   report.status = report.browsers.length === requested.length && report.browsers.every(result => result.status === 'passed') ? 'passed' : 'failed'
 } catch (error) { report.status = 'failed'; report.error = error.message }
 finally {
-  try { report.cleanup.database = await databaseOperation('cleanup', { name: qaName, accounts }) } catch (error) { report.cleanup.database = { status: 'failed', message: error.message }; report.status = 'failed' }
-  report.cleanup.api = await stopChild(apiChild)
-  if (vite) { await vite.close(); report.cleanup.vite = { stopped: true } }
-  if (scratch) { await rm(scratch, { recursive: true, force: true }); report.cleanup.scratch = { removed: true } }
-  report.finishedAt = new Date().toISOString()
-  await writeFile(join(evidence, 'browser-results.json'), JSON.stringify(report, null, 2) + '\n')
+  await finalizeResources(report, {
+    database: () => databaseOperation('cleanup', { name: qaName, accounts }),
+    api: () => apiProcess?.stop() ?? { stopped: true, started: false },
+    vite: async () => { if (vite) await vite.close(); return { stopped: true, started: Boolean(vite) } },
+    scratch: async () => { if (scratch) await rm(scratch, { recursive: true, force: true }); return { removed: Boolean(scratch) } },
+  }, {
+    final: async () => {
+      report.finishedAt = new Date().toISOString()
+      await writeFile(join(evidence, 'browser-results.json'), JSON.stringify(report, null, 2) + '\n')
+    },
+  })
 }
-console.log(JSON.stringify({ status: report.status, browsers: report.browsers.map(result => ({ browser: result.browser, status: result.status })), cleanup: report.cleanup, ...(report.error ? { error: report.error } : {}) }, null, 2))
+console.log(JSON.stringify({ status: report.status, browsers: report.browsers.map(result => ({ browser: result.browser, status: result.status, ...(result.reportErrors ? { reportErrors: result.reportErrors } : {}) })), cleanup: report.cleanup, ...(report.error ? { error: report.error } : {}), ...(report.reportErrors ? { reportErrors: report.reportErrors } : {}) }, null, 2))
 if (report.status !== 'passed') process.exitCode = 1

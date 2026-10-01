@@ -25,4 +25,18 @@
 .first-level-example p { max-width: 82ch; line-height: 1.5; }
 .first-level-example button { font-size: .72rem; }
 @media (max-width: 1180px) { .first-level-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } .first-level-footer { align-items: flex-start; } }
+/* Guidance remains usable beside the map at the minimum desktop width.
+   Longer mechanism copy scrolls inside the checklist rather than consuming
+   the canvas. Keyboard focus also scrolls each action into this region. */
+@media (min-width: 900px) and (max-width: 1180px) {
+  .workshop .first-level { flex: none; min-height: 0; max-height: min(176px, 23dvh); overflow-y: auto; overscroll-behavior: contain; scroll-padding-block: 8px; margin-bottom: .55rem; padding: .65rem .8rem; border-radius: 8px; }
+  .workshop .first-level-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .4rem; }
+  .workshop .first-level-steps li { padding: .45rem; gap: .35rem; }
+  .workshop .first-level-steps li[aria-current="step"] { padding: calc(.45rem - 1px); }
+  .workshop .first-level-next { margin: .45rem 0 .55rem; font-size: .78rem; line-height: 1.4; }
+  .workshop .first-level-steps h3 { margin-bottom: .3rem; }
+  .workshop .first-level-steps p { margin-bottom: .35rem; }
+  .workshop .first-level-footer { margin-top: .55rem; }
+  .workshop .first-level button, .workshop .first-level summary { scroll-margin-block: 6px; }
+}
 @media (max-width: 700px) { .first-level-steps { grid-template-columns: 1fr; } .first-level-footer { flex-direction: column; gap: .4rem; } }

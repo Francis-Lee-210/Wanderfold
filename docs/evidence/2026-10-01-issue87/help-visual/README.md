@@ -11,6 +11,13 @@ checkout. Set `SWAYBOUND_NODE_BIN` when the pinned Node 24.20.0 installation is
 outside this checkout. The reusable check is
 `apps/web/scripts/editor-help-browser-check.mjs`. `EDITOR_HELP_BROWSERS` can limit
 the browser list; `EDITOR_HELP_GEOMETRY_ONLY=1` skips the fixture editor checks.
+`EDITOR_HELP_LAYOUT_ONLY=1` runs only the blank-map layout and narrow-boundary
+cases. `checklist-layout-before.json` records the original CSS at `31ccd9e`;
+`checklist-layout-after.json` records the repaired working tree by source hashes.
+The before mode is an observation pass, not a passing acceptance result.
+It requires the original CSS hashes so a rerun cannot mislabel repaired code as
+historical evidence. PNGs retain the Chromium before/after comparison and
+the existing WebKit checks; the JSON records every browser and layout state.
 
 ## Confirmed behavior
 
@@ -32,6 +39,40 @@ the browser list; `EDITOR_HELP_GEOMETRY_ONLY=1` skips the fixture editor checks.
   header is 87.19px high, Export JSON and Play here have an 8px gap, the canvas
   retains 416px height, and document width equals 1024px. At 899px the existing
   desktop-first notice is visible and the editing canvas is hidden.
+
+## Blank-map and narrow-boundary follow-up
+
+The fixture explicitly has 576 empty terrain cells and zero entities. It opens
+the checklist automatically. The original general editor check used a populated
+map with its checklist closed; it did not cover this layout.
+
+| Viewport and checklist state | Canvas before, Chromium | Canvas after, Chromium |
+| --- | ---: | ---: |
+| 1024×768, closed | 416.03px | 416.03px |
+| 1024×768, automatically open | 75.11px | 270.12px |
+| 1024×768, Tilt details expanded | 0px | 270.12px |
+| 900×768, closed | 408.53px | 408.53px |
+| 900×768, open | 67.61px | 262.62px |
+| 900×768, Tilt details expanded | 0px | 262.62px |
+
+The repaired checklist uses five compact columns and a 176px scrollable region
+at these desktop widths. The workspace body retains 345.12px and the page fits
+within 768px height. WebKit retains 269.59px canvas at 1024 and 262.09px at 900.
+All nine checklist controls, including the example action, scroll into view
+through keyboard navigation at both widths. Exact body, checklist, canvas and
+document bounds for each state and browser are recorded in the JSON files.
+
+At 899px the original toggle and open checklist were still visible. Its Play
+this draft action clicked the hidden Play here button; the empty map produced
+playable-validation errors. Its example action replaced the map with Practice
+· Tilt rail while Undo was hidden. These failures were captured using fixtures
+before the two CSS repairs.
+
+After repair, both checklist states have `display: none` below 900px. The
+playtest and example actions reject pointer clicks, cannot receive focus and
+are absent from 18 successive Tab steps. Hidden Play here receives zero clicks;
+JSON export confirms the exact empty map remains unchanged. The desktop-first
+fallback and existing navigation/Export remain available.
 
 ## Checks and limits
 
