@@ -2,10 +2,10 @@ import { alpineEntity, alpineSprite, drawAlpineTerrain } from '../../art/alpine-
 import { gouacheEntity, gouacheSprite } from '../../art/gouache-pack'
 import { drawGouacheTerrain } from '../../art/gouache-terrain'
 import type { ComponentKind, DecorationKind, GridPoint, GridRect, LevelDocumentV2, LevelEntity } from '@journalocracy/contracts'
-import { TILE } from './viewport'
+import { TILE, OVERVIEW_ZOOM } from './viewport'
 import { drawPaperPlatform, drawPaperSpike, drawPaperSprite, ledgeArtMask, solidArtMask, spikeHasSolidBacking } from '../../art/paper-atlas'
 import { decorationVisibility } from '../../art/decoration-visibility'
-import { gridLine } from '../core/grid'
+import { mapOverview } from './map-overview'
 import type { SurfaceSize, Viewport } from './viewport'
 
 // Text palette symbols accompany shared Paper Theatre vector resources.
@@ -59,7 +59,7 @@ function activationArea(ctx: CanvasRenderingContext2D, area: GridRect, selected:
 function polygon(ctx: CanvasRenderingContext2D, points: readonly (readonly [number, number])[], colour: string) {
   ctx.fillStyle = colour; ctx.beginPath(); points.forEach(([x, y], index) => index ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); ctx.fill(); ctx.stroke()
 }
-function vehicleTrack(ctx: CanvasRenderingContext2D, item: LevelEntity) {
+function vehicleTrack(ctx: CanvasRenderingContext2D, item: LevelEntity, visibleTop = 0, visibleBottom = Infinity) {
   if (!item.track.length) return
   const w = item.width * TILE
   ctx.save(); ctx.strokeStyle = PAPER.moss; ctx.lineWidth = 2
@@ -76,7 +76,7 @@ function vehicleTrack(ctx: CanvasRenderingContext2D, item: LevelEntity) {
     const x = item.x * TILE; const top = Math.min(...item.track.map(point => point.y)) * TILE; const bottom = Math.max(...item.track.map(point => point.y)) * TILE + 12
     for (const rail of [x - 4, x + w + 4]) {
       ctx.beginPath(); ctx.moveTo(rail, top); ctx.lineTo(rail, bottom); ctx.stroke()
-      for (let y = top; y <= bottom; y += TILE) { ctx.beginPath(); ctx.moveTo(rail - 3, y); ctx.lineTo(rail + 3, y); ctx.stroke() }
+      for (let y = Math.max(top, Math.floor(visibleTop / TILE) * TILE); y <= Math.min(bottom, visibleBottom); y += TILE) { ctx.beginPath(); ctx.moveTo(rail - 3, y); ctx.lineTo(rail + 3, y); ctx.stroke() }
     }
     for (const y of [top, bottom]) { ctx.fillStyle = PAPER.light; ctx.fillRect(x - 7, y - 3, 10, 6); ctx.fillRect(x + w - 3, y - 3, 10, 6) }
   }
@@ -180,13 +180,18 @@ export function renderPaperMap(ctx: CanvasRenderingContext2D, size: SurfaceSize,
   const mapW = width * TILE; const mapH = height * TILE
   ctx.fillStyle = PAPER.paper; ctx.fillRect(0, 0, mapW, mapH)
   ctx.save(); ctx.beginPath(); ctx.rect(0, 0, mapW, mapH); ctx.clip()
-  // The same repeatable folded backdrop is used by the mobile scene.
-  ctx.fillStyle = '#AC9DC5'; ctx.fillRect(0, 0, mapW, mapH)
-  if (alpine) { for (let y = 0; y < mapH; y += mapW * 2/3) alpineSprite(ctx, document.themeId === 'alpine-rain' ? 'rain-background' : 'snow-background', 0, y, mapW, mapW*2/3) }
-  else if (gouache) gouacheSprite(ctx, cave ? 'cave-background' : 'pasture-background', 0, 0, mapW, mapH)
-  else for (let x = 0; x < mapW; x += 512) drawPaperSprite(ctx, 'backdrop', x, mapH - 256)
   const x0 = Math.max(0, Math.floor(-view.x / view.scale / TILE)); const x1 = Math.min(width, Math.ceil((size.width - view.x) / view.scale / TILE))
   const y0 = Math.max(0, Math.floor(-view.y / view.scale / TILE)); const y1 = Math.min(height, Math.ceil((size.height - view.y) / view.scale / TILE))
+  const overview = view.scale < OVERVIEW_ZOOM ? mapOverview(document, overlay.back, overlay.front) : null
+  // High-detail backgrounds visit visible repeats only. Low zoom uses one
+  // cached structural overview instead of thousands of tiny sprite draws.
+  if (overview) { ctx.imageSmoothingEnabled = false; ctx.drawImage(overview, 0, 0, mapW, mapH) }
+  else {
+    ctx.fillStyle = '#AC9DC5'; ctx.fillRect(0, 0, mapW, mapH)
+    if (alpine) { const repeat = mapW * 2/3; for (let y = Math.floor(y0*TILE / repeat)*repeat; y < y1*TILE; y += repeat) alpineSprite(ctx, document.themeId === 'alpine-rain' ? 'rain-background' : 'snow-background', 0, y, mapW, repeat) }
+    else if (gouache) gouacheSprite(ctx, cave ? 'cave-background' : 'pasture-background', 0, 0, mapW, mapH)
+    else for (let x = Math.floor(x0*TILE / 512)*512; x < x1*TILE; x += 512) drawPaperSprite(ctx, 'backdrop', x, mapH - 256)
+  }
   const decorationPolicy = decorationVisibility(document)
   const drawDecoration = (layer: 'back' | 'front', x: number, y: number) => {
     const index = y * width + x, kind = document.decorations[layer][index]
@@ -205,16 +210,19 @@ export function renderPaperMap(ctx: CanvasRenderingContext2D, size: SurfaceSize,
     }
     if (selected && gouache) { ctx.strokeStyle = '#e4c58c'; ctx.lineWidth = 2; ctx.strokeRect(item.x * TILE - 2, item.y * TILE - 2, item.width * TILE + 4, item.height * TILE + 4) }
   }
-  for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
-    const index = y * width + x; const kind = document.terrain[index]; const px = x * TILE; const py = y * TILE
-    if (overlay.back) drawDecoration('back', x, y)
-    if (!gouache && kind === 'solid') drawPaperSprite(ctx, `solid-${solidArtMask(document.terrain, width, x, y)}`, px, py)
-    else if (!gouache && kind === 'oneWay') drawPaperSprite(ctx, `ledge-${ledgeArtMask(document.terrain, width, x, y)}`, px, py)
+  if (!overview) {
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+      const index = y * width + x; const kind = document.terrain[index]; const px = x * TILE; const py = y * TILE
+      if (overlay.back) drawDecoration('back', x, y)
+      if (!gouache && kind === 'solid') drawPaperSprite(ctx, `solid-${solidArtMask(document.terrain, width, x, y)}`, px, py)
+      else if (!gouache && kind === 'oneWay') drawPaperSprite(ctx, `ledge-${ledgeArtMask(document.terrain, width, x, y)}`, px, py)
+    }
+    if (alpine) {
+      drawAlpineTerrain(ctx, document, {left:x0*TILE,top:y0*TILE,right:x1*TILE,bottom:y1*TILE})
+    }
+    else if (gouache) drawGouacheTerrain(ctx, document, cave ? 'limestone' : 'pasture', { left: x0*TILE, top: y0*TILE, right: x1*TILE, bottom: y1*TILE })
+
   }
-  if (alpine) {
-    drawAlpineTerrain(ctx, document, {left:x0*TILE,top:y0*TILE,right:x1*TILE,bottom:y1*TILE})
-  }
-  else if (gouache) drawGouacheTerrain(ctx, document, cave ? 'limestone' : 'pasture', { left: x0*TILE, top: y0*TILE, right: x1*TILE, bottom: y1*TILE })
 
   if (overlay.grid && view.scale >= .3) {
     ctx.beginPath(); ctx.strokeStyle = '#223c4217'; ctx.lineWidth = 1 / view.scale
@@ -222,7 +230,7 @@ export function renderPaperMap(ctx: CanvasRenderingContext2D, size: SurfaceSize,
     for (let y = y0; y <= y1; y++) { ctx.moveTo(x0 * TILE, y * TILE); ctx.lineTo(x1 * TILE, y * TILE) } ctx.stroke()
   }
   // Foreground paper stays below interactive silhouettes and hazard warnings.
-  if (overlay.front) for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) drawDecoration('front', x, y)
+  if (!overview && overlay.front) for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) drawDecoration('front', x, y)
   if (overlay.grid && view.scale >= .3) for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
     const index = y * width + x
     for (const layer of ['back', 'front'] as const) {
@@ -234,11 +242,13 @@ export function renderPaperMap(ctx: CanvasRenderingContext2D, size: SurfaceSize,
   }
   for (const item of document.entities) {
     const selected = overlay.selectedIds.includes(item.id)
-    if (item.kind === 'ferryPlatform' || item.kind === 'tiltElevator') vehicleTrack(ctx, item)
-    else if (item.track.length) { ctx.strokeStyle = PAPER.ink; ctx.lineWidth = 1.5; ctx.setLineDash([3, 5]); ctx.beginPath(); item.track.forEach((point, index) => index ? ctx.lineTo((point.x + .5) * TILE, (point.y + .5) * TILE) : ctx.moveTo((point.x + .5) * TILE, (point.y + .5) * TILE)); ctx.stroke(); ctx.setLineDash([]) }
+    const trackVisible = item.track.length && Math.min(...item.track.map(p => p.x)) <= x1 && Math.max(...item.track.map(p => p.x)) + item.width >= x0 && Math.min(...item.track.map(p => p.y)) <= y1 && Math.max(...item.track.map(p => p.y)) + item.height >= y0
+    if (!overview && trackVisible && (item.kind === 'ferryPlatform' || item.kind === 'tiltElevator')) vehicleTrack(ctx, item, y0*TILE, y1*TILE)
+    else if (!overview && trackVisible) { ctx.strokeStyle = PAPER.ink; ctx.lineWidth = 1.5; ctx.setLineDash([3, 5]); ctx.beginPath(); item.track.forEach((point, index) => index ? ctx.lineTo((point.x + .5) * TILE, (point.y + .5) * TILE) : ctx.moveTo((point.x + .5) * TILE, (point.y + .5) * TILE)); ctx.stroke(); ctx.setLineDash([]) }
     if ((selected || overlay.activation) && item.activation) activationArea(ctx, item.activation, selected)
     if (item.x + item.width >= x0 && item.x <= x1 && item.y + item.height >= y0 && item.y - (item.kind === 'foldingBridge' ? item.width : 0) <= y1) {
-      drawEntity(item, selected)
+      if (!overview) drawEntity(item, selected)
+      else if (selected) { ctx.strokeStyle = PAPER.light; ctx.lineWidth = 2 / view.scale; ctx.strokeRect(item.x*TILE, item.y*TILE, item.width*TILE, item.height*TILE) }
     }
   }
   if (overlay.links) {
@@ -257,16 +267,19 @@ export function renderPaperMap(ctx: CanvasRenderingContext2D, size: SurfaceSize,
   if (overlay.placement) {
     const ghost = overlay.placement.entity
     ctx.save(); ctx.globalAlpha = .65
-    if (ghost.kind === 'ferryPlatform' || ghost.kind === 'tiltElevator') vehicleTrack(ctx, ghost)
+    if (ghost.kind === 'ferryPlatform' || ghost.kind === 'tiltElevator') vehicleTrack(ctx, ghost, y0*TILE, y1*TILE)
     else if (ghost.track.length) { ctx.strokeStyle = overlay.placement.valid ? PAPER.moss : PAPER.danger; ctx.lineWidth = 2; ctx.setLineDash([5, 4]); ctx.beginPath(); ghost.track.forEach((point, index) => index ? ctx.lineTo((point.x + .5) * TILE, (point.y + .5) * TILE) : ctx.moveTo((point.x + .5) * TILE, (point.y + .5) * TILE)); ctx.stroke() }
     if (ghost.activation) {
       activationArea(ctx, ghost.activation, true)
       if (ghost.kind === 'ferryPlatform' || ghost.kind === 'tiltElevator') {
         ctx.save(); ctx.fillStyle = '#eab85f22'; ctx.strokeStyle = PAPER.light; ctx.setLineDash([3, 5]); ctx.lineWidth = 1.5
-        for (let index = 1; index < ghost.track.length; index++) for (const point of gridLine(ghost.track[index - 1], ghost.track[index]).slice(1)) {
-          const area = { ...ghost.activation, x: ghost.activation.x + point.x - ghost.x, y: ghost.activation.y + point.y - ghost.y }
+        for (let index = 1; index < ghost.track.length; index++) {
+          const from = ghost.track[index - 1], to = ghost.track[index]
+          const area = { x: ghost.activation.x + Math.min(from.x, to.x) - ghost.x, y: ghost.activation.y + Math.min(from.y, to.y) - ghost.y,
+            width: ghost.activation.width + Math.abs(to.x - from.x), height: ghost.activation.height + Math.abs(to.y - from.y) }
           ctx.fillRect(area.x * TILE, area.y * TILE, area.width * TILE, area.height * TILE)
           ctx.strokeRect(area.x * TILE, area.y * TILE, area.width * TILE, area.height * TILE)
+          ctx.strokeRect((ghost.activation.x + to.x - ghost.x)*TILE, (ghost.activation.y + to.y - ghost.y)*TILE, ghost.activation.width*TILE, ghost.activation.height*TILE)
         }
         ctx.restore()
       }

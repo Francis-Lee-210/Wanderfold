@@ -1,7 +1,14 @@
 import { canonicalHash, parseLevelV1, parseLevelV2 } from '@journalocracy/contracts'
 import type { LevelDocumentV1, LevelDocumentV2 } from '@journalocracy/contracts'
 
-export const API_ORIGIN = 'http://127.0.0.1:3000'
+export function configuredApiOrigin(value: unknown): string {
+  if (value === undefined) return 'http://127.0.0.1:3000'
+  let url: URL
+  try { url = new URL(String(value)) } catch { throw new Error('VITE_API_ORIGIN must be an HTTP loopback origin.') }
+  if (url.protocol !== 'http:' || !['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname) || url.username || url.password || url.pathname !== '/' || url.search || url.hash || url.port === '0') throw new Error('VITE_API_ORIGIN must be an HTTP loopback origin.')
+  return url.origin
+}
+export const API_ORIGIN = configuredApiOrigin(import.meta.env.VITE_API_ORIGIN)
 export const ACCESS_CHANGED_EVENT = 'swaybound-access-changed'
 export interface Account { id: string; name: string; email: string; emailVerified: true; role: 'author' | 'admin' }
 export interface DraftSummary { id: string; title: string; schemaVersion: 1 | 2; revision: number; contentHash: string; archivedAt: string | null; createdAt: string; updatedAt: string }
@@ -34,7 +41,7 @@ function summary(value: unknown): DraftSummary {
 }
 export async function readServerDraft(value: unknown): Promise<ServerDraft> {
   const metadata = summary(value); const raw = object(value).document
-  const document = metadata.schemaVersion === 1 ? parseLevelV1(raw) : parseLevelV2(raw)
+  const document = metadata.schemaVersion === 1 ? parseLevelV1(raw) : parseLevelV2(raw, 'draft')
   if (await canonicalHash(document) !== metadata.contentHash) throw new Error('The downloaded map does not match its content hash. Your editor has not been replaced.')
   if (document.schemaVersion === 2 && document.title !== metadata.title) throw new Error('The map title does not match its metadata.')
   return { ...metadata, document }
@@ -76,7 +83,7 @@ export class LocalApi {
     return { drafts: result.drafts.map(summary), nextCursor: result.nextCursor as string | null }
   }
   async get(id: string) { return readServerDraft(await this.request(`/api/v1/drafts/${encodeURIComponent(id)}`)) }
-  async create(document: LevelDocumentV2, requestId: string) { return readServerDraft(await this.request('/api/v1/drafts', { requestId, document })) }
+  async create(document: LevelDocumentV1 | LevelDocumentV2, requestId: string) { return readServerDraft(await this.request('/api/v1/drafts', { requestId, document })) }
   async save(id: string, expectedRevision: number, document: LevelDocumentV2) { return readServerDraft(await this.request(`/api/v1/drafts/${encodeURIComponent(id)}`, { expectedRevision, document }, 'PUT')) }
   async archive(draft: DraftSummary, archived: boolean) { return readServerDraft(await this.request(`/api/v1/drafts/${encodeURIComponent(draft.id)}/archive`, { expectedRevision: draft.revision, archived }, 'PATCH')) }
   auth(path: string, body: Record<string, unknown>) { return this.request(`/api/auth/${path}`, body) }

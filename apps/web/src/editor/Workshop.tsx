@@ -4,8 +4,8 @@ import type { KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { LEVEL_THEMES, COMPONENTS, COMPONENT_KINDS, DECORATION_KINDS, V2_LIMITS, parseLevelV2, upgradeV1ToV2 } from '@journalocracy/contracts'
 import type { LevelThemeId, LevelDocumentV2, ComponentKind, DecorationKind, GridRect, TerrainKind } from '@journalocracy/contracts'
 import type { EditorClipboard, PaintBrush } from './core/editor-model'
-import { analyzeResize } from './core/resize-analysis'
-import type { ResizeAnalysis } from './core/resize-analysis'
+import { addMapSpace, analyzeResize, fitMapContent } from './core/resize-analysis'
+import type { ResizeAnalysis, ResizeTarget } from './core/resize-analysis'
 import { blankSheet, openBrowserDraft } from './view/browser-draft'
 import type { ReactNode } from 'react'
 import type { BrowserDraft } from './view/browser-draft'
@@ -15,6 +15,10 @@ import { Inspector } from './view/Inspector'
 import { SYMBOLS } from './view/paper-renderer'
 import { DesktopPlaytest } from '../desktop-playtest'
 import { useModalDialog } from '../dialog/use-modal-dialog'
+import { GuideSidebar } from '../learn/GuideSidebar'
+import { HelpButton } from '../learn/HelpButton'
+import { FirstLevelChecklist } from '../learn/FirstLevelChecklist'
+import { topicForComponent } from '../learn/topics'
 
 const TOOLS: readonly { id: EditorTool; label: string; symbol: string; key: string }[] = [
   { id: 'select', label: 'Select', symbol: '↖', key: 'V' }, { id: 'brush', label: 'Brush', symbol: '✎', key: 'B' },
@@ -29,6 +33,7 @@ const DECOR_SYMBOLS: Record<DecorationKind, string> = { none: '·', grass: '⋏'
 const PLACEABLE_COMPONENTS = COMPONENT_KINDS.filter(kind => kind !== 'compassBeacon')
 const HINTS: Record<EditorTool, string> = { select: 'Drag a component to move it. Drag empty space to select a region. Shift-click adds to a group.', brush: 'Drag to paint a continuous stroke. Each stroke is one undo.', line: 'Drag between two cells to draw a line.', rectangle: 'Drag opposite corners to paint a filled rectangle.', fill: 'Click a connected region to fill the current layer.', erase: 'Drag to erase. On the terrain layer, touching a component erases its whole footprint.', pan: 'Drag to move around the stage. Ctrl / ⌘ + wheel zooms.', place: 'Click an empty position to place this component. Select it to edit its behaviour.', paste: 'Click the top-left destination to paste your copied selection.', activation: 'Click the top-left tile for the Marked shore. Only the gold area moves. Escape cancels.' }
 type ResizePreview = ResizeAnalysis & { readonly sourceRevision: number }
+const gridNumber = (value: string) => value.trim() ? Number(value) : NaN
 
 export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { draft?: BrowserDraft; navigation?: ReactNode; syncStatus?: ReactNode }) {
   const [draft] = useState(() => suppliedDraft ?? openBrowserDraft()); const model = draft.model
@@ -44,10 +49,13 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { dra
   const [search, setSearch] = useState(''); const [clipboard, setClipboard] = useState<EditorClipboard | null>(null)
   const [region, setRegion] = useState<GridRect | null>(null)
   const [layers, setLayers] = useState<Layers>({ grid: true, back: true, front: true, links: true, activation: true })
-  const [notice, setNotice] = useState(''); const [help, setHelp] = useState(false)
-  const [resizeDraft, setResizeDraft] = useState(() => ({ width: String(model.getSnapshot().document.dimensions.width), height: String(model.getSnapshot().document.dimensions.height), committedWidth: model.getSnapshot().document.dimensions.width, committedHeight: model.getSnapshot().document.dimensions.height }))
+  const [notice, setNotice] = useState(''); const [help, setHelp] = useState<string | null>(null)
+  const [resizeDraft, setResizeDraft] = useState(() => ({ originX: '0', originY: '0', width: String(model.getSnapshot().document.dimensions.width), height: String(model.getSnapshot().document.dimensions.height), committedWidth: model.getSnapshot().document.dimensions.width, committedHeight: model.getSnapshot().document.dimensions.height }))
   const [resizePreview, setResizePreview] = useState<ResizePreview | null>(null)
   const [resizeError, setResizeError] = useState('')
+  const [boundaryEditing, setBoundaryEditing] = useState(false)
+  const [resizeMargin, setResizeMargin] = useState('2')
+  const [resizeSpace, setResizeSpace] = useState('4')
   const [confirmResize, setConfirmResize] = useState(false)
   const applyingResize = useRef(false)
   const fileInput = useRef<HTMLInputElement>(null)
@@ -59,6 +67,8 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { dra
   const resizeDraftCurrent = resizeDraft.committedWidth === dimensions.width && resizeDraft.committedHeight === dimensions.height
   const resizeWidth = resizeDraftCurrent ? resizeDraft.width : String(dimensions.width)
   const resizeHeight = resizeDraftCurrent ? resizeDraft.height : String(dimensions.height)
+  const resizeOriginX = resizeDraftCurrent ? resizeDraft.originX : '0'
+  const resizeOriginY = resizeDraftCurrent ? resizeDraft.originY : '0'
   const visibleResizePreview = resizeDraftCurrent ? resizePreview : null
   const resizeConfirmationOpen = confirmResize && visibleResizePreview?.sourceRevision === snapshot.revision
   const alpineTheme = snapshot.document.assetPackId === 'alpine-gouache-v1'
@@ -82,28 +92,45 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { dra
     setBrush(layer === 'terrain' ? { layer, value: value as TerrainKind } : { layer, value: value as DecorationKind })
     if (['select', 'place', 'paste', 'pan', 'activation'].includes(tool)) chooseTool('brush')
   }
-  function editResize(axis: 'width' | 'height', value: string) {
-    setResizeDraft({ width: axis === 'width' ? value : resizeWidth, height: axis === 'height' ? value : resizeHeight, committedWidth: dimensions.width, committedHeight: dimensions.height })
+  function editResize(axis: 'width' | 'height' | 'originX' | 'originY', value: string) {
+    setResizeDraft({ width: resizeWidth, height: resizeHeight, originX: resizeOriginX, originY: resizeOriginY, [axis]: value, committedWidth: dimensions.width, committedHeight: dimensions.height })
     setResizePreview(null); setConfirmResize(false); setResizeError('')
   }
-  function previewResize() {
+  function proposedTarget(): ResizeTarget { return { originX: gridNumber(resizeOriginX), originY: gridNumber(resizeOriginY), width: gridNumber(resizeWidth), height: gridNumber(resizeHeight) } }
+  function stageResize(target: ResizeTarget) {
+    const current = model.getSnapshot()
+    if ([target.originX, target.originY, target.width, target.height].every(Number.isFinite)) setResizeDraft({ originX: String(target.originX), originY: String(target.originY), width: String(target.width), height: String(target.height), committedWidth: current.document.dimensions.width, committedHeight: current.document.dimensions.height })
+    setConfirmResize(false); setBoundaryEditing(true)
     try {
-      const current = model.getSnapshot()
-      setResizeDraft({ width: resizeWidth, height: resizeHeight, committedWidth: current.document.dimensions.width, committedHeight: current.document.dimensions.height })
-      setResizePreview({ ...analyzeResize(current.document, Number(resizeWidth), Number(resizeHeight)), sourceRevision: current.revision })
-      setResizeError(''); setConfirmResize(false)
-    } catch (error) { setResizePreview(null); setResizeError(error instanceof Error ? error.message : 'Choose valid map dimensions.') }
+      setResizePreview({ ...analyzeResize(current.document, target), sourceRevision: current.revision })
+      setResizeError('')
+    } catch (error) { setResizePreview(null); setResizeError(error instanceof Error ? error.message : 'Choose valid map boundaries.') }
+  }
+  function previewResize() { stageResize(proposedTarget()) }
+  function fitContent() {
+    try { stageResize(fitMapContent(model.getSnapshot().document, gridNumber(resizeMargin))) }
+    catch (error) { setResizePreview(null); setConfirmResize(false); setResizeError(error instanceof Error ? error.message : 'Content and margin exceed the map budget.') }
+  }
+  function addSpace(side: 'left' | 'right' | 'top' | 'bottom') {
+    try { stageResize(addMapSpace(proposedTarget(), side, gridNumber(resizeSpace))) }
+    catch (error) { setResizePreview(null); setConfirmResize(false); setResizeError(error instanceof Error ? error.message : 'Choose valid additional space.') }
   }
   function cancelResize() {
     const { width, height } = model.getSnapshot().document.dimensions
-    setResizeDraft({ width: String(width), height: String(height), committedWidth: width, committedHeight: height })
-    setResizePreview(null); setConfirmResize(false); setResizeError('')
+    setResizeDraft({ originX: '0', originY: '0', width: String(width), height: String(height), committedWidth: width, committedHeight: height })
+    setResizePreview(null); setConfirmResize(false); setResizeError(''); setBoundaryEditing(false)
   }
   function applyResize(confirmed = false) {
     if (!visibleResizePreview || applyingResize.current) return
     const current = model.getSnapshot()
-    if (current.document.dimensions.width === visibleResizePreview.width && current.document.dimensions.height === visibleResizePreview.height) { cancelResize(); return }
-    const analysis = analyzeResize(current.document, visibleResizePreview.width, visibleResizePreview.height)
+    if (visibleResizePreview.originX === 0 && visibleResizePreview.originY === 0 && current.document.dimensions.width === visibleResizePreview.width && current.document.dimensions.height === visibleResizePreview.height) { cancelResize(); return }
+    let analysis: ResizeAnalysis
+    try { analysis = analyzeResize(current.document, visibleResizePreview) }
+    catch (error) {
+      setResizePreview(null); setConfirmResize(false)
+      setResizeError(error instanceof Error ? error.message : 'The proposed boundary is no longer valid.')
+      return
+    }
     if (current.revision !== visibleResizePreview.sourceRevision) {
       setResizePreview({ ...analysis, sourceRevision: current.revision }); setConfirmResize(false)
       setResizeError('The map changed after this preview. Review the updated analysis, then Apply again.')
@@ -115,14 +142,14 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { dra
     applyingResize.current = true
     try {
       run(() => {
-        model.resize(analysis.width, analysis.height)
-        setResizeDraft({ width: String(analysis.width), height: String(analysis.height), committedWidth: analysis.width, committedHeight: analysis.height })
-        setResizePreview(null); setConfirmResize(false); setResizeError('')
+        model.resize(analysis)
+        setResizeDraft({ originX: '0', originY: '0', width: String(analysis.width), height: String(analysis.height), committedWidth: analysis.width, committedHeight: analysis.height })
+        setResizePreview(null); setConfirmResize(false); setResizeError(''); setBoundaryEditing(false); setRegion(null)
       })
     } finally { applyingResize.current = false }
   }
   function renderComponents(kinds: readonly ComponentKind[], showCategory = false) {
-    return <div className="component-options">{kinds.map(kind => <button key={kind} aria-pressed={tool === 'place' && component === kind}
+    return <div className="component-options">{kinds.map(kind => <div className="guide-component-option" key={kind}><button aria-pressed={tool === 'place' && component === kind}
       onPointerDown={event => {
         if (event.button !== 0 || event.pointerType === 'touch') return
         suppressPaletteClick.current = false
@@ -137,7 +164,7 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { dra
       }}>
       <span className={`component-symbol category-${COMPONENTS[kind].category}`} aria-hidden="true">{SYMBOLS[kind]}</span>
       <span>{COMPONENTS[kind].label}<small>{showCategory && `${CATEGORIES.find(([id]) => id === COMPONENTS[kind].category)?.[1]} · `}{COMPONENTS[kind].width[2]} × {COMPONENTS[kind].height[2]}{COMPONENTS[kind].sources.length ? ' · sensor' : ''}</small></span>
-    </button>)}</div>
+    </button><HelpButton topic={topicForComponent(kind)} onOpen={setHelp} /></div>)}</div>
   }
   function copy() { run(() => { const copied = region ? model.copyRegion(region) : model.copyEntities(snapshot.selectedIds); setClipboard(copied); setNotice(`Copied ${copied.width} × ${copied.height} selection. Choose Paste, then click a destination.`) }) }
   function exportFile() {
@@ -182,6 +209,7 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { dra
       if (window.matchMedia?.('(max-width: 899px)').matches) return
       if (event.defaultPrevented || event.isComposing || composing.current || event.keyCode === 229) return
       if (document.querySelector('dialog[open], [role="dialog"]')) return
+      if (event.key === 'Escape' && (visibleResizePreview || boundaryEditing)) { event.preventDefault(); cancelResize(); return }
       const blocked = 'input, textarea, select, a, [contenteditable], [role="textbox"], .palette, dialog, [role="dialog"], .desktop-playtest-dialog, .desktop-playtest-controls'
       if ((event.target instanceof Element && event.target.closest(blocked)) || (document.activeElement instanceof Element && document.activeElement.closest(blocked))) return
       const key = event.key.toLowerCase(); const command = event.metaKey || event.ctrlKey
@@ -213,7 +241,7 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { dra
     <header className="workshop-header">
       <a className="wordmark" href="#workshop" aria-label="Swaybound workshop"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34V18a12 12 0 0 1 24 0v16M13 34V18a7 7 0 0 1 14 0v16" fill="none" stroke="currentColor" strokeWidth="2"/><path d="m20 13 5 7-5 7-5-7Z" fill="#eab85f"/><path d="m5 32 30-8" stroke="currentColor" strokeWidth="2"/></svg><span>Swaybound<small>THE PAPER WORKSHOP</small></span></a>
       <div className="document-heading"><label><span className="sr-only">Level title</span><input key={snapshot.document.title} defaultValue={snapshot.document.title} maxLength={80} placeholder="Name your fold" onBlur={event => run(() => model.setTitle(event.target.value))} onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur(); if (event.key === 'Escape') { event.currentTarget.value = snapshot.document.title; event.currentTarget.blur() } }} /></label><span className="document-location">{syncStatus ? 'DATABASE DRAFT' : 'BROWSER SKETCHBOOK'} <span> / </span> {snapshot.document.themeId ? LEVEL_THEMES[snapshot.document.themeId].label : snapshot.document.assetPackId === 'glowworm-gouache-v1' ? 'Glowworm gouache' : snapshot.document.assetPackId === 'pixel-ruins-v1' ? 'Pixel ruins' : 'Paper theatre'}</span></div>
-      <div className="header-actions"><button title="Clear this map as one undoable edit. Create a separate project in My stages." onClick={() => { run(() => model.replace(blankSheet())); setRegion(null) }}>New sheet</button><button onClick={() => fileInput.current?.click()}>Import</button><button className="primary-button workshop-export" onClick={exportFile}>Export JSON <span aria-hidden="true">↗</span></button><DesktopPlaytest readDocument={() => { draft.commitPendingInputs(); return model.getSnapshot().document }} /><button className="icon-button" aria-label="Editor help" onClick={() => setHelp(!help)}>?</button></div>
+      <div className="header-actions"><button title="Clear this map as one undoable edit. Create a separate project in My stages." onClick={() => { run(() => model.replace(blankSheet())); setRegion(null) }}>New sheet</button><button onClick={() => fileInput.current?.click()}>Import</button><button className="primary-button workshop-export" onClick={exportFile}>Export JSON <span aria-hidden="true">↗</span></button><DesktopPlaytest readDocument={() => { draft.commitPendingInputs(); return model.getSnapshot().document }} /><HelpButton topic="tools" label="Editor help" onOpen={setHelp} /><HelpButton topic="save" label="Help: save and versions" onOpen={setHelp} /></div>
       <input className="sr-only" tabIndex={-1} ref={fileInput} type="file" accept=".json,application/json" aria-label="Import level JSON" onChange={event => { void importFile(event.target.files?.[0]) }} />
     </header>
     <section className="workshop-fallback" aria-labelledby="workshop-fallback-title">
@@ -222,10 +250,11 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { dra
       <p>The Paper Workshop needs at least 900px of viewport width for its palette, map and inspector. Widen this window or use a desktop browser to continue. Your current draft, selection and edit history stay here.</p>
       <p>Export JSON above to keep a portable copy. Use the navigation above to return to your stages or account; unsaved work is checked before leaving.</p>
     </section>
+    <FirstLevelChecklist onOpen={setHelp} />
     <div className="tool-strip" role="toolbar" aria-label="Editing tools"><div className="tool-group">{TOOLS.map(item => <button key={item.id} aria-label={`${item.label} tool`} aria-pressed={tool === item.id} title={`${item.label} (${item.key})`} onClick={() => chooseTool(item.id)}><span aria-hidden="true">{item.symbol}</span><span>{item.label}</span><kbd aria-hidden="true">{item.key}</kbd></button>)}</div><div className="tool-group history-tools"><button disabled={!snapshot.undoLabel} title={snapshot.undoLabel ?? 'Nothing to undo'} onClick={() => { run(() => model.undo()); setRegion(null) }}>↶ Undo</button><button disabled={!snapshot.redoLabel} title={snapshot.redoLabel ?? 'Nothing to redo'} onClick={() => { run(() => model.redo()); setRegion(null) }}>↷ Redo</button><button disabled={!region && !snapshot.selectedIds.length} onClick={copy}>Copy</button><button aria-pressed={tool === 'paste'} disabled={!clipboard} onClick={() => chooseTool('paste')}>Paste</button></div></div>
-    {help && <section className="help-panel" aria-label="Editor help"><h2>Build a stage, one fold at a time.</h2><p>Choose terrain or a component on the left. Draw on the grid, then select a component to edit its properties on the right. Decorations never change collision.</p><p><strong>V</strong> select · <strong>B</strong> brush · <strong>L</strong> line · <strong>R</strong> rectangle · <strong>F</strong> fill · <strong>E</strong> erase · <strong>H</strong> pan. ⌘ / Ctrl + Z undoes; Shift + Z redoes. Copy and Paste use an internal editor clipboard. Escape cancels a gesture.</p><p>Scroll to pan; Ctrl / ⌘ + scroll to zoom. Arrow keys move selected components one tile. Changes stay in this browser’s local draft. Export JSON to carry a copy elsewhere.</p><button onClick={() => setHelp(false)}>Close help</button></section>}
+    {help && <GuideSidebar topicId={help} onTopic={setHelp} onClose={() => setHelp(null)} />}
     <div className="editor-body" id="workshop">
-      <aside className="palette" aria-label="Tile palette"><div className="panel-heading"><span>01 / PALETTE</span><span>32 px</span></div>
+      <aside className="palette" aria-label="Tile palette"><div className="panel-heading"><span>01 / PALETTE</span><HelpButton topic="tools" label="Help: palette" onOpen={setHelp} /><span>32 px</span></div>
         <label className="theme-choice">Theme<select aria-label="Theme" value={snapshot.document.themeId ?? snapshot.document.assetPackId}
           onChange={event => run(() => { const id = event.target.value; if (id in LEVEL_THEMES) model.setTheme(id as LevelThemeId); else model.setAssetPack(id as LevelDocumentV2['assetPackId']); chooseTool('brush'); setPaletteDrag(null) })}>
           <option value="paper-theatre-v1">Paper theatre</option><option value="pixel-ruins-v1">Pixel ruins</option><option value="glowworm-gouache-v1">Glowworm gouache</option><option value="alpine-gouache-v1" hidden>Alpine gouache</option>
@@ -263,13 +292,13 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus }: { dra
         <p className="palette-footnote">{alpineTheme ? 'Alpine gouache · rock, ledges and snowy bridges' : 'Paper theatre · authoring preview'}<br />One grid. Many ways to play.</p>
       </aside>
       <section className="stage-column" aria-label="Map workspace"><div className="stage-heading"><span>02 / COMPOSE</span><div>{(['grid', 'back', 'front', 'links', 'activation'] as const).map(layer => <label key={layer}><input type="checkbox" checked={layers[layer]} onChange={event => setLayers({ ...layers, [layer]: event.target.checked })} />{layer === 'back' ? 'Behind' : layer === 'front' ? 'In front' : layer === 'links' ? 'Signals' : layer === 'activation' ? 'Marked shores' : 'Grid'}</label>)}</div></div>
-        <MapCanvas model={model} snapshot={snapshot} tool={tool} brush={brush} component={component} clipboard={clipboard} region={region} layers={layers} resizePreview={visibleResizePreview} paletteDrag={paletteDrag} onPaletteDragChange={setPaletteDrag} onPaletteDragEnd={consumed => { if (consumed) suppressPaletteClick.current = true; setPaletteDrag(null) }} onRegion={setRegion} onActivationPlaced={() => chooseTool('select')} report={setNotice} run={run} />
+        <MapCanvas model={model} snapshot={snapshot} tool={tool} brush={brush} component={component} clipboard={clipboard} region={region} layers={layers} resizePreview={visibleResizePreview} boundaryEditing={boundaryEditing} onResizeTarget={stageResize} onCancelResize={cancelResize} paletteDrag={paletteDrag} onPaletteDragChange={setPaletteDrag} onPaletteDragEnd={consumed => { if (consumed) suppressPaletteClick.current = true; setPaletteDrag(null) }} onRegion={setRegion} onActivationPlaced={() => chooseTool('select')} report={setNotice} run={run} />
         <div className="stage-guidance"><strong>{activeLabel}</strong><span>{HINTS[tool]}</span></div>
       </section>
-      <Inspector model={model} snapshot={snapshot} run={run} placingShore={tool === 'activation'} onPlaceShore={() => { setLayers(previous => ({ ...previous, activation: true })); chooseTool(tool === 'activation' ? 'select' : 'activation') }} resize={{ width: resizeWidth, height: resizeHeight, revision: snapshot.revision, preview: visibleResizePreview, error: resizeDraftCurrent ? resizeError : '', onWidth: value => editResize('width', value), onHeight: value => editResize('height', value), onPreview: previewResize, onCancel: cancelResize, onApply: () => applyResize(), onFocus: id => model.select([id]) }} />
+      <Inspector onHelp={setHelp} model={model} snapshot={snapshot} run={run} placingShore={tool === 'activation'} onPlaceShore={() => { setLayers(previous => ({ ...previous, activation: true })); chooseTool(tool === 'activation' ? 'select' : 'activation') }} resize={{ originX: resizeOriginX, originY: resizeOriginY, width: resizeWidth, height: resizeHeight, margin: resizeMargin, space: resizeSpace, boundaryEditing, revision: snapshot.revision, preview: visibleResizePreview, error: resizeDraftCurrent ? resizeError : '', onWidth: value => editResize('width', value), onHeight: value => editResize('height', value), onOriginX: value => editResize('originX', value), onOriginY: value => editResize('originY', value), onMargin: setResizeMargin, onSpace: setResizeSpace, onFit: fitContent, onAddSpace: addSpace, onBoundary: () => setBoundaryEditing(value => !value), onPreview: previewResize, onCancel: cancelResize, onApply: () => applyResize(), onFocus: id => model.select([id]) }} />
     </div>
     <footer className="workshop-status"><div className={`recovery-status is-${recovery.kind}`} role="status"><span aria-hidden="true">●</span>{recovery.text}{recovery.kind === 'error' && <button type="button" onClick={() => { void draft.flush() }}>Retry browser recovery</button>}</div><span>{syncStatus ?? 'Browser sketchbook · no database sync'}</span></footer>
     {notice && <div className="notice" role="alert"><span>{notice}</span><button aria-label="Dismiss message" onClick={() => setNotice('')}>×</button></div>}
-    {resizeConfirmationOpen && visibleResizePreview && <div className="decision-backdrop"><section role="dialog" aria-modal="true" aria-labelledby="resize-confirm-title" {...resizeDialog}><h2 id="resize-confirm-title">Remove painted cells?</h2><p>Applying {visibleResizePreview.width} × {visibleResizePreview.height} will remove nonempty cells outside the proposed boundary.</p><ul><li>Terrain cells removed: {visibleResizePreview.cropped.terrain}</li><li>Rear decoration cells removed: {visibleResizePreview.cropped.back}</li><li>Front decoration cells removed: {visibleResizePreview.cropped.front}</li></ul><button onClick={() => setConfirmResize(false)}>Keep map</button><button className="primary-button" onClick={() => applyResize(true)}>Confirm resize</button></section></div>}
+    {resizeConfirmationOpen && visibleResizePreview && <div className="decision-backdrop"><section role="dialog" aria-modal="true" aria-labelledby="resize-confirm-title" {...resizeDialog}><h2 id="resize-confirm-title">Remove painted cells?</h2><p>Applying {visibleResizePreview.width} × {visibleResizePreview.height} at origin ({visibleResizePreview.originX}, {visibleResizePreview.originY}) will remove nonempty cells outside the proposed boundary.</p><ul><li>Terrain cells removed: {visibleResizePreview.cropped.terrain}</li><li>Rear decoration cells removed: {visibleResizePreview.cropped.back}</li><li>Front decoration cells removed: {visibleResizePreview.cropped.front}</li></ul><button onClick={() => setConfirmResize(false)}>Keep map</button><button className="primary-button" onClick={() => applyResize(true)}>Confirm resize</button></section></div>}
   </main>
 }

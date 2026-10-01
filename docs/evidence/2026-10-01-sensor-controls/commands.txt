@@ -1,0 +1,7 @@
+Working directory: /Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy
+Node: v24.20.0
+'/Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/.cache/toolchains/node-v24.20.0-darwin-arm64/bin/node' '/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/apps/web/scripts/sensor-controls-browser-check.mjs'
+Vite: 127.0.0.1:5193
+API: intercepted verified-owner transport fixture at http://127.0.0.1:3008; no account service
+Compiled desktop runtime SHA-256: 019d8e1a274566350f70367e5413e231e605b7bd3a794bd10b9efac26732667f
+Physical sensor/device acceptance: not performed

@@ -87,20 +87,20 @@ describe('desktop playtest workshop integration', () => {
     const player = runtime({ nearbyStations: [id], inputs: [{ source: 'relativeRotation', enabled: true, value: 0 }] })
     vi.mocked(loadDesktopRuntime).mockResolvedValue(() => player)
     await launch()
-    const panel = screen.getByRole('complementary', { name: 'Author sensor controls' })
+    const panel = screen.getByRole('complementary', { name: 'Sensor controls' })
     expect(within(panel).getByText('Marked shore reached')).toBeInTheDocument()
     expect(within(panel).queryByRole('button', { name: /^Open / })).not.toBeInTheDocument()
-    const advanced = within(panel).getByText('Pause & inspect one mechanism').closest('details')!
+    const advanced = within(panel).getByText('Advanced tools').closest('details')!
     expect(advanced.open).toBe(false)
     const canvas = screen.getByLabelText('Playable level. A or D to move, Space to jump.')
     fireEvent.keyDown(canvas, { key: 'e', code: 'KeyE' })
     expect(panel).toHaveFocus()
     expect(player.invoke.mock.calls.some(([command]) => command.type === 'station')).toBe(false)
     fireEvent.click(within(panel).getByRole('button', { name: 'Stop all sensor input' }))
-    expect(player.invoke).toHaveBeenCalledWith({ type: 'input', source: 'relativeRotation', enabled: false })
-    fireEvent.click(within(panel).getByText('Pause & inspect one mechanism'))
+    expect(player.invoke).toHaveBeenCalledWith({ type: 'input', source: 'relativeRotation', enabled: false, value: 0 })
+    fireEvent.click(within(panel).getByText('Advanced tools'))
     expect(advanced.open).toBe(true)
-    fireEvent.click(within(panel).getByRole('button', { name: 'Preview Prism wheel (6, 10)' }))
+    fireEvent.click(within(panel).getByRole('button', { name: 'Inspect Prism wheel (6, 10)' }))
     expect(player.invoke).toHaveBeenCalledWith({ type: 'station', id })
   })
 
@@ -121,6 +121,27 @@ describe('desktop playtest workshop integration', () => {
     fireEvent(window, new Event('blur'))
     expect(player.invoke).toHaveBeenLastCalledWith({ type: 'pause', paused: true })
     expect(screen.getByRole('button', { name: /Tilt right/ })).toBeDisabled()
+  })
+
+  it('keeps held movement while sensor buttons consume their own Space without jumping or pausing', async () => {
+    const { model } = openWorkshop()
+    act(() => { model.place('railPlatform', { x: 6, y: 10 }) })
+    const player = runtime({ inputs: [{ source: 'tiltX', enabled: false, value: 0 }] })
+    vi.mocked(loadDesktopRuntime).mockResolvedValue(() => player)
+    await launch()
+    const canvas = screen.getByLabelText('Playable level. A or D to move, Space to jump.')
+    frame(1000)
+    fireEvent.keyDown(canvas, { key: 'd', code: 'KeyD' })
+    const direction = screen.getByRole('button', { name: /Tilt right/ })
+    act(() => direction.focus())
+    fireEvent.keyDown(direction, { key: ' ', code: 'Space' })
+    frame(1010)
+    expect(player.invoke).toHaveBeenCalledWith({ type: 'input', source: 'tiltX', enabled: true, value: 700 })
+    const advances = player.invoke.mock.calls.map(([command]) => command).filter(command => command.type === 'advance')
+    expect(advances[0]).toMatchObject({ movement: { horizontal: 1, jumpPressed: false, jumpHeld: false } })
+    fireEvent.keyUp(direction, { key: ' ', code: 'Space' })
+    expect(player.invoke).toHaveBeenLastCalledWith({ type: 'input', source: 'tiltX', enabled: true, value: 0 })
+    expect(player.invoke.mock.calls.some(([command]) => command.type === 'station' || command.type === 'pause')).toBe(false)
   })
   it('rejects an incomplete sheet before loading a runtime and leaves the draft intact', async () => {
     const { model } = openWorkshop()
@@ -224,12 +245,12 @@ describe('desktop playtest workshop integration', () => {
     expect(advances[0]).toMatchObject({ steps: 1, movement: { horizontal: 0, jumpPressed: false, jumpHeld: false, jumpReleased: false } })
   })
 
-  it('preserves native Space activation for focused buttons and checkboxes while consuming canvas jumps', async () => {
+  it('preserves native Space activation for focused buttons and ranges while consuming canvas jumps', async () => {
     const { model } = openWorkshop()
     act(() => model.place('railPlatform', { x: 6, y: 10 }))
     await launch()
     const dialog = screen.getByRole('dialog')
-    for (const control of [within(dialog).getByRole('button', { name: 'Restart' }), within(dialog).getByRole('checkbox')]) {
+    for (const control of [within(dialog).getByRole('button', { name: 'Restart' }), within(dialog).getByRole('slider')]) {
       act(() => control.focus())
       for (const type of ['keydown', 'keyup']) {
         const event = new KeyboardEvent(type, { key: ' ', code: 'Space', bubbles: true, cancelable: true })
