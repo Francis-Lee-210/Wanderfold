@@ -28,6 +28,7 @@ import 'world/mechanism_simulation.dart';
 import 'mechanism_lesson.dart';
 import '../presentation/paper_palette.dart';
 import 'flame/level_game.dart';
+import 'campus/campus_appearance.dart';
 import 'input/keyboard_input_adapter.dart';
 import 'input/player_input_aggregator.dart';
 import 'input/touch_input_adapter.dart';
@@ -107,6 +108,7 @@ class LevelScreen extends StatefulWidget {
     this.sensorDevice,
     this.sensorClockUs,
   }) : documentV2 = null,
+       campusAppearance = null,
        runReplay = null,
        initialCheckpoint = null,
        onSaveCheckpoint = null;
@@ -115,6 +117,7 @@ class LevelScreen extends StatefulWidget {
     required LevelDocumentV2 document,
     String? title,
     this.runReplay,
+    this.campusAppearance,
     this.initialCheckpoint,
     this.onSaveCheckpoint,
     this.onCompleted,
@@ -129,6 +132,7 @@ class LevelScreen extends StatefulWidget {
   }) : document = null,
        documentV2 = document,
        title = title ?? document.title;
+  final CampusAppearance? campusAppearance;
   final LevelDocumentV1? document;
   final LevelDocumentV2? documentV2;
   final RunReplay? runReplay;
@@ -576,6 +580,7 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
             onEvents: _levelEvents,
           )
         : LevelGame.v2(
+            campusAppearance: widget.campusAppearance,
             document: v2,
             checkpoint: widget.initialCheckpoint,
             climbInputProvider: () => _climbIntent,
@@ -1164,6 +1169,9 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
                           left: 12,
                           right: 12,
                           child: LevelHud(
+                            textBackgroundColor: widget.campusAppearance == null
+                                ? null
+                                : const Color(0xf2fff3d7),
                             title: widget.title,
                             attempts: simulation.attempts,
                             paused: simulation.paused,
@@ -1485,7 +1493,11 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
     final ride = _game.simulation.riddenTransport;
     final view = ride ?? _stationView;
     if (view == null) return const SizedBox.shrink();
-    final lesson = MechanismLesson.forEntity(view.entity, world: world);
+    final lesson = MechanismLesson.forEntity(
+      view.entity,
+      world: world,
+      clockBridge: widget.campusAppearance?.clockBridge ?? false,
+    );
     final source = _sourceOf(view);
     final ready = _crossingReady(view);
     final eligible = _liveSensorTarget?.$1 == view.entity.id;

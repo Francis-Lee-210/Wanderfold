@@ -24,6 +24,7 @@ void paintPaperMechanisms(
   String? activeTargetId,
   Set<String> nearbyTargetIds = const {},
   Set<ComponentKind> excludedKinds = const {},
+  void Function(Canvas, MechanismView, Rect)? deviceBasePainter,
 }) {
   final fill = Paint();
   final stroke = Paint()
@@ -275,6 +276,7 @@ void paintPaperMechanisms(
         }
       }
     } else {
+      deviceBasePainter?.call(canvas, state, rect);
       paintPaperMechanismDevice(canvas, state, rect);
     }
   }

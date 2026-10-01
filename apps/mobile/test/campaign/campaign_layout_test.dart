@@ -19,7 +19,7 @@ import '../support/level_recovery.dart';
 import '../preferences/preferences_test.dart' show MemoryPreferencesStorage;
 import 'campaign_test.dart'
     show CampaignFileBundle, MemoryCampaignStorage, campaignRun;
-import 'campaign_widget_test.dart' show routeFrames;
+import 'campaign_widget_test.dart' show prepareCampaignRouteAssets, routeFrames;
 
 const _captureKey = ValueKey('campaign-capture');
 
@@ -44,6 +44,7 @@ Future<void> _capture(WidgetTester tester, String name, Size size) async {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late CampaignLibrary library;
+  setUp(prepareCampaignRouteAssets);
   setUpAll(() async {
     library = await CampaignLibrary.bundled(bundle: CampaignFileBundle());
     if (Platform.environment['SWAYBOUND_CAMPAIGN_CAPTURE'] == null) return;

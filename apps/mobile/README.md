@@ -118,6 +118,33 @@ uses named resources and cached pictures; maps and simulation remain independent
 of the skin. See the [editable art source and regeneration guide](../../art/paper-theatre/README.md)
 and its current production-candidate acceptance limits.
 
+## Chapters 1–4: Campus comic artwork
+
+The fifteen official tutorial stages select `CampusAppearance` at the campaign
+entry point. The existing simulation, collision geometry, animation states and
+mechanism painter drive the comic atlas. Chapter 5, public levels and device
+experiments keep their existing appearance. North Garden uses a clock face with
+12 meaning north; it still uses the same compass input and locking thresholds.
+
+The [production sources](../../art/campus-comic/production/README.md) preserve
+the original generated PNGs, prompts, references and crop/anchor measurements.
+Run `python3 scripts/campus-comic/build-art.py --check` from the repository root
+to verify the byte-preserving exports. Only assets needed by the current campus
+scene are decoded; the game owns and disposes them on exit.
+
+From the repository root, capture all fifteen actual entry screens with:
+
+```bash
+SWAYBOUND_FLUTTER_SDK=/path/to/flutter \
+SWAYBOUND_CAMPUS_ART_CAPTURE=../../art/campus-comic/production/review/p2 \
+bash scripts/flutter-tool.sh test --no-pub test/campaign/campus_art_test.dart
+```
+
+See the [review gallery](../../art/campus-comic/production/review/index.html) and
+[verification record](../../docs/evidence/2026-10-02-campus-comic-integration/README.md).
+Widget captures use simulated sensors; they do not certify real-phone sensor
+behaviour or frame performance.
+
 ## Chapter 5-1: Glowworm Cavern
 
 The official offline journey now includes `glowworm-cavern` after 4-4. It uses

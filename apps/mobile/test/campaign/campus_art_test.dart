@@ -1,0 +1,256 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flame/game.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:journalocracy_mobile/campaign/campaign_library.dart';
+import 'package:journalocracy_mobile/gameplay/campus/campus_appearance.dart';
+import 'package:journalocracy_mobile/gameplay/campus/campus_scene.dart';
+import 'package:journalocracy_mobile/gameplay/world/level_simulation.dart';
+import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
+import 'package:journalocracy_mobile/gameplay/flame/level_game.dart';
+import 'package:journalocracy_mobile/gameplay/glowworm/gouache_assets.dart';
+import 'package:journalocracy_mobile/gameplay/level_screen.dart';
+import 'package:journalocracy_mobile/gameplay/mechanism_lesson.dart';
+import 'package:journalocracy_mobile/presentation/paper_theme.dart';
+
+import '../sensors/sensor_session_test.dart' show FakeDevice;
+import '../support/game_audio.dart';
+import 'campaign_test.dart' show CampaignFileBundle;
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  final output = Platform.environment['SWAYBOUND_CAMPUS_ART_CAPTURE'];
+  late CampaignLibrary library;
+  setUpAll(() async {
+    library = await CampaignLibrary.bundled(bundle: CampaignFileBundle());
+    if (output != null) {
+      final sdk = Platform.environment['SWAYBOUND_FLUTTER_SDK']!;
+      for (final font in {
+        'Roboto': 'Roboto-Regular.ttf',
+        'MaterialIcons': 'MaterialIcons-Regular.otf',
+      }.entries) {
+        await (FontLoader(font.key)..addFont(
+              File('$sdk/bin/cache/artifacts/material_fonts/${font.value}')
+                  .readAsBytes()
+                  .then(ByteData.sublistView),
+            ))
+            .load();
+      }
+    }
+  });
+
+  Future<void> save(String name, ui.Image image) async {
+    if (output != null) {
+      final file = File('$output/$name');
+      await file.parent.create(recursive: true);
+      final bytes = (await image.toByteData(format: ui.ImageByteFormat.png))!;
+      await file.writeAsBytes(bytes.buffer.asUint8List());
+    }
+    image.dispose();
+  }
+
+  test(
+    'artwork is explicitly limited to the fifteen foundational story stages',
+    () {
+      expect(
+        CampusAppearance.stages.keys.toSet(),
+        library.story.where((s) => s.chapter <= 4).map((s) => s.id).toSet(),
+      );
+      for (final stage in library.levels.where(
+        (s) => s.chapter > 4 || s.laboratory,
+      )) {
+        expect(CampusAppearance.forStage(stage.id), isNull);
+      }
+      expect(CampusAppearance.forStage('a-public-copy'), isNull);
+      final bridge = library
+          .byId('north-garden')
+          .document
+          .entities
+          .firstWhere((e) => e.kind.name == 'compassBridge');
+      expect(MechanismLesson.forEntity(bridge).action, contains('Point north'));
+      expect(
+        MechanismLesson.forEntity(bridge, clockBridge: true).action,
+        contains('12'),
+      );
+      expect(
+        MechanismLesson.forEntity(bridge, clockBridge: true).effect,
+        contains('north'),
+      );
+    },
+  );
+
+  test(
+    'all character frames have transparent margins and valid sole anchors',
+    () async {
+      final assets = await GouacheAssets.load(
+        root: 'assets/art/campus-comic',
+        assetIds: {'student-locomotion-v1', 'student-actions-v1'},
+      );
+      addTearDown(assets.dispose);
+      final sprites = (assets.manifest['sprites'] as Map).entries
+          .where((e) => (e.key as String).startsWith('student-'))
+          .toList();
+      expect(sprites, hasLength(16));
+      final recorder = ui.PictureRecorder();
+      final canvas = ui.Canvas(recorder);
+      for (var i = 0; i < sprites.length; i++) {
+        final entry = sprites[i];
+        final rect = assets.source(entry.key as String);
+        final row = entry.value as Map;
+        final pixels = (await assets.images[row['asset']]!.toByteData())!;
+        final imageWidth = assets.images[row['asset']]!.width;
+        int alpha(int x, int y) => pixels.getUint8(
+          ((rect.top.toInt() + y) * imageWidth + rect.left.toInt() + x) * 4 + 3,
+        );
+        expect(alpha(0, 0), lessThan(8), reason: entry.key);
+        expect(
+          alpha(rect.width.toInt() - 1, rect.height.toInt() - 1),
+          lessThan(8),
+          reason: entry.key,
+        );
+        final cell = ui.Rect.fromLTWH(
+          (i % 8) * 192.0,
+          (i ~/ 8) * 256.0,
+          192,
+          256,
+        );
+        canvas.drawRect(
+          cell,
+          ui.Paint()
+            ..color = i.isEven
+                ? const Color(0xfffaf3e2)
+                : const Color(0xff172c3c),
+        );
+        assets.draw(canvas, entry.key as String, cell);
+      }
+      final picture = recorder.endRecording();
+      await save(
+        'character-alpha-contact.png',
+        await picture.toImage(1536, 512),
+      );
+      picture.dispose();
+    },
+  );
+
+  test(
+    'first tutorial renders every core object without a canvas exception',
+    () async {
+      final stage = library.byId('firstlight-quay');
+      final appearance = CampusAppearance.forStage(stage.id)!;
+      final assets = await GouacheAssets.load(
+        root: 'assets/art/campus-comic',
+        assetIds: appearance.assetIds,
+      );
+      final sim = LevelSimulation.fromV2(stage.document);
+      for (var i = 0; i < 120; i++) {
+        sim.step(PlayerInputFrame.idle);
+      }
+      final scene = CampusScene(
+        document: stage.document,
+        simulation: sim,
+        appearance: appearance,
+        assets: assets,
+        visibleBounds: () => const Rect.fromLTWH(0, 256, 934, 432),
+      );
+      final recorder = ui.PictureRecorder();
+      final canvas = ui.Canvas(recorder)..translate(0, -256);
+      scene.update(1 / 60);
+      scene.update(.1);
+      scene.update(.1);
+      scene.render(canvas);
+      final picture = recorder.endRecording();
+      await save(
+        'firstlight-direct-render.png',
+        await picture.toImage(934, 432),
+      );
+      picture.dispose();
+      scene.atlas.dispose();
+      assets.dispose();
+    },
+  );
+
+  testWidgets(
+    'fifteen official entry screens load comic art without changing maps or input lifecycle',
+    (tester) async {
+      tester.view.physicalSize = const Size(844, 390);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      const key = ValueKey('campus-production-capture');
+      final snapshots = <Map<String, Object?>>[];
+      for (final stage in library.story.where((s) => s.chapter <= 4)) {
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: paperTheme().copyWith(
+              textTheme: paperTheme().textTheme.apply(fontFamily: 'Roboto'),
+            ),
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(context).copyWith(
+                padding: const EdgeInsets.fromLTRB(47, 0, 47, 21),
+                viewPadding: const EdgeInsets.fromLTRB(47, 0, 47, 21),
+              ),
+              child: RepaintBoundary(key: key, child: child!),
+            ),
+            home: LevelScreen.v2(
+              document: stage.document,
+              campusAppearance: CampusAppearance.forStage(stage.id),
+              title: stage.title,
+              instructions: stage.briefing,
+              audio: AudioProbe(),
+              sensorDevice: FakeDevice.new,
+            ),
+          ),
+        );
+        await tester.pump();
+        final game = tester
+            .widget<GameWidget<LevelGame>>(find.byType(GameWidget<LevelGame>))
+            .game!;
+        for (var attempt = 0; !game.isLoaded && attempt < 100; attempt++) {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 30)),
+          );
+          await tester.pump(const Duration(milliseconds: 16));
+        }
+        for (var i = 0; i < 60; i++) {
+          await tester.pump(const Duration(milliseconds: 16));
+        }
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 100)),
+        );
+        await tester.pump(const Duration(milliseconds: 16));
+        expect(game.isLoaded, isTrue, reason: stage.id);
+        expect(game.contentHash, stage.contentHash);
+        expect(game.simulation.deaths, 0, reason: stage.id);
+        expect(tester.takeException(), isNull, reason: stage.id);
+        if (output != null) {
+          final boundary = tester.renderObject<RenderRepaintBoundary>(
+            find.byKey(key),
+          );
+          await tester.runAsync(
+            () async =>
+                save('screens/${stage.id}.png', await boundary.toImage()),
+          );
+        }
+        snapshots.add({
+          'stage': stage.id,
+          'contentHash': stage.contentHash,
+          'art': game.campusAppearance!.backdrop,
+          'playerX': game.simulation.player.x,
+          'playerY': game.simulation.player.y,
+          'phase': game.simulation.phase.name,
+        });
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+      }
+      if (output != null) {
+        File('$output/stages.json').writeAsStringSync(
+          '${const JsonEncoder.withIndent('  ').convert(snapshots)}\n',
+        );
+      }
+    },
+  );
+}
