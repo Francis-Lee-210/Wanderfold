@@ -1,0 +1,14 @@
+Use case: precise-object-edit / identity-preserve.
+Edit target: the supplied C01-A v1 SWAYBOUND student character sheet. Preserve its 1536x1024 landscape composition and the exact same character identity and comic rendering.
+User request: keep this preferred hood-up design, replace the current shoes with a debranded high-top basketball sneaker design inspired by the Air Jordan 1 silhouette worn by Miles in Spider-Man: Across the Spider-Verse, recoloured to suit the existing outfit.
+
+CHANGE ONLY:
+1. Replace the footwear consistently in ALL visible character views: the three main front/profile/back figures, the three small idle/walk/jump previews, and any visible footwear in the small bottom-right traveller illustration. Each pose wears the same pair, in correct perspective.
+2. Use the recognisable AJ1-style HIGH-TOP construction: slim retro basketball cupsole rather than a chunky running sole; rounded perforated toe box; layered stitched toe guard and eyestay; tall padded ankle collar with ankle overlay panels; high lace throat and tongue. Keep the shoes proportionate to the existing feet, not oversized, with grounded soles and natural foot angles. A tiny local adjustment where trouser hems overlap the higher collar is allowed; do not change leg length, poses or clothing.
+3. Coordinated colour blocking: warm cream leather toe box and broad clean quarter panels, deep muted teal toe/eyestay/heel overlays matching the jacket, restrained burnt rust-orange ankle-collar and heel accent echoing the backpack, cream laces and warm off-white flat midsole with dark charcoal-teal outsole. The silhouette should read as a retro high-top at a glance, with the cream/teal as the dominant pair rather than bright red.
+4. Completely blank and unbranded shoe sides, tongue labels, collar and heel: NO Nike Swoosh (not even a ghosted, cutout, embossed, stitch-outline or substitute hook), NO Jumpman, NO Wings logo, NO NIKE, AIR, JORDAN, AJ1 lettering, NO N logo from the old shoes, NO Spider-Man logo. Keep broad side panels uninterrupted except functional straight panel seams; do not replace the Swoosh with a similarly sweeping decorative symbol.
+5. Change only the small version text under the main title from "CANDIDATE v1" to "CANDIDATE v2".
+
+STRICT INVARIANTS:
+Keep the exact face, hair, expressions, cream hood, teal jacket, rust backpack, charcoal trousers, hands, pose, body proportions, figure locations, all portrait insets, architecture vignette, paper background, captions except the version number, lighting, print textures, colour registration effects, and layout. Do not add any shoe closeup, extra panel, title, character, logo or accessory. Keep every original text block in place. Do not repaint the sheet or redesign the student. The bottom-right traveller remains the same small gouache study, only its visible footwear follows this update.
+Output one revised character sheet, not a before/after collage.

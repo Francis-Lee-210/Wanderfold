@@ -1,6 +1,6 @@
 # Swaybound 第 1–4 章校园漫画美术重制指南 / Campus Comic Art Remake Guide
 
-编写日期：2026-10-01。状态：**后续制作指南；尚未生成概念图、制作资产或修改游戏。**
+编写日期：2026-10-01。状态：**概念方向已确认，正式资产与代表关卡接入正在实施；尚未完成验收。**
 
 **2026-10-02 scope amendment:** The user now intends to remove camera
 colour-matching teaching from Chapters 1–4 and keep these chapters focused on
@@ -15,10 +15,30 @@ not implicitly removed by the colour decision.
 The [P0 baseline](evidence/2026-10-02-campus-comic-baseline/README.md) preserves
 the current maps, hashes, teaching text, renderer images and synthetic save
 fixtures. The user waived real-phone save backup on 2026-10-02; it is not a P0
-requirement or blocker. Physical-device acceptance remains a later stage. Concept selection,
-bulk artwork, scenic 5-3/5-4 work and the three excluded CG sequences have not
-started. The existing [scenic guide](SWAYBOUND_CHAPTER_5_LEVEL_3_SCENIC_JOURNEY_GUIDE.md)
-continues to hold the separate future Chapter 5 plan.
+requirement or blocker. Physical-device acceptance remains a later stage. The
+[P1 concept batch](../art/campus-comic/p1/README.md) is now available for selection.
+The approved production direction is **C01-A v4** (v2 face/hair and v3 slim,
+unbranded high-top shoes), **K05 v2 character scale**, and **K03 v1 halftone
+silhouette shadow**. The ClockTower bridge receives a clock face with the hand
+pointing to **12 (north)**; compass input, tolerances and locking remain unchanged.
+The [selection record](../art/campus-comic/p1/selections/2026-10-02-production-direction.md)
+is authoritative for this batch. The user approved an asset-led implementation
+with limited presentation adaptation and reuse of existing gameplay code,
+inspired by the urban universe of *Spider-Man: Across the Spider-Verse*.
+
+The colour-removal implementation retains stage IDs and ordering by default:
+3-3 becomes a basic traversal review; 4-1 retains its lift; 4-4 retains lift,
+prism and rhythm. Only colour devices, their channels and dependent gates/links
+are removed. Any changed hashes invalidate only affected resumable checkpoints
+through the existing compatibility path; cleared-stage records remain keyed by ID.
+Camera luminance remains in 3-4. The separate
+[scenic guide](SWAYBOUND_CHAPTER_5_LEVEL_3_SCENIC_JOURNEY_GUIDE.md), Chapter 5
+renumbering, and all three standalone CG sequences remain outside this delivery.
+
+The user authorises local commits at completed, validated and independently
+reversible milestones as needed, with no fixed two-commit limit. No push, PR or
+merge is authorised. Production artwork and code are still under verification;
+this status does not claim physical-device acceptance.
 
 本指南把现有前四章教学关卡重新表现为一位 University of Auckland 学生行走于校园和 Auckland City 的美式漫画世界。范围是可玩关卡的美术、角色动作、环境表现与必要的接入工作。第五章保持水粉绘本风格；新增风景关和编号安排见[新 5-3 指南](SWAYBOUND_CHAPTER_5_LEVEL_3_SCENIC_JOURNEY_GUIDE.md)。
 
@@ -63,7 +83,7 @@ continues to hold the separate future Chapter 5 plan.
 | 1-2 `sway-channel` | 登上 ferry、校准、左右倾斜、停靠 | Auckland 滨水教学段；小型观景摆渡平台，明确两岸和系泊结构 | 控制区随船移动；必须登船才能驾驶的原规则不变。 |
 | 1-3 `windridge-walk` | tiltElevator、前后倾斜、高处跳跃 | Hiwa 外观背景＋虚构外侧升降平台与连廊 | 电梯轨道/支撑落地；不能把虚构装置说成 Hiwa 真实设施；平台、坑缘完整可见。 |
 | 1-4 `prism-crossing` | foldingBridge 下放、保持并锁定 | 校园水景上的有铰链步行桥；木/金属漫画材质 | 未锁定不能站立，锁定后水平；画出转轴、锁扣和对岸接点。 |
-| 2-1 `north-garden` | compassBridge 指北、保持方向 | 白钟楼庭院的校园导向装置和桥 | 保留 N/S/E/W、目标弧与保持进度；不能把绝对方位画成普通左右按钮。 |
+| 2-1 `north-garden` | compassBridge 指北、保持方向 | 白钟楼庭院的校园导向装置和桥 | 按用户最新决定改为 12/3/6/9 钟面，12 点对应北向；保留目标弧、保持进度和真实方位输入。 |
 | 2-2 `prism-observatory` | 相对旋转、镜面瞄准、prismBridge | 玻璃教学楼的光学展示廊 | 光源→镜面→接收器路径清晰；不是 compass；光桥未成形时无假实体。 |
 | 2-3 `chime-relay` | echoBellows、麦克风校准与持续声音 | 学生声音工作间的风箱/声学装置 | 按实际 briefing 的柔和持续声音表现，不能被旧 summary 中“brief sound”误导成拍手脉冲。 |
 | 3-1 `echo-workshop` | 两个 rhythmLock 节奏站 | 校园排练室和展台；两组独立节拍灯 | 两拍、三拍顺序可见；环境声不充当玩家输入。 |
@@ -130,7 +150,7 @@ uoa-clocktower.jpeg
 
 ## 5. 主角与动作
 
-主角已明确是 UoA 学生；性别、脸型、发型与具体服装尚未选定。延续 5-2 的比较方式，先出 **C01-A / C01-B 两套可比较的校园形象**，不要直接把任意真人学生定为主角。
+主角已选定 **C01-A v4**：采用 v2 面部/发型与 v3 修长、无明显品牌标识的高帮鞋。以下 A/B 方案保留为选型历史，不再作为待选事项。
 
 | 方案 | 探索方向 | 两套共同要求 |
 | --- | --- | --- |
@@ -176,11 +196,11 @@ uoa-clocktower.jpeg
 | K05 | Auckland 黄昏剪影和 Sky Tower | 与地面层分离，都市气质且不抢操作信息。 |
 | T01/M01 | 地形、桥、升降台、声音与颜色装置、检查点状态板 | 实际功能与视觉暗示一致。 |
 
-先交付 C01、K01、K03、K05 供用户选择，再补完剩余图板。所有图注明 candidate / selected / superseded；选择记录明确到 ID 和版本。没有选图，不开始整章批量生成。此处是后续制作流程，不代表本次已请求生成。
+先交付 C01、K01、K03、K05 供用户选择，再补完剩余图板。所有图注明 candidate / selected / superseded；选择记录明确到 ID 和版本。没有选图，不开始整章批量生成。首批候选已存入 [P1](../art/campus-comic/p1/README.md)；用户选择 C01-A v2 的面部与发型、v3 的修长鞋型，已合并为获选 v4；正式角色比例采用 K05 v2，边缘网点采用 K03 v1。
 
 ### 7.2 正式资产包
 
-建议新包路径 `art/campus-comic/`，分 `references/`、`p1/`、`production/`；这是拟建结构，本轮只保存指南和已收到的参考照片。源图不混进构建输出。
+新包路径为 `art/campus-comic/`；当前 `p1/` 保存候选图、确切提示词、来源记录和选型画廊。已收到的实拍继续保存在 `docs/assets/future-chapters-references/`；`production/` 正在保存正式母版、提示词、测量与接入检查。源图不混进构建输出。
 
 - 一套主角母版与完整动作 atlas；不同天气可有少量服装变体，共用锚点规范。
 - 四章远/中/前景组合；Hiwa、白钟楼、Sky Tower 独立地标板，不以重复背景 tile 代替。
@@ -235,7 +255,7 @@ uoa-clocktower.jpeg
 
 ## 11. 验证与验收
 
-本轮仅写指南，不宣称以下检查已执行。实现期间按 [Mobile README](../apps/mobile/README.md) 和根命令执行；从仓库根目录选择符合版本的 SDK：
+以下为实施验收清单；仅以随后记录的实际命令、输出与审图证据确认完成。实现期间按 [Mobile README](../apps/mobile/README.md) 和根命令执行；从仓库根目录选择符合版本的 SDK：
 
 ```bash
 SWAYBOUND_FLUTTER_SDK=/path/to/flutter bash scripts/flutter-tool.sh analyze
@@ -259,4 +279,4 @@ git diff --check
 
 ## 12. 尚待选型的事项
 
-待选的是学生 A/B、Hiwa 母版、章节配色细节与具体装置外观，不是“是否保留教学机制”。文档中的章名与场景分配是可执行提案，尚未修改 campaign。后续用户照片和选图决定高于本指南的未确认设计项；变更时保留被替换版本与原因。
+学生方案已确认，Hiwa 与装置正式母版正在制作和检查。摄像头颜色识别移除以本指南顶部的最新范围为准。文档中的章名与场景分配是可执行提案，尚未修改 campaign。后续用户照片和选图决定高于本指南的未确认设计项；变更时保留被替换版本与原因。
