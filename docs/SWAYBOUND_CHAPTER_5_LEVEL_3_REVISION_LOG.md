@@ -296,3 +296,30 @@ Milestone I rollback point: **`cf271f1`**. Delivery completed on 2026-10-01:
 - `xcrun devicectl --timeout 45 device process launch --device <paired-iPhone> --terminate-existing nz.ac.auckland.cs734.swaybound`: PASS.
 
 Installation and application launch are verified. The user's real phone playthrough remains the acceptance check for plate visibility, checkpoint spacing and rockfall feel. No browser access retry, push, PR or merge.
+
+## Milestone J: R46–R50 supported cellars, persistent thanks and the glide home
+
+- Extended the orchard from 124 to 130 cells. Each exit cellar gains three cells of supporting ground, including a soil margin beyond its full 120-unit painted footprint. Ditches, later refuges, cart route and checkpoints move together; delivery spans/periods and the accepted checkpoint separation remain.
+- Extended the rescue from 176 to 180 cells. The last flame now uses a vertical 32-by-64 region instead of the former flattened 64-by-32 region. The landing shelf moves right by one cell and down by one cell; a clear cell separates fire and shelf, with 256 units from the shelf end to the bridge activation. Ordinary player jumps and the companions' adjusted arc clear the entire damaging flame. The warning, finite burn, ground-only animal fear and reverse-bridge rules are reused.
+- Added a shared thank-you endpoint calculation. Scene completion or a legal skip writes those endpoints into the companions' actual state and stops subsequent following. The existing scenic checkpoint mark restores the same arrangement after continuation, respawn or Return to rest. No new save codec.
+- Extended the return from 48 to 64 cells. One broad thermal reuses `CloakGlide` and the fine upward particle painter. The lower bed has five existing flame vents and five groups of three standard `spikeUp` entities. Continuous Jump hold clears the full bed and lands close to the portal; releasing over the spikes causes a real death and resumes at the launch-bank lamp.
+- Generated original `obsidian-portal-v1` and `volcanic-spikes-v1` with the built-in `image_gen.imagegen`, using the existing volcanic props and landscape as references. Both unmodified PNGs, exact prompts, alpha/crop measurements and reference hashes are preserved. The square carved portal follows the actual goal position and retains its source aspect ratio. Current pack: **45 preserved masters; 28 native masters / 113 sprites; 7 Web masters / 38 sprites**. Existing village and feast round doors remain.
+- Updated the guide, approved feedback and review gallery. Regenerated map/stage/campaign hashes; old 5-3 snapshots use the existing content-mismatch restart flow. No changes to 5-1/5-2 maps, shared movement tuning, dependencies or public authoring capabilities.
+
+Checks on 2026-10-01, from repository root:
+
+| Exact command | Result |
+| --- | --- |
+| `python3 scripts/round-door/measure-art.py` | PASS: 45 unchanged source masters and prompt/reference hashes; metadata only. |
+| `node scripts/round-door/build-art.mjs` | PASS: 28/113 native masters/sprites; 7/38 generic Web masters/sprites. |
+| `node scripts/round-door/build-level.mjs` | PASS: seven official regions, stage/campaign hashes; workshop examples unchanged. |
+| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-j-review ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-j-review bash scripts/flutter-tool.sh test --no-pub test/round_door --reporter expanded` | PASS: 59 focused tests and 60 painter captures. |
+| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub --reporter expanded` | PASS: 937 tests, 1 existing skip, including older chapter regressions. |
+| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-j-review bash scripts/flutter-tool.sh test --no-pub test/round_door/scene_capture_test.dart --reporter expanded` | PASS: final capture-only refinement selects a real visible active vent during the flight, without setting its state; all 60 frames refreshed. |
+| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze` | PASS: no issues, rerun after the final capture-only edit. |
+| `PATH=/Users/rione1/.nvm/versions/node/v24.20.0/bin:$PATH SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run check` | PASS: generated consistency checks, lint, typecheck, Web 216 / API 8 / contracts 51 tests, production builds and compiled Dart desktop runtime. |
+| `git diff --check` | PASS. |
+
+Initial checks caught an over-strict exact-pixel landing assertion (shared ground support allows a 0.5-unit probe) and a contracts fixture still expecting the old 176-cell rescue map. Both were corrected before the passing runs. The map generator also initially used an unsupported generic spike identifier; the final content uses the existing version-2 `spikeUp` component with its standard one-cell geometry. The normal-input complete journey, pursuit hesitation, three return-flight arrival phases, full companion fire-clearance arc, dangerous early release/retry, cellar support margins and completed/skipped/restored thank-you positions all pass. Painter inspection confirms the complete fire, grounded cellars, stable NPC endpoints, active lower vents, visible spike beds and grounded square portal.
+
+Implementation is local to `feat/66-hobbiton-mordor-journey-stage-5-3`. No push, PR or merge. Phone feel and artwork acceptance remain the user's physical playtest; captures and synthetic input do not establish them. Preview and device delivery are recorded below when completed.

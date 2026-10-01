@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:journalocracy_mobile/gameplay/input/world_input_frame.dart';
 import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
+import 'package:journalocracy_mobile/gameplay/world/flame_mechanics.dart';
 import 'package:journalocracy_mobile/levels/component_catalogue.dart';
 
 import 'dart:ui' as ui;
@@ -41,6 +42,8 @@ void main() {
         ('village', 3, 'delivery-refuges'),
         ('village', 4, 'orchard-checkpoint-spacing'),
         ('village', 5, 'delivery-checkpoint-spacing'),
+        ('village', 6, 'orchard-cellar-ground'),
+        ('village', 7, 'delivery-cellar-ground'),
         ('threshold', null, 'start-no-cloak'),
         ('threshold', 20, 'round-door-endpoint'),
         ('threshold', 9.5, 'cloak-magic'),
@@ -71,7 +74,13 @@ void main() {
         ('companions', 7, 'fire-shelf-active'),
         ('companions', 8, 'thanks-walk-left'),
         ('companions', 9, 'thanks-walk-right'),
+        ('companions', 10, 'thanks-endpoints'),
+        ('companions', 11, 'thanks-restored'),
         ('return', null, 'return'),
+        ('return', 1, 'return-lift'),
+        ('return', 2, 'return-glide'),
+        ('return', 3, 'return-portal'),
+        ('return', 4, 'return-glide-fire'),
         ('feast', 8, 'feast-serving'),
         ('feast', 13, 'feast-toast'),
         ('feast', 24, 'brush-magic'),
@@ -88,7 +97,7 @@ void main() {
         ('feast', 35, 'brush-jump'),
         ('feast', 36, 'brush-fall'),
       ]) {
-        final r = RoundDoorRun(
+        var r = RoundDoorRun(
           stage,
         )..inspectSection(stage.sections.indexWhere((s) => s.zone == frame.$1));
         // Exercise the actual per-region asset set, not an all-assets fixture
@@ -125,7 +134,7 @@ void main() {
                   r.rescue!.fireStarted &&
                   r.player.grounded &&
                   r.player.x > r.rescue!.course.fireShelf.left + 60 &&
-                  r.player.y + 14 < 420,
+                  r.player.y + 14 <= r.rescue!.course.fireShelf.top,
             );
             if (frame.$2 == 7) {
               for (var i = 0; i < 150; i++) {
@@ -142,6 +151,12 @@ void main() {
                 feet: 480,
               );
               r.facing = frame.$2 == 8 ? 1 : -1;
+            }
+            if (frame.$2 == 10 || frame.$2 == 11) {
+              drive(r, stopWhen: (r) => r.sceneDone);
+              if (frame.$2 == 11) {
+                r = RoundDoorRun(stage)..restore(r.snapshot()!);
+              }
             }
           }
         }
@@ -162,21 +177,48 @@ void main() {
           }
           if (frame.$2 == 2 || frame.$2 == 3) {
             r.world.placeAtSafeSupport(
-              x: frame.$2 == 2 ? 1386 : 2612,
+              x: frame.$2 == 2 ? 1386 : 2708,
               feet: 416,
             );
             r.encounters.ticks = frame.$2 == 2 ? 639 : 694;
           } else if (frame.$2 == 4 || frame.$2 == 5) {
             r.world.placeAtSafeSupport(
-              x: frame.$2 == 4 ? 912 : 2064,
+              x: frame.$2 == 4 ? 912 : 2160,
               feet: 480,
             );
             r.world.step(PlayerInputFrame.idle);
             r.world.placeAtSafeSupport(
-              x: frame.$2 == 4 ? 1040 : 2190,
+              x: frame.$2 == 4 ? 1040 : 2286,
               feet: 480,
             );
+          } else if (frame.$2 == 6 || frame.$2 == 7) {
+            final route = r.section.course.deliveries[frame.$2 == 6 ? 0 : 1];
+            r.world.placeAtSafeSupport(x: route.right + 24, feet: 480);
           }
+        } else if (frame.$1 == 'return' && frame.$2 != null) {
+          r.setPaused(false);
+          if (frame.$2 == 4) {
+            for (var i = 0; i < 360; i++) {
+              r.step(PlayerInputFrame.idle, WorldInputFrame.empty);
+            }
+          }
+          drive(
+            r,
+            stopWhen: (r) => switch (frame.$2) {
+              1 => r.glide.active && r.glide.inThermal && r.player.x > 860,
+              2 => r.glide.active && !r.glide.inThermal && r.player.x > 1290,
+              4 =>
+                r.glide.active &&
+                    !r.glide.inThermal &&
+                    r.player.x > 1200 &&
+                    r.world.flames!.views.any(
+                      (v) =>
+                          v.phase == FlamePhase.active &&
+                          (v.bounds.left - r.player.x).abs() < 350,
+                    ),
+              _ => r.player.grounded && r.player.x > 1750,
+            },
+          );
         } else if (frame.$1 == 'ash' && frame.$2 != null && frame.$2! >= 10) {
           r.setPaused(false);
           if (frame.$2! < 12) {

@@ -941,5 +941,41 @@
       2,
       1
     ]
+  },
+  {
+    "id": "obsidian-portal-v1",
+    "file": "obsidian-portal-v1.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-f29f9e43-232f-4d96-b5c0-88f0e3a4b684.png",
+    "prompt": "prompts/obsidian-portal-v1.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/volcanic-props-v2.png",
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/mordor-distance-v1.png"
+    ],
+    "transparent_background": true,
+    "status": "current",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "volcanic-spikes-v1",
+    "file": "volcanic-spikes-v1.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-573133cc-8915-4d41-9a5c-06545f3fad72.png",
+    "prompt": "prompts/volcanic-spikes-v1.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/volcanic-props-v2.png",
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/mordor-distance-v1.png"
+    ],
+    "transparent_background": true,
+    "status": "current",
+    "grid": [
+      1,
+      1
+    ]
   }
 ]

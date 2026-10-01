@@ -157,6 +157,18 @@
       "width": 1536,
       "height": 1024,
       "sha256": "203b7f0cea931b26d46152b483003aeb9810cb08ada1714625b29917337b64ec"
+    },
+    "obsidian-portal-v1": {
+      "file": "obsidian-portal-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "5455f23c5af2c2fddd738ff5bb03e5b6fcbfd90a020a10024fdc806c8a3e2b70"
+    },
+    "volcanic-spikes-v1": {
+      "file": "volcanic-spikes-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "504e6df02a137d0d8fe777335c51ec0823c6d13e16b34e09a5af2d6edca3c83b"
     }
   },
   "sprites": {
@@ -1121,6 +1133,24 @@
         127,
         1820,
         553
+      ]
+    },
+    "obsidian-portal": {
+      "asset": "obsidian-portal-v1",
+      "rect": [
+        63,
+        120,
+        1129,
+        1021
+      ]
+    },
+    "volcanic-spikes": {
+      "asset": "volcanic-spikes-v1",
+      "rect": [
+        237,
+        137,
+        1081,
+        755
       ]
     },
     "chair": {

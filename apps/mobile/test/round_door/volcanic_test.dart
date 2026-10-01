@@ -14,6 +14,75 @@ import 'package:journalocracy_mobile/gameplay/alpine/alpine_mechanics.dart';
 import 'route_test.dart' show loadStage, zoneIndex, drive;
 
 void main() {
+  test('return flight clears every lower hazard and lands beside the portal across vent phases', () async {
+    final stage = await loadStage();
+    for (final delay in [0, 250, 720]) {
+      final r = RoundDoorRun(stage)
+        ..inspectSection(zoneIndex(stage, 'return'))
+        ..setPaused(false);
+      final thermal = r.section.course.thermals.single;
+      final crossed = <int>{};
+      final hazards = [
+        ...r.world.geometry.hazards,
+        ...r.world.flames!.views.map((v) => v.bounds),
+      ];
+      expect(r.world.flames!.views, hasLength(5));
+      expect(r.world.geometry.hazards, hasLength(15));
+      for (var i = 0; i < delay; i++) {
+        r.step(PlayerInputFrame.idle, WorldInputFrame.empty);
+      }
+      var lifted = false, glided = false;
+      drive(
+        r,
+        stopWhen: (r) => r.player.grounded && r.player.x > thermal.right,
+        onStep: (r) {
+          lifted |= r.glide.active && r.glide.inThermal;
+          glided |= r.glide.active && !r.glide.inThermal;
+          for (var i = 0; i < hazards.length; i++) {
+            final b = hazards[i];
+            if (r.player.x >= b.left && r.player.x <= b.right) {
+              crossed.add(i);
+              expect(r.player.y + 14, lessThan(b.top - 8));
+              expect(r.glide.active, true);
+            }
+          }
+        },
+      );
+      expect(lifted && glided, true);
+      expect(crossed, hasLength(hazards.length));
+      final goal = r.world.geometry.goal;
+      expect(
+        (goal.left + goal.right) / 2 - r.player.x,
+        inInclusiveRange(40, 180),
+      );
+      expect(
+        r.player.y + 14,
+        closeTo(480, r.world.tuning.supportProbeDistance),
+      );
+      expect(r.glide.active, false);
+      expect(r.deaths, 0);
+    }
+  });
+  test('releasing the return glide falls into real spikes and retries at the launch bank', () async {
+    final stage = await loadStage();
+    final r = RoundDoorRun(stage)
+      ..inspectSection(zoneIndex(stage, 'return'))
+      ..setPaused(false);
+    drive(r, stopWhen: (r) => r.player.x >= 1300);
+    expect(r.glide.active, true);
+    for (var i = 0; i < 600 && r.deaths == 0; i++) {
+      r.step(PlayerInputFrame.idle, WorldInputFrame.empty);
+    }
+    expect(r.deaths, 1);
+    for (var i = 0; i < 120; i++) {
+      r.step(PlayerInputFrame.idle, WorldInputFrame.empty);
+    }
+    expect(r.player.x, 464);
+    expect(r.player.grounded, true);
+    expect(r.glide.active, false);
+    drive(r, stopWhen: (r) => r.section.zone == 'feast');
+  });
+
   test('hold Jump rides the thermal across a gap too wide for an ordinary jump', () async {
     final stage = await loadStage();
     final r = RoundDoorRun(stage)

@@ -62,6 +62,8 @@ rect('door-open','portal-feast-v1',[510,0,455,505]);
 ink('table','feast-table-v3',0);
 ['walk-0','walk-1','walk-2','walk-3','jump','fall'].forEach((pose,i)=>cell(`hero-brush-${pose}`,'hero-brush-motion-v1',i));
 ink('threshold-mound','threshold-mound-v1',0);
+ink('obsidian-portal','obsidian-portal-v1',0);
+ink('volcanic-spikes','volcanic-spikes-v1',0);
 rect('chair','portal-feast-v1',[118,574,300,397]);
 rect('lanterns','portal-feast-v1',[570,517,363,470]);
 rect('host-serve','portal-feast-v1',[1000,551,255,432]);

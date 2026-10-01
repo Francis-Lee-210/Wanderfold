@@ -7,8 +7,8 @@ const region = () => JSON.parse(readFileSync(new URL('../../../apps/mobile/asset
 
 test('long round-door regions require their explicit official entry point', () => {
   const data = region();
-  assert.equal(data.dimensions.width, 176);
-  assert.equal(parseOfficialRoundDoorRegion(data).dimensions.width, 176);
+  assert.equal(data.dimensions.width, 180);
+  assert.equal(parseOfficialRoundDoorRegion(data).dimensions.width, 180);
   assert.equal(V2_LIMITS.maxWidth, 128);
   assert.throws(() => parseLevelV2(data));
   assert.throws(() => parseOfficialGlowwormRegion(data));

@@ -32,6 +32,20 @@ class RoundDoorRescue {
   final List<RescueFriend> friends;
   final Set<int> usedEchoes = {};
   bool fireStarted = false, closing = false, closed = false;
+  bool _thanksDone = false;
+  double thanksX(int index) => course.farCheckpoint + 103 + index * 58;
+
+  /// The scene and resumed gameplay share the same final actor positions.
+  void finishThanks() {
+    _thanksDone = true;
+    for (var i = 0; i < friends.length; i++) {
+      friends[i]
+        ..x = thanksX(i)
+        ..feet = 480
+        ..walking = false;
+    }
+  }
+
   double entryReleaseSeconds = 0;
   final _soundPulse = SoundPulseTrigger();
   int _missingTiltTicks = 0;
@@ -78,7 +92,8 @@ class RoundDoorRescue {
     return true;
   }
 
-  void restoreAtCheckpoint(LevelSimulation w) {
+  void restoreAtCheckpoint(LevelSimulation w, {bool thanksDone = false}) {
+    _thanksDone = false;
     final m = w.mechanisms!, x = w.player.x;
     usedEchoes.clear();
     closing = false;
@@ -123,6 +138,7 @@ class RoundDoorRescue {
     }
     m.setGateOpen(course.entryGate, m.view(course.coopBridge).active);
     m.setGateOpen(course.exitGate, closed);
+    if (thanksDone) finishThanks();
   }
 
   /// Companions use the upper fire shelf; the cave animal stays on the floor.
@@ -130,11 +146,13 @@ class RoundDoorRescue {
     final shelf = course.fireShelf;
     if (x >= shelf.left - 120 && x <= shelf.right + 64) {
       if (x < shelf.left) {
-        return 480 - 64 * math.sin((x - shelf.left + 120) / 120 * math.pi / 2);
+        final u = (x - shelf.left + 120) / 120;
+        return 480 + (shelf.top - 480) * u - 64 * math.sin(u * math.pi);
       }
       if (x <= shelf.right) return shelf.top;
       return shelf.top +
-          64 * (1 - math.cos((x - shelf.right) / 64 * math.pi / 2));
+          (480 - shelf.top) *
+              (1 - math.cos((x - shelf.right) / 64 * math.pi / 2));
     }
     return pursuit.routeFeet(x);
   }
@@ -151,6 +169,7 @@ class RoundDoorRescue {
       fireStarted = true;
     }
     for (var i = 0; i < friends.length; i++) {
+      if (_thanksDone) break;
       final f = friends[i];
       var target = !coop.active
           ? course.plates[i]

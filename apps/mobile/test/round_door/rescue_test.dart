@@ -32,6 +32,51 @@ void tilt(RoundDoorRun r, int value, int count, {int? tick}) {
 }
 
 void main() {
+  for (final skip in [false, true]) {
+    test(
+      'thanks endpoints persist after ${skip ? 'skip' : 'completion'}, pause and restore',
+      () async {
+        final r = await rescueRun();
+        drive(r, stopWhen: (r) => r.cinematic);
+        if (skip) {
+          for (var i = 0; i < 361; i++) {
+            r.step(PlayerInputFrame.idle, WorldInputFrame.empty);
+          }
+          r.skipScene();
+        } else {
+          drive(r, stopWhen: (r) => r.sceneDone);
+        }
+        void atEndpoints(RoundDoorRun run) {
+          expect(run.sceneDone, true);
+          for (var i = 0; i < 2; i++) {
+            final f = run.rescue!.friends[i];
+            expect(f.x, run.rescue!.thanksX(i));
+            expect(f.feet, 480);
+            expect(f.walking, false);
+          }
+        }
+
+        atEndpoints(r);
+        for (var i = 0; i < 240; i++) {
+          r.step(PlayerInputFrame.idle, WorldInputFrame.empty);
+        }
+        atEndpoints(r);
+        r.setPaused(true);
+        r.setPaused(false);
+        atEndpoints(r);
+        final restored = RoundDoorRun(r.stage)..restore(r.snapshot()!);
+        atEndpoints(restored);
+        restored.setPaused(false);
+        for (var i = 0; i < 240; i++) {
+          restored.step(PlayerInputFrame.idle, WorldInputFrame.empty);
+        }
+        atEndpoints(restored);
+        restored.returnToRest();
+        atEndpoints(restored);
+      },
+    );
+  }
+
   test(
     'counterweights require both friends; finite echo path never teleports',
     () async {
@@ -99,14 +144,31 @@ void main() {
       expect(r.pursuit.x, inInclusiveRange(vent.x * 32 - 90, vent.x * 32 - 38));
       expect(fire.view(vent).phase, FlamePhase.active);
       expect(fire.hits(fire.view(vent).bounds), true);
-      expect(s.friendFeet(s.course.fireShelf.left + 40), 416);
+      for (
+        var x = fire.view(vent).bounds.left - 10;
+        x <= fire.view(vent).bounds.right + 10;
+        x++
+      ) {
+        final feet = s.friendFeet(x);
+        expect(
+          fire.hits(
+            Aabb(left: x - 10, right: x + 10, top: feet - 28, bottom: feet),
+          ),
+          false,
+          reason: 'companion must clear the complete flame at x=$x',
+        );
+      }
+      expect(
+        s.friendFeet(s.course.fireShelf.left + 40),
+        s.course.fireShelf.top,
+      );
       expect(
         fire.hits(
           Aabb(
             left: s.course.fireShelf.left + 30,
             right: s.course.fireShelf.left + 50,
-            top: 388,
-            bottom: 416,
+            top: s.course.fireShelf.top - 28,
+            bottom: s.course.fireShelf.top,
           ),
         ),
         false,

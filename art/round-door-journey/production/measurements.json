@@ -4105,5 +4105,63 @@
         "pivot": 376.0
       }
     ]
+  },
+  "obsidian-portal-v1": {
+    "width": 1254,
+    "height": 1254,
+    "sha256": "5455f23c5af2c2fddd738ff5bb03e5b6fcbfd90a020a10024fdc806c8a3e2b70",
+    "promptSha256": "4d6783126d8ac7cb3fcb8e5693f132c87cf832ae6d0793827595b151c66e2ce6",
+    "referenceHashes": {
+      "art/round-door-journey/production/masters/volcanic-props-v2.png": "7f97191c598e45d35b409b655604de2b13e2cb3dac354bb11c6effd0be22dcac",
+      "art/round-door-journey/production/masters/mordor-distance-v1.png": "813976bc2986d13fe669d4b7c88248228ffc29688d5c76d46f933313c34ed294"
+    },
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          1254,
+          1254
+        ],
+        "inkBounds": [
+          63,
+          120,
+          1192,
+          1141
+        ],
+        "feet": 1141,
+        "height": 1021,
+        "pivot": 627.5
+      }
+    ]
+  },
+  "volcanic-spikes-v1": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "504e6df02a137d0d8fe777335c51ec0823c6d13e16b34e09a5af2d6edca3c83b",
+    "promptSha256": "43ccc3c441c76693716dc474f083dd4148dfaa5f1d556a69f11e758471c49119",
+    "referenceHashes": {
+      "art/round-door-journey/production/masters/volcanic-props-v2.png": "7f97191c598e45d35b409b655604de2b13e2cb3dac354bb11c6effd0be22dcac",
+      "art/round-door-journey/production/masters/mordor-distance-v1.png": "813976bc2986d13fe669d4b7c88248228ffc29688d5c76d46f933313c34ed294"
+    },
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          1536,
+          1024
+        ],
+        "inkBounds": [
+          237,
+          137,
+          1318,
+          892
+        ],
+        "feet": 892,
+        "height": 755,
+        "pivot": 777.5
+      }
+    ]
   }
 }

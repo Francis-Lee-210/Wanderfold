@@ -196,7 +196,20 @@ class RoundDoorScene extends CustomPainter {
       sprite(c, 'door-open', const Rect.fromLTWH(36, 354, 125, 126));
     }
     if (run.section.zone == 'return') {
-      sprite(c, 'door-open', const Rect.fromLTWH(1360, 340, 140, 140));
+      final goal = world.geometry.goal;
+      final source = assets.source('obsidian-portal');
+      const width = 200.0;
+      final height = width * source.height / source.width;
+      sprite(
+        c,
+        'obsidian-portal',
+        Rect.fromLTWH(
+          (goal.left + goal.right - width) / 2,
+          goal.bottom - height,
+          width,
+          height,
+        ),
+      );
     }
     if (run.section.zone == 'threshold') {
       c.save();
@@ -556,6 +569,14 @@ class RoundDoorScene extends CustomPainter {
       if (!b.inflate(220).overlaps(view)) continue;
       final state = world.mechanisms!.view(e.id);
       switch (e.kind) {
+        case ComponentKind.spikeUp:
+          final source = assets.source('volcanic-spikes');
+          final width = b.height * source.width / source.height;
+          sprite(
+            c,
+            'volcanic-spikes',
+            Rect.fromLTWH(b.center.dx - width / 2, b.top, width, b.height),
+          );
         case ComponentKind.gate:
           sprite(
             c,
@@ -953,7 +974,7 @@ class RoundDoorScene extends CustomPainter {
     for (var i = 0; i < rescue.friends.length; i++) {
       final friend = rescue.friends[i];
       final u = run.cinematic ? (run.sceneSeconds / 1.8).clamp(0.0, 1.0) : 0.0;
-      final x = friend.x + (run.sceneAnchor + 103 + i * 58 - friend.x) * u;
+      final x = friend.x + (rescue.thanksX(i) - friend.x) * u;
       final pose = run.cinematic && u == 1
           ? 'wave'
           : friend.walking || run.cinematic

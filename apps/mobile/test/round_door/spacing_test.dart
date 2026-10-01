@@ -18,7 +18,7 @@ void main() {
           .firstWhere((s) => s.zone == 'companions')
           .document
           .toJson();
-      expect(LevelDocumentV2.officialRoundDoorRegion(data).width, 176);
+      expect(LevelDocumentV2.officialRoundDoorRegion(data).width, 180);
       expect(
         () => LevelDocumentV2.parse(data),
         throwsA(isA<LevelFormatException>()),
@@ -51,7 +51,7 @@ void main() {
     'all four long orchard refuges are jumpable and safe for a delivery cycle',
     () async {
       final s = (await loadStage()).sections.first;
-      for (final tile in [41, 51, 79, 92]) {
+      for (final tile in [41, 51, 82, 95]) {
         final w = LevelSimulation.fromV2(s.document)
           ..placeAtSafeSupport(x: tile * 32 - 35, feet: 480);
         w.step(PlayerInputFrame.idle);
@@ -81,7 +81,7 @@ void main() {
     'both delivery lanes leave a distinct safe checkpoint approach',
     () async {
       final s = (await loadStage()).sections.first;
-      expect(s.document.width, 124);
+      expect(s.document.width, 130);
       final checkpoints = s.document.entities
           .where((e) => e.kind == ComponentKind.checkpoint)
           .toList();
@@ -106,6 +106,28 @@ void main() {
   );
 
   test(
+    'every orchard cellar has ground beneath its complete painted footprint',
+    () async {
+      final s = (await loadStage()).sections.first;
+      final world = LevelSimulation.fromV2(s.document);
+      for (final route in s.course.deliveries) {
+        for (final mouth in [route.left, route.right]) {
+          // Include a 16-unit soil margin outside the 120-unit-wide cellar.
+          for (var x = mouth - 76; x <= mouth + 76; x += 4) {
+            expect(
+              world.geometry.collision.overlaps(
+                Aabb(left: x, right: x + 1, top: 480, bottom: 481),
+              ),
+              true,
+              reason: '${route.id} mouth=$mouth unsupported x=$x',
+            );
+          }
+        }
+      }
+    },
+  );
+
+  test(
     'final fire mouth is unobstructed and the upper escape shelf remains',
     () async {
       final s = (await loadStage()).sections.firstWhere(
@@ -116,6 +138,16 @@ void main() {
         (e) => e.id == rescue.protectionVent,
       );
       final w = LevelSimulation.fromV2(s.document);
+      expect(vent.height, 2);
+      expect(
+        rescue.fireShelf.left - (vent.x + vent.width) * 32,
+        greaterThanOrEqualTo(32),
+      );
+      final bridge = w.mechanisms!.view(rescue.rescueBridge);
+      expect(
+        bridge.activationBounds!.left - rescue.fireShelf.right,
+        greaterThanOrEqualTo(240),
+      );
       expect(
         w.geometry.collision.overlaps(
           Aabb(
@@ -132,10 +164,10 @@ void main() {
           Aabb(
             left: rescue.fireShelf.left + 10,
             right: rescue.fireShelf.right - 10,
-            top: 415,
-            bottom: 417,
+            top: rescue.fireShelf.top - 1,
+            bottom: rescue.fireShelf.top + 1,
           ),
-          415,
+          rescue.fireShelf.top - 1,
         ),
         isNotEmpty,
       );

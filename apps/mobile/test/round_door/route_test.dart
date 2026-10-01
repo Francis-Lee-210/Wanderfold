@@ -116,8 +116,8 @@ void drive(
     final takeShelf =
         fireShelf != null &&
         feet > 450 &&
-        p.x >= fireShelf.left - 78 &&
-        p.x < fireShelf.left - 35;
+        p.x >= fireShelf.left - 108 &&
+        p.x < fireShelf.left - 80;
     final higher =
         takeShelf ||
         w.geometry.collision.overlaps(
@@ -141,7 +141,7 @@ void drive(
             )) &&
         !waiting &&
         (higher || p.velocityX >= 100);
-    if (jump) held = r.section.course.thermals.isNotEmpty ? 600 : 90;
+    if (jump) held = r.section.course.thermals.isNotEmpty ? 1200 : 90;
     r.step(
       PlayerInputFrame(
         horizontal: waiting ? 0 : 1,

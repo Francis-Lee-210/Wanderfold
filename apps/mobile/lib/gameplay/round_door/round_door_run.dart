@@ -164,7 +164,7 @@ class RoundDoorRun {
       revision++;
     }
     if (events.contains(LevelEvent.respawned)) {
-      rescue?.restoreAtCheckpoint(world);
+      rescue?.restoreAtCheckpoint(world, thanksDone: sceneDone);
     }
     if (rescue case final aid?) {
       final farIndex = world.geometry.checkpoints.indexWhere(
@@ -211,6 +211,7 @@ class RoundDoorRun {
   List<LevelEvent> _finishScene() {
     sceneSeconds = sceneDuration;
     sceneDone = true;
+    rescue?.finishThanks();
     revision++;
     world.placeAtSafeSupport(x: afterSceneAnchor, feet: 480);
     if (!world.captureScenicCheckpoint()) {
@@ -303,7 +304,7 @@ class RoundDoorRun {
       sceneSeconds = sceneDuration;
       world.placeAtSafeSupport(x: afterSceneAnchor, feet: 480);
     }
-    rescue?.restoreAtCheckpoint(world);
+    rescue?.restoreAtCheckpoint(world, thanksDone: sceneDone);
     setPaused(true);
   }
 
