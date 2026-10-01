@@ -323,3 +323,13 @@ Checks on 2026-10-01, from repository root:
 Initial checks caught an over-strict exact-pixel landing assertion (shared ground support allows a 0.5-unit probe) and a contracts fixture still expecting the old 176-cell rescue map. Both were corrected before the passing runs. The map generator also initially used an unsupported generic spike identifier; the final content uses the existing version-2 `spikeUp` component with its standard one-cell geometry. The normal-input complete journey, pursuit hesitation, three return-flight arrival phases, full companion fire-clearance arc, dangerous early release/retry, cellar support margins and completed/skipped/restored thank-you positions all pass. Painter inspection confirms the complete fire, grounded cellars, stable NPC endpoints, active lower vents, visible spike beds and grounded square portal.
 
 Implementation is local to `feat/66-hobbiton-mordor-journey-stage-5-3`. No push, PR or merge. Phone feel and artwork acceptance remain the user's physical playtest; captures and synthetic input do not establish them. Preview and device delivery are recorded below when completed.
+
+Milestone J rollback point: **`eacb8b8`**. Delivery completed on 2026-10-01:
+
+- `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/round-door/build-preview.sh`: PASS; isolated preview rebuilt.
+- `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/round_door_main.dart`: PASS; signed **322.2 MB** Profile app.
+- Byte comparison of 12 current source files (all eight round-door map/stage files, campaign, manifest and both new PNGs) against preview and iPhone bundles: PASS. The app bundle identifier was also verified.
+- `xcrun devicectl --timeout 60 device install app --device <paired-iPhone> apps/mobile/build/ios/iphoneos/Runner.app`: PASS; installed on the paired iPhone 16 Pro.
+- `xcrun devicectl --timeout 45 device process launch --device <paired-iPhone> --terminate-existing nz.ac.auckland.cs734.swaybound`: PASS; installed app launched.
+
+Installation and launch are confirmed. The complete physical playthrough and acceptance of flame visibility, glide feel and new art remain the user's check. Browser access was not retried. No push, PR or merge.
