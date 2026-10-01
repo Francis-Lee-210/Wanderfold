@@ -2,6 +2,8 @@
 
 编写日期：2026-10-01。Implementation update: **2026-10-02 — approved concepts are in production; new 5-3 and the 5-4 migration are implemented locally, pending the user's complete device playtest.**
 
+**Latest playtest design — 2026-10-02:** The [English scenic refinement specification](SWAYBOUND_CHAPTER_5_LEVEL_3_SCENIC_REFINEMENT_SPEC.md) supersedes this guide where it changes pacing, jumping, interaction controls, skipping/repetition, scene choreography, framing, and production requirements. It records requested work, not completed implementation. The Sky Tower progression repair and user retest are the first implementation gate.
+
 The current implementation, exact validation commands, local commit checkpoints and remaining device acceptance are recorded in [the implementation handoff](SWAYBOUND_SCENIC_IMPLEMENTATION.md). Production assets use the accepted wardrobe concepts and the original 5-2 `traveller-alpine-v1.png` side-profile hood. Frames 1–7 face right; only the eighth may turn toward the viewer. Rowing, surfing and sandboarding follow the same head-direction rule. The Auckland street master preserves the approved terrace, people and skyline. Rejected production images/prompts were removed; the entire concept collection is retained.
 
 暂定英文名 **The Colours Along the Way**，中文工作名 **一路的色彩**。它接在 5-1 Glowworm Cavern、5-2 Alpine Ascent 之后，以向右展开的水粉旅行为主，让玩家滑沙、冲浪、划船、走过森林与城市，停下来感受新西兰景色。现有 **Beyond the Round Door** 后移为 5-4，保留已完成内容。

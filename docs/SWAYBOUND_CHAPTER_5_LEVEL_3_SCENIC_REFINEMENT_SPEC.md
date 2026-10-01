@@ -1,0 +1,419 @@
+# Swaybound 5-3 Scenic Journey: Playtest Refinement Specification
+
+Date: 2026-10-02 (Pacific/Auckland). Issue: #91.
+
+Stage: **5-3 · The Colours Along the Way** (`nz-scenic-journey`).
+
+Status: **Requested design, documented for implementation.** This document records the user's latest playtest feedback and requested design in English. It does not claim that the changes, new artwork, animations, music, or bug fixes have been implemented or accepted on a physical device.
+
+## 1. Authority, scope, and relationship to existing documents
+
+This specification supplements the [original scenic journey guide](SWAYBOUND_CHAPTER_5_LEVEL_3_SCENIC_JOURNEY_GUIDE.md). Where they conflict, the requirements in this document take precedence for the next revision of 5-3. The [implementation handoff](SWAYBOUND_SCENIC_IMPLEMENTATION.md) describes the existing build and its earlier verification; it is not evidence that these refinements are complete.
+
+The purpose of the revision is to make the journey concise, visually complete, and centred on distinct scenic experiences. Each scene should reach its memorable interaction quickly. The route should then move promptly to the next scene, subject to the specific sequences below.
+
+### 1.1 Requirements that replace the earlier design
+
+| Earlier rule or implementation | Revised requirement |
+| --- | --- |
+| Long walking corridors and an earlier proposed 12–16 minute overall journey | Substantially shorten each scene. Do not retain empty travel to meet an old duration target. No replacement total duration has been specified. |
+| A Jump button plus separate interaction and performance-exit buttons | Replace Jump with one Interact button. Remove the separate interaction and exit-interaction controls. |
+| Small player-controlled jumps in scenic scenes | The protagonist cannot jump anywhere in the new 5-3. |
+| Performances can be skipped or stopped with Continue walking | Performances finish naturally. The player cannot choose to cancel or skip an interaction. |
+| An interaction becomes unavailable after its first use | Support repeated interaction at applicable locations after the previous performance finishes. |
+| Two generic optional moments in every scene | Use each scene's specified count and sequence. Waipoua, Rotorua, and Napier each have exactly one interaction location. |
+| Player-controlled surfing | Abel Tasman surfing becomes a fixed, non-interruptible story sequence with a dedicated open-sea background. |
+| Queenstown as another walk-and-bench scene | Play the seated rock-and-mountain sequence on entry, then transition automatically. |
+| Milford controlled only by horizontal touch movement, with a far landing | Reuse rightward device-tilt rowing. Sail out of the right edge of the screen and transition directly. |
+| Particle-based meteor or fireworks presentation | Use newly painted background frames for Tekapo's meteors and Auckland's fireworks; also create Tekapo's aurora background animation. |
+| Auckland · A familiar city | Rename this scene to **Auckland · The sky city**. |
+
+### 1.2 Continuing constraints
+
+- Keep the established Chapter 5 **gouache** style and approved scene-specific clothing, character identity, skin colour, and hood direction.
+- Keep 5-3 free of traps, damage, death challenges, dangerous water, or timing penalties. Auckland's countdown is a visual performance, not a player deadline.
+- Keep the existing scenic order. Auckland street and the Sky Tower interior remain separate scenes.
+- Keep the original round-door journey as **5-4**, with stable identity `round-door-journey` and its existing progression records.
+- Preserve approved concept art, including scene concepts and multi-scene character concept sheets. New production frames do not replace those references.
+- Do not expand this work into the Web level editor, public level contracts, or a new backend feature.
+- The Chapters 1–4 American-comic art remake is separate. The three standalone narrative CG sequences remain outside this revision: university study/exhaustion, the bookshop and entry into the picture book, and the return to reality followed by painting the final pages.
+
+These are later official-campaign requirements. They do not rewrite the historical [first-release MVP](FIRST_RELEASE_MVP.md) or remove jumping from other stages.
+
+## 2. Global pacing and interaction design
+
+### 2.1 Short approach, meaningful experience, short departure
+
+For ordinary walking scenes, use this rhythm:
+
+```text
+Arrival → brief walk → scenic interaction → brief departure → themed transition
+```
+
+- Place the scene's main interaction close enough to arrival that the player reaches it after a short walk.
+- Remove long stretches that repeat the same view without adding a new experience.
+- After the interaction, keep the remaining route to the next scene short.
+- Shorten the authored route and reposition its actors, interaction anchors, camera range, checkpoints, and exit together. Increasing movement speed alone does not satisfy the request.
+- Allow time for the actual performance to read clearly. Shorter travel does not mean rushing the character, music, fireworks, or sky animation.
+- Do not add an extra walk or confirmation after a scene that explicitly ends with an automatic transition.
+- Do not choose new fixed distances or durations as if the user had supplied them. Tune these during implementation and device review.
+
+The scene-specific rules in Section 5 override this default rhythm. Queenstown starts with its performance immediately; Milford ends by sailing off-screen; Tekapo ends after the aurora; Auckland ends after the fireworks.
+
+### 2.2 One Interact button replaces Jump
+
+- Use the existing Jump control's position as the new **Interact** control in 5-3, respecting the current control layout and handedness preferences.
+- Remove the separate Board, Disembark, Take a moment, and Continue walking button widgets. Contextual actions may use the single Interact control and a short contextual hint; they must not create extra action buttons.
+- Interact starts a nearby scenic action, boards an available vehicle, performs the explicitly required end-of-ride dismount, or puts down a carried board, according to the current scene state.
+- Disable player jumping at the gameplay-input boundary, including touch, keyboard, and any other supported control path. Removing the visible Jump label alone is insufficient.
+- Keep left/right walking where that scene allows walking. Automatic sequences own character motion while they are running.
+- An Interact press during an active performance must not cancel it, skip to its end, launch a second copy, or queue an unintended later action.
+- At a location without a valid interaction, pressing Interact must not jump or leave the player in a movement-locked state.
+- Define keyboard/controller equivalents consistently during implementation; this specification does not prescribe a new physical key assignment.
+
+### 2.3 Natural completion and repeated interaction
+
+Once started, an interaction plays to its authored end. Remove the existing in-scene option to leave the interaction early, including any equivalent keyboard skip path.
+
+Where the scene remains playable after an interaction, pressing Interact again at the same location must allow the player to enjoy it again. A saved “seen” flag may record progress, but must not permanently consume the interaction or disable its hotspot. Repeated performances must return the character and props to coherent start/end states without duplicating actors or audio.
+
+The user's explicit terminal sequences are exceptions to remaining in the same scene: Queenstown's seated sequence, Milford's off-screen departure, Tekapo's aurora, and Auckland's fireworks proceed directly to their next transition. Do not add a replay prompt or waiting phase that contradicts those endings. Their performance can be experienced again by replaying the scene or stage. The detailed repeat policy for Abel Tasman's complete multi-part surfing sequence remains a tuning/design detail; the player must at least be able to perform every required contextual action in order using the same button.
+
+Pause and backgrounding must freeze the current sequence and resume it coherently. They must not silently skip the performance or count it as completed. Normal application lifecycle handling remains available; removing an interaction-exit control does not justify an unresponsive application.
+
+### 2.4 Framing, support, and scale
+
+Repeated feedback identifies backgrounds that are cropped too aggressively and show too little change during travel. Rework framing per scene rather than applying the same zoom and foreground baseline everywhere.
+
+- Show the full approved background composition in the normal establishing view, rather than keeping only a magnified central crop. Deliberate performance close-ups may temporarily crop the view; Te Paki's complete reveal is specifically required at its endpoint. Avoid arbitrary cuts to the sky, mountain tops, shore, observation platform, or other requested visual content.
+- Preserve image aspect ratios. Do not stretch backgrounds to force them into the viewport.
+- Make progression visible through suitable camera movement, background travel, and layer motion. Waipoua in particular must no longer feel like the character is walking against an almost unchanged crop.
+- Validate the framing in actual landscape phone viewports, including the user's iPhone. A complete source PNG does not prove that the runtime displays its full composition.
+- Anchor feet, seats, hulls, boards, and NPCs to the painted surfaces they visibly occupy. Reframing must move the corresponding support and contact anchors consistently.
+- Keep controls readable without raising all scenery or cropping the landscape simply to reserve a large empty foreground band.
+
+## 3. Character animation revision
+
+### 3.1 Additional walking frames for every outfit
+
+The current walking is too stiff, and some frames show feet facing left while the protagonist walks right. Generate additional walking frames for each scene's character outfit, including the separate Auckland street and formal Sky Tower outfits.
+
+- Produce a coherent walk cycle with distinct contact, weight-transfer, passing, and recovery poses. Do not merely duplicate existing static poses or move the whole sprite up and down.
+- Keep both feet anatomically consistent with the direction of travel. A right-facing cycle must not contain a reversed foot or leg copied from a left-facing pose.
+- Keep stride length, body scale, head position, clothing proportions, and foot-contact height consistent across frames.
+- Coordinate arm swing, leg motion, and modest clothing movement. Prevent sliding feet, abrupt frame-to-frame pivots, and visible changes in limb length.
+- Test animation at actual in-game size and speed, including starting, stopping, and permitted leftward walking. Review the cycle in motion as well as on a contact sheet.
+- The exact number of new frames and playback rate are not specified by the user. Select them through a representative animation test before producing the full wardrobe set.
+
+### 3.2 Identity and reference requirements
+
+Use the [approved wardrobe references](../art/nz-scenic-journey/p1/SELECTION.md) and [Chapter 5 visual baseline](../art/nz-scenic-journey/p1/STYLE_BIBLE.md), subject to the newer control and scene requirements in this specification.
+
+- Match the original side-facing hood/head angle in [traveller-alpine-v1.png](../art/alpine-ascent/production/masters/traveller-alpine-v1.png), also respecting the established 5-1 and original round-door traveller.
+- The normal walk faces right. The hood must not acquire the previously rejected central crack, split, or incorrect front-facing construction.
+- A front-facing or viewer-facing pose belongs only to the designated stationary performance pose, corresponding to the previously accepted eighth-pose exception. New walking frames must all retain the appropriate side view; the old eight-pose layout is not a limit on walk-cycle length.
+- Keep exposed skin consistent with the approved R04/R05 reference. Preserve actual gloves and the established dark hood interior.
+- Keep scene-appropriate clothing: forest exploration, sand clothing, beach shirt and shorts, and formal tower attire, with the accepted outfits for the other scenes.
+- Do not introduce the future 5-4 magical cloak or paintbrush.
+
+## 4. Revised scene sequence
+
+| Order | Scene | Main experience and departure |
+| --- | --- | --- |
+| 1 | Waipoua · Between the giants | Short boardwalk approach, one repeatable forest interaction, short walk to transition. |
+| 2 | Te Paki · The sea beyond | Early boarding, faster dune reveal, full background visible at the endpoint, Interact to leave the sandboard, prompt departure. |
+| 3 | Abel Tasman · Carried by the tide | Shore arrival, automatic open-sea surfing, automatic board-carry walk to a bench, Interact to put the board down, short exit walk. |
+| 4 | Rotorua · The earth breathes | Short bespoke geothermal boardwalk, one repeatable interaction, short departure. |
+| 5 | Napier · A paper city at dusk | Walk on the existing painted promenade, one close-up accordion-and-guitar performance with the protagonist dancing, short departure. |
+| 6 | Queenstown · Room to breathe | Immediate seated animation on the rock in the background, pointing at the mountains, then automatic transition. |
+| 7 | Milford · Beneath the falls | Short dock approach, board a boat already on the water, tilt right to row, sail out of the right edge, then automatic transition. |
+| 8 | Tekapo · A sky full of stories | Telescope interaction with painted meteor frames, short walk to the church, pull back for an aurora animation, then automatic transition. |
+| 9 | Auckland · The sky city | Start on the painted observation platform; Interact starts the tower-screen countdown and painted fireworks animation; transition automatically. |
+| 10 | Sky Tower · All the roads | Fix movement/progression first, check all subsequent progression, then obtain the user's test feedback before defining further scene-specific polish. |
+
+## 5. Detailed scene requirements
+
+### 5.1 Waipoua · Between the giants
+
+**Reference:** [SC-K01 forest concept](../art/nz-scenic-journey/p1/images/sc-k01-waipoua-forest-v1.png).
+
+**Reported issues:** The walkway sits too high, foreground vegetation does not sit against the bottom edge, background movement is difficult to perceive, the background appears incomplete, and the walkway's repeated pieces have visibly misaligned joins.
+
+**Required composition and movement:**
+
+1. Lower the walkway so that its **lower edge meets the bottom edge of the screen**. Keep the protagonist supported by its upper walking surface.
+2. Place the bottoms of foreground plants against the bottom of the screen as well. Avoid plants appearing to float above an empty lower strip.
+3. Use the resulting space to show more of the forest background and the scale of the trees.
+4. Rework background scale and camera travel so the intended composition is visible and walking produces perceptible visual progression.
+5. Make the walkway read as one continuous path. Align its perspective, plank thickness, upper surface, and edges across any joins; visible offsets between repeated pieces are unacceptable.
+6. Add **a small number of kiwi birds walking past near the protagonist**. These are local living details, distinct from the outgoing kiwi/fern transition. They do not block movement or act as hazards.
+7. Retain **exactly one interaction location**. Keep the forest/nature activity associated with that location; do not retain a second generic hotspot elsewhere in the scene.
+
+**Flow:** Arrival → short walk on the lowered continuous boardwalk → Interact for the single forest moment → natural completion and optional repeat → short walk → kiwi/fern transition to Te Paki.
+
+**Acceptance:** The walkway and vegetation meet the viewport's lower edge; the forest composition is substantially more visible; camera travel is perceptible; joins are aligned; a few kiwi pass beside the traveller; one interaction can be used again; the exit follows shortly afterwards.
+
+### 5.2 Te Paki · The sea beyond
+
+**Reported issues:** Foreground plants are inappropriate here, the background is cropped, and the receding foreground dune lowers too slowly and still hides roughly half the background at its final height.
+
+1. Remove the foreground vegetation from this scene.
+2. Correct background scale and framing so the complete intended dune/sea composition can be revealed.
+3. Preserve the successful idea of the foreground sand becoming lower as the protagonist advances.
+4. Make that lowering happen much sooner along the shortened route.
+5. Continue lowering the foreground sand until it no longer conceals the intended background composition at the endpoint. Stopping halfway down the background does not satisfy the reveal.
+6. Keep a credible supported sandboarding route while the visual obstruction recedes. Do not make the player appear unsupported when the foreground drops away.
+7. At the end of the sandboarding route, the player presses the new **Interact** button to leave the sandboard. This is the authored end-of-ride action, not an early performance-cancel option.
+8. After dismounting, reach the next transition promptly without another long walking corridor.
+
+**Flow:** Short approach → Interact to board → sandboarding with an accelerated foreground reveal → endpoint with the full intended background visible → Interact to dismount → prompt sand-dust transition to Abel Tasman.
+
+The user has not requested that Te Paki become an automatic cinematic. Retain its current general travel-control approach where compatible with the new no-jump rule; exact speed and reveal timings remain tuning values.
+
+### 5.3 Abel Tasman · Carried by the tide
+
+**Reported issues:** Semi-transparent surf foam follows the protagonist even while they are off the board; the riding position does not convincingly sit on the sea; the background is cropped; and the existing shore structure looks like a reused asset rather than a seaside pier.
+
+**Required sequence:**
+
+1. **Shore arrival.** Start on the shore with the existing coastal background. Correct its framing so its full intended composition is visible. Do not draw the board-following surf foam around the walking protagonist.
+2. **Boarding.** After a brief approach, use Interact to get onto the surfboard. Keep a coherent character-to-board contact animation.
+3. **Fixed surfing story.** Boarding starts an authored surfing sequence. The player cannot steer the surfing movement or choose to interrupt it. The protagonist surfs forward across the sea.
+4. **Dedicated open-sea background.** Paint a new background specifically for this part of the sequence: sea, distant islands, and distant mountains. **No beach or sandy shore should be visible in this surfing shot.** Keep the existing shoreline background for the shore portions rather than repurposing it as the sea shot.
+5. **Water contact and waves.** Move the surfing presentation slightly lower so the board rests convincingly on the wave surface. Improve the authored wave crest, foam, spray, wake, board pitch, and body balance together. Take advantage of fixed timing to make the surf animation convincing. A translucent oval following the character is insufficient.
+6. **Return and board carry.** After surfing finishes, animate the protagonist carrying the surfboard and walking toward a bench. The carried board must stay in the hands with consistent scale and grip; do not replace this passage with an empty-handed walk or a teleport.
+7. **Put the board down.** At the end of the carry sequence, the player presses Interact to put down the surfboard and enter normal walking. This required action remains player-triggered.
+8. **Short departure.** Walk only a short distance before the wave transition to Rotorua.
+
+**New pier asset:** Create a wooden seaside pier with some barnacles on its coastal surfaces. Give it suitable supports, perspective, shoreline contact, and an accessible walking surface. Do not reuse the current generic shore bridge or the new Milford pier unchanged.
+
+**Acceptance:** No surf foam follows the character ashore; the surfing shot contains sea and distant islands/mountains without a beach; steering is disabled during surfing; board and feet contact the water correctly; the carry-to-bench and put-down actions are visible; the new barnacled pier is used; the departure is brief.
+
+### 5.4 Rotorua · The earth breathes
+
+1. Remake the walkway specifically for this geothermal setting. Its materials, structure, perspective, and painted treatment must belong beside the pools and steam, rather than looking like an unchanged generic path.
+2. Correct background scale and framing so the geothermal composition is fully represented in the viewport.
+3. Keep **exactly one interaction location** and place it after a short approach.
+4. Use the existing geothermal/steam-reveal idea at that single location. The user has not requested a new puzzle or several separate steam controls.
+5. Let the interaction finish naturally and remain repeatable while the player stays at the location.
+6. Keep the walk from the interaction to the steam transition short.
+
+**Acceptance:** The path is visibly appropriate for the scene, feet contact it correctly, the pools and important background forms are not lost to the crop, and only one interaction hotspot remains.
+
+### 5.5 Napier · A paper city at dusk
+
+**Reference:** [view-napier-v1.png](../art/nz-scenic-journey/production/masters/view-napier-v1.png).
+
+1. Place the protagonist **directly on the walkway already painted into the background**. Align movement and support to that walkway instead of laying an unrelated foreground route over it.
+2. Keep both the protagonist and NPCs grounded. Their feet must meet the same credible ground plane without floating or sinking.
+3. Correct relative scale: the protagonist, accordion player, guitar player, and other visible people must be proportionate to one another and to the street.
+4. Keep **exactly one interaction location** near the start of the shortened scene.
+5. On Interact, move to a **close-up within the same scene**. Retain enough environmental context to understand where all three performers stand.
+6. Animate the NPC with the **accordion** and the NPC with the **guitar** playing their instruments. Animate the protagonist **dancing beside them**.
+7. Create and play an **accordion-and-guitar duet melody** for this performance. Both instruments must be audible as musical parts. A generic town ambience loop does not meet this requirement.
+8. Coordinate the musicians' playing gestures and the protagonist's dance with the duet. Avoid static musicians under unrelated music.
+9. At the natural end, return to a coherent walking composition. The same interaction can be played again. A short walk then reaches the next transition.
+
+**Required production work:** Grounding/scale adjustments; accordion performance frames; guitar performance frames; protagonist dance frames; close-up camera composition; original duet audio with a clear beginning and end.
+
+**Acceptance:** No actor floats; sizes are consistent; the close-up includes the two instrumentalists and dancing protagonist; the duet accompanies the performance; repeat playback works without overlapping audio or duplicate NPCs.
+
+### 5.6 Queenstown · Room to breathe
+
+**Reference:** [view-queenstown-v1.png](../art/nz-scenic-journey/production/masters/view-queenstown-v1.png).
+
+1. Remove the added foreground footholds/platforms, bench, and plants.
+2. On entering this scene, **immediately start** the animation of the protagonist sitting on the **rock already depicted in the background**.
+3. Animate the protagonist pointing toward the distant mountains. Keep the seated body, hands, and gaze aligned to the rock and mountain direction.
+4. Use the background rock itself as the visual seat. Do not introduce a replacement bench or a floating foreground seat.
+5. Let this short scenic performance complete naturally.
+6. At its end, trigger the transition to Milford automatically. Do not add a walking segment, an interaction-start button press, an exit-interaction button, or another confirmation.
+
+**Flow:** Scene reveal → seated rock-and-mountain animation → transition → Milford.
+
+**Acceptance:** The scene begins with the intended seated composition, no removed foreground props remain, the pointing action reads clearly, and the transition follows the completed animation without further input.
+
+### 5.7 Milford · Beneath the falls
+
+1. Create a **separate new wooden pier without barnacles**. This is a distinct asset from the barnacled Abel Tasman seaside pier.
+2. Keep the bench in this scene and anchor it convincingly to the dock/shore.
+3. Place the boat **in the water before the player interacts**. Boarding must not make the boat suddenly appear.
+4. Put the boat's hull at the correct waterline before, during, and after boarding. The seated protagonist and oars must move with it; the boat must not hover above the fjord.
+5. Pull the camera farther back. Reduce the on-screen scale of the **boat, pier, and protagonist together** so the mountains feel enormous.
+6. Show the complete intended fjord background, including the mountains and waterfall composition. Avoid zooming in so far that the scenery's scale is lost.
+7. Use Interact to board after a short approach. Once aboard, **reuse the earlier rightward device-tilt rowing control**. This supersedes the existing touch-only horizontal-rowing presentation for the intended iPhone experience.
+8. Reuse the established tilt ownership, neutral handling, and lifecycle behaviour where applicable. Do not treat tilting as a timed challenge or introduce a failure state. Non-sensor testing or accessibility fallback details remain an implementation decision; they must not replace the requested real-device tilt behaviour.
+9. Let the boat travel toward the right edge of the screen and **continue until it disappears off-screen**. Camera behaviour must permit that departure instead of keeping the boat permanently centred.
+10. Trigger the next transition directly after the boat leaves the screen. Do not add a far-bank docking, disembarking, or walking phase.
+
+**Flow:** Wide fjord view with visible moored boat → brief approach and Interact → tilt-controlled rowing → boat exits screen right → waterfall transition to Tekapo.
+
+**Acceptance:** The two scenes use visibly distinct piers; the bench remains; the boat is visible on the water before boarding; the wide composition establishes mountain scale; rightward physical tilt moves the boat; sailing off-screen triggers the transition without another action.
+
+### 5.8 Tekapo · A sky full of stories
+
+1. Lower the foreground rocky path and remove the foreground plants, opening more of the lake and sky composition.
+2. Put the **astronomical telescope first** along the route. The player reaches it after a brief walk and uses Interact.
+3. Create **additional painted background frames** showing meteors moving across the sky. Use those frames to animate the meteor event. Do not use particle animation as the meteor implementation.
+4. Preserve the lake, mountains, and other static background forms between frames so the sky moves without the landscape changing shape or shifting position.
+5. Let the telescope interaction finish naturally. Its hotspot remains repeatable while the player stays there.
+6. After the telescope, provide a **short walk to the Church of the Good Shepherd**. Do not reverse the order or place the church before the telescope interaction.
+7. At the church, pull the camera back to reveal a broader composition and play a **background aurora animation**. Keep the church recognisable within the widened lake-and-sky view.
+8. Once the aurora finishes, trigger the transition to Auckland automatically. There is no extra departure walk or exit-interaction button after the aurora.
+
+**Flow:** Lower rocky path → telescope/meteor interaction → brief walk → church/wider camera/aurora → automatic transition.
+
+The user specified the order and presentation, but not whether the church sequence begins on arrival or on an Interact press. Preserve that as an implementation detail to settle before wiring its trigger. In either case, it must use the same single-button model if a press is required, and it must transition automatically after the aurora.
+
+**Acceptance:** Telescope precedes church; the path is lower and foreground plants are absent; meteors are visibly animated through painted frames; the aurora has its own authored background animation and wider camera; the completed aurora leads directly into the next transition.
+
+### 5.9 Auckland · The sky city
+
+**Reference:** [view-street-v1.png](../art/nz-scenic-journey/production/masters/view-street-v1.png).
+
+**Required name:** **Auckland · The sky city**. Replace the displayed “Auckland · A familiar city” title wherever this scene is identified to the player. A display-name change must not reassign campaign or save identity.
+
+1. Create a new background that matches `view-street-v1.png` in composition and artwork, **except that the Sky Tower is not launching fireworks yet**.
+2. Preserve the tower, buildings, observation platform, bystanders, camera angle, lighting character, and established gouache treatment. Do not remove the platform or people as happened in an earlier rejected production image.
+3. Start the protagonist **directly on the observation platform painted into this background**. Do not require a long street approach or add a mismatched floating platform.
+4. Pressing Interact starts the performance.
+5. Display the countdown **10 → 9 → 8 → 7 → 6 → 5 → 4 → 3 → 2 → 1** on the decorative illuminated screen area on the **lower part of the Sky Tower**. It must read as part of the tower, not as a floating HUD timer or a label beside the protagonist.
+6. After 1, play the fireworks show using **additional painted background frames**. Keep the overall scene consistent with `view-street-v1.png` throughout the sequence.
+7. Show a coherent progression of fireworks rather than swapping unrelated paintings. Keep static landmarks and bystanders registered between frames; avoid buildings shifting, the terrace disappearing, or the tower changing shape.
+8. Let the fireworks show finish naturally. The user cannot cancel it through a separate exit button or another Interact press.
+9. At its end, automatically trigger the transition to the Sky Tower interior. Do not require another walk or confirmation.
+
+**Flow:** Firework-free platform view → Interact → tower-screen countdown from 10 to 1 → painted fireworks sequence → automatic interior transition.
+
+**Acceptance:** The title is correct; the base scene has no premature fireworks; the platform and bystanders remain; the countdown appears on the lower tower screen; frame-based fireworks preserve the source composition; the sequence finishes and advances without a movement lock. Digit cadence, show duration, and frame count are not yet fixed.
+
+### 5.10 Sky Tower · All the roads
+
+**Reported blocker:** The protagonist can move forward only a small distance before becoming unable to move and unable to reach the following content.
+
+**First implementation priority:**
+
+1. Reproduce the stall using the normal integrated application and a valid Sky Tower entry or continuation.
+2. Find and fix its actual cause. Check input ownership, interaction approach/finish states, support/collision, movement locks, camera/world position consistency, and transition eligibility. These are investigation areas, not an asserted diagnosis.
+3. Verify movement after entry, after any interaction, and after pause/resume or checkpoint restoration. The character must not remain locked in a completed or unreachable interaction.
+4. Traverse the rest of the Sky Tower route, the green-hill departure, the 5-3 completion boundary, and the handoff to 5-4. Check subsequent playable progression for the same inability to move or advance; record any additional blocker with its exact scene and trigger.
+5. Retest the earlier user-reported Waipoua and Auckland stalls as part of the progression audit. A successful checkpoint skip does not establish that either bug has been fixed.
+6. Deliver the fix for the user's physical-device test **before specifying or applying further Sky Tower-specific visual/interaction redesign**. The user will decide additional optimisation after testing.
+
+Global no-jump, shared-control, and animation requirements still apply to the stage. They do not authorise inventing a new tower performance or replacing its composition before the requested test feedback.
+
+The previous manual change of the phone's continuation to the tower was a testing workaround. It is not a traversal test, a game fix, or evidence that the Auckland-to-tower transition works.
+
+## 6. Production deliverables
+
+### 6.1 Artwork and animation inventory
+
+| Deliverable | Required content |
+| --- | --- |
+| Expanded wardrobe walk cycles | Additional side-view walking frames for every scene outfit; correct right-facing feet, stable hood construction, scale, and contact anchors. |
+| Waipoua path and local life | Continuous aligned boardwalk presentation based on SC-K01; bottom-aligned plants; a few nearby walking kiwi. |
+| Te Paki reveal | Reframed background and faster-lowering foreground dune that fully reveals the intended background at the endpoint; no foreground plants. |
+| Abel Tasman sea plate | New open-sea background containing sea, distant islands, and mountains, with no beach. |
+| Abel Tasman surf sequence | Boarding, authored forward surfing, improved waves/foam/contact, return, board-carry walk toward the bench, and player-triggered board put-down. |
+| Abel Tasman pier | New seaside timber pier with some barnacles. |
+| Rotorua walkway | A new or remade geothermal-appropriate walkway with proper support and perspective. |
+| Napier performance | Accordion-player animation, guitar-player animation, protagonist dance, grounded scale relationships, and a close-up camera sequence. |
+| Queenstown rock performance | Seated and mountain-pointing animation on the existing background rock; removal of the added footholds, bench, and plants. |
+| Milford pier and boat staging | A separate new timber pier without barnacles; retained bench; visible moored boat; correct waterline and small-boat/large-mountain framing. |
+| Tekapo sky sequences | Registered painted meteor background frames and an authored aurora background animation, with telescope-first/church-second staging. |
+| Auckland base and show | Firework-free derivative of the accepted street background; lower-tower countdown from 10 through 1; registered painted fireworks frames preserving the platform and people. |
+| Sky Tower repair | A verified movement/progression fix first; further scene-specific art remains pending the user's test feedback. |
+
+For multi-frame background production, keep the static composition locked between frames. New frames must not introduce landmark drift, changing perspective, disappearing people, texture flicker, or unintended rescaling. Derive variants from the accepted master/reference rather than treating each frame as a new composition.
+
+Keep source masters, prompts, references, revision identifiers, and export metadata. Preserve approved concepts. Confirm representative motion and framing on a phone before generating a large batch. Frame counts, image sizes, atlas layout, decode strategy, and texture-memory limits are engineering choices to be measured, not user-specified numbers.
+
+### 6.2 Audio
+
+The explicitly requested new musical asset is the **Napier accordion-and-guitar duet**. Compose/produce it as a performance cue with both instruments recognisable, synchronised to the playing and dancing sequence. Repeating the interaction must restart or replay it cleanly, without layered copies of the previous cue.
+
+Keep appropriate existing environmental audio elsewhere, adjusting it to the revised timing. Surf sound should follow the authored surf sequence, rowing sound should follow the paddle/water motion, and fireworks sound should follow the painted show. Existing volume/music/effects settings and lifecycle pause behaviour remain applicable. The user has not specified a new musical score for every region.
+
+## 7. State, progression, and save behaviour
+
+The following are implementation safeguards derived from the requested design, rather than additional story beats:
+
+- Give walking, boarding, automatic performance, manual vehicle travel, endpoint action, and transition phases clear ownership of movement and Interact input.
+- Every performance must have a reachable natural end. On completion, explicitly release its movement lock or start the specified transition once.
+- Repeated Interact presses must not create overlapping sequences, duplicate music, or stale callbacks that relock the character later.
+- A completed interaction's saved state must not disable its repeatable hotspot. Separate “has been seen” from “can be used now.”
+- Do not depend on a jump to reach an exit, board a vehicle, recover a support position, or escape a stuck state.
+- Stop and neutralise tilt capture on pause, backgrounding, leaving Milford, or closing the stage. A late sensor event must not move the player in the next scene.
+- Preserve the established opaque themed transition contract: keep the outgoing scene until the cover is complete and the next scene is ready, then commit the change once. Shorter routes require earlier asset preparation; do not hide slow loading by extending walking distance.
+- Save stable sequence boundaries and coherent support positions. Do not restore a half-boarded character, a missing surfboard, a floating boat, or a permanently locked performance.
+- Reconcile existing scenic checkpoints with shortened/repositioned routes. Provide a validated mapping or an explicit safe recovery within the same intended scene; preserve unrelated progress and explain any invalidated scenic continuation.
+- Keep all previous 5-4 clears, access rights, and valid continuations attached to `round-door-journey`. Do not mark 5-3 complete merely to bypass a blocker.
+- Completing an intermediate performance or leaving an intermediate scene is not completion of the whole stage. Keep one final 5-3 completion event at the intended final exit.
+
+Use the existing shared movement, input, audio, asset, and persistence foundations described in the original guide and [Chapter 5 reuse report](SWAYBOUND_CHAPTER_5_REUSE_REPORT.md). Scene-specific camera and animation changes do not require a new physics engine or changes to ordinary stages' jump controls.
+
+## 8. Implementation order and review gates
+
+This section describes the next implementation sequence. Writing this document does not complete any of these steps.
+
+1. **Restore progression first.** Fix the Sky Tower movement blocker; check later progression and the earlier forest/Auckland reports. Verify with focused regression tests and the integrated iPhone build. Let the user test before further Sky Tower-specific polish.
+2. **Establish the shared interaction and pacing revision.** Replace Jump with Interact, remove the extra buttons and skip path, implement repeatable applicable moments, and shorten scene routes while retaining the exceptions in Section 5.
+3. **Validate representative motion and framing.** Produce a representative improved walking cycle, resolve support/scale anchors, and prove that the revised background composition works at phone aspect ratios before multiplying assets.
+4. **Implement regional batches.** Complete Waipoua/Te Paki; Abel Tasman/Rotorua; Napier/Queenstown; Milford/Tekapo; Auckland. Each batch must include its full entry, interaction, departure, transition, and safe restoration behaviour.
+5. **Verify the continuous journey.** Traverse the revised route from a normal start and from existing/new continuations; verify 5-3 completion and the 5-4 handoff; install for the user's full test.
+6. **Apply further Sky Tower polish only after feedback.** Keep that follow-up separate from the initial blocker repair.
+
+Make local commits when a meaningful stage is complete and has passed its relevant checks. Keep useful rollback points without committing every small edit or forcing all work into two oversized commits. The standing restrictions remain: **do not push to main, open a pull request, or merge**. This document does not authorise publishing the work.
+
+## 9. Acceptance and verification matrix
+
+All items below are **pending implementation and verification** for this refinement.
+
+| ID | Acceptance scenario |
+| --- | --- |
+| G01 | Each normal walking scene reaches its main interaction after a brief approach and its exit shortly afterwards; there is no padding to preserve the earlier total-duration target. |
+| G02 | The former Jump position contains the only Interact control; no separate interaction/exit-interaction buttons remain; no input path produces a player jump in 5-3. |
+| G03 | A running performance cannot be skipped/cancelled; repeated button presses cannot overlap or queue unintended actions; normal pause/resume preserves its state. |
+| G04 | Applicable completed interactions can be played again; explicitly automatic terminal scenes leave promptly instead of offering an extra replay/exit step. |
+| G05 | Every outfit's walking cycle is visibly smoother, has consistent feet and hood direction, and maintains ground contact at gameplay size. |
+| W01 | Waipoua follows SC-K01: low continuous boardwalk, plants attached to the bottom edge, fuller moving background, nearby kiwi, and one repeatable hotspot. |
+| D01 | Te Paki has no foreground plants, reveals the complete background sooner, reaches a fully revealed endpoint, and uses Interact to leave the sandboard. |
+| B01 | Abel Tasman begins ashore without character-following surf foam and uses a newly made barnacled seaside pier. |
+| B02 | The automatic surf shot uses the new beach-free sea/island/mountain background, convincing low water contact, and improved waves and body motion. |
+| B03 | Surfing leads into the board-carry walk toward a bench; Interact puts the board down; a short walk reaches the next transition. |
+| R01 | Rotorua has its own appropriate walkway, a complete intended background composition, and only one repeatable interaction. |
+| N01 | Napier's protagonist and NPCs stand on the background promenade at correct relative scale; the one interaction gives a close-up duet and dance with both instruments audible. |
+| Q01 | Queenstown removes added platforms/bench/plants, starts seated on the background rock, points toward the mountains, and transitions automatically. |
+| M01 | Milford uses a separate barnacle-free pier, retains the bench, and shows the boat already afloat before boarding; the wide framing makes the mountains dominant. |
+| M02 | On the physical iPhone, rightward tilt rows the boat until it disappears off the right edge, triggering transition without a far landing or dismount. |
+| T01 | Tekapo's lowered rocky path has no foreground plants; telescope interaction precedes the short walk to the church; meteors use painted background frames. |
+| T02 | The church shot pulls back for the aurora background animation and transitions immediately after its natural end. |
+| A01 | The displayed name is Auckland · The sky city; the firework-free base retains the source platform, people, and overall composition. |
+| A02 | Interact triggers lower-tower-screen digits 10 through 1, then composition-consistent painted fireworks frames, then the automatic tower-interior transition. |
+| S01 | Sky Tower entry, movement, interactions, pause/resume, continuation, green-hill exit, stage completion, and later progression have no unresolved movement lock. |
+| S02 | The user tests the initial Sky Tower repair before additional scene-specific redesign is treated as settled. |
+| X01 | All transitions survive delayed loading and lifecycle interruption; outgoing inputs cannot leak into the next scene; progress is committed only once. |
+| X02 | Existing and new saves recover safely on shortened routes; unrelated campaign progress and 5-4 identity/access remain intact. |
+
+### 9.1 Future implementation checks
+
+Use targeted unit/widget tests for the revised state and input rules, especially natural performance completion, repeated interaction, endpoint actions, tilt ownership, and recovery. Add regression cases that reproduce actual movement locks. Existing tests that only teleport directly to exits are not sufficient evidence for the complete input-to-transition journey.
+
+From the repository root, relevant existing validation entry points include:
+
+```bash
+SWAYBOUND_FLUTTER_SDK=/path/to/flutter bash scripts/flutter-tool.sh analyze
+SWAYBOUND_FLUTTER_SDK=/path/to/flutter bash scripts/flutter-tool.sh test --no-pub test/scenic test/campaign
+SWAYBOUND_FLUTTER_SDK=/path/to/flutter bash scripts/flutter-tool.sh test --no-pub
+git diff --check
+```
+
+Run affected shared-runtime and asset-export checks when those areas change. Before device delivery, build the integrated `lib/main.dart` target and verify installation/launch. Record the exact commands, commit, device, results, and any unrun checks in the implementation evidence.
+
+For visual acceptance, capture the representative entry, interaction, and exit of each revised scene, plus motion recordings for walking, surfing, the duet/dance, rowing, meteors, aurora, and fireworks. Measure background-frame loading and memory on the phone. Automated tests, successful installation, and the user's full playtest are separate evidence categories.
+
+### 9.2 Details deliberately left open
+
+The user has not specified exact approach/exit distances, per-scene durations, walk-cycle frame counts, cinematic frame rates, tilt thresholds, camera coordinates, countdown cadence, duet length, or fireworks/aurora durations. These are tuning decisions, not missing permission to document the design. Also settle the church-sequence trigger and the repeat boundary of the full surfing sequence without contradicting the explicit sequence requirements above.
+
+Do not use these open values to change the required scene order, reintroduce jumping or skip controls, add long travel, remove requested art, or postpone the Sky Tower progression fix behind visual production.
