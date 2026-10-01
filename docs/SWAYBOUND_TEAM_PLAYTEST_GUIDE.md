@@ -349,7 +349,7 @@ Separately open the [mail viewer](http://127.0.0.1:8025/) to check its UI.
    then repeat it in Confirm password. Open the local inbox, refresh if needed,
    and follow the verification link before signing in. No external mail is sent.
 2. Choose **Create stage** in **My stages**. Import the bundled
-   `firstlight-quay.v2.json`, then choose **Save to database** and wait for the
+   `firstlight-quay.v2.json`, then choose **Save draft** and wait for the
    acknowledged revision. Previous browser content is not assigned on sign-in. Use its preservation
    card to export it or explicitly import it into the verified account; both
    original recovery copies are retained.

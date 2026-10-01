@@ -230,3 +230,37 @@ The palette's **Theme** selector offers Alpine wet rock and snow for ordinary ho
 The curated alpine palette supplies rock material, stone slabs, slopes, folding/prism bridges, crumbling ledges and lights alongside spawn/checkpoint/goal markers. It does not generate mountains or offer vertical alpine hazards/climbing components. Legacy storm/cliff themes and their entities remain importable and editable, with shared Dart behavior and bounded fallback artwork. Official mountain composition and camp/sunrise scenes are absent from the palette/templates; mountain masters are excluded from the Web asset export. See the scope amendment in [ADR 0004](../../docs/adr/0004-alpine-ascent-and-reusable-themes.md).
 
 The published-map/API support gate is unchanged. Local theme support does not promise remote publication or mobile snapshot support through an unverified service. See [Alpine playtest handoff](../../docs/ALPINE_PLAYTEST.md).
+
+## Saved Versions
+
+**Save draft** writes the mutable account Working Draft. **Saved Versions** opens
+named checkpoint history; **Save version** requires a clean saved revision and
+accepts incomplete structurally valid V2 maps. Names are limited to 80 characters
+and optional notes to 1,000. Each history row shows the capture time, source
+revision and a tile thumbnail derived from the fixed hash-checked document.
+Selecting it opens the existing pan/zoom preview. **Play here** copies that fixed
+version into the existing desktop runtime and still requires playable validation.
+
+**Restore to draft…** requires explicit confirmation. With unsaved edits,
+**Save backup version, then restore** saves the current edits and captures a
+named backup before restoration; **Discard unsaved edits and restore** explicitly
+replaces them. Cancellation changes nothing. A storage conflict or failed recovery
+flush blocks restoration: close the panel, export JSON and resolve the recovery
+problem. Every previous Saved Version remains available. Phone playtest results
+and Approved Versions continue to refer to their original Level Snapshots.
+
+After a lost response, retry the original request. A restore retry acknowledges
+the original write; the UI reads the current draft again and only replaces the
+editor if revision and content still match. A later database edit or browser
+storage conflict leaves the open editor and recovery intact. Pending request IDs
+are scoped to the account and draft in tab storage. Unavailable storage produces
+an explicit warning, and account changes invalidate late responses.
+
+**Duplicate level** in the editor creates an independent project from the open
+map. The same action in Saved Versions copies that exact fixed V1 or V2 document,
+including incomplete V2 content, without copying publication or playtest identity.
+The current editor stays open and the copy appears in My stages.
+
+The [Saved Versions protocol](../../docs/SWAYBOUND_SAVED_VERSIONS.md) contains the
+API contract and database/browser acceptance checklist. New Web regression suites
+are under `src/versions/`; no runtime or test dependency was added.

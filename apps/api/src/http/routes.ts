@@ -3,6 +3,7 @@ import cors from '@fastify/cors'
 import { fromNodeHeaders } from 'better-auth/node'
 import type { Services } from '../services.js'
 import { ApiError, exactBody, revision, uuid } from './errors.js'
+import { savedVersionRoutes } from '../versions/routes.js'
 import { playtestRoutes } from '../playtests/routes.js'
 import { publishingRoutes } from '../publishing/routes.js'
 import { publicPlayRoutes } from '../public-play/routes.js'
@@ -89,6 +90,7 @@ export async function productRoutes(app: FastifyInstance, services: Services) {
     if (typeof body.archived !== 'boolean') throw new ApiError(400, 'INVALID_REQUEST', 'Expected an archive state')
     return drafts.archive(current.id, uuid(request.params.id), revision(body.expectedRevision), body.archived)
   })
+  await savedVersionRoutes(app, services, user)
   await playtestRoutes(app, services, user)
   await publishingRoutes(app, services, user)
   await publicPlayRoutes(app, services, user)
