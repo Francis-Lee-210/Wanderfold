@@ -243,3 +243,12 @@ Verification (2026-10-01):
 Focused coverage includes bell/mute configuration, preloaded-route reuse, cancellation of pending/queued playback on pause, non-blocking output failure, self-pulse and delayed-sequence rejection, subsequent voice activation, unchanged native session counts and the removed HUD overlay. Painter review covered ground contact with both deliveries directly in front of their refuges, the threshold mound/door, upward fine particles, all four closeup walk poses and held-brush left/jump/fall views. The production review directory contains the 49 current captures.
 
 An initial focused run found a test trying to instantiate the native audio plugin; the capture fixture now injects the optional cue probe. Later import cleanup temporarily removed an Alpine terrain import; it was restored and static analysis plus the Alpine suite rerun. These failures were fixed before the milestone commit. Physical microphone/bell interaction, wind appearance in motion and the complete phone playthrough remain user acceptance checks; synthetic input and painter captures do not establish them. Browser interaction remains unverified after the earlier access denial; no retry or workaround was attempted. Device delivery is recorded separately below.
+
+Milestone H local rollback point: **`5a2f520`**. Delivery preparation:
+
+- `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/round-door/build-preview.sh`: PASS; local author preview rebuilt.
+- `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/round_door_main.dart`: PASS; signed **316.9 MB** iPhone Profile package.
+- Byte comparison of 12 selected source files (all eight round-door level/stage files, manifest, new brush atlas, mound and bell) against both preview and iPhone asset bundles: PASS.
+- The first install attempt could not locate the previously available paired phone. A fresh CoreDevice listing showed it as **unavailable**. The new build is ready; installation and launch are not yet confirmed. No browser interaction was attempted.
+
+The branch remains `feat/66-hobbiton-mordor-journey-stage-5-3`; no push, PR or merge.
