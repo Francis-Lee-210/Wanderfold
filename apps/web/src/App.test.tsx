@@ -1,7 +1,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
-import { ACCESS_CHANGED_EVENT, localApi } from './projects/api'
+import { ACCESS_CHANGED_EVENT, LocalApi, localApi, RequestError } from './projects/api'
 import type { Account, ServerDraft } from './projects/api'
 import { blankSheet } from './editor/view/browser-draft'
 import { RecoveryStore } from './editor/core/recovery'
@@ -71,6 +71,35 @@ describe('Workshop account lifetime', () => {
     await screen.findByRole('heading', { name: 'A fresh beginning.' })
     await waitFor(() => expect(location.search).toBe(''))
     expect(screen.getByLabelText('Confirm password')).toBeInTheDocument()
+  })
+  it('loads an account project from its direct URL only after session confirmation', async () => {
+    history.replaceState(null, '', `/projects/${fixture.id}`)
+    vi.spyOn(localApi, 'me').mockResolvedValue(alice)
+    const get = vi.spyOn(LocalApi.prototype, 'get').mockResolvedValue(fixture)
+    render(<App />)
+    await screen.findByRole('heading', { name: 'Editing Alice map' })
+    expect(get).toHaveBeenCalledWith(fixture.id)
+    expect(location.pathname).toBe(`/projects/${fixture.id}`)
+  })
+  it('keeps a rejected project link out of the editor for another account', async () => {
+    history.replaceState(null, '', `/projects/${fixture.id}`)
+    vi.spyOn(localApi, 'me').mockResolvedValue(bob)
+    vi.spyOn(LocalApi.prototype, 'get').mockRejectedValue(new RequestError(404, 'DRAFT_NOT_FOUND', 'This project link is unavailable in this account.'))
+    render(<App />)
+    await screen.findByText('This project link is unavailable in this account.')
+    expect(screen.queryByRole('heading', { name: 'Editing Alice map' })).not.toBeInTheDocument()
+    expect(location.pathname).toBe(`/projects/${fixture.id}`)
+  })
+  it('keeps project URL and view in sync when browser back returns to the collection', async () => {
+    vi.spyOn(localApi, 'me').mockResolvedValue(alice)
+    render(<App />)
+    await screen.findByRole('heading', { name: 'Alice collection' })
+    fireEvent.click(screen.getByRole('button', { name: 'Open fixture' }))
+    expect(location.pathname).toBe(`/projects/${fixture.id}`)
+    await screen.findByRole('heading', { name: 'Editing Alice map' })
+    act(() => { history.back() })
+    await screen.findByRole('heading', { name: 'Alice collection' })
+    expect(location.pathname).toBe('/')
   })
   it('keeps the same account editor mounted during a temporary session-check failure and recovery', async () => {
     const me = vi.spyOn(localApi, 'me').mockResolvedValue(alice)
