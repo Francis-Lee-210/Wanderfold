@@ -2,11 +2,12 @@ import assert from 'node:assert/strict'
 import { cpus, totalmem } from 'node:os'
 import { createHash } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { dirname } from 'node:path'
+import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { execFileSync } from 'node:child_process'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
+import { installAccountBrowserFixture } from './account-browser-fixture.mjs'
 import { componentDefaults, createLevelV2, parseLevelV2, validateLevelV2 } from '@journalocracy/contracts'
 import { MEASUREMENT_VERSION, measure, waitForPlayableRuntime } from './issue50-browser-utils.mjs'
 
@@ -29,7 +30,10 @@ function maximum() {
 const representative = parseLevelV2(JSON.parse(await readFile(new URL('../../../docs/evidence/2026-09-08-editor/authored-map.v2.json', import.meta.url), 'utf8')))
 assert.deepEqual(validateLevelV2(representative, 'playable'), [])
 const fixtures = [['representative', representative], ['maximum', maximum()]]
-const server = await createServer({ root: webRoot, logLevel: 'error', server: { host: '127.0.0.1', port: 0 } })
+// A historical checkout may share installed node_modules, but must resolve its
+// own compiled validator rather than the current workspace symlink target.
+const contractsEntry = resolve(webRoot, '../../packages/contracts/dist/index.js')
+const server = await createServer({ root: webRoot, logLevel: 'error', resolve: { alias: { '@journalocracy/contracts': contractsEntry } }, server: { host: '127.0.0.1', port: 0 } })
 let browser
 const records = []
 async function tile(page, document) {
@@ -47,8 +51,9 @@ try {
   for (let sample = 1; sample <= 3; sample++) for (const [name, document] of fixtures) {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
     try {
+      await installAccountBrowserFixture(page, origin)
       await page.goto(origin)
-      await page.getByRole('button', { name: /browser-only sketchbook/ }).click()
+      await page.getByRole('button', { name: /Open stage/ }).click()
       await page.getByLabel('Import level JSON').setInputFiles({ name: `${name}.json`, mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(document)) })
       await page.getByText('Imported as an editable V2 document.').waitFor()
       const point = await tile(page, document)
@@ -73,7 +78,7 @@ try {
       observations.undo = await measure(page, async () => { await page.getByRole('button', { name: /Undo/ }).click(); await page.evaluate(() => new Promise(requestAnimationFrame)) })
       observations.dragPreview = await measure(page, async () => {
         await page.getByPlaceholder('Search palette…').fill('Low limestone arch')
-        const button = page.getByRole('button', { name: /Low limestone arch/ }); const source = await button.boundingBox(); const target = await page.locator('.stage-column canvas').first().boundingBox(); assert.ok(source && target)
+        const button = page.getByRole('button', { name: /^Low limestone arch/ }); const source = await button.boundingBox(); const target = await page.locator('.stage-column canvas').first().boundingBox(); assert.ok(source && target)
         await page.mouse.move(source.x + source.width / 2, source.y + source.height / 2); await page.mouse.down()
         await page.mouse.move(target.x + point.x, target.y + point.y, { steps: 3 })
         await page.evaluate(() => new Promise(requestAnimationFrame))
