@@ -313,8 +313,19 @@ class _State {
 /// Deterministic processed-input and signal-graph simulation. No Flutter,
 /// native sensor subscriptions, wall clock, randomness or rendering calls.
 class MechanismSimulation {
-  MechanismSimulation(this.level, this.staticWorld) {
+  MechanismSimulation(
+    this.level,
+    this.staticWorld, {
+    this.remotelyControlledTransports = const {},
+  }) {
     _states = {for (final entity in level.entities) entity.id: _State(entity)};
+    for (final id in remotelyControlledTransports) {
+      if (_states[id]?.transport == null) {
+        throw ArgumentError(
+          'Remote control requires an existing transport: $id',
+        );
+      }
+    }
     for (final state in _states.values) {
       if (state.entity.kind == ComponentKind.gate) {
         state.active = state.gateOpen;
@@ -334,6 +345,9 @@ class MechanismSimulation {
   }
   final LevelDocumentV2 level;
   final SolidCollisionWorld staticWorld;
+
+  /// Official opt-in only. Ordinary editor transports still require boarding.
+  final Set<String> remotelyControlledTransports;
   late final SolidCollisionWorld collision;
   late Map<String, _State> _states;
   late Map<String, _State> _checkpoint;
@@ -345,6 +359,50 @@ class MechanismSimulation {
   int _revision = 0;
   Iterable<MechanismView> get views => _order.map((id) => _states[id]!.view);
   MechanismView view(String id) => _states[id]!.view;
+
+  /// Explicit story operation; ordinary gates still follow their signal graph.
+  /// A closing gate cannot be placed through a protected actor.
+  bool setGateOpen(
+    String id,
+    bool open, {
+    Iterable<Aabb> protectedBodies = const [],
+  }) {
+    final state = _states[id];
+    if (state == null || state.entity.kind != ComponentKind.gate) {
+      throw ArgumentError('Story gate must exist: $id');
+    }
+    if (!open && protectedBodies.any(state.bounds.overlaps)) return false;
+    if (state.gateOpen != open) _revision++;
+    state.gateOpen = state.active = open;
+    return true;
+  }
+
+  /// Release a clasp only when the entire crossing is clear. The usual folding
+  /// update then raises the same board at its original rate, in reverse.
+  /// No previous level calls this operation, so their clasps remain permanent.
+  bool closeFoldingBridge(
+    String id, {
+    required Iterable<Aabb> protectedBodies,
+  }) {
+    final state = _states[id];
+    if (state == null || state.entity.kind != ComponentKind.foldingBridge) {
+      throw ArgumentError('Story crossing must be a folding bridge: $id');
+    }
+    final deck = state.bounds;
+    final occupied = Aabb(
+      left: deck.left,
+      right: deck.right,
+      top: deck.top - 120,
+      bottom: deck.bottom + 1,
+    );
+    if (!state.latched || protectedBodies.any(occupied.overlaps)) return false;
+    state.latched = state.active = state.materialized = false;
+    state.charge = state.progress = state.lockedAgeMs = 0;
+    state.outputs['active'] = false;
+    _revision++;
+    return true;
+  }
+
   MechanismView? riddenTransport(
     PlayerKinematicState player,
     GameTuning tuning,
@@ -423,7 +481,9 @@ class MechanismSimulation {
       state.enabled = _input(id, 'enabled') ?? true;
       final inArea =
           (state.activationBounds?.overlaps(body) ?? false) &&
-          (state.transport == null || _riding(state, carried, tuning));
+          (state.transport == null ||
+              _riding(state, carried, tuning) ||
+              (remotelyControlledTransports.contains(id) && carried.grounded));
       state.inputValue = inArea && state.enabled ? observed?.value : null;
       if (stationEntities == null &&
           state.stationGrace > 0 &&
@@ -491,6 +551,7 @@ class MechanismSimulation {
         case ComponentKind.blizzard:
         case ComponentKind.climbWall:
         case ComponentKind.piton:
+        case ComponentKind.flameVent:
         case ComponentKind.fallZone:
         case ComponentKind.playerSpawn:
         case ComponentKind.goal:
@@ -529,7 +590,11 @@ class MechanismSimulation {
           final amount = transport.requestDelta(
             distance: before,
             input: sample?.value,
-            riding: _riding(state, carried, tuning),
+            riding:
+                _riding(state, carried, tuning) ||
+                (remotelyControlledTransports.contains(id) &&
+                    inArea &&
+                    carried.grounded),
             ashore:
                 carried.grounded &&
                 staticWorld

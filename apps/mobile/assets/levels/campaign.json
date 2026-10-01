@@ -361,6 +361,22 @@
         "Tilt to lower timber bridges; rotate to align light bridges. Short sounds light your torch. Sustain your voice only on the exposed snow slope to resist the wind.",
         "Use Up/Down on climbable walls. A short sound beside a piton secures a safety rope; jump right, then left between peaks. Reach the summit and watch the sunrise to finish."
       ]
+    },
+    {
+      "id": "round-door-journey",
+      "chapter": 5,
+      "number": 3,
+      "kind": "story",
+      "asset": "round-door-journey.stage.json",
+      "title": "Beyond the Round Door",
+      "contentHash": "06bc3db71ea3d8376f62b0a2f2925996d2d819f104489893ffb124fea2fdc1f0",
+      "summary": "Accept Orren’s cloak, help Brin and Tavi, escape the cave beast and return to a lantern-lit feast.",
+      "briefing": [
+        "Begin in Willowmead without a cloak. Raise the watermill float and cross the orchard deliveries. Meet Orren and enter the round door after his gift.",
+        "Vents cycle through a clear mouth, warning sparks, active flames and cooling. Watch from safe ground, then cross. Lanterns save your latest safe position.",
+        "Tilt to unfold obsidian bridges and rotate to align the mirror bridge. Help both companions balance their crossing as the beast approaches. Call to echo stones, lower the rescue bridge and close it from the far bank once everyone is safe.",
+        "Return through the warm door, share the feast and receive a magic gouache paintbrush. Raise the brush, then walk into the final round door to complete this stage."
+      ]
     }
   ]
 }

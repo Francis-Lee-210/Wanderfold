@@ -1,3 +1,4 @@
+import { paintFlameVents } from './flame-renderer'
 import { paintAlpineFallback } from './alpine-fallback'
 import type { LevelDocumentV2 } from '@journalocracy/contracts'
 import { gouacheEntity, gouacheSprite, loadGouachePack } from '../art/gouache-pack'
@@ -63,5 +64,6 @@ export function renderGouacheRuntime(ctx: CanvasRenderingContext2D, size: {width
     for(const e of level.entities)if(e.kind==='fixedLamp'||e.kind==='checkpoint')hole((e.x+.5)*32,e.y*32-12,Number(e.parameters.radius??200))
     ctx.drawImage(lightLayer,cameraX,cameraY,800,height)
   }
+  paintFlameVents(ctx,state)
   ctx.restore()
 }

@@ -20,7 +20,7 @@ export function maxV2Dimension(other: number, axis: 'width' | 'height'): number 
   return Math.floor(V2_LIMITS.cells / (Number.isSafeInteger(other) && other >= minimum ? other : minimum));
 }
 export const RULES_VERSION = 'swaybound-1';
-export const ASSET_PACKS = ['paper-theatre-v1', 'pixel-ruins-v1', 'glowworm-gouache-v1', 'alpine-gouache-v1'] as const;
+export const ASSET_PACKS = ['paper-theatre-v1', 'pixel-ruins-v1', 'glowworm-gouache-v1', 'alpine-gouache-v1', 'round-door-gouache-v1'] as const;
 export const DECORATION_KINDS = ['none', 'grass', 'fan', 'cloud', 'gear', 'star'] as const;
 export type DecorationKind = typeof DECORATION_KINDS[number];
 export interface GridRect extends GridPoint { readonly width: number; readonly height: number }
@@ -61,8 +61,8 @@ export function validateLevelV2(value: unknown, mode: ValidationMode = 'draft'):
 }
 
 // Explicit trusted caller, never selected from a submitted document's fields.
-function validateWithLimits(value: unknown, mode: ValidationMode, officialGlowworm = false): readonly ValidationIssue[] {
-  const limits = officialGlowworm ? { ...V2_LIMITS, maxWidth: 512, maxHeight: 48, cells: 512 * 48, entities: 128, bytes: 786432 } : V2_LIMITS;
+function validateWithLimits(value: unknown, mode: ValidationMode, officialAssetPack?: 'glowworm-gouache-v1' | 'round-door-gouache-v1'): readonly ValidationIssue[] {
+  const limits = officialAssetPack ? { ...V2_LIMITS, maxWidth: 512, maxHeight: 48, cells: 512 * 48, entities: 128, bytes: 786432 } : V2_LIMITS;
   const issues: ValidationIssue[] = [];
   const issue = (path: string, code: string, message: string) => {
     if (issues.length < V2_LIMITS.issues - 1) issues.push({ path, code, message });
@@ -73,7 +73,7 @@ function validateWithLimits(value: unknown, mode: ValidationMode, officialGlowwo
     for (const key of keys) if (!Object.hasOwn(value, key)) issue(`${path}.${key}`, 'REQUIRED', 'Required field');
   };
   if (!record(value)) return [{ path: '$', code: 'TYPE', message: 'Expected level object' }];
-  if (officialGlowworm && value.assetPackId !== 'glowworm-gouache-v1') return [{ path: '$.assetPackId', code: 'ASSET_PACK', message: 'Official Glowworm region required' }];
+  if (officialAssetPack && value.assetPackId !== officialAssetPack) return [{ path: '$.assetPackId', code: 'ASSET_PACK', message: 'Matching official region asset pack required' }];
   try {
     if (new TextEncoder().encode(canonicalJson(value)).length > limits.bytes) return [{ path: '$', code: 'DOCUMENT_SIZE', message: `Maximum ${limits.bytes} UTF-8 bytes` }];
   } catch {
@@ -89,7 +89,7 @@ function validateWithLimits(value: unknown, mode: ValidationMode, officialGlowwo
   exact(value.dimensions, ['width', 'height', 'tileSize'], '$.dimensions');
   const { width, height, tileSize } = value.dimensions;
   if (!integer(width, limits.minWidth, limits.maxWidth) || !integer(height, limits.minHeight, limits.maxHeight) || width > Math.floor(limits.cells / height) || tileSize !== 32) {
-    issue('$.dimensions', 'DIMENSIONS', `Expected integer dimensions at least 16 × 12, at most ${limits.cells} cells, and tileSize 32${officialGlowworm ? '; official regions are at most 512 × 48' : ''}`); return issues;
+    issue('$.dimensions', 'DIMENSIONS', `Expected integer dimensions at least 16 × 12, at most ${limits.cells} cells, and tileSize 32${officialAssetPack ? '; official regions are at most 512 × 48' : ''}`); return issues;
   }
   const cells = width * height;
   const terrain = value.terrain;
@@ -296,7 +296,14 @@ export function parseLevelV2(value: unknown, mode: ValidationMode = 'draft'): Le
 
 /** Offline stage authoring only; public snapshots retain ordinary V2 limits. */
 export function parseOfficialGlowwormRegion(value: unknown): LevelDocumentV2 {
-  const issues = validateWithLimits(value, 'playable', true);
+  const issues = validateWithLimits(value, 'playable', 'glowworm-gouache-v1');
+  if (issues.length) throw new LevelValidationError(issues);
+  return structuredClone(value) as LevelDocumentV2;
+}
+
+/** Offline 5-3 authoring only. Public/editor callers still use parseLevelV2. */
+export function parseOfficialRoundDoorRegion(value: unknown): LevelDocumentV2 {
+  const issues = validateWithLimits(value, 'playable', 'round-door-gouache-v1');
   if (issues.length) throw new LevelValidationError(issues);
   return structuredClone(value) as LevelDocumentV2;
 }

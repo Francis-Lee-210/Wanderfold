@@ -6,7 +6,7 @@ The offline campaign needs neither Node nor a backend. The author reports
 manually checking levels 1-1 through 2-2; other levels need polishing. Current
 campaign numbering skips 2-2, so report the stage title and commit as well.
 
-This package contains the Android and iOS Flutter application. It uses Flutter 3.47.2 / Dart 3.13.2, Flame for presentation, and pure Dart movement/level simulation. **Play official levels** opens the offline journey with fifteen story stages, four independent device experiments, guides, completion unlocks and persisted progress. The nineteen official maps use the same editor-exported V2 format; the retired Garden Steps asset remains available for historical compatibility; physical sensor and final whole-product acceptance remain separate. See [campaign operation and modification boundaries](../../docs/SWAYBOUND_CAMPAIGN.md). Debug builds retain **The first fold**, a bundled V1 integration room. **Built-in workshop sample** opens the fixed offline demo bundled as `assets/levels/workshop-trial.v2.json`. To test a map saved in the Web editor, use **Enter workshop playtest** with its QR code, test code or Swaybound link.
+This package contains the Android and iOS Flutter application. It uses Flutter 3.47.2 / Dart 3.13.2, Flame for presentation, and pure Dart movement/level simulation. **Play official levels** opens the offline journey with eighteen story stages across five chapters, four independent device experiments, guides, completion unlocks and persisted progress. Ordinary maps and bounded Chapter 5 regions use the same editor-exported V2 format; the retired Garden Steps asset remains available for historical compatibility; physical sensor and final whole-product acceptance remain separate. See [campaign operation and modification boundaries](../../docs/SWAYBOUND_CAMPAIGN.md). Debug builds retain **The first fold**, a bundled V1 integration room. **Built-in workshop sample** opens the fixed offline demo bundled as `assets/levels/workshop-trial.v2.json`. To test a map saved in the Web editor, use **Enter workshop playtest** with its QR code, test code or Swaybound link.
 
 For normal play, choose **Play official levels → 1-1 · Firstlight Quay → Start stage**. **Begin · The first fold** is a retained debug fixture. The bottom SafeArea controls move left/right and jump; tapping and holding jump have different heights. Keyboard A/D or Left/Right moves, Space jumps, R opens restart options and Escape pauses. Pause, losing native window focus and backgrounding clear input; returning from the background requires Continue. In Settings, **Tap to hold controls** optionally makes each control a toggle: tap again to release, or tap the opposite direction to switch. This also exposes enabled accessibility actions. The default remains pointer-held movement and jump.
 
@@ -203,3 +203,24 @@ concept references, prompts and reproduction instructions live in
 [the production pack](../../art/alpine-ascent/production/README.md).
 Historical 5-2 evidence and unused art trials have been removed; final evidence
 will be prepared after user confirmation.
+
+
+## Chapter 5-3: Beyond the Round Door
+
+Use **`lib/main.dart`** for the integrated application: Home → Play official
+levels → Chapter 5 → **5-3 · Beyond the Round Door**, unlocked after 5-2.
+For a signed device test package, run from the repository root:
+
+```bash
+SWAYBOUND_FLUTTER_SDK=/path/to/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
+```
+
+`lib/round_door_main.dart` is an isolated inspection entry with separate saves;
+installing that target opens only the preview, without Home or the journey.
+Both entries now use the same `paperTheme()` and the stage reuses `LevelHud`,
+`ThumbControls`, `LevelMenuPanel`, settings and campaign save/completion handling.
+See [campaign/UI verification](../../docs/evidence/2026-10-01-round-door-campaign/README.md).
+
+The normal `lib/main.dart` campaign adds **5-3** after Alpine Ascent. It includes seven connected regions: a watermill orchard, Orren’s cloak gift, thermal flight, linked vents, lava tide, basalt rockfall, Brin and Tavi’s cooperative crossing and echo-assisted escape, a final bridge raised from the far bank, and the return feast/paintbrush finale. The orchard is now 108 cells wide with four raised refuges, and the rescue route is 176 cells wide. Official long-map parsing reuses the existing bounded 5-1 path without changing public editor limits. Upward gouache wind particles mark the cloak lift; three/four-rock crumbling sequences require quick passage. Landing on the first lava island starts the irregular-surface rise. Echo stones share the headlamp sound input; the final bridge has a wider reverse crank. After the brush-raising scene, control returns and entering the last round door completes the stage. Completing 5-2 unlocks it; no real progress is pre-cleared.
+
+See the [current guide](../../docs/SWAYBOUND_CHAPTER_5_LEVEL_3_GUIDE.md) and [revision log](../../docs/SWAYBOUND_CHAPTER_5_LEVEL_3_REVISION_LOG.md) for the isolated preview, exact checks and remaining device acceptance, and the [Chapter 5 reuse audit](../../docs/SWAYBOUND_CHAPTER_5_REUSE_REPORT.md) for shared code and the remaining orchestration duplication.

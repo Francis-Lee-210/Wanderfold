@@ -3,6 +3,7 @@ import 'dart:convert';
 import '../../mobile/lib/gameplay/input/equivalent_world_input.dart';
 import '../../mobile/lib/gameplay/movement/player_input_frame.dart';
 import '../../mobile/lib/gameplay/world/compass_bridge.dart';
+import '../../mobile/lib/gameplay/world/flame_mechanics.dart';
 import '../../mobile/lib/gameplay/world/level_simulation.dart';
 import '../../mobile/lib/gameplay/world/mechanism_simulation.dart';
 import '../../mobile/lib/levels/component_catalogue.dart';
@@ -295,6 +296,20 @@ class DesktopPlaytestEngine {
           index++
         )
           if (simulation.isCheckpointVisited(index)) index,
+      ],
+      'flames': [
+        for (final f in simulation.flames?.views ?? const <FlameView>[])
+          {
+            'id': f.entity.id,
+            'phase': f.phase.name,
+            'progress': f.progress,
+            'bounds': {
+              'left': f.bounds.left,
+              'top': f.bounds.top,
+              'right': f.bounds.right,
+              'bottom': f.bounds.bottom,
+            },
+          },
       ],
       'alpine': simulation.alpine == null
           ? null

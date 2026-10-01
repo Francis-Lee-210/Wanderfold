@@ -1,3 +1,5 @@
+import { renderRoundDoorRuntime } from './round-door-renderer'
+import { paintFlameVents } from './flame-renderer'
 import { paintAlpineFallback } from './alpine-fallback'
 import { renderAlpineRuntime } from './alpine-renderer'
 import { renderGouacheRuntime } from './gouache-renderer'
@@ -329,6 +331,7 @@ function cameraFrame(document: LevelDocumentV2, state: DesktopState): Bounds {
  */
 export function renderDesktopPlaytest(ctx: CanvasRenderingContext2D, size: { width: number; height: number }, document: LevelDocumentV2, state: DesktopState): void {
   if (size.width <= 0 || size.height <= 0) return
+  if (document.assetPackId === 'round-door-gouache-v1') { renderRoundDoorRuntime(ctx,size,document,state,(e,m,v)=>mechanism(ctx,e,m,v)); return }
   if (document.assetPackId === 'alpine-gouache-v1') { renderAlpineRuntime(ctx, size, document, state, (e,m,visible) => {
     if(e.kind.startsWith('spike')) drawPaperSpike(ctx,e.kind,e.x*32,e.y*32,document.terrain[e.y*document.dimensions.width+e.x]==='solid',spikeHasSolidBacking(document.terrain,document.dimensions.width,e.x,e.y,e.kind),e.definitionVersion===2)
     else mechanism(ctx,e,m,visible)
@@ -401,5 +404,6 @@ export function renderDesktopPlaytest(ctx: CanvasRenderingContext2D, size: { wid
   ctx.save(); ctx.translate(player.x, player.y + 14)
   if (leftFacing) ctx.scale(-1, 1)
   drawPaperSprite(ctx, `traveller-${pose}-${frame}`, -16, -38, 40, 40); ctx.restore()
+  paintFlameVents(ctx,state)
   ctx.restore()
 }

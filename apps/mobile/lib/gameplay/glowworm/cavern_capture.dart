@@ -85,6 +85,7 @@ class CavernCapture extends ChangeNotifier {
   Future<void> start({
     required bool microphone,
     required bool tilt,
+    bool verticalTilt = false,
     bool caveAmbience = false,
     bool heading = false,
     bool rotation = false,
@@ -143,9 +144,10 @@ class CavernCapture extends ChangeNotifier {
           _playingAsset = null;
         }
         if (_closed || generation != _generation) return;
-        if (!author && (tilt || microphone)) {
+        if (!author && (tilt || verticalTilt || microphone)) {
           await session.start([
             if (tilt) ChannelSource.tiltX,
+            if (verticalTilt) ChannelSource.tiltY,
             if (heading) ChannelSource.heading,
             if (rotation) ChannelSource.relativeRotation,
             if (microphone) ChannelSource.audioPulse,
@@ -153,8 +155,12 @@ class CavernCapture extends ChangeNotifier {
           ]);
         }
         if (_closed || generation != _generation) return;
-        if (!author && (microphone || tilt)) {
-          final problem = blockedReason(microphone: microphone, tilt: tilt);
+        if (!author && (microphone || tilt || verticalTilt)) {
+          final problem = blockedReason(
+            microphone: microphone,
+            tilt: tilt,
+            verticalTilt: verticalTilt,
+          );
           if (!session.running || problem != null) {
             error = problem ?? session.message;
             await session.stop();
@@ -174,9 +180,14 @@ class CavernCapture extends ChangeNotifier {
     return op;
   }
 
-  String? blockedReason({required bool microphone, required bool tilt}) {
+  String? blockedReason({
+    required bool microphone,
+    required bool tilt,
+    bool verticalTilt = false,
+  }) {
     for (final source in [
       if (tilt) ChannelSource.tiltX,
+      if (verticalTilt) ChannelSource.tiltY,
       if (microphone) ChannelSource.audioPulse,
     ]) {
       final signal = session.signal(source);

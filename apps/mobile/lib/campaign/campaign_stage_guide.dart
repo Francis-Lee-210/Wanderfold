@@ -79,7 +79,9 @@ class _StageGuide extends StatelessWidget {
           ),
           _StageRecord(controller: controller, level: level),
           Text(
-            signals.isEmpty
+            level.roundDoor != null
+                ? 'Move and jump with the shared touch controls. Tilt at the watermill and bridge cranks; rotate at the mirror. Echo stones require a short sound or clap, with no touch substitute. Microphone and motion access may be needed; follow the in-game hint.'
+                : signals.isEmpty
                 ? 'Movement and jump · No sensor permission needed.'
                 : 'World inputs: $signals. Touch alternatives are always available; native capture starts only when you choose it.',
           ),

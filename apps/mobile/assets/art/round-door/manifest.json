@@ -1,0 +1,2111 @@
+{
+  "schemaVersion": 1,
+  "id": "round-door-gouache-v1",
+  "files": {
+    "hero-bare-v1": {
+      "file": "hero-bare-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "d8d8bfbb6a5674ef7e752f95c99e6589e96907b575e6df6e23ae5aa20e47d7bc"
+    },
+    "hero-cloak-v1": {
+      "file": "hero-cloak-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "15e176a42de0f1a2f5327e1debba7c8214707242c346f9b99567867dd06b8288"
+    },
+    "hero-gifts-v1": {
+      "file": "hero-gifts-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "ebfd1d190660e69955c613c731b9950e54b877492a5e217a05be108c608599ea"
+    },
+    "mordor-distance-v1": {
+      "file": "mordor-distance-v1.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "813976bc2986d13fe669d4b7c88248228ffc29688d5c76d46f933313c34ed294"
+    },
+    "terrain-props-v1": {
+      "file": "terrain-props-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "efefbaab94136e2bd9ad683ac209474570ea14672707e670899cbf83fa415748"
+    },
+    "portal-feast-v1": {
+      "file": "portal-feast-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "f5bab55107ac1ae759e8f8017dc9eaeca28ea9ce3950126c47b67c4edeb226bb"
+    },
+    "flame-frames-v1": {
+      "file": "flame-frames-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "d0fecfe3ca330a93b999cc326edfe10c794d30c418d82062c4519ce43e4c604c"
+    },
+    "cinder-beast-v3": {
+      "file": "cinder-beast-v3.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "c85701153dd40053b16e7fafe8e8383bb537b2e5e9f985766b990cb0dd5d51c6"
+    },
+    "hero-motion-v2": {
+      "file": "hero-motion-v2.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "b86cbe5a6cd7507b522bb8b00746c47d8583f3c0bb24644ca53201921e1d8885"
+    },
+    "hero-story-v2": {
+      "file": "hero-story-v2.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "6a0a95feb292cd7cbbb06f5885e5ee5426d21efffb33afc5ef9dce86151f4bfc"
+    },
+    "basalt-crumble-v2": {
+      "file": "basalt-crumble-v2.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "9bafc4e643fc4b5aa993562f41d32b76f2ffc9ce14d96cf60451d71d1f27f6f4"
+    },
+    "volcanic-props-v2": {
+      "file": "volcanic-props-v2.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "7f97191c598e45d35b409b655604de2b13e2cb3dac354bb11c6effd0be22dcac"
+    },
+    "village-props-v2": {
+      "file": "village-props-v2.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "174f3d234632a6269cc60bae8416c687d891c5d7feeeea893d39af9e873394ee"
+    },
+    "meadow-village-day-v2": {
+      "file": "meadow-village-day-v2.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "ef38c9b002044d53c5c9961ab9c842154305e1e10af3ecd8a059fb8aa3a37712"
+    },
+    "meadow-village-night-v2": {
+      "file": "meadow-village-night-v2.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "d630d6fbc34f591cd3d4a89f410c30b97abc4832383a9c92be5d66abfa47f444"
+    },
+    "village-friends-v4": {
+      "file": "village-friends-v4.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "f6dd3b619a14e5c96687475ef60bd1a0c82512ff1d9a527a98484f8dae867cc6"
+    },
+    "grey-wizard-v5": {
+      "file": "grey-wizard-v5.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "d66aa82ddc9b8b800d1438cca01265603b2c793bd24cea7a49c48ca820425795"
+    },
+    "feast-cottage-v1": {
+      "file": "feast-cottage-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "5fd355e8a11f9911845b585fcae838ef08c40b392aae684c6e641def54a9fb52"
+    },
+    "orchard-fittings-v1": {
+      "file": "orchard-fittings-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "5b968e231faed7b97909aa99f7d8f367abf14ed64f37a8f051ec51d6ca546efa"
+    },
+    "painted-fluids-v1": {
+      "file": "painted-fluids-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "a03ea7b76ce2553b20210087c27a39bccbb51ee185c26f390a392fd71cb4a38c"
+    },
+    "rescue-gate-v1": {
+      "file": "rescue-gate-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "833c6a14739ffcb9d59d0856853ab59db07942e165f89980e2bbae5cea5269c9"
+    },
+    "hero-brush-raise-v2": {
+      "file": "hero-brush-raise-v2.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "6227e856a814b043bf5c1794863afee31d3036e5866ecb9374211156bba3d37c"
+    },
+    "feast-table-v3": {
+      "file": "feast-table-v3.png",
+      "width": 1983,
+      "height": 793,
+      "sha256": "48bd98965c6b9c215c45b474dc4ada2234279e8a414ed921f4950e08b7c131e8"
+    },
+    "hero-brush-motion-v1": {
+      "file": "hero-brush-motion-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "b13bfd026b3002a95a5ac0ccbe1f71659383bbf1f8679d61e11579c87c4bfa16"
+    },
+    "threshold-mound-v1": {
+      "file": "threshold-mound-v1.png",
+      "width": 1902,
+      "height": 827,
+      "sha256": "bb60f7ef013f4f8c6f5b083f42daa7493dff4b588f02da926f1376c9a251666a"
+    },
+    "pressure-plate-v1": {
+      "file": "pressure-plate-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "203b7f0cea931b26d46152b483003aeb9810cb08ada1714625b29917337b64ec"
+    },
+    "obsidian-portal-v1": {
+      "file": "obsidian-portal-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "5455f23c5af2c2fddd738ff5bb03e5b6fcbfd90a020a10024fdc806c8a3e2b70"
+    },
+    "volcanic-spikes-v1": {
+      "file": "volcanic-spikes-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "504e6df02a137d0d8fe777335c51ec0823c6d13e16b34e09a5af2d6edca3c83b"
+    }
+  },
+  "sprites": {
+    "hero-bare-idle": {
+      "asset": "hero-bare-v1",
+      "rect": [
+        0,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-bare-walk-0": {
+      "asset": "hero-bare-v1",
+      "rect": [
+        384,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-bare-walk-1": {
+      "asset": "hero-bare-v1",
+      "rect": [
+        768,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-bare-walk-2": {
+      "asset": "hero-bare-v1",
+      "rect": [
+        1152,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-bare-walk-3": {
+      "asset": "hero-bare-v1",
+      "rect": [
+        0,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-bare-jump": {
+      "asset": "hero-bare-v1",
+      "rect": [
+        384,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-bare-fall": {
+      "asset": "hero-bare-v1",
+      "rect": [
+        768,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-bare-sit": {
+      "asset": "hero-bare-v1",
+      "rect": [
+        1152,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-idle": {
+      "asset": "hero-cloak-v1",
+      "rect": [
+        0,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-walk-0": {
+      "asset": "hero-motion-v2",
+      "rect": [
+        0,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-walk-1": {
+      "asset": "hero-motion-v2",
+      "rect": [
+        384,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-walk-2": {
+      "asset": "hero-motion-v2",
+      "rect": [
+        768,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-walk-3": {
+      "asset": "hero-motion-v2",
+      "rect": [
+        1152,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-jump": {
+      "asset": "hero-cloak-v1",
+      "rect": [
+        384,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-fall": {
+      "asset": "hero-cloak-v1",
+      "rect": [
+        768,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-sit": {
+      "asset": "hero-cloak-v1",
+      "rect": [
+        1152,
+        512,
+        384,
+        512
+      ]
+    },
+    "front-bare": {
+      "asset": "hero-gifts-v1",
+      "rect": [
+        0,
+        0,
+        384,
+        560
+      ]
+    },
+    "front-cloak": {
+      "asset": "hero-gifts-v1",
+      "rect": [
+        384,
+        0,
+        384,
+        560
+      ]
+    },
+    "receive": {
+      "asset": "hero-story-v2",
+      "rect": [
+        768,
+        0,
+        384,
+        512
+      ]
+    },
+    "inspect-brush": {
+      "asset": "hero-story-v2",
+      "rect": [
+        1152,
+        0,
+        384,
+        512
+      ]
+    },
+    "toast": {
+      "asset": "hero-story-v2",
+      "rect": [
+        0,
+        512,
+        384,
+        512
+      ]
+    },
+    "plate": {
+      "asset": "hero-story-v2",
+      "rect": [
+        384,
+        512,
+        384,
+        512
+      ]
+    },
+    "floating-cloak": {
+      "asset": "hero-story-v2",
+      "rect": [
+        792,
+        552,
+        440,
+        400
+      ]
+    },
+    "brush": {
+      "asset": "hero-story-v2",
+      "rect": [
+        1272,
+        544,
+        184,
+        432
+      ]
+    },
+    "brush-raise-0": {
+      "asset": "hero-brush-raise-v2",
+      "rect": [
+        0,
+        0,
+        512,
+        768
+      ]
+    },
+    "brush-raise-1": {
+      "asset": "hero-brush-raise-v2",
+      "rect": [
+        512,
+        0,
+        512,
+        768
+      ]
+    },
+    "brush-raise-2": {
+      "asset": "hero-brush-raise-v2",
+      "rect": [
+        0,
+        768,
+        512,
+        768
+      ]
+    },
+    "brush-raise-3": {
+      "asset": "hero-brush-raise-v2",
+      "rect": [
+        512,
+        768,
+        512,
+        768
+      ]
+    },
+    "hero-cloak-unfold": {
+      "asset": "hero-motion-v2",
+      "rect": [
+        0,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-thermal": {
+      "asset": "hero-motion-v2",
+      "rect": [
+        384,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-glide": {
+      "asset": "hero-motion-v2",
+      "rect": [
+        768,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-land": {
+      "asset": "hero-motion-v2",
+      "rect": [
+        1152,
+        512,
+        384,
+        512
+      ]
+    },
+    "wizard-idle": {
+      "asset": "grey-wizard-v5",
+      "rect": [
+        0,
+        0,
+        384,
+        512
+      ]
+    },
+    "wizard-walk-0": {
+      "asset": "grey-wizard-v5",
+      "rect": [
+        384,
+        0,
+        384,
+        512
+      ]
+    },
+    "wizard-walk-1": {
+      "asset": "grey-wizard-v5",
+      "rect": [
+        768,
+        0,
+        384,
+        512
+      ]
+    },
+    "wizard-request": {
+      "asset": "grey-wizard-v5",
+      "rect": [
+        1152,
+        0,
+        384,
+        512
+      ]
+    },
+    "wizard-cast": {
+      "asset": "grey-wizard-v5",
+      "rect": [
+        0,
+        512,
+        384,
+        512
+      ]
+    },
+    "wizard-offer": {
+      "asset": "grey-wizard-v5",
+      "rect": [
+        384,
+        512,
+        384,
+        512
+      ]
+    },
+    "wizard-toast": {
+      "asset": "grey-wizard-v5",
+      "rect": [
+        768,
+        512,
+        384,
+        512
+      ]
+    },
+    "wizard-rest": {
+      "asset": "grey-wizard-v5",
+      "rect": [
+        1152,
+        512,
+        384,
+        512
+      ]
+    },
+    "brin-idle": {
+      "asset": "village-friends-v4",
+      "rect": [
+        0,
+        0,
+        384,
+        512
+      ]
+    },
+    "brin-walk-0": {
+      "asset": "village-friends-v4",
+      "rect": [
+        384,
+        0,
+        384,
+        512
+      ]
+    },
+    "brin-walk-1": {
+      "asset": "village-friends-v4",
+      "rect": [
+        768,
+        0,
+        384,
+        512
+      ]
+    },
+    "brin-wave": {
+      "asset": "village-friends-v4",
+      "rect": [
+        1152,
+        0,
+        384,
+        512
+      ]
+    },
+    "tavi-idle": {
+      "asset": "village-friends-v4",
+      "rect": [
+        0,
+        512,
+        384,
+        512
+      ]
+    },
+    "tavi-walk-0": {
+      "asset": "village-friends-v4",
+      "rect": [
+        384,
+        512,
+        384,
+        512
+      ]
+    },
+    "tavi-walk-1": {
+      "asset": "village-friends-v4",
+      "rect": [
+        768,
+        512,
+        384,
+        512
+      ]
+    },
+    "tavi-wave": {
+      "asset": "village-friends-v4",
+      "rect": [
+        1152,
+        512,
+        384,
+        512
+      ]
+    },
+    "beast-watch": {
+      "asset": "cinder-beast-v3",
+      "rect": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    "beast-run-0": {
+      "asset": "cinder-beast-v3",
+      "rect": [
+        512,
+        0,
+        512,
+        512
+      ]
+    },
+    "beast-run-1": {
+      "asset": "cinder-beast-v3",
+      "rect": [
+        1024,
+        0,
+        512,
+        512
+      ]
+    },
+    "beast-leap": {
+      "asset": "cinder-beast-v3",
+      "rect": [
+        0,
+        512,
+        512,
+        512
+      ]
+    },
+    "beast-land": {
+      "asset": "cinder-beast-v3",
+      "rect": [
+        512,
+        512,
+        512,
+        512
+      ]
+    },
+    "beast-stop": {
+      "asset": "cinder-beast-v3",
+      "rect": [
+        1024,
+        512,
+        512,
+        512
+      ]
+    },
+    "crumble-0": {
+      "asset": "basalt-crumble-v2",
+      "rect": [
+        0,
+        220,
+        512,
+        370
+      ]
+    },
+    "crumble-1": {
+      "asset": "basalt-crumble-v2",
+      "rect": [
+        512,
+        220,
+        512,
+        370
+      ]
+    },
+    "crumble-2": {
+      "asset": "basalt-crumble-v2",
+      "rect": [
+        1024,
+        220,
+        512,
+        370
+      ]
+    },
+    "crumble-3": {
+      "asset": "basalt-crumble-v2",
+      "rect": [
+        0,
+        630,
+        512,
+        370
+      ]
+    },
+    "crumble-4": {
+      "asset": "basalt-crumble-v2",
+      "rect": [
+        512,
+        630,
+        512,
+        370
+      ]
+    },
+    "crumble-5": {
+      "asset": "basalt-crumble-v2",
+      "rect": [
+        1024,
+        630,
+        512,
+        370
+      ]
+    },
+    "flame-0": {
+      "asset": "flame-frames-v1",
+      "rect": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    "flame-1": {
+      "asset": "flame-frames-v1",
+      "rect": [
+        512,
+        0,
+        512,
+        512
+      ]
+    },
+    "flame-2": {
+      "asset": "flame-frames-v1",
+      "rect": [
+        1024,
+        0,
+        512,
+        512
+      ]
+    },
+    "flame-3": {
+      "asset": "flame-frames-v1",
+      "rect": [
+        0,
+        512,
+        512,
+        512
+      ]
+    },
+    "flame-4": {
+      "asset": "flame-frames-v1",
+      "rect": [
+        512,
+        512,
+        512,
+        512
+      ]
+    },
+    "flame-5": {
+      "asset": "flame-frames-v1",
+      "rect": [
+        1024,
+        512,
+        512,
+        512
+      ]
+    },
+    "village-day": {
+      "asset": "meadow-village-day-v2",
+      "rect": [
+        0,
+        0,
+        1672,
+        941
+      ]
+    },
+    "village-night": {
+      "asset": "meadow-village-night-v2",
+      "rect": [
+        0,
+        0,
+        1672,
+        941
+      ]
+    },
+    "feast-cottage": {
+      "asset": "feast-cottage-v1",
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ]
+    },
+    "gate-frame": {
+      "asset": "rescue-gate-v1",
+      "rect": [
+        36,
+        26,
+        890,
+        917
+      ]
+    },
+    "gate-leaf": {
+      "asset": "rescue-gate-v1",
+      "rect": [
+        949,
+        30,
+        515,
+        906
+      ]
+    },
+    "lava-face": {
+      "asset": "painted-fluids-v1",
+      "rect": [
+        0,
+        0,
+        1536,
+        512
+      ]
+    },
+    "water-face": {
+      "asset": "painted-fluids-v1",
+      "rect": [
+        0,
+        512,
+        1536,
+        512
+      ]
+    },
+    "orchard-cellar": {
+      "asset": "orchard-fittings-v1",
+      "rect": [
+        29,
+        284,
+        970,
+        561
+      ]
+    },
+    "checkpoint-lamp": {
+      "asset": "orchard-fittings-v1",
+      "rect": [
+        1028,
+        170,
+        460,
+        693
+      ]
+    },
+    "cinder-distance": {
+      "asset": "mordor-distance-v1",
+      "rect": [
+        0,
+        0,
+        1774,
+        887
+      ]
+    },
+    "waterwheel": {
+      "asset": "village-props-v2",
+      "rect": [
+        28,
+        76,
+        473,
+        467
+      ]
+    },
+    "sluice": {
+      "asset": "village-props-v2",
+      "rect": [
+        551,
+        153,
+        489,
+        390
+      ]
+    },
+    "float-deck": {
+      "asset": "village-props-v2",
+      "rect": [
+        1010,
+        218,
+        506,
+        327
+      ]
+    },
+    "apple-barrel": {
+      "asset": "village-props-v2",
+      "rect": [
+        42,
+        621,
+        404,
+        321
+      ]
+    },
+    "apple-cart": {
+      "asset": "village-props-v2",
+      "rect": [
+        488,
+        624,
+        557,
+        309
+      ]
+    },
+    "orchard-exit": {
+      "asset": "village-props-v2",
+      "rect": [
+        1066,
+        607,
+        420,
+        343
+      ]
+    },
+    "grass-surface": {
+      "asset": "terrain-props-v1",
+      "rect": [
+        25,
+        238,
+        462,
+        198
+      ]
+    },
+    "ash-surface": {
+      "asset": "terrain-props-v1",
+      "rect": [
+        541,
+        241,
+        455,
+        215
+      ]
+    },
+    "grass-fill": {
+      "asset": "terrain-props-v1",
+      "rect": [
+        120,
+        318,
+        250,
+        110
+      ]
+    },
+    "ash-fill": {
+      "asset": "terrain-props-v1",
+      "rect": [
+        650,
+        315,
+        270,
+        120
+      ]
+    },
+    "bridge": {
+      "asset": "volcanic-props-v2",
+      "rect": [
+        105,
+        252,
+        490,
+        118
+      ]
+    },
+    "bridge-control": {
+      "asset": "volcanic-props-v2",
+      "rect": [
+        611,
+        76,
+        403,
+        371
+      ]
+    },
+    "trail-exit": {
+      "asset": "volcanic-props-v2",
+      "rect": [
+        19,
+        500,
+        550,
+        441
+      ]
+    },
+    "basalt-rock": {
+      "asset": "volcanic-props-v2",
+      "rect": [
+        610,
+        574,
+        376,
+        366
+      ]
+    },
+    "echo-stone": {
+      "asset": "volcanic-props-v2",
+      "rect": [
+        1041,
+        537,
+        471,
+        407
+      ]
+    },
+    "vent": {
+      "asset": "volcanic-props-v2",
+      "rect": [
+        1014,
+        166,
+        508,
+        287
+      ]
+    },
+    "pressure-plate-idle": {
+      "asset": "pressure-plate-v1",
+      "rect": [
+        42,
+        393,
+        718,
+        256
+      ]
+    },
+    "pressure-plate-pressed": {
+      "asset": "pressure-plate-v1",
+      "rect": [
+        793,
+        444,
+        702,
+        205
+      ]
+    },
+    "crumble": {
+      "asset": "terrain-props-v1",
+      "rect": [
+        545,
+        691,
+        465,
+        250
+      ]
+    },
+    "mirror": {
+      "asset": "terrain-props-v1",
+      "rect": [
+        1066,
+        532,
+        322,
+        405
+      ]
+    },
+    "receiver": {
+      "asset": "terrain-props-v1",
+      "rect": [
+        1360,
+        770,
+        150,
+        172
+      ]
+    },
+    "door-closed": {
+      "asset": "portal-feast-v1",
+      "rect": [
+        0,
+        0,
+        500,
+        505
+      ]
+    },
+    "door-open": {
+      "asset": "portal-feast-v1",
+      "rect": [
+        510,
+        0,
+        455,
+        505
+      ]
+    },
+    "table": {
+      "asset": "feast-table-v3",
+      "rect": [
+        45,
+        264,
+        1894,
+        321
+      ]
+    },
+    "hero-brush-walk-0": {
+      "asset": "hero-brush-motion-v1",
+      "rect": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    "hero-brush-walk-1": {
+      "asset": "hero-brush-motion-v1",
+      "rect": [
+        512,
+        0,
+        512,
+        512
+      ]
+    },
+    "hero-brush-walk-2": {
+      "asset": "hero-brush-motion-v1",
+      "rect": [
+        1024,
+        0,
+        512,
+        512
+      ]
+    },
+    "hero-brush-walk-3": {
+      "asset": "hero-brush-motion-v1",
+      "rect": [
+        0,
+        512,
+        512,
+        512
+      ]
+    },
+    "hero-brush-jump": {
+      "asset": "hero-brush-motion-v1",
+      "rect": [
+        512,
+        512,
+        512,
+        512
+      ]
+    },
+    "hero-brush-fall": {
+      "asset": "hero-brush-motion-v1",
+      "rect": [
+        1024,
+        512,
+        512,
+        512
+      ]
+    },
+    "threshold-mound": {
+      "asset": "threshold-mound-v1",
+      "rect": [
+        37,
+        127,
+        1820,
+        553
+      ]
+    },
+    "obsidian-portal": {
+      "asset": "obsidian-portal-v1",
+      "rect": [
+        63,
+        120,
+        1129,
+        1021
+      ]
+    },
+    "volcanic-spikes": {
+      "asset": "volcanic-spikes-v1",
+      "rect": [
+        237,
+        137,
+        1081,
+        755
+      ]
+    },
+    "chair": {
+      "asset": "portal-feast-v1",
+      "rect": [
+        118,
+        574,
+        300,
+        397
+      ]
+    },
+    "lanterns": {
+      "asset": "portal-feast-v1",
+      "rect": [
+        570,
+        517,
+        363,
+        470
+      ]
+    },
+    "host-serve": {
+      "asset": "portal-feast-v1",
+      "rect": [
+        1000,
+        551,
+        255,
+        432
+      ]
+    },
+    "host-toast": {
+      "asset": "portal-feast-v1",
+      "rect": [
+        1260,
+        548,
+        265,
+        428
+      ]
+    }
+  },
+  "anchors": {
+    "hero-bare-idle": {
+      "feet": 499,
+      "height": 454,
+      "pivot": 197
+    },
+    "hero-bare-walk-0": {
+      "feet": 494,
+      "height": 453,
+      "pivot": 206.5
+    },
+    "hero-bare-walk-1": {
+      "feet": 497,
+      "height": 450,
+      "pivot": 198.5
+    },
+    "hero-bare-walk-2": {
+      "feet": 496,
+      "height": 450,
+      "pivot": 202.5
+    },
+    "hero-bare-walk-3": {
+      "feet": 489,
+      "height": 446,
+      "pivot": 216
+    },
+    "hero-bare-jump": {
+      "feet": 419,
+      "height": 388,
+      "pivot": 205
+    },
+    "hero-bare-fall": {
+      "feet": 483,
+      "height": 424,
+      "pivot": 220
+    },
+    "hero-bare-sit": {
+      "feet": 479,
+      "height": 382,
+      "pivot": 201.5
+    },
+    "hero-cloak-idle": {
+      "feet": 506,
+      "height": 446,
+      "pivot": 192
+    },
+    "hero-cloak-walk-0": {
+      "feet": 509,
+      "height": 461,
+      "pivot": 206
+    },
+    "hero-cloak-walk-1": {
+      "feet": 509,
+      "height": 459,
+      "pivot": 187
+    },
+    "hero-cloak-walk-2": {
+      "feet": 509,
+      "height": 456,
+      "pivot": 195
+    },
+    "hero-cloak-walk-3": {
+      "feet": 509,
+      "height": 456,
+      "pivot": 198.5
+    },
+    "hero-cloak-jump": {
+      "feet": 409,
+      "height": 370,
+      "pivot": 193
+    },
+    "hero-cloak-fall": {
+      "feet": 459,
+      "height": 405,
+      "pivot": 204.5
+    },
+    "hero-cloak-sit": {
+      "feet": 470,
+      "height": 308,
+      "pivot": 203
+    },
+    "front-bare": {
+      "feet": 544,
+      "height": 508,
+      "pivot": 209.5
+    },
+    "front-cloak": {
+      "feet": 544,
+      "height": 504,
+      "pivot": 202
+    },
+    "receive": {
+      "feet": 512,
+      "height": 490,
+      "pivot": 203
+    },
+    "inspect-brush": {
+      "feet": 512,
+      "height": 490,
+      "pivot": 175
+    },
+    "toast": {
+      "feet": 478,
+      "height": 478,
+      "pivot": 204.5
+    },
+    "plate": {
+      "feet": 476,
+      "height": 476,
+      "pivot": 206
+    },
+    "floating-cloak": {
+      "feet": 370,
+      "height": 323,
+      "pivot": 229.5
+    },
+    "brush": {
+      "feet": 418,
+      "height": 394,
+      "pivot": 89.5
+    },
+    "brush-raise-0": {
+      "feet": 692,
+      "height": 574,
+      "pivot": 312
+    },
+    "brush-raise-1": {
+      "feet": 692,
+      "height": 574,
+      "pivot": 278
+    },
+    "brush-raise-2": {
+      "feet": 657,
+      "height": 574,
+      "pivot": 312
+    },
+    "brush-raise-3": {
+      "feet": 657,
+      "height": 574,
+      "pivot": 278
+    },
+    "hero-cloak-unfold": {
+      "feet": 465,
+      "height": 422,
+      "pivot": 203.5
+    },
+    "hero-cloak-thermal": {
+      "feet": 410,
+      "height": 375,
+      "pivot": 187
+    },
+    "hero-cloak-glide": {
+      "feet": 382,
+      "height": 300,
+      "pivot": 208
+    },
+    "hero-cloak-land": {
+      "feet": 468,
+      "height": 350,
+      "pivot": 173.5
+    },
+    "wizard-idle": {
+      "feet": 498,
+      "height": 487,
+      "pivot": 188.5
+    },
+    "wizard-walk-0": {
+      "feet": 497,
+      "height": 487,
+      "pivot": 174.5
+    },
+    "wizard-walk-1": {
+      "feet": 499,
+      "height": 491,
+      "pivot": 170
+    },
+    "wizard-request": {
+      "feet": 500,
+      "height": 492,
+      "pivot": 185
+    },
+    "wizard-cast": {
+      "feet": 481,
+      "height": 480,
+      "pivot": 203
+    },
+    "wizard-offer": {
+      "feet": 483,
+      "height": 482,
+      "pivot": 192
+    },
+    "wizard-toast": {
+      "feet": 474,
+      "height": 458,
+      "pivot": 192
+    },
+    "wizard-rest": {
+      "feet": 476,
+      "height": 474,
+      "pivot": 208
+    },
+    "brin-idle": {
+      "feet": 512,
+      "height": 499,
+      "pivot": 206
+    },
+    "brin-walk-0": {
+      "feet": 512,
+      "height": 497,
+      "pivot": 224
+    },
+    "brin-walk-1": {
+      "feet": 512,
+      "height": 499,
+      "pivot": 192
+    },
+    "brin-wave": {
+      "feet": 495,
+      "height": 478,
+      "pivot": 173
+    },
+    "tavi-idle": {
+      "feet": 492,
+      "height": 492,
+      "pivot": 196.5
+    },
+    "tavi-walk-0": {
+      "feet": 490,
+      "height": 490,
+      "pivot": 209
+    },
+    "tavi-walk-1": {
+      "feet": 490,
+      "height": 490,
+      "pivot": 192
+    },
+    "tavi-wave": {
+      "feet": 491,
+      "height": 491,
+      "pivot": 181.5
+    },
+    "beast-watch": {
+      "feet": 446,
+      "height": 287,
+      "pivot": 273
+    },
+    "beast-run-0": {
+      "feet": 447,
+      "height": 301,
+      "pivot": 256
+    },
+    "beast-run-1": {
+      "feet": 452,
+      "height": 292,
+      "pivot": 249
+    },
+    "beast-leap": {
+      "feet": 298,
+      "height": 231,
+      "pivot": 264.5
+    },
+    "beast-land": {
+      "feet": 407,
+      "height": 316,
+      "pivot": 256
+    },
+    "beast-stop": {
+      "feet": 396,
+      "height": 320,
+      "pivot": 253.5
+    },
+    "crumble-0": {
+      "feet": 149,
+      "height": 117,
+      "pivot": 262.5
+    },
+    "crumble-1": {
+      "feet": 174,
+      "height": 142,
+      "pivot": 257.5
+    },
+    "crumble-2": {
+      "feet": 200,
+      "height": 169,
+      "pivot": 252.5
+    },
+    "crumble-3": {
+      "feet": 264,
+      "height": 228,
+      "pivot": 261
+    },
+    "crumble-4": {
+      "feet": 325,
+      "height": 289,
+      "pivot": 258
+    },
+    "crumble-5": {
+      "feet": 327,
+      "height": 290,
+      "pivot": 254.5
+    },
+    "flame-0": {
+      "feet": 499,
+      "height": 350,
+      "pivot": 265.5
+    },
+    "flame-1": {
+      "feet": 499,
+      "height": 433,
+      "pivot": 252.5
+    },
+    "flame-2": {
+      "feet": 500,
+      "height": 477,
+      "pivot": 264
+    },
+    "flame-3": {
+      "feet": 488,
+      "height": 454,
+      "pivot": 287.5
+    },
+    "flame-4": {
+      "feet": 488,
+      "height": 433,
+      "pivot": 283
+    },
+    "flame-5": {
+      "feet": 487,
+      "height": 386,
+      "pivot": 281.5
+    },
+    "village-day": {
+      "feet": 941,
+      "height": 941,
+      "pivot": 836
+    },
+    "village-night": {
+      "feet": 941,
+      "height": 941,
+      "pivot": 836
+    },
+    "feast-cottage": {
+      "feet": 876,
+      "height": 734,
+      "pivot": 775
+    },
+    "lava-face": {
+      "feet": 512,
+      "height": 512,
+      "pivot": 768
+    },
+    "water-face": {
+      "feet": 512,
+      "height": 512,
+      "pivot": 768
+    },
+    "cinder-distance": {
+      "feet": 887,
+      "height": 887,
+      "pivot": 887
+    },
+    "hero-brush-walk-0": {
+      "feet": 493,
+      "height": 476,
+      "pivot": 249
+    },
+    "hero-brush-walk-1": {
+      "feet": 495,
+      "height": 476,
+      "pivot": 239
+    },
+    "hero-brush-walk-2": {
+      "feet": 495,
+      "height": 476,
+      "pivot": 231.5
+    },
+    "hero-brush-walk-3": {
+      "feet": 493,
+      "height": 476,
+      "pivot": 268.5
+    },
+    "hero-brush-jump": {
+      "feet": 405,
+      "height": 476,
+      "pivot": 244.5
+    },
+    "hero-brush-fall": {
+      "feet": 475,
+      "height": 476,
+      "pivot": 223
+    }
+  },
+  "inkBounds": {
+    "hero-bare-idle": [
+      97,
+      45,
+      297,
+      499
+    ],
+    "hero-bare-walk-0": [
+      77,
+      41,
+      336,
+      494
+    ],
+    "hero-bare-walk-1": [
+      91,
+      47,
+      306,
+      497
+    ],
+    "hero-bare-walk-2": [
+      69,
+      46,
+      336,
+      496
+    ],
+    "hero-bare-walk-3": [
+      74,
+      43,
+      358,
+      489
+    ],
+    "hero-bare-jump": [
+      78,
+      31,
+      332,
+      419
+    ],
+    "hero-bare-fall": [
+      75,
+      59,
+      365,
+      483
+    ],
+    "hero-bare-sit": [
+      76,
+      97,
+      327,
+      479
+    ],
+    "hero-cloak-idle": [
+      71,
+      60,
+      313,
+      506
+    ],
+    "hero-cloak-walk-0": [
+      40,
+      48,
+      372,
+      509
+    ],
+    "hero-cloak-walk-1": [
+      55,
+      50,
+      319,
+      509
+    ],
+    "hero-cloak-walk-2": [
+      28,
+      53,
+      362,
+      509
+    ],
+    "hero-cloak-walk-3": [
+      42,
+      53,
+      355,
+      509
+    ],
+    "hero-cloak-jump": [
+      47,
+      39,
+      339,
+      409
+    ],
+    "hero-cloak-fall": [
+      34,
+      54,
+      375,
+      459
+    ],
+    "hero-cloak-sit": [
+      33,
+      162,
+      373,
+      470
+    ],
+    "front-bare": [
+      45,
+      36,
+      374,
+      544
+    ],
+    "front-cloak": [
+      39,
+      40,
+      365,
+      544
+    ],
+    "receive": [
+      37,
+      22,
+      369,
+      512
+    ],
+    "inspect-brush": [
+      16,
+      22,
+      334,
+      512
+    ],
+    "toast": [
+      36,
+      0,
+      373,
+      478
+    ],
+    "plate": [
+      38,
+      0,
+      374,
+      476
+    ],
+    "floating-cloak": [
+      31,
+      47,
+      428,
+      370
+    ],
+    "brush": [
+      50,
+      24,
+      129,
+      418
+    ],
+    "brush-raise-0": [
+      87,
+      118,
+      440,
+      692
+    ],
+    "brush-raise-1": [
+      47,
+      124,
+      450,
+      692
+    ],
+    "brush-raise-2": [
+      86,
+      35,
+      473,
+      657
+    ],
+    "brush-raise-3": [
+      48,
+      91,
+      377,
+      657
+    ],
+    "hero-cloak-unfold": [
+      23,
+      43,
+      384,
+      465
+    ],
+    "hero-cloak-thermal": [
+      0,
+      35,
+      374,
+      410
+    ],
+    "hero-cloak-glide": [
+      32,
+      82,
+      384,
+      382
+    ],
+    "hero-cloak-land": [
+      0,
+      118,
+      347,
+      468
+    ],
+    "wizard-idle": [
+      45,
+      11,
+      332,
+      498
+    ],
+    "wizard-walk-0": [
+      9,
+      10,
+      340,
+      497
+    ],
+    "wizard-walk-1": [
+      7,
+      8,
+      333,
+      499
+    ],
+    "wizard-request": [
+      16,
+      8,
+      354,
+      500
+    ],
+    "wizard-cast": [
+      22,
+      1,
+      384,
+      481
+    ],
+    "wizard-offer": [
+      0,
+      1,
+      384,
+      483
+    ],
+    "wizard-toast": [
+      0,
+      16,
+      384,
+      474
+    ],
+    "wizard-rest": [
+      52,
+      2,
+      364,
+      476
+    ],
+    "brin-idle": [
+      72,
+      13,
+      340,
+      512
+    ],
+    "brin-walk-0": [
+      64,
+      15,
+      384,
+      512
+    ],
+    "brin-walk-1": [
+      0,
+      13,
+      384,
+      512
+    ],
+    "brin-wave": [
+      0,
+      17,
+      346,
+      495
+    ],
+    "tavi-idle": [
+      33,
+      0,
+      360,
+      492
+    ],
+    "tavi-walk-0": [
+      34,
+      0,
+      384,
+      490
+    ],
+    "tavi-walk-1": [
+      0,
+      0,
+      384,
+      490
+    ],
+    "tavi-wave": [
+      0,
+      0,
+      363,
+      491
+    ],
+    "beast-watch": [
+      34,
+      159,
+      512,
+      446
+    ],
+    "beast-run-0": [
+      0,
+      146,
+      512,
+      447
+    ],
+    "beast-run-1": [
+      0,
+      160,
+      498,
+      452
+    ],
+    "beast-leap": [
+      17,
+      67,
+      512,
+      298
+    ],
+    "beast-land": [
+      0,
+      91,
+      512,
+      407
+    ],
+    "beast-stop": [
+      0,
+      76,
+      507,
+      396
+    ],
+    "crumble-0": [
+      34,
+      32,
+      491,
+      149
+    ],
+    "crumble-1": [
+      28,
+      32,
+      487,
+      174
+    ],
+    "crumble-2": [
+      23,
+      31,
+      482,
+      200
+    ],
+    "crumble-3": [
+      31,
+      36,
+      491,
+      264
+    ],
+    "crumble-4": [
+      29,
+      36,
+      487,
+      325
+    ],
+    "crumble-5": [
+      27,
+      37,
+      482,
+      327
+    ],
+    "flame-0": [
+      178,
+      149,
+      353,
+      499
+    ],
+    "flame-1": [
+      96,
+      66,
+      409,
+      499
+    ],
+    "flame-2": [
+      134,
+      23,
+      394,
+      500
+    ],
+    "flame-3": [
+      127,
+      34,
+      448,
+      488
+    ],
+    "flame-4": [
+      99,
+      55,
+      467,
+      488
+    ],
+    "flame-5": [
+      204,
+      101,
+      359,
+      487
+    ],
+    "village-day": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "village-night": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "feast-cottage": [
+      19,
+      142,
+      1531,
+      876
+    ],
+    "lava-face": [
+      0,
+      0,
+      1536,
+      512
+    ],
+    "water-face": [
+      0,
+      0,
+      1536,
+      512
+    ],
+    "cinder-distance": [
+      0,
+      0,
+      1774,
+      887
+    ],
+    "hero-brush-walk-0": [
+      58,
+      19,
+      440,
+      493
+    ],
+    "hero-brush-walk-1": [
+      58,
+      18,
+      420,
+      495
+    ],
+    "hero-brush-walk-2": [
+      53,
+      18,
+      410,
+      495
+    ],
+    "hero-brush-walk-3": [
+      72,
+      14,
+      465,
+      493
+    ],
+    "hero-brush-jump": [
+      68,
+      8,
+      421,
+      405
+    ],
+    "hero-brush-fall": [
+      25,
+      38,
+      421,
+      475
+    ]
+  },
+  "terrainThemes": {
+    "grass-earth": {
+      "fill": "grass-fill",
+      "baseColor": "#695339",
+      "fillWidth": 150,
+      "fillHeight": 80,
+      "fillPattern": "staggered",
+      "ribbonScale": 0.4,
+      "ribbonDepth": 70,
+      "ribbonRise": 8,
+      "surfaces": {
+        "flat": {
+          "sprite": "grass-surface",
+          "baselineStart": 34,
+          "baselineEnd": 34
+        },
+        "up": {
+          "sprite": "grass-surface",
+          "baselineStart": 34,
+          "baselineEnd": 34
+        },
+        "down": {
+          "sprite": "grass-surface",
+          "baselineStart": 34,
+          "baselineEnd": 34
+        }
+      }
+    },
+    "ash-basalt": {
+      "fill": "ash-fill",
+      "baseColor": "#30303a",
+      "fillWidth": 150,
+      "fillHeight": 80,
+      "fillPattern": "staggered",
+      "ribbonScale": 0.4,
+      "ribbonDepth": 70,
+      "ribbonRise": 8,
+      "surfaces": {
+        "flat": {
+          "sprite": "ash-surface",
+          "baselineStart": 35,
+          "baselineEnd": 35
+        },
+        "up": {
+          "sprite": "ash-surface",
+          "baselineStart": 35,
+          "baselineEnd": 35
+        },
+        "down": {
+          "sprite": "ash-surface",
+          "baselineStart": 35,
+          "baselineEnd": 35
+        }
+      }
+    }
+  }
+}

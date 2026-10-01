@@ -1,8 +1,8 @@
 # Official journey and local progress
 
 The Home action **Play official levels** opens the offline journey. Its current
-content contains fifteen story stages in four chapters and four independent
-device experiments. All use ordinary V2 maps. The original workshop exports remain historical
+content contains eighteen story stages in five chapters and four independent
+device experiments. Chapter 5 uses sectioned stages around the shared V2 runtime. The original workshop exports remain historical
 authoring evidence; the eight active revised stages have a reproducible generator.
 Final whole-product acceptance remains separate. The shared Paper Theatre production
 candidate and its remaining acceptance work are described in the
@@ -45,7 +45,7 @@ its Garden Steps record, bests and last-stage ID remain intact until normal play
 updates the last-stage field. The archived `three-bearings.v2.json` stays bundled
 at its original path and hash, and its deterministic route remains a historical
 compatibility check. It contributes neither a card nor a required completion to
-the fifteen-stage journey; no progress reset or record deletion is needed.
+the active journey; no progress reset or record deletion is needed.
 
 Touch, keyboard, equivalent, native, synthetic and replay inputs earn the same
 progress. Records retain the modes actually reported by the runtime. Device
@@ -390,3 +390,8 @@ widget-driven completion and Next/guide navigation. Dated
 [expanded-content evidence](evidence/2026-09-09-campaign/README.md) describe their
 own earlier map identities. This revision's generated maps and deterministic
 input checks do not claim a fresh editor export or real-phone acceptance.
+
+
+## Chapter 5 extension
+
+Glowworm Cavern → Alpine Ascent → Beyond the Round Door follows normal completion unlocks. 5-3 uses seven bounded V2 regions plus official story metadata. Its two gifts and companion crossing save stable narrative states; only the final feast completes the stage. The [5-3 handoff](SWAYBOUND_CHAPTER_5_LEVEL_3_IMPLEMENTATION.md) records current validation and the isolated inspection entry.

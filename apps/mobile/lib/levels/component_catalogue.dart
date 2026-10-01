@@ -48,6 +48,7 @@ enum ComponentKind {
   climbWall,
   piton,
   fallZone,
+  flameVent,
 }
 
 enum ChannelSource {

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import vm from 'node:vm'
+import { largeMap } from '../../../packages/contracts/test/support/large-maps.mjs'
 
 const runtime = new URL('../public/desktop-playtest/runtime.js', import.meta.url)
 vm.runInThisContext(readFileSync(runtime, 'utf8'), { filename: fileURLToPath(runtime) })
@@ -143,3 +144,30 @@ for (const zone of ['foothills','snowline','upper','cliff']) {
   call({type:'dispose'})
 }
 console.log('PASS four bounded alpine snapshots through compiled JavaScript bridge')
+
+const roundDoorStage = JSON.parse(readFileSync(new URL('round-door-journey.stage.json', levels), 'utf8'))
+assert.deepEqual(roundDoorStage.sections.map(s => s.zone), ['village','threshold','ash','causeway','companions','return','feast'])
+for (const section of roundDoorStage.sections) {
+  assert.ok(section.asset.startsWith('assets/levels/'))
+  const doc = JSON.parse(readFileSync(new URL(section.asset.slice('assets/levels/'.length), levels), 'utf8'))
+  const call = create(doc), phases = new Set()
+  assert.equal(call({type:'state'}).error, undefined, section.zone)
+  for (let i = 0; i < 160; i++) {
+    const state = call({type:'advance', steps:8})
+    assert.equal(state.error, undefined)
+    for (const fire of state.flames) {
+      phases.add(fire.phase)
+      assert.ok(fire.bounds.bottom > fire.bounds.top)
+      assert.ok(fire.progress >= 0 && fire.progress <= 1)
+    }
+  }
+  if (doc.entities.some(e => e.kind === 'flameVent')) assert.deepEqual([...phases].sort(), ['active','cooling','dormant','warning'])
+  const frozen = call({type:'pause',paused:true}).flames
+  assert.deepEqual(call({type:'advance',steps:8}).flames, frozen)
+  assert.ok(call({type:'restart'}).flames.every(f => f.phase === 'dormant'))
+  call({type:'dispose'})
+}
+const oversizedRoundDoor = { ...largeMap(512, 33), assetPackId: 'round-door-gouache-v1' }
+assert.match(create(oversizedRoundDoor)({type:'state'}).error, /dimensions|cells|DIMENSIONS/i)
+assert.match(create({ ...oversizedRoundDoor, officialRegion: true })({type:'state'}).error, /dimensions|cells|Unknown field/i)
+console.log('PASS seven round-door maps, ordinary cell-budget enforcement, compiled fire phases, pause and retry')

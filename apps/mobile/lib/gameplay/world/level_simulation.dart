@@ -4,11 +4,13 @@ import '../glowworm/cavern_mechanics.dart';
 import '../movement/player_input_frame.dart';
 import '../movement/player_kinematic_state.dart';
 import '../movement/player_movement_controller.dart';
+import '../movement/solid_collision_world.dart';
 import '../input/world_input_frame.dart';
 import '../../levels/level_document_v2.dart';
 import '../../levels/component_catalogue.dart';
 import '../../levels/level_document_v1.dart' show LevelFormatException;
 import 'level_geometry.dart';
+import 'flame_mechanics.dart';
 import 'mechanism_simulation.dart';
 import 'transport_motion.dart';
 import 'level_checkpoint.dart';
@@ -35,6 +37,7 @@ class LevelSimulation {
     this.mechanisms,
     this.cavern,
     this.alpine,
+    this.flames,
   }) : _player = geometry.spawn,
        _respawn = geometry.spawn,
        _controller = PlayerMovementController(tuning: tuning) {
@@ -45,17 +48,20 @@ class LevelSimulation {
   factory LevelSimulation.fromV2(
     LevelDocumentV2 level, {
     GameTuning tuning = const GameTuning(),
+    Set<String> remotelyControlledTransports = const {},
   }) {
     final issues = level.validateForSimulation();
     if (issues.isNotEmpty) throw LevelFormatException(issues);
     final geometry = LevelGeometry.fromV2(level, tuning: tuning);
     final cavern = CavernMechanics(level);
     final alpine = AlpineMechanics(level);
+    final flames = FlameMechanics(level);
     final mechanisms = MechanismSimulation(
       level,
       cavern.enabled
           ? CavernCollision(geometry.collision, cavern)
           : geometry.collision,
+      remotelyControlledTransports: remotelyControlledTransports,
     );
     return LevelSimulation(
       geometry: geometry.withCollision(mechanisms.collision),
@@ -63,6 +69,7 @@ class LevelSimulation {
       mechanisms: mechanisms,
       cavern: cavern.enabled ? cavern : null,
       alpine: alpine.enabled ? alpine : null,
+      flames: flames.enabled ? flames : null,
     );
   }
 
@@ -73,6 +80,7 @@ class LevelSimulation {
   final MechanismSimulation? mechanisms;
   final CavernMechanics? cavern;
   final AlpineMechanics? alpine;
+  final FlameMechanics? flames;
   GameTuning get playerTuning => cavern?.movementTuning(tuning) ?? tuning;
   final PlayerMovementController _controller;
   PlayerKinematicState _player;
@@ -179,6 +187,8 @@ class LevelSimulation {
     PlayerInputFrame input, {
     WorldInputFrame? worldInput,
     double climbIntent = 0,
+    double accelerationY = 0,
+    Iterable<Aabb> encounterHazards = const [],
   }) {
     if (_paused || _phase == LevelPhase.completed) return const [];
     _ticks++;
@@ -190,6 +200,7 @@ class LevelSimulation {
     }
     final settlingAtGoal = awaitingGoalLanding;
     var movementInput = settlingAtGoal ? PlayerInputFrame.idle : input;
+    flames?.step();
     final previousPlayer = _player;
     if (cavern != null && !settlingAtGoal) {
       _player = cavern!.prepare(
@@ -243,7 +254,9 @@ class LevelSimulation {
       accelerationX: settlingAtGoal
           ? 0
           : (effects?.accelerationX ?? 0) + (cavern?.currentForce ?? 0),
-      accelerationY: settlingAtGoal ? 0 : effects?.accelerationY ?? 0,
+      accelerationY: settlingAtGoal
+          ? 0
+          : (effects?.accelerationY ?? 0) + accelerationY,
     );
     _player =
         cavern?.settleSlope(beforeMovement, movement.state, tuning) ??
@@ -267,7 +280,9 @@ class LevelSimulation {
     _successfulMechanisms = successful;
     final hitbox = _player.hitbox(playerTuning);
     // Death wins over a goal/checkpoint reached on the same tick.
-    if ((alpine?.fatal(previousPlayer, _player, tuning, geometry.collision) ??
+    if (encounterHazards.any(hitbox.overlaps) ||
+        (flames?.hits(hitbox) ?? false) ||
+        (alpine?.fatal(previousPlayer, _player, tuning, geometry.collision) ??
             false) ||
         (cavern?.hitsThread(previousPlayer, _player, tuning) ?? false) ||
         hitbox.right < 0 ||
@@ -344,6 +359,38 @@ class LevelSimulation {
     });
   }
 
+  /// A cinematic may finish while paused. Save only at an authored marker
+  /// occupied on safe ground, using the ordinary checkpoint codec. Official
+  /// broad crank stations may extend horizontal reach without moving the actor;
+  /// the saved respawn remains the original authored safe marker.
+  bool captureScenicCheckpoint({double horizontalReach = 0}) {
+    if (horizontalReach < 0 || horizontalReach > 64) {
+      throw RangeError.range(horizontalReach, 0, 64, 'horizontalReach');
+    }
+    if (!_player.grounded || _phase != LevelPhase.playing) return false;
+    final body = _player.hitbox(tuning);
+    for (var index = 0; index < geometry.checkpoints.length; index++) {
+      final marker = geometry.checkpoints[index];
+      final activation = Aabb(
+        left: marker.left - horizontalReach,
+        right: marker.right + horizontalReach,
+        top: marker.top,
+        bottom: marker.bottom,
+      );
+      if (!body.overlaps(activation)) continue;
+      _respawn = PlayerKinematicState(
+        x: (marker.left + marker.right) / 2,
+        y: marker.bottom - tuning.playerHalfHeight,
+      );
+      _lastCheckpoint = index;
+      _visitedCheckpoints.add(index);
+      mechanisms?.captureCheckpoint();
+      alpine?.captureCheckpoint();
+      return true;
+    }
+    return false;
+  }
+
   /// Restore into a fresh simulation. The world is paused until the player
   /// explicitly continues; returning counts an attempt, never a death.
   void restoreSavedCheckpoint(LevelCheckpoint saved) {
@@ -394,6 +441,17 @@ class LevelSimulation {
     _goalTouched = false;
   }
 
+  /// Official actors use the same death/retry ownership as terrain hazards.
+  bool defeatByActor() {
+    if (_paused || _phase != LevelPhase.playing) return false;
+    _deaths++;
+    _goalTouched = false;
+    _phase = LevelPhase.respawning;
+    _respawnTime = respawnSeconds;
+    clearInput();
+    return true;
+  }
+
   void clearInput() {
     mechanisms?.discardInput(throughTick: _ticks);
     cavern?.discardInput(_ticks);
@@ -430,6 +488,7 @@ class LevelSimulation {
     _respawnTime = 0;
     mechanisms?.restoreCheckpoint(throughTick: _ticks);
     cavern?.reset(_ticks);
+    flames?.reset();
     alpine?.reset(_ticks);
     _openGates = _currentOpenGates();
     _successfulMechanisms = _currentSuccessfulMechanisms();
@@ -448,6 +507,7 @@ class LevelSimulation {
     _respawnTime = 0;
     _attempts++;
     mechanisms?.reset();
+    flames?.reset();
     cavern?.reset(_ticks, replenish: false);
     alpine?.reset(_ticks, restart: true);
     _openGates = _currentOpenGates();
