@@ -281,7 +281,9 @@ class _RoundDoorPageState extends State<RoundDoorPage>
       if (rescue.closing) return 'The bridge is rising. Everyone is clear.';
       if (!rescue.closed && rescue.atFarControl(c.run.world)) {
         return rescue.allFar(c.run.world)
-            ? 'Hold neutral, then tilt left to raise the bridge.'
+            ? (rescue.reverseReady
+                  ? 'Ready · tilt left and hold to raise the bridge.'
+                  : 'Hold the phone level · preparing the far-bank crank.')
             : 'Wait for both friends to reach this bank.';
       }
       if (rescue.nearbyEcho(c.run.world) != null) {
@@ -303,6 +305,9 @@ class _RoundDoorPageState extends State<RoundDoorPage>
     }
     if (c.run.sceneDone && c.run.section.zone == 'companions') {
       return 'The companions are safely across. Follow the passage to the right.';
+    }
+    if (c.run.sceneDone && c.run.section.zone == 'feast') {
+      return 'The brush is yours. Walk into the glowing round door to finish.';
     }
     return c.run.section.hint;
   }

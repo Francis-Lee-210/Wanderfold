@@ -229,7 +229,11 @@ class RoundDoorScene extends CustomPainter {
       );
     }
     if (!run.cinematic) {
-      _hero(c, world.player.x, world.player.y + 14);
+      _hero(
+        c,
+        world.player.x,
+        world.player.y + 14 + (run.section.zone == 'feast' ? 10 : 0),
+      );
     } else if (run.section.zone == 'threshold') {
       _cloakScene(c);
     } else if (run.section.zone == 'companions') {
@@ -240,6 +244,7 @@ class RoundDoorScene extends CustomPainter {
         480,
         idle: u == 1,
         pose: u < 1 ? 'walk-${(run.sceneSeconds * 6).floor() % 4}' : null,
+        facing: u < 1 ? (run.sceneAnchor + 35 - run.player.x).sign : 1,
       );
     }
     _flames(c, view);
@@ -253,6 +258,7 @@ class RoundDoorScene extends CustomPainter {
     double feet, {
     bool idle = false,
     String? pose,
+    double? facing,
   }) {
     final p = world.player;
     final gait =
@@ -270,14 +276,22 @@ class RoundDoorScene extends CustomPainter {
             : p.velocityX.abs() > 8
             ? 'walk-${(run.walkDistance / 14).floor() % 4}'
             : 'idle');
+    final direction = facing ?? run.facing;
+    final carryingBrush =
+        run.hasBrush && run.section.zone == 'feast' && run.sceneDone;
     actor(
       c,
-      'hero-${run.hasCloak ? 'cloak' : 'bare'}-$gait',
+      carryingBrush && gait == 'idle'
+          ? 'brush-raise-3'
+          : 'hero-${run.hasCloak ? 'cloak' : 'bare'}-$gait',
       x,
       feet,
       52,
-      flip: run.facing < 0,
+      flip: direction < 0,
     );
+    if (carryingBrush && gait != 'idle') {
+      actor(c, 'brush', x + direction * 12, feet - 13, 23, flip: direction < 0);
+    }
   }
 
   void _label(Canvas c, String text, Offset at) {
@@ -556,6 +570,12 @@ class RoundDoorScene extends CustomPainter {
             );
           }
         case ComponentKind.checkpoint:
+          // The feast handoff is an internal story save. A lamp here would
+          // sit directly behind the raised brush and obscure the gift.
+          if (run.section.zone == 'feast' &&
+              e.x * 32 + 16 == run.afterSceneAnchor) {
+            break;
+          }
           final checkpoints = run.section.document.entities
               .where((entity) => entity.kind == ComponentKind.checkpoint)
               .toList();
@@ -671,8 +691,28 @@ class RoundDoorScene extends CustomPainter {
     if (!run.cinematic) {
       _label(
         c,
-        rescue.closed ? 'CROSSING SECURED' : 'TILT LEFT · RAISE BRIDGE',
+        rescue.closed
+            ? 'CROSSING SECURED'
+            : rescue.reverseReady
+            ? 'TILT LEFT · RAISE BRIDGE'
+            : 'HOLD LEVEL · READY THE CRANK',
         Offset(far - 52, 414),
+      );
+    }
+    if (rescue.atFarControl(world) && !rescue.closed && !run.cinematic) {
+      final progress = rescue.reverseReady
+          ? rescue.reverseTicks / 30
+          : rescue.neutralTicks / 22;
+      final bar = Rect.fromLTWH(far - 48, 430, 96, 3);
+      c.drawRect(bar, Paint()..color = const Color(0xff534d4a));
+      c.drawRect(
+        Rect.fromLTWH(
+          bar.left,
+          bar.top,
+          bar.width * progress.clamp(0.0, 1.0),
+          bar.height,
+        ),
+        Paint()..color = const Color(0xffeac077),
       );
     }
     if (rescue.fireStarted && !rescue.closed) {
@@ -842,7 +882,13 @@ class RoundDoorScene extends CustomPainter {
     } else if (t < 15) {
       actor(c, 'front-cloak', 350, 480, 52);
     } else {
-      _hero(c, 350 + (t - 15) * 100, 480, pose: 'walk-${(t * 6).floor() % 4}');
+      _hero(
+        c,
+        350 + (t - 15) * 100,
+        480,
+        pose: 'walk-${(t * 6).floor() % 4}',
+        facing: 1,
+      );
     }
   }
 
@@ -863,7 +909,11 @@ class RoundDoorScene extends CustomPainter {
 
   void _feast(Canvas c) {
     final t = run.sceneSeconds;
-    sprite(c, 'door-closed', const Rect.fromLTWH(770, 320, 140, 160));
+    sprite(
+      c,
+      run.hasBrush ? 'door-open' : 'door-closed',
+      const Rect.fromLTWH(770, 320, 140, 160),
+    );
     for (final tie in [(516.0, 285.0), (544.0, 295.0), (572.0, 289.0)]) {
       c.drawLine(
         Offset(tie.$1, 258),
@@ -879,7 +929,9 @@ class RoundDoorScene extends CustomPainter {
     sprite(c, 'chair', const Rect.fromLTWH(441, 460, 30, 30));
     actor(
       c,
-      t >= 22
+      t >= 26
+          ? 'wizard-idle'
+          : t >= 22
           ? 'wizard-cast'
           : t >= 11 && t < 17
           ? 'wizard-toast'
@@ -898,21 +950,42 @@ class RoundDoorScene extends CustomPainter {
     // Walking/receiving figures stand on the near side of the table.
     if (!run.cinematic) return;
     if (t < 5) {
-      _hero(c, 350 + 110 * t / 5, 490, pose: 'walk-${(t * 5).floor() % 4}');
+      _hero(
+        c,
+        350 + 110 * t / 5,
+        490,
+        pose: 'walk-${(t * 5).floor() % 4}',
+        facing: 1,
+      );
     } else if (t >= 17 && t < 22) {
       _hero(
         c,
-        461 + (t - 17) / 5 * 140,
+        461 + (t - 17) / 5 * 179,
         490,
         pose: 'walk-${(t * 5).floor() % 4}',
+        facing: 1,
       );
     } else if (t >= 22 && t < 26) {
-      actor(c, 'receive', 601, 490, 52);
+      actor(c, 'receive', 640, 490, 52);
       final u = ((t - 22) / 4).clamp(0.0, 1.0);
-      actor(c, 'brush', 673 - 46 * u, 438 + 17 * u, 24);
-      _magic(c, const Offset(684, 421), const Offset(627, 452), u);
-    } else if (t >= 26) {
-      actor(c, 'inspect-brush', 601, 490, 52);
+      actor(c, 'brush', 684 - 20 * u, 438 + 17 * u, 24);
+      _magic(c, const Offset(684, 421), const Offset(664, 452), u);
+    } else if (t >= 26 && t < 30) {
+      final frame = t < 27
+          ? 0
+          : t < 27.6
+          ? 1
+          : t < 29
+          ? 2
+          : t < 29.5
+          ? 1
+          : 3;
+      actor(c, 'brush-raise-$frame', 640, 490, 52);
+    } else if (t >= 30) {
+      final x =
+          640 + (run.afterSceneAnchor - 640) * ((t - 30) / 2).clamp(0.0, 1.0);
+      _hero(c, x, 490, pose: 'walk-${(t * 5).floor() % 4}', facing: 1);
+      actor(c, 'brush', x + 12, 477, 23);
     }
   }
 

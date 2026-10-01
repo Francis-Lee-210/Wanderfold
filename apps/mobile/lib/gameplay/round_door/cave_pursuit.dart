@@ -14,6 +14,7 @@ class CavePursuit {
   static const speed = 208.0;
   double? _echoTarget, _fearTarget;
   int _listenTicks = 0;
+  bool _approachingEcho = false;
   bool get diverted => _echoTarget != null;
   void reset({double startX = 144}) {
     active = false;
@@ -24,15 +25,16 @@ class CavePursuit {
     leaping = waiting = false;
     _echoTarget = _fearTarget = null;
     _listenTicks = 0;
+    _approachingEcho = false;
   }
 
   void start() => active = true;
 
   bool divert(double stoneX) {
-    if (!active || diverted || x <= stoneX + 24 || x - stoneX > 800) {
-      return false;
-    }
+    if (!active) return false;
     _echoTarget = stoneX;
+    _approachingEcho = x <= stoneX + 24;
+    _listenTicks = 0;
     return true;
   }
 
@@ -50,7 +52,9 @@ class CavePursuit {
     if (!active) return;
     seconds += 1 / 120;
     if (seconds < 1.2) return;
-    if (_echoTarget case final target?) {
+    if (_approachingEcho && x >= _echoTarget! + 32) _approachingEcho = false;
+    if (_echoTarget != null && !_approachingEcho) {
+      final target = _echoTarget!;
       facing = -1;
       if (x > target) {
         x = math.max(target, x - speed / 120);
@@ -60,8 +64,8 @@ class CavePursuit {
         waiting = true;
         if (--_listenTicks <= 0) _echoTarget = null;
       }
-    } else if (fearAt != null && (x >= fearAt - 72 || _fearTarget != null)) {
-      _fearTarget ??= fearAt - 160;
+    } else if (fearAt != null && (x >= fearAt - 28 || _fearTarget != null)) {
+      _fearTarget ??= fearAt - 72;
       facing = -1;
       x = math.max(_fearTarget!, x - 130 / 120);
       waiting = x == _fearTarget;

@@ -360,13 +360,24 @@ class LevelSimulation {
   }
 
   /// A cinematic may finish while paused. Save only at an authored marker
-  /// actually occupied on safe ground, using the ordinary checkpoint codec.
-  bool captureScenicCheckpoint() {
+  /// occupied on safe ground, using the ordinary checkpoint codec. Official
+  /// broad crank stations may extend horizontal reach without moving the actor;
+  /// the saved respawn remains the original authored safe marker.
+  bool captureScenicCheckpoint({double horizontalReach = 0}) {
+    if (horizontalReach < 0 || horizontalReach > 64) {
+      throw RangeError.range(horizontalReach, 0, 64, 'horizontalReach');
+    }
     if (!_player.grounded || _phase != LevelPhase.playing) return false;
     final body = _player.hitbox(tuning);
     for (var index = 0; index < geometry.checkpoints.length; index++) {
       final marker = geometry.checkpoints[index];
-      if (!body.overlaps(marker)) continue;
+      final activation = Aabb(
+        left: marker.left - horizontalReach,
+        right: marker.right + horizontalReach,
+        top: marker.top,
+        bottom: marker.bottom,
+      );
+      if (!body.overlaps(activation)) continue;
       _respawn = PlayerKinematicState(
         x: (marker.left + marker.right) / 2,
         y: marker.bottom - tuning.playerHalfHeight,

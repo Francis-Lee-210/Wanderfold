@@ -100,27 +100,57 @@ void main() {
       expect(restored.rescue!.closed, true);
     },
   );
-  test('only the final feast grants brush and completion, once', () async {
-    final stage = await loadStage();
-    final r = RoundDoorRun(stage)
-      ..inspectSection(zoneIndex(stage, 'feast'))
-      ..setPaused(false);
-    r.world.placeAtSafeSupport(x: 350, feet: 480);
-    advance(r, 1);
-    advance(r, 25 * 120);
-    expect(r.hasBrush, false);
-    expect(r.completed, false);
-    advance(r, 2 * 120);
-    expect(r.hasBrush, true);
-    expect(r.completed, false);
-    advance(r, 6 * 120);
-    expect(r.completed, true);
-    expect(r.paused, true);
-    final tick = r.ticks;
-    advance(r, 1000);
-    expect(r.ticks, tick);
-    expect(r.snapshot(), isNull);
-  });
+  for (final skip in [false, true]) {
+    test(
+      'brush gift returns control; only the final door completes (skip=$skip)',
+      () async {
+        final stage = await loadStage();
+        final r = RoundDoorRun(stage)
+          ..inspectSection(zoneIndex(stage, 'feast'))
+          ..setPaused(false);
+        r.world.placeAtSafeSupport(x: 350, feet: 480);
+        advance(r, 1);
+        advance(r, 25 * 120);
+        expect(r.hasBrush, false);
+        expect(r.completed, false);
+        final beforeGift = r.snapshot()!;
+        expect(
+          () => RoundDoorRun.validateSaved(
+            stage,
+            LevelCheckpoint.decode({...beforeGift.toJson(), 'scenicMark': 1}),
+          ),
+          throwsFormatException,
+        );
+        if (skip) {
+          r.skipScene();
+        } else {
+          advance(r, 2 * 120);
+          expect(r.hasBrush, true);
+          expect(r.completed, false);
+          advance(r, 6 * 120);
+        }
+        expect(r.completed, false);
+        expect(r.sceneDone, true);
+        expect(r.paused, false);
+        expect(r.player.x, 656);
+        advance(r, 500);
+        expect(r.completed, false);
+        final restored = RoundDoorRun(stage)..restore(r.snapshot()!);
+        expect(restored.hasBrush, true);
+        expect(restored.sceneDone, true);
+        expect(restored.paused, true);
+        restored.setPaused(false);
+        drive(restored);
+        expect(restored.player.x, greaterThan(820));
+        expect(restored.completed, true);
+        expect(restored.paused, true);
+        final tick = restored.ticks;
+        advance(restored, 1000);
+        expect(restored.ticks, tick);
+        expect(restored.snapshot(), isNull);
+      },
+    );
+  }
   test('flame phases are shared, warning is harmless, pauses freeze and retries clear', () async {
     final stage = await loadStage(),
         w = LevelSimulation.fromV2(

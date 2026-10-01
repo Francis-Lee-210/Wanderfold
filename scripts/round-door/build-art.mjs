@@ -15,7 +15,7 @@ for(const row of sources.filter(s=>s.status==='current')){const m=measure[row.id
   if(createHash('sha256').update(bytes).digest('hex')!==m.sha256)throw Error(`Changed master ${row.id}`);
   files[row.id]={file:row.file,width:m.width,height:m.height,sha256:m.sha256};
 }
-function cell(name,asset,index){const m=measure[asset].cells[index];sprites[name]={asset,rect:m.rect};anchors[name]={feet:m.feet,height:m.height,pivot:m.pivot};inkBounds[name]=m.inkBounds;}
+function cell(name,asset,index){const m=measure[asset].cells[index];sprites[name]={asset,rect:m.rect};anchors[name]={feet:m.feet,height:m.height,pivot:m.pivot,...sources.find(s=>s.id===asset).anchorOverrides?.[index]};inkBounds[name]=m.inkBounds;}
 function rect(name,asset,bounds){sprites[name]={asset,rect:bounds};}
 function ink(name,asset,index){const m=measure[asset].cells[index],b=m.inkBounds;rect(name,asset,[m.rect[0]+b[0],m.rect[1]+b[1],b[2]-b[0],b[3]-b[1]]);}
 for(const outfit of ['bare','cloak'])['idle','walk-0','walk-1','walk-2','walk-3','jump','fall','sit'].forEach((name,i)=>cell(`hero-${outfit}-${name}`,`hero-${outfit}-v1`,i));
@@ -23,6 +23,7 @@ for(const outfit of ['bare','cloak'])['idle','walk-0','walk-1','walk-2','walk-3'
 cell('front-bare','hero-gifts-v1',0);cell('front-cloak','hero-gifts-v1',1);
 ['receive','inspect-brush'].forEach((name,i)=>cell(name,'hero-story-v2',i+2));
 ['toast','plate','floating-cloak','brush'].forEach((name,i)=>cell(name,'hero-story-v2',i+4));
+for(let i=0;i<4;i++)cell(`brush-raise-${i}`,'hero-brush-raise-v2',i);
 for(let i=0;i<4;i++)cell(`hero-cloak-walk-${i}`,'hero-motion-v2',i);
 ['unfold','thermal','glide','land'].forEach((name,i)=>cell(`hero-cloak-${name}`,'hero-motion-v2',i+4));
 ['idle','walk-0','walk-1','request','cast','offer','toast','rest'].forEach((name,i)=>cell(`wizard-${name}`,'grey-wizard-v5',i));

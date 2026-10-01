@@ -356,10 +356,10 @@
         512
       ],
       [
-        768,
-        512,
-        384,
-        512
+        792,
+        552,
+        440,
+        400
       ],
       [
         1272,
@@ -368,7 +368,7 @@
         432
       ]
     ],
-    "cropNote": "Final prop window excludes the adjacent floating cloak; original PNG bytes are unchanged."
+    "cropNote": "Floating cloak includes its entire right edge and excludes boots from the row above; brush excludes the adjacent cloak. Source pixels unchanged."
   },
   {
     "id": "basalt-crumble-v2",
@@ -737,5 +737,66 @@
         1024
       ]
     ]
+  },
+  {
+    "id": "hero-brush-raise-v1",
+    "file": "hero-brush-raise-v1.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-d97a30b5-77f0-40f5-86ac-9af62c707a7a.png",
+    "prompt": "prompts/hero-brush-raise-v1.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/hero-story-v2.png",
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/hero-motion-v2.png"
+    ],
+    "toolReferences": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/hero-story-v2.png",
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/hero-motion-v2.png"
+    ],
+    "transparent_background": true,
+    "status": "archived",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  {
+    "id": "hero-brush-raise-v2",
+    "file": "hero-brush-raise-v2.png",
+    "source": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-b168fe74-67ff-4fe4-a6e9-956617245fc8.png",
+    "prompt": "prompts/hero-brush-raise-v2.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "references": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/production/masters/hero-brush-raise-v1.png"
+    ],
+    "toolReferences": [
+      "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-d97a30b5-77f0-40f5-86ac-9af62c707a7a.png"
+    ],
+    "transparent_background": true,
+    "status": "current",
+    "grid": [
+      2,
+      2
+    ],
+    "anchorOverrides": [
+      {
+        "height": 574,
+        "pivot": 312
+      },
+      {
+        "height": 574,
+        "pivot": 278
+      },
+      {
+        "height": 574,
+        "pivot": 312
+      },
+      {
+        "height": 574,
+        "pivot": 278
+      }
+    ],
+    "anchorNote": "Fixed hood-to-feet body scale across all poses, independent of raised brush height."
   }
 ]

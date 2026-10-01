@@ -45,7 +45,8 @@ class RoundDoorRun {
       (section.zone == 'threshold' &&
           (sceneDone || (cinematic && sceneSeconds >= 11)));
   bool get hasBrush =>
-      completed || (section.zone == 'feast' && sceneSeconds >= 26);
+      completed ||
+      (section.zone == 'feast' && (sceneDone || sceneSeconds >= 26));
   double get elapsedSeconds => ticks / 120;
   double get sceneDuration => switch (section.zone) {
     'threshold' => 18,
@@ -53,7 +54,9 @@ class RoundDoorRun {
     _ => 32,
   };
   double get sceneAnchor => section.course.rescue?.farCheckpoint ?? 350;
-  double get afterSceneAnchor => section.course.rescue?.afterScene ?? 650;
+  double get afterSceneAnchor =>
+      section.course.rescue?.afterScene ??
+      (section.zone == 'feast' ? 656 : 650);
   void _load(int index) {
     _minimumInputTick = ticks + 1;
     sectionIndex = index;
@@ -145,6 +148,7 @@ class RoundDoorRun {
           accelerationY: lift,
         )
         .toList();
+    encounters.prepareTide(world);
     glide.settle(player);
     if (input.horizontal != 0) facing = input.horizontal.sign;
     if (before.grounded &&
@@ -162,12 +166,24 @@ class RoundDoorRun {
     if (events.contains(LevelEvent.respawned)) {
       rescue?.restoreAtCheckpoint(world);
     }
+    if (rescue case final aid?) {
+      final farIndex = world.geometry.checkpoints.indexWhere(
+        (b) => (b.left + b.right) / 2 == aid.course.farCheckpoint,
+      );
+      if (world.phase == LevelPhase.playing &&
+          aid.atFarControl(world) &&
+          !world.isCheckpointVisited(farIndex) &&
+          world.captureScenicCheckpoint(horizontalReach: 64)) {
+        events.add(LevelEvent.checkpoint);
+      }
+    }
     if (events.contains(LevelEvent.checkpoint)) _capture();
     final storyReady = rescue != null
         ? rescue!.canThank(world)
         : player.grounded && player.x >= sceneAnchor;
     if (section.scenic && !sceneStarted && storyReady) {
-      if (rescue != null && !world.captureScenicCheckpoint()) {
+      if (rescue != null &&
+          !world.captureScenicCheckpoint(horizontalReach: 64)) {
         throw StateError('Closed crossing must save at its far-bank control.');
       }
       sceneStarted = true;
@@ -181,6 +197,11 @@ class RoundDoorRun {
       if (sectionIndex + 1 < stage.sections.length) {
         _load(sectionIndex + 1);
         _capture();
+      } else if (sceneDone && hasBrush) {
+        completed = true;
+        setPaused(true);
+        saveRevision++;
+        return const [LevelEvent.completed];
       }
       return const [];
     }
@@ -191,12 +212,6 @@ class RoundDoorRun {
     sceneSeconds = sceneDuration;
     sceneDone = true;
     revision++;
-    if (section.zone == 'feast') {
-      completed = true;
-      setPaused(true);
-      saveRevision++;
-      return const [LevelEvent.completed];
-    }
     world.placeAtSafeSupport(x: afterSceneAnchor, feet: 480);
     if (!world.captureScenicCheckpoint()) {
       throw StateError('A story handoff must occupy its authored checkpoint.');
@@ -239,10 +254,7 @@ class RoundDoorRun {
         saved.contentHash != stage.contentHash ||
         saved.section >= stage.sections.length ||
         (saved.scenicMark != null &&
-            (!stage.sections[saved.section].scenic ||
-                saved.scenicMark! > 1 ||
-                stage.sections[saved.section].zone == 'feast' &&
-                    saved.scenicMark == 1))) {
+            (!stage.sections[saved.section].scenic || saved.scenicMark! > 1))) {
       throw const FormatException(
         'Checkpoint does not match round-door stage.',
       );
@@ -251,6 +263,13 @@ class RoundDoorRun {
     final restored = LevelSimulation.fromV2(section.document);
     if (saved.local case final local?) {
       restored.restoreSavedCheckpoint(local);
+    }
+    if (section.zone == 'feast' &&
+        saved.scenicMark == 1 &&
+        (saved.local == null || restored.player.x < 656)) {
+      throw const FormatException(
+        'Brush gift requires its post-feast checkpoint.',
+      );
     }
     if (section.course.rescue case final rescue?) {
       final bridge = restored.mechanisms!.view(rescue.rescueBridge);

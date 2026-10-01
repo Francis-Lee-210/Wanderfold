@@ -62,11 +62,17 @@ void main() {
         ('companions', 5, 'companions'),
         ('companions', 6, 'fire-shelf'),
         ('companions', 7, 'fire-shelf-active'),
+        ('companions', 8, 'thanks-walk-left'),
+        ('companions', 9, 'thanks-walk-right'),
         ('return', null, 'return'),
         ('feast', 8, 'feast-serving'),
         ('feast', 13, 'feast-toast'),
         ('feast', 24, 'brush-magic'),
-        ('feast', 28, 'brush-front'),
+        ('feast', 26.5, 'brush-admire'),
+        ('feast', 27.3, 'brush-lift'),
+        ('feast', 28, 'brush-raised'),
+        ('feast', 29.7, 'brush-lowered'),
+        ('feast', 33, 'brush-walk-to-door'),
       ]) {
         final r = RoundDoorRun(
           stage,
@@ -90,7 +96,7 @@ void main() {
               r.step(PlayerInputFrame.idle, WorldInputFrame.empty);
             }
             expect(r.deaths, 0);
-            expect(r.pursuit.facing, -1);
+            expect(r.rescue!.usedEchoes, hasLength(1));
           } else if (frame.$2 == 2) {
             drive(r, stopWhen: (r) => r.player.x > 890);
           } else if (frame.$2 == 3) {
@@ -104,7 +110,7 @@ void main() {
               stopWhen: (r) =>
                   r.rescue!.fireStarted &&
                   r.player.grounded &&
-                  r.player.x > 3160 &&
+                  r.player.x > 3070 &&
                   r.player.y + 14 < 420,
             );
             if (frame.$2 == 7) {
@@ -115,6 +121,14 @@ void main() {
           } else {
             drive(r, stopWhen: (r) => r.cinematic);
             r.sceneSeconds = frame.$2 == 4 ? 0 : 5;
+            if (frame.$2 == 8 || frame.$2 == 9) {
+              r.sceneSeconds = .65;
+              r.world.placeAtSafeSupport(
+                x: r.sceneAnchor + (frame.$2 == 8 ? 60 : -40),
+                feet: 480,
+              );
+              r.facing = frame.$2 == 8 ? 1 : -1;
+            }
           }
         }
         if (frame.$1 == 'village' && frame.$2 != null) {
@@ -163,7 +177,8 @@ void main() {
           }
         } else if (frame.$1 == 'causeway' && frame.$2 != null) {
           r.world.placeAtSafeSupport(x: 2450, feet: 416);
-          r.encounters.ticks = frame.$2 == 1 ? 570 : 1000;
+          r.encounters.prepareTide(r.world);
+          r.encounters.ticks = frame.$2 == 1 ? 160 : 500;
         } else if (frame.$1 == 'ash' && frame.$2 != null) {
           r.world.placeAtSafeSupport(x: 560, feet: 480);
           r.world.flames!.ticks = frame.$2 == 0 ? 500 : 570;
@@ -175,6 +190,10 @@ void main() {
           r.sceneStarted = true;
           r.sceneSeconds = t;
           r.ticks = (t * 120).round();
+          if (frame.$1 == 'feast' && t == 33) {
+            r.sceneDone = true;
+            r.world.placeAtSafeSupport(x: 740, feet: 480);
+          }
         }
         final recorder = ui.PictureRecorder();
         RoundDoorScene(

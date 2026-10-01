@@ -99,7 +99,10 @@ class RoundDoorController extends ChangeNotifier {
     'portal-feast-v1',
     'orchard-fittings-v1',
     'painted-fluids-v1',
-    if (run.section.zone == 'feast') 'feast-cottage-v1',
+    if (run.section.zone == 'feast') ...{
+      'feast-cottage-v1',
+      'hero-brush-raise-v2',
+    },
     'flame-frames-v1',
     if (['village', 'threshold', 'feast'].contains(run.section.zone)) ...{
       'hero-bare-v1',
@@ -222,7 +225,20 @@ class RoundDoorController extends ChangeNotifier {
     WorldInputFrame? authorInput,
     MovementInputMode movementMode = MovementInputMode.touch,
   }) {
-    if (closed || busy || run.paused || !artReady || preparingSound) return;
+    if (closed || busy || run.paused || !artReady) return;
+    if (!capture.author && !run.cinematic) {
+      final blocked = capture.blockedReason(
+        microphone: microphone,
+        tilt: tilt,
+        verticalTilt: verticalTilt,
+      );
+      if (blocked != null) {
+        error = blocked;
+        unawaited(pause());
+        return;
+      }
+    }
+    if (preparingSound) return;
     final saveRevision = run.saveRevision, sceneBefore = run.sceneSeconds;
     final events = run.step(
       input,

@@ -169,28 +169,38 @@ class RoundDoorPressure {
 }
 
 class RoundDoorTide {
-  const RoundDoorTide(this.bounds, this.high, this.low, this.periodMs);
-  final Aabb bounds;
+  const RoundDoorTide(
+    this.bounds,
+    this.trigger,
+    this.high,
+    this.low,
+    this.periodMs,
+  );
+  final Aabb bounds, trigger;
   final double high, low;
   final int periodMs;
   factory RoundDoorTide.parse(Object? value, LevelDocumentV2 level) {
     if (value is! Map<String, dynamic> ||
-        value.length != 4 ||
+        value.length != 5 ||
         ['high', 'low', 'periodMs'].any((k) => value[k] is! int)) {
       throw const FormatException('Invalid lava tide.');
     }
     final b = courseBounds(value['bounds'], level);
+    final trigger = courseBounds(value['trigger'], level);
     final high = value['high'] as int,
         low = value['low'] as int,
         period = value['periodMs'] as int;
-    if (high < b.top ||
+    if (trigger.left < b.left ||
+        trigger.right > b.right ||
+        trigger.top != high ||
+        high < b.top ||
         low <= high ||
         low > b.bottom ||
         period < 8000 ||
         period > 20000) {
       throw const FormatException('Unsafe lava tide bounds.');
     }
-    return RoundDoorTide(b, high.toDouble(), low.toDouble(), period);
+    return RoundDoorTide(b, trigger, high.toDouble(), low.toDouble(), period);
   }
 }
 

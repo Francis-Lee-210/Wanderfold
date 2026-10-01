@@ -114,6 +114,19 @@ void main() {
         (s) => s.zone == 'causeway',
       );
       final encounters = RoundDoorEncounters(s.course);
+      final arrival = LevelSimulation.fromV2(s.document)
+        ..placeAtSafeSupport(x: 2250, feet: 416);
+      for (var i = 0; i < 3000; i++) {
+        encounters.step();
+        encounters.prepareTide(arrival);
+      }
+      expect(encounters.tideStarted, false);
+      expect(encounters.tideTop, 526);
+      arrival.placeAtSafeSupport(x: 2450, feet: 416);
+      encounters.prepareTide(arrival);
+      expect(encounters.tideStarted, true);
+      expect(encounters.tideTop, lessThan(526));
+      final start = encounters.ticks;
       var sawWarning = false, sawFlood = false;
       for (var t = 0; t < 1440; t++) {
         encounters.step();
@@ -124,7 +137,7 @@ void main() {
         sawFlood |= b.top < 480;
       }
       expect(sawWarning && sawFlood, true);
-      encounters.ticks = 1000;
+      encounters.ticks = start + 500;
       for (final x in [2250.0, 2450.0, 2610.0, 2770.0, 2950.0]) {
         final w = LevelSimulation.fromV2(s.document)
           ..placeAtSafeSupport(x: x, feet: 416);
@@ -137,6 +150,31 @@ void main() {
         );
         expect(events.contains(LevelEvent.died), x > 2336 && x < 2912);
       }
+    },
+  );
+  test(
+    'first-island contact starts rising; stopping is flooded and retry resets',
+    () async {
+      final stage = await loadStage();
+      final r = RoundDoorRun(stage)
+        ..inspectSection(zoneIndex(stage, 'causeway'))
+        ..setPaused(false);
+      drive(r, stopWhen: (r) => r.encounters.tideStarted);
+      expect(r.player.grounded, true);
+      expect(r.player.x, inInclusiveRange(2420, 2508));
+      final top = r.encounters.tideTop;
+      r.setPaused(true);
+      for (var i = 0; i < 300; i++) {
+        r.step(PlayerInputFrame.idle, WorldInputFrame.empty);
+      }
+      expect(r.encounters.tideTop, top);
+      r.setPaused(false);
+      for (var i = 0; i < 800 && r.deaths == 0; i++) {
+        r.step(PlayerInputFrame.idle, WorldInputFrame.empty);
+      }
+      expect(r.deaths, 1);
+      expect(r.encounters.tideStarted, false);
+      expect(r.encounters.tideTop, 526);
     },
   );
   for (final delay in [0, 240, 600, 1000]) {

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import '../../levels/round_door_course.dart';
 import '../../levels/component_catalogue.dart';
 import '../input/world_input_frame.dart';
+import '../input/sound_pulse_trigger.dart';
 import '../movement/solid_collision_world.dart';
 import '../world/flame_mechanics.dart';
 import '../world/level_simulation.dart';
@@ -32,13 +33,15 @@ class RoundDoorRescue {
   final Set<int> usedEchoes = {};
   bool fireStarted = false, closing = false, closed = false;
   double entryReleaseSeconds = 0;
-  int _lastPulse = -1;
+  final _soundPulse = SoundPulseTrigger();
+  int _missingTiltTicks = 0;
   int neutralTicks = 0, reverseTicks = 0;
   bool reverseReady = false;
   double echoSeconds = 0;
   int? lastEcho;
   void clearInput() {
-    _lastPulse = -1;
+    _soundPulse.reset();
+    _missingTiltTicks = 0;
     neutralTicks = reverseTicks = 0;
     reverseReady = false;
   }
@@ -55,14 +58,10 @@ class RoundDoorRescue {
       course.farControl.overlaps(w.player.hitbox(w.tuning));
   bool canThank(LevelSimulation w) => closed && allFar(w) && atFarControl(w);
   int? nearbyEcho(LevelSimulation w) {
-    if (closed || !pursuit.active || pursuit.diverted) return null;
+    if (closed || !pursuit.active) return null;
     for (var i = 0; i < course.echoes.length; i++) {
       final x = course.echoes[i];
-      if (!usedEchoes.contains(i) &&
-          (w.player.x - x).abs() < 66 &&
-          pursuit.x > course.echoTargets[i] + 24 &&
-          pursuit.x - course.echoTargets[i] <= 800 &&
-          pursuit.x < w.player.x - 20) {
+      if (!usedEchoes.contains(i) && (w.player.x - x).abs() < 96) {
         return i;
       }
     }
@@ -71,7 +70,8 @@ class RoundDoorRescue {
 
   bool _strikeEcho(LevelSimulation w) {
     final i = nearbyEcho(w);
-    if (i == null || !pursuit.divert(course.echoTargets[i])) return false;
+    if (i == null) return false;
+    pursuit.divert(course.echoTargets[i]);
     usedEchoes.add(i);
     lastEcho = i;
     echoSeconds = 2.8;
@@ -85,7 +85,8 @@ class RoundDoorRescue {
     neutralTicks = reverseTicks = 0;
     reverseReady = false;
     fireStarted = false;
-    _lastPulse = -1;
+    _soundPulse.reset();
+    _missingTiltTicks = 0;
     echoSeconds = 0;
     lastEcho = null;
     entryReleaseSeconds = m.view(course.coopBridge).active ? .7 : 0;
@@ -96,7 +97,9 @@ class RoundDoorRescue {
       friends[0].x = right + 50;
       friends[1].x = right + 105;
       pursuit.reset(
-        startX: closed ? m.view(course.rescueBridge).bounds.left - 30 : 2990,
+        startX: closed
+            ? m.view(course.rescueBridge).bounds.left - 30
+            : course.fireShelf.left - 108,
       );
       pursuit.start();
       pursuit.seconds = 2;
@@ -125,9 +128,9 @@ class RoundDoorRescue {
   /// Companions use the upper fire shelf; the cave animal stays on the floor.
   double friendFeet(double x) {
     final shelf = course.fireShelf;
-    if (x >= shelf.left - 80 && x <= shelf.right + 64) {
+    if (x >= shelf.left - 120 && x <= shelf.right + 64) {
       if (x < shelf.left) {
-        return 480 - 64 * math.sin((x - shelf.left + 80) / 80 * math.pi / 2);
+        return 480 - 64 * math.sin((x - shelf.left + 120) / 120 * math.pi / 2);
       }
       if (x <= shelf.right) return shelf.top;
       return shelf.top +
@@ -142,25 +145,30 @@ class RoundDoorRescue {
         bridge = m.view(course.rescueBridge);
     if (w.player.x >= 344) pursuit.start();
     echoSeconds = math.max(0, echoSeconds - dt);
-    final pulse = signals.usable(ChannelSource.audioPulse, w.ticks + 1);
-    if (pulse != null && pulse.value == 1 && pulse.sequence > _lastPulse) {
-      _lastPulse = pulse.sequence;
-      _strikeEcho(w);
-    }
+    if (_soundPulse.take(signals, w.ticks + 1)) _strikeEcho(w);
     if (!fireStarted && !closed && w.player.x >= course.fireShelf.left - 100) {
       w.flames!.warnAndBurn(course.protectionVent);
       fireStarted = true;
     }
     for (var i = 0; i < friends.length; i++) {
       final f = friends[i];
-      final target = !coop.active
+      var target = !coop.active
           ? course.plates[i]
           : bridge.active || closed
           ? bridge.bounds.right + 50 + i * 55
           : math.min(
               w.player.x + 80 + i * 40,
-              course.fireShelf.right - 112 + i * 40,
+              bridge.bounds.left - 152 + i * 40,
             );
+      // Finish an authored hop even if the player stops alongside it. Otherwise
+      // a follower's ahead-of-player target can suspend it partway down an arc.
+      final shelf = course.fireShelf;
+      if (target >= shelf.left - 120 && target < shelf.left) {
+        target = shelf.left;
+      }
+      if (target > shelf.right && target < shelf.right + 64) {
+        target = shelf.right + 64;
+      }
       final waiting =
           w.flames?.views.any(
             (v) =>
@@ -178,33 +186,38 @@ class RoundDoorRescue {
     }
     if (coop.active) entryReleaseSeconds += dt;
     m.setGateOpen(course.entryGate, coop.active && entryReleaseSeconds >= .7);
-    if (atFarControl(w) &&
-        w.player.velocityX.abs() < 8 &&
-        allFar(w) &&
-        bridge.active) {
+    if (atFarControl(w) && w.player.velocityX.abs() < 30 && bridge.active) {
       final sample = signals.usable(ChannelSource.tiltX, w.ticks + 1);
       if (sample == null) {
-        neutralTicks = reverseTicks = 0;
-        reverseReady = false;
-      } else if (!reverseReady) {
-        neutralTicks = sample.value.abs() <= 120 ? neutralTicks + 1 : 0;
-        reverseReady = neutralTicks >= 22;
+        // Brief scheduling gaps must not erase a deliberate gesture. A pause,
+        // departure or sustained loss still requires a new neutral hold.
+        if (++_missingTiltTicks > 12) {
+          neutralTicks = reverseTicks = 0;
+          reverseReady = false;
+        }
       } else {
-        reverseTicks = sample.value <= -550 ? reverseTicks + 1 : 0;
-        if (reverseTicks >= 30 &&
-            m.closeFoldingBridge(
-              course.rescueBridge,
-              protectedBodies: [
-                w.player.hitbox(w.tuning),
-                ...friends.map((f) => f.body),
-                pursuit.hitbox,
-              ],
-            )) {
-          closing = true;
+        _missingTiltTicks = 0;
+        if (!reverseReady) {
+          neutralTicks = sample.value.abs() <= 200 ? neutralTicks + 1 : 0;
+          reverseReady = neutralTicks >= 22;
+        } else if (allFar(w)) {
+          final held = sample.value <= (reverseTicks > 0 ? -350 : -450);
+          reverseTicks = held ? reverseTicks + 1 : 0;
+          if (reverseTicks >= 30 &&
+              m.closeFoldingBridge(
+                course.rescueBridge,
+                protectedBodies: [
+                  w.player.hitbox(w.tuning),
+                  ...friends.map((f) => f.body),
+                  pursuit.hitbox,
+                ],
+              )) {
+            closing = true;
+          }
         }
       }
     } else if (!closing) {
-      neutralTicks = reverseTicks = 0;
+      neutralTicks = reverseTicks = _missingTiltTicks = 0;
       reverseReady = false;
     }
     if (!coop.active &&

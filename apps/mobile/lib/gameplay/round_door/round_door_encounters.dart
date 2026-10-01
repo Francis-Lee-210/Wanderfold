@@ -17,8 +17,11 @@ class RoundDoorEncounters {
   int ticks = 0;
   void step() => ticks++;
   bool _onPressurePlate = false;
+  int? _tideStart;
+  bool get tideStarted => _tideStart != null;
   void reset() {
     ticks = 0;
+    _tideStart = null;
     _onPressurePlate = false;
   }
 
@@ -34,22 +37,41 @@ class RoundDoorEncounters {
     _onPressurePlate = on;
   }
 
-  double get tideCycle => course.tide == null
+  /// Arm only on a grounded landing on the first island, not on approach or
+  /// while flying above it. Arrival time elsewhere cannot consume the window.
+  void prepareTide(LevelSimulation world) {
+    final tide = course.tide, p = world.player;
+    if (tide == null ||
+        tideStarted ||
+        !p.grounded ||
+        world.phase != LevelPhase.playing) {
+      return;
+    }
+    final body = p.hitbox(world.tuning);
+    if ((body.bottom - tide.trigger.top).abs() < 1 &&
+        body.right > tide.trigger.left &&
+        body.left < tide.trigger.right) {
+      _tideStart = ticks - 1;
+    }
+  }
+
+  double get tideCycle => !tideStarted || course.tide == null
       ? 0
-      : ((ticks * 1000 / 120) % course.tide!.periodMs) / course.tide!.periodMs;
-  bool get tideWarning => tideCycle >= .35 && tideCycle < .48;
-  bool get tideHigh => tideCycle >= .48 && tideCycle < .88;
+      : (((ticks - _tideStart!) * 1000 / 120) % course.tide!.periodMs) /
+            course.tide!.periodMs;
+  bool get tideWarning => tideStarted && tideCycle < .292;
+  bool get tideHigh => tideStarted && tideCycle >= .292 && tideCycle < .8;
   double get tideTop {
     final tide = course.tide!;
     final t = tideCycle;
-    final rise = t < .48
+    final rise = !tideStarted
         ? 0.0
-        : t < .65
-        ? (t - .48) / .17
-        : t < .8
+        : t < .292
+        ? t / .292
+        : t < .55
         ? 1.0
-        : t < .95
-        ? 1 - (t - .8) / .15
+        : t < .8
+        ? 1 - (t - .55) / .25
         : 0.0;
     return tide.low + (tide.high - tide.low) * rise;
   }

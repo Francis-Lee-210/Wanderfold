@@ -87,7 +87,21 @@ void main() {
         c.step(PlayerInputFrame.idle);
       }
       expect(c.run.rescue!.usedEchoes, hasLength(1));
-      expect(c.run.pursuit.facing, -1);
+      expect(c.run.pursuit.diverted, true);
+      // A second native onset works even while the earlier diversion is active
+      // and the animal has not reached the next opposite-bank source yet.
+      c.run.world.placeAtSafeSupport(x: 1540, feet: 480);
+      for (var i = 0; i < 30; i++) {
+        device.time += 50000;
+        device.emit(SensorReadingKind.audioFeatures, [.001, 0, 220, 1]);
+        c.step(PlayerInputFrame.idle);
+      }
+      for (var i = 0; i < 4; i++) {
+        device.time += 50000;
+        device.emit(SensorReadingKind.audioFeatures, [.025, 0, 220, 1]);
+        c.step(PlayerInputFrame.idle);
+      }
+      expect(c.run.rescue!.usedEchoes, {0, 1});
       expect(device.starts, 1);
       await c.pause(save: false);
       expect(device.active, false);

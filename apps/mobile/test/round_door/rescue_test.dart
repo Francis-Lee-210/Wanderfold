@@ -52,6 +52,14 @@ void main() {
       sound(r);
       expect(s.usedEchoes, hasLength(1));
       final stone = s.course.echoTargets[s.lastEcho!];
+      for (var i = 0; i < 300 && r.pursuit.facing != -1; i++) {
+        final before = r.pursuit.x;
+        r.pursuit.step(const []);
+        expect(
+          (r.pursuit.x - before).abs(),
+          lessThanOrEqualTo(208 / 120 + .001),
+        );
+      }
       final initial = r.pursuit.x;
       for (var i = 0; i < 900 && r.pursuit.diverted; i++) {
         final x = r.pursuit.x;
@@ -78,7 +86,7 @@ void main() {
       );
       fire.warnAndBurn(vent.id);
       r.pursuit
-        ..x = 3010
+        ..x = 2930
         ..seconds = 2
         ..start();
       for (var i = 0; i < 144; i++) {
@@ -88,7 +96,7 @@ void main() {
         expect(r.pursuit.feet, 480);
         fire.step();
       }
-      expect(r.pursuit.x, lessThan(2950));
+      expect(r.pursuit.x, inInclusiveRange(2848, 2900));
       expect(fire.view(vent).phase, FlamePhase.active);
       expect(fire.hits(fire.view(vent).bounds), true);
       expect(s.friendFeet(3100), 416);
@@ -140,6 +148,55 @@ void main() {
     },
   );
 
+  test('echo accepts a fresh onset regardless of animal distance; no duplicate trigger', () async {
+    final r = await rescueRun(), s = r.rescue!;
+    r.world.placeAtSafeSupport(x: 848, feet: 480);
+    r.pursuit
+      ..start()
+      ..x = 250;
+    sound(r, sequence: 7);
+    expect(s.usedEchoes, {0});
+    expect(s.echoSeconds, greaterThan(0));
+    expect(r.pursuit.diverted, true);
+    sound(r, sequence: 7);
+    expect(s.usedEchoes, {0});
+    var reversed = false;
+    for (var i = 0; i < 500; i++) {
+      final before = r.pursuit.x;
+      r.pursuit.step(const []);
+      expect((r.pursuit.x - before).abs(), lessThanOrEqualTo(208 / 120 + .001));
+      reversed |= r.pursuit.facing == -1;
+    }
+    expect(reversed, true);
+  });
+  test(
+    'wide far-bank crank accepts noisy neutral and brief sampling gaps',
+    () async {
+      final r = await rescueRun();
+      drive(r, stopWhen: (r) => r.rescue!.atFarControl(r.world));
+      final s = r.rescue!;
+      r.world.placeAtSafeSupport(x: s.course.farCheckpoint + 50, feet: 480);
+      for (var i = 0; i < 30; i++) {
+        tilt(r, i.isEven ? 155 : -170, 1);
+      }
+      expect(s.reverseReady, true);
+      expect(r.world.captureScenicCheckpoint(), false);
+      expect(r.world.captureScenicCheckpoint(horizontalReach: 64), true);
+      expect(
+        () => r.world.captureScenicCheckpoint(horizontalReach: 65),
+        throwsRangeError,
+      );
+      tilt(r, -480, 10);
+      tilt(r, -380, 8);
+      for (var i = 0; i < 8; i++) {
+        r.step(PlayerInputFrame.idle, WorldInputFrame.empty);
+      }
+      expect(s.reverseReady, true);
+      tilt(r, -380, 15);
+      expect(s.closing, true);
+      expect(r.deaths, 0);
+    },
+  );
   test(
     'reverse requires fresh neutral after pause; closure protects every actor',
     () async {

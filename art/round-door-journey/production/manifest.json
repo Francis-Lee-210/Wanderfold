@@ -127,6 +127,12 @@
       "width": 1536,
       "height": 1024,
       "sha256": "833c6a14739ffcb9d59d0856853ab59db07942e165f89980e2bbae5cea5269c9"
+    },
+    "hero-brush-raise-v2": {
+      "file": "hero-brush-raise-v2.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "6227e856a814b043bf5c1794863afee31d3036e5866ecb9374211156bba3d37c"
     }
   },
   "sprites": {
@@ -331,10 +337,10 @@
     "floating-cloak": {
       "asset": "hero-story-v2",
       "rect": [
-        768,
-        512,
-        384,
-        512
+        792,
+        552,
+        440,
+        400
       ]
     },
     "brush": {
@@ -344,6 +350,42 @@
         544,
         184,
         432
+      ]
+    },
+    "brush-raise-0": {
+      "asset": "hero-brush-raise-v2",
+      "rect": [
+        0,
+        0,
+        512,
+        768
+      ]
+    },
+    "brush-raise-1": {
+      "asset": "hero-brush-raise-v2",
+      "rect": [
+        512,
+        0,
+        512,
+        768
+      ]
+    },
+    "brush-raise-2": {
+      "asset": "hero-brush-raise-v2",
+      "rect": [
+        0,
+        768,
+        512,
+        768
+      ]
+    },
+    "brush-raise-3": {
+      "asset": "hero-brush-raise-v2",
+      "rect": [
+        512,
+        768,
+        512,
+        768
       ]
     },
     "hero-cloak-unfold": {
@@ -1125,14 +1167,34 @@
       "pivot": 206
     },
     "floating-cloak": {
-      "feet": 410,
-      "height": 410,
-      "pivot": 219.5
+      "feet": 370,
+      "height": 323,
+      "pivot": 229.5
     },
     "brush": {
       "feet": 418,
       "height": 394,
       "pivot": 89.5
+    },
+    "brush-raise-0": {
+      "feet": 692,
+      "height": 574,
+      "pivot": 312
+    },
+    "brush-raise-1": {
+      "feet": 692,
+      "height": 574,
+      "pivot": 278
+    },
+    "brush-raise-2": {
+      "feet": 657,
+      "height": 574,
+      "pivot": 312
+    },
+    "brush-raise-3": {
+      "feet": 657,
+      "height": 574,
+      "pivot": 278
     },
     "hero-cloak-unfold": {
       "feet": 465,
@@ -1489,16 +1551,40 @@
       476
     ],
     "floating-cloak": [
-      55,
-      0,
-      384,
-      410
+      31,
+      47,
+      428,
+      370
     ],
     "brush": [
       50,
       24,
       129,
       418
+    ],
+    "brush-raise-0": [
+      87,
+      118,
+      440,
+      692
+    ],
+    "brush-raise-1": [
+      47,
+      124,
+      450,
+      692
+    ],
+    "brush-raise-2": [
+      86,
+      35,
+      473,
+      657
+    ],
+    "brush-raise-3": [
+      48,
+      91,
+      377,
+      657
     ],
     "hero-cloak-unfold": [
       23,

@@ -140,3 +140,31 @@ Local rollback point for Milestone E: `6182633` (`fix(round-door): address follo
 - `xcrun devicectl device process launch --device <paired-iPhone> --terminate-existing nz.ac.auckland.cs734.swaybound`: PASS, application launched. This supersedes the earlier locked-phone launch failure; it does not establish a completed human playthrough.
 
 Branch remains `feat/66-hobbiton-mordor-journey-stage-5-3`. No push, PR or merge. Remaining human checks: short-sound sensitivity, hint-change smoothness on the phone, timed lava crossing, chase/bridge margin and acceptance of grounded feast/brush art.
+
+## Milestone F: R24–R30 input, timing and final-door handoff
+
+- Corrected the floating-cloak crop to exclude boots from the preceding row and retain the complete right edge. Added four isolated C01-C brush poses: admire, lift, hold overhead and lower. Original generation outputs are preserved, including the rejected overlapping draft; only the selected atlas is exported. Fixed body anchors prevent the lifted brush from shrinking the actor. No source pixel processing.
+- Lava remains low until the first grounded landing on the first island; it then rises immediately, reaching island height in about 3.5 seconds. Pausing freezes the clock; retry clears the trigger. Four arrival offsets still traverse successfully, while stopping on an island is lethal.
+- Extracted the existing headlamp’s fresh, sequence-checked sound consumer into `SoundPulseTrigger`, reused by both the headlamp and echoes. Capture/noise-floor/onset detection remain shared. Removed animal-position gates that silently rejected valid nearby voice input. A stone rings immediately; an animal behind its source approaches and then reverses continuously. There remains no echo button or keyboard shortcut. Runtime microphone loss now pauses with an explicit error.
+- Widened the far-bank crank area to 128 units; neutral tolerance is ±200 for 22 ticks, left hold begins at −450 and tolerates drift to −350 for 30 ticks. A visible preparation/hold bar and short sample-gap tolerance improve feedback. Pause/departure/sustained loss still require rearming; protected-body checks still prevent unsafe closure. The ordinary checkpoint codec saves its central marker via an explicit bounded reach, with zero reach as the shared default.
+- Moved the final bridge 128 units right, placed fire before the upper shelf, and left 160 units of ground between the shelf end and the lowering station. Companion hops finish on supported ground even if the hero stops. The lower animal recoils without stepping back into the preceding gap.
+- Thanks-scene facing follows the actual scripted displacement. Painter captures exercise both movement directions with deliberately opposite last-input facing.
+- The brush celebration remains in the closeup, then returns control at an authored safe checkpoint. The brush stays visible. Walking into the final round door completes the stage; ending or skipping the feast alone does not. Post-gift saves restore the brush and reject a forged pre-gift completion mark. Updated ADR 0005 and the guide to reflect the user’s changed completion rule.
+
+Checks (Node 24.20.0, Flutter 3.47.2; no toolchain/dependency updates):
+
+| Command | Actual result |
+| --- | --- |
+| `python3 scripts/round-door/measure-art.py --check` | PASS: 36 byte-identical generation masters and references |
+| `node scripts/round-door/build-art.mjs --check` | PASS: 22 native masters / 102 sprites; 7 Web masters / 38 sprites |
+| `node scripts/round-door/build-level.mjs --check` | PASS: seven regions, two workshop examples and campaign entry |
+| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze` | PASS on final source, no issues |
+| `SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-final-revision ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-final-revision SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub --reporter expanded` | PASS: 919 tests, 1 existing skip |
+| `SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-final-revision ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-final-revision SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/round_door --reporter expanded` | PASS on final source after small painter/follower-hop polish: 41 tests, 38 real per-region painter captures |
+| `PATH=/Users/rione1/.nvm/versions/node/v24.20.0/bin:$PATH SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run check` | PASS: Web 216 / API 8 / contracts 50, lint, typecheck, builds and generated asset checks |
+| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/build-desktop-playtest.sh --test` | PASS: 38 runtime checks and compiled JavaScript smoke coverage, including old cavern/Alpine and seven round-door maps |
+| `git diff --check` | PASS |
+
+The first focused run exposed the old narrow checkpoint capture behind the enlarged crank. The corrected explicit reach is now covered by restore/closure tests; ordinary zero-reach semantics are also checked. Dart style diagnostics were fixed before the successful final analysis. No failing check was waived.
+
+`review/` contains refreshed production painter evidence. Raw fake-device features test initial calibration and multiple onsets through the native adapter; they do not establish physical microphone sensitivity. Browser interaction remains unverified after the prior access denial; no retry or workaround. Device build/install evidence follows separately. No push, PR or merge.
