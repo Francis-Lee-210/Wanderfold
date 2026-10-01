@@ -244,6 +244,52 @@
       },
       "promptVerbatim": "Production artwork for Swaybound's approved original UoA campus comic game. Match the supplied approved reference: confident variable ink outlines, angular cel-shaded warm/cool colour planes, selective Ben-Day halftones, controlled cyan/magenta print edges. Contemporary American urban comic inspired by Across the Spider-Verse, not watercolor, not glossy 3D. No brand logos or superhero motifs.\nProduction environment BACKGROUND plate, wide2.16:1 landscape. Reference1 is verified exterior of Hiwa Recreation Centre at UoA, supplied by facade manufacturer Thermosash. Retain its particular silver-white steel facade, very strong thin vertical fins alternating with turquoise glazed strips, recessed central glass stair tower, huge open rectangular steel rooftop sport enclosure, and low sloping planted lawn in middle distance. Reference2 sets the approved campus comic ink/cel/halftone language. Compose this recognizable whole building in the middle distance so rooftop enclosure remains fully in frame with ample sky; place main building from30% to85% imagewidth and add low university courtyard buildings at left. Warm earlyafternoon light, cream, silver, turquoise, honeygreen. Distinctive fullrooftop steelcage cannot be omitted. No text, logos, people, gameplay platforms, elevators, bridges, UI, foreground cutawayground or pits. These game objects will be added separately at runtime. Lowerquarter lowcontrast lawn/paving with no dark horizontal walkable outline. No imageframe. Interpret as game illustration based on the building, not an exact campus navigation map.\n",
       "promptVerbatimSha256": "c0395c558e3253fad083095a0ff267bf467a449850b4b963476432ac75b12d2c"
+    },
+    {
+      "id": "campus-mechanisms-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-93ec5dd6-4243-4eb5-9574-8b8ce70a48ae.png",
+      "master": "masters/campus-mechanisms-v1.png",
+      "prompt": "prompts/campus-mechanisms-v1.txt",
+      "references": [
+        "art/campus-comic/production/masters/campus-props-v1.png",
+        "art/campus-comic/production/masters/clocktower-backdrop-v1.png"
+      ],
+      "status": "integration-review",
+      "transparent": true,
+      "sha256": "24753b3ae5bc582496cf588f45e0a6a8df2ea3a6f474fc3150e55be864490658",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1502089,
+      "promptSha256": "b4c1f1e9557afb26fd2b1cac61dba24f9bf711dd3d319a5816de0603904b18d4",
+      "referenceHashes": {
+        "art/campus-comic/production/masters/campus-props-v1.png": "9b2b7bb3621e4511921d30c9dbe0756957ef79f5c8ac3b9786626719a40644ad",
+        "art/campus-comic/production/masters/clocktower-backdrop-v1.png": "f0720086df5676503f3d5944bd37ec6584b571571998139cc3923cfeaeaf8055"
+      },
+      "promptVerbatim": "Create final production transparent sprite atlas for Swaybound UoA campus comic game, matching the supplied props and clocktower artwork. Bold confident dark navy ink, teal steel, warm cream highlights, restrained ochre/rust accents, angular cel shading, visible Ben-Day halftones and selective cyan/magenta print misregistration. Contemporary urban American comic, no papercraft folds, no watercolor, no glossy 3D. No white sticker perimeter. Fully transparent background, no ground shadow, no checker pattern, no captions.\nLandscape 1536x1024. Four isolated objects in exactly TWO columns TWO rows, generous clear separation. Each cell 768x512. All objects in strict FLAT SIDE ORTHOGRAPHIC view appropriate for a side-scrolling game; straight perfectly horizontal top contact surface, no isometric perspective.\nTOP LEFT: a long thin campus pedestrian bridge DECK ONLY, spanning most cell width (about 660px wide by 80px tall), horizontal cream stone walking strip over a dark teal steel girder, rivets, compact triangular structural web with warm amber underside and halftone shadow. No pillars, ramps, railings, cables, surrounding scenery or supports.\nTOP RIGHT: a harbour ferry HULL ONLY, about660px wide by180px tall. Flat horizontal open top, shallow streamlined cream upper hull, deep teal bottom, narrow rusty amber rub rail, bold diagonal ink/halftone shadow and a few rivets. Both tapered ends compact; no mast, sail, cabin, rails, people, lettering, water or propeller. Designed to sit immediately below a separate flat platform deck.\nBOTTOM LEFT: an open campus elevator guard-frame, about660px wide by240px tall: two slender teal vertical end posts joined by one cream horizontal TOP handrail and thinner teal MIDDLE horizontal bar, open transparent middle space; small dark brackets at feet. No solid back panel, no floor/deck, no surrounding shaft, no closed doors, no people. Straight front/side elevation, engineered campus steel, halftone shading on posts.\nBOTTOM RIGHT: one narrow vertical control tiller, 90px wide by200px tall, with compact rusty ochre rounded horizontal grip at top, dark teal stem down to circular bolt pivot at bottom. Isolated no base floor, no boat. \nWithin every cell center the object with at least40px safe margin. Exactly four objects. Textless production atlas, not a concept board. Match references as a cohesive game asset family.",
+      "promptVerbatimSha256": "b4c1f1e9557afb26fd2b1cac61dba24f9bf711dd3d319a5816de0603904b18d4"
+    },
+    {
+      "id": "campus-clock-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-773531ec-8587-4fac-ae20-3f874d35c8ea.png",
+      "master": "masters/campus-clock-v1.png",
+      "prompt": "prompts/campus-clock-v1.txt",
+      "references": [
+        "art/campus-comic/production/masters/clocktower-backdrop-v1.png",
+        "art/campus-comic/production/masters/campus-props-v1.png"
+      ],
+      "status": "integration-review",
+      "transparent": true,
+      "sha256": "487bf736d8fd9fef156b8c2b639b95b3da0247cf18a1fa03e025dc5c9118c901",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2000216,
+      "promptSha256": "bbcb7b14ec90abaf4bec7f63157e44e38711f81b761f3901ac7229067bda5e9d",
+      "referenceHashes": {
+        "art/campus-comic/production/masters/clocktower-backdrop-v1.png": "f0720086df5676503f3d5944bd37ec6584b571571998139cc3923cfeaeaf8055",
+        "art/campus-comic/production/masters/campus-props-v1.png": "9b2b7bb3621e4511921d30c9dbe0756957ef79f5c8ac3b9786626719a40644ad"
+      },
+      "promptVerbatim": "Final production game sprites, genuinely transparent background. Match reference UoA clocktower and campus comic props: dark navy expressive ink, cream limestone, teal metal, rust gold details, angular cel shading, Ben-Day halftones and narrow cyan/magenta CMYK print misregistration, contemporary American urban comic. No white sticker outline, no watercolor or papercraft. 1536x1024 landscape sprite sheet with EXACTLY THREE separated objects, no captions, no scene, no white background.\nLEFT TWO THIRDS (x60-970,y70-940): one LARGE perfectly circular open clock RIM viewed straight-on, center exactly geometrically circular, no perspective. Entire central disk is a TRANSPARENT HOLE, so a bridge and scenery will show through it. Ring diameter about850px, rim thickness about65px. Rim has aged cream stone outer molding, thin deep teal concentric metal bands, brass screw details, comic halftone shadow. Twelve clear short inward hour ticks, four larger cream numeral medallions at cardinal locations bearing ONLY these readable dark numerals: \"12\" at TOP, \"3\" at RIGHT, \"6\" at BOTTOM, \"9\" at LEFT. Medallions extend inward from the rim but most center remains empty/transparent. NO HANDS, hub, radial spokes, colored arc, arrows or background disk. Precise radial clock geometry. Stylized real clocktower architecture as a floating mechanical game rim.\nTOP RIGHT (x1100-1430,y80-700): a single isolated upright long CLOCK HAND, pointing exactly UP at12o'clock, narrow tapered lance tip, dark teal/ink with cream highlight and rust inner facet. About110px wide by580px tall. Small lower counterweight comprises bottom25% of length; pivot point lies at72% from top. NO clockface or circular rim around it. Fine comic halftone texture.\nBOTTOM RIGHT (x1170-1390,y760-970): one isolated round mechanical clock HUB cap,220pxdiameter, dark teal outersteel, ambercream bevel, central dark navy bolt with a smallcyan/magenta offset. No hand attached.\nLeave60px transparent separation between all objects. Exact three useful production parts. Nothing touches canvas edges.",
+      "promptVerbatimSha256": "bbcb7b14ec90abaf4bec7f63157e44e38711f81b761f3901ac7229067bda5e9d"
     }
   ]
 }

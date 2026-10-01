@@ -20,6 +20,10 @@ import 'package:journalocracy_mobile/presentation/paper_theme.dart';
 
 import '../sensors/sensor_session_test.dart' show FakeDevice;
 import '../support/game_audio.dart';
+import 'approved_campaign_routes.dart';
+
+import 'package:journalocracy_mobile/levels/component_catalogue.dart';
+
 import 'campaign_test.dart' show CampaignFileBundle;
 
 void main() {
@@ -173,6 +177,77 @@ void main() {
       assets.dispose();
     },
   );
+
+  test('comic mechanism art follows real unlocked and locked states', () async {
+    for (final (id, target, approach, source, value) in [
+      ('sway-channel', 'channel-ferry', 432.0, ChannelSource.tiltX, 1000),
+      ('windridge-walk', 'ridge-elevator', 224.0, ChannelSource.tiltY, 1000),
+      ('prism-crossing', 'folding-bridge', 196.0, ChannelSource.tiltX, 650),
+      ('north-garden', 'north-bridge', 196.0, ChannelSource.heading, 0),
+      (
+        'prism-observatory',
+        'observatory-prism',
+        240.0,
+        ChannelSource.relativeRotation,
+        -250,
+      ),
+    ]) {
+      final route = ApprovedCampaignRoute(id)
+        ..walkTo(approach)
+        ..stop();
+      final appearance = CampusAppearance.forStage(id)!;
+      final assets = await GouacheAssets.load(
+        root: 'assets/art/campus-comic',
+        assetIds: appearance.assetIds,
+      );
+      final sim = route.sim;
+      final initial = sim.mechanisms!.view(target);
+      final bounds = Rect.fromLTWH(
+        (initial.x - 280).clamp(0, double.infinity),
+        initial.bounds.top - 310,
+        934,
+        432,
+      );
+      final scene = CampusScene(
+        document: route.document,
+        simulation: sim,
+        appearance: appearance,
+        assets: assets,
+        visibleBounds: () => bounds,
+        controlTargetId: () => target,
+      );
+      for (final state in ['before', 'active']) {
+        if (state == 'active') {
+          route.signal(source, 0, 30);
+          route.signal(
+            source,
+            value,
+            id == 'sway-channel' || id == 'windridge-walk' ? 60 : 200,
+          );
+          final view = sim.mechanisms!.view(target);
+          if (id == 'sway-channel' || id == 'windridge-walk') {
+            expect(view.docked, false, reason: id);
+          } else {
+            expect(view.locked, true, reason: id);
+          }
+          expect(sim.deaths, 0, reason: id);
+        }
+        scene.update(1 / 60);
+        final recorder = ui.PictureRecorder();
+        final canvas = ui.Canvas(recorder)
+          ..translate(-bounds.left, -bounds.top);
+        scene.render(canvas);
+        final picture = recorder.endRecording();
+        await save(
+          'mechanisms/$id-$state.png',
+          await picture.toImage(934, 432),
+        );
+        picture.dispose();
+      }
+      scene.atlas.dispose();
+      assets.dispose();
+    }
+  });
 
   testWidgets(
     'fifteen official entry screens load comic art without changing maps or input lifecycle',

@@ -40,6 +40,8 @@ class CampusAppearance {
     'student-actions-v1',
     'campus-materials-v1',
     'campus-props-v1',
+    'campus-mechanisms-v1',
+    if (clockBridge) 'campus-clock-v1',
     if (const {'workshop', 'library', 'theatre'}.contains(backdrop))
       'interiors-backdrops-v1'
     else

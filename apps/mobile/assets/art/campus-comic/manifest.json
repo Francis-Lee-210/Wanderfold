@@ -71,6 +71,20 @@
       "width": 1844,
       "height": 853,
       "promptSha256": "6ebc16d83e32798b6a76d0a25cd6b7ea03669f2188fac0a93034ddc5a2d40903"
+    },
+    "campus-mechanisms-v1": {
+      "file": "campus-mechanisms-v1.png",
+      "sha256": "24753b3ae5bc582496cf588f45e0a6a8df2ea3a6f474fc3150e55be864490658",
+      "width": 1536,
+      "height": 1024,
+      "promptSha256": "b4c1f1e9557afb26fd2b1cac61dba24f9bf711dd3d319a5816de0603904b18d4"
+    },
+    "campus-clock-v1": {
+      "file": "campus-clock-v1.png",
+      "sha256": "487bf736d8fd9fef156b8c2b639b95b3da0247cf18a1fa03e025dc5c9118c901",
+      "width": 1536,
+      "height": 1024,
+      "promptSha256": "bbcb7b14ec90abaf4bec7f63157e44e38711f81b761f3901ac7229067bda5e9d"
     }
   },
   "sprites": {
@@ -494,6 +508,73 @@
         582,
         220,
         322
+      ]
+    },
+    "campus-bridge-deck": {
+      "asset": "campus-mechanisms-v1",
+      "rect": [
+        27,
+        207,
+        713,
+        104
+      ]
+    },
+    "campus-ferry-hull": {
+      "asset": "campus-mechanisms-v1",
+      "rect": [
+        798,
+        194,
+        709,
+        157
+      ]
+    },
+    "campus-lift-frame": {
+      "asset": "campus-mechanisms-v1",
+      "rect": [
+        31,
+        569,
+        707,
+        343
+      ]
+    },
+    "campus-ferry-tiller": {
+      "asset": "campus-mechanisms-v1",
+      "rect": [
+        1054,
+        558,
+        196,
+        368
+      ]
+    },
+    "campus-clock-hand": {
+      "asset": "campus-clock-v1",
+      "rect": [
+        1220,
+        63,
+        99,
+        598
+      ],
+      "anchor": [
+        50,
+        307
+      ]
+    },
+    "campus-clock-rim": {
+      "asset": "campus-clock-v1",
+      "rect": [
+        80,
+        28,
+        936,
+        936
+      ]
+    },
+    "campus-clock-hub": {
+      "asset": "campus-clock-v1",
+      "rect": [
+        1138,
+        692,
+        260,
+        260
       ]
     }
   }

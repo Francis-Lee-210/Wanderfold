@@ -10,6 +10,13 @@ retained entity, parameter and track remain unchanged. Camera luminance in
 Shadow Theatre remains. Chapter 5 theme-specific mechanisms need no separate
 earlier tutorial. See the [implementation and verification record](evidence/2026-10-02-campus-comic-integration/README.md).
 
+**2026-10-02 visual review correction:** Remaining ferry hull/tiller, lift frame,
+bridge decks/folding bodies and ClockTower rim/hand/hub now use dedicated comic
+art. Bright mechanism instructions, activation areas, progress and lock feedback
+remain state-driven. The additional cream character outline has been removed;
+source CMYK misregistration and halftone edges remain. See the
+[review correction evidence](evidence/2026-10-02-campus-comic-review/README.md).
+
 The [P0 baseline](evidence/2026-10-02-campus-comic-baseline/README.md) preserves
 the current maps, hashes, teaching text, renderer images and synthetic save
 fixtures. The user waived real-phone save backup on 2026-10-02; it is not a P0

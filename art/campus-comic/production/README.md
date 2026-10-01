@@ -12,6 +12,9 @@ masters alone do not prove a completed level or a hardware test.
   face/hair and v3 slim, debranded cream/teal/rust high-top shoes.
 - Courtyard, ClockTower, Hiwa, harbour and Auckland dusk panoramas, plus a
   three-strip workshop/library/theatre atlas. Landmarks are never repeated tiles.
+- Two transparent mechanism sheets: bridge girder, ferry hull/tiller, lift frame,
+  and a separate ClockTower rim/hand/hub. Bright activation and state indicators
+  remain drawn from the simulation, above the new body art.
 - Six concrete, brick, steel, limestone, timber and theatre material swatches.
 - Transparent path-light checkpoints, open doorways, sharp mechanical hazards
   and control housings. Runtime feedback remains separate and state-driven.
@@ -38,8 +41,11 @@ review status are recorded in `sources.json`. `measurements.json` defines the
 runtime crops, foot anchors and source scale. Character reference heights give
 an upright height of 56 world units (13% of the 432-unit reference viewport).
 Bent knees shorten the body without resizing the head. Material swatches repeat
-at a fixed world scale; bridge boards use repeated sections, not a stretched
-single image. Prop rectangles follow the actual generated layout and retain
+at a fixed world scale. Moving bridge decks stretch a dedicated narrow girder
+region to the authoritative width and 12-unit contact height; folding sections
+use the same part under their existing local transforms. Character edges use
+only the original CMYK registration and halftone pixels, with no expanded cream
+keyline. Prop rectangles follow the actual generated layout and retain
 transparent gutters, rather than assuming a perfect requested grid.
 
 All generated masters were visually inspected. Transparent character frames

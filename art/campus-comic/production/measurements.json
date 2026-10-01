@@ -423,6 +423,73 @@
         220,
         322
       ]
+    },
+    "campus-bridge-deck": {
+      "asset": "campus-mechanisms-v1",
+      "rect": [
+        27,
+        207,
+        713,
+        104
+      ]
+    },
+    "campus-ferry-hull": {
+      "asset": "campus-mechanisms-v1",
+      "rect": [
+        798,
+        194,
+        709,
+        157
+      ]
+    },
+    "campus-lift-frame": {
+      "asset": "campus-mechanisms-v1",
+      "rect": [
+        31,
+        569,
+        707,
+        343
+      ]
+    },
+    "campus-ferry-tiller": {
+      "asset": "campus-mechanisms-v1",
+      "rect": [
+        1054,
+        558,
+        196,
+        368
+      ]
+    },
+    "campus-clock-hand": {
+      "asset": "campus-clock-v1",
+      "rect": [
+        1220,
+        63,
+        99,
+        598
+      ],
+      "anchor": [
+        50,
+        307
+      ]
+    },
+    "campus-clock-rim": {
+      "asset": "campus-clock-v1",
+      "rect": [
+        80,
+        28,
+        936,
+        936
+      ]
+    },
+    "campus-clock-hub": {
+      "asset": "campus-clock-v1",
+      "rect": [
+        1138,
+        692,
+        260,
+        260
+      ]
     }
   }
 }

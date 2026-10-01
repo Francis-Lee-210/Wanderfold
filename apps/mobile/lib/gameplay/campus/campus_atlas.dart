@@ -55,29 +55,7 @@ class CampusAtlas extends PaperAtlas {
     } else if (id.startsWith('ledge-') ||
         id.startsWith('platform-') ||
         id == 'compass-bridge-deck') {
-      _material(canvas, 'timber', bounds);
-      canvas.drawRect(
-        bounds,
-        Paint()
-          ..color = ink
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.5,
-      );
-      canvas.drawLine(
-        bounds.topLeft,
-        bounds.topRight,
-        Paint()
-          ..color = cream
-          ..strokeWidth = 2,
-      );
-      // Open undersides distinguish pass-through ledges from solid masonry.
-      for (var x = bounds.left + 6; x < bounds.right; x += 24) {
-        canvas.drawCircle(
-          Offset(x, bounds.center.dy + 1),
-          1.2,
-          Paint()..color = ink,
-        );
-      }
+      _fit(canvas, 'campus-bridge-deck', bounds, contain: false);
     } else if (id == 'gate') {
       _material(canvas, 'steel', bounds);
       canvas.drawLine(
@@ -102,34 +80,24 @@ class CampusAtlas extends PaperAtlas {
       // One sharp point per original tile; no stretched three-spike strip.
       _fit(canvas, 'spike', bounds, contain: false);
     } else if (appearance.clockBridge && id == 'compass-bridge-ring') {
-      _clock(canvas, bounds);
+      _fit(canvas, 'campus-clock-rim', bounds, contain: false);
     } else if (appearance.clockBridge && id == 'compass-bridge-needle') {
-      final x = bounds.center.dx;
-      final pivot = bounds.top + 86;
-      canvas.drawPath(
-        Path()
-          ..moveTo(x, bounds.top + 4)
-          ..lineTo(x + 5, pivot - 8)
-          ..lineTo(x + 3, bounds.bottom - 5)
-          ..lineTo(x - 3, bounds.bottom - 5)
-          ..lineTo(x - 5, pivot - 8)
-          ..close(),
-        Paint()..color = ink,
-      );
-      canvas.drawLine(
-        Offset(x, bounds.top + 12),
-        Offset(x, pivot - 5),
-        Paint()
-          ..color = cream
-          ..strokeWidth = 2,
+      final entry = assets.manifest['sprites']['campus-clock-hand'] as Map;
+      final anchor = entry['anchor'] as List;
+      final source = assets.source('campus-clock-hand');
+      final scale = bounds.height / source.height;
+      assets.draw(
+        canvas,
+        'campus-clock-hand',
+        Rect.fromLTWH(
+          bounds.center.dx - (anchor[0] as num) * scale,
+          bounds.top + 86 - (anchor[1] as num) * scale,
+          source.width * scale,
+          source.height * scale,
+        ),
       );
     } else if (appearance.clockBridge && id == 'compass-bridge-hub') {
-      canvas.drawCircle(bounds.center, bounds.width * .3, Paint()..color = ink);
-      canvas.drawCircle(
-        bounds.center,
-        bounds.width * .15,
-        Paint()..color = cream,
-      );
+      _fit(canvas, 'campus-clock-hub', bounds, contain: false);
     } else {
       // Small universal sensor glyphs keep their established meaning.
       super.draw(canvas, id, bounds, mirror: mirror);
@@ -221,85 +189,31 @@ class CampusAtlas extends PaperAtlas {
       source.width * scale,
       source.height * scale,
     );
-    // A narrow light keyline separates dark clothing from dense courtyard ink.
-    // The original cyan/magenta and halftone fringe remains in the sprite.
-    for (final offset in const [
-      Offset(-1, 0),
-      Offset(1, 0),
-      Offset(0, -1),
-      Offset(0, 1),
-    ]) {
-      assets.draw(
-        canvas,
-        name,
-        target.shift(offset),
-        opacity: .8,
-        colorFilter: const ColorFilter.mode(cream, BlendMode.srcIn),
-      );
-    }
+    // Preserve the source's cyan/magenta registration and halftone fringe.
+    // A uniform expanded silhouette would turn the character into a sticker.
     assets.draw(canvas, name, target);
     canvas.restore();
   }
 
-  void _clock(Canvas canvas, Rect bounds) {
-    final center = bounds.center;
-    final radius = math.min(bounds.width, bounds.height) / 2 - 7;
-    final line = Paint()..style = PaintingStyle.stroke;
-    canvas.drawCircle(
-      center,
-      radius,
-      line
-        ..color = ink
-        ..strokeWidth = 12,
-    );
-    canvas.drawCircle(
-      center,
-      radius,
-      line
-        ..color = cream
-        ..strokeWidth = 7,
-    );
-    canvas.drawCircle(
-      center,
-      radius - 9,
-      line
-        ..color = teal
-        ..strokeWidth = 1.5,
-    );
-    for (var i = 0; i < 60; i++) {
-      final a = i * math.pi / 30 - math.pi / 2;
-      final unit = Offset(math.cos(a), math.sin(a));
-      canvas.drawLine(
-        center + unit * (radius - (i % 5 == 0 ? 14 : 10)),
-        center + unit * (radius - 5),
-        line
-          ..color = ink
-          ..strokeWidth = i % 5 == 0 ? 2 : 1,
-      );
-    }
-    for (final (label, x, y) in [
-      ('12', 0.0, -1.0),
-      ('3', 1.0, 0.0),
-      ('6', 0.0, 1.0),
-      ('9', -1.0, 0.0),
-    ]) {
-      final point = center + Offset(x, y) * (radius - 28);
-      canvas.drawCircle(point, 13, Paint()..color = cream);
-      final p =
-          (ParagraphBuilder(
-                  ParagraphStyle(
-                    fontSize: 17,
-                    fontFamily: 'Roboto',
-                    fontWeight: FontWeight.w800,
-                    textAlign: TextAlign.center,
-                  ),
-                )
-                ..pushStyle(TextStyle(color: ink))
-                ..addText(label))
-              .build()
-            ..layout(const ParagraphConstraints(width: 32));
-      canvas.drawParagraph(p, point - Offset(16, p.height / 2));
-      p.dispose();
-    }
+  @override
+  void platform(Canvas canvas, Rect bounds) => _fit(
+    canvas,
+    'campus-bridge-deck',
+    Rect.fromLTWH(bounds.left, bounds.top, bounds.width, 12),
+    contain: false,
+  );
+
+  @override
+  bool mechanismPart(Canvas canvas, String part, Rect bounds) {
+    final sprite = switch (part) {
+      'ferry-hull' => 'campus-ferry-hull',
+      'ferry-tiller' => 'campus-ferry-tiller',
+      'lift-frame' => 'campus-lift-frame',
+      'bridge-fold' => 'campus-bridge-deck',
+      _ => null,
+    };
+    if (sprite == null) return false;
+    _fit(canvas, sprite, bounds, contain: false);
+    return true;
   }
 }

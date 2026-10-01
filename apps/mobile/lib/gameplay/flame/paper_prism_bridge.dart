@@ -238,27 +238,33 @@ void paintPaperPrismBridge(
       canvas.save();
       canvas.translate(x + 1, body.top + 2);
       canvas.rotate((1 - unfolded) * math.pi / 2);
-      final fold = Path()
-        ..moveTo(0, 2)
-        ..lineTo(29, 2)
-        ..lineTo(24, 10)
-        ..lineTo(6, 8)
-        ..close();
-      canvas.drawPath(
-        fold,
-        fill..color = PaperPalette.paper.withValues(alpha: .6),
-      );
-      canvas.drawPath(
-        fold,
-        line
-          ..color = view.blocked ? PaperPalette.danger : PaperPalette.moss
-          ..strokeWidth = 1.3,
-      );
-      canvas.drawLine(
-        const Offset(2, 3),
-        const Offset(24, 9),
-        line..color = PaperPalette.paper,
-      );
+      if (!atlas.mechanismPart(
+        canvas,
+        'bridge-fold',
+        const Rect.fromLTWH(0, 2, 29, 8),
+      )) {
+        final fold = Path()
+          ..moveTo(0, 2)
+          ..lineTo(29, 2)
+          ..lineTo(24, 10)
+          ..lineTo(6, 8)
+          ..close();
+        canvas.drawPath(
+          fold,
+          fill..color = PaperPalette.paper.withValues(alpha: .6),
+        );
+        canvas.drawPath(
+          fold,
+          line
+            ..color = view.blocked ? PaperPalette.danger : PaperPalette.moss
+            ..strokeWidth = 1.3,
+        );
+        canvas.drawLine(
+          const Offset(2, 3),
+          const Offset(24, 9),
+          line..color = PaperPalette.paper,
+        );
+      }
       canvas.restore();
       // Separate short marks are intentionally unlike a solid walking edge.
       canvas.drawLine(
