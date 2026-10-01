@@ -1,6 +1,8 @@
 # Swaybound 新 5-3 新西兰风景旅程制作指南 / The Colours Along the Way
 
-编写日期：2026-10-01。状态：**概念选型阶段；圆门关已显示为 5-4，新 5-3 尚未实现。**
+编写日期：2026-10-01。Implementation update: **2026-10-02 — approved concepts are in production; new 5-3 and the 5-4 migration are implemented locally, pending the user's complete device playtest.**
+
+The current implementation, exact validation commands, local commit checkpoints and remaining device acceptance are recorded in [the implementation handoff](SWAYBOUND_SCENIC_IMPLEMENTATION.md). Production assets use the accepted wardrobe concepts and the original 5-2 `traveller-alpine-v1.png` side-profile hood. Frames 1–7 face right; only the eighth may turn toward the viewer. Rowing, surfing and sandboarding follow the same head-direction rule. The Auckland street master preserves the approved terrace, people and skyline. Rejected production images/prompts were removed; the entire concept collection is retained.
 
 暂定英文名 **The Colours Along the Way**，中文工作名 **一路的色彩**。它接在 5-1 Glowworm Cavern、5-2 Alpine Ascent 之后，以向右展开的水粉旅行为主，让玩家滑沙、冲浪、划船、走过森林与城市，停下来感受新西兰景色。现有 **Beyond the Round Door** 后移为 5-4，保留已完成内容。
 
@@ -15,8 +17,8 @@
 | 后续已补充 | Auckland Sky Tower 新年烟火，采用用户实拍街面仰视角度，并加入塔内观景台观景。两个角度都要有。 |
 | 用户已确认转场方向 | 海浪从左向右铺满屏幕、沙尘转场、Kiwi 鸟群走过等与景区匹配的动画，替代黑屏加载。 |
 | 2026-10-02 服装反馈 | 用户确认按场景独立换装：森林探险装、适合沙地的装束、海滩短袖衬衫＋沙滩裤、Sky Tower 塔内略正式礼服；其他景区同样适配环境。首批五张场景概念的环境方向已认可。 |
-| 本指南提案 | 工作标题、九景区顺序、子段落、时长范围、互动细节、技术结构与编号迁移方案。十套服装设计已认可；肤色修订已确认；新转场概念及尚未绘制的景区仍需查看。 |
-| 当前代码事实 | 旧 5-3 stable ID 为 `round-door-journey`；当前 campaign 有三个可玩第五章关卡，显示为 5-1、5-2、5-4；新 5-3 尚未登记。圆门 current guide 已移至 5-4，历史路径保留指向，资产与历史记录保留。 |
+| 本指南提案 | 工作标题、九景区顺序、子段落、时长范围、互动细节、技术结构与编号迁移方案。十套服装、肤色修订和转场概念均已确认，用户已授权完整制作；具体手感与演出节奏待实玩调整。 |
+| 当前代码事实 | 旧 5-3 stable ID 为 `round-door-journey`；当前 campaign 有四个可玩第五章关卡，显示为 5-1、5-2、5-3、5-4；新 5-3 使用 `nz-scenic-journey`。圆门 current guide 已移至 5-4，历史路径保留指向，资产与历史记录保留。 |
 
 **“无陷阱”覆盖所引用灵感里原本提到的危险蒸汽、喷发时机、潮位困人、沙丘沟壑与起跳挑战。** 这些元素只能转化为安全的景观变化、可选表演和顺路互动。不能一边宣称风景关，一边保留落水、坠落、烫伤、追赶、倒计时或必过的传感器考验。
 
@@ -225,7 +227,7 @@ sky-tower-fireworks-close.jpeg
 | Sky Tower 街面→观景台 | 电梯门/窗反光的短擦拭 | 遮挡内切换相机、室内地板、服装与站姿，不模拟漫长真实乘梯。 |
 | 本关出口→后续田园方向 | 城市暖光融入云层和绿色丘陵 | 本关安全离场路径；未来 5-4 的正式开关卡仍走 campaign 流程。 |
 
-首张转场概念 **SC-T01-W：The Wave Becomes Steam** 见 [P1 画廊](../art/nz-scenic-journey/p1/index.html#transitions)。六格依次展示海滩落脚、左侧海浪盖幕、完整浪体遮挡、全遮挡泡沫化蒸汽、左侧显露新景、地热到达；其中的地热背景仅为转场预览，不替代尚未绘制的 SC-K04。海浪是近景视觉遮罩，不是冲击主角的危险实体；海滩装到地热装在全遮挡内切换。此新板待用户确认，静态画面不等于加载与动态遮挡已实现。
+首张转场概念 **SC-T01-W：The Wave Becomes Steam** 见 [P1 画廊](../art/nz-scenic-journey/p1/index.html#transitions)。六格依次展示海滩落脚、左侧海浪盖幕、完整浪体遮挡、全遮挡泡沫化蒸汽、左侧显露新景、地热到达；其中的地热背景仅为转场预览，不替代尚未绘制的 SC-K04。海浪是近景视觉遮罩，不是冲击主角的危险实体；海滩装到地热装在全遮挡内切换。该转场概念已获用户确认，现已实现独立遮罩与资源就绪后提交的转场事务；动态与真机验收见实现记录。
 
 ### 7.2 加载不是固定等待
 
@@ -301,7 +303,7 @@ sky-tower-fireworks-close.jpeg
 
 ## 11. 旧 5-3 → 5-4 的编号与存档计划
 
-**2026-10-02 preparation update:** per the user's current request, the existing round-door entry now displays 5-4 before scenic production. Its stable ID, content hash, maps and save schema remain unchanged. Until scenic integration, 5-2 still unlocks round-door directly and the playable count remains 18 story stages plus four labs. The matrix below describes the eventual insertion of scenic 5-3; versioned legacy-access migration is still future work. No scenic completion or placeholder is created by this preparation.
+**2026-10-02 integration update:** the campaign contains 19 story stages plus four labs. The new 5-3 is inserted before 5-4. The original round-door stable ID, content hash and local checkpoint format are unchanged. Campaign progress schema 3 preserves legacy access separately; fresh saves complete 5-3 before 5-4. The following matrix is the implemented identity policy.
 
 ### 11.1 身份不随序号更换
 
@@ -309,7 +311,7 @@ sky-tower-fireworks-close.jpeg
 | --- | --- | --- |
 | 萤光洞窟 | 5-1 / `glowworm-cavern` | 不变。 |
 | 雪山攀登 | 5-2 / `alpine-ascent` | 不变。 |
-| 新风景旅程 | 尚未登记 | 5-3 / 拟用 `nz-scenic-journey`，实施时验证无冲突。 |
+| 新风景旅程 | 尚未登记 | 5-3 / `nz-scenic-journey`，已登记并验证独立身份。 |
 | 圆门旅程 | 5-3 / `round-door-journey` | 5-4 / **保留 `round-door-journey`**。 |
 
 当前代码的 `OfficialLevel.title` 已支持根据 chapter/number 生成显示前缀；`CampaignProgress.cleared`、`resumes` 与 `lastStage` 以 stable ID 保存。仅改展示编号不应改变圆门关地图、manifest、hash、演员、机关、披风/画笔顺序或资产目录。
@@ -331,7 +333,7 @@ sky-tower-fireworks-close.jpeg
 | 圆门已经完成 | 5-4 仍显示完成、成绩归属原 hash；新 5-3 仍未完成，可正常进入。 |
 | 任一旧档损坏或 hash 不匹配 | 沿用明确错误/重开提示，保留其他 cleared 记录；不可把旧数据装进新景区。 |
 
-没有旧档证据时不猜测用户已通关。迁移需要幂等、双槽恢复和中断测试；新增访问标记不能让所有新安装用户跳过新 5-3。此兼容策略属于本指南的工程提案，当前尚未实现。
+没有旧档证据时不猜测用户已通关。迁移需要幂等、双槽恢复和中断测试；新增访问标记不能让所有新安装用户跳过新 5-3。此兼容策略现已实现；迁移、无效续玩与双槽损坏恢复均有自动测试。
 
 ### 11.3 文档、入口与测试同步清单
 
@@ -344,7 +346,7 @@ sky-tower-fireworks-close.jpeg
 
 ## 12. 概念图、正式资产与生产顺序
 
-Current review: [P1 concept gallery](../art/nz-scenic-journey/p1/index.html). On 2026-10-02 the user accepted the five presented environment directions (SC-K01, SC-K02, SC-K03 v2, SC-K09 and SC-K09B), then accepted the ten SC-C02-01–04 clothing designs with a request to match exposed skin to R04/R05. The user subsequently confirmed the corrected current wardrobe sheets and requested one transition proposal. SC-T01-W now explores the left-to-right wave-to-steam wipe; it awaits its own selection. The old A/B uniform choice is superseded. See the [selection record](../art/nz-scenic-journey/p1/SELECTION.md). Unshown regions remain open. The three standalone narrative CG sequences and the Chapters 1–4 comic remake are outside this worktree's current delivery. Production art and new scenic gameplay remain future work.
+Current review: [P1 concept gallery](../art/nz-scenic-journey/p1/index.html). The user confirmed all presented concepts, including SC-T01-W, and authorised production art and the complete playable stage. The old A/B uniform choice is superseded by the ten accepted outfits. See the [selection record](../art/nz-scenic-journey/p1/SELECTION.md). The three standalone narrative CG sequences and Chapters 1–4 comic remake remain outside this delivery. The formal masters, prompts and provenance are in [production](../art/nz-scenic-journey/production/README.md).
 
 ### 12.1 概念交付清单
 
@@ -360,10 +362,10 @@ Current review: [P1 concept gallery](../art/nz-scenic-journey/p1/index.html). On
 | SC-S02 | 冲浪的上板→屈膝→跨浪→下板 | 身体、板、水花一起运动，无失败。 |
 | SC-S03 | 登船→划桨→瀑布观景→靠岸 | 手桨接触、坐姿、船的承载关系。 |
 | SC-S04 | 街面烟火→转场→塔内窗边城市夜景 | 使用用户照片角度，保留两个观景空间。 |
-| SC-T01 | Kiwi/蕨叶、沙尘、左→右海浪三种转场分镜；首张 SC-T01-W 海浪→蒸汽六格提案待确认 | 在手机比例下有确切全遮挡帧；其余两种尚未绘制。 |
+| SC-T01 | Kiwi/蕨叶、沙尘、左→右海浪三种转场分镜；首张 SC-T01-W 海浪→蒸汽六格已确认 | 在手机比例下有确切全遮挡帧；其余两种尚未绘制。 |
 | SC-T02 | 其余转场、慢加载循环、减少动态效果版本 | 可隐藏真正资源切换，不靠黑屏。 |
 
-第一批 C01-A/B、森林/沙丘/海湾三个 keyframe 和 Sky Tower 双视角已完成；五张环境方向获用户认可。下一轮先落实按景区换装，再补齐地热、Napier、Queenstown、Milford 与 Tekapo 尚未绘制的景区及动作/转场板。场景方向认可不等于原临时服装获选，也不代表尚未展示的景区自动通过。概念画面不能作为完整可裁切素材包。每张记录版本、参考、已选/待选/已否决状态，生成成功不等于选中。
+The approved concepts remain unchanged. Production now supplies 27 masters and 123 named sprites, including ten eight-pose wardrobes, three transport atlases, eleven landscape plates and three prop/material atlases. Per-file prompts, hashes, references and source grids are retained. Automated export checks do not replace the user’s final visual and motion review.
 
 ### 12.2 正式美术拆分
 
@@ -423,18 +425,18 @@ git diff --check
 
 ### 13.3 整关验收清单
 
-- [ ] 九景区全部可玩，Tekapo 湖/教堂星空与 Sky Tower 两种观景均有独立画面。
+- [x] 九景区全部可玩，Tekapo 湖/教堂星空与 Sky Tower 两种观景均有独立画面。
 - [ ] 所有景区保持 5-1/5-2/圆门关一致水粉语言，主角身份连贯、换装有理由。
 - [ ] 滑沙、冲浪、划船真正替代行走，有完整上下交通工具/持物动画。
-- [ ] 无危险实体、坠落/溺水/热伤害、追逐、精确节拍、强制等待或硬传感器门槛。
-- [ ] 无提前出现的魔法披风/画笔；未来 5-4 的赠礼顺序不受影响。
+- [x] 无危险实体、坠落/溺水/热伤害、追逐、精确节拍、强制等待或硬传感器门槛。
+- [x] 无提前出现的魔法披风/画笔；未来 5-4 的赠礼顺序不受影响。
 - [ ] 左→右海浪、沙尘、Kiwi/叶幕以及其他转场实际覆盖加载，无闪黑与卡顿。
 - [ ] 地面/椅面/船/板/手/桨接触可信，无裁切残片、比例拉伸或道具悬空。
 - [ ] 新年烟火使用用户指定街面构图，塔内观景台另有正确地面与窗前视野。
-- [ ] 演出可跳过、停留可结束；跳过不会直接完成本关；自动节点不弹暂停菜单。
-- [ ] 新关有独立稳定 ID；原圆门关变为 5-4 后内容/hash/进度归属正确。
-- [ ] 旧的未完成圆门续玩不会被新前置关锁住，未伪造新关完成记录。
-- [ ] 共享代码复用与必要扩展有明确记录，未复制第四套底层引擎。
+- [x] 演出可跳过、停留可结束；跳过不会直接完成本关；自动节点不弹暂停菜单。
+- [x] 新关有独立稳定 ID；原圆门关变为 5-4 后内容/hash/进度归属正确。
+- [x] 旧的未完成圆门续玩不会被新前置关锁住，未伪造新关完成记录。
+- [x] 共享代码复用与必要扩展有明确记录，未复制第四套底层引擎。
 - [ ] 真机完整体验和复验结果已记录；未完成事项明确标出。
 
 ## 14. 制作经验与证据来源
@@ -448,4 +450,4 @@ git diff --check
 | [复用报告](SWAYBOUND_CHAPTER_5_REUSE_REPORT.md) | 直接复用底层与美术工具；诚实区分已共用部分和仍重复的场景编排。 |
 | [CampaignLibrary](../apps/mobile/lib/campaign/campaign_library.dart)与[CampaignProgress](../apps/mobile/lib/campaign/campaign_progress.dart) | 显示编号可变，稳定身份/内容 hash/解锁与续玩资格必须分开处理。 |
 
-各景区中的官方链接支持景物特征；本文的路线、配色、服装、互动、转场和时间安排是设计提案，不是这些机构提供的游戏方案。用户照片是本项目明确收到的视觉参考，未经选图的草案不记为正式资产。当前待确认项是概念图、装束、路线节奏与实现参数；已明确的“无陷阱”和已补充景点不应在后续制作中退回可选要求。
+各景区中的官方链接支持景物特征；本文的路线、配色、服装、互动、转场和时间安排是设计提案，不是这些机构提供的游戏方案。用户照片是本项目明确收到的视觉参考，未经选图的草案不记为正式资产。当前待实玩调整项是路线节奏、动作接触和实现参数；已明确的“无陷阱”和已补充景点不应在后续制作中退回可选要求。

@@ -1,6 +1,6 @@
 # Swaybound 5-4 — Beyond the Round Door
 
-Numbering update, 2026-10-02: this is the existing `round-door-journey`, now displayed as **5-4**. Its maps, content hash, assets and save namespace are unchanged. While the new scenic 5-3 is in concept development, 5-2 still unlocks this stage directly. The campaign currently has 18 story stages and four labs; the 19-stage sequence and compatibility migration belong to the later scenic integration. Historical production/playtest records retain their original 5-3 filenames.
+Numbering update, 2026-10-02: this is the existing `round-door-journey`, now displayed as **5-4**. Its maps, content hash, assets and save namespace are unchanged. The scenic 5-3 is now integrated. New saves unlock 5-4 by completing 5-3; verified legacy access and resumes are preserved by progress schema 3. The campaign has 19 story stages and four labs. Historical production/playtest records retain their original 5-3 filenames.
 
 Updated 2026-10-01 from the user's approved [playtest feedback](SWAYBOUND_CHAPTER_5_LEVEL_3_PLAYTEST_FEEDBACK.md). That feedback and later art corrections supersede the initial concept brief. The original brief is preserved in Git history (baseline `e5646e5`); it is not the current cast, route or acceptance specification. See the [revision log](SWAYBOUND_CHAPTER_5_LEVEL_3_REVISION_LOG.md) for exact checked work and remaining device acceptance.
 
@@ -110,7 +110,7 @@ SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/build-desktop-playtest.
 SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/round-door/build-preview.sh
 ```
 
-The isolated debug/profile target is `lib/round_door_main.dart`; it uses separate preview save storage and does not pre-clear the campaign. The normal target remains `lib/main.dart`, with 5-4 unlocked by completion of 5-2. Browser inspection can select `?section=0` through `?section=6`; it is not a normal progression shortcut.
+The isolated debug/profile target is `lib/round_door_main.dart`; it uses separate preview save storage and does not pre-clear the campaign. The normal target remains `lib/main.dart`, with 5-4 unlocked by completion of scenic 5-3 for new saves. Browser inspection can select `?section=0` through `?section=6`; it is not a normal progression shortcut.
 
 For integrated Chapter 5 acceptance, build **`lib/main.dart`**, not the isolated
 inspection target:
@@ -119,7 +119,7 @@ inspection target:
 SWAYBOUND_FLUTTER_SDK=/path/to/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
 ```
 
-Home, Chapter 5 selection, the 5-2 unlock, shared paper controls/menus, settings,
+Home, Chapter 5 selection, the 5-3 unlock and legacy access, shared paper controls/menus, settings,
 checkpoint recovery and final-door completion must be checked through this route.
 The inspection entry shares `paperTheme()` with the main app but retains separate
 saves and diagnostics. See [campaign integration evidence](evidence/2026-10-01-round-door-campaign/README.md).

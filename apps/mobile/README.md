@@ -6,7 +6,7 @@ The offline campaign needs neither Node nor a backend. The author reports
 manually checking levels 1-1 through 2-2; other levels need polishing. Current
 campaign numbering skips 2-2, so report the stage title and commit as well.
 
-This package contains the Android and iOS Flutter application. It uses Flutter 3.47.2 / Dart 3.13.2, Flame for presentation, and pure Dart movement/level simulation. **Play official levels** opens the offline journey with eighteen story stages across five chapters, four independent device experiments, guides, completion unlocks and persisted progress. Ordinary maps and bounded Chapter 5 regions use the same editor-exported V2 format; the retired Garden Steps asset remains available for historical compatibility; physical sensor and final whole-product acceptance remain separate. See [campaign operation and modification boundaries](../../docs/SWAYBOUND_CAMPAIGN.md). Debug builds retain **The first fold**, a bundled V1 integration room. **Built-in workshop sample** opens the fixed offline demo bundled as `assets/levels/workshop-trial.v2.json`. To test a map saved in the Web editor, use **Enter workshop playtest** with its QR code, test code or Swaybound link.
+This package contains the Android and iOS Flutter application. It uses Flutter 3.47.2 / Dart 3.13.2, Flame for presentation, and pure Dart movement/level simulation. **Play official levels** opens the offline journey with nineteen story stages across five chapters, four independent device experiments, guides, completion unlocks and persisted progress. Ordinary maps and bounded Chapter 5 regions use the same editor-exported V2 format; the retired Garden Steps asset remains available for historical compatibility; physical sensor and final whole-product acceptance remain separate. See [campaign operation and modification boundaries](../../docs/SWAYBOUND_CAMPAIGN.md). Debug builds retain **The first fold**, a bundled V1 integration room. **Built-in workshop sample** opens the fixed offline demo bundled as `assets/levels/workshop-trial.v2.json`. To test a map saved in the Web editor, use **Enter workshop playtest** with its QR code, test code or Swaybound link.
 
 For normal play, choose **Play official levels → 1-1 · Firstlight Quay → Start stage**. **Begin · The first fold** is a retained debug fixture. The bottom SafeArea controls move left/right and jump; tapping and holding jump have different heights. Keyboard A/D or Left/Right moves, Space jumps, R opens restart options and Escape pauses. Pause, losing native window focus and backgrounding clear input; returning from the background requires Continue. In Settings, **Tap to hold controls** optionally makes each control a toggle: tap again to release, or tap the opposite direction to switch. This also exposes enabled accessibility actions. The default remains pointer-held movement and jump.
 
@@ -208,7 +208,7 @@ will be prepared after user confirmation.
 ## Chapter 5-4: Beyond the Round Door
 
 Use **`lib/main.dart`** for the integrated application: Home → Play official
-levels → Chapter 5 → **5-4 · Beyond the Round Door**, unlocked after 5-2.
+levels → Chapter 5 → **5-4 · Beyond the Round Door**, unlocked after the scenic 5-3 (legacy access is retained).
 For a signed device test package, run from the repository root:
 
 ```bash
@@ -221,8 +221,27 @@ Both entries now use the same `paperTheme()` and the stage reuses `LevelHud`,
 `ThumbControls`, `LevelMenuPanel`, settings and campaign save/completion handling.
 See [campaign/UI verification](../../docs/evidence/2026-10-01-round-door-campaign/README.md).
 
-The normal `lib/main.dart` campaign adds **5-4** after Alpine Ascent. It includes seven connected regions: a watermill orchard, Orren’s cloak gift, thermal flight, linked vents, lava tide, basalt rockfall, Brin and Tavi’s cooperative crossing and echo-assisted escape, a final bridge raised from the far bank, and the return feast/paintbrush finale. The orchard is now 108 cells wide with four raised refuges, and the rescue route is 176 cells wide. Official long-map parsing reuses the existing bounded 5-1 path without changing public editor limits. Upward gouache wind particles mark the cloak lift; three/four-rock crumbling sequences require quick passage. Landing on the first lava island starts the irregular-surface rise. Echo stones share the headlamp sound input; the final bridge has a wider reverse crank. After the brush-raising scene, control returns and entering the last round door completes the stage. Completing 5-2 unlocks it; no real progress is pre-cleared.
+The normal `lib/main.dart` campaign places **5-4** after The Colours Along the Way. It includes seven connected regions: a watermill orchard, Orren’s cloak gift, thermal flight, linked vents, lava tide, basalt rockfall, Brin and Tavi’s cooperative crossing and echo-assisted escape, a final bridge raised from the far bank, and the return feast/paintbrush finale. The orchard is now 108 cells wide with four raised refuges, and the rescue route is 176 cells wide. Official long-map parsing reuses the existing bounded 5-1 path without changing public editor limits. Upward gouache wind particles mark the cloak lift; three/four-rock crumbling sequences require quick passage. Landing on the first lava island starts the irregular-surface rise. Echo stones share the headlamp sound input; the final bridge has a wider reverse crank. After the brush-raising scene, control returns and entering the last round door completes the stage. Completing scenic 5-3 unlocks it for new saves; verified legacy access and round-door continuations are retained without pre-clearing 5-3.
 
 See the [current guide](../../docs/SWAYBOUND_CHAPTER_5_LEVEL_4_GUIDE.md) and [revision log](../../docs/SWAYBOUND_CHAPTER_5_LEVEL_3_REVISION_LOG.md) for the isolated preview, exact checks and remaining device acceptance, and the [Chapter 5 reuse audit](../../docs/SWAYBOUND_CHAPTER_5_REUSE_REPORT.md) for shared code and the remaining orchestration duplication.
 
-The new scenic **5-3 — The Colours Along the Way** is currently in concept selection. Its slot is reserved; there is no unfinished stage in the playable list. Until integration, the journey remains 18 story stages plus four labs and 5-2 still leads directly to 5-4. Existing round-door saves keep the same stable ID and content hash. See the [scenic guide](../../docs/SWAYBOUND_CHAPTER_5_LEVEL_3_SCENIC_JOURNEY_GUIDE.md).
+## Chapter 5-3: The Colours Along the Way
+
+The normal campaign now includes ten connected scene views across nine NZ-inspired regions: Waipoua, Te Paki, Abel Tasman, Rotorua, Napier, Queenstown, Milford, Tekapo, Auckland street and Sky Tower interior, followed by the green-hill exit. This is a safe, touch-only-capable scenic journey with scene outfits, sandboarding, surfing, rowing, optional moments, regional sound and opaque painted loading transitions. It does not request sensor permission. The existing round-door journey remains 5-4 with unchanged content identity.
+
+Run the normal app using `lib/main.dart`. A separate inspection target uses isolated native preview saves and never unlocks campaign progress:
+
+```bash
+SWAYBOUND_FLUTTER_SDK=/path/to/flutter bash scripts/flutter-tool.sh run --profile --target lib/scenic_main.dart -d <device-id>
+```
+
+The preview pause menu can select a region. For local browser inspection:
+
+```bash
+SWAYBOUND_FLUTTER_SDK=/path/to/flutter bash scripts/scenic/build-preview.sh
+python3 -m http.server 8769 --bind 127.0.0.1 --directory apps/mobile/build/scenic-production-web
+```
+
+The temporary browser wrapper leaves the mobile platform configuration unchanged. Browser preview saves are session-only; native preview saves use `swaybound/scenic-production-preview`. Use touch arrows or A/D, Space to hop on land, and **Board / Disembark / Take a moment** near their anchors. E performs the main action. **Continue walking** skips an optional performance without clearing the stage. On transport, release to coast and press the opposite direction to brake or return. Only the final hill exit completes 5-3.
+
+See the [implementation and test handoff](../../docs/SWAYBOUND_SCENIC_IMPLEMENTATION.md), [production gallery](../../art/nz-scenic-journey/production/index.html), and [design guide](../../docs/SWAYBOUND_CHAPTER_5_LEVEL_3_SCENIC_JOURNEY_GUIDE.md). Device performance and the user's complete playtest remain separate acceptance steps.
