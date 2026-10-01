@@ -286,3 +286,13 @@ Checks (2026-10-01), run from repository root:
 New regression checks cover safe waiting at both independently spaced orchard checkpoints for longer than a delivery cycle, clear collision space above the final fire with the upper shelf retained, and all four falls retaining the full warning then travelling 300 units in one second. Complete ordinary-input route traversal, pursuit hesitation variants and existing lava/bridge/checkpoint scenarios all pass. Refreshed painter evidence shows both checkpoint approaches, raised/pressed plates, NPC reuse and the unobstructed fire. Actual phone feel and user artwork acceptance remain separate from these automated results.
 
 The branch remains `feat/66-hobbiton-mordor-journey-stage-5-3`. No push, PR or merge. Preview/device delivery follows below.
+
+Milestone I rollback point: **`cf271f1`**. Delivery completed on 2026-10-01:
+
+- `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/round-door/build-preview.sh`: PASS; preview updated.
+- `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/round_door_main.dart`: PASS; signed **318.2 MB** Profile package.
+- Byte comparison of 11 selected source files (new pressure-plate PNG, manifest, campaign and all eight round-door map/stage files) against both preview and iPhone bundles: PASS.
+- `xcrun devicectl --timeout 60 device install app --device <paired-iPhone> apps/mobile/build/ios/iphoneos/Runner.app`: PASS.
+- `xcrun devicectl --timeout 45 device process launch --device <paired-iPhone> --terminate-existing nz.ac.auckland.cs734.swaybound`: PASS.
+
+Installation and application launch are verified. The user's real phone playthrough remains the acceptance check for plate visibility, checkpoint spacing and rockfall feel. No browser access retry, push, PR or merge.
