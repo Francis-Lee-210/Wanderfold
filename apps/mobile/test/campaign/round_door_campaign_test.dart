@@ -1,6 +1,10 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/campaign/campaign_controller.dart';
 import 'package:journalocracy_mobile/campaign/campaign_library.dart';
+import 'package:journalocracy_mobile/campaign/campaign_progress.dart';
 import 'package:journalocracy_mobile/gameplay/round_door/round_door_run.dart';
 import 'package:journalocracy_mobile/gameplay/input/world_input_frame.dart';
 import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
@@ -10,7 +14,85 @@ import 'campaign_test.dart'
     show CampaignFileBundle, MemoryCampaignStorage, campaignRun;
 
 void main() {
-  test('5-3 unlocks after Alpine, restores campaign gifts and clears only at the last door', () async {
+  test(
+    'renumbering preserves old 5-3 access, saved gifts and completion identity',
+    () async {
+      final manifest = jsonDecode(
+        await File('assets/levels/campaign.json').readAsString(),
+      ) as Map<String, dynamic>;
+      final oldRow = (manifest['levels'] as List)
+          .cast<Map<String, dynamic>>()
+          .singleWhere((row) => row['id'] == 'round-door-journey');
+      oldRow['number'] = 3;
+      final oldLibrary = await CampaignLibrary.bundled(
+        bundle: CampaignFileBundle(
+          overrides: {'assets/levels/campaign.json': jsonEncode(manifest)},
+        ),
+      );
+      final library = await CampaignLibrary.bundled(
+        bundle: CampaignFileBundle(),
+      );
+      final oldLevel = oldLibrary.byId('round-door-journey');
+      final level = library.byId(oldLevel.id);
+      expect(oldLevel.title, '5-3 · Beyond the Round Door');
+      expect(level.title, '5-4 · Beyond the Round Door');
+      expect(level.contentHash, oldLevel.contentHash);
+      // Freeze the pre-renumbering production identity, not a rewritten map.
+      expect(
+        level.contentHash,
+        '06bc3db71ea3d8376f62b0a2f2925996d2d819f104489893ffb124fea2fdc1f0',
+      );
+      expect(library.story, hasLength(18));
+      expect(library.levels.where((entry) => entry.laboratory), hasLength(4));
+      expect(
+        library.story.any((entry) => entry.id == 'nz-scenic-journey'),
+        false,
+      );
+
+      final oldProgress = CampaignProgress()
+          .completed(oldLibrary.byId('alpine-ascent'), campaignRun())
+          .entered(oldLevel.id);
+      expect(oldProgress.unlocked(library, level), true);
+      final run = RoundDoorRun(oldLevel.roundDoor!)
+        ..inspectSection(1)
+        ..setPaused(false);
+      run.world.placeAtSafeSupport(x: run.sceneAnchor, feet: 480);
+      for (var tick = 0; tick < 2200; tick++) {
+        run.step(PlayerInputFrame.idle, WorldInputFrame.empty);
+      }
+      final checkpoint = run.snapshot()!;
+      final storage = MemoryCampaignStorage()
+        ..value = CampaignProgress.decode(
+          oldProgress.checkpointSaved(oldLevel.id, checkpoint).encode(),
+        );
+      final owner = CampaignController(
+        library: () async => library,
+        storage: () async => storage,
+      );
+      addTearDown(owner.dispose);
+      await owner.load();
+      expect(owner.canPlay(level), true);
+      expect(owner.progress.lastStage, level.id);
+      expect(owner.progress.suggested(library), same(level));
+      expect(owner.resumeWarnings, isEmpty);
+      expect(owner.resumeFor(level)!.toJson(), checkpoint.toJson());
+      final restored = RoundDoorRun(level.roundDoor!)
+        ..restore(owner.resumeFor(level)!);
+      expect(restored.section.zone, 'threshold');
+      expect(restored.hasCloak, true);
+      expect(restored.paused, true);
+
+      final completed = CampaignProgress.decode(
+        oldProgress.completed(oldLevel, campaignRun()).encode(),
+      );
+      expect(completed.unlocked(library, level), true);
+      expect(completed.cleared[level.id]!.contentHash, level.contentHash);
+      expect(completed.cleared[level.id]!.clears, 1);
+      expect(completed.cleared.containsKey('nz-scenic-journey'), false);
+    },
+  );
+
+  test('5-4 unlocks after Alpine while scenic 5-3 is in concept development, restores gifts and clears only at the last door', () async {
     final library = await CampaignLibrary.bundled(bundle: CampaignFileBundle());
     final storage = MemoryCampaignStorage();
     CampaignController owner() => CampaignController(
@@ -21,7 +103,7 @@ void main() {
     addTearDown(campaign.dispose);
     await campaign.load();
     final level = library.byId('round-door-journey');
-    expect(level.title, '5-3 · Beyond the Round Door');
+    expect(level.title, '5-4 · Beyond the Round Door');
     expect(library.next(library.byId('alpine-ascent')), same(level));
     expect(campaign.canPlay(level), false);
     // Only this in-memory fixture is unlocked; production saves stay untouched.

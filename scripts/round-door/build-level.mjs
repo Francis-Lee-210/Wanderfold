@@ -86,7 +86,7 @@ const sections=maps.map((d,i)=>{const [zone,label,hint,scenic]=copy[i],asset=`as
 const stage={schemaVersion:1,id:'round-door-journey',rulesVersion:'swaybound-1/round-door-2',assetPackId:'round-door-gouache-v1',sections};
 output('apps/mobile/assets/levels/round-door-journey.stage.json',stage);
 const campaign=JSON.parse(readFileSync(new URL('apps/mobile/assets/levels/campaign.json',root)));
-const entry={id:stage.id,chapter:5,number:3,kind:'story',asset:'round-door-journey.stage.json',title:'Beyond the Round Door',contentHash:hash(stage),
+const entry={id:stage.id,chapter:5,number:4,kind:'story',asset:'round-door-journey.stage.json',title:'Beyond the Round Door',contentHash:hash(stage),
  summary:'Accept Orren’s cloak, help Brin and Tavi, escape the cave beast and return to a lantern-lit feast.',
  briefing:['Begin in Willowmead without a cloak. Raise the watermill float and cross the orchard deliveries. Meet Orren and enter the round door after his gift.',
  'Vents cycle through a clear mouth, warning sparks, active flames and cooling. Watch from safe ground, then cross. Lanterns save your latest safe position.',
@@ -96,4 +96,4 @@ const index=campaign.levels.findIndex(e=>e.id===stage.id);if(index<0)campaign.le
 output('apps/mobile/assets/levels/campaign.json',campaign,true);
 // Ordinary bounded, horizontal workshop examples contain no named story actors.
 for(const pastoral of [true,false]){m=map('workshop',48,pastoral);m.floor(0,18);m.floor(24,48);m.e('foldingBridge','crossing',18,15,{width:6,activation:{x:15,y:13,width:3,height:2}});m.rest(27);m.vent(34);output(`apps/web/public/levels/round-door-${pastoral?'pastoral':'volcanic'}.horizontal.json`,m.finish());}
-console.log(`${check?'Checked':'Built'} seven bounded round-door regions, two workshop examples and Chapter 5-3.`);
+console.log(`${check?'Checked':'Built'} seven bounded round-door regions, two workshop examples and Chapter 5-4.`);

@@ -1,0 +1,5 @@
+Use case: precise-object-edit.
+Image 1 is the edit target: the latest R01 FOREST / R02 DUNES / R03 BEACH wardrobe board with corrected light warm skin.
+Image 2 is the original board, used ONLY to restore the R01 FOREST olive-green hiking socks.
+Make one tiny correction: in BOTH left-column R01 figures (front and right-profile), restore the original long olive-green ribbed socks visible between the trouser hems and the tops of the brown boots. Match the exact green colour, height, coverage and painted ribbing shown in image 2. These were accidentally recoloured as bare skin in image 1. Keep the sock area covered in green fabric up to the trouser hem.
+Everything else in image 1 must stay: especially R03 BEACH's newly corrected light warm beige/peach arms, hands, knees, calves, feet and neck, R02's corrected skin gaps, and all other skin colours. Keep the R01 small exposed wrist skin correction, dark leather gloves, cream diamond hoods, dark hood shadow, all clothes and patterns, shoes, proportions, poses, labels, gouache brushwork, background and 1536x1024 layout unchanged. Do not copy the old dark R03 skin from image 2. Do not make any other edit.

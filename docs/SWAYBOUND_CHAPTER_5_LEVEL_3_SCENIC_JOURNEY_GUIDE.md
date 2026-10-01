@@ -1,6 +1,6 @@
 # Swaybound 新 5-3 新西兰风景旅程制作指南 / The Colours Along the Way
 
-编写日期：2026-10-01。状态：**后续设计与制作指南；尚未生成概念图、实现关卡或调整 campaign 编号。**
+编写日期：2026-10-01。状态：**概念选型阶段；圆门关已显示为 5-4，新 5-3 尚未实现。**
 
 暂定英文名 **The Colours Along the Way**，中文工作名 **一路的色彩**。它接在 5-1 Glowworm Cavern、5-2 Alpine Ascent 之后，以向右展开的水粉旅行为主，让玩家滑沙、冲浪、划船、走过森林与城市，停下来感受新西兰景色。现有 **Beyond the Round Door** 后移为 5-4，保留已完成内容。
 
@@ -14,8 +14,9 @@
 | 用户指定灵感 | Rotorua / Wai-O-Tapu、Abel Tasman、Waipoua Forest、Te Paki、Napier、Queenstown、Milford Sound、Lake Tekapo、好牧羊人教堂星空。 |
 | 后续已补充 | Auckland Sky Tower 新年烟火，采用用户实拍街面仰视角度，并加入塔内观景台观景。两个角度都要有。 |
 | 用户已确认转场方向 | 海浪从左向右铺满屏幕、沙尘转场、Kiwi 鸟群走过等与景区匹配的动画，替代黑屏加载。 |
-| 本指南提案 | 工作标题、九景区顺序、子段落、时长范围、互动细节、服装 A/B、技术结构与编号迁移方案。正式图像仍需用户选择。 |
-| 当前代码事实 | 旧 5-3 stable ID 为 `round-door-journey`；当前 campaign 仍是三个第五章关卡。本指南不更名或覆盖其旧 guide、资产和历史记录。 |
+| 2026-10-02 服装反馈 | 用户确认按场景独立换装：森林探险装、适合沙地的装束、海滩短袖衬衫＋沙滩裤、Sky Tower 塔内略正式礼服；其他景区同样适配环境。首批五张场景概念的环境方向已认可。 |
+| 本指南提案 | 工作标题、九景区顺序、子段落、时长范围、互动细节、技术结构与编号迁移方案。十套服装设计已认可；肤色修订已确认；新转场概念及尚未绘制的景区仍需查看。 |
+| 当前代码事实 | 旧 5-3 stable ID 为 `round-door-journey`；当前 campaign 有三个可玩第五章关卡，显示为 5-1、5-2、5-4；新 5-3 尚未登记。圆门 current guide 已移至 5-4，历史路径保留指向，资产与历史记录保留。 |
 
 **“无陷阱”覆盖所引用灵感里原本提到的危险蒸汽、喷发时机、潮位困人、沙丘沟壑与起跳挑战。** 这些元素只能转化为安全的景观变化、可选表演和顺路互动。不能一边宣称风景关，一边保留落水、坠落、烫伤、追赶、倒计时或必过的传感器考验。
 
@@ -163,26 +164,32 @@ sky-tower-fireworks-close.jpeg
 
 主角延续第五章已选旅者：奶白折角/菱形头罩、小体型、深色面部与统一的动作比例。5-2 已选 C01-B 登山外套，现圆门旅程已选 C01-C；新关用它们的实际已选图作为身份参考，不能把这些编号误当作新关已经选型。
 
-先出 **SC-C01-A / SC-C01-B 两套基础旅行装束**，同姿势、同光照、同尺寸比较；选择一套后再派生九景区服装。A 可偏轻便青绿短外套，B 可偏暖赭衬衣/背心与轻背包；两者是同一个旅者，不是两位新主角。每套附森林、明沙、海面、夜景四个小尺寸对比。
+**2026-10-02 已确认方向：同一人物，按场景独立换装。** 不再要求先从 SC-C01-A / SC-C01-B 选一套统一旅行服；两张旧图保留为身份、比例与媒介参考。头罩、脸部、体型与水粉笔触统一，服装剪影、层次和配色可随景区改变。用户已明确森林探险装、沙地适用装束、海滩短袖衬衫与沙滩裤、塔内略正式礼服；下表其他具体款式为据此延展的提案。
+
+本轮 **SC-C02-01–04** 四张服装板覆盖九景区、十套装束（R09 街景与塔内分开），每套提供正面与向右侧面。它们用于选衣服，不等于动作板或可直接切片的正式 sprite。用户已满意的 SC-K01、SC-K02、SC-K03 v2、SC-K09、SC-K09B 环境构图保留；这些旧场景图中的人物衣服仍是临时版本，后续按已确认的服装与肤色单独替换。
+
+**后续反馈：十套服装设计已获认可，肤色统一以 R04 / R05 为准。** 参考 `art/nz-scenic-journey/p1/images/sc-c02-02-geothermal-napier-queenstown-v1.png` 中 R04 颈部/脚踝与 R05 手腕露出的浅暖肤色；深棕色皮手套不是肤色基准。海滩裸露的手臂、手、腿脚与塔内礼服裸手必须一致。头罩内的深色面部阴影、真实手套/袜子与衣物仍保留原色。SC-C02-01 v3、SC-C02-04 v3 是本轮肤色修订图；R04/R05 基准板与 Milford/Tekapo 板保持原图。用户随后已确认当前概念美术，包含上述肤色修订；后续图像以这些已选版本为准。
 
 | 环境 | 装束/道具提案 | 必须有的动作与接触关系 |
 | --- | --- | --- |
-| 森林 | 轻旅行外套、结实鞋、小背包 | 步行、抬头、蹲下、放种子；衣摆不遮脚。 |
-| 沙丘 | 轻装与必要护目细节，滑沙板 | 拿板、放板、上板、低重心滑行、缓停、下板；双手抓握点固定。 |
-| 海滩 | 适合水上活动的短款装备/冲浪服 | 携板、上板、屈膝、左右平衡、收板；脚与板面同步。 |
-| 地热 | 轻外套与鞋，反映暖湿气氛 | 栈道行走、观喷泉、轻触展示装置。 |
-| Napier / Queenstown | 放松的旅行常服；傍晚可添外衣 | 招手、欣赏街灯、坐下/起身、凭栏观景。 |
-| Milford | 防雨层＋救生衣 | 入艇、坐稳、握桨、划动、抬头、靠岸/下船。 |
-| Tekapo | 夜间保暖短外套 | 坐姿/站姿抬头，呼吸与轻风；不靠整个人像旋转代替仰头。 |
-| Sky Tower | 城市夜游装束 | 街面抬头、烟火映脸、走入室内、窗前停留；可以有独立演出朝向。 |
+| R01 森林 | 探险装：橄榄绿口袋背心、浅色衬衣、徒步鞋、小背包 | 步行、抬头、蹲下、放种子；衣摆不遮脚。 |
+| R02 沙丘 | 防晒轻长袖、收口轻长裤、轻便沙地鞋；无背包与飘带，配滑沙板 | 拿板、放板、俯卧上板、低重心滑行、缓停、下板；双手抓握点固定。 |
+| R03 海滩 | **短袖沙滩衬衫＋沙滩裤**；青绿大叶纹与珊瑚色短裤提案，冲浪赤足 | 携板、上板、屈膝、左右平衡、收板；脚与板面同步；不沿用登山靴/背包。 |
+| R04 地热 | 雾蓝轻风衣、浅色内搭与轻便封闭鞋，反映暖湿气氛 | 栈道行走、观喷泉、轻触展示装置。 |
+| R05 Napier | Art Deco 城市休闲：珊瑚色短马甲、卷袖衬衣与整洁低帮鞋 | 招手、欣赏街灯、舞台观景；无户外背包。 |
+| R06 Queenstown | 湖畔针织衫、湖蓝短绗缝背心、轻围巾与步行靴 | 坐下/起身、凭栏观景；与雪山攀登套装区分。 |
+| R07 Milford | 短防雨层＋外穿橘红救生衣、防水长裤与防滑鞋 | 入艇、坐稳、握桨、划动、抬头、靠岸/下船；手臂活动范围清楚。 |
+| R08 Tekapo | 暗梅色保暖短外套、收拢围巾、手套和保暖鞋 | 湖岸步行及星空坐姿/站姿抬头；不靠整个人像旋转代替仰头。 |
+| R09 Sky Tower 街景 | 深灰蓝城市短夹克、暖色针织内搭与低帮鞋 | 街面抬头、烟火映脸、离开观景点。 |
+| R09 Sky Tower 塔内 | **略正式礼服**：深海军蓝合身西装、浅色衬衣/马甲、小酒红领结与皮鞋；无背包 | 走入室内、窗前停留；可有独立演出朝向，仍保持小旅者体型。 |
 
 **物品顺序：本关不能提前带上未来 5-4 才获赠的鼠尾草绿魔法披风或魔法画笔。** 普通外套、防雨衣与救生衣必须有不同剪影；不把 5-4 滑翔能力当成新 5-3 默认能力。已有登山/洞穴装备在换景遮罩中合理收起，不能每个场景都挂着火把和头灯。
 
-换装优先发生于全遮挡转场或有明确收纳动作的休息点。身体身份、头罩、体型与手脚尺度保持一致。侧移仅用侧面运动帧；正面/三分之二观景帧只能用于不移动的短演出。
+换装优先发生于全遮挡转场或有明确收纳动作的休息点；R09 街面进入塔内也在遮挡过渡中完成换装，不在清晰可见的移动中突然换衣。背包只出现在有需要的探险段，不能贯穿冲浪、划船与礼服段。身体身份、头罩、体型与手脚尺度保持一致。侧移仅用侧面运动帧；正面/三分之二观景帧只能用于不移动的短演出。
 
 ## 6. 水粉美术与动态表现
 
-沿用 [5-1](SWAYBOUND_CHAPTER_5_LEVEL_1_GUIDE.md)、[5-2](SWAYBOUND_CHAPTER_5_LEVEL_2_GUIDE.md)、[现圆门旅程](SWAYBOUND_CHAPTER_5_LEVEL_3_GUIDE.md)的媒介：不透明水粉块面、克制纸纹、局部色分边、哑光材质、统一笔触尺度。严禁每个景区重新选择一种渲染风格。
+沿用 [5-1](SWAYBOUND_CHAPTER_5_LEVEL_1_GUIDE.md)、[5-2](SWAYBOUND_CHAPTER_5_LEVEL_2_GUIDE.md)、[现圆门旅程](SWAYBOUND_CHAPTER_5_LEVEL_4_GUIDE.md)的媒介：不透明水粉块面、克制纸纹、局部色分边、哑光材质、统一笔触尺度。严禁每个景区重新选择一种渲染风格。
 
 层级至少包括天空/远景、中景、可玩地形、道具/交通工具、人物、局部光与水面、受控前景、转场、UI。远景可以有真实地标透视，但脚下路径和载具接触仍是侧视合同。采用 world-space 锚点，不能为贴合镜头任意挪动地标或海岸。
 
@@ -217,6 +224,8 @@ sky-tower-fireworks-close.jpeg
 | Tekapo→Auckland | 少量星点化成窗灯，深蓝纸色遮罩平移 | 夜色可深但要有可见纹理/光点，不能退回纯黑加载。 |
 | Sky Tower 街面→观景台 | 电梯门/窗反光的短擦拭 | 遮挡内切换相机、室内地板、服装与站姿，不模拟漫长真实乘梯。 |
 | 本关出口→后续田园方向 | 城市暖光融入云层和绿色丘陵 | 本关安全离场路径；未来 5-4 的正式开关卡仍走 campaign 流程。 |
+
+首张转场概念 **SC-T01-W：The Wave Becomes Steam** 见 [P1 画廊](../art/nz-scenic-journey/p1/index.html#transitions)。六格依次展示海滩落脚、左侧海浪盖幕、完整浪体遮挡、全遮挡泡沫化蒸汽、左侧显露新景、地热到达；其中的地热背景仅为转场预览，不替代尚未绘制的 SC-K04。海浪是近景视觉遮罩，不是冲击主角的危险实体；海滩装到地热装在全遮挡内切换。此新板待用户确认，静态画面不等于加载与动态遮挡已实现。
 
 ### 7.2 加载不是固定等待
 
@@ -292,9 +301,11 @@ sky-tower-fireworks-close.jpeg
 
 ## 11. 旧 5-3 → 5-4 的编号与存档计划
 
+**2026-10-02 preparation update:** per the user's current request, the existing round-door entry now displays 5-4 before scenic production. Its stable ID, content hash, maps and save schema remain unchanged. Until scenic integration, 5-2 still unlocks round-door directly and the playable count remains 18 story stages plus four labs. The matrix below describes the eventual insertion of scenic 5-3; versioned legacy-access migration is still future work. No scenic completion or placeholder is created by this preparation.
+
 ### 11.1 身份不随序号更换
 
-| 内容 | 当前 | 实施完成后目标 |
+| 内容 | 编号调整前基线 | 新 5-3 接入后目标 |
 | --- | --- | --- |
 | 萤光洞窟 | 5-1 / `glowworm-cavern` | 不变。 |
 | 雪山攀登 | 5-2 / `alpine-ascent` | 不变。 |
@@ -327,18 +338,21 @@ sky-tower-fireworks-close.jpeg
 - campaign 中新增唯一 ID 与 number，圆门 number 改为 4；检查排序、Next、suggested、完成界面和章节卡片。
 - 新关首先提供独立预览与独立存档空间；用户试验通过后再接入正式 campaign，不预置全通关状态。
 - 更新当前功能文档和面向玩家的编号；历史日志里的“5-3”保留当时含义并加迁移说明，不全库盲替换。
-- 本文保持唯一的 `...LEVEL_3_SCENIC_JOURNEY_GUIDE.md` 路径。未来把圆门的现行指南转移到 `SWAYBOUND_CHAPTER_5_LEVEL_4_GUIDE.md`，旧 `SWAYBOUND_CHAPTER_5_LEVEL_3_GUIDE.md` 留简短指向说明并修正当前链接；实际迁移另做检查。
+- 本文保持唯一的 `...LEVEL_3_SCENIC_JOURNEY_GUIDE.md` 路径。圆门的现行指南已转移到 `SWAYBOUND_CHAPTER_5_LEVEL_4_GUIDE.md`，旧 `SWAYBOUND_CHAPTER_5_LEVEL_3_GUIDE.md` 保留简短指向说明；历史生产/验收记录路径保持原样。
 - `round-door-journey` 资产路径、预览入口、模块名和 save namespace 不为追求数字整齐而改名。
 - 加入身份与存档 fixture，证明旧圆门没有变成风景旅程、既有结果未丢失。集成后为 **19 个 story stages，仍另有 4 个实验**。
 
 ## 12. 概念图、正式资产与生产顺序
 
+Current review: [P1 concept gallery](../art/nz-scenic-journey/p1/index.html). On 2026-10-02 the user accepted the five presented environment directions (SC-K01, SC-K02, SC-K03 v2, SC-K09 and SC-K09B), then accepted the ten SC-C02-01–04 clothing designs with a request to match exposed skin to R04/R05. The user subsequently confirmed the corrected current wardrobe sheets and requested one transition proposal. SC-T01-W now explores the left-to-right wave-to-steam wipe; it awaits its own selection. The old A/B uniform choice is superseded. See the [selection record](../art/nz-scenic-journey/p1/SELECTION.md). Unshown regions remain open. The three standalone narrative CG sequences and the Chapters 1–4 comic remake are outside this worktree's current delivery. Production art and new scenic gameplay remain future work.
+
 ### 12.1 概念交付清单
 
 | 编号 | 内容 | 选择/审核点 |
 | --- | --- | --- |
-| SC-C01-A/B | 两套旅行基础装束；四类背景小尺寸对照 | 同一位主角、轮廓、表情、无提前获赠道具。 |
-| SC-C02 | 森林/沙板/冲浪/地热/城市/划船/夜间服装与动作板 | 换装连贯，头身比例和接触点一致。 |
+| SC-C01-A/B | 已保留的两套早期基础装束与四类背景小尺寸对照；不再二选一 | 仅作人物身份、比例与媒介参考，不指定全关统一穿着。 |
+| SC-C02-01–04 | 九景区、十套服装（Auckland 街景/塔内分开），每套正面＋右侧面 | 服装设计与肤色修订已确认；裸露肤色统一为 R04/R05 基准。 |
+| SC-C02 动作补板（后续） | 选定服装的步行、载具、观景与换装动作 | 换装连贯，头身比例和接触点一致；静态服装板不代替动作验收。 |
 | SC-K01–K09 | 九个景区各一张可玩侧视关键帧，逐一对应 R01–R09 | 景点辨识度、路径和角色比例、水粉统一。 |
 | SC-K08B | 教堂与湖面的夜空终态 | 湖与教堂均可辨认，星空不过亮。 |
 | SC-K09B | Sky Tower 塔内观景台关键帧 | 与 K09 街面仰视烟火明确不同，窗前地面可信。 |
@@ -346,10 +360,10 @@ sky-tower-fireworks-close.jpeg
 | SC-S02 | 冲浪的上板→屈膝→跨浪→下板 | 身体、板、水花一起运动，无失败。 |
 | SC-S03 | 登船→划桨→瀑布观景→靠岸 | 手桨接触、坐姿、船的承载关系。 |
 | SC-S04 | 街面烟火→转场→塔内窗边城市夜景 | 使用用户照片角度，保留两个观景空间。 |
-| SC-T01 | Kiwi/蕨叶、沙尘、左→右海浪三种转场分镜 | 在手机比例下有确切全遮挡帧。 |
+| SC-T01 | Kiwi/蕨叶、沙尘、左→右海浪三种转场分镜；首张 SC-T01-W 海浪→蒸汽六格提案待确认 | 在手机比例下有确切全遮挡帧；其余两种尚未绘制。 |
 | SC-T02 | 其余转场、慢加载循环、减少动态效果版本 | 可隐藏真正资源切换，不靠黑屏。 |
 
-第一批优先 C01-A/B、森林/沙丘/海湾三个 keyframe 和 Sky Tower 双视角，验证人物、自然与城市都属于同一水粉世界；之后补齐其余景区。概念画面不能作为完整可裁切素材包。每张记录版本、参考、已选/待选/已否决状态，生成成功不等于选中。
+第一批 C01-A/B、森林/沙丘/海湾三个 keyframe 和 Sky Tower 双视角已完成；五张环境方向获用户认可。下一轮先落实按景区换装，再补齐地热、Napier、Queenstown、Milford 与 Tekapo 尚未绘制的景区及动作/转场板。场景方向认可不等于原临时服装获选，也不代表尚未展示的景区自动通过。概念画面不能作为完整可裁切素材包。每张记录版本、参考、已选/待选/已否决状态，生成成功不等于选中。
 
 ### 12.2 正式美术拆分
 
@@ -429,7 +443,7 @@ git diff --check
 | --- | --- |
 | [5-1 guide](SWAYBOUND_CHAPTER_5_LEVEL_1_GUIDE.md) | 先概念选型；严格侧视；真实船/桨/岸关系；分区与观景续玩；概念图不等于可裁切正式包。 |
 | [5-2 guide](SWAYBOUND_CHAPTER_5_LEVEL_2_GUIDE.md) | 同一主角两套装束比较；场景内近景；手部道具与身体动作；日出等景观终态与恢复。 |
-| [现圆门 guide](SWAYBOUND_CHAPTER_5_LEVEL_3_GUIDE.md) | 道具顺序、侧面运动、独立场景美术、稳定输入会话、只有最后出口才完成。 |
+| [现圆门 guide](SWAYBOUND_CHAPTER_5_LEVEL_4_GUIDE.md) | 道具顺序、侧面运动、独立场景美术、稳定输入会话、只有最后出口才完成。 |
 | [圆门反馈](SWAYBOUND_CHAPTER_5_LEVEL_3_PLAYTEST_FEEDBACK.md)和[修订记录](SWAYBOUND_CHAPTER_5_LEVEL_3_REVISION_LOG.md) | 悬空支撑、裁切残片、持物漂移、桌体拉伸、NPC 瞬移、风像烟、提示卡顿、水面过平等都要在代表切片先检验。 |
 | [复用报告](SWAYBOUND_CHAPTER_5_REUSE_REPORT.md) | 直接复用底层与美术工具；诚实区分已共用部分和仍重复的场景编排。 |
 | [CampaignLibrary](../apps/mobile/lib/campaign/campaign_library.dart)与[CampaignProgress](../apps/mobile/lib/campaign/campaign_progress.dart) | 显示编号可变，稳定身份/内容 hash/解锁与续玩资格必须分开处理。 |

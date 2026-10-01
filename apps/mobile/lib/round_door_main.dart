@@ -39,7 +39,7 @@ Future<void> main() async {
             ? const Scaffold(
                 body: Center(
                   child: Text(
-                    'Use a debug or profile build for the isolated 5-3 inspection.',
+                    'Use a debug or profile build for the isolated 5-4 inspection.',
                   ),
                 ),
               )
@@ -82,7 +82,7 @@ class _PreviewState extends State<_Preview> {
       } on FormatException {
         // Keep the old slot on disk; changed layouts start a fresh preview.
         resume = null;
-        resumeNotice = 'This inspection build changed the route. Start a fresh 5-3 run; your Chapter 5 journey is unchanged.';
+        resumeNotice = 'This inspection build changed the route. Start a fresh 5-4 run; your Chapter 5 journey is unchanged.';
       }
     }
     final controller = RoundDoorController(

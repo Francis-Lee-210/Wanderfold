@@ -124,7 +124,7 @@ void main() {
             .where((level) => level.chapter == chapter)
             .map((level) => level.number),
         chapter == 5
-            ? [1, 2, 3]
+            ? [1, 2, 4]
             : chapter == 2
             ? [1, 2, 3]
             : [1, 2, 3, 4],

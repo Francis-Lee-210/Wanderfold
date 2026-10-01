@@ -248,7 +248,7 @@ void main() {
       final roundDoor = tester.widget<RoundDoorPage>(
         find.byType(RoundDoorPage),
       );
-      expect(roundDoor.title, '5-3 · Beyond the Round Door');
+      expect(roundDoor.title, '5-4 · Beyond the Round Door');
       expect(roundDoor.diagnostics, false);
       expect(find.text('Inspect region · fresh run'), findsNothing);
       expect(find.text('Copy diagnostic report'), findsNothing);

@@ -394,4 +394,6 @@ input checks do not claim a fresh editor export or real-phone acceptance.
 
 ## Chapter 5 extension
 
-Glowworm Cavern → Alpine Ascent → Beyond the Round Door follows normal completion unlocks. 5-3 uses seven bounded V2 regions plus official story metadata. Its two gifts and companion crossing save stable narrative states; only the final feast completes the stage. The [5-3 handoff](SWAYBOUND_CHAPTER_5_LEVEL_3_IMPLEMENTATION.md) records current validation and the isolated inspection entry.
+The current playable sequence is **5-1 Glowworm Cavern → 5-2 Alpine Ascent → 5-4 Beyond the Round Door**, with normal completion unlocks. The round-door stage keeps `round-door-journey`, its existing content hash, checkpoints and results. Only entering the final door after the paintbrush gift completes it; the feast or skipping that scene alone does not. See the [current 5-4 guide](SWAYBOUND_CHAPTER_5_LEVEL_4_GUIDE.md).
+
+**5-3 is reserved for The Colours Along the Way**, currently at concept selection. There are still **18 playable story stages and four labs**. Its later insertion will produce 19 story stages and requires the versioned old-access migration in the [scenic guide](SWAYBOUND_CHAPTER_5_LEVEL_3_SCENIC_JOURNEY_GUIDE.md#11-旧-5-3--5-4-的编号与存档计划). Number-only preparation does not add an empty stage or change save schemas. The [historical 5-3 handoff](SWAYBOUND_CHAPTER_5_LEVEL_3_IMPLEMENTATION.md) remains a record of round-door production before renumbering.

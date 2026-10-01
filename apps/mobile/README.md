@@ -205,10 +205,10 @@ Historical 5-2 evidence and unused art trials have been removed; final evidence
 will be prepared after user confirmation.
 
 
-## Chapter 5-3: Beyond the Round Door
+## Chapter 5-4: Beyond the Round Door
 
 Use **`lib/main.dart`** for the integrated application: Home → Play official
-levels → Chapter 5 → **5-3 · Beyond the Round Door**, unlocked after 5-2.
+levels → Chapter 5 → **5-4 · Beyond the Round Door**, unlocked after 5-2.
 For a signed device test package, run from the repository root:
 
 ```bash
@@ -221,6 +221,8 @@ Both entries now use the same `paperTheme()` and the stage reuses `LevelHud`,
 `ThumbControls`, `LevelMenuPanel`, settings and campaign save/completion handling.
 See [campaign/UI verification](../../docs/evidence/2026-10-01-round-door-campaign/README.md).
 
-The normal `lib/main.dart` campaign adds **5-3** after Alpine Ascent. It includes seven connected regions: a watermill orchard, Orren’s cloak gift, thermal flight, linked vents, lava tide, basalt rockfall, Brin and Tavi’s cooperative crossing and echo-assisted escape, a final bridge raised from the far bank, and the return feast/paintbrush finale. The orchard is now 108 cells wide with four raised refuges, and the rescue route is 176 cells wide. Official long-map parsing reuses the existing bounded 5-1 path without changing public editor limits. Upward gouache wind particles mark the cloak lift; three/four-rock crumbling sequences require quick passage. Landing on the first lava island starts the irregular-surface rise. Echo stones share the headlamp sound input; the final bridge has a wider reverse crank. After the brush-raising scene, control returns and entering the last round door completes the stage. Completing 5-2 unlocks it; no real progress is pre-cleared.
+The normal `lib/main.dart` campaign adds **5-4** after Alpine Ascent. It includes seven connected regions: a watermill orchard, Orren’s cloak gift, thermal flight, linked vents, lava tide, basalt rockfall, Brin and Tavi’s cooperative crossing and echo-assisted escape, a final bridge raised from the far bank, and the return feast/paintbrush finale. The orchard is now 108 cells wide with four raised refuges, and the rescue route is 176 cells wide. Official long-map parsing reuses the existing bounded 5-1 path without changing public editor limits. Upward gouache wind particles mark the cloak lift; three/four-rock crumbling sequences require quick passage. Landing on the first lava island starts the irregular-surface rise. Echo stones share the headlamp sound input; the final bridge has a wider reverse crank. After the brush-raising scene, control returns and entering the last round door completes the stage. Completing 5-2 unlocks it; no real progress is pre-cleared.
 
-See the [current guide](../../docs/SWAYBOUND_CHAPTER_5_LEVEL_3_GUIDE.md) and [revision log](../../docs/SWAYBOUND_CHAPTER_5_LEVEL_3_REVISION_LOG.md) for the isolated preview, exact checks and remaining device acceptance, and the [Chapter 5 reuse audit](../../docs/SWAYBOUND_CHAPTER_5_REUSE_REPORT.md) for shared code and the remaining orchestration duplication.
+See the [current guide](../../docs/SWAYBOUND_CHAPTER_5_LEVEL_4_GUIDE.md) and [revision log](../../docs/SWAYBOUND_CHAPTER_5_LEVEL_3_REVISION_LOG.md) for the isolated preview, exact checks and remaining device acceptance, and the [Chapter 5 reuse audit](../../docs/SWAYBOUND_CHAPTER_5_REUSE_REPORT.md) for shared code and the remaining orchestration duplication.
+
+The new scenic **5-3 — The Colours Along the Way** is currently in concept selection. Its slot is reserved; there is no unfinished stage in the playable list. Until integration, the journey remains 18 story stages plus four labs and 5-2 still leads directly to 5-4. Existing round-door saves keep the same stable ID and content hash. See the [scenic guide](../../docs/SWAYBOUND_CHAPTER_5_LEVEL_3_SCENIC_JOURNEY_GUIDE.md).
