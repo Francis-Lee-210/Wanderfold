@@ -59,7 +59,7 @@ function issueEntityIds(issue: ValidationIssue, document: LevelDocumentV2): stri
   return []
 }
 
-function AuthoringChecks({ issues, document, model }: { issues: readonly ValidationIssue[]; document: LevelDocumentV2; model: EditorModel }) {
+function AuthoringChecks({ issues, document, model, onFocusTitle }: { issues: readonly ValidationIssue[]; document: LevelDocumentV2; model: EditorModel; onFocusTitle: () => void }) {
   const visible = issues.slice(0, 8)
   const remaining = issues.slice(8)
   function renderIssue(issue: ValidationIssue, index: number) {
@@ -69,6 +69,8 @@ function AuthoringChecks({ issues, document, model }: { issues: readonly Validat
     return <li key={`${issue.path}-${issue.code}-${index}`}>
       {target.length ? <button type="button" title={message} onClick={() => { model.select(ids); globalThis.document.querySelector<HTMLElement>('.map-canvas')?.focus({ preventScroll: true }) }}>
         <span>{issue.message}</span><small>Select {target.map(item => COMPONENTS[item.kind].label).join(' and ')}</small>
+      </button> : issue.path === '$.title' && issue.code === 'TITLE' ? <button type="button" title={message} onClick={onFocusTitle}>
+        <span>{issue.message}</span><small>Edit level title</small>
       </button> : <span title={issue.path}>{issue.message}</span>}
     </li>
   }
@@ -114,13 +116,13 @@ function Connections({ item, document, model, run }: { item: LevelEntity; docume
     <p className="micro-copy">Choose a source on the receiving component. Incompatible signals and loops are rejected.</p>
   </section>
 }
-export function Inspector({ snapshot, model, run, placingShore, onPlaceShore, resize, onHelp }: { snapshot: EditorSnapshot; model: EditorModel; run: Run; placingShore: boolean; onPlaceShore: () => void; resize: ResizeControls; onHelp: (id: string) => void }) {
+export function Inspector({ snapshot, model, run, placingShore, onPlaceShore, resize, onHelp, onFocusTitle }: { snapshot: EditorSnapshot; model: EditorModel; run: Run; placingShore: boolean; onPlaceShore: () => void; resize: ResizeControls; onHelp: (id: string) => void; onFocusTitle: () => void }) {
   const document = snapshot.document
   const item = snapshot.selectedIds.length === 1 ? document.entities.find(item => item.id === snapshot.selectedIds[0]) : undefined
   const definition = item ? COMPONENTS[item.kind] : undefined
   return <aside className="inspector" aria-label="Map inspector">
     <div className="panel-heading"><span>03 / DETAILS</span><span>{snapshot.selectedIds.length ? `${snapshot.selectedIds.length} selected` : 'Map'}</span></div>
-    <AuthoringChecks issues={snapshot.playableIssues} document={document} model={model} />
+    <AuthoringChecks issues={snapshot.playableIssues} document={document} model={model} onFocusTitle={onFocusTitle} />
     <ResizePanel document={document} resize={resize} onHelp={onHelp} />
     {item && definition ? <>
       <div className="inspector-title"><span className={`large-symbol category-${definition.category}`}>{SYMBOLS[item.kind]}</span><div><div className="guide-heading"><h2>{definition.label}</h2><HelpButton topic={topicForComponent(item.kind)} onOpen={onHelp} /></div><p>{definition.category} · {item.width} × {item.height}</p></div></div>

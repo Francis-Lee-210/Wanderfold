@@ -43,23 +43,59 @@ async function checkBrowser(name, browserType, origin) {
       window.__holdRecovery = false
       window.__heldRecovery = []
       window.__failRecovery = false
+      window.__recoveryRequests = 0
+      window.__recoveryCompleted = 0
+      window.__popstateSequence = 0
+      window.__navigationTrace = []
+      const trace = type => {
+        const title = document.querySelector('.document-heading input')
+        window.__navigationTrace.push({ type, sequence: window.__popstateSequence, path: location.pathname, history: history.state, title: title?.value, modelTitle: title?.defaultValue, focused: title === document.activeElement, recovery: document.querySelector('.recovery-status')?.textContent, hold: window.__holdRecovery, held: window.__heldRecovery.length, requested: window.__recoveryRequests, completed: window.__recoveryCompleted })
+        if (window.__navigationTrace.length > 40) window.__navigationTrace.shift()
+      }
+      window.addEventListener('popstate', () => { window.__popstateSequence++; trace('popstate') })
+      for (const type of ['pageshow', 'pagehide', 'input', 'change', 'focusout']) window.addEventListener(type, () => trace(type))
       const setItem = Storage.prototype.setItem
       Storage.prototype.setItem = function (key, value) {
         if (window.__failRecovery && key.startsWith('swaybound:recovery:')) throw new DOMException('Fixture recovery storage unavailable', 'QuotaExceededError')
         return setItem.call(this, key, value)
       }
       if (navigator.locks) {
-        const request = navigator.locks.request.bind(navigator.locks)
-        navigator.locks.request = (name, ...args) => {
-          if (window.__holdRecovery && name.startsWith('swaybound:recovery:')) {
-            return new Promise((resolve, reject) => window.__heldRecovery.push(() => request(name, ...args).then(resolve, reject)))
+        // The instance override disappeared in WebKit diagnostics. Intercept
+        // the prototype and still run the native lock for every recovery write.
+        const prototype = Object.getPrototypeOf(navigator.locks)
+        const request = prototype.request
+        const intercepted = function (name, ...args) {
+          if (!name.startsWith('swaybound:recovery:')) return request.call(this, name, ...args)
+          window.__recoveryRequests++
+          const run = () => request.call(this, name, ...args).finally(() => { window.__recoveryCompleted++; trace('recovery-completed') })
+          if (window.__holdRecovery) {
+            const pending = new Promise((resolve, reject) => window.__heldRecovery.push(() => run().then(resolve, reject)))
+            trace('recovery-held')
+            return pending
           }
-          return request(name, ...args)
+          trace('recovery-requested')
+          return run()
         }
+        prototype.request = intercepted
+        window.__hasRecoveryHook = () => navigator.locks.request === intercepted
       }
     })
     const page = await context.newPage()
     page.on('pageerror', error => errors.push(error.message))
+    async function waitForNavigation(description, predicate, argument) {
+      try { await page.waitForFunction(predicate, argument) } catch (cause) {
+        const state = await page.evaluate(() => ({ url: location.href, history: history.state, lockIntercepted: window.__hasRecoveryHook?.() ?? false, held: window.__heldRecovery.length, requested: window.__recoveryRequests, completed: window.__recoveryCompleted, trace: window.__navigationTrace, body: document.body.innerText }))
+        throw new Error(`${name}: ${description}. State: ${JSON.stringify(state)}. API: ${apiRequests.join(', ')}`, { cause })
+      }
+    }
+    async function traverseHistory(direction, pathname) {
+      const sequence = await page.evaluate(direction => {
+        const previous = window.__popstateSequence
+        history[direction]()
+        return previous
+      }, direction)
+      await waitForNavigation(`history.${direction} did not dispatch popstate for ${pathname}`, ({ sequence, pathname }) => window.__navigationTrace.some(event => event.type === 'popstate' && event.sequence > sequence && event.path === pathname), { sequence, pathname })
+    }
     await context.route('http://127.0.0.1:3000/**', async route => {
       const request = route.request()
       const url = new URL(request.url())
@@ -119,17 +155,20 @@ async function checkBrowser(name, browserType, origin) {
 
     // Delay the actual BrowserDraft Web Lock, then traverse back to the still
     // mounted editor before its older navigation continuation can settle.
-    await page.evaluate(() => { window.__holdRecovery = true })
+    await waitForNavigation('initial project recovery did not settle', () => document.querySelector('.recovery-status')?.classList.contains('is-saved'))
+    assert.ok(await page.evaluate(() => window.__hasRecoveryHook?.()), `${name}: recovery fixture must intercept the actual Web Lock method`)
+    await page.evaluate(() => { window.__holdRecovery = true; window.__historyEditor = document.querySelector('.project-editor') })
     await page.getByLabel('Level title').fill('Retained through rapid history')
-    await page.evaluate(() => history.back())
-    await page.waitForFunction(() => window.__heldRecovery.length > 0)
-    await page.evaluate(() => history.forward())
-    await page.waitForFunction(id => location.pathname === '/projects/' + id, originalId)
+    assert.ok(await page.getByLabel('Level title').evaluate(input => input === document.activeElement), 'History navigation must commit the still-focused title field')
+    await traverseHistory('back', '/')
+    await waitForNavigation('delayed browser recovery did not request its Web Lock', () => window.__heldRecovery.length > 0)
+    assert.ok(await page.evaluate(() => window.__historyEditor.isConnected), 'The editor must remain mounted while recovery is held')
+    await traverseHistory('forward', '/projects/' + originalId)
     await page.evaluate(async () => {
       window.__holdRecovery = false
       await Promise.all(window.__heldRecovery.splice(0).map(release => release()))
-      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
     })
+    await waitForNavigation('released recovery did not settle in the retained editor', id => location.pathname === '/projects/' + id && window.__historyEditor.isConnected && document.querySelector('.project-editor') === window.__historyEditor && window.__recoveryCompleted === window.__recoveryRequests && document.querySelector('.recovery-status')?.classList.contains('is-saved'), originalId)
     assert.equal(new URL(page.url()).pathname, '/projects/' + originalId)
     assert.equal(await page.getByLabel('Level title').inputValue(), 'Retained through rapid history')
 
@@ -176,8 +215,9 @@ async function checkBrowser(name, browserType, origin) {
     await page.getByRole('button', { name: /Open stage/ }).click()
     await page.getByLabel('Level title').waitFor()
     await page.getByLabel('Level title').fill('Recovery guard remains active')
-    await page.evaluate(() => history.back())
+    await traverseHistory('back', '/')
     await page.getByText(/latest changes could not be saved to browser recovery/i).waitFor()
+    await waitForNavigation('failed recovery did not restore the project URL', id => location.pathname === '/projects/' + id, originalId)
     assert.equal(new URL(page.url()).pathname, '/projects/' + originalId)
     assert.equal(await page.getByLabel('Level title').inputValue(), 'Recovery guard remains active')
 
@@ -197,8 +237,22 @@ async function checkBrowser(name, browserType, origin) {
     assert.ok(await page.getByText(/Playable levels require exactly one spawn/).count() > 0)
     if (name === 'Chromium') await page.screenshot({ path: `${evidence}authoring-checks-with-selection-chromium.png`, fullPage: true })
 
+    const checks = page.getByRole('region', { name: 'Authoring checks' })
+    await page.getByLabel('Level title').fill('   ')
+    await page.getByLabel('Level title').press('Tab')
+    await checks.getByText('3 to resolve').waitFor()
+    assert.equal(await checks.getByRole('button', { name: /Playable levels require exactly one (spawn|goal)/ }).count(), 0, 'Missing components must not claim a selection target')
+    await checks.getByRole('button', { name: /Edit level title/ }).click()
+    assert.ok(await page.getByLabel('Level title').evaluate(input => input === document.activeElement), 'Title validation must focus the editable title field')
+    await page.getByRole('heading', { name: 'Rest lantern' }).waitFor()
+    if (name === 'Chromium') await page.screenshot({ path: `${evidence}title-check-chromium.png`, fullPage: true })
+    await page.getByLabel('Level title').fill('A named stage')
+    await page.getByLabel('Level title').press('Tab')
+    await checks.getByText('2 to resolve').waitFor()
+    assert.equal(await checks.getByRole('button', { name: /Edit level title/ }).count(), 0)
+
     assert.deepEqual(errors, [], `${name}: uncaught browser errors`)
-    console.log(`${name}: direct links, clipboard, history/async recovery, session retry, signed-out/wrong-account denial, explicit leave and retained recovery guard, selected-component authoring checks passed`)
+    console.log(`${name}: direct links, clipboard, history/async recovery, session retry, signed-out/wrong-account denial, explicit leave and retained recovery guard, selected-component authoring checks, title-field focus and untargeted document issues passed`)
     await context.close()
   } finally {
     await browser.close()

@@ -24,7 +24,7 @@ it('keeps every authoring issue reachable with a selection and focuses the refer
     onWidth: vi.fn(), onHeight: vi.fn(), onPreview: vi.fn(), onCancel: vi.fn(), onApply: vi.fn(), onFocus: vi.fn(),
     onOriginX: vi.fn(), onOriginY: vi.fn(), onMargin: vi.fn(), onSpace: vi.fn(), onFit: vi.fn(), onAddSpace: vi.fn(), onBoundary: vi.fn(),
   }
-  render(<><canvas className="map-canvas" aria-label="Level map canvas" tabIndex={0} /><Inspector snapshot={snapshot} model={model} run={action => { action() }} placingShore={false} onPlaceShore={() => {}} resize={resize} onHelp={() => {}} /></>)
+  render(<><canvas className="map-canvas" aria-label="Level map canvas" tabIndex={0} /><Inspector snapshot={snapshot} model={model} run={action => { action() }} placingShore={false} onPlaceShore={() => {}} resize={resize} onHelp={() => {}} onFocusTitle={() => {}} /></>)
 
   expect(screen.getByRole('heading', { name: 'Rest lantern' })).toBeInTheDocument()
   expect(screen.getByText('10 to resolve')).toBeInTheDocument()

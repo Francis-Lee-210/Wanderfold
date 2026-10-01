@@ -80,6 +80,7 @@ function WorkshopApp() {
     return () => { invalidate(); window.removeEventListener('focus', refresh); window.removeEventListener(ACCESS_CHANGED_EVENT, accessChanged); clearInterval(interval); channel?.close() }
   }, [markSession, refreshAccount])
   useEffect(() => {
+    const invalidate = () => { navigationGeneration.current++ }
     const pop = (event: PopStateEvent) => {
       // Returning to the still-mounted editor also cancels older leave attempts.
       const ticket = ++navigationGeneration.current
@@ -107,7 +108,7 @@ function WorkshopApp() {
       })()
     }
     window.addEventListener('popstate', pop)
-    return () => { navigationGeneration.current++; window.removeEventListener('popstate', pop) }
+    return () => { invalidate(); window.removeEventListener('popstate', pop) }
   }, [navigate, showView])
   useEffect(() => {
     if (view.type !== 'project' || view.record || !account || !sessionValid) return
