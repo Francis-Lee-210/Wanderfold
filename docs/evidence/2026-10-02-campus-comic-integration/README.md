@@ -101,5 +101,39 @@ the in-app browser: character motion, image loading and console errors checked
 
 Local rollback milestones so far: `76a01a8` approved concept record, `47551f2`
 production masters/atlas, `68ae6c6` runtime art integration with original maps.
-The next commit records colour retirement independently. Use individual reverts
+`02c6781` records colour retirement independently. Use individual reverts
 or inspect a commit in a separate worktree; avoid discarding later unrelated work.
+
+## Native build and launch checks
+
+```sh
+SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --simulator --debug --no-pub
+xcrun simctl install 08CFE468-074B-454F-89EF-B5789C15E585 apps/mobile/build/ios/iphonesimulator/Runner.app
+xcrun simctl launch 08CFE468-074B-454F-89EF-B5789C15E585 nz.ac.auckland.cs734.swaybound
+SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build apk --debug --no-pub
+```
+
+- iOS build: passed (Xcode build 77.5 seconds). iPhone 17 Pro / iOS 26.5
+  simulator launched the full app. Opened the official journey and Firstlight
+  Quay, checked the comic scene, pause/continue, leave confirmation and return
+  to the journey. The initial launch compiled shaders before the first screen.
+- North Garden and Campus Lift also loaded through the official menu. A copy
+  of P0's synthetic fifteen-clears fixture enabled these entries; the simulator's
+  preceding progress files were preserved and restored afterwards. Updated
+  stages still displayed as cleared. This was not a manual full playthrough.
+- [Native captures and orientation-aware viewer](ios-simulator/index.html)
+  show the courtyard, clock bridge and Hiwa bilingual sign. Original simulator
+  PNGs remain unmodified; the viewer rotates the hardware buffer with CSS.
+- Android debug APK: passed (`assembleDebug`, 315.5 seconds). Local output:
+  `apps/mobile/build/app/outputs/flutter-apk/app-debug.apk`, approximately 459 MiB,
+  SHA-256 `e976d4e6308cb0c5af7e79e8d17c5216e932c4402fe52d4a413e75d600c86bf6`.
+  The existing SDK accepted platform 35 under its already-installed licence.
+  No Android device/AVD is configured, so Android launch remains unverified.
+- Android created a local `.kotlin/` build cache; it is now ignored alongside
+  `.gradle/`. Binaries, caches, skills and installer metadata are not committed.
+
+Remaining acceptance: user review of the artwork and full iPhone play;
+real camera/microphone/heading/tilt comfort; release/profile loading, memory and
+frame timings on physical devices; Android launch/device behaviour. No real-phone
+save was read, copied or overwritten. No Web editor, Chapter 5 content or CG
+implementation was added. These open device checks are not represented as passes.
