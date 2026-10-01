@@ -1,16 +1,28 @@
 # Swaybound Paper Workshop
 
+Registration and password recovery use Password and Confirm password with
+independent Show/Hide controls. New passwords need 8–128 characters, an ASCII
+uppercase letter, a lowercase letter and a digit; special characters are
+allowed. The live checklist and server use the same policy. Existing-account
+sign-in does not apply these creation requirements. Run
+`node apps/web/scripts/password-browser-check.mjs` from the prepared root for
+isolated Chromium/WebKit confirmation, visibility and responsive-reset checks.
+See [password evidence](../../docs/evidence/2026-10-01-passwords/README.md)
+and the [approved follow-up plan](../../docs/WEB_AUTHORING_PLAN.md).
+
 This workspace contains the desktop-first React and TypeScript Web application. Vite provides the local development server and production build.
 
-For first-time setup and the personal-repository trial, start with the [Team Playtest Guide](../../docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#2-try-the-web-sketchbook). It separates the browser sketchbook from the full account/backend route and explains the unverified Windows/WSL setup. The author has not manually tested the Web side; automated and earlier agent-driven browser checks have separate evidence.
+For first-time setup, start with the [Team Playtest Guide](../../docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#2-prepare-the-web-editor). The current team authoring entry requires a verified local account and backend. Windows/WSL and human acceptance remain separately recorded.
 
 The application opens account access and the local stage collection. Registration, verification, password recovery, sessions, project creation/listing, revision saves and archive/restore use the real local API. The Canvas workshop retains its palette, inspector, undo/redo, internal clipboard, JSON import/export and browser recovery. The Phone playtest & results panel creates real immutable snapshots of saved revisions, generates QR/PIN access locally, restores tab-scoped access after authenticated confirmation, and displays version-specific client reports. Mobile playtest entry/results are connected. The Community, Author’s desk and Review table use actual local publication APIs; mobile fixed-public-version entry and owner-visible results are also connected. See the [joint local evidence](../../docs/evidence/2026-09-09-publication-api/README.md) for that milestone's checks and limits.
 
-Account access distinguishes anonymous browsing and local sketching from verified author work. The collection and Community header show the server-reported author or administrator role. A protected request that detects an expired session, account switch, or removed moderator authority immediately rechecks `/api/v1/me`; private Community content is hidden during that check. The API remains the authority for every write and private read. See [issue #49 evidence](../../docs/evidence/2026-09-29-issue49/README.md) for browser and direct-request checks.
+Account access distinguishes public browsing from verified author work. The collection and Community header show the server-reported author or administrator role. A protected request that detects an expired session, account switch, or removed moderator authority immediately rechecks `/api/v1/me`; private Community content is hidden during that check. The API remains the authority for every write and private read. See [issue #49 evidence](../../docs/evidence/2026-09-29-issue49/README.md) for browser and direct-request checks.
 
 `EditorModel` provides validated V2 transactions, bounded undo/redo, interpolated brush/line strokes, rectangle/fill/erase, atomic multi-cell placement/movement/deletion, properties, channel bindings, typed signal links, grouped/regional copy/paste and map resizing. `RecoveryStore` provides two local recovery copies through an injected storage adapter; `BrowserDraft` uses an exclusive Web Lock and generation checks to prevent other workshop tabs from silently overwriting a draft. `RemoteDraft` correlates real API acknowledgements through `SaveTracker`, keeps edits made during saves dirty, and preserves conflicting edits. See the [editor engine reference](../../docs/SWAYBOUND_EDITOR_ENGINE.md), [workshop guide](../../docs/SWAYBOUND_WORKSHOP_GUIDE.md) and [account/browser evidence](../../docs/evidence/2026-09-08-account-workshop/README.md).
 
-Use `http://127.0.0.1:5173/` consistently; `localhost` is a different origin. Account drafts have separate owner/project recovery keys. The pre-existing browser sketchbook remains available under its original anonymous key and is never assigned to the signed-in account automatically. Recovery and database-save statuses are separate. Unavailable/full storage and cross-tab conflicts remain explicit; JSON export provides a portable copy. Database save does not imply a completed mobile playtest.
+`VITE_API_ORIGIN` optionally selects another HTTP loopback API origin for isolated local verification; it rejects paths, credentials and remote hosts and defaults to `http://127.0.0.1:3000`. Set it before starting Vite.
+
+Use `http://127.0.0.1:5173/` consistently; `localhost` is a different origin. Account drafts have separate owner/project recovery keys. Normal entry no longer opens an anonymous editor. Previous browser drafts remain under their original keys: signed-out users can export the newest valid map (or both damaged raw copies); a verified account must explicitly confirm import. Owner/content-scoped durable request IDs and Web Locks prevent duplicate imports after uncertain responses or simultaneous tabs. Import preserves both original copies. An acknowledged receipt opens the existing account stage on later visits. Recovery and database-save statuses are separate. Unavailable/full storage and cross-tab conflicts remain explicit; JSON export provides a portable copy. Database save does not imply a completed mobile playtest.
 
 The shared Paper Theatre pack supplies current authoring and runtime visuals. Its final dynamic/performance acceptance remains open. Runtime collision remains independent of these drawings.
 
@@ -34,8 +46,8 @@ npm run build --workspace @journalocracy/web
 ## Local playtesting
 
 **Play here** opens the current draft directly in the desktop browser, including
-edits not yet saved to the database. It works in both account projects and the
-anonymous sketchbook. A traveller start, exit and valid playable document are
+edits not yet saved to the database. It works in the open account project; the runtime itself remains independent
+of storage and account writes. A traveller start, exit and valid playable document are
 required. The editor commits focused title/property fields before copying the
 document. Closing the player retains the draft, selection and undo history;
 opening it again copies the latest changes.
@@ -106,7 +118,9 @@ community API responses, and checks account/community horizontal overflow at
 360, 390, 768, 899, 900, 1280 and 1440 CSS pixels. It also checks that the
 Workshop fallback appears at 899px, the same editor returns at 900px, export
 and guarded navigation remain visible, and the document does not overflow.
-This browser command is separate from the jsdom unit suite.
+The workshop portion uses owner-bound verified transport fixtures and does not establish real authentication. This browser command is separate from the jsdom unit suite.
+
+For real account entry and previous-draft preservation, build the API and prepare the dedicated `swaybound_test` database, then run `node apps/web/scripts/account-authoring-browser-check.mjs` from the repository root with `TEST_DATABASE_URL` configured. It uses temporary API/Vite ports 3005/5188, fictional accounts and local mail capture; nothing leaves this computer. See [W03 evidence](../../docs/evidence/2026-10-01-account-authoring/README.md).
 
 For the version-identity integration journey, prepare the isolated
 `swaybound_test` PostgreSQL database, apply its migrations, and build the API and
