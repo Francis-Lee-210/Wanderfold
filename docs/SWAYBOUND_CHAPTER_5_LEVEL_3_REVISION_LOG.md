@@ -168,3 +168,15 @@ Checks (Node 24.20.0, Flutter 3.47.2; no toolchain/dependency updates):
 The first focused run exposed the old narrow checkpoint capture behind the enlarged crank. The corrected explicit reach is now covered by restore/closure tests; ordinary zero-reach semantics are also checked. Dart style diagnostics were fixed before the successful final analysis. No failing check was waived.
 
 `review/` contains refreshed production painter evidence. Raw fake-device features test initial calibration and multiple onsets through the native adapter; they do not establish physical microphone sensitivity. Browser interaction remains unverified after the prior access denial; no retry or workaround. Device build/install evidence follows separately. No push, PR or merge.
+
+### Milestone F build and iPhone handoff
+
+Local implementation rollback point: `4671228` (`fix(round-door): refine sound rescue and final brush handoff`).
+
+- `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/round-door/build-preview.sh`: PASS. Read-back checks confirm the stage, companions/feast maps, art manifest and selected brush atlas match source bytes. Browser interaction was not retried.
+- `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/round_door_main.dart`: PASS, signed `Runner.app` (312.6 MB).
+- Read-back of `Runner.app/Frameworks/App.framework/flutter_assets`: stage, companions map, feast map, art manifest and `hero-brush-raise-v2.png` all match the source byte-for-byte.
+- `xcrun devicectl --timeout 60 device install app --device <paired-iPhone> apps/mobile/build/ios/iphoneos/Runner.app`: PASS on RIO’s iPhone 16 Pro.
+- `xcrun devicectl --timeout 45 device process launch --device <paired-iPhone> --terminate-existing nz.ac.auckland.cs734.swaybound`: PASS; the installed app launched successfully.
+
+The changed stage content hash rejects older 5-3 preview resumes with a restart notice; the separate preview storage leaves normal campaign records intact. Installation and launch are verified, not a physical playthrough. Please validate short voice/clap sensitivity, left-tilt comfort, first-island timing, rescue margin and the overhead brush/final-door sequence on the phone. Branch remains `feat/66-hobbiton-mordor-journey-stage-5-3`; no push, PR or merge.
