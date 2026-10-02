@@ -138,6 +138,13 @@ the subsequent darker terrain, red mechanism art and extra character registratio
 were reverted; the earlier artwork remains active. See
 [the selective rollback](../../docs/evidence/2026-10-02-campus-art-rollback/README.md).
 
+The subsequent background-only colour-hold pass replaces eight campus settings
+while retaining that foreground. Complete landscape panoramas fit proportionally
+inside the display safe area; newly painted scene extensions fill spare space.
+Visible cyan/magenta print offsets are retained. Cropped background panning is removed without changing camera following, map geometry or
+character scale. This pass is uncommitted pending user inspection. See
+[phone-ratio previews and checks](../../docs/evidence/2026-10-02-campus-background-color-holds/README.md).
+
 The fourteen official tutorial stages select `CampusAppearance` at the campaign
 entry point. The existing simulation, collision geometry, animation states and
 mechanism painter drive the comic atlas. Chapter 5, public levels and device

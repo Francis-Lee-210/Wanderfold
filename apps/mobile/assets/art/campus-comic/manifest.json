@@ -16,34 +16,6 @@
       "height": 1024,
       "promptSha256": "8fa2cca4730aa615156a723341a1552b2c43037f2dba1cfa84f8dd3fbd37e966"
     },
-    "clocktower-backdrop-v1": {
-      "file": "clocktower-backdrop-v1.png",
-      "sha256": "f0720086df5676503f3d5944bd37ec6584b571571998139cc3923cfeaeaf8055",
-      "width": 1844,
-      "height": 853,
-      "promptSha256": "69958d81de9202592bf159d7e000db7805d9da7e82bfaa897f57439e6cee957e"
-    },
-    "city-backdrop-v1": {
-      "file": "city-backdrop-v1.png",
-      "sha256": "f39cddc583af6d3f5a00dded4a48d4d8f3f0e89ab6d6bd7c52adff2df049ca82",
-      "width": 1844,
-      "height": 853,
-      "promptSha256": "e742d4bd291f9398e875e52551a5ab7e318b8883cc2a53e2e1efe603a43b9715"
-    },
-    "harbour-backdrop-v1": {
-      "file": "harbour-backdrop-v1.png",
-      "sha256": "9c0866ae26f1289d1803850f2c5dea72c71555c0bfdb6197f3729049f1600389",
-      "width": 1844,
-      "height": 853,
-      "promptSha256": "80ef650cf73a3af1349cf72826609f0d107ff79f5d40fa9078ab90b9fccda7ed"
-    },
-    "interiors-backdrops-v1": {
-      "file": "interiors-backdrops-v1.png",
-      "sha256": "d0c58429cd72e813c6837fd906d94d27578dad941857185d1dc7867f80ddc233",
-      "width": 1536,
-      "height": 1024,
-      "promptSha256": "0c5deeb9f0ae2a9c48ae7b16527d741136bc61cf8bd1f3b2afaa554f26a76c8d"
-    },
     "campus-materials-v1": {
       "file": "campus-materials-v1.png",
       "sha256": "3530012def701ea8c7860427c75362c32a59f5229a220368d3dbdab379f94163",
@@ -57,13 +29,6 @@
       "width": 1536,
       "height": 1024,
       "promptSha256": "15abc03fc3e84d6fc2fbdd918cca3d4eec364e2b584861176437cace8eb299df"
-    },
-    "hiwa-backdrop-v1": {
-      "file": "hiwa-backdrop-v2.png",
-      "sha256": "8b4cf8743229ff1a7c2ddb48a1f728a1fdf3bc9704e2a2cb23ba50880341505a",
-      "width": 1844,
-      "height": 853,
-      "promptSha256": "6ebc16d83e32798b6a76d0a25cd6b7ea03669f2188fac0a93034ddc5a2d40903"
     },
     "campus-mechanisms-v1": {
       "file": "campus-mechanisms-v1.png",
@@ -80,11 +45,60 @@
       "promptSha256": "bbcb7b14ec90abaf4bec7f63157e44e38711f81b761f3901ac7229067bda5e9d"
     },
     "courtyard-backdrop-v1": {
-      "file": "courtyard-backdrop-v2.png",
-      "sha256": "e70fd304201935dee6039d9afa55ee7675e157b6fc6c6358533c549e2e338455",
+      "file": "courtyard-backdrop-v4.png",
+      "sha256": "4b7876f10b9caf4a7f92be77417b0266527d91b96242de9cb7b859d0638e513b",
       "width": 1844,
       "height": 853,
-      "promptSha256": "d9a5789477dd3744dbb584542f7f3a9d9a9e0e81db47dc8f33606f01079d0e00"
+      "promptSha256": "872931c0ddabd8cf83e1dc005c206186bede2b34b67632989770f7ab448c7a3d"
+    },
+    "hiwa-backdrop-v1": {
+      "file": "hiwa-backdrop-v4.png",
+      "sha256": "f440c73072bb94efb05b83974cb272130388d3115d613c178dd030b42a9cf886",
+      "width": 1844,
+      "height": 853,
+      "promptSha256": "26f8d85641bf2188650cec11520a122ad03289cee0070408b1c6fdbe9a6f52d2"
+    },
+    "clocktower-backdrop-v1": {
+      "file": "clocktower-backdrop-v3.png",
+      "sha256": "4f77a96999ab6b8bc2ab0329449969294055c99125028810fb6dadfd9bcd2d42",
+      "width": 1844,
+      "height": 853,
+      "promptSha256": "0d74ed63ae8ebfb24ff6a125f10fa13a0e3580cdb30df18c540b31bf31b5268e"
+    },
+    "harbour-backdrop-v1": {
+      "file": "harbour-backdrop-v3.png",
+      "sha256": "b68ad83efab88d426eb156ac9bc267767fd5681fdedcd94a186e5ed417547245",
+      "width": 1844,
+      "height": 853,
+      "promptSha256": "d3d7d042f83caa86d102d6f398600ff765ea1d9713914ae7f7b15bc0acb851ec"
+    },
+    "city-backdrop-v1": {
+      "file": "city-backdrop-v3.png",
+      "sha256": "c15de51d13640e9fea2b2a0a113d8bf1be45d2dc8b4a368958ccf9ae2076a35f",
+      "width": 1844,
+      "height": 853,
+      "promptSha256": "2dbdb328aa7a7e74c72c812abaedd029fb3298d7db7abbca00b1053dcbc266dd"
+    },
+    "workshop-backdrop-v1": {
+      "file": "workshop-backdrop-v2.png",
+      "sha256": "1abc19c45ab23029ef58110fcc8fc5af422bd082af244f531e143e691c09df78",
+      "width": 1844,
+      "height": 853,
+      "promptSha256": "ee3d8546f65cef390cf00bc884ce7a2cd09e7725583c56d8a0d963ee2d199e51"
+    },
+    "library-backdrop-v1": {
+      "file": "library-backdrop-v2.png",
+      "sha256": "77585bca254fb75c1dc7147c897e83f9ad4dd4cdc756acb2b5ee5263fe621d92",
+      "width": 1843,
+      "height": 853,
+      "promptSha256": "b303ebb3a955991ef9e4b37383d2bb1e83faa72f5dba970dda447fcc108da891"
+    },
+    "theatre-backdrop-v1": {
+      "file": "theatre-backdrop-v2.png",
+      "sha256": "54424d4cf31f88fda37ee5fe63585bfc70c7d5a74e0081e5447d0224cc4343c2",
+      "width": 1844,
+      "height": 853,
+      "promptSha256": "1d7e9654edb991038917618fd84ce5b9c66e4402d529c6d814ecac77e9b3a6cf"
     }
   },
   "sprites": {
@@ -412,30 +426,30 @@
       ]
     },
     "backdrop-workshop": {
-      "asset": "interiors-backdrops-v1",
+      "asset": "workshop-backdrop-v1",
       "rect": [
         0,
         0,
-        1536,
-        340
+        1844,
+        853
       ]
     },
     "backdrop-library": {
-      "asset": "interiors-backdrops-v1",
+      "asset": "library-backdrop-v1",
       "rect": [
         0,
-        356,
-        1536,
-        318
+        0,
+        1843,
+        853
       ]
     },
     "backdrop-theatre": {
-      "asset": "interiors-backdrops-v1",
+      "asset": "theatre-backdrop-v1",
       "rect": [
         0,
-        691,
-        1536,
-        333
+        0,
+        1844,
+        853
       ]
     },
     "checkpoint-unlit": {

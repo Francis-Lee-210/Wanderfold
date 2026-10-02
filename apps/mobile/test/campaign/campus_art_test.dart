@@ -249,83 +249,93 @@ void main() {
     }
   });
 
-  testWidgets(
-    'fourteen official entry screens load comic art without changing maps or input lifecycle',
-    (tester) async {
-      tester.view.physicalSize = const Size(844, 390);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
-      const key = ValueKey('campus-production-capture');
-      final snapshots = <Map<String, Object?>>[];
-      for (final stage in library.story.where((s) => s.chapter <= 4)) {
-        await tester.pumpWidget(
-          MaterialApp(
-            theme: paperTheme().copyWith(
-              textTheme: paperTheme().textTheme.apply(fontFamily: 'Roboto'),
-            ),
-            builder: (context, child) => MediaQuery(
-              data: MediaQuery.of(context).copyWith(
-                padding: const EdgeInsets.fromLTRB(47, 0, 47, 21),
-                viewPadding: const EdgeInsets.fromLTRB(47, 0, 47, 21),
+  for (final profile in [
+    ('phone', const Size(844, 390), const EdgeInsets.fromLTRB(47, 0, 47, 21)),
+    ('16x9', const Size(736, 414), EdgeInsets.zero),
+    ('20x9', const Size(960, 432), const EdgeInsets.fromLTRB(59, 0, 59, 21)),
+    ('21x9', const Size(1008, 432), const EdgeInsets.fromLTRB(59, 0, 59, 21)),
+  ]) {
+    testWidgets(
+      'fourteen official entry screens fit ${profile.$1} without changing maps or input lifecycle',
+      (tester) async {
+        tester.view.physicalSize = profile.$2;
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        const key = ValueKey('campus-production-capture');
+        final snapshots = <Map<String, Object?>>[];
+        for (final stage in library.story.where((s) => s.chapter <= 4)) {
+          await tester.pumpWidget(
+            MaterialApp(
+              theme: paperTheme().copyWith(
+                textTheme: paperTheme().textTheme.apply(fontFamily: 'Roboto'),
               ),
-              child: RepaintBoundary(key: key, child: child!),
+              builder: (context, child) => MediaQuery(
+                data: MediaQuery.of(context)
+                    .copyWith(padding: profile.$3, viewPadding: profile.$3),
+                child: RepaintBoundary(key: key, child: child!),
+              ),
+              home: LevelScreen.v2(
+                document: stage.document,
+                campusAppearance: CampusAppearance.forStage(stage.id),
+                title: stage.title,
+                instructions: stage.briefing,
+                audio: AudioProbe(),
+                sensorDevice: FakeDevice.new,
+              ),
             ),
-            home: LevelScreen.v2(
-              document: stage.document,
-              campusAppearance: CampusAppearance.forStage(stage.id),
-              title: stage.title,
-              instructions: stage.briefing,
-              audio: AudioProbe(),
-              sensorDevice: FakeDevice.new,
-            ),
-          ),
-        );
-        await tester.pump();
-        final game = tester
-            .widget<GameWidget<LevelGame>>(find.byType(GameWidget<LevelGame>))
-            .game!;
-        for (var attempt = 0; !game.isLoaded && attempt < 100; attempt++) {
+          );
+          await tester.pump();
+          final game = tester
+              .widget<GameWidget<LevelGame>>(find.byType(GameWidget<LevelGame>))
+              .game!;
+          for (var attempt = 0; !game.isLoaded && attempt < 100; attempt++) {
+            await tester.runAsync(
+              () => Future<void>.delayed(const Duration(milliseconds: 30)),
+            );
+            await tester.pump(const Duration(milliseconds: 16));
+          }
+          for (var i = 0; i < 60; i++) {
+            await tester.pump(const Duration(milliseconds: 16));
+          }
           await tester.runAsync(
-            () => Future<void>.delayed(const Duration(milliseconds: 30)),
+            () => Future<void>.delayed(const Duration(milliseconds: 100)),
           );
           await tester.pump(const Duration(milliseconds: 16));
+          expect(game.isLoaded, isTrue, reason: stage.id);
+          expect(game.campusBackdropSafeInsets, profile.$3);
+          expect(game.contentHash, stage.contentHash);
+          expect(game.simulation.deaths, 0, reason: stage.id);
+          expect(tester.takeException(), isNull, reason: stage.id);
+          if (output != null) {
+            final boundary = tester.renderObject<RenderRepaintBoundary>(
+              find.byKey(key),
+            );
+            await tester.runAsync(
+              () async => save(
+                profile.$1 == 'phone'
+                    ? 'screens/${stage.id}.png'
+                    : 'layouts/${profile.$1}/${stage.id}.png',
+                await boundary.toImage(),
+              ),
+            );
+          }
+          snapshots.add({
+            'stage': stage.id,
+            'contentHash': stage.contentHash,
+            'art': game.campusAppearance!.backdrop,
+            'playerX': game.simulation.player.x,
+            'playerY': game.simulation.player.y,
+            'phase': game.simulation.phase.name,
+          });
+          await tester.pumpWidget(const SizedBox.shrink());
+          await tester.pump();
         }
-        for (var i = 0; i < 60; i++) {
-          await tester.pump(const Duration(milliseconds: 16));
-        }
-        await tester.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 100)),
-        );
-        await tester.pump(const Duration(milliseconds: 16));
-        expect(game.isLoaded, isTrue, reason: stage.id);
-        expect(game.contentHash, stage.contentHash);
-        expect(game.simulation.deaths, 0, reason: stage.id);
-        expect(tester.takeException(), isNull, reason: stage.id);
-        if (output != null) {
-          final boundary = tester.renderObject<RenderRepaintBoundary>(
-            find.byKey(key),
+        if (output != null && profile.$1 == 'phone') {
+          File('$output/stages.json').writeAsStringSync(
+            '${const JsonEncoder.withIndent('  ').convert(snapshots)}\n',
           );
-          await tester.runAsync(
-            () async =>
-                save('screens/${stage.id}.png', await boundary.toImage()),
-          );
         }
-        snapshots.add({
-          'stage': stage.id,
-          'contentHash': stage.contentHash,
-          'art': game.campusAppearance!.backdrop,
-          'playerX': game.simulation.player.x,
-          'playerY': game.simulation.player.y,
-          'phase': game.simulation.phase.name,
-        });
-        await tester.pumpWidget(const SizedBox.shrink());
-        await tester.pump();
-      }
-      if (output != null) {
-        File('$output/stages.json').writeAsStringSync(
-          '${const JsonEncoder.withIndent('  ').convert(snapshots)}\n',
-        );
-      }
-    },
-  );
+      },
+    );
+  }
 }

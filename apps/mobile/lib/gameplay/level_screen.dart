@@ -1046,6 +1046,7 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
       }
       _syncAudio();
     }
+    _game.campusBackdropSafeInsets = MediaQuery.viewPaddingOf(context);
     _game.bottomOverlayPixels =
         _preferences.controlHeight +
         ThumbControls.bottomInset +

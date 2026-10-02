@@ -10,8 +10,10 @@ masters alone do not prove a completed level or a hardware test.
   jump, fall, landing, operating, riding, boarding, setback, recovery and finish.
   The renderer mirrors side-profile poses for left travel. V4 retains the v2
   face/hair and v3 slim, debranded cream/teal/rust high-top shoes.
-- Courtyard, ClockTower, Hiwa, harbour and Auckland dusk panoramas, plus a
-  three-strip workshop/library/theatre atlas. Landmarks are never repeated tiles.
+- Eight landscape panoramas: Courtyard, ClockTower, Hiwa, harbour, Auckland dusk,
+  workshop, library and theatre. Each is authored near 19.5:9. The former thin
+  interior strips are superseded by complete room compositions. Landmarks are
+  never repeated tiles.
 - Two transparent mechanism sheets: bridge girder, ferry hull/tiller, lift frame,
   and a separate ClockTower rim/hand/hub. Bright activation and state indicators
   remain drawn from the simulation, above the new body art.
@@ -23,13 +25,47 @@ Hiwa v2 adds the user-requested **UNIVERSITY OF AUCKLAND** and
 **Waipapa Taumata Rau** sign. Its superseded unsigned v1 remains as provenance.
 Courtyard v2 matches Hiwa v2's placement on the same building: a single smaller
 Māori line, left aligned below the two English lines, inside the original upper
-cream facade band. This is the only retained artwork change from the subsequent
-readability pass; materials, mechanisms and character rendering use the earlier
-approved version. The rejected pass remains recoverable in commit `e3bf64f`.
+cream facade band. The rejected foreground readability pass remains recoverable
+in commit `e3bf64f`; materials, mechanisms and character edges still use the
+earlier approved version.
 The exterior is based on the [facade supplier's project photograph](https://www.thermosash.co.nz/project-gallery/education/university-of-auckland-recreation-and-wellness-centre-hiwa/).
 The supplier reference is archived only as art research and is not bundled in
 the application. The invented exterior lift is a game device, not a claim about
 the real building. The earlier user courtyard photograph is not relabelled.
+
+## Background colour holds — pending user inspection
+
+The user approved the courtyard sample and requested the same selective comic
+treatment across the campus backgrounds, with **no commit before inspection**.
+Current plates are Courtyard v4, Hiwa v4, ClockTower v3, harbour v3, city v3 and
+three standalone interior v2 panoramas. Bright facades and the corrected signs
+remain. Slate-blue background inks, quieter window/leaf detail and larger colour
+groups reduce competition with the existing foreground. Regional Ben-Day dots
+and clear directional cyan/magenta misregistration remain; there is no global grey opacity filter.
+
+The user then requested stronger visible CMYK registration and rejected the
+flat side matte. The final masters extend the actual scene on all four edges;
+the full original composition occupies the central region. The presenter fits
+the central 80% inside the display safe area, including breathing room around
+the requested central 70% subject composition. Painted extensions fill the rest
+of the supported 16:9 through 21:9 phone screen. No solid fill, edge mirroring,
+blur or stretched strip is used. Outer extension visibility varies with aspect
+ratio; landmark composition stays inside the safe frame.
+
+The background no longer pans a cropped slice as the camera moves. Foreground
+terrain and HUD still occlude scenery normally; their placement, collision and
+character scale are unchanged. This is not a promise that background objects
+remain unobstructed by gameplay geometry. Source rectangles use each original
+PNG's measured dimensions without resampling.
+The intermediate interior atlas and courtyard study are generation references
+only, excluded from the runtime bundle. Every active PNG is a byte-preserving
+copy from the built-in image-generation tool. Exact prompts are in `prompts/`;
+`sources.json` records their verbatim text and hashes.
+
+The [review gallery](review/index.html) compares captured gameplay against
+`8cc75f8` and includes four phone aspect ratios. See the
+[verification record](../../../docs/evidence/2026-10-02-campus-background-color-holds/README.md)
+for checks and remaining device acceptance.
 
 ## Reproducible export
 

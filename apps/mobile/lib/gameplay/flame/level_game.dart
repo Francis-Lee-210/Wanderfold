@@ -99,6 +99,9 @@ class LevelGame extends FlameGame {
 
   /// Physical Flutter pixels occupied by the bottom input surface and safe area.
   double bottomOverlayPixels = 0;
+
+  /// Flutter logical pixels; applied only to the campus background panel.
+  EdgeInsets campusBackdropSafeInsets = EdgeInsets.zero;
   bool reducedMotion = false;
 
   /// Presentation of the explicitly chosen nearby sensor mechanism.
@@ -132,6 +135,8 @@ class LevelGame extends FlameGame {
           appearance: appearance,
           assets: assets,
           controlTargetId: () => controlTargetId,
+          backdropSafeInsets: () =>
+              campusBackdropSafeInsets / camera.viewfinder.zoom,
           visibleBounds: () => Rect.fromLTWH(
             camera.viewfinder.position.x,
             camera.viewfinder.position.y,

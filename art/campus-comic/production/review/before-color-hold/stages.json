@@ -1,0 +1,114 @@
+[
+  {
+    "stage": "firstlight-quay",
+    "contentHash": "56d1b7602f05363a59c8d383f3a59811f27ceb2ebd0d897d5b9c200090e1ac7b",
+    "art": "courtyard",
+    "playerX": 80.0,
+    "playerY": 498.0,
+    "phase": "playing"
+  },
+  {
+    "stage": "sway-channel",
+    "contentHash": "e5884f1c2e0e0b182608270aee98afb2b5b4ba5538904fd71d2c5abbf9534f9d",
+    "art": "harbour",
+    "playerX": 80.0,
+    "playerY": 498.0,
+    "phase": "playing"
+  },
+  {
+    "stage": "windridge-walk",
+    "contentHash": "fd65eba22039ef242622ad678c232ef2e5c773e39090c6efb1bc28f694d16fe2",
+    "art": "hiwa",
+    "playerX": 80.0,
+    "playerY": 690.0,
+    "phase": "playing"
+  },
+  {
+    "stage": "prism-crossing",
+    "contentHash": "546efab9230b5849d0a23713d0b7abf4531664e9356bacd121e7327723032d7b",
+    "art": "courtyard",
+    "playerX": 80.0,
+    "playerY": 306.0,
+    "phase": "playing"
+  },
+  {
+    "stage": "north-garden",
+    "contentHash": "bd8a1f7060dce129f27df9c8ad19662a343014005674ca6e53b197eaf7c2be9b",
+    "art": "clocktower",
+    "playerX": 80.0,
+    "playerY": 402.0,
+    "phase": "playing"
+  },
+  {
+    "stage": "prism-observatory",
+    "contentHash": "75f01cf0a57d2a4866571382f3d4fba90499e41d6d9760d6c1613a9837a34029",
+    "art": "hiwa",
+    "playerX": 80.0,
+    "playerY": 562.0,
+    "phase": "playing"
+  },
+  {
+    "stage": "chime-relay",
+    "contentHash": "18d4a272d2dcf04213500efe279f3c05ce4797daf4ea24edb8c912086716e934",
+    "art": "workshop",
+    "playerX": 80.0,
+    "playerY": 626.0,
+    "phase": "playing"
+  },
+  {
+    "stage": "echo-workshop",
+    "contentHash": "7f1b889c4748fb8d98eecb79cd6f7e65da361fc7f72f8a03baa2041de5e04871",
+    "art": "workshop",
+    "playerX": 80.0,
+    "playerY": 626.0,
+    "phase": "playing"
+  },
+  {
+    "stage": "quiet-gallery",
+    "contentHash": "1c36220908b22afd3c543b763b9b3eace836e898d44dc67bb4f14cb4f6093a50",
+    "art": "library",
+    "playerX": 80.0,
+    "playerY": 626.0,
+    "phase": "playing"
+  },
+  {
+    "stage": "shadow-theatre",
+    "contentHash": "1baf080efd634c9495d28a3aae52f9c3a4a743c3f3965a21204e74b6dfdb0340",
+    "art": "theatre",
+    "playerX": 80.0,
+    "playerY": 690.0,
+    "phase": "playing"
+  },
+  {
+    "stage": "wind-and-colour",
+    "contentHash": "42f823e1356eecb4d3cdacb2ba24a7ed9c892424852d153e87dd8f92b1f151f7",
+    "art": "hiwa",
+    "playerX": 80.0,
+    "playerY": 754.0,
+    "phase": "playing"
+  },
+  {
+    "stage": "needle-walk",
+    "contentHash": "74ebae38904751af0ff58e07d48cbb2331dc8f8155accb70bd2e501946f1586b",
+    "art": "city",
+    "playerX": 80.0,
+    "playerY": 562.0,
+    "phase": "playing"
+  },
+  {
+    "stage": "resonant-isles",
+    "contentHash": "f9a3fb1d24ef342d72deb8715f8ae7f004243fc7e83fc727418d9e761e7e0359",
+    "art": "harbour",
+    "playerX": 80.0,
+    "playerY": 562.0,
+    "phase": "playing"
+  },
+  {
+    "stage": "homeward-light",
+    "contentHash": "a385e216b34e5be119bfc133ac5df258b823cca8a2d389a6d9cc5bd3373a49f0",
+    "art": "city",
+    "playerX": 80.0,
+    "playerY": 754.0,
+    "phase": "playing"
+  }
+]

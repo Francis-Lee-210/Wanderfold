@@ -27,6 +27,24 @@ original facade-band placement. The separate known-v3 save compatibility fix
 remains. See [rollback verification](evidence/2026-10-02-campus-art-rollback/README.md)
 and [save compatibility](evidence/2026-10-02-campus-save-compatibility/README.md).
 
+**2026-10-02 approved background colour-hold direction, pending inspection:**
+The user approved the courtyard sample and requested replacement of campus
+backgrounds, retaining the existing terrain, mechanisms, character and state
+indicators. Bright facades and bilingual signs remain; background inks shift
+toward slate blue, repeated leaves/windows become quieter colour groups, and
+CMYK/Ben-Day texture is controlled by region. Eight complete phone panoramas now
+replace the previous backgrounds, including separate full-room workshop,
+library and theatre art. Proportional fitting inside the display safe area
+preserves the complete original composition. Following the user's further
+correction, illustrated scene extensions replace the rejected solid side
+mattes, and cyan/magenta registration is more visible. The central 80% is kept
+in the safe frame; the outer painted scenery absorbs phone ratio differences
+without stretching or mirroring. Normal foreground/HUD occlusion remains.
+No map, save or gameplay changes are included. The latest instruction is
+**do not commit this pass before user inspection**, overriding the general
+milestone-commit permission below. See
+[the review evidence](evidence/2026-10-02-campus-background-color-holds/README.md).
+
 The [P0 baseline](evidence/2026-10-02-campus-comic-baseline/README.md) preserves
 the current maps, hashes, teaching text, renderer images and synthetic save
 fixtures. The user waived real-phone save backup on 2026-10-02; it is not a P0

@@ -326,30 +326,30 @@
       ]
     },
     "backdrop-workshop": {
-      "asset": "interiors-backdrops-v1",
+      "asset": "workshop-backdrop-v1",
       "rect": [
         0,
         0,
-        1536,
-        340
+        1844,
+        853
       ]
     },
     "backdrop-library": {
-      "asset": "interiors-backdrops-v1",
+      "asset": "library-backdrop-v1",
       "rect": [
         0,
-        356,
-        1536,
-        318
+        0,
+        1843,
+        853
       ]
     },
     "backdrop-theatre": {
-      "asset": "interiors-backdrops-v1",
+      "asset": "theatre-backdrop-v1",
       "rect": [
         0,
-        691,
-        1536,
-        333
+        0,
+        1844,
+        853
       ]
     },
     "checkpoint-unlit": {

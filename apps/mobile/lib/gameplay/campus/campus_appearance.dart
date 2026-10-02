@@ -41,9 +41,6 @@ class CampusAppearance {
     'campus-props-v1',
     'campus-mechanisms-v1',
     if (clockBridge) 'campus-clock-v1',
-    if (const {'workshop', 'library', 'theatre'}.contains(backdrop))
-      'interiors-backdrops-v1'
-    else
-      '$backdrop-backdrop-v1',
+    '$backdrop-backdrop-v1',
   };
 }

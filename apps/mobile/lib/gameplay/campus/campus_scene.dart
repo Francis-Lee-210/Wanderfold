@@ -1,5 +1,6 @@
-import 'dart:math' as math;
 import 'dart:ui';
+
+import 'package:flutter/painting.dart' show EdgeInsets;
 
 import '../../levels/level_document_v2.dart';
 import '../flame/level_paper_scene.dart';
@@ -7,6 +8,7 @@ import '../glowworm/gouache_assets.dart';
 import '../world/level_simulation.dart';
 import 'campus_appearance.dart';
 import 'campus_atlas.dart';
+import 'campus_backdrop.dart';
 
 /// Official campus composition with the existing scene animation and mechanics.
 class CampusScene extends LevelPaperScene {
@@ -16,6 +18,7 @@ class CampusScene extends LevelPaperScene {
     required CampusAppearance appearance,
     required GouacheAssets assets,
     required Rect Function() visibleBounds,
+    EdgeInsets Function()? backdropSafeInsets,
     String? Function()? controlTargetId,
   }) {
     final atlas = CampusAtlas(assets, appearance, simulation);
@@ -27,6 +30,7 @@ class CampusScene extends LevelPaperScene {
       atlas,
       visibleBounds,
       controlTargetId,
+      backdropSafeInsets,
     );
   }
 
@@ -38,6 +42,7 @@ class CampusScene extends LevelPaperScene {
     this.campusAtlas,
     Rect Function() visibleBounds,
     String? Function()? controlTargetId,
+    EdgeInsets Function()? backdropSafeInsets,
   ) : super(
         terrain: document.terrain,
         columns: document.width,
@@ -52,24 +57,12 @@ class CampusScene extends LevelPaperScene {
             .map((e) => e.kind.name)
             .toList(growable: false),
         backdropPainter: (c, viewport) {
-          final source = assets.source('backdrop-${appearance.backdrop}');
-          final scale = math.max(
-            viewport.width / source.width,
-            viewport.height / source.height,
-          );
-          final width = source.width * scale, height = source.height * scale;
-          final travel = math.max(1.0, document.width * 32 - viewport.width);
-          final pan = (viewport.left / travel).clamp(0.0, 1.0);
-          // One panorama per scene, never repeat a landmark or stretch it.
-          assets.draw(
+          CampusBackdrop.paint(
             c,
-            'backdrop-${appearance.backdrop}',
-            Rect.fromLTWH(
-              viewport.left - (width - viewport.width) * pan,
-              viewport.top,
-              width,
-              height,
-            ),
+            assets,
+            appearance.backdrop,
+            viewport,
+            backdropSafeInsets?.call() ?? EdgeInsets.zero,
           );
         },
         deviceBasePainter: (c, state, bounds) {
