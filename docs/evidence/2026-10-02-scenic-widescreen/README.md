@@ -61,4 +61,52 @@ These are desktop decoded-image measurements, not total iPhone process memory
 or GPU/frame-time profiling. Rowing in this recording uses the explicit author
 fallback; it is not physical-device sensor evidence.
 
-The full mobile suite also passed: **985 tests passed, one existing Web-only skip**, using `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub`. Device-delivery results follow after the signed build and installation step.
+The full mobile suite also passed: **985 tests passed, one existing Web-only skip**, using `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub`.
+
+## Reproducible export and local checkpoints
+
+Final export verification exposed an existing unordered set used to append
+reused orchard terrain sprites. Python's hash seed could change JSON key order
+and cause a false stale-manifest failure. Sorting that set makes the export
+deterministic. Both generated manifests are semantically identical to runtime
+commit `777a994`; their only follow-up difference is key ordering. The following
+checks both passed with 107 masters and 319 sprites:
+
+```bash
+PYTHONHASHSEED=1 python3 scripts/scenic/build-art.py --check
+PYTHONHASHSEED=2 python3 scripts/scenic/build-art.py --check
+```
+
+Local checkpoints: `18895c2` contains the teammate prompt guide; `777a994`
+contains the artwork, runtime refinements, tests and rendered evidence. The
+follow-up commit containing this delivery record adds deterministic export
+ordering. No push, pull request or merge was performed.
+
+## Integrated iPhone delivery
+
+The signed profile build uses the integrated `lib/main.dart` entry point.
+Build and signature verification passed:
+
+```bash
+SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
+codesign --verify --deep --strict apps/mobile/build/ios/iphoneos/Runner.app
+```
+
+With `SCENIC_PHONE_ID` set to the paired device identifier, delivery and read-only
+save backups used these commands from the repository root:
+
+```bash
+xcrun devicectl --timeout 40 device copy from --device "$SCENIC_PHONE_ID" --domain-type appDataContainer --domain-identifier nz.ac.auckland.cs734.swaybound --source 'Library/Application Support/swaybound/campaign-v1' --destination .tmp/issue-91/wide-transitions/phone-save-preinstall --json-output .tmp/issue-91/wide-transitions/backup-before.json
+xcrun devicectl --timeout 60 device install app --device "$SCENIC_PHONE_ID" apps/mobile/build/ios/iphoneos/Runner.app --json-output .tmp/issue-91/wide-transitions/install.json
+xcrun devicectl --timeout 40 device process launch --device "$SCENIC_PHONE_ID" --terminate-existing nz.ac.auckland.cs734.swaybound --json-output .tmp/issue-91/wide-transitions/launch.json
+xcrun devicectl --timeout 40 device info processes --device "$SCENIC_PHONE_ID" --json-output .tmp/issue-91/wide-transitions/processes.json
+xcrun devicectl --timeout 40 device copy from --device "$SCENIC_PHONE_ID" --domain-type appDataContainer --domain-identifier nz.ac.auckland.cs734.swaybound --source 'Library/Application Support/swaybound/campaign-v1' --destination .tmp/issue-91/wide-transitions/phone-save-postinstall --json-output .tmp/issue-91/wide-transitions/backup-after.json
+```
+
+Installation, launch and both backup operations reported success. The running
+process executable matched the newly installed app container. Both
+`progress-0.json` and `progress-1.json` were byte-identical before and after
+delivery. Private save files and device logs remain in ignored local storage.
+No save reset, overwrite or teleport was performed. Physical playtest acceptance
+and device performance measurements remain for the user's testing; successful
+installation and launch alone do not establish either.

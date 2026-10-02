@@ -3499,15 +3499,6 @@
         852
       ]
     },
-    "orchard-grass-surface": {
-      "asset": "orchard-terrain-props-v1",
-      "rect": [
-        25,
-        238,
-        462,
-        198
-      ]
-    },
     "orchard-grass-fill": {
       "asset": "orchard-terrain-props-v1",
       "rect": [
@@ -3515,6 +3506,15 @@
         318,
         250,
         110
+      ]
+    },
+    "orchard-grass-surface": {
+      "asset": "orchard-terrain-props-v1",
+      "rect": [
+        25,
+        238,
+        462,
+        198
       ]
     }
   },

@@ -89,7 +89,7 @@ for row in sources:
 round_root = ROOT / "apps/mobile/assets/art/round-door"
 round_manifest = json.loads((round_root / "manifest.json").read_text())
 terrain = round_manifest["terrainThemes"]["grass-earth"]
-for name in {terrain["fill"], *[s["sprite"] for s in terrain["surfaces"].values()]}:
+for name in sorted({terrain["fill"], *[s["sprite"] for s in terrain["surfaces"].values()]}):
     sprite = round_manifest["sprites"][name]
     original = round_manifest["files"][sprite["asset"]]
     key = "orchard-" + sprite["asset"]

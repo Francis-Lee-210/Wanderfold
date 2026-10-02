@@ -135,5 +135,12 @@ gameplay placement is invented or integrated.
 Focused integration checks passed: 33 scenic tests, static analysis, and the
 exporter's 107-master/319-sprite verification. The continuous normal-input
 journey reaches all eleven scenes and completes exactly once. Peak decoded
-images remain within the existing 48 MiB per-scene budget. See the
+images remain within the existing 48 MiB per-scene budget. The full mobile suite
+passed 985 tests with one existing Web-only skip. The signed integrated profile
+build was installed and launched on the paired iPhone; both campaign slots were
+byte-identical before and after delivery. Local checkpoints are `18895c2` for
+the teammate guide and `777a994` for the art/runtime integration. A final export
+check also fixed nondeterministic ordering of reused terrain entries; both
+manifests retain identical data and now pass under different Python hash seeds.
+No push, pull request or merge was performed. See the
 [verification record](evidence/2026-10-02-scenic-widescreen/README.md).
