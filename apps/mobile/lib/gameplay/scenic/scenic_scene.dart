@@ -207,7 +207,9 @@ class ScenicScene extends CustomPainter {
         ),
         opacity: reveal,
       );
-      if (reveal >= 1) return;
+      // Switch to the traveller's first-person view on the same frame that
+      // the exterior begins to appear, not after the crossfade has finished.
+      return;
     }
     if (r.sequence == ScenicSequence.meteor && !r.approachingMoment) {
       _paintedSequence(c, 'sky-meteor', 5, skyBottom: h * .27);
@@ -254,9 +256,26 @@ class ScenicScene extends CustomPainter {
       feet = math.min(crest + 7, h * .9);
     }
     if (zone == 'tekapo') {
-      sprite(c, 'shingle-ground', Rect.fromLTWH(0, base - 2, w, 90));
-      prop(c, 'telescope', sx(r.momentX(0)) + 28, base, 65);
-      prop(c, 'church', w * .5, base + 1, 180);
+      // Keep the source's 3:2 proportions. Mirror adjacent small tiles to join
+      // matching edges rather than squeezing the whole image into a wide strip.
+      const tileWidth = 144.0, tileHeight = 96.0;
+      for (var i = 0; i * tileWidth < w; i++) {
+        c.save();
+        c.translate(i * tileWidth, base - 3);
+        if (i.isOdd) {
+          c.translate(tileWidth, 0);
+          c.scale(-1, 1);
+        }
+        sprite(
+          c,
+          'shingle-ground',
+          const Rect.fromLTWH(0, 0, tileWidth, tileHeight),
+        );
+        c.restore();
+      }
+      // Sink the measured alpha-bound feet/foundation slightly into the gravel.
+      prop(c, 'telescope', sx(r.momentX(0)) + 28, base + 5, 65);
+      prop(c, 'church', w * .5, base + 6, 180);
     }
     if (zone == 'orchard') {
       c.save();
@@ -397,7 +416,7 @@ class ScenicScene extends CustomPainter {
     }
     if (zone == 'dunes' && r.ride != ScenicRide.riding) {
       final boardX = r.momentBits > 0 ? r.rightLanding : r.leftLanding;
-      actor(c, 'ride-sand-0', sx(boardX), feet, 90);
+      actor(c, 'ride-sand-0', sx(boardX), feet, 55, angle: .055);
     }
     if (zone == 'dunes' && r.ride == ScenicRide.riding) {
       actor(
@@ -413,7 +432,7 @@ class ScenicScene extends CustomPainter {
       final moving = r.world.player.velocityX.abs() > 8 && !r.cinematic;
       final walkingToMoment = r.approachingMoment || r.approachingRide;
       var name = (moving || walkingToMoment)
-          ? 'walk-$outfit-${(r.walkDistance / 14).floor() % 6}'
+          ? 'walk-$outfit-${(r.walkDistance / 24).floor() % 6}'
           : 'hero-$outfit-0';
       if (zone == 'napier' &&
           r.sequence == ScenicSequence.moment &&
@@ -444,7 +463,7 @@ class ScenicScene extends CustomPainter {
     }
     if (zone == 'forest') {
       for (var i = 0; i < 5; i++) {
-        final fernX = i * 280 - 75 - progress * 85;
+        final fernX = i * 280.0 - 75;
         // Preserve an unobstructed view of the original growing seedling.
         if ((fernX - (sx(r.momentX(0)) + 65)).abs() < 115) continue;
         prop(c, 'fern', fernX, h + 1, 85);
@@ -462,16 +481,26 @@ class ScenicScene extends CustomPainter {
     _markers(c, feet);
   }
 
+  Color get markerColor => switch (zone) {
+    'dunes' => const Color(0xff174d63),
+    'beach' || 'napier' => const Color(0xff25466d),
+    'geothermal' => const Color(0xff6a3068),
+    'forest' || 'street' => const Color(0xffbdf5df),
+    'tekapo' => const Color(0xffc9f3ff),
+    _ => const Color(0xffffedc0),
+  };
+
   void _markers(Canvas c, double feet) {
     for (final anchor in r.interactionAnchors) {
       final anchorFeet = zone == 'dunes' && r.ride == ScenicRide.riding
           ? page.height * .9
           : feet;
-      c.drawCircle(
-        Offset(sx(anchor), anchorFeet - 92),
-        5,
-        Paint()..color = const Color(0xfff5db93),
-      );
+      final centre = Offset(sx(anchor), anchorFeet - 92);
+      // Paired dark/light edges keep the scene-specific dot legible where a
+      // painted background contains both bright highlights and deep shadows.
+      c.drawCircle(centre, 7, Paint()..color = const Color(0xff172d38));
+      c.drawCircle(centre, 5.8, Paint()..color = const Color(0xfff6f0df));
+      c.drawCircle(centre, 4.5, Paint()..color = markerColor);
     }
   }
 

@@ -70,7 +70,7 @@ The scene-specific rules in Section 5 override this default rhythm. Queenstown s
 
 - Use the existing Jump control's position as the new **Interact** control in 5-3, respecting the current control layout and handedness preferences.
 - Remove the separate Board, Disembark, Take a moment, and Continue walking button widgets. Contextual actions may use the single Interact control and a short contextual hint; they must not create extra action buttons.
-- Restore the established gold interaction markers at fixed authored world positions. They must not follow the protagonist’s head. Te Paki must show the empty sandboard with its boarding marker before interaction.
+- Keep interaction markers at fixed authored world positions, choosing a contrasting dot colour for each scene and a light/dark outline so they remain visible against its painted background. They must not follow the protagonist’s head. Te Paki must show the empty sandboard with its boarding marker before interaction.
 - Interact starts a nearby scenic action, boards an available vehicle, performs the explicitly required end-of-ride dismount, or puts down a carried board, according to the current scene state.
 - Disable player jumping at the gameplay-input boundary, including touch, keyboard, and any other supported control path. Removing the visible Jump label alone is insufficient.
 - Keep left/right walking where that scene allows walking. Automatic sequences own character motion while they are running.
@@ -112,6 +112,8 @@ The current walking is too stiff, and some frames show feet facing left while th
 - Test animation at actual in-game size and speed, including starting, stopping, and permitted leftward walking. Review the cycle in motion as well as on a contact sheet.
 - The exact number of new frames and playback rate are not specified by the user. Select them through a representative animation test before producing the full wardrobe set.
 
+**Walking cadence refinement:** Trial slower frame changes across all walking outfits while preserving the protagonist’s ordinary movement speed. This is an animation pacing adjustment, not a longer or slower walking route.
+
 ### 3.2 Identity and reference requirements
 
 Use the [approved wardrobe references](../art/nz-scenic-journey/p1/SELECTION.md) and [Chapter 5 visual baseline](../art/nz-scenic-journey/p1/STYLE_BIBLE.md), subject to the newer control and scene requirements in this specification.
@@ -150,7 +152,7 @@ Use the [approved wardrobe references](../art/nz-scenic-journey/p1/SELECTION.md)
 **Required composition and movement:**
 
 1. Lower the walkway so that its **lower edge meets the bottom edge of the screen**. Keep the protagonist supported by its upper walking surface.
-2. Place the bottoms of foreground plants against the bottom of the screen as well. Avoid plants appearing to float above an empty lower strip.
+2. Place the bottoms of foreground plants against the bottom of the screen as well. Keep these foreground plants fixed while the protagonist walks; preserve the existing subtle background movement and the kiwi movement. Avoid plants appearing to float above an empty lower strip.
 3. Use the resulting space to show more of the forest background and the scale of the trees.
 4. Rework background scale and camera travel so the intended composition is visible and walking produces perceptible visual progression.
 5. Make the walkway read as one continuous path. Align its perspective, plank thickness, upper surface, and edges across any joins; visible offsets between repeated pieces are unacceptable.
@@ -173,7 +175,7 @@ Use the [approved wardrobe references](../art/nz-scenic-journey/p1/SELECTION.md)
 4. Make that lowering happen much sooner along the shortened route.
 5. Continue lowering the foreground sand until it no longer conceals the intended background composition at the endpoint. Stopping halfway down the background does not satisfy the reveal.
 6. Keep a credible supported sandboarding route while the visual obstruction recedes. Do not make the player appear unsupported when the foreground drops away.
-7. At the end of the sandboarding route, the player presses the new **Interact** button to leave the sandboard. This is the authored end-of-ride action, not an early performance-cancel option.
+7. Keep the empty sandboard at the same scale and orientation as the board in occupied riding poses, before boarding and after dismounting. At the end of the sandboarding route, the player presses the new **Interact** button to leave the sandboard. This is the authored end-of-ride action, not an early performance-cancel option.
 8. After dismounting, reach the next transition promptly without another long walking corridor.
 
 **Flow:** Short approach → Interact to board → sandboarding with an accelerated foreground reveal → endpoint with the full intended background visible → Interact to dismount → prompt sand-dust transition to Abel Tasman.
@@ -273,6 +275,8 @@ The user has not requested that Te Paki become an automatic cinematic. Retain it
 7. At the church trigger point, the Church of the Good Shepherd must be positioned in the **middle of the path and screen**. The player must press the shared **Interact** button to start the **background aurora animation**; arrival alone must not start it. Pull the camera back to reveal a broader composition while keeping the church recognisable.
 8. Once the aurora finishes naturally, **restore ordinary walking**. The player walks to the **far-right edge of the path/screen**, which is the scene endpoint and starts the transition to Auckland. There is no exit-interaction button and no automatic transition immediately after the aurora.
 
+**Surface-contact refinement:** Lower the telescope feet and church foundation slightly into the gravel. Preserve the rock texture’s original proportions and detail with small repeated, aligned sections; never squeeze the complete texture into a wide shallow strip. Retain both the telescope/meteor and church/aurora sequences.
+
 **Flow:** Lower rocky path → telescope/meteor interaction → brief walk → centrally framed church → Interact → wider camera/aurora → walking resumes → far-right endpoint → transition.
 
 Latest user clarification: preserve the already-produced telescope and painted meteor sequence. The church is a second, explicit Interact trigger, and its completed aurora releases movement for the final departure walk. These requirements supersede the earlier automatic church-arrival or post-aurora departure options.
@@ -312,7 +316,7 @@ Latest user clarification: preserve the already-produced telescope and painted m
 1. Remove the astronomical telescope and the bench from this scene, including their existing interaction hotspots. Do not leave invisible triggers or obsolete prompts at those positions.
 2. Keep the observation-deck setting and the approved formal protagonist outfit. After a short walk, the player reaches **the centre of the scene**.
 3. Place **one interaction location at the centre**. Pressing the shared Interact button begins the authored viewing sequence; merely walking past must not silently start it.
-4. Move the camera **outside the window**, shifting the focus from the interior and protagonist to the exterior night landscape. Make this a coherent camera transition from the existing view.
+4. Move the camera **outside the window**, shifting the focus from the interior and protagonist to the exterior night landscape. The protagonist must disappear on the same frame that the exterior view begins to appear, establishing first-person perspective throughout the crossfade; do not wait for the exterior to become fully opaque. Make this a coherent camera transition from the existing view.
 5. Create a dedicated exterior night-view composition that matches the scenery visible through `view-tower-v1.png`: the same city, harbour, distant landforms, landmark relationships, night lighting, colours, and gouache treatment. It must feel like looking out through that window, not switching to an unrelated city panorama. The outside shot should show the landscape without the interior window frame obstructing it.
 6. Begin outside with **a partial/local view** of that night landscape.
 7. **Pan the camera to the right** across the night view. The scene artwork must support that travel without exposed edges, abrupt jumps, inconsistent landmarks, or a visibly stretched backdrop.

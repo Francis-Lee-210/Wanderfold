@@ -125,6 +125,8 @@ void main() {
           }
         }
         if (i == 9) {
+          c.run.momentSeconds = .15;
+          await shot('tower-first-person-start');
           c.run.momentSeconds = 10;
           await shot('tower-full-panorama');
         }
