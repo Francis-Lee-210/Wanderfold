@@ -54,6 +54,9 @@ class OfficialLevel {
 
 /// Curated metadata surrounds ordinary editor documents; it adds no world rules.
 class CampaignLibrary {
+  /// Explicit removals, unlike a stage temporarily absent from this build.
+  static const retiredStageIds = {'colour-garden', 'three-bearings'};
+
   CampaignLibrary({
     required Map<int, String> chapters,
     required Iterable<OfficialLevel> levels,

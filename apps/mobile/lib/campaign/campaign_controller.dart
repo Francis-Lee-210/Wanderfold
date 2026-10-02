@@ -57,6 +57,12 @@ class CampaignController extends ChangeNotifier {
         resumeWarnings[id] = 'The saved checkpoint is unavailable. Start this stage again; completed stages are kept.';
       }
       for (final entry in progress.resumes.entries.toList()) {
+        // Another local content branch may own this checkpoint. Keep it on
+        // disk without making it playable or silently erasing its progress.
+        if (!library!.levels.any((level) => level.id == entry.key) &&
+            !CampaignLibrary.retiredStageIds.contains(entry.key)) {
+          continue;
+        }
         try {
           final level = library!.byId(entry.key);
           if (level.scenic case final stage?) {
