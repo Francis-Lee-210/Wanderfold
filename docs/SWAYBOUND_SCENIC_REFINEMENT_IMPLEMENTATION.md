@@ -109,3 +109,31 @@ Waipoua’s foreground ferns now keep fixed screen positions while the existing 
 Focused validation: 28 scenic tests passed; analysis reported no issues. The new rendering regression first proves that the normal tower view contains the actor, then confirms that changing actor geometry cannot affect even the first exterior frame. Phone- and tablet-sized visual renders were inspected for ground contact, texture proportions, sandboard size and marker contrast. Transition rendering/timing and the orchard NPC block were compared with the previous commit and are unchanged.
 
 Second-polish delivery: runtime commit `c66cc3a`; 980 full-suite tests passed with one existing Web-only skip, 28 focused scenic tests passed, analysis and signed integrated iOS build/signature checks passed. The paired iPhone installation and new process launch were confirmed. Both campaign save slots were byte-identical before and after this delivery. See [the scoped screenshots and verification record](evidence/2026-10-02-scenic-presentation-polish/README.md). Transition implementation and orchard NPC changes remain deferred exactly as requested.
+## Widescreen transition and steam visibility refinement — 2026-10-02
+
+The user approved the previously discussion-only transition proposal. All ten
+original atlases are retained, with forty precise source crops independently
+outpainted at the left/right edges. The runtime uses separate approximately
+2.17:1 frames decoded at 1024 pixels each. Two outpaint candidates with obvious
+rectangular joins were replaced before acceptance. Final prompts and reproducible
+crop provenance are part of the production pack, with a comparison gallery.
+
+Transitions now last approximately 4.8 seconds: 1.1 cover, 2.6 full-screen
+four-frame display, and 1.1 reveal. Every frame has a complete hold. Delayed
+loading retains the last opaque frame, and all phases freeze on pause. Other
+viewport ratios keep the full undistorted painting over a soft painted surround.
+Rotorua uses stronger painted steam, keeps the dense opening, and clears it
+gradually during the established nine-second interaction. Its camera emphasis,
+late pose, bench and repeatable hotspot remain. Orchard NPC walking remains
+explicitly deferred.
+
+A separate English `art/easter-eggs/README.md` helps teammates provide their
+own character details and write prompts. It shares the chapter's gouache
+medium without imposing the main traveller's identity. No cameo asset or
+gameplay placement is invented or integrated.
+
+Focused integration checks passed: 33 scenic tests, static analysis, and the
+exporter's 107-master/319-sprite verification. The continuous normal-input
+journey reaches all eleven scenes and completes exactly once. Peak decoded
+images remain within the existing 48 MiB per-scene budget. See the
+[verification record](evidence/2026-10-02-scenic-widescreen/README.md).

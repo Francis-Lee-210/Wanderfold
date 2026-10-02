@@ -214,6 +214,12 @@ The user has not requested that Te Paki become an automatic cinematic. Retain it
 
 **Preserved performance:** Retain Rotorua’s original nine-second steam-clearing reveal, its gentle camera emphasis, and the protagonist’s late viewing/waving pose. Reducing the hotspot count and replacing the path do not authorize removing or shortening this established interaction.
 
+**Latest visibility correction:** Steam must be plainly visible before and during
+the opening of the interaction. Use layered painted billows with a clear
+dense-to-clear change, then reveal the colourful pools gradually. Preserve the
+nine-second duration, one repeatable hotspot, camera emphasis, bench and late
+traveller pose. This is a visibility correction, not a replacement interaction.
+
 ### 5.5 Napier · A paper city at dusk
 
 **Reference:** [view-napier-v1.png](../art/nz-scenic-journey/production/masters/view-napier-v1.png).
@@ -360,7 +366,31 @@ Latest user clarification: preserve the already-produced telescope and painted m
 
 Replace the procedural particle curtains, repeated kiwi cutouts, synthetic foam and coloured rectangles with generated gouache animation keyframes. The wave cover and cream-foam-to-steam reveal must closely follow the approved `SC-T01-W` concept (`art/nz-scenic-journey/p1/images/sc-t01-w-wave-to-steam-v1.png`). Match its broad turquoise/cream curls, pale mint mist and picture-book brushwork in both phases. Other transitions retain their respective forest/kiwi, sand, geothermal steam, Napier paper/confetti, lake mist, waterfall, starry sky, city light and orchard leaf themes in the same style.
 
-Each transition uses authored frames for covering, full opaque cover, material evolution and reveal. A simple moving clip boundary may reveal those paintings, but visible transition content must come from the generated frames. Fully cover the outgoing scene while loading; retain that transition’s atlas after committing the incoming scene so the reveal continues coherently. Pause/background interruption must preserve the same timing and transactional scene commit. Nearby walking kiwi inside Waipoua remain ordinary scene details and are not removed by this transition replacement.
+Each transition uses authored frames for covering, full opaque cover, material evolution and reveal. A simple moving clip boundary may reveal those paintings, but visible transition content must come from the generated frames. Fully cover the outgoing scene while loading; retain that transition’s frames after committing the incoming scene so the reveal continues coherently. Pause/background interruption must preserve the same timing and transactional scene commit. Nearby walking kiwi inside Waipoua remain ordinary scene details and are not removed by this transition replacement.
+
+**Approved widescreen refinement:** Preserve the current approved paintings;
+do not redesign or redraw the transition set. Precisely separate the four
+approximately 836 × 470 source cells without neighbouring-cell bleed. Outpaint
+only their left and right edges, keeping each original composition centred,
+to produce independent frames around 2.17:1 for the 874 × 402 phone test
+viewport. Check every result against its source for composition, palette,
+brushwork, object count and invisible outpaint joins. Retain the original
+atlases and concepts. Save the final per-frame PNGs, exact prompts and source
+crop provenance in the production artwork pack.
+
+Decode each independent frame at sufficient resolution rather than shrinking
+the entire four-cell atlas to 1024 pixels first. Preserve image proportions and
+the complete composition; do not stretch a 16:9 cell across the phone. At other
+viewport ratios, keep the complete painting uniformly scaled with a painted
+surround if needed. The loading curtain must still cover the entire viewport.
+
+Target **approximately 4.8 seconds** per transition: **1.1 seconds to cover**,
+**2.6 seconds to show the four frames**, and **1.1 seconds to reveal** the next
+scene. Each frame, including the first and last, gets a full-screen hold;
+crossfades occur between those holds. A late decode extends the last opaque
+hold safely instead of skipping frames, looping the sequence or revealing
+unloaded artwork. Pause freezes all phases. Incoming art must retain the
+outgoing transition's independent frame set through the reveal.
 
 ## 6. Production deliverables
 

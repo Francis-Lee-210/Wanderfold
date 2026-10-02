@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/gameplay/scenic/scenic_controller.dart';
 import 'package:journalocracy_mobile/gameplay/scenic/scenic_run.dart';
 import 'package:journalocracy_mobile/gameplay/scenic/scenic_scene.dart';
+import 'package:journalocracy_mobile/gameplay/scenic/scenic_transition.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/gouache_assets.dart';
 import 'package:journalocracy_mobile/levels/scenic_stage.dart';
 
@@ -64,12 +65,22 @@ void main() {
         c.coverSeconds = .6;
         await shot('${c.run.section.zone}-closing');
         c.cover = ScenicCover.holding;
-        c.coverSeconds = .65;
-        await shot('${c.run.section.zone}-covered');
+        for (final beat in [.1, .8, 1.5, 2.4]) {
+          c.coverSeconds = beat;
+          await shot('${c.run.section.zone}-covered-$beat');
+        }
         c.cover = ScenicCover.none;
         if (i > 0) {
           final outgoing = stage.sections[i - 1].transition;
-          expect(c.assets!.images, contains('transition-$outgoing'));
+          expect(
+            c.assets!.images.keys,
+            containsAll(ScenicTransition.artIds(outgoing)),
+          );
+          for (final id in ScenicTransition.artIds(outgoing)) {
+            final image = c.assets!.images[id]!;
+            expect(image.width, 1024);
+            expect(image.width / image.height, inInclusiveRange(2.15, 2.19));
+          }
           c.transitionKind = outgoing;
           c.cover = ScenicCover.opening;
           c.coverSeconds = .45;

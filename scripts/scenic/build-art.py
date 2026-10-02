@@ -1,6 +1,7 @@
 """Measure atlas alpha and export original PNG bytes; never repaint pixels."""
 from pathlib import Path
 import hashlib
+import io
 import json
 import sys
 from PIL import Image
@@ -30,6 +31,14 @@ for row in sources:
     assert digest(master) == row["sha256"], asset
     for ref, expected in row["references"].items():
         assert digest(ROOT / ref) == expected, ref
+    if crop := row.get("referenceCrop"):
+        # Reproduce the exact approved quadrant used as an outpainting input.
+        # Cropping only; never synthesize or repaint any production pixels.
+        x, y, w, h = crop["rect"]
+        with Image.open(ROOT / crop["path"]) as original:
+            buffer = io.BytesIO()
+            original.crop((x, y, x+w, y+h)).save(buffer, format="PNG")
+        assert hashlib.sha256(buffer.getvalue()).hexdigest() == crop["sha256"], asset
     assert digest(PACK / row["prompt"]) == row["promptSha256"], asset
     im = Image.open(master)
     im.load()
@@ -37,8 +46,11 @@ for row in sources:
         assert im.mode == "RGBA" and im.getchannel("A").getextrema()[0] == 0, asset
     files[asset] = dict(file=row["file"], width=im.width, height=im.height, sha256=row["sha256"])
     if asset.startswith("transition-"):
-        assert row["grid"] == [2, 2] and not row["transparent_background"], asset
+        assert row["grid"] in ([2, 2], [1, 1]) and not row["transparent_background"], asset
         assert im.mode == "RGB" or im.getchannel("A").getextrema() == (255, 255), asset
+        if row["grid"] == [1, 1]:
+            assert 2.15 <= im.width / im.height <= 2.19, asset
+            assert im.width >= 1024 and row.get("referenceCrop"), asset
     cols, rows = row["grid"]
     cells = row.get("cells", [
         [i % cols * im.width // cols, i // cols * im.height // rows, im.width // cols, im.height // rows]
@@ -55,6 +67,7 @@ for row in sources:
         bounds.append(ink)
     names = row.get("names", [asset] if cols * rows == 1 else [f"{asset}-{i}" for i in range(len(cells))])
     for i, (name, cell, ink) in enumerate(zip(names, cells, bounds)):
+        assert name not in sprites, f"Duplicate sprite: {name}"
         x, y, w, h = cell
         if asset in ["nature", "town"] or row.get("cropInk", False):
             sprites[name] = dict(asset=asset, rect=[x+ink[0], y+ink[1], ink[2]-ink[0], ink[3]-ink[1]])
@@ -94,4 +107,31 @@ text = json.dumps(manifest, indent=2) + "\n"
 output(PACK / "manifest.json", text)
 output(TARGET / "manifest.json", text)
 output(PACK / "measurements.json", json.dumps(measurements, indent=2) + "\n")
+
+themes = ["kiwi", "sand", "wave", "steam", "confetti", "mist", "waterfall", "stars", "light", "leaves"]
+gallery = ['''<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scenic widescreen transition comparisons</title>
+<style>
+body{margin:0 auto;padding:32px;max-width:1280px;background:#f6f0e4;color:#263b3e;font:16px/1.5 system-ui}
+a{color:#176773}nav{display:flex;flex-wrap:wrap;gap:18px}section{padding:28px 0;border-bottom:1px solid #c9c0ac}
+.comparison{display:grid;grid-template-columns:1fr 1.6fr;gap:24px}.frames{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+figure{margin:0}img{width:100%;height:auto;display:block}figcaption{padding:6px 0}p{max-width:850px}
+@media(max-width:760px){.comparison,.frames{grid-template-columns:1fr}body{padding:18px}}
+</style><h1>The same paintings, room to breathe</h1>
+<p>The approved four-cell atlases are preserved on the left. Each original cell was precisely cropped and supplied to the built-in image generator for left/right outpainting. The four independent derivatives appear on the right, at their actual proportions. Click any image for the full-resolution PNG.</p>
+<p>Runtime: approximately 1.1 seconds cover, 2.6 seconds of four complete holds and short crossfades, then 1.1 seconds reveal. All four frames load independently at 1024 pixels wide. This is an art comparison gallery, not a recording of game playback.</p><nav>''']
+gallery += [f'<a href="#{theme}">{theme.title()}</a>' for theme in themes]
+gallery.append('</nav>')
+for theme in themes:
+    original = f'masters/transition-{theme}-v1.png'
+    gallery.append(f'<section id="{theme}"><h2>{theme.title()}</h2><div class="comparison"><figure><a href="{original}"><img loading="lazy" src="{original}" alt="Original {theme} atlas"></a><figcaption>Original atlas — unchanged</figcaption></figure><div class="frames">')
+    for i in range(4):
+        row = files.get(f'transition-{theme}-frame-{i}')
+        assert row is not None, f'Missing widescreen frame: {theme}-{i}'
+        path = 'masters/' + row['file']
+        gallery.append(f'<figure><a href="{path}"><img loading="lazy" src="{path}" alt="{theme} widescreen frame {i+1}"></a><figcaption>Frame {i+1} · {row["width"]} × {row["height"]}</figcaption></figure>')
+    gallery.append('</div></div></section>')
+gallery.append('</html>\n')
+output(PACK / 'widescreen.html', '\n'.join(gallery))
 print(f"Verified {len(files)} unchanged masters, {len(sprites)} sprites, prompts, references and transparent atlases.")

@@ -144,7 +144,7 @@ void main() {
     expect(c.transitioning, true);
     await Future<void>.delayed(Duration.zero);
     expect(motion.stops, greaterThanOrEqualTo(2));
-    for (var i = 0; i < 350; i++) {
+    for (var i = 0; i < 600; i++) {
       c.step(PlayerInputFrame.idle);
     }
     expect(c.run.section.zone, 'tekapo');

@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
@@ -7,6 +8,7 @@ import '../glowworm/gouache_terrain.dart';
 import 'scenic_controller.dart';
 import 'scenic_fireworks.dart';
 import 'scenic_run.dart';
+import 'scenic_transition.dart';
 
 /// Layered gouache composition. Landmark plates are never tiled; foreground
 /// modules, actors, water, weather and the loading curtain move independently.
@@ -304,7 +306,7 @@ class ScenicScene extends CustomPainter {
     }
     if (zone == 'geothermal') {
       prop(c, 'bench', sx(r.momentX(0)) + 65, base, 82);
-      _steam(c, w, h, progress * 300, (_) => base);
+      _steam(c, w, h, progress * 300);
     }
     if (zone == 'forest') {
       final growth = r.activeMoment != null && !r.approachingMoment
@@ -504,26 +506,51 @@ class ScenicScene extends CustomPainter {
     }
   }
 
-  void _steam(
-    Canvas c,
-    double w,
-    double h,
-    double camera,
-    double Function(double) floor,
-  ) {
-    final clearing = r.cinematic
-        ? r.momentSeconds / r.momentDuration
+  void _steam(Canvas c, double w, double h, double camera) {
+    final performing = r.cinematic && !r.approachingMoment;
+    final clearing = performing
+        ? ((r.momentSeconds - 1.8) / 6.4).clamp(0.0, 1.0)
         : (r.momentBits > 0 ? 1.0 : 0.0);
-    for (var i = 0; i < 18; i++) {
-      final xx = ((i * 211 - camera * .25 + time * 12) % (w + 300)) - 150;
-      final yy = h * .45 + 70 * math.sin(i * 2.1 + time * .35);
-      c.drawOval(
-        Rect.fromCenter(center: Offset(xx, yy), width: 210, height: 70),
-        Paint()
-          ..color = const Color(0xfff2ead4)
-              .withValues(alpha: .13 * (1 - clearing.clamp(0.0, .9))),
-      );
-    }
+    final eased = clearing * clearing * (3 - 2 * clearing);
+    final breath = performing
+        ? .12 * math.sin(math.pi * (r.momentSeconds / 1.8).clamp(0.0, 1.0))
+        : 0.0;
+    final density = .045 + (.58 + breath) * (1 - eased);
+    final bounds = Rect.fromLTWH(0, 0, w, h);
+    // Reuse the approved painted steam, with a broad soft mask. Strong visible
+    // billows linger before clearing; the original nine-second reveal remains.
+    c.saveLayer(
+      bounds,
+      Paint()..color = Colors.white.withValues(alpha: density),
+    );
+    final source = art.source('transition-steam-0');
+    sprite(
+      c,
+      'transition-steam-0',
+      Rect.fromLTWH(
+        -60 + 22 * math.sin(time * .24),
+        h * .05 - 12 * math.sin(time * .19),
+        w + 120,
+        (w + 120) * source.height / source.width,
+      ),
+    );
+    c.drawRect(
+      bounds,
+      Paint()
+        ..blendMode = BlendMode.dstIn
+        ..shader = const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Colors.transparent,
+            Colors.white,
+            Colors.white,
+            Colors.transparent,
+          ],
+          stops: [0, .24, .60, .92],
+        ).createShader(bounds),
+    );
+    c.restore();
     for (var i = 0; i < 7; i++) {
       final xx = (i * 217 - camera * .45) % (w + 120);
       final bob = math.sin(time * 2 + i);
@@ -544,10 +571,11 @@ class ScenicScene extends CustomPainter {
     final p = controller.coverProgress;
     final opening = state == ScenicCover.opening;
     final phase = switch (state) {
-      ScenicCover.closing => p,
-      ScenicCover.holding =>
-        1 + (controller.coverSeconds / .65).clamp(0.0, 1.0),
-      ScenicCover.opening => 3 - p,
+      ScenicCover.closing => 0.0,
+      ScenicCover.holding => ScenicTransition.displayPhase(
+        controller.coverSeconds,
+      ),
+      ScenicCover.opening => 3.0,
       ScenicCover.none => 0.0,
     };
     c.save();
@@ -555,7 +583,7 @@ class ScenicScene extends CustomPainter {
       final edge = size.width * (opening ? 1 - p : p);
       final bend = reducedMotion ? 0.0 : 36 * math.sin(math.pi * p);
       // Only the clipping boundary is geometric; all visible pigment, birds,
-      // foam and motion keyframes belong to the generated full-frame atlas.
+      // foam and motion keyframes belong to the independent painted images.
       final clip = Path()
         ..moveTo(opening ? size.width : 0, 0)
         ..lineTo(edge, 0)
@@ -573,15 +601,47 @@ class ScenicScene extends CustomPainter {
     }
     final frame = phase.floor().clamp(0, 3);
     final name = 'transition-${controller.transitionKind}';
-    sprite(c, '$name-$frame', Offset.zero & size);
+    _curtainFrame(c, '$name-$frame', size);
     if (frame < 3) {
+      _curtainFrame(c, '$name-${frame + 1}', size, opacity: phase - frame);
+    }
+    c.restore();
+  }
+
+  void _curtainFrame(Canvas c, String name, Size size, {double opacity = 1}) {
+    if (opacity <= 0) return;
+    final source = art.source(name).size;
+    final fit = applyBoxFit(BoxFit.contain, source, size);
+    final target = Alignment.center.inscribe(
+      fit.destination,
+      Offset.zero & size,
+    );
+    c.saveLayer(
+      Offset.zero & size,
+      Paint()..color = Colors.white.withValues(alpha: opacity),
+    );
+    // Phone frames nearly fill the viewport. Other ratios retain the complete
+    // undistorted painting, with a soft painted surround instead of black bars.
+    final surround = applyBoxFit(BoxFit.cover, source, size);
+    final scale = surround.destination.width / surround.source.width;
+    final backdrop = Alignment.center.inscribe(
+      source * scale,
+      Offset.zero & size,
+    );
+    sprite(c, name, backdrop);
+    if ((size.aspectRatio - source.aspectRatio).abs() > .03) {
+      c.saveLayer(
+        Offset.zero & size,
+        Paint()..imageFilter = ui.ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+      );
       sprite(
         c,
-        '$name-${frame + 1}',
-        Offset.zero & size,
-        opacity: phase - frame,
+        name,
+        Alignment.center.inscribe(source * (scale * 1.1), Offset.zero & size),
       );
+      c.restore();
     }
+    sprite(c, name, target);
     c.restore();
   }
 

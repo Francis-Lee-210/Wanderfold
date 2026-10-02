@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:crypto/crypto.dart';
 
 import '../gameplay/scenic/scenic_fireworks.dart';
+import '../gameplay/scenic/scenic_transition.dart';
 import 'component_catalogue.dart';
 import 'level_document_v2.dart';
 import 'level_json.dart';
@@ -36,14 +37,14 @@ class ScenicSection {
     'hero-${zone == 'orchard' ? 'forest' : zone}',
     'walk-${zone == 'orchard' ? 'forest' : zone}',
     zone == 'street' ? 'view-street-calm' : 'view-$zone',
-    'nature',
-    'town',
-    'terrain',
-    'paths',
+    // Auckland's whole-scene plates already include its platform and crowd.
+    // Avoid decoding unused prop atlases beside the high-resolution curtains.
+    if (zone != 'street') ...{'nature', 'town', 'terrain', 'paths'},
     if (zone == 'tower') 'view-tower-outside',
     if (zone == 'street') ...ScenicFireworks.artIds,
-    'transition-$transition',
-    if (incomingTransition != null) 'transition-$incomingTransition',
+    ...ScenicTransition.artIds(transition),
+    if (incomingTransition != null)
+      ...ScenicTransition.artIds(incomingTransition!),
     if (zone == 'tekapo') ...{'sky-meteor', 'sky-aurora'},
     if (zone == 'napier') 'napier-performance',
     if (zone == 'queenstown') 'lookout-queenstown',

@@ -1,0 +1,64 @@
+# Scenic widescreen transitions and visible geothermal steam
+
+Date: 2026-10-02 (Pacific/Auckland). Issue #91.
+
+The approved transition paintings are preserved in their original ten atlases.
+Forty precise source crops were independently outpainted at the sides using the
+built-in image generator. Selected outputs are 1846–1847 × 851–852 pixels,
+approximately 2.17:1. All original atlases are byte-identical to the previous
+commit. Two candidate frames with visible rectangular joins were rejected and
+replaced before final verification.
+
+[The artwork comparison gallery](../../../art/nz-scenic-journey/production/widescreen.html)
+shows all originals and selected derivatives. Exact prompts, reference hashes
+and reproducible crop rectangles/hashes are registered in the production pack.
+Generative edits preserve the reviewed composition and paint treatment; this
+does not assert pixel identity between the original crop and its derivative.
+
+| Change | Rendered evidence |
+| --- | --- |
+| Rotorua has stronger painted billows and a clear nine-second dense-to-clear reveal | [Steam at interaction start](rotorua-steam.png), [revealed lake](rotorua-revealed.png) |
+| Independent frames retain the full wide composition and load at 1024 pixels each | [First complete wave hold](wave-first.png), [last complete wave hold](wave-last.png) |
+| Every scene remains traversable using normal input, including all ten transitions | [Complete 168.875-second recording](continuous-route.mp4), completion exactly once; [decoded-image measurements](metrics.json) |
+
+The curtain now uses approximately 1.1 seconds to cover, 2.6 seconds to display
+four paintings, and 1.1 seconds to reveal. Each painting gets a 0.425-second
+full hold, with three 0.3-second crossfades between them. First/last paintings
+also remain stable during covering/revealing. A delayed decode extends the
+last opaque hold; pause freezes covering, holding and revealing separately.
+
+The production painter is exercised at 874 × 402 and 1194 × 834. Uniform fitting
+preserves the complete painting; at other aspect ratios a soft painted surround
+fills the viewport. Actor/collision rules, level identity, progression, and the
+deferred orchard NPC treatment are unchanged. No Easter egg character is added
+to gameplay; its separate [teammate prompt guide](../../../art/easter-eggs/README.md)
+is a preparation document.
+
+## Focused verification
+
+Executed from the repository root:
+
+```bash
+python3 scripts/scenic/build-art.py
+python3 scripts/scenic/build-art.py --check
+/Users/rione1/flutter/bin/dart format apps/mobile/lib/gameplay/scenic/scenic_controller.dart apps/mobile/lib/gameplay/scenic/scenic_scene.dart apps/mobile/lib/gameplay/scenic/scenic_transition.dart apps/mobile/lib/levels/scenic_stage.dart apps/mobile/test/scenic/scenic_controller_test.dart apps/mobile/test/scenic/scenic_visual_test.dart apps/mobile/test/scenic/scenic_media_test.dart
+SCENIC_CAPTURE_DIR="$PWD/.tmp/issue-91/wide-transitions/visual-final" SCENIC_STORY_FRAMES="$PWD/.tmp/issue-91/wide-transitions/story" SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/scenic
+SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze --no-pub
+git diff --check
+```
+
+Results: 107 exported masters and 319 sprites verified; **33 scenic tests passed**;
+analysis reported no issues. The initial focused run found an old test that
+waited only 350 ticks for Milford's transition. Its wait now accommodates the
+approved 4.8-second presentation; rightward-only rowing and capture-stop
+assertions are preserved and pass.
+
+The continuous route records 1,351 frames at 8 fps (168.875 seconds), visits all
+eleven scenes, and completes once. Peak per-scene decoded-image storage is
+45,350,912 bytes (43.25 MiB, Abel Tasman), below the existing 48 MiB budget.
+Auckland avoids decoding four unused prop atlases beside its painted show.
+These are desktop decoded-image measurements, not total iPhone process memory
+or GPU/frame-time profiling. Rowing in this recording uses the explicit author
+fallback; it is not physical-device sensor evidence.
+
+The full mobile suite also passed: **985 tests passed, one existing Web-only skip**, using `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub`. Device-delivery results follow after the signed build and installation step.

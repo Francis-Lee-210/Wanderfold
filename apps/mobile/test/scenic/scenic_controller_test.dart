@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/gameplay/scenic/scenic_controller.dart';
+import 'package:journalocracy_mobile/gameplay/scenic/scenic_transition.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/gouache_assets.dart';
 import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
 import 'package:journalocracy_mobile/gameplay/world/level_checkpoint.dart';
@@ -75,7 +76,7 @@ void main() {
       expect(c.cover, ScenicCover.opening);
       await c.persist();
       expect(saved.last.section, 1);
-      ticks(c, 120);
+      ticks(c, 144);
       expect(c.cover, ScenicCover.none);
       expect(c.run.world.player.velocityX, 0);
     },
@@ -109,10 +110,87 @@ void main() {
       expect(c.run.paused, true);
       expect(c.error, isNull);
       await c.resume();
-      ticks(c, 300);
+      ticks(c, 600);
       expect(c.run.sectionIndex, 1);
     },
   );
+  test(
+    'ready artwork still receives the complete 4.8 second painted transition',
+    () async {
+      final c = ScenicController(
+        stage: stage,
+        audio: AudioProbe(),
+        loadArt: (_) => emptyArt(),
+        saveCheckpoint: (_) async => true,
+        onCompleted: (_) =>
+            fail('An intermediate transition cannot complete the journey'),
+      );
+      addTearDown(c.close);
+      await c.initialize();
+      await c.resume();
+      reachExit(c);
+      await Future<void>.delayed(Duration.zero);
+      expect(c.busy, false);
+      ticks(c, 120);
+      expect(c.cover, ScenicCover.closing);
+      expect(c.run.sectionIndex, 0);
+      ticks(c, 312);
+      expect(c.cover, ScenicCover.holding);
+      expect(c.run.sectionIndex, 0);
+      ticks(c, 24);
+      expect(c.cover, ScenicCover.opening);
+      expect(c.run.sectionIndex, 1);
+      ticks(c, 108);
+      expect(c.cover, ScenicCover.opening);
+      ticks(c, 16);
+      expect(c.cover, ScenicCover.none);
+      expect(c.run.sectionIndex, 1);
+      expect(c.run.world.player.velocityX, 0);
+    },
+  );
+  test('all four paintings have complete holds; delayed decode holds the last frame', () {
+    for (final beat in <double, int>{.1: 0, .8: 1, 1.5: 2, 2.4: 3}.entries) {
+      expect(ScenicTransition.displayPhase(beat.key), beat.value);
+      expect(ScenicTransition.displayPhase(beat.key + .2), beat.value);
+    }
+    var previous = 0.0;
+    for (var tick = 0; tick <= 312; tick++) {
+      final phase = ScenicTransition.displayPhase(tick / 120);
+      expect(phase, inInclusiveRange(previous, 3));
+      previous = phase;
+    }
+    expect(ScenicTransition.displayPhase(60), 3);
+  });
+  for (final cover in [
+    ScenicCover.closing,
+    ScenicCover.holding,
+    ScenicCover.opening,
+  ]) {
+    test('pause freezes and resumes the $cover transition beat', () async {
+      final c = ScenicController(
+        stage: stage,
+        audio: AudioProbe(),
+        loadArt: (_) => emptyArt(),
+        saveCheckpoint: (_) async => true,
+        onCompleted: (_) {},
+      );
+      addTearDown(c.close);
+      await c.initialize();
+      await c.resume();
+      c.cover = cover;
+      c.coverSeconds = .25;
+      final progress = c.coverProgress;
+      await c.pause();
+      ticks(c, 600);
+      expect(c.cover, cover);
+      expect(c.coverSeconds, .25);
+      expect(c.coverProgress, progress);
+      await c.resume();
+      ticks(c, 1);
+      expect(c.cover, cover);
+      expect(c.coverSeconds, greaterThan(.25));
+    });
+  }
   test(
     'save failure is explicit, retry succeeds and writes remain serialized',
     () async {

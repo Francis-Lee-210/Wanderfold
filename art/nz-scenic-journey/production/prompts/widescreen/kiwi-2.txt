@@ -1,0 +1,6 @@
+Use case: precise-object-edit.
+Asset type: one independent ultrawide game transition frame, kiwi sequence frame 3 of 4.
+Input image: EDIT TARGET, a precisely cropped approved gouache painting. OUTPAINT ONLY.
+Primary request: expand ONLY the left and right edges to about 2.17:1 (requested output 2048x944). Keep the ENTIRE supplied painting centered at its original proportions, without top or bottom cropping. The original occupies the middle 82 percent of the final width; each new side adds approximately 9 percent.
+Keep the central original composition exactly the same: preserve all birds if present, their poses, locations and number, all branches/curls, brush strokes, colour, lighting and painted texture. Extend existing foliage or sweeping pigment naturally on the two sides. NO extra birds, characters, objects or focal points. Do not advance the animation. Do not redraw or move the original composition.
+Same matte opaque gouache pigment, visible irregular brushwork and paper texture. No smoothing or photorealism. Full bleed opaque artwork, ONE frame, no grid, no captions, no border, no transparency.

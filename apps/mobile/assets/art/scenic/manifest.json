@@ -398,6 +398,246 @@
       "height": 941,
       "sha256": "1731580becdcbc652fb64fbb6559b56124240a83001b5d0b67304ca39def6bd9"
     },
+    "transition-kiwi-frame-0": {
+      "file": "transition-kiwi-wide-0-v1.png",
+      "width": 1847,
+      "height": 852,
+      "sha256": "0a1f34bd5573e0fce52f4a0b618e884d33d89320de154401a54e3050c9c8e0b3"
+    },
+    "transition-kiwi-frame-1": {
+      "file": "transition-kiwi-wide-1-v1.png",
+      "width": 1846,
+      "height": 852,
+      "sha256": "6d663f10283185894393c6e5d9d9c0d63b6442e227c141fce0a0ee2f841daa98"
+    },
+    "transition-kiwi-frame-2": {
+      "file": "transition-kiwi-wide-2-v1.png",
+      "width": 1847,
+      "height": 852,
+      "sha256": "20269dd4ec89c35ace0f5a262d4d228c90d2ed614cc165eb746e8648cd021c3c"
+    },
+    "transition-kiwi-frame-3": {
+      "file": "transition-kiwi-wide-3-v1.png",
+      "width": 1847,
+      "height": 852,
+      "sha256": "715a716b7cc613221428661f51f154752935a43e8fbc73c54c78d92f45fb92fb"
+    },
+    "transition-sand-frame-0": {
+      "file": "transition-sand-wide-0-v1.png",
+      "width": 1847,
+      "height": 852,
+      "sha256": "57d5f2f1131e89a06922089741978f76a2e978320c0273b6544cec7b97a2f731"
+    },
+    "transition-sand-frame-1": {
+      "file": "transition-sand-wide-1-v1.png",
+      "width": 1846,
+      "height": 852,
+      "sha256": "226ea96fa5ba64595e3027660346ce2108a691f831fd1e35b96cd5a0fda91686"
+    },
+    "transition-sand-frame-2": {
+      "file": "transition-sand-wide-2-v1.png",
+      "width": 1847,
+      "height": 852,
+      "sha256": "da0a4aca41c81109aceb2fb3b3c7f8f2dc1a015e2277c2bf9846f825bdc705ab"
+    },
+    "transition-sand-frame-3": {
+      "file": "transition-sand-wide-3-v1.png",
+      "width": 1847,
+      "height": 852,
+      "sha256": "c6ad039deef9e18e304619322633cffcadc6b46d558e7760e6e19e1f928e2ba3"
+    },
+    "transition-wave-frame-0": {
+      "file": "transition-wave-wide-0-v1.png",
+      "width": 1847,
+      "height": 852,
+      "sha256": "d33ecdef775c8f746cc461918ede94df7febd3410ee3e516c627fbdbb4e6bc81"
+    },
+    "transition-wave-frame-1": {
+      "file": "transition-wave-wide-1-v1.png",
+      "width": 1847,
+      "height": 851,
+      "sha256": "cdb93aa171f090ad1e255a73b7c1ae9354d0590fe80f5a63ba8acdf90ae00965"
+    },
+    "transition-wave-frame-2": {
+      "file": "transition-wave-wide-2-v1.png",
+      "width": 1847,
+      "height": 851,
+      "sha256": "709045e991fbe036f3949b1ae49b0883d56b5bed419afa6813efab586f03e2b3"
+    },
+    "transition-wave-frame-3": {
+      "file": "transition-wave-wide-3-v1.png",
+      "width": 1847,
+      "height": 851,
+      "sha256": "0798446b142b7397365ded1110b8657d3e51458e474432bf1925085e170cbcd0"
+    },
+    "transition-steam-frame-0": {
+      "file": "transition-steam-wide-0-v1.png",
+      "width": 1847,
+      "height": 852,
+      "sha256": "26b22a79ca2d7a4320590db2dc0f304cafed31df7abd7ecf962692644a8ab55a"
+    },
+    "transition-steam-frame-1": {
+      "file": "transition-steam-wide-1-v1.png",
+      "width": 1847,
+      "height": 852,
+      "sha256": "b3e3bc83e0f94709d0af70dc750edf276b82bfcfb94efe8f0499bcc6e97ac143"
+    },
+    "transition-steam-frame-2": {
+      "file": "transition-steam-wide-2-v1.png",
+      "width": 1847,
+      "height": 852,
+      "sha256": "fd5e4fc24987be3f66055a6324d4f94f3bec6973a49e93f9b3ceda8c3efb6442"
+    },
+    "transition-steam-frame-3": {
+      "file": "transition-steam-wide-3-v1.png",
+      "width": 1847,
+      "height": 851,
+      "sha256": "2629b8263c0000927748899f6e9ccd8ba84975823640b36e5015ff136086b848"
+    },
+    "transition-confetti-frame-0": {
+      "file": "transition-confetti-wide-0-v1.png",
+      "width": 1847,
+      "height": 852,
+      "sha256": "ec94c19a0f9d96dc27a5cce046c98b79a935ecf0cbeb48abd6631cf631af9e87"
+    },
+    "transition-confetti-frame-1": {
+      "file": "transition-confetti-wide-1-v1.png",
+      "width": 1847,
+      "height": 852,
+      "sha256": "ca154ba24665328a399a3d3382eae13f86d7ea63d1c79b6fce43db66dbf74064"
+    },
+    "transition-confetti-frame-2": {
+      "file": "transition-confetti-wide-2-v1.png",
+      "width": 1847,
+      "height": 851,
+      "sha256": "a12fc31ed27e7fb022c13108ec1fa99142d0fb4e096c6f9d7ecb886ef0ba73f1"
+    },
+    "transition-confetti-frame-3": {
+      "file": "transition-confetti-wide-3-v1.png",
+      "width": 1847,
+      "height": 852,
+      "sha256": "cda7565b5a8349c20eae28e776f39a0a1535ddf08c6df0259db854549e30b439"
+    },
+    "transition-mist-frame-0": {
+      "file": "transition-mist-wide-0-v1.png",
+      "width": 1847,
+      "height": 852,
+      "sha256": "072197b4fb9f40c11bad46afdeaa4f829c259f6555157089a806ee8eab9ca838"
+    },
+    "transition-mist-frame-1": {
+      "file": "transition-mist-wide-1-v1.png",
+      "width": 1847,
+      "height": 851,
+      "sha256": "9da899165f8247c16dc1ff59c6f6af06ac134d852875d058453d9cfdb49d37ac"
+    },
+    "transition-mist-frame-2": {
+      "file": "transition-mist-wide-2-v1.png",
+      "width": 1847,
+      "height": 852,
+      "sha256": "b30c1b18675bc59462a9b1bac6cd51ac4dda67863256caeaf3299d3d5c5f4d59"
+    },
+    "transition-mist-frame-3": {
+      "file": "transition-mist-wide-3-v1.png",
+      "width": 1847,
+      "height": 851,
+      "sha256": "2b4951245959d1637d1154668ad60d38b00e887946b24b66778fa3a5ce0467f7"
+    },
+    "transition-waterfall-frame-0": {
+      "file": "transition-waterfall-wide-0-v1.png",
+      "width": 1847,
+      "height": 851,
+      "sha256": "bc1104aa1769e54bec4eeb0309565c5ae2776fb6e6a7c870931e0975d898c699"
+    },
+    "transition-waterfall-frame-1": {
+      "file": "transition-waterfall-wide-1-v1.png",
+      "width": 1847,
+      "height": 851,
+      "sha256": "6057ac524c5a1571f395d927202c9ca3869de7aaa8564ce5a6489c1cfb7d7aca"
+    },
+    "transition-waterfall-frame-2": {
+      "file": "transition-waterfall-wide-2-v1.png",
+      "width": 1847,
+      "height": 851,
+      "sha256": "e2ea5239f054becef9b1ddd137309e764a7ded54d57e9b1f7bbc79c7d145be51"
+    },
+    "transition-waterfall-frame-3": {
+      "file": "transition-waterfall-wide-3-v1.png",
+      "width": 1847,
+      "height": 852,
+      "sha256": "3da70f87a7952d80e66e81f81f55c7c2aa4580a18b93cfa4b2c15364c20ffb15"
+    },
+    "transition-stars-frame-0": {
+      "file": "transition-stars-wide-0-v1.png",
+      "width": 1847,
+      "height": 852,
+      "sha256": "3cbf46de7b4012e064e281bc3eacbc9ba8fa087bd2ffb350d68f84313320a496"
+    },
+    "transition-stars-frame-1": {
+      "file": "transition-stars-wide-1-v1.png",
+      "width": 1847,
+      "height": 852,
+      "sha256": "b7d72365c1906f901d9e1dda32a23c122d10b04bbff04adce75a37ce4bd93855"
+    },
+    "transition-stars-frame-2": {
+      "file": "transition-stars-wide-2-v1.png",
+      "width": 1847,
+      "height": 851,
+      "sha256": "7f8f94bbc03fe677869c818c5e6db1b3a837bb8389a6eb9757d7d6a2ebbfbb97"
+    },
+    "transition-stars-frame-3": {
+      "file": "transition-stars-wide-3-v1.png",
+      "width": 1847,
+      "height": 852,
+      "sha256": "b5f562b96712fdbac97a1f2498e67c6d30bd3a3aac8ae60a8862974236d8a1a3"
+    },
+    "transition-light-frame-0": {
+      "file": "transition-light-wide-0-v1.png",
+      "width": 1847,
+      "height": 851,
+      "sha256": "5171b645eca3d6ac65af7536af608fc1f6d5fbc606863c2c5fcaab0e0e2e4168"
+    },
+    "transition-light-frame-1": {
+      "file": "transition-light-wide-1-v1.png",
+      "width": 1847,
+      "height": 851,
+      "sha256": "fe6f11ac2134ee1f205555df58f2f5e9c0677c03cb9d50138f3a6e75699f2ac0"
+    },
+    "transition-light-frame-2": {
+      "file": "transition-light-wide-2-v1.png",
+      "width": 1847,
+      "height": 852,
+      "sha256": "c7bee5d56c26058b5a7c155cded93f3caf7f421009db23274e5279e2889416d2"
+    },
+    "transition-light-frame-3": {
+      "file": "transition-light-wide-3-v1.png",
+      "width": 1847,
+      "height": 851,
+      "sha256": "c6474ab03fdeaac1706d3040322e9cceead4c8910677b4f4d4c1675415280efe"
+    },
+    "transition-leaves-frame-0": {
+      "file": "transition-leaves-wide-0-v1.png",
+      "width": 1847,
+      "height": 852,
+      "sha256": "9af121ba1af45b1a160d38c6556000bcdc33d1a02a3baa9150ebe77a3f93146a"
+    },
+    "transition-leaves-frame-1": {
+      "file": "transition-leaves-wide-1-v1.png",
+      "width": 1847,
+      "height": 852,
+      "sha256": "392cdd5fb89c2ef3217d677d5a13858d788442f04cba8935bdc26af6213b9ad6"
+    },
+    "transition-leaves-frame-2": {
+      "file": "transition-leaves-wide-2-v1.png",
+      "width": 1847,
+      "height": 852,
+      "sha256": "3911af9e4eb6c548ee4418d6c6973eb6ad31e3093f45bdaf93a340cce0083dd7"
+    },
+    "transition-leaves-frame-3": {
+      "file": "transition-leaves-wide-3-v1.png",
+      "width": 1847,
+      "height": 852,
+      "sha256": "0ff78ea61404b57284892ef6c11c54974124a08d71a2886d2a3c1265b189249f"
+    },
     "orchard-terrain-props-v1": {
       "file": "orchard-terrain-props-v1.png",
       "width": 1536,
@@ -2539,7 +2779,7 @@
         941
       ]
     },
-    "transition-confetti-0": {
+    "transition-confetti-original-0": {
       "asset": "transition-confetti",
       "rect": [
         0,
@@ -2548,7 +2788,7 @@
         470
       ]
     },
-    "transition-confetti-1": {
+    "transition-confetti-original-1": {
       "asset": "transition-confetti",
       "rect": [
         836,
@@ -2557,7 +2797,7 @@
         470
       ]
     },
-    "transition-confetti-2": {
+    "transition-confetti-original-2": {
       "asset": "transition-confetti",
       "rect": [
         0,
@@ -2566,8 +2806,332 @@
         470
       ]
     },
-    "transition-confetti-3": {
+    "transition-confetti-original-3": {
       "asset": "transition-confetti",
+      "rect": [
+        836,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-kiwi-original-0": {
+      "asset": "transition-kiwi",
+      "rect": [
+        0,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-kiwi-original-1": {
+      "asset": "transition-kiwi",
+      "rect": [
+        836,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-kiwi-original-2": {
+      "asset": "transition-kiwi",
+      "rect": [
+        0,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-kiwi-original-3": {
+      "asset": "transition-kiwi",
+      "rect": [
+        836,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-leaves-original-0": {
+      "asset": "transition-leaves",
+      "rect": [
+        0,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-leaves-original-1": {
+      "asset": "transition-leaves",
+      "rect": [
+        836,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-leaves-original-2": {
+      "asset": "transition-leaves",
+      "rect": [
+        0,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-leaves-original-3": {
+      "asset": "transition-leaves",
+      "rect": [
+        836,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-light-original-0": {
+      "asset": "transition-light",
+      "rect": [
+        0,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-light-original-1": {
+      "asset": "transition-light",
+      "rect": [
+        836,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-light-original-2": {
+      "asset": "transition-light",
+      "rect": [
+        0,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-light-original-3": {
+      "asset": "transition-light",
+      "rect": [
+        836,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-mist-original-0": {
+      "asset": "transition-mist",
+      "rect": [
+        0,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-mist-original-1": {
+      "asset": "transition-mist",
+      "rect": [
+        836,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-mist-original-2": {
+      "asset": "transition-mist",
+      "rect": [
+        0,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-mist-original-3": {
+      "asset": "transition-mist",
+      "rect": [
+        836,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-sand-original-0": {
+      "asset": "transition-sand",
+      "rect": [
+        0,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-sand-original-1": {
+      "asset": "transition-sand",
+      "rect": [
+        836,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-sand-original-2": {
+      "asset": "transition-sand",
+      "rect": [
+        0,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-sand-original-3": {
+      "asset": "transition-sand",
+      "rect": [
+        836,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-stars-original-0": {
+      "asset": "transition-stars",
+      "rect": [
+        0,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-stars-original-1": {
+      "asset": "transition-stars",
+      "rect": [
+        836,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-stars-original-2": {
+      "asset": "transition-stars",
+      "rect": [
+        0,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-stars-original-3": {
+      "asset": "transition-stars",
+      "rect": [
+        836,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-steam-original-0": {
+      "asset": "transition-steam",
+      "rect": [
+        0,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-steam-original-1": {
+      "asset": "transition-steam",
+      "rect": [
+        836,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-steam-original-2": {
+      "asset": "transition-steam",
+      "rect": [
+        0,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-steam-original-3": {
+      "asset": "transition-steam",
+      "rect": [
+        836,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-waterfall-original-0": {
+      "asset": "transition-waterfall",
+      "rect": [
+        0,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-waterfall-original-1": {
+      "asset": "transition-waterfall",
+      "rect": [
+        836,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-waterfall-original-2": {
+      "asset": "transition-waterfall",
+      "rect": [
+        0,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-waterfall-original-3": {
+      "asset": "transition-waterfall",
+      "rect": [
+        836,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-wave-original-0": {
+      "asset": "transition-wave",
+      "rect": [
+        0,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-wave-original-1": {
+      "asset": "transition-wave",
+      "rect": [
+        836,
+        0,
+        836,
+        470
+      ]
+    },
+    "transition-wave-original-2": {
+      "asset": "transition-wave",
+      "rect": [
+        0,
+        470,
+        836,
+        470
+      ]
+    },
+    "transition-wave-original-3": {
+      "asset": "transition-wave",
       "rect": [
         836,
         470,
@@ -2576,336 +3140,363 @@
       ]
     },
     "transition-kiwi-0": {
-      "asset": "transition-kiwi",
+      "asset": "transition-kiwi-frame-0",
       "rect": [
         0,
         0,
-        836,
-        470
+        1847,
+        852
       ]
     },
     "transition-kiwi-1": {
-      "asset": "transition-kiwi",
+      "asset": "transition-kiwi-frame-1",
       "rect": [
-        836,
         0,
-        836,
-        470
+        0,
+        1846,
+        852
       ]
     },
     "transition-kiwi-2": {
-      "asset": "transition-kiwi",
+      "asset": "transition-kiwi-frame-2",
       "rect": [
         0,
-        470,
-        836,
-        470
+        0,
+        1847,
+        852
       ]
     },
     "transition-kiwi-3": {
-      "asset": "transition-kiwi",
-      "rect": [
-        836,
-        470,
-        836,
-        470
-      ]
-    },
-    "transition-leaves-0": {
-      "asset": "transition-leaves",
+      "asset": "transition-kiwi-frame-3",
       "rect": [
         0,
         0,
-        836,
-        470
-      ]
-    },
-    "transition-leaves-1": {
-      "asset": "transition-leaves",
-      "rect": [
-        836,
-        0,
-        836,
-        470
-      ]
-    },
-    "transition-leaves-2": {
-      "asset": "transition-leaves",
-      "rect": [
-        0,
-        470,
-        836,
-        470
-      ]
-    },
-    "transition-leaves-3": {
-      "asset": "transition-leaves",
-      "rect": [
-        836,
-        470,
-        836,
-        470
-      ]
-    },
-    "transition-light-0": {
-      "asset": "transition-light",
-      "rect": [
-        0,
-        0,
-        836,
-        470
-      ]
-    },
-    "transition-light-1": {
-      "asset": "transition-light",
-      "rect": [
-        836,
-        0,
-        836,
-        470
-      ]
-    },
-    "transition-light-2": {
-      "asset": "transition-light",
-      "rect": [
-        0,
-        470,
-        836,
-        470
-      ]
-    },
-    "transition-light-3": {
-      "asset": "transition-light",
-      "rect": [
-        836,
-        470,
-        836,
-        470
-      ]
-    },
-    "transition-mist-0": {
-      "asset": "transition-mist",
-      "rect": [
-        0,
-        0,
-        836,
-        470
-      ]
-    },
-    "transition-mist-1": {
-      "asset": "transition-mist",
-      "rect": [
-        836,
-        0,
-        836,
-        470
-      ]
-    },
-    "transition-mist-2": {
-      "asset": "transition-mist",
-      "rect": [
-        0,
-        470,
-        836,
-        470
-      ]
-    },
-    "transition-mist-3": {
-      "asset": "transition-mist",
-      "rect": [
-        836,
-        470,
-        836,
-        470
+        1847,
+        852
       ]
     },
     "transition-sand-0": {
-      "asset": "transition-sand",
+      "asset": "transition-sand-frame-0",
       "rect": [
         0,
         0,
-        836,
-        470
+        1847,
+        852
       ]
     },
     "transition-sand-1": {
-      "asset": "transition-sand",
+      "asset": "transition-sand-frame-1",
       "rect": [
-        836,
         0,
-        836,
-        470
+        0,
+        1846,
+        852
       ]
     },
     "transition-sand-2": {
-      "asset": "transition-sand",
+      "asset": "transition-sand-frame-2",
       "rect": [
         0,
-        470,
-        836,
-        470
+        0,
+        1847,
+        852
       ]
     },
     "transition-sand-3": {
-      "asset": "transition-sand",
-      "rect": [
-        836,
-        470,
-        836,
-        470
-      ]
-    },
-    "transition-stars-0": {
-      "asset": "transition-stars",
+      "asset": "transition-sand-frame-3",
       "rect": [
         0,
         0,
-        836,
-        470
-      ]
-    },
-    "transition-stars-1": {
-      "asset": "transition-stars",
-      "rect": [
-        836,
-        0,
-        836,
-        470
-      ]
-    },
-    "transition-stars-2": {
-      "asset": "transition-stars",
-      "rect": [
-        0,
-        470,
-        836,
-        470
-      ]
-    },
-    "transition-stars-3": {
-      "asset": "transition-stars",
-      "rect": [
-        836,
-        470,
-        836,
-        470
-      ]
-    },
-    "transition-steam-0": {
-      "asset": "transition-steam",
-      "rect": [
-        0,
-        0,
-        836,
-        470
-      ]
-    },
-    "transition-steam-1": {
-      "asset": "transition-steam",
-      "rect": [
-        836,
-        0,
-        836,
-        470
-      ]
-    },
-    "transition-steam-2": {
-      "asset": "transition-steam",
-      "rect": [
-        0,
-        470,
-        836,
-        470
-      ]
-    },
-    "transition-steam-3": {
-      "asset": "transition-steam",
-      "rect": [
-        836,
-        470,
-        836,
-        470
-      ]
-    },
-    "transition-waterfall-0": {
-      "asset": "transition-waterfall",
-      "rect": [
-        0,
-        0,
-        836,
-        470
-      ]
-    },
-    "transition-waterfall-1": {
-      "asset": "transition-waterfall",
-      "rect": [
-        836,
-        0,
-        836,
-        470
-      ]
-    },
-    "transition-waterfall-2": {
-      "asset": "transition-waterfall",
-      "rect": [
-        0,
-        470,
-        836,
-        470
-      ]
-    },
-    "transition-waterfall-3": {
-      "asset": "transition-waterfall",
-      "rect": [
-        836,
-        470,
-        836,
-        470
+        1847,
+        852
       ]
     },
     "transition-wave-0": {
-      "asset": "transition-wave",
+      "asset": "transition-wave-frame-0",
       "rect": [
         0,
         0,
-        836,
-        470
+        1847,
+        852
       ]
     },
     "transition-wave-1": {
-      "asset": "transition-wave",
+      "asset": "transition-wave-frame-1",
       "rect": [
-        836,
         0,
-        836,
-        470
+        0,
+        1847,
+        851
       ]
     },
     "transition-wave-2": {
-      "asset": "transition-wave",
+      "asset": "transition-wave-frame-2",
       "rect": [
         0,
-        470,
-        836,
-        470
+        0,
+        1847,
+        851
       ]
     },
     "transition-wave-3": {
-      "asset": "transition-wave",
+      "asset": "transition-wave-frame-3",
       "rect": [
-        836,
-        470,
-        836,
-        470
+        0,
+        0,
+        1847,
+        851
       ]
     },
-    "orchard-grass-fill": {
-      "asset": "orchard-terrain-props-v1",
+    "transition-steam-0": {
+      "asset": "transition-steam-frame-0",
       "rect": [
-        120,
-        318,
-        250,
-        110
+        0,
+        0,
+        1847,
+        852
+      ]
+    },
+    "transition-steam-1": {
+      "asset": "transition-steam-frame-1",
+      "rect": [
+        0,
+        0,
+        1847,
+        852
+      ]
+    },
+    "transition-steam-2": {
+      "asset": "transition-steam-frame-2",
+      "rect": [
+        0,
+        0,
+        1847,
+        852
+      ]
+    },
+    "transition-steam-3": {
+      "asset": "transition-steam-frame-3",
+      "rect": [
+        0,
+        0,
+        1847,
+        851
+      ]
+    },
+    "transition-confetti-0": {
+      "asset": "transition-confetti-frame-0",
+      "rect": [
+        0,
+        0,
+        1847,
+        852
+      ]
+    },
+    "transition-confetti-1": {
+      "asset": "transition-confetti-frame-1",
+      "rect": [
+        0,
+        0,
+        1847,
+        852
+      ]
+    },
+    "transition-confetti-2": {
+      "asset": "transition-confetti-frame-2",
+      "rect": [
+        0,
+        0,
+        1847,
+        851
+      ]
+    },
+    "transition-confetti-3": {
+      "asset": "transition-confetti-frame-3",
+      "rect": [
+        0,
+        0,
+        1847,
+        852
+      ]
+    },
+    "transition-mist-0": {
+      "asset": "transition-mist-frame-0",
+      "rect": [
+        0,
+        0,
+        1847,
+        852
+      ]
+    },
+    "transition-mist-1": {
+      "asset": "transition-mist-frame-1",
+      "rect": [
+        0,
+        0,
+        1847,
+        851
+      ]
+    },
+    "transition-mist-2": {
+      "asset": "transition-mist-frame-2",
+      "rect": [
+        0,
+        0,
+        1847,
+        852
+      ]
+    },
+    "transition-mist-3": {
+      "asset": "transition-mist-frame-3",
+      "rect": [
+        0,
+        0,
+        1847,
+        851
+      ]
+    },
+    "transition-waterfall-0": {
+      "asset": "transition-waterfall-frame-0",
+      "rect": [
+        0,
+        0,
+        1847,
+        851
+      ]
+    },
+    "transition-waterfall-1": {
+      "asset": "transition-waterfall-frame-1",
+      "rect": [
+        0,
+        0,
+        1847,
+        851
+      ]
+    },
+    "transition-waterfall-2": {
+      "asset": "transition-waterfall-frame-2",
+      "rect": [
+        0,
+        0,
+        1847,
+        851
+      ]
+    },
+    "transition-waterfall-3": {
+      "asset": "transition-waterfall-frame-3",
+      "rect": [
+        0,
+        0,
+        1847,
+        852
+      ]
+    },
+    "transition-stars-0": {
+      "asset": "transition-stars-frame-0",
+      "rect": [
+        0,
+        0,
+        1847,
+        852
+      ]
+    },
+    "transition-stars-1": {
+      "asset": "transition-stars-frame-1",
+      "rect": [
+        0,
+        0,
+        1847,
+        852
+      ]
+    },
+    "transition-stars-2": {
+      "asset": "transition-stars-frame-2",
+      "rect": [
+        0,
+        0,
+        1847,
+        851
+      ]
+    },
+    "transition-stars-3": {
+      "asset": "transition-stars-frame-3",
+      "rect": [
+        0,
+        0,
+        1847,
+        852
+      ]
+    },
+    "transition-light-0": {
+      "asset": "transition-light-frame-0",
+      "rect": [
+        0,
+        0,
+        1847,
+        851
+      ]
+    },
+    "transition-light-1": {
+      "asset": "transition-light-frame-1",
+      "rect": [
+        0,
+        0,
+        1847,
+        851
+      ]
+    },
+    "transition-light-2": {
+      "asset": "transition-light-frame-2",
+      "rect": [
+        0,
+        0,
+        1847,
+        852
+      ]
+    },
+    "transition-light-3": {
+      "asset": "transition-light-frame-3",
+      "rect": [
+        0,
+        0,
+        1847,
+        851
+      ]
+    },
+    "transition-leaves-0": {
+      "asset": "transition-leaves-frame-0",
+      "rect": [
+        0,
+        0,
+        1847,
+        852
+      ]
+    },
+    "transition-leaves-1": {
+      "asset": "transition-leaves-frame-1",
+      "rect": [
+        0,
+        0,
+        1847,
+        852
+      ]
+    },
+    "transition-leaves-2": {
+      "asset": "transition-leaves-frame-2",
+      "rect": [
+        0,
+        0,
+        1847,
+        852
+      ]
+    },
+    "transition-leaves-3": {
+      "asset": "transition-leaves-frame-3",
+      "rect": [
+        0,
+        0,
+        1847,
+        852
       ]
     },
     "orchard-grass-surface": {
@@ -2915,6 +3506,15 @@
         238,
         462,
         198
+      ]
+    },
+    "orchard-grass-fill": {
+      "asset": "orchard-terrain-props-v1",
+      "rect": [
+        120,
+        318,
+        250,
+        110
       ]
     }
   },
@@ -3964,205 +4564,405 @@
       "height": 941,
       "pivot": 836.0
     },
-    "transition-confetti-0": {
+    "transition-confetti-original-0": {
       "feet": 470,
       "height": 470,
       "pivot": 418.0
     },
-    "transition-confetti-1": {
+    "transition-confetti-original-1": {
       "feet": 470,
       "height": 470,
       "pivot": 418.0
     },
-    "transition-confetti-2": {
+    "transition-confetti-original-2": {
       "feet": 470,
       "height": 470,
       "pivot": 418.0
     },
-    "transition-confetti-3": {
+    "transition-confetti-original-3": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-kiwi-original-0": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-kiwi-original-1": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-kiwi-original-2": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-kiwi-original-3": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-leaves-original-0": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-leaves-original-1": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-leaves-original-2": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-leaves-original-3": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-light-original-0": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-light-original-1": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-light-original-2": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-light-original-3": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-mist-original-0": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-mist-original-1": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-mist-original-2": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-mist-original-3": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-sand-original-0": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-sand-original-1": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-sand-original-2": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-sand-original-3": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-stars-original-0": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-stars-original-1": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-stars-original-2": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-stars-original-3": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-steam-original-0": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-steam-original-1": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-steam-original-2": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-steam-original-3": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-waterfall-original-0": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-waterfall-original-1": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-waterfall-original-2": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-waterfall-original-3": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-wave-original-0": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-wave-original-1": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-wave-original-2": {
+      "feet": 470,
+      "height": 470,
+      "pivot": 418.0
+    },
+    "transition-wave-original-3": {
       "feet": 470,
       "height": 470,
       "pivot": 418.0
     },
     "transition-kiwi-0": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
+      "feet": 852,
+      "height": 852,
+      "pivot": 923.5
     },
     "transition-kiwi-1": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
+      "feet": 852,
+      "height": 852,
+      "pivot": 923.0
     },
     "transition-kiwi-2": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
+      "feet": 852,
+      "height": 852,
+      "pivot": 923.5
     },
     "transition-kiwi-3": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
-    },
-    "transition-leaves-0": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
-    },
-    "transition-leaves-1": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
-    },
-    "transition-leaves-2": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
-    },
-    "transition-leaves-3": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
-    },
-    "transition-light-0": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
-    },
-    "transition-light-1": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
-    },
-    "transition-light-2": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
-    },
-    "transition-light-3": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
-    },
-    "transition-mist-0": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
-    },
-    "transition-mist-1": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
-    },
-    "transition-mist-2": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
-    },
-    "transition-mist-3": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
+      "feet": 852,
+      "height": 852,
+      "pivot": 923.5
     },
     "transition-sand-0": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
+      "feet": 852,
+      "height": 852,
+      "pivot": 923.5
     },
     "transition-sand-1": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
+      "feet": 852,
+      "height": 852,
+      "pivot": 923.0
     },
     "transition-sand-2": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
+      "feet": 852,
+      "height": 852,
+      "pivot": 923.5
     },
     "transition-sand-3": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
-    },
-    "transition-stars-0": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
-    },
-    "transition-stars-1": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
-    },
-    "transition-stars-2": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
-    },
-    "transition-stars-3": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
-    },
-    "transition-steam-0": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
-    },
-    "transition-steam-1": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
-    },
-    "transition-steam-2": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
-    },
-    "transition-steam-3": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
-    },
-    "transition-waterfall-0": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
-    },
-    "transition-waterfall-1": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
-    },
-    "transition-waterfall-2": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
-    },
-    "transition-waterfall-3": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
+      "feet": 852,
+      "height": 852,
+      "pivot": 923.5
     },
     "transition-wave-0": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
+      "feet": 852,
+      "height": 852,
+      "pivot": 923.5
     },
     "transition-wave-1": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
+      "feet": 851,
+      "height": 851,
+      "pivot": 923.5
     },
     "transition-wave-2": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
+      "feet": 851,
+      "height": 851,
+      "pivot": 923.5
     },
     "transition-wave-3": {
-      "feet": 470,
-      "height": 470,
-      "pivot": 418.0
+      "feet": 851,
+      "height": 851,
+      "pivot": 923.5
+    },
+    "transition-steam-0": {
+      "feet": 852,
+      "height": 852,
+      "pivot": 923.5
+    },
+    "transition-steam-1": {
+      "feet": 852,
+      "height": 852,
+      "pivot": 923.5
+    },
+    "transition-steam-2": {
+      "feet": 852,
+      "height": 852,
+      "pivot": 923.5
+    },
+    "transition-steam-3": {
+      "feet": 851,
+      "height": 851,
+      "pivot": 923.5
+    },
+    "transition-confetti-0": {
+      "feet": 852,
+      "height": 852,
+      "pivot": 923.5
+    },
+    "transition-confetti-1": {
+      "feet": 852,
+      "height": 852,
+      "pivot": 923.5
+    },
+    "transition-confetti-2": {
+      "feet": 851,
+      "height": 851,
+      "pivot": 923.5
+    },
+    "transition-confetti-3": {
+      "feet": 852,
+      "height": 852,
+      "pivot": 923.5
+    },
+    "transition-mist-0": {
+      "feet": 852,
+      "height": 852,
+      "pivot": 923.5
+    },
+    "transition-mist-1": {
+      "feet": 851,
+      "height": 851,
+      "pivot": 923.5
+    },
+    "transition-mist-2": {
+      "feet": 852,
+      "height": 852,
+      "pivot": 923.5
+    },
+    "transition-mist-3": {
+      "feet": 851,
+      "height": 851,
+      "pivot": 923.5
+    },
+    "transition-waterfall-0": {
+      "feet": 851,
+      "height": 851,
+      "pivot": 923.5
+    },
+    "transition-waterfall-1": {
+      "feet": 851,
+      "height": 851,
+      "pivot": 923.5
+    },
+    "transition-waterfall-2": {
+      "feet": 851,
+      "height": 851,
+      "pivot": 923.5
+    },
+    "transition-waterfall-3": {
+      "feet": 852,
+      "height": 852,
+      "pivot": 923.5
+    },
+    "transition-stars-0": {
+      "feet": 852,
+      "height": 852,
+      "pivot": 923.5
+    },
+    "transition-stars-1": {
+      "feet": 852,
+      "height": 852,
+      "pivot": 923.5
+    },
+    "transition-stars-2": {
+      "feet": 851,
+      "height": 851,
+      "pivot": 923.5
+    },
+    "transition-stars-3": {
+      "feet": 852,
+      "height": 852,
+      "pivot": 923.5
+    },
+    "transition-light-0": {
+      "feet": 851,
+      "height": 851,
+      "pivot": 923.5
+    },
+    "transition-light-1": {
+      "feet": 851,
+      "height": 851,
+      "pivot": 923.5
+    },
+    "transition-light-2": {
+      "feet": 852,
+      "height": 852,
+      "pivot": 923.5
+    },
+    "transition-light-3": {
+      "feet": 851,
+      "height": 851,
+      "pivot": 923.5
+    },
+    "transition-leaves-0": {
+      "feet": 852,
+      "height": 852,
+      "pivot": 923.5
+    },
+    "transition-leaves-1": {
+      "feet": 852,
+      "height": 852,
+      "pivot": 923.5
+    },
+    "transition-leaves-2": {
+      "feet": 852,
+      "height": 852,
+      "pivot": 923.5
+    },
+    "transition-leaves-3": {
+      "feet": 852,
+      "height": 852,
+      "pivot": 923.5
     }
   },
   "terrainThemes": {

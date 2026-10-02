@@ -1244,6 +1244,12 @@
     "grid": [
       2,
       2
+    ],
+    "names": [
+      "transition-confetti-original-0",
+      "transition-confetti-original-1",
+      "transition-confetti-original-2",
+      "transition-confetti-original-3"
     ]
   },
   {
@@ -1261,6 +1267,12 @@
     "grid": [
       2,
       2
+    ],
+    "names": [
+      "transition-kiwi-original-0",
+      "transition-kiwi-original-1",
+      "transition-kiwi-original-2",
+      "transition-kiwi-original-3"
     ]
   },
   {
@@ -1278,6 +1290,12 @@
     "grid": [
       2,
       2
+    ],
+    "names": [
+      "transition-leaves-original-0",
+      "transition-leaves-original-1",
+      "transition-leaves-original-2",
+      "transition-leaves-original-3"
     ]
   },
   {
@@ -1295,6 +1313,12 @@
     "grid": [
       2,
       2
+    ],
+    "names": [
+      "transition-light-original-0",
+      "transition-light-original-1",
+      "transition-light-original-2",
+      "transition-light-original-3"
     ]
   },
   {
@@ -1312,6 +1336,12 @@
     "grid": [
       2,
       2
+    ],
+    "names": [
+      "transition-mist-original-0",
+      "transition-mist-original-1",
+      "transition-mist-original-2",
+      "transition-mist-original-3"
     ]
   },
   {
@@ -1329,6 +1359,12 @@
     "grid": [
       2,
       2
+    ],
+    "names": [
+      "transition-sand-original-0",
+      "transition-sand-original-1",
+      "transition-sand-original-2",
+      "transition-sand-original-3"
     ]
   },
   {
@@ -1346,6 +1382,12 @@
     "grid": [
       2,
       2
+    ],
+    "names": [
+      "transition-stars-original-0",
+      "transition-stars-original-1",
+      "transition-stars-original-2",
+      "transition-stars-original-3"
     ]
   },
   {
@@ -1363,6 +1405,12 @@
     "grid": [
       2,
       2
+    ],
+    "names": [
+      "transition-steam-original-0",
+      "transition-steam-original-1",
+      "transition-steam-original-2",
+      "transition-steam-original-3"
     ]
   },
   {
@@ -1380,6 +1428,12 @@
     "grid": [
       2,
       2
+    ],
+    "names": [
+      "transition-waterfall-original-0",
+      "transition-waterfall-original-1",
+      "transition-waterfall-original-2",
+      "transition-waterfall-original-3"
     ]
   },
   {
@@ -1397,6 +1451,1212 @@
     "grid": [
       2,
       2
+    ],
+    "names": [
+      "transition-wave-original-0",
+      "transition-wave-original-1",
+      "transition-wave-original-2",
+      "transition-wave-original-3"
+    ]
+  },
+  {
+    "id": "transition-kiwi-frame-0",
+    "file": "transition-kiwi-wide-0-v1.png",
+    "sha256": "0a1f34bd5573e0fce52f4a0b618e884d33d89320de154401a54e3050c9c8e0b3",
+    "source": "exec-ef5d6020-461e-4a22-bfa7-ee3ebbc57dcc.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/kiwi-0.txt",
+    "promptSha256": "fbc512f8df6f288aa89b0ee669dbd2fe65aff72cbad329078b190d1577241015",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-kiwi-v1.png": "ab42f036b799d087e4b7217728cdc9c8ba6ca7915e4f37f18253fe1ed665c5ab"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-kiwi-v1.png",
+      "rect": [
+        0,
+        0,
+        836,
+        470
+      ],
+      "sha256": "072bc9ac08e681bbf6f231ff7872520e060e8e1435cd675e3cc3ea6cef6b5e72"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-kiwi-0"
+    ]
+  },
+  {
+    "id": "transition-kiwi-frame-1",
+    "file": "transition-kiwi-wide-1-v1.png",
+    "sha256": "6d663f10283185894393c6e5d9d9c0d63b6442e227c141fce0a0ee2f841daa98",
+    "source": "exec-b870507e-2e4b-4871-a4b1-e64b1d0c4eb9.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/kiwi-1.txt",
+    "promptSha256": "44711c197af805226858bb20c223d78d545b38456c7299adefcb993a2764b3fe",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-kiwi-v1.png": "ab42f036b799d087e4b7217728cdc9c8ba6ca7915e4f37f18253fe1ed665c5ab"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-kiwi-v1.png",
+      "rect": [
+        836,
+        0,
+        836,
+        470
+      ],
+      "sha256": "a683a063f8a118f26b0c9232a807ff23fe0df9dd1ddeb7bd6a4bd71971244de2"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-kiwi-1"
+    ]
+  },
+  {
+    "id": "transition-kiwi-frame-2",
+    "file": "transition-kiwi-wide-2-v1.png",
+    "sha256": "20269dd4ec89c35ace0f5a262d4d228c90d2ed614cc165eb746e8648cd021c3c",
+    "source": "exec-4e998c0a-5fbd-44c4-a8a2-a6a5b85c6c32.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/kiwi-2.txt",
+    "promptSha256": "6b2f8da9e10c8ee0d1f9a364abf1948ae9310380206bdd57c9781a32abc656e5",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-kiwi-v1.png": "ab42f036b799d087e4b7217728cdc9c8ba6ca7915e4f37f18253fe1ed665c5ab"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-kiwi-v1.png",
+      "rect": [
+        0,
+        471,
+        836,
+        470
+      ],
+      "sha256": "954da2e3f9ed6a88cb9ac3d416c6739a28764dd1be89fe01ab0fb1afc444fa02"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-kiwi-2"
+    ]
+  },
+  {
+    "id": "transition-kiwi-frame-3",
+    "file": "transition-kiwi-wide-3-v1.png",
+    "sha256": "715a716b7cc613221428661f51f154752935a43e8fbc73c54c78d92f45fb92fb",
+    "source": "exec-d20fe78a-7f31-4019-86bb-19cd45e69e8e.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/kiwi-3.txt",
+    "promptSha256": "86dd6d60d199cf5ed7d3d3ff0e518ef3b01c12643675c03f900e3ffa91c2b911",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-kiwi-v1.png": "ab42f036b799d087e4b7217728cdc9c8ba6ca7915e4f37f18253fe1ed665c5ab"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-kiwi-v1.png",
+      "rect": [
+        836,
+        471,
+        836,
+        470
+      ],
+      "sha256": "5fbff85974dcbac61a578b0cc01dd012b274f8d706556a5c59d52f9886de667f"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-kiwi-3"
+    ]
+  },
+  {
+    "id": "transition-sand-frame-0",
+    "file": "transition-sand-wide-0-v1.png",
+    "sha256": "57d5f2f1131e89a06922089741978f76a2e978320c0273b6544cec7b97a2f731",
+    "source": "exec-1c396503-cfed-43e5-b224-50bfe10498f2.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/sand-0.txt",
+    "promptSha256": "168cd9f28d3e535378e975736de5b1eab7a248a48a63edd5385e3056ae87715a",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-sand-v1.png": "289057a49c8a490844767b28fbe07e8eb6446ea7a9d3d65460a525866b34b0a9"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-sand-v1.png",
+      "rect": [
+        0,
+        0,
+        836,
+        470
+      ],
+      "sha256": "0b37d7372261c58d737fabc976467204590295d5fd5a1cff6f04dc4508819b5d"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-sand-0"
+    ]
+  },
+  {
+    "id": "transition-sand-frame-1",
+    "file": "transition-sand-wide-1-v1.png",
+    "sha256": "226ea96fa5ba64595e3027660346ce2108a691f831fd1e35b96cd5a0fda91686",
+    "source": "exec-bb522351-6f1e-4969-8537-77f7e49403f0.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/sand-1.txt",
+    "promptSha256": "163c87ee4eb7bc5c495242a55bd57de2f3e737e75cb58e9d5aa357ea2f5db4bb",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-sand-v1.png": "289057a49c8a490844767b28fbe07e8eb6446ea7a9d3d65460a525866b34b0a9"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-sand-v1.png",
+      "rect": [
+        836,
+        0,
+        836,
+        470
+      ],
+      "sha256": "c057bbf4d8808cb0107952ddcd57e7ce6513445ba0928a07b684c3360ec409d3"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-sand-1"
+    ]
+  },
+  {
+    "id": "transition-sand-frame-2",
+    "file": "transition-sand-wide-2-v1.png",
+    "sha256": "da0a4aca41c81109aceb2fb3b3c7f8f2dc1a015e2277c2bf9846f825bdc705ab",
+    "source": "exec-fc1d5e95-01d1-4e14-bcfe-3d860030b958.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/sand-2.txt",
+    "promptSha256": "d872fdc89e0728235f8caf59aa82c25a7fdb81b74b38f475163b6351a449f0fe",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-sand-v1.png": "289057a49c8a490844767b28fbe07e8eb6446ea7a9d3d65460a525866b34b0a9"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-sand-v1.png",
+      "rect": [
+        0,
+        471,
+        836,
+        470
+      ],
+      "sha256": "0c8ab4bb8e216c46302209f78b94e97822e1e160cefcb9367225fa96ed1cbd7b"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-sand-2"
+    ]
+  },
+  {
+    "id": "transition-sand-frame-3",
+    "file": "transition-sand-wide-3-v1.png",
+    "sha256": "c6ad039deef9e18e304619322633cffcadc6b46d558e7760e6e19e1f928e2ba3",
+    "source": "exec-8ab6683a-f5be-466f-aeed-d80023472ed2.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/sand-3.txt",
+    "promptSha256": "0bf7635405d7727e140363d98eadc2529b98f6258094c7a9151c028c36567c59",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-sand-v1.png": "289057a49c8a490844767b28fbe07e8eb6446ea7a9d3d65460a525866b34b0a9"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-sand-v1.png",
+      "rect": [
+        836,
+        471,
+        836,
+        470
+      ],
+      "sha256": "811a2326f83b6154c845db613262e1a9ce78523b8bbd404ed289753cfc61b98c"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-sand-3"
+    ]
+  },
+  {
+    "id": "transition-wave-frame-0",
+    "file": "transition-wave-wide-0-v1.png",
+    "sha256": "d33ecdef775c8f746cc461918ede94df7febd3410ee3e516c627fbdbb4e6bc81",
+    "source": "exec-7593ef2d-438b-4db4-ab57-8d7eec9e0591.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/wave-0.txt",
+    "promptSha256": "1b6a4e478602409003c04bb38d0f9ce43528b1b70d045aa88a75c9cdc7ad0c6d",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-wave-v1.png": "1731580becdcbc652fb64fbb6559b56124240a83001b5d0b67304ca39def6bd9"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-wave-v1.png",
+      "rect": [
+        0,
+        0,
+        836,
+        470
+      ],
+      "sha256": "a21f03eb8a918d2523ac5a04d349cd2617ee450fc4f30f184dd45da7b24fa68f"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-wave-0"
+    ]
+  },
+  {
+    "id": "transition-wave-frame-1",
+    "file": "transition-wave-wide-1-v1.png",
+    "sha256": "cdb93aa171f090ad1e255a73b7c1ae9354d0590fe80f5a63ba8acdf90ae00965",
+    "source": "exec-f0535417-8cd4-40f2-b8c3-d368b043a586.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/wave-1.txt",
+    "promptSha256": "fa10c22df2889a8354113e214ed1f0566e9bd1151c8e646777c306053904705e",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-wave-v1.png": "1731580becdcbc652fb64fbb6559b56124240a83001b5d0b67304ca39def6bd9"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-wave-v1.png",
+      "rect": [
+        836,
+        0,
+        836,
+        470
+      ],
+      "sha256": "08606394a39a3c85004d759070500858ed4da594a22ebb55a542899f6280d0c3"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-wave-1"
+    ]
+  },
+  {
+    "id": "transition-wave-frame-2",
+    "file": "transition-wave-wide-2-v1.png",
+    "sha256": "709045e991fbe036f3949b1ae49b0883d56b5bed419afa6813efab586f03e2b3",
+    "source": "exec-aebc9ac4-5331-4eef-9af5-40b2e5aed1e2.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/wave-2.txt",
+    "promptSha256": "26ab6e43b6847da5655779bf6f03f4994dcffe581a7ca99eeeb31634a4d2ee91",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-wave-v1.png": "1731580becdcbc652fb64fbb6559b56124240a83001b5d0b67304ca39def6bd9"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-wave-v1.png",
+      "rect": [
+        0,
+        471,
+        836,
+        470
+      ],
+      "sha256": "108d7e5762032936df956e34dba0d5749c37fd3cd681eaa6803259f55d84c4b7"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-wave-2"
+    ]
+  },
+  {
+    "id": "transition-wave-frame-3",
+    "file": "transition-wave-wide-3-v1.png",
+    "sha256": "0798446b142b7397365ded1110b8657d3e51458e474432bf1925085e170cbcd0",
+    "source": "exec-a7ecbcf6-25cb-4375-b1b7-85841af6085f.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/wave-3.txt",
+    "promptSha256": "0e9d5f577c8d583324e34901f5298d67d046009debfe5f0df159f3ec7805cde5",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-wave-v1.png": "1731580becdcbc652fb64fbb6559b56124240a83001b5d0b67304ca39def6bd9"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-wave-v1.png",
+      "rect": [
+        836,
+        471,
+        836,
+        470
+      ],
+      "sha256": "10c0378cc5c55070bed76976944a42967ab61d70a1a6f3df5e9625f34e6c0a40"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-wave-3"
+    ]
+  },
+  {
+    "id": "transition-steam-frame-0",
+    "file": "transition-steam-wide-0-v1.png",
+    "sha256": "26b22a79ca2d7a4320590db2dc0f304cafed31df7abd7ecf962692644a8ab55a",
+    "source": "exec-2b11dff3-9cde-4b92-b1f6-3aeb0dcc161d.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/steam-0.txt",
+    "promptSha256": "492638a4e608da55491e90b047e5146267d731d3f6df531f31559262e177855e",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-steam-v1.png": "7cd94f30dfd37a465698d8a8178f82fdfad4af34f782914d906b12ac419cda3c"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-steam-v1.png",
+      "rect": [
+        0,
+        0,
+        836,
+        470
+      ],
+      "sha256": "5c322fbb33431bbb740c44938c48ab708f07582be6c06ff8d12f940c9e26c701"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-steam-0"
+    ]
+  },
+  {
+    "id": "transition-steam-frame-1",
+    "file": "transition-steam-wide-1-v1.png",
+    "sha256": "b3e3bc83e0f94709d0af70dc750edf276b82bfcfb94efe8f0499bcc6e97ac143",
+    "source": "exec-487be826-310e-4127-b5de-c54beb0fcce5.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/steam-1.txt",
+    "promptSha256": "755ced5133ff936abac4a6388a72fbb9b72c35f15e1d032df9676c83ff76f959",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-steam-v1.png": "7cd94f30dfd37a465698d8a8178f82fdfad4af34f782914d906b12ac419cda3c"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-steam-v1.png",
+      "rect": [
+        836,
+        0,
+        836,
+        470
+      ],
+      "sha256": "e441e1146d2a647ba092e4e64ad59d5c1871feeaff3c37223bd7b98952fa3ad7"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-steam-1"
+    ]
+  },
+  {
+    "id": "transition-steam-frame-2",
+    "file": "transition-steam-wide-2-v1.png",
+    "sha256": "fd5e4fc24987be3f66055a6324d4f94f3bec6973a49e93f9b3ceda8c3efb6442",
+    "source": "exec-423e89be-d37f-4788-b6ee-0bd90cddb5e3.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/steam-2.txt",
+    "promptSha256": "0b6d06c906afd49da513b607810914930fef8003e592b965f9b3f7f8a0f3fd1e",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-steam-v1.png": "7cd94f30dfd37a465698d8a8178f82fdfad4af34f782914d906b12ac419cda3c"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-steam-v1.png",
+      "rect": [
+        0,
+        471,
+        836,
+        470
+      ],
+      "sha256": "97f76222df3ddb036df62b4e3827ac89d6c58b856af5d9829a63b91eba605cfc"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-steam-2"
+    ]
+  },
+  {
+    "id": "transition-steam-frame-3",
+    "file": "transition-steam-wide-3-v1.png",
+    "sha256": "2629b8263c0000927748899f6e9ccd8ba84975823640b36e5015ff136086b848",
+    "source": "exec-b046f5e8-85be-48c7-b1f3-900aad214463.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/steam-3.txt",
+    "promptSha256": "071155af902927a6f1433065a58342f0c72fca4f6e544cfef775ff309d625ea9",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-steam-v1.png": "7cd94f30dfd37a465698d8a8178f82fdfad4af34f782914d906b12ac419cda3c"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-steam-v1.png",
+      "rect": [
+        836,
+        471,
+        836,
+        470
+      ],
+      "sha256": "7998d1eb132c864514ed1b6859cdff4d6880d6d3f73b89a9ccca1f2ed3a480c5"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-steam-3"
+    ]
+  },
+  {
+    "id": "transition-confetti-frame-0",
+    "file": "transition-confetti-wide-0-v1.png",
+    "sha256": "ec94c19a0f9d96dc27a5cce046c98b79a935ecf0cbeb48abd6631cf631af9e87",
+    "source": "exec-68e30ad1-a382-473e-84db-490ad1c5f0d5.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/confetti-0.txt",
+    "promptSha256": "11bd82bc91dabe42d7a7e6dac45feb488b94a684c4b0782ab8686fb50483c6ec",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-confetti-v1.png": "13b962a1daabb9e5cd6966ac3fd23edadcafca692e72c5bc4a336126a6a6994c"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-confetti-v1.png",
+      "rect": [
+        0,
+        0,
+        836,
+        470
+      ],
+      "sha256": "4622b76e7091a2f52ae81429d84bb40783db531ddb9abea9df058e2b31d8dcb4"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-confetti-0"
+    ]
+  },
+  {
+    "id": "transition-confetti-frame-1",
+    "file": "transition-confetti-wide-1-v1.png",
+    "sha256": "ca154ba24665328a399a3d3382eae13f86d7ea63d1c79b6fce43db66dbf74064",
+    "source": "exec-9f6376a8-c80f-4d60-9527-224b38fd6ea7.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/confetti-1.txt",
+    "promptSha256": "2ab9f4db0d08fcd16ca057596698b93d743c54f16d1d9404aeb05c43a3785394",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-confetti-v1.png": "13b962a1daabb9e5cd6966ac3fd23edadcafca692e72c5bc4a336126a6a6994c"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-confetti-v1.png",
+      "rect": [
+        836,
+        0,
+        836,
+        470
+      ],
+      "sha256": "9905be3400ecc5c638bedbd55ed0e59f05bdc3207a47c729f46c51958b4f3ba0"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-confetti-1"
+    ]
+  },
+  {
+    "id": "transition-confetti-frame-2",
+    "file": "transition-confetti-wide-2-v1.png",
+    "sha256": "a12fc31ed27e7fb022c13108ec1fa99142d0fb4e096c6f9d7ecb886ef0ba73f1",
+    "source": "exec-22804368-3208-4e0d-bd94-d82e69845877.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/confetti-2.txt",
+    "promptSha256": "f5d129f690d8f1255bef334a841d28c8d94b861151691445b78b5c1ee6ae3c39",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-confetti-v1.png": "13b962a1daabb9e5cd6966ac3fd23edadcafca692e72c5bc4a336126a6a6994c"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-confetti-v1.png",
+      "rect": [
+        0,
+        471,
+        836,
+        470
+      ],
+      "sha256": "5dbf30590396fd1ab4cd7090f999e328fc75f2ba3af0609280d44fccf68f0e26"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-confetti-2"
+    ]
+  },
+  {
+    "id": "transition-confetti-frame-3",
+    "file": "transition-confetti-wide-3-v1.png",
+    "sha256": "cda7565b5a8349c20eae28e776f39a0a1535ddf08c6df0259db854549e30b439",
+    "source": "exec-243d3717-4088-4d73-860b-e6fea48604c8.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/confetti-3-repair.txt",
+    "promptSha256": "0640e2fa48d20e31480f394bad31277001f2edad4c8ab2b6e9401cec433715fb",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-confetti-v1.png": "13b962a1daabb9e5cd6966ac3fd23edadcafca692e72c5bc4a336126a6a6994c"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-confetti-v1.png",
+      "rect": [
+        836,
+        471,
+        836,
+        470
+      ],
+      "sha256": "45b28b42a64403218fc1d8ea14d529dabca3de88142bfc2e98afe3f262efcd90"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-confetti-3"
+    ]
+  },
+  {
+    "id": "transition-mist-frame-0",
+    "file": "transition-mist-wide-0-v1.png",
+    "sha256": "072197b4fb9f40c11bad46afdeaa4f829c259f6555157089a806ee8eab9ca838",
+    "source": "exec-1d2408c5-d6a5-4c66-aefd-f09e092c295f.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/mist-0.txt",
+    "promptSha256": "66df8f068fafdf672b42a7f212391079608500b29046db5ac35bb29ac4700037",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-mist-v1.png": "b500618dca17105284660588aa0f06fc1a0a595a176458e7c55e1e1c87726522"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-mist-v1.png",
+      "rect": [
+        0,
+        0,
+        836,
+        470
+      ],
+      "sha256": "4dad4af2ee3ec9fd4fc6afb36ffe7e74f6309bb76bb5ee7871bf6883bc4d3e98"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-mist-0"
+    ]
+  },
+  {
+    "id": "transition-mist-frame-1",
+    "file": "transition-mist-wide-1-v1.png",
+    "sha256": "9da899165f8247c16dc1ff59c6f6af06ac134d852875d058453d9cfdb49d37ac",
+    "source": "exec-4e6d47b2-3159-4e1d-8120-b5a214287bf5.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/mist-1.txt",
+    "promptSha256": "d66976e1b6c9e65db36150e497f099040d1b1c631b291da7a2f0a1a669f7f6a9",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-mist-v1.png": "b500618dca17105284660588aa0f06fc1a0a595a176458e7c55e1e1c87726522"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-mist-v1.png",
+      "rect": [
+        836,
+        0,
+        836,
+        470
+      ],
+      "sha256": "0d1190f02ae7f50aaaffdddc81190386c46e6fd4ee68a0572e01fc29e9799a85"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-mist-1"
+    ]
+  },
+  {
+    "id": "transition-mist-frame-2",
+    "file": "transition-mist-wide-2-v1.png",
+    "sha256": "b30c1b18675bc59462a9b1bac6cd51ac4dda67863256caeaf3299d3d5c5f4d59",
+    "source": "exec-69408e31-ea6b-4c4c-9e98-301eb731b581.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/mist-2.txt",
+    "promptSha256": "4e66d82defaee8ff15b4cfc22989ed392bccbc8c7dcfeda3145d2f5d31b0924b",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-mist-v1.png": "b500618dca17105284660588aa0f06fc1a0a595a176458e7c55e1e1c87726522"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-mist-v1.png",
+      "rect": [
+        0,
+        471,
+        836,
+        470
+      ],
+      "sha256": "e966d178b01c301e5789485e830a81dd6ddff7a7b0e7f48161eb29b5c4ba2c48"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-mist-2"
+    ]
+  },
+  {
+    "id": "transition-mist-frame-3",
+    "file": "transition-mist-wide-3-v1.png",
+    "sha256": "2b4951245959d1637d1154668ad60d38b00e887946b24b66778fa3a5ce0467f7",
+    "source": "exec-dfe9c3e1-be8b-4380-a521-1ea0fe4dd418.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/mist-3.txt",
+    "promptSha256": "bf92ab572b226b0357d292fd2c4637339b38314576764d3b11de57ca0a1aeaed",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-mist-v1.png": "b500618dca17105284660588aa0f06fc1a0a595a176458e7c55e1e1c87726522"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-mist-v1.png",
+      "rect": [
+        836,
+        471,
+        836,
+        470
+      ],
+      "sha256": "585d5c76ec0fde4251647d0d4f4cd33b2b2e37410c2ed1e0cd1ff97d3ad04560"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-mist-3"
+    ]
+  },
+  {
+    "id": "transition-waterfall-frame-0",
+    "file": "transition-waterfall-wide-0-v1.png",
+    "sha256": "bc1104aa1769e54bec4eeb0309565c5ae2776fb6e6a7c870931e0975d898c699",
+    "source": "exec-10eecfcf-c61b-4495-8e83-90ebb89b3fc8.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/waterfall-0.txt",
+    "promptSha256": "4c7a49fd61bc2d53f5ccfbfaff306aadd0ad0d5911f1581ff9c48d79456ba856",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-waterfall-v1.png": "f692c575ffefee299260a4084e9806a52e834e16bbac97c11299eff4502ae883"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-waterfall-v1.png",
+      "rect": [
+        0,
+        0,
+        836,
+        470
+      ],
+      "sha256": "0f1a127ecd13a705fe71090f67732dafb085f4bbcee0b5c4df90c109d088e69a"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-waterfall-0"
+    ]
+  },
+  {
+    "id": "transition-waterfall-frame-1",
+    "file": "transition-waterfall-wide-1-v1.png",
+    "sha256": "6057ac524c5a1571f395d927202c9ca3869de7aaa8564ce5a6489c1cfb7d7aca",
+    "source": "exec-4d4c67ca-de46-412b-b1b9-45cf1fc1ce09.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/waterfall-1.txt",
+    "promptSha256": "30bd9ab163749b6fde3ef789db800d5b23bac49e77be2932d4807d210e82532f",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-waterfall-v1.png": "f692c575ffefee299260a4084e9806a52e834e16bbac97c11299eff4502ae883"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-waterfall-v1.png",
+      "rect": [
+        836,
+        0,
+        836,
+        470
+      ],
+      "sha256": "4450a77b9aed63d3784230433b78ad1fdaf28c5b006cd264c926d0d7166337e8"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-waterfall-1"
+    ]
+  },
+  {
+    "id": "transition-waterfall-frame-2",
+    "file": "transition-waterfall-wide-2-v1.png",
+    "sha256": "e2ea5239f054becef9b1ddd137309e764a7ded54d57e9b1f7bbc79c7d145be51",
+    "source": "exec-bf332be1-6e29-4e49-a54e-9fcada3437e2.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/waterfall-2.txt",
+    "promptSha256": "78e6cc42edab296c92d9858e664179d8f5102d79f7f3d5444ab351ea4cb193ab",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-waterfall-v1.png": "f692c575ffefee299260a4084e9806a52e834e16bbac97c11299eff4502ae883"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-waterfall-v1.png",
+      "rect": [
+        0,
+        471,
+        836,
+        470
+      ],
+      "sha256": "e657b4949d81e08eac5f06f88831b88b961193db61794d96ce0155b17956e4a7"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-waterfall-2"
+    ]
+  },
+  {
+    "id": "transition-waterfall-frame-3",
+    "file": "transition-waterfall-wide-3-v1.png",
+    "sha256": "3da70f87a7952d80e66e81f81f55c7c2aa4580a18b93cfa4b2c15364c20ffb15",
+    "source": "exec-affc9e88-3973-4a7b-94bb-6ad84cdd3926.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/waterfall-3.txt",
+    "promptSha256": "f2338c1b20242800631333b32ea1523dbf4e6fdbe7cca46de066263e974ce450",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-waterfall-v1.png": "f692c575ffefee299260a4084e9806a52e834e16bbac97c11299eff4502ae883"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-waterfall-v1.png",
+      "rect": [
+        836,
+        471,
+        836,
+        470
+      ],
+      "sha256": "1d05036fa65c83758c66ed9bbd2fb0084678521a9d628d53de71fe1aaa92554b"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-waterfall-3"
+    ]
+  },
+  {
+    "id": "transition-stars-frame-0",
+    "file": "transition-stars-wide-0-v1.png",
+    "sha256": "3cbf46de7b4012e064e281bc3eacbc9ba8fa087bd2ffb350d68f84313320a496",
+    "source": "exec-dcdceb48-e551-4b0a-a61a-0e9799f1cbee.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/stars-0.txt",
+    "promptSha256": "ed6b6c58309404249a7aed22fd1f62c95c0e2e57c7b80d26967b9fff384b8855",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-stars-v1.png": "76178fb8b49abe255c6d1bb867ff1d1938cb2072f5000f0a8b3861dedbfc56f6"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-stars-v1.png",
+      "rect": [
+        0,
+        0,
+        836,
+        470
+      ],
+      "sha256": "27f1c4e9d69de21e6b04b3631331482228230f308f3436cc23f5d5900eaf266a"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-stars-0"
+    ]
+  },
+  {
+    "id": "transition-stars-frame-1",
+    "file": "transition-stars-wide-1-v1.png",
+    "sha256": "b7d72365c1906f901d9e1dda32a23c122d10b04bbff04adce75a37ce4bd93855",
+    "source": "exec-a458d335-a44b-41e2-8146-8c173d0acc64.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/stars-1.txt",
+    "promptSha256": "b9c152cc7c6ba7934258019cef0334f285574d1e89759015f1d4a01af29e97e3",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-stars-v1.png": "76178fb8b49abe255c6d1bb867ff1d1938cb2072f5000f0a8b3861dedbfc56f6"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-stars-v1.png",
+      "rect": [
+        836,
+        0,
+        836,
+        470
+      ],
+      "sha256": "82705c76907dfab59b8c32c0c44b0e218207dba3f1aec6cb57efe81af56ae99e"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-stars-1"
+    ]
+  },
+  {
+    "id": "transition-stars-frame-2",
+    "file": "transition-stars-wide-2-v1.png",
+    "sha256": "7f8f94bbc03fe677869c818c5e6db1b3a837bb8389a6eb9757d7d6a2ebbfbb97",
+    "source": "exec-25d84f92-b57f-48ae-a46b-ff11f3331ed0.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/stars-2.txt",
+    "promptSha256": "4b345ceb54ccdd6eb96d9290c3cc6b7ed0dcbe1ae9b99f750a531a46c35c92bf",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-stars-v1.png": "76178fb8b49abe255c6d1bb867ff1d1938cb2072f5000f0a8b3861dedbfc56f6"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-stars-v1.png",
+      "rect": [
+        0,
+        471,
+        836,
+        470
+      ],
+      "sha256": "c5032045b128154b4acd20f296308388f8039686cb60125b17be64fe1e3ff9ab"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-stars-2"
+    ]
+  },
+  {
+    "id": "transition-stars-frame-3",
+    "file": "transition-stars-wide-3-v1.png",
+    "sha256": "b5f562b96712fdbac97a1f2498e67c6d30bd3a3aac8ae60a8862974236d8a1a3",
+    "source": "exec-a955752d-bfbf-4645-934c-5a8678d4e2f6.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/stars-3.txt",
+    "promptSha256": "fdb549aade20b87ef59d15ff6195ac5720c88ea9ca9260f65945d4a5b56d4964",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-stars-v1.png": "76178fb8b49abe255c6d1bb867ff1d1938cb2072f5000f0a8b3861dedbfc56f6"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-stars-v1.png",
+      "rect": [
+        836,
+        471,
+        836,
+        470
+      ],
+      "sha256": "7351c760645c94b936bd5f00fb976d7ac0215f247cbe7e53d84151980a49245b"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-stars-3"
+    ]
+  },
+  {
+    "id": "transition-light-frame-0",
+    "file": "transition-light-wide-0-v1.png",
+    "sha256": "5171b645eca3d6ac65af7536af608fc1f6d5fbc606863c2c5fcaab0e0e2e4168",
+    "source": "exec-9c198c7a-4790-4c4d-8734-898b5451b5e2.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/light-0.txt",
+    "promptSha256": "a083b77d23093d27849f15a8a3c8ac3587ca93b30f2e5ef9db1c87578aa43f62",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-light-v1.png": "6a8ede43a62ce37ffbb45eac626ffe949d64411b6a9dd42aaa74fd7628af250e"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-light-v1.png",
+      "rect": [
+        0,
+        0,
+        836,
+        470
+      ],
+      "sha256": "6161cbe618da6a0a6ca142e0828a6beefb9b4bae99b208f12e684547fc3d30df"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-light-0"
+    ]
+  },
+  {
+    "id": "transition-light-frame-1",
+    "file": "transition-light-wide-1-v1.png",
+    "sha256": "fe6f11ac2134ee1f205555df58f2f5e9c0677c03cb9d50138f3a6e75699f2ac0",
+    "source": "exec-790e07a4-790c-467a-9016-711e73eaa656.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/light-1.txt",
+    "promptSha256": "7767f07cc6933cabe4cdcec2c92f1b4e40ffee067562533aca9e0b07cea8a439",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-light-v1.png": "6a8ede43a62ce37ffbb45eac626ffe949d64411b6a9dd42aaa74fd7628af250e"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-light-v1.png",
+      "rect": [
+        836,
+        0,
+        836,
+        470
+      ],
+      "sha256": "1da24592d9674ce7d8c270c33e9ca8cb40a845d467ef5507667cd0578e5277b0"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-light-1"
+    ]
+  },
+  {
+    "id": "transition-light-frame-2",
+    "file": "transition-light-wide-2-v1.png",
+    "sha256": "c7bee5d56c26058b5a7c155cded93f3caf7f421009db23274e5279e2889416d2",
+    "source": "exec-3800e140-0473-46d8-aebc-c101437e56ad.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/light-2.txt",
+    "promptSha256": "65ea8b05cb675da53931859599eaca64665babb26d2bfb5f3ccf14c115acf297",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-light-v1.png": "6a8ede43a62ce37ffbb45eac626ffe949d64411b6a9dd42aaa74fd7628af250e"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-light-v1.png",
+      "rect": [
+        0,
+        471,
+        836,
+        470
+      ],
+      "sha256": "c89782706526701ff437553a456015831c36bb12179801a746fee7b8026003b2"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-light-2"
+    ]
+  },
+  {
+    "id": "transition-light-frame-3",
+    "file": "transition-light-wide-3-v1.png",
+    "sha256": "c6474ab03fdeaac1706d3040322e9cceead4c8910677b4f4d4c1675415280efe",
+    "source": "exec-cd67f06c-4fb9-4513-8e66-5d446e68ad70.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/light-3-repair.txt",
+    "promptSha256": "1ea8ce48ac6a22ae7e556fc0ca2a0c22e6af96b4d3552f4e6c32549f065a5ded",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-light-v1.png": "6a8ede43a62ce37ffbb45eac626ffe949d64411b6a9dd42aaa74fd7628af250e"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-light-v1.png",
+      "rect": [
+        836,
+        471,
+        836,
+        470
+      ],
+      "sha256": "e6894e2eae361ddae491746fd2f44f8af10c92e45b632c8bcda5e9f536441a0e"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-light-3"
+    ]
+  },
+  {
+    "id": "transition-leaves-frame-0",
+    "file": "transition-leaves-wide-0-v1.png",
+    "sha256": "9af121ba1af45b1a160d38c6556000bcdc33d1a02a3baa9150ebe77a3f93146a",
+    "source": "exec-8d50a568-fa36-43b0-ad73-81ae0414b422.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/leaves-0.txt",
+    "promptSha256": "777b83e44039cb1502c0fd68f2bbc06bb10a08469ffe9b04478931be5cbe0d8c",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-leaves-v1.png": "9726d9c8cba0ea4c578d8cc8f06cd203d07be29a80bf87b24ce3de8975af635b"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-leaves-v1.png",
+      "rect": [
+        0,
+        0,
+        836,
+        470
+      ],
+      "sha256": "b313623e0cccd0f78b399ca1ed0dfd30bd99646620f49b1fa9c0ae2fc67d4c59"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-leaves-0"
+    ]
+  },
+  {
+    "id": "transition-leaves-frame-1",
+    "file": "transition-leaves-wide-1-v1.png",
+    "sha256": "392cdd5fb89c2ef3217d677d5a13858d788442f04cba8935bdc26af6213b9ad6",
+    "source": "exec-7fb06850-1907-4400-b279-223e1e957891.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/leaves-1.txt",
+    "promptSha256": "76e984093756eaff1d70a50bc5016ce9fe5bbd276baf34487ef76c51764e8cd6",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-leaves-v1.png": "9726d9c8cba0ea4c578d8cc8f06cd203d07be29a80bf87b24ce3de8975af635b"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-leaves-v1.png",
+      "rect": [
+        836,
+        0,
+        836,
+        470
+      ],
+      "sha256": "3d1483bd1203003490912531f8ce67248ce91bb7627cde014f14ff74575c7235"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-leaves-1"
+    ]
+  },
+  {
+    "id": "transition-leaves-frame-2",
+    "file": "transition-leaves-wide-2-v1.png",
+    "sha256": "3911af9e4eb6c548ee4418d6c6973eb6ad31e3093f45bdaf93a340cce0083dd7",
+    "source": "exec-a2e05c21-d2bd-4c4b-a385-d03c49116cd5.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/leaves-2.txt",
+    "promptSha256": "d9707f7ec5398e3131f6b94c607303c8586a343be4db2bd98d9a26532ab24b91",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-leaves-v1.png": "9726d9c8cba0ea4c578d8cc8f06cd203d07be29a80bf87b24ce3de8975af635b"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-leaves-v1.png",
+      "rect": [
+        0,
+        471,
+        836,
+        470
+      ],
+      "sha256": "c11dbf374caf59cffff0607348bc4f282992ae4d74132167e9698227aa94da59"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-leaves-2"
+    ]
+  },
+  {
+    "id": "transition-leaves-frame-3",
+    "file": "transition-leaves-wide-3-v1.png",
+    "sha256": "0ff78ea61404b57284892ef6c11c54974124a08d71a2886d2a3c1265b189249f",
+    "source": "exec-d44acc1c-cb67-4044-9f76-cda20f195dd1.png",
+    "tool": "built-in image_gen",
+    "transparent_background": false,
+    "prompt": "prompts/widescreen/leaves-3.txt",
+    "promptSha256": "ec2148ccd68e6760144116aa73ae56b3431168a39a54cf26674abdbf7d5197cb",
+    "references": {
+      "art/nz-scenic-journey/production/masters/transition-leaves-v1.png": "9726d9c8cba0ea4c578d8cc8f06cd203d07be29a80bf87b24ce3de8975af635b"
+    },
+    "referenceCrop": {
+      "path": "art/nz-scenic-journey/production/masters/transition-leaves-v1.png",
+      "rect": [
+        836,
+        471,
+        836,
+        470
+      ],
+      "sha256": "4f9b7287ce439456993e8fb10f5872c5c12d546a69d7113dc41983403e4a5bb8"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "names": [
+      "transition-leaves-3"
     ]
   }
 ]

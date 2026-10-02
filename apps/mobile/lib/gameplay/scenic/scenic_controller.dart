@@ -13,6 +13,7 @@ import '../movement/player_input_frame.dart';
 import '../run_completion.dart';
 import '../world/level_checkpoint.dart';
 import 'scenic_run.dart';
+import 'scenic_transition.dart';
 
 const _ambience = [
   'forest',
@@ -158,9 +159,13 @@ class ScenicController extends ChangeNotifier {
   bool get transitioning => cover != ScenicCover.none;
   double get coverProgress => switch (cover) {
     ScenicCover.none => 0,
-    ScenicCover.closing => (coverSeconds / .9).clamp(0.0, 1.0),
+    ScenicCover.closing => (coverSeconds / ScenicTransition.coverSeconds).clamp(
+      0.0,
+      1.0,
+    ),
     ScenicCover.holding => 1,
-    ScenicCover.opening => 1 - (coverSeconds / .9).clamp(0.0, 1.0),
+    ScenicCover.opening =>
+      1 - (coverSeconds / ScenicTransition.revealSeconds).clamp(0.0, 1.0),
   };
   void _notify() {
     if (!closed) notifyListeners();
@@ -258,12 +263,13 @@ class ScenicController extends ChangeNotifier {
     ambientSeconds += 1 / 120;
     if (transitioning) {
       coverSeconds += 1 / 120;
-      if (cover == ScenicCover.closing && coverSeconds >= .9) {
+      if (cover == ScenicCover.closing &&
+          coverSeconds >= ScenicTransition.coverSeconds) {
         cover = ScenicCover.holding;
         coverSeconds = 0;
       }
       if (cover == ScenicCover.holding &&
-          coverSeconds >= .65 &&
+          coverSeconds >= ScenicTransition.displaySeconds &&
           _pending != null) {
         final previous = assets;
         assets = _pending;
@@ -284,7 +290,8 @@ class ScenicController extends ChangeNotifier {
         coverSeconds = 0;
         unawaited(persist());
         _notify();
-      } else if (cover == ScenicCover.opening && coverSeconds >= .9) {
+      } else if (cover == ScenicCover.opening &&
+          coverSeconds >= ScenicTransition.revealSeconds) {
         cover = ScenicCover.none;
         coverSeconds = 0;
         run.revision++;
