@@ -16,6 +16,8 @@ class CampusAtlas extends PaperAtlas {
   static const ink = Color(0xff172c3c);
   static const cream = Color(0xffffebbb);
   static const teal = Color(0xff147e89);
+  static const cyanPlate = Color(0xff04dcef);
+  static const magentaPlate = Color(0xffef408f);
   double _boardingTime = 1;
   String? _previousRide;
 
@@ -38,15 +40,29 @@ class CampusAtlas extends PaperAtlas {
         ..strokeWidth = 2;
       if (mask & 1 == 0) {
         canvas.drawRect(
-          Rect.fromLTWH(bounds.left, bounds.top, bounds.width, 5),
-          Paint()..color = cream,
+          Rect.fromLTWH(bounds.left, bounds.top, bounds.width, 3),
+          Paint()..color = const Color(0xffedb966),
         );
         canvas.drawLine(bounds.topLeft, bounds.topRight, line);
       }
       if (mask & 2 == 0) {
+        canvas.drawLine(
+          bounds.topRight - const Offset(2, 0),
+          bounds.bottomRight - const Offset(2, 0),
+          Paint()
+            ..color = magentaPlate
+            ..strokeWidth = 2,
+        );
         canvas.drawLine(bounds.topRight, bounds.bottomRight, line);
       }
       if (mask & 8 == 0) {
+        canvas.drawLine(
+          bounds.topLeft + const Offset(2, 0),
+          bounds.bottomLeft + const Offset(2, 0),
+          Paint()
+            ..color = cyanPlate
+            ..strokeWidth = 2,
+        );
         canvas.drawLine(bounds.topLeft, bounds.bottomLeft, line);
       }
       if (mask & 4 == 0) {
@@ -189,8 +205,20 @@ class CampusAtlas extends PaperAtlas {
       source.width * scale,
       source.height * scale,
     );
-    // Preserve the source's cyan/magenta registration and halftone fringe.
-    // A uniform expanded silhouette would turn the character into a sticker.
+    // Two offset ink plates preserve the source alpha and halftone fringe.
+    // The original pose stays anchored to the same feet and collision geometry.
+    assets.draw(
+      canvas,
+      name,
+      target.shift(const Offset(-1.6, -.5)),
+      colorFilter: const ColorFilter.mode(cyanPlate, BlendMode.srcIn),
+    );
+    assets.draw(
+      canvas,
+      name,
+      target.shift(const Offset(1.6, .5)),
+      colorFilter: const ColorFilter.mode(magentaPlate, BlendMode.srcIn),
+    );
     assets.draw(canvas, name, target);
     canvas.restore();
   }

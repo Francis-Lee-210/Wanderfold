@@ -129,6 +129,14 @@ identities remain readable but cannot execute. **Workshop QR scanning remains**
 through `lib/playtests/qr_capture.dart` and `qr_decoder.dart`, with its own camera owner, decoder and PIN fallback.
 See [review corrections](../../docs/evidence/2026-10-02-campus-comic-review/README.md).
 
+Known schema-v3 progress from the NZ scenic content branch is preserved,
+including continuation for stages absent from this build. Existing v3 saves
+remain v3; unknown future formats still cannot be overwritten. See
+[save compatibility checks](../../docs/evidence/2026-10-02-campus-save-compatibility/README.md).
+The campus readability pass adds darker terrain, red comic mechanisms, stronger
+cyan/magenta character registration, and matching bilingual courtyard/Hiwa signs;
+see [visual and device verification](../../docs/evidence/2026-10-02-campus-readability/README.md).
+
 The fourteen official tutorial stages select `CampusAppearance` at the campaign
 entry point. The existing simulation, collision geometry, animation states and
 mechanism painter drive the comic atlas. Chapter 5, public levels and device

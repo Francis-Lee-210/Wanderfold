@@ -60,7 +60,7 @@
       "references": [
         "art/campus-comic/p1/images/k01-v2.png"
       ],
-      "status": "integration-review",
+      "status": "superseded",
       "transparent": false,
       "sha256": "bf60625a365bd7443ba4b016695078374fb63f3c63b359c7cfaf72c58cb0d8fe",
       "width": 1844,
@@ -165,7 +165,7 @@
       "references": [
         "art/campus-comic/p1/images/k03-v1.png"
       ],
-      "status": "integration-review",
+      "status": "superseded",
       "transparent": false,
       "sha256": "3530012def701ea8c7860427c75362c32a59f5229a220368d3dbdab379f94163",
       "width": 1536,
@@ -219,7 +219,7 @@
         "art/campus-comic/production/masters/hiwa-backdrop-v1.png": "c742460d8cbea6ca9905b276dc134ff53a087b8dfa82b4bb7220269d93618b9c",
         "art/campus-comic/production/hiwa-facade-reference.jpg": "a3710a81b94a89772be34b32d1423530ee8c1f9755e86a805f6858b5435201c1"
       },
-      "promptVerbatim": "Edit this exact Hiwa campus comic background with one localized change only: add the real University signage to the large pale silver facade panel on the upper LEFT portion of the main Hiwa building, matching the position and dark navy raised letter look of reference2. The sign must read exactly, using these three lines:\nUNIVERSITY OF\nAUCKLAND\nWaipapa Taumata Rau\nThe top two lines are bold uppercase sans-serif, the third is smaller mixed case. Spelling and exact capitalization are critical; M\u0101ori line is directly below AUCKLAND, with enough space and clear legibility. Keep all wording together on that facade, perspective aligned with its existing rectangular panels. Preserve EVERYTHING ELSE: building size, fins, rooftop enclosure, grass, sky, trees, celshading, halftone style, image dimensions, framing and camera. Do not crop, zoom, reposition or redesign anything else. No other text or logo. This is an architectural sign, not a caption or UI.\n",
+      "promptVerbatim": "Edit this exact Hiwa campus comic background with one localized change only: add the real University signage to the large pale silver facade panel on the upper LEFT portion of the main Hiwa building, matching the position and dark navy raised letter look of reference2. The sign must read exactly, using these three lines:\nUNIVERSITY OF\nAUCKLAND\nWaipapa Taumata Rau\nThe top two lines are bold uppercase sans-serif, the third is smaller mixed case. Spelling and exact capitalization are critical; Māori line is directly below AUCKLAND, with enough space and clear legibility. Keep all wording together on that facade, perspective aligned with its existing rectangular panels. Preserve EVERYTHING ELSE: building size, fins, rooftop enclosure, grass, sky, trees, celshading, halftone style, image dimensions, framing and camera. Do not crop, zoom, reposition or redesign anything else. No other text or logo. This is an architectural sign, not a caption or UI.\n",
       "promptVerbatimSha256": "6ebc16d83e32798b6a76d0a25cd6b7ea03669f2188fac0a93034ddc5a2d40903"
     },
     {
@@ -254,7 +254,7 @@
         "art/campus-comic/production/masters/campus-props-v1.png",
         "art/campus-comic/production/masters/clocktower-backdrop-v1.png"
       ],
-      "status": "integration-review",
+      "status": "superseded",
       "transparent": true,
       "sha256": "24753b3ae5bc582496cf588f45e0a6a8df2ea3a6f474fc3150e55be864490658",
       "width": 1536,
@@ -277,7 +277,7 @@
         "art/campus-comic/production/masters/clocktower-backdrop-v1.png",
         "art/campus-comic/production/masters/campus-props-v1.png"
       ],
-      "status": "integration-review",
+      "status": "superseded",
       "transparent": true,
       "sha256": "487bf736d8fd9fef156b8c2b639b95b3da0247cf18a1fa03e025dc5c9118c901",
       "width": 1536,
@@ -290,6 +290,92 @@
       },
       "promptVerbatim": "Final production game sprites, genuinely transparent background. Match reference UoA clocktower and campus comic props: dark navy expressive ink, cream limestone, teal metal, rust gold details, angular cel shading, Ben-Day halftones and narrow cyan/magenta CMYK print misregistration, contemporary American urban comic. No white sticker outline, no watercolor or papercraft. 1536x1024 landscape sprite sheet with EXACTLY THREE separated objects, no captions, no scene, no white background.\nLEFT TWO THIRDS (x60-970,y70-940): one LARGE perfectly circular open clock RIM viewed straight-on, center exactly geometrically circular, no perspective. Entire central disk is a TRANSPARENT HOLE, so a bridge and scenery will show through it. Ring diameter about850px, rim thickness about65px. Rim has aged cream stone outer molding, thin deep teal concentric metal bands, brass screw details, comic halftone shadow. Twelve clear short inward hour ticks, four larger cream numeral medallions at cardinal locations bearing ONLY these readable dark numerals: \"12\" at TOP, \"3\" at RIGHT, \"6\" at BOTTOM, \"9\" at LEFT. Medallions extend inward from the rim but most center remains empty/transparent. NO HANDS, hub, radial spokes, colored arc, arrows or background disk. Precise radial clock geometry. Stylized real clocktower architecture as a floating mechanical game rim.\nTOP RIGHT (x1100-1430,y80-700): a single isolated upright long CLOCK HAND, pointing exactly UP at12o'clock, narrow tapered lance tip, dark teal/ink with cream highlight and rust inner facet. About110px wide by580px tall. Small lower counterweight comprises bottom25% of length; pivot point lies at72% from top. NO clockface or circular rim around it. Fine comic halftone texture.\nBOTTOM RIGHT (x1170-1390,y760-970): one isolated round mechanical clock HUB cap,220pxdiameter, dark teal outersteel, ambercream bevel, central dark navy bolt with a smallcyan/magenta offset. No hand attached.\nLeave60px transparent separation between all objects. Exact three useful production parts. Nothing touches canvas edges.",
       "promptVerbatimSha256": "bbcb7b14ec90abaf4bec7f63157e44e38711f81b761f3901ac7229067bda5e9d"
+    },
+    {
+      "id": "campus-materials-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-b3925941-4b5b-47c8-bb8f-2b037ce2adef.png",
+      "master": "masters/campus-materials-v2.png",
+      "prompt": "prompts/campus-materials-v2.txt",
+      "references": [
+        "art/campus-comic/production/masters/campus-materials-v1.png"
+      ],
+      "status": "integration-review",
+      "transparent": false,
+      "sha256": "9e2c6657a101b52bedc965fbb1f124c565c8902c2c6c24e0710466f440ce7419",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 3107017,
+      "promptSha256": "440c8c05a8fb99ca7ba5f365cce5cbd085f98cbe38785dd9f75bb3f202a949c6",
+      "referenceHashes": {
+        "art/campus-comic/production/masters/campus-materials-v1.png": "3530012def701ea8c7860427c75362c32a59f5229a220368d3dbdab379f94163"
+      },
+      "promptVerbatim": "Use case: style-transfer. Edit this existing 1536x1024 six-cell production terrain texture atlas, preserving EXACT 3 columns by 2 rows grid, each cell 512x512, flat front view, full texture coverage, no margins. Improve contrast of walkable foreground terrain against bright cream/blue University of Auckland comic buildings. Top left concrete and bottom left limestone must become medium-dark graphite/blue-violet stone (not white or cream), with big quiet flat fields and readable black ink joints. Top middle brick becomes rich muted oxblood/terracotta with deep navy joints. Top right steel dark indigo graphite metal. Bottom middle timber dark reddish walnut. Bottom right theatre keeps dark navy-violet panels. Preserve distinct material identities and large modular shapes; no new objects. Strong American printed comic style: bold near-black variable linework, selective clustered Ben-Day dots in shadows, visible controlled cyan and magenta print-misregistration offsets on material edges/cracks. Avoid tiny all-over visual noise, photorealism, white/cream dominant planes, gradients, labels or UI. Keep each exact cell separate and tileable, no cross-cell structures. This is game art, not a sample board with labels.",
+      "promptVerbatimSha256": "265fca1f84f81f936d06725c7cacf3e3e9e6f9a7f27fe4492a449131c24dceb8"
+    },
+    {
+      "id": "campus-mechanisms-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-f5ff70b5-900d-4de5-86be-655b39bd94bb.png",
+      "master": "masters/campus-mechanisms-v2.png",
+      "prompt": "prompts/campus-mechanisms-v2.txt",
+      "references": [
+        "art/campus-comic/production/masters/campus-mechanisms-v1.png"
+      ],
+      "status": "integration-review",
+      "transparent": true,
+      "sha256": "fd885119c625a4b80dfb24a1e180b0b141713e3c50b0e7cbe52c1e05fda06a00",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1468403,
+      "promptSha256": "13d1426cad49042b45a233a71c5701004d345a209753224d5e3837e112f8f813",
+      "referenceHashes": {
+        "art/campus-comic/production/masters/campus-mechanisms-v1.png": "24753b3ae5bc582496cf588f45e0a6a8df2ea3a6f474fc3150e55be864490658"
+      },
+      "promptVerbatim": "Use case: precise-object-edit. Repaint these four existing 2D campus game mechanism sprites for far stronger separation from cream, green and blue UoA campus backgrounds. Preserve the EXACT 1536x1024 atlas layout, silhouettes, dimensions, positions, straight horizontal collision tops and transparent negative space: upper left girder deck, upper right shallow ferry hull, lower left lift support frame, lower right upright ferry control tiller. Replace pale cream/gold dominant surfaces with saturated coral-red / vermilion enamel tops and front panels, dark aubergine/near-black structural beams, small vivid cyan trim accents. Make their outer contours crisp heavy navy-black ink. Use bold graphic cel shading, conspicuous cyan/magenta CMYK offset edges and clustered Ben-Day shadow dots. Palette should read as warm red functional foreground, distinct from light architecture. Preserve bolts, hinges, support geometry and control handle; no extra mechanisms, arrows, labels, words, people or UI. Absolutely no soft glow, drop shadow haze, opaque background, white sticker outline or checkerboard. All space outside the actual four parts must be truly transparent, including the inside of the lift frame. Preserve exact part placements so each can be cropped individually without overlap.",
+      "promptVerbatimSha256": "6c005e989a12ef028bb051a2969987c267c99e21483138be4c5c0e753d630024"
+    },
+    {
+      "id": "campus-clock-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-e0cad22a-a344-4560-a18e-194cac4303bb.png",
+      "master": "masters/campus-clock-v2.png",
+      "prompt": "prompts/campus-clock-v2.txt",
+      "references": [
+        "art/campus-comic/production/masters/campus-clock-v1.png"
+      ],
+      "status": "integration-review",
+      "transparent": true,
+      "sha256": "fd46ea53472565ddefb13629f3300ec5c13c40b766d5c40112be926d421607b1",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2001716,
+      "promptSha256": "5710d09ed97305848730c031f0783e8a4ddde29460b0a20e08ee09a019c91f90",
+      "referenceHashes": {
+        "art/campus-comic/production/masters/campus-clock-v1.png": "487bf736d8fd9fef156b8c2b639b95b3da0247cf18a1fa03e025dc5c9118c901"
+      },
+      "promptVerbatim": "Use case: precise-object-edit. Edit this 1536x1024 game sprite atlas. Keep EXACT layout, dimensions and shapes: large circular clock rim at left with empty transparent center; isolated vertical hand top right; isolated circular hub bottom right. Keep hand pointing up and preserve its pivot/length. Keep correct bold numerals 12 at top, 3 right, 6 bottom, 9 left, no other text. Repaint cream/gold stone and teal frame as vivid coral-red/vermilion enamel with very dark aubergine and navy-black structure, small cyan highlights. Put readable light numeric glyphs on dark ink panels. Bright saturated warm clock foreground must separate from cream ClockTower and blue/green courtyard/Hiwa backgrounds. Strong American comic ink, flat cel planes, clustered Ben-Day dots, clearly visible cyan/magenta print misregistration on edges. Strong dark silhouette. No white sticker keyline. No soft glow/haze/drop shadow, no background or checkerboard. Preserve true alpha transparency outside the pieces and THROUGH THE ENTIRE EMPTY CLOCK CENTER. Three detached sprites only, identical placements and geometry, no extra elements.",
+      "promptVerbatimSha256": "b377dea9717446671dd465f8dd1725d49fb2a020f5bf9ba41858dfbdaa0a17cf"
+    },
+    {
+      "id": "courtyard-backdrop-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-1c5bc7a1-65d4-47e0-ae7d-2c08680b5a87.png",
+      "master": "masters/courtyard-backdrop-v2.png",
+      "prompt": "prompts/courtyard-backdrop-v2.txt",
+      "references": [
+        "art/campus-comic/production/masters/courtyard-backdrop-v1.png",
+        "art/campus-comic/production/masters/hiwa-backdrop-v2.png"
+      ],
+      "status": "integration-review",
+      "transparent": false,
+      "sha256": "e70fd304201935dee6039d9afa55ee7675e157b6fc6c6358533c549e2e338455",
+      "width": 1844,
+      "height": 853,
+      "bytes": 3088311,
+      "promptSha256": "d9a5789477dd3744dbb584542f7f3a9d9a9e0e81db47dc8f33606f01079d0e00",
+      "referenceHashes": {
+        "art/campus-comic/production/masters/courtyard-backdrop-v1.png": "bf60625a365bd7443ba4b016695078374fb63f3c63b359c7cfaf72c58cb0d8fe",
+        "art/campus-comic/production/masters/hiwa-backdrop-v2.png": "8b4cf8743229ff1a7c2ddb48a1f728a1fdf3bc9704e2a2cb23ba50880341505a"
+      },
+      "promptVerbatim": "Use case: precise-object-edit / text-localization. Image 1 is the EDIT TARGET: the wide courtyard background. Image 2 is a REFERENCE ONLY: the same Hiwa building viewed from another angle, showing the CORRECT SIGNAGE ARRANGEMENT. Keep image 1 courtyard composition, building geometry, windows, canopy, trees, tables, sky, lawn, perspective, ink and halftone style unchanged. Correct ONLY the sign on the UPPER cream metal facade band of the central building in image 1. Match image 2 with a compact three-line LEFT-ALIGNED block: line 1 \"UNIVERSITY OF\", line 2 \"AUCKLAND\", line 3 \"Waipapa Taumata Rau\" as ONE single small line. The Māori line must be immediately below AUCKLAND, substantially smaller, sharing its left edge and staying within the same original upper facade band. Resize and slightly raise the English block as needed so all three lines fit INSIDE the existing cream panel, ABOVE its bottom edge and above the blue windows; preserve facade ribs behind letters. Approximate target block in image 1 is x1035..1195, y195..262 on the 1844x853 canvas, adjusted to architectural perspective. Do NOT extend the cream facade downwards, do NOT cover any lower windows with a white rectangle, do NOT put Māori on a separate lower floor, do NOT split it into two lines. Correct spelling verbatim. Do not copy the view or composition of image 2. Maintain the wide 1844x853 courtyard framing.",
+      "promptVerbatimSha256": "e9c29df41f38e9e6e77f8f7184002a95868b5342aa9e2a5dae6dbbda6220873c"
     }
   ]
 }

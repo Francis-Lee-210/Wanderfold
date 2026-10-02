@@ -21,6 +21,11 @@ masters alone do not prove a completed level or a hardware test.
 
 Hiwa v2 adds the user-requested **UNIVERSITY OF AUCKLAND** and
 **Waipapa Taumata Rau** sign. Its superseded unsigned v1 remains as provenance.
+Courtyard v2 now uses the same sign layout: two English lines followed by a
+single smaller, left-aligned Māori line inside the upper cream facade band.
+It uses both the original courtyard plate and Hiwa v2 as references; no panel
+extends over the lower glazing. Superseded courtyard v1 remains in `masters/`
+for provenance but is no longer bundled in the app.
 The exterior is based on the [facade supplier's project photograph](https://www.thermosash.co.nz/project-gallery/education/university-of-auckland-recreation-and-wellness-centre-hiwa/).
 The supplier reference is archived only as art research and is not bundled in
 the application. The invented exterior lift is a game device, not a claim about
@@ -44,9 +49,17 @@ Bent knees shorten the body without resizing the head. Material swatches repeat
 at a fixed world scale. Moving bridge decks stretch a dedicated narrow girder
 region to the authoritative width and 12-unit contact height; folding sections
 use the same part under their existing local transforms. Character edges use
-only the original CMYK registration and halftone pixels, with no expanded cream
-keyline. Prop rectangles follow the actual generated layout and retain
+the original halftone pixels plus cyan/magenta plates offset by 1.6 world units
+in opposite horizontal directions (0.5 vertically), with no cream keyline.
+Prop rectangles follow the actual generated layout and retain
 transparent gutters, rather than assuming a perfect requested grid.
+
+The v2 material and mechanism sheets use graphite/violet ground, narrow warm
+contact edges, vermilion bridge/ferry/lift bodies, and a dark-faced red clock.
+Ben-Day dots and visible CMYK edges distinguish playable surfaces from pale
+campus architecture. The new sheets retain existing geometry, tracks, pivot
+positions, state cues and controls. Exact generation prompts are under
+`prompts/`; generated master bytes are unchanged in the Mobile export.
 
 All generated masters were visually inspected. Transparent character frames
 were also drawn over alternating light/dark grounds by the actual Flutter image
