@@ -54,6 +54,14 @@ the campus-only title/Attempt background fill. Integrate main's schema-v3 save
 reader and scenic 5-3/round-door 5-4 without changing those stage identities or
 artwork. See [current integration evidence](evidence/2026-10-02-campus-official-integration/README.md).
 
+**2026-10-02 story planning addition:** The [English story CG guide](SWAYBOUND_STORY_CG_GUIDE.md)
+now defines six future comic/picture-book sequences, including the campus
+introduction, bookshop transformation, colour memories and return to the desk.
+This supersedes the earlier three-CG exclusion for **planning only**. Samples
+and user selection precede production/functionality, followed by physical-phone
+review. Preserve the scenic order **Sky Tower → CG05 → 5-3 orchard closing →
+5-4**. No CG assets or runtime are implemented in this documentation addition.
+
 The [P0 baseline](evidence/2026-10-02-campus-comic-baseline/README.md) preserves
 the current maps, hashes, teaching text, renderer images and synthetic save
 fixtures. The user waived real-phone save backup on 2026-10-02; it is not a P0

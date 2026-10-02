@@ -8,6 +8,16 @@ Final whole-product acceptance remains separate. The shared Paper Theatre produc
 candidate and its remaining acceptance work are described in the
 [art source guide](../art/paper-theatre/README.md).
 
+## Planned story sequences
+
+The [story CG guide](SWAYBOUND_STORY_CG_GUIDE.md) defines six future landscape
+comic/picture-book sequences with automatic first playback and locked/unlocked
+replay controls. This is a plan, not current gameplay. In particular, CG05 is
+planned **after Sky Tower and before the existing 5-3 orchard closing**; only
+the orchard's actual exit completes 5-3 and leads to 5-4. The guide covers
+panel direction, continuity, phone framing, persistence, samples, production
+and user device review without changing the current eighteen-stage campaign.
+
 ## Playing and progress
 
 The journey uses a compact chapter strip and selectable paper stage cards.
@@ -420,4 +430,4 @@ input checks do not claim a fresh editor export or real-phone acceptance.
 
 The current playable sequence is **5-1 Glowworm Cavern → 5-2 Alpine Ascent → 5-3 The Colours Along the Way → 5-4 Beyond the Round Door**, with normal completion unlocks. The round-door stage keeps `round-door-journey`, its existing content hash, checkpoints and results. Only entering the final door after the paintbrush gift completes it; the feast or skipping that scene alone does not. See the [current 5-4 guide](SWAYBOUND_CHAPTER_5_LEVEL_4_GUIDE.md).
 
-**5-3 is now playable**, giving **19 story stages and four labs**. New journeys complete 5-3 to unlock 5-4. Progress schema 3 retains earlier clears and a dedicated legacy round-door access flag; schema 1/2 Alpine completion or validated round-door resume evidence preserves old access without inventing scenic completion. The two-slot checksum/recovery scheme and round-door content hash are unchanged. See the [scenic implementation](SWAYBOUND_SCENIC_IMPLEMENTATION.md). The [historical 5-3 handoff](SWAYBOUND_CHAPTER_5_LEVEL_3_IMPLEMENTATION.md) remains a record of round-door production before renumbering.
+**5-3 is now playable**, giving **18 story stages and four labs** after the camera-only tutorial retirement. New journeys complete 5-3 to unlock 5-4. Progress schema 3 retains earlier clears and a dedicated legacy round-door access flag; schema 1/2 Alpine completion or validated round-door resume evidence preserves old access without inventing scenic completion. The two-slot checksum/recovery scheme and round-door content hash are unchanged. See the [scenic implementation](SWAYBOUND_SCENIC_IMPLEMENTATION.md). The [historical 5-3 handoff](SWAYBOUND_CHAPTER_5_LEVEL_3_IMPLEMENTATION.md) remains a record of round-door production before renumbering.

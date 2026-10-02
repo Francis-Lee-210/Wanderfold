@@ -27,7 +27,9 @@ from 4-1 and 4-4 while retaining their other mechanisms and geometry. Completed
 records survive; removed/changed-map continuations use the existing warning
 and restart path. Historical camera maps remain readable but fail simulation
 and public/playtest capability validation. QR capture/decoding remains intact.
-The three independent story CGs remain outside this PR.
+Story CG implementation remains outside this PR. The later user-requested
+[six-sequence guide](../../SWAYBOUND_STORY_CG_GUIDE.md) is included as planning
+only; samples, production and functionality have not started.
 
 ## Main integration and recovery
 
@@ -110,14 +112,41 @@ completion, 5-4 unlocking and the round-door finale.
 ![4-4 completion offers 5-1](campus-completed.png)
 ![The next route opens Chapter 5](campus-next-chapter-five.png)
 
-The current normal-entry Release binary was built but not installed in this
-delivery. The earlier iPhone installation covered the background pass before
-this main/UI integration. Fresh iPhone/Android gameplay, hardware sensors,
-sustained frame pacing, thermal behavior and memory remain unverified. Tests
-and build success do not constitute the user's final visual acceptance.
+At the initial integration handoff, the normal-entry Release binary had been
+built but not installed. The follow-up installation below supersedes that
+installation status. Fresh iPhone/Android gameplay, hardware sensors,
+sustained frame pacing, thermal behavior and memory remain unverified. Tests,
+installation and launch do not constitute the user's final visual acceptance.
 
 The API database integration suite and a new interactive browser journey were
 not rerun; this delivery changes neither database schema nor browser UI.
 Public camera capability rejection is covered by the API unit and compiled
 runtime checks. Image source/provenance is recorded; the human author remains
 responsible for permissions and applicable AI-use acknowledgement.
+
+## Story-guide and iPhone follow-up — 2 October 2026
+
+Added the English six-sequence story CG plan and links from the mobile README,
+campaign and campus guides. The user clarified that **Sky Tower → CG05 → the
+existing 5-3 orchard closing → 5-4** must be preserved. This is documentation
+only; no CG assets, runtime, save schema or current scene order changed. The
+campaign guide's stale 19-stage count is corrected to the current 18.
+
+The existing signed Release from runtime `9c0cba9`, built from ordinary
+`lib/main.dart`, was installed in place on the connected iPhone 16 Pro. No
+uninstall, save reset, private-save inspection or backup was performed.
+All fourteen campus PNG hashes and all four Chapter 5 stage manifests were
+rechecked against the installed bundle input and matched current source.
+
+| Command / check | Result |
+| --- | --- |
+| `xcrun devicectl device install app --device <connected-device> apps/mobile/build/ios/iphoneos/Runner.app --json-output /tmp/campus-story-install.json` | Successful in-place installation of `nz.ac.auckland.cs734.swaybound`; device identifier omitted here. |
+| `xcrun devicectl device process launch --device <connected-device> --terminate-existing nz.ac.auckland.cs734.swaybound --json-output /tmp/campus-story-launch.json` | First attempt was blocked by device lock. After the user unlocked the phone, the same command succeeded. This proves launch, not gameplay acceptance. |
+| Guide structure/local-link validation with Python | 18 sections, six detailed CG storyboards, six stable sequence IDs, 23 valid local links and balanced fenced blocks. Orchard continuity and final lettering requirements checked. |
+| `git diff --check` and project Skills ignore check | Passed for the documentation follow-up; Skills remain ignored/untracked. The earlier full-PR exact-prompt whitespace exception remains unchanged. |
+
+Application suites were not rerun for this documentation-only addition. The
+runtime and asset validation above still applies to `9c0cba9`; future CG
+functionality has no implementation or test-pass claim. PR wording is aligned
+with the repository template and the earlier Chapter 5 PRs, retaining actual
+evidence, pending human declarations and device-acceptance boundaries.
