@@ -144,3 +144,18 @@ check also fixed nondeterministic ordering of reused terrain entries; both
 manifests retain identical data and now pass under different Python hash seeds.
 No push, pull request or merge was performed. See the
 [verification record](evidence/2026-10-02-scenic-widescreen/README.md).
+
+## Rotorua steam overlay rollback — 2026-10-02
+
+The visibility correction reused `transition-steam-0` with a soft mask, alpha
+fade and slow translation over the geothermal scene. The user rejected that
+approach and requested a rollback. Only `_steam` and its call are restored from
+the version before `777a994`: the original translucent moving ovals, pool
+bubbles and nine-second clearing behaviour return. All independent widescreen
+frames, 4.8-second transitions, teammate prompt documentation and unrelated
+scene refinements remain unchanged. Orchard NPC walking is still deferred.
+
+Verification: the focused rendering test passed, analysis reported no issues,
+and the full mobile suite passed 985 tests with one existing Web-only skip.
+See the [rollback evidence](evidence/2026-10-02-scenic-widescreen/README.md#rotorua-only-rollback).
+This rollback has not been reinstalled on the iPhone.

@@ -75,5 +75,6 @@ Each transition lasts about 4.8 seconds: 1.1 cover, 2.6 display, 1.1 reveal.
 Four 0.425-second complete holds and three 0.3-second crossfades fill the display
 phase. Delayed loading holds the last opaque painting. Phone-sized frames fit
 without stretching; other aspect ratios retain the entire painting over a soft
-painted surround. Rotorua also reuses the first painted steam frame as a stronger,
-softly masked fog layer in its preserved nine-second interaction.
+painted surround. The steam paintings are used for scene transitions only;
+Rotorua's interaction retains its original procedural steam rendering after
+the user rejected the temporary transition-image overlay.

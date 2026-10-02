@@ -214,11 +214,11 @@ The user has not requested that Te Paki become an automatic cinematic. Retain it
 
 **Preserved performance:** Retain Rotorua’s original nine-second steam-clearing reveal, its gentle camera emphasis, and the protagonist’s late viewing/waving pose. Reducing the hotspot count and replacing the path do not authorize removing or shortening this established interaction.
 
-**Latest visibility correction:** Steam must be plainly visible before and during
-the opening of the interaction. Use layered painted billows with a clear
-dense-to-clear change, then reveal the colourful pools gradually. Preserve the
-nine-second duration, one repeatable hotspot, camera emphasis, bench and late
-traveller pose. This is a visibility correction, not a replacement interaction.
+**Latest rollback:** Restore the steam rendering used before the visibility
+correction. The user rejected overlaying a transition painting on the Rotorua
+interaction. Keep the original nine-second steam reveal, one repeatable hotspot,
+camera emphasis, bench and late traveller pose. The independently approved
+widescreen transition frames and 4.8-second transition timing remain in place.
 
 ### 5.5 Napier · A paper city at dusk
 

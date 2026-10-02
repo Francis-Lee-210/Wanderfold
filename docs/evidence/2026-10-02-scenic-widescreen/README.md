@@ -2,6 +2,12 @@
 
 Date: 2026-10-02 (Pacific/Auckland). Issue #91.
 
+**Subsequent Rotorua rollback:** The user rejected the transition-image steam
+overlay shown in this checkpoint. Rotorua's original procedural steam rendering
+has been restored. The steam screenshots and Rotorua segment of the recording
+below are historical evidence of the rejected overlay, not the current effect.
+The widescreen frames, transition timing and teammate guide remain current.
+
 The approved transition paintings are preserved in their original ten atlases.
 Forty precise source crops were independently outpainted at the sides using the
 built-in image generator. Selected outputs are 1846–1847 × 851–852 pixels,
@@ -110,3 +116,29 @@ delivery. Private save files and device logs remain in ignored local storage.
 No save reset, overwrite or teleport was performed. Physical playtest acceptance
 and device performance measurements remain for the user's testing; successful
 installation and launch alone do not establish either.
+
+## Rotorua-only rollback
+
+The original `_steam` method and its call are byte-identical to `777a994^`.
+Every other byte of the scene painter is unchanged from `377736d`; assets,
+transition timing and controller logic are unchanged. The
+[restored entry render](rotorua-restored.png) shows the scene without the
+transition-image overlay. This targeted rollback uses the existing visual test
+at phone and tablet sizes; it adds no new animation or character changes.
+
+Commands run from the repository root:
+
+```bash
+/Users/rione1/flutter/bin/dart format apps/mobile/lib/gameplay/scenic/scenic_scene.dart
+SCENIC_CAPTURE_DIR="$PWD/.tmp/issue-91/rotorua-rollback/visual" SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/scenic/scenic_visual_test.dart
+SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze --no-pub
+SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub
+git diff --check
+```
+
+The iPhone installation documented above predates this rollback. This rollback
+does not reinstall or launch the app, or access campaign saves.
+
+Results: the focused production-rendering test passed; static analysis reported
+no issues; all 985 mobile tests passed with one existing Web-only skip;
+`git diff --check` passed. The restored phone-sized entry render was inspected.
