@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../presentation/paper_palette.dart';
 
-/// Shared top controls for ordinary maps and the official cavern stage.
+/// Shared top controls for ordinary maps and every official campaign chapter.
 class LevelHud extends StatelessWidget {
   const LevelHud({
     super.key,
@@ -13,14 +13,12 @@ class LevelHud extends StatelessWidget {
     this.onRestart,
     this.onTogglePause,
     this.textColor = PaperPalette.ink,
-    this.textBackgroundColor,
   });
   final String title;
   final int attempts;
   final bool paused;
   final VoidCallback? onExit, onRestart, onTogglePause;
   final Color textColor;
-  final Color? textBackgroundColor;
 
   @override
   Widget build(BuildContext context) => Row(
@@ -38,19 +36,12 @@ class LevelHud extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
             color: textColor,
-            backgroundColor: textBackgroundColor,
             fontSize: 18,
             fontWeight: FontWeight.w700,
           ),
         ),
       ),
-      Text(
-        'Attempt $attempts',
-        style: TextStyle(
-          color: textColor,
-          backgroundColor: textBackgroundColor,
-        ),
-      ),
+      Text('Attempt $attempts', style: TextStyle(color: textColor)),
       const SizedBox(width: 8),
       IconButton.filledTonal(
         tooltip: 'Restart options',

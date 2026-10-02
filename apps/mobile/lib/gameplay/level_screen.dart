@@ -1141,9 +1141,6 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
                           left: 12,
                           right: 12,
                           child: LevelHud(
-                            textBackgroundColor: widget.campusAppearance == null
-                                ? null
-                                : const Color(0xf2fff3d7),
                             title: widget.title,
                             attempts: simulation.attempts,
                             paused: simulation.paused,

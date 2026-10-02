@@ -33,10 +33,13 @@ The supplier reference is archived only as art research and is not bundled in
 the application. The invented exterior lift is a game device, not a claim about
 the real building. The earlier user courtyard photograph is not relabelled.
 
-## Background colour holds — pending user inspection
+## Background colour holds
 
 The user approved the courtyard sample and requested the same selective comic
-treatment across the campus backgrounds, with **no commit before inspection**.
+treatment across the campus backgrounds, initially with **no commit before
+inspection**. The later official-integration request authorizes committing the
+artwork, pushing the feature branch and creating a PR; device acceptance remains
+separate. See [current integration evidence](../../../docs/evidence/2026-10-02-campus-official-integration/README.md).
 Current plates are Courtyard v4, Hiwa v4, ClockTower v3, harbour v3, city v3 and
 three standalone interior v2 panoramas. Bright facades and the corrected signs
 remain. Slate-blue background inks, quieter window/leaf detail and larger colour

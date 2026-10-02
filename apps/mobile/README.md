@@ -129,9 +129,10 @@ identities remain readable but cannot execute. **Workshop QR scanning remains**
 through `lib/playtests/qr_capture.dart` and `qr_decoder.dart`, with its own camera owner, decoder and PIN fallback.
 See [review corrections](../../docs/evidence/2026-10-02-campus-comic-review/README.md).
 
-Known schema-v3 progress from the NZ scenic content branch is preserved,
-including continuation for stages absent from this build. Existing v3 saves
-remain v3; unknown future formats still cannot be overwritten. See
+The integrated campaign uses main's schema-v3 progress format, including scenic
+5-3 and legacy access to 5-4. Existing v1/v2 saves migrate through the same reader;
+v3 saves remain readable and unknown future formats cannot be overwritten.
+Continuations for temporarily absent stages remain preserved. See
 [save compatibility checks](../../docs/evidence/2026-10-02-campus-save-compatibility/README.md).
 Courtyard signage now matches Hiwa's bilingual layout. At the user's request,
 the subsequent darker terrain, red mechanism art and extra character registration
@@ -142,8 +143,15 @@ The subsequent background-only colour-hold pass replaces eight campus settings
 while retaining that foreground. Complete landscape panoramas fit proportionally
 inside the display safe area; newly painted scene extensions fill spare space.
 Visible cyan/magenta print offsets are retained. Cropped background panning is removed without changing camera following, map geometry or
-character scale. This pass is uncommitted pending user inspection. See
+character scale. See
 [phone-ratio previews and checks](../../docs/evidence/2026-10-02-campus-background-color-holds/README.md).
+
+Use the normal `lib/main.dart` entry: **Home → Play official levels → Chapters
+1–4**. The fourteen campus stages use the same `LevelHud`, `ThumbControls`,
+`LevelMenuPanel`, settings and campaign completion actions as Chapter 5. The
+stage title and Attempt text have no background fill. Completing **4-4 ·
+Homeward Light** offers **Next · 5-1 · Glowworm Cavern**; Chapter 5 retains its
+current four-stage order. See [official integration verification](../../docs/evidence/2026-10-02-campus-official-integration/README.md).
 
 The fourteen official tutorial stages select `CampusAppearance` at the campaign
 entry point. The existing simulation, collision geometry, animation states and

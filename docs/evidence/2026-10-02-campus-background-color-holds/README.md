@@ -1,8 +1,9 @@
 # Campus background colour holds and phone framing
 
-Work is based on `8cc75f8`, with **no commit, staging, push, PR or merge**.
-The user requested inspection before committing this pass. The earlier standing
-permission to commit implementation milestones does not override that request.
+Historical pre-integration review record, based on `8cc75f8`. This pass was
+originally left uncommitted for inspection. The subsequent official-integration
+request explicitly authorizes commit, feature-branch push and a PR. It supersedes
+that earlier Git restriction; see the [current delivery record](../2026-10-02-campus-official-integration/README.md).
 
 ## Change and review boundary
 
@@ -99,7 +100,7 @@ and all active campus image hashes were compared against the signed bundle
 again. Installation and launch are verified; user gameplay and visual acceptance
 remain pending. Raw device-tool responses stay outside the repository.
 
-HEAD remains `8cc75f8`; the index is empty. Skills remain ignored and untracked.
-All changes are left in the working tree for review, with no commit or external
-Git action. Final asset generation used the built-in tool, not the API/CLI
+At the end of this original review, HEAD remained `8cc75f8`, the index was empty,
+and all changes were left in the working tree. Skills remained ignored and
+untracked. Final asset generation used the built-in tool, not the API/CLI
 fallback. Current and superseded source files remain versioned by filename.

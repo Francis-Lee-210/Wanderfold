@@ -1,5 +1,13 @@
 # Campus branch: preserve known v3 journey saves
 
+Historical record for the pre-integration campus branch. The subsequent
+[official integration](../2026-10-02-campus-official-integration/README.md)
+retains main's complete schema-v3 reader/writer and v1/v2 migration, including
+validated legacy access to the renumbered 5-4. The temporary v2 writer described
+below is superseded. Absent-stage preservation and unknown-future protection
+remain covered by synthetic regression tests; private device copies were not
+read again during integration.
+
 The reported error appeared immediately after updating the app and opening
 **Play official levels**. Read-only device inspection identified two intact
 schema-v3 save slots. This campus branch understood v2, so its future-version

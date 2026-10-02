@@ -40,10 +40,19 @@ correction, illustrated scene extensions replace the rejected solid side
 mattes, and cyan/magenta registration is more visible. The central 80% is kept
 in the safe frame; the outer painted scenery absorbs phone ratio differences
 without stretching or mirroring. Normal foreground/HUD occlusion remains.
-No map, save or gameplay changes are included. The latest instruction is
-**do not commit this pass before user inspection**, overriding the general
-milestone-commit permission below. See
+No map, save or gameplay changes are included in that background pass. Its
+original instruction was **do not commit before user inspection**; the subsequent
+official-integration delivery authorization below supersedes that Git restriction. See
 [the review evidence](evidence/2026-10-02-campus-background-color-holds/README.md).
+
+**2026-10-02 official integration and delivery:** The user now authorizes commit,
+feature-branch push and a pull request. PR merging and direct pushes to main
+remain excluded. The normal Home → Play official levels flow contains fourteen
+campus tutorials followed by main's four Chapter 5 stages. All chapters reuse
+the shared HUD, paper menus, controls, settings and completion actions; remove
+the campus-only title/Attempt background fill. Integrate main's schema-v3 save
+reader and scenic 5-3/round-door 5-4 without changing those stage identities or
+artwork. See [current integration evidence](evidence/2026-10-02-campus-official-integration/README.md).
 
 The [P0 baseline](evidence/2026-10-02-campus-comic-baseline/README.md) preserves
 the current maps, hashes, teaching text, renderer images and synthetic save
@@ -283,7 +292,7 @@ uoa-clocktower.jpeg
 5. **P4 完整回归：**14 关路线、机制、恢复与四个实验兼容；旧相机机关拒绝执行、QR 扫码保留；旧第五章表现未受全局开关污染。
 6. **P5 真机验收：**完整 iPhone 横屏体验、Android 构建/启动与有条件的设备验证，按反馈继续局部调整。
 
-每个可独立回退、通过相应检查的阶段可做本地 commit；不必刻意减少次数，也不按每个文件机械提交。不要把生成源图、接入和补丁混成不可拆的巨大提交。当前授权不包括 push、PR 或 merge；后续执行时以用户最新授权为准。
+每个可独立回退、通过相应检查的阶段可做本地 commit；不必刻意减少次数，也不按每个文件机械提交。不要把生成源图、接入和补丁混成不可拆的巨大提交。最新正式接入授权包括 commit、推送功能分支和创建 PR；仍不允许 merge 或直接推送 main。
 
 ## 11. 验证与验收
 

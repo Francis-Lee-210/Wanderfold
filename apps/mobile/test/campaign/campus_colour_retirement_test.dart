@@ -123,12 +123,15 @@ void main() {
     expect(library.next(library.byId('quiet-gallery'))!.id, 'shadow-theatre');
     final old = _read('$_baseline/maps/campaign.json');
     final current = _read('assets/levels/campaign.json');
+    final expectedIds = (old['levels'] as List)
+        .where((e) => e['id'] != 'colour-garden')
+        .map((e) => e['id'])
+        .toList();
+    // Main added scenic 5-3 after this immutable campus baseline was captured.
+    expectedIds.add('nz-scenic-journey');
     expect(
       (current['levels'] as List).map((e) => e['id']).toList(),
-      (old['levels'] as List)
-          .where((e) => e['id'] != 'colour-garden')
-          .map((e) => e['id'])
-          .toList(),
+      expectedIds,
     );
     final storage = MemoryCampaignStorage()
       ..value = CampaignProgress.decode(
