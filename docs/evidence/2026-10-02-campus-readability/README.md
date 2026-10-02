@@ -1,5 +1,10 @@
 # Campus readability and matching Hiwa signage
 
+**Historical / rejected visual direction:** After this version was installed,
+the user requested reverting all of its new artwork except the courtyard sign.
+The following describes commit `e3bf64f`, not the current visual direction.
+See [the selective rollback](../2026-10-02-campus-art-rollback/README.md).
+
 This follow-up addresses the user's phone review of pale surfaces and mechanisms,
 low character contrast, and the courtyard's missing/misplaced Māori sign. See
 [the separate save compatibility fix](../2026-10-02-campus-save-compatibility/README.md)

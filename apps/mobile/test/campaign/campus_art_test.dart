@@ -173,53 +173,6 @@ void main() {
         await picture.toImage(934, 432),
       );
       picture.dispose();
-      // Capture actual renderer registration at the game's 56-unit body height,
-      // with both travel directions and light/dark backgrounds for visual QA.
-      if (output != null) {
-        const poses = [
-          'idle-0',
-          'run-0',
-          'run-1',
-          'run-2',
-          'run-3',
-          'jump-0',
-          'fall-0',
-          'landing-0',
-          'death-0',
-          'death-2',
-          'finish-0',
-          'finish-2',
-        ];
-        final contactRecorder = ui.PictureRecorder();
-        final contactCanvas = ui.Canvas(contactRecorder);
-        for (var row = 0; row < 2; row++) {
-          for (var col = 0; col < poses.length; col++) {
-            contactCanvas.save();
-            contactCanvas.translate(col * 96.0, row * 104.0);
-            contactCanvas.drawRect(
-              const Rect.fromLTWH(0, 0, 96, 104),
-              Paint()
-                ..color = row == 0
-                    ? const Color(0xfffaf3e2)
-                    : const Color(0xff172c3c),
-            );
-            contactCanvas.translate(48 - sim.player.x, 0);
-            scene.atlas.draw(
-              contactCanvas,
-              'traveller-${poses[col]}',
-              Rect.fromLTWH(sim.player.x - 10, 46, 20, 40),
-              mirror: row == 1,
-            );
-            contactCanvas.restore();
-          }
-        }
-        final contact = contactRecorder.endRecording();
-        await save(
-          'character-registration-contact.png',
-          await contact.toImage(1152, 208),
-        );
-        contact.dispose();
-      }
       scene.atlas.dispose();
       assets.dispose();
     },
@@ -337,7 +290,6 @@ void main() {
           );
           await tester.pump(const Duration(milliseconds: 16));
         }
-        await tester.runAsync(game.ready);
         for (var i = 0; i < 60; i++) {
           await tester.pump(const Duration(milliseconds: 16));
         }

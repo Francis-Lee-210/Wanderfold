@@ -427,68 +427,68 @@
     "campus-bridge-deck": {
       "asset": "campus-mechanisms-v1",
       "rect": [
-        24,
-        201,
-        719,
-        117
+        27,
+        207,
+        713,
+        104
       ]
     },
     "campus-ferry-hull": {
       "asset": "campus-mechanisms-v1",
       "rect": [
-        782,
-        186,
-        732,
-        167
+        798,
+        194,
+        709,
+        157
       ]
     },
     "campus-lift-frame": {
       "asset": "campus-mechanisms-v1",
       "rect": [
-        28,
-        530,
-        715,
-        355
+        31,
+        569,
+        707,
+        343
       ]
     },
     "campus-ferry-tiller": {
       "asset": "campus-mechanisms-v1",
       "rect": [
-        1057,
-        525,
-        206,
-        377
+        1054,
+        558,
+        196,
+        368
       ]
     },
     "campus-clock-hand": {
       "asset": "campus-clock-v1",
       "rect": [
-        1215,
-        58,
-        111,
-        608
+        1220,
+        63,
+        99,
+        598
       ],
       "anchor": [
-        55,
-        312
+        50,
+        307
       ]
     },
     "campus-clock-rim": {
       "asset": "campus-clock-v1",
       "rect": [
-        73,
-        24,
-        946,
-        941
+        80,
+        28,
+        936,
+        936
       ]
     },
     "campus-clock-hub": {
       "asset": "campus-clock-v1",
       "rect": [
-        1131,
-        687,
-        275,
-        268
+        1138,
+        692,
+        260,
+        260
       ]
     }
   }

@@ -19,13 +19,12 @@ remain state-driven. The additional cream character outline has been removed;
 source CMYK misregistration and halftone edges remain. See the
 [review correction evidence](evidence/2026-10-02-campus-comic-review/README.md).
 
-**2026-10-02 readability and save follow-up:** Courtyard v2 matches Hiwa v2's
-sign placement, with a single Māori line inside the original facade band.
-Darker ground, vermilion mechanisms and stronger cyan/magenta character plates
-improve visibility while preserving approved scale, poses and mechanics.
-The campaign reader also preserves known v3 saves from the scenic branch,
-including absent-stage continuations, without adding scenic gameplay here.
-See [readability verification](evidence/2026-10-02-campus-readability/README.md)
+**2026-10-02 user-directed selective rollback:** The user rejected the subsequent
+readability pass as too deliberate. Only Courtyard v2's corrected Māori sign
+remains; materials, mechanism sheets and character rendering are restored to
+the version before `e3bf64f`. Courtyard's single Māori line follows Hiwa v2's
+original facade-band placement. The separate known-v3 save compatibility fix
+remains. See [rollback verification](evidence/2026-10-02-campus-art-rollback/README.md)
 and [save compatibility](evidence/2026-10-02-campus-save-compatibility/README.md).
 
 The [P0 baseline](evidence/2026-10-02-campus-comic-baseline/README.md) preserves

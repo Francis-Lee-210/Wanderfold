@@ -133,9 +133,10 @@ Known schema-v3 progress from the NZ scenic content branch is preserved,
 including continuation for stages absent from this build. Existing v3 saves
 remain v3; unknown future formats still cannot be overwritten. See
 [save compatibility checks](../../docs/evidence/2026-10-02-campus-save-compatibility/README.md).
-The campus readability pass adds darker terrain, red comic mechanisms, stronger
-cyan/magenta character registration, and matching bilingual courtyard/Hiwa signs;
-see [visual and device verification](../../docs/evidence/2026-10-02-campus-readability/README.md).
+Courtyard signage now matches Hiwa's bilingual layout. At the user's request,
+the subsequent darker terrain, red mechanism art and extra character registration
+were reverted; the earlier artwork remains active. See
+[the selective rollback](../../docs/evidence/2026-10-02-campus-art-rollback/README.md).
 
 The fourteen official tutorial stages select `CampusAppearance` at the campaign
 entry point. The existing simulation, collision geometry, animation states and
