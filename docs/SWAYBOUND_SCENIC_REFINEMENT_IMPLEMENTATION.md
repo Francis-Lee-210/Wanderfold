@@ -159,3 +159,41 @@ Verification: the focused rendering test passed, analysis reported no issues,
 and the full mobile suite passed 985 tests with one existing Web-only skip.
 See the [rollback evidence](evidence/2026-10-02-scenic-widescreen/README.md#rotorua-only-rollback).
 This rollback has not been reinstalled on the iPhone.
+
+## Chapter 5 UI integration — 2026-10-02
+
+The scenic stage was already registered in the official campaign between Alpine
+Ascent and Beyond the Round Door. This pass completes its presentation and menu
+integration with the other Chapter 5 stages: the shared `LevelHud` remains visible
+during performances, `SensorGameplayHint` replaces the separate centred hint,
+and the existing `ThumbControls` keeps the single Interact action instead of Jump.
+The scenic-only rounded HUD background and standalone cinematic pause button
+are removed. Dark scenes use the shared HUD's existing light-text option.
+
+Pause, restart, guide, sensor help, exit and unsaved confirmation use the shared
+`LevelMenuPanel`, modal barrier, button styles and navigation conventions.
+The pause menu contains Continue/Play again, Restart options, Stage guide,
+Settings and Return to journey. Submenus return to pause, including with Escape;
+R opens Restart options. Settings returns paused. The guide uses eleven shared
+`LevelGuideStep` rows. Completion retains campaign save status and the Next 5-4
+action; scene-inspection controls remain absent from the normal campaign.
+
+Return to checkpoint reuses the existing checkpoint codec and safe scene-entry
+rules, counts an attempt without a death, and stays paused. It cancels any
+uncommitted transition decode and retains the last local marker if the ordinary
+world has already crossed its goal. Entire-level restart still returns to
+Waipoua. Pending writes disable duplicate menu actions, while the pause control
+remains available during an autosave. Save failure keeps the route open; leaving
+without saving requires a separate confirmation.
+
+No artwork, scenic choreography, transition timing, stage hash, unlock rule or
+save format is changed. The Rotorua overlay rollback remains in place, and the
+deferred orchard NPC work remains untouched. See the
+[UI and campaign verification](evidence/2026-10-02-scenic-chapter-ui/README.md).
+
+Verification passed: 18 focused scenic tests, five campaign widget tests, 991
+full mobile tests with one existing Web-only skip, and static analysis without
+issues. The campaign test resumes saved 5-3, triggers its actual completion
+callback and opens 5-4 through the shared Next button. Production-widget
+screenshots confirm the shared gameplay, pause, guide, restart and completion
+presentation. Native build verification is recorded in the linked evidence.

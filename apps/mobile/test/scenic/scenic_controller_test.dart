@@ -39,6 +39,80 @@ void main() {
   setUpAll(() async {
     stage = await ScenicStage.load((p) => File(p).readAsString());
   });
+  test('checkpoint menu recovery cancels an uncommitted page and preserves progress', () async {
+    final pending = Completer<GouacheAssets>();
+    final saved = <LevelCheckpoint>[];
+    final c = ScenicController(
+      stage: stage,
+      audio: AudioProbe(),
+      loadArt: (section) =>
+          section.zone == 'forest' ? emptyArt() : pending.future,
+      saveCheckpoint: (checkpoint) async {
+        if (checkpoint != null) saved.add(checkpoint);
+        return true;
+      },
+      onCompleted: (_) => fail('Recovery must not finish the stage'),
+    );
+    addTearDown(c.close);
+    await c.initialize();
+    expect(c.hasCheckpoint, false);
+    final marker = c.run.world.geometry.checkpoints.first;
+    final anchor = (marker.left + marker.right) / 2;
+    c.run.world.placeAtSafeSupport(x: anchor, feet: marker.bottom);
+    expect(c.run.world.captureScenicCheckpoint(horizontalReach: 64), true);
+    c.run.momentBits = 1;
+    await c.persist();
+    await c.resume();
+    reachExit(c);
+    expect(c.cover, ScenicCover.closing);
+    expect(c.busy, true);
+    final ticksBefore = c.run.ticks, attemptsBefore = c.run.attempts;
+    final art = c.assets;
+    await c.returnToCheckpoint();
+    expect(c.run.sectionIndex, 0);
+    expect(c.run.x, anchor);
+    expect(c.run.momentBits, 1);
+    expect(c.run.ticks, ticksBefore);
+    expect(c.run.attempts, attemptsBefore + 1);
+    expect(c.run.paused, true);
+    expect(c.cover, ScenicCover.none);
+    expect(c.assets, same(art));
+    expect(saved.last.attempts, attemptsBefore + 1);
+    pending.complete(await emptyArt());
+    await Future<void>.delayed(Duration.zero);
+    expect(c.run.sectionIndex, 0);
+    expect(c.cover, ScenicCover.none);
+    expect(c.busy, false);
+    await c.resume();
+    ticks(c, 1);
+    expect(c.run.sectionIndex, 0);
+  });
+
+  test(
+    'saving stays busy across queued writes and clears after a failed write',
+    () async {
+      final first = Completer<bool>(), second = Completer<bool>();
+      var calls = 0;
+      final c = ScenicController(
+        stage: stage,
+        audio: AudioProbe(),
+        loadArt: (_) => emptyArt(),
+        saveCheckpoint: (_) => ++calls == 1 ? first.future : second.future,
+        onCompleted: (_) {},
+      );
+      addTearDown(c.close);
+      final a = c.persist(), b = c.persist();
+      expect(c.saving, true);
+      first.complete(true);
+      await a;
+      expect(c.saving, true);
+      second.complete(false);
+      await b;
+      expect(c.saving, false);
+      expect(c.saveError, isNotNull);
+    },
+  );
+
   test(
     'opaque cover plus ready art is required; pause wins over delayed decode',
     () async {

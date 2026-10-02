@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:ui' show ViewFocusEvent, ViewFocusState;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
@@ -16,10 +17,11 @@ import '../run_completion.dart';
 import '../level_hud.dart';
 import '../level_menu.dart';
 import '../thumb_controls.dart';
+import '../sensor_gameplay_hint.dart';
 import 'scenic_controller.dart';
 import 'scenic_scene.dart';
 
-enum _Menu { pause, help, restart, leave }
+enum _Menu { pause, restart, leave, unsaved, guide, help }
 
 class ScenicPage extends StatefulWidget {
   const ScenicPage({
@@ -49,6 +51,7 @@ class _ScenicPageState extends State<ScenicPage>
   int lastUi = 0;
   bool leaving = false, actionBusy = false;
   _Menu menu = _Menu.pause;
+  bool get menuBusy => c.saving || actionBusy;
   @override
   void initState() {
     super.initState();
@@ -126,10 +129,11 @@ class _ScenicPageState extends State<ScenicPage>
   }
 
   Future<void> _resume() async {
+    if (menuBusy) return;
     _clear();
     menu = _Menu.pause;
     await c.resume();
-    focus.requestFocus();
+    if (mounted) focus.requestFocus();
   }
 
   @override
@@ -145,11 +149,20 @@ class _ScenicPageState extends State<ScenicPage>
   KeyEventResult _key(FocusNode node, KeyEvent event) {
     final key = event.logicalKey;
     if (event is KeyDownEvent && key == LogicalKeyboardKey.escape) {
-      if (c.run.paused) {
+      if (actionBusy || (c.run.paused && c.saving)) {
+        return KeyEventResult.handled;
+      }
+      if (c.run.paused && menu != _Menu.pause) {
+        setState(() => menu = _Menu.pause);
+      } else if (c.run.paused) {
         unawaited(_resume());
       } else {
         unawaited(_pause());
       }
+      return KeyEventResult.handled;
+    }
+    if (event is KeyDownEvent && key == LogicalKeyboardKey.keyR) {
+      if (!actionBusy) unawaited(_pause(_Menu.restart));
       return KeyEventResult.handled;
     }
     if (event is KeyDownEvent &&
@@ -200,12 +213,12 @@ class _ScenicPageState extends State<ScenicPage>
   }
 
   Future<void> _leave({bool withoutSaving = false}) async {
-    if (actionBusy) return;
+    if (menuBusy) return;
     setState(() => actionBusy = true);
     _clear();
-    await c.pause(save: !withoutSaving);
+    await c.pause(save: !withoutSaving && !c.run.completed);
     if (!mounted) return;
-    if (!withoutSaving && c.saveError != null) {
+    if (!withoutSaving && !c.run.completed && c.saveError != null) {
       setState(() => actionBusy = false);
       return;
     }
@@ -221,6 +234,26 @@ class _ScenicPageState extends State<ScenicPage>
     }
   }
 
+  Future<void> _recover(bool entire) async {
+    if (menuBusy) return;
+    _clear();
+    setState(() => actionBusy = true);
+    try {
+      if (entire) {
+        await c.restart();
+      } else {
+        await c.returnToCheckpoint();
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          actionBusy = false;
+          menu = _Menu.pause;
+        });
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final preferences = PreferencesScope.maybeOf(context);
@@ -233,7 +266,7 @@ class _ScenicPageState extends State<ScenicPage>
         if (!didPop) unawaited(_pause(_Menu.leave));
       },
       child: Scaffold(
-        backgroundColor: PaperPalette.paper,
+        backgroundColor: PaperPalette.mist,
         body: Focus(
           focusNode: focus,
           autofocus: true,
@@ -257,74 +290,56 @@ class _ScenicPageState extends State<ScenicPage>
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    if (!r.cinematic)
-                      Positioned(
-                        top: 8,
-                        left: 12,
-                        right: 12,
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            color: PaperPalette.paper.withValues(alpha: .84),
-                            borderRadius: BorderRadius.circular(24),
-                          ),
-                          child: LevelHud(
-                            title: r.section.label,
-                            attempts: r.attempts,
-                            paused: r.paused,
-                            textColor: PaperPalette.ink,
-                            onExit: () => _pause(_Menu.leave),
-                            onRestart: () => _pause(_Menu.restart),
-                            onTogglePause: !c.artReady || r.completed
-                                ? null
-                                : r.paused
-                                ? _resume
-                                : _pause,
-                          ),
-                        ),
+                    Positioned(
+                      top: 8,
+                      left: 12,
+                      right: 12,
+                      child: LevelHud(
+                        title: '${widget.title} · ${r.section.label}',
+                        attempts: r.attempts,
+                        paused: r.paused,
+                        textColor:
+                            const [
+                              'forest',
+                              'milford',
+                              'tekapo',
+                              'street',
+                              'tower',
+                            ].contains(r.section.zone)
+                            ? PaperPalette.paper
+                            : PaperPalette.ink,
+                        onExit: actionBusy ? null : () => _pause(_Menu.leave),
+                        onRestart: actionBusy
+                            ? null
+                            : () => _pause(_Menu.restart),
+                        onTogglePause:
+                            !c.artReady ||
+                                r.completed ||
+                                actionBusy ||
+                                (r.paused && c.saving)
+                            ? null
+                            : r.paused
+                            ? _resume
+                            : _pause,
                       ),
-                    if (r.cinematic && !r.paused)
-                      Positioned(
-                        top: 8,
-                        right: 12,
-                        child: IconButton.filledTonal(
-                          tooltip: 'Pause',
-                          onPressed: () => _pause(),
-                          icon: const Icon(Icons.pause),
-                        ),
-                      ),
+                    ),
                     if (!r.paused && !c.transitioning)
                       Positioned(
-                        top: r.cinematic ? null : 62,
-                        bottom: r.cinematic ? 18 : null,
-                        left: 16,
-                        right: 16,
+                        top: 54,
+                        left: 12,
+                        right: 12,
                         child: Align(
-                          alignment: Alignment.topCenter,
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 620),
-                            child: Material(
-                              color: PaperPalette.paper.withValues(alpha: .88),
-                              borderRadius: BorderRadius.circular(12),
-                              child: InkWell(
-                                onTap: () => _pause(_Menu.help),
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 14,
-                                    vertical: 8,
-                                  ),
-                                  child: Text(
-                                    r.cinematic
-                                        ? r.caption
-                                        : c.rowingHint ?? r.interactionHint,
-                                    textAlign: TextAlign.center,
-                                    style: const TextStyle(
-                                      color: PaperPalette.ink,
-                                      fontSize: 13,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
+                          alignment: Alignment.topRight,
+                          child: SensorGameplayHint(
+                            text: r.cinematic
+                                ? r.caption
+                                : c.rowingHint ?? r.interactionHint,
+                            icon: r.cinematic
+                                ? Icons.auto_awesome
+                                : c.rowing
+                                ? Icons.screen_rotation
+                                : Icons.landscape_outlined,
+                            onTap: () => _pause(_Menu.help),
                           ),
                         ),
                       ),
@@ -388,141 +403,216 @@ class _ScenicPageState extends State<ScenicPage>
   }
 
   Widget _panel(PreferencesController? preferences) {
-    final r = c.run;
-    final title = r.completed
-        ? 'The next page awaits'
-        : c.error != null
+    final r = c.run, busy = menuBusy;
+    final title = c.error != null && menu != _Menu.unsaved
         ? 'Scene unavailable'
         : switch (menu) {
-            _Menu.pause => widget.title,
-            _Menu.help => 'Take your time',
-            _Menu.restart => 'Restart this journey?',
-            _Menu.leave => 'Leave this page?',
+            _Menu.pause =>
+              r.completed ? 'The next page awaits' : 'Take a breath',
+            _Menu.restart => 'Restart options',
+            _Menu.leave => 'Leave this level?',
+            _Menu.unsaved => 'Leave without saving?',
+            _Menu.guide => 'Stage guide',
+            _Menu.help => 'Sensor help',
           };
-    return LevelMenuPanel(
-      page: '${menu.name}:${r.completed}:${c.error}',
-      title: title,
-      footer:
-          !r.completed &&
-              c.error == null &&
-              (menu == _Menu.pause || menu == _Menu.help)
-          ? FilledButton(
-              onPressed: c.artReady && !actionBusy ? _resume : null,
-              child: Text(c.artReady ? 'Continue' : 'Loading artwork…'),
-            )
-          : null,
-      children: [
-        if (c.resumeNotice != null) Text(c.resumeNotice!),
-        if (c.error != null) ...[
-          Text(c.error!),
-          FilledButton(
-            onPressed: c.busy ? null : c.retry,
-            child: Text(c.busy ? 'Loading…' : 'Retry scene'),
+    return BlockSemantics(
+      child: Stack(
+        children: [
+          const ModalBarrier(
+            dismissible: false,
+            color: LevelMenuPanel.barrierColor,
           ),
-          TextButton(
-            onPressed: actionBusy ? null : () => _leave(),
-            child: Text(widget.exitLabel),
-          ),
-        ] else if (r.completed) ...[
-          const Text(
-            'A pocketful of colours, and a quiet orchard. The next page is yours.',
-          ),
-          if (widget.completionDetails != null) widget.completionDetails!,
-          FilledButton(
-            onPressed: () => _leave(withoutSaving: true),
-            child: Text(widget.exitLabel),
-          ),
-        ] else if (menu == _Menu.restart) ...[
-          const Text(
-            'Restart 5-3 from Waipoua? Completed stages remain saved.',
-          ),
-          FilledButton(
-            onPressed: actionBusy
+          LevelMenuPanel(
+            page: '${menu.name}:${r.completed}:${c.error}',
+            title: title,
+            footer:
+                menu == _Menu.pause ||
+                    (c.error != null && menu != _Menu.unsaved)
                 ? null
-                : () async {
-                    setState(() => actionBusy = true);
-                    await c.restart();
-                    if (mounted) {
-                      setState(() {
-                        actionBusy = false;
-                        menu = _Menu.pause;
-                      });
-                    }
-                  },
-            child: const Text('Restart 5-3'),
-          ),
-          TextButton(
-            onPressed: () => setState(() => menu = _Menu.pause),
-            child: const Text('Keep exploring'),
-          ),
-        ] else if (menu == _Menu.leave) ...[
-          const Text(
-            'Your latest safe marker in the current region will be kept.',
-          ),
-          FilledButton(
-            onPressed: actionBusy ? null : () => _leave(),
-            child: Text(widget.exitLabel),
-          ),
-          TextButton(onPressed: _resume, child: const Text('Keep exploring')),
-        ] else ...[
-          Text(r.section.label),
-          const SizedBox(height: 8),
-          Text(r.section.hint),
-          const SizedBox(height: 12),
-          if (menu == _Menu.help)
-            const Text(
-              'Touch arrows or A/D to walk. Interact, E or Space starts the nearby experience. There is no jumping. Performances finish naturally; forest, geothermal, music and telescope moments can be repeated. Tilt right to row at Milford. Pause freezes travel, performances and transitions. Only reaching the orchard exit alone finishes 5-3.',
-            ),
-
-          TextButton(
-            onPressed: () => setState(
-              () => menu = menu == _Menu.help ? _Menu.pause : _Menu.help,
-            ),
-            child: Text(menu == _Menu.help ? 'Back' : 'Stage guide'),
-          ),
-          if (preferences != null)
-            TextButton(
-              onPressed: () async {
-                await Navigator.push(
-                  context,
-                  MaterialPageRoute<void>(
-                    builder: (_) => PreferencesPage(controller: preferences),
+                : OutlinedButton.icon(
+                    onPressed: busy
+                        ? null
+                        : () => setState(() => menu = _Menu.pause),
+                    icon: const Icon(Icons.arrow_back),
+                    label: const Text('Back to pause'),
                   ),
-                );
-                _changed();
-              },
-              child: const Text('Settings'),
-            ),
-          if (widget.diagnostics)
-            DropdownButton<int>(
-              value: r.sectionIndex,
-              isExpanded: true,
-              items: [
+            children: [
+              if (c.resumeNotice case final text?) Text(text),
+              if (c.error case final text?)
+                Text(text, style: const TextStyle(color: PaperPalette.danger)),
+              if (c.saveError case final text?)
+                Text(text, style: const TextStyle(color: PaperPalette.danger)),
+              if (c.saving) const Text('Saving checkpoint…'),
+              if (c.error != null && menu != _Menu.unsaved) ...[
+                FilledButton(
+                  onPressed: busy || c.busy ? null : c.retry,
+                  child: Text(c.busy ? 'Loading…' : 'Retry scene'),
+                ),
+                OutlinedButton.icon(
+                  onPressed: busy ? null : () => _leave(),
+                  icon: const Icon(Icons.arrow_back),
+                  label: Text(widget.exitLabel),
+                ),
+                if (c.saveError != null)
+                  OutlinedButton(
+                    onPressed: busy
+                        ? null
+                        : () => setState(() => menu = _Menu.unsaved),
+                    child: const Text('Leave without saving'),
+                  ),
+              ] else if (menu == _Menu.pause) ...[
+                if (r.completed && widget.completionDetails != null)
+                  widget.completionDetails!,
+                Text(
+                  r.completed
+                      ? '${r.attempts} attempts · ${r.elapsedSeconds.toStringAsFixed(1)} seconds'
+                      : 'Your place is waiting.',
+                ),
+                FilledButton(
+                  onPressed: busy || !c.artReady
+                      ? null
+                      : r.completed
+                      ? () => _recover(true)
+                      : _resume,
+                  child: Text(
+                    !c.artReady
+                        ? 'Loading artwork…'
+                        : r.completed
+                        ? 'Play again'
+                        : 'Continue',
+                  ),
+                ),
+                OutlinedButton.icon(
+                  onPressed: busy
+                      ? null
+                      : () => setState(() => menu = _Menu.restart),
+                  icon: const Icon(Icons.restart_alt),
+                  label: const Text('Restart options'),
+                ),
+                OutlinedButton.icon(
+                  onPressed: busy
+                      ? null
+                      : () => setState(() => menu = _Menu.guide),
+                  icon: const Icon(Icons.menu_book),
+                  label: const Text('Stage guide'),
+                ),
+                if (preferences != null)
+                  OutlinedButton.icon(
+                    onPressed: busy
+                        ? null
+                        : () async {
+                            await Navigator.push<void>(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) =>
+                                    PreferencesPage(controller: preferences),
+                              ),
+                            );
+                            _changed();
+                          },
+                    icon: const Icon(Icons.tune),
+                    label: const Text('Settings'),
+                  ),
+                OutlinedButton.icon(
+                  onPressed: busy
+                      ? null
+                      : () => setState(() => menu = _Menu.leave),
+                  icon: const Icon(Icons.arrow_back),
+                  label: Text(widget.exitLabel),
+                ),
+                if (widget.diagnostics && !kReleaseMode)
+                  DropdownButton<int>(
+                    value: r.sectionIndex,
+                    isExpanded: true,
+                    items: [
+                      for (var i = 0; i < r.stage.sections.length; i++)
+                        DropdownMenuItem(
+                          value: i,
+                          child: Text(r.stage.sections[i].label),
+                        ),
+                    ],
+                    onChanged: busy
+                        ? null
+                        : (i) {
+                            if (i != null) {
+                              _clear();
+                              unawaited(c.inspect(i));
+                            }
+                          },
+                  ),
+              ] else if (menu == _Menu.restart) ...[
+                const Text(
+                  'Restore the last safe checkpoint, or restart the complete journey.',
+                ),
+                FilledButton(
+                  onPressed: busy || !c.hasCheckpoint
+                      ? null
+                      : () => _recover(false),
+                  child: const Text('Return to checkpoint'),
+                ),
+                OutlinedButton(
+                  style: LevelMenuPanel.warningStyle,
+                  onPressed: busy ? null : () => _recover(true),
+                  child: const Text('Restart entire level'),
+                ),
+              ] else if (menu == _Menu.guide) ...[
+                const Text(
+                  'Touch arrows or A/D to walk. Interact, E or Space starts the nearby experience. There is no jumping. Performances finish naturally; forest, geothermal, music and telescope moments can be repeated.',
+                ),
                 for (var i = 0; i < r.stage.sections.length; i++)
-                  DropdownMenuItem(
-                    value: i,
-                    child: Text(r.stage.sections[i].label),
+                  LevelGuideStep(
+                    number: i + 1,
+                    text:
+                        '${r.stage.sections[i].label}: ${r.stage.sections[i].hint}',
                   ),
+                OutlinedButton(
+                  onPressed: busy
+                      ? null
+                      : () => setState(() => menu = _Menu.help),
+                  child: const Text('Sensor help'),
+                ),
+              ] else if (menu == _Menu.help) ...[
+                const Text(
+                  'At Milford, board the boat with Interact. Hold the phone level briefly, then tilt right to row. Left tilt does not move the boat. If tilt is unavailable, use the right arrow. Pause stops motion capture; Continue prepares it again. No microphone or camera input is needed in 5-3.',
+                ),
+                if (c.rowingHint case final hint?) Text(hint),
+              ] else if (menu == _Menu.leave) ...[
+                Text(
+                  r.completed
+                      ? 'This stage is complete. Return to the journey to explore the next page.'
+                      : c.hasCheckpoint
+                      ? 'Continue later from the last safe checkpoint. Later changes roll back.'
+                      : 'No checkpoint reached yet. This journey will start from the beginning.',
+                ),
+                FilledButton(
+                  onPressed: busy ? null : () => _leave(),
+                  child: Text(
+                    c.saveError == null || r.completed
+                        ? 'Leave level'
+                        : 'Retry saving checkpoint',
+                  ),
+                ),
+                if (c.saveError != null && !r.completed)
+                  OutlinedButton(
+                    onPressed: busy
+                        ? null
+                        : () => setState(() => menu = _Menu.unsaved),
+                    child: const Text('Leave without saving'),
+                  ),
+              ] else if (menu == _Menu.unsaved) ...[
+                const Text(
+                  'Only the last successfully saved checkpoint will remain.',
+                ),
+                OutlinedButton(
+                  style: LevelMenuPanel.warningStyle,
+                  onPressed: busy ? null : () => _leave(withoutSaving: true),
+                  child: const Text('Leave without saving'),
+                ),
               ],
-              onChanged: c.busy
-                  ? null
-                  : (i) {
-                      if (i != null) unawaited(c.inspect(i));
-                    },
-            ),
-        ],
-        if (c.saveError != null) ...[
-          Text(c.saveError!),
-          OutlinedButton(
-            onPressed: c.persist,
-            child: const Text('Retry saving'),
-          ),
-          TextButton(
-            onPressed: () => _leave(withoutSaving: true),
-            child: const Text('Leave without saving'),
+            ],
           ),
         ],
-      ],
+      ),
     );
   }
 }

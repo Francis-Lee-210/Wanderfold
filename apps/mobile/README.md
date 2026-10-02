@@ -231,6 +231,15 @@ The normal campaign includes eleven short, safe scenic scenes: Waipoua, Te Paki,
 
 Implementation, local checkpoints and verification are recorded in [the refinement implementation record](../../docs/SWAYBOUND_SCENIC_REFINEMENT_IMPLEMENTATION.md).
 
+The integrated 5-3 page uses the same `LevelHud`, `SensorGameplayHint`,
+`ThumbControls` and `LevelMenuPanel` as the other Chapter 5 stages. Pause exposes
+Continue, Restart options, Stage guide, Settings and Return to journey. Recovery
+offers Return to checkpoint and Restart entire level; leaving after a failed
+save requires an explicit unsaved-exit confirmation. Interact replaces Jump
+inside the shared controls, and performances still finish without a skip action.
+Completion uses the campaign save status and Next button to enter 5-4. See
+[the Chapter 5 UI verification](../../docs/evidence/2026-10-02-scenic-chapter-ui/README.md).
+
 Run the normal app using `lib/main.dart`. A separate inspection target uses isolated native preview saves and never unlocks campaign progress:
 
 ```bash

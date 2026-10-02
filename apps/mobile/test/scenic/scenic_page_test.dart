@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -5,6 +6,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/gameplay/scenic/scenic_controller.dart';
 import 'package:journalocracy_mobile/gameplay/scenic/scenic_page.dart';
+import 'package:journalocracy_mobile/gameplay/level_hud.dart';
+import 'package:journalocracy_mobile/gameplay/sensor_gameplay_hint.dart';
 import 'package:journalocracy_mobile/levels/scenic_stage.dart';
 
 import '../support/game_audio.dart';
@@ -13,6 +16,47 @@ import '../campaign/campaign_test.dart' show CampaignFileBundle;
 import 'package:journalocracy_mobile/gameplay/glowworm/gouache_assets.dart';
 
 void main() {
+  testWidgets('a pending autosave never disables the shared pause control', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(874, 402);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final stage = await tester.runAsync(
+      () => ScenicStage.load((p) => File(p).readAsString()),
+    );
+    final saved = Completer<bool>();
+    final c = ScenicController(
+      stage: stage!,
+      audio: AudioProbe(),
+      saveCheckpoint: (_) => saved.future,
+      onCompleted: (_) {},
+    );
+    await tester.runAsync(c.initialize);
+    await tester.pumpWidget(MaterialApp(home: ScenicPage(controller: c)));
+    await tester.tap(find.text('Continue'));
+    await tester.pump();
+    final write = c.persist();
+    await tester.pump();
+    expect(c.saving, true);
+    expect(
+      tester.widget<LevelHud>(find.byType(LevelHud)).onTogglePause,
+      isNotNull,
+    );
+    await tester.tap(find.byTooltip('Pause level'));
+    await tester.pump();
+    expect(c.run.paused, true);
+    expect(find.text('Saving checkpoint…'), findsOneWidget);
+    saved.complete(true);
+    await tester.pump();
+    await write;
+    await tester.pump();
+    expect(c.saving, false);
+    expect(c.run.paused, true);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump();
+  });
+
   testWidgets(
     'Sky Tower centre interaction finishes naturally then orchard exits alone',
     (tester) async {
@@ -62,6 +106,10 @@ void main() {
           await tester.tap(find.text('INTERACT'));
           await tester.pump();
           expect(c.run.cinematic, isTrue);
+          expect(find.byType(LevelHud), findsOneWidget);
+          expect(find.byType(SensorGameplayHint), findsOneWidget);
+          expect(find.text('INTERACT'), findsNothing);
+          expect(find.text('Skip scene'), findsNothing);
           for (var f = 0; f < 140 && c.run.cinematic; f++) {
             await tester.pump(const Duration(milliseconds: 100));
           }

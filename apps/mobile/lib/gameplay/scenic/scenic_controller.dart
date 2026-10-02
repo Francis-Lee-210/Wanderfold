@@ -58,6 +58,7 @@ class ScenicController extends ChangeNotifier {
     if (checkpoint != null) {
       try {
         run.restore(checkpoint);
+        _lastLocalCheckpoint = run.snapshot();
       } on FormatException {
         resumeNotice = 'The saved scenic checkpoint is unavailable. Starting at the forest.';
       }
@@ -155,6 +156,11 @@ class ScenicController extends ChangeNotifier {
   int _generation = 0, _activity = 0;
   int? _nextIndex;
   Future<void> _saveTail = Future.value();
+  LevelCheckpoint? _lastLocalCheckpoint;
+  int _pendingSaves = 0;
+  bool get saving => _pendingSaves > 0;
+  bool get hasCheckpoint =>
+      !run.completed && (run.sectionIndex > 0 || run.world.hasCheckpoint);
   bool get artReady => assets != null;
   bool get transitioning => cover != ScenicCover.none;
   double get coverProgress => switch (cover) {
@@ -387,20 +393,54 @@ class ScenicController extends ChangeNotifier {
   Future<void> persist() {
     if (closed || run.completed) return _saveTail;
     final snapshot = run.snapshot();
+    if (snapshot?.local != null) _lastLocalCheckpoint = snapshot;
+    _pendingSaves++;
+    _notify();
     _saveTail = _saveTail.then((_) async {
-      if (closed || run.completed) return;
       try {
+        if (closed || run.completed) return;
         saveError = await saveCheckpoint(snapshot) ? null : 'Progress could not be saved. Retry before leaving, or leave without saving.';
       } catch (_) {
         saveError = 'Progress could not be saved. Retry before leaving, or leave without saving.';
+      } finally {
+        _pendingSaves--;
+        _notify();
       }
-      _notify();
     });
     return _saveTail;
   }
 
+  /// Reuse campaign checkpoint recovery while discarding any uncommitted page.
+  Future<void> returnToCheckpoint() async {
+    if (!hasCheckpoint || closed) return;
+    await pause(save: false);
+    if (closed) return;
+    var checkpoint = run.snapshot()!;
+    // The ordinary world stops exporting once its goal is crossed. During the
+    // outgoing curtain, retain the last safe local marker from this region.
+    if (checkpoint.local == null &&
+        _lastLocalCheckpoint?.section == checkpoint.section) {
+      checkpoint = LevelCheckpoint.decode({
+        ...checkpoint.toJson(),
+        'local': _lastLocalCheckpoint!.local?.toJson(),
+      });
+    }
+    ++_generation;
+    busy = false;
+    _pending?.dispose();
+    _pending = null;
+    _nextIndex = null;
+    cover = ScenicCover.none;
+    coverSeconds = 0;
+    error = null;
+    run.restore(checkpoint);
+    await persist();
+    _notify();
+  }
+
   Future<void> restart() async {
     await pause(save: false);
+    _lastLocalCheckpoint = null;
     ++_generation;
     busy = false;
     _pending?.dispose();
@@ -416,6 +456,7 @@ class ScenicController extends ChangeNotifier {
 
   Future<void> inspect(int index) async {
     await pause(save: false);
+    _lastLocalCheckpoint = null;
     ++_generation;
     busy = false;
     _pending?.dispose();
