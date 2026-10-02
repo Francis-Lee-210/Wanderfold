@@ -188,6 +188,8 @@ class LevelSimulation {
     WorldInputFrame? worldInput,
     double climbIntent = 0,
     double accelerationY = 0,
+    double accelerationX = 0,
+    GameTuning? movementTuning,
     Iterable<Aabb> encounterHazards = const [],
   }) {
     if (_paused || _phase == LevelPhase.completed) return const [];
@@ -243,7 +245,9 @@ class LevelSimulation {
       tuning: tuning,
     );
     if (effects != null) _player = effects.player;
-    final movementController = cavern == null
+    final movementController = movementTuning != null
+        ? PlayerMovementController(tuning: movementTuning)
+        : cavern == null
         ? _controller
         : PlayerMovementController(tuning: playerTuning);
     final beforeMovement = _player;
@@ -253,7 +257,9 @@ class LevelSimulation {
       world: geometry.collision,
       accelerationX: settlingAtGoal
           ? 0
-          : (effects?.accelerationX ?? 0) + (cavern?.currentForce ?? 0),
+          : (effects?.accelerationX ?? 0) +
+                (cavern?.currentForce ?? 0) +
+                accelerationX,
       accelerationY: settlingAtGoal
           ? 0
           : (effects?.accelerationY ?? 0) + accelerationY,

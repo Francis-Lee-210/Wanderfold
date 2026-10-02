@@ -8,6 +8,7 @@ import '../gameplay/world/level_simulation.dart';
 import '../gameplay/glowworm/sectioned_run.dart';
 import '../gameplay/alpine/alpine_run.dart';
 import '../gameplay/round_door/round_door_run.dart';
+import '../gameplay/scenic/scenic_run.dart';
 import 'campaign_library.dart';
 import 'campaign_progress.dart';
 import 'campaign_storage.dart';
@@ -58,8 +59,19 @@ class CampaignController extends ChangeNotifier {
       for (final entry in progress.resumes.entries.toList()) {
         try {
           final level = library!.byId(entry.key);
-          if (level.roundDoor case final stage?) {
+          if (level.scenic case final stage?) {
+            final migrated = ScenicRun.migrateSaved(stage, entry.value);
+            ScenicRun.validateSaved(stage, migrated);
+            if (!identical(migrated, entry.value)) {
+              _progress = _progress.checkpointSaved(entry.key, migrated);
+              resumeWarnings[entry.key] = 'This scenic route has been refined. Resume at the entrance to your saved scene; completed stages are kept.';
+            }
+          } else if (level.roundDoor case final stage?) {
             RoundDoorRun.validateSaved(stage, entry.value);
+            if (progress.legacyResumePending &&
+                !progress.legacyRoundDoorAccess) {
+              _progress = progress.grantLegacyRoundDoorAccess();
+            }
           } else if (level.alpine case final stage?) {
             AlpineRun.validateSaved(stage, entry.value);
           } else if (level.sectioned case final stage?) {

@@ -21,7 +21,7 @@ GitHub publication does not change the application's local-only API transport.
 | [Web editor](docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#2-prepare-the-web-editor) | Create/import an account stage, edit it, export JSON and use **Play here** | Node/npm, Flutter's Dart compiler and Bash; verified local account and backend |
 | [Full local workshop](docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#3-run-the-full-local-workshop) | Accounts, saved revisions, phone playtest snapshots/results and reviewed community stages | Web tools plus Python 3 and PostgreSQL 16; supported local device connection |
 
-The bundled campaign currently contains **15 story stages and 4 device labs**.
+The bundled campaign currently contains **19 story stages and 4 device labs**.
 The author reports manually checking App levels **1-1 through 2-2**; other
 levels still need polishing. The current menu skips number 2-2, so include the
 stage title and Git commit when reporting results. **The author has not manually

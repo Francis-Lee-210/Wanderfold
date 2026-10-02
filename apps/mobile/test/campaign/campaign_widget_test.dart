@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flame/game.dart';
@@ -9,6 +10,7 @@ import 'package:journalocracy_mobile/campaign/campaign_library.dart';
 import 'package:journalocracy_mobile/campaign/campaign_page.dart';
 import 'package:journalocracy_mobile/gameplay/flame/level_game.dart';
 import 'package:journalocracy_mobile/gameplay/level_screen.dart';
+import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
 import 'package:journalocracy_mobile/gameplay/world/level_simulation.dart';
 import 'package:journalocracy_mobile/main.dart';
 import 'package:journalocracy_mobile/preferences/player_preferences.dart';
@@ -20,6 +22,7 @@ import '../support/sensor_capture.dart';
 
 import 'package:journalocracy_mobile/gameplay/glowworm/glowworm_page.dart';
 import 'package:journalocracy_mobile/gameplay/alpine/alpine_page.dart';
+import 'package:journalocracy_mobile/gameplay/scenic/scenic_page.dart';
 import 'package:journalocracy_mobile/gameplay/round_door/round_door_page.dart';
 import 'package:journalocracy_mobile/gameplay/level_hud.dart';
 import 'package:journalocracy_mobile/gameplay/level_menu.dart';
@@ -235,20 +238,104 @@ void main() {
       controller.complete(library.byId('alpine-ascent'), campaignRun());
       await controller.retrySave();
       await tester.pump();
-      expect(controller.canPlay(roundDoorLevel), true);
-      final roundDoorCard = find.byKey(
-        const ValueKey('campaign-select-round-door-journey'),
+      final scenicCard = find.byKey(
+        const ValueKey('campaign-select-nz-scenic-journey'),
       );
-      await tester.ensureVisible(roundDoorCard);
-      await tester.tap(roundDoorCard);
+      await tester.ensureVisible(scenicCard);
+      await tester.tap(scenicCard);
       await routeFrames(tester);
-      await captureSensorGame(tester, 'chapter-five-round-door-selected');
       await tapText(tester, 'Start stage');
+      expect(find.byType(ScenicPage), findsOneWidget);
+      expect(
+        tester.widget<ScenicPage>(find.byType(ScenicPage)).diagnostics,
+        false,
+      );
+      expect(controller.canPlay(roundDoorLevel), false);
+      final scenic = tester.widget<ScenicPage>(find.byType(ScenicPage));
+      expect(scenic.title, '5-3 · The Colours Along the Way');
+      for (var frame = 0; frame < 180 && !scenic.controller.artReady; frame++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pump();
+      }
+      expect(scenic.controller.artReady, true);
+      await tester.pump(const Duration(milliseconds: 250));
+      expect(find.byType(LevelHud), findsOneWidget);
+      expect(find.byType(LevelMenuPanel), findsOneWidget);
+      expect(find.text('Take a breath'), findsOneWidget);
+      expect(find.byType(DropdownButton<int>), findsNothing);
+      expect(
+        Theme.of(tester.element(find.byType(LevelHud))).colorScheme.primary,
+        PaperPalette.ink,
+      );
+      await captureSensorGame(tester, 'scenic-campaign-pause');
+      await tapText(tester, 'Stage guide');
+      expect(find.byType(LevelGuideStep), findsNWidgets(11));
+      await captureSensorGame(tester, 'scenic-campaign-guide');
+      await tapText(tester, 'Back to pause');
+      await tapText(tester, 'Restart options');
+      expect(find.text('Return to checkpoint'), findsOneWidget);
+      expect(find.text('Restart entire level'), findsOneWidget);
+      await captureSensorGame(tester, 'scenic-campaign-restart');
+      await tapText(tester, 'Back to pause');
+      await tapText(tester, 'Continue');
+      expect(find.text('INTERACT'), findsOneWidget);
+      expect(find.text('JUMP'), findsNothing);
+      await captureSensorGame(tester, 'scenic-campaign-playing');
+      await tester.tap(find.byTooltip('Exit level'));
+      await routeFrames(tester);
+      expect(find.text('Leave this level?'), findsOneWidget);
+      await captureSensorGame(tester, 'scenic-campaign-leave');
+      await tapText(tester, 'Leave level');
+      expect(find.text('Your journey'), findsOneWidget);
+      expect(
+        controller.resumeFor(library.byId('nz-scenic-journey')),
+        isNotNull,
+      );
+      await tapText(tester, 'Continue stage');
+      final resumedScenic = tester
+          .widget<ScenicPage>(find.byType(ScenicPage))
+          .controller;
+      // Test-owned final-scene setup. Completion still comes from the actual
+      // production controller and the normal campaign callback, not a UI mock.
+      for (var frame = 0; frame < 180 && !resumedScenic.artReady; frame++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pump();
+      }
+      var inspected = false;
+      unawaited(resumedScenic.inspect(10).then((_) => inspected = true));
+      for (var frame = 0; frame < 180 && !inspected; frame++) {
+        await tester.pump();
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+      }
+      expect(inspected, true);
+      resumedScenic.run.world.placeAtSafeSupport(
+        x: resumedScenic.run.width - 120,
+        feet: 480,
+      );
+      await resumedScenic.resume();
+      for (var tick = 0; tick < 240 && !resumedScenic.run.completed; tick++) {
+        resumedScenic.step(const PlayerInputFrame(horizontal: 1));
+      }
+      await controller.retrySave();
+      await tester.pump();
+      expect(resumedScenic.run.completed, true);
+      expect(controller.canPlay(roundDoorLevel), true);
+      expect(controller.progress.cleared['nz-scenic-journey']!.clears, 1);
+      expect(controller.resumeFor(library.byId('nz-scenic-journey')), isNull);
+      expect(find.text('Play again'), findsOneWidget);
+      await captureSensorGame(tester, 'scenic-campaign-complete');
+      await tapText(tester, 'Next · 5-4 · Beyond the Round Door');
       expect(find.byType(RoundDoorPage), findsOneWidget);
       final roundDoor = tester.widget<RoundDoorPage>(
         find.byType(RoundDoorPage),
       );
-      expect(roundDoor.title, '5-3 · Beyond the Round Door');
+      expect(roundDoor.title, '5-4 · Beyond the Round Door');
       expect(roundDoor.diagnostics, false);
       expect(find.text('Inspect region · fresh run'), findsNothing);
       expect(find.text('Copy diagnostic report'), findsNothing);
@@ -456,7 +543,7 @@ void main() {
         ),
       );
       await routeFrames(tester);
-      expect(find.text('0 / 18'), findsOneWidget);
+      expect(find.text('0 / 19'), findsOneWidget);
       expect(
         find.text('The remaining chapters are still being made.'),
         findsNothing,

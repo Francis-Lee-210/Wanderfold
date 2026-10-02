@@ -9,6 +9,8 @@ import '../gameplay/glowworm/glowworm_page.dart';
 import '../gameplay/alpine/alpine_controller.dart';
 import '../gameplay/alpine/alpine_page.dart';
 import '../gameplay/round_door/round_door_page.dart';
+import '../gameplay/scenic/scenic_page.dart';
+import '../gameplay/scenic/scenic_controller.dart';
 import '../gameplay/round_door/round_door_controller.dart';
 import '../presentation/paper_palette.dart';
 import 'campaign_controller.dart';
@@ -642,10 +644,20 @@ class _CampaignPlayPageState extends State<_CampaignPlayPage> {
   bool _opening = false;
   AlpineController? _alpine;
   RoundDoorController? _roundDoor;
+  ScenicController? _scenic;
 
   @override
   void initState() {
     super.initState();
+    if (widget.level.scenic case final stage?) {
+      _scenic = ScenicController(
+        stage: stage,
+        checkpoint: widget.checkpoint,
+        saveCheckpoint: (checkpoint) =>
+            widget.controller.saveCheckpoint(widget.level, checkpoint),
+        onCompleted: (run) => widget.controller.complete(widget.level, run),
+      );
+    }
     if (widget.level.roundDoor case final stage?) {
       _roundDoor = RoundDoorController(
         stage: stage,
@@ -702,6 +714,13 @@ class _CampaignPlayPageState extends State<_CampaignPlayPage> {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: widget.controller,
     builder: (context, _) {
+      if (_scenic case final controller?) {
+        return ScenicPage(
+          controller: controller,
+          title: widget.level.title,
+          completionDetails: _completionDetails(context),
+        );
+      }
       if (_roundDoor case final controller?) {
         return RoundDoorPage(
           controller: controller,

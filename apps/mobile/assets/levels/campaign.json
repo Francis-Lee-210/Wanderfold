@@ -365,7 +365,7 @@
     {
       "id": "round-door-journey",
       "chapter": 5,
-      "number": 3,
+      "number": 4,
       "kind": "story",
       "asset": "round-door-journey.stage.json",
       "title": "Beyond the Round Door",
@@ -376,6 +376,22 @@
         "Vents cycle through a clear mouth, warning sparks, active flames and cooling. Watch from safe ground, then cross. Lanterns save your latest safe position.",
         "Tilt to unfold obsidian bridges and rotate to align the mirror bridge. Help both companions balance their crossing as the beast approaches. Call to echo stones, lower the rescue bridge and close it from the far bank once everyone is safe.",
         "Return through the warm door, share the feast and receive a magic gouache paintbrush. Raise the brush, then walk into the final round door to complete this stage."
+      ]
+    },
+    {
+      "id": "nz-scenic-journey",
+      "chapter": 5,
+      "number": 3,
+      "kind": "story",
+      "asset": "nz-scenic-journey.stage.json",
+      "title": "The Colours Along the Way",
+      "contentHash": "4afe1e533e3ee329e77bcf8de29a231be18b5b1f02c1a667e8b6e5c03f650c56",
+      "summary": "A brief, safe gouache journey through New Zealand, from giant forests to a quiet watermill orchard.",
+      "briefing": [
+        "Walk with the arrows or A/D. Use Interact, E or Space to enjoy each scene; this scenic journey has no jumping or traps.",
+        "Performances finish naturally. Forest, geothermal, music and telescope moments can be enjoyed again.",
+        "Sandboard to the sea, surf with the tide, and tilt right to row at Milford. Painted transitions carry you onwards.",
+        "Only reaching the orchard exit alone completes 5-3 and unlocks 5-4, Beyond the Round Door."
       ]
     }
   ]

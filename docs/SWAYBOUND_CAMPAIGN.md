@@ -1,7 +1,7 @@
 # Official journey and local progress
 
 The Home action **Play official levels** opens the offline journey. Its current
-content contains eighteen story stages in five chapters and four independent
+content contains nineteen story stages in five chapters and four independent
 device experiments. Chapter 5 uses sectioned stages around the shared V2 runtime. The original workshop exports remain historical
 authoring evidence; the eight active revised stages have a reproducible generator.
 Final whole-product acceptance remains separate. The shared Paper Theatre production
@@ -394,4 +394,6 @@ input checks do not claim a fresh editor export or real-phone acceptance.
 
 ## Chapter 5 extension
 
-Glowworm Cavern → Alpine Ascent → Beyond the Round Door follows normal completion unlocks. 5-3 uses seven bounded V2 regions plus official story metadata. Its two gifts and companion crossing save stable narrative states; only the final feast completes the stage. The [5-3 handoff](SWAYBOUND_CHAPTER_5_LEVEL_3_IMPLEMENTATION.md) records current validation and the isolated inspection entry.
+The current playable sequence is **5-1 Glowworm Cavern → 5-2 Alpine Ascent → 5-3 The Colours Along the Way → 5-4 Beyond the Round Door**, with normal completion unlocks. The round-door stage keeps `round-door-journey`, its existing content hash, checkpoints and results. Only entering the final door after the paintbrush gift completes it; the feast or skipping that scene alone does not. See the [current 5-4 guide](SWAYBOUND_CHAPTER_5_LEVEL_4_GUIDE.md).
+
+**5-3 is now playable**, giving **19 story stages and four labs**. New journeys complete 5-3 to unlock 5-4. Progress schema 3 retains earlier clears and a dedicated legacy round-door access flag; schema 1/2 Alpine completion or validated round-door resume evidence preserves old access without inventing scenic completion. The two-slot checksum/recovery scheme and round-door content hash are unchanged. See the [scenic implementation](SWAYBOUND_SCENIC_IMPLEMENTATION.md). The [historical 5-3 handoff](SWAYBOUND_CHAPTER_5_LEVEL_3_IMPLEMENTATION.md) remains a record of round-door production before renumbering.

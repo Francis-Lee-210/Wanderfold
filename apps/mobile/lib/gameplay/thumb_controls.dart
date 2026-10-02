@@ -15,6 +15,9 @@ class ThumbControls extends StatelessWidget {
     required this.onToggle,
     required this.tapToHold,
     required this.mirrored,
+    this.actionLabel = 'JUMP',
+    this.actionIcon = Icons.arrow_upward,
+    this.onAction,
   });
 
   static const edgeInset = 12.0;
@@ -23,6 +26,9 @@ class ThumbControls extends StatelessWidget {
   final VoidCallback onChanged;
   final ValueChanged<String> onToggle;
   final bool tapToHold, mirrored;
+  final String actionLabel;
+  final IconData actionIcon;
+  final VoidCallback? onAction;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -58,7 +64,17 @@ class ThumbControls extends StatelessWidget {
           _button('RIGHT', Icons.arrow_forward, input.rightHeld, size),
         ],
       );
-      final jump = _button('JUMP', Icons.arrow_upward, input.jumpHeld, size);
+      final jump = onAction == null
+          ? _button(actionLabel, actionIcon, input.jumpHeld, size)
+          : TouchActionButton(
+              label: actionLabel,
+              icon: actionIcon,
+              held: false,
+              size: size,
+              tapToHold: false,
+              momentary: true,
+              onToggle: onAction!,
+            );
       return Listener(
         behavior: HitTestBehavior.deferToChild,
         onPointerDown: tapToHold
@@ -66,6 +82,7 @@ class ThumbControls extends StatelessWidget {
             : (event) {
                 final x = inputX(event.localPosition);
                 if (x < 0) return;
+                if (x == 70 && onAction != null) return;
                 change(
                   () => input.pointerDown(
                     event.pointer,
@@ -121,27 +138,29 @@ class TouchActionButton extends StatelessWidget {
     required this.size,
     required this.tapToHold,
     required this.onToggle,
+    this.momentary = false,
   });
   final String label;
   final IconData icon;
   final bool held, tapToHold;
+  final bool momentary;
   final double size;
   final VoidCallback onToggle;
   @override
   Widget build(BuildContext context) => SizedBox.square(
     dimension: size,
     child: Semantics(
-      label: tapToHold
+      label: tapToHold && !momentary
           ? '$label · ${held ? 'tap to release' : 'tap to hold'}'
           : label,
-      button: tapToHold,
-      enabled: tapToHold ? true : null,
-      toggled: tapToHold ? held : null,
-      onTap: tapToHold ? onToggle : null,
+      button: tapToHold || momentary,
+      enabled: tapToHold || momentary ? true : null,
+      toggled: tapToHold && !momentary ? held : null,
+      onTap: tapToHold || momentary ? onToggle : null,
       excludeSemantics: true,
       child: GestureDetector(
         excludeFromSemantics: true,
-        onTap: tapToHold ? onToggle : null,
+        onTap: tapToHold || momentary ? onToggle : null,
         child: DecoratedBox(
           decoration: BoxDecoration(
             color: (held ? PaperPalette.light : PaperPalette.paper).withValues(
