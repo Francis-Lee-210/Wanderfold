@@ -1,8 +1,5 @@
 import 'dart:async';
 
-import 'package:camera/camera.dart';
-import 'package:flutter/foundation.dart';
-
 import 'package:swaybound_sensors/swaybound_sensors.dart';
 
 import '../../levels/component_catalogue.dart';
@@ -37,12 +34,6 @@ class GameplaySensorInput {
   bool get failed => _failure != null;
   bool get running => _session?.running ?? false;
 
-  /// Read-only presentation of the camera already owned by this session.
-  ValueListenable<CameraController?>? get cameraPreview =>
-      switch (_session?.device) {
-        MediaSensorDevice device => device.preview,
-        _ => null,
-      };
   SensorSignal? get signal => source == null ? null : _session?.signal(source!);
   SensorSignalState get signalState =>
       _blockedState ?? signal?.state ?? SensorSignalState.idle;
@@ -66,7 +57,6 @@ class GameplaySensorInput {
     ChannelSource.audioLevel ||
     ChannelSource.audioPulse ||
     ChannelSource.pitch => 'Microphone',
-    ChannelSource.cameraHue || ChannelSource.cameraLuminance => 'Camera',
     ChannelSource.proximityRelease => 'Proximity sensor',
     ChannelSource.ambientLux => 'Ambient light',
     ChannelSource.pressure => 'Air pressure',
@@ -94,9 +84,6 @@ class GameplaySensorInput {
           signal?.reason.isNotEmpty == true
               ? signal!.reason
               : 'Stay quiet briefly to calibrate the microphone',
-        ChannelSource.cameraHue => 'Aim the camera at a bright colour',
-        ChannelSource.cameraLuminance =>
-          'Aim at a lit surface briefly to calibrate',
         ChannelSource.proximityRelease => 'Cover and uncover the phone sensor',
         ChannelSource.ambientLux => 'Waiting for ambient light',
         ChannelSource.pressure => 'Sampling the surrounding air pressure',
@@ -106,8 +93,6 @@ class GameplaySensorInput {
       SensorSignalState.degraded => switch (source) {
         ChannelSource.heading =>
           'Move away from magnets; hold the screen at a gentle angle',
-        ChannelSource.cameraHue => 'Aim at one bright, saturated colour',
-        ChannelSource.cameraLuminance => 'Aim the camera at a lit surface',
         ChannelSource.audioLevel ||
         ChannelSource.audioPulse => 'Try a clear sound in a quieter place',
         ChannelSource.pitch => 'Hum a steady comfortable note',

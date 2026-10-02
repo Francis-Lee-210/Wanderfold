@@ -32,6 +32,24 @@ import '../preferences/preferences_test.dart' show MemoryPreferencesStorage;
 import 'campaign_test.dart'
     show CampaignFileBundle, MemoryCampaignStorage, campaignRun;
 
+void prepareCampaignRouteAssets() {
+  // Cached asset futures must not retain another widget test's fake clock.
+  rootBundle.evict('assets/art/campus-comic/manifest.json');
+  for (final name in [
+    'swaybound/sensors/methods',
+    'swaybound/sensors/events',
+    'xyz.luan/audioplayers.global/events',
+  ]) {
+    final channel = MethodChannel(name);
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, (_) async => null);
+    addTearDown(
+      () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null),
+    );
+  }
+}
+
 Future<void> routeFrames(WidgetTester tester) async {
   await tester.pump();
   await tester.pump();
@@ -53,7 +71,19 @@ Future<void> routeFrames(WidgetTester tester) async {
     await tester.pump(const Duration(milliseconds: 16));
   }
   expect(transitioning(), false);
-  await tester.pump();
+  // Official campus routes decode production PNGs before Flame starts ticking.
+  // Let real asset I/O finish before testing checkpoint-backed navigation.
+  for (final element in find.byType(GameWidget<LevelGame>).evaluate()) {
+    final game = (element.widget as GameWidget<LevelGame>).game!;
+    for (var attempt = 0; !game.isLoaded && attempt < 150; attempt++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    expect(game.isLoaded, true);
+  }
+  await tester.pump(const Duration(milliseconds: 16));
 }
 
 Future<void> tapText(WidgetTester tester, String text) async {
@@ -112,6 +142,7 @@ void main() {
     library = await CampaignLibrary.bundled(bundle: CampaignFileBundle());
   });
   setUp(() async {
+    prepareCampaignRouteAssets();
     // Campaign progression tests do not host a native playback plugin. Audio
     // stop/exit ordering is covered by the injected audio lifecycle tests.
     final preferencesStore = MemoryPreferencesStorage()
@@ -543,7 +574,7 @@ void main() {
         ),
       );
       await routeFrames(tester);
-      expect(find.text('0 / 19'), findsOneWidget);
+      expect(find.text('0 / 18'), findsOneWidget);
       expect(
         find.text('The remaining chapters are still being made.'),
         findsNothing,
@@ -561,7 +592,7 @@ void main() {
             findsOneWidget,
           );
         }
-        expect(find.text('Locked'), findsNWidgets(chapter == 2 ? 3 : 4));
+        expect(find.text('Locked'), findsNWidgets(chapter == 4 ? 4 : 3));
         expect(
           find.byKey(const ValueKey('campaign-card-three-bearings')),
           findsNothing,

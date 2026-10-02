@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-02",
+  "baseline_commit": "b8e596d",
+  "status": "production_direction_approved",
+  "selection": {
+    "character": "C01-A-v4",
+    "courtyard": "K01-v2",
+    "characterScale": "K05-v2",
+    "characterEdgeHalftone": "K03-v1",
+    "clocktower": "K03-v1",
+    "city": "K05-v2",
+    "clockBridge": "Clock appearance; hand to 12 (north), same sensor mechanics"
+  },
+  "style_reference": "Spider-Man: Across the Spider-Verse \u2014 interpreted as the Miles urban universe",
+  "review_order": [
+    "C01-A-v4",
+    "C01-B-v1",
+    "K01-v2",
+    "K03-v1",
+    "K05-v2"
+  ],
+  "runtime_integrated": false,
+  "geometry_pixel_locked": false,
+  "images": [
+    {
+      "id": "C01-A-v1",
+      "status": "superseded",
+      "selected": false,
+      "title": "Hood-up student",
+      "description": "Cream hood \u00b7 teal jacket \u00b7 backpack",
+      "image": "images/c01-a-v1.png",
+      "prompt": "prompts/c01-a-v1.txt",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2546067,
+      "sha256": "12eeb450ef7338470c8b21d9dd4cf851a07943f0aa94adf419439ab738c715de",
+      "prompt_sha256": "71bdd6278551e29e088fb191986ee1bdeaab6159300013202ffbf8fa882d2dc9",
+      "generator": "image_gen.imagegen",
+      "original_generation_filename": "exec-9b1950b7-b3b6-4bab-a718-4a5082e82a6f.png",
+      "references": [
+        {
+          "path": "art/round-door-journey/production/masters/hero-bare-v1.png",
+          "sha256": "d8d8bfbb6a5674ef7e752f95c99e6589e96907b575e6df6e23ae5aa20e47d7bc",
+          "role": "reference"
+        }
+      ],
+      "prompt_verbatim": "Use case: stylized-concept.\nProject: SWAYBOUND, original University of Auckland student platform game, Chapters 1-4 campus comic art remake.\nStyle direction explicitly requested by the user: the main Miles Morales urban universe of Spider-Man: Across the Spider-Verse. Apply its sophisticated printed-comic visual language to an ORIGINAL Auckland campus game: expressive variable-weight ink contours, angular cel-shaded planes, selective Ben-Day halftones and crosshatching, subtle cyan/magenta registration offsets on shadow edges, warm-vs-cool lighting, beautifully designed graphic color shapes. No Spider-Man character, costume, spider symbols or film scene recreation. No watercolor/gouache, no glossy plastic 3D, no generic anime rendering, no photorealism. Make an art-directed premium contemporary American comic illustration.\nThis is a CANDIDATE concept for user selection, not an approved production asset or a new level layout.\nAsset type: landscape character design sheet, candidate C01-A, generous clean warm-white paper with a few restrained cyan/magenta print accents.\nSubject: an ORIGINAL approximately 20-year-old UoA university student, approachable and slightly tired, slender ordinary student proportions about 5.5 heads tall. Cream hoodie with a soft angular hood worn up, short dark hair peeking out, muted teal lightweight campus jacket, rust-orange backpack strap detail, charcoal trousers and cream trainers. Visible human face, no mask. This is a possible student identity, not a portrait of a real person. Small backpack has believable straps and does not obscure arms or feet.\nLayout: title at top-left exactly \"C01-A / CAMPUS STUDENT\" and smaller \"CANDIDATE v1\". Three large aligned full-body views across the upper 70%: front, strict right-facing profile, back. Same character and outfit consistently, neutral relaxed standing, both feet fully visible and level. Lower strip: three isolated small right-facing previews (idle, walk, jump) at equal scale, to show readable dark silhouette and cream hood at phone size. Bottom right a small separate identity-continuity study of THIS SAME student interpreted as a gouache storybook traveller; use the supplied existing Chapter 5 hero sheet solely for cream angular head silhouette, teal/olive accent and compact bag continuity. Do not copy the giant opaque polygon head or the eight-pose atlas layout. Main campus views remain strongly American comic. Warm amber light from upper-left and cool blue-violet shadows; bold but controlled linework, crisp legible hands, coherent clothing folds. No weapons or hero pose, no huge typography or UI. No contact-sheet borders through a body, no cropped feet, no arbitrary additional people. Do not imply either candidate has been selected.\n\n",
+      "prompt_verbatim_sha256": "aff778b6a33c97deb8498fb48e1cd4d0173b9f3ca8d367721b36f8665e3f53d8"
+    },
+    {
+      "id": "C01-B-v1",
+      "status": "candidate",
+      "selected": false,
+      "title": "Hood-down student",
+      "description": "Visible hair \u00b7 open collar \u00b7 crossbody bag",
+      "image": "images/c01-b-v1.png",
+      "prompt": "prompts/c01-b-v1.txt",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2805756,
+      "sha256": "99e80855690be29470791fb0bc4ef00a4eb97214c67d245a79a6412961f1beb9",
+      "prompt_sha256": "25c18ea421ec6885a28ac256ea037f2842e6c30d17448dca101a7e159f2be220",
+      "generator": "image_gen.imagegen",
+      "original_generation_filename": "exec-f4a47635-0861-4c8b-9b84-7311494964ec.png",
+      "references": [
+        {
+          "path": "art/round-door-journey/production/masters/hero-bare-v1.png",
+          "sha256": "d8d8bfbb6a5674ef7e752f95c99e6589e96907b575e6df6e23ae5aa20e47d7bc",
+          "role": "reference"
+        }
+      ],
+      "prompt_verbatim": "Use case: stylized-concept.\nProject: SWAYBOUND, original University of Auckland student platform game, Chapters 1-4 campus comic art remake.\nStyle direction explicitly requested by the user: the main Miles Morales urban universe of Spider-Man: Across the Spider-Verse. Apply its sophisticated printed-comic visual language to an ORIGINAL Auckland campus game: expressive variable-weight ink contours, angular cel-shaded planes, selective Ben-Day halftones and crosshatching, subtle cyan/magenta registration offsets on shadow edges, warm-vs-cool lighting, beautifully designed graphic color shapes. No Spider-Man character, costume, spider symbols or film scene recreation. No watercolor/gouache, no glossy plastic 3D, no generic anime rendering, no photorealism. Make an art-directed premium contemporary American comic illustration.\nThis is a CANDIDATE concept for user selection, not an approved production asset or a new level layout.\nAsset type: landscape character design sheet, candidate C01-B, the same restrained warm-white presentation, lighting and scale as an A/B comparison sheet.\nSubject: an ORIGINAL approximately 20-year-old UoA university student, approachable and slightly tired, slender ordinary proportions about 5.5 heads tall. Short slightly tousled dark hair fully visible, cream hood resting DOWN behind the neck, muted teal cropped light overshirt over cream shirt, rust-orange narrow bag strap, a compact brown/teal crossbody book satchel, charcoal tapered trousers and cream trainers. Visible human face, no mask. This candidate differs from the hood-up backpack silhouette through hairstyle, open collar and crossbody bag; not merely a palette swap. A student, not a superhero or real-person portrait.\nLayout: title at top-left exactly \"C01-B / CAMPUS STUDENT\" and smaller \"CANDIDATE v1\". Three large aligned full-body views across the upper 70%: front, strict right-facing profile, back. Same character and outfit consistently, neutral relaxed standing, both feet fully visible and level. Lower strip: three isolated small right-facing previews (idle, walk, jump) at equal scale for phone readability. Bottom right a small separate identity-continuity study of THIS SAME student with a raised cream hood as a gouache storybook traveller; supplied existing Chapter 5 hero sheet is reference ONLY for cream angular head silhouette, teal/olive accent and compact bag continuity. Do not copy the opaque polygon head or the eight-pose atlas layout. Main campus views remain strongly American comic. Warm amber light upper-left, cool blue-violet shadows, selective halftones, subtle print offsets. Coherent anatomy and natural joints, precise bag straps. No weapons, no hero pose, no huge typography or UI, no cropped feet, no overlapping bodies. Do not imply selection.\n\n",
+      "prompt_verbatim_sha256": "1552f1d0a273efa0e1e2a46613b149dcd428c5c81337b9e35a2958023c55bfc6"
+    },
+    {
+      "id": "K01-v1",
+      "status": "superseded",
+      "selected": false,
+      "title": "Courtyard \u2014 initial draft",
+      "description": "Superseded by K01 v2",
+      "image": "images/k01-v1.png",
+      "prompt": "prompts/k01-v1.txt",
+      "width": 1844,
+      "height": 853,
+      "bytes": 3335210,
+      "sha256": "c669b5d4789a8cd437b59997efe7417816f775aee3ab588086e25fd64719c614",
+      "prompt_sha256": "5acdc969403ab627eba44d0d78a86dbf131101ea988e1f937abe0553a2ec5622",
+      "generator": "image_gen.imagegen",
+      "original_generation_filename": "exec-8dfd66bd-cfa8-4ba4-ab3c-df6cd600faa2.png",
+      "references": [
+        {
+          "path": "docs/evidence/2026-10-02-campus-comic-baseline/capture/screens/firstlight-quay.png",
+          "sha256": "0b51ef181778c1b8a78309c72995003ed7c96d2f4fdb1f45426765aff589b622",
+          "role": "reference"
+        },
+        {
+          "path": "docs/assets/future-chapters-references/uoa-campus-courtyard.jpg",
+          "sha256": "1fab3cc095277bb7b0ba63be0138c1f2f055c0ed8b45a2cbc94f527db6ebb308",
+          "role": "reference"
+        },
+        {
+          "path": "art/campus-comic/p1/images/c01-a-v1.png",
+          "sha256": "12eeb450ef7338470c8b21d9dd4cf851a07943f0aa94adf419439ab738c715de",
+          "role": "reference"
+        }
+      ],
+      "prompt_verbatim": "Use case: stylized-concept.\nProject: SWAYBOUND, original University of Auckland student platform game, Chapters 1-4 campus comic art remake.\nStyle direction explicitly requested by the user: the main Miles Morales urban universe of Spider-Man: Across the Spider-Verse. Apply its sophisticated printed-comic visual language to an ORIGINAL Auckland campus game: expressive variable-weight ink contours, angular cel-shaded planes, selective Ben-Day halftones and crosshatching, subtle cyan/magenta registration offsets on shadow edges, warm-vs-cool lighting, beautifully designed graphic color shapes. No Spider-Man character, costume, spider symbols or film scene recreation. No watercolor/gouache, no glossy plastic 3D, no generic anime rendering, no photorealism. Make an art-directed premium contemporary American comic illustration.\nThis is a CANDIDATE concept for user selection, not an approved production asset or a new level layout.\nAsset type: one continuous mobile side-scrolling GAMEPLAY KEYFRAME, very wide landscape approximately 2.16:1, not a poster or storyboard. Keep the playable plane orthographic side-on. Background architecture may have restrained depth; the playable path stays strictly horizontal in screen coordinates. Based on existing stage screenshot, preserve all gameplay silhouettes, obstacle footprints, pits, platform locations and player scale. Reference screenshot is a GEOMETRY guide only, not a palette guide. Remove its UI text/buttons and polygon art. Keep quiet visual space where top HUD and lower-corner touch controls will later overlay; do not invent UI.\nUse supplied C01-A sheet only as TEMPORARY student appearance, not an approved selection. One right-facing small student at the same location and approximately 8% of frame height as the screenshot. Do not enlarge the student as a hero shot. No extra foreground people or obstacles.\nStrong foreground contour and foot contacts; lower-contrast midground; distant architecture airy and legible. Light halftones on sky/building shadow planes, fine magenta/cyan misregistration away from foot-contact edges, no noisy chromatic blur. Preserve safe versus hazardous silhouettes. No color-scanning/camera gate. No webs or superheroes, giant speech bubbles, panels splitting the route, title blocking skyline, opaque foreground occlusion, curved or angled walking plane, floating decorative furniture, or newly invented platforms. Small bottom-edge caption with only the ID and \"CANDIDATE v1\". The art must feel specifically inspired by the Miles urban-universe graphic language, not like generic painterly fantasy.\nPrimary request: K01, UoA campus courtyard in bright early afternoon, a remake of 1-1 Firstlight Quay.\nInput images in order: 1 geometry reference, current 844x390 firstlight-quay gameplay screenshot; 2 ARCHITECTURE and environment reference, user's real UoA courtyard photograph; 3 temporary C01-A student design.\nKeep the reference screenshot's top walking ground edge around 59% image height, the small raised block around x=28-31%, the two elevated one-way platforms around x=41-51% and x=65-78% at y=44%, the existing small hazard near x=69-71%, and the short pit at x=82-89%. The lower half is a neat side-on campus retaining wall cross-section with warm concrete and planted edging, not a second traversable street. Elevated one-way platforms are thin open-underneath steel-and-timber campus stepping decks, clearly distinct from solid blocks; do not add supporting walls that imply new collision.\nMidground uses the photo's distinctive silver-white glazed facade with vertical fins, tall glass circulation shaft, adjoining dark horizontal classroom block, low triangular tensile shade canopy and lawn/picnic tables. Preserve the recognizable building massing but recompose laterally; do not label this building Hiwa. All tables are distant behind playable plane and grounded. Only small muted abstract background student marks if needed; don't copy real people. Building signage may read only \"UNIVERSITY OF AUCKLAND\".\nPalette: azure sky, cream concrete, teal glass, deep ink blue shadow and restrained coral print edges, with sunny greenery. The existing hazard stays visibly pointed and unsafe, interpreted as a small fenced maintenance spike fixture occupying its original footprint. Existing checkpoint becomes a small grounded campus path lamp, same position. Make everyday campus life visually energetic with layered comic shadows, while keeping the instructional route instantly readable.\nCaption \"K01 / CANDIDATE v1\".\n\n",
+      "prompt_verbatim_sha256": "68a67e58315ad579b8c5945eadc597d361007cf9d2674924394fa78e53af04b4"
+    },
+    {
+      "id": "K03-v1",
+      "status": "selected",
+      "selected": true,
+      "title": "ClockTower garden",
+      "description": "White stone \u00b7 compass bridge \u00b7 landmark silhouette",
+      "image": "images/k03-v1.png",
+      "prompt": "prompts/k03-v1.txt",
+      "width": 1844,
+      "height": 853,
+      "bytes": 3093966,
+      "sha256": "bd64b9a7e58f9f84269b952a9eb0a76ffc527a5548c267f6b8f0d0c0ac9a5db8",
+      "prompt_sha256": "e3702aa0c28c69c21d97ccfe8138769301851325110c569c3bcc830d7f21b944",
+      "generator": "image_gen.imagegen",
+      "original_generation_filename": "exec-1ebe7af1-3a6d-4960-81b6-b87d62ae4d8a.png",
+      "references": [
+        {
+          "path": "docs/evidence/2026-10-02-campus-comic-baseline/capture/screens/north-garden.png",
+          "sha256": "d8a65b627ff9d7de8ee4d75292eb1c8430a9d3c0c406fedbcac5fc2e6a894829",
+          "role": "reference"
+        },
+        {
+          "path": "docs/assets/future-chapters-references/uoa-clocktower.jpeg",
+          "sha256": "9eeea7a0daaa3edc952ec56b505432847d702da90b9619d938b33075436390a6",
+          "role": "reference"
+        },
+        {
+          "path": "art/campus-comic/p1/images/c01-a-v1.png",
+          "sha256": "12eeb450ef7338470c8b21d9dd4cf851a07943f0aa94adf419439ab738c715de",
+          "role": "reference"
+        }
+      ],
+      "prompt_verbatim": "Use case: stylized-concept.\nProject: SWAYBOUND, original University of Auckland student platform game, Chapters 1-4 campus comic art remake.\nStyle direction explicitly requested by the user: the main Miles Morales urban universe of Spider-Man: Across the Spider-Verse. Apply its sophisticated printed-comic visual language to an ORIGINAL Auckland campus game: expressive variable-weight ink contours, angular cel-shaded planes, selective Ben-Day halftones and crosshatching, subtle cyan/magenta registration offsets on shadow edges, warm-vs-cool lighting, beautifully designed graphic color shapes. No Spider-Man character, costume, spider symbols or film scene recreation. No watercolor/gouache, no glossy plastic 3D, no generic anime rendering, no photorealism. Make an art-directed premium contemporary American comic illustration.\nThis is a CANDIDATE concept for user selection, not an approved production asset or a new level layout.\nAsset type: one continuous mobile side-scrolling GAMEPLAY KEYFRAME, very wide landscape approximately 2.16:1, not a poster or storyboard. Keep the playable plane orthographic side-on. Background architecture may have restrained depth; the playable path stays strictly horizontal in screen coordinates. Based on existing stage screenshot, preserve all gameplay silhouettes, obstacle footprints, pits, platform locations and player scale. Reference screenshot is a GEOMETRY guide only, not a palette guide. Remove its UI text/buttons and polygon art. Keep quiet visual space where top HUD and lower-corner touch controls will later overlay; do not invent UI.\nUse supplied C01-A sheet only as TEMPORARY student appearance, not an approved selection. One right-facing small student at the same location and approximately 8% of frame height as the screenshot. Do not enlarge the student as a hero shot. No extra foreground people or obstacles.\nStrong foreground contour and foot contacts; lower-contrast midground; distant architecture airy and legible. Light halftones on sky/building shadow planes, fine magenta/cyan misregistration away from foot-contact edges, no noisy chromatic blur. Preserve safe versus hazardous silhouettes. No color-scanning/camera gate. No webs or superheroes, giant speech bubbles, panels splitting the route, title blocking skyline, opaque foreground occlusion, curved or angled walking plane, floating decorative furniture, or newly invented platforms. Small bottom-edge caption with only the ID and \"CANDIDATE v1\". The art must feel specifically inspired by the Miles urban-universe graphic language, not like generic painterly fantasy.\nPrimary request: K03, UoA white ClockTower and the compass-bridge garden, a remake of the existing 2-1 North Garden entry.\nInput images in order: 1 geometry reference current north-garden gameplay screenshot; 2 building shape reference user's real ClockTower photograph; 3 temporary C01-A student design.\nRetain the compass teaching arrangement from screenshot: ground banks at y about59%, gap x about27.4-54.8%; large compass centered x41% y59% with ring/needle, N at top E right S bottom W left; pointed hazards visible at pit bottom, same footprint. Preserve the ring's current diameter and bridge orientation rather than shrinking or moving it for the building. Upper action-mark location at the left bank stays a readable small brass ground marker; checkpoint on right bank stays small grounded lamp. Retain existing small raised block at x75%.\nThe original UoA ClockTower is a BACKGROUND LANDMARK, not a new moving mechanism: preserve the pale carved stone, distinctive slender central tower, clock face, intricate vertical fins, pinnacles, pointed elongated windows, central entrance. Entire tower tip visible against clear sky in upper half, no cropped spire or stretched width. Recompose photo's extreme upward perspective into a dignified wide view suitable for a side-scroller. A low distant entry garden and warm stone campus buildings support it. Do not invent a giant European castle, circular Big Ben face or fantasy cathedral. Keep tower lighter and quieter than the active compass.\nCompass apparatus is a handsome brass-and-teal campus science/navigation display, with comic ink outlines, visible bridge pivot and clear four cardinal letters; preserve existing gameplay geometry. Warm honey afternoon light, cream stone, turquoise/blue-violet shadow planes, selective printed dots, small magenta registration on distant shadow edges. No text except compass cardinal labels and tiny caption \"K03 / CANDIDATE v1\".\n\n",
+      "prompt_verbatim_sha256": "8b0fb8107b84cf91032e7c691b81a2b3eb8ceefe53c5490f72874ea35fa0a0bc"
+    },
+    {
+      "id": "K05-v1",
+      "status": "superseded",
+      "selected": false,
+      "title": "Auckland dusk \u2014 initial draft",
+      "description": "Superseded by K05 v2",
+      "image": "images/k05-v1.png",
+      "prompt": "prompts/k05-v1.txt",
+      "width": 1844,
+      "height": 853,
+      "bytes": 2874835,
+      "sha256": "e7a28ed4e9e330c19b9b7a1bffbc2dafcb0d1d87b2750939f9c0b0cd622837bf",
+      "prompt_sha256": "d2cde2dea064b6333f9127e3ffc37a0db87ed7acf56d23f7f487a06901d49b60",
+      "generator": "image_gen.imagegen",
+      "original_generation_filename": "exec-37b7246c-858f-4e9d-bcc7-eb55b0995e91.png",
+      "references": [
+        {
+          "path": "docs/evidence/2026-10-02-campus-comic-baseline/capture/screens/homeward-light.png",
+          "sha256": "8809cef7f4f214bc68ee303c9bc39697d4e7f0cbe2d390f3bf969b5527fc692f",
+          "role": "reference"
+        },
+        {
+          "path": "docs/assets/future-chapters-references/sky-tower-fireworks-street.jpeg",
+          "sha256": "75826a8143d4bd7ad64e827d836987c965951fcaac185e50f5844f89d12e0250",
+          "role": "reference"
+        },
+        {
+          "path": "art/campus-comic/p1/images/c01-a-v1.png",
+          "sha256": "12eeb450ef7338470c8b21d9dd4cf851a07943f0aa94adf419439ab738c715de",
+          "role": "reference"
+        }
+      ],
+      "prompt_verbatim": "Use case: stylized-concept.\nProject: SWAYBOUND, original University of Auckland student platform game, Chapters 1-4 campus comic art remake.\nStyle direction explicitly requested by the user: the main Miles Morales urban universe of Spider-Man: Across the Spider-Verse. Apply its sophisticated printed-comic visual language to an ORIGINAL Auckland campus game: expressive variable-weight ink contours, angular cel-shaded planes, selective Ben-Day halftones and crosshatching, subtle cyan/magenta registration offsets on shadow edges, warm-vs-cool lighting, beautifully designed graphic color shapes. No Spider-Man character, costume, spider symbols or film scene recreation. No watercolor/gouache, no glossy plastic 3D, no generic anime rendering, no photorealism. Make an art-directed premium contemporary American comic illustration.\nThis is a CANDIDATE concept for user selection, not an approved production asset or a new level layout.\nAsset type: one continuous mobile side-scrolling GAMEPLAY KEYFRAME, very wide landscape approximately 2.16:1, not a poster or storyboard. Keep the playable plane orthographic side-on. Background architecture may have restrained depth; the playable path stays strictly horizontal in screen coordinates. Based on existing stage screenshot, preserve all gameplay silhouettes, obstacle footprints, pits, platform locations and player scale. Reference screenshot is a GEOMETRY guide only, not a palette guide. Remove its UI text/buttons and polygon art. Keep quiet visual space where top HUD and lower-corner touch controls will later overlay; do not invent UI.\nUse supplied C01-A sheet only as TEMPORARY student appearance, not an approved selection. One right-facing small student at the same location and approximately 8% of frame height as the screenshot. Do not enlarge the student as a hero shot. No extra foreground people or obstacles.\nStrong foreground contour and foot contacts; lower-contrast midground; distant architecture airy and legible. Light halftones on sky/building shadow planes, fine magenta/cyan misregistration away from foot-contact edges, no noisy chromatic blur. Preserve safe versus hazardous silhouettes. No color-scanning/camera gate. No webs or superheroes, giant speech bubbles, panels splitting the route, title blocking skyline, opaque foreground occlusion, curved or angled walking plane, floating decorative furniture, or newly invented platforms. Small bottom-edge caption with only the ID and \"CANDIDATE v1\". The art must feel specifically inspired by the Miles urban-universe graphic language, not like generic painterly fantasy.\nPrimary request: K05, Auckland dusk skyline with Sky Tower, a remake of the opening view of 4-4 Homeward Light.\nInput images in order: 1 geometry reference current homeward-light gameplay screenshot; 2 user's Sky Tower street photo as SHAPE reference only, ignore fireworks/crowds and change to dusk; 3 temporary C01-A student appearance.\nPreserve the current stepped side-view route: player on low left bank, elevator shaft/deck immediately right, tall solid central block beginning at x34%, its top at y29%, long opening from x55-82%, and raised far-right bank with same top height. These are campus/city pedestrian infrastructure with grounded concrete/brick piers and clear open pits, not newly designed rooftops. Elevator remains open-sided vertical campus lift with drawn rails and same platform height as reference. Show the existing relative-rotation mirror-light bridge in its current unformed state as a small teaching apparatus over the gap; no opaque fake bridge surface before activation. Do not add a camera-color lock.\nBackground: layered Auckland city silhouette at dusk, ONE recognisable Sky Tower with slender tapered shaft, stacked circular observation decks and fine antenna, fully visible in upper skyline behind the route, based on supplied photo. No fireworks. Blue-purple sky shifts to warm peach horizon; warm window squares, city ink silhouettes, magenta-purple halftone shadow masses and cool cyan edge accents. Build urban atmosphere using the requested film's contemporary city-comic language, with confident ink geometry rather than soft watercolor. Distant skyline stays less contrasty than the foot-contact edges and platform. Tower must not overlap the mirror/receiver in a confusing way. Touch-control corners remain quiet.\nCaption \"K05 / CANDIDATE v1\".\n\n",
+      "prompt_verbatim_sha256": "10124faaabadaa9fc39340678655b436ca9ac867687109cd44138c6bcae12959"
+    },
+    {
+      "id": "K01-v2",
+      "status": "selected",
+      "selected": true,
+      "title": "Courtyard",
+      "description": "Photo-informed campus \u00b7 bright daylight \u00b7 open route",
+      "image": "images/k01-v2.png",
+      "prompt": "prompts/k01-v2.txt",
+      "width": 1844,
+      "height": 853,
+      "bytes": 3023079,
+      "sha256": "1de3509cd824a83d031d15d5e8b5faad86fcded60d508fdd8ec7c52dd3e9f9e8",
+      "prompt_sha256": "68fe416bddf33867aeab3d74dd50af55ecfed807640400d515cf5771253ea860",
+      "generator": "image_gen.imagegen",
+      "original_generation_filename": "exec-86d055b1-9fdb-4fb6-ade0-2abb5685ced7.png",
+      "references": [
+        {
+          "path": "art/campus-comic/p1/images/k01-v1.png",
+          "sha256": "c669b5d4789a8cd437b59997efe7417816f775aee3ab588086e25fd64719c614",
+          "role": "edit_target"
+        }
+      ],
+      "prompt_verbatim": "Use case: precise-object-edit. Edit the supplied K01 campus courtyard candidate.\nChange ONLY the erroneous distant ClockTower in the upper-right background: remove that entire ornate clock tower, replacing its area with continuous blue halftone sky and the existing surrounding treetop silhouettes. The courtyard reference does not establish a view of the ClockTower. Keep every other building, canopy, student, plant, platform, pit, lamp, hazard, walking surface, frame dimensions, ink style and color exactly as in the supplied image. Do not redesign anything else, do not change camera or player scale. Update small bottom-left caption from \"K01 / CANDIDATE v1\" to \"K01 / CANDIDATE v2\". Maintain the Across the Spider-Verse Miles urban-universe inspired print-comic treatment. This remains an unselected visual candidate, not a production map.\n\n",
+      "prompt_verbatim_sha256": "60c6817f589e7a3f46aea269a8465b45b907b571d886d6b7efd9357a664533e7"
+    },
+    {
+      "id": "K05-v2",
+      "status": "selected",
+      "selected": true,
+      "title": "Auckland dusk",
+      "description": "Sky Tower \u00b7 urban halftones \u00b7 warm evening light",
+      "image": "images/k05-v2.png",
+      "prompt": "prompts/k05-v2.txt",
+      "width": 1844,
+      "height": 853,
+      "bytes": 2723811,
+      "sha256": "aefa50e584d2ba3a816170d29aff8c244b2bd86d738f9f1c5eac2f48463fcb9a",
+      "prompt_sha256": "9399428e546d068961f8268712f516f203541f365a95e6245079fe0738856306",
+      "generator": "image_gen.imagegen",
+      "original_generation_filename": "exec-30a874eb-4281-48d5-a5e3-0048644e6a2e.png",
+      "references": [
+        {
+          "path": "art/campus-comic/p1/images/k05-v1.png",
+          "sha256": "e7a28ed4e9e330c19b9b7a1bffbc2dafcb0d1d87b2750939f9c0b0cd622837bf",
+          "role": "edit_target"
+        }
+      ],
+      "prompt_verbatim": "Use case: precise-object-edit. Edit the supplied K05 Auckland dusk candidate.\nChange ONLY the distant Sky Tower silhouette so its ENTIRE fine antenna tip is inside the image, with a clear sky margin of at least 4% of image height above it. Keep its base in the same location in the distant skyline and preserve its narrow taper, two characteristic observation-deck masses and thin antenna. Reduce/recompose only the tower's height as needed, without widening it. Do not simply erase the antenna or turn it into a generic building. Keep all other skyline buildings, sky color, shadows, student, elevator, platforms, mirror bridge parts, pits, foot-contact surfaces and canvas dimensions unchanged. Keep the exact print-comic style and magenta-cyan urban lighting. Update small bottom-left caption from \"K05 / CANDIDATE v1\" to \"K05 / CANDIDATE v2\". This remains an unselected concept, not production integration.\n\n",
+      "prompt_verbatim_sha256": "73aa02079a63799eff2e098516b247744fc2ca1bc7c8335d9289a1e45ac11bcc"
+    },
+    {
+      "id": "C01-A-v2",
+      "status": "superseded",
+      "selected": false,
+      "title": "Hood-up student \u2014 revised footwear",
+      "description": "Cream / deep teal / rust high-tops; no prominent branding",
+      "image": "images/c01-a-v2.png",
+      "prompt": "prompts/c01-a-v2.txt",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2356103,
+      "sha256": "11ff7302aeb6026ff18ab6d47988907683ebe92aea65d91335de5ac41e29924b",
+      "prompt_sha256": "50c899e48dce9c53b7f59d9da4dd7fdfa188143c9ed63944affeab99b83b65bb",
+      "generator": "image_gen.imagegen",
+      "original_generation_filename": "exec-b9055a51-090a-44a6-9e0a-ad5151593b79.png",
+      "references": [
+        {
+          "path": "art/campus-comic/p1/images/c01-a-v1.png",
+          "sha256": "12eeb450ef7338470c8b21d9dd4cf851a07943f0aa94adf419439ab738c715de",
+          "role": "edit_target"
+        }
+      ],
+      "change": "AJ1-inspired high-top construction recoloured to match the outfit; prominent footwear logos removed throughout the board.",
+      "prompt_verbatim": "Use case: precise-object-edit / identity-preserve.\nEdit target: the supplied C01-A v1 SWAYBOUND student character sheet. Preserve its 1536x1024 landscape composition and the exact same character identity and comic rendering.\nUser request: keep this preferred hood-up design, replace the current shoes with a debranded high-top basketball sneaker design inspired by the Air Jordan 1 silhouette worn by Miles in Spider-Man: Across the Spider-Verse, recoloured to suit the existing outfit.\n\nCHANGE ONLY:\n1. Replace the footwear consistently in ALL visible character views: the three main front/profile/back figures, the three small idle/walk/jump previews, and any visible footwear in the small bottom-right traveller illustration. Each pose wears the same pair, in correct perspective.\n2. Use the recognisable AJ1-style HIGH-TOP construction: slim retro basketball cupsole rather than a chunky running sole; rounded perforated toe box; layered stitched toe guard and eyestay; tall padded ankle collar with ankle overlay panels; high lace throat and tongue. Keep the shoes proportionate to the existing feet, not oversized, with grounded soles and natural foot angles. A tiny local adjustment where trouser hems overlap the higher collar is allowed; do not change leg length, poses or clothing.\n3. Coordinated colour blocking: warm cream leather toe box and broad clean quarter panels, deep muted teal toe/eyestay/heel overlays matching the jacket, restrained burnt rust-orange ankle-collar and heel accent echoing the backpack, cream laces and warm off-white flat midsole with dark charcoal-teal outsole. The silhouette should read as a retro high-top at a glance, with the cream/teal as the dominant pair rather than bright red.\n4. Completely blank and unbranded shoe sides, tongue labels, collar and heel: NO Nike Swoosh (not even a ghosted, cutout, embossed, stitch-outline or substitute hook), NO Jumpman, NO Wings logo, NO NIKE, AIR, JORDAN, AJ1 lettering, NO N logo from the old shoes, NO Spider-Man logo. Keep broad side panels uninterrupted except functional straight panel seams; do not replace the Swoosh with a similarly sweeping decorative symbol.\n5. Change only the small version text under the main title from \"CANDIDATE v1\" to \"CANDIDATE v2\".\n\nSTRICT INVARIANTS:\nKeep the exact face, hair, expressions, cream hood, teal jacket, rust backpack, charcoal trousers, hands, pose, body proportions, figure locations, all portrait insets, architecture vignette, paper background, captions except the version number, lighting, print textures, colour registration effects, and layout. Do not add any shoe closeup, extra panel, title, character, logo or accessory. Keep every original text block in place. Do not repaint the sheet or redesign the student. The bottom-right traveller remains the same small gouache study, only its visible footwear follows this update.\nOutput one revised character sheet, not a before/after collage.\n\n",
+      "prompt_verbatim_sha256": "c8366507d6f9de3deccb2603c4126234f3e6743e75f7f75c6fa9500728d0d2dd"
+    },
+    {
+      "id": "C01-A-v3",
+      "status": "superseded",
+      "selected": false,
+      "title": "Hood-up student \u2014 refined silhouette and face",
+      "description": "Slimmer cream/teal/rust high-tops; softer, more androgynous face and restrained fringe",
+      "image": "images/c01-a-v3.png",
+      "prompt": "prompts/c01-a-v3.txt",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2294662,
+      "sha256": "cc0dbc977300f7de95327edc4d1eec016cba214547ffada9df0c5f8e84d05975",
+      "prompt_sha256": "251deb3195ae5d717967def9d5f02ee000db4ade5b47519ed8ec7d643f372aa5",
+      "generator": "image_gen.imagegen",
+      "original_generation_filename": "exec-23c57fc7-76e2-424b-bed5-223c45f54ed7.png",
+      "references": [
+        {
+          "path": "art/campus-comic/p1/images/c01-a-v2.png",
+          "sha256": "11ff7302aeb6026ff18ab6d47988907683ebe92aea65d91335de5ac41e29924b",
+          "role": "edit_target"
+        }
+      ],
+      "change": "Refined the high-top toe/vamp silhouette and softened visible face/hair gender cues across the character sheet; retained the outfit, palette and layout.",
+      "prompt_verbatim": "Use case: precise-object-edit / identity-preserve.\nEdit target: the supplied C01-A v2 SWAYBOUND character sheet. Produce C01-A v3 with exactly two targeted refinements and the version label update.\n\n1. SLIMMER HIGH-TOP FOOTWEAR.\nRetain the existing debranded AJ1-inspired high-top design and cream/deep-teal/rust colour blocking. Refine the silhouette to the slender, elongated retro basketball shape: make the forefoot and toe box about 12\u201315% narrower in frontal/three-quarter views, make the vamp less bulbous, give the side profile a lower streamlined toe and a slightly longer-looking tapered last. It must still be a rounded basketball sneaker, not a pointed boot. Keep the high padded collar, lace layout, flat cupsole and panel construction. Preserve ankle positions, grounded sole contact and overall foot scale; do not stretch the legs, change the stance or turn the shoes into oversized long feet. Keep the quarter panels completely unbranded: NO Swoosh, Jumpman, Wings, N, lettering or other prominent shoe logos. Apply the same shoe refinement consistently to every shoe on the entire sheet, including front/profile/back full figures, idle/walk/jump previews and bottom-right traveller inset.\n\n2. SUBTLY MORE ANDROGYNOUS FACE AND HAIR.\nThis is an original fictional adult student around age 20. Make the visible facial features and hair under the cream hood less strongly gender-coded and more gently ambiguous, while retaining the existing quiet, slightly tired but approachable personality and recognisable design.\nUse a softer less angular jaw/chin contour, gentler brow ridge and more neutral eyebrows, simplified understated nose and mouth; natural eyes without dramatic eyelashes or makeup. Reduce the emphatic spiky/swept hairstyle: keep most dark hair tucked inside the hood, revealing only a few soft irregular fringe locks and less obvious temple/sideburn detail. Let the existing hood cast a little soft shadow on the upper forehead, but keep the eyes and expressions readable. Do not conceal the face, add a mask, erase personality, make a child, or replace one strongly gender-coded appearance with another.\nApply the same face/hair changes consistently across the main front/profile views, all three left expression portraits, small gameplay poses where visible, and the small traveller illustration. Keep each original facial expression and gaze direction.\n\n3. Change ONLY the small label \"CANDIDATE v2\" to \"CANDIDATE v3\".\n\nPreserve everything else: 1536x1024 canvas, exact layout and figure positions, adult body proportions and height, poses, hands, hood outer silhouette, cream hoodie, teal jacket, rust backpack, trousers, all captions other than version, background, ClockTower vignette, warm/cool lighting, comic ink/halftone/print offsets, and gouache treatment of the small traveller inset. No extra panels, shoe closeups, accessories, symbols or additional people. This is a localized refinement of the supplied sheet, not a redesign. Output one revised sheet.\n\n",
+      "prompt_verbatim_sha256": "375d04c43863f99d15ae3db1cd7568545dad9a81723d6b3ede7acf5fa9ac5e78"
+    },
+    {
+      "id": "C01-A-v4",
+      "status": "selected",
+      "selected": true,
+      "title": "Hood-up student \u2014 v2 face with v3 shoes",
+      "description": "User-requested combination: original v2 face and hair, slimmer v3 high-tops",
+      "image": "images/c01-a-v4.png",
+      "prompt": "prompts/c01-a-v4.txt",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2266660,
+      "sha256": "1ecfd81137bf9b8621dfd418423456fa604c62e7431004449a6b1d605a84e130",
+      "prompt_sha256": "76a1d7b9410a9e27a35e00ea87c9347beb9421c3625b033bf0be9bb7a82b6039",
+      "generator": "image_gen.imagegen",
+      "original_generation_filename": "exec-d2210ea5-654b-4190-9f34-c5bc447714a3.png",
+      "references": [
+        {
+          "path": "art/campus-comic/p1/images/c01-a-v2.png",
+          "sha256": "11ff7302aeb6026ff18ab6d47988907683ebe92aea65d91335de5ac41e29924b",
+          "role": "edit_target_and_face_reference"
+        },
+        {
+          "path": "art/campus-comic/p1/images/c01-a-v3.png",
+          "sha256": "cc0dbc977300f7de95327edc4d1eec016cba214547ffada9df0c5f8e84d05975",
+          "role": "footwear_reference_only"
+        }
+      ],
+      "change": "Combined the explicitly requested v2 face/hair with v3 slim footwear across the character sheet.",
+      "prompt_verbatim": "Use case: precise-object-edit / identity-preserve.\nCreate C01-A v4 by combining the two supplied versions exactly as the user requested.\n\nINPUT ROLES:\nImage 1 = C01-A v2, the BASE IMAGE and authoritative reference for every face, hairstyle, expression, pose, outfit, illustration and layout element.\nImage 2 = C01-A v3, FOOTWEAR REFERENCE ONLY. Do not use its altered face or hairstyle.\n\nChange ONLY the shoes in Image 1 to match Image 2's narrower, more elongated high-top upper, lower slim toe/vamp and refined silhouette. Transfer that footwear consistently to all three full-body views, the idle/walk/jump miniatures and any visible shoes in the bottom-right traveller inset. Preserve Image 2's warm cream / deep teal / rust-orange shoe colour blocking and unbranded side panels. No Swoosh, Jumpman, Wings, N or other shoe branding. Keep foot positions, shoe ground contacts, pose, perspective and proportions.\n\nCRITICAL: Retain Image 1 (v2)'s original faces and hairstyles EXACTLY, including the main front and profile faces, the three expression portraits on the left, visible faces in the small action poses and the bottom-right traveller illustration. Do not soften their jaw, change eyes or brows, reduce the hair fringe, or blend with Image 2's face. The user explicitly chose v2's face over v3's.\nEverything else stays as Image 1: hood silhouette, jacket, hoodie, trousers, backpack, hands, body shape, backgrounds, lettering, illustration positions, ink texture, lighting and colours. Preserve the original 1536x1024 landscape composition. Do not redesign or add panels.\nOnly text change: replace the small \"CANDIDATE v2\" label with \"CANDIDATE v4\".\nOutput one finished combined character sheet, not a collage or side-by-side comparison.\n\n",
+      "prompt_verbatim_sha256": "e4ed296b60d0155c893760dead63c2aef72cb5c909a5d839883fc6c27388ccdc"
+    }
+  ],
+  "preferred_direction": {
+    "id": "C01-A-v1",
+    "source": "User expressed preference and requested a footwear revision.",
+    "latest_revision": "C01-A-v4",
+    "latest_revision_status": "awaiting_user_review",
+    "requested_refinements": [
+      "Use C01-A v2 face and hair",
+      "Use C01-A v3 slimmer shoes"
+    ],
+    "component_choices": {
+      "face_and_hair": "C01-A-v2",
+      "footwear": "C01-A-v3"
+    }
+  }
+}

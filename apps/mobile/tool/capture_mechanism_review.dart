@@ -34,8 +34,6 @@ const kinds = [
   ComponentKind.echoBellows,
   ComponentKind.rhythmLock,
   ComponentKind.pitchBloom,
-  ComponentKind.colourLens,
-  ComponentKind.shadowGate,
   ComponentKind.quietCrystal,
   ComponentKind.proximityWard,
   ComponentKind.ambientBloom,
@@ -201,15 +199,14 @@ class ReviewRoom {
           ComponentKind.pressureLift ||
           ComponentKind.stabilityBridge => 1000,
           ComponentKind.compassBridge => 1000,
-          ComponentKind.quietCrystal || ComponentKind.shadowGate => 100,
+          ComponentKind.quietCrystal => 100,
           ComponentKind.echoBellows || ComponentKind.ambientBloom => 800,
           _ => entity.parameters['target'] as int,
         };
         final start = switch (kind) {
           ComponentKind.prismWheel => -800,
           ComponentKind.compassBeacon || ComponentKind.compassBridge => 750,
-          ComponentKind.colourLens => 500,
-          ComponentKind.quietCrystal || ComponentKind.shadowGate => 900,
+          ComponentKind.quietCrystal => 900,
           _ => 0,
         };
         final p = ((t - 60) / 60).clamp(0.0, 1.0);

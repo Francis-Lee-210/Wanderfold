@@ -393,6 +393,8 @@ void main() {
   for (final kind in ComponentKind.values.where(
     (kind) =>
         !cavernKinds.contains(kind) &&
+        kind != ComponentKind.colourLens &&
+        kind != ComponentKind.shadowGate &&
         !alpineKinds.contains(kind) &&
         ComponentCatalogue.standard.components[kind]!.sources.isNotEmpty &&
         kind != ComponentKind.ferryPlatform &&

@@ -6,7 +6,13 @@ The offline campaign needs neither Node nor a backend. The author reports
 manually checking levels 1-1 through 2-2; other levels need polishing. Current
 campaign numbering skips 2-2, so report the stage title and commit as well.
 
-This package contains the Android and iOS Flutter application. It uses Flutter 3.47.2 / Dart 3.13.2, Flame for presentation, and pure Dart movement/level simulation. **Play official levels** opens the offline journey with nineteen story stages across five chapters, four independent device experiments, guides, completion unlocks and persisted progress. Ordinary maps and bounded Chapter 5 regions use the same editor-exported V2 format; the retired Garden Steps asset remains available for historical compatibility; physical sensor and final whole-product acceptance remain separate. See [campaign operation and modification boundaries](../../docs/SWAYBOUND_CAMPAIGN.md). Debug builds retain **The first fold**, a bundled V1 integration room. **Built-in workshop sample** opens the fixed offline demo bundled as `assets/levels/workshop-trial.v2.json`. To test a map saved in the Web editor, use **Enter workshop playtest** with its QR code, test code or Swaybound link.
+This package contains the Android and iOS Flutter application. It uses Flutter 3.47.2 / Dart 3.13.2, Flame for presentation, and pure Dart movement/level simulation. **Play official levels** opens the offline journey with eighteen story stages across five chapters, four independent device experiments, guides, completion unlocks and persisted progress. Ordinary maps and bounded Chapter 5 regions use the same editor-exported V2 format; the retired Garden Steps asset remains available for historical compatibility; physical sensor and final whole-product acceptance remain separate. See [campaign operation and modification boundaries](../../docs/SWAYBOUND_CAMPAIGN.md). Debug builds retain **The first fold**, a bundled V1 integration room. **Built-in workshop sample** opens the fixed offline demo bundled as `assets/levels/workshop-trial.v2.json`. To test a map saved in the Web editor, use **Enter workshop playtest** with its QR code, test code or Swaybound link.
+
+The [campaign story CG guide](../../docs/SWAYBOUND_STORY_CG_GUIDE.md) plans six
+landscape comic/picture-book sequences, automatic first playback and unlockable
+replay. It is **planning only**: samples come before production and functionality,
+then physical-phone review. The planned Sky Tower CG returns to the existing
+5-3 orchard closing before 5-4; no current scene or save behaviour changes.
 
 For normal play, choose **Play official levels → 1-1 · Firstlight Quay → Start stage**. **Begin · The first fold** is a retained debug fixture. The bottom SafeArea controls move left/right and jump; tapping and holding jump have different heights. Keyboard A/D or Left/Right moves, Space jumps, R opens restart options and Escape pauses. Pause, losing native window focus and backgrounding clear input; returning from the background requires Continue. In Settings, **Tap to hold controls** optionally makes each control a toggle: tap again to release, or tap the opposite direction to switch. This also exposes enabled accessibility actions. The default remains pointer-held movement and jump.
 
@@ -16,11 +22,11 @@ For normal play, choose **Play official levels → 1-1 · Firstlight Quay → St
 
 **Settings** on Home and Pause saves control size, safe-area inset/lift, jump-side layout, tap-to-hold, reduced camera motion, tilt/rotation sensitivity, game volume, music, sound effects and haptic feedback. Changes preserve and pause the active level; Continue resumes it. System Reduce Motion is respected independently of the saved preference. See [preferences, storage recovery and modification entry points](../../docs/SWAYBOUND_PREFERENCES.md). Campaign progress has separate storage. Existing v1 preferences migrate without replacing their original file.
 
-V2 gameplay uses one compact yellow instruction at the upper right and clear gold activation marks in the paper world. Stand on a mark, or board a ferry/elevator, to start the selected sensor when access is already available. Colour lenses instead wait for **Start aiming** in that hint, even when camera access is already granted. A small circular live preview appears beside the hint; its white box marks the central sampled area. **Stop aiming** closes it manually. A completed latched colour match closes both camera and preview automatically. Leaving the mark, pausing, switching mechanisms or backgrounding also closes capture; returning requires a fresh Start aiming tap. See [colour-camera flow and verification](../../docs/evidence/2026-09-27-colour-camera-preview/README.md). If first access is needed, tap the same hint for the system request; the mechanism then responds in the running game. The hint also reports calibration, unavailable hardware and retry conditions. **Equivalent controls**, **Touch controls** and source-specific **Use/Open…** panels belong to author/diagnostic tools, not ordinary phone gameplay. The Web workshop keeps equivalent sliders, dials and pulses for author testing. See [sensor interaction](../../docs/SWAYBOUND_SENSOR_INTERACTION.md).
+V2 gameplay uses one compact yellow instruction at the upper right and clear gold activation marks in the paper world. Stand on a mark, or board a ferry/elevator, to start the selected sensor when access is already available. If first access is needed, tap the same hint for the system request; the mechanism then responds in the running game. The hint also reports calibration, unavailable hardware and retry conditions. **Equivalent controls**, **Touch controls** and source-specific **Use/Open…** panels belong to author/diagnostic tools, not ordinary phone gameplay. The Web workshop keeps equivalent sliders, dials and pulses for author testing. See [sensor interaction](../../docs/SWAYBOUND_SENSOR_INTERACTION.md).
 
-Motion, compass, microphone, camera, proximity, ambient light, pressure and region input use the same foreground owner. Native samples address the selected eligible mechanism, so another object sharing its channel cannot receive them. Leaving its mark/deck, pausing, losing focus, dying or retrying releases capture; returning during active play starts available input again. A permanent latch stops capture and retains its result. Timed stability bridges and proximity wards keep their authored durations. Permission denial, missing hardware and invalid readings remain explicit; they never silently become equivalent success.
+Motion, compass, microphone, proximity, ambient light, pressure and region input use the same foreground owner. Native samples address the selected eligible mechanism, so another object sharing its channel cannot receive them. Leaving its mark/deck, pausing, losing focus, dying or retrying releases capture; returning during active play starts available input again. A permanent latch stops capture and retains its result. Timed stability bridges and proximity wards keep their authored durations. Permission denial, missing hardware and invalid readings remain explicit; they never silently become equivalent success.
 
-For microphone mechanisms, stay quiet for two seconds while the background is calibrated, then make the required sound in the game. Music and effects stop before acquisition and resume only after capture fully closes. Colour uses the rear camera's central image area; shade first needs a lit reference before covering the lens can count. Camera capture ends on completion or leaving the mark. iPhone native ambient light is unavailable. Region Star requests one coarse foreground reading without travel or coordinate export. The pressure island uses measured environmental pressure against its authored ballast; stand on its mark to move it and step away to stop, without a mobile ballast panel. Its movement is not a hand-height measurement and depends on the actual pressure.
+For microphone mechanisms, stay quiet for two seconds while the background is calibrated, then make the required sound in the game. Music and effects stop before acquisition and resume only after capture fully closes. iPhone native ambient light is unavailable. Region Star requests one coarse foreground reading without travel or coordinate export. The pressure island uses measured environmental pressure against its authored ballast; stand on its mark to move it and step away to stop, without a mobile ballast panel. Its movement is not a hand-height measurement and depends on the actual pressure.
 
 Folding, compass and prism bridges remain open after locking; stability bridges remain timed. Tilt and rotation centre on the playing grip; compass uses an absolute bearing. North Garden's version-2 compass follows a full turn until its dwell completes, then settles flat and locks. Prism Observatory's version-2 rotation is approximately 1:1 with the reflected beam at default sensitivity. Existing version-1 maps retain their interpretation. Ferries and elevators begin calibration onboard: centre briefly, then tilt left/right for the ferry or forward/back for the elevator. The gold mark follows the deck. Ferry moorings hold the boat until the traveller steps ashore and reboards; elevator floors require a fresh neutral grip before departure.
 
@@ -42,7 +48,7 @@ The test room contains a height ruler, a short-hop block, a coyote gap with a sa
 
 The debug room retains its full-room overview and original touch zones. Ordinary levels use a full-screen viewport with a 768 × 432 reference view: uniform scaling extends the visible world to fill wider or taller screens. Bounded follow, look-ahead, dead zones and frame-time easing keep camera movement smooth; thumb or sensor UI updates at the same canvas size preserve that follow position. Only initial layout, a real viewport resize, a checkpoint return or a manual restart can snap it. Essential controls stay inside safe areas. Bottom-boundary solid terrain continues as decorative paper to the visible lower edge, including space exposed above the touch controls, without adding colliders or filling actual pits. Physical-device comfort and frame pacing remain separate acceptance checks.
 
-Debug builds also include **Open Sensor Studio**. Probing does not request access. Select a mechanism signal, choose Native API or Synthetic fixture, then explicitly Start. Microphone/camera/location access has a separate button; granting it does not start capture. Sound level, onset and humming use short PCM windows; colour and shadow use a central camera ROI with a shared preview. Native/Synthetic provenance, readiness, quality and all nine hardware-family capabilities are visible. Synthetic media generates in-memory PCM/pixels through the same feature pipeline. Leaving the page or backgrounding stops capture, including pending initialization. Location derives a coarse seed inside the native bridge with no coordinate export or travel requirement. The retained station harness supports native, equivalent, synthetic and replay input independently of the normal phone interface; see [sensor runtime and limits](../../docs/SWAYBOUND_SENSOR_RUNTIME.md).
+Debug builds also include **Open Sensor Studio**. Probing does not request access. Select a mechanism signal, choose Native API or Synthetic fixture, then explicitly Start. Microphone/location access has a separate button; granting it does not start capture. Sound level, onset and humming use short PCM windows. Retired camera channels cannot be selected. Native/Synthetic provenance, readiness, quality and all nine hardware-family capabilities are visible. Synthetic media generates in-memory PCM through the same feature pipeline. Leaving the page or backgrounding stops capture, including pending initialization. Location derives a coarse seed inside the native bridge with no coordinate export or travel requirement. The retained station harness supports native, equivalent, synthetic and replay input independently of the normal phone interface; see [sensor runtime and limits](../../docs/SWAYBOUND_SENSOR_RUNTIME.md).
 
 ## Structure
 
@@ -63,7 +69,7 @@ Debug builds also include **Open Sensor Studio**. Probing does not request acces
 - `lib/gameplay/audio/` owns the injected game-audio boundary and one audioplayers 6.8.1 backend, with one ambient and three effect players. Live microphone capture, sensor stations and in-game Settings await complete audio shutdown before opening. Live capture keeps music/effects disabled until its complete sensor-release barrier finishes. See [original audio, generation and lifecycle checks](../../art/audio/README.md).
 - `lib/gameplay/flame/level_game.dart` adapts wall time to fixed steps and owns the bounded camera; `level_paper_scene.dart` renders the procedural paper trial without physics.
 - `lib/presentation/` owns paper presentation tokens. `assets/levels/` contains bundled documents loaded through the same V1 parser as shared fixtures.
-- `lib/gameplay/input/` contains touch/keyboard adapters and intent aggregation, plus the normalized world-input boundary and bounded input replay codec. The private `packages/swaybound_sensors` plugin provides capabilities, permissions and device readings; `MediaSensorDevice` adds in-memory microphone/camera acquisition. `station_controller.dart` retains diagnostic preview sessions and `input/gameplay_sensor_input.dart` (`GameplaySensorInput`) owns one live sensor session for the selected eligible transport or gold-marked mechanism. `LevelScreen` owns foreground eligibility and the compact mobile hint without implementing sensor feature extraction or mechanism physics.
+- `lib/gameplay/input/` contains touch/keyboard adapters and intent aggregation, plus the normalized world-input boundary and bounded input replay codec. The private `packages/swaybound_sensors` plugin provides capabilities, permissions and device readings; `MediaSensorDevice` adds in-memory microphone acquisition. `station_controller.dart` retains diagnostic preview sessions and `input/gameplay_sensor_input.dart` (`GameplaySensorInput`) owns one live sensor session for the selected eligible transport or gold-marked mechanism. `LevelScreen` owns foreground eligibility and the compact mobile hint without implementing sensor feature extraction or mechanism physics.
 - `lib/gameplay/flame/` composes the fixed-step test game, rendering, and the traversable room.
 - `test/gameplay/` covers controller behaviour, input, widget lifecycle, and mounted Flame integration.
 - `assets/gameplay/` contains three replaceable static PNG placeholders.
@@ -117,6 +123,66 @@ The game and Web canvas now render the same generated vector pack. Presentation
 uses named resources and cached pictures; maps and simulation remain independent
 of the skin. See the [editable art source and regeneration guide](../../art/paper-theatre/README.md)
 and its current production-candidate acceptance limits.
+
+## Chapters 1–4: Campus comic artwork
+
+Colour and camera brightness gameplay are retired. Camera-only `colour-garden`
+is removed; `shadow-theatre` becomes 3-3 Rhythm Theatre with rhythm and traversal
+retained. Mixed rooms lose only camera devices and dependencies. Old clears
+remain; changed-map or removed-stage resumes restart with the existing warning.
+Camera gameplay acquisition/processing/preview code is removed; historical wire
+identities remain readable but cannot execute. **Workshop QR scanning remains**
+through `lib/playtests/qr_capture.dart` and `qr_decoder.dart`, with its own camera owner, decoder and PIN fallback.
+See [review corrections](../../docs/evidence/2026-10-02-campus-comic-review/README.md).
+
+The integrated campaign uses main's schema-v3 progress format, including scenic
+5-3 and legacy access to 5-4. Existing v1/v2 saves migrate through the same reader;
+v3 saves remain readable and unknown future formats cannot be overwritten.
+Continuations for temporarily absent stages remain preserved. See
+[save compatibility checks](../../docs/evidence/2026-10-02-campus-save-compatibility/README.md).
+Courtyard signage now matches Hiwa's bilingual layout. At the user's request,
+the subsequent darker terrain, red mechanism art and extra character registration
+were reverted; the earlier artwork remains active. See
+[the selective rollback](../../docs/evidence/2026-10-02-campus-art-rollback/README.md).
+
+The subsequent background-only colour-hold pass replaces eight campus settings
+while retaining that foreground. Complete landscape panoramas fit proportionally
+inside the display safe area; newly painted scene extensions fill spare space.
+Visible cyan/magenta print offsets are retained. Cropped background panning is removed without changing camera following, map geometry or
+character scale. See
+[phone-ratio previews and checks](../../docs/evidence/2026-10-02-campus-background-color-holds/README.md).
+
+Use the normal `lib/main.dart` entry: **Home → Play official levels → Chapters
+1–4**. The fourteen campus stages use the same `LevelHud`, `ThumbControls`,
+`LevelMenuPanel`, settings and campaign completion actions as Chapter 5. The
+stage title and Attempt text have no background fill. Completing **4-4 ·
+Homeward Light** offers **Next · 5-1 · Glowworm Cavern**; Chapter 5 retains its
+current four-stage order. See [official integration verification](../../docs/evidence/2026-10-02-campus-official-integration/README.md).
+
+The fourteen official tutorial stages select `CampusAppearance` at the campaign
+entry point. The existing simulation, collision geometry, animation states and
+mechanism painter drive the comic atlas. Chapter 5, public levels and device
+experiments keep their existing appearance. North Garden uses a clock face with
+12 meaning north; it still uses the same compass input and locking thresholds.
+
+The [production sources](../../art/campus-comic/production/README.md) preserve
+the original generated PNGs, prompts, references and crop/anchor measurements.
+Run `python3 scripts/campus-comic/build-art.py --check` from the repository root
+to verify the byte-preserving exports. Only assets needed by the current campus
+scene are decoded; the game owns and disposes them on exit.
+
+From the repository root, capture all fourteen actual entry screens with:
+
+```bash
+SWAYBOUND_FLUTTER_SDK=/path/to/flutter \
+SWAYBOUND_CAMPUS_ART_CAPTURE=../../art/campus-comic/production/review/p2 \
+bash scripts/flutter-tool.sh test --no-pub test/campaign/campus_art_test.dart
+```
+
+See the [review gallery](../../art/campus-comic/production/review/index.html) and
+[verification record](../../docs/evidence/2026-10-02-campus-comic-integration/README.md).
+Widget captures use simulated sensors; they do not certify real-phone sensor
+behaviour or frame performance.
 
 ## Chapter 5-1: Glowworm Cavern
 

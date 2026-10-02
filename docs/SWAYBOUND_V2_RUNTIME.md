@@ -45,8 +45,6 @@ Each step evaluates a stable topological order, using ASCII entity identifiers f
 | Quiet crystal | Usable relative sound at or below the entry threshold begins charging; threshold plus hysteresis is tolerated during charging. Higher or unusable input resets unfinished dwell; optional latch preserves completion |
 | Rhythm lock | Distinct beat count, interval/tolerance, timeout reset and optional latch |
 | Pitch bloom | Target/tolerance plus confidence gate, dwell and latch |
-| Borrowed colour | Circular hue tolerance plus saturation gate, dwell and latch |
-| Camera shadow | Low-brightness entry threshold, brighter exit hysteresis, dwell and latch |
 | Ambient light bloom | High-light entry threshold, lower exit hysteresis, dwell and latch; remains distinct from camera brightness |
 | Uncover ward | A proximity-release pulse grants timed hazard shielding; falling outside the map still causes death |
 | Region constellation | Uses the authored default seed visually until a usable derived region sample selects a seed and activates its output |
@@ -96,3 +94,9 @@ Change authoring metadata in `packages/contracts/src/catalogue.ts` and explicitl
 The following camera accounts for the bottom control surface and physical safe area. Flame `size` is the virtual viewport; use `canvasSize` for Flutter pixels when converting overlay height through fixed-resolution scaling/letterboxing. Collision bounds remain unchanged; extra camera space below the map avoids hiding the traveller under the controls.
 
 Pause offers optional **Tap to hold controls**, off by default. Each direction/jump button toggles its held pointer intent; switching direction releases the other direction. The same touch adapter produces movement frames, and pause/background/death/retry/completion clear held intents. Semantics explicitly marks these toggle controls enabled on iOS. Keyboard remains A/D/arrows for movement and Space only for jump.
+
+Camera colour and brightness mechanisms were retired on 2026-10-02. Their
+contract identifiers remain for reading older documents; simulation explicitly
+rejects them and their channels. Runtime mechanics, input collection and previews
+are removed. QR playtest scanning remains independent. See [current retirement
+evidence](evidence/2026-10-02-campus-comic-review/README.md).

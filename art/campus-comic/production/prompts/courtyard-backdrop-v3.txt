@@ -1,0 +1,14 @@
+Use case: selective comic-background color-hold edit.
+Input 1 is the ONLY EDIT TARGET: an existing complete courtyard BACKGROUND PLATE, with no gameplay foreground. Input 2 is a STYLE REFERENCE ONLY for its restrained background ink/color treatment; absolutely do not copy the figure, platforms, ground wall, hazard, pit or any gameplay foreground from input 2.
+
+Return a SINGLE edited BACKGROUND PLATE at the same 1844 x 853 composition and aspect ratio as input 1, full bleed. Preserve exact framing, architecture, trees, lawn, canopy, tables, perspective, and sunny Auckland daytime. Do not zoom or crop. The resulting background will be rendered behind the untouched existing character and platforms by the game itself.
+
+Apply a tasteful American comic-book color-hold pass closely matching the calmer BACKGROUND in input 2:
+- Preserve bright ivory facade and clear blue sky. Soften harsh dark/navy background building outlines and dense window grid ink into muted slate blue/blue-gray, still crisp drawn lines, lower contrast than gameplay.
+- Quiet the competing local contrast and saturation in foliage, grass and dense reflected windows. Group tiny yellow/black leaf flecks into calmer olive-gold/blue-green color masses while preserving all recognizable trees, architectural structure and overall rich sunny palette.
+- In the lower-middle courtyard foliage and planting band (roughly 45-65% of image height), simplify tiny bright/dark flecks into continuous color masses, particularly on the left where the foreground student will stand. Do not place a halo, spotlight or cutout-shaped patch anywhere.
+- Preserve the illustration's clean graphic shapes, selected hatching, Ben-Day dots and modest CMYK misregistration. Reduce their intensity selectively on distant objects. No extra halftones, glow, neon outlines, watercolor, photographic blur, dull gray fog, uniformly darkened scene, haze or monochrome.
+- Keep upper building signage EXACTLY: line 1 "UNIVERSITY OF"; line 2 "AUCKLAND"; one smaller left-aligned line directly beneath, "Waipapa Taumata Rau". Keep those three lines within the original upper cream facade band, same size, perspective and location, no new panel over lower glass.
+- Do not add a person, hero, foreground ground wall, ledge, platform, pit, hazard, UI, captions, border or any element absent in input 1. Preserve the lower lawn and distant paving from input 1.
+
+This is the same background with more controlled comic line/value/color hierarchy, not a redesigned scene.

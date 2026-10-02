@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../gameplay/level_screen.dart';
+import '../gameplay/campus/campus_appearance.dart';
 import '../gameplay/level_menu.dart';
 import '../gameplay/world/level_checkpoint.dart';
 import '../gameplay/glowworm/glowworm_page.dart';
@@ -749,6 +750,7 @@ class _CampaignPlayPageState extends State<_CampaignPlayPage> {
       }
       return LevelScreen.v2(
         key: ValueKey(widget.level.id),
+        campusAppearance: CampusAppearance.forStage(widget.level.id),
         document: widget.level.document,
         initialCheckpoint: widget.checkpoint,
         onSaveCheckpoint: (checkpoint) =>

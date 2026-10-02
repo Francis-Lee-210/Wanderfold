@@ -64,6 +64,10 @@ for (const [kind, definition] of Object.entries(catalogue.components)) {
   })
   room.channels = [{ id: 'equivalent', source: channel, fallback: metadata.fallback }]
   const call = create(room)
+  if (['colourLens', 'shadowGate'].includes(kind)) {
+    assert.match(call({ type: 'state' }).error, /retired/i)
+    continue
+  }
   assert.equal(call({ type: 'step' }).player.grounded, true, kind)
   assert.equal(call({ type: 'station', id: 'device' }).station.source, channel, kind)
   const pulse = metadata.signal === 'pulse'

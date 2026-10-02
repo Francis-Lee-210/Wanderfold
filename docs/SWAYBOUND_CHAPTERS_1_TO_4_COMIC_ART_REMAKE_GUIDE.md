@@ -1,6 +1,94 @@
 # Swaybound 第 1–4 章校园漫画美术重制指南 / Campus Comic Art Remake Guide
 
-编写日期：2026-10-01。状态：**后续制作指南；尚未生成概念图、制作资产或修改游戏。**
+编写日期：2026-10-01。状态：**正式资产、14 关美术接入及颜色／亮度机关移除已实现；自动化与平台验证见证据记录，真机和用户视觉验收待完成。**
+
+**2026-10-02 current scope (supersedes the earlier colour-only pass):**
+Chapters 1–4 contain fourteen tutorial stages (4 + 3 + 3 + 4). Both camera
+colour and camera brightness gameplay are retired. The camera-only former 3-3
+`colour-garden` is removed. Former 3-4 keeps its stable ID `shadow-theatre` and
+becomes **3-3 · Rhythm Theatre**: retain rhythm and traversal, remove both camera
+shutters and their gates/links. 4-1 retains its elevator; 4-4 retains elevator,
+prism and rhythm. Other terrain, entities, thresholds and tracks remain unchanged.
+QR camera capture/decoding for workshop playtests remains available. See the
+[current verification record](evidence/2026-10-02-campus-comic-review/README.md).
+
+**2026-10-02 visual review correction:** Remaining ferry hull/tiller, lift frame,
+bridge decks/folding bodies and ClockTower rim/hand/hub now use dedicated comic
+art. Bright mechanism instructions, activation areas, progress and lock feedback
+remain state-driven. The additional cream character outline has been removed;
+source CMYK misregistration and halftone edges remain. See the
+[review correction evidence](evidence/2026-10-02-campus-comic-review/README.md).
+
+**2026-10-02 user-directed selective rollback:** The user rejected the subsequent
+readability pass as too deliberate. Only Courtyard v2's corrected Māori sign
+remains; materials, mechanism sheets and character rendering are restored to
+the version before `e3bf64f`. Courtyard's single Māori line follows Hiwa v2's
+original facade-band placement. The separate known-v3 save compatibility fix
+remains. See [rollback verification](evidence/2026-10-02-campus-art-rollback/README.md)
+and [save compatibility](evidence/2026-10-02-campus-save-compatibility/README.md).
+
+**2026-10-02 approved background colour-hold direction, pending inspection:**
+The user approved the courtyard sample and requested replacement of campus
+backgrounds, retaining the existing terrain, mechanisms, character and state
+indicators. Bright facades and bilingual signs remain; background inks shift
+toward slate blue, repeated leaves/windows become quieter colour groups, and
+CMYK/Ben-Day texture is controlled by region. Eight complete phone panoramas now
+replace the previous backgrounds, including separate full-room workshop,
+library and theatre art. Proportional fitting inside the display safe area
+preserves the complete original composition. Following the user's further
+correction, illustrated scene extensions replace the rejected solid side
+mattes, and cyan/magenta registration is more visible. The central 80% is kept
+in the safe frame; the outer painted scenery absorbs phone ratio differences
+without stretching or mirroring. Normal foreground/HUD occlusion remains.
+No map, save or gameplay changes are included in that background pass. Its
+original instruction was **do not commit before user inspection**; the subsequent
+official-integration delivery authorization below supersedes that Git restriction. See
+[the review evidence](evidence/2026-10-02-campus-background-color-holds/README.md).
+
+**2026-10-02 official integration and delivery:** The user now authorizes commit,
+feature-branch push and a pull request. PR merging and direct pushes to main
+remain excluded. The normal Home → Play official levels flow contains fourteen
+campus tutorials followed by main's four Chapter 5 stages. All chapters reuse
+the shared HUD, paper menus, controls, settings and completion actions; remove
+the campus-only title/Attempt background fill. Integrate main's schema-v3 save
+reader and scenic 5-3/round-door 5-4 without changing those stage identities or
+artwork. See [current integration evidence](evidence/2026-10-02-campus-official-integration/README.md).
+
+**2026-10-02 story planning addition:** The [English story CG guide](SWAYBOUND_STORY_CG_GUIDE.md)
+now defines six future comic/picture-book sequences, including the campus
+introduction, bookshop transformation, colour memories and return to the desk.
+This supersedes the earlier three-CG exclusion for **planning only**. Samples
+and user selection precede production/functionality, followed by physical-phone
+review. Preserve the scenic order **Sky Tower → CG05 → 5-3 orchard closing →
+5-4**. No CG assets or runtime are implemented in this documentation addition.
+
+The [P0 baseline](evidence/2026-10-02-campus-comic-baseline/README.md) preserves
+the current maps, hashes, teaching text, renderer images and synthetic save
+fixtures. The user waived real-phone save backup on 2026-10-02; it is not a P0
+requirement or blocker. Physical-device acceptance remains a later stage. The
+[P1 concept batch](../art/campus-comic/p1/README.md) records the completed selection.
+The approved production direction is **C01-A v4** (v2 face/hair and v3 slim,
+unbranded high-top shoes), **K05 v2 character scale**, and **K03 v1 halftone
+silhouette shadow**. The ClockTower bridge receives a clock face with the hand
+pointing to **12 (north)**; compass input, tolerances and locking remain unchanged.
+The [selection record](../art/campus-comic/p1/selections/2026-10-02-production-direction.md)
+is authoritative for this batch. The user approved an asset-led implementation
+with limited presentation adaptation and reuse of existing gameplay code,
+inspired by the urban universe of *Spider-Man: Across the Spider-Verse*.
+
+Retired stage clears remain in local progress history, but no longer gate the
+active journey. The changed `shadow-theatre`, `wind-and-colour` and
+`homeward-light` hashes invalidate only their incompatible resumable checkpoints;
+a removed-stage resume is discarded with the existing warning. Other stages'
+resumes survive. Historical camera wire identities remain parseable; gameplay,
+playtest and publication boundaries reject them instead of starting capture.
+The separate [scenic guide](SWAYBOUND_CHAPTER_5_LEVEL_3_SCENIC_JOURNEY_GUIDE.md),
+Chapter 5 renumbering, and all three standalone CG sequences remain outside this delivery.
+
+The user authorises local commits at completed, validated and independently
+reversible milestones as needed, with no fixed two-commit limit. No push, PR or
+merge is authorised. Automated and platform results are recorded separately from physical-device
+acceptance; no real-phone acceptance is claimed.
 
 本指南把现有前四章教学关卡重新表现为一位 University of Auckland 学生行走于校园和 Auckland City 的美式漫画世界。范围是可玩关卡的美术、角色动作、环境表现与必要的接入工作。第五章保持水粉绘本风格；新增风景关和编号安排见[新 5-3 指南](SWAYBOUND_CHAPTER_5_LEVEL_3_SCENIC_JOURNEY_GUIDE.md)。
 
@@ -10,8 +98,8 @@
 | --- | --- |
 | 用户已确认 | 重制前四章教学关美术；美式漫画风；UoA 学生身份；校园、上学场景与 Auckland City；Hiwa、白钟楼、城市剪影、Sky Tower 的辨识度。 |
 | 本指南制作提案 | 各现有关卡对应的校园场景、章名、配色、主角 A/B 方案、素材批次和实施顺序。可以在概念选型时调整，不能写成用户已选图。 |
-| 当前保留 | 现有关卡 stable ID、教学目标、Movement Intent、Ground Jump、传感器含义、触发阈值、地图碰撞、重试和存档规则。 |
-| 待补参考 | Hiwa 的用户实拍与希望突出的位置；其他校园内景。缺图不阻碍指南，正式建筑母版须在参考齐备后审核。 |
+| 当前保留 | 保留 14 关的 stable ID、Movement Intent、Ground Jump、非相机机关的传感器含义/阈值、原地形、重试和存档规则；仅原 3-4 顺延为 3-3；移除颜色／亮度机关及依赖。 |
+| 建筑参考 | 白钟楼和庭院使用用户照片；Hiwa 使用已核实的外立面供应商项目照片，来源和校验值随母版记录。内景为游戏设计，不伪称实景导览。 |
 | 本轮不扩展 | 不增加教学机制、不重做按钮系统、不提供 Web 编辑器素材包或公共关卡能力；四个独立设备实验不新增专属场景美术。 |
 
 本任务是用户明确授权的后续官方内容扩展。[First Release MVP](FIRST_RELEASE_MVP.md) 与[实施指南](FIRST_RELEASE_IMPLEMENTATION_GUIDE.md)中的占位美术是历史首发范围，不作为禁止此次正式美术的条件；其共享模拟、离线运行及数据边界仍须保留。
@@ -22,7 +110,7 @@
 
 基线为分支 `feat/66-hobbiton-mordor-journey-stage-5-3`、提交 `adc2eac`。核对来源为 [campaign.json](../apps/mobile/assets/levels/campaign.json)、[CampaignLibrary](../apps/mobile/lib/campaign/campaign_library.dart)、[Mobile README](../apps/mobile/README.md) 和[官方关卡说明](SWAYBOUND_CAMPAIGN.md)。实施前应再次核对届时的源码。
 
-前四章有 **15 个 story 关卡**：4 + 3 + 4 + 4。`uncover-lab`、`ambient-lab`、`pressure-lab`、`region-lab` 是另列的设备实验，不把它们当成第四章或补成第十六个教学关。
+冻结基线含 **15 个 story 关卡**；当前删除相机专属关后为 **14 个：4 + 3 + 3 + 4**。`uncover-lab`、`ambient-lab`、`pressure-lab`、`region-lab` 是另列的设备实验，不把它们当成第四章或补成第十六个教学关。
 
 编号注意：`prism-observatory`、`chime-relay` 的历史资产标题仍含 2-3、2-4，但当前登记 number 为 2、3，`OfficialLevel.title` 会按当前顺序重写标题前缀。下面采用 **运行时 2-2、2-3**，以 stable ID 消除歧义，不借美术任务清理旧地图标题或改变其 hash。
 
@@ -45,17 +133,16 @@
 | 1-2 `sway-channel` | 登上 ferry、校准、左右倾斜、停靠 | Auckland 滨水教学段；小型观景摆渡平台，明确两岸和系泊结构 | 控制区随船移动；必须登船才能驾驶的原规则不变。 |
 | 1-3 `windridge-walk` | tiltElevator、前后倾斜、高处跳跃 | Hiwa 外观背景＋虚构外侧升降平台与连廊 | 电梯轨道/支撑落地；不能把虚构装置说成 Hiwa 真实设施；平台、坑缘完整可见。 |
 | 1-4 `prism-crossing` | foldingBridge 下放、保持并锁定 | 校园水景上的有铰链步行桥；木/金属漫画材质 | 未锁定不能站立，锁定后水平；画出转轴、锁扣和对岸接点。 |
-| 2-1 `north-garden` | compassBridge 指北、保持方向 | 白钟楼庭院的校园导向装置和桥 | 保留 N/S/E/W、目标弧与保持进度；不能把绝对方位画成普通左右按钮。 |
+| 2-1 `north-garden` | compassBridge 指北、保持方向 | 白钟楼庭院的校园导向装置和桥 | 按用户最新决定改为 12/3/6/9 钟面，12 点对应北向；保留目标弧、保持进度和真实方位输入。 |
 | 2-2 `prism-observatory` | 相对旋转、镜面瞄准、prismBridge | 玻璃教学楼的光学展示廊 | 光源→镜面→接收器路径清晰；不是 compass；光桥未成形时无假实体。 |
 | 2-3 `chime-relay` | echoBellows、麦克风校准与持续声音 | 学生声音工作间的风箱/声学装置 | 按实际 briefing 的柔和持续声音表现，不能被旧 summary 中“brief sound”误导成拍手脉冲。 |
 | 3-1 `echo-workshop` | 两个 rhythmLock 节奏站 | 校园排练室和展台；两组独立节拍灯 | 两拍、三拍顺序可见；环境声不充当玩家输入。 |
 | 3-2 `quiet-gallery` | echoBellows 与 quietCrystal 的声音/安静对比 | 图书馆走廊与安静阅读庭院 | 发声区和静默区明显不同；保持校准、锁定和重试规则。 |
-| 3-3 `colour-garden` | colourLens 红/绿识别 | 学生艺术工作间与彩色玻璃花园 | 保留显式 Start aiming/Stop aiming、实时取样区与颜色结果；色名/形状辅助识别。 |
-| 3-4 `shadow-theatre` | rhythmLock 与 shadowGate | 黑箱剧场和学生剪影布景 | 门状态来自实际输入，不由背景灯光或漫画遮罩触发。 |
-| 4-1 `wind-and-colour` | colourLens＋tiltElevator | Hiwa 周边的校园展览连廊→城市方向 | 两个教学阶段的提示与机关外观不能混为一个装置。 |
+| 3-3 `shadow-theatre` | Rhythm Theatre：rhythmLock、平台跳跃、检查点 | 黑箱剧场和学生剪影布景 | 两个亮度机关及对应门控已删除；节奏站和终点门、地形和检查点保留。 |
+| 4-1 `wind-and-colour` | Campus Lift：tiltElevator 与高处跳跃 | Hiwa 周边的校园连廊→城市方向 | 已删除颜色门控；电梯从开始可用，但仍必须登台才能控制，轨道和速度不变。 |
 | 4-2 `needle-walk` | stabilityBridge＋prismBridge | 城市高架步道、远处 Sky Tower | 稳定保持和旋转瞄准各有独立构件；远景道路不能看成可站立表面。 |
 | 4-3 `resonant-isles` | rhythmLock 解锁 ferry，再倾斜驾驶 | Auckland 滨水步道、小岛与码头 | 先节奏、后登船的依赖清楚；船体/脚底/水面不漂移。 |
-| 4-4 `homeward-light` | elevator、prism、rhythm、colour 的综合运用 | 黄昏校园与城市灯光长景；Sky Tower 提供方向感 | 四类已学机制完整保留；关卡终点依然是现有 goal，不由“看到地标”提前完成。 |
+| 4-4 `homeward-light` | elevator、prism、rhythm 的综合运用 | 黄昏校园与城市灯光长景；Sky Tower 提供方向感 | 已删除颜色装置和颜色门；其余三类机制与现有 goal 保留，不由“看到地标”提前完成。 |
 
 上述地面、码头、桥和升降架属于美术映射。若真实校园外形无法服从现有地图，优先把它放到中远景，使用风格一致的虚构近景承接原碰撞。确有必要改变地图时另记 gameplay delta、重新审核路线与 hash，不混进“纯换皮”提交。
 
@@ -112,7 +199,7 @@ uoa-clocktower.jpeg
 
 ## 5. 主角与动作
 
-主角已明确是 UoA 学生；性别、脸型、发型与具体服装尚未选定。延续 5-2 的比较方式，先出 **C01-A / C01-B 两套可比较的校园形象**，不要直接把任意真人学生定为主角。
+主角已选定 **C01-A v4**：采用 v2 面部/发型与 v3 修长、无明显品牌标识的高帮鞋。以下 A/B 方案保留为选型历史，不再作为待选事项。
 
 | 方案 | 探索方向 | 两套共同要求 |
 | --- | --- | --- |
@@ -130,7 +217,7 @@ uoa-clocktower.jpeg
 
 ## 6. 地形、机关、存档点和终点
 
-每类机关需要 **未激活、可用、运行、锁定/完成** 的状态板；状态缺失时不能仅靠 UI 文字解释。复用一个动作模型并替换材料，不为 15 关分别做 15 套机关逻辑。
+每类机关需要 **未激活、可用、运行、锁定/完成** 的状态板；状态缺失时不能仅靠 UI 文字解释。复用一个动作模型并替换材料，不为 14 关分别做 14 套机关逻辑。
 
 | 对象 | 美术要求 |
 | --- | --- |
@@ -152,17 +239,17 @@ uoa-clocktower.jpeg
 | --- | --- | --- |
 | C01-A/B | 两套学生主角，正/侧/背、同姿势小尺寸预览、跨画风身份页 | 学生身份、亲和力、与第五章的联系。 |
 | K01 | 1-1 庭院侧视可玩关键帧，使用已提供实拍 | 场地辨识度、平台与人物比例。 |
-| K02 | Hiwa 外观＋升降连廊关键帧 | 建筑参考准确；待 Hiwa 照片补齐后冻结。 |
+| K02 | Hiwa 外观＋升降连廊关键帧 | 建筑参考准确；已用核实外观参考制作 Hiwa v2，含两行校名。 |
 | K03 | 白钟楼完整远景与入口玩法近景 | 钟塔轮廓、可玩层不被照片透视带歪。 |
-| K04 | 图书馆/工作间/剧场的三联环境板 | 室内差异和声音/颜色机关可读性。 |
+| K04 | 图书馆/工作间/剧场的三联环境板 | 室内差异和声音/节奏机关可读性。 |
 | K05 | Auckland 黄昏剪影和 Sky Tower | 与地面层分离，都市气质且不抢操作信息。 |
-| T01/M01 | 地形、桥、升降台、声音与颜色装置、检查点状态板 | 实际功能与视觉暗示一致。 |
+| T01/M01 | 地形、桥、升降台、声音与节奏装置、检查点状态板 | 实际功能与视觉暗示一致。 |
 
-先交付 C01、K01、K03、K05 供用户选择，再补完剩余图板。所有图注明 candidate / selected / superseded；选择记录明确到 ID 和版本。没有选图，不开始整章批量生成。此处是后续制作流程，不代表本次已请求生成。
+先交付 C01、K01、K03、K05 供用户选择，再补完剩余图板。所有图注明 candidate / selected / superseded；选择记录明确到 ID 和版本。没有选图，不开始整章批量生成。首批候选已存入 [P1](../art/campus-comic/p1/README.md)；用户选择 C01-A v2 的面部与发型、v3 的修长鞋型，已合并为获选 v4；正式角色比例采用 K05 v2，边缘网点采用 K03 v1。
 
 ### 7.2 正式资产包
 
-建议新包路径 `art/campus-comic/`，分 `references/`、`p1/`、`production/`；这是拟建结构，本轮只保存指南和已收到的参考照片。源图不混进构建输出。
+新包路径为 `art/campus-comic/`；当前 `p1/` 保存候选图、确切提示词、来源记录和选型画廊。已收到的实拍继续保存在 `docs/assets/future-chapters-references/`；`production/` 正在保存正式母版、提示词、测量与接入检查。源图不混进构建输出。
 
 - 一套主角母版与完整动作 atlas；不同天气可有少量服装变体，共用锚点规范。
 - 四章远/中/前景组合；Hiwa、白钟楼、Sky Tower 独立地标板，不以重复背景 tile 代替。
@@ -208,16 +295,16 @@ uoa-clocktower.jpeg
 
 1. **P0 基线冻结：**记录 15 关 ID、实际标题、hash、地图和传感器行为；拍现状对比图，保存已有 campaign 进度样本。
 2. **P1 概念选型：**补参考，交付 C01/K01–K05/T01/M01，用户选择后记录 STYLE_BIBLE 与 SELECTION。
-3. **P2 代表切片：**先接入 1-1、一个移动平台关、一个声音/颜色关和白钟楼场景；检查墨线尺度、性能、输入与存档。
+3. **P2 代表切片：**先接入 1-1、一个移动平台关、一个声音/节奏关和白钟楼场景；检查墨线尺度、性能、输入与存档。
 4. **P3 分章正式美术：**按第 1 章、第 2–3 章、第 4 章完成，不一次替换全部后才开始检查。每批有旧/新对比和明确资产清单。
-5. **P4 完整回归：**15 关路线、机制、相机、恢复与四个实验兼容；旧第五章表现未受全局开关污染。
+5. **P4 完整回归：**14 关路线、机制、恢复与四个实验兼容；旧相机机关拒绝执行、QR 扫码保留；旧第五章表现未受全局开关污染。
 6. **P5 真机验收：**完整 iPhone 横屏体验、Android 构建/启动与有条件的设备验证，按反馈继续局部调整。
 
-每个可独立回退、通过相应检查的阶段可做本地 commit；不必刻意减少次数，也不按每个文件机械提交。不要把生成源图、接入和补丁混成不可拆的巨大提交。当前授权不包括 push、PR 或 merge；后续执行时以用户最新授权为准。
+每个可独立回退、通过相应检查的阶段可做本地 commit；不必刻意减少次数，也不按每个文件机械提交。不要把生成源图、接入和补丁混成不可拆的巨大提交。最新正式接入授权包括 commit、推送功能分支和创建 PR；仍不允许 merge 或直接推送 main。
 
 ## 11. 验证与验收
 
-本轮仅写指南，不宣称以下检查已执行。实现期间按 [Mobile README](../apps/mobile/README.md) 和根命令执行；从仓库根目录选择符合版本的 SDK：
+以下为实施验收清单；仅以随后记录的实际命令、输出与审图证据确认完成。实现期间按 [Mobile README](../apps/mobile/README.md) 和根命令执行；从仓库根目录选择符合版本的 SDK：
 
 ```bash
 SWAYBOUND_FLUTTER_SDK=/path/to/flutter bash scripts/flutter-tool.sh analyze
@@ -228,17 +315,19 @@ git diff --check
 
 新增美术导出脚本时同步提供 `--check` 并写出真实命令，不提前声称有 `check:campus`。若修改共享合同、公共 renderer 或构建资源，追加 `npm run check` 和 `bash scripts/build-desktop-playtest.sh --test`；这属于兼容性回归，不是为编辑器制作新功能。正式交付还需实际的平台构建/启动记录，不以静态截图替代。
 
-- [ ] 用户已选择校园主角与四章风格，Hiwa/白钟楼/Sky Tower 的参考明确。
-- [ ] 全部 15 个 story 关覆盖到位，四个实验入口和原有逻辑可用。
+- [x] 用户已选择校园主角与四章风格，Hiwa/白钟楼/Sky Tower 的参考明确。
+- [x] 全部 14 个保留的教学 story 关已接入，四个实验入口与原有逻辑由自动化回归验证。
 - [ ] 前四章墨线、平涂、网点统一，与第五章水粉明显区分。
-- [ ] 所有原有教学步骤、危险辨识、校准和锁定状态仍可理解。
+- [ ] 保留的教学步骤、危险辨识、校准和锁定状态仍可理解（需用户/真机验收；颜色与亮度教学已明确移除）。
 - [ ] 无悬空支撑、剪裁残片、道具脱手、异常拉伸、移动正脸或滑步。
 - [ ] 主路径、触控、安全区和输入提示无遮挡；小尺寸文字实际可读。
-- [ ] 相同 ID 的已完成记录保留；纯表现变化不使有效续玩失效。
+- [x] 相同 ID 的已完成记录保留；移除关及三处变更地图的旧续玩失效，其他地图仍可恢复。
 - [ ] 暂停、后台、返回检查点、整关重开、冷启动恢复均按原规则工作。
 - [ ] 新外观不污染第五章或公共地图；共享改动的回归通过。
 - [ ] 记录确切命令、帧时间/加载表现、真机试验和用户未验收项。
 
-## 12. 尚待选型的事项
+## 12. 实施状态与待验收项
 
-待选的是学生 A/B、Hiwa 母版、章节配色细节与具体装置外观，不是“是否保留教学机制”。文档中的章名与场景分配是可执行提案，尚未修改 campaign。后续用户照片和选图决定高于本指南的未确认设计项；变更时保留被替换版本与原因。
+正式原图、精确 prompt、参考与测量值位于 [production](../art/campus-comic/production/README.md)。14 关通过官方入口选择漫画外观；角色动画复用原状态，机关仍由共享模拟层控制。素材、接入与相机机关移除分别形成可回退的本地提交。
+
+[预览页](../art/campus-comic/production/review/index.html) 提供实际截图与角色动画。用户的最终视觉验收、真机传感器体验和设备性能记录仍待完成；自动化测试不代替这部分验收。后续局部调整继续保留上一版本与原因。

@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import '../../levels/component_catalogue.dart';
 import '../../levels/level_document_v2.dart';
+import '../../levels/level_document_v1.dart' show LevelFormatException;
 import '../input/world_input_frame.dart';
 import '../movement/game_tuning.dart';
 import '../movement/player_kinematic_state.dart';
@@ -318,6 +319,8 @@ class MechanismSimulation {
     this.staticWorld, {
     this.remotelyControlledTransports = const {},
   }) {
+    final issues = level.retiredCameraIssues;
+    if (issues.isNotEmpty) throw LevelFormatException(issues);
     _states = {for (final entity in level.entities) entity.id: _State(entity)};
     for (final id in remotelyControlledTransports) {
       if (_states[id]?.transport == null) {
@@ -791,17 +794,9 @@ class MechanismSimulation {
             ms,
           );
         case ComponentKind.colourLens:
-          _station(
-            state,
-            sample != null &&
-                sample.saturation >= entity.integer('minSaturation') &&
-                _circularDistance(sample.value, entity.integer('target')) <=
-                    entity.integer('tolerance'),
-            entity.integer('dwellMs'),
-            ms,
-          );
-        case ComponentKind.quietCrystal:
         case ComponentKind.shadowGate:
+          throw StateError('Retired camera mechanism');
+        case ComponentKind.quietCrystal:
           state.satisfied =
               sample != null &&
               (state.satisfied

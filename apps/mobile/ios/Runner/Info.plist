@@ -46,7 +46,7 @@
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Use sound level and humming for optional sound puzzles. Audio is processed briefly in memory and is never saved or uploaded.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Scan workshop playtest codes or borrow colours and shadows for optional camera puzzles. Frames are processed in memory and are never saved or uploaded.</string>
+	<string>Scan workshop playtest QR codes. Frames are processed in memory and are never saved or uploaded.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Take one stationary location sample for an optional constellation seed. Only a coarse seed leaves the native adapter; coordinates are never saved or uploaded. A manual seed works too.</string>
 	<key>UIApplicationSceneManifest</key>

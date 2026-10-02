@@ -8,13 +8,21 @@ import 'world/mechanism_simulation.dart';
 /// Player-facing action and visible consequence, shared by the approach hint
 /// and the station. Authoring values stay in the optional input details.
 class MechanismLesson {
-  const MechanismLesson(this.action, this.effect, this.ready, this.icon);
+  const MechanismLesson(
+    this.action,
+    this.effect,
+    this.ready,
+    this.icon, {
+    this.clockBridge = false,
+  });
+  final bool clockBridge;
   final String action, effect, ready;
   final IconData icon;
 
   static MechanismLesson forEntity(
     LevelEntity e, {
     MechanismSimulation? world,
+    bool clockBridge = false,
   }) => switch (e.kind) {
     ComponentKind.ferryPlatform => const MechanismLesson(
       'Board the ferry, then tilt left or right',
@@ -68,10 +76,13 @@ class MechanismLesson {
     ),
     ComponentKind.compassBeacon => _compassLesson(e, world),
     ComponentKind.compassBridge => MechanismLesson(
-      'Point ${e.choice('direction')} to align the bridge',
-      'Turn the phone like a compass. Aim inside the gold arc, then hold for ${(e.integer('dwellMs') / 1000).toStringAsFixed(1)} s until both clasps lock.',
+      clockBridge
+          ? 'Point the clock hand to 12 to align the bridge'
+          : 'Point ${e.choice('direction')} to align the bridge',
+      '${clockBridge ? 'Turn the phone like a compass until the hand points to 12 (north).' : 'Turn the phone like a compass.'} Aim inside the gold arc, then hold for ${(e.integer('dwellMs') / 1000).toStringAsFixed(1)} s until both clasps lock.',
       'Bridge locked — safe to cross',
       Icons.explore_outlined,
+      clockBridge: clockBridge,
     ),
     ComponentKind.echoBellows => const MechanismLesson(
       'Make a soft, steady sound',
@@ -90,18 +101,6 @@ class MechanismLesson {
       'Raise or lower your note towards the gold mark. Hold it there to open the petals.',
       'Flower open',
       Icons.graphic_eq,
-    ),
-    ComponentKind.colourLens => const MechanismLesson(
-      'Show the camera the target colour',
-      'Match the colour in the lens to its marked ring, then keep the object in view.',
-      'Colour matched',
-      Icons.palette_outlined,
-    ),
-    ComponentKind.shadowGate => const MechanismLesson(
-      'Shade the camera square',
-      'Watch the shutter close as the image darkens. Keep it shaded until the door responds.',
-      'Shadow held',
-      Icons.tonality,
     ),
     ComponentKind.proximityWard => const MechanismLesson(
       'Cover, then uncover the sensor',
@@ -177,7 +176,7 @@ class MechanismLesson {
       if (view.blocked) return 'Step clear of the bridge to lock it';
       if (view.active) return ready;
       if (running && view.progress > 0) {
-        return 'Hold ${view.entity.choice('direction')} — ${(view.progress * 100).round()}%';
+        return 'Hold ${clockBridge ? '12 (north)' : view.entity.choice('direction')} — ${(view.progress * 100).round()}%';
       }
     }
     if (view.blocked) return 'Path blocked — move it back';

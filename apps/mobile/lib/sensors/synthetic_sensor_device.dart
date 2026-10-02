@@ -20,10 +20,6 @@ enum SyntheticScene {
   hum,
   audioClipped,
   audioMissing,
-  redCard,
-  blueCard,
-  cameraCovered,
-  mixedColours,
   alternateRegion,
 }
 
@@ -42,7 +38,6 @@ class SyntheticSensorDevice implements SensorDevice {
     SensorFamily.ambientLight,
     SensorFamily.barometer,
     SensorFamily.microphone,
-    SensorFamily.camera,
     SensorFamily.location,
   };
   @override
@@ -181,34 +176,6 @@ class SyntheticSensorDevice implements SensorDevice {
             f.pitchConfidence,
           ]);
         }
-      }
-      if (count % 5 == 0 && families.contains(SensorFamily.camera)) {
-        final bytes = Uint8List(32 * 32 * 4);
-        for (var i = 0; i < 32 * 32; i++) {
-          final (r, g, b) = switch (selected) {
-            SyntheticScene.redCard => (220, 24, 30),
-            SyntheticScene.blueCard => (30, 24, 220),
-            SyntheticScene.cameraCovered => (8, 8, 8),
-            SyntheticScene.mixedColours =>
-              i % 32 < 16 ? (255, 0, 0) : (0, 255, 255),
-            _ => (128, 128, 128),
-          };
-          bytes.setRange(i * 4, i * 4 + 4, [b, g, r, 255]);
-        }
-        final f = extractCameraFeatures(
-          width: 32,
-          height: 32,
-          format: CameraRasterFormat.bgra8888,
-          planes: [CameraPlane(bytes, rowStride: 128, pixelStride: 4)],
-        );
-        emit(SensorReadingKind.cameraFeatures, [
-          f.luminance,
-          f.hue,
-          f.saturation,
-          f.colourConfidence,
-          f.darkFraction,
-          f.overexposedFraction,
-        ]);
       }
       count++;
     });

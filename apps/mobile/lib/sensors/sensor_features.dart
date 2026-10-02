@@ -9,7 +9,9 @@ import 'sensor_signal.dart';
 export 'sensor_signal.dart';
 
 Set<SensorFamily> familiesFor(Iterable<ChannelSource> channels) => {
-  for (final channel in channels)
+  for (final channel in channels.where(
+    (c) => c != ChannelSource.cameraHue && c != ChannelSource.cameraLuminance,
+  ))
     for (final name
         in ComponentCatalogue.standard.channels[channel]!['families']! as List)
       SensorFamily.values.byName(name as String),
@@ -128,8 +130,9 @@ class SensorFeatures {
               : SensorSignalState.degraded,
           reason: 'One coarse region seed; no coordinates or travel objective.',
         );
-      case SensorReadingKind.audioFeatures:
       case SensorReadingKind.cameraFeatures:
+        break; // Ignore retired feature packets retained by legacy recordings.
+      case SensorReadingKind.audioFeatures:
         outputs.addAll(
           _media.ingest(reading).where((s) => sources.contains(s.source)),
         );

@@ -13,18 +13,14 @@ class MediaChannelProcessor {
   static const _audioPulseCooldownUs = 150000;
 
   final _noise = <({int time, double value})>[];
-  final _light = <({int time, double value})>[];
   final _hum = <({int time, double value})>[];
-  int? _lastAudio, _lastCamera;
+  int? _lastAudio;
   int _lastPulse = -1000000;
-  double? _noiseFloor, _pitchReference, _lightReference;
+  double? _noiseFloor, _pitchReference;
   bool _armed = false;
 
   void reset() {
     _resetAudio();
-    _light.clear();
-    _lightReference = null;
-    _lastCamera = null;
   }
 
   void _resetAudio() {
@@ -39,7 +35,6 @@ class MediaChannelProcessor {
 
   List<SensorSignal> ingest(SensorReading reading) => switch (reading.kind) {
     SensorReadingKind.audioFeatures => _audio(reading),
-    SensorReadingKind.cameraFeatures => _camera(reading),
     _ => const [],
   };
 
@@ -196,82 +191,5 @@ class MediaChannelProcessor {
       ),
     );
     return result;
-  }
-
-  List<SensorSignal> _camera(SensorReading r) {
-    if (_lastCamera != null && r.timestampUs <= _lastCamera!) return const [];
-    if (_lastCamera != null && r.timestampUs - _lastCamera! > 500000) {
-      _light.clear();
-      _lightReference = null;
-    }
-    _lastCamera = r.timestampUs;
-    final luma = r.values[0], hue = r.values[1], saturation = r.values[2];
-    final confidence = r.values[3], dark = r.values[4], exposed = r.values[5];
-    final colourUsable =
-        r.quality >= 500 &&
-        saturation >= 0.2 &&
-        confidence >= 0.6 &&
-        dark < 0.75 &&
-        exposed < 0.5;
-    final colour = SensorSignal(
-      ChannelSource.cameraHue,
-      (hue * 1000).round(),
-      r.timestampUs,
-      quality: colourUsable
-          ? math.min(r.quality, (confidence * 1000).round())
-          : 0,
-      confidence: (confidence * 1000).round(),
-      saturation: (saturation * 1000).round(),
-      state: colourUsable
-          ? SensorSignalState.ready
-          : SensorSignalState.degraded,
-      reason: colourUsable ? '' : 'Point the centre at one bright, saturated colour. Avoid darkness or mixed colours.',
-    );
-    if (r.quality < 500 || exposed >= 0.5) {
-      _light.clear();
-      _lightReference = null;
-      return [
-        colour,
-        SensorSignal(
-          ChannelSource.cameraLuminance,
-          0,
-          r.timestampUs,
-          quality: 0,
-          state: SensorSignalState.degraded,
-          reason: 'Camera frame is unavailable or overexposed.',
-        ),
-      ];
-    }
-    if (_lightReference == null) {
-      if (luma < 0.08 || luma > 0.9 || dark >= 0.75) {
-        _light.clear();
-      } else {
-        _light.add((time: r.timestampUs, value: luma));
-        if (_light.length > 20) _light.removeAt(0);
-        if (_light.length >= 8 && r.timestampUs - _light.first.time >= 800000) {
-          _lightReference =
-              _light.map((v) => v.value).reduce((a, b) => a + b) /
-              _light.length;
-          _light.clear();
-        }
-      }
-    }
-    return [
-      colour,
-      SensorSignal(
-        ChannelSource.cameraLuminance,
-        _lightReference == null
-            ? 0
-            : (luma / _lightReference! * 1000).round().clamp(0, 1000),
-        r.timestampUs,
-        quality: _lightReference == null ? 0 : r.quality,
-        state: _lightReference == null
-            ? SensorSignalState.calibrating
-            : SensorSignalState.ready,
-        reason: _lightReference == null
-            ? 'Aim at a lit surface for one second before covering the camera.'
-            : 'Relative image brightness; auto-exposure may affect it.',
-      ),
-    ];
   }
 }

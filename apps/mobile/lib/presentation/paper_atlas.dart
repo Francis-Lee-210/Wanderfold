@@ -81,6 +81,11 @@ class PaperAtlas {
     }
   }
 
+  /// Optional artwork for a mechanism body in its current local transform.
+  /// State feedback and collision geometry remain owned by the shared renderer
+  /// and simulation. False keeps the original paper body for other scenes.
+  bool mechanismPart(Canvas canvas, String part, Rect bounds) => false;
+
   void dispose() {
     for (final picture in _pictures.values) {
       picture.dispose();

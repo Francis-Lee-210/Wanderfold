@@ -45,7 +45,6 @@ class _PermissionDevice extends FakeDevice {
 void main() {
   for (final (channel, family) in [
     (ChannelSource.audioLevel, SensorFamily.microphone),
-    (ChannelSource.cameraHue, SensorFamily.camera),
     (ChannelSource.regionSeed, SensorFamily.location),
     (ChannelSource.pressure, SensorFamily.barometer),
   ]) {
@@ -119,19 +118,19 @@ void main() {
   test('denied and unavailable sensors retain their attempted target without substitute data', () async {
     for (final unavailable in [false, true]) {
       final device = _PermissionDevice({
-        SensorFamily.camera: SensorPermission.denied,
+        SensorFamily.microphone: SensorPermission.denied,
       });
-      if (unavailable) device.unavailable.add(SensorFamily.camera);
+      if (unavailable) device.unavailable.add(SensorFamily.microphone);
       final input = GameplaySensorInput(
         device: () => device,
         clockUs: () => device.time,
       );
       await input.start(
-        'camera',
-        ChannelSource.cameraHue,
+        'microphone',
+        ChannelSource.audioLevel,
         requestAccess: false,
       );
-      expect(input.targetId, 'camera');
+      expect(input.targetId, 'microphone');
       expect(input.denied, !unavailable);
       expect(input.unsupported, unavailable);
       expect(device.accessRequests, 0);
@@ -140,9 +139,9 @@ void main() {
         input
             .takeFrame(
               1,
-              'camera',
+              'microphone',
               WorldInputFrame({
-                ChannelSource.cameraHue: WorldSample(
+                ChannelSource.audioLevel: WorldSample(
                   value: 330,
                   tick: 1,
                   origin: WorldInputOrigin.equivalent,
@@ -181,13 +180,13 @@ void main() {
 
   test('leaving during permission request invalidates a late grant', () async {
     final device = _PermissionDevice({
-      SensorFamily.camera: SensorPermission.required,
+      SensorFamily.microphone: SensorPermission.required,
     })..permissionGate = Completer<void>();
     final input = GameplaySensorInput(
       device: () => device,
       clockUs: () => device.time,
     );
-    final starting = input.start('camera', ChannelSource.cameraHue);
+    final starting = input.start('microphone', ChannelSource.audioLevel);
     await Future<void>.delayed(Duration.zero);
     expect(device.accessRequests, 1);
     final stopping = input.stop();
@@ -197,7 +196,7 @@ void main() {
     expect(device.starts, 0);
     expect(device.active, isFalse);
     expect(
-      input.takeFrame(10, 'camera', WorldInputFrame.empty).samples,
+      input.takeFrame(10, 'microphone', WorldInputFrame.empty).samples,
       isEmpty,
     );
   });
@@ -227,8 +226,6 @@ void main() {
 
   for (final channel in [
     ChannelSource.motionPulse,
-    ChannelSource.cameraHue,
-    ChannelSource.cameraLuminance,
     ChannelSource.proximityRelease,
     ChannelSource.ambientLux,
     ChannelSource.pressure,
@@ -249,36 +246,6 @@ void main() {
             device.emit(SensorReadingKind.acceleration, [0, 0, 0]);
             device.time = 20000;
             device.emit(SensorReadingKind.acceleration, [6, 0, 0]);
-          case ChannelSource.cameraHue:
-            device.emit(SensorReadingKind.cameraFeatures, [
-              .5,
-              .33,
-              .9,
-              .9,
-              0,
-              0,
-            ]);
-          case ChannelSource.cameraLuminance:
-            for (var i = 0; i <= 10; i++) {
-              device.time = i * 100000;
-              device.emit(SensorReadingKind.cameraFeatures, [
-                .5,
-                .33,
-                .9,
-                .9,
-                0,
-                0,
-              ]);
-            }
-            device.time += 100000;
-            device.emit(SensorReadingKind.cameraFeatures, [
-              .1,
-              .33,
-              .9,
-              .9,
-              0,
-              0,
-            ]);
           case ChannelSource.proximityRelease:
             device.emit(SensorReadingKind.proximity, [1]);
             device.time = 300000;
@@ -301,8 +268,6 @@ void main() {
         expect(frame.samples[channel]!.origin, WorldInputOrigin.native);
         expect(frame.samples[channel]!.value, switch (channel) {
           ChannelSource.motionPulse || ChannelSource.proximityRelease => 1,
-          ChannelSource.cameraHue => 330,
-          ChannelSource.cameraLuminance => 200,
           ChannelSource.ambientLux => 1000,
           ChannelSource.pressure => 0,
           ChannelSource.regionSeed => 734,

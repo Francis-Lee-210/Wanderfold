@@ -22,24 +22,6 @@ void main() {
       quality: quality,
     ),
   );
-  List<SensorSignal> camera(
-    int time, {
-    double luma = 0.5,
-    double hue = 0.33,
-    double saturation = 0.8,
-    double confidence = 0.9,
-    double dark = 0,
-    double exposed = 0,
-    int quality = 1000,
-  }) => features.ingest(
-    SensorReading(
-      session: 1,
-      kind: SensorReadingKind.cameraFeatures,
-      timestampUs: time,
-      values: [luma, hue, saturation, confidence, dark, exposed],
-      quality: quality,
-    ),
-  );
   SensorSignal value(List<SensorSignal> signals, ChannelSource source) =>
       signals.singleWhere((v) => v.source == source);
   void noiseBaseline() {
@@ -249,74 +231,17 @@ void main() {
       );
     },
   );
-  test('bright calibration allows a later covered camera but never calibrates from darkness', () {
-    for (var t = 0; t <= 1000000; t += 100000) {
-      expect(
-        value(camera(t, luma: 0, dark: 1), ChannelSource.cameraLuminance).state,
-        SensorSignalState.calibrating,
-      );
-    }
-    List<SensorSignal> current = [];
-    for (var t = 1100000; t <= 2000000; t += 100000) {
-      current = camera(t);
-    }
-    expect(value(current, ChannelSource.cameraLuminance).value, 1000);
-    final covered = camera(2100000, luma: 0.05, dark: 0.9);
+  test('retired camera packets produce no gameplay channels', () {
     expect(
-      value(covered, ChannelSource.cameraLuminance).state,
-      SensorSignalState.ready,
-    );
-    expect(value(covered, ChannelSource.cameraLuminance).value, 100);
-    expect(
-      value(covered, ChannelSource.cameraHue).state,
-      SensorSignalState.degraded,
-    );
-  });
-  test('colour saturation and confidence survive processing; a mixed colour is unusable', () {
-    final colour = value(
-      camera(0, saturation: 0.42, confidence: 0.72),
-      ChannelSource.cameraHue,
-    );
-    expect(colour.saturation, 420);
-    expect(colour.confidence, 720);
-    expect(colour.quality, 720);
-    expect(colour.value, 330);
-    expect(
-      value(camera(100000, confidence: 0.2), ChannelSource.cameraHue).state,
-      SensorSignalState.degraded,
-    );
-    expect(
-      value(camera(200000, saturation: 0.1), ChannelSource.cameraHue).state,
-      SensorSignalState.degraded,
-    );
-  });
-  test('overexposure and a camera gap discard the old brightness baseline', () {
-    for (var t = 0; t <= 1000000; t += 100000) {
-      camera(t);
-    }
-    expect(
-      value(
-        camera(1100000, luma: 1, exposed: 1),
-        ChannelSource.cameraLuminance,
-      ).state,
-      SensorSignalState.degraded,
-    );
-    expect(
-      value(
-        camera(1200000, luma: 0.01, dark: 1),
-        ChannelSource.cameraLuminance,
-      ).state,
-      SensorSignalState.calibrating,
-    );
-    for (var t = 1300000; t <= 2300000; t += 100000) {
-      camera(t);
-    }
-    expect(
-      value(
-        camera(3000000, luma: 0.01, dark: 1),
-        ChannelSource.cameraLuminance,
-      ).state,
-      SensorSignalState.calibrating,
+      features.ingest(
+        SensorReading(
+          session: 1,
+          kind: SensorReadingKind.cameraFeatures,
+          timestampUs: 0,
+          values: [.5, .3, .9, .9, 0, 0],
+        ),
+      ),
+      isEmpty,
     );
   });
   test('media packets reject wrong arity and non-normalized features', () {

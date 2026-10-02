@@ -37,10 +37,6 @@ class MechanismStationEntry extends StatelessWidget {
       ChannelSource.audioLevel ||
       ChannelSource.audioPulse ||
       ChannelSource.pitch => ('Open microphone controls', Icons.mic_none),
-      ChannelSource.cameraHue || ChannelSource.cameraLuminance => (
-        'Open camera controls',
-        Icons.camera_alt_outlined,
-      ),
       ChannelSource.proximityRelease => (
         'Open proximity controls',
         Icons.sensors,

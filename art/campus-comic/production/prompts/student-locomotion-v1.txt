@@ -1,0 +1,14 @@
+Production artwork for Swaybound's approved original UoA campus comic game. Match the supplied approved reference: confident variable ink outlines, angular cel-shaded warm/cool colour planes, selective Ben-Day halftones, controlled cyan/magenta print edges. Contemporary American urban comic inspired by Across the Spider-Verse, not watercolor, not glossy 3D. No brand logos or superhero motifs.
+Generate a PRODUCTION SPRITE SHEET on a truly transparent alpha background, 4 equally sized columns by 2 equally sized rows, landscape 1536x1024. Exactly EIGHT isolated whole-body sprites, one centred inside each 384x512 cell, never touching cell boundaries; 35px clear padding. No grid lines, labels, ground, backdrops, text or shadows cast on a surface.
+Input 1 is authoritative C01-A v4 character identity and clothes. Input 2 supplies the desired subtle dark violet/cyan halftone edge shadow: integrate only a narrow fine stippled fringe immediately around the silhouette, no opaque square or large halo.
+Keep EXACT original v4 face, short dark hair under cream hood, teal jacket, rust backpack, charcoal trousers, narrow cream/deep-teal/rust high-top trainers WITHOUT logos. Adult student proportions. All eight are strictly SIDE PROFILE facing RIGHT, same body scale and same head size. Backpack remains behind their body, straps consistent, feet fully visible. Each upright body from hood to sole about 400 source pixels high.
+Cell order left-to-right then next row:
+1 calm standing idle, slight natural forward attention, both feet grounded.
+2 run cycle contact A: right leg long forward, left leg back, opposite arms.
+3 run cycle passing A: supporting right leg under body, left knee coming forward.
+4 run cycle contact B: left leg long forward, right leg back, opposite arms.
+5 run cycle passing B: supporting left leg under body, right knee coming forward.
+6 rising jump: hips lift, knees comfortably bent, arms balance forward, whole body side profile.
+7 falling: legs reaching down for landing, arms out slightly for balance, whole body side profile.
+8 landing: moderate knee bend and lowered hips, grounded feet, backpack weight settling.
+Align grounded soles of cells 1-5 and 8 to roughly 470px within each cell. Jump/fall soles also inside safe cell margins. Real anatomical motion, distinct poses, no duplicate pasted poses, no flipping one pose to fake stride, no merged limbs or cropped hood. Do not draw any reference sheet captions, architecture or portrait insets.

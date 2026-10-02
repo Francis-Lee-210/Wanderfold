@@ -1,5 +1,11 @@
 # Swaybound Paper Workshop
 
+Camera colour/brightness gameplay was retired on 2026-10-02. Legacy documents
+remain readable, but camera mechanisms/channels cannot create new shared
+snapshots or run in the current Mobile/desktop engine. The workshop palette hides
+the two retired devices; existing drafts can still remove them and undo edits.
+QR/PIN playtest entry is preserved. See the [retirement evidence](../../docs/evidence/2026-10-02-campus-comic-review/README.md).
+
 Registration and password recovery use Password and Confirm password with
 independent Show/Hide controls. New passwords need 8–128 characters, an ASCII
 uppercase letter, a lowercase letter and a digit; special characters are

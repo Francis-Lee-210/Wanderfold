@@ -30,7 +30,7 @@ type PaletteCategory = typeof CATEGORIES[number][0]
 const TERRAIN = [['solid', 'Earth'], ['oneWay', 'Ledge'], ['empty', 'Empty']] as const
 const DECOR_LABELS: Record<DecorationKind, string> = { none: 'None', grass: 'Grass', fan: 'Fan', cloud: 'Cloud', gear: 'Gear', star: 'Star' }
 const DECOR_SYMBOLS: Record<DecorationKind, string> = { none: '·', grass: '⋏', fan: '✣', cloud: '☁', gear: '⚙', star: '✦' }
-const PLACEABLE_COMPONENTS = COMPONENT_KINDS.filter(kind => kind !== 'compassBeacon')
+const PLACEABLE_COMPONENTS = COMPONENT_KINDS.filter(kind => kind !== 'compassBeacon' && kind !== 'colourLens' && kind !== 'shadowGate')
 const HINTS: Record<EditorTool, string> = { select: 'Drag a component to move it. Drag empty space to select a region. Shift-click adds to a group.', brush: 'Drag to paint a continuous stroke. Each stroke is one undo.', line: 'Drag between two cells to draw a line.', rectangle: 'Drag opposite corners to paint a filled rectangle.', fill: 'Click a connected region to fill the current layer.', erase: 'Drag to erase. On the terrain layer, touching a component erases its whole footprint.', pan: 'Drag to move around the stage. Ctrl / ⌘ + wheel zooms.', place: 'Click an empty position to place this component. Select it to edit its behaviour.', paste: 'Click the top-left destination to paste your copied selection.', activation: 'Click the top-left tile for the Marked shore. Only the gold area moves. Escape cancels.' }
 type ResizePreview = ResizeAnalysis & { readonly sourceRevision: number }
 const gridNumber = (value: string) => value.trim() ? Number(value) : NaN

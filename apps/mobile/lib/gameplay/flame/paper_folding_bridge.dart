@@ -33,21 +33,27 @@ void paintPaperFoldingBridge(
     final angle = -math.pi / 2 + view.foldProgress.clamp(0, 1) * math.pi / 2;
     if (!leftHinge) canvas.scale(-1, 1);
     canvas.rotate(angle);
-    for (var x = 0.0; x < rect.width; x += 16) {
-      canvas.drawRect(
-        Rect.fromLTWH(x + 1, 2, 14, 8),
-        Paint()..color = PaperPalette.paper.withValues(alpha: .72),
-      );
-      canvas.drawPath(
-        Path()
-          ..moveTo(x + 2, 3)
-          ..lineTo(x + 8, 9)
-          ..lineTo(x + 14, 3),
-        Paint()
-          ..color = view.blocked ? PaperPalette.danger : PaperPalette.moss
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2,
-      );
+    if (!atlas.mechanismPart(
+      canvas,
+      'bridge-fold',
+      Rect.fromLTWH(0, 0, rect.width, 12),
+    )) {
+      for (var x = 0.0; x < rect.width; x += 16) {
+        canvas.drawRect(
+          Rect.fromLTWH(x + 1, 2, 14, 8),
+          Paint()..color = PaperPalette.paper.withValues(alpha: .72),
+        );
+        canvas.drawPath(
+          Path()
+            ..moveTo(x + 2, 3)
+            ..lineTo(x + 8, 9)
+            ..lineTo(x + 14, 3),
+          Paint()
+            ..color = view.blocked ? PaperPalette.danger : PaperPalette.moss
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 2,
+        );
+      }
     }
     canvas.restore();
   }

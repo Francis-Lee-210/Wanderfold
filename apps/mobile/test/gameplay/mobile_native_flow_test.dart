@@ -18,76 +18,7 @@ import '../support/v2_room.dart';
 void main() {
   setUpAll(loadSensorCaptureFonts);
   testWidgets(
-    'a granted camera waits for Start aiming then drives the lens in gameplay',
-    (tester) async {
-      final device = FakeDevice();
-      final room = V2Room()
-        ..add(
-          ComponentKind.colourLens,
-          'lens',
-          12,
-          14,
-          parameters: {'target': 0, 'dwellMs': 250, 'latch': true},
-        )
-        ..add(ComponentKind.gate, 'door', 22, 14);
-      room.link('lens', 'active', 'door', 'open');
-      final game = await openNativeRoom(
-        tester,
-        room,
-        () => device,
-        () => device.time,
-      );
-      await flushNative(tester);
-      expect(device.active, isFalse);
-      expect(find.text('Start aiming'), findsOneWidget);
-      await tester.tap(find.text('Start aiming'));
-      await flushNative(tester);
-      expect(device.active, isTrue);
-      expect(device.requested, {SensorFamily.camera});
-      expect(find.byType(StationPage), findsNothing);
-      expect(find.textContaining('Equivalent controls'), findsNothing);
-      expect(find.text('Open camera controls'), findsNothing);
-      for (var i = 0; i < 50; i++) {
-        device.time += 20000;
-        if (device.active) {
-          device.emit(SensorReadingKind.cameraFeatures, [.5, 0, 1, 1, 0, 0]);
-        }
-        await tester.pump(const Duration(milliseconds: 20));
-      }
-      expect(game.simulation.mechanisms!.view('lens').active, isTrue);
-      expect(game.simulation.mechanisms!.view('door').active, isTrue);
-      expect(game.simulation.paused, isFalse);
-      await captureSensorGame(tester, 'camera-native-locked');
-      expect(tester.takeException(), isNull);
-    },
-  );
-
-  testWidgets('first camera permission is requested through the single hint', (
-    tester,
-  ) async {
-    final devices = <FakeDevice>[];
-    FakeDevice fresh() {
-      final device = FakeDevice()..required.add(SensorFamily.camera);
-      devices.add(device);
-      return device;
-    }
-
-    final room = V2Room()..add(ComponentKind.colourLens, 'lens', 12, 14);
-    final game = await openNativeRoom(tester, room, fresh, () => 0);
-    await flushNative(tester);
-    expect(devices, isEmpty);
-    expect(find.text('Start aiming'), findsOneWidget);
-    await captureSensorGame(tester, 'camera-first-permission');
-    await tester.tap(find.text('Start aiming'));
-    await flushNative(tester);
-    expect(devices.last.accessRequests, 1);
-    expect(devices.last.active, isTrue);
-    expect(game.simulation.paused, isFalse);
-    expect(find.byType(StationPage), findsNothing);
-    expect(find.text('Touch controls'), findsNothing);
-  });
-  testWidgets(
-    'camera permission alert resumes gameplay, actual background does not',
+    'microphone permission alert resumes gameplay, actual background does not',
     (tester) async {
       final grant = _AccessGrant();
       final devices = <_PermissionDevice>[];
@@ -99,13 +30,13 @@ void main() {
 
       final game = await openNativeRoom(
         tester,
-        V2Room()..add(ComponentKind.colourLens, 'lens', 12, 14),
+        V2Room()..add(ComponentKind.echoBellows, 'lens', 12, 14),
         fresh,
         () => 0,
       );
       await flushNative(tester);
-      expect(find.text('Start aiming'), findsOneWidget);
-      await tester.tap(find.text('Start aiming'));
+      expect(find.text('Tap to allow microphone'), findsOneWidget);
+      await tester.tap(find.text('Tap to allow microphone'));
       await flushNative(tester);
       expect(devices.last.accessRequests, 1);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
@@ -131,9 +62,6 @@ void main() {
       await tester.tap(find.text('Continue'));
       await tester.pump(const Duration(milliseconds: 20));
       await flushNative(tester);
-      expect(devices.last.active, isFalse);
-      await tester.tap(find.text('Start aiming'));
-      await flushNative(tester);
       expect(devices.last.active, isTrue);
       expect(tester.takeException(), isNull);
     },
@@ -152,12 +80,12 @@ void main() {
 
       final game = await openNativeRoom(
         tester,
-        V2Room()..add(ComponentKind.colourLens, 'lens', 12, 14),
+        V2Room()..add(ComponentKind.echoBellows, 'lens', 12, 14),
         fresh,
         () => 0,
       );
       await flushNative(tester);
-      await tester.tap(find.text('Start aiming'));
+      await tester.tap(find.text('Tap to allow microphone'));
       await flushNative(tester);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
@@ -185,9 +113,6 @@ void main() {
       expect(devices.every((d) => !d.active), isTrue);
       await tester.tap(find.text('Continue'));
       await tester.pump(const Duration(milliseconds: 20));
-      await flushNative(tester);
-      expect(devices.last.active, isFalse);
-      await tester.tap(find.text('Start aiming'));
       await flushNative(tester);
       expect(devices.last.active, isTrue);
     },
@@ -353,9 +278,9 @@ class _PermissionDevice extends FakeDevice {
   @override
   Future<Map<SensorFamily, SensorCapability>> probe() {
     if (grant.granted) {
-      this.required.remove(SensorFamily.camera);
+      this.required.remove(SensorFamily.microphone);
     } else {
-      this.required.add(SensorFamily.camera);
+      this.required.add(SensorFamily.microphone);
     }
     return super.probe();
   }

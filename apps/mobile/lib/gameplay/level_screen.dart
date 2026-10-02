@@ -19,7 +19,6 @@ import 'input/world_input_frame.dart';
 import '../sensors/sensor_signal.dart';
 import 'sensor_gameplay_hint.dart';
 import 'level_hud.dart';
-import 'colour_camera_preview.dart';
 import 'microphone_gameplay_status.dart';
 import 'level_menu.dart';
 import 'thumb_controls.dart';
@@ -28,6 +27,7 @@ import 'world/mechanism_simulation.dart';
 import 'mechanism_lesson.dart';
 import '../presentation/paper_palette.dart';
 import 'flame/level_game.dart';
+import 'campus/campus_appearance.dart';
 import 'input/keyboard_input_adapter.dart';
 import 'input/player_input_aggregator.dart';
 import 'input/touch_input_adapter.dart';
@@ -107,6 +107,7 @@ class LevelScreen extends StatefulWidget {
     this.sensorDevice,
     this.sensorClockUs,
   }) : documentV2 = null,
+       campusAppearance = null,
        runReplay = null,
        initialCheckpoint = null,
        onSaveCheckpoint = null;
@@ -115,6 +116,7 @@ class LevelScreen extends StatefulWidget {
     required LevelDocumentV2 document,
     String? title,
     this.runReplay,
+    this.campusAppearance,
     this.initialCheckpoint,
     this.onSaveCheckpoint,
     this.onCompleted,
@@ -129,6 +131,7 @@ class LevelScreen extends StatefulWidget {
   }) : document = null,
        documentV2 = document,
        title = title ?? document.title;
+  final CampusAppearance? campusAppearance;
   final LevelDocumentV1? document;
   final LevelDocumentV2? documentV2;
   final RunReplay? runReplay;
@@ -173,7 +176,6 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
   late final GameplaySensorInput _sensorInput;
   (String, ChannelSource)? _sensorBinding;
   String? _selectedMechanismId;
-  String? _colourCameraIntent;
   int _microphoneClosures = 0;
   bool _pendingMechanismSuccess = false;
   bool _disposing = false;
@@ -364,7 +366,6 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
   }
 
   void _cancelPermissionResume() {
-    _colourCameraIntent = null;
     _permissionResumePending = false;
     _delayedBarometerAlert = false;
     _accessRequestBackgrounded = true;
@@ -576,6 +577,7 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
             onEvents: _levelEvents,
           )
         : LevelGame.v2(
+            campusAppearance: widget.campusAppearance,
             document: v2,
             checkpoint: widget.initialCheckpoint,
             climbInputProvider: () => _climbIntent,
@@ -596,12 +598,9 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
               final target = _liveSensorTarget;
               _game.controlTargetId = target?.$1;
               if (_sensorBinding != target) {
-                final resumeColour =
-                    target != null && _colourCameraIntent == target.$1;
-                _releaseSensor(preserveColourIntent: resumeColour);
+                _releaseSensor();
                 _sensorBinding = target;
-                if (target != null &&
-                    (target.$2 != ChannelSource.cameraHue || resumeColour)) {
+                if (target != null) {
                   // Start after this frame, never while Flutter is building.
                   // One attempt per visit also prevents permission/failure loops.
                   WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -859,7 +858,6 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
       _releaseSensor();
       _sensorBinding = target;
     }
-    if (source == ChannelSource.cameraHue) _colourCameraIntent = id;
     if (requestAccess) {
       _accessPromptInFlight = true;
       _accessRequestBackgrounded = false;
@@ -900,23 +898,6 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
     }
   }
 
-  void _toggleColourCamera(String id) {
-    if (_sensorInput.busy ||
-        _liveSensorTarget != (id, ChannelSource.cameraHue)) {
-      return;
-    }
-    if (_sensorInput.running && _sensorInput.targetId == id) {
-      setState(_releaseSensor);
-    } else if (_sensorInput.targetId == id &&
-        (_sensorInput.denied || _sensorInput.unsupported)) {
-      unawaited(_showSensorHelp());
-    } else {
-      unawaited(
-        _startLiveSensor(id, ChannelSource.cameraHue, requestAccess: true),
-      );
-    }
-  }
-
   void _recalibrateMicrophone(String id, ChannelSource source) {
     if (!GameplaySensorInput.isMicrophone(source) ||
         _sensorInput.targetId != id ||
@@ -933,8 +914,7 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
     unawaited(_startLiveSensor(id, source));
   }
 
-  void _releaseSensor({bool preserveColourIntent = false}) {
-    if (!preserveColourIntent) _colourCameraIntent = null;
+  void _releaseSensor() {
     _sensorBinding = null;
     final microphone = _sensorInput.usesMicrophone;
     if (microphone) _microphoneClosures++;
@@ -958,9 +938,7 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
     _pendingMechanismSuccess = false;
     _climbPointers.clear();
     _climbUp = _climbDown = false;
-    _releaseSensor(
-      preserveColourIntent: _permissionIntentActive || _permissionResumePending,
-    );
+    _releaseSensor();
     _minimumSampleTick = _game.simulation.ticks + 1;
     final active = _touch.leftHeld || _touch.rightHeld || _touch.jumpHeld;
     _keyboard.clear();
@@ -980,8 +958,6 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
         _transitioning) {
       return;
     }
-    // Keep the explicit camera intent through the permission alert's input
-    // reset. A genuine background or user pause has already cancelled it.
     _game.setUserPaused(false);
     _permissionResumePending = false;
   }
@@ -1070,6 +1046,7 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
       }
       _syncAudio();
     }
+    _game.campusBackdropSafeInsets = MediaQuery.viewPaddingOf(context);
     _game.bottomOverlayPixels =
         _preferences.controlHeight +
         ThumbControls.bottomInset +
@@ -1485,14 +1462,17 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
     final ride = _game.simulation.riddenTransport;
     final view = ride ?? _stationView;
     if (view == null) return const SizedBox.shrink();
-    final lesson = MechanismLesson.forEntity(view.entity, world: world);
+    final lesson = MechanismLesson.forEntity(
+      view.entity,
+      world: world,
+      clockBridge: widget.campusAppearance?.clockBridge ?? false,
+    );
     final source = _sourceOf(view);
     final ready = _crossingReady(view);
     final eligible = _liveSensorTarget?.$1 == view.entity.id;
     final selected = _sensorInput.targetId == view.entity.id;
     final transport = isRideableTransport(view.entity.kind);
     final microphone = GameplaySensorInput.isMicrophone(source);
-    final colourCamera = source == ChannelSource.cameraHue;
     var text = lesson.action;
     var icon = lesson.icon;
     VoidCallback? onTap;
@@ -1514,8 +1494,6 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
                 ? 'Step onto the ferry to begin'
                 : 'Step onto the lift to begin'
           : 'Stand on the gold mark';
-    } else if (colourCamera && !selected) {
-      text = 'Start aiming at the target colour';
     } else if (selected) {
       final state = _sensorInput.signalState;
       final name = _sensorInput.inputName.toLowerCase();
@@ -1551,9 +1529,6 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
         if (view.active) icon = Icons.check_circle_outline;
       } else if (state == SensorSignalState.calibrating) {
         text = switch (source) {
-          ChannelSource.cameraHue => 'Aim the rear camera at a bright colour',
-          ChannelSource.cameraLuminance =>
-            'Aim the rear camera at a lit surface',
           ChannelSource.pressure => 'Let the air-pressure reading settle',
           ChannelSource.regionSeed => 'Reading your local star chart…',
           ChannelSource.heading => lesson.action,
@@ -1564,9 +1539,6 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
       } else if (state == SensorSignalState.degraded) {
         text = switch (source) {
           ChannelSource.heading => 'Move the phone away from magnets',
-          ChannelSource.cameraHue => 'Aim the rear camera at one bright colour',
-          ChannelSource.cameraLuminance =>
-            'Aim at a lit surface before shading',
           _ => 'Wait for a clear $name reading',
         };
       } else if (view.blocked) {
@@ -1594,35 +1566,6 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
       text: text,
       icon: icon,
       onTap: onTap,
-      action: colourCamera && eligible && !ready
-          ? TextButton.icon(
-              key: const ValueKey('aim-colour-camera'),
-              onPressed: _sensorInput.busy
-                  ? null
-                  : () => _toggleColourCamera(view.entity.id),
-              style: TextButton.styleFrom(
-                foregroundColor: PaperPalette.ink,
-                minimumSize: const Size(48, 48),
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-              ),
-              icon: Icon(
-                selected && _sensorInput.running
-                    ? Icons.stop_circle_outlined
-                    : Icons.camera_alt_outlined,
-                size: 18,
-              ),
-              label: Text(
-                _sensorInput.busy
-                    ? 'Starting…'
-                    : selected && _sensorInput.running
-                    ? 'Stop aiming'
-                    : selected &&
-                          (_sensorInput.denied || _sensorInput.unsupported)
-                    ? 'Camera help'
-                    : 'Start aiming',
-              ),
-            )
-          : null,
       showRecalibrate:
           microphone &&
           eligible &&
@@ -1646,29 +1589,7 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
       selectedId: view.entity.id,
       onSelect: _selectMechanism,
     );
-    final preview = _sensorInput.cameraPreview;
-    // Keep the hint under the same parent while a popup temporarily stops
-    // capture, so mechanism selection retains its pending callback.
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (colourCamera &&
-            eligible &&
-            selected &&
-            !ready &&
-            _sensorInput.running &&
-            preview != null)
-          Padding(
-            padding: const EdgeInsets.only(right: 8),
-            child: ColourCameraPreview(
-              key: const ValueKey('colour-camera-preview'),
-              preview: preview,
-            ),
-          ),
-        Flexible(child: hint),
-      ],
-    );
+    return hint;
   }
 
   Future<void> _showSensorHelp() async {

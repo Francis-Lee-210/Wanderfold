@@ -1,0 +1,11 @@
+Production artwork for Swaybound's approved original UoA campus comic game. Match the supplied approved reference: confident variable ink outlines, angular cel-shaded warm/cool colour planes, selective Ben-Day halftones, controlled cyan/magenta print edges. Contemporary American urban comic inspired by Across the Spider-Verse, not watercolor, not glossy 3D. No brand logos or superhero motifs.
+Transparent production PROP ATLAS 1536x1024 with exactly eight isolated items in regular4column2row grid (384x512 each), all side elevation or front flatgameplane, generous40px transparent margin, no text/labels/background/floor/characters. Original campus industrial design: cream painted metal, deepteal housings, rust trim, sparse precise halftone ink. Each object complete, strong simple silhouette. Cellorder:
+1 unlit checkpoint: narrow darkteal campus pathlight pillar with cream square lamp and visible flat supporting foot, 330px tall.
+2 exact same checkpoint with amber warm lamp illuminated, no giant opaque glow.
+3 goal: open campus doorway framed by cream limestone piers and teal lintel, door open clear central passage, solid threshold but NO enclosing back wall, 400px tall.
+4 same goal doorway with small amber light and rust pennant above, no words.
+5 row of THREE SHARP mechanical triangular spikes, silver/cream blades, blackinkoutline, rusty red dangerous innertriangle, small continuous steel base; frontal flat sideview, width290height170.
+6 low campus control pedestal with darkteal solid base and blank cream face area, rounded corners, rustsmallbolts, 240px tall. Face blank for dynamic symbols.
+7 compact sound-instrument console: darkteal metal base, accordionlike amber grill on lowerhalf, blank cream screen above, 240px tall, no microphoneicon.
+8 quiet gallery light-instrument console: same scale, cream and teal pedestal with violet crystalshaped illuminated area in center, contained glow, solidfoot.
+No overlap of adjacentcells, no atmospheric haze, no fake checkered background, no drop shadows. Keep transparent alpha clean around every object.

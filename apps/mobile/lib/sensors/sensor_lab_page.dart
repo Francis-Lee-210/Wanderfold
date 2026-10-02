@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:swaybound_sensors/swaybound_sensors.dart';
 
@@ -104,37 +103,6 @@ class _SensorLabPageState extends State<SensorLabPage>
                   _reading(),
                 ],
                 const SizedBox(height: 12),
-                if (_session.device case final MediaSensorDevice device)
-                  ValueListenableBuilder<CameraController?>(
-                    valueListenable: device.preview,
-                    builder: (context, camera, _) => camera == null
-                        ? const SizedBox.shrink()
-                        : SizedBox(
-                            height: 160,
-                            child: Center(
-                              child: AspectRatio(
-                                aspectRatio: camera.value.aspectRatio,
-                                child: CameraPreview(
-                                  camera,
-                                  child: Center(
-                                    child: FractionallySizedBox(
-                                      widthFactor: 0.5,
-                                      heightFactor: 0.5,
-                                      child: DecoratedBox(
-                                        decoration: BoxDecoration(
-                                          border: Border.all(
-                                            color: Colors.white,
-                                            width: 2,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                  ),
                 const Text(
                   'Native API availability does not prove a physical sensor test. Synthetic scenarios use the same calibration code. Raw readings remain in memory.',
                   style: TextStyle(fontSize: 12),
@@ -182,6 +150,7 @@ class _SensorLabPageState extends State<SensorLabPage>
           isDense: true,
         ),
         items: ChannelSource.values
+            .where((s) => familiesFor([s]).isNotEmpty)
             .map(
               (source) => DropdownMenuItem(
                 value: source,
@@ -226,17 +195,12 @@ class _SensorLabPageState extends State<SensorLabPage>
       const SizedBox(height: 10),
       if (_synthetic == null)
         for (final family in familiesFor([_source]).where(
-          (f) =>
-              f == SensorFamily.microphone ||
-              f == SensorFamily.camera ||
-              f == SensorFamily.location,
+          (f) => f == SensorFamily.microphone || f == SensorFamily.location,
         )) ...[
           Text(
             family == SensorFamily.microphone
                 ? 'Use a quiet sound or hum. Brief audio stays in memory; nothing is recorded to a file or uploaded.'
-                : family == SensorFamily.location
-                ? 'Stay seated for one coarse region seed. Coordinates stay inside the native adapter and are discarded. No travel is needed; a manual seed works too.'
-                : 'Aim at one colour or cover the camera after calibration. The centre frame is processed in memory, without saving images.',
+                : 'Stay seated for one coarse region seed. Coordinates stay inside the native adapter and are discarded. No travel is needed; a manual seed works too.',
             style: const TextStyle(fontSize: 12),
           ),
           if (_session.capabilities[family]?.support ==

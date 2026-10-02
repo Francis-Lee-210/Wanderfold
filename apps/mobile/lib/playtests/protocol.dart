@@ -115,8 +115,6 @@ const localPlaytestComponents = {
   ComponentKind.echoBellows,
   ComponentKind.rhythmLock,
   ComponentKind.pitchBloom,
-  ComponentKind.colourLens,
-  ComponentKind.shadowGate,
   ComponentKind.proximityWard,
   ComponentKind.ambientBloom,
   ComponentKind.pressureLift,
@@ -201,7 +199,8 @@ class ResolvedPlaytest {
         hash = level.contentHash;
         rules = level.rulesVersion;
         pack = level.assetPackId;
-        if (title != level.title ||
+        if (level.retiredCameraIssues.isNotEmpty ||
+            title != level.title ||
             level.entities.any((entity) => !components.contains(entity.kind))) {
           _invalid('This app does not support the snapshot.');
         }

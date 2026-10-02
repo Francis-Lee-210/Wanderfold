@@ -241,7 +241,7 @@ class ApprovedCampaignRoute {
         jumpForward();
         walkTo(1232);
       case 'wind-and-colour':
-        reachColourRidge();
+        reachLiftRidge();
         walkTo(744);
         jumpForward();
         walkTo(940);
@@ -270,7 +270,6 @@ class ApprovedCampaignRoute {
         walkTo(1524);
         jumpForward();
         walkTo(1680);
-        activate('home-colour', 650, ticks: 80);
         walkTo(2060);
         jumpForward();
         walkTo(2172);
@@ -300,9 +299,8 @@ class ApprovedCampaignRoute {
     walkTo(580);
   }
 
-  void reachColourRidge() {
+  void reachLiftRidge() {
     walkTo(144);
-    activate('colour-lock', 330, ticks: 80);
     walkTo(464);
     ride('coloured-elevator', 1000);
     walkTo(524);

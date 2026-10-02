@@ -1,12 +1,22 @@
 # Official journey and local progress
 
 The Home action **Play official levels** opens the offline journey. Its current
-content contains nineteen story stages in five chapters and four independent
+content contains eighteen story stages in five chapters and four independent
 device experiments. Chapter 5 uses sectioned stages around the shared V2 runtime. The original workshop exports remain historical
 authoring evidence; the eight active revised stages have a reproducible generator.
 Final whole-product acceptance remains separate. The shared Paper Theatre production
 candidate and its remaining acceptance work are described in the
 [art source guide](../art/paper-theatre/README.md).
+
+## Planned story sequences
+
+The [story CG guide](SWAYBOUND_STORY_CG_GUIDE.md) defines six future landscape
+comic/picture-book sequences with automatic first playback and locked/unlocked
+replay controls. This is a plan, not current gameplay. In particular, CG05 is
+planned **after Sky Tower and before the existing 5-3 orchard closing**; only
+the orchard's actual exit completes 5-3 and leads to 5-4. The guide covers
+panel direction, continuity, phone framing, persistence, samples, production
+and user device review without changing the current eighteen-stage campaign.
 
 ## Playing and progress
 
@@ -129,7 +139,7 @@ in that mechanism revision. The later uniform-mark revision below updates only
 their authored activation rectangles and corresponding content identities.
 North Garden and Prism Observatory opt into their current version-2 bridge
 definitions; the archived Garden Steps and later prism lessons retain their
-previous definitions. Existing sound, colour, rhythm and stability settings in
+previous definitions. Existing sound, rhythm and stability settings in
 the revised maps are preserved; their linked output or access route changes only
 where the approved transport/bridge replacement requires it.
 
@@ -139,16 +149,41 @@ where the approved transport/bridge replacement requires it.
 | 1-3 · Foldlift Walk (`windridge-walk`) | Ride the elevator from row 22 to row 18; jump from its right edge to the broad first column | The original two higher-column jumps and spike-lined deep pits; upper lantern recovery |
 | 2-2 · Prism Observatory (`prism-observatory`) | Reflect light leftward to build the local bridge, cross it, then jump the thorn and short final break | Relative rotation target −250, tolerance 75 and 350 ms hold; the far lantern saves the bridge |
 | 2-3 · Chime Relay (`chime-relay`) | Climb the sound terrace, fill the bellows, pass its door, jump the short break and final thorn | Existing sound threshold 120, 250 ms charge and latch; the repeated heading detour is removed |
-| 4-1 · Colour and Lift (`wind-and-colour`) | Match green, pass the colour door, board the enabled elevator and ascend to the ridge | Existing hue/saturation checks, normal ridge jumps and a checkpoint after the lift |
+| 4-1 · Campus Lift (`wind-and-colour`) | Board the enabled elevator and ascend to the ridge | Boarding control, normal ridge jumps and the existing checkpoints; camera colour gate removed |
 | 4-2 · Needle Walk (`needle-walk`) | Form the prism bridge, cross to a safe lantern, then charge and cross the separate temporary stability bridge | Existing 600 ms stability charge and 3.5 s hold; recharge from the safe shore if it expires |
 | 4-3 · Resonant Isles (`resonant-isles`) | Complete two beats, board the enabled ferry, ride to the middle island, then jump to the higher shore | Existing 500 ms rhythm interval and tolerance, island lanterns and final thorn |
-| 4-4 · Homeward Light (`homeward-light`) | Elevator → local prism bridge → rhythm terrace → blue colour terrace → harbour jumps | Earlier results are saved at later lanterns; the repeated heading gate is removed |
+| 4-4 · Homeward Light (`homeward-light`) | Elevator → local prism bridge → rhythm terrace → upper city terrace → harbour jumps | Earlier results are saved at later lanterns; the repeated heading gate is removed |
 
 Coordinates above are zero-based tile rows. All spikes in the current bundle use
 definition 2 tall teeth. Foldlift retains full spike floors at x=14–15 and x=18–19,
 y=21, and adds a visible thorn beside the elevator exit. Terrain columns
 extend through the map bottom; empty elevator shafts and crossing gaps remain
 intentional physical openings.
+
+### Campus comic camera retirement (2026-10-02)
+
+Chapters 1–4 now contain fourteen stages. The camera-only `colour-garden` is
+removed from the bundle and journey. Former 3-4 retains the `shadow-theatre` ID
+as **3-3 · Rhythm Theatre**, with its rhythm station, final gate, traversal,
+hazards and checkpoints intact. Both brightness stations, their gates, channels
+and links are removed. **4-1 · Campus Lift** retains its elevator; Homeward Light
+retains elevator, prism and rhythm. These mixed rooms remove only camera devices
+and dependencies. The other eleven retained tutorial maps remain byte-identical
+to the frozen baseline.
+
+Existing clears, including `colour-garden`, remain in history. Active-order
+unlock and Next skip the removed stage. Removed-stage resumes and old hashes for
+`shadow-theatre`, `wind-and-colour` and `homeward-light` use the existing warning
+and restart path; other resumes survive. No save-format migration is needed.
+The 4-1/4-4 generator remains unchanged by the brightness follow-up; Rhythm
+Theatre is hand-authored and checked against the frozen map by a delta test.
+
+Camera capture, feature extraction, previews and game input are removed. Legacy
+wire identities stay readable for old drafts/history, but cannot run on Mobile or
+desktop or create new shared snapshots. The Web palette hides both retired
+components; old drafts remain editable. QR scanning keeps its independent camera
+owner, frame decoder, permissions and PIN fallback. See the
+[correction evidence](evidence/2026-10-02-campus-comic-review/README.md).
 
 ### Uniform marked shores
 
@@ -194,7 +229,6 @@ mobile play has no separate **Use/Open… controls**, **Touch controls** or
 | Prism bridge | Rotate from the calibrated grip to aim reflected light at its receiver | The sections unfold and lock after a valid hold |
 | Temporary stability bridge | Hold still on its gold mark | Charge the crossing, then cross during its timed hold |
 | Microphone | Allow access through the hint if needed, stay quiet for two seconds, then make the required sound | A latched mechanism stops capture and keeps its result; missing sound data never means quiet |
-| Camera | Allow access through the hint if needed; show a clear colour to the rear camera, or establish a lit reference then shade the lens | Rings or shutters respond directly; dark/grey/unavailable colour input does not count |
 | Proximity | Briefly cover and uncover the proximity area while standing on the mark | The ward starts immediately with its authored five-second duration; an iPhone screen may darken while covered |
 | Pressure | Remain on the mark while real pressure settles and moves the island; step off to stop it | Movement depends on pressure versus authored ballast; no hand-height tracking or mobile ballast slider |
 | Ambient light | Let ordinary room light reach a supported device's light sensor | iPhone native ambient light is unavailable; camera brightness is a different source |
@@ -246,8 +280,8 @@ to the running level and stops capture. Leaving or pausing releases native input
 return to the mark in active play to continue an unfinished crossing.
 
 North Garden (`north-garden`) is the official north-facing compass-disc lesson.
-N is at the top, W at the left, and E at the right. The target is the upper N;
-the gold arc accepts ±30 degrees. The version-2 board follows the needle
+The official Mobile comic appearance uses 12 at the top, 9 at the left and 3 at the right. The target is 12 (north); the generic public renderer retains N/W/E.
+The gold arc accepts ±30 degrees. The version-2 board follows the needle
 through full turns while aiming; entering the arc does not flatten it early. Hold inside the arc for one second to fill the ring; the board then
 settles level with the banks and the clasps lock. The whole 8 × 8 footprint is kept
 free of terrain; the deck is four rows below the component origin. An unlocked disc supplies no
@@ -396,4 +430,4 @@ input checks do not claim a fresh editor export or real-phone acceptance.
 
 The current playable sequence is **5-1 Glowworm Cavern → 5-2 Alpine Ascent → 5-3 The Colours Along the Way → 5-4 Beyond the Round Door**, with normal completion unlocks. The round-door stage keeps `round-door-journey`, its existing content hash, checkpoints and results. Only entering the final door after the paintbrush gift completes it; the feast or skipping that scene alone does not. See the [current 5-4 guide](SWAYBOUND_CHAPTER_5_LEVEL_4_GUIDE.md).
 
-**5-3 is now playable**, giving **19 story stages and four labs**. New journeys complete 5-3 to unlock 5-4. Progress schema 3 retains earlier clears and a dedicated legacy round-door access flag; schema 1/2 Alpine completion or validated round-door resume evidence preserves old access without inventing scenic completion. The two-slot checksum/recovery scheme and round-door content hash are unchanged. See the [scenic implementation](SWAYBOUND_SCENIC_IMPLEMENTATION.md). The [historical 5-3 handoff](SWAYBOUND_CHAPTER_5_LEVEL_3_IMPLEMENTATION.md) remains a record of round-door production before renumbering.
+**5-3 is now playable**, giving **18 story stages and four labs** after the camera-only tutorial retirement. New journeys complete 5-3 to unlock 5-4. Progress schema 3 retains earlier clears and a dedicated legacy round-door access flag; schema 1/2 Alpine completion or validated round-door resume evidence preserves old access without inventing scenic completion. The two-slot checksum/recovery scheme and round-door content hash are unchanged. See the [scenic implementation](SWAYBOUND_SCENIC_IMPLEMENTATION.md). The [historical 5-3 handoff](SWAYBOUND_CHAPTER_5_LEVEL_3_IMPLEMENTATION.md) remains a record of round-door production before renumbering.

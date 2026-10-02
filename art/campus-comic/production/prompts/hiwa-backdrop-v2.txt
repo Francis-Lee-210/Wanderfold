@@ -1,0 +1,5 @@
+Edit this exact Hiwa campus comic background with one localized change only: add the real University signage to the large pale silver facade panel on the upper LEFT portion of the main Hiwa building, matching the position and dark navy raised letter look of reference2. The sign must read exactly, using these three lines:
+UNIVERSITY OF
+AUCKLAND
+Waipapa Taumata Rau
+The top two lines are bold uppercase sans-serif, the third is smaller mixed case. Spelling and exact capitalization are critical; Māori line is directly below AUCKLAND, with enough space and clear legibility. Keep all wording together on that facade, perspective aligned with its existing rectangular panels. Preserve EVERYTHING ELSE: building size, fins, rooftop enclosure, grass, sky, trees, celshading, halftone style, image dimensions, framing and camera. Do not crop, zoom, reposition or redesign anything else. No other text or logo. This is an architectural sign, not a caption or UI.

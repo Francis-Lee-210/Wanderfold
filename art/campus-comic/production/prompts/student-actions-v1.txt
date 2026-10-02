@@ -1,0 +1,13 @@
+Production artwork for Swaybound's approved original UoA campus comic game. Match the supplied approved reference: confident variable ink outlines, angular cel-shaded warm/cool colour planes, selective Ben-Day halftones, controlled cyan/magenta print edges. Contemporary American urban comic inspired by Across the Spider-Verse, not watercolor, not glossy 3D. No brand logos or superhero motifs.
+Generate a PRODUCTION SPRITE SHEET with genuinely transparent alpha background. EXACTLY 8 isolated full-body sprites in a regular 4-column 2-row grid, 1536x1024 landscape, each 384x512 cell with 35px clear padding, no visible grid. All sprites same scale (standing height about400px), whole feet/hood/hands visible. No text, surface, scenery or ground shadow.
+Input 1 C01-A v4 defines exact character face, hairstyle, cream hood, teal jacket, rust backpack, charcoal trousers and slim debranded cream/teal/rust high-tops. Input 2 defines narrow halftone edge vignette treatment: a subtle violet/cyan stipple immediately outside/along the outline. Do not copy any other scene content.
+All poses face RIGHT in strict side view, no frontal hero pose. Cell order:
+1 steady standing idle with attentive slightly tired expression and relaxed hands.
+2 operating pose: one arm reaches forward at waist height to a nearby control, other balances; DO NOT draw the control itself.
+3 steady riding pose: feet apart on same plane, knees soft, arms balance subtly.
+4 boarding/disembarking step: one foot extends forward, trailing foot still planted, no boat or platform drawn.
+5 brief nonviolent setback pose: recoiling slightly with hands near torso, no injury.
+6 recovering pose: a small crouch then rising, face visible, not lying down.
+7 completion pose A: upright with one small relaxed fist raised near shoulder.
+8 completion pose B: same position with fist slightly higher and a modest relieved smile.
+Preserve natural anatomy, same size head and bag, deliberate separate arms/legs. Grounded soles at about470px within each cell; crouch/recovery body height may shorten without scaling the head. No logo, letters, extra objects, paper background, checkered background or ambient opaque halo.
