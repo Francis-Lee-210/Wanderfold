@@ -60,8 +60,7 @@ class CampaignProgress {
   static const schemaVersion = 3;
   static const maxBytes = 2097152;
   bool unlocked(CampaignLibrary library, OfficialLevel level) {
-    if (level.laboratory ||
-        cleared.containsKey(level.id) ||
+    if (cleared.containsKey(level.id) ||
         (level.id == 'round-door-journey' && legacyRoundDoorAccess)) {
       return true;
     }

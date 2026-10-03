@@ -14,7 +14,10 @@ import 'package:journalocracy_mobile/presentation/paper_atlas.dart';
 Future<List<int>> renderChosenSeed(int seed) async {
   final sim = LevelSimulation.fromV2(
     LevelDocumentV2.parse(
-      jsonDecode(File('assets/levels/region-lab.v2.json').readAsStringSync()),
+      jsonDecode(
+        File('test/fixtures/device_experiments/region-lab.v2.json')
+            .readAsStringSync(),
+      ),
     ),
   );
   for (var tick = 0; tick < 100 && sim.player.x < 176; tick++) {

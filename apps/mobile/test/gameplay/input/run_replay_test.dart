@@ -127,6 +127,7 @@ void main() {
     ('prism-crossing-approved-v1', 'prism-crossing'),
     ('prism-crossing-approved-v2', 'prism-crossing-v2'),
     ('prism-crossing-folding-before-shore', 'prism-crossing-folding'),
+    ('prism-crossing-folding-before-cleanup', 'prism-crossing-folding-shore'),
   ]) {
     test('$fixture still completes with its unchanged historical replay', () {
       final level = LevelDocumentV2.parse(
@@ -149,7 +150,7 @@ void main() {
   for (final (id, replayId) in [
     ('firstlight-quay', 'firstlight-quay'),
     ('sway-channel', 'sway-channel'),
-    ('prism-crossing', 'prism-crossing-folding-shore'),
+    ('prism-crossing', 'prism-crossing-folding-cleanup'),
   ]) {
     for (final fps in [30, 60, 144]) {
       testWidgets(

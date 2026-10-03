@@ -34,6 +34,7 @@ class _RunReplayPageState extends State<RunReplayPage> {
       'prism-crossing-v2',
       'prism-crossing-folding',
       'prism-crossing-folding-shore',
+      'prism-crossing-folding-cleanup',
     ]) {
       try {
         final text = await rootBundle.loadString('assets/replays/$id.json');

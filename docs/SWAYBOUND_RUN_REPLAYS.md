@@ -62,8 +62,11 @@ not a hardware recording or an anti-cheat proof.
 The debug page includes examples for the exact Firstlight, Sway and Prism campaign
 snapshots, plus the preserved Firstlight/Prism snapshots with definition-1 spikes.
 Current Sway uses `sway-channel.json` (734 ticks, five input steps): board the
-ferry, centre the input, ride to the far berth and walk off. Current Folding Crossing uses `prism-crossing-folding-shore.json` (723 ticks, seven
-input steps), bound to its uniform marked-shore revision. The original
+ferry, centre the input, ride to the far berth and walk off. Current Folding Crossing uses `prism-crossing-folding-cleanup.json` (723 ticks, seven
+input steps), bound to its decoration-cleaned map. The input steps are unchanged.
+`prism-crossing-folding-shore.json` retains its original hash and marked-shore
+snapshot in `test/fixtures/prism-crossing-folding-before-cleanup.json`; historical
+replays and immutable snapshots are not rewritten. The original
 `prism-crossing-folding.json` remains unchanged, with its original map preserved
 in `test/fixtures/prism-crossing-folding-before-shore.json`.
 `prism-crossing.json` and `prism-crossing-v2.json` remain unchanged

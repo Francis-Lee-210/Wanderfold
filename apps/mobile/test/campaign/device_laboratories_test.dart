@@ -11,7 +11,9 @@ import 'package:journalocracy_mobile/levels/level_document_v2.dart';
 
 LevelSimulation load(String id) => LevelSimulation.fromV2(
   LevelDocumentV2.parse(
-    jsonDecode(File('assets/levels/$id.v2.json').readAsStringSync()),
+    jsonDecode(
+      File('test/fixtures/device_experiments/$id.v2.json').readAsStringSync(),
+    ),
   ),
 );
 

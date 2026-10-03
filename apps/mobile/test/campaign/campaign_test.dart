@@ -80,7 +80,6 @@ void main() {
       id: 'three-bearings',
       chapter: 2,
       number: 2,
-      laboratory: false,
       summary: 'Archived duplicate compass lesson.',
       briefing: [],
       document: LevelDocumentV2.parse(
@@ -111,13 +110,7 @@ void main() {
       'nz-scenic-journey',
       'round-door-journey',
     ]);
-    expect(
-      library.levels
-          .where((level) => level.laboratory)
-          .map((level) => level.id),
-      ['uncover-lab', 'ambient-lab', 'pressure-lab', 'region-lab'],
-    );
-    expect(library.levels, hasLength(22));
+    expect(library.levels, hasLength(18));
     for (final chapter in library.chapters.keys) {
       expect(
         library.story
@@ -151,6 +144,8 @@ void main() {
       {'contentHash': '0' * 64},
       {'asset': '../../private.json'},
       {'title': 'Wrong title'},
+      {'kind': 'laboratory'},
+      for (final id in CampaignLibrary.retiredExperimentStageIds) {'id': id},
     ]) {
       final manifest = jsonDecode(
         await File('assets/levels/campaign.json').readAsString(),
@@ -268,29 +263,6 @@ void main() {
       expect(record.clears, 1);
     }
   });
-  test('all real laboratories are available before story progress and cannot unlock a story stage', () {
-    final labs = library.levels.where((level) => level.laboratory).toList();
-    var progress = CampaignProgress();
-    for (final lab in labs) {
-      expect(progress.unlocked(library, lab), true);
-      expect(library.next(lab), isNull);
-      progress = progress.entered(lab.id).completed(lab, campaignRun());
-      expect(progress.suggested(library).id, 'firstlight-quay');
-      expect(progress.unlocked(library, library.byId('sway-channel')), false);
-    }
-    final restored = CampaignProgress.decode(progress.encode());
-    expect(
-      restored.cleared.keys.toSet(),
-      labs.map((level) => level.id).toSet(),
-    );
-    expect(
-      library.story.where((level) => restored.cleared.containsKey(level.id)),
-      isEmpty,
-    );
-    for (final lab in labs) {
-      expect(restored.unlocked(library, lab), true);
-    }
-  });
   test('story progression crosses all five chapters and ends without requiring any laboratory', () {
     var progress = CampaignProgress();
     for (var index = 0; index < library.story.length; index++) {
@@ -314,34 +286,16 @@ void main() {
     );
     expect(library.next(library.byId('round-door-journey')), isNull);
     expect(progress.suggested(library).id, 'round-door-journey');
-    for (final lab in library.levels.where((level) => level.laboratory)) {
-      expect(progress.cleared.containsKey(lab.id), false);
-      expect(progress.unlocked(library, lab), true);
-    }
   });
-  test('story unlocks ignore input origin, optional laboratories never gate the story', () {
+  test('story unlocks ignore input origin', () {
     final first = library.story.first, second = library.byId('sway-channel');
-    final lab = OfficialLevel(
-      id: 'lab',
-      chapter: 1,
-      number: 1,
-      laboratory: true,
-      summary: 'Lab',
-      briefing: [],
-      document: second.document,
-    );
-    final withLab = CampaignLibrary(
-      chapters: library.chapters,
-      levels: [first, lab, second],
-    );
     for (final origin in WorldInputOrigin.values) {
       final progress = CampaignProgress();
-      expect(progress.unlocked(withLab, first), true);
-      expect(progress.unlocked(withLab, second), false);
-      expect(progress.unlocked(withLab, lab), true);
+      expect(progress.unlocked(library, first), true);
+      expect(progress.unlocked(library, second), false);
       final cleared = progress.completed(first, campaignRun(origin: origin));
-      expect(cleared.unlocked(withLab, second), true);
-      expect(cleared.suggested(withLab).id, second.id);
+      expect(cleared.unlocked(library, second), true);
+      expect(cleared.suggested(library).id, second.id);
     }
   });
   test(
@@ -361,7 +315,6 @@ void main() {
         id: first.id,
         chapter: 1,
         number: 1,
-        laboratory: false,
         summary: first.summary,
         briefing: first.briefing,
         document: LevelDocumentV2.parse(json),
@@ -513,7 +466,6 @@ void main() {
         id: library.story.first.id,
         chapter: 1,
         number: 1,
-        laboratory: false,
         summary: '',
         briefing: [],
         document: library.byId('sway-channel').document,

@@ -1,12 +1,45 @@
 # Official journey and local progress
 
 The Home action **Play official levels** opens the offline journey. Its current
-content contains eighteen story stages in five chapters and four independent
-device experiments. Chapter 5 uses sectioned stages around the shared V2 runtime. The original workshop exports remain historical
+content contains eighteen story stages in five chapters. Chapter 5 uses sectioned stages around the shared V2 runtime. The original workshop exports remain historical
 authoring evidence; the eight active revised stages have a reproducible generator.
 Final whole-product acceptance remains separate. The shared Paper Theatre production
 candidate and its remaining acceptance work are described in the
 [art source guide](../art/paper-theatre/README.md).
+
+## Mobile content cleanup (Issue #114)
+
+The four bundled Device experiments (`uncover-lab`, `ambient-lab`,
+`pressure-lab`, `region-lab`) are retired from the journey and asset bundle.
+Their maps remain byte-identical test fixtures outside the bundle. Reusable
+`proximityWard`, `ambientBloom`, `pressureLift` and `regionStar` behavior, Web
+custom-map support, Sensor Studio and device capabilities are retained.
+The experiment tab, list-selection state, independent unlock/title handling and
+guide text are removed. Official manifests accept only story entries and reject
+the four retired experiment IDs; historical saves cannot reopen those stages.
+
+On load, only explicitly retired stage continuations are removed. Completion
+history, best statistics and historical `lastStage` remain; the suggested
+playable stage falls back to the retained story. Checkpoints for temporarily
+absent content remain preserved. No profile reset or storage-format change occurs.
+
+The fourteen campus tutorials keep required `back`/`front` decoration arrays
+filled with `none`. This clears 139 dormant placements in eleven maps;
+`CampusScene` already disables this layer. Terrain, entities, channels, links,
+activation rectangles, tracks, all cue renderers, sensor logic and guide text
+are unchanged. Retained custom-map decorations and shared artwork remain.
+The eight-map generator emits empty layers so regeneration cannot restore them.
+
+Changed map hashes deliberately use the existing checkpoint warning/restart
+path; old in-progress checkpoints in those eleven maps require a fresh start.
+The three unchanged tutorial maps and Chapter 5 keep their identities and
+continuations. Stable completed-stage IDs retain their clears and unlocks.
+No issued Level Snapshot or Approved Version is rewritten. Folding Crossing
+gets a new hash-bound example replay with the same movement/input steps; the
+prior example and its original map remain available for historical playback.
+
+See [cleanup audit and verification](evidence/2026-10-03-mobile-content-cleanup/README.md)
+for reference comparisons, exact commands and remaining device evidence.
 
 ## Planned story sequences
 
@@ -21,7 +54,7 @@ and user device review without changing the current eighteen-stage campaign.
 ## Playing and progress
 
 The journey uses a compact chapter strip and selectable paper stage cards.
-Chapter numbers and the experiment icon switch collections; the current chapter
+Chapter numbers switch collections; the current chapter
 name, stage numbers/names, and ready/cleared/locked states stay visible. The next
 available story stage is selected when reopening the journey. Choose a card and
 tap the fixed **Start stage** button, or **Play again** for a cleared stage.
@@ -58,9 +91,9 @@ compatibility check. It contributes neither a card nor a required completion to
 the active journey; no progress reset or record deletion is needed.
 
 Touch, keyboard, equivalent, native, synthetic and replay inputs earn the same
-progress. Records retain the modes actually reported by the runtime. Device
-experiments are independently available and cannot gate story progress. All four
-experiments can be entered from a new save without completing a story stage.
+progress. Records retain the modes actually reported by the runtime. The four
+retired device experiments retain their historical completion records without
+gating story progress; their components remain available to custom maps.
 
 The journey records cleared stages, the last entered stage, best elapsed time
 and fewest attempts. The two best statistics are independent and may come from
@@ -238,7 +271,7 @@ Game music and effects stop before microphone acquisition and resume only after
 the complete capture owner closes. Camera, microphone, location and other
 sources follow the same gameplay lifecycle. Device permissions are not sensor
 readiness: unavailable hardware, denied access, calibration, stale data and poor
-quality remain distinguishable. The four labs stay optional; unsupported phone
+quality remain distinguishable. The four device components remain reusable; unsupported phone
 hardware does not become supported through a UI change. Authors can test
 ambient light, manual region seeds and pressure/ballast alternatives in the Web
 editor. These checks do not establish physical sensor behavior.
@@ -354,8 +387,8 @@ bash scripts/node-tool.sh node scripts/generate-campaign-levels.mjs --check
 
 Omit `--check` to regenerate the eight active maps and their manifest entries.
 New stages must remain playable V2 documents, receive a canonical identity, and have an
-actual traversal check. `kind: laboratory` keeps a device experiment outside
-the story unlock chain. Editor round-trip and physical-device acceptance should
+actual traversal check. Official metadata accepts `kind: story` only.
+Editor round-trip and physical-device acceptance should
 be recorded when performed; generation and simulated traversal do not imply them.
 
 ## File format and recovery
@@ -417,7 +450,7 @@ tilt and walks off the caught berth: 734 ticks in five serialized input steps.
 It is bound to the new Sway map hash. The Firstlight and historical Prism clips
 are unchanged; see [run replay identity and validation](SWAYBOUND_RUN_REPLAYS.md).
 
-The wider campaign tests cover the nineteen official maps and archived Garden
+The wider campaign tests cover all eighteen story stages and archived Garden
 Steps compatibility, progress save/recovery, continuous display numbering, and
 widget-driven completion and Next/guide navigation. Dated
 [campaign evidence](evidence/2026-09-08-campaign/README.md) and
@@ -430,4 +463,4 @@ input checks do not claim a fresh editor export or real-phone acceptance.
 
 The current playable sequence is **5-1 Glowworm Cavern → 5-2 Alpine Ascent → 5-3 The Colours Along the Way → 5-4 Beyond the Round Door**, with normal completion unlocks. The round-door stage keeps `round-door-journey`, its existing content hash, checkpoints and results. Only entering the final door after the paintbrush gift completes it; the feast or skipping that scene alone does not. See the [current 5-4 guide](SWAYBOUND_CHAPTER_5_LEVEL_4_GUIDE.md).
 
-**5-3 is now playable**, giving **18 story stages and four labs** after the camera-only tutorial retirement. New journeys complete 5-3 to unlock 5-4. Progress schema 3 retains earlier clears and a dedicated legacy round-door access flag; schema 1/2 Alpine completion or validated round-door resume evidence preserves old access without inventing scenic completion. The two-slot checksum/recovery scheme and round-door content hash are unchanged. See the [scenic implementation](SWAYBOUND_SCENIC_IMPLEMENTATION.md). The [historical 5-3 handoff](SWAYBOUND_CHAPTER_5_LEVEL_3_IMPLEMENTATION.md) remains a record of round-door production before renumbering.
+**5-3 is now playable**, giving **18 story stages**. The four labs were subsequently retired in #114. New journeys complete 5-3 to unlock 5-4. Progress schema 3 retains earlier clears and a dedicated legacy round-door access flag; schema 1/2 Alpine completion or validated round-door resume evidence preserves old access without inventing scenic completion. The two-slot checksum/recovery scheme and round-door content hash are unchanged. See the [scenic implementation](SWAYBOUND_SCENIC_IMPLEMENTATION.md). The [historical 5-3 handoff](SWAYBOUND_CHAPTER_5_LEVEL_3_IMPLEMENTATION.md) remains a record of round-door production before renumbering.

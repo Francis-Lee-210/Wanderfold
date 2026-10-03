@@ -6,7 +6,7 @@ The offline campaign needs neither Node nor a backend. The author reports
 manually checking levels 1-1 through 2-2; other levels need polishing. Current
 campaign numbering skips 2-2, so report the stage title and commit as well.
 
-This package contains the Android and iOS Flutter application. It uses Flutter 3.47.2 / Dart 3.13.2, Flame for presentation, and pure Dart movement/level simulation. **Play official levels** opens the offline journey with eighteen story stages across five chapters, four independent device experiments, guides, completion unlocks and persisted progress. Ordinary maps and bounded Chapter 5 regions use the same editor-exported V2 format; the retired Garden Steps asset remains available for historical compatibility; physical sensor and final whole-product acceptance remain separate. See [campaign operation and modification boundaries](../../docs/SWAYBOUND_CAMPAIGN.md). Debug builds retain **The first fold**, a bundled V1 integration room. **Built-in workshop sample** opens the fixed offline demo bundled as `assets/levels/workshop-trial.v2.json`. To test a map saved in the Web editor, use **Enter workshop playtest** with its QR code, test code or Swaybound link.
+This package contains the Android and iOS Flutter application. It uses Flutter 3.47.2 / Dart 3.13.2, Flame for presentation, and pure Dart movement/level simulation. **Play official levels** opens the offline journey with eighteen story stages across five chapters, guides, completion unlocks and persisted progress. Ordinary maps and bounded Chapter 5 regions use the same editor-exported V2 format; the retired Garden Steps asset remains available for historical compatibility; physical sensor and final whole-product acceptance remain separate. See [campaign operation and modification boundaries](../../docs/SWAYBOUND_CAMPAIGN.md). Debug builds retain **The first fold**, a bundled V1 integration room. **Built-in workshop sample** opens the fixed offline demo bundled as `assets/levels/workshop-trial.v2.json`. To test a map saved in the Web editor, use **Enter workshop playtest** with its QR code, test code or Swaybound link.
 
 The [campaign story CG guide](../../docs/SWAYBOUND_STORY_CG_GUIDE.md) defines six
 landscape comic/picture-book sequences, automatic first playback and unlockable
@@ -161,8 +161,8 @@ current four-stage order. See [official integration verification](../../docs/evi
 
 The fourteen official tutorial stages select `CampusAppearance` at the campaign
 entry point. The existing simulation, collision geometry, animation states and
-mechanism painter drive the comic atlas. Chapter 5, public levels and device
-experiments keep their existing appearance. North Garden uses a clock face with
+mechanism painter drive the comic atlas. Chapter 5 and public levels keep their
+existing appearance. North Garden uses a clock face with
 12 meaning north; it still uses the same compass input and locking thresholds.
 
 The [production sources](../../art/campus-comic/production/README.md) preserve

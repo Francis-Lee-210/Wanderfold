@@ -87,7 +87,7 @@ void main() {
       ),
     );
     final replay = RunReplay.parse(
-      File('assets/replays/prism-crossing-folding-shore.json')
+      File('assets/replays/prism-crossing-folding-cleanup.json')
           .readAsStringSync(),
       level: level,
     );
