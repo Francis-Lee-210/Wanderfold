@@ -1066,3 +1066,32 @@ on the iPhone 16 Pro running iOS 26.6.1 (23G83). Physical audio acceptance remai
 with the owner. Local checkpoints: `936f7a9` (UI/maps/save compatibility),
 `ee6b993` (music and interaction responses), followed by the documentation and
 native-delivery evidence commit. No push, PR or merge occurred.
+
+
+## 19. Fifth owner device-feedback pass — background loudness
+
+1. Keep background music at a comparable perceived level between scenes.
+   Measure all existing scene backgrounds, including First Snow versus
+   Foothills, and apply asset-specific playback gains through both music
+   backends. Preserve each scene's composition, sound effects and interaction
+   responses. Keep volume settings and crossfades consistent with those gains.
+2. Waipoua's Attempt label is flat white, matching its title. Preserve the
+   other scene colors and page-turn cover behavior.
+
+The common digital music target is -46 LUFS at full master volume. First Snow
+receives an additional -2 dB listening trim based on the owner's report;
+physical iPhone listening remains the acceptance check. All 69 runtime WAVs
+remain byte-identical to `957a5d0`. The measurement profile, runtime integration,
+UI capture and exact verification are recorded in
+`docs/evidence/2026-10-04-wanderfold-background-balance/README.md`.
+No push, PR or merge is authorized. Continue local rollback commits and in-place
+iPhone test delivery without clearing saves.
+
+
+The fifth pass passed static analysis, **1,054 Mobile tests with four conditional
+skips**, and full Node checks (375 Web / 11 API / 63 Contracts). The calibration
+check also passed from a clean tracked-file export without FFmpeg. Signed iOS
+Profile and Android Debug builds and both package audits passed; the app was
+installed in place and launched on iPhone 16 Pro, iOS 26.6.1 (23G83). Functional
+checkpoint: `fd83557`, followed by the documentation/evidence checkpoint.
+Physical listening approval remains with the owner.

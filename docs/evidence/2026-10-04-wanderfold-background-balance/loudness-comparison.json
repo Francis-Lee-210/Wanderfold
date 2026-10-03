@@ -1,0 +1,278 @@
+{
+  "baseline": "957a5d0",
+  "measurement": "FFmpeg loudnorm with dual_mono=true; digital gain predictions at master 100%",
+  "preservedWavCount": 69,
+  "physicalListeningVerified": false,
+  "scenes": [
+    {
+      "scene": "5-1/pasture",
+      "asset": "audio/chapter5-pasture.wav",
+      "sourceLUFS": -38.08,
+      "oldGain": 0.25,
+      "newGain": 0.401791,
+      "oldPredictedLUFS": -50.12,
+      "newPredictedLUFS": -46.0
+    },
+    {
+      "scene": "5-1/entrance",
+      "asset": "audio/glowworm-cave-water.wav",
+      "sourceLUFS": -38.4,
+      "oldGain": 0.25,
+      "newGain": 0.416869,
+      "oldPredictedLUFS": -50.44,
+      "newPredictedLUFS": -46.0
+    },
+    {
+      "scene": "5-1/colony",
+      "asset": "audio/chapter5-depths.wav",
+      "sourceLUFS": -39.92,
+      "oldGain": 0.25,
+      "newGain": 0.496592,
+      "oldPredictedLUFS": -51.96,
+      "newPredictedLUFS": -46.0
+    },
+    {
+      "scene": "5-1/ferry",
+      "asset": "audio/chapter5-river.wav",
+      "sourceLUFS": -41.42,
+      "oldGain": 0.25,
+      "newGain": 0.590201,
+      "oldPredictedLUFS": -53.46,
+      "newPredictedLUFS": -46.0
+    },
+    {
+      "scene": "5-2/foothills",
+      "asset": "audio/alpine-rain.wav",
+      "sourceLUFS": -34.08,
+      "oldGain": 0.25,
+      "newGain": 0.253513,
+      "oldPredictedLUFS": -46.12,
+      "newPredictedLUFS": -46.0
+    },
+    {
+      "scene": "5-2/snowline",
+      "asset": "audio/alpine-wind.wav",
+      "sourceLUFS": -34.46,
+      "oldGain": 0.25,
+      "newGain": 0.210378,
+      "oldPredictedLUFS": -46.5,
+      "newPredictedLUFS": -48.0
+    },
+    {
+      "scene": "5-2/camp",
+      "asset": "audio/alpine-refuge.wav",
+      "sourceLUFS": -31.99,
+      "oldGain": 0.25,
+      "newGain": 0.199297,
+      "oldPredictedLUFS": -44.03,
+      "newPredictedLUFS": -46.0
+    },
+    {
+      "scene": "5-2/upper",
+      "asset": "audio/chapter5-storm.wav",
+      "sourceLUFS": -34.69,
+      "oldGain": 0.25,
+      "newGain": 0.271957,
+      "oldPredictedLUFS": -46.73,
+      "newPredictedLUFS": -46.0
+    },
+    {
+      "scene": "5-2/cliff",
+      "asset": "audio/chapter5-cliffs.wav",
+      "sourceLUFS": -34.74,
+      "oldGain": 0.25,
+      "newGain": 0.273527,
+      "oldPredictedLUFS": -46.78,
+      "newPredictedLUFS": -46.0
+    },
+    {
+      "scene": "5-2/summit",
+      "asset": "audio/chapter5-dawn.wav",
+      "sourceLUFS": -31.17,
+      "oldGain": 0.25,
+      "newGain": 0.181343,
+      "oldPredictedLUFS": -43.21,
+      "newPredictedLUFS": -46.0
+    },
+    {
+      "scene": "5-3/forest",
+      "asset": "audio/chapter5-birds.wav",
+      "sourceLUFS": -35.56,
+      "oldGain": 1,
+      "newGain": 0.300608,
+      "oldPredictedLUFS": -35.56,
+      "newPredictedLUFS": -46.0
+    },
+    {
+      "scene": "5-3/dunes",
+      "asset": "audio/scenic-dunes-sea.wav",
+      "sourceLUFS": -40.8,
+      "oldGain": 1,
+      "newGain": 0.549541,
+      "oldPredictedLUFS": -40.8,
+      "newPredictedLUFS": -46.0
+    },
+    {
+      "scene": "5-3/beach",
+      "asset": "audio/scenic-sea.wav",
+      "sourceLUFS": -30.76,
+      "oldGain": 1,
+      "newGain": 0.172982,
+      "oldPredictedLUFS": -30.76,
+      "newPredictedLUFS": -46.0
+    },
+    {
+      "scene": "5-3/geothermal",
+      "asset": "audio/scenic-steam.wav",
+      "sourceLUFS": -37.97,
+      "oldGain": 1,
+      "newGain": 0.396735,
+      "oldPredictedLUFS": -37.97,
+      "newPredictedLUFS": -46.0
+    },
+    {
+      "scene": "5-3/napier",
+      "asset": "audio/scenic-town.wav",
+      "sourceLUFS": -33.63,
+      "oldGain": 1,
+      "newGain": 0.240713,
+      "oldPredictedLUFS": -33.63,
+      "newPredictedLUFS": -46.0
+    },
+    {
+      "scene": "5-3/queenstown",
+      "asset": "audio/scenic-lake.wav",
+      "sourceLUFS": -33.92,
+      "oldGain": 1,
+      "newGain": 0.248886,
+      "oldPredictedLUFS": -33.92,
+      "newPredictedLUFS": -46.0
+    },
+    {
+      "scene": "5-3/milford",
+      "asset": "audio/scenic-fjord.wav",
+      "sourceLUFS": -32.47,
+      "oldGain": 1,
+      "newGain": 0.21062,
+      "oldPredictedLUFS": -32.47,
+      "newPredictedLUFS": -46.0
+    },
+    {
+      "scene": "5-3/tekapo",
+      "asset": "audio/scenic-stars.wav",
+      "sourceLUFS": -34.51,
+      "oldGain": 1,
+      "newGain": 0.266379,
+      "oldPredictedLUFS": -34.51,
+      "newPredictedLUFS": -46.0
+    },
+    {
+      "scene": "5-3/street",
+      "asset": "audio/scenic-city.wav",
+      "sourceLUFS": -36.65,
+      "oldGain": 1,
+      "newGain": 0.3408,
+      "oldPredictedLUFS": -36.65,
+      "newPredictedLUFS": -46.0
+    },
+    {
+      "scene": "5-3/tower",
+      "asset": "audio/scenic-tower.wav",
+      "sourceLUFS": -36.15,
+      "oldGain": 1,
+      "newGain": 0.321736,
+      "oldPredictedLUFS": -36.15,
+      "newPredictedLUFS": -46.0
+    },
+    {
+      "scene": "5-3/orchard",
+      "asset": "audio/chapter5-orchard.wav",
+      "sourceLUFS": -38.1,
+      "oldGain": 1,
+      "newGain": 0.402717,
+      "oldPredictedLUFS": -38.1,
+      "newPredictedLUFS": -46.0
+    },
+    {
+      "scene": "5-4/village",
+      "asset": "audio/round-door-meadow.wav",
+      "sourceLUFS": -27.64,
+      "oldGain": 0.23,
+      "newGain": 0.120781,
+      "oldPredictedLUFS": -40.41,
+      "newPredictedLUFS": -46.0
+    },
+    {
+      "scene": "5-4/threshold",
+      "asset": "audio/chapter5-portal.wav",
+      "sourceLUFS": -39.63,
+      "oldGain": 0.23,
+      "newGain": 0.480286,
+      "oldPredictedLUFS": -52.4,
+      "newPredictedLUFS": -46.0
+    },
+    {
+      "scene": "5-4/ash",
+      "asset": "audio/round-door-ash.wav",
+      "sourceLUFS": -28.71,
+      "oldGain": 0.23,
+      "newGain": 0.136616,
+      "oldPredictedLUFS": -41.48,
+      "newPredictedLUFS": -46.0
+    },
+    {
+      "scene": "5-4/causeway",
+      "asset": "audio/chapter5-lava.wav",
+      "sourceLUFS": -42.6,
+      "oldGain": 0.23,
+      "newGain": 0.676083,
+      "oldPredictedLUFS": -55.37,
+      "newPredictedLUFS": -46.0
+    },
+    {
+      "scene": "5-4/companions",
+      "asset": "audio/chapter5-friends.wav",
+      "sourceLUFS": -42.37,
+      "oldGain": 0.23,
+      "newGain": 0.658415,
+      "oldPredictedLUFS": -55.14,
+      "newPredictedLUFS": -46.0
+    },
+    {
+      "scene": "5-4/return",
+      "asset": "audio/chapter5-homeward.wav",
+      "sourceLUFS": -40.47,
+      "oldGain": 0.23,
+      "newGain": 0.529054,
+      "oldPredictedLUFS": -53.24,
+      "newPredictedLUFS": -46.0
+    },
+    {
+      "scene": "5-4/feast",
+      "asset": "audio/chapter5-orchard.wav",
+      "sourceLUFS": -38.1,
+      "oldGain": 0.23,
+      "newGain": 0.402717,
+      "oldPredictedLUFS": -50.87,
+      "newPredictedLUFS": -46.0
+    },
+    {
+      "scene": "1-4/shared",
+      "asset": "audio/ambient.wav",
+      "sourceLUFS": -29.54,
+      "oldGain": 1,
+      "newGain": 0.150314,
+      "oldPredictedLUFS": -29.54,
+      "newPredictedLUFS": -46.0
+    },
+    {
+      "scene": "5-3/napier-performance",
+      "asset": "audio/scenic-duet.wav",
+      "sourceLUFS": -18.24,
+      "oldGain": 1,
+      "newGain": 0.040926,
+      "oldPredictedLUFS": -18.24,
+      "newPredictedLUFS": -46.0
+    }
+  ]
+}
