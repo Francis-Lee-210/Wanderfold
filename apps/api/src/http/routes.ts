@@ -8,6 +8,7 @@ import { playtestRoutes } from '../playtests/routes.js'
 import { publishingRoutes } from '../publishing/routes.js'
 import { publicPlayRoutes } from '../public-play/routes.js'
 import { accountView } from '../auth/identity.js'
+import { communityRoutes } from '../community/routes.js'
 
 export async function productRoutes(app: FastifyInstance, services: Services) {
   const { config, auth, drafts } = services
@@ -23,7 +24,7 @@ export async function productRoutes(app: FastifyInstance, services: Services) {
     '/sign-up/email', '/sign-in/email', '/sign-out', '/verify-email', '/send-verification-email', '/request-password-reset', '/reset-password',
     '/sign-up/identity', '/sign-in/identity', '/account/username', '/account/email', '/account/password', '/confirm-email',
   ])
-  await app.register(cors, { origin: [config.webOrigin, config.authUrl], credentials: true, methods: ['GET', 'POST', 'PUT', 'PATCH', 'OPTIONS'], allowedHeaders: ['Content-Type', 'X-Swaybound-Account', 'Authorization'] })
+  await app.register(cors, { origin: [config.webOrigin, config.authUrl], credentials: true, methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'], allowedHeaders: ['Content-Type', 'X-Swaybound-Account', 'Authorization'] })
   app.addHook('onRequest', async (request, reply) => {
     reply.headers({ 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer' })
     if (request.headers.host !== new URL(config.authUrl).host) throw new ApiError(403, 'HOST_NOT_ALLOWED', 'Use the configured API host')
@@ -114,4 +115,5 @@ export async function productRoutes(app: FastifyInstance, services: Services) {
   await playtestRoutes(app, services, user)
   await publishingRoutes(app, services, user)
   await publicPlayRoutes(app, services, user)
+  await communityRoutes(app, services, user)
 }

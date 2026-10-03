@@ -45,6 +45,11 @@ model User {
 
   @@unique([email])
   @@map("user")
+  forumPosts ForumPost[]
+  forumComments ForumComment[]
+  mapVotes MapVote[]
+  playerMapReviews PlayerMapReview[]
+  communityContentReports CommunityContentReport[]
 }
 
 // One pending, single-use email replacement per stable account identity.
@@ -251,6 +256,9 @@ model Publication {
   @@unique([id, draftId])
   @@index([authorId, createdAt, id])
   @@map("publication")
+  forumPosts ForumPost[]
+  mapVotes MapVote[]
+  playerReviews PlayerMapReview[]
 }
 
 model PublicationVersion {
@@ -279,6 +287,8 @@ model PublicationVersion {
   @@unique([publicationId, requestId])
   @@index([status, createdAt, id])
   @@map("publication_version")
+  playerReviews PlayerMapReview[]
+  forumPosts ForumPost[]
 }
 
 model PublicationPlayGrant {
@@ -338,6 +348,148 @@ model CommunityReport {
   @@unique([reporterId, versionId])
   @@index([status, createdAt, id])
   @@map("community_report")
+}
+
+model ForumPost {
+  id                  String                     @id @default(uuid()) @db.Uuid
+  authorUserId        String                     @map("author_user_id")
+  author              User                       @relation(fields: [authorUserId], references: [id], onDelete: Restrict)
+  title               String                     @db.VarChar(120)
+  body                String                     @db.VarChar(10000)
+  linkedPublicationId String?                    @map("linked_publication_id") @db.Uuid
+  linkedVersionId     String?                    @map("linked_version_id") @db.Uuid
+  linkedPublication   Publication?               @relation(fields: [linkedPublicationId], references: [id], onDelete: Restrict)
+  linkedVersion       PublicationVersion?        @relation(fields: [linkedVersionId, linkedPublicationId], references: [id, publicationId], onDelete: Restrict)
+  requestId           String                     @map("request_id") @db.Uuid
+  requestHash         String                     @map("request_hash") @db.Char(64)
+  revision            Int                        @default(1)
+  nextFloorNumber     Int                        @default(1) @map("next_floor_number")
+  createdAt           DateTime                   @default(now()) @map("created_at")
+  updatedAt           DateTime                   @updatedAt @map("updated_at")
+  deletedAt           DateTime?                  @map("deleted_at")
+  hiddenAt            DateTime?                  @map("hidden_at")
+  comments            ForumComment[]
+  reports             CommunityContentReport[]
+  events              CommunityModerationEvent[]
+
+  @@unique([authorUserId, requestId])
+  @@index([deletedAt, hiddenAt, createdAt, id])
+  @@map("forum_post")
+}
+
+model ForumComment {
+  id               String                     @id @default(uuid()) @db.Uuid
+  postId           String                     @map("post_id") @db.Uuid
+  post             ForumPost                  @relation(fields: [postId], references: [id], onDelete: Cascade)
+  authorUserId     String?                    @map("author_user_id")
+  author           User?                      @relation(fields: [authorUserId], references: [id], onDelete: SetNull)
+  floorNumber      Int                        @map("floor_number")
+  replyToCommentId String?                    @map("reply_to_comment_id") @db.Uuid
+  replyTo          ForumComment?              @relation("ForumReply", fields: [replyToCommentId, postId], references: [id, postId], onDelete: Restrict)
+  replies          ForumComment[]             @relation("ForumReply")
+  body             String                     @db.VarChar(3000)
+  requestId        String                     @map("request_id") @db.Uuid
+  requestHash      String                     @map("request_hash") @db.Char(64)
+  revision         Int                        @default(1)
+  createdAt        DateTime                   @default(now()) @map("created_at")
+  updatedAt        DateTime                   @updatedAt @map("updated_at")
+  deletedAt        DateTime?                  @map("deleted_at")
+  hiddenAt         DateTime?                  @map("hidden_at")
+  reports          CommunityContentReport[]
+  events           CommunityModerationEvent[]
+
+  @@unique([postId, floorNumber])
+  @@unique([id, postId])
+  @@unique([authorUserId, postId, requestId])
+  @@index([postId, floorNumber])
+  @@map("forum_comment")
+}
+
+model MapVote {
+  publicationId String      @map("publication_id") @db.Uuid
+  publication   Publication @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+  voterUserId   String      @map("voter_user_id")
+  voter         User        @relation(fields: [voterUserId], references: [id], onDelete: Cascade)
+  createdAt     DateTime    @default(now()) @map("created_at")
+
+  @@id([publicationId, voterUserId])
+  @@index([publicationId, createdAt])
+  @@map("map_vote")
+}
+
+model PlayerMapReview {
+  id             String                     @id @default(uuid()) @db.Uuid
+  publicationId  String                     @map("publication_id") @db.Uuid
+  versionId      String                     @map("version_id") @db.Uuid
+  publication    Publication                @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+  version        PublicationVersion         @relation(fields: [versionId, publicationId], references: [id, publicationId], onDelete: Cascade)
+  reviewerUserId String?                    @map("reviewer_user_id")
+  reviewer       User?                      @relation(fields: [reviewerUserId], references: [id], onDelete: SetNull)
+  rating         Int
+  body           String                     @db.VarChar(2000)
+  revision       Int                        @default(1)
+  createdAt      DateTime                   @default(now()) @map("created_at")
+  updatedAt      DateTime                   @updatedAt @map("updated_at")
+  deletedAt      DateTime?                  @map("deleted_at")
+  hiddenAt       DateTime?                  @map("hidden_at")
+  reports        CommunityContentReport[]
+  events         CommunityModerationEvent[]
+
+  @@unique([versionId, reviewerUserId])
+  @@index([versionId, deletedAt, hiddenAt, createdAt, id])
+  @@map("player_map_review")
+}
+
+model CommunityContentReport {
+  id             String           @id @default(uuid()) @db.Uuid
+  reporterUserId String           @map("reporter_user_id")
+  reporter       User             @relation(fields: [reporterUserId], references: [id], onDelete: Cascade)
+  postId         String?          @map("post_id") @db.Uuid
+  post           ForumPost?       @relation(fields: [postId], references: [id], onDelete: Cascade)
+  commentId      String?          @map("comment_id") @db.Uuid
+  comment        ForumComment?    @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  playerReviewId String?          @map("player_review_id") @db.Uuid
+  playerReview   PlayerMapReview? @relation(fields: [playerReviewId], references: [id], onDelete: Cascade)
+  reason         String           @db.VarChar(40)
+  details        String           @db.VarChar(1000)
+  status         String           @default("open") @db.VarChar(20)
+  createdAt      DateTime         @default(now()) @map("created_at")
+  resolvedAt     DateTime?        @map("resolved_at")
+  resolverUserId String?          @map("resolver_user_id")
+  resolution     String?          @db.VarChar(1000)
+
+  @@index([status, createdAt, id])
+  @@map("community_content_report")
+}
+
+model CommunityModerationEvent {
+  id             String           @id @default(uuid()) @db.Uuid
+  actorUserId    String           @map("actor_user_id")
+  postId         String?          @map("post_id") @db.Uuid
+  post           ForumPost?       @relation(fields: [postId], references: [id], onDelete: Cascade)
+  commentId      String?          @map("comment_id") @db.Uuid
+  comment        ForumComment?    @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  playerReviewId String?          @map("player_review_id") @db.Uuid
+  playerReview   PlayerMapReview? @relation(fields: [playerReviewId], references: [id], onDelete: Cascade)
+  action         String           @db.VarChar(20)
+  reason         String           @db.VarChar(1000)
+  createdAt      DateTime         @default(now()) @map("created_at")
+
+  @@index([postId, createdAt])
+  @@index([commentId, createdAt])
+  @@index([playerReviewId, createdAt])
+  @@map("community_moderation_event")
+}
+
+model CommunityRankingSnapshot {
+  id String @id @default(uuid()) @db.Uuid
+  sort String @db.VarChar(10)
+  items Json
+  createdAt DateTime @default(now()) @map("created_at")
+  expiresAt DateTime @map("expires_at")
+
+  @@index([expiresAt])
+  @@map("community_ranking_snapshot")
 }
 
 // Named checkpoints may contain incomplete but structurally valid V2 drafts.
