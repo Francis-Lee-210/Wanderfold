@@ -30,6 +30,10 @@ jobs:
     # A job's timeout is chosen before path detection: all PRs get 10 minutes,
     # including configuration PRs; main and intentional manual runs get 15.
     timeout-minutes: ${{ github.event_name == 'pull_request' && 10 || 15 }}
+    # Keep jsdom suites from competing across every core on the persistent Mac.
+    # Vitest reads this for both lightweight and full npm checks.
+    env:
+      VITEST_MAX_WORKERS: '2'
 
     steps:
       - name: Check out repository
