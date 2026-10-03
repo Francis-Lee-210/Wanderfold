@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:responsive": "node scripts/responsive-browser-check.mjs",
+    "test:community-browser": "node scripts/community-browser-check.mjs",
     "test:authorization": "node scripts/authorization-browser-check.mjs",
     "test:project-navigation": "node scripts/project-navigation-browser-check.mjs",
     "test:watch": "vitest",

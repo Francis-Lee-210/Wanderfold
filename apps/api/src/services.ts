@@ -8,11 +8,12 @@ import { PlaytestStore } from './playtests/store.js'
 import { PlaytestThrottle } from './playtests/throttle.js'
 import { PublishingStore } from './publishing/store.js'
 import { PublicPlayStore } from './public-play/store.js'
+import { CommunityStore } from './community/store.js'
 
 export function createServices(config: AppConfig, options: { clock?: () => Date } = {}) {
   const database = createDatabase(config.databaseUrl)
   const mail = new MailCapture(config.mailDirectory, [config.authUrl, config.webOrigin])
-  return { config, database, mail, auth: createAuth(config, database, mail), drafts: new DraftStore(database), versions: new SavedVersionStore(database), playtests: new PlaytestStore(database, { pinSecret: config.pinSecret, clock: options.clock }), playtestThrottle: new PlaytestThrottle(database, config.pinSecret, options.clock), publishing: new PublishingStore(database, config.adminUserIds, options.clock), publicPlays: new PublicPlayStore(database, options.clock) }
+  return { config, database, mail, auth: createAuth(config, database, mail), drafts: new DraftStore(database), versions: new SavedVersionStore(database), playtests: new PlaytestStore(database, { pinSecret: config.pinSecret, clock: options.clock }), playtestThrottle: new PlaytestThrottle(database, config.pinSecret, options.clock), publishing: new PublishingStore(database, config.adminUserIds, options.clock), publicPlays: new PublicPlayStore(database, options.clock), community: new CommunityStore(database, config.adminUserIds, options.clock) }
 }
 
 export type Services = ReturnType<typeof createServices>

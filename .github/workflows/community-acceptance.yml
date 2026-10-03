@@ -1,0 +1,73 @@
+name: Community acceptance
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/community-acceptance.yml'
+      - 'apps/api/prisma/schema.prisma'
+      - 'apps/api/prisma/migrations/**'
+      - 'apps/api/src/app.ts'
+      - 'apps/api/src/community/**'
+      - 'apps/api/src/http/routes.ts'
+      - 'apps/api/src/services.ts'
+      - 'apps/web/src/community/**'
+      - 'apps/web/scripts/community-browser-check.mjs'
+      - 'docs/evidence/2026-09-08-editor/authored-map.v2.json'
+      - 'package.json'
+      - 'package-lock.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  community-acceptance:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: swaybound_test
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d swaybound_test"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+    env:
+      TEST_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/swaybound_test
+      BETTER_AUTH_SECRET: fictional-ci-only-auth-key-for-community-acceptance-734
+      PLAYTEST_PIN_HMAC_SECRET: fictional-ci-only-separate-pin-key-for-community-acceptance-734
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Use the pinned npm version
+        run: npm install --global npm@11.19.0
+      - name: Install npm dependencies
+        run: npm ci
+      - name: Build the API and generated contracts
+        run: npm run build --workspace @journalocracy/api
+      - name: Apply migrations to the dedicated test database
+        run: npm run db:migrate:test --workspace @journalocracy/api
+      - name: Install Chromium and WebKit
+        run: npx playwright install --with-deps chromium webkit
+      - name: Run authenticated community journeys against PostgreSQL
+        run: npm run test:community-browser --workspace @journalocracy/web
+      - name: Upload browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: issue-106-community-browser-evidence
+          path: docs/evidence/2026-10-03-issue106/
+          if-no-files-found: ignore
