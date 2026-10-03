@@ -77,5 +77,16 @@
       "exitCode": 0,
       "seconds": 33.6
     }
-  ]
+  ],
+  "communitySynchronizationFollowup": {
+    "baseSource": "d7c0277",
+    "exitCode": 0,
+    "seconds": 91.5,
+    "pageErrors": 0,
+    "browsers": [
+      "Chromium",
+      "WebKit"
+    ],
+    "waitsForAccountBoundFinalRead": true
+  }
 }

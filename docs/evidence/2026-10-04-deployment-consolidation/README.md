@@ -199,6 +199,29 @@ working harness hash; this follow-up commits that harness. They are observations
 not a numeric performance-budget or device acceptance claim. The temporary
 historical worktree and its independent dependencies are removed after use.
 
+## Community account-switch synchronization follow-up
+
+Community acceptance on `d7c0277` reached its business assertions but twice failed
+its final zero-pageerror assertion on two WebKit private-post reads. The prior
+`6a21c3a` hosted run and local runs passed. The inherited #108 investigation had
+already observed similar errors around hard navigation; the exact WebKit
+cancellation mechanism for these private-post reads remains an inference.
+
+The harness previously awaited `/me` headers and then `networkidle`. That does not
+explicitly establish that React has remounted the new account's page and finished
+its chained reads. Account switching now waits for the actual final comments or
+map-picker response carrying the new account's `X-Swaybound-Account`, including
+response completion, before another cookie change or document navigation. Old
+reads settle before cookie replacement. Error diagnostics also include the page
+path; the zero-error assertion, real HTTP, CORS/auth protections and rate limits
+remain unchanged. This is a test synchronization change, not a production-policy
+exception.
+
+The full Chromium/WebKit community journey passed locally again with zero
+pageerrors (91.5 seconds, including the normal 61-second inter-browser auth
+window). The changed script passed ESLint and whitespace checks. Hosted validation
+must verify this follow-up; earlier successful heads do not establish it.
+
 ## Repository hygiene
 
 The changed Markdown links and exact PR template headings/checklist were checked.
