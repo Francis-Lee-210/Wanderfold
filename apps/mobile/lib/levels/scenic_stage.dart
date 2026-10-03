@@ -49,7 +49,7 @@ class ScenicSection {
     if (zone == 'napier') 'napier-performance',
     if (zone == 'queenstown') 'lookout-queenstown',
     if (zone == 'beach') ...{'view-open-sea', 'carry-surf', 'surf-waves'},
-    if (zone == 'orchard') ...{'orchard-visitors', 'orchard-terrain-props-v1'},
+    if (zone == 'orchard') 'orchard-terrain-props-v1',
     if (travel != 'walk') 'ride-$travel',
   };
 }

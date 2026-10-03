@@ -39,6 +39,6 @@ This document defines the community forum, player feedback and map rankings adde
 
 ## Routes
 
-The Web Community adds `/community/forum`, `/community/forum/new`, `/community/forum/posts/:id`, `/community/forum/posts/:id/edit`, and `/community/rankings?sort=votes|rating`. Existing public map details include feedback for the displayed fixed version. Administrators review content reports at `/community/moderation/content`.
+The Web Community adds `/community/forum`, `/community/forum/new`, `/community/forum/posts/:id`, `/community/forum/posts/:id/edit`, and `/community/rankings?sort=votes|rating`. Existing public map details include feedback for the displayed fixed version. Administrators review content reports at `/community/moderation/content`. These paths are registered in the shared React Router route table; internal links navigate in place, while ranking order and floor references stay in the URL and browser history.
 
 New HTTP routes live under `/api/v1/community` and use the existing Fastify authentication, validation, error and throttle conventions. All writable ownership is derived from the session on the server.

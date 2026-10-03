@@ -23,13 +23,16 @@
     "pretest:responsive": "npm run build --workspace @journalocracy/contracts",
     "pretest:project-navigation": "npm run build --workspace @journalocracy/contracts",
     "prebuild": "npm run build --workspace @journalocracy/contracts && npm run build:desktop-playtest",
-    "pretest:watch": "npm run build --workspace @journalocracy/contracts"
+    "pretest:watch": "npm run build --workspace @journalocracy/contracts",
+    "test:routing": "node scripts/router-browser-check.mjs",
+    "pretest:routing": "npm run build --workspace @journalocracy/contracts"
   },
   "dependencies": {
     "@journalocracy/contracts": "^0.0.0",
     "qrcode": "1.5.4",
     "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "react-dom": "^19.2.8",
+    "react-router": "8.4.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

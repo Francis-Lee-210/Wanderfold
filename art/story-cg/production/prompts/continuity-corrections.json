@@ -1,0 +1,34 @@
+[
+  {
+    "id": "cg03-page01-v2",
+    "referenced_image_paths": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/story-cg/production/masters/cg03/cg03-page01-v1.png"
+    ],
+    "transparent_background": false,
+    "prompt": "Use case: precise-object-edit. Edit target: the supplied approved Swaybound image. Correct only the palette wells. The middle foreground palette currently has TWO ROWS OF FIVE wells. Replace its tray with TWO ROWS OF SIX distinct round wells (twelve total), widening the case slightly if required, within the same supporting hands. First top-left well cyan, the other eleven empty. The tiny left palette must be twelve empty wells. The already-correct right large twelve-well palette stays unchanged. STRICT invariants: preserve all other pixels/composition, characters, original comic or gouache texture, lighting, scenery, camera angle, full original wide landscape aspect, background, printed text and poses. No redesign, extra inset, labels, header or watermark. Produce the full finished illustration at the same aspect ratio."
+  },
+  {
+    "id": "cg04-page01-v2",
+    "referenced_image_paths": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/story-cg/production/masters/cg04/cg04-page01-v1.png"
+    ],
+    "transparent_background": false,
+    "prompt": "Use case: precise-object-edit. Edit target: the supplied approved Swaybound image. Correct only the palette wells. The middle foreground palette currently has TWO ROWS OF FIVE wells. Replace its tray with TWO ROWS OF SIX distinct round wells (twelve total), widening the case slightly if required, within the same supporting hands. First top-left cyan, second top-row EMPTY with snowflake approaching it, other wells empty. The tiny left palette must have twelve wells with cyan only in first. The already-correct right large twelve-well palette with cyan and white stays unchanged. STRICT invariants: preserve all other pixels/composition, characters, original comic or gouache texture, lighting, scenery, camera angle, full original wide landscape aspect, background, printed text and poses. No redesign, extra inset, labels, header or watermark. Produce the full finished illustration at the same aspect ratio."
+  },
+  {
+    "id": "cg03-light-v2",
+    "referenced_image_paths": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/story-cg/concepts/2026-10-03/phone/images/s04-cyan-02-light-phone-v1.png"
+    ],
+    "transparent_background": false,
+    "prompt": "Use case: precise-object-edit. Edit target: the supplied approved Swaybound image. Correct only the palette tray held in the traveller's hands. It currently has TWO ROWS OF FIVE wells. It must have TWO ROWS OF SIX distinct round wells, twelve total. Re-space the wells/widen the supported case subtly if needed. Only the first top-left well contains cyan and receives the glowing light; all other eleven wells stay empty ivory. Preserve natural hands supporting the palette. STRICT invariants: preserve all other pixels/composition, characters, original comic or gouache texture, lighting, scenery, camera angle, full original wide landscape aspect, background, printed text and poses. No redesign, extra inset, labels, header or watermark. Produce the full finished illustration at the same aspect ratio."
+  },
+  {
+    "id": "cg06-blank-v2",
+    "referenced_image_paths": [
+      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/story-cg/concepts/2026-10-03/phone/images/s06-02-blank-phone-v1.png"
+    ],
+    "transparent_background": false,
+    "prompt": "Use case: precise-object-edit. Edit target: the supplied approved Swaybound image. Correct only the protagonist's right hand and the brush position: the student is discovering the two blank final pages and the magical objects, not painting yet. Lay the same slender teal-handled copper-ferrule brush on the desk immediately beside the full palette, entirely visible, naturally resting horizontally. Their now-empty right hand rests on the lower-right blank paper edge, relaxed fingers, correct anatomy. Both left and right book pages remain completely blank. Keep the fully coloured 2-by-6 palette unchanged. STRICT invariants: preserve all other pixels/composition, characters, original comic or gouache texture, lighting, scenery, camera angle, full original wide landscape aspect, background, printed text and poses. No redesign, extra inset, labels, header or watermark. Produce the full finished illustration at the same aspect ratio."
+  }
+]

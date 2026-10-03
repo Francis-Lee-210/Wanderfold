@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 1,
+  "selection": "2026-10-03-production-direction",
+  "sourceCommit": "a49b8d2a9fb37037b7e9aa5de61d008a2a3d1475",
+  "generator": "Built-in image_gen",
+  "colour": "Original generated PNG channels; no re-encoding or colour conversion",
+  "exports": [
+    {
+      "source": "art/story-cg/production/masters/cg01/cg01-page01-v1.png",
+      "file": "apps/mobile/assets/art/story-cg/cg01/page01.png",
+      "sha256": "a4ce278da316c93f89742e632ff5ca6e3ad72c637ab656b4abd1f02d09e75f9c",
+      "width": 1915,
+      "height": 821,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/concepts/2026-10-03/phone/images/s01-01-campus-phone-v1.png",
+      "file": "apps/mobile/assets/art/story-cg/cg01/s01-01-campus.png",
+      "sha256": "9bbc485873c29aad2f3b4e22b8250e3b0a4a376570e88aa712d5bad251952d6a",
+      "width": 1915,
+      "height": 821,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/concepts/2026-10-03/phone/images/s01-02-coffee-phone-v1.png",
+      "file": "apps/mobile/assets/art/story-cg/cg01/s01-02-coffee.png",
+      "sha256": "138adbdef271564fd6175cb414b94e879510b88d4c947f89556ee6e837feb9f4",
+      "width": 1916,
+      "height": 821,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/production/masters/cg01/cg01-lecture-v1.png",
+      "file": "apps/mobile/assets/art/story-cg/cg01/s01-03-lecture.png",
+      "sha256": "2aaf6992145b7eec4137365b201da139b8235a62ee3e5701f2e611e91cd7e411",
+      "width": 1915,
+      "height": 821,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/production/masters/cg01/cg01-page02-v1.png",
+      "file": "apps/mobile/assets/art/story-cg/cg01/page02.png",
+      "sha256": "e439c0301ab10941c801c6c7e3b431c34db13b5e6e1e4417ef51e16aff7b6a4b",
+      "width": 1916,
+      "height": 821,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/concepts/2026-10-03/phone/images/s01-04-homework-phone-v1.png",
+      "file": "apps/mobile/assets/art/story-cg/cg01/s01-04-homework.png",
+      "sha256": "9e70b6974ca1d42ea77f3fdc2a7e8be28a56a1795548e38b18e25f7ac0f9be41",
+      "width": 1916,
+      "height": 821,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/concepts/2026-10-03/phone/images/s01-05-yawn-phone-v2.png",
+      "file": "apps/mobile/assets/art/story-cg/cg01/s01-05-yawn.png",
+      "sha256": "b6ed6c1f7c867bdde21c6d31967d8d357f234cca4c817aaa48a45f3dc2ba3f54",
+      "width": 1916,
+      "height": 821,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/concepts/2026-10-03/phone/images/s01-06-moon-phone-v1.png",
+      "file": "apps/mobile/assets/art/story-cg/cg01/s01-06-moon.png",
+      "sha256": "f68903b7b5cb3763be8b5a10a7dba34cafef902c68996ec489bf46c7e9e12964",
+      "width": 1916,
+      "height": 821,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/production/masters/cg02/cg02-page01-v1.png",
+      "file": "apps/mobile/assets/art/story-cg/cg02/page01.png",
+      "sha256": "7db86b30caae6648ae51546f8cee0c515872d3559e39911db3b8ef3fba70e1a7",
+      "width": 1847,
+      "height": 851,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/concepts/2026-10-03/phone/images/s02-01-bookshop-phone-v1.png",
+      "file": "apps/mobile/assets/art/story-cg/cg02/s02-01-bookshop.png",
+      "sha256": "fa0c0f514984d58e71df35fd4f5a1c3830fec81b03ad59ede6d4d3275cb60e1a",
+      "width": 1916,
+      "height": 821,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/concepts/2026-10-03/phone/images/s02-02-owner-phone-v1.png",
+      "file": "apps/mobile/assets/art/story-cg/cg02/s02-02-owner.png",
+      "sha256": "fdc385e090d7b1efdad050d0b722949521411b521da2d9880866b5aeacd8517d",
+      "width": 1916,
+      "height": 821,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/concepts/2026-10-03/phone/images/s02-03-cover-phone-v1.png",
+      "file": "apps/mobile/assets/art/story-cg/cg02/s02-03-cover.png",
+      "sha256": "87dad851877f03129cfa7ec3cd76dde58ff1d07f241a0c4bc36857981dff6b29",
+      "width": 1916,
+      "height": 821,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/concepts/2026-10-03/phone/images/s02-04-empty-palette-phone-v1.png",
+      "file": "apps/mobile/assets/art/story-cg/cg02/s02-04-empty-palette.png",
+      "sha256": "623d41ff42026608f33320aad4128b259fdfcd00e34b454e425e5a1b8cf223e6",
+      "width": 1915,
+      "height": 821,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/production/masters/cg02/cg02-page02-v1.png",
+      "file": "apps/mobile/assets/art/story-cg/cg02/page02.png",
+      "sha256": "ecb397617ae260cde3c91009d6f7a32398dcb20a88b535391cddb9b4aabc2a05",
+      "width": 1847,
+      "height": 851,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/concepts/2026-10-03/phone/images/s03-01-tired-student-phone-v1.png",
+      "file": "apps/mobile/assets/art/story-cg/cg02/s03-01-tired-student.png",
+      "sha256": "4c3fd5e48befd3482383ad8dcc91666677a8bf77dfdb43ae7a8dbe86d0039aa9",
+      "width": 1916,
+      "height": 821,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/concepts/2026-10-03/phone/images/s03-02-book-opens-phone-v4-reader-orientation.png",
+      "file": "apps/mobile/assets/art/story-cg/cg02/s03-02-book-opens.png",
+      "sha256": "5065ddcef141cf4f9b349a863cd3963fd278c332fc64b83a90e0f64030efd1a0",
+      "width": 1915,
+      "height": 821,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/concepts/2026-10-03/phone/images/s03-03-paint-transition-phone-v2.png",
+      "file": "apps/mobile/assets/art/story-cg/cg02/s03-03-paint-transition.png",
+      "sha256": "5e6259024669144333a8ccfe681fb78e131a3675abc2fd3908b719a63f20e846",
+      "width": 1915,
+      "height": 821,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/concepts/2026-10-03/phone/images/s03-04-arrival-phone-v1.png",
+      "file": "apps/mobile/assets/art/story-cg/cg02/s03-04-arrival.png",
+      "sha256": "6b663df1600a8683ac4e7158975516a43e91b5aa270aca145663c221e06c85f7",
+      "width": 1915,
+      "height": 821,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/production/masters/cg03/cg03-page01-v2.png",
+      "file": "apps/mobile/assets/art/story-cg/cg03/page01.png",
+      "sha256": "c3f83a956a28f3bb14ecde76e5e0cefe4d84b2c64fd09205cc057dc1f07fc8f3",
+      "width": 1847,
+      "height": 851,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/concepts/2026-10-03/phone/images/s04-cyan-01-shore-phone-v1.png",
+      "file": "apps/mobile/assets/art/story-cg/cg03/s04-cyan-01-shore.png",
+      "sha256": "c8f906356bbf88b4405b01a83696e31751f3d62617dff68233198effad469abf",
+      "width": 1916,
+      "height": 821,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/production/masters/cg03/cg03-light-v3.png",
+      "file": "apps/mobile/assets/art/story-cg/cg03/s04-cyan-02-light.png",
+      "sha256": "0df2f2d3a2d27b1a64c2e23cceeb089045ae85762cd1491fb31a5114a253a604",
+      "width": 1915,
+      "height": 821,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/concepts/2026-10-03/phone/images/s04-cyan-03-pigment-phone-v2.png",
+      "file": "apps/mobile/assets/art/story-cg/cg03/s04-cyan-03-pigment.png",
+      "sha256": "4ebb8457158b98f4f95ce55d42fd2d9a33549d3f58b478fd0fc9f5b80953b2cb",
+      "width": 1915,
+      "height": 821,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/production/masters/cg04/cg04-page01-v2.png",
+      "file": "apps/mobile/assets/art/story-cg/cg04/page01.png",
+      "sha256": "059aac6d4997097e39ef9c69854e6db8da93edd0b061a939cdf23244b710a155",
+      "width": 1847,
+      "height": 851,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/concepts/2026-10-03/phone/images/s04-white-01-summit-phone-v1.png",
+      "file": "apps/mobile/assets/art/story-cg/cg04/s04-white-01-summit.png",
+      "sha256": "52062499eb47dd13445e2c9fc6bec22aaf7e7432375864386da732d635d45754",
+      "width": 1915,
+      "height": 821,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/production/masters/cg04/cg04-snowflake-v3.png",
+      "file": "apps/mobile/assets/art/story-cg/cg04/s04-white-02-snowflake.png",
+      "sha256": "399db34b5038081aba3df106334cefbd2020522c4d33c7153c00770cb5446e40",
+      "width": 1916,
+      "height": 821,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/concepts/2026-10-03/phone/images/s04-white-03-pigment-phone-v2.png",
+      "file": "apps/mobile/assets/art/story-cg/cg04/s04-white-03-pigment.png",
+      "sha256": "e8f0a6283dd79a941b2819fcf06b3cddc76eb26d0f4cda9ef965bcce1c558ae3",
+      "width": 1915,
+      "height": 821,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/production/masters/cg05/cg05-page01-v1.png",
+      "file": "apps/mobile/assets/art/story-cg/cg05/page01.png",
+      "sha256": "931d4b66a3e8f77d19533b2148343140d9b5c5603c7efa620ed0590b63bef8a7",
+      "width": 1846,
+      "height": 852,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/concepts/2026-10-03/phone/images/s05-01-tower-phone-v1.png",
+      "file": "apps/mobile/assets/art/story-cg/cg05/s05-01-tower.png",
+      "sha256": "9c3815deb1ce4bba5a3957a5e1bf4414d983ff75157d20653644531b3026c958",
+      "width": 1915,
+      "height": 821,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/concepts/2026-10-03/phone/images/s05-02-full-palette-phone-v1.png",
+      "file": "apps/mobile/assets/art/story-cg/cg05/s05-02-full-palette.png",
+      "sha256": "438247fea922b6af1f3cf03a914180ffc19ab6f2c28119cc2f8652a801c8767c",
+      "width": 1916,
+      "height": 821,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/concepts/2026-10-03/phone/images/s05-03-memory-phone-v1.png",
+      "file": "apps/mobile/assets/art/story-cg/cg05/s05-03-memory.png",
+      "sha256": "2f6cba4e0eb730c95a12b96764997d5982f27db6d01c036b4777122f855d9349",
+      "width": 1916,
+      "height": 821,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/concepts/2026-10-03/phone/images/s05-04-orchard-phone-v1.png",
+      "file": "apps/mobile/assets/art/story-cg/cg05/s05-04-orchard.png",
+      "sha256": "41d368c82c115e71013ce73eeeb4a0ab820770cd1e10885fe7d464083706e3b2",
+      "width": 1915,
+      "height": 821,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/production/masters/cg06/cg06-page01-v1.png",
+      "file": "apps/mobile/assets/art/story-cg/cg06/page01.png",
+      "sha256": "632af43289085df4aa8b99d97b4dc9ac3cd1c1101bfeb6062d9b47a50315f4b4",
+      "width": 1847,
+      "height": 851,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/concepts/2026-10-03/phone/images/s06-01-wake-phone-v1.png",
+      "file": "apps/mobile/assets/art/story-cg/cg06/s06-01-wake.png",
+      "sha256": "799a50869d964784451e0b7c86ed82d2ad8d9df64059a4bec836ed4f5ac98eed",
+      "width": 1916,
+      "height": 821,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/production/masters/cg06/cg06-blank-v2.png",
+      "file": "apps/mobile/assets/art/story-cg/cg06/s06-02-blank.png",
+      "sha256": "255fd75f94d23d2d74a64fc52526cc12f86866b39fb7955618a43ccda5a2720c",
+      "width": 1915,
+      "height": 821,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/concepts/2026-10-03/phone/images/s06-03-first-strokes-phone-v1.png",
+      "file": "apps/mobile/assets/art/story-cg/cg06/s06-03-first-strokes.png",
+      "sha256": "f5a70c5ef445efd7d769f9766ae5e260cbf16dc516c685eb27874b9f6e7b1974",
+      "width": 1916,
+      "height": 821,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/concepts/2026-10-03/phone/images/s06-04-painting-phone-v1.png",
+      "file": "apps/mobile/assets/art/story-cg/cg06/s06-04-painting.png",
+      "sha256": "d4545f0613e2684cc000f0b5c4f598b7460cd0e679e0f7b22faff7b46c4ed69d",
+      "width": 1916,
+      "height": 821,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/concepts/2026-10-03/phone/images/s06-05-stretch-phone-v1.png",
+      "file": "apps/mobile/assets/art/story-cg/cg06/s06-05-stretch.png",
+      "sha256": "289f0eba734da8b162f704c0e55e3ca13fe89a4c3395a48e74649d556a811bbd",
+      "width": 1916,
+      "height": 821,
+      "operation": "byte-identical copy"
+    },
+    {
+      "source": "art/story-cg/concepts/2026-10-03/phone/images/s06-06-final-phone-v1.png",
+      "file": "apps/mobile/assets/art/story-cg/cg06/s06-06-final.png",
+      "sha256": "e7fb9fc8cfd8e320284ed7c2aaad13e04afa1925644aa191b9c0279344bae38e",
+      "width": 1916,
+      "height": 821,
+      "operation": "byte-identical copy"
+    }
+  ]
+}

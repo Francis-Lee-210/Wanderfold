@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/gouache_assets.dart';
+import 'package:journalocracy_mobile/gameplay/easter_eggs/cameo.dart';
 import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
 import 'package:journalocracy_mobile/gameplay/scenic/scenic_controller.dart';
 import 'package:journalocracy_mobile/gameplay/scenic/scenic_run.dart';
@@ -21,7 +22,7 @@ class _AuthorMotion extends MotionProbe {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  test('normal eleven-scene controller journey reaches the solitary orchard exactly once', () async {
+  test('normal eleven-scene controller journey reaches the cameo orchard exactly once', () async {
     final stage = await ScenicStage.load((p) => File(p).readAsString());
     var completions = 0, frames = 0;
     final visited = <String>{};
@@ -38,6 +39,8 @@ void main() {
           root: 'assets/art/scenic',
           assetIds: section.artIds,
           maxDecodeWidth: 1024,
+          extraRoot: section.zone == 'orchard' ? cameoArtRoot : null,
+          extraAssetIds: cameoCharacterAssets,
         );
         decode[section.zone] = watch.elapsedMilliseconds;
         bytes[section.zone] = result.images.values.fold(
@@ -101,7 +104,7 @@ void main() {
           '${c.run.section.zone} at ${c.run.x}, ${c.cover}, ${c.run.sequence}',
     );
     expect(visited, stage.sections.map((s) => s.zone).toSet());
-    expect(c.run.touristProgress, 1);
+    expect(c.run.cameos.allExited, true);
     expect(completions, 1);
     for (final value in bytes.values) {
       expect(value, lessThan(48 * 1048576));

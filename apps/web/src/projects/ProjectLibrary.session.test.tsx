@@ -1,7 +1,7 @@
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import { canonicalHash } from '@journalocracy/contracts'
-import App from '../App'
+import { renderApp } from '../test/render-app'
 import { blankSheet } from '../editor/view/browser-draft'
 import type { Account, ServerDraft } from './api'
 
@@ -58,7 +58,7 @@ it('retains an uncertain create request across transient session loss but isolat
     throw new Error(`Unexpected request ${url.pathname}`)
   }))
 
-  render(<App />)
+  renderApp()
   await createStage('Alice uncertain stage')
   await readyCreateButton('Retry creating stage')
   expect(createRequests).toHaveLength(1)
@@ -109,7 +109,7 @@ it('holds a create that succeeds while access is unavailable and opens it only a
     throw new Error(`Unexpected request ${url.pathname}`)
   }))
 
-  render(<App />)
+  renderApp()
   await createStage('Alice delayed stage')
   await waitFor(() => expect(createRequests).toHaveLength(1))
 
@@ -161,7 +161,7 @@ it('ignores a create that lands after a confirmed account switch and keeps the n
     throw new Error(`Unexpected request ${url.pathname}`)
   }))
 
-  render(<App />)
+  renderApp()
   await createStage('Alice private stage')
   await waitFor(() => expect(createRequests).toHaveLength(1))
 

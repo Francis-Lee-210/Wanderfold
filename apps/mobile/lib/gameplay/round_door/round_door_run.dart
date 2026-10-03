@@ -252,6 +252,7 @@ class RoundDoorRun {
         });
   static void validateSaved(RoundDoorStage stage, LevelCheckpoint saved) {
     if (!saved.sectioned ||
+        saved.toJson().containsKey('scenicCameos') ||
         saved.contentHash != stage.contentHash ||
         saved.section >= stage.sections.length ||
         (saved.scenicMark != null &&

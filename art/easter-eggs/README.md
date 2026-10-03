@@ -9,6 +9,14 @@ This guide does not invent those details or add a cameo to the game automaticall
 For the four-person brief-and-prompt submission, follow
 [section 6: shared-branch collaboration](#6-shared-branch-collaboration-issue-99).
 
+All four designs have now been received. The local production phase of
+[Issue #99](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/issues/99)
+adds animation and encounters to 5-1, 5-3 and 5-4. See the
+[production pack](production/README.md) and
+[implementation/review guide](../../docs/SWAYBOUND_EASTER_EGGS_IMPLEMENTATION.md).
+The shared submission instructions below describe the earlier collection phase;
+production work uses `feat/99-chapter-5-teammate-cameos` and is currently local only.
+
 ## 1. Complete the character brief
 
 Copy the following brief into `<character-id>/brief.md`. Use a short lowercase

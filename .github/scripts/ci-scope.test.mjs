@@ -118,6 +118,28 @@ test('full JavaScript builds prepare Flutter dependencies before the desktop pla
   assert.match(dependencyBlock, new RegExp(fullJavaScriptScope.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
 });
 
+test('Node keeps hosted caching but avoids remote cache transfers on a persistent runner', () => {
+  const workflow = readFileSync(new URL('../workflows/ci.yml', import.meta.url), 'utf8');
+  const nodeSetup = workflow.indexOf('      - name: Set up Node.js');
+  const pinnedNpm = workflow.indexOf('      - name: Use the pinned npm version');
+  assert.ok(nodeSetup >= 0 && pinnedNpm > nodeSetup);
+  const setupBlock = workflow.slice(nodeSetup, pinnedNpm);
+  const input = (name, runner) => {
+    const prefix = `          ${name}: `;
+    const expression = setupBlock.split('\n').find(line => line.startsWith(prefix))?.slice(prefix.length);
+    assert.ok(expression?.startsWith('${{') && expression.endsWith('}}'), `Expected a conditional ${name} input`);
+    return runInNewContext(expression.slice(3, -2), { vars: { CI_RUNNER: runner } }, { timeout: 100 });
+  };
+
+  assert.equal(input('cache', ''), 'npm');
+  assert.equal(input('package-manager-cache', ''), true);
+  assert.equal(input('cache', 'swaybound-mac-ci'), '');
+  assert.equal(input('package-manager-cache', 'swaybound-mac-ci'), false);
+  assert.match(setupBlock, /node-version-file: \.nvmrc/);
+  assert.match(setupBlock, /cache-dependency-path: package-lock\.json/);
+  assert.match(workflow, /run: npm ci/);
+});
+
 test('temporary self-hosted runs skip the remote Flutter cache', () => {
   const workflow = readFileSync(new URL('../workflows/ci.yml', import.meta.url), 'utf8');
   const flutterSetup = workflow.indexOf('      - name: Set up Flutter');

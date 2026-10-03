@@ -1,0 +1,203 @@
+{
+  "date": "2026-10-03",
+  "sourceCommit": "a49b8d2",
+  "issue": 104,
+  "authority": "User explicitly approved concept art and requested production plus full local implementation.",
+  "comicDirection": "S01-B irregular American-comic panel layout, CMYK and Ben-Day dots.",
+  "presentation": "Show the complete page, then focus and dissolve into separately illustrated phone-landscape shots with natural scenery at both sides.",
+  "requiredProductionCorrections": [
+    "Remove the lectern/platform behind the student in the classroom, in both overview and expanded shot.",
+    "Keep thin pages attached to the central book spine. Printed book images face the student, rotated 180 degrees from the camera view.",
+    "Preserve the actual playable 5-3 orchard after the Sky Tower story."
+  ],
+  "selected": [
+    {
+      "id": "S01-B",
+      "image": "concepts/2026-10-03/images/s01-b-campus-expressive-v3-no-teacher.png",
+      "sha256": "8ccd477189ced9565ac06c77ede18af53b752c64fbd9a97f22ba3cf9bbd5b739"
+    },
+    {
+      "id": "S02",
+      "image": "concepts/2026-10-03/images/s02-bookshop-gift-v1.png",
+      "sha256": "f5a1c741939478430b93b5fa544a5059b27c0dd441c793c2bbf546250fc8c5aa"
+    },
+    {
+      "id": "S03",
+      "image": "concepts/2026-10-03/images/s03-comic-to-gouache-v4-reader-orientation.png",
+      "sha256": "05b50087b99d79d0909f0f006eca535d18d8a11d517b798cd7496fb828348f35"
+    },
+    {
+      "id": "S04-CYAN",
+      "image": "concepts/2026-10-03/images/s04-cyan-first-colour-v1.png",
+      "sha256": "d167ca9fc8b0bc76ad50f02a739bae8b3f1a365d1e8542ff2ae462e9038c67f5"
+    },
+    {
+      "id": "S04-WHITE",
+      "image": "concepts/2026-10-03/images/s04-white-second-colour-v1.png",
+      "sha256": "601f4757e5d567a2b41deb31a0563ecf89de0b70de7153f4e4a511d2d1ddf07b"
+    },
+    {
+      "id": "S05",
+      "image": "concepts/2026-10-03/images/s05-tower-full-palette-v2.png",
+      "sha256": "0d721e9a536ff5ab529b0cb3593c525cfae5a58693c4d89b45d6c906823db5fd"
+    },
+    {
+      "id": "S06",
+      "image": "concepts/2026-10-03/images/s06-your-own-story-v2.png",
+      "sha256": "fe27357e0662c6ce663b25a8eaa56f3e4685df82bbbd73c467fdf645ffcc19dc"
+    }
+  ],
+  "expandedReferences": [
+    {
+      "id": "s01-01-campus",
+      "image": "concepts/2026-10-03/phone/images/s01-01-campus-phone-v1.png",
+      "sha256": "9bbc485873c29aad2f3b4e22b8250e3b0a4a376570e88aa712d5bad251952d6a"
+    },
+    {
+      "id": "s01-02-coffee",
+      "image": "concepts/2026-10-03/phone/images/s01-02-coffee-phone-v1.png",
+      "sha256": "138adbdef271564fd6175cb414b94e879510b88d4c947f89556ee6e837feb9f4"
+    },
+    {
+      "id": "s01-03-lecture",
+      "image": "concepts/2026-10-03/phone/images/s01-03-lecture-phone-v1.png",
+      "sha256": "ad7040f2458f5e3e1a7caaa2040cc82f4be0c04fcfbf04195505c96dd3e85889"
+    },
+    {
+      "id": "s01-04-homework",
+      "image": "concepts/2026-10-03/phone/images/s01-04-homework-phone-v1.png",
+      "sha256": "9e70b6974ca1d42ea77f3fdc2a7e8be28a56a1795548e38b18e25f7ac0f9be41"
+    },
+    {
+      "id": "s01-05-yawn",
+      "image": "concepts/2026-10-03/phone/images/s01-05-yawn-phone-v2.png",
+      "sha256": "b6ed6c1f7c867bdde21c6d31967d8d357f234cca4c817aaa48a45f3dc2ba3f54"
+    },
+    {
+      "id": "s01-06-moon",
+      "image": "concepts/2026-10-03/phone/images/s01-06-moon-phone-v1.png",
+      "sha256": "f68903b7b5cb3763be8b5a10a7dba34cafef902c68996ec489bf46c7e9e12964"
+    },
+    {
+      "id": "s02-01-bookshop",
+      "image": "concepts/2026-10-03/phone/images/s02-01-bookshop-phone-v1.png",
+      "sha256": "fa0c0f514984d58e71df35fd4f5a1c3830fec81b03ad59ede6d4d3275cb60e1a"
+    },
+    {
+      "id": "s02-02-owner",
+      "image": "concepts/2026-10-03/phone/images/s02-02-owner-phone-v1.png",
+      "sha256": "fdc385e090d7b1efdad050d0b722949521411b521da2d9880866b5aeacd8517d"
+    },
+    {
+      "id": "s02-03-cover",
+      "image": "concepts/2026-10-03/phone/images/s02-03-cover-phone-v1.png",
+      "sha256": "87dad851877f03129cfa7ec3cd76dde58ff1d07f241a0c4bc36857981dff6b29"
+    },
+    {
+      "id": "s02-04-empty-palette",
+      "image": "concepts/2026-10-03/phone/images/s02-04-empty-palette-phone-v1.png",
+      "sha256": "623d41ff42026608f33320aad4128b259fdfcd00e34b454e425e5a1b8cf223e6"
+    },
+    {
+      "id": "s03-01-tired-student",
+      "image": "concepts/2026-10-03/phone/images/s03-01-tired-student-phone-v1.png",
+      "sha256": "4c3fd5e48befd3482383ad8dcc91666677a8bf77dfdb43ae7a8dbe86d0039aa9"
+    },
+    {
+      "id": "s03-02-book-opens",
+      "image": "concepts/2026-10-03/phone/images/s03-02-book-opens-phone-v4-reader-orientation.png",
+      "sha256": "5065ddcef141cf4f9b349a863cd3963fd278c332fc64b83a90e0f64030efd1a0"
+    },
+    {
+      "id": "s03-03-paint-transition",
+      "image": "concepts/2026-10-03/phone/images/s03-03-paint-transition-phone-v2.png",
+      "sha256": "5e6259024669144333a8ccfe681fb78e131a3675abc2fd3908b719a63f20e846"
+    },
+    {
+      "id": "s03-04-arrival",
+      "image": "concepts/2026-10-03/phone/images/s03-04-arrival-phone-v1.png",
+      "sha256": "6b663df1600a8683ac4e7158975516a43e91b5aa270aca145663c221e06c85f7"
+    },
+    {
+      "id": "s04-cyan-01-shore",
+      "image": "concepts/2026-10-03/phone/images/s04-cyan-01-shore-phone-v1.png",
+      "sha256": "c8f906356bbf88b4405b01a83696e31751f3d62617dff68233198effad469abf"
+    },
+    {
+      "id": "s04-cyan-02-light",
+      "image": "concepts/2026-10-03/phone/images/s04-cyan-02-light-phone-v1.png",
+      "sha256": "12bd8a676773d6587f0ccf6eba98cc6d2fad86c7c9d789cc76ff5191c511267d"
+    },
+    {
+      "id": "s04-cyan-03-pigment",
+      "image": "concepts/2026-10-03/phone/images/s04-cyan-03-pigment-phone-v2.png",
+      "sha256": "4ebb8457158b98f4f95ce55d42fd2d9a33549d3f58b478fd0fc9f5b80953b2cb"
+    },
+    {
+      "id": "s04-white-01-summit",
+      "image": "concepts/2026-10-03/phone/images/s04-white-01-summit-phone-v1.png",
+      "sha256": "52062499eb47dd13445e2c9fc6bec22aaf7e7432375864386da732d635d45754"
+    },
+    {
+      "id": "s04-white-02-snowflake",
+      "image": "concepts/2026-10-03/phone/images/s04-white-02-snowflake-phone-v2.png",
+      "sha256": "25a4f2a0e60cb4b7d6d56a96809957ad9aaca55649ef9c029e984dfb140df508"
+    },
+    {
+      "id": "s04-white-03-pigment",
+      "image": "concepts/2026-10-03/phone/images/s04-white-03-pigment-phone-v2.png",
+      "sha256": "e8f0a6283dd79a941b2819fcf06b3cddc76eb26d0f4cda9ef965bcce1c558ae3"
+    },
+    {
+      "id": "s05-01-tower",
+      "image": "concepts/2026-10-03/phone/images/s05-01-tower-phone-v1.png",
+      "sha256": "9c3815deb1ce4bba5a3957a5e1bf4414d983ff75157d20653644531b3026c958"
+    },
+    {
+      "id": "s05-02-full-palette",
+      "image": "concepts/2026-10-03/phone/images/s05-02-full-palette-phone-v1.png",
+      "sha256": "438247fea922b6af1f3cf03a914180ffc19ab6f2c28119cc2f8652a801c8767c"
+    },
+    {
+      "id": "s05-03-memory",
+      "image": "concepts/2026-10-03/phone/images/s05-03-memory-phone-v1.png",
+      "sha256": "2f6cba4e0eb730c95a12b96764997d5982f27db6d01c036b4777122f855d9349"
+    },
+    {
+      "id": "s05-04-orchard",
+      "image": "concepts/2026-10-03/phone/images/s05-04-orchard-phone-v1.png",
+      "sha256": "41d368c82c115e71013ce73eeeb4a0ab820770cd1e10885fe7d464083706e3b2"
+    },
+    {
+      "id": "s06-01-wake",
+      "image": "concepts/2026-10-03/phone/images/s06-01-wake-phone-v1.png",
+      "sha256": "799a50869d964784451e0b7c86ed82d2ad8d9df64059a4bec836ed4f5ac98eed"
+    },
+    {
+      "id": "s06-02-blank",
+      "image": "concepts/2026-10-03/phone/images/s06-02-blank-phone-v1.png",
+      "sha256": "286cd8e01c90bc3a49b8edf4d6719fb3766090fa14c19164ea5efe2e1d6f6fe1"
+    },
+    {
+      "id": "s06-03-first-strokes",
+      "image": "concepts/2026-10-03/phone/images/s06-03-first-strokes-phone-v1.png",
+      "sha256": "f5a70c5ef445efd7d769f9766ae5e260cbf16dc516c685eb27874b9f6e7b1974"
+    },
+    {
+      "id": "s06-04-painting",
+      "image": "concepts/2026-10-03/phone/images/s06-04-painting-phone-v1.png",
+      "sha256": "d4545f0613e2684cc000f0b5c4f598b7460cd0e679e0f7b22faff7b46c4ed69d"
+    },
+    {
+      "id": "s06-05-stretch",
+      "image": "concepts/2026-10-03/phone/images/s06-05-stretch-phone-v1.png",
+      "sha256": "289f0eba734da8b162f704c0e55e3ca13fe89a4c3395a48e74649d556a811bbd"
+    },
+    {
+      "id": "s06-06-final",
+      "image": "concepts/2026-10-03/phone/images/s06-06-final-phone-v1.png",
+      "sha256": "e7fb9fc8cfd8e320284ed7c2aaad13e04afa1925644aa191b9c0279344bae38e"
+    }
+  ],
+  "delivery": "Local milestone commits only; no push, PR or merge. Physical-phone user acceptance follows complete implementation."
+}

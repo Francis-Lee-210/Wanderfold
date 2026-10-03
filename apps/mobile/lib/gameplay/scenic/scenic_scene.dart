@@ -1,4 +1,8 @@
 import 'dart:math' as math;
+
+import '../easter_eggs/cameo.dart';
+import '../easter_eggs/cameo_painter.dart';
+
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -290,18 +294,52 @@ class ScenicScene extends CustomPainter {
         'orchard',
       ).paint(c, Rect.fromLTWH(0, 476, r.width, 110), flatOnly: true);
       c.restore();
-      for (var i = 0; i < 4; i++) {
-        final opacity = (1 - (r.touristProgress - i * .15) / .38).clamp(
-          0.0,
-          1.0,
+      for (final actor in r.cameos.walkers) {
+        if (actor.exited) continue;
+        paintCameo(
+          c,
+          art,
+          actor.character,
+          x: actor.x,
+          feet: base,
+          action: actor.greeting
+              ? CameoAction.greet
+              : r.cameos.waiting(actor)
+              ? CameoAction.idle
+              : CameoAction.walk,
+          seconds: actor.greetingSeconds,
+          distance: actor.distance,
+          faceLeft: actor.greeting ? actor.x >= r.pageX : true,
+          reducedMotion: reducedMotion,
         );
-        if (opacity <= 0) continue;
-        c.saveLayer(
-          Offset.zero & page,
-          Paint()..color = Colors.white.withValues(alpha: opacity),
+      }
+      if (r.cameos.greeting case final host?) {
+        final at = Offset(host.x, base - host.character.height - 25);
+        final bubble = RRect.fromRectAndRadius(
+          Rect.fromCenter(center: at, width: 43, height: 26),
+          const Radius.circular(10),
         );
-        prop(c, 'orchard-visitors-$i', 230 + i * 158, base, 32);
-        c.restore();
+        c.drawRRect(bubble, Paint()..color = const Color(0xfff4e8cc));
+        c.drawPath(
+          Path()
+            ..moveTo(at.dx - 5, at.dy + 11)
+            ..lineTo(at.dx - 9, at.dy + 19)
+            ..lineTo(at.dx + 4, at.dy + 12),
+          Paint()..color = const Color(0xfff4e8cc),
+        );
+        final greeting = TextPainter(
+          text: const TextSpan(
+            text: 'Hi!',
+            style: TextStyle(
+              color: Color(0xff324b43),
+              fontFamily: 'Roboto',
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          textDirection: TextDirection.ltr,
+        )..layout();
+        greeting.paint(c, at - Offset(greeting.width / 2, greeting.height / 2));
       }
     }
     if (zone == 'geothermal') {

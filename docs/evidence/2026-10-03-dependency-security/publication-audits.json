@@ -1,0 +1,53 @@
+{
+  "verified_at_utc": "2026-10-03T08:02:02.285706+00:00",
+  "base": "29b2f2e7eb5c82a0f8db96b2e4dc13294e36fe41",
+  "branch": "fix/113-npm-security-advisories",
+  "audits": {
+    "full": {
+      "command": "npm audit --json --audit-level=high",
+      "exit": 0,
+      "metadata": {
+        "vulnerabilities": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        },
+        "dependencies": {
+          "prod": 344,
+          "dev": 196,
+          "optional": 54,
+          "peer": 7,
+          "peerOptional": 0,
+          "total": 593
+        }
+      },
+      "vulnerabilities": {}
+    },
+    "production": {
+      "command": "npm audit --json --audit-level=high --omit=dev",
+      "exit": 0,
+      "metadata": {
+        "vulnerabilities": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        },
+        "dependencies": {
+          "prod": 344,
+          "dev": 196,
+          "optional": 54,
+          "peer": 7,
+          "peerOptional": 0,
+          "total": 593
+        }
+      },
+      "vulnerabilities": {}
+    }
+  }
+}
