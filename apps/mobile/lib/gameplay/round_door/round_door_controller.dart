@@ -208,6 +208,7 @@ class RoundDoorController extends ChangeNotifier {
     final operation = () async {
       try {
         final next = await GouacheAssets.load(
+          chapterCues: !{'threshold', 'feast'}.contains(zone),
           root: 'assets/art/round-door',
           maxDecodeWidth: 1024,
           extraRoot: zone == 'feast' ? cameoArtRoot : null,

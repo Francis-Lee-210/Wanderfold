@@ -124,6 +124,8 @@ void main() {
       c.step(const PlayerInputFrame(horizontal: 0));
       await tester.pump();
       expect(c.busy, true);
+      expect(c.run.paused, false);
+      expect(find.text('Take a breath'), findsNothing);
       final pendingPause = c.pause(save: false);
       await tester.pump();
       expect(find.text('Take a breath'), findsOneWidget);

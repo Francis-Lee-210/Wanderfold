@@ -208,27 +208,12 @@ class AlpineScene extends CustomPainter {
     if (anchor != null) {
       final start = Offset((anchor.x + .5) * 32, (anchor.y + .5) * 32),
           end = Offset(p.x, p.y + 4);
-      final rope = Path()
-        ..moveTo(start.dx, start.dy)
-        ..quadraticBezierTo(
-          (start.dx + end.dx) / 2 - 8,
-          (start.dy + end.dy) / 2 + (world.alpine!.ropeTaut ? 0 : 12),
-          end.dx,
-          end.dy,
-        );
-      c.drawPath(
-        rope,
-        Paint()
-          ..color = const Color(0xff493929)
-          ..strokeWidth = 3.8
-          ..style = PaintingStyle.stroke,
-      );
-      c.drawPath(
-        rope,
-        Paint()
-          ..color = const Color(0xffd6a859)
-          ..strokeWidth = 2
-          ..style = PaintingStyle.stroke,
+      paintChapterSafetyRope(
+        c,
+        assets,
+        start,
+        end,
+        taut: world.alpine!.ropeTaut,
       );
     }
     _hero(
@@ -373,6 +358,7 @@ class AlpineScene extends CustomPainter {
     paintChapterMechanismCue(
       c,
       state,
+      assets: assets,
       material: e.kind == ComponentKind.prismBridge
           ? ChapterCueMaterial.light
           : rainy
@@ -380,8 +366,6 @@ class AlpineScene extends CustomPainter {
           : ChapterCueMaterial.snow,
       nearby: _nearbyStations.contains(e.id),
       ready: world.cavern?.stationReady(e.id) ?? state.inputValue != null,
-      paintTexture: (c, r) => sprite(c, 'bridge', r),
-      time: time,
       reducedMotion: reducedMotion,
     );
   }
@@ -869,7 +853,7 @@ class AlpineScene extends CustomPainter {
         Paint()
           ..shader = ui.Gradient.radial(sun, 54, [
             Color.fromRGBO(255, 220, 142, dawn * .65),
-            Colors.transparent,
+            const Color(0x00ffdc8e),
           ]),
       );
       c.drawCircle(

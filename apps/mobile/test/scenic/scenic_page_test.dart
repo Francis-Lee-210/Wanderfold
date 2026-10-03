@@ -92,6 +92,10 @@ void main() {
       await tester.pumpWidget(MaterialApp(home: ScenicPage(controller: c)));
       await tester.tap(find.text('Continue'));
       await tester.pump();
+      expect(
+        tester.widget<LevelHud>(find.byType(LevelHud)).textColor,
+        Colors.white,
+      );
       expect(controlSemantics('JUMP'), findsNothing);
       expect(find.text('Take a moment'), findsNothing);
       expect(find.text('Continue walking'), findsNothing);

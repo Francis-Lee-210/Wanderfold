@@ -664,7 +664,7 @@ Future<void> openOfficialLevel(
         // Prepare the actual stage artwork while its input/timeline do not yet
         // exist. The stage adopts these same images after the painted last shot.
         try {
-          preparedEntrance = await GouacheAssets.load();
+          preparedEntrance = await GouacheAssets.load(chapterCues: true);
         } catch (_) {
           // The normal stage loader retains its visible error/retry behaviour.
         }

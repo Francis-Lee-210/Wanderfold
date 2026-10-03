@@ -407,7 +407,12 @@ class GouacheScene extends CustomPainter {
               y = cavern.slopeY(slope, x);
             }
           }
-          paintChapterSlideSign(canvas, Offset(x - 18, y), cave: !pasture);
+          paintChapterSlideSign(
+            canvas,
+            Offset(x - 18, y),
+            assets: assets,
+            cave: !pasture,
+          );
         }
       case ComponentKind.glowThread:
         final attachedToArch = cavern!
@@ -494,6 +499,7 @@ class GouacheScene extends CustomPainter {
     paintChapterMechanismCue(
       canvas,
       v,
+      assets: assets,
       material: e.kind == ComponentKind.prismBridge
           ? ChapterCueMaterial.light
           : pasture
@@ -501,8 +507,6 @@ class GouacheScene extends CustomPainter {
           : ChapterCueMaterial.limestone,
       nearby: _nearbyStations.contains(e.id),
       ready: world.cavern?.stationReady(e.id) ?? v.inputValue != null,
-      paintTexture: (c, r) => assets.draw(c, 'bridge', r),
-      time: time,
       reducedMotion: reducedMotion,
     );
   }

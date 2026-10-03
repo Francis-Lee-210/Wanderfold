@@ -499,7 +499,7 @@ class _AlpinePageState extends State<AlpinePage>
                         top: 80,
                         child: _authorControls(),
                       ),
-                    if (r.paused || controller.busy) _panel(),
+                    if (r.paused) _panel(),
                   ],
                 ),
               ),

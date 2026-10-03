@@ -61,7 +61,9 @@ void main() {
         music: false,
         soundEffects: false,
       );
-      c.assets = await tester.runAsync(GouacheAssets.load);
+      c.assets = await tester.runAsync(
+        () => GouacheAssets.load(chapterCues: true),
+      );
       c.run.inspectSection(1);
       c.run.world.placeAtSafeSupport(x: 54 * 32, feet: 768);
       await tester.pumpWidget(
@@ -158,7 +160,9 @@ void main() {
       );
       await prefs.load();
       addTearDown(prefs.dispose);
-      c.assets = await tester.runAsync(GouacheAssets.load);
+      c.assets = await tester.runAsync(
+        () => GouacheAssets.load(chapterCues: true),
+      );
       await tester.pumpWidget(
         PreferencesScope(
           controller: prefs,
@@ -267,7 +271,9 @@ void main() {
         music: false,
         soundEffects: false,
       );
-      c.assets = await tester.runAsync(GouacheAssets.load);
+      c.assets = await tester.runAsync(
+        () => GouacheAssets.load(chapterCues: true),
+      );
       c.run.inspectSection(2);
       c.run.world.placeAtSafeSupport(x: 330 * 32, feet: 768);
       await tester.pumpWidget(
@@ -292,6 +298,7 @@ void main() {
       expect(c.run.sectionIndex, 3);
       expect(c.run.ferryPhase, FerryPhase.approach);
       expect(c.reconfiguring, true);
+      expect(c.run.paused, false);
       expect(
         find.text('Take a breath'),
         findsNothing,
@@ -338,7 +345,9 @@ void main() {
         music: false,
         soundEffects: false,
       );
-      c.assets = await tester.runAsync(() => GouacheAssets.load());
+      c.assets = await tester.runAsync(
+        () => GouacheAssets.load(chapterCues: true),
+      );
       await tester.pumpWidget(
         MaterialApp(
           home: GlowwormPage(
@@ -404,7 +413,9 @@ void main() {
       onCompleted: (_) {},
     );
     c.preferences = const PlayerPreferences(music: false, soundEffects: false);
-    c.assets = await tester.runAsync(() => GouacheAssets.load());
+    c.assets = await tester.runAsync(
+      () => GouacheAssets.load(chapterCues: true),
+    );
     await tester.pumpWidget(
       MaterialApp(
         home: GlowwormPage(
@@ -461,7 +472,9 @@ void main() {
         music: false,
         soundEffects: false,
       );
-      c.assets = await tester.runAsync(() => GouacheAssets.load());
+      c.assets = await tester.runAsync(
+        () => GouacheAssets.load(chapterCues: true),
+      );
       await tester.pumpWidget(
         MaterialApp(
           home: GlowwormPage(

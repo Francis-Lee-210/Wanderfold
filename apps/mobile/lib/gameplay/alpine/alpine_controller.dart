@@ -81,6 +81,7 @@ class AlpineController extends ChangeNotifier {
     final zone = run.section.zone, level = run.section.document;
     final operation = () async {
       final next = await GouacheAssets.load(
+        chapterCues: !run.section.scenic,
         root: 'assets/art/alpine',
         assetIds: AlpineArt.assetsFor(zone),
       );
@@ -121,12 +122,22 @@ class AlpineController extends ChangeNotifier {
 
   Future<void> resume() async {
     if (closed || busy || assets == null || run.completed) return;
+    await _activate();
+  }
+
+  Future<void> _activate({bool reconfigure = false}) async {
     final generation = ++_generation;
     busy = true;
     error = null;
     resumeNotice = null;
     _notify();
     try {
+      if (reconfigure) {
+        haptics.cancel();
+        run.world.clearInput();
+        await capture.stop();
+        if (closed || generation != _generation) return;
+      }
       await _prepareScene();
     } catch (_) {
       if (!closed && generation == _generation) {
@@ -207,9 +218,10 @@ class AlpineController extends ChangeNotifier {
   }
 
   Future<void> _reconfigure() async {
-    final generation = _generation + 1;
-    await pause(save: false);
-    if (!closed && generation == _generation) await resume();
+    if (closed || busy || run.paused) return;
+    // A region handover freezes stepping through busy. Only a real pause or
+    // failure opens the pause menu; pause still invalidates this activation.
+    await _activate(reconfigure: true);
   }
 
   Future<void> persist() {

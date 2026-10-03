@@ -1,266 +1,122 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../levels/component_catalogue.dart';
+import 'glowworm/gouache_assets.dart';
 import 'world/mechanism_simulation.dart';
 
 enum ChapterCueMaterial { timber, limestone, snow, obsidian, light }
 
 enum ChapterCueSymbol { tilt, compass, rotate, water, friends, echo }
 
-(Color, Color, Color) _pigments(ChapterCueMaterial material) =>
-    switch (material) {
-      ChapterCueMaterial.timber => (
-        const Color(0xff674c35),
-        const Color(0xffe4c78c),
-        const Color(0xff304f3a),
-      ),
-      ChapterCueMaterial.limestone => (
-        const Color(0xff3c5a61),
-        const Color(0xffb4d4c3),
-        const Color(0xff194c4d),
-      ),
-      ChapterCueMaterial.snow => (
-        const Color(0xff66442e),
-        const Color(0xffe5c195),
-        const Color(0xff384e48),
-      ),
-      ChapterCueMaterial.obsidian => (
-        const Color(0xff292b32),
-        const Color(0xffa1a39a),
-        const Color(0xfff9e2a2),
-      ),
-      ChapterCueMaterial.light => (
-        const Color(0xff354f54),
-        const Color(0xffa9d7ce),
-        const Color(0xff193e45),
-      ),
-    };
+String _material(ChapterCueMaterial material) =>
+    material == ChapterCueMaterial.light ? 'limestone' : material.name;
 
-/// A weathered physical sign, planted at the station rather than floating over
-/// the route. Readiness comes from the simulation's existing input gate.
+/// Original generated RGBA sprites: the painted mark belongs to the sign,
+/// while the separate painted pictogram identifies the station's operation.
 void paintChapterStationSign(
-  Canvas c,
+  Canvas canvas,
   Offset foot, {
+  required GouacheAssets assets,
   required ChapterCueMaterial material,
   required ChapterCueSymbol symbol,
   required bool ready,
   bool nearby = false,
   bool complete = false,
-  void Function(Canvas, Rect)? paintTexture,
 }) {
-  final (edge, paper, ink) = _pigments(material);
-  c.save();
-  c.translate(foot.dx, foot.dy);
-  final stone =
-      material == ChapterCueMaterial.obsidian ||
-      material == ChapterCueMaterial.limestone ||
-      material == ChapterCueMaterial.light;
-  final post = Path()
-    ..moveTo(-4, 0)
-    ..lineTo(-6, -41)
-    ..lineTo(3, -44)
-    ..lineTo(5, 0)
-    ..close();
-  c.drawPath(post, Paint()..color = edge);
-  c.drawLine(
-    const Offset(-1, -1),
-    const Offset(-2, -35),
-    Paint()
-      ..color = paper.withValues(alpha: .35)
-      ..strokeWidth = 2,
-  );
-  final board = Path()
-    ..moveTo(-29, -66)
-    ..lineTo(26, -68)
-    ..lineTo(32, -59)
-    ..lineTo(29, -34)
-    ..lineTo(-26, -32)
-    ..lineTo(-33, -42)
-    ..close();
-  c.drawPath(board.shift(const Offset(1, 2)), Paint()..color = edge);
-  c.drawPath(board, Paint()..color = paper);
-  if (paintTexture != null) {
-    c.save();
-    c.clipPath(board);
-    paintTexture(c, const Rect.fromLTWH(-33, -68, 66, 36));
-    c.drawPath(board, Paint()..color = paper.withValues(alpha: .64));
-    c.restore();
-  }
-  c.drawPath(
-    board,
-    Paint()
-      ..color = edge
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.5
-      ..strokeJoin = StrokeJoin.round,
-  );
-  // Dry-brush grain/chipped edges, deliberately irregular and entirely inside
-  // the object. These are material marks, never activation-zone outlines.
-  for (var i = 0; i < 5; i++) {
-    final y = -63.0 + i * 6;
-    c.drawLine(
-      Offset(-25 + (i % 3) * 3, y),
-      Offset(23 - (i % 2) * 7, y - 1),
-      Paint()
-        ..color = edge.withValues(alpha: stone ? .08 : .13)
-        ..strokeWidth = stone ? 2 : .8,
-    );
-  }
-  if (material == ChapterCueMaterial.snow) {
-    c.drawPath(
-      Path()
-        ..moveTo(-30, -65)
-        ..quadraticBezierTo(-7, -74, 7, -67)
-        ..quadraticBezierTo(20, -72, 28, -66)
-        ..lineTo(29, -62)
-        ..lineTo(-30, -61)
-        ..close(),
-      Paint()..color = const Color(0xfff3f3e9),
-    );
-  } else if (material == ChapterCueMaterial.timber ||
-      material == ChapterCueMaterial.limestone) {
-    for (var i = 0; i < 3; i++) {
-      c.drawOval(
-        Rect.fromCenter(
-          center: Offset(-27.0 + i * 3, -35.0 + i * 4),
-          width: 8,
-          height: 4,
-        ),
-        Paint()..color = const Color(0xff668767),
-      );
-    }
-  }
-  final brush = Paint()
-    ..color = ink
-    ..strokeWidth = 2.7
-    ..strokeCap = StrokeCap.round
-    ..strokeJoin = StrokeJoin.round
-    ..style = PaintingStyle.stroke;
-  // Left half is an engraved gesture pictogram, never a font-dependent glyph.
-  switch (symbol) {
-    case ChapterCueSymbol.tilt:
-    case ChapterCueSymbol.water:
-      c.save();
-      c.translate(-14, -50);
-      c.rotate(symbol == ChapterCueSymbol.water ? 0 : -.3);
-      c.drawRRect(
-        RRect.fromRectAndRadius(
-          const Rect.fromLTWH(-6, -10, 12, 20),
-          const Radius.circular(2),
-        ),
-        brush,
-      );
-      c.drawLine(const Offset(-2, 6), const Offset(2, 6), brush);
-      c.restore();
-    case ChapterCueSymbol.compass:
-      c.drawCircle(const Offset(-14, -50), 10, brush);
-      c.drawPath(
-        Path()
-          ..moveTo(-14, -59)
-          ..lineTo(-18, -45)
-          ..lineTo(-10, -48)
-          ..close(),
-        Paint()..color = ink,
-      );
-    case ChapterCueSymbol.rotate:
-      c.drawArc(const Rect.fromLTWH(-24, -60, 20, 20), -.5, 4.8, false, brush);
-      c.drawPath(
-        Path()
-          ..moveTo(-5, -59)
-          ..lineTo(-4, -51)
-          ..lineTo(-11, -54),
-        brush,
-      );
-    case ChapterCueSymbol.friends:
-      for (final x in [-20.0, -9.0]) {
-        c.drawCircle(Offset(x, -55), 3, Paint()..color = ink);
-        c.drawLine(Offset(x, -49), Offset(x, -41), brush);
-      }
-    case ChapterCueSymbol.echo:
-      c.drawOval(const Rect.fromLTWH(-22, -60, 8, 20), brush);
-      c.drawArc(const Rect.fromLTWH(-19, -61, 17, 22), -1.1, 2.2, false, brush);
-  }
   final yes = complete || (nearby && ready);
-  final mark = Paint()
-    ..color = yes
-        ? (material == ChapterCueMaterial.obsidian
-              ? const Color(0xffd9efba)
-              : const Color(0xff285c43))
-        : const Color(0xff8b493c)
-    ..strokeWidth = 3.6
-    ..strokeCap = StrokeCap.round
-    ..style = PaintingStyle.stroke;
-  final path = Path();
-  if (yes) {
-    path
-      ..moveTo(5, -49)
-      ..lineTo(12, -43)
-      ..lineTo(23, -58);
-  } else {
-    path
-      ..moveTo(8, -57)
-      ..lineTo(21, -44)
-      ..moveTo(21, -57)
-      ..lineTo(8, -44);
-  }
-  c.drawPath(path, mark);
-  c.restore();
+  final name = 'cue-${_material(material)}-${yes ? 'ready' : 'waiting'}';
+  if (!assets.manifest['sprites'].containsKey(name)) return;
+  final source = assets.source(name), width = 78.0;
+  final height = width * source.height / source.width;
+  assets.draw(
+    canvas,
+    name,
+    Rect.fromLTWH(foot.dx - width / 2, foot.dy - height, width, height),
+  );
+  final light = material == ChapterCueMaterial.obsidian;
+  final lightVariant =
+      light &&
+      const {
+        ChapterCueSymbol.tilt,
+        ChapterCueSymbol.compass,
+        ChapterCueSymbol.rotate,
+        ChapterCueSymbol.echo,
+      }.contains(symbol);
+  final glyph = 'cue-${symbol.name}${lightVariant ? '-light' : ''}';
+  final bounds = Rect.fromCenter(
+    center: foot.translate(-16, -height * .68),
+    width: 25,
+    height: 25,
+  );
+  final crop = assets.source(glyph);
+  final size = applyBoxFit(BoxFit.contain, crop.size, bounds.size).destination;
+  assets.draw(
+    canvas,
+    glyph,
+    Rect.fromCenter(
+      center: bounds.center,
+      width: size.width,
+      height: size.height,
+    ),
+    colorFilter: light && !lightVariant
+        ? const ColorFilter.matrix([
+            .6,
+            0,
+            0,
+            0,
+            110,
+            0,
+            .6,
+            0,
+            0,
+            110,
+            0,
+            0,
+            .6,
+            0,
+            90,
+            0,
+            0,
+            0,
+            1,
+            0,
+          ])
+        : null,
+  );
 }
 
-/// A forged collar and moving bolt grip the physical deck. The bolt settles
-/// only after the bridge is fully usable, then remains as its locked frame.
-void _latch(Canvas c, Offset at, ChapterCueMaterial material, double settle) {
-  final (edge, fill, _) = _pigments(material);
-  c.save();
-  c.translate(at.dx, at.dy);
-  final housing = Path()
-    ..moveTo(-11, 15)
-    ..lineTo(-10, -10)
-    ..lineTo(-5, -16)
-    ..lineTo(8, -14)
-    ..lineTo(12, 15)
-    ..close();
-  c.drawPath(housing, Paint()..color = edge);
-  c.drawPath(
-    Path()
-      ..moveTo(-8, 13)
-      ..lineTo(-7, -8)
-      ..lineTo(-3, -11)
-      ..lineTo(5, -10)
-      ..lineTo(8, 13)
-      ..close(),
-    Paint()..color = fill,
+/// The housing is part of the bank before deployment. The separate painted
+/// pin lowers after the deck becomes usable, then retains its seated frame.
+void _latch(
+  Canvas canvas,
+  GouacheAssets assets,
+  Offset at,
+  ChapterCueMaterial material,
+  double settle,
+) {
+  final name = _material(material);
+  assets.draw(
+    canvas,
+    'cue-$name-housing',
+    Rect.fromLTWH(at.dx - 12, at.dy - 27, 24, 42),
   );
-  c.drawRect(const Rect.fromLTWH(-5, -3, 10, 6), Paint()..color = edge);
-  final lift = (1 - Curves.easeOutBack.transform(settle)) * 15;
-  c.drawRRect(
-    RRect.fromRectAndRadius(
-      Rect.fromLTWH(-3, -11 - lift, 6, 21),
-      const Radius.circular(1.5),
-    ),
-    Paint()..color = const Color(0xffcfaa69),
+  final lift = (1 - Curves.easeOutBack.transform(settle)) * 17;
+  assets.draw(
+    canvas,
+    'cue-$name-pin',
+    Rect.fromLTWH(at.dx - 5.5, at.dy - 19 - lift, 11, 26),
   );
-  c.drawLine(
-    Offset(-1, -9 - lift),
-    Offset(-1, 8 - lift),
-    Paint()
-      ..color = const Color(0xfff0d9a6)
-      ..strokeWidth = 1.3,
-  );
-  for (final x in [-7.0, 7.0]) {
-    c.drawCircle(Offset(x, 10), 1.6, Paint()..color = edge);
-  }
-  c.restore();
 }
 
 void paintChapterMechanismCue(
   Canvas canvas,
   MechanismView state, {
+  required GouacheAssets assets,
   required ChapterCueMaterial material,
   required bool nearby,
   bool ready = false,
-  void Function(Canvas, Rect)? paintTexture,
-  required double time,
   required bool reducedMotion,
 }) {
   final e = state.entity;
@@ -278,11 +134,14 @@ void paintChapterMechanismCue(
     e.height * 32.0,
   );
   final locked =
-      state.locked && state.materialized && state.foldProgress >= .999;
+      state.locked &&
+      state.materialized &&
+      (e.kind == ComponentKind.compassBridge || state.foldProgress >= .999);
   if (e.activation case final mark?) {
     paintChapterStationSign(
       canvas,
       Offset((mark.x + mark.width / 2) * 32, (mark.y + mark.height) * 32.0),
+      assets: assets,
       material: material,
       symbol: switch (e.kind) {
         ComponentKind.compassBridge => ChapterCueSymbol.compass,
@@ -292,59 +151,70 @@ void paintChapterMechanismCue(
       ready: ready,
       nearby: nearby,
       complete: locked,
-      paintTexture: paintTexture,
     );
   }
-  if (!locked) return;
-  final settle = reducedMotion
+  // Prism light needs 450 ms to form after its input latches.
+  final age =
+      state.lockedAgeMs - (e.kind == ComponentKind.prismBridge ? 450 : 0);
+  final settle = !locked
+      ? 0.0
+      : reducedMotion
       ? 1.0
-      : (state.lockedAgeMs / 460).clamp(0.0, 1.0);
+      : (age / 460).clamp(0.0, 1.0);
   final y = e.kind == ComponentKind.prismBridge
       ? b.bottom - 32
       : e.kind == ComponentKind.compassBridge
       ? b.center.dy
       : b.top;
-  for (final x in [b.left + 6, b.right - 6]) {
-    _latch(canvas, Offset(x, y), material, settle);
+  for (final x in [b.left + 6, if (locked) b.right - 6]) {
+    _latch(canvas, assets, Offset(x, y), material, settle);
   }
 }
 
-void paintChapterSlideSign(Canvas canvas, Offset foot, {required bool cave}) {
-  final edge = cave ? const Color(0xff284850) : const Color(0xff594736);
-  final fill = cave ? const Color(0xffa9cec2) : const Color(0xffe0cb99);
-  canvas.drawLine(
-    foot,
-    foot.translate(0, -43),
-    Paint()
-      ..color = edge
-      ..strokeWidth = 5,
+void paintChapterSlideSign(
+  Canvas canvas,
+  Offset foot, {
+  required GouacheAssets assets,
+  required bool cave,
+}) {
+  final name = 'cue-${cave ? 'limestone' : 'timber'}-slide';
+  if (!assets.manifest['sprites'].containsKey(name)) return;
+  final source = assets.source(name), width = 70.0;
+  final height = width * source.height / source.width;
+  assets.draw(
+    canvas,
+    name,
+    Rect.fromLTWH(foot.dx - width / 2, foot.dy - height, width, height),
   );
-  final board = Path()
-    ..moveTo(foot.dx - 27, foot.dy - 52)
-    ..lineTo(foot.dx + 24, foot.dy - 54)
-    ..lineTo(foot.dx + 33, foot.dy - 38)
-    ..lineTo(foot.dx + 23, foot.dy - 23)
-    ..lineTo(foot.dx - 28, foot.dy - 25)
-    ..close();
-  canvas.drawPath(board, Paint()..color = fill);
-  canvas.drawPath(
-    board,
-    Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.5
-      ..color = edge,
+}
+
+/// Paint the generated rope fibre along the existing tether curve. Geometry,
+/// anchor range and fall protection are still owned by AlpineMechanics.
+void paintChapterSafetyRope(
+  Canvas canvas,
+  GouacheAssets assets,
+  Offset start,
+  Offset end, {
+  required bool taut,
+}) {
+  final control = Offset(
+    (start.dx + end.dx) / 2 - 8,
+    (start.dy + end.dy) / 2 + (taut ? 0 : 12),
   );
-  final text = TextPainter(
-    text: TextSpan(
-      text: 'Slide!',
-      style: TextStyle(
-        fontFamily: 'Roboto',
-        fontSize: 15,
-        color: edge,
-        fontWeight: FontWeight.w800,
-      ),
-    ),
-    textDirection: TextDirection.ltr,
-  )..layout();
-  text.paint(canvas, foot.translate(-text.width / 2, -47));
+  final count = math.max(1, ((end - start).distance / 14).ceil());
+  Offset point(double t) =>
+      start * ((1 - t) * (1 - t)) + control * (2 * (1 - t) * t) + end * (t * t);
+  for (var i = 0; i < count; i++) {
+    final a = point(i / count), b = point((i + 1) / count), d = b - a;
+    canvas.save();
+    canvas.translate(a.dx, a.dy);
+    canvas.rotate(math.atan2(d.dy, d.dx));
+    assets.draw(canvas, 'cue-rope', Rect.fromLTWH(-.4, -2, d.distance + .8, 4));
+    canvas.restore();
+  }
+  assets.draw(
+    canvas,
+    'cue-piton',
+    Rect.fromCenter(center: start, width: 24, height: 24),
+  );
 }

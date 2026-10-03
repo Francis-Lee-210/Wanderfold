@@ -37,8 +37,6 @@ class RoundDoorScene extends CustomPainter {
   bool get pastoral =>
       ['village', 'threshold', 'feast'].contains(run.section.zone);
   double get time => run.elapsedSeconds;
-  void _signTexture(Canvas canvas, Rect bounds) =>
-      assets.draw(canvas, pastoral ? 'grass-fill' : 'ash-fill', bounds);
   void sprite(Canvas c, String name, Rect target, {double opacity = 1}) =>
       assets.draw(
         c,
@@ -472,12 +470,12 @@ class RoundDoorScene extends CustomPainter {
     paintChapterStationSign(
       c,
       const Offset(379, 480),
+      assets: assets,
       material: ChapterCueMaterial.timber,
       symbol: ChapterCueSymbol.water,
       ready: state.departureReady,
       nearby: state.inputValue != null,
       complete: rise >= .98,
-      paintTexture: _signTexture,
     );
     // Storage-cellar mouths explain where the repeated deliveries enter/leave.
     for (final route in run.section.course.deliveries) {
@@ -762,6 +760,7 @@ class RoundDoorScene extends CustomPainter {
       paintChapterMechanismCue(
         c,
         state,
+        assets: assets,
         material: e.kind == ComponentKind.prismBridge
             ? ChapterCueMaterial.light
             : pastoral
@@ -769,8 +768,6 @@ class RoundDoorScene extends CustomPainter {
             : ChapterCueMaterial.obsidian,
         nearby: nearby.contains(e.id),
         ready: world.cavern?.stationReady(e.id) ?? state.inputValue != null,
-        paintTexture: _signTexture,
-        time: run.elapsedSeconds,
         reducedMotion: reducedMotion,
       );
     }
@@ -807,12 +804,12 @@ class RoundDoorScene extends CustomPainter {
       paintChapterStationSign(
         c,
         Offset(x - 30, 480),
+        assets: assets,
         material: ChapterCueMaterial.obsidian,
         symbol: ChapterCueSymbol.friends,
         ready: occupied,
         nearby: occupied,
         complete: m.view(course.coopBridge).active,
-        paintTexture: _signTexture,
       );
     }
     final far = course.farCheckpoint, bridge = m.view(course.rescueBridge);
@@ -820,12 +817,12 @@ class RoundDoorScene extends CustomPainter {
     paintChapterStationSign(
       c,
       Offset(far + 36, 480),
+      assets: assets,
       material: ChapterCueMaterial.obsidian,
       symbol: ChapterCueSymbol.tilt,
       ready: rescue.reverseReady && rescue.allFar(world),
       nearby: rescue.atFarControl(world),
       complete: rescue.closed,
-      paintTexture: _signTexture,
     );
     if (rescue.fireStarted && !rescue.closed) {
       final phase = world.flames!.views
@@ -867,12 +864,12 @@ class RoundDoorScene extends CustomPainter {
       paintChapterStationSign(
         c,
         Offset(x - 43, 480),
+        assets: assets,
         material: ChapterCueMaterial.obsidian,
         symbol: ChapterCueSymbol.echo,
         ready: !rescue.usedEchoes.contains(i),
         nearby: rescue.nearbyEcho(world) == i,
         complete: rescue.usedEchoes.contains(i),
-        paintTexture: _signTexture,
       );
       if (rescue.lastEcho == i && rescue.echoSeconds > 0) {
         for (var j = 0; j < 9; j++) {

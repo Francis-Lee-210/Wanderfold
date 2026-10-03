@@ -63,6 +63,7 @@ class GlowwormController extends ChangeNotifier {
     if (assets != null) return;
     try {
       final result = await GouacheAssets.load(
+        chapterCues: true,
         extraRoot: cameoArtRoot,
         extraAssetIds: cameoMeetingAssets,
         extraMaxDecodeWidth: 1024,
@@ -173,7 +174,8 @@ class GlowwormController extends ChangeNotifier {
     reconfiguring = true;
     final generation = ++_generation;
     busy = true;
-    run.setPaused(true);
+    haptics.cancel();
+    run.world.clearInput();
     _notify();
     await capture.session.stop();
     if (closed || generation != _generation) return;

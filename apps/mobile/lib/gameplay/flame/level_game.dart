@@ -150,6 +150,7 @@ class LevelGame extends FlameGame {
     if (documentV2?.assetPackId == 'glowworm-gouache-v1' ||
         documentV2?.assetPackId == 'alpine-gouache-v1') {
       final assets = await GouacheAssets.load(
+        chapterCues: true,
         root: documentV2!.assetPackId == 'alpine-gouache-v1'
             ? 'assets/art/alpine'
             : 'assets/art/glowworm',

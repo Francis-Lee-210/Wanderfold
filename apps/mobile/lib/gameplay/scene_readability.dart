@@ -26,7 +26,6 @@ Color sceneTextColor(String zone) =>
       'geothermal',
       'napier',
       'queenstown',
-      'tower',
       'orchard',
       'courtyard',
       'hiwa',
