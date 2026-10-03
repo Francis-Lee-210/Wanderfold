@@ -16,7 +16,8 @@ const profile = { id: authorId, displayName: 'Router author', bio: 'Public profi
 const version = { id: versionId, number: 1, description: 'An immutable stage fixture.', difficulty: 'gentle', sources: [], approvedAt: '2026-10-03T00:00:00.000Z', snapshot: { id: versionId, title: document.title, contentHash: await canonicalHash(document), schemaVersion: 2, rulesVersion: document.rulesVersion, assetPackId: document.assetPackId } }
 const publication = { id: publicationId, author: profile, version }
 await mkdir(evidence, { recursive: true })
-const server = await createServer({ root, logLevel: 'error', server: { host: '127.0.0.1', port: 0 } })
+const apiOrigin = 'http://127.0.0.1:3000'
+const server = await createServer({ root, logLevel: 'error', define: { 'import.meta.env.VITE_API_ORIGIN': JSON.stringify(apiOrigin) }, server: { host: '127.0.0.1', port: 0 } })
 try {
   await server.listen()
   const origin = `http://127.0.0.1:${server.httpServer.address().port}`
@@ -29,7 +30,7 @@ try {
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
       page.on('pageerror', error => errors.push(error.message))
       page.on('request', request => { if (request.isNavigationRequest() && request.frame() === page.mainFrame()) documents.push(request.url()) })
-      await page.route('http://127.0.0.1:3000/**', async route => {
+      await page.route(apiOrigin + '/**', async route => {
         const request = route.request(), path = new URL(request.url()).pathname
         const headers = { 'access-control-allow-origin': origin, 'access-control-allow-credentials': 'true', 'access-control-allow-headers': 'content-type,x-swaybound-account', 'access-control-allow-methods': 'GET,HEAD,POST,PUT,PATCH,DELETE,OPTIONS', 'access-control-allow-private-network': 'true' }
         if (request.method() === 'OPTIONS') return route.fulfill({ status: 204, headers })
@@ -45,8 +46,16 @@ try {
         else if (path === '/api/v1/author-profile') value = { profile: { ...profile, revision: 1 } }
         else if (path === '/api/v1/author/publications' || path === '/api/v1/community/my-reports') value = { items: [], nextCursor: null }
         else if (path === '/api/v1/community/publications') value = { items: [publication], nextCursor: null }
-        else if ([`/api/v1/community/publications/${publicationId}/feedback`, `/api/v1/community/publications/${publicationId}/my-feedback`].includes(path)) value = { publicationId, currentVersionId: versionId, voteCount: 0, voted: false, reviewCount: 0, averageRating: null, canVote: signedIn, canReview: signedIn }
-        else if ([`/api/v1/community/publications/${publicationId}/versions/1/player-reviews`, `/api/v1/community/publications/${publicationId}/versions/1/my-review`].includes(path)) value = { publicationId, version: 1, current: true, averageRating: null, reviewCount: 0, items: [], nextCursor: null, ...(path.endsWith('/my-review') ? { canReview: false, myReview: null } : {}) }
+        else if ([`/api/v1/community/publications/${publicationId}/feedback`, `/api/v1/community/publications/${publicationId}/my-feedback`].includes(path)) {
+          const privateRead = path.endsWith('/my-feedback')
+          if (privateRead && !signedIn) { status = 401; value = { code: 'UNAUTHENTICATED', message: 'Sign in to continue' } }
+          else value = { publicationId, currentVersionId: versionId, voteCount: 0, voted: false, reviewCount: 0, averageRating: null, canVote: !privateRead, canReview: !privateRead }
+        }
+        else if ([`/api/v1/community/publications/${publicationId}/versions/1/player-reviews`, `/api/v1/community/publications/${publicationId}/versions/1/my-review`].includes(path)) {
+          const privateRead = path.endsWith('/my-review')
+          if (privateRead && !signedIn) { status = 401; value = { code: 'UNAUTHENTICATED', message: 'Sign in to continue' } }
+          else value = { publicationId, version: 1, current: true, averageRating: null, reviewCount: 0, items: [], nextCursor: null, ...(privateRead ? { canReview: false, myReview: null } : {}) }
+        }
         else if (path === `/api/v1/community/authors/${authorId}`) value = { author: profile }
         else if (path === `/api/v1/community/publications/${publicationId}/versions`) value = { items: [version], nextCursor: null }
         else if (path === `/api/v1/community/publications/${publicationId}/versions/1`) value = { ...publication, document }
@@ -104,6 +113,9 @@ try {
       // Hold the real fetch response across client navigation; no sleeps or
       // replacement navigation implementation are used to trigger this race.
       for (const scenario of ['stay', 'leave', 'fail', 'leave-fail']) {
+        // Sign-out mounts anonymous feedback readers. Settle their fixture
+        // responses before replacing the document for the next scenario.
+        await page.waitForLoadState('networkidle')
         signedIn = true
         let release
         signOutResponse = new Promise(resolve => { release = resolve })
