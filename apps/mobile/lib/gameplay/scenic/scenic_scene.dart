@@ -332,6 +332,7 @@ class ScenicScene extends CustomPainter {
             text: 'Hi!',
             style: TextStyle(
               color: Color(0xff324b43),
+              fontFamily: 'Roboto',
               fontSize: 16,
               fontWeight: FontWeight.w600,
             ),

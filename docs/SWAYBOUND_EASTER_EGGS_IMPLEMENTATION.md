@@ -49,16 +49,30 @@ are decorative and harmless; neither room nor banquet characters block movement.
 The [production pack](../art/easter-eggs/production/README.md) contains four
 12-pose atlases, two new props, selected concepts and exact generation prompts.
 Eight unchanged images export into one registered Flutter asset directory with
-52 named sprites. Pebble's creator-uploaded concept is used directly for idle;
+52 named sprites in the original checkpoint. The playtest revision adds two
+eight-frame banquet atlases, making ten images and 68 named sprites. Pebble's
+creator-uploaded concept is still used directly for idle;
 its SHA-256 remains `3aa8ee9aed2517ef1d29b56dcef25cab57fb0330a7b36830a0d3b05cecfa3987`.
 Ursula retains the selected three-quarter resting concept.
 
 The shared painter selects walk frames from travelled distance, greeting frames
 from encounter time, and quiet poses from game time. The orchard uses a 120 Hz
-procession with a minimum 82-unit gap, 0.9-second greetings and a fully off-screen
-left endpoint. NPCs depart even if the player waits; only reaching the right goal
+procession with a minimum 82-unit gap, two-second greetings and a fully off-screen
+left endpoint. During each greeting, the traveller stops completely, remaining
+visitors wait, and already-greeted friends continue left. A small "Hi!" bubble
+and numbered hint make each turn visible. Only one new greeting starts at a time;
+old snapshots with concurrent greetings finish them in order. NPCs depart even
+if the player waits; only reaching the right goal
 after their departure completes the stage. Reduced motion freezes decorative
 discussion poses; pause freezes the simulation and every cameo animation.
+
+Following the first iPhone review, the meeting's cat and gull are 25% larger.
+Existing cavern ceiling and silk artwork plus its teal light treatment supply
+twinkling colonies and nine softly wandering light orbs. Seeded smooth paths use
+the room clock; they do not reroll on repaint or advance the parked cavern.
+The banquet cat has an eight-pose paw lift. The gull takes off, flaps around a
+small six-second circuit and lands at its original position within a 14-second
+cycle. Both use game time and stay still under reduced motion or pause.
 
 Scenic and round-door controllers load the cameo pack only for the orchard and
 feast respectively. Cavern owns its meeting resources for the stage lifetime.
@@ -99,6 +113,9 @@ and releases all owned images on disposal. Existing art is not repainted.
 | `21d81d8` | 5-3 procession, greeting persistence, completion and campaign handoff |
 | `d958219` | 5-4 table, cameo placement and banquet framing |
 | `f46663c` | 5-1 optional meeting, return route and sensor/checkpoint tests |
+| `b0415aa` | 5-1 larger animals, reused cavern silk/colonies and wandering lights |
+| `7bcb836` | 5-3 two-second player stops, queued greetings and readable cues |
+| `9ad1976` | 5-4 cat paw-lift and gull flight art, timelines and asset integration |
 
 The later verification commit contains captures, documentation and lint cleanup.
 For a problem in one scene, use a scoped inverse change based on that scene's
@@ -119,6 +136,8 @@ The issue stays open for user playtesting and the later normal team workflow.
 ## Verification
 
 See the [dated evidence and reproduction commands](evidence/2026-10-03-teammate-cameos/README.md).
+The [iPhone playtest revision](evidence/2026-10-03-cameo-playtest-feedback/README.md)
+records the larger meeting animals, held orchard greetings and banquet actions.
 Automated traversal, saved-game validation and real Flutter painter captures
 cover all three additions. Physical phone performance, sensor calibration,
 touch comfort and final visual acceptance remain unverified.

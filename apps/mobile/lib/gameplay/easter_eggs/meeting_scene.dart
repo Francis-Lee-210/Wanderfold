@@ -115,7 +115,9 @@ void paintMeetingScene(
     x: 431,
     feet: base + 1,
     height: Cameo.pebble.height * 1.25,
-    action: (room.ticks ~/ 300).isEven ? CameoAction.idle : CameoAction.discuss,
+    action: reducedMotion || (room.ticks ~/ 300).isEven
+        ? CameoAction.idle
+        : CameoAction.discuss,
     seconds: seconds + 1,
     reducedMotion: reducedMotion,
   );
