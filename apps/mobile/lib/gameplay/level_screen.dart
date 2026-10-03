@@ -41,35 +41,22 @@ import 'audio/game_audio.dart';
 import 'audio/audioplayers_game_audio.dart';
 
 class BundledLevelPage extends StatefulWidget {
-  const BundledLevelPage({super.key, this.workshop = false});
-  final bool workshop;
+  const BundledLevelPage({super.key});
   @override
   State<BundledLevelPage> createState() => _BundledLevelPageState();
 }
 
 class _BundledLevelPageState extends State<BundledLevelPage> {
-  late final Future<Object> _document = rootBundle
-      .loadString(
-        widget.workshop
-            ? 'assets/levels/workshop-trial.v2.json'
-            : 'assets/levels/first-fold.v1.json',
-      )
-      .then(
-        (text) => widget.workshop
-            ? LevelDocumentV2.parse(jsonDecode(text))
-            : LevelDocumentV1.parse(jsonDecode(text)),
-      );
+  late final Future<LevelDocumentV1> _document = rootBundle
+      .loadString('assets/levels/first-fold.v1.json')
+      .then((text) => LevelDocumentV1.parse(jsonDecode(text)));
   @override
-  Widget build(BuildContext context) => FutureBuilder<Object>(
+  Widget build(BuildContext context) => FutureBuilder<LevelDocumentV1>(
     future: _document,
     builder: (context, snapshot) {
       if (snapshot.hasData) {
-        final document = snapshot.requireData;
-        if (document is LevelDocumentV2) {
-          return LevelScreen.v2(document: document);
-        }
         return LevelScreen(
-          document: document as LevelDocumentV1,
+          document: snapshot.requireData,
           title: 'The first fold',
         );
       }
