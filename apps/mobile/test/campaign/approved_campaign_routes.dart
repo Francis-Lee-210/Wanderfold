@@ -26,16 +26,21 @@ class ApprovedCampaignRoute {
     this.id, {
     this.origin = WorldInputOrigin.equivalent,
     this.onCheckpoint,
-  }) : document = LevelDocumentV2.parse(
-         jsonDecode(File('assets/levels/$id.v2.json').readAsStringSync()),
-       ) {
-    sim = LevelSimulation.fromV2(document);
+    this.onStep,
+    LevelDocumentV2? document,
+  }) : document =
+           document ??
+           LevelDocumentV2.parse(
+             jsonDecode(File('assets/levels/$id.v2.json').readAsStringSync()),
+           ) {
+    sim = LevelSimulation.fromV2(this.document);
   }
   final String id;
   final WorldInputOrigin origin;
   final LevelDocumentV2 document;
   late LevelSimulation sim;
   final void Function(ApprovedCampaignRoute)? onCheckpoint;
+  final void Function(ApprovedCampaignRoute)? onStep;
   void resumeCheckpoint(LevelCheckpoint checkpoint) {
     sim = LevelSimulation.fromV2(document)..restoreSavedCheckpoint(checkpoint);
     sim.setPaused(false);
@@ -80,6 +85,7 @@ class ApprovedCampaignRoute {
       }),
     );
     _jumpHeld = jump;
+    onStep?.call(this);
     if (events.contains(LevelEvent.checkpoint)) onCheckpoint?.call(this);
   }
 

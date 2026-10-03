@@ -14,8 +14,13 @@ const create = document => {
 }
 const levels = new URL('../../mobile/assets/levels/', import.meta.url)
 const names = readdirSync(levels).filter(name => name.endsWith('.v2.json'))
-for (const name of names) {
-  const source = JSON.parse(readFileSync(new URL(name, levels), 'utf8'))
+const experiments = new URL('../../mobile/test/fixtures/device_experiments/', import.meta.url)
+const fixtures = readdirSync(experiments).filter(name => name.endsWith('.v2.json'))
+assert.equal(names.length, 16, 'Retain fourteen tutorials, Garden Steps compatibility and the workshop sample')
+assert.equal(fixtures.length, 4, 'Retain all four reusable experiment fixtures outside the bundle')
+for (const file of [...names.map(name => new URL(name, levels)), ...fixtures.map(name => new URL(name, experiments))]) {
+  const name = file.pathname.split('/').at(-1)
+  const source = JSON.parse(readFileSync(file, 'utf8'))
   const call = create(source)
   const initial = call({ type: 'state' })
   assert.equal(initial.phase, 'playing', name)
@@ -120,7 +125,7 @@ for (const kind of ['ferryPlatform', 'tiltElevator']) {
   assert.match(call({ type: 'transport', id: 'vehicle', value: 700 }).error, /Stand/)
   call({ type: 'dispose' })
 }
-console.log(`Compiled JavaScript bridge passed: ${names.length} V2 maps, ${stations} mechanism stations, 2 live vehicles, movement-to-goal, lifecycle, and error boundaries.`)
+console.log(`Compiled JavaScript bridge passed: ${names.length} bundled V2 maps and ${fixtures.length} retained experiment fixtures, ${stations} mechanism stations, 2 live vehicles, movement-to-goal, lifecycle, and error boundaries.`)
 
 const cavernRoom = JSON.parse(readFileSync(new URL('../../mobile/test/fixtures/glowworm-sections-v1/glowworm-14.v2.json', import.meta.url), 'utf8'))
 cavernRoom.entities.find(e => e.kind === 'playerSpawn').x = 26

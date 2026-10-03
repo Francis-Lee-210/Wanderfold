@@ -114,7 +114,6 @@ void main() {
         id: 'three-bearings',
         chapter: 2,
         number: 2,
-        laboratory: false,
         summary: 'Historical compatibility sample',
         briefing: const [],
         document: LevelDocumentV2.parse(

@@ -49,7 +49,6 @@ void main() {
         '06bc3db71ea3d8376f62b0a2f2925996d2d819f104489893ffb124fea2fdc1f0',
       );
       expect(library.story, hasLength(18));
-      expect(library.levels.where((entry) => entry.laboratory), hasLength(4));
       expect(
         library.story.any((entry) => entry.id == 'nz-scenic-journey'),
         true,

@@ -13,7 +13,6 @@ class OfficialLevel {
     required this.id,
     required this.chapter,
     required this.number,
-    required this.laboratory,
     required this.summary,
     required Iterable<String> briefing,
     required this.document,
@@ -24,7 +23,6 @@ class OfficialLevel {
   }) : briefing = List.unmodifiable(briefing);
   final String id, summary;
   final int chapter, number;
-  final bool laboratory;
   final List<String> briefing;
   final LevelDocumentV2 document;
   final SectionedStage? sectioned;
@@ -34,16 +32,15 @@ class OfficialLevel {
   static final _storyTitlePrefix = RegExp(r'^[1-9][0-9]*-[1-9][0-9]* · ');
 
   /// Journey positions can change without rewriting a map or its saved hash.
-  String get title => laboratory
-      ? document.title
-      : (scenic != null
-                ? '$chapter-$number · ${scenic!.title}'
-                : roundDoor != null
-                ? '$chapter-$number · ${roundDoor!.title}'
-                : alpine != null
-                ? '$chapter-$number · ${alpine!.title}'
-                : sectioned?.title ?? document.title)
-            .replaceFirst(_storyTitlePrefix, '$chapter-$number · ');
+  String get title =>
+      (scenic != null
+              ? '$chapter-$number · ${scenic!.title}'
+              : roundDoor != null
+              ? '$chapter-$number · ${roundDoor!.title}'
+              : alpine != null
+              ? '$chapter-$number · ${alpine!.title}'
+              : sectioned?.title ?? document.title)
+          .replaceFirst(_storyTitlePrefix, '$chapter-$number · ');
   String get contentHash =>
       scenic?.contentHash ??
       roundDoor?.contentHash ??
@@ -55,7 +52,17 @@ class OfficialLevel {
 /// Curated metadata surrounds ordinary editor documents; it adds no world rules.
 class CampaignLibrary {
   /// Explicit removals, unlike a stage temporarily absent from this build.
-  static const retiredStageIds = {'colour-garden', 'three-bearings'};
+  static const retiredExperimentStageIds = {
+    'uncover-lab',
+    'ambient-lab',
+    'pressure-lab',
+    'region-lab',
+  };
+  static const retiredStageIds = {
+    'colour-garden',
+    'three-bearings',
+    ...retiredExperimentStageIds,
+  };
 
   CampaignLibrary({
     required Map<int, String> chapters,
@@ -69,6 +76,7 @@ class CampaignLibrary {
     }
     for (final level in this.levels) {
       if (!RegExp(r'^[a-z][a-z0-9-]{0,63}$').hasMatch(level.id) ||
+          retiredExperimentStageIds.contains(level.id) ||
           !this.chapters.containsKey(level.chapter) ||
           level.number < 1 ||
           level.number > 16) {
@@ -76,7 +84,7 @@ class CampaignLibrary {
       }
     }
     final positions = this.levels
-        .map((e) => '${e.laboratory}:${e.chapter}:${e.number}')
+        .map((e) => '${e.chapter}:${e.number}')
         .toSet();
     if (positions.length != this.levels.length) {
       throw const FormatException('Repeated official position.');
@@ -84,11 +92,9 @@ class CampaignLibrary {
   }
   final Map<int, String> chapters;
   final List<OfficialLevel> levels;
-  List<OfficialLevel> get story =>
-      levels.where((e) => !e.laboratory).toList(growable: false);
+  List<OfficialLevel> get story => levels;
   OfficialLevel byId(String id) => levels.firstWhere((e) => e.id == id);
   OfficialLevel? next(OfficialLevel level) {
-    if (level.laboratory) return null;
     final ordered = story;
     final index = ordered.indexWhere((e) => e.id == level.id);
     return index >= 0 && index + 1 < ordered.length ? ordered[index + 1] : null;
@@ -128,7 +134,8 @@ class CampaignLibrary {
           row['id'] is! String ||
           row['chapter'] is! int ||
           row['number'] is! int ||
-          !['story', 'laboratory'].contains(row['kind']) ||
+          row['kind'] != 'story' ||
+          retiredExperimentStageIds.contains(row['id']) ||
           row['asset'] is! String ||
           !RegExp(r'^[a-z][a-z0-9-]{0,63}\.(v2|stage)\.json$')
               .hasMatch(row['asset'] as String) ||
@@ -196,7 +203,6 @@ class CampaignLibrary {
           id: row['id'] as String,
           chapter: row['chapter'] as int,
           number: row['number'] as int,
-          laboratory: row['kind'] == 'laboratory',
           summary: row['summary'] as String,
           briefing: (row['briefing'] as List).cast<String>(),
           document: document,
@@ -208,11 +214,9 @@ class CampaignLibrary {
       );
     }
     levels.sort(
-      (a, b) => a.laboratory == b.laboratory
-          ? (a.chapter == b.chapter
-                ? a.number.compareTo(b.number)
-                : a.chapter.compareTo(b.chapter))
-          : (a.laboratory ? 1 : -1),
+      (a, b) => a.chapter == b.chapter
+          ? a.number.compareTo(b.number)
+          : a.chapter.compareTo(b.chapter),
     );
     return CampaignLibrary(chapters: chapters, levels: levels);
   }

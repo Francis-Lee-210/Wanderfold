@@ -159,7 +159,7 @@ void main(List<String> arguments) {
         verification.isCheckpointVisited(1),
     'parsed replay diverged from the recorded run',
   );
-  final file = File('assets/replays/prism-crossing-folding-shore.json');
+  final file = File('assets/replays/prism-crossing-folding-cleanup.json');
   if (arguments.contains('--check')) {
     require(file.readAsStringSync() == text, 'replay fixture drift');
   } else {
