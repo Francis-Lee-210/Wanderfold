@@ -973,7 +973,7 @@ PR UI evidence; they do not stand in for the live checks above.
 The owner authorized updating existing PR #110 and marking it Ready for review,
 with `Related to #105` and all deferred acceptance stated explicitly. Its title
 retains the repository's `feat(deploy): ...` convention, and its body preserves
-the exact headings and checklist wording from `.github/pull_request_template.md`.
+the exact headings and checklist wording from `.github/PULL_REQUEST_TEMPLATE.md`.
 
 Fresh checks on the pending mobile/default-origin source passed:
 
