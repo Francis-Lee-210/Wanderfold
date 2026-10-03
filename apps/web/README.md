@@ -15,6 +15,8 @@ sign-in does not apply these creation requirements. Run
 isolated Chromium/WebKit confirmation, visibility and responsive-reset checks.
 See [password evidence](../../docs/evidence/2026-10-01-passwords/README.md)
 and the [approved follow-up plan](../../docs/WEB_AUTHORING_PLAN.md).
+Password-reset completion retains its confirmation after the router consumes
+the token; see the [PR #116 regression evidence](../../docs/evidence/2026-10-03-reset-confirmation/README.md).
 
 This workspace contains the desktop-first React and TypeScript Web application. Vite provides the local development server and production build.
 

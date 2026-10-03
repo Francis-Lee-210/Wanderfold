@@ -10,7 +10,7 @@ import { createServer } from 'vite'
 
 const root = fileURLToPath(new URL('../../..', import.meta.url))
 const webRoot = fileURLToPath(new URL('..', import.meta.url))
-const screenshots = join(root, 'docs/evidence/2026-09-29-issue48')
+const screenshots = process.env.EVIDENCE_DIR ?? join(root, 'docs/evidence/2026-09-29-issue48')
 const webOrigin = 'http://127.0.0.1:5173'
 const apiOrigin = 'http://127.0.0.1:3000'
 const inboxOrigin = 'http://127.0.0.1:8025'
@@ -77,6 +77,7 @@ async function accountFlow(name, browserType) {
     await inbox.screenshot({ path: join(screenshots, `${name.toLowerCase()}-password-reset.png`), fullPage: true })
     await inbox.getByLabel('Username or email').fill(email)
     await inbox.locator('input[name="password"]').fill(newPassword)
+    assert.equal(await inbox.getByRole('status').getByText(/Existing sessions were revoked/).isVisible(), true, `${name}: reset confirmation survives sign-in form interaction`)
     await inbox.getByRole('button', { name: /Sign in/ }).click()
     await inbox.getByText(`${email} · Verified email · Signed in`).waitFor()
     assert.deepEqual(errors, [], `${name}: uncaught browser errors`)
