@@ -6,7 +6,7 @@ import { createServer } from 'vite'
 import { canonicalHash, createLevelV2 } from '@journalocracy/contracts'
 
 const root = fileURLToPath(new URL('../../..', import.meta.url))
-const evidence = fileURLToPath(new URL('../../../docs/evidence/2026-10-01-issue84/', import.meta.url))
+const evidence = process.env.EVIDENCE_DIR ? `${process.env.EVIDENCE_DIR.replace(/\/$/, '')}/` : fileURLToPath(new URL('../../../docs/evidence/2026-10-01-issue84/', import.meta.url))
 const originalId = '8eebeb3a-1b30-400e-8626-748884bd69ed'
 const originalDocument = createLevelV2('Project link rehearsal')
 const originalHash = await canonicalHash(originalDocument)
@@ -153,8 +153,8 @@ async function checkBrowser(name, browserType, origin) {
     await page.getByLabel('Level title').waitFor()
     assert.equal(new URL(page.url()).pathname, `/projects/${originalId}`)
 
-    // Delay the actual BrowserDraft Web Lock, then traverse back to the still
-    // mounted editor before its older navigation continuation can settle.
+    // Delay the actual BrowserDraft Web Lock, then cancel the blocked
+    // navigation before its older recovery continuation can settle.
     await waitForNavigation('initial project recovery did not settle', () => document.querySelector('.recovery-status')?.classList.contains('is-saved'))
     assert.ok(await page.evaluate(() => window.__hasRecoveryHook?.()), `${name}: recovery fixture must intercept the actual Web Lock method`)
     await page.evaluate(() => { window.__holdRecovery = true; window.__historyEditor = document.querySelector('.project-editor') })
@@ -163,7 +163,8 @@ async function checkBrowser(name, browserType, origin) {
     await traverseHistory('back', '/')
     await waitForNavigation('delayed browser recovery did not request its Web Lock', () => window.__heldRecovery.length > 0)
     assert.ok(await page.evaluate(() => window.__historyEditor.isConnected), 'The editor must remain mounted while recovery is held')
-    await traverseHistory('forward', '/projects/' + originalId)
+    await waitForNavigation('blocked Back did not restore the editor URL', id => location.pathname === '/projects/' + id, originalId)
+    await page.getByRole('button', { name: 'Keep editing', exact: true }).click()
     await page.evaluate(async () => {
       window.__holdRecovery = false
       await Promise.all(window.__heldRecovery.splice(0).map(release => release()))

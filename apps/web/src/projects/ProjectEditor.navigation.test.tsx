@@ -1,8 +1,8 @@
 import { useEffect, useSyncExternalStore } from 'react'
 import type { ReactNode } from 'react'
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import App from '../App'
+import { renderApp } from '../test/render-app'
 import { BrowserDraft, blankSheet } from '../editor/view/browser-draft'
 import { RecoveryStore } from '../editor/core/recovery'
 import { LocalApi, localApi } from './api'
@@ -51,7 +51,7 @@ afterEach(() => {
 })
 
 async function openEditor() {
-  render(<App />)
+  renderApp()
   fireEvent.click(await screen.findByRole('button', { name: 'Open saved map' }))
   return screen.findByLabelText('Level title')
 }
@@ -65,7 +65,7 @@ async function traverse(delta: number) {
 }
 
 describe('ProjectEditor guarded application navigation', () => {
-  it.each(['saved', 'failed'] as const)('ignores an older %s recovery result after Back then Forward returns to the mounted editor', async outcome => {
+  it.each(['saved', 'failed'] as const)('ignores an older %s recovery result after cancelling blocked Back navigation', async outcome => {
     const title = await openEditor()
     const flush = vi.spyOn(BrowserDraft.prototype, 'flush')
     deferLocks = true
@@ -73,9 +73,8 @@ describe('ProjectEditor guarded application navigation', () => {
     await traverse(-1)
     expect(pendingLocks).toHaveLength(1)
     expect(flush).toHaveBeenCalledOnce()
-    expect(location.pathname).toBe('/')
-    await traverse(1)
-    expect(location.pathname).toBe(`/projects/${record.id}`)
+    await waitFor(() => expect(location.pathname).toBe(`/projects/${record.id}`))
+    fireEvent.click(screen.getByRole('button', { name: 'Keep editing' }))
     await act(async () => { pendingLocks[0][outcome === 'saved' ? 'save' : 'fail']() })
     expect(screen.getByLabelText('Level title')).toBe(title)
     expect(title).toHaveValue('Latest edit')
@@ -89,7 +88,7 @@ describe('ProjectEditor guarded application navigation', () => {
     deferLocks = true
     fireEvent.change(title, { target: { value: 'Latest edit' } })
     await traverse(-1)
-    await traverse(1)
+    await waitFor(() => expect(location.pathname).toBe(`/projects/${record.id}`))
     await traverse(-1)
     expect(flush).toHaveBeenCalledTimes(2)
     expect(pendingLocks).toHaveLength(2)
@@ -120,6 +119,19 @@ describe('ProjectEditor guarded application navigation', () => {
     await waitFor(() => expect(location.pathname).toBe(`/projects/${record.id}`))
     expect(screen.getByLabelText('Level title')).toBe(reopened)
     expect(reopened).toHaveValue('Another unsafe edit')
+  })
+
+  it('keeps the same editor and pending edits across query/hash-only navigation', async () => {
+    const { router } = renderApp()
+    fireEvent.click(await screen.findByRole('button', { name: 'Open saved map' }))
+    const title = await screen.findByLabelText('Level title')
+    fireEvent.change(title, { target: { value: 'Retained in this editor' } })
+    await act(async () => { await router.navigate(`/projects/${record.id}#local-section`) })
+    expect(screen.getByLabelText('Level title')).toBe(title)
+    expect(title).toHaveValue('Retained in this editor')
+    await act(async () => { await router.navigate(`/projects/${record.id}?unused=1`) })
+    expect(screen.getByLabelText('Level title')).toBe(title)
+    expect(title).toHaveValue('Retained in this editor')
   })
 
   it('replaces the current project history entry when reloading a conflicting database revision', async () => {
