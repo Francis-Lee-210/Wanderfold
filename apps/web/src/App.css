@@ -1072,7 +1072,7 @@
 .theme-choice select { width: 100%; min-width: 0; padding: 8px; border: 1px solid var(--line); border-radius: 6px; background: #f9f3e6; color: #223c42; font: inherit; }
 .theme-guidance { margin: -4px 12px 10px; font-size: 10px; line-height: 1.45; }
 .placement-settings { margin: 12px; padding: 10px; border: 1px solid #5c8b7a; border-radius: 5px; background: #fff9ed; }
-.placement-settings h2 { margin: 0 0 6px; font-size: 11px; line-height: 1.3; }
+.placement-settings h2 { margin: 0 0 6px; font-size: 12px; line-height: 1.3; }
 .placement-settings .micro-copy { margin: 6px 0; font-size: 10px; line-height: 1.4; }
 .placement-settings .field { margin-bottom: 4px; }
 .placement-settings .field input { height: 28px; padding: 4px 6px; }
