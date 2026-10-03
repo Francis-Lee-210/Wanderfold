@@ -1,8 +1,15 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
 import '../gameplay/level_screen.dart';
+import '../gameplay/run_completion.dart';
+import '../gameplay/glowworm/glowworm_controller.dart';
+import '../gameplay/glowworm/gouache_assets.dart';
+import '../story/story_catalogue.dart';
+import '../story/story_player_page.dart';
+import '../story/story_replay_strip.dart';
 import '../gameplay/campus/campus_appearance.dart';
 import '../gameplay/level_menu.dart';
 import '../gameplay/world/level_checkpoint.dart';
@@ -33,12 +40,11 @@ class _CampaignPageState extends State<CampaignPage> {
   int? _chapter;
   String? _selectedId;
   String? _lastSuggestion;
-  bool? _labs;
 
   @override
   void initState() {
     super.initState();
-    if (!widget.controller.initialized) widget.controller.load();
+    unawaited(widget.controller.stories.initialize());
   }
 
   @override
@@ -52,7 +58,6 @@ class _CampaignPageState extends State<CampaignPage> {
     setState(() {
       _opening = true;
       _chapter = level.chapter;
-      _labs = level.laboratory;
       _selectedId = level.id;
     });
     try {
@@ -61,15 +66,10 @@ class _CampaignPageState extends State<CampaignPage> {
       if (mounted) {
         setState(() {
           _opening = false;
-          // Return to the next story step after play. Independent experiments
-          // keep their own selection; choosing a card never writes progress.
-          if (!level.laboratory) {
-            // Next replaces this route, so its future can end before the
-            // subsequent run. Keep following progress instead of pinning an ID.
-            _chapter = null;
-            _labs = null;
-            _selectedId = null;
-          }
+          // Next replaces this route, so its future can end before the
+          // subsequent run. Keep following progress instead of pinning an ID.
+          _chapter = null;
+          _selectedId = null;
           _alignSelection = true;
         });
       }
@@ -165,7 +165,7 @@ class _CampaignPageState extends State<CampaignPage> {
         ),
         children: [
           const Text(
-            'Reset cleared stages, saved checkpoints and best results on this device. Your settings, workshop maps and playtest reports are kept.',
+            'Reset cleared stages, saved checkpoints, story unlocks and best results on this device. Your settings, workshop maps and playtest reports are kept.',
           ),
           OutlinedButton.icon(
             style: LevelMenuPanel.warningStyle,
@@ -177,12 +177,11 @@ class _CampaignPageState extends State<CampaignPage> {
       ),
     );
     if (confirm == true) {
-      await widget.controller.reset();
+      await widget.controller.stories.reset();
       if (mounted && widget.controller.error == null) {
         setState(() {
           _chapter = null;
           _selectedId = null;
-          _labs = null;
           _alignSelection = true;
         });
       }
@@ -286,10 +285,7 @@ class _CampaignPageState extends State<CampaignPage> {
   Widget _journey(CampaignLibrary library) {
     final controller = widget.controller;
     final next = controller.progress.suggested(library);
-    if (_chapter == null &&
-        _labs == null &&
-        _selectedId == null &&
-        _lastSuggestion != next.id) {
+    if (_chapter == null && _selectedId == null && _lastSuggestion != next.id) {
       _lastSuggestion = next.id;
       _alignSelection = true;
     }
@@ -297,10 +293,7 @@ class _CampaignPageState extends State<CampaignPage> {
         .where((chapter) => library.story.any((e) => e.chapter == chapter.key))
         .toList();
     final chapter = _chapter ?? next.chapter;
-    final labs = _labs ?? next.laboratory;
-    final rows = library.levels
-        .where((e) => e.laboratory == labs && (labs || e.chapter == chapter))
-        .toList();
+    final rows = library.levels.where((e) => e.chapter == chapter).toList();
     final selected = rows.firstWhere(
       (e) => e.id == _selectedId,
       orElse: () =>
@@ -311,7 +304,7 @@ class _CampaignPageState extends State<CampaignPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _chapters(library, chapters, chapter, labs),
+          _chapters(library, chapters, chapter),
           const SizedBox(height: 8),
           Expanded(
             child: LayoutBuilder(
@@ -337,7 +330,7 @@ class _CampaignPageState extends State<CampaignPage> {
                   controller: _stagesScroll,
                   thumbVisibility: true,
                   child: GridView.builder(
-                    key: ValueKey('campaign-stages-$labs-$chapter'),
+                    key: ValueKey('campaign-stages-$chapter'),
                     controller: _stagesScroll,
                     padding: const EdgeInsets.only(right: 6, bottom: 4),
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -369,6 +362,7 @@ class _CampaignPageState extends State<CampaignPage> {
             ),
           ),
           if (controller.error != null) _saveWarning(),
+          StoryReplayStrip(controller: controller, chapter: chapter),
           _launch(selected),
         ],
       ),
@@ -379,7 +373,6 @@ class _CampaignPageState extends State<CampaignPage> {
     CampaignLibrary library,
     List<MapEntry<int, String>> chapters,
     int selected,
-    bool labs,
   ) => Container(
     padding: const EdgeInsets.only(left: 12, right: 4),
     decoration: BoxDecoration(
@@ -392,9 +385,7 @@ class _CampaignPageState extends State<CampaignPage> {
       children: [
         Expanded(
           child: Text(
-            labs
-                ? 'Device experiments'
-                : '$selected · ${library.chapters[selected]}',
+            '$selected · ${library.chapters[selected]}',
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
@@ -409,22 +400,10 @@ class _CampaignPageState extends State<CampaignPage> {
         for (final chapter in chapters)
           _chapterButton(
             tooltip: '${chapter.key} · ${chapter.value}',
-            selected: !labs && selected == chapter.key,
+            selected: selected == chapter.key,
             child: Text('${chapter.key}'),
             onPressed: () => setState(() {
-              _labs = false;
               _chapter = chapter.key;
-              _selectedId = null;
-              _alignSelection = true;
-            }),
-          ),
-        if (library.levels.any((e) => e.laboratory))
-          _chapterButton(
-            tooltip: 'Device experiments',
-            selected: labs,
-            child: const Icon(Icons.science_outlined, size: 22),
-            onPressed: () => setState(() {
-              _labs = true;
               _selectedId = null;
               _alignSelection = true;
             }),
@@ -589,6 +568,48 @@ class CampaignSaveStatus extends StatelessWidget {
   );
 }
 
+Future<void> openOfficialJourney(
+  BuildContext context,
+  CampaignController campaign,
+) async {
+  final stories = campaign.stories;
+  if (stories.openingJourney || stories.sessionActive) return;
+  stories.openingJourney = true;
+  try {
+    await stories.initialize();
+    if (!context.mounted) return;
+    var pending = stories.progress.pending;
+    if (pending == null) {
+      for (final index in [2, 3, 5]) {
+        if (stories.unlocked(index) &&
+            !stories.handled(index) &&
+            await stories.queue(index)) {
+          break;
+        }
+      }
+      pending = stories.progress.pending;
+    }
+    if (pending != null && pending.id != storyIds[4]) {
+      final index = storyIds.indexOf(pending.id);
+      if (!context.mounted || !await presentStory(context, stories, index)) {
+        return;
+      }
+      if (index != 1) await stories.handedOff(pending.id);
+    } else if (pending == null && await stories.queue(0)) {
+      if (!context.mounted || !await presentStory(context, stories, 0)) return;
+      await stories.handedOff(storyIds[0]);
+    }
+    if (!context.mounted) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => CampaignPage(controller: campaign),
+      ),
+    );
+  } finally {
+    stories.openingJourney = false;
+  }
+}
+
 Future<void> openOfficialLevel(
   BuildContext context,
   CampaignController controller,
@@ -596,6 +617,38 @@ Future<void> openOfficialLevel(
   bool replace = false,
 }) async {
   if (!controller.canPlay(level)) return;
+  GouacheAssets? preparedEntrance;
+  await controller.stories.initialize();
+  if (!context.mounted || !controller.canPlay(level)) return;
+  final pending = controller.stories.progress.pending;
+  if (pending != null && ![storyIds[1], storyIds[4]].contains(pending.id)) {
+    final index = storyIds.indexOf(pending.id);
+    if (!await presentStory(context, controller.stories, index)) return;
+    await controller.stories.handedOff(pending.id);
+    if (!context.mounted) return;
+  }
+  if (level.id == 'glowworm-cavern') {
+    final queued = await controller.stories.queue(1);
+    if (!context.mounted) return;
+    if (queued) {
+      // Prepare the actual stage artwork while its input/timeline do not yet
+      // exist. The stage adopts these same images after the painted last shot.
+      try {
+        preparedEntrance = await GouacheAssets.load();
+      } catch (_) {
+        // The normal stage loader retains its visible error/retry behaviour.
+      }
+      if (!context.mounted ||
+          !await presentStory(context, controller.stories, 1)) {
+        preparedEntrance?.dispose();
+        return;
+      }
+    }
+    if (!context.mounted) {
+      preparedEntrance?.dispose();
+      return;
+    }
+  }
   final checkpoint = controller.resumeFor(level);
   final warning = controller.resumeWarnings[level.id];
   if (warning != null) {
@@ -611,14 +664,25 @@ Future<void> openOfficialLevel(
         children: [Text(warning)],
       ),
     );
-    if (!context.mounted) return;
+    if (!context.mounted) {
+      preparedEntrance?.dispose();
+      return;
+    }
   }
   controller.enter(level);
+  if (level.id == 'glowworm-cavern' && controller.stories.handled(1)) {
+    await controller.stories.handedOff(storyIds[1]);
+    if (!context.mounted) {
+      preparedEntrance?.dispose();
+      return;
+    }
+  }
   final route = MaterialPageRoute<void>(
     builder: (_) => _CampaignPlayPage(
       level: level,
       controller: controller,
       checkpoint: checkpoint,
+      preparedEntrance: preparedEntrance,
     ),
   );
   if (replace) {
@@ -633,7 +697,9 @@ class _CampaignPlayPage extends StatefulWidget {
     required this.level,
     required this.controller,
     this.checkpoint,
+    this.preparedEntrance,
   });
+  final GouacheAssets? preparedEntrance;
   final LevelCheckpoint? checkpoint;
   final OfficialLevel level;
   final CampaignController controller;
@@ -643,6 +709,8 @@ class _CampaignPlayPage extends StatefulWidget {
 
 class _CampaignPlayPageState extends State<_CampaignPlayPage> {
   bool _opening = false;
+  bool _storyBlocking = false;
+  GlowwormController? _glowworm;
   AlpineController? _alpine;
   RoundDoorController? _roundDoor;
   ScenicController? _scenic;
@@ -650,13 +718,27 @@ class _CampaignPlayPageState extends State<_CampaignPlayPage> {
   @override
   void initState() {
     super.initState();
-    if (widget.level.scenic case final stage?) {
-      _scenic = ScenicController(
+    if (widget.level.sectioned case final stage?) {
+      _glowworm = GlowwormController(
         stage: stage,
         checkpoint: widget.checkpoint,
         saveCheckpoint: (checkpoint) =>
             widget.controller.saveCheckpoint(widget.level, checkpoint),
-        onCompleted: (run) => widget.controller.complete(widget.level, run),
+        onCompleted: _completed,
+      )..assets = widget.preparedEntrance;
+    }
+    if (widget.level.scenic case final stage?) {
+      _scenic = ScenicController(
+        resumeStoryDeparture:
+            widget.controller.stories.progress.pending?.id == storyIds[4],
+        beforeTowerDeparture: _towerStory,
+        onOrchardCommitted: () =>
+            widget.controller.stories.handedOff(storyIds[4]),
+        stage: stage,
+        checkpoint: widget.checkpoint,
+        saveCheckpoint: (checkpoint) =>
+            widget.controller.saveCheckpoint(widget.level, checkpoint),
+        onCompleted: _completed,
       );
     }
     if (widget.level.roundDoor case final stage?) {
@@ -665,7 +747,7 @@ class _CampaignPlayPageState extends State<_CampaignPlayPage> {
         checkpoint: widget.checkpoint,
         saveCheckpoint: (checkpoint) =>
             widget.controller.saveCheckpoint(widget.level, checkpoint),
-        onCompleted: (run) => widget.controller.complete(widget.level, run),
+        onCompleted: _completed,
       );
     }
     if (widget.level.alpine case final stage?) {
@@ -674,9 +756,52 @@ class _CampaignPlayPageState extends State<_CampaignPlayPage> {
         checkpoint: widget.checkpoint,
         saveCheckpoint: (checkpoint) =>
             widget.controller.saveCheckpoint(widget.level, checkpoint),
-        onCompleted: (run) => widget.controller.complete(widget.level, run),
+        onCompleted: _completed,
       );
     }
+  }
+
+  int? get _completionStory => switch (widget.level.id) {
+    'glowworm-cavern' => 2,
+    'alpine-ascent' => 3,
+    'round-door-journey' => 5,
+    _ => null,
+  };
+
+  void _completed(RunCompletion run) {
+    if (_storyBlocking) return;
+    widget.controller.complete(widget.level, run);
+    if (_completionStory != null) {
+      setState(() => _storyBlocking = true);
+      unawaited(_afterClear());
+    }
+  }
+
+  Future<void> _afterClear() async {
+    try {
+      await widget.controller.retrySave();
+      await _glowworm?.pause(save: false);
+      await _alpine?.pause(save: false);
+      await _roundDoor?.pause(save: false);
+      final stories = widget.controller.stories;
+      await stories.reconcile();
+      final index = _completionStory!;
+      final queued = await stories.queue(index);
+      if (!mounted) return;
+      if (queued && await presentStory(context, stories, index)) {
+        await stories.handedOff(storyIds[index]);
+      }
+    } finally {
+      if (mounted) setState(() => _storyBlocking = false);
+    }
+  }
+
+  Future<bool> _towerStory() async {
+    final stories = widget.controller.stories;
+    if (stories.handled(4)) return true;
+    final queued = await stories.queue(4, towerDeparture: true);
+    if (!mounted) return false;
+    return queued && await presentStory(context, stories, 4);
   }
 
   Widget _completionDetails(BuildContext context) {
@@ -685,11 +810,29 @@ class _CampaignPlayPageState extends State<_CampaignPlayPage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         CampaignSaveStatus(controller: widget.controller),
+        if (_completionStory != null &&
+            !widget.controller.stories.handled(_completionStory!))
+          FilledButton(
+            onPressed: _storyBlocking
+                ? null
+                : () {
+                    setState(() => _storyBlocking = true);
+                    unawaited(_afterClear());
+                  },
+            child: const Text('Continue story'),
+          ),
         if (next != null)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),
             child: FilledButton(
-              onPressed: _opening || !widget.controller.canPlay(next)
+              onPressed:
+                  _opening ||
+                      _storyBlocking ||
+                      (_completionStory != null &&
+                          !widget.controller.stories.handled(
+                            _completionStory!,
+                          )) ||
+                      !widget.controller.canPlay(next)
                   ? null
                   : () async {
                       setState(() => _opening = true);
@@ -740,11 +883,12 @@ class _CampaignPlayPageState extends State<_CampaignPlayPage> {
       }
       if (widget.level.sectioned case final stage?) {
         return GlowwormPage(
+          controller: _glowworm,
           stage: stage,
           checkpoint: widget.checkpoint,
           saveCheckpoint: (checkpoint) =>
               widget.controller.saveCheckpoint(widget.level, checkpoint),
-          onCompleted: (run) => widget.controller.complete(widget.level, run),
+          onCompleted: _completed,
           completionDetails: _completionDetails(context),
         );
       }
@@ -758,7 +902,7 @@ class _CampaignPlayPageState extends State<_CampaignPlayPage> {
         title: widget.level.title,
         instructions: widget.level.briefing,
         exitLabel: 'Return to journey',
-        onCompleted: (run) => widget.controller.complete(widget.level, run),
+        onCompleted: _completed,
         completionDetails: _completionDetails(context),
       );
     },

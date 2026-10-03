@@ -19,6 +19,7 @@ This is a concise, living reference for Foundation toolchain, dependency, worksp
 | Key package | Manifest declaration | Current resolution |
 |---|---:|---:|
 | React / React DOM | `^19.2.8` | `19.2.8` |
+| React Router (Web) | `8.4.0` | `8.4.0` |
 | Vite | `^8.2.2` | `8.2.2` |
 | TypeScript | `6.0.2` | `6.0.2` |
 | Fastify | `5.12.5` | `5.12.5` |
@@ -26,6 +27,30 @@ This is a concise, living reference for Foundation toolchain, dependency, worksp
 | Vitest | `4.1.11` | `4.1.11` |
 
 The manifests and lockfiles are the source of truth. A caret declaration such as `^19.2.8` permits compatible updates, so `npm install` can change the resolved lockfile version without changing that manifest line. Dart `^3.13.2` is also a compatibility constraint; `pubspec.lock` locks Dart packages but does not independently pin Flutter.
+
+Issue #107 adds React Router only to the Web runtime dependencies. Version 8.4.0
+requires Node >=22.22.0 and React/React DOM >=19.2.7, satisfied by this baseline.
+Its two new transitive packages are `@remix-run/route-pattern` and `cookie-es`;
+existing package resolutions and install-script policy are unchanged. See the
+[migration evidence](evidence/2026-10-03-react-router/README.md) for clean-snapshot
+validation and the separately identified pre-existing audit findings.
+
+## Dependency security update (Issue #113)
+
+Fastify is pinned to `5.12.5`. The npm-generated lockfile also updates all
+`fast-uri` 3.x copies to `3.1.8`, its 4.x copy to `4.2.1`, `undici` to `8.11.2`
+and `brace-expansion` to `5.0.12`. These are targeted compatible updates within
+existing major-version constraints; no other package versions, overrides,
+Node/npm pins or install-script approvals change.
+
+Although Web declares jsdom for tests, Better Auth's optional Vitest/jsdom peer
+chain also reaches undici in the production dependency graph. Verify both the
+full and production-only audits instead of assuming `--omit=dev` removes it.
+See the [security-fix evidence](evidence/2026-10-03-dependency-security/README.md)
+for exact source baselines, clean-install/build results, real database/browser
+regressions and compatibility with the separate React Router migration.
+Both branches were subsequently synchronized with main `29b2f2e` and revalidated;
+see the [main-sync evidence](evidence/2026-10-03-main-sync/README.md).
 
 ## Change Safeguards
 
@@ -167,6 +192,15 @@ See the [README event table](../README.md#continuous-integration) for day-to-day
 - Preserve `contents: read`, dependency caches, pinned SDKs, `npm ci`, and
   `flutter pub get --enforce-lockfile`. The Pub cache key includes the Flutter
   version and `pubspec.lock` hash. Analyze/test use `--no-pub` after installation.
+- GitHub-hosted runners restore the remote npm and Flutter caches. When
+  `CI_RUNNER` selects the temporary persistent runner, reuse its local caches
+  instead of transferring them again. For `actions/setup-node@v6`, both the
+  explicit `cache` input and automatic `package-manager-cache` must be disabled
+  on that runner; otherwise the root `packageManager` field re-enables npm
+  caching. Node still comes from `.nvmrc`, and `npm ci` still installs and
+  verifies the locked dependency graph. This avoids the observed 789 MiB,
+  four-minute npm cache restore without increasing the PR timeout or omitting
+  any checks.
 - Keep cancellation for successive runs of the same PR, and for successive
   manual full runs on the same ref. Manual runs remain separate from automatic
   runs; do not start both unnecessarily.

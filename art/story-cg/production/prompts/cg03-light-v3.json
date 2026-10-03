@@ -1,0 +1,9 @@
+{
+  "prompt": "Use case: precise-object-edit. Image 1 is the edit target: the approved wide shore scene. Image 2 is a supporting reference: its corrected central palette has the required twelve-well grid. In Image 1 change ONLY the small palette held by the traveller: make the supported case about 30 percent wider so all wells are readable, and replace its tray with the EXACT TWO ROWS OF SIX round wells seen in the middle of Image 2. Count six across the far row and six across the near row. Twelve total. Cyan and the light enter ONLY first top-left well; eleven remain empty cream. Adapt supporting hand contacts naturally, no extra fingers. Keep traveller outfit, body location and scale, headlamp, shore, boat, cave exit, light trail, scenery, brush texture, lighting and 2.33:1 landscape framing unchanged. No inset or label, no captions. Return the complete wide scene with all surrounding landscape preserved. This is a precise prop correction; do not copy Image 2's multi-vignette layout.",
+  "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-ff353255-f736-4f25-8b51-339b9278af88.png",
+  "references": [
+    "masters/cg03/cg03-light-v2.png",
+    "masters/cg03/cg03-page01-v2.png"
+  ],
+  "result": "masters/cg03/cg03-light-v3.png"
+}

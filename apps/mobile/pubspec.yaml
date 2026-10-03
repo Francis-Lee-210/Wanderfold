@@ -68,10 +68,18 @@ flutter:
   uses-material-design: true
 
   assets:
+    - assets/art/story-cg/
+    - assets/art/story-cg/cg01/
+    - assets/art/story-cg/cg02/
+    - assets/art/story-cg/cg03/
+    - assets/art/story-cg/cg04/
+    - assets/art/story-cg/cg05/
+    - assets/art/story-cg/cg06/
     - assets/art/glowworm/
     - assets/art/alpine/
     - assets/art/round-door/
     - assets/art/scenic/
+    - assets/art/easter-eggs/
     - assets/art/campus-comic/
     - assets/audio/
     - assets/replays/

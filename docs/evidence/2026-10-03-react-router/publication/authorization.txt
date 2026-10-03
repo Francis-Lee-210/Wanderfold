@@ -1,0 +1,6 @@
+
+> @journalocracy/web@0.0.0 test:authorization
+> node scripts/authorization-browser-check.mjs
+
+Chromium: anonymous, author, admin, role change and expired session passed
+WebKit: anonymous, author, admin, role change and expired session passed

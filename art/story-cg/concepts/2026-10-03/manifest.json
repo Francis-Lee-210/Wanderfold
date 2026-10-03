@@ -1,0 +1,792 @@
+{
+  "schemaVersion": 1,
+  "kind": "concept-review-only",
+  "date": "2026-10-03",
+  "sourceCommit": "a49b8d2a9fb37037b7e9aa5de61d008a2a3d1475",
+  "generator": "Built-in image_gen",
+  "selected": [
+    "S01-B",
+    "S02",
+    "S03",
+    "S04-CYAN",
+    "S04-WHITE",
+    "S05",
+    "S06"
+  ],
+  "sourceDocuments": [
+    "docs/SWAYBOUND_STORY_CG_GUIDE.md",
+    "docs/SWAYBOUND_CHAPTERS_1_TO_4_COMIC_ART_REMAKE_GUIDE.md",
+    "docs/SWAYBOUND_CAMPAIGN.md"
+  ],
+  "notes": [
+    "Generated raster originals copied without re-encoding.",
+    "Focus rectangles are indicative review crops, not production camera metadata.",
+    "No runtime bundle, gameplay, save or dependency changes.",
+    "All directions remain unselected.",
+    "Phone expansion revision adds teacher-free S01 pages and 30 independent landscape shots."
+  ],
+  "samples": [
+    {
+      "id": "S01-A",
+      "title": "Campus Days \u2014 measured rhythm",
+      "subtitle": "Regular panels, balanced beats",
+      "decision": "Choose this if clear chronology and an even reading pace matter most.",
+      "image": "images/s01-a-campus-measured-v2-no-teacher.png",
+      "width": 1844,
+      "height": 853,
+      "sha256": "95a253a720db56452be39e4b714e07d17156b586733f88b40554916721d0ee51",
+      "status": "candidate - awaiting user selection",
+      "prompt": "prompts/s01-a-initial.txt",
+      "references": [
+        {
+          "path": "art/campus-comic/p1/images/c01-a-v4.png",
+          "sha256": "1ecfd81137bf9b8621dfd418423456fa604c62e7431004449a6b1d605a84e130",
+          "role": "identity, scene, or prop reference; see exact prompt"
+        },
+        {
+          "path": "apps/mobile/assets/art/campus-comic/courtyard-backdrop-v4.png",
+          "sha256": "4b7876f10b9caf4a7f92be77417b0266527d91b96242de9cb7b859d0638e513b",
+          "role": "identity, scene, or prop reference; see exact prompt"
+        }
+      ],
+      "history": [
+        {
+          "image": "images/s01-a-campus-measured-v1.png",
+          "sha256": "0d63da21666f98c89125ddcd64ae2fb219fc7584ae2ff9a84dc849e60760c08a",
+          "reason": "Teacher removed at user request; original page retained.",
+          "revisionPrompt": "phone/prompts/s01-a-remove-teacher.txt"
+        }
+      ],
+      "frames": [
+        {
+          "label": "Campus",
+          "rect": [
+            0.01,
+            0.035,
+            0.34,
+            0.52
+          ],
+          "expandedId": "s01-01-campus",
+          "expandedImage": "phone/images/s01-01-campus-phone-v1.png",
+          "objectPosition": "50% 50%"
+        },
+        {
+          "label": "Coffee",
+          "rect": [
+            0.36,
+            0.035,
+            0.28,
+            0.52
+          ],
+          "expandedId": "s01-02-coffee",
+          "expandedImage": "phone/images/s01-02-coffee-phone-v1.png",
+          "objectPosition": "50% 50%"
+        },
+        {
+          "label": "Lecture",
+          "rect": [
+            0.65,
+            0.035,
+            0.34,
+            0.52
+          ],
+          "expandedId": "s01-03-lecture",
+          "expandedImage": "phone/images/s01-03-lecture-phone-v1.png",
+          "objectPosition": "50% 50%"
+        },
+        {
+          "label": "Homework",
+          "rect": [
+            0.01,
+            0.57,
+            0.34,
+            0.4
+          ],
+          "expandedId": "s01-04-homework",
+          "expandedImage": "phone/images/s01-04-homework-phone-v1.png",
+          "objectPosition": "50% 50%"
+        },
+        {
+          "label": "Yawn",
+          "rect": [
+            0.36,
+            0.57,
+            0.28,
+            0.4
+          ],
+          "expandedId": "s01-05-yawn",
+          "expandedImage": "phone/images/s01-05-yawn-phone-v2.png",
+          "objectPosition": "50% 50%"
+        },
+        {
+          "label": "Moon",
+          "rect": [
+            0.65,
+            0.57,
+            0.34,
+            0.4
+          ],
+          "expandedId": "s01-06-moon",
+          "expandedImage": "phone/images/s01-06-moon-phone-v1.png",
+          "objectPosition": "50% 50%"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-6ba923bd-1442-4607-87ee-e2e47a15c9d6.png",
+      "latestRevisionPrompt": "phone/prompts/s01-a-remove-teacher.txt"
+    },
+    {
+      "id": "S01-B",
+      "title": "Campus Days \u2014 expressive rhythm",
+      "subtitle": "Unequal panels, longer final pause",
+      "decision": "Choose this if expressive framing and a spacious moonlit ending feel closer to the story.",
+      "image": "images/s01-b-campus-expressive-v3-no-teacher.png",
+      "width": 1846,
+      "height": 852,
+      "sha256": "8ccd477189ced9565ac06c77ede18af53b752c64fbd9a97f22ba3cf9bbd5b739",
+      "status": "candidate - awaiting user selection",
+      "prompt": "prompts/s01-b-initial.txt",
+      "references": [
+        {
+          "path": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-1b361deb-4a32-471f-aa20-9e3977bd28ba.png",
+          "sha256": "0d63da21666f98c89125ddcd64ae2fb219fc7584ae2ff9a84dc849e60760c08a",
+          "role": "identity, scene, or prop reference; see exact prompt"
+        },
+        {
+          "path": "art/campus-comic/p1/images/c01-a-v4.png",
+          "sha256": "1ecfd81137bf9b8621dfd418423456fa604c62e7431004449a6b1d605a84e130",
+          "role": "identity, scene, or prop reference; see exact prompt"
+        }
+      ],
+      "history": [
+        {
+          "image": "superseded/s01-b-campus-expressive-v1.png",
+          "sha256": "68db0a6903636f5c1dc1fcfdba82b8e2e66b105d9aa36704523e1d5b3501d17f",
+          "reason": "Targeted continuity correction; still an unselected concept",
+          "revisionPrompt": "prompts/s01-b-revision.txt"
+        },
+        {
+          "image": "images/s01-b-campus-expressive-v2.png",
+          "sha256": "b355becaafeee636fe80b90e5cb459ca9b2871536a814b3c53e5ebc22749307d",
+          "reason": "Teacher removed at user request; original page retained.",
+          "revisionPrompt": "phone/prompts/s01-b-remove-teacher.txt"
+        }
+      ],
+      "frames": [
+        {
+          "label": "Campus",
+          "rect": [
+            0.01,
+            0.035,
+            0.51,
+            0.51
+          ],
+          "expandedId": "s01-01-campus",
+          "expandedImage": "phone/images/s01-01-campus-phone-v1.png",
+          "objectPosition": "50% 50%"
+        },
+        {
+          "label": "Coffee",
+          "rect": [
+            0.52,
+            0.035,
+            0.15,
+            0.51
+          ],
+          "expandedId": "s01-02-coffee",
+          "expandedImage": "phone/images/s01-02-coffee-phone-v1.png",
+          "objectPosition": "50% 50%"
+        },
+        {
+          "label": "Lecture",
+          "rect": [
+            0.68,
+            0.035,
+            0.31,
+            0.51
+          ],
+          "expandedId": "s01-03-lecture",
+          "expandedImage": "phone/images/s01-03-lecture-phone-v1.png",
+          "objectPosition": "50% 50%"
+        },
+        {
+          "label": "Homework",
+          "rect": [
+            0.01,
+            0.57,
+            0.27,
+            0.4
+          ],
+          "expandedId": "s01-04-homework",
+          "expandedImage": "phone/images/s01-04-homework-phone-v1.png",
+          "objectPosition": "50% 50%"
+        },
+        {
+          "label": "Yawn",
+          "rect": [
+            0.28,
+            0.57,
+            0.17,
+            0.4
+          ],
+          "expandedId": "s01-05-yawn",
+          "expandedImage": "phone/images/s01-05-yawn-phone-v2.png",
+          "objectPosition": "50% 50%"
+        },
+        {
+          "label": "Moon",
+          "rect": [
+            0.46,
+            0.57,
+            0.53,
+            0.4
+          ],
+          "expandedId": "s01-06-moon",
+          "expandedImage": "phone/images/s01-06-moon-phone-v1.png",
+          "objectPosition": "50% 50%"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-11890f68-54cc-4c11-be61-34a4807c20df.png",
+      "latestRevisionPrompt": "phone/prompts/s01-b-remove-teacher.txt"
+    },
+    {
+      "id": "S02",
+      "title": "The Open Book \u2014 gift and empty palette",
+      "subtitle": "Bookshop, owner and shared props",
+      "decision": "Review the owner, the teal cover, the empty hinged palette and the handover. Shop name and incidental text are proposals.",
+      "image": "images/s02-bookshop-gift-v1.png",
+      "width": 1847,
+      "height": 851,
+      "sha256": "f5a1c741939478430b93b5fa544a5059b27c0dd441c793c2bbf546250fc8c5aa",
+      "status": "candidate - awaiting user selection",
+      "prompt": "prompts/s02-initial.txt",
+      "references": [
+        {
+          "path": "art/campus-comic/p1/images/c01-a-v4.png",
+          "sha256": "1ecfd81137bf9b8621dfd418423456fa604c62e7431004449a6b1d605a84e130",
+          "role": "identity, scene, or prop reference; see exact prompt"
+        },
+        {
+          "path": "art/glowworm-cavern/production/masters/hero-atlas-v1.png",
+          "sha256": "450a125a0492714d345e59ff288996e1852ff8a6c7b9ae03ccd25dbb5d1b7671",
+          "role": "identity, scene, or prop reference; see exact prompt"
+        }
+      ],
+      "history": [],
+      "frames": [
+        {
+          "label": "Bookshop",
+          "rect": [
+            0.01,
+            0.04,
+            0.17,
+            0.92
+          ],
+          "expandedId": "s02-01-bookshop",
+          "expandedImage": "phone/images/s02-01-bookshop-phone-v1.png",
+          "objectPosition": "50% 50%"
+        },
+        {
+          "label": "Owner",
+          "rect": [
+            0.19,
+            0.04,
+            0.3,
+            0.59
+          ],
+          "expandedId": "s02-02-owner",
+          "expandedImage": "phone/images/s02-02-owner-phone-v1.png",
+          "objectPosition": "50% 50%"
+        },
+        {
+          "label": "Cover and hands",
+          "rect": [
+            0.5,
+            0.04,
+            0.49,
+            0.59
+          ],
+          "expandedId": "s02-03-cover",
+          "expandedImage": "phone/images/s02-03-cover-phone-v1.png",
+          "objectPosition": "70% 50%"
+        },
+        {
+          "label": "Empty palette",
+          "rect": [
+            0.53,
+            0.65,
+            0.42,
+            0.3
+          ],
+          "expandedId": "s02-04-empty-palette",
+          "expandedImage": "phone/images/s02-04-empty-palette-phone-v1.png",
+          "objectPosition": "50% 50%"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-80292729-6511-4987-a92a-d64d9e844e6e.png"
+    },
+    {
+      "id": "S03",
+      "title": "The Open Book \u2014 entering the painted world",
+      "subtitle": "Comic ink dissolves into paint",
+      "decision": "Review the visual transformation, the palette travelling with the student, and the bright pasture destination.",
+      "image": "images/s03-comic-to-gouache-v4-reader-orientation.png",
+      "width": 1847,
+      "height": 851,
+      "sha256": "05b50087b99d79d0909f0f006eca535d18d8a11d517b798cd7496fb828348f35",
+      "status": "candidate - awaiting user selection",
+      "prompt": "prompts/s03-initial.txt",
+      "references": [
+        {
+          "path": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-1b361deb-4a32-471f-aa20-9e3977bd28ba.png",
+          "sha256": "0d63da21666f98c89125ddcd64ae2fb219fc7584ae2ff9a84dc849e60760c08a",
+          "role": "identity, scene, or prop reference; see exact prompt"
+        },
+        {
+          "path": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-80292729-6511-4987-a92a-d64d9e844e6e.png",
+          "sha256": "f5a1c741939478430b93b5fa544a5059b27c0dd441c793c2bbf546250fc8c5aa",
+          "role": "identity, scene, or prop reference; see exact prompt"
+        },
+        {
+          "path": "art/glowworm-cavern/production/masters/hero-atlas-v1.png",
+          "sha256": "450a125a0492714d345e59ff288996e1852ff8a6c7b9ae03ccd25dbb5d1b7671",
+          "role": "identity, scene, or prop reference; see exact prompt"
+        },
+        {
+          "path": "docs/evidence/2026-09-28-glowworm-device-polish/pasture.png",
+          "sha256": "57d774d180f280630d4c637871b6a3ba1f2f7b90c25f75a2ae67a60d0079668d",
+          "role": "identity, scene, or prop reference; see exact prompt"
+        }
+      ],
+      "history": [
+        {
+          "image": "images/s03-comic-to-gouache-v1.png",
+          "sha256": "681a88eca411c42865fe2c5236a39cefb5bf214400c54d8f6a191c592180bf48",
+          "reason": "Raised cover resembled a whole book; replaced at user request.",
+          "revisionPrompt": "phone/prompts/s03-overview-v2-hinge-attempt.txt"
+        },
+        {
+          "image": "superseded/s03-comic-to-gouache-v2-hinge-attempt.png",
+          "sha256": "81e74007b2cbfb4420905a0ea27d59d56324d6a75090b5517f391e4b13eed52e",
+          "reason": "First paper-leaf revision still terminated left of the actual central spine.",
+          "revisionPrompt": "phone/prompts/s03-overview-v3-spine-hinge.txt"
+        },
+        {
+          "image": "images/s03-comic-to-gouache-v3-spine-hinge.png",
+          "sha256": "e556865997751ddae953d3a32fdefa8ba5993a3d95fe1302d14d22c262db0b5c",
+          "reason": "Superseded: printed landscapes faced the camera instead of the student.",
+          "prompt": "phone/prompts/s03-overview-v3-spine-hinge.txt",
+          "references": [
+            {
+              "path": "art/story-cg/concepts/2026-10-03/superseded/s03-comic-to-gouache-v2-hinge-attempt.png",
+              "sha256": "81e74007b2cbfb4420905a0ea27d59d56324d6a75090b5517f391e4b13eed52e"
+            }
+          ],
+          "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-b9a8f727-a62c-451d-a7f2-0140934d3bda.png"
+        }
+      ],
+      "frames": [
+        {
+          "label": "Tired student",
+          "rect": [
+            0.01,
+            0.04,
+            0.24,
+            0.43
+          ],
+          "expandedId": "s03-01-tired-student",
+          "expandedImage": "phone/images/s03-01-tired-student-phone-v1.png",
+          "objectPosition": "50% 50%"
+        },
+        {
+          "label": "Book opens",
+          "rect": [
+            0.01,
+            0.49,
+            0.24,
+            0.47
+          ],
+          "expandedId": "s03-02-book-opens",
+          "expandedImage": "phone/images/s03-02-book-opens-phone-v4-reader-orientation.png",
+          "objectPosition": "50% 50%"
+        },
+        {
+          "label": "Paint transition",
+          "rect": [
+            0.26,
+            0.07,
+            0.37,
+            0.77
+          ],
+          "expandedId": "s03-03-paint-transition",
+          "expandedImage": "phone/images/s03-03-paint-transition-phone-v2.png",
+          "objectPosition": "0% 50%"
+        },
+        {
+          "label": "5-1 arrival",
+          "rect": [
+            0.63,
+            0.19,
+            0.36,
+            0.78
+          ],
+          "expandedId": "s03-04-arrival",
+          "expandedImage": "phone/images/s03-04-arrival-phone-v1.png",
+          "objectPosition": "50% 50%"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-7359f7bc-e62d-4054-b3ce-669e5d362521.png",
+      "latestRevisionPrompt": "phone/prompts/s03-overview-v4-reader-orientation.txt",
+      "latestRevisionReferences": [
+        {
+          "path": "art/story-cg/concepts/2026-10-03/images/s03-comic-to-gouache-v3-spine-hinge.png",
+          "sha256": "e556865997751ddae953d3a32fdefa8ba5993a3d95fe1302d14d22c262db0b5c"
+        }
+      ]
+    },
+    {
+      "id": "S04-CYAN",
+      "title": "A Small Light \u2014 first cyan pigment",
+      "subtitle": "A quiet first colour",
+      "decision": "Review the soft picture-book grammar and luminous cyan in the first well after the ferry journey.",
+      "image": "images/s04-cyan-first-colour-v1.png",
+      "width": 1847,
+      "height": 851,
+      "sha256": "d167ca9fc8b0bc76ad50f02a739bae8b3f1a365d1e8542ff2ae462e9038c67f5",
+      "status": "candidate - awaiting user selection",
+      "prompt": "prompts/s04-cyan-initial.txt",
+      "references": [
+        {
+          "path": "art/glowworm-cavern/production/masters/hero-atlas-v1.png",
+          "sha256": "450a125a0492714d345e59ff288996e1852ff8a6c7b9ae03ccd25dbb5d1b7671",
+          "role": "identity, scene, or prop reference; see exact prompt"
+        },
+        {
+          "path": "docs/evidence/2026-09-28-glowworm-cave-review/docked-ferry.png",
+          "sha256": "7498f621e5f9ae4ea394bcf14d65028ede8559fd1ea42af95f5a269f96881d03",
+          "role": "identity, scene, or prop reference; see exact prompt"
+        },
+        {
+          "path": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-80292729-6511-4987-a92a-d64d9e844e6e.png",
+          "sha256": "f5a1c741939478430b93b5fa544a5059b27c0dd441c793c2bbf546250fc8c5aa",
+          "role": "identity, scene, or prop reference; see exact prompt"
+        }
+      ],
+      "history": [],
+      "frames": [
+        {
+          "label": "Final shore",
+          "rect": [
+            0.01,
+            0.18,
+            0.34,
+            0.78
+          ],
+          "expandedId": "s04-cyan-01-shore",
+          "expandedImage": "phone/images/s04-cyan-01-shore-phone-v1.png",
+          "objectPosition": "50% 50%"
+        },
+        {
+          "label": "Light arrives",
+          "rect": [
+            0.36,
+            0.31,
+            0.25,
+            0.64
+          ],
+          "expandedId": "s04-cyan-02-light",
+          "expandedImage": "phone/images/s04-cyan-02-light-phone-v1.png",
+          "objectPosition": "50% 50%"
+        },
+        {
+          "label": "First pigment",
+          "rect": [
+            0.64,
+            0.31,
+            0.35,
+            0.57
+          ],
+          "expandedId": "s04-cyan-03-pigment",
+          "expandedImage": "phone/images/s04-cyan-03-pigment-phone-v2.png",
+          "objectPosition": "50% 50%"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-0300ad15-1e76-432c-a305-65782a578b03.png"
+    },
+    {
+      "id": "S04-WHITE",
+      "title": "Snow White \u2014 second pigment",
+      "subtitle": "White paint after the summit",
+      "decision": "Review the current climbing outfit and whether raised white paint is distinct from an empty well.",
+      "image": "images/s04-white-second-colour-v1.png",
+      "width": 1849,
+      "height": 851,
+      "sha256": "601f4757e5d567a2b41deb31a0563ecf89de0b70de7153f4e4a511d2d1ddf07b",
+      "status": "candidate - awaiting user selection",
+      "prompt": "prompts/s04-white-initial.txt",
+      "references": [
+        {
+          "path": "art/alpine-ascent/production/masters/summit-traveller-v1.png",
+          "sha256": "2e25a74333428cfeed05d86a448ce4e52059d144957463bf090ba528c45cd08c",
+          "role": "identity, scene, or prop reference; see exact prompt"
+        },
+        {
+          "path": "docs/evidence/2026-09-30-alpine-final/10-summit-sunrise.png",
+          "sha256": "67c1965bb724b238222ca91f7fcce1de7196550f4eb7e85714788c16aecfe767",
+          "role": "identity, scene, or prop reference; see exact prompt"
+        },
+        {
+          "path": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-80292729-6511-4987-a92a-d64d9e844e6e.png",
+          "sha256": "f5a1c741939478430b93b5fa544a5059b27c0dd441c793c2bbf546250fc8c5aa",
+          "role": "identity, scene, or prop reference; see exact prompt"
+        }
+      ],
+      "history": [],
+      "frames": [
+        {
+          "label": "Summit",
+          "rect": [
+            0.01,
+            0.29,
+            0.32,
+            0.67
+          ],
+          "expandedId": "s04-white-01-summit",
+          "expandedImage": "phone/images/s04-white-01-summit-phone-v1.png",
+          "objectPosition": "50% 50%"
+        },
+        {
+          "label": "Snowflake",
+          "rect": [
+            0.33,
+            0.37,
+            0.27,
+            0.56
+          ],
+          "expandedId": "s04-white-02-snowflake",
+          "expandedImage": "phone/images/s04-white-02-snowflake-phone-v2.png",
+          "objectPosition": "50% 50%"
+        },
+        {
+          "label": "Second pigment",
+          "rect": [
+            0.61,
+            0.31,
+            0.38,
+            0.55
+          ],
+          "expandedId": "s04-white-03-pigment",
+          "expandedImage": "phone/images/s04-white-03-pigment-phone-v2.png",
+          "objectPosition": "50% 50%"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-9a5688c5-d3e5-4600-ab42-e6cd0b35ccb0.png"
+    },
+    {
+      "id": "S05",
+      "title": "Colours Along the Way \u2014 tower to orchard",
+      "subtitle": "Full palette, then the orchard",
+      "decision": "Review the tower outfit, the filled palette and the restrained landscape memories. The orchard remains the next playable part of 5-3.",
+      "image": "images/s05-tower-full-palette-v2.png",
+      "width": 1846,
+      "height": 852,
+      "sha256": "0d721e9a536ff5ab529b0cb3593c525cfae5a58693c4d89b45d6c906823db5fd",
+      "status": "candidate - awaiting user selection",
+      "prompt": "prompts/s05-initial.txt",
+      "references": [
+        {
+          "path": "art/nz-scenic-journey/production/masters/hero-tower-v1.png",
+          "sha256": "037e45f8d46ef06049f99f760cee9ddf99d853509a42251574021156b7ed9418",
+          "role": "identity, scene, or prop reference; see exact prompt"
+        },
+        {
+          "path": "art/nz-scenic-journey/production/masters/view-tower-v1.png",
+          "sha256": "da231674967fe901d9f3855dd270873e7cd8727c5b55107115cca978389ae655",
+          "role": "identity, scene, or prop reference; see exact prompt"
+        },
+        {
+          "path": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-80292729-6511-4987-a92a-d64d9e844e6e.png",
+          "sha256": "f5a1c741939478430b93b5fa544a5059b27c0dd441c793c2bbf546250fc8c5aa",
+          "role": "identity, scene, or prop reference; see exact prompt"
+        },
+        {
+          "path": "docs/evidence/2026-10-02-scenic-refinement/orchard-entry.png",
+          "sha256": "2e16bedf1459653b5a79c3933e747e47b4b28f7f39b1115d7884b5b586d62433",
+          "role": "identity, scene, or prop reference; see exact prompt"
+        }
+      ],
+      "history": [
+        {
+          "image": "superseded/s05-tower-full-palette-v1.png",
+          "sha256": "7cebcb4f1767d0e75d6112e3e5a4ad966b47f6f22325c350238ebac298f60304",
+          "reason": "Targeted continuity correction; still an unselected concept",
+          "revisionPrompt": "prompts/s05-revision.txt"
+        }
+      ],
+      "frames": [
+        {
+          "label": "Tower traveller",
+          "rect": [
+            0.01,
+            0.21,
+            0.33,
+            0.78
+          ],
+          "expandedId": "s05-01-tower",
+          "expandedImage": "phone/images/s05-01-tower-phone-v1.png",
+          "objectPosition": "50% 50%"
+        },
+        {
+          "label": "Full palette",
+          "rect": [
+            0.36,
+            0.26,
+            0.34,
+            0.47
+          ],
+          "expandedId": "s05-02-full-palette",
+          "expandedImage": "phone/images/s05-02-full-palette-phone-v1.png",
+          "objectPosition": "50% 50%"
+        },
+        {
+          "label": "Memory wash",
+          "rect": [
+            0.35,
+            0.04,
+            0.49,
+            0.92
+          ],
+          "expandedId": "s05-03-memory",
+          "expandedImage": "phone/images/s05-03-memory-phone-v1.png",
+          "objectPosition": "50% 50%"
+        },
+        {
+          "label": "Orchard handoff",
+          "rect": [
+            0.86,
+            0.03,
+            0.13,
+            0.94
+          ],
+          "expandedId": "s05-04-orchard",
+          "expandedImage": "phone/images/s05-04-orchard-phone-v1.png",
+          "objectPosition": "50% 50%"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-9c620011-ff22-4bef-8d78-bc01ae9098a7.png"
+    },
+    {
+      "id": "S06",
+      "title": "Your Own Story \u2014 blank pages become a journey",
+      "subtitle": "A story painted into the book",
+      "decision": "Review the blank-page proof, correct gifted brush and complete final two-page illustration. The last painting includes the round-door journey.",
+      "image": "images/s06-your-own-story-v2.png",
+      "width": 1847,
+      "height": 851,
+      "sha256": "fe27357e0662c6ce663b25a8eaa56f3e4685df82bbbd73c467fdf645ffcc19dc",
+      "status": "candidate - awaiting user selection",
+      "prompt": "prompts/s06-initial.txt",
+      "references": [
+        {
+          "path": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-1b361deb-4a32-471f-aa20-9e3977bd28ba.png",
+          "sha256": "0d63da21666f98c89125ddcd64ae2fb219fc7584ae2ff9a84dc849e60760c08a",
+          "role": "identity, scene, or prop reference; see exact prompt"
+        },
+        {
+          "path": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-80292729-6511-4987-a92a-d64d9e844e6e.png",
+          "sha256": "f5a1c741939478430b93b5fa544a5059b27c0dd441c793c2bbf546250fc8c5aa",
+          "role": "identity, scene, or prop reference; see exact prompt"
+        },
+        {
+          "path": "art/round-door-journey/production/masters/hero-brush-raise-v2.png",
+          "sha256": "6227e856a814b043bf5c1794863afee31d3036e5866ecb9374211156bba3d37c",
+          "role": "identity, scene, or prop reference; see exact prompt"
+        }
+      ],
+      "history": [
+        {
+          "image": "superseded/s06-your-own-story-v1.png",
+          "sha256": "8e8db5937d2b7da53bcae513c0047ac0a9e91b480849ed5711dbf5b50a111155",
+          "reason": "Targeted continuity correction; still an unselected concept",
+          "revisionPrompt": "prompts/s06-revision.txt"
+        }
+      ],
+      "frames": [
+        {
+          "label": "Wake",
+          "rect": [
+            0.01,
+            0.04,
+            0.29,
+            0.22
+          ],
+          "expandedId": "s06-01-wake",
+          "expandedImage": "phone/images/s06-01-wake-phone-v1.png",
+          "objectPosition": "50% 50%"
+        },
+        {
+          "label": "Blank pages",
+          "rect": [
+            0.01,
+            0.28,
+            0.29,
+            0.21
+          ],
+          "expandedId": "s06-02-blank",
+          "expandedImage": "phone/images/s06-02-blank-phone-v1.png",
+          "objectPosition": "50% 50%"
+        },
+        {
+          "label": "First strokes",
+          "rect": [
+            0.01,
+            0.51,
+            0.29,
+            0.18
+          ],
+          "expandedId": "s06-03-first-strokes",
+          "expandedImage": "phone/images/s06-03-first-strokes-phone-v1.png",
+          "objectPosition": "70% 50%"
+        },
+        {
+          "label": "Painting",
+          "rect": [
+            0.01,
+            0.71,
+            0.29,
+            0.26
+          ],
+          "expandedId": "s06-04-painting",
+          "expandedImage": "phone/images/s06-04-painting-phone-v1.png",
+          "objectPosition": "50% 50%"
+        },
+        {
+          "label": "Stretch",
+          "rect": [
+            0.31,
+            0.04,
+            0.16,
+            0.92
+          ],
+          "expandedId": "s06-05-stretch",
+          "expandedImage": "phone/images/s06-05-stretch-phone-v1.png",
+          "objectPosition": "50% 50%"
+        },
+        {
+          "label": "Final spread",
+          "rect": [
+            0.49,
+            0.12,
+            0.5,
+            0.71
+          ],
+          "expandedId": "s06-06-final",
+          "expandedImage": "phone/images/s06-06-final-phone-v1.png",
+          "objectPosition": "50% 50%"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-0ce4ec6d-202b-46a1-ba9a-cff9f88a215e.png"
+    }
+  ],
+  "phoneExpansionManifest": "phone/manifest.json",
+  "selectionRecord": "../../selections/2026-10-03-production-direction.json"
+}

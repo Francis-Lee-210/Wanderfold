@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { useId, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { checkPasswordRequirements, isCreationPasswordValid, PASSWORD_POLICY_ERROR } from '@journalocracy/contracts'
@@ -95,7 +96,7 @@ export function AuthGate({ onAuthenticated, resetToken, onResetComplete }: { onA
     finally { finish() }
   }
   return <main className="account-page">
-    <section className="account-story"><a className="account-wordmark" href="/">Swaybound <span>THE PAPER WORKSHOP</span></a><div className="paper-emblem" aria-hidden="true"><i/><b>✦</b><i/></div><p className="eyebrow">A SMALL STAGE. A WORLD IN MOTION.</p><h1>Make a world.<br/>Give it a little sway.</h1><p>Create stages and keep your drafts together.</p></section>
+    <section className="account-story"><Link className="account-wordmark" to="/">Swaybound <span>THE PAPER WORKSHOP</span></Link><div className="paper-emblem" aria-hidden="true"><i/><b>✦</b><i/></div><p className="eyebrow">A SMALL STAGE. A WORLD IN MOTION.</p><h1>Make a world.<br/>Give it a little sway.</h1><p>Create stages and keep your drafts together.</p></section>
     <section className="account-form-panel" aria-label="Account access" aria-busy={busy}><p className="eyebrow">{import.meta.env.PROD ? 'YOUR WORKSHOP' : 'YOUR LOCAL WORKSHOP'}</p><h2>{({ signin: 'Welcome back.', signup: 'Take your place.', verifyPending: registeredWithEmail ? (import.meta.env.PROD ? 'Check your email inbox.' : 'Check your local inbox.') : 'Ready to sign in.', requestReset: 'Find your way back.', reset: 'A fresh beginning.' })[mode]}</h2><p>{mode === 'signup' ? 'Choose how you want to sign in.' : mode === 'signin' ? 'Open your saved stages with your username or email.' : mode === 'verifyPending' ? registeredWithEmail ? 'Verify your email, then sign in to your workshop.' : 'Use your username and password to open your workshop.' : 'Password recovery is available only for accounts with an email address.'}</p>
       {mode !== 'verifyPending' && <form ref={form} onSubmit={event => { void submit(event) }}><fieldset disabled={busy}>
         {mode === 'signup' && <div className="registration-method" role="group" aria-label="Registration method">{([['username', 'Username'], ['email', 'Email'], ['both', 'Username + email']] as const).map(([value, label]) => <label key={value}><input type="radio" name="registrationMethod" value={value} checked={registrationMethod === value} onChange={() => { setRegistrationMethod(value); setError('') }} />{label}</label>)}</div>}

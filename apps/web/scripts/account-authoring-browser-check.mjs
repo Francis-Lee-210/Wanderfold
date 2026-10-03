@@ -13,7 +13,7 @@ import { createServices } from '../../api/dist/services.js'
 
 const root = fileURLToPath(new URL('../../..', import.meta.url))
 const webRoot = fileURLToPath(new URL('..', import.meta.url))
-const evidence = join(root, 'docs/evidence/2026-10-01-flexible-identity/account-authoring')
+const evidence = process.env.EVIDENCE_DIR ?? join(root, 'docs/evidence/2026-10-01-flexible-identity/account-authoring')
 const legacyPrefix = 'swaybound:recovery:local:workshop:'
 loadLocalEnvironment()
 const databaseUrl = new URL(process.env.TEST_DATABASE_URL ?? '')
@@ -108,7 +108,8 @@ async function journey(browserType, name) {
     await page.getByRole('button', { name: /^Save (to database|draft)$/ }).click()
     assert.equal((await saved).status(), 200)
     await page.reload()
-    await page.getByRole('button', { name: /Open stage/ }).click()
+    // Project deep links (Issue #84) reopen the same map on refresh.
+    assert.equal(new URL(page.url()).pathname, `/projects/${imported[0].id}`)
     await page.getByRole('textbox', { name: 'Level title' }).waitFor()
     assert.equal(await page.getByRole('textbox', { name: 'Level title' }).inputValue(), 'Account-owned revision')
     await page.screenshot({ path: join(evidence, `${name}-saved-account-stage.png`), fullPage: true })

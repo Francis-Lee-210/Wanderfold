@@ -67,7 +67,6 @@ OfficialLevel checkpointStage(
   id: id,
   chapter: 1,
   number: number,
-  laboratory: false,
   summary: 'Checkpoint fixture',
   briefing: const [],
   document: room.level,

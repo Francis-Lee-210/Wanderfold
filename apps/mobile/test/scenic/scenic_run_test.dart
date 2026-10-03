@@ -321,50 +321,102 @@ void main() {
     expect(r.ride, ScenicRide.ashore);
     expect(r.readyToLeave, isTrue);
   });
-  test('orchard keeps ordinary speed, fades visitors with travel and completes only at the far edge', () {
+  test('orchard visitors greet once, keep their spacing and leave before the far-right exit', () {
     final r = ScenicRun(stage)
       ..inspect(10)
       ..setPaused(false);
-    expect(r.momentCount, 0);
-    for (var i = 0; i < 200; i++) {
-      r.step(PlayerInputFrame.idle);
-    }
-    expect(r.touristProgress, 0);
-    for (var i = 0; i < 180; i++) {
+    expect(r.cameos.walkers.map((a) => a.x), [230, 388, 546, 704]);
+    final greeted = <int>[];
+    int? lastGreeting;
+    var heldTicks = 0;
+    for (var tick = 0; tick < 2400 && !r.departure; tick++) {
+      final previousX = r.x, previousDistance = r.walkDistance;
+      final wasGreeting = r.cameos.greeting != null;
       r.step(const PlayerInputFrame(horizontal: 1));
+      final active = r.cameos.walkers.where((a) => a.greeting).toList();
+      expect(active.length, lessThanOrEqualTo(1));
+      if (active.isNotEmpty) {
+        final index = active.single.character.index;
+        if (index != lastGreeting) greeted.add(index);
+        lastGreeting = index;
+        expect(r.movementOwned, isTrue);
+        expect(r.interactionHint, contains('${index + 1}/4'));
+      }
+      if (wasGreeting || active.isNotEmpty) {
+        heldTicks++;
+        expect(r.x, previousX, reason: 'Held input cannot bypass the greeting');
+        expect(r.walkDistance, previousDistance);
+        expect(r.world.player.velocityX, 0);
+      }
+      for (var i = 0; i < 4; i++) {
+        final actor = r.cameos.walkers[i];
+        if (i > 0 && !r.cameos.walkers[i - 1].exited) {
+          expect(
+            actor.x - r.cameos.walkers[i - 1].x,
+            greaterThanOrEqualTo(81.999),
+          );
+        }
+      }
+      if (!r.cameos.allExited) expect(r.departure, false);
     }
-    expect(r.x, greaterThan(360));
-    final progress = r.touristProgress;
-    expect(progress, greaterThan(0));
-    for (var i = 0; i < 60; i++) {
-      r.step(const PlayerInputFrame(horizontal: -1));
-    }
-    expect(r.touristProgress, greaterThanOrEqualTo(progress));
-    while (!r.departure) {
-      r.step(const PlayerInputFrame(horizontal: 1));
-    }
-    expect(r.touristProgress, 1);
-    expect(r.elapsedSeconds, lessThan(8));
+    expect(greeted, [0, 1, 2, 3]);
+    expect(heldTicks, 4 * 240);
+    expect(r.cameos.allExited, true);
+    expect(r.departure, true);
+    expect(r.x, greaterThan(r.width - 160));
   });
   test(
-    'orchard save preserves disappearance after backtracking and reload',
+    'orchard pause and save preserve the exact greeting and departure states',
     () {
       final run = ScenicRun(stage)
         ..inspect(10)
         ..setPaused(false);
-      for (var i = 0; i < 240; i++) {
+      for (var i = 0; i < 180; i++) {
         run.step(const PlayerInputFrame(horizontal: 1));
       }
-      final before = run.touristProgress;
-      for (var i = 0; i < 120; i++) {
+      final before = run.cameos.snapshot();
+      run.setPaused(true);
+      for (var i = 0; i < 240; i++) {
         run.step(const PlayerInputFrame(horizontal: -1));
       }
-      final restored = ScenicRun(stage)..restore(run.snapshot()!);
-      expect(restored.touristProgress, greaterThanOrEqualTo(before));
-      expect(restored.completed, false);
+      expect(run.cameos.snapshot(), before);
+      final saved = LevelCheckpoint.decode(
+        jsonDecode(jsonEncode(run.snapshot()!.toJson())),
+      );
+      final restored = ScenicRun(stage)..restore(saved);
+      expect(restored.cameos.snapshot(), before);
       expect(restored.paused, true);
+      restored.setPaused(false);
+      for (var i = 0; i < 2400; i++) {
+        restored.step(PlayerInputFrame.idle);
+      }
+      expect(restored.cameos.allExited, true);
+      expect(
+        restored.departure,
+        false,
+        reason: 'NPC exit alone never completes the level',
+      );
+      final after = ScenicRun(stage)..restore(restored.snapshot()!);
+      expect(after.cameos.allExited, true);
+      final bad = saved.toJson();
+      (bad['scenicCameos'] as List).first['greetingTicks'] = -1;
+      expect(
+        () => ScenicRun(stage).restore(LevelCheckpoint.decode(bad)),
+        throwsFormatException,
+      );
     },
   );
+  test('legacy orchard saves remain readable and do not resurrect departed visitors', () {
+    final run = ScenicRun(stage)
+      ..inspect(10)
+      ..setPaused(false);
+    for (var i = 0; i < 250; i++) {
+      run.step(const PlayerInputFrame(horizontal: 1));
+    }
+    final old = run.snapshot()!.toJson()..remove('scenicCameos');
+    final restored = ScenicRun(stage)..restore(LevelCheckpoint.decode(old));
+    expect(restored.cameos.allExited, true);
+  });
 
   test('damaged, future-region and cross-stage resumes fail explicitly', () {
     final r = ScenicRun(stage);

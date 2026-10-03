@@ -6,7 +6,7 @@ import { chromium, webkit } from 'playwright'
 import { createServer } from 'vite'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
-const evidence = process.env.AUTHORIZATION_EVIDENCE_DIRECTORY ?? fileURLToPath(new URL('../../../docs/evidence/2026-09-29-issue49/', import.meta.url))
+const evidence = process.env.AUTHORIZATION_EVIDENCE_DIRECTORY ?? process.env.EVIDENCE_DIR ?? fileURLToPath(new URL('../../../docs/evidence/2026-09-29-issue49/', import.meta.url))
 const identity = { id: 'fixture-author', name: 'Fixture Author', email: 'author@swaybound.test', emailVerified: true, role: 'author' }
 await mkdir(evidence, { recursive: true })
 

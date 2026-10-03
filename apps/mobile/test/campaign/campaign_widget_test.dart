@@ -1,3 +1,5 @@
+import '../support/story_storage.dart';
+
 import 'dart:async';
 import 'dart:io';
 
@@ -8,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/campaign/campaign_controller.dart';
 import 'package:journalocracy_mobile/campaign/campaign_library.dart';
 import 'package:journalocracy_mobile/campaign/campaign_page.dart';
+import 'package:journalocracy_mobile/campaign/campaign_progress.dart';
 import 'package:journalocracy_mobile/gameplay/flame/level_game.dart';
 import 'package:journalocracy_mobile/gameplay/level_screen.dart';
 import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
@@ -159,6 +162,8 @@ void main() {
       addTearDown(tester.view.reset);
       final store = MemoryCampaignStorage();
       final controller = CampaignController(
+        // These stage regressions predate CGs; story entry has its own coverage.
+        storyStorage: () async => MemoryStoryStorage.handled(),
         library: () async => library,
         storage: () async => store,
       );
@@ -196,8 +201,12 @@ void main() {
       await routeFrames(tester);
       await captureSensorGame(tester, 'normal-home');
       await tapText(tester, 'Play official levels');
+      await tester.tap(find.byTooltip('4 · ${library.chapters[4]}'));
+      await routeFrames(tester);
+      expect(find.byKey(const ValueKey('story-replay-1')), findsOneWidget);
       await tester.tap(find.byTooltip('5 · ${library.chapters[5]}'));
       await routeFrames(tester);
+      expect(find.byKey(const ValueKey('story-replay-1')), findsNothing);
       expect(
         find.byKey(const ValueKey('campaign-card-glowworm-cavern')),
         findsOneWidget,
@@ -350,12 +359,14 @@ void main() {
         feet: 480,
       );
       await resumedScenic.resume();
-      for (var tick = 0; tick < 240 && !resumedScenic.run.completed; tick++) {
+      // The farewell procession must leave before the far-right handoff.
+      for (var tick = 0; tick < 1200 && !resumedScenic.run.completed; tick++) {
         resumedScenic.step(const PlayerInputFrame(horizontal: 1));
       }
       await controller.retrySave();
       await tester.pump();
       expect(resumedScenic.run.completed, true);
+      expect(resumedScenic.run.cameos.allExited, true);
       expect(controller.canPlay(roundDoorLevel), true);
       expect(controller.progress.cleared['nz-scenic-journey']!.clears, 1);
       expect(controller.resumeFor(library.byId('nz-scenic-journey')), isNull);
@@ -427,6 +438,8 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
       final store = MemoryCampaignStorage();
       final controller = CampaignController(
+        // These stage regressions predate CGs; story entry has its own coverage.
+        storyStorage: () async => MemoryStoryStorage.handled(),
         library: () async => library,
         storage: () async => store,
       );
@@ -532,6 +545,8 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
       await routeFrames(tester);
       final restored = CampaignController(
+        // These stage regressions predate CGs; story entry has its own coverage.
+        storyStorage: () async => MemoryStoryStorage.handled(),
         library: () async => library,
         storage: () async => store,
       );
@@ -553,94 +568,90 @@ void main() {
       await tester.pump();
     },
   );
-  testWidgets(
-    'all chapter tabs and independent experiments are reachable in a fresh journey',
-    (tester) async {
-      tester.view.physicalSize = const Size(1000, 600);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-      final store = MemoryCampaignStorage();
-      final controller = CampaignController(
-        library: () async => library,
-        storage: () async => store,
-      );
-      await controller.load();
-      addTearDown(controller.dispose);
-      await tester.pumpWidget(
-        PreferencesScope(
-          controller: prefs,
-          child: MaterialApp(home: CampaignPage(controller: controller)),
-        ),
-      );
-      await routeFrames(tester);
-      expect(find.text('0 / 18'), findsOneWidget);
-      expect(
-        find.text('The remaining chapters are still being made.'),
-        findsNothing,
-      );
-      for (final chapter in [2, 3, 4]) {
-        await tester.tap(
-          find.byTooltip('$chapter · ${library.chapters[chapter]}'),
-        );
-        await routeFrames(tester);
-        for (final level in library.story.where(
-          (level) => level.chapter == chapter,
-        )) {
-          expect(
-            find.byKey(ValueKey('campaign-card-${level.id}')),
-            findsOneWidget,
+  for (final retiredHistory in [false, true]) {
+    testWidgets(
+      'all chapter tabs remain reachable without experiment entries (retired history: $retiredHistory)',
+      (tester) async {
+        tester.view.physicalSize = const Size(1000, 600);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        final store = MemoryCampaignStorage();
+        if (retiredHistory) {
+          store.value = CampaignProgress(
+            lastStage: 'region-lab',
+            cleared: [
+              for (final id in CampaignLibrary.retiredExperimentStageIds)
+                ClearedStage(
+                  id: id,
+                  contentHash: library.story.first.contentHash,
+                  bestDurationMs: 10000,
+                  fewestAttempts: 1,
+                  clears: 1,
+                  lastInputModes: const ['movement:touch'],
+                ),
+            ],
           );
         }
-        expect(find.text('Locked'), findsNWidgets(chapter == 4 ? 4 : 3));
+        final controller = CampaignController(
+          // These stage regressions predate CGs; story entry has its own coverage.
+          storyStorage: () async => MemoryStoryStorage.handled(),
+          library: () async => library,
+          storage: () async => store,
+        );
+        await controller.load();
+        addTearDown(controller.dispose);
+        await tester.pumpWidget(
+          PreferencesScope(
+            controller: prefs,
+            child: MaterialApp(home: CampaignPage(controller: controller)),
+          ),
+        );
+        await routeFrames(tester);
+        expect(find.text('0 / 18'), findsOneWidget);
         expect(
-          find.byKey(const ValueKey('campaign-card-three-bearings')),
+          find.text('The remaining chapters are still being made.'),
           findsNothing,
         );
-      }
-      await tester.tap(find.byTooltip('Device experiments'));
-      await routeFrames(tester);
-      expect(find.text('Ready'), findsNWidgets(4));
-      expect(find.text('Locked'), findsNothing);
-      for (final lab in library.levels.where((level) => level.laboratory)) {
-        await tester.tap(find.byKey(ValueKey('campaign-select-${lab.id}')));
-        await tester.tap(find.byKey(ValueKey('campaign-guide-${lab.id}')));
-        await routeFrames(tester);
-        expect(
-          find.byKey(const ValueKey('campaign-stage-guide')),
-          findsOneWidget,
-        );
-        expect(find.text(lab.briefing.first), findsOneWidget);
-        await tester.tap(find.byKey(const ValueKey('campaign-guide-start')));
-        await routeFrames(tester);
-        final game =
-            tester.widget<GameWidget>(find.byType(GameWidget<LevelGame>)).game
-                as LevelGame;
-        expect(game.contentHash, lab.contentHash);
-        expect(game.simulation.phase, LevelPhase.playing);
-        expect(controller.progress.cleared, isEmpty);
-        await tester.tap(find.byTooltip('Pause level'));
+        for (final chapter in [1, 2, 3, 4, 5]) {
+          await tester.tap(
+            find.byTooltip('$chapter · ${library.chapters[chapter]}'),
+          );
+          await routeFrames(tester);
+          for (final level in library.story.where(
+            (level) => level.chapter == chapter,
+          )) {
+            expect(
+              find.byKey(ValueKey('campaign-card-${level.id}')),
+              findsOneWidget,
+            );
+          }
+          expect(find.text('Locked'), findsNWidgets(chapter >= 4 ? 4 : 3));
+          expect(find.byTooltip('Device experiments'), findsNothing);
+          expect(find.text('Device experiments'), findsNothing);
+          expect(find.byIcon(Icons.science_outlined), findsNothing);
+          expect(
+            find.byKey(const ValueKey('campaign-card-three-bearings')),
+            findsNothing,
+          );
+        }
+        expect(find.byTooltip('Device experiments'), findsNothing);
+        for (final id in const [
+          'uncover-lab',
+          'ambient-lab',
+          'pressure-lab',
+          'region-lab',
+        ]) {
+          expect(find.byKey(ValueKey('campaign-card-$id')), findsNothing);
+        }
+        await controller.retrySave();
+        expect(store.value.cleared.length, retiredHistory ? 4 : 0);
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox.shrink());
         await tester.pump();
-        await tapText(tester, 'Return to journey');
-        await confirmLeaveLevel(tester);
-        await routeFrames(tester);
-        expect(find.text('Device experiments'), findsOneWidget);
-        expect(
-          tester
-              .widget<Text>(
-                find.byKey(const ValueKey('campaign-selected-stage')),
-              )
-              .data,
-          lab.title,
-        );
-      }
-      await controller.retrySave();
-      expect(store.value.cleared, isEmpty);
-      expect(tester.takeException(), isNull);
-      await tester.pumpWidget(const SizedBox.shrink());
-      await tester.pump();
-    },
-  );
+      },
+    );
+  }
   testWidgets(
     'renumbered chapter two cards, guides and games share a title without changing map identity',
     (tester) async {
@@ -654,6 +665,8 @@ void main() {
       }
       store.value = store.value.entered('three-bearings');
       final controller = CampaignController(
+        // These stage regressions predate CGs; story entry has its own coverage.
+        storyStorage: () async => MemoryStoryStorage.handled(),
         library: () async => library,
         storage: () async => store,
       );
@@ -723,6 +736,8 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
       final store = MemoryCampaignStorage()..failWrite = true;
       final controller = CampaignController(
+        // These stage regressions predate CGs; story entry has its own coverage.
+        storyStorage: () async => MemoryStoryStorage.handled(),
         library: () async => library,
         storage: () async => store,
       );

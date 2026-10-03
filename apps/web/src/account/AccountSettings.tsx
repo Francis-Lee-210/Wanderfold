@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { checkPasswordRequirements, isCreationPasswordValid, PASSWORD_POLICY_ERROR } from '@journalocracy/contracts'
@@ -83,7 +84,7 @@ export function AccountSettings({ account, accessAvailable, onChanged, onSignOut
   }
 
   return <main className="account-settings-page" hidden={!accessAvailable} inert={!accessAvailable} aria-busy={busy !== null}>
-    <header className="library-header"><a href="/" className="account-wordmark">Swaybound <span>THE PAPER WORKSHOP</span></a><a href="/">My stages</a><a href="/community">Community</a><div><span>{account.name}</span><small>Signed in · {account.role === 'admin' ? 'Administrator' : 'Author'}</small></div><button disabled={busy !== null || !accessAvailable} onClick={() => { void signOut() }}>Sign out</button></header>
+    <header className="library-header"><Link to="/" className="account-wordmark">Swaybound <span>THE PAPER WORKSHOP</span></Link><Link to="/">My stages</Link><Link to="/community">Community</Link><div><span>{account.name}</span><small>Signed in · {account.role === 'admin' ? 'Administrator' : 'Author'}</small></div><button disabled={busy !== null || !accessAvailable} onClick={() => { void signOut() }}>Sign out</button></header>
     <section className="account-settings-intro"><p className="eyebrow">YOUR WORKSHOP ACCOUNT</p><h1>Account settings</h1><p>Add or update the information you use to sign in. Your stages stay with the same account.</p></section>
     {emailLinkReturned && <p className="account-notice" role="status">Email confirmation link returned. The account details below show the server’s current verification status.</p>}
     <section className="account-identity-summary" aria-label="Current login information"><h2>Current login information</h2><dl><div><dt>Username</dt><dd>{account.username || 'Not added'}</dd></div><div><dt>Email</dt><dd>{account.email || 'Not added'}{account.email && <span className="email-verification-state">{account.emailVerified ? 'Verified email' : 'Verification pending'}</span>}</dd></div></dl><p>{account.email && account.emailVerified ? 'Password recovery is available through your verified email.' : 'Password recovery needs a verified email. You can add one below.'}</p>{account.pendingEmail && <p className="pending-email" role="status">Waiting for verification: <strong>{account.pendingEmail}</strong>. The link lasts one hour. Submit the email form again to send a new link.</p>}</section>

@@ -21,6 +21,7 @@ import 'package:journalocracy_mobile/preferences/preferences_page.dart';
 
 import '../preferences/preferences_test.dart' show MemoryPreferencesStorage;
 import '../support/sensor_capture.dart';
+import '../support/story_storage.dart';
 import 'campaign_test.dart'
     show CampaignFileBundle, MemoryCampaignStorage, campaignRun;
 import 'campaign_widget_test.dart'
@@ -83,6 +84,7 @@ void main() {
       final campaign = CampaignController(
         library: () async => library,
         storage: () async => store,
+        storyStorage: () async => MemoryStoryStorage.handled(),
       );
       await campaign.load();
       addTearDown(campaign.dispose);

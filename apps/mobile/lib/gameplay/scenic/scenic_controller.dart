@@ -9,6 +9,7 @@ import '../../preferences/player_preferences.dart';
 import '../audio/game_audio.dart';
 import '../audio/audioplayers_game_audio.dart';
 import '../glowworm/gouache_assets.dart';
+import '../easter_eggs/cameo.dart';
 import '../movement/player_input_frame.dart';
 import '../run_completion.dart';
 import '../world/level_checkpoint.dart';
@@ -40,6 +41,9 @@ class ScenicController extends ChangeNotifier {
     required ScenicStage stage,
     required this.saveCheckpoint,
     required this.onCompleted,
+    this.beforeTowerDeparture,
+    this.onOrchardCommitted,
+    bool resumeStoryDeparture = false,
     LevelCheckpoint? checkpoint,
     ScenicArtLoader? loadArt,
     GameAudio? audio,
@@ -53,12 +57,17 @@ class ScenicController extends ChangeNotifier {
              root: 'assets/art/scenic',
              assetIds: s.artIds,
              maxDecodeWidth: 1024,
+             extraRoot: s.zone == 'orchard' ? cameoArtRoot : null,
+             extraAssetIds: cameoCharacterAssets,
            )),
        audio = audio ?? AudioplayersGameAudio() {
     if (checkpoint != null) {
       try {
         run.restore(checkpoint);
         _lastLocalCheckpoint = run.snapshot();
+        if (resumeStoryDeparture && run.sectionIndex == 9) {
+          run.restoreStoryDeparture();
+        }
       } on FormatException {
         resumeNotice = 'The saved scenic checkpoint is unavailable. Starting at the forest.';
       }
@@ -96,6 +105,38 @@ class ScenicController extends ChangeNotifier {
   }
 
   final ScenicRun run;
+  final Future<bool> Function()? beforeTowerDeparture;
+  final Future<void> Function()? onOrchardCommitted;
+  bool storyPending = false, _towerStoryHandled = false, _orchardSaving = false;
+
+  Future<void> _towerStory() async {
+    if (storyPending || beforeTowerDeparture == null) return;
+    storyPending = true;
+    await pause();
+    final activity = _activity;
+    try {
+      final proceed = await beforeTowerDeparture!();
+      if (closed) return;
+      _towerStoryHandled = proceed;
+      if (proceed && activity == _activity) await resume();
+    } catch (_) {
+      saveError = 'The story could not be opened. Continue to retry; your tower checkpoint is kept.';
+    } finally {
+      storyPending = false;
+      _notify();
+    }
+  }
+
+  Future<void> _saveOrchard() async {
+    try {
+      await persist();
+      if (!closed && saveError == null) await onOrchardCommitted?.call();
+    } finally {
+      _orchardSaving = false;
+      _notify();
+    }
+  }
+
   final CavernCapture Function() _captureFactory;
   CavernCapture? _capture;
   int _motionGeneration = 0;
@@ -263,7 +304,13 @@ class ScenicController extends ChangeNotifier {
     PlayerInputFrame input, {
     MovementInputMode movementMode = MovementInputMode.touch,
   }) {
-    if (closed || run.paused || !artReady || error != null || run.completed) {
+    if (closed ||
+        run.paused ||
+        !artReady ||
+        error != null ||
+        run.completed ||
+        storyPending ||
+        _orchardSaving) {
       return;
     }
     ambientSeconds += 1 / 120;
@@ -294,7 +341,12 @@ class ScenicController extends ChangeNotifier {
         previous?.dispose();
         cover = ScenicCover.opening;
         coverSeconds = 0;
-        unawaited(persist());
+        if (run.sectionIndex == 10 && onOrchardCommitted != null) {
+          _orchardSaving = true;
+          unawaited(_saveOrchard());
+        } else {
+          unawaited(persist());
+        }
         _notify();
       } else if (cover == ScenicCover.opening &&
           coverSeconds >= ScenicTransition.revealSeconds) {
@@ -363,6 +415,12 @@ class ScenicController extends ChangeNotifier {
     }
     if (run.saveRevision != save) unawaited(persist());
     if (run.departure) {
+      if (run.sectionIndex == 9 &&
+          beforeTowerDeparture != null &&
+          !_towerStoryHandled) {
+        unawaited(_towerStory());
+        return;
+      }
       unawaited(_stopRowing());
       if (run.sectionIndex == run.stage.sections.length - 1) {
         run.finish();
@@ -383,7 +441,13 @@ class ScenicController extends ChangeNotifier {
   }
 
   void interact() {
-    if (run.paused || transitioning || !artReady) return;
+    if (run.paused ||
+        transitioning ||
+        !artReady ||
+        storyPending ||
+        _orchardSaving) {
+      return;
+    }
     run.interact();
     _notify();
   }

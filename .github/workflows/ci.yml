@@ -54,7 +54,10 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
-          cache: npm
+          # Persistent runners already retain npm's local download cache.
+          # Avoid downloading it again; disable setup-node's automatic cache too.
+          cache: ${{ vars.CI_RUNNER == '' && 'npm' || '' }}
+          package-manager-cache: ${{ vars.CI_RUNNER == '' }}
           cache-dependency-path: package-lock.json
 
       - name: Use the pinned npm version

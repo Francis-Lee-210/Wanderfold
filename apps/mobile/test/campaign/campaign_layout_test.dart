@@ -1,3 +1,5 @@
+import '../support/story_storage.dart';
+
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -96,6 +98,8 @@ void main() {
         }
         final originalProgress = store.value.encode();
         final controller = CampaignController(
+          // These stage regressions predate CGs; story entry has its own coverage.
+          storyStorage: () async => MemoryStoryStorage.handled(),
           library: () async => library,
           storage: () async => store,
         );
@@ -253,7 +257,7 @@ void main() {
         // Selecting cards and reading even locked guides cannot change a save.
         expect(store.value.encode(), originalProgress);
 
-        await select('windridge-walk');
+        await select('windridge-walk', scrollDelta: -120);
         expect(tester.widget<FilledButton>(start).onPressed, isNotNull);
         if (layout.scale == 1) {
           await tester.tap(start);

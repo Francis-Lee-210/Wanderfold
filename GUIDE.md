@@ -19,6 +19,12 @@ owner selected the US$7/month Web compute plan and approved US$6/month PostgreSQ
 compute plus US$0.30/month for 1 GB storage. The latest checkpoint at the end of this guide supersedes
 the initial prerequisite inventory below.
 
+The deployment branch now incorporates main `fda5841` with the seven source
+conflicts resolved. The [4 October integration evidence](docs/evidence/2026-10-04-deployment-merge/README.md)
+records fresh full checks, browser regressions and clean-source builds. This is
+local validation; required CI, independent review, the planned main cutover and
+previously deferred live/device acceptance remain separate gates.
+
 ## 1. Selected scope and ownership
 
 Deliver one public HTTPS service for the existing Web workshop and Fastify API,

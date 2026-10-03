@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict'
 import { mkdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
+import { join } from 'node:path'
 import { chromium, webkit } from 'playwright'
 import { createServer } from 'vite'
 import { canonicalHash, createLevelV2 } from '@journalocracy/contracts'
 
 const root = fileURLToPath(new URL('../../..', import.meta.url))
-const evidence = process.env.PROJECT_NAVIGATION_EVIDENCE_DIRECTORY ?? fileURLToPath(new URL('../../../docs/evidence/2026-10-01-issue84/', import.meta.url))
+const evidence = process.env.PROJECT_NAVIGATION_EVIDENCE_DIRECTORY ?? process.env.EVIDENCE_DIR ?? fileURLToPath(new URL('../../../docs/evidence/2026-10-01-issue84/', import.meta.url))
 const originalId = '8eebeb3a-1b30-400e-8626-748884bd69ed'
 const originalDocument = createLevelV2('Project link rehearsal')
 const originalHash = await canonicalHash(originalDocument)
@@ -138,7 +139,7 @@ async function checkBrowser(name, browserType, origin) {
     await page.getByRole('button', { name: 'Copy project link' }).click()
     assert.equal(await page.evaluate(() => window.__copiedProjectLink), `${origin}/projects/${originalId}`)
     // Capture after the clipboard action so the evidence includes its confirmation.
-    if (name === 'Chromium') await page.screenshot({ path: `${evidence}project-link-chromium.png`, fullPage: true })
+    if (name === 'Chromium') await page.screenshot({ path: join(evidence, 'project-link-chromium.png'), fullPage: true })
 
     await page.goto(origin)
     const openStage = page.getByRole('button', { name: /Open stage/ })
@@ -153,8 +154,8 @@ async function checkBrowser(name, browserType, origin) {
     await page.getByLabel('Level title').waitFor()
     assert.equal(new URL(page.url()).pathname, `/projects/${originalId}`)
 
-    // Delay the actual BrowserDraft Web Lock, then traverse back to the still
-    // mounted editor before its older navigation continuation can settle.
+    // Delay the actual BrowserDraft Web Lock, then cancel the blocked
+    // navigation before its older recovery continuation can settle.
     await waitForNavigation('initial project recovery did not settle', () => document.querySelector('.recovery-status')?.classList.contains('is-saved'))
     assert.ok(await page.evaluate(() => window.__hasRecoveryHook?.()), `${name}: recovery fixture must intercept the actual Web Lock method`)
     await page.evaluate(() => { window.__holdRecovery = true; window.__historyEditor = document.querySelector('.project-editor') })
@@ -163,7 +164,8 @@ async function checkBrowser(name, browserType, origin) {
     await traverseHistory('back', '/')
     await waitForNavigation('delayed browser recovery did not request its Web Lock', () => window.__heldRecovery.length > 0)
     assert.ok(await page.evaluate(() => window.__historyEditor.isConnected), 'The editor must remain mounted while recovery is held')
-    await traverseHistory('forward', '/projects/' + originalId)
+    await waitForNavigation('blocked Back did not restore the editor URL', id => location.pathname === '/projects/' + id, originalId)
+    await page.getByRole('button', { name: 'Keep editing', exact: true }).click()
     await page.evaluate(async () => {
       window.__holdRecovery = false
       await Promise.all(window.__heldRecovery.splice(0).map(release => release()))
@@ -205,7 +207,7 @@ async function checkBrowser(name, browserType, origin) {
     await page.getByRole('button', { name: 'Leave without saving browser recovery' }).waitFor()
     assert.equal(new URL(page.url()).pathname, '/projects/' + originalId)
     assert.equal(await page.getByLabel('Level title').inputValue(), 'Explicit recovery failure')
-    if (name === 'Chromium') await page.screenshot({ path: evidence + 'guarded-navigation-chromium.png', fullPage: true })
+    if (name === 'Chromium') await page.screenshot({ path: join(evidence, 'guarded-navigation-chromium.png'), fullPage: true })
     await page.getByRole('button', { name: 'Leave without saving browser recovery' }).click()
     await page.getByRole('button', { name: /Open stage/ }).waitFor()
     assert.equal(new URL(page.url()).pathname, '/')
@@ -235,7 +237,7 @@ async function checkBrowser(name, browserType, origin) {
     await page.getByRole('heading', { name: 'Rest lantern' }).waitFor()
     await page.getByText('2 to resolve').waitFor()
     assert.ok(await page.getByText(/Playable levels require exactly one spawn/).count() > 0)
-    if (name === 'Chromium') await page.screenshot({ path: `${evidence}authoring-checks-with-selection-chromium.png`, fullPage: true })
+    if (name === 'Chromium') await page.screenshot({ path: join(evidence, 'authoring-checks-with-selection-chromium.png'), fullPage: true })
 
     const checks = page.getByRole('region', { name: 'Authoring checks' })
     await page.getByLabel('Level title').fill('   ')
@@ -245,7 +247,7 @@ async function checkBrowser(name, browserType, origin) {
     await checks.getByRole('button', { name: /Edit level title/ }).click()
     assert.ok(await page.getByLabel('Level title').evaluate(input => input === document.activeElement), 'Title validation must focus the editable title field')
     await page.getByRole('heading', { name: 'Rest lantern' }).waitFor()
-    if (name === 'Chromium') await page.screenshot({ path: `${evidence}title-check-chromium.png`, fullPage: true })
+    if (name === 'Chromium') await page.screenshot({ path: join(evidence, 'title-check-chromium.png'), fullPage: true })
     await page.getByLabel('Level title').fill('A named stage')
     await page.getByLabel('Level title').press('Tab')
     await checks.getByText('2 to resolve').waitFor()

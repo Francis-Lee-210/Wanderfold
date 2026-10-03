@@ -1,0 +1,14 @@
+
+> @journalocracy/web@0.0.0 pretest:project-navigation
+> npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/web@0.0.0 test:project-navigation
+> node scripts/project-navigation-browser-check.mjs
+
+Chromium: direct links, clipboard, history/async recovery, session retry, signed-out/wrong-account denial, explicit leave and retained recovery guard, selected-component authoring checks, title-field focus and untargeted document issues passed
+WebKit: direct links, clipboard, history/async recovery, session retry, signed-out/wrong-account denial, explicit leave and retained recovery guard, selected-component authoring checks, title-field focus and untargeted document issues passed

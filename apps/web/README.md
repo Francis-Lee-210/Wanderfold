@@ -15,8 +15,44 @@ sign-in does not apply these creation requirements. Run
 isolated Chromium/WebKit confirmation, visibility and responsive-reset checks.
 See [password evidence](../../docs/evidence/2026-10-01-passwords/README.md)
 and the [approved follow-up plan](../../docs/WEB_AUTHORING_PLAN.md).
+Password-reset completion retains its confirmation after the router consumes
+the token; see the [PR #116 regression evidence](../../docs/evidence/2026-10-03-reset-confirmation/README.md).
 
 This workspace contains the desktop-first React and TypeScript Web application. Vite provides the local development server and production build.
+
+## Browser navigation (Issue #107)
+
+React Router 8.4.0 Data Mode owns browser history through `createAppRouter` and
+`RouterProvider`. `src/router.tsx` composes Workshop, Community and Learn routes;
+Community route definitions and validated IDs/version numbers live in
+`src/community/navigation.ts`. Existing URLs and the Workshop fallback are retained.
+Use `Link` for same-tab application links and `useNavigate` for imperative
+navigation. External links, downloads and explicitly separate-tab links retain
+their document behavior. Query changes create a new Community page/request
+lifetime; Learn follows router hash state. Scroll restoration handles page/history
+navigation.
+
+The editor's `useBlocker` waits for the existing `BrowserDraft.flush()` before
+leaving. During blocked Back/Forward, React Router restores the current URL and
+keeps the editor mounted. **Keep editing** cancels a pending leave; stale recovery
+completions cannot navigate afterward. Failed recovery retains the editor;
+explicit leave bypasses only that transition. Same-project query/hash changes
+retain the model and undo history, while explicit reload/Saved Version restore
+creates a fresh editor. Browser refresh/close still uses the existing unload
+protection. Account-scoped API clients, session rechecks and server authorization
+remain authoritative; no loader/action or persistence rewrite is introduced.
+
+From a prepared checkout, run `npm run test:routing --workspace @journalocracy/web`
+and `npm run test:project-navigation --workspace @journalocracy/web` for Chromium
+and WebKit navigation checks. `EVIDENCE_DIR` optionally redirects their screenshots.
+The routing harness uses fictional intercepted API responses; real API/database
+journeys are recorded separately in the [migration evidence](../../docs/evidence/2026-10-03-react-router/README.md).
+
+Community sign-out uses the page's request generation: completion still clears
+session access and notifies other views after navigation, but an obsolete page
+cannot redirect the user or display a late error. A failed current-page request
+keeps private content hidden until **Check connection / session** verifies access.
+See the [sign-out follow-up checks and manual acceptance steps](../../docs/evidence/2026-10-03-sign-out-navigation/README.md).
 
 For first-time setup, start with the [Team Playtest Guide](../../docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#2-prepare-the-web-editor). The current team authoring entry requires a verified local account and backend. Windows/WSL and human acceptance remain separately recorded.
 
@@ -35,6 +71,12 @@ to their email inbox instead of the local capture viewer. See
 [deployment configuration and acceptance](../../GUIDE.md). The local-only
 `node apps/web/scripts/deployment-browser-check.mjs` checks the actual production
 bundle with a dedicated test database; it does not prove public HTTPS or email delivery.
+
+The authorization, identity and project-navigation browser checks accept their
+suite-specific `*_EVIDENCE_DIRECTORY` first, then `EVIDENCE_DIR`, then their
+existing default directory. Use a fresh output directory to preserve historical
+evidence; the path does not need a trailing slash. See the
+[deployment/router integration checks](../../docs/evidence/2026-10-04-deployment-merge/README.md).
 
 Use `http://127.0.0.1:5173/` consistently; `localhost` is a different origin. Account drafts have separate owner/project recovery keys. Normal entry no longer opens an anonymous editor. Previous browser drafts remain under their original keys. Their recovery card is shown only in the signed-in collection, where an authenticated account can export the newest valid map (or both damaged raw copies) and must explicitly confirm import. Owner/content-scoped durable request IDs and Web Locks prevent duplicate imports after uncertain responses or simultaneous tabs. Import preserves both original copies. An acknowledged receipt opens the existing account stage on later visits. Recovery and database-save statuses are separate. Unavailable/full storage and cross-tab conflicts remain explicit; JSON export provides a portable copy. Database save does not imply a completed mobile playtest.
 

@@ -324,12 +324,8 @@ class SwayboundHome extends StatelessWidget {
                           ),
                           const SizedBox(height: 24),
                           FilledButton.icon(
-                            onPressed: () => Navigator.of(context).push(
-                              MaterialPageRoute<void>(
-                                builder: (_) =>
-                                    CampaignPage(controller: campaign),
-                              ),
-                            ),
+                            onPressed: () =>
+                                openOfficialJourney(context, campaign),
                             icon: const Icon(Icons.auto_stories_outlined),
                             label: const Padding(
                               padding: EdgeInsets.symmetric(vertical: 10),

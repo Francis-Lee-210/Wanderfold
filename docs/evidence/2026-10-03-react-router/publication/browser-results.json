@@ -1,0 +1,35 @@
+[
+  {
+    "command": [
+      "npm",
+      "run",
+      "test:routing",
+      "--workspace",
+      "@journalocracy/web"
+    ],
+    "exit": 0,
+    "seconds": 11.8
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "test:project-navigation",
+      "--workspace",
+      "@journalocracy/web"
+    ],
+    "exit": 0,
+    "seconds": 5.9
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "test:authorization",
+      "--workspace",
+      "@journalocracy/web"
+    ],
+    "exit": 0,
+    "seconds": 3.8
+  }
+]

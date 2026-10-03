@@ -1,0 +1,65 @@
+{
+  "sourceCommit": "a49b8d2a9fb37037b7e9aa5de61d008a2a3d1475",
+  "references": [
+    {
+      "path": "art/story-cg/concepts/2026-10-03/images/s01-b-campus-expressive-v3-no-teacher.png",
+      "sha256": "8ccd477189ced9565ac06c77ede18af53b752c64fbd9a97f22ba3cf9bbd5b739"
+    },
+    {
+      "path": "art/story-cg/concepts/2026-10-03/images/s02-bookshop-gift-v1.png",
+      "sha256": "f5a1c741939478430b93b5fa544a5059b27c0dd441c793c2bbf546250fc8c5aa"
+    },
+    {
+      "path": "art/story-cg/concepts/2026-10-03/images/s03-comic-to-gouache-v4-reader-orientation.png",
+      "sha256": "05b50087b99d79d0909f0f006eca535d18d8a11d517b798cd7496fb828348f35"
+    },
+    {
+      "path": "art/story-cg/concepts/2026-10-03/images/s04-cyan-first-colour-v1.png",
+      "sha256": "d167ca9fc8b0bc76ad50f02a739bae8b3f1a365d1e8542ff2ae462e9038c67f5"
+    },
+    {
+      "path": "art/story-cg/concepts/2026-10-03/images/s04-white-second-colour-v1.png",
+      "sha256": "601f4757e5d567a2b41deb31a0563ecf89de0b70de7153f4e4a511d2d1ddf07b"
+    },
+    {
+      "path": "art/story-cg/concepts/2026-10-03/images/s05-tower-full-palette-v2.png",
+      "sha256": "0d721e9a536ff5ab529b0cb3593c525cfae5a58693c4d89b45d6c906823db5fd"
+    },
+    {
+      "path": "art/story-cg/concepts/2026-10-03/images/s06-your-own-story-v2.png",
+      "sha256": "fe27357e0662c6ce663b25a8eaa56f3e4685df82bbbd73c467fdf645ffcc19dc"
+    },
+    {
+      "path": "art/story-cg/concepts/2026-10-03/phone/images/s01-03-lecture-phone-v1.png",
+      "sha256": "ad7040f2458f5e3e1a7caaa2040cc82f4be0c04fcfbf04195505c96dd3e85889"
+    },
+    {
+      "path": "art/story-cg/concepts/2026-10-03/phone/images/s04-cyan-02-light-phone-v1.png",
+      "sha256": "12bd8a676773d6587f0ccf6eba98cc6d2fad86c7c9d789cc76ff5191c511267d"
+    },
+    {
+      "path": "art/story-cg/concepts/2026-10-03/phone/images/s04-white-02-snowflake-phone-v2.png",
+      "sha256": "25a4f2a0e60cb4b7d6d56a96809957ad9aaca55649ef9c029e984dfb140df508"
+    },
+    {
+      "path": "art/story-cg/concepts/2026-10-03/phone/images/s06-02-blank-phone-v1.png",
+      "sha256": "286cd8e01c90bc3a49b8edf4d6719fb3766090fa14c19164ea5efe2e1d6f6fe1"
+    },
+    {
+      "path": "art/story-cg/production/masters/cg03/cg03-light-v2.png",
+      "sha256": "cf7a094aa7e6f98b0138a83382285d2a7b2995f9c158f2f428238ece61d57043"
+    },
+    {
+      "path": "art/story-cg/production/masters/cg03/cg03-page01-v1.png",
+      "sha256": "fde97609ad4133c0cdf6b23cfaa83bd8d0d7251d68e31f362139d433a806aaaf"
+    },
+    {
+      "path": "art/story-cg/production/masters/cg03/cg03-page01-v2.png",
+      "sha256": "c3f83a956a28f3bb14ecde76e5e0cefe4d84b2c64fd09205cc057dc1f07fc8f3"
+    },
+    {
+      "path": "art/story-cg/production/masters/cg04/cg04-page01-v1.png",
+      "sha256": "4b485a3728879a3082f7afcdf9be2eb30f74b4314c24cf170d673bee7d0f987c"
+    }
+  ]
+}

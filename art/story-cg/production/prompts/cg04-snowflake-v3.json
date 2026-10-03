@@ -1,0 +1,17 @@
+{
+  "generator": "Built-in image_gen",
+  "useCase": "precise-object-edit",
+  "source": "apps/mobile/assets/art/story-cg/cg04/s04-white-02-snowflake.png",
+  "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-525e9fb8-1905-45f2-95a8-8817cea110f2.png",
+  "result": "art/story-cg/production/masters/cg04/cg04-snowflake-v3.png",
+  "referenced_image_paths": [
+    "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/mobile/assets/art/story-cg/cg04/s04-white-02-snowflake.png"
+  ],
+  "transparent_background": false,
+  "prompt": "Use case: precise-object-edit. Edit target: Image 1, an approved Swaybound production gouache illustration. Make ONE local occlusion/anatomy correction only: at the lower LEFT arm, the orange-yellow sleeve currently ends abruptly against a snowy mountain peak crossing in front of it. Remove that erroneous foreground mountain overlap and draw the same orange sleeve continuously from the existing black-gloved wrist down toward the bottom-left edge of the frame, naturally exiting the bottom border. The wrist, hand and sleeve must form one uninterrupted foreground arm. All mountains belong BEHIND both arms. Do not place a new mountain, snow patch, rock or collage seam across the arm. Keep the RIGHT arm and hand unchanged. Keep BOTH existing black gloves and their exact supporting contact positions, palette size/pose/location, the TWO ROWS OF SIX wells (twelve total), cyan paint only in the first top-left well, the second well still empty with the snowflake descending into it, and the remaining ten wells empty. STRICT invariants: keep the entire existing 2.33:1 wide landscape composition, camera angle, palette lid, snowy mountain panorama, upper-right sunrise, sky/cloud colours, original textured opaque gouache brushwork, lighting and all unrelated details unchanged. Do not enlarge or move the palette or hands. Do not add labels, text, borders or insets. Return the complete full-width image with the lower-left sleeve repaired; preserve the original landscape aspect ratio.",
+  "referenceSnapshot": {
+    "source": "art/story-cg/concepts/2026-10-03/phone/images/s04-white-02-snowflake-phone-v2.png",
+    "sha256": "25a4f2a0e60cb4b7d6d56a96809957ad9aaca55649ef9c029e984dfb140df508",
+    "note": "Exact immutable source of the runtime edit target before replacement."
+  }
+}

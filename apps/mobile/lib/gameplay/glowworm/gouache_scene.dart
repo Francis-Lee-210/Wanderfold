@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import '../easter_eggs/meeting_scene.dart';
+
 import '../alpine/alpine_fallback.dart';
 
 import 'dart:ui' as ui;
@@ -92,6 +94,17 @@ class GouacheScene extends CustomPainter {
     canvas = c;
     _nearPaddles.clear();
     _restingPaddleOpacity = 0;
+    if (run?.meeting case final room?) {
+      paintMeetingScene(
+        c,
+        size,
+        assets,
+        room,
+        paintTraveller: _hero,
+        reducedMotion: reducedMotion,
+      );
+      return;
+    }
     final player = run?.player ?? world.player;
     final seconds = run?.scenicStorySeconds ?? 0;
     double smooth(double v) {
@@ -509,14 +522,14 @@ class GouacheScene extends CustomPainter {
               : 13)
         : !p.grounded
         ? (p.velocityY < 0 ? 5 : 6)
-        : (run?.landingSeconds ?? 0) > 0
+        : !(run?.inMeeting ?? false) && (run?.landingSeconds ?? 0) > 0
         ? 7
-        : world.cavern?.sliding ?? false
+        : !(run?.inMeeting ?? false) && (world.cavern?.sliding ?? false)
         ? 9
         : p.velocityX.abs() > 5
         ? -1
         : 0;
-    final distance = run?.walkDistance ?? time * p.velocityX.abs();
+    final distance = run?.presentationWalkDistance ?? time * p.velocityX.abs();
     return frame == -1
         ? 'stride-${(distance / 112 * 8).floor() % 8}'
         : 'hero-$frame';
@@ -528,8 +541,12 @@ class GouacheScene extends CustomPainter {
       return;
     }
     final p = run?.player ?? world.player;
-    final slide = world.cavern?.sliding ?? false;
-    final facing = world.cavern?.facing ?? (p.velocityX < 0 ? -1 : 1);
+    final slide =
+        !(run?.inMeeting ?? false) && (world.cavern?.sliding ?? false);
+    final facing =
+        run?.meeting?.facing ??
+        world.cavern?.facing ??
+        (p.velocityX < 0 ? -1 : 1);
     final name = heroPose;
     final walking = name.startsWith('stride-');
     final src = assets.source(name), idle = assets.source('hero-0');
@@ -553,7 +570,8 @@ class GouacheScene extends CustomPainter {
     );
     void drawBody() {
       if (walking && !reducedMotion) {
-        final distance = run?.walkDistance ?? time * p.velocityX.abs();
+        final distance =
+            run?.presentationWalkDistance ?? time * p.velocityX.abs();
         final phase = distance / 112 * 8;
         // A short smooth blend bridges neighbouring low-step silhouettes without
         // stretching the body or changing the contact anchor.

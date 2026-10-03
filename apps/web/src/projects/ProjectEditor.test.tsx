@@ -1,6 +1,7 @@
+import { render } from '../test/router'
 import { useEffect } from 'react'
 import type { ReactNode } from 'react'
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import { blankSheet } from '../editor/view/browser-draft'
 import type { BrowserDraft } from '../editor/view/browser-draft'
