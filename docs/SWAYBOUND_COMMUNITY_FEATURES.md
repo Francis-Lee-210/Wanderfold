@@ -42,3 +42,9 @@ This document defines the community forum, player feedback and map rankings adde
 The Web Community adds `/community/forum`, `/community/forum/new`, `/community/forum/posts/:id`, `/community/forum/posts/:id/edit`, and `/community/rankings?sort=votes|rating`. Existing public map details include feedback for the displayed fixed version. Administrators review content reports at `/community/moderation/content`. These paths are registered in the shared React Router route table; internal links navigate in place, while ranking order and floor references stay in the URL and browser history.
 
 New HTTP routes live under `/api/v1/community` and use the existing Fastify authentication, validation, error and throttle conventions. All writable ownership is derived from the session on the server.
+
+## Acceptance workflow resource boundary
+
+Issue #106 requires real PostgreSQL concurrency/persistence checks and authenticated Chromium/WebKit journeys. The supplementary Community acceptance workflow isolates these disposable database and captured-mail fixtures from the ordinary `CI checks` job, following the existing separate auth-flow acceptance pattern. It does not split the core job into application, routing or aggregation jobs, or add a matrix, schedule or deployment trigger.
+
+This additional runner is an intentional resource exception reviewed with PR #108. It uses one Ubuntu job, the pinned Node/npm versions and locked dependencies, read-only repository permissions, no production credentials, cancellation of obsolete PR runs and the existing 10-minute PR / 15-minute manual budgets. Draft PRs allocate no runner. Required public/private payload, floor pagination, live-ranking eligibility and administrator-authorization regressions run against the fresh dedicated PostgreSQL service before browser acceptance.

@@ -78,7 +78,7 @@ async function register(name) {
 }
 
 async function signIn(page, client) {
-  await page.goto(webOrigin)
+  await openPage(page, webOrigin)
   await page.getByLabel('Username or email').fill(client.email)
   await page.locator('input[name="password"]').fill(client.password)
   await page.getByRole('button', { name: /Sign in/ }).click()
@@ -87,8 +87,15 @@ async function signIn(page, client) {
 
 async function restoreSession(page, client, role = 'Author') {
   await useSession(page, client)
-  await page.goto(webOrigin)
+  await openPage(page, webOrigin)
   await page.getByText(`${client.email} · Verified email · Signed in · ${role}`).waitFor()
+}
+
+async function openPage(page, url) {
+  // A heading can appear before account-scoped follow-up reads finish. Keep
+  // deliberate document navigation from racing those reads in the old page.
+  if (page.url() !== 'about:blank') await page.waitForLoadState('networkidle')
+  await page.goto(url, { waitUntil: 'networkidle' })
 }
 
 async function useSession(page, client) {
@@ -105,6 +112,10 @@ async function switchCommunitySession(page, client) {
   const response = page.waitForResponse(value => value.url() === `${authUrl}/api/v1/me` && value.status() === 200)
   await page.evaluate(() => window.dispatchEvent(new Event('focus')))
   await response
+  // The account response remounts private forms and starts their follow-up
+  // reads, including the post editor's public map picker. Finish those reads
+  // before a later hard navigation can cancel them in WebKit.
+  await page.waitForLoadState('networkidle')
 }
 
 async function makeApprovedMap(owner, moderator, name, document) {
@@ -174,8 +185,13 @@ async function journey(browserType, browserName, document) {
   let postId
   try {
     await signIn(memberPage, member)
-    await memberPage.goto(`${webOrigin}/community/forum/new`)
-    await memberPage.getByLabel('Post title').fill(`${browserName} community map discussion`)
+    await openPage(memberPage, `${webOrigin}/community/forum/new`)
+    const postTitle = memberPage.getByLabel('Post title')
+    await postTitle.waitFor()
+    for (let tabs = 0; tabs < 24 && !await postTitle.evaluate(element => element === document.activeElement); tabs++) await memberPage.keyboard.press('Tab')
+    assert.equal(await postTitle.evaluate(element => element === document.activeElement), true, 'Keyboard Tab reaches the labeled post title input')
+    await memberPage.keyboard.type(`${browserName} community map discussion`)
+    assert.equal(await postTitle.inputValue(), `${browserName} community map discussion`, 'The focused title accepts keyboard input')
     await memberPage.getByLabel('Post', { exact: true }).fill('A player post linked to a fixed approved map version.')
     await memberPage.getByLabel('Connect a public map (optional)').selectOption({ label: `${map.title} · version 1` })
     await memberPage.getByRole('button', { name: 'Publish post' }).click()
@@ -215,7 +231,8 @@ async function journey(browserType, browserName, document) {
     const continued = await (await request(null, `/api/v1/community/forum/posts/${postId}/comments?limit=2&cursor=${firstPage.nextCursor}`)).json()
     assert.deepEqual(continued.items.map(item => item.floorNumber), [3, 4], 'Returned floor cursors continue without renumbering deleted floors')
 
-    await memberPage.reload()
+    await memberPage.waitForLoadState('networkidle')
+    await memberPage.reload({ waitUntil: 'networkidle' })
     const editableFloor = memberPage.locator('#floor-3')
     await editableFloor.getByRole('button', { name: 'Edit', exact: true }).click()
     const editBody = `${browserName} retained floor edit after a failed connection.`
@@ -239,26 +256,26 @@ async function journey(browserType, browserName, document) {
     await memberPage.unroute(commentUrl)
 
     await restoreSession(reporterPage, reporter)
-    await reporterPage.goto(`${webOrigin}/community/forum/posts/${postId}`)
+    await openPage(reporterPage, `${webOrigin}/community/forum/posts/${postId}`)
     await reporterPage.locator('#floor-1').getByRole('button', { name: 'Report' }).click()
     await reporterPage.locator('#floor-1').getByLabel('Details').fill('Please review this comment for the community guidelines.')
     await reporterPage.locator('#floor-1').getByRole('button', { name: 'Send report' }).click()
     await reporterPage.getByText('Thanks. A moderator will review this report.').waitFor()
 
     await restoreSession(moderatorPage, moderator, 'Administrator')
-    await moderatorPage.goto(`${webOrigin}/community/moderation/content`)
+    await openPage(moderatorPage, `${webOrigin}/community/moderation/content`)
     await moderatorPage.getByRole('heading', { name: 'Content reports.' }).waitFor()
     const reportCard = moderatorPage.locator('.community-report-queue article').filter({ hasText: 'COMMENT' }).first()
     await reportCard.getByLabel('Decision note').fill('Reviewed and hidden under the community conduct rules.')
     await reportCard.getByRole('button', { name: 'Hide content and resolve' }).click()
     await reportCard.waitFor({ state: 'detached' })
-    await reporterPage.goto(`${webOrigin}/community/forum/posts/${postId}`)
+    await openPage(reporterPage, `${webOrigin}/community/forum/posts/${postId}`)
     await reporterPage.locator('#floor-1').getByText('This floor was hidden by a moderator. Its number remains in place.').waitFor()
     const publicFloors = await (await request(null, `/api/v1/community/forum/posts/${postId}/comments`)).json()
     assert.equal(publicFloors.items.find(item => item.floorNumber === 1).body, '', 'Hidden comment text must not be returned publicly')
     assert.equal(publicFloors.items.find(item => item.floorNumber === 1).hidden, true)
 
-    await memberPage.goto(`${webOrigin}/community/forum/posts/${postId}/edit`)
+    await openPage(memberPage, `${webOrigin}/community/forum/posts/${postId}/edit`)
     await memberPage.getByText('The map link stays with this post.').waitFor()
     await memberPage.getByLabel('Post title').fill(`${browserName} edited map discussion`)
     await memberPage.locator('.community-post-editor textarea').fill('The discussion title and body were edited with an expected revision.')
@@ -273,7 +290,7 @@ async function journey(browserType, browserName, document) {
     assert.equal(await memberPage.getByLabel('Your comment').inputValue(), '', 'An account switch discards the previous account’s reply draft')
     await switchCommunitySession(memberPage, member)
 
-    await memberPage.goto(`${webOrigin}/community/forum/new`)
+    await openPage(memberPage, `${webOrigin}/community/forum/new`)
     await memberPage.getByLabel('Post title').fill(`${browserName} private unfinished post`)
     await memberPage.getByLabel('Post', { exact: true }).fill('Private draft content must not transfer to the next account.')
     await switchCommunitySession(memberPage, reporter)
@@ -282,7 +299,21 @@ async function journey(browserType, browserName, document) {
     assert.equal(await memberPage.getByLabel('Post', { exact: true }).inputValue(), '', 'An account switch discards the previous account’s post body')
     await switchCommunitySession(memberPage, member)
 
-    await memberPage.goto(`${webOrigin}/community/stages/${map.publicationId}/versions/1`)
+    const expiredDraft = `${browserName} private draft before session expiry`
+    await memberPage.getByLabel('Post title').fill(expiredDraft)
+    await memberPage.getByLabel('Post', { exact: true }).fill('An expired session must remove this unfinished private post.')
+    await memberContext.clearCookies()
+    const expiredAccount = memberPage.waitForResponse(value => value.url() === `${authUrl}/api/v1/me` && value.status() === 401)
+    await memberPage.evaluate(() => window.dispatchEvent(new Event('focus')))
+    await expiredAccount
+    await memberPage.getByRole('heading', { name: 'Open your author’s desk.' }).waitFor()
+    assert.equal(await memberPage.locator('.community-post-editor').count(), 0, 'An expired session removes the private post editor')
+    assert.equal((await memberPage.content()).includes(expiredDraft), false, 'The expired account’s private draft is absent from the page')
+    await switchCommunitySession(memberPage, member)
+    assert.equal(await memberPage.getByLabel('Post title').inputValue(), '', 'Restoring the same account does not restore an expired private title')
+    assert.equal(await memberPage.getByLabel('Post', { exact: true }).inputValue(), '', 'Restoring the same account does not restore an expired private body')
+
+    await openPage(memberPage, `${webOrigin}/community/stages/${map.publicationId}/versions/1`)
     await memberPage.getByRole('heading', { name: map.title }).waitFor()
     const vote = memberPage.getByRole('button', { name: 'Recommend this map' })
     await vote.click()
@@ -293,7 +324,7 @@ async function journey(browserType, browserName, document) {
     assert.equal(feedback.voteCount, 1, 'A repeated vote must remain one publication vote')
 
     await memberPage.getByLabel('Rating').selectOption('5')
-    await memberPage.getByLabel('Review', { exact: true }).fill('A thoughtful route with a satisfying final fold.')
+    await memberPage.getByRole('textbox', { name: 'Review', exact: true }).fill('A thoughtful route with a satisfying final fold.')
     await memberPage.getByRole('button', { name: 'Publish review' }).click()
     await memberPage.getByText('Your player review has been saved.').waitFor()
     const reviewPath = `/api/v1/community/publications/${map.publicationId}/versions/1/my-review`
@@ -304,14 +335,47 @@ async function journey(browserType, browserName, document) {
     assert.equal(rank.rankingScore, 3.4, 'The disclosed 3-star prior with five prior reviews is applied')
     assert.equal(ratings.formula, 'rating-v1')
 
-    await guestPage.goto(`${webOrigin}/community/stages/${map.publicationId}/versions/1`)
+    await memberPage.getByRole('button', { name: 'Withdraw recommendation' }).click()
+    await memberPage.getByRole('button', { name: 'Recommend this map', exact: true }).waitFor()
+    assert.equal((await (await request(null, `/api/v1/community/publications/${map.publicationId}/feedback`)).json()).voteCount, 0, 'Withdrawing the vote updates persisted totals')
+    await memberPage.getByRole('button', { name: 'Recommend this map', exact: true }).click()
+    await memberPage.getByRole('button', { name: 'Withdraw recommendation' }).waitFor()
+    assert.equal((await (await request(null, `/api/v1/community/publications/${map.publicationId}/feedback`)).json()).voteCount, 1, 'Recommending again restores one persisted vote')
+
+    await memberPage.getByLabel('Rating').selectOption('4')
+    await memberPage.getByRole('textbox', { name: 'Review', exact: true }).fill('Updated after playing the route again.')
+    await memberPage.getByRole('button', { name: 'Update review' }).click()
+    await memberPage.getByText('Your player review has been saved.').waitFor()
+    const updatedReview = await (await request(member, reviewPath)).json()
+    assert.equal(updatedReview.reviewCount, 5, 'Updating a review does not add another reviewer')
+    assert.equal(updatedReview.myReview.rating, 4)
+    assert.equal(updatedReview.myReview.body, 'Updated after playing the route again.')
+    const updatedRankings = await (await request(null, '/api/v1/community/rankings?sort=rating')).json()
+    assert.equal(updatedRankings.items.find(item => item.id === map.publicationId)?.rankingScore, 3.3, 'Rankings use the updated player rating')
+
+    await memberPage.getByRole('button', { name: 'Remove review' }).click()
+    await memberPage.getByText('Your player review has been removed.').waitFor()
+    assert.equal((await (await request(null, `/api/v1/community/publications/${map.publicationId}/feedback`)).json()).reviewCount, 4, 'Removing a review lowers the persisted review count')
+    const removedRankings = await (await request(null, '/api/v1/community/rankings?sort=rating')).json()
+    assert.equal(removedRankings.items.some(item => item.id === map.publicationId), false, 'Maps below five reviews leave the rating leaderboard')
+
+    await memberPage.getByLabel('Rating').selectOption('5')
+    await memberPage.getByRole('textbox', { name: 'Review', exact: true }).fill('A thoughtful route with a satisfying final fold.')
+    await memberPage.getByRole('button', { name: 'Publish review' }).click()
+    await memberPage.getByText('Your player review has been saved.').waitFor()
+    const restoredRankings = await (await request(null, '/api/v1/community/rankings?sort=rating')).json()
+    const restoredRank = restoredRankings.items.find(item => item.id === map.publicationId)
+    assert.equal(restoredRank.reviewCount, 5)
+    assert.equal(restoredRank.rankingScore, 3.4, 'Republishing the player review restores ranking eligibility and its original score')
+
+    await openPage(guestPage, `${webOrigin}/community/stages/${map.publicationId}/versions/1`)
     await guestPage.locator('.community-player-reviews h3').filter({ hasText: '5 player reviews' }).waitFor()
     await guestPage.getByText('A thoughtful route with a satisfying final fold.').waitFor()
     assert.equal(await guestPage.locator('.community-review-form').count(), 0, 'Visitors can read reviews without receiving an editable private review form')
     await guestPage.getByRole('link', { name: 'Sign in to write a player review ↗' }).waitFor()
     await guestPage.screenshot({ path: join(evidence, `${browserName}-guest-feedback.png`), fullPage: true })
 
-    await memberPage.goto(`${webOrigin}/community/rankings?sort=rating`)
+    await openPage(memberPage, `${webOrigin}/community/rankings?sort=rating`)
     await memberPage.getByRole('heading', { name: 'Find a stage to play.' }).waitFor()
     await memberPage.getByRole('link', { name: map.title }).waitFor()
     await memberPage.getByText('neutral 3-star prior', { exact: false }).waitFor()
@@ -323,13 +387,16 @@ async function journey(browserType, browserName, document) {
       ['rankings', `${webOrigin}/community/rankings?sort=rating`, memberPage, `${browserName}-map-rankings.png`, 'Find a stage to play.'],
     ]
     for (const [routeName, url, page, file, expected] of screenshots) {
-      await page.goto(url)
+      await openPage(page, url)
       await page.getByText(expected, { exact: false }).first().waitFor()
       if (routeName === 'forum') {
         const writePost = page.getByRole('link', { name: 'Write a post' })
         assert.equal(await writePost.evaluate(element => getComputedStyle(element).color), 'rgb(240, 230, 210)', 'The primary forum action keeps the paper-theme foreground color.')
       }
-      for (const width of [360, 390, 768, 1280]) await noHorizontalOverflow(page, browserName, routeName, width)
+      for (const width of [360, 390, 768, 1280]) {
+        await noHorizontalOverflow(page, browserName, routeName, width)
+        if (routeName === 'post' && width === 390) await page.screenshot({ path: join(evidence, `${browserName}-forum-floors-390.png`), fullPage: true })
+      }
       await page.setViewportSize({ width: 1440, height: 900 })
       await page.screenshot({ path: join(evidence, file), fullPage: true })
     }
@@ -348,7 +415,7 @@ async function journey(browserType, browserName, document) {
     assert.deepEqual(errors, [], `${browserName}: browser errors`)
 
     console.log(`${browserName}: real PostgreSQL, authenticated forum floors/replies, retry and concurrency, moderation privacy, publication votes, fixed-version reviews, ranking threshold/formula and responsive Chromium/WebKit journeys passed`)
-    return { browser: browserName, postId, publicationId: map.publicationId, reviewCountAtRanking: 5, rankingScore: 3.4, guestFeedbackVisible: true, numericFloorCursorContinued: true, accountSwitchClearsPostAndReply: true, failedFloorEditRetainedAndRetried: true, browserErrors: errors.length }
+    return { browser: browserName, postId, publicationId: map.publicationId, reviewCountAtRanking: 5, rankingScore: 3.4, guestFeedbackVisible: true, numericFloorCursorContinued: true, accountSwitchClearsPostAndReply: true, expiredSessionClearsPost: true, keyboardTitleEntry: true, voteWithdrawalAndRestore: true, reviewUpdateRemovalAndRepublish: true, failedFloorEditRetainedAndRetried: true, narrowViewportScreenshot: `${browserName}-forum-floors-390.png`, browserErrors: errors.length }
   } finally {
     await memberContext.close(); await reporterContext.close(); await moderatorContext.close(); await guestContext.close(); await browser.close()
     administrators.delete(moderator.id)

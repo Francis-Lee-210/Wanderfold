@@ -52,6 +52,8 @@ jobs:
         run: npm run build --workspace @journalocracy/api
       - name: Apply migrations to the dedicated test database
         run: npm run db:migrate:test --workspace @journalocracy/api
+      - name: Check community regressions against PostgreSQL
+        run: npm run test:integration --workspace @journalocracy/api -- test/integration/community.test.ts
       - name: Install Chromium and WebKit
         run: npx playwright install --with-deps chromium webkit
       - name: Run authenticated community journeys against PostgreSQL

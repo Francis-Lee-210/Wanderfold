@@ -105,7 +105,14 @@ try {
       await page.getByRole('heading', { name: 'Map size and the grid' }).waitFor()
       await page.getByRole('link', { name: 'Community', exact: true }).click()
       try { await page.getByRole('heading', { name: document.title }).waitFor({ timeout: 10000 }) } catch { throw new Error(`${name}: ${await page.locator('body').innerText()}. Requests: ${requests.join(', ')}`) }
+      const initialSignOut = page.waitForResponse(response => new URL(response.url()).pathname === '/api/auth/sign-out' && response.request().method() === 'POST')
       await page.getByRole('button', { name: 'Sign out' }).click()
+      const initialSignOutResponse = await initialSignOut
+      assert.equal(initialSignOutResponse.status(), 200)
+      assert.equal(await initialSignOutResponse.finished(), null)
+      // The shared header hides account actions immediately on invalidation.
+      // Wait for completed sign-out before restoring the next fixture account.
+      await page.getByRole('status').filter({ hasText: 'Signing out…' }).waitFor({ state: 'hidden' })
       await page.getByRole('link', { name: 'Sign in', exact: true }).waitFor()
       assert.equal(await page.getByRole('link', { name: 'Sign in', exact: true }).getAttribute('href'), '/')
       assert.equal(await page.getByRole('link', { name: 'Author’s desk' }).count(), 0)
@@ -121,7 +128,11 @@ try {
         let release
         signOutResponse = new Promise(resolve => { release = resolve })
         await page.goto(origin + '/community/authoring')
-        await page.getByLabel('About your stages').waitFor()
+        try { await page.getByLabel('About your stages').waitFor() }
+        catch (failure) {
+          await page.screenshot({ path: `${evidence}/${name.toLowerCase()}-${scenario}-entry-failure.png`, fullPage: true })
+          throw new Error(`${name}/${scenario}: author desk fixture did not become visible; signedIn=${signedIn}; URL=${page.url()}; body=${await page.locator('body').innerText()}; requests=${requests.join(', ')}; pageerrors=${errors.join(', ')}`, { cause: failure })
+        }
         await page.evaluate(() => {
           sessionStorage.setItem('swaybound:playtest-tab:v1:sign-out-fixture', 'fixture')
           window.__signOutMessages = 0
