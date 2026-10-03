@@ -1,0 +1,31 @@
+> @journalocracy/api@0.0.0 test:integration
+> npm run prepare:source && node scripts/with-test-db.mjs vitest run --config vitest.integration.config.ts
+
+
+> @journalocracy/api@0.0.0 prepare:source
+> npm run db:generate && npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/api@0.0.0 db:generate
+> prisma generate
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+
+✔ Generated Prisma Client (7.10.0) to ./src/generated/prisma in 206ms
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+ RUN  v4.1.11 <checkout>/apps/api
+
+(node:84489) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  9 passed (9)
+      Tests  102 passed (102)
+   Start at  02:29:36
+   Duration  27.10s (transform 258ms, setup 0ms, import 2.41s, tests 24.04s, environment 0ms)

@@ -45,6 +45,23 @@ it('navigates through accounts, author profiles, reports and Learn in one router
   await screen.findByRole('heading', { name: 'Meet the traveller: movement and jump' })
 })
 
+it('navigates community forum, post composer and rankings through React Router', async () => {
+  vi.spyOn(CommunityApi.prototype, 'forumPosts').mockResolvedValue({ items: [], nextCursor: null })
+  const rankings = vi.spyOn(CommunityApi.prototype, 'rankings').mockResolvedValue({ sort: 'votes', formula: null, minimumReviews: 5, priorMean: 3, priorReviews: 5, items: [], nextCursor: null })
+  const { router } = renderApp()
+  await act(async () => { await router.navigate('/community/forum') })
+  await screen.findByRole('heading', { name: 'Talk about the game.' })
+  fireEvent.click(screen.getAllByRole('link', { name: 'Write a post' })[0])
+  await screen.findByRole('heading', { name: 'Start a conversation.' })
+  fireEvent.click(screen.getByRole('link', { name: /Back to the forum/ }))
+  await screen.findByRole('heading', { name: 'Talk about the game.' })
+  fireEvent.click(screen.getByRole('link', { name: 'Browse map rankings ↗' }))
+  await screen.findByRole('heading', { name: 'Find a stage to play.' })
+  fireEvent.click(screen.getByRole('button', { name: 'Best reviewed' }))
+  await waitFor(() => expect(router.state.location.search).toBe('?sort=rating'))
+  await waitFor(() => expect(rankings).toHaveBeenCalledWith('rating'))
+})
+
 it('keeps community filters in the URL and restores their controls on Back/Forward', async () => {
   history.replaceState(null, '', '/community?q=first&difficulty=gentle')
   renderApp()

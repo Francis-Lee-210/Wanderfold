@@ -61,10 +61,18 @@ describe('community browser transport and fixed identities', () => {
     expect((await api({ items: [{ ...report, status: 'open', resolution: null, resolvedAt: null, canResolve: false }], nextCursor: null }).reports(true)).items[0].canResolve).toBe(false)
   })
   it('parses only supported local frontend routes and preserves fixed version identities', () => {
+    expect(communityRoute('/community')).toEqual({ kind: 'browse' })
     expect(communityRoute('/community/blocked')).toEqual({ kind: 'blocked' })
     expect(communityRoute(`/community/stages/${id}/versions/2`)).toEqual({ kind: 'stage', id, number: 2 })
     expect(communityRoute(`/community/manage/${id}`)).toEqual({ kind: 'manage', id })
+    expect(communityRoute('/community/forum')).toEqual({ kind: 'forum' })
+    expect(communityRoute('/community/forum/new')).toEqual({ kind: 'post-new' })
+    expect(communityRoute(`/community/forum/posts/${id}`)).toEqual({ kind: 'post', id })
+    expect(communityRoute(`/community/forum/posts/${id}/edit`)).toEqual({ kind: 'post-edit', id })
+    expect(communityRoute('/community/rankings')).toEqual({ kind: 'rankings' })
+    expect(communityRoute('/community/moderation/content')).toEqual({ kind: 'content-moderation' })
     for (const path of [`/community/stages/${id}/versions/0`, `/community/stages/${id}/versions/201`, '/community/stages/https://evil.test', `/community/review/${id}/extra`]) expect(communityRoute(path)).toEqual({ kind: 'missing' })
+    for (const path of ['/community/forum/posts/not-a-uuid', `/community/forum/posts/${id}/unexpected`, '/community/FORUM']) expect(communityRoute(path)).toEqual({ kind: 'missing' })
   })
   it('checks blocked-stage state and independent moderation metadata before exposing restoration', async () => {
     const { submission } = await fixture()
