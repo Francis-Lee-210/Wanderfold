@@ -396,9 +396,12 @@ validation, payload bounds, content hashes, version identity and token expiry.
 Replace the fixed local Origin assumption with the documented native-client
 policy from D01. Do not remove browser CSRF protections globally. Build the actual
 app for physical Android and iOS testing; document the final build-time setting
-only after it exists. The implementation now accepts
-`--dart-define=SWAYBOUND_API_ORIGIN=https://YOUR_CANONICAL_HOST`; omit it for the
-existing loopback development behavior. Scanned links cannot change this origin.
+only after it exists. Android and iOS now default to `https://wanderfold.app`.
+An explicit `--dart-define=SWAYBOUND_API_ORIGIN=https://YOUR_CANONICAL_HOST`
+selects another hosted origin; local development must explicitly supply
+`--dart-define=SWAYBOUND_API_ORIGIN=http://127.0.0.1:3000` (or its actual port).
+See [mobile installation and testing](docs/DEPLOYED_MOBILE_TESTING.md). This
+default reaches `main` only after merge. Scanned links cannot change the origin.
 The native client sends this same canonical Origin header and retains the
 existing route/capability restrictions; the server grants no global Origin exemption.
 
@@ -911,4 +914,236 @@ browser/device acceptance and cloud persistence/recovery remain release gates.
 - Ingress/client-IP attribution, authenticated cookie/authorization checks,
   cloud restart/redeploy persistence, restore/rollback, measured capacity and
   the remaining all-feature regression matrix are still release gates. Keep
-  issue #105 and draft PR #110 open; do not equate a live service with acceptance.
+  issue #105 and PR #110 open; do not equate a live service with acceptance.
+
+### Owner feedback and main-branch release plan — 3 October 2026
+
+- The owner reports completing registration, clicking the verification email
+  link and successfully using Phone playtest on iPhone. The acceptance feedback
+  is recorded in [DEPLOYMENT_ISSUES.md](DEPLOYMENT_ISSUES.md). Phone success is
+  user-reported manual evidence, not proof of every QR/PIN, network, receipt or
+  other-feature subcase.
+- The owner requires Android and iOS installed from `main` to use the deployed
+  public API. This branch changes the shared build configuration to default to
+  `https://wanderfold.app`, with an explicit loopback development override.
+  This is a deliberate public, non-secret default at one configuration boundary;
+  deployment overrides remain available. It supersedes the earlier default-to-
+  loopback setup. Existing installations require rebuilding/reinstalling to
+  change a previously compiled endpoint. Offline campaign data is independent.
+- Render was rechecked: linked branch `feat/105-public-deployment`, live source
+  `e414475`, Auto-Deploy **Off**. No provider settings were changed. The local
+  `render.yaml` now explicitly names `main` for the post-merge configuration;
+  editing that file does not update this manually created service.
+- PR #110 was initially kept as a draft at the owner's request. On 4 October,
+  the owner authorized committing/pushing the pending changes, updating that
+  existing PR with the exact repository template and `Related to #105`, and
+  marking it Ready for review. Remaining live acceptance is deferred; this
+  authorization does not include merging or changing the Render deployment.
+
+#### Cut over Render only after the deployment changes are merged
+
+1. Finish the agreed pre-merge checks and normal independent review. Keep the
+   owner's deferred Android tests explicit, including final main installation
+   after merge. Merge through the repository's PR process when the owner is
+   ready; overall release acceptance remains open until the remaining tests pass.
+2. Record the new `main` HEAD SHA. Run `CI checks` and the manual **Release
+   checks** workflow on that exact main revision. Require actual full-check
+   success; a draft skip or docs-only check is insufficient. If main advances,
+   validate the newer revision before choosing **Deploy latest commit**.
+3. In the existing Render service, keep Auto-Deploy **Off**, change **Branch**
+   to `main`, and build/deploy the verified latest main revision. Preserve the
+   database, secrets, custom domains, paid plans, Docker paths, migration command
+   and readiness path. Do not create replacement services or databases.
+4. Confirm the Render live commit equals the recorded main SHA. Recheck HTTPS,
+   health/readiness, existing accounts/drafts/versions, Web editor and phone
+   snapshot/result flow. Rebuild Android and iOS from that same revision without
+   an API override and verify their connection to the public service.
+5. Future deployment can use Render's **After CI Checks Pass** once the required
+   release checks are automatically registered on every deployable main commit.
+   The current full release workflow is manual, so that provider setting alone
+   would not enforce it. Keep manual deployment until this gap is addressed.
+   Render also treats `neutral` and `skipped` checks as passed; do not use those
+   as full-release evidence. See the [Render deployment documentation](https://render.com/docs/deploys#integrating-with-ci).
+
+#### Remaining acceptance work
+
+- Real mail: the owner reports password recovery, resend, email replacement and
+  sign-in with the replacement address passed. Live Web inspection confirmed
+  the replacement address is verified and the existing drafts, fixed version
+  and phone result remain accessible. First-email binding also passed: the
+  owner received and confirmed the email, then signed in using that address.
+  Live inspection confirmed the separate pending state before confirmation,
+  loss of authenticated browser access afterward, and the final verified email
+  with the same username, project URL, revision 4 and painted content retained.
+  Reusing that consumed first-email confirmation link returned HTTP 400 with
+  `INVALID_EMAIL_TOKEN`; the signed-in account remained verified and accessible.
+  Other live expired/reused-link cases remain open. Isolated provider
+  failure/retry tests passed, including an actual automatic retry and timeout;
+  this does not establish real-provider outage or inbox delivery behavior.
+  Retain separate evidence for each account entry and verified sign-in.
+- Feature regression: the full Web editor, saved drafts/versions, browser player,
+  publication/community, independent moderation and retained account entries;
+  ordinary mobile campaign, settings, progress and device interactions.
+  Live username-only registration/sign-in and a second author's own-stage
+  create, brush edit, undo/redo, save, archive, restore and reopen passed.
+  The second account's empty initial collection and rejection of both primary
+  account project links were confirmed. This is scoped UI evidence, not a
+  complete cross-account API or editor regression pass.
+  Live Saved Version capture, incomplete-map play rejection, restore
+  cancellation, backup-before-restore and independent duplication also passed.
+  The second author's profile was saved and a playable fixture's revision 3
+  submitted as pending version 1. The owner subsequently requested and
+  confirmed permanent deletion of that test account and all its content;
+  cleanup passed guarded transaction and independent read-only checks.
+  These test observations are historical; the pending review fixture is gone.
+  The primary owner is now the sole production administrator: the authorized `ADMIN_USER_IDS`
+  change was deployed with the existing build and verified in the new runtime.
+  After the owner signed in, the live UI showed Administrator and the Review
+  table loaded its empty Pending submissions queue. The owner subsequently
+  resumed full moderation acceptance and created a new ordinary author account.
+  Its two dedicated test stages were submitted for review. Author withdrawal and
+  resubmission passed, the original withdrawn record was retained, and a later
+  draft edit left the pending snapshot identity/hash unchanged. Ordinary-author
+  moderation access was denied and the anonymous community list stayed empty.
+  The primary administrator approved the first fixed version and rejected the
+  second stage's version 2 with a retained reason. Empty and four-character
+  rejection reasons kept Reject disabled. Moderator blocking made the approved
+  public URL unavailable, and removing the block restored the same version.
+  After sign-out, anonymous access retained the original title, description,
+  snapshot ID and SHA-256 despite the newer Working Draft. A dedicated primary
+  account copy confirmed that self-review and self-block controls were disabled;
+  its submission was then withdrawn and the copy archived. The two original
+  primary drafts remained at revisions 3 and 2. The primary public byline was
+  saved as `rione1`, with an empty bio, to enable that test submission.
+  These are live UI checks, not direct HTTP write-denial tests. The test author
+  subsequently received the rejection reason, submitted a corrected description
+  as version 3, and retained rejected version 2 and withdrawn version 1. The
+  previously approved stage also received a pending version 2 from draft revision
+  3; its approved version 1 stayed public until deliberately hidden. Author hide
+  and restore both passed. One explicitly labelled QA report remained visible
+  after hiding; an exact repeat retained one report, while different duplicate
+  content was rejected without replacing the original. The anonymous community
+  list was empty after the stage was hidden again. The primary administrator
+  then approved both new candidates. The hidden stage stayed hidden after
+  approval and after a report-driven block/unblock cycle; both its version 1
+  and version 2 public URLs remained unavailable. The other stage's corrected
+  version 3 became anonymously accessible. Report reason validation passed,
+  and Resolve: action taken stayed disabled until the publication was blocked.
+  The resolved report left the open queue; its reported version 1 still matched
+  the original snapshot/hash despite version 2 approval. The author then
+  received the exact retained action-taken response, restored the publication,
+  and verified public version 2 against its original snapshot ID/hash. Both
+  approved versions remained in author history. The owner paused the remaining
+  tests before the final public version 1 comparison and report-dismissal path.
+  Those checks and remaining conflict/write boundaries stay unverified. The QA
+  publication is currently public, without an author hide or moderator block.
+- Device evidence: the Android public-API build has passed. Per the owner's
+  requested sequence, defer Android installation/launch and physical playtest
+  until the PR is submitted and its checks pass; verify the final main-built app
+  after merge. PR preparation was separately authorized on 4 October. Retain the
+  iPhone report and fill any unrecorded QR/PIN, fixed-version, external-network,
+  offline/retry and Web-receipt checks.
+- Operations: the 3 October Render restart retained the signed-in account,
+  test draft, fixed Saved Version and existing phone result; a subsequent save
+  succeeded. A logical DB export was generated, but its automatic download was
+  blocked by Chrome; the owner also could not download it and explicitly
+  deferred the restore drill. This remains unverified. The live session cookie's
+  Secure, HttpOnly and SameSite=Lax attributes were confirmed in Chrome DevTools.
+  The administrator configuration deploy also retained the primary account's
+  two draft revisions, fixed version and unchanged phone snapshot/result hashes.
+  Render reported `Deploy succeeded | Live`, and readiness returned HTTP 200.
+  Verify Render ingress/client-IP attribution, the remaining cross-account API
+  and write boundaries, authenticated foreign-Origin behavior, independent
+  review, code-update deployment, backup restore,
+  rollback, alert delivery and measured capacity.
+- Release: run checks on the final merged revision, then perform the Render
+  main-branch cutover above. The service being live does not close issue #105.
+
+#### Validation of the public mobile default
+
+`flutter analyze --no-pub` passed; `flutter test --no-pub` passed 985 tests with
+three existing skips. The focused transport/public-play suite passed 86 tests.
+A clean proposed-source export passed locked Pub resolution and all three
+configuration variants (default public, explicit loopback and alternate HTTPS),
+with nine focused tests per variant. Android Release APK and unsigned iOS
+Profile builds passed without an API override. Neither was installed during
+this follow-up. These are build and regression results, not an additional
+physical-device acceptance claim. Exact commands and limits are in the
+[dated evidence](docs/evidence/2026-10-03-deployment/README.md#public-mobile-default-and-planned-main-branch-cutover).
+
+### How to test mail failures and operations
+
+The owner reported password recovery and resend passed on 3 October 2026.
+Provider failure/retry and operational drills remain separate checks. The
+[executed follow-up](docs/evidence/2026-10-03-deployment/README.md#supervised-mail-fault-and-live-restart-acceptance)
+records the isolated fault tests, live restart and generated backup. The
+procedures below also include work that is still pending; they are not a claim
+that every scenario ran against Render.
+
+#### Mail failure/retry: isolated tests first
+
+The failure must occur between the backend and the mail provider. Taking the
+browser offline only tests browser-to-API connectivity. Changing the production
+Resend key is also unsuitable: 401/403 failures are terminal in this adapter,
+not a temporary outage, and would interrupt normal account mail.
+
+The existing [deployment mail integration test](apps/api/test/integration/deployment-mail.test.ts)
+injects a fake provider and uses the dedicated loopback `swaybound_test` DB.
+It tests a lost provider acknowledgement, durable pending state, reconstruction
+of the dispatcher, concurrent workers sharing one job, identical idempotency
+key/body on retry, successful acceptance, permanent 403 failure and expired or
+obsolete links. Its next-attempt timestamp is advanced in the test DB; it does
+not establish real wall-clock backoff or a full cloud-process restart.
+
+With local dependencies and the isolated PostgreSQL cluster ready, run from the
+repository root using the pinned Node/npm environment:
+
+```sh
+npm run test --workspace @journalocracy/api -- test/resend.test.ts
+npm run db:migrate:test --workspace @journalocracy/api
+npm run test:integration --workspace @journalocracy/api -- test/integration/deployment-mail.test.ts
+```
+
+These commands are for the existing loopback test database only. The integration
+wrapper rejects remote DB hosts or a DB name other than `swaybound_test`. Do not
+replace its URL with the production database URL. The fake provider uses a
+fictional key and sends no real messages.
+
+For extended fault acceptance, use an isolated dispatcher/provider harness:
+
+| Scenario | Pass condition |
+| --- | --- |
+| First request times out or returns 503, then provider recovers | One persisted job remains pending, is retried without another user click and becomes provider-accepted; all attempts retain the same idempotency key/body. |
+| Actual timed retries | Observe scheduled delays of 10, 40, 160, 600 and 600 seconds, with five-second polling and request time accounted for; at most six total attempts. The queue expires after 45 minutes. |
+| Provider returns 429 | Job remains retryable and bounded; observe the current schedule. Respecting a provider-specific Retry-After value is not asserted by the current tests. |
+| Worker stops with a pending job | Restart against the same isolated DB/key and recover the job after any outstanding 60-second lease expires; do not duplicate provider acceptance. |
+| Permanent 401/403 or invalid recipient response | Job reaches failed, does not retry forever and clears its encrypted payload; no account becomes verified or changes identity because delivery failed. |
+| Verification/recovery link becomes expired or obsolete | Do not send or activate that obsolete link; a fresh eligible request is needed. |
+
+Observe only job ID, state, attempt count, next-attempt time and redacted error
+code. Do not print recipients, encrypted payloads, tokens, passwords or keys.
+`sent` means the provider accepted the request, not that the recipient read or
+received it. Current code has no delivery webhook. Resend's
+[official delivery-event test addresses](https://resend.com/docs/dashboard/emails/send-test-emails)
+can separately test bounce/suppression with non-sensitive test content; a bounce
+is not proof of an HTTP transport retry, and real account links must not be
+sent to provider test addresses.
+
+#### Operational acceptance
+
+| Check | Procedure and pass condition |
+| --- | --- |
+| HTTPS and health | Open `https://wanderfold.app/api/v1/health` and `/api/v1/ready`; expect 200, valid TLS and the documented status. HTTP and www redirect to the canonical HTTPS origin. Mail readiness is not proof of recipient delivery. |
+| Cookies and authorization | Inspect a signed-in session cookie for Secure, HttpOnly and SameSite=Lax. With two owner-controlled accounts in separate browser profiles, verify private drafts/versions are owner-only; signed-out requests cannot read private data and foreign-Origin mutations are rejected. Keep cookie values private. |
+| Client IP and rate limits | First establish Render's trusted ingress boundary. Then use two controlled network origins, such as Wi-Fi and cellular, and a bounded test to verify independent limits and that forged forwarded headers cannot evade them. This cannot be proven from anonymous 401 responses or guessed proxy CIDRs. |
+| Restart persistence | Save a dedicated test draft, a Saved Version and a playtest result. Record IDs/revisions/hashes privately. Use the existing service's **Manual Deploy → Restart service**, wait for readiness, then confirm those same records, account ownership and fixed-version content remain available. Recheck editor save and an unexpired playtest. |
+| Redeploy persistence | Repeat the same comparison during the later verified main deployment; a service restart alone does not prove migration/redeploy behavior. |
+| Backup restore | In the DB's Recovery page, inspect available recovery coverage and create/download a logical export. Restore into an empty, isolated local PostgreSQL 16 database, compare migrations and representative account/draft/version/result identities, and measure duration. Keep restored mail workers disabled so old account mail is not dispatched. Do not overwrite the live DB or change its connection URL. |
+| Application rollback | Record the known live commit `e414475` and DB schema compatibility. Rehearse candidate-to-previous-version recovery in isolation, checking readiness and the same data. Application rollback does not undo database migrations. |
+| Monitoring and capacity | Observe Render memory/CPU, restart count, latency and redacted errors during representative editor/phone use; inspect persisted mail queue age/failures. Use bounded load only after agreeing the workload and pass thresholds. |
+
+The [Render backup documentation](https://render.com/docs/postgresql-backups)
+supports restoring logical exports locally. Cloud point-in-time recovery creates
+a new database instance; stop for the owner before creating any additional paid
+resource or choosing its plan. The local restore proposal requires no new cloud
+account or paid instance. Routine diagnostics and backup files stay private.

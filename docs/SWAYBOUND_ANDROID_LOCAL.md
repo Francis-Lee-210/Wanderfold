@@ -3,6 +3,13 @@
 This procedure uses a project-specific AOSP virtual device and the existing local
 API. It never installs on a physical device or exposes the API publicly.
 
+The app now defaults to the public Wanderfold API. For this isolated local
+procedure, build from `apps/mobile` with
+`flutter build apk --debug --dart-define=SWAYBOUND_API_ORIGIN=http://127.0.0.1:3000`
+before installing the debug APK below. An ADB reverse mapping alone does not
+change an APK's compiled endpoint. For ordinary public testing, follow the
+[deployed mobile guide](DEPLOYED_MOBILE_TESTING.md).
+
 ## Installed environment
 
 Verified on this Mac on 2026-09-08: Android SDK at

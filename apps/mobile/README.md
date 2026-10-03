@@ -1,10 +1,17 @@
 # Swaybound Mobile
 
-For a hosted workshop, build/run with
-`--dart-define=SWAYBOUND_API_ORIGIN=https://YOUR_CANONICAL_HOST`. The value must
-be the deployment's exact HTTPS origin. It applies to temporary phone playtests
-and public fixed versions; QR codes and public links cannot override it. Omitting
-the value preserves the loopback development endpoint and offline campaign.
+Android and iOS builds default to the deployed workshop at
+`https://wanderfold.app`, including ordinary `flutter run` and Xcode builds.
+After this deployment branch is merged, fresh builds from `main` inherit that
+default without an extra command-line flag. Follow the
+[public API installation and test guide](../../docs/DEPLOYED_MOBILE_TESTING.md).
+
+To use another deployment, explicitly supply
+`--dart-define=SWAYBOUND_API_ORIGIN=https://YOUR_CANONICAL_HOST`. For an isolated
+local workshop, use `--dart-define=SWAYBOUND_API_ORIGIN=http://127.0.0.1:3000`
+(or its actual loopback port). An empty value is invalid. The configured origin
+applies to temporary phone playtests and public fixed versions; QR codes and
+public links cannot override it. The bundled campaign remains playable offline.
 Android release builds include Internet permission. Certificate checks,
 redirect rejection, capability/hash validation and result queues remain active.
 See [deployment and physical-device acceptance](../../GUIDE.md); automated tests
@@ -44,7 +51,7 @@ A short rising pair confirms a successful mechanism activation or ferry/elevator
 
 **Enter workshop playtest** is available in normal and debug builds: scan the workshop QR, enter the local editor PIN or paste its Swaybound link, review the verified snapshot, and play it. Opening a temporary playtest link through the operating system also prefills this page; links received during play or capture wait until returning Home. See [system-link behaviour and limits](../../docs/SWAYBOUND_SYSTEM_LINKS.md). Scanning has explicit camera startup and a PIN fallback; see [QR operation and image-fixture verification](../../docs/SWAYBOUND_MOBILE_QR.md). Completions are persisted before transmission, correlated with the exact snapshot, and retried after network failure or app restart. See [mobile playtest operation and recovery](../../docs/SWAYBOUND_MOBILE_PLAYTESTS.md) and [Android local emulator setup](../../docs/SWAYBOUND_ANDROID_LOCAL.md). Official progress is saved independently on this device.
 
-**Published stages** is also available in normal and debug builds. Browse reviewed maps, search or filter by difficulty/input channel, or paste the Web **Copy version link** URL into **Fixed public version link → Open fixed version**. The app verifies that exact version, supported runtime/art pack and full map hash. **Play this public version** requests a separate 7-day result grant and opens the ordinary level screen; a public link contains no temporary PIN or result token. This build uses the loopback workshop API, not a deployed internet service. See [public play and owner receipts](../../docs/SWAYBOUND_PUBLICATIONS.md).
+**Published stages** is also available in normal and debug builds. Browse reviewed maps, search or filter by difficulty/input channel, or paste the Web **Copy version link** URL into **Fixed public version link → Open fixed version**. The app verifies that exact version, supported runtime/art pack and full map hash. **Play this public version** requests a separate 7-day result grant and opens the ordinary level screen; a public link contains no temporary PIN or result token. This uses the same configured API as phone playtests, defaulting to Wanderfold. See [public play and owner receipts](../../docs/SWAYBOUND_PUBLICATIONS.md).
 
 An issued public run can finish offline. Actual completion is saved before sending in its own two-copy result queue; retries preserve the exact payload and client result ID. **Public results** shows waiting, received, expired or rejected delivery. Backgrounding pauses gameplay and new retry attempts; foregrounding or reopening restores pending delivery. Expiry retains the completion locally but stops further sends. An unfinished game is not restored after process termination. Debug public details additionally offer **Play an input replay**, through the existing validated replay UI and normal game loop, with replay provenance in the result. The 18 focused public-play tests include actual keyboard and Prism replay completion; the native iOS Prism journey has now completed through the real loopback API and matching author view. Android system-link loading and both native builds also passed; see [joint evidence](../../docs/evidence/2026-09-09-publication-api/README.md). Physical sensor acceptance remains deferred.
 
@@ -68,7 +75,7 @@ Debug builds also include **Open Sensor Studio**. Probing does not request acces
 - `lib/main.dart` configures landscape orientation and renders the Swaybound entrance.
 - `lib/preferences/` owns versioned device preferences, file storage, serialized persistence and settings UI. Gameplay consumes values without depending on storage.
 - `lib/campaign/` owns curated map loading, independent progression rules, local recovery and the journey UI. `assets/levels/campaign.json` wraps ordinary editor exports with ordering and briefing metadata.
-- `lib/playtests/` separates temporary PIN/QR protocol parsing, bounded loopback HTTP, two-copy result storage, retry scheduling and entry/delivery UI.
+- `lib/playtests/` separates temporary PIN/QR protocol parsing, bounded configured transport, two-copy result storage, retry scheduling and entry/delivery UI.
 - `lib/public_play/` owns reviewed public browsing, fixed-version validation, separate grants and durable completion delivery. It reuses the ordinary level screen and keeps public results separate from temporary playtests and campaign progress.
 - `lib/gameplay/run_completion.dart` records actual movement and processed-input provenance without networking.
 - `test/widget_test.dart` verifies the entrance and retained debug route.
