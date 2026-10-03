@@ -6,20 +6,25 @@ import '../levels/component_catalogue.dart';
 import '../playtests/api.dart';
 import '../playtests/protocol.dart';
 import 'protocol.dart';
+import '../workshop_endpoint.dart';
 
 abstract interface class PublicTransport {
   Future<JsonReply> get(String path);
   Future<JsonReply> post(String path, Object body, {String? bearer});
 }
 
-/// This build uses the local workshop endpoint. A public link never supplies a
-/// transport origin; remote deployment requires a separately reviewed policy.
+/// A public link never supplies the transport origin; use the build's endpoint.
 class LocalPublicTransport implements PublicTransport {
   LocalPublicTransport({
     Uri? origin,
+    WorkshopEndpoint? endpoint,
     this.timeout = const Duration(seconds: 15),
-  }) : origin = LocalPlaytestTransport(origin: origin).origin;
-  final Uri origin;
+  }) : endpoint = LocalPlaytestTransport(
+         origin: origin,
+         endpoint: endpoint,
+       ).endpoint;
+  final WorkshopEndpoint endpoint;
+  Uri get origin => endpoint.origin;
   final Duration timeout;
   @override
   Future<JsonReply> get(String path) => _request('GET', path);
@@ -73,7 +78,7 @@ class LocalPublicTransport implements PublicTransport {
     Future<JsonReply> send() async {
       final request = await client.openUrl(method, origin.resolve(path));
       request.followRedirects = false;
-      request.headers.set('Origin', 'http://127.0.0.1:5173');
+      request.headers.set('Origin', endpoint.webOrigin.origin);
       request.headers.set('Accept', 'application/json');
       if (bearer != null) {
         request.headers.set('Authorization', 'Bearer ${playtestToken(bearer)}');

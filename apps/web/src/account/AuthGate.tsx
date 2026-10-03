@@ -7,6 +7,8 @@ import { PasswordField } from './PasswordField'
 type Mode = 'signin' | 'signup' | 'verifyPending' | 'requestReset' | 'reset'
 type Action = 'signin' | 'signup' | 'resend' | 'requestReset' | 'reset'
 type RegistrationMethod = 'username' | 'email' | 'both'
+const inbox = import.meta.env.PROD ? 'your email inbox (including spam)' : 'the local inbox'
+const deliveryNote = import.meta.env.PROD ? ' Delivery may take a few minutes. If nothing arrives, request a new link later.' : ' No external email is sent.'
 
 function actionError(failure: unknown, action: Action): string {
   if (!(failure instanceof RequestError)) return errorMessage(failure)
@@ -15,9 +17,9 @@ function actionError(failure: unknown, action: Action): string {
     : 'Too many requests. Please try again later.'
   if (failure.code === 'INVALID_PASSWORD_POLICY') return PASSWORD_POLICY_ERROR
   if (action === 'reset' && [400, 401].includes(failure.status)) return 'This recovery link is invalid, expired, or already used. Request a new link.'
-  if (action === 'signin' && failure.status === 403) return 'Email verification is still pending. Open the local inbox or request another verification message.'
-  if (failure.status === 0) return 'Connection lost. The request may have arrived; check the local inbox before trying again.'
-  if (failure.status >= 500) return 'The local account service could not complete the request. Check the local API and inbox, then try again.'
+  if (action === 'signin' && failure.status === 403) return `Email verification is still pending. Open ${inbox} or request another verification message.`
+  if (failure.status === 0) return `Connection lost. The request may have arrived; check ${inbox} before trying again.`
+  if (failure.status >= 500) return 'The account service could not complete the request. Please try again later.'
   if (action === 'resend' || action === 'requestReset') return 'The request could not be accepted. Check the address and try again.'
   if (action === 'signup') return 'The account request could not be completed. If you registered earlier, try signing in or request another verification message.'
   return errorMessage(failure)
@@ -66,10 +68,10 @@ export function AuthGate({ onAuthenticated, resetToken, onResetComplete }: { onA
         setRegisteredWithEmail(withEmail)
         setMode('verifyPending')
         setPassword('')
-        setNotice(withEmail ? 'Request accepted. If a new account was created, check the local inbox and verify your email before signing in. If you already have an account, sign in or request another verification message. No session has started.' : 'Request accepted. If a new account was created, sign in with your username and password. If you already have an account, use its existing login information. No session has started.')
+        setNotice(withEmail ? `Request accepted. If a new account was created, check ${inbox} and verify your email before signing in. If you already have an account, sign in or request another verification message. No session has started.` : 'Request accepted. If a new account was created, sign in with your username and password. If you already have an account, use its existing login information. No session has started.')
       } else if (mode === 'requestReset') {
         await localApi.auth('request-password-reset', { email, redirectTo: `${location.origin}/reset-password` })
-        setNotice('Request accepted. If this address has an account, check the local inbox for a recovery link. No external email is sent.')
+        setNotice(`Request accepted. If this address has an account, check ${inbox} for a recovery link.${deliveryNote}`)
       } else if (mode === 'reset') {
         await localApi.auth('reset-password', { token: resetToken, newPassword: submittedPassword })
         setMode('signin')
@@ -88,13 +90,13 @@ export function AuthGate({ onAuthenticated, resetToken, onResetComplete }: { onA
     if (!begin()) return
     try {
       await localApi.auth('send-verification-email', { email: address, callbackURL: `${location.origin}/?verified=1` })
-      setNotice('Request accepted. If verification is still needed, check the local inbox. No external email is sent.')
+      setNotice(`Request accepted. If verification is still needed, check ${inbox}.${deliveryNote}`)
     } catch (failure) { setError(actionError(failure, 'resend')) }
     finally { finish() }
   }
   return <main className="account-page">
     <section className="account-story"><a className="account-wordmark" href="/">Swaybound <span>THE PAPER WORKSHOP</span></a><div className="paper-emblem" aria-hidden="true"><i/><b>✦</b><i/></div><p className="eyebrow">A SMALL STAGE. A WORLD IN MOTION.</p><h1>Make a world.<br/>Give it a little sway.</h1><p>Create stages and keep your drafts together.</p></section>
-    <section className="account-form-panel" aria-label="Account access" aria-busy={busy}><p className="eyebrow">YOUR LOCAL WORKSHOP</p><h2>{({ signin: 'Welcome back.', signup: 'Take your place.', verifyPending: registeredWithEmail ? 'Check your local inbox.' : 'Ready to sign in.', requestReset: 'Find your way back.', reset: 'A fresh beginning.' })[mode]}</h2><p>{mode === 'signup' ? 'Choose how you want to sign in.' : mode === 'signin' ? 'Open your saved stages with your username or email.' : mode === 'verifyPending' ? registeredWithEmail ? 'Verify your email, then sign in to your workshop.' : 'Use your username and password to open your workshop.' : 'Password recovery is available only for accounts with an email address.'}</p>
+    <section className="account-form-panel" aria-label="Account access" aria-busy={busy}><p className="eyebrow">{import.meta.env.PROD ? 'YOUR WORKSHOP' : 'YOUR LOCAL WORKSHOP'}</p><h2>{({ signin: 'Welcome back.', signup: 'Take your place.', verifyPending: registeredWithEmail ? (import.meta.env.PROD ? 'Check your email inbox.' : 'Check your local inbox.') : 'Ready to sign in.', requestReset: 'Find your way back.', reset: 'A fresh beginning.' })[mode]}</h2><p>{mode === 'signup' ? 'Choose how you want to sign in.' : mode === 'signin' ? 'Open your saved stages with your username or email.' : mode === 'verifyPending' ? registeredWithEmail ? 'Verify your email, then sign in to your workshop.' : 'Use your username and password to open your workshop.' : 'Password recovery is available only for accounts with an email address.'}</p>
       {mode !== 'verifyPending' && <form ref={form} onSubmit={event => { void submit(event) }}><fieldset disabled={busy}>
         {mode === 'signup' && <div className="registration-method" role="group" aria-label="Registration method">{([['username', 'Username'], ['email', 'Email'], ['both', 'Username + email']] as const).map(([value, label]) => <label key={value}><input type="radio" name="registrationMethod" value={value} checked={registrationMethod === value} onChange={() => { setRegistrationMethod(value); setError('') }} />{label}</label>)}</div>}
         {mode === 'signup' && <label>Your name<input name="name" autoComplete="name" maxLength={80} required /></label>}
@@ -120,7 +122,7 @@ export function AuthGate({ onAuthenticated, resetToken, onResetComplete }: { onA
       </fieldset></form>}
       {error && <p id={errorId} role="alert" className="account-error">{error}</p>}{notice && <p role="status" className="account-notice">{notice}</p>}
       <div className="auth-links">{mode !== 'signin' && <button disabled={busy} onClick={() => switchMode('signin')}>Back to sign in</button>}{mode === 'signin' && <><button disabled={busy} onClick={() => switchMode('signup')}>Create an account</button><button disabled={busy} onClick={() => switchMode('requestReset')}>Forgot password?</button></>}{(mode === 'signin' || (mode === 'verifyPending' && registeredWithEmail)) && <button disabled={busy} onClick={() => { void resend() }}>Resend verification</button>}{mode === 'reset' && <button disabled={busy} onClick={() => switchMode('requestReset')}>Request a new recovery link</button>}</div>
-      <a className="mail-link" href="http://127.0.0.1:8025/" target="_blank" rel="noreferrer">Open local inbox ↗</a><p className="account-footnote">This inbox is for local development and testing. No external email is sent.<br/>Use a test address and a password unique to this workshop.</p>
+      {import.meta.env.PROD ? <p className="account-footnote">Use an email address you can access and a password unique to this workshop. Verification and recovery links expire within one hour. Check spam if a message is delayed.</p> : <><a className="mail-link" href="http://127.0.0.1:8025/" target="_blank" rel="noreferrer">Open local inbox ↗</a><p className="account-footnote">This inbox is for local development and testing. No external email is sent.<br/>Use a test address and a password unique to this workshop.</p></>}
     </section>
   </main>
 }

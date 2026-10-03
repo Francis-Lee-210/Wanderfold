@@ -21,7 +21,7 @@ This is a concise, living reference for Foundation toolchain, dependency, worksp
 | React / React DOM | `^19.2.8` | `19.2.8` |
 | Vite | `^8.2.2` | `8.2.2` |
 | TypeScript | `6.0.2` | `6.0.2` |
-| Fastify | `5.12.1` | `5.12.1` |
+| Fastify | `5.12.5` | `5.12.5` |
 | ESLint | Web `^10.9.0`; API `10.9.1` | `10.9.1` |
 | Vitest | `4.1.11` | `4.1.11` |
 

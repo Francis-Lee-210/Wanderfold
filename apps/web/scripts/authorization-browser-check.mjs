@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict'
 import { mkdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
+import { join } from 'node:path'
 import { chromium, webkit } from 'playwright'
 import { createServer } from 'vite'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
-const evidence = fileURLToPath(new URL('../../../docs/evidence/2026-09-29-issue49/', import.meta.url))
+const evidence = process.env.AUTHORIZATION_EVIDENCE_DIRECTORY ?? fileURLToPath(new URL('../../../docs/evidence/2026-09-29-issue49/', import.meta.url))
 const identity = { id: 'fixture-author', name: 'Fixture Author', email: 'author@swaybound.test', emailVerified: true, role: 'author' }
 await mkdir(evidence, { recursive: true })
 
@@ -42,13 +43,13 @@ async function check(name, browserType, origin) {
     await page.goto(`${origin}/`)
     await page.getByText('author@swaybound.test · Verified email · Signed in · Author').waitFor()
     assert.equal(await page.getByRole('link', { name: 'Review table' }).count(), 0)
-    await page.screenshot({ path: `${evidence}${name.toLowerCase()}-author.png`, fullPage: true })
+    await page.screenshot({ path: join(evidence, `${name.toLowerCase()}-author.png`), fullPage: true })
 
     role = 'admin'
     await page.reload()
     await page.getByText('author@swaybound.test · Verified email · Signed in · Administrator').waitFor()
     assert.ok(await page.getByRole('link', { name: 'Review table' }).isVisible())
-    await page.screenshot({ path: `${evidence}${name.toLowerCase()}-admin.png`, fullPage: true })
+    await page.screenshot({ path: join(evidence, `${name.toLowerCase()}-admin.png`), fullPage: true })
 
     await page.goto(`${origin}/community/moderation`)
     await page.getByRole('heading', { name: 'Keep the stage welcoming.' }).waitFor()

@@ -1,5 +1,15 @@
 # Swaybound Mobile
 
+For a hosted workshop, build/run with
+`--dart-define=SWAYBOUND_API_ORIGIN=https://YOUR_CANONICAL_HOST`. The value must
+be the deployment's exact HTTPS origin. It applies to temporary phone playtests
+and public fixed versions; QR codes and public links cannot override it. Omitting
+the value preserves the loopback development endpoint and offline campaign.
+Android release builds include Internet permission. Certificate checks,
+redirect rejection, capability/hash validation and result queues remain active.
+See [deployment and physical-device acceptance](../../GUIDE.md); automated tests
+do not establish an external-network phone result.
+
 For first-time Android/iPhone setup, your own iOS signing, controls and a focused
 trial, start with the [Team Playtest Guide](../../docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#1-play-the-offline-app).
 The offline campaign needs neither Node nor a backend. The author reports

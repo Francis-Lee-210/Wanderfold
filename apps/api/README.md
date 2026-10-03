@@ -8,7 +8,7 @@ QR/PIN playtest entry is preserved. See the [retirement evidence](../../docs/evi
 
 This expanded branch runs Fastify, Better Auth 1.7.3, Prisma 7.10.0 and real PostgreSQL. It implements username or verified-email identity/local recovery mail, server-owned multi-map drafts, revision checks, archive/restore, immutable snapshots, temporary PIN/QR-token sessions and idempotent client reports. Web/mobile playtests are connected. Local publication/moderation APIs support fixed approved versions, public profiles, visibility controls and private community reports; the Web author/community/moderation interface is connected. Public-play APIs issue separate seven-day result capabilities and expose owner-only version-correlated results. Mobile fixed-version loading, public gameplay and result delivery are connected; see the [joint local evidence](../../docs/evidence/2026-09-09-publication-api/README.md) for the checks and remaining physical-device limits.
 
-For a first-time clone, follow the [Team Playtest Guide](../../docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#3-run-the-full-local-workshop). Publishing this source on GitHub does not expose the API: it still accepts only the configured loopback transport.
+For a first-time clone, follow the [Team Playtest Guide](../../docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#3-run-the-full-local-workshop). Local mode remains loopback-only. Public hosting uses explicit production configuration, same-origin Web serving, managed PostgreSQL and an encrypted transactional-mail outbox; see [GUIDE.md](../../GUIDE.md). Hosting and real-recipient acceptance remain incomplete.
 
 This is the Swaybound expansion, not a change to the original MVP singleton Draft specification. Multiple working maps use `/api/v1/drafts` with explicit IDs.
 
