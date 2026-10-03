@@ -322,3 +322,24 @@ python3 -m http.server 8769 --bind 127.0.0.1 --directory apps/mobile/build/sceni
 The temporary browser wrapper leaves the mobile platform configuration unchanged. Browser preview saves are session-only; native preview saves use `swaybound/scenic-production-preview`. Use touch arrows or A/D to move, and the single **Interact** button, E or Space for contextual actions. This stage has no jumping or skip control. Surfing owns its movement; Milford uses rightward tilt with an arrow fallback when motion is unavailable. Tekapo retains its telescope/meteor interaction, followed by an explicit church/aurora interaction and a walk to the far-right endpoint. Only the solitary orchard exit completes 5-3.
 
 See the [implementation and test handoff](../../docs/SWAYBOUND_SCENIC_IMPLEMENTATION.md), [production gallery](../../art/nz-scenic-journey/production/index.html), and [design guide](../../docs/SWAYBOUND_CHAPTER_5_LEVEL_3_SCENIC_JOURNEY_GUIDE.md). Device performance and the user's complete playtest remain separate acceptance steps.
+
+## Campaign comic and picture-book stories
+
+The normal Home → **Play official levels** flow includes six stories: the new
+profile introduction, entry to 5-1, completion of 5-1 and 5-2, departure from Sky
+Tower within 5-3, and completion of 5-4. Sky Tower's story returns to the playable
+orchard before 5-3 can finish. Journey story controls unlock at those boundaries
+and allow standalone replay. Existing profiles receive eligible replays without
+an introductory backlog. Workshop/public play and independent experiments do not
+trigger official stories.
+
+Each complete page leads into separately illustrated phone landscape shots.
+Pause, previous/next, transcript and skip support reading at your own pace;
+returning from interruption keeps the story paused. Story saves are independent
+of campaign schema 3. Explicit **Reset journey** resets both stores; ordinary
+retry/replay never resets gameplay progress.
+
+See [implementation and verification](../../docs/evidence/2026-10-03-story-cinematics/README.md)
+and [production art gallery](../../art/story-cg/production/review/index.html).
+Check the asset package with `python3 scripts/story-cg/build-art.py --check` from
+the repository root. Use the regular `lib/main.dart` build for device review.
