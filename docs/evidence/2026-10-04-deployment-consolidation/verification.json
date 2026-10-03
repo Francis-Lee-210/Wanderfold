@@ -1,0 +1,49 @@
+{
+  "runtimeSource": "6bd719c38b83522b83edf9775decebcaba5f03b0",
+  "integratedMain": "11bf9199dc576a0704541db372fa9bf223391fba",
+  "migratedPR122": "f1c892a9ac0b67923a0ab817573b1f60d474b3db",
+  "tools": {
+    "node": "24.20.0",
+    "npm": "11.19.0",
+    "flutter": "3.47.2",
+    "dart": "3.13.2"
+  },
+  "npmCheck": {
+    "status": "passed",
+    "vitestMaxWorkers": 2,
+    "web": 777,
+    "apiUnit": 36,
+    "contracts": 76,
+    "localServices": 7,
+    "lint": true,
+    "types": true,
+    "build": true,
+    "art": true
+  },
+  "apiIntegration": {
+    "status": "passed",
+    "tests": 105,
+    "migrations": 9
+  },
+  "flutter": {
+    "status": "passed",
+    "tests": 1163,
+    "existingSkips": 3,
+    "analyzerIssues": 0,
+    "lockedDependencies": true,
+    "unchangedByLaterWebCommunityCommits": true
+  },
+  "mobileOverrideMatrix": {
+    "loopbackTests": 10,
+    "alternateHttpsTests": 10,
+    "defaultPublicCoveredByFullSuite": true
+  },
+  "ciScopeTests": 54,
+  "npmAudit": {
+    "fullVulnerabilities": 0,
+    "productionVulnerabilities": 0
+  },
+  "browserSuites": 14,
+  "liveDeploymentPerformed": false,
+  "physicalDeviceAcceptancePerformed": false
+}

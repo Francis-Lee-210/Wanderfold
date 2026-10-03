@@ -1,27 +1,5 @@
 # Swaybound Mobile
 
-Ordinary workshop maps support Cave, Alpine and Round Door through the same
-level screen as local and fixed public versions. Explicit indoor/outdoor Cave
-scenes override the legacy headlamp inference. Alpine `mountain-modules-v1`
-uses visible modules and a 24 MiB decoded-image budget; the official mountain
-and older maps retain their rendering. Round Door ordinary maps have their own
-scene painter, without campaign story controllers. World headlamp, slide,
-light swarm, blizzard and piton input reuses the native foreground lifecycle;
-gold-marked station inputs retain their eligibility rules.
-
-Temporary and public entry validate the reviewed per-theme component profiles
-and background version before playing. Unsupported maps require a client
-update. Protocol tests do not prove a physical phone completion. See
-[theme editor verification and device
-acceptance](../../docs/evidence/2026-10-03-theme-editor/README.md).
-
-Compatibility with the separate phone QR/network work must be checked before
-accepting a hosted phone candidate. The exact scene,
-background, snapshot/hash and runtime requirements are listed in the
-[theme integration handoff](../../docs/SWAYBOUND_PLAYTEST_PROTOCOL.md#theme-integration-handoff).
-
-### Hosted workshop endpoint
-
 Android and iOS builds default to the deployed workshop at
 `https://wanderfold.app`, including ordinary `flutter run` and Xcode builds.
 After this deployment branch is merged, fresh builds from `main` inherit that
@@ -38,6 +16,26 @@ Android release builds include Internet permission. Certificate checks,
 redirect rejection, capability/hash validation and result queues remain active.
 See [deployment and physical-device acceptance](../../GUIDE.md); automated tests
 do not establish an external-network phone result.
+
+Ordinary workshop maps support Cave, Alpine and Round Door through the same
+level screen as local and fixed public versions. Explicit indoor/outdoor Cave
+scenes override the legacy headlamp inference. Alpine `mountain-modules-v1`
+uses visible modules and a 24 MiB decoded-image budget; the official mountain
+and older maps retain their rendering. Round Door ordinary maps have their own
+scene painter, without campaign story controllers. World headlamp, slide,
+light swarm, blizzard and piton input reuses the native foreground lifecycle;
+gold-marked station inputs retain their eligibility rules.
+
+Temporary and public entry validate the reviewed per-theme component profiles
+and background version before playing. Unsupported maps require a client
+update. Protocol tests do not prove a physical phone completion. See [theme editor verification and device
+acceptance](../../docs/evidence/2026-10-03-theme-editor/README.md).
+
+This deployment integration combines the configured public API transport with
+theme parsing, rendering and native mechanism input. Additional teammate-owned
+QR/network changes not present in either source PR remain outside this merge. The exact scene,
+background, snapshot/hash and runtime requirements are listed in the
+[theme integration handoff](../../docs/SWAYBOUND_PLAYTEST_PROTOCOL.md#theme-integration-handoff).
 
 For first-time Android/iPhone setup, your own iOS signing, controls and a focused
 trial, start with the [Team Playtest Guide](../../docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#1-play-the-offline-app).

@@ -3,6 +3,16 @@ import type { KeyboardEvent } from 'react'
 
 const FOCUSABLE = 'button:not(:disabled), a[href], input:not(:disabled), textarea:not(:disabled), select:not(:disabled), summary, [tabindex="0"]'
 
+function isTabStop(node: HTMLElement) {
+  if (node.tabIndex < 0 || node.closest('[inert], [hidden]') || node.matches(':disabled')) return false
+  if (getComputedStyle(node).visibility !== 'visible') return false
+  for (let ancestor: HTMLElement | null = node; ancestor; ancestor = ancestor.parentElement) {
+    if (getComputedStyle(ancestor).display === 'none') return false
+    if (ancestor instanceof HTMLDetailsElement && !ancestor.open && !ancestor.querySelector(':scope > summary')?.contains(node)) return false
+  }
+  return true
+}
+
 /** Keeps a mounted dialog modal without coupling focus to editor state. */
 export function useModalDialog(onClose: () => void, busy = false, active = true, returnFocus?: () => HTMLElement | null, initialFocus?: () => HTMLElement | null) {
   const ref = useRef<HTMLElement>(null)
@@ -26,7 +36,7 @@ export function useModalDialog(onClose: () => void, busy = false, active = true,
       }
     }
     document.body.style.overflow = 'hidden'
-    const first = dialog.querySelector<HTMLElement>(FOCUSABLE)
+    const first = [...dialog.querySelectorAll<HTMLElement>(FOCUSABLE)].find(isTabStop)
     const preferred = initial.current?.()
     const target = preferred && dialog.contains(preferred) && !preferred.closest('[inert], [hidden]') && !preferred.matches(':disabled') ? preferred : first ?? dialog
     target.focus({ preventScroll: true })
@@ -49,12 +59,16 @@ export function useModalDialog(onClose: () => void, busy = false, active = true,
     }
     if (event.key !== 'Tab') return
     const controls = [...event.currentTarget.querySelectorAll<HTMLElement>(FOCUSABLE)]
-      .filter(node => !node.closest('[inert], [hidden]'))
-    const first = controls[0]; const last = controls.at(-1)
+      .filter(isTabStop)
+    const first = controls[0]
     if (!first) { event.preventDefault(); event.currentTarget.focus(); return }
-    const outsideControls = !controls.some(node => node === document.activeElement)
-    if (event.shiftKey && (document.activeElement === first || outsideControls)) { event.preventDefault(); last?.focus() }
-    else if (!event.shiftKey && (document.activeElement === last || outsideControls)) { event.preventDefault(); first.focus() }
+    // Safari's keyboard preferences can skip the remaining buttons and move
+    // straight to BODY. Own each step, not only the first/last wrap boundary.
+    const index = controls.findIndex(node => node === document.activeElement)
+    const next = index < 0 ? event.shiftKey ? controls.length - 1 : 0
+      : (index + (event.shiftKey ? -1 : 1) + controls.length) % controls.length
+    event.preventDefault()
+    controls[next].focus()
   }
   return { ref, onKeyDown, tabIndex: -1 as const }
 }

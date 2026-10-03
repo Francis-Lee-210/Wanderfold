@@ -21,12 +21,23 @@ owner selected the US$7/month Web compute plan and approved US$6/month PostgreSQ
 compute plus US$0.30/month for 1 GB storage. The latest checkpoint at the end of this guide supersedes
 the initial prerequisite inventory below.
 
-**Combined-source boundary:** The 4 October deployment-integration source now
-contains eight migrations. The 3 October candidate `e414475` and its historical
-seven-migration evidence do not verify that combined source or its eighth
-migration. Fresh combined-source checks are recorded separately under
-`docs/evidence/2026-10-04-deployment-integration/`; this guide does not claim
-that they passed.
+The deployment branch now incorporates main `11bf919` (including the themed
+workshop, CI worker limits and community forum/feedback/rankings) and all deployment-integration changes from
+[PR #122](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/122).
+[PR #110](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/110)
+remains the release candidate. The [consolidation record](docs/evidence/2026-10-04-deployment-consolidation/README.md)
+tracks migration completeness, contribution attribution and current verification.
+The earlier [main integration](docs/evidence/2026-10-04-deployment-merge/README.md)
+and [PR #122 checks](docs/evidence/2026-10-04-deployment-integration/README.md)
+remain dated evidence for their named source revisions.
+
+**Combined-source boundary:** Nine migrations are now required, including the
+theme snapshot constraint, mail outbox and community forum/feedback tables. The historical seven-migration cloud
+candidate `e414475` does not validate this source or the additional migrations.
+Keep Android/iOS builds pointed at `https://wanderfold.app` by default, with an
+explicit loopback override for isolated development. Keep Render Auto-Deploy off;
+cut over the existing service only after merge and verification of the exact
+latest main. This consolidation changes neither live secrets nor paid resources.
 
 ## 1. Selected scope and ownership
 

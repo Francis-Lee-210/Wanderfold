@@ -1003,10 +1003,10 @@ changing the branch or worktree, identified conflicts in:
 - `apps/web/src/account/AuthGate.tsx`
 - `package-lock.json`
 
-These conflicts remain a merge gate. The deployment branch has not incorporated
-main's newer router, dependency and mobile-content changes. Its passing tests
-do not validate that future combination. Resolve the overlap with the affected
-work's owner, regenerate the lockfile with pinned tooling where required, then
-rerun the relevant complete checks and obtain independent review before merge.
+At this preparation checkpoint the conflicts remained a merge gate, and the
+branch results did not validate the future combination with main. The owner
+subsequently authorized the proposed resolutions; the
+[4 October merge validation](../2026-10-04-deployment-merge/README.md) records the
+resolved source, fresh complete checks and remaining review/deployment gates.
 No history rewrite, main update, Render deployment or extra live acceptance
 test was performed during PR preparation.

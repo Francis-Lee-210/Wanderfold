@@ -22,6 +22,12 @@ void main() {
       const path =
           '/community/stages/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/versions/2';
       final address = PublicAddress.parse('$expectedWeb$path');
+      const directAddress = PublicAddress(
+        'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+        2,
+      );
+      expect(directAddress.webLink, '$expectedWeb$path');
+      expect(address.appLink, directAddress.appLink);
       expect(address.webLink, '$expectedWeb$path');
       expect(
         PublicAddress.parse('$expectedApi${address.apiPath}').appLink,
