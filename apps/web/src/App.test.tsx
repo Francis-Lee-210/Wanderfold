@@ -1,6 +1,6 @@
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import App from './App'
+import { renderApp } from './test/render-app'
 import { ACCESS_CHANGED_EVENT, LocalApi, localApi, RequestError } from './projects/api'
 import type { Account, ServerDraft } from './projects/api'
 import { blankSheet } from './editor/view/browser-draft'
@@ -17,7 +17,7 @@ describe('Workshop account lifetime', () => {
   it('keeps signed-out authoring behind account access without seeding a browser editor', async () => {
     history.replaceState(null, '', '/?local=1')
     vi.spyOn(localApi, 'me').mockResolvedValue(null)
-    render(<App />)
+    renderApp()
     await screen.findByRole('heading', { name: 'Welcome back.' })
     expect(screen.queryByRole('button', { name: /sketchbook/i })).not.toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: /^Editing / })).not.toBeInTheDocument()
@@ -28,7 +28,7 @@ describe('Workshop account lifetime', () => {
     new RecoveryStore(localStorage, 'local', 'workshop').save(blankSheet('Unowned old work'), null)
     const original = localStorage.getItem('swaybound:recovery:local:workshop:0')
     vi.spyOn(localApi, 'me').mockResolvedValue(null)
-    render(<App />)
+    renderApp()
     await screen.findByRole('heading', { name: 'Welcome back.' })
     expect(screen.queryByRole('button', { name: 'Export previous draft JSON' })).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Import into this account' })).not.toBeInTheDocument()
@@ -40,14 +40,14 @@ describe('Workshop account lifetime', () => {
     history.replaceState(null, '', '/community')
     vi.spyOn(localApi, 'me').mockResolvedValue(null)
     vi.spyOn(localApi, 'request').mockResolvedValue({ items: [], nextCursor: null })
-    render(<App />)
+    renderApp()
     expect(screen.getByRole('link', { name: 'Published stages' })).toHaveAttribute('href', '/community')
     expect(screen.getByRole('link', { name: 'Workshop account' })).toHaveAttribute('href', '/')
     await screen.findByRole('heading', { name: 'No stages here yet.' })
   })
   it('clears account A views on a verified session switch and ignores account A callbacks after the switch', async () => {
     const me = vi.spyOn(localApi, 'me').mockResolvedValue(alice)
-    render(<App />)
+    renderApp()
     await screen.findByRole('heading', { name: 'Alice collection' })
     fireEvent.click(screen.getByRole('button', { name: 'Open fixture' }))
     expect(screen.getByRole('heading', { name: 'Editing Alice map' })).toBeInTheDocument()
@@ -60,7 +60,7 @@ describe('Workshop account lifetime', () => {
   it('ignores an older session refresh when a newer refresh has already completed', async () => {
     let resolve!: (account: Account | null) => void
     vi.spyOn(localApi, 'me').mockImplementationOnce(() => new Promise(yes => { resolve = yes })).mockResolvedValue(bob)
-    render(<App />); fireEvent.focus(window)
+    renderApp(); fireEvent.focus(window)
     await screen.findByRole('heading', { name: 'Bob collection' })
     await act(async () => { resolve(alice) })
     expect(screen.queryByRole('heading', { name: 'Alice collection' })).not.toBeInTheDocument()
@@ -68,7 +68,7 @@ describe('Workshop account lifetime', () => {
   it('opens a reset link even with an existing session and removes the token from the address bar', async () => {
     history.replaceState(null, '', '/reset-password?token=fixture-token')
     vi.spyOn(localApi, 'me').mockResolvedValue(alice)
-    render(<App />)
+    renderApp()
     await screen.findByRole('heading', { name: 'A fresh beginning.' })
     await waitFor(() => expect(location.search).toBe(''))
     expect(screen.getByLabelText('Confirm password')).toBeInTheDocument()
@@ -77,7 +77,7 @@ describe('Workshop account lifetime', () => {
     history.replaceState(null, '', `/projects/${fixture.id}`)
     vi.spyOn(localApi, 'me').mockResolvedValue(alice)
     const get = vi.spyOn(LocalApi.prototype, 'get').mockResolvedValue(fixture)
-    render(<App />)
+    renderApp()
     await screen.findByRole('heading', { name: 'Editing Alice map' })
     expect(get).toHaveBeenCalledWith(fixture.id)
     expect(location.pathname).toBe(`/projects/${fixture.id}`)
@@ -86,7 +86,7 @@ describe('Workshop account lifetime', () => {
     history.replaceState(null, '', `/projects/${fixture.id}`)
     const me = vi.spyOn(localApi, 'me').mockRejectedValueOnce(new Error('Account check offline')).mockResolvedValue(alice)
     const get = vi.spyOn(LocalApi.prototype, 'get').mockResolvedValue(fixture)
-    render(<App />)
+    renderApp()
     await screen.findByText('Account check offline')
     expect(get).not.toHaveBeenCalled()
     fireEvent.click(screen.getByRole('button', { name: 'Check connection / session' }))
@@ -99,14 +99,14 @@ describe('Workshop account lifetime', () => {
     history.replaceState(null, '', `/projects/${fixture.id}`)
     vi.spyOn(localApi, 'me').mockResolvedValue(bob)
     vi.spyOn(LocalApi.prototype, 'get').mockRejectedValue(new RequestError(404, 'DRAFT_NOT_FOUND', 'This project link is unavailable in this account.'))
-    render(<App />)
+    renderApp()
     await screen.findByText('This project link is unavailable in this account.')
     expect(screen.queryByRole('heading', { name: 'Editing Alice map' })).not.toBeInTheDocument()
     expect(location.pathname).toBe(`/projects/${fixture.id}`)
   })
   it('keeps project URL and view in sync when browser back returns to the collection', async () => {
     vi.spyOn(localApi, 'me').mockResolvedValue(alice)
-    render(<App />)
+    renderApp()
     await screen.findByRole('heading', { name: 'Alice collection' })
     fireEvent.click(screen.getByRole('button', { name: 'Open fixture' }))
     expect(location.pathname).toBe(`/projects/${fixture.id}`)
@@ -117,7 +117,7 @@ describe('Workshop account lifetime', () => {
   })
   it('keeps the same account editor mounted during a temporary session-check failure and recovery', async () => {
     const me = vi.spyOn(localApi, 'me').mockResolvedValue(alice)
-    render(<App />)
+    renderApp()
     await screen.findByRole('heading', { name: 'Alice collection' })
     fireEvent.click(screen.getByRole('button', { name: 'Open fixture' }))
     me.mockRejectedValueOnce(new Error('offline'))
@@ -130,7 +130,7 @@ describe('Workshop account lifetime', () => {
   })
   it('removes the private collection after a protected request discovers an expired session', async () => {
     const me = vi.spyOn(localApi, 'me').mockResolvedValue(alice)
-    render(<App />)
+    renderApp()
     await screen.findByRole('heading', { name: 'Alice collection' })
     me.mockResolvedValue(null)
     act(() => { window.dispatchEvent(new Event(ACCESS_CHANGED_EVENT)) })
@@ -141,7 +141,7 @@ describe('Workshop account lifetime', () => {
   it('does not treat a forged verified query parameter as server verification', async () => {
     history.replaceState(null, '', '/?verified=1')
     vi.spyOn(localApi, 'me').mockResolvedValue(null)
-    render(<App />)
+    renderApp()
     expect(await screen.findByText(/Sign in to let the server confirm/)).toBeInTheDocument()
     expect(screen.queryByText(/email is verified/i)).not.toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Welcome back.' })).toBeInTheDocument()
@@ -149,7 +149,7 @@ describe('Workshop account lifetime', () => {
   it('refreshes a changed administrator role without waiting for a focus event', async () => {
     const admin = { ...alice, role: 'admin' as const }
     const me = vi.spyOn(localApi, 'me').mockResolvedValue(admin)
-    render(<App />)
+    renderApp()
     await screen.findByRole('heading', { name: 'Alice collection' })
     me.mockResolvedValue(alice)
     act(() => { window.dispatchEvent(new Event(ACCESS_CHANGED_EVENT)) })
@@ -159,7 +159,7 @@ describe('Workshop account lifetime', () => {
   it('opens account settings for an authenticated username-only account', async () => {
     history.replaceState(null, '', '/account')
     vi.spyOn(localApi, 'me').mockResolvedValue({ ...alice, username: 'alice', email: null, emailVerified: false })
-    render(<App />)
+    renderApp()
     await screen.findByRole('heading', { name: 'Account settings' })
     expect(screen.getByRole('link', { name: 'My stages' })).toHaveAttribute('href', '/')
     expect(screen.getByRole('form', { name: 'Update email' })).toBeInTheDocument()
@@ -169,7 +169,7 @@ describe('Workshop account lifetime', () => {
     history.replaceState({ swayboundApp: true, swayboundIndex: 0 }, '', '/')
     history.pushState({ swayboundApp: true, swayboundIndex: 1 }, '', '/account')
     vi.spyOn(localApi, 'me').mockResolvedValue(alice)
-    render(<App />)
+    renderApp()
     await screen.findByRole('heading', { name: 'Account settings' })
     act(() => { history.back() })
     await screen.findByRole('heading', { name: 'Alice collection' })
@@ -181,7 +181,7 @@ describe('Workshop account lifetime', () => {
   it('closes account settings when a protected request discovers an expired session', async () => {
     history.replaceState(null, '', '/account')
     const me = vi.spyOn(localApi, 'me').mockResolvedValue(alice)
-    render(<App />)
+    renderApp()
     await screen.findByRole('heading', { name: 'Account settings' })
     me.mockResolvedValue(null)
     act(() => { window.dispatchEvent(new Event(ACCESS_CHANGED_EVENT)) })
@@ -191,7 +191,7 @@ describe('Workshop account lifetime', () => {
   it('uses server account details after an email-link query and strips it from the URL', async () => {
     history.replaceState(null, '', '/account?accountEmail=verified')
     vi.spyOn(localApi, 'me').mockResolvedValue({ ...alice, email: null, emailVerified: false })
-    render(<App />)
+    renderApp()
     await screen.findByRole('heading', { name: 'Account settings' })
     expect(location.search).toBe('')
     expect(screen.getByText(/server’s current verification status/)).toBeInTheDocument()

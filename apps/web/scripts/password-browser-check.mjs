@@ -5,7 +5,7 @@ import { chromium, webkit } from 'playwright'
 import { createServer } from 'vite'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
-const evidence = fileURLToPath(new URL('../../../docs/evidence/2026-10-01-passwords/', import.meta.url))
+const evidence = process.env.EVIDENCE_DIR ? `${process.env.EVIDENCE_DIR.replace(/\/$/, '')}/` : fileURLToPath(new URL('../../../docs/evidence/2026-10-01-passwords/', import.meta.url))
 const server = await createServer({ root, logLevel: 'error', server: { host: '127.0.0.1', port: 0 } })
 await mkdir(evidence, { recursive: true })
 try {

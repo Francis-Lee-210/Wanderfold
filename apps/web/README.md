@@ -18,6 +18,40 @@ and the [approved follow-up plan](../../docs/WEB_AUTHORING_PLAN.md).
 
 This workspace contains the desktop-first React and TypeScript Web application. Vite provides the local development server and production build.
 
+## Browser navigation (Issue #107)
+
+React Router 8.4.0 Data Mode owns browser history through `createAppRouter` and
+`RouterProvider`. `src/router.tsx` composes Workshop, Community and Learn routes;
+Community route definitions and validated IDs/version numbers live in
+`src/community/navigation.ts`. Existing URLs and the Workshop fallback are retained.
+Use `Link` for same-tab application links and `useNavigate` for imperative
+navigation. External links, downloads and explicitly separate-tab links retain
+their document behavior. Query changes create a new Community page/request
+lifetime; Learn follows router hash state. Scroll restoration handles page/history
+navigation.
+
+The editor's `useBlocker` waits for the existing `BrowserDraft.flush()` before
+leaving. During blocked Back/Forward, React Router restores the current URL and
+keeps the editor mounted. **Keep editing** cancels a pending leave; stale recovery
+completions cannot navigate afterward. Failed recovery retains the editor;
+explicit leave bypasses only that transition. Same-project query/hash changes
+retain the model and undo history, while explicit reload/Saved Version restore
+creates a fresh editor. Browser refresh/close still uses the existing unload
+protection. Account-scoped API clients, session rechecks and server authorization
+remain authoritative; no loader/action or persistence rewrite is introduced.
+
+From a prepared checkout, run `npm run test:routing --workspace @journalocracy/web`
+and `npm run test:project-navigation --workspace @journalocracy/web` for Chromium
+and WebKit navigation checks. `EVIDENCE_DIR` optionally redirects their screenshots.
+The routing harness uses fictional intercepted API responses; real API/database
+journeys are recorded separately in the [migration evidence](../../docs/evidence/2026-10-03-react-router/README.md).
+
+Community sign-out uses the page's request generation: completion still clears
+session access and notifies other views after navigation, but an obsolete page
+cannot redirect the user or display a late error. A failed current-page request
+keeps private content hidden until **Check connection / session** verifies access.
+See the [sign-out follow-up checks and manual acceptance steps](../../docs/evidence/2026-10-03-sign-out-navigation/README.md).
+
 For first-time setup, start with the [Team Playtest Guide](../../docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#2-prepare-the-web-editor). The current team authoring entry requires a verified local account and backend. Windows/WSL and human acceptance remain separately recorded.
 
 The application opens account access and the local stage collection. Registration, verification, password recovery, sessions, project creation/listing, revision saves and archive/restore use the real local API. The Canvas workshop retains its palette, inspector, undo/redo, internal clipboard, JSON import/export and browser recovery. The Phone playtest & results panel creates real immutable snapshots of saved revisions, generates QR/PIN access locally, restores tab-scoped access after authenticated confirmation, and displays version-specific client reports. Mobile playtest entry/results are connected. The Community, Author’s desk and Review table use actual local publication APIs; mobile fixed-public-version entry and owner-visible results are also connected. See the [joint local evidence](../../docs/evidence/2026-09-09-publication-api/README.md) for that milestone's checks and limits.

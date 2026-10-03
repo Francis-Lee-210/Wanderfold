@@ -14,7 +14,7 @@ import { buildApp } from '../../api/dist/app.js'
 
 const root = fileURLToPath(new URL('../../..', import.meta.url))
 const webRoot = fileURLToPath(new URL('..', import.meta.url))
-const evidence = join(root, 'docs/evidence/2026-10-01-flexible-identity')
+const evidence = process.env.EVIDENCE_DIR ?? join(root, 'docs/evidence/2026-10-01-flexible-identity')
 loadLocalEnvironment()
 const database = new URL(process.env.TEST_DATABASE_URL ?? '')
 assert.equal(database.hostname, '127.0.0.1')
