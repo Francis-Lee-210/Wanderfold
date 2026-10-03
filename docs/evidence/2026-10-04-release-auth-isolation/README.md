@@ -130,6 +130,24 @@ passed all 68 CI-policy and browser-instrumentation checks. The first local
 attempt omitted the browser-cache path and could not launch Chromium; no new
 browser installation was needed. The scoped secret scan found no matches.
 
+On `881e2b9`, [Issue #50 acceptance](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/actions/runs/37142915208)
+passed Chromium but failed at WebKit's initial sign-in. The new diagnostic
+recorded no identity sign-in response, and the page still showed the form with
+no application error. This does not establish an HTTP 429 or a password error.
+The diagnostic now also records request/navigation counts and form validity,
+with input names and empty/nonempty flags only. It never records field values.
+These observations distinguish a missing submission from a pending request or
+a document reload without retrying or bypassing the sign-in.
+The expanded diagnostic journey passed locally in Chromium and WebKit;
+`node --check`, ESLint and `git diff --check` also passed.
+
+[CI on the same revision](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/actions/runs/37142915165)
+finished with 1,162 Mobile tests passed, three skipped and the same 30-second
+Round Door capture timeout. Another local Flutter test suite overlapped this
+run. At the user's request, other tasks are left running and CI retries wait
+for their tests to finish; the failure remains recorded rather than counted
+as a pass.
+
 ## Deployment boundary
 
 Render already selects `main`, with Auto-Deploy Off, but still serves the older
