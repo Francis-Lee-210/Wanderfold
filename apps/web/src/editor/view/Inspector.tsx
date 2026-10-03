@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { isMovingMarkedShore } from '@journalocracy/contracts'
+import { isMovingMarkedShore, isWindFieldControl } from '@journalocracy/contracts'
 import { CHANNELS, COMPONENTS, V2_LIMITS, maxV2Dimension } from '@journalocracy/contracts'
 import type { ChannelSource, LevelDocumentV2, LevelEntity, ParameterDefinition } from '@journalocracy/contracts'
 import type { EditorModel, EditorSnapshot } from '../core/editor-model'
@@ -12,6 +12,10 @@ import { componentDirectionGuidance } from '../authoring-guidance'
 import { topicForComponent } from '../../learn/topics'
 
 type Run = (action: () => unknown) => void
+function sensorSources(item: LevelEntity): readonly ChannelSource[] {
+  if (item.kind !== 'windField') return COMPONENTS[item.kind].sources
+  return item.definitionVersion === 1 ? ['tiltY', 'audioLevel'] : [item.parameters.axis === 'vertical' ? 'tiltY' : 'tiltX', 'audioLevel']
+}
 interface ResizeControls {
   originX: string; originY: string; width: string; height: string; margin: string; space: string; boundaryEditing: boolean; revision: number; preview: (ResizeAnalysis & { sourceRevision: number }) | null; error: string
   onWidth: (value: string) => void; onHeight: (value: string) => void
@@ -157,9 +161,11 @@ export function Inspector({ snapshot, model, run, placingShore, onPlaceShore, re
       {item.kind === 'blizzard' && <p className="micro-copy">Place this region over a Slope and aim its wind downhill. Voice protects the traveller only while their feet touch that slope. Jumping, flat ledges, wall climbing and rope hangs are unaffected. Snow themes paint the slope with deep snow.</p>}
       {item.kind === 'compassBeacon' && <p className="micro-copy">Legacy compass beacon: this imported component remains editable. Use Compass bridge for new direction mechanisms.</p>}
       {!!definition.sources.length && <section className="inspector-section"><div className="guide-heading"><h3>Sensor input</h3><HelpButton topic="activation" onOpen={onHelp} /></div>
-        <label className="field"><span>Processed channel</span><select value={document.channels.find(channel => channel.id === item.binding)?.source ?? ''} onChange={event => run(() => model.bind(item.id, event.target.value as ChannelSource))}>{definition.sources.map(source => <option key={source} value={source}>{CHANNELS[source].label}</option>)}</select></label>
+        <label className="field"><span>Processed channel</span><select value={document.channels.find(channel => channel.id === item.binding)?.source ?? ''} onChange={event => run(() => model.bind(item.id, event.target.value as ChannelSource))}>{sensorSources(item).map(source => <option key={source} value={source}>{CHANNELS[source].label}</option>)}</select></label>
         {(() => { const channel = document.channels.find(channel => channel.id === item.binding); if (!channel) return null; return <p className="micro-copy">{CHANNELS[channel.source].families.join(' + ')}<br />Equivalent control: {channel.fallback}</p> })()}
         {isMovingMarkedShore(item) && <p className="micro-copy">Marked shore is automatic: it follows the board, matches its width, and covers the board cell plus four cells above. Resize the board or drag a track point on the map.</p>}
+        {isWindFieldControl(item) && <p className="micro-copy">The entire wind field accepts input, including while jumping. Move or resize the field to change both its wind reach and its Marked shore. In overlapping fields, choose the wind you want to control.</p>}
+        {item.kind === 'windField' && item.definitionVersion === 1 && <><p className="micro-copy">Legacy wind uses a separate fixed Marked shore and its original input rules. Upgrade this wind to control it from anywhere inside its field. Saved Versions and publications keep their original wind.</p><button className="shore-place-button" onClick={() => run(() => { model.upgradeWindControls(item.id); if (placingShore) onPlaceShore() })}>Upgrade wind controls</button></>}
         {!isMovingMarkedShore(item) && (item.kind === 'ferryPlatform' || item.kind === 'tiltElevator') && <p className="micro-copy">The activation rectangle is saved at the starting position and follows this vehicle during play. Moving the vehicle or its first track point moves that rectangle too.</p>}
         {item.activation && <div className="marked-shore-editor"><h4>Marked shore <small>activation area · tiles</small></h4>
           <p className="micro-copy">{item.kind === 'ferryPlatform' || item.kind === 'tiltElevator' ? 'Keep the gold boarding area above the deck. It follows the vehicle during play.' : 'The gold area is where the traveller uses this sensor. Place its bottom edge on walkable ground.'}</p>

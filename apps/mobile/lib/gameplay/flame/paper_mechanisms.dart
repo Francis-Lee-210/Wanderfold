@@ -128,6 +128,11 @@ void paintPaperMechanisms(
             canvas.save();
             canvas.translate(x + 16, y + 16);
             if (state.windStrength < 0) canvas.rotate(math.pi);
+            if (entity.fieldWindControl) {
+              // The response varies with applied force, including small input.
+              // A centred, stopped or disabled field has no direction ribbons.
+              canvas.scale(.35 + .65 * state.windStrength.abs().clamp(0, 1));
+            }
             atlas.draw(canvas, sprite, const Rect.fromLTWH(-16, -16, 32, 32));
             canvas.restore();
           }

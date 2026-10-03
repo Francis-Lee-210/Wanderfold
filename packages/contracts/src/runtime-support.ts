@@ -8,7 +8,7 @@ export const WORKSHOP_RUNTIME_PROFILES: Readonly<Record<string, RuntimeSupport>>
     components: {
       playerSpawn: 1, goal: 1, checkpoint: 1,
       spikeUp: [1, 2], spikeDown: [1, 2], spikeLeft: [1, 2], spikeRight: [1, 2],
-      gate: 1, railPlatform: [1, 2], windField: 1, stabilityBridge: 1, foldingBridge: 1,
+      gate: 1, railPlatform: [1, 2], windField: [1, 2], stabilityBridge: 1, foldingBridge: 1,
       compassBridge: [1, 2], prismBridge: [1, 2],
       resonanceSwitch: 1, prismWheel: 1, compassBeacon: 1, echoBellows: 1,
       rhythmLock: 1, pitchBloom: 1,

@@ -1513,8 +1513,7 @@
                 "const": "windField"
               },
               "definitionVersion": {
-                "type": "integer",
-                "enum": [1]
+                "const": 1
               },
               "x": {
                 "type": "integer",
@@ -1584,6 +1583,90 @@
                     "maximum": 1024
                   }
                 }
+              },
+              "track": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["x","y"],
+                  "properties": {
+                    "x": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1364
+                    },
+                    "y": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1023
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id","kind","definitionVersion","x","y","width","height","rotation","parameters","binding","activation","track"],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "kind": {
+                "const": "windField"
+              },
+              "definitionVersion": {
+                "const": 2
+              },
+              "x": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1364
+              },
+              "y": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1023
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 16
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 16
+              },
+              "rotation": {
+                "const": 0
+              },
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["force","axis"],
+                "properties": {
+                  "force": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1200
+                  },
+                  "axis": {
+                    "enum": ["horizontal","vertical"]
+                  }
+                }
+              },
+              "binding": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "activation": {
+                "type": "null"
               },
               "track": {
                 "type": "array",

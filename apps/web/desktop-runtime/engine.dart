@@ -19,8 +19,12 @@ class DesktopPlaytestEngine {
     : simulation = LevelSimulation.fromV2(document),
       _worldInput = EquivalentWorldInput(
         document.channels.map((channel) => channel.source),
+      ),
+      _windInput = EquivalentWorldInput(
+        document.channels.map((channel) => channel.source),
       ) {
     _needsFreshInputIds.addAll(_movingIds);
+    _needsFreshInputIds.addAll(_windIds);
   }
 
   factory DesktopPlaytestEngine.parse(String documentJson) =>
@@ -28,6 +32,7 @@ class DesktopPlaytestEngine {
 
   final LevelSimulation simulation;
   final EquivalentWorldInput _worldInput;
+  final EquivalentWorldInput _windInput;
   MechanismStation? _station;
   EquivalentWorldInput? _stationInput;
   bool _stationPulsed = false;
@@ -36,9 +41,16 @@ class DesktopPlaytestEngine {
   ChannelSource? _transportSource;
   String? _controlledTransportId;
   Set<String> _eligibleMovingIds = {};
+  Set<String> _eligibleWindIds = {};
+  String? _controlledWindId;
+  bool _windSelectionReleased = false;
+  bool _windOwnsSource = false;
   final Set<String> _needsFreshInputIds = {};
   Iterable<String> get _movingIds => simulation.mechanisms!.level.entities
       .where((entity) => entity.movingMarkedShore)
+      .map((entity) => entity.id);
+  Iterable<String> get _windIds => simulation.mechanisms!.level.entities
+      .where((entity) => entity.fieldWindControl)
       .map((entity) => entity.id);
 
   ChannelSource _sourceOf(MechanismView view) => simulation
@@ -52,6 +64,93 @@ class DesktopPlaytestEngine {
     final eligible = simulation.eligibleMovingIds;
     _needsFreshInputIds.addAll(_eligibleMovingIds.difference(eligible));
     _eligibleMovingIds = eligible;
+    final winds = simulation.eligibleWindIds;
+    _needsFreshInputIds.addAll(_eligibleWindIds.difference(winds));
+    if (winds.difference(_eligibleWindIds).isNotEmpty) {
+      _windSelectionReleased = false;
+    }
+    _eligibleWindIds = winds;
+    _syncWindOwner();
+  }
+
+  int _compareDistance(String a, String b) {
+    final player = simulation.player;
+    double distance(String id) {
+      final view = simulation.mechanisms!.view(id);
+      final x = view.x - player.x, y = view.y - player.y;
+      return x * x + y * y;
+    }
+
+    final order = distance(a).compareTo(distance(b));
+    return order != 0 ? order : a.compareTo(b);
+  }
+
+  void _syncWindOwner() {
+    if (simulation.paused ||
+        simulation.phase != LevelPhase.playing ||
+        simulation.riddenMovingMechanism != null) {
+      _releaseWind();
+      return;
+    }
+    if (_eligibleWindIds.contains(_controlledWindId)) return;
+    _releaseWind();
+    if (_windSelectionReleased || _eligibleMovingIds.isNotEmpty) return;
+    final candidates = _eligibleWindIds.toList()..sort(_compareDistance);
+    _controlledWindId = candidates.firstOrNull;
+  }
+
+  void _releaseWind() {
+    if (_controlledWindId case final id?) {
+      if (_windOwnsSource) _clearWindSharedSource(id);
+      _needsFreshInputIds.add(id);
+      simulation.mechanisms!.releaseWind(id);
+    }
+    _windInput.clear();
+    _windOwnsSource = false;
+    _controlledWindId = null;
+  }
+
+  void _selectWind(Object? value) {
+    if (value != null && value is! String) {
+      throw ArgumentError('Wind id must be a string or null.');
+    }
+    if (value == null) {
+      _releaseWind();
+      _windSelectionReleased = true;
+      return;
+    }
+    final id = value as String;
+    if (!_windIds.contains(id)) throw ArgumentError('Unknown wind field.');
+    if (!_eligibleWindIds.contains(id) ||
+        simulation.paused ||
+        simulation.phase != LevelPhase.playing) {
+      throw StateError('Move inside this wind field to select it.');
+    }
+    if (simulation.riddenMovingMechanism != null) {
+      throw StateError('The supported platform owns live control.');
+    }
+    _releaseWind();
+    _clearTransport();
+    if (_controlledTransportId case final previous?) {
+      _needsFreshInputIds.add(previous);
+    }
+    _controlledTransportId = null;
+    _controlledWindId = id;
+    _clearWindSharedSource(id);
+    _windOwnsSource = true;
+    _windSelectionReleased = false;
+  }
+
+  void _clearWindSharedSource(String id) {
+    final source = _sourceOf(simulation.mechanisms!.view(id));
+    _worldInput.setValue(source, 0);
+    _worldInput.setEnabled(source, false);
+    _needsFreshInputIds.addAll(
+      _movingIds.where(
+        (movingId) =>
+            _sourceOf(simulation.mechanisms!.view(movingId)) == source,
+      ),
+    );
   }
 
   void _armMovingSource(ChannelSource source) {
@@ -69,6 +168,7 @@ class DesktopPlaytestEngine {
       _controlledTransportId = ridden.entity.id;
       return ridden;
     }
+    if (_controlledWindId != null) return null;
     if (_controlledTransportId case final id?) {
       if (_eligibleMovingIds.contains(id))
         return simulation.mechanisms!.view(id);
@@ -81,7 +181,7 @@ class DesktopPlaytestEngine {
               ),
             )
             .toList()
-          ..sort();
+          ..sort(_compareDistance);
     _controlledTransportId = candidates.firstOrNull;
     return _controlledTransportId == null
         ? null
@@ -137,6 +237,8 @@ class DesktopPlaytestEngine {
         _setInput(command);
       case 'transport':
         _setTransport(command);
+      case 'selectWind':
+        _selectWind(command['id']);
       case 'pause':
         final paused = _boolean(command['paused'], 'paused');
         _cancelStation();
@@ -209,11 +311,17 @@ class DesktopPlaytestEngine {
       _syncTransport();
       _syncMovingEligibility();
       final frame = _worldInput.takeFrame(simulation.ticks + 1);
+      final windFrame = _windInput.takeFrame(simulation.ticks + 1);
+      final windId = _controlledWindId;
       final events = simulation.step(
         pending,
         worldInput: WorldInputFrame(
-          frame.samples,
-          targets: frame.targets,
+          {...frame.samples, ...windFrame.samples},
+          targets: {
+            ...frame.targets,
+            if (windId != null)
+              for (final source in windFrame.samples.keys) source: windId,
+          },
           excludedEntityIds: _needsFreshInputIds,
         ),
         climbIntent: climbIntent,
@@ -277,6 +385,7 @@ class DesktopPlaytestEngine {
         throw StateError('Move inside this vehicle’s moving Marked shore.');
       }
       final source = _sourceOf(view);
+      _releaseWind();
       _worldInput.setValue(source, value);
       _worldInput.setEnabled(source, true);
       if (command['fresh'] == null || _boolean(command['fresh'], 'fresh'))
@@ -326,6 +435,10 @@ class DesktopPlaytestEngine {
     final name = command['source'];
     if (name is! String) throw ArgumentError('Input source is required.');
     final source = ChannelSource.values.byName(name);
+    if (_station == null && command['targetId'] != null) {
+      _setWindInput(command, source, enableByDefault, userAction);
+      return;
+    }
     final input = _input;
     if (!input.sources.contains(source)) {
       throw ArgumentError('This input source is not used here.');
@@ -359,11 +472,62 @@ class DesktopPlaytestEngine {
     }
   }
 
+  void _setWindInput(
+    Map<String, Object?> command,
+    ChannelSource source,
+    bool enableByDefault,
+    bool userAction,
+  ) {
+    final id = command['targetId'];
+    if (id is! String || !_windIds.contains(id)) {
+      throw ArgumentError(
+        'Input target must identify a version-two wind field.',
+      );
+    }
+    if (_sourceOf(simulation.mechanisms!.view(id)) != source) {
+      throw ArgumentError('Input source does not match the selected wind.');
+    }
+    final enabled = command['enabled'] == null
+        ? (enableByDefault || _windInput.enabled(source))
+        : _boolean(command['enabled'], 'enabled');
+    if (!enabled) {
+      _needsFreshInputIds.add(id);
+      simulation.mechanisms!.releaseWind(id);
+      if (_controlledWindId == id) {
+        if (_windOwnsSource) _clearWindSharedSource(id);
+        _windInput.clear();
+        _windOwnsSource = false;
+      }
+      return;
+    }
+    if (simulation.paused || simulation.phase != LevelPhase.playing) return;
+    if (_controlledWindId != id || !_eligibleWindIds.contains(id)) {
+      if (!userAction) return;
+      throw StateError('Select this eligible wind before controlling it.');
+    }
+    final fresh =
+        userAction &&
+        (command['fresh'] == null || _boolean(command['fresh'], 'fresh'));
+    if (!fresh && _needsFreshInputIds.contains(id)) return;
+    if (command['pulse'] != null && _boolean(command['pulse'], 'pulse')) {
+      throw ArgumentError('Wind requires continuous input.');
+    }
+    if (command['value'] case final value?) {
+      _windInput.setValue(source, _integer(value, 'value'));
+    }
+    _clearWindSharedSource(id);
+    _windOwnsSource = true;
+    _windInput.setEnabled(source, true);
+    if (fresh) _needsFreshInputIds.remove(id);
+  }
+
   void _clearInput() {
+    _releaseWind();
     _clearTransport();
     _worldInput.clear();
     _stationInput?.clear();
     _needsFreshInputIds.addAll(_movingIds);
+    _needsFreshInputIds.addAll(_windIds);
     _controlledTransportId = null;
   }
 
@@ -531,8 +695,14 @@ class DesktopPlaytestEngine {
       ],
       'nearbyStations': simulation.nearbyStations,
       'eligibleMovingIds': _eligibleMovingIds.toList()..sort(),
+      'eligibleWindIds': _eligibleWindIds.toList()..sort(),
+      'controlledWindId': _controlledWindId,
+      'hasEnabledInputs': _stationInput != null
+          ? _stationInput!.enabledCount > 0
+          : _worldInput.enabledCount > 0 || _windInput.enabledCount > 0,
       'needsFreshInputIds': _needsFreshInputIds.toList()..sort(),
       'riddenTransport': transportSnapshot(ridden),
+      'riddenMovingId': simulation.riddenMovingMechanism?.entity.id,
       'controlledTransport': transportSnapshot(controlled),
       'station': station == null
           ? null
@@ -547,8 +717,18 @@ class DesktopPlaytestEngine {
         for (final source in input.sources)
           {
             'source': source.name,
-            'enabled': input.enabled(source),
-            'value': input.value(source),
+            'enabled':
+                _station == null &&
+                    _controlledWindId != null &&
+                    _sourceOf(mechanisms.view(_controlledWindId!)) == source
+                ? _windInput.enabled(source)
+                : input.enabled(source),
+            'value':
+                _station == null &&
+                    _controlledWindId != null &&
+                    _sourceOf(mechanisms.view(_controlledWindId!)) == source
+                ? _windInput.value(source)
+                : input.value(source),
           },
       ],
     };

@@ -67,6 +67,8 @@ class LevelEntity extends GridRect {
   final GridRect? activation;
   final List<GridPoint> track;
   bool get movingMarkedShore => isMovingMarkedShore(kind, definitionVersion);
+  bool get fieldWindControl =>
+      kind == ComponentKind.windField && definitionVersion == 2;
   int integer(String key) => parameters[key]! as int;
   bool flag(String key) => parameters[key]! as bool;
   String choice(String key) => parameters[key]! as String;
@@ -692,8 +694,17 @@ List<LevelIssue> _validateLevelV2(
     GridRect? travellingArea;
     if (definition.sources.isNotEmpty) {
       final channel = channelMap[entity['binding']];
-      if (channel == null ||
-          !definition.sources.contains(sources[channel['source']])) {
+      final channelSource = channel == null ? null : sources[channel['source']];
+      final compatibleSource = kind == ComponentKind.windField
+          ? channelSource == ChannelSource.audioLevel ||
+                channelSource ==
+                    (entity['definitionVersion'] == 2 &&
+                            parameters is Map &&
+                            parameters['axis'] == 'horizontal'
+                        ? ChannelSource.tiltX
+                        : ChannelSource.tiltY)
+          : definition.sources.contains(channelSource);
+      if (channel == null || !compatibleSource) {
         issue(
           '$path.binding',
           'BINDING',
@@ -703,12 +714,13 @@ List<LevelIssue> _validateLevelV2(
         usedChannels.add(channel['id'] as String);
       }
       final activation = entity['activation'];
-      if (entity['definitionVersion'] == 2 && isMovingMarkedShore(kind, 2)) {
+      if (entity['definitionVersion'] == 2 &&
+          (isMovingMarkedShore(kind, 2) || kind == ComponentKind.windField)) {
         if (activation != null) {
           issue(
             '$path.activation',
             'ACTIVATION',
-            'Moving Marked shores are automatic and require null activation',
+            'Version 2 control regions are automatic and require null activation',
           );
         }
       } else if (activation is! Map) {

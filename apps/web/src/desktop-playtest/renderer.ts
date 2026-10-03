@@ -236,7 +236,7 @@ function mechanism(ctx: CanvasRenderingContext2D, entity: LevelEntity, view: Mec
     ctx.fillStyle = `${PAPER.paper}21`; ctx.fillRect(x, y, width, height)
     ctx.strokeStyle = `${PAPER.ink}33`; ctx.lineWidth = 2; ctx.strokeRect(x, y, width, height)
     if (view.windStrength !== 0) for (let dy = 0; dy < height; dy += TILE) for (let dx = 0; dx < width; dx += TILE) {
-      ctx.save(); ctx.translate(x + dx + 16, y + dy + 16)
+      ctx.save(); ctx.globalAlpha *= .18 + .82 * Math.min(1, Math.abs(view.windStrength)); ctx.translate(x + dx + 16, y + dy + 16)
       if (view.windStrength < 0) ctx.rotate(Math.PI)
       drawPaperSprite(ctx, entity.parameters.axis === 'vertical' ? 'wind-up' : 'wind-right', -16, -16); ctx.restore()
     }

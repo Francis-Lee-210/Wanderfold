@@ -11,7 +11,7 @@ const state: DesktopState = {
   player: { x: 160, y: 300, velocityX: 0, velocityY: 0, grounded: true }, checkpoints: [], mechanisms: [], nearbyStations: [], riddenTransport: null, station: null, inputs: [],
 }
 function canvas() {
-  return { save: vi.fn(), restore: vi.fn(), clearRect: vi.fn(), fillRect: vi.fn(), strokeRect: vi.fn(), setLineDash: vi.fn(), translate: vi.fn(), rotate: vi.fn(), scale: vi.fn(), beginPath: vi.fn(), rect: vi.fn(), clip: vi.fn(), moveTo: vi.fn(), lineTo: vi.fn(), closePath: vi.fn(), transform: vi.fn(), ellipse: vi.fn(), arc: vi.fn(), roundRect: vi.fn(), fill: vi.fn(), stroke: vi.fn(), createRadialGradient: vi.fn(() => ({ addColorStop: vi.fn() })) } as unknown as CanvasRenderingContext2D
+  return { globalAlpha: 1, save: vi.fn(), restore: vi.fn(), clearRect: vi.fn(), fillRect: vi.fn(), strokeRect: vi.fn(), setLineDash: vi.fn(), translate: vi.fn(), rotate: vi.fn(), scale: vi.fn(), beginPath: vi.fn(), rect: vi.fn(), clip: vi.fn(), moveTo: vi.fn(), lineTo: vi.fn(), closePath: vi.fn(), transform: vi.fn(), ellipse: vi.fn(), arc: vi.fn(), roundRect: vi.fn(), fill: vi.fn(), stroke: vi.fn(), createRadialGradient: vi.fn(() => ({ addColorStop: vi.fn() })) } as unknown as CanvasRenderingContext2D
 }
 beforeEach(() => vi.clearAllMocks())
 
@@ -156,4 +156,28 @@ it.each(['paper-theatre-v1', 'pixel-ruins-v1'] as const)('uses real timed suppor
   expect(ctx.createRadialGradient).toHaveBeenCalledWith(800, 240, 0, 800, 240, 320)
   expect(ctx.ellipse).not.toHaveBeenCalled()
   expect(JSON.stringify({ level, runtime })).toBe(before)
+})
+
+
+it.each([['horizontal', .25, 'wind-right', 0], ['horizontal', -.8, 'wind-right', Math.PI], ['vertical', .6, 'wind-up', 0], ['vertical', -.4, 'wind-up', Math.PI]] as const)('draws %s wind with signed direction and strength opacity %s', (axis, strength, sprite, rotation) => {
+  const ctx = canvas(), original = createLevelV2(), alphas: number[] = []
+  const wind: LevelEntity = { id: 'wind', kind: 'windField', definitionVersion: 2, rotation: 0, x: 4, y: 4, width: 1, height: 1,
+    parameters: { ...componentDefaults('windField'), axis }, binding: 'tilt', activation: null, track: [] }
+  vi.mocked(drawPaperSprite).mockImplementation((context, id) => { if (id === sprite) alphas.push(context.globalAlpha); return true })
+  renderDesktopPlaytest(ctx, { width: 768, height: 432 }, { ...original, terrain: original.terrain.map(() => 'empty' as const), entities: [wind] }, { ...state,
+    mechanisms: [{ id: wind.id, x: 128, y: 128, active: true, enabled: true, progress: 0, blocked: false, seed: 0, windStrength: strength, inputValue: strength * 1000,
+      remainingMs: 0, beats: 0, beatAgeMs: 0, materialized: false, foldProgress: 0, locked: false, bridgeAngle: 0, lockedAgeMs: 0, docked: false, departureReady: false, reboardRequired: false, activationBounds: null }] })
+  expect(drawPaperSprite).toHaveBeenCalledWith(ctx, sprite, -16, -16)
+  if (rotation) expect(ctx.rotate).toHaveBeenCalledWith(rotation)
+  else expect(ctx.rotate).not.toHaveBeenCalledWith(Math.PI)
+  expect(alphas).toEqual([.18 + .82 * Math.abs(strength)])
+})
+
+it('retains a faint wind footprint with no directional sprites at neutral', () => {
+  const ctx = canvas(), original = createLevelV2(), wind = { ...hazard('windField'), width: 1, height: 1 }
+  renderDesktopPlaytest(ctx, { width: 768, height: 432 }, { ...original, terrain: original.terrain.map(() => 'empty' as const), entities: [wind] }, { ...state,
+    mechanisms: [{ id: wind.id, x: wind.x * 32, y: wind.y * 32, active: false, enabled: true, progress: 0, blocked: false, seed: 0, windStrength: 0, inputValue: 0,
+      remainingMs: 0, beats: 0, beatAgeMs: 0, materialized: false, foldProgress: 0, locked: false, bridgeAngle: 0, lockedAgeMs: 0, docked: false, departureReady: false, reboardRequired: false, activationBounds: null }] })
+  expect(ctx.strokeRect).toHaveBeenCalledWith(wind.x * 32, wind.y * 32, 32, 32)
+  expect(vi.mocked(drawPaperSprite).mock.calls.filter(([, id]) => id === 'wind-up' || id === 'wind-right')).toEqual([])
 })

@@ -804,6 +804,27 @@ describe('Workshop input and persistence integration', () => {
     expect(model.getSnapshot().document).toBe(before)
   })
 
+  it('ends separate Shore placement when upgrading an individual legacy wind', () => {
+    const { model } = open()
+    let id = ''
+    act(() => {
+      id = model.place('windField', { x: 6, y: 7 })
+      const document = model.getSnapshot().document
+      model.replace({ ...document, channels: document.channels.map(channel => channel.source === 'tiltX' ? { ...channel, source: 'tiltY' } : channel), entities: document.entities.map(item => item.id === id ? { ...item, definitionVersion: 1, activation: { x: 2, y: 11, width: 3, height: 2 } } : item) })
+      model.select([id])
+    })
+    const legacy = model.getSnapshot().document
+    fireEvent.click(screen.getByRole('button', { name: 'Place Marked shore on map' }))
+    expect(screen.getByRole('button', { name: 'Cancel shore placement' })).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.click(screen.getByRole('button', { name: 'Upgrade wind controls' }))
+    expect(screen.getByRole('button', { name: 'Select tool' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.queryByRole('button', { name: 'Cancel shore placement' })).not.toBeInTheDocument()
+    expect(model.getSnapshot().undoLabel).toBe('Upgrade wind controls')
+    fireEvent.click(screen.getByRole('button', { name: /Undo/ }))
+    expect(model.getSnapshot().document).toEqual(legacy)
+    expect(screen.getByRole('button', { name: 'Upgrade wind controls' })).toBeInTheDocument()
+  })
+
   it('offers the new prefabs and retains imported compass beacon editing outside the palette', () => {
     const { model } = open()
     const palette = within(screen.getByRole('complementary', { name: 'Tile palette' }))

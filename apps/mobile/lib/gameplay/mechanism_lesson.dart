@@ -78,14 +78,7 @@ class MechanismLesson {
       'Platform positioned',
       Icons.screen_rotation,
     ),
-    ComponentKind.windField => MechanismLesson(
-      e.choice('axis') == 'vertical'
-          ? 'Tilt to lift the wind'
-          : 'Tilt to steer the wind',
-      'Watch the ribbons change direction and strength. Keep the wind, then jump with it.',
-      'Wind ready',
-      Icons.air,
-    ),
+    ComponentKind.windField => _windLesson(e, world),
     ComponentKind.stabilityBridge => const MechanismLesson(
       'Hold still to unfold the bridge',
       'The paper sections unfold as you steady the phone. Cross before the lit sections run out.',
@@ -176,6 +169,41 @@ class MechanismLesson {
     ),
   };
 
+  static MechanismLesson _windLesson(
+    LevelEntity entity,
+    MechanismSimulation? world,
+  ) {
+    if (!entity.fieldWindControl) {
+      return MechanismLesson(
+        entity.choice('axis') == 'vertical'
+            ? 'Tilt to lift the wind'
+            : 'Tilt to steer the wind',
+        'Watch the ribbons change direction and strength. Keep the wind, then jump with it.',
+        'Wind ready',
+        Icons.air,
+      );
+    }
+    final audio =
+        world?.level.channels.any(
+          (channel) =>
+              channel.id == entity.binding &&
+              channel.source == ChannelSource.audioLevel,
+        ) ??
+        false;
+    final vertical = entity.choice('axis') == 'vertical';
+    return MechanismLesson(
+      audio
+          ? 'Make a steady sound to blow ${vertical ? 'up' : 'right'}'
+          : vertical
+          ? 'Tilt forward for up, back for down'
+          : 'Tilt left or right to steer the wind',
+      'Move and jump inside the field while controlling the wind. '
+          '${audio ? 'Quiet' : 'Centre the phone'} stops it; leaving the field releases control.',
+      'Wind responding',
+      Icons.air,
+    );
+  }
+
   static MechanismLesson _compassLesson(
     LevelEntity e,
     MechanismSimulation? world,
@@ -202,6 +230,20 @@ class MechanismLesson {
   }
 
   String status(MechanismView view, {required bool running}) {
+    if (view.entity.fieldWindControl) {
+      if (!view.enabled) return 'Wind is disabled';
+      if (!running || view.inputValue == null) return action;
+      if (view.windStrength == 0) return 'Wind centred · no force';
+      final positive = view.windStrength > 0;
+      final direction = view.entity.choice('axis') == 'vertical'
+          ? positive
+                ? 'up'
+                : 'down'
+          : positive
+          ? 'right'
+          : 'left';
+      return 'Wind $direction · ${(view.windStrength.abs() * 100).round()}%';
+    }
     if (view.entity.kind == ComponentKind.compassBridge) {
       if (view.blocked) return 'Step clear of the bridge to lock it';
       if (view.active) return ready;

@@ -34,6 +34,10 @@ _Avoid_: Published map, live level
 The gold region in which a mechanism accepts the traveller's processed sensor input. Version 2 Tilt rail, Pressure island, Sway ferry and Tilt elevator derive it from the current board: its width matches the board, and its height covers the board cell plus four cells above. Jumping inside this moving region retains control; physical carriage still requires foot support. Fixed version 1 snapshots keep their authored activation rules.
 _Avoid_: Physical shore, collision platform, manually sized boarding area for version 2 moving mechanisms
 
+**Full-field Wind Control**:
+The input area of a definition-version-2 Folded wind, derived directly from its entire rectangular footprint. A traveller whose collision body overlaps that rectangle can adjust the selected wind while moving or jumping. Horizontal wind binds left/right tilt, vertical wind binds forward/back tilt, and sustained sound can drive rightward or upward wind. It supplies acceleration, not ground or physical carriage. Version-1 winds retain their authored Marked Shore and input rules; author upgrades are explicit and undoable.
+_Avoid_: Wind platform, airborne station preview, automatic snapshot migration
+
 **Saved Version**:
 The author's named immutable copy of a saved Working Draft, with optional notes. It can retain an unfinished but structurally valid V2 map. Restoring one creates a new Working Draft revision and preserves every Saved Version.
 _Avoid_: Autosave history, Approved Version, playable snapshot

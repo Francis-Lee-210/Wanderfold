@@ -12,6 +12,10 @@ test('published schemas compile in strict 2020-12 mode and accept their fixtures
   const v2 = ajv.compile(json('../schema/level-v2.schema.json'));
   assert.equal(v1(json('../fixtures/v1/starter.json').document), true, JSON.stringify(v1.errors));
   assert.equal(v2(json('../fixtures/v2/moving-shores.json').document), true, JSON.stringify(v2.errors));
+  assert.equal(v2(json('../fixtures/v2/wind-controls.json').document), true, JSON.stringify(v2.errors));
+  const wind = json('../fixtures/v2/wind-controls.json').document;
+  wind.entities.find(entity => entity.kind === 'windField').activation = {x: 0, y: 0, width: 1, height: 1};
+  assert.equal(v2(wind), false);
   const source = json('../fixtures/v2/catalogue.json').document;
   assert.equal(v2(source), true, JSON.stringify(v2.errors));
   assert.equal(v2(json('../fixtures/v2/folding-bridge.json').document), true, JSON.stringify(v2.errors));

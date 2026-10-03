@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
-import { COMPONENTS, isMovingMarkedShore } from '@journalocracy/contracts'
+import { COMPONENTS, isMovingMarkedShore, isWindFieldControl } from '@journalocracy/contracts'
 import type { LevelDocumentV2 } from '@journalocracy/contracts'
 import { loadDesktopRuntime } from './runtime'
 import { DesktopSession } from './session'
@@ -63,7 +63,7 @@ function PlaytestRun({ level, session, onProgress }: { level: LevelDocumentV2; s
   useEffect(() => { progressCallback.current = onProgress }, [onProgress])
   function openGuide(id: string) { pauseForGuide(session); setHelp(id) }
   const hasLegacyTransport = level.entities.some(entity => !isMovingMarkedShore(entity) && (entity.kind === 'ferryPlatform' || entity.kind === 'tiltElevator'))
-  const hasStationarySensor = level.entities.some(entity => entity.binding && !isMovingMarkedShore(entity) && entity.kind !== 'ferryPlatform' && entity.kind !== 'tiltElevator')
+  const hasStationarySensor = level.entities.some(entity => entity.binding && !isMovingMarkedShore(entity) && !isWindFieldControl(entity) && entity.kind !== 'ferryPlatform' && entity.kind !== 'tiltElevator')
   const ridden = state.riddenTransport
   const riddenEntity = level.entities.find(entity => entity.id === ridden?.id)
   const legacyTransport = ridden && riddenEntity && !isMovingMarkedShore(riddenEntity) ? ridden : null
@@ -159,7 +159,7 @@ function PlaytestRun({ level, session, onProgress }: { level: LevelDocumentV2; s
         <p>{activeEntity ? 'The traveller is paused. Only this mechanism and its linked response are previewed.' : 'Equivalent phone input, directly in the running stage.'}</p>
         {!state.station && legacyTransport && <TransportControls key={legacyTransport.id} transport={legacyTransport} disabled={paused || state.phase !== 'playing'} send={send} />}
         {!state.station && hasLegacyTransport && !legacyTransport && <p className="desktop-playtest-boarding">Board a ferry or elevator to use its live tilt controls.</p>}
-        {activeEntity ? <section className="desktop-playtest-station"><p>{requiredSensorAction(activeEntity)}</p><div className="desktop-playtest-station-progress">{state.station?.ready ? 'Ready to keep' : 'Adjust the input and hold the target.'}</div><button className="primary-button" disabled={!state.station?.canConfirm} onClick={() => send({ type: 'confirm' }, true)}>Keep result & play</button><button onClick={() => send({ type: 'cancel' }, true)}>Cancel preview</button></section> : null}
+        {activeEntity ? <section className="desktop-playtest-station"><p>{requiredSensorAction(activeEntity, state.station?.source)}</p><div className="desktop-playtest-station-progress">{state.station?.ready ? 'Ready to keep' : 'Adjust the input and hold the target.'}</div><button className="primary-button" disabled={!state.station?.canConfirm} onClick={() => send({ type: 'confirm' }, true)}>Keep result & play</button><button onClick={() => send({ type: 'cancel' }, true)}>Cancel preview</button></section> : null}
         <SensorControls level={level} state={state} disabled={paused || state.phase !== 'playing'} send={send} onHelp={openGuide} />
         {!state.station && hasStationarySensor && <details className="desktop-playtest-inspect">
           <summary>Advanced tools</summary>

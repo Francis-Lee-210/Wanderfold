@@ -6,7 +6,7 @@
 .desktop-playtest-header button { border: 1px solid #223c4233; flex-shrink: 0; }
 .desktop-playtest-body { display: grid; grid-template-columns: minmax(0, 1fr) 265px; }
 .desktop-playtest-body.desktop-playtest-body--movement { grid-template-columns: minmax(0, 1fr); }
-.desktop-playtest-stage { min-width: 0; display: flex; flex-direction: column; background: #e6e1d4; }
+.desktop-playtest-stage { min-width: 0; align-self: start; display: flex; flex-direction: column; background: #e6e1d4; }
 .desktop-playtest-runbar { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; gap: 8px; font-size: 12px; border-bottom: 1px solid #223c4226; }
 .desktop-playtest-runbar > div { display: flex; gap: 4px; }
 .desktop-playtest-scene { position: relative; flex: 1; min-height: 300px; }

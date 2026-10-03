@@ -50,18 +50,60 @@ assert.match(run({ type: 'advance', steps: 1000 }).error, /1 to 8/)
 assert.match(create({})({ type: 'state' }).error, /Invalid level|schemaVersion|unsupported|required|Expected/i)
 
 const catalogue = JSON.parse(readFileSync(new URL('../../../packages/contracts/schema/component-catalogue.json', import.meta.url), 'utf8'))
+for (const [axis, channel] of [['horizontal', 'tiltX'], ['vertical', 'tiltY'], ['vertical', 'audioLevel']]) {
+  const room = structuredClone(source)
+  Object.assign(room.entities.find(entity => entity.kind === 'playerSpawn'), { x: 2, y: 16 })
+  Object.assign(room.entities.find(entity => entity.kind === 'goal'), { x: 29, y: 16 })
+  room.channels = [{ id: 'wind-input', source: channel, fallback: catalogue.channels[channel].fallback }]
+  for (const id of ['b', 'a']) room.entities.push({
+    id, kind: 'windField', definitionVersion: 2, x: 0, y: 10, width: 8, height: 7,
+    rotation: 0, parameters: { axis, force: 1200 }, binding: 'wind-input', activation: null, track: [],
+  })
+  const call = create(room)
+  let state = call({ type: 'state' })
+  assert.deepEqual(state.eligibleWindIds, ['a', 'b'])
+  assert.deepEqual(state.eligibleMovingIds, [])
+  assert.equal(state.controlledWindId, 'a')
+  assert.deepEqual(state.mechanisms.find(view => view.id === 'a').activationBounds, { x: 0, y: 320, width: 256, height: 224 })
+  call({ type: 'input', source: channel, enabled: true, value: 700 })
+  state = call({ type: 'step' })
+  assert.equal(state.mechanisms.find(view => view.id === 'a').windStrength, 0)
+  call({ type: 'input', source: channel, targetId: 'a', enabled: true, value: 600, fresh: true })
+  state = call({ type: 'advance', steps: 8, movement: { jumpPressed: true, jumpHeld: true } })
+  assert.equal(state.player.grounded, false)
+  assert.equal(state.controlledWindId, 'a')
+  assert.equal(state.mechanisms.find(view => view.id === 'a').windStrength, .6)
+  assert.equal(state.mechanisms.find(view => view.id === 'b').windStrength, 0)
+  state = call({ type: 'selectWind', id: 'b' })
+  assert.equal(state.mechanisms.find(view => view.id === 'a').windStrength, 0)
+  assert.equal(state.inputs.find(input => input.source === channel).value, 0)
+  call({ type: 'input', source: channel, targetId: 'b', enabled: true, value: channel === 'audioLevel' ? 300 : -300, fresh: true })
+  state = call({ type: 'step' })
+  assert.equal(state.mechanisms.find(view => view.id === 'b').windStrength, channel === 'audioLevel' ? .3 : -.3)
+  state = call({ type: 'pause', paused: true })
+  assert.equal(state.mechanisms.find(view => view.id === 'b').windStrength, 0)
+  call({ type: 'pause', paused: false })
+  state = call({ type: 'state' })
+  call({ type: 'input', source: channel, targetId: state.controlledWindId, enabled: true, value: 800, fresh: false })
+  state = call({ type: 'step' })
+  assert.ok(state.mechanisms.filter(view => ['a', 'b'].includes(view.id)).every(view => view.windStrength === 0))
+  assert.equal(call({ type: 'selectWind', id: null }).controlledWindId, null)
+  assert.equal(call({ type: 'step' }).controlledWindId, null)
+  call({ type: 'dispose' })
+}
+console.log('PASS compiled full-field wind geometry, airborne input, isolated selection, signed/audio directions and fresh pause/release')
 let stations = 0
 for (const [kind, definition] of Object.entries(catalogue.components)) {
   if (!definition.sources.length) continue
   if (['ferryPlatform', 'tiltElevator', 'slideZone', 'headlamp', 'lightSwarm', 'blizzard', 'piton'].includes(kind)) continue
   const room = structuredClone(source)
-  const channel = definition.sources[0]
+  const channel = kind === 'windField' ? 'tiltY' : definition.sources[0]
   const metadata = catalogue.channels[channel]
   const parameters = Object.fromEntries(Object.entries(definition.parameters).map(([key, value]) => [key, value.default]))
   room.entities.push({
     // This matrix checks historical authored station snapshots. Automatic
     // moving regions have their own live-input matrix below.
-    id: 'device', kind, definitionVersion: definition.track === 'none' ? definition.version : 1,
+    id: 'device', kind, definitionVersion: definition.track === 'none' && kind !== 'windField' ? definition.version : 1,
     x: 12, y: 8, width: definition.width[2], height: definition.height[2], rotation: 0,
     parameters, binding: 'equivalent', activation: { x: 0, y: 0, width: 32, height: 18 },
     track: definition.track === 'none' ? [] : [{ x: 12, y: 8 }, {

@@ -1,4 +1,4 @@
-import { COMPONENTS, isMovingMarkedShore } from '@journalocracy/contracts'
+import { COMPONENTS, isMovingMarkedShore, isWindFieldControl } from '@journalocracy/contracts'
 import type { ChannelSource, LevelDocumentV2, LevelEntity } from '@journalocracy/contracts'
 import type { DesktopState, MechanismState } from './types'
 
@@ -7,7 +7,7 @@ export function sensorResponders(level: LevelDocumentV2, source: ChannelSource):
   return level.entities.filter(entity => entity.binding && bindings.has(entity.binding))
 }
 
-export function requiredSensorAction(entity: LevelEntity): string {
+export function requiredSensorAction(entity: LevelEntity, source?: ChannelSource): string {
   const p = entity.parameters
   const hold = Number(p.dwellMs ?? p.chargeMs ?? 0) / 1000
   if (entity.kind === 'compassBridge') return `Face ${p.direction}; stay within ±${p.toleranceDegrees}° for ${hold} s.`
@@ -18,7 +18,11 @@ export function requiredSensorAction(entity: LevelEntity): string {
   if (entity.kind === 'ferryPlatform') return isMovingMarkedShore(entity) ? 'Enter the moving Marked shore, keep neutral briefly, then tilt left or right. Jumping inside the area keeps control; reboard after docking.' : 'Board the ferry, keep neutral briefly, then hold left or right. Reboard after docking.'
   if (entity.kind === 'tiltElevator') return isMovingMarkedShore(entity) ? 'Enter the moving Marked shore, keep neutral at each stop, then tilt forward to rise or back to descend. Jumping inside the area keeps control.' : 'Board the elevator, keep neutral at each stop, then tilt forward to rise or back to descend.'
   if (entity.kind === 'railPlatform') return isMovingMarkedShore(entity) ? 'Tilt left or right inside the moving Marked shore. Jumping inside the area keeps control.' : 'Tilt left or right inside its Marked shore to move along the track.'
-  if (entity.kind === 'windField') return 'Adjust the input inside its Marked shore; wind acts inside the authored wind reach.'
+  if (entity.kind === 'windField') {
+    const inputSource = source ?? (isWindFieldControl(entity) && p.axis === 'horizontal' ? 'tiltX' : 'tiltY')
+    const action = inputSource === 'audioLevel' ? 'Sustain sound to increase the wind; sound drives rightward or upward wind.' : inputSource === 'tiltX' ? 'Tilt left or right; return to neutral to stop the wind.' : 'Tilt forward or back; return to neutral to stop the wind.'
+    return `${action} ${isWindFieldControl(entity) ? 'Control this wind anywhere inside its entire field, including while jumping.' : 'Legacy wind accepts input only in its separate fixed Marked shore.'}`
+  }
   if (entity.kind === 'stabilityBridge') return `Keep stability at least ${p.threshold} for ${hold} s; the bridge lasts ${Number(p.holdMs) / 1000} s.`
   if (entity.kind === 'quietCrystal') return `Keep the input at or below ${p.threshold} for ${hold} s.`
   if (entity.kind === 'proximityWard') return `Send an uncover pulse for ${Number(p.durationMs) / 1000} s of protection.`
@@ -42,6 +46,15 @@ export function sensorFeedback(entity: LevelEntity, state: DesktopState): Sensor
   if (state.station && state.station.id !== entity.id) return { text: 'Paused outside this isolated preview' }
   const mechanism = state.mechanisms.find(item => item.id === entity.id)
   const moving = isMovingMarkedShore(entity)
+  if (isWindFieldControl(entity)) {
+    if (mechanism && !mechanism.enabled) return { text: 'Disabled by a linked signal' }
+    if (!state.eligibleWindIds?.includes(entity.id)) return { text: 'Move into this wind field to control it' }
+    if (state.paused) return { text: 'Paused · wind input released' }
+    if (state.controlledWindId !== entity.id) return { text: 'Choose this wind field to control it' }
+    if (state.needsFreshInputIds?.includes(entity.id)) return { text: 'Ready here · use a control again to start this wind' }
+    if (!mechanism || mechanism.inputValue == null || !Number.isFinite(mechanism.inputValue) || !Number.isFinite(mechanism.windStrength)) return { text: 'Missing or invalid input · use a control to start this wind' }
+    return windFeedback(entity, mechanism.windStrength)
+  }
   if (moving) {
     if (!state.eligibleMovingIds?.includes(entity.id)) return { text: 'Move into this platform’s moving Marked shore' }
     if (mechanism?.blocked) return { text: 'Blocked · move clear of the responding object' }
@@ -64,7 +77,7 @@ export function sensorFeedback(entity: LevelEntity, state: DesktopState): Sensor
   if (mechanism && !mechanism.enabled) return { text: 'Disabled by a linked signal' }
   // Continuous active flags mean input/response, rather than completion.
   if (mechanism?.inputValue != null && (entity.kind === 'railPlatform' || entity.kind === 'pressureLift')) return { text: `Track position · ${Math.round(fraction(mechanism.progress) * 100)}%` }
-  if (mechanism && entity.kind === 'windField' && mechanism.inputValue != null) return { text: mechanism.windStrength === 0 ? 'Receiving neutral input · wind strength 0%' : `Receiving input · wind strength ${Math.round(mechanism.windStrength * 100)}%` }
+  if (mechanism && entity.kind === 'windField' && mechanism.inputValue != null) return windFeedback(entity, mechanism.windStrength)
   if (['stabilityBridge', 'foldingBridge', 'prismBridge', 'compassBridge'].includes(entity.kind)) {
     if (mechanism?.materialized) return { text: 'Activated' }
     if (entity.kind === 'prismBridge' && mechanism?.locked) return { text: `Calibrated · unfolding ${Math.round(fraction(mechanism.foldProgress) * 100)}%` }
@@ -76,6 +89,13 @@ export function sensorFeedback(entity: LevelEntity, state: DesktopState): Sensor
   if (entity.kind === 'resonanceSwitch') return { text: mechanism && mechanism.progress < 1 ? 'Cooling down · wait before the next pulse' : 'Ready for one motion pulse' }
   if (!mechanism || mechanism.inputValue == null) return { text: 'Ready here · use the controls to start input' }
   return progressFeedback(entity, mechanism)
+}
+
+export function windDirection(entity: LevelEntity, strength: number): 'left' | 'right' | 'up' | 'down' {
+  return entity.parameters.axis === 'vertical' ? strength < 0 ? 'down' : 'up' : strength < 0 ? 'left' : 'right'
+}
+function windFeedback(entity: LevelEntity, strength: number): SensorFeedback {
+  return { text: strength === 0 ? 'Receiving neutral input · wind strength 0%' : `Wind ${windDirection(entity, strength)} · intensity ${Math.round(fraction(Math.abs(strength)) * 100)}%` }
 }
 
 function progressFeedback(entity: LevelEntity, mechanism: MechanismState): SensorFeedback {

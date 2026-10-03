@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import type { ComponentProps } from 'react'
 import { afterEach, expect, it, vi } from 'vitest'
 import { COMPONENTS, COMPONENT_KINDS, componentDefaults } from '@journalocracy/contracts'
@@ -88,5 +88,38 @@ it.each(COMPONENT_KINDS)('uses the canonical SVG in both inspector entries for %
   expect(selectedIcon?.getAttribute('data-material-icon')).toBe(expected)
   expect(sceneIcon?.getAttribute('data-material-icon')).toBe(expected)
   expect(view.container.querySelector('.entity-list button')?.textContent).toContain(`${definition.label}2,3`)
+  view.unmount()
+})
+
+
+it('filters wind sources by version and axis and upgrades only the selected legacy wind', () => {
+  const model = new EditorModel(blankSheet()), id = model.place('windField', { x: 4, y: 4 })
+  const resize: ComponentProps<typeof Inspector>['resize'] = {
+    originX: '0', originY: '0', width: '32', height: '18', margin: '2', space: '1', boundaryEditing: false, revision: 0, preview: null, error: '',
+    onWidth: vi.fn(), onHeight: vi.fn(), onPreview: vi.fn(), onCancel: vi.fn(), onApply: vi.fn(), onFocus: vi.fn(),
+    onOriginX: vi.fn(), onOriginY: vi.fn(), onMargin: vi.fn(), onSpace: vi.fn(), onFit: vi.fn(), onAddSpace: vi.fn(), onBoundary: vi.fn(),
+  }
+  const inspector = () => <Inspector snapshot={model.getSnapshot()} model={model} run={action => { action() }} placingShore={false} onPlaceShore={() => {}} resize={resize} onHelp={() => {}} onFocusTitle={() => {}} />
+  const view = render(inspector())
+  const options = () => within(screen.getByRole('combobox', { name: 'Processed channel' })).getAllByRole('option').map(item => item.textContent)
+  expect(options()).toEqual(['Left/right tilt', 'Relative sound level'])
+  expect(screen.queryByRole('button', { name: 'Place Marked shore on map' })).not.toBeInTheDocument()
+  expect(screen.queryByRole('spinbutton', { name: 'Area width' })).not.toBeInTheDocument()
+  expect(screen.getByText(/The entire wind field accepts input/)).toBeInTheDocument()
+  model.parameters(id, { axis: 'vertical' }); view.rerender(inspector())
+  expect(options()).toEqual(['Forward/back tilt', 'Relative sound level'])
+  const before = model.getSnapshot().document
+  model.replace({ ...before, entities: before.entities.map(item => item.id === id ? { ...item, definitionVersion: 1, activation: { x: 2, y: 10, width: 3, height: 2 } } : item) })
+  model.select([id]); view.rerender(inspector())
+  expect(options()).toEqual(['Forward/back tilt', 'Relative sound level'])
+  expect(screen.getByRole('button', { name: 'Place Marked shore on map' })).toBeInTheDocument()
+  expect(screen.getByRole('spinbutton', { name: 'Area width' })).toHaveValue(3)
+  fireEvent.click(screen.getByRole('button', { name: 'Upgrade wind controls' }))
+  view.rerender(inspector())
+  expect(model.getSnapshot().undoLabel).toBe('Upgrade wind controls')
+  expect(screen.queryByRole('button', { name: 'Place Marked shore on map' })).not.toBeInTheDocument()
+  model.undo(); view.rerender(inspector())
+  expect(screen.getByRole('button', { name: 'Upgrade wind controls' })).toBeInTheDocument()
+  expect(screen.getByRole('spinbutton', { name: 'Area width' })).toHaveValue(3)
   view.unmount()
 })

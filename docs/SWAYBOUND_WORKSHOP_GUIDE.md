@@ -120,6 +120,14 @@ Select a component and drag its central four-arrow handle to move it together wi
 
 **Tilt rail**, **Pressure island**, **Sway ferry** and **Tilt elevator** use an automatic moving **Marked shore**: board width, board cell plus four cells above (five total). It follows the board, and jumping inside it keeps control. Near the map top only the visible portion is drawn. These components have no manual Shore fields. Opening or importing an old editable draft adds one undoable upgrade; fixed Saved Versions and published maps keep their original rules until copied into an editable draft.
 
+**Folded wind** now places definition version 2. Its whole rectangular field is the control area, with `activation: null`; the inspector has no separate Shore fields. Move, drag its width/height edges, or copy it and the area stays identical. Horizontal wind uses **Tilt left/right** (`tiltX`), vertical wind uses **Tilt forward/back** (`tiltY`). Changing Direction also changes a tilt binding in one Undo step. Optional `audioLevel` stays bound when changing Direction: sustained sound pushes right horizontally or up vertically.
+
+An old version-1 wind retains its fixed Marked shore and `tiltY`/sound binding. Select it and choose **Upgrade wind controls** to preserve its position, size, maximum force and connections while changing its input area. Undo restores the old field. Opening a draft does not automatically upgrade winds; immutable Saved Versions and published snapshots keep their bytes and hashes.
+
+Enter the full field and adjust the current wind while walking or jumping. Neutral gives zero force. Direction and strength feedback distinguish valid zero, unavailable/stale input and a disabled `enabled` connection. Leaving, pausing, dying or changing windows releases input; reentry needs newly collected values. Wind assists jumping without supplying a floor or changing gravity or collision. Overlapping controls prioritize the actual ridden board, the still-eligible current owner, an explicit selection, moving mechanisms, winds, then ordinary stations. Select another eligible wind to release the old owner before operating the new one. **Inspect mechanism** still requires a safe static ground support.
+
+On Mobile, an explicitly selected Cave or Alpine world action keeps control while its traversal conditions hold, including inside an overlapping wind. Automatically shown world hints yield to an available grounded station. Physical platform riding takes priority throughout.
+
 Other sensor components retain compatible processed channels and manually placed **Marked shore** activation rectangles. Gold areas are visible with the **Marked shores** layer toggle. Select a sensor, choose **Place Marked shore on map**, and click the new top-left tile. The mechanism stays in place; Escape cancels and Undo restores the area. Numeric position and size remain available.
 
 Fixed shores default to **3 × 2 tiles**. **Use standard 3 × 2 size** explicitly resizes a custom area while preserving its bottom edge. Place a fixed area's bottom edge on accessible solid ground. Legacy version 1 ferry/elevator areas remain attached to the deck and do not use this reset. Moving components onto terrain or outside the map is rejected. Column/Row relocates the complete route; editing Point 1 relocates the board start while retaining later track coordinates.
@@ -177,7 +185,8 @@ angle on the compass dial; hold a tilt direction with the pointer, Enter or
 Space, releasing to return to neutral. Precise values remain available.
 
 Every responding object is listed, including objects sharing the same source
-or channel. Each shows its authored location, Marked shore, required action and
+or channel. Version-2 wind controls address only the current eligible wind;
+choose its target before adjusting the source. Each shows its authored location, Marked shore, required action and
 runtime feedback. Stand inside a stationary gold Marked shore on solid ground,
 or enter a moving platform's gold area. Jumping within that moving area keeps
 control. Leaving and returning requires a new control operation for that board;

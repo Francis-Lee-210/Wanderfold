@@ -40,8 +40,13 @@ export interface LevelEntity extends GridRect {
 export function isMovingMarkedShore(entity: Pick<LevelEntity, 'kind' | 'definitionVersion'>): boolean {
   return entity.definitionVersion === 2 && ['railPlatform', 'pressureLift', 'ferryPlatform', 'tiltElevator'].includes(entity.kind);
 }
+/** Version 2 wind owns the exact field rectangle; no separate authored shore. */
+export function isWindFieldControl(entity: Pick<LevelEntity, 'kind' | 'definitionVersion'>): boolean {
+  return entity.kind === 'windField' && entity.definitionVersion === 2;
+}
 /** Grid coordinates, including fractional current positions during playback. */
-export function markedShoreBounds(entity: Pick<LevelEntity, 'kind' | 'definitionVersion' | 'x' | 'y' | 'width' | 'activation'>, position: GridPoint = entity): GridRect | null {
+export function markedShoreBounds(entity: Pick<LevelEntity, 'kind' | 'definitionVersion' | 'x' | 'y' | 'width' | 'height' | 'activation'>, position: GridPoint = entity): GridRect | null {
+  if (isWindFieldControl(entity)) return { x: entity.x, y: entity.y, width: entity.width, height: entity.height };
   if (isMovingMarkedShore(entity)) return { x: position.x, y: position.y - 4, width: entity.width, height: 5 };
   if (!entity.activation) return null;
   return entity.kind === 'ferryPlatform' || entity.kind === 'tiltElevator'
@@ -219,10 +224,13 @@ function validateWithLimits(value: unknown, mode: ValidationMode, officialAssetP
     let travellingArea: GridRect | undefined;
     if (definition.sources.length) {
       const channel = typeof entity.binding === 'string' ? channelMap.get(entity.binding) : undefined;
-      if (!channel || !definition.sources.includes(channel.source)) issue(`${path}.binding`, 'BINDING', 'Expected a compatible declared channel');
+      const compatibleSource = entity.kind === 'windField'
+        ? channel?.source === 'audioLevel' || channel?.source === (entity.definitionVersion === 2 && record(entity.parameters) && entity.parameters.axis === 'horizontal' ? 'tiltX' : 'tiltY')
+        : channel !== undefined && definition.sources.includes(channel.source);
+      if (!channel || !compatibleSource) issue(`${path}.binding`, 'BINDING', 'Expected a compatible declared channel');
       else usedChannels.add(channel.id);
-      if (isMovingMarkedShore(entity as unknown as LevelEntity)) {
-        if (entity.activation !== null) issue(`${path}.activation`, 'ACTIVATION', 'Moving Marked shores are automatic and require null activation');
+      if (isMovingMarkedShore(entity as unknown as LevelEntity) || isWindFieldControl(entity as unknown as LevelEntity)) {
+        if (entity.activation !== null) issue(`${path}.activation`, 'ACTIVATION', 'Version 2 control regions are automatic and require null activation');
       } else if (!record(entity.activation)) issue(`${path}.activation`, 'ACTIVATION', 'Sensor components require an explicit activation area');
       else {
         exact(entity.activation, ['x', 'y', 'width', 'height'], `${path}.activation`);

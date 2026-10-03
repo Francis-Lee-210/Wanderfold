@@ -342,8 +342,8 @@
       "outputs": {}
     },
     "windField": {
-      "version": 1,
-      "supportedVersions": [1],
+      "version": 2,
+      "supportedVersions": [1,2],
       "label": "Folded wind",
       "category": "mechanism",
       "visualId": "component.windField",
@@ -352,7 +352,7 @@
       "occupancy": "region",
       "terrain": "any",
       "track": "none",
-      "sources": ["tiltY","audioLevel"],
+      "sources": ["tiltX","tiltY","audioLevel"],
       "parameters": {
         "force": {
           "type": "integer",

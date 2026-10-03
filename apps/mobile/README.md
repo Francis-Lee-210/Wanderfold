@@ -71,6 +71,15 @@ same explicit start, while actual backgrounding cancels it. Ferry moorings and
 elevator neutral departure still apply. Version-1 reentry keeps its automatic
 capture behavior.
 
+New **Folded wind** fields use definition version 2 with `activation: null` and
+control throughout their full rectangle, including during jumps. Horizontal
+fields use left/right `tiltX`, vertical fields forward/back `tiltY`; optional
+sustained sound drives right/up. Wind is acceleration and does not carry the
+traveller. Only the current eligible owner receives native samples. Leaving,
+pause, death, focus loss or backgrounding clears capture; returning starts fresh
+capture with normal permission/calibration prompts. Version-1 winds keep their
+fixed region and original input; editor upgrades are explicit and undoable.
+
 A short rising pair confirms a successful mechanism activation or ferry/elevator arrival. Partial input and a held successful state do not repeat it; a source and its linked gate opening on the same tick share one confirmation. Microphone feedback waits for capture to finish, and pause, retry or leaving the game cancels pending sounds. Sound-effect and volume preferences still apply. See [audio assets and trigger rules](../../art/audio/README.md).
 
 **Enter workshop playtest** is available in normal and debug builds: scan the workshop QR, enter the local editor PIN or paste its Swaybound link, review the verified snapshot, and play it. Opening a temporary playtest link through the operating system also prefills this page; links received during play or capture wait until returning Home. See [system-link behaviour and limits](../../docs/SWAYBOUND_SYSTEM_LINKS.md). Scanning has explicit camera startup and a PIN fallback; see [QR operation and image-fixture verification](../../docs/SWAYBOUND_MOBILE_QR.md). Completions are persisted before transmission, correlated with the exact snapshot, and retried after network failure or app restart. See [mobile playtest operation and recovery](../../docs/SWAYBOUND_MOBILE_PLAYTESTS.md) and [Android local emulator setup](../../docs/SWAYBOUND_ANDROID_LOCAL.md). Official progress is saved independently on this device.

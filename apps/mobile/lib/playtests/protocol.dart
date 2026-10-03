@@ -182,6 +182,7 @@ void validateLocalPlaytestRuntime(
 }) {
   final supported = localPlaytestComponentsByPack[level.assetPackId];
   const versionTwo = {
+    ComponentKind.windField,
     ComponentKind.spikeUp,
     ComponentKind.spikeDown,
     ComponentKind.spikeLeft,

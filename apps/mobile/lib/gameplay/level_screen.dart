@@ -631,6 +631,17 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
                 _eligibleSensorTarget,
                 _sensorInput.signalState,
                 _sensorInput.busy,
+                target != null &&
+                        _game.simulation.mechanisms!
+                            .view(target.$1)
+                            .entity
+                            .fieldWindControl
+                    ? (_game.simulation.mechanisms!
+                                  .view(target.$1)
+                                  .windStrength *
+                              100)
+                          .round()
+                    : null,
                 target != null && GameplaySensorInput.isMicrophone(target.$2)
                     ? microphoneGameplayStatus(
                         _game.simulation.mechanisms!.view(target.$1),
@@ -780,7 +791,8 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
     final simulation = _game.simulation;
     final world = simulation.mechanisms;
     if (world == null) return null;
-    final nearby = simulation.nearbyStations;
+    final nearby = simulation.nearbyStations.toList()
+      ..sort((a, b) => _compareControlDistance(world.view(a), world.view(b)));
     if (nearby.contains(_selectedMechanismId)) {
       final selected = world.view(_selectedMechanismId!);
       if (!_crossingReady(selected)) return selected;
@@ -794,18 +806,22 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
       (v) =>
           v.entity.binding != null && !liveWorldKinds.contains(v.entity.kind),
     );
-    final player = simulation.player;
-    double distance(MechanismView view) {
-      final x = (view.activationBounds?.left ?? view.x) - player.x;
-      final y = (view.activationBounds?.top ?? view.y) - player.y;
-      return x * x + y * y;
-    }
-
     MechanismView? nearest;
     for (final view in candidates) {
-      if (nearest == null || distance(view) < distance(nearest)) nearest = view;
+      if (nearest == null || _compareControlDistance(view, nearest) < 0) {
+        nearest = view;
+      }
     }
     return nearest;
+  }
+
+  int _compareControlDistance(MechanismView a, MechanismView b) {
+    final player = _game.simulation.player;
+    double distance(MechanismView view) =>
+        (view.x - player.x) * (view.x - player.x) +
+        (view.y - player.y) * (view.y - player.y);
+    final order = distance(a).compareTo(distance(b));
+    return order != 0 ? order : a.entity.id.compareTo(b.entity.id);
   }
 
   /// Keep the selected owner during a jump inside its moving Marked shore.
@@ -816,25 +832,36 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
     if (world == null) return null;
     final ride = simulation.riddenMovingMechanism;
     if (ride != null) return ride;
-    final eligible = simulation.eligibleMovingIds;
-    for (final id in [_sensorInput.targetId, _selectedMechanismId]) {
-      if (id != null && eligible.contains(id)) return world.view(id);
-    }
-    if (eligible.isNotEmpty) {
-      final player = simulation.player;
-      final candidates = eligible.map(world.view).toList();
-      double distance(MechanismView view) =>
-          (view.x - player.x) * (view.x - player.x) +
-          (view.y - player.y) * (view.y - player.y);
-      candidates.sort((a, b) {
-        final order = distance(a).compareTo(distance(b));
-        return order != 0 ? order : a.entity.id.compareTo(b.entity.id);
-      });
-      return candidates.first;
-    }
+    final moving = simulation.eligibleMovingIds;
+    final winds = simulation.eligibleWindIds;
     final worldActions = eligibleWorldMechanisms(simulation);
-    for (final view in worldActions) {
-      if (view.entity.id == _selectedMechanismId) return view;
+    final eligible = {
+      ...moving,
+      ...winds,
+      ...simulation.nearbyStations,
+      for (final view in worldActions) view.entity.id,
+    };
+    for (final id in [
+      _sensorInput.targetId ?? _sensorBinding?.$1,
+      _selectedMechanismId,
+    ]) {
+      if (id != null && eligible.contains(id)) {
+        final view = world.view(id);
+        // An automatic world prompt may appear during the initial fall. Keep
+        // grounded station priority unless the player explicitly chose it.
+        if (!_crossingReady(view) &&
+            (!liveWorldKinds.contains(view.entity.kind) ||
+                id == _selectedMechanismId)) {
+          return view;
+        }
+      }
+    }
+    for (final group in [moving, winds]) {
+      if (group.isNotEmpty) {
+        final candidates = group.map(world.view).toList()
+          ..sort(_compareControlDistance);
+        return candidates.first;
+      }
     }
     final station = _stationView;
     if (station != null &&
@@ -889,6 +916,7 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
                 _crossingReady(target) ||
                 (!simulation.nearbyStations.contains(target.entity.id) &&
                     !simulation.eligibleMovingIds.contains(target.entity.id) &&
+                    !simulation.eligibleWindIds.contains(target.entity.id) &&
                     !eligibleWorldMechanisms(simulation)
                         .any((view) => view.entity.id == target.entity.id))))) {
       return null;
@@ -907,6 +935,7 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
       for (final id in {
         ..._game.simulation.nearbyStations,
         ..._game.simulation.eligibleMovingIds,
+        ..._game.simulation.eligibleWindIds,
       })
         if (_liveSensorMechanism(world.view(id)) &&
             !_crossingReady(world.view(id)))
@@ -1028,6 +1057,9 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
       _pendingMovingUseId = null;
     }
     final releasedId = _sensorBinding?.$1 ?? _sensorInput.targetId;
+    if (releasedId != null) {
+      _game.simulation.mechanisms?.releaseWind(releasedId);
+    }
     if (!preserveMovingIntent &&
         releasedId != null &&
         (widget.documentV2?.entities.any(
@@ -1630,7 +1662,9 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
         freshOperation: true,
       );
     } else if (!eligible) {
-      text = view.entity.movingMarkedShore
+      text = view.entity.fieldWindControl
+          ? 'Move into the wind field'
+          : view.entity.movingMarkedShore
           ? 'Move into the gold area above the platform'
           : transport
           ? view.entity.kind == ComponentKind.ferryPlatform
@@ -1667,6 +1701,9 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
             _startLiveSensor(view.entity.id, source, requestAccess: true);
       } else if (_sensorInput.busy) {
         text = 'Starting $name…';
+      } else if (view.entity.fieldWindControl &&
+          state == SensorSignalState.ready) {
+        text = lesson.status(view, running: true);
       } else if (microphone) {
         text = microphoneGameplayStatus(
           view,

@@ -34,17 +34,22 @@ export interface DesktopState {
   mechanisms: MechanismState[]
   nearbyStations: string[]
   riddenTransport: RiddenTransport | null
+  riddenMovingId?: string | null
   controlledTransport?: RiddenTransport | null
   eligibleMovingIds?: string[]
+  eligibleWindIds?: string[]
+  controlledWindId?: string | null
   needsFreshInputIds?: string[]
   station: null | { id: string; source: ChannelSource; tick: number; canConfirm: boolean; ready: boolean }
   inputs: { source: ChannelSource; enabled: boolean; value: number }[]
+  hasEnabledInputs?: boolean
 }
 export type DesktopCommand =
   | { type: 'state' | 'restart' | 'confirm' | 'cancel' | 'dispose' }
   | { type: 'pause'; paused: boolean }
   | { type: 'station'; id: string }
-  | { type: 'input'; source: ChannelSource; enabled?: boolean; value?: number; pulse?: boolean; fresh?: boolean }
+  | { type: 'input'; source: ChannelSource; enabled?: boolean; value?: number; pulse?: boolean; fresh?: boolean; targetId?: string }
+  | { type: 'selectWind'; id: string | null }
   | { type: 'transport'; id: string; value: number | null; fresh?: boolean }
   | { type: 'advance'; steps: number; movement: MovementIntent; climbIntent?: number }
 

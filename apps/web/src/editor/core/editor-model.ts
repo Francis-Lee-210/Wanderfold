@@ -1,4 +1,4 @@
-import { LEVEL_THEMES, CHANNELS, COMPONENTS, V2_LIMITS, canonicalJson, componentDefaults, createLevelV2, parseLevelV2, validateLevelV2, isMovingMarkedShore } from '@journalocracy/contracts'
+import { LEVEL_THEMES, CHANNELS, COMPONENTS, V2_LIMITS, canonicalJson, componentDefaults, createLevelV2, parseLevelV2, validateLevelV2, isMovingMarkedShore, isWindFieldControl } from '@journalocracy/contracts'
 import type { LevelThemeId, ChannelSource, ComponentKind, DecorationKind, GridPoint, GridRect, LevelChannel, LevelDocumentV2, LevelEntity, ParameterValue, SignalLink, TerrainKind, ValidationIssue } from '@journalocracy/contracts'
 import { contains, gridLine, rectangleCells } from './grid'
 import { analyzeResize, resizedDocument, type ResizeAnalysis, type ResizeTarget } from './resize-analysis'
@@ -265,7 +265,7 @@ export class EditorModel {
     const entity: Mutable<LevelEntity> = { id, kind, definitionVersion: definition.version, ...point, ...dimensions, rotation: 0,
       parameters: componentDefaults(kind), binding: source ? this.channel(draft, source, channelId) : null,
       activation: source ? { x: areaX, y: areaY, ...FIXED_MARKED_SHORE } : null, track: [] }
-    if (isMovingMarkedShore(entity)) entity.activation = null
+    if (isMovingMarkedShore(entity) || isWindFieldControl(entity)) entity.activation = null
     if (kind === 'compassBridge') {
       // The first sampling area belongs on a bank at deck height, not in the
       // empty disc footprint. Authors may move it in the ordinary inspector.
@@ -412,16 +412,35 @@ export class EditorModel {
       }
     })
   }
+  /** Upgrade only the selected Working Draft wind; immutable maps stay intact. */
+  upgradeWindControls(id: string) {
+    return this.commit('Upgrade wind controls', draft => {
+      const entity = draft.entities.find(item => item.id === id)
+      if (!entity || entity.kind !== 'windField' || entity.definitionVersion !== 1) return
+      entity.definitionVersion = 2; entity.activation = null
+      const source = draft.channels.find(channel => channel.id === entity.binding)?.source
+      if (source === 'tiltX' || source === 'tiltY') this.rebind(draft, entity, entity.parameters.axis === 'vertical' ? 'tiltY' : 'tiltX')
+    }, [id])
+  }
   parameters(id: string, parameters: Readonly<Record<string, ParameterValue>>) {
-    return this.commit('Edit component properties', draft => { const entity = draft.entities.find(entity => entity.id === id); if (entity) Object.assign(entity.parameters, parameters) })
+    return this.commit('Edit component properties', draft => {
+      const entity = draft.entities.find(entity => entity.id === id)
+      if (!entity) return
+      Object.assign(entity.parameters, parameters)
+      const source = draft.channels.find(channel => channel.id === entity.binding)?.source
+      if (isWindFieldControl(entity) && parameters.axis !== undefined && (source === 'tiltX' || source === 'tiltY')) this.rebind(draft, entity, entity.parameters.axis === 'vertical' ? 'tiltY' : 'tiltX')
+    })
+  }
+  private rebind(draft: Draft, entity: Mutable<LevelEntity>, source: ChannelSource) {
+    const previous = entity.binding
+    entity.binding = this.channel(draft, source)
+    draft.channels = draft.channels.filter(channel => channel.id !== previous || draft.entities.some(entity => entity.binding === channel.id))
   }
   bind(id: string, source: ChannelSource) {
     return this.commit('Change sensor source', draft => {
       const entity = draft.entities.find(entity => entity.id === id)
       if (!entity) return
-      const previous = entity.binding
-      entity.binding = this.channel(draft, source)
-      draft.channels = draft.channels.filter(channel => channel.id !== previous || draft.entities.some(entity => entity.binding === channel.id))
+      this.rebind(draft, entity, source)
     })
   }
   remove(ids: readonly string[]) {

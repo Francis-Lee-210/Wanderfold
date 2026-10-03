@@ -87,6 +87,35 @@ centre again, and depart for the next floor. Track direction is monotonic but
 may be authored in either order; positive tilt X always moves right and positive
 tilt Y always moves up. Collision sweeps check both deck and carried traveller.
 
+## Full-field Folded wind, 2026-10-03
+
+New Folded wind uses definition version 2. Its full rectangle is the input area,
+including during jumps. It has no separate authored activation region and does
+not belong to the platform ride/carry rules. Horizontal `tiltX` means left/right;
+vertical `tiltY` means forward/up and back/down. Sustained `audioLevel` is optional
+and only drives right/up. A centred valid sample yields zero force. The hint and
+paper wind marks report direction and absolute strength, missing input or an
+`enabled` connection that disables the field.
+
+Native ownership and new Web wind operations address one eligible entity. The
+order is physically ridden platform, still-valid current owner, explicit eligible
+selection, existing moving mechanism, wind, then ordinary station; distances and
+entity IDs break ties. A deliberate switch releases the old owner first. Leaving
+the field, pause, death, focus loss and backgrounding close capture and clear
+values. Reentry starts a new available capture with the existing permission and
+calibration prompts, independently of the platforms' **Use platform** gate.
+Grounded station diagnosis still requires hazard-free static support.
+
+Native Cave and Alpine world actions keep their existing traversal conditions.
+An explicitly selected eligible world action retains ownership inside an
+overlapping wind. An automatic world prompt yields when a grounded station
+becomes available; it must not capture the initial fall and hide that station.
+A physically ridden platform still takes priority over both.
+
+Version-1 wind keeps its fixed activation and `tiltY`/sound interpretation,
+including existing diagnostic retention. Its explicit author upgrade is undoable;
+Saved Versions and published snapshots are never migrated automatically.
+
 ## Player experience
 
 The [2026-09-14 mobile-flow evidence](evidence/2026-09-14-mobile-native-flow/README.md) records the unified hint, native routing, lifecycle regressions and remaining physical checks.

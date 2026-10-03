@@ -261,6 +261,21 @@ from hold/calibration completion; bridges report availability after actual
 materialization. Per-source Stop and Stop all release input, including aboard
 tilt, without a later held-key release restarting it.
 
+New **Folded wind** uses definition version 2 and the full field as its input
+area. **Sensor controls** selects an eligible wind and sends input addressed to
+that entity, so same-source objects cannot respond to that operation. Horizontal
+fields show left/right tilt, vertical fields forward/back tilt, and audio fields
+sustained sound. Walking and jumping retain eligible control; leaving, pause,
+death and blur clear the owned value. The bridge exposes `eligibleWindIds`,
+`controlledWindId` and `selectWind` (`id` or null); targeted input adds `targetId`.
+Other control entry points keep their existing semantics. Source-aware direction
+and percentage distinguish neutral, missing input and disabled links.
+
+The editor creates `activation: null`, derives the area from width/height, and
+changes axis plus a tilt binding in one undoable operation. Sound binding stays.
+Legacy winds retain version 1 until the author individually chooses **Upgrade
+wind controls**; immutable versions and hashes are preserved.
+
 The collapsed **Advanced tools → Inspect mechanism** opens an optional isolated
 preview with cancellation and **Keep result & play**. Other responders are
 explicitly outside that preview. Contextual Help cancels unconfirmed inspection,
