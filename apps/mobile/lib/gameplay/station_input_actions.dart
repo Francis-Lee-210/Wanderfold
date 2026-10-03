@@ -26,7 +26,6 @@ class StationInputActions extends StatelessWidget {
     for (final family in familiesFor([source])) {
       final capability = controller.sensor?.capabilities[family];
       if ((family == SensorFamily.microphone ||
-              family == SensorFamily.camera ||
               family == SensorFamily.location) &&
           capability?.support == SensorSupport.available &&
           capability?.permission == SensorPermission.required) {

@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/levels/component_catalogue.dart';
 import 'package:journalocracy_mobile/levels/level_document_v2.dart';
+import 'package:journalocracy_mobile/levels/level_document_v1.dart';
 import 'package:journalocracy_mobile/levels/level_json.dart';
 
 Map<String, dynamic> largeMap(int width, int height) {
@@ -57,6 +58,42 @@ Map<String, dynamic> longRails() {
 }
 
 void main() {
+  test(
+    'round-door trusted limits are independent of the public cell budget',
+    () {
+      for (final height in [36, 48]) {
+        final source = largeMap(512, height)
+          ..['assetPackId'] = 'round-door-gouache-v1';
+        expect(LevelDocumentV2.officialRoundDoorRegion(source).height, height);
+        expect(
+          () => LevelDocumentV2.parse(source),
+          throwsA(isA<LevelFormatException>()),
+        );
+        expect(
+          () => LevelDocumentV2.officialGlowwormRegion(source),
+          throwsA(isA<LevelFormatException>()),
+        );
+        if (height == 36) {
+          expect(
+            utf8.encode(jsonEncode(source)).length,
+            lessThan(ComponentCatalogue.standard.limit('bytes')),
+          );
+          expect(validateLevelV2(source).single.code, 'DIMENSIONS');
+        }
+        source['dimensions'] = {'width': 513, 'height': height, 'tileSize': 32};
+        expect(
+          () => LevelDocumentV2.officialRoundDoorRegion(source),
+          throwsA(
+            isA<LevelFormatException>().having(
+              (error) => error.issues.single.message,
+              'bounded dimensions',
+              contains('512 × 48'),
+            ),
+          ),
+        );
+      }
+    },
+  );
   for (final (width, height) in [
     (512, 32),
     (1024, 16),

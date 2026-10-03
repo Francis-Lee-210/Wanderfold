@@ -1,0 +1,13 @@
+Use case: precise-object-edit / identity-preserve.
+Create C01-A v4 by combining the two supplied versions exactly as the user requested.
+
+INPUT ROLES:
+Image 1 = C01-A v2, the BASE IMAGE and authoritative reference for every face, hairstyle, expression, pose, outfit, illustration and layout element.
+Image 2 = C01-A v3, FOOTWEAR REFERENCE ONLY. Do not use its altered face or hairstyle.
+
+Change ONLY the shoes in Image 1 to match Image 2's narrower, more elongated high-top upper, lower slim toe/vamp and refined silhouette. Transfer that footwear consistently to all three full-body views, the idle/walk/jump miniatures and any visible shoes in the bottom-right traveller inset. Preserve Image 2's warm cream / deep teal / rust-orange shoe colour blocking and unbranded side panels. No Swoosh, Jumpman, Wings, N or other shoe branding. Keep foot positions, shoe ground contacts, pose, perspective and proportions.
+
+CRITICAL: Retain Image 1 (v2)'s original faces and hairstyles EXACTLY, including the main front and profile faces, the three expression portraits on the left, visible faces in the small action poses and the bottom-right traveller illustration. Do not soften their jaw, change eyes or brows, reduce the hair fringe, or blend with Image 2's face. The user explicitly chose v2's face over v3's.
+Everything else stays as Image 1: hood silhouette, jacket, hoodie, trousers, backpack, hands, body shape, backgrounds, lettering, illustration positions, ink texture, lighting and colours. Preserve the original 1536x1024 landscape composition. Do not redesign or add panels.
+Only text change: replace the small "CANDIDATE v2" label with "CANDIDATE v4".
+Output one finished combined character sheet, not a collage or side-by-side comparison.

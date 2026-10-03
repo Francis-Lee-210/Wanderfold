@@ -1,3 +1,5 @@
+import { renderRoundDoorRuntime } from './round-door-renderer'
+import { paintFlameVents } from './flame-renderer'
 import { paintAlpineFallback } from './alpine-fallback'
 import { renderAlpineRuntime } from './alpine-renderer'
 import { renderGouacheRuntime } from './gouache-renderer'
@@ -48,13 +50,6 @@ function mix(a: string, b: string, amount: number) {
     return Math.round(from + (parseInt(b.slice(offset, offset + 2), 16) - from) * clamp(amount))
   })
   return `rgb(${rgb.join(',')})`
-}
-
-function hueColour(value: number) {
-  const h = clamp(value, 0, 1000) / 1000 * 6
-  const chroma = .85 * .5; const secondary = chroma * (1 - Math.abs(h % 2 - 1)); const base = .85 - chroma
-  const rgb = h < 1 || h === 6 ? [chroma, secondary, 0] : h < 2 ? [secondary, chroma, 0] : h < 3 ? [0, chroma, secondary] : h < 4 ? [0, secondary, chroma] : h < 5 ? [secondary, 0, chroma] : [chroma, 0, secondary]
-  return `rgb(${rgb.map(part => Math.round((part + base) * 255)).join(',')})`
 }
 
 /** Presentation counterpart of mobile regionConstellation; no random state. */
@@ -166,19 +161,6 @@ function device(ctx: CanvasRenderingContext2D, entity: LevelEntity, view: Mechan
         ctx.fillStyle = mix(PAPER.mist, accent, .2 + .8 * p); ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 1; ctx.stroke(); ctx.restore()
       }
       circle(ctx, 0, 0, 4, view.active ? PAPER.light : PAPER.paper); ctx.restore()
-      break
-    }
-    case 'colourLens':
-    case 'shadowGate': {
-      const colour = kind === 'colourLens' ? hueColour(parameter(entity, 'target')) : PAPER.ink
-      const sampled = kind === 'colourLens' && view.inputValue != null ? hueColour(view.inputValue) : colour
-      circle(ctx, 0, 0, 17, PAPER.paper, ink)
-      for (let i = 0; i < 6; i++) {
-        ctx.save(); ctx.rotate(i * Math.PI / 3 + p * .5); ctx.globalAlpha *= kind === 'shadowGate' ? .65 : .8
-        polygon([[0, -15], [13, -8], [3 + (1 - p) * 5, 1], [0, -3 - p * 6]], colour); ctx.restore()
-      }
-      const radius = kind === 'shadowGate' ? view.inputValue == null ? 8 - p * 6 : 2 + clamp(view.inputValue, 0, 1000) / 1000 * 8 : 3 + p * 5
-      circle(ctx, 0, 0, radius, kind === 'shadowGate' ? PAPER.paper : sampled); ring(p, 21)
       break
     }
     case 'quietCrystal': {
@@ -329,6 +311,7 @@ function cameraFrame(document: LevelDocumentV2, state: DesktopState): Bounds {
  */
 export function renderDesktopPlaytest(ctx: CanvasRenderingContext2D, size: { width: number; height: number }, document: LevelDocumentV2, state: DesktopState): void {
   if (size.width <= 0 || size.height <= 0) return
+  if (document.assetPackId === 'round-door-gouache-v1') { renderRoundDoorRuntime(ctx,size,document,state,(e,m,v)=>mechanism(ctx,e,m,v)); return }
   if (document.assetPackId === 'alpine-gouache-v1') { renderAlpineRuntime(ctx, size, document, state, (e,m,visible) => {
     if(e.kind.startsWith('spike')) drawPaperSpike(ctx,e.kind,e.x*32,e.y*32,document.terrain[e.y*document.dimensions.width+e.x]==='solid',spikeHasSolidBacking(document.terrain,document.dimensions.width,e.x,e.y,e.kind),e.definitionVersion===2)
     else mechanism(ctx,e,m,visible)
@@ -401,5 +384,6 @@ export function renderDesktopPlaytest(ctx: CanvasRenderingContext2D, size: { wid
   ctx.save(); ctx.translate(player.x, player.y + 14)
   if (leftFacing) ctx.scale(-1, 1)
   drawPaperSprite(ctx, `traveller-${pose}-${frame}`, -16, -38, 40, 40); ctx.restore()
+  paintFlameVents(ctx,state)
   ctx.restore()
 }

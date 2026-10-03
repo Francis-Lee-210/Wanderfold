@@ -1,0 +1,671 @@
+[
+  {
+    "label": "router-install",
+    "command": [
+      "npm",
+      "ci"
+    ],
+    "checkout": "<router-checkout>",
+    "exit": 0,
+    "seconds": 6.2,
+    "log": "<verification-temp>/validation/router-install.log"
+  },
+  {
+    "label": "router-install-scripts",
+    "command": [
+      "npm",
+      "install-scripts",
+      "ls"
+    ],
+    "checkout": "<router-checkout>",
+    "exit": 0,
+    "seconds": 0.4,
+    "log": "<verification-temp>/validation/router-install-scripts.log"
+  },
+  {
+    "label": "router-audit",
+    "command": [
+      "npm",
+      "audit",
+      "--json",
+      "--audit-level=high"
+    ],
+    "checkout": "<router-checkout>",
+    "exit": 0,
+    "seconds": 0.4,
+    "log": "<verification-temp>/validation/router-audit.log"
+  },
+  {
+    "label": "router-audit-production",
+    "command": [
+      "npm",
+      "audit",
+      "--json",
+      "--audit-level=high",
+      "--omit=dev"
+    ],
+    "checkout": "<router-checkout>",
+    "exit": 0,
+    "seconds": 0.4,
+    "log": "<verification-temp>/validation/router-audit-production.log"
+  },
+  {
+    "label": "router-flutter-packages",
+    "command": [
+      "bash",
+      "scripts/flutter-tool.sh",
+      "pub",
+      "get",
+      "--offline",
+      "--enforce-lockfile"
+    ],
+    "checkout": "<router-checkout>",
+    "exit": 0,
+    "seconds": 1.2,
+    "log": "<verification-temp>/validation/router-flutter-packages.log"
+  },
+  {
+    "label": "router-check",
+    "command": [
+      "npm",
+      "run",
+      "check"
+    ],
+    "checkout": "<router-checkout>",
+    "exit": 0,
+    "seconds": 47.4,
+    "log": "<verification-temp>/validation/router-check.log"
+  },
+  {
+    "label": "router-ci-policy",
+    "command": [
+      "node",
+      "--test",
+      ".github/scripts/ci-scope.test.mjs"
+    ],
+    "checkout": "<router-checkout>",
+    "exit": 0,
+    "seconds": 0.9,
+    "log": "<verification-temp>/validation/router-ci-policy.log"
+  },
+  {
+    "label": "security-install",
+    "command": [
+      "npm",
+      "ci"
+    ],
+    "checkout": "<security-checkout>",
+    "exit": 0,
+    "seconds": 6.0,
+    "log": "<verification-temp>/validation/security-install.log"
+  },
+  {
+    "label": "security-install-scripts",
+    "command": [
+      "npm",
+      "install-scripts",
+      "ls"
+    ],
+    "checkout": "<security-checkout>",
+    "exit": 0,
+    "seconds": 0.6,
+    "log": "<verification-temp>/validation/security-install-scripts.log"
+  },
+  {
+    "label": "security-audit",
+    "command": [
+      "npm",
+      "audit",
+      "--json",
+      "--audit-level=high"
+    ],
+    "checkout": "<security-checkout>",
+    "exit": 0,
+    "seconds": 0.4,
+    "log": "<verification-temp>/validation/security-audit.log"
+  },
+  {
+    "label": "security-audit-production",
+    "command": [
+      "npm",
+      "audit",
+      "--json",
+      "--audit-level=high",
+      "--omit=dev"
+    ],
+    "checkout": "<security-checkout>",
+    "exit": 0,
+    "seconds": 0.4,
+    "log": "<verification-temp>/validation/security-audit-production.log"
+  },
+  {
+    "label": "security-flutter-packages",
+    "command": [
+      "bash",
+      "scripts/flutter-tool.sh",
+      "pub",
+      "get",
+      "--offline",
+      "--enforce-lockfile"
+    ],
+    "checkout": "<security-checkout>",
+    "exit": 0,
+    "seconds": 1.2,
+    "log": "<verification-temp>/validation/security-flutter-packages.log"
+  },
+  {
+    "label": "security-check",
+    "command": [
+      "npm",
+      "run",
+      "check"
+    ],
+    "checkout": "<security-checkout>",
+    "exit": 0,
+    "seconds": 60.9,
+    "log": "<verification-temp>/validation/security-check.log"
+  },
+  {
+    "label": "security-ci-policy",
+    "command": [
+      "node",
+      "--test",
+      ".github/scripts/ci-scope.test.mjs"
+    ],
+    "checkout": "<security-checkout>",
+    "exit": 0,
+    "seconds": 1.1,
+    "log": "<verification-temp>/validation/security-ci-policy.log"
+  },
+  {
+    "label": "pg-init",
+    "command": [
+      "/opt/homebrew/opt/postgresql@16/bin/initdb",
+      "-D",
+      "<verification-temp>/pg-data",
+      "-U",
+      "sync_test",
+      "--auth-local=trust",
+      "--auth-host=scram-sha-256",
+      "--pwfile=<verification-temp>/pg-password"
+    ],
+    "checkout": "<router-checkout>",
+    "exit": 0,
+    "seconds": 0.5,
+    "log": "<verification-temp>/validation/pg-init.log"
+  },
+  {
+    "label": "pg-start",
+    "command": [
+      "/opt/homebrew/opt/postgresql@16/bin/pg_ctl",
+      "-D",
+      "<verification-temp>/pg-data",
+      "-l",
+      "<verification-temp>/postgres.log",
+      "-o",
+      "-h 127.0.0.1 -p 55440 -k <verification-temp>/pg-socket",
+      "-w",
+      "start"
+    ],
+    "checkout": "<router-checkout>",
+    "exit": 0,
+    "seconds": 0.1,
+    "log": "<verification-temp>/validation/pg-start.log"
+  },
+  {
+    "label": "pg-create-test-db",
+    "command": [
+      "/opt/homebrew/opt/postgresql@16/bin/createdb",
+      "-h",
+      "127.0.0.1",
+      "-p",
+      "55440",
+      "-U",
+      "sync_test",
+      "swaybound_test"
+    ],
+    "checkout": "<router-checkout>",
+    "exit": 0,
+    "seconds": 0.2,
+    "log": "<verification-temp>/validation/pg-create-test-db.log"
+  },
+  {
+    "label": "router-db-migrate",
+    "command": [
+      "npm",
+      "run",
+      "db:migrate:test",
+      "--workspace",
+      "@journalocracy/api"
+    ],
+    "checkout": "<router-checkout>",
+    "exit": 0,
+    "seconds": 1.3,
+    "log": "<verification-temp>/validation/router-db-migrate.log"
+  },
+  {
+    "label": "router-integration",
+    "command": [
+      "npm",
+      "run",
+      "test:integration",
+      "--workspace",
+      "@journalocracy/api"
+    ],
+    "checkout": "<router-checkout>",
+    "exit": 0,
+    "seconds": 14.7,
+    "log": "<verification-temp>/validation/router-integration.log"
+  },
+  {
+    "label": "security-db-migrate",
+    "command": [
+      "npm",
+      "run",
+      "db:migrate:test",
+      "--workspace",
+      "@journalocracy/api"
+    ],
+    "checkout": "<security-checkout>",
+    "exit": 0,
+    "seconds": 1.0,
+    "log": "<verification-temp>/validation/security-db-migrate.log"
+  },
+  {
+    "label": "security-integration",
+    "command": [
+      "npm",
+      "run",
+      "test:integration",
+      "--workspace",
+      "@journalocracy/api"
+    ],
+    "checkout": "<security-checkout>",
+    "exit": 0,
+    "seconds": 13.8,
+    "log": "<verification-temp>/validation/security-integration.log"
+  },
+  {
+    "label": "router-browser-identity",
+    "command": [
+      "node",
+      "apps/web/scripts/identity-browser-check.mjs"
+    ],
+    "checkout": "<router-checkout>",
+    "exit": 0,
+    "seconds": 13.3,
+    "log": "<verification-temp>/validation/router-browser-identity.log"
+  },
+  {
+    "label": "router-browser-account-authoring",
+    "command": [
+      "node",
+      "apps/web/scripts/account-authoring-browser-check.mjs"
+    ],
+    "checkout": "<router-checkout>",
+    "exit": 0,
+    "seconds": 5.5,
+    "log": "<verification-temp>/validation/router-browser-account-authoring.log"
+  },
+  {
+    "label": "router-browser-saved-versions",
+    "command": [
+      "node",
+      "apps/web/scripts/saved-versions-browser-check.mjs"
+    ],
+    "checkout": "<router-checkout>",
+    "exit": 0,
+    "seconds": 11.3,
+    "log": "<verification-temp>/validation/router-browser-saved-versions.log"
+  },
+  {
+    "label": "router-browser-publication",
+    "command": [
+      "node",
+      "apps/web/scripts/issue50-browser-journey.mjs"
+    ],
+    "checkout": "<router-checkout>",
+    "exit": 0,
+    "seconds": 7.8,
+    "log": "<verification-temp>/validation/router-browser-publication.log"
+  },
+  {
+    "label": "router-browser-authorization",
+    "command": [
+      "node",
+      "apps/web/scripts/authorization-browser-check.mjs"
+    ],
+    "checkout": "<router-checkout>",
+    "exit": 0,
+    "seconds": 3.3,
+    "log": "<verification-temp>/validation/router-browser-authorization.log"
+  },
+  {
+    "label": "router-browser-project-navigation",
+    "command": [
+      "node",
+      "apps/web/scripts/project-navigation-browser-check.mjs"
+    ],
+    "checkout": "<router-checkout>",
+    "exit": 0,
+    "seconds": 5.8,
+    "log": "<verification-temp>/validation/router-browser-project-navigation.log"
+  },
+  {
+    "label": "router-browser-routing",
+    "command": [
+      "node",
+      "apps/web/scripts/router-browser-check.mjs"
+    ],
+    "checkout": "<router-checkout>",
+    "exit": 0,
+    "seconds": 7.8,
+    "log": "<verification-temp>/validation/router-browser-routing.log"
+  },
+  {
+    "label": "router-browser-password",
+    "command": [
+      "node",
+      "apps/web/scripts/password-browser-check.mjs"
+    ],
+    "checkout": "<router-checkout>",
+    "exit": 0,
+    "seconds": 3.1,
+    "log": "<verification-temp>/validation/router-browser-password.log"
+  },
+  {
+    "label": "router-browser-responsive",
+    "command": [
+      "node",
+      "apps/web/scripts/responsive-browser-check.mjs"
+    ],
+    "checkout": "<router-checkout>",
+    "exit": 0,
+    "seconds": 7.3,
+    "log": "<verification-temp>/validation/router-browser-responsive.log"
+  },
+  {
+    "label": "router-browser-learn",
+    "command": [
+      "node",
+      "apps/web/scripts/learn-browser-check.mjs"
+    ],
+    "checkout": "<router-checkout>",
+    "exit": 0,
+    "seconds": 8.1,
+    "log": "<verification-temp>/validation/router-browser-learn.log"
+  },
+  {
+    "label": "security-browser-saved-versions",
+    "command": [
+      "node",
+      "apps/web/scripts/saved-versions-browser-check.mjs"
+    ],
+    "checkout": "<security-checkout>",
+    "exit": 1,
+    "seconds": 21.8,
+    "log": "<verification-temp>/validation/security-browser-saved-versions.log"
+  },
+  {
+    "label": "pg-stop",
+    "command": [
+      "/opt/homebrew/opt/postgresql@16/bin/pg_ctl",
+      "-D",
+      "<verification-temp>/pg-data",
+      "-m",
+      "fast",
+      "-w",
+      "stop"
+    ],
+    "checkout": "<router-checkout>",
+    "exit": 0,
+    "seconds": 0.1,
+    "log": "<verification-temp>/validation/pg-stop.log"
+  },
+  {
+    "label": "pg-init",
+    "command": [
+      "/opt/homebrew/opt/postgresql@16/bin/initdb",
+      "-D",
+      "<verification-temp>/pg-diagnostic",
+      "-U",
+      "sync_test",
+      "--auth-local=trust",
+      "--auth-host=scram-sha-256",
+      "--pwfile=<verification-temp>/pg-password"
+    ],
+    "checkout": "<router-checkout>",
+    "exit": 0,
+    "seconds": 0.5,
+    "log": "<verification-temp>/diagnostic/pg-init.log"
+  },
+  {
+    "label": "pg-start",
+    "command": [
+      "/opt/homebrew/opt/postgresql@16/bin/pg_ctl",
+      "-D",
+      "<verification-temp>/pg-diagnostic",
+      "-l",
+      "<verification-temp>/postgres-diagnostic.log",
+      "-o",
+      "-h 127.0.0.1 -p 55440 -k <verification-temp>/pg-socket",
+      "-w",
+      "start"
+    ],
+    "checkout": "<router-checkout>",
+    "exit": 0,
+    "seconds": 0.1,
+    "log": "<verification-temp>/diagnostic/pg-start.log"
+  },
+  {
+    "label": "pg-create-test-db",
+    "command": [
+      "/opt/homebrew/opt/postgresql@16/bin/createdb",
+      "-h",
+      "127.0.0.1",
+      "-p",
+      "55440",
+      "-U",
+      "sync_test",
+      "swaybound_test"
+    ],
+    "checkout": "<router-checkout>",
+    "exit": 0,
+    "seconds": 0.1,
+    "log": "<verification-temp>/diagnostic/pg-create-test-db.log"
+  },
+  {
+    "label": "security-db-migrate",
+    "command": [
+      "npm",
+      "run",
+      "db:migrate:test",
+      "--workspace",
+      "@journalocracy/api"
+    ],
+    "checkout": "<security-checkout>",
+    "exit": 0,
+    "seconds": 1.0,
+    "log": "<verification-temp>/diagnostic/security-db-migrate.log"
+  },
+  {
+    "label": "security-browser-saved-versions",
+    "command": [
+      "node",
+      "<verification-temp>/saved-versions-diagnostic.mjs"
+    ],
+    "checkout": "<security-checkout>",
+    "exit": 0,
+    "seconds": 9.8,
+    "log": "<verification-temp>/diagnostic/security-browser-saved-versions.log"
+  },
+  {
+    "label": "security-browser-publication",
+    "command": [
+      "node",
+      "apps/web/scripts/issue50-browser-journey.mjs"
+    ],
+    "checkout": "<security-checkout>",
+    "exit": 0,
+    "seconds": 7.6,
+    "log": "<verification-temp>/diagnostic/security-browser-publication.log"
+  },
+  {
+    "label": "pg-stop",
+    "command": [
+      "/opt/homebrew/opt/postgresql@16/bin/pg_ctl",
+      "-D",
+      "<verification-temp>/pg-diagnostic",
+      "-m",
+      "fast",
+      "-w",
+      "stop"
+    ],
+    "checkout": "<router-checkout>",
+    "exit": 0,
+    "seconds": 0.2,
+    "log": "<verification-temp>/diagnostic/pg-stop.log"
+  },
+  {
+    "label": "pg-init",
+    "command": [
+      "/opt/homebrew/opt/postgresql@16/bin/initdb",
+      "-D",
+      "<verification-temp>/pg-rerun",
+      "-U",
+      "sync_test",
+      "--auth-local=trust",
+      "--auth-host=scram-sha-256",
+      "--pwfile=<verification-temp>/pg-password"
+    ],
+    "checkout": "<router-checkout>",
+    "exit": 0,
+    "seconds": 0.6,
+    "log": "<verification-temp>/security-browser-rerun/pg-init.log"
+  },
+  {
+    "label": "pg-start",
+    "command": [
+      "/opt/homebrew/opt/postgresql@16/bin/pg_ctl",
+      "-D",
+      "<verification-temp>/pg-rerun",
+      "-l",
+      "<verification-temp>/postgres-rerun.log",
+      "-o",
+      "-h 127.0.0.1 -p 55440 -k <verification-temp>/pg-socket",
+      "-w",
+      "start"
+    ],
+    "checkout": "<router-checkout>",
+    "exit": 0,
+    "seconds": 0.1,
+    "log": "<verification-temp>/security-browser-rerun/pg-start.log"
+  },
+  {
+    "label": "pg-create-test-db",
+    "command": [
+      "/opt/homebrew/opt/postgresql@16/bin/createdb",
+      "-h",
+      "127.0.0.1",
+      "-p",
+      "55440",
+      "-U",
+      "sync_test",
+      "swaybound_test"
+    ],
+    "checkout": "<router-checkout>",
+    "exit": 0,
+    "seconds": 0.1,
+    "log": "<verification-temp>/security-browser-rerun/pg-create-test-db.log"
+  },
+  {
+    "label": "security-db-migrate",
+    "command": [
+      "npm",
+      "run",
+      "db:migrate:test",
+      "--workspace",
+      "@journalocracy/api"
+    ],
+    "checkout": "<security-checkout>",
+    "exit": 0,
+    "seconds": 1.2,
+    "log": "<verification-temp>/security-browser-rerun/security-db-migrate.log"
+  },
+  {
+    "label": "security-browser-saved-versions",
+    "command": [
+      "node",
+      "apps/web/scripts/saved-versions-browser-check.mjs"
+    ],
+    "checkout": "<security-checkout>",
+    "exit": 0,
+    "seconds": 10.2,
+    "log": "<verification-temp>/security-browser-rerun/security-browser-saved-versions.log"
+  },
+  {
+    "label": "security-browser-publication",
+    "command": [
+      "node",
+      "apps/web/scripts/issue50-browser-journey.mjs"
+    ],
+    "checkout": "<security-checkout>",
+    "exit": 0,
+    "seconds": 7.7,
+    "log": "<verification-temp>/security-browser-rerun/security-browser-publication.log"
+  },
+  {
+    "label": "pg-stop",
+    "command": [
+      "/opt/homebrew/opt/postgresql@16/bin/pg_ctl",
+      "-D",
+      "<verification-temp>/pg-rerun",
+      "-m",
+      "fast",
+      "-w",
+      "stop"
+    ],
+    "checkout": "<router-checkout>",
+    "exit": 0,
+    "seconds": 0.2,
+    "log": "<verification-temp>/security-browser-rerun/pg-stop.log"
+  },
+  {
+    "label": "clean-install",
+    "command": [
+      "npm",
+      "ci"
+    ],
+    "checkout": "<clean-router-snapshot>",
+    "exit": 0,
+    "seconds": 7.2,
+    "log": "<verification-temp>/validation/clean-install.log"
+  },
+  {
+    "label": "clean-flutter-packages",
+    "command": [
+      "bash",
+      "scripts/flutter-tool.sh",
+      "pub",
+      "get",
+      "--offline",
+      "--enforce-lockfile"
+    ],
+    "checkout": "<clean-router-snapshot>",
+    "exit": 0,
+    "seconds": 1.3,
+    "log": "<verification-temp>/validation/clean-flutter-packages.log"
+  },
+  {
+    "label": "clean-build",
+    "command": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "checkout": "<clean-router-snapshot>",
+    "exit": 0,
+    "seconds": 15.4,
+    "log": "<verification-temp>/validation/clean-build.log"
+  }
+]

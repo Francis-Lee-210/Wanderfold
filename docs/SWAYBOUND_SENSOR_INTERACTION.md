@@ -5,7 +5,7 @@
 The [second review](SWAYBOUND_MECHANISM_REVIEW_ROUND_TWO.html) records the user's
 19 item-by-item responses and eight phone-action storyboards. The user then
 authorized implementation and local commits for M01, M02, M04, M05, M07 and M08.
-The other proposed art changes, including sound/camera storyboards, remain
+The other proposed art changes, including sound storyboards, remain
 undecided. The live-input routing described below is a subsequent approved change.
 
 The official campaign now uses a folding ferry, a tilt elevator and a reflective
@@ -83,39 +83,30 @@ cord, while a bridge can make the route itself respond without another door.
 
 The phone uses one short yellow instruction at the upper right for every level.
 Standing on an eligible mark or boarding a carrier starts already authorized
-input, except colour lenses: **Start aiming** explicitly opens their camera.
-First access is requested through that action for colour, or the same hint for
-other sources; calibration and
+input. First access is requested through the same hint; calibration and
 unavailable/denied input appear there too. There is no **Equivalent controls**,
 **Touch controls**, or **Open… controls** route in ordinary mobile play. Those
 adapters remain available to authors in the Web editor, and the retained station
 transaction is documented separately for diagnostic and replay work.
 
 `GameplaySensorInput` owns the selected mechanism's native input across motion,
-heading, microphone, camera, proximity, ambient light, pressure and region sources.
+heading, microphone, proximity, ambient light, pressure and region sources.
 It addresses samples to that object rather than broadcasting to another mechanism
 using the same channel. Leaving the mark/deck, pause, focus loss, death, retry or a
 permanent latch releases capture. Re-entering an unfinished mark in active play
-starts available input again, except colour aiming, which requires a fresh tap.
+starts available input again.
 Timed stability bridges and proximity wards retain
 their authored lifetimes; becoming active does not make them permanent latches.
 
 Microphone actions calibrate two seconds of quiet background before counting
 sound. Game music and effects stop before acquisition and stay disabled until
-the capture owner fully closes. Camera colour uses the rear camera's central
-image area; shade needs a lit reference before a dark image can count. Camera
-and microphone results apply directly in the running world. Missing or unreliable
-input cannot count as silence, darkness, a completed hold or a substitute value.
+the capture owner fully closes. Results apply directly in the running world.
+Missing or unreliable input cannot count as silence or a completed hold.
 
-Colour aiming displays a 72-pixel circular live preview to the left of the hint.
-It uses the same rear-camera session that supplies colour samples, with no second
-capture or saved photos/video. A white box marks the central half-frame used by
-colour extraction; the preview retains camera orientation and aspect ratio.
-**Stop aiming** releases capture, as do a permanent colour latch, leaving the mark,
-changing mechanisms, pause, route exit or backgrounding. Permission alerts may
-finish the user's current explicit start; returning from an actual background
-requires Continue and a new Start aiming tap. See the
-[colour-camera evidence](evidence/2026-09-27-colour-camera-preview/README.md).
+Camera colour and brightness gameplay, its live preview and capture pipeline
+were removed on 2026-10-02. Earlier colour-camera evidence is historical only.
+The separate workshop QR scanner retains its camera permission, capture,
+orientation handling and decoding; see [QR operation](SWAYBOUND_MOBILE_QR.md).
 
 Pressure uses real environmental readings against the map's fixed ballast;
 stepping off the mark stops the island. It does not track small hand-height
@@ -162,7 +153,7 @@ the equivalent dial in nine-degree steps with wraparound. The Web held-input pan
 | Rotation / compass beacon | A pointer moves toward its target; compass directions use a circular dial, labelled bearing and dwell ring |
 | Resonance / rhythm | A striker responds to a pulse; separate teeth record the required beats |
 | Sound / quiet / pitch | Bellows inflate, crystal grows, or flower opens as the matching sound is sustained |
-| Colour / shadow / ambient light | Lens and shutter show the observed input; petal/iris completion is visible |
+| Ambient light | Petal completion shows observed lux input; camera mechanisms are retired |
 | Proximity | Uncovering produces a visible protective ward with remaining duration |
 | Pressure / region | Real pressure moves the island while the player stays on its mark; a coarse region seed forms the star chart |
 

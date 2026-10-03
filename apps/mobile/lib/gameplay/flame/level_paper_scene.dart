@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import '../alpine/alpine_fallback.dart';
+import '../world/flame_painter.dart';
 
 import 'dart:ui';
 
@@ -29,7 +30,11 @@ class LevelPaperScene extends Component {
     this.documentV2,
     this.mechanismPreview,
     this.controlTargetId,
-  });
+    PaperAtlas? atlas,
+    this.backdropPainter,
+    this.deviceBasePainter,
+    this.paintDecorations = true,
+  }) : atlas = atlas ?? PaperAtlas();
   final List<TerrainKind> terrain;
   final int columns;
   final LevelDocumentV2? documentV2;
@@ -38,7 +43,10 @@ class LevelPaperScene extends Component {
   final Rect Function() visibleBounds;
   final List<String> hazardDirections;
   final LevelSimulation simulation;
-  final atlas = PaperAtlas();
+  final PaperAtlas atlas;
+  final void Function(Canvas, Rect)? backdropPainter;
+  final void Function(Canvas, MechanismView, Rect)? deviceBasePainter;
+  final bool paintDecorations;
   late final PaperDecorations? _decorations = documentV2 == null
       ? null
       : PaperDecorations(documentV2!);
@@ -101,24 +109,29 @@ class LevelPaperScene extends Component {
   void render(Canvas canvas) {
     final viewport = visibleBounds();
     final visible = viewport.inflate(64);
-    canvas.drawRect(visible, Paint()..color = const Color(0xffac9dc5));
-    final mapHeight = terrain.length ~/ columns * 32.0;
-    for (
-      var i = (visible.left / 512).floor();
-      i <= (visible.right / 512).floor();
-      i++
-    ) {
-      atlas.draw(
-        canvas,
-        'backdrop',
-        Rect.fromLTWH(i * 512.0, mapHeight - 256, 512, 256),
-      );
+    if (backdropPainter case final paint?) {
+      paint(canvas, viewport);
+    } else {
+      canvas.drawRect(visible, Paint()..color = const Color(0xffac9dc5));
+      final mapHeight = terrain.length ~/ columns * 32.0;
+      for (
+        var i = (visible.left / 512).floor();
+        i <= (visible.right / 512).floor();
+        i++
+      ) {
+        atlas.draw(
+          canvas,
+          'backdrop',
+          Rect.fromLTWH(i * 512.0, mapHeight - 256, 512, 256),
+        );
+      }
     }
-    _decorations?.paint(canvas, 'back', visible, atlas);
+    if (paintDecorations) _decorations?.paint(canvas, 'back', visible, atlas);
     paintPaperTerrain(canvas, atlas, terrain, columns, visible);
     // Foreground paper never hides the traveller, hazards or active devices.
-    _decorations?.paint(canvas, 'front', visible, atlas);
+    if (paintDecorations) _decorations?.paint(canvas, 'front', visible, atlas);
     paintAlpineFallback(canvas, simulation);
+    paintFlameFallback(canvas, simulation);
     if (documentV2 != null) {
       paintPaperMechanisms(
         canvas,
@@ -127,6 +140,7 @@ class LevelPaperScene extends Component {
         atlas,
         beamVisibleBounds: viewport,
         activeTargetId: controlTargetId?.call(),
+        deviceBasePainter: deviceBasePainter,
         nearbyTargetIds: {
           ...simulation.nearbyStations,
           if (simulation.riddenTransport case final transport?)

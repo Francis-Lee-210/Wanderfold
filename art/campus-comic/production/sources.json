@@ -1,0 +1,693 @@
+{
+  "schemaVersion": 1,
+  "hiwaReference": {
+    "url": "https://www.thermosash.co.nz/project-gallery/education/university-of-auckland-recreation-and-wellness-centre-hiwa/",
+    "imageUrl": "https://www.thermosash.co.nz/media/tyxdj2nd/uoa-rwc-310-05.jpg",
+    "role": "Exterior massing only; not bundled in game"
+  },
+  "sources": [
+    {
+      "id": "student-locomotion-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-f6c4e4d2-db27-4890-95a1-880eed4fe303.png",
+      "master": "masters/student-locomotion-v1.png",
+      "prompt": "prompts/student-locomotion-v1.txt",
+      "references": [
+        "art/campus-comic/p1/images/c01-a-v4.png",
+        "art/campus-comic/p1/images/k03-v1.png"
+      ],
+      "status": "integration-review",
+      "transparent": true,
+      "sha256": "ffea4f07e69477d673c4e4e3accc17794ca09c74369238413b6b40ba92cffd01",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2121210,
+      "promptSha256": "727950ff2bf4fc272bf123317016f91d4c0969feec9287efcd0cb0b925e40ccb",
+      "referenceHashes": {
+        "art/campus-comic/p1/images/c01-a-v4.png": "1ecfd81137bf9b8621dfd418423456fa604c62e7431004449a6b1d605a84e130",
+        "art/campus-comic/p1/images/k03-v1.png": "bd64b9a7e58f9f84269b952a9eb0a76ffc527a5548c267f6b8f0d0c0ac9a5db8"
+      },
+      "promptVerbatim": "Production artwork for Swaybound's approved original UoA campus comic game. Match the supplied approved reference: confident variable ink outlines, angular cel-shaded warm/cool colour planes, selective Ben-Day halftones, controlled cyan/magenta print edges. Contemporary American urban comic inspired by Across the Spider-Verse, not watercolor, not glossy 3D. No brand logos or superhero motifs.\nGenerate a PRODUCTION SPRITE SHEET on a truly transparent alpha background, 4 equally sized columns by 2 equally sized rows, landscape 1536x1024. Exactly EIGHT isolated whole-body sprites, one centred inside each 384x512 cell, never touching cell boundaries; 35px clear padding. No grid lines, labels, ground, backdrops, text or shadows cast on a surface.\nInput 1 is authoritative C01-A v4 character identity and clothes. Input 2 supplies the desired subtle dark violet/cyan halftone edge shadow: integrate only a narrow fine stippled fringe immediately around the silhouette, no opaque square or large halo.\nKeep EXACT original v4 face, short dark hair under cream hood, teal jacket, rust backpack, charcoal trousers, narrow cream/deep-teal/rust high-top trainers WITHOUT logos. Adult student proportions. All eight are strictly SIDE PROFILE facing RIGHT, same body scale and same head size. Backpack remains behind their body, straps consistent, feet fully visible. Each upright body from hood to sole about 400 source pixels high.\nCell order left-to-right then next row:\n1 calm standing idle, slight natural forward attention, both feet grounded.\n2 run cycle contact A: right leg long forward, left leg back, opposite arms.\n3 run cycle passing A: supporting right leg under body, left knee coming forward.\n4 run cycle contact B: left leg long forward, right leg back, opposite arms.\n5 run cycle passing B: supporting left leg under body, right knee coming forward.\n6 rising jump: hips lift, knees comfortably bent, arms balance forward, whole body side profile.\n7 falling: legs reaching down for landing, arms out slightly for balance, whole body side profile.\n8 landing: moderate knee bend and lowered hips, grounded feet, backpack weight settling.\nAlign grounded soles of cells 1-5 and 8 to roughly 470px within each cell. Jump/fall soles also inside safe cell margins. Real anatomical motion, distinct poses, no duplicate pasted poses, no flipping one pose to fake stride, no merged limbs or cropped hood. Do not draw any reference sheet captions, architecture or portrait insets.\n\n",
+      "promptVerbatimSha256": "3e60aceb58d2f6021d6e8661fbb3b275e1a342be323badcef0f01582ca1dd92b"
+    },
+    {
+      "id": "student-actions-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-e22dc9f8-1fb6-4af8-9019-73b69e32aa9c.png",
+      "master": "masters/student-actions-v1.png",
+      "prompt": "prompts/student-actions-v1.txt",
+      "references": [
+        "art/campus-comic/p1/images/c01-a-v4.png",
+        "art/campus-comic/p1/images/k03-v1.png"
+      ],
+      "status": "integration-review",
+      "transparent": true,
+      "sha256": "ad05edfb1db6c79281f8f432f32af68d121b1b38ddc614fb926e93925df1ab2d",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2254459,
+      "promptSha256": "8fa2cca4730aa615156a723341a1552b2c43037f2dba1cfa84f8dd3fbd37e966",
+      "referenceHashes": {
+        "art/campus-comic/p1/images/c01-a-v4.png": "1ecfd81137bf9b8621dfd418423456fa604c62e7431004449a6b1d605a84e130",
+        "art/campus-comic/p1/images/k03-v1.png": "bd64b9a7e58f9f84269b952a9eb0a76ffc527a5548c267f6b8f0d0c0ac9a5db8"
+      },
+      "promptVerbatim": "Production artwork for Swaybound's approved original UoA campus comic game. Match the supplied approved reference: confident variable ink outlines, angular cel-shaded warm/cool colour planes, selective Ben-Day halftones, controlled cyan/magenta print edges. Contemporary American urban comic inspired by Across the Spider-Verse, not watercolor, not glossy 3D. No brand logos or superhero motifs.\nGenerate a PRODUCTION SPRITE SHEET with genuinely transparent alpha background. EXACTLY 8 isolated full-body sprites in a regular 4-column 2-row grid, 1536x1024 landscape, each 384x512 cell with 35px clear padding, no visible grid. All sprites same scale (standing height about400px), whole feet/hood/hands visible. No text, surface, scenery or ground shadow.\nInput 1 C01-A v4 defines exact character face, hairstyle, cream hood, teal jacket, rust backpack, charcoal trousers and slim debranded cream/teal/rust high-tops. Input 2 defines narrow halftone edge vignette treatment: a subtle violet/cyan stipple immediately outside/along the outline. Do not copy any other scene content.\nAll poses face RIGHT in strict side view, no frontal hero pose. Cell order:\n1 steady standing idle with attentive slightly tired expression and relaxed hands.\n2 operating pose: one arm reaches forward at waist height to a nearby control, other balances; DO NOT draw the control itself.\n3 steady riding pose: feet apart on same plane, knees soft, arms balance subtly.\n4 boarding/disembarking step: one foot extends forward, trailing foot still planted, no boat or platform drawn.\n5 brief nonviolent setback pose: recoiling slightly with hands near torso, no injury.\n6 recovering pose: a small crouch then rising, face visible, not lying down.\n7 completion pose A: upright with one small relaxed fist raised near shoulder.\n8 completion pose B: same position with fist slightly higher and a modest relieved smile.\nPreserve natural anatomy, same size head and bag, deliberate separate arms/legs. Grounded soles at about470px within each cell; crouch/recovery body height may shorten without scaling the head. No logo, letters, extra objects, paper background, checkered background or ambient opaque halo.\n\n",
+      "promptVerbatimSha256": "d2451eb7cebbe980667b9e1b12a730274de263b2fe65e5e30f411503abc9988a"
+    },
+    {
+      "id": "courtyard-backdrop-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-15fec13b-6aca-4bbf-8429-b032c71d7203.png",
+      "master": "masters/courtyard-backdrop-v1.png",
+      "prompt": "prompts/courtyard-backdrop-v1.txt",
+      "references": [
+        "art/campus-comic/p1/images/k01-v2.png"
+      ],
+      "status": "superseded",
+      "transparent": false,
+      "sha256": "bf60625a365bd7443ba4b016695078374fb63f3c63b359c7cfaf72c58cb0d8fe",
+      "width": 1844,
+      "height": 853,
+      "bytes": 3214017,
+      "promptSha256": "73ba6d49062156cbfc6907e0f1f4515521345012ff0067212ee328cd518499aa",
+      "referenceHashes": {
+        "art/campus-comic/p1/images/k01-v2.png": "1de3509cd824a83d031d15d5e8b5faad86fcded60d508fdd8ec7c52dd3e9f9e8"
+      },
+      "promptVerbatim": "Production artwork for Swaybound's approved original UoA campus comic game. Match the supplied approved reference: confident variable ink outlines, angular cel-shaded warm/cool colour planes, selective Ben-Day halftones, controlled cyan/magenta print edges. Contemporary American urban comic inspired by Across the Spider-Verse, not watercolor, not glossy 3D. No brand logos or superhero motifs.\nCreate a wide LANDSCAPE ENVIRONMENT BACKGROUND PLATE, approximately 2.16:1. It is a single background layer for a side-scrolling game, not a complete game screenshot.\nUse the approved K01 courtyard image as the architecture/style reference. Show its recognizable modern UoA silver-white glazed building with vertical fins, glass circulation shaft, dark horizontal classroom block, triangular shade canopy, picnic lawn, trees and distant planted beds. Keep the bright clear sky and cream/teal/sunny foliage palette.\nREMOVE ALL foreground gameplay geometry: no cutaway concrete wall, no horizontal playable deck, no floating platforms, no pits, no spikes, no checkpoint lamps, no hero, no compass, no title or UI. Fill that former foreground portion with coherent distant courtyard lawn and low background architecture receding gently, never adding a distinct dark walkable edge. Picnic tables belong only to the middle distance and are grounded.\nBuildings belong across the middle 60% of the image, open sky in upper35%; lower20% remains low-contrast lawn/paving, suitable for being covered by separately rendered terrain. No clock tower in this courtyard. Architecture signage only \"UNIVERSITY OF AUCKLAND\", correctly spelled, optional small. Bold ink detail in buildings, but overall background contrasts softer than a future foreground player. No foreground framing foliage that could obscure gameplay. Full-bleed environment, no border or captions.\n\n",
+      "promptVerbatimSha256": "b5078f75af51aed02e0fa642cd64717fcfcdced258cdb9dcd2adcd136dc1a13c"
+    },
+    {
+      "id": "clocktower-backdrop-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-765e93aa-fa09-43bb-be25-6e73a827c13c.png",
+      "master": "masters/clocktower-backdrop-v1.png",
+      "prompt": "prompts/clocktower-backdrop-v1.txt",
+      "references": [
+        "art/campus-comic/p1/images/k03-v1.png"
+      ],
+      "status": "superseded",
+      "transparent": false,
+      "sha256": "f0720086df5676503f3d5944bd37ec6584b571571998139cc3923cfeaeaf8055",
+      "width": 1844,
+      "height": 853,
+      "bytes": 3189274,
+      "promptSha256": "69958d81de9202592bf159d7e000db7805d9da7e82bfaa897f57439e6cee957e",
+      "referenceHashes": {
+        "art/campus-comic/p1/images/k03-v1.png": "bd64b9a7e58f9f84269b952a9eb0a76ffc527a5548c267f6b8f0d0c0ac9a5db8"
+      },
+      "promptVerbatim": "Production artwork for Swaybound's approved original UoA campus comic game. Match the supplied approved reference: confident variable ink outlines, angular cel-shaded warm/cool colour planes, selective Ben-Day halftones, controlled cyan/magenta print edges. Contemporary American urban comic inspired by Across the Spider-Verse, not watercolor, not glossy 3D. No brand logos or superhero motifs.\nCreate a production BACKGROUND PLATE only, landscape 2.16:1. Repaint the approved ClockTower K03 scene as the distant environment, preserving the FULL white University of Auckland ClockTower, its slender carved vertical stonework, pointed crown, tall arched windows, entrance and rooflines. Never clip the tower tip. Keep calm pale teal sky, white limestone, honey foliage, grass courtyard. Softer ink contrast than a foreground player. Architecture belongs to middle distance. REMOVE the foreground cutaway terrain, all mechanical bridges, compass dials, player, UI, checkpoint and floating platforms. The lower20% becomes low-contrast lawn and distant garden paving, without a dark horizontal playable ledge. No words or labels. One complete landmark only, not a repeat texture.\n",
+      "promptVerbatimSha256": "69958d81de9202592bf159d7e000db7805d9da7e82bfaa897f57439e6cee957e"
+    },
+    {
+      "id": "city-backdrop-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-9113e361-5c11-4707-ac5b-1d3b653aa863.png",
+      "master": "masters/city-backdrop-v1.png",
+      "prompt": "prompts/city-backdrop-v1.txt",
+      "references": [
+        "art/campus-comic/p1/images/k05-v2.png"
+      ],
+      "status": "superseded",
+      "transparent": false,
+      "sha256": "f39cddc583af6d3f5a00dded4a48d4d8f3f0e89ab6d6bd7c52adff2df049ca82",
+      "width": 1844,
+      "height": 853,
+      "bytes": 2486726,
+      "promptSha256": "e742d4bd291f9398e875e52551a5ab7e318b8883cc2a53e2e1efe603a43b9715",
+      "referenceHashes": {
+        "art/campus-comic/p1/images/k05-v2.png": "aefa50e584d2ba3a816170d29aff8c244b2bd86d738f9f1c5eac2f48463fcb9a"
+      },
+      "promptVerbatim": "Production artwork for Swaybound's approved original UoA campus comic game. Match the supplied approved reference: confident variable ink outlines, angular cel-shaded warm/cool colour planes, selective Ben-Day halftones, controlled cyan/magenta print edges. Contemporary American urban comic inspired by Across the Spider-Verse, not watercolor, not glossy 3D. No brand logos or superhero motifs.\nProduction background plate, landscape approximately2.16:1, from approved K05 v2's Auckland skyline. Preserve full Sky Tower with the complete antenna, recognizable slender concrete shaft and circular observation bulge, generous sky above its tip, dusk apricot-to-violet sky, teal-purple city silhouettes with small warm windows. Buildings in middle distance with soft outlined shapes; painterly print halftones but NOT watercolor. REMOVE the player, all foreground walkable terrain, gaps, bridges, UI, signs, checkpoints, and mechanism structures. Lowerquarter is soft layered city silhouettes, no distinct horizontal surface. One skyline, no repeated towers. Fullbleed no labels/caption/frame.\n",
+      "promptVerbatimSha256": "e742d4bd291f9398e875e52551a5ab7e318b8883cc2a53e2e1efe603a43b9715"
+    },
+    {
+      "id": "harbour-backdrop-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-400d1477-ef96-40fe-871d-d1611f4f4328.png",
+      "master": "masters/harbour-backdrop-v1.png",
+      "prompt": "prompts/harbour-backdrop-v1.txt",
+      "references": [
+        "art/campus-comic/p1/images/k05-v2.png"
+      ],
+      "status": "superseded",
+      "transparent": false,
+      "sha256": "9c0866ae26f1289d1803850f2c5dea72c71555c0bfdb6197f3729049f1600389",
+      "width": 1844,
+      "height": 853,
+      "bytes": 2693804,
+      "promptSha256": "80ef650cf73a3af1349cf72826609f0d107ff79f5d40fa9078ab90b9fccda7ed",
+      "referenceHashes": {
+        "art/campus-comic/p1/images/k05-v2.png": "aefa50e584d2ba3a816170d29aff8c244b2bd86d738f9f1c5eac2f48463fcb9a"
+      },
+      "promptVerbatim": "Production artwork for Swaybound's approved original UoA campus comic game. Match the supplied approved reference: confident variable ink outlines, angular cel-shaded warm/cool colour planes, selective Ben-Day halftones, controlled cyan/magenta print edges. Contemporary American urban comic inspired by Across the Spider-Verse, not watercolor, not glossy 3D. No brand logos or superhero motifs.\nProduction side-scrolling background plate, wide landscape2.16:1. Auckland waterfront viewed from a campus student's afternoon walk: pale blue sky and long white clouds, darkteal low city and harbour silhouettes faraway, calm turquoise water and low distant marina piers, tiny white sailboats, cream dock buildings and redbrown coastal retaining walls in middle distance. Open clear spacious composition, warm honey daylight, limited magentacyan halftone shadow accents. No SkyTower required in this view. No close boats/platforms/foreground walkway/terrain/hazards/player/UI/text. Water lower45%, low contrast; horizon upperthird, ground will be supplied by runtime. Architecture distant enough not confused with playable surfaces. No frame. Referenceimage only defines comic rendering style.\n",
+      "promptVerbatimSha256": "80ef650cf73a3af1349cf72826609f0d107ff79f5d40fa9078ab90b9fccda7ed"
+    },
+    {
+      "id": "interiors-backdrops-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-4c3379c4-51e8-4f60-be15-4802a4036db9.png",
+      "master": "masters/interiors-backdrops-v1.png",
+      "prompt": "prompts/interiors-backdrops-v1.txt",
+      "references": [
+        "art/campus-comic/p1/images/k01-v2.png"
+      ],
+      "status": "superseded",
+      "transparent": false,
+      "sha256": "d0c58429cd72e813c6837fd906d94d27578dad941857185d1dc7867f80ddc233",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 3191590,
+      "promptSha256": "0c5deeb9f0ae2a9c48ae7b16527d741136bc61cf8bd1f3b2afaa554f26a76c8d",
+      "referenceHashes": {
+        "art/campus-comic/p1/images/k01-v2.png": "1de3509cd824a83d031d15d5e8b5faad86fcded60d508fdd8ec7c52dd3e9f9e8"
+      },
+      "promptVerbatim": "Production artwork for Swaybound's approved original UoA campus comic game. Match the supplied approved reference: confident variable ink outlines, angular cel-shaded warm/cool colour planes, selective Ben-Day halftones, controlled cyan/magenta print edges. Contemporary American urban comic inspired by Across the Spider-Verse, not watercolor, not glossy 3D. No brand logos or superhero motifs.\nCreate an ENVIRONMENT ATLAS: THREE wide horizontal panorama strips stacked vertically, 1536x1024 total. Each strip independent seamless edge-to-edge scene, with a narrow 12px empty cream gutter between strips. No captions, people, UI, icons or foreground gameplay platforms. One strip TOP(0..333px): UoA-inspired student sound workshop/rehearsal room, teal acoustic wall panels, small rust-orange padded panels, warm wood slats, a few grounded instrument cases and a bulletin board with NO legible text, warm daylight left. Strip MIDDLE(345..678px): tranquil university library gallery, cream shelves, dark teal books, large window overlooking a green courtyard, golden reading lamps and distant grounded tables, restrained honeygreen light. Strip BOTTOM(690..1024px): campus black-box student theatre, indigo stage curtains, darkviolet rafters and side lights, cream sculptural paper stage scenery in distant background, soft amber pools of light, comfortable mysterious atmosphere not horror. Every strip side-scrolling BACKGROUND only, architectural depth modest. Bottom20% of each strip stays subdued wall/floor with no hard dark ledge. No floating objects, no unsupported seats. Coherent approved comic style across three different rooms. Use the reference solely for visual vocabulary, not its building.\n",
+      "promptVerbatimSha256": "0c5deeb9f0ae2a9c48ae7b16527d741136bc61cf8bd1f3b2afaa554f26a76c8d"
+    },
+    {
+      "id": "campus-materials-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-f460ee1f-330b-4515-bd33-539431e511cb.png",
+      "master": "masters/campus-materials-v1.png",
+      "prompt": "prompts/campus-materials-v1.txt",
+      "references": [
+        "art/campus-comic/p1/images/k03-v1.png"
+      ],
+      "status": "integration-review",
+      "transparent": false,
+      "sha256": "3530012def701ea8c7860427c75362c32a59f5229a220368d3dbdab379f94163",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 3309310,
+      "promptSha256": "f58b1eada168c31ffe9f43b16a71cde0b985af4e19326551ca2295ab9651ecff",
+      "referenceHashes": {
+        "art/campus-comic/p1/images/k03-v1.png": "bd64b9a7e58f9f84269b952a9eb0a76ffc527a5548c267f6b8f0d0c0ac9a5db8"
+      },
+      "promptVerbatim": "Production artwork for Swaybound's approved original UoA campus comic game. Match the supplied approved reference: confident variable ink outlines, angular cel-shaded warm/cool colour planes, selective Ben-Day halftones, controlled cyan/magenta print edges. Contemporary American urban comic inspired by Across the Spider-Verse, not watercolor, not glossy 3D. No brand logos or superhero motifs.\nProduction game material texture ATLAS, 1536x1024 landscape, exact 3 columns x 2 rows of six edge-to-edge rectangular texture swatches, each512x512. No gaps or labels. Orthographic flat elevation, no perspective, no objects, no background scenes, no platforms. Top row left: cream grey campus poured concrete wall with sparse warm ink seams, restrained blue-violet shadow patches and fine halftone. Topmiddle: redbrown campus brick retaining wall with consistent horizontal courses, ink edges and small warm shadows. Topright: deepteal painted steel panel with small rivets, thin black ink seam and sparse cyan scuff marks. Bottomleft: square pale limestone pavement slabs, restrained grey seams and cream highlight. Bottommiddle: warm honey timber decking side elevation, slender parallel horizontal board grain, dark outlined joints. Bottomright: very dark indigo theatre structural panel, quiet purple halftone accents. All six fairly low frequency texture, readable when scaled to128worldpixels; no text or symbols, no diagonal hazard markings. Swatches entirely full bleed rects; do not create tile outlines across scene beyond natural seams.\n",
+      "promptVerbatimSha256": "f58b1eada168c31ffe9f43b16a71cde0b985af4e19326551ca2295ab9651ecff"
+    },
+    {
+      "id": "campus-props-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-5e900be5-4a31-4034-9f05-726b2a6a5c8e.png",
+      "master": "masters/campus-props-v1.png",
+      "prompt": "prompts/campus-props-v1.txt",
+      "references": [
+        "art/campus-comic/p1/images/k03-v1.png"
+      ],
+      "status": "integration-review",
+      "transparent": true,
+      "sha256": "9b2b7bb3621e4511921d30c9dbe0756957ef79f5c8ac3b9786626719a40644ad",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1944232,
+      "promptSha256": "15abc03fc3e84d6fc2fbdd918cca3d4eec364e2b584861176437cace8eb299df",
+      "referenceHashes": {
+        "art/campus-comic/p1/images/k03-v1.png": "bd64b9a7e58f9f84269b952a9eb0a76ffc527a5548c267f6b8f0d0c0ac9a5db8"
+      },
+      "promptVerbatim": "Production artwork for Swaybound's approved original UoA campus comic game. Match the supplied approved reference: confident variable ink outlines, angular cel-shaded warm/cool colour planes, selective Ben-Day halftones, controlled cyan/magenta print edges. Contemporary American urban comic inspired by Across the Spider-Verse, not watercolor, not glossy 3D. No brand logos or superhero motifs.\nTransparent production PROP ATLAS 1536x1024 with exactly eight isolated items in regular4column2row grid (384x512 each), all side elevation or front flatgameplane, generous40px transparent margin, no text/labels/background/floor/characters. Original campus industrial design: cream painted metal, deepteal housings, rust trim, sparse precise halftone ink. Each object complete, strong simple silhouette. Cellorder:\n1 unlit checkpoint: narrow darkteal campus pathlight pillar with cream square lamp and visible flat supporting foot, 330px tall.\n2 exact same checkpoint with amber warm lamp illuminated, no giant opaque glow.\n3 goal: open campus doorway framed by cream limestone piers and teal lintel, door open clear central passage, solid threshold but NO enclosing back wall, 400px tall.\n4 same goal doorway with small amber light and rust pennant above, no words.\n5 row of THREE SHARP mechanical triangular spikes, silver/cream blades, blackinkoutline, rusty red dangerous innertriangle, small continuous steel base; frontal flat sideview, width290height170.\n6 low campus control pedestal with darkteal solid base and blank cream face area, rounded corners, rustsmallbolts, 240px tall. Face blank for dynamic symbols.\n7 compact sound-instrument console: darkteal metal base, accordionlike amber grill on lowerhalf, blank cream screen above, 240px tall, no microphoneicon.\n8 quiet gallery light-instrument console: same scale, cream and teal pedestal with violet crystalshaped illuminated area in center, contained glow, solidfoot.\nNo overlap of adjacentcells, no atmospheric haze, no fake checkered background, no drop shadows. Keep transparent alpha clean around every object.\n",
+      "promptVerbatimSha256": "15abc03fc3e84d6fc2fbdd918cca3d4eec364e2b584861176437cace8eb299df"
+    },
+    {
+      "id": "hiwa-backdrop-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-16d86823-d2fd-42ae-801e-e25e6de5b5bb.png",
+      "master": "masters/hiwa-backdrop-v2.png",
+      "prompt": "prompts/hiwa-backdrop-v2.txt",
+      "references": [
+        "art/campus-comic/production/masters/hiwa-backdrop-v1.png",
+        "art/campus-comic/production/hiwa-facade-reference.jpg"
+      ],
+      "status": "superseded",
+      "transparent": false,
+      "sha256": "8b4cf8743229ff1a7c2ddb48a1f728a1fdf3bc9704e2a2cb23ba50880341505a",
+      "width": 1844,
+      "height": 853,
+      "bytes": 2784379,
+      "promptSha256": "6ebc16d83e32798b6a76d0a25cd6b7ea03669f2188fac0a93034ddc5a2d40903",
+      "referenceHashes": {
+        "art/campus-comic/production/masters/hiwa-backdrop-v1.png": "c742460d8cbea6ca9905b276dc134ff53a087b8dfa82b4bb7220269d93618b9c",
+        "art/campus-comic/production/hiwa-facade-reference.jpg": "a3710a81b94a89772be34b32d1423530ee8c1f9755e86a805f6858b5435201c1"
+      },
+      "promptVerbatim": "Edit this exact Hiwa campus comic background with one localized change only: add the real University signage to the large pale silver facade panel on the upper LEFT portion of the main Hiwa building, matching the position and dark navy raised letter look of reference2. The sign must read exactly, using these three lines:\nUNIVERSITY OF\nAUCKLAND\nWaipapa Taumata Rau\nThe top two lines are bold uppercase sans-serif, the third is smaller mixed case. Spelling and exact capitalization are critical; Māori line is directly below AUCKLAND, with enough space and clear legibility. Keep all wording together on that facade, perspective aligned with its existing rectangular panels. Preserve EVERYTHING ELSE: building size, fins, rooftop enclosure, grass, sky, trees, celshading, halftone style, image dimensions, framing and camera. Do not crop, zoom, reposition or redesign anything else. No other text or logo. This is an architectural sign, not a caption or UI.\n",
+      "promptVerbatimSha256": "6ebc16d83e32798b6a76d0a25cd6b7ea03669f2188fac0a93034ddc5a2d40903"
+    },
+    {
+      "id": "hiwa-backdrop-v1-superseded",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-9c94c8f9-a96b-44d6-a270-f1215d873888.png",
+      "master": "masters/hiwa-backdrop-v1.png",
+      "prompt": "prompts/hiwa-backdrop-v1.txt",
+      "references": [
+        "art/campus-comic/production/hiwa-facade-reference.jpg",
+        "art/campus-comic/p1/images/k01-v2.png"
+      ],
+      "status": "superseded",
+      "transparent": false,
+      "sha256": "c742460d8cbea6ca9905b276dc134ff53a087b8dfa82b4bb7220269d93618b9c",
+      "width": 1844,
+      "height": 853,
+      "bytes": 2880359,
+      "promptSha256": "c0395c558e3253fad083095a0ff267bf467a449850b4b963476432ac75b12d2c",
+      "referenceHashes": {
+        "art/campus-comic/production/hiwa-facade-reference.jpg": "a3710a81b94a89772be34b32d1423530ee8c1f9755e86a805f6858b5435201c1",
+        "art/campus-comic/p1/images/k01-v2.png": "1de3509cd824a83d031d15d5e8b5faad86fcded60d508fdd8ec7c52dd3e9f9e8"
+      },
+      "promptVerbatim": "Production artwork for Swaybound's approved original UoA campus comic game. Match the supplied approved reference: confident variable ink outlines, angular cel-shaded warm/cool colour planes, selective Ben-Day halftones, controlled cyan/magenta print edges. Contemporary American urban comic inspired by Across the Spider-Verse, not watercolor, not glossy 3D. No brand logos or superhero motifs.\nProduction environment BACKGROUND plate, wide2.16:1 landscape. Reference1 is verified exterior of Hiwa Recreation Centre at UoA, supplied by facade manufacturer Thermosash. Retain its particular silver-white steel facade, very strong thin vertical fins alternating with turquoise glazed strips, recessed central glass stair tower, huge open rectangular steel rooftop sport enclosure, and low sloping planted lawn in middle distance. Reference2 sets the approved campus comic ink/cel/halftone language. Compose this recognizable whole building in the middle distance so rooftop enclosure remains fully in frame with ample sky; place main building from30% to85% imagewidth and add low university courtyard buildings at left. Warm earlyafternoon light, cream, silver, turquoise, honeygreen. Distinctive fullrooftop steelcage cannot be omitted. No text, logos, people, gameplay platforms, elevators, bridges, UI, foreground cutawayground or pits. These game objects will be added separately at runtime. Lowerquarter lowcontrast lawn/paving with no dark horizontal walkable outline. No imageframe. Interpret as game illustration based on the building, not an exact campus navigation map.\n",
+      "promptVerbatimSha256": "c0395c558e3253fad083095a0ff267bf467a449850b4b963476432ac75b12d2c"
+    },
+    {
+      "id": "campus-mechanisms-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-93ec5dd6-4243-4eb5-9574-8b8ce70a48ae.png",
+      "master": "masters/campus-mechanisms-v1.png",
+      "prompt": "prompts/campus-mechanisms-v1.txt",
+      "references": [
+        "art/campus-comic/production/masters/campus-props-v1.png",
+        "art/campus-comic/production/masters/clocktower-backdrop-v1.png"
+      ],
+      "status": "integration-review",
+      "transparent": true,
+      "sha256": "24753b3ae5bc582496cf588f45e0a6a8df2ea3a6f474fc3150e55be864490658",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1502089,
+      "promptSha256": "b4c1f1e9557afb26fd2b1cac61dba24f9bf711dd3d319a5816de0603904b18d4",
+      "referenceHashes": {
+        "art/campus-comic/production/masters/campus-props-v1.png": "9b2b7bb3621e4511921d30c9dbe0756957ef79f5c8ac3b9786626719a40644ad",
+        "art/campus-comic/production/masters/clocktower-backdrop-v1.png": "f0720086df5676503f3d5944bd37ec6584b571571998139cc3923cfeaeaf8055"
+      },
+      "promptVerbatim": "Create final production transparent sprite atlas for Swaybound UoA campus comic game, matching the supplied props and clocktower artwork. Bold confident dark navy ink, teal steel, warm cream highlights, restrained ochre/rust accents, angular cel shading, visible Ben-Day halftones and selective cyan/magenta print misregistration. Contemporary urban American comic, no papercraft folds, no watercolor, no glossy 3D. No white sticker perimeter. Fully transparent background, no ground shadow, no checker pattern, no captions.\nLandscape 1536x1024. Four isolated objects in exactly TWO columns TWO rows, generous clear separation. Each cell 768x512. All objects in strict FLAT SIDE ORTHOGRAPHIC view appropriate for a side-scrolling game; straight perfectly horizontal top contact surface, no isometric perspective.\nTOP LEFT: a long thin campus pedestrian bridge DECK ONLY, spanning most cell width (about 660px wide by 80px tall), horizontal cream stone walking strip over a dark teal steel girder, rivets, compact triangular structural web with warm amber underside and halftone shadow. No pillars, ramps, railings, cables, surrounding scenery or supports.\nTOP RIGHT: a harbour ferry HULL ONLY, about660px wide by180px tall. Flat horizontal open top, shallow streamlined cream upper hull, deep teal bottom, narrow rusty amber rub rail, bold diagonal ink/halftone shadow and a few rivets. Both tapered ends compact; no mast, sail, cabin, rails, people, lettering, water or propeller. Designed to sit immediately below a separate flat platform deck.\nBOTTOM LEFT: an open campus elevator guard-frame, about660px wide by240px tall: two slender teal vertical end posts joined by one cream horizontal TOP handrail and thinner teal MIDDLE horizontal bar, open transparent middle space; small dark brackets at feet. No solid back panel, no floor/deck, no surrounding shaft, no closed doors, no people. Straight front/side elevation, engineered campus steel, halftone shading on posts.\nBOTTOM RIGHT: one narrow vertical control tiller, 90px wide by200px tall, with compact rusty ochre rounded horizontal grip at top, dark teal stem down to circular bolt pivot at bottom. Isolated no base floor, no boat. \nWithin every cell center the object with at least40px safe margin. Exactly four objects. Textless production atlas, not a concept board. Match references as a cohesive game asset family.",
+      "promptVerbatimSha256": "b4c1f1e9557afb26fd2b1cac61dba24f9bf711dd3d319a5816de0603904b18d4"
+    },
+    {
+      "id": "campus-clock-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-773531ec-8587-4fac-ae20-3f874d35c8ea.png",
+      "master": "masters/campus-clock-v1.png",
+      "prompt": "prompts/campus-clock-v1.txt",
+      "references": [
+        "art/campus-comic/production/masters/clocktower-backdrop-v1.png",
+        "art/campus-comic/production/masters/campus-props-v1.png"
+      ],
+      "status": "integration-review",
+      "transparent": true,
+      "sha256": "487bf736d8fd9fef156b8c2b639b95b3da0247cf18a1fa03e025dc5c9118c901",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2000216,
+      "promptSha256": "bbcb7b14ec90abaf4bec7f63157e44e38711f81b761f3901ac7229067bda5e9d",
+      "referenceHashes": {
+        "art/campus-comic/production/masters/clocktower-backdrop-v1.png": "f0720086df5676503f3d5944bd37ec6584b571571998139cc3923cfeaeaf8055",
+        "art/campus-comic/production/masters/campus-props-v1.png": "9b2b7bb3621e4511921d30c9dbe0756957ef79f5c8ac3b9786626719a40644ad"
+      },
+      "promptVerbatim": "Final production game sprites, genuinely transparent background. Match reference UoA clocktower and campus comic props: dark navy expressive ink, cream limestone, teal metal, rust gold details, angular cel shading, Ben-Day halftones and narrow cyan/magenta CMYK print misregistration, contemporary American urban comic. No white sticker outline, no watercolor or papercraft. 1536x1024 landscape sprite sheet with EXACTLY THREE separated objects, no captions, no scene, no white background.\nLEFT TWO THIRDS (x60-970,y70-940): one LARGE perfectly circular open clock RIM viewed straight-on, center exactly geometrically circular, no perspective. Entire central disk is a TRANSPARENT HOLE, so a bridge and scenery will show through it. Ring diameter about850px, rim thickness about65px. Rim has aged cream stone outer molding, thin deep teal concentric metal bands, brass screw details, comic halftone shadow. Twelve clear short inward hour ticks, four larger cream numeral medallions at cardinal locations bearing ONLY these readable dark numerals: \"12\" at TOP, \"3\" at RIGHT, \"6\" at BOTTOM, \"9\" at LEFT. Medallions extend inward from the rim but most center remains empty/transparent. NO HANDS, hub, radial spokes, colored arc, arrows or background disk. Precise radial clock geometry. Stylized real clocktower architecture as a floating mechanical game rim.\nTOP RIGHT (x1100-1430,y80-700): a single isolated upright long CLOCK HAND, pointing exactly UP at12o'clock, narrow tapered lance tip, dark teal/ink with cream highlight and rust inner facet. About110px wide by580px tall. Small lower counterweight comprises bottom25% of length; pivot point lies at72% from top. NO clockface or circular rim around it. Fine comic halftone texture.\nBOTTOM RIGHT (x1170-1390,y760-970): one isolated round mechanical clock HUB cap,220pxdiameter, dark teal outersteel, ambercream bevel, central dark navy bolt with a smallcyan/magenta offset. No hand attached.\nLeave60px transparent separation between all objects. Exact three useful production parts. Nothing touches canvas edges.",
+      "promptVerbatimSha256": "bbcb7b14ec90abaf4bec7f63157e44e38711f81b761f3901ac7229067bda5e9d"
+    },
+    {
+      "id": "courtyard-backdrop-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-1c5bc7a1-65d4-47e0-ae7d-2c08680b5a87.png",
+      "master": "masters/courtyard-backdrop-v2.png",
+      "prompt": "prompts/courtyard-backdrop-v2.txt",
+      "references": [
+        "art/campus-comic/production/masters/courtyard-backdrop-v1.png",
+        "art/campus-comic/production/masters/hiwa-backdrop-v2.png"
+      ],
+      "status": "superseded",
+      "transparent": false,
+      "sha256": "e70fd304201935dee6039d9afa55ee7675e157b6fc6c6358533c549e2e338455",
+      "width": 1844,
+      "height": 853,
+      "bytes": 3088311,
+      "promptSha256": "d9a5789477dd3744dbb584542f7f3a9d9a9e0e81db47dc8f33606f01079d0e00",
+      "referenceHashes": {
+        "art/campus-comic/production/masters/courtyard-backdrop-v1.png": "bf60625a365bd7443ba4b016695078374fb63f3c63b359c7cfaf72c58cb0d8fe",
+        "art/campus-comic/production/masters/hiwa-backdrop-v2.png": "8b4cf8743229ff1a7c2ddb48a1f728a1fdf3bc9704e2a2cb23ba50880341505a"
+      },
+      "promptVerbatim": "Use case: precise-object-edit / text-localization. Image 1 is the EDIT TARGET: the wide courtyard background. Image 2 is a REFERENCE ONLY: the same Hiwa building viewed from another angle, showing the CORRECT SIGNAGE ARRANGEMENT. Keep image 1 courtyard composition, building geometry, windows, canopy, trees, tables, sky, lawn, perspective, ink and halftone style unchanged. Correct ONLY the sign on the UPPER cream metal facade band of the central building in image 1. Match image 2 with a compact three-line LEFT-ALIGNED block: line 1 \"UNIVERSITY OF\", line 2 \"AUCKLAND\", line 3 \"Waipapa Taumata Rau\" as ONE single small line. The Māori line must be immediately below AUCKLAND, substantially smaller, sharing its left edge and staying within the same original upper facade band. Resize and slightly raise the English block as needed so all three lines fit INSIDE the existing cream panel, ABOVE its bottom edge and above the blue windows; preserve facade ribs behind letters. Approximate target block in image 1 is x1035..1195, y195..262 on the 1844x853 canvas, adjusted to architectural perspective. Do NOT extend the cream facade downwards, do NOT cover any lower windows with a white rectangle, do NOT put Māori on a separate lower floor, do NOT split it into two lines. Correct spelling verbatim. Do not copy the view or composition of image 2. Maintain the wide 1844x853 courtyard framing.",
+      "promptVerbatimSha256": "e9c29df41f38e9e6e77f8f7184002a95868b5342aa9e2a5dae6dbbda6220873c"
+    },
+    {
+      "id": "courtyard-backdrop-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-7c14cf97-5b09-4bac-9dde-7eb51385d805.png",
+      "master": "masters/courtyard-backdrop-v3.png",
+      "prompt": "prompts/courtyard-backdrop-v3.txt",
+      "references": [
+        "art/campus-comic/production/masters/courtyard-backdrop-v2.png",
+        "art/campus-comic/production/references/courtyard-color-hold-study-v1.png"
+      ],
+      "status": "superseded",
+      "transparent": false,
+      "sha256": "c6d673a961d459ec004fb0250976e035ad294879ac9dd83d1cb4e626ec3fd624",
+      "width": 1844,
+      "height": 853,
+      "bytes": 2901777,
+      "promptSha256": "fe10439560e1df14f4ddd6dd1b6e35a2afd66565513dddea63395b9ab7ca69a6",
+      "referenceHashes": {
+        "art/campus-comic/production/masters/courtyard-backdrop-v2.png": "e70fd304201935dee6039d9afa55ee7675e157b6fc6c6358533c549e2e338455",
+        "art/campus-comic/production/references/courtyard-color-hold-study-v1.png": "52d177f9f0d9b492e4e7011d2c2cc50b5bb7cae5afbd1765ce0c8f05d0f1a490"
+      },
+      "promptVerbatim": "Use case: selective comic-background color-hold edit.\nInput 1 is the ONLY EDIT TARGET: an existing complete courtyard BACKGROUND PLATE, with no gameplay foreground. Input 2 is a STYLE REFERENCE ONLY for its restrained background ink/color treatment; absolutely do not copy the figure, platforms, ground wall, hazard, pit or any gameplay foreground from input 2.\n\nReturn a SINGLE edited BACKGROUND PLATE at the same 1844 x 853 composition and aspect ratio as input 1, full bleed. Preserve exact framing, architecture, trees, lawn, canopy, tables, perspective, and sunny Auckland daytime. Do not zoom or crop. The resulting background will be rendered behind the untouched existing character and platforms by the game itself.\n\nApply a tasteful American comic-book color-hold pass closely matching the calmer BACKGROUND in input 2:\n- Preserve bright ivory facade and clear blue sky. Soften harsh dark/navy background building outlines and dense window grid ink into muted slate blue/blue-gray, still crisp drawn lines, lower contrast than gameplay.\n- Quiet the competing local contrast and saturation in foliage, grass and dense reflected windows. Group tiny yellow/black leaf flecks into calmer olive-gold/blue-green color masses while preserving all recognizable trees, architectural structure and overall rich sunny palette.\n- In the lower-middle courtyard foliage and planting band (roughly 45-65% of image height), simplify tiny bright/dark flecks into continuous color masses, particularly on the left where the foreground student will stand. Do not place a halo, spotlight or cutout-shaped patch anywhere.\n- Preserve the illustration's clean graphic shapes, selected hatching, Ben-Day dots and modest CMYK misregistration. Reduce their intensity selectively on distant objects. No extra halftones, glow, neon outlines, watercolor, photographic blur, dull gray fog, uniformly darkened scene, haze or monochrome.\n- Keep upper building signage EXACTLY: line 1 \"UNIVERSITY OF\"; line 2 \"AUCKLAND\"; one smaller left-aligned line directly beneath, \"Waipapa Taumata Rau\". Keep those three lines within the original upper cream facade band, same size, perspective and location, no new panel over lower glass.\n- Do not add a person, hero, foreground ground wall, ledge, platform, pit, hazard, UI, captions, border or any element absent in input 1. Preserve the lower lawn and distant paving from input 1.\n\nThis is the same background with more controlled comic line/value/color hierarchy, not a redesigned scene.",
+      "promptVerbatimSha256": "4fc38161cffae3005bd3f08df6e928ecd6069ac1eef880b851c6f38935e64703"
+    },
+    {
+      "id": "hiwa-backdrop-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-6c1ab63e-7234-4e3f-9d31-463d7d27f8fe.png",
+      "master": "masters/hiwa-backdrop-v3.png",
+      "prompt": "prompts/hiwa-backdrop-v3.txt",
+      "references": [
+        "art/campus-comic/production/masters/hiwa-backdrop-v2.png",
+        "art/campus-comic/production/masters/courtyard-backdrop-v3.png"
+      ],
+      "status": "superseded",
+      "transparent": false,
+      "sha256": "4d7d5fa328e23efcf9e283180d5708074752fa560da032f5ba26db9f808234af",
+      "width": 1843,
+      "height": 853,
+      "bytes": 2636219,
+      "promptSha256": "9452ca0407eb7e8dd362217dac564a8edf9f9f5c156108d3b20a393fbf95f3d0",
+      "referenceHashes": {
+        "art/campus-comic/production/masters/hiwa-backdrop-v2.png": "8b4cf8743229ff1a7c2ddb48a1f728a1fdf3bc9704e2a2cb23ba50880341505a",
+        "art/campus-comic/production/masters/courtyard-backdrop-v3.png": "c6d673a961d459ec004fb0250976e035ad294879ac9dd83d1cb4e626ec3fd624"
+      },
+      "promptVerbatim": "Use case: selective comic background color-hold edit for production.\nInput 1 is the ONLY EDIT TARGET, an existing background plate. Input 2 is the APPROVED color-hold sample: use it only to match the subtle visual hierarchy, NOT its architecture, objects, framing, daytime or exact palette. Preserve input 1's composition, recognizable landmarks, perspective, object locations and full framing.\nRetain American urban comic ink, crisp graphic shapes, Ben-Day halftones, hatching and restrained CMYK print edges. Apply deliberate color holds: ease harsh black/navy background outlines toward lower-contrast environment-coherent slate blue or muted blue-violet. Quiet local contrast and saturation of small foliage, grass, dense windows, reflections and decorative texture. Group tiny bright/dark flecks into larger calmer masses without flattening or erasing important architectural forms. Behind the eventual player (roughly lower-middle height of the image), make background color masses more continuous and reduce competing small details, without a spotlight or silhouette-shaped patch.\nPreserve bright architecture where present, recognizability and lighting mood. This is selective comic color grouping, not a uniform gray layer, global darkness, fog, photographic blur, washed-out monochrome, watercolor repaint or new neon edges. Keep print texture visible but quiet in distant areas. No player, platform, gameplay ground, pit, hazard, control UI, labels, new objects, border or captions. Full-bleed background only.\nHiwa target: EXACT same 1844 x 853 wide plate and aspect ratio. Keep silver/ivory fins, glazed building, roof structure, slope, surrounding buildings and trees. Preserve the light facade and all signage: exactly two English lines \"UNIVERSITY OF\" / \"AUCKLAND\", followed by the ONE smaller line \"Waipapa Taumata Rau\", left aligned inside the original upper cream facade band. Same scale, placement, perspective; no new panel covering glass. Retain sunny Auckland blue sky and warm light. Soften busy vertical glazing/fins, near-black foliage and tiny yellow grass flecks without making the facade dull.",
+      "promptVerbatimSha256": "235a43481393b92430c74b8d4edcf08eb5899fb0eafe34c87b7cced275cda0e8"
+    },
+    {
+      "id": "clocktower-backdrop-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-b1ab68b7-eab4-4575-bc0b-67df6ff4afbb.png",
+      "master": "masters/clocktower-backdrop-v2.png",
+      "prompt": "prompts/clocktower-backdrop-v2.txt",
+      "references": [
+        "art/campus-comic/production/masters/clocktower-backdrop-v1.png",
+        "art/campus-comic/production/masters/courtyard-backdrop-v3.png"
+      ],
+      "status": "superseded",
+      "transparent": false,
+      "sha256": "cd36a3b638434a21b91432eab4d86934ce954dd39ebc2b1ffdb8e7ace26a3f23",
+      "width": 1844,
+      "height": 853,
+      "bytes": 2839261,
+      "promptSha256": "5b68a9c641b81741e0f4d54de358f1f971aa020bc6f3457a22953ccf2d94b2af",
+      "referenceHashes": {
+        "art/campus-comic/production/masters/clocktower-backdrop-v1.png": "f0720086df5676503f3d5944bd37ec6584b571571998139cc3923cfeaeaf8055",
+        "art/campus-comic/production/masters/courtyard-backdrop-v3.png": "c6d673a961d459ec004fb0250976e035ad294879ac9dd83d1cb4e626ec3fd624"
+      },
+      "promptVerbatim": "Use case: selective comic background color-hold edit for production.\nInput 1 is the ONLY EDIT TARGET, an existing background plate. Input 2 is the APPROVED color-hold sample: use it only to match the subtle visual hierarchy, NOT its architecture, objects, framing, daytime or exact palette. Preserve input 1's composition, recognizable landmarks, perspective, object locations and full framing.\nRetain American urban comic ink, crisp graphic shapes, Ben-Day halftones, hatching and restrained CMYK print edges. Apply deliberate color holds: ease harsh black/navy background outlines toward lower-contrast environment-coherent slate blue or muted blue-violet. Quiet local contrast and saturation of small foliage, grass, dense windows, reflections and decorative texture. Group tiny bright/dark flecks into larger calmer masses without flattening or erasing important architectural forms. Behind the eventual player (roughly lower-middle height of the image), make background color masses more continuous and reduce competing small details, without a spotlight or silhouette-shaped patch.\nPreserve bright architecture where present, recognizability and lighting mood. This is selective comic color grouping, not a uniform gray layer, global darkness, fog, photographic blur, washed-out monochrome, watercolor repaint or new neon edges. Keep print texture visible but quiet in distant areas. No player, platform, gameplay ground, pit, hazard, control UI, labels, new objects, border or captions. Full-bleed background only.\nClockTower target: EXACT same 1844 x 853 wide plate and aspect ratio. Preserve the whole white University of Auckland ClockTower, crown tip, clock, carved stonework, doorway, steps and its exact silhouette/position. Preserve sunny blue sky, cream cloud shapes, gold/olive trees and garden. Keep the tower luminous with readable architecture, quiet its numerous dark carving lines. Tame dark framing branches and the very busy foliage/paving immediately behind the eventual play plane; group leaves into calm colored masses. Do not add any foreground clock mechanism or a second tower.",
+      "promptVerbatimSha256": "844edc800badff8aeea9163584ade3664339089c2507b5ed606fa6af01c44e96"
+    },
+    {
+      "id": "harbour-backdrop-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-96711531-4653-4b38-ab89-e646822b5548.png",
+      "master": "masters/harbour-backdrop-v2.png",
+      "prompt": "prompts/harbour-backdrop-v2.txt",
+      "references": [
+        "art/campus-comic/production/masters/harbour-backdrop-v1.png",
+        "art/campus-comic/production/masters/courtyard-backdrop-v3.png"
+      ],
+      "status": "superseded",
+      "transparent": false,
+      "sha256": "c590160d18005f2724fa18488a0c6f783c2e5eb03e4e24b632431080a0d5644d",
+      "width": 1843,
+      "height": 853,
+      "bytes": 2426539,
+      "promptSha256": "c59ddb57be5b078dfe41ade9bf5e5c5fc7c9a95a0d9e923ab245d07faeba5a37",
+      "referenceHashes": {
+        "art/campus-comic/production/masters/harbour-backdrop-v1.png": "9c0866ae26f1289d1803850f2c5dea72c71555c0bfdb6197f3729049f1600389",
+        "art/campus-comic/production/masters/courtyard-backdrop-v3.png": "c6d673a961d459ec004fb0250976e035ad294879ac9dd83d1cb4e626ec3fd624"
+      },
+      "promptVerbatim": "Use case: selective comic background color-hold edit for production.\nInput 1 is the ONLY EDIT TARGET, an existing background plate. Input 2 is the APPROVED color-hold sample: use it only to match the subtle visual hierarchy, NOT its architecture, objects, framing, daytime or exact palette. Preserve input 1's composition, recognizable landmarks, perspective, object locations and full framing.\nRetain American urban comic ink, crisp graphic shapes, Ben-Day halftones, hatching and restrained CMYK print edges. Apply deliberate color holds: ease harsh black/navy background outlines toward lower-contrast environment-coherent slate blue or muted blue-violet. Quiet local contrast and saturation of small foliage, grass, dense windows, reflections and decorative texture. Group tiny bright/dark flecks into larger calmer masses without flattening or erasing important architectural forms. Behind the eventual player (roughly lower-middle height of the image), make background color masses more continuous and reduce competing small details, without a spotlight or silhouette-shaped patch.\nPreserve bright architecture where present, recognizability and lighting mood. This is selective comic color grouping, not a uniform gray layer, global darkness, fog, photographic blur, washed-out monochrome, watercolor repaint or new neon edges. Keep print texture visible but quiet in distant areas. No player, platform, gameplay ground, pit, hazard, control UI, labels, new objects, border or captions. Full-bleed background only.\nHarbour target: EXACT same 1844 x 853 wide plate and aspect ratio. Preserve the same Auckland waterfront, skyline, historic shore buildings, distant cranes, sailboats, hills, horizon and open water. Maintain sunny cyan/teal sea and clear blue sky. Calm small high-contrast windows, masts, masonry ink and the dense bright sea-glint patterns. Use larger continuous bands of sea color with controlled comic strokes and quieter halftone. Do not add a playable ferry or any new foreground vessel; existing tiny distant sailboats stay in place.",
+      "promptVerbatimSha256": "4f6a7931ee54ee84aa55bd488876942ab3663d2104eac33be9595ef2bb536de2"
+    },
+    {
+      "id": "city-backdrop-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-9220e8f9-d758-42d6-866d-aba343275ffe.png",
+      "master": "masters/city-backdrop-v2.png",
+      "prompt": "prompts/city-backdrop-v2.txt",
+      "references": [
+        "art/campus-comic/production/masters/city-backdrop-v1.png",
+        "art/campus-comic/production/masters/courtyard-backdrop-v3.png"
+      ],
+      "status": "superseded",
+      "transparent": false,
+      "sha256": "121a8362475a86d2b0821d2ff2b42a98329959cec10519b2faa1adfaecb37b8b",
+      "width": 1844,
+      "height": 853,
+      "bytes": 2494783,
+      "promptSha256": "8de26bccb4c3d5dc86f42d44988921abbc9eaa2f42c060f08fc69b2bf1a87b8f",
+      "referenceHashes": {
+        "art/campus-comic/production/masters/city-backdrop-v1.png": "f39cddc583af6d3f5a00dded4a48d4d8f3f0e89ab6d6bd7c52adff2df049ca82",
+        "art/campus-comic/production/masters/courtyard-backdrop-v3.png": "c6d673a961d459ec004fb0250976e035ad294879ac9dd83d1cb4e626ec3fd624"
+      },
+      "promptVerbatim": "Use case: selective comic background color-hold edit for production.\nInput 1 is the ONLY EDIT TARGET, an existing background plate. Input 2 is the APPROVED color-hold sample: use it only to match the subtle visual hierarchy, NOT its architecture, objects, framing, daytime or exact palette. Preserve input 1's composition, recognizable landmarks, perspective, object locations and full framing.\nRetain American urban comic ink, crisp graphic shapes, Ben-Day halftones, hatching and restrained CMYK print edges. Apply deliberate color holds: ease harsh black/navy background outlines toward lower-contrast environment-coherent slate blue or muted blue-violet. Quiet local contrast and saturation of small foliage, grass, dense windows, reflections and decorative texture. Group tiny bright/dark flecks into larger calmer masses without flattening or erasing important architectural forms. Behind the eventual player (roughly lower-middle height of the image), make background color masses more continuous and reduce competing small details, without a spotlight or silhouette-shaped patch.\nPreserve bright architecture where present, recognizability and lighting mood. This is selective comic color grouping, not a uniform gray layer, global darkness, fog, photographic blur, washed-out monochrome, watercolor repaint or new neon edges. Keep print texture visible but quiet in distant areas. No player, platform, gameplay ground, pit, hazard, control UI, labels, new objects, border or captions. Full-bleed background only.\nAuckland dusk target: EXACT same 1844 x 853 wide plate and aspect ratio. Preserve the entire Sky Tower including antenna, its same position and silhouette, the historic illuminated building at left, roofline layers and the purple/pink/orange sunset. Keep dusk; do NOT make it daylight or brighten into pastel fog. Consolidate harsh near-black foliage and dense window grids into quieter indigo/slate-violet masses. Slightly reduce the intensity and density of tiny competing yellow window lights while maintaining the city's life and key architectural lights. Preserve calm distinct silhouette depth and retain warm/cool palette relationships. Do not intensify CMYK fringes or add outlines.",
+      "promptVerbatimSha256": "91b86209ebc460817fa4b351b926dabff82f2cf5997d1603008030b7d3750829"
+    },
+    {
+      "id": "interiors-backdrops-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-462e89f8-9451-409a-8989-7c307899a0ef.png",
+      "master": "masters/interiors-backdrops-v2.png",
+      "prompt": "prompts/interiors-backdrops-v2.txt",
+      "references": [
+        "art/campus-comic/production/masters/interiors-backdrops-v1.png",
+        "art/campus-comic/production/masters/courtyard-backdrop-v3.png"
+      ],
+      "status": "superseded",
+      "transparent": false,
+      "sha256": "2b9d7c7267f14cce491870c4a3fa39974cf8a80a61e900482e11359c64e43ef9",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2784571,
+      "promptSha256": "da607f5d82eeb44cbaba2b647dbad431b9ce9fe511d876527141fe451b458b76",
+      "referenceHashes": {
+        "art/campus-comic/production/masters/interiors-backdrops-v1.png": "d0c58429cd72e813c6837fd906d94d27578dad941857185d1dc7867f80ddc233",
+        "art/campus-comic/production/masters/courtyard-backdrop-v3.png": "c6d673a961d459ec004fb0250976e035ad294879ac9dd83d1cb4e626ec3fd624"
+      },
+      "promptVerbatim": "Use case: selective comic background color-hold edit for production.\nInput 1 is the ONLY EDIT TARGET, an existing background plate. Input 2 is the APPROVED color-hold sample: use it only to match the subtle visual hierarchy, NOT its architecture, objects, framing, daytime or exact palette. Preserve input 1's composition, recognizable landmarks, perspective, object locations and full framing.\nRetain American urban comic ink, crisp graphic shapes, Ben-Day halftones, hatching and restrained CMYK print edges. Apply deliberate color holds: ease harsh black/navy background outlines toward lower-contrast environment-coherent slate blue or muted blue-violet. Quiet local contrast and saturation of small foliage, grass, dense windows, reflections and decorative texture. Group tiny bright/dark flecks into larger calmer masses without flattening or erasing important architectural forms. Behind the eventual player (roughly lower-middle height of the image), make background color masses more continuous and reduce competing small details, without a spotlight or silhouette-shaped patch.\nPreserve bright architecture where present, recognizability and lighting mood. This is selective comic color grouping, not a uniform gray layer, global darkness, fog, photographic blur, washed-out monochrome, watercolor repaint or new neon edges. Keep print texture visible but quiet in distant areas. No player, platform, gameplay ground, pit, hazard, control UI, labels, new objects, border or captions. Full-bleed background only.\nInterior ATLAS target: EXACT same 1536 x 1024 sheet with THREE full-width landscape strips in the same order and precisely unchanged crop layout.\nTop music workshop covers y=0..339. First narrow cream horizontal gutter remains y=340..355. Middle library covers y=356..673. Second narrow cream gutter remains y=674..690. Bottom theatre covers y=691..1023. Do not move, resize, merge, reorder or crop the three strips; do not add panels or labels.\nPreserve ALL room layouts and objects. Workshop retains window, drums, piano, music stands and teal acoustic panels; quiet busy panel dots, wood slats and outside leaf speckles. Library retains bright cream pillars, bookcases, large windows, lamps and chairs; soften black book spines/window grids and foliage contrast while keeping its sunlight. Theatre retains dark blue curtain, warm spotlights and angular cream stage scenery; preserve evening darkness but make curtain weave/patterning quieter, lift harsh black ink toward muted indigo only slightly, and avoid a washed-out veil. Keep each scene's own distinct light mood. Input 2 is only a hierarchy reference, never transfer outdoor buildings or sky into these interiors.",
+      "promptVerbatimSha256": "6761d2222fd06746a2c9b9cb9be59875f27c6a9cdd68a5732b60435509841df8"
+    },
+    {
+      "id": "workshop-backdrop-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-8c866bf8-2e10-4fb5-aed8-457e5a7ba44d.png",
+      "master": "masters/workshop-backdrop-v1.png",
+      "prompt": "prompts/workshop-backdrop-v1.txt",
+      "references": [
+        "art/campus-comic/production/masters/interiors-backdrops-v2.png",
+        "art/campus-comic/production/masters/courtyard-backdrop-v3.png"
+      ],
+      "status": "superseded",
+      "transparent": false,
+      "sha256": "8758e5f12ce03ee94122aab5c64e538d7b00db92976908a9fdb36845e04d15e0",
+      "width": 1844,
+      "height": 853,
+      "bytes": 2587672,
+      "promptSha256": "6b92e79411ae8975306eff76d1ef3be642c4b6f4cc8214769bfb8cfaa119fb04",
+      "referenceHashes": {
+        "art/campus-comic/production/masters/interiors-backdrops-v2.png": "2b9d7c7267f14cce491870c4a3fa39974cf8a80a61e900482e11359c64e43ef9",
+        "art/campus-comic/production/masters/courtyard-backdrop-v3.png": "c6d673a961d459ec004fb0250976e035ad294879ac9dd83d1cb4e626ec3fd624"
+      },
+      "promptVerbatim": "Use case: style-transfer. Production mobile game background plate, one complete landscape panorama at 1844x853 (2.16:1).\nInput 1 is a three-row campus comic atlas: extract the SPECIFIED ROW'S SETTING into one entire illustration, never draw the other two rows, dividers, captions or an atlas. Recompose and extend wall/ceiling/floor vertically into a natural 2.16:1 mobile landscape panorama. Keep the ENTIRE left-to-right setting in view; do not crop into a narrow close-up or stretch objects. This image must replace that thin strip as a full phone background.\nInput 2 supplies ONLY the approved restrained comic background color-hold treatment. Confident contemporary American comic drawing, clean angular cel shadows, paper/Ben-Day dots, subtle cyan-magenta registration at selected edges. Background outlines use restrained slate-blue/violet inks instead of hard black. Reduce local contrast and saturation of small repeated details. Use broad coherent color masses behind the player in the lower half. Retain spacious luminous light where appropriate; no gray veil, washed-out fog, blur, watercolor, neon, vignetting, or gritty uniform texture.\nOnly BACKGROUND scenery: no player, people, UI, instructional indicators, game platforms, hazards, or foreground gameplay objects. Keep all important architecture and props inside the central 85% width and between 12% and 75% height so landscape safe areas and overlay controls do not obscure them. No readable new text.\nSETTING: TOP ROW ONLY, the teal UoA music rehearsal/workshop room. Preserve left tall sunlit windows and trees, timber acoustic slats, teal acoustic wall panels, central drum kit, guitars and amplifiers, and upright piano at right. Pull back naturally to show the full room in landscape, complete instruments, floor, and upper walls. Quiet reflected floor shapes; light teal/slate and warm honey accents. This is the original rehearsal space, not an industrial factory.",
+      "promptVerbatimSha256": "ace2a30d252be3b3ed6c759a3b5dee25ffb16d06349d3e2a80f42b2ffbbd260c"
+    },
+    {
+      "id": "library-backdrop-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-2a18b130-bfe4-4ba4-be29-d543a24e6306.png",
+      "master": "masters/library-backdrop-v1.png",
+      "prompt": "prompts/library-backdrop-v1.txt",
+      "references": [
+        "art/campus-comic/production/masters/interiors-backdrops-v2.png",
+        "art/campus-comic/production/masters/courtyard-backdrop-v3.png"
+      ],
+      "status": "superseded",
+      "transparent": false,
+      "sha256": "b54675c4374dfb601e32d2954b4e954c5ca58f67dabfdb4ea0cb0f21151615ad",
+      "width": 1844,
+      "height": 853,
+      "bytes": 2879661,
+      "promptSha256": "338c6d8193941be90b3cdb63909d02229e8e6e4242ab0be7fa490707d29c7e9f",
+      "referenceHashes": {
+        "art/campus-comic/production/masters/interiors-backdrops-v2.png": "2b9d7c7267f14cce491870c4a3fa39974cf8a80a61e900482e11359c64e43ef9",
+        "art/campus-comic/production/masters/courtyard-backdrop-v3.png": "c6d673a961d459ec004fb0250976e035ad294879ac9dd83d1cb4e626ec3fd624"
+      },
+      "promptVerbatim": "Use case: style-transfer. Production mobile game background plate, one complete landscape panorama at 1844x853 (2.16:1).\nInput 1 is a three-row campus comic atlas: extract the SPECIFIED ROW'S SETTING into one entire illustration, never draw the other two rows, dividers, captions or an atlas. Recompose and extend wall/ceiling/floor vertically into a natural 2.16:1 mobile landscape panorama. Keep the ENTIRE left-to-right setting in view; do not crop into a narrow close-up or stretch objects. This image must replace that thin strip as a full phone background.\nInput 2 supplies ONLY the approved restrained comic background color-hold treatment. Confident contemporary American comic drawing, clean angular cel shadows, paper/Ben-Day dots, subtle cyan-magenta registration at selected edges. Background outlines use restrained slate-blue/violet inks instead of hard black. Reduce local contrast and saturation of small repeated details. Use broad coherent color masses behind the player in the lower half. Retain spacious luminous light where appropriate; no gray veil, washed-out fog, blur, watercolor, neon, vignetting, or gritty uniform texture.\nOnly BACKGROUND scenery: no player, people, UI, instructional indicators, game platforms, hazards, or foreground gameplay objects. Keep all important architecture and props inside the central 85% width and between 12% and 75% height so landscape safe areas and overlay controls do not obscure them. No readable new text.\nSETTING: MIDDLE ROW ONLY, the bright UoA library reading room. Preserve bookshelves left/right, pale structural pillars, tall central windows with green trees outside, wooden reading tables/chairs and small warm reading lamps, and the corridor on the right. Show the whole reading room in landscape with ceiling and calm foreground floor. Reduce contrast and frequency of book spines, leaf flecks and floor shadows into larger cream/blue-green color groups, retaining bright facades and dappled daylight.",
+      "promptVerbatimSha256": "ec4771dd9b58096fd6e7040587f2a85eff16d01f4e244c4b93fd52ef7cd5ac59"
+    },
+    {
+      "id": "theatre-backdrop-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-4f246b31-12dc-47d1-96b3-83f2f7e322ae.png",
+      "master": "masters/theatre-backdrop-v1.png",
+      "prompt": "prompts/theatre-backdrop-v1.txt",
+      "references": [
+        "art/campus-comic/production/masters/interiors-backdrops-v2.png",
+        "art/campus-comic/production/masters/courtyard-backdrop-v3.png"
+      ],
+      "status": "superseded",
+      "transparent": false,
+      "sha256": "1a5a1484b6fe3fe3a4f6fd7d81d4976b9dc429339b92c573e191f6028fd02c8c",
+      "width": 1844,
+      "height": 853,
+      "bytes": 2443590,
+      "promptSha256": "79e1c42679fa4408fd12d515b8666e129cf278d0c37c285318f4fd9ec2ef31a1",
+      "referenceHashes": {
+        "art/campus-comic/production/masters/interiors-backdrops-v2.png": "2b9d7c7267f14cce491870c4a3fa39974cf8a80a61e900482e11359c64e43ef9",
+        "art/campus-comic/production/masters/courtyard-backdrop-v3.png": "c6d673a961d459ec004fb0250976e035ad294879ac9dd83d1cb4e626ec3fd624"
+      },
+      "promptVerbatim": "Use case: style-transfer. Production mobile game background plate, one complete landscape panorama at 1844x853 (2.16:1).\nInput 1 is a three-row campus comic atlas: extract the SPECIFIED ROW'S SETTING into one entire illustration, never draw the other two rows, dividers, captions or an atlas. Recompose and extend wall/ceiling/floor vertically into a natural 2.16:1 mobile landscape panorama. Keep the ENTIRE left-to-right setting in view; do not crop into a narrow close-up or stretch objects. This image must replace that thin strip as a full phone background.\nInput 2 supplies ONLY the approved restrained comic background color-hold treatment. Confident contemporary American comic drawing, clean angular cel shadows, paper/Ben-Day dots, subtle cyan-magenta registration at selected edges. Background outlines use restrained slate-blue/violet inks instead of hard black. Reduce local contrast and saturation of small repeated details. Use broad coherent color masses behind the player in the lower half. Retain spacious luminous light where appropriate; no gray veil, washed-out fog, blur, watercolor, neon, vignetting, or gritty uniform texture.\nOnly BACKGROUND scenery: no player, people, UI, instructional indicators, game platforms, hazards, or foreground gameplay objects. Keep all important architecture and props inside the central 85% width and between 12% and 75% height so landscape safe areas and overlay controls do not obscure them. No readable new text.\nSETTING: BOTTOM ROW ONLY, the dark indigo campus rehearsal theatre. Preserve navy stage curtains left/right, rigging and warm spotlights overhead, door and equipment at left, and angular cream theatre flats on stage center. Show the full stage including curtain tops and quiet front stage floor. Keep its warm focused lighting and indigo darkness; do not brighten to daylight. Muted blue-violet background ink and selective Ben-Day texture, quiet lower stage floor, complete scenery inside the picture.",
+      "promptVerbatimSha256": "3d19fa3ae6b7f562a4ea505b1d04b167aa6a56a920bd870c0ef678dda083e0e2"
+    },
+    {
+      "id": "courtyard-backdrop-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-f3f82c18-1392-40e8-91b2-40b9496cf784.png",
+      "master": "masters/courtyard-backdrop-v4.png",
+      "prompt": "prompts/courtyard-backdrop-v4.txt",
+      "references": [
+        "art/campus-comic/production/masters/courtyard-backdrop-v3.png"
+      ],
+      "status": "integration-review",
+      "transparent": false,
+      "sha256": "4b7876f10b9caf4a7f92be77417b0266527d91b96242de9cb7b859d0638e513b",
+      "width": 1844,
+      "height": 853,
+      "bytes": 3272985,
+      "promptSha256": "872931c0ddabd8cf83e1dc005c206186bede2b34b67632989770f7ab448c7a3d",
+      "referenceHashes": {
+        "art/campus-comic/production/masters/courtyard-backdrop-v3.png": "c6d673a961d459ec004fb0250976e035ad294879ac9dd83d1cb4e626ec3fd624"
+      },
+      "promptVerbatim": "Use case: precise-object-edit / outpainting and print style refinement.\nEdit the supplied production game background. Produce ONE seamless, opaque landscape panorama, target 2560 x 1184 pixels (about 2.16:1).\nTWO SPECIFIC CHANGES:\n1. ZOOM OUT / OUTPAINT around the existing complete composition. Keep the supplied image's ENTIRE content uncut and undistorted inside the central 70% of the new canvas in BOTH width and height (15% fresh extension on each side). The original central composition remains recognizable. Fill all four new outer margins with a seamless continuation of the actual scene: architecture/foliage/sky/floor/water as appropriate. The extensions are ordinary coherent illustrated scenery right to all four canvas edges, NOT a flat matte, gray side panels, letterboxing, blur, reflection, repeated edge pixels, a border, or a picture within a picture. The game will fit the central composition to the phone safe area and use this extra scenery to fill wider/narrower screens. No visible seam around the original image.\n2. Make CYAN/MAGENTA PRINT MISREGISTRATION clearly visible at PHONE SCALE: selected structural silhouettes and broad color-plane edges have deliberate, crisp displaced cyan and magenta ink plates about 5-8 source pixels apart at this 2560px width. Use intermittent directional registration slivers on building eaves, major window frames, large tree/curtain silhouettes and scene-defining outlines. Preserve authentic Ben-Day dots and angular cel shading. This must be visibly stronger than input but still an intentional comic print, NOT chromatic blur, a uniform neon glow, thick multi-color sticker strokes on every detail, or a haze.\nKeep the approved selective background color holds: luminous facades, slate-blue background ink, quiet low-contrast fine foliage/windows, broad coherent color shapes behind gameplay. Keep exact setting, palette, time of day and architecture. Preserve the central sky/landmark relationships and retain full landmark tops. No new characters, people, HUD, platforms, gameplay objects, labels, watermarks, brands or captions. No watercolor or glossy 3D. Output ONLY the background plate.\nPreserve the exact modern UoA courtyard and its bilingual sign, still in its original facade band. Exact sign in three lines: UNIVERSITY OF / AUCKLAND / Waipapa Taumata Rau. Maori is a single smaller left-aligned line immediately below AUCKLAND. No relocated, duplicated or enlarged sign.",
+      "promptVerbatimSha256": "3157fbb55647cc32cd146f34474b332d7ccc9866d71b17c9c0e2568499723dca"
+    },
+    {
+      "id": "hiwa-backdrop-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-fee3edfc-ee6c-4f79-be11-a9d840eb5b18.png",
+      "master": "masters/hiwa-backdrop-v4.png",
+      "prompt": "prompts/hiwa-backdrop-v4.txt",
+      "references": [
+        "art/campus-comic/production/masters/hiwa-backdrop-v3.png"
+      ],
+      "status": "integration-review",
+      "transparent": false,
+      "sha256": "f440c73072bb94efb05b83974cb272130388d3115d613c178dd030b42a9cf886",
+      "width": 1844,
+      "height": 853,
+      "bytes": 3092104,
+      "promptSha256": "26f8d85641bf2188650cec11520a122ad03289cee0070408b1c6fdbe9a6f52d2",
+      "referenceHashes": {
+        "art/campus-comic/production/masters/hiwa-backdrop-v3.png": "4d7d5fa328e23efcf9e283180d5708074752fa560da032f5ba26db9f808234af"
+      },
+      "promptVerbatim": "Use case: precise-object-edit / outpainting and print style refinement.\nEdit the supplied production game background. Produce ONE seamless, opaque landscape panorama, target 2560 x 1184 pixels (about 2.16:1).\nTWO SPECIFIC CHANGES:\n1. ZOOM OUT / OUTPAINT around the existing complete composition. Keep the supplied image's ENTIRE content uncut and undistorted inside the central 70% of the new canvas in BOTH width and height (15% fresh extension on each side). The original central composition remains recognizable. Fill all four new outer margins with a seamless continuation of the actual scene: architecture/foliage/sky/floor/water as appropriate. The extensions are ordinary coherent illustrated scenery right to all four canvas edges, NOT a flat matte, gray side panels, letterboxing, blur, reflection, repeated edge pixels, a border, or a picture within a picture. The game will fit the central composition to the phone safe area and use this extra scenery to fill wider/narrower screens. No visible seam around the original image.\n2. Make CYAN/MAGENTA PRINT MISREGISTRATION clearly visible at PHONE SCALE: selected structural silhouettes and broad color-plane edges have deliberate, crisp displaced cyan and magenta ink plates about 5-8 source pixels apart at this 2560px width. Use intermittent directional registration slivers on building eaves, major window frames, large tree/curtain silhouettes and scene-defining outlines. Preserve authentic Ben-Day dots and angular cel shading. This must be visibly stronger than input but still an intentional comic print, NOT chromatic blur, a uniform neon glow, thick multi-color sticker strokes on every detail, or a haze.\nKeep the approved selective background color holds: luminous facades, slate-blue background ink, quiet low-contrast fine foliage/windows, broad coherent color shapes behind gameplay. Keep exact setting, palette, time of day and architecture. Preserve the central sky/landmark relationships and retain full landmark tops. No new characters, people, HUD, platforms, gameplay objects, labels, watermarks, brands or captions. No watercolor or glossy 3D. Output ONLY the background plate.\nPreserve the exact Hiwa recreation facade and full bilingual sign in the original band. Exact three-line sign: UNIVERSITY OF / AUCKLAND / Waipapa Taumata Rau. Maori is a smaller single left-aligned line under AUCKLAND. Preserve visible lift-facing architecture.",
+      "promptVerbatimSha256": "bb30c013c0bba736d4932de868111eb59b56cba8e2dd38bb294574ee531c14e3"
+    },
+    {
+      "id": "clocktower-backdrop-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-6c8cb0df-2fc9-4237-b550-3ea050a50308.png",
+      "master": "masters/clocktower-backdrop-v3.png",
+      "prompt": "prompts/clocktower-backdrop-v3.txt",
+      "references": [
+        "art/campus-comic/production/masters/clocktower-backdrop-v2.png"
+      ],
+      "status": "integration-review",
+      "transparent": false,
+      "sha256": "4f77a96999ab6b8bc2ab0329449969294055c99125028810fb6dadfd9bcd2d42",
+      "width": 1844,
+      "height": 853,
+      "bytes": 3148551,
+      "promptSha256": "0d74ed63ae8ebfb24ff6a125f10fa13a0e3580cdb30df18c540b31bf31b5268e",
+      "referenceHashes": {
+        "art/campus-comic/production/masters/clocktower-backdrop-v2.png": "cd36a3b638434a21b91432eab4d86934ce954dd39ebc2b1ffdb8e7ace26a3f23"
+      },
+      "promptVerbatim": "Use case: precise-object-edit / outpainting and print style refinement.\nEdit the supplied production game background. Produce ONE seamless, opaque landscape panorama, target 2560 x 1184 pixels (about 2.16:1).\nTWO SPECIFIC CHANGES:\n1. ZOOM OUT / OUTPAINT around the existing complete composition. Keep the supplied image's ENTIRE content uncut and undistorted inside the central 70% of the new canvas in BOTH width and height (15% fresh extension on each side). The original central composition remains recognizable. Fill all four new outer margins with a seamless continuation of the actual scene: architecture/foliage/sky/floor/water as appropriate. The extensions are ordinary coherent illustrated scenery right to all four canvas edges, NOT a flat matte, gray side panels, letterboxing, blur, reflection, repeated edge pixels, a border, or a picture within a picture. The game will fit the central composition to the phone safe area and use this extra scenery to fill wider/narrower screens. No visible seam around the original image.\n2. Make CYAN/MAGENTA PRINT MISREGISTRATION clearly visible at PHONE SCALE: selected structural silhouettes and broad color-plane edges have deliberate, crisp displaced cyan and magenta ink plates about 5-8 source pixels apart at this 2560px width. Use intermittent directional registration slivers on building eaves, major window frames, large tree/curtain silhouettes and scene-defining outlines. Preserve authentic Ben-Day dots and angular cel shading. This must be visibly stronger than input but still an intentional comic print, NOT chromatic blur, a uniform neon glow, thick multi-color sticker strokes on every detail, or a haze.\nKeep the approved selective background color holds: luminous facades, slate-blue background ink, quiet low-contrast fine foliage/windows, broad coherent color shapes behind gameplay. Keep exact setting, palette, time of day and architecture. Preserve the central sky/landmark relationships and retain full landmark tops. No new characters, people, HUD, platforms, gameplay objects, labels, watermarks, brands or captions. No watercolor or glossy 3D. Output ONLY the background plate.\nPreserve the ENTIRE white UoA ClockTower crown and base inside the central composition. More sky/foliage/campus grounds beyond; no second tower.",
+      "promptVerbatimSha256": "153e567874735f21fe2ca6594a07c71ecad58ed9b2b510ae11620bf0d7945bd8"
+    },
+    {
+      "id": "harbour-backdrop-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-9cde7c48-3969-4b26-8522-c3b3b1be161e.png",
+      "master": "masters/harbour-backdrop-v3.png",
+      "prompt": "prompts/harbour-backdrop-v3.txt",
+      "references": [
+        "art/campus-comic/production/masters/harbour-backdrop-v2.png"
+      ],
+      "status": "integration-review",
+      "transparent": false,
+      "sha256": "b68ad83efab88d426eb156ac9bc267767fd5681fdedcd94a186e5ed417547245",
+      "width": 1844,
+      "height": 853,
+      "bytes": 2671914,
+      "promptSha256": "d3d7d042f83caa86d102d6f398600ff765ea1d9713914ae7f7b15bc0acb851ec",
+      "referenceHashes": {
+        "art/campus-comic/production/masters/harbour-backdrop-v2.png": "c590160d18005f2724fa18488a0c6f783c2e5eb03e4e24b632431080a0d5644d"
+      },
+      "promptVerbatim": "Use case: precise-object-edit / outpainting and print style refinement.\nEdit the supplied production game background. Produce ONE seamless, opaque landscape panorama, target 2560 x 1184 pixels (about 2.16:1).\nTWO SPECIFIC CHANGES:\n1. ZOOM OUT / OUTPAINT around the existing complete composition. Keep the supplied image's ENTIRE content uncut and undistorted inside the central 70% of the new canvas in BOTH width and height (15% fresh extension on each side). The original central composition remains recognizable. Fill all four new outer margins with a seamless continuation of the actual scene: architecture/foliage/sky/floor/water as appropriate. The extensions are ordinary coherent illustrated scenery right to all four canvas edges, NOT a flat matte, gray side panels, letterboxing, blur, reflection, repeated edge pixels, a border, or a picture within a picture. The game will fit the central composition to the phone safe area and use this extra scenery to fill wider/narrower screens. No visible seam around the original image.\n2. Make CYAN/MAGENTA PRINT MISREGISTRATION clearly visible at PHONE SCALE: selected structural silhouettes and broad color-plane edges have deliberate, crisp displaced cyan and magenta ink plates about 5-8 source pixels apart at this 2560px width. Use intermittent directional registration slivers on building eaves, major window frames, large tree/curtain silhouettes and scene-defining outlines. Preserve authentic Ben-Day dots and angular cel shading. This must be visibly stronger than input but still an intentional comic print, NOT chromatic blur, a uniform neon glow, thick multi-color sticker strokes on every detail, or a haze.\nKeep the approved selective background color holds: luminous facades, slate-blue background ink, quiet low-contrast fine foliage/windows, broad coherent color shapes behind gameplay. Keep exact setting, palette, time of day and architecture. Preserve the central sky/landmark relationships and retain full landmark tops. No new characters, people, HUD, platforms, gameplay objects, labels, watermarks, brands or captions. No watercolor or glossy 3D. Output ONLY the background plate.\nPreserve whole Auckland harbour shoreline, skyline and water, with calm broader water reflections. Extend water, sky and coast laterally; no added hero boat or new landmarks.",
+      "promptVerbatimSha256": "909a878ced30f7938e6765c1adcc1cddcda04c47c81364e21446d9e0281fae7e"
+    },
+    {
+      "id": "city-backdrop-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-8c2511b1-5b13-40f2-94f2-4e4b3f741de5.png",
+      "master": "masters/city-backdrop-v3.png",
+      "prompt": "prompts/city-backdrop-v3.txt",
+      "references": [
+        "art/campus-comic/production/masters/city-backdrop-v2.png"
+      ],
+      "status": "integration-review",
+      "transparent": false,
+      "sha256": "c15de51d13640e9fea2b2a0a113d8bf1be45d2dc8b4a368958ccf9ae2076a35f",
+      "width": 1844,
+      "height": 853,
+      "bytes": 2851987,
+      "promptSha256": "2dbdb328aa7a7e74c72c812abaedd029fb3298d7db7abbca00b1053dcbc266dd",
+      "referenceHashes": {
+        "art/campus-comic/production/masters/city-backdrop-v2.png": "121a8362475a86d2b0821d2ff2b42a98329959cec10519b2faa1adfaecb37b8b"
+      },
+      "promptVerbatim": "Use case: precise-object-edit / outpainting and print style refinement.\nEdit the supplied production game background. Produce ONE seamless, opaque landscape panorama, target 2560 x 1184 pixels (about 2.16:1).\nTWO SPECIFIC CHANGES:\n1. ZOOM OUT / OUTPAINT around the existing complete composition. Keep the supplied image's ENTIRE content uncut and undistorted inside the central 70% of the new canvas in BOTH width and height (15% fresh extension on each side). The original central composition remains recognizable. Fill all four new outer margins with a seamless continuation of the actual scene: architecture/foliage/sky/floor/water as appropriate. The extensions are ordinary coherent illustrated scenery right to all four canvas edges, NOT a flat matte, gray side panels, letterboxing, blur, reflection, repeated edge pixels, a border, or a picture within a picture. The game will fit the central composition to the phone safe area and use this extra scenery to fill wider/narrower screens. No visible seam around the original image.\n2. Make CYAN/MAGENTA PRINT MISREGISTRATION clearly visible at PHONE SCALE: selected structural silhouettes and broad color-plane edges have deliberate, crisp displaced cyan and magenta ink plates about 5-8 source pixels apart at this 2560px width. Use intermittent directional registration slivers on building eaves, major window frames, large tree/curtain silhouettes and scene-defining outlines. Preserve authentic Ben-Day dots and angular cel shading. This must be visibly stronger than input but still an intentional comic print, NOT chromatic blur, a uniform neon glow, thick multi-color sticker strokes on every detail, or a haze.\nKeep the approved selective background color holds: luminous facades, slate-blue background ink, quiet low-contrast fine foliage/windows, broad coherent color shapes behind gameplay. Keep exact setting, palette, time of day and architecture. Preserve the central sky/landmark relationships and retain full landmark tops. No new characters, people, HUD, platforms, gameplay objects, labels, watermarks, brands or captions. No watercolor or glossy 3D. Output ONLY the background plate.\nPreserve complete Sky Tower tip and base in the original dusk Auckland skyline, maintain pink-indigo dusk mood and quieter slate silhouettes. Extend continuous skyline, sky and foliage; no duplicated tower.",
+      "promptVerbatimSha256": "445614ce06f4d9f96de4ee387c50cd5a646af29ac62fccf33345ef2022c43ca2"
+    },
+    {
+      "id": "workshop-backdrop-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-95acb9e0-df76-45be-a1d5-0544c88a4b9a.png",
+      "master": "masters/workshop-backdrop-v2.png",
+      "prompt": "prompts/workshop-backdrop-v2.txt",
+      "references": [
+        "art/campus-comic/production/masters/workshop-backdrop-v1.png"
+      ],
+      "status": "integration-review",
+      "transparent": false,
+      "sha256": "1abc19c45ab23029ef58110fcc8fc5af422bd082af244f531e143e691c09df78",
+      "width": 1844,
+      "height": 853,
+      "bytes": 2724291,
+      "promptSha256": "ee3d8546f65cef390cf00bc884ce7a2cd09e7725583c56d8a0d963ee2d199e51",
+      "referenceHashes": {
+        "art/campus-comic/production/masters/workshop-backdrop-v1.png": "8758e5f12ce03ee94122aab5c64e538d7b00db92976908a9fdb36845e04d15e0"
+      },
+      "promptVerbatim": "Use case: precise-object-edit / outpainting and print style refinement.\nEdit the supplied production game background. Produce ONE seamless, opaque landscape panorama, target 2560 x 1184 pixels (about 2.16:1).\nTWO SPECIFIC CHANGES:\n1. ZOOM OUT / OUTPAINT around the existing complete composition. Keep the supplied image's ENTIRE content uncut and undistorted inside the central 70% of the new canvas in BOTH width and height (15% fresh extension on each side). The original central composition remains recognizable. Fill all four new outer margins with a seamless continuation of the actual scene: architecture/foliage/sky/floor/water as appropriate. The extensions are ordinary coherent illustrated scenery right to all four canvas edges, NOT a flat matte, gray side panels, letterboxing, blur, reflection, repeated edge pixels, a border, or a picture within a picture. The game will fit the central composition to the phone safe area and use this extra scenery to fill wider/narrower screens. No visible seam around the original image.\n2. Make CYAN/MAGENTA PRINT MISREGISTRATION clearly visible at PHONE SCALE: selected structural silhouettes and broad color-plane edges have deliberate, crisp displaced cyan and magenta ink plates about 5-8 source pixels apart at this 2560px width. Use intermittent directional registration slivers on building eaves, major window frames, large tree/curtain silhouettes and scene-defining outlines. Preserve authentic Ben-Day dots and angular cel shading. This must be visibly stronger than input but still an intentional comic print, NOT chromatic blur, a uniform neon glow, thick multi-color sticker strokes on every detail, or a haze.\nKeep the approved selective background color holds: luminous facades, slate-blue background ink, quiet low-contrast fine foliage/windows, broad coherent color shapes behind gameplay. Keep exact setting, palette, time of day and architecture. Preserve the central sky/landmark relationships and retain full landmark tops. No new characters, people, HUD, platforms, gameplay objects, labels, watermarks, brands or captions. No watercolor or glossy 3D. Output ONLY the background plate.\nPreserve complete music rehearsal room, left windows, timber/teal acoustic panels, drum kit, guitars, amplifiers and right piano. Extend the same room naturally with quiet walls, ceiling and floor.",
+      "promptVerbatimSha256": "9b4acfa37122bb87f5af6de1d7286e53a1115bbf1d32775b70288c55e319f2b8"
+    },
+    {
+      "id": "library-backdrop-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-7d7b89cf-7823-46fc-b3c3-fd41027e79bb.png",
+      "master": "masters/library-backdrop-v2.png",
+      "prompt": "prompts/library-backdrop-v2.txt",
+      "references": [
+        "art/campus-comic/production/masters/library-backdrop-v1.png"
+      ],
+      "status": "integration-review",
+      "transparent": false,
+      "sha256": "77585bca254fb75c1dc7147c897e83f9ad4dd4cdc756acb2b5ee5263fe621d92",
+      "width": 1843,
+      "height": 853,
+      "bytes": 3065183,
+      "promptSha256": "b303ebb3a955991ef9e4b37383d2bb1e83faa72f5dba970dda447fcc108da891",
+      "referenceHashes": {
+        "art/campus-comic/production/masters/library-backdrop-v1.png": "b54675c4374dfb601e32d2954b4e954c5ca58f67dabfdb4ea0cb0f21151615ad"
+      },
+      "promptVerbatim": "Use case: precise-object-edit / outpainting and print style refinement.\nEdit the supplied production game background. Produce ONE seamless, opaque landscape panorama, target 2560 x 1184 pixels (about 2.16:1).\nTWO SPECIFIC CHANGES:\n1. ZOOM OUT / OUTPAINT around the existing complete composition. Keep the supplied image's ENTIRE content uncut and undistorted inside the central 70% of the new canvas in BOTH width and height (15% fresh extension on each side). The original central composition remains recognizable. Fill all four new outer margins with a seamless continuation of the actual scene: architecture/foliage/sky/floor/water as appropriate. The extensions are ordinary coherent illustrated scenery right to all four canvas edges, NOT a flat matte, gray side panels, letterboxing, blur, reflection, repeated edge pixels, a border, or a picture within a picture. The game will fit the central composition to the phone safe area and use this extra scenery to fill wider/narrower screens. No visible seam around the original image.\n2. Make CYAN/MAGENTA PRINT MISREGISTRATION clearly visible at PHONE SCALE: selected structural silhouettes and broad color-plane edges have deliberate, crisp displaced cyan and magenta ink plates about 5-8 source pixels apart at this 2560px width. Use intermittent directional registration slivers on building eaves, major window frames, large tree/curtain silhouettes and scene-defining outlines. Preserve authentic Ben-Day dots and angular cel shading. This must be visibly stronger than input but still an intentional comic print, NOT chromatic blur, a uniform neon glow, thick multi-color sticker strokes on every detail, or a haze.\nKeep the approved selective background color holds: luminous facades, slate-blue background ink, quiet low-contrast fine foliage/windows, broad coherent color shapes behind gameplay. Keep exact setting, palette, time of day and architecture. Preserve the central sky/landmark relationships and retain full landmark tops. No new characters, people, HUD, platforms, gameplay objects, labels, watermarks, brands or captions. No watercolor or glossy 3D. Output ONLY the background plate.\nPreserve complete library, windows and reading tables, shelves and right corridor. Extend architecture, floor and ceiling naturally; keep book spines and leaf detail subordinate.",
+      "promptVerbatimSha256": "706e5f815dd0702c49ef0eea41c0381a0f44817f5ddf74417703f22d72edbabb"
+    },
+    {
+      "id": "theatre-backdrop-v1",
+      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-edb2367c-b6b3-47f1-b58c-39473b74cd03.png",
+      "master": "masters/theatre-backdrop-v2.png",
+      "prompt": "prompts/theatre-backdrop-v2.txt",
+      "references": [
+        "art/campus-comic/production/masters/theatre-backdrop-v1.png"
+      ],
+      "status": "integration-review",
+      "transparent": false,
+      "sha256": "54424d4cf31f88fda37ee5fe63585bfc70c7d5a74e0081e5447d0224cc4343c2",
+      "width": 1844,
+      "height": 853,
+      "bytes": 2550734,
+      "promptSha256": "1d7e9654edb991038917618fd84ce5b9c66e4402d529c6d814ecac77e9b3a6cf",
+      "referenceHashes": {
+        "art/campus-comic/production/masters/theatre-backdrop-v1.png": "1a5a1484b6fe3fe3a4f6fd7d81d4976b9dc429339b92c573e191f6028fd02c8c"
+      },
+      "promptVerbatim": "Use case: precise-object-edit / outpainting and print style refinement.\nEdit the supplied production game background. Produce ONE seamless, opaque landscape panorama, target 2560 x 1184 pixels (about 2.16:1).\nTWO SPECIFIC CHANGES:\n1. ZOOM OUT / OUTPAINT around the existing complete composition. Keep the supplied image's ENTIRE content uncut and undistorted inside the central 70% of the new canvas in BOTH width and height (15% fresh extension on each side). The original central composition remains recognizable. Fill all four new outer margins with a seamless continuation of the actual scene: architecture/foliage/sky/floor/water as appropriate. The extensions are ordinary coherent illustrated scenery right to all four canvas edges, NOT a flat matte, gray side panels, letterboxing, blur, reflection, repeated edge pixels, a border, or a picture within a picture. The game will fit the central composition to the phone safe area and use this extra scenery to fill wider/narrower screens. No visible seam around the original image.\n2. Make CYAN/MAGENTA PRINT MISREGISTRATION clearly visible at PHONE SCALE: selected structural silhouettes and broad color-plane edges have deliberate, crisp displaced cyan and magenta ink plates about 5-8 source pixels apart at this 2560px width. Use intermittent directional registration slivers on building eaves, major window frames, large tree/curtain silhouettes and scene-defining outlines. Preserve authentic Ben-Day dots and angular cel shading. This must be visibly stronger than input but still an intentional comic print, NOT chromatic blur, a uniform neon glow, thick multi-color sticker strokes on every detail, or a haze.\nKeep the approved selective background color holds: luminous facades, slate-blue background ink, quiet low-contrast fine foliage/windows, broad coherent color shapes behind gameplay. Keep exact setting, palette, time of day and architecture. Preserve the central sky/landmark relationships and retain full landmark tops. No new characters, people, HUD, platforms, gameplay objects, labels, watermarks, brands or captions. No watercolor or glossy 3D. Output ONLY the background plate.\nPreserve complete indigo stage, warm lighting, rigging and cream angular scenery. Extend curtains, dark floor and overhead theatre architecture. Preserve darkness and gentle pools of warm light.",
+      "promptVerbatimSha256": "857378384fafa995bc02615ae3cd07918d9fc66bf094fc6ccbb919e984db8bc0"
+    }
+  ]
+}

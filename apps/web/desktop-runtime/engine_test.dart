@@ -201,13 +201,10 @@ class Room {
 int solveValue(LevelEntity entity, ChannelSource source) {
   if (source == ChannelSource.heading) return compassTarget(entity);
   if (source == ChannelSource.relativeRotation ||
-      source == ChannelSource.pitch ||
-      source == ChannelSource.cameraHue) {
+      source == ChannelSource.pitch) {
     return entity.integer('target');
   }
-  if (entity.kind == ComponentKind.quietCrystal ||
-      entity.kind == ComponentKind.shadowGate)
-    return 0;
+  if (entity.kind == ComponentKind.quietCrystal) return 0;
   return ComponentCatalogue.standard.channels[source]!['max']! as int;
 }
 
@@ -373,8 +370,74 @@ void main() {
     },
   );
 
+  test('flame phases, pause and retry are identical on desktop and mobile', () {
+    final data = jsonDecode(
+      File('apps/mobile/assets/levels/round-door-ash.region.json')
+          .readAsStringSync(),
+    );
+    final document = LevelDocumentV2.parse(data);
+    final desktop = DesktopPlaytestEngine(document),
+        mobile = LevelSimulation.fromV2(document);
+    final phases = <String>{};
+    for (var i = 0; i < 1400; i++) {
+      desktop.invoke({'type': 'step'});
+      mobile.step(PlayerInputFrame.idle);
+      sameRuntime(desktop, mobile);
+      final flames = desktop.snapshot()['flames'] as List;
+      final first = flames.first as Map;
+      phases.add(first['phase'] as String);
+      equal(
+        first['phase'],
+        mobile.flames!.views.first.phase.name,
+        'Shared fire phase',
+      );
+      equal(
+        first['progress'],
+        mobile.flames!.views.first.progress,
+        'Shared fire clock',
+      );
+      if (i == 600) {
+        desktop.invoke({'type': 'pause', 'paused': true});
+        final frozen = desktop.snapshot()['flames'];
+        for (var j = 0; j < 30; j++) desktop.invoke({'type': 'step'});
+        equal(desktop.snapshot()['flames'], frozen, 'Pause freezes fire');
+        desktop.invoke({'type': 'pause', 'paused': false});
+      }
+    }
+    check(
+      phases.containsAll(['dormant', 'warning', 'active', 'cooling']),
+      'All visible phases',
+    );
+    desktop.invoke({'type': 'restart'});
+    equal(
+      ((desktop.snapshot()['flames'] as List).first as Map)['phase'],
+      'dormant',
+      'Retry clear interval',
+    );
+  });
+
+  for (final kind in [ComponentKind.colourLens, ComponentKind.shadowGate]) {
+    test('${kind.name} is readable for legacy drafts but cannot run', () {
+      final room = Room()..add(kind, 'retired', 12, 8);
+      equal(
+        room.level.entities.last.kind.name,
+        kind.name,
+        'Legacy identity survives parsing',
+      );
+      check(
+        room.level.retiredCameraIssues.isNotEmpty,
+        'Retirement must be explicit',
+      );
+      rejects(() => room.desktop, 'Retired camera gameplay must not start');
+    });
+  }
+
   for (final kind in ComponentKind.values) {
-    if (cavernKinds.contains(kind) || alpineKinds.contains(kind)) continue;
+    if (cavernKinds.contains(kind) ||
+        alpineKinds.contains(kind) ||
+        kind == ComponentKind.colourLens ||
+        kind == ComponentKind.shadowGate)
+      continue;
     if ([
       ComponentKind.playerSpawn,
       ComponentKind.goal,

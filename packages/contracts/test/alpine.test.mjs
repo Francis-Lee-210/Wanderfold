@@ -8,7 +8,7 @@ test('alpine fixture roundtrips, every theme is explicit and legacy hashes stay 
   const alpine = fixture('alpine');
   assert.deepEqual(validateLevelV2(alpine.document, 'playable'), []);
   assert.equal(await canonicalHash(alpine.document), alpine.sha256);
-  for (const themeId of Object.keys(LEVEL_THEMES)) {
+  for (const themeId of Object.keys(LEVEL_THEMES).filter(id => LEVEL_THEMES[id].assetPackId === 'alpine-gouache-v1')) {
     assert.deepEqual(validateLevelV2({ ...alpine.document, themeId }), []);
   }
   for (const themeId of ['cave', null, 'summit-cutscene']) {

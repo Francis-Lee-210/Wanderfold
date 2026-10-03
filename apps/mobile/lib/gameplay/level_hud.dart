@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../presentation/paper_palette.dart';
 
-/// Shared top controls for ordinary maps and the official cavern stage.
+/// Shared top controls for ordinary maps and every official campaign chapter.
 class LevelHud extends StatelessWidget {
   const LevelHud({
     super.key,

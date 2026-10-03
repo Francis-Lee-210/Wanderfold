@@ -61,7 +61,6 @@ void main() {
       ChannelSource.audioLevel,
       'Open microphone controls',
     ),
-    (ComponentKind.colourLens, ChannelSource.cameraHue, 'Open camera controls'),
     (
       ComponentKind.proximityWard,
       ChannelSource.proximityRelease,

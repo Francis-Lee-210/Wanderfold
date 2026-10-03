@@ -1,0 +1,6 @@
+Use case: precise-object-edit.
+Asset type: one independent full-screen landscape game transition frame, steam sequence frame 1 of 4.
+Input image: EDIT TARGET, the precisely cropped approved gouache painting. This is an outpaint-only edit, not a redesign.
+Primary request: expand ONLY the left and right edges to turn this 836x470 painting into an approximately 2.17:1 ultrawide frame (requested output 2048x944). Keep the ENTIRE supplied painting centered at its original proportions, with no top or bottom cropping. The old image occupies approximately the middle 82 percent of the final width; each new side occupies about 9 percent.
+Preserve every existing curl, painted stroke, colour, object, lighting and composition inside that central original rectangle as closely as possible. Extend the existing forms naturally beyond its left and right edges. Keep the same matte opaque gouache pigment, visible irregular brushwork and paper texture. No smoothing or change of style, no new focal point or objects. Do not move, resize, rearrange or redraw the original composition; just continue the painting sideways.
+Full bleed opaque artwork. Exactly ONE frame, no grid, no gutters, no text, no border, no transparency. Do not zoom in. Preserve the original frame's phase of colour and motion; do not advance the animation to another phase.

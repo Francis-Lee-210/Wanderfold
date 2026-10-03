@@ -12,16 +12,16 @@
       "id": "d9c31a11-fad3-4e9b-8636-7c6f28fbc6dc",
       "draftId": "7505b2d1-c9a8-4c46-9c7a-6e93d19d8281",
       "draftRevision": 2,
-      "title": "Component catalogue fixture",
+      "title": "Active component protocol fixture",
       "schemaVersion": 2,
       "rulesVersion": "swaybound-1",
       "assetPackId": "paper-theatre-v1",
-      "contentHash": "a901fbbba7d8376fe0b26111a4f50f3b5a3c0cf318776b2a529fb9295a233d5a",
+      "contentHash": "3dab00aef5ab3278f427e856c99aa7b5c8aa008282eb21d30717767b9ba02dff",
       "document": {
         "schemaVersion": 2,
         "rulesVersion": "swaybound-1",
         "assetPackId": "paper-theatre-v1",
-        "title": "Component catalogue fixture",
+        "title": "Active component protocol fixture",
         "dimensions": {
           "width": 96,
           "height": 64,
@@ -18514,16 +18514,6 @@
             "fallback": "choice"
           },
           {
-            "id": "ch-cameraHue",
-            "source": "cameraHue",
-            "fallback": "colour"
-          },
-          {
-            "id": "ch-cameraLuminance",
-            "source": "cameraLuminance",
-            "fallback": "slider"
-          },
-          {
             "id": "ch-proximityRelease",
             "source": "proximityRelease",
             "fallback": "pulse"
@@ -18878,55 +18868,6 @@
             "track": []
           },
           {
-            "id": "component-colourLens",
-            "kind": "colourLens",
-            "definitionVersion": 1,
-            "x": 38,
-            "y": 26,
-            "width": 1,
-            "height": 1,
-            "rotation": 0,
-            "parameters": {
-              "target": 0,
-              "tolerance": 80,
-              "minSaturation": 300,
-              "dwellMs": 500,
-              "latch": true
-            },
-            "binding": "ch-cameraHue",
-            "activation": {
-              "x": 38,
-              "y": 30,
-              "width": 4,
-              "height": 3
-            },
-            "track": []
-          },
-          {
-            "id": "component-shadowGate",
-            "kind": "shadowGate",
-            "definitionVersion": 1,
-            "x": 50,
-            "y": 26,
-            "width": 1,
-            "height": 1,
-            "rotation": 0,
-            "parameters": {
-              "threshold": 300,
-              "hysteresis": 100,
-              "dwellMs": 400,
-              "latch": true
-            },
-            "binding": "ch-cameraLuminance",
-            "activation": {
-              "x": 50,
-              "y": 30,
-              "width": 4,
-              "height": 3
-            },
-            "track": []
-          },
-          {
             "id": "component-proximityWard",
             "kind": "proximityWard",
             "definitionVersion": 1,
@@ -19054,7 +18995,7 @@
   "report": {
     "clientResultId": "f6e60b47-a8c8-4cb9-b58c-57c9ac265e20",
     "snapshotId": "d9c31a11-fad3-4e9b-8636-7c6f28fbc6dc",
-    "contentHash": "a901fbbba7d8376fe0b26111a4f50f3b5a3c0cf318776b2a529fb9295a233d5a",
+    "contentHash": "3dab00aef5ab3278f427e856c99aa7b5c8aa008282eb21d30717767b9ba02dff",
     "rulesVersion": "swaybound-1",
     "outcome": "passed",
     "attempts": 2,
@@ -19074,5 +19015,5 @@
       ]
     }
   },
-  "reportCanonical": "{\"attempts\":2,\"clientResultId\":\"f6e60b47-a8c8-4cb9-b58c-57c9ac265e20\",\"contentHash\":\"a901fbbba7d8376fe0b26111a4f50f3b5a3c0cf318776b2a529fb9295a233d5a\",\"durationMs\":16800,\"inputUsage\":{\"movement\":[\"touch\",\"tapHold\"],\"world\":[{\"origins\":[\"equivalent\"],\"source\":\"tiltX\"}]},\"outcome\":\"passed\",\"rulesVersion\":\"swaybound-1\",\"snapshotId\":\"d9c31a11-fad3-4e9b-8636-7c6f28fbc6dc\"}"
+  "reportCanonical": "{\"attempts\":2,\"clientResultId\":\"f6e60b47-a8c8-4cb9-b58c-57c9ac265e20\",\"contentHash\":\"3dab00aef5ab3278f427e856c99aa7b5c8aa008282eb21d30717767b9ba02dff\",\"durationMs\":16800,\"inputUsage\":{\"movement\":[\"touch\",\"tapHold\"],\"world\":[{\"origins\":[\"equivalent\"],\"source\":\"tiltX\"}]},\"outcome\":\"passed\",\"rulesVersion\":\"swaybound-1\",\"snapshotId\":\"d9c31a11-fad3-4e9b-8636-7c6f28fbc6dc\"}"
 }

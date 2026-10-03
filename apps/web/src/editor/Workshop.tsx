@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { ALPINE_AUTHORING_COMPONENTS, ALPINE_AUTHORING_THEMES } from './alpine-authoring'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react'
@@ -36,7 +37,7 @@ type PaletteCategory = typeof CATEGORIES[number][0]
 const TERRAIN = [['solid', 'Earth'], ['oneWay', 'Ledge'], ['empty', 'Empty']] as const
 const DECOR_LABELS: Record<DecorationKind, string> = { none: 'None', grass: 'Grass', fan: 'Fan', cloud: 'Cloud', gear: 'Gear', star: 'Star' }
 const DECOR_SYMBOLS: Record<DecorationKind, string> = { none: '·', grass: '⋏', fan: '✣', cloud: '☁', gear: '⚙', star: '✦' }
-const PLACEABLE_COMPONENTS = COMPONENT_KINDS.filter(kind => kind !== 'compassBeacon')
+const PLACEABLE_COMPONENTS = COMPONENT_KINDS.filter(kind => kind !== 'compassBeacon' && kind !== 'colourLens' && kind !== 'shadowGate')
 const HINTS: Record<EditorTool, string> = { select: 'Drag a component to move it. Drag empty space to select a region. Shift-click adds to a group.', brush: 'Drag to paint a continuous stroke. Each stroke is one undo.', line: 'Drag between two cells to draw a line.', rectangle: 'Drag opposite corners to paint a filled rectangle.', fill: 'Click a connected region to fill the current layer.', erase: 'Drag to erase. On the terrain layer, touching a component erases its whole footprint.', pan: 'Drag to move around the stage. Ctrl / ⌘ + wheel zooms.', place: 'Click an empty position to place this component. Select it to edit its behaviour.', paste: 'Click the top-left destination to paste your copied selection.', activation: 'Click the top-left tile for the Marked shore. Only the gold area moves. Escape cancels.' }
 type ResizePreview = ResizeAnalysis & { readonly sourceRevision: number }
 const gridNumber = (value: string) => value.trim() ? Number(value) : NaN
@@ -273,7 +274,7 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus, saveSta
   return <main className="workshop" ref={workshopRoot}>
     {navigation}
     <header className="workshop-header">
-      <a className="wordmark" href="#workshop" aria-label="Swaybound workshop"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34V18a12 12 0 0 1 24 0v16M13 34V18a7 7 0 0 1 14 0v16" fill="none" stroke="currentColor" strokeWidth="2"/><path d="m20 13 5 7-5 7-5-7Z" fill="#eab85f"/><path d="m5 32 30-8" stroke="currentColor" strokeWidth="2"/></svg><span>Swaybound<small>THE PAPER WORKSHOP</small></span></a>
+      <Link className="wordmark" to="#workshop" aria-label="Swaybound workshop"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34V18a12 12 0 0 1 24 0v16M13 34V18a7 7 0 0 1 14 0v16" fill="none" stroke="currentColor" strokeWidth="2"/><path d="m20 13 5 7-5 7-5-7Z" fill="#eab85f"/><path d="m5 32 30-8" stroke="currentColor" strokeWidth="2"/></svg><span>Swaybound<small>THE PAPER WORKSHOP</small></span></Link>
       <div className="document-heading"><label><span className="sr-only">Level title</span><input ref={titleInput} key={snapshot.document.title} defaultValue={snapshot.document.title} maxLength={80} placeholder="Name your fold" onBlur={event => run(() => model.setTitle(event.target.value))} onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur(); if (event.key === 'Escape') { event.currentTarget.value = snapshot.document.title; event.currentTarget.blur() } }} /></label><span className="document-location">{syncStatus ? 'DATABASE DRAFT' : 'BROWSER SKETCHBOOK'} <span> / </span> {snapshot.document.themeId ? LEVEL_THEMES[snapshot.document.themeId].label : snapshot.document.assetPackId === 'glowworm-gouache-v1' ? 'Glowworm gouache' : snapshot.document.assetPackId === 'pixel-ruins-v1' ? 'Pixel ruins' : 'Paper theatre'}</span></div>
       <div className="header-actions"><button title="Clear this map as one undoable edit. Create a separate project in My stages." onClick={() => { run(() => model.replace(blankSheet())); setRegion(null) }}>New sheet</button><button onClick={() => fileInput.current?.click()}>Import</button><button className="primary-button workshop-export" onClick={exportFile}>Export JSON <span aria-hidden="true">↗</span></button><DesktopPlaytest buttonRef={playtestButton} readDocument={() => { draft.commitPendingInputs(); return model.getSnapshot().document }} readRevision={() => model.getSnapshot().revision} onProgress={event => { const current = model.getSnapshot(); setPlaytestEvidence(previous => acceptFirstLevelPlaytest(current.document, current.revision, previous, event)) }} /><HelpButton topic="tools" label="Editor help" onOpen={setHelp} /><HelpButton topic="save" label="Help: save and versions" onOpen={setHelp} /></div>
       <input className="sr-only" tabIndex={-1} ref={fileInput} type="file" accept=".json,application/json" aria-label="Import level JSON" onChange={event => { void importFile(event.target.files?.[0]) }} />
@@ -291,19 +292,21 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus, saveSta
       <aside className="palette" aria-label="Tile palette"><div className="panel-heading"><span>01 / PALETTE</span><HelpButton topic="tools" label="Help: palette" onOpen={setHelp} /><span>32 px</span></div>
         <label className="theme-choice">Theme<select aria-label="Theme" value={snapshot.document.themeId ?? snapshot.document.assetPackId}
           onChange={event => run(() => { const id = event.target.value; if (id in LEVEL_THEMES) model.setTheme(id as LevelThemeId); else model.setAssetPack(id as LevelDocumentV2['assetPackId']); chooseTool('brush'); setPaletteDrag(null) })}>
-          <option value="paper-theatre-v1">Paper theatre</option><option value="pixel-ruins-v1">Pixel ruins</option><option value="glowworm-gouache-v1">Glowworm gouache</option><option value="alpine-gouache-v1" hidden>Alpine gouache</option>
+          <option value="paper-theatre-v1">Paper theatre</option><option value="pixel-ruins-v1">Pixel ruins</option><option value="glowworm-gouache-v1">Glowworm gouache</option><option value="alpine-gouache-v1" hidden>Alpine gouache</option><option value="round-door-gouache-v1" hidden>Round door gouache</option>
+          {(['round-door-pastoral','round-door-volcanic'] as const).map(id => <option key={id} value={id}>{LEVEL_THEMES[id].label}</option>)}
           {ALPINE_AUTHORING_THEMES.map(id => <option key={id} value={id}>{id === 'alpine-rain' ? 'Alpine · wet rock' : 'Alpine · snow'}</option>)}
-          {snapshot.document.themeId && !(ALPINE_AUTHORING_THEMES as readonly string[]).includes(snapshot.document.themeId) && <option value={snapshot.document.themeId} hidden>{LEVEL_THEMES[snapshot.document.themeId].label} · imported</option>}
+          {snapshot.document.themeId && ![...ALPINE_AUTHORING_THEMES, 'round-door-pastoral', 'round-door-volcanic'].includes(snapshot.document.themeId) && <option value={snapshot.document.themeId} hidden>{LEVEL_THEMES[snapshot.document.themeId].label} · imported</option>}
         </select></label>
         <p className="micro-copy theme-guidance">{themeAuthoringGuidance(snapshot.document.assetPackId)}</p>
         {outsideTheme.length > 0 && <p role="status">{outsideTheme.length} existing components use fallback artwork. Their behaviour and layout are preserved.</p>}
-        {alpineTheme && <button onClick={async () => {
+        {(alpineTheme || snapshot.document.assetPackId === 'round-door-gouache-v1') && <button onClick={async () => {
           const revision = model.getSnapshot().revision;
           try { const zone = snapshot.document.themeId === 'alpine-rain' ? 'rain' : 'snow';
-            const response = await fetch(`/levels/alpine-${zone}.horizontal.json`); if (!response.ok) throw new Error('Template unavailable.');
+            const path = snapshot.document.assetPackId === 'round-door-gouache-v1' ? `/levels/${snapshot.document.themeId}.horizontal.json` : `/levels/alpine-${zone}.horizontal.json`;
+            const response = await fetch(path); if (!response.ok) throw new Error('Template unavailable.');
             const template = parseLevelV2(await response.json());
             if (model.getSnapshot().revision !== revision) throw new Error('Your map changed while the example loaded. Open the example again when ready.');
-            model.replace(template); setRegion(null); setNotice('Opened a horizontal alpine example. Undo restores your previous map.');
+            model.replace(template); setRegion(null); setNotice('Opened a horizontal material example. Undo restores your previous map.');
           } catch (error) { setNotice(error instanceof Error ? error.message : 'Could not open template.'); }
         }}>Open horizontal example · undoable</button>}
         <label className="palette-search"><span className="sr-only">Search palette</span><input type="search" placeholder="Search palette…" value={search} onChange={event => setSearch(event.target.value)} /></label>

@@ -12,7 +12,7 @@ export const LOCAL_PLAYTEST_RUNTIME: RuntimeSupport = {
     gate: 1, railPlatform: 1, windField: 1, stabilityBridge: 1, foldingBridge: 1,
     compassBridge: [1, 2], prismBridge: [1, 2],
     resonanceSwitch: 1, prismWheel: 1, compassBeacon: 1, echoBellows: 1,
-    rhythmLock: 1, pitchBloom: 1, colourLens: 1, shadowGate: 1,
+    rhythmLock: 1, pitchBloom: 1,
     proximityWard: 1, ambientBloom: 1, pressureLift: 1, regionStar: 1,
   },
 }

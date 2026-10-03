@@ -39,9 +39,7 @@ class StationEquivalentControl extends StatelessWidget {
       ChannelSource.stability => ('Moving', 'Still'),
       ChannelSource.audioLevel => ('Quiet', 'Louder'),
       ChannelSource.pitch => ('Lower note', 'Higher note'),
-      ChannelSource.cameraLuminance => ('Shade', 'Light'),
       ChannelSource.ambientLux => ('Dimmer', 'Brighter'),
-      ChannelSource.cameraHue => ('Change colour', 'Change colour'),
       ChannelSource.pressure => ('Lower reading', 'Higher reading'),
       _ => ('Previous chart', 'Next chart'),
     };
@@ -129,9 +127,7 @@ List<(double, double)> stationTargetZones(
     }
     final low = target - tolerance;
     final high = target + tolerance;
-    final circular =
-        e.kind == ComponentKind.compassBeacon ||
-        e.kind == ComponentKind.colourLens;
+    final circular = e.kind == ComponentKind.compassBeacon;
     final span = max - min;
     return [
       if (circular && low < min) (unit(low + span), 1),
@@ -141,9 +137,7 @@ List<(double, double)> stationTargetZones(
   }
   final threshold = e.parameters['threshold'];
   if (threshold is int) {
-    final lower =
-        e.kind == ComponentKind.shadowGate ||
-        e.kind == ComponentKind.quietCrystal;
+    final lower = e.kind == ComponentKind.quietCrystal;
     return [lower ? (0, unit(threshold)) : (unit(threshold), 1)];
   }
   return const [];

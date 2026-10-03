@@ -15,6 +15,8 @@ import '../world/level_geometry.dart';
 import '../world/level_simulation.dart';
 import '../world/level_checkpoint.dart';
 import 'level_paper_scene.dart';
+import '../campus/campus_appearance.dart';
+import '../campus/campus_scene.dart';
 import '../glowworm/gouache_assets.dart';
 import '../glowworm/gouache_scene.dart';
 import '../alpine/alpine_scene.dart';
@@ -28,6 +30,7 @@ class LevelGame extends FlameGame {
     this.onEvents,
   }) : document = document,
        documentV2 = null,
+       campusAppearance = null,
        worldInputProvider = null,
        climbInputProvider = null,
        runReplay = null,
@@ -40,6 +43,7 @@ class LevelGame extends FlameGame {
   LevelGame.v2({
     required LevelDocumentV2 document,
     LevelCheckpoint? checkpoint,
+    this.campusAppearance,
     required this.inputProvider,
     required this.onInputClear,
     required this.worldInputProvider,
@@ -74,6 +78,7 @@ class LevelGame extends FlameGame {
       hasLayout ? canvasSize.x / camera.viewfinder.zoom : viewWidth;
   double get worldViewHeight =>
       hasLayout ? canvasSize.y / camera.viewfinder.zoom : viewHeight;
+  final CampusAppearance? campusAppearance;
   final LevelDocumentV1? document;
   final LevelDocumentV2? documentV2;
   final WorldInputFrame Function(int tick)? worldInputProvider;
@@ -94,6 +99,9 @@ class LevelGame extends FlameGame {
 
   /// Physical Flutter pixels occupied by the bottom input surface and safe area.
   double bottomOverlayPixels = 0;
+
+  /// Flutter logical pixels; applied only to the campus background panel.
+  EdgeInsets campusBackdropSafeInsets = EdgeInsets.zero;
   bool reducedMotion = false;
 
   /// Presentation of the explicitly chosen nearby sensor mechanism.
@@ -102,6 +110,7 @@ class LevelGame extends FlameGame {
   PlayerInputFrame _pending = PlayerInputFrame.idle;
   bool _removed = false;
   GouacheAssets? _gouache;
+  GouacheAssets? _campus;
 
   @override
   Color backgroundColor() => PaperPalette.mist;
@@ -109,6 +118,35 @@ class LevelGame extends FlameGame {
   @override
   FutureOr<void> onLoad() async {
     await super.onLoad();
+    if (campusAppearance case final appearance?) {
+      final assets = await GouacheAssets.load(
+        root: 'assets/art/campus-comic',
+        assetIds: appearance.assetIds,
+      );
+      if (_removed) {
+        assets.dispose();
+        return;
+      }
+      _campus = assets;
+      world.add(
+        CampusScene(
+          document: documentV2!,
+          simulation: simulation,
+          appearance: appearance,
+          assets: assets,
+          controlTargetId: () => controlTargetId,
+          backdropSafeInsets: () =>
+              campusBackdropSafeInsets / camera.viewfinder.zoom,
+          visibleBounds: () => Rect.fromLTWH(
+            camera.viewfinder.position.x,
+            camera.viewfinder.position.y,
+            worldViewWidth,
+            worldViewHeight,
+          ),
+        ),
+      );
+      return;
+    }
     if (documentV2?.assetPackId == 'glowworm-gouache-v1' ||
         documentV2?.assetPackId == 'alpine-gouache-v1') {
       final assets = await GouacheAssets.load(
@@ -356,6 +394,7 @@ class LevelGame extends FlameGame {
     _removed = true;
     hudRevision.dispose();
     _gouache?.dispose();
+    _campus?.dispose();
     super.onRemove();
   }
 }

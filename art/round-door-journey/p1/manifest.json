@@ -1,0 +1,596 @@
+{
+  "date": "2026-10-01",
+  "timezone": "Pacific/Auckland",
+  "branch": "feat/66-hobbiton-mordor-journey-stage-5-3",
+  "tool": "Built-in image_gen tool",
+  "model": null,
+  "modelNote": "No model identifier was returned by the tool.",
+  "status": "Concept candidates generated; user selection pending.",
+  "selection": null,
+  "runtimeIntegration": false,
+  "scope": "Step one only: 12 current concepts plus 4 superseded revisions; four protagonist candidates A-D.",
+  "characterDecision": "The user explicitly requested Gandalf, Frodo and Sam themselves where generation is supported. Named characters were generated; no fallback was needed. Gollum follows the level guide.",
+  "entries": [
+    {
+      "id": "C01-A",
+      "version": 1,
+      "status": "candidate",
+      "title": "Moss cloak",
+      "titleZh": "苔绿长披风",
+      "purpose": "Matched traveller candidate",
+      "image": "images/c01-a-moss-cloak-v1.png",
+      "prompt": "prompts/c01-a-moss-cloak-v1.txt",
+      "promptSha256": "d321288668e93dc7a98e2238350c52639d65281d7c1f127f0c902156da8d0e3c",
+      "sourcePath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-4dd37431-bcc0-4b37-9d7a-31218c00f240.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "82c7e52d2252162265a375ba026043ef8bb783bb0b4b433eae332fd6966bdbe8",
+      "references": [
+        {
+          "path": "../../glowworm-cavern/p1/images/c01-a-traveller-v1.png",
+          "toolInputPath": "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/glowworm-cavern/p1/images/c01-a-traveller-v1.png",
+          "role": "Approved 5-1 character identity: folded cream diamond hood, small dark face and proportions.",
+          "sha256": "1813ac3b19088a8d07df7a461627fbf7c96c0ebc0ec4a6beb4a121e705e476d4"
+        },
+        {
+          "path": "../../alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png",
+          "toolInputPath": "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png",
+          "role": "Approved 5-2 character sheet: layout and proportions, excluding alpine equipment.",
+          "sha256": "da7e951be70d76af1f08c84224499488be9ce47aaadf02935580b790815f5e8c"
+        },
+        {
+          "path": "../../glowworm-cavern/p1/images/k01-pasture-entrance-v3.png",
+          "toolInputPath": "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/glowworm-cavern/p1/images/k01-pasture-entrance-v3.png",
+          "role": "Approved 5-1 landscape: opaque gouache, handmade terrain edges and lateral readability.",
+          "sha256": "5f2c57c02e5966a1acc61415b21447f8032f710cf9203f8223babd017fa82ced"
+        }
+      ],
+      "postProcessing": "None; copied original tool bytes.",
+      "visualReview": "Original hood and silhouette retained; generated bag reads as a small backpack rather than the prompted satchel."
+    },
+    {
+      "id": "C01-B",
+      "version": 1,
+      "status": "candidate",
+      "title": "Ochre jacket and short cape",
+      "titleZh": "赭黄短外套与酒红披肩",
+      "purpose": "Matched traveller candidate",
+      "image": "images/c01-b-ochre-short-cape-v1.png",
+      "prompt": "prompts/c01-b-ochre-short-cape-v1.txt",
+      "promptSha256": "53c22bb82c772440ff1c2568cb38965a40c4ad72fbe5f2c91b82967c00c83fd4",
+      "sourcePath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-1a776ba1-3b19-4b3f-8775-029e5c6e4e9c.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "4103c699eef775d67e6357c96d44670f63cfb22dfda3776da438ea869935b081",
+      "references": [
+        {
+          "path": "images/c01-a-moss-cloak-v1.png",
+          "toolInputPath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-4dd37431-bcc0-4b37-9d7a-31218c00f240.png",
+          "role": "New candidate A character identity; temporary scene placeholder, not user-selected.",
+          "sha256": "82c7e52d2252162265a375ba026043ef8bb783bb0b4b433eae332fd6966bdbe8"
+        },
+        {
+          "path": "../../glowworm-cavern/p1/images/c01-a-traveller-v1.png",
+          "toolInputPath": "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/glowworm-cavern/p1/images/c01-a-traveller-v1.png",
+          "role": "Approved 5-1 character identity: folded cream diamond hood, small dark face and proportions.",
+          "sha256": "1813ac3b19088a8d07df7a461627fbf7c96c0ebc0ec4a6beb4a121e705e476d4"
+        }
+      ],
+      "postProcessing": "None; copied original tool bytes.",
+      "visualReview": "Matched page layout and hood; distinct short burgundy cape, ochre jacket and visible trousers."
+    },
+    {
+      "id": "C01-C",
+      "version": 1,
+      "status": "candidate",
+      "title": "Shire wayfarer",
+      "titleZh": "夏尔乡野旅装",
+      "purpose": "Additional setting-specific traveller candidate",
+      "image": "images/c01-c-shire-wayfarer-v1.png",
+      "prompt": "prompts/c01-c-shire-wayfarer-v1.txt",
+      "promptSha256": "9c1e5fbedb98c2b65320ba0897c1f734dca7a9f25011fb94a0656423b97a6e91",
+      "sourcePath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-8ad13ed2-e8c7-4b95-912c-8e3262975980.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "d47ccee0b1b473f6fb60e35e7ca8a48960848b80078db2f9cf9229e4d7ddc6cd",
+      "references": [
+        {
+          "path": "images/c01-a-moss-cloak-v1.png",
+          "toolInputPath": "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/p1/images/c01-a-moss-cloak-v1.png",
+          "role": "Edit target and identity/layout reference: candidate A; preserve the diamond hood, body proportions, four-view composition and medium.",
+          "sha256": "82c7e52d2252162265a375ba026043ef8bb783bb0b4b433eae332fd6966bdbe8"
+        },
+        {
+          "path": "images/k01-hobbiton-daylight-v1.png",
+          "toolInputPath": "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/p1/images/k01-hobbiton-daylight-v1.png",
+          "role": "Hobbiton setting reference: established pastoral palette, cloth/wood context and painted medium.",
+          "sha256": "077853a99c6f1a23882fba8fa0c5afe30b20503021752040adc6cf2824c0239b"
+        },
+        {
+          "path": "images/k03-h01-mordor-flame-cycle-v2.png",
+          "toolInputPath": "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/p1/images/k03-h01-mordor-flame-cycle-v2.png",
+          "role": "Mordor setting reference: established volcanic palette and silhouette readability.",
+          "sha256": "aeeaf19c33f252f24352e3f81395b26ab02a078d8d9bda78c3e492131f0a30bf"
+        }
+      ],
+      "postProcessing": "None; copied original tool bytes.",
+      "visualReview": "Diamond hood and matched sheet structure retained. Waistcoat, separate sleeves, knee breeches, leaf clasp and compact blanket/satchel make the outfit more pastoral. The generated cloak reaches nearer the knees than the prompted upper thigh; judge the actual image as the candidate."
+    },
+    {
+      "id": "C01-D",
+      "version": 1,
+      "status": "candidate",
+      "title": "Ash-road wanderer",
+      "titleZh": "灰烬荒野行装",
+      "purpose": "Additional setting-specific traveller candidate",
+      "image": "images/c01-d-ash-road-ranger-v1.png",
+      "prompt": "prompts/c01-d-ash-road-ranger-v1.txt",
+      "promptSha256": "807e5108fdfc01483f210ddc5fcaf199dfaa9d9bdfc75597b0ccf48094c54a0d",
+      "sourcePath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-c7433d93-3699-4767-a1a1-d3e7e24bac38.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "b61ad7c8e77143784bb225675595807fd5a4e052e8bbc5962b49d4f69a1145ec",
+      "references": [
+        {
+          "path": "images/c01-a-moss-cloak-v1.png",
+          "toolInputPath": "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/p1/images/c01-a-moss-cloak-v1.png",
+          "role": "Edit target and identity/layout reference: candidate A; preserve the diamond hood, body proportions, four-view composition and medium.",
+          "sha256": "82c7e52d2252162265a375ba026043ef8bb783bb0b4b433eae332fd6966bdbe8"
+        },
+        {
+          "path": "images/k01-hobbiton-daylight-v1.png",
+          "toolInputPath": "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/p1/images/k01-hobbiton-daylight-v1.png",
+          "role": "Hobbiton setting reference: established pastoral palette, cloth/wood context and painted medium.",
+          "sha256": "077853a99c6f1a23882fba8fa0c5afe30b20503021752040adc6cf2824c0239b"
+        },
+        {
+          "path": "images/k03-h01-mordor-flame-cycle-v2.png",
+          "toolInputPath": "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/round-door-journey/p1/images/k03-h01-mordor-flame-cycle-v2.png",
+          "role": "Mordor setting reference: established volcanic palette and silhouette readability.",
+          "sha256": "aeeaf19c33f252f24352e3f81395b26ab02a078d8d9bda78c3e492131f0a30bf"
+        }
+      ],
+      "postProcessing": "None; copied original tool bytes.",
+      "visualReview": "Diamond hood and matched sheet structure retained. Asymmetric slate mantle, ochre lining, layered tunic/jerkin, belt pouches and calf wraps establish a distinct wilderness silhouette. Main views carry finer clothing detail than the small scene thumbnails; costume consistency still needs a registered production master."
+    },
+    {
+      "id": "K01",
+      "version": 1,
+      "status": "candidate",
+      "title": "Hobbiton arrival",
+      "titleZh": "霍比屯白昼入口",
+      "purpose": "Environment keyframe",
+      "image": "images/k01-hobbiton-daylight-v1.png",
+      "prompt": "prompts/k01-hobbiton-daylight-v1.txt",
+      "promptSha256": "577dfabdd6ed7d11857e705da3374d3e7bf247590108d998a6cb22570e4087c1",
+      "sourcePath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-1fbeb1bf-aa97-45ae-9e51-2e52b0b604aa.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "sha256": "077853a99c6f1a23882fba8fa0c5afe30b20503021752040adc6cf2824c0239b",
+      "references": [
+        {
+          "path": "../../glowworm-cavern/p1/images/k01-pasture-entrance-v3.png",
+          "toolInputPath": "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/glowworm-cavern/p1/images/k01-pasture-entrance-v3.png",
+          "role": "Approved 5-1 landscape: opaque gouache, handmade terrain edges and lateral readability.",
+          "sha256": "5f2c57c02e5966a1acc61415b21447f8032f710cf9203f8223babd017fa82ced"
+        },
+        {
+          "path": "images/c01-a-moss-cloak-v1.png",
+          "toolInputPath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-4dd37431-bcc0-4b37-9d7a-31218c00f240.png",
+          "role": "New candidate A character identity; temporary scene placeholder, not user-selected.",
+          "sha256": "82c7e52d2252162265a375ba026043ef8bb783bb0b4b433eae332fd6966bdbe8"
+        },
+        {
+          "path": "../../../docs/evidence/2026-09-30-alpine-final/10-summit-sunrise.png",
+          "toolInputPath": "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/docs/evidence/2026-09-30-alpine-final/10-summit-sunrise.png",
+          "role": "Accepted 5-2 final runtime-rendered sunrise frame: medium, atmosphere and small-hero landscape framing.",
+          "sha256": "67c1965bb724b238222ca91f7fcce1de7196550f4eb7e85714788c16aecfe767"
+        }
+      ],
+      "postProcessing": "None; copied original tool bytes.",
+      "visualReview": "Grounded round-door cottages and lateral path; wizard/traveller ratio is illustrative, to be registered in production."
+    },
+    {
+      "id": "N01 / S01",
+      "version": 1,
+      "status": "candidate",
+      "title": "Gandalf and the request",
+      "titleZh": "甘道夫与委托分镜",
+      "purpose": "Character and story poses",
+      "image": "images/n01-s01-gandalf-request-v1.png",
+      "prompt": "prompts/n01-s01-gandalf-request-v1.txt",
+      "promptSha256": "32989ff562b050328a4f9475c10103f7f401dc2ffed9913e8567dc79198a02e7",
+      "sourcePath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-63f5f36a-2764-450c-91dd-d06996ac3a79.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "fa282a36779808a9b5d7dfac37c5134d7889192cf3c899a35a630d38e82687f0",
+      "references": [
+        {
+          "path": "images/c01-a-moss-cloak-v1.png",
+          "toolInputPath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-4dd37431-bcc0-4b37-9d7a-31218c00f240.png",
+          "role": "New candidate A character identity; temporary scene placeholder, not user-selected.",
+          "sha256": "82c7e52d2252162265a375ba026043ef8bb783bb0b4b433eae332fd6966bdbe8"
+        },
+        {
+          "path": "../../../docs/evidence/2026-09-30-alpine-final/06-camp-tea.png",
+          "toolInputPath": "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/docs/evidence/2026-09-30-alpine-final/06-camp-tea.png",
+          "role": "Accepted 5-2 final runtime-rendered camp frame: medium, hospitality and actor/prop contact.",
+          "sha256": "0e48c124862123daf99db8da52545dce375dfb4fb119ae3e92868e3125222867"
+        },
+        {
+          "path": "images/k01-hobbiton-daylight-v1.png",
+          "toolInputPath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-1fbeb1bf-aa97-45ae-9e51-2e52b0b604aa.png",
+          "role": "New K01 continuity reference: round door, oak, cottage geography and Gandalf.",
+          "sha256": "077853a99c6f1a23882fba8fa0c5afe30b20503021752040adc6cf2824c0239b"
+        }
+      ],
+      "postProcessing": "None; copied original tool bytes.",
+      "visualReview": "Recognisable named wizard, clear request poses; actor scale differs slightly between lineup and thumbnails."
+    },
+    {
+      "id": "K02",
+      "version": 2,
+      "status": "candidate",
+      "title": "The same door, two worlds",
+      "titleZh": "同一圆门的两个世界",
+      "purpose": "Matched transition keyframes",
+      "image": "images/k02-round-door-threshold-v2.png",
+      "prompt": "prompts/k02-round-door-threshold-v2.txt",
+      "promptSha256": "38157eef8d73ea889f81f1f0ae4a13c102598efdd4523bb5e9ce92dceac1694e",
+      "sourcePath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-ce949776-74fc-4177-a6e3-db832e17d374.png",
+      "dimensions": [
+        2048,
+        768
+      ],
+      "mode": "RGB",
+      "sha256": "6ed116928192aa039771b7e2f952cf9a8d10f0d23aa7d72d55cb03b168c0a8f1",
+      "references": [
+        {
+          "path": "images/k02-round-door-threshold-v1.png",
+          "toolInputPath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-3eb358b0-e12d-4684-a310-f306d75b97da.png",
+          "role": "Edit target: previous version; invariants and targeted correction are stated in the exact prompt.",
+          "sha256": "fb04a0840eb463397a7e0dbb35ac83181a009024c8084b97b822cc569f8c79bd"
+        }
+      ],
+      "postProcessing": "None; copied original tool bytes.",
+      "visualReview": "Right panel now shows the traveller moving away from the portal into Mordor. Door size/camera remain concept approximations."
+    },
+    {
+      "id": "K03 / H01",
+      "version": 2,
+      "status": "candidate",
+      "title": "Mordor and the four fire states",
+      "titleZh": "魔多火焰教学与四态",
+      "purpose": "Hazard teaching composition",
+      "image": "images/k03-h01-mordor-flame-cycle-v2.png",
+      "prompt": "prompts/k03-h01-mordor-flame-cycle-v2.txt",
+      "promptSha256": "eaed356eae22716ee35c0365395183bcceca2807662aa9f2ddad865cb7c4124e",
+      "sourcePath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-d4cf0fea-39e8-4139-bba9-9c47aa34c60f.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "aeeaf19c33f252f24352e3f81395b26ab02a078d8d9bda78c3e492131f0a30bf",
+      "references": [
+        {
+          "path": "images/k03-h01-mordor-flame-cycle-v1.png",
+          "toolInputPath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-4376b9f1-5329-42df-9005-197ce3ac6ea2.png",
+          "role": "Edit target: previous version; invariants and targeted correction are stated in the exact prompt.",
+          "sha256": "dcb4f45a9534450456251ab0dfe207d634d9a15947cf49c27712dc51b3da03ef"
+        }
+      ],
+      "postProcessing": "None; copied original tool bytes.",
+      "visualReview": "Four distinct states; warning glow is mostly inside the vent but still flame-shaped, so production needs a rigorously flameless warning above ground."
+    },
+    {
+      "id": "K04 / N02",
+      "version": 1,
+      "status": "candidate",
+      "title": "Frodo and Sam, a visible act of help",
+      "titleZh": "Frodo、Sam 与援助通道",
+      "purpose": "Companion identity and aid storyboard",
+      "image": "images/k04-n02-frodo-sam-crossing-v1.png",
+      "prompt": "prompts/k04-n02-frodo-sam-crossing-v1.txt",
+      "promptSha256": "af26924075578f687903ff17f38eeb885f4dd297ea2b1972c314904e869b8fcc",
+      "sourcePath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-bd3cbe5c-cb25-4411-bb18-a42dfffeccd6.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "d569a28b3063cf1f3992bc2f411eafbc615f1a09f35bc596ab19969651f3d19f",
+      "references": [
+        {
+          "path": "images/c01-a-moss-cloak-v1.png",
+          "toolInputPath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-4dd37431-bcc0-4b37-9d7a-31218c00f240.png",
+          "role": "New candidate A character identity; temporary scene placeholder, not user-selected.",
+          "sha256": "82c7e52d2252162265a375ba026043ef8bb783bb0b4b433eae332fd6966bdbe8"
+        },
+        {
+          "path": "../../../docs/evidence/2026-09-30-alpine-final/06-camp-tea.png",
+          "toolInputPath": "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/docs/evidence/2026-09-30-alpine-final/06-camp-tea.png",
+          "role": "Accepted 5-2 final runtime-rendered camp frame: medium, hospitality and actor/prop contact.",
+          "sha256": "0e48c124862123daf99db8da52545dce375dfb4fb119ae3e92868e3125222867"
+        },
+        {
+          "path": "images/k03-h01-mordor-flame-cycle-v1.png",
+          "toolInputPath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-4376b9f1-5329-42df-9005-197ce3ac6ea2.png",
+          "role": "New K03 painted volcanic palette and material reference.",
+          "sha256": "dcb4f45a9534450456251ab0dfe207d634d9a15947cf49c27712dc51b3da03ef"
+        }
+      ],
+      "postProcessing": "None; copied original tool bytes.",
+      "visualReview": "Named companions are distinct; storyboard reverses the prompted crossing order (Sam leads), which is a proposal, not a frozen story decision. Control is illustrative, not a change to existing sensor semantics."
+    },
+    {
+      "id": "K05 / H02",
+      "version": 3,
+      "status": "candidate",
+      "title": "Gollum pursuit and readable escape",
+      "titleZh": "咕噜追逐与可读逃生路线",
+      "purpose": "Pursuit composition and pose studies",
+      "image": "images/k05-h02-gollum-pursuit-v3.png",
+      "prompt": "prompts/k05-h02-gollum-pursuit-v3.txt",
+      "promptSha256": "27f7ff09d7b8e7fdad7222357ea593c53c95414314d4ea4794b772152c47bcea",
+      "sourcePath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-f48e5487-5235-4bd5-a8a8-2fb10bdede3b.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "bcd5a37060ab42bec488ffd52670e2d41e200cec9f864952dfefbc8da6dea7d6",
+      "references": [
+        {
+          "path": "images/k05-h02-gollum-pursuit-v2.png",
+          "toolInputPath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-01ea6c05-ffa6-4c1d-bfed-b1aec50c4c9c.png",
+          "role": "Edit target: previous version; invariants and targeted correction are stated in the exact prompt.",
+          "sha256": "5785e0bc81d6c73593a30c76538dae84dfd753260cf868198db74ec35272d839"
+        }
+      ],
+      "postProcessing": "None; copied original tool bytes.",
+      "visualReview": "Gap and clear landing before the forward vent are visible; vent still has a short flame despite the initial warning-only intent. Treat scene as a hazard composition, not an exact warning-state specification."
+    },
+    {
+      "id": "K06 / S02",
+      "version": 1,
+      "status": "candidate",
+      "title": "Home again, the Hobbiton feast",
+      "titleZh": "回到霍比屯的温暖晚宴",
+      "purpose": "Finale environment and gesture studies",
+      "image": "images/k06-s02-hobbiton-feast-v1.png",
+      "prompt": "prompts/k06-s02-hobbiton-feast-v1.txt",
+      "promptSha256": "b4a14dd8d1fc482473f63fb6c0e228e645a6ddd451e382963e18337b4df69542",
+      "sourcePath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-73ba9fcb-757f-44ea-a139-9732257e2c92.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "bc94a7e2fd7633f2c8442f870844591a3ea67424d00edb80f23c27d4f331b0e3",
+      "references": [
+        {
+          "path": "images/c01-a-moss-cloak-v1.png",
+          "toolInputPath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-4dd37431-bcc0-4b37-9d7a-31218c00f240.png",
+          "role": "New candidate A character identity; temporary scene placeholder, not user-selected.",
+          "sha256": "82c7e52d2252162265a375ba026043ef8bb783bb0b4b433eae332fd6966bdbe8"
+        },
+        {
+          "path": "../../../docs/evidence/2026-09-30-alpine-final/06-camp-tea.png",
+          "toolInputPath": "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/docs/evidence/2026-09-30-alpine-final/06-camp-tea.png",
+          "role": "Accepted 5-2 final runtime-rendered camp frame: medium, hospitality and actor/prop contact.",
+          "sha256": "0e48c124862123daf99db8da52545dce375dfb4fb119ae3e92868e3125222867"
+        },
+        {
+          "path": "../../../docs/evidence/2026-09-30-alpine-final/10-summit-sunrise.png",
+          "toolInputPath": "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/docs/evidence/2026-09-30-alpine-final/10-summit-sunrise.png",
+          "role": "Accepted 5-2 final runtime-rendered sunrise frame: medium, atmosphere and small-hero landscape framing.",
+          "sha256": "67c1965bb724b238222ca91f7fcce1de7196550f4eb7e85714788c16aecfe767"
+        },
+        {
+          "path": "images/k01-hobbiton-daylight-v1.png",
+          "toolInputPath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-1fbeb1bf-aa97-45ae-9e51-2e52b0b604aa.png",
+          "role": "New K01 continuity reference: round door, oak, cottage geography and Gandalf.",
+          "sha256": "077853a99c6f1a23882fba8fa0c5afe30b20503021752040adc6cf2824c0239b"
+        }
+      ],
+      "postProcessing": "None; copied original tool bytes.",
+      "visualReview": "Opening geography repeats. Sitting thumbnail shows preparation beside the chair rather than a complete sitting motion. Pose/contact continuity needs a registered rig. Two hosts are unnamed; companion attendance remains open."
+    },
+    {
+      "id": "T01",
+      "version": 1,
+      "status": "candidate",
+      "title": "Terrain and reused mechanisms",
+      "titleZh": "田园与火山地形及复用机关",
+      "purpose": "Material and mechanism proposals",
+      "image": "images/t01-pastoral-volcanic-materials-v1.png",
+      "prompt": "prompts/t01-pastoral-volcanic-materials-v1.txt",
+      "promptSha256": "a31945d95f7e0588ceb7b4656ec845206c694b04e6fd20c709a951393caa19c6",
+      "sourcePath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-181312fe-f40d-40ac-8885-40a1b9f0d66d.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "e1cac8d0a4427e630764f8ff41c200f03f172fe3aad2772bbc69fca7b4034126",
+      "references": [
+        {
+          "path": "../../glowworm-cavern/p1/images/k01-pasture-entrance-v3.png",
+          "toolInputPath": "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/glowworm-cavern/p1/images/k01-pasture-entrance-v3.png",
+          "role": "Approved 5-1 landscape: opaque gouache, handmade terrain edges and lateral readability.",
+          "sha256": "5f2c57c02e5966a1acc61415b21447f8032f710cf9203f8223babd017fa82ced"
+        },
+        {
+          "path": "images/c01-a-moss-cloak-v1.png",
+          "toolInputPath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-4dd37431-bcc0-4b37-9d7a-31218c00f240.png",
+          "role": "New candidate A character identity; temporary scene placeholder, not user-selected.",
+          "sha256": "82c7e52d2252162265a375ba026043ef8bb783bb0b4b433eae332fd6966bdbe8"
+        }
+      ],
+      "postProcessing": "None; copied original tool bytes.",
+      "visualReview": "Eight material studies, including mirror/receiver and crumble. Shapes are illustrative; collision, one-way behavior and sensor interactions remain existing runtime contracts."
+    },
+    {
+      "id": "K02",
+      "version": 1,
+      "status": "superseded",
+      "title": "The same door, two worlds",
+      "titleZh": "同一圆门的两个世界",
+      "purpose": "Matched transition keyframes",
+      "image": "images/k02-round-door-threshold-v1.png",
+      "prompt": "prompts/k02-round-door-threshold-v1.txt",
+      "promptSha256": "b63b4caed6988c1755f6fcf5629b8faa1a9059d461282f87338bfc8a7efebe11",
+      "sourcePath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-3eb358b0-e12d-4684-a310-f306d75b97da.png",
+      "dimensions": [
+        2048,
+        768
+      ],
+      "mode": "RGB",
+      "sha256": "fb04a0840eb463397a7e0dbb35ac83181a009024c8084b97b822cc569f8c79bd",
+      "references": [
+        {
+          "path": "images/c01-a-moss-cloak-v1.png",
+          "toolInputPath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-4dd37431-bcc0-4b37-9d7a-31218c00f240.png",
+          "role": "New candidate A character identity; temporary scene placeholder, not user-selected.",
+          "sha256": "82c7e52d2252162265a375ba026043ef8bb783bb0b4b433eae332fd6966bdbe8"
+        },
+        {
+          "path": "../../glowworm-cavern/p1/images/k01-pasture-entrance-v3.png",
+          "toolInputPath": "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/glowworm-cavern/p1/images/k01-pasture-entrance-v3.png",
+          "role": "Approved 5-1 landscape: opaque gouache, handmade terrain edges and lateral readability.",
+          "sha256": "5f2c57c02e5966a1acc61415b21447f8032f710cf9203f8223babd017fa82ced"
+        },
+        {
+          "path": "images/k01-hobbiton-daylight-v1.png",
+          "toolInputPath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-1fbeb1bf-aa97-45ae-9e51-2e52b0b604aa.png",
+          "role": "New K01 continuity reference: round door, oak, cottage geography and Gandalf.",
+          "sha256": "077853a99c6f1a23882fba8fa0c5afe30b20503021752040adc6cf2824c0239b"
+        }
+      ],
+      "postProcessing": "None; copied original tool bytes.",
+      "visualReview": "Superseded; retained for revision comparison."
+    },
+    {
+      "id": "K03 / H01",
+      "version": 1,
+      "status": "superseded",
+      "title": "Mordor and the four fire states",
+      "titleZh": "魔多火焰教学与四态",
+      "purpose": "Hazard teaching composition",
+      "image": "images/k03-h01-mordor-flame-cycle-v1.png",
+      "prompt": "prompts/k03-h01-mordor-flame-cycle-v1.txt",
+      "promptSha256": "a7e05932418bd7bc642d34e88e3d71dc50fa0a2aaf2032f2f6252f401a452cc1",
+      "sourcePath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-4376b9f1-5329-42df-9005-197ce3ac6ea2.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "dcb4f45a9534450456251ab0dfe207d634d9a15947cf49c27712dc51b3da03ef",
+      "references": [
+        {
+          "path": "images/c01-a-moss-cloak-v1.png",
+          "toolInputPath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-4dd37431-bcc0-4b37-9d7a-31218c00f240.png",
+          "role": "New candidate A character identity; temporary scene placeholder, not user-selected.",
+          "sha256": "82c7e52d2252162265a375ba026043ef8bb783bb0b4b433eae332fd6966bdbe8"
+        },
+        {
+          "path": "../../../docs/evidence/2026-09-30-alpine-final/10-summit-sunrise.png",
+          "toolInputPath": "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/docs/evidence/2026-09-30-alpine-final/10-summit-sunrise.png",
+          "role": "Accepted 5-2 final runtime-rendered sunrise frame: medium, atmosphere and small-hero landscape framing.",
+          "sha256": "67c1965bb724b238222ca91f7fcce1de7196550f4eb7e85714788c16aecfe767"
+        }
+      ],
+      "postProcessing": "None; copied original tool bytes.",
+      "visualReview": "Superseded; retained for revision comparison."
+    },
+    {
+      "id": "K05 / H02",
+      "version": 1,
+      "status": "superseded",
+      "title": "Gollum pursuit and readable escape",
+      "titleZh": "咕噜追逐与可读逃生路线",
+      "purpose": "Pursuit composition and pose studies",
+      "image": "images/k05-h02-gollum-pursuit-v1.png",
+      "prompt": "prompts/k05-h02-gollum-pursuit-v1.txt",
+      "promptSha256": "c2b3a2e148e359d8bf62587fdca0e391b5b5c30bfc1d8ba73a42632e3dc90a33",
+      "sourcePath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-668b5962-6b91-4c0a-85d1-258f72c5edca.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "a878e52831e34430b9bbfad58e503bf9cde163c5e9483db08122dd3023e3eb46",
+      "references": [
+        {
+          "path": "images/c01-a-moss-cloak-v1.png",
+          "toolInputPath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-4dd37431-bcc0-4b37-9d7a-31218c00f240.png",
+          "role": "New candidate A character identity; temporary scene placeholder, not user-selected.",
+          "sha256": "82c7e52d2252162265a375ba026043ef8bb783bb0b4b433eae332fd6966bdbe8"
+        },
+        {
+          "path": "../../../docs/evidence/2026-09-30-alpine-final/10-summit-sunrise.png",
+          "toolInputPath": "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/docs/evidence/2026-09-30-alpine-final/10-summit-sunrise.png",
+          "role": "Accepted 5-2 final runtime-rendered sunrise frame: medium, atmosphere and small-hero landscape framing.",
+          "sha256": "67c1965bb724b238222ca91f7fcce1de7196550f4eb7e85714788c16aecfe767"
+        },
+        {
+          "path": "images/k03-h01-mordor-flame-cycle-v1.png",
+          "toolInputPath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-4376b9f1-5329-42df-9005-197ce3ac6ea2.png",
+          "role": "New K03 painted volcanic palette and material reference.",
+          "sha256": "dcb4f45a9534450456251ab0dfe207d634d9a15947cf49c27712dc51b3da03ef"
+        }
+      ],
+      "postProcessing": "None; copied original tool bytes.",
+      "visualReview": "Superseded; retained for revision comparison."
+    },
+    {
+      "id": "K05 / H02",
+      "version": 2,
+      "status": "superseded",
+      "title": "Gollum pursuit and readable escape",
+      "titleZh": "咕噜追逐与可读逃生路线",
+      "purpose": "Pursuit composition and pose studies",
+      "image": "images/k05-h02-gollum-pursuit-v2.png",
+      "prompt": "prompts/k05-h02-gollum-pursuit-v2.txt",
+      "promptSha256": "047f385c7ffaf63d75678742f0e7f58230d193dda9813c5d9fa5cdd7d766b80d",
+      "sourcePath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-01ea6c05-ffa6-4c1d-bfed-b1aec50c4c9c.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "5785e0bc81d6c73593a30c76538dae84dfd753260cf868198db74ec35272d839",
+      "references": [
+        {
+          "path": "images/k05-h02-gollum-pursuit-v1.png",
+          "toolInputPath": "/Users/rione1/.codex/generated_images/01a0f217-219d-74b2-8a0d-ca9021e52989/exec-668b5962-6b91-4c0a-85d1-258f72c5edca.png",
+          "role": "Edit target: previous version; invariants and targeted correction are stated in the exact prompt.",
+          "sha256": "a878e52831e34430b9bbfad58e503bf9cde163c5e9483db08122dd3023e3eb46"
+        }
+      ],
+      "postProcessing": "None; copied original tool bytes.",
+      "visualReview": "Superseded; retained for revision comparison."
+    }
+  ],
+  "additionalCostumeRequest": "2026-10-01: The user requested two additional protagonist concepts that fit the 5-3 setting more closely. C and D are candidates; no selection was made."
+}

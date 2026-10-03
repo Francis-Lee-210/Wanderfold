@@ -9,6 +9,7 @@ import 'campaign/campaign_controller.dart';
 import 'campaign/campaign_page.dart';
 import 'gameplay/movement_test_room_screen.dart';
 import 'presentation/paper_palette.dart';
+import 'presentation/paper_theme.dart';
 import 'preferences/preferences_controller.dart';
 import 'preferences/preferences_page.dart';
 import 'preferences/preferences_scope.dart';
@@ -198,16 +199,7 @@ class _SwayboundAppState extends State<SwayboundApp>
         ),
       ],
       routes: {Navigator.defaultRouteName: _home},
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: PaperPalette.moss,
-          primary: PaperPalette.ink,
-          surface: PaperPalette.paper,
-          secondary: PaperPalette.light,
-        ),
-        scaffoldBackgroundColor: PaperPalette.mist,
-        useMaterial3: true,
-      ),
+      theme: paperTheme(),
     ),
   );
 }
@@ -332,12 +324,8 @@ class SwayboundHome extends StatelessWidget {
                           ),
                           const SizedBox(height: 24),
                           FilledButton.icon(
-                            onPressed: () => Navigator.of(context).push(
-                              MaterialPageRoute<void>(
-                                builder: (_) =>
-                                    CampaignPage(controller: campaign),
-                              ),
-                            ),
+                            onPressed: () =>
+                                openOfficialJourney(context, campaign),
                             icon: const Icon(Icons.auto_stories_outlined),
                             label: const Padding(
                               padding: EdgeInsets.symmetric(vertical: 10),

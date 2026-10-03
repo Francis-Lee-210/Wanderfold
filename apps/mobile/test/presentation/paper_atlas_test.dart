@@ -25,6 +25,7 @@ void main() {
         'ferryPlatform',
         'tiltElevator',
         'prismBridge',
+        'flameVent',
       };
       for (final kind in ComponentKind.values) {
         if (alpineKinds.contains(kind) ||

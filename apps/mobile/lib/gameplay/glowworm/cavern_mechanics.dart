@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import '../../levels/component_catalogue.dart';
 import '../../levels/level_document_v2.dart';
 import '../input/world_input_frame.dart';
+import '../input/sound_pulse_trigger.dart';
 import '../world/compass_bridge.dart';
 import '../movement/game_tuning.dart';
 import '../movement/player_input_frame.dart';
@@ -91,7 +92,8 @@ class CavernMechanics {
   final _stationDwell = <String, int>{};
   final _prismOrigins = <String, int>{};
   double lampSeconds = 0, lampRadius = 160, currentForce = 0, _slideSpeed = 360;
-  int facing = 1, _lastPulse = -1, _minimumTick = 0, _age = 0;
+  int facing = 1, _minimumTick = 0, _age = 0;
+  final _soundPulse = SoundPulseTrigger();
   bool get enabled => entities.isNotEmpty;
   Iterable<LevelEntity> of(ComponentKind kind) =>
       _byKind[kind] ?? const <LevelEntity>[];
@@ -182,13 +184,7 @@ class CavernMechanics {
     lampSeconds = math.max(0, lampSeconds - dt);
     final lampAreas = of(ComponentKind.headlamp)
         .where((e) => cavernBounds(e).overlaps(body));
-    final pulse = world.usable(
-      ChannelSource.audioPulse,
-      tick,
-      minimumTick: _minimumTick,
-    );
-    if (pulse != null && pulse.value == 1 && pulse.sequence > _lastPulse) {
-      _lastPulse = pulse.sequence;
+    if (_soundPulse.take(world, tick, minimumTick: _minimumTick)) {
       if (!suppressSoundPulse && lampAreas.isNotEmpty) {
         final lamp = lampAreas.first;
         lampSeconds = lamp.integer('durationMs') / 1000;
@@ -406,7 +402,7 @@ class CavernMechanics {
     _stationDwell.clear();
     _prismOrigins.clear();
     _minimumTick = tick + 1;
-    _lastPulse = -1;
+    _soundPulse.reset();
   }
 
   void reset(int tick, {bool replenish = true}) {

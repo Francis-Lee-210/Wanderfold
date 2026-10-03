@@ -1,4 +1,5 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { render } from '../test/router'
+import { cleanup, fireEvent, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { GuideSidebar } from './GuideSidebar'
 import { HelpButton } from './HelpButton'
@@ -55,7 +56,9 @@ describe('accessible learning surfaces', () => {
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'compass' } })
     fireEvent.change(screen.getByLabelText('Guide category'), { target: { value: 'Mechanism Guide' } })
     expect(screen.getByRole('link', { name: 'Compass bridge' })).toHaveAttribute('href', '/learn#mechanism-compassBridge')
-    history.replaceState(null, '', '/learn#movement'); fireEvent(window, new HashChangeEvent('hashchange'))
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: '' } })
+    fireEvent.change(screen.getByLabelText('Guide category'), { target: { value: '' } })
+    fireEvent.click(screen.getByRole('link', { name: 'Meet the traveller: movement and jump' }))
     expect(screen.getByRole('heading', { name: 'Meet the traveller: movement and jump' })).toBeInTheDocument()
   })
 })

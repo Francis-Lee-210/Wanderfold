@@ -1,0 +1,14 @@
+
+> @journalocracy/web@0.0.0 pretest:routing
+> npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/web@0.0.0 test:routing
+> node scripts/router-browser-check.mjs
+
+Chromium: client-only account/community/profile/fixed-version/Learn navigation, filter/hash Back/Forward, delayed sign-out stay/leave/failure/recovery, session cleanup/broadcast, direct entry/refresh and invalid-link guards passed
+WebKit: client-only account/community/profile/fixed-version/Learn navigation, filter/hash Back/Forward, delayed sign-out stay/leave/failure/recovery, session cleanup/broadcast, direct entry/refresh and invalid-link guards passed

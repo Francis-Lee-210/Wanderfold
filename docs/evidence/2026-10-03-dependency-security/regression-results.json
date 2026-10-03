@@ -1,0 +1,139 @@
+[
+  {
+    "label": "combined-check",
+    "command": "npm",
+    "args": [
+      "run",
+      "check"
+    ],
+    "cwd": "<combined-checkout>",
+    "exit": 0,
+    "log": "/tmp/security-combined-check.log"
+  },
+  {
+    "label": "main-db-migrate",
+    "command": "npm",
+    "args": [
+      "run",
+      "db:migrate:test",
+      "--workspace",
+      "@journalocracy/api"
+    ],
+    "cwd": "<security-checkout>",
+    "exit": 0,
+    "log": "/tmp/security-main-db-migrate.log"
+  },
+  {
+    "label": "main-integration",
+    "command": "npm",
+    "args": [
+      "run",
+      "test:integration",
+      "--workspace",
+      "@journalocracy/api"
+    ],
+    "cwd": "<security-checkout>",
+    "exit": 0,
+    "log": "/tmp/security-main-integration.log"
+  },
+  {
+    "label": "browser-identity",
+    "command": "node",
+    "args": [
+      "apps/web/scripts/identity-browser-check.mjs"
+    ],
+    "cwd": "<combined-checkout>",
+    "exit": 0,
+    "log": "/tmp/security-browser-identity.log"
+  },
+  {
+    "label": "browser-account-authoring",
+    "command": "node",
+    "args": [
+      "apps/web/scripts/account-authoring-browser-check.mjs"
+    ],
+    "cwd": "<combined-checkout>",
+    "exit": 0,
+    "log": "/tmp/security-browser-account-authoring.log"
+  },
+  {
+    "label": "browser-versions",
+    "command": "node",
+    "args": [
+      "apps/web/scripts/saved-versions-browser-check.mjs"
+    ],
+    "cwd": "<combined-checkout>",
+    "exit": 0,
+    "log": "/tmp/security-browser-versions.log"
+  },
+  {
+    "label": "browser-publication",
+    "command": "node",
+    "args": [
+      "apps/web/scripts/issue50-browser-journey.mjs"
+    ],
+    "cwd": "<combined-checkout>",
+    "exit": 0,
+    "log": "/tmp/security-browser-publication.log"
+  },
+  {
+    "label": "browser-authorization",
+    "command": "node",
+    "args": [
+      "apps/web/scripts/authorization-browser-check.mjs"
+    ],
+    "cwd": "<combined-checkout>",
+    "exit": 0,
+    "log": "/tmp/security-browser-authorization.log"
+  },
+  {
+    "label": "browser-project-navigation",
+    "command": "node",
+    "args": [
+      "apps/web/scripts/project-navigation-browser-check.mjs"
+    ],
+    "cwd": "<combined-checkout>",
+    "exit": 0,
+    "log": "/tmp/security-browser-project-navigation.log"
+  },
+  {
+    "label": "browser-routing",
+    "command": "node",
+    "args": [
+      "apps/web/scripts/router-browser-check.mjs"
+    ],
+    "cwd": "<combined-checkout>",
+    "exit": 0,
+    "log": "/tmp/security-browser-routing.log"
+  },
+  {
+    "label": "browser-password",
+    "command": "node",
+    "args": [
+      "apps/web/scripts/password-browser-check.mjs"
+    ],
+    "cwd": "<combined-checkout>",
+    "exit": 0,
+    "log": "/tmp/security-browser-password.log"
+  },
+  {
+    "label": "browser-responsive",
+    "command": "node",
+    "args": [
+      "apps/web/scripts/responsive-browser-check.mjs"
+    ],
+    "cwd": "<combined-checkout>",
+    "exit": 0,
+    "log": "/tmp/security-browser-responsive.log"
+  },
+  {
+    "label": "browser-learn",
+    "command": "node",
+    "args": [
+      "apps/web/scripts/learn-browser-check.mjs"
+    ],
+    "cwd": "<combined-checkout>",
+    "exit": 0,
+    "log": "/tmp/security-browser-learn.log"
+  }
+]

@@ -144,10 +144,11 @@ void main() {
     final old = jsonDecode(progress.encode()) as Map<String, dynamic>;
     old['schemaVersion'] = 1;
     old.remove('resumes');
+    old.remove('legacyRoundDoorAccess');
     final decoded = CampaignProgress.decode(resign(old));
     expect(decoded.cleared[level.id]!.bestDurationMs, 10000);
     expect(decoded.resumes, isEmpty);
-    expect(jsonDecode(decoded.encode())['schemaVersion'], 2);
+    expect(jsonDecode(decoded.encode())['schemaVersion'], 3);
   });
 
   test('invalid resume record is isolated from completed stages', () {

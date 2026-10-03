@@ -1,5 +1,11 @@
 # Swaybound local API
 
+Camera colour/brightness gameplay was retired on 2026-10-02. Legacy documents
+remain readable, but camera mechanisms/channels cannot create new shared
+snapshots or run in the current Mobile/desktop engine. The workshop palette hides
+the two retired devices; existing drafts can still remove them and undo edits.
+QR/PIN playtest entry is preserved. See the [retirement evidence](../../docs/evidence/2026-10-02-campus-comic-review/README.md).
+
 This expanded branch runs Fastify, Better Auth 1.7.3, Prisma 7.10.0 and real PostgreSQL. It implements username or verified-email identity/local recovery mail, server-owned multi-map drafts, revision checks, archive/restore, immutable snapshots, temporary PIN/QR-token sessions and idempotent client reports. Web/mobile playtests are connected. Local publication/moderation APIs support fixed approved versions, public profiles, visibility controls and private community reports; the Web author/community/moderation interface is connected. Public-play APIs issue separate seven-day result capabilities and expose owner-only version-correlated results. Mobile fixed-version loading, public gameplay and result delivery are connected; see the [joint local evidence](../../docs/evidence/2026-09-09-publication-api/README.md) for the checks and remaining physical-device limits.
 
 For a first-time clone, follow the [Team Playtest Guide](../../docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#3-run-the-full-local-workshop). Publishing this source on GitHub does not expose the API: it still accepts only the configured loopback transport.

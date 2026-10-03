@@ -1,0 +1,841 @@
+{
+  "schemaVersion": 1,
+  "kind": "concept-phone-expansion-review-only",
+  "date": "2026-10-03",
+  "sourceCommit": "a49b8d2a9fb37037b7e9aa5de61d008a2a3d1475",
+  "generator": "Built-in image_gen",
+  "selected": [],
+  "sourceDocuments": [
+    "docs/SWAYBOUND_STORY_CG_GUIDE.md",
+    "docs/SWAYBOUND_CHAPTERS_1_TO_4_COMIC_ART_REMAKE_GUIDE.md",
+    "docs/SWAYBOUND_CAMPAIGN.md"
+  ],
+  "targetRatios": [
+    "16:9",
+    "19.5:9",
+    "20:9",
+    "21:9"
+  ],
+  "overviewToShot": "Full original page, focus proposed panel, dissolve to independent expanded artwork.",
+  "notes": [
+    "30 unique images map to 36 panel entries. S01 A/B share six expanded shots.",
+    "Raw generated PNGs copied without re-encoding, programmatic cropping or image editing.",
+    "Cover rendering crops painted overscan only; review framing is not production safe-area metadata.",
+    "Generated poses/scenery can differ from overview; seamless registration is not verified.",
+    "All candidates remain unselected; no application/runtime integration.",
+    "S03 overview and Book opens updated again after user identified incorrect hinge attachment; previous thin leaf was not accepted as a correct book turn.",
+    "S03 overview and Book opens v4 rotate the printed book illustrations 180 degrees for the student reading position. Book geometry remains based on the spine-hinge revision. Other scenery remains upright."
+  ],
+  "panels": [
+    {
+      "id": "s01-01-campus",
+      "page": "S01",
+      "label": "Campus",
+      "image": "images/s01-01-campus-phone-v1.png",
+      "width": 1915,
+      "height": 821,
+      "sha256": "9bbc485873c29aad2f3b4e22b8250e3b0a4a376570e88aa712d5bad251952d6a",
+      "prompt": "prompts/s01-01-campus-phone-v1.txt",
+      "references": [
+        {
+          "path": "art/story-cg/concepts/2026-10-03/images/s01-b-campus-expressive-v3-no-teacher.png",
+          "sha256": "8ccd477189ced9565ac06c77ede18af53b752c64fbd9a97f22ba3cf9bbd5b739"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-b7b3dbca-c2c5-4cf8-b04c-3ab986899535.png",
+      "status": "candidate - awaiting user selection"
+    },
+    {
+      "id": "s01-02-coffee",
+      "page": "S01",
+      "label": "Coffee",
+      "image": "images/s01-02-coffee-phone-v1.png",
+      "width": 1916,
+      "height": 821,
+      "sha256": "138adbdef271564fd6175cb414b94e879510b88d4c947f89556ee6e837feb9f4",
+      "prompt": "prompts/s01-02-coffee-phone-v1.txt",
+      "references": [
+        {
+          "path": "art/story-cg/concepts/2026-10-03/images/s01-b-campus-expressive-v3-no-teacher.png",
+          "sha256": "8ccd477189ced9565ac06c77ede18af53b752c64fbd9a97f22ba3cf9bbd5b739"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-a90347f9-c9a7-4788-8a60-6fb8a1175144.png",
+      "status": "candidate - awaiting user selection"
+    },
+    {
+      "id": "s01-03-lecture",
+      "page": "S01",
+      "label": "Lecture",
+      "image": "images/s01-03-lecture-phone-v1.png",
+      "width": 1916,
+      "height": 821,
+      "sha256": "ad7040f2458f5e3e1a7caaa2040cc82f4be0c04fcfbf04195505c96dd3e85889",
+      "prompt": "prompts/s01-03-lecture-phone-v1.txt",
+      "references": [
+        {
+          "path": "art/story-cg/concepts/2026-10-03/images/s01-b-campus-expressive-v3-no-teacher.png",
+          "sha256": "8ccd477189ced9565ac06c77ede18af53b752c64fbd9a97f22ba3cf9bbd5b739"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-9a3f364c-5070-4820-b53d-89a05f6bcfb8.png",
+      "status": "candidate - awaiting user selection"
+    },
+    {
+      "id": "s01-04-homework",
+      "page": "S01",
+      "label": "Homework",
+      "image": "images/s01-04-homework-phone-v1.png",
+      "width": 1916,
+      "height": 821,
+      "sha256": "9e70b6974ca1d42ea77f3fdc2a7e8be28a56a1795548e38b18e25f7ac0f9be41",
+      "prompt": "prompts/s01-04-homework-phone-v1.txt",
+      "references": [
+        {
+          "path": "art/story-cg/concepts/2026-10-03/images/s01-b-campus-expressive-v3-no-teacher.png",
+          "sha256": "8ccd477189ced9565ac06c77ede18af53b752c64fbd9a97f22ba3cf9bbd5b739"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-c69d75b0-6ae2-49a2-964f-52c88fbbbb3d.png",
+      "status": "candidate - awaiting user selection"
+    },
+    {
+      "id": "s01-05-yawn",
+      "page": "S01",
+      "label": "Yawn",
+      "image": "images/s01-05-yawn-phone-v2.png",
+      "width": 1916,
+      "height": 821,
+      "sha256": "b6ed6c1f7c867bdde21c6d31967d8d357f234cca4c817aaa48a45f3dc2ba3f54",
+      "prompt": "prompts/s01-05-yawn-phone-v2.txt",
+      "references": [
+        {
+          "path": "art/story-cg/concepts/2026-10-03/phone/superseded/s01-05-yawn-phone-v1.png",
+          "sha256": "917c62270ee529db0b63854134519afd5830a057d529181085edac51f5fdd809"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-731c2c4c-300e-4c99-8603-ad0358f6460b.png",
+      "status": "candidate - awaiting user selection",
+      "history": [
+        {
+          "id": "s01-05-yawn",
+          "page": "S01",
+          "label": "Yawn",
+          "image": "superseded/s01-05-yawn-phone-v1.png",
+          "width": 1915,
+          "height": 821,
+          "sha256": "917c62270ee529db0b63854134519afd5830a057d529181085edac51f5fdd809",
+          "prompt": "prompts/s01-05-yawn-phone-v1.txt",
+          "references": [
+            {
+              "path": "art/story-cg/concepts/2026-10-03/images/s01-b-campus-expressive-v3-no-teacher.png",
+              "sha256": "8ccd477189ced9565ac06c77ede18af53b752c64fbd9a97f22ba3cf9bbd5b739"
+            }
+          ],
+          "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-ab3b22d7-e1d1-4b43-be09-2ad5c727eba7.png",
+          "status": "superseded"
+        }
+      ],
+      "revisionReason": "Remove ONLY the small open coloured palette at lower right of the laptop. Replace it with the existing wood desktop, keeping mug, books and all other objects unchanged. This is early campus life BEFORE bookshop gift: no palette or magical painting kit belongs in scene. Preserve student yawn, hands, face, costume, room, composition and exact wide ratio."
+    },
+    {
+      "id": "s01-06-moon",
+      "page": "S01",
+      "label": "Moon",
+      "image": "images/s01-06-moon-phone-v1.png",
+      "width": 1916,
+      "height": 821,
+      "sha256": "f68903b7b5cb3763be8b5a10a7dba34cafef902c68996ec489bf46c7e9e12964",
+      "prompt": "prompts/s01-06-moon-phone-v1.txt",
+      "references": [
+        {
+          "path": "art/story-cg/concepts/2026-10-03/images/s01-b-campus-expressive-v3-no-teacher.png",
+          "sha256": "8ccd477189ced9565ac06c77ede18af53b752c64fbd9a97f22ba3cf9bbd5b739"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-b7b19f05-451c-4f4b-a5f4-30ad050dbcd2.png",
+      "status": "candidate - awaiting user selection"
+    },
+    {
+      "id": "s02-01-bookshop",
+      "page": "S02",
+      "label": "Bookshop",
+      "image": "images/s02-01-bookshop-phone-v1.png",
+      "width": 1916,
+      "height": 821,
+      "sha256": "fa0c0f514984d58e71df35fd4f5a1c3830fec81b03ad59ede6d4d3275cb60e1a",
+      "prompt": "prompts/s02-01-bookshop-phone-v1.txt",
+      "references": [
+        {
+          "path": "art/story-cg/concepts/2026-10-03/images/s02-bookshop-gift-v1.png",
+          "sha256": "f5a1c741939478430b93b5fa544a5059b27c0dd441c793c2bbf546250fc8c5aa"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-94f4f1c0-c334-4d8d-b84c-91b0cc3c7daa.png",
+      "status": "candidate - awaiting user selection"
+    },
+    {
+      "id": "s02-02-owner",
+      "page": "S02",
+      "label": "Owner",
+      "image": "images/s02-02-owner-phone-v1.png",
+      "width": 1916,
+      "height": 821,
+      "sha256": "fdc385e090d7b1efdad050d0b722949521411b521da2d9880866b5aeacd8517d",
+      "prompt": "prompts/s02-02-owner-phone-v1.txt",
+      "references": [
+        {
+          "path": "art/story-cg/concepts/2026-10-03/images/s02-bookshop-gift-v1.png",
+          "sha256": "f5a1c741939478430b93b5fa544a5059b27c0dd441c793c2bbf546250fc8c5aa"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-d126b1b6-8f91-451f-9cf5-64b81ece1a47.png",
+      "status": "candidate - awaiting user selection"
+    },
+    {
+      "id": "s02-03-cover",
+      "page": "S02",
+      "label": "Cover and hands",
+      "image": "images/s02-03-cover-phone-v1.png",
+      "width": 1916,
+      "height": 821,
+      "sha256": "87dad851877f03129cfa7ec3cd76dde58ff1d07f241a0c4bc36857981dff6b29",
+      "prompt": "prompts/s02-03-cover-phone-v1.txt",
+      "references": [
+        {
+          "path": "art/story-cg/concepts/2026-10-03/images/s02-bookshop-gift-v1.png",
+          "sha256": "f5a1c741939478430b93b5fa544a5059b27c0dd441c793c2bbf546250fc8c5aa"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-86165b46-bdd3-4e31-bd7f-9c23e6fd61ab.png",
+      "status": "candidate - awaiting user selection"
+    },
+    {
+      "id": "s02-04-empty-palette",
+      "page": "S02",
+      "label": "Empty palette",
+      "image": "images/s02-04-empty-palette-phone-v1.png",
+      "width": 1915,
+      "height": 821,
+      "sha256": "623d41ff42026608f33320aad4128b259fdfcd00e34b454e425e5a1b8cf223e6",
+      "prompt": "prompts/s02-04-empty-palette-phone-v1.txt",
+      "references": [
+        {
+          "path": "art/story-cg/concepts/2026-10-03/images/s02-bookshop-gift-v1.png",
+          "sha256": "f5a1c741939478430b93b5fa544a5059b27c0dd441c793c2bbf546250fc8c5aa"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-10d5a7c6-96bd-4676-82ff-e36a7f0877ea.png",
+      "status": "candidate - awaiting user selection"
+    },
+    {
+      "id": "s03-01-tired-student",
+      "page": "S03",
+      "label": "Tired student",
+      "image": "images/s03-01-tired-student-phone-v1.png",
+      "width": 1916,
+      "height": 821,
+      "sha256": "4c3fd5e48befd3482383ad8dcc91666677a8bf77dfdb43ae7a8dbe86d0039aa9",
+      "prompt": "prompts/s03-01-tired-student-phone-v1.txt",
+      "references": [
+        {
+          "path": "art/story-cg/concepts/2026-10-03/images/s03-comic-to-gouache-v1.png",
+          "sha256": "681a88eca411c42865fe2c5236a39cefb5bf214400c54d8f6a191c592180bf48"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-abe5c122-6f2c-4601-a9de-877f485da0e1.png",
+      "status": "candidate - awaiting user selection"
+    },
+    {
+      "id": "s03-02-book-opens",
+      "page": "S03",
+      "label": "Book opens",
+      "image": "images/s03-02-book-opens-phone-v4-reader-orientation.png",
+      "width": 1915,
+      "height": 821,
+      "sha256": "5065ddcef141cf4f9b349a863cd3963fd278c332fc64b83a90e0f64030efd1a0",
+      "prompt": "prompts/s03-02-book-opens-phone-v4-reader-orientation.txt",
+      "references": [
+        {
+          "path": "art/story-cg/concepts/2026-10-03/phone/images/s03-02-book-opens-phone-v3-spine-hinge.png",
+          "sha256": "543b9cb0e5156c77506fb8077307ef4b63887c15dbcb2028406dfcbb42596b4f"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-5b162c1b-76cc-4e31-96f2-5130e183bab4.png",
+      "status": "candidate - awaiting user selection",
+      "history": [
+        {
+          "id": "s03-02-book-opens",
+          "page": "S03",
+          "label": "Book opens",
+          "image": "superseded/s03-02-book-opens-phone-v1.png",
+          "width": 1916,
+          "height": 821,
+          "sha256": "d49a4c568a0efcb4fac7d18050b97ed6095880de2c027e9c1f03173827cbaf42",
+          "prompt": "prompts/s03-02-book-opens-phone-v1.txt",
+          "references": [
+            {
+              "path": "art/story-cg/concepts/2026-10-03/images/s03-comic-to-gouache-v1.png",
+              "sha256": "681a88eca411c42865fe2c5236a39cefb5bf214400c54d8f6a191c592180bf48"
+            }
+          ],
+          "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-ca1cc71a-6a2f-4dae-9c72-bf71d745a2ed.png",
+          "status": "superseded"
+        },
+        {
+          "id": "s03-02-book-opens",
+          "page": "S03",
+          "label": "Book opens",
+          "image": "images/s03-02-book-opens-phone-v2.png",
+          "width": 1915,
+          "height": 821,
+          "sha256": "830e7003f8a8f81363a1a964748101fc92a5ec9a36a8a1ab66eae335de6e0e58",
+          "prompt": "prompts/s03-02-book-opens-phone-v2.txt",
+          "references": [
+            {
+              "path": "art/story-cg/concepts/2026-10-03/phone/references/user-book-turn-correction.png",
+              "sha256": "d49a4c568a0efcb4fac7d18050b97ed6095880de2c027e9c1f03173827cbaf42"
+            }
+          ],
+          "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-5c01c5e7-f796-4df7-a0d4-fa3057aab21b.png",
+          "status": "superseded",
+          "revisionReason": "User requested physically coherent single-book page turn."
+        },
+        {
+          "id": "s03-02-book-opens",
+          "page": "S03",
+          "label": "Book opens",
+          "image": "images/s03-02-book-opens-phone-v3-spine-hinge.png",
+          "width": 1916,
+          "height": 821,
+          "sha256": "543b9cb0e5156c77506fb8077307ef4b63887c15dbcb2028406dfcbb42596b4f",
+          "prompt": "prompts/s03-02-book-opens-phone-v3-spine-hinge.txt",
+          "references": [
+            {
+              "path": "art/story-cg/concepts/2026-10-03/phone/images/s03-02-book-opens-phone-v2.png",
+              "sha256": "830e7003f8a8f81363a1a964748101fc92a5ec9a36a8a1ab66eae335de6e0e58"
+            }
+          ],
+          "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-7cb7c961-aace-425f-ac15-0da8855bd67b.png",
+          "status": "superseded",
+          "revisionReason": "User identified detached-looking leaf. Both inner page corners now join the central binding, including the front spine V."
+        }
+      ],
+      "revisionReason": "Printed landscape artwork rotated 180 degrees to read upright from the student position; existing page and spine geometry retained."
+    },
+    {
+      "id": "s03-03-paint-transition",
+      "page": "S03",
+      "label": "Paint transition",
+      "image": "images/s03-03-paint-transition-phone-v2.png",
+      "width": 1915,
+      "height": 821,
+      "sha256": "5e6259024669144333a8ccfe681fb78e131a3675abc2fd3908b719a63f20e846",
+      "prompt": "prompts/s03-03-paint-transition-phone-v2.txt",
+      "references": [
+        {
+          "path": "art/story-cg/concepts/2026-10-03/phone/superseded/s03-03-paint-transition-phone-v1.png",
+          "sha256": "04d5a125d5785c15a019590e6bd29348e82ec14dd5ef3e6e05991be815e2d8f2"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-7f157c3b-0c65-471c-bd7c-571bd5b1c234.png",
+      "status": "candidate - awaiting user selection",
+      "history": [
+        {
+          "id": "s03-03-paint-transition",
+          "page": "S03",
+          "label": "Paint transition",
+          "image": "superseded/s03-03-paint-transition-phone-v1.png",
+          "width": 1916,
+          "height": 821,
+          "sha256": "04d5a125d5785c15a019590e6bd29348e82ec14dd5ef3e6e05991be815e2d8f2",
+          "prompt": "prompts/s03-03-paint-transition-phone-v1.txt",
+          "references": [
+            {
+              "path": "art/story-cg/concepts/2026-10-03/images/s03-comic-to-gouache-v1.png",
+              "sha256": "681a88eca411c42865fe2c5236a39cefb5bf214400c54d8f6a191c592180bf48"
+            }
+          ],
+          "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-129abca2-eac6-4a0a-add0-cf1f4543f802.png",
+          "status": "superseded"
+        }
+      ],
+      "revisionReason": "Correct ONLY the book at bottom left: exactly one open teal hardback lies on desk with TWO ordinary thin illustrated interior pages meeting ONE central gutter. Both hardcovers sit UNDER paper. Remove left thick decorated hardcover masquerading as inside page and replace with thin ivory interior leaf carrying greenhill lakeart; keep physically coherent single pageblock below. Preserve outgoing paintwave, single flying student, palette, room, landscape, wide framing. No nested books or duplicate covers."
+    },
+    {
+      "id": "s03-04-arrival",
+      "page": "S03",
+      "label": "5-1 arrival",
+      "image": "images/s03-04-arrival-phone-v1.png",
+      "width": 1915,
+      "height": 821,
+      "sha256": "6b663df1600a8683ac4e7158975516a43e91b5aa270aca145663c221e06c85f7",
+      "prompt": "prompts/s03-04-arrival-phone-v1.txt",
+      "references": [
+        {
+          "path": "art/story-cg/concepts/2026-10-03/images/s03-comic-to-gouache-v1.png",
+          "sha256": "681a88eca411c42865fe2c5236a39cefb5bf214400c54d8f6a191c592180bf48"
+        },
+        {
+          "path": "docs/evidence/2026-09-28-glowworm-device-polish/pasture.png",
+          "sha256": "57d774d180f280630d4c637871b6a3ba1f2f7b90c25f75a2ae67a60d0079668d"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-45ad47b2-fc41-4aa7-815e-52d2f6b81149.png",
+      "status": "candidate - awaiting user selection"
+    },
+    {
+      "id": "s04-cyan-01-shore",
+      "page": "S04-CYAN",
+      "label": "Final shore",
+      "image": "images/s04-cyan-01-shore-phone-v1.png",
+      "width": 1916,
+      "height": 821,
+      "sha256": "c8f906356bbf88b4405b01a83696e31751f3d62617dff68233198effad469abf",
+      "prompt": "prompts/s04-cyan-01-shore-phone-v1.txt",
+      "references": [
+        {
+          "path": "art/story-cg/concepts/2026-10-03/images/s04-cyan-first-colour-v1.png",
+          "sha256": "d167ca9fc8b0bc76ad50f02a739bae8b3f1a365d1e8542ff2ae462e9038c67f5"
+        },
+        {
+          "path": "docs/evidence/2026-09-28-glowworm-cave-review/docked-ferry.png",
+          "sha256": "7498f621e5f9ae4ea394bcf14d65028ede8559fd1ea42af95f5a269f96881d03"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-8ea0e839-97eb-43cc-b92e-d03efef21141.png",
+      "status": "candidate - awaiting user selection"
+    },
+    {
+      "id": "s04-cyan-02-light",
+      "page": "S04-CYAN",
+      "label": "Light arrives",
+      "image": "images/s04-cyan-02-light-phone-v1.png",
+      "width": 1915,
+      "height": 821,
+      "sha256": "12bd8a676773d6587f0ccf6eba98cc6d2fad86c7c9d789cc76ff5191c511267d",
+      "prompt": "prompts/s04-cyan-02-light-phone-v1.txt",
+      "references": [
+        {
+          "path": "art/story-cg/concepts/2026-10-03/images/s04-cyan-first-colour-v1.png",
+          "sha256": "d167ca9fc8b0bc76ad50f02a739bae8b3f1a365d1e8542ff2ae462e9038c67f5"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-816dedc8-feaa-4e54-b956-d2ba884e2406.png",
+      "status": "candidate - awaiting user selection"
+    },
+    {
+      "id": "s04-cyan-03-pigment",
+      "page": "S04-CYAN",
+      "label": "First pigment",
+      "image": "images/s04-cyan-03-pigment-phone-v2.png",
+      "width": 1915,
+      "height": 821,
+      "sha256": "4ebb8457158b98f4f95ce55d42fd2d9a33549d3f58b478fd0fc9f5b80953b2cb",
+      "prompt": "prompts/s04-cyan-03-pigment-phone-v2.txt",
+      "references": [
+        {
+          "path": "art/story-cg/concepts/2026-10-03/phone/superseded/s04-cyan-03-pigment-phone-v1.png",
+          "sha256": "a542a9f71a2838395759230bcc2647b730f7840814d7c6e1913fd8e3cdfedd0b"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-107a2b4f-6b35-44f1-8e9e-9b882c687c0a.png",
+      "status": "candidate - awaiting user selection",
+      "history": [
+        {
+          "id": "s04-cyan-03-pigment",
+          "page": "S04-CYAN",
+          "label": "First pigment",
+          "image": "superseded/s04-cyan-03-pigment-phone-v1.png",
+          "width": 1916,
+          "height": 821,
+          "sha256": "a542a9f71a2838395759230bcc2647b730f7840814d7c6e1913fd8e3cdfedd0b",
+          "prompt": "prompts/s04-cyan-03-pigment-phone-v1.txt",
+          "references": [
+            {
+              "path": "art/story-cg/concepts/2026-10-03/images/s04-cyan-first-colour-v1.png",
+              "sha256": "d167ca9fc8b0bc76ad50f02a739bae8b3f1a365d1e8542ff2ae462e9038c67f5"
+            }
+          ],
+          "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-96e64c53-1276-4acb-b5be-f0170534d6e3.png",
+          "status": "superseded"
+        }
+      ],
+      "revisionReason": "Remove ONLY the SMALL duplicate traveller at FAR LEFT with its miniature palette, filling that area with natural unoccupied rocky cave shore. Keep the ONE large central traveller and large 12well palette exactly as drawn, cyan only first top-leftwell. Smooth environment into ONE coherent cave shore scene. No second person, collage/inset or extra palette. Keep complete foreground hood, hands, palette and wide edge-to-edge art."
+    },
+    {
+      "id": "s04-white-01-summit",
+      "page": "S04-WHITE",
+      "label": "Summit",
+      "image": "images/s04-white-01-summit-phone-v1.png",
+      "width": 1915,
+      "height": 821,
+      "sha256": "52062499eb47dd13445e2c9fc6bec22aaf7e7432375864386da732d635d45754",
+      "prompt": "prompts/s04-white-01-summit-phone-v1.txt",
+      "references": [
+        {
+          "path": "art/story-cg/concepts/2026-10-03/images/s04-white-second-colour-v1.png",
+          "sha256": "601f4757e5d567a2b41deb31a0563ecf89de0b70de7153f4e4a511d2d1ddf07b"
+        },
+        {
+          "path": "docs/evidence/2026-09-30-alpine-final/10-summit-sunrise.png",
+          "sha256": "67c1965bb724b238222ca91f7fcce1de7196550f4eb7e85714788c16aecfe767"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-2f74362d-b010-4dcc-aad5-d87bb089b439.png",
+      "status": "candidate - awaiting user selection"
+    },
+    {
+      "id": "s04-white-02-snowflake",
+      "page": "S04-WHITE",
+      "label": "Snowflake",
+      "image": "images/s04-white-02-snowflake-phone-v2.png",
+      "width": 1915,
+      "height": 821,
+      "sha256": "25a4f2a0e60cb4b7d6d56a96809957ad9aaca55649ef9c029e984dfb140df508",
+      "prompt": "prompts/s04-white-02-snowflake-phone-v2.txt",
+      "references": [
+        {
+          "path": "art/story-cg/concepts/2026-10-03/phone/superseded/s04-white-02-snowflake-phone-v1.png",
+          "sha256": "6197b406b7fe1cbaa1903bf358fa0845c7d5ce912d388d663e4c5be635472bc2"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-b7deea94-478b-4173-9f5a-d80bdeb1b088.png",
+      "status": "candidate - awaiting user selection",
+      "history": [
+        {
+          "id": "s04-white-02-snowflake",
+          "page": "S04-WHITE",
+          "label": "Snowflake",
+          "image": "superseded/s04-white-02-snowflake-phone-v1.png",
+          "width": 1916,
+          "height": 821,
+          "sha256": "6197b406b7fe1cbaa1903bf358fa0845c7d5ce912d388d663e4c5be635472bc2",
+          "prompt": "prompts/s04-white-02-snowflake-phone-v1.txt",
+          "references": [
+            {
+              "path": "art/story-cg/concepts/2026-10-03/images/s04-white-second-colour-v1.png",
+              "sha256": "601f4757e5d567a2b41deb31a0563ecf89de0b70de7153f4e4a511d2d1ddf07b"
+            }
+          ],
+          "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-26e112a2-24e6-4332-84e2-9c6e2ba4edb8.png",
+          "status": "superseded"
+        }
+      ],
+      "revisionReason": "Remove duplicate figure and make the snowflake precede the second pigment."
+    },
+    {
+      "id": "s04-white-03-pigment",
+      "page": "S04-WHITE",
+      "label": "Second pigment",
+      "image": "images/s04-white-03-pigment-phone-v2.png",
+      "width": 1915,
+      "height": 821,
+      "sha256": "e8f0a6283dd79a941b2819fcf06b3cddc76eb26d0f4cda9ef965bcce1c558ae3",
+      "prompt": "prompts/s04-white-03-pigment-phone-v2.txt",
+      "references": [
+        {
+          "path": "art/story-cg/concepts/2026-10-03/phone/superseded/s04-white-03-pigment-phone-v1.png",
+          "sha256": "74eb5f39ef6c9f03952baec76c070dad340e80260ac607d8ab773c4afe9e6d68"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-49c1e4e1-056b-47e9-a5ff-d4d32e12b848.png",
+      "status": "candidate - awaiting user selection",
+      "history": [
+        {
+          "id": "s04-white-03-pigment",
+          "page": "S04-WHITE",
+          "label": "Second pigment",
+          "image": "superseded/s04-white-03-pigment-phone-v1.png",
+          "width": 1915,
+          "height": 821,
+          "sha256": "74eb5f39ef6c9f03952baec76c070dad340e80260ac607d8ab773c4afe9e6d68",
+          "prompt": "prompts/s04-white-03-pigment-phone-v1.txt",
+          "references": [
+            {
+              "path": "art/story-cg/concepts/2026-10-03/images/s04-white-second-colour-v1.png",
+              "sha256": "601f4757e5d567a2b41deb31a0563ecf89de0b70de7153f4e4a511d2d1ddf07b"
+            }
+          ],
+          "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-cebb383a-f04a-4c99-914f-17c5100fd6af.png",
+          "status": "superseded"
+        }
+      ],
+      "revisionReason": "Remove ONLY the SMALL seated duplicate alpine traveller at FAR LEFT and their miniature palette. Fill removed area with naturally continuous snow-covered rocks, mountain landscape. The shot is FIRST-PERSON with ONLY two foreground gloved hands and their one full 12well palette. Preserve cyan firstwell, raised opaquewhite secondwell,10emptywells, same paint, entire palette visible, panoramic mountain dawn."
+    },
+    {
+      "id": "s05-01-tower",
+      "page": "S05",
+      "label": "Tower traveller",
+      "image": "images/s05-01-tower-phone-v1.png",
+      "width": 1915,
+      "height": 821,
+      "sha256": "9c3815deb1ce4bba5a3957a5e1bf4414d983ff75157d20653644531b3026c958",
+      "prompt": "prompts/s05-01-tower-phone-v1.txt",
+      "references": [
+        {
+          "path": "art/story-cg/concepts/2026-10-03/images/s05-tower-full-palette-v2.png",
+          "sha256": "0d721e9a536ff5ab529b0cb3593c525cfae5a58693c4d89b45d6c906823db5fd"
+        },
+        {
+          "path": "docs/evidence/2026-10-02-scenic-refinement/tower-full-panorama.png",
+          "sha256": "bca24e3dbc8894ff9d24439990a4576457afca3e8768e742b47831c1288a2d6c"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-215ed402-6603-45e6-b233-08022cdb460d.png",
+      "status": "candidate - awaiting user selection"
+    },
+    {
+      "id": "s05-02-full-palette",
+      "page": "S05",
+      "label": "Full palette",
+      "image": "images/s05-02-full-palette-phone-v1.png",
+      "width": 1916,
+      "height": 821,
+      "sha256": "438247fea922b6af1f3cf03a914180ffc19ab6f2c28119cc2f8652a801c8767c",
+      "prompt": "prompts/s05-02-full-palette-phone-v1.txt",
+      "references": [
+        {
+          "path": "art/story-cg/concepts/2026-10-03/images/s05-tower-full-palette-v2.png",
+          "sha256": "0d721e9a536ff5ab529b0cb3593c525cfae5a58693c4d89b45d6c906823db5fd"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-7b4a1601-3bd0-427a-8a39-8a053053e90d.png",
+      "status": "candidate - awaiting user selection"
+    },
+    {
+      "id": "s05-03-memory",
+      "page": "S05",
+      "label": "Memory wash",
+      "image": "images/s05-03-memory-phone-v1.png",
+      "width": 1916,
+      "height": 821,
+      "sha256": "2f6cba4e0eb730c95a12b96764997d5982f27db6d01c036b4777122f855d9349",
+      "prompt": "prompts/s05-03-memory-phone-v1.txt",
+      "references": [
+        {
+          "path": "art/story-cg/concepts/2026-10-03/images/s05-tower-full-palette-v2.png",
+          "sha256": "0d721e9a536ff5ab529b0cb3593c525cfae5a58693c4d89b45d6c906823db5fd"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-434ace92-3620-4281-ba17-7d3373eac217.png",
+      "status": "candidate - awaiting user selection"
+    },
+    {
+      "id": "s05-04-orchard",
+      "page": "S05",
+      "label": "Orchard handoff",
+      "image": "images/s05-04-orchard-phone-v1.png",
+      "width": 1915,
+      "height": 821,
+      "sha256": "41d368c82c115e71013ce73eeeb4a0ab820770cd1e10885fe7d464083706e3b2",
+      "prompt": "prompts/s05-04-orchard-phone-v1.txt",
+      "references": [
+        {
+          "path": "art/story-cg/concepts/2026-10-03/images/s05-tower-full-palette-v2.png",
+          "sha256": "0d721e9a536ff5ab529b0cb3593c525cfae5a58693c4d89b45d6c906823db5fd"
+        },
+        {
+          "path": "docs/evidence/2026-10-02-scenic-refinement/orchard-entry.png",
+          "sha256": "2e16bedf1459653b5a79c3933e747e47b4b28f7f39b1115d7884b5b586d62433"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-ec67fe9d-7525-4034-b38a-44326277bb55.png",
+      "status": "candidate - awaiting user selection"
+    },
+    {
+      "id": "s06-01-wake",
+      "page": "S06",
+      "label": "Wake",
+      "image": "images/s06-01-wake-phone-v1.png",
+      "width": 1916,
+      "height": 821,
+      "sha256": "799a50869d964784451e0b7c86ed82d2ad8d9df64059a4bec836ed4f5ac98eed",
+      "prompt": "prompts/s06-01-wake-phone-v1.txt",
+      "references": [
+        {
+          "path": "art/story-cg/concepts/2026-10-03/images/s06-your-own-story-v2.png",
+          "sha256": "fe27357e0662c6ce663b25a8eaa56f3e4685df82bbbd73c467fdf645ffcc19dc"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-6a90a58e-3cf5-405f-bff7-a41ca5de774c.png",
+      "status": "candidate - awaiting user selection"
+    },
+    {
+      "id": "s06-02-blank",
+      "page": "S06",
+      "label": "Blank pages",
+      "image": "images/s06-02-blank-phone-v1.png",
+      "width": 1916,
+      "height": 821,
+      "sha256": "286cd8e01c90bc3a49b8edf4d6719fb3766090fa14c19164ea5efe2e1d6f6fe1",
+      "prompt": "prompts/s06-02-blank-phone-v1.txt",
+      "references": [
+        {
+          "path": "art/story-cg/concepts/2026-10-03/images/s06-your-own-story-v2.png",
+          "sha256": "fe27357e0662c6ce663b25a8eaa56f3e4685df82bbbd73c467fdf645ffcc19dc"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-65531a7c-a0f4-4857-b28b-e9c430ab74aa.png",
+      "status": "candidate - awaiting user selection"
+    },
+    {
+      "id": "s06-03-first-strokes",
+      "page": "S06",
+      "label": "First strokes",
+      "image": "images/s06-03-first-strokes-phone-v1.png",
+      "width": 1916,
+      "height": 821,
+      "sha256": "f5a70c5ef445efd7d769f9766ae5e260cbf16dc516c685eb27874b9f6e7b1974",
+      "prompt": "prompts/s06-03-first-strokes-phone-v1.txt",
+      "references": [
+        {
+          "path": "art/story-cg/concepts/2026-10-03/images/s06-your-own-story-v2.png",
+          "sha256": "fe27357e0662c6ce663b25a8eaa56f3e4685df82bbbd73c467fdf645ffcc19dc"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-2fc7683e-c36c-424b-ab1c-05fb19adde1d.png",
+      "status": "candidate - awaiting user selection"
+    },
+    {
+      "id": "s06-04-painting",
+      "page": "S06",
+      "label": "Painting",
+      "image": "images/s06-04-painting-phone-v1.png",
+      "width": 1916,
+      "height": 821,
+      "sha256": "d4545f0613e2684cc000f0b5c4f598b7460cd0e679e0f7b22faff7b46c4ed69d",
+      "prompt": "prompts/s06-04-painting-phone-v1.txt",
+      "references": [
+        {
+          "path": "art/story-cg/concepts/2026-10-03/images/s06-your-own-story-v2.png",
+          "sha256": "fe27357e0662c6ce663b25a8eaa56f3e4685df82bbbd73c467fdf645ffcc19dc"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-752f1563-0867-4d26-a18e-9c413f4742ce.png",
+      "status": "candidate - awaiting user selection"
+    },
+    {
+      "id": "s06-05-stretch",
+      "page": "S06",
+      "label": "Stretch",
+      "image": "images/s06-05-stretch-phone-v1.png",
+      "width": 1916,
+      "height": 821,
+      "sha256": "289f0eba734da8b162f704c0e55e3ca13fe89a4c3395a48e74649d556a811bbd",
+      "prompt": "prompts/s06-05-stretch-phone-v1.txt",
+      "references": [
+        {
+          "path": "art/story-cg/concepts/2026-10-03/images/s06-your-own-story-v2.png",
+          "sha256": "fe27357e0662c6ce663b25a8eaa56f3e4685df82bbbd73c467fdf645ffcc19dc"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-00dcc36b-d44c-4c30-b6ed-9af18787768b.png",
+      "status": "candidate - awaiting user selection"
+    },
+    {
+      "id": "s06-06-final",
+      "page": "S06",
+      "label": "Final spread",
+      "image": "images/s06-06-final-phone-v1.png",
+      "width": 1916,
+      "height": 821,
+      "sha256": "e7fb9fc8cfd8e320284ed7c2aaad13e04afa1925644aa191b9c0279344bae38e",
+      "prompt": "prompts/s06-06-final-phone-v1.txt",
+      "references": [
+        {
+          "path": "art/story-cg/concepts/2026-10-03/images/s06-your-own-story-v2.png",
+          "sha256": "fe27357e0662c6ce663b25a8eaa56f3e4685df82bbbd73c467fdf645ffcc19dc"
+        }
+      ],
+      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-95e46f25-8175-4802-b94d-e990fb2258f2.png",
+      "status": "candidate - awaiting user selection"
+    }
+  ],
+  "pages": [
+    {
+      "id": "S01-A",
+      "overview": "../images/s01-a-campus-measured-v2-no-teacher.png",
+      "shots": [
+        "s01-01-campus",
+        "s01-02-coffee",
+        "s01-03-lecture",
+        "s01-04-homework",
+        "s01-05-yawn",
+        "s01-06-moon"
+      ]
+    },
+    {
+      "id": "S01-B",
+      "overview": "../images/s01-b-campus-expressive-v3-no-teacher.png",
+      "shots": [
+        "s01-01-campus",
+        "s01-02-coffee",
+        "s01-03-lecture",
+        "s01-04-homework",
+        "s01-05-yawn",
+        "s01-06-moon"
+      ]
+    },
+    {
+      "id": "S02",
+      "overview": "../images/s02-bookshop-gift-v1.png",
+      "shots": [
+        "s02-01-bookshop",
+        "s02-02-owner",
+        "s02-03-cover",
+        "s02-04-empty-palette"
+      ]
+    },
+    {
+      "id": "S03",
+      "overview": "../images/s03-comic-to-gouache-v4-reader-orientation.png",
+      "shots": [
+        "s03-01-tired-student",
+        "s03-02-book-opens",
+        "s03-03-paint-transition",
+        "s03-04-arrival"
+      ]
+    },
+    {
+      "id": "S04-CYAN",
+      "overview": "../images/s04-cyan-first-colour-v1.png",
+      "shots": [
+        "s04-cyan-01-shore",
+        "s04-cyan-02-light",
+        "s04-cyan-03-pigment"
+      ]
+    },
+    {
+      "id": "S04-WHITE",
+      "overview": "../images/s04-white-second-colour-v1.png",
+      "shots": [
+        "s04-white-01-summit",
+        "s04-white-02-snowflake",
+        "s04-white-03-pigment"
+      ]
+    },
+    {
+      "id": "S05",
+      "overview": "../images/s05-tower-full-palette-v2.png",
+      "shots": [
+        "s05-01-tower",
+        "s05-02-full-palette",
+        "s05-03-memory",
+        "s05-04-orchard"
+      ]
+    },
+    {
+      "id": "S06",
+      "overview": "../images/s06-your-own-story-v2.png",
+      "shots": [
+        "s06-01-wake",
+        "s06-02-blank",
+        "s06-03-first-strokes",
+        "s06-04-painting",
+        "s06-05-stretch",
+        "s06-06-final"
+      ]
+    }
+  ]
+}

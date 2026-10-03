@@ -1,0 +1,133 @@
+[
+  {
+    "id": "firstlight-quay",
+    "beforeHash": "56d1b7602f05363a59c8d383f3a59811f27ceb2ebd0d897d5b9c200090e1ac7b",
+    "afterHash": "56d1b7602f05363a59c8d383f3a59811f27ceb2ebd0d897d5b9c200090e1ac7b",
+    "mapBytesUnchanged": true,
+    "terrainUnchanged": true,
+    "removedEntities": []
+  },
+  {
+    "id": "sway-channel",
+    "beforeHash": "e5884f1c2e0e0b182608270aee98afb2b5b4ba5538904fd71d2c5abbf9534f9d",
+    "afterHash": "e5884f1c2e0e0b182608270aee98afb2b5b4ba5538904fd71d2c5abbf9534f9d",
+    "mapBytesUnchanged": true,
+    "terrainUnchanged": true,
+    "removedEntities": []
+  },
+  {
+    "id": "windridge-walk",
+    "beforeHash": "fd65eba22039ef242622ad678c232ef2e5c773e39090c6efb1bc28f694d16fe2",
+    "afterHash": "fd65eba22039ef242622ad678c232ef2e5c773e39090c6efb1bc28f694d16fe2",
+    "mapBytesUnchanged": true,
+    "terrainUnchanged": true,
+    "removedEntities": []
+  },
+  {
+    "id": "prism-crossing",
+    "beforeHash": "546efab9230b5849d0a23713d0b7abf4531664e9356bacd121e7327723032d7b",
+    "afterHash": "546efab9230b5849d0a23713d0b7abf4531664e9356bacd121e7327723032d7b",
+    "mapBytesUnchanged": true,
+    "terrainUnchanged": true,
+    "removedEntities": []
+  },
+  {
+    "id": "north-garden",
+    "beforeHash": "bd8a1f7060dce129f27df9c8ad19662a343014005674ca6e53b197eaf7c2be9b",
+    "afterHash": "bd8a1f7060dce129f27df9c8ad19662a343014005674ca6e53b197eaf7c2be9b",
+    "mapBytesUnchanged": true,
+    "terrainUnchanged": true,
+    "removedEntities": []
+  },
+  {
+    "id": "prism-observatory",
+    "beforeHash": "75f01cf0a57d2a4866571382f3d4fba90499e41d6d9760d6c1613a9837a34029",
+    "afterHash": "75f01cf0a57d2a4866571382f3d4fba90499e41d6d9760d6c1613a9837a34029",
+    "mapBytesUnchanged": true,
+    "terrainUnchanged": true,
+    "removedEntities": []
+  },
+  {
+    "id": "chime-relay",
+    "beforeHash": "18d4a272d2dcf04213500efe279f3c05ce4797daf4ea24edb8c912086716e934",
+    "afterHash": "18d4a272d2dcf04213500efe279f3c05ce4797daf4ea24edb8c912086716e934",
+    "mapBytesUnchanged": true,
+    "terrainUnchanged": true,
+    "removedEntities": []
+  },
+  {
+    "id": "echo-workshop",
+    "beforeHash": "7f1b889c4748fb8d98eecb79cd6f7e65da361fc7f72f8a03baa2041de5e04871",
+    "afterHash": "7f1b889c4748fb8d98eecb79cd6f7e65da361fc7f72f8a03baa2041de5e04871",
+    "mapBytesUnchanged": true,
+    "terrainUnchanged": true,
+    "removedEntities": []
+  },
+  {
+    "id": "quiet-gallery",
+    "beforeHash": "1c36220908b22afd3c543b763b9b3eace836e898d44dc67bb4f14cb4f6093a50",
+    "afterHash": "1c36220908b22afd3c543b763b9b3eace836e898d44dc67bb4f14cb4f6093a50",
+    "mapBytesUnchanged": true,
+    "terrainUnchanged": true,
+    "removedEntities": []
+  },
+  {
+    "id": "colour-garden",
+    "beforeHash": "347706cf42104cb3ead1248574f6fea61684c359fd1a25e2306b52d2347cbcbd",
+    "afterHash": "1abd8d4b3599047910a9d35043d1db378ccaffd1eb5f47a6b25cd0a46ac634e9",
+    "mapBytesUnchanged": false,
+    "terrainUnchanged": true,
+    "removedEntities": [
+      "green-gate",
+      "green-lens",
+      "red-gate",
+      "red-lens"
+    ]
+  },
+  {
+    "id": "shadow-theatre",
+    "beforeHash": "288e2152acc9cd31581ec476bdb8240e10cc74bb194a868696bfa2560f99ecda",
+    "afterHash": "288e2152acc9cd31581ec476bdb8240e10cc74bb194a868696bfa2560f99ecda",
+    "mapBytesUnchanged": true,
+    "terrainUnchanged": true,
+    "removedEntities": []
+  },
+  {
+    "id": "wind-and-colour",
+    "beforeHash": "cf831b18545b25947f479c3d619f017aae4f4b769302791e3324a95d1eb03f04",
+    "afterHash": "42f823e1356eecb4d3cdacb2ba24a7ed9c892424852d153e87dd8f92b1f151f7",
+    "mapBytesUnchanged": false,
+    "terrainUnchanged": true,
+    "removedEntities": [
+      "colour-door",
+      "colour-lock"
+    ]
+  },
+  {
+    "id": "needle-walk",
+    "beforeHash": "74ebae38904751af0ff58e07d48cbb2331dc8f8155accb70bd2e501946f1586b",
+    "afterHash": "74ebae38904751af0ff58e07d48cbb2331dc8f8155accb70bd2e501946f1586b",
+    "mapBytesUnchanged": true,
+    "terrainUnchanged": true,
+    "removedEntities": []
+  },
+  {
+    "id": "resonant-isles",
+    "beforeHash": "f9a3fb1d24ef342d72deb8715f8ae7f004243fc7e83fc727418d9e761e7e0359",
+    "afterHash": "f9a3fb1d24ef342d72deb8715f8ae7f004243fc7e83fc727418d9e761e7e0359",
+    "mapBytesUnchanged": true,
+    "terrainUnchanged": true,
+    "removedEntities": []
+  },
+  {
+    "id": "homeward-light",
+    "beforeHash": "cbd59cbaaab9da3cb18eecf3e138e84579562481c687913616fcf863ad4cd680",
+    "afterHash": "a385e216b34e5be119bfc133ac5df258b823cca8a2d389a6d9cc5bd3373a49f0",
+    "mapBytesUnchanged": false,
+    "terrainUnchanged": true,
+    "removedEntities": [
+      "colour-door",
+      "home-colour"
+    ]
+  }
+]

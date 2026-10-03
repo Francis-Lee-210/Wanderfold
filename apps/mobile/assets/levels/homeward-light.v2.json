@@ -5803,11 +5803,6 @@
       "id": "home-rhythm-input",
       "source": "audioPulse",
       "fallback": "pulse"
-    },
-    {
-      "id": "home-colour-input",
-      "source": "cameraHue",
-      "fallback": "colour"
     }
   ],
   "entities": [
@@ -6017,47 +6012,6 @@
       "track": []
     },
     {
-      "id": "home-colour",
-      "kind": "colourLens",
-      "definitionVersion": 1,
-      "x": 52,
-      "y": 17,
-      "width": 1,
-      "height": 1,
-      "rotation": 0,
-      "parameters": {
-        "target": 650,
-        "tolerance": 90,
-        "minSaturation": 300,
-        "dwellMs": 400,
-        "latch": true
-      },
-      "binding": "home-colour-input",
-      "activation": {
-        "x": 51,
-        "y": 16,
-        "width": 3,
-        "height": 2
-      },
-      "track": []
-    },
-    {
-      "id": "colour-door",
-      "kind": "gate",
-      "definitionVersion": 1,
-      "x": 57,
-      "y": 12,
-      "width": 1,
-      "height": 6,
-      "rotation": 0,
-      "parameters": {
-        "initiallyOpen": false
-      },
-      "binding": null,
-      "activation": null,
-      "track": []
-    },
-    {
       "id": "harbour-spike",
       "kind": "spikeUp",
       "definitionVersion": 2,
@@ -6085,20 +6039,6 @@
       "from": "home-rhythm",
       "output": "active",
       "to": "rhythm-door",
-      "input": "open"
-    },
-    {
-      "id": "home-rhythm-home-colour",
-      "from": "home-rhythm",
-      "output": "active",
-      "to": "home-colour",
-      "input": "enabled"
-    },
-    {
-      "id": "home-colour-colour-door",
-      "from": "home-colour",
-      "output": "active",
-      "to": "colour-door",
       "input": "open"
     }
   ]

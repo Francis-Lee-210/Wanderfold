@@ -1,0 +1,556 @@
+{
+  "schemaVersion": 1,
+  "stageIdProposal": "nz-scenic-journey",
+  "chapter": 5,
+  "number": 3,
+  "date": "2026-10-02",
+  "tool": "built-in image_gen",
+  "pixelPostProcessing": false,
+  "status": "confirmed-visual-baseline-first-transition-review",
+  "selectedHero": null,
+  "selectedBoards": [
+    "sc-k01-waipoua-forest-v1",
+    "sc-k02-te-paki-sandboard-v1",
+    "sc-k03-abel-tasman-surf-v2",
+    "sc-k09-auckland-street-fireworks-v1",
+    "sc-k09b-auckland-observation-deck-v1"
+  ],
+  "baselineCommit": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd",
+  "referenceVerification": [
+    {
+      "url": "https://skycityauckland.co.nz/sky-tower/",
+      "checked": "2026-10-02",
+      "supports": "Enclosed tower observation experience and panoramic city/harbour views only; does not verify drawn window geometry."
+    }
+  ],
+  "boards": [
+    {
+      "id": "SC-C01-A",
+      "slug": "sc-c01-a-teal-traveller-v1",
+      "title": "Teal traveller",
+      "references": [
+        {
+          "path": "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png",
+          "role": "Existing traveller identity, proportion, pose layout and gouache medium.",
+          "sha256": "da7e951be70d76af1f08c84224499488be9ce47aaadf02935580b790815f5e8c"
+        },
+        {
+          "path": "art/round-door-journey/p1/images/c01-c-shire-wayfarer-v1.png",
+          "role": "Established hood and medium; remove the later cloak and all gifts.",
+          "sha256": "d47ccee0b1b473f6fb60e35e7ca8a48960848b80078db2f9cf9229e4d7ddc6cd"
+        }
+      ],
+      "note": "Cool teal short jacket; four matched readability swatches. Swatches are generic palette tests, not approved NZ geography.",
+      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-0b8753d3-c815-4317-bfa3-fe826c9fc154.png",
+      "status": "historical-identity-reference",
+      "image": "images/sc-c01-a-teal-traveller-v1.png",
+      "prompt": "prompts/sc-c01-a-teal-traveller-v1.txt",
+      "sha256": "2593c5fb2b7ad45896ae9ee9b9535859a4665d3a6f661e1399c5a918cc940838",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2510319,
+      "selectionScope": "A/B uniform gate superseded by scene-specific wardrobes; no single uniform selected."
+    },
+    {
+      "id": "SC-C01-B",
+      "slug": "sc-c01-b-ochre-traveller-v1",
+      "title": "Ochre traveller",
+      "references": [
+        {
+          "path": "art/nz-scenic-journey/p1/images/sc-c01-a-teal-traveller-v1.png",
+          "role": "Edit target; same poses, identity, size, light and background swatches; change clothing only.",
+          "sha256": "2593c5fb2b7ad45896ae9ee9b9535859a4665d3a6f661e1399c5a918cc940838"
+        }
+      ],
+      "note": "Warm ochre overshirt and russet vest; same traveller and comparison layout as A.",
+      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-e88ecafc-e1b3-4070-92fe-4c1eb5dd05c7.png",
+      "status": "historical-identity-reference",
+      "image": "images/sc-c01-b-ochre-traveller-v1.png",
+      "prompt": "prompts/sc-c01-b-ochre-traveller-v1.txt",
+      "sha256": "d6c948ab4956676546654f26f24ad385ca7ce2de5cd133a7d06459d1fd415a8a",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2363999,
+      "selectionScope": "A/B uniform gate superseded by scene-specific wardrobes; no single uniform selected."
+    },
+    {
+      "id": "SC-K01",
+      "slug": "sc-k01-waipoua-forest-v1",
+      "title": "Between the giants",
+      "references": [
+        {
+          "path": "art/glowworm-cavern/p1/images/k01-pasture-entrance-v3.png",
+          "role": "Repainted landscape target; Chapter 5 medium and lateral gameplay-plane reference only.",
+          "sha256": "5f2c57c02e5966a1acc61415b21447f8032f710cf9203f8223babd017fa82ced"
+        },
+        {
+          "path": "art/nz-scenic-journey/p1/images/sc-c01-a-teal-traveller-v1.png",
+          "role": "Provisional character identity and teal A colour family, not selected attire.",
+          "sha256": "2593c5fb2b7ad45896ae9ee9b9535859a4665d3a6f661e1399c5a918cc940838"
+        }
+      ],
+      "note": "Waipoua-inspired giant trees and a continuous supported boardwalk; kiwi walk below the path.",
+      "status": "accepted-environment-direction",
+      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-34ae806b-6f47-46df-8fca-e4c02d41a52b.png",
+      "image": "images/sc-k01-waipoua-forest-v1.png",
+      "prompt": "prompts/sc-k01-waipoua-forest-v1.txt",
+      "sha256": "9578662a03e252477c99e2aa25149e2d157a97f95207ab11c3bb7ce35db6c3a8",
+      "width": 1672,
+      "height": 941,
+      "bytes": 3164710,
+      "selectionScope": "Environment composition, colour and mood; depicted clothes remain provisional. Not production acceptance or factual architecture verification."
+    },
+    {
+      "id": "SC-K02",
+      "slug": "sc-k02-te-paki-sandboard-v1",
+      "title": "The sea beyond the dunes",
+      "references": [
+        {
+          "path": "art/glowworm-cavern/p1/images/k01-pasture-entrance-v3.png",
+          "role": "Repainted landscape target; Chapter 5 medium and lateral gameplay-plane reference only.",
+          "sha256": "5f2c57c02e5966a1acc61415b21447f8032f710cf9203f8223babd017fa82ced"
+        },
+        {
+          "path": "art/nz-scenic-journey/p1/images/sc-c01-a-teal-traveller-v1.png",
+          "role": "Provisional character identity and teal A colour family, not selected attire.",
+          "sha256": "2593c5fb2b7ad45896ae9ee9b9535859a4665d3a6f661e1399c5a918cc940838"
+        }
+      ],
+      "note": "Te Paki-inspired prone sandboarding with attached hands/board and ocean reveal.",
+      "status": "accepted-environment-direction",
+      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-e540bb3d-5144-4526-86d0-fe10954c1d59.png",
+      "image": "images/sc-k02-te-paki-sandboard-v1.png",
+      "prompt": "prompts/sc-k02-te-paki-sandboard-v1.txt",
+      "sha256": "32eed65cf9ef710761d77e15d0691f57a732622b511610149365f550822ad3b1",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2399186,
+      "selectionScope": "Environment composition, colour and mood; depicted clothes remain provisional. Not production acceptance or factual architecture verification."
+    },
+    {
+      "id": "SC-K03",
+      "slug": "sc-k03-abel-tasman-surf-v1",
+      "title": "Carried by the tide",
+      "references": [
+        {
+          "path": "art/glowworm-cavern/p1/images/k01-pasture-entrance-v3.png",
+          "role": "Repainted landscape target; Chapter 5 medium and lateral gameplay-plane reference only.",
+          "sha256": "5f2c57c02e5966a1acc61415b21447f8032f710cf9203f8223babd017fa82ced"
+        },
+        {
+          "path": "art/nz-scenic-journey/p1/images/sc-c01-a-teal-traveller-v1.png",
+          "role": "Provisional character identity and teal A colour family, not selected attire.",
+          "sha256": "2593c5fb2b7ad45896ae9ee9b9535859a4665d3a6f661e1399c5a918cc940838"
+        }
+      ],
+      "note": "Initial surfing board retained for revision provenance; the unwanted backpack is removed in v2.",
+      "status": "superseded-by-v2",
+      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-684de415-0cb1-405a-96a4-fef5ccd49321.png",
+      "image": "images/sc-k03-abel-tasman-surf-v1.png",
+      "prompt": "prompts/sc-k03-abel-tasman-surf-v1.txt",
+      "sha256": "beef65f690673912c18f56348cc60f071c1ff7f5c01690554976dd890eed0253",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2938629
+    },
+    {
+      "id": "SC-K03",
+      "slug": "sc-k03-abel-tasman-surf-v2",
+      "title": "Carried by the tide",
+      "references": [
+        {
+          "path": "art/nz-scenic-journey/p1/images/sc-k03-abel-tasman-surf-v1.png",
+          "role": "Edit target: remove backpack and adapt water-sports clothing/feet, retain composition.",
+          "sha256": "beef65f690673912c18f56348cc60f071c1ff7f5c01690554976dd890eed0253"
+        }
+      ],
+      "note": "Abel Tasman-inspired surfing; revised to remove the walking backpack. Bay, swell and landing are an artistic composite.",
+      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-20d6c87d-6bb3-4c52-9e06-b2850117c5b1.png",
+      "status": "accepted-environment-direction",
+      "image": "images/sc-k03-abel-tasman-surf-v2.png",
+      "prompt": "prompts/sc-k03-abel-tasman-surf-v2.txt",
+      "sha256": "6e9671f8dc8e85f1155a49eb0d652dccf23bc795b2c88258d20cc2fbf8d65bcd",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2744496,
+      "selectionScope": "Environment composition, colour and mood; depicted clothes remain provisional. Not production acceptance or factual architecture verification."
+    },
+    {
+      "id": "SC-K09",
+      "slug": "sc-k09-auckland-street-fireworks-v1",
+      "title": "A sky full of colour",
+      "references": [
+        {
+          "path": "docs/assets/future-chapters-references/sky-tower-fireworks-street.jpeg",
+          "role": "User-supplied photograph transformed to gouache; building-left/tower-right composition.",
+          "sha256": "75826a8143d4bd7ad64e827d836987c965951fcaac185e50f5844f89d12e0250"
+        },
+        {
+          "path": "docs/assets/future-chapters-references/sky-tower-fireworks-close.jpeg",
+          "role": "User-supplied supporting reference for tower decks, colour and firework trails.",
+          "sha256": "1effef799629fff6cdddcd7b162790ecd58e1fd430596f1f208af3c61662f7f2"
+        },
+        {
+          "path": "art/nz-scenic-journey/p1/images/sc-c01-a-teal-traveller-v1.png",
+          "role": "Traveller identity and gouache style.",
+          "sha256": "2593c5fb2b7ad45896ae9ee9b9535859a4665d3a6f661e1399c5a918cc940838"
+        }
+      ],
+      "note": "Street-level composition derived from the user's two photographs, expanded sideways without stretching the tower.",
+      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-63b453b9-f2bc-49a6-8b0f-a04dfff632d0.png",
+      "status": "accepted-environment-direction",
+      "image": "images/sc-k09-auckland-street-fireworks-v1.png",
+      "prompt": "prompts/sc-k09-auckland-street-fireworks-v1.txt",
+      "sha256": "8d61e5125208ce341b7b22802a016b210cb1357be1650c6eadd8a54267f4072d",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2537140,
+      "selectionScope": "Environment composition, colour and mood; depicted clothes remain provisional. Not production acceptance or factual architecture verification."
+    },
+    {
+      "id": "SC-K09B",
+      "slug": "sc-k09b-auckland-observation-deck-v1",
+      "title": "The city from above",
+      "references": [
+        {
+          "path": "art/glowworm-cavern/p1/images/k01-pasture-entrance-v3.png",
+          "role": "Repainted scene target; medium only. New enclosed interior composition.",
+          "sha256": "5f2c57c02e5966a1acc61415b21447f8032f710cf9203f8223babd017fa82ced"
+        },
+        {
+          "path": "art/nz-scenic-journey/p1/images/sc-c01-a-teal-traveller-v1.png",
+          "role": "Traveller identity and provisional A outfit.",
+          "sha256": "2593c5fb2b7ad45896ae9ee9b9535859a4665d3a6f661e1399c5a918cc940838"
+        }
+      ],
+      "note": "Provisional enclosed observation-deck mood study. Window layout and stylized city/harbour geography need interior-reference verification before production.",
+      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-dd9d50e9-9341-4077-ab52-3e3b64e648cd.png",
+      "status": "accepted-environment-direction",
+      "image": "images/sc-k09b-auckland-observation-deck-v1.png",
+      "prompt": "prompts/sc-k09b-auckland-observation-deck-v1.txt",
+      "sha256": "a3dc9d6249e92d3152e0a5c2b68c84c9549021e83b81327091eff4139e816b6e",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2446699,
+      "selectionScope": "Environment composition, colour and mood; depicted clothes remain provisional. Not production acceptance or factual architecture verification."
+    },
+    {
+      "id": "SC-C02-01",
+      "slug": "sc-c02-01-forest-dunes-beach-v1",
+      "title": "Forest · dunes · beach",
+      "regions": [
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "references": [
+        {
+          "path": "art/nz-scenic-journey/p1/images/sc-c01-a-teal-traveller-v1.png",
+          "role": "Reference for identity, scale and established gouache medium only; teal uniform is not mandatory.",
+          "sha256": "2593c5fb2b7ad45896ae9ee9b9535859a4665d3a6f661e1399c5a918cc940838"
+        }
+      ],
+      "note": "Scene-specific proposals: forest explorer, covered sand clothing and the requested short-sleeve beach shirt with beach shorts.",
+      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-e68ceb8a-a177-4e68-8500-fe87b009bbd9.png",
+      "status": "superseded-by-v2",
+      "image": "images/sc-c02-01-forest-dunes-beach-v1.png",
+      "prompt": "prompts/sc-c02-01-forest-dunes-beach-v1.txt",
+      "sha256": "e1662929c3895386d31f8f7dada6b787aa470f7eb573ca1932f6f364a1ce5b4c",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2337841,
+      "selectionScope": "Clothing design accepted by the user; old exposed-skin colour explicitly excluded."
+    },
+    {
+      "id": "SC-C02-02",
+      "slug": "sc-c02-02-geothermal-napier-queenstown-v1",
+      "title": "Geothermal · Napier · Queenstown",
+      "regions": [
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "references": [
+        {
+          "path": "art/nz-scenic-journey/p1/images/sc-c01-a-teal-traveller-v1.png",
+          "role": "Reference for identity, scale and established gouache medium only; teal uniform is not mandatory.",
+          "sha256": "2593c5fb2b7ad45896ae9ee9b9535859a4665d3a6f661e1399c5a918cc940838"
+        }
+      ],
+      "note": "Accepted clothing and canonical R04/R05 exposed-skin reference. Original image unchanged.",
+      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-1e313676-b695-4810-8a06-e1b535f8d531.png",
+      "status": "accepted-wardrobe-design",
+      "image": "images/sc-c02-02-geothermal-napier-queenstown-v1.png",
+      "prompt": "prompts/sc-c02-02-geothermal-napier-queenstown-v1.txt",
+      "sha256": "21d4074ab6522615a11db375b1177ee6f1efe1d8494818980045ce0b76b3f2f4",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2232297,
+      "selectionScope": "Current garment design and skin colours confirmed by direct user feedback."
+    },
+    {
+      "id": "SC-C02-03",
+      "slug": "sc-c02-03-milford-tekapo-v1",
+      "title": "Milford · Tekapo",
+      "regions": [
+        "R07",
+        "R08"
+      ],
+      "references": [
+        {
+          "path": "art/nz-scenic-journey/p1/images/sc-c01-a-teal-traveller-v1.png",
+          "role": "Reference for identity, scale and established gouache medium only; teal uniform is not mandatory.",
+          "sha256": "2593c5fb2b7ad45896ae9ee9b9535859a4665d3a6f661e1399c5a918cc940838"
+        }
+      ],
+      "note": "Accepted rainwear/life jacket and warm coat. Dark hands are gloves/mittens; original image unchanged.",
+      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-c02129fa-3ff3-47ff-973a-40773e002ad2.png",
+      "status": "accepted-wardrobe-design",
+      "image": "images/sc-c02-03-milford-tekapo-v1.png",
+      "prompt": "prompts/sc-c02-03-milford-tekapo-v1.txt",
+      "sha256": "2245cdf221764d0cf133b00a976b6af67fb6f5e65506fc68653ca9686f9c7614",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2166834,
+      "selectionScope": "Current garment design and skin colours confirmed by direct user feedback."
+    },
+    {
+      "id": "SC-C02-04",
+      "slug": "sc-c02-04-auckland-street-formal-v1",
+      "title": "Auckland · street and observation deck",
+      "regions": [
+        "R09-street",
+        "R09-deck"
+      ],
+      "references": [
+        {
+          "path": "art/nz-scenic-journey/p1/images/sc-c01-a-teal-traveller-v1.png",
+          "role": "Reference for identity, scale and established gouache medium only; teal uniform is not mandatory.",
+          "sha256": "2593c5fb2b7ad45896ae9ee9b9535859a4665d3a6f661e1399c5a918cc940838"
+        }
+      ],
+      "note": "Initial wardrobe sheet retained for revision provenance; v2 removes the inherited hiking gloves and wrist straps from the formal tower outfit.",
+      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-fa6cdee8-8fdf-42f2-9643-47c42e2fa179.png",
+      "status": "superseded-by-v2",
+      "image": "images/sc-c02-04-auckland-street-formal-v1.png",
+      "prompt": "prompts/sc-c02-04-auckland-street-formal-v1.txt",
+      "sha256": "e54dc9e45f36d285c95ef6818c338d5d19a709c50079cb369c68a73ff27c372d",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2208831
+    },
+    {
+      "id": "SC-C02-04",
+      "slug": "sc-c02-04-auckland-street-formal-v2",
+      "title": "Auckland · street and observation deck",
+      "regions": [
+        "R09-street",
+        "R09-deck"
+      ],
+      "references": [
+        {
+          "path": "art/nz-scenic-journey/p1/images/sc-c02-04-auckland-street-formal-v1.png",
+          "role": "Edit target; remove only formal-column hiking gloves/wrist straps, preserve identity, garments, colours and layout.",
+          "sha256": "e54dc9e45f36d285c95ef6818c338d5d19a709c50079cb369c68a73ff27c372d"
+        }
+      ],
+      "note": "Auckland street clothes and the requested slightly formal tower outfit. Revised to remove hiking gloves and wrist straps from the formal look.",
+      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-c4f6568e-8d96-40ec-828e-2830a37f84ca.png",
+      "status": "superseded-by-v3",
+      "image": "images/sc-c02-04-auckland-street-formal-v2.png",
+      "prompt": "prompts/sc-c02-04-auckland-street-formal-v2.txt",
+      "sha256": "9007e8d6871179011ec50f6f5e555407e5a295a07691e4a0bc6a6c5f62af77ec",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1996666,
+      "selectionScope": "Clothing design accepted by the user; old exposed-skin colour explicitly excluded."
+    },
+    {
+      "id": "SC-C02-01",
+      "slug": "sc-c02-01-forest-dunes-beach-v2",
+      "title": "Forest · dunes · beach",
+      "regions": [
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "references": [
+        {
+          "path": "art/nz-scenic-journey/p1/images/sc-c02-01-forest-dunes-beach-v1.png",
+          "role": "Edit target; preserve accepted wardrobe, identity and layout.",
+          "sha256": "e1662929c3895386d31f8f7dada6b787aa470f7eb573ca1932f6f364a1ce5b4c"
+        },
+        {
+          "path": "art/nz-scenic-journey/p1/images/sc-c02-02-geothermal-napier-queenstown-v1.png",
+          "role": "User-selected R04/R05 exposed-skin authority: light warm neck, wrist and ankle skin; brown gloves are not the skin reference.",
+          "sha256": "21d4074ab6522615a11db375b1177ee6f1efe1d8494818980045ce0b76b3f2f4"
+        }
+      ],
+      "note": "First skin correction retained for provenance; accidentally recoloured part of R01 socks, restored in v3.",
+      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-1ddd3ffa-c4a0-4f10-9ec2-490371ea7329.png",
+      "status": "superseded-by-v3",
+      "image": "images/sc-c02-01-forest-dunes-beach-v2.png",
+      "prompt": "prompts/sc-c02-01-forest-dunes-beach-v2.txt",
+      "sha256": "db7e7b442f7f5dead9da28907620c7f31012be2cf24ae0bbbeb6b5e1c6fe571b",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2182058,
+      "selectionScope": "Garments accepted; new skin-correction pixels have not yet been reviewed by the user."
+    },
+    {
+      "id": "SC-C02-04",
+      "slug": "sc-c02-04-auckland-street-formal-v3",
+      "title": "Auckland · street and observation deck",
+      "regions": [
+        "R09-street",
+        "R09-deck"
+      ],
+      "references": [
+        {
+          "path": "art/nz-scenic-journey/p1/images/sc-c02-04-auckland-street-formal-v2.png",
+          "role": "Edit target; preserve accepted wardrobe, identity and layout.",
+          "sha256": "9007e8d6871179011ec50f6f5e555407e5a295a07691e4a0bc6a6c5f62af77ec"
+        },
+        {
+          "path": "art/nz-scenic-journey/p1/images/sc-c02-02-geothermal-napier-queenstown-v1.png",
+          "role": "User-selected R04/R05 exposed-skin authority: light warm neck, wrist and ankle skin; brown gloves are not the skin reference.",
+          "sha256": "21d4074ab6522615a11db375b1177ee6f1efe1d8494818980045ce0b76b3f2f4"
+        }
+      ],
+      "note": "Accepted Auckland street and tower clothing. Bare formal hands match the R04/R05 skin reference; street leather gloves remain dark.",
+      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-faca7122-6d7a-4f03-a28e-eb102b244e50.png",
+      "status": "accepted-wardrobe-design",
+      "image": "images/sc-c02-04-auckland-street-formal-v3.png",
+      "prompt": "prompts/sc-c02-04-auckland-street-formal-v3.txt",
+      "sha256": "2de15619b649e31b4afff9c2d4807db7ef646295ecddef2c243c366a8674dc48",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1902985,
+      "selectionScope": "Current garment design and skin colours confirmed by direct user feedback."
+    },
+    {
+      "id": "SC-C02-01",
+      "slug": "sc-c02-01-forest-dunes-beach-v3",
+      "title": "Forest · dunes · beach",
+      "regions": [
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "references": [
+        {
+          "path": "art/nz-scenic-journey/p1/images/sc-c02-01-forest-dunes-beach-v2.png",
+          "role": "Edit target; retain corrected R04/R05 skin and all accepted outfits.",
+          "sha256": "db7e7b442f7f5dead9da28907620c7f31012be2cf24ae0bbbeb6b5e1c6fe571b"
+        },
+        {
+          "path": "art/nz-scenic-journey/p1/images/sc-c02-01-forest-dunes-beach-v1.png",
+          "role": "Original R01 olive sock coverage/colour reference only; do not copy the erroneous old beach skin.",
+          "sha256": "e1662929c3895386d31f8f7dada6b787aa470f7eb573ca1932f6f364a1ce5b4c"
+        }
+      ],
+      "note": "Accepted forest, dunes and beach clothing with exposed skin matched to R04/R05. Original olive socks and dark leather gloves retained.",
+      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-28e89197-2f7c-4d84-9963-0ed36d163ff6.png",
+      "status": "accepted-wardrobe-design",
+      "image": "images/sc-c02-01-forest-dunes-beach-v3.png",
+      "prompt": "prompts/sc-c02-01-forest-dunes-beach-v3.txt",
+      "sha256": "5823397f937f25dae509d6f7297d81c3748ea992af97ca81da4fbfa45f6f62f5",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2030803,
+      "selectionScope": "Current garment design and skin colours confirmed by direct user feedback."
+    },
+    {
+      "id": "SC-T01-W",
+      "slug": "sc-t01-w-wave-to-steam-v1",
+      "title": "The Wave Becomes Steam",
+      "regions": [
+        "R03",
+        "R04"
+      ],
+      "references": [
+        {
+          "path": "art/nz-scenic-journey/p1/images/sc-k03-abel-tasman-surf-v2.png",
+          "role": "Accepted bay colour, cliffs, foliage, sea and opaque gouache medium; not the superseded outfit.",
+          "sha256": "6e9671f8dc8e85f1155a49eb0d652dccf23bc795b2c88258d20cc2fbf8d65bcd"
+        },
+        {
+          "path": "art/nz-scenic-journey/p1/images/sc-c02-01-forest-dunes-beach-v3.png",
+          "role": "Accepted R03 beach clothing, cream diamond hood, proportions and corrected light warm exposed skin.",
+          "sha256": "5823397f937f25dae509d6f7297d81c3748ea992af97ca81da4fbfa45f6f62f5"
+        },
+        {
+          "path": "art/nz-scenic-journey/p1/images/sc-c02-02-geothermal-napier-queenstown-v1.png",
+          "role": "Accepted R04 geothermal clothing and canonical exposed-skin reference, not R05/R06 outfits.",
+          "sha256": "21d4074ab6522615a11db375b1177ee6f1efe1d8494818980045ce0b76b3f2f4"
+        }
+      ],
+      "note": "Six-panel left-to-right foreground wave wipe, full cover, foam-to-mist cover and geothermal reveal. Region and outfit swap happen behind cover. Destination scenery is a transition preview only.",
+      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-898c778a-0cac-4ee0-8be3-43387b12aae6.png",
+      "status": "pending-transition-selection",
+      "image": "images/sc-t01-w-wave-to-steam-v1.png",
+      "prompt": "prompts/sc-t01-w-wave-to-steam-v1.txt",
+      "sha256": "d7e11554f9b5b940a8265abe5117c3d861615252f41d90d873dc04c12a558f20",
+      "width": 1774,
+      "height": 887,
+      "bytes": 2644448,
+      "selectionScope": "New transition proposal; not included in the preceding concept-art confirmation.",
+      "validationBoundary": "Static concept only; animation coverage, resource readiness, input handling and device performance are not verified."
+    }
+  ],
+  "selectionRecord": "SELECTION.md",
+  "wardrobePolicy": {
+    "status": "user-confirmed",
+    "mode": "scene-specific",
+    "outfitCount": 10,
+    "regionCount": 9,
+    "identity": "Same cream diamond-hooded Chapter 5 traveller",
+    "detailApproval": "current-clothing-and-skin-corrections-confirmed",
+    "note": "Auckland street and tower interior have separate outfits; selectedHero null means no single base uniform, not undecided character identity."
+  },
+  "selectedWardrobeBoards": [
+    "sc-c02-01-forest-dunes-beach-v3",
+    "sc-c02-02-geothermal-napier-queenstown-v1",
+    "sc-c02-03-milford-tekapo-v1",
+    "sc-c02-04-auckland-street-formal-v3"
+  ],
+  "acceptedWardrobeDesigns": {
+    "scope": "Current wardrobe designs and corrected skin colours confirmed; earlier erroneous skin versions remain superseded.",
+    "reviewedSlugs": [
+      "sc-c02-01-forest-dunes-beach-v1",
+      "sc-c02-02-geothermal-napier-queenstown-v1",
+      "sc-c02-03-milford-tekapo-v1",
+      "sc-c02-04-auckland-street-formal-v2"
+    ],
+    "currentConfirmedSlugs": [
+      "sc-c02-01-forest-dunes-beach-v3",
+      "sc-c02-02-geothermal-napier-queenstown-v1",
+      "sc-c02-03-milford-tekapo-v1",
+      "sc-c02-04-auckland-street-formal-v3"
+    ]
+  },
+  "skinTonePolicy": {
+    "status": "user-confirmed",
+    "reference": "art/nz-scenic-journey/p1/images/sc-c02-02-geothermal-napier-queenstown-v1.png",
+    "referenceSha256": "21d4074ab6522615a11db375b1177ee6f1efe1d8494818980045ce0b76b3f2f4",
+    "regions": [
+      "R04",
+      "R05"
+    ],
+    "sampleAreas": "Exposed neck/ankles of R04 and wrist skin of R05, excluding brown leather gloves.",
+    "description": "Light warm beige/peach skin with restrained ochre gouache shadows.",
+    "preserve": "Dark leather gloves, mittens, socks, shoes and the stylized dark face shadow inside the cream hood.",
+    "supersedes": "Historical prompt phrases that specified dark-brown bare limbs."
+  },
+  "currentWardrobeBoards": [
+    "sc-c02-01-forest-dunes-beach-v3",
+    "sc-c02-02-geothermal-napier-queenstown-v1",
+    "sc-c02-03-milford-tekapo-v1",
+    "sc-c02-04-auckland-street-formal-v3"
+  ],
+  "currentTransitionBoards": [
+    "sc-t01-w-wave-to-steam-v1"
+  ],
+  "selectedTransitionBoards": [],
+  "latestConfirmation": "The user confirmed the presented concept art and requested one transition board for separate review; unshown region keyframes remain open."
+}

@@ -49,6 +49,7 @@ void main() {
             (kind) =>
                 !cavernKinds.contains(kind) &&
                 !alpineKinds.contains(kind) &&
+                kind != ComponentKind.flameVent &&
                 kind != ComponentKind.foldingBridge &&
                 kind != ComponentKind.compassBridge &&
                 kind != ComponentKind.ferryPlatform &&
@@ -152,6 +153,8 @@ void main() {
       final valid =
           (alpineKinds.any((k) => k.name == example['valid']['kind'])
                   ? (fixture('alpine') as Map)['document']
+                  : example['valid']['kind'] == 'flameVent'
+                  ? (fixture('flame-vent') as Map)['document']
                   : document())
               as Map<String, dynamic>;
       (valid['entities'] as List)[example['index'] as int] = example['valid'];

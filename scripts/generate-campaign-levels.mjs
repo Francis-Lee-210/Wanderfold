@@ -141,20 +141,15 @@ stage('chime-relay', '2-4 · Chime Relay', 40, 22,
       .spike('home-spike', 35, 19);
   });
 
-stage('wind-and-colour', '4-1 · Colour and Lift', 36, 26,
-  'Match a colour to release the elevator, then ride up and cross the ridge.', [
-    "Stand on the gold mark at the first lantern. Tap the yellow hint if camera access is needed, then point the rear camera at a clear green object. Hold until the target ring locks and the door opens in the running world.",
-    "Pass the opened colour door and touch the lift lantern. Walk onto the elevator; the completed colour now enables its control.",
+stage('wind-and-colour', '4-1 · Campus Lift', 36, 26,
+  'Board the campus elevator, ride up and cross the ridge.', [
+    "Walk along the campus path and touch the lift lantern. Walk onto the elevator to enter its gold control area.",
     "Onboard, hold a comfortable grip while phone tilt calibrates. When the yellow hint shows ready input, centre briefly, then tilt forward to rise. The upper floor catches the elevator automatically.",
-    "From the right edge of the stopped elevator, jump onto the ridge and its lantern. Use normal held jumps across the last two shallow gaps to the exit. Falling after the ridge restores the colour and elevator state saved at that lantern.",
+    "From the right edge of the stopped elevator, jump onto the ridge and its lantern. Use normal held jumps across the last two shallow gaps to the exit. Falling after the ridge restores the elevator state saved at that lantern.",
   ], r => {
     r.land(0, 24, 24).land(19, 5, 20).land(25, 5, 18).land(31, 5, 16)
       .start(2, 23).exit(34, 15).rest('colour-lantern', 3, 23).rest('lift-lantern', 12, 23).rest('ridge-lantern', 21, 19)
-      .item('colour-lock', 'colourLens', 5, 23, {
-        activation: shore(4, 24), parameters: { target: 330, tolerance: 90, minSaturation: 300, dwellMs: 400, latch: true },
-      }).item('colour-door', 'gate', 9, 18, { height: 6 })
-      .elevator('coloured-elevator', 13, 24, 20)
-      .link('colour-lock', 'colour-door', 'open').link('colour-lock', 'coloured-elevator');
+      .elevator('coloured-elevator', 13, 24, 20);
   });
 
 stage('needle-walk', '4-2 · Needle Walk', 40, 20,
@@ -190,12 +185,12 @@ stage('resonant-isles', '4-3 · Resonant Isles', 40, 20,
   });
 
 stage('homeward-light', '4-4 · Homeward Light', 74, 26,
-  'Ride the lift, reflect light, keep a rhythm and borrow colour through the final terraces.', [
+  'Ride the lift, reflect light and keep a rhythm through the final city terraces.', [
     "Walk onto the starting elevator. Hold a comfortable grip while phone tilt calibrates; tap the yellow hint if access is needed. Once ready, centre briefly, then tilt forward to rise. The upper floor catches the elevator.",
     "Jump right from its stopped deck onto the prism terrace and touch the lantern. Stand on the gold mark and hold your grip steady for calibration. Rotate right until the beam reaches the receiver and hold until all bridge sections unfold and lock.",
     "The prism bridge stays open after input stops. Cross it, touch the next lantern and continue to the gold listening mark.",
-    "Tap the yellow hint if microphone access is needed. Stay quiet for two seconds, then make two soft beats about half a second apart. The rhythm locks and opens its door directly in the world. Capture stops automatically; pass the door and jump onto the colour terrace.",
-    "Stand on the gold colour mark, tap the hint if camera access is needed and point the rear camera at a clear blue object. Hold until the lens locks, then pass the colour door and touch the harbour lantern.",
+    "Tap the yellow hint if microphone access is needed. Stay quiet for two seconds, then make two soft beats about half a second apart. The rhythm locks and opens its door directly in the world. Capture stops automatically; pass the door and jump onto the upper terrace.",
+    "Follow the upper terrace toward the city skyline and touch the harbour lantern.",
     "Jump the last break to the higher landing, then jump over the thorn and walk into the exit. Later lanterns retain earlier completed actions. Retry resets the room.",
   ], r => {
     r.land(0, 65, 24).land(10, 55, 20).land(49, 16, 18).land(67, 7, 16)
@@ -207,11 +202,8 @@ stage('homeward-light', '4-4 · Homeward Light', 74, 26,
       .item('home-rhythm', 'rhythmLock', 39, 19, {
         activation: shore(38, 20), parameters: { beats: 2, intervalMs: 500, toleranceMs: 200, latch: true },
       }).item('rhythm-door', 'gate', 44, 14, { height: 6 })
-      .item('home-colour', 'colourLens', 52, 17, {
-        activation: shore(51, 18), parameters: { target: 650, tolerance: 90, minSaturation: 300, dwellMs: 400, latch: true },
-      }).item('colour-door', 'gate', 57, 12, { height: 6 })
       .link('home-prism', 'home-rhythm').link('home-rhythm', 'rhythm-door', 'open')
-      .link('home-rhythm', 'home-colour').link('home-colour', 'colour-door', 'open').spike('harbour-spike', 69, 15);
+      .spike('harbour-spike', 69, 15);
   });
 
 // Existing background marks are retained as authoring data below; no asset is

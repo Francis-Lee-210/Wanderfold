@@ -9,6 +9,7 @@ import 'package:journalocracy_mobile/preferences/player_preferences.dart';
 class PlayerProbe extends Fake implements AudioPlayer {
   final plays = <String>[];
   final volumes = <double>[];
+  final positions = <Duration?>[];
   final enteredPlay = Completer<void>();
   Completer<void>? playGate;
   bool audible = false, disposed = false, failStop = false;
@@ -42,6 +43,7 @@ class PlayerProbe extends Fake implements AudioPlayer {
     if (!enteredPlay.isCompleted) enteredPlay.complete();
     await playGate?.future;
     plays.add((source as AssetSource).path);
+    positions.add(position);
     volumes.add(volume!);
     context = ctx;
     audible = true;
@@ -141,6 +143,70 @@ void main() {
       expect(players.first.plays, hasLength(2));
     },
   );
+
+  test(
+    'regional crossfade uses one extra player; stop cancels the overlap',
+    () async {
+      await audio.setAmbience('audio/scenic-forest.wav');
+      await audio.setScene(active: true, music: true);
+      expect(players.first.plays, ['audio/scenic-forest.wav']);
+      await audio.setAmbience('audio/scenic-dunes.wav');
+      expect(players, hasLength(5));
+      expect(players[4].plays, ['audio/scenic-dunes.wav']);
+      expect(players.first.audible, false);
+      expect(players[4].audible, true);
+      expect(players[4].volumes.last, .7);
+      final switching = audio.setAmbience('audio/scenic-sea.wav');
+      await Future<void>.delayed(const Duration(milliseconds: 30));
+      final stopped = audio.stop();
+      await Future.wait([switching, stopped]);
+      expect(players.every((p) => !p.audible), true);
+      await audio.setScene(active: true, music: true);
+      expect(players.expand((p) => p.plays).last, isNotEmpty);
+      expect(players.where((p) => p.audible), hasLength(1));
+      await audio.playAmbientCue('audio/scenic-row.wav');
+      expect(players[1].plays.last, 'audio/scenic-row.wav');
+    },
+  );
+
+  test('scenic duet seeks on resume, never loops, and obeys stop and music settings', () async {
+    await audio.setScene(active: true, music: false);
+    await audio.playPerformance(
+      'audio/scenic-duet.wav',
+      position: const Duration(milliseconds: 2750),
+    );
+    final duet = players.last;
+    expect(players, hasLength(5));
+    expect(duet.configuredRelease, ReleaseMode.stop);
+    expect(duet.positions, [const Duration(milliseconds: 2750)]);
+    expect(duet.audible, true);
+    await audio.stop();
+    expect(players.every((p) => !p.audible), true);
+    await audio.setScene(active: true, music: false);
+    await audio.playPerformance(
+      'audio/scenic-duet.wav',
+      position: const Duration(seconds: 4),
+    );
+    expect(duet.positions.last, const Duration(seconds: 4));
+    expect(players, hasLength(5), reason: 'Reuse one performance player');
+    await audio.stopPerformance();
+    expect(duet.audible, false);
+    final queued = audio.playPerformance(
+      'audio/scenic-duet.wav',
+      position: Duration.zero,
+    );
+    final stopped = audio.stop();
+    await Future.wait([queued, stopped]);
+    expect(duet.plays, hasLength(2), reason: 'Stop cancels pending restart');
+    await audio.configure(const PlayerPreferences(music: false));
+    await audio.setScene(active: true, music: false);
+    await audio.playPerformance(
+      'audio/scenic-duet.wav',
+      position: Duration.zero,
+    );
+    expect(duet.plays, hasLength(2));
+    expect(duet.audible, false);
+  });
 
   test('a stop error propagates after all players are stopped', () async {
     await audio.setScene(active: true, music: true);

@@ -7,18 +7,26 @@ import '../gameplay/world/level_checkpoint.dart';
 import '../gameplay/world/level_simulation.dart';
 import '../gameplay/glowworm/sectioned_run.dart';
 import '../gameplay/alpine/alpine_run.dart';
+import '../gameplay/round_door/round_door_run.dart';
+import '../gameplay/scenic/scenic_run.dart';
 import 'campaign_library.dart';
 import 'campaign_progress.dart';
 import 'campaign_storage.dart';
+import '../story/campaign_story_coordinator.dart';
+import '../story/story_storage.dart';
 
 class CampaignController extends ChangeNotifier {
   CampaignController({
     Future<CampaignLibrary> Function()? library,
     Future<CampaignStorage> Function()? storage,
+    Future<StoryStorage> Function()? storyStorage,
   }) : _libraryLoader = library ?? CampaignLibrary.bundled,
+       _storyLoader = storyStorage,
        _storageLoader = storage ?? FileCampaignStorage.inAppSupport;
   final Future<CampaignLibrary> Function() _libraryLoader;
   final Future<CampaignStorage> Function() _storageLoader;
+  final Future<StoryStorage> Function()? _storyLoader;
+  late final stories = CampaignStoryCoordinator(this, storage: _storyLoader);
   CampaignStorage? _storage;
   CampaignLibrary? library;
   CampaignProgress _progress = CampaignProgress();
@@ -28,13 +36,16 @@ class CampaignController extends ChangeNotifier {
   int _savedGeneration = 0;
   String? error;
   final Map<String, String> resumeWarnings = {};
-  Future<void>? _writer;
+  Future<void>? _writer, _loadInFlight;
   bool get dirty => progress.generation != _savedGeneration;
   void _notify() {
     if (!_closed) notifyListeners();
   }
 
-  Future<void> load() async {
+  Future<void> load() =>
+      _loadInFlight ??= _load().whenComplete(() => _loadInFlight = null);
+
+  Future<void> _load() async {
     if (_closed || loading || _writer != null) return;
     if (initialized && library != null && !readFailed) return;
     loading = true;
@@ -55,9 +66,28 @@ class CampaignController extends ChangeNotifier {
         resumeWarnings[id] = 'The saved checkpoint is unavailable. Start this stage again; completed stages are kept.';
       }
       for (final entry in progress.resumes.entries.toList()) {
+        // Another local content branch may own this checkpoint. Keep it on
+        // disk without making it playable or silently erasing its progress.
+        if (!library!.levels.any((level) => level.id == entry.key) &&
+            !CampaignLibrary.retiredStageIds.contains(entry.key)) {
+          continue;
+        }
         try {
           final level = library!.byId(entry.key);
-          if (level.alpine case final stage?) {
+          if (level.scenic case final stage?) {
+            final migrated = ScenicRun.migrateSaved(stage, entry.value);
+            ScenicRun.validateSaved(stage, migrated);
+            if (!identical(migrated, entry.value)) {
+              _progress = _progress.checkpointSaved(entry.key, migrated);
+              resumeWarnings[entry.key] = 'This scenic route has been refined. Resume at the entrance to your saved scene; completed stages are kept.';
+            }
+          } else if (level.roundDoor case final stage?) {
+            RoundDoorRun.validateSaved(stage, entry.value);
+            if (progress.legacyResumePending &&
+                !progress.legacyRoundDoorAccess) {
+              _progress = progress.grantLegacyRoundDoorAccess();
+            }
+          } else if (level.alpine case final stage?) {
             AlpineRun.validateSaved(stage, entry.value);
           } else if (level.sectioned case final stage?) {
             SectionedRun.validateSaved(stage, entry.value);
@@ -184,6 +214,7 @@ class CampaignController extends ChangeNotifier {
   @override
   void dispose() {
     _closed = true;
+    stories.dispose();
     super.dispose();
   }
 }

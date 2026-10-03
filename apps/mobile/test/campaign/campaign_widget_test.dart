@@ -1,3 +1,6 @@
+import '../support/story_storage.dart';
+
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flame/game.dart';
@@ -9,6 +12,7 @@ import 'package:journalocracy_mobile/campaign/campaign_library.dart';
 import 'package:journalocracy_mobile/campaign/campaign_page.dart';
 import 'package:journalocracy_mobile/gameplay/flame/level_game.dart';
 import 'package:journalocracy_mobile/gameplay/level_screen.dart';
+import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
 import 'package:journalocracy_mobile/gameplay/world/level_simulation.dart';
 import 'package:journalocracy_mobile/main.dart';
 import 'package:journalocracy_mobile/preferences/player_preferences.dart';
@@ -20,10 +24,33 @@ import '../support/sensor_capture.dart';
 
 import 'package:journalocracy_mobile/gameplay/glowworm/glowworm_page.dart';
 import 'package:journalocracy_mobile/gameplay/alpine/alpine_page.dart';
+import 'package:journalocracy_mobile/gameplay/scenic/scenic_page.dart';
+import 'package:journalocracy_mobile/gameplay/round_door/round_door_page.dart';
+import 'package:journalocracy_mobile/gameplay/level_hud.dart';
+import 'package:journalocracy_mobile/gameplay/level_menu.dart';
+import 'package:journalocracy_mobile/presentation/paper_palette.dart';
 
 import '../preferences/preferences_test.dart' show MemoryPreferencesStorage;
 import 'campaign_test.dart'
     show CampaignFileBundle, MemoryCampaignStorage, campaignRun;
+
+void prepareCampaignRouteAssets() {
+  // Cached asset futures must not retain another widget test's fake clock.
+  rootBundle.evict('assets/art/campus-comic/manifest.json');
+  for (final name in [
+    'swaybound/sensors/methods',
+    'swaybound/sensors/events',
+    'xyz.luan/audioplayers.global/events',
+  ]) {
+    final channel = MethodChannel(name);
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, (_) async => null);
+    addTearDown(
+      () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null),
+    );
+  }
+}
 
 Future<void> routeFrames(WidgetTester tester) async {
   await tester.pump();
@@ -46,7 +73,19 @@ Future<void> routeFrames(WidgetTester tester) async {
     await tester.pump(const Duration(milliseconds: 16));
   }
   expect(transitioning(), false);
-  await tester.pump();
+  // Official campus routes decode production PNGs before Flame starts ticking.
+  // Let real asset I/O finish before testing checkpoint-backed navigation.
+  for (final element in find.byType(GameWidget<LevelGame>).evaluate()) {
+    final game = (element.widget as GameWidget<LevelGame>).game!;
+    for (var attempt = 0; !game.isLoaded && attempt < 150; attempt++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    expect(game.isLoaded, true);
+  }
+  await tester.pump(const Duration(milliseconds: 16));
 }
 
 Future<void> tapText(WidgetTester tester, String text) async {
@@ -105,6 +144,7 @@ void main() {
     library = await CampaignLibrary.bundled(bundle: CampaignFileBundle());
   });
   setUp(() async {
+    prepareCampaignRouteAssets();
     // Campaign progression tests do not host a native playback plugin. Audio
     // stop/exit ordering is covered by the injected audio lifecycle tests.
     final preferencesStore = MemoryPreferencesStorage()
@@ -121,6 +161,8 @@ void main() {
       addTearDown(tester.view.reset);
       final store = MemoryCampaignStorage();
       final controller = CampaignController(
+        // These stage regressions predate CGs; story entry has its own coverage.
+        storyStorage: () async => MemoryStoryStorage.handled(),
         library: () async => library,
         storage: () async => store,
       );
@@ -129,6 +171,8 @@ void main() {
       for (final name in [
         'swaybound/sensors/methods',
         'swaybound/sensors/events',
+        // Playback is disabled, but the real backend subscribes on creation.
+        'xyz.luan/audioplayers.global/events',
       ]) {
         final channel = MethodChannel(name);
         tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
@@ -156,8 +200,12 @@ void main() {
       await routeFrames(tester);
       await captureSensorGame(tester, 'normal-home');
       await tapText(tester, 'Play official levels');
+      await tester.tap(find.byTooltip('4 · ${library.chapters[4]}'));
+      await routeFrames(tester);
+      expect(find.byKey(const ValueKey('story-replay-1')), findsOneWidget);
       await tester.tap(find.byTooltip('5 · ${library.chapters[5]}'));
       await routeFrames(tester);
+      expect(find.byKey(const ValueKey('story-replay-1')), findsNothing);
       expect(
         find.byKey(const ValueKey('campaign-card-glowworm-cavern')),
         findsOneWidget,
@@ -224,6 +272,156 @@ void main() {
       await tapText(tester, 'Return to journey');
       await tapText(tester, 'Leave level');
       expect(find.text('Your journey'), findsOneWidget);
+      final roundDoorLevel = library.byId('round-door-journey');
+      expect(controller.canPlay(roundDoorLevel), false);
+      controller.complete(library.byId('alpine-ascent'), campaignRun());
+      await controller.retrySave();
+      await tester.pump();
+      final scenicCard = find.byKey(
+        const ValueKey('campaign-select-nz-scenic-journey'),
+      );
+      await tester.ensureVisible(scenicCard);
+      await tester.tap(scenicCard);
+      await routeFrames(tester);
+      await tapText(tester, 'Start stage');
+      expect(find.byType(ScenicPage), findsOneWidget);
+      expect(
+        tester.widget<ScenicPage>(find.byType(ScenicPage)).diagnostics,
+        false,
+      );
+      expect(controller.canPlay(roundDoorLevel), false);
+      final scenic = tester.widget<ScenicPage>(find.byType(ScenicPage));
+      expect(scenic.title, '5-3 · The Colours Along the Way');
+      for (var frame = 0; frame < 180 && !scenic.controller.artReady; frame++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pump();
+      }
+      expect(scenic.controller.artReady, true);
+      await tester.pump(const Duration(milliseconds: 250));
+      expect(find.byType(LevelHud), findsOneWidget);
+      expect(find.byType(LevelMenuPanel), findsOneWidget);
+      expect(find.text('Take a breath'), findsOneWidget);
+      expect(find.byType(DropdownButton<int>), findsNothing);
+      expect(
+        Theme.of(tester.element(find.byType(LevelHud))).colorScheme.primary,
+        PaperPalette.ink,
+      );
+      await captureSensorGame(tester, 'scenic-campaign-pause');
+      await tapText(tester, 'Stage guide');
+      expect(find.byType(LevelGuideStep), findsNWidgets(11));
+      await captureSensorGame(tester, 'scenic-campaign-guide');
+      await tapText(tester, 'Back to pause');
+      await tapText(tester, 'Restart options');
+      expect(find.text('Return to checkpoint'), findsOneWidget);
+      expect(find.text('Restart entire level'), findsOneWidget);
+      await captureSensorGame(tester, 'scenic-campaign-restart');
+      await tapText(tester, 'Back to pause');
+      await tapText(tester, 'Continue');
+      expect(find.text('INTERACT'), findsOneWidget);
+      expect(find.text('JUMP'), findsNothing);
+      await captureSensorGame(tester, 'scenic-campaign-playing');
+      await tester.tap(find.byTooltip('Exit level'));
+      await routeFrames(tester);
+      expect(find.text('Leave this level?'), findsOneWidget);
+      await captureSensorGame(tester, 'scenic-campaign-leave');
+      await tapText(tester, 'Leave level');
+      expect(find.text('Your journey'), findsOneWidget);
+      expect(
+        controller.resumeFor(library.byId('nz-scenic-journey')),
+        isNotNull,
+      );
+      await tapText(tester, 'Continue stage');
+      final resumedScenic = tester
+          .widget<ScenicPage>(find.byType(ScenicPage))
+          .controller;
+      // Test-owned final-scene setup. Completion still comes from the actual
+      // production controller and the normal campaign callback, not a UI mock.
+      for (var frame = 0; frame < 180 && !resumedScenic.artReady; frame++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pump();
+      }
+      var inspected = false;
+      unawaited(resumedScenic.inspect(10).then((_) => inspected = true));
+      for (var frame = 0; frame < 180 && !inspected; frame++) {
+        await tester.pump();
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+      }
+      expect(inspected, true);
+      resumedScenic.run.world.placeAtSafeSupport(
+        x: resumedScenic.run.width - 120,
+        feet: 480,
+      );
+      await resumedScenic.resume();
+      // The farewell procession must leave before the far-right handoff.
+      for (var tick = 0; tick < 1200 && !resumedScenic.run.completed; tick++) {
+        resumedScenic.step(const PlayerInputFrame(horizontal: 1));
+      }
+      await controller.retrySave();
+      await tester.pump();
+      expect(resumedScenic.run.completed, true);
+      expect(resumedScenic.run.cameos.allExited, true);
+      expect(controller.canPlay(roundDoorLevel), true);
+      expect(controller.progress.cleared['nz-scenic-journey']!.clears, 1);
+      expect(controller.resumeFor(library.byId('nz-scenic-journey')), isNull);
+      expect(find.text('Play again'), findsOneWidget);
+      await captureSensorGame(tester, 'scenic-campaign-complete');
+      await tapText(tester, 'Next · 5-4 · Beyond the Round Door');
+      expect(find.byType(RoundDoorPage), findsOneWidget);
+      final roundDoor = tester.widget<RoundDoorPage>(
+        find.byType(RoundDoorPage),
+      );
+      expect(roundDoor.title, '5-4 · Beyond the Round Door');
+      expect(roundDoor.diagnostics, false);
+      expect(find.text('Inspect region · fresh run'), findsNothing);
+      expect(find.text('Copy diagnostic report'), findsNothing);
+      expect(find.byType(LevelHud), findsOneWidget);
+      expect(find.byType(LevelMenuPanel), findsOneWidget);
+      expect(
+        Theme.of(tester.element(find.byType(LevelHud))).colorScheme.primary,
+        PaperPalette.ink,
+      );
+      for (
+        var frame = 0;
+        frame < 180 && !roundDoor.controller.artReady;
+        frame++
+      ) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pump();
+      }
+      expect(roundDoor.controller.artReady, true);
+      await captureSensorGame(tester, 'round-door-campaign-pause');
+      await tapText(tester, 'Restart options');
+      expect(
+        tester
+            .widget<FilledButton>(
+              find.widgetWithText(FilledButton, 'Return to checkpoint'),
+            )
+            .onPressed,
+        isNull,
+      );
+      await tapText(tester, 'Back to pause');
+      await tapText(tester, 'Stage guide');
+      expect(find.textContaining('The watermill orchard:'), findsOneWidget);
+      expect(find.byType(LevelMenuPanel), findsOneWidget);
+      await captureSensorGame(tester, 'round-door-campaign-guide');
+      await tapText(tester, 'Back to pause');
+      await tapText(tester, 'Settings');
+      expect(find.text('Settings ready.'), findsOneWidget);
+      await tester.pageBack();
+      await routeFrames(tester);
+      expect(roundDoor.controller.run.paused, true);
+      await tapText(tester, 'Return to journey');
+      await tapText(tester, 'Leave level');
+      expect(find.text('Your journey'), findsOneWidget);
+      expect(controller.progress.cleared.containsKey(roundDoorLevel.id), false);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
       await routeFrames(tester);
@@ -239,6 +437,8 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
       final store = MemoryCampaignStorage();
       final controller = CampaignController(
+        // These stage regressions predate CGs; story entry has its own coverage.
+        storyStorage: () async => MemoryStoryStorage.handled(),
         library: () async => library,
         storage: () async => store,
       );
@@ -344,6 +544,8 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
       await routeFrames(tester);
       final restored = CampaignController(
+        // These stage regressions predate CGs; story entry has its own coverage.
+        storyStorage: () async => MemoryStoryStorage.handled(),
         library: () async => library,
         storage: () async => store,
       );
@@ -374,6 +576,8 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
       final store = MemoryCampaignStorage();
       final controller = CampaignController(
+        // These stage regressions predate CGs; story entry has its own coverage.
+        storyStorage: () async => MemoryStoryStorage.handled(),
         library: () async => library,
         storage: () async => store,
       );
@@ -386,7 +590,7 @@ void main() {
         ),
       );
       await routeFrames(tester);
-      expect(find.text('0 / 17'), findsOneWidget);
+      expect(find.text('0 / 18'), findsOneWidget);
       expect(
         find.text('The remaining chapters are still being made.'),
         findsNothing,
@@ -404,7 +608,7 @@ void main() {
             findsOneWidget,
           );
         }
-        expect(find.text('Locked'), findsNWidgets(chapter == 2 ? 3 : 4));
+        expect(find.text('Locked'), findsNWidgets(chapter == 4 ? 4 : 3));
         expect(
           find.byKey(const ValueKey('campaign-card-three-bearings')),
           findsNothing,
@@ -466,6 +670,8 @@ void main() {
       }
       store.value = store.value.entered('three-bearings');
       final controller = CampaignController(
+        // These stage regressions predate CGs; story entry has its own coverage.
+        storyStorage: () async => MemoryStoryStorage.handled(),
         library: () async => library,
         storage: () async => store,
       );
@@ -535,6 +741,8 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
       final store = MemoryCampaignStorage()..failWrite = true;
       final controller = CampaignController(
+        // These stage regressions predate CGs; story entry has its own coverage.
+        storyStorage: () async => MemoryStoryStorage.handled(),
         library: () async => library,
         storage: () async => store,
       );

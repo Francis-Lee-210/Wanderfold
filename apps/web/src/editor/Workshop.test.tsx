@@ -1,6 +1,8 @@
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { render } from '../test/router'
+import { act, cleanup, fireEvent, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Workshop } from './Workshop'
+import { EditorModel } from './core/editor-model'
 import { BrowserDraft } from './view/browser-draft'
 import { RecoveryStore } from './core/recovery'
 import { blankSheet } from './view/browser-draft'
@@ -54,6 +56,24 @@ beforeEach(() => {
   vi.spyOn(HTMLCanvasElement.prototype, 'getBoundingClientRect').mockReturnValue({ x: 0, y: 0, left: 0, top: 0, right: 800, bottom: 600, width: 800, height: 600, toJSON: () => ({}) })
 })
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.useRealTimers() })
+
+for (const [kind, label] of [['colourLens', 'Colour lens'], ['shadowGate', 'Shadow gate']] as const) {
+  it(`hides ${label} while preserving removal and undo in an older draft`, () => {
+    const legacy = new EditorModel(blankSheet('Legacy camera draft'))
+    const id = legacy.place(kind, { x: 5, y: 10 })
+    const original = legacy.getSnapshot().document
+    const { model } = open(original)
+    expect(model.getSnapshot().document).toEqual(original)
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Search palette' }), { target: { value: label } })
+    expect(screen.queryByRole('button', { name: new RegExp(`^${label}`) })).not.toBeInTheDocument()
+    act(() => model.select([id]))
+    fireEvent.click(screen.getByRole('button', { name: 'Delete component' }))
+    expect(model.getSnapshot().document.entities).toHaveLength(0)
+    expect(model.getSnapshot().document.channels).toHaveLength(0)
+    fireEvent.click(screen.getByRole('button', { name: /Undo/ }))
+    expect(model.getSnapshot().document).toEqual(original)
+  })
+}
 
 describe('Workshop responsive fallback', () => {
   it('keeps the same draft, selection, history and recovery through viewport changes, with export available', () => {

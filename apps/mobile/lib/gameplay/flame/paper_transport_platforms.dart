@@ -160,47 +160,59 @@ void paintPaperFerry(Canvas canvas, MechanismView view, PaperAtlas atlas) {
   canvas.translate(body.center.dx, body.top + 12);
   canvas.rotate(view.docked ? 0 : input * .045);
   final half = body.width / 2;
-  final hull = Path()
-    ..moveTo(-half + 1, 0)
-    ..lineTo(half - 1, 0)
-    ..lineTo(half - 17, 21)
-    ..lineTo(-half + 16, 18)
-    ..close();
-  canvas.drawPath(hull, fill..color = PaperPalette.paper);
-  canvas.drawPath(hull, line);
-  final keel = Path()
-    ..moveTo(-half + 1, 0)
-    ..lineTo(0, 7)
-    ..lineTo(half - 1, 0)
-    ..lineTo(half - 17, 21)
-    ..lineTo(-half + 16, 18)
-    ..close();
-  canvas.drawPath(keel, fill..color = PaperPalette.moss);
-  canvas.drawLine(
-    Offset.zero,
-    Offset(half - 17, 21),
-    line..color = PaperPalette.ink.withValues(alpha: .5),
-  );
-  canvas.drawLine(Offset.zero, Offset(-half + 16, 18), line);
+  if (!atlas.mechanismPart(
+    canvas,
+    'ferry-hull',
+    Rect.fromLTWH(-half, 0, body.width, 24),
+  )) {
+    final hull = Path()
+      ..moveTo(-half + 1, 0)
+      ..lineTo(half - 1, 0)
+      ..lineTo(half - 17, 21)
+      ..lineTo(-half + 16, 18)
+      ..close();
+    canvas.drawPath(hull, fill..color = PaperPalette.paper);
+    canvas.drawPath(hull, line);
+    final keel = Path()
+      ..moveTo(-half + 1, 0)
+      ..lineTo(0, 7)
+      ..lineTo(half - 1, 0)
+      ..lineTo(half - 17, 21)
+      ..lineTo(-half + 16, 18)
+      ..close();
+    canvas.drawPath(keel, fill..color = PaperPalette.moss);
+    canvas.drawLine(
+      Offset.zero,
+      Offset(half - 17, 21),
+      line..color = PaperPalette.ink.withValues(alpha: .5),
+    );
+    canvas.drawLine(Offset.zero, Offset(-half + 16, 18), line);
+  }
   canvas.restore();
   atlas.platform(canvas, body);
   canvas.save();
   canvas.translate(body.left + 15, body.top + 4);
   canvas.rotate(input * .5);
-  canvas.drawLine(
-    const Offset(0, 5),
-    const Offset(0, -17),
-    line
-      ..color = PaperPalette.ink
-      ..strokeWidth = 3,
-  );
-  canvas.drawRRect(
-    RRect.fromRectAndRadius(
-      const Rect.fromLTWH(-8, -19, 16, 5),
-      const Radius.circular(1),
-    ),
-    fill..color = PaperPalette.light,
-  );
+  if (!atlas.mechanismPart(
+    canvas,
+    'ferry-tiller',
+    const Rect.fromLTWH(-8, -19, 16, 24),
+  )) {
+    canvas.drawLine(
+      const Offset(0, 5),
+      const Offset(0, -17),
+      line
+        ..color = PaperPalette.ink
+        ..strokeWidth = 3,
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        const Rect.fromLTWH(-8, -19, 16, 5),
+        const Radius.circular(1),
+      ),
+      fill..color = PaperPalette.light,
+    );
+  }
   canvas.restore();
   _paintDepartureMarker(canvas, view, Offset(body.right - 14, body.top + 21));
   if (view.blocked) {
@@ -233,21 +245,27 @@ void paintPaperTiltElevator(
     ..color = PaperPalette.ink
     ..style = PaintingStyle.stroke
     ..strokeWidth = 2;
-  for (final x in [body.left + 5, body.right - 5]) {
-    canvas.drawLine(Offset(x, body.top - 27), Offset(x, body.top + 8), line);
+  if (!atlas.mechanismPart(
+    canvas,
+    'lift-frame',
+    Rect.fromLTWH(body.left + 3, body.top - 29, body.width - 6, 37),
+  )) {
+    for (final x in [body.left + 5, body.right - 5]) {
+      canvas.drawLine(Offset(x, body.top - 27), Offset(x, body.top + 8), line);
+    }
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(body.left + 3, body.top - 29, body.width - 6, 5),
+        const Radius.circular(2),
+      ),
+      fill..color = PaperPalette.paper,
+    );
+    canvas.drawLine(
+      Offset(body.left + 7, body.top - 12),
+      Offset(body.right - 7, body.top - 12),
+      line..color = PaperPalette.moss.withValues(alpha: .7),
+    );
   }
-  canvas.drawRRect(
-    RRect.fromRectAndRadius(
-      Rect.fromLTWH(body.left + 3, body.top - 29, body.width - 6, 5),
-      const Radius.circular(2),
-    ),
-    fill..color = PaperPalette.paper,
-  );
-  canvas.drawLine(
-    Offset(body.left + 7, body.top - 12),
-    Offset(body.right - 7, body.top - 12),
-    line..color = PaperPalette.moss.withValues(alpha: .7),
-  );
   atlas.platform(canvas, body);
   for (final x in [body.left - 5, body.right + 5]) {
     canvas.drawCircle(

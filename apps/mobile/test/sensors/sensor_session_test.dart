@@ -287,21 +287,9 @@ void main() {
     },
   );
 
-  test(
-    'camera confidence and saturation reach the world frame unchanged',
-    () async {
-      await s.start([ChannelSource.cameraHue]);
-      d.emit(SensorReadingKind.cameraFeatures, [0.5, 0.33, 0.42, 0.72, 0, 0]);
-      final sample = s.takeFrame(10).samples[ChannelSource.cameraHue]!;
-      expect(sample.value, 330);
-      expect(sample.quality, 720);
-      expect(sample.confidence, 720);
-      expect(sample.saturation, 420);
-      d.time = 100000;
-      d.emit(SensorReadingKind.cameraFeatures, [0.5, 0.33, 0.42, 0.2, 0, 0]);
-      expect(s.takeFrame(22).samples, isEmpty);
-    },
-  );
+  test('retired hue input has no hardware family', () {
+    expect(familiesFor([ChannelSource.cameraHue]), isEmpty);
+  });
 
   test(
     'probe does not start collection and denied sources never request capture',

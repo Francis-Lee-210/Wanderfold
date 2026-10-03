@@ -20,7 +20,7 @@ export function requiredSensorAction(entity: LevelEntity): string {
   if (entity.kind === 'railPlatform') return 'Tilt left or right inside its Marked shore to move along the track.'
   if (entity.kind === 'windField') return 'Adjust the input inside its Marked shore; wind acts inside the authored wind reach.'
   if (entity.kind === 'stabilityBridge') return `Keep stability at least ${p.threshold} for ${hold} s; the bridge lasts ${Number(p.holdMs) / 1000} s.`
-  if (entity.kind === 'shadowGate' || entity.kind === 'quietCrystal') return `Keep the input at or below ${p.threshold} for ${hold} s.`
+  if (entity.kind === 'quietCrystal') return `Keep the input at or below ${p.threshold} for ${hold} s.`
   if (entity.kind === 'proximityWard') return `Send an uncover pulse for ${Number(p.durationMs) / 1000} s of protection.`
   if (entity.kind === 'pressureLift') return `Change pressure around ballast ${p.ballast} to move the island.`
   if (entity.kind === 'regionStar') return 'Choose a coarse region value to seed its constellation.'

@@ -1,8 +1,6 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
-import 'package:flutter/painting.dart' show HSVColor;
-
 import '../../presentation/paper_palette.dart';
 import '../world/mechanism_simulation.dart';
 import 'region_constellation.dart';
@@ -377,47 +375,6 @@ void paintPaperMechanismDevice(Canvas canvas, MechanismView view, Rect bounds) {
         fill..color = view.active ? PaperPalette.light : PaperPalette.paper,
       );
       canvas.restore();
-    case 'colourLens':
-    case 'shadowGate':
-      final colour = kind == 'colourLens'
-          ? HSVColor.fromAHSV(
-              1,
-              view.entity.integer('target') * .36,
-              .5,
-              .85,
-            ).toColor()
-          : PaperPalette.ink;
-      final sampledColour = kind == 'colourLens' && view.inputValue != null
-          ? HSVColor.fromAHSV(
-              1,
-              view.inputValue!.clamp(0, 1000) * .36,
-              .5,
-              .85,
-            ).toColor()
-          : colour;
-      canvas.drawCircle(Offset.zero, 17, fill..color = PaperPalette.paper);
-      canvas.drawCircle(Offset.zero, 17, line..color = ink);
-      for (var i = 0; i < 6; i++) {
-        canvas.save();
-        canvas.rotate(i * math.pi / 3 + p * .5);
-        polygon([
-          const Offset(0, -15),
-          const Offset(13, -8),
-          Offset(3 + (1 - p) * 5, 1),
-          Offset(0, -3 - p * 6),
-        ], colour.withValues(alpha: kind == 'shadowGate' ? .65 : .8));
-        canvas.restore();
-      }
-      canvas.drawCircle(
-        Offset.zero,
-        kind == 'shadowGate'
-            ? view.inputValue == null
-                  ? 8 - p * 6
-                  : 2 + view.inputValue!.clamp(0, 1000) / 1000 * 8
-            : 3 + p * 5,
-        fill..color = kind == 'shadowGate' ? PaperPalette.paper : sampledColour,
-      );
-      ring(p, radius: 21);
     case 'quietCrystal':
       final top = 7 - 27 * p;
       polygon([

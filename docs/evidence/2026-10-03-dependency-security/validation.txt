@@ -1,0 +1,816 @@
+Local verification on 2026-10-03. Every listed command exited 0. Paths normalized. See README for scope and environment.
+
+=== Security checkout: targeted lockfile generation and npm ci ===
+COMMAND: npm install --package-lock-only --ignore-scripts --save-exact --workspace @journalocracy/api fastify@5.12.5
+
+up to date, audited 545 packages in 658ms
+
+120 packages are looking for funding
+  run `npm fund` for details
+
+3 high severity vulnerabilities
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+COMMAND: npm update --package-lock-only --ignore-scripts brace-expansion fast-uri undici
+
+up to date, audited 545 packages in 489ms
+
+120 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+COMMAND: npm ci
+
+added 541 packages, and audited 545 packages in 5s
+
+120 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+=== Security checkout: locked Flutter packages for shared runtime ===
+Resolving dependencies...
+Downloading packages...
+  camera_android_camerax 0.7.4+7 (0.7.5 available)
+  camera_avfoundation 0.10.3 (0.10.3+1 available)
+  camera_platform_interface 2.13.1 (2.14.0 available)
+  camera_web 0.3.5+5 (0.3.5+6 available)
+  code_assets 1.2.1 (2.1.0 available)
+  hooks 2.0.2 (2.2.0 available)
+  meta 1.18.3 (1.19.0 available)
+  objective_c 9.5.0 (9.6.0 available)
+  package_config 2.2.0 (3.0.0 available)
+  record_android 2.1.2 (2.2.0 available)
+  record_linux 2.1.1 (2.1.2 available)
+  record_use 0.6.0 (1.1.1 available)
+  record_web 2.1.2 (2.1.3 available)
+  record_windows 2.2.3 (2.3.0 available)
+  synchronized 3.4.1+2 (3.4.2 available)
+  vector_math 2.4.2 (2.4.3 available)
+Got dependencies!
+16 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+
+=== Combined checkout: targeted Fastify install ===
+
+changed 1 package, and audited 548 packages in 2s
+
+120 packages are looking for funding
+  run `npm fund` for details
+
+3 high severity vulnerabilities
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+=== Combined checkout: targeted transitive updates ===
+
+changed 8 packages, and audited 548 packages in 1s
+
+120 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+=== Combined checkout: npm ci ===
+
+added 544 packages, and audited 548 packages in 6s
+
+120 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+=== Security checkout: npm install-scripts ls ===
+1 package has install scripts not yet covered by allowScripts:
+  fsevents@2.3.3 (install: (install scripts present))
+
+Run `npm install-scripts approve <pkg>` to allow, or `npm install-scripts deny <pkg>` to deny.
+
+=== Combined checkout: npm install-scripts ls ===
+1 package has install scripts not yet covered by allowScripts:
+  fsevents@2.3.3 (install: (install scripts present))
+
+Run `npm install-scripts approve <pkg>` to allow, or `npm install-scripts deny <pkg>` to deny.
+
+=== Security checkout: VITEST_MAX_WORKERS=2 npm run check ===
+
+> @journalocracy/root@0.0.0 check
+> npm run test:local-services && npm run check:art && npm run check:alpine && npm run check:round-door && npm run lint && npm run typecheck && npm run test && npm run build
+
+
+> @journalocracy/root@0.0.0 test:local-services
+> node --test scripts/local-services.test.mjs
+
+✔ starter lock accepts matching process identity without service environment markers (3.722ms)
+✔ a second acquire rejects a live startup lock without deleting or replacing it (1.449583ms)
+✔ a stale lock fails closed without unlinking or replacing the observed file (0.832166ms)
+✔ stale, foreign-checkout, and lookalike starter identities are rejected (0.806042ms)
+✔ ordinary service identity still requires matching run and kind markers (1.246375ms)
+✔ stopped prior state remains recoverable under the current starter lock; running state is reusable (0.830208ms)
+✔ start rechecks state after acquiring the lock and releases the lock on the reuse path (2.305041ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 77.139417
+
+> @journalocracy/root@0.0.0 check:art
+> node scripts/generate-paper-art.mjs --check && node scripts/generate-brand.mjs --check
+
+Verified 78 shared sprites, 82 files; pack SHA-256 a8734d091c92ef77fa1044135859457ad4c2470f4ed3a96fc89c54e74a6d94cf
+Verified 35 brand files; selected light-cradle.
+
+> @journalocracy/root@0.0.0 check:alpine
+> npm run build --workspace @journalocracy/contracts && node scripts/alpine/build-art.mjs --check && node scripts/alpine/build-level.mjs --check && python3 scripts/alpine/build-audio.py --check
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+apps/mobile/assets/art/alpine/: 96 masters / 91 frames
+apps/web/public/art/alpine/: 17 masters / 65 frames
+Checked 105 alpine masters and 91 source frames; only current assets and composition inputs are retained.
+Checked six bounded alpine regions and Chapter 5-2.
+Checked original alpine ambience.
+
+> @journalocracy/root@0.0.0 check:round-door
+> npm run build --workspace @journalocracy/contracts && node scripts/round-door/build-art.mjs --check && node scripts/round-door/build-level.mjs --check && python3 scripts/round-door/build-audio.py --check
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+apps/mobile/assets/art/round-door/: 28 masters / 113 sprites
+apps/web/public/art/round-door/: 7 masters / 38 sprites
+Checked seven bounded round-door regions, two workshop examples and Chapter 5-4.
+Verified three original 12-second mono PCM loops.
+Verified original 140 ms echo bell.
+
+> @journalocracy/root@0.0.0 lint
+> npm run lint --workspaces --if-present
+
+
+> @journalocracy/web@0.0.0 lint
+> eslint .
+
+
+> @journalocracy/api@0.0.0 lint
+> eslint .
+
+
+> @journalocracy/root@0.0.0 typecheck
+> npm run typecheck --workspaces --if-present
+
+
+> @journalocracy/web@0.0.0 pretypecheck
+> npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/web@0.0.0 typecheck
+> tsc -b --pretty false
+
+
+> @journalocracy/api@0.0.0 pretypecheck
+> npm run prepare:source
+
+
+> @journalocracy/api@0.0.0 prepare:source
+> npm run db:generate && npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/api@0.0.0 db:generate
+> prisma generate
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+
+✔ Generated Prisma Client (7.10.0) to ./src/generated/prisma in 88ms
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/api@0.0.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> @journalocracy/contracts@0.0.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> @journalocracy/root@0.0.0 test
+> npm run test --workspaces --if-present
+
+
+> @journalocracy/web@0.0.0 pretest
+> npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/web@0.0.0 test
+> vitest run
+
+
+ RUN  v4.1.11 <security-checkout>/apps/web
+
+
+ Test Files  49 passed (49)
+      Tests  355 passed (355)
+   Start at  19:45:06
+   Duration  37.86s (transform 1.86s, setup 3.66s, import 4.96s, tests 32.47s, environment 28.20s)
+
+
+> @journalocracy/api@0.0.0 pretest
+> npm run prepare:source
+
+
+> @journalocracy/api@0.0.0 prepare:source
+> npm run db:generate && npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/api@0.0.0 db:generate
+> prisma generate
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+┌─────────────────────────────────────────────────────────┐
+│  Update available 7.10.0 -> 8.0.0-rc.19                 │
+│                                                         │
+│  This is a major update - please follow the guide at    │
+│  https://pris.ly/d/major-version-upgrade                │
+│                                                         │
+│  Run the following to update                            │
+│    npm i --save-dev prisma@latest                       │
+│    npm i @prisma/client@latest                          │
+└─────────────────────────────────────────────────────────┘
+
+✔ Generated Prisma Client (7.10.0) to ./src/generated/prisma in 116ms
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/api@0.0.0 test
+> vitest run
+
+
+ RUN  v4.1.11 <security-checkout>/apps/api
+
+
+ Test Files  7 passed (7)
+      Tests  11 passed (11)
+   Start at  19:45:46
+   Duration  1.18s (transform 300ms, setup 0ms, import 779ms, tests 215ms, environment 0ms)
+
+
+> @journalocracy/contracts@0.0.0 test
+> npm run build && node --test test/*.test.mjs && node scripts/generate-v2-fixtures.mjs --check && node scripts/generate-public-play-fixtures.mjs --check
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+✔ alpine fixture roundtrips, every theme is explicit and legacy hashes stay unchanged (98.543916ms)
+✔ all alpine controls reject out-of-range authored parameters (121.965583ms)
+✔ compass bridge is additive, canonical, and requires explicit runtime support (44.284125ms)
+✔ compass authors choose cardinals and bounded forgiving holds, reserving the whole disc (87.673375ms)
+✔ folding bridge additive fixture has canonical identity and an explicit runtime gate (55.419667ms)
+✔ both hinge directions reserve the full sweep against terrain, occupants and map edges (154.74775ms)
+✔ folding length, direction, alignment and source reject unsupported values (28.441375ms)
+✔ official regions have explicit bounded parsing independent of the public cell budget (251.889458ms)
+✔ all four bundled official regions retain their unchanged document bytes (51.636625ms)
+✔ compiled contracts package can be imported (11.43925ms)
+✔ accepts a 512 × 32 ordinary map without changing its dense wire format (46.676667ms)
+✔ accepts a 1024 × 16 ordinary map without changing its dense wire format (68.569333ms)
+✔ accepts a 16 × 1024 ordinary map without changing its dense wire format (40.930208ms)
+✔ accepts a 1365 × 12 ordinary map without changing its dense wire format (21.024625ms)
+✔ checks safe dimensions and area before allocating terrain validation tables (63.92625ms)
+✔ retains the canonical UTF-8 limit separately from the area budget (20.436625ms)
+✔ checks all long rail segments with bounded diagnostics (69.689625ms)
+✔ rejects an invalid folding footprint before constructing its sweep (9.997792ms)
+✔ one swept rectangle detects an interior tile and the far footprint edge (41.3355ms)
+✔ swept terrain checks cover vertical motion and leave adjacent clear columns valid (43.544041ms)
+✔ published cross-client fixtures keep their canonical bytes, hashes and rejection reasons (14.956542ms)
+✔ V1 keeps the historical room dimensions, terrain and playable spawn/goal contract (1.715375ms)
+✔ V1 rejects extensions, unknown fields, missing goals, bounds and ambiguous occupancy (5.201167ms)
+✔ canonical serialization sorts UTF-16 keys recursively and preserves array order (0.30125ms)
+✔ V1 bounds serialized input and rejects non-JSON values before traversing structure (1.461958ms)
+✔ canonical serialization refuses lossy, malformed or non-JSON input (0.314709ms)
+✔ SHA256 is independent of property insertion order and changes with level content (13.586917ms)
+✔ the full catalogue fixture keeps its shared canonical identity (41.879292ms)
+✔ every component has a valid example and a rejected parameter or footprint example (444.378917ms)
+✔ V1 migration preserves the source, tile semantics and directional objects (8.486541ms)
+✔ incomplete drafts remain saveable while playable and runtime gates fail closed (6.144625ms)
+✔ tall spikes have a distinct hash and require explicit version support without changing legacy maps (329.149042ms)
+✔ full-circle bridges add version 2 without changing historical snapshot identity (58.475375ms)
+✔ multi-cell occupancy, terrain overlap and blocked rail tracks are validated (15.117375ms)
+✔ quiet crystal is additive and a previous runtime rejects it despite matching rules (9.832708ms)
+✔ links reject cycles, incompatible ports, ambiguous inputs and excessive fan-out (24.010958ms)
+✔ signal evaluation respects dependencies and survives authoring-array reordering (1.327916ms)
+✔ dimension, entity, channel, link, track and byte limits are enforced at boundaries (23.44325ms)
+✔ malformed JSON and references yield issues rather than throwing incidental errors (50.350959ms)
+✔ glowworm additive fixture preserves canonical bytes and rejects invalid parameters (36.855458ms)
+✔ run replay retains its distinct movement and derived-world provenance (2.452667ms)
+✔ shared mobile envelopes and reports keep the same V1/V2 protocol meaning (43.049833ms)
+✔ QR links accept only the Swaybound capability format and cannot redirect API traffic (0.994875ms)
+✔ legacy snapshot envelopes remain valid while tall spikes cannot reuse their content hash (138.900542ms)
+✔ playtest results retain actual input origins while rejecting media, unknown fields and invalid bounds (3.892333ms)
+✔ download verifies exact document hash, metadata, support and expiry before exposing a playable snapshot (170.471209ms)
+✔ public V1/V2 grants retain a distinct publication identity and canonical completion (81.645917ms)
+✔ public metadata rejects private account information and unapproved/impossible fields (5.245542ms)
+✔ download checks content, channel declarations and runtime support before public play (121.156709ms)
+✔ a start acknowledgement cannot replace the chosen version or extend a result lifetime (144.944083ms)
+✔ public completions retain provenance and reject media, mutable ownership and non-claimed receipts (5.578958ms)
+✔ round-door regions within the public budget also support ordinary parsing (48.755666ms)
+✔ only the matching trusted caller grants the larger official cell budget (226.802125ms)
+✔ flame fixture keeps canonical identity and explicit theme compatibility (43.661958ms)
+✔ every flame timing bound rejects malformed or unsafe authoring (191.028417ms)
+✔ editable fire remains rejected by a runtime without explicit support (8.831625ms)
+✔ published schemas compile in strict 2020-12 mode and accept their fixtures (641.085458ms)
+✔ published catalogue matches immutable runtime-neutral definitions and stable visual IDs (3.189583ms)
+✔ travelling fixture mutations retain explicit cross-client rejection codes (88.553583ms)
+✔ travelling vehicles and prism bridge are additive and require compiled support (38.426458ms)
+✔ new vehicles enforce their channel, size and speed contracts (83.595084ms)
+✔ new tracks are monotonic in either direction and do not change legacy track acceptance (38.888542ms)
+✔ prism bridge reserves three rows and has a fixed permanent-success contract (39.250083ms)
+ℹ tests 63
+ℹ suites 0
+ℹ pass 63
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1180.170792
+V2 generated artifacts match.
+Public play V1/V2 fixtures match their canonical envelopes.
+
+> @journalocracy/root@0.0.0 build
+> npm run build --workspaces --if-present
+
+
+> @journalocracy/web@0.0.0 prebuild
+> npm run build --workspace @journalocracy/contracts && npm run build:desktop-playtest
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/web@0.0.0 build:desktop-playtest
+> bash ../../scripts/build-desktop-playtest.sh
+
+Compiled 11,027,865 input bytes (5,586,961 characters source) to 208,921 characters JavaScript in 0.91 seconds
+
+> @journalocracy/web@0.0.0 build
+> tsc -b && vite build
+
+vite v8.2.2 building client environment for production...
+transforming...
+✓ 145 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.79 kB │ gzip:   0.42 kB
+dist/assets/index-DwkcfQ6u.css   53.93 kB │ gzip:  11.43 kB
+dist/assets/index-BIzkFUL-.js   706.97 kB │ gzip: 199.40 kB
+
+✓ built in 1.55s
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+> @journalocracy/api@0.0.0 prebuild
+> npm run prepare:source
+
+
+> @journalocracy/api@0.0.0 prepare:source
+> npm run db:generate && npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/api@0.0.0 db:generate
+> prisma generate
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+
+✔ Generated Prisma Client (7.10.0) to ./src/generated/prisma in 67ms
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/api@0.0.0 build
+> tsc -p tsconfig.build.json
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+=== Combined checkout: VITEST_MAX_WORKERS=2 npm run check ===
+
+> @journalocracy/root@0.0.0 check
+> npm run test:local-services && npm run check:art && npm run check:alpine && npm run check:round-door && npm run lint && npm run typecheck && npm run test && npm run build
+
+
+> @journalocracy/root@0.0.0 test:local-services
+> node --test scripts/local-services.test.mjs
+
+✔ starter lock accepts matching process identity without service environment markers (1.674083ms)
+✔ a second acquire rejects a live startup lock without deleting or replacing it (0.634958ms)
+✔ a stale lock fails closed without unlinking or replacing the observed file (0.337583ms)
+✔ stale, foreign-checkout, and lookalike starter identities are rejected (0.372458ms)
+✔ ordinary service identity still requires matching run and kind markers (0.489958ms)
+✔ stopped prior state remains recoverable under the current starter lock; running state is reusable (0.347916ms)
+✔ start rechecks state after acquiring the lock and releases the lock on the reuse path (0.908375ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 43.064083
+
+> @journalocracy/root@0.0.0 check:art
+> node scripts/generate-paper-art.mjs --check && node scripts/generate-brand.mjs --check
+
+Verified 78 shared sprites, 82 files; pack SHA-256 a8734d091c92ef77fa1044135859457ad4c2470f4ed3a96fc89c54e74a6d94cf
+Verified 35 brand files; selected light-cradle.
+
+> @journalocracy/root@0.0.0 check:alpine
+> npm run build --workspace @journalocracy/contracts && node scripts/alpine/build-art.mjs --check && node scripts/alpine/build-level.mjs --check && python3 scripts/alpine/build-audio.py --check
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+apps/mobile/assets/art/alpine/: 96 masters / 91 frames
+apps/web/public/art/alpine/: 17 masters / 65 frames
+Checked 105 alpine masters and 91 source frames; only current assets and composition inputs are retained.
+Checked six bounded alpine regions and Chapter 5-2.
+Checked original alpine ambience.
+
+> @journalocracy/root@0.0.0 check:round-door
+> npm run build --workspace @journalocracy/contracts && node scripts/round-door/build-art.mjs --check && node scripts/round-door/build-level.mjs --check && python3 scripts/round-door/build-audio.py --check
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+apps/mobile/assets/art/round-door/: 28 masters / 113 sprites
+apps/web/public/art/round-door/: 7 masters / 38 sprites
+Checked seven bounded round-door regions, two workshop examples and Chapter 5-4.
+Verified three original 12-second mono PCM loops.
+Verified original 140 ms echo bell.
+
+> @journalocracy/root@0.0.0 lint
+> npm run lint --workspaces --if-present
+
+
+> @journalocracy/web@0.0.0 lint
+> eslint .
+
+
+> @journalocracy/api@0.0.0 lint
+> eslint .
+
+
+> @journalocracy/root@0.0.0 typecheck
+> npm run typecheck --workspaces --if-present
+
+
+> @journalocracy/web@0.0.0 pretypecheck
+> npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/web@0.0.0 typecheck
+> tsc -b --pretty false
+
+
+> @journalocracy/api@0.0.0 pretypecheck
+> npm run prepare:source
+
+
+> @journalocracy/api@0.0.0 prepare:source
+> npm run db:generate && npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/api@0.0.0 db:generate
+> prisma generate
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+
+✔ Generated Prisma Client (7.10.0) to ./src/generated/prisma in 78ms
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/api@0.0.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> @journalocracy/contracts@0.0.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> @journalocracy/root@0.0.0 test
+> npm run test --workspaces --if-present
+
+
+> @journalocracy/web@0.0.0 pretest
+> npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/web@0.0.0 test
+> vitest run
+
+
+ RUN  v4.1.11 <combined-checkout>/apps/web
+
+
+ Test Files  50 passed (50)
+      Tests  369 passed (369)
+   Start at  19:47:16
+   Duration  21.16s (transform 835ms, setup 1.87s, import 2.70s, tests 18.25s, environment 15.92s)
+
+
+> @journalocracy/api@0.0.0 pretest
+> npm run prepare:source
+
+
+> @journalocracy/api@0.0.0 prepare:source
+> npm run db:generate && npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/api@0.0.0 db:generate
+> prisma generate
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+
+✔ Generated Prisma Client (7.10.0) to ./src/generated/prisma in 83ms
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/api@0.0.0 test
+> vitest run
+
+
+ RUN  v4.1.11 <combined-checkout>/apps/api
+
+
+ Test Files  7 passed (7)
+      Tests  11 passed (11)
+   Start at  19:47:38
+   Duration  712ms (transform 155ms, setup 0ms, import 427ms, tests 140ms, environment 0ms)
+
+
+> @journalocracy/contracts@0.0.0 test
+> npm run build && node --test test/*.test.mjs && node scripts/generate-v2-fixtures.mjs --check && node scripts/generate-public-play-fixtures.mjs --check
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+✔ alpine fixture roundtrips, every theme is explicit and legacy hashes stay unchanged (85.054292ms)
+✔ all alpine controls reject out-of-range authored parameters (63.642834ms)
+✔ compass bridge is additive, canonical, and requires explicit runtime support (43.330792ms)
+✔ compass authors choose cardinals and bounded forgiving holds, reserving the whole disc (66.200375ms)
+✔ folding bridge additive fixture has canonical identity and an explicit runtime gate (53.156375ms)
+✔ both hinge directions reserve the full sweep against terrain, occupants and map edges (103.068584ms)
+✔ folding length, direction, alignment and source reject unsupported values (17.250791ms)
+✔ official regions have explicit bounded parsing independent of the public cell budget (190.083792ms)
+✔ all four bundled official regions retain their unchanged document bytes (45.189917ms)
+✔ compiled contracts package can be imported (11.962ms)
+✔ accepts a 512 × 32 ordinary map without changing its dense wire format (43.248542ms)
+✔ accepts a 1024 × 16 ordinary map without changing its dense wire format (39.381542ms)
+✔ accepts a 16 × 1024 ordinary map without changing its dense wire format (39.112625ms)
+✔ accepts a 1365 × 12 ordinary map without changing its dense wire format (20.590166ms)
+✔ checks safe dimensions and area before allocating terrain validation tables (21.907542ms)
+✔ retains the canonical UTF-8 limit separately from the area budget (12.534292ms)
+✔ checks all long rail segments with bounded diagnostics (31.256ms)
+✔ rejects an invalid folding footprint before constructing its sweep (16.805542ms)
+✔ one swept rectangle detects an interior tile and the far footprint edge (18.624917ms)
+✔ swept terrain checks cover vertical motion and leave adjacent clear columns valid (45.15575ms)
+✔ published cross-client fixtures keep their canonical bytes, hashes and rejection reasons (12.113958ms)
+✔ V1 keeps the historical room dimensions, terrain and playable spawn/goal contract (1.353083ms)
+✔ V1 rejects extensions, unknown fields, missing goals, bounds and ambiguous occupancy (3.9845ms)
+✔ canonical serialization sorts UTF-16 keys recursively and preserves array order (0.121875ms)
+✔ V1 bounds serialized input and rejects non-JSON values before traversing structure (0.777542ms)
+✔ canonical serialization refuses lossy, malformed or non-JSON input (0.244167ms)
+✔ SHA256 is independent of property insertion order and changes with level content (8.336292ms)
+✔ the full catalogue fixture keeps its shared canonical identity (41.462375ms)
+✔ every component has a valid example and a rejected parameter or footprint example (298.9025ms)
+✔ V1 migration preserves the source, tile semantics and directional objects (3.9445ms)
+✔ incomplete drafts remain saveable while playable and runtime gates fail closed (4.196959ms)
+✔ tall spikes have a distinct hash and require explicit version support without changing legacy maps (243.817291ms)
+✔ full-circle bridges add version 2 without changing historical snapshot identity (42.995959ms)
+✔ multi-cell occupancy, terrain overlap and blocked rail tracks are validated (8.975542ms)
+✔ quiet crystal is additive and a previous runtime rejects it despite matching rules (6.074791ms)
+✔ links reject cycles, incompatible ports, ambiguous inputs and excessive fan-out (16.839875ms)
+✔ signal evaluation respects dependencies and survives authoring-array reordering (0.905875ms)
+✔ dimension, entity, channel, link, track and byte limits are enforced at boundaries (16.178ms)
+✔ malformed JSON and references yield issues rather than throwing incidental errors (38.124875ms)
+✔ glowworm additive fixture preserves canonical bytes and rejects invalid parameters (25.784792ms)
+✔ run replay retains its distinct movement and derived-world provenance (2.186667ms)
+✔ shared mobile envelopes and reports keep the same V1/V2 protocol meaning (35.780791ms)
+✔ QR links accept only the Swaybound capability format and cannot redirect API traffic (0.857834ms)
+✔ legacy snapshot envelopes remain valid while tall spikes cannot reuse their content hash (101.266ms)
+✔ playtest results retain actual input origins while rejecting media, unknown fields and invalid bounds (1.765625ms)
+✔ download verifies exact document hash, metadata, support and expiry before exposing a playable snapshot (78.898708ms)
+✔ public V1/V2 grants retain a distinct publication identity and canonical completion (54.602416ms)
+✔ public metadata rejects private account information and unapproved/impossible fields (4.126375ms)
+✔ download checks content, channel declarations and runtime support before public play (74.090209ms)
+✔ a start acknowledgement cannot replace the chosen version or extend a result lifetime (85.377209ms)
+✔ public completions retain provenance and reject media, mutable ownership and non-claimed receipts (4.058083ms)
+✔ round-door regions within the public budget also support ordinary parsing (26.0315ms)
+✔ only the matching trusted caller grants the larger official cell budget (136.399167ms)
+✔ flame fixture keeps canonical identity and explicit theme compatibility (35.809417ms)
+✔ every flame timing bound rejects malformed or unsafe authoring (103.034084ms)
+✔ editable fire remains rejected by a runtime without explicit support (9.415916ms)
+✔ published schemas compile in strict 2020-12 mode and accept their fixtures (432.168708ms)
+✔ published catalogue matches immutable runtime-neutral definitions and stable visual IDs (1.650083ms)
+✔ travelling fixture mutations retain explicit cross-client rejection codes (66.541917ms)
+✔ travelling vehicles and prism bridge are additive and require compiled support (23.615458ms)
+✔ new vehicles enforce their channel, size and speed contracts (60.652292ms)
+✔ new tracks are monotonic in either direction and do not change legacy track acceptance (29.075708ms)
+✔ prism bridge reserves three rows and has a fixed permanent-success contract (25.151208ms)
+ℹ tests 63
+ℹ suites 0
+ℹ pass 63
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 820.461041
+V2 generated artifacts match.
+Public play V1/V2 fixtures match their canonical envelopes.
+
+> @journalocracy/root@0.0.0 build
+> npm run build --workspaces --if-present
+
+
+> @journalocracy/web@0.0.0 prebuild
+> npm run build --workspace @journalocracy/contracts && npm run build:desktop-playtest
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/web@0.0.0 build:desktop-playtest
+> bash ../../scripts/build-desktop-playtest.sh
+
+Compiled 11,027,320 input bytes (5,586,416 characters source) to 208,921 characters JavaScript in 0.74 seconds
+
+> @journalocracy/web@0.0.0 build
+> tsc -b && vite build
+
+vite v8.2.2 building client environment for production...
+transforming...
+✓ 229 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.79 kB │ gzip:   0.41 kB
+dist/assets/index-DwkcfQ6u.css   53.93 kB │ gzip:  11.43 kB
+dist/assets/index-DFP7Db0t.js   803.61 kB │ gzip: 230.33 kB
+
+✓ built in 1.34s
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+> @journalocracy/api@0.0.0 prebuild
+> npm run prepare:source
+
+
+> @journalocracy/api@0.0.0 prepare:source
+> npm run db:generate && npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/api@0.0.0 db:generate
+> prisma generate
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+
+✔ Generated Prisma Client (7.10.0) to ./src/generated/prisma in 68ms
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/api@0.0.0 build
+> tsc -p tsconfig.build.json
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+=== Security checkout: npm run db:migrate:test --workspace @journalocracy/api ===
+
+> @journalocracy/api@0.0.0 db:migrate:test
+> node scripts/with-test-db.mjs prisma migrate deploy
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "swaybound_test", schema "public" at "127.0.0.1:55439"
+
+6 migrations found in prisma/migrations
+
+
+No pending migrations to apply.
+
+=== Security checkout: npm run test:integration --workspace @journalocracy/api ===
+
+> @journalocracy/api@0.0.0 test:integration
+> npm run prepare:source && node scripts/with-test-db.mjs vitest run --config vitest.integration.config.ts
+
+
+> @journalocracy/api@0.0.0 prepare:source
+> npm run db:generate && npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/api@0.0.0 db:generate
+> prisma generate
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+
+✔ Generated Prisma Client (7.10.0) to ./src/generated/prisma in 72ms
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+ RUN  v4.1.11 <security-checkout>/apps/api
+
+
+ Test Files  8 passed (8)
+      Tests  95 passed (95)
+   Start at  19:47:52
+   Duration  19.70s (transform 196ms, setup 0ms, import 1.80s, tests 17.40s, environment 0ms)

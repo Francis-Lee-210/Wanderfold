@@ -73,6 +73,7 @@ build/
 
 # Android and iOS local/generated files
 **/android/.gradle/
+**/android/.kotlin/
 **/android/.cxx/
 **/android/captures/
 **/android/local.properties

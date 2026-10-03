@@ -25,7 +25,9 @@ enum ComponentKind {
   echoBellows,
   rhythmLock,
   pitchBloom,
+  // Legacy wire identity only; this mechanism is retired.
   colourLens,
+  // Legacy wire identity only; this mechanism is retired.
   shadowGate,
   proximityWard,
   ambientBloom,
@@ -48,6 +50,7 @@ enum ComponentKind {
   climbWall,
   piton,
   fallZone,
+  flameVent,
 }
 
 enum ChannelSource {
@@ -60,7 +63,9 @@ enum ChannelSource {
   audioLevel,
   audioPulse,
   pitch,
+  // Legacy wire identity only; no gameplay capture or processing.
   cameraHue,
+  // Legacy wire identity only; no gameplay capture or processing.
   cameraLuminance,
   proximityRelease,
   ambientLux,

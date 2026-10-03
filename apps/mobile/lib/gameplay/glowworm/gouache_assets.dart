@@ -8,16 +8,20 @@ import '../../presentation/paper_atlas.dart';
 /// A production atlas keeps original generated pixels and named logical frames.
 /// Collision never uses these source rectangles or their alpha bounds.
 class GouacheAssets {
-  GouacheAssets._(this.manifest, this.images, this._bundle, this._root);
+  GouacheAssets._(this.manifest, this.images, this._bundle, this._paths);
   final Map<String, dynamic> manifest;
   final Map<String, ui.Image> images;
   final AssetBundle _bundle;
-  final String _root;
+  final Map<String, String> _paths;
   final fallbackAtlas = PaperAtlas();
   static Future<GouacheAssets> load({
     AssetBundle? bundle,
     String root = 'assets/art/glowworm',
     Set<String>? assetIds,
+    int? maxDecodeWidth,
+    String? extraRoot,
+    Set<String>? extraAssetIds,
+    int? extraMaxDecodeWidth,
   }) async {
     final assets = bundle ?? rootBundle;
     final manifest = jsonDecode(
@@ -29,19 +33,59 @@ class GouacheAssets {
         'Missing artwork masters: ${assetIds.difference(files.keys.toSet())}',
       );
     }
+    final paths = <String, String>{
+      for (final entry in files.entries)
+        entry.key: '$root/${entry.value['file']}',
+    };
+    final selected = <String>{
+      for (final entry in files.entries)
+        if (assetIds?.contains(entry.key) ?? entry.value['deferred'] != true)
+          entry.key,
+    };
+    final additionalIds = <String>{};
+    if (extraRoot != null) {
+      final extra = jsonDecode(
+        await assets.loadString('$extraRoot/manifest.json'),
+      ) as Map<String, dynamic>;
+      final extraFiles = extra['files'] as Map<String, dynamic>;
+      additionalIds.addAll(extraFiles.keys);
+      if (extraAssetIds != null &&
+          !extraFiles.keys.toSet().containsAll(extraAssetIds)) {
+        throw StateError('Missing additional artwork masters.');
+      }
+      for (final key in ['files', 'sprites', 'anchors']) {
+        final target =
+            manifest.putIfAbsent(key, () => <String, dynamic>{}) as Map;
+        final source = extra[key] as Map? ?? const {};
+        if (source.keys.any(target.containsKey)) {
+          throw StateError('Additional artwork names must be unique.');
+        }
+        target.addAll(source);
+      }
+      for (final entry in extraFiles.entries) {
+        paths[entry.key] = '$extraRoot/${entry.value['file']}';
+        if (extraAssetIds?.contains(entry.key) ??
+            entry.value['deferred'] != true) {
+          selected.add(entry.key);
+        }
+      }
+    }
     final images = <String, ui.Image>{};
     try {
       for (final entry in files.entries) {
-        if (assetIds != null && !assetIds.contains(entry.key)) continue;
-        if (assetIds == null && entry.value['deferred'] == true) continue;
-        final bytes = await assets.load('$root/${entry.value['file']}');
+        if (!selected.contains(entry.key)) continue;
+        final bytes = await assets.load(paths[entry.key]!);
         final codec = await ui.instantiateImageCodec(
           bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes),
+          targetWidth: additionalIds.contains(entry.key)
+              ? extraMaxDecodeWidth ?? maxDecodeWidth
+              : maxDecodeWidth,
+          allowUpscaling: false,
         );
         images[entry.key] = (await codec.getNextFrame()).image;
         codec.dispose();
       }
-      return GouacheAssets._(manifest, images, assets, root);
+      return GouacheAssets._(manifest, images, assets, paths);
     } catch (_) {
       for (final image in images.values) {
         image.dispose();
@@ -52,8 +96,7 @@ class GouacheAssets {
 
   /// Decodes one deferred image. The caller owns and disposes the result.
   Future<ui.Image> decodeImage(String id) async {
-    final file = manifest['files'][id]['file'];
-    final bytes = await _bundle.load('$_root/$file');
+    final bytes = await _bundle.load(_paths[id]!);
     final codec = await ui.instantiateImageCodec(
       bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes),
     );
@@ -85,9 +128,21 @@ class GouacheAssets {
   }) {
     final row = manifest['sprites'][name];
     if (row == null) return;
+    final image = images[row['asset']]!;
+    final original = manifest['files'][row['asset']];
+    final width =
+        (original['width'] as num?)?.toDouble() ?? image.width.toDouble();
+    final height =
+        (original['height'] as num?)?.toDouble() ?? image.height.toDouble();
+    final rect = source(name);
     canvas.drawImageRect(
-      images[row['asset']]!,
-      source(name),
+      image,
+      ui.Rect.fromLTWH(
+        rect.left * image.width / width,
+        rect.top * image.height / height,
+        rect.width * image.width / width,
+        rect.height * image.height / height,
+      ),
       target,
       ui.Paint()
         ..filterQuality = filterQuality

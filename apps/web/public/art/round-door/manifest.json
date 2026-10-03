@@ -1,0 +1,727 @@
+{
+  "schemaVersion": 1,
+  "id": "round-door-gouache-v1",
+  "files": {
+    "hero-cloak-v1": {
+      "file": "hero-cloak-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "15e176a42de0f1a2f5327e1debba7c8214707242c346f9b99567867dd06b8288"
+    },
+    "mordor-distance-v1": {
+      "file": "mordor-distance-v1.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "813976bc2986d13fe669d4b7c88248228ffc29688d5c76d46f933313c34ed294"
+    },
+    "terrain-props-v1": {
+      "file": "terrain-props-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "efefbaab94136e2bd9ad683ac209474570ea14672707e670899cbf83fa415748"
+    },
+    "flame-frames-v1": {
+      "file": "flame-frames-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "d0fecfe3ca330a93b999cc326edfe10c794d30c418d82062c4519ce43e4c604c"
+    },
+    "hero-motion-v2": {
+      "file": "hero-motion-v2.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "b86cbe5a6cd7507b522bb8b00746c47d8583f3c0bb24644ca53201921e1d8885"
+    },
+    "basalt-crumble-v2": {
+      "file": "basalt-crumble-v2.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "9bafc4e643fc4b5aa993562f41d32b76f2ffc9ce14d96cf60451d71d1f27f6f4"
+    },
+    "volcanic-props-v2": {
+      "file": "volcanic-props-v2.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "7f97191c598e45d35b409b655604de2b13e2cb3dac354bb11c6effd0be22dcac"
+    }
+  },
+  "sprites": {
+    "hero-cloak-idle": {
+      "asset": "hero-cloak-v1",
+      "rect": [
+        0,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-walk-0": {
+      "asset": "hero-motion-v2",
+      "rect": [
+        0,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-walk-1": {
+      "asset": "hero-motion-v2",
+      "rect": [
+        384,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-walk-2": {
+      "asset": "hero-motion-v2",
+      "rect": [
+        768,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-walk-3": {
+      "asset": "hero-motion-v2",
+      "rect": [
+        1152,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-jump": {
+      "asset": "hero-cloak-v1",
+      "rect": [
+        384,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-fall": {
+      "asset": "hero-cloak-v1",
+      "rect": [
+        768,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-sit": {
+      "asset": "hero-cloak-v1",
+      "rect": [
+        1152,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-unfold": {
+      "asset": "hero-motion-v2",
+      "rect": [
+        0,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-thermal": {
+      "asset": "hero-motion-v2",
+      "rect": [
+        384,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-glide": {
+      "asset": "hero-motion-v2",
+      "rect": [
+        768,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-cloak-land": {
+      "asset": "hero-motion-v2",
+      "rect": [
+        1152,
+        512,
+        384,
+        512
+      ]
+    },
+    "crumble-0": {
+      "asset": "basalt-crumble-v2",
+      "rect": [
+        0,
+        220,
+        512,
+        370
+      ]
+    },
+    "crumble-1": {
+      "asset": "basalt-crumble-v2",
+      "rect": [
+        512,
+        220,
+        512,
+        370
+      ]
+    },
+    "crumble-2": {
+      "asset": "basalt-crumble-v2",
+      "rect": [
+        1024,
+        220,
+        512,
+        370
+      ]
+    },
+    "crumble-3": {
+      "asset": "basalt-crumble-v2",
+      "rect": [
+        0,
+        630,
+        512,
+        370
+      ]
+    },
+    "crumble-4": {
+      "asset": "basalt-crumble-v2",
+      "rect": [
+        512,
+        630,
+        512,
+        370
+      ]
+    },
+    "crumble-5": {
+      "asset": "basalt-crumble-v2",
+      "rect": [
+        1024,
+        630,
+        512,
+        370
+      ]
+    },
+    "flame-0": {
+      "asset": "flame-frames-v1",
+      "rect": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    "flame-1": {
+      "asset": "flame-frames-v1",
+      "rect": [
+        512,
+        0,
+        512,
+        512
+      ]
+    },
+    "flame-2": {
+      "asset": "flame-frames-v1",
+      "rect": [
+        1024,
+        0,
+        512,
+        512
+      ]
+    },
+    "flame-3": {
+      "asset": "flame-frames-v1",
+      "rect": [
+        0,
+        512,
+        512,
+        512
+      ]
+    },
+    "flame-4": {
+      "asset": "flame-frames-v1",
+      "rect": [
+        512,
+        512,
+        512,
+        512
+      ]
+    },
+    "flame-5": {
+      "asset": "flame-frames-v1",
+      "rect": [
+        1024,
+        512,
+        512,
+        512
+      ]
+    },
+    "cinder-distance": {
+      "asset": "mordor-distance-v1",
+      "rect": [
+        0,
+        0,
+        1774,
+        887
+      ]
+    },
+    "grass-surface": {
+      "asset": "terrain-props-v1",
+      "rect": [
+        25,
+        238,
+        462,
+        198
+      ]
+    },
+    "ash-surface": {
+      "asset": "terrain-props-v1",
+      "rect": [
+        541,
+        241,
+        455,
+        215
+      ]
+    },
+    "grass-fill": {
+      "asset": "terrain-props-v1",
+      "rect": [
+        120,
+        318,
+        250,
+        110
+      ]
+    },
+    "ash-fill": {
+      "asset": "terrain-props-v1",
+      "rect": [
+        650,
+        315,
+        270,
+        120
+      ]
+    },
+    "bridge": {
+      "asset": "volcanic-props-v2",
+      "rect": [
+        105,
+        252,
+        490,
+        118
+      ]
+    },
+    "bridge-control": {
+      "asset": "volcanic-props-v2",
+      "rect": [
+        611,
+        76,
+        403,
+        371
+      ]
+    },
+    "trail-exit": {
+      "asset": "volcanic-props-v2",
+      "rect": [
+        19,
+        500,
+        550,
+        441
+      ]
+    },
+    "basalt-rock": {
+      "asset": "volcanic-props-v2",
+      "rect": [
+        610,
+        574,
+        376,
+        366
+      ]
+    },
+    "echo-stone": {
+      "asset": "volcanic-props-v2",
+      "rect": [
+        1041,
+        537,
+        471,
+        407
+      ]
+    },
+    "vent": {
+      "asset": "volcanic-props-v2",
+      "rect": [
+        1014,
+        166,
+        508,
+        287
+      ]
+    },
+    "crumble": {
+      "asset": "terrain-props-v1",
+      "rect": [
+        545,
+        691,
+        465,
+        250
+      ]
+    },
+    "mirror": {
+      "asset": "terrain-props-v1",
+      "rect": [
+        1066,
+        532,
+        322,
+        405
+      ]
+    },
+    "receiver": {
+      "asset": "terrain-props-v1",
+      "rect": [
+        1360,
+        770,
+        150,
+        172
+      ]
+    }
+  },
+  "anchors": {
+    "hero-cloak-idle": {
+      "feet": 506,
+      "height": 446,
+      "pivot": 192
+    },
+    "hero-cloak-walk-0": {
+      "feet": 509,
+      "height": 461,
+      "pivot": 206
+    },
+    "hero-cloak-walk-1": {
+      "feet": 509,
+      "height": 459,
+      "pivot": 187
+    },
+    "hero-cloak-walk-2": {
+      "feet": 509,
+      "height": 456,
+      "pivot": 195
+    },
+    "hero-cloak-walk-3": {
+      "feet": 509,
+      "height": 456,
+      "pivot": 198.5
+    },
+    "hero-cloak-jump": {
+      "feet": 409,
+      "height": 370,
+      "pivot": 193
+    },
+    "hero-cloak-fall": {
+      "feet": 459,
+      "height": 405,
+      "pivot": 204.5
+    },
+    "hero-cloak-sit": {
+      "feet": 470,
+      "height": 308,
+      "pivot": 203
+    },
+    "hero-cloak-unfold": {
+      "feet": 465,
+      "height": 422,
+      "pivot": 203.5
+    },
+    "hero-cloak-thermal": {
+      "feet": 410,
+      "height": 375,
+      "pivot": 187
+    },
+    "hero-cloak-glide": {
+      "feet": 382,
+      "height": 300,
+      "pivot": 208
+    },
+    "hero-cloak-land": {
+      "feet": 468,
+      "height": 350,
+      "pivot": 173.5
+    },
+    "crumble-0": {
+      "feet": 149,
+      "height": 117,
+      "pivot": 262.5
+    },
+    "crumble-1": {
+      "feet": 174,
+      "height": 142,
+      "pivot": 257.5
+    },
+    "crumble-2": {
+      "feet": 200,
+      "height": 169,
+      "pivot": 252.5
+    },
+    "crumble-3": {
+      "feet": 264,
+      "height": 228,
+      "pivot": 261
+    },
+    "crumble-4": {
+      "feet": 325,
+      "height": 289,
+      "pivot": 258
+    },
+    "crumble-5": {
+      "feet": 327,
+      "height": 290,
+      "pivot": 254.5
+    },
+    "flame-0": {
+      "feet": 499,
+      "height": 350,
+      "pivot": 265.5
+    },
+    "flame-1": {
+      "feet": 499,
+      "height": 433,
+      "pivot": 252.5
+    },
+    "flame-2": {
+      "feet": 500,
+      "height": 477,
+      "pivot": 264
+    },
+    "flame-3": {
+      "feet": 488,
+      "height": 454,
+      "pivot": 287.5
+    },
+    "flame-4": {
+      "feet": 488,
+      "height": 433,
+      "pivot": 283
+    },
+    "flame-5": {
+      "feet": 487,
+      "height": 386,
+      "pivot": 281.5
+    },
+    "cinder-distance": {
+      "feet": 887,
+      "height": 887,
+      "pivot": 887
+    }
+  },
+  "inkBounds": {
+    "hero-cloak-idle": [
+      71,
+      60,
+      313,
+      506
+    ],
+    "hero-cloak-walk-0": [
+      40,
+      48,
+      372,
+      509
+    ],
+    "hero-cloak-walk-1": [
+      55,
+      50,
+      319,
+      509
+    ],
+    "hero-cloak-walk-2": [
+      28,
+      53,
+      362,
+      509
+    ],
+    "hero-cloak-walk-3": [
+      42,
+      53,
+      355,
+      509
+    ],
+    "hero-cloak-jump": [
+      47,
+      39,
+      339,
+      409
+    ],
+    "hero-cloak-fall": [
+      34,
+      54,
+      375,
+      459
+    ],
+    "hero-cloak-sit": [
+      33,
+      162,
+      373,
+      470
+    ],
+    "hero-cloak-unfold": [
+      23,
+      43,
+      384,
+      465
+    ],
+    "hero-cloak-thermal": [
+      0,
+      35,
+      374,
+      410
+    ],
+    "hero-cloak-glide": [
+      32,
+      82,
+      384,
+      382
+    ],
+    "hero-cloak-land": [
+      0,
+      118,
+      347,
+      468
+    ],
+    "crumble-0": [
+      34,
+      32,
+      491,
+      149
+    ],
+    "crumble-1": [
+      28,
+      32,
+      487,
+      174
+    ],
+    "crumble-2": [
+      23,
+      31,
+      482,
+      200
+    ],
+    "crumble-3": [
+      31,
+      36,
+      491,
+      264
+    ],
+    "crumble-4": [
+      29,
+      36,
+      487,
+      325
+    ],
+    "crumble-5": [
+      27,
+      37,
+      482,
+      327
+    ],
+    "flame-0": [
+      178,
+      149,
+      353,
+      499
+    ],
+    "flame-1": [
+      96,
+      66,
+      409,
+      499
+    ],
+    "flame-2": [
+      134,
+      23,
+      394,
+      500
+    ],
+    "flame-3": [
+      127,
+      34,
+      448,
+      488
+    ],
+    "flame-4": [
+      99,
+      55,
+      467,
+      488
+    ],
+    "flame-5": [
+      204,
+      101,
+      359,
+      487
+    ],
+    "cinder-distance": [
+      0,
+      0,
+      1774,
+      887
+    ]
+  },
+  "terrainThemes": {
+    "grass-earth": {
+      "fill": "grass-fill",
+      "baseColor": "#695339",
+      "fillWidth": 150,
+      "fillHeight": 80,
+      "fillPattern": "staggered",
+      "ribbonScale": 0.4,
+      "ribbonDepth": 70,
+      "ribbonRise": 8,
+      "surfaces": {
+        "flat": {
+          "sprite": "grass-surface",
+          "baselineStart": 34,
+          "baselineEnd": 34
+        },
+        "up": {
+          "sprite": "grass-surface",
+          "baselineStart": 34,
+          "baselineEnd": 34
+        },
+        "down": {
+          "sprite": "grass-surface",
+          "baselineStart": 34,
+          "baselineEnd": 34
+        }
+      }
+    },
+    "ash-basalt": {
+      "fill": "ash-fill",
+      "baseColor": "#30303a",
+      "fillWidth": 150,
+      "fillHeight": 80,
+      "fillPattern": "staggered",
+      "ribbonScale": 0.4,
+      "ribbonDepth": 70,
+      "ribbonRise": 8,
+      "surfaces": {
+        "flat": {
+          "sprite": "ash-surface",
+          "baselineStart": 35,
+          "baselineEnd": 35
+        },
+        "up": {
+          "sprite": "ash-surface",
+          "baselineStart": 35,
+          "baselineEnd": 35
+        },
+        "down": {
+          "sprite": "ash-surface",
+          "baselineStart": 35,
+          "baselineEnd": 35
+        }
+      }
+    }
+  }
+}

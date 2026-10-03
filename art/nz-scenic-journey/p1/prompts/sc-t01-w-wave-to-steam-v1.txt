@@ -1,0 +1,28 @@
+Use case: illustration-story.
+Asset: ONE polished transition concept storyboard for Swaybound Chapter 5-3, a gouache storybook scenic game. Create a wide landscape board containing SIX equally sized widescreen panels in a clear 3-column by 2-row reading order (01–03 top row; 04–06 bottom row), with restrained warm-paper gutters and small editorial captions OUTSIDE the panels. Each panel is a landscape game viewport. This is one proposal sheet, not a comic with speech balloons, not a UI implementation diagram.
+
+References:
+Image 1: approved Abel Tasman-inspired bay for landscape palette, island/cliff shapes, forest, honey beach and opaque gouache texture ONLY. Do not copy its old protagonist clothes.
+Image 2: approved R03 BEACH outfit ONLY: cream diamond hood, tiny dark shadow inside hood, turquoise leaf-pattern short-sleeve beach shirt, coral shorts, LIGHT WARM beige/peach exposed arms, hands, legs and feet. Small compact traveller.
+Image 3: approved R04 GEOTHERMAL outfit ONLY: same traveller/hood and light warm complexion, mist-blue light jacket, cream shirt, dark cropped trousers, walking shoes and brown leather gloves. Gloves are not skin.
+
+Subject: a gentle, magical FOREGROUND WAVE WIPE that travels LEFT TO RIGHT across the entire screen, becomes creamy painted foam and steam, then reveals a geothermal boardwalk. A painterly page-turn-like viewing transition, not a physical tsunami hitting the character. The tone is serene and beautiful, safe scenic discovery. Absolutely no danger, flooding of the world, panic, traps, black frames, fades to black, white flash or loading icon. The foreground wipe uses thick opaque turquoise, milky teal and warm cream gouache shapes with hand-painted curving foam; no realistic transparent water and no comic ink. Keep the same broad brush scale and matte pigment as the references, no glossy 3D.
+
+Panel captions (only these short texts, outside frames):
+"01 / BEACH"
+"02 / WAVE IN"
+"03 / FULL COVER"
+"04 / FOAM TO MIST"
+"05 / REVEAL"
+"06 / GEOTHERMAL"
+Small heading above all panels: "SC-T01-W / THE WAVE BECOMES STEAM"
+A small clean rightward arrow below panels 02 and 05 reinforces motion; no technical overlays on the paintings.
+
+01: peaceful bay matching reference 1. The R03 traveller stands safely on a continuous honey-coloured beach landing near the lower-left third, facing right, small at about one-eighth panel height. Surfboard rests flat on dry sand beside the traveller with visible ground contact. Cliffs, distant orange sails and blue-green water beyond. Calm arrival after surfing; no giant wave in the world.
+02: same camera/composition. An enormous soft foreground stroke of curling turquoise water/cream foam has swept in FROM THE LEFT. The LEFT 65% of the viewport is completely opaque sea-colour paint, touching top, left and bottom edges. The calm old bay survives ONLY at the right 35%. The traveller is hidden behind the foreground mask. The leading edge flows toward the RIGHT, not upward.
+03: FULL SCREEN COVER. Every corner and pixel of the viewport contains opaque close-up turquoise/milky-teal/cream rolling wave and foam strokes. NO sky, NO horizon, NO character, NO beach, NO new scene, NO holes. This is an attractive abstract close-up of the wave texture, not a landscape.
+04: still FULL SCREEN COVER. The exact same opaque flowing wave field softly changes to warm creamy foam, pale mint and light teal, with subtle organic painted curves suggesting steam. Still no silhouettes, landscape, character, window holes or transparent gaps. This texture can gently move while the next area loads. Not blank white.
+05: the trailing edge continues LEFT TO RIGHT. The LEFT 65% now reveals a NEW calm geothermal landscape; the RIGHT 35% remains covered by the opaque cream/teal foam-steam curtain. Clearly different from panel 02: new landscape visible on LEFT, opaque curtain at RIGHT. A continuous supported timber boardwalk crosses the lower frame in strict side elevation; the same tiny traveller is visible at the lower-left third in the R04 mist-blue jacket, long trousers and walking shoes. Costume change happened completely inside full cover. Beyond the path: turquoise thermal pool, restrained orange/sulphur-yellow mineral rims, low fern-green hills and wisps of cream steam. No dangerous eruption or gaps in the path.
+06: the curtain has cleared off the RIGHT edge. Full geothermal view with the same boardwalk, camera, same-sized traveller and palette as panel 05. Only delicate localized background steam remains, leaving the path readable. New scene is a mood preview for the transition, not a geographically exact reconstruction.
+
+Priorities: authentic opaque Chapter 5 gouache; unmistakable LEFT-to-RIGHT cover and LEFT-to-RIGHT reveal; TWO genuinely edge-to-edge fully opaque middle frames; same character identity/light skin and region-correct clothes; peaceful safe sideways gameplay plane. Do not create extra panels, giant close-up faces, HUD, percentages, timecodes, prose paragraphs, logos or watermarks.

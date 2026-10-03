@@ -1,13 +1,25 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
 import '../gameplay/level_screen.dart';
+import '../gameplay/run_completion.dart';
+import '../gameplay/glowworm/glowworm_controller.dart';
+import '../gameplay/glowworm/gouache_assets.dart';
+import '../story/story_catalogue.dart';
+import '../story/story_player_page.dart';
+import '../story/story_replay_strip.dart';
+import '../gameplay/campus/campus_appearance.dart';
 import '../gameplay/level_menu.dart';
 import '../gameplay/world/level_checkpoint.dart';
 import '../gameplay/glowworm/glowworm_page.dart';
 import '../gameplay/alpine/alpine_controller.dart';
 import '../gameplay/alpine/alpine_page.dart';
+import '../gameplay/round_door/round_door_page.dart';
+import '../gameplay/scenic/scenic_page.dart';
+import '../gameplay/scenic/scenic_controller.dart';
+import '../gameplay/round_door/round_door_controller.dart';
 import '../presentation/paper_palette.dart';
 import 'campaign_controller.dart';
 import 'campaign_library.dart';
@@ -33,7 +45,7 @@ class _CampaignPageState extends State<CampaignPage> {
   @override
   void initState() {
     super.initState();
-    if (!widget.controller.initialized) widget.controller.load();
+    unawaited(widget.controller.stories.initialize());
   }
 
   @override
@@ -160,7 +172,7 @@ class _CampaignPageState extends State<CampaignPage> {
         ),
         children: [
           const Text(
-            'Reset cleared stages, saved checkpoints and best results on this device. Your settings, workshop maps and playtest reports are kept.',
+            'Reset cleared stages, saved checkpoints, story unlocks and best results on this device. Your settings, workshop maps and playtest reports are kept.',
           ),
           OutlinedButton.icon(
             style: LevelMenuPanel.warningStyle,
@@ -172,7 +184,7 @@ class _CampaignPageState extends State<CampaignPage> {
       ),
     );
     if (confirm == true) {
-      await widget.controller.reset();
+      await widget.controller.stories.reset();
       if (mounted && widget.controller.error == null) {
         setState(() {
           _chapter = null;
@@ -364,6 +376,7 @@ class _CampaignPageState extends State<CampaignPage> {
             ),
           ),
           if (controller.error != null) _saveWarning(),
+          if (!labs) StoryReplayStrip(controller: controller, chapter: chapter),
           _launch(selected),
         ],
       ),
@@ -584,6 +597,48 @@ class CampaignSaveStatus extends StatelessWidget {
   );
 }
 
+Future<void> openOfficialJourney(
+  BuildContext context,
+  CampaignController campaign,
+) async {
+  final stories = campaign.stories;
+  if (stories.openingJourney || stories.sessionActive) return;
+  stories.openingJourney = true;
+  try {
+    await stories.initialize();
+    if (!context.mounted) return;
+    var pending = stories.progress.pending;
+    if (pending == null) {
+      for (final index in [2, 3, 5]) {
+        if (stories.unlocked(index) &&
+            !stories.handled(index) &&
+            await stories.queue(index)) {
+          break;
+        }
+      }
+      pending = stories.progress.pending;
+    }
+    if (pending != null && pending.id != storyIds[4]) {
+      final index = storyIds.indexOf(pending.id);
+      if (!context.mounted || !await presentStory(context, stories, index)) {
+        return;
+      }
+      if (index != 1) await stories.handedOff(pending.id);
+    } else if (pending == null && await stories.queue(0)) {
+      if (!context.mounted || !await presentStory(context, stories, 0)) return;
+      await stories.handedOff(storyIds[0]);
+    }
+    if (!context.mounted) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => CampaignPage(controller: campaign),
+      ),
+    );
+  } finally {
+    stories.openingJourney = false;
+  }
+}
+
 Future<void> openOfficialLevel(
   BuildContext context,
   CampaignController controller,
@@ -591,6 +646,40 @@ Future<void> openOfficialLevel(
   bool replace = false,
 }) async {
   if (!controller.canPlay(level)) return;
+  GouacheAssets? preparedEntrance;
+  if (!level.laboratory) {
+    await controller.stories.initialize();
+    if (!context.mounted || !controller.canPlay(level)) return;
+    final pending = controller.stories.progress.pending;
+    if (pending != null && ![storyIds[1], storyIds[4]].contains(pending.id)) {
+      final index = storyIds.indexOf(pending.id);
+      if (!await presentStory(context, controller.stories, index)) return;
+      await controller.stories.handedOff(pending.id);
+      if (!context.mounted) return;
+    }
+    if (level.id == 'glowworm-cavern') {
+      final queued = await controller.stories.queue(1);
+      if (!context.mounted) return;
+      if (queued) {
+        // Prepare the actual stage artwork while its input/timeline do not yet
+        // exist. The stage adopts these same images after the painted last shot.
+        try {
+          preparedEntrance = await GouacheAssets.load();
+        } catch (_) {
+          // The normal stage loader retains its visible error/retry behaviour.
+        }
+        if (!context.mounted ||
+            !await presentStory(context, controller.stories, 1)) {
+          preparedEntrance?.dispose();
+          return;
+        }
+      }
+      if (!context.mounted) {
+        preparedEntrance?.dispose();
+        return;
+      }
+    }
+  }
   final checkpoint = controller.resumeFor(level);
   final warning = controller.resumeWarnings[level.id];
   if (warning != null) {
@@ -606,14 +695,25 @@ Future<void> openOfficialLevel(
         children: [Text(warning)],
       ),
     );
-    if (!context.mounted) return;
+    if (!context.mounted) {
+      preparedEntrance?.dispose();
+      return;
+    }
   }
   controller.enter(level);
+  if (level.id == 'glowworm-cavern' && controller.stories.handled(1)) {
+    await controller.stories.handedOff(storyIds[1]);
+    if (!context.mounted) {
+      preparedEntrance?.dispose();
+      return;
+    }
+  }
   final route = MaterialPageRoute<void>(
     builder: (_) => _CampaignPlayPage(
       level: level,
       controller: controller,
       checkpoint: checkpoint,
+      preparedEntrance: preparedEntrance,
     ),
   );
   if (replace) {
@@ -628,7 +728,9 @@ class _CampaignPlayPage extends StatefulWidget {
     required this.level,
     required this.controller,
     this.checkpoint,
+    this.preparedEntrance,
   });
+  final GouacheAssets? preparedEntrance;
   final LevelCheckpoint? checkpoint;
   final OfficialLevel level;
   final CampaignController controller;
@@ -638,20 +740,99 @@ class _CampaignPlayPage extends StatefulWidget {
 
 class _CampaignPlayPageState extends State<_CampaignPlayPage> {
   bool _opening = false;
+  bool _storyBlocking = false;
+  GlowwormController? _glowworm;
   AlpineController? _alpine;
+  RoundDoorController? _roundDoor;
+  ScenicController? _scenic;
 
   @override
   void initState() {
     super.initState();
+    if (widget.level.sectioned case final stage?) {
+      _glowworm = GlowwormController(
+        stage: stage,
+        checkpoint: widget.checkpoint,
+        saveCheckpoint: (checkpoint) =>
+            widget.controller.saveCheckpoint(widget.level, checkpoint),
+        onCompleted: _completed,
+      )..assets = widget.preparedEntrance;
+    }
+    if (widget.level.scenic case final stage?) {
+      _scenic = ScenicController(
+        resumeStoryDeparture:
+            widget.controller.stories.progress.pending?.id == storyIds[4],
+        beforeTowerDeparture: _towerStory,
+        onOrchardCommitted: () =>
+            widget.controller.stories.handedOff(storyIds[4]),
+        stage: stage,
+        checkpoint: widget.checkpoint,
+        saveCheckpoint: (checkpoint) =>
+            widget.controller.saveCheckpoint(widget.level, checkpoint),
+        onCompleted: _completed,
+      );
+    }
+    if (widget.level.roundDoor case final stage?) {
+      _roundDoor = RoundDoorController(
+        stage: stage,
+        checkpoint: widget.checkpoint,
+        saveCheckpoint: (checkpoint) =>
+            widget.controller.saveCheckpoint(widget.level, checkpoint),
+        onCompleted: _completed,
+      );
+    }
     if (widget.level.alpine case final stage?) {
       _alpine = AlpineController(
         stage: stage,
         checkpoint: widget.checkpoint,
         saveCheckpoint: (checkpoint) =>
             widget.controller.saveCheckpoint(widget.level, checkpoint),
-        onCompleted: (run) => widget.controller.complete(widget.level, run),
+        onCompleted: _completed,
       );
     }
+  }
+
+  int? get _completionStory => switch (widget.level.id) {
+    'glowworm-cavern' => 2,
+    'alpine-ascent' => 3,
+    'round-door-journey' => 5,
+    _ => null,
+  };
+
+  void _completed(RunCompletion run) {
+    if (_storyBlocking) return;
+    widget.controller.complete(widget.level, run);
+    if (_completionStory != null) {
+      setState(() => _storyBlocking = true);
+      unawaited(_afterClear());
+    }
+  }
+
+  Future<void> _afterClear() async {
+    try {
+      await widget.controller.retrySave();
+      await _glowworm?.pause(save: false);
+      await _alpine?.pause(save: false);
+      await _roundDoor?.pause(save: false);
+      final stories = widget.controller.stories;
+      await stories.reconcile();
+      final index = _completionStory!;
+      final queued = await stories.queue(index);
+      if (!mounted) return;
+      if (queued && await presentStory(context, stories, index)) {
+        await stories.handedOff(storyIds[index]);
+      }
+    } finally {
+      if (mounted) setState(() => _storyBlocking = false);
+    }
+  }
+
+  Future<bool> _towerStory() async {
+    final stories = widget.controller.stories;
+    if (stories.handled(4)) return true;
+    final queued = await stories.queue(4, towerDeparture: true);
+    if (!mounted) return false;
+    return queued && await presentStory(context, stories, 4);
   }
 
   Widget _completionDetails(BuildContext context) {
@@ -660,11 +841,29 @@ class _CampaignPlayPageState extends State<_CampaignPlayPage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         CampaignSaveStatus(controller: widget.controller),
+        if (_completionStory != null &&
+            !widget.controller.stories.handled(_completionStory!))
+          FilledButton(
+            onPressed: _storyBlocking
+                ? null
+                : () {
+                    setState(() => _storyBlocking = true);
+                    unawaited(_afterClear());
+                  },
+            child: const Text('Continue story'),
+          ),
         if (next != null)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),
             child: FilledButton(
-              onPressed: _opening || !widget.controller.canPlay(next)
+              onPressed:
+                  _opening ||
+                      _storyBlocking ||
+                      (_completionStory != null &&
+                          !widget.controller.stories.handled(
+                            _completionStory!,
+                          )) ||
+                      !widget.controller.canPlay(next)
                   ? null
                   : () async {
                       setState(() => _opening = true);
@@ -690,6 +889,21 @@ class _CampaignPlayPageState extends State<_CampaignPlayPage> {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: widget.controller,
     builder: (context, _) {
+      if (_scenic case final controller?) {
+        return ScenicPage(
+          controller: controller,
+          title: widget.level.title,
+          completionDetails: _completionDetails(context),
+        );
+      }
+      if (_roundDoor case final controller?) {
+        return RoundDoorPage(
+          controller: controller,
+          title: widget.level.title,
+          exitLabel: 'Return to journey',
+          completionDetails: _completionDetails(context),
+        );
+      }
       if (_alpine case final controller?) {
         return AlpinePage(
           controller: controller,
@@ -700,16 +914,18 @@ class _CampaignPlayPageState extends State<_CampaignPlayPage> {
       }
       if (widget.level.sectioned case final stage?) {
         return GlowwormPage(
+          controller: _glowworm,
           stage: stage,
           checkpoint: widget.checkpoint,
           saveCheckpoint: (checkpoint) =>
               widget.controller.saveCheckpoint(widget.level, checkpoint),
-          onCompleted: (run) => widget.controller.complete(widget.level, run),
+          onCompleted: _completed,
           completionDetails: _completionDetails(context),
         );
       }
       return LevelScreen.v2(
         key: ValueKey(widget.level.id),
+        campusAppearance: CampusAppearance.forStage(widget.level.id),
         document: widget.level.document,
         initialCheckpoint: widget.checkpoint,
         onSaveCheckpoint: (checkpoint) =>
@@ -717,7 +933,7 @@ class _CampaignPlayPageState extends State<_CampaignPlayPage> {
         title: widget.level.title,
         instructions: widget.level.briefing,
         exitLabel: 'Return to journey',
-        onCompleted: (run) => widget.controller.complete(widget.level, run),
+        onCompleted: _completed,
         completionDetails: _completionDetails(context),
       );
     },

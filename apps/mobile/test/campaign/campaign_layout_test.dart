@@ -1,3 +1,5 @@
+import '../support/story_storage.dart';
+
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -19,7 +21,7 @@ import '../support/level_recovery.dart';
 import '../preferences/preferences_test.dart' show MemoryPreferencesStorage;
 import 'campaign_test.dart'
     show CampaignFileBundle, MemoryCampaignStorage, campaignRun;
-import 'campaign_widget_test.dart' show routeFrames;
+import 'campaign_widget_test.dart' show prepareCampaignRouteAssets, routeFrames;
 
 const _captureKey = ValueKey('campaign-capture');
 
@@ -44,6 +46,7 @@ Future<void> _capture(WidgetTester tester, String name, Size size) async {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late CampaignLibrary library;
+  setUp(prepareCampaignRouteAssets);
   setUpAll(() async {
     library = await CampaignLibrary.bundled(bundle: CampaignFileBundle());
     if (Platform.environment['SWAYBOUND_CAMPAIGN_CAPTURE'] == null) return;
@@ -95,6 +98,8 @@ void main() {
         }
         final originalProgress = store.value.encode();
         final controller = CampaignController(
+          // These stage regressions predate CGs; story entry has its own coverage.
+          storyStorage: () async => MemoryStoryStorage.handled(),
           library: () async => library,
           storage: () async => store,
         );
@@ -169,7 +174,7 @@ void main() {
           expect(find.text(level.summary), findsNothing);
           expect(find.text(level.briefing.first), findsNothing);
         }
-        expect(find.text('2 / 17'), findsOneWidget);
+        expect(find.text('2 / 18'), findsOneWidget);
         expectLaunchVisible();
         expect(tester.takeException(), isNull);
         await _capture(tester, layout.name, layout.size);
@@ -252,7 +257,7 @@ void main() {
         // Selecting cards and reading even locked guides cannot change a save.
         expect(store.value.encode(), originalProgress);
 
-        await select('windridge-walk');
+        await select('windridge-walk', scrollDelta: -120);
         expect(tester.widget<FilledButton>(start).onPressed, isNotNull);
         if (layout.scale == 1) {
           await tester.tap(start);
