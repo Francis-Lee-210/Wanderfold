@@ -49,7 +49,7 @@ it('allows an initial heading focus and contains Tab from that static target', (
 })
 
 it('moves between a help link and dialog buttons when native Tab skips buttons', () => {
-  render(<Dialog title="Version help" onClose={vi.fn()}><a href="/learn">Read the guide</a><button disabled>Unavailable action</button><button>Play saved version</button><button>Restore saved version</button></Dialog>)
+  render(<Dialog title="Version help" busy={false} onClose={vi.fn()}><a href="/learn">Read the guide</a><button disabled>Unavailable action</button><button>Play saved version</button><button>Restore saved version</button></Dialog>)
   const guide = screen.getByRole('link', { name: 'Read the guide' })
   const play = screen.getByRole('button', { name: 'Play saved version' })
   const restore = screen.getByRole('button', { name: 'Restore saved version' })
@@ -65,7 +65,7 @@ it('moves between a help link and dialog buttons when native Tab skips buttons',
 })
 
 it('skips hidden and collapsed actions while keeping a disclosure summary reachable', () => {
-  render(<Dialog title="Available actions" onClose={vi.fn()}><div style={{ display: 'none' }}><button>Hidden action</button></div><button>First action</button><button tabIndex={-1}>Programmatic action</button><button style={{ visibility: 'hidden' }}>Invisible action</button><details><summary>More actions</summary><button>Collapsed action</button></details><button>Last action</button></Dialog>)
+  render(<Dialog title="Available actions" busy={false} onClose={vi.fn()}><div style={{ display: 'none' }}><button>Hidden action</button></div><button>First action</button><button tabIndex={-1}>Programmatic action</button><button style={{ visibility: 'hidden' }}>Invisible action</button><details><summary>More actions</summary><button>Collapsed action</button></details><button>Last action</button></Dialog>)
   const first = screen.getByRole('button', { name: 'First action' })
   const summary = screen.getByText('More actions')
   const last = screen.getByRole('button', { name: 'Last action' })
