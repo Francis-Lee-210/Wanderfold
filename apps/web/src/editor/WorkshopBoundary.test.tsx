@@ -114,6 +114,8 @@ describe('staged boundary editing', () => {
     expect(model.getSnapshot().revision).toBe(before.revision + 1)
     act(() => { model.undo() }); expect(model.getSnapshot().document).toEqual(before.document)
   })
+  // The near-512 KiB fixture exercises full validation and rendering under parallel CI load.
+  // Keep its byte-limit assertions intact while allowing more than the default five seconds.
   it('reports a stale preview that exceeds the byte budget after later content edits', () => {
     const model = open(denseBoundaryMap(1236))
     field('Map columns', 1365)
@@ -125,7 +127,7 @@ describe('staged boundary editing', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('512 KiB')
     expect(screen.getByRole('button', { name: 'Apply resize' })).toBeDisabled()
     expect(model.getSnapshot()).toBe(before)
-  })
+  }, 15_000)
   it('keeps invalid and true no-op previews out of history', () => {
     const model = open(), before = model.getSnapshot()
     fireEvent.change(screen.getByLabelText('Boundary left'), { target: { value: '' } })

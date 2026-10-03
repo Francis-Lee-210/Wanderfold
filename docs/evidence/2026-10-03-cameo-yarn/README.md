@@ -94,6 +94,53 @@ the phone and both slots were read back with matching hashes. The user then
 completed iPhone testing and reported no problems. This acceptance is separate
 from automated tests; no quantified device performance or Android result is claimed.
 
+## PR follow-up: contribution history and CI timeout
+
+The original contribution branch, `docs/99-easter-egg-character-briefs`, is now
+an ancestor through merge commit `3f73233`. This retains the original authors,
+commit IDs and messages for jvan809 (`9690750`), Francis-Lee-210 (`65b7172`)
+and mijia237 (`ce159e4`). All eleven contributed files were already present;
+only Ursula's two Markdown files had an added final newline. The merge uses
+the `ours` strategy deliberately: its tree ID exactly equals the pre-merge
+`0733ee8` tree, so no implemented source, art or documentation was replaced.
+The original twelve milestone commits remain available as recovery points.
+
+[CI run 37099588694](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/actions/runs/37099588694/job/111136344741)
+on `0733ee8` failed at the same dense-map boundary regression noted above:
+`reports a stale preview that exceeds the byte budget after later content edits`
+took 7.403 seconds against Vitest's default five-second timeout. The run had
+354 passing Web tests and this one timeout, with no assertion failure reported.
+
+That single test now has a bounded 15-second timeout. It still renders the
+near-512 KiB fixture and asserts that a later content edit invalidates the
+preview, disables Apply and leaves the model unchanged. No test is skipped,
+no assertion or byte budget is relaxed, and the global timeout is unchanged.
+This is a functional regression check, not a rendering-performance benchmark.
+
+The follow-up validation ran from the root:
+
+```bash
+SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin \
+bash scripts/node-tool.sh npm run test --workspace @journalocracy/web -- src/editor/WorkshopBoundary.test.tsx
+
+SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin \
+SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter \
+bash scripts/node-tool.sh npm run check
+
+git diff --check
+git diff --exit-code 0733ee8 3f73233
+git merge-base --is-ancestor 9690750 HEAD
+git merge-base --is-ancestor 65b7172 HEAD
+git merge-base --is-ancestor ce159e4 HEAD
+```
+
+All commands pass. The focused file passes seven tests in 2.19 seconds; the full
+root check passes service helpers 7, Web 355, API 11 and contracts 63, plus asset
+checks, lint, type checks, the compiled desktop bridge and production builds.
+The previous Flutter and iPhone evidence still covers the identical game source
+and artwork; neither was rerun for this history/test-only follow-up. The remote
+check result for the updated head is recorded on [PR #109](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/109).
+
 ## Temporary phone saves: restored and removed before publication
 
 The user explicitly requested temporary pre-cameo checkpoints. No app default,
