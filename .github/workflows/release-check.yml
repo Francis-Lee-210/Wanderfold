@@ -64,6 +64,10 @@ jobs:
       - run: node apps/web/scripts/saved-versions-browser-check.mjs
       - run: node apps/web/scripts/issue50-browser-journey.mjs
       - run: node apps/web/scripts/authorization-browser-check.mjs
+      - name: Let the shared authentication window expire
+        # Earlier real-account journeys leave database-backed login counters.
+        # Respect the existing 60-second window before the hosted-build suite.
+        run: sleep 61
       - run: node apps/web/scripts/deployment-browser-check.mjs
       - run: npm run test:responsive --workspace @journalocracy/web
       - run: npm run test:project-navigation --workspace @journalocracy/web
