@@ -1,32 +1,24 @@
 """Deterministic original synthesis; no recorded or third-party audio sources."""
 from pathlib import Path
 import math
-import random
 import struct
 import wave
 import io
 import sys
 sys.dont_write_bytecode = True
-from weather import Wind, LightRain
+from scores import ascent
 
 root = Path(__file__).resolve().parents[2]
 rate, seconds = 22050, 12
 check = '--check' in sys.argv
 for name in ('rain', 'wind', 'refuge'):
-    rng = random.Random(552)
     samples = []
-    smooth = 0.0
-    wind, rain = Wind(552, seconds), LightRain(553)
     for i in range(rate * seconds):
         t = i / rate
-        noise = rng.uniform(-1, 1)
-        smooth = smooth * .985 + noise * .015
         # Crossfade-free loop edges. Low amplitude leaves speech comfortable.
         envelope = min(1, t / .3, (seconds - t) / .3)
-        if name == 'rain':
-            value = rain.sample(t)
-        elif name == 'wind':
-            value = wind.sample(t)
+        if name in ('rain', 'wind'):
+            value = ascent(t, name)
         else:
             # Fireside C-major phrase with a soft bass/chord accompaniment.
             value = sum(math.sin(2 * math.pi * hz * t) * .008

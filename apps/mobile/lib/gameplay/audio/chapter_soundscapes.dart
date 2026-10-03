@@ -48,3 +48,17 @@ const chapterCheckpointSounds = <String, String>{
   '5-4/return': 'audio/chapter5-checkpoint-5-4-return.wav',
   '5-4/feast': 'audio/chapter5-checkpoint-5-4-feast.wav',
 };
+const scenicInteractionSounds = <String, String>{
+  'forest/moment-0': 'audio/scenic-interact-forest-moment-0.wav',
+  'dunes/board': 'audio/scenic-interact-dunes-board.wav',
+  'dunes/land': 'audio/scenic-interact-dunes-land.wav',
+  'beach/board': 'audio/scenic-interact-beach-board.wav',
+  'beach/put-down': 'audio/scenic-interact-beach-put-down.wav',
+  'geothermal/moment-0': 'audio/scenic-interact-geothermal-moment-0.wav',
+  'napier/moment-0': 'audio/scenic-interact-napier-moment-0.wav',
+  'milford/board': 'audio/scenic-interact-milford-board.wav',
+  'tekapo/moment-0': 'audio/scenic-interact-tekapo-moment-0.wav',
+  'tekapo/moment-1': 'audio/scenic-interact-tekapo-moment-1.wav',
+  'street/moment-0': 'audio/scenic-interact-street-moment-0.wav',
+  'tower/moment-0': 'audio/scenic-interact-tower-moment-0.wav',
+};

@@ -11,6 +11,7 @@ import 'package:journalocracy_mobile/gameplay/world/level_checkpoint.dart';
 import 'package:journalocracy_mobile/levels/scenic_stage.dart';
 import 'package:journalocracy_mobile/gameplay/audio/game_audio.dart';
 import 'package:journalocracy_mobile/gameplay/game_haptics.dart';
+import 'package:journalocracy_mobile/gameplay/audio/chapter_soundscapes.dart';
 
 import '../campaign/campaign_test.dart' show CampaignFileBundle;
 import '../support/game_audio.dart';
@@ -152,13 +153,84 @@ void main() {
     c.interact();
     c.interact();
     await Future<void>.delayed(Duration.zero);
-    expect(audio.regionalCues, ['audio/scenic-interact.wav']);
+    expect(audio.regionalCues, ['audio/scenic-interact-forest-moment-0.wav']);
     expect(pulses, [HapticStrength.light]);
     await c.pause();
     c.interact();
     expect(audio.regionalCues, hasLength(1));
     expect(pulses, hasLength(1));
   });
+  test(
+    'all twelve scenic interaction points have distinct, single accepted cues',
+    () async {
+      final audio = ScenicAudioProbe(), pulses = <HapticStrength>[];
+      final c = ScenicController(
+        stage: stage,
+        audio: audio,
+        loadArt: (_) => emptyArt(),
+        haptics: GameHaptics(
+          emit: (value) async {
+            pulses.add(value);
+          },
+        ),
+        saveCheckpoint: (_) async => true,
+        onCompleted: (_) {},
+      );
+      addTearDown(c.close);
+      final visited = <String>{};
+      for (final zone
+          in scenicInteractionSounds.keys
+              .map((k) => k.split('/').first)
+              .toSet()) {
+        await c.inspect(stage.sections.indexWhere((s) => s.zone == zone));
+        await c.resume();
+        final expected = scenicInteractionSounds.entries
+            .where((e) => e.key.startsWith('$zone/'))
+            .toList();
+        final r = c.run;
+        var accepted = 0;
+        for (var tick = 0; tick < 8000 && accepted < expected.length; tick++) {
+          if (r.canInteract &&
+              (r.canBoard ||
+                  r.canLand ||
+                  r.sequence == ScenicSequence.boardReady ||
+                  (r.nearbyMoment != null &&
+                      (r.momentBits & (1 << r.nearbyMoment!)) == 0))) {
+            final entry = expected[accepted++];
+            audio.regionalCues.clear();
+            pulses.clear();
+            c.interact();
+            c.interact();
+            c.interact();
+            await Future<void>.delayed(Duration.zero);
+            expect(audio.regionalCues, [entry.value], reason: entry.key);
+            expect(pulses, [HapticStrength.light], reason: entry.key);
+            visited.add(entry.key);
+          }
+          if (accepted < expected.length) {
+            c.step(const PlayerInputFrame(horizontal: 1));
+          }
+        }
+        expect(accepted, expected.length, reason: zone);
+        await c.pause();
+        audio.regionalCues.clear();
+        pulses.clear();
+        c.interact();
+        expect(audio.regionalCues, isEmpty);
+        expect(pulses, isEmpty);
+      }
+      expect(visited, unorderedEquals(scenicInteractionSounds.keys));
+      // A visible button away from any interaction anchor remains silent.
+      await c.inspect(0);
+      await c.resume();
+      c.run.world.placeAtSafeSupport(x: 112, feet: 480);
+      audio.regionalCues.clear();
+      pulses.clear();
+      c.interact();
+      expect(audio.regionalCues, isEmpty);
+      expect(pulses, isEmpty);
+    },
+  );
   test('checkpoint menu recovery cancels an uncommitted page and preserves progress', () async {
     final pending = Completer<GouacheAssets>();
     final saved = <LevelCheckpoint>[];

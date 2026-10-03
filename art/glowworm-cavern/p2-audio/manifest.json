@@ -1,21 +1,21 @@
 {
-  "id": "glowworm-cave-water-quiet-v2",
+  "id": "glowworm-cave-peaceful-v3",
   "authorship": "Original procedural synthesis by Codex for this project; no external samples",
   "date": "2026-10-04",
   "file": "apps/mobile/assets/audio/glowworm-cave-water.wav",
-  "sourceSha256": "5d22410d2291bbb9e56bf6277fa80f1d8e81c6c7e3713b55a46983c79122ec1d",
-  "sha256": "811e38a96872a223ceffbe382d9cb730007ee318e88f59620d6c88531d1adc3b",
+  "sourceSha256": "8823dd0b2d0c0ab07892b61ede9f86312da97dafdcb7dec6a79a96abeb0b5f1f",
+  "sha256": "9f3fa7e0f889bfa73b7081c2798ac60e692cdf8c8a3002310218f7c1b98f7225",
   "sampleRate": 44100,
   "channels": 2,
   "pcmBits": 16,
   "seconds": 32,
   "bytes": 5644844,
-  "peakDbFS": -31.061612,
-  "rmsDbFS": -44.301287,
-  "dcOffset": -0.000002,
-  "max50msRiseOverMedianDb": 2.118501,
-  "seamStepPcm": 148,
-  "maxAdjacentStepPcm": 245,
+  "peakDbFS": -26.933158,
+  "rmsDbFS": -40.392681,
+  "dcOffset": 0,
+  "max50msRiseOverMedianDb": 4.999427,
+  "seamStepPcm": 0,
+  "maxAdjacentStepPcm": 207,
   "dropTimesSeconds": [
     2.8,
     7.9,
@@ -24,5 +24,11 @@
     26.6,
     29.4
   ],
+  "layers": [
+    "soft sustained harmony",
+    "spacious felt-key melody",
+    "six limestone droplets"
+  ],
+  "flowingWater": false,
   "evidenceBoundary": "Waveform metrics only; speaker/microphone feedback and auditory quality require device audition."
 }

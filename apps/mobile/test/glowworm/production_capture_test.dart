@@ -10,6 +10,7 @@ import 'package:journalocracy_mobile/gameplay/glowworm/cavern_capture.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/glowworm_controller.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/sectioned_run.dart';
 import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
+import 'package:journalocracy_mobile/preferences/player_preferences.dart';
 
 import '../sensors/sensor_session_test.dart' show FakeDevice;
 import 'sectioned_run_test.dart' as fixture;
@@ -96,6 +97,36 @@ void main() {
     await capture.checkpointMusic();
     expect(cue.resumes, 1);
   });
+  test(
+    'peaceful cave background follows Music independently from Sound effects',
+    () async {
+      final player = _Water();
+      final c = GlowwormController(
+        stage: await fixture.load(),
+        capture: CavernCapture(
+          device: FakeDevice(),
+          ambienceFactory: () => player,
+          feedbackFactory: CaptureCueProbe.new,
+        ),
+        saveCheckpoint: (_) async => true,
+        onCompleted: (_) {},
+      );
+      addTearDown(c.close);
+      c.run.inspectSection(1);
+      await c.initialize();
+      c.preferences = const PlayerPreferences(music: true, soundEffects: false);
+      await c.resume();
+      expect(player.state, PlayerState.playing);
+      expect(c.capture.feedbackEnabled, false);
+      expect(c.capture.ambienceAsset, 'audio/glowworm-cave-water.wav');
+      await c.pause();
+      c.preferences = const PlayerPreferences(music: false, soundEffects: true);
+      await c.resume();
+      expect(player.state, PlayerState.stopped);
+      expect(c.capture.feedbackEnabled, true);
+      expect(c.capture.session.running, true);
+    },
+  );
   test(
     'cave to river retains the water route and stops microphone capture',
     () async {

@@ -128,9 +128,12 @@ void main() {
         ),
       );
       expect(chapterCheckpointSounds.values.toSet(), hasLength(17));
+      expect(scenicInteractionSounds, hasLength(12));
+      expect(scenicInteractionSounds.values.toSet(), hasLength(12));
       for (final path in [
         ...chapterSoundscapes.values,
         ...chapterCheckpointSounds.values,
+        ...scenicInteractionSounds.values,
       ]) {
         expect(File('assets/$path').existsSync(), isTrue, reason: path);
         expect(path, isNot('audio/ambient.wav'));

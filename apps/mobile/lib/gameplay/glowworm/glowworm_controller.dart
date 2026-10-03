@@ -85,9 +85,7 @@ class GlowwormController extends ChangeNotifier {
     busy = true;
     error = null;
     _notify();
-    capture.audible = run.section.zone == 'pasture'
-        ? preferences.music
-        : preferences.soundEffects;
+    capture.audible = preferences.music;
     capture.volume = .25 * preferences.volume / 100;
     capture.feedbackEnabled = preferences.soundEffects;
     capture.motionSensitivity = preferences.motionSensitivity;

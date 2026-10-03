@@ -17,7 +17,7 @@ class WeatherPlayer extends PlayerProbe {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  test('Alpine plays named weather while listening and respects Music independently', () async {
+  test('Alpine plays named scores while listening and respects Music independently', () async {
     final stage = await loadStage(),
         device = FakeDevice(),
         player = WeatherPlayer();

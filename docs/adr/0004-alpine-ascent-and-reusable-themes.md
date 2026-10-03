@@ -101,3 +101,12 @@ art/capture changes; it does not show Take a breath. Explicit pause/background
 still invalidates pending activation and requires Continue. Generated gouache
 signs, latches and tether fibres are presentation only; Confirmed Piton and
 Safety Rope protection retain their existing simulation/save semantics.
+
+## 2026-10-04 fourth owner audio amendment
+
+The latest owner request supersedes the earlier rain/wind presentation. The
+four exposed ascent regions now use distinct restrained minor-key adventure
+scores without any rain or wind layer. Camp's warm melody and the summit score
+remain unchanged. Existing asset paths and region hashes remain stable. The
+recording-compatible playback route, Music/Sound effects separation and
+physical microphone acceptance requirements above remain in force.

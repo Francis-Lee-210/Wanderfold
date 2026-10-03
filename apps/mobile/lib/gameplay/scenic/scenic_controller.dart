@@ -445,7 +445,10 @@ class ScenicController extends ChangeNotifier {
   }
 
   void interact() {
-    if (run.paused ||
+    if (closed ||
+        error != null ||
+        run.completed ||
+        run.paused ||
         transitioning ||
         !artReady ||
         storyPending ||
@@ -456,7 +459,17 @@ class ScenicController extends ChangeNotifier {
       haptics.enabled = preferences.haptics;
       haptics.interact();
       if (audio case final RegionalGameAudio regional) {
-        unawaited(_audio(regional.playAmbientCue('audio/scenic-interact.wav')));
+        final action = run.canBoard
+            ? 'board'
+            : run.canLand
+            ? 'land'
+            : run.sequence == ScenicSequence.boardReady
+            ? 'put-down'
+            : 'moment-${run.nearbyMoment}';
+        final sound = scenicInteractionSounds['${run.section.zone}/$action'];
+        if (sound != null) {
+          unawaited(_audio(regional.playAmbientCue(sound)));
+        }
       }
     }
     run.interact();

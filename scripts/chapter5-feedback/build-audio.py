@@ -19,20 +19,20 @@ RATE = 22050
 CHECK = '--check' in sys.argv
 sys.path.insert(0, str(ROOT / 'scripts/alpine'))
 sys.dont_write_bytecode = True
-from weather import Wind
+from scores import ascent
 SCENES = {
     '5-1': {
         'pasture': ('chapter5-pasture', 'Meadow strings and birds'),
-        'entrance': ('glowworm-cave-water', 'Quiet stream and limestone droplets'),
-        'colony': ('chapter5-depths', 'Distant drops and suspended light'),
-        'ferry': ('chapter5-river', 'Soft water and a slow river melody'),
+        'entrance': ('glowworm-cave-water', 'Quiet droplets and peaceful cave melody, including the meeting cave'),
+        'colony': ('chapter5-depths', 'Distant drops and suspended melody, without flowing water'),
+        'ferry': ('chapter5-river', 'Droplets and a slow melody, without flowing water'),
     },
     '5-2': {
-        'foothills': ('alpine-rain', 'Rain'),
-        'snowline': ('alpine-wind', 'First snow wind'),
+        'foothills': ('alpine-rain', 'Minor-key adventure strings, without rain'),
+        'snowline': ('alpine-wind', 'Exposed-ascent melody, without wind'),
         'camp': ('alpine-refuge', 'Warm shelter'),
-        'upper': ('chapter5-storm', 'Gusting mountain wind'),
-        'cliff': ('chapter5-cliffs', 'High ridge wind'),
+        'upper': ('chapter5-storm', 'Tense ridge ostinato, without weather noise'),
+        'cliff': ('chapter5-cliffs', 'Suspended climbing melody, without weather noise'),
         'summit': ('chapter5-dawn', 'Broad rising orchestral sunrise phrase'),
     },
     '5-3': {
@@ -84,12 +84,29 @@ CHECKPOINT_SCORES = {
 def hz(note):
     return 440 * 2 ** ((note - 69) / 12)
 
-def render(kind, checkpoint=False, variant=0):
-    seconds = 1.65 if checkpoint else 24
+INTERACTION_SCORES = {
+    # Restore the prior scene-specific arrival melodies to accepted Interact,
+    # never to autosave. Secondary actions have their own authored response.
+    'forest/moment-0': ([74, 81, 78, 86], 'bell', 0),
+    'dunes/board': ([62, 69, 74, 71], 'soft', 1),
+    'dunes/land': ([74, 69, 66, 62], 'pluck', 1),
+    'beach/board': ([65, 69, 72, 77], 'soft', 2),
+    'beach/put-down': ([77, 72, 69, 65], 'pluck', 2),
+    'geothermal/moment-0': ([57, 64, 69, 73], 'bell', 3),
+    'napier/moment-0': ([60, 64, 67, 69], 'pluck', 4),
+    'milford/board': ([57, 64, 69, 71], 'bell', 6),
+    'tekapo/moment-0': ([76, 83, 81, 88], 'bell', 7),
+    'tekapo/moment-1': ([69, 76, 80, 83], 'soft', 7),
+    'street/moment-0': ([60, 67, 69, 72], 'pluck', 8),
+    'tower/moment-0': ([67, 74, 79, 83], 'bell', 9),
+}
+
+def render(kind, checkpoint=False, variant=0, interaction=False):
+    cue = checkpoint or interaction
+    seconds = 1.65 if cue else 24
     rng = random.Random(f'{kind}/{variant}')
     data = bytearray()
     low = 0.0
-    wind = Wind(884 if kind == 'storm' else 885, seconds)
     motifs = {
         'pasture': [62, 66, 69, 74, 69, 66, 64, 69],
         'depths': [57, 64, 69, 76], 'river': [62, 69, 71, 66],
@@ -100,8 +117,11 @@ def render(kind, checkpoint=False, variant=0):
         'friends': [57, 60, 64, 67], 'homeward': [62, 66, 69, 71, 74, 71, 69, 66],
     }
     motif = motifs.get(kind, [62, 69, 74, 78])
-    if checkpoint:
-        phrase, tone = CHECKPOINT_SCORES[kind]
+    if cue:
+        if interaction:
+            phrase, tone, variant = INTERACTION_SCORES[kind]
+        else:
+            phrase, tone = CHECKPOINT_SCORES[kind]
         attack, decay, partial, ratio = {
             'soft': (35, 3.4, .12, 2),
             'pluck': (90, 4.2, .24, 2),
@@ -111,7 +131,7 @@ def render(kind, checkpoint=False, variant=0):
         t = i / RATE
         low = .994 * low + .006 * rng.uniform(-1, 1)
         value = 0.0
-        if checkpoint:
+        if cue:
             for j, note in enumerate(phrase):
                 age = t - j * (.22 + .02 * (variant % 3))
                 if age >= 0:
@@ -128,13 +148,12 @@ def render(kind, checkpoint=False, variant=0):
                         env = math.sin(math.pi * min(1, age / .7)) ** 2 * math.sin(math.pi * u / .17) ** 2
                         value += .035 * env * math.sin(2 * math.pi * (base * age + 500 * age * age + 15 * math.sin(24 * age)))
             if kind in ['depths', 'river']:
-                value += low * (.06 if kind == 'river' else .028)
                 for start in [2.3, 8.7, 15.1, 20.4]:
                     age = t - start
                     if 0 < age < .4:
                         value += .012 * (1 - math.exp(-age * 180)) * math.exp(-age * 15) * math.sin(2 * math.pi * (1200 * age - 300 * age * age))
             if kind in ['storm', 'cliffs']:
-                value += wind.sample(t) * (.3 if kind == 'storm' else .12)
+                value += ascent(t, kind)
             if kind in ['lava', 'friends']:
                 value += .008 * math.sin(2 * math.pi * 55 * t) * (.7 + .3 * math.sin(2 * math.pi * t / 8))
             if kind == 'dawn':
@@ -151,7 +170,7 @@ def render(kind, checkpoint=False, variant=0):
                     f = hz(motif[beat % len(motif)])
                     env = (1 - math.exp(-age * 20)) * math.exp(-age * (.9 if kind in ['portal', 'depths'] else 1.6))
                     value += (.045 if kind == 'dawn' else .024) * env * (math.sin(2 * math.pi * f * age) + .3 * math.sin(2 * math.pi * 2 * f * age))
-        fade = max(0, min(1, t / .025, (seconds - 1 / RATE - t) / (.25 if checkpoint else .18)))
+        fade = max(0, min(1, t / .025, (seconds - 1 / RATE - t) / (.25 if cue else .18)))
         data.extend(struct.pack('<h', round(value * fade * 32767)))
     output = io.BytesIO()
     with wave.open(output, 'wb') as wav:
@@ -204,11 +223,24 @@ for chapter, scenes in SCENES.items():
         rows.append((key, cue))
 dart += ['};', 'const chapterCheckpointSounds = <String, String>{']
 dart += [f"  '{key}': 'audio/{cue}.wav'," for key, cue in rows]
+dart += ['};', 'const scenicInteractionSounds = <String, String>{']
+interaction_hashes = set()
+for key in INTERACTION_SCORES:
+    name = f'scenic-interact-{key.replace("/", "-")}'
+    path = ROOT / f'apps/mobile/assets/audio/{name}.wav'
+    data = render(key, interaction=True)
+    digest = hashlib.sha256(data).hexdigest()
+    assert digest not in interaction_hashes, f'Duplicate interaction PCM: {key}'
+    interaction_hashes.add(digest)
+    export(path, data)
+    manifest.append(metrics(path, data))
+    dart.append(f"  '{key}': 'audio/{name}.wav',")
 dart += ['};', '']
 export(ROOT / 'apps/mobile/lib/gameplay/audio/chapter_soundscapes.dart', '\n'.join(dart).encode())
 record = {'authorship': 'Original oscillator/noise scores by Codex, 2026-10-04; no external samples',
           'generatorSha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-          'scenes': SCENES, 'checkpointScores': CHECKPOINT_SCORES, 'exports': manifest,
+          'scenes': SCENES, 'checkpointScores': CHECKPOINT_SCORES,
+          'interactionScores': INTERACTION_SCORES, 'exports': manifest,
           'boundary': 'PCM/hash validation does not prove speaker balance or physical microphone isolation.'}
 export(ROOT / 'art/audio/chapter5/manifest.json', (json.dumps(record, indent=2) + '\n').encode())
-print(f'{"Verified" if CHECK else "Exported"} {len(manifest)} original PCM assets, 28 scene routes and {len(cue_hashes)} distinct checkpoint melodies.')
+print(f'{"Verified" if CHECK else "Exported"} {len(manifest)} original PCM assets, 28 scene routes, {len(cue_hashes)} checkpoint melodies and {len(interaction_hashes)} distinct interaction melodies.')

@@ -10,7 +10,7 @@ import wave
 ROOT = Path(__file__).resolve().parents[2] / "apps/mobile/assets/audio"
 RATE = 22050
 LOOPS = ["dunes-sea", "sea", "steam", "town", "lake", "fjord", "stars", "city", "tower"]
-CUES = [ "surf", "row", "fireworks", "interact"]
+CUES = ["surf", "row", "fireworks"]
 
 def piano(t, notes, spacing=1.5):
     value = 0
@@ -23,7 +23,7 @@ def piano(t, notes, spacing=1.5):
 
 def render(kind):
     loop = kind in LOOPS
-    duration = 12 if loop else (.32 if kind == "interact" else 1.0)
+    duration = 12 if loop else 1.0
     rng = random.Random("sea" if kind == "dunes-sea" else kind)
     low = 0
     samples = bytearray()
@@ -40,8 +40,6 @@ def render(kind):
             if kind == "fireworks":
                 value = (.08 * math.sin(2 * math.pi * (62*t-15*t*t)) * math.exp(-6*t)
                          + low * .7 * math.exp(-3*t))
-            if kind == "interact":
-                value = .10 * math.exp(-t * 7) * (math.sin(2 * math.pi * 660 * t) + .25 * math.sin(2 * math.pi * 990 * t))
         elif kind == "tower":
             value = piano(t, [67, 74, 71, 78, 76, 71, 69, 74])
             value += piano(t, [48, 55, 52, 59], 3) * .5
@@ -134,4 +132,4 @@ for name in LOOPS + CUES + ["duet"]:
         assert path.read_bytes() == data, path
     else:
         path.write_bytes(data)
-print("Verified nine regional loops, four effects and the unchanged original accordion/guitar duet.")
+print(f"Verified {len(LOOPS)} regional loops, {len(CUES)} effects and the unchanged original accordion/guitar duet.")
