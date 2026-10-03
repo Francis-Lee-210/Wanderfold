@@ -349,6 +349,22 @@ class _RoundDoorPageState extends State<RoundDoorPage>
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
+                    if (!r.paused && !r.cinematic)
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        top: 96,
+                        bottom: 0,
+                        child: ThumbControls(
+                          input: touch,
+                          onChanged: _changed,
+                          onToggle: _toggle,
+                          tapToHold: p.tapToHold,
+                          mirrored: p.mirrorControls,
+                          preferences: p,
+                        ),
+                      ),
+
                     Positioned(
                       top: 8,
                       left: 12,
@@ -384,20 +400,6 @@ class _RoundDoorPageState extends State<RoundDoorPage>
                                 : Icons.landscape_outlined,
                             onTap: () => _pause(_Menu.help),
                           ),
-                        ),
-                      ),
-                    if (!r.paused && !r.cinematic)
-                      Positioned(
-                        left: ThumbControls.edgeInset + p.controlInset,
-                        right: ThumbControls.edgeInset + p.controlInset,
-                        bottom: ThumbControls.bottomInset + p.controlLift,
-                        height: p.controlHeight,
-                        child: ThumbControls(
-                          input: touch,
-                          onChanged: _changed,
-                          onToggle: _toggle,
-                          tapToHold: p.tapToHold,
-                          mirrored: p.mirrorControls,
                         ),
                       ),
                     if (!r.paused &&

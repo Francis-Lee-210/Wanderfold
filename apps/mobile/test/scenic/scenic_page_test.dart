@@ -1,3 +1,5 @@
+import '../support/touch_controls.dart';
+
 import 'dart:async';
 import 'dart:io';
 
@@ -90,25 +92,23 @@ void main() {
       await tester.pumpWidget(MaterialApp(home: ScenicPage(controller: c)));
       await tester.tap(find.text('Continue'));
       await tester.pump();
-      expect(find.text('JUMP'), findsNothing);
+      expect(controlSemantics('JUMP'), findsNothing);
       expect(find.text('Take a moment'), findsNothing);
       expect(find.text('Continue walking'), findsNothing);
-      expect(find.text('INTERACT'), findsOneWidget);
-      var gesture = await tester.startGesture(
-        tester.getCenter(find.text('RIGHT')),
-      );
+      expect(controlSemantics('INTERACT'), findsOneWidget);
+      var gesture = await startJoystick(tester);
       var moments = 0;
       for (var frame = 0; frame < 1100 && !c.run.completed; frame++) {
         await tester.pump(const Duration(milliseconds: 100));
         if (c.run.nearbyMoment != null && !c.run.cinematic) {
           await gesture.up();
           await tester.pump();
-          await tester.tap(find.text('INTERACT'));
+          await tester.tap(controlSemantics('INTERACT'));
           await tester.pump();
           expect(c.run.cinematic, isTrue);
           expect(find.byType(LevelHud), findsOneWidget);
           expect(find.byType(SensorGameplayHint), findsOneWidget);
-          expect(find.text('INTERACT'), findsNothing);
+          expect(controlSemantics('INTERACT'), findsNothing);
           expect(find.text('Skip scene'), findsNothing);
           for (var f = 0; f < 140 && c.run.cinematic; f++) {
             await tester.pump(const Duration(milliseconds: 100));
@@ -128,9 +128,7 @@ void main() {
                 'Moment stuck x=${c.run.x} target=${c.run.activeMoment} seconds=${c.run.momentSeconds} paused=${c.run.paused} cover=${c.cover} busy=${c.busy} error=${c.error}',
           );
           moments++;
-          gesture = await tester.startGesture(
-            tester.getCenter(find.text('RIGHT')),
-          );
+          gesture = await startJoystick(tester);
         }
         expect(tester.takeException(), isNull);
       }
@@ -173,10 +171,10 @@ void main() {
       await tester.pumpWidget(MaterialApp(home: ScenicPage(controller: c)));
       await tester.tap(find.text('Continue'));
       await tester.pump();
-      expect(find.text('JUMP'), findsNothing);
+      expect(controlSemantics('JUMP'), findsNothing);
       expect(find.text('Take a moment'), findsNothing);
       expect(find.text('Continue walking'), findsNothing);
-      expect(find.text('INTERACT'), findsOneWidget);
+      expect(controlSemantics('INTERACT'), findsOneWidget);
       await tester.sendKeyDownEvent(LogicalKeyboardKey.arrowRight);
       for (var frame = 0; frame < 40; frame++) {
         await tester.pump(const Duration(milliseconds: 16));
@@ -200,10 +198,10 @@ void main() {
       }
       await tester.tap(find.text('Continue'));
       await tester.pump();
-      expect(find.text('JUMP'), findsNothing);
+      expect(controlSemantics('JUMP'), findsNothing);
       expect(find.text('Take a moment'), findsNothing);
       expect(find.text('Continue walking'), findsNothing);
-      expect(find.text('INTERACT'), findsOneWidget);
+      expect(controlSemantics('INTERACT'), findsOneWidget);
       for (var frame = 0; frame < 20; frame++) {
         await tester.pump(const Duration(milliseconds: 16));
       }

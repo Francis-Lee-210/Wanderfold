@@ -226,7 +226,10 @@ void main() {
           await tapText(tester, 'Back to pause');
           await tapText(tester, 'Settings');
           expect(find.byType(PreferencesPage), findsOneWidget);
-          await tapText(tester, 'Jump on the left');
+          await tapText(tester, 'Controls');
+          await tapText(tester, 'Swap control sides');
+          await tapText(tester, 'Save');
+          await tapText(tester, 'Back');
           expect(prefs.value.mirrorControls, true);
           await tester.pageBack();
           await routeFrames(tester);

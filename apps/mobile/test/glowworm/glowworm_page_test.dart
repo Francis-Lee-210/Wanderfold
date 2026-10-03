@@ -1,3 +1,5 @@
+import '../support/touch_controls.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -281,10 +283,8 @@ void main() {
       expect(c.reconfiguring, false);
       expect(c.run.paused, false);
       expect(tester.takeException(), isNull);
-      expect(find.text('RIGHT'), findsOneWidget);
-      final right = await tester.startGesture(
-        tester.getCenter(find.text('RIGHT')),
-      );
+      expect(movementStick, findsOneWidget);
+      final right = await startJoystick(tester);
       for (var i = 0; i < 100; i++) {
         await tester.pump(const Duration(milliseconds: 16));
       }
@@ -393,11 +393,9 @@ void main() {
     expect(c.run.ferryPhase, FerryPhase.shore);
     expect(c.run.boatX + 90, lessThan(117 * 32));
     expect(c.run.player.x, lessThan(117 * 32));
-    expect(find.text('RIGHT'), findsOneWidget);
-    expect(find.text('JUMP'), findsOneWidget);
-    final finger = await tester.startGesture(
-      tester.getCenter(find.text('RIGHT')),
-    );
+    expect(movementStick, findsOneWidget);
+    expect(controlSemantics('JUMP'), findsOneWidget);
+    final finger = await startJoystick(tester);
     for (var i = 0; i < 240 && !c.run.completed; i++) {
       await tester.pump(const Duration(milliseconds: 16));
     }
@@ -457,9 +455,7 @@ void main() {
       await tester.pump();
       await tester.pump();
       final start = c.run.player.x;
-      final finger = await tester.startGesture(
-        tester.getCenter(find.text('RIGHT')),
-      );
+      final finger = await startJoystick(tester);
       for (var i = 0; i < 12; i++) {
         await tester.pump(const Duration(milliseconds: 16));
       }

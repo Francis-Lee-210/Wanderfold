@@ -1,3 +1,4 @@
+import '../support/touch_controls.dart';
 import '../support/story_storage.dart';
 
 import 'dart:async';
@@ -319,8 +320,8 @@ void main() {
       await captureSensorGame(tester, 'scenic-campaign-restart');
       await tapText(tester, 'Back to pause');
       await tapText(tester, 'Continue');
-      expect(find.text('INTERACT'), findsOneWidget);
-      expect(find.text('JUMP'), findsNothing);
+      expect(controlSemantics('INTERACT'), findsOneWidget);
+      expect(controlSemantics('JUMP'), findsNothing);
       await captureSensorGame(tester, 'scenic-campaign-playing');
       await tester.tap(find.byTooltip('Exit level'));
       await routeFrames(tester);

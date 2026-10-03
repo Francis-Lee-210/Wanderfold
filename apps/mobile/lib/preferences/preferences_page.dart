@@ -4,8 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../sensors/sensor_lab_page.dart';
-import '../gameplay/input/touch_input_adapter.dart';
-import '../gameplay/thumb_controls.dart';
+import 'controls_page.dart';
 import 'player_preferences.dart';
 import 'preferences_controller.dart';
 
@@ -86,122 +85,26 @@ class PreferencesPage extends StatelessWidget {
                       ),
                     ],
                     const SizedBox(height: 16),
-                    Text(
-                      'Make room for your hands',
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                    SwitchListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: const Text('Tap to hold controls'),
-                      subtitle: const Text(
-                        'Tap a control again to release it. Pause and interruptions release everything.',
-                      ),
-                      value: p.tapToHold,
-                      onChanged: enabled
-                          ? (v) =>
-                                change(controller.value.copyWith(tapToHold: v))
-                          : null,
-                    ),
                     ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: const Text('Control size'),
-                      trailing: DropdownButton<ControlSize>(
-                        key: const ValueKey('control-size'),
-                        value: p.controlSize,
-                        items: [
-                          for (final size in ControlSize.values)
-                            DropdownMenuItem(
-                              value: size,
-                              child: Text(switch (size) {
-                                ControlSize.compact => 'Compact',
-                                ControlSize.standard => 'Standard',
-                                ControlSize.large => 'Large',
-                              }),
-                            ),
-                        ],
-                        onChanged: enabled
-                            ? (v) {
-                                if (v != null) {
-                                  change(
-                                    controller.value.copyWith(controlSize: v),
-                                  );
-                                }
-                              }
-                            : null,
-                      ),
-                    ),
-                    SwitchListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: const Text('Jump on the left'),
+                      title: const Text('Controls'),
                       subtitle: const Text(
-                        'Move with your right hand; jump with your left.',
+                        'Adjust joystick and action size, opacity, placement and handedness.',
                       ),
-                      value: p.mirrorControls,
-                      onChanged: enabled
-                          ? (v) => change(
-                              controller.value.copyWith(mirrorControls: v),
-                            )
-                          : null,
-                    ),
-                    Text('Space from the sides · ${p.controlInset}'),
-                    Slider(
-                      key: const ValueKey('control-inset'),
-                      min: 0,
-                      max: 32,
-                      divisions: 4,
-                      value: p.controlInset.toDouble(),
-                      label: '${p.controlInset}',
-                      onChanged: enabled
-                          ? (v) => change(
-                              controller.value.copyWith(
-                                controlInset: v.round(),
+                      leading: const Icon(Icons.gamepad_outlined),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: enabled
+                          ? () => Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) =>
+                                    ControlsPage(controller: controller),
                               ),
                             )
                           : null,
                     ),
-                    Text('Raise the controls · ${p.controlLift}'),
-                    Slider(
-                      key: const ValueKey('control-lift'),
-                      min: 0,
-                      max: 24,
-                      divisions: 3,
-                      value: p.controlLift.toDouble(),
-                      label: '${p.controlLift}',
-                      onChanged: enabled
-                          ? (v) => change(
-                              controller.value.copyWith(controlLift: v.round()),
-                            )
-                          : null,
-                    ),
-                    const Text(
-                      'Layout preview · controls stay inside the screen safe area.',
-                    ),
-                    Padding(
-                      padding: EdgeInsets.fromLTRB(
-                        ThumbControls.edgeInset + p.controlInset,
-                        8,
-                        ThumbControls.edgeInset + p.controlInset,
-                        ThumbControls.bottomInset + p.controlLift,
-                      ),
-                      child: SizedBox(
-                        height: p.controlHeight,
-                        child: ExcludeSemantics(
-                          child: IgnorePointer(
-                            child: ThumbControls(
-                              input: TouchInputAdapter(),
-                              tapToHold: false,
-                              mirrored: p.mirrorControls,
-                              onChanged: () {},
-                              onToggle: (_) {},
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
                     const Divider(height: 32),
                     SwitchListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: const Text('Reduce camera motion'),
+                      title: const Text('Reduce camera and Home motion'),
                       subtitle: const Text(
                         'Remove speed-based look-ahead and allow more movement before the camera follows. System Reduce Motion also enables this.',
                       ),

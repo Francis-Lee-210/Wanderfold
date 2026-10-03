@@ -16,6 +16,7 @@ class PreferencesController extends ChangeNotifier {
   PlayerPreferences get value => _value;
   bool loading = true, saving = false, readFailed = false;
   String? error;
+  String? controlsError;
   int _revision = 0, _saved = 0;
   bool _closed = false, _loading = false;
   Future<void>? _writer;
@@ -61,7 +62,54 @@ class PreferencesController extends ChangeNotifier {
     if (!readFailed) unawaited(retrySave());
   }
 
+  /// Commit only the editor's control fields, preserving settings changed by
+  /// other owners. The caller keeps its draft until the serialized write passes.
+  Future<bool> saveControls(PlayerPreferences draft) async {
+    if (loading || readFailed || _closed) return false;
+    await retrySave();
+    if (_closed || dirty || readFailed) return false;
+    PlayerPreferences merge(PlayerPreferences base) => base.copyWith(
+      joystickDiameter: draft.joystickDiameter,
+      actionDiameter: draft.actionDiameter,
+      joystickOpacity: draft.joystickOpacity,
+      actionOpacity: draft.actionOpacity,
+      actionX: draft.actionX,
+      actionY: draft.actionY,
+      mirrorControls: draft.mirrorControls,
+      tapToHold: draft.tapToHold,
+    );
+    final snapshot = merge(value);
+    snapshot.encode();
+    final revision = _revision;
+    var success = false;
+    controlsError = null;
+    _writer = Future<void>.microtask(() async {
+      saving = true;
+      error = null;
+      _notify();
+      try {
+        await _store!.write(snapshot);
+        if (_closed) return;
+        final concurrentEdit = revision != _revision;
+        _value = merge(value);
+        _revision++;
+        _saved = concurrentEdit ? revision : _revision;
+        success = true;
+        if (dirty) await _flush();
+      } catch (_) {
+        controlsError =
+            'Controls could not be saved. Your preview is kept; retry Save.';
+      } finally {
+        saving = false;
+        _notify();
+      }
+    }).whenComplete(() => _writer = null);
+    await _writer;
+    return success && !dirty && error == null && controlsError == null;
+  }
+
   Future<void> retrySave() {
+    if (_writer != null) return _writer!;
     if (_closed || loading || readFailed || !dirty) return Future.value();
     return _writer ??= Future<void>.microtask(_flush).whenComplete(() {
       _writer = null;

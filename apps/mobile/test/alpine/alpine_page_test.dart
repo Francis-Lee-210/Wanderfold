@@ -1,9 +1,10 @@
+import '../support/touch_controls.dart';
+
 import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/gameplay/alpine/alpine_page.dart';
 import 'package:journalocracy_mobile/gameplay/alpine/alpine_controller.dart';
@@ -59,12 +60,10 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 30));
       expect(c.run.paused, false);
-      expect(
-        find.text('CLIMB UP'),
-        section == 4 ? findsOneWidget : findsNothing,
-      );
+      expect(find.text('CLIMB UP'), findsNothing);
+      expect(find.text('CLIMB DOWN'), findsNothing);
       final before = c.run.player.y;
-      await tester.sendKeyDownEvent(LogicalKeyboardKey.keyW);
+      final climbing = await startJoystick(tester, dx: 0, dy: -24);
       for (var i = 0; i < 20; i++) {
         await tester.pump(const Duration(milliseconds: 16));
       }
@@ -78,7 +77,7 @@ void main() {
           reason: 'Up is not a slope movement control',
         );
       }
-      await tester.sendKeyUpEvent(LogicalKeyboardKey.keyW);
+      await climbing.up();
       final dir = Platform.environment['ALPINE_CAPTURE_DIR'];
       if (dir != null) {
         await tester.runAsync(() async {

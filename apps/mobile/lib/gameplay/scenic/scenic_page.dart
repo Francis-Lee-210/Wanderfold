@@ -290,6 +290,27 @@ class _ScenicPageState extends State<ScenicPage>
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
+                    if (!r.paused && !c.transitioning && !r.cinematic)
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        top: 96,
+                        bottom: 0,
+                        child: ThumbControls(
+                          input: touch,
+                          onChanged: _changed,
+                          onToggle: _toggle,
+                          tapToHold: p.tapToHold,
+                          mirrored: p.mirrorControls,
+                          preferences: p,
+                          actionLabel: 'INTERACT',
+                          actionIcon: Icons.auto_awesome,
+                          onAction: () {
+                            c.interact();
+                          },
+                        ),
+                      ),
+
                     Positioned(
                       top: 8,
                       left: 12,
@@ -341,26 +362,6 @@ class _ScenicPageState extends State<ScenicPage>
                                 : Icons.landscape_outlined,
                             onTap: () => _pause(_Menu.help),
                           ),
-                        ),
-                      ),
-                    if (!r.paused && !c.transitioning && !r.cinematic)
-                      Positioned(
-                        left: ThumbControls.edgeInset + p.controlInset,
-                        right: ThumbControls.edgeInset + p.controlInset,
-                        bottom: ThumbControls.bottomInset + p.controlLift,
-                        height: p.controlHeight,
-                        child: ThumbControls(
-                          input: touch,
-                          onChanged: _changed,
-                          onToggle: _toggle,
-                          tapToHold: p.tapToHold,
-                          mirrored: p.mirrorControls,
-                          actionLabel: 'INTERACT',
-                          actionIcon: Icons.auto_awesome,
-                          onAction: () {
-                            _clear();
-                            c.interact();
-                          },
                         ),
                       ),
                     if (c.transitioning && !r.paused)
@@ -557,7 +558,7 @@ class _ScenicPageState extends State<ScenicPage>
                 ),
               ] else if (menu == _Menu.guide) ...[
                 const Text(
-                  'Touch arrows or A/D to walk. Interact, E or Space starts the nearby experience. There is no jumping. Performances finish naturally; forest, geothermal, music and telescope moments can be repeated.',
+                  'Slide the joystick or use A/D to walk. Interact, E or Space starts the nearby experience. There is no jumping. Performances finish naturally; forest, geothermal, music and telescope moments can be repeated.',
                 ),
                 for (var i = 0; i < r.stage.sections.length; i++)
                   LevelGuideStep(

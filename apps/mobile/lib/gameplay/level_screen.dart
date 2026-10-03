@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:async';
 import 'dart:convert';
 import 'dart:ui' show ViewFocusEvent, ViewFocusState;
@@ -168,7 +169,9 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
       false;
   double get _climbIntent => (_climbPointers.isNotEmpty
       ? _climbPointers.values.last
-      : (_climbDown ? 1.0 : 0.0) - (_climbUp ? 1.0 : 0.0));
+      : (_climbDown || _climbUp)
+      ? (_climbDown ? 1.0 : 0.0) - (_climbUp ? 1.0 : 0.0)
+      : _touch.climbIntent);
   final _keyboard = KeyboardInputAdapter();
   final _touch = TouchInputAdapter();
   late final LevelGame _game;
@@ -1048,9 +1051,8 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
     }
     _game.campusBackdropSafeInsets = MediaQuery.viewPaddingOf(context);
     _game.bottomOverlayPixels =
-        _preferences.controlHeight +
+        math.max(_preferences.joystickDiameter, _preferences.actionDiameter) +
         ThumbControls.bottomInset +
-        _preferences.controlLift +
         MediaQuery.viewPaddingOf(context).bottom;
     return PopScope(
       canPop: false,
@@ -1080,6 +1082,17 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
                         simulation.phase == LevelPhase.playing;
                     return Stack(
                       children: [
+                        if (widget.runReplay == null &&
+                            !simulation.paused &&
+                            simulation.phase != LevelPhase.completed)
+                          Positioned(
+                            left: 0,
+                            right: 0,
+                            top: 96,
+                            bottom: 0,
+                            child: _controls(),
+                          ),
+
                         Positioned(
                           top: 54,
                           left: 12,
@@ -1155,22 +1168,7 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
                                 : _togglePause,
                           ),
                         ),
-                        if (widget.runReplay == null &&
-                            !simulation.paused &&
-                            simulation.phase != LevelPhase.completed)
-                          Positioned(
-                            left:
-                                ThumbControls.edgeInset +
-                                _preferences.controlInset,
-                            right:
-                                ThumbControls.edgeInset +
-                                _preferences.controlInset,
-                            bottom:
-                                ThumbControls.bottomInset +
-                                _preferences.controlLift,
-                            height: _preferences.controlHeight,
-                            child: _controls(),
-                          ),
+
                         if (widget.runReplay != null)
                           Positioned(
                             left: 12,
@@ -1599,62 +1597,19 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
     _sensorHelpTitle = name;
     _sensorHelpMessage = unavailable
         ? '$name is not available on this device. This level needs that hardware; you can return to the level list.'
-        : 'Allow $name for Swaybound in the phone’s Settings, then return and continue playing.';
+        : 'Allow $name for Wanderfold in the phone’s Settings, then return and continue playing.';
     _openMenu(_LevelMenu.sensorHelp);
     // Reading hardware help never restarts capture. As before, the player
     // explicitly resumes from Pause after checking device settings.
     _menuOpenedFromPause = true;
   }
 
-  Widget _controls() => Stack(
-    clipBehavior: Clip.none,
-    children: [
-      Positioned.fill(child: _groundControls()),
-      if (_hasClimb)
-        Align(
-          alignment: Alignment.bottomCenter,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              for (final direction in [-1.0, 1.0])
-                Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: Listener(
-                    onPointerDown: _tapControls
-                        ? null
-                        : (e) => setState(
-                            () => _climbPointers[e.pointer] = direction,
-                          ),
-                    onPointerUp: (e) =>
-                        setState(() => _climbPointers.remove(e.pointer)),
-                    onPointerCancel: (e) =>
-                        setState(() => _climbPointers.remove(e.pointer)),
-                    child: TouchActionButton(
-                      label: direction < 0 ? 'CLIMB UP' : 'CLIMB DOWN',
-                      icon: direction < 0
-                          ? Icons.arrow_upward
-                          : Icons.arrow_downward,
-                      held: _climbIntent == direction,
-                      size: 58,
-                      tapToHold: _tapControls,
-                      onToggle: () => setState(() {
-                        final active = _climbIntent == direction;
-                        _climbPointers.clear();
-                        if (!active) _climbPointers[-4] = direction;
-                      }),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
-    ],
-  );
-
-  Widget _groundControls() => ThumbControls(
+  Widget _controls() => ThumbControls(
     input: _touch,
     tapToHold: _tapControls,
     mirrored: _preferences.mirrorControls,
+    preferences: _preferences,
+    climbing: _hasClimb,
     onChanged: () => setState(() {}),
     onToggle: _toggleControl,
   );

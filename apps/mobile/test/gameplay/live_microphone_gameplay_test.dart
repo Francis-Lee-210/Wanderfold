@@ -1,3 +1,4 @@
+import '../support/touch_controls.dart';
 import 'dart:async';
 import 'dart:math' as math;
 import 'dart:typed_data';
@@ -158,7 +159,7 @@ void main() {
       expect(h.game.simulation.mechanisms!.view('bellows').active, isTrue);
       expect(h.audio.active, isFalse);
       expect(h.audio.cues, isEmpty);
-      final jump = find.text('JUMP');
+      final jump = controlSemantics('JUMP');
       final gesture = await tester.startGesture(tester.getCenter(jump));
       await tester.pump(const Duration(milliseconds: 30));
       await gesture.up();
@@ -482,7 +483,7 @@ void main() {
       final button = tester.getRect(
         find.byKey(const ValueKey('recalibrate-microphone')),
       );
-      final jump = tester.getRect(find.text('JUMP'));
+      final jump = tester.getRect(controlSemantics('JUMP'));
       expect(hint.left, greaterThanOrEqualTo(0));
       expect(hint.right, lessThanOrEqualTo(size.width));
       expect(hint.bottom, lessThan(jump.top));

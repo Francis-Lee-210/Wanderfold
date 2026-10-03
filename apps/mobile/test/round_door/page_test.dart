@@ -1,3 +1,5 @@
+import '../support/touch_controls.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -176,14 +178,14 @@ void main() {
       await tester.pump(const Duration(milliseconds: 40));
       expect(c.run.paused, false);
       expect(find.byType(ThumbControls), findsOneWidget);
-      final right = find.widgetWithText(TouchActionButton, 'RIGHT');
-      final jump = find.widgetWithText(TouchActionButton, 'JUMP');
+      final right = movementStick;
+      final jump = actionCircle;
       expect(
         tester.getCenter(right).dx > tester.getCenter(jump).dx,
         c.preferences.mirrorControls,
       );
       final startX = c.run.player.x;
-      final movement = await tester.startGesture(tester.getCenter(right));
+      final movement = await startJoystick(tester);
       for (var i = 0; i < 12; i++) {
         await tester.pump(const Duration(milliseconds: 16));
       }

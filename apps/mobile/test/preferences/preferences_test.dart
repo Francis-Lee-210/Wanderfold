@@ -42,6 +42,94 @@ class MemoryPreferencesStorage implements PreferencesStorage {
 
 void main() {
   test(
+    'v2 migrates independent control fields and preserves its original file',
+    () async {
+      final directory = await Directory.systemTemp.createTemp('wanderfold-v2-');
+      addTearDown(() => directory.delete(recursive: true));
+      final old = File('${directory.path}/preferences.v2.json');
+      final current = File('${directory.path}/preferences.v3.json');
+      final row =
+          const PlayerPreferences(
+              controlSize: ControlSize.large,
+              mirrorControls: true,
+              tapToHold: true,
+              volume: 23,
+              controlLift: 24,
+            ).toJson()
+            ..removeWhere(
+              (key, _) => [
+                'joystickDiameter',
+                'actionDiameter',
+                'joystickOpacity',
+                'actionOpacity',
+                'actionX',
+                'actionY',
+              ].contains(key),
+            )
+            ..['schemaVersion'] = 2;
+      final original = jsonEncode(row);
+      await old.writeAsString(original);
+      final loaded = await FilePreferencesStorage(
+        current,
+        previousFile: old,
+      ).read();
+      expect(loaded.joystickDiameter, 88);
+      expect(loaded.actionDiameter, 88);
+      expect(loaded.tapToHold && loaded.mirrorControls, isTrue);
+      expect(loaded.volume, 23);
+      expect(loaded.actionY, lessThan(.86));
+      expect(await old.readAsString(), original);
+      expect(
+        (await FilePreferencesStorage(current).read()).toJson(),
+        loaded.toJson(),
+      );
+    },
+  );
+  test('control draft writes once, waits for persistence and preserves concurrent audio edits', () async {
+    final store = MemoryPreferencesStorage()..gate = Completer<void>();
+    final controller = PreferencesController(storage: () async => store);
+    addTearDown(controller.dispose);
+    await controller.load();
+    final draft = controller.value.copyWith(
+      actionDiameter: 110,
+      joystickOpacity: .3,
+      mirrorControls: true,
+    );
+    final saving = controller.saveControls(draft);
+    await Future<void>.delayed(Duration.zero);
+    expect(
+      controller.value.actionDiameter,
+      76,
+      reason: 'Unconfirmed persistence does not apply the draft.',
+    );
+    controller.update(controller.value.copyWith(volume: 19));
+    store.gate!.complete();
+    expect(await saving, isTrue);
+    expect(store.peak, 1);
+    expect(store.value.actionDiameter, 110);
+    expect(store.value.volume, 19);
+    expect(controller.value.volume, 19);
+    expect(controller.dirty, isFalse);
+  });
+  test('failed control Save keeps the draft out of active preferences and can retry', () async {
+    final store = MemoryPreferencesStorage()..failWrite = true;
+    final controller = PreferencesController(storage: () async => store);
+    addTearDown(controller.dispose);
+    await controller.load();
+    final draft = controller.value.copyWith(actionX: .2, mirrorControls: true);
+    expect(await controller.saveControls(draft), isFalse);
+    expect(controller.value.mirrorControls, isFalse);
+    expect(controller.controlsError, contains('preview is kept'));
+    store.failWrite = false;
+    expect(await controller.saveControls(draft), isTrue);
+    expect(store.value.mirrorControls, isTrue);
+    store.failRead = true;
+    await controller.load();
+    final writes = store.writes.length;
+    expect(await controller.saveControls(draft.copyWith(actionX: .4)), isFalse);
+    expect(store.writes.length, writes);
+  });
+  test(
     'v1 settings migrate to a new file without replacing original bytes',
     () async {
       final directory = await Directory.systemTemp.createTemp(
@@ -60,6 +148,12 @@ void main() {
             ..remove('music')
             ..remove('soundEffects')
             ..remove('volume')
+            ..remove('joystickDiameter')
+            ..remove('actionDiameter')
+            ..remove('joystickOpacity')
+            ..remove('actionOpacity')
+            ..remove('actionX')
+            ..remove('actionY')
             ..['schemaVersion'] = 1;
       final bytes = jsonEncode(row);
       await old.writeAsString(bytes);
@@ -71,7 +165,7 @@ void main() {
       expect(loaded.volume, 70);
       expect(loaded.music && loaded.soundEffects, isTrue);
       expect(await old.readAsString(), bytes);
-      expect(jsonDecode(await file.readAsString())['schemaVersion'], 2);
+      expect(jsonDecode(await file.readAsString())['schemaVersion'], 3);
       await store.write(loaded.copyWith(volume: 0, music: false));
       final reopened = await FilePreferencesStorage(
         file,
@@ -90,6 +184,12 @@ void main() {
         ..remove('music')
         ..remove('soundEffects')
         ..remove('volume')
+        ..remove('joystickDiameter')
+        ..remove('actionDiameter')
+        ..remove('joystickOpacity')
+        ..remove('actionOpacity')
+        ..remove('actionX')
+        ..remove('actionY')
         ..['schemaVersion'] = 1;
       expect(PlayerPreferences.decode(jsonEncode(legacy)).volume, 70);
       expect(
@@ -121,7 +221,7 @@ void main() {
       );
       expect(PlayerPreferences.decode(p.encode()).toJson(), p.toJson());
       for (final entry in {
-        'schemaVersion': 3,
+        'schemaVersion': 4,
         'volume': 101,
         'music': 1,
         'controlSize': 'giant',
