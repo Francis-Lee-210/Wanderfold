@@ -141,6 +141,42 @@ The previous Flutter and iPhone evidence still covers the identical game source
 and artwork; neither was rerun for this history/test-only follow-up. The remote
 check result for the updated head is recorded on [PR #109](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/109).
 
+### Persistent-runner cache follow-up
+
+[CI run 37100670830](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/actions/runs/37100670830/job/111139406339)
+on `1a1cafc` passed all 355 Web tests (the corrected boundary test took 5.054
+seconds), the full root check and Mobile analysis. The job then reached its
+10-minute execution limit during Mobile tests. GitHub's annotation explicitly
+reports the job timeout; this run does not establish a full Mobile test pass.
+The separate auth-flow check passed.
+
+Step timings isolate a redundant transfer: Node was already installed in the
+runner's tool cache, but setup-node restored an 827,460,486-byte (about 789 MiB)
+npm cache archive. Node setup took 4 minutes 21 seconds, whereas `npm ci` took
+three seconds. The existing persistent runner already retains npm's local
+download cache between jobs.
+
+The workflow now skips both explicit and automatic remote npm caching when
+`CI_RUNNER` selects that persistent runner. The automatic switch is necessary
+because [setup-node v6](https://github.com/actions/setup-node/blob/v6/action.yml)
+otherwise detects the root `packageManager` declaration. GitHub-hosted caching,
+the pinned Node/npm versions, lockfile installation, all checks and the
+10-minute PR limit remain unchanged. No dependency or application source changes.
+
+```bash
+SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin \
+bash scripts/node-tool.sh node --test .github/scripts/ci-scope.test.mjs
+git diff --check
+```
+
+All **54 CI-policy tests** pass, including evaluation of the real workflow
+inputs for hosted and persistent runners. All 54 also pass from an isolated
+tracked-file snapshot of `.github/` with the pending tracked workflow/test edits
+overlaid; no dependencies or local project cache are required. PyYAML parses
+the workflow and the timeout expression is verified unchanged. `actionlint`
+is unavailable locally, so its validation is not claimed. Live hosted execution
+of this cache change remains separate from those local checks.
+
 ## Temporary phone saves: restored and removed before publication
 
 The user explicitly requested temporary pre-cameo checkpoints. No app default,
