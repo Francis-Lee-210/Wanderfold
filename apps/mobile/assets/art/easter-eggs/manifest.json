@@ -49,6 +49,18 @@
       "width": 1536,
       "height": 1024,
       "sha256": "5e73ce9b1012266384c846c5443c7dda6d62c456ca091069d0fb98fedb6d2dd9"
+    },
+    "cameo-ursula-paw": {
+      "file": "ursula-paw-v2.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "d1a35a7251629aaf0e7bb29a12d11700560fd11b1b0462835e40ba858b41d684"
+    },
+    "cameo-pebble-flight": {
+      "file": "pebble-flight-v2.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "1532adc1b062cfbd31d6652fdb155afcc676f099cb0a8d285814eada3a2a8cd7"
     }
   },
   "sprites": {
@@ -519,6 +531,150 @@
         1536,
         1024
       ]
+    },
+    "cameo-ursula-paw-0": {
+      "asset": "cameo-ursula-paw",
+      "rect": [
+        0,
+        0,
+        384,
+        512
+      ]
+    },
+    "cameo-ursula-paw-1": {
+      "asset": "cameo-ursula-paw",
+      "rect": [
+        384,
+        0,
+        384,
+        512
+      ]
+    },
+    "cameo-ursula-paw-2": {
+      "asset": "cameo-ursula-paw",
+      "rect": [
+        768,
+        0,
+        384,
+        512
+      ]
+    },
+    "cameo-ursula-paw-3": {
+      "asset": "cameo-ursula-paw",
+      "rect": [
+        1152,
+        0,
+        384,
+        512
+      ]
+    },
+    "cameo-ursula-paw-4": {
+      "asset": "cameo-ursula-paw",
+      "rect": [
+        0,
+        512,
+        384,
+        512
+      ]
+    },
+    "cameo-ursula-paw-5": {
+      "asset": "cameo-ursula-paw",
+      "rect": [
+        384,
+        512,
+        384,
+        512
+      ]
+    },
+    "cameo-ursula-paw-6": {
+      "asset": "cameo-ursula-paw",
+      "rect": [
+        768,
+        512,
+        384,
+        512
+      ]
+    },
+    "cameo-ursula-paw-7": {
+      "asset": "cameo-ursula-paw",
+      "rect": [
+        1152,
+        512,
+        384,
+        512
+      ]
+    },
+    "cameo-pebble-flight-0": {
+      "asset": "cameo-pebble-flight",
+      "rect": [
+        0,
+        0,
+        384,
+        512
+      ]
+    },
+    "cameo-pebble-flight-1": {
+      "asset": "cameo-pebble-flight",
+      "rect": [
+        384,
+        0,
+        384,
+        512
+      ]
+    },
+    "cameo-pebble-flight-2": {
+      "asset": "cameo-pebble-flight",
+      "rect": [
+        768,
+        0,
+        384,
+        512
+      ]
+    },
+    "cameo-pebble-flight-3": {
+      "asset": "cameo-pebble-flight",
+      "rect": [
+        1152,
+        0,
+        384,
+        512
+      ]
+    },
+    "cameo-pebble-flight-4": {
+      "asset": "cameo-pebble-flight",
+      "rect": [
+        0,
+        512,
+        384,
+        512
+      ]
+    },
+    "cameo-pebble-flight-5": {
+      "asset": "cameo-pebble-flight",
+      "rect": [
+        384,
+        512,
+        384,
+        512
+      ]
+    },
+    "cameo-pebble-flight-6": {
+      "asset": "cameo-pebble-flight",
+      "rect": [
+        768,
+        512,
+        416,
+        512
+      ]
+    },
+    "cameo-pebble-flight-7": {
+      "asset": "cameo-pebble-flight",
+      "rect": [
+        1184,
+        512,
+        352,
+        512
+      ]
     }
   },
   "anchors": {
@@ -771,6 +927,86 @@
       "feet": 990,
       "pivot": 793.0,
       "height": 959
+    },
+    "cameo-ursula-paw-0": {
+      "feet": 416,
+      "pivot": 192.5,
+      "height": 253
+    },
+    "cameo-ursula-paw-1": {
+      "feet": 416,
+      "pivot": 180.0,
+      "height": 253
+    },
+    "cameo-ursula-paw-2": {
+      "feet": 417,
+      "pivot": 177.0,
+      "height": 253
+    },
+    "cameo-ursula-paw-3": {
+      "feet": 416,
+      "pivot": 180.0,
+      "height": 253
+    },
+    "cameo-ursula-paw-4": {
+      "feet": 353,
+      "pivot": 188.0,
+      "height": 253
+    },
+    "cameo-ursula-paw-5": {
+      "feet": 357,
+      "pivot": 181.5,
+      "height": 253
+    },
+    "cameo-ursula-paw-6": {
+      "feet": 356,
+      "pivot": 177.5,
+      "height": 253
+    },
+    "cameo-ursula-paw-7": {
+      "feet": 356,
+      "pivot": 179.0,
+      "height": 253
+    },
+    "cameo-pebble-flight-0": {
+      "feet": 442,
+      "pivot": 167,
+      "height": 288
+    },
+    "cameo-pebble-flight-1": {
+      "feet": 443,
+      "pivot": 220,
+      "height": 288
+    },
+    "cameo-pebble-flight-2": {
+      "feet": 475,
+      "pivot": 199,
+      "height": 288
+    },
+    "cameo-pebble-flight-3": {
+      "feet": 460,
+      "pivot": 217,
+      "height": 288
+    },
+    "cameo-pebble-flight-4": {
+      "feet": 390,
+      "pivot": 193,
+      "height": 288
+    },
+    "cameo-pebble-flight-5": {
+      "feet": 400,
+      "pivot": 229,
+      "height": 288
+    },
+    "cameo-pebble-flight-6": {
+      "feet": 394,
+      "pivot": 215,
+      "height": 288
+    },
+    "cameo-pebble-flight-7": {
+      "feet": 403,
+      "pivot": 166,
+      "height": 288
     }
   }
 }

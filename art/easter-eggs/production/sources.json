@@ -179,5 +179,156 @@
       1
     ],
     "transparent_background": true
+  },
+  {
+    "id": "cameo-ursula-paw",
+    "source": "art/easter-eggs/production/masters/ursula-paw-v2.png",
+    "file": "ursula-paw-v2.png",
+    "sha256": "d1a35a7251629aaf0e7bb29a12d11700560fd11b1b0462835e40ba858b41d684",
+    "generator": "Built-in image_gen",
+    "generatedOn": "2026-10-03",
+    "references": {
+      "art/easter-eggs/jvan809-ursula/concepts/character-concept-v1.png": "5e73ce9b1012266384c846c5443c7dda6d62c456ca091069d0fb98fedb6d2dd9",
+      "apps/mobile/assets/art/easter-eggs/ursula-v1.png": "8c6b9561667b12f653dc0c11333e66acfffc0539607c3cc1d90d96dca983b04e"
+    },
+    "grid": [
+      4,
+      2
+    ],
+    "frames": [
+      "cameo-ursula-paw-0",
+      "cameo-ursula-paw-1",
+      "cameo-ursula-paw-2",
+      "cameo-ursula-paw-3",
+      "cameo-ursula-paw-4",
+      "cameo-ursula-paw-5",
+      "cameo-ursula-paw-6",
+      "cameo-ursula-paw-7"
+    ],
+    "transparent_background": true,
+    "prompts": {
+      "prompts/ursula-paw-v1.md": "5c53a82322c40542e1d54b980da58c04e28d6353aeaac7906faff19bba6ae15f",
+      "prompts/ursula-paw-v2.md": "b2f2ff24b5086786e1c765ed1faad90ac185f213e094b9ca339feb7e8be6ce7d"
+    },
+    "derivation": [
+      {
+        "prompt": "prompts/ursula-paw-v1.md",
+        "inputSha256s": [
+          "5e73ce9b1012266384c846c5443c7dda6d62c456ca091069d0fb98fedb6d2dd9",
+          "8c6b9561667b12f653dc0c11333e66acfffc0539607c3cc1d90d96dca983b04e"
+        ],
+        "outputSha256": "631eb3671c59ebc2b714896511365eb532b31cac7475c6afe97dc78719541b98"
+      },
+      {
+        "prompt": "prompts/ursula-paw-v2.md",
+        "inputSha256": "631eb3671c59ebc2b714896511365eb532b31cac7475c6afe97dc78719541b98",
+        "outputSha256": "d1a35a7251629aaf0e7bb29a12d11700560fd11b1b0462835e40ba858b41d684"
+      }
+    ],
+    "generationNote": "The second built-in edit adds transparent gutters. The superseded first layout is not bundled; its exact prompt and output hash are retained."
+  },
+  {
+    "id": "cameo-pebble-flight",
+    "source": "art/easter-eggs/production/masters/pebble-flight-v2.png",
+    "file": "pebble-flight-v2.png",
+    "sha256": "1532adc1b062cfbd31d6652fdb155afcc676f099cb0a8d285814eada3a2a8cd7",
+    "generator": "Built-in image_gen",
+    "generatedOn": "2026-10-03",
+    "references": {
+      "art/easter-eggs/mijia237-seagull/approved/pebble-concept-v1.png": "3aa8ee9aed2517ef1d29b56dcef25cab57fb0330a7b36830a0d3b05cecfa3987",
+      "apps/mobile/assets/art/easter-eggs/pebble-v1.png": "feaf7719c5a879289b27be95415dfff49ab483dd2c6e444428e2d325b885ed7d"
+    },
+    "grid": [
+      4,
+      2
+    ],
+    "frames": [
+      "cameo-pebble-flight-0",
+      "cameo-pebble-flight-1",
+      "cameo-pebble-flight-2",
+      "cameo-pebble-flight-3",
+      "cameo-pebble-flight-4",
+      "cameo-pebble-flight-5",
+      "cameo-pebble-flight-6",
+      "cameo-pebble-flight-7"
+    ],
+    "transparent_background": true,
+    "prompts": {
+      "prompts/pebble-flight-v1.md": "f53394943dca5d257fb12961656ab6dd597a3f7b508ebf3b489f07850f226509",
+      "prompts/pebble-flight-v2.md": "8a8712ade358f090d17df4455f5b90d65f8702b0c67e96678221ec17de064445"
+    },
+    "derivation": [
+      {
+        "prompt": "prompts/pebble-flight-v1.md",
+        "inputSha256s": [
+          "3aa8ee9aed2517ef1d29b56dcef25cab57fb0330a7b36830a0d3b05cecfa3987",
+          "feaf7719c5a879289b27be95415dfff49ab483dd2c6e444428e2d325b885ed7d"
+        ],
+        "outputSha256": "db692f929ba0c0729f8a36fb113ab9dc9ccdc5c77ccde1a65405c9c762277602"
+      },
+      {
+        "prompt": "prompts/pebble-flight-v2.md",
+        "inputSha256": "db692f929ba0c0729f8a36fb113ab9dc9ccdc5c77ccde1a65405c9c762277602",
+        "outputSha256": "1532adc1b062cfbd31d6652fdb155afcc676f099cb0a8d285814eada3a2a8cd7"
+      }
+    ],
+    "generationNote": "The second built-in edit adds transparent gutters. The superseded first layout is not bundled; its exact prompt and output hash are retained.",
+    "cellBounds": {
+      "6": [
+        768,
+        512,
+        1184,
+        1024
+      ],
+      "7": [
+        1184,
+        512,
+        1536,
+        1024
+      ]
+    },
+    "anchorOverrides": {
+      "0": {
+        "pivot": 167,
+        "feet": 442,
+        "height": 288
+      },
+      "1": {
+        "pivot": 220,
+        "feet": 443,
+        "height": 288
+      },
+      "2": {
+        "pivot": 199,
+        "feet": 475,
+        "height": 288
+      },
+      "3": {
+        "pivot": 217,
+        "feet": 460,
+        "height": 288
+      },
+      "4": {
+        "pivot": 193,
+        "feet": 390,
+        "height": 288
+      },
+      "5": {
+        "pivot": 229,
+        "feet": 400,
+        "height": 288
+      },
+      "6": {
+        "pivot": 215,
+        "feet": 394,
+        "height": 288
+      },
+      "7": {
+        "pivot": 166,
+        "feet": 403,
+        "height": 288
+      }
+    },
+    "frameNote": "Landing wing is wholly included using a transparent divider at x=1184. Authored torso pivots and virtual extended-foot anchors avoid wing tips or tucked feet shifting the airborne body. All frames share the neutral 288-pixel body height; source pixels remain unchanged."
   }
 ]

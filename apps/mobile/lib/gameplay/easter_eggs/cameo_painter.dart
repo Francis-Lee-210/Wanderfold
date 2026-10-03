@@ -18,12 +18,15 @@ void paintCameo(
   double distance = 0,
   bool faceLeft = false,
   bool reducedMotion = false,
+  String? pose,
 }) {
   final prefix = 'cameo-${character.name}';
   var bodyHeight = height ?? character.height;
   final phase = reducedMotion ? 0 : (seconds * 2).floor() % 2;
   final String name;
-  if (action == CameoAction.walk) {
+  if (pose != null) {
+    name = pose;
+  } else if (action == CameoAction.walk) {
     final stride = character == Cameo.ursula
         ? 48
         : character == Cameo.pebble

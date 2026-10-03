@@ -16,8 +16,8 @@ void main() {
       maxDecodeWidth: 1024,
     );
     addTearDown(art.dispose);
-    expect(art.images, hasLength(8));
-    expect(art.manifest['sprites'], hasLength(52));
+    expect(art.images, hasLength(10));
+    expect(art.manifest['sprites'], hasLength(68));
     for (final row in (art.manifest['sprites'] as Map).entries) {
       final rect = art.source(row.key as String);
       final file = art.manifest['files'][row.value['asset']];

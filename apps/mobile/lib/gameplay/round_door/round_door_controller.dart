@@ -206,7 +206,7 @@ class RoundDoorController extends ChangeNotifier {
         final next = await GouacheAssets.load(
           root: 'assets/art/round-door',
           extraRoot: zone == 'feast' ? cameoArtRoot : null,
-          extraAssetIds: cameoCharacterAssets,
+          extraAssetIds: cameoBanquetAssets,
           extraMaxDecodeWidth: 1024,
           assetIds: _assetIds,
         );

@@ -13,8 +13,10 @@ Final user playtesting and subsequent team review remain pending.
 | jvan809's Ursula | `masters/ursula-v1.png` | Four-legged walk, attentive greeting, loaf/rest |
 | Francis-Lee-210's creature | `masters/francis-v2.png` | Long-legged walk, wave, discussion |
 | mijia237's Pebble | `masters/pebble-v1.png` | Webbed-foot walk, wing greeting, head/beak discussion |
+| Ursula banquet action | `masters/ursula-paw-v2.png` | Eight loafing paw-lift, hold and settle frames |
+| Pebble banquet action | `masters/pebble-flight-v2.png` | Eight perch, takeoff, flap and landing frames |
 
-Each atlas has eight walk frames, two greeting frames and two discussion/rest
+Each original atlas has eight walk frames, two greeting frames and two discussion/rest
 frames in reading order. Ordinary idle uses the first quiet pose. Pebble's idle
 instead uses the creator's **original uploaded concept**, copied byte-for-byte
 from `../mijia237-seagull/approved/pebble-concept-v1.png`; it is not a regeneration.
@@ -27,7 +29,7 @@ reused for the extra banquet table.
 
 ## Generation and export
 
-All six selected generated images used the built-in `image_gen` tool with
+All eight selected generated images used the built-in `image_gen` tool with
 `transparent_background: true`, on 2026-10-03 (Pacific/Auckland). Exact prompts
 and subsequent targeted corrections are in [prompts/](prompts/). Character
 concepts established identity and their existing paint treatment; the cavern
@@ -48,12 +50,25 @@ python3 scripts/easter-eggs/build-art.py
 python3 scripts/easter-eggs/build-art.py --check
 ```
 
-This copies the eight selected images unchanged into
-`apps/mobile/assets/art/easter-eggs/`, emits 52 named sprite rectangles and
+This copies the ten selected images unchanged into
+`apps/mobile/assets/art/easter-eggs/`, emits 68 named sprite rectangles and
 measured foot/pivot anchors, and verifies their source/prompt hashes. Production
 and runtime manifests are identical. The gull's two greeting crops share a
 measured divider at x=402, inside the transparent gap, to include its raised
 wing without clipping it at the nominal 384-pixel cell boundary.
+
+The two banquet atlases use four columns and two rows. Their initial layouts
+were corrected with a second built-in edit to leave transparent gutters. The
+landing gull's final two crops meet at x=1184 inside a transparent gap. Measured
+torso pivots and virtual extended-foot anchors keep flapping wings and tucked
+feet from moving the whole bird between frames. These are manifest coordinates;
+the PNG bytes remain untouched. Exact original and correction prompts, reference
+hashes and derivation hashes are recorded in `sources.json`.
+
+The banquet loads these extra atlases only with the feast scene. Ursula raises
+one forepaw while loafing. Pebble uses its original uploaded image while resting,
+then opens its wings, follows a bounded six-second airborne loop, lands on the
+same spot and rests. Reduced motion holds both animals still.
 
 Animation selection uses fixed-step game time and travelled distance. Runtime
 left-facing poses mirror the original right-facing cutouts. Pausing freezes

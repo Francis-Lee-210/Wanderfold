@@ -24,3 +24,8 @@ const cameoMeetingAssets = {
   'cameo-meeting-table',
   'cameo-planning-board',
 };
+const cameoBanquetAssets = {
+  ...cameoCharacterAssets,
+  'cameo-ursula-paw',
+  'cameo-pebble-flight',
+};

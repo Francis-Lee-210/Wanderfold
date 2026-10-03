@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import '../easter_eggs/cameo.dart';
 import '../easter_eggs/cameo_painter.dart';
+import '../easter_eggs/banquet_motion.dart';
 
 import 'dart:ui' as ui;
 
@@ -1189,16 +1190,21 @@ class RoundDoorScene extends CustomPainter {
       Cameo.ursula,
       x: 310,
       feet: feet - height * .63,
-      action: CameoAction.rest,
+      height: Cameo.ursula.height * .85,
+      pose:
+          'cameo-ursula-paw-${banquetPawFrame(time, reducedMotion: reducedMotion)}',
       seconds: time,
       reducedMotion: reducedMotion,
     );
+    final flight = banquetFlight(time, reducedMotion: reducedMotion);
     paintCameo(
       c,
       assets,
       Cameo.pebble,
-      x: 367,
-      feet: feet + 1,
+      x: 367 + flight.dx,
+      feet: feet + 1 - flight.rise,
+      faceLeft: flight.faceLeft,
+      pose: flight.frame == null ? null : 'cameo-pebble-flight-${flight.frame}',
       action: CameoAction.idle,
       seconds: time,
       reducedMotion: reducedMotion,

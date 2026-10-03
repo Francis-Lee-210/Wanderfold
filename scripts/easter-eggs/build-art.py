@@ -52,9 +52,10 @@ for row in json.loads((PACK / "sources.json").read_text()):
            for cell in cells]
     bounds = [mask.getbbox() for mask in ink]
     assert all(bounds), asset
-    names = ([f"{asset}-walk-{i}" for i in range(8)] +
+    names = row.get("frames") or (([f"{asset}-walk-{i}" for i in range(8)] +
              [f"{asset}-greet-{i}" for i in range(2)] +
-             [f"{asset}-talk-{i}" for i in range(2)]) if len(cells) == 12 else [asset]
+             [f"{asset}-talk-{i}" for i in range(2)]) if len(cells) == 12 else [asset])
+    assert len(names) == len(cells) and len(set(names)) == len(names), asset
     for index, (name, cell, box) in enumerate(zip(names, cells, bounds)):
         x, y, right, bottom = cell
         if len(cells) == 1 and asset in ("cameo-meeting-table", "cameo-planning-board"):
@@ -62,13 +63,17 @@ for row in json.loads((PACK / "sources.json").read_text()):
             sprites[name] = dict(asset=asset, rect=[box[0], box[1], box[2]-box[0], box[3]-box[1]])
         else:
             sprites[name] = dict(asset=asset, rect=[x, y, right-x, bottom-y])
-            reference = bounds[10 if len(cells) == 12 else 0]
+            reference = bounds[row.get("referenceFrame", 10 if len(cells) == 12 else 0)]
             # Anchor humanoids at their boots instead of a waving hand.
             feet = ink[index].crop((0, max(0, box[3]-35), right-x, box[3])).getbbox()
             pivot = ((feet[0]+feet[2])/2 if asset in ("cameo-bear", "cameo-francis")
                      else (box[0]+box[2])/2)
             anchors[name] = dict(feet=box[3], pivot=pivot,
                                  height=reference[3]-reference[1])
+            anchors[name].update(row.get("anchorOverrides", {}).get(str(index), {}))
+            anchor = anchors[name]
+            assert 0 <= anchor["pivot"] <= right-x and 0 <= anchor["feet"] <= bottom-y
+            assert anchor["height"] > 0
     measurements[asset] = dict(width=image.width, height=image.height, inkBounds=bounds)
     output(TARGET / row["file"], source.read_bytes())
 
