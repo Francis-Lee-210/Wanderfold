@@ -15,6 +15,7 @@ import '../../levels/component_catalogue.dart';
 import '../glowworm/gouache_assets.dart';
 import '../glowworm/gouache_terrain.dart';
 import '../glowworm/gouache_prism_bridge.dart';
+import '../chapter_mechanism_cues.dart';
 import '../world/flame_mechanics.dart';
 import '../alpine/alpine_mechanics.dart';
 import '../world/level_simulation.dart';
@@ -82,30 +83,30 @@ class RoundDoorScene extends CustomPainter {
         t < 4
             ? 'Orren: A traveller! There is still time.'
             : t < 8
-            ? 'Brin and Tavi need a safe passage. Will you help?'
+            ? 'Help Brin and Tavi cross?'
             : t < 11
             ? 'A little shelter for a difficult road.'
             : t < 15
-            ? 'A cloak for courage, and a friend at the far door.'
-            : 'Beyond this round door lies the Cinder Reach. Go carefully.',
+            ? 'A cloak for the road ahead.'
+            : 'Cinder Reach awaits. Go carefully.',
       'companions' =>
         t < 3
             ? 'Tavi: The bridge is shut. We are safe.'
             : t < 8
-            ? 'Brin: You waited for both of us. Thank you.'
-            : 'Brin: Thank you. May your road lead safely home.',
+            ? 'Brin: You waited. Thank you.'
+            : 'Brin: Travel safely, friend.',
       _ =>
         t < 5
             ? 'Home again, beneath the lanterns.'
             : t < 11
-            ? 'A place at the table, and something warm to eat.'
+            ? 'A warm meal awaits.'
             : t < 17
             ? 'To kindness on unfamiliar roads.'
             : t < 22
             ? 'Orren: There is one more thing.'
             : t < 26
-            ? 'A brush to carry a little of this wonder with you.'
-            : 'A magic gouache paintbrush — for the next journey.',
+            ? 'A brush to carry the wonder.'
+            : 'A magic brush for your next journey.',
     };
   }
 
@@ -759,22 +760,19 @@ class RoundDoorScene extends CustomPainter {
             Paint()..color = const Color(0xff9f805c),
           );
         }
-        c.drawRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromLTWH(
-              mark.x * 32.0,
-              (mark.y + mark.height) * 32.0 - 4,
-              mark.width * 32.0,
-              4,
-            ),
-            const Radius.circular(2),
-          ),
-          Paint()
-            ..color = state.active
-                ? const Color(0xffb9d5ad)
-                : const Color(0xfff6c76e),
-        );
       }
+      paintChapterMechanismCue(
+        c,
+        state,
+        material: e.kind == ComponentKind.prismBridge
+            ? ChapterCueMaterial.light
+            : pastoral
+            ? ChapterCueMaterial.timber
+            : ChapterCueMaterial.obsidian,
+        nearby: world.nearbyStations.contains(e.id),
+        time: run.elapsedSeconds,
+        reducedMotion: reducedMotion,
+      );
     }
   }
 

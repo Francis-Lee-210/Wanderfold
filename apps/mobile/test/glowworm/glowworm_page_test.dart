@@ -1,3 +1,4 @@
+import '../support/game_audio.dart' show CaptureCueProbe;
 import '../support/touch_controls.dart';
 
 import 'dart:async';
@@ -47,7 +48,11 @@ void main() {
       final device = FakeDevice();
       final c = GlowwormController(
         stage: stage,
-        capture: CavernCapture(device: device, clockUs: () => device.time),
+        capture: CavernCapture(
+          feedbackFactory: CaptureCueProbe.new,
+          device: device,
+          clockUs: () => device.time,
+        ),
         saveCheckpoint: (_) async => true,
         onCompleted: (_) {},
       );
@@ -81,18 +86,12 @@ void main() {
       }
 
       await sample(.001);
-      expect(
-        find.text('Stay quiet for 2 s. Listening to the cave.'),
-        findsOneWidget,
-      );
+      expect(find.text('Stay quiet for 2 s'), findsOneWidget);
       await captureSensorGame(tester, 'quiet-calibration');
       for (var i = 1; i < 30; i++) {
         await sample(.001);
       }
-      expect(
-        find.text('Stay quiet for 1 s. Listening to the cave.'),
-        findsOneWidget,
-      );
+      expect(find.text('Stay quiet for 1 s'), findsOneWidget);
       expect(c.run.ticks, heldAt);
       expect(c.run.world.cavern!.lampSeconds, 0);
       expect(c.run.world.cavern!.swarms.every((s) => s.remaining == 0), true);
@@ -109,10 +108,7 @@ void main() {
       await c.resume();
       await sample(.001);
       expect(c.preparingSound, true);
-      expect(
-        find.text('Stay quiet for 2 s. Listening to the cave.'),
-        findsOneWidget,
-      );
+      expect(find.text('Stay quiet for 2 s'), findsOneWidget);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
       await tester.pump();
@@ -129,7 +125,11 @@ void main() {
       Completer<void>? pendingSave;
       final c = GlowwormController(
         stage: stage,
-        capture: CavernCapture(author: true, device: FakeDevice()),
+        capture: CavernCapture(
+          feedbackFactory: CaptureCueProbe.new,
+          author: true,
+          device: FakeDevice(),
+        ),
         saveCheckpoint: (_) async {
           await pendingSave?.future;
           return saveSucceeds;
@@ -239,7 +239,11 @@ void main() {
       final device = _SlowStopDevice();
       final c = GlowwormController(
         stage: stage,
-        capture: CavernCapture(author: true, device: device),
+        capture: CavernCapture(
+          feedbackFactory: CaptureCueProbe.new,
+          author: true,
+          device: device,
+        ),
         saveCheckpoint: (_) async => true,
         onCompleted: (_) {},
       );
@@ -306,7 +310,11 @@ void main() {
       final stage = (await tester.runAsync(fixture.load))!;
       final c = GlowwormController(
         stage: stage,
-        capture: CavernCapture(author: true, device: FakeDevice()),
+        capture: CavernCapture(
+          feedbackFactory: CaptureCueProbe.new,
+          author: true,
+          device: FakeDevice(),
+        ),
         saveCheckpoint: (_) async => true,
         onCompleted: (_) {},
       );
@@ -371,7 +379,11 @@ void main() {
     final c = GlowwormController(
       stage: stage,
       checkpoint: saved,
-      capture: CavernCapture(author: true, device: FakeDevice()),
+      capture: CavernCapture(
+        feedbackFactory: CaptureCueProbe.new,
+        author: true,
+        device: FakeDevice(),
+      ),
       saveCheckpoint: (_) async => true,
       onCompleted: (_) {},
     );
@@ -421,7 +433,11 @@ void main() {
       final stage = (await tester.runAsync(fixture.load))!;
       final c = GlowwormController(
         stage: stage,
-        capture: CavernCapture(author: true, device: FakeDevice()),
+        capture: CavernCapture(
+          feedbackFactory: CaptureCueProbe.new,
+          author: true,
+          device: FakeDevice(),
+        ),
         saveCheckpoint: (_) async => true,
         onCompleted: (_) {},
       );

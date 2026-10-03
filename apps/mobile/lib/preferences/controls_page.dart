@@ -351,151 +351,159 @@ class _ControlsPageState extends State<ControlsPage> {
       if (!didPop) _back();
     },
     child: Scaffold(
-      body: SafeArea(
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            border: Border.all(color: PaperPalette.ink, width: 2),
-          ),
-          child: Column(
-            children: [
-              Container(
-                width: double.infinity,
-                color: PaperPalette.paper,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 4,
-                ),
-                child: const Text(
-                  'Controls',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-                ),
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          const Positioned.fill(child: PasturePreview()),
+          SafeArea(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                border: Border.all(color: PaperPalette.ink, width: 2),
               ),
-              Expanded(
-                child: LayoutBuilder(
-                  builder: (context, c) {
-                    final size = Size(c.maxWidth, c.maxHeight);
-                    final layout = ControlLayout(size, _draft);
-                    final inspectorHeight = c.maxHeight * .55;
-                    final compact =
-                        c.maxHeight < 190 ||
-                        MediaQuery.textScalerOf(context).scale(14) > 20;
-                    final inspectorWidth = (c.maxWidth * .36).clamp(
-                      150.0,
-                      310.0,
-                    );
-                    return Stack(
-                      children: [
-                        const Positioned.fill(child: PasturePreview()),
-                        Positioned.fill(
-                          child: ExcludeSemantics(
-                            child: IgnorePointer(
-                              child: ThumbControls(
-                                input: _previewInput,
-                                preferences: _draft,
-                                preview: true,
-                                tapToHold: false,
-                                mirrored: _draft.mirrorControls,
-                                onChanged: () {},
-                                onToggle: (_) {},
-                              ),
-                            ),
-                          ),
-                        ),
-                        Positioned.fromRect(
-                          rect: layout.actionRect,
-                          child: Semantics(
-                            label: 'Action position',
-                            hint: 'Drag within the action half',
-                            customSemanticsActions: {
-                              const CustomSemanticsAction(
-                                label: 'Move left',
-                              ): () => _edit(
-                                layout.placedAt(
-                                  layout.actionCenter - const Offset(16, 0),
-                                ),
-                              ),
-                              const CustomSemanticsAction(
-                                label: 'Move right',
-                              ): () => _edit(
-                                layout.placedAt(
-                                  layout.actionCenter + const Offset(16, 0),
-                                ),
-                              ),
-                              const CustomSemanticsAction(
-                                label: 'Move up',
-                              ): () => _edit(
-                                layout.placedAt(
-                                  layout.actionCenter - const Offset(0, 16),
-                                ),
-                              ),
-                              const CustomSemanticsAction(
-                                label: 'Move down',
-                              ): () => _edit(
-                                layout.placedAt(
-                                  layout.actionCenter + const Offset(0, 16),
-                                ),
-                              ),
-                            },
-                            child: GestureDetector(
-                              key: const ValueKey('action-position'),
-                              behavior: HitTestBehavior.opaque,
-                              onPanUpdate: _saving
-                                  ? null
-                                  : (e) => _edit(
-                                      layout.placedAt(
-                                        layout.actionCenter + e.delta,
-                                      ),
-                                    ),
-                              child: const SizedBox.expand(),
-                            ),
-                          ),
-                        ),
-                        Positioned(
-                          left: 0,
-                          top: 0,
-                          child: _inspector(
-                            !_draft.mirrorControls,
-                            inspectorWidth,
-                            inspectorHeight,
-                            compact,
-                          ),
-                        ),
-                        Positioned(
-                          right: 0,
-                          top: 0,
-                          child: _inspector(
-                            _draft.mirrorControls,
-                            inspectorWidth,
-                            inspectorHeight,
-                            compact,
-                          ),
-                        ),
-                        if (compact)
-                          const Positioned(
-                            top: 48,
-                            left: 0,
-                            right: 0,
-                            child: IgnorePointer(
-                              child: Center(
-                                child: Text(
-                                  'Tap to adjust · drag Action',
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    backgroundColor: PaperPalette.paper,
+              child: Column(
+                children: [
+                  Container(
+                    width: double.infinity,
+                    color: PaperPalette.paper,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 4,
+                    ),
+                    child: const Text(
+                      'Controls',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 18,
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: LayoutBuilder(
+                      builder: (context, c) {
+                        final size = Size(c.maxWidth, c.maxHeight);
+                        final layout = ControlLayout(size, _draft);
+                        final inspectorHeight = c.maxHeight * .55;
+                        final compact =
+                            c.maxHeight < 190 ||
+                            MediaQuery.textScalerOf(context).scale(14) > 20;
+                        final inspectorWidth = (c.maxWidth * .36).clamp(
+                          150.0,
+                          310.0,
+                        );
+                        return Stack(
+                          children: [
+                            Positioned.fill(
+                              child: ExcludeSemantics(
+                                child: IgnorePointer(
+                                  child: ThumbControls(
+                                    input: _previewInput,
+                                    preferences: _draft,
+                                    preview: true,
+                                    tapToHold: false,
+                                    mirrored: _draft.mirrorControls,
+                                    onChanged: () {},
+                                    onToggle: (_) {},
                                   ),
                                 ),
                               ),
                             ),
-                          ),
-                      ],
-                    );
-                  },
-                ),
+                            Positioned.fromRect(
+                              rect: layout.actionRect,
+                              child: Semantics(
+                                label: 'Action position',
+                                hint: 'Drag within the action half',
+                                customSemanticsActions: {
+                                  const CustomSemanticsAction(
+                                    label: 'Move left',
+                                  ): () => _edit(
+                                    layout.placedAt(
+                                      layout.actionCenter - const Offset(16, 0),
+                                    ),
+                                  ),
+                                  const CustomSemanticsAction(
+                                    label: 'Move right',
+                                  ): () => _edit(
+                                    layout.placedAt(
+                                      layout.actionCenter + const Offset(16, 0),
+                                    ),
+                                  ),
+                                  const CustomSemanticsAction(
+                                    label: 'Move up',
+                                  ): () => _edit(
+                                    layout.placedAt(
+                                      layout.actionCenter - const Offset(0, 16),
+                                    ),
+                                  ),
+                                  const CustomSemanticsAction(
+                                    label: 'Move down',
+                                  ): () => _edit(
+                                    layout.placedAt(
+                                      layout.actionCenter + const Offset(0, 16),
+                                    ),
+                                  ),
+                                },
+                                child: GestureDetector(
+                                  key: const ValueKey('action-position'),
+                                  behavior: HitTestBehavior.opaque,
+                                  onPanUpdate: _saving
+                                      ? null
+                                      : (e) => _edit(
+                                          layout.placedAt(
+                                            layout.actionCenter + e.delta,
+                                          ),
+                                        ),
+                                  child: const SizedBox.expand(),
+                                ),
+                              ),
+                            ),
+                            Positioned(
+                              left: 0,
+                              top: 0,
+                              child: _inspector(
+                                !_draft.mirrorControls,
+                                inspectorWidth,
+                                inspectorHeight,
+                                compact,
+                              ),
+                            ),
+                            Positioned(
+                              right: 0,
+                              top: 0,
+                              child: _inspector(
+                                _draft.mirrorControls,
+                                inspectorWidth,
+                                inspectorHeight,
+                                compact,
+                              ),
+                            ),
+                            if (compact)
+                              const Positioned(
+                                top: 48,
+                                left: 0,
+                                right: 0,
+                                child: IgnorePointer(
+                                  child: Center(
+                                    child: Text(
+                                      'Tap to adjust · drag Action',
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        backgroundColor: PaperPalette.paper,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                          ],
+                        );
+                      },
+                    ),
+                  ),
+                  _footer(),
+                ],
               ),
-              _footer(),
-            ],
+            ),
           ),
-        ),
+        ],
       ),
     ),
   );

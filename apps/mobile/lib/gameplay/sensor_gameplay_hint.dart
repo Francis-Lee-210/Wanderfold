@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../presentation/paper_palette.dart';
+import 'scene_readability.dart';
 
 /// The player's only sensor surface. Permission/retry actions reuse the hint;
 /// selecting between overlapping mechanisms does not expose author input tools.
@@ -77,7 +78,7 @@ class SensorGameplayHint extends StatelessWidget {
                         const SizedBox(width: 9),
                         Flexible(
                           child: Text(
-                            text,
+                            conciseGameplayText(text),
                             // Usually one line. Allow accessible text to wrap
                             // instead of hiding the action behind an ellipsis.
                             style: const TextStyle(

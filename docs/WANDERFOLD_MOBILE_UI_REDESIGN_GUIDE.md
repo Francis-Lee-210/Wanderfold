@@ -152,7 +152,7 @@ be refined without hiding a retained capability.
 
 ```text
 Home
-  Play official levels
+  Play Official Levels
     Journey and stage details
     Existing unlocked story replay
   Workshop
@@ -332,7 +332,7 @@ release action when toggle mode is enabled.
 ## 6 The fixed circular action button
 
 Render a translucent circular button with no visible word label. Ordinary Jump
-has a small central dot. In 5-3 replace that dot with a distinct interaction glyph;
+has a clear upward arrow. In 5-3 replace that arrow with a distinct interaction glyph;
 a simple hand/contact symbol is proposed for selection. Do not reuse an upward
 arrow that suggests a jump in the scenic stage.
 
@@ -350,7 +350,7 @@ rowing behavior and its existing hardware fallback.
 
 Use meaningful semantic names such as Jump and Interact even though the visual
 label is absent. Opacity changes affect paint, not hit testing. Keep enough
-contrast in both the dot/icon and circular boundary to find the control over the
+contrast in both the arrow/icon and circular boundary to find the control over the
 snow, cave and night scenes.
 
 ## 7 Full-screen Controls editor
@@ -667,7 +667,7 @@ physical-device comfort still require owner review.
   The outlined native **Wanderfold** title replaces its **o** with a bright-core,
   dark-rimmed cyan guiding-light orb. Accessible text remains the full name.
   Botanical watercolor frames contain native labels/icons and rectangular targets.
-- Four root entries: Play official levels, Workshop, Settings, More. Workshop
+- Four root entries: Play Official Levels, Workshop, Settings, More. Workshop
   retains published stages, QR/PIN/accepted-link playtests and the offline sample;
   More retains help and debug-only tools. Invalid links use a bounded notice and
   shared paper dialog. Its 44-pixel notice area and single-line label cannot shrink
@@ -869,4 +869,11 @@ This amendment supersedes the former ordinary Jump dot and always-visible stick.
 - Expand and simplify the dedicated Controls editor, retaining the static pasture, transaction and bounded dragging. Keep Back inside an outlined button and use a compact instruction near adjustment controls.
 - Capitalize the Home action as **Play Official Levels**.
 
-Validation and rollback commits will be recorded after implementation. No push, PR creation or merge is authorized.
+The implementation and automated verification are delivered in the
+[feedback evidence record](./evidence/2026-10-04-wanderfold-playtest-feedback/README.md).
+The final full Mobile run passed **1038 tests, 3 conditional skips**, and analysis
+reported **No issues found**. Full Node and compiled desktop checks passed.
+Original audio exports, route/hash checks, capture lifecycle and audible-input
+guards passed. Subjective music, real speaker isolation and haptic comfort remain
+owner device acceptance. Native delivery and rollback commits are recorded in
+the same evidence record. No push, PR creation or merge is authorized.

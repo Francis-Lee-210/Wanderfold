@@ -1,5 +1,8 @@
 import 'dart:async';
 
+import '../game_haptics.dart';
+import '../audio/chapter_soundscapes.dart';
+
 import 'package:flutter/foundation.dart';
 
 import '../../levels/scenic_stage.dart';
@@ -13,22 +16,9 @@ import '../easter_eggs/cameo.dart';
 import '../movement/player_input_frame.dart';
 import '../run_completion.dart';
 import '../world/level_checkpoint.dart';
+import '../world/level_simulation.dart';
 import 'scenic_run.dart';
 import 'scenic_transition.dart';
-
-const _ambience = [
-  'forest',
-  'dunes',
-  'sea',
-  'steam',
-  'town',
-  'lake',
-  'fjord',
-  'stars',
-  'city',
-  'tower',
-  'forest',
-];
 
 enum ScenicCover { none, closing, holding, opening }
 
@@ -187,6 +177,7 @@ class ScenicController extends ChangeNotifier {
   final GameAudio audio;
   final Future<bool> Function(LevelCheckpoint?) saveCheckpoint;
   final void Function(RunCompletion) onCompleted;
+  final haptics = GameHaptics();
   PlayerPreferences preferences = const PlayerPreferences();
   GouacheAssets? assets, _pending;
   ScenicCover cover = ScenicCover.none;
@@ -279,7 +270,7 @@ class ScenicController extends ChangeNotifier {
     if (closed || token != _activity) return;
     if (audio case final RegionalGameAudio regional) {
       await _audio(
-        regional.setAmbience('audio/scenic-${_ambience[run.sectionIndex]}.wav'),
+        regional.setAmbience(chapterSoundscapes['5-3/${run.section.zone}']!),
       );
     }
     await _audio(audio.setScene(active: true, music: true));
@@ -291,6 +282,7 @@ class ScenicController extends ChangeNotifier {
   }
 
   Future<void> pause({bool save = true}) async {
+    haptics.cancel();
     ++_activity;
     _performanceActive = false;
     run.setPaused(true);
@@ -333,7 +325,7 @@ class ScenicController extends ChangeNotifier {
           unawaited(
             _audio(
               regional.setAmbience(
-                'audio/scenic-${_ambience[run.sectionIndex]}.wav',
+                chapterSoundscapes['5-3/${run.section.zone}']!,
               ),
             ),
           );
@@ -413,7 +405,20 @@ class ScenicController extends ChangeNotifier {
         ),
       );
     }
-    if (run.saveRevision != save) unawaited(persist());
+    if (run.saveRevision != save) {
+      haptics.enabled = preferences.haptics;
+      haptics.events(const [LevelEvent.checkpoint]);
+      if (audio case final RegionalGameAudio regional) {
+        unawaited(
+          _audio(
+            regional.playAmbientCue(
+              chapterCheckpointSounds['5-3/${run.section.zone}']!,
+            ),
+          ),
+        );
+      }
+      unawaited(persist());
+    }
     if (run.departure) {
       if (run.sectionIndex == 9 &&
           beforeTowerDeparture != null &&
@@ -447,6 +452,10 @@ class ScenicController extends ChangeNotifier {
         storyPending ||
         _orchardSaving) {
       return;
+    }
+    if (run.canInteract) {
+      haptics.enabled = preferences.haptics;
+      haptics.interact();
     }
     run.interact();
     _notify();
@@ -539,6 +548,7 @@ class ScenicController extends ChangeNotifier {
     _performanceActive = false;
     run.setPaused(true);
     closed = true;
+    haptics.cancel();
     ++_generation;
     await _stopRowing();
     try {

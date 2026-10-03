@@ -19,6 +19,7 @@ class _Capture extends CavernCapture {
     bool heading = false,
     bool rotation = false,
     String? ambienceAssetOverride,
+    String? checkpointSound,
   }) {
     configurations.add((microphone, tilt));
     return super.start(

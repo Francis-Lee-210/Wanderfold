@@ -6,7 +6,7 @@ The offline campaign needs neither Node nor a backend. The author reports
 manually checking levels 1-1 through 2-2; other levels need polishing. Current
 campaign numbering skips 2-2, so report the stage title and commit as well.
 
-This package contains the Android and iOS Flutter application. It uses Flutter 3.47.2 / Dart 3.13.2, Flame for presentation, and pure Dart movement/level simulation. **Play official levels** opens the offline journey with eighteen story stages across five chapters, four independent device experiments, guides, completion unlocks and persisted progress. Ordinary maps and bounded Chapter 5 regions use the same editor-exported V2 format; the retired Garden Steps asset remains available for historical compatibility; physical sensor and final whole-product acceptance remain separate. See [campaign operation and modification boundaries](../../docs/SWAYBOUND_CAMPAIGN.md). Home has four contained entries: **Play official levels**, **Workshop**, **Settings** and **More**. Workshop groups published stages, verified playtest entry and the bundled sample; More groups help and debug-only tools. The painted Home uses the 5-1 traveller and restrained motion parallax, with a static reduced-motion fallback. See the [Wanderfold implementation and verification guide](../../docs/WANDERFOLD_MOBILE_UI_REDESIGN_GUIDE.md). Debug builds retain **The first fold**, a bundled V1 integration room. **Built-in workshop sample** opens the fixed offline demo bundled as `assets/levels/workshop-trial.v2.json`. To test a map saved in the Web editor, use **Enter workshop playtest** with its QR code, test code or Swaybound link.
+This package contains the Android and iOS Flutter application. It uses Flutter 3.47.2 / Dart 3.13.2, Flame for presentation, and pure Dart movement/level simulation. **Play Official Levels** opens the offline journey with eighteen story stages across five chapters, four independent device experiments, guides, completion unlocks and persisted progress. Ordinary maps and bounded Chapter 5 regions use the same editor-exported V2 format; the retired Garden Steps asset remains available for historical compatibility; physical sensor and final whole-product acceptance remain separate. See [campaign operation and modification boundaries](../../docs/SWAYBOUND_CAMPAIGN.md). Home has four contained entries: **Play Official Levels**, **Workshop**, **Settings** and **More**. Workshop groups published stages, verified playtest entry and the bundled sample; More groups help and debug-only tools. The painted Home uses the 5-1 traveller and restrained motion parallax, with a static reduced-motion fallback. See the [Wanderfold implementation and verification guide](../../docs/WANDERFOLD_MOBILE_UI_REDESIGN_GUIDE.md). Debug builds retain **The first fold**, a bundled V1 integration room. **Built-in workshop sample** opens the fixed offline demo bundled as `assets/levels/workshop-trial.v2.json`. To test a map saved in the Web editor, use **Enter workshop playtest** with its QR code, test code or Swaybound link.
 
 The [campaign story CG guide](../../docs/SWAYBOUND_STORY_CG_GUIDE.md) defines six
 landscape comic/picture-book sequences, automatic first playback and unlockable
@@ -14,7 +14,7 @@ replay. These stories are now integrated into the normal application with a
 separate recoverable story save; see [accepted implementation and verification](../../docs/evidence/2026-10-03-story-cinematics/README.md).
 The Sky Tower CG returns to the existing playable 5-3 orchard closing before 5-4.
 
-For normal play, choose **Play official levels → 1-1 · Firstlight Quay → Start stage**. **More → Begin · The first fold** is a retained debug fixture. Touch and slide in the left movement half to summon the translucent joystick; press the fixed right-hand circle to jump. Alpine uses up/down sectors for climbing and 5-3 uses a sparkle Interact glyph; tapping and holding jump have different heights. Keyboard A/D or Left/Right moves, Space jumps, R opens restart options and Escape pauses. Pause, losing native window focus and backgrounding clear input; returning from the background requires Continue. In **Settings → Controls**, **Tap to hold** optionally latches a directional drag: repeat that direction or tap neutral to stop; a different direction switches. Jump toggles on repeated taps, while Interact remains momentary. This also exposes enabled accessibility actions. The default remains pointer-held movement and jump.
+For normal play, choose **Play Official Levels → 1-1 · Firstlight Quay → Start stage**. **More → Begin · The first fold** is a retained debug fixture. Touch and slide in the left movement half to summon the translucent joystick; press the fixed right-hand circle to jump. Alpine uses up/down sectors for climbing and 5-3 uses a sparkle Interact glyph; tapping and holding jump have different heights. Keyboard A/D or Left/Right moves, Space jumps, R opens restart options and Escape pauses. Pause, losing native window focus and backgrounding clear input; returning from the background requires Continue. In **Settings → Controls**, **Tap to hold** optionally latches a directional drag: repeat that direction or tap neutral to stop; a different direction switches. Jump toggles on repeated taps, while Interact remains momentary. This also exposes enabled accessibility actions. The default remains pointer-held movement and jump.
 
 **Restart options**, available from the top restart icon or Pause, separates **Return to checkpoint** from **Restart entire level**. Returning restores the most recently reached checkpoint and its saved mechanism state; the option is disabled before the first checkpoint. Starting the entire level again requires choosing the explicitly labelled action and clears this run’s checkpoints and mechanisms. Official stages save the latest checkpoint and its mechanism state on this device. **Save and leave** waits for persistence; **Continue stage** restores it paused, including after app restart. Run time and input provenance continue; recovery adds one attempt and no death. Changes after the checkpoint roll back. Save failures offer retry or an explicit unsaved exit. Full restart and completion clear that stage’s continuation. Old campaign saves retain their records. Workshop and public runs keep their existing exit behaviour. See [official checkpoint continuation and verification](../../docs/evidence/2026-09-27-official-checkpoint-resume/README.md). See [recovery behaviour and checks](../../docs/evidence/2026-09-27-checkpoint-recovery/README.md).
 
@@ -152,7 +152,7 @@ Visible cyan/magenta print offsets are retained. Cropped background panning is r
 character scale. See
 [phone-ratio previews and checks](../../docs/evidence/2026-10-02-campus-background-color-holds/README.md).
 
-Use the normal `lib/main.dart` entry: **Home → Play official levels → Chapters
+Use the normal `lib/main.dart` entry: **Home → Play Official Levels → Chapters
 1–4**. The fourteen campus stages use the same `LevelHud`, `ThumbControls`,
 `LevelMenuPanel`, settings and campaign completion actions as Chapter 5. The
 stage title and Attempt text have no background fill. Completing **4-4 ·
@@ -273,7 +273,7 @@ will be prepared after user confirmation.
 
 ## Campaign comic and picture-book stories
 
-The normal Home → **Play official levels** flow includes six stories: the new
+The normal Home → **Play Official Levels** flow includes six stories: the new
 profile introduction, entry to 5-1, completion of 5-1 and 5-2, departure from Sky
 Tower within 5-3, and completion of 5-4. Sky Tower's story returns to the playable
 orchard before 5-3 can finish. Journey story controls unlock at those boundaries
@@ -363,3 +363,16 @@ in `npm run check:art`. No new application package or lockfile is required.
 `scripts/generate-brand.mjs` owns Web/legacy references and no longer exports
 Mobile icons. Display labels are Wanderfold; original application IDs, the
 `swaybound` link scheme and save roots remain stable.
+
+## Owner playtest feedback, 4 October 2026
+
+The joystick now fades while idle and appears immediately at a fresh eligible
+touch; Jump uses an upward arrow. Controls has larger inline adjustment panels,
+a full painted preview and an outlined Back action. Chapter 5 uses material
+activation/locked cues, scene-matched `Slide!` signs, regional soundscapes and
+checkpoint melodies. Gameplay adds differentiated haptics, compact outlined
+scene names, short hint/dialogue text and centred 1.6-second death notices; full
+traversal instructions remain in Take a breath → Stage guide. Scenic 5-3 keeps
+its Interact-only contract and the original accordion/guitar duet. See
+[implementation, exact checks and phone delivery](../../docs/evidence/2026-10-04-wanderfold-playtest-feedback/README.md)
+and [original audio synthesis/ownership](../../art/audio/chapter5/README.md).

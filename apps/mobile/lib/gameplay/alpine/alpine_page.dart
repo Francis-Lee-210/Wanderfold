@@ -16,6 +16,8 @@ import '../input/player_input_aggregator.dart';
 import '../input/touch_input_adapter.dart';
 import '../input/world_input_frame.dart';
 import '../level_hud.dart';
+import '../scene_readability.dart';
+import '../death_notice.dart';
 import '../level_menu.dart';
 import '../run_completion.dart';
 import '../sensor_gameplay_hint.dart';
@@ -290,7 +292,7 @@ class _AlpinePageState extends State<AlpinePage>
     }
   }
 
-  String get instruction {
+  String get _detailedInstruction {
     final r = controller.run, alpine = r.world.alpine;
     if (r.cinematic) {
       return r.section.zone == 'camp'
@@ -375,6 +377,8 @@ class _AlpinePageState extends State<AlpinePage>
     return KeyEventResult.ignored;
   }
 
+  String get instruction => conciseGameplayText(_detailedInstruction);
+
   @override
   Widget build(BuildContext context) {
     final preferences = PreferencesScope.maybeOf(context);
@@ -431,15 +435,22 @@ class _AlpinePageState extends State<AlpinePage>
                         ),
                       ),
 
+                    Positioned.fill(
+                      child: DeathNotice(
+                        deaths: r.deaths,
+                        active: !r.paused,
+                        color: sceneTextColor(r.section.zone),
+                      ),
+                    ),
                     Positioned(
                       top: 8,
                       left: 12,
                       right: 12,
                       child: LevelHud(
-                        title: '${widget.title} · ${r.section.label}',
+                        title: chapterSceneTitle('5-2', r.section.zone),
                         attempts: r.attempts,
                         paused: r.paused,
-                        textColor: PaperPalette.paper,
+                        textColor: sceneTextColor(r.section.zone),
                         onExit: () => _pause(_Menu.leave),
                         onRestart: () => _pause(_Menu.restart),
                         onTogglePause: controller.busy || r.completed
@@ -672,6 +683,7 @@ class _AlpinePageState extends State<AlpinePage>
                 ),
               ],
               if (menu == _Menu.guide) ...[
+                Text('Here: $_detailedInstruction'),
                 for (var i = 0; i < r.stage.sections.length; i++)
                   LevelGuideStep(
                     number: i + 1,

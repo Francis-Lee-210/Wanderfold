@@ -1,5 +1,8 @@
 import 'dart:async';
 
+import '../game_haptics.dart';
+import '../audio/chapter_soundscapes.dart';
+
 import '../easter_eggs/cameo.dart';
 
 import 'package:flutter/foundation.dart';
@@ -113,6 +116,7 @@ class RoundDoorController extends ChangeNotifier {
 
   final Future<bool> Function(LevelCheckpoint?) saveCheckpoint;
   final void Function(RunCompletion) onCompleted;
+  late final haptics = GameHaptics(onPulse: () => capture.guardSound());
   PlayerPreferences preferences = const PlayerPreferences();
   GouacheAssets? assets;
   bool busy = false, closed = false, saving = false, _notified = false;
@@ -258,6 +262,7 @@ class RoundDoorController extends ChangeNotifier {
       }
       capture.audible = preferences.music;
       capture.volume = .23 * preferences.volume / 100;
+      capture.feedbackEnabled = preferences.soundEffects;
       capture.motionSensitivity = preferences.motionSensitivity;
       await audio.configure(preferences);
       if (closed || generation != _generation) return;
@@ -277,12 +282,8 @@ class RoundDoorController extends ChangeNotifier {
         tilt: ['causeway', 'companions'].contains(run.section.zone),
         rotation: run.section.zone == 'causeway',
         verticalTilt: run.section.zone == 'village',
-        ambienceAssetOverride:
-            ['village', 'threshold'].contains(run.section.zone)
-            ? 'audio/round-door-meadow.wav'
-            : run.section.zone == 'feast'
-            ? 'audio/round-door-feast.wav'
-            : 'audio/round-door-ash.wav',
+        ambienceAssetOverride: chapterSoundscapes['5-4/${run.section.zone}'],
+        checkpointSound: chapterCheckpointSounds['5-4/${run.section.zone}'],
       );
       if (closed || generation != _generation) return;
       _configuration = configuration;
@@ -300,6 +301,7 @@ class RoundDoorController extends ChangeNotifier {
   }
 
   Future<void> pause({bool save = true}) async {
+    haptics.cancel();
     ++_generation;
     busy = false;
     run.setPaused(true);
@@ -338,11 +340,16 @@ class RoundDoorController extends ChangeNotifier {
       _echoSignals(authorInput ?? capture.frame(run.ticks + 1)),
       movementMode: movementMode,
     );
+    haptics.enabled = preferences.haptics;
+    haptics.events(events);
+    if (events.contains(LevelEvent.checkpoint)) {
+      unawaited(capture.checkpointMusic());
+    }
     for (final event in events) {
       final cue = switch (event) {
         LevelEvent.jumped => SoundCue.jump,
         LevelEvent.landed => SoundCue.landing,
-        LevelEvent.checkpoint => SoundCue.checkpoint,
+        LevelEvent.checkpoint => null,
         LevelEvent.died => SoundCue.death,
         LevelEvent.mechanismActivated => SoundCue.mechanismSuccess,
         _ => null,
@@ -447,6 +454,7 @@ class RoundDoorController extends ChangeNotifier {
     if (closed) return;
     await pause(save: save);
     closed = true;
+    haptics.cancel();
     capture.removeListener(_notify);
     await capture.close();
     await audio.dispose();

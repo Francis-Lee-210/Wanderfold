@@ -16,6 +16,8 @@ import '../input/player_input_aggregator.dart';
 import '../input/touch_input_adapter.dart';
 import '../input/world_input_frame.dart';
 import '../level_hud.dart';
+import '../scene_readability.dart';
+import '../death_notice.dart';
 import '../level_menu.dart';
 import '../run_completion.dart';
 import '../sensor_gameplay_hint.dart';
@@ -269,7 +271,7 @@ class _RoundDoorPageState extends State<RoundDoorPage>
     }
   }
 
-  String get instruction {
+  String get _detailedInstruction {
     if (c.preparingSound) return c.capture.soundPreparationHint!;
     if (c.run.cinematic) return RoundDoorScene.caption(c.run);
     if (c.run.glide.active) {
@@ -311,6 +313,8 @@ class _RoundDoorPageState extends State<RoundDoorPage>
     }
     return c.run.section.hint;
   }
+
+  String get instruction => conciseGameplayText(_detailedInstruction);
 
   @override
   Widget build(BuildContext context) {
@@ -365,18 +369,22 @@ class _RoundDoorPageState extends State<RoundDoorPage>
                         ),
                       ),
 
+                    Positioned.fill(
+                      child: DeathNotice(
+                        deaths: r.deaths,
+                        active: !r.paused,
+                        color: sceneTextColor(r.section.zone),
+                      ),
+                    ),
                     Positioned(
                       top: 8,
                       left: 12,
                       right: 12,
                       child: LevelHud(
-                        title: '${widget.title} · ${r.section.label}',
+                        title: chapterSceneTitle('5-4', r.section.zone),
                         attempts: r.attempts,
                         paused: r.paused,
-                        textColor:
-                            ['village', 'threshold'].contains(r.section.zone)
-                            ? PaperPalette.ink
-                            : PaperPalette.paper,
+                        textColor: sceneTextColor(r.section.zone),
                         onExit: () => _pause(_Menu.leave),
                         onRestart: () => _pause(_Menu.restart),
                         onTogglePause: c.busy || r.completed
@@ -605,6 +613,7 @@ class _RoundDoorPageState extends State<RoundDoorPage>
                 ),
               ],
               if (menu == _Menu.guide) ...[
+                Text('Here: $_detailedInstruction'),
                 for (var i = 0; i < r.stage.sections.length; i++)
                   LevelGuideStep(
                     number: i + 1,

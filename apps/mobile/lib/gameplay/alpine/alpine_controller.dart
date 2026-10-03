@@ -1,4 +1,8 @@
 import 'dart:async';
+
+import '../game_haptics.dart';
+import '../audio/chapter_soundscapes.dart';
+
 import 'dart:ui' show Rect;
 
 import 'package:flutter/foundation.dart';
@@ -44,6 +48,7 @@ class AlpineController extends ChangeNotifier {
   String? _assetZone;
   Future<void>? _artLoad;
   bool get artReady => assets != null && _assetZone == run.section.zone;
+  late final haptics = GameHaptics(onPulse: () => capture.guardSound());
   PlayerPreferences preferences = const PlayerPreferences();
   bool busy = false, closed = false, saving = false;
   String? error, saveError, resumeNotice;
@@ -137,16 +142,14 @@ class AlpineController extends ChangeNotifier {
         ? preferences.music
         : preferences.soundEffects;
     capture.volume = .25 * preferences.volume / 100;
+    capture.feedbackEnabled = preferences.soundEffects;
     capture.motionSensitivity = preferences.motionSensitivity;
     await capture.start(
       microphone: microphone,
       tilt: tilt,
       rotation: rotation,
-      ambienceAssetOverride: run.section.scenic
-          ? 'audio/alpine-refuge.wav'
-          : run.section.zone == 'foothills'
-          ? 'audio/alpine-rain.wav'
-          : 'audio/alpine-wind.wav',
+      ambienceAssetOverride: chapterSoundscapes['5-2/${run.section.zone}'],
+      checkpointSound: chapterCheckpointSounds['5-2/${run.section.zone}'],
     );
     if (closed || generation != _generation) return;
     busy = false;
@@ -157,6 +160,7 @@ class AlpineController extends ChangeNotifier {
   }
 
   Future<void> pause({bool save = true}) async {
+    haptics.cancel();
     ++_generation;
     busy = false;
     run.setPaused(true);
@@ -188,6 +192,11 @@ class AlpineController extends ChangeNotifier {
       climbIntent: climbIntent,
       movementMode: movementMode,
     );
+    haptics.enabled = preferences.haptics;
+    haptics.events(events);
+    if (events.contains(LevelEvent.checkpoint)) {
+      unawaited(capture.checkpointMusic());
+    }
     if (saveRevision != run.saveRevision) unawaited(persist());
     if (run.completed) {
       onCompleted(run.completion);
@@ -264,6 +273,7 @@ class AlpineController extends ChangeNotifier {
     if (closed) return;
     await pause(save: save);
     closed = true;
+    haptics.cancel();
     capture.removeListener(_notify);
     await capture.close();
     assets?.dispose();

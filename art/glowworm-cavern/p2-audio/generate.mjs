@@ -25,7 +25,7 @@ for (let channel = 0; channel < 2; channel++) {
       const t = i / rate;
       // No beat or harmony: steady rushing water with slow depth changes.
       const swell = 1 + .05 * Math.sin(2 * Math.PI * t / seconds) + .025 * Math.sin(6 * Math.PI * t / seconds);
-      out[i] = (low * .9 + mid * .48 + (air - mid) * .08) * swell;
+      out[i] = (low * .24 + mid * .08 + (air - mid) * .01) * swell;
     }
   }
 }
@@ -38,7 +38,7 @@ for (let k = 0; k < drops.length; k++) {
       const envelope = (1 - Math.exp(-t / .008)) * Math.exp(-t / (.046 + delay * .05));
       const frequency = 1150 + k * 83;
       const phase = 2 * Math.PI * (frequency * t - 130 * t * t);
-      const plip = .09 * gain * envelope * (Math.sin(phase) + .18 * Math.sin(phase * 1.7));
+      const plip = .065 * gain * envelope * (Math.sin(phase) + .18 * Math.sin(phase * 1.7));
       const index = (Math.floor((drops[k] + delay) * rate) + j) % frames;
       left[index] += plip * (k % 2 ? .65 : 1);
       right[index] += plip * (k % 2 ? 1 : .65);
@@ -47,7 +47,7 @@ for (let k = 0; k < drops.length; k++) {
 }
 let peak = 0;
 for (let i = 0; i < frames; i++) peak = Math.max(peak, Math.abs(left[i]), Math.abs(right[i]));
-const gain = .13 / peak;
+const gain = .055 / peak;
 const bytes = Buffer.alloc(44 + frames * 4);
 bytes.write('RIFF', 0); bytes.writeUInt32LE(bytes.length - 8, 4); bytes.write('WAVEfmt ', 8);
 bytes.writeUInt32LE(16, 16); bytes.writeUInt16LE(1, 20); bytes.writeUInt16LE(2, 22);
@@ -78,8 +78,8 @@ if (seam > step || riseDb > 6) throw new Error('Loop seam or transient budget ex
 const sha = data => createHash('sha256').update(data).digest('hex');
 const round = v => Number(v.toFixed(6));
 const manifest = JSON.stringify({
-  id: 'glowworm-cave-water-p2-v1', authorship: 'Original procedural synthesis by Codex for this project; no external samples',
-  date: '2026-09-28', file: 'apps/mobile/assets/audio/glowworm-cave-water.wav',
+  id: 'glowworm-cave-water-quiet-v2', authorship: 'Original procedural synthesis by Codex for this project; no external samples',
+  date: '2026-10-04', file: 'apps/mobile/assets/audio/glowworm-cave-water.wav',
   sourceSha256: sha(await readFile(fileURLToPath(import.meta.url))), sha256: sha(bytes),
   sampleRate: rate, channels: 2, pcmBits: 16, seconds, bytes: bytes.length,
   peakDbFS: round(20 * Math.log10(actualPeak)), rmsDbFS: round(20 * Math.log10(rms)),

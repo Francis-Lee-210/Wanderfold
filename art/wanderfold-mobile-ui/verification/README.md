@@ -48,3 +48,13 @@ Signed iOS Profile and Android Debug builds passed. Android package metadata
 shows Wanderfold with the original application ID. No configured Android AVD
 was available, so no Android launch/touch result is claimed. Real launcher masks,
 motion response, upgrade preservation and Profile performance remain pending.
+
+## 4 October owner feedback captures
+
+`controls-844-feedback.png` shows the larger inline Joystick/Action inspectors,
+full painted backdrop, compact footer and outlined Back. The `controls-568-1x`
+and `controls-568-2x` captures were regenerated for the updated compact editor.
+Jump now shows an arrow and the gameplay stick fades when idle; the editor keeps
+its preview stick visible. These captures use production widgets and in-memory
+preferences, and are separate from the final physical iPhone installation.
+See [feedback validation and native delivery](../../../docs/evidence/2026-10-04-wanderfold-playtest-feedback/README.md).

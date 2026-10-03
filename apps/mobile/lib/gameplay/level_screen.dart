@@ -20,6 +20,9 @@ import 'input/world_input_frame.dart';
 import '../sensors/sensor_signal.dart';
 import 'sensor_gameplay_hint.dart';
 import 'level_hud.dart';
+import 'game_haptics.dart';
+import 'scene_readability.dart';
+import 'death_notice.dart';
 import 'microphone_gameplay_status.dart';
 import 'level_menu.dart';
 import 'thumb_controls.dart';
@@ -176,6 +179,7 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
   final _touch = TouchInputAdapter();
   late final LevelGame _game;
   late final GameAudio _audio;
+  final _haptics = GameHaptics();
   late final GameplaySensorInput _sensorInput;
   (String, ChannelSource)? _sensorBinding;
   String? _selectedMechanismId;
@@ -232,6 +236,10 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
   }
 
   void _syncAudio() {
+    _haptics.enabled = _preferences.haptics;
+    if (_game.simulation.paused || !_foreground || !_routeCurrent) {
+      _haptics.cancel();
+    }
     final sceneActive =
         !_disposing &&
         _foreground &&
@@ -696,6 +704,8 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
         _game.simulation.paused) {
       return;
     }
+    _haptics.enabled = _preferences.haptics;
+    _haptics.events(events);
     final success = events.contains(LevelEvent.mechanismActivated);
     if (_game.simulation.phase != LevelPhase.playing ||
         events.contains(LevelEvent.respawned)) {
@@ -723,15 +733,6 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
       };
       if (cue != null) _audioTask(_audio.play(cue));
     }
-    if (!_preferences.haptics) return;
-    final feedback = events.contains(LevelEvent.completed)
-        ? HapticFeedback.heavyImpact()
-        : events.contains(LevelEvent.died)
-        ? HapticFeedback.mediumImpact()
-        : events.contains(LevelEvent.checkpoint)
-        ? HapticFeedback.lightImpact()
-        : null;
-    if (feedback != null) unawaited(feedback.catchError((Object _) {}));
   }
 
   bool _crossingReady(MechanismView view) =>
@@ -1003,6 +1004,7 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
   @override
   void dispose() {
     _disposing = true;
+    _haptics.cancel();
     _checkpointNoticeTimer?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     _preferencesController?.removeListener(_preferencesChanged);
@@ -1155,6 +1157,9 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
                           right: 12,
                           child: LevelHud(
                             title: widget.title,
+                            textColor: sceneTextColor(
+                              widget.campusAppearance?.backdrop ?? 'courtyard',
+                            ),
                             attempts: simulation.attempts,
                             paused: simulation.paused,
                             onExit: widget.exitEnabled ? _exit : null,
@@ -1187,17 +1192,15 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
                               ),
                             ),
                           ),
-                        if (simulation.phase == LevelPhase.respawning)
-                          const Center(
-                            child: Text(
-                              'Another fold. Try again.',
-                              style: TextStyle(
-                                color: PaperPalette.ink,
-                                fontSize: 22,
-                                fontWeight: FontWeight.w700,
-                              ),
+                        Positioned.fill(
+                          child: DeathNotice(
+                            deaths: simulation.deaths,
+                            active: !simulation.paused,
+                            color: sceneTextColor(
+                              widget.campusAppearance?.backdrop ?? 'courtyard',
                             ),
                           ),
+                        ),
                         if (_menu != null ||
                             simulation.paused ||
                             simulation.phase == LevelPhase.completed)

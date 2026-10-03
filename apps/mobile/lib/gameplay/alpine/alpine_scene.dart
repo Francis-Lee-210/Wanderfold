@@ -14,6 +14,7 @@ import '../world/level_simulation.dart';
 import '../flame/paper_mechanisms.dart';
 import '../flame/paper_decorations.dart';
 import '../glowworm/gouache_prism_bridge.dart';
+import '../chapter_mechanism_cues.dart';
 import 'alpine_mechanics.dart';
 import 'alpine_landscape.dart';
 import 'alpine_landscape_cache.dart';
@@ -303,18 +304,6 @@ class AlpineScene extends CustomPainter {
           },
           label: (value, at) => _label(c, value, at),
         );
-        final activation = e.activation;
-        if (activation != null) {
-          c.drawRect(
-            Rect.fromLTWH(
-              activation.x * 32.0,
-              (activation.y + activation.height) * 32.0 - 3,
-              activation.width * 32.0,
-              3,
-            ),
-            Paint()..color = const Color(0xffe4c58c),
-          );
-        }
       case ComponentKind.crumblingLedge:
         final fraction = world.cavern?.crackFraction(e) ?? 0;
         if (fraction < 1) {
@@ -378,6 +367,18 @@ class AlpineScene extends CustomPainter {
       default:
         break;
     }
+    paintChapterMechanismCue(
+      c,
+      state,
+      material: e.kind == ComponentKind.prismBridge
+          ? ChapterCueMaterial.light
+          : rainy
+          ? ChapterCueMaterial.timber
+          : ChapterCueMaterial.snow,
+      nearby: world.nearbyStations.contains(e.id),
+      time: time,
+      reducedMotion: reducedMotion,
+    );
   }
 
   void _hazards(Canvas c, Rect view) {

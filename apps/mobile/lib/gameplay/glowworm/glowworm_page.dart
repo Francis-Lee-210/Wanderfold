@@ -20,6 +20,8 @@ import '../run_completion.dart';
 import '../thumb_controls.dart';
 import '../level_menu.dart';
 import '../level_hud.dart';
+import '../scene_readability.dart';
+import '../death_notice.dart';
 import '../sensor_gameplay_hint.dart';
 import '../../presentation/paper_palette.dart';
 import '../world/level_checkpoint.dart';
@@ -323,7 +325,7 @@ class _GlowwormPageState extends State<GlowwormPage>
     if (mounted) setState(() => menu = _CaveMenu.pause);
   }
 
-  String get _instruction {
+  String get _detailedInstruction {
     final r = controller.run;
     if (r.inMeeting) {
       return 'Stay a while, or walk right to return to the cavern.';
@@ -366,6 +368,8 @@ class _GlowwormPageState extends State<GlowwormPage>
         ? 'Climb toward the cave. Jump over gaps.'
         : 'Make a short sound to light the way.';
   }
+
+  String get _instruction => conciseGameplayText(_detailedInstruction);
 
   @override
   Widget build(BuildContext context) {
@@ -461,17 +465,22 @@ class _GlowwormPageState extends State<GlowwormPage>
                         ),
                       ),
 
+                    Positioned.fill(
+                      child: DeathNotice(
+                        deaths: r.deaths,
+                        active: !r.paused,
+                        color: sceneTextColor(r.section.zone),
+                      ),
+                    ),
                     Positioned(
                       top: 8,
                       left: 12,
                       right: 12,
                       child: LevelHud(
-                        title: widget.stage.title,
+                        title: chapterSceneTitle('5-1', r.section.zone),
                         attempts: r.attempts,
                         paused: r.paused,
-                        textColor: r.section.zone == 'pasture'
-                            ? PaperPalette.ink
-                            : PaperPalette.paper,
+                        textColor: sceneTextColor(r.section.zone),
                         onExit: () => _showMenu(_CaveMenu.leave),
                         onRestart: () => _showMenu(_CaveMenu.restart),
                         onTogglePause: r.completed || controller.reconfiguring
@@ -696,6 +705,7 @@ class _GlowwormPageState extends State<GlowwormPage>
                   widget.stage.title,
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
+                Text('Here: $_detailedInstruction'),
                 for (var i = 0; i < widget.stage.sections.length; i++)
                   LevelGuideStep(
                     number: i + 1,

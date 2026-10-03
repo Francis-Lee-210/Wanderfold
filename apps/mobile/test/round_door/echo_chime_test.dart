@@ -14,7 +14,7 @@ import 'package:journalocracy_mobile/preferences/player_preferences.dart';
 import '../gameplay/audio/game_audio_test.dart' show PlayerProbe;
 import '../sensors/sensor_session_test.dart' show FakeDevice;
 import '../support/echo_chime.dart' show EchoChimeProbe;
-import '../support/game_audio.dart' show AudioProbe;
+import '../support/game_audio.dart' show AudioProbe, CaptureCueProbe;
 import 'route_test.dart' show loadStage, drive, zoneIndex;
 
 class ChimePlayer extends PlayerProbe {
@@ -119,6 +119,7 @@ void main() {
             RoundDoorController(
                 stage: stage,
                 capture: CavernCapture(
+                  feedbackFactory: CaptureCueProbe.new,
                   device: device,
                   clockUs: () => device.time,
                   playbackWhenListening: false,

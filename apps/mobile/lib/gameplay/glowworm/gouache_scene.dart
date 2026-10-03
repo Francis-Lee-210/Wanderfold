@@ -14,6 +14,7 @@ import '../../levels/level_document_v2.dart';
 import '../world/level_simulation.dart';
 import '../world/mechanism_simulation.dart';
 import 'gouache_prism_bridge.dart';
+import '../chapter_mechanism_cues.dart';
 import 'cavern_mechanics.dart';
 import 'gouache_assets.dart';
 import 'gouache_dissolve.dart';
@@ -350,7 +351,7 @@ class GouacheScene extends CustomPainter {
         sprite('bridge', Rect.fromLTWH(0, -4, length, 24));
         canvas.restore();
         sprite('catch', Rect.fromLTWH(b.right - 8, b.top - 4, 24, 24));
-        _shore(e);
+
       case ComponentKind.compassBridge:
         sprite('ring', b);
         for (final item in [
@@ -371,7 +372,7 @@ class GouacheScene extends CustomPainter {
         );
         canvas.restore();
         sprite('catch', Rect.fromLTWH(b.center.dx - 14, b.bottom - 6, 28, 25));
-        _shore(e);
+
       case ComponentKind.prismBridge:
         paintGouachePrismBridge(
           canvas,
@@ -379,7 +380,7 @@ class GouacheScene extends CustomPainter {
           sprite: (id, rect) => sprite(id, rect),
           label: (value, at) => text(value, at, size: 11),
         );
-        _shore(e);
+
       case ComponentKind.spikeUp:
         // A pointed limestone fang: silhouette and lethal bounds share the tile.
         canvas.save();
@@ -389,32 +390,21 @@ class GouacheScene extends CustomPainter {
         canvas.restore();
       case ComponentKind.slideZone:
         final level = world.mechanisms!.level;
-        for (var i = 0; i < 3; i++) {
-          final gx = e.x + 1 + i * 2;
-          var gy = e.y;
-          while (gy < level.height &&
-              level.terrain[gy * level.width + gx] == TerrainKind.empty) {
-            gy++;
-          }
-          if (gy == level.height) continue;
+        final gx = e.x;
+        var gy = e.y;
+        while (gy < level.height &&
+            level.terrain[gy * level.width + gx] == TerrainKind.empty) {
+          gy++;
+        }
+        if (gy < level.height) {
           final x = gx * 32.0;
-          var y = gy * 32.0 - 4;
+          var y = gy * 32.0;
           for (final slope in cavern!.of(ComponentKind.slope)) {
             if (x >= slope.x * 32 && x <= (slope.x + slope.width) * 32) {
-              y = cavern.slopeY(slope, x) - 4;
+              y = cavern.slopeY(slope, x);
             }
           }
-          final arrow = Path()
-            ..moveTo(x - 5, y - 3)
-            ..lineTo(x + 4, y)
-            ..lineTo(x - 5, y + 3);
-          canvas.drawPath(
-            arrow,
-            Paint()
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = 1.4
-              ..color = const Color(0xffe4c58c),
-          );
+          paintChapterSlideSign(canvas, Offset(x - 18, y), cave: !pasture);
         }
       case ComponentKind.glowThread:
         final attachedToArch = cavern!
@@ -498,18 +488,18 @@ class GouacheScene extends CustomPainter {
       default:
         break;
     }
-  }
-
-  void _shore(LevelEntity e) {
-    final a = e.activation;
-    if (a == null) return;
-    final rect = Rect.fromLTWH(
-      a.x * 32.0,
-      (a.y + a.height) * 32.0 - 3,
-      a.width * 32.0,
-      3,
+    paintChapterMechanismCue(
+      canvas,
+      v,
+      material: e.kind == ComponentKind.prismBridge
+          ? ChapterCueMaterial.light
+          : pasture
+          ? ChapterCueMaterial.timber
+          : ChapterCueMaterial.limestone,
+      nearby: world.nearbyStations.contains(e.id),
+      time: time,
+      reducedMotion: reducedMotion,
     );
-    canvas.drawRect(rect, paintFill..color = const Color(0xffe4c58c));
   }
 
   String get heroPose {

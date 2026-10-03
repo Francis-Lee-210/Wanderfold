@@ -1,5 +1,13 @@
 # P2 cave-water audition / 洞穴水声试听
 
+The 4 October 2026 device-feedback revision keeps the six droplets and 32-second
+loop, reduces the broadband stream, and gives the drops more relative space.
+The current `glowworm-cave-water-quiet-v2` export has a -25.19 dBFS peak,
+-38.44 dBFS RMS and a 2.12 dB maximum 50 ms rise over the median. Earlier iPhone
+acceptance below describes the previous export; the quieter revision still
+requires an owner listening check. Other Chapter 5 regions now use their own
+[soundscape routes](../../audio/chapter5/README.md).
+
 The 2026-09-28 user direction is to replace cave music with water and dripping.
 This first audition contains a quiet continuous water bed and six soft droplets
 with short echoes in a 32-second stereo loop, with no melody or percussion.
@@ -28,13 +36,13 @@ From the repository root / 从项目根目录：
 The existing Flutter `assets/audio/` declaration includes the export automatically;
 no new package, toolchain, native project or lockfile is required. The manifest
 records hashes, PCM format, duration, peak/RMS, loop boundary and 50 ms dynamics.
-The maximum 50 ms RMS rise above the loop median is about 1.88 dB in the asset.
+The maximum 50 ms RMS rise above the loop median is about 2.12 dB in the asset.
 That figure is **not** a microphone false-trigger measurement: speaker response,
 room acoustics, system voice processing and calibration still affect live input.
 
 现有 Flutter 资源目录自动包含新导出文件，无需新依赖或锁文件变更。清单保存哈希、
 格式、时长、峰值/RMS、循环边界和 50ms 动态；素材自身最大 50ms RMS 增幅相对中位数
-约 1.88dB。这不是麦克风误触发测试，扬声器、房间、系统语音处理及校准仍影响真机输入。
+约 2.12dB。这不是麦克风误触发测试，扬声器、房间、系统语音处理及校准仍影响真机输入。
 
 Listen at a comfortable device volume, with `Water ON`. Compare quiet listening
 and ordinary short player sounds, including while tilting. Do not use silence

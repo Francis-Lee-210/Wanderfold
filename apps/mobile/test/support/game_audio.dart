@@ -1,5 +1,8 @@
 import 'dart:async';
 
+import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter_test/flutter_test.dart';
+
 import 'package:journalocracy_mobile/gameplay/audio/game_audio.dart';
 import 'package:journalocracy_mobile/preferences/player_preferences.dart';
 
@@ -38,6 +41,49 @@ class AudioProbe implements GameAudio {
   @override
   Future<void> dispose() async {
     active = music = false;
+    disposed = true;
+  }
+}
+
+/// Explicit native-player substitute for the preloaded capture-safe melody.
+class CaptureCueProbe extends Fake implements AudioPlayer {
+  String? asset;
+  AudioContext? context;
+  @override
+  double volume = 0;
+  int resumes = 0, stops = 0;
+  bool disposed = false;
+  @override
+  Future<void> setSource(Source source) async {
+    asset = (source as AssetSource).path;
+  }
+
+  @override
+  Future<void> setAudioContext(AudioContext value) async {
+    context = value;
+  }
+
+  @override
+  Future<void> setReleaseMode(ReleaseMode mode) async {}
+  @override
+  Future<void> setVolume(double value) async {
+    volume = value;
+  }
+
+  @override
+  Future<void> seek(Duration position) async {}
+  @override
+  Future<void> resume() async {
+    resumes++;
+  }
+
+  @override
+  Future<void> stop() async {
+    stops++;
+  }
+
+  @override
+  Future<void> dispose() async {
     disposed = true;
   }
 }

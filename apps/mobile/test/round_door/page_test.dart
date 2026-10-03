@@ -14,7 +14,7 @@ import 'package:journalocracy_mobile/gameplay/thumb_controls.dart';
 import 'package:journalocracy_mobile/presentation/paper_theme.dart';
 
 import '../sensors/sensor_session_test.dart' show FakeDevice;
-import '../support/game_audio.dart' show AudioProbe;
+import '../support/game_audio.dart' show AudioProbe, CaptureCueProbe;
 import '../support/sensor_capture.dart'
     show captureSensorGame, loadSensorCaptureFonts, sensorCaptureBuilder;
 import 'route_test.dart' show loadStage, zoneIndex, drive, sound;
@@ -30,7 +30,11 @@ void main() {
     final stage = (await tester.runAsync(loadStage))!;
     final c = RoundDoorController(
       stage: stage,
-      capture: CavernCapture(author: true, device: FakeDevice()),
+      capture: CavernCapture(
+        feedbackFactory: CaptureCueProbe.new,
+        author: true,
+        device: FakeDevice(),
+      ),
       audio: AudioProbe(),
       saveCheckpoint: (_) async => true,
       onCompleted: (_) {},
@@ -74,7 +78,11 @@ void main() {
       final c =
           RoundDoorController(
               stage: stage,
-              capture: CavernCapture(author: true, device: FakeDevice()),
+              capture: CavernCapture(
+                feedbackFactory: CaptureCueProbe.new,
+                author: true,
+                device: FakeDevice(),
+              ),
               audio: audio,
               saveCheckpoint: (_) async => saveSucceeds,
               onCompleted: (_) {},
@@ -153,7 +161,11 @@ void main() {
       final stage = (await tester.runAsync(loadStage))!, audio = AudioProbe();
       final c = RoundDoorController(
         stage: stage,
-        capture: CavernCapture(author: true, device: FakeDevice()),
+        capture: CavernCapture(
+          feedbackFactory: CaptureCueProbe.new,
+          author: true,
+          device: FakeDevice(),
+        ),
         audio: audio,
         saveCheckpoint: (_) async => true,
         onCompleted: (_) {},

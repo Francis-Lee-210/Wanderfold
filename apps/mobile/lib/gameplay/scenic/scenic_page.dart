@@ -15,6 +15,7 @@ import '../input/touch_input_adapter.dart';
 import '../movement/player_input_frame.dart';
 import '../run_completion.dart';
 import '../level_hud.dart';
+import '../scene_readability.dart';
 import '../level_menu.dart';
 import '../thumb_controls.dart';
 import '../sensor_gameplay_hint.dart';
@@ -316,19 +317,10 @@ class _ScenicPageState extends State<ScenicPage>
                       left: 12,
                       right: 12,
                       child: LevelHud(
-                        title: '${widget.title} · ${r.section.label}',
+                        title: chapterSceneTitle('5-3', r.section.zone),
                         attempts: r.attempts,
                         paused: r.paused,
-                        textColor:
-                            const [
-                              'forest',
-                              'milford',
-                              'tekapo',
-                              'street',
-                              'tower',
-                            ].contains(r.section.zone)
-                            ? PaperPalette.paper
-                            : PaperPalette.ink,
+                        textColor: sceneTextColor(r.section.zone),
                         onExit: actionBusy ? null : () => _pause(_Menu.leave),
                         onRestart: actionBusy
                             ? null

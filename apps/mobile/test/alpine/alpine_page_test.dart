@@ -1,3 +1,4 @@
+import '../support/game_audio.dart' show CaptureCueProbe;
 import '../support/touch_controls.dart';
 
 import 'dart:io';
@@ -29,7 +30,11 @@ void main() {
       final stage = (await tester.runAsync(loadStage))!;
       final c = AlpineController(
         stage: stage,
-        capture: CavernCapture(author: true, device: FakeDevice()),
+        capture: CavernCapture(
+          feedbackFactory: CaptureCueProbe.new,
+          author: true,
+          device: FakeDevice(),
+        ),
         saveCheckpoint: (_) async => true,
         onCompleted: (_) {},
       );

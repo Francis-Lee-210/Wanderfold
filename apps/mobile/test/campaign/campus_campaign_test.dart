@@ -191,7 +191,7 @@ void main() {
             tester.widget<FilledButton>(continueButton).onPressed,
             isNotNull,
           );
-          expectClearHud(tester, library.byId('glowworm-cavern').title);
+          expectClearHud(tester, '5-1 · Sheep Trail');
           expect(find.byType(LevelMenuPanel), findsOneWidget);
           await captureSensorGame(tester, 'campus-next-chapter-five');
           break;

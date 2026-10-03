@@ -1,3 +1,5 @@
+import '../support/game_audio.dart' show CaptureCueProbe;
+
 import 'dart:math' as math;
 
 import 'package:journalocracy_mobile/sensors/sensor_signal.dart';
@@ -20,8 +22,11 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   test('raw phone twist locks the flat prism without restarting the cave microphone', () async {
     final d = FakeDevice();
-    final capture = CavernCapture(device: d, clockUs: () => d.time)
-      ..audible = false;
+    final capture = CavernCapture(
+      feedbackFactory: CaptureCueProbe.new,
+      device: d,
+      clockUs: () => d.time,
+    )..audible = false;
     addTearDown(capture.close);
     await capture.start(
       microphone: true,

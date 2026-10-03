@@ -13,6 +13,70 @@ import 'preferences_test.dart' show MemoryPreferencesStorage;
 import '../support/visual_capture.dart';
 
 void main() {
+  testWidgets(
+    'landscape editor uses inline inspectors and an outlined Back across its full frame',
+    (tester) async {
+      tester.view.physicalSize = const Size(844, 390);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final controller = PreferencesController(
+        storage: () async => MemoryPreferencesStorage(),
+      );
+      addTearDown(controller.dispose);
+      await controller.load();
+      final boundary = GlobalKey();
+      if (captureWanderfold) await loadCaptureFonts(tester);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: paperTheme(),
+          home: MediaQuery(
+            data: const MediaQueryData(
+              size: Size(844, 390),
+              padding: EdgeInsets.fromLTRB(44, 0, 44, 20),
+            ),
+            child: RepaintBoundary(
+              key: boundary,
+              child: ControlsPage(controller: controller),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(Slider), findsNWidgets(4));
+      expect(find.widgetWithText(OutlinedButton, 'Back'), findsOneWidget);
+      expect(find.byKey(const ValueKey('joystick-adjustments')), findsNothing);
+      final action = tester.getCenter(
+        find.byKey(const ValueKey('action-position')),
+      );
+      for (final slider in find.byType(Slider).evaluate()) {
+        expect(
+          tester.getRect(find.byWidget(slider.widget)).contains(action),
+          isFalse,
+        );
+      }
+      expect(tester.takeException(), isNull);
+      if (captureWanderfold) {
+        for (
+          var i = 0;
+          i < 50 &&
+              find
+                  .byWidgetPredicate(
+                    (w) =>
+                        w is CustomPaint && w.painter is PasturePreviewPainter,
+                  )
+                  .evaluate()
+                  .isEmpty;
+          i++
+        ) {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 100)),
+          );
+          await tester.pump();
+        }
+        await captureWidget(tester, boundary, 'controls-844-feedback');
+      }
+    },
+  );
   test('the complete action target is clamped in either half without rewriting saved placement', () {
     for (final mirrored in [false, true]) {
       const size = Size(480, 204);
