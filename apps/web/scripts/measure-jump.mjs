@@ -8,7 +8,7 @@ import vm from 'node:vm'
 const root = new URL('../../../', import.meta.url)
 const runtime = await readFile(new URL('apps/web/public/desktop-playtest/runtime.js', root), 'utf8')
 vm.runInThisContext(runtime)
-const map = JSON.parse(await readFile(new URL('apps/mobile/assets/levels/workshop-trial.v2.json', root), 'utf8'))
+const map = JSON.parse(await readFile(new URL('docs/evidence/2026-09-08-editor/authored-map.v2.json', root), 'utf8'))
 map.dimensions = { width: 128, height: 18, tileSize: 32 }
 map.terrain = Array.from({ length: 128 * 18 }, (_, index) => index >= 17 * 128 ? 'solid' : 'empty')
 map.decorations = { back: Array(128 * 18).fill('none'), front: Array(128 * 18).fill('none') }

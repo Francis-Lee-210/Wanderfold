@@ -377,23 +377,6 @@ class SwayboundHome extends StatelessWidget {
                             icon: const Icon(Icons.tune),
                             label: const Text('Settings'),
                           ),
-                          TextButton.icon(
-                            onPressed: () => Navigator.of(context).push(
-                              MaterialPageRoute<void>(
-                                builder: (_) =>
-                                    const BundledLevelPage(workshop: true),
-                              ),
-                            ),
-                            icon: const Icon(Icons.grid_view),
-                            label: const Text('Built-in workshop sample'),
-                          ),
-                          const Text(
-                            'Included offline demo.',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: PaperPalette.ink,
-                            ),
-                          ),
                           const SizedBox(height: 8),
                           TextButton.icon(
                             onPressed: () => Navigator.of(context).push(

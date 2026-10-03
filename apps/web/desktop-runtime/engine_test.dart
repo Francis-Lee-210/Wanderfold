@@ -934,8 +934,8 @@ void main() {
 
   test('every bundled V2 map and retained experiment fixture matches Mobile with identical movement and neutral aboard input for 480 ticks', () {
     check(
-      levels.length == 16,
-      'Expected fourteen tutorials, Garden Steps compatibility and the workshop sample',
+      levels.length == 15,
+      'Expected fourteen tutorials and Garden Steps compatibility',
     );
     check(
       experiments.length == 4,

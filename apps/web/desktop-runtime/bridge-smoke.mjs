@@ -16,7 +16,8 @@ const levels = new URL('../../mobile/assets/levels/', import.meta.url)
 const names = readdirSync(levels).filter(name => name.endsWith('.v2.json'))
 const experiments = new URL('../../mobile/test/fixtures/device_experiments/', import.meta.url)
 const fixtures = readdirSync(experiments).filter(name => name.endsWith('.v2.json'))
-assert.equal(names.length, 16, 'Retain fourteen tutorials, Garden Steps compatibility and the workshop sample')
+assert.equal(names.length, 15, 'Retain fourteen tutorials and Garden Steps compatibility')
+assert.ok(!names.includes('workshop-trial.v2.json'), 'Do not bundle the retired workshop sample')
 assert.equal(fixtures.length, 4, 'Retain all four reusable experiment fixtures outside the bundle')
 for (const file of [...names.map(name => new URL(name, levels)), ...fixtures.map(name => new URL(name, experiments))]) {
   const name = file.pathname.split('/').at(-1)
@@ -35,7 +36,7 @@ for (const file of [...names.map(name => new URL(name, levels)), ...fixtures.map
   assert.match(call({ type: 'step' }).error, /closed/)
 }
 
-const source = JSON.parse(readFileSync(new URL('workshop-trial.v2.json', levels), 'utf8'))
+const source = JSON.parse(readFileSync(new URL('../../../docs/evidence/2026-09-08-editor/authored-map.v2.json', import.meta.url), 'utf8'))
 source.terrain = source.terrain.map((_, index) => index >= 17 * 32 ? 'solid' : 'empty')
 source.entities = source.entities.filter(entity => ['playerSpawn', 'goal'].includes(entity.kind))
 source.channels = []

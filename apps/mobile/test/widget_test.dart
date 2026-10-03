@@ -19,6 +19,12 @@ void main() {
     expect(find.text('A WORLD IN YOUR HANDS'), findsOneWidget);
     expect(find.text('Swaybound'), findsOneWidget);
     expect(find.text('Begin · The first fold'), findsOneWidget);
+    expect(find.text('Play official levels'), findsOneWidget);
+    expect(find.text('Published stages'), findsOneWidget);
+    expect(find.text('Settings'), findsOneWidget);
+    expect(find.text('Enter workshop playtest'), findsOneWidget);
+    expect(find.text('Built-in workshop sample'), findsNothing);
+    expect(find.text('Included offline demo.'), findsNothing);
     expect(find.text('Flutter Demo Home Page'), findsNothing);
     final workshopHelp = find.text(
       'Scan a QR code or enter a test code from the Web editor.',
