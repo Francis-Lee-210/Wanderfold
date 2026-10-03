@@ -1,0 +1,306 @@
+{
+  "suite": "editor-materials-playhere",
+  "startedAt": "2026-10-01T08:55:50.633Z",
+  "status": "passed",
+  "boundary": {
+    "transport": "Fictional verified owner; intercepted requests and in-memory revision records. No real account, database, external API, email, publication, or physical sensor.",
+    "hooks": "Canvas transforms/drawImage and compiled Dart bridge calls are observed without changing arguments, outputs, state, clock or physics.",
+    "runtime": "Production compiled Dart plus real browser keyboard; no fabricated runtime state.",
+    "screenshots": "Only fictional fixture maps/account details."
+  },
+  "runtimeSha256": "019d8e1a274566350f70367e5413e231e605b7bd3a794bd10b9efac26732667f",
+  "uiLabels": {
+    "save": "Save draft",
+    "duplicate": "Duplicate level"
+  },
+  "sourceSha256": {
+    "apps/web/src/editor/view/paper-renderer.ts": "b455fdf866c8800691c1dd8808434869efa83e07ba91212f0af4fca20799bd28",
+    "apps/web/src/art/paper-authoring-marks.ts": "42c50268ed202bb69aa4db520102f80c1650b54ae91ccf91e7618ad22166583f",
+    "apps/web/src/desktop-playtest/renderer.ts": "613917a90be2714f868c73bd2fc6fc9a6dc6f68c0b41dd4fcbcacdf804ba7049",
+    "apps/web/src/desktop-playtest/alpine-fallback.ts": "4967661c5259ba189ae1cd5a378b1e6bfbe39eb2027b25c1b66090077202b5ed"
+  },
+  "results": [
+    {
+      "browser": "chromium",
+      "scenario": "paper-theatre-v1-selected-and-playhere",
+      "status": "passed",
+      "timingsMs": {
+        "open": 852
+      },
+      "selectedKinds": [
+        "rockfall",
+        "blizzard",
+        "climbWall",
+        "piton",
+        "fallZone"
+      ],
+      "runtime": {
+        "starts": [
+          {
+            "dimensions": {
+              "width": 32,
+              "height": 18,
+              "tileSize": 32
+            },
+            "entityCount": 7
+          }
+        ],
+        "last": {
+          "phase": "playing",
+          "paused": false,
+          "player": {
+            "x": 80,
+            "y": 498,
+            "velocityX": 0,
+            "velocityY": 0,
+            "grounded": true
+          },
+          "tick": 8,
+          "deaths": 0,
+          "attempts": 1,
+          "mechanismCount": 7
+        }
+      },
+      "scope": "Selected all five in actual Workshop, then rendered them together in Play here with production compiled Dart state. This confirms no same missing-sign crash; it does not verify gameplay of these mechanisms.",
+      "servedRuntimeHashes": [
+        "019d8e1a274566350f70367e5413e231e605b7bd3a794bd10b9efac26732667f"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "scenario": "pixel-ruins-v1-selected-and-playhere",
+      "status": "passed",
+      "timingsMs": {
+        "open": 563.9
+      },
+      "selectedKinds": [
+        "rockfall",
+        "blizzard",
+        "climbWall",
+        "piton",
+        "fallZone"
+      ],
+      "runtime": {
+        "starts": [
+          {
+            "dimensions": {
+              "width": 32,
+              "height": 18,
+              "tileSize": 32
+            },
+            "entityCount": 7
+          }
+        ],
+        "last": {
+          "phase": "playing",
+          "paused": false,
+          "player": {
+            "x": 80,
+            "y": 498,
+            "velocityX": 0,
+            "velocityY": 0,
+            "grounded": true
+          },
+          "tick": 7,
+          "deaths": 0,
+          "attempts": 1,
+          "mechanismCount": 7
+        }
+      },
+      "scope": "Selected all five in actual Workshop, then rendered them together in Play here with production compiled Dart state. This confirms no same missing-sign crash; it does not verify gameplay of these mechanisms.",
+      "servedRuntimeHashes": [
+        "019d8e1a274566350f70367e5413e231e605b7bd3a794bd10b9efac26732667f"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "scenario": "glowworm-gouache-v1-selected-and-playhere",
+      "status": "passed",
+      "timingsMs": {
+        "open": 545.2
+      },
+      "selectedKinds": [
+        "rockfall",
+        "blizzard",
+        "climbWall",
+        "piton",
+        "fallZone"
+      ],
+      "runtime": {
+        "starts": [
+          {
+            "dimensions": {
+              "width": 32,
+              "height": 18,
+              "tileSize": 32
+            },
+            "entityCount": 7
+          }
+        ],
+        "last": {
+          "phase": "playing",
+          "paused": false,
+          "player": {
+            "x": 80,
+            "y": 498,
+            "velocityX": 0,
+            "velocityY": 0,
+            "grounded": true
+          },
+          "tick": 9,
+          "deaths": 0,
+          "attempts": 1,
+          "mechanismCount": 7
+        }
+      },
+      "scope": "Selected all five in actual Workshop, then rendered them together in Play here with production compiled Dart state. This confirms no same missing-sign crash; it does not verify gameplay of these mechanisms.",
+      "servedRuntimeHashes": [
+        "019d8e1a274566350f70367e5413e231e605b7bd3a794bd10b9efac26732667f"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "scenario": "paper-theatre-v1-selected-and-playhere",
+      "status": "passed",
+      "timingsMs": {
+        "open": 709.1
+      },
+      "selectedKinds": [
+        "rockfall",
+        "blizzard",
+        "climbWall",
+        "piton",
+        "fallZone"
+      ],
+      "runtime": {
+        "starts": [
+          {
+            "dimensions": {
+              "width": 32,
+              "height": 18,
+              "tileSize": 32
+            },
+            "entityCount": 7
+          }
+        ],
+        "last": {
+          "phase": "playing",
+          "paused": false,
+          "player": {
+            "x": 80,
+            "y": 498,
+            "velocityX": 0,
+            "velocityY": 0,
+            "grounded": true
+          },
+          "tick": 6,
+          "deaths": 0,
+          "attempts": 1,
+          "mechanismCount": 7
+        }
+      },
+      "scope": "Selected all five in actual Workshop, then rendered them together in Play here with production compiled Dart state. This confirms no same missing-sign crash; it does not verify gameplay of these mechanisms.",
+      "servedRuntimeHashes": [
+        "019d8e1a274566350f70367e5413e231e605b7bd3a794bd10b9efac26732667f"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "scenario": "pixel-ruins-v1-selected-and-playhere",
+      "status": "passed",
+      "timingsMs": {
+        "open": 564.3
+      },
+      "selectedKinds": [
+        "rockfall",
+        "blizzard",
+        "climbWall",
+        "piton",
+        "fallZone"
+      ],
+      "runtime": {
+        "starts": [
+          {
+            "dimensions": {
+              "width": 32,
+              "height": 18,
+              "tileSize": 32
+            },
+            "entityCount": 7
+          }
+        ],
+        "last": {
+          "phase": "playing",
+          "paused": false,
+          "player": {
+            "x": 80,
+            "y": 498,
+            "velocityX": 0,
+            "velocityY": 0,
+            "grounded": true
+          },
+          "tick": 8,
+          "deaths": 0,
+          "attempts": 1,
+          "mechanismCount": 7
+        }
+      },
+      "scope": "Selected all five in actual Workshop, then rendered them together in Play here with production compiled Dart state. This confirms no same missing-sign crash; it does not verify gameplay of these mechanisms.",
+      "servedRuntimeHashes": [
+        "019d8e1a274566350f70367e5413e231e605b7bd3a794bd10b9efac26732667f"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "scenario": "glowworm-gouache-v1-selected-and-playhere",
+      "status": "passed",
+      "timingsMs": {
+        "open": 552.9
+      },
+      "selectedKinds": [
+        "rockfall",
+        "blizzard",
+        "climbWall",
+        "piton",
+        "fallZone"
+      ],
+      "runtime": {
+        "starts": [
+          {
+            "dimensions": {
+              "width": 32,
+              "height": 18,
+              "tileSize": 32
+            },
+            "entityCount": 7
+          }
+        ],
+        "last": {
+          "phase": "playing",
+          "paused": false,
+          "player": {
+            "x": 80,
+            "y": 498,
+            "velocityX": 0,
+            "velocityY": 0,
+            "grounded": true
+          },
+          "tick": 8,
+          "deaths": 0,
+          "attempts": 1,
+          "mechanismCount": 7
+        }
+      },
+      "scope": "Selected all five in actual Workshop, then rendered them together in Play here with production compiled Dart state. This confirms no same missing-sign crash; it does not verify gameplay of these mechanisms.",
+      "servedRuntimeHashes": [
+        "019d8e1a274566350f70367e5413e231e605b7bd3a794bd10b9efac26732667f"
+      ]
+    }
+  ],
+  "requestedBrowsers": [
+    "chromium",
+    "webkit"
+  ],
+  "completeBrowserMatrix": true,
+  "finishedAt": "2026-10-01T08:56:01.466Z"
+}

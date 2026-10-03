@@ -196,7 +196,7 @@ void main() {
         );
         final replay = RunReplay.parse(
           File(
-            'assets/replays/${id == 'prism-crossing' ? 'prism-crossing-folding-shore' : id}.json',
+            'assets/replays/${id == 'prism-crossing' ? 'prism-crossing-folding-cleanup' : id}.json',
           ).readAsStringSync(),
           level: level,
         );

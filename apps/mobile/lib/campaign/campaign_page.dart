@@ -40,7 +40,6 @@ class _CampaignPageState extends State<CampaignPage> {
   int? _chapter;
   String? _selectedId;
   String? _lastSuggestion;
-  bool? _labs;
 
   @override
   void initState() {
@@ -59,7 +58,6 @@ class _CampaignPageState extends State<CampaignPage> {
     setState(() {
       _opening = true;
       _chapter = level.chapter;
-      _labs = level.laboratory;
       _selectedId = level.id;
     });
     try {
@@ -68,15 +66,10 @@ class _CampaignPageState extends State<CampaignPage> {
       if (mounted) {
         setState(() {
           _opening = false;
-          // Return to the next story step after play. Independent experiments
-          // keep their own selection; choosing a card never writes progress.
-          if (!level.laboratory) {
-            // Next replaces this route, so its future can end before the
-            // subsequent run. Keep following progress instead of pinning an ID.
-            _chapter = null;
-            _labs = null;
-            _selectedId = null;
-          }
+          // Next replaces this route, so its future can end before the
+          // subsequent run. Keep following progress instead of pinning an ID.
+          _chapter = null;
+          _selectedId = null;
           _alignSelection = true;
         });
       }
@@ -189,7 +182,6 @@ class _CampaignPageState extends State<CampaignPage> {
         setState(() {
           _chapter = null;
           _selectedId = null;
-          _labs = null;
           _alignSelection = true;
         });
       }
@@ -293,10 +285,7 @@ class _CampaignPageState extends State<CampaignPage> {
   Widget _journey(CampaignLibrary library) {
     final controller = widget.controller;
     final next = controller.progress.suggested(library);
-    if (_chapter == null &&
-        _labs == null &&
-        _selectedId == null &&
-        _lastSuggestion != next.id) {
+    if (_chapter == null && _selectedId == null && _lastSuggestion != next.id) {
       _lastSuggestion = next.id;
       _alignSelection = true;
     }
@@ -304,10 +293,7 @@ class _CampaignPageState extends State<CampaignPage> {
         .where((chapter) => library.story.any((e) => e.chapter == chapter.key))
         .toList();
     final chapter = _chapter ?? next.chapter;
-    final labs = _labs ?? next.laboratory;
-    final rows = library.levels
-        .where((e) => e.laboratory == labs && (labs || e.chapter == chapter))
-        .toList();
+    final rows = library.levels.where((e) => e.chapter == chapter).toList();
     final selected = rows.firstWhere(
       (e) => e.id == _selectedId,
       orElse: () =>
@@ -318,7 +304,7 @@ class _CampaignPageState extends State<CampaignPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _chapters(library, chapters, chapter, labs),
+          _chapters(library, chapters, chapter),
           const SizedBox(height: 8),
           Expanded(
             child: LayoutBuilder(
@@ -344,7 +330,7 @@ class _CampaignPageState extends State<CampaignPage> {
                   controller: _stagesScroll,
                   thumbVisibility: true,
                   child: GridView.builder(
-                    key: ValueKey('campaign-stages-$labs-$chapter'),
+                    key: ValueKey('campaign-stages-$chapter'),
                     controller: _stagesScroll,
                     padding: const EdgeInsets.only(right: 6, bottom: 4),
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -376,7 +362,7 @@ class _CampaignPageState extends State<CampaignPage> {
             ),
           ),
           if (controller.error != null) _saveWarning(),
-          if (!labs) StoryReplayStrip(controller: controller, chapter: chapter),
+          StoryReplayStrip(controller: controller, chapter: chapter),
           _launch(selected),
         ],
       ),
@@ -387,7 +373,6 @@ class _CampaignPageState extends State<CampaignPage> {
     CampaignLibrary library,
     List<MapEntry<int, String>> chapters,
     int selected,
-    bool labs,
   ) => Container(
     padding: const EdgeInsets.only(left: 12, right: 4),
     decoration: BoxDecoration(
@@ -400,9 +385,7 @@ class _CampaignPageState extends State<CampaignPage> {
       children: [
         Expanded(
           child: Text(
-            labs
-                ? 'Device experiments'
-                : '$selected · ${library.chapters[selected]}',
+            '$selected · ${library.chapters[selected]}',
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
@@ -417,22 +400,10 @@ class _CampaignPageState extends State<CampaignPage> {
         for (final chapter in chapters)
           _chapterButton(
             tooltip: '${chapter.key} · ${chapter.value}',
-            selected: !labs && selected == chapter.key,
+            selected: selected == chapter.key,
             child: Text('${chapter.key}'),
             onPressed: () => setState(() {
-              _labs = false;
               _chapter = chapter.key;
-              _selectedId = null;
-              _alignSelection = true;
-            }),
-          ),
-        if (library.levels.any((e) => e.laboratory))
-          _chapterButton(
-            tooltip: 'Device experiments',
-            selected: labs,
-            child: const Icon(Icons.science_outlined, size: 22),
-            onPressed: () => setState(() {
-              _labs = true;
               _selectedId = null;
               _alignSelection = true;
             }),
@@ -647,37 +618,35 @@ Future<void> openOfficialLevel(
 }) async {
   if (!controller.canPlay(level)) return;
   GouacheAssets? preparedEntrance;
-  if (!level.laboratory) {
-    await controller.stories.initialize();
-    if (!context.mounted || !controller.canPlay(level)) return;
-    final pending = controller.stories.progress.pending;
-    if (pending != null && ![storyIds[1], storyIds[4]].contains(pending.id)) {
-      final index = storyIds.indexOf(pending.id);
-      if (!await presentStory(context, controller.stories, index)) return;
-      await controller.stories.handedOff(pending.id);
-      if (!context.mounted) return;
-    }
-    if (level.id == 'glowworm-cavern') {
-      final queued = await controller.stories.queue(1);
-      if (!context.mounted) return;
-      if (queued) {
-        // Prepare the actual stage artwork while its input/timeline do not yet
-        // exist. The stage adopts these same images after the painted last shot.
-        try {
-          preparedEntrance = await GouacheAssets.load(chapterCues: true);
-        } catch (_) {
-          // The normal stage loader retains its visible error/retry behaviour.
-        }
-        if (!context.mounted ||
-            !await presentStory(context, controller.stories, 1)) {
-          preparedEntrance?.dispose();
-          return;
-        }
+  await controller.stories.initialize();
+  if (!context.mounted || !controller.canPlay(level)) return;
+  final pending = controller.stories.progress.pending;
+  if (pending != null && ![storyIds[1], storyIds[4]].contains(pending.id)) {
+    final index = storyIds.indexOf(pending.id);
+    if (!await presentStory(context, controller.stories, index)) return;
+    await controller.stories.handedOff(pending.id);
+    if (!context.mounted) return;
+  }
+  if (level.id == 'glowworm-cavern') {
+    final queued = await controller.stories.queue(1);
+    if (!context.mounted) return;
+    if (queued) {
+      // Prepare the actual stage artwork while its input/timeline do not yet
+      // exist. The stage adopts these same images after the painted last shot.
+      try {
+        preparedEntrance = await GouacheAssets.load(chapterCues: true);
+      } catch (_) {
+        // The normal stage loader retains its visible error/retry behaviour.
       }
-      if (!context.mounted) {
+      if (!context.mounted ||
+          !await presentStory(context, controller.stories, 1)) {
         preparedEntrance?.dispose();
         return;
       }
+    }
+    if (!context.mounted) {
+      preparedEntrance?.dispose();
+      return;
     }
   }
   final checkpoint = controller.resumeFor(level);

@@ -1,0 +1,146 @@
+{
+  "checkedAt": "2026-10-03T12:06:34.102Z",
+  "runtimeSha256": "019e217dc9b2f5eb8e4863b163ba9cab213d216f4e6fe32379770f2341befdb1",
+  "sourceSha256": {
+    "apps/web/desktop-runtime/engine.dart": "acf6ccc84405d9eb7a04d611e6d6622b2879eb3b9c0c6be838494a3ace514414",
+    "apps/mobile/lib/gameplay/world/mechanism_simulation.dart": "a243ad37c53c8e2a559c67a0926ea7b2ca6341501a4689a6ddb0f69ca8ca036f",
+    "apps/web/src/desktop-playtest/SensorControls.tsx": "2e7b10983a12309545dd7cb7ae7fb8f864b233b21fce56b4c87e9df7aa0355cb",
+    "apps/web/src/desktop-playtest/sensor-feedback.ts": "3164e265f0a9a640e61d739864d7cf24f3e97f63b4e9d89ea63b126670c340de",
+    "apps/web/src/desktop-playtest/desktop-playtest.css": "2077d0ca9b5477d5cc32e053c55520166010172af77a7e27622d96d964d3a3bc",
+    "apps/web/src/editor/core/editor-model.ts": "c9f70c6d8d2c1bb6ba5c2c37195bd993ab2abf75f7f6a35ebf608ca46016f017",
+    "packages/contracts/src/level-v2.ts": "5d7cdcc4e450fa9902cc659c3f3da15e250b9103a235bfbd020b1434314921b9"
+  },
+  "transport": "isolated account fixture",
+  "runtime": "real Dart compilation",
+  "browsers": [
+    {
+      "browser": "chromium",
+      "source": "tiltX",
+      "axis": "horizontal",
+      "passed": true,
+      "commands": 57,
+      "checks": [
+        "direction and neutral",
+        "same-source exclusion",
+        "movement and airborne continuity",
+        "explicit target switch",
+        "pause cleanup",
+        "window blur cleanup",
+        "pause card visible above footer"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "source": "tiltY",
+      "axis": "vertical",
+      "passed": true,
+      "commands": 53,
+      "checks": [
+        "direction and neutral",
+        "same-source exclusion",
+        "movement and airborne continuity",
+        "explicit target switch",
+        "pause cleanup",
+        "window blur cleanup",
+        "pause card visible above footer"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "source": "audioLevel",
+      "axis": "horizontal",
+      "passed": true,
+      "commands": 45,
+      "checks": [
+        "direction and neutral",
+        "same-source exclusion",
+        "movement and airborne continuity",
+        "explicit target switch",
+        "pause cleanup",
+        "window blur cleanup",
+        "pause card visible above footer"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "source": "audioLevel",
+      "axis": "vertical",
+      "passed": true,
+      "commands": 38,
+      "checks": [
+        "direction and neutral",
+        "same-source exclusion",
+        "movement and airborne continuity",
+        "explicit target switch",
+        "pause cleanup",
+        "window blur cleanup",
+        "pause card visible above footer"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "source": "tiltX",
+      "axis": "horizontal",
+      "passed": true,
+      "commands": 60,
+      "checks": [
+        "direction and neutral",
+        "same-source exclusion",
+        "movement and airborne continuity",
+        "explicit target switch",
+        "pause cleanup",
+        "window blur cleanup",
+        "pause card visible above footer"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "source": "tiltY",
+      "axis": "vertical",
+      "passed": true,
+      "commands": 53,
+      "checks": [
+        "direction and neutral",
+        "same-source exclusion",
+        "movement and airborne continuity",
+        "explicit target switch",
+        "pause cleanup",
+        "window blur cleanup",
+        "pause card visible above footer"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "source": "audioLevel",
+      "axis": "horizontal",
+      "passed": true,
+      "commands": 46,
+      "checks": [
+        "direction and neutral",
+        "same-source exclusion",
+        "movement and airborne continuity",
+        "explicit target switch",
+        "pause cleanup",
+        "window blur cleanup",
+        "pause card visible above footer"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "source": "audioLevel",
+      "axis": "vertical",
+      "passed": true,
+      "commands": 41,
+      "checks": [
+        "direction and neutral",
+        "same-source exclusion",
+        "movement and airborne continuity",
+        "explicit target switch",
+        "pause cleanup",
+        "window blur cleanup",
+        "pause card visible above footer"
+      ]
+    }
+  ],
+  "passed": true
+}

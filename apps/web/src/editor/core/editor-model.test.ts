@@ -1,11 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { COMPONENTS, canonicalJson, createLevelV2, validateLevelV2 } from '@journalocracy/contracts'
+import { COMPONENTS, canonicalJson, createLevelV2, validateLevelV2, markedShoreBounds } from '@journalocracy/contracts'
 import { EditorModel } from './editor-model'
 import { analyzeResize } from './resize-analysis'
 import { blankSheet } from '../view/browser-draft'
 import { gridLine, gridRectangle } from './grid'
 
+function placeLegacy(editor: EditorModel, kind: 'ferryPlatform' | 'tiltElevator', point: {x: number; y: number}) {
+  const id = editor.place(kind, point), document = editor.getSnapshot().document
+  editor.replace({ ...document, entities: document.entities.map(item => item.id === id ? { ...item, definitionVersion: 1, activation: { x: point.x, y: point.y - Math.min(2, point.y), width: item.width, height: Math.min(2, point.y) } } : item) })
+  return id
+}
 function model() { let next = 0; return new EditorModel(createLevelV2(), () => `test-${++next}`) }
 
 describe('transactional grid editing', () => {
@@ -68,7 +73,7 @@ describe('component and signal commands', () => {
   it('returns placement failures as readable text without adding a transaction', () => {
     const editor = new EditorModel(blankSheet())
     const before = editor.getSnapshot()
-    expect(editor.previewPlacement('ferryPlatform', { x: 1, y: 0 })).toMatchObject({ valid: false, reason: expect.stringMatching(/row above/i) })
+    expect(editor.previewPlacement('ferryPlatform', { x: 31, y: 0 })).toMatchObject({ valid: false, reason: expect.stringMatching(/track cell/i) })
     expect(editor.previewPlacement('checkpoint', { x: -1, y: 5 })).toMatchObject({ valid: false, reason: expect.stringMatching(/inside this map/i) })
     expect(editor.getSnapshot()).toBe(before)
   })
@@ -129,6 +134,7 @@ describe('component and signal commands', () => {
     const legacy = { id: 'legacy-spike', kind: 'spikeUp' as const, definitionVersion: 1 as const,
       x: 4, y: 6, width: 1, height: 1, rotation: 0 as const, parameters: {}, binding: null, activation: null, track: [] }
     const editor = new EditorModel({ ...document, entities: [...document.entities, legacy] }, () => 'new-spike')
+    editor.paint([{ x: 5, y: 7 }, { x: 6, y: 7 }], { layer: 'terrain', value: 'solid' })
     const id = editor.place('spikeUp', { x: 6, y: 6 })
     expect(editor.getSnapshot().document.entities.find(entity => entity.id === id)?.definitionVersion).toBe(2)
     editor.move(['legacy-spike'], 1, 0)
@@ -163,7 +169,7 @@ describe('component and signal commands', () => {
     editor.move([first], 1, -1)
     const moved = editor.getSnapshot().document.entities.find(entity => entity.id === first)!
     expect(moved.x).toBe(previous.x + 1)
-    expect(moved.activation!.y).toBe(previous.activation!.y - 1)
+    expect(markedShoreBounds(moved)!.y).toBe(markedShoreBounds(previous)!.y - 1)
     expect(moved.track[1].x).toBe(previous.track[1].x + 1)
     editor.undo(); expect(editor.getSnapshot().document.entities.find(entity => entity.id === first)).toEqual(previous)
     expect(() => editor.move([first], -20, 0)).toThrow()
@@ -171,7 +177,7 @@ describe('component and signal commands', () => {
 
   it.each(['ferryPlatform', 'tiltElevator'] as const)('saves %s boarding areas with moved starts and edited tracks', kind => {
     const editor = model()
-    const id = editor.place(kind, { x: 8, y: 9 })
+    const id = placeLegacy(editor, kind, { x: 8, y: 9 })
     const initial = editor.getSnapshot().document.entities.find(entity => entity.id === id)!
     expect(initial.activation).toEqual({ x: 8, y: 7, width: 3, height: 2 })
     expect(editor.getSnapshot().document.channels[0].source).toBe(kind === 'ferryPlatform' ? 'tiltX' : 'tiltY')
@@ -200,15 +206,15 @@ describe('component and signal commands', () => {
     const before = editor.getSnapshot()
     expect(() => editor.editEntity(id, { track: [{ x: 5, y: 8 }, { x: 10, y: 8 }, { x: 8, y: 8 }] })).toThrow(/one direction/)
     expect(editor.getSnapshot()).toBe(before)
-    expect(() => editor.place('tiltElevator', { x: 19, y: 0 })).toThrow(/row above/)
-    const top = editor.place('tiltElevator', { x: 19, y: 1 })
+    const top = editor.place('tiltElevator', { x: 19, y: 0 })
     const elevator = editor.getSnapshot().document.entities.find(entity => entity.id === top)!
-    expect(elevator.activation).toEqual({ x: 19, y: 0, width: 3, height: 1 })
-    expect(elevator.track.every(point => point.y >= 1)).toBe(true)
+    expect(elevator.activation).toBeNull()
+    expect(markedShoreBounds(elevator)).toEqual({ x: 19, y: -4, width: 3, height: 5 })
+    expect(elevator.track.every(point => point.y >= 0)).toBe(true)
   })
 
   it('retains a custom travelling area and explicit same-transaction replacement', () => {
-    const editor = model(); const id = editor.place('ferryPlatform', { x: 6, y: 9 })
+    const editor = model(); const id = placeLegacy(editor, 'ferryPlatform', { x: 6, y: 9 })
     editor.editEntity(id, { activation: { x: 5, y: 6, width: 5, height: 3 } })
     editor.editEntity(id, { width: 4 })
     expect(editor.getSnapshot().document.entities.find(entity => entity.id === id)?.activation).toEqual({ x: 5, y: 6, width: 5, height: 3 })
@@ -299,7 +305,7 @@ describe('history, regional clipboard and resize', () => {
     const track = editor.place('railPlatform', { x: 8, y: 8 })
     const shore = editor.place('quietCrystal', { x: 8, y: 11 })
     editor.editEntity(shore, { activation: { x: 18, y: 9, width: 3, height: 2 } })
-    const ferry = editor.place('ferryPlatform', { x: 6, y: 5 })
+    const ferry = placeLegacy(editor, 'ferryPlatform', { x: 6, y: 5 })
     editor.editEntity(ferry, { activation: { x: 6, y: 3, width: 5, height: 2 } })
     const before = editor.getSnapshot()
     const analysis = analyzeResize(before.document, 16, 12)
@@ -483,6 +489,93 @@ describe('round-door reusable themes and explicit flame authoring', () => {
       editor.undo(); expect(editor.getSnapshot().document).toEqual(before)
     }
     const pack = JSON.parse(readFileSync('public/art/round-door/manifest.json', 'utf8'))
-    expect(Object.keys(pack.files).sort()).toEqual(['basalt-crumble-v2', 'flame-frames-v1', 'hero-cloak-v1', 'hero-motion-v2', 'mordor-distance-v1', 'terrain-props-v1', 'volcanic-props-v2'])
+    expect(Object.keys(pack.files).sort()).toEqual(['basalt-crumble-v2', 'flame-frames-v1', 'hero-bare-v1', 'hero-cloak-v1', 'hero-motion-v2', 'meadow-village-day-v2', 'mordor-distance-v1', 'orchard-fittings-v1', 'rescue-gate-v1', 'terrain-props-v1', 'village-props-v2', 'volcanic-props-v2', 'volcanic-spikes-v1'])
+    for (const sprite of ['village-day', 'hero-bare-idle', 'volcanic-spikes', 'gate-frame', 'gate-leaf', 'float-deck', 'checkpoint-lamp', 'trail-exit']) expect(pack.sprites[sprite]).toBeDefined()
+    for (const sprite of ['front-bare', 'wizard-idle', 'beast-run-0']) expect(pack.sprites[sprite]).toBeUndefined()
+  })
+})
+
+
+describe('Folded wind version 2 authoring', () => {
+  it('previews and places a full-field wind at the map edge without a separate Shore', () => {
+    const editor = new EditorModel(blankSheet())
+    const before = editor.getSnapshot(), preview = editor.previewPlacement('windField', { x: 28, y: 0 })
+    expect(preview).toMatchObject({ valid: true, entity: { definitionVersion: 2, activation: null, x: 28, y: 0 } })
+    expect(editor.getSnapshot()).toBe(before)
+    const id = editor.place('windField', { x: 28, y: 0 }), entity = editor.getSnapshot().document.entities.find(item => item.id === id)!
+    expect(markedShoreBounds(entity)).toEqual({ x: 28, y: 0, width: 4, height: 3 })
+    expect(editor.getSnapshot().document.channels.find(channel => channel.id === entity.binding)?.source).toBe('tiltX')
+    expect(() => editor.placeMarkedShore(id, { x: 2, y: 2 })).toThrow(/Marked shore/)
+    expect(editor.getSnapshot().revision).toBe(1)
+    editor.undo(); expect(editor.getSnapshot().document).toEqual(before.document)
+  })
+
+  it('changes direction and tilt binding in exactly one reversible transaction', () => {
+    const editor = model(), id = editor.place('windField', { x: 8, y: 5 })
+    const before = editor.getSnapshot(), saved = canonicalJson(before.document)
+    editor.parameters(id, { axis: 'vertical' })
+    const after = editor.getSnapshot(), wind = after.document.entities.find(item => item.id === id)!
+    expect(after.revision).toBe(before.revision + 1)
+    expect(wind.parameters.axis).toBe('vertical')
+    expect(after.document.channels.find(channel => channel.id === wind.binding)?.source).toBe('tiltY')
+    expect(after.document.channels.map(channel => channel.source)).toEqual(['tiltY'])
+    expect(validateLevelV2(after.document)).toEqual([])
+    editor.undo(); expect(canonicalJson(editor.getSnapshot().document)).toBe(saved)
+    editor.redo(); expect(editor.getSnapshot().document).toEqual(after.document)
+  })
+
+  it('keeps sustained sound bound when its direction changes', () => {
+    const editor = model(), id = editor.place('windField', { x: 8, y: 5 })
+    editor.bind(id, 'audioLevel')
+    const before = editor.getSnapshot().document, binding = before.entities.find(item => item.id === id)!.binding
+    editor.parameters(id, { axis: 'vertical' })
+    expect(editor.getSnapshot().document.entities.find(item => item.id === id)?.binding).toBe(binding)
+    expect(editor.getSnapshot().document.channels).toEqual(before.channels)
+    editor.undo(); expect(editor.getSnapshot().document).toEqual(before)
+  })
+
+  it('upgrades only one legacy wind while preserving identity, field geometry, force and links', () => {
+    const editor = model(), first = editor.place('windField', { x: 8, y: 5 }), second = editor.place('windField', { x: 15, y: 5 })
+    const source = editor.place('echoBellows', { x: 22, y: 5 })
+    editor.connect({ from: source, output: 'active', to: first, input: 'enabled' })
+    const placed = editor.getSnapshot().document
+    const legacy = { ...placed, channels: placed.channels.map(channel => channel.source === 'tiltX' ? { ...channel, source: 'tiltY' as const } : channel), entities: placed.entities.map(item => item.kind === 'windField' ? { ...item, definitionVersion: 1 as const, activation: { x: 2, y: 11, width: 3, height: 2 }, parameters: { ...item.parameters, force: 720 } } : item) }
+    editor.replace(legacy)
+    const before = editor.getSnapshot(), original = before.document.entities.find(item => item.id === first)!
+    editor.upgradeMovingMechanisms(); expect(editor.getSnapshot()).toBe(before)
+    editor.upgradeWindControls(first)
+    const after = editor.getSnapshot(), upgraded = after.document.entities.find(item => item.id === first)!
+    expect(after.revision).toBe(before.revision + 1)
+    expect(upgraded).toEqual({ ...original, definitionVersion: 2, activation: null, binding: expect.any(String) })
+    expect(after.document.channels.find(channel => channel.id === upgraded.binding)?.source).toBe('tiltX')
+    expect(after.document.entities.find(item => item.id === second)).toEqual(before.document.entities.find(item => item.id === second))
+    expect(after.document.links).toEqual(before.document.links)
+    expect(legacy.entities.find(item => item.id === first)?.definitionVersion).toBe(1)
+    editor.undo(); expect(editor.getSnapshot().document).toEqual(before.document)
+    editor.redo(); expect(editor.getSnapshot().document).toEqual(after.document)
+  })
+
+  it.each(['horizontal', 'vertical'] as const)('preserves an audio binding during a legacy %s wind upgrade', axis => {
+    const editor = model(), id = editor.place('windField', { x: 8, y: 5 })
+    editor.bind(id, 'audioLevel'); editor.parameters(id, { axis })
+    const original = editor.getSnapshot().document
+    editor.replace({ ...original, entities: original.entities.map(item => item.id === id ? { ...item, definitionVersion: 1, activation: { x: 2, y: 10, width: 3, height: 2 } } : item) })
+    const before = editor.getSnapshot().document
+    editor.upgradeWindControls(id)
+    expect(editor.getSnapshot().document.channels).toEqual(before.channels)
+    expect(editor.getSnapshot().document.entities.find(item => item.id === id)?.binding).toBe(before.entities.find(item => item.id === id)?.binding)
+    editor.undo(); expect(editor.getSnapshot().document).toEqual(before)
+  })
+
+  it('keeps the full field derived after geometry edits, copy and map-boundary translation', () => {
+    const editor = model(), id = editor.place('windField', { x: 8, y: 5 })
+    editor.editEntity(id, { x: 9, y: 6, width: 6, height: 5 })
+    const copy = editor.paste(editor.copyEntities([id]), { x: 20, y: 4 })[0]
+    editor.resize({ originX: -2, originY: -1, width: 36, height: 20 })
+    const wind = editor.getSnapshot().document.entities.find(item => item.id === copy)!
+    expect(wind).toMatchObject({ x: 22, y: 5, width: 6, height: 5, definitionVersion: 2, activation: null })
+    expect(markedShoreBounds(wind)).toEqual({ x: 22, y: 5, width: 6, height: 5 })
+    expect(validateLevelV2(editor.getSnapshot().document)).toEqual([])
+    editor.undo(); expect(editor.getSnapshot().document.entities.find(item => item.id === copy)).toMatchObject({ x: 20, y: 4, activation: null })
   })
 })

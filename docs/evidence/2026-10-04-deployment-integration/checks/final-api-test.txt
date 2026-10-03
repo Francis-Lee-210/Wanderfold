@@ -1,0 +1,34 @@
+
+> @journalocracy/api@0.0.0 pretest
+> npm run prepare:source
+
+
+> @journalocracy/api@0.0.0 prepare:source
+> npm run db:generate && npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/api@0.0.0 db:generate
+> prisma generate
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+
+✔ Generated Prisma Client (7.10.0) to ./src/generated/prisma in 84ms
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/api@0.0.0 test
+> vitest run
+
+
+ RUN  v4.1.11 /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/api
+
+
+ Test Files  10 passed (10)
+      Tests  21 passed (21)
+   Start at  01:44:48
+   Duration  641ms (transform 580ms, setup 0ms, import 1.23s, tests 477ms, environment 1ms)

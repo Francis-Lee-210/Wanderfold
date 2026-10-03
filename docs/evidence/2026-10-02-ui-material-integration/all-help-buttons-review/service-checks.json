@@ -1,0 +1,12 @@
+[
+  {
+    "port": 5173,
+    "stylesheet": "http://127.0.0.1:5173/src/ui/dialog-layout.css",
+    "correctedRuleServed": true
+  },
+  {
+    "port": 5198,
+    "stylesheet": "http://127.0.0.1:5198/src/ui/dialog-layout.css",
+    "correctedRuleServed": true
+  }
+]

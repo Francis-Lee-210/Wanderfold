@@ -18,6 +18,7 @@ import '../chapter_mechanism_cues.dart';
 import 'alpine_mechanics.dart';
 import 'alpine_landscape.dart';
 import 'alpine_landscape_cache.dart';
+import 'alpine_module_cache.dart';
 import 'alpine_run.dart';
 
 /// Ordinary snapshots share materials and mechanisms. The official run alone
@@ -28,15 +29,17 @@ class AlpineScene extends CustomPainter {
     required this.world,
     this.run,
     this.landscape,
+    this.modules,
     this.reducedMotion = false,
     this.devicePixelRatio = 1,
     this.cameraTopForInspection,
     Listenable? repaint,
-  }) : super(repaint: Listenable.merge([repaint, landscape]));
+  }) : super(repaint: Listenable.merge([repaint, landscape, modules]));
   final GouacheAssets assets;
   final LevelSimulation world;
   final AlpineRun? run;
   final AlpineLandscapeCache? landscape;
+  final AlpineModuleCache? modules;
   final bool reducedMotion;
   final double devicePixelRatio;
 
@@ -125,7 +128,9 @@ class AlpineScene extends CustomPainter {
       Paint()..color = const Color(0x257f97a8),
     );
     c.translate(-x, -y);
-    if (landscape case final cached?) {
+    if (modules case final cached?) {
+      cached.paint(c, view);
+    } else if (landscape case final cached?) {
       cached.paint(c, view, pixelsPerWorldUnit: scale * devicePixelRatio);
     } else {
       AlpineLandscape.paint(

@@ -1,0 +1,1690 @@
+{
+  "boundary": "Real browser controls and production compiled Dart responses, with unchanged arguments, results and animation clock.",
+  "mode": "slide",
+  "snapshots": {
+    "initial": {
+      "tick": 3,
+      "elapsedSeconds": 0.025,
+      "paused": false,
+      "phase": "playing",
+      "deaths": 0,
+      "player": {
+        "x": 304,
+        "y": 466,
+        "velocityX": 0,
+        "velocityY": 0,
+        "grounded": true
+      },
+      "cavern": {
+        "sliding": false,
+        "facing": 1,
+        "lampSeconds": 0,
+        "lampRadius": 160,
+        "cracks": {},
+        "swarms": []
+      },
+      "alpine": null,
+      "inputs": [
+        {
+          "source": "tiltX",
+          "enabled": false,
+          "value": 0
+        }
+      ]
+    },
+    "sliding": {
+      "tick": 69,
+      "elapsedSeconds": 0.575,
+      "paused": false,
+      "phase": "playing",
+      "deaths": 0,
+      "player": {
+        "x": 392.5,
+        "y": 495.4375,
+        "velocityX": 360,
+        "velocityY": 0,
+        "grounded": true
+      },
+      "cavern": {
+        "sliding": true,
+        "facing": 1,
+        "lampSeconds": 0,
+        "lampRadius": 160,
+        "cracks": {},
+        "swarms": []
+      },
+      "alpine": null,
+      "inputs": [
+        {
+          "source": "tiltX",
+          "enabled": true,
+          "value": 700
+        }
+      ]
+    },
+    "stopped": {
+      "tick": 87,
+      "elapsedSeconds": 0.725,
+      "paused": false,
+      "phase": "playing",
+      "deaths": 0,
+      "player": {
+        "x": 446.0416666666667,
+        "y": 509.515625,
+        "velocityX": 323.33333333333337,
+        "velocityY": 0,
+        "grounded": true
+      },
+      "cavern": {
+        "sliding": false,
+        "facing": 1,
+        "lampSeconds": 0,
+        "lampRadius": 160,
+        "cracks": {},
+        "swarms": []
+      },
+      "alpine": null,
+      "inputs": [
+        {
+          "source": "tiltX",
+          "enabled": true,
+          "value": 0
+        }
+      ]
+    }
+  },
+  "observation": {
+    "last": {
+      "tick": 99,
+      "elapsedSeconds": 0.825,
+      "paused": false,
+      "phase": "playing",
+      "deaths": 0,
+      "player": {
+        "x": 466.45833333333337,
+        "y": 517.171875,
+        "velocityX": 103.33333333333337,
+        "velocityY": 0,
+        "grounded": true
+      },
+      "cavern": {
+        "sliding": false,
+        "facing": 1,
+        "lampSeconds": 0,
+        "lampRadius": 160,
+        "cracks": {},
+        "swarms": []
+      },
+      "alpine": null,
+      "inputs": [
+        {
+          "source": "tiltX",
+          "enabled": true,
+          "value": 0
+        }
+      ]
+    },
+    "states": [
+      {
+        "tick": 0,
+        "elapsedSeconds": 0,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 304,
+          "y": 466,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": false,
+            "value": 0
+          }
+        ]
+      },
+      {
+        "tick": 1,
+        "elapsedSeconds": 0.008333333333333333,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 304,
+          "y": 466,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": false,
+            "value": 0
+          }
+        ]
+      },
+      {
+        "tick": 3,
+        "elapsedSeconds": 0.025,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 304,
+          "y": 466,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": false,
+            "value": 0
+          }
+        ]
+      },
+      {
+        "tick": 5,
+        "elapsedSeconds": 0.041666666666666664,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 304,
+          "y": 466,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": false,
+            "value": 0
+          }
+        ]
+      },
+      {
+        "tick": 8,
+        "elapsedSeconds": 0.06666666666666667,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 304,
+          "y": 466,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": false,
+            "value": 0
+          }
+        ]
+      },
+      {
+        "tick": 8,
+        "elapsedSeconds": 0.06666666666666667,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 304,
+          "y": 466,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 0
+          }
+        ]
+      },
+      {
+        "tick": 8,
+        "elapsedSeconds": 0.06666666666666667,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 304,
+          "y": 466,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 9,
+        "elapsedSeconds": 0.075,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 304,
+          "y": 466,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 12,
+        "elapsedSeconds": 0.1,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 304,
+          "y": 466,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 14,
+        "elapsedSeconds": 0.11666666666666667,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 304,
+          "y": 466,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 15,
+        "elapsedSeconds": 0.125,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 304,
+          "y": 466,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 18,
+        "elapsedSeconds": 0.15,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 304,
+          "y": 466,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 19,
+        "elapsedSeconds": 0.15833333333333333,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 304,
+          "y": 466,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 21,
+        "elapsedSeconds": 0.175,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 304,
+          "y": 466,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 24,
+        "elapsedSeconds": 0.2,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 304.25,
+          "y": 472,
+          "velocityX": 20,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": true,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 25,
+        "elapsedSeconds": 0.20833333333333334,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 304.5,
+          "y": 472,
+          "velocityX": 30,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": true,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 27,
+        "elapsedSeconds": 0.225,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 305.25,
+          "y": 472,
+          "velocityX": 50,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": true,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 29,
+        "elapsedSeconds": 0.24166666666666667,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 306.3333333333333,
+          "y": 472,
+          "velocityX": 70,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": true,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 32,
+        "elapsedSeconds": 0.26666666666666666,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 308.5833333333333,
+          "y": 472,
+          "velocityX": 100,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": true,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 33,
+        "elapsedSeconds": 0.275,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 309.5,
+          "y": 472,
+          "velocityX": 110,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": true,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 36,
+        "elapsedSeconds": 0.3,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 312.75,
+          "y": 472,
+          "velocityX": 140,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": true,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 37,
+        "elapsedSeconds": 0.30833333333333335,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 314,
+          "y": 472,
+          "velocityX": 150,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": true,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 39,
+        "elapsedSeconds": 0.325,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 316.75,
+          "y": 472,
+          "velocityX": 170,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": true,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 42,
+        "elapsedSeconds": 0.35,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 321.5,
+          "y": 472,
+          "velocityX": 200,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": true,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 43,
+        "elapsedSeconds": 0.35833333333333334,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 323.25,
+          "y": 472,
+          "velocityX": 210,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": true,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 45,
+        "elapsedSeconds": 0.375,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 327,
+          "y": 472,
+          "velocityX": 230,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": true,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 48,
+        "elapsedSeconds": 0.4,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 333.25,
+          "y": 473.21875,
+          "velocityX": 260,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": true,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 49,
+        "elapsedSeconds": 0.4083333333333333,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 335.5,
+          "y": 474.0625,
+          "velocityX": 270,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": true,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 51,
+        "elapsedSeconds": 0.425,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 340.25,
+          "y": 475.84375,
+          "velocityX": 290,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": true,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 53,
+        "elapsedSeconds": 0.44166666666666665,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 345.3333333333333,
+          "y": 477.75,
+          "velocityX": 310,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": true,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 55,
+        "elapsedSeconds": 0.4583333333333333,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 350.75,
+          "y": 479.78125,
+          "velocityX": 330,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": true,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 57,
+        "elapsedSeconds": 0.475,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 356.5,
+          "y": 481.9375,
+          "velocityX": 350,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": true,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 59,
+        "elapsedSeconds": 0.49166666666666664,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 362.5,
+          "y": 484.1875,
+          "velocityX": 360,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": true,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 61,
+        "elapsedSeconds": 0.5083333333333333,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 368.5,
+          "y": 486.4375,
+          "velocityX": 360,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": true,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 63,
+        "elapsedSeconds": 0.525,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 374.5,
+          "y": 488.6875,
+          "velocityX": 360,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": true,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 66,
+        "elapsedSeconds": 0.55,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 383.5,
+          "y": 492.0625,
+          "velocityX": 360,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": true,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 67,
+        "elapsedSeconds": 0.5583333333333333,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 386.5,
+          "y": 493.1875,
+          "velocityX": 360,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": true,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 69,
+        "elapsedSeconds": 0.575,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 392.5,
+          "y": 495.4375,
+          "velocityX": 360,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": true,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 72,
+        "elapsedSeconds": 0.6,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 401.5,
+          "y": 498.8125,
+          "velocityX": 360,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": true,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 73,
+        "elapsedSeconds": 0.6083333333333333,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 404.5,
+          "y": 499.9375,
+          "velocityX": 360,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": true,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 77,
+        "elapsedSeconds": 0.6416666666666666,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 416.5,
+          "y": 504.4375,
+          "velocityX": 360,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": true,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 81,
+        "elapsedSeconds": 0.675,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 428.5,
+          "y": 508.9375,
+          "velocityX": 360,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": true,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 84,
+        "elapsedSeconds": 0.7,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 437.5,
+          "y": 512.3125,
+          "velocityX": 360,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": true,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 85,
+        "elapsedSeconds": 0.7083333333333334,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 440.5,
+          "y": 513.4375,
+          "velocityX": 360,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": true,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          }
+        ]
+      },
+      {
+        "tick": 85,
+        "elapsedSeconds": 0.7083333333333334,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 440.5,
+          "y": 513.4375,
+          "velocityX": 360,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": true,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 0
+          }
+        ]
+      },
+      {
+        "tick": 87,
+        "elapsedSeconds": 0.725,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 446.0416666666667,
+          "y": 509.515625,
+          "velocityX": 323.33333333333337,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 0
+          }
+        ]
+      },
+      {
+        "tick": 89,
+        "elapsedSeconds": 0.7416666666666667,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 450.9722222222223,
+          "y": 511.36458333333337,
+          "velocityX": 286.66666666666674,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 0
+          }
+        ]
+      },
+      {
+        "tick": 92,
+        "elapsedSeconds": 0.7666666666666666,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 457.22222222222223,
+          "y": 513.7083333333334,
+          "velocityX": 231.66666666666674,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 0
+          }
+        ]
+      },
+      {
+        "tick": 93,
+        "elapsedSeconds": 0.775,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 459,
+          "y": 514.375,
+          "velocityX": 213.3333333333334,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 0
+          }
+        ]
+      },
+      {
+        "tick": 95,
+        "elapsedSeconds": 0.7916666666666666,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 462.09722222222223,
+          "y": 515.5364583333334,
+          "velocityX": 176.6666666666667,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 0
+          }
+        ]
+      },
+      {
+        "tick": 97,
+        "elapsedSeconds": 0.8083333333333333,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464.58333333333337,
+          "y": 516.46875,
+          "velocityX": 140.00000000000003,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 0
+          }
+        ]
+      },
+      {
+        "tick": 99,
+        "elapsedSeconds": 0.825,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 466.45833333333337,
+          "y": 517.171875,
+          "velocityX": 103.33333333333337,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": null,
+        "inputs": [
+          {
+            "source": "tiltX",
+            "enabled": true,
+            "value": 0
+          }
+        ]
+      }
+    ]
+  }
+}

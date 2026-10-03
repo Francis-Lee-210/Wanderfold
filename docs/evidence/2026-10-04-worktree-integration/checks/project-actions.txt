@@ -1,0 +1,8 @@
+
+ RUN  v4.1.11 /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/web
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  00:59:45
+   Duration  1.30s (transform 401ms, setup 43ms, import 490ms, tests 421ms, environment 277ms)

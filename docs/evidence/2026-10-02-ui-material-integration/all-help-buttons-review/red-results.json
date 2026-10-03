@@ -1,0 +1,296 @@
+{
+  "date": "2026-10-02T07:55:14.870Z",
+  "mode": "red-reproducer",
+  "fixtureBoundary": "Own ephemeral Vite server and intercepted fictional account/API data; no running user services, real accounts, database or physical sensors.",
+  "renderContexts": [
+    "palette-header",
+    "palette-component",
+    "inspector-map-size",
+    "inspector-component",
+    "inspector-sensor-input",
+    "saved-versions-header",
+    "playtest-runbar",
+    "playtest-controls",
+    "playtest-responder",
+    "playtest-inspected-component"
+  ],
+  "browsers": [
+    {
+      "name": "chromium",
+      "geometry": [
+        {
+          "context": "playtest-runbar",
+          "viewport": {
+            "width": 1370,
+            "height": 1056
+          },
+          "label": "Help: desktop playtest",
+          "text": "?",
+          "width": 24,
+          "height": 34,
+          "minHeight": "34px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "lineHeight": "14px",
+          "borderRadius": "50%",
+          "borderWidths": [
+            "1px",
+            "1px",
+            "1px",
+            "1px"
+          ],
+          "centerOffset": {
+            "x": 0,
+            "y": -0.5
+          },
+          "display": "grid",
+          "placeItems": "center",
+          "nativeDialog": true,
+          "failures": [
+            "outer box must be 24 × 24 CSS px"
+          ]
+        },
+        {
+          "context": "playtest-controls",
+          "viewport": {
+            "width": 1370,
+            "height": 1056
+          },
+          "label": "Help: Gold Marked shores and sensor input",
+          "text": "?",
+          "width": 24,
+          "height": 34,
+          "minHeight": "34px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "lineHeight": "14px",
+          "borderRadius": "50%",
+          "borderWidths": [
+            "1px",
+            "1px",
+            "1px",
+            "1px"
+          ],
+          "centerOffset": {
+            "x": 0,
+            "y": -0.5
+          },
+          "display": "grid",
+          "placeItems": "center",
+          "nativeDialog": true,
+          "failures": [
+            "outer box must be 24 × 24 CSS px"
+          ]
+        },
+        {
+          "context": "playtest-responder",
+          "viewport": {
+            "width": 1370,
+            "height": 1056
+          },
+          "label": "Help: Compass windmill",
+          "text": "?",
+          "width": 24,
+          "height": 34,
+          "minHeight": "34px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "lineHeight": "14px",
+          "borderRadius": "50%",
+          "borderWidths": [
+            "1px",
+            "1px",
+            "1px",
+            "1px"
+          ],
+          "centerOffset": {
+            "x": 0,
+            "y": -0.5
+          },
+          "display": "grid",
+          "placeItems": "center",
+          "nativeDialog": true,
+          "failures": [
+            "outer box must be 24 × 24 CSS px"
+          ]
+        },
+        {
+          "context": "playtest-responder",
+          "viewport": {
+            "width": 1370,
+            "height": 1056
+          },
+          "label": "Help: Tilt rail",
+          "text": "?",
+          "width": 24,
+          "height": 34,
+          "minHeight": "34px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "lineHeight": "14px",
+          "borderRadius": "50%",
+          "borderWidths": [
+            "1px",
+            "1px",
+            "1px",
+            "1px"
+          ],
+          "centerOffset": {
+            "x": 0,
+            "y": -0.5
+          },
+          "display": "grid",
+          "placeItems": "center",
+          "nativeDialog": true,
+          "failures": [
+            "outer box must be 24 × 24 CSS px"
+          ]
+        }
+      ],
+      "failures": [
+        {
+          "context": "playtest-runbar",
+          "viewport": {
+            "width": 1370,
+            "height": 1056
+          },
+          "label": "Help: desktop playtest",
+          "text": "?",
+          "width": 24,
+          "height": 34,
+          "minHeight": "34px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "lineHeight": "14px",
+          "borderRadius": "50%",
+          "borderWidths": [
+            "1px",
+            "1px",
+            "1px",
+            "1px"
+          ],
+          "centerOffset": {
+            "x": 0,
+            "y": -0.5
+          },
+          "display": "grid",
+          "placeItems": "center",
+          "nativeDialog": true,
+          "failures": [
+            "outer box must be 24 × 24 CSS px"
+          ]
+        },
+        {
+          "context": "playtest-controls",
+          "viewport": {
+            "width": 1370,
+            "height": 1056
+          },
+          "label": "Help: Gold Marked shores and sensor input",
+          "text": "?",
+          "width": 24,
+          "height": 34,
+          "minHeight": "34px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "lineHeight": "14px",
+          "borderRadius": "50%",
+          "borderWidths": [
+            "1px",
+            "1px",
+            "1px",
+            "1px"
+          ],
+          "centerOffset": {
+            "x": 0,
+            "y": -0.5
+          },
+          "display": "grid",
+          "placeItems": "center",
+          "nativeDialog": true,
+          "failures": [
+            "outer box must be 24 × 24 CSS px"
+          ]
+        },
+        {
+          "context": "playtest-responder",
+          "viewport": {
+            "width": 1370,
+            "height": 1056
+          },
+          "label": "Help: Compass windmill",
+          "text": "?",
+          "width": 24,
+          "height": 34,
+          "minHeight": "34px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "lineHeight": "14px",
+          "borderRadius": "50%",
+          "borderWidths": [
+            "1px",
+            "1px",
+            "1px",
+            "1px"
+          ],
+          "centerOffset": {
+            "x": 0,
+            "y": -0.5
+          },
+          "display": "grid",
+          "placeItems": "center",
+          "nativeDialog": true,
+          "failures": [
+            "outer box must be 24 × 24 CSS px"
+          ]
+        },
+        {
+          "context": "playtest-responder",
+          "viewport": {
+            "width": 1370,
+            "height": 1056
+          },
+          "label": "Help: Tilt rail",
+          "text": "?",
+          "width": 24,
+          "height": 34,
+          "minHeight": "34px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "lineHeight": "14px",
+          "borderRadius": "50%",
+          "borderWidths": [
+            "1px",
+            "1px",
+            "1px",
+            "1px"
+          ],
+          "centerOffset": {
+            "x": 0,
+            "y": -0.5
+          },
+          "display": "grid",
+          "placeItems": "center",
+          "nativeDialog": true,
+          "failures": [
+            "outer box must be 24 × 24 CSS px"
+          ]
+        }
+      ],
+      "interactions": [],
+      "screenshots": [
+        "/private/tmp/swaybound-all-help-buttons-review-20261002/chromium-sensor-controls-red-1370x1056.png",
+        "/private/tmp/swaybound-all-help-buttons-review-20261002/chromium-failure.png"
+      ],
+      "errors": [],
+      "error": "chromium: help-button geometry regression\n+ actual - expected\n\n+ [\n+   {\n+     borderRadius: '50%',\n+     borderWidths: [\n+       '1px',\n+       '1px',\n+       '1px',\n+       '1px'\n+     ],\n+     centerOffset: {\n+       x: 0,\n+       y: -0.5\n+     },\n+     context: 'playtest-runbar',\n+     display: 'grid',\n+     failures: [\n+       'outer box must be 24 × 24 CSS px'\n+     ],\n+     fontSize: '14px',\n+     height: 34,\n+     label: 'Help: desktop playtest',\n+     lineHeight: '14px',\n+     minHeight: '34px',\n+     nativeDialog: true,\n+     padding: '0px',\n+     placeItems: 'center',\n+     text: '?',\n+     viewport: {\n+       height: 1056,\n+       width: 1370\n+     },\n+     width: 24\n+   },\n+   {\n+     borderRadius: '50%',\n+     borderWidths: [\n+       '1px',\n+       '1px',\n+       '1px',\n+       '1px'\n+     ],\n+     centerOffset: {\n+       x: 0,\n+       y: -0.5\n+     },\n+     context: 'playtest-controls',\n+     display: 'grid',\n+     failures: [\n+       'outer box must be 24 × 24 CSS px'\n+     ],\n+     fontSize: '14px',\n+     height: 34,\n+     label: 'Help: Gold Marked shores and sensor input',\n+     lineHeight: '14px',\n+     minHeight: '34px',\n+     nativeDialog: true,\n+     padding: '0px',\n+     placeItems: 'center',\n+     text: '?',\n+     viewport: {\n+       height: 1056,\n+       width: 1370\n+     },\n+     width: 24\n+   },\n+   {\n+     borderRadius: '50%',\n+     borderWidths: [\n+       '1px',\n+       '1px',\n+       '1px',\n+       '1px'\n+     ],\n+     centerOffset: {\n+       x: 0,\n+       y: -0.5\n+     },\n+     context: 'playtest-responder',\n+     display: 'grid',\n+     failures: [\n+       'outer box must be 24 × 24 CSS px'\n+     ],\n+     fontSize: '14px',\n+     height: 34,\n+     label: 'Help: Compass windmill',\n+     lineHeight: '14px',\n+     minHeight: '34px',\n+     nativeDialog: true,\n+     padding: '0px',\n+     placeItems: 'center',\n+     text: '?',\n+     viewport: {\n+       height: 1056,\n+       width: 1370\n+     },\n+     width: 24\n+   },\n+   {\n+     borderRadius: '50%',\n+     borderWidths: [\n+       '1px',\n+       '1px',\n+       '1px',\n+       '1px'\n+     ],\n+     centerOffset: {\n+       x: 0,\n+       y: -0.5\n+     },\n+     context: 'playtest-responder',\n+     display: 'grid',\n+     failures: [\n+       'outer box must be 24 × 24 CSS px'\n+     ],\n+     fontSize: '14px',\n+     height: 34,\n+     label: 'Help: Tilt rail',\n+     lineHeight: '14px',\n+     minHeight: '34px',\n+     nativeDialog: true,\n+     padding: '0px',\n+     placeItems: 'center',\n+     text: '?',\n+     viewport: {\n+       height: 1056,\n+       width: 1370\n+     },\n+     width: 24\n+   }\n+ ]\n- []\n"
+    }
+  ],
+  "sourceSha256": {
+    "src/learn/HelpButton.tsx": "cb8a83f7c071ec0a9a47ace7d538cbbb3a345d5f187c17611cc767d72a3b472c",
+    "src/learn/learn.css": "eaa748e007a9dfed9648a0bb2e3e566b6001aae00e166b6f9edce89617b74ed9",
+    "src/ui/dialog-layout.css": "63baade62648737536a961ed27c8574f29aa9b603a8ed0d95e43b430c9c5f153",
+    "src/editor/editor-layout.css": "0d925e26d9972dc13aa7533e80fdb651650c583ba88f2a75b5ea9ffb8b6f3d49",
+    "src/desktop-playtest/desktop-playtest.css": "3b03fa921762610543ca4b0e6bb9e39c7707627d4f59b298f87b504732928cd5"
+  }
+}

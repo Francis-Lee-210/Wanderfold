@@ -25,6 +25,31 @@ import '../support/v2_room.dart';
 
 void main() {
   setUpAll(loadSensorCaptureFonts);
+  testWidgets(
+    'ordinary world headlamp captures calibrated audio outside a grounded station and releases on pause',
+    (tester) async {
+      final h = _MicrophoneHarness(kind: ComponentKind.headlamp)
+        ..native.permission = SensorPermission.granted;
+      await h.open(tester);
+      addTearDown(() => h.close(tester));
+      h.game.simulation.cavern!.lampSeconds = 0;
+      expect(h.game.simulation.nearbyStations, isEmpty);
+      expect(h.native.starts, 1);
+      for (var i = 0; i < 45; i++) {
+        await h.sound(tester, quiet: true);
+      }
+      await h.sound(tester);
+      expect(h.game.simulation.cavern!.lampSeconds, greaterThan(0));
+      expect(find.text('Lamp lit · sound again to refresh'), findsOneWidget);
+      await tester.tap(find.byTooltip('Pause level'));
+      await h.flush(tester);
+      expect(h.recorder.disposed, true);
+      final before = h.game.simulation.cavern!.lampSeconds;
+      await h.sound(tester);
+      expect(h.game.simulation.cavern!.lampSeconds, before);
+      expect(tester.takeException(), isNull);
+    },
+  );
   testWidgets('a granted microphone starts capture in ordinary gameplay', (
     tester,
   ) async {
@@ -522,14 +547,16 @@ class _MicrophoneHarness {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
+    final worldAction =
+        kind == ComponentKind.headlamp || kind == ComponentKind.lightSwarm;
     final room = V2Room()
       ..add(
         kind,
         'bellows',
-        12,
-        14,
+        kind == ComponentKind.headlamp ? 0 : 12,
+        kind == ComponentKind.headlamp ? 0 : 14,
         parameters: {
-          'latch': latch,
+          if (!worldAction) 'latch': latch,
           if (kind == ComponentKind.echoBellows) ...{
             'threshold': 120,
             'chargeMs': 250,
@@ -540,9 +567,11 @@ class _MicrophoneHarness {
             'toleranceMs': 200,
           },
         },
-      )
-      ..add(ComponentKind.gate, 'door', 22, 14);
-    room.link('bellows', 'active', 'door', 'open');
+      );
+    if (!worldAction) {
+      room.add(ComponentKind.gate, 'door', 22, 14);
+      room.link('bellows', 'active', 'door', 'open');
+    }
     if (previousProgress) {
       room.add(
         ComponentKind.prismWheel,
@@ -584,7 +613,10 @@ class _MicrophoneHarness {
     }
     await tester.pump();
     await flush(tester);
-    expect(game.simulation.nearbyStations, contains('bellows'));
+    expect(
+      game.simulation.nearbyStations,
+      worldAction ? isEmpty : contains('bellows'),
+    );
   }
 
   Future<void> flush(WidgetTester tester) async {

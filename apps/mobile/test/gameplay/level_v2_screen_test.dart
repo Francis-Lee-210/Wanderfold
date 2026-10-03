@@ -365,15 +365,11 @@ void main() {
   );
 
   testWidgets(
-    'bundled workshop bytes retain browser export identity and finish through the game surface',
+    'browser-exported V2 map retains its identity and finishes through the game surface',
     (tester) async {
-      final bytes = File('assets/levels/workshop-trial.v2.json')
-          .readAsBytesSync();
-      expect(
-        bytes,
-        File('../../docs/evidence/2026-09-08-editor/authored-map.v2.json')
-            .readAsBytesSync(),
-      );
+      final bytes = File(
+        '../../docs/evidence/2026-09-08-editor/authored-map.v2.json',
+      ).readAsBytesSync();
       final document = LevelDocumentV2.parse(jsonDecode(utf8.decode(bytes)));
       final game = await _open(tester, document);
       expect(

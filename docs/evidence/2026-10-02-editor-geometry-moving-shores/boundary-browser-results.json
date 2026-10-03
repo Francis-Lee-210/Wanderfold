@@ -1,0 +1,365 @@
+{
+  "suite": "734-w07-map-boundary",
+  "startedAt": "2026-10-02T09:31:05.140Z",
+  "status": "passed",
+  "boundary": {
+    "transport": "Fictional verified owner; intercepted requests and in-memory revision records. No real account, database, external API, email, publication, or physical sensor.",
+    "hooks": "Canvas transforms/drawImage and compiled Dart bridge calls are observed without changing arguments, outputs, state, clock or physics.",
+    "runtime": "Production compiled Dart plus real browser keyboard; no fabricated runtime state.",
+    "screenshots": "Only fictional fixture maps/account details."
+  },
+  "runtimeSha256": "35bef39478748a081080d4db9189552044b18945ad9c9a5b5447e0aac9d670ec",
+  "uiLabels": {
+    "save": "Save draft",
+    "duplicate": "Duplicate level"
+  },
+  "sourceSha256": {
+    "apps/web/src/editor/core/editor-model.ts": "bf2a4095a94f0e31d3bfa50786b291daacfe6e785a51feb0d0ad7c6a502e016f",
+    "apps/web/src/editor/core/resize-analysis.ts": "b33e26486ee4028902969083706956f81c6e2f1e2b366f992bf058091bcff57b",
+    "apps/web/src/editor/Workshop.tsx": "fad35402f0255b31012cb8394dc0f277b6b4759e8d6f7da82f44dd19deb73cdd",
+    "apps/web/src/editor/view/Inspector.tsx": "0e9dd4eb10dce04222ffc5dfb3fd2ce16b5fff844410b69f3172f35d313375a3",
+    "apps/web/src/editor/view/BoundaryHandles.tsx": "5ae49345375c21610cdc05b6bf981c629e2050f80e7a051469c7d65750feffb0",
+    "apps/web/src/editor/view/MapCanvas.tsx": "5eb1c41e854829dd0c9923a6f3cc395de1578d18b2a60e4266191bf78883771f",
+    "apps/web/src/projects/ProjectEditor.tsx": "7d55cbf19beba3fbbefc38af195b71c50e52100113195dfec903df3901e4a09a"
+  },
+  "results": [
+    {
+      "browser": "chromium",
+      "scenario": "left-top-atomic-translation",
+      "status": "passed",
+      "timingsMs": {
+        "open": 1098.8,
+        "apply": 70.6,
+        "fixtureSaveAndReload": 2050.5,
+        "rebasedKeyboardGoal": 1545.1
+      },
+      "fixturePolicy": "Explicit Undo of the authoring upgrade keeps historical v1 geometry in this regression; no parser bypass.",
+      "singleUndoRedo": true,
+      "transport": {
+        "scope": "In-memory owner-bound UI fixture, not a database or auth acceptance",
+        "revision": 2,
+        "contentHash": "acc9e869d51a9aa570c423a12d3bd9f8d714f38d3b818217647c78aaac7e1e1f"
+      },
+      "runtime": {
+        "phase": "completed",
+        "deaths": 0,
+        "tick": 117,
+        "keyboardAdvances": 55
+      },
+      "preserved": [
+        "terrain",
+        "rear decorations",
+        "front decorations",
+        "anchors",
+        "all track points",
+        "activation rectangles",
+        "IDs",
+        "bindings",
+        "parameters",
+        "link order",
+        "selected entity during preview/apply",
+        "camera during preview"
+      ],
+      "servedRuntimeHashes": [
+        "35bef39478748a081080d4db9189552044b18945ad9c9a5b5447e0aac9d670ec"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "scenario": "fit-complete-content",
+      "status": "passed",
+      "timingsMs": {
+        "open": 1508.9
+      },
+      "fixturePolicy": "Explicit Undo of the authoring upgrade keeps historical v1 geometry in this regression; no parser bypass.",
+      "singleUndoRedo": true,
+      "expectedFit": {
+        "originX": 3,
+        "originY": 1,
+        "width": 62,
+        "height": 47
+      },
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "chromium",
+      "scenario": "fit-folding-sweep",
+      "status": "passed",
+      "timingsMs": {
+        "open": 862.2
+      },
+      "fixturePolicy": "Explicit Undo of the authoring upgrade keeps historical v1 geometry in this regression; no parser bypass.",
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "chromium",
+      "scenario": "same-size-origin-translation",
+      "status": "passed",
+      "timingsMs": {
+        "open": 1076.5
+      },
+      "fixturePolicy": "Explicit Undo of the authoring upgrade keeps historical v1 geometry in this regression; no parser bypass.",
+      "singleUndoRedo": true,
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "chromium",
+      "scenario": "eight-pointer-and-keyboard-handles",
+      "status": "passed",
+      "timingsMs": {
+        "open": 1042.5
+      },
+      "fixturePolicy": "Explicit Undo of the authoring upgrade keeps historical v1 geometry in this regression; no parser bypass.",
+      "singleUndoRedo": true,
+      "pointerHandles": [
+        "top-left",
+        "top",
+        "top-right",
+        "left",
+        "right",
+        "bottom-left",
+        "bottom",
+        "bottom-right"
+      ],
+      "keyboardHandles": [
+        "top-left",
+        "top",
+        "top-right",
+        "left",
+        "right",
+        "bottom-left",
+        "bottom",
+        "bottom-right"
+      ],
+      "keyboardStep": {
+        "arrows": 1,
+        "shiftArrows": 10
+      },
+      "cameraUnchangedDuringPreview": true,
+      "manualRemaining": "OS-level focus loss/pointer cancellation from hardware is outside this synthetic desktop pointer run.",
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "chromium",
+      "scenario": "structural-crop-blockers",
+      "status": "passed",
+      "timingsMs": {
+        "open": 783.9
+      },
+      "fixturePolicy": "Explicit Undo of the authoring upgrade keeps historical v1 geometry in this regression; no parser bypass.",
+      "blockers": [
+        "folding swing",
+        "full movement footprint",
+        "travelling boarding area"
+      ],
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "chromium",
+      "scenario": "paint-loss-confirmation",
+      "status": "passed",
+      "timingsMs": {
+        "open": 796.2
+      },
+      "fixturePolicy": "Explicit Undo of the authoring upgrade keeps historical v1 geometry in this regression; no parser bypass.",
+      "singleUndoRedo": true,
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "chromium",
+      "scenario": "empty-fit-noop-invalid-and-stale",
+      "status": "passed",
+      "timingsMs": {
+        "open": 710.7
+      },
+      "fixturePolicy": "Explicit Undo of the authoring upgrade keeps historical v1 geometry in this regression; no parser bypass.",
+      "invalidNoopCancelHistory": "unchanged",
+      "staleRevision": "re-analysis and explicit second Apply",
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "chromium",
+      "scenario": "byte-preflight-and-stale-budget",
+      "status": "passed",
+      "timingsMs": {
+        "open": 1129.8
+      },
+      "fixturePolicy": "Explicit Undo of the authoring upgrade keeps historical v1 geometry in this regression; no parser bypass.",
+      "canonicalBytes": 524406,
+      "cellBudgetValid": true,
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "webkit",
+      "scenario": "left-top-atomic-translation",
+      "status": "passed",
+      "timingsMs": {
+        "open": 1062.8,
+        "apply": 85.7,
+        "fixtureSaveAndReload": 1596.6,
+        "rebasedKeyboardGoal": 1481.7
+      },
+      "fixturePolicy": "Explicit Undo of the authoring upgrade keeps historical v1 geometry in this regression; no parser bypass.",
+      "singleUndoRedo": true,
+      "transport": {
+        "scope": "In-memory owner-bound UI fixture, not a database or auth acceptance",
+        "revision": 2,
+        "contentHash": "acc9e869d51a9aa570c423a12d3bd9f8d714f38d3b818217647c78aaac7e1e1f"
+      },
+      "runtime": {
+        "phase": "completed",
+        "deaths": 0,
+        "tick": 113,
+        "keyboardAdvances": 56
+      },
+      "preserved": [
+        "terrain",
+        "rear decorations",
+        "front decorations",
+        "anchors",
+        "all track points",
+        "activation rectangles",
+        "IDs",
+        "bindings",
+        "parameters",
+        "link order",
+        "selected entity during preview/apply",
+        "camera during preview"
+      ],
+      "servedRuntimeHashes": [
+        "35bef39478748a081080d4db9189552044b18945ad9c9a5b5447e0aac9d670ec"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "scenario": "fit-complete-content",
+      "status": "passed",
+      "timingsMs": {
+        "open": 748.2
+      },
+      "fixturePolicy": "Explicit Undo of the authoring upgrade keeps historical v1 geometry in this regression; no parser bypass.",
+      "singleUndoRedo": true,
+      "expectedFit": {
+        "originX": 3,
+        "originY": 1,
+        "width": 62,
+        "height": 47
+      },
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "webkit",
+      "scenario": "fit-folding-sweep",
+      "status": "passed",
+      "timingsMs": {
+        "open": 772.4
+      },
+      "fixturePolicy": "Explicit Undo of the authoring upgrade keeps historical v1 geometry in this regression; no parser bypass.",
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "webkit",
+      "scenario": "same-size-origin-translation",
+      "status": "passed",
+      "timingsMs": {
+        "open": 861.1
+      },
+      "fixturePolicy": "Explicit Undo of the authoring upgrade keeps historical v1 geometry in this regression; no parser bypass.",
+      "singleUndoRedo": true,
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "webkit",
+      "scenario": "eight-pointer-and-keyboard-handles",
+      "status": "passed",
+      "timingsMs": {
+        "open": 722.6
+      },
+      "fixturePolicy": "Explicit Undo of the authoring upgrade keeps historical v1 geometry in this regression; no parser bypass.",
+      "singleUndoRedo": true,
+      "pointerHandles": [
+        "top-left",
+        "top",
+        "top-right",
+        "left",
+        "right",
+        "bottom-left",
+        "bottom",
+        "bottom-right"
+      ],
+      "keyboardHandles": [
+        "top-left",
+        "top",
+        "top-right",
+        "left",
+        "right",
+        "bottom-left",
+        "bottom",
+        "bottom-right"
+      ],
+      "keyboardStep": {
+        "arrows": 1,
+        "shiftArrows": 10
+      },
+      "cameraUnchangedDuringPreview": true,
+      "manualRemaining": "OS-level focus loss/pointer cancellation from hardware is outside this synthetic desktop pointer run.",
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "webkit",
+      "scenario": "structural-crop-blockers",
+      "status": "passed",
+      "timingsMs": {
+        "open": 772.1
+      },
+      "fixturePolicy": "Explicit Undo of the authoring upgrade keeps historical v1 geometry in this regression; no parser bypass.",
+      "blockers": [
+        "folding swing",
+        "full movement footprint",
+        "travelling boarding area"
+      ],
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "webkit",
+      "scenario": "paint-loss-confirmation",
+      "status": "passed",
+      "timingsMs": {
+        "open": 722.9
+      },
+      "fixturePolicy": "Explicit Undo of the authoring upgrade keeps historical v1 geometry in this regression; no parser bypass.",
+      "singleUndoRedo": true,
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "webkit",
+      "scenario": "empty-fit-noop-invalid-and-stale",
+      "status": "passed",
+      "timingsMs": {
+        "open": 718.1
+      },
+      "fixturePolicy": "Explicit Undo of the authoring upgrade keeps historical v1 geometry in this regression; no parser bypass.",
+      "invalidNoopCancelHistory": "unchanged",
+      "staleRevision": "re-analysis and explicit second Apply",
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "webkit",
+      "scenario": "byte-preflight-and-stale-budget",
+      "status": "passed",
+      "timingsMs": {
+        "open": 1053.5
+      },
+      "fixturePolicy": "Explicit Undo of the authoring upgrade keeps historical v1 geometry in this regression; no parser bypass.",
+      "canonicalBytes": 524406,
+      "cellBudgetValid": true,
+      "servedRuntimeHashes": []
+    }
+  ],
+  "requestedBrowsers": [
+    "chromium",
+    "webkit"
+  ],
+  "completeBrowserMatrix": true,
+  "finishedAt": "2026-10-02T09:32:11.886Z"
+}

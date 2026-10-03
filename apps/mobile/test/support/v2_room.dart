@@ -6,10 +6,13 @@ import 'package:journalocracy_mobile/levels/level_document_v2.dart';
 
 class V2Room {
   V2Room() {
-    data = jsonDecode(
-      File('../../docs/evidence/2026-09-08-editor/authored-map.v2.json')
-          .readAsStringSync(),
-    ) as Map<String, dynamic>;
+    data =
+        jsonDecode(
+              File(
+                '../../docs/evidence/2026-09-08-editor/authored-map.v2.json',
+              ).readAsStringSync(),
+            )
+            as Map<String, dynamic>;
     data['terrain'] = List.generate(
       576,
       (index) => index >= 17 * 32 ? 'solid' : 'empty',
@@ -30,7 +33,11 @@ class V2Room {
     List<Map<String, int>>? track,
   }) {
     final def = ComponentCatalogue.standard.components[kind]!;
-    final source = def.sources.isEmpty ? null : def.sources.first;
+    final source = kind == ComponentKind.windField
+        ? ChannelSource.tiltY
+        : def.sources.isEmpty
+        ? null
+        : def.sources.first;
     final binding = source == null ? null : 'channel-${source.name}';
     if (source != null &&
         !(data['channels'] as List).any(

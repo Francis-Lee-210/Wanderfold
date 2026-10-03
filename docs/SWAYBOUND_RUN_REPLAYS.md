@@ -62,8 +62,11 @@ not a hardware recording or an anti-cheat proof.
 The debug page includes examples for the exact Firstlight, Sway and Prism campaign
 snapshots, plus the preserved Firstlight/Prism snapshots with definition-1 spikes.
 Current Sway uses `sway-channel.json` (734 ticks, five input steps): board the
-ferry, centre the input, ride to the far berth and walk off. Current Folding Crossing uses `prism-crossing-folding-shore.json` (723 ticks, seven
-input steps), bound to its uniform marked-shore revision. The original
+ferry, centre the input, ride to the far berth and walk off. Current Folding Crossing uses `prism-crossing-folding-cleanup.json` (723 ticks, seven
+input steps), bound to its decoration-cleaned map. The input steps are unchanged.
+`prism-crossing-folding-shore.json` retains its original hash and marked-shore
+snapshot in `test/fixtures/prism-crossing-folding-before-cleanup.json`; historical
+replays and immutable snapshots are not rewritten. The original
 `prism-crossing-folding.json` remains unchanged, with its original map preserved
 in `test/fixtures/prism-crossing-folding-before-shore.json`.
 `prism-crossing.json` and `prism-crossing-v2.json` remain unchanged
@@ -107,6 +110,22 @@ channels are disabled; explicit zero is a fresh zero-valued sample. An active
 pulse must occupy exactly one tick. Samples use the current simulation tick as
 their sequence and always have replay origin. Clips contain no raw microphone,
 camera or location data, readiness metadata or captured native provenance.
+
+Schema 2 adds `worldTargets` to every step, with exactly the same source keys as
+`world`. Each value is an entity ID that exists in the verified map and binds a
+channel of that source. Playback restores that source-to-entity address rather
+than broadcasting it. Empty input uses both `world: {}` and `worldTargets: {}`.
+For example, a horizontal version-2 wind bound to `tiltX` can use:
+
+```json
+{"ticks": 120, "horizontal": 1, "jump": true, "world": {"tiltX": -700}, "worldTargets": {"tiltX": "wind-left"}}
+```
+
+Set the root `schemaVersion` to 2 and retain the exact snapshot hash, tick rate,
+limits and rules version. A missing/extra target, unknown entity or mismatched
+source fails validation. Schema 1 keeps the previous unaddressed interpretation
+and its existing strict step fields. This parser expansion adds no recording UI;
+station replay and checkpoint formats remain unchanged.
 
 **Paused station transactions are not part of this format.** Station preview,
 confirmation and replay have their own [normalized clip format](SWAYBOUND_STATIONS_AND_REPLAY.md).

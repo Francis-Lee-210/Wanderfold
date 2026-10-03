@@ -161,7 +161,6 @@ Home
     Enter workshop playtest
       Scan QR, enter PIN or open an accepted link
       Snapshot details and existing result/retry flows
-    Built-in workshop sample
   Settings
     Controls
     Audio and feedback
@@ -668,7 +667,7 @@ physical-device comfort still require owner review.
   dark-rimmed cyan guiding-light orb. Accessible text remains the full name.
   Botanical watercolor frames contain native labels/icons and rectangular targets.
 - Four root entries: Play Official Levels, Workshop, Settings, More. Workshop
-  retains published stages, QR/PIN/accepted-link playtests and the offline sample;
+  retains published stages and QR/PIN/accepted-link playtests;
   More retains help and debug-only tools. Invalid links use a bounded notice and
   shared paper dialog. Its 44-pixel notice area and single-line label cannot shrink
   primary touch targets at large text. A queued link opens only on return to root Home.
@@ -1095,3 +1094,38 @@ Profile and Android Debug builds and both package audits passed; the app was
 installed in place and launched on iPhone 16 Pro, iOS 26.6.1 (23G83). Functional
 checkpoint: `fd83557`, followed by the documentation/evidence checkpoint.
 Physical listening approval remains with the owner.
+
+
+## 20. Main integration and PR conflict resolution — 4 October 2026
+
+The owner authorized committing, pushing and maintaining PR #127 after the local
+feedback passes, then approved the conflict-resolution plan. This supersedes the
+historical no-push restrictions in sections 18–19 for this delivery; the PR itself
+must remain unmerged. Integrate main with a merge commit and preserve all 19
+already published feature commits without rewriting history.
+
+- Retain the painted Wanderfold Home and nested Workshop navigation. Adopt
+  main's retirement of the bundled workshop sample and four device experiments;
+  keep published-stage and verified QR/PIN/link entry.
+- Load Chapter 5 cue sheets alongside ordinary-map theme selection and deferred
+  Alpine mountain modules. Preserve explicit indoor/outdoor theme behavior,
+  story handoff and the module cache's memory ownership.
+- Preserve retired-experiment completion history while removing only those
+  retired continuations. Apply the exact Sheep Trail checkpoint migration to
+  eligible saves in the same load, without resetting surviving progress.
+- Keep the Web Wanderfold exports from main and the independently generated
+  Mobile launcher icons. Regenerate the shared brand manifest from the combined
+  generator; it must not overwrite the Mobile icons.
+- Retain both ADR amendments, deployment/configuration changes and all relevant
+  art, audio-balance and mountain-module checks.
+
+Integration verification and recovery instructions are recorded in
+`docs/evidence/2026-10-04-wanderfold-main-integration/README.md`. Earlier device
+acceptance and test counts are historical evidence, not results for this merge.
+
+The integrated tree passed clean Flutter analysis, 1,206 Mobile tests with four
+conditional skips, 65 final targeted regressions/captures, the full root checks
+(777 Web / 36 API / 76 Contracts / seven local-service tests), 50 desktop runtime
+checks and compiled gameplay bridges. Signed iOS Profile and Android Debug
+builds and both package audits passed. This integration was not installed on
+the phone; previous physical feedback remains separate acceptance evidence.

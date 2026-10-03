@@ -1,0 +1,30 @@
+[
+  {
+    "check": "lint",
+    "command": "bash scripts/node-tool.sh npm run lint --workspace @journalocracy/web",
+    "exitCode": 0,
+    "seconds": 7.06,
+    "log": "lint.log"
+  },
+  {
+    "check": "typecheck",
+    "command": "bash scripts/node-tool.sh npm run typecheck --workspace @journalocracy/web",
+    "exitCode": 0,
+    "seconds": 6.87,
+    "log": "typecheck.log"
+  },
+  {
+    "check": "test",
+    "command": "bash scripts/node-tool.sh npm run test --workspace @journalocracy/web",
+    "exitCode": 0,
+    "seconds": 23.62,
+    "log": "test.log"
+  },
+  {
+    "check": "build",
+    "command": "bash scripts/node-tool.sh npm run build --workspace @journalocracy/web",
+    "exitCode": 0,
+    "seconds": 7.55,
+    "log": "build.log"
+  }
+]

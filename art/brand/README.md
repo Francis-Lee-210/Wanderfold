@@ -1,4 +1,41 @@
-# Swaybound brand
+# Brand assets
+
+## Wanderfold Web identity
+
+The current Web identity is **Wanderfold · Workshop**. Its static mark is an
+open storybook made from two folded page outlines and a shared spine. The lower
+page edges quietly suggest a W. Ink `#223C42` outlines the pages, surface
+`#FFF9ED` fills them, and one blue edge `#3D8794` carries a little colour into
+the journey. Raster icons sit on paper `#F0E6D2`.
+
+[`web-source.mjs`](web-source.mjs) is the independent editable polygon master in
+a 100 × 100 coordinate square. [`wanderfold.svg`](wanderfold.svg) is its vector
+export, with a transparent outer background for the Web headers. The matching
+public files are `apps/web/public/wanderfold.svg`, `wanderfold-32.png` (favicon)
+and `wanderfold-180.png` (touch icon). The Web master does not change the mobile
+launcher master or exports below.
+
+The existing exporter and check command generate both identities:
+
+```sh
+bash scripts/node-tool.sh node scripts/generate-brand.mjs
+bash scripts/node-tool.sh node scripts/generate-brand.mjs --check
+```
+
+`manifest.json` records the Web master hash, palette and generated-file hashes
+alongside the original mobile identity. The PNG renderer remains dependency-free:
+4× scanline supersampling, opaque 8-bit RGB and deterministic Node zlib. Root
+`check:art` includes the brand generation check.
+
+The [small-size comparison](previews/wanderfold-small-light-dark.png) presents
+16, 32, 64 and 128 pixel icons on light and dark surroundings. Visual inspection
+confirmed that the two pages and shared spine remain recognizable at 16 pixels;
+the blue edge is distinct at 32 pixels. The touch icon was also inspected at its
+actual 180 pixel size. The new master and exports are original code-authored
+polygons under the Wanderfold brief, with no third-party artwork, fonts, traced
+images or generated bitmap assets.
+
+## Existing Swaybound mobile identity
 
 The selected **C · Light cradle** mark places the traveller's gold diamond light
 inside a folded paper arch. Cream, teal, coral and gold come directly from the
@@ -29,13 +66,13 @@ bash scripts/node-tool.sh node scripts/generate-brand.mjs
 bash scripts/node-tool.sh node scripts/generate-brand.mjs --check
 ```
 
-The exporter supplies the Web SVG/32-pixel favicon and 180-pixel touch icon,
-plus these historical brand reference/preview files. `manifest.json` records
-source, generator, palette and output SHA-256 hashes. Web retains Swaybound.
-As of Issue #117, Mobile displays **Wanderfold** and has a separate painted
+The exporter supplies the current Wanderfold Web identity and retains the
+original Swaybound Web icons and reference sheets as compatibility assets.
+`manifest.json` records both sets of source, palette, generator and output hashes.
+Mobile uses its separate painted Wanderfold
 [master/export pipeline](../wanderfold-mobile-ui/production/README.md).
-This generator no longer writes Mobile icons. Platform identifiers, links,
-storage and signing settings are separate from display branding.
+This generator does not write Mobile icons. Platform identifiers, accepted links,
+storage and signing settings remain separate from display branding.
 
 Codex authored these original polygons and exporter under the user's Swaybound
 brief for use in this project. No third-party artwork, font, traced image or

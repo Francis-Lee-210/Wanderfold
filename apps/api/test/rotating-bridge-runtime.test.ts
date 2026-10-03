@@ -16,7 +16,7 @@ for (const [map, kind] of [['north-garden', 'compassBridge'], ['prism-observator
       expect(snapshot.schemaVersion).toBe(2)
       expect(snapshot.document).toEqual(document)
       expect(snapshot.contentHash).toMatch(/^[a-f0-9]{64}$/)
-      const oldRuntime = { ...LOCAL_PLAYTEST_RUNTIME, components: { ...LOCAL_PLAYTEST_RUNTIME.components, [kind]: 1 } }
+      const oldRuntime = { ...LOCAL_PLAYTEST_RUNTIME, components: { ...LOCAL_PLAYTEST_RUNTIME.components, [kind]: 1 }, componentsByAssetPack: { ...LOCAL_PLAYTEST_RUNTIME.componentsByAssetPack, 'paper-theatre-v1': { ...LOCAL_PLAYTEST_RUNTIME.components, [kind]: 1 } } }
       expect(validateSnapshotV2(document, oldRuntime).some(issue => issue.code === 'RUNTIME_COMPONENT')).toBe(definitionVersion === 2)
     }
   })

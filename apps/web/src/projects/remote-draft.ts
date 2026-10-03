@@ -31,7 +31,7 @@ export class RemoteDraft {
     this.originalIsV1 = record.schemaVersion === 1
     const recovered = this.draft.recovered
     const stale = recovered !== null && recovered.baseRevision !== record.revision && canonicalJson(recovered.document) !== canonicalJson(document)
-    this.state = { kind: stale || record.archivedAt ? 'conflict' : 'ready', text: record.archivedAt ? 'This map is archived. Restore it from My stages, or duplicate this level.' : stale ? `Recovered edits are based on revision ${recovered.baseRevision ?? 'unknown'}; the database is at revision ${record.revision}. Save a copy to keep both versions.` : this.originalIsV1 ? 'V1 opened as an editable V2 copy. Save explicitly to upgrade this draft.' : `Database revision ${record.revision}`, dirty: this.isDirty(), revision: record.revision }
+    this.state = { kind: stale || record.archivedAt ? 'conflict' : 'ready', text: record.archivedAt ? 'This map is archived. Restore it from My stages, or duplicate this level.' : stale ? `Recovered edits are based on revision ${recovered.baseRevision ?? 'unknown'}; the database is at revision ${record.revision}. Save a copy to keep both versions.` : this.originalIsV1 ? 'V1 opened as an editable V2 copy. Save explicitly to upgrade this draft.' : this.draft.upgradedMovingMechanisms ? `Database revision ${record.revision} · Moving mechanisms updated in this draft. Save draft to keep the update.` : `Database revision ${record.revision}`, dirty: this.isDirty(), revision: record.revision }
   }
   get id() { return this.record.id }
   requireReload(text: string) { if (this.active) this.update({ kind: 'conflict', text }) }
@@ -58,7 +58,7 @@ export class RemoteDraft {
       if (result.id !== this.id || result.revision !== ticket.expectedRevision! + 1 || result.archivedAt || canonicalJson(result.document) !== canonicalJson(ticket.document)) throw new Error('The server did not acknowledge the submitted map. Your current edits are still here.')
       this.tracker.acknowledge(ticket.sequence, result.revision); this.record = result; this.originalIsV1 = false
       this.draft.setBaseRevision(result.revision)
-      this.update({ kind: 'ready', revision: result.revision, text: `Saved to the local database · revision ${result.revision}` })
+      this.update({ kind: 'ready', revision: result.revision, text: `Saved to ${import.meta.env.PROD ? 'the database' : 'the local database'} · revision ${result.revision}` })
     } catch (error) {
       if (!this.active || generation !== this.generation) return
       this.tracker.fail(ticket.sequence)

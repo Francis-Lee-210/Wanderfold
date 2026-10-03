@@ -17,7 +17,7 @@ export function VersionIdentity({ id, contentHash, rulesVersion, assetPackId }: 
 }
 export function Dialog({ title, onClose, busy, returnFocus, children }: { title: string; onClose: () => void; busy: boolean; returnFocus?: () => HTMLElement | null; children: ReactNode }) {
   const modal = useModalDialog(onClose, busy, true, returnFocus)
-  return <div className="community-backdrop"><section role="dialog" aria-modal="true" aria-label={title} className="community-dialog" {...modal}><header><div><p className="eyebrow">PAPER WORKSHOP · PUBLICATION</p><h2>{title}</h2></div><button aria-label={`Close ${title}`} disabled={busy} onClick={onClose}>Close ×</button></header>{children}</section></div>
+  return <div className="community-backdrop"><section role="dialog" aria-modal="true" aria-label={title} className="community-dialog" {...modal}><header><div><p className="eyebrow">Publication</p><h2>{title}</h2></div><button aria-label={`Close ${title}`} disabled={busy} onClick={onClose}>Close ×</button></header>{children}</section></div>
 }
 export function MapPreview({ document, title }: { document: LevelDocumentV1 | LevelDocumentV2; title: string }) {
   const map = document.schemaVersion === 2 ? document : upgradeV1ToV2(document, title)

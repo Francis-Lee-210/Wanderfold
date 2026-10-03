@@ -1,0 +1,534 @@
+{
+  "status": "passed",
+  "recordedAt": "2026-10-03T10:46:45.143Z",
+  "transport": "actual loopback HTTP at http://127.0.0.1:3012",
+  "database": "127.0.0.1/swaybound_test",
+  "accounts": 3,
+  "syntheticCompletionReceiptsOnly": true,
+  "humanModerationPerformed": false,
+  "actualMobileGameplayPerformed": false,
+  "themes": [
+    {
+      "themeId": "glowworm-cave",
+      "assetPackId": "glowworm-gouache-v1",
+      "mapSize": "32x18",
+      "alpineBackground": null,
+      "savedVersionStatus": 201,
+      "independentPinAndQrResolves": true,
+      "temporarySyntheticReceipts": [
+        201,
+        201
+      ],
+      "crossOwnerSavedVersionStatus": 404,
+      "authorSelfReviewStatus": 403,
+      "fictionalModeratorApprovalStatus": 200,
+      "publicVersionNumber": 1,
+      "publicGrantStatus": 201,
+      "draftChangedAfterPublication": true,
+      "savedVersionAndPlaytestSnapshotUnchanged": true,
+      "publicVersionHashAndBackgroundUnchanged": true,
+      "publicSyntheticReceiptStatus": 201,
+      "ownerCanReadReceipt": true,
+      "otherAccountCannotReadReceipt": true,
+      "snapshotHash": "c4913a4f7169449823e72d3df8496fb34788f132dc01e6ed6a9e45b46c3827c6"
+    },
+    {
+      "themeId": "alpine-storm",
+      "assetPackId": "alpine-gouache-v1",
+      "mapSize": "32x64",
+      "alpineBackground": "mountain-modules-v1",
+      "savedVersionStatus": 201,
+      "independentPinAndQrResolves": true,
+      "temporarySyntheticReceipts": [
+        201,
+        201
+      ],
+      "crossOwnerSavedVersionStatus": 404,
+      "authorSelfReviewStatus": 403,
+      "fictionalModeratorApprovalStatus": 200,
+      "publicVersionNumber": 1,
+      "publicGrantStatus": 201,
+      "draftChangedAfterPublication": true,
+      "savedVersionAndPlaytestSnapshotUnchanged": true,
+      "publicVersionHashAndBackgroundUnchanged": true,
+      "publicSyntheticReceiptStatus": 201,
+      "ownerCanReadReceipt": true,
+      "otherAccountCannotReadReceipt": true,
+      "snapshotHash": "9990986d4a3966401e17b8952e97b480feb48d6659de3b95c7dff8ad98d085f2"
+    },
+    {
+      "themeId": "round-door-volcanic",
+      "assetPackId": "round-door-gouache-v1",
+      "mapSize": "32x18",
+      "alpineBackground": null,
+      "savedVersionStatus": 201,
+      "independentPinAndQrResolves": true,
+      "temporarySyntheticReceipts": [
+        201,
+        201
+      ],
+      "crossOwnerSavedVersionStatus": 404,
+      "authorSelfReviewStatus": 403,
+      "fictionalModeratorApprovalStatus": 200,
+      "publicVersionNumber": 1,
+      "publicGrantStatus": 201,
+      "draftChangedAfterPublication": true,
+      "savedVersionAndPlaytestSnapshotUnchanged": true,
+      "publicVersionHashAndBackgroundUnchanged": true,
+      "publicSyntheticReceiptStatus": 201,
+      "ownerCanReadReceipt": true,
+      "otherAccountCannotReadReceipt": true,
+      "snapshotHash": "6a344f629bdc832940c027e5a4170667b40f26c5ef403337c97fa388fa208e0a"
+    }
+  ],
+  "requests": [
+    {
+      "theme": "setup",
+      "method": "GET",
+      "path": "/api/v1/ready",
+      "status": 200
+    },
+    {
+      "theme": "setup",
+      "method": "POST",
+      "path": "/api/auth/sign-up/email",
+      "status": 200
+    },
+    {
+      "theme": "setup",
+      "method": "GET",
+      "path": "/api/auth/verify-email",
+      "status": 302
+    },
+    {
+      "theme": "setup",
+      "method": "POST",
+      "path": "/api/auth/sign-in/email",
+      "status": 200
+    },
+    {
+      "theme": "setup",
+      "method": "POST",
+      "path": "/api/auth/sign-up/email",
+      "status": 200
+    },
+    {
+      "theme": "setup",
+      "method": "GET",
+      "path": "/api/auth/verify-email",
+      "status": 302
+    },
+    {
+      "theme": "setup",
+      "method": "POST",
+      "path": "/api/auth/sign-in/email",
+      "status": 200
+    },
+    {
+      "theme": "setup",
+      "method": "POST",
+      "path": "/api/auth/sign-up/email",
+      "status": 200
+    },
+    {
+      "theme": "setup",
+      "method": "GET",
+      "path": "/api/auth/verify-email",
+      "status": 302
+    },
+    {
+      "theme": "setup",
+      "method": "POST",
+      "path": "/api/auth/sign-in/email",
+      "status": 200
+    },
+    {
+      "theme": "setup",
+      "method": "PUT",
+      "path": "/api/v1/author-profile",
+      "status": 200
+    },
+    {
+      "theme": "glowworm-cave",
+      "method": "POST",
+      "path": "/api/v1/drafts",
+      "status": 201
+    },
+    {
+      "theme": "glowworm-cave",
+      "method": "POST",
+      "path": "/api/v1/drafts/:id/saved-versions",
+      "status": 201
+    },
+    {
+      "theme": "glowworm-cave",
+      "method": "POST",
+      "path": "/api/v1/playtest-sessions",
+      "status": 201
+    },
+    {
+      "theme": "glowworm-cave",
+      "method": "POST",
+      "path": "/api/v1/playtest-sessions/resolve",
+      "status": 200
+    },
+    {
+      "theme": "glowworm-cave",
+      "method": "POST",
+      "path": "/api/v1/playtest-sessions/resolve",
+      "status": 200
+    },
+    {
+      "theme": "glowworm-cave",
+      "method": "POST",
+      "path": "/api/v1/playtest-sessions/:id/results",
+      "status": 201
+    },
+    {
+      "theme": "glowworm-cave",
+      "method": "POST",
+      "path": "/api/v1/playtest-sessions/:id/results",
+      "status": 201
+    },
+    {
+      "theme": "glowworm-cave",
+      "method": "GET",
+      "path": "/api/v1/drafts/:id/saved-versions/:id",
+      "status": 404
+    },
+    {
+      "theme": "glowworm-cave",
+      "method": "POST",
+      "path": "/api/v1/drafts/:id/submissions",
+      "status": 201
+    },
+    {
+      "theme": "glowworm-cave",
+      "method": "POST",
+      "path": "/api/v1/moderation/submissions/:id/decision",
+      "status": 403
+    },
+    {
+      "theme": "glowworm-cave",
+      "method": "POST",
+      "path": "/api/v1/moderation/submissions/:id/decision",
+      "status": 200
+    },
+    {
+      "theme": "glowworm-cave",
+      "method": "GET",
+      "path": "/api/v1/community/publications/:id/versions/1",
+      "status": 200
+    },
+    {
+      "theme": "glowworm-cave",
+      "method": "POST",
+      "path": "/api/v1/community/publications/:id/versions/1/play-grants",
+      "status": 201
+    },
+    {
+      "theme": "glowworm-cave",
+      "method": "PUT",
+      "path": "/api/v1/drafts/:id",
+      "status": 200
+    },
+    {
+      "theme": "glowworm-cave",
+      "method": "GET",
+      "path": "/api/v1/drafts/:id/saved-versions/:id",
+      "status": 200
+    },
+    {
+      "theme": "glowworm-cave",
+      "method": "GET",
+      "path": "/api/v1/playtest-sessions/:id",
+      "status": 200
+    },
+    {
+      "theme": "glowworm-cave",
+      "method": "POST",
+      "path": "/api/v1/playtest-sessions/resolve",
+      "status": 200
+    },
+    {
+      "theme": "glowworm-cave",
+      "method": "GET",
+      "path": "/api/v1/community/publications/:id/versions/1",
+      "status": 200
+    },
+    {
+      "theme": "glowworm-cave",
+      "method": "POST",
+      "path": "/api/v1/community/play-grants/:id/results",
+      "status": 201
+    },
+    {
+      "theme": "glowworm-cave",
+      "method": "GET",
+      "path": "/api/v1/author/publications/:id/play-results",
+      "status": 404
+    },
+    {
+      "theme": "glowworm-cave",
+      "method": "GET",
+      "path": "/api/v1/author/publications/:id/play-results",
+      "status": 200
+    },
+    {
+      "theme": "alpine-storm",
+      "method": "POST",
+      "path": "/api/v1/drafts",
+      "status": 201
+    },
+    {
+      "theme": "alpine-storm",
+      "method": "POST",
+      "path": "/api/v1/drafts/:id/saved-versions",
+      "status": 201
+    },
+    {
+      "theme": "alpine-storm",
+      "method": "POST",
+      "path": "/api/v1/playtest-sessions",
+      "status": 201
+    },
+    {
+      "theme": "alpine-storm",
+      "method": "POST",
+      "path": "/api/v1/playtest-sessions/resolve",
+      "status": 200
+    },
+    {
+      "theme": "alpine-storm",
+      "method": "POST",
+      "path": "/api/v1/playtest-sessions/resolve",
+      "status": 200
+    },
+    {
+      "theme": "alpine-storm",
+      "method": "POST",
+      "path": "/api/v1/playtest-sessions/:id/results",
+      "status": 201
+    },
+    {
+      "theme": "alpine-storm",
+      "method": "POST",
+      "path": "/api/v1/playtest-sessions/:id/results",
+      "status": 201
+    },
+    {
+      "theme": "alpine-storm",
+      "method": "GET",
+      "path": "/api/v1/drafts/:id/saved-versions/:id",
+      "status": 404
+    },
+    {
+      "theme": "alpine-storm",
+      "method": "POST",
+      "path": "/api/v1/drafts/:id/submissions",
+      "status": 201
+    },
+    {
+      "theme": "alpine-storm",
+      "method": "POST",
+      "path": "/api/v1/moderation/submissions/:id/decision",
+      "status": 403
+    },
+    {
+      "theme": "alpine-storm",
+      "method": "POST",
+      "path": "/api/v1/moderation/submissions/:id/decision",
+      "status": 200
+    },
+    {
+      "theme": "alpine-storm",
+      "method": "GET",
+      "path": "/api/v1/community/publications/:id/versions/1",
+      "status": 200
+    },
+    {
+      "theme": "alpine-storm",
+      "method": "POST",
+      "path": "/api/v1/community/publications/:id/versions/1/play-grants",
+      "status": 201
+    },
+    {
+      "theme": "alpine-storm",
+      "method": "PUT",
+      "path": "/api/v1/drafts/:id",
+      "status": 200
+    },
+    {
+      "theme": "alpine-storm",
+      "method": "GET",
+      "path": "/api/v1/drafts/:id/saved-versions/:id",
+      "status": 200
+    },
+    {
+      "theme": "alpine-storm",
+      "method": "GET",
+      "path": "/api/v1/playtest-sessions/:id",
+      "status": 200
+    },
+    {
+      "theme": "alpine-storm",
+      "method": "POST",
+      "path": "/api/v1/playtest-sessions/resolve",
+      "status": 200
+    },
+    {
+      "theme": "alpine-storm",
+      "method": "GET",
+      "path": "/api/v1/community/publications/:id/versions/1",
+      "status": 200
+    },
+    {
+      "theme": "alpine-storm",
+      "method": "POST",
+      "path": "/api/v1/community/play-grants/:id/results",
+      "status": 201
+    },
+    {
+      "theme": "alpine-storm",
+      "method": "GET",
+      "path": "/api/v1/author/publications/:id/play-results",
+      "status": 404
+    },
+    {
+      "theme": "alpine-storm",
+      "method": "GET",
+      "path": "/api/v1/author/publications/:id/play-results",
+      "status": 200
+    },
+    {
+      "theme": "round-door-volcanic",
+      "method": "POST",
+      "path": "/api/v1/drafts",
+      "status": 201
+    },
+    {
+      "theme": "round-door-volcanic",
+      "method": "POST",
+      "path": "/api/v1/drafts/:id/saved-versions",
+      "status": 201
+    },
+    {
+      "theme": "round-door-volcanic",
+      "method": "POST",
+      "path": "/api/v1/playtest-sessions",
+      "status": 201
+    },
+    {
+      "theme": "round-door-volcanic",
+      "method": "POST",
+      "path": "/api/v1/playtest-sessions/resolve",
+      "status": 200
+    },
+    {
+      "theme": "round-door-volcanic",
+      "method": "POST",
+      "path": "/api/v1/playtest-sessions/resolve",
+      "status": 200
+    },
+    {
+      "theme": "round-door-volcanic",
+      "method": "POST",
+      "path": "/api/v1/playtest-sessions/:id/results",
+      "status": 201
+    },
+    {
+      "theme": "round-door-volcanic",
+      "method": "POST",
+      "path": "/api/v1/playtest-sessions/:id/results",
+      "status": 201
+    },
+    {
+      "theme": "round-door-volcanic",
+      "method": "GET",
+      "path": "/api/v1/drafts/:id/saved-versions/:id",
+      "status": 404
+    },
+    {
+      "theme": "round-door-volcanic",
+      "method": "POST",
+      "path": "/api/v1/drafts/:id/submissions",
+      "status": 201
+    },
+    {
+      "theme": "round-door-volcanic",
+      "method": "POST",
+      "path": "/api/v1/moderation/submissions/:id/decision",
+      "status": 403
+    },
+    {
+      "theme": "round-door-volcanic",
+      "method": "POST",
+      "path": "/api/v1/moderation/submissions/:id/decision",
+      "status": 200
+    },
+    {
+      "theme": "round-door-volcanic",
+      "method": "GET",
+      "path": "/api/v1/community/publications/:id/versions/1",
+      "status": 200
+    },
+    {
+      "theme": "round-door-volcanic",
+      "method": "POST",
+      "path": "/api/v1/community/publications/:id/versions/1/play-grants",
+      "status": 201
+    },
+    {
+      "theme": "round-door-volcanic",
+      "method": "PUT",
+      "path": "/api/v1/drafts/:id",
+      "status": 200
+    },
+    {
+      "theme": "round-door-volcanic",
+      "method": "GET",
+      "path": "/api/v1/drafts/:id/saved-versions/:id",
+      "status": 200
+    },
+    {
+      "theme": "round-door-volcanic",
+      "method": "GET",
+      "path": "/api/v1/playtest-sessions/:id",
+      "status": 200
+    },
+    {
+      "theme": "round-door-volcanic",
+      "method": "POST",
+      "path": "/api/v1/playtest-sessions/resolve",
+      "status": 200
+    },
+    {
+      "theme": "round-door-volcanic",
+      "method": "GET",
+      "path": "/api/v1/community/publications/:id/versions/1",
+      "status": 200
+    },
+    {
+      "theme": "round-door-volcanic",
+      "method": "POST",
+      "path": "/api/v1/community/play-grants/:id/results",
+      "status": 201
+    },
+    {
+      "theme": "round-door-volcanic",
+      "method": "GET",
+      "path": "/api/v1/author/publications/:id/play-results",
+      "status": 404
+    },
+    {
+      "theme": "round-door-volcanic",
+      "method": "GET",
+      "path": "/api/v1/author/publications/:id/play-results",
+      "status": 200
+    }
+  ],
+  "authRateLimitWaitSeconds": 0,
+  "playtestResolveRateLimitWaitSeconds": 0,
+  "finishedAt": "2026-10-03T10:46:46.175Z",
+  "requestCount": 74
+}

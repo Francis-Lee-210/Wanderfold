@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:math';
 
 import '../levels/component_catalogue.dart';
+import '../levels/alpine_background.dart';
 import '../levels/level_document_v1.dart';
 import '../levels/level_document_v2.dart';
 import '../levels/level_json.dart';
@@ -123,6 +124,93 @@ const localPlaytestComponents = {
   ComponentKind.foldingBridge,
 };
 
+/// Closed, reviewed ordinary-map capabilities; authoring catalogue presence
+/// does not grant execution, and a test override may only narrow these sets.
+const localPlaytestComponentsByPack = {
+  'paper-theatre-v1': localPlaytestComponents,
+  'glowworm-gouache-v1': {
+    ComponentKind.playerSpawn,
+    ComponentKind.goal,
+    ComponentKind.checkpoint,
+    ComponentKind.slope,
+    ComponentKind.slideZone,
+    ComponentKind.headlamp,
+    ComponentKind.lightSwarm,
+    ComponentKind.fixedLamp,
+    ComponentKind.glowThread,
+    ComponentKind.crumblingLedge,
+    ComponentKind.lowArch,
+    ComponentKind.spikeUp,
+    ComponentKind.compassBridge,
+    ComponentKind.foldingBridge,
+    ComponentKind.prismBridge,
+  },
+  'alpine-gouache-v1': {
+    ComponentKind.playerSpawn,
+    ComponentKind.goal,
+    ComponentKind.checkpoint,
+    ComponentKind.slope,
+    ComponentKind.headlamp,
+    ComponentKind.crumblingLedge,
+    ComponentKind.rockfall,
+    ComponentKind.avalanche,
+    ComponentKind.blizzard,
+    ComponentKind.fallZone,
+    ComponentKind.climbWall,
+    ComponentKind.piton,
+    ComponentKind.foldingBridge,
+    ComponentKind.prismBridge,
+  },
+  'round-door-gouache-v1': {
+    ComponentKind.playerSpawn,
+    ComponentKind.goal,
+    ComponentKind.checkpoint,
+    ComponentKind.crumblingLedge,
+    ComponentKind.rockfall,
+    ComponentKind.flameVent,
+    ComponentKind.spikeUp,
+    ComponentKind.gate,
+    ComponentKind.tiltElevator,
+    ComponentKind.foldingBridge,
+    ComponentKind.prismBridge,
+  },
+};
+
+void validateLocalPlaytestRuntime(
+  LevelDocumentV2 level, {
+  Set<ComponentKind>? components,
+}) {
+  final supported = localPlaytestComponentsByPack[level.assetPackId];
+  const versionTwo = {
+    ComponentKind.windField,
+    ComponentKind.spikeUp,
+    ComponentKind.spikeDown,
+    ComponentKind.spikeLeft,
+    ComponentKind.spikeRight,
+    ComponentKind.compassBridge,
+    ComponentKind.prismBridge,
+    ComponentKind.railPlatform,
+    ComponentKind.pressureLift,
+    ComponentKind.tiltElevator,
+  };
+  if (supported == null ||
+      level.retiredCameraIssues.isNotEmpty ||
+      level.entities.any(
+        (entity) =>
+            !supported.contains(entity.kind) ||
+            (components != null && !components.contains(entity.kind)) ||
+            (entity.definitionVersion != 1 &&
+                !(entity.definitionVersion == 2 &&
+                    versionTwo.contains(entity.kind))),
+      ) ||
+      (level.alpineBackground != null &&
+          level.alpineBackground != alpineBackgroundVersion)) {
+    _invalid(
+      'Update the app: this version does not support the map’s art, background or mechanisms.',
+    );
+  }
+}
+
 class PlaytestSnapshot {
   const PlaytestSnapshot({
     required this.id,
@@ -155,7 +243,7 @@ class ResolvedPlaytest {
   factory ResolvedPlaytest.parse(
     Object? value, {
     DateTime? now,
-    Set<ComponentKind> components = localPlaytestComponents,
+    Set<ComponentKind>? components,
   }) {
     final record = playtestObject(value, [
       'sessionId',
@@ -199,20 +287,32 @@ class ResolvedPlaytest {
         hash = level.contentHash;
         rules = level.rulesVersion;
         pack = level.assetPackId;
-        if (level.retiredCameraIssues.isNotEmpty ||
-            title != level.title ||
-            level.entities.any((entity) => !components.contains(entity.kind))) {
+        validateLocalPlaytestRuntime(level, components: components);
+        if (title != level.title) {
           _invalid('This app does not support the snapshot.');
         }
       } else {
-        _invalid('Unsupported snapshot format.');
+        _invalid('Update the app to open this snapshot format.');
       }
-    } on LevelFormatException {
+    } on LevelFormatException catch (error) {
+      if (error.issues.any(
+        (issue) => const {
+          'THEME',
+          'ALPINE_BACKGROUND',
+          'RULES_VERSION',
+          'ASSET_PACK',
+          'DEFINITION_VERSION',
+        }.contains(issue.code),
+      )) {
+        _invalid(
+          'Update the app: this map requests an unsupported scene, background or mechanism version.',
+        );
+      }
       _invalid('The downloaded map is invalid or incomplete.');
     }
     if (raw['rulesVersion'] != rules ||
         raw['assetPackId'] != pack ||
-        pack != 'paper-theatre-v1') {
+        !localPlaytestComponentsByPack.containsKey(pack)) {
       _invalid('This app does not support the snapshot rules or art pack.');
     }
     if (playtestHash(raw['contentHash']) != hash) {

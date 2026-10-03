@@ -48,12 +48,35 @@ async function register(name) {
   return client
 }
 async function signIn(page, client) {
-  await page.goto(config.webOrigin)
-  await page.getByLabel('Username or email').fill(client.email)
-  await page.locator('input[name="password"]').fill(client.password)
-  await page.getByRole('button', { name: /Sign in/ }).click()
-  try { await page.getByRole('button', { name: /Create stage/ }).waitFor({ timeout: 10000 }) }
-  catch { throw new Error(`Sign-in did not open the stage collection: ${(await page.locator('body').innerText()).slice(0, 1000)}`) }
+  let status = 'no response observed'
+  let requests = 0, navigations = 0
+  const isSignIn = request => request.url().endsWith('/api/auth/sign-in/identity') && request.method() === 'POST'
+  const recordRequest = request => { if (isSignIn(request)) requests++ }
+  const recordNavigation = frame => { if (frame === page.mainFrame()) navigations++ }
+  const recordSignIn = response => {
+    if (isSignIn(response.request())) status = response.status()
+  }
+  page.on('request', recordRequest)
+  page.on('framenavigated', recordNavigation)
+  page.on('response', recordSignIn)
+  try {
+    await page.goto(config.webOrigin)
+    await page.getByLabel('Username or email').fill(client.email)
+    await page.locator('input[name="password"]').fill(client.password)
+    await page.getByRole('button', { name: /Sign in/ }).click()
+    await page.getByRole('button', { name: /Create stage/ }).waitFor({ timeout: 10000 })
+    assert.equal(status, 200, 'The stage collection must follow a successful identity sign-in')
+  } catch (cause) {
+    const formState = await page.locator('form').evaluateAll(forms => forms.map(form => ({
+      valid: form.checkValidity(),
+      fields: [...form.elements].filter(element => element.tagName === 'INPUT').map(element => ({ name: element.name, empty: element.value.length === 0, valid: element.validity.valid })),
+    })))
+    throw new Error(`Sign-in did not open the stage collection (HTTP ${status}; requests=${requests}; navigations=${navigations}; forms=${JSON.stringify(formState)}): ${(await page.locator('body').innerText()).slice(0, 1000)}`, { cause })
+  } finally {
+    page.off('request', recordRequest)
+    page.off('framenavigated', recordNavigation)
+    page.off('response', recordSignIn)
+  }
 }
 async function rejectBlockedRuntime(browser, client) {
   // Isolate this negative check so a cached runtime cannot conceal a failed load.
@@ -103,6 +126,8 @@ async function journey(browserType, name) {
     const canvas = authorPage.locator('.stage-column canvas').first()
     await canvas.click({ position: { x: 500, y: 125 } })
     await authorPage.getByPlaceholder('Search palette…').fill('')
+    await authorPage.locator('.resize-panel > summary').click()
+    await authorPage.locator('.resize-advanced > summary').click()
     await authorPage.getByLabel('Map columns').fill('34')
     await authorPage.getByRole('button', { name: 'Preview size' }).click()
     await authorPage.locator('.resize-analysis').getByText(/^Proposed boundary:.*34 × 18 cells\.$/).waitFor()
@@ -119,7 +144,8 @@ async function journey(browserType, name) {
     await authorPage.getByRole('button', { name: 'Play here' }).click()
     await waitForPlayableRuntime(authorPage)
     await authorPage.screenshot({ path: join(evidence, `${name}-browser-playtest.png`), fullPage: true })
-    await authorPage.getByRole('button', { name: 'Return to editor ↗' }).click()
+    await authorPage.getByRole('button', { name: 'Return to editor', exact: true }).click()
+    if (await authorPage.locator('.editor-action-share').getAttribute('open') === null) await authorPage.locator('.editor-action-share > summary').click()
     await authorPage.getByRole('button', { name: 'Phone playtest & results' }).click()
     const playtestResponse = authorPage.waitForResponse(response => response.url().endsWith('/api/v1/playtest-sessions') && response.request().method() === 'POST')
     await authorPage.getByRole('button', { name: 'Create playtest' }).click()
@@ -140,6 +166,7 @@ async function journey(browserType, name) {
     await authorPage.screenshot({ path: join(evidence, `${name}-fixed-phone-snapshot.png`), fullPage: true })
     await authorPage.getByRole('button', { name: 'Close playtest' }).click()
 
+    if (await authorPage.locator('.editor-action-share').getAttribute('open') === null) await authorPage.locator('.editor-action-share > summary').click()
     await authorPage.getByRole('button', { name: 'Publish' }).click()
     await authorPage.getByLabel('Stage description').fill('A fixed journey reviewed from another account.')
     await authorPage.getByRole('button', { name: 'Submit saved revision 2' }).click()
@@ -155,7 +182,7 @@ async function journey(browserType, name) {
     await moderatorPage.getByRole('button', { name: 'Approve version 1' }).click()
     await moderatorPage.getByRole('link', { name: /Open approved version/ }).waitFor()
     await moderatorPage.getByRole('link', { name: /Open approved version/ }).click()
-    await moderatorPage.getByText('APPROVED VERSION 1', { exact: false }).waitFor()
+    await moderatorPage.getByText('Approved version 1 ·', { exact: false }).waitFor()
     const publicBefore = await (await request(null, `/api/v1/community/publications/${history.publication.id}/versions/1`)).json()
     await moderatorPage.screenshot({ path: join(evidence, `${name}-approved-version.png`), fullPage: true })
 
@@ -170,6 +197,7 @@ async function journey(browserType, name) {
     assert.equal(detail.results.length, 1)
     assert.equal(detail.results[0].snapshotId, snapshot.id)
     assert.equal(detail.results[0].clientClaimed, true)
+    if (await authorPage.locator('.editor-action-share').getAttribute('open') === null) await authorPage.locator('.editor-action-share > summary').click()
     await authorPage.getByRole('button', { name: 'Phone playtest & results' }).click()
     await authorPage.getByText('A newer saved draft exists (revision 3).').waitFor()
     await authorPage.getByText('Client-reported pass').waitFor()

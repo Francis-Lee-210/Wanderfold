@@ -9,10 +9,12 @@ import 'package:journalocracy_mobile/gameplay/glowworm/sectioned_run.dart';
 import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
 import 'package:journalocracy_mobile/gameplay/world/level_checkpoint.dart';
 import 'package:journalocracy_mobile/levels/component_catalogue.dart';
+import 'package:journalocracy_mobile/levels/level_document_v2.dart';
 import 'package:journalocracy_mobile/levels/sectioned_stage.dart';
 
 import '../campaign/campaign_test.dart'
-    show CampaignFileBundle, MemoryCampaignStorage;
+    show CampaignFileBundle, MemoryCampaignStorage, campaignRun;
+import '../campaign/mobile_content_cleanup_test.dart' show savedAtFirstLantern;
 import 'sectioned_run_test.dart' as fixture;
 
 void main() {
@@ -134,6 +136,45 @@ void main() {
       }
     },
   );
+
+  test('one cold load retires experiments and migrates Sheep Trail without losing history', () async {
+    final library = await CampaignLibrary.bundled(bundle: CampaignFileBundle());
+    final id = CampaignLibrary.retiredExperimentStageIds.first;
+    final doc = LevelDocumentV2.parse(
+      jsonDecode(
+        File('test/fixtures/device_experiments/$id.v2.json').readAsStringSync(),
+      ),
+    );
+    final retired = OfficialLevel(
+      id: id,
+      chapter: 1,
+      number: 1,
+      summary: 'Historical experiment fixture',
+      briefing: [],
+      document: doc,
+    );
+    final progress = CampaignProgress()
+        .completed(retired, campaignRun())
+        .checkpointSaved(id, savedAtFirstLantern(doc))
+        .checkpointSaved('glowworm-cavern', checkpoint(0, 0));
+    final store = MemoryCampaignStorage()..value = progress;
+    final controller = CampaignController(
+      library: () async => library,
+      storage: () async => store,
+    );
+    addTearDown(controller.dispose);
+    await controller.load();
+    expect(controller.resumeWarnings.keys, [id]);
+    expect(store.value.resumes.keys, ['glowworm-cavern']);
+    expect(
+      store.value.resumes['glowworm-cavern']!.toJson(),
+      SectionedRun.migrateSaved(current, checkpoint(0, 0)).toJson(),
+    );
+    expect(store.value.cleared[id]!.toJson(), progress.cleared[id]!.toJson());
+    expect(store.value.lastStage, progress.lastStage);
+    expect(store.writes, 1);
+    expect(store.preserved, 0);
+  });
 
   test(
     'campaign cold load persists the exact safe revision without reset warning',

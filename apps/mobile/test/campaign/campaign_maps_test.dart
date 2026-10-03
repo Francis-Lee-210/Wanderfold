@@ -90,8 +90,9 @@ void main() {
         );
       }
     }
-    // Four colour and two brightness stations were retired from the official tutorials.
-    expect(fixedMarks, 18);
+    // Four colour and two brightness stations, then four standalone labs,
+    // were retired. All fourteen remaining official fixed marks stay protected.
+    expect(fixedMarks, 14);
   });
   test('editor-authored Firstlight Quay supports a grounded route across obstacles and one-way ledges', () {
     final sim = LevelSimulation.fromV2(

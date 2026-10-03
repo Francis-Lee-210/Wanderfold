@@ -44,8 +44,10 @@ class WorldInputFrame {
   WorldInputFrame(
     Map<ChannelSource, WorldSample> samples, {
     Map<ChannelSource, String> targets = const {},
+    Set<String> excludedEntityIds = const {},
   }) : samples = Map.unmodifiable(samples),
-       targets = Map.unmodifiable(targets) {
+       targets = Map.unmodifiable(targets),
+       excludedEntityIds = Set.unmodifiable(excludedEntityIds) {
     if (targets.keys.any((source) => !samples.containsKey(source)) ||
         targets.values.any((id) => id.isEmpty)) {
       throw ArgumentError(
@@ -69,6 +71,10 @@ class WorldInputFrame {
   /// Explicit live control can own one mechanism instead of broadcasting to
   /// every mechanism with the same channel. Unscoped fixtures remain unchanged.
   final Map<ChannelSource, String> targets;
+
+  /// A moving Marked shore may require a new user action without interrupting
+  /// other mechanisms that legitimately share its channel.
+  final Set<String> excludedEntityIds;
   WorldSample? usable(
     ChannelSource source,
     int tick, {
@@ -77,6 +83,7 @@ class WorldInputFrame {
   }) {
     final sample = samples[source];
     if (sample == null ||
+        (entityId != null && excludedEntityIds.contains(entityId)) ||
         (entityId != null &&
             targets[source] != null &&
             targets[source] != entityId) ||

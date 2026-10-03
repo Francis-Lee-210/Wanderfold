@@ -1,0 +1,54 @@
+# Initial Wanderfold deployment template. Review the paid resources in GUIDE.md before
+# applying. Auto-deploy stays off until exact-commit release checks are in place.
+# Apply the main-branch configuration only after the deployment work is merged.
+services:
+  - type: web
+    name: wanderfold
+    runtime: docker
+    branch: main
+    plan: 0.5c-512mb
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeployTrigger: 'off'
+    healthCheckPath: /api/v1/ready
+    maxShutdownDelaySeconds: 120
+    preDeployCommand: node node_modules/prisma/build/index.js migrate deploy --config deploy/prisma.config.ts
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: BETTER_AUTH_URL
+        value: https://wanderfold.app
+      - key: WEB_ORIGIN
+        value: https://wanderfold.app
+      # Internal URL only: append sslmode=require&uselibpqcompat=true (see GUIDE).
+      - key: DATABASE_URL
+        sync: false
+      - key: BETTER_AUTH_SECRET
+        sync: false
+      - key: PLAYTEST_PIN_HMAC_SECRET
+        sync: false
+      - key: MAIL_TRANSPORT
+        value: resend
+      - key: RESEND_API_KEY
+        sync: false
+      - key: MAIL_FROM
+        value: no-reply@mail.wanderfold.app
+      - key: MAIL_ENCRYPTION_KEY
+        sync: false
+      # Empty means NO trust. Set only after verifying the ingress boundary.
+      - key: TRUST_PROXY_CIDRS
+        sync: false
+      - key: ADMIN_USER_IDS
+        sync: false
+databases:
+  - name: wanderfold-db
+    plan: 0.1c-256mb
+    region: singapore
+    postgresMajorVersion: '16'
+    databaseName: wanderfold
+    diskSizeGB: 1
+    storageAutoscalingEnabled: false
+    ipAllowList: []

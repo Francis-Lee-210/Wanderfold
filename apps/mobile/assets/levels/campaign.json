@@ -78,7 +78,7 @@
       "number": 4,
       "kind": "story",
       "asset": "prism-crossing.v2.json",
-      "contentHash": "546efab9230b5849d0a23713d0b7abf4531664e9356bacd121e7327723032d7b",
+      "contentHash": "5f9d4947032aac1893e2a22b59749a1cdad5d3e3aa0d076cb3647f96e65aaacd",
       "title": "1-4 · Folding Crossing",
       "summary": "Lower a hinged paper bridge, hold its alignment, then cross at your own pace.",
       "briefing": [
@@ -94,7 +94,7 @@
       "number": 1,
       "kind": "story",
       "asset": "north-garden.v2.json",
-      "contentHash": "bd8a1f7060dce129f27df9c8ad19662a343014005674ca6e53b197eaf7c2be9b",
+      "contentHash": "a5c24a1a4f3f08ca172fb5e6dd22b388c14a1fb68d7fa72c79ed8c592e88c7a0",
       "title": "2-1 · North Garden",
       "summary": "Point the clock hand to 12 (north). Hold the gold arc to lock the bridge across the garden.",
       "briefing": [
@@ -110,7 +110,7 @@
       "number": 2,
       "kind": "story",
       "asset": "prism-observatory.v2.json",
-      "contentHash": "75f01cf0a57d2a4866571382f3d4fba90499e41d6d9760d6c1613a9837a34029",
+      "contentHash": "bc9966b8a9f5a26d5c5390c53df1d36c393db17ab952f03b97e18a403b4cec77",
       "title": "2-3 · Prism Observatory",
       "summary": "Turn a mirror toward its receiver and watch the light form the bridge in front of you.",
       "briefing": [
@@ -126,7 +126,7 @@
       "number": 3,
       "kind": "story",
       "asset": "chime-relay.v2.json",
-      "contentHash": "18d4a272d2dcf04213500efe279f3c05ce4797daf4ea24edb8c912086716e934",
+      "contentHash": "fd35d2f5ceffaf3952f8d30a54923155fc578bac49d2fc85bc20a2ce9fef76e4",
       "title": "2-4 · Chime Relay",
       "summary": "Reach the sound terrace and use one brief, soft sound to open the bellows route.",
       "briefing": [
@@ -141,7 +141,7 @@
       "number": 1,
       "kind": "story",
       "asset": "echo-workshop.v2.json",
-      "contentHash": "7f1b889c4748fb8d98eecb79cd6f7e65da361fc7f72f8a03baa2041de5e04871",
+      "contentHash": "9743c86c92e8979d85b2b9781605a44aef750a008fc61d7d279a1fa559922485",
       "title": "3-1 · Echo Workshop",
       "summary": "Pause at two listening stations and open the workshop crossings with gentle rhythms.",
       "briefing": [
@@ -157,7 +157,7 @@
       "number": 2,
       "kind": "story",
       "asset": "quiet-gallery.v2.json",
-      "contentHash": "1c36220908b22afd3c543b763b9b3eace836e898d44dc67bb4f14cb4f6093a50",
+      "contentHash": "7651ae8339ed9712151b247273052e27e518806664a7e05f3f85d12a0148364a",
       "title": "3-2 · Quiet Gallery",
       "summary": "Compare a soft voice with quiet, then charge the crystal before crossing the gallery.",
       "briefing": [
@@ -174,7 +174,7 @@
       "number": 3,
       "kind": "story",
       "asset": "shadow-theatre.v2.json",
-      "contentHash": "1baf080efd634c9495d28a3aae52f9c3a4a743c3f3965a21204e74b6dfdb0340",
+      "contentHash": "620c29319d4655e33b4b3fb042b98d64a6f5d97656ff3971dd54700d804ae45e",
       "title": "3-3 · Rhythm Theatre",
       "summary": "Climb the theatre terraces and open the final curtain with a gentle rhythm.",
       "briefing": [
@@ -190,7 +190,7 @@
       "number": 1,
       "kind": "story",
       "asset": "wind-and-colour.v2.json",
-      "contentHash": "42f823e1356eecb4d3cdacb2ba24a7ed9c892424852d153e87dd8f92b1f151f7",
+      "contentHash": "75ccbb6db736625fddb8d3dd9fcef79b678249751ee7758ede29426137770001",
       "title": "4-1 · Campus Lift",
       "summary": "Board the campus elevator, ride up and cross the ridge.",
       "briefing": [
@@ -205,7 +205,7 @@
       "number": 2,
       "kind": "story",
       "asset": "needle-walk.v2.json",
-      "contentHash": "74ebae38904751af0ff58e07d48cbb2331dc8f8155accb70bd2e501946f1586b",
+      "contentHash": "5eb7e59b269ebed0aeecd6c62b04954d2e7d975762c3148a88901dec29282497",
       "title": "4-2 · Needle Walk",
       "summary": "Reflect light to form a permanent bridge, then steady the separate timed paper crossing.",
       "briefing": [
@@ -222,7 +222,7 @@
       "number": 3,
       "kind": "story",
       "asset": "resonant-isles.v2.json",
-      "contentHash": "f9a3fb1d24ef342d72deb8715f8ae7f004243fc7e83fc727418d9e761e7e0359",
+      "contentHash": "9854ebb7048e7232816f530a046466ed886a2866c1e6aad7fd445dd33361728f",
       "title": "4-3 · Resonant Isles",
       "summary": "Wake the ferry with two quiet beats, then ride it between the islands.",
       "briefing": [
@@ -238,7 +238,7 @@
       "number": 4,
       "kind": "story",
       "asset": "homeward-light.v2.json",
-      "contentHash": "a385e216b34e5be119bfc133ac5df258b823cca8a2d389a6d9cc5bd3373a49f0",
+      "contentHash": "e370c7bd2817dc24bddfc42810c4f0e5db994fcdf34a747d414a7868c623d897",
       "title": "4-4 · Homeward Light",
       "summary": "Ride the lift, reflect light and keep a rhythm through the final city terraces.",
       "briefing": [
@@ -248,69 +248,6 @@
         "Tap the yellow hint if microphone access is needed. Stay quiet for two seconds, then make two soft beats about half a second apart. The rhythm locks and opens its door directly in the world. Capture stops automatically; pass the door and jump onto the upper terrace.",
         "Follow the upper terrace toward the city skyline and touch the harbour lantern.",
         "Jump the last break to the higher landing, then jump over the thorn and walk into the exit. Later lanterns retain earlier completed actions. Retry resets the room."
-      ]
-    },
-    {
-      "id": "uncover-lab",
-      "chapter": 1,
-      "number": 1,
-      "kind": "laboratory",
-      "asset": "uncover-lab.v2.json",
-      "contentHash": "2a49e3ccb534ff300609fa41aacc4f0747598390ff88da53d5ecd2c1144a6d8b",
-      "title": "Lab · Uncover Ward",
-      "summary": "Uncover a shield, cross the thorn band, and regain solid ground.",
-      "briefing": [
-        "Stand on the gold mark at the first lantern. Follow the yellow hint as the proximity sensor starts. Cover the proximity area briefly, then uncover it while staying still. On iPhone the screen may darken while covered; uncover it before continuing.",
-        "The release opens the door and activates a five-second ward directly in the world. Cross the thorn band while protected, reach the far lantern, then jump the single block.",
-        "If the ward expires before the thorns, return to the gold mark and cover then uncover again, or let the lantern restore the attempt. No continuous covering or movement of the device is required."
-      ]
-    },
-    {
-      "id": "ambient-lab",
-      "chapter": 1,
-      "number": 2,
-      "kind": "laboratory",
-      "asset": "ambient-lab.v2.json",
-      "contentHash": "19cee94160c138f571908a43a410f5b14c5b896fe4bc169dba215d5d39599f97",
-      "title": "Lab · Ambient Greenhouse",
-      "summary": "Sample ambient light on a safe terrace, then cross the opened greenhouse.",
-      "briefing": [
-        "Jump onto the flower terrace and stand on the gold mark by its lantern. On supported devices, ambient-light readings start there and the yellow hint shows what to do.",
-        "Let ordinary room light reach the device light sensor. Watch the petals open and hold until the flower is fully lit; its door then stays open. No intense light source is required.",
-        "Native ambient-light sensing is unavailable on iPhone. Camera brightness is a different input, and turning the phone cannot enable this sensor. The yellow hint reports the limitation; this experiment needs supported hardware. Authors can test equivalent light input in the web editor.",
-        "Walk to the next lantern and jump the three-cell gap. A fall restores that lantern with the door still open."
-      ]
-    },
-    {
-      "id": "pressure-lab",
-      "chapter": 1,
-      "number": 3,
-      "kind": "laboratory",
-      "asset": "pressure-lab.v2.json",
-      "contentHash": "f89014550d137cffcabe9030a52e1f50a3f965f4db2863af2f4841a841ad1df7",
-      "title": "Lab · Pressure Lighthouse",
-      "summary": "Sample the local environment once, then balance an island between two shores.",
-      "briefing": [
-        "Stand on the gold mark at the pressure lantern. Keep the phone still while real air-pressure readings settle; tap the yellow hint if access is needed. The island responds directly in the running game.",
-        "The measured environment value works against the island's fixed ballast. While the island rises, step off the gold mark when its top is about two tiles above the starting shore; leaving the mark stops its movement. There is no separate sampling page or ballast slider on the phone.",
-        "Jump to the stopped island, then jump to the higher shore. A fall restores the lantern and initial island position; return to the gold mark for another attempt.",
-        "Movement depends on actual pressure relative to the authored ballast, so some environments may not raise this island. This lab needs a working barometer; authors can test other environment and ballast values in the web editor.",
-        "Pressure is an environmental reading, not a small hand-height measurement. Do not squeeze the device, climb stairs or travel for this experiment."
-      ]
-    },
-    {
-      "id": "region-lab",
-      "chapter": 1,
-      "number": 4,
-      "kind": "laboratory",
-      "asset": "region-lab.v2.json",
-      "contentHash": "9694557adafe2b545d68b2f30903814b4bf5c7637b5231b71a5d7326a6cf26ea",
-      "title": "Lab · Region Star Map",
-      "summary": "Choose a local star chart and open an equally difficult optional route.",
-      "briefing": [
-        "Stand on the gold mark at the first lantern. If location access is needed, tap the yellow hint to allow a single coarse region reading while the game remains open. You can decline; without a usable reading, this native experiment stays inactive.",
-        "Watch the chart stars connect and the linked door open directly in the world. Any valid region forms an equally difficult route. No travel or background tracking is needed; coordinates never enter the level or replay.",
-        "Jump the single block, then start the next jump before the thorn to reach the thin star ledge and exit. Authors can test manual seeds in the web editor without location access."
       ]
     },
     {

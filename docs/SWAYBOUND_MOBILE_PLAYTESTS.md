@@ -4,11 +4,33 @@ This local milestone connects the workshop's immutable playtest API to the actua
 
 ## Run locally
 
-Start the loopback API, database and workshop using [local backend instructions](SWAYBOUND_LOCAL_BACKEND.md). Build the Flutter app with the pinned SDK. On the iOS simulator, choose **Enter workshop playtest**, enter the six-digit PIN or paste the Swaybound link shown by the editor, then choose **Load playtest**. Check the title, revision and SHA-256 before **Play verified snapshot**.
+For public testing, use [Wanderfold](https://wanderfold.app) and the
+[deployed mobile guide](DEPLOYED_MOBILE_TESTING.md). For isolated local testing,
+start the loopback API, database and workshop using the
+[local backend instructions](SWAYBOUND_LOCAL_BACKEND.md). Build the Flutter app
+with the pinned SDK and explicitly supply
+`--dart-define=SWAYBOUND_API_ORIGIN=http://127.0.0.1:3000` (or the actual port).
+On the iOS simulator, choose **Enter workshop playtest**, enter the six-digit
+PIN or paste the Swaybound link shown by the editor, then choose **Load playtest**.
+Check the title, revision and SHA-256 before **Play verified snapshot**.
 
-The app accepts only the restricted `swaybound://play/session?token=...` credential format or exactly six PIN digits. It cannot choose an API host from a link. `LocalPlaytestTransport` contacts `http://127.0.0.1:3000`, bypasses proxies, refuses redirects and limits each complete request to 15 seconds and each response to 1 MiB. Its fixed Origin matches the existing loopback API mutation policy. The current transport is for local simulator development. Android uses the explicit emulator-to-host port mapping in [Android local operation](SWAYBOUND_ANDROID_LOCAL.md); native installation and cold launch have been verified separately. The map download/report UI loop remains evidenced on iOS, not Android.
+The app accepts only the restricted `swaybound://play/session?token=...`
+credential format or exactly six PIN digits. It cannot choose an API host from
+a link. `LocalPlaytestTransport` uses the build's configured endpoint, defaulting
+to `https://wanderfold.app`; it bypasses proxies, refuses redirects and limits
+each complete request to 15 seconds and each response to 1 MiB. Hosted requests
+use the configured HTTPS Origin. Explicit loopback development uses
+`http://127.0.0.1:5173` as its browser Origin. Android local testing uses the
+emulator-to-host port mapping in [Android local operation](SWAYBOUND_ANDROID_LOCAL.md).
+The owner's iPhone Phone playtest report is recorded in
+[deployment issues and feedback](../DEPLOYMENT_ISSUES.md); Android public
+gameplay still needs its own evidence.
 
-No broad insecure HTTP exception was added to Android or iOS configuration. The encapsulated `dart:io` client owns these sockets; the relevant Flutter [network-policy note](https://docs.flutter.dev/release/breaking-changes/network-policy-ios-android) distinguishes Dart sockets from platform-native sockets. The actual iOS simulator download and report POST succeeded. Physical phones and public deployments need a separate, explicit transport configuration and acceptance stage.
+No broad insecure HTTP exception was added to Android or iOS configuration.
+The encapsulated `dart:io` client owns these sockets. Public requests retain TLS
+certificate validation. Earlier local simulator checks and current physical
+public testing are separate evidence; successful builds do not establish every
+device or gameplay scenario.
 
 A download is playable only after strict V1/V2 parsing, canonical SHA-256 verification, snapshot metadata agreement, supported rules/art/component checks and credential-expiry validation. The downloaded document is immutable. Loading a credential grants result access but does not prove solvability. No author login cookie is copied to the phone.
 

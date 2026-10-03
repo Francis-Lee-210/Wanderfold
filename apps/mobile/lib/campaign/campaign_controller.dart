@@ -66,6 +66,14 @@ class CampaignController extends ChangeNotifier {
         resumeWarnings[id] = 'The saved checkpoint is unavailable. Start this stage again; completed stages are kept.';
       }
       for (final entry in progress.resumes.entries.toList()) {
+        if (CampaignLibrary.retiredExperimentStageIds.contains(entry.key)) {
+          // Keep completion history and lastStage as historical records; only
+          // discard continuations that can no longer be opened by this build.
+          resumeWarnings[entry.key] =
+              'This stage has been retired. Its completion history is kept.';
+          _progress = _progress.checkpointSaved(entry.key, null);
+          continue;
+        }
         // Another local content branch may own this checkpoint. Keep it on
         // disk without making it playable or silently erasing its progress.
         if (!library!.levels.any((level) => level.id == entry.key) &&
@@ -122,7 +130,10 @@ class CampaignController extends ChangeNotifier {
   }
 
   bool canPlay(OfficialLevel level) =>
-      !loading && library != null && progress.unlocked(library!, level);
+      !loading &&
+      library != null &&
+      !CampaignLibrary.retiredExperimentStageIds.contains(level.id) &&
+      progress.unlocked(library!, level);
   void enter(OfficialLevel level) {
     _check(level);
     _progress = progress.entered(level.id);

@@ -1,0 +1,164 @@
+{
+  "status": "passed",
+  "transport": "actual loopback HTTP on isolated port 3011",
+  "database": "swaybound_test",
+  "accounts": 3,
+  "publishedVersions": 2,
+  "snapshotHash": "552993f42d1f8c4a9c5375687911956dc178a2883eaab41f1786a407b2859645",
+  "oldVersionUnchanged": true,
+  "hiddenAndBlockedIndependent": true,
+  "reportResolution": "action_taken",
+  "scope": "HTTP protocol and persistence only; no browser or mobile gameplay claim",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/auth/sign-up/email",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/sign-in/email",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/sign-up/email",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/sign-in/email",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/sign-up/email",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/sign-in/email",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/author-profile",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/drafts",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/drafts/c526a611-9d4a-4322-903b-6ae2b04f543c/submissions",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/community/publications/8043a8b0-e82f-40ba-b010-478d7dd3e0d4",
+      "status": 404
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/moderation/submissions/cc53eba6-98f8-4840-8362-2551bf4b989f/decision",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/submissions/cc53eba6-98f8-4840-8362-2551bf4b989f",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/moderation/submissions/cc53eba6-98f8-4840-8362-2551bf4b989f/decision",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/community/publications/8043a8b0-e82f-40ba-b010-478d7dd3e0d4/versions/1",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/drafts/c526a611-9d4a-4322-903b-6ae2b04f543c",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/drafts/c526a611-9d4a-4322-903b-6ae2b04f543c/submissions",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/moderation/submissions/42c40084-cf5a-47a8-8dfa-dfc5d8eff0e7/decision",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/community/publications/8043a8b0-e82f-40ba-b010-478d7dd3e0d4",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/community/publications/8043a8b0-e82f-40ba-b010-478d7dd3e0d4/versions/1",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/community/publications/8043a8b0-e82f-40ba-b010-478d7dd3e0d4/versions/1/reports",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/community/publications/8043a8b0-e82f-40ba-b010-478d7dd3e0d4/versions/1/reports",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/author/publications/8043a8b0-e82f-40ba-b010-478d7dd3e0d4/visibility",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/moderation/publications/8043a8b0-e82f-40ba-b010-478d7dd3e0d4/visibility",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/author/publications/8043a8b0-e82f-40ba-b010-478d7dd3e0d4/visibility",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/moderation/reports/e438f07f-608f-447e-a5a4-82ac4130c733/resolution",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/moderation/publications/8043a8b0-e82f-40ba-b010-478d7dd3e0d4/visibility",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/community/publications/8043a8b0-e82f-40ba-b010-478d7dd3e0d4",
+      "status": 404
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/author/publications/8043a8b0-e82f-40ba-b010-478d7dd3e0d4/visibility",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/community/publications/8043a8b0-e82f-40ba-b010-478d7dd3e0d4",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/community/my-reports",
+      "status": 200
+    }
+  ]
+}

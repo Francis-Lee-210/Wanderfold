@@ -111,8 +111,6 @@ class _StageRecord extends StatelessWidget {
           ? 'Previously cleared · This stage has been updated.'
           : !controller.canPlay(level) && preceding != null
           ? 'Clear ${preceding.title} to unlock this stage.'
-          : level.laboratory
-          ? 'This experiment is independent of story progress.'
           : 'You can reopen these instructions from Pause → Stage guide.',
       style: const TextStyle(color: PaperPalette.ink),
     );

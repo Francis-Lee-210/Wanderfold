@@ -45,6 +45,15 @@ void main() {
         }
         final old = _read('$_baseline/maps/$asset');
         final current = _read('assets/levels/$asset');
+        // #114 clears only the disabled decoration layers; the dedicated
+        // cleanup baseline test verifies every removed cell and other field.
+        final decorations = old['decorations'] as Map;
+        for (final layer in ['back', 'front']) {
+          decorations[layer] = List.filled(
+            (decorations[layer] as List).length,
+            'none',
+          );
+        }
         if (_retired[id] case final removed?) {
           old['title'] = current['title'];
           old['entities'] = (old['entities'] as List)
@@ -65,11 +74,7 @@ void main() {
             reason: '$id preserves all unrelated geometry and mechanisms',
           );
         } else {
-          expect(
-            File('assets/levels/$asset').readAsBytesSync(),
-            File('$_baseline/maps/$asset').readAsBytesSync(),
-            reason: id,
-          );
+          expect(current, old, reason: id);
         }
         expect(
           (current['channels'] as List).any(
@@ -124,7 +129,7 @@ void main() {
     final old = _read('$_baseline/maps/campaign.json');
     final current = _read('assets/levels/campaign.json');
     final expectedIds = (old['levels'] as List)
-        .where((e) => e['id'] != 'colour-garden')
+        .where((e) => !CampaignLibrary.retiredStageIds.contains(e['id']))
         .map((e) => e['id'])
         .toList();
     // Main added scenic 5-3 after this immutable campus baseline was captured.

@@ -46,7 +46,9 @@ MechanismSimulation _example(ComponentKind kind, {required bool activated}) {
   final sim = MechanismSimulation(level, LevelGeometry.fromV2(level).collision);
   if (!activated || definition.sources.isEmpty) return sim;
   final entity = level.entities.singleWhere((entity) => entity.id == 'device');
-  final source = definition.sources.first;
+  final source = level.channels
+      .singleWhere((c) => c.id == entity.binding)
+      .source;
   final value = kind == ComponentKind.compassBridge
       ? 0
       : (entity.parameters['target'] as int?) ??
@@ -87,7 +89,7 @@ void main() {
       ),
     );
     final replay = RunReplay.parse(
-      File('assets/replays/prism-crossing-folding-shore.json')
+      File('assets/replays/prism-crossing-folding-cleanup.json')
           .readAsStringSync(),
       level: level,
     );

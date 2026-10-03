@@ -114,6 +114,18 @@ describe('paper prefab presentation', () => {
     expect(current.end).toEqual(current.receiver)
   })
 
+  it.each([1, 2] as const)('retains v%s prism alignment and reflection angles when its devices move to the banks', definitionVersion => {
+    const e = entity('prismBridge', { definitionVersion, parameters: { ...componentDefaults('prismBridge'), target: 990, tolerance: 20 } })
+    for (const inputValue of [-995, -500, 0, 500, 990]) {
+      const original = paperPrismBeam(e, view({ inputValue })), banks = paperPrismBeam(e, view({ inputValue }), { x: 0, y: 0, width: 1024, height: 576 }, true)
+      expect(banks.aimed).toBe(original.aimed)
+      expect(banks.rotation).toBe(original.rotation)
+      expect(banks.mirror).toEqual([106, 162])
+      expect(banks.receiver).toEqual([342, 162])
+      if (banks.aimed) expect(banks.end).toEqual(banks.receiver)
+    }
+  })
+
   it('passes viewport bounds to the prism painter and accepts an offscreen source', () => {
     const e = entity('prismBridge', { definitionVersion: 2, parameters: { ...componentDefaults('prismBridge'), target: 0, tolerance: 20 } })
     const visible = { x: -400, y: 0, width: 100, height: 576 }

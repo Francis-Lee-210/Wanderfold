@@ -8,6 +8,7 @@ import { playtestRoutes } from '../playtests/routes.js'
 import { publishingRoutes } from '../publishing/routes.js'
 import { publicPlayRoutes } from '../public-play/routes.js'
 import { accountView } from '../auth/identity.js'
+import { communityRoutes } from '../community/routes.js'
 
 export async function productRoutes(app: FastifyInstance, services: Services) {
   const { config, auth, drafts } = services
@@ -23,17 +24,17 @@ export async function productRoutes(app: FastifyInstance, services: Services) {
     '/sign-up/email', '/sign-in/email', '/sign-out', '/verify-email', '/send-verification-email', '/request-password-reset', '/reset-password',
     '/sign-up/identity', '/sign-in/identity', '/account/username', '/account/email', '/account/password', '/confirm-email',
   ])
-  await app.register(cors, { origin: [config.webOrigin, config.authUrl], credentials: true, methods: ['GET', 'POST', 'PUT', 'PATCH', 'OPTIONS'], allowedHeaders: ['Content-Type', 'X-Swaybound-Account', 'Authorization'] })
+  await app.register(cors, { origin: [config.webOrigin, config.authUrl], credentials: true, methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'], allowedHeaders: ['Content-Type', 'X-Swaybound-Account', 'Authorization'] })
   app.addHook('onRequest', async (request, reply) => {
     reply.headers({ 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer' })
-    if (request.headers.host !== new URL(config.authUrl).host) throw new ApiError(403, 'HOST_NOT_ALLOWED', 'Use the configured local API host')
+    if (request.headers.host !== new URL(config.authUrl).host) throw new ApiError(403, 'HOST_NOT_ALLOWED', 'Use the configured API host')
     if (request.method !== 'GET' && request.method !== 'OPTIONS' && ![config.webOrigin, config.authUrl].includes(request.headers.origin ?? '')) throw new ApiError(403, 'ORIGIN_NOT_ALLOWED', 'Use the configured application origin')
   })
 
   const authHeaders = (request: FastifyRequest) => {
     const headers = fromNodeHeaders(request.headers)
-    // The listener does not trust proxies. Never accept a client-supplied IP
-    // header as the identity used by authentication rate limiting.
+    // Fastify trusts only the explicitly configured proxy CIDRs. Always
+    // overwrite the client-supplied authentication IP header with its result.
     headers.set('x-swaybound-client-ip', request.ip)
     return headers
   }
@@ -42,7 +43,7 @@ export async function productRoutes(app: FastifyInstance, services: Services) {
     if (!session) throw new ApiError(401, 'UNAUTHENTICATED', 'Sign in to continue')
     const current = await services.database.user.findUnique({ where: { id: session.user.id } })
     if (!current) throw new ApiError(401, 'UNAUTHENTICATED', 'Sign in to continue')
-    if (current.emailEnabled && !current.emailVerified) throw new ApiError(403, 'EMAIL_UNVERIFIED', 'Verify your local email first')
+    if (current.emailEnabled && !current.emailVerified) throw new ApiError(403, 'EMAIL_UNVERIFIED', 'Verify your email first')
     // A browser tab may hold an old account's map after another tab changes
     // their shared session cookie. This is a precondition, never authority.
     const expectedAccount = request.headers['x-swaybound-account']
@@ -65,12 +66,12 @@ export async function productRoutes(app: FastifyInstance, services: Services) {
     if (scopedPasswordReset) authUrl.pathname = '/api/auth/reset-identity-password'
     if (scopedResetRequest) authUrl.pathname = '/api/auth/request-identity-password-reset'
     const { result: response, flush: flushRequestMail } = await services.mail.withRequest(() => auth.handler(new Request(authUrl, { method: request.method, headers: authHeaders(request), ...(authBody === undefined ? {} : { body: JSON.stringify(authBody) }) })))
-    // Better Auth may swallow mail callback errors, so confirm the local
-    // capture. Its outcome never changes the reply: the reply is identical for
+    // Better Auth may swallow mail callback errors, so confirm durable mail
+    // persistence. Its outcome never changes the reply: it is identical for
     // every address, so a per-request error would expose account existence.
     if (request.method === 'POST' && mailRoutes.includes(`/api/auth${path}`)) {
       try { await flushRequestMail() }
-      catch { request.log.error({ code: 'MAIL_CAPTURE_UNAVAILABLE', url: request.url }, 'Local mail capture failed; the accepted reply was kept account-neutral') }
+      catch { request.log.error({ code: 'MAIL_DELIVERY_UNAVAILABLE', requestId: request.id }, 'Mail persistence failed; the reply was kept account-neutral') }
     }
     reply.code(response.status)
     for (const [key, value] of response.headers) if (key !== 'set-cookie') reply.header(key, value)
@@ -114,4 +115,5 @@ export async function productRoutes(app: FastifyInstance, services: Services) {
   await playtestRoutes(app, services, user)
   await publishingRoutes(app, services, user)
   await publicPlayRoutes(app, services, user)
+  await communityRoutes(app, services, user)
 }

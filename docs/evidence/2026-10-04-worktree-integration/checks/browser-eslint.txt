@@ -1,0 +1,1 @@
+Pinned Node ESLint: router-browser-check.mjs, theme-authoring-browser-check.mjs, editor-geometry-browser-check.mjs; exit code 0.

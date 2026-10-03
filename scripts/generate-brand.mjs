@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { deflateSync } from 'node:zlib';
 import { candidates, selectedId, background, palette } from '../art/brand/source.mjs';
+import { webMark, webPalette } from '../art/brand/web-source.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const check = process.argv.includes('--check');
@@ -20,8 +21,8 @@ function mark(candidate, x, y, size, silhouette = false) {
   }));
 }
 function icon(candidate, size) { return [rect(background, 0, 0, size, size), ...mark(candidate, 0, 0, size)]; }
-function svg(width, height, shapes) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="Swaybound folded light"><title>Swaybound folded light</title>${shapes.map(({ color, points }) => `<polygon fill="${color}" points="${points.map(value => Number(value.toFixed(4))).join(' ')}"/>`).join('')}</svg>\n`;
+function svg(width, height, shapes, title = 'Swaybound folded light') {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${title}"><title>${title}</title>${shapes.map(({ color, points }) => `<polygon fill="${color}" points="${points.map(value => Number(value.toFixed(4))).join(' ')}"/>`).join('')}</svg>\n`;
 }
 const crcTable = Uint32Array.from({ length: 256 }, (_, index) => {
   let n = index;
@@ -117,12 +118,40 @@ outputs.set('art/brand/swaybound-1024.png', png(1024, 1024, icon(selected, 1024)
 outputs.set('apps/web/public/swaybound.svg', svg(100, 100, icon(selected, 100)));
 outputs.set('apps/web/public/swaybound-32.png', png(32, 32, icon(selected, 32)));
 outputs.set('apps/web/public/swaybound-180.png', png(180, 180, icon(selected, 180)));
+
+// Web identity has its own master; legacy references above stay intact.
+const webIcon = size => [rect(webPalette.paper, 0, 0, size, size), ...mark(webMark, 0, 0, size)];
+const webSvg = svg(100, 100, mark(webMark, 0, 0, 100), webMark.title);
+outputs.set('art/brand/wanderfold.svg', webSvg);
+outputs.set('apps/web/public/wanderfold.svg', webSvg);
+outputs.set('apps/web/public/wanderfold-32.png', png(32, 32, webIcon(32)));
+outputs.set('apps/web/public/wanderfold-180.png', png(180, 180, webIcon(180)));
+const webSizes = [rect(webPalette.paper, 0, 0, 560, 192), rect(webPalette.ink, 0, 192, 560, 192)];
+for (let row = 0; row < 2; row++) {
+  let x = 24;
+  for (const size of [16, 32, 64, 128]) {
+    webSizes.push(...caption(String(size), x, row * 192 + 20, row ? webPalette.paper : webPalette.ink));
+    const y = row * 192 + 44 + (128 - size) / 2;
+    webSizes.push(rect(webPalette.paper, x, y, size, size), ...mark(webMark, x, y, size));
+    x += size + 40;
+  }
+}
+outputs.set('art/brand/previews/wanderfold-small-light-dark.svg', svg(560, 384, webSizes, 'Wanderfold 16, 32, 64 and 128 pixel icon comparison'));
+outputs.set('art/brand/previews/wanderfold-small-light-dark.png', png(560, 384, webSizes));
 const hash = data => createHash('sha256').update(data).digest('hex');
 outputs.set('art/brand/manifest.json', JSON.stringify({
-  version: 1, selected: selectedId, paletteSource: 'art/paper-theatre/source.mjs',
+  version: 2, selected: selectedId, paletteSource: 'art/paper-theatre/source.mjs',
   sourceSha256: hash(await readFile(resolve(root, 'art/brand/source.mjs'))),
   generatorSha256: hash(await readFile(fileURLToPath(import.meta.url))),
   paletteSha256: hash(JSON.stringify(palette)),
+  web: {
+    selected: webMark.id,
+    source: 'art/brand/web-source.mjs',
+    sourceSha256: hash(await readFile(resolve(root, 'art/brand/web-source.mjs'))),
+    palette: webPalette,
+    svgBackground: 'transparent',
+    pngBackground: webPalette.paper,
+  },
   raster: '4x scanline supersampling; opaque 8-bit RGB PNG; deterministic Node zlib',
   provenance: 'Original code-authored polygon artwork. No external images, fonts, samples or AI-generated bitmap assets.',
   files: Object.fromEntries([...outputs].map(([path, data]) => [path, { sha256: hash(data), bytes: Buffer.byteLength(data) }])),
@@ -133,4 +162,4 @@ for (const [name, content] of outputs) {
     if (!(await readFile(path)).equals(expected)) throw new Error(`Brand asset drift: ${name}`);
   } else { await mkdir(dirname(path), { recursive: true }); await writeFile(path, expected); }
 }
-console.log(`${check ? 'Verified' : 'Generated'} ${outputs.size} brand files; selected ${selectedId}.`);
+console.log(`${check ? 'Verified' : 'Generated'} ${outputs.size} brand files; legacy ${selectedId}, Web ${webMark.id}.`);

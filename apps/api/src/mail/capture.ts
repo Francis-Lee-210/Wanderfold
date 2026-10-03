@@ -57,7 +57,7 @@ export class MailCapture {
     }
   }
 
-  private async write(message: Pick<CapturedMail, 'to' | 'subject' | 'url'>) {
+  protected async write(message: Pick<CapturedMail, 'to' | 'subject' | 'url'>) {
     if (!this.origins.includes(new URL(message.url).origin) || message.to.length > 320 || message.subject.length > 160) {
       throw new Error('Invalid local email')
     }

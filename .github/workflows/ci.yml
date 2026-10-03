@@ -27,9 +27,13 @@ jobs:
     # CI_RUNNER is a temporary repository variable for an explicitly managed
     # self-hosted runner. Removing it immediately restores GitHub-hosted CI.
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
-    # A job's timeout is chosen before path detection: all PRs get 10 minutes,
-    # including configuration PRs; main and intentional manual runs get 15.
-    timeout-minutes: ${{ github.event_name == 'pull_request' && 10 || 15 }}
+    # Choose the budget before path detection. The persistent Mac needs room
+    # for sequential full checks and cleanup; hosted PRs keep their 10 minutes.
+    timeout-minutes: ${{ github.event_name == 'pull_request' && vars.CI_RUNNER == '' && 10 || 15 }}
+    # Keep jsdom suites from competing across every core on the persistent Mac.
+    # Vitest reads this for both lightweight and full npm checks.
+    env:
+      VITEST_MAX_WORKERS: '2'
 
     steps:
       - name: Check out repository
@@ -118,4 +122,6 @@ jobs:
       - name: Test Mobile
         if: steps.scope.outputs.mobile == 'true'
         working-directory: apps/mobile
-        run: flutter test --no-pub
+        # Bound raster-heavy scene tests and real-clock sensor tests on the Mac.
+        # Keep the original assertions and per-test timeouts.
+        run: flutter test --no-pub --concurrency=2

@@ -16,7 +16,7 @@ export function manyLongRails() {
     const x = index * 5, y = 4;
     map.entities.push({ id: `rail-${index}`, kind, definitionVersion: definition.version, x, y,
       width: definition.width[2], height: definition.height[2], rotation: 0,
-      parameters: componentDefaults(kind), binding: 'tilt', activation: { x, y: 7, width: 3, height: 2 },
+      parameters: componentDefaults(kind), binding: 'tilt', activation: null,
       track: Array.from({ length: 8 }, (_, step) => ({ x: step % 2 ? 1362 : x, y })),
     });
   }

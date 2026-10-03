@@ -20,6 +20,8 @@ import '../campus/campus_scene.dart';
 import '../glowworm/gouache_assets.dart';
 import '../glowworm/gouache_scene.dart';
 import '../alpine/alpine_scene.dart';
+import '../alpine/alpine_module_cache.dart';
+import '../round_door/round_door_map_scene.dart';
 
 class LevelGame extends FlameGame {
   LevelGame({
@@ -111,6 +113,7 @@ class LevelGame extends FlameGame {
   bool _removed = false;
   GouacheAssets? _gouache;
   GouacheAssets? _campus;
+  AlpineModuleCache? _mountainModules;
 
   @override
   Color backgroundColor() => PaperPalette.mist;
@@ -148,17 +151,33 @@ class LevelGame extends FlameGame {
       return;
     }
     if (documentV2?.assetPackId == 'glowworm-gouache-v1' ||
-        documentV2?.assetPackId == 'alpine-gouache-v1') {
+        documentV2?.assetPackId == 'alpine-gouache-v1' ||
+        documentV2?.assetPackId == 'round-door-gouache-v1') {
       final assets = await GouacheAssets.load(
+        assetIds: documentV2!.assetPackId == 'round-door-gouache-v1'
+            ? roundDoorMapAssetIds
+            : null,
         chapterCues: true,
         root: documentV2!.assetPackId == 'alpine-gouache-v1'
             ? 'assets/art/alpine'
+            : documentV2!.assetPackId == 'round-door-gouache-v1'
+            ? 'assets/art/round-door'
             : 'assets/art/glowworm',
+        extraRoot: documentV2!.alpineBackground == null
+            ? null
+            : 'assets/art/alpine-mountain-modules',
       );
       if (_removed) {
         assets.dispose();
       } else {
         _gouache = assets;
+        if (documentV2!.alpineBackground != null) {
+          final modules = AlpineModuleCache(assets, documentV2!);
+          _mountainModules = modules;
+          await modules.prepare(
+            Rect.fromLTWH(0, math.max(0, simulation.player.y - 500), 1024, 768),
+          );
+        }
       }
       return;
     }
@@ -196,6 +215,15 @@ class LevelGame extends FlameGame {
           assets: assets,
           world: simulation,
           reducedMotion: reducedMotion,
+          modules: _mountainModules,
+        ).paint(canvas, Size(canvasSize.x, canvasSize.y));
+        return;
+      }
+      if (documentV2!.assetPackId == 'round-door-gouache-v1') {
+        RoundDoorMapScene(
+          assets: assets,
+          world: simulation,
+          reducedMotion: reducedMotion,
         ).paint(canvas, Size(canvasSize.x, canvasSize.y));
         return;
       }
@@ -203,7 +231,7 @@ class LevelGame extends FlameGame {
         assets: assets,
         world: simulation,
         reducedMotion: reducedMotion,
-        outdoor: !documentV2!.entities.any((e) => e.kind.name == 'headlamp'),
+        outdoor: ordinaryCaveOutdoors(documentV2!),
         time: simulation.elapsedSeconds,
       ).paint(canvas, Size(canvasSize.x, canvasSize.y));
     } else {
@@ -394,6 +422,7 @@ class LevelGame extends FlameGame {
     clearInput();
     _removed = true;
     hudRevision.dispose();
+    _mountainModules?.dispose();
     _gouache?.dispose();
     _campus?.dispose();
     super.onRemove();

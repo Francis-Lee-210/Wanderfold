@@ -1,5 +1,7 @@
 # V2 mobile presentation evidence — 2026-09-08
 
+Historical evidence: the bundled workshop sample was removed on 2026-10-04. Its original browser export remains at `../2026-09-08-editor/authored-map.v2.json` for regression checks.
+
 Local iPhone 16e simulator, iOS 26.3, UDID `AD6D9C31-ED62-4BF8-AE35-FFCE7D839D49`. The Flutter iOS simulator debug build was installed and launched through `simctl`; UI actions and screenshots used the CUA Simulator app interface. No physical device or signed-device installation was used.
 
 ## Map identity and observed journey

@@ -1,0 +1,134 @@
+{
+  "suite": "editor-placement-input-before",
+  "startedAt": "2026-10-01T09:03:06.307Z",
+  "status": "failed",
+  "boundary": {
+    "transport": "Fictional verified owner; intercepted requests and in-memory revision records. No real account, database, external API, email, publication, or physical sensor.",
+    "hooks": "Canvas transforms/drawImage and compiled Dart bridge calls are observed without changing arguments, outputs, state, clock or physics.",
+    "runtime": "Production compiled Dart plus real browser keyboard; no fabricated runtime state.",
+    "screenshots": "Only fictional fixture maps/account details."
+  },
+  "runtimeSha256": "019d8e1a274566350f70367e5413e231e605b7bd3a794bd10b9efac26732667f",
+  "uiLabels": {
+    "save": "Save draft",
+    "duplicate": "Duplicate level"
+  },
+  "sourceSha256": {
+    "apps/web/src/editor/Workshop.tsx": "61de4d82718c8188681ae131d2fe331401104ad2c04e9022860c87653f6b2eb4",
+    "apps/web/src/editor/view/MapCanvas.tsx": "7b871f3aee59477ec48a49a8b63fe01acda8fc023e0e2825302e718477422407",
+    "apps/web/src/editor/core/placement-config.ts": "77f9cd7e120a818e9cc537c1e92fd7b464c5af40e1e16eeb275fbcb7e4a891bf",
+    "apps/web/src/editor/core/editor-model.ts": "be8b5f2ff41a30be8eca4b354625e704efc8ec9d5aa14f4db927e29abb46b514"
+  },
+  "results": [
+    {
+      "browser": "chromium",
+      "scenario": "click-pending-height",
+      "status": "failed",
+      "timingsMs": {
+        "open": 926.9
+      },
+      "pendingInput": "12",
+      "ghostBeforeCommit": {
+        "width": 24,
+        "height": 18
+      },
+      "inputAfterCommit": "12",
+      "ghostAfterCommit": {
+        "width": 24,
+        "height": 12
+      },
+      "committed": {
+        "x": 0,
+        "y": 0,
+        "width": 24,
+        "height": 18
+      },
+      "usedLatestSize": false,
+      "error": "Direct placement must commit the pending 12-row input\n\n18 !== 12\n"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "palette-drag-pending-height",
+      "status": "failed",
+      "timingsMs": {
+        "open": 548
+      },
+      "pendingInput": "12",
+      "ghostBeforeCommit": {
+        "width": 24,
+        "height": 18
+      },
+      "inputAfterCommit": "12",
+      "ghostAfterCommit": {
+        "width": 24,
+        "height": 18
+      },
+      "committed": {
+        "x": 0,
+        "y": 0,
+        "width": 24,
+        "height": 18
+      },
+      "usedLatestSize": false,
+      "error": "Direct placement must commit the pending 12-row input\n\n18 !== 12\n"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "click-pending-height",
+      "status": "failed",
+      "timingsMs": {
+        "open": 724.1
+      },
+      "pendingInput": "12",
+      "ghostBeforeCommit": {
+        "width": 24,
+        "height": 18
+      },
+      "inputAfterCommit": "12",
+      "ghostAfterCommit": {
+        "width": 24,
+        "height": 12
+      },
+      "committed": {
+        "x": 0,
+        "y": 0,
+        "width": 24,
+        "height": 18
+      },
+      "usedLatestSize": false,
+      "error": "Direct placement must commit the pending 12-row input\n\n18 !== 12\n"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "palette-drag-pending-height",
+      "status": "failed",
+      "timingsMs": {
+        "open": 570.7
+      },
+      "pendingInput": "12",
+      "ghostBeforeCommit": {
+        "width": 24,
+        "height": 18
+      },
+      "inputAfterCommit": "12",
+      "ghostAfterCommit": {
+        "width": 24,
+        "height": 18
+      },
+      "committed": {
+        "x": 0,
+        "y": 0,
+        "width": 24,
+        "height": 18
+      },
+      "usedLatestSize": false,
+      "error": "Direct placement must commit the pending 12-row input\n\n18 !== 12\n"
+    }
+  ],
+  "requestedBrowsers": [
+    "chromium",
+    "webkit"
+  ],
+  "completeBrowserMatrix": true,
+  "finishedAt": "2026-10-01T09:03:12.845Z"
+}

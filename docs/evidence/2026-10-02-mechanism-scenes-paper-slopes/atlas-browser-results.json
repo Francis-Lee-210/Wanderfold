@@ -1,0 +1,31 @@
+{
+  "htmlSha256": "868702f07a9af578393f7b75f5787f1832ea9f30dfc8563139a0315307b010ff",
+  "boundary": "Standalone HTML; exact local production editor captures and validated fictional fixtures. No real accounts, API writes or fabricated runtime states.",
+  "fixtures": 103,
+  "sceneImages": 99,
+  "explicitErrors": 4,
+  "results": [
+    {
+      "browser": "chromium",
+      "status": "passed",
+      "downloads": 12,
+      "localDefault": true,
+      "allMechanismDetails": 10,
+      "desktopAndPhone": true,
+      "preservedVersionIsolation": true,
+      "externalRequests": 0,
+      "pageErrors": 0
+    },
+    {
+      "browser": "webkit",
+      "status": "passed",
+      "downloads": 12,
+      "localDefault": true,
+      "allMechanismDetails": 10,
+      "desktopAndPhone": true,
+      "preservedVersionIsolation": true,
+      "externalRequests": 0,
+      "pageErrors": 0
+    }
+  ]
+}

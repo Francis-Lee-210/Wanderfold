@@ -298,13 +298,6 @@ class SwayboundHome extends StatelessWidget {
         trailing: const Icon(Icons.chevron_right),
         onTap: () => _open(context, PlaytestPage(services: playtests)),
       ),
-      ListTile(
-        leading: const Icon(Icons.grid_view),
-        title: const Text('Built-in workshop sample'),
-        subtitle: const Text('Included offline demo.'),
-        trailing: const Icon(Icons.chevron_right),
-        onTap: () => _open(context, const BundledLevelPage(workshop: true)),
-      ),
     ],
   );
   Widget _more(BuildContext context) => _HomeMenuPage(

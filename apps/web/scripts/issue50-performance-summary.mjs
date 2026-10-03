@@ -18,6 +18,7 @@ export function performanceSummary(runs) {
     assert.equal(run.measurementHarnessSha256, runs[0].measurementHarnessSha256, 'Use the same corrected harness for all four runs')
     assert.deepEqual(run.environment, runs[0].environment, 'Do not compare runs from different environments')
     assert.match(run.sourceRevision, /^[a-f0-9]{40}$/)
+    assert.match(run.dependencyLockSha256, /^[a-f0-9]{64}$/, 'Record each revision\'s locked dependencies')
     assert.equal(run.records.length, 6, 'Expected three samples of each fixture')
     for (const fixture of fixtures) {
       const records = run.records.filter(record => record.fixture === fixture)
@@ -39,10 +40,14 @@ export function performanceSummary(runs) {
   }
   assert.equal(runs[0].sourceRevision, runs[1].sourceRevision, 'Baseline repeats must measure the same revision')
   assert.equal(runs[2].sourceRevision, runs[3].sourceRevision, 'Branch repeats must measure the same revision')
+  assert.equal(runs[0].dependencyLockSha256, runs[1].dependencyLockSha256, 'Baseline repeats must use the same locked dependencies')
+  assert.equal(runs[2].dependencyLockSha256, runs[3].dependencyLockSha256, 'Branch repeats must use the same locked dependencies')
   const lines = [
     '# Generated performance observations', '',
     `Baseline: \`${runs[0].sourceRevision}\`. Branch: \`${runs[2].sourceRevision}\`.`,
     `Measurement version: ${MEASUREMENT_VERSION}. Harness SHA-256: \`${runs[0].measurementHarnessSha256}\`.`, '',
+    `Npm lock SHA-256: baseline \`${runs[0].dependencyLockSha256}\`; branch \`${runs[2].dependencyLockSha256}\`.`,
+    'Each revision installs its own locked application dependencies. The harness, browser and toolchain are held constant. Different locks make this a whole-revision comparison, not a claim about code-only performance effects.', '',
     'Each range is the minimum–maximum of two per-run medians. Each median is the middle of three sorted response times for the same action and fixture. Round only the displayed endpoints to one decimal place; do not pool the six samples or average medians.', '',
     '| Action | Representative baseline / branch (ms) | Maximum baseline / branch (ms) |',
     '| --- | ---: | ---: |',

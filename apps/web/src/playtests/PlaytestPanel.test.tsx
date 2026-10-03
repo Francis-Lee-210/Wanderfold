@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { PlaytestPanel } from './PlaytestPanel'
 import { AccessVault } from './access-vault'
@@ -24,7 +24,7 @@ function transport(initiallyCreated = true) {
 it('blocks new playtests with unsaved edits and creates a QR/PIN only for the saved revision', async () => {
   const fetcher = transport(false)
   const view = render(<PlaytestPanel owner="alice" draftId={draftId} sync={{ ...sync, dirty: true }} onClose={() => {}} />)
-  await screen.findByText('Your next rehearsal starts here.')
+  await screen.findByRole('heading', { name: 'No phone playtests yet' })
   expect(screen.getByRole('button', { name: 'Create playtest' })).toBeDisabled()
   view.rerender(<PlaytestPanel owner="alice" draftId={draftId} sync={sync} onClose={() => {}} />)
   fireEvent.click(screen.getByRole('button', { name: 'Create playtest' }))
@@ -33,6 +33,45 @@ it('blocks new playtests with unsaved edits and creates a QR/PIN only for the sa
   const create = fetcher.mock.calls.find(([url, options]) => String(url).endsWith('/api/v1/playtest-sessions') && options?.method === 'POST')
   expect(JSON.parse(String(create?.[1]?.body))).toMatchObject({ draftId, expectedRevision: 2 })
   expect(create?.[1]?.headers).toMatchObject({ 'X-Swaybound-Account': 'alice' })
+})
+it('returns unsaved edits to the editor without creating or saving a playtest', async () => {
+  const fetcher = transport(false); const close = vi.fn()
+  const save = document.createElement('button'); save.textContent = 'Save draft'; document.body.append(save)
+  const view = render(<PlaytestPanel owner="alice" draftId={draftId} sync={{ ...sync, dirty: true }} onClose={close} returnFocus={() => save} />)
+  await screen.findByRole('region', { name: 'No phone playtests' })
+  expect(screen.getByText(/Save draft first to include them/)).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'Return to editor to save' }))
+  expect(close).toHaveBeenCalledOnce()
+  expect(fetcher.mock.calls.filter(([, options]) => options?.method === 'POST')).toHaveLength(0)
+  view.unmount(); expect(save).toHaveFocus(); save.remove()
+})
+it('shows loading and a recoverable history error before offering an empty phone playtest', async () => {
+  const fetcher = transport(false)
+  fetcher.mockRejectedValueOnce(new TypeError('Network disconnected'))
+  render(<PlaytestPanel owner="alice" draftId={draftId} sync={sync} onClose={() => {}} />)
+  expect(screen.getByRole('status')).toHaveTextContent('Loading playtests…')
+  await screen.findByRole('alert')
+  expect(screen.queryByText('Loading playtests…')).not.toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Create playtest' })).toBeDisabled()
+  fireEvent.click(screen.getByRole('button', { name: 'Refresh playtests' }))
+  await screen.findByRole('region', { name: 'No phone playtests' })
+  expect(screen.getByRole('button', { name: 'Create playtest' })).toBeEnabled()
+})
+it('keeps close and Escape blocked until a create request has finished', async () => {
+  const fetcher = transport(false); const close = vi.fn()
+  let finish!: (value: Response) => void
+  const response = new Promise<Response>(resolve => { finish = resolve })
+  render(<PlaytestPanel owner="alice" draftId={draftId} sync={sync} onClose={close} />)
+  await screen.findByRole('heading', { name: 'No phone playtests yet' })
+  fetcher.mockReturnValueOnce(response)
+  fireEvent.click(screen.getByRole('button', { name: 'Create playtest' }))
+  expect(screen.getByRole('button', { name: 'Close playtest' })).toBeDisabled()
+  fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' })
+  expect(close).not.toHaveBeenCalled()
+  await act(async () => { finish(Response.json({ created: true, session, access }, { status: 201 })) })
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Close playtest' })).toBeEnabled())
+  fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' })
+  expect(close).toHaveBeenCalledOnce()
 })
 it('shows the fixed version and input provenance, restores tab access, and removes it on revocation', async () => {
   transport(); new AccessVault('alice', draftId).store(session, access)

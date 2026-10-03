@@ -32,7 +32,7 @@ describe('author public-play results', () => {
     expect(read).toHaveBeenCalledWith(publicationId, version)
     expect(within(section).getByText('16.8 s')).toBeInTheDocument()
     expect(within(section).getByText('Tap to hold')).toBeInTheDocument()
-    expect(within(section).getByText(/native, equivalent, replay, synthetic/)).toBeInTheDocument()
+    expect(within(section).getByText(/Native input, Equivalent controls, Run replay, Synthetic input/)).toBeInTheDocument()
     expect(within(section).getByText(/do not verify physical sensors/)).toBeInTheDocument()
     expect(section.querySelector('time')?.dateTime).toBe(result().receivedAt)
     expect(within(section).getByRole('cell', { name: '2' })).toBeInTheDocument()

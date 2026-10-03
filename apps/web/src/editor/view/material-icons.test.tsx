@@ -1,0 +1,80 @@
+import { describe, expect, it } from 'vitest'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { COMPONENT_KINDS, DECORATION_KINDS, TERRAIN_KINDS } from '@journalocracy/contracts'
+import { MATERIAL_ICON_IDS, MaterialIcon, type MaterialIconId } from './material-icons'
+
+function svg(id: MaterialIconId) {
+  const markup = renderToStaticMarkup(<MaterialIcon id={id} />)
+  const document = new DOMParser().parseFromString(markup, 'image/svg+xml')
+  return { markup, root: document.documentElement }
+}
+
+describe('shared material palette icons', () => {
+  it('covers the entire catalogue, including the import-only compass and both clearing choices', () => {
+    const expected = [
+      ...COMPONENT_KINDS.map(kind => `component:${kind}`),
+      ...TERRAIN_KINDS.map(kind => `terrain:${kind}`),
+      ...DECORATION_KINDS.map(kind => `decoration:${kind}`),
+    ]
+    expect([...MATERIAL_ICON_IDS].sort()).toEqual(expected.sort())
+    expect(new Set(MATERIAL_ICON_IDS).size).toBe(54)
+    expect(MATERIAL_ICON_IDS).toContain('component:compassBeacon')
+    expect(MATERIAL_ICON_IDS).toContain('terrain:empty')
+    expect(MATERIAL_ICON_IDS).toContain('decoration:none')
+  })
+
+  it('serializes every icon as a complete decorative SVG without fonts, images or external references', () => {
+    for (const id of MATERIAL_ICON_IDS) {
+      const { root } = svg(id)
+      expect(root.tagName, id).toBe('svg')
+      expect(root.getAttribute('xmlns'), id).toBe('http://www.w3.org/2000/svg')
+      expect(root.getAttribute('data-material-icon'), id).toBe(id)
+      expect(root.getAttribute('viewBox'), id).toBe('0 0 40 40')
+      expect(root.getAttribute('width'), id).toBe('32')
+      expect(root.getAttribute('height'), id).toBe('32')
+      expect(root.getAttribute('class'), id).toBe('material-icon')
+      expect(root.getAttribute('aria-hidden'), id).toBe('true')
+      expect(root.getAttribute('focusable'), id).toBe('false')
+      expect(root.textContent, id).toBe('')
+      expect(root.querySelector('text, image, use, foreignObject, style, script, [href], [tabindex], [id]'), id).toBeNull()
+      expect(root.querySelectorAll('path, circle, rect').length, id).toBeGreaterThan(1)
+      for (const element of [root, ...root.querySelectorAll('*')]) {
+        for (const colour of ['fill', 'stroke']) {
+          const value = element.getAttribute(colour)
+          expect(value == null || value === 'none' || /^#[0-9a-f]{6}$/i.test(value), `${id}: ${colour}`).toBe(true)
+        }
+      }
+    }
+  })
+
+  it('gives every material its own geometry, independent of its colour or accessible identifier', () => {
+    const geometry = MATERIAL_ICON_IDS.map(id => {
+      const { root } = svg(id)
+      for (const element of [root, ...root.querySelectorAll('*')]) {
+        for (const attribute of ['data-material-icon', 'fill', 'stroke']) element.removeAttribute(attribute)
+      }
+      return new XMLSerializer().serializeToString(root)
+    })
+    expect(new Set(geometry).size).toBe(MATERIAL_ICON_IDS.length)
+  })
+
+  it.each([
+    ['component:spikeUp', 0], ['component:spikeDown', 180], ['component:spikeLeft', -90], ['component:spikeRight', 90],
+  ] as const)('keeps %s teeth and their backing in the same correctly oriented group', (id, turn) => {
+    const group = svg(id).root.querySelector('g')!, up = svg('component:spikeUp').root.querySelector('g')!
+    expect(group.getAttribute('transform')).toBe(`rotate(${turn} 20 20)`)
+    // A single rotation includes both the neutral support and the coral teeth.
+    expect(group.innerHTML).toBe(up.innerHTML)
+    expect(group.querySelector('path[fill="#f0e6d2"]')).not.toBeNull()
+    expect(group.querySelector('path[fill="#aa5250"]')).not.toBeNull()
+  })
+
+  it('produces stable standalone atlas bytes without render-order IDs and preserves the base class', () => {
+    const original = MATERIAL_ICON_IDS.map(id => svg(id).markup)
+    for (const id of [...MATERIAL_ICON_IDS].reverse()) svg(id)
+    expect(MATERIAL_ICON_IDS.map(id => svg(id).markup)).toEqual(original)
+    const markup = renderToStaticMarkup(<MaterialIcon id="component:slideZone" className="atlas-preview" />)
+    expect(markup).toContain('class="material-icon atlas-preview"')
+    expect(markup).toContain('data-material-icon="component:slideZone"')
+  })
+})

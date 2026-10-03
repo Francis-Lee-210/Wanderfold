@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "command": "SWAYBOUND_NODE_BIN='/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/node-v24.20.0-darwin-arm64/bin' THEME_AUTHORING_EVIDENCE_DIRECTORY='/Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/docs/evidence/2026-10-04-worktree-integration/theme' bash scripts/node-tool.sh node apps/web/scripts/theme-authoring-browser-check.mjs",
+  "exitCode": 0,
+  "startedAt": "2026-10-03T12:16:33.288Z",
+  "finishedAt": "2026-10-03T12:16:56.968Z",
+  "scenarios": 20,
+  "browsers": {
+    "chromium": 10,
+    "webkit": 10
+  },
+  "screenshots": 14,
+  "actualDomExports": 24,
+  "syntheticImportFixtures": 2,
+  "sourceHashesMatchedBeforeAfter": 21,
+  "productionSourceChanged": false,
+  "sourceCommit": "2759f1660a69baba5737d75468c0a563bd1aed6a",
+  "harnessSha256": "000205728e85942db62c1b0c00c09fc884e70b5eaaf1138d2b76678b42f7fb59",
+  "sourceFixtureSha256": "4b02885afbf1dfa670d614f85d8b3729f976045c95bd6525a5a49003fc59ff06",
+  "otherChecks": [
+    {
+      "command": "bash scripts/node-tool.sh node --check apps/web/scripts/theme-authoring-browser-check.mjs",
+      "exitCode": 0
+    },
+    {
+      "check": "V2 parse of Paper/Alpine source fixtures and expected upgraded copies",
+      "status": "passed"
+    }
+  ],
+  "visualInspection": [
+    "chromium-theme-conversion-preview.png",
+    "webkit-legacy-alpine-adoption-preview.png"
+  ],
+  "boundary": "Real editor/browser DOM and canvas with an in-memory fictional account API; no real API/DB, Dart runtime, device, QR/PIN, public snapshot, publication, or deployment acceptance."
+}

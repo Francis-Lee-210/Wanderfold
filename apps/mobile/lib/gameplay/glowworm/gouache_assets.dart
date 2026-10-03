@@ -63,7 +63,7 @@ class GouacheAssets {
       for (final key in ['files', 'sprites', 'anchors']) {
         final target =
             manifest.putIfAbsent(key, () => <String, dynamic>{}) as Map;
-        final source = extra[key] as Map? ?? const {};
+        final source = extra[key] as Map? ?? const <String, dynamic>{};
         if (source.keys.any(target.containsKey)) {
           throw StateError('Additional artwork names must be unique.');
         }

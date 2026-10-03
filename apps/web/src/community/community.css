@@ -103,3 +103,143 @@
   .community-card > header, .community-card footer, .community-dialog > header, .publication-history > header { flex-wrap: wrap; }
   .community-share input { flex-basis: 100%; }
 }
+
+.community-post-list { display: grid; gap: 0; border-top: 1px solid #223c4230; }
+.community-post-row { padding: 22px 8px; border-bottom: 1px solid #223c4230; min-width: 0; }
+.community-post-row h2 { margin: 9px 0; font: 27px/1.2 Georgia,serif; }
+.community-post-row p { line-height: 1.65; white-space: pre-wrap; }
+.community-post-row footer { display: flex; justify-content: space-between; gap: 14px; border-top: 1px dashed #223c4230; padding-top: 12px; margin-top: 18px; font-size: 12px; }
+.community-post-preview { max-width: 850px; overflow-wrap: anywhere; }
+.community-post-map { display: inline-block; padding: 8px 10px; background: #e7e8d9; border: 1px solid #bec9b5; font-size: 12px; }
+.community-card-vote { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-height: 34px; padding: 8px 0; font-size: 12px; }
+.community-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 18px 0; }
+.community-button { display: inline-block; padding: 10px 14px; text-decoration: none; border: 1px solid #223c4230; }
+.community-page a.primary-button { color: #f0e6d2; }
+.community-post-editor { max-width: 820px; padding-top: 35px; }
+.community-post-editor header { margin-bottom: 25px; }
+.community-post-editor h1,.community-forum-detail h1 { font: clamp(34px,4vw,52px)/1.1 Georgia,serif; margin: 14px 0; overflow-wrap: anywhere; }
+.community-post-editor form,.community-review-form { display: grid; gap: 18px; padding: 22px; border: 1px solid #bec9b5; background: #e7e8d9; }
+.community-post-editor textarea,.community-review-form textarea { line-height: 1.65; }
+.community-forum-detail { max-width: 940px; margin: 0 auto; }
+.community-forum-detail > header { padding: 35px 0 22px; }
+.community-post-body { padding: 22px; background: #fffbf2; border: 1px solid #223c4230; white-space: pre-wrap; line-height: 1.75; overflow-wrap: anywhere; }
+.community-floor-list { margin: 42px 0; }
+.community-floor-list > h2 { font: 30px Georgia,serif; border-bottom: 1px solid #223c4230; padding-bottom: 15px; }
+.community-floor { margin: 18px 0; padding: 20px 22px; border: 1px solid #223c4230; background: #fffbf2; box-shadow: 3px 4px 0 #223c420b; scroll-margin-top: 20px; min-width: 0; }
+.community-floor > header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 15px; padding-bottom: 12px; border-bottom: 1px dashed #223c4230; font-size: 12px; }
+.community-floor > header > strong { color: #35565b; font: 22px Georgia,serif; }
+.community-floor-actions,.community-floor > footer { display: flex; flex-wrap: wrap; gap: 12px; margin-left: auto; }
+.community-floor-body { white-space: pre-wrap; line-height: 1.75; overflow-wrap: anywhere; }
+.community-floor-quote { margin: 15px 0; padding: 11px 14px; border-left: 3px solid #a76731; background: #f2dfb6; line-height: 1.55; overflow-wrap: anywhere; }
+.community-floor-quote p { margin-bottom: 0; white-space: pre-wrap; }
+.community-floor > footer { justify-content: flex-start; border-top: 1px dashed #223c4230; padding-top: 12px; margin: 14px 0 0; }
+.community-deleted-floor { padding: 14px; color: #59696a; font-style: italic; background: #f0e6d2; }
+.community-reply-composer { margin: 35px 0; padding: 22px; background: #e7e8d9; border: 1px solid #bec9b5; }
+.community-reply-composer h2 { font: 26px Georgia,serif; }
+.community-reply-composer label { margin: 15px 0; }
+.community-report-action { display: inline-flex; flex-wrap: wrap; gap: 10px; }
+.community-report-action form { display: grid; gap: 10px; width: min(360px,100%); padding: 14px; background: #f0e6d2; }
+.community-map-feedback { margin: 40px 0; padding: 24px; background: #e7e8d9; border: 1px solid #bec9b5; }
+.community-map-feedback h2 { font: 30px Georgia,serif; }
+.community-vote-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; border-top: 1px solid #223c4230; border-bottom: 1px solid #223c4230; padding: 16px 0; margin: 20px 0; }
+.community-player-reviews h3 { font: 24px Georgia,serif; }
+.community-review-form { margin: 18px 0; max-width: 760px; }
+.community-review-form h4 { font: 20px Georgia,serif; margin: 0; }
+.community-review-list { list-style: none; padding: 0; }
+.community-review-list li { padding: 18px 0; border-bottom: 1px solid #223c4230; }
+.community-review-list li > header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 14px; }
+.community-review-list li > p { white-space: pre-wrap; line-height: 1.65; overflow-wrap: anywhere; }
+.community-ranking-list { list-style: none; padding: 0; margin: 28px 0; }
+.community-ranking-list li { display: grid; grid-template-columns: 45px minmax(0,1fr) minmax(160px,auto); gap: 15px; align-items: center; padding: 18px 14px; border-bottom: 1px solid #223c4230; background: #fffbf2; }
+.community-ranking-list h2 { font: 23px Georgia,serif; margin: 4px 0; }
+.community-ranking-position { font: 28px Georgia,serif; color: #35565b; }
+.community-ranking-list p { margin: 5px 0; font-size: 12px; }
+.community-ranking-stats { display: grid; gap: 5px; text-align: right; }
+.community-ranking-stats small { opacity: .75; }
+.community-report-queue { display: grid; gap: 18px; margin-top: 25px; }
+.community-report-queue pre { max-height: 180px; overflow: auto; padding: 12px; background: #f0e6d2; white-space: pre-wrap; overflow-wrap: anywhere; }
+.community-report-queue .community-card label { margin: 15px 0; }
+@media (max-width: 600px) {
+  .community-floor { padding: 15px; }
+  .community-ranking-list li { grid-template-columns: 34px minmax(0,1fr); gap: 10px; padding: 16px 8px; }
+  .community-ranking-stats { grid-column: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px 13px; text-align: left; }
+  .community-post-editor form,.community-review-form,.community-reply-composer,.community-map-feedback { padding: 16px; }
+  .community-post-row footer { align-items: flex-start; }
+}
+
+/* Compact public pages. Dialog-specific presentation stays with its panel. */
+.community-page { background: var(--paper-bg, #f0e6d2); padding: 0 clamp(16px, 4vw, 64px) 28px; }
+.community-page .community-main { max-width: 1160px; }
+.community-page .community-intro { padding: 26px 0 18px; max-width: 75ch; }
+.community-page .community-intro h1 { font: clamp(30px, 3.5vw, 40px)/1.12 Georgia, serif; letter-spacing: -.6px; margin: 0 0 10px; }
+.community-page .community-intro p { line-height: 1.6; margin-bottom: 10px; }
+.community-page .community-filter { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(150px, auto) minmax(160px, auto) auto; gap: 12px; padding: 14px; margin-bottom: 18px; border-color: var(--paper-border, #223c4233); border-radius: var(--paper-radius, 4px); }
+.community-page small { font-size: 12px; }
+.community-page label { font-size: 14px; gap: 6px; }
+.community-page input, .community-page select, .community-page textarea { background: var(--paper-surface, #fff9ed); border-color: var(--paper-border, #223c4233); font-size: 14px; padding: 8px 10px; border-radius: var(--paper-radius, 4px); }
+.community-page input, .community-page select, .community-page button { min-height: var(--paper-control-height, 36px); }
+.community-page .community-toolbar { gap: 10px 14px; margin: 16px 0; }
+.community-page .community-toolbar p { margin: 0; }
+.community-page .community-grid { gap: 16px; }
+.community-page .community-card { padding: 18px; box-shadow: none; border-color: var(--paper-border, #223c4233); border-radius: var(--paper-radius, 4px); background: var(--paper-surface, #fff9ed); }
+.community-page .community-card h2 { font-size: 26px; margin: 14px 0 8px; }
+.community-page .community-card p { line-height: 1.55; margin-bottom: 10px; }
+.community-page .community-card .community-card-description { min-height: 0; }
+.community-page .community-card footer { padding-top: 12px; margin-top: 16px; flex-wrap: wrap; }
+.community-page .community-version-stamp { padding: 4px 7px; font: 12px/1.4 system-ui, sans-serif; }
+.community-page .community-sources { font-size: 12px; margin: 12px 0; }
+.community-page .community-sources span { padding: 4px 7px; }
+.community-page .community-status { text-transform: none; font-size: 12px; padding: 4px 7px; }
+.community-page .community-empty { padding: 24px 0; }
+.community-page .community-empty h1, .community-page .community-empty h2 { font: 28px/1.2 Georgia, serif; margin-bottom: 10px; }
+.community-page .community-profile { max-width: 750px; margin: 18px 0 24px; padding: 18px 20px; }
+.community-page .community-profile h2 { font-size: 27px; margin: 0 0 10px; }
+.community-page .community-profile p { margin-bottom: 12px; }
+.community-page .community-profile fieldset { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; }
+.community-page .community-profile fieldset label { grid-column: 1 / -1; margin: 0; }
+.community-page .community-profile fieldset button { margin: 0; justify-self: start; }
+.community-page .submission-list > article { padding: 18px 0; gap: 14px; }
+.community-page .submission-list h3 { font-size: 24px; margin: 8px 0; }
+.community-page .submission-list small { opacity: 1; color: var(--paper-muted, #526864); font-size: 12px; }
+.community-page .community-warning { padding: 10px 12px; margin: 14px 0; }
+.community-page .community-inspection { padding: 18px; }
+.community-page .community-identity { margin: 16px 0; color: var(--paper-muted, #526864); }
+.community-page .community-identity code { font-size: 12px; }
+.community-page .community-detail > header { padding-top: 22px; }
+.community-page .community-detail > header + header { padding-top: 10px; }
+.community-page .community-detail h1 { font: clamp(30px, 3.5vw, 40px)/1.15 Georgia, serif; margin: 10px 0; }
+.community-page .community-detail > header h2 { font: 30px/1.2 Georgia, serif; margin: 10px 0; }
+.community-page .community-detail-description { max-width: 75ch; font-size: 15px; line-height: 1.7; }
+.community-page .community-share { gap: 10px; padding: 14px 0; }
+.community-page .community-report-form { padding: 18px 0; margin: 18px 0; }
+.community-page .community-report-form h2 { font-size: 26px; }
+.community-page .community-page-footer { margin-top: 32px; padding-top: 18px; }
+.publication-results .community-toolbar { gap: 12px; }
+.publication-results .community-toolbar h3 { margin: 0 0 8px; }
+.publication-results .community-toolbar p { font-size: 12px; line-height: 1.5; }
+.publication-results table { font-size: 12px; }
+.publication-results th, .publication-results td { padding: 9px 8px; }
+@media (max-width: 900px) {
+  .community-page .community-filter { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .community-page .community-filter label:first-child { grid-column: 1 / -1; }
+  .community-page .community-filter button { justify-self: start; }
+}
+@media (max-width: 700px) {
+  .community-page .community-intro { padding-top: 20px; }
+  .community-page .community-inspection, .community-page .community-profile { padding: 14px; }
+  .community-page .community-profile fieldset { display: block; }
+  .community-page .community-profile fieldset label { margin-bottom: 12px; }
+  .community-page .community-profile fieldset button { margin: 0 8px 8px 0; }
+  .publication-results-scroll { overflow-x: visible; }
+  .publication-results table, .publication-results tbody, .publication-results tr, .publication-results td { display: block; width: 100%; }
+  .publication-results thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .publication-results tbody > tr { border: 1px solid var(--paper-border, #223c4233); background: var(--paper-surface, #fff9ed); margin-bottom: 12px; padding: 8px; }
+  .publication-results td { display: grid; grid-template-columns: 105px minmax(0, 1fr); gap: 8px; padding: 7px 4px; border: 0; overflow-wrap: anywhere; }
+  .publication-results td::before { content: attr(data-label); font-weight: 650; }
+}
+@media (max-width: 480px) {
+  .community-page .community-filter { grid-template-columns: minmax(0, 1fr); }
+  .community-page .community-filter label:first-child { grid-column: auto; }
+  .community-page .community-share > button { width: 100%; }
+  .publication-results td { grid-template-columns: 92px minmax(0, 1fr); }
+}

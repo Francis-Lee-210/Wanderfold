@@ -2,6 +2,12 @@
   "schemaVersion": 1,
   "id": "round-door-gouache-v1",
   "files": {
+    "hero-bare-v1": {
+      "file": "hero-bare-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "d8d8bfbb6a5674ef7e752f95c99e6589e96907b575e6df6e23ae5aa20e47d7bc"
+    },
     "hero-cloak-v1": {
       "file": "hero-cloak-v1.png",
       "width": 1536,
@@ -43,9 +49,111 @@
       "width": 1536,
       "height": 1024,
       "sha256": "7f97191c598e45d35b409b655604de2b13e2cb3dac354bb11c6effd0be22dcac"
+    },
+    "village-props-v2": {
+      "file": "village-props-v2.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "174f3d234632a6269cc60bae8416c687d891c5d7feeeea893d39af9e873394ee"
+    },
+    "meadow-village-day-v2": {
+      "file": "meadow-village-day-v2.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "ef38c9b002044d53c5c9961ab9c842154305e1e10af3ecd8a059fb8aa3a37712"
+    },
+    "orchard-fittings-v1": {
+      "file": "orchard-fittings-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "5b968e231faed7b97909aa99f7d8f367abf14ed64f37a8f051ec51d6ca546efa"
+    },
+    "rescue-gate-v1": {
+      "file": "rescue-gate-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "833c6a14739ffcb9d59d0856853ab59db07942e165f89980e2bbae5cea5269c9"
+    },
+    "volcanic-spikes-v1": {
+      "file": "volcanic-spikes-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "504e6df02a137d0d8fe777335c51ec0823c6d13e16b34e09a5af2d6edca3c83b"
     }
   },
   "sprites": {
+    "hero-bare-idle": {
+      "asset": "hero-bare-v1",
+      "rect": [
+        0,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-bare-walk-0": {
+      "asset": "hero-bare-v1",
+      "rect": [
+        384,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-bare-walk-1": {
+      "asset": "hero-bare-v1",
+      "rect": [
+        768,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-bare-walk-2": {
+      "asset": "hero-bare-v1",
+      "rect": [
+        1152,
+        0,
+        384,
+        512
+      ]
+    },
+    "hero-bare-walk-3": {
+      "asset": "hero-bare-v1",
+      "rect": [
+        0,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-bare-jump": {
+      "asset": "hero-bare-v1",
+      "rect": [
+        384,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-bare-fall": {
+      "asset": "hero-bare-v1",
+      "rect": [
+        768,
+        512,
+        384,
+        512
+      ]
+    },
+    "hero-bare-sit": {
+      "asset": "hero-bare-v1",
+      "rect": [
+        1152,
+        512,
+        384,
+        512
+      ]
+    },
     "hero-cloak-idle": {
       "asset": "hero-cloak-v1",
       "rect": [
@@ -262,6 +370,51 @@
         512
       ]
     },
+    "village-day": {
+      "asset": "meadow-village-day-v2",
+      "rect": [
+        0,
+        0,
+        1672,
+        941
+      ]
+    },
+    "gate-frame": {
+      "asset": "rescue-gate-v1",
+      "rect": [
+        36,
+        26,
+        890,
+        917
+      ]
+    },
+    "gate-leaf": {
+      "asset": "rescue-gate-v1",
+      "rect": [
+        949,
+        30,
+        515,
+        906
+      ]
+    },
+    "orchard-cellar": {
+      "asset": "orchard-fittings-v1",
+      "rect": [
+        29,
+        284,
+        970,
+        561
+      ]
+    },
+    "checkpoint-lamp": {
+      "asset": "orchard-fittings-v1",
+      "rect": [
+        1028,
+        170,
+        460,
+        693
+      ]
+    },
     "cinder-distance": {
       "asset": "mordor-distance-v1",
       "rect": [
@@ -269,6 +422,60 @@
         0,
         1774,
         887
+      ]
+    },
+    "waterwheel": {
+      "asset": "village-props-v2",
+      "rect": [
+        28,
+        76,
+        473,
+        467
+      ]
+    },
+    "sluice": {
+      "asset": "village-props-v2",
+      "rect": [
+        551,
+        153,
+        489,
+        390
+      ]
+    },
+    "float-deck": {
+      "asset": "village-props-v2",
+      "rect": [
+        1010,
+        218,
+        506,
+        327
+      ]
+    },
+    "apple-barrel": {
+      "asset": "village-props-v2",
+      "rect": [
+        42,
+        621,
+        404,
+        321
+      ]
+    },
+    "apple-cart": {
+      "asset": "village-props-v2",
+      "rect": [
+        488,
+        624,
+        557,
+        309
+      ]
+    },
+    "orchard-exit": {
+      "asset": "village-props-v2",
+      "rect": [
+        1066,
+        607,
+        420,
+        343
       ]
     },
     "grass-surface": {
@@ -387,9 +594,58 @@
         150,
         172
       ]
+    },
+    "volcanic-spikes": {
+      "asset": "volcanic-spikes-v1",
+      "rect": [
+        237,
+        137,
+        1081,
+        755
+      ]
     }
   },
   "anchors": {
+    "hero-bare-idle": {
+      "feet": 499,
+      "height": 454,
+      "pivot": 197
+    },
+    "hero-bare-walk-0": {
+      "feet": 494,
+      "height": 453,
+      "pivot": 206.5
+    },
+    "hero-bare-walk-1": {
+      "feet": 497,
+      "height": 450,
+      "pivot": 198.5
+    },
+    "hero-bare-walk-2": {
+      "feet": 496,
+      "height": 450,
+      "pivot": 202.5
+    },
+    "hero-bare-walk-3": {
+      "feet": 489,
+      "height": 446,
+      "pivot": 216
+    },
+    "hero-bare-jump": {
+      "feet": 419,
+      "height": 388,
+      "pivot": 205
+    },
+    "hero-bare-fall": {
+      "feet": 483,
+      "height": 424,
+      "pivot": 220
+    },
+    "hero-bare-sit": {
+      "feet": 479,
+      "height": 382,
+      "pivot": 201.5
+    },
     "hero-cloak-idle": {
       "feet": 506,
       "height": 446,
@@ -510,6 +766,11 @@
       "height": 386,
       "pivot": 281.5
     },
+    "village-day": {
+      "feet": 941,
+      "height": 941,
+      "pivot": 836
+    },
     "cinder-distance": {
       "feet": 887,
       "height": 887,
@@ -517,6 +778,54 @@
     }
   },
   "inkBounds": {
+    "hero-bare-idle": [
+      97,
+      45,
+      297,
+      499
+    ],
+    "hero-bare-walk-0": [
+      77,
+      41,
+      336,
+      494
+    ],
+    "hero-bare-walk-1": [
+      91,
+      47,
+      306,
+      497
+    ],
+    "hero-bare-walk-2": [
+      69,
+      46,
+      336,
+      496
+    ],
+    "hero-bare-walk-3": [
+      74,
+      43,
+      358,
+      489
+    ],
+    "hero-bare-jump": [
+      78,
+      31,
+      332,
+      419
+    ],
+    "hero-bare-fall": [
+      75,
+      59,
+      365,
+      483
+    ],
+    "hero-bare-sit": [
+      76,
+      97,
+      327,
+      479
+    ],
     "hero-cloak-idle": [
       71,
       60,
@@ -660,6 +969,12 @@
       101,
       359,
       487
+    ],
+    "village-day": [
+      0,
+      0,
+      1672,
+      941
     ],
     "cinder-distance": [
       0,

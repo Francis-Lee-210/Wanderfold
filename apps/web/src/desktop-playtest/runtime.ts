@@ -28,7 +28,7 @@ export function loadDesktopRuntime(): Promise<RuntimeFactory> {
     }
     const script = document.createElement('script')
     const timeout = window.setTimeout(fail, 15000)
-    script.src = `${import.meta.env.BASE_URL}desktop-playtest/runtime.js`
+    script.src = import.meta.env.PROD ? __DESKTOP_RUNTIME_URL__ : `${import.meta.env.BASE_URL}desktop-playtest/runtime.js`
     script.async = true; script.onload = finish; script.onerror = fail
     if (window.swayboundDesktopCreate) finish()
     else document.head.append(script)

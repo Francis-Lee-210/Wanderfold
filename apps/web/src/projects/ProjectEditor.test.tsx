@@ -10,9 +10,9 @@ import { LocalApi } from './api'
 import { ProjectEditor } from './ProjectEditor'
 
 vi.mock('../editor/Workshop', () => ({
-  Workshop: ({ draft, navigation }: { draft: BrowserDraft; navigation: ReactNode }) => {
+  Workshop: ({ draft, navigation, primaryActions, fileActions, shareActions }: { draft: BrowserDraft; navigation: ReactNode; primaryActions?: ReactNode; fileActions?: ReactNode; shareActions?: ReactNode }) => {
     useEffect(() => draft.start(), [draft])
-    return <>{navigation}</>
+    return <>{navigation}{primaryActions}{fileActions}{shareActions}</>
   },
 }))
 vi.mock('../playtests/PlaytestPanel', () => ({ PlaytestPanel: ({ recoveryFailed }: { recoveryFailed: boolean }) => <div role="dialog">Playtest recovery failed: {String(recoveryFailed)}</div> }))
@@ -64,7 +64,7 @@ it('preserves the recovery copy when the confirmed database reload fails', async
   fireEvent.click(screen.getByRole('button', { name: 'Discard changes and reload' }))
   await waitFor(() => expect(screen.getByRole('button', { name: 'Keep editing' })).toBeDisabled())
   await act(async () => { reject(new Error('Database unavailable')) })
-  expect(await screen.findByRole('alert')).toHaveTextContent('Database unavailable')
+  expect((await screen.findByText('Database unavailable')).closest('[role]')).toHaveAttribute('role', 'alert')
   expect(screen.getByRole('dialog')).toBeInTheDocument()
   expect(localStorage.getItem(`swaybound:recovery:${account.id}:${record.id}:0`)).not.toBeNull()
 })

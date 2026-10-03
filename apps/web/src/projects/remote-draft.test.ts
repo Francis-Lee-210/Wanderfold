@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { canonicalHash } from '@journalocracy/contracts'
+import { canonicalHash, parseLevelV2 } from '@journalocracy/contracts'
+import { EditorModel } from '../editor/core/editor-model'
 import { BrowserDraft, blankSheet } from '../editor/view/browser-draft'
 import { RecoveryStore } from '../editor/core/recovery'
 import { RemoteDraft } from './remote-draft'
@@ -25,6 +26,44 @@ function open(saved: ServerDraft, options: { store?: RecoveryStore; save?: () =>
 beforeEach(() => vi.useFakeTimers())
 afterEach(() => { for (const stop of stops.splice(0)) stop(); vi.useRealTimers() })
 describe('Account map save coordination', () => {
+  it('keeps the original server baseline when upgrading moving mechanisms and saves only explicitly', async () => {
+    const model = new EditorModel(blankSheet('Saved moving stage'))
+    const entityId = model.place('railPlatform', { x: 6, y: 10 })
+    const placed = model.getSnapshot().document
+    const document = parseLevelV2({ ...placed, entities: placed.entities.map(entity => entity.id === entityId ? { ...entity, definitionVersion: 1, activation: { x: 1, y: 13, width: 5, height: 2 } } : entity) })
+    const saved = { ...await record(document.title, 4), document, contentHash: await canonicalHash(document) }
+    const { remote, draft, api, store } = open(saved)
+    expect(remote.getSnapshot()).toMatchObject({ kind: 'ready', dirty: true, revision: 4 })
+    expect(api.save).not.toHaveBeenCalled()
+    expect(saved.document.entities[0].definitionVersion).toBe(1)
+    await vi.advanceTimersByTimeAsync(250)
+    expect(store.load().record?.baseRevision).toBe(4)
+    expect(draft.model.undo()).toBe(true)
+    expect(remote.getSnapshot().dirty).toBe(false)
+    expect(draft.model.redo()).toBe(true)
+    const upgraded = draft.model.getSnapshot().document
+    api.save.mockResolvedValue({ ...saved, revision: 5, document: upgraded, contentHash: await canonicalHash(upgraded) })
+    await remote.save()
+    expect(api.save).toHaveBeenCalledWith(id, 4, upgraded)
+    expect(remote.getSnapshot()).toMatchObject({ kind: 'ready', dirty: false, revision: 5 })
+    expect(await draft.flush()).toBe(true)
+    expect(store.load().record).toMatchObject({ baseRevision: 5, document: { entities: [{ definitionVersion: 2, activation: null }] } })
+    expect(await canonicalHash(saved.document)).toBe(saved.contentHash)
+  })
+  it('keeps a stale original recovery conflict after its editable mechanism upgrade', async () => {
+    const model = new EditorModel(blankSheet('Recovered moving stage'))
+    model.place('railPlatform', { x: 6, y: 10 })
+    const placed = model.getSnapshot().document
+    const recovered = parseLevelV2({ ...placed, entities: placed.entities.map(entity => ({ ...entity, definitionVersion: 1, activation: { x: 1, y: 13, width: 5, height: 2 } })) })
+    const store = new RecoveryStore(storage(), 'alice', id)
+    store.save(recovered, 1)
+    const { remote, draft, api } = open(await record('Database moving stage', 3), { store })
+    expect(draft.model.getSnapshot().document.entities[0]).toMatchObject({ definitionVersion: 2, activation: null })
+    expect(remote.getSnapshot()).toMatchObject({ kind: 'conflict', dirty: true, revision: 3 })
+    await remote.save()
+    expect(api.save).not.toHaveBeenCalled()
+    expect(draft.recovered?.document).toEqual(recovered)
+  })
   it('correlates a slow save with its submitted document while retaining newer edits and recovery revision', async () => {
     const pending = deferred<ServerDraft>(); const first = await record(); const { remote, draft, store, api } = open(first, { save: () => pending.promise })
     draft.model.setTitle('Submitted'); const saving = remote.save()

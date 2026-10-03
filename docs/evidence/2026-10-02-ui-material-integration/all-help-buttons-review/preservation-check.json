@@ -1,0 +1,9 @@
+{
+  "baselineFiles": 103,
+  "changedExistingFiles": [
+    "apps/web/README.md",
+    "apps/web/src/ui/dialog-layout.css"
+  ],
+  "unrelatedBaselineFilesPreserved": 101,
+  "unexpectedChanges": []
+}

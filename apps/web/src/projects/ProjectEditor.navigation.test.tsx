@@ -15,11 +15,11 @@ const record: ServerDraft = { id: '8eebeb3a-1b30-400e-8626-748884bd69ed', title:
 // Only the canvas/library presentation and network/lock boundaries are replaced.
 vi.mock('./ProjectLibrary', () => ({ ProjectLibrary: ({ onOpen }: { onOpen: (value: ServerDraft) => void }) => <main><h1>My stages</h1><button onClick={() => onOpen(record)}>Open saved map</button></main> }))
 vi.mock('../editor/Workshop', () => ({
-  Workshop: ({ draft, navigation }: { draft: BrowserDraft; navigation: ReactNode }) => {
+  Workshop: ({ draft, navigation, primaryActions, fileActions, shareActions }: { draft: BrowserDraft; navigation: ReactNode; primaryActions?: ReactNode; fileActions?: ReactNode; shareActions?: ReactNode }) => {
     useEffect(() => draft.start(), [draft])
     const state = useSyncExternalStore(draft.model.subscribe, draft.model.getSnapshot)
     const recovery = useSyncExternalStore(draft.subscribe, draft.getSnapshot)
-    return <main>{navigation}<h1>Editing {state.document.title}</h1><label>Level title<input value={state.document.title} onChange={event => draft.model.setTitle(event.currentTarget.value)} /></label><p>{recovery.text}</p></main>
+    return <main>{navigation}{primaryActions}{fileActions}{shareActions}<h1>Editing {state.document.title}</h1><label>Level title<input value={state.document.title} onChange={event => draft.model.setTitle(event.currentTarget.value)} /></label><p>{recovery.text}</p></main>
   },
 }))
 

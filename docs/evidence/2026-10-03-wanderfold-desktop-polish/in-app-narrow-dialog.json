@@ -1,0 +1,32 @@
+{
+  "testedOn": "2026-10-03",
+  "browser": "Codex In-app Browser",
+  "url": "http://127.0.0.1:5204/projects/36be5fda-02eb-4d76-a8c3-77c938bb10cd",
+  "environment": "Existing local preview using fictional in-memory transport",
+  "versionName": "Garden pass",
+  "normal": {
+    "viewport": { "width": 899, "height": 600 },
+    "pageWidth": 899,
+    "footer": { "x": 23, "y": 476.8046875, "width": 857, "height": 100.1953125, "right": 880, "bottom": 577 },
+    "bodyBottom": 476.8046875,
+    "buttons": [
+      { "name": "Play here", "x": 47, "y": 523.5, "width": 91.4375, "height": 39.5, "right": 138.4375, "bottom": 563 },
+      { "name": "Restore to draft…", "x": 146.4375, "y": 523.5, "width": 134.2265625, "height": 39.5, "right": 280.6640625, "bottom": 563 },
+      { "name": "Duplicate level", "x": 288.6640625, "y": 523.5, "width": 116.3671875, "height": 39.5, "right": 405.03125, "bottom": 563 }
+    ]
+  },
+  "confirmation": {
+    "viewport": { "width": 360, "height": 780 },
+    "pageWidth": 360,
+    "footer": { "x": 11, "y": 554.828125, "width": 338, "height": 214.171875, "right": 349, "bottom": 769 },
+    "bodyBottom": 554.828125,
+    "buttons": [
+      { "name": "Cancel restore", "x": 27, "y": 723, "width": 115.890625, "height": 34, "right": 142.890625, "bottom": 757 },
+      { "name": "Confirm restore", "x": 150.890625, "y": 723, "width": 123.0859375, "height": 34, "right": 273.9765625, "bottom": 757 }
+    ],
+    "focused": "Cancel restore"
+  },
+  "afterCancelFocus": "Restore to draft…",
+  "viewportOverrideReset": true,
+  "writes": "No save or restore request submitted; confirmation preview cancelled"
+}

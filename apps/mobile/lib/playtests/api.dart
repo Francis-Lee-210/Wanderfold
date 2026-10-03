@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'protocol.dart';
+import '../workshop_endpoint.dart';
 
 class PlaytestRequestException implements Exception {
   const PlaytestRequestException(this.status, this.code, this.message);
@@ -22,26 +23,24 @@ abstract interface class PlaytestTransport {
   Future<JsonReply> post(String path, Object body, {String? bearer});
 }
 
-/// Network policy stays outside gameplay and the scanned payload. This local
-/// development build contacts loopback only, with no redirect or proxy fallback.
+/// Uses the build's endpoint, with no redirect or proxy fallback. The optional
+/// origin parameter is retained only for isolated loopback test servers.
 class LocalPlaytestTransport implements PlaytestTransport {
   LocalPlaytestTransport({
     Uri? origin,
+    WorkshopEndpoint? endpoint,
     this.timeout = const Duration(seconds: 15),
-  }) : origin = origin ?? Uri.parse('http://127.0.0.1:3000') {
-    if (this.origin.scheme != 'http' ||
-        this.origin.host != '127.0.0.1' ||
-        this.origin.userInfo.isNotEmpty ||
-        this.origin.hasQuery ||
-        this.origin.hasFragment ||
-        !['', '/'].contains(this.origin.path) ||
-        this.origin.port < 1) {
-      throw ArgumentError(
-        'The local playtest API must use a loopback HTTP origin.',
-      );
+  }) : endpoint =
+           endpoint ??
+           (origin == null
+               ? WorkshopEndpoint.fromBuild()
+               : WorkshopEndpoint.local(origin)) {
+    if (origin != null && endpoint != null) {
+      throw ArgumentError('Choose one endpoint.');
     }
   }
-  final Uri origin;
+  final WorkshopEndpoint endpoint;
+  Uri get origin => endpoint.origin;
   final Duration timeout;
   @override
   Future<JsonReply> post(String path, Object body, {String? bearer}) async {
@@ -56,7 +55,7 @@ class LocalPlaytestTransport implements PlaytestTransport {
       final call = await client.postUrl(origin.resolve(path));
       call.followRedirects = false;
       call.headers.contentType = ContentType.json;
-      call.headers.set('Origin', 'http://127.0.0.1:5173');
+      call.headers.set('Origin', endpoint.webOrigin.origin);
       call.headers.set('Accept', 'application/json');
       if (bearer != null) {
         call.headers.set('Authorization', 'Bearer ${playtestToken(bearer)}');
@@ -97,7 +96,7 @@ class LocalPlaytestTransport implements PlaytestTransport {
       throw const PlaytestRequestException(
         0,
         'CONNECTION_FAILED',
-        'Could not reach this Mac’s local API. Check the server and retry.',
+        'Could not reach the workshop. Check your connection and retry.',
       );
     } on TimeoutException {
       throw const PlaytestRequestException(

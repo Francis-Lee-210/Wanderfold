@@ -1,0 +1,2 @@
+chromium: dialog focus, inert background, Escape and canvas isolation passed
+webkit: dialog focus, inert background, Escape and canvas isolation passed

@@ -48,6 +48,20 @@ The cave, headlamp, threads, ferry, four regions, six checkpoints and historical
 
 **Editor scope amendment:** Web primarily serves ordinary horizontal stages. Reuse materials, stone slabs, slopes and snowy bridges/prism bridges rather than whole official mountains or vertical composition. Stage 5-2 owns bespoke gouache mountain scenery; choosing an alpine theme does not generate mountains. Preserve existing maps and component contracts.
 
+**2026-10-03 普通地图编辑器修订：** 上述“仅横版”编辑器范围已由用户的新计划替代。
+洞穴、雪山、圆门按各自正式关卡实际使用情况限制新增组件，同主题场景共用白名单；
+纸剧场保留入口，本次暂缓改造，5-3 旅行场景继续暂缓。新雪山普通地图采用独立的
+装饰拼接远景，宽 32 格、高 12–512 格；平台、岩壁与碰撞由作者独立编辑。官方整幅
+山体、地下河航行、营地、日出、追逐和宴会流程不进入素材栏。组员清单的删除、退役
+建议仅是来源材料，不作为本次自动删除指令。
+
+**Ordinary-map amendment:** The approved editor plan supersedes the earlier
+horizontal-only authoring restriction. Cave, Alpine and Round Door use their
+reviewed scene-wide unions. Ordinary Alpine modules are decorative and distinct
+from official mountains; authors control all collision. Imports/legacy sizes
+remain compatible until explicit background adoption. See [V2 authoring policy](SWAYBOUND_LEVEL_V2.md#theme-authoring-and-execution-profiles)
+and [ADR 0004](adr/0004-alpine-ascent-and-reusable-themes.md).
+
 早期 MVP 文档中的“美术 TBD”、V1-only 和早期功能排除是历史范围，不用于否定已获授权的后续 V2 关卡。新制作仍遵循当前贡献规范、领域术语、已接受 ADR 和适用应用 README；若有冲突，明确指出。
 
 Historical MVP placeholders do not override the approved later V2 work. Continue to follow current repository rules, domain terms, accepted ADRs and application documentation, surfacing any conflict.

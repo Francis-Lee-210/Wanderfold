@@ -14,8 +14,14 @@ const create = document => {
 }
 const levels = new URL('../../mobile/assets/levels/', import.meta.url)
 const names = readdirSync(levels).filter(name => name.endsWith('.v2.json'))
-for (const name of names) {
-  const source = JSON.parse(readFileSync(new URL(name, levels), 'utf8'))
+const experiments = new URL('../../mobile/test/fixtures/device_experiments/', import.meta.url)
+const fixtures = readdirSync(experiments).filter(name => name.endsWith('.v2.json'))
+assert.equal(names.length, 15, 'Retain fourteen tutorials and Garden Steps compatibility')
+assert.ok(!names.includes('workshop-trial.v2.json'), 'Do not bundle the retired workshop sample')
+assert.equal(fixtures.length, 4, 'Retain all four reusable experiment fixtures outside the bundle')
+for (const file of [...names.map(name => new URL(name, levels)), ...fixtures.map(name => new URL(name, experiments))]) {
+  const name = file.pathname.split('/').at(-1)
+  const source = JSON.parse(readFileSync(file, 'utf8'))
   const call = create(source)
   const initial = call({ type: 'state' })
   assert.equal(initial.phase, 'playing', name)
@@ -30,7 +36,7 @@ for (const name of names) {
   assert.match(call({ type: 'step' }).error, /closed/)
 }
 
-const source = JSON.parse(readFileSync(new URL('workshop-trial.v2.json', levels), 'utf8'))
+const source = JSON.parse(readFileSync(new URL('../../../docs/evidence/2026-09-08-editor/authored-map.v2.json', import.meta.url), 'utf8'))
 source.terrain = source.terrain.map((_, index) => index >= 17 * 32 ? 'solid' : 'empty')
 source.entities = source.entities.filter(entity => ['playerSpawn', 'goal'].includes(entity.kind))
 source.channels = []
@@ -45,16 +51,60 @@ assert.match(run({ type: 'advance', steps: 1000 }).error, /1 to 8/)
 assert.match(create({})({ type: 'state' }).error, /Invalid level|schemaVersion|unsupported|required|Expected/i)
 
 const catalogue = JSON.parse(readFileSync(new URL('../../../packages/contracts/schema/component-catalogue.json', import.meta.url), 'utf8'))
+for (const [axis, channel] of [['horizontal', 'tiltX'], ['vertical', 'tiltY'], ['vertical', 'audioLevel']]) {
+  const room = structuredClone(source)
+  Object.assign(room.entities.find(entity => entity.kind === 'playerSpawn'), { x: 2, y: 16 })
+  Object.assign(room.entities.find(entity => entity.kind === 'goal'), { x: 29, y: 16 })
+  room.channels = [{ id: 'wind-input', source: channel, fallback: catalogue.channels[channel].fallback }]
+  for (const id of ['b', 'a']) room.entities.push({
+    id, kind: 'windField', definitionVersion: 2, x: 0, y: 10, width: 8, height: 7,
+    rotation: 0, parameters: { axis, force: 1200 }, binding: 'wind-input', activation: null, track: [],
+  })
+  const call = create(room)
+  let state = call({ type: 'state' })
+  assert.deepEqual(state.eligibleWindIds, ['a', 'b'])
+  assert.deepEqual(state.eligibleMovingIds, [])
+  assert.equal(state.controlledWindId, 'a')
+  assert.deepEqual(state.mechanisms.find(view => view.id === 'a').activationBounds, { x: 0, y: 320, width: 256, height: 224 })
+  call({ type: 'input', source: channel, enabled: true, value: 700 })
+  state = call({ type: 'step' })
+  assert.equal(state.mechanisms.find(view => view.id === 'a').windStrength, 0)
+  call({ type: 'input', source: channel, targetId: 'a', enabled: true, value: 600, fresh: true })
+  state = call({ type: 'advance', steps: 8, movement: { jumpPressed: true, jumpHeld: true } })
+  assert.equal(state.player.grounded, false)
+  assert.equal(state.controlledWindId, 'a')
+  assert.equal(state.mechanisms.find(view => view.id === 'a').windStrength, .6)
+  assert.equal(state.mechanisms.find(view => view.id === 'b').windStrength, 0)
+  state = call({ type: 'selectWind', id: 'b' })
+  assert.equal(state.mechanisms.find(view => view.id === 'a').windStrength, 0)
+  assert.equal(state.inputs.find(input => input.source === channel).value, 0)
+  call({ type: 'input', source: channel, targetId: 'b', enabled: true, value: channel === 'audioLevel' ? 300 : -300, fresh: true })
+  state = call({ type: 'step' })
+  assert.equal(state.mechanisms.find(view => view.id === 'b').windStrength, channel === 'audioLevel' ? .3 : -.3)
+  state = call({ type: 'pause', paused: true })
+  assert.equal(state.mechanisms.find(view => view.id === 'b').windStrength, 0)
+  call({ type: 'pause', paused: false })
+  state = call({ type: 'state' })
+  call({ type: 'input', source: channel, targetId: state.controlledWindId, enabled: true, value: 800, fresh: false })
+  state = call({ type: 'step' })
+  assert.ok(state.mechanisms.filter(view => ['a', 'b'].includes(view.id)).every(view => view.windStrength === 0))
+  assert.equal(call({ type: 'selectWind', id: null }).controlledWindId, null)
+  assert.equal(call({ type: 'step' }).controlledWindId, null)
+  call({ type: 'dispose' })
+}
+console.log('PASS compiled full-field wind geometry, airborne input, isolated selection, signed/audio directions and fresh pause/release')
 let stations = 0
 for (const [kind, definition] of Object.entries(catalogue.components)) {
   if (!definition.sources.length) continue
   if (['ferryPlatform', 'tiltElevator', 'slideZone', 'headlamp', 'lightSwarm', 'blizzard', 'piton'].includes(kind)) continue
   const room = structuredClone(source)
-  const channel = definition.sources[0]
+  const channel = kind === 'windField' ? 'tiltY' : definition.sources[0]
   const metadata = catalogue.channels[channel]
   const parameters = Object.fromEntries(Object.entries(definition.parameters).map(([key, value]) => [key, value.default]))
   room.entities.push({
-    id: 'device', kind, definitionVersion: definition.version,
+    // This matrix checks historical authored station snapshots. Automatic
+    // moving regions have their own live-input matrix below.
+    id: 'device', kind, definitionVersion: definition.track === 'none' && kind !== 'windField' ? definition.version : 1,
     x: 12, y: 8, width: definition.width[2], height: definition.height[2], rotation: 0,
     parameters, binding: 'equivalent', activation: { x: 0, y: 0, width: 32, height: 18 },
     track: definition.track === 'none' ? [] : [{ x: 12, y: 8 }, {
@@ -120,7 +170,44 @@ for (const kind of ['ferryPlatform', 'tiltElevator']) {
   assert.match(call({ type: 'transport', id: 'vehicle', value: 700 }).error, /Stand/)
   call({ type: 'dispose' })
 }
-console.log(`Compiled JavaScript bridge passed: ${names.length} V2 maps, ${stations} mechanism stations, 2 live vehicles, movement-to-goal, lifecycle, and error boundaries.`)
+console.log(`Compiled JavaScript bridge passed: ${names.length} bundled V2 maps and ${fixtures.length} retained experiment fixtures, ${stations} mechanism stations, 2 live vehicles, movement-to-goal, lifecycle, and error boundaries.`)
+
+for (const kind of ['railPlatform', 'pressureLift', 'ferryPlatform', 'tiltElevator']) {
+  const room = structuredClone(source), definition = catalogue.components[kind]
+  const channel = definition.sources[0], start = room.entities.find(entity => entity.kind === 'playerSpawn')
+  start.x = 13; start.y = 9
+  room.entities.push({
+    id: 'moving', kind, definitionVersion: 2, x: 12, y: 10, width: 3, height: 1, rotation: 0,
+    parameters: Object.fromEntries(Object.entries(definition.parameters).map(([key, value]) => [key, value.default])),
+    binding: 'live', activation: null,
+    track: [{ x: 12, y: 10 }, { x: definition.track === 'horizontal' ? 18 : 12, y: definition.track === 'vertical' ? 4 : 10 }],
+  })
+  room.channels = [{ id: 'live', source: channel, fallback: catalogue.channels[channel].fallback }]
+  const call = create(room)
+  let state = call({ type: 'advance', steps: 8 })
+  assert.equal(state.error, undefined, kind)
+  assert.ok(state.eligibleMovingIds.includes('moving'), kind)
+  assert.ok(state.needsFreshInputIds.includes('moving'), kind)
+  call({ type: 'input', source: channel, enabled: true, value: 0 })
+  for (let i = 0; i < 4; i++) state = call({ type: 'advance', steps: 8 })
+  const before = state.mechanisms.find(view => view.id === 'moving')
+  call({ type: 'input', source: channel, enabled: true, value: 700 })
+  for (let i = 0; i < 5; i++) state = call({ type: 'advance', steps: 8 })
+  const after = state.mechanisms.find(view => view.id === 'moving')
+  assert.ok(definition.track === 'horizontal' ? after.x !== before.x : after.y !== before.y, kind)
+  state = call({ type: 'advance', steps: 1, movement: { jumpPressed: true, jumpHeld: true } })
+  assert.equal(state.player.grounded, false, `${kind}: real jump leaves the deck`)
+  assert.ok(state.eligibleMovingIds.includes('moving'), `${kind}: moving area retains airborne control`)
+  assert.ok(!state.needsFreshInputIds.includes('moving'), `${kind}: jumping does not require a new operation`)
+  assert.ok(state.inputs.some(input => input.source === channel && input.enabled), kind)
+  const airborne = state.mechanisms.find(view => view.id === 'moving')
+  assert.equal(airborne.activationBounds.width, 96, kind)
+  assert.equal(airborne.activationBounds.height, 160, kind)
+  assert.equal(airborne.activationBounds.y, airborne.y - 128, kind)
+  assert.equal(call({ type: 'pause', paused: true }).inputs.some(input => input.enabled), false, kind)
+  call({ type: 'dispose' })
+}
+console.log('PASS four automatic moving platforms through compiled JavaScript: fresh input, real jump, moving five-cell areas and pause')
 
 const cavernRoom = JSON.parse(readFileSync(new URL('../../mobile/test/fixtures/glowworm-sections-v1/glowworm-14.v2.json', import.meta.url), 'utf8'))
 cavernRoom.entities.find(e => e.kind === 'playerSpawn').x = 26

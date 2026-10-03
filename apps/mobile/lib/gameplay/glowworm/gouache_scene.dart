@@ -13,6 +13,7 @@ import '../../levels/level_document_v1.dart';
 import '../../levels/level_document_v2.dart';
 import '../world/level_simulation.dart';
 import '../world/mechanism_simulation.dart';
+import '../flame/paper_decorations.dart';
 import 'gouache_prism_bridge.dart';
 import '../chapter_mechanism_cues.dart';
 import 'cavern_mechanics.dart';
@@ -36,7 +37,14 @@ Path glowwormLightFootprint(Offset origin, double radius, {double? direction}) {
     ..close();
 }
 
+bool ordinaryCaveOutdoors(LevelDocumentV2 level) => switch (level.themeId) {
+  'glowworm-outdoor' => true,
+  'glowworm-cave' => false,
+  _ => !level.entities.any((entity) => entity.kind == ComponentKind.headlamp),
+};
+
 class GouacheScene extends CustomPainter {
+  static final _decorationCache = Expando<PaperDecorations>();
   GouacheScene({
     required this.assets,
     required this.world,
@@ -187,6 +195,11 @@ class GouacheScene extends CustomPainter {
       seed: run?.sectionIndex ?? 0,
       reducedMotion: reducedMotion,
     );
+    final level = world.mechanisms!.level;
+    final decorations = run == null
+        ? _decorationCache[level] ??= PaperDecorations(level)
+        : null;
+    decorations?.paint(c, 'back', view, assets.fallbackAtlas);
     _terrain();
     paintAlpineFallback(c, world);
     if (!pasture && !ferry) {
@@ -200,13 +213,15 @@ class GouacheScene extends CustomPainter {
       scenery.mooring();
       _ferry();
     }
+    decorations?.paint(c, 'front', view, assets.fallbackAtlas);
     if (!(run?.onBoat ?? false)) {
       _hero();
     }
     if (ferry) _ferryForeground();
     if (!pasture && !ferry) {
       _darkness();
-      if (world.cavern!.swarms.any((s) => s.entity.x * 32 < view.right)) {
+      if (world.cavern?.swarms.any((s) => s.entity.x * 32 < view.right) ??
+          false) {
         scenery.colonyPoints(roof: _caveRoof);
       }
     }
@@ -342,7 +357,7 @@ class GouacheScene extends CustomPainter {
           .18,
         );
       case ComponentKind.goal:
-        if (ferry) {
+        if (run == null || ferry) {
           sprite('lamp', Rect.fromLTWH(b.left - 12, b.bottom - 76, 44, 76));
           _halo(b.center, 75, const Color(0xfff1d9ab), .25);
         }
@@ -800,6 +815,14 @@ class GouacheScene extends CustomPainter {
   void _darkness() {
     final cavern = world.cavern;
     if (cavern == null) return;
+    // Authoring an explicit indoor scene does not create a headlamp requirement.
+    // Keep maps without a lamp legible, even when another cavern mechanism exists.
+    if (run == null &&
+        !world.mechanisms!.level.entities.any(
+          (entity) => entity.kind == ComponentKind.headlamp,
+        )) {
+      return;
+    }
     final p = world.player;
     final lowPose =
         p.grounded && (cavern.sliding || (run?.landingSeconds ?? 0) > 0);

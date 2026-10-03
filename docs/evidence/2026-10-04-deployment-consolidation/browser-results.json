@@ -1,0 +1,92 @@
+{
+  "source": "6bd719c",
+  "browsers": [
+    "Chromium",
+    "WebKit"
+  ],
+  "suiteCount": 14,
+  "results": [
+    {
+      "suite": "auth",
+      "exitCode": 0,
+      "seconds": 7.1
+    },
+    {
+      "suite": "router",
+      "exitCode": 0,
+      "seconds": 25.9
+    },
+    {
+      "suite": "authorization",
+      "exitCode": 0,
+      "seconds": 4.0
+    },
+    {
+      "suite": "project-navigation",
+      "exitCode": 0,
+      "seconds": 6.7
+    },
+    {
+      "suite": "identity",
+      "exitCode": 0,
+      "seconds": 13.4
+    },
+    {
+      "suite": "password",
+      "exitCode": 0,
+      "seconds": 3.9
+    },
+    {
+      "suite": "deployment",
+      "exitCode": 0,
+      "seconds": 4.9
+    },
+    {
+      "suite": "learn",
+      "exitCode": 0,
+      "seconds": 16.4
+    },
+    {
+      "suite": "saved-versions",
+      "exitCode": 0,
+      "seconds": 16.3
+    },
+    {
+      "suite": "issue50-browser-journey",
+      "exitCode": 0,
+      "seconds": 10.9
+    },
+    {
+      "suite": "theme-authoring",
+      "exitCode": 0,
+      "seconds": 30.1
+    },
+    {
+      "suite": "community",
+      "exitCode": 0,
+      "seconds": 91.3,
+      "rerunReason": "Prior suite had consumed the normal auth rate window; isolated rerun after expiry."
+    },
+    {
+      "suite": "responsive",
+      "exitCode": 0,
+      "seconds": 17.0
+    },
+    {
+      "suite": "ui-polish",
+      "exitCode": 0,
+      "seconds": 33.6
+    }
+  ],
+  "communitySynchronizationFollowup": {
+    "baseSource": "d7c0277",
+    "exitCode": 0,
+    "seconds": 91.5,
+    "pageErrors": 0,
+    "browsers": [
+      "Chromium",
+      "WebKit"
+    ],
+    "waitsForAccountBoundFinalRead": true
+  }
+}

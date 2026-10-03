@@ -2,10 +2,15 @@ import '../levels/component_catalogue.dart';
 import '../sensors/sensor_signal.dart';
 import 'mechanism_lesson.dart';
 import 'world/mechanism_simulation.dart';
+import 'world/level_simulation.dart';
 
 /// Presentation of sampled calibration and fixed-step mechanism progress.
 /// Permission and capture ownership stay with the gameplay screen.
-String microphoneGameplayStatus(MechanismView view, SensorSignal? signal) {
+String microphoneGameplayStatus(
+  MechanismView view,
+  SensorSignal? signal, {
+  LevelSimulation? world,
+}) {
   if (view.active) {
     return MechanismLesson.forEntity(view.entity).ready;
   }
@@ -31,6 +36,19 @@ String microphoneGameplayStatus(MechanismView view, SensorSignal? signal) {
   }
   final entity = view.entity;
   return switch (entity.kind) {
+    ComponentKind.headlamp =>
+      (world?.cavern?.lampSeconds ?? 0) > 0
+          ? 'Lamp lit · sound again to refresh'
+          : 'Make one short sound to light the lamp',
+    ComponentKind.lightSwarm => 'Make one short sound to guide the lights',
+    ComponentKind.piton =>
+      world?.alpine?.confirmed.contains(entity.id) == true
+          ? 'Anchor secured'
+          : 'Make one short sound to secure the anchor',
+    ComponentKind.blizzard =>
+      world?.alpine?.resisting == true
+          ? 'Keep sounding to resist the wind'
+          : 'Make a steady sound on the slope',
     ComponentKind.rhythmLock => switch (view.rhythmFeedback) {
       RhythmFeedback.tooFast => 'Too fast · slow down',
       RhythmFeedback.timedOut => 'Timed out · try again',

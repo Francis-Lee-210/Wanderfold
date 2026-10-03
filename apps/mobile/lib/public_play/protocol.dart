@@ -6,6 +6,7 @@ import '../levels/level_document_v1.dart';
 import '../levels/level_document_v2.dart';
 import '../levels/level_json.dart';
 import '../playtests/protocol.dart';
+import '../workshop_endpoint.dart';
 
 Never publicInvalid([
   String message =
@@ -25,23 +26,26 @@ class PublicAddress {
   String get apiPath =>
       '/api/v1/community/publications/$publicationId/versions/$number';
   String get webLink =>
-      'http://127.0.0.1:5173/community/stages/$publicationId/versions/$number';
+      '${WorkshopEndpoint.fromBuild().webOrigin.origin}/community/stages/$publicationId/versions/$number';
   String get appLink =>
       'swaybound://play/publications/$publicationId/versions/$number';
-  factory PublicAddress.parse(String text) {
+  factory PublicAddress.parse(String text, {WorkshopEndpoint? endpoint}) {
     try {
       final value = text.trim();
       if (value.length > 256) publicInvalid();
       final uri = Uri.parse(value);
+      final target = endpoint ?? WorkshopEndpoint.fromBuild();
       if (uri.userInfo.isNotEmpty || uri.hasQuery || uri.hasFragment) {
         publicInvalid();
       }
       final prefix =
           uri.scheme == 'swaybound' && uri.host == 'play' && !uri.hasPort
           ? '/publications/'
-          : uri.scheme == 'http' && uri.host == '127.0.0.1' && uri.port == 5173
+          : uri.hasAuthority &&
+                uri.origin == target.webOrigin.origin &&
+                uri.path.startsWith('/community/stages/')
           ? '/community/stages/'
-          : uri.scheme == 'http' && uri.host == '127.0.0.1' && uri.port == 3000
+          : uri.hasAuthority && uri.origin == target.origin.origin
           ? '/api/v1/community/publications/'
           : null;
       if (prefix == null || !uri.path.startsWith(prefix)) publicInvalid();
@@ -57,7 +61,7 @@ class PublicAddress {
       );
     } on Object {
       publicInvalid(
-        'Enter a fixed version link from this local workshop. Public links never contain a playtest token.',
+        'Enter a fixed version link from this workshop. Public links never contain a playtest token.',
       );
     }
   }
@@ -171,10 +175,7 @@ class PublicStage extends PublicPublication {
         ? (document as LevelDocumentV2).toJson()
         : (document as LevelDocumentV1).toJson(),
   };
-  factory PublicStage.parse(
-    Object? value, {
-    Set<ComponentKind> components = localPlaytestComponents,
-  }) {
+  factory PublicStage.parse(Object? value, {Set<ComponentKind>? components}) {
     final row = playtestObject(value, ['id', 'author', 'version', 'document']);
     final publication = PublicPublication.parse({
       'id': row['id'],
@@ -194,10 +195,9 @@ class PublicStage extends PublicPublication {
         final level = LevelDocumentV2.parse(row['document']);
         document = level;
         hash = level.contentHash;
-        if (level.retiredCameraIssues.isNotEmpty ||
-            level.title != version.title ||
+        validateLocalPlaytestRuntime(level, components: components);
+        if (level.title != version.title ||
             level.rulesVersion != version.rulesVersion ||
-            level.entities.any((entity) => !components.contains(entity.kind)) ||
             level.assetPackId != version.snapshot['assetPackId']) {
           publicInvalid('This app does not support the public stage.');
         }
@@ -208,12 +208,27 @@ class PublicStage extends PublicPublication {
                 .toList()
               ..sort();
       }
-    } on LevelFormatException {
+    } on LevelFormatException catch (error) {
+      if (error.issues.any(
+        (issue) => const {
+          'THEME',
+          'ALPINE_BACKGROUND',
+          'RULES_VERSION',
+          'ASSET_PACK',
+          'DEFINITION_VERSION',
+        }.contains(issue.code),
+      )) {
+        publicInvalid(
+          'Update the app: this public map requests an unsupported scene, background or mechanism version.',
+        );
+      }
       publicInvalid('The public map is invalid or incomplete.');
     }
     final declared = version.sources.map((source) => source.name).toList()
       ..sort();
-    if (version.snapshot['assetPackId'] != 'paper-theatre-v1' ||
+    if (!localPlaytestComponentsByPack.containsKey(
+          version.snapshot['assetPackId'],
+        ) ||
         canonicalLevelJson(sources) != canonicalLevelJson(declared) ||
         hash != version.contentHash) {
       publicInvalid(
