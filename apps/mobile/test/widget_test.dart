@@ -18,7 +18,7 @@ void main() {
 
     expect(find.byType(MaterialApp), findsOneWidget);
     expect(controlSemantics('Wanderfold'), findsOneWidget);
-    for (final label in ['Play official levels', 'Workshop', 'Settings', 'More']) {
+    for (final label in ['Play Official Levels', 'Workshop', 'Settings', 'More']) {
       expect(find.text(label), findsOneWidget);
     }
     expect(find.byType(Scrollable), findsNothing);

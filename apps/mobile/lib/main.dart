@@ -354,7 +354,7 @@ class SwayboundHome extends StatelessWidget {
       motion: motion,
       entries: [
         HomeEntry(
-          'Play official levels',
+          'Play Official Levels',
           Icons.auto_stories_outlined,
           () => _journey(context),
         ),

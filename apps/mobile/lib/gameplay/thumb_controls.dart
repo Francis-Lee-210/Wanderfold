@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 
@@ -18,10 +20,11 @@ class ThumbControls extends StatefulWidget {
     required this.tapToHold,
     required this.mirrored,
     this.actionLabel = 'JUMP',
-    this.actionIcon = Icons.circle,
+    this.actionIcon = Icons.arrow_upward,
     this.onAction,
     this.climbing = false,
     this.preferences,
+    this.preview = false,
   });
   static const edgeInset = 12.0, bottomInset = 8.0;
   final TouchInputAdapter input;
@@ -32,6 +35,9 @@ class ThumbControls extends StatefulWidget {
   final IconData actionIcon;
   final VoidCallback? onAction;
   final PlayerPreferences? preferences;
+
+  /// Editors retain a visible stick without creating movement or timers.
+  final bool preview;
   @override
   State<ThumbControls> createState() => _ThumbControlsState();
 }
@@ -44,6 +50,23 @@ class _ThumbControlsState extends State<ThumbControls> {
   double _initialHorizontal = 0, _initialClimb = 0;
   Size? _size;
   PlayerPreferences? _previous;
+  Timer? _hideTimer;
+  bool _stickVisible = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _fadeStick(const Duration(milliseconds: 600));
+  }
+
+  void _fadeStick([Duration delay = const Duration(milliseconds: 180)]) {
+    _hideTimer?.cancel();
+    if (widget.preview) return;
+    _hideTimer = Timer(delay, () {
+      if (mounted) setState(() => _stickVisible = false);
+    });
+  }
+
   PlayerPreferences get _preferences =>
       (widget.preferences ??
               PreferencesScope.maybeOf(context)?.value ??
@@ -60,6 +83,8 @@ class _ThumbControlsState extends State<ThumbControls> {
   }
 
   void _reset() {
+    _hideTimer?.cancel();
+    _stickVisible = widget.preview;
     widget.input.clear();
     _base = _origin = null;
     _knob = Offset.zero;
@@ -79,6 +104,7 @@ class _ThumbControlsState extends State<ThumbControls> {
 
   @override
   void dispose() {
+    _hideTimer?.cancel();
     widget.input.clear();
     super.dispose();
   }
@@ -109,9 +135,13 @@ class _ThumbControlsState extends State<ThumbControls> {
       _previous = p;
       final layout = ControlLayout(size, p);
       final radius = layout.stickDiameter / 2;
-      final base = _base ?? layout.restingStick;
+      final base = layout.clamp(
+        _base ?? layout.restingStick,
+        layout.movementRegion,
+        radius,
+      );
       final movement = layout.movementRegion;
-      final latched = widget.tapToHold && _base == null
+      final latched = widget.tapToHold && _origin == null
           ? Offset(
                   widget.input.leftHeld
                       ? -1
@@ -165,6 +195,8 @@ class _ThumbControlsState extends State<ThumbControls> {
                 behavior: HitTestBehavior.opaque,
                 onPointerDown: (e) {
                   if (!widget.input.stickDown(e.pointer)) return;
+                  _hideTimer?.cancel();
+                  _stickVisible = true;
                   _initialHorizontal = widget.input.leftHeld
                       ? -1
                       : widget.input.rightHeld
@@ -217,17 +249,19 @@ class _ThumbControlsState extends State<ThumbControls> {
                       widget.input.toggleDirection(0, 0);
                     }
                     widget.input.stickUp(e.pointer, latched: widget.tapToHold);
-                    _base = _origin = null;
+                    _origin = null;
                     _knob = Offset.zero;
                   });
+                  _fadeStick();
                 },
                 onPointerCancel: (e) {
                   if (widget.input.stickPointer != e.pointer) return;
                   _change(() {
                     widget.input.stickUp(e.pointer);
-                    _base = _origin = null;
+                    _origin = null;
                     _knob = Offset.zero;
                   });
+                  _fadeStick();
                 },
                 child: const SizedBox.expand(),
               ),
@@ -239,58 +273,85 @@ class _ThumbControlsState extends State<ThumbControls> {
             width: radius * 2,
             height: radius * 2,
             child: IgnorePointer(
-              child: DecoratedBox(
-                key: const ValueKey('movement-stick'),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: PaperPalette.paper.withValues(
-                    alpha: p.joystickOpacity,
-                  ),
-                  border: Border.all(
-                    color: PaperPalette.ink.withValues(alpha: .65),
-                    width: 1.5,
-                  ),
-                ),
-                child: Stack(
-                  children: [
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: direction('Move left', -1, 0, Icons.chevron_left),
+              child: AnimatedOpacity(
+                key: const ValueKey('movement-stick-visibility'),
+                opacity: widget.preview || _stickVisible ? 1 : 0,
+                duration: _stickVisible
+                    ? Duration.zero
+                    : const Duration(milliseconds: 550),
+                child: DecoratedBox(
+                  key: const ValueKey('movement-stick'),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: PaperPalette.paper.withValues(
+                      alpha: p.joystickOpacity,
                     ),
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: direction('Move right', 1, 0, Icons.chevron_right),
+                    border: Border.all(
+                      color: PaperPalette.ink.withValues(alpha: .65),
+                      width: 1.5,
                     ),
-                    if (widget.climbing) ...[
+                  ),
+                  child: Stack(
+                    children: [
                       Align(
-                        alignment: Alignment.topCenter,
-                        child: direction('Climb up', 0, -1, Icons.expand_less),
+                        alignment: Alignment.centerLeft,
+                        child: direction(
+                          'Move left',
+                          -1,
+                          0,
+                          Icons.chevron_left,
+                        ),
                       ),
                       Align(
-                        alignment: Alignment.bottomCenter,
-                        child: direction('Climb down', 0, 1, Icons.expand_more),
+                        alignment: Alignment.centerRight,
+                        child: direction(
+                          'Move right',
+                          1,
+                          0,
+                          Icons.chevron_right,
+                        ),
                       ),
-                    ],
-                    Center(
-                      child: Transform.translate(
-                        offset: latched,
-                        child: Container(
-                          width: radius * .64,
-                          height: radius * .64,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: PaperPalette.ink.withValues(
-                              alpha: p.joystickOpacity,
-                            ),
-                            border: Border.all(
-                              color: PaperPalette.paper,
-                              width: 1.5,
+                      if (widget.climbing) ...[
+                        Align(
+                          alignment: Alignment.topCenter,
+                          child: direction(
+                            'Climb up',
+                            0,
+                            -1,
+                            Icons.expand_less,
+                          ),
+                        ),
+                        Align(
+                          alignment: Alignment.bottomCenter,
+                          child: direction(
+                            'Climb down',
+                            0,
+                            1,
+                            Icons.expand_more,
+                          ),
+                        ),
+                      ],
+                      Center(
+                        child: Transform.translate(
+                          offset: latched,
+                          child: Container(
+                            width: radius * .64,
+                            height: radius * .64,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: PaperPalette.ink.withValues(
+                                alpha: p.joystickOpacity,
+                              ),
+                              border: Border.all(
+                                color: PaperPalette.paper,
+                                width: 1.5,
+                              ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -355,10 +416,8 @@ class _ThumbControlsState extends State<ThumbControls> {
                     ),
                     child: Center(
                       child: Icon(
-                        widget.onAction != null
-                            ? widget.actionIcon
-                            : Icons.circle,
-                        size: widget.onAction != null ? 28 : 10,
+                        widget.actionIcon,
+                        size: (layout.actionDiameter * .34).clamp(20, 36),
                         color: PaperPalette.ink,
                       ),
                     ),

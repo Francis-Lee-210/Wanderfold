@@ -366,7 +366,7 @@ void main() {
       expect(route.settings.arguments, isNull);
       await tester.pageBack();
       await tester.pumpAndSettle();
-      expect(find.text('Play official levels'), findsOneWidget);
+      expect(find.text('Play Official Levels'), findsOneWidget);
       await tester.tap(find.text('Workshop'));
       await tester.pumpAndSettle();
       expect(find.text('Published stages'), findsOneWidget);

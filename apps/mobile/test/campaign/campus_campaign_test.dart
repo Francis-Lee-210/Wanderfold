@@ -107,7 +107,7 @@ void main() {
         ),
       );
       await routeFrames(tester);
-      await tapText(tester, 'Play official levels');
+      await tapText(tester, 'Play Official Levels');
       for (final stage in campus) {
         await tester.tap(
           find.byTooltip(

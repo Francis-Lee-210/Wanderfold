@@ -853,3 +853,20 @@ Open the current implementation in VS Code from Terminal:
 ```sh
 code "/Users/rione1/.codex/worktrees/7202/project-implementation-journalocracy"
 ```
+
+## Owner iPhone feedback pass — 4 October 2026
+
+Implement the owner's nine-point device review on the existing local branch.
+This amendment supersedes the former ordinary Jump dot and always-visible stick.
+
+- Fade the idle/released joystick at its last position; summon it immediately at a fresh eligible touch. Show an upward arrow for Jump and keep scenic Interact distinct.
+- Give Chapter 5 mechanisms material-matched activation/locked cues, with a short clasp animation after a bridge becomes usable. Replace slide arrows with a scene-matched `Slide!` sign; do not add Chapter 1–4 guide lines.
+- Audit every Chapter 5 region's ambience and checkpoint music. Preserve already distinct tracks and the scenic accordion/guitar duet. Waipoua uses birds; cave water becomes quieter with audible droplets. Keep microphone isolation and pause/disposal barriers.
+- Use distinct haptic strengths and pulse rhythms for accepted jumps, landings, checkpoints, mechanism successes and meaningful contextual actions. Death receives the strongest pattern. Respect the saved Haptics switch and cancel pending pulses on interruption.
+- Show short, fully readable HUD stage/scene names with scene-appropriate contrasting text. Keep full identities in Journey and Stage guide.
+- Keep gameplay/NPC hint text concise. Put detailed traversal instructions in Take a breath → Stage guide without changing saved map/stage identity.
+- Centre readable death text with a longer presentation dwell in Chapters 1–4 and hazardous Chapter 5 stages; scenic 5-3 stays death-free.
+- Expand and simplify the dedicated Controls editor, retaining the static pasture, transaction and bounded dragging. Keep Back inside an outlined button and use a compact instruction near adjustment controls.
+- Capitalize the Home action as **Play Official Levels**.
+
+Validation and rollback commits will be recorded after implementation. No push, PR creation or merge is authorized.

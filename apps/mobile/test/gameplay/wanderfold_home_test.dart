@@ -34,7 +34,7 @@ void main() {
                   child: WanderfoldHomeScene(
                     entries: [
                       HomeEntry(
-                        'Play official levels',
+                        'Play Official Levels',
                         Icons.auto_stories_outlined,
                         () => opened++,
                       ),
@@ -122,7 +122,7 @@ void main() {
               child: WanderfoldHomeScene(
                 entries: [
                   HomeEntry(
-                    'Play official levels',
+                    'Play Official Levels',
                     Icons.auto_stories_outlined,
                     () {},
                   ),

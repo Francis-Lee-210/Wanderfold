@@ -119,37 +119,62 @@ class _ControlsPageState extends State<ControlsPage> {
     final diameter = stick ? p.joystickDiameter : p.actionDiameter;
     final opacity = stick ? p.joystickOpacity : p.actionOpacity;
     return [
-      Text('Size · ${diameter.round()}'),
-      Slider(
-        key: ValueKey(stick ? 'joystick-size' : 'action-size'),
-        semanticFormatterCallback: (v) => '${v.round()} logical pixels',
-        min: 56,
-        max: stick ? 144 : 128,
-        value: diameter,
-        onChanged: _saving
-            ? null
-            : (v) => change(
-                stick
-                    ? p.copyWith(joystickDiameter: v)
-                    : p.copyWith(actionDiameter: v),
-              ),
+      Row(
+        children: [
+          SizedBox(
+            width: 62,
+            child: Text(
+              'Size\n${diameter.round()}',
+              style: const TextStyle(fontSize: 12),
+            ),
+          ),
+          Expanded(
+            child: Slider(
+              key: ValueKey(stick ? 'joystick-size' : 'action-size'),
+              semanticFormatterCallback: (v) => '${v.round()} logical pixels',
+              min: 56,
+              max: stick ? 144 : 128,
+              value: diameter,
+              onChanged: _saving
+                  ? null
+                  : (v) => change(
+                      stick
+                          ? p.copyWith(joystickDiameter: v)
+                          : p.copyWith(actionDiameter: v),
+                    ),
+            ),
+          ),
+        ],
       ),
-      Text('Opacity · ${(opacity * 100).round()}%'),
-      Slider(
-        key: ValueKey(stick ? 'joystick-opacity' : 'action-opacity'),
-        semanticFormatterCallback: (v) => '${(v * 100).round()} percent',
-        min: .25,
-        max: 1,
-        value: opacity,
-        onChanged: _saving
-            ? null
-            : (v) => change(
-                stick
-                    ? p.copyWith(joystickOpacity: v)
-                    : p.copyWith(actionOpacity: v),
-              ),
+      Row(
+        children: [
+          SizedBox(
+            width: 62,
+            child: Text(
+              'Opacity\n${(opacity * 100).round()}%',
+              style: const TextStyle(fontSize: 12),
+            ),
+          ),
+          Expanded(
+            child: Slider(
+              key: ValueKey(stick ? 'joystick-opacity' : 'action-opacity'),
+              semanticFormatterCallback: (v) => '${(v * 100).round()} percent',
+              min: .25,
+              max: 1,
+              value: opacity,
+              onChanged: _saving
+                  ? null
+                  : (v) => change(
+                      stick
+                          ? p.copyWith(joystickOpacity: v)
+                          : p.copyWith(actionOpacity: v),
+                    ),
+            ),
+          ),
+        ],
       ),
-      if (!stick) const Text('Drag the circle within its half of the scene.'),
+      if (!stick)
+        const Text('Drag to position.', style: TextStyle(fontSize: 12)),
     ];
   }
 
@@ -214,6 +239,111 @@ class _ControlsPageState extends State<ControlsPage> {
     );
   }
 
+  Widget _options() => SizedBox(
+    height: 50,
+    child: SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          FilterChip(
+            label: const Text(
+              'Swap control sides',
+              style: TextStyle(fontSize: 14),
+            ),
+            selected: _draft.mirrorControls,
+            onSelected: _saving
+                ? null
+                : (v) => _edit(_draft.copyWith(mirrorControls: v)),
+          ),
+          const SizedBox(width: 8),
+          Tooltip(
+            message: 'Drag and release to keep moving. Repeat that direction or tap neutral to stop. Tap Jump again to release.',
+            child: FilterChip(
+              label: const Text('Tap to hold', style: TextStyle(fontSize: 14)),
+              selected: _draft.tapToHold,
+              onSelected: _saving
+                  ? null
+                  : (v) => _edit(_draft.copyWith(tapToHold: v)),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+
+  Widget _actions() => Row(
+    children: [
+      Expanded(
+        child: FilledButton(
+          onPressed: _saving || widget.controller.loading ? null : _save,
+          child: Text(_saving ? 'Saving…' : 'Save'),
+        ),
+      ),
+      const SizedBox(width: 8),
+      Expanded(
+        child: OutlinedButton(
+          onPressed: _saving || !_dirty
+              ? null
+              : () => setState(() {
+                  _draft = _baseline;
+                  _status = 'Restored saved controls.';
+                }),
+          child: const Text('Undo'),
+        ),
+      ),
+      const SizedBox(width: 8),
+      Expanded(
+        child: OutlinedButton(
+          onPressed: _saving ? null : _back,
+          child: const Text('Back'),
+        ),
+      ),
+    ],
+  );
+
+  Widget _footer() => Container(
+    width: double.infinity,
+    decoration: const BoxDecoration(
+      color: PaperPalette.paper,
+      border: Border(top: BorderSide(color: PaperPalette.ink, width: 2)),
+    ),
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+    child: LayoutBuilder(
+      builder: (context, c) {
+        final wide =
+            c.maxWidth >= 650 &&
+            MediaQuery.textScalerOf(context).scale(14) <= 20;
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (_status != null)
+              Tooltip(
+                message: _status!,
+                child: Text(
+                  _status!,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  key: const ValueKey('controls-status'),
+                ),
+              ),
+            if (wide)
+              Row(
+                children: [
+                  Expanded(flex: 3, child: _options()),
+                  const SizedBox(width: 8),
+                  Expanded(flex: 2, child: _actions()),
+                ],
+              )
+            else ...[
+              _options(),
+              _actions(),
+            ],
+          ],
+        );
+      },
+    ),
+  );
+
   @override
   Widget build(BuildContext context) => PopScope(
     canPop: !_dirty && !_saving,
@@ -221,221 +351,150 @@ class _ControlsPageState extends State<ControlsPage> {
       if (!didPop) _back();
     },
     child: Scaffold(
-      appBar: AppBar(
-        title: const Text('Controls'),
-        leading: IconButton(
-          onPressed: _saving ? null : _back,
-          tooltip: 'Back to Settings',
-          icon: const Icon(Icons.arrow_back),
-        ),
-      ),
       body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: LayoutBuilder(
-                builder: (context, c) {
-                  final size = Size(c.maxWidth, c.maxHeight);
-                  final layout = ControlLayout(size, _draft);
-                  final inspectorHeight = c.maxHeight * .48;
-                  final compact =
-                      c.maxHeight < 240 ||
-                      MediaQuery.textScalerOf(context).scale(14) > 20;
-                  final inspectorWidth = (c.maxWidth * .28).clamp(130.0, 240.0);
-                  return Stack(
-                    children: [
-                      const Positioned.fill(child: PasturePreview()),
-                      Positioned.fill(
-                        child: ExcludeSemantics(
-                          child: IgnorePointer(
-                            child: ThumbControls(
-                              input: _previewInput,
-                              preferences: _draft,
-                              tapToHold: false,
-                              mirrored: _draft.mirrorControls,
-                              onChanged: () {},
-                              onToggle: (_) {},
-                            ),
-                          ),
-                        ),
-                      ),
-                      Positioned.fromRect(
-                        rect: layout.actionRect,
-                        child: Semantics(
-                          label: 'Action position',
-                          hint: 'Drag within the action half',
-                          customSemanticsActions: {
-                            const CustomSemanticsAction(
-                              label: 'Move left',
-                            ): () => _edit(
-                              layout.placedAt(
-                                layout.actionCenter - const Offset(16, 0),
-                              ),
-                            ),
-                            const CustomSemanticsAction(
-                              label: 'Move right',
-                            ): () => _edit(
-                              layout.placedAt(
-                                layout.actionCenter + const Offset(16, 0),
-                              ),
-                            ),
-                            const CustomSemanticsAction(label: 'Move up'): () =>
-                                _edit(
-                                  layout.placedAt(
-                                    layout.actionCenter - const Offset(0, 16),
-                                  ),
-                                ),
-                            const CustomSemanticsAction(
-                              label: 'Move down',
-                            ): () => _edit(
-                              layout.placedAt(
-                                layout.actionCenter + const Offset(0, 16),
-                              ),
-                            ),
-                          },
-                          child: GestureDetector(
-                            key: const ValueKey('action-position'),
-                            behavior: HitTestBehavior.opaque,
-                            onPanUpdate: _saving
-                                ? null
-                                : (e) => _edit(
-                                    layout.placedAt(
-                                      layout.actionCenter + e.delta,
-                                    ),
-                                  ),
-                            child: const SizedBox.expand(),
-                          ),
-                        ),
-                      ),
-                      Positioned(
-                        left: 8,
-                        top: 8,
-                        child: _inspector(
-                          !_draft.mirrorControls,
-                          inspectorWidth,
-                          inspectorHeight,
-                          compact,
-                        ),
-                      ),
-                      Positioned(
-                        right: 8,
-                        top: 8,
-                        child: _inspector(
-                          _draft.mirrorControls,
-                          inspectorWidth,
-                          inspectorHeight,
-                          compact,
-                        ),
-                      ),
-                    ],
-                  );
-                },
-              ),
-            ),
-            DecoratedBox(
-              decoration: const BoxDecoration(
-                color: PaperPalette.paper,
-                border: Border(
-                  top: BorderSide(color: PaperPalette.ink, width: 2),
-                ),
-              ),
-              child: SizedBox(
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            border: Border.all(color: PaperPalette.ink, width: 2),
+          ),
+          child: Column(
+            children: [
+              Container(
                 width: double.infinity,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 4,
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (_status != null)
-                        Tooltip(
-                          message: _status!,
-                          child: Text(
-                            _status!,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            key: const ValueKey('controls-status'),
-                          ),
-                        ),
-                      SizedBox(
-                        height: 50,
-                        child: SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              FilterChip(
-                                label: const Text(
-                                  'Swap control sides',
-                                  style: TextStyle(fontSize: 14),
-                                ),
-                                selected: _draft.mirrorControls,
-                                onSelected: _saving
-                                    ? null
-                                    : (v) => _edit(
-                                        _draft.copyWith(mirrorControls: v),
-                                      ),
-                              ),
-                              const SizedBox(width: 12),
-                              Tooltip(
-                                message: 'Drag and release to keep moving. Repeat that direction or tap a neutral joystick to stop. Tap Jump again to release it.',
-                                child: FilterChip(
-                                  label: const Text(
-                                    'Tap to hold',
-                                    style: TextStyle(fontSize: 14),
-                                  ),
-                                  selected: _draft.tapToHold,
-                                  onSelected: _saving
-                                      ? null
-                                      : (v) => _edit(
-                                          _draft.copyWith(tapToHold: v),
-                                        ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: FilledButton(
-                              onPressed: _saving || widget.controller.loading
-                                  ? null
-                                  : _save,
-                              child: Text(_saving ? 'Saving…' : 'Save'),
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: OutlinedButton(
-                              onPressed: _saving || !_dirty
-                                  ? null
-                                  : () => setState(() {
-                                      _draft = _baseline;
-                                      _status =
-                                          'Restored the last saved controls.';
-                                    }),
-                              child: const Text('Undo'),
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: TextButton(
-                              onPressed: _saving ? null : _back,
-                              child: const Text('Back'),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
+                color: PaperPalette.paper,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 4,
+                ),
+                child: const Text(
+                  'Controls',
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
                 ),
               ),
-            ),
-          ],
+              Expanded(
+                child: LayoutBuilder(
+                  builder: (context, c) {
+                    final size = Size(c.maxWidth, c.maxHeight);
+                    final layout = ControlLayout(size, _draft);
+                    final inspectorHeight = c.maxHeight * .55;
+                    final compact =
+                        c.maxHeight < 190 ||
+                        MediaQuery.textScalerOf(context).scale(14) > 20;
+                    final inspectorWidth = (c.maxWidth * .36).clamp(
+                      150.0,
+                      310.0,
+                    );
+                    return Stack(
+                      children: [
+                        const Positioned.fill(child: PasturePreview()),
+                        Positioned.fill(
+                          child: ExcludeSemantics(
+                            child: IgnorePointer(
+                              child: ThumbControls(
+                                input: _previewInput,
+                                preferences: _draft,
+                                preview: true,
+                                tapToHold: false,
+                                mirrored: _draft.mirrorControls,
+                                onChanged: () {},
+                                onToggle: (_) {},
+                              ),
+                            ),
+                          ),
+                        ),
+                        Positioned.fromRect(
+                          rect: layout.actionRect,
+                          child: Semantics(
+                            label: 'Action position',
+                            hint: 'Drag within the action half',
+                            customSemanticsActions: {
+                              const CustomSemanticsAction(
+                                label: 'Move left',
+                              ): () => _edit(
+                                layout.placedAt(
+                                  layout.actionCenter - const Offset(16, 0),
+                                ),
+                              ),
+                              const CustomSemanticsAction(
+                                label: 'Move right',
+                              ): () => _edit(
+                                layout.placedAt(
+                                  layout.actionCenter + const Offset(16, 0),
+                                ),
+                              ),
+                              const CustomSemanticsAction(
+                                label: 'Move up',
+                              ): () => _edit(
+                                layout.placedAt(
+                                  layout.actionCenter - const Offset(0, 16),
+                                ),
+                              ),
+                              const CustomSemanticsAction(
+                                label: 'Move down',
+                              ): () => _edit(
+                                layout.placedAt(
+                                  layout.actionCenter + const Offset(0, 16),
+                                ),
+                              ),
+                            },
+                            child: GestureDetector(
+                              key: const ValueKey('action-position'),
+                              behavior: HitTestBehavior.opaque,
+                              onPanUpdate: _saving
+                                  ? null
+                                  : (e) => _edit(
+                                      layout.placedAt(
+                                        layout.actionCenter + e.delta,
+                                      ),
+                                    ),
+                              child: const SizedBox.expand(),
+                            ),
+                          ),
+                        ),
+                        Positioned(
+                          left: 0,
+                          top: 0,
+                          child: _inspector(
+                            !_draft.mirrorControls,
+                            inspectorWidth,
+                            inspectorHeight,
+                            compact,
+                          ),
+                        ),
+                        Positioned(
+                          right: 0,
+                          top: 0,
+                          child: _inspector(
+                            _draft.mirrorControls,
+                            inspectorWidth,
+                            inspectorHeight,
+                            compact,
+                          ),
+                        ),
+                        if (compact)
+                          const Positioned(
+                            top: 48,
+                            left: 0,
+                            right: 0,
+                            child: IgnorePointer(
+                              child: Center(
+                                child: Text(
+                                  'Tap to adjust · drag Action',
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    backgroundColor: PaperPalette.paper,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    );
+                  },
+                ),
+              ),
+              _footer(),
+            ],
+          ),
         ),
       ),
     ),

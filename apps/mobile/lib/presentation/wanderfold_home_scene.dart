@@ -140,7 +140,7 @@ class _WanderfoldHomeSceneState extends State<WanderfoldHomeScene> {
                               child: BotanicalMenuButton(
                                 label:
                                     large &&
-                                        entry.label == 'Play official levels'
+                                        entry.label == 'Play Official Levels'
                                     ? 'Play'
                                     : entry.label,
                                 semanticLabel: entry.label,

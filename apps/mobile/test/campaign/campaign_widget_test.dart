@@ -200,7 +200,7 @@ void main() {
       );
       await routeFrames(tester);
       await captureSensorGame(tester, 'normal-home');
-      await tapText(tester, 'Play official levels');
+      await tapText(tester, 'Play Official Levels');
       await tester.tap(find.byTooltip('4 · ${library.chapters[4]}'));
       await routeFrames(tester);
       expect(find.byKey(const ValueKey('story-replay-1')), findsOneWidget);
@@ -449,7 +449,7 @@ void main() {
         SwayboundApp(campaign: controller, preferences: prefs),
       );
       await routeFrames(tester);
-      await tapText(tester, 'Play official levels');
+      await tapText(tester, 'Play Official Levels');
       expect(
         find.text('Locked'),
         findsNWidgets(
