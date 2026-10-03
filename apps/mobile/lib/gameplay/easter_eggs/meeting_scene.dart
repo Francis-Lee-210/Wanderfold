@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import '../glowworm/gouache_assets.dart';
+import '../glowworm/gouache_scenery.dart';
 import 'cameo.dart';
 import 'cameo_painter.dart';
 import 'meeting_detour.dart';
@@ -35,6 +36,17 @@ void paintMeetingScene(
       background.height * cover,
     ),
   );
+  final seconds = room.ticks / 120;
+  GouacheScenery(
+      canvas,
+      art,
+      Rect.fromLTWH(0, 0, MeetingDetour.width, base),
+      time: seconds,
+      seed: 99,
+      reducedMotion: reducedMotion,
+    )
+    ..ceiling(roof: 0)
+    ..meetingLights();
   for (var x = 0.0; x < MeetingDetour.width; x += 240) {
     art.draw(canvas, 'cave-fill', Rect.fromLTWH(x, base, 241, 128));
   }
@@ -55,7 +67,6 @@ void paintMeetingScene(
     feet: base,
     width: 178,
   );
-  final seconds = room.ticks / 120;
   paintCameo(
     canvas,
     art,
@@ -92,6 +103,7 @@ void paintMeetingScene(
     Cameo.ursula,
     x: 578,
     feet: base - 46,
+    height: Cameo.ursula.height * 1.25,
     action: CameoAction.rest,
     seconds: seconds,
     reducedMotion: reducedMotion,
@@ -102,6 +114,7 @@ void paintMeetingScene(
     Cameo.pebble,
     x: 431,
     feet: base + 1,
+    height: Cameo.pebble.height * 1.25,
     action: (room.ticks ~/ 300).isEven ? CameoAction.idle : CameoAction.discuss,
     seconds: seconds + 1,
     reducedMotion: reducedMotion,

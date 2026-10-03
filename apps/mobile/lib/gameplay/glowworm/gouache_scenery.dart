@@ -115,6 +115,51 @@ class GouacheScenery {
     }
   }
 
+  /// The optional meeting reuses cavern silk, teal emissions and guiding motes.
+  /// Seeded waypoints are interpolated, so repainting never rerolls a position.
+  void meetingLights() {
+    for (var i = 0; i < 38; i++) {
+      final at = Offset(
+        view.left + 18 + noise(i * 71) * (view.width - 36),
+        22 + noise(i * 43) * 58,
+      );
+      final shimmer = .55 + .45 * math.sin(motion * (1.1 + noise(i)) + i);
+      if (i % 4 == 0) {
+        sprite(
+          'thread',
+          Rect.fromLTWH(at.dx - 2, at.dy, 4, 28 + noise(i * 13) * 36),
+          opacity: .32 + shimmer * .23,
+        );
+      }
+      halo(at, 7 + shimmer * 3, teal, .16 + shimmer * .18);
+      canvas.drawCircle(
+        at,
+        1 + shimmer * .6,
+        Paint()
+          ..color = const Color(0xffd4f3db)
+              .withValues(alpha: .4 + shimmer * .6),
+      );
+    }
+    for (var i = 0; i < 9; i++) {
+      final phase = motion / (4.5 + noise(i * 97) * 4) + noise(i * 31) * 10;
+      final segment = phase.floor();
+      final u = phase - segment, blend = u * u * (3 - 2 * u);
+      Offset waypoint(int step) => Offset(
+        view.left + 54 + noise(i * 173 + step * 313) * (view.width - 108),
+        80 + noise(i * 227 + step * 557) * math.max(20, view.height - 195),
+      );
+      final at = Offset.lerp(waypoint(segment), waypoint(segment + 1), blend)!;
+      final pulse = .7 + .3 * math.sin(motion * 1.6 + i * 2.1);
+      halo(at, 15 + pulse * 5, teal, .21 + pulse * .12);
+      halo(at, 5, const Color(0xffd4f3db), .5);
+      canvas.drawCircle(
+        at,
+        1.8 + pulse * .5,
+        Paint()..color = const Color(0xffe6ffe8),
+      );
+    }
+  }
+
   void voyage(double seconds, double boatX) {
     final opening = ((seconds - 18) / 26).clamp(0.0, 1.0);
     final farewell = ((seconds - 98) / 22).clamp(0.0, 1.0);
