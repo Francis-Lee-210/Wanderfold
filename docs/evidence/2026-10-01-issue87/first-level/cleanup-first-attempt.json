@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "deletedUsers": 2,
+  "deletedDrafts": 2,
+  "remaining": {
+    "users": 0,
+    "drafts": 0,
+    "sessions": 0
+  },
+  "source": "Exact two QA project IDs in first browser run report; owner username/name/email-disabled checks; test database only",
+  "cause": "Harness cleanup rejected WebKit w prefix before any delete; guard corrected to cw"
+}

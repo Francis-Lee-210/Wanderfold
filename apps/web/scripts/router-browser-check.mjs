@@ -60,7 +60,7 @@ try {
       await page.getByRole('link', { name: 'Author’s desk' }).click()
       await page.getByLabel('About your stages').waitFor()
       assert.equal(await page.getByLabel('About your stages').inputValue(), profile.bio)
-      await page.getByRole('link', { name: 'Published stages' }).click()
+      await page.getByRole('link', { name: 'Community', exact: true }).click()
       await page.getByRole('link', { name: profile.displayName, exact: true }).click()
       await page.getByRole('heading', { name: profile.displayName }).waitFor()
       await page.screenshot({ path: `${evidence}/${name.toLowerCase()}-public-profile.png`, fullPage: true })
@@ -82,8 +82,8 @@ try {
       await page.waitForFunction(() => document.querySelector('input[type="search"]')?.value === 'second')
       await page.getByRole('link', { name: document.title, exact: true }).click()
       await page.getByRole('heading', { name: document.title, exact: true }).waitFor()
-      await page.getByRole('link', { name: /Learn · editor/ }).click()
-      await page.getByRole('heading', { name: 'Make a route. Find your light.' }).waitFor()
+      await page.getByRole('link', { name: 'Learn', exact: true }).click()
+      await page.getByRole('heading', { name: 'Learn', level: 1, exact: true }).waitFor()
       await page.getByRole('link', { name: 'Meet the traveller: movement and jump' }).click()
       await page.getByRole('heading', { name: 'Meet the traveller: movement and jump' }).waitFor()
       await page.getByRole('link', { name: 'Map size and the grid' }).click()
@@ -95,7 +95,8 @@ try {
       await page.getByRole('link', { name: 'Community', exact: true }).click()
       try { await page.getByRole('heading', { name: document.title }).waitFor({ timeout: 10000 }) } catch { throw new Error(`${name}: ${await page.locator('body').innerText()}. Requests: ${requests.join(', ')}`) }
       await page.getByRole('button', { name: 'Sign out' }).click()
-      await page.getByRole('link', { name: 'Workshop account' }).waitFor()
+      await page.getByRole('link', { name: 'Sign in', exact: true }).waitFor()
+      assert.equal(await page.getByRole('link', { name: 'Sign in', exact: true }).getAttribute('href'), '/')
       assert.equal(await page.getByRole('link', { name: 'Author’s desk' }).count(), 0)
       assert.equal(documents.length, 1, 'All ordinary cross-page, filter and hash navigation stays in the same document')
       await page.screenshot({ path: `${evidence}/${name.toLowerCase()}-community.png`, fullPage: true })
@@ -120,8 +121,8 @@ try {
         assert.equal(await page.getByLabel('About your stages').isVisible(), false)
         const leave = scenario.startsWith('leave'), fail = scenario.endsWith('fail')
         if (leave) {
-          await page.getByRole('link', { name: /Learn · editor/ }).click()
-          await page.getByRole('heading', { name: 'Make a route. Find your light.' }).waitFor()
+          await page.getByRole('link', { name: 'Learn', exact: true }).click()
+          await page.getByRole('heading', { name: 'Learn', level: 1, exact: true }).waitFor()
         }
         const received = page.waitForResponse(response => new URL(response.url()).pathname === '/api/auth/sign-out' && response.request().method() === 'POST')
         release(!fail)
@@ -132,7 +133,7 @@ try {
           // asserting that an obsolete callback did not replace the page.
           await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
           assert.equal(new URL(page.url()).pathname, '/learn')
-          await page.getByRole('heading', { name: 'Make a route. Find your light.' }).waitFor()
+          await page.getByRole('heading', { name: 'Learn', level: 1, exact: true }).waitFor()
           assert.equal(await page.getByRole('alert').count(), 0)
           if (!fail) await page.screenshot({ path: `${evidence}/${name.toLowerCase()}-late-sign-out.png`, fullPage: true })
         } else if (fail) {
@@ -145,11 +146,13 @@ try {
           signOutResponse = null
           await page.getByRole('button', { name: 'Sign out' }).click()
           await page.waitForURL(origin + '/community')
-          await page.getByRole('link', { name: 'Workshop account' }).waitFor()
+          await page.getByRole('link', { name: 'Sign in', exact: true }).waitFor()
+          assert.equal(await page.getByRole('link', { name: 'Sign in', exact: true }).getAttribute('href'), '/')
           assert.equal(new URL(page.url()).pathname, '/community')
         } else {
           await page.waitForURL(origin + '/community')
-          await page.getByRole('link', { name: 'Workshop account' }).waitFor()
+          await page.getByRole('link', { name: 'Sign in', exact: true }).waitFor()
+          assert.equal(await page.getByRole('link', { name: 'Sign in', exact: true }).getAttribute('href'), '/')
           assert.equal(new URL(page.url()).pathname, '/community')
         }
         if (leave && fail) {
@@ -164,7 +167,7 @@ try {
         [`/community/authors/${authorId}`, profile.displayName],
         [`/community/stages/${publicationId}/versions/1`, document.title],
         ['/learn#movement', 'Meet the traveller: movement and jump'],
-        ['/account', 'Welcome back.'],
+        ['/account', 'Sign in'],
         ['/community/authoring', 'Open your author’s desk.'],
         ['/community/stages/invalid/versions/1', 'That stage link is incomplete.'],
       ]) {

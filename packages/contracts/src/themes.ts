@@ -1,5 +1,7 @@
 /** Presentation only. Hazards are always explicit, independently editable entities. */
 export const LEVEL_THEMES = {
+  'glowworm-outdoor': { label: 'Glowworm · outdoors', assetPackId: 'glowworm-gouache-v1', terrain: 'grass-earth', weather: 'clear' },
+  'glowworm-cave': { label: 'Glowworm · cavern', assetPackId: 'glowworm-gouache-v1', terrain: 'cave-rock', weather: 'clear' },
   'round-door-pastoral': { label: 'Round door · pastoral', assetPackId: 'round-door-gouache-v1', terrain: 'grass-earth', weather: 'clear' },
   'round-door-volcanic': { label: 'Round door · volcanic', assetPackId: 'round-door-gouache-v1', terrain: 'ash-basalt', weather: 'ash' },
   'alpine-rain': { label: 'Alpine · rainy foothills', assetPackId: 'alpine-gouache-v1', terrain: 'wet-rock', weather: 'rain' },
@@ -9,3 +11,10 @@ export const LEVEL_THEMES = {
 } as const;
 export type LevelThemeId = keyof typeof LEVEL_THEMES;
 export const ALPINE_COMPONENTS = ['playerSpawn', 'goal', 'checkpoint', 'slope', 'foldingBridge', 'prismBridge', 'headlamp', 'crumblingLedge', 'fixedLamp', 'rockfall', 'avalanche', 'blizzard', 'climbWall', 'piton', 'fallZone'] as const;
+
+/** New authoring only; imports and existing entities retain the full V2 contract. */
+export const THEME_AUTHORING_COMPONENTS = {
+  'glowworm-gouache-v1': ['playerSpawn', 'goal', 'checkpoint', 'slope', 'slideZone', 'headlamp', 'lightSwarm', 'fixedLamp', 'glowThread', 'crumblingLedge', 'lowArch', 'spikeUp', 'compassBridge', 'foldingBridge', 'prismBridge'],
+  'alpine-gouache-v1': ['playerSpawn', 'goal', 'checkpoint', 'slope', 'headlamp', 'crumblingLedge', 'rockfall', 'avalanche', 'blizzard', 'fallZone', 'climbWall', 'piton', 'foldingBridge', 'prismBridge'],
+  'round-door-gouache-v1': ['playerSpawn', 'goal', 'checkpoint', 'crumblingLedge', 'rockfall', 'flameVent', 'spikeUp', 'gate', 'tiltElevator', 'foldingBridge', 'prismBridge'],
+} as const;

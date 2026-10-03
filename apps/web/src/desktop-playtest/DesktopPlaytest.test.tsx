@@ -7,6 +7,7 @@ import { BrowserDraft, starterSheet } from '../editor/view/browser-draft'
 import { RecoveryStore } from '../editor/core/recovery'
 import { DesktopPlaytest } from './index'
 import { loadDesktopRuntime } from './runtime'
+import { renderDesktopPlaytest } from './renderer'
 import type { DesktopCommand, DesktopState, RuntimeFactory } from './types'
 
 vi.mock('./runtime', () => ({ loadDesktopRuntime: vi.fn() }))
@@ -33,7 +34,7 @@ function runtime(initial: Partial<DesktopState> = {}) {
     if (command.type === 'advance') state = { ...state, tick: state.tick + command.steps }
     return state
   })
-  return { invoke }
+  return { invoke, setState: (next: Partial<DesktopState>) => { state = { ...state, ...next } } }
 }
 
 function openWorkshop() {
@@ -81,6 +82,35 @@ afterEach(() => {
 })
 
 describe('desktop playtest workshop integration', () => {
+  it('returns focus to the launcher after a pointer click that does not focus buttons', async () => {
+    render(<><button>Previous control</button><DesktopPlaytest readDocument={starterSheet} sourceLabel="Saved Version" /></>)
+    const previous = screen.getByRole('button', { name: 'Previous control' })
+    const launcher = screen.getByRole('button', { name: 'Play here' })
+    act(() => previous.focus())
+    // WebKit pointer clicks do not focus buttons. fireEvent preserves that
+    // platform behavior so the launcher must establish the return target.
+    await launch()
+    expect(screen.getByRole('dialog', { name: 'The first fold' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /Return to editor/ }))
+    expect(launcher).toHaveFocus()
+    expect(previous).not.toHaveFocus()
+  })
+
+  it('lets movement-only stages use the full scene without an empty sensor column', async () => {
+    const engine = runtime()
+    vi.mocked(loadDesktopRuntime).mockResolvedValue(() => engine)
+    render(<DesktopPlaytest readDocument={starterSheet} sourceLabel="Saved Version" />)
+    await launch()
+    expect(screen.getByText('Desktop playtest · Saved Version')).toBeInTheDocument()
+    expect(screen.queryByRole('complementary', { name: 'Sensor controls' })).not.toBeInTheDocument()
+    expect(screen.getByText(/This stage has no sensor controls/)).toBeInTheDocument()
+    expect(screen.queryByText(/E focuses sensor controls/)).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Pause' }))
+    expect(screen.getByRole('status')).toHaveTextContent('Paused')
+    fireEvent.click(screen.getByRole('button', { name: 'Resume from pause' }))
+    expect(engine.invoke).toHaveBeenLastCalledWith({ type: 'pause', paused: false })
+    expect(screen.getByLabelText('Playable level. A or D to move, Space to jump.')).toHaveFocus()
+  })
   it('offers one live author panel and keeps optional paused previews separate from the E shortcut', async () => {
     const { model } = openWorkshop()
     let id = ''
@@ -109,6 +139,7 @@ describe('desktop playtest workshop integration', () => {
     const { model } = openWorkshop()
     let id = ''
     act(() => { id = model.place('ferryPlatform', { x: 6, y: 10 }) })
+    act(() => { const document = model.getSnapshot().document; model.replace({ ...document, entities: document.entities.map(entity => entity.id === id ? { ...entity, definitionVersion: 1, activation: { x: 6, y: 8, width: 3, height: 2 } } : entity) }) })
     const player = runtime({ riddenTransport: { id, kind: 'ferryPlatform', source: 'tiltX', docked: true, departureReady: false, reboardRequired: false, enabled: true, value: 0 } })
     vi.mocked(loadDesktopRuntime).mockResolvedValue(() => player)
     await launch()
@@ -122,6 +153,25 @@ describe('desktop playtest workshop integration', () => {
     fireEvent(window, new Event('blur'))
     expect(player.invoke).toHaveBeenLastCalledWith({ type: 'pause', paused: true })
     expect(screen.getByRole('button', { name: /Tilt right/ })).toBeDisabled()
+  })
+
+  it('keeps automatic ferry controls live while the traveller jumps inside the moving area', async () => {
+    const { model } = openWorkshop()
+    let id = ''
+    act(() => { id = model.place('ferryPlatform', { x: 6, y: 10 }) })
+    const ferry = { id, kind: 'ferryPlatform' as const, source: 'tiltX' as const, docked: false, departureReady: true, reboardRequired: false, enabled: true, value: 700 }
+    const player = runtime({ controlledTransport: ferry, eligibleMovingIds: [id], needsFreshInputIds: [], inputs: [{ source: 'tiltX', enabled: true, value: 700 }], player: { x: 220, y: 230, velocityX: 0, velocityY: -100, grounded: false } })
+    vi.mocked(loadDesktopRuntime).mockResolvedValue(() => player)
+    await launch()
+    expect(screen.queryByRole('group', { name: 'Aboard the ferry' })).not.toBeInTheDocument()
+    const channel = screen.getByRole('group', { name: 'Left/right tilt' })
+    const right = within(channel).getByRole('button', { name: /Tilt right/ })
+    expect(right).toBeEnabled()
+    fireEvent.keyDown(right, { code: 'Enter' })
+    expect(player.invoke).toHaveBeenLastCalledWith({ type: 'input', source: 'tiltX', enabled: true, value: 700 })
+    expect(screen.getByText('Marked shore reached')).toBeInTheDocument()
+    fireEvent.keyUp(right, { code: 'Enter' })
+    expect(player.invoke).toHaveBeenLastCalledWith({ type: 'input', source: 'tiltX', enabled: true, value: 0 })
   })
 
   it('keeps held movement while sensor buttons consume their own Space without jumping or pausing', async () => {
@@ -146,6 +196,7 @@ describe('desktop playtest workshop integration', () => {
   })
   it('rejects an incomplete sheet before loading a runtime and leaves the draft intact', async () => {
     const { model } = openWorkshop()
+    fireEvent.click(screen.getByText('File', { selector: 'summary' }))
     fireEvent.click(screen.getByRole('button', { name: 'New sheet' }))
     const before = model.getSnapshot()
     await launch()
@@ -237,7 +288,7 @@ describe('desktop playtest workshop integration', () => {
     fireEvent.keyDown(canvas, { key: ' ', code: 'Space' })
     fireEvent(window, new Event('blur'))
     expect(within(screen.getByRole('dialog')).getByRole('status')).toHaveTextContent('Paused')
-    fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Resume from pause' }))
     frame(61_000)
     expect(engine.invoke.mock.calls.filter(([command]) => command.type === 'advance')).toHaveLength(0)
     frame(61_010)
@@ -289,6 +340,64 @@ describe('desktop playtest workshop integration', () => {
 })
 
 describe('desktop runtime loading lifetime', () => {
+  it('reports first rendered preview and actual completion separately for the captured editor revision', async () => {
+    const source = starterSheet(); let revision = 2
+    const progress = vi.fn(); const player = runtime()
+    const create = vi.fn<RuntimeFactory>(() => player)
+    vi.mocked(loadDesktopRuntime).mockResolvedValue(create)
+    render(<DesktopPlaytest readDocument={() => { revision = 3; return source }} readRevision={() => revision} onProgress={progress} />)
+    await launch()
+    expect(progress).not.toHaveBeenCalled()
+    expect(create.mock.calls[0][0]).not.toBe(source)
+    frame(1000)
+    expect(progress).toHaveBeenCalledExactlyOnceWith({ document: source, revision: 3, status: 'loaded' })
+    expect(progress.mock.calls[0][0].document).toBe(source)
+    player.setState({ phase: 'completed' }); frame(1020)
+    expect(progress).toHaveBeenLastCalledWith({ document: source, revision: 3, status: 'completed' })
+    frame(1100); frame(1200)
+    expect(progress).toHaveBeenCalledTimes(2)
+  })
+
+  it('keeps callbacks tied to the launched document when authoring changes during a slow load', async () => {
+    let finish!: (create: RuntimeFactory) => void
+    vi.mocked(loadDesktopRuntime).mockReturnValue(new Promise(resolve => { finish = resolve }))
+    let source = starterSheet(); const captured = source; let revision = 7
+    const progress = vi.fn()
+    const view = render(<DesktopPlaytest readDocument={() => source} readRevision={() => revision} onProgress={progress} />)
+    await launch()
+    source = { ...source, title: 'Later edit' }; revision = 8
+    view.rerender(<DesktopPlaytest readDocument={() => source} readRevision={() => revision} onProgress={progress} />)
+    await act(async () => { finish(() => runtime()) })
+    frame(1000)
+    expect(progress).toHaveBeenCalledExactlyOnceWith({ document: captured, revision: 7, status: 'loaded' })
+    expect(progress.mock.calls[0][0].document).toBe(captured)
+  })
+
+  it('does not report progress for a failed render or a cancelled animation callback', async () => {
+    const progress = vi.fn()
+    vi.mocked(loadDesktopRuntime).mockResolvedValueOnce(() => runtime({ phase: 'completed' }))
+    vi.mocked(renderDesktopPlaytest).mockImplementationOnce(() => { throw new Error('Drawing failed') })
+    render(<DesktopPlaytest readDocument={starterSheet} onProgress={progress} />)
+    await launch()
+    frame(1000)
+    expect(progress).not.toHaveBeenCalled()
+    expect(screen.getByRole('alert')).toHaveTextContent('Drawing failed')
+    fireEvent.click(screen.getByRole('button', { name: /Return to editor/ }))
+    await launch()
+    const cancelled = [...frames.values()]
+    fireEvent.click(screen.getByRole('button', { name: /Return to editor/ }))
+    act(() => { for (const callback of cancelled) callback(2000) })
+    expect(progress).not.toHaveBeenCalled()
+  })
+
+  it('lets the guide use the existing play button through its ref', async () => {
+    const buttonRef = { current: null as HTMLButtonElement | null }
+    render(<DesktopPlaytest readDocument={starterSheet} buttonRef={buttonRef} />)
+    expect(buttonRef.current).toBe(screen.getByRole('button', { name: 'Play here' }))
+    await act(async () => { buttonRef.current!.click() })
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
+  })
+
   it.each(['hidden tab', 'window without focus'])('starts paused when loading finishes in a %s and never catches up hidden time', async condition => {
     let finish!: (create: RuntimeFactory) => void
     vi.mocked(loadDesktopRuntime).mockReturnValue(new Promise(resolve => { finish = resolve }))
@@ -302,14 +411,14 @@ describe('desktop runtime loading lifetime', () => {
     await act(async () => { finish(() => engine) })
     const dialog = screen.getByRole('dialog')
     expect(within(dialog).getByRole('status')).toHaveTextContent('Paused')
-    expect(within(dialog).getByRole('button', { name: 'Continue' })).toBeInTheDocument()
+    expect(within(dialog).getByRole('button', { name: 'Resume from pause' })).toBeInTheDocument()
     frame(1000)
     expect(engine.invoke.mock.calls.filter(([command]) => command.type === 'advance')).toHaveLength(0)
     vi.spyOn(document, 'hidden', 'get').mockReturnValue(false)
     vi.mocked(document.hasFocus).mockReturnValue(true)
     // Browsers may suspend RAF in the background. Resuming before its next
     // callback must not spend that suspended minute as simulation time.
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Continue' }))
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Resume from pause' }))
     frame(61_000)
     expect(engine.invoke.mock.calls.filter(([command]) => command.type === 'advance')).toHaveLength(0)
     frame(61_010)
@@ -322,12 +431,14 @@ describe('desktop runtime loading lifetime', () => {
     let finish!: (create: RuntimeFactory) => void
     vi.mocked(loadDesktopRuntime).mockReturnValue(new Promise(resolve => { finish = resolve }))
     const create = vi.fn<RuntimeFactory>(() => runtime())
-    render(<DesktopPlaytest readDocument={starterSheet} />)
+    const progress = vi.fn()
+    render(<DesktopPlaytest readDocument={starterSheet} onProgress={progress} />)
     await launch()
     expect(screen.getByRole('status')).toHaveTextContent('Preparing your stage')
     fireEvent.click(screen.getByRole('button', { name: /Return to editor/ }))
     await act(async () => { finish(create) })
     expect(create).not.toHaveBeenCalled()
+    expect(progress).not.toHaveBeenCalled()
     expect(frames.size).toBe(0)
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
@@ -336,9 +447,11 @@ describe('desktop runtime loading lifetime', () => {
     const create = vi.fn<RuntimeFactory>(() => runtime())
     vi.mocked(loadDesktopRuntime).mockRejectedValueOnce(new Error('Player bundle is unavailable')).mockResolvedValueOnce(create)
     let draft: LevelDocumentV2 = starterSheet()
-    render(<DesktopPlaytest readDocument={() => draft} />)
+    const progress = vi.fn()
+    render(<DesktopPlaytest readDocument={() => draft} onProgress={progress} />)
     await launch()
     expect(screen.getByRole('alert')).toHaveTextContent('Player bundle is unavailable')
+    expect(progress).not.toHaveBeenCalled()
     draft = { ...draft, title: 'Changed outside this player' }
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Retry loading' })) })
     expect(loadDesktopRuntime).toHaveBeenCalledTimes(2)

@@ -1,0 +1,21 @@
+chromium create-glowworm-cave: passed
+chromium create-glowworm-outdoor: passed
+chromium create-alpine-rain: passed
+chromium create-alpine-snow: passed
+chromium create-alpine-storm: passed
+chromium create-alpine-cliff: passed
+chromium create-round-door-pastoral: passed
+chromium create-round-door-volcanic: passed
+chromium paper-conversion-cancel-apply-undo: passed
+chromium legacy-alpine-adoption: passed
+webkit create-glowworm-cave: passed
+webkit create-glowworm-outdoor: passed
+webkit create-alpine-rain: passed
+webkit create-alpine-snow: passed
+webkit create-alpine-storm: passed
+webkit create-alpine-cliff: passed
+webkit create-round-door-pastoral: passed
+webkit create-round-door-volcanic: passed
+webkit paper-conversion-cancel-apply-undo: passed
+webkit legacy-alpine-adoption: passed
+theme-authoring-browser-check: passed (20/20 scenarios)

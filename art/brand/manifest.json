@@ -1,10 +1,23 @@
 {
-  "version": 1,
+  "version": 2,
   "selected": "light-cradle",
   "paletteSource": "art/paper-theatre/source.mjs",
   "sourceSha256": "bdac001a07f1131ea966e3e64fed2ae6a44337f3c38b2e53e73a04aaa235288a",
-  "generatorSha256": "27763590d3147fcf35c4bd65871dee4e0084853937df8992e223f75da93b78fb",
+  "generatorSha256": "26930f45ebc2ce69ad02c2cf5cdfdbb4c525330d6f49123274272df809505443",
   "paletteSha256": "26898ac91ce668889f68aed6fddbc8a35a28832f06b521e32d2c8a9304416416",
+  "web": {
+    "selected": "wanderfold-open-book",
+    "source": "art/brand/web-source.mjs",
+    "sourceSha256": "4ffad31c1eb2deba386a279ad3c3bf6c4a4e82ec5a9a659a886d86ac0b4ba3bd",
+    "palette": {
+      "paper": "#F0E6D2",
+      "surface": "#FFF9ED",
+      "ink": "#223C42",
+      "glowBlue": "#3D8794"
+    },
+    "svgBackground": "transparent",
+    "pngBackground": "#F0E6D2"
+  },
   "raster": "4x scanline supersampling; opaque 8-bit RGB PNG; deterministic Node zlib",
   "provenance": "Original code-authored polygon artwork. No external images, fonts, samples or AI-generated bitmap assets.",
   "files": {
@@ -143,6 +156,30 @@
     "apps/web/public/swaybound-180.png": {
       "sha256": "e73dc954b2653263cdbb356afa221903a5ce8bb0546ae18b7777bffe886573b9",
       "bytes": 2881
+    },
+    "art/brand/wanderfold.svg": {
+      "sha256": "32542be98774e47128999e19134386bde05954184eaa2165c559c1a659889625",
+      "bytes": 478
+    },
+    "apps/web/public/wanderfold.svg": {
+      "sha256": "32542be98774e47128999e19134386bde05954184eaa2165c559c1a659889625",
+      "bytes": 478
+    },
+    "apps/web/public/wanderfold-32.png": {
+      "sha256": "22e0eef05853312629a55048048ff9606c026113b98e3fef8516b117ff8f7003",
+      "bytes": 670
+    },
+    "apps/web/public/wanderfold-180.png": {
+      "sha256": "e818163b93eac60edb565fcd360c4cd8d1d151969e5cbf85e2e0f0edc4bb0cae",
+      "bytes": 2881
+    },
+    "art/brand/previews/wanderfold-small-light-dark.svg": {
+      "sha256": "719202e24cc0e1920adda05720450bf0218213d6870e16336dc495876a6c7a9d",
+      "bytes": 16134
+    },
+    "art/brand/previews/wanderfold-small-light-dark.png": {
+      "sha256": "aaec7e00f3619d7bad08974b7da181ec11f849b4863c8b390478983bf54d312f",
+      "bytes": 8770
     }
   }
 }

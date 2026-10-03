@@ -143,6 +143,7 @@ class LevelPaperScene extends Component {
         deviceBasePainter: deviceBasePainter,
         nearbyTargetIds: {
           ...simulation.nearbyStations,
+          ...simulation.eligibleMovingIds,
           if (simulation.riddenTransport case final transport?)
             transport.entity.id,
         },

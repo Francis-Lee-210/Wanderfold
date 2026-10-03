@@ -1,0 +1,77 @@
+{
+  "mergedTreeCommit": "06d1065",
+  "brandSnapshotCommit": "c9340cc",
+  "deploymentHead": "f05eb9765be07866a18bfe276abdb52975e7449e",
+  "conflicts": [
+    "apps/web/src/App.tsx",
+    "apps/web/src/account/AuthGate.tsx",
+    "apps/web/src/projects/ProjectLibrary.tsx"
+  ],
+  "unitCheck": {
+    "suites": 4,
+    "tests": 47,
+    "passed": true,
+    "command": "bash ../../scripts/node-tool.sh node ../../node_modules/vitest/vitest.mjs run --maxWorkers=1 src/projects/api.test.ts src/account/AuthGate.test.tsx src/account/AccountSettings.test.tsx src/projects/remote-draft.test.ts"
+  },
+  "productionBuild": {
+    "passed": true,
+    "runtime": "assets/desktop-runtime-cdd1cb7091c3b898.js",
+    "warning": "Vite application chunk >500 kB advisory"
+  },
+  "browserChecks": [
+    {
+      "browser": "chromium",
+      "production": true,
+      "authCases": 11,
+      "mailCases": 3,
+      "apiRequests": 26,
+      "sameOrigin": true,
+      "hashedRuntime": {
+        "url": "http://127.0.0.1:5291/assets/desktop-runtime-cdd1cb7091c3b898.js",
+        "status": 200,
+        "drawnCanvas": true
+      },
+      "passed": true
+    },
+    {
+      "browser": "chromium",
+      "production": false,
+      "authCases": 11,
+      "mailCases": 3,
+      "apiRequests": 27,
+      "sameOrigin": false,
+      "hashedRuntime": null,
+      "passed": true
+    },
+    {
+      "browser": "webkit",
+      "production": true,
+      "authCases": 11,
+      "mailCases": 3,
+      "apiRequests": 26,
+      "sameOrigin": true,
+      "hashedRuntime": {
+        "url": "http://127.0.0.1:5291/assets/desktop-runtime-cdd1cb7091c3b898.js",
+        "status": 200,
+        "drawnCanvas": true
+      },
+      "passed": true
+    },
+    {
+      "browser": "webkit",
+      "production": false,
+      "authCases": 11,
+      "mailCases": 3,
+      "apiRequests": 27,
+      "sameOrigin": false,
+      "hashedRuntime": null,
+      "passed": true
+    }
+  ],
+  "realDatabase": false,
+  "realApi": false,
+  "emailProvider": false,
+  "publicHttps": false,
+  "physicalDevice": false,
+  "activeBranchChanged": false
+}

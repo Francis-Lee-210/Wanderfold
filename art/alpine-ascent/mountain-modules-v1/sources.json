@@ -1,0 +1,682 @@
+[
+  {
+    "theme": "rain",
+    "role": "top",
+    "file": "rain-top.png",
+    "generator": "built-in image_gen",
+    "generatedAt": "2026-10-03",
+    "prompt": "prompts/rain-top.txt",
+    "source": "sources/rain-top.png",
+    "export": {
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        226,
+        2172,
+        272
+      ],
+      "coreSize": [
+        2048,
+        256
+      ],
+      "density": 2,
+      "bleed": 1,
+      "seamBand": 32,
+      "fog": [
+        155,
+        174,
+        189
+      ],
+      "sourceMix": 1
+    }
+  },
+  {
+    "theme": "rain",
+    "role": "bottom",
+    "file": "rain-bottom.png",
+    "generator": "built-in image_gen",
+    "generatedAt": "2026-10-03",
+    "prompt": "prompts/rain-bottom.txt",
+    "source": "sources/rain-bottom.png",
+    "export": {
+      "sourceSize": [
+        1983,
+        793
+      ],
+      "crop": [
+        0,
+        272,
+        1983,
+        248
+      ],
+      "coreSize": [
+        2048,
+        256
+      ],
+      "density": 2,
+      "bleed": 1,
+      "seamBand": 32,
+      "fog": [
+        155,
+        174,
+        189
+      ],
+      "sourceMix": 1
+    }
+  },
+  {
+    "theme": "rain",
+    "role": "middle-a",
+    "file": "rain-middle-a.png",
+    "generator": "built-in image_gen",
+    "generatedAt": "2026-10-03",
+    "prompt": "prompts/rain-middle-a.txt",
+    "source": "sources/rain-middle-a.png",
+    "export": {
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        90,
+        2172,
+        543
+      ],
+      "coreSize": [
+        2048,
+        512
+      ],
+      "density": 2,
+      "bleed": 1,
+      "seamBand": 48,
+      "fog": [
+        155,
+        174,
+        189
+      ],
+      "sourceMix": 1
+    }
+  },
+  {
+    "theme": "rain",
+    "role": "middle-b",
+    "file": "rain-middle-b.png",
+    "generator": "built-in image_gen",
+    "generatedAt": "2026-10-03",
+    "prompt": "prompts/rain-middle-b.txt",
+    "source": "sources/rain-middle-b.png",
+    "export": {
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        90,
+        2172,
+        543
+      ],
+      "coreSize": [
+        2048,
+        512
+      ],
+      "density": 2,
+      "bleed": 1,
+      "seamBand": 48,
+      "fog": [
+        155,
+        174,
+        189
+      ],
+      "sourceMix": 1
+    }
+  },
+  {
+    "theme": "rain",
+    "role": "connector",
+    "file": "rain-connector.png",
+    "generator": "built-in image_gen",
+    "generatedAt": "2026-10-03",
+    "prompt": "prompts/rain-connector.txt",
+    "source": "sources/rain-connector.png",
+    "export": {
+      "sourceSize": [
+        1586,
+        992
+      ],
+      "crop": [
+        0,
+        38,
+        1586,
+        50
+      ],
+      "coreSize": [
+        2048,
+        64
+      ],
+      "density": 2,
+      "bleed": 1,
+      "seamBand": 8,
+      "fog": [
+        155,
+        174,
+        189
+      ],
+      "sourceMix": 0.12
+    }
+  },
+  {
+    "theme": "snow",
+    "role": "top",
+    "file": "snow-top.png",
+    "generator": "built-in image_gen",
+    "generatedAt": "2026-10-03",
+    "prompt": "prompts/snow-top.txt",
+    "source": "sources/snow-top.png",
+    "export": {
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        226,
+        2172,
+        272
+      ],
+      "coreSize": [
+        2048,
+        256
+      ],
+      "density": 2,
+      "bleed": 1,
+      "seamBand": 32,
+      "fog": [
+        197,
+        210,
+        223
+      ],
+      "sourceMix": 1
+    }
+  },
+  {
+    "theme": "snow",
+    "role": "bottom",
+    "file": "snow-bottom.png",
+    "generator": "built-in image_gen",
+    "generatedAt": "2026-10-03",
+    "prompt": "prompts/snow-bottom.txt",
+    "source": "sources/snow-bottom.png",
+    "export": {
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        226,
+        2172,
+        272
+      ],
+      "coreSize": [
+        2048,
+        256
+      ],
+      "density": 2,
+      "bleed": 1,
+      "seamBand": 32,
+      "fog": [
+        197,
+        210,
+        223
+      ],
+      "sourceMix": 1
+    }
+  },
+  {
+    "theme": "snow",
+    "role": "middle-a",
+    "file": "snow-middle-a.png",
+    "generator": "built-in image_gen",
+    "generatedAt": "2026-10-03",
+    "prompt": "prompts/snow-middle-a.txt",
+    "source": "sources/snow-middle-a.png",
+    "export": {
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        90,
+        2172,
+        543
+      ],
+      "coreSize": [
+        2048,
+        512
+      ],
+      "density": 2,
+      "bleed": 1,
+      "seamBand": 48,
+      "fog": [
+        197,
+        210,
+        223
+      ],
+      "sourceMix": 1
+    }
+  },
+  {
+    "theme": "snow",
+    "role": "middle-b",
+    "file": "snow-middle-b.png",
+    "generator": "built-in image_gen",
+    "generatedAt": "2026-10-03",
+    "prompt": "prompts/snow-middle-b.txt",
+    "source": "sources/snow-middle-b.png",
+    "export": {
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        90,
+        2172,
+        543
+      ],
+      "coreSize": [
+        2048,
+        512
+      ],
+      "density": 2,
+      "bleed": 1,
+      "seamBand": 48,
+      "fog": [
+        197,
+        210,
+        223
+      ],
+      "sourceMix": 1
+    }
+  },
+  {
+    "theme": "snow",
+    "role": "connector",
+    "file": "snow-connector.png",
+    "generator": "built-in image_gen",
+    "generatedAt": "2026-10-03",
+    "prompt": "prompts/snow-connector.txt",
+    "source": "sources/snow-connector.png",
+    "export": {
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        26,
+        2172,
+        68
+      ],
+      "coreSize": [
+        2048,
+        64
+      ],
+      "density": 2,
+      "bleed": 1,
+      "seamBand": 8,
+      "fog": [
+        197,
+        210,
+        223
+      ],
+      "sourceMix": 0.12
+    }
+  },
+  {
+    "theme": "storm",
+    "role": "top",
+    "file": "storm-top.png",
+    "generator": "built-in image_gen",
+    "generatedAt": "2026-10-03",
+    "prompt": "prompts/storm-top.txt",
+    "source": "sources/storm-top.png",
+    "export": {
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        226,
+        2172,
+        272
+      ],
+      "coreSize": [
+        2048,
+        256
+      ],
+      "density": 2,
+      "bleed": 1,
+      "seamBand": 32,
+      "fog": [
+        131,
+        149,
+        173
+      ],
+      "sourceMix": 1
+    }
+  },
+  {
+    "theme": "storm",
+    "role": "bottom",
+    "file": "storm-bottom.png",
+    "generator": "built-in image_gen",
+    "generatedAt": "2026-10-03",
+    "prompt": "prompts/storm-bottom.txt",
+    "source": "sources/storm-bottom.png",
+    "export": {
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        226,
+        2172,
+        272
+      ],
+      "coreSize": [
+        2048,
+        256
+      ],
+      "density": 2,
+      "bleed": 1,
+      "seamBand": 32,
+      "fog": [
+        131,
+        149,
+        173
+      ],
+      "sourceMix": 1
+    }
+  },
+  {
+    "theme": "storm",
+    "role": "middle-a",
+    "file": "storm-middle-a.png",
+    "generator": "built-in image_gen",
+    "generatedAt": "2026-10-03",
+    "prompt": "prompts/storm-middle-a.txt",
+    "source": "sources/storm-middle-a.png",
+    "export": {
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        90,
+        2172,
+        543
+      ],
+      "coreSize": [
+        2048,
+        512
+      ],
+      "density": 2,
+      "bleed": 1,
+      "seamBand": 48,
+      "fog": [
+        131,
+        149,
+        173
+      ],
+      "sourceMix": 1
+    }
+  },
+  {
+    "theme": "storm",
+    "role": "middle-b",
+    "file": "storm-middle-b.png",
+    "generator": "built-in image_gen",
+    "generatedAt": "2026-10-03",
+    "prompt": "prompts/storm-middle-b.txt",
+    "source": "sources/storm-middle-b.png",
+    "export": {
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        90,
+        2172,
+        543
+      ],
+      "coreSize": [
+        2048,
+        512
+      ],
+      "density": 2,
+      "bleed": 1,
+      "seamBand": 48,
+      "fog": [
+        131,
+        149,
+        173
+      ],
+      "sourceMix": 1
+    }
+  },
+  {
+    "theme": "storm",
+    "role": "connector",
+    "file": "storm-connector.png",
+    "generator": "built-in image_gen",
+    "generatedAt": "2026-10-03",
+    "prompt": "prompts/storm-connector.txt",
+    "source": "sources/storm-connector.png",
+    "export": {
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        26,
+        2172,
+        68
+      ],
+      "coreSize": [
+        2048,
+        64
+      ],
+      "density": 2,
+      "bleed": 1,
+      "seamBand": 8,
+      "fog": [
+        131,
+        149,
+        173
+      ],
+      "sourceMix": 0.12
+    }
+  },
+  {
+    "theme": "cliff",
+    "role": "top",
+    "file": "cliff-top.png",
+    "generator": "built-in image_gen",
+    "generatedAt": "2026-10-03",
+    "prompt": "prompts/cliff-top.txt",
+    "source": "sources/cliff-top.png",
+    "export": {
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        226,
+        2172,
+        272
+      ],
+      "coreSize": [
+        2048,
+        256
+      ],
+      "density": 2,
+      "bleed": 1,
+      "seamBand": 32,
+      "fog": [
+        168,
+        189,
+        207
+      ],
+      "sourceMix": 1
+    }
+  },
+  {
+    "theme": "cliff",
+    "role": "bottom",
+    "file": "cliff-bottom.png",
+    "generator": "built-in image_gen",
+    "generatedAt": "2026-10-03",
+    "prompt": "prompts/cliff-bottom.txt",
+    "source": "sources/cliff-bottom.png",
+    "export": {
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        226,
+        2172,
+        272
+      ],
+      "coreSize": [
+        2048,
+        256
+      ],
+      "density": 2,
+      "bleed": 1,
+      "seamBand": 32,
+      "fog": [
+        168,
+        189,
+        207
+      ],
+      "sourceMix": 1
+    }
+  },
+  {
+    "theme": "cliff",
+    "role": "middle-a",
+    "file": "cliff-middle-a.png",
+    "generator": "built-in image_gen",
+    "generatedAt": "2026-10-03",
+    "prompt": "prompts/cliff-middle-a.txt",
+    "source": "sources/cliff-middle-a.png",
+    "export": {
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        90,
+        2172,
+        543
+      ],
+      "coreSize": [
+        2048,
+        512
+      ],
+      "density": 2,
+      "bleed": 1,
+      "seamBand": 48,
+      "fog": [
+        168,
+        189,
+        207
+      ],
+      "sourceMix": 1
+    }
+  },
+  {
+    "theme": "cliff",
+    "role": "middle-b",
+    "file": "cliff-middle-b.png",
+    "generator": "built-in image_gen",
+    "generatedAt": "2026-10-03",
+    "prompt": "prompts/cliff-middle-b.txt",
+    "source": "sources/cliff-middle-b.png",
+    "export": {
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        90,
+        2172,
+        543
+      ],
+      "coreSize": [
+        2048,
+        512
+      ],
+      "density": 2,
+      "bleed": 1,
+      "seamBand": 48,
+      "fog": [
+        168,
+        189,
+        207
+      ],
+      "sourceMix": 1
+    }
+  },
+  {
+    "theme": "cliff",
+    "role": "connector",
+    "file": "cliff-connector.png",
+    "generator": "built-in image_gen",
+    "generatedAt": "2026-10-03",
+    "prompt": "prompts/cliff-connector.txt",
+    "source": "sources/cliff-connector.png",
+    "export": {
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "crop": [
+        0,
+        26,
+        2172,
+        68
+      ],
+      "coreSize": [
+        2048,
+        64
+      ],
+      "density": 2,
+      "bleed": 1,
+      "seamBand": 8,
+      "fog": [
+        168,
+        189,
+        207
+      ],
+      "sourceMix": 0.12
+    }
+  }
+]

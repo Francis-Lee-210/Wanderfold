@@ -1,0 +1,41 @@
+{
+  "checkedAt": "2026-10-02T07:17:55.176847+00:00",
+  "boundary": "Isolated fictional browser fixtures; no real API, accounts, database or publication.",
+  "results": [
+    {
+      "suite": "responsive",
+      "exitCode": 0,
+      "command": "bash scripts/node-tool.sh node apps/web/scripts/responsive-browser-check.mjs",
+      "log": "responsive.log",
+      "evidenceDirectory": "responsive"
+    },
+    {
+      "suite": "dialog",
+      "exitCode": 0,
+      "command": "bash scripts/node-tool.sh node apps/web/scripts/dialog-browser-check.mjs",
+      "log": "dialog.log",
+      "evidenceDirectory": "dialog"
+    },
+    {
+      "suite": "password",
+      "exitCode": 0,
+      "command": "bash scripts/node-tool.sh node apps/web/scripts/password-browser-check.mjs",
+      "log": "password.log",
+      "evidenceDirectory": "password"
+    },
+    {
+      "suite": "learn",
+      "exitCode": 0,
+      "command": "bash scripts/node-tool.sh node apps/web/scripts/learn-browser-check.mjs",
+      "log": "learn.log",
+      "evidenceDirectory": "learn"
+    },
+    {
+      "suite": "project-navigation",
+      "exitCode": 0,
+      "command": "bash scripts/node-tool.sh node apps/web/scripts/project-navigation-browser-check.mjs",
+      "log": "project-navigation.log",
+      "evidenceDirectory": "project-navigation"
+    }
+  ]
+}

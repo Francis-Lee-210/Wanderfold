@@ -7,6 +7,11 @@ import { addMapSpace, analyzeResize, fitMapContent, moveBoundary, resizedCanonic
 function blank(width = 32, height = 18): LevelDocumentV2 {
   return { ...createLevelV2(), entities: [], dimensions: { width, height, tileSize: 32 }, terrain: Array(width * height).fill('empty'), decorations: { back: Array(width * height).fill('none'), front: Array(width * height).fill('none') } }
 }
+function legacyFerry(model: EditorModel, point: {x: number; y: number}) {
+  const id = model.place('ferryPlatform', point), document = model.getSnapshot().document
+  model.replace({ ...document, entities: document.entities.map(item => item.id === id ? { ...item, definitionVersion: 1, activation: { x: item.x, y: item.y - 2, width: item.width, height: 2 } } : item) })
+  return id
+}
 describe('atomic map boundary translation', () => {
   it('moves all three layers, anchors, tracks and activation together with stable identities and links', () => {
     const model = new EditorModel(blank(64, 48))
@@ -46,7 +51,7 @@ describe('atomic map boundary translation', () => {
   })
   it('counts paint lost on all four sides and rejects stranded folding, track and travelling activation footprints', () => {
     const model = new EditorModel(blank(64, 48)), fold = model.place('foldingBridge', { x: 30, y: 20 })
-    const ferry = model.place('ferryPlatform', { x: 4, y: 10 })
+    const ferry = legacyFerry(model, { x: 4, y: 10 })
     model.editEntity(ferry, { activation: { x: 4, y: 8, width: 6, height: 2 }, track: [{ x: 4, y: 10 }, { x: 54, y: 10 }] })
     model.paint([{ x: 0, y: 0 }], { layer: 'terrain', value: 'solid' })
     model.paint([{ x: 63, y: 47 }], { layer: 'front', value: 'star' })
@@ -68,9 +73,11 @@ describe('atomic map boundary translation', () => {
   it('fits all paint, full bodies, folding swings, tracks and translated ferry/elevator boarding areas with margin', () => {
     const model = new EditorModel(blank(64, 48))
     const fold = model.place('foldingBridge', { x: 40, y: 30 })
-    const ferry = model.place('ferryPlatform', { x: 10, y: 10 })
+    const ferry = legacyFerry(model, { x: 10, y: 10 })
     model.editEntity(ferry, { activation: { x: 10, y: 8, width: 5, height: 2 }, track: [{ x: 10, y: 10 }, { x: 50, y: 10 }] })
     const elevator = model.place('tiltElevator', { x: 5, y: 40 })
+    const legacy = model.getSnapshot().document
+    model.replace({ ...legacy, entities: legacy.entities.map(item => item.id === elevator ? { ...item, definitionVersion: 1, activation: { x: 5, y: 38, width: 3, height: 2 } } : item) })
     model.editEntity(elevator, { track: [{ x: 5, y: 40 }, { x: 5, y: 5 }] })
     const before = model.getSnapshot(), target = fitMapContent(before.document, 2)
     expect(target).toMatchObject({ originX: 3, originY: 1, width: 54, height: 42 })

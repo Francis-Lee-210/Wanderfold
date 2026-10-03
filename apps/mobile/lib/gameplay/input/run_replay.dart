@@ -9,11 +9,17 @@ import 'world_input_frame.dart';
 /// Immutable fixed-step intentions. Contains no positions or world snapshots.
 /// Each step holds its values for its duration; omitted world channels are disabled.
 class RunReplay {
-  RunReplay._(this.contentHash, this._steps, this.totalTicks);
+  RunReplay._(
+    this.schemaVersion,
+    this.contentHash,
+    this._steps,
+    this.totalTicks,
+  );
   static const maxBytes = 512 * 1024;
   static const maxTicks = 72000;
   static const tickHz = 120;
   static const rulesVersion = MechanismStation.rulesVersion;
+  final int schemaVersion;
   final String contentHash;
   final List<_Step> _steps;
   final int totalTicks;
@@ -41,11 +47,12 @@ class RunReplay {
     });
     if (root['schemaVersion'] is! int ||
         root['tickHz'] is! int ||
-        root['schemaVersion'] != 1 ||
+        !const {1, 2}.contains(root['schemaVersion']) ||
         root['rulesVersion'] != rulesVersion ||
         root['tickHz'] != tickHz) {
       invalid('Unsupported run replay version or tick rate.');
     }
+    final version = root['schemaVersion'] as int;
     if (root['contentHash'] != level.contentHash) {
       invalid('This replay belongs to a different map snapshot.');
     }
@@ -56,10 +63,20 @@ class RunReplay {
     final sources = {
       for (final channel in level.channels) channel.source.name: channel.source,
     };
+    final entities = {for (final entity in level.entities) entity.id: entity};
+    final channels = {
+      for (final channel in level.channels) channel.id: channel,
+    };
     var end = 0;
     final steps = <_Step>[];
     for (final raw in rows) {
-      final row = object(raw, {'ticks', 'horizontal', 'jump', 'world'});
+      final row = object(raw, {
+        'ticks',
+        'horizontal',
+        'jump',
+        'world',
+        if (version == 2) 'worldTargets',
+      });
       final ticks = row['ticks'],
           horizontal = row['horizontal'],
           jump = row['jump'];
@@ -97,9 +114,48 @@ class RunReplay {
         }
         world[source] = value;
       }
-      steps.add(_Step(end, horizontal, jump, Map.unmodifiable(world)));
+      final targets = <ChannelSource, String>{};
+      if (version == 2) {
+        final rawTargets = row['worldTargets'];
+        if (rawTargets is! Map<String, dynamic> ||
+            rawTargets.keys
+                .toSet()
+                .difference(rawWorld.keys.toSet())
+                .isNotEmpty ||
+            rawWorld.keys
+                .toSet()
+                .difference(rawTargets.keys.toSet())
+                .isNotEmpty) {
+          invalid(
+            'Replay targets must name exactly the sampled world sources.',
+          );
+        }
+        for (final entry in rawTargets.entries) {
+          final source = sources[entry.key]!;
+          final id = entry.value;
+          final entity = id is String ? entities[id] : null;
+          if (entity == null || channels[entity.binding]?.source != source) {
+            invalid('Replay target must exist and bind the sampled source.');
+          }
+          targets[source] = id as String;
+        }
+      }
+      steps.add(
+        _Step(
+          end,
+          horizontal,
+          jump,
+          Map.unmodifiable(world),
+          Map.unmodifiable(targets),
+        ),
+      );
     }
-    return RunReplay._(level.contentHash, List.unmodifiable(steps), end);
+    return RunReplay._(
+      version,
+      level.contentHash,
+      List.unmodifiable(steps),
+      end,
+    );
   }
 
   _Step? _at(int tick) {
@@ -137,7 +193,7 @@ class RunReplay {
             sequence: tick,
             origin: WorldInputOrigin.replay,
           ),
-      }),
+      }, targets: now?.targets ?? const {}),
     );
   }
 }
@@ -149,8 +205,9 @@ class RunReplayFrame {
 }
 
 class _Step {
-  const _Step(this.end, this.horizontal, this.jump, this.world);
+  const _Step(this.end, this.horizontal, this.jump, this.world, this.targets);
   final int end, horizontal;
   final bool jump;
   final Map<ChannelSource, int> world;
+  final Map<ChannelSource, String> targets;
 }

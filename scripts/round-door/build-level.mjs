@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { canonicalJson, COMPONENTS, CHANNELS, componentDefaults, parseLevelV2, parseOfficialRoundDoorRegion } from '../../packages/contracts/dist/index.js';
+import { canonicalJson, COMPONENTS, CHANNELS, componentDefaults, isMovingMarkedShore, parseLevelV2, parseOfficialRoundDoorRegion } from '../../packages/contracts/dist/index.js';
 const root = new URL('../../', import.meta.url), check = process.argv.includes('--check');
 const hash = d => createHash('sha256').update(canonicalJson(d)).digest('hex');
 function output(path,d,pretty=false) {
@@ -17,7 +17,9 @@ function map(zone,width=64,pastoral=false) {
   const e=(kind,id,x,y,options={})=>{
     const def=COMPONENTS[kind],source=def.sources[0],binding=source?`ch-${source}`:null;
     if(source&&!d.channels.some(c=>c.id===binding))d.channels.push({id:binding,source,fallback:CHANNELS[source].fallback});
-    d.entities.push({id,kind,definitionVersion:def.version,x,y,width:options.width??def.width[2],height:options.height??def.height[2],rotation:0,
+    // Official snapshots retain their authored remote-control and boarding rules.
+    const version = isMovingMarkedShore({kind, definitionVersion: 2}) ? 1 : def.version;
+    d.entities.push({id,kind,definitionVersion:version,x,y,width:options.width??def.width[2],height:options.height??def.height[2],rotation:0,
       parameters:{...componentDefaults(kind),...options.parameters},binding,activation:source?options.activation:null,track:options.track??[]});
   };
   const vent=(x,phaseMs=0)=>e('flameVent',`vent-${x}`,x,12,{parameters:{phaseMs}});

@@ -1,0 +1,48 @@
+{
+  "checkedAt": "2026-10-02T07:29:55.938509+00:00",
+  "results": [
+    {
+      "suite": "web-lint",
+      "exitCode": 0,
+      "command": "bash scripts/node-tool.sh npm run lint --workspace @journalocracy/web"
+    },
+    {
+      "suite": "web-typecheck",
+      "exitCode": 0,
+      "command": "bash scripts/node-tool.sh npm run typecheck --workspace @journalocracy/web"
+    },
+    {
+      "suite": "learn",
+      "exitCode": 0,
+      "command": "bash scripts/node-tool.sh node apps/web/scripts/learn-browser-check.mjs"
+    },
+    {
+      "suite": "ui-polish",
+      "exitCode": 0,
+      "command": "bash scripts/node-tool.sh node apps/web/scripts/ui-polish-browser-check.mjs"
+    },
+    {
+      "suite": "web-test",
+      "exitCode": 0,
+      "command": "bash scripts/node-tool.sh npm run test --workspace @journalocracy/web",
+      "log": "web-test-final.log"
+    },
+    {
+      "suite": "web-build",
+      "exitCode": 0,
+      "command": "bash scripts/node-tool.sh npm run build --workspace @journalocracy/web",
+      "log": "web-build-final.log"
+    }
+  ],
+  "initialWebTest": {
+    "exitCode": 1,
+    "failure": "One WorkshopBoundary case exceeded the default 5000ms timeout during parallel browser checks.",
+    "log": "web-test.log",
+    "focusedRecheck": {
+      "exitCode": 0,
+      "tests": 7,
+      "log": "web-boundary-recheck.log"
+    }
+  },
+  "status": "passed"
+}

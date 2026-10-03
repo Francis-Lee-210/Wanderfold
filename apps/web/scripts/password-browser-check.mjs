@@ -5,7 +5,8 @@ import { chromium, webkit } from 'playwright'
 import { createServer } from 'vite'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
-const evidence = process.env.EVIDENCE_DIR ? `${process.env.EVIDENCE_DIR.replace(/\/$/, '')}/` : fileURLToPath(new URL('../../../docs/evidence/2026-10-01-passwords/', import.meta.url))
+const requestedEvidence = process.env.PASSWORD_EVIDENCE_DIRECTORY ?? process.env.EVIDENCE_DIR
+const evidence = requestedEvidence ? `${requestedEvidence.replace(/\/$/, '')}/` : fileURLToPath(new URL('../../../docs/evidence/2026-10-01-passwords/', import.meta.url))
 const server = await createServer({ root, logLevel: 'error', server: { host: '127.0.0.1', port: 0 } })
 await mkdir(evidence, { recursive: true })
 try {
@@ -22,7 +23,7 @@ try {
         return route.fulfill({ status: signedOut ? 401 : 200, contentType: 'application/json', body: JSON.stringify(signedOut ? { code: 'UNAUTHORIZED' } : {}) })
       })
       await page.goto(origin)
-      await page.getByRole('heading', { name: 'Welcome back.' }).waitFor()
+      await page.getByRole('heading', { name: 'Sign in', exact: true }).waitFor()
       assert.equal(await page.getByLabel('Password', { exact: true }).getAttribute('minlength'), null)
       assert.equal(await page.getByLabel('Confirm password', { exact: true }).count(), 0)
       await page.getByRole('button', { name: 'Create an account', exact: true }).click()
@@ -47,7 +48,7 @@ try {
       await page.getByRole('heading', { name: 'Check your local inbox.' }).waitFor()
       assert.equal(submissions, 1)
       await page.goto(`${origin}/reset-password?token=synthetic-browser-fixture`)
-      await page.getByRole('heading', { name: 'A fresh beginning.' }).waitFor()
+      await page.getByRole('heading', { name: 'Set a new password', exact: true }).waitFor()
       assert.equal(await page.getByLabel('Confirm password', { exact: true }).getAttribute('autocomplete'), 'new-password')
       await page.setViewportSize({ width: 390, height: 1000 })
       await page.screenshot({ path: `${evidence}/${name}-reset-mobile.png`, fullPage: true })

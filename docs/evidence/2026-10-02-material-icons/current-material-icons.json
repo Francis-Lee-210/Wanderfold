@@ -1,0 +1,448 @@
+{
+  "schemaVersion": "swaybound-atlas-current-icons-v1",
+  "productionIconCount": 54,
+  "historicalItemCount": 53,
+  "provenance": {
+    "baseRevision": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd",
+    "gitHead": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd",
+    "branch": "feat/96-material-icons",
+    "localUncommitted": true,
+    "revisionLabel": "local working tree",
+    "capturedAt": "2026-10-01T15:25:43.098Z",
+    "sourceHashes": {
+      "apps/web/src/editor/view/material-icons.tsx": "366a9a3e3816e89a9737e031c31a088e1a316c9ae22ed4c476294f8e53f2955f",
+      "apps/web/src/editor/Workshop.tsx": "045d0432d12e1c9d523eabfbb3e61b4f8e26de3f2e5c79f98de1b36d174200ce",
+      "apps/web/src/App.css": "4fc70d693a7998191ccc578ba8b3b9e8b496c4b7cec84ffbc3d076b5b2446a45",
+      "packages/contracts/src/catalogue.ts": "d4447425f71c9c20e569036eb61246355a4c5bcb407fbc73a4833b1cbc0367db",
+      "apps/web/src/learn/topics.ts": "e4a91b92d36b575d3c676202578d8d09097fa08292637fe1127d44f1ab587dd7"
+    },
+    "sourcePolicy": "Exact production MaterialIcon ReactDOMServer markup, loaded through installed Vite SSR. Current editor controls independently of historical main/PR89 runtime images; no hand-copied SVG paths or Unicode glyphs."
+  },
+  "sources": [
+    {
+      "path": "apps/web/src/editor/view/material-icons.tsx",
+      "line": 306,
+      "revisionLabel": "local working tree",
+      "localUncommitted": true,
+      "baseRevision": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd",
+      "sha256": "366a9a3e3816e89a9737e031c31a088e1a316c9ae22ed4c476294f8e53f2955f",
+      "noteZh": "实际共享 MaterialIcon 组件生成的全部54个编辑器 SVG。"
+    }
+  ],
+  "noteZh": "图标是当前本地编辑器控件，九种外观共用。旧53项符号记录与历史 main / PR #89 渲染图片独立保留；新增火焰喷口仅补当前图标和合同说明；罗盘信标仅供已有实体识别。",
+  "supplementalProductionItems": [
+    {
+      "id": "flameVent",
+      "iconId": "component:flameVent",
+      "kind": "flameVent",
+      "itemType": "component",
+      "nameZh": "火焰喷口",
+      "labelEn": "Flame vent",
+      "category": "hazard",
+      "categoryZh": "危险",
+      "defaultSize": {
+        "width": 1,
+        "height": 3
+      },
+      "sizeLimits": {
+        "width": {
+          "min": 1,
+          "max": 4
+        },
+        "height": {
+          "min": 1,
+          "max": 6
+        }
+      },
+      "parameters": {
+        "dormantMs": {
+          "type": "integer",
+          "label": "Clear interval",
+          "min": 800,
+          "max": 10000,
+          "default": 1800,
+          "unit": "ms"
+        },
+        "warningMs": {
+          "type": "integer",
+          "label": "Warning",
+          "min": 600,
+          "max": 4000,
+          "default": 1200,
+          "unit": "ms"
+        },
+        "activeMs": {
+          "type": "integer",
+          "label": "Eruption",
+          "min": 300,
+          "max": 3000,
+          "default": 700,
+          "unit": "ms"
+        },
+        "coolingMs": {
+          "type": "integer",
+          "label": "Cooling",
+          "min": 200,
+          "max": 3000,
+          "default": 500,
+          "unit": "ms"
+        },
+        "phaseMs": {
+          "type": "integer",
+          "label": "Cycle offset",
+          "min": 0,
+          "max": 10000,
+          "default": 0,
+          "unit": "ms"
+        }
+      },
+      "parameterDefaults": {
+        "dormantMs": 1800,
+        "warningMs": 1200,
+        "activeMs": 700,
+        "coolingMs": 500,
+        "phaseMs": 0
+      },
+      "occupancy": "region",
+      "terrain": "any",
+      "descriptionZh": "按无火、预警、喷发、冷却循环；只有喷发（active）阶段伤害旅人。",
+      "howToUseZh": "在区域外的安全地面等待，观察预警，在无火或冷却间隔通过；无需传感器输入。区域放在可见喷口上方，两侧留出等待与落脚空间，并在编辑器试玩核对节奏。",
+      "guideCopyEn": {
+        "effect": "Cycles through a clear interval, warning, eruption and cooling. Only the active flame harms the traveller.",
+        "steps": "Wait on safe ground outside its footprint, watch the warning, and cross during the clear or cooling interval. No sensor input is required.",
+        "placement": "Place the authored region above a visible vent mouth. Leave safe waiting and landing space on both sides. Set Clear interval, Warning, Eruption, Cooling and Cycle offset, then test the timing.",
+        "failure": "A theme does not create or disable this hazard. Terrain or foreground art can obscure the flame; inspect its entire footprint in Play here and leave enough time to cross."
+      },
+      "evidenceNoteZh": "当前图标目录补充项；没有本图鉴的历史九主题图片或关卡使用统计，不据此推断已使用或未使用。",
+      "historicalRuntimePreviewAvailable": false,
+      "historicalUsageAvailable": false,
+      "editorIcon": {
+        "type": "component",
+        "current": {
+          "id": "component:flameVent",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:flameVent\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 29C4 20 18 15 17 5C28 10 24 18 30 15C34 25 28 30 24 30Z\" fill=\"#aa5250\"></path><path d=\"M18 29Q14 23 22 18Q20 24 25 29\" fill=\"#f0e6d2\" stroke=\"#f0e6d2\"></path><path d=\"M5 33H35V37H5Z\" fill=\"#b9cdcb\"></path><path d=\"M12 33V36M20 33V36M28 33V36\"></path></svg>",
+          "sha256": "1515c7a2de93c186010b1442f769687d5ef743be8c171bfd0bd09ce6dc157e47"
+        }
+      },
+      "provenance": {
+        "baseRevision": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd",
+        "gitHead": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd",
+        "branch": "feat/96-material-icons",
+        "localUncommitted": true,
+        "revisionLabel": "local working tree",
+        "capturedAt": "2026-10-01T15:25:43.098Z",
+        "sourceHashes": {
+          "apps/web/src/editor/view/material-icons.tsx": "366a9a3e3816e89a9737e031c31a088e1a316c9ae22ed4c476294f8e53f2955f",
+          "apps/web/src/editor/Workshop.tsx": "045d0432d12e1c9d523eabfbb3e61b4f8e26de3f2e5c79f98de1b36d174200ce",
+          "apps/web/src/App.css": "4fc70d693a7998191ccc578ba8b3b9e8b496c4b7cec84ffbc3d076b5b2446a45",
+          "packages/contracts/src/catalogue.ts": "d4447425f71c9c20e569036eb61246355a4c5bcb407fbc73a4833b1cbc0367db",
+          "apps/web/src/learn/topics.ts": "e4a91b92d36b575d3c676202578d8d09097fa08292637fe1127d44f1ab587dd7"
+        },
+        "sourcePolicy": "Exact production MaterialIcon ReactDOMServer markup, loaded through installed Vite SSR. Current editor controls independently of historical main/PR89 runtime images; no hand-copied SVG paths or Unicode glyphs."
+      },
+      "sourceRefs": [
+        {
+          "path": "packages/contracts/src/catalogue.ts",
+          "line": 114,
+          "revisionLabel": "local working tree",
+          "localUncommitted": true,
+          "baseRevision": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd",
+          "sha256": "d4447425f71c9c20e569036eb61246355a4c5bcb407fbc73a4833b1cbc0367db",
+          "noteZh": "实际 Flame vent 默认1×3、透明区域、五项周期参数。"
+        },
+        {
+          "path": "apps/web/src/learn/topics.ts",
+          "line": 77,
+          "revisionLabel": "local working tree",
+          "localUncommitted": true,
+          "baseRevision": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd",
+          "sha256": "e4a91b92d36b575d3c676202578d8d09097fa08292637fe1127d44f1ab587dd7",
+          "noteZh": "实际 Learn 的四阶段周期、仅 active 伤害与安全等待说明。"
+        }
+      ]
+    }
+  ],
+  "entries": {
+    "component:playerSpawn": {
+      "id": "component:playerSpawn",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:playerSpawn\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 12L21 4L31 11L20 15Z\" fill=\"#f0e6d2\"></path><path d=\"M20 15L21 4L31 11Z\" fill=\"#5c8b7a\" stroke=\"none\"></path><path d=\"M16 17L24 17L29 31L20 28L10 32Z\" fill=\"#5c8b7a\"></path><path d=\"M20 18L20 28L26 30\" fill=\"#f0e6d2\"></path><path d=\"M15 31V35M24 31L27 35\"></path></svg>",
+      "sha256": "db43dd9be7e15243d56f963b48f788a39e3a90793668ca29d5f3262dfcd9c676"
+    },
+    "component:goal": {
+      "id": "component:goal",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:goal\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 35V18Q8 8 20 4Q32 8 33 18V35\" fill=\"#5c8b7a\"></path><path d=\"M13 35V19Q13 13 20 10Q27 13 27 19V35\" fill=\"#f0e6d2\"></path><path d=\"M20 16L24 24L20 30L16 24Z\" fill=\"#eab85f\" stroke=\"#eab85f\"></path><path d=\"M5 35H35\"></path></svg>",
+      "sha256": "3aa3eceec8dd671ac8fa26ef0adb149b0c5d0f997a8d022bacc20556fe6a7c38"
+    },
+    "component:checkpoint": {
+      "id": "component:checkpoint",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:checkpoint\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 10V8A5 5 0 0 1 25 8V10M8 35H32\"></path><path d=\"M9 14L20 9L31 14L27 31H13Z\" fill=\"#f0e6d2\"></path><path d=\"M9 14H31M13 31H27\" stroke=\"#5c8b7a\" stroke-width=\"3\"></path><path d=\"M20 17L24 23L20 28L16 23Z\" fill=\"#eab85f\" stroke=\"#eab85f\"></path></svg>",
+      "sha256": "056b0481e18d5fc3468d1cae315b6bc54824b4a2ff922df4f8fa6e1ce5bd8845"
+    },
+    "component:spikeUp": {
+      "id": "component:spikeUp",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:spikeUp\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"rotate(0 20 20)\"><path d=\"M4 28H36V35H4Z\" fill=\"#f0e6d2\"></path><path d=\"M4 28L10 12L16 28L23 8L30 28L35 16L36 28Z\" fill=\"#aa5250\"></path><path d=\"M10 20L12 27M23 17L26 27\" stroke=\"#f0e6d2\" stroke-width=\"1.8\"></path></g></svg>",
+      "sha256": "6c7d6fe07ab4b683af2c6b9cb304b7035bea82ebc75ff58b9a3be32d9a5682ac"
+    },
+    "component:spikeDown": {
+      "id": "component:spikeDown",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:spikeDown\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"rotate(180 20 20)\"><path d=\"M4 28H36V35H4Z\" fill=\"#f0e6d2\"></path><path d=\"M4 28L10 12L16 28L23 8L30 28L35 16L36 28Z\" fill=\"#aa5250\"></path><path d=\"M10 20L12 27M23 17L26 27\" stroke=\"#f0e6d2\" stroke-width=\"1.8\"></path></g></svg>",
+      "sha256": "7b104dc66531959dc1519173a838a77667767c58fd680bb8d7146e37cb3c5d01"
+    },
+    "component:spikeLeft": {
+      "id": "component:spikeLeft",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:spikeLeft\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"rotate(-90 20 20)\"><path d=\"M4 28H36V35H4Z\" fill=\"#f0e6d2\"></path><path d=\"M4 28L10 12L16 28L23 8L30 28L35 16L36 28Z\" fill=\"#aa5250\"></path><path d=\"M10 20L12 27M23 17L26 27\" stroke=\"#f0e6d2\" stroke-width=\"1.8\"></path></g></svg>",
+      "sha256": "e91b05ac3a6e2f50637cb75a378073d69ee34b663649ccf010334f329d0b3124"
+    },
+    "component:spikeRight": {
+      "id": "component:spikeRight",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:spikeRight\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"rotate(90 20 20)\"><path d=\"M4 28H36V35H4Z\" fill=\"#f0e6d2\"></path><path d=\"M4 28L10 12L16 28L23 8L30 28L35 16L36 28Z\" fill=\"#aa5250\"></path><path d=\"M10 20L12 27M23 17L26 27\" stroke=\"#f0e6d2\" stroke-width=\"1.8\"></path></g></svg>",
+      "sha256": "5b0b7abeb118777f150f48716be5b1bc2bbc010cf3e80c158cb3753da22187fb"
+    },
+    "component:gate": {
+      "id": "component:gate",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:gate\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 35V5H35V35\"></path><path d=\"M9 9H31V34H9Z\" fill=\"#f0e6d2\"></path><path d=\"M9 9L16 13V34L9 30ZM24 9L31 13V34L24 30Z\" fill=\"#5c8b7a\"></path><path d=\"M16 13L24 9V30L16 34Z\" fill=\"#b9cdcb\"></path></svg>",
+      "sha256": "15300e6b2b8bc097c07a6b889954e6d0fb2711f251696feed3b0772108fd0a4e"
+    },
+    "component:railPlatform": {
+      "id": "component:railPlatform",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:railPlatform\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 30H36M5 25V35M35 25V35\" stroke=\"#5c8b7a\"></path><path d=\"M10 17H30L27 24H13Z\" fill=\"#f0e6d2\"></path><path d=\"M10 17H30\" stroke=\"#5c8b7a\" stroke-width=\"3\"></path><circle cx=\"15\" cy=\"27\" r=\"2.5\" fill=\"#f0e6d2\"></circle><circle cx=\"25\" cy=\"27\" r=\"2.5\" fill=\"#f0e6d2\"></circle><path d=\"M15 8H25M15 8L18 5M15 8L18 11M25 8L22 5M25 8L22 11\"></path></svg>",
+      "sha256": "1c98436d2233d1141925a187a014350aba51b57d6547c47f36247f356266d97c"
+    },
+    "component:ferryPlatform": {
+      "id": "component:ferryPlatform",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:ferryPlatform\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 23H35L28 31H12Z\" fill=\"#5c8b7a\"></path><path d=\"M19 6V23M20 7L31 19H20Z\" fill=\"#f0e6d2\"></path><path d=\"M7 35Q13 31 20 35Q27 31 33 35\" stroke=\"#5c8b7a\"></path></svg>",
+      "sha256": "97acab015783710e22dabf07ae530ba2bc7dc4a996131cebfb2feeea4abc35ed"
+    },
+    "component:tiltElevator": {
+      "id": "component:tiltElevator",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:tiltElevator\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 5V35M32 5V35M5 5H11M29 5H35M5 35H11M29 35H35\" stroke=\"#5c8b7a\"></path><path d=\"M11 23H29V30H11Z\" fill=\"#f0e6d2\"></path><path d=\"M11 23H29\" stroke=\"#5c8b7a\" stroke-width=\"3\"></path><path d=\"M20 18V7M15 12L20 7L25 12\"></path></svg>",
+      "sha256": "55ebee275a3c6a7ad7aa21260dcdc2c8bccd502ade271fc0d7a48426c6644f7f"
+    },
+    "component:windField": {
+      "id": "component:windField",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:windField\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5H5V11M29 5H35V11M5 29V35H11M35 29V35H29\" stroke=\"#5c8b7a\" stroke-width=\"1.8\"></path><path d=\"M9 11H24L31 16H16Z\" fill=\"#b9cdcb\"></path><path d=\"M10 24H31L26 19M31 24L26 29M10 31H20\" stroke=\"#5c8b7a\"></path></svg>",
+      "sha256": "336da0b330943435dca4394fbe915e5531b0fff1344e61b2ef492d2e5f23f936"
+    },
+    "component:stabilityBridge": {
+      "id": "component:stabilityBridge",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:stabilityBridge\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 23V35M35 23V35M3 35H9M31 35H37\"></path><path d=\"M7 24H33\" stroke=\"#eab85f\" stroke-width=\"4\" stroke-dasharray=\"5 4\"></path><path d=\"M11 15H29M20 5L24 10L20 15L16 10Z\" fill=\"#f0e6d2\" stroke=\"#5c8b7a\"></path><path d=\"M12 29H28\" stroke=\"#5c8b7a\" stroke-dasharray=\"2 4\"></path></svg>",
+      "sha256": "8a7e10ce26236582cfafc0db286e78d260fa0a3590c8d6db182c422c825a8061"
+    },
+    "component:resonanceSwitch": {
+      "id": "component:resonanceSwitch",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:resonanceSwitch\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 11L26 8L31 23L24 32L10 29L7 20Z\" fill=\"#f0e6d2\"></path><path d=\"M20 15L25 21L19 27L14 21Z\" fill=\"#5c8b7a\"></path><path d=\"M4 12Q0 20 4 28M35 12Q39 20 35 28\" stroke=\"#5c8b7a\"></path></svg>",
+      "sha256": "6b3aa8b25c856622229d8ea117cebf11cb9beee0fdd355d24202033b42461716"
+    },
+    "component:prismWheel": {
+      "id": "component:prismWheel",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:prismWheel\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"20\" cy=\"20\" r=\"13\" fill=\"#f0e6d2\"></circle><path d=\"M20 3V7M20 33V37M3 20H7M33 20H37M8 8L11 11M29 29L32 32M8 32L11 29M29 11L32 8\"></path><path d=\"M20 10L29 20L20 30L11 20Z\" fill=\"#5c8b7a\"></path><path d=\"M20 10V30L29 20Z\" fill=\"#b9cdcb\"></path></svg>",
+      "sha256": "ae04aee5df7fbbcbb5302e22117bbb15d60579789ce4377c67e1c0e55ee4c697"
+    },
+    "component:prismBridge": {
+      "id": "component:prismBridge",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:prismBridge\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 30H36V35H4Z\" fill=\"#f0e6d2\"></path><path d=\"M18 30H36\" stroke=\"#eab85f\" stroke-width=\"3\"></path><path d=\"M13 5L23 16L13 27L4 16Z\" fill=\"#5c8b7a\"></path><path d=\"M13 5V27L23 16Z\" fill=\"#b9cdcb\"></path><path d=\"M24 16L35 26M24 21L30 26\" stroke=\"#eab85f\"></path></svg>",
+      "sha256": "9bb076924d6ad83afdf68f996c05f4c02d1a3df5ebefcd9482b251db80954a27"
+    },
+    "component:compassBeacon": {
+      "id": "component:compassBeacon",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:compassBeacon\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 19V35M13 35H27\"></path><path d=\"M20 17L7 14L13 4ZM20 17L24 4L34 10ZM20 17L33 21L27 30ZM20 17L16 30L6 24Z\" fill=\"#f0e6d2\"></path><path d=\"M20 17L13 4L15 14ZM20 17L34 10L23 11ZM20 17L27 30L25 20ZM20 17L6 24L17 23Z\" fill=\"#5c8b7a\" stroke=\"none\"></path><circle cx=\"20\" cy=\"17\" r=\"2.5\" fill=\"#eab85f\"></circle></svg>",
+      "sha256": "6f3a30b9b154b230f6b0a57e6fa109b551f9bb85d20be116d6df4ccf8d75a8c7"
+    },
+    "component:compassBridge": {
+      "id": "component:compassBridge",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:compassBridge\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"20\" cy=\"20\" r=\"14\" fill=\"#f0e6d2\"></circle><path d=\"M6 20H10M30 20H34M20 6V10M20 30V34\"></path><path d=\"M17 7H23V33H17Z\" fill=\"#b9cdcb\"></path><path d=\"M17 13L20 7L23 13\" fill=\"#5c8b7a\" stroke=\"#5c8b7a\"></path><circle cx=\"20\" cy=\"20\" r=\"3\" fill=\"#eab85f\"></circle></svg>",
+      "sha256": "be55face3ac0be9a208bc04278687043e471ca68859afed823a22a7b3fa9d5d1"
+    },
+    "component:echoBellows": {
+      "id": "component:echoBellows",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:echoBellows\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12H9M4 27H9M28 16H35V23H28\" stroke-width=\"3\"></path><path d=\"M9 12L28 7V32L9 27Z\" fill=\"#f0e6d2\"></path><path d=\"M15 11L12 18L16 24L14 29M22 9L19 18L23 25L21 30\" stroke=\"#5c8b7a\"></path><path d=\"M28 7V32\" stroke-width=\"3\"></path></svg>",
+      "sha256": "8ab4a22bb65b18f6e4ba2cd994a04d38d7fea8fe71440f6aed90e31afdc48de1"
+    },
+    "component:rhythmLock": {
+      "id": "component:rhythmLock",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:rhythmLock\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 18V12A8 8 0 0 1 28 12V18\"></path><rect x=\"8\" y=\"18\" width=\"24\" height=\"17\" rx=\"3\" fill=\"#f0e6d2\"></rect><path d=\"M14 25V30M20 22V30M26 27V30\" stroke=\"#5c8b7a\" stroke-width=\"3\"></path></svg>",
+      "sha256": "5950f4513e15cd4d5268051b1e2d67ba84e33a677950c487cdccecc49d3f715a"
+    },
+    "component:pitchBloom": {
+      "id": "component:pitchBloom",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:pitchBloom\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 22V35M20 31Q9 31 9 25Q17 23 20 31\" fill=\"#5c8b7a\"></path><path d=\"M20 23Q9 20 8 11Q16 10 20 16Q18 7 23 4Q29 11 25 18Q29 14 34 16Q32 24 20 23Z\" fill=\"#f0e6d2\"></path><path d=\"M20 23L23 13M5 6Q1 12 4 18\" stroke=\"#5c8b7a\"></path></svg>",
+      "sha256": "36a2f801dd571c2a08829214520ee810f0af4e060db1ccd11e246dad7ca49e57"
+    },
+    "component:colourLens": {
+      "id": "component:colourLens",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:colourLens\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"20\" cy=\"20\" r=\"15\" fill=\"#f0e6d2\"></circle><path d=\"M20 7A13 13 0 0 1 32 25L20 21Z\" fill=\"#5c8b7a\" stroke=\"none\"></path><path d=\"M32 25A13 13 0 0 1 8 25L20 21Z\" fill=\"#aa5250\" stroke=\"none\"></path><path d=\"M8 25A13 13 0 0 1 20 7V21Z\" fill=\"#eab85f\" stroke=\"none\"></path><path d=\"M20 14L26 24H14Z\" fill=\"#f0e6d2\"></path></svg>",
+      "sha256": "89723ead919245efd096b6ae514bb10055f59a6e4004bd9ceec2aa752c36a3c3"
+    },
+    "component:shadowGate": {
+      "id": "component:shadowGate",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:shadowGate\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12H11L14 6H25L28 12H35V34H5Z\" fill=\"#f0e6d2\"></path><circle cx=\"20\" cy=\"22\" r=\"8\"></circle><path d=\"M20 14A8 8 0 0 0 20 30Z\" fill=\"#223c42\"></path><path d=\"M28 17H30\" stroke=\"#5c8b7a\"></path></svg>",
+      "sha256": "5764995ef4b5d8995e077762ece3b77c998bb18435d452d246a8c502619844e3"
+    },
+    "component:proximityWard": {
+      "id": "component:proximityWard",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:proximityWard\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 5L32 10V21Q31 30 20 36Q9 30 8 21V10Z\" fill=\"#f0e6d2\"></path><path d=\"M20 10L27 13V21Q26 27 20 31Z\" fill=\"#eab85f\" stroke=\"none\"></path><path d=\"M14 17V24M19 14V23M14 24L19 28L24 23\" stroke=\"#5c8b7a\"></path><path d=\"M4 6L7 3M33 3L36 6\" stroke=\"#eab85f\"></path></svg>",
+      "sha256": "4e129535719bd6f4a401d228f378b5bca472e41e7324ec53c839c0c3cc10cd85"
+    },
+    "component:ambientBloom": {
+      "id": "component:ambientBloom",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:ambientBloom\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 23V35M20 32Q24 23 32 26Q30 33 20 32\" fill=\"#5c8b7a\"></path><circle cx=\"20\" cy=\"14\" r=\"6\" fill=\"#eab85f\"></circle><path d=\"M20 3V5M20 23V25M9 14H11M29 14H31M12 6L14 8M26 20L28 22M12 22L14 20M26 8L28 6\" stroke=\"#eab85f\"></path></svg>",
+      "sha256": "48cee90f39909959715e145360a352c16af30a61e49ad1112decd5ca192766de"
+    },
+    "component:pressureLift": {
+      "id": "component:pressureLift",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:pressureLift\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 24H34L29 31L20 36L11 31Z\" fill=\"#f0e6d2\"></path><path d=\"M6 24H34\" stroke=\"#5c8b7a\" stroke-width=\"3\"></path><path d=\"M11 19A9 9 0 1 1 29 19Z\" fill=\"#f0e6d2\"></path><path d=\"M20 16L25 9M20 35L24 27\" stroke=\"#5c8b7a\"></path><circle cx=\"20\" cy=\"16\" r=\"2\" fill=\"#eab85f\"></circle></svg>",
+      "sha256": "14e3c628d2de33c18a524a13480f6d33e0ca1b88dfe14477bf67660e3b68c0a8"
+    },
+    "component:regionStar": {
+      "id": "component:regionStar",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:regionStar\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 13L23 8L32 24L15 32L8 13M15 32L23 8\" stroke=\"#5c8b7a\"></path><circle cx=\"8\" cy=\"13\" r=\"3\" fill=\"#f0e6d2\"></circle><circle cx=\"32\" cy=\"24\" r=\"3\" fill=\"#f0e6d2\"></circle><circle cx=\"15\" cy=\"32\" r=\"3\" fill=\"#f0e6d2\"></circle><path d=\"M23 3L25 7L29 8L25 10L23 14L21 10L17 8L21 7Z\" fill=\"#eab85f\"></path></svg>",
+      "sha256": "cca085c0f15e3ce1de368280d04b6ee682d5c416dc4a7b972ed5a4aa3e8aaf3b"
+    },
+    "component:foldingBridge": {
+      "id": "component:foldingBridge",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:foldingBridge\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 30L18 18L22 22L11 34Z\" fill=\"#5c8b7a\"></path><path d=\"M18 18H35V23H22Z\" fill=\"#f0e6d2\"></path><circle cx=\"9\" cy=\"32\" r=\"3\" fill=\"#f0e6d2\"></circle><path d=\"M15 33H35\" stroke=\"#5c8b7a\" stroke-dasharray=\"3 4\"></path><path d=\"M9 17Q12 5 27 7L23 3M27 7L23 11\" stroke=\"#5c8b7a\"></path></svg>",
+      "sha256": "80b43da5496fcde9eafdd29ce330285d02a28d60d7544c011e3ff995aef72b4b"
+    },
+    "component:slope": {
+      "id": "component:slope",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:slope\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 33L34 7V33Z\" fill=\"#f0e6d2\"></path><path d=\"M5 33L34 7\" stroke=\"#5c8b7a\" stroke-width=\"3\"></path><path d=\"M17 33L26 21L34 33\" fill=\"#b9cdcb\"></path></svg>",
+      "sha256": "64fc901cd51e15b303848acafbb82985bc2fb02028a30693adc2c6400c93e96b"
+    },
+    "component:slideZone": {
+      "id": "component:slideZone",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:slideZone\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5H5V11M29 5H35V11M5 29V35H11M35 29V35H29\" stroke=\"#5c8b7a\" stroke-width=\"1.8\"></path><path d=\"M9 9L16 6L19 15L12 18Z\" fill=\"#f0e6d2\"></path><path d=\"M10 22L18 27L10 32L13 27ZM23 22L31 27L23 32L26 27Z\" fill=\"#5c8b7a\"></path></svg>",
+      "sha256": "a81da14e36a7d0fb5361566973e1649cb3be743331c86505d4a2420bb893a678"
+    },
+    "component:headlamp": {
+      "id": "component:headlamp",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:headlamp\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 25V19A10 10 0 0 1 24 13L26 25Z\" fill=\"#f0e6d2\"></path><path d=\"M5 22H26M12 28V34H24\" stroke=\"#5c8b7a\" stroke-width=\"3\"></path><path d=\"M24 15H28V23H24Z\" fill=\"#eab85f\"></path><path d=\"M30 13L36 9M31 19H37M30 25L36 29\" stroke=\"#eab85f\"></path></svg>",
+      "sha256": "365af3b680e8e133121022b7087093493b3b3b50524731dfd877f6b47d6cbff0"
+    },
+    "component:lightSwarm": {
+      "id": "component:lightSwarm",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:lightSwarm\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 31Q19 35 31 24\" stroke=\"#5c8b7a\" stroke-dasharray=\"3 4\"></path><path d=\"M10 10L15 15L10 20L5 15ZM28 4L33 9L28 14L23 9ZM25 21L30 26L25 31L20 26Z\" fill=\"#eab85f\"></path><path d=\"M10 10V20M28 4V14M25 21V31\" stroke=\"#f0e6d2\" stroke-width=\"1.8\"></path></svg>",
+      "sha256": "29e118a91a27ce0992f3e94a71d163dbbfbfbf0a9713a9d931c7a7dc2bfbb798"
+    },
+    "component:glowThread": {
+      "id": "component:glowThread",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:glowThread\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 6H35V10H5Z\" fill=\"#f0e6d2\"></path><path d=\"M11 11V30M20 11V23M29 11V33\" stroke=\"#aa5250\"></path><path d=\"M8 31L11 27L14 31L11 35ZM17 24L20 20L23 24L20 28ZM26 32L29 28L32 32L29 36Z\" fill=\"#aa5250\" stroke=\"#aa5250\"></path></svg>",
+      "sha256": "4642d448810be32b5d4b687d09617ac05879b0b8b878fd64c806ba9a02e5d4ed"
+    },
+    "component:sideCurrent": {
+      "id": "component:sideCurrent",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:sideCurrent\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5H5V11M29 5H35V11M5 29V35H11M35 29V35H29\" stroke=\"#aa5250\" stroke-width=\"1.8\"></path><path d=\"M8 15Q12 10 16 15T24 15H32L28 11M32 15L28 19M8 27Q12 22 16 27T24 27H32L28 23M32 27L28 31\" stroke=\"#aa5250\"></path></svg>",
+      "sha256": "ec5c2ff63190e717a17710f94d222ba873677607b43549ab30a95afaf0035f56"
+    },
+    "component:crumblingLedge": {
+      "id": "component:crumblingLedge",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:crumblingLedge\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 13H36L33 21H7Z\" fill=\"#f0e6d2\"></path><path d=\"M4 13H36\" stroke=\"#5c8b7a\" stroke-width=\"3\"></path><path d=\"M22 13L18 17L24 20L21 25\" stroke=\"#aa5250\"></path><path d=\"M10 27L15 29L12 34L8 31ZM28 29L33 26L34 32Z\" fill=\"#aa5250\" stroke=\"#aa5250\"></path></svg>",
+      "sha256": "4c94ec80cd6c2155ab7e75d756793b80b26882f507bd20b45bd88c5e96d6b4f7"
+    },
+    "component:lowArch": {
+      "id": "component:lowArch",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:lowArch\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5H36V15H30V21H25V31H17V26H11V18H4Z\" fill=\"#f0e6d2\"></path><path d=\"M8 5L18 16L25 5M18 16L25 24\" stroke=\"#b9cdcb\"></path><path d=\"M11 18V26H17V31H25V21H30\" stroke=\"#aa5250\"></path></svg>",
+      "sha256": "ed301834611c94501fd61b7f2d42dc328e49064b3b48b43e5fafc0008d543808"
+    },
+    "component:fixedLamp": {
+      "id": "component:fixedLamp",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:fixedLamp\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 8V6A3 3 0 0 1 23 6V8M20 25V34M13 36L16 33H24L27 36\"></path><path d=\"M11 12L20 8L29 12L26 23L20 27L14 23Z\" fill=\"#f0e6d2\"></path><path d=\"M20 14L29 12L26 23L20 27Z\" fill=\"#eab85f\" stroke=\"none\"></path><path d=\"M11 12L20 8L29 12L20 15Z\" fill=\"#5c8b7a\"></path><path d=\"M20 15V26\"></path></svg>",
+      "sha256": "f3f907af6827166128105948adc6b739bacac4e8c8a2715f08b2b0c164ec44f4"
+    },
+    "component:rockfall": {
+      "id": "component:rockfall",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:rockfall\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5H5V11M29 5H35V11M5 29V35H11M35 29V35H29\" stroke=\"#aa5250\" stroke-width=\"1.8\"></path><path d=\"M15 8V12M23 5V11\" stroke=\"#aa5250\"></path><path d=\"M16 16L25 14L31 23L25 30L15 26L12 21Z\" fill=\"#f0e6d2\"></path><path d=\"M16 16L23 23L25 30M23 23L31 23\" stroke=\"#aa5250\"></path><path d=\"M8 29L12 31L9 35L6 32Z\" fill=\"#aa5250\" stroke=\"#aa5250\"></path></svg>",
+      "sha256": "a931f60878182447d73388a40f205a73aa576cf3f06208a8b1b0621bcfc6eb8a"
+    },
+    "component:avalanche": {
+      "id": "component:avalanche",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:avalanche\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5H5V11M29 5H35V11M5 29V35H11M35 29V35H29\" stroke=\"#aa5250\" stroke-width=\"1.8\"></path><path d=\"M20 8V15M16 12L20 16L24 12\" stroke=\"#aa5250\"></path><path d=\"M8 29Q6 22 13 22Q13 15 20 18Q27 16 28 23Q35 24 32 30Q20 34 8 29Z\" fill=\"#f0e6d2\"></path><path d=\"M13 27Q18 24 21 28T30 28\" stroke=\"#aa5250\"></path></svg>",
+      "sha256": "b5ffaca15b5bf4855906e219026a8cfaa1265811972b313fcb8cf07431d253f4"
+    },
+    "component:blizzard": {
+      "id": "component:blizzard",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:blizzard\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5H5V11M29 5H35V11M5 29V35H11M35 29V35H29\" stroke=\"#aa5250\" stroke-width=\"1.8\"></path><path d=\"M32 24H10L15 19M10 24L15 29M27 31H16M23 16H9L13 12\" stroke=\"#aa5250\"></path><path d=\"M28 8V16M24 10L32 14M24 14L32 10\" stroke=\"#5c8b7a\"></path></svg>",
+      "sha256": "b1c093d107eb56d1ef2126f524ce8a0212af309338fd7e8cf76d05d6b158fd77"
+    },
+    "component:climbWall": {
+      "id": "component:climbWall",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:climbWall\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5H5V11M29 5H35V11M5 29V35H11M35 29V35H29\" stroke=\"#5c8b7a\" stroke-width=\"1.8\"></path><path d=\"M9 11L13 7L19 9L17 13Z M22 21L26 17L32 19L30 23Z M9 31L13 27L19 29L17 33Z\" fill=\"#f0e6d2\"></path><path d=\"M10 11L17 12M23 21L30 22M10 31L17 32\" stroke=\"#5c8b7a\"></path></svg>",
+      "sha256": "9d8c3beb3ac34103e998c13f615acc7137dd352a327afc0964439f521fe54dd0"
+    },
+    "component:piton": {
+      "id": "component:piton",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:piton\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M30 5V21M13 10H34L28 16H13Z\" fill=\"#b9cdcb\"></path><circle cx=\"10\" cy=\"14\" r=\"5\" fill=\"#f0e6d2\"></circle><path d=\"M10 19V27Q10 35 21 35Q30 35 29 27\" stroke=\"#eab85f\" stroke-width=\"2.2\"></path><path d=\"M8 14H12\" stroke=\"#5c8b7a\"></path></svg>",
+      "sha256": "03401d75d61f6de1e46e7bd8b023aceb3755c4c8471e6d2948a594927e2fef69"
+    },
+    "component:fallZone": {
+      "id": "component:fallZone",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:fallZone\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5H5V11M29 5H35V11M5 29V35H11M35 29V35H29\" stroke=\"#aa5250\" stroke-width=\"1.8\"></path><path d=\"M20 8V29M12 23L20 31L28 23\" stroke=\"#aa5250\" stroke-width=\"2.4\"></path><path d=\"M11 10V16M29 10V16\" stroke=\"#aa5250\" stroke-dasharray=\"2 4\"></path></svg>",
+      "sha256": "2f2cf7a4c212d38008e0008c2cdae84df16bf5bcce91b015ebe326642ee11861"
+    },
+    "component:quietCrystal": {
+      "id": "component:quietCrystal",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:quietCrystal\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 21L13 16L17 34H9ZM24 34L28 19L34 24L30 34Z\" fill=\"#b9cdcb\"></path><path d=\"M20 4L27 17L23 35H15L12 18Z\" fill=\"#f0e6d2\"></path><path d=\"M20 4L19 34M12 18L19 22L27 17\" stroke=\"#5c8b7a\"></path><path d=\"M30 7H35M31 12H35\" stroke=\"#5c8b7a\"></path></svg>",
+      "sha256": "7fd0bfd7d0b435bbc4c8913924b082891c02af019f7a0a73caa02123a7d769d0"
+    },
+    "terrain:solid": {
+      "id": "terrain:solid",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"terrain:solid\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 9H35V35H5Z\" fill=\"#f0e6d2\"></path><path d=\"M5 9H35V15L29 12L23 15L17 12L11 15L5 12Z\" fill=\"#5c8b7a\"></path><path d=\"M5 35L15 21L24 35M21 24L28 17L35 26\" fill=\"#b9cdcb\" stroke=\"none\"></path></svg>",
+      "sha256": "4ff25be2d7dd58199bd48d93a6f17a7c1f1ff324d5280ba8b7aef0b437c2ecfd"
+    },
+    "terrain:oneWay": {
+      "id": "terrain:oneWay",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"terrain:oneWay\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12H35L32 19H8Z\" fill=\"#f0e6d2\"></path><path d=\"M5 12H35\" stroke=\"#5c8b7a\" stroke-width=\"3\"></path><path d=\"M20 35V23M15 28L20 23L25 28\" stroke=\"#5c8b7a\"></path></svg>",
+      "sha256": "aa22646c6b6d5bb4940b090b76778ba5b9f30ccb2ce504e30d1a7e9db49ed7e0"
+    },
+    "terrain:empty": {
+      "id": "terrain:empty",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"terrain:empty\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"6\" width=\"28\" height=\"28\" rx=\"1\" stroke=\"#5c8b7a\" stroke-dasharray=\"4 4\"></rect><path d=\"M14 20H26\"></path></svg>",
+      "sha256": "64a65680452fae46a57aa19d25b2fb3b2be3820d4b72548c6a85c6d9db58da1a"
+    },
+    "decoration:none": {
+      "id": "decoration:none",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"decoration:none\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 26L23 7L34 17L20 34H15Z\" fill=\"#f0e6d2\"></path><path d=\"M7 26L15 17L27 27L20 34H15Z\" fill=\"#b9cdcb\"></path><path d=\"M26 34H35M6 9H10M8 7V11\" stroke=\"#5c8b7a\"></path></svg>",
+      "sha256": "cf8978c5e6804c62e56eccb3967d75b62408a1b6f95ed0ada0e29ea555a7da61"
+    },
+    "decoration:grass": {
+      "id": "decoration:grass",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"decoration:grass\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 35L6 15L17 28L19 5L25 27L35 12L31 35Z\" fill=\"#5c8b7a\"></path><path d=\"M19 13L21 34M29 25L25 34\" stroke=\"#f0e6d2\" stroke-width=\"1.8\"></path></svg>",
+      "sha256": "7be185779222d7e5680e9db3abc2b07e1baf9da753f5e852a670ca27c63d9aaf"
+    },
+    "decoration:fan": {
+      "id": "decoration:fan",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"decoration:fan\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 35L5 16L11 8L20 5L29 8L35 16Z\" fill=\"#f0e6d2\"></path><path d=\"M20 35L11 8L20 5ZM20 35L29 8L35 16Z\" fill=\"#5c8b7a\"></path><path d=\"M20 5V35L5 16M20 35L29 8\"></path></svg>",
+      "sha256": "b6249bf3528d01987301de9c27b0773d0906338d317c01f171b77e94d986f9d5"
+    },
+    "decoration:cloud": {
+      "id": "decoration:cloud",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"decoration:cloud\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 29A7 7 0 0 1 8 15A9 9 0 0 1 25 12A7 7 0 0 1 32 25Q35 29 28 29Z\" fill=\"#f0e6d2\"></path><path d=\"M10 29L19 23L28 29\" fill=\"#b9cdcb\" stroke=\"none\"></path></svg>",
+      "sha256": "ff18804a1511c2c2472e93a100cd95371c859a9f75d69576c0b053037984a770"
+    },
+    "decoration:gear": {
+      "id": "decoration:gear",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"decoration:gear\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 4H24L25 9L30 8L34 15L30 19L34 23L30 31L25 30L24 36H16L15 30L10 31L6 23L10 19L6 15L10 8L15 9Z\" fill=\"#b9cdcb\"></path><circle cx=\"20\" cy=\"20\" r=\"6\" fill=\"#f0e6d2\"></circle></svg>",
+      "sha256": "255c836bb9653748ac89df8cd4d52720265951683cf4f10f666b7c5baf3d6c5c"
+    },
+    "decoration:star": {
+      "id": "decoration:star",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"decoration:star\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 4L25 15L36 20L25 25L20 36L15 25L4 20L15 15Z\" fill=\"#eab85f\"></path><path d=\"M20 4V20L36 20L25 25L20 36V20L4 20L15 15Z\" fill=\"#f0e6d2\" stroke=\"none\"></path><path d=\"M20 4V36M4 20H36\" stroke-width=\"1.8\"></path></svg>",
+      "sha256": "b2a0b90e29d8c149053c254c0736149068cad10299f35dd3cfc43c8c691b2f3d"
+    },
+    "component:flameVent": {
+      "id": "component:flameVent",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" class=\"material-icon\" data-material-icon=\"component:flameVent\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#223c42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 29C4 20 18 15 17 5C28 10 24 18 30 15C34 25 28 30 24 30Z\" fill=\"#aa5250\"></path><path d=\"M18 29Q14 23 22 18Q20 24 25 29\" fill=\"#f0e6d2\" stroke=\"#f0e6d2\"></path><path d=\"M5 33H35V37H5Z\" fill=\"#b9cdcb\"></path><path d=\"M12 33V36M20 33V36M28 33V36\"></path></svg>",
+      "sha256": "1515c7a2de93c186010b1442f769687d5ef743be8c171bfd0bd09ce6dc157e47"
+    }
+  },
+  "checks": {
+    "iconCount": 54,
+    "strictSvgWhitelist": true,
+    "noTextGlyphs": true,
+    "inlineSelfContained": true,
+    "exactSvgByteHashes": true,
+    "sourceSnapshotStable": true,
+    "sourceFreezeConfirmed": true,
+    "candidate": false,
+    "browserOrServerListenerStarted": false
+  }
+}

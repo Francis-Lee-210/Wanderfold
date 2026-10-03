@@ -142,8 +142,12 @@ class CavernMechanics {
     final dt = tuning.fixedStep;
     final feet = player.y + (sliding ? 8 : tuning.playerHalfHeight);
     final body = player.hitbox(movementTuning(tuning));
-    final slideAreas = of(ComponentKind.slideZone)
-        .where((e) => cavernBounds(e).overlaps(body));
+    final slideAreas = of(ComponentKind.slideZone).where(
+      (e) =>
+          cavernBounds(e).overlaps(body) &&
+          (world.targets[ChannelSource.tiltX] == null ||
+              world.targets[ChannelSource.tiltX] == e.id),
+    );
     final tilt =
         world
             .usable(ChannelSource.tiltX, tick, minimumTick: _minimumTick)
@@ -185,13 +189,32 @@ class CavernMechanics {
     final lampAreas = of(ComponentKind.headlamp)
         .where((e) => cavernBounds(e).overlaps(body));
     if (_soundPulse.take(world, tick, minimumTick: _minimumTick)) {
-      if (!suppressSoundPulse && lampAreas.isNotEmpty) {
-        final lamp = lampAreas.first;
+      final lamps = lampAreas.where(
+        (lamp) =>
+            world.usable(
+              ChannelSource.audioPulse,
+              tick,
+              minimumTick: _minimumTick,
+              entityId: lamp.id,
+            ) !=
+            null,
+      );
+      if (!suppressSoundPulse && lamps.isNotEmpty) {
+        final lamp = lamps.first;
         lampSeconds = lamp.integer('durationMs') / 1000;
         lampRadius = lamp.integer('radius').toDouble();
       }
       for (final swarm in swarms) {
-        if (suppressSoundPulse) continue;
+        if (suppressSoundPulse ||
+            world.usable(
+                  ChannelSource.audioPulse,
+                  tick,
+                  minimumTick: _minimumTick,
+                  entityId: swarm.entity.id,
+                ) ==
+                null) {
+          continue;
+        }
         final activation = swarm.entity.activation;
         if (activation != null &&
             Aabb(

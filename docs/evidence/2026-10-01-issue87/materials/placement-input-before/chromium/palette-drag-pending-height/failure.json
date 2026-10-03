@@ -1,0 +1,14 @@
+{
+  "message": "Direct placement must commit the pending 12-row input\n\n18 !== 12\n",
+  "pageErrors": [],
+  "fixtureViolations": [],
+  "observation": {
+    "camera": {
+      "x": 154.08333333333331,
+      "y": 32,
+      "scale": 0.7674153645833334
+    },
+    "bridge": null,
+    "alerts": []
+  }
+}

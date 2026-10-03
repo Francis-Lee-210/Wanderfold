@@ -1,0 +1,9 @@
+{
+  "database": "swaybound_test",
+  "table": "playtest_snapshot",
+  "constraint": "playtest_snapshot_versions",
+  "method": "read-only pg_constraint inspection",
+  "definition": "CHECK ((((schema_version = 1) AND ((rules_version)::text = 'legacy-1'::text) AND ((asset_pack_id)::text = 'paper-theatre-v1'::text)) OR ((schema_version = 2) AND ((rules_version)::text = 'swaybound-1'::text) AND ((asset_pack_id)::text = ANY ((ARRAY['paper-theatre-v1'::character varying, 'pixel-ruins-v1'::character varying, 'glowworm-gouache-v1'::character varying, 'alpine-gouache-v1'::character varying, 'round-door-gouache-v1'::character varying])::text[])))))",
+  "newThemePacksPresent": true,
+  "pendingMigrationApplied": true
+}

@@ -1,0 +1,14 @@
+
+> @journalocracy/web@0.0.0 pretest:responsive
+> npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/web@0.0.0 test:responsive
+> node scripts/responsive-browser-check.mjs
+
+Chromium: responsive browser checks passed
+WebKit: responsive browser checks passed

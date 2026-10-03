@@ -1,0 +1,101 @@
+{
+  "checkedAt": "2026-10-02T07:41:16.011257+00:00",
+  "status": "passed",
+  "disabledToolLetters": [
+    "V",
+    "B",
+    "L",
+    "R",
+    "F",
+    "E",
+    "H"
+  ],
+  "retainedCommands": [
+    "Control/Meta+C",
+    "Control/Meta+V",
+    "Control/Meta+Z",
+    "Control/Meta+Shift+Z",
+    "Control/Meta+Y"
+  ],
+  "unitTests": 520,
+  "focusedEditorTests": 65,
+  "sourceSha256": {
+    "apps/web/src/editor/Workshop.tsx": "bd1493a186d034098dd87023ec676f9689fd6b2da075e940e7de71d3b578ea2e",
+    "apps/web/src/editor/Workshop.test.tsx": "de545483f6be92a36b01564f4774bdba5a557372a962b56ab508a45e11c17fb9",
+    "apps/web/src/editor/editor-layout.css": "0d925e26d9972dc13aa7533e80fdb651650c583ba88f2a75b5ea9ffb8b6f3d49",
+    "apps/web/src/App.css": "460de0a59fcb6072afab57c0ff52b5f83c11364da193fc43e01d9667b3fecfc9",
+    "apps/web/src/learn/topics.ts": "b280e7b2d21154a7580525dcd3284fe831f79b69adbb10d01368e8360ef40524",
+    "docs/SWAYBOUND_WORKSHOP_GUIDE.md": "aa33339e8d4f7b1f114f476e8114e80849aba093fe0d8cfb857f3c321d336e9a",
+    "docs/SWAYBOUND_EDITOR_ENGINE.md": "d837c467c8c342523c614774a68c8b1028d4995fb39e15bc8212166c32da8eb7",
+    "docs/WEB_OPTIMIZATION_SPEC.md": "3dd45ecb4ae03d63dacc15e6844fdb126cf779f8be3ee6cc62d1504d5720389a",
+    "apps/web/scripts/material-icons-browser-check.mjs": "05e4c347f6053c3d74be4c20f5a5959459d5e8278d8a75c452a3f8ba7651d5ad"
+  },
+  "browserResults": [
+    {
+      "browser": "chromium",
+      "keyboard": {
+        "disabledLetters": [
+          "V",
+          "B",
+          "L",
+          "R",
+          "F",
+          "E",
+          "H"
+        ],
+        "toolbarButtons": "passed",
+        "commands": [
+          {
+            "modifier": "Control",
+            "copyPaste": "passed",
+            "undo": "passed",
+            "shiftRedo": "passed",
+            "yRedo": "passed"
+          },
+          {
+            "modifier": "Meta",
+            "copyPaste": "passed",
+            "undo": "passed",
+            "shiftRedo": "passed",
+            "yRedo": "passed"
+          }
+        ],
+        "exactMapRestored": true
+      }
+    },
+    {
+      "browser": "webkit",
+      "keyboard": {
+        "disabledLetters": [
+          "V",
+          "B",
+          "L",
+          "R",
+          "F",
+          "E",
+          "H"
+        ],
+        "toolbarButtons": "passed",
+        "commands": [
+          {
+            "modifier": "Control",
+            "copyPaste": "passed",
+            "undo": "passed",
+            "shiftRedo": "passed",
+            "yRedo": "passed"
+          },
+          {
+            "modifier": "Meta",
+            "copyPaste": "passed",
+            "undo": "passed",
+            "shiftRedo": "passed",
+            "yRedo": "passed"
+          }
+        ],
+        "exactMapRestored": true
+      }
+    }
+  ],
+  "boundary": "Browser checks use isolated fictional transport fixtures and do not contact real accounts, API, database or publications.",
+  "state": "Local integration branch; no commit, push, real-account change or database write."
+}

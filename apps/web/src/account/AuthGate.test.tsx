@@ -9,7 +9,9 @@ afterEach(() => { cleanup(); vi.restoreAllMocks() })
 describe('Account forms', () => {
   it('keeps login focused on account access without recovery or community cards', () => {
     render(<AuthGate onAuthenticated={async () => {}} resetToken={null} />)
-    expect(screen.getByRole('link', { name: /Swaybound/ })).toHaveAttribute('href', '/')
+    expect(screen.getByRole('link', { name: 'Wanderfold · Workshop' })).toHaveAttribute('href', '/')
+    expect(screen.getByRole('heading', { name: 'A blank page. A world of your own.' })).toBeInTheDocument()
+    expect(screen.getByText('Build a stage with paths, light and colour. Try it, refine it, and share it.')).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: /Browse published stages/ })).not.toBeInTheDocument()
     expect(screen.queryByText('Keep your previous browser draft.')).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /sketchbook/i })).not.toBeInTheDocument()
@@ -128,7 +130,7 @@ describe('Account forms', () => {
     await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('invalid, expired, or already used'))
     expect(completed).not.toHaveBeenCalled()
     fireEvent.click(screen.getByRole('button', { name: 'Request a new recovery link' }))
-    expect(screen.getByRole('heading', { name: 'Find your way back.' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Recover your password' })).toBeInTheDocument()
     expect(auth).toHaveBeenCalledTimes(1)
   })
   it('keeps sign-in compatible with old short passwords and provides visibility without confirmation', async () => {

@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "deletedUsers": 2,
+  "deletedDrafts": 2,
+  "remaining": {
+    "users": 0,
+    "drafts": 0,
+    "sessions": 0
+  },
+  "source": "Exact successful Chromium project identified this random QA run; matching c/w usernames, run name and email-disabled state only",
+  "cause": "Unhandled WebKit cached runtime response body monitoring; script now filters HTTP200 and handles observation errors immediately",
+  "apiProcessesTerminated": [],
+  "scratchRemoved": true
+}

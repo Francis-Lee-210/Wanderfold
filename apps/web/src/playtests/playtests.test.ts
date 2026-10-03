@@ -20,6 +20,11 @@ function open(now = () => clock) {
 }
 const ready = async (model: PlaytestPanelModel) => vi.waitFor(() => expect(model.getSnapshot().busy).toBe(false))
 describe('Playtest owner boundary and temporary access', () => {
+  it.each(['glowworm-gouache-v1','alpine-gouache-v1','round-door-gouache-v1','pixel-ruins-v1'])('reads fixed %s history metadata without granting new runtime capabilities', assetPackId => {
+    const fixed={...session,snapshot:{...session.snapshot,assetPackId}}
+    expect(readSession(fixed)).toEqual(fixed)
+    expect(()=>readSession({...fixed,snapshot:{...fixed.snapshot,assetPackId:'future-art-v9'}})).toThrow()
+  })
   it('rejects cross-map metadata, version-mismatched reports and inconsistent credentials', async () => {
     expect(readDetail(detail)).toEqual(detail)
     expect(() => readSession({ ...session, snapshot: { ...session.snapshot, schemaVersion: '2' } })).toThrow()

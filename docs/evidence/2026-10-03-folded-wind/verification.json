@@ -1,0 +1,170 @@
+{
+  "recordedAt": "2026-10-03T07:03:10.308685+00:00",
+  "baseCommit": "0b97535875d23c8edfafd4a604959f9dfbdc9c2d",
+  "branch": "feat/folded-wind-continuous-control",
+  "baseline": "Explicitly selected existing working tree with platform, Marked shore and interface changes",
+  "issue": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/issues/112",
+  "checks": [
+    {
+      "command": "bash scripts/node-tool.sh npm run check",
+      "workingDirectory": "/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy",
+      "exitCode": 0,
+      "result": {
+        "webTests": 637,
+        "apiTests": 10,
+        "contractTests": 70,
+        "localServiceTests": 7
+      },
+      "logFile": "/private/tmp/folded-wind-npm-check-final.log",
+      "logSha256": "2167547db196048362e1c68005fa8e7aed62576311ac4ab5b16932155362ced5"
+    },
+    {
+      "command": "bash scripts/node-tool.sh npm run test:desktop-playtest --workspace @journalocracy/web",
+      "workingDirectory": "/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy",
+      "exitCode": 0,
+      "result": {
+        "dartRuntimeChecks": 50,
+        "parityMaps": 21,
+        "compiledBridgeSmoke": "passed"
+      },
+      "logFile": "/private/tmp/folded-wind-desktop-test.log",
+      "logSha256": "ee2ddd0ff6d5dc8ebea4d164a78e35e72ec1ccf9d67dbf4b97d35ceca1bd09c1"
+    },
+    {
+      "command": "bash scripts/flutter-tool.sh analyze --no-pub",
+      "workingDirectory": "/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy",
+      "exitCode": 0,
+      "result": {
+        "issues": 0
+      },
+      "logFile": "/private/tmp/folded-wind-flutter-analyze.log",
+      "logSha256": "34817ab375600e523b742d35d4c5db48a8377528c141e5ba8f71ed9d2f45b0ac"
+    },
+    {
+      "command": "bash scripts/flutter-tool.sh test --no-pub",
+      "workingDirectory": "/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy",
+      "exitCode": 0,
+      "result": {
+        "passed": 1059,
+        "skipped": 1,
+        "skipReason": "Existing web-only station entry case on a native test platform"
+      },
+      "logFile": "/private/tmp/folded-wind-flutter-test.log",
+      "logSha256": "73a1d2f6634a80428c63fce2dfd392300f995a29199b3e5027ecc4d128d42681"
+    },
+    {
+      "command": "bash scripts/node-tool.sh node apps/web/scripts/folded-wind-browser-check.mjs",
+      "workingDirectory": "/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy",
+      "exitCode": 0,
+      "result": {
+        "journeys": 8,
+        "runtime": "real compiled Dart",
+        "transport": "isolated account fixture"
+      },
+      "logFile": "/private/tmp/folded-wind-browser.log",
+      "logSha256": "3619e6910cd3e525f61768c3fc04df38983325e04999ed0e140452c4b7fe3a46"
+    },
+    {
+      "command": "bash '../project-implementation-journalocracy/scripts/node-tool.sh' node scripts/verify-capture-images.mjs",
+      "workingDirectory": "/Users/LITC/Documents/COMPSCI 734/3-Assignment/Swaybound-Material-Atlas",
+      "exitCode": 0,
+      "result": {
+        "imagesVerified": 886,
+        "fixtures": 950,
+        "preExistingRendererErrors": 64
+      },
+      "logFile": "/private/tmp/wind-atlas-image-check.log",
+      "logSha256": "444bea04d6c81eb7f9997e8b23322021eb40383ed45fe7acc45fb7591e4fdb03"
+    },
+    {
+      "command": "python3 scripts/build-atlas.py",
+      "workingDirectory": "/Users/LITC/Documents/COMPSCI 734/3-Assignment/Swaybound-Material-Atlas",
+      "exitCode": 0,
+      "result": {
+        "sourceFilesChecked": 172,
+        "assetFilesChecked": 47,
+        "allManifestHashesVerified": true
+      },
+      "logFile": "/private/tmp/wind-atlas-build.log",
+      "logSha256": "689b6a3f927e968a2f53807e92da638335c940d72d9bbc08416c4d295840f57e"
+    },
+    {
+      "command": "bash '../project-implementation-journalocracy/scripts/node-tool.sh' node scripts/verify-current-atlas.mjs",
+      "workingDirectory": "/Users/LITC/Documents/COMPSCI 734/3-Assignment/Swaybound-Material-Atlas",
+      "exitCode": 0,
+      "result": {
+        "chromiumChecks": 8,
+        "webkitChecks": 8
+      },
+      "logFile": "/private/tmp/wind-atlas-verify.log",
+      "logSha256": "69d1b860d0c222e539ee8765152abd3cbbac423ab92b46094d662ea881df98f1"
+    }
+  ],
+  "browserEvidence": "browser-verification.json",
+  "browserSourceHashesMatchCurrentBytes": true,
+  "runtimeSha256": "a16e16478bc438f82284ab9c36b7c0c8cc8c276a129292d4cf04df53f4f65ca7",
+  "atlasBuild": {
+    "builtAt": "2026-10-03T06:44:00.509Z",
+    "baseRevision": "0b97535875d23c8edfafd4a604959f9dfbdc9c2d",
+    "branch": "feat/folded-wind-continuous-control",
+    "materials": 54,
+    "appearanceStates": 12,
+    "baseRenderSlots": 648,
+    "constructedSceneSlots": 302,
+    "currentImages": 354,
+    "actualRendererErrors": 64,
+    "sourceFilesChecked": 172,
+    "assetFilesChecked": 47,
+    "allManifestHashesVerified": true,
+    "scopes": {
+      "official": {
+        "logicalMaps": 23,
+        "regionDocuments": 47,
+        "available": true
+      },
+      "story": {
+        "logicalMaps": 19,
+        "regionDocuments": 43,
+        "available": true
+      },
+      "laboratory": {
+        "logicalMaps": 4,
+        "regionDocuments": 4,
+        "available": true
+      },
+      "bundledMenu": {
+        "logicalMaps": 24,
+        "regionDocuments": 48,
+        "available": true
+      },
+      "publicCurrent": {
+        "logicalMaps": 0,
+        "regionDocuments": 0,
+        "available": true
+      }
+    },
+    "indexSha256": "3c79593f7523ed07daea37f9851f001cf6be77726fcc6260461533006299d094",
+    "indexBytes": 50669413,
+    "archiveSha256": "4e2850e2f5da575092a8ea9e50abcc73a42df35931445c334fe0eb18d386bc1b"
+  },
+  "atlasBrowserEvidence": "../../../../Swaybound-Material-Atlas/output/playwright/current/verification.json",
+  "atlasIndexHashMatchesCurrentBytes": true,
+  "physicalPhoneAcceptance": {
+    "status": "pending manual observations",
+    "connectedPhysicalPhoneDetected": true,
+    "currentBuildInstalledDuringVerification": false,
+    "observationsRequired": [
+      "calibrated horizontal and vertical signs",
+      "neutral zero force",
+      "sustained microphone force",
+      "airborne continuity",
+      "exit and fresh re-entry",
+      "pause, death and background cleanup",
+      "explicit target switching"
+    ]
+  },
+  "softwareVerificationPassed": true,
+  "committed": false,
+  "pushed": false,
+  "pullRequestCreated": false
+}

@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2026-10-03T12:06:34.102Z",
+  "checks": [
+    {
+      "command": "bash scripts/node-tool.sh npm run test:desktop-playtest --workspace @journalocracy/web",
+      "cwd": ".",
+      "exitCode": 0,
+      "runtimeChecksPassed": 50,
+      "compiledBridge": "passed"
+    },
+    {
+      "command": "FOLDED_WIND_EVIDENCE_DIRECTORY=docs/evidence/2026-10-04-worktree-integration/wind/browser bash scripts/node-tool.sh node apps/web/scripts/folded-wind-browser-check.mjs",
+      "cwd": ".",
+      "exitCode": 0,
+      "journeysPassed": 8,
+      "screenshots": 16,
+      "commandLogs": 8
+    }
+  ],
+  "sourceHashCount": 7,
+  "browserSourceAndRuntimeHashesMatch": true,
+  "ownedSourceArchiveHashesMatch": 86,
+  "runtimeSha256": "019e217dc9b2f5eb8e4863b163ba9cab213d216f4e6fe32379770f2341befdb1",
+  "fullRepositoryChecks": "Recorded by the root task in ../README.md; not rerun here after the recovery."
+}

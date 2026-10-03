@@ -1,0 +1,20 @@
+{
+  "baseline": true,
+  "environment": "Isolated fictional transport fixtures; no real accounts or database",
+  "browsers": [
+    {
+      "name": "chromium",
+      "layouts": [],
+      "readability": [],
+      "interactions": [],
+      "screenshots": []
+    },
+    {
+      "name": "webkit",
+      "layouts": [],
+      "readability": [],
+      "interactions": [],
+      "screenshots": []
+    }
+  ]
+}

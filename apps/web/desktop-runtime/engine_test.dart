@@ -143,7 +143,9 @@ class Room {
 
   Map<String, Object?> add(ComponentKind kind, String id, int x, int y) {
     final definition = ComponentCatalogue.standard.components[kind]!;
-    final source = definition.sources.firstOrNull;
+    final source = kind == ComponentKind.windField
+        ? ChannelSource.tiltY
+        : definition.sources.firstOrNull;
     final binding = source == null ? null : 'input-${source.name}';
     final channels = data['channels']! as List<Map<String, Object?>>;
     if (source != null && !channels.any((item) => item['id'] == binding)) {
@@ -156,7 +158,11 @@ class Room {
     final entity = <String, Object?>{
       'id': id,
       'kind': kind.name,
-      'definitionVersion': definition.supportedVersions.last,
+      // Existing scenarios retain their legacy activation and ownership semantics.
+      'definitionVersion':
+          isMovingMarkedShore(kind, 2) || kind == ComponentKind.windField
+          ? 1
+          : definition.supportedVersions.last,
       'x': x,
       'y': y,
       'width': definition.width[2],
@@ -198,6 +204,54 @@ class Room {
   DesktopPlaytestEngine get desktop => DesktopPlaytestEngine(level);
 }
 
+Map<String, Object?> addFieldWind(
+  Room room,
+  String id, {
+  String axis = 'horizontal',
+  ChannelSource? source,
+}) {
+  final channel =
+      source ??
+      (axis == 'horizontal' ? ChannelSource.tiltX : ChannelSource.tiltY);
+  final binding = 'input-${channel.name}';
+  final entity = room.add(ComponentKind.windField, id, 0, 10)
+    ..['definitionVersion'] = 2
+    ..['width'] = 8
+    ..['height'] = 7
+    ..['activation'] = null
+    ..['binding'] = binding
+    ..['parameters'] = {'axis': axis, 'force': 1200};
+  final channels = room.data['channels'] as List;
+  if (!channels.any((c) => c['id'] == binding)) {
+    channels.add({
+      'id': binding,
+      'source': channel.name,
+      'fallback': ComponentCatalogue.standard.channels[channel]!['fallback'],
+    });
+  }
+  channels.removeWhere(
+    (c) => !(room.data['entities'] as List).any((e) => e['binding'] == c['id']),
+  );
+  return entity;
+}
+
+void windInput(
+  DesktopPlaytestEngine desktop,
+  String id,
+  int value, {
+  String source = 'tiltX',
+  bool fresh = true,
+}) {
+  desktop.invoke({
+    'type': 'input',
+    'source': source,
+    'targetId': id,
+    'enabled': true,
+    'value': value,
+    'fresh': fresh,
+  });
+}
+
 int solveValue(LevelEntity entity, ChannelSource source) {
   if (source == ChannelSource.heading) return compassTarget(entity);
   if (source == ChannelSource.relativeRotation ||
@@ -221,6 +275,619 @@ void advance(
 }
 
 void main() {
+  for (final selectExplicitly in [true, false]) {
+    test(
+      'wind ${selectExplicitly ? 'selection' : 'first operation'} discards prior shared-source input',
+      () {
+        final room = Room();
+        addFieldWind(room, 'wind');
+        room.add(ComponentKind.railPlatform, 'legacy', 12, 12);
+        final desktop = room.desktop;
+        desktop.invoke({
+          'type': 'input',
+          'source': 'tiltX',
+          'enabled': true,
+          'value': 600,
+        });
+        advance(desktop, 4);
+        equal(
+          desktop.snapshot()['hasEnabledInputs'],
+          true,
+          'Stop-all remains available when an idle selected wind hides generic source values',
+        );
+        final world = desktop.simulation.mechanisms!;
+        final before = world.view('legacy').x;
+        check(
+          before > 384,
+          'The legacy broadcast was actively moving its platform',
+        );
+        if (selectExplicitly) {
+          desktop.invoke({'type': 'selectWind', 'id': 'wind'});
+          advance(desktop, 1);
+          equal(
+            world.view('legacy').x,
+            before,
+            'Explicit selection immediately releases the shared source',
+          );
+        }
+        windInput(desktop, 'wind', 400);
+        advance(desktop, 3);
+        equal(
+          world.view('legacy').x,
+          before,
+          'Targeted wind is the only same-source responder',
+        );
+        // Even a direct late generic command cannot resurrect a hidden held value
+        // when the owning wind is subsequently stopped or released.
+        desktop.invoke({
+          'type': 'input',
+          'source': 'tiltX',
+          'enabled': true,
+          'value': 900,
+        });
+        desktop.invoke({
+          'type': 'input',
+          'source': 'tiltX',
+          'targetId': 'wind',
+          'enabled': false,
+          'value': 0,
+        });
+        advance(desktop, 4);
+        equal(
+          world.view('legacy').x,
+          before,
+          'Stopping wind never revives an earlier global value',
+        );
+        equal(
+          desktop.snapshot()['hasEnabledInputs'],
+          false,
+          'Both stored channels are stopped after wind release',
+        );
+        desktop.invoke({'type': 'selectWind', 'id': null});
+        advance(desktop, 2);
+        equal(
+          world.view('legacy').x,
+          before,
+          'Release also leaves the old source stopped',
+        );
+        desktop.invoke({
+          'type': 'input',
+          'source': 'tiltX',
+          'enabled': true,
+          'value': 600,
+        });
+        advance(desktop, 2);
+        check(
+          world.view('legacy').x > before,
+          'A fresh generic operation preserves legacy control',
+        );
+      },
+    );
+  }
+  for (final axis in ['horizontal', 'vertical']) {
+    test(
+      'v2 $axis wind requires targeted input and stays owned while airborne',
+      () {
+        final room = Room();
+        addFieldWind(room, 'wind', axis: axis);
+        final desktop = room.desktop;
+        final source = axis == 'horizontal' ? 'tiltX' : 'tiltY';
+        equal(desktop.snapshot()['eligibleWindIds'], [
+          'wind',
+        ], 'Spawn overlaps the whole field');
+        equal(
+          desktop.snapshot()['eligibleMovingIds'],
+          [],
+          'Wind is never a moving platform',
+        );
+        equal(
+          desktop.snapshot()['controlledWindId'],
+          'wind',
+          'Eligible wind is selected',
+        );
+        desktop.invoke({
+          'type': 'input',
+          'source': source,
+          'enabled': true,
+          'value': 800,
+        });
+        advance(desktop, 1);
+        equal(
+          desktop.simulation.mechanisms!.view('wind').windStrength,
+          0.0,
+          'Generic input cannot arm v2 wind',
+        );
+        windInput(desktop, 'wind', 600, source: source);
+        advance(desktop, 1, {'jumpPressed': true, 'jumpHeld': true});
+        advance(desktop, 12, {'jumpHeld': true});
+        check(
+          !desktop.simulation.player.grounded,
+          'The traveller is actually airborne',
+        );
+        equal(
+          desktop.snapshot()['controlledWindId'],
+          'wind',
+          'A jump retains its field owner',
+        );
+        equal(
+          desktop.simulation.mechanisms!.view('wind').windStrength,
+          .6,
+          'The held input remains applied',
+        );
+        windInput(desktop, 'wind', -600, source: source);
+        advance(desktop, 1);
+        equal(
+          desktop.simulation.mechanisms!.view('wind').windStrength,
+          -.6,
+          'Opposite signed direction is retained',
+        );
+        windInput(desktop, 'wind', 0, source: source);
+        advance(desktop, 1);
+        equal(
+          desktop.simulation.mechanisms!.view('wind').windStrength,
+          0.0,
+          'Neutral applies no force',
+        );
+      },
+    );
+  }
+
+  test(
+    'v2 wind selection isolates shared sources and releases earlier owners',
+    () {
+      final room = Room();
+      addFieldWind(room, 'b');
+      addFieldWind(room, 'a');
+      room.add(ComponentKind.railPlatform, 'legacy', 12, 12);
+      final desktop = room.desktop;
+      equal(
+        desktop.snapshot()['controlledWindId'],
+        'a',
+        'Anchor distance ties are resolved by ID',
+      );
+      windInput(desktop, 'a', 700);
+      advance(desktop, 2);
+      final world = desktop.simulation.mechanisms!;
+      equal(world.view('a').windStrength, .7, 'Selected field responds');
+      equal(
+        world.view('b').windStrength,
+        0.0,
+        'Overlapping field is untouched',
+      );
+      equal(
+        world.view('legacy').x,
+        384.0,
+        'Same-source platform does not receive addressed wind input',
+      );
+      desktop.invoke({'type': 'selectWind', 'id': 'b'});
+      equal(
+        world.view('a').windStrength,
+        0.0,
+        'Switch releases the prior force synchronously',
+      );
+      advance(desktop, 2);
+      equal(
+        world.view('b').windStrength,
+        0.0,
+        'Selecting does not transfer a held value',
+      );
+      windInput(desktop, 'b', 300);
+      advance(desktop, 1);
+      equal(
+        world.view('b').windStrength,
+        .3,
+        'A new operation drives the new owner',
+      );
+      desktop.invoke({'type': 'selectWind', 'id': null});
+      equal(
+        desktop.snapshot()['controlledWindId'],
+        null,
+        'Explicit release stays released',
+      );
+      equal(
+        world.view('b').windStrength,
+        0.0,
+        'Released field is neutral immediately',
+      );
+      desktop.invoke({
+        'type': 'input',
+        'source': 'tiltX',
+        'enabled': true,
+        'value': 600,
+      });
+      advance(desktop, 4);
+      check(
+        world.view('legacy').x > 384,
+        'Legacy global source controls continue normally',
+      );
+      equal(
+        world.view('a').windStrength,
+        0.0,
+        'Generic input still cannot select a field',
+      );
+      equal(
+        world.view('b').windStrength,
+        0.0,
+        'Generic input still cannot rearm a field',
+      );
+      rejects(
+        () => desktop.invoke({'type': 'selectWind', 'id': 'legacy'}),
+        'Non-wind target rejected',
+      );
+      rejects(
+        () => desktop.invoke({
+          'type': 'input',
+          'source': 'tiltY',
+          'targetId': 'b',
+          'enabled': true,
+          'value': 300,
+        }),
+        'Mismatched wind source rejected',
+      );
+    },
+  );
+
+  test(
+    'v2 wind exit/reentry, pause and death all require a fresh operation',
+    () {
+      final room = Room();
+      addFieldWind(room, 'wind');
+      final desktop = room.desktop;
+      windInput(desktop, 'wind', 300);
+      for (
+        var tick = 0;
+        tick < 200 &&
+            (desktop.snapshot()['eligibleWindIds'] as List).contains('wind');
+        tick++
+      ) {
+        advance(desktop, 1, {'horizontal': 1});
+      }
+      equal(
+        desktop.snapshot()['eligibleWindIds'],
+        [],
+        'Movement leaves the field',
+      );
+      equal(
+        desktop.simulation.mechanisms!.view('wind').windStrength,
+        0.0,
+        'Exit clears force immediately',
+      );
+      for (
+        var tick = 0;
+        tick < 120 &&
+            !(desktop.snapshot()['eligibleWindIds'] as List).contains('wind');
+        tick++
+      ) {
+        advance(desktop, 1, {'horizontal': -1});
+      }
+      equal(
+        desktop.snapshot()['controlledWindId'],
+        'wind',
+        'Reentry selects an eligible owner',
+      );
+      windInput(desktop, 'wind', 500, fresh: false);
+      advance(desktop, 1);
+      equal(
+        desktop.simulation.mechanisms!.view('wind').windStrength,
+        0.0,
+        'Held refresh cannot rearm after reentry',
+      );
+      windInput(desktop, 'wind', 500);
+      advance(desktop, 1);
+      equal(
+        desktop.simulation.mechanisms!.view('wind').windStrength,
+        .5,
+        'Fresh user action rearms it',
+      );
+      desktop.invoke({'type': 'pause', 'paused': true});
+      equal(
+        desktop.simulation.mechanisms!.view('wind').windStrength,
+        0.0,
+        'Pause clears force before another tick',
+      );
+      desktop.invoke({'type': 'pause', 'paused': false});
+      windInput(desktop, 'wind', 600, fresh: false);
+      advance(desktop, 1);
+      equal(
+        desktop.simulation.mechanisms!.view('wind').windStrength,
+        0.0,
+        'Resume discards prior held input',
+      );
+      windInput(desktop, 'wind', 600);
+      advance(desktop, 1);
+      check(
+        desktop.simulation.defeatByActor(),
+        'The shared death path is entered',
+      );
+      advance(desktop, 80);
+      equal(
+        desktop.simulation.mechanisms!.view('wind').windStrength,
+        0.0,
+        'Respawn is neutral',
+      );
+      equal(desktop.simulation.deaths, 1, 'The real death counter advances');
+      windInput(desktop, 'wind', 600, fresh: false);
+      advance(desktop, 1);
+      equal(
+        desktop.simulation.mechanisms!.view('wind').windStrength,
+        0.0,
+        'Late held refresh after death cannot restart wind',
+      );
+    },
+  );
+
+  test(
+    'v2 wind diagnostic station remains grounded and grants no stale grace',
+    () {
+      final room = Room();
+      addFieldWind(room, 'wind');
+      final desktop = room.desktop;
+      rejects(
+        () => desktop.invoke({'type': 'station', 'id': 'wind'}),
+        'Airborne station preview is unsafe',
+      );
+      advance(desktop, 1);
+      desktop.invoke({'type': 'station', 'id': 'wind'});
+      desktop.invoke({'type': 'input', 'source': 'tiltX', 'value': 800});
+      advance(desktop, 2);
+      check(
+        (desktop.snapshot()['station'] as Map)['canConfirm'] == true,
+        'Grounded preview accepts field input',
+      );
+      desktop.invoke({'type': 'confirm'});
+      equal(
+        desktop.simulation.mechanisms!.view('wind').windStrength,
+        0.0,
+        'Confirm cannot retain live v2 force',
+      );
+      advance(desktop, 2);
+      equal(
+        desktop.simulation.mechanisms!.view('wind').windStrength,
+        0.0,
+        'No station grace leaks into gameplay',
+      );
+    },
+  );
+
+  for (final kind in [
+    ComponentKind.railPlatform,
+    ComponentKind.pressureLift,
+    ComponentKind.ferryPlatform,
+    ComponentKind.tiltElevator,
+  ]) {
+    test(
+      '${kind.name} v2 requires a fresh action and keeps control through a jump',
+      () {
+        final room = Room();
+        final start = (room.data['entities'] as List).first as Map;
+        start['y'] = 15;
+        final authored = room.add(kind, 'moving', 2, 16)
+          ..['definitionVersion'] = 2
+          ..['activation'] = null;
+        final source = room.level.channels.single.source.name;
+        final desktop = room.desktop;
+        advance(desktop, 30);
+        equal(
+          desktop.snapshot()['riddenMovingId'],
+          'moving',
+          'Every supported moving platform exposes the same ownership priority',
+        );
+        check(
+          (desktop.snapshot()['eligibleMovingIds'] as List).contains('moving'),
+          'Board is in the moving area',
+        );
+        check(
+          (desktop.snapshot()['needsFreshInputIds'] as List).contains('moving'),
+          'First entry cannot reuse held input',
+        );
+        final x = desktop.simulation.mechanisms!.view('moving').x;
+        final y = desktop.simulation.mechanisms!.view('moving').y;
+        desktop.invoke({
+          'type': 'advance',
+          'steps': 8,
+          'inputs': [
+            {'source': source, 'value': 1000},
+          ],
+        });
+        equal(
+          [
+            desktop.simulation.mechanisms!.view('moving').x,
+            desktop.simulation.mechanisms!.view('moving').y,
+          ],
+          [x, y],
+          'Autosampling never rearms a platform',
+        );
+        desktop.invoke({
+          'type': 'input',
+          'source': source,
+          'value': 0,
+          'enabled': true,
+        });
+        advance(desktop, 30);
+        desktop.invoke({
+          'type': 'input',
+          'source': source,
+          'value': 1000,
+          'enabled': true,
+        });
+        desktop.invoke({
+          'type': 'step',
+          'movement': {'jumpPressed': true, 'jumpHeld': true},
+        });
+        advance(desktop, 12, {'jumpHeld': true});
+        final view = desktop.simulation.mechanisms!.view('moving');
+        check(
+          view.x != x || view.y != y,
+          'Fresh live control moves ${authored['kind']}',
+        );
+        check(
+          (desktop.snapshot()['eligibleMovingIds'] as List).contains('moving'),
+          'Jump stays in the moving area',
+        );
+        check(
+          !(desktop.snapshot()['needsFreshInputIds'] as List).contains(
+            'moving',
+          ),
+          'Jump must retain the accepted operation',
+        );
+        if (kind == ComponentKind.ferryPlatform ||
+            kind == ComponentKind.tiltElevator) {
+          equal(
+            (desktop.snapshot()['controlledTransport'] as Map)['id'],
+            'moving',
+            'Airborne control keeps the vehicle',
+          );
+          equal(
+            desktop.snapshot()['riddenTransport'],
+            null,
+            'Physical riding remains independent of control',
+          );
+          desktop.invoke({'type': 'transport', 'id': 'moving', 'value': null});
+          check(
+            (desktop.snapshot()['needsFreshInputIds'] as List).contains(
+              'moving',
+            ),
+            'Object cancellation requires rearming',
+          );
+          check(
+            (desktop.snapshot()['inputs'] as List).single['enabled'] == true,
+            'Object cancellation does not stop its shared channel',
+          );
+        }
+        desktop.invoke({'type': 'pause', 'paused': true});
+        desktop.invoke({'type': 'pause', 'paused': false});
+        check(
+          (desktop.snapshot()['needsFreshInputIds'] as List).contains('moving'),
+          'Resume requires a new operation',
+        );
+        check(
+          (desktop.snapshot()['inputs'] as List).every(
+            (input) => input['enabled'] == false,
+          ),
+          'Pause clears held channels',
+        );
+      },
+    );
+  }
+
+  test('leaving and returning to A does not disable same-source B or fixed C', () {
+    final room = Room();
+    ((room.data['entities'] as List).first as Map)['y'] = 12;
+    room.add(ComponentKind.railPlatform, 'a', 2, 13)
+      ..['definitionVersion'] = 2
+      ..['activation'] = null
+      ..['width'] = 2;
+    room.add(ComponentKind.railPlatform, 'b', 1, 16)
+      ..['definitionVersion'] = 2
+      ..['activation'] = null
+      ..['width'] = 8;
+    room.add(ComponentKind.foldingBridge, 'c', 20, 8);
+    final desktop = room.desktop;
+    advance(desktop, 2);
+    check(
+      {'a', 'b'}.every(
+        (id) => (desktop.snapshot()['eligibleMovingIds'] as List).contains(id),
+      ),
+      'Both moving areas cover the initial body',
+    );
+    desktop.invoke({
+      'type': 'input',
+      'source': 'tiltX',
+      'value': 100,
+      'enabled': true,
+    });
+    for (
+      var i = 0;
+      i < 200 &&
+          (desktop.snapshot()['eligibleMovingIds'] as List).contains('a');
+      i++
+    ) {
+      desktop.invoke({
+        'type': 'step',
+        'movement': {'horizontal': 1},
+      });
+    }
+    check(
+      !(desktop.snapshot()['eligibleMovingIds'] as List).contains('a'),
+      'Traveller leaves A',
+    );
+    check(
+      (desktop.snapshot()['eligibleMovingIds'] as List).contains('b'),
+      'Traveller remains in B',
+    );
+    final b = desktop.simulation.mechanisms!.view('b').x;
+    advance(desktop, 3);
+    check(
+      desktop.simulation.mechanisms!.view('b').x > b,
+      'B continues after A leaves',
+    );
+    equal(
+      desktop.simulation.mechanisms!.view('c').inputValue,
+      100,
+      'Fixed C keeps the same source',
+    );
+    for (var i = 0; i < 120 && !desktop.simulation.player.grounded; i++) {
+      advance(desktop, 1);
+    }
+    check(desktop.simulation.player.grounded, 'Lands before jumping back');
+    for (
+      var i = 0;
+      i < 180 &&
+          desktop.simulation.player.x >
+              desktop.simulation.mechanisms!.view('a').x + 85;
+      i++
+    ) {
+      desktop.invoke({
+        'type': 'step',
+        'movement': {'horizontal': -1},
+      });
+    }
+    desktop.invoke({
+      'type': 'step',
+      'movement': {'horizontal': -1, 'jumpPressed': true, 'jumpHeld': true},
+    });
+    for (
+      var i = 0;
+      i < 90 &&
+          !(desktop.snapshot()['eligibleMovingIds'] as List).contains('a');
+      i++
+    ) {
+      desktop.invoke({
+        'type': 'step',
+        'movement': {'horizontal': -1, 'jumpHeld': true},
+      });
+    }
+    check(
+      (desktop.snapshot()['eligibleMovingIds'] as List).contains('a'),
+      'Traveller reenters A: ${desktop.snapshot()['player']} a=${desktop.simulation.mechanisms!.view('a').x} b=${desktop.simulation.mechanisms!.view('b').x}',
+    );
+    check(
+      (desktop.snapshot()['needsFreshInputIds'] as List).contains('a'),
+      'Old hold stays excluded after reentry',
+    );
+    desktop.invoke({
+      'type': 'input',
+      'source': 'tiltX',
+      'value': 100,
+      'enabled': true,
+      'fresh': false,
+    });
+    check(
+      (desktop.snapshot()['needsFreshInputIds'] as List).contains('a'),
+      'Repeated key events do not rearm A',
+    );
+    desktop.invoke({
+      'type': 'input',
+      'source': 'tiltX',
+      'value': 100,
+      'enabled': true,
+    });
+    check(
+      !(desktop.snapshot()['needsFreshInputIds'] as List).contains('a'),
+      'A genuine operation rearms the eligible object',
+    );
+  });
+
   test('alpine climb input uses the production simulation and rejects nonfinite intents', () {
     final raw = File('apps/mobile/assets/levels/alpine-cliff.region.json')
         .readAsStringSync();

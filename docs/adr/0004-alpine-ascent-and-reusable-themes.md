@@ -82,3 +82,47 @@ The same material is available in horizontal Web maps. Rock fill, natural
 inclines, cliff protrusions, crumbling rock and the previously requested rock
 prism bridge retain their distinct appearance. Official rockfall outlets join
 the regional painted mountains; this staging still belongs only to 5-2.
+
+## 2026-10-03 ordinary-map editor amendment
+
+The user explicitly approved the Cave/Alpine/Round Door editor plan, superseding
+the earlier horizontal-only palette restriction. Ordinary Alpine maps expose
+the 14 reviewed entity kinds, including climbing walls, pitons and Alpine
+hazards. Scenes share the same authoring union. Paper Theatre and official
+camp/summit controllers retain their scope; 5-3 scenic authoring remains deferred.
+
+New Alpine sheets use width 32, default height 64 and editable height 12–512,
+within the current 16,384-cell / 512 KiB document limits. A separate optional
+`alpineBackground: "mountain-modules-v1"` opts into ordinary decorative far
+scenery. Legacy maps keep their dimensions and look until explicit adoption;
+conversion previews retained entities/cropped paint and blocks structural loss.
+One successful conversion is one undo transaction.
+
+The new art consists of top/bottom four-row caps, two alternating eight-row
+middles and a one-row connector for each of rain/snow/storm/cliff. Layout is
+anchored at the bottom; remainders use connector rows rather than stretching.
+Visible roles and neighbours load on demand, reusing decoded modules with a
+24 MiB background budget including in-flight decodes. V1 artwork, crop/export
+rules and placement are frozen; later visual changes use a new identifier.
+Official full mountains and stage documents stay separate and unchanged.
+
+Explicit Cave scene IDs also supersede headlamp inference for new documents.
+Scene selection and module layout are shared by editor, desktop and ordinary
+Mobile maps. Reviewed pack-specific runtime manifests gate QR/PIN, submission,
+approval and public play; camera retirement and old Paper capabilities remain.
+Parsing/rendering/client verification precede enabling these profiles in the
+deployed API. Local protocol fixtures and physical-device acceptance are separate
+evidence. The user later selected `wanderfold.app`; its existing Render candidate
+responds, but the new theme implementation has not been released to it.
+The user clarified that another team member owns the unpushed phone QR/network
+connection work. This branch retains the existing transport; integrate and
+regress the member's changes before hosted phone acceptance.
+
+Verification exposed one exception to the plan's no-migration assumption:
+`playtest_snapshot_versions` is an existing database CHECK limited to Paper and
+historical Pixel. A reviewed constraint-only migration adds the three ordinary
+packs, without tables, columns or snapshot rewrites. The user approved this
+scope adjustment on 3 October 2026. The migration is applied to the dedicated
+test database and all 98 API integration tests pass, including the three theme
+chains. The same migration is then applied to the local app database. Production
+application and real-phone acceptance remain pending.

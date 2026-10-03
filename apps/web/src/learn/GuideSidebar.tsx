@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { GuideContent } from './GuideContent'
+import { Brand } from '../ui/Brand'
 import { GUIDE_CATEGORIES, findTopic, searchTopics, topicHref } from './topics'
 import type { GuideCategory } from './topics'
 import './learn.css'
@@ -36,7 +37,7 @@ export function GuideSidebar({ topicId, onTopic, onClose }: { topicId: string; o
     // to help, while Escape is captured above before reaching either surface.
     if (event.key !== 'Tab') event.stopPropagation()
   }}>
-    <header><strong>Swaybound · Learn</strong><button type="button" className="guide-close" onClick={onClose} aria-label="Close guide">×</button></header>
+    <header><Brand compact /><strong>Learn</strong><button type="button" className="guide-close" onClick={onClose} aria-label="Close guide">×</button></header>
     <div className="guide-sidebar-scroll"><label className="guide-search"><span>Search guides</span><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Jump, checkpoint, prism…" /></label>
       <label className="guide-category"><span>Guide category</span><select value={category ?? ''} onChange={event => setCategory(event.target.value ? event.target.value as GuideCategory : undefined)}><option value="">All guides</option>{GUIDE_CATEGORIES.map(item => <option key={item}>{item}</option>)}</select></label>
       <nav aria-label="Guide chapters" className="guide-chapters">{matches.map(item => <button key={item.id} type="button" aria-current={topic.id === item.id ? 'page' : undefined} onClick={() => onTopic(item.id)}>{item.title}</button>)}</nav>{!matches.length && <p role="status">No chapters match. Try another word or category.</p>}

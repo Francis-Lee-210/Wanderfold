@@ -81,7 +81,8 @@ function output(url,bytes){const data=Buffer.isBuffer(bytes)?bytes:Buffer.from(b
 output(new URL('manifest.json',pack),JSON.stringify(manifest,null,2)+'\n');
 for(const target of ['apps/mobile/assets/art/round-door/','apps/web/public/art/round-door/']){
   const dir=new URL(target,root);if(!check)mkdirSync(dir,{recursive:true});
-  const web=target.startsWith('apps/web'),shared=new Set(['hero-cloak-v1','hero-motion-v2','terrain-props-v1','volcanic-props-v2','basalt-crumble-v2','flame-frames-v1','mordor-distance-v1']);
+  const web=target.startsWith('apps/web'),shared=new Set(['hero-cloak-v1','hero-motion-v2','terrain-props-v1','volcanic-props-v2','basalt-crumble-v2','flame-frames-v1','mordor-distance-v1',
+    'hero-bare-v1','meadow-village-day-v2','village-props-v2','rescue-gate-v1','volcanic-spikes-v1','orchard-fittings-v1']);
   const chosen=Object.fromEntries(Object.entries(files).filter(([id])=>!web||shared.has(id)));
   // Remove only previously exported pack files, never unrelated workspace files.
   const priorPath=new URL('manifest.json',dir);
