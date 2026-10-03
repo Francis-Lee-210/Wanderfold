@@ -1,0 +1,47 @@
+[
+  {
+    "id": "cg01-page01",
+    "path": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-abe2281f-0418-438b-91c9-07fe0636adb0.png",
+    "master": "art/story-cg/production/masters/cg01/cg01-page01-v1.png"
+  },
+  {
+    "id": "cg01-page02",
+    "path": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-a9100e86-6348-4c6b-88dc-52dc515eb4fd.png",
+    "master": "art/story-cg/production/masters/cg01/cg01-page02-v1.png"
+  },
+  {
+    "id": "cg01-lecture",
+    "path": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-34c93019-b773-4857-bf2e-ab8675bfe370.png",
+    "master": "art/story-cg/production/masters/cg01/cg01-lecture-v1.png"
+  },
+  {
+    "id": "cg02-page01",
+    "path": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-9b582441-b073-4445-9107-bdc1b3ae3fd9.png",
+    "master": "art/story-cg/production/masters/cg02/cg02-page01-v1.png"
+  },
+  {
+    "id": "cg02-page02",
+    "path": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-9b384766-6c91-425f-bdeb-8062ac6b96fa.png",
+    "master": "art/story-cg/production/masters/cg02/cg02-page02-v1.png"
+  },
+  {
+    "id": "cg03-page01",
+    "path": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-ec271f64-0fe6-46b6-85fb-2be0a8aaad97.png",
+    "master": "art/story-cg/production/masters/cg03/cg03-page01-v1.png"
+  },
+  {
+    "id": "cg04-page01",
+    "path": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-85531bba-c02d-4938-9d74-920ef99927db.png",
+    "master": "art/story-cg/production/masters/cg04/cg04-page01-v1.png"
+  },
+  {
+    "id": "cg05-page01",
+    "path": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-3b9ba2fd-9521-44d8-9dec-a280c8158a8a.png",
+    "master": "art/story-cg/production/masters/cg05/cg05-page01-v1.png"
+  },
+  {
+    "id": "cg06-page01",
+    "path": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-affefeb3-1e16-49d5-a4eb-5c15a44c0097.png",
+    "master": "art/story-cg/production/masters/cg06/cg06-page01-v1.png"
+  }
+]
