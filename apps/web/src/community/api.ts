@@ -9,12 +9,34 @@ export interface PublicDetail extends PublicPublication { document: LevelDocumen
 export interface ReviewItem { publication: ManagedPublication; submission: Submission; canReview: boolean }
 export interface OwnPublication extends ManagedPublication { latestSubmission: Submission | null }
 export interface BlockedPublication extends OwnPublication { canModerate: boolean }
+export interface ForumPost { id: string; title: string; body: string; author: string; mine: boolean; linkedMap: { id: string; versionNumber: number; title: string } | null; revision: number; replyCount: number; createdAt: string; updatedAt: string; deleted: boolean }
+export interface ForumComment { id: string; floorNumber: number; body: string; deleted: boolean; hidden: boolean; author: string; mine: boolean; replyTo: { id: string; floorNumber: number; author: string; visible: boolean; excerpt: string | null } | null; revision: number; createdAt: string; updatedAt: string }
+export interface MapFeedback { publicationId: string; currentVersionId: string; voteCount: number; voted: boolean; reviewCount: number; averageRating: number | null; canVote: boolean; canReview: boolean }
+export interface PlayerReview { id: string; rating: number; body: string; author: string; createdAt: string; updatedAt: string; revision: number; mine: boolean }
+export interface CommunityRanking { sort: 'votes' | 'rating'; formula: 'rating-v1' | null; minimumReviews: number; priorMean: number | null; priorReviews: number | null; items: Array<{ id: string; versionNumber: number; versionId: string; title: string; author: string; votes: number; reviewCount: number; averageRating: number | null; rankingScore: number; createdAt: string }>; nextCursor: string | null }
 const invalid = (): never => { throw new Error('The server returned inconsistent community data. Refresh before continuing.') }
 const object = (value: unknown, fields: readonly string[]) => { try { return playtestObject(value, fields) } catch { return invalid() } }
 const integer = (value: unknown, minimum = 1, maximum = 2147483646) => typeof value === 'number' && Number.isInteger(value) && value >= minimum && value <= maximum ? value : invalid()
 const text = (value: unknown, maximum: number, minimum = 0) => typeof value === 'string' && value.length <= maximum && value.trim().length >= minimum ? value : invalid()
 const enumValue = <T extends string>(value: unknown, choices: readonly T[]): T => typeof value === 'string' && choices.includes(value as T) ? value as T : invalid()
 const optionalDate = (value: unknown) => value === null ? null : playtestDate(value)
+const readForumPost = (value: unknown): ForumPost => {
+  const row = object(value, ['id', 'title', 'body', 'author', 'mine', 'linkedMap', 'revision', 'replyCount', 'createdAt', 'updatedAt', 'deleted'])
+  const linkedMap = row.linkedMap === null ? null : object(row.linkedMap, ['id', 'versionNumber', 'title'])
+  if (typeof row.mine !== 'boolean' || typeof row.deleted !== 'boolean') return invalid()
+  return { id: playtestId(row.id), title: text(row.title, 120), body: text(row.body, 10000), author: text(row.author, 60, 1), mine: row.mine, linkedMap: linkedMap ? { id: playtestId(linkedMap.id), versionNumber: integer(linkedMap.versionNumber, 1, 200), title: text(linkedMap.title, 80) } : null, revision: integer(row.revision), replyCount: integer(row.replyCount, 0), createdAt: playtestDate(row.createdAt), updatedAt: playtestDate(row.updatedAt), deleted: row.deleted }
+}
+const readForumComment = (value: unknown): ForumComment => {
+  const row = object(value, ['id', 'floorNumber', 'body', 'deleted', 'hidden', 'author', 'mine', 'replyTo', 'revision', 'createdAt', 'updatedAt'])
+  const reply = row.replyTo === null ? null : object(row.replyTo, ['id', 'floorNumber', 'author', 'visible', 'excerpt'])
+  if (typeof row.deleted !== 'boolean' || typeof row.hidden !== 'boolean' || typeof row.mine !== 'boolean') return invalid()
+  return { id: playtestId(row.id), floorNumber: integer(row.floorNumber), body: text(row.body, 3000), deleted: row.deleted, hidden: row.hidden, author: text(row.author, 60, 1), mine: row.mine as boolean, replyTo: reply ? { id: playtestId(reply.id), floorNumber: integer(reply.floorNumber), author: text(reply.author, 60, 1), visible: typeof reply.visible === 'boolean' ? reply.visible : invalid(), excerpt: reply.excerpt === null ? null : text(reply.excerpt, 180) } : null, revision: integer(row.revision), createdAt: playtestDate(row.createdAt), updatedAt: playtestDate(row.updatedAt) }
+}
+function readFeedback(value: unknown): MapFeedback {
+  const row = object(value, ['publicationId', 'currentVersionId', 'voteCount', 'voted', 'reviewCount', 'averageRating', 'canVote', 'canReview'])
+  if (![row.voted, row.canVote, row.canReview].every(item => typeof item === 'boolean') || !(row.averageRating === null || (typeof row.averageRating === 'number' && row.averageRating >= 1 && row.averageRating <= 5))) return invalid()
+  return { publicationId: playtestId(row.publicationId), currentVersionId: playtestId(row.currentVersionId), voteCount: integer(row.voteCount, 0), voted: row.voted as boolean, reviewCount: integer(row.reviewCount, 0), averageRating: row.averageRating as number | null, canVote: row.canVote as boolean, canReview: row.canReview as boolean }
+}
 const sources = (value: unknown): ChannelSource[] => Array.isArray(value) && value.length <= Object.keys(CHANNELS).length && new Set(value).size === value.length ? value.map(item => enumValue(item, Object.keys(CHANNELS) as ChannelSource[])) : invalid()
 export function readAuthor(value: unknown): PublicAuthor {
   const row = object(value, ['id', 'displayName', 'bio'])
@@ -183,5 +205,94 @@ export class CommunityApi {
   async resolveReport(id: string, status: 'dismissed' | 'action_taken', reason: string) {
     const result = report(object(await this.api.request(`/api/v1/moderation/reports/${playtestId(id)}/resolution`, { status, reason }), ['report']).report)
     return result.id === id && result.status === status && result.resolution === reason.trim() ? result : invalid()
+  }
+
+  async forumPosts(cursor?: string | null) {
+    return page(await this.api.request(`/api/v1/community/forum/posts${cursorQuery(cursor)}`), readForumPost)
+  }
+  async forumPost(id: string, privateView = false) {
+    return readForumPost(object(await this.api.request(`/api/v1/community/forum/posts/${playtestId(id)}${privateView ? '/mine' : ''}`), ['post']).post)
+  }
+  async createForumPost(input: { requestId: string; title: string; body: string; linkedPublicationId: string | null; linkedVersionId: string | null }) {
+    const result = object(await this.api.request('/api/v1/community/forum/posts', input), ['created', 'post'])
+    return { created: typeof result.created === 'boolean' ? result.created : invalid(), post: readForumPost(result.post) }
+  }
+  async editForumPost(id: string, expectedRevision: number, title: string, body: string) {
+    return readForumPost(object(await this.api.request(`/api/v1/community/forum/posts/${playtestId(id)}`, { expectedRevision, title, body }, 'PATCH'), ['post']).post)
+  }
+  async deleteForumPost(id: string, expectedRevision: number) {
+    return readForumPost(object(await this.api.request(`/api/v1/community/forum/posts/${playtestId(id)}`, { expectedRevision }, 'DELETE'), ['post']).post)
+  }
+  async forumComments(postId: string, options: { afterFloor?: number; aroundFloor?: number; privateView?: boolean } = {}) {
+    const query = new URLSearchParams()
+    if (options.afterFloor !== undefined) query.set('afterFloor', String(integer(options.afterFloor, 0)))
+    if (options.aroundFloor !== undefined) query.set('aroundFloor', String(integer(options.aroundFloor)))
+    const suffix = options.privateView ? '/mine' : ''
+    const result = object(await this.api.request(`/api/v1/community/forum/posts/${playtestId(postId)}/comments${suffix}${query.size ? `?${query}` : ''}`), ['items', 'nextCursor'])
+    if (!Array.isArray(result.items) || !(result.nextCursor === null || (typeof result.nextCursor === 'string' && /^\d+$/.test(result.nextCursor)))) return invalid()
+    return { items: result.items.map(readForumComment), nextCursor: result.nextCursor as string | null }
+  }
+  async createForumComment(postId: string, input: { requestId: string; body: string; replyToCommentId: string | null }) {
+    const result = object(await this.api.request(`/api/v1/community/forum/posts/${playtestId(postId)}/comments`, input), ['created', 'comment'])
+    return { created: typeof result.created === 'boolean' ? result.created : invalid(), comment: readForumComment(result.comment) }
+  }
+  async editForumComment(id: string, expectedRevision: number, body: string) {
+    return readForumComment(object(await this.api.request(`/api/v1/community/forum/comments/${playtestId(id)}`, { expectedRevision, body }, 'PATCH'), ['comment']).comment)
+  }
+  async deleteForumComment(id: string, expectedRevision: number) {
+    return readForumComment(object(await this.api.request(`/api/v1/community/forum/comments/${playtestId(id)}`, { expectedRevision }, 'DELETE'), ['comment']).comment)
+  }
+  async mapFeedback(id: string, mine = false) {
+    return readFeedback(await this.api.request(`${stagePath(id)}/${mine ? 'my-feedback' : 'feedback'}`))
+  }
+  async voteForMap(id: string, voted: boolean) {
+    return readFeedback(await this.api.request(`${stagePath(id)}/vote`, { voted }, 'PUT'))
+  }
+  async playerReviews(id: string, versionNumber: number, mine = false, cursor?: string | null) {
+    const path = `${stagePath(id)}/versions/${integer(versionNumber, 1, 200)}/${mine ? 'my-review' : 'player-reviews'}`
+    const result = object(await this.api.request(`${path}${cursor ? `?cursor=${playtestId(cursor)}` : ''}`), ['publicationId', 'version', 'current', 'averageRating', 'reviewCount', 'items', 'nextCursor', ...(mine ? ['canReview', 'myReview'] : [])])
+    if (!Array.isArray(result.items) || !(result.nextCursor === null || typeof result.nextCursor === 'string') || typeof result.current !== 'boolean') return invalid()
+    const items: PlayerReview[] = result.items.map(value => {
+      const row = object(value, ['id', 'rating', 'body', 'author', 'createdAt', 'updatedAt', 'revision', 'mine'])
+      if (typeof row.mine !== 'boolean') return invalid()
+      return { id: playtestId(row.id), rating: integer(row.rating, 1, 5), body: text(row.body, 2000, 1), author: text(row.author, 60, 1), createdAt: playtestDate(row.createdAt), updatedAt: playtestDate(row.updatedAt), revision: integer(row.revision), mine: row.mine }
+    })
+    const avg = result.averageRating
+    const base = { publicationId: playtestId(result.publicationId), version: integer(result.version, 1, 200), current: result.current, averageRating: avg === null ? null : typeof avg === 'number' && avg >= 1 && avg <= 5 ? avg : invalid(), reviewCount: integer(result.reviewCount, 0), items, nextCursor: result.nextCursor as string | null }
+    if (!mine) return base
+    const own = result.myReview === null ? null : object(result.myReview, ['id', 'rating', 'body', 'revision', 'deleted', 'hidden'])
+    if (own && (typeof own.deleted !== 'boolean' || typeof own.hidden !== 'boolean')) return invalid()
+    return { ...base, canReview: typeof result.canReview === 'boolean' ? result.canReview : invalid(), myReview: own ? { id: playtestId(own.id), rating: integer(own.rating, 1, 5), body: text(own.body, 2000, 1), revision: integer(own.revision), deleted: own.deleted as boolean, hidden: own.hidden as boolean } : null }
+  }
+  async savePlayerReview(id: string, versionNumber: number, expectedRevision: number, rating: number, body: string) {
+    return object(await this.api.request(`${stagePath(id)}/versions/${integer(versionNumber, 1, 200)}/my-review`, { expectedRevision, rating, body }, 'PUT'), ['publicationId', 'version', 'averageRating', 'reviewCount', 'myReview'])
+  }
+  async deletePlayerReview(id: string, versionNumber: number, expectedRevision: number) {
+    return object(await this.api.request(`${stagePath(id)}/versions/${integer(versionNumber, 1, 200)}/my-review`, { expectedRevision }, 'DELETE'), ['publicationId', 'version', 'averageRating', 'reviewCount', 'myReview'])
+  }
+  async rankings(sort: 'votes' | 'rating', cursor?: string | null): Promise<CommunityRanking> {
+    const query = new URLSearchParams({ sort }); if (cursor) query.set('cursor', cursor)
+    const row = object(await this.api.request(`/api/v1/community/rankings?${query}`), ['sort', 'formula', 'minimumReviews', 'priorMean', 'priorReviews', 'items', 'nextCursor'])
+    if (row.sort !== sort || !Array.isArray(row.items)) return invalid()
+    const items = row.items.map(value => {
+      const item = object(value, ['id', 'versionNumber', 'versionId', 'title', 'author', 'votes', 'reviewCount', 'averageRating', 'rankingScore', 'createdAt'])
+      return { id: playtestId(item.id), versionNumber: integer(item.versionNumber, 1, 200), versionId: playtestId(item.versionId), title: text(item.title, 80), author: text(item.author, 60, 1), votes: integer(item.votes, 0), reviewCount: integer(item.reviewCount, 0), averageRating: item.averageRating === null ? null : typeof item.averageRating === 'number' ? item.averageRating : invalid(), rankingScore: typeof item.rankingScore === 'number' ? item.rankingScore : invalid(), createdAt: playtestDate(item.createdAt) }
+    })
+    if (!(row.nextCursor === null || (typeof row.nextCursor === 'string' && /^[0-9a-f-]{36}:(20|40|60|80|100|120|140|160|180)$/i.test(row.nextCursor)))) return invalid()
+    return { sort, formula: row.formula === null ? null : 'rating-v1', minimumReviews: integer(row.minimumReviews, 0), priorMean: row.priorMean === null ? null : Number(row.priorMean), priorReviews: row.priorReviews === null ? null : integer(row.priorReviews, 0), items, nextCursor: row.nextCursor as string | null }
+  }
+  async reportForumContent(type: 'post' | 'comment' | 'review', id: string, reason: string, details: string) {
+    return object(await this.api.request(`/api/v1/community/content/${type}/${playtestId(id)}/reports`, { reason, details }), ['created', 'report'])
+  }
+  async contentReports(cursor?: string | null) {
+    const result = object(await this.api.request(`/api/v1/moderation/community-reports${cursorQuery(cursor)}`), ['items', 'nextCursor'])
+    if (!Array.isArray(result.items)) return invalid()
+    return { items: result.items as Array<{ id: string; type: 'post' | 'comment' | 'review'; targetId: string; reporter: string; reason: string; details: string; createdAt: string; target: unknown }>, nextCursor: result.nextCursor === null ? null : playtestId(result.nextCursor) }
+  }
+  async resolveContentReport(id: string, status: 'dismissed' | 'action_taken', resolution: string) {
+    return this.api.request(`/api/v1/moderation/community-reports/${playtestId(id)}/resolution`, { status, resolution })
+  }
+  async moderateForumContent(type: 'post' | 'comment' | 'review', id: string, hidden: boolean, reason: string) {
+    return this.api.request(`/api/v1/moderation/community-content/${type}/${playtestId(id)}/visibility`, { hidden, reason }, 'PATCH')
   }
 }
