@@ -8,6 +8,7 @@ function runs() {
     measurementVersion: 2,
     measurementHarnessSha256: 'a'.repeat(64),
     sourceRevision: (index < 2 ? 'b' : 'c').repeat(40),
+    dependencyLockSha256: (index < 2 ? 'd' : 'e').repeat(64),
     environment: { browser: 'test fixture', cpu: 'fixture' },
     records: ['representative', 'maximum'].flatMap(fixture => [1, 2, 3].map(sample => ({
       sample, fixture, dimensions: { width: 32, height: 18 }, objects: 3, bytes: 13711,
@@ -50,4 +51,15 @@ test('refuses mixed source revisions and fixture sizes', () => {
   assert.throws(() => performanceSummary(data), /Baseline repeats/)
   const changed = runs(); changed[3].records[0].bytes++
   assert.throws(() => performanceSummary(changed), /changed bytes/)
+})
+
+test('records separate dependency locks and refuses drift within a repeated revision', () => {
+  const data = runs()
+  const summary = performanceSummary(data)
+  assert.ok(summary.includes('d'.repeat(64)) && summary.includes('e'.repeat(64)))
+  assert.match(summary, /whole-revision comparison/)
+  data[1].dependencyLockSha256 = 'f'.repeat(64)
+  assert.throws(() => performanceSummary(data), /Baseline repeats must use the same locked dependencies/)
+  const missing = runs(); delete missing[0].dependencyLockSha256
+  assert.throws(() => performanceSummary(missing), /locked dependencies/)
 })

@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "source": "6bd719c",
+  "productionConfiguration": true,
+  "migrations": 9,
+  "tls": true,
+  "restartPersistence": true,
+  "applicationExternalNetworkDisabled": true,
+  "realEmail": false,
+  "physicalPhone": false
+}

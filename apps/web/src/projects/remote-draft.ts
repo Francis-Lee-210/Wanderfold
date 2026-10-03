@@ -58,7 +58,7 @@ export class RemoteDraft {
       if (result.id !== this.id || result.revision !== ticket.expectedRevision! + 1 || result.archivedAt || canonicalJson(result.document) !== canonicalJson(ticket.document)) throw new Error('The server did not acknowledge the submitted map. Your current edits are still here.')
       this.tracker.acknowledge(ticket.sequence, result.revision); this.record = result; this.originalIsV1 = false
       this.draft.setBaseRevision(result.revision)
-      this.update({ kind: 'ready', revision: result.revision, text: `Saved to the local database · revision ${result.revision}` })
+      this.update({ kind: 'ready', revision: result.revision, text: `Saved to ${import.meta.env.PROD ? 'the database' : 'the local database'} · revision ${result.revision}` })
     } catch (error) {
       if (!this.active || generation !== this.generation) return
       this.tracker.fail(ticket.sequence)

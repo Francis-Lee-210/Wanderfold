@@ -152,6 +152,20 @@ registry. See [direct geometry and moving Shores](../../docs/SWAYBOUND_EDITOR_EN
 
 `VITE_API_ORIGIN` optionally selects another HTTP loopback API origin for isolated local verification; it rejects paths, credentials and remote hosts and defaults to `http://127.0.0.1:3000`. Set it before starting Vite.
 
+Production builds use relative, same-origin API URLs and reject a nonempty
+`VITE_API_ORIGIN`. Fastify serves the build, including a content-hashed shared
+Dart runtime. Hosted account pages retain all account actions and direct users
+to their email inbox instead of the local capture viewer. See
+[deployment configuration and acceptance](../../GUIDE.md). The local-only
+`node apps/web/scripts/deployment-browser-check.mjs` checks the actual production
+bundle with a dedicated test database; it does not prove public HTTPS or email delivery.
+
+The authorization, identity and project-navigation browser checks accept their
+suite-specific `*_EVIDENCE_DIRECTORY` first, then `EVIDENCE_DIR`, then their
+existing default directory. Use a fresh output directory to preserve historical
+evidence; the path does not need a trailing slash. See the
+[deployment/router integration checks](../../docs/evidence/2026-10-04-deployment-merge/README.md).
+
 Use `http://127.0.0.1:5173/` consistently; `localhost` is a different origin. Account drafts have separate owner/project recovery keys. Normal entry no longer opens an anonymous editor. Previous browser drafts remain under their original keys. Their recovery card is shown only in the signed-in collection, where an authenticated account can export the newest valid map (or both damaged raw copies) and must explicitly confirm import. Owner/content-scoped durable request IDs and Web Locks prevent duplicate imports after uncertain responses or simultaneous tabs. Import preserves both original copies. An acknowledged receipt opens the existing account stage on later visits. Recovery and database-save statuses are separate. Unavailable/full storage and cross-tab conflicts remain explicit; JSON export provides a portable copy. Database save does not imply a completed mobile playtest.
 
 The shared Paper Theatre pack supplies current authoring and runtime visuals. Its final dynamic/performance acceptance remains open. Runtime collision remains independent of these drawings.

@@ -6,6 +6,7 @@ import 'package:journalocracy_mobile/playtests/protocol.dart';
 import 'package:journalocracy_mobile/public_play/api.dart';
 import 'package:journalocracy_mobile/public_play/link_inbox.dart';
 import 'package:journalocracy_mobile/public_play/protocol.dart';
+import 'package:journalocracy_mobile/workshop_endpoint.dart';
 
 import 'support.dart';
 
@@ -37,22 +38,27 @@ void main() {
       }
     },
   );
-  test('only fixed local public links are retained; session tokens and remote origins are separate', () {
+  test('only configured public links are retained; session tokens and foreign origins are separate', () {
     final address = entry().stage.address;
+    final endpoint = WorkshopEndpoint.fromBuild();
     final inbox = PublicLinkInbox();
     addTearDown(inbox.dispose);
     for (final link in [
       address.webLink,
       address.appLink,
-      'http://127.0.0.1:3000${address.apiPath}',
+      '${endpoint.origin.origin}${address.apiPath}',
     ]) {
       expect(PublicAddress.parse(link).appLink, address.appLink);
     }
     for (final link in [
       '${address.webLink}?token=${'A' * 43}',
       '${address.appLink}#x',
-      address.webLink.replaceFirst('127.0.0.1', 'evil.test'),
-      address.webLink.replaceFirst('http:', 'https:'),
+      Uri.parse(address.webLink).replace(host: 'evil.test').toString(),
+      Uri.parse(address.webLink)
+          .replace(
+            scheme: endpoint.webOrigin.scheme == 'https' ? 'http' : 'https',
+          )
+          .toString(),
       address.appLink.replaceFirst('play/', 'play:3000/'),
       'swaybound://play/session?token=${'A' * 43}',
       address.webLink.replaceFirst('/versions/2', '/versions/201'),

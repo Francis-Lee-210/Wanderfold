@@ -1,0 +1,6 @@
+parser=Ruby/Psych 2.6
+render.autoDeployTrigger=off
+render.database.ipAllowList=[]
+release.workflow_dispatch_present=true
+release.other_triggers=[]
+docker_cli=absent

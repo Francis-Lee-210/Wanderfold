@@ -1,0 +1,14 @@
+
+> @journalocracy/web@0.0.0 pretest:responsive
+> npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/web@0.0.0 test:responsive
+> node scripts/responsive-browser-check.mjs
+
+Chromium: sign-in, registration, recovery, community and editor responsive checks passed at 360/390/768/899/900/1024/1280/1440px
+WebKit: sign-in, registration, recovery, community and editor responsive checks passed at 360/390/768/899/900/1024/1280/1440px

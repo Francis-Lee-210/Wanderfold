@@ -120,7 +120,19 @@ async function journey(browserType, name) {
       buffer: Buffer.from(JSON.stringify(document)),
     })
     await titleIs(document.title)
-    await page.getByText('Imported as an editable V2 document. Undo returns to the previous sheet.', { exact: true }).waitFor()
+    await page.getByRole('status').filter({ hasText: 'Imported as an editable V2 document.' }).waitFor()
+    await retainLegacyDocument(document)
+  }
+  async function retainLegacyDocument(document) {
+    // Keep these historical fixtures byte-exact. The current editor upgrades
+    // moving mechanisms as a separate undoable edit after import; undo only
+    // that edit before testing immutable Saved Versions of the original map.
+    if (document.entities.some(entity => entity.definitionVersion === 1 &&
+      ['railPlatform', 'pressureLift', 'ferryPlatform', 'tiltElevator'].includes(entity.kind))) {
+      const undoUpgrade = page.getByRole('button', { name: /Undo/ })
+      assert.equal(await undoUpgrade.getAttribute('title'), 'Update moving mechanisms')
+      await undoUpgrade.click()
+    }
   }
   async function exportMap() {
     if (!await page.getByRole('button', { name: 'Export JSON', exact: true }).isVisible()) {
@@ -257,6 +269,7 @@ async function journey(browserType, name) {
     await panel().waitFor({ state: 'hidden' })
     await titleIs(expectedDocument.title)
     assertDraft(await draft(id), expectedDocument, expectedRevision, id)
+    await retainLegacyDocument(expectedDocument)
     assert.deepEqual(await exportMap(), expectedDocument)
     return result.draft
   }
@@ -435,6 +448,7 @@ async function journey(browserType, name) {
     const card = page.locator('article.stage-card').filter({ has: page.getByRole('heading', { name: documentV2.title, exact: true }) })
     await card.getByRole('button', { name: /^Open stage/ }).click()
     await titleIs(documentV2.title)
+    await retainLegacyDocument(documentV2)
     const editedCopy = { ...documentV2, title: `${name} independent duplicate edited` }
     await titleInput().fill(editedCopy.title)
     await titleInput().press('Enter')

@@ -1,0 +1,22 @@
+{
+  "coreBaseline": "e3f6682",
+  "closedCapabilityFiles": {
+    "apps/mobile/lib/playtests/protocol.dart": {
+      "sha256": "b68be8740c01e561ea9dd66db66050c013b61cf1006d71bc42bc441e33cc8706",
+      "equalCore": true
+    },
+    "packages/contracts/src/runtime-support.ts": {
+      "sha256": "9cd55fc737508cdc623619e5f53e4c143b14ddfadead03f7ade3b92492cdc5ab",
+      "equalCore": true
+    },
+    "packages/contracts/src/alpine-background.ts": {
+      "sha256": "6c53c7f4f7c79677491c4ef1eb71358babbedd95969770a79050bf9026cf046d",
+      "equalCore": true
+    },
+    "apps/mobile/lib/levels/alpine_background.dart": {
+      "sha256": "b79ad4c1a2c6dc4ec7f1686e87d2eea3a676df55b36f4a8970ee64ae4acf9c8b",
+      "equalCore": true
+    }
+  },
+  "publicProtocolFixedParsingEqualCore": true
+}

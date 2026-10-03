@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "verifiedAt": "2026-10-03T12:56:14.582Z",
+  "sourceCommitAtStart": "f28626fd3cd78dc3749aad1007cf008981237e5f",
+  "sourceAndCompiledFileCount": 257,
+  "sourceAndCompiledFilesUnchanged": true,
+  "protectedHistoricalArtifactCount": 6,
+  "protectedHistoricalArtifactsUnchanged": true,
+  "protectedHistoricalArtifactSha256": {
+    "docs/evidence/2026-10-04-worktree-integration/http/author-playtest.json": "0952008350a65b48b911b26916a9db5d2931c24a0efd694655ed24125f83a056",
+    "docs/evidence/2026-10-04-worktree-integration/http/isolated-author-http-runner.mjs": "3536c37387352e05a8780d07ba2ce9174f79ac949f7e91afbf7460cd87528060",
+    "docs/evidence/2026-10-04-worktree-integration/http/public-play.json": "15f8e59f7db2e93369891b675e75e492906318f3894b1885cff8af232d1534ad",
+    "docs/evidence/2026-10-04-worktree-integration/http/publication.json": "4e66c1305370a42ca6ec2e419c97641ef57f61e7990f7505fd4e4c3ed75b04f1",
+    "docs/evidence/2026-10-04-worktree-integration/theme-http-results.json": "90fad233d598c6dfc02ea71e8463f25dc67bc0d034538fc81b63fe77bb94815c",
+    "docs/evidence/2026-10-03-theme-editor/theme-http-results.json": "d6b2f31bfb61fca20f6a3ab1fc3448196d27831e9c886018f122b722d11b9fbd"
+  },
+  "orchestratorSha256": "7c4e0c6872c3bae39ad431025dae03df6bc1866bf40ce17981d7d2be33520834",
+  "copiedAuthorRunnerSha256": "3536c37387352e05a8780d07ba2ce9174f79ac949f7e91afbf7460cd87528060",
+  "copiedAuthorRunnerEqualsOriginal": true,
+  "summaryCount": 5,
+  "explicitlyRecordedHttpRequests": 137,
+  "recordedStatusCounts": {
+    "200": 79,
+    "201": 34,
+    "302": 3,
+    "401": 2,
+    "403": 4,
+    "404": 12,
+    "409": 3
+  },
+  "themeSummarySha256": "aeea374c707c377e607f1672a4c84c91e152a4b1f577cdda4ae701544346fa40",
+  "completionReportsAreSynthetic": true,
+  "actualPhoneGameplay": false,
+  "deployedEndpoint": false
+}

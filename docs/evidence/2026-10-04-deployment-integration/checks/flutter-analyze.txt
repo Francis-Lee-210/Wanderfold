@@ -1,0 +1,3 @@
+Flutter is deprecating support for Intel-based Macs. A future version of Flutter will require an Apple Silicon Mac to build applications.
+Analyzing mobile...
+No issues found! (ran in 2.4s)
