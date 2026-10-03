@@ -3,8 +3,8 @@
 PR #110 remains the candidate for issue #105. Source `6bd719c` incorporates main
 `11bf919`, including the themed workshop (#120), CI worker limit (#121), and
 community forum, feedback and rankings (#108). It also migrates all changes from
-PR #122 head `f1c892a`. Documentation-only follow-ups do not change tested runtime
-source. This record supersedes earlier integration counts, not their historical
+PR #122 head `f1c892a`. Later verification-harness, workflow and documentation follow-ups do not change
+the tested application runtime source. This record supersedes earlier integration counts, not their historical
 live acceptance boundaries.
 
 ## Source and contribution preservation
@@ -161,6 +161,43 @@ HTTP and the dedicated PostgreSQL test database. They verify fixed publication
 versions, visibility/report boundaries, public grants and idempotent synthetic
 receipts, and all three themed Saved Version/PIN/QR/publication chains. See
 [HTTP results](http-results.json); these are protocol checks, not device gameplay.
+
+## Supplementary performance workflow correction
+
+On `6a21c3a`, CI, Local auth flow and Community acceptance passed. Issue #50's
+real Chromium/WebKit journey also passed, but its historical comparison stopped
+before measurement because the workflow required `package-lock.json` to match
+baseline `21adead`. Legitimate deployment dependencies invalidate that old shared-
+dependencies assumption.
+
+The workflow now installs each checkout with its own `npm ci`, retaining the same
+Node/Flutter compatibility guards, browser, corrected harness, historical baseline,
+two runs per revision and job budget. Each revision builds its own contracts and
+runtime. Current resize disclosures are prepared before timing; the explicit
+mechanism-upgrade undo preserves the historical fixture. Both accepted Return
+labels and palette labels are selected without changing measured actions.
+
+Each measurement records its dependency-lock hash. Summary validation rejects
+source/lock drift within repeats and explicitly labels differing locks as a
+whole-revision comparison. Application/runtime behavior is unchanged by this fix.
+
+- `PLAYWRIGHT_BROWSERS_PATH=... node --test apps/web/scripts/issue50-*.check.mjs`:
+  14 passed, including the new missing/mismatched-lock regression.
+- ESLint for the three changed measurement scripts: passed.
+- `node --test .github/scripts/ci-scope.test.mjs`: 54 passed again.
+- Ruby YAML parsing and `git diff --check`: passed; actionlint was unavailable.
+- Baseline's own `npm ci`, contracts build, locked Pub resolution and desktop
+  runtime build: passed with no tracked baseline changes.
+- `ISSUE50_WEB_ROOT=<baseline>/apps/web ISSUE50_PERFORMANCE_OUTPUT=<output> node
+  apps/web/scripts/issue50-performance.mjs` twice, and the same command without
+  `ISSUE50_WEB_ROOT` twice for the branch: passed all 24 fixture samples.
+- `node apps/web/scripts/issue50-performance-summary.mjs <evidence-directory>`:
+  strict four-run comparison passed. See [generated observations](performance-summary.md).
+
+The local measurements identify application revision `6a21c3a` and the exact
+working harness hash; this follow-up commits that harness. They are observations,
+not a numeric performance-budget or device acceptance claim. The temporary
+historical worktree and its independent dependencies are removed after use.
 
 ## Repository hygiene
 

@@ -45,5 +45,14 @@
   },
   "browserSuites": 14,
   "liveDeploymentPerformed": false,
-  "physicalDeviceAcceptancePerformed": false
+  "physicalDeviceAcceptancePerformed": false,
+  "performanceFollowup": {
+    "runtimeUnchanged": true,
+    "measurementRegressionTests": 14,
+    "ciPolicyTests": 54,
+    "baselineRuns": 2,
+    "branchRuns": 2,
+    "fixtureSamples": 24,
+    "independentLockedInstalls": true
+  }
 }

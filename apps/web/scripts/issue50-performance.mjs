@@ -30,8 +30,8 @@ function maximum() {
 const representative = parseLevelV2(JSON.parse(await readFile(new URL('../../../docs/evidence/2026-09-08-editor/authored-map.v2.json', import.meta.url), 'utf8')))
 assert.deepEqual(validateLevelV2(representative, 'playable'), [])
 const fixtures = [['representative', representative], ['maximum', maximum()]]
-// A historical checkout may share installed node_modules, but must resolve its
-// own compiled validator rather than the current workspace symlink target.
+// Each checkout installs its own locked application dependencies. The corrected
+// measurement harness and browser stay fixed, while validators remain local.
 const contractsEntry = resolve(webRoot, '../../packages/contracts/dist/index.js')
 const server = await createServer({ root: webRoot, logLevel: 'error', resolve: { alias: { '@journalocracy/contracts': contractsEntry } }, server: { host: '127.0.0.1', port: 0 } })
 let browser
@@ -56,9 +56,17 @@ try {
       await page.getByRole('button', { name: /Open stage/ }).click()
       await page.getByLabel('Import level JSON').setInputFiles({ name: `${name}.json`, mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(document)) })
       await page.getByText('Imported as an editable V2 document.').waitFor()
+      const undo = page.getByRole('button', { name: /Undo/ })
+      if (await undo.getAttribute('title') === 'Update moving mechanisms') await undo.click()
+      // Prepare the same dimension controls before timing. Newer editor
+      // disclosures should not change the action being compared with baseline.
+      if (!await page.getByLabel('Map columns').isVisible()) {
+        await page.locator('.resize-panel > summary').click()
+        if (!await page.getByLabel('Map columns').isVisible()) await page.locator('.resize-advanced > summary').click()
+      }
       const point = await tile(page, document)
       const category = page.getByRole('tab', { name: 'Journey' })
-      const building = page.getByRole('tab', { name: 'Building blocks' })
+      const building = page.getByRole('tab', { name: /^Building blocks(?: \/ decor)?$/ })
       for (let i = 0; i < 3; i++) { await category.click(); await building.click() }
       const frame = await page.evaluate(async () => {
         const intervals = []; let previous = performance.now()
@@ -97,11 +105,11 @@ try {
         await page.getByRole('button', { name: 'Play here' }).click()
         await waitForPlayableRuntime(page)
       })
-      await page.getByRole('dialog').getByRole('button', { name: 'Return to editor ↗' }).click()
+      await page.getByRole('dialog').getByRole('button', { name: /^Return to editor(?: ↗)?$/ }).click()
       records.push({ sample, fixture: name, dimensions: document.dimensions, objects: document.entities.length, bytes: Buffer.byteLength(JSON.stringify(document)), observations, frameMs: frame })
       console.log(`sample ${sample} ${name}: measured ${document.dimensions.width}x${document.dimensions.height}, ${document.entities.length} objects`)
     } finally { await page.close() }
   }
   await mkdir(dirname(output), { recursive: true })
-  await writeFile(output, JSON.stringify({ measurementVersion: MEASUREMENT_VERSION, measurementHarnessSha256, measuredAt: new Date().toISOString(), sourceRevision: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: webRoot, encoding: 'utf8' }).trim(), environment: { platform: process.platform, node: process.version, cpu: cpus()[0].model, logicalCores: cpus().length, totalMemoryGiB: Math.round(totalmem() / 2 ** 30), browser: 'Chromium', browserVersion: browser.version(), mode: 'Vite development, headless, 1440x900' }, procedure: 'Three fresh-page samples per playable contract-valid fixture; three category warm-ups; 120 idle requestAnimationFrame callbacks. Each action owns and cancels its frame sampler, including on failure. Response times include Playwright automation. Preview opening requires session UI, drawn canvas pixels and no dialog error, followed by two animation frames; it is not dialog-shell opening. No configured network throttle. This harness does not enforce numeric performance budgets.', records }, null, 2) + '\n')
+  await writeFile(output, JSON.stringify({ measurementVersion: MEASUREMENT_VERSION, measurementHarnessSha256, measuredAt: new Date().toISOString(), dependencyLockSha256: createHash('sha256').update(await readFile(resolve(webRoot, '../../package-lock.json'))).digest('hex'), sourceRevision: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: webRoot, encoding: 'utf8' }).trim(), environment: { platform: process.platform, node: process.version, cpu: cpus()[0].model, logicalCores: cpus().length, totalMemoryGiB: Math.round(totalmem() / 2 ** 30), browser: 'Chromium', browserVersion: browser.version(), mode: 'Vite development, headless, 1440x900' }, procedure: 'Three fresh-page samples per playable contract-valid fixture; three category warm-ups; 120 idle requestAnimationFrame callbacks. Each action owns and cancels its frame sampler, including on failure. Response times include Playwright automation. Preview opening requires session UI, drawn canvas pixels and no dialog error, followed by two animation frames; it is not dialog-shell opening. No configured network throttle. This harness does not enforce numeric performance budgets.', records }, null, 2) + '\n')
 } finally { await browser?.close(); await server.close() }
