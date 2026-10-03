@@ -1,0 +1,2 @@
+chromium: layout, contrast, keyboard, dialogs and isolated role checks passed
+webkit: layout, contrast, keyboard, dialogs and isolated role checks passed

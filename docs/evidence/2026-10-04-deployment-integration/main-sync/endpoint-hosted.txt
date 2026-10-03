@@ -1,0 +1,12 @@
+00:00 +0: loading <repository>/apps/mobile/test/workshop_endpoint_test.dart
+00:00 +0: <repository>/apps/mobile/test/workshop_endpoint_test.dart: build configuration selects both transports and public version links
+00:00 +1: <repository>/apps/mobile/test/workshop_endpoint_test.dart: local development requires an explicit, canonical loopback origin
+00:00 +2: <repository>/apps/mobile/test/workshop_endpoint_test.dart: hosted build configuration requires an exact HTTPS origin
+00:00 +3: <repository>/apps/mobile/test/workshop_endpoint_test.dart: local test origins cannot be combined with a hosted endpoint
+00:00 +4: <repository>/apps/mobile/test/workshop_endpoint_test.dart: public links cannot change the configured workshop or carry credentials
+00:00 +5: <repository>/apps/mobile/test/public_play/protocol_test.dart: shared public V1/V2 maps, grant and canonical completion match TypeScript
+00:00 +6: <repository>/apps/mobile/test/public_play/protocol_test.dart: only configured public links are retained; session tokens and foreign origins are separate
+00:00 +7: <repository>/apps/mobile/test/public_play/protocol_test.dart: strict fixed identity, supported components and grant lifetime checked before run
+00:00 +8: <repository>/apps/mobile/test/public_play/protocol_test.dart: grant binding and result acknowledgement cannot silently switch a version or payload
+00:00 +9: <repository>/apps/mobile/test/public_play/protocol_test.dart: browse only accepts bounded server cursor pages and matching filter values
+00:00 +10: All tests passed!

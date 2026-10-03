@@ -1,6 +1,6 @@
 # Deployment integration — 4 October 2026
 
-This branch depends on [core PR #120](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/120), based on React Router main `fda5841`. It transplants the six deployment commits ending at `f05eb97` from the preserved PR #110, then resolves the current UI/lockfile boundaries. Neither source PR was rewritten or closed. No production deployment was performed by this integration task.
+This integration initially depended on [core PR #120](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/120), based on React Router main `fda5841`, and transplanted six deployment commits ending at `f05eb97` from PR #110. PR #120 has since merged. The current branch incorporates main `11bf919` and the consolidated PR #110 source `d7c0277` through normal merges, preserving both histories. Merge `083666b` has the same tracked tree as that deployment source. See the [current synchronization record](#github-synchronization--4-october-2026); the earlier evidence below applies to its named revisions. No production deployment was performed by this integration task.
 
 Full combined checks ran at `04b7b24`. The later core auth repair `c4458ca` was merged into `f28626f`; its only additional production source is the optional local-mail-viewer port. The affected API was linted, typechecked, tested and rebuilt after that merge. The clean-source report distinguishes its full baseline build from the final API delta.
 
@@ -54,6 +54,88 @@ gameplay or independent human approval.
 
 ## Remaining release acceptance
 
-Docker is unavailable on this machine, so the combined container image and manual full-release workflow have not been run. Historical Docker/Render checks do not validate this head. Public HTTPS, managed-database migration/TLS/backup/rollback, real mail delivery and Android/iOS release/device acceptance remain separate. The teammate's QR/PIN changes have not been supplied; physical gameplay/completion is not established by synthetic protocol receipts.
+Docker was unavailable during the original local integration, so its combined container image and manual full-release workflow were not run here. The subsequent [upstream consolidation record](../2026-10-04-deployment-consolidation/README.md) reports a clean Linux image and disposable-database TLS/migration/container checks for its named source. Those are upstream evidence, not a local rerun or a production cutover. Live backup/restore, rollback, owner-paused mail/moderation cases and physical Android/iOS completion remain subject to the current [release guide](../../../GUIDE.md). Synthetic protocol receipts do not establish physical gameplay.
 
-This deployment PR remains Draft for those release checks and depends on #120. After #120 is reviewed and merged, merge the latest main into this branch normally and retarget the PR; do not force-push. Independent non-author review and course/source/AI acknowledgement remain required. Original branches and unfinished Paper experiments are preserved for their owners.
+PR #122 retains its Draft review history, now with the latest main and deployment source integrated. PR #110 remains the documented release candidate. Independent non-author review and course/source/AI acknowledgement remain required. Original branches and unfinished Paper experiments are preserved for their owners.
+
+## GitHub synchronization — 4 October 2026
+
+Main is `11bf9199dc576a0704541db372fa9bf223391fba`. The preserved deployment
+source is `d7c0277070e747b2e2fd0f594e077a7e0f341c06`. This branch received main
+through `d537b15`, the public Mobile default through `a7996d3`, the consolidated
+deployment source through `21fb8b4`, and the subsequent CI-only fix through
+`083666b`. No force-push, source-branch rewrite or PR merge was performed.
+The last merge's tree is `4091155b37141833150185f9b6fadd4dfc37e6ea`, exactly
+matching the deployment source. The follow-up changes only these verification
+records and the Foundation migration-count description.
+
+All five remaining worktrees include main. The primary checkout now uses local
+`main`; its original feature branch, index, tracked/untracked changes and ignored
+settings are preserved in a verified private backup. All 553 prior changed
+paths were already integrated or superseded; no unique work was discarded.
+The piton, sensor-controls and Alpine-help worktrees retain their feature work.
+No ongoing teammate edits were staged or published by this task.
+
+The primary checkout's locked dependencies were restored before checking it.
+Its full check passed 774 Web, 29 API unit, 76 contract and seven service tests;
+Flutter analysis and 50 desktop-runtime checks plus the compiled JavaScript
+bridge passed. A private database backup preceded the missing community
+migration. All 21 original business-table fingerprints/counts remained unchanged,
+and the seven new tables were empty. The documented local supervisor restart
+restored API health/readiness, Web and Inbox to HTTP 200. Database and other
+worktree listeners were preserved. Backup, restore instructions and exact
+commands remain private under the primary checkout's ignored `.cache/backups/`.
+
+### Deployment worktree verification
+
+Node 24.20.0 / npm 11.19.0 and Flutter 3.47.2 / Dart 3.13.2 were selected through
+the existing toolchain variables. The final full Node and browser checks ran
+on `21fb8b4`. The later `083666b` merge changes CI, performance measurement and
+documentation only; application source and dependencies are unchanged.
+
+| Actual command or scenario | Result | Evidence |
+| --- | --- | --- |
+| `VITEST_MAX_WORKERS=1 bash scripts/node-tool.sh npm run check` | Passed: Web 777, API unit 36, Contracts 76, local services 7; art checks, lint, types and all builds. | [Full check](main-sync/node-check.txt) |
+| `bash scripts/flutter-tool.sh analyze --no-pub` | No issues at `ec5aac8`. | [Analysis](main-sync/flutter-analyze.txt) |
+| `bash scripts/flutter-tool.sh test --no-pub --concurrency=4` | 1,163 passed, three existing skips at `ec5aac8`. Later merges leave Mobile runtime/assets/dependencies unchanged; the additional endpoint assertions were rerun below. | [Full Mobile suite](main-sync/flutter-test.txt) |
+| `npm run db:migrate:test --workspace @journalocracy/api` | Nine migrations present, none pending; dedicated loopback test database only. | [Migration check](main-sync/db-migration.txt) |
+| `npm run test:integration --workspace @journalocracy/api` | 105 passed at `ec5aac8`; all API/contracts source is unchanged by later merges. Capture/fake mail and fictional accounts only. | [API integration](main-sync/api-integration.txt) |
+| Endpoint and public-play protocol under default public, explicit loopback and alternate HTTPS defines | Each configuration passed ten tests on `21fb8b4`. | [Default](main-sync/endpoint-default.txt), [Local](main-sync/endpoint-local.txt), [HTTPS](main-sync/endpoint-hosted.txt) |
+| `node apps/web/scripts/ui-polish-browser-check.mjs` | Chromium/WebKit each passed 35 layout cases and 26 readability samples, keyboard/dialog/recovery/permission checks. | [Output](main-sync/ui-polish.txt), [Results](main-sync/ui-polish-results.json) |
+| `node apps/web/scripts/saved-versions-browser-check.mjs` | Chromium/WebKit passed actual local PostgreSQL fixed-version preview/runtime, cancellation, restore/backup, duplication and incomplete-map checks. | [Output](main-sync/saved-versions.txt) |
+| `node apps/web/scripts/project-navigation-browser-check.mjs` | Chromium/WebKit passed route/session/recovery, selected-component authoring checks and title focus. | [Output](main-sync/project-navigation.txt) |
+| `node --test .github/scripts/ci-scope.test.mjs apps/web/scripts/issue50-performance-summary.check.mjs` | 60 passed after the CI-only merge. | [CI delta](main-sync/ci-delta-test.txt) |
+| `npm run lint --workspace @journalocracy/web`; Ruby/Psych workflow parsing | Passed after the CI-only merge. | [Web lint](main-sync/ci-delta-lint.txt) |
+
+The database commands use the same guarded `checks/db-runner.mjs` and private
+environment-file invocation documented above. Browser suites used their
+suite-specific evidence-directory variables, pinned Node, and temporary outputs;
+the Saved Versions suite received the private test environment with
+`NODE_ENV=test` and `MAIL_TRANSPORT=capture`. All fixture listeners closed.
+
+The endpoint matrix used `bash scripts/flutter-tool.sh test --no-pub --reporter
+expanded test/workshop_endpoint_test.dart test/public_play/protocol_test.dart`,
+plus `SWAYBOUND_API_ORIGIN`, `EXPECTED_WORKSHOP_API_ORIGIN` and
+`EXPECTED_WORKSHOP_WEB_ORIGIN` Dart defines for each override. Local API/Web
+origins were `http://127.0.0.1:3000` / `http://127.0.0.1:5173`; the alternate
+HTTPS origin was `https://workshop.example.test`. No remote request was made.
+
+The new modal implementation also passed a read-only five-file/42-test review
+and real Chromium/WebKit focus probes against a temporary upstream-source
+archive: forward/reverse/wrap Tab, hidden/inert/disabled controls, disabled
+fieldset/legend behavior, closed/open details, nested portals and return focus.
+
+The first consolidated full check selected an older system Dart 3.12 because
+the Flutter path was omitted. Its tests passed but its desktop build failed.
+The complete unchanged check then passed with both toolchains pinned; the
+[original SDK failure](main-sync/node-check-old-sdk-failure.txt) is retained.
+No assertion, limit or timeout was relaxed.
+
+Two final-source captures were visually inspected and retained:
+
+- [WebKit first-screen stage creation](main-sync/webkit-library.png)
+- [Chromium Saved Versions](main-sync/chromium-saved-versions.png)
+
+This synchronization establishes local source/runtime verification and preserves
+the open PR histories. It does not repeat upstream container measurements,
+deploy the service or establish a physical-phone completion.

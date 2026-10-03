@@ -1,0 +1,1175 @@
+00:00 +0: loading <repository>/apps/mobile/test/alpine/art_lifecycle_test.dart
+00:00 +0: <repository>/apps/mobile/test/alpine/art_lifecycle_test.dart: region changes release old art; same-region initialization reuses it
+00:02 +1: <repository>/apps/mobile/test/alpine/art_lifecycle_test.dart: region changes release old art; same-region initialization reuses it
+00:02 +2: <repository>/apps/mobile/test/alpine/art_lifecycle_test.dart: region changes release old art; same-region initialization reuses it
+00:02 +3: <repository>/apps/mobile/test/alpine/alpine_page_test.dart: shared menus and climb controls remain usable at Size(844.0, 390.0)
+00:02 +4: <repository>/apps/mobile/test/alpine/alpine_page_test.dart: shared menus and climb controls remain usable at Size(844.0, 390.0)
+00:02 +5: <repository>/apps/mobile/test/alpine/alpine_page_test.dart: shared menus and climb controls remain usable at Size(844.0, 390.0)
+00:03 +6: <repository>/apps/mobile/test/alpine/alpine_page_test.dart: shared menus and climb controls remain usable at Size(844.0, 390.0)
+00:03 +7: <repository>/apps/mobile/test/alpine/landscape_cache_test.dart: cached boundaries match direct full-resolution mountain rendering
+00:04 +8: <repository>/apps/mobile/test/alpine/alpine_page_test.dart: shared menus and climb controls remain usable at Size(667.0, 375.0)
+00:04 +9: <repository>/apps/mobile/test/alpine/alpine_page_test.dart: shared menus and climb controls remain usable at Size(667.0, 375.0)
+00:04 +10: <repository>/apps/mobile/test/alpine/alpine_page_test.dart: shared menus and climb controls remain usable at Size(667.0, 375.0)
+00:04 +11: <repository>/apps/mobile/test/alpine/alpine_page_test.dart: shared menus and climb controls remain usable at Size(667.0, 375.0)
+00:04 +12: <repository>/apps/mobile/test/alpine/alpine_page_test.dart: shared menus and climb controls remain usable at Size(667.0, 375.0)
+00:04 +13: <repository>/apps/mobile/test/alpine/alpine_page_test.dart: shared menus and climb controls remain usable at Size(667.0, 375.0)
+00:04 +14: <repository>/apps/mobile/test/alpine/alpine_page_test.dart: shared menus and climb controls remain usable at Size(667.0, 375.0)
+00:04 +15: <repository>/apps/mobile/test/alpine/alpine_page_test.dart: shared menus and climb controls remain usable at Size(667.0, 375.0)
+00:04 +16: <repository>/apps/mobile/test/alpine/alpine_page_test.dart: shared menus and climb controls remain usable at Size(667.0, 375.0)
+00:04 +17: <repository>/apps/mobile/test/alpine/alpine_page_test.dart: shared menus and climb controls remain usable at Size(667.0, 375.0)
+00:04 +18: <repository>/apps/mobile/test/alpine/alpine_page_test.dart: shared menus and climb controls remain usable at Size(667.0, 375.0)
+00:04 +19: <repository>/apps/mobile/test/alpine/alpine_page_test.dart: shared menus and climb controls remain usable at Size(667.0, 375.0)
+00:04 +20: <repository>/apps/mobile/test/alpine/alpine_page_test.dart: shared menus and climb controls remain usable at Size(667.0, 375.0)
+00:04 +21: <repository>/apps/mobile/test/alpine/alpine_page_test.dart: shared menus and climb controls remain usable at Size(667.0, 375.0)
+00:04 +22: <repository>/apps/mobile/test/alpine/alpine_page_test.dart: shared menus and climb controls remain usable at Size(667.0, 375.0)
+00:04 +23: <repository>/apps/mobile/test/alpine/alpine_page_test.dart: shared menus and climb controls remain usable at Size(667.0, 375.0)
+00:04 +24: <repository>/apps/mobile/test/alpine/alpine_page_test.dart: shared menus and climb controls remain usable at Size(667.0, 375.0)
+00:05 +25: <repository>/apps/mobile/test/alpine/alpine_page_test.dart: shared menus and climb controls remain usable at Size(667.0, 375.0)
+00:05 +26: <repository>/apps/mobile/test/alpine/stage_lifecycle_test.dart: camp scene pauses, resumes, persists completed hospitality and exits
+00:05 +27: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:05 +28: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:08 +29: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:09 +30: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:09 +31: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:09 +32: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:09 +33: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:09 +34: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:09 +35: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:10 +36: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:10 +37: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:10 +38: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:10 +39: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:10 +40: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:10 +41: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:10 +42: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:10 +43: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:10 +44: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:10 +45: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:10 +46: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:10 +47: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:10 +48: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:10 +49: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:10 +50: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:10 +51: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:10 +52: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:10 +53: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:10 +54: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +55: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +56: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +57: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +58: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +59: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +60: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +61: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +62: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +63: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +64: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +65: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +66: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +67: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +68: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +69: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +70: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +71: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +72: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +73: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +74: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +75: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +76: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +77: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +78: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +79: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +80: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +81: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +82: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +83: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +84: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +85: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +86: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +87: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +88: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +89: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +90: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +91: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +92: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +93: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +94: <repository>/apps/mobile/test/alpine/landscape_culling_test.dart: foreground mountains cover the left camera limit throughout ascent
+00:11 +95: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:12 +96: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:12 +97: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:12 +98: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:12 +99: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:12 +100: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:13 +101: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:13 +102: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:14 +103: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:15 +104: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:16 +105: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:18 +106: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:19 +107: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:19 +108: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:20 +109: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:20 +110: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:23 +111: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:26 +112: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:28 +113: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:28 +114: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:28 +115: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:29 +116: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:30 +117: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:30 +118: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:32 +119: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:32 +120: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:32 +121: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:32 +122: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:32 +123: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:32 +124: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:32 +125: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:32 +126: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:32 +127: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:32 +128: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:32 +129: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:32 +130: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:32 +131: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:32 +132: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:32 +133: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:32 +134: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:32 +135: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:32 +136: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:32 +137: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:33 +138: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:33 +139: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:33 +140: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:33 +141: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:33 +142: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:33 +143: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:33 +144: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:33 +145: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:33 +146: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:33 +147: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:33 +148: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:33 +149: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:33 +150: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:33 +151: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:33 +152: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:34 +153: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:35 +154: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:35 +155: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:36 +156: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:36 +157: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:36 +158: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:36 +159: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:36 +160: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:36 +161: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:36 +162: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:36 +163: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:36 +164: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:36 +165: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:36 +166: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:36 +167: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:36 +168: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:36 +169: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:37 +170: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:37 +171: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:37 +172: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:37 +173: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:37 +174: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:38 +175: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:38 +176: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:39 +177: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:39 +178: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:39 +179: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:40 +180: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:40 +181: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:40 +182: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:40 +183: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:40 +184: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:41 +185: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:41 +186: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:41 +187: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:41 +188: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:42 +189: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:42 +190: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:42 +191: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:42 +192: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:42 +193: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:42 +194: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:42 +195: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:43 +196: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:43 +197: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:43 +198: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:44 +199: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:44 +200: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:44 +201: <repository>/apps/mobile/test/alpine/scene_capture_test.dart: production painter renders every environment and official scene pose
+00:45 +202: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:45 +203: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:45 +204: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:45 +205: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:45 +206: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:45 +207: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:45 +208: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:46 +209: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:46 +210: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:46 +211: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:46 +212: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:47 +213: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:47 +214: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:47 +215: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:47 +216: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:47 +217: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:47 +218: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:47 +219: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:47 +220: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:47 +221: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:47 +222: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:47 +223: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:47 +224: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:48 +225: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:48 +226: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:48 +227: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:50 +228: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:50 +229: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:51 +230: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:51 +231: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:52 +232: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:52 +233: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:53 +234: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:53 +235: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:53 +236: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:54 +237: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:54 +238: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:54 +239: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:54 +240: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:54 +241: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:55 +242: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:56 +243: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:56 +244: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:56 +245: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:57 +246: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:57 +247: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:58 +248: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:58 +249: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:58 +250: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:59 +251: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:59 +252: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:59 +253: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+00:59 +254: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+01:00 +255: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+01:02 +256: <repository>/apps/mobile/test/scenic/scene_capture_test.dart: all eleven production scenes and loading covers render within the image budget
+01:02 +257: <repository>/apps/mobile/test/easter_eggs/scene_capture_test.dart: production render captures all three cameo scenes and preserves gift closeup
+01:02 +258: <repository>/apps/mobile/test/easter_eggs/scene_capture_test.dart: production render captures all three cameo scenes and preserves gift closeup
+01:03 +259: <repository>/apps/mobile/test/easter_eggs/scene_capture_test.dart: production render captures all three cameo scenes and preserves gift closeup
+01:04 +260: <repository>/apps/mobile/test/easter_eggs/scene_capture_test.dart: production render captures all three cameo scenes and preserves gift closeup
+01:04 +261: <repository>/apps/mobile/test/easter_eggs/scene_capture_test.dart: production render captures all three cameo scenes and preserves gift closeup
+01:06 +262: <repository>/apps/mobile/test/easter_eggs/scene_capture_test.dart: production render captures all three cameo scenes and preserves gift closeup
+01:06 +263: <repository>/apps/mobile/test/easter_eggs/scene_capture_test.dart: production render captures all three cameo scenes and preserves gift closeup
+01:06 +264: <repository>/apps/mobile/test/easter_eggs/scene_capture_test.dart: production render captures all three cameo scenes and preserves gift closeup
+01:07 +265: <repository>/apps/mobile/test/easter_eggs/scene_capture_test.dart: production render captures all three cameo scenes and preserves gift closeup
+01:07 +266: <repository>/apps/mobile/test/easter_eggs/scene_capture_test.dart: production render captures all three cameo scenes and preserves gift closeup
+01:07 +267: <repository>/apps/mobile/test/easter_eggs/scene_capture_test.dart: production render captures all three cameo scenes and preserves gift closeup
+01:07 +268: <repository>/apps/mobile/test/easter_eggs/scene_capture_test.dart: production render captures all three cameo scenes and preserves gift closeup
+01:07 +269: <repository>/apps/mobile/test/easter_eggs/scene_capture_test.dart: production render captures all three cameo scenes and preserves gift closeup
+01:08 +270: <repository>/apps/mobile/test/easter_eggs/scene_capture_test.dart: production render captures all three cameo scenes and preserves gift closeup
+01:08 +271: <repository>/apps/mobile/test/easter_eggs/scene_capture_test.dart: production render captures all three cameo scenes and preserves gift closeup
+01:08 +272: <repository>/apps/mobile/test/easter_eggs/scene_capture_test.dart: production render captures all three cameo scenes and preserves gift closeup
+01:09 +273: <repository>/apps/mobile/test/glowworm/sectioned_run_test.dart: scenic cruise follows its authored duration; dock is not completion
+01:09 +274: <repository>/apps/mobile/test/glowworm/gouache_assets_test.dart: all selected production images decode and named rectangles stay inside their atlas
+01:09 +275: <repository>/apps/mobile/test/glowworm/glowworm_page_test.dart: menus share settings, retain pause after backgrounding and confirm failed-save exit
+01:09 +276: <repository>/apps/mobile/test/glowworm/glowworm_page_test.dart: menus share settings, retain pause after backgrounding and confirm failed-save exit
+01:10 +277: <repository>/apps/mobile/test/glowworm/glowworm_page_test.dart: menus share settings, retain pause after backgrounding and confirm failed-save exit
+01:11 +278: <repository>/apps/mobile/test/glowworm/glowworm_page_test.dart: menus share settings, retain pause after backgrounding and confirm failed-save exit
+01:11 +279: <repository>/apps/mobile/test/glowworm/glowworm_page_test.dart: menus share settings, retain pause after backgrounding and confirm failed-save exit
+01:12 +280: <repository>/apps/mobile/test/glowworm/glowworm_page_test.dart: menus share settings, retain pause after backgrounding and confirm failed-save exit
+01:12 +281: <repository>/apps/mobile/test/glowworm/gouache_scene_test.dart: standing phone view shows roof colonies without a lamp or a jump
+01:12 +282: <repository>/apps/mobile/test/glowworm/terrain_layout_test.dart: all six outdoor slope joins render at the phone viewport with the independent terrain art
+01:12 +283: <repository>/apps/mobile/test/glowworm/terrain_layout_test.dart: all six outdoor slope joins render at the phone viewport with the independent terrain art
+01:13 +284: <repository>/apps/mobile/test/glowworm/terrain_layout_test.dart: all six outdoor slope joins render at the phone viewport with the independent terrain art
+01:14 +285: <repository>/apps/mobile/test/glowworm/glowworm_page_test.dart: entering the river through the real region exit keeps a playable page
+01:14 +286: <repository>/apps/mobile/test/glowworm/scenic_ferry_test.dart: original hero heads and NPC pointing render through the river sequence
+01:14 +287: <repository>/apps/mobile/test/glowworm/scenic_ferry_test.dart: original hero heads and NPC pointing render through the river sequence
+01:14 +288: <repository>/apps/mobile/test/glowworm/glowworm_page_test.dart: diagnostics default to full light, can restore darkness and inspect sections
+01:15 +289: <repository>/apps/mobile/test/glowworm/gouache_scene_test.dart: walking renders eight anchored poses and reduced motion steadies the lamp
+01:16 +290: <repository>/apps/mobile/test/glowworm/gouache_scene_test.dart: walking renders eight anchored poses and reduced motion steadies the lamp
+01:16 +291: <repository>/apps/mobile/test/glowworm/authored_route_test.dart: author inputs traverse every authored walking section without teleporting
+01:16 +292: <repository>/apps/mobile/test/glowworm/authored_route_test.dart: author inputs traverse every authored walking section without teleporting
+01:17 +293: <repository>/apps/mobile/test/glowworm/authored_route_test.dart: author inputs traverse every authored walking section without teleporting
+01:17 +294: <repository>/apps/mobile/test/glowworm/glowworm_page_test.dart: docked ferry restores touch controls and player walks ashore
+01:17 +295: <repository>/apps/mobile/test/glowworm/gouache_scene_test.dart: voyage renders distinct corridor, reveal, hall, waterfall, exit and dock frames
+01:17 +296: <repository>/apps/mobile/test/glowworm/gouache_scene_test.dart: voyage renders distinct corridor, reveal, hall, waterfall, exit and dock frames
+01:18 +297: <repository>/apps/mobile/test/glowworm/glowworm_page_test.dart: production controls pause and clear held input at Size(568.0, 320.0)
+01:19 +298: <repository>/apps/mobile/test/glowworm/gouache_mooring_test.dart: cove remains behind the boat during approach, boarding and departure
+01:20 +299: <repository>/apps/mobile/test/glowworm/gouache_mooring_test.dart: cove remains behind the boat during approach, boarding and departure
+01:20 +300: <repository>/apps/mobile/test/glowworm/gouache_mooring_test.dart: cove remains behind the boat during approach, boarding and departure
+01:20 +301: <repository>/apps/mobile/test/glowworm/glowworm_page_test.dart: production controls pause and clear held input at Size(844.0, 390.0)
+01:20 +302: <repository>/apps/mobile/test/glowworm/gouache_scene_test.dart: production atlases decode and render pasture, darkness, light and ferry
+01:21 +303: <repository>/apps/mobile/test/glowworm/gouache_scene_test.dart: production atlases decode and render pasture, darkness, light and ferry
+01:21 +304: <repository>/apps/mobile/test/glowworm/gouache_scene_test.dart: production atlases decode and render pasture, darkness, light and ferry
+01:22 +305: <repository>/apps/mobile/test/glowworm/gouache_scene_test.dart: production atlases decode and render pasture, darkness, light and ferry
+01:22 +306: <repository>/apps/mobile/test/glowworm/gouache_scene_test.dart: production atlases decode and render pasture, darkness, light and ferry
+01:22 +307: <repository>/apps/mobile/test/glowworm/gouache_scene_test.dart: production atlases decode and render pasture, darkness, light and ferry
+01:22 +308: <repository>/apps/mobile/test/glowworm/gouache_scene_test.dart: production atlases decode and render pasture, darkness, light and ferry
+01:22 +309: <repository>/apps/mobile/test/glowworm/gouache_scene_test.dart: production atlases decode and render pasture, darkness, light and ferry
+01:24 +310: <repository>/apps/mobile/test/glowworm/gouache_scene_test.dart: production atlases decode and render pasture, darkness, light and ferry
+01:24 +311: <repository>/apps/mobile/test/glowworm/gouache_scene_test.dart: production atlases decode and render pasture, darkness, light and ferry
+01:24 +312: <repository>/apps/mobile/test/glowworm/gouache_scene_test.dart: production atlases decode and render pasture, darkness, light and ferry
+01:24 +313: <repository>/apps/mobile/test/glowworm/gouache_scene_test.dart: production atlases decode and render pasture, darkness, light and ferry
+01:25 +314: <repository>/apps/mobile/test/glowworm/gouache_scene_test.dart: production atlases decode and render pasture, darkness, light and ferry
+01:25 +315: <repository>/apps/mobile/test/glowworm/gouache_scene_test.dart: production atlases decode and render pasture, darkness, light and ferry
+01:25 +316: <repository>/apps/mobile/test/glowworm/gouache_scene_test.dart: production atlases decode and render pasture, darkness, light and ferry
+01:26 +317: <repository>/apps/mobile/test/glowworm/gouache_scene_test.dart: production atlases decode and render pasture, darkness, light and ferry
+01:26 +318: <repository>/apps/mobile/test/glowworm/gouache_scene_test.dart: production atlases decode and render pasture, darkness, light and ferry
+01:26 +319: <repository>/apps/mobile/test/glowworm/gouache_scene_test.dart: production atlases decode and render pasture, darkness, light and ferry
+01:26 +320: <repository>/apps/mobile/test/glowworm/gouache_scene_test.dart: production atlases decode and render pasture, darkness, light and ferry
+01:26 +321: <repository>/apps/mobile/test/glowworm/device_feedback_test.dart: constant tilted entry cannot slide; neutral then sustained tilt can
+01:26 +322: <repository>/apps/mobile/test/glowworm/device_feedback_test.dart: both outdoor bridges require deliberate input after arriving
+01:27 +323: <repository>/apps/mobile/test/glowworm/device_feedback_test.dart: lamp expires six seconds after a single sound
+01:27 +324: <repository>/apps/mobile/test/glowworm/river_scenery_paddle_test.dart: both paddle blades draw over the hull without exposing the guide boots
+01:27 +325: <repository>/apps/mobile/test/glowworm/river_scenery_paddle_test.dart: both paddle blades draw over the hull without exposing the guide boots
+01:27 +326: <repository>/apps/mobile/test/glowworm/river_scenery_paddle_test.dart: both paddle blades draw over the hull without exposing the guide boots
+01:27 +327: <repository>/apps/mobile/test/glowworm/river_scenery_paddle_test.dart: both paddle blades draw over the hull without exposing the guide boots
+01:27 +328: <repository>/apps/mobile/test/glowworm/river_scenery_paddle_test.dart: both paddle blades draw over the hull without exposing the guide boots
+01:27 +329: <repository>/apps/mobile/test/glowworm/river_scenery_paddle_test.dart: both paddle blades draw over the hull without exposing the guide boots
+01:28 +330: <repository>/apps/mobile/test/prototypes/glowworm/prototype_page_test.dart: small landscape starts, pauses on background and never auto resumes
+01:28 +331: <repository>/apps/mobile/test/prototypes/glowworm/prototype_page_test.dart: small landscape starts, pauses on background and never auto resumes
+01:28 +332: <repository>/apps/mobile/test/prototypes/glowworm/prototype_page_test.dart: small landscape starts, pauses on background and never auto resumes
+01:28 +333: <repository>/apps/mobile/test/prototypes/glowworm/prototype_page_test.dart: small landscape starts, pauses on background and never auto resumes
+01:28 +334: <repository>/apps/mobile/test/prototypes/glowworm/prototype_page_test.dart: small landscape starts, pauses on background and never auto resumes
+01:28 +335: <repository>/apps/mobile/test/prototypes/glowworm/prototype_page_test.dart: small landscape starts, pauses on background and never auto resumes
+01:28 +336: <repository>/apps/mobile/test/prototypes/glowworm/prototype_page_test.dart: small landscape starts, pauses on background and never auto resumes
+01:28 +337: <repository>/apps/mobile/test/prototypes/glowworm/prototype_page_test.dart: small landscape starts, pauses on background and never auto resumes
+01:28 +338: <repository>/apps/mobile/test/prototypes/glowworm/prototype_page_test.dart: small landscape starts, pauses on background and never auto resumes
+01:28 +339: <repository>/apps/mobile/test/prototypes/glowworm/prototype_page_test.dart: small landscape starts, pauses on background and never auto resumes
+01:28 +340: <repository>/apps/mobile/test/prototypes/glowworm/prototype_page_test.dart: small landscape starts, pauses on background and never auto resumes
+01:28 +341: <repository>/apps/mobile/test/prototypes/glowworm/prototype_page_test.dart: small landscape starts, pauses on background and never auto resumes
+01:28 +342: <repository>/apps/mobile/test/prototypes/glowworm/prototype_page_test.dart: small landscape starts, pauses on background and never auto resumes
+01:28 +343: <repository>/apps/mobile/test/prototypes/glowworm/prototype_page_test.dart: small landscape starts, pauses on background and never auto resumes
+01:28 +344: <repository>/apps/mobile/test/prototypes/glowworm/prototype_page_test.dart: small landscape starts, pauses on background and never auto resumes
+01:28 +345: <repository>/apps/mobile/test/prototypes/glowworm/prototype_page_test.dart: small landscape starts, pauses on background and never auto resumes
+01:28 +346: <repository>/apps/mobile/test/prototypes/glowworm/prototype_page_test.dart: small landscape starts, pauses on background and never auto resumes
+01:29 +347: <repository>/apps/mobile/test/prototypes/glowworm/prototype_page_test.dart: small landscape starts, pauses on background and never auto resumes
+01:29 +348: <repository>/apps/mobile/test/glowworm/river_scenery_paddle_test.dart: river review captures both strokes, stowed paddle, pointing and shore at phone aspect
+01:29 +349: <repository>/apps/mobile/test/glowworm/river_scenery_paddle_test.dart: river review captures both strokes, stowed paddle, pointing and shore at phone aspect
+01:29 +350: <repository>/apps/mobile/test/glowworm/river_scenery_paddle_test.dart: river review captures both strokes, stowed paddle, pointing and shore at phone aspect
+01:29 +351: <repository>/apps/mobile/test/glowworm/river_scenery_paddle_test.dart: river review captures both strokes, stowed paddle, pointing and shore at phone aspect
+01:29 +352: <repository>/apps/mobile/test/glowworm/river_scenery_paddle_test.dart: river review captures both strokes, stowed paddle, pointing and shore at phone aspect
+01:29 +353: <repository>/apps/mobile/test/glowworm/river_scenery_paddle_test.dart: river review captures both strokes, stowed paddle, pointing and shore at phone aspect
+01:29 +354: <repository>/apps/mobile/test/glowworm/river_scenery_paddle_test.dart: river review captures both strokes, stowed paddle, pointing and shore at phone aspect
+01:29 +355: <repository>/apps/mobile/test/glowworm/river_scenery_paddle_test.dart: river review captures both strokes, stowed paddle, pointing and shore at phone aspect
+01:29 +356: <repository>/apps/mobile/test/glowworm/river_scenery_paddle_test.dart: river review captures both strokes, stowed paddle, pointing and shore at phone aspect
+01:29 +357: <repository>/apps/mobile/test/glowworm/river_scenery_paddle_test.dart: river review captures both strokes, stowed paddle, pointing and shore at phone aspect
+01:29 +358: <repository>/apps/mobile/test/glowworm/river_scenery_paddle_test.dart: river review captures both strokes, stowed paddle, pointing and shore at phone aspect
+01:29 +359: <repository>/apps/mobile/test/glowworm/river_scenery_paddle_test.dart: river review captures both strokes, stowed paddle, pointing and shore at phone aspect
+01:29 +360: <repository>/apps/mobile/test/glowworm/river_scenery_paddle_test.dart: river review captures both strokes, stowed paddle, pointing and shore at phone aspect
+01:29 +361: <repository>/apps/mobile/test/glowworm/river_scenery_paddle_test.dart: river review captures both strokes, stowed paddle, pointing and shore at phone aspect
+01:30 +362: <repository>/apps/mobile/test/glowworm/river_scenery_paddle_test.dart: river review captures both strokes, stowed paddle, pointing and shore at phone aspect
+01:30 +363: <repository>/apps/mobile/test/glowworm/river_scenery_paddle_test.dart: river review captures both strokes, stowed paddle, pointing and shore at phone aspect
+01:30 +364: <repository>/apps/mobile/test/glowworm/river_scenery_paddle_test.dart: river review captures both strokes, stowed paddle, pointing and shore at phone aspect
+01:30 +365: <repository>/apps/mobile/test/glowworm/river_scenery_paddle_test.dart: river review captures both strokes, stowed paddle, pointing and shore at phone aspect
+01:30 +366: <repository>/apps/mobile/test/glowworm/river_scenery_paddle_test.dart: river review captures both strokes, stowed paddle, pointing and shore at phone aspect
+01:30 +367: <repository>/apps/mobile/test/glowworm/river_scenery_paddle_test.dart: river review captures both strokes, stowed paddle, pointing and shore at phone aspect
+01:31 +368: <repository>/apps/mobile/test/glowworm/river_scenery_paddle_test.dart: river review captures both strokes, stowed paddle, pointing and shore at phone aspect
+01:32 +369: <repository>/apps/mobile/test/glowworm/river_scenery_paddle_test.dart: river review captures both strokes, stowed paddle, pointing and shore at phone aspect
+01:32 +370: <repository>/apps/mobile/test/glowworm/river_scenery_paddle_test.dart: river review captures both strokes, stowed paddle, pointing and shore at phone aspect
+01:32 +371: <repository>/apps/mobile/test/glowworm/river_scenery_paddle_test.dart: river review captures both strokes, stowed paddle, pointing and shore at phone aspect
+01:32 +372: <repository>/apps/mobile/test/prototypes/glowworm/prototype_lifecycle_test.dart: ferry phase changes keep one continuous water playback
+01:32 +373: <repository>/apps/mobile/test/prototypes/glowworm/prototype_lifecycle_test.dart: ferry phase changes keep one continuous water playback
+01:34 +374: <repository>/apps/mobile/test/prototypes/glowworm/prototype_lifecycle_test.dart: ferry phase changes keep one continuous water playback
+01:34 +375: <repository>/apps/mobile/test/prototypes/glowworm/prototype_lifecycle_test.dart: ferry phase changes keep one continuous water playback
+01:35 +376: <repository>/apps/mobile/test/prototypes/glowworm/prototype_lifecycle_test.dart: ferry phase changes keep one continuous water playback
+01:35 +377: <repository>/apps/mobile/test/gameplay/mobile_native_flow_test.dart: microphone permission alert resumes gameplay, actual background does not
+01:36 +378: <repository>/apps/mobile/test/gameplay/mobile_native_flow_test.dart: microphone permission alert resumes gameplay, actual background does not
+01:36 +379: <repository>/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: railPlatform v2 reentry waits for Use platform and fresh capture
+01:37 +380: <repository>/apps/mobile/test/prototypes/glowworm/prototype_lifecycle_test.dart: background releases capture and needs a fresh Start
+01:37 +381: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind blur stops the old capture and resumes with fresh calibration
+01:37 +382: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind blur stops the old capture and resumes with fresh calibration
+01:37 +383: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind blur stops the old capture and resumes with fresh calibration
+01:38 +384: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind blur stops the old capture and resumes with fresh calibration
+01:38 +385: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind blur stops the old capture and resumes with fresh calibration
+01:38 +386: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind blur stops the old capture and resumes with fresh calibration
+01:38 +387: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind blur stops the old capture and resumes with fresh calibration
+01:38 +388: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind blur stops the old capture and resumes with fresh calibration
+01:39 +389: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind blur stops the old capture and resumes with fresh calibration
+01:39 +390: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind blur stops the old capture and resumes with fresh calibration
+01:39 +391: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind blur stops the old capture and resumes with fresh calibration
+01:39 +392: <repository>/apps/mobile/test/gameplay/mobile_native_flow_test.dart: regionStar responds to device readings in the ordinary game
+01:39 +393: <repository>/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: railPlatform v2 background requires a new Use operation
+01:40 +394: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind background stops the old capture and resumes with fresh calibration
+01:40 +395: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind background stops the old capture and resumes with fresh calibration
+01:40 +396: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind background stops the old capture and resumes with fresh calibration
+01:40 +397: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind background stops the old capture and resumes with fresh calibration
+01:40 +398: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind background stops the old capture and resumes with fresh calibration
+01:40 +399: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind background stops the old capture and resumes with fresh calibration
+01:40 +400: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind background stops the old capture and resumes with fresh calibration
+01:40 +401: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind background stops the old capture and resumes with fresh calibration
+01:40 +402: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind background stops the old capture and resumes with fresh calibration
+01:40 +403: <repository>/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: railPlatform v2 death requires a new Use operation
+01:40 +404: <repository>/apps/mobile/test/gameplay/station_test.dart: recording ends at the duration or sample budget and cannot grow after finish
+01:41 +405: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind death stops the old capture and resumes with fresh calibration
+01:41 +406: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind death stops the old capture and resumes with fresh calibration
+01:41 +407: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind death stops the old capture and resumes with fresh calibration
+01:41 +408: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind death stops the old capture and resumes with fresh calibration
+01:41 +409: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind death stops the old capture and resumes with fresh calibration
+01:41 +410: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind death stops the old capture and resumes with fresh calibration
+01:41 +411: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind death stops the old capture and resumes with fresh calibration
+01:41 +412: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind death stops the old capture and resumes with fresh calibration
+01:41 +413: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind death stops the old capture and resumes with fresh calibration
+01:41 +414: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind death stops the old capture and resumes with fresh calibration
+01:41 +415: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind death stops the old capture and resumes with fresh calibration
+01:41 +416: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind death stops the old capture and resumes with fresh calibration
+01:41 +417: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind death stops the old capture and resumes with fresh calibration
+01:41 +418: <repository>/apps/mobile/test/gameplay/wind_native_gameplay_test.dart: wind death stops the old capture and resumes with fresh calibration
+01:41 +419: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:41 +420: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:41 +421: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:41 +422: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:41 +423: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:41 +424: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:41 +425: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:41 +426: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:41 +427: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:41 +428: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:41 +429: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:42 +430: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:42 +431: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:42 +432: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:43 +433: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:43 +434: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:43 +435: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:43 +436: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:43 +437: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:43 +438: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:44 +439: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:44 +440: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:44 +441: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:44 +442: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:44 +443: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:44 +444: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:45 +445: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:45 +446: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:45 +447: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:45 +448: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:45 +449: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:45 +450: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:45 +451: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:45 +452: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:45 +453: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:45 +454: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:45 +455: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:45 +456: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:45 +457: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:45 +458: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:45 +459: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:45 +460: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw magnetic heading turns and locks compass v1 in the game
+01:45 +461: <repository>/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: ferryPlatform v2 death requires a new Use operation
+01:45 +462: <repository>/apps/mobile/test/gameplay/input/run_replay_test.dart: prism-crossing-approved-v2 still completes with its unchanged historical replay
+01:45 +463: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:45 +464: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:45 +465: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:45 +466: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:46 +467: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:46 +468: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:46 +469: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:46 +470: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:46 +471: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:46 +472: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:47 +473: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:47 +474: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:47 +475: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:47 +476: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:47 +477: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:47 +478: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:47 +479: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:47 +480: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:47 +481: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:47 +482: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:47 +483: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:47 +484: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:47 +485: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:47 +486: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:47 +487: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:47 +488: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:47 +489: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:47 +490: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:47 +491: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:47 +492: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:48 +493: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:48 +494: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:48 +495: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:48 +496: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:48 +497: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:48 +498: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:48 +499: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:48 +500: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:48 +501: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: raw attitude rotates and unfolds prism v1 in the game
+01:48 +502: <repository>/apps/mobile/test/gameplay/folding_bridge_native_gameplay_test.dart: 1-4 native tilt lowers and locks the bridge during gameplay in landscape 1
+01:49 +503: <repository>/apps/mobile/test/gameplay/folding_bridge_native_gameplay_test.dart: 1-4 native tilt lowers and locks the bridge during gameplay in landscape 1
+01:49 +504: <repository>/apps/mobile/test/gameplay/folding_bridge_native_gameplay_test.dart: 1-4 native tilt lowers and locks the bridge during gameplay in landscape 1
+01:50 +505: <repository>/apps/mobile/test/gameplay/folding_bridge_native_gameplay_test.dart: 1-4 native tilt lowers and locks the bridge during gameplay in landscape 1
+01:50 +506: <repository>/apps/mobile/test/gameplay/folding_bridge_native_gameplay_test.dart: 1-4 native tilt lowers and locks the bridge during gameplay in landscape 1
+01:51 +507: <repository>/apps/mobile/test/gameplay/folding_bridge_native_gameplay_test.dart: 1-4 native tilt lowers and locks the bridge during gameplay in landscape 1
+01:53 +508: <repository>/apps/mobile/test/gameplay/folding_bridge_native_gameplay_test.dart: 1-4 native tilt lowers and locks the bridge during gameplay in landscape 1
+01:53 +509: <repository>/apps/mobile/test/gameplay/folding_bridge_native_gameplay_test.dart: 1-4 native tilt lowers and locks the bridge during gameplay in landscape 1
+01:53 +510: <repository>/apps/mobile/test/gameplay/folding_bridge_native_gameplay_test.dart: 1-4 native tilt lowers and locks the bridge during gameplay in landscape 1
+01:54 +511: <repository>/apps/mobile/test/gameplay/folding_bridge_native_gameplay_test.dart: 1-4 native tilt lowers and locks the bridge during gameplay in landscape 1
+01:54 +512: <repository>/apps/mobile/test/gameplay/folding_bridge_native_gameplay_test.dart: 1-4 native tilt lowers and locks the bridge during gameplay in landscape 1
+01:54 +513: <repository>/apps/mobile/test/gameplay/folding_bridge_native_gameplay_test.dart: 1-4 native tilt lowers and locks the bridge during gameplay in landscape 1
+01:54 +514: <repository>/apps/mobile/test/gameplay/folding_bridge_native_gameplay_test.dart: 1-4 native tilt lowers and locks the bridge during gameplay in landscape 1
+01:54 +515: <repository>/apps/mobile/test/gameplay/folding_bridge_native_gameplay_test.dart: 1-4 native tilt lowers and locks the bridge during gameplay in landscape 1
+01:54 +516: <repository>/apps/mobile/test/gameplay/folding_bridge_native_gameplay_test.dart: 1-4 native tilt lowers and locks the bridge during gameplay in landscape 1
+01:54 +517: <repository>/apps/mobile/test/gameplay/folding_bridge_native_gameplay_test.dart: 1-4 native tilt lowers and locks the bridge during gameplay in landscape 1
+01:54 +518: <repository>/apps/mobile/test/gameplay/folding_bridge_native_gameplay_test.dart: 1-4 native tilt lowers and locks the bridge during gameplay in landscape 1
+01:55 +519: <repository>/apps/mobile/test/gameplay/folding_bridge_native_gameplay_test.dart: 1-4 native tilt lowers and locks the bridge during gameplay in landscape 1
+01:55 +520: <repository>/apps/mobile/test/gameplay/folding_bridge_native_gameplay_test.dart: 1-4 native tilt lowers and locks the bridge during gameplay in landscape 1
+01:55 +521: <repository>/apps/mobile/test/gameplay/folding_bridge_native_gameplay_test.dart: 1-4 native tilt lowers and locks the bridge during gameplay in landscape 1
+01:55 +522: <repository>/apps/mobile/test/gameplay/folding_bridge_native_gameplay_test.dart: 1-4 native tilt lowers and locks the bridge during gameplay in landscape 1
+01:55 +523: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:56 +524: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:56 +525: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:56 +526: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:56 +527: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:56 +528: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:56 +529: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:56 +530: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:56 +531: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:56 +532: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:56 +533: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:56 +534: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:57 +535: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:57 +536: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:57 +537: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:57 +538: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:57 +539: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:57 +540: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:57 +541: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:57 +542: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:57 +543: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:57 +544: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:57 +545: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:57 +546: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:57 +547: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:57 +548: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:57 +549: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:57 +550: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:57 +551: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:57 +552: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:57 +553: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:57 +554: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:57 +555: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:57 +556: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:57 +557: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:57 +558: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:58 +559: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:58 +560: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:58 +561: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:58 +562: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:59 +563: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:59 +564: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:59 +565: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:59 +566: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:59 +567: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:59 +568: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:59 +569: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:59 +570: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:59 +571: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:59 +572: <repository>/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart: balance capture stops on pause and recalibrates after resume
+01:59 +573: <repository>/apps/mobile/test/gameplay/folding_bridge_native_gameplay_test.dart: 1-4 native tilt lowers and locks the bridge during gameplay in landscape 3
+01:59 +574: <repository>/apps/mobile/test/gameplay/folding_bridge_native_gameplay_test.dart: 1-4 native tilt lowers and locks the bridge during gameplay in landscape 3
+01:59 +575: <repository>/apps/mobile/test/gameplay/world/compass_bridge_test.dart: north locks within 30 degrees for every normalized origin and survives input loss
+01:59 +576: <repository>/apps/mobile/test/gameplay/world/compass_bridge_test.dart: east locks within 30 degrees for every normalized origin and survives input loss
+01:59 +577: <repository>/apps/mobile/test/gameplay/world/compass_bridge_test.dart: south locks within 30 degrees for every normalized origin and survives input loss
+01:59 +578: <repository>/apps/mobile/test/gameplay/world/compass_bridge_test.dart: west locks within 30 degrees for every normalized origin and survives input loss
+01:59 +579: <repository>/apps/mobile/test/gameplay/world/compass_bridge_test.dart: wrong, interrupted, stale and weak headings never produce a traversable deck
+01:59 +580: <repository>/apps/mobile/test/gameplay/world/compass_bridge_test.dart: locking defers collision while the traveller intersects the deck
+02:00 +581: <repository>/apps/mobile/test/gameplay/world/prism_circle_test.dart: prism definition 1 preserves its authored angular target semantics
+02:00 +582: <repository>/apps/mobile/test/gameplay/world/prism_circle_test.dart: prism definition 2 preserves its authored angular target semantics
+02:00 +583: <repository>/apps/mobile/test/gameplay/world/spike_geometry_test.dart: spikeUp definition 2 catches base-half contact while preserving safe clearance
+02:00 +584: <repository>/apps/mobile/test/gameplay/world/spike_geometry_test.dart: spikeUp legacy V1 and definition 1 preserve the original half-cell hazard
+02:00 +585: <repository>/apps/mobile/test/gameplay/world/spike_geometry_test.dart: spikeDown definition 2 catches base-half contact while preserving safe clearance
+02:00 +586: <repository>/apps/mobile/test/gameplay/world/spike_geometry_test.dart: spikeDown legacy V1 and definition 1 preserve the original half-cell hazard
+02:00 +587: <repository>/apps/mobile/test/gameplay/world/spike_geometry_test.dart: spikeLeft definition 2 catches base-half contact while preserving safe clearance
+02:00 +588: <repository>/apps/mobile/test/gameplay/world/spike_geometry_test.dart: spikeLeft legacy V1 and definition 1 preserve the original half-cell hazard
+02:00 +589: <repository>/apps/mobile/test/gameplay/world/spike_geometry_test.dart: spikeRight definition 2 catches base-half contact while preserving safe clearance
+02:00 +590: <repository>/apps/mobile/test/gameplay/world/spike_geometry_test.dart: spikeRight legacy V1 and definition 1 preserve the original half-cell hazard
+02:00 +591: <repository>/apps/mobile/test/gameplay/world/spike_geometry_test.dart: embedded spikeUp retains its ten-pixel protrusion and sixteen-pixel interior
+02:00 +592: <repository>/apps/mobile/test/gameplay/world/spike_geometry_test.dart: embedded spikeDown retains its ten-pixel protrusion and sixteen-pixel interior
+02:00 +593: <repository>/apps/mobile/test/gameplay/world/spike_geometry_test.dart: embedded spikeLeft retains its ten-pixel protrusion and sixteen-pixel interior
+02:00 +594: <repository>/apps/mobile/test/gameplay/world/moving_marked_shores_test.dart: railPlatform has full jump coverage above map and follows board position
+02:00 +595: <repository>/apps/mobile/test/gameplay/world/moving_marked_shores_test.dart: railPlatform has full jump coverage above map and follows board position
+02:00 +596: <repository>/apps/mobile/test/gameplay/world/moving_marked_shores_test.dart: railPlatform has full jump coverage above map and follows board position
+02:00 +597: <repository>/apps/mobile/test/gameplay/world/moving_marked_shores_test.dart: railPlatform has full jump coverage above map and follows board position
+02:00 +598: <repository>/apps/mobile/test/gameplay/world/spike_geometry_test.dart: V2 ordinary walking into a ground spike kills and restores spawn
+02:00 +599: <repository>/apps/mobile/test/gameplay/world/moving_marked_shores_test.dart: railPlatform accepts airborne control but only carries supported feet
+02:01 +600: <repository>/apps/mobile/test/gameplay/world/spike_geometry_test.dart: V2 an ordinary held jump clears the ground spike and reaches the goal
+02:01 +601: <repository>/apps/mobile/test/gameplay/world/spike_geometry_test.dart: V2 an ordinary held jump clears the ground spike and reaches the goal
+02:01 +602: <repository>/apps/mobile/test/gameplay/world/spike_geometry_test.dart: V2 an ordinary held jump clears the ground spike and reaches the goal
+02:01 +603: <repository>/apps/mobile/test/gameplay/world/spike_geometry_test.dart: V2 an ordinary held jump clears the ground spike and reaches the goal
+02:01 +604: <repository>/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+02:01 +605: <repository>/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+02:01 +606: <repository>/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+02:01 +607: <repository>/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+02:01 +608: <repository>/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+02:01 +609: <repository>/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+02:02 +610: <repository>/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+02:02 +611: <repository>/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+02:02 +612: <repository>/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+02:02 +613: <repository>/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+02:02 +614: <repository>/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+02:02 +615: <repository>/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+02:02 +616: <repository>/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+02:02 +617: <repository>/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+02:02 +618: <repository>/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+02:03 +619: <repository>/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+02:03 +620: <repository>/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+02:03 +621: <repository>/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+02:03 +622: <repository>/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+02:03 +622 ~1: <repository>/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+02:04 +623 ~1: <repository>/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+02:04 +624 ~1: <repository>/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+02:04 +625 ~1: <repository>/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+02:04 +626 ~1: <repository>/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+02:04 +627 ~1: <repository>/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+02:04 +628 ~1: <repository>/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+02:04 +629 ~1: <repository>/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+02:04 +630 ~1: <repository>/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+02:05 +631 ~1: <repository>/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+02:06 +632 ~1: <repository>/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+02:07 +633 ~1: <repository>/apps/mobile/test/gameplay/pressure_station_widget_test.dart: pressure station captures, adjusts, balances and keeps through its controls
+02:07 +634 ~1: <repository>/apps/mobile/test/gameplay/audio/audio_lifecycle_test.dart: real movement sounds with haptics off; pause, route, background and retry control audio
+02:08 +635 ~1: <repository>/apps/mobile/test/gameplay/audio/audio_lifecycle_test.dart: real movement sounds with haptics off; pause, route, background and retry control audio
+02:08 +636 ~1: <repository>/apps/mobile/test/gameplay/audio/audio_lifecycle_test.dart: real movement sounds with haptics off; pause, route, background and retry control audio
+02:09 +637 ~1: <repository>/apps/mobile/test/gameplay/level_screen_test.dart: actual movement completes the room and Play again starts a fresh attempt
+02:09 +638 ~1: <repository>/apps/mobile/test/gameplay/level_recovery_test.dart: exit and system Back protect unfinished progress with confirmation
+02:09 +639 ~1: <repository>/apps/mobile/test/gameplay/level_recovery_test.dart: exit and system Back protect unfinished progress with confirmation
+02:09 +640 ~1: <repository>/apps/mobile/test/gameplay/level_recovery_test.dart: exit and system Back protect unfinished progress with confirmation
+02:09 +641 ~1: <repository>/apps/mobile/test/gameplay/audio/audio_lifecycle_test.dart: exit waits for stop before removing the game route and disposing audio
+02:09 +642 ~1: <repository>/apps/mobile/test/gameplay/level_screen_test.dart: HUD taps never produce jump and only Space requests a keyboard jump
+02:09 +643 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:09 +644 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:10 +645 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:10 +646 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:10 +647 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:11 +648 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:11 +649 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:11 +650 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:11 +651 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:11 +652 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:12 +653 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:12 +654 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:12 +655 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:12 +656 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:12 +657 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:12 +658 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:12 +659 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:12 +660 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:12 +661 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:12 +662 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:12 +663 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:12 +664 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:12 +665 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:12 +666 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:12 +667 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:12 +668 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:12 +669 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:12 +670 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:12 +671 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:13 +672 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:13 +673 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:13 +674 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:13 +675 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:13 +676 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:13 +677 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:13 +678 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:13 +679 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:13 +680 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:13 +681 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:13 +682 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:13 +683 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:13 +684 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:13 +685 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:13 +686 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:13 +687 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:13 +688 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:14 +689 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:14 +690 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:14 +691 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:16 +692 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:16 +693 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:16 +694 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:16 +695 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:16 +696 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:17 +697 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:17 +698 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:17 +699 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:17 +700 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:17 +701 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:17 +702 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:17 +703 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:18 +704 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:18 +705 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:19 +706 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:19 +707 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:19 +708 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:19 +709 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:20 +710 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:20 +711 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:21 +712 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:21 +713 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 844px / text 1.0
+02:21 +714 ~1: <repository>/apps/mobile/test/gameplay/level_v2_screen_test.dart: native compass opens its gate in play and Retry clears the saved result
+02:22 +715 ~1: <repository>/apps/mobile/test/gameplay/themed_map_scene_test.dart: ordinary cave goals and retained layers remain visible in both scenes
+02:22 +716 ~1: <repository>/apps/mobile/test/gameplay/themed_map_scene_test.dart: ordinary cave goals and retained layers remain visible in both scenes
+02:23 +717 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 640px / text 1.0
+02:23 +718 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 640px / text 1.0
+02:24 +719 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 640px / text 1.0
+02:25 +720 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 640px / text 1.0
+02:25 +721 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 640px / text 1.0
+02:25 +722 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 640px / text 1.0
+02:25 +723 ~1: <repository>/apps/mobile/test/gameplay/compass_station_widget_test.dart: North Garden dial locks the real bridge at 640px / text 1.0
+02:25 +724 ~1: <repository>/apps/mobile/test/gameplay/themed_map_scene_test.dart: ordinary alpine maps render every modular scene without official scenery or changed geometry
+02:25 +725 ~1: <repository>/apps/mobile/test/gameplay/themed_map_scene_test.dart: ordinary alpine maps render every modular scene without official scenery or changed geometry
+02:25 +726 ~1: <repository>/apps/mobile/test/gameplay/themed_map_scene_test.dart: ordinary alpine maps render every modular scene without official scenery or changed geometry
+02:26 +727 ~1: <repository>/apps/mobile/test/gameplay/themed_map_scene_test.dart: ordinary alpine maps render every modular scene without official scenery or changed geometry
+02:26 +728 ~1: <repository>/apps/mobile/test/gameplay/themed_map_scene_test.dart: ordinary alpine maps render every modular scene without official scenery or changed geometry
+02:26 +729 ~1: <repository>/apps/mobile/test/gameplay/themed_map_scene_test.dart: ordinary alpine maps render every modular scene without official scenery or changed geometry
+02:26 +730 ~1: <repository>/apps/mobile/test/gameplay/themed_map_scene_test.dart: ordinary alpine maps render every modular scene without official scenery or changed geometry
+02:26 +731 ~1: <repository>/apps/mobile/test/gameplay/level_v2_screen_test.dart: diagnostic station records equivalent input, replays it and applies only the confirmed result
+02:26 +732 ~1: <repository>/apps/mobile/test/gameplay/level_v2_screen_test.dart: diagnostic station records equivalent input, replays it and applies only the confirmed result
+02:26 +733 ~1: <repository>/apps/mobile/test/gameplay/level_v2_screen_test.dart: diagnostic station records equivalent input, replays it and applies only the confirmed result
+02:27 +734 ~1: <repository>/apps/mobile/test/gameplay/level_v2_screen_test.dart: diagnostic station records equivalent input, replays it and applies only the confirmed result
+02:27 +735 ~1: <repository>/apps/mobile/test/gameplay/level_v2_screen_test.dart: diagnostic station records equivalent input, replays it and applies only the confirmed result
+02:27 +736 ~1: <repository>/apps/mobile/test/gameplay/level_v2_screen_test.dart: diagnostic station records equivalent input, replays it and applies only the confirmed result
+02:27 +737 ~1: <repository>/apps/mobile/test/gameplay/level_v2_screen_test.dart: diagnostic station records equivalent input, replays it and applies only the confirmed result
+02:27 +738 ~1: <repository>/apps/mobile/test/gameplay/level_v2_screen_test.dart: diagnostic station records equivalent input, replays it and applies only the confirmed result
+02:28 +739 ~1: <repository>/apps/mobile/test/gameplay/level_v2_screen_test.dart: diagnostic station records equivalent input, replays it and applies only the confirmed result
+02:28 +740 ~1: <repository>/apps/mobile/test/gameplay/level_v2_screen_test.dart: diagnostic station records equivalent input, replays it and applies only the confirmed result
+02:28 +741 ~1: <repository>/apps/mobile/test/gameplay/level_v2_screen_test.dart: diagnostic station records equivalent input, replays it and applies only the confirmed result
+02:28 +742 ~1: <repository>/apps/mobile/test/gameplay/level_v2_screen_test.dart: diagnostic station records equivalent input, replays it and applies only the confirmed result
+02:29 +743 ~1: <repository>/apps/mobile/test/gameplay/level_v2_screen_test.dart: diagnostic station records equivalent input, replays it and applies only the confirmed result
+02:29 +744 ~1: <repository>/apps/mobile/test/gameplay/level_v2_screen_test.dart: diagnostic station records equivalent input, replays it and applies only the confirmed result
+02:29 +745 ~1: <repository>/apps/mobile/test/gameplay/level_v2_screen_test.dart: diagnostic station records equivalent input, replays it and applies only the confirmed result
+02:29 +746 ~1: <repository>/apps/mobile/test/gameplay/level_v2_screen_test.dart: bundled workshop bytes retain browser export identity and finish through the game surface
+02:29 +747 ~1: <repository>/apps/mobile/test/gameplay/live_world_mechanisms_test.dart: world light targets remain usable in air while ordinary stations stay grounded
+02:29 +748 ~1: <repository>/apps/mobile/test/gameplay/level_v2_screen_test.dart: native rail input leaves movement idle and pause clears capture before Continue
+02:29 +749 ~1: <repository>/apps/mobile/test/gameplay/level_v2_screen_test.dart: native rail input leaves movement idle and pause clears capture before Continue
+02:29 +750 ~1: <repository>/apps/mobile/test/gameplay/level_v2_screen_test.dart: native rail input leaves movement idle and pause clears capture before Continue
+02:29 +751 ~1: <repository>/apps/mobile/test/gameplay/level_v2_screen_test.dart: native rail input leaves movement idle and pause clears capture before Continue
+02:29 +752 ~1: <repository>/apps/mobile/test/gameplay/level_v2_screen_test.dart: native rail input leaves movement idle and pause clears capture before Continue
+02:30 +753 ~1: <repository>/apps/mobile/test/gameplay/level_v2_screen_test.dart: tap-to-hold is explicit, changes direction, releases on pause and can finish with touch semantics
+02:31 +754 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: ordinary world headlamp captures calibrated audio outside a grounded station and releases on pause
+02:31 +755 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: ordinary world headlamp captures calibrated audio outside a grounded station and releases on pause
+02:32 +756 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: ordinary world headlamp captures calibrated audio outside a grounded station and releases on pause
+02:32 +757 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: ordinary world headlamp captures calibrated audio outside a grounded station and releases on pause
+02:32 +758 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: ordinary world headlamp captures calibrated audio outside a grounded station and releases on pause
+02:32 +759 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: ordinary world headlamp captures calibrated audio outside a grounded station and releases on pause
+02:32 +760 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: ordinary world headlamp captures calibrated audio outside a grounded station and releases on pause
+02:33 +761 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: ordinary world headlamp captures calibrated audio outside a grounded station and releases on pause
+02:33 +762 ~1: <repository>/apps/mobile/test/gameplay/pressure_station_test.dart: native and synthetic samples freeze once, then record equivalent ballast and replay exactly
+02:33 +763 ~1: <repository>/apps/mobile/test/gameplay/native_station_input_test.dart: 1-4 wrapped native station matches direct ride tilt and locks the real folding bridge
+02:33 +764 ~1: <repository>/apps/mobile/test/gameplay/native_station_input_test.dart: 1-4 wrapped native station matches direct ride tilt and locks the real folding bridge
+02:33 +765 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: a granted microphone starts capture in ordinary gameplay
+02:33 +766 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: a granted microphone starts capture in ordinary gameplay
+02:33 +767 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: a granted microphone starts capture in ordinary gameplay
+02:33 +768 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: a granted microphone starts capture in ordinary gameplay
+02:34 +769 ~1: <repository>/apps/mobile/test/gameplay/native_station_input_test.dart: three-bearings native magnetic vectors align and lock the actual compass bridge
+02:34 +770 ~1: <repository>/apps/mobile/test/gameplay/native_station_input_test.dart: three-bearings native magnetic vectors align and lock the actual compass bridge
+02:34 +771 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: raw microphone PCM opens the live bellows and linked gate without pausing
+02:34 +772 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: raw microphone PCM opens the live bellows and linked gate without pausing
+02:34 +773 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: raw microphone PCM opens the live bellows and linked gate without pausing
+02:34 +774 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: raw microphone PCM opens the live bellows and linked gate without pausing
+02:34 +775 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: raw microphone PCM opens the live bellows and linked gate without pausing
+02:35 +776 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: raw microphone PCM opens the live bellows and linked gate without pausing
+02:35 +777 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: raw microphone PCM opens the live bellows and linked gate without pausing
+02:35 +778 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: raw microphone PCM opens the live bellows and linked gate without pausing
+02:35 +779 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: raw microphone PCM opens the live bellows and linked gate without pausing
+02:36 +780 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: raw microphone PCM opens the live bellows and linked gate without pausing
+02:36 +781 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: raw microphone PCM opens the live bellows and linked gate without pausing
+02:36 +782 ~1: <repository>/apps/mobile/test/campaign/mobile_content_cleanup_test.dart: (setUpAll)
+02:36 +783 ~1: <repository>/apps/mobile/test/campaign/mobile_content_cleanup_test.dart: (setUpAll)
+02:36 +784 ~1: <repository>/apps/mobile/test/campaign/mobile_content_cleanup_test.dart: (setUpAll)
+02:36 +785 ~1: <repository>/apps/mobile/test/campaign/mobile_content_cleanup_test.dart: (setUpAll)
+02:36 +786 ~1: <repository>/apps/mobile/test/campaign/mobile_content_cleanup_test.dart: (setUpAll)
+02:36 +787 ~1: <repository>/apps/mobile/test/campaign/mobile_content_cleanup_test.dart: (setUpAll)
+02:36 +788 ~1: <repository>/apps/mobile/test/campaign/mobile_content_cleanup_test.dart: (setUpAll)
+02:36 +789 ~1: <repository>/apps/mobile/test/campaign/mobile_content_cleanup_test.dart: (setUpAll)
+02:36 +790 ~1: <repository>/apps/mobile/test/campaign/mobile_content_cleanup_test.dart: (setUpAll)
+02:36 +791 ~1: <repository>/apps/mobile/test/campaign/mobile_content_cleanup_test.dart: (setUpAll)
+02:36 +792 ~1: <repository>/apps/mobile/test/campaign/mobile_content_cleanup_test.dart: (setUpAll)
+02:36 +793 ~1: <repository>/apps/mobile/test/campaign/mobile_content_cleanup_test.dart: (setUpAll)
+02:36 +794 ~1: <repository>/apps/mobile/test/campaign/mobile_content_cleanup_test.dart: (setUpAll)
+02:37 +794 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: a non-latching microphone queues one success until leaving its shore
+02:37 +795 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: a non-latching microphone queues one success until leaving its shore
+02:37 +796 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: a non-latching microphone queues one success until leaving its shore
+02:37 +797 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: a non-latching microphone queues one success until leaving its shore
+02:37 +798 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: a non-latching microphone queues one success until leaving its shore
+02:37 +799 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: a non-latching microphone queues one success until leaving its shore
+02:37 +800 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: a non-latching microphone queues one success until leaving its shore
+02:37 +801 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: a non-latching microphone queues one success until leaving its shore
+02:37 +802 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: a non-latching microphone queues one success until leaving its shore
+02:37 +803 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: a non-latching microphone queues one success until leaving its shore
+02:37 +804 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: a non-latching microphone queues one success until leaving its shore
+02:37 +805 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: a non-latching microphone queues one success until leaving its shore
+02:37 +806 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: a non-latching microphone queues one success until leaving its shore
+02:37 +807 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: a non-latching microphone queues one success until leaving its shore
+02:37 +808 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: a non-latching microphone queues one success until leaving its shore
+02:37 +809 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: a non-latching microphone queues one success until leaving its shore
+02:37 +810 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: a non-latching microphone queues one success until leaving its shore
+02:38 +811 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: a non-latching microphone queues one success until leaving its shore
+02:38 +812 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: a non-latching microphone queues one success until leaving its shore
+02:38 +813 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: a non-latching microphone queues one success until leaving its shore
+02:38 +814 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: a non-latching microphone queues one success until leaving its shore
+02:38 +815 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: a non-latching microphone queues one success until leaving its shore
+02:38 +816 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: a non-latching microphone queues one success until leaving its shore
+02:38 +817 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: a non-latching microphone queues one success until leaving its shore
+02:38 +818 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: a non-latching microphone queues one success until leaving its shore
+02:38 +819 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: a non-latching microphone queues one success until leaving its shore
+02:38 +820 ~1: <repository>/apps/mobile/test/campaign/mobile_content_cleanup_test.dart: windridge-walk retains per-tick feedback across input loss, pause and restart
+02:38 +821 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: pause cancels success still waiting for microphone shutdown
+02:38 +822 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: pause cancels success still waiting for microphone shutdown
+02:38 +823 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: pause cancels success still waiting for microphone shutdown
+02:39 +824 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: pause cancels success still waiting for microphone shutdown
+02:39 +825 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: pause cancels success still waiting for microphone shutdown
+02:39 +826 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: pause cancels success still waiting for microphone shutdown
+02:39 +827 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: pause cancels success still waiting for microphone shutdown
+02:39 +828 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: pause cancels success still waiting for microphone shutdown
+02:39 +829 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: pause cancels success still waiting for microphone shutdown
+02:39 +830 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: pause cancels success still waiting for microphone shutdown
+02:39 +831 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: pause cancels success still waiting for microphone shutdown
+02:39 +832 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: pause cancels success still waiting for microphone shutdown
+02:40 +833 ~1: <repository>/apps/mobile/test/campaign/scenic_handoff_test.dart: restored Sky Tower route clears 5-3 and persists the playable 5-4 journey
+02:40 +834 ~1: <repository>/apps/mobile/test/campaign/scenic_handoff_test.dart: restored Sky Tower route clears 5-3 and persists the playable 5-4 journey
+02:40 +835 ~1: <repository>/apps/mobile/test/campaign/scenic_handoff_test.dart: restored Sky Tower route clears 5-3 and persists the playable 5-4 journey
+02:40 +836 ~1: <repository>/apps/mobile/test/campaign/scenic_handoff_test.dart: restored Sky Tower route clears 5-3 and persists the playable 5-4 journey
+02:40 +837 ~1: <repository>/apps/mobile/test/campaign/scenic_handoff_test.dart: restored Sky Tower route clears 5-3 and persists the playable 5-4 journey
+02:40 +838 ~1: <repository>/apps/mobile/test/campaign/scenic_handoff_test.dart: restored Sky Tower route clears 5-3 and persists the playable 5-4 journey
+02:40 +839 ~1: <repository>/apps/mobile/test/campaign/scenic_handoff_test.dart: restored Sky Tower route clears 5-3 and persists the playable 5-4 journey
+02:40 +840 ~1: <repository>/apps/mobile/test/campaign/scenic_handoff_test.dart: restored Sky Tower route clears 5-3 and persists the playable 5-4 journey
+02:40 +841 ~1: <repository>/apps/mobile/test/campaign/scenic_handoff_test.dart: restored Sky Tower route clears 5-3 and persists the playable 5-4 journey
+02:40 +842 ~1: <repository>/apps/mobile/test/campaign/scenic_handoff_test.dart: restored Sky Tower route clears 5-3 and persists the playable 5-4 journey
+02:40 +843 ~1: <repository>/apps/mobile/test/campaign/scenic_handoff_test.dart: restored Sky Tower route clears 5-3 and persists the playable 5-4 journey
+02:40 +844 ~1: <repository>/apps/mobile/test/campaign/scenic_handoff_test.dart: restored Sky Tower route clears 5-3 and persists the playable 5-4 journey
+02:40 +845 ~1: <repository>/apps/mobile/test/campaign/scenic_handoff_test.dart: restored Sky Tower route clears 5-3 and persists the playable 5-4 journey
+02:40 +846 ~1: <repository>/apps/mobile/test/campaign/scenic_handoff_test.dart: restored Sky Tower route clears 5-3 and persists the playable 5-4 journey
+02:40 +847 ~1: <repository>/apps/mobile/test/campaign/scenic_handoff_test.dart: restored Sky Tower route clears 5-3 and persists the playable 5-4 journey
+02:41 +848 ~1: <repository>/apps/mobile/test/campaign/scenic_handoff_test.dart: restored Sky Tower route clears 5-3 and persists the playable 5-4 journey
+02:41 +849 ~1: <repository>/apps/mobile/test/campaign/scenic_handoff_test.dart: restored Sky Tower route clears 5-3 and persists the playable 5-4 journey
+02:41 +850 ~1: <repository>/apps/mobile/test/campaign/scenic_handoff_test.dart: restored Sky Tower route clears 5-3 and persists the playable 5-4 journey
+02:41 +851 ~1: <repository>/apps/mobile/test/campaign/scenic_handoff_test.dart: restored Sky Tower route clears 5-3 and persists the playable 5-4 journey
+02:41 +852 ~1: <repository>/apps/mobile/test/campaign/scenic_handoff_test.dart: restored Sky Tower route clears 5-3 and persists the playable 5-4 journey
+02:41 +853 ~1: <repository>/apps/mobile/test/campaign/scenic_handoff_test.dart: restored Sky Tower route clears 5-3 and persists the playable 5-4 journey
+02:41 +854 ~1: <repository>/apps/mobile/test/campaign/scenic_handoff_test.dart: restored Sky Tower route clears 5-3 and persists the playable 5-4 journey
+02:41 +855 ~1: <repository>/apps/mobile/test/campaign/scenic_handoff_test.dart: restored Sky Tower route clears 5-3 and persists the playable 5-4 journey
+02:41 +856 ~1: <repository>/apps/mobile/test/campaign/scenic_handoff_test.dart: restored Sky Tower route clears 5-3 and persists the playable 5-4 journey
+02:42 +857 ~1: <repository>/apps/mobile/test/campaign/scenic_handoff_test.dart: restored Sky Tower route clears 5-3 and persists the playable 5-4 journey
+02:42 +858 ~1: <repository>/apps/mobile/test/campaign/scenic_handoff_test.dart: restored Sky Tower route clears 5-3 and persists the playable 5-4 journey
+02:42 +859 ~1: <repository>/apps/mobile/test/campaign/scenic_handoff_test.dart: restored Sky Tower route clears 5-3 and persists the playable 5-4 journey
+02:42 +860 ~1: <repository>/apps/mobile/test/campaign/scenic_handoff_test.dart: restored Sky Tower route clears 5-3 and persists the playable 5-4 journey
+02:43 +861 ~1: <repository>/apps/mobile/test/campaign/checkpoint_resume_widget_test.dart: official exit and cold launch resume a paused checkpoint at text scale 1.0
+02:43 +862 ~1: <repository>/apps/mobile/test/campaign/checkpoint_resume_widget_test.dart: official exit and cold launch resume a paused checkpoint at text scale 1.0
+02:43 +863 ~1: <repository>/apps/mobile/test/campaign/checkpoint_resume_widget_test.dart: official exit and cold launch resume a paused checkpoint at text scale 1.0
+02:44 +864 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: recalibrate clears the attempt and serializes capture without pausing
+02:44 +865 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: recalibrate clears the attempt and serializes capture without pausing
+02:44 +866 ~1: <repository>/apps/mobile/test/campaign/mobile_content_cleanup_test.dart: chime-relay complete route has identical tick-by-tick cues and feedback
+02:44 +867 ~1: <repository>/apps/mobile/test/campaign/checkpoint_resume_widget_test.dart: official exit and cold launch resume a paused checkpoint at text scale 1.8
+02:44 +868 ~1: <repository>/apps/mobile/test/campaign/checkpoint_resume_widget_test.dart: official exit and cold launch resume a paused checkpoint at text scale 1.8
+02:44 +869 ~1: <repository>/apps/mobile/test/campaign/checkpoint_resume_widget_test.dart: official exit and cold launch resume a paused checkpoint at text scale 1.8
+02:44 +870 ~1: <repository>/apps/mobile/test/campaign/checkpoint_resume_widget_test.dart: official exit and cold launch resume a paused checkpoint at text scale 1.8
+02:44 +871 ~1: <repository>/apps/mobile/test/campaign/checkpoint_resume_widget_test.dart: official exit and cold launch resume a paused checkpoint at text scale 1.8
+02:44 +872 ~1: <repository>/apps/mobile/test/campaign/checkpoint_resume_widget_test.dart: official exit and cold launch resume a paused checkpoint at text scale 1.8
+02:45 +873 ~1: <repository>/apps/mobile/test/campaign/checkpoint_resume_widget_test.dart: official exit and cold launch resume a paused checkpoint at text scale 1.8
+02:45 +874 ~1: <repository>/apps/mobile/test/campaign/checkpoint_resume_widget_test.dart: official exit and cold launch resume a paused checkpoint at text scale 1.8
+02:45 +875 ~1: <repository>/apps/mobile/test/campaign/checkpoint_resume_widget_test.dart: official exit and cold launch resume a paused checkpoint at text scale 1.8
+02:45 +876 ~1: <repository>/apps/mobile/test/campaign/checkpoint_resume_widget_test.dart: official exit and cold launch resume a paused checkpoint at text scale 1.8
+02:45 +877 ~1: <repository>/apps/mobile/test/campaign/checkpoint_resume_widget_test.dart: official exit and cold launch resume a paused checkpoint at text scale 1.8
+02:45 +878 ~1: <repository>/apps/mobile/test/campaign/checkpoint_resume_widget_test.dart: official exit and cold launch resume a paused checkpoint at text scale 1.8
+02:45 +879 ~1: <repository>/apps/mobile/test/campaign/checkpoint_resume_widget_test.dart: official exit and cold launch resume a paused checkpoint at text scale 1.8
+02:45 +880 ~1: <repository>/apps/mobile/test/campaign/mobile_content_cleanup_test.dart: needle-walk complete route has identical tick-by-tick cues and feedback
+02:45 +881 ~1: <repository>/apps/mobile/test/campaign/mobile_content_cleanup_test.dart: needle-walk complete route has identical tick-by-tick cues and feedback
+02:45 +882 ~1: <repository>/apps/mobile/test/campaign/mobile_content_cleanup_test.dart: needle-walk complete route has identical tick-by-tick cues and feedback
+02:45 +883 ~1: <repository>/apps/mobile/test/campaign/mobile_content_cleanup_test.dart: needle-walk complete route has identical tick-by-tick cues and feedback
+02:45 +884 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: bad audio and a stopped stream never masquerade as rhythm errors
+02:45 +885 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: bad audio and a stopped stream never masquerade as rhythm errors
+02:45 +886 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: bad audio and a stopped stream never masquerade as rhythm errors
+02:45 +887 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: bad audio and a stopped stream never masquerade as rhythm errors
+02:45 +888 ~1: <repository>/apps/mobile/test/campaign/checkpoint_resume_widget_test.dart: failed save keeps the game available and retry permits exit
+02:45 +889 ~1: <repository>/apps/mobile/test/campaign/checkpoint_resume_widget_test.dart: failed save keeps the game available and retry permits exit
+02:46 +890 ~1: <repository>/apps/mobile/test/campaign/checkpoint_resume_widget_test.dart: failed save keeps the game available and retry permits exit
+02:46 +891 ~1: <repository>/apps/mobile/test/gameplay/live_microphone_gameplay_test.dart: recalibration retains a completed mechanism and visited checkpoint
+02:46 +892 ~1: <repository>/apps/mobile/test/campaign/mobile_content_cleanup_test.dart: homeward-light complete route has identical tick-by-tick cues and feedback
+02:47 +893 ~1: <repository>/apps/mobile/test/campaign/mobile_content_cleanup_test.dart: homeward-light complete route has identical tick-by-tick cues and feedback
+02:47 +894 ~1: <repository>/apps/mobile/test/campaign/mobile_content_cleanup_test.dart: homeward-light complete route has identical tick-by-tick cues and feedback
+02:47 +895 ~1: <repository>/apps/mobile/test/campaign/mobile_content_cleanup_test.dart: homeward-light complete route has identical tick-by-tick cues and feedback
+02:47 +896 ~1: <repository>/apps/mobile/test/campaign/mobile_content_cleanup_test.dart: homeward-light complete route has identical tick-by-tick cues and feedback
+02:48 +897 ~1: <repository>/apps/mobile/test/campaign/checkpoint_resume_widget_test.dart: starting from the selector requires confirmation and preserves a cancelled checkpoint
+02:48 +898 ~1: <repository>/apps/mobile/test/campaign/checkpoint_resume_widget_test.dart: starting from the selector requires confirmation and preserves a cancelled checkpoint
+02:48 +899 ~1: <repository>/apps/mobile/test/campaign/checkpoint_resume_widget_test.dart: starting from the selector requires confirmation and preserves a cancelled checkpoint
+02:48 +900 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-844x390 keeps selection, optional guides and launch usable
+02:49 +901 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-844x390 keeps selection, optional guides and launch usable
+02:49 +902 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-844x390 keeps selection, optional guides and launch usable
+02:49 +903 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-844x390 keeps selection, optional guides and launch usable
+02:49 +904 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-844x390 keeps selection, optional guides and launch usable
+02:49 +905 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-844x390 keeps selection, optional guides and launch usable
+02:49 +906 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-844x390 keeps selection, optional guides and launch usable
+02:49 +907 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-844x390 keeps selection, optional guides and launch usable
+02:49 +908 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-844x390 keeps selection, optional guides and launch usable
+02:49 +909 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-844x390 keeps selection, optional guides and launch usable
+02:49 +910 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-844x390 keeps selection, optional guides and launch usable
+02:49 +911 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-844x390 keeps selection, optional guides and launch usable
+02:49 +912 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-844x390 keeps selection, optional guides and launch usable
+02:49 +913 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-844x390 keeps selection, optional guides and launch usable
+02:49 +914 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-844x390 keeps selection, optional guides and launch usable
+02:49 +915 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-844x390 keeps selection, optional guides and launch usable
+02:49 +916 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-844x390 keeps selection, optional guides and launch usable
+02:49 +917 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-844x390 keeps selection, optional guides and launch usable
+02:49 +918 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-844x390 keeps selection, optional guides and launch usable
+02:49 +919 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-844x390 keeps selection, optional guides and launch usable
+02:49 +920 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-844x390 keeps selection, optional guides and launch usable
+02:49 +921 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-844x390 keeps selection, optional guides and launch usable
+02:49 +922 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-844x390 keeps selection, optional guides and launch usable
+02:49 +923 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-844x390 keeps selection, optional guides and launch usable
+02:50 +924 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-844x390 keeps selection, optional guides and launch usable
+02:50 +925 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-844x390 keeps selection, optional guides and launch usable
+02:50 +926 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-844x390 keeps selection, optional guides and launch usable
+02:51 +927 ~1: <repository>/apps/mobile/test/campaign/alpine_campaign_test.dart: 5-2 unlocks after 5-1, persists a scenic checkpoint and completes only at sunrise
+02:51 +928 ~1: <repository>/apps/mobile/test/campaign/checkpoint_resume_widget_test.dart: bundled Firstlight Quay saves, exits, resumes through its guide and completes
+02:52 +929 ~1: <repository>/apps/mobile/test/campaign/checkpoint_resume_widget_test.dart: bundled Firstlight Quay saves, exits, resumes through its guide and completes
+02:52 +930 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-568x320 keeps selection, optional guides and launch usable
+02:52 +931 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-568x320 keeps selection, optional guides and launch usable
+02:52 +932 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-568x320 keeps selection, optional guides and launch usable
+02:53 +933 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-568x320 keeps selection, optional guides and launch usable
+02:53 +934 ~1: <repository>/apps/mobile/test/campaign/round_door_campaign_test.dart: 5-4 unlocks after the scenic journey, restores gifts and clears only at the last door
+02:53 +935 ~1: <repository>/apps/mobile/test/campaign/round_door_campaign_test.dart: 5-4 unlocks after the scenic journey, restores gifts and clears only at the last door
+02:53 +936 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-large-text keeps selection, optional guides and launch usable
+02:53 +937 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-large-text keeps selection, optional guides and launch usable
+02:53 +938 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-large-text keeps selection, optional guides and launch usable
+02:53 +939 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-large-text keeps selection, optional guides and launch usable
+02:53 +940 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-large-text keeps selection, optional guides and launch usable
+02:53 +941 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-large-text keeps selection, optional guides and launch usable
+02:53 +942 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-large-text keeps selection, optional guides and launch usable
+02:53 +943 ~1: <repository>/apps/mobile/test/campaign/campaign_layout_test.dart: journey-large-text keeps selection, optional guides and launch usable
+02:54 +944 ~1: <repository>/apps/mobile/test/campaign/campus_colour_retirement_test.dart: retired stage disappears, numbering closes, previous clears and Chapter 5 unlock survive
+02:54 +945 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: (setUpAll)
+02:54 +946 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: (setUpAll)
+02:54 +947 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: (setUpAll)
+02:54 +948 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: (setUpAll)
+02:55 +949 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: (setUpAll)
+02:55 +949 ~1: <repository>/apps/mobile/test/campaign/campus_art_test.dart: (setUpAll)
+02:55 +949 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+02:55 +950 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+02:55 +951 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+02:55 +952 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+02:56 +953 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+02:56 +954 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+02:56 +955 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+02:56 +956 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+02:56 +957 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+02:56 +958 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+02:57 +959 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+02:57 +960 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+02:57 +961 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+02:57 +962 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+02:57 +963 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+02:57 +964 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+02:58 +965 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+02:58 +966 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+02:58 +967 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+02:58 +968 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+02:58 +969 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+02:58 +970 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+02:58 +971 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+02:58 +972 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+02:58 +973 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+02:58 +974 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+02:59 +975 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+02:59 +976 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+02:59 +977 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+02:59 +978 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+02:59 +979 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+02:59 +980 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+03:00 +980 ~1: <repository>/apps/mobile/test/campaign/campus_baseline_capture_test.dart: P0 evidence export is opt-in
+  Skip: Set SWAYBOUND_CAMPUS_CAPTURE to a new output directory.
+03:00 +980 ~2: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+03:01 +981 ~2: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+03:02 +982 ~2: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+03:02 +983 ~2: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+03:02 +983 ~2: <repository>/apps/mobile/test/campaign/progress_v3_compatibility_test.dart: local device diagnostic copies load without changing any resume or clear
+  Skip: Local private diagnostic files are opt-in and never committed.
+03:02 +983 ~3: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+03:03 +984 ~3: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+03:04 +985 ~3: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+03:04 +986 ~3: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+03:04 +987 ~3: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+03:04 +988 ~3: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+03:04 +989 ~3: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+03:04 +990 ~3: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+03:04 +991 ~3: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+03:04 +992 ~3: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+03:04 +993 ~3: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+03:04 +994 ~3: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+03:04 +995 ~3: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+03:05 +996 ~3: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+03:06 +997 ~3: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+03:06 +998 ~3: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+03:06 +999 ~3: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+03:06 +1000 ~3: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+03:06 +1001 ~3: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+03:06 +1002 ~3: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+03:06 +1003 ~3: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+03:06 +1004 ~3: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+03:06 +1005 ~3: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+03:06 +1006 ~3: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+03:06 +1007 ~3: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+03:06 +1008 ~3: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: normal home opens chapter five, its guide and the full campaign menu
+03:07 +1009 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit phone without changing maps or input lifecycle
+03:08 +1010 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit phone without changing maps or input lifecycle
+03:09 +1011 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit phone without changing maps or input lifecycle
+03:09 +1012 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit phone without changing maps or input lifecycle
+03:09 +1013 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit phone without changing maps or input lifecycle
+03:09 +1014 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit phone without changing maps or input lifecycle
+03:09 +1015 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit phone without changing maps or input lifecycle
+03:09 +1016 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit phone without changing maps or input lifecycle
+03:09 +1017 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit phone without changing maps or input lifecycle
+03:09 +1018 ~3: <repository>/apps/mobile/test/campaign/campus_campaign_test.dart: Home opens all fourteen campus stages with shared controls and hands 4-4 to 5-1
+03:10 +1019 ~3: <repository>/apps/mobile/test/campaign/campus_campaign_test.dart: Home opens all fourteen campus stages with shared controls and hands 4-4 to 5-1
+03:10 +1020 ~3: <repository>/apps/mobile/test/campaign/campus_campaign_test.dart: Home opens all fourteen campus stages with shared controls and hands 4-4 to 5-1
+03:11 +1021 ~3: <repository>/apps/mobile/test/campaign/campus_campaign_test.dart: Home opens all fourteen campus stages with shared controls and hands 4-4 to 5-1
+03:11 +1022 ~3: <repository>/apps/mobile/test/campaign/campus_campaign_test.dart: Home opens all fourteen campus stages with shared controls and hands 4-4 to 5-1
+03:11 +1023 ~3: <repository>/apps/mobile/test/campaign/campus_campaign_test.dart: Home opens all fourteen campus stages with shared controls and hands 4-4 to 5-1
+03:11 +1024 ~3: <repository>/apps/mobile/test/campaign/campus_campaign_test.dart: Home opens all fourteen campus stages with shared controls and hands 4-4 to 5-1
+03:12 +1025 ~3: <repository>/apps/mobile/test/campaign/campus_campaign_test.dart: Home opens all fourteen campus stages with shared controls and hands 4-4 to 5-1
+03:12 +1026 ~3: <repository>/apps/mobile/test/campaign/campus_campaign_test.dart: Home opens all fourteen campus stages with shared controls and hands 4-4 to 5-1
+03:12 +1027 ~3: <repository>/apps/mobile/test/campaign/campus_campaign_test.dart: Home opens all fourteen campus stages with shared controls and hands 4-4 to 5-1
+03:12 +1028 ~3: <repository>/apps/mobile/test/campaign/campus_campaign_test.dart: Home opens all fourteen campus stages with shared controls and hands 4-4 to 5-1
+03:13 +1029 ~3: <repository>/apps/mobile/test/campaign/campus_campaign_test.dart: Home opens all fourteen campus stages with shared controls and hands 4-4 to 5-1
+03:13 +1030 ~3: <repository>/apps/mobile/test/campaign/campus_campaign_test.dart: Home opens all fourteen campus stages with shared controls and hands 4-4 to 5-1
+03:13 +1031 ~3: <repository>/apps/mobile/test/campaign/campus_campaign_test.dart: Home opens all fourteen campus stages with shared controls and hands 4-4 to 5-1
+03:13 +1032 ~3: <repository>/apps/mobile/test/campaign/campus_campaign_test.dart: Home opens all fourteen campus stages with shared controls and hands 4-4 to 5-1
+03:14 +1033 ~3: <repository>/apps/mobile/test/campaign/campus_campaign_test.dart: Home opens all fourteen campus stages with shared controls and hands 4-4 to 5-1
+03:14 +1034 ~3: <repository>/apps/mobile/test/campaign/campus_campaign_test.dart: Home opens all fourteen campus stages with shared controls and hands 4-4 to 5-1
+03:14 +1035 ~3: <repository>/apps/mobile/test/campaign/campus_campaign_test.dart: Home opens all fourteen campus stages with shared controls and hands 4-4 to 5-1
+03:15 +1036 ~3: <repository>/apps/mobile/test/campaign/campus_campaign_test.dart: Home opens all fourteen campus stages with shared controls and hands 4-4 to 5-1
+03:15 +1037 ~3: <repository>/apps/mobile/test/campaign/campus_campaign_test.dart: Home opens all fourteen campus stages with shared controls and hands 4-4 to 5-1
+03:15 +1038 ~3: <repository>/apps/mobile/test/campaign/campus_campaign_test.dart: Home opens all fourteen campus stages with shared controls and hands 4-4 to 5-1
+03:15 +1039 ~3: <repository>/apps/mobile/test/campaign/campus_campaign_test.dart: Home opens all fourteen campus stages with shared controls and hands 4-4 to 5-1
+03:17 +1040 ~3: <repository>/apps/mobile/test/campaign/campus_campaign_test.dart: Home opens all fourteen campus stages with shared controls and hands 4-4 to 5-1
+03:18 +1041 ~3: <repository>/apps/mobile/test/campaign/campus_campaign_test.dart: Home opens all fourteen campus stages with shared controls and hands 4-4 to 5-1
+03:18 +1042 ~3: <repository>/apps/mobile/test/campaign/campus_campaign_test.dart: Home opens all fourteen campus stages with shared controls and hands 4-4 to 5-1
+03:19 +1043 ~3: <repository>/apps/mobile/test/campaign/campus_campaign_test.dart: Home opens all fourteen campus stages with shared controls and hands 4-4 to 5-1
+03:19 +1044 ~3: <repository>/apps/mobile/test/campaign/campus_campaign_test.dart: Home opens all fourteen campus stages with shared controls and hands 4-4 to 5-1
+03:20 +1045 ~3: <repository>/apps/mobile/test/campaign/campus_campaign_test.dart: Home opens all fourteen campus stages with shared controls and hands 4-4 to 5-1
+03:21 +1046 ~3: <repository>/apps/mobile/test/campaign/campus_campaign_test.dart: Home opens all fourteen campus stages with shared controls and hands 4-4 to 5-1
+03:22 +1047 ~3: <repository>/apps/mobile/test/campaign/campus_campaign_test.dart: Home opens all fourteen campus stages with shared controls and hands 4-4 to 5-1
+03:22 +1048 ~3: <repository>/apps/mobile/test/campaign/campus_campaign_test.dart: Home opens all fourteen campus stages with shared controls and hands 4-4 to 5-1
+03:23 +1049 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit 20x9 without changing maps or input lifecycle
+03:23 +1050 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit 20x9 without changing maps or input lifecycle
+03:23 +1051 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit 20x9 without changing maps or input lifecycle
+03:24 +1052 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit 20x9 without changing maps or input lifecycle
+03:25 +1053 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit 20x9 without changing maps or input lifecycle
+03:25 +1054 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit 20x9 without changing maps or input lifecycle
+03:25 +1055 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit 20x9 without changing maps or input lifecycle
+03:25 +1056 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit 20x9 without changing maps or input lifecycle
+03:25 +1057 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit 20x9 without changing maps or input lifecycle
+03:25 +1058 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit 20x9 without changing maps or input lifecycle
+03:26 +1059 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit 20x9 without changing maps or input lifecycle
+03:26 +1060 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit 20x9 without changing maps or input lifecycle
+03:26 +1061 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit 20x9 without changing maps or input lifecycle
+03:26 +1062 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit 20x9 without changing maps or input lifecycle
+03:26 +1063 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit 20x9 without changing maps or input lifecycle
+03:27 +1064 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit 20x9 without changing maps or input lifecycle
+03:27 +1065 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit 20x9 without changing maps or input lifecycle
+03:27 +1066 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit 20x9 without changing maps or input lifecycle
+03:27 +1067 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit 20x9 without changing maps or input lifecycle
+03:27 +1068 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit 20x9 without changing maps or input lifecycle
+03:28 +1069 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit 20x9 without changing maps or input lifecycle
+03:28 +1070 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit 20x9 without changing maps or input lifecycle
+03:28 +1071 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit 20x9 without changing maps or input lifecycle
+03:28 +1072 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit 20x9 without changing maps or input lifecycle
+03:28 +1073 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit 20x9 without changing maps or input lifecycle
+03:28 +1074 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit 20x9 without changing maps or input lifecycle
+03:29 +1075 ~3: <repository>/apps/mobile/test/campaign/campus_art_test.dart: fourteen official entry screens fit 20x9 without changing maps or input lifecycle
+03:29 +1076 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:29 +1077 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:29 +1078 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:29 +1079 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:29 +1080 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:30 +1081 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:30 +1082 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:30 +1083 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:30 +1084 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:30 +1085 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:30 +1086 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:30 +1087 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:30 +1088 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:31 +1089 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:31 +1090 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:31 +1091 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:31 +1092 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:31 +1093 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:31 +1094 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:32 +1095 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:32 +1096 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:32 +1097 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:32 +1098 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:32 +1099 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:32 +1100 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:32 +1101 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:32 +1102 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:33 +1103 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:33 +1104 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:34 +1105 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:34 +1106 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:34 +1107 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:34 +1108 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:35 +1109 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:35 +1110 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:35 +1111 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:36 +1112 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:36 +1113 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:36 +1114 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:36 +1115 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:36 +1116 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:36 +1117 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:37 +1118 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:37 +1119 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:37 +1120 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:37 +1121 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:37 +1122 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:37 +1123 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:37 +1124 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:37 +1125 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:37 +1126 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:38 +1127 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:38 +1128 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:38 +1129 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:38 +1130 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:38 +1131 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:38 +1132 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:38 +1133 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:38 +1134 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:38 +1135 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:39 +1136 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:39 +1137 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:39 +1138 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:39 +1139 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:39 +1140 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:39 +1141 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:39 +1142 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:41 +1143 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:41 +1144 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:41 +1145 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:41 +1146 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:41 +1147 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:41 +1148 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:41 +1149 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:41 +1150 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:41 +1151 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:41 +1152 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:41 +1153 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:41 +1154 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:41 +1155 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:41 +1156 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:41 +1157 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:41 +1158 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:41 +1159 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:42 +1160 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:43 +1161 ~3: <repository>/apps/mobile/test/round_door/scene_capture_test.dart: production art renders all regions, gift stages and actor scale
+03:44 +1162 ~3: <repository>/apps/mobile/test/story/story_entry_test.dart: official Home auto intro once; unlocked replay preserves campaign, story and selected card
+03:47 +1163 ~3: All tests passed!
