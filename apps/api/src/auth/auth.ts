@@ -46,7 +46,7 @@ export function createAuth(config: AppConfig, database: Database, mail: MailCapt
         }
       }),
     },
-    advanced: { ...authOptions.advanced, ipAddress: { ipAddressHeaders: ['x-swaybound-client-ip'] } },
+    advanced: { ...authOptions.advanced, useSecureCookies: config.production, ipAddress: { ipAddressHeaders: ['x-swaybound-client-ip'] } },
     emailVerification: {
       ...authOptions.emailVerification,
       sendVerificationEmail: async ({ user, url }) => {

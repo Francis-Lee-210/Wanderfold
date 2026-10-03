@@ -6,7 +6,7 @@ import { createServer } from 'vite'
 import { canonicalHash, createLevelV2 } from '@journalocracy/contracts'
 
 const root = fileURLToPath(new URL('../../..', import.meta.url))
-const evidence = process.env.PROJECT_NAVIGATION_EVIDENCE_DIRECTORY ?? fileURLToPath(new URL('../../../docs/evidence/2026-10-01-issue84/', import.meta.url))
+const evidence = process.env.PROJECT_NAVIGATION_EVIDENCE_DIRECTORY ?? process.env.EVIDENCE_DIR ?? fileURLToPath(new URL('../../../docs/evidence/2026-10-01-issue84/', import.meta.url))
 const originalId = '8eebeb3a-1b30-400e-8626-748884bd69ed'
 const originalDocument = createLevelV2('Project link rehearsal')
 const originalHash = await canonicalHash(originalDocument)

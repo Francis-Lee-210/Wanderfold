@@ -1,14 +1,20 @@
 import { canonicalHash, parseLevelV1, parseLevelV2 } from '@journalocracy/contracts'
 import type { LevelDocumentV1, LevelDocumentV2 } from '@journalocracy/contracts'
 
-export function configuredApiOrigin(value: unknown): string {
+export function configuredApiOrigin(value: unknown, production = false): string {
+  // Relative URLs keep the deployed bundle on its own HTTPS origin and avoid
+  // baking a staging hostname into the production artifact.
+  if (production) {
+    if (value !== undefined && value !== '') throw new Error('Production uses the page origin; omit VITE_API_ORIGIN.')
+    return ''
+  }
   if (value === undefined) return 'http://127.0.0.1:3000'
   let url: URL
   try { url = new URL(String(value)) } catch { throw new Error('VITE_API_ORIGIN must be an HTTP loopback origin.') }
   if (url.protocol !== 'http:' || !['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname) || url.username || url.password || url.pathname !== '/' || url.search || url.hash || url.port === '0') throw new Error('VITE_API_ORIGIN must be an HTTP loopback origin.')
   return url.origin
 }
-export const API_ORIGIN = configuredApiOrigin(import.meta.env.VITE_API_ORIGIN)
+export const API_ORIGIN = configuredApiOrigin(import.meta.env.VITE_API_ORIGIN, import.meta.env.PROD)
 export const ACCESS_CHANGED_EVENT = 'swaybound-access-changed'
 export interface Account { id: string; name: string; username?: string | null; email: string | null; emailVerified: boolean; pendingEmail?: string | null; role: 'author' | 'admin' }
 export interface DraftSummary { id: string; title: string; schemaVersion: 1 | 2; revision: number; contentHash: string; archivedAt: string | null; createdAt: string; updatedAt: string }
@@ -31,12 +37,12 @@ function retryTime(response: Response): number | null {
 }
 type Transport = typeof fetch
 function object(value: unknown): Record<string, unknown> {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('The local server returned an invalid response.')
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('The server returned an invalid response.')
   return value as Record<string, unknown>
 }
 function summary(value: unknown): DraftSummary {
   const record = object(value)
-  if (typeof record.id !== 'string' || !/^[0-9a-f-]{36}$/i.test(record.id) || typeof record.title !== 'string' || record.title.length > 80 || (record.schemaVersion !== 1 && record.schemaVersion !== 2) || !Number.isInteger(record.revision) || Number(record.revision) < 1 || typeof record.contentHash !== 'string' || !/^[a-f0-9]{64}$/.test(record.contentHash) || ![record.createdAt, record.updatedAt].every(date => typeof date === 'string' && Number.isFinite(Date.parse(date))) || !(record.archivedAt === null || (typeof record.archivedAt === 'string' && Number.isFinite(Date.parse(record.archivedAt))))) throw new Error('The local server returned invalid draft metadata.')
+  if (typeof record.id !== 'string' || !/^[0-9a-f-]{36}$/i.test(record.id) || typeof record.title !== 'string' || record.title.length > 80 || (record.schemaVersion !== 1 && record.schemaVersion !== 2) || !Number.isInteger(record.revision) || Number(record.revision) < 1 || typeof record.contentHash !== 'string' || !/^[a-f0-9]{64}$/.test(record.contentHash) || ![record.createdAt, record.updatedAt].every(date => typeof date === 'string' && Number.isFinite(Date.parse(date))) || !(record.archivedAt === null || (typeof record.archivedAt === 'string' && Number.isFinite(Date.parse(record.archivedAt))))) throw new Error('The server returned invalid draft metadata.')
   return { id: record.id, title: record.title, schemaVersion: record.schemaVersion as 1 | 2, revision: Number(record.revision), contentHash: record.contentHash, archivedAt: record.archivedAt as string | null, createdAt: record.createdAt as string, updatedAt: record.updatedAt as string }
 }
 export async function readServerDraft(value: unknown): Promise<ServerDraft> {
@@ -58,7 +64,7 @@ export class LocalApi {
     let response: Response
     try {
       response = await this.transport(`${API_ORIGIN}${path}`, { method: body === undefined ? 'GET' : method, credentials: 'include', cache: 'no-store', signal: signal ? AbortSignal.any([signal, timeout]) : timeout, headers: { ...(body === undefined ? {} : { 'Content-Type': 'application/json' }), ...(this.owner ? { 'X-Swaybound-Account': this.owner } : {}) }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) })
-    } catch { throw new RequestError(0, 'CONNECTION_FAILED', 'Could not reach the local server. Your map remains in the editor. Check the local API and retry.') }
+    } catch { throw new RequestError(0, 'CONNECTION_FAILED', 'Could not reach the server. Your map remains in the editor. Check your connection and retry.') }
     const value: unknown = await response.json().catch(() => null)
     if (!response.ok) {
       const error = value && typeof value === 'object' ? value as Record<string, unknown> : {}
@@ -66,7 +72,7 @@ export class LocalApi {
       if (this.owner && (response.status === 401 || ['EMAIL_UNVERIFIED', 'MODERATOR_REQUIRED', 'SESSION_CHANGED'].includes(code))) {
         window.dispatchEvent(new Event(ACCESS_CHANGED_EVENT))
       }
-      throw new RequestError(response.status, code, typeof error.message === 'string' ? error.message : 'The local server could not complete this request.', response.status === 429 ? retryTime(response) : null)
+      throw new RequestError(response.status, code, typeof error.message === 'string' ? error.message : 'The server could not complete this request.', response.status === 429 ? retryTime(response) : null)
     }
     return value
   }

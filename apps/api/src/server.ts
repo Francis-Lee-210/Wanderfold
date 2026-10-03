@@ -13,7 +13,7 @@ const app = buildApp({ logger: {
 try {
   await app.listen({ host: config.host, port: config.port })
 } catch {
-  app.log.error('Local API startup failed; check configuration and migrations')
+  app.log.error('API startup failed; check configuration, Web build and migrations')
   await app.close()
   process.exit(1)
 }
