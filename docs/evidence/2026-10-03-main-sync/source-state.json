@@ -1,0 +1,22 @@
+{
+  "router": {
+    "all_original_local_edits_preserved": true,
+    "unexpected_deltas": [],
+    "head": "29b2f2e7eb5c82a0f8db96b2e4dc13294e36fe41",
+    "new_commits": 0,
+    "staged_changes": []
+  },
+  "security": {
+    "all_original_local_edits_preserved": true,
+    "unexpected_deltas": [],
+    "head": "29b2f2e7eb5c82a0f8db96b2e4dc13294e36fe41",
+    "new_commits": 0,
+    "staged_changes": []
+  },
+  "overlapping_paths": [
+    "apps/web/src/editor/WorkshopBoundary.test.tsx",
+    "docs/FOUNDATION_MAINTENANCE_NOTES.md"
+  ],
+  "three_way_conflicts": [],
+  "fetched_main": "29b2f2e7eb5c82a0f8db96b2e4dc13294e36fe41"
+}
