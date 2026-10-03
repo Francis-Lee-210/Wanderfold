@@ -15,7 +15,9 @@ import { HelpButton } from '../learn/HelpButton'
 import { topicForComponent } from '../learn/topics'
 import { pauseForGuide } from '../learn/playtest-help'
 
-export default function PlaytestDialog({ document: level, onClose }: { document: LevelDocumentV2; onClose: () => void }) {
+type PlaytestProgress = 'loaded' | 'completed'
+
+export default function PlaytestDialog({ document: level, onClose, onProgress }: { document: LevelDocumentV2; onClose: () => void; onProgress?: (status: PlaytestProgress) => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [session, setSession] = useState<DesktopSession | null>(null)
   const [error, setError] = useState('')
@@ -37,17 +39,19 @@ export default function PlaytestDialog({ document: level, onClose }: { document:
   }, [level, retry])
   return createPortal(<dialog ref={dialog} className="desktop-playtest-dialog" aria-labelledby="desktop-playtest-title" onCancel={event => { event.preventDefault(); session?.command({ type: 'pause', paused: true }) }}>
     <header className="desktop-playtest-header"><div><span className="desktop-playtest-eyebrow">DESKTOP PLAYTEST · CURRENT DRAFT</span><h2 id="desktop-playtest-title">{level.title}</h2></div><button onClick={onClose}>Return to editor ↗</button></header>
-    {session ? <PlaytestRun level={level} session={session} /> : <div className="desktop-playtest-loading" role={error ? 'alert' : 'status'}><p>{error || 'Preparing your stage…'}</p>{error && <button onClick={() => { setError(''); setRetry(value => value + 1) }}>Retry loading</button>}</div>}
+    {session ? <PlaytestRun level={level} session={session} onProgress={onProgress} /> : <div className="desktop-playtest-loading" role={error ? 'alert' : 'status'}><p>{error || 'Preparing your stage…'}</p>{error && <button onClick={() => { setError(''); setRetry(value => value + 1) }}>Retry loading</button>}</div>}
     <footer className="desktop-playtest-footer">A / D or ← / → move · Space jumps{level.entities.some(e => e.kind === 'climbWall') && ' · W / S or ↑ / ↓ climb'} · R restarts · Escape pauses · E focuses sensor controls</footer>
   </dialog>, document.body)
 }
 
-function PlaytestRun({ level, session }: { level: LevelDocumentV2; session: DesktopSession }) {
+function PlaytestRun({ level, session, onProgress }: { level: LevelDocumentV2; session: DesktopSession; onProgress?: (status: PlaytestProgress) => void }) {
   const state = useSyncExternalStore(session.subscribe, session.getSnapshot)
   const canvas = useRef<HTMLCanvasElement>(null)
   const controls = useRef<HTMLElement>(null)
   const [error, setError] = useState('')
   const [help, setHelp] = useState<string | null>(null)
+  const progressCallback = useRef(onProgress)
+  useEffect(() => { progressCallback.current = onProgress }, [onProgress])
   function openGuide(id: string) { pauseForGuide(session); setHelp(id) }
   const hasTransport = level.entities.some(entity => entity.kind === 'ferryPlatform' || entity.kind === 'tiltElevator')
   const hasStationarySensor = level.entities.some(entity => entity.binding && entity.kind !== 'ferryPlatform' && entity.kind !== 'tiltElevator')
@@ -70,13 +74,19 @@ function PlaytestRun({ level, session }: { level: LevelDocumentV2; session: Desk
     }
     const observer = new ResizeObserver(resize); observer.observe(node); resize()
     let frame = 0; let last = 0; let published = 0; let failed = false
+    let active = true; let loaded = false; let completed = false
     const animate = (now: number) => {
+      if (!active) return
       try {
         session.advance(last ? (now - last) / 1000 : 0)
         const current = session.getSnapshot()
         last = current.paused && !current.station ? 0 : now
         ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
         renderDesktopPlaytest(ctx, size, level, session.getSnapshot())
+        // Evidence is emitted only after a successful runtime/render frame.
+        // Opening a dialog or loading its bundle is not a played route.
+        if (!loaded) { loaded = true; progressCallback.current?.('loaded') }
+        if (!completed && current.phase === 'completed' && !current.station) { completed = true; progressCallback.current?.('completed') }
         if (now - published >= 100) { session.notify(); published = now }
         frame = requestAnimationFrame(animate)
       } catch (failure) {
@@ -113,6 +123,7 @@ function PlaytestRun({ level, session }: { level: LevelDocumentV2; session: Desk
     if (document.hidden || !document.hasFocus()) pause()
     frame = requestAnimationFrame(animate)
     return () => {
+      active = false
       cancelAnimationFrame(frame); observer.disconnect(); unsubscribeClock(); session.clearKeys()
       root.removeEventListener('keydown', keydown); root.removeEventListener('keyup', keyup)
       window.removeEventListener('blur', pause); document.removeEventListener('visibilitychange', visibility)

@@ -6,6 +6,7 @@ import type { ResizeAnalysis } from '../core/resize-analysis'
 import { SYMBOLS } from './paper-renderer'
 import type { ValidationIssue } from '@journalocracy/contracts'
 import { HelpButton } from '../../learn/HelpButton'
+import { componentDirectionGuidance } from '../authoring-guidance'
 import { topicForComponent } from '../../learn/topics'
 
 type Run = (action: () => unknown) => void
@@ -123,7 +124,6 @@ export function Inspector({ snapshot, model, run, placingShore, onPlaceShore, re
   return <aside className="inspector" aria-label="Map inspector">
     <div className="panel-heading"><span>03 / DETAILS</span><span>{snapshot.selectedIds.length ? `${snapshot.selectedIds.length} selected` : 'Map'}</span></div>
     <AuthoringChecks issues={snapshot.playableIssues} document={document} model={model} onFocusTitle={onFocusTitle} />
-    <ResizePanel document={document} resize={resize} onHelp={onHelp} />
     {item && definition ? <>
       <div className="inspector-title"><span className={`large-symbol category-${definition.category}`}>{SYMBOLS[item.kind]}</span><div><div className="guide-heading"><h2>{definition.label}</h2><HelpButton topic={topicForComponent(item.kind)} onOpen={onHelp} /></div><p>{definition.category} · {item.width} × {item.height}</p></div></div>
       <section className="inspector-section"><h3>Placement</h3><div className="field-pair">
@@ -132,6 +132,7 @@ export function Inspector({ snapshot, model, run, placingShore, onPlaceShore, re
         <NumberField label={item.kind === 'foldingBridge' ? 'Bridge length' : 'Width'} value={item.width} min={definition.width[0]} max={definition.width[1]} commit={width => run(() => model.editEntity(item.id, { width }))} />
         <NumberField label="Height" value={item.height} min={definition.height[0]} max={definition.height[1]} commit={height => run(() => model.editEntity(item.id, { height }))} />
       </div></section>
+      {componentDirectionGuidance(item.kind) && <p className="micro-copy">{componentDirectionGuidance(item.kind)}</p>}
       {item.kind === 'foldingBridge' && <p className="micro-copy">The anchor is the horizontal landing span. Right folds from its left hinge; left folds from its right hinge. The pale area above it must stay empty. Put the activation area on a solid shore. Tilt toward the arrow, align briefly, then cross after the bridge locks.</p>}
       {item.kind === 'ferryPlatform' && <p className="micro-copy">Board the ferry and tilt left or right. The two clamps at each berth catch it on arrival. To depart again, reboard, return the phone to neutral, then tilt away from the shore.</p>}
       {item.kind === 'tiltElevator' && <p className="micro-copy">Stand on the elevator and tilt forward or back to travel vertically. Return to neutral to stop. Its marked boarding area travels with the platform.</p>}
@@ -150,7 +151,9 @@ export function Inspector({ snapshot, model, run, placingShore, onPlaceShore, re
           {item.kind !== 'ferryPlatform' && item.kind !== 'tiltElevator' && <button className="text-button" disabled={item.activation.width === 3 && item.activation.height === 2} onClick={() => run(() => model.resetMarkedShore(item.id))}>Use standard 3 × 2 size</button>}
         </div>}
       </section>}
-      {!!Object.keys(definition.parameters).length && <section className="inspector-section"><h3>Behaviour</h3>{Object.entries(definition.parameters).map(([key, parameter]) => <ParameterField key={key} definition={parameter} value={item.parameters[key]} commit={value => run(() => model.parameters(item.id, { [key]: value }))} />)}</section>}
+      {!!Object.keys(definition.parameters).length && <section className="inspector-section"><h3>Behaviour</h3>{Object.entries(definition.parameters).map(([key, parameter]) => item.kind === 'slope' && key === 'risesRight'
+        ? <div className="slope-direction" role="group" aria-label="Slope direction" key={key}><p>Choose which end is higher.</p>{([false, true] as const).map(right => <button type="button" key={String(right)} aria-pressed={item.parameters.risesRight === right} onClick={() => run(() => model.parameters(item.id, { risesRight: right }))}><span aria-hidden="true">{right ? '◢' : '◣'}</span> {right ? 'Right high' : 'Left high'}</button>)}</div>
+        : <ParameterField key={key} definition={parameter} value={item.parameters[key]} commit={value => run(() => model.parameters(item.id, { [key]: value }))} />)}</section>}
       {!!item.track.length && <section className="inspector-section"><h3>Track · {definition.track}</h3><p className="micro-copy">{item.kind === 'ferryPlatform' || item.kind === 'tiltElevator' ? 'Point 1 moves the vehicle start and its activation area. Later points change the route.' : 'Point 1 follows the component.'} Every segment must stay clear of terrain.</p>
         {item.track.map((point, index) => <div className="track-row" key={index}><span>{index + 1}</span><NumberField label={`Point ${index + 1} ${definition.track === 'horizontal' ? 'column' : 'row'}`} value={definition.track === 'horizontal' ? point.x : point.y} min={0} max={definition.track === 'horizontal' ? document.dimensions.width - item.width : document.dimensions.height - item.height} commit={value => run(() => { const track = item.track.map((p, i) => i === index ? { ...p, [definition.track === 'horizontal' ? 'x' : 'y']: value } : p); model.editEntity(item.id, { track }) })} />{index > 0 && item.track.length > 2 && <button aria-label={`Remove point ${index + 1}`} onClick={() => run(() => model.editEntity(item.id, { track: item.track.filter((_, i) => i !== index) }))}>×</button>}</div>)}
         <button className="text-button" disabled={item.track.length >= 8} onClick={() => run(() => { const end = item.track.at(-1)!; model.editEntity(item.id, { track: [...item.track, { ...end, [definition.track === 'horizontal' ? 'x' : 'y']: (definition.track === 'horizontal' ? end.x : end.y) + 1 }] }) })}>+ Track point</button>
@@ -161,6 +164,7 @@ export function Inspector({ snapshot, model, run, placingShore, onPlaceShore, re
       <div className="inspector-title"><span className="large-symbol">▤</span><div><h2>{snapshot.selectedIds.length ? 'Group selection' : 'Your paper stage'}</h2><p>{document.entities.length} components · {document.links.length} links</p></div></div>
       {snapshot.selectedIds.length > 1 && <section className="inspector-section"><p>Drag any selected component to move the group. Shift-click changes the selection.</p><button className="delete-button" onClick={() => run(() => model.remove(snapshot.selectedIds))}>Delete selected components</button></section>}
     </>}
+    <details className="map-settings"><summary>Map size and boundary</summary><ResizePanel document={document} resize={resize} onHelp={onHelp} /></details>
     <details className="inspector-section entity-list"><summary>Scene contents ({document.entities.length})</summary>{document.entities.length ? document.entities.map(entity => <button key={entity.id} aria-pressed={snapshot.selectedIds.includes(entity.id)} onClick={() => model.select([entity.id])}><span>{SYMBOLS[entity.kind]} {COMPONENTS[entity.kind].label}</span><small>{entity.x},{entity.y}</small></button>) : <p className="micro-copy">Choose a component from the palette, then click the map.</p>}</details>
   </aside>
 }

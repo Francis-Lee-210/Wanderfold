@@ -1,0 +1,1608 @@
+{
+  "phase": "after",
+  "boundary": "Isolated Vite and in-memory document; actual browser Canvas + production EditorModel/renderPaperMap. Harness catches individual render exceptions to record evidence only; no app-level recovery claim. No account, API, database, saved version or external write.",
+  "sourceSha256": {
+    "apps/web/src/editor/view/paper-renderer.ts": "b455fdf866c8800691c1dd8808434869efa83e07ba91212f0af4fca20799bd28",
+    "apps/web/src/editor/core/editor-model.ts": "be8b5f2ff41a30be8eca4b354625e704efc8ec9d5aa14f4db927e29abb46b514",
+    "apps/web/src/art/paper-atlas.ts": "3dc208980fb63d58ec2e0d360725a171395e56569278f54f781697c804b2f99f"
+  },
+  "results": [
+    {
+      "browser": "chromium",
+      "theme": "paper-theatre-v1",
+      "kind": "rockfall",
+      "state": "default-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 3,
+        "height": 12
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "paper-theatre-v1",
+      "kind": "rockfall",
+      "state": "invalid-preview",
+      "valid": false,
+      "reason": "$.entities[0]: Expected a positive integer rectangle inside the map",
+      "error": null,
+      "dimensions": {
+        "width": 3,
+        "height": 12
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "paper-theatre-v1",
+      "kind": "rockfall",
+      "state": "configured-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 3,
+        "height": 12
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "paper-theatre-v1",
+      "kind": "rockfall",
+      "state": "selected-edit-roundtrip-undo-redo",
+      "error": null,
+      "selected": [],
+      "roundtrip": true,
+      "reopenedEditable": true,
+      "undoRestoresHeight": true,
+      "undoRemovesPlacement": true,
+      "redoRestoresPlacement": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "paper-theatre-v1",
+      "kind": "blizzard",
+      "state": "default-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 8,
+        "height": 8
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "paper-theatre-v1",
+      "kind": "blizzard",
+      "state": "invalid-preview",
+      "valid": false,
+      "reason": "$.entities[0]: Expected a positive integer rectangle inside the map",
+      "error": null,
+      "dimensions": {
+        "width": 8,
+        "height": 8
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "paper-theatre-v1",
+      "kind": "blizzard",
+      "state": "configured-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 8,
+        "height": 8
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "paper-theatre-v1",
+      "kind": "blizzard",
+      "state": "selected-edit-roundtrip-undo-redo",
+      "error": null,
+      "selected": [],
+      "roundtrip": true,
+      "reopenedEditable": true,
+      "undoRestoresHeight": true,
+      "undoRemovesPlacement": true,
+      "redoRestoresPlacement": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "paper-theatre-v1",
+      "kind": "climbWall",
+      "state": "default-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 2,
+        "height": 14
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "paper-theatre-v1",
+      "kind": "climbWall",
+      "state": "invalid-preview",
+      "valid": false,
+      "reason": "$.entities[0]: Expected a positive integer rectangle inside the map",
+      "error": null,
+      "dimensions": {
+        "width": 2,
+        "height": 14
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "paper-theatre-v1",
+      "kind": "climbWall",
+      "state": "configured-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 2,
+        "height": 12
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "paper-theatre-v1",
+      "kind": "climbWall",
+      "state": "selected-edit-roundtrip-undo-redo",
+      "error": null,
+      "selected": [],
+      "roundtrip": true,
+      "reopenedEditable": true,
+      "undoRestoresHeight": true,
+      "undoRemovesPlacement": true,
+      "redoRestoresPlacement": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "paper-theatre-v1",
+      "kind": "piton",
+      "state": "default-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 1,
+        "height": 1
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "paper-theatre-v1",
+      "kind": "piton",
+      "state": "invalid-preview",
+      "valid": false,
+      "reason": "$.entities: Expected at most 256 entries",
+      "error": null,
+      "dimensions": {
+        "width": 1,
+        "height": 1
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "paper-theatre-v1",
+      "kind": "piton",
+      "state": "configured-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 1,
+        "height": 1
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "paper-theatre-v1",
+      "kind": "piton",
+      "state": "selected-edit-roundtrip-undo-redo",
+      "error": null,
+      "selected": [],
+      "roundtrip": true,
+      "reopenedEditable": true,
+      "undoRestoresHeight": true,
+      "undoRemovesPlacement": true,
+      "redoRestoresPlacement": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "paper-theatre-v1",
+      "kind": "fallZone",
+      "state": "default-preview",
+      "valid": false,
+      "reason": "$.entities[0]: Expected a positive integer rectangle inside the map",
+      "error": null,
+      "dimensions": {
+        "width": 24,
+        "height": 64
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "paper-theatre-v1",
+      "kind": "fallZone",
+      "state": "invalid-preview",
+      "valid": false,
+      "reason": "$.entities[0]: Expected a positive integer rectangle inside the map",
+      "error": null,
+      "dimensions": {
+        "width": 24,
+        "height": 64
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "paper-theatre-v1",
+      "kind": "fallZone",
+      "state": "configured-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 24,
+        "height": 12
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "paper-theatre-v1",
+      "kind": "fallZone",
+      "state": "selected-edit-roundtrip-undo-redo",
+      "error": null,
+      "selected": [],
+      "roundtrip": true,
+      "reopenedEditable": true,
+      "undoRestoresHeight": true,
+      "undoRemovesPlacement": true,
+      "redoRestoresPlacement": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "pixel-ruins-v1",
+      "kind": "rockfall",
+      "state": "default-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 3,
+        "height": 12
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "pixel-ruins-v1",
+      "kind": "rockfall",
+      "state": "invalid-preview",
+      "valid": false,
+      "reason": "$.entities[0]: Expected a positive integer rectangle inside the map",
+      "error": null,
+      "dimensions": {
+        "width": 3,
+        "height": 12
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "pixel-ruins-v1",
+      "kind": "rockfall",
+      "state": "configured-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 3,
+        "height": 12
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "pixel-ruins-v1",
+      "kind": "rockfall",
+      "state": "selected-edit-roundtrip-undo-redo",
+      "error": null,
+      "selected": [],
+      "roundtrip": true,
+      "reopenedEditable": true,
+      "undoRestoresHeight": true,
+      "undoRemovesPlacement": true,
+      "redoRestoresPlacement": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "pixel-ruins-v1",
+      "kind": "blizzard",
+      "state": "default-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 8,
+        "height": 8
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "pixel-ruins-v1",
+      "kind": "blizzard",
+      "state": "invalid-preview",
+      "valid": false,
+      "reason": "$.entities[0]: Expected a positive integer rectangle inside the map",
+      "error": null,
+      "dimensions": {
+        "width": 8,
+        "height": 8
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "pixel-ruins-v1",
+      "kind": "blizzard",
+      "state": "configured-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 8,
+        "height": 8
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "pixel-ruins-v1",
+      "kind": "blizzard",
+      "state": "selected-edit-roundtrip-undo-redo",
+      "error": null,
+      "selected": [],
+      "roundtrip": true,
+      "reopenedEditable": true,
+      "undoRestoresHeight": true,
+      "undoRemovesPlacement": true,
+      "redoRestoresPlacement": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "pixel-ruins-v1",
+      "kind": "climbWall",
+      "state": "default-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 2,
+        "height": 14
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "pixel-ruins-v1",
+      "kind": "climbWall",
+      "state": "invalid-preview",
+      "valid": false,
+      "reason": "$.entities[0]: Expected a positive integer rectangle inside the map",
+      "error": null,
+      "dimensions": {
+        "width": 2,
+        "height": 14
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "pixel-ruins-v1",
+      "kind": "climbWall",
+      "state": "configured-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 2,
+        "height": 12
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "pixel-ruins-v1",
+      "kind": "climbWall",
+      "state": "selected-edit-roundtrip-undo-redo",
+      "error": null,
+      "selected": [],
+      "roundtrip": true,
+      "reopenedEditable": true,
+      "undoRestoresHeight": true,
+      "undoRemovesPlacement": true,
+      "redoRestoresPlacement": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "pixel-ruins-v1",
+      "kind": "piton",
+      "state": "default-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 1,
+        "height": 1
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "pixel-ruins-v1",
+      "kind": "piton",
+      "state": "invalid-preview",
+      "valid": false,
+      "reason": "$.entities: Expected at most 256 entries",
+      "error": null,
+      "dimensions": {
+        "width": 1,
+        "height": 1
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "pixel-ruins-v1",
+      "kind": "piton",
+      "state": "configured-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 1,
+        "height": 1
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "pixel-ruins-v1",
+      "kind": "piton",
+      "state": "selected-edit-roundtrip-undo-redo",
+      "error": null,
+      "selected": [],
+      "roundtrip": true,
+      "reopenedEditable": true,
+      "undoRestoresHeight": true,
+      "undoRemovesPlacement": true,
+      "redoRestoresPlacement": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "pixel-ruins-v1",
+      "kind": "fallZone",
+      "state": "default-preview",
+      "valid": false,
+      "reason": "$.entities[0]: Expected a positive integer rectangle inside the map",
+      "error": null,
+      "dimensions": {
+        "width": 24,
+        "height": 64
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "pixel-ruins-v1",
+      "kind": "fallZone",
+      "state": "invalid-preview",
+      "valid": false,
+      "reason": "$.entities[0]: Expected a positive integer rectangle inside the map",
+      "error": null,
+      "dimensions": {
+        "width": 24,
+        "height": 64
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "pixel-ruins-v1",
+      "kind": "fallZone",
+      "state": "configured-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 24,
+        "height": 12
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "pixel-ruins-v1",
+      "kind": "fallZone",
+      "state": "selected-edit-roundtrip-undo-redo",
+      "error": null,
+      "selected": [],
+      "roundtrip": true,
+      "reopenedEditable": true,
+      "undoRestoresHeight": true,
+      "undoRemovesPlacement": true,
+      "redoRestoresPlacement": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "glowworm-gouache-v1",
+      "kind": "rockfall",
+      "state": "default-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 3,
+        "height": 12
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "glowworm-gouache-v1",
+      "kind": "rockfall",
+      "state": "invalid-preview",
+      "valid": false,
+      "reason": "$.entities[0]: Expected a positive integer rectangle inside the map",
+      "error": null,
+      "dimensions": {
+        "width": 3,
+        "height": 12
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "glowworm-gouache-v1",
+      "kind": "rockfall",
+      "state": "configured-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 3,
+        "height": 12
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "glowworm-gouache-v1",
+      "kind": "rockfall",
+      "state": "selected-edit-roundtrip-undo-redo",
+      "error": null,
+      "selected": [],
+      "roundtrip": true,
+      "reopenedEditable": true,
+      "undoRestoresHeight": true,
+      "undoRemovesPlacement": true,
+      "redoRestoresPlacement": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "glowworm-gouache-v1",
+      "kind": "blizzard",
+      "state": "default-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 8,
+        "height": 8
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "glowworm-gouache-v1",
+      "kind": "blizzard",
+      "state": "invalid-preview",
+      "valid": false,
+      "reason": "$.entities[0]: Expected a positive integer rectangle inside the map",
+      "error": null,
+      "dimensions": {
+        "width": 8,
+        "height": 8
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "glowworm-gouache-v1",
+      "kind": "blizzard",
+      "state": "configured-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 8,
+        "height": 8
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "glowworm-gouache-v1",
+      "kind": "blizzard",
+      "state": "selected-edit-roundtrip-undo-redo",
+      "error": null,
+      "selected": [],
+      "roundtrip": true,
+      "reopenedEditable": true,
+      "undoRestoresHeight": true,
+      "undoRemovesPlacement": true,
+      "redoRestoresPlacement": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "glowworm-gouache-v1",
+      "kind": "climbWall",
+      "state": "default-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 2,
+        "height": 14
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "glowworm-gouache-v1",
+      "kind": "climbWall",
+      "state": "invalid-preview",
+      "valid": false,
+      "reason": "$.entities[0]: Expected a positive integer rectangle inside the map",
+      "error": null,
+      "dimensions": {
+        "width": 2,
+        "height": 14
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "glowworm-gouache-v1",
+      "kind": "climbWall",
+      "state": "configured-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 2,
+        "height": 12
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "glowworm-gouache-v1",
+      "kind": "climbWall",
+      "state": "selected-edit-roundtrip-undo-redo",
+      "error": null,
+      "selected": [],
+      "roundtrip": true,
+      "reopenedEditable": true,
+      "undoRestoresHeight": true,
+      "undoRemovesPlacement": true,
+      "redoRestoresPlacement": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "glowworm-gouache-v1",
+      "kind": "piton",
+      "state": "default-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 1,
+        "height": 1
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "glowworm-gouache-v1",
+      "kind": "piton",
+      "state": "invalid-preview",
+      "valid": false,
+      "reason": "$.entities: Expected at most 256 entries",
+      "error": null,
+      "dimensions": {
+        "width": 1,
+        "height": 1
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "glowworm-gouache-v1",
+      "kind": "piton",
+      "state": "configured-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 1,
+        "height": 1
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "glowworm-gouache-v1",
+      "kind": "piton",
+      "state": "selected-edit-roundtrip-undo-redo",
+      "error": null,
+      "selected": [],
+      "roundtrip": true,
+      "reopenedEditable": true,
+      "undoRestoresHeight": true,
+      "undoRemovesPlacement": true,
+      "redoRestoresPlacement": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "glowworm-gouache-v1",
+      "kind": "fallZone",
+      "state": "default-preview",
+      "valid": false,
+      "reason": "$.entities[0]: Expected a positive integer rectangle inside the map",
+      "error": null,
+      "dimensions": {
+        "width": 24,
+        "height": 64
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "glowworm-gouache-v1",
+      "kind": "fallZone",
+      "state": "invalid-preview",
+      "valid": false,
+      "reason": "$.entities[0]: Expected a positive integer rectangle inside the map",
+      "error": null,
+      "dimensions": {
+        "width": 24,
+        "height": 64
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "glowworm-gouache-v1",
+      "kind": "fallZone",
+      "state": "configured-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 24,
+        "height": 12
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "theme": "glowworm-gouache-v1",
+      "kind": "fallZone",
+      "state": "selected-edit-roundtrip-undo-redo",
+      "error": null,
+      "selected": [],
+      "roundtrip": true,
+      "reopenedEditable": true,
+      "undoRestoresHeight": true,
+      "undoRemovesPlacement": true,
+      "redoRestoresPlacement": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "paper-theatre-v1",
+      "kind": "rockfall",
+      "state": "default-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 3,
+        "height": 12
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "paper-theatre-v1",
+      "kind": "rockfall",
+      "state": "invalid-preview",
+      "valid": false,
+      "reason": "$.entities[0]: Expected a positive integer rectangle inside the map",
+      "error": null,
+      "dimensions": {
+        "width": 3,
+        "height": 12
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "paper-theatre-v1",
+      "kind": "rockfall",
+      "state": "configured-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 3,
+        "height": 12
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "paper-theatre-v1",
+      "kind": "rockfall",
+      "state": "selected-edit-roundtrip-undo-redo",
+      "error": null,
+      "selected": [],
+      "roundtrip": true,
+      "reopenedEditable": true,
+      "undoRestoresHeight": true,
+      "undoRemovesPlacement": true,
+      "redoRestoresPlacement": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "paper-theatre-v1",
+      "kind": "blizzard",
+      "state": "default-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 8,
+        "height": 8
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "paper-theatre-v1",
+      "kind": "blizzard",
+      "state": "invalid-preview",
+      "valid": false,
+      "reason": "$.entities[0]: Expected a positive integer rectangle inside the map",
+      "error": null,
+      "dimensions": {
+        "width": 8,
+        "height": 8
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "paper-theatre-v1",
+      "kind": "blizzard",
+      "state": "configured-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 8,
+        "height": 8
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "paper-theatre-v1",
+      "kind": "blizzard",
+      "state": "selected-edit-roundtrip-undo-redo",
+      "error": null,
+      "selected": [],
+      "roundtrip": true,
+      "reopenedEditable": true,
+      "undoRestoresHeight": true,
+      "undoRemovesPlacement": true,
+      "redoRestoresPlacement": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "paper-theatre-v1",
+      "kind": "climbWall",
+      "state": "default-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 2,
+        "height": 14
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "paper-theatre-v1",
+      "kind": "climbWall",
+      "state": "invalid-preview",
+      "valid": false,
+      "reason": "$.entities[0]: Expected a positive integer rectangle inside the map",
+      "error": null,
+      "dimensions": {
+        "width": 2,
+        "height": 14
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "paper-theatre-v1",
+      "kind": "climbWall",
+      "state": "configured-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 2,
+        "height": 12
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "paper-theatre-v1",
+      "kind": "climbWall",
+      "state": "selected-edit-roundtrip-undo-redo",
+      "error": null,
+      "selected": [],
+      "roundtrip": true,
+      "reopenedEditable": true,
+      "undoRestoresHeight": true,
+      "undoRemovesPlacement": true,
+      "redoRestoresPlacement": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "paper-theatre-v1",
+      "kind": "piton",
+      "state": "default-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 1,
+        "height": 1
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "paper-theatre-v1",
+      "kind": "piton",
+      "state": "invalid-preview",
+      "valid": false,
+      "reason": "$.entities: Expected at most 256 entries",
+      "error": null,
+      "dimensions": {
+        "width": 1,
+        "height": 1
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "paper-theatre-v1",
+      "kind": "piton",
+      "state": "configured-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 1,
+        "height": 1
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "paper-theatre-v1",
+      "kind": "piton",
+      "state": "selected-edit-roundtrip-undo-redo",
+      "error": null,
+      "selected": [],
+      "roundtrip": true,
+      "reopenedEditable": true,
+      "undoRestoresHeight": true,
+      "undoRemovesPlacement": true,
+      "redoRestoresPlacement": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "paper-theatre-v1",
+      "kind": "fallZone",
+      "state": "default-preview",
+      "valid": false,
+      "reason": "$.entities[0]: Expected a positive integer rectangle inside the map",
+      "error": null,
+      "dimensions": {
+        "width": 24,
+        "height": 64
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "paper-theatre-v1",
+      "kind": "fallZone",
+      "state": "invalid-preview",
+      "valid": false,
+      "reason": "$.entities[0]: Expected a positive integer rectangle inside the map",
+      "error": null,
+      "dimensions": {
+        "width": 24,
+        "height": 64
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "paper-theatre-v1",
+      "kind": "fallZone",
+      "state": "configured-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 24,
+        "height": 12
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "paper-theatre-v1",
+      "kind": "fallZone",
+      "state": "selected-edit-roundtrip-undo-redo",
+      "error": null,
+      "selected": [],
+      "roundtrip": true,
+      "reopenedEditable": true,
+      "undoRestoresHeight": true,
+      "undoRemovesPlacement": true,
+      "redoRestoresPlacement": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "pixel-ruins-v1",
+      "kind": "rockfall",
+      "state": "default-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 3,
+        "height": 12
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "pixel-ruins-v1",
+      "kind": "rockfall",
+      "state": "invalid-preview",
+      "valid": false,
+      "reason": "$.entities[0]: Expected a positive integer rectangle inside the map",
+      "error": null,
+      "dimensions": {
+        "width": 3,
+        "height": 12
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "pixel-ruins-v1",
+      "kind": "rockfall",
+      "state": "configured-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 3,
+        "height": 12
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "pixel-ruins-v1",
+      "kind": "rockfall",
+      "state": "selected-edit-roundtrip-undo-redo",
+      "error": null,
+      "selected": [],
+      "roundtrip": true,
+      "reopenedEditable": true,
+      "undoRestoresHeight": true,
+      "undoRemovesPlacement": true,
+      "redoRestoresPlacement": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "pixel-ruins-v1",
+      "kind": "blizzard",
+      "state": "default-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 8,
+        "height": 8
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "pixel-ruins-v1",
+      "kind": "blizzard",
+      "state": "invalid-preview",
+      "valid": false,
+      "reason": "$.entities[0]: Expected a positive integer rectangle inside the map",
+      "error": null,
+      "dimensions": {
+        "width": 8,
+        "height": 8
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "pixel-ruins-v1",
+      "kind": "blizzard",
+      "state": "configured-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 8,
+        "height": 8
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "pixel-ruins-v1",
+      "kind": "blizzard",
+      "state": "selected-edit-roundtrip-undo-redo",
+      "error": null,
+      "selected": [],
+      "roundtrip": true,
+      "reopenedEditable": true,
+      "undoRestoresHeight": true,
+      "undoRemovesPlacement": true,
+      "redoRestoresPlacement": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "pixel-ruins-v1",
+      "kind": "climbWall",
+      "state": "default-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 2,
+        "height": 14
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "pixel-ruins-v1",
+      "kind": "climbWall",
+      "state": "invalid-preview",
+      "valid": false,
+      "reason": "$.entities[0]: Expected a positive integer rectangle inside the map",
+      "error": null,
+      "dimensions": {
+        "width": 2,
+        "height": 14
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "pixel-ruins-v1",
+      "kind": "climbWall",
+      "state": "configured-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 2,
+        "height": 12
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "pixel-ruins-v1",
+      "kind": "climbWall",
+      "state": "selected-edit-roundtrip-undo-redo",
+      "error": null,
+      "selected": [],
+      "roundtrip": true,
+      "reopenedEditable": true,
+      "undoRestoresHeight": true,
+      "undoRemovesPlacement": true,
+      "redoRestoresPlacement": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "pixel-ruins-v1",
+      "kind": "piton",
+      "state": "default-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 1,
+        "height": 1
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "pixel-ruins-v1",
+      "kind": "piton",
+      "state": "invalid-preview",
+      "valid": false,
+      "reason": "$.entities: Expected at most 256 entries",
+      "error": null,
+      "dimensions": {
+        "width": 1,
+        "height": 1
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "pixel-ruins-v1",
+      "kind": "piton",
+      "state": "configured-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 1,
+        "height": 1
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "pixel-ruins-v1",
+      "kind": "piton",
+      "state": "selected-edit-roundtrip-undo-redo",
+      "error": null,
+      "selected": [],
+      "roundtrip": true,
+      "reopenedEditable": true,
+      "undoRestoresHeight": true,
+      "undoRemovesPlacement": true,
+      "redoRestoresPlacement": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "pixel-ruins-v1",
+      "kind": "fallZone",
+      "state": "default-preview",
+      "valid": false,
+      "reason": "$.entities[0]: Expected a positive integer rectangle inside the map",
+      "error": null,
+      "dimensions": {
+        "width": 24,
+        "height": 64
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "pixel-ruins-v1",
+      "kind": "fallZone",
+      "state": "invalid-preview",
+      "valid": false,
+      "reason": "$.entities[0]: Expected a positive integer rectangle inside the map",
+      "error": null,
+      "dimensions": {
+        "width": 24,
+        "height": 64
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "pixel-ruins-v1",
+      "kind": "fallZone",
+      "state": "configured-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 24,
+        "height": 12
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "pixel-ruins-v1",
+      "kind": "fallZone",
+      "state": "selected-edit-roundtrip-undo-redo",
+      "error": null,
+      "selected": [],
+      "roundtrip": true,
+      "reopenedEditable": true,
+      "undoRestoresHeight": true,
+      "undoRemovesPlacement": true,
+      "redoRestoresPlacement": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "glowworm-gouache-v1",
+      "kind": "rockfall",
+      "state": "default-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 3,
+        "height": 12
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "glowworm-gouache-v1",
+      "kind": "rockfall",
+      "state": "invalid-preview",
+      "valid": false,
+      "reason": "$.entities[0]: Expected a positive integer rectangle inside the map",
+      "error": null,
+      "dimensions": {
+        "width": 3,
+        "height": 12
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "glowworm-gouache-v1",
+      "kind": "rockfall",
+      "state": "configured-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 3,
+        "height": 12
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "glowworm-gouache-v1",
+      "kind": "rockfall",
+      "state": "selected-edit-roundtrip-undo-redo",
+      "error": null,
+      "selected": [],
+      "roundtrip": true,
+      "reopenedEditable": true,
+      "undoRestoresHeight": true,
+      "undoRemovesPlacement": true,
+      "redoRestoresPlacement": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "glowworm-gouache-v1",
+      "kind": "blizzard",
+      "state": "default-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 8,
+        "height": 8
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "glowworm-gouache-v1",
+      "kind": "blizzard",
+      "state": "invalid-preview",
+      "valid": false,
+      "reason": "$.entities[0]: Expected a positive integer rectangle inside the map",
+      "error": null,
+      "dimensions": {
+        "width": 8,
+        "height": 8
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "glowworm-gouache-v1",
+      "kind": "blizzard",
+      "state": "configured-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 8,
+        "height": 8
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "glowworm-gouache-v1",
+      "kind": "blizzard",
+      "state": "selected-edit-roundtrip-undo-redo",
+      "error": null,
+      "selected": [],
+      "roundtrip": true,
+      "reopenedEditable": true,
+      "undoRestoresHeight": true,
+      "undoRemovesPlacement": true,
+      "redoRestoresPlacement": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "glowworm-gouache-v1",
+      "kind": "climbWall",
+      "state": "default-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 2,
+        "height": 14
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "glowworm-gouache-v1",
+      "kind": "climbWall",
+      "state": "invalid-preview",
+      "valid": false,
+      "reason": "$.entities[0]: Expected a positive integer rectangle inside the map",
+      "error": null,
+      "dimensions": {
+        "width": 2,
+        "height": 14
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "glowworm-gouache-v1",
+      "kind": "climbWall",
+      "state": "configured-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 2,
+        "height": 12
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "glowworm-gouache-v1",
+      "kind": "climbWall",
+      "state": "selected-edit-roundtrip-undo-redo",
+      "error": null,
+      "selected": [],
+      "roundtrip": true,
+      "reopenedEditable": true,
+      "undoRestoresHeight": true,
+      "undoRemovesPlacement": true,
+      "redoRestoresPlacement": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "glowworm-gouache-v1",
+      "kind": "piton",
+      "state": "default-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 1,
+        "height": 1
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "glowworm-gouache-v1",
+      "kind": "piton",
+      "state": "invalid-preview",
+      "valid": false,
+      "reason": "$.entities: Expected at most 256 entries",
+      "error": null,
+      "dimensions": {
+        "width": 1,
+        "height": 1
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "glowworm-gouache-v1",
+      "kind": "piton",
+      "state": "configured-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 1,
+        "height": 1
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "glowworm-gouache-v1",
+      "kind": "piton",
+      "state": "selected-edit-roundtrip-undo-redo",
+      "error": null,
+      "selected": [],
+      "roundtrip": true,
+      "reopenedEditable": true,
+      "undoRestoresHeight": true,
+      "undoRemovesPlacement": true,
+      "redoRestoresPlacement": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "glowworm-gouache-v1",
+      "kind": "fallZone",
+      "state": "default-preview",
+      "valid": false,
+      "reason": "$.entities[0]: Expected a positive integer rectangle inside the map",
+      "error": null,
+      "dimensions": {
+        "width": 24,
+        "height": 64
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "glowworm-gouache-v1",
+      "kind": "fallZone",
+      "state": "invalid-preview",
+      "valid": false,
+      "reason": "$.entities[0]: Expected a positive integer rectangle inside the map",
+      "error": null,
+      "dimensions": {
+        "width": 24,
+        "height": 64
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "glowworm-gouache-v1",
+      "kind": "fallZone",
+      "state": "configured-preview",
+      "valid": true,
+      "error": null,
+      "dimensions": {
+        "width": 24,
+        "height": 12
+      },
+      "historyUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "theme": "glowworm-gouache-v1",
+      "kind": "fallZone",
+      "state": "selected-edit-roundtrip-undo-redo",
+      "error": null,
+      "selected": [],
+      "roundtrip": true,
+      "reopenedEditable": true,
+      "undoRestoresHeight": true,
+      "undoRemovesPlacement": true,
+      "redoRestoresPlacement": true
+    }
+  ],
+  "status": "passed"
+}

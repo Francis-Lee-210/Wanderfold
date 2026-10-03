@@ -26,9 +26,30 @@ function canvas() {
 }
 const overlay = { selectedIds: [], grid: false, back: false, front: false, links: false }
 const size = { width: 1024, height: 576 }, view = { x: 0, y: 0, scale: 1 }
-beforeEach(() => vi.clearAllMocks())
+beforeEach(() => { vi.clearAllMocks(); vi.mocked(gouacheEntity).mockReturnValue(true) })
 
 describe('theme artwork with workshop placement previews', () => {
+  it.each(['paper-theatre-v1', 'pixel-ruins-v1', 'glowworm-gouache-v1'] as const)('draws the five confirmed material marks in %s for selected entities, movement and invalid previews', assetPackId => {
+    vi.mocked(gouacheEntity).mockReturnValue(false)
+    const ctx = canvas(), kinds = ['rockfall', 'blizzard', 'climbWall', 'piton', 'fallZone'] as const
+    vi.mocked(drawPaperSprite).mockImplementation((_, id) => { if (kinds.some(kind => id === `sign-${kind}`)) throw new Error(`Missing ${id}`) })
+    for (const kind of kinds) {
+      const placed = { ...item(kind, 1, 1), height: COMPONENTS[kind].height[0] }, ghost = item(kind, 31, 17)
+      expect(() => renderPaperMap(ctx, size, view, { ...createLevelV2(), assetPackId, entities: [placed] }, {
+        ...overlay, selectedIds: [placed.id], move: { ids: [placed.id], dx: 1, dy: 1 }, placement: { entity: ghost, valid: false },
+      })).not.toThrow()
+    }
+    expect(vi.mocked(drawPaperSprite).mock.calls.some(([, id]) => kinds.some(kind => id === `sign-${kind}`))).toBe(false)
+    expect(ctx.scale).toHaveBeenCalledWith(1, 1)
+    expect(ctx.strokeRect).toHaveBeenCalledWith(31 * 32, 17 * 32, COMPONENTS.fallZone.width[2] * 32, COMPONENTS.fallZone.height[2] * 32)
+    vi.mocked(drawPaperSprite).mockReset()
+  })
+
+  it('retains the deferred avalanche sprite path without a universal fallback', () => {
+    vi.mocked(drawPaperSprite).mockImplementation((_, id) => { if (id === 'sign-avalanche') throw new Error('Unknown Paper Theatre sprite: sign-avalanche') })
+    expect(() => renderPaperMap(canvas(), size, view, createLevelV2(), { ...overlay, placement: { entity: item('avalanche', 1, 1), valid: false } })).toThrow(/sign-avalanche/)
+    vi.mocked(drawPaperSprite).mockReset()
+  })
   it.each(['playerSpawn', 'foldingBridge', 'checkpoint'] as const)('keeps %s artwork consistent when placed, moved and previewed', kind => {
     const placed = item(kind, 2, 8), ghost = item(kind, 12, 8), ctx = canvas()
     renderPaperMap(ctx, size, view, { ...createLevelV2(), assetPackId: 'glowworm-gouache-v1', entities: [placed] }, {

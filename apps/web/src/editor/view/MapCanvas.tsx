@@ -6,6 +6,7 @@ import { COMPONENTS } from '@journalocracy/contracts'
 import type { ComponentKind, GridPoint, GridRect, LevelEntity } from '@journalocracy/contracts'
 import { EditorModel } from '../core/editor-model'
 import type { EditorClipboard, EditorSnapshot, PaintBrush } from '../core/editor-model'
+import type { PlacementSize } from '../core/placement-config'
 import type { ResizeAnalysis, ResizeTarget } from '../core/resize-analysis'
 import { contains, gridLine, gridRectangle, rectangleCells } from '../core/grid'
 import { fitViewport, gridPoint, zoomViewport, OVERVIEW_ZOOM } from './viewport'
@@ -16,7 +17,7 @@ import { loadGouachePack } from '../../art/gouache-pack'
 
 export type EditorTool = 'select' | 'brush' | 'line' | 'rectangle' | 'fill' | 'erase' | 'pan' | 'place' | 'paste' | 'activation'
 export interface Layers { grid: boolean; back: boolean; front: boolean; links: boolean; activation: boolean }
-export interface PaletteDrag { kind: ComponentKind; pointerId: number; startX: number; startY: number; clientX: number; clientY: number; sourceRevision: number; active: boolean }
+export interface PaletteDrag { kind: ComponentKind; size?: PlacementSize; pointerId: number; startX: number; startY: number; clientX: number; clientY: number; sourceRevision: number; active: boolean }
 function footprintDescription(entity: LevelEntity): string {
   const details = [`Body ${entity.width} × ${entity.height}.`]
   if (entity.track.length) details.push(`Track ${entity.track.map(point => `${point.x}, ${point.y}`).join(' to ')}.`)
@@ -29,12 +30,14 @@ interface Gesture {
 }
 interface Props {
   model: EditorModel; snapshot: EditorSnapshot; tool: EditorTool; brush: PaintBrush; component: ComponentKind
+  placementSize?: PlacementSize
+  readPlacementSize?: () => PlacementSize
   clipboard: EditorClipboard | null; region: GridRect | null; layers: Layers; resizePreview: ResizeAnalysis | null
   boundaryEditing?: boolean; onResizeTarget?: (target: ResizeTarget) => void; onCancelResize?: () => void
   paletteDrag: PaletteDrag | null; onPaletteDragChange: (drag: PaletteDrag | null) => void; onPaletteDragEnd: (consumed: boolean) => void
   onRegion: (region: GridRect | null) => void; onActivationPlaced: () => void; report: (message: string) => void; run: (action: () => unknown) => void
 }
-export function MapCanvas({ model, snapshot, tool, brush, component, clipboard, region, layers, resizePreview, boundaryEditing, onResizeTarget, onCancelResize, paletteDrag, onPaletteDragChange, onPaletteDragEnd, onRegion, onActivationPlaced, report, run }: Props) {
+export function MapCanvas({ model, snapshot, tool, brush, component, placementSize, readPlacementSize, clipboard, region, layers, resizePreview, boundaryEditing, onResizeTarget, onCancelResize, paletteDrag, onPaletteDragChange, onPaletteDragEnd, onRegion, onActivationPlaced, report, run }: Props) {
   const host = useRef<HTMLDivElement>(null); const canvas = useRef<HTMLCanvasElement>(null)
   const [size, setSize] = useState<SurfaceSize>({ width: 800, height: 600 })
   const [manualView, setManualView] = useState<Viewport | null>(null)
@@ -62,8 +65,8 @@ export function MapCanvas({ model, snapshot, tool, brush, component, clipboard, 
     return local ? gridPoint(local, view) : null
   }, [paletteLocal, view])
   const dragPoint = paletteDrag?.active && dragLocal ? gridPoint(dragLocal, view) : null
-  const dragPreview = dragPoint && paletteDrag ? model.previewPlacement(paletteDrag.kind, dragPoint) : null
-  const clickPreview = !paletteDrag && tool === 'place' && hover ? model.previewPlacement(component, hover) : null
+  const dragPreview = dragPoint && paletteDrag ? model.previewPlacement(paletteDrag.kind, dragPoint, paletteDrag.size) : null
+  const clickPreview = !paletteDrag && tool === 'place' && hover ? model.previewPlacement(component, hover, placementSize) : null
   const footprint = dragPreview?.entity ? ` ${footprintDescription(dragPreview.entity)}` : ''
   useEffect(() => {
     if (!paletteDrag) return
@@ -84,9 +87,9 @@ export function MapCanvas({ model, snapshot, tool, brush, component, clipboard, 
           // Always use the current document and the release coordinate, even if
           // the map or viewport changed after the last preview frame.
           const changed = model.getSnapshot().revision !== drag.sourceRevision
-          const current = model.previewPlacement(drag.kind, point)
+          const current = model.previewPlacement(drag.kind, point, drag.size)
           if (current.valid) run(() => {
-            model.place(drag.kind, point)
+            model.place(drag.kind, point, drag.size)
             canvas.current?.focus({ preventScroll: true })
           })
           else report(`Cannot place ${COMPONENTS[drag.kind].label} here: ${changed ? 'The map changed during this drag. ' : ''}${current.reason}`)
@@ -188,7 +191,7 @@ export function MapCanvas({ model, snapshot, tool, brush, component, clipboard, 
     const screen = local(event); const point = gridPoint(screen, view); const action = event.button === 1 ? 'pan' : tool
     if (action !== 'pan' && !inMap(point)) return
     if (action === 'fill') { run(() => model.fill(point, brush)); return }
-    if (action === 'place') { run(() => model.place(component, point)); onRegion(null); return }
+    if (action === 'place') { run(() => model.place(component, point, readPlacementSize?.() ?? placementSize)); onRegion(null); return }
     if (action === 'paste') { run(() => { if (!clipboard) throw new Error('Copy a selection first.'); model.paste(clipboard, point) }); onRegion(null); return }
     if (action === 'activation') {
       run(() => { model.placeMarkedShore(snapshot.selectedIds.length === 1 ? snapshot.selectedIds[0] : '', point); onActivationPlaced() }); return

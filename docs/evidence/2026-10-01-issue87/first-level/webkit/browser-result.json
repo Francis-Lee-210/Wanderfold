@@ -1,0 +1,191 @@
+{
+  "browser": "webkit",
+  "status": "passed",
+  "scope": "New random username-only QA owner; real HTTP and dedicated test database",
+  "api": [
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/drafts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/drafts",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/drafts",
+      "status": 201
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/drafts/d6613181-27d1-494f-bb02-c9251ed69af2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/drafts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/drafts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/drafts/d6613181-27d1-494f-bb02-c9251ed69af2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/drafts/d6613181-27d1-494f-bb02-c9251ed69af2",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/drafts/d6613181-27d1-494f-bb02-c9251ed69af2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/drafts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/drafts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/drafts/d6613181-27d1-494f-bb02-c9251ed69af2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/drafts/d6613181-27d1-494f-bb02-c9251ed69af2",
+      "status": 200
+    }
+  ],
+  "projectId": "d6613181-27d1-494f-bb02-c9251ed69af2",
+  "blankJourney": {
+    "initialEntities": 0,
+    "paintedGroundCells": 32,
+    "automaticDocumentSteps": 3,
+    "controlActions": [
+      "ground",
+      "start",
+      "exit"
+    ]
+  },
+  "inspector": {
+    "mapSettingsCollapsed": true,
+    "selectedBeforeMapSettings": true,
+    "direction": "◢ Right high"
+  },
+  "firstRoute": {
+    "phase": "completed",
+    "tick": 533,
+    "deaths": 0,
+    "attempts": 1,
+    "elapsedSeconds": 4.441666666666666,
+    "keyboardAdvances": 266,
+    "inputCommands": []
+  },
+  "firstSave": {
+    "projectId": "d6613181-27d1-494f-bb02-c9251ed69af2",
+    "revision": 2,
+    "contentHash": "e0fcfa6beec2a34211b3a043c2d44b9711927872c6cf8826389e9be35f507ce4",
+    "exactDatabaseDocument": true,
+    "collectionReopen": true,
+    "refreshedExactDocument": true
+  },
+  "mechanism": {
+    "speed": 64,
+    "stationaryShoreReached": true,
+    "startX": 320,
+    "afterRightX": 360.3200000000001,
+    "afterLeftX": 320,
+    "releaseNeutralStableForTicks": 60,
+    "undoExactOriginal": true,
+    "redoExactExample": true
+  },
+  "exampleRoute": {
+    "phase": "completed",
+    "tick": 759,
+    "deaths": 0,
+    "attempts": 1,
+    "elapsedSeconds": 6.325,
+    "keyboardAdvances": 236,
+    "inputCommands": [
+      {
+        "type": "input",
+        "source": "tiltX",
+        "enabled": true,
+        "value": 700
+      },
+      {
+        "type": "input",
+        "source": "tiltX",
+        "enabled": true,
+        "value": 0
+      },
+      {
+        "type": "input",
+        "source": "tiltX",
+        "enabled": true,
+        "value": -700
+      },
+      {
+        "type": "input",
+        "source": "tiltX",
+        "enabled": true,
+        "value": 0
+      }
+    ]
+  },
+  "exampleSave": {
+    "projectId": "d6613181-27d1-494f-bb02-c9251ed69af2",
+    "revision": 3,
+    "contentHash": "1814479c65a08a7269cbde241915636950560ac0767cf8f76a4f4f03610eaced",
+    "exactDatabaseDocument": true,
+    "collectionReopen": true,
+    "refreshedExactDocument": true
+  },
+  "servedRuntimeHashes": [
+    "019d8e1a274566350f70367e5413e231e605b7bd3a794bd10b9efac26732667f"
+  ],
+  "pageErrors": []
+}

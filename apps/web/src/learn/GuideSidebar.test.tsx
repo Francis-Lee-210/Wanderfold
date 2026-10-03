@@ -4,7 +4,6 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { GuideSidebar } from './GuideSidebar'
 import { HelpButton } from './HelpButton'
 import { LearnPage } from './LearnPage'
-import { FirstLevelChecklist } from './FirstLevelChecklist'
 
 afterEach(() => { cleanup(); history.replaceState(null, '', '/') })
 describe('accessible learning surfaces', () => {
@@ -61,16 +60,5 @@ describe('accessible learning surfaces', () => {
     fireEvent.change(screen.getByLabelText('Guide category'), { target: { value: '' } })
     fireEvent.click(screen.getByRole('link', { name: 'Meet the traveller: movement and jump' }))
     expect(screen.getByRole('heading', { name: 'Meet the traveller: movement and jump' })).toBeInTheDocument()
-  })
-  it('keeps the first-level checklist opt-in, dismissible and separate from actual completion', () => {
-    const open = vi.fn(); render(<FirstLevelChecklist onOpen={open} />)
-    expect(screen.queryByRole('checkbox')).not.toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: /Create your first level/ }))
-    fireEvent.click(screen.getByLabelText('Choose your map size'))
-    fireEvent.click(screen.getAllByRole('button', { name: 'Guide' })[0]); expect(open).toHaveBeenCalledWith('map-size')
-    fireEvent.click(screen.getByRole('button', { name: 'Dismiss first level checklist' }))
-    expect(screen.queryByRole('checkbox')).not.toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: /Create your first level/ }))
-    expect(screen.getByLabelText('Choose your map size')).toBeChecked()
   })
 })

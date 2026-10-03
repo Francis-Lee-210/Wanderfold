@@ -6,7 +6,7 @@ import { createServer } from 'vite'
 import { canonicalHash, createLevelV2 } from '@journalocracy/contracts'
 
 const root = fileURLToPath(new URL('../../..', import.meta.url))
-const evidence = process.env.EVIDENCE_DIR ? `${process.env.EVIDENCE_DIR.replace(/\/$/, '')}/` : fileURLToPath(new URL('../../../docs/evidence/2026-10-01-issue84/', import.meta.url))
+const evidence = process.env.PROJECT_NAVIGATION_EVIDENCE_DIRECTORY ?? fileURLToPath(new URL('../../../docs/evidence/2026-10-01-issue84/', import.meta.url))
 const originalId = '8eebeb3a-1b30-400e-8626-748884bd69ed'
 const originalDocument = createLevelV2('Project link rehearsal')
 const originalHash = await canonicalHash(originalDocument)
@@ -138,7 +138,7 @@ async function checkBrowser(name, browserType, origin) {
     await page.getByRole('button', { name: 'Copy project link' }).click()
     assert.equal(await page.evaluate(() => window.__copiedProjectLink), `${origin}/projects/${originalId}`)
     // Capture after the clipboard action so the evidence includes its confirmation.
-    if (name === 'Chromium') await page.screenshot({ path: `${evidence}project-link-chromium.png`, fullPage: true })
+    if (name === 'Chromium') await page.screenshot({ path: `${evidence}/project-link-chromium.png`, fullPage: true })
 
     await page.goto(origin)
     const openStage = page.getByRole('button', { name: /Open stage/ })
@@ -206,7 +206,7 @@ async function checkBrowser(name, browserType, origin) {
     await page.getByRole('button', { name: 'Leave without saving browser recovery' }).waitFor()
     assert.equal(new URL(page.url()).pathname, '/projects/' + originalId)
     assert.equal(await page.getByLabel('Level title').inputValue(), 'Explicit recovery failure')
-    if (name === 'Chromium') await page.screenshot({ path: evidence + 'guarded-navigation-chromium.png', fullPage: true })
+    if (name === 'Chromium') await page.screenshot({ path: `${evidence}/guarded-navigation-chromium.png`, fullPage: true })
     await page.getByRole('button', { name: 'Leave without saving browser recovery' }).click()
     await page.getByRole('button', { name: /Open stage/ }).waitFor()
     assert.equal(new URL(page.url()).pathname, '/')
@@ -233,10 +233,10 @@ async function checkBrowser(name, browserType, origin) {
     const box = await canvas.boundingBox()
     assert.ok(box)
     await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
-    await page.getByRole('heading', { name: 'Rest lantern' }).waitFor()
+    await page.getByRole('complementary', { name: 'Map inspector' }).getByRole('heading', { name: 'Rest lantern' }).waitFor()
     await page.getByText('2 to resolve').waitFor()
     assert.ok(await page.getByText(/Playable levels require exactly one spawn/).count() > 0)
-    if (name === 'Chromium') await page.screenshot({ path: `${evidence}authoring-checks-with-selection-chromium.png`, fullPage: true })
+    if (name === 'Chromium') await page.screenshot({ path: `${evidence}/authoring-checks-with-selection-chromium.png`, fullPage: true })
 
     const checks = page.getByRole('region', { name: 'Authoring checks' })
     await page.getByLabel('Level title').fill('   ')
@@ -245,8 +245,8 @@ async function checkBrowser(name, browserType, origin) {
     assert.equal(await checks.getByRole('button', { name: /Playable levels require exactly one (spawn|goal)/ }).count(), 0, 'Missing components must not claim a selection target')
     await checks.getByRole('button', { name: /Edit level title/ }).click()
     assert.ok(await page.getByLabel('Level title').evaluate(input => input === document.activeElement), 'Title validation must focus the editable title field')
-    await page.getByRole('heading', { name: 'Rest lantern' }).waitFor()
-    if (name === 'Chromium') await page.screenshot({ path: `${evidence}title-check-chromium.png`, fullPage: true })
+    await page.getByRole('complementary', { name: 'Map inspector' }).getByRole('heading', { name: 'Rest lantern' }).waitFor()
+    if (name === 'Chromium') await page.screenshot({ path: `${evidence}/title-check-chromium.png`, fullPage: true })
     await page.getByLabel('Level title').fill('A named stage')
     await page.getByLabel('Level title').press('Tab')
     await checks.getByText('2 to resolve').waitFor()
