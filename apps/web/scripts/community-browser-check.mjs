@@ -237,7 +237,7 @@ async function journey(browserType, browserName, document) {
     assert.equal(feedback.voteCount, 1, 'A repeated vote must remain one publication vote')
 
     await memberPage.getByLabel('Rating').selectOption('5')
-    await memberPage.getByLabel('Review').fill('A thoughtful route with a satisfying final fold.')
+    await memberPage.getByLabel('Review', { exact: true }).fill('A thoughtful route with a satisfying final fold.')
     await memberPage.getByRole('button', { name: 'Publish review' }).click()
     await memberPage.getByText('Your player review has been saved.').waitFor()
     const reviewPath = `/api/v1/community/publications/${map.publicationId}/versions/1/my-review`
