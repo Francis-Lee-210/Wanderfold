@@ -12,6 +12,7 @@ import '../world/level_simulation.dart';
 import 'cavern_capture.dart';
 import 'gouache_assets.dart';
 import 'sectioned_run.dart';
+import '../easter_eggs/cameo.dart';
 
 class GlowwormController extends ChangeNotifier {
   GlowwormController({
@@ -38,11 +39,14 @@ class GlowwormController extends ChangeNotifier {
   String _configuration = '';
   Future<void> _saveTail = Future.value();
   bool get microphone =>
-      run.section.zone != 'pasture' && !run.cinematic && !run.section.ferry;
-  bool get tilt => !run.cinematic;
+      !run.inMeeting &&
+      run.section.zone != 'pasture' &&
+      !run.cinematic &&
+      !run.section.ferry;
+  bool get tilt => !run.inMeeting && !run.cinematic;
   // Keep one continuous capture across each environment. Entering the mirror
   // reach must not silently restart the already calibrated microphone.
-  bool get heading => run.section.zone == 'pasture';
+  bool get heading => !run.inMeeting && run.section.zone == 'pasture';
   bool get rotation => microphone;
   bool get preparingSound => microphone && capture.calibratingSound;
   String get config =>
@@ -54,7 +58,11 @@ class GlowwormController extends ChangeNotifier {
   Future<void> initialize() async {
     if (assets != null) return;
     try {
-      final result = await GouacheAssets.load();
+      final result = await GouacheAssets.load(
+        extraRoot: cameoArtRoot,
+        extraAssetIds: cameoMeetingAssets,
+        extraMaxDecodeWidth: 1024,
+      );
       if (closed) {
         result.dispose();
         return;

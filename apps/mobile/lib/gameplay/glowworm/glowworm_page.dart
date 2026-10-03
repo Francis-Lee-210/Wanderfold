@@ -325,6 +325,8 @@ class _GlowwormPageState extends State<GlowwormPage>
 
   String get _instruction {
     final r = controller.run;
+    if (r.inMeeting)
+      return 'Stay a while, or walk right to return to the cavern.';
     if (r.ferryPhase == FerryPhase.shore) return 'Walk right onto the shore.';
     if (r.onBoat) {
       return r.npcAboard
@@ -485,7 +487,7 @@ class _GlowwormPageState extends State<GlowwormPage>
                         top: 66,
                         left: 20,
                         child: Text(
-                          '${r.section.label} · Rest ${r.restNumber}/6${inspectionLighting ? " · FULL LIGHT TEST" : ""}',
+                          '${r.inMeeting ? "A small project meeting" : r.section.label} · Rest ${r.restNumber}/6${inspectionLighting ? " · FULL LIGHT TEST" : ""}',
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 11,
