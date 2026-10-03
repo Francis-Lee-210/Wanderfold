@@ -1,0 +1,126 @@
+Fresh local checks on 2026-10-03, main 29b2f2e. Paths normalized. Exit codes are recorded in results.json; the first security Saved Versions browser attempt timed out and is retained.
+
+=== router-browser-identity ===
+COMMAND: node apps/web/scripts/identity-browser-check.mjs
+CHECKOUT: <router-checkout>
+chromium: three registrations, both login identifiers, account edits, private draft retention and captured-mail recovery passed
+webkit: three registrations, both login identifiers, account edits, private draft retention and captured-mail recovery passed
+
+
+=== router-browser-account-authoring ===
+COMMAND: node apps/web/scripts/account-authoring-browser-check.mjs
+CHECKOUT: <router-checkout>
+chromium: signed-out preservation, signed-in export, explicit owner import, cancellation, persistence, reload and deduplicated opening passed
+webkit: signed-out preservation, signed-in export, explicit owner import, cancellation, persistence, reload and deduplicated opening passed
+
+
+=== router-browser-saved-versions ===
+COMMAND: node apps/web/scripts/saved-versions-browser-check.mjs
+CHECKOUT: <router-checkout>
+chromium: fixed versions/preview/runtime, cancellation, restore, named backup, independent duplicate and incomplete feedback passed
+webkit: fixed versions/preview/runtime, cancellation, restore, named backup, independent duplicate and incomplete feedback passed
+
+
+=== router-browser-publication ===
+COMMAND: node apps/web/scripts/issue50-browser-journey.mjs
+CHECKOUT: <router-checkout>
+chromium: blocked desktop runtime correctly rejected
+chromium: real browser authoring, rendered desktop runtime, fixed snapshot with synthetic client report, independent review and immutable public version passed
+webkit: blocked desktop runtime correctly rejected
+webkit: real browser authoring, rendered desktop runtime, fixed snapshot with synthetic client report, independent review and immutable public version passed
+
+
+=== router-browser-authorization ===
+COMMAND: node apps/web/scripts/authorization-browser-check.mjs
+CHECKOUT: <router-checkout>
+Chromium: anonymous, author, admin, role change and expired session passed
+WebKit: anonymous, author, admin, role change and expired session passed
+
+
+=== router-browser-project-navigation ===
+COMMAND: node apps/web/scripts/project-navigation-browser-check.mjs
+CHECKOUT: <router-checkout>
+Chromium: direct links, clipboard, history/async recovery, session retry, signed-out/wrong-account denial, explicit leave and retained recovery guard, selected-component authoring checks, title-field focus and untargeted document issues passed
+WebKit: direct links, clipboard, history/async recovery, session retry, signed-out/wrong-account denial, explicit leave and retained recovery guard, selected-component authoring checks, title-field focus and untargeted document issues passed
+
+
+=== router-browser-routing ===
+COMMAND: node apps/web/scripts/router-browser-check.mjs
+CHECKOUT: <router-checkout>
+Chromium: client-only account/community/profile/fixed-version/Learn navigation, filter/hash Back/Forward, sign-out, direct entry/refresh and invalid-link guards passed
+WebKit: client-only account/community/profile/fixed-version/Learn navigation, filter/hash Back/Forward, sign-out, direct entry/refresh and invalid-link guards passed
+
+
+=== router-browser-password ===
+COMMAND: node apps/web/scripts/password-browser-check.mjs
+CHECKOUT: <router-checkout>
+chromium: password confirmation, visibility, login compatibility and responsive reset passed
+webkit: password confirmation, visibility, login compatibility and responsive reset passed
+
+
+=== router-browser-responsive ===
+COMMAND: node apps/web/scripts/responsive-browser-check.mjs
+CHECKOUT: <router-checkout>
+Chromium: responsive browser checks passed
+WebKit: responsive browser checks passed
+
+
+=== router-browser-learn ===
+COMMAND: node apps/web/scripts/learn-browser-check.mjs
+CHECKOUT: <router-checkout>
+chromium: public Learn desktop/mobile, editor retention, and compiled-runtime help lifecycle passed
+webkit: public Learn desktop/mobile, editor retention, and compiled-runtime help lifecycle passed
+
+
+=== security-browser-saved-versions ===
+COMMAND: node apps/web/scripts/saved-versions-browser-check.mjs
+CHECKOUT: <security-checkout>
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 20000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: /^Create stage/ }) to be visible
+
+    at journey (<security-checkout>/apps/web/scripts/saved-versions-browser-check.mjs:280:63)
+    at async file://<security-checkout>/apps/web/scripts/saved-versions-browser-check.mjs:477:76 {
+  log: [
+    "  - waiting for getByRole('button', { name: /^Create stage/ }) to be visible"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.20.0
+
+
+=== security-browser-saved-versions ===
+COMMAND: node <verification-temp>/saved-versions-diagnostic.mjs
+CHECKOUT: <security-checkout>
+chromium: fixed versions/preview/runtime, cancellation, restore, named backup, independent duplicate and incomplete feedback passed
+webkit: fixed versions/preview/runtime, cancellation, restore, named backup, independent duplicate and incomplete feedback passed
+
+
+=== security-browser-publication ===
+COMMAND: node apps/web/scripts/issue50-browser-journey.mjs
+CHECKOUT: <security-checkout>
+chromium: blocked desktop runtime correctly rejected
+chromium: real browser authoring, rendered desktop runtime, fixed snapshot with synthetic client report, independent review and immutable public version passed
+webkit: blocked desktop runtime correctly rejected
+webkit: real browser authoring, rendered desktop runtime, fixed snapshot with synthetic client report, independent review and immutable public version passed
+
+
+=== security-browser-saved-versions ===
+COMMAND: node apps/web/scripts/saved-versions-browser-check.mjs
+CHECKOUT: <security-checkout>
+chromium: fixed versions/preview/runtime, cancellation, restore, named backup, independent duplicate and incomplete feedback passed
+webkit: fixed versions/preview/runtime, cancellation, restore, named backup, independent duplicate and incomplete feedback passed
+
+
+=== security-browser-publication ===
+COMMAND: node apps/web/scripts/issue50-browser-journey.mjs
+CHECKOUT: <security-checkout>
+chromium: blocked desktop runtime correctly rejected
+chromium: real browser authoring, rendered desktop runtime, fixed snapshot with synthetic client report, independent review and immutable public version passed
+webkit: blocked desktop runtime correctly rejected
+webkit: real browser authoring, rendered desktop runtime, fixed snapshot with synthetic client report, independent review and immutable public version passed

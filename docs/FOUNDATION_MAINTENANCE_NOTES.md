@@ -21,11 +21,28 @@ This is a concise, living reference for Foundation toolchain, dependency, worksp
 | React / React DOM | `^19.2.8` | `19.2.8` |
 | Vite | `^8.2.2` | `8.2.2` |
 | TypeScript | `6.0.2` | `6.0.2` |
-| Fastify | `5.12.1` | `5.12.1` |
+| Fastify | `5.12.5` | `5.12.5` |
 | ESLint | Web `^10.9.0`; API `10.9.1` | `10.9.1` |
 | Vitest | `4.1.11` | `4.1.11` |
 
 The manifests and lockfiles are the source of truth. A caret declaration such as `^19.2.8` permits compatible updates, so `npm install` can change the resolved lockfile version without changing that manifest line. Dart `^3.13.2` is also a compatibility constraint; `pubspec.lock` locks Dart packages but does not independently pin Flutter.
+
+## Dependency security update (Issue #113)
+
+Fastify is pinned to `5.12.5`. The npm-generated lockfile also updates all
+`fast-uri` 3.x copies to `3.1.8`, its 4.x copy to `4.2.1`, `undici` to `8.11.2`
+and `brace-expansion` to `5.0.12`. These are targeted compatible updates within
+existing major-version constraints; no other package versions, overrides,
+Node/npm pins or install-script approvals change.
+
+Although Web declares jsdom for tests, Better Auth's optional Vitest/jsdom peer
+chain also reaches undici in the production dependency graph. Verify both the
+full and production-only audits instead of assuming `--omit=dev` removes it.
+See the [security-fix evidence](evidence/2026-10-03-dependency-security/README.md)
+for exact source baselines, clean-install/build results, real database/browser
+regressions and compatibility with the separate React Router migration.
+Both branches were subsequently synchronized with main `29b2f2e` and revalidated;
+see the [main-sync evidence](evidence/2026-10-03-main-sync/README.md).
 
 ## Change Safeguards
 
