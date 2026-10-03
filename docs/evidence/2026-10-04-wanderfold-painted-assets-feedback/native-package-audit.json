@@ -1,0 +1,262 @@
+{
+  "audioFiles": 58,
+  "paintedPngs": 3,
+  "retiredFilesAbsent": 17,
+  "bundleIdentifier": "nz.ac.auckland.cs734.swaybound",
+  "displayName": "Wanderfold",
+  "version": "1.0.0",
+  "build": "1",
+  "androidApkSha256": "3c69feeb05d9f788a3ee6f335ef8ffc361db2274b85184d8dfbce9e2491dd780",
+  "iosExecutableSha256": "8a9fd824d26ffdf0e417961cf646ecea32d43a287a4211a406b105e7daae5e1a",
+  "iosAotSha256": "943c18539d94f781c8ad4de1c6135a2c1d608f46687e046f1a8d6d8a9f7976fc",
+  "verified": [
+    {
+      "asset": "assets/audio/alpine-rain.wav",
+      "sha256": "432cdb9c9e6b56f228204fc6def34de941c56c167b959de8dbf17eedaffdc386"
+    },
+    {
+      "asset": "assets/audio/alpine-refuge.wav",
+      "sha256": "52eb1378e00445023894fa4d669f8e99ad41d23c86c5b12b3d88d9899f36677f"
+    },
+    {
+      "asset": "assets/audio/alpine-wind.wav",
+      "sha256": "60e3c42fbb1bbfc35acb66933d33014b2e666d57a34d854aea26b0cf323aa9b0"
+    },
+    {
+      "asset": "assets/audio/ambient.wav",
+      "sha256": "f52382bf5444296dbe56a5fdfa1c6d056d13bdebb49276525f06d84cccb375aa"
+    },
+    {
+      "asset": "assets/audio/chapter5-birds.wav",
+      "sha256": "c3306f1a3f2ee2924ce75613dc37c65cf4e003e96c812f0aaea51bc9e84b9485"
+    },
+    {
+      "asset": "assets/audio/chapter5-checkpoint-5-1-colony.wav",
+      "sha256": "78731fb384e40bdae53099e756e980ac7c3adf811f9ea91336c1992d0d225cc3"
+    },
+    {
+      "asset": "assets/audio/chapter5-checkpoint-5-1-entrance.wav",
+      "sha256": "91293bb0f0f1ee7f087c7875bd890fd0f84e0886d1e9bf39890b15f6dc29c3de"
+    },
+    {
+      "asset": "assets/audio/chapter5-checkpoint-5-1-ferry.wav",
+      "sha256": "bf2afd4cb9a57f8840277a2abba7789d545f965384414f2a6ea2e6a283b7570c"
+    },
+    {
+      "asset": "assets/audio/chapter5-checkpoint-5-1-pasture.wav",
+      "sha256": "86265b73890e6e96022cfce54a27b3e5450dddbe4ccff15f612010d1371b8ca4"
+    },
+    {
+      "asset": "assets/audio/chapter5-checkpoint-5-2-camp.wav",
+      "sha256": "3470de4be0b8ba6d47299dec91336444bc4edaff2d79efc572a34c4d465af022"
+    },
+    {
+      "asset": "assets/audio/chapter5-checkpoint-5-2-cliff.wav",
+      "sha256": "7d30edbb253fb76199dae88a5ee76ab98f4318b17f17083c3ab90c92b9dc1a6b"
+    },
+    {
+      "asset": "assets/audio/chapter5-checkpoint-5-2-foothills.wav",
+      "sha256": "fdd8ce49ceb706a15818227d6279df1cfe7864e0bcc9ac88c7f9dab98e5c9b8d"
+    },
+    {
+      "asset": "assets/audio/chapter5-checkpoint-5-2-snowline.wav",
+      "sha256": "bea61448712216b911b1bac2b433d061b437d3736f98bfae1a513f58e7fdb854"
+    },
+    {
+      "asset": "assets/audio/chapter5-checkpoint-5-2-summit.wav",
+      "sha256": "145ecf584667fec1bca380dee94b792527765e9ae47bf9271d160857bb1eb96e"
+    },
+    {
+      "asset": "assets/audio/chapter5-checkpoint-5-2-upper.wav",
+      "sha256": "2d331a568e3d52f0a3dc877b0c1a8ebee25be6f2481742f48c52e065c2a7d6c7"
+    },
+    {
+      "asset": "assets/audio/chapter5-checkpoint-5-4-ash.wav",
+      "sha256": "e48a728baccb29836935c2ab0f1d1262f70000b763d220b1e148b431899cd587"
+    },
+    {
+      "asset": "assets/audio/chapter5-checkpoint-5-4-causeway.wav",
+      "sha256": "96cd1c06120fb7bc8f8fa4763421cc0ae6f5ad02ab6f245319fdd8cac7c41437"
+    },
+    {
+      "asset": "assets/audio/chapter5-checkpoint-5-4-companions.wav",
+      "sha256": "bf65f744ec4f2e8c73942e0bfd804871fb6b9e813f729731f12749bcd384ce03"
+    },
+    {
+      "asset": "assets/audio/chapter5-checkpoint-5-4-feast.wav",
+      "sha256": "e5889ddf24515ccedccc712cdba5177a08d36979da2de74d416ed0d92d8be798"
+    },
+    {
+      "asset": "assets/audio/chapter5-checkpoint-5-4-return.wav",
+      "sha256": "baf4cc54d2812f1a41c0d96b3bec96fec25952df966d167a2a22cd18edb57721"
+    },
+    {
+      "asset": "assets/audio/chapter5-checkpoint-5-4-threshold.wav",
+      "sha256": "8a84343d11445c4430928667e86b16d48f6c03e18833a5733a8fb09b6105ea6b"
+    },
+    {
+      "asset": "assets/audio/chapter5-checkpoint-5-4-village.wav",
+      "sha256": "41e915d75e116787ec26ae92bec8a87c9915711ce7d0bc0b71f14e2e3cd8c519"
+    },
+    {
+      "asset": "assets/audio/chapter5-cliffs.wav",
+      "sha256": "5ee08b284310763dd9d09fe4f6e8a0595a10dfe45fc757c8867e6fb1cb578892"
+    },
+    {
+      "asset": "assets/audio/chapter5-dawn.wav",
+      "sha256": "23495490428dce2709becad4905d83fea293d9705923b7d14bd6b2c4b7f79912"
+    },
+    {
+      "asset": "assets/audio/chapter5-depths.wav",
+      "sha256": "58c1167608bca41b6a8d89928d8a556a3fc5b5906fe5795ad05a6cfe0512f377"
+    },
+    {
+      "asset": "assets/audio/chapter5-friends.wav",
+      "sha256": "20b88d72f5d9a2602419502d315410748b8565e1e4d61cfa0e07f6dcda3bc963"
+    },
+    {
+      "asset": "assets/audio/chapter5-homeward.wav",
+      "sha256": "b1f560cc5fa6b56e9f3b03480396d814b7bcbbd36ea1370094bcf9a75eacde21"
+    },
+    {
+      "asset": "assets/audio/chapter5-lava.wav",
+      "sha256": "b678d4b810604a5ccc489f844f56bfde6a959f7f84a5dd3508105e99bda0bf71"
+    },
+    {
+      "asset": "assets/audio/chapter5-orchard.wav",
+      "sha256": "ce0572a49146a31fdbdd3d53a4a5a2b98786ffd148fcd8b8b456bd0fcd7cb3e9"
+    },
+    {
+      "asset": "assets/audio/chapter5-pasture.wav",
+      "sha256": "fe4e34adbf15a7609d72c36c90d8b8878f6409e6807eb60ba100d78628a369f0"
+    },
+    {
+      "asset": "assets/audio/chapter5-portal.wav",
+      "sha256": "e192dd88b5d9d0d52c501d12de5fa0d84dab623188b03cf7eb5216112c799bca"
+    },
+    {
+      "asset": "assets/audio/chapter5-river.wav",
+      "sha256": "7ade3549b622697417da0196a05cb96036ac75d10503dece0068fe81574ab277"
+    },
+    {
+      "asset": "assets/audio/chapter5-storm.wav",
+      "sha256": "979b73d5f20d41aac4c308357ca7307a56431d26896ed4d2b02ef2bd20587084"
+    },
+    {
+      "asset": "assets/audio/checkpoint.wav",
+      "sha256": "52f0d281f2950c66d192d850918d20488b577f4ce77237debf1ea2e4b20430a2"
+    },
+    {
+      "asset": "assets/audio/completion.wav",
+      "sha256": "d5f2a5799cbbb5df1f3e1069edac132dea2626d42d4c9f2551db0578544b763f"
+    },
+    {
+      "asset": "assets/audio/death.wav",
+      "sha256": "98218deb600f6bb9b1d0a205b537e2db832804278a54773235f39927b68e081c"
+    },
+    {
+      "asset": "assets/audio/gate.wav",
+      "sha256": "3a75dd54db6a54603c776bd1bcf37114292e1c0b8105658c3d063284d0a2fe05"
+    },
+    {
+      "asset": "assets/audio/glowworm-cave-water.wav",
+      "sha256": "811e38a96872a223ceffbe382d9cb730007ee318e88f59620d6c88531d1adc3b"
+    },
+    {
+      "asset": "assets/audio/jump.wav",
+      "sha256": "55b10039654bcc271490c934c2e714bc4b090ca0de3c76a579c4e39410b1f626"
+    },
+    {
+      "asset": "assets/audio/landing.wav",
+      "sha256": "0ad1be4dd2c7682e714eac448807dd3142d78dd90c0eb10e0ea1088595bbd005"
+    },
+    {
+      "asset": "assets/audio/mechanism-success.wav",
+      "sha256": "3ba27cdab5cf1379601debb802a1a180b3496c8067d53892891244e3128a6c70"
+    },
+    {
+      "asset": "assets/audio/round-door-ash.wav",
+      "sha256": "997b10c285cce89b9d223fde645f97867434a255e1cca91fc2305c5a73eaa196"
+    },
+    {
+      "asset": "assets/audio/round-door-echo-song.wav",
+      "sha256": "42be811f8db50d2fd01ba1a828fc3177b3dacd260d9d16393728698647d50322"
+    },
+    {
+      "asset": "assets/audio/round-door-meadow.wav",
+      "sha256": "534b02cf68581ebd0ab0a604f7c3cc777e4e0763ca9dce05c1a05e33716d21f9"
+    },
+    {
+      "asset": "assets/audio/scenic-city.wav",
+      "sha256": "03154e24eff581559550da711bbdefe16c6d4acacd1271e20d0f2e0dddf24634"
+    },
+    {
+      "asset": "assets/audio/scenic-duet.wav",
+      "sha256": "05883147c6261bfff583f60538acea1c467f9f3618107bdcb9e7238773040f1c"
+    },
+    {
+      "asset": "assets/audio/scenic-dunes-sea.wav",
+      "sha256": "239bd8220af9fb78ea137655aee4eeb152e293f8f29c2eac19badccc591b475c"
+    },
+    {
+      "asset": "assets/audio/scenic-fireworks.wav",
+      "sha256": "8db5c88eff7fa49b2c0cb02e355c9bc475522b15fe94ceecca5369cd817ca4b5"
+    },
+    {
+      "asset": "assets/audio/scenic-fjord.wav",
+      "sha256": "de79432a749faaac2c3f40a5a2aa25b071353f3c60d2da0d834b6c66314c5899"
+    },
+    {
+      "asset": "assets/audio/scenic-interact.wav",
+      "sha256": "114bb7742f643157dc9c5960fee7c7c337bfa796f6373592b14b6f02534077b1"
+    },
+    {
+      "asset": "assets/audio/scenic-lake.wav",
+      "sha256": "78ec9dcf05df2ab88b7ae22855e88e9a66309d792ae8e47fb4819097d44d5857"
+    },
+    {
+      "asset": "assets/audio/scenic-row.wav",
+      "sha256": "b9c4c6fae12df1c289d351fdfa2b5d81ce982ac9190aa431a9d81cb2905a0db0"
+    },
+    {
+      "asset": "assets/audio/scenic-sea.wav",
+      "sha256": "e5c6306eebd67a2205d64b3999a0b4e4b29215ff75f16b9e15daaa7f02bc5353"
+    },
+    {
+      "asset": "assets/audio/scenic-stars.wav",
+      "sha256": "dde78c39ad0e9f1ce0c9e987f87a165beb6d960ae1c4babd5a710f57b5da2c56"
+    },
+    {
+      "asset": "assets/audio/scenic-steam.wav",
+      "sha256": "43f1a52dc445beca1a1cc0d9af2575b684b309a30ba7201b8acb8355e1e3f4ef"
+    },
+    {
+      "asset": "assets/audio/scenic-surf.wav",
+      "sha256": "e889bf7792d0e7e2222abcc0d0a6d3d4b7f36d4713bd1bce96ddb71dcbc5ed1a"
+    },
+    {
+      "asset": "assets/audio/scenic-tower.wav",
+      "sha256": "4f63c56ed119bc1d9eb585f59b94358fae33918e60d6ebe2ac6114ac4d4cda90"
+    },
+    {
+      "asset": "assets/audio/scenic-town.wav",
+      "sha256": "39832c4f616d0fbb930bd319a74b594c45ee0dc70ff8cf9389caf326be18187f"
+    },
+    {
+      "asset": "assets/art/chapter-cues/cue-glyphs-rope-v2.png",
+      "sha256": "cc6e0938319f5b3c678b1b252ac864f3525ec49a2a4835d2d9039fa2abea9e5b"
+    },
+    {
+      "asset": "assets/art/chapter-cues/cue-hardware-v2.png",
+      "sha256": "770532d084cb4be10020400af616d244d74c3df7b0804ca22c734751dc82a272"
+    },
+    {
+      "asset": "assets/art/chapter-cues/cue-signs-v2.png",
+      "sha256": "bc846dcb05ae188b4c39c921d2cb55ce35b49ebcaff232ccff675ed16357ada1"
+    },
+    {
+      "asset": "assets/art/chapter-cues/manifest.json",
+      "sha256": "b4597f2de8d277aa927674404b0d8b898eddbf866038ad5816167ed896d528fd"
+    }
+  ]
+}

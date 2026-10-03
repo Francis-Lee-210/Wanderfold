@@ -92,3 +92,12 @@ Sound effects separately controls checkpoint phrases. Rain, snowy wind, a warm
 camp melody and a broad summit score have separate authored routes. No capture
 restart is introduced when emitting feedback. Physical speaker/microphone
 coexistence remains a device acceptance requirement.
+
+## 2026-10-04 presentation handover clarification
+
+Issue #117's third device pass separates automatic region resource preparation
+from user pause. The controller's existing busy gate freezes simulation while
+art/capture changes; it does not show Take a breath. Explicit pause/background
+still invalidates pending activation and requires Continue. Generated gouache
+signs, latches and tether fibres are presentation only; Confirmed Piton and
+Safety Rope protection retain their existing simulation/save semantics.

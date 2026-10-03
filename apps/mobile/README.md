@@ -376,3 +376,12 @@ traversal instructions remain in Take a breath → Stage guide. Scenic 5-3 keeps
 its Interact-only contract and the original accordion/guitar duet. See
 [implementation, exact checks and phone delivery](../../docs/evidence/2026-10-04-wanderfold-playtest-feedback/README.md)
 and [original audio synthesis/ownership](../../art/audio/chapter5/README.md).
+
+The subsequent owner corrections replace procedural Chapter 5 cue decorations
+with generated gouache signs, latch housings/pins and the Alpine safety rope,
+matched to existing painted props. Automatic Chapter 5 scene/resource/story
+handoffs keep their busy gates without displaying Take a breath; actual pause,
+background and recovery still require Continue. Weather is quieter and sparse,
+Auckland uses gentle crowd cheering, and Te Paki uses sea only. Scenic walking
+effects are removed. Sky Tower's flat title and Attempt are white; Milford Sound
+is unchanged. See [current artwork, audio and delivery evidence](../../docs/evidence/2026-10-04-wanderfold-painted-assets-feedback/README.md).

@@ -943,3 +943,74 @@ iPhone 16 Pro, iOS 26.6.1 (23G83), without uninstalling or editing saves. The
 application identity remains `nz.ac.auckland.cs734.swaybound`, Wanderfold 1.0.0 (1).
 No push, PR creation or merge occurred. Device listening, acoustic coexistence,
 visual acceptance and frame pacing are the remaining owner review boundary.
+
+## 17. Third owner device-feedback pass — painted assets and scene handovers
+
+This pass supersedes the procedural sign/latch presentation in section 16 and
+its Auckland, Te Paki and weather mixes. The owner subsequently clarified that
+**Milford Sound is correct and must remain unchanged**, and requested an audit
+of automatic scene handovers throughout **all four Chapter 5 levels**.
+
+1. Use actual generated **gouache raster artwork** for scene-matched activation
+   signs, lock structures, Slide! signs and the 5-2 safety rope. The owner rejected
+   the first generated set for style inconsistency. Repaint all three sheets
+   against the existing Alpine and volcanic props: broad opaque brush marks,
+   restrained matte materials and no ornamental crystal/gloss treatment.
+   Runtime consumes only the v2 masters described in `art/chapter-cues/README.md`.
+2. Preserve actual readiness, deployment and collision rules. Painted crosses
+   become checks when the station is genuinely armed, or stays complete. Hinge
+   housings and pins express lock state without activation wireframes; the pin
+   settles after the usable deck appears and keeps its final frame. Mechanism
+   locks remain silent. No physics, stage JSON or content hash changes.
+3. Automatic scene/resource/story handovers inside 5-1, 5-2, 5-3 and 5-4 must not
+   show **Take a breath**. Freeze stepping with the existing busy/story gates,
+   release capture/audio as required and resume the new region automatically.
+   Explicit pause, backgrounding, recovery, load failure and final completion
+   retain their existing user-visible pause behavior. An explicit pause always
+   invalidates pending asynchronous resumption; returning to foreground alone
+   never resumes gameplay. Include the Sky Tower story-to-orchard handover.
+4. Snowy weather uses quieter irregular **whooshing air**, without the former
+   slow low-frequency surf-like wash. Rain is gentler and less dense, with
+   separated small drops; this is an occurrence-density change, not a pitch
+   requirement. Preserve warm camp and expansive summit music. Record source
+   peak/RMS changes separately from device listening.
+5. Remove the sunrise halo's transparent-black gradient endpoint; fade the warm
+   sun color to the same RGB with zero alpha. Preserve the existing sunrise
+   timing, horizon clipping and scene painting.
+6. Auckland uses low-volume, separated real crowd cheers, with **no sea or
+   traffic layer**. The CC0 recording's source, permission and transformations
+   are recorded in `art/audio/chapter5/sources/README.md`. Remove walking effects
+   throughout 5-3. Te Paki has only the existing sea-noise character: remove
+   granular sand, sandboarding sound and the music pad. Keep the separate
+   surfing, rowing, fireworks and accepted-Interact effects.
+7. Sky Tower title and Attempt are white, flat text. Keep **Milford Sound** and
+   the Home wordmark unchanged.
+8. After route/generator/test integration, delete only proven-unused runtime
+   sounds and retain their exact names/hashes/recovery commit in a cleanup
+   inventory. Keep required generation inputs, the CC0 source, musical duet,
+   echo response, save compatibility and unrelated production art.
+
+The implementation evidence and exact commands are recorded in
+`docs/evidence/2026-10-04-wanderfold-painted-assets-feedback/README.md`.
+Owner listening, final artwork acceptance and physical performance remain
+separate from automated checks and successful installation. Continue with
+coherent local commits only; **no push, PR creation or merge** is authorized.
+
+The completed pass passed static analysis, **1,048 Mobile tests with four
+conditional skips**, the complete two-worker Node checks (375 Web, 11 API,
+63 Contracts), 38 desktop runtime checks and compiled Chapter 5 bridge checks.
+All three scene-rendering suites passed. The renderer's bounded test allowance
+and initial timing failures are documented in the evidence rather than hidden.
+
+Final Android Debug and signed iOS Profile builds passed. Both packages contain
+the exact **58 current WAVs and three v2 cue masters**, and exclude all 17 retired
+WAVs across the two cleanup passes. The Profile app was installed in place and
+launched on the owner's iPhone 16 Pro, iOS 26.6.1 (23G83), with the original
+bundle identity and saves retained. No push, PR or merge occurred.
+
+Local checkpoints are `4da2e3b` (gouache art/integration and hazardous-scene
+handover fixes), `fff73d9` (weather/scenic audio and story handoff), and the
+following `chore(assets): retire unused scenic sounds and record delivery`
+checkpoint (three unused WAVs, recovery inventory and verification records).
+For a complete rollback, revert newest-to-oldest; for a single visual or audio
+issue, use a focused correction to retain unrelated accepted work.
