@@ -42,48 +42,116 @@ After **Save draft** is acknowledged, open **Saved Versions**, enter a name and 
 
 The left palette has category tabs for Building blocks / decor, Journey, Hazards, Moving mechanisms, Sensor stations and Device experiments. Only the selected category's choices are shown. Left/Right moves focus between tabs, Home/End jumps to the ends, and Enter/Space selects the focused tab. Search finds displayed component and material names across every category, with category labels on results; Clear search returns to the category selected before searching. The legacy compass beacon remains importable and editable through Scene contents and the inspector, but is no longer offered for new placement or search. Browsing and searching do not edit the map or add undo history. Within Building blocks, Terrain, Behind and In front still select the paint layer independently of the category tabs. Earth blocks movement. Ledges represent one-way platforms. Behind/In front are visual layers and never become collision terrain.
 
+Each material has a distinct vector icon beside its name. The same icon follows
+that material across themes and search results, while the map shows its actual
+theme artwork. Spike icons show the supported face and tip direction; solid
+pieces and open region frames distinguish terrain from effect reaches. Light
+sources and sensor stations use their own silhouettes. Click or drag the icon
+as part of its labelled component button; terrain and decoration icons retain
+the selected paint layer. Empty and None remain separate clearing choices.
+
 Click a component in the palette, then click the map to place it. On desktop, you can also drag a component button onto the map. The ghost shows its body, generated track and Marked shore; the message beside the map explains invalid locations. Release on the map to place it as one undoable edit. Escape, pointer cancellation, focus loss or release outside the map cancels without editing. Dragging an existing Traveller start or Exit light moves that object while keeping its identity.
 
-| Tool | Shortcut | Action |
-| --- | --- | --- |
-| Select | V | Click/drag a component; Shift-click adds/removes a group member; drag empty space for a region |
-| Brush | B | Continuous interpolated stroke; a completed stroke is one undo |
-| Line | L | Drag between endpoints |
-| Rectangle | R | Drag opposite corners for a filled rectangle |
-| Fill | F | Fill a four-neighbour connected region on the current layer |
-| Erase | E | Clear cells; terrain erasure also removes any complete component touched |
-| Pan | H | Drag the viewport; middle-button dragging also pans |
+| Tool | Action |
+| --- | --- |
+| Select | Click/drag a component; Shift-click adds/removes a group member; drag empty space for a region |
+| Brush | Continuous interpolated stroke; a completed stroke is one undo |
+| Line | Drag between endpoints |
+| Rectangle | Drag opposite corners for a filled rectangle |
+| Fill | Fill a four-neighbour connected region on the current layer |
+| Erase | Clear cells; terrain erasure also removes any complete component touched |
+| Pan | Drag the viewport; middle-button dragging also pans |
 
 Scroll pans. Ctrl/Command + scroll zooms around the pointer. The bottom controls zoom around the viewport centre or fit the map. Escape, pointer cancellation and window focus loss discard unfinished gestures. Invalid edits leave the document unchanged and show the validation error.
-The existing V/B/L/R/F/E/H keys are shown on the tool buttons. Editor shortcuts apply while working on the map; focused text fields, palette controls, dialogs and desktop playtest controls keep their own keyboard behavior.
+Choose tools from their labelled toolbar buttons. Click a button or move focus between buttons with the toolbar arrow keys, then press Enter or Space to activate it. Ctrl/Command + C copies and Ctrl/Command + V pastes through the editor's internal clipboard. Ctrl/Command + Z undoes; Ctrl/Command + Shift + Z or Ctrl + Y redoes. These editor commands apply while working on the map; focused text fields, palette controls, dialogs and desktop playtest controls keep their own keyboard behavior.
 
 Select components to edit their position, footprint and parameters in the right inspector. Numeric fields commit on Enter or leaving the field; Escape restores the previous value. Arrows move the selected group one tile. Text inputs retain normal typing shortcuts. Scene contents provides a list for selecting components without aiming at small symbols.
 
-Map size uses a staged boundary flow. Enter **Boundary left**, **Boundary top**, **Map columns** and **Map rows**, then choose **Preview size**. Left/top refer to the current map's grid: negative values add space before existing content, while positive values crop from that side. After Apply, the chosen top-left becomes (0, 0), and all paint, component anchors, track points and activation areas move together. Component IDs, channel bindings and signal links stay intact.
+Directional spikes attach their base to a physical surface: **Upward spikes** sit
+above it, **Downward spikes** hang below it, **Leftward spikes** attach to its
+left face, and **Rightward spikes** attach to its right face. Place near the
+correct face; within one tile, the preview snaps to the adjacent clear cell.
+The displayed preview coordinate is the committed coordinate. Upward spikes
+may also sit on a one-way ledge. Decorations and sensor regions are not solid
+supports; only actual fixed collision faces can support a spike.
 
-For direct editing, choose **Edit map boundary**, then drag an edge or corner handle. Handles snap to tiles. Focus a handle and use arrow keys for one tile, or Shift + arrow for ten. **Add left/right/top/bottom** extends the proposed window by **Add space cells**. **Fit to content** encloses all three paint layers, component footprints, complete folding swings, tracks and travelling boarding areas, plus **Fit margin** on every side. An empty map fits a 16 × 12 base plus that margin. Fit to content changes the proposed bounds; **Fit map** only changes the camera.
+Moving and pasting spikes requires the same attachment. Copy the supporting
+terrain with a region, or move a fixed supporting component and its spike as a
+group. Remove or reposition the spike before erasing, resizing or moving its
+support away. An invalid operation keeps the whole draft and undo/redo history
+unchanged. Existing imported maps retain their original spike geometry; the
+attachment rule applies when authors place or reposition spikes.
+
+In Paper theatre, **Limestone slope** uses the same folded-paper body and teal
+top edge as Earth. Place its low end beside lower ground and its high end
+beside raised ground for a continuous surface. **Rise toward right** chooses
+which end is higher; the triangular fill, placement/move previews and desktop
+playtest follow that direction. The visual material does not change the slope's
+existing movement rules.
+
+Paper theatre also gives the cracking limestone ledge, low limestone arch,
+falling rock reach, avalanche chute, blizzard and dangerous fall reach their
+own folded-paper appearances. The cracking ledge is a thin temporary support;
+the arch hangs from the ceiling. Open coral outlines, downward marks and wind
+ribbons show dangerous regions while leaving the terrain visible. Those
+regions do not become platforms. Desktop playtest shows cracks, collapse and
+falling rock/snow from the actual simulation. The same appearances apply to
+Pixel ruins, which shares the Paper renderer.
+
+**Tilt slide reach**, **Cave safety lamp** and **Climbable rock wall** also use
+native Paper/Pixel artwork. The transparent slide arrows point right: enter the
+reach, return tilt to Neutral, then briefly hold Tilt right to start and keep it
+held to continue. Author a real slope and safe stopping ground independently;
+the traveller remains crouched beneath a low ceiling until there is room to
+stand. The folded lamp lights its configured radius and supplies no support or
+damage immunity. Translucent climbing grips show the authored reach; use
+W/Up and S/Down in desktop playtest and provide separate terrain for safe
+bottom/top landings.
+
+To change map size, choose **Adjust map size** in the map bar, drag an edge or corner, check the proposed dimensions, then choose **Apply** or **Cancel** on the canvas. The map remains unchanged until Apply. Exact columns/rows, boundary coordinates, fit margin and add-space controls are in **Map size → Advanced**, which starts collapsed.
+
+Handles snap to tiles. Focus a handle and use arrow keys for one tile, or Shift + arrow for ten; Enter applies and Escape cancels. In Advanced, **Boundary left/top** use the current map's grid: negative values add space before existing content, positive values crop it. Apply makes the chosen top-left (0, 0), moving all paint, anchors and tracks together. **Add left/right/top/bottom** uses **Add space cells**. **Fit to content** encloses paint and complete structural footprints, plus **Fit margin**. The upper part of an automatic moving Marked Shore may extend beyond the map. **Fit map** only changes the camera.
 
 Preview preserves the current document, selection and camera. It shades added space green and cropped space red, lists structural blockers with selection buttons, and separately counts lost terrain, rear decoration and front decoration cells. The displayed minimum span from the proposed origin includes structural objects; a left/top blocker requires moving that boundary. Resolve blockers before **Apply resize**. Lost paint requires explicit confirmation. **Cancel resize** or Escape restores the committed boundary without adding history or dirtying the draft. Cancelling an unfinished drag restores its earlier preview. One successful Apply is one undo step; Undo restores all cropped paint and original coordinates, and Redo restores the resized document. A preview made before another edit is checked again before Apply.
 
 Maps need at least 16 × 12 cells and share a 16,384-cell / 512 KiB canonical-document budget. Invalid dimensions, unsafe coordinates and over-budget proposals are rejected before allocating replacement layers. If the content plus fit margin exceeds either budget, reduce the margin or adjust the map explicitly. Newly added cells are empty; structural components are never silently cropped or removed.
 
-Sensor components expose compatible processed channels, equivalent-control metadata and **Marked shore** activation rectangles. Gold areas are visible with the **Marked shores** layer toggle. Select a sensor, choose **Place Marked shore on map** in the inspector, and click the new top-left tile. The gold area moves while the mechanism stays in place; arrow keys nudge the area while this tool is active, Escape cancels, and Undo restores the previous geometry. Position and size can also be edited numerically, with bounds that account for the remaining map space.
+Select a component and drag its central four-arrow handle to move it together with its entire route and any manual Marked shore. Fixed-size components have the same move handle. Variable-size components also show edge handles; drag an edge to adjust size while fixing the opposite edge. Component corner handles are omitted. Drag numbered track points to change the movement range; Point 1 is the starting board position. Resizing the board retains later track points' map coordinates. One completed drag is one Undo step. Invalid or cancelled changes preserve the current map. Arrow/Shift + arrow, Enter and Escape also work on focused handles. Map boundary editing keeps its corner handles.
 
-Fixed shores default to **3 × 2 tiles**. **Use standard 3 × 2 size** explicitly resizes a custom area while preserving its bottom edge. Importing a map does not silently resize its authored areas. Ferry/elevator boarding areas remain attached to the deck and do not use the fixed-size reset. Place a fixed area's bottom edge on accessible solid ground; matching dimensions alone do not prove a usable trigger. Rail, pressure, ferry and elevator components expose track points. Moving a component moves its activation area and whole track with it; moving it onto terrain or outside the map is rejected. The first track point is anchored to the component position. Column/Row relocates the complete route; on new ferries and elevators, editing Point 1 also moves the vehicle start and its activation area while retaining later track coordinates.
+**Tilt rail**, **Pressure island**, **Sway ferry** and **Tilt elevator** use an automatic moving **Marked shore**: board width, board cell plus four cells above (five total). It follows the board, and jumping inside it keeps control. Near the map top only the visible portion is drawn. These components have no manual Shore fields. Opening or importing an old editable draft adds one undoable upgrade; fixed Saved Versions and published maps keep their original rules until copied into an editable draft.
+
+Other sensor components retain compatible processed channels and manually placed **Marked shore** activation rectangles. Gold areas are visible with the **Marked shores** layer toggle. Select a sensor, choose **Place Marked shore on map**, and click the new top-left tile. The mechanism stays in place; Escape cancels and Undo restores the area. Numeric position and size remain available.
+
+Fixed shores default to **3 × 2 tiles**. **Use standard 3 × 2 size** explicitly resizes a custom area while preserving its bottom edge. Place a fixed area's bottom edge on accessible solid ground. Legacy version 1 ferry/elevator areas remain attached to the deck and do not use this reset. Moving components onto terrain or outside the map is rejected. Column/Row relocates the complete route; editing Point 1 relocates the board start while retaining later track coordinates.
 
 **Sway ferry** uses left/right tilt and shows two clamp blocks at each berth.
-**Tilt elevator** uses forward/back tilt and shows vertical guides. Both default
-to a boarding area directly above the deck, saved in its initial coordinates;
-the runtime carries the area with the vehicle. Keep their track points in one
-direction along the axis; an overlapping or reversed route is rejected. Row 0
-cannot provide a boarding area above the vehicle. The inspector explains
-boarding and neutral input before departure.
+**Tilt elevator** uses forward/back tilt and shows vertical guides. Their moving
+gold areas are computed automatically. Keep their track points in one direction
+along the axis; an overlapping or reversed route is rejected. Row 0 is allowed
+for new automatic areas. The inspector explains neutral input before departure.
 
-**Prism bridge** places a mirror and receiver inside one 4–12 by 3 cell prefab.
-Its bottom-row deck outline shows the route that will become solid after a
-relative phone rotation aligns the light and completes the hold. Success stays
-locked. Place the initial activation area on an accessible shore. New compass
-bridges still default to north, and old compass target directions survive import.
+**Steady light bridge** is temporary support. Its separated light segments and
+falling light slivers distinguish it from permanent ground. Hold steady on its
+Marked shore to charge it; cross before Bridge duration expires. The materialized
+top remains continuous, while the light and underside timer diminish with the
+real remaining duration. At expiry the support disappears and a traveller still
+on the span falls.
+
+**Prism bridge** keeps one 4–12 by 3 cell footprint for its crossing. In Paper
+and Pixel, the mirror and receiver stand just outside the span on opposite banks;
+provide level solid shores under both devices. They are visual furniture, not
+extra collision platforms. Its bottom-row deck outline shows the route that
+becomes solid after relative phone rotation aligns the light and completes the
+hold. Success stays locked. Place the initial activation area on an accessible
+shore. New compass bridges still default to north, and old compass target
+directions survive import.
+
+**Guiding light colony** uses folded-paper fireflies in Paper and Pixel. Its
+resting origin is the centre of the first authored cell, even when the region is
+larger. A sound pulse sends the colony right along Flight to right; its lantern
+abdomens and soft illumination follow the real flight. After Light hold expires,
+the colony returns. Build a separate safe route: its light supplies neither a
+platform nor damage immunity.
 
 Signal connections are configured on the receiving component. Choose a compatible source for each input. Changing an input replaces its prior connection atomically; incompatible types, cycles and fan-out violations are rejected. Deleting a component also removes affected connections; undo restores them.
 
@@ -110,7 +178,10 @@ Space, releasing to return to neutral. Precise values remain available.
 
 Every responding object is listed, including objects sharing the same source
 or channel. Each shows its authored location, Marked shore, required action and
-runtime feedback. Stand inside a stationary gold Marked shore on solid ground.
+runtime feedback. Stand inside a stationary gold Marked shore on solid ground,
+or enter a moving platform's gold area. Jumping within that moving area keeps
+control. Leaving and returning requires a new control operation for that board;
+other objects sharing the source can continue responding.
 Hold progress, bridge unfolding, track position and wind input strength mean
 different things; an input flag alone never proves activation or calibration.
 **Stop** releases one source; **Stop all sensor input** releases every used
@@ -124,15 +195,16 @@ preview. Opening Help cancels an unconfirmed preview, pauses and releases held
 input. Closing Help keeps the run paused until explicit Resume. Changing
 windows pauses the room and clears input too.
 
-For a **Sway ferry** or **Tilt elevator**, jump onto the deck to reveal live
-direction buttons. Boarding starts at Neutral; wait briefly for the departure
-ready message, then hold a direction. Release to return to Neutral. Left/right
-moves a ferry along its route; Tilt forward moves an elevator up and Tilt back
-moves it down. The world keeps running while these controls are held, and
-movement/jump keys remain available. A ferry locks at shore until you step
-ashore and board again. An elevator docks at each track point; hold Neutral
-briefly before continuing. Leaving the deck, pausing or changing windows clears
-the vehicle input. These vehicles do not open a station preview.
+For a **Sway ferry** or **Tilt elevator**, enter its moving area and use the shared
+tilt controls. Choose Neutral, wait briefly for departure readiness, then hold a
+direction. Release returns to Neutral. Left/right moves a ferry; Tilt forward
+moves an elevator up and Tilt back moves it down. Movement/jump keys remain
+available. A ferry locks at shore until you step ashore and board again. An
+elevator docks at each track point; hold Neutral briefly before continuing.
+Jumping inside the area retains control; leaving it stops that board. Legacy
+version 1 snapshots retain their aboard controls and deck-leaving rules.
+Pausing or changing windows clears input. These vehicles do not open a station
+preview.
 
 The player uses the same Dart movement/collision/mechanism core as Mobile. Its
 completion screen shows attempts, deaths and elapsed time. This checks the

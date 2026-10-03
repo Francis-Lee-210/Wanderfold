@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { CHANNELS, COMPONENTS } from '@journalocracy/contracts'
+import { CHANNELS, COMPONENTS, isMovingMarkedShore, markedShoreBounds } from '@journalocracy/contracts'
 import type { ChannelSource, LevelDocumentV2 } from '@journalocracy/contracts'
 import { HelpButton } from '../learn/HelpButton'
 import { topicForComponent } from '../learn/topics'
@@ -15,8 +15,8 @@ export function SensorControls({ level, state, disabled, send, onHelp }: {
   const enabled = state.inputs.filter(input => input.enabled && sources.includes(input.source))
   return <>
     {!state.station && !!sources.length && <div className="desktop-playtest-live-status">
-      <strong>{state.nearbyStations.length ? 'Marked shore reached' : 'Find a Marked shore'}</strong>
-      <p>Controls start equivalent phone input immediately. Every object sharing the input is listed below; each responds within its own authored reach.</p>
+      <strong>{state.nearbyStations.length || state.eligibleMovingIds?.length ? 'Marked shore reached' : 'Find a Marked shore'}</strong>
+      <p>Controls start equivalent phone input immediately. Each object responds within its own Marked shore. Moving platforms keep responding while you jump inside their moving area.</p>
       <button type="button" disabled={disabled || !enabled.length} onClick={() => {
         // Keep aboard ownership: clearing it would automatically re-enable the
         // same vehicle on the next Dart tick. Centre, then disable its input.
@@ -37,15 +37,16 @@ function SensorChannel({ source, level, state, disabled, send, onHelp }: {
   const definition = CHANNELS[source]
   const value = input?.value ?? 0
   const targets = sensorResponders(level, source)
-  const aboard = !state.station && state.riddenTransport?.source === source
-  const stationary = targets.some(entity => entity.kind !== 'ferryPlatform' && entity.kind !== 'tiltElevator')
-  const canOperate = !disabled && !aboard && (stationary || !!state.station)
+  const riddenEntity = level.entities.find(entity => entity.id === state.riddenTransport?.id)
+  const aboard = !state.station && state.riddenTransport?.source === source && !!riddenEntity && !isMovingMarkedShore(riddenEntity)
+  const directControl = targets.some(entity => isMovingMarkedShore(entity) || (entity.kind !== 'ferryPlatform' && entity.kind !== 'tiltElevator'))
+  const canOperate = !disabled && !aboard && (directControl || !!state.station)
   function setValue(next: number) { send({ type: 'input', source, enabled: true, value: next }) }
   const degrees = Math.round(value * .36) % 360
   return <section className="sensor-channel">
     <fieldset className="desktop-playtest-channel" disabled={!canOperate}>
       <legend>{definition.label}</legend>
-      {aboard ? <p>The aboard tilt controls operate this shared input.</p> : !stationary && !state.station ? <p>Board a vehicle to use this input.</p> : <>
+      {aboard ? <p>The aboard tilt controls operate this shared input.</p> : !directControl && !state.station ? <p>Board a vehicle to use this input.</p> : <>
         {definition.signal === 'pulse' ? <button type="button" className="sensor-pulse-button" onClick={() => send({ type: 'input', source, enabled: true, pulse: true })}>Send {definition.label}</button> : <>
           {source === 'heading' && <div className="sensor-heading-dial" aria-hidden="true"><span className="sensor-heading-north">N</span><span className="sensor-heading-east">E</span><span className="sensor-heading-south">S</span><span className="sensor-heading-west">W</span><span className="sensor-heading-needle" style={{ transform: `rotate(${degrees}deg)` }}>↑</span></div>}
           <label><span>{source === 'heading' ? 'Heading angle' : `${definition.label} value`}</span><input aria-label={source === 'heading' ? 'Magnetic heading angle' : `${definition.label} value`} type="range" min={source === 'heading' ? 0 : definition.min} max={source === 'heading' ? 359 : definition.max} step={1} value={source === 'heading' ? degrees : value} onChange={event => setValue(source === 'heading' ? Math.round(Number(event.target.value) / .36) % 1000 : Number(event.target.value))} /></label>
@@ -62,11 +63,17 @@ function SensorChannel({ source, level, state, disabled, send, onHelp }: {
       <ul>{targets.map(entity => {
         const feedback = sensorFeedback(entity, state)
         const shared = targets.filter(other => other.binding === entity.binding).length
+        const mechanism = state.mechanisms.find(item => item.id === entity.id)
+        const moving = isMovingMarkedShore(entity)
+        const shore = moving && mechanism?.activationBounds ? {
+          x: mechanism.activationBounds.x / 32, y: mechanism.activationBounds.y / 32,
+          width: mechanism.activationBounds.width / 32, height: mechanism.activationBounds.height / 32,
+        } : markedShoreBounds(entity)
         return <li key={entity.id} className="sensor-responder">
           <div className="sensor-responder-heading"><span>{COMPONENTS[entity.kind].label} ({entity.x}, {entity.y})</span>{onHelp && <HelpButton topic={topicForComponent(entity.kind)} onOpen={onHelp} />}</div>
           {shared > 1 && <span className="sensor-shared-binding">Shares this channel with {shared - 1} other object{shared === 2 ? '' : 's'}.</span>}
           <p>{requiredSensorAction(entity)}</p>
-          {entity.activation && <p className="sensor-location">Marked shore: ({entity.activation.x}, {entity.activation.y}) · {entity.activation.width} × {entity.activation.height} tiles</p>}
+          {shore && <p className="sensor-location">{moving ? 'Moving Marked shore' : 'Marked shore'}: ({Number(shore.x.toFixed(1))}, {Number(shore.y.toFixed(1))}) · {shore.width} × {shore.height} tiles{moving && ' · follows the platform'}</p>}
           <div className="sensor-responder-status">
             <div className="sensor-responder-feedback">{feedback.text}</div>
             {feedback.progress != null && <progress aria-label={`${COMPONENTS[entity.kind].label} (${entity.x}, ${entity.y}) ${feedback.progressLabel}`} max={1} value={feedback.progress} />}

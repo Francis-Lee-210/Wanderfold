@@ -10,7 +10,8 @@ describe('theme authoring policy', () => {
     expect(authoringComponents('paper-theatre-v1')).toEqual(COMPONENT_KINDS.filter(kind => !['compassBeacon', 'colourLens', 'shadowGate'].includes(kind)))
     for (const pack of Object.keys(THEME_AUTHORING_COMPONENTS) as (keyof typeof THEME_AUTHORING_COMPONENTS)[]) {
       const editor = new EditorModel(blankThemeSheet('Union', defaultThemeProfile(pack), { width: 32, height: 64, tileSize: 32 }))
-      for (const kind of authoringComponents(pack)) expect(editor.previewPlacement(kind, { x: kind === 'headlamp' ? 0 : 8, y: kind === 'fallZone' ? 0 : 12 }).valid, `${pack}: ${kind}`).toBe(true)
+      editor.paint([{ x: 8, y: 63 }], { layer: 'terrain', value: 'solid' })
+      for (const kind of authoringComponents(pack)) expect(editor.previewPlacement(kind, { x: kind === 'headlamp' ? 0 : 8, y: kind === 'fallZone' ? 0 : kind === 'spikeUp' ? 62 : 12 }).valid, `${pack}: ${kind}`).toBe(true)
       const before = editor.getSnapshot()
       expect(editor.previewPlacement('quietCrystal', { x: 8, y: 12 })).toMatchObject({ valid: false, reason: expect.stringMatching(/unavailable for new placement/) })
       expect(() => editor.place('quietCrystal', { x: 8, y: 12 })).toThrow(/unavailable/)
@@ -85,6 +86,32 @@ describe('atomic theme conversion and Alpine compatibility', () => {
     editor.setTitle('Another change'); const after = editor.getSnapshot()
     expect(() => editor.applyThemeChange(preview)).toThrow(/changed since this preview/)
     expect(editor.getSnapshot()).toBe(after)
+  })
+
+  it.each([[false, 1], [true, 1], [false, 2], [true, 2]] as const)('rebases a retained legacy spike during theme conversion (embedded=%s, version=%s) in one Undo edit', (embedded, definitionVersion) => {
+    const original = blankThemeSheet('Legacy spike', defaultThemeProfile('paper-theatre-v1'), { width: 64, height: 24, tileSize: 32 })
+    const terrain = [...original.terrain]
+    if (embedded) terrain[10 * 64 + 12] = 'solid'
+    const editor = new EditorModel({ ...original, terrain, entities: [{ id: 'legacy-spike', kind: 'spikeUp', definitionVersion, x: 12, y: 10, width: 1, height: 1, rotation: 0, parameters: {}, binding: null, activation: null, track: [] }] })
+    editor.select(['legacy-spike'])
+    const before = editor.getSnapshot()
+    const preview = editor.previewThemeChange(defaultThemeProfile('alpine-gouache-v1'), { originX: 4, originY: 2, width: 32, height: 20 })
+    expect(preview.resize.blockers).toEqual([])
+    expect(preview.retainedComponents.map(entity => entity.id)).toEqual(['legacy-spike'])
+    expect(editor.getSnapshot()).toBe(before) // Dismissing the preview has no transaction.
+
+    expect(editor.applyThemeChange(preview)).toBe(true)
+    const converted = editor.getSnapshot()
+    expect(converted.revision).toBe(before.revision + 1)
+    expect(converted.document.entities[0]).toEqual({ ...before.document.entities[0], x: 8, y: 8 })
+    expect(converted.document.terrain[8 * 32 + 8]).toBe(embedded ? 'solid' : 'empty')
+    expect(converted.selectedIds).toEqual(['legacy-spike'])
+    // A document-wide rebase must not permit a separate unsupported spike move.
+    expect(() => editor.move(['legacy-spike'], 1, 0)).toThrow()
+    expect(editor.getSnapshot()).toBe(converted)
+    expect(editor.undo()).toBe(true)
+    expect(editor.getSnapshot().document).toBe(before.document)
+    expect(editor.undo()).toBe(false)
   })
 
   it('keeps old Alpine sizes and absent background until adoption, clears optional metadata on import', () => {

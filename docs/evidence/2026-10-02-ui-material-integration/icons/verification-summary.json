@@ -1,0 +1,125 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-10-02T07:12:28.908Z",
+  "command": "MAP_EVIDENCE_DIRECTORY=/private/tmp/swaybound-ui-material-integration-icons bash scripts/node-tool.sh node apps/web/scripts/material-icons-browser-check.mjs",
+  "browserMatrix": [
+    "chromium",
+    "webkit"
+  ],
+  "paletteChoicesPerBrowser": 53,
+  "sourceHashMatchesCurrent": true,
+  "sourceSha256": {
+    "apps/web/src/editor/Workshop.tsx": "0b9f49f52a89c34f02d190f9407ac6ccbc8535d59c5a229762d7a4fd77d62cec",
+    "apps/web/src/editor/view/material-icons.tsx": "4737b701100dc0afc0613b3b9a036edfc0d0fdcc7b79d4b0952c03c483606ce4",
+    "apps/web/src/editor/editor-layout.css": "4a6465f98572d893f5fa75a354a87adf4a997c726c6df87d9e01166fc3ebafd4",
+    "apps/web/src/index.css": "120baac383e627db34e0f5a2f4478fa7070ccb19232f4406f34a260ef03486e4",
+    "apps/web/src/App.css": "4fc70d693a7998191ccc578ba8b3b9e8b496c4b7cec84ffbc3d076b5b2446a45",
+    "apps/web/scripts/map-browser-utils.mjs": "62ad159bb81988371c7fd68041f2399bac5abf18494c8db0c4b16fcab8c2500f",
+    "apps/web/scripts/material-icons-browser-check.mjs": "209a827cec0fdc1f52f51698d8f53fc9599493fbf4101ad17410d6a34f276a1e"
+  },
+  "runtimeSha256": "4ccf1fd782675bc2ee264906bc456eeeaffa6e6f02f97a6ca6f1fe539a0efb63",
+  "fixtureRequests": {
+    "chromium": [
+      {
+        "method": "GET",
+        "path": "/api/v1/me",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/me",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/drafts",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/drafts",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/drafts/36be5fda-02eb-4d76-a8c3-77c938bb10cd",
+        "status": 200,
+        "revision": 1,
+        "contentHash": "727c05e3a515db8ef13acac7f63fa2f8845085cce234f58f762e694a126ca21e"
+      }
+    ],
+    "webkit": [
+      {
+        "method": "GET",
+        "path": "/api/v1/me",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/me",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/drafts",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/drafts",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/drafts/36be5fda-02eb-4d76-a8c3-77c938bb10cd",
+        "status": 200,
+        "revision": 1,
+        "contentHash": "727c05e3a515db8ef13acac7f63fa2f8845085cce234f58f762e694a126ca21e"
+      }
+    ]
+  },
+  "boundary": {
+    "transport": "Fictional verified owner; intercepted requests and in-memory revision records. No real account, database, external API, email, publication, or physical sensor.",
+    "hooks": "Canvas transforms/drawImage and compiled Dart bridge calls are observed without changing arguments, outputs, state, clock or physics.",
+    "runtime": "Production compiled Dart plus real browser keyboard; no fabricated runtime state.",
+    "screenshots": "Only fictional fixture maps/account details."
+  },
+  "results": [
+    {
+      "browser": "chromium",
+      "scenario": "all-palette-materials",
+      "status": "passed",
+      "timingsMs": {
+        "open": 1342.1
+      },
+      "paletteChoices": 53,
+      "clickAndDrag": true,
+      "keyboardAndSearch": true,
+      "paintLayers": true,
+      "themeInvariant": true,
+      "alpineRestriction": true,
+      "responsiveFallback": true,
+      "combinedSidebar": true,
+      "narrowExport": true,
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "webkit",
+      "scenario": "all-palette-materials",
+      "status": "passed",
+      "timingsMs": {
+        "open": 984.3
+      },
+      "paletteChoices": 53,
+      "clickAndDrag": true,
+      "keyboardAndSearch": true,
+      "paintLayers": true,
+      "themeInvariant": true,
+      "alpineRestriction": true,
+      "responsiveFallback": true,
+      "combinedSidebar": true,
+      "narrowExport": true,
+      "servedRuntimeHashes": []
+    }
+  ]
+}

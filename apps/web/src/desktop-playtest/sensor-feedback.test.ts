@@ -4,12 +4,20 @@ import type { ComponentKind, LevelEntity } from '@journalocracy/contracts'
 import { headingDirection, requiredSensorAction, sensorFeedback } from './sensor-feedback'
 import type { DesktopState, MechanismState } from './types'
 
-function entity(kind: ComponentKind): LevelEntity { const c = COMPONENTS[kind]; return { id: 'target', kind, definitionVersion: c.version, rotation: 0, track: [], x: 3, y: 5, width: c.width[2], height: c.height[2], parameters: componentDefaults(kind), binding: 'source', activation: { x: 2, y: 10, width: 3, height: 2 } } }
+function entity(kind: ComponentKind): LevelEntity { const c = COMPONENTS[kind]; return { id: 'target', kind, definitionVersion: c.track === 'none' ? c.version : 1, rotation: 0, track: [], x: 3, y: 5, width: c.width[2], height: c.height[2], parameters: componentDefaults(kind), binding: 'source', activation: { x: 2, y: 10, width: 3, height: 2 } } }
 function current(patch: Partial<MechanismState> = {}, nearby = true): DesktopState {
   const mechanism: MechanismState = { id: 'target', x: 96, y: 160, active: false, enabled: true, progress: 0, blocked: false, seed: 0, windStrength: 0, inputValue: 0, remainingMs: 0, beats: 0, beatAgeMs: 0, materialized: false, foldProgress: 0, locked: false, bridgeAngle: 0, lockedAgeMs: 0, docked: false, departureReady: false, reboardRequired: false, activationBounds: null, ...patch }
   return { phase: 'playing', paused: false, tick: 1, fixedStep: 1 / 120, elapsedSeconds: 0, attempts: 1, deaths: 0, player: { x: 64, y: 512, velocityX: 0, velocityY: 0, grounded: true }, checkpoints: [], mechanisms: [mechanism], nearbyStations: nearby ? ['target'] : [], riddenTransport: null, station: null, inputs: [] }
 }
 describe('runtime-derived sensor feedback', () => {
+  it.each(['railPlatform', 'pressureLift', 'ferryPlatform', 'tiltElevator'] as const)('describes %s automatic areas and distinguishes fresh input from airborne control', kind => {
+    const moving: LevelEntity = { ...entity(kind), definitionVersion: 2, activation: null }
+    const airborne = { ...current({ active: true, progress: .6 }), player: { ...current().player, grounded: false }, eligibleMovingIds: ['target'], needsFreshInputIds: [] }
+    expect(sensorFeedback(moving, { ...airborne, eligibleMovingIds: [] }).text).toBe('Move into this platform’s moving Marked shore')
+    expect(sensorFeedback(moving, { ...airborne, needsFreshInputIds: ['target'] }).text).toBe('Ready here · use a control again to start this platform')
+    expect(sensorFeedback(moving, airborne).text).not.toMatch(/solid ground|Board this vehicle|authored reach/)
+    expect(requiredSensorAction(moving)).toMatch(/jump/i)
+  })
   it('never treats a linked enabled flag as neutral or calibrated readiness', () => {
     expect(sensorFeedback(entity('compassBeacon'), current({ inputValue: null }, false))).toEqual({ text: 'Move into the Marked shore on solid ground' })
     expect(sensorFeedback(entity('compassBeacon'), current({ enabled: false }))).toEqual({ text: 'Disabled by a linked signal' })

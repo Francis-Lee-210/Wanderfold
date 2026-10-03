@@ -155,7 +155,7 @@ describe('Workshop account lifetime', () => {
     const me = vi.spyOn(localApi, 'me').mockResolvedValue(alice)
     renderApp()
     const collection = await screen.findByRole('heading', { name: 'Alice collection' })
-    expect(collection).toHaveFocus()
+    await waitFor(() => expect(collection).toHaveFocus())
     fireEvent.click(screen.getByRole('button', { name: 'Open fixture' }))
     expect(screen.getByLabelText('Level title')).toHaveFocus()
     const action = screen.getByRole('button', { name: 'Editor action' })
@@ -164,7 +164,8 @@ describe('Workshop account lifetime', () => {
     await act(async () => { window.dispatchEvent(new Event('focus')) })
     expect(action).toHaveFocus()
     act(() => { history.back() })
-    expect(await screen.findByRole('heading', { name: 'Alice collection' })).toHaveFocus()
+    const returned = await screen.findByRole('heading', { name: 'Alice collection' })
+    await waitFor(() => expect(returned).toHaveFocus())
   })
   it('keeps the same account editor mounted during a temporary session-check failure and recovery', async () => {
     const me = vi.spyOn(localApi, 'me').mockResolvedValue(alice)

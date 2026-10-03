@@ -1,9 +1,10 @@
-import { LEVEL_THEMES, CHANNELS, COMPONENTS, V2_LIMITS, canonicalJson, componentDefaults, createLevelV2, parseLevelV2, validateLevelV2 } from '@journalocracy/contracts'
+import { LEVEL_THEMES, CHANNELS, COMPONENTS, V2_LIMITS, canonicalJson, componentDefaults, createLevelV2, parseLevelV2, validateLevelV2, isMovingMarkedShore } from '@journalocracy/contracts'
 import type { LevelThemeId, ChannelSource, ComponentKind, DecorationKind, GridPoint, GridRect, LevelChannel, LevelDocumentV2, LevelEntity, ParameterValue, SignalLink, TerrainKind, ValidationIssue } from '@journalocracy/contracts'
 import { contains, gridLine, rectangleCells } from './grid'
 import { analyzeResize, resizedDocument, type ResizeAnalysis, type ResizeTarget } from './resize-analysis'
 import { normalizePlacementSize, type PlacementSize } from './placement-config'
 import { assertNewComponent, assertNewDecoration, authoringComponents, type ThemeProfile } from '../authoring-policy'
+import { assertSpikeAttachments, isSpike, lowArchSolidRects, resolveSpikePlacement, type SolidRect } from './spike-attachment'
 
 type Mutable<T> = T extends readonly (infer U)[] ? Mutable<U>[] : T extends object ? { -readonly [K in keyof T]: Mutable<T[K]> } : T
 type Draft = Mutable<LevelDocumentV2>
@@ -37,6 +38,10 @@ export interface ThemeChangePreview {
   readonly retainedComponents: readonly LevelEntity[]
   readonly retainedDecorationCells: number
 }
+export type MovePreview = { readonly valid: true; readonly entities: readonly LevelEntity[] } | { readonly valid: false; readonly reason: string; readonly entities?: readonly LevelEntity[] }
+export type EntityGeometryPatch = Partial<Pick<LevelEntity, 'x' | 'y' | 'width' | 'height' | 'activation' | 'track'>>
+export type EntityGeometryPreview = { readonly valid: true; readonly entity: LevelEntity } | { readonly valid: false; readonly reason: string; readonly entity?: LevelEntity }
+interface AttachmentPolicy { readonly importing?: boolean; readonly offset?: GridPoint }
 function freeze<T>(value: T): T {
   if (value !== null && typeof value === 'object' && !Object.isFrozen(value)) {
     for (const child of Object.values(value)) freeze(child)
@@ -50,6 +55,9 @@ function shift(entity: Mutable<LevelEntity>, dx: number, dy: number) {
   for (const point of entity.track) { point.x += dx; point.y += dy }
 }
 function travellingActivation(kind: ComponentKind) { return kind === 'ferryPlatform' || kind === 'tiltElevator' }
+function solidCellOverlap(rect: SolidRect, point: GridPoint): boolean {
+  return point.x < rect.right && point.x + 1 > rect.left && point.y < rect.bottom && point.y + 1 > rect.top
+}
 function layer(document: Draft, brush: PaintBrush): (TerrainKind | DecorationKind)[] {
   return brush.layer === 'terrain' ? document.terrain : document.decorations[brush.layer]
 }
@@ -83,10 +91,15 @@ export class EditorModel {
       playableIssues: validateLevelV2(document, 'playable') })
   }
   private notify() { for (const listener of this.listeners) listener() }
-  private commit(label: string, edit: (draft: Draft) => void, selectedIds?: readonly string[]): boolean {
+  private validateCandidate(draft: Draft, policy: AttachmentPolicy = {}): LevelDocumentV2 {
+    const parsed = parseLevelV2(draft)
+    if (!policy.importing) assertSpikeAttachments(this.state.document, parsed, policy.offset)
+    return parsed
+  }
+  private commit(label: string, edit: (draft: Draft) => void, selectedIds?: readonly string[], policy: AttachmentPolicy = {}): boolean {
     const draft = structuredClone(this.state.document) as Draft
     edit(draft)
-    const parsed = parseLevelV2(draft)
+    const parsed = this.validateCandidate(draft, policy)
     const serialized = canonicalJson(parsed)
     if (serialized === canonicalJson(this.state.document)) return false
     this.history = this.history.slice(0, this.cursor + 1)
@@ -115,7 +128,7 @@ export class EditorModel {
     this.state = this.snapshot(this.history[this.cursor].document, this.state.selectedIds)
     this.notify(); return true
   }
-  replace(document: LevelDocumentV2) { return this.commit('Import level', draft => { delete draft.themeId; delete draft.alpineBackground; Object.assign(draft, structuredClone(document)) }, []) }
+  replace(document: LevelDocumentV2) { return this.commit('Import level', draft => { delete draft.themeId; delete draft.alpineBackground; Object.assign(draft, structuredClone(document)) }, [], { importing: true }) }
   setTitle(title: string) { return this.commit('Rename level', draft => { draft.title = title }) }
   setTheme(themeId: LevelThemeId) { return this.commit('Change scene', draft => { draft.themeId = themeId; draft.assetPackId = LEVEL_THEMES[themeId].assetPackId; if (draft.assetPackId !== 'alpine-gouache-v1') delete draft.alpineBackground }) }
   setAssetPack(assetPackId: LevelDocumentV2['assetPackId']) { return this.commit('Change art pack', draft => { draft.assetPackId = assetPackId; delete draft.themeId; delete draft.alpineBackground }) }
@@ -142,7 +155,7 @@ export class EditorModel {
       Object.assign(draft, structuredClone(resizedDocument(this.state.document, current.resize)), current.profile)
       if (!current.profile.themeId) delete draft.themeId
       if (!current.profile.alpineBackground) delete draft.alpineBackground
-    })
+    }, undefined, { offset: { x: -current.resize.originX, y: -current.resize.originY } })
   }
 
   private cellIndex(point: GridPoint, document = this.state.document): number {
@@ -170,7 +183,16 @@ export class EditorModel {
       const target = layer(draft, brush)
       for (const index of indices) target[index] = brush.value
       if (selectedLayer !== 'terrain') return
-      const erased = draft.entities.filter(entity => rectangleCells(entity).some(point => indices.has(this.cellIndex(point, draft))))
+      const erased = draft.entities.filter(entity => {
+        if (rectangleCells(entity).some(point => indices.has(this.cellIndex(point, draft)))) return true
+        if (entity.kind !== 'lowArch') return false
+        const solids = lowArchSolidRects(entity)
+        for (const index of indices) {
+          const point = { x: index % draft.dimensions.width, y: Math.floor(index / draft.dimensions.width) }
+          if (solids.some(rect => solidCellOverlap(rect, point))) return true
+        }
+        return false
+      })
       const ids = new Set(erased.map(entity => entity.id)); const channels = new Set(erased.map(entity => entity.binding))
       draft.entities = draft.entities.filter(entity => !ids.has(entity.id))
       draft.links = draft.links.filter(link => !ids.has(link.from) && !ids.has(link.to))
@@ -198,7 +220,9 @@ export class EditorModel {
   }
 
   entitiesAt(point: GridPoint): readonly LevelEntity[] {
-    return this.state.document.entities.filter(entity => contains(entity.kind === 'foldingBridge' ? { ...entity, y: entity.y - entity.width, height: entity.width + entity.height } : entity, point)).sort((a, b) => (COMPONENTS[a.kind].occupancy === 'region' ? 1 : 0) - (COMPONENTS[b.kind].occupancy === 'region' ? 1 : 0) || a.width * a.height - b.width * b.height || a.id.localeCompare(b.id))
+    return this.state.document.entities.filter(entity => contains(entity.kind === 'foldingBridge' ? { ...entity, y: entity.y - entity.width, height: entity.width + entity.height } : entity, point)
+      || (entity.kind === 'lowArch' && lowArchSolidRects(entity).some(rect => solidCellOverlap(rect, point))))
+      .sort((a, b) => (COMPONENTS[a.kind].occupancy === 'region' ? 1 : 0) - (COMPONENTS[b.kind].occupancy === 'region' ? 1 : 0) || a.width * a.height - b.width * b.height || a.id.localeCompare(b.id))
   }
   private channel(draft: Draft, source: ChannelSource, allocateId: () => string = () => `c-${this.idFactory()}`): string {
     const existing = draft.channels.find(channel => channel.source === source)
@@ -241,13 +265,14 @@ export class EditorModel {
     const entity: Mutable<LevelEntity> = { id, kind, definitionVersion: definition.version, ...point, ...dimensions, rotation: 0,
       parameters: componentDefaults(kind), binding: source ? this.channel(draft, source, channelId) : null,
       activation: source ? { x: areaX, y: areaY, ...FIXED_MARKED_SHORE } : null, track: [] }
+    if (isMovingMarkedShore(entity)) entity.activation = null
     if (kind === 'compassBridge') {
       // The first sampling area belongs on a bank at deck height, not in the
       // empty disc footprint. Authors may move it in the ordinary inspector.
       entity.activation = { x: point.x >= 3 ? point.x - 3 : point.x + entity.width,
         y: point.y + entity.height / 2 - 2, ...FIXED_MARKED_SHORE }
     }
-    if (travellingActivation(kind)) {
+    if (travellingActivation(kind) && !isMovingMarkedShore(entity)) {
       if (point.y < 1) throw new Error('Leave at least one row above this vehicle for its boarding area.')
       const height = Math.min(2, point.y)
       entity.activation = { x: point.x, y: point.y - height, width: entity.width, height }
@@ -258,6 +283,10 @@ export class EditorModel {
     }
     capture?.(entity)
     this.defaultTrack(draft, entity)
+    if (isSpike(kind)) {
+      const resolved = resolveSpikePlacement(draft, entity)
+      shift(entity, resolved.x - entity.x, resolved.y - entity.y)
+    }
     draft.entities.push(entity)
     return entity
   }
@@ -275,7 +304,7 @@ export class EditorModel {
         const unused = (prefix: string, ids: readonly string[]) => { let id: string; do { id = `${prefix}-preview-${suffix++}` } while (ids.includes(id)); return id }
         entity = this.preparePlacement(draft, kind, point, unused('e', draft.entities.map(item => item.id)), () => unused('c', draft.channels.map(item => item.id)), size, candidate => { entity = candidate })
       }
-      parseLevelV2(draft)
+      this.validateCandidate(draft)
       return { valid: true, entity, ...(existing ? { existingEntityId: existing.id } : {}) }
     } catch (error) {
       return { valid: false, reason: error instanceof Error ? error.message : 'This component cannot be placed here.', ...(entity ? { entity } : {}), ...(existing ? { existingEntityId: existing.id } : {}) }
@@ -293,9 +322,31 @@ export class EditorModel {
     }, [id])
     return id
   }
-  move(ids: readonly string[], dx: number, dy: number) {
+  private prepareMove(draft: Draft, ids: readonly string[], dx: number, dy: number): Mutable<LevelEntity>[] {
     if (!Number.isInteger(dx) || !Number.isInteger(dy)) throw new Error('Components move in whole grid cells.')
-    return this.commit('Move components', draft => { for (const entity of draft.entities) if (ids.includes(entity.id)) shift(entity, dx, dy) }, ids)
+    const selected = draft.entities.filter(entity => ids.includes(entity.id))
+    for (const entity of selected) shift(entity, dx, dy)
+    // A group has one translation: do not snap its members independently.
+    if (selected.length === 1 && isSpike(selected[0].kind) && (dx !== 0 || dy !== 0)) {
+      const entity = selected[0]
+      this.cellIndex(entity, draft)
+      const resolved = resolveSpikePlacement(draft, entity)
+      shift(entity, resolved.x - entity.x, resolved.y - entity.y)
+    }
+    return selected
+  }
+  previewMove(ids: readonly string[], dx: number, dy: number): MovePreview {
+    const draft = structuredClone(this.state.document) as Draft
+    try {
+      this.prepareMove(draft, ids, dx, dy)
+      const parsed = this.validateCandidate(draft)
+      return freeze({ valid: true, entities: parsed.entities.filter(entity => ids.includes(entity.id)) })
+    } catch (error) {
+      return { valid: false, reason: error instanceof Error ? error.message : 'These components cannot move here.' }
+    }
+  }
+  move(ids: readonly string[], dx: number, dy: number) {
+    return this.commit('Move components', draft => { this.prepareMove(draft, ids, dx, dy) }, ids)
   }
   placeMarkedShore(id: string, point: GridPoint) {
     return this.commit('Move Marked shore', draft => {
@@ -314,23 +365,51 @@ export class EditorModel {
         y: Math.max(0, area.y + area.height - FIXED_MARKED_SHORE.height), ...FIXED_MARKED_SHORE }
     }, [id])
   }
-  editEntity(id: string, patch: Partial<Pick<LevelEntity, 'width' | 'height' | 'activation' | 'track'>>) {
-    return this.commit('Edit component geometry', draft => {
-      const entity = draft.entities.find(entity => entity.id === id)
-      if (!entity) return
-      if (travellingActivation(entity.kind)) {
-        const first = patch.track?.[0]
-        if (first) {
-          const dx = first.x - entity.x; const dy = first.y - entity.y
-          entity.x = first.x; entity.y = first.y
-          if (entity.activation && !patch.activation) { entity.activation.x += dx; entity.activation.y += dy }
-        }
-        // Resize an attached default area with its deck. An author's custom
-        // area is retained unless the same transaction explicitly replaces it.
-        const area = entity.activation
-        if (patch.width !== undefined && !patch.activation && area && area.x === entity.x && area.width === entity.width && area.y + area.height === entity.y) area.width = patch.width
+  private prepareEntityGeometry(draft: Draft, id: string, patch: EntityGeometryPatch): Mutable<LevelEntity> {
+    const entity = draft.entities.find(entity => entity.id === id)
+    if (!entity) throw new Error('This component is no longer in the map.')
+    const old = { x: entity.x, y: entity.y, width: entity.width }
+    const first = patch.track?.[0]
+    const x = patch.x ?? first?.x ?? entity.x, y = patch.y ?? first?.y ?? entity.y
+    if (travellingActivation(entity.kind) && entity.activation && patch.activation === undefined) {
+      const area = entity.activation
+      const attached = area.x === old.x && area.width === old.width && area.y + area.height === old.y
+      area.x += x - old.x; area.y += y - old.y
+      if (attached && patch.width !== undefined) area.width = patch.width
+    }
+    Object.assign(entity, structuredClone(patch), { x, y })
+    // Resize keeps later travel-axis nodes in world coordinates. Only whole
+    // object Move translates the complete route.
+    const axis = COMPONENTS[entity.kind].track
+    if (entity.track.length) {
+      entity.track[0] = { x, y }
+      for (const point of entity.track) {
+        if (axis === 'horizontal') point.y = y
+        if (axis === 'vertical') point.x = x
       }
-      Object.assign(entity, structuredClone(patch))
+    }
+    return entity
+  }
+  previewEntityGeometry(id: string, patch: EntityGeometryPatch): EntityGeometryPreview {
+    const draft = structuredClone(this.state.document) as Draft
+    let entity: LevelEntity | undefined
+    try {
+      entity = this.prepareEntityGeometry(draft, id, patch)
+      const parsed = this.validateCandidate(draft)
+      return freeze({ valid: true, entity: parsed.entities.find(item => item.id === id)! })
+    } catch (error) {
+      return { valid: false, reason: error instanceof Error ? error.message : 'This geometry does not fit.', ...(entity ? { entity } : {}) }
+    }
+  }
+  editEntity(id: string, patch: EntityGeometryPatch) {
+    return this.commit('Edit component geometry', draft => { this.prepareEntityGeometry(draft, id, patch) })
+  }
+  /** Explicit authoring command; fixed snapshots and parsing never upgrade. */
+  upgradeMovingMechanisms() {
+    return this.commit('Update moving mechanisms', draft => {
+      for (const entity of draft.entities) if (entity.definitionVersion === 1 && ['railPlatform', 'pressureLift', 'ferryPlatform', 'tiltElevator'].includes(entity.kind)) {
+        entity.definitionVersion = 2; entity.activation = null
+      }
     })
   }
   parameters(id: string, parameters: Readonly<Record<string, ParameterValue>>) {
@@ -417,6 +496,6 @@ export class EditorModel {
     if (originX === 0 && originY === 0 && width === this.state.document.dimensions.width && rows === this.state.document.dimensions.height) return false
     return this.commit('Resize map', draft => {
       Object.assign(draft, structuredClone(resizedDocument(this.state.document, target)))
-    })
+    }, undefined, { offset: { x: -originX, y: -originY } })
   }
 }

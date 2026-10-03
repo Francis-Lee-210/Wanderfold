@@ -34,6 +34,9 @@ export interface DesktopState {
   mechanisms: MechanismState[]
   nearbyStations: string[]
   riddenTransport: RiddenTransport | null
+  controlledTransport?: RiddenTransport | null
+  eligibleMovingIds?: string[]
+  needsFreshInputIds?: string[]
   station: null | { id: string; source: ChannelSource; tick: number; canConfirm: boolean; ready: boolean }
   inputs: { source: ChannelSource; enabled: boolean; value: number }[]
 }
@@ -41,8 +44,8 @@ export type DesktopCommand =
   | { type: 'state' | 'restart' | 'confirm' | 'cancel' | 'dispose' }
   | { type: 'pause'; paused: boolean }
   | { type: 'station'; id: string }
-  | { type: 'input'; source: ChannelSource; enabled?: boolean; value?: number; pulse?: boolean }
-  | { type: 'transport'; id: string; value: number | null }
+  | { type: 'input'; source: ChannelSource; enabled?: boolean; value?: number; pulse?: boolean; fresh?: boolean }
+  | { type: 'transport'; id: string; value: number | null; fresh?: boolean }
   | { type: 'advance'; steps: number; movement: MovementIntent; climbIntent?: number }
 
 export interface DesktopRuntime {

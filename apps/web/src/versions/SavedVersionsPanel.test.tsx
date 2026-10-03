@@ -1,8 +1,9 @@
 import { useSyncExternalStore } from 'react'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { canonicalHash } from '@journalocracy/contracts'
+import { canonicalHash, parseLevelV2 } from '@journalocracy/contracts'
 import type { LevelDocumentV2 } from '@journalocracy/contracts'
+import { EditorModel } from '../editor/core/editor-model'
 import { BrowserDraft, blankSheet } from '../editor/view/browser-draft'
 import { RecoveryStore } from '../editor/core/recovery'
 import { RemoteDraft } from '../projects/remote-draft'
@@ -12,15 +13,29 @@ import { SavedVersionsPanel } from './SavedVersionsPanel'
 import { SavedVersionsApi } from './api'
 import type { SavedVersion } from './api'
 
-vi.mock('../community/ui', () => ({ MapPreview: ({ document }: { document: LevelDocumentV2 }) => <p>Fixed preview: {document.title}</p> }))
+vi.mock('../community/ui', () => ({ MapPreview: ({ document }: { document: LevelDocumentV2 }) => { previewed = document; return <p>Fixed preview: {document.title}</p> } }))
 vi.mock('../desktop-playtest', () => ({ DesktopPlaytest: ({ readDocument }: { readDocument: () => LevelDocumentV2 }) => <button onClick={() => { played = readDocument() }}>Play here</button> }))
 const id = '00000000-0000-4000-8000-000000000001'; const versionId = '00000000-0000-4000-8000-000000000002'
-let played: LevelDocumentV2 | null = null
+let played: LevelDocumentV2 | null = null; let previewed: LevelDocumentV2 | null = null
 let fixed: SavedVersion; const stops: (() => void)[] = []
 const date = '2026-10-01T00:00:00Z'
 function deferred<T>() { let resolve!: (value: T) => void; let reject!: (error: Error) => void; const promise = new Promise<T>((yes, no) => { resolve = yes; reject = no }); return { promise, resolve, reject } }
 async function record(title = 'Current draft', revision = 2): Promise<ServerDraft> { const document = blankSheet(title); return { id, title, document, revision, schemaVersion: 2, contentHash: await canonicalHash(document), archivedAt: null, createdAt: date, updatedAt: date } }
-async function setup(dirty = false, waitForHistory = true) {
+function legacyRailDocument(title = 'Fixed first draft') {
+  const model = new EditorModel(blankSheet(title))
+  const railId = model.place('railPlatform', { x: 6, y: 10 })
+  const document = model.getSnapshot().document
+  return parseLevelV2({ ...document, entities: document.entities.map(entity => entity.id === railId ? { ...entity, definitionVersion: 1, activation: { x: 1, y: 13, width: 5, height: 2 } } : entity) })
+}
+async function useLegacyFixedVersion() {
+  const document = legacyRailDocument()
+  const contentHash = await canonicalHash(document)
+  fixed = { ...fixed, draftTitle: document.title, document, contentHash }
+  vi.mocked(SavedVersionsApi.prototype.list).mockResolvedValue({ versions: [fixed], nextCursor: null })
+  vi.mocked(SavedVersionsApi.prototype.get).mockResolvedValue(fixed)
+  return { document, contentHash }
+}
+async function setup(dirty = false, waitForHistory = true, onRestoredHandler?: (draft: ServerDraft) => void) {
   const server = await record()
   const store = new RecoveryStore(localStorage, 'alice', id)
   const draft = new BrowserDraft(store, async work => work(), { document: server.document as LevelDocumentV2, baseRevision: 2 })
@@ -29,7 +44,7 @@ async function setup(dirty = false, waitForHistory = true) {
   stops.push(draft.start(), remote.start())
   if (dirty) draft.model.setTitle('Unsaved edits')
   await draft.flush()
-  const onRestored = vi.fn()
+  const onRestored = vi.fn(onRestoredHandler)
   function Harness({ sessionValid = true }: { sessionValid?: boolean }) {
     const sync = useSyncExternalStore(remote.subscribe, remote.getSnapshot)
     return <SavedVersionsPanel remote={remote} sync={sync} sessionValid={sessionValid} onClose={() => {}} returnFocus={() => null} onRestored={onRestored} />
@@ -47,7 +62,7 @@ beforeEach(async () => {
   vi.spyOn(SavedVersionsApi.prototype, 'list').mockResolvedValue({ versions: [fixed], nextCursor: null })
   vi.spyOn(SavedVersionsApi.prototype, 'get').mockResolvedValue(fixed)
 })
-afterEach(() => { cleanup(); for (const stop of stops.splice(0)) stop(); vi.restoreAllMocks(); localStorage.clear(); sessionStorage.clear(); played = null })
+afterEach(() => { cleanup(); for (const stop of stops.splice(0)) stop(); vi.restoreAllMocks(); localStorage.clear(); sessionStorage.clear(); played = null; previewed = null })
 
 describe('Saved Versions restore safety', () => {
   it('labels loading and empty history and keeps the new-version action available', async () => {
@@ -227,6 +242,69 @@ describe('Saved Versions restore safety', () => {
     expect(store.load().record?.document.title).toBe('Unsaved edits')
     openVersionForm()
     expect(screen.getByRole('button', { name: 'Save version' })).toBeDisabled()
+  })
+  it('keeps a legacy moving-mechanism Saved Version raw in preview, play and its immutable hash', async () => {
+    const { document, contentHash } = await useLegacyFixedVersion()
+    const { draft } = await setup()
+    const preview = screen.getByRole('region', { name: 'Saved Version preview' })
+    expect(preview).toHaveTextContent('Fixed preview: Fixed first draft')
+    expect(previewed).toEqual(document)
+    expect(previewed?.entities[0]).toMatchObject({ kind: 'railPlatform', definitionVersion: 1, activation: { x: 1, y: 13, width: 5, height: 2 } })
+
+    const identity = within(preview).getByText('Version identity').closest('details')!
+    fireEvent.click(within(identity).getByText('Version identity'))
+    expect(identity).toHaveTextContent(versionId)
+    expect(identity).toHaveTextContent(contentHash)
+    fireEvent.click(screen.getByRole('button', { name: 'Play here' }))
+    expect(played).toBe(document)
+    expect(played?.entities[0]).toMatchObject({ definitionVersion: 1, activation: { x: 1, y: 13, width: 5, height: 2 } })
+    expect(await canonicalHash(played!)).toBe(contentHash)
+    expect(await canonicalHash(fixed.document)).toBe(contentHash)
+    expect(draft.model.getSnapshot().document.entities).toEqual([])
+  })
+  it('acknowledges the exact old restore, then opens one dirty and undoable editable upgrade', async () => {
+    const { document, contentHash } = await useLegacyFixedVersion()
+    const restored: ServerDraft = { ...await record(document.title, 3), document, schemaVersion: 2, contentHash }
+    const restoring = vi.spyOn(SavedVersionsApi.prototype, 'restore').mockResolvedValue(restored)
+    const current = vi.spyOn(SavedVersionsApi.prototype, 'current').mockResolvedValue(restored)
+    let editableDraft!: BrowserDraft
+    let editableRemote!: RemoteDraft
+    const save = vi.fn(async () => restored)
+    const { onRestored } = await setup(false, true, serverSnapshot => {
+      const store = new RecoveryStore(localStorage, 'alice', id)
+      editableDraft = new BrowserDraft(store, async work => work(), { document: serverSnapshot.document as LevelDocumentV2, baseRevision: serverSnapshot.revision })
+      editableRemote = new RemoteDraft('alice', serverSnapshot, { save, create: vi.fn() }, editableDraft)
+      stops.push(editableDraft.start(), editableRemote.start())
+    })
+
+    fireEvent.click(screen.getByRole('button', { name: 'Restore to draft…' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Confirm restore' }))
+    await waitFor(() => expect(onRestored).toHaveBeenCalledOnce())
+    expect(restoring).toHaveBeenCalledWith(id, fixed, expect.objectContaining({ expectedRevision: 2 }))
+    expect(current).toHaveBeenCalledWith(id)
+    expect(onRestored).toHaveBeenCalledWith(restored)
+    const acknowledged = onRestored.mock.calls[0][0]
+    expect(acknowledged).toBe(restored)
+    expect(acknowledged.document).toBe(document)
+    expect(acknowledged.contentHash).toBe(contentHash)
+    expect(await canonicalHash(acknowledged.document)).toBe(acknowledged.contentHash)
+    expect((acknowledged.document as LevelDocumentV2).entities[0]).toMatchObject({ definitionVersion: 1, activation: { x: 1, y: 13, width: 5, height: 2 } })
+
+    expect(editableDraft.upgradedMovingMechanisms).toBe(true)
+    const editable = editableDraft.model.getSnapshot()
+    expect(editable.undoLabel).toBe('Update moving mechanisms')
+    expect(editable.document.entities[0]).toMatchObject({ definitionVersion: 2, activation: null })
+    expect(editableRemote.getSnapshot()).toMatchObject({ kind: 'ready', dirty: true, revision: restored.revision })
+    expect(save).not.toHaveBeenCalled()
+
+    expect(editableDraft.model.undo()).toBe(true)
+    expect(editableDraft.model.getSnapshot().document).toEqual(document)
+    expect(editableRemote.getSnapshot().dirty).toBe(false)
+    expect(editableDraft.model.undo()).toBe(false)
+    expect(editableDraft.model.redo()).toBe(true)
+    expect(editableDraft.model.getSnapshot().document.entities[0]).toMatchObject({ definitionVersion: 2, activation: null })
+    expect(editableRemote.getSnapshot().dirty).toBe(true)
+    expect(save).not.toHaveBeenCalled()
   })
   it('keeps local recovery until both the restore acknowledgement and current draft read succeed', async () => {
     const pending = deferred<ServerDraft>(); const restored = await record('Fixed first draft', 3)

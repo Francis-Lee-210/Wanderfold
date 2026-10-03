@@ -74,12 +74,22 @@ void paintPaperMechanisms(
         area.bottom,
       );
       if (visible.overlaps(bounds)) {
+        canvas.save();
+        canvas.clipRect(
+          Rect.fromLTWH(
+            0,
+            0,
+            simulation.level.width * 32.0,
+            simulation.level.height * 32.0,
+          ),
+        );
         paintPaperActivationArea(
           canvas,
           state,
           nearby: nearbyTargetIds.contains(entity.id),
           selected: activeTargetId == entity.id,
         );
+        canvas.restore();
       }
     }
     final rect = Rect.fromLTWH(

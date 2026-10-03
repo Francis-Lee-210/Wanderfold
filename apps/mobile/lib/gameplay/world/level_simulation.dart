@@ -143,6 +143,16 @@ class LevelSimulation {
       ? mechanisms?.riddenTransport(_player, tuning)
       : null;
 
+  MechanismView? get riddenMovingMechanism =>
+      _phase == LevelPhase.playing && !awaitingGoalLanding
+      ? mechanisms?.riddenMovingMechanism(_player, tuning)
+      : null;
+
+  Set<String> get eligibleMovingIds =>
+      _phase == LevelPhase.playing && !awaitingGoalLanding
+      ? mechanisms?.eligibleMovingIds(_player, tuning) ?? const {}
+      : const {};
+
   /// Static support avoids freezing the player in midair or on a moving rail.
   List<String> get nearbyStations {
     final world = mechanisms;

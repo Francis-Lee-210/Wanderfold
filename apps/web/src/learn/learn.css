@@ -1,5 +1,5 @@
 .guide-help-anchor { display: inline-flex; vertical-align: middle; margin-left: .35rem; }
-.guide-help-button { display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid #55736c; border-radius: 50%; background: var(--paper-surface, #fff9ed); color: var(--paper-ink, #223c42); font-weight: 700; font-size: 14px; }
+.guide-help-button { display: grid; place-items: center; width: 24px; height: 24px; min-width: 24px; min-height: 24px; flex-shrink: 0; padding: 0; border: 1px solid #55736c; border-radius: 50%; background: var(--paper-surface, #fff9ed); color: var(--paper-ink, #223c42); font-weight: 700; font-size: 14px; line-height: 1; }
 .guide-short-hint { position: fixed; width: min(19rem, calc(100vw - 16px)); max-height: calc(100dvh - 16px); overflow: auto; padding: 9px 11px; background: var(--paper-ink, #223c42); color: var(--paper-surface, #fff9ed); border-radius: var(--paper-radius, 4px); box-shadow: 0 4px 16px #223c4222; z-index: 120; font: 400 12px/1.5 system-ui, sans-serif; white-space: normal; overflow-wrap: anywhere; pointer-events: none; opacity: 0; visibility: hidden; }
 .guide-short-hint.is-visible { opacity: 1; visibility: visible; }
 .guide-help-button:focus-visible, .guide-sidebar :focus-visible, .learn-page :focus-visible, .guide-checklist :focus-visible { outline: 3px solid var(--paper-accent, #5c8b7a); outline-offset: 3px; }
@@ -66,4 +66,4 @@
 .component-options .guide-component-option > button:disabled .component-symbol { opacity: .55; }
 
 .guide-heading { display: flex; align-items: center; gap: .25rem; }
-.component-options .guide-help-button { width: 2rem; height: 2rem; padding: 0; display: grid; place-items: center; }
+.component-options .guide-help-button { padding: 0; display: grid; place-items: center; }

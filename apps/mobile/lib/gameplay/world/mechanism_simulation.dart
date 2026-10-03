@@ -263,7 +263,14 @@ class _State {
   }
 
   Aabb get bounds => _mechanismBounds(entity, x, y);
-  Aabb? get activationBounds => entity.activation == null
+  Aabb? get activationBounds => entity.movingMarkedShore
+      ? Aabb(
+          left: x,
+          top: y - 128,
+          right: x + entity.width * 32,
+          bottom: y + 32,
+        )
+      : entity.activation == null
       ? null
       : MechanismSimulation.area(entity.activation!).translated(
           transport == null ? 0 : x - entity.x * 32,
@@ -418,6 +425,31 @@ class MechanismSimulation {
     return null;
   }
 
+  MechanismView? riddenMovingMechanism(
+    PlayerKinematicState player,
+    GameTuning tuning,
+  ) {
+    for (final state in _states.values) {
+      if ((state.transport != null || state.entity.movingMarkedShore) &&
+          _riding(state, player, tuning)) {
+        return state.view;
+      }
+    }
+    return null;
+  }
+
+  /// Continuous control eligibility is independent of foot support. Jumping
+  /// inside the same moving region keeps ownership, but never carries a body.
+  Set<String> eligibleMovingIds(
+    PlayerKinematicState player,
+    GameTuning tuning,
+  ) => {
+    for (final state in _states.values)
+      if (state.entity.movingMarkedShore &&
+          state.activationBounds!.overlaps(player.hitbox(tuning)))
+        state.entity.id,
+  };
+
   bool _riding(_State state, PlayerKinematicState player, GameTuning tuning) {
     final body = player.hitbox(tuning), deck = state.bounds;
     return player.velocityY >= 0 &&
@@ -484,7 +516,8 @@ class MechanismSimulation {
       state.enabled = _input(id, 'enabled') ?? true;
       final inArea =
           (state.activationBounds?.overlaps(body) ?? false) &&
-          (state.transport == null ||
+          (state.entity.movingMarkedShore ||
+              state.transport == null ||
               _riding(state, carried, tuning) ||
               (remotelyControlledTransports.contains(id) && carried.grounded));
       state.inputValue = inArea && state.enabled ? observed?.value : null;
@@ -594,6 +627,7 @@ class MechanismSimulation {
             distance: before,
             input: sample?.value,
             riding:
+                (entity.movingMarkedShore && inArea) ||
                 _riding(state, carried, tuning) ||
                 (remotelyControlledTransports.contains(id) &&
                     inArea &&

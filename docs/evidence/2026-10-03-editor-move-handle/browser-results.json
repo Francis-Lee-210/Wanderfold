@@ -1,0 +1,556 @@
+{
+  "suite": "734-editor-geometry",
+  "startedAt": "2026-10-03T03:26:59.872Z",
+  "status": "passed",
+  "boundary": {
+    "transport": "Fictional verified owner; intercepted requests and in-memory revision records. No real account, database, external API, email, publication, or physical sensor.",
+    "hooks": "Canvas transforms/drawImage and compiled Dart bridge calls are observed without changing arguments, outputs, state, clock or physics.",
+    "runtime": "Production compiled Dart plus real browser keyboard; no fabricated runtime state.",
+    "screenshots": "Only fictional fixture maps/account details."
+  },
+  "runtimeSha256": "35bef39478748a081080d4db9189552044b18945ad9c9a5b5447e0aac9d670ec",
+  "uiLabels": {
+    "save": "Save draft",
+    "duplicate": "Duplicate level"
+  },
+  "sourceSha256": {
+    "apps/web/src/editor/core/editor-model.ts": "bf2a4095a94f0e31d3bfa50786b291daacfe6e785a51feb0d0ad7c6a502e016f",
+    "apps/web/src/editor/core/entity-geometry.ts": "52e815267b5e744a216a842c699c4c1c49347bf1917e2776db5e0786b49fe996",
+    "apps/web/src/editor/view/EntityHandles.tsx": "da5071b13dc075f77378f735980789c54546c9610a321e795f437d3572dbb61a",
+    "apps/web/src/editor/view/entity-handles.css": "abdd5564b660872e376bcbcb54ba38de45011598170f9c70a65d76aa0842921c",
+    "apps/web/src/editor/view/MapCanvas.tsx": "5eb1c41e854829dd0c9923a6f3cc395de1578d18b2a60e4266191bf78883771f",
+    "apps/web/src/editor/view/Inspector.tsx": "0e9dd4eb10dce04222ffc5dfb3fd2ce16b5fff844410b69f3172f35d313375a3",
+    "apps/web/src/editor/Workshop.tsx": "fad35402f0255b31012cb8394dc0f277b6b4759e8d6f7da82f44dd19deb73cdd",
+    "apps/web/src/art/flame-vent.ts": "a017b2bfda2ec3891bc54a6e9aac7e17ad0186579c3f5bdd1614422c7adc4a23"
+  },
+  "results": [
+    {
+      "browser": "chromium",
+      "scenario": "catalogue-variable-axes",
+      "status": "passed",
+      "timingsMs": {
+        "open": 1549.1
+      },
+      "kinds": [
+        {
+          "kind": "gate",
+          "handles": 3,
+          "sizeHandles": 2,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "railPlatform",
+          "handles": 6,
+          "sizeHandles": 2,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "ferryPlatform",
+          "handles": 6,
+          "sizeHandles": 2,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "tiltElevator",
+          "handles": 6,
+          "sizeHandles": 2,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "windField",
+          "handles": 5,
+          "sizeHandles": 4,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "stabilityBridge",
+          "handles": 3,
+          "sizeHandles": 2,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "prismBridge",
+          "handles": 3,
+          "sizeHandles": 2,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "pressureLift",
+          "handles": 6,
+          "sizeHandles": 2,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "foldingBridge",
+          "handles": 3,
+          "sizeHandles": 2,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "slope",
+          "handles": 5,
+          "sizeHandles": 4,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "slideZone",
+          "handles": 5,
+          "sizeHandles": 4,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "headlamp",
+          "handles": 5,
+          "sizeHandles": 4,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "lightSwarm",
+          "handles": 5,
+          "sizeHandles": 4,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "glowThread",
+          "handles": 3,
+          "sizeHandles": 2,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "sideCurrent",
+          "handles": 5,
+          "sizeHandles": 4,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "crumblingLedge",
+          "handles": 3,
+          "sizeHandles": 2,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "lowArch",
+          "handles": 5,
+          "sizeHandles": 4,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "rockfall",
+          "handles": 5,
+          "sizeHandles": 4,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "avalanche",
+          "handles": 5,
+          "sizeHandles": 4,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "blizzard",
+          "handles": 5,
+          "sizeHandles": 4,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "climbWall",
+          "handles": 5,
+          "sizeHandles": 4,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "flameVent",
+          "handles": 5,
+          "sizeHandles": 4,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "fallZone",
+          "handles": 5,
+          "sizeHandles": 4,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        }
+      ],
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "chromium",
+      "scenario": "fixed-material-move-handle",
+      "status": "passed",
+      "timingsMs": {
+        "open": 746.5
+      },
+      "pointerMoveAndUndo": true,
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "chromium",
+      "scenario": "rail-map-workflow-1370",
+      "status": "passed",
+      "timingsMs": {
+        "open": 761.6
+      },
+      "viewportWidth": 1370,
+      "pointerKeyboardMapAndUndo": true,
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "chromium",
+      "scenario": "rail-map-workflow-1280",
+      "status": "passed",
+      "timingsMs": {
+        "open": 811.7
+      },
+      "viewportWidth": 1280,
+      "pointerKeyboardMapAndUndo": true,
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "chromium",
+      "scenario": "rail-map-workflow-1024",
+      "status": "passed",
+      "timingsMs": {
+        "open": 828.6
+      },
+      "viewportWidth": 1024,
+      "pointerKeyboardMapAndUndo": true,
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "webkit",
+      "scenario": "catalogue-variable-axes",
+      "status": "passed",
+      "timingsMs": {
+        "open": 862.1
+      },
+      "kinds": [
+        {
+          "kind": "gate",
+          "handles": 3,
+          "sizeHandles": 2,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "railPlatform",
+          "handles": 6,
+          "sizeHandles": 2,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "ferryPlatform",
+          "handles": 6,
+          "sizeHandles": 2,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "tiltElevator",
+          "handles": 6,
+          "sizeHandles": 2,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "windField",
+          "handles": 5,
+          "sizeHandles": 4,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "stabilityBridge",
+          "handles": 3,
+          "sizeHandles": 2,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "prismBridge",
+          "handles": 3,
+          "sizeHandles": 2,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "pressureLift",
+          "handles": 6,
+          "sizeHandles": 2,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "foldingBridge",
+          "handles": 3,
+          "sizeHandles": 2,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "slope",
+          "handles": 5,
+          "sizeHandles": 4,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "slideZone",
+          "handles": 5,
+          "sizeHandles": 4,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "headlamp",
+          "handles": 5,
+          "sizeHandles": 4,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "lightSwarm",
+          "handles": 5,
+          "sizeHandles": 4,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "glowThread",
+          "handles": 3,
+          "sizeHandles": 2,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "sideCurrent",
+          "handles": 5,
+          "sizeHandles": 4,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "crumblingLedge",
+          "handles": 3,
+          "sizeHandles": 2,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "lowArch",
+          "handles": 5,
+          "sizeHandles": 4,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "rockfall",
+          "handles": 5,
+          "sizeHandles": 4,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "avalanche",
+          "handles": 5,
+          "sizeHandles": 4,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "blizzard",
+          "handles": 5,
+          "sizeHandles": 4,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "climbWall",
+          "handles": 5,
+          "sizeHandles": 4,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "flameVent",
+          "handles": 5,
+          "sizeHandles": 4,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        },
+        {
+          "kind": "fallZone",
+          "handles": 5,
+          "sizeHandles": 4,
+          "moveHandles": 1,
+          "centreHit": true,
+          "pointerAndUndo": true,
+          "wholeMoveAndUndo": true
+        }
+      ],
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "webkit",
+      "scenario": "fixed-material-move-handle",
+      "status": "passed",
+      "timingsMs": {
+        "open": 741.3
+      },
+      "pointerMoveAndUndo": true,
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "webkit",
+      "scenario": "rail-map-workflow-1370",
+      "status": "passed",
+      "timingsMs": {
+        "open": 817.9
+      },
+      "viewportWidth": 1370,
+      "pointerKeyboardMapAndUndo": true,
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "webkit",
+      "scenario": "rail-map-workflow-1280",
+      "status": "passed",
+      "timingsMs": {
+        "open": 758.3
+      },
+      "viewportWidth": 1280,
+      "pointerKeyboardMapAndUndo": true,
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "webkit",
+      "scenario": "rail-map-workflow-1024",
+      "status": "passed",
+      "timingsMs": {
+        "open": 810.6
+      },
+      "viewportWidth": 1024,
+      "pointerKeyboardMapAndUndo": true,
+      "servedRuntimeHashes": []
+    }
+  ],
+  "requestedBrowsers": [
+    "chromium",
+    "webkit"
+  ],
+  "completeBrowserMatrix": true,
+  "finishedAt": "2026-10-03T03:28:44.494Z"
+}

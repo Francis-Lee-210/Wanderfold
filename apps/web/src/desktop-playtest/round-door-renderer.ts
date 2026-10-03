@@ -6,6 +6,7 @@ import { decorationVisibility } from '../art/decoration-visibility'
 import { drawPaperSprite } from '../art/paper-atlas'
 import { paintAlpineFallback } from './alpine-fallback'
 import { paintPaperTransportTrack } from './paper-prefabs'
+import { paintMovingMarkedShores } from './moving-shore'
 export function renderRoundDoorRuntime(c:CanvasRenderingContext2D,size:{width:number;height:number},d:LevelDocumentV2,s:DesktopState,fallback:(e:LevelEntity,m:MechanismState,v:{x:number;y:number;width:number;height:number})=>void){
   void loadRoundDoorPack().catch(()=>{})
   const width=800,scale=size.width/width,height=size.height/scale,p=s.player
@@ -28,6 +29,7 @@ export function renderRoundDoorRuntime(c:CanvasRenderingContext2D,size:{width:nu
     if(e.activation){const a=e.activation;c.fillStyle=m?.active?'#b9d5ad':'#f6c76e';c.fillRect(a.x*32,(a.y+a.height)*32-4,a.width*32,4)}
   }
   decorations('front')
+  paintMovingMarkedShores(c,d,s)
   const pose=!p.grounded?(p.velocityY<0?'jump':'fall'):Math.abs(p.velocityX)>8?`walk-${Math.floor(Math.abs(p.x)/14)%4}`:'idle'
   c.save();c.translate(p.x,p.y+14);c.scale(p.velocityX<0?-1:1,1);roundActor(c,`hero-bare-${pose}`,0,0,52);c.restore();paintFlameVents(c,s);c.restore()
 }

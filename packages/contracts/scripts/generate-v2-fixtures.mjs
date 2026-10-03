@@ -1,5 +1,5 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { LEVEL_THEMES, ALPINE_BACKGROUND, alpineModuleLayout, createLevelV2, CHANNELS, COMPONENTS, COMPONENT_KINDS, RULES_VERSION, ASSET_PACKS, TERRAIN_KINDS, DECORATION_KINDS, V2_LIMITS, componentDefaults, canonicalJson, canonicalHash, parseLevelV2 } from '../dist/index.js';
+import { LEVEL_THEMES, ALPINE_BACKGROUND, alpineModuleLayout, createLevelV2, CHANNELS, COMPONENTS, COMPONENT_KINDS, RULES_VERSION, ASSET_PACKS, TERRAIN_KINDS, DECORATION_KINDS, V2_LIMITS, componentDefaults, isMovingMarkedShore, canonicalJson, canonicalHash, parseLevelV2 } from '../dist/index.js';
 
 // Run explicitly after reviewing an intentional format change. Tests consume the
 // committed files and never rewrite expected values during a test run.
@@ -69,16 +69,17 @@ const object = properties => ({ type: 'object', additionalProperties: false, req
 const point = object({ x: int(0, V2_LIMITS.maxWidth - 1), y: int(0, V2_LIMITS.maxHeight - 1) });
 const rect = object({ ...point.properties, width: int(1, V2_LIMITS.maxWidth), height: int(1, V2_LIMITS.maxHeight) });
 const layer = kinds => ({ type: 'array', minItems: V2_LIMITS.minWidth * V2_LIMITS.minHeight, maxItems: V2_LIMITS.cells, items: { enum: kinds } });
-const entities = COMPONENT_KINDS.map(kind => {
+const entities = COMPONENT_KINDS.flatMap(kind => {
   const definition = COMPONENTS[kind];
   const parameters = Object.fromEntries(Object.entries(definition.parameters).map(([key, parameter]) => [key,
     parameter.type === 'integer' ? int(parameter.min, parameter.max) : parameter.type === 'boolean' ? { type: 'boolean' } : { enum: parameter.values }]));
-  return object({ id, kind: { const: kind }, definitionVersion: { type: 'integer', enum: definition.supportedVersions }, ...point.properties,
+  const versions = isMovingMarkedShore({kind, definitionVersion: 2}) ? definition.supportedVersions : [null];
+  return versions.map(definitionVersion => object({ id, kind: { const: kind }, definitionVersion: definitionVersion === null ? {type: 'integer', enum: definition.supportedVersions} : { const: definitionVersion }, ...point.properties,
     width: int(definition.width[0], definition.width[1]), height: int(definition.height[0], definition.height[1]), rotation: { const: 0 },
     parameters: object(parameters), binding: definition.sources.length ? id : { type: 'null' },
-    activation: definition.sources.length ? rect : { type: 'null' },
+    activation: definition.sources.length && !isMovingMarkedShore({kind, definitionVersion}) ? rect : { type: 'null' },
     track: { type: 'array', minItems: definition.track === 'none' ? 0 : 2, maxItems: definition.track === 'none' ? 0 : V2_LIMITS.trackPoints, items: point },
-  });
+  }));
 });
 const schema = {
   $schema: 'https://json-schema.org/draft/2020-12/schema', $id: 'urn:swaybound:level:v2',
@@ -137,6 +138,15 @@ for (const [kind, x, y] of [['ferryPlatform', 6, 50], ['tiltElevator', 27, 50], 
   });
 }
 parseLevelV2(travelling, 'playable');
+const movingShores = structuredClone(travelling);
+movingShores.title = 'Automatic moving Marked shores';
+for (const entity of movingShores.entities) {
+  if (['railPlatform', 'pressureLift', 'ferryPlatform', 'tiltElevator'].includes(entity.kind)) {
+    entity.definitionVersion = 2;
+    entity.activation = null;
+  }
+}
+parseLevelV2(movingShores, 'playable');
 const travellingInvalid = [
   ['ferry-reverses', 'ferryPlatform', { track: [{ x: 6, y: 50 }, { x: 12, y: 50 }, { x: 8, y: 50 }] }, 'TRACK_DIRECTION'],
   ['elevator-reverses', 'tiltElevator', { track: [{ x: 27, y: 50 }, { x: 27, y: 46 }, { x: 27, y: 48 }] }, 'TRACK_DIRECTION'],
@@ -190,6 +200,7 @@ const themeDocuments = await Promise.all(Object.entries(LEVEL_THEMES).map(async 
 const outputs = {
   '../fixtures/v2/theme-authoring.json': themeDocuments,
   '../fixtures/v2/alpine-modules.json': [12, 17, 31, 64, 65, 512].map(height => ({ height, placements: alpineModuleLayout(height) })),
+  '../fixtures/v2/moving-shores.json': {document:movingShores,canonical:canonicalJson(movingShores),sha256:await canonicalHash(movingShores)},
   '../fixtures/v2/flame-vent.json': {document:flame,canonical:canonicalJson(flame),sha256:await canonicalHash(flame)},
   '../fixtures/v2/alpine.json': { document: alpine, canonical: canonicalJson(alpine), sha256: await canonicalHash(alpine) },
   '../fixtures/v2/glowworm.json': { document: cavern, canonical: canonicalJson(cavern), sha256: await canonicalHash(cavern) },

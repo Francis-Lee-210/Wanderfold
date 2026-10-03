@@ -13,7 +13,7 @@ function open(document = blankSheet()) {
   const store = new RecoveryStore({ getItem: key => data.get(key) ?? null, setItem: (key, value) => { data.set(key, value) }, removeItem: key => { data.delete(key) } }, 'test', 'boundary')
   const draft = new BrowserDraft(store, async action => action(), { document, baseRevision: null })
   render(<Workshop draft={draft} />)
-  fireEvent.click(screen.getByText(/^Map size/, { selector: 'summary' }))
+  fireEvent.click(screen.getByText(/^Map size/, { selector: 'summary' })); fireEvent.click(screen.getByText('Advanced', { selector: 'summary' }))
   fireEvent.click(screen.getByText('File', { selector: 'summary' }))
   return draft.model
 }
@@ -64,7 +64,7 @@ describe('staged boundary editing', () => {
   })
   it('snaps pointer handles to the grid and requires Apply before publishing the drag', () => {
     const model = open(), before = model.getSnapshot(), tile = TILE * fitViewport({ width: 800, height: 600 }, 32, 18).scale
-    fireEvent.click(screen.getByRole('button', { name: 'Edit map boundary' }))
+    fireEvent.click(screen.getAllByRole('button', { name: 'Adjust map size' })[0])
     const handle = screen.getByRole('button', { name: 'Resize left boundary' })
     fireEvent.pointerDown(handle, { pointerId: 3, button: 0, clientX: 100, clientY: 100 })
     fireEvent.pointerMove(handle, { pointerId: 3, clientX: 100 - 2.4 * tile, clientY: 100 })
@@ -78,7 +78,7 @@ describe('staged boundary editing', () => {
   })
   it('offers keyboard-equivalent handles and cancels pointer loss or Escape without an edit', () => {
     const model = open(), before = model.getSnapshot()
-    fireEvent.click(screen.getByRole('button', { name: 'Edit map boundary' }))
+    fireEvent.click(screen.getAllByRole('button', { name: 'Adjust map size' })[0])
     let handle = screen.getByRole('button', { name: 'Resize top-left boundary' })
     fireEvent.keyDown(handle, { key: 'ArrowLeft', shiftKey: true })
     fireEvent.keyDown(handle, { key: 'ArrowUp' })
@@ -87,7 +87,7 @@ describe('staged boundary editing', () => {
     expect(model.getSnapshot()).toBe(before)
     fireEvent.keyDown(handle, { key: 'Escape' })
     expect(screen.getByLabelText('Boundary left')).toHaveValue(0)
-    fireEvent.click(screen.getByRole('button', { name: 'Edit map boundary' }))
+    fireEvent.click(screen.getAllByRole('button', { name: 'Adjust map size' })[0])
     handle = screen.getByRole('button', { name: 'Resize left boundary' })
     fireEvent.pointerDown(handle, { pointerId: 4, button: 0, clientX: 100, clientY: 100 })
     fireEvent.pointerMove(handle, { pointerId: 4, clientX: 50, clientY: 100 })
@@ -107,7 +107,7 @@ describe('staged boundary editing', () => {
     act(() => { model.setTitle('New revision') })
     const before = model.getSnapshot()
     fireEvent.click(screen.getByRole('button', { name: 'Apply resize' }))
-    expect(screen.getByRole('alert')).toHaveTextContent('map changed after this preview')
+    expect(screen.getAllByRole('alert').some(item => item.textContent?.includes('map changed after this preview'))).toBe(true)
     expect(model.getSnapshot()).toBe(before)
     fireEvent.click(screen.getByRole('button', { name: 'Apply resize' }))
     expect(screen.getByRole('dialog')).toHaveTextContent('Terrain cells removed: 1')
@@ -120,14 +120,14 @@ describe('staged boundary editing', () => {
   // The near-512 KiB fixture exercises full validation and rendering under parallel CI load.
   // Keep its byte-limit assertions intact while allowing more than the default five seconds.
   it('reports a stale preview that exceeds the byte budget after later content edits', () => {
-    const model = open(denseBoundaryMap(1236))
+    const model = open(denseBoundaryMap(1236)); act(() => { model.undo() }) // Preserve the legacy byte-ceiling fixture by undoing its explicit authoring upgrade.
     field('Map columns', 1365)
     fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))
     expect(screen.getByRole('button', { name: 'Apply resize' })).toBeEnabled()
     act(() => { model.setTitle('界'.repeat(80)) })
     const before = model.getSnapshot()
     fireEvent.click(screen.getByRole('button', { name: 'Apply resize' }))
-    expect(screen.getByRole('alert')).toHaveTextContent('512 KiB')
+    expect(screen.getAllByRole('alert').some(item => item.textContent?.includes('512 KiB'))).toBe(true)
     expect(screen.getByRole('button', { name: 'Apply resize' })).toBeDisabled()
     expect(model.getSnapshot()).toBe(before)
   }, 15_000)
@@ -135,7 +135,7 @@ describe('staged boundary editing', () => {
     const model = open(), before = model.getSnapshot()
     fireEvent.change(screen.getByLabelText('Boundary left'), { target: { value: '' } })
     fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))
-    expect(screen.getByText(/Map boundaries must use safe whole-number/)).toHaveAttribute('role', 'alert')
+    expect(screen.getAllByText(/Map boundaries must use safe whole-number/).some(item => item.getAttribute('role') === 'alert')).toBe(true)
     expect(screen.getByRole('button', { name: 'Apply resize' })).toBeDisabled()
     fireEvent.click(screen.getByRole('button', { name: 'Cancel resize' }))
     fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))

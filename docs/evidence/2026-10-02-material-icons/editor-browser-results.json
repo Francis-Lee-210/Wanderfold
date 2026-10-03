@@ -1,0 +1,61 @@
+{
+  "suite": "material-icons",
+  "startedAt": "2026-10-01T15:20:20.356Z",
+  "status": "passed",
+  "boundary": {
+    "transport": "Fictional verified owner; intercepted requests and in-memory revision records. No real account, database, external API, email, publication, or physical sensor.",
+    "hooks": "Canvas transforms/drawImage and compiled Dart bridge calls are observed without changing arguments, outputs, state, clock or physics.",
+    "runtime": "Production compiled Dart plus real browser keyboard; no fabricated runtime state.",
+    "screenshots": "Only fictional fixture maps/account details."
+  },
+  "runtimeSha256": "0ac0641435e29f4af885ec7453c7f11566a09f508f288268f47e036162c921d7",
+  "uiLabels": {
+    "save": "Save draft",
+    "duplicate": "Duplicate level"
+  },
+  "sourceSha256": {
+    "apps/web/src/editor/Workshop.tsx": "045d0432d12e1c9d523eabfbb3e61b4f8e26de3f2e5c79f98de1b36d174200ce",
+    "apps/web/src/editor/view/material-icons.tsx": "366a9a3e3816e89a9737e031c31a088e1a316c9ae22ed4c476294f8e53f2955f",
+    "apps/web/src/App.css": "4fc70d693a7998191ccc578ba8b3b9e8b496c4b7cec84ffbc3d076b5b2446a45"
+  },
+  "results": [
+    {
+      "browser": "chromium",
+      "scenario": "all-palette-materials",
+      "status": "passed",
+      "timingsMs": {
+        "open": 908
+      },
+      "paletteChoices": 53,
+      "clickAndDrag": true,
+      "keyboardAndSearch": true,
+      "paintLayers": true,
+      "themeInvariant": true,
+      "alpineRestriction": true,
+      "responsiveFallback": true,
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "webkit",
+      "scenario": "all-palette-materials",
+      "status": "passed",
+      "timingsMs": {
+        "open": 849.9
+      },
+      "paletteChoices": 53,
+      "clickAndDrag": true,
+      "keyboardAndSearch": true,
+      "paintLayers": true,
+      "themeInvariant": true,
+      "alpineRestriction": true,
+      "responsiveFallback": true,
+      "servedRuntimeHashes": []
+    }
+  ],
+  "requestedBrowsers": [
+    "chromium",
+    "webkit"
+  ],
+  "completeBrowserMatrix": true,
+  "finishedAt": "2026-10-01T15:20:30.664Z"
+}

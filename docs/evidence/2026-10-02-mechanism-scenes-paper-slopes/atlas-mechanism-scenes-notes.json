@@ -1,0 +1,340 @@
+{
+  "schema": "swaybound-atlas-mechanism-scenes-notes-v1",
+  "provenance": {
+    "repositoryRoot": "/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy",
+    "baseRevision": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd",
+    "captureRevisionLabel": "local working-tree preview",
+    "localUncommitted": true,
+    "gitHead": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd",
+    "branch": "fix/93-mechanism-scenes-paper-slopes",
+    "sourceHashes": {
+      "packages/contracts/src/canonical-json.ts": "0f9ba0ae67cdc9202f72416931964ec4abd37ef8992384dae92e1ec548132f68",
+      "packages/contracts/src/catalogue.ts": "d4447425f71c9c20e569036eb61246355a4c5bcb407fbc73a4833b1cbc0367db",
+      "packages/contracts/src/index.ts": "430d20e1115f55d5a8a5399dc3c4e1cdf9d2f749090cc42d0885fc9a8f5ce455",
+      "packages/contracts/src/level-v1.ts": "c0ad856891a9aa88ce1563ad44d4645b0c9e6cee2b3f6438e4bd56745281655d",
+      "packages/contracts/src/level-v2.ts": "908c21e03ea5f782401f3bd5fb01729ca3564ab4e8aac3ee1bb8c7ad7be1ad31",
+      "packages/contracts/src/password-policy.ts": "e264fbae601c4fc133eaedcd95fb39f4cb6b8fa84c04a60fd7873ff9b5f6ebcd",
+      "packages/contracts/src/playtest.ts": "fb32cbeeb3c169b7e6ecd31a18e56d531e524d089be58b5ae28b9d8a8f893d30",
+      "packages/contracts/src/public-play.ts": "dfd63156c01bf941dac244b9b05dcfcca998e0fa08b7f8bc797bf6b476f2cc85",
+      "packages/contracts/src/publication.ts": "0767aa223c57564e54a6a4900488c47fe1d9b7c264a948256abb1b255e1a007c",
+      "packages/contracts/src/themes.ts": "b11ca04d87c1f92ac2e2b5bd39183c4ad21e3087b8d8b2454dfc91e5c60ffd1b",
+      "apps/web/src/art/alpine-landscape.ts": "43866fd228c9c3233abaf7b67d541fcc9151ec4d95dba43917b6d0deb38347a5",
+      "apps/web/src/art/alpine-pack.ts": "4a7566447a8c5e7b377833d70bc881d3f610b47907080a7c4632608dab847d70",
+      "apps/web/src/art/alpine-weather.ts": "f329d97f1ca50cfa05eabc7db1e210b1c7b8edb0d262dd42225e034f7bd29b30",
+      "apps/web/src/art/decoration-visibility.ts": "80db9855db5df636e69bff88a68ac957c6f449fb7bbd74bcb10e9277efa953ce",
+      "apps/web/src/art/gouache-pack.ts": "aa5eafec7d376fcb8707626af05f570af47b7c59bf57539ef64cd3a080d709a0",
+      "apps/web/src/art/gouache-terrain.ts": "a02ae17e82e0f440b68119683200d0bfe26ce8776c33e460fed5e06a463386b6",
+      "apps/web/src/art/paper-atlas.ts": "3dc208980fb63d58ec2e0d360725a171395e56569278f54f781697c804b2f99f",
+      "apps/web/src/art/paper-pack.generated.ts": "df573aabfe5c0eb5c59047effefa4cb936b957c5f92f7ecb155a42721ae07cc8",
+      "apps/web/src/art/paper-terrain.ts": "5b51cade448fe0be08eb9ddcf2c79d85ac52101452a43db17939f3d19213489b",
+      "apps/web/src/art/round-door-pack.ts": "1d37fc69d2fc4ac66c84c018a8d12449d6ad5914aba8859306c195545b9d34c6",
+      "apps/web/src/art/terrain-layout.ts": "3c7bf6c00ffe0662ab24808c0fd3099b9acbd3a3d60fa4bc43e457c1b5d40fc3",
+      "apps/web/src/editor/core/boundary-resize.fixtures.ts": "5312496b46b3ad24aa68e4c85991087180537914bbf7a3291c703e1e5dd90253",
+      "apps/web/src/editor/core/editor-model.ts": "eaf1a1bd6b5c1f5002bc59fef60520f17aae31a7c55cd3f9c2204ce86529f416",
+      "apps/web/src/editor/core/grid.ts": "8b3f4c38f1c889507c892ba779de28b43233abff0be85bf823eae060d8287907",
+      "apps/web/src/editor/core/recovery.ts": "2aea2079d1f8b9c4e74ae347faecdcf9491bf04d5561a34b8434e350c1348b45",
+      "apps/web/src/editor/core/resize-analysis.ts": "b33e26486ee4028902969083706956f81c6e2f1e2b366f992bf058091bcff57b",
+      "apps/web/src/editor/core/save-tracker.ts": "1060aa4608cb3874d9827930fbc03996f155497f07ce256eca6f670cb96e4f65",
+      "apps/web/src/editor/core/spike-attachment.ts": "a65dc57433085ce50197d565d5cbef42da019df39792dd9958fce0e9a85ccb44",
+      "apps/web/src/editor/view/BoundaryHandles.tsx": "c79ff3ddab0b13bc4ba2c9f08fcce86a4370c2106c768835c409c2f9b2d71fc2",
+      "apps/web/src/editor/view/Inspector.tsx": "fbfb57a9a0f3ad4a2d1d62b63b7eef96ba68663485325ae9e783e7e19db5c1de",
+      "apps/web/src/editor/view/MapCanvas.tsx": "6f14de1e8573a457b5b6499384d88fcdafdffbb4ab8de513fe7949b5af275c54",
+      "apps/web/src/editor/view/browser-draft.ts": "6e804918025e13f16205eefa73f62398c393697ad68d0bcad72f2c99457bc8b9",
+      "apps/web/src/editor/view/map-overview.ts": "2a1730372519d2889a4fbd8055351eaf115fad64199e2a70e56d36cdb2336b9c",
+      "apps/web/src/editor/view/paper-renderer.ts": "6b85b9862bdec82c15674ccd0568f4c7ff190fb63684f8dbe4129bb91d7b6489",
+      "apps/web/src/editor/view/viewport.ts": "8a875944c304049673527e3e724e5b5e678cd34d9590836e917a300fe0d19a7e",
+      "apps/mobile/lib/gameplay/world/mechanism_simulation.dart": "91d8b67ff0473094e596a10b6a56b73c8907c1f8b382d179c2008048a28b1356",
+      "apps/mobile/lib/gameplay/world/transport_motion.dart": "e33f94af012385c284411a55ad4bae8acd9bea692f786487242bb3ff07568f6d",
+      "apps/mobile/lib/gameplay/world/level_simulation.dart": "564f02653eb9dec30417d5712f6a61833deed547f4918bd08b6f85d2e98cbdcc",
+      "apps/mobile/lib/gameplay/alpine/alpine_mechanics.dart": "3a4206798c39b70c4381f1eccec401dbd7f1e81ace7fd16c38cacfcd1a19ae9e",
+      "apps/mobile/lib/gameplay/glowworm/cavern_mechanics.dart": "7ca22e0c98c6eaef1fa4ac3815fdffd75bbefc072c1b9365b212ced130518f1c",
+      "apps/mobile/lib/gameplay/level_screen.dart": "9eb2b639ec37dbbd030c91ad97bb7f5010755f55eb57b775b160daa1d606e3ad"
+    },
+    "assetHashes": {
+      "apps/web/public/art/glowworm/manifest.json": "459354fcec97e075a969b30393d569cce7ccb538c049e3efd53242f13ac58379",
+      "apps/web/public/art/glowworm/hero-atlas-v1.png": "450a125a0492714d345e59ff288996e1852ff8a6c7b9ae03ccd25dbb5d1b7671",
+      "apps/web/public/art/glowworm/npc-atlas-v2.png": "86e1cbe486dece70cecbfe63327bef33c7c70c1d726b0ea232ecd1cab7e19513",
+      "apps/web/public/art/glowworm/boat-atlas-v1.png": "64402c83118d5baf209b70dc273e6ede7e4179d21c7ae74bd0f7f0537d526399",
+      "apps/web/public/art/glowworm/terrain-atlas-v1.png": "c74f7232fd9fc824b5a594071c34602273a26d750c63aa17fb163c88d9333a54",
+      "apps/web/public/art/glowworm/mechanisms-atlas-v1.png": "3973554208d55d9104b13e679d8873e0579e4a6172b8662ee432dd3e1be29056",
+      "apps/web/public/art/glowworm/cave-props-atlas-v2.png": "95a1bfd5fb9f88b4d7b5b22aa5868d1ed0f4a12a7806828f51ad57fbc53e0f69",
+      "apps/web/public/art/glowworm/pasture-background-v1.png": "edb42aeb0419a1874ba3c354894decaa70c2f70908c44dd3e338057fb03c5a0d",
+      "apps/web/public/art/glowworm/cave-background-v1.png": "b1ef7f9f8fe38d2936a64bed406aaa4171b6a232fde08f25792e0fe733035766",
+      "apps/web/public/art/glowworm/hall-background-v1.png": "14fc713312a96b458921c29ce5828d54cbe754e14eb330fb818cce1bc4ca21ac",
+      "apps/web/public/art/glowworm/corridor-background-v1.png": "92358af9d07d2ff90587cf03ea32ff34b298bc5336c437ce416f5a9a9e0f93ca",
+      "apps/web/public/art/glowworm/exit-background-v1.png": "524bea43a6943897f04c7cc17a944233ba9e74462f4821b59b39c78cbedf035f",
+      "apps/web/public/art/glowworm/hero-walk-v2.png": "4f75d5a1327a3fb3b4a58c5c60c56a3e8f895863d35ba181a1616c282bbb912b",
+      "apps/web/public/art/glowworm/npc-motion-v3.png": "78e245c9edb1bc7195289ee57413d3a2ebbe425618bb0ace6f6fdf0a95d89945",
+      "apps/web/public/art/glowworm/npc-row-v3.png": "74895043fa26b4bf49a834209b1bd0cbd8ad1cf812b2423eb2ddcc89631f9a83",
+      "apps/web/public/art/glowworm/boat-v2.png": "4b0ce81a1760ea551c71f8de4f595e873b1efaf4b6f4e1ceca7aebc8b8f452c0",
+      "apps/web/public/art/glowworm/ceiling-pendant-v1.png": "7efa5974e69ea9dcbd9438c9111faa2d3bfb1a63a3c0c8c0c46dae59857c13c3",
+      "apps/web/public/art/glowworm/hero-walk-v4.png": "dd068ed0e39203086071a152a8cf000895fcab83df12b44b6e833ae95626ed2d",
+      "apps/web/public/art/glowworm/river-cove-v2.png": "ad5b290add965b27eb6379650d7974027a72a06d969812c13843eeb4a7e958de",
+      "apps/web/public/art/glowworm/ceiling-variants-v1.png": "1d1a71a825e2e1ab2bfc6eb7cd3d564f490d5be7baacf979c219651147f2f1cb",
+      "apps/web/public/art/glowworm/grass-surfaces-v3.png": "5d4cd29002d442b104a907c12e5bc6432340a727a617def99dece212f0a11d10",
+      "apps/web/public/art/alpine/manifest.json": "85f0f4c158fc7ea61dda5416dfe0a8578d62d5688c182ea64efe835c5bbae853",
+      "apps/web/public/art/alpine/rain-mountains-v1.png": "8d314189fe658a360750002d0c9db81f40e69a532873548b2acac46669a91f18",
+      "apps/web/public/art/alpine/snow-mountains-v1.png": "299f0593247168aa013f12993397b0186ff383c7749be4bed1693135c4dca789",
+      "apps/web/public/art/alpine/alpine-rock-fill-v1.png": "17803fc9b47767526c2b2a4018e32e2eb98b8cf8920c4f6ce8bde461a10a2c3a",
+      "apps/web/public/art/alpine/rain-surfaces-v1.png": "620f454edcc8f064a45a00f02a4edaaebcf6b441cb2410374305901badbb583f",
+      "apps/web/public/art/alpine/snow-surfaces-v1.png": "1e0bbb3e240a9f22439d172e19edc637b0fd16030ea120380a6d9dadfa271318",
+      "apps/web/public/art/alpine/alpine-hazard-rock-v1.png": "d6e5c847992c699ae3498560fd0130ec9a371cf7b2612e5c242c3d9d57c0e8b3",
+      "apps/web/public/art/alpine/traveller-storm-birds-v1.png": "a1770bf133f9b92010d5a6ecda65df39d6e5ee43ceb70886a7e32bf953bfb39d",
+      "apps/web/public/art/alpine/traveller-ground-v3.png": "b1a0c32fd1e037217458c7f8516cd1720f5996aca795e1a0f171c340d8394784",
+      "apps/web/public/art/alpine/snow-slope-v1.png": "2bb56e85b3735d5fe016214c29d21a831f5a1e0d2d30318ecdb889ed3a6f22f5",
+      "apps/web/public/art/alpine/alpine-props-v2.png": "8d12d7ca30dd39dba78e3d57740d96737517d0eb5ea742bca928c7691f032555",
+      "apps/web/public/art/alpine/rain-props-v2.png": "ca12979208d6e89ff364d356f336a8c19de80f1a3cd0da14f174f7e8d12efd2e",
+      "apps/web/public/art/alpine/alpine-footholds-v2.png": "0628150747ba54ea0298c9102f65c434af30d748ef1bbbbc0c12c1e39c259c88",
+      "apps/web/public/art/alpine/alpine-boardwalk-v1.png": "08adce0c312197fb7752c3d566f8155a6e1204ab82017d21d74d353b3d58384b",
+      "apps/web/public/art/alpine/alpine-loose-rocks-v2.png": "124abb823b0a2ae93f2576366689f3c1df3a26be61a6e4ccd6fd9a27cfe42947",
+      "apps/web/public/art/alpine/alpine-crumble-frames-v1.png": "2244a982419097ae38b3abec09b991ddccbd7f4c2fe713a1cd9c659dcde33a5e",
+      "apps/web/public/art/alpine/alpine-snowball-v1.png": "d84bc31ab9110fbf5abd8eec80af89185d8f4dedf51526bf96c429bbb10d3867",
+      "apps/web/public/art/alpine/traveller-alpine-v1.png": "26b5cef7512bfe879832e0c4c640775a2936af873713995513495f52efcaf76a"
+    },
+    "sourcePolicy": "Exact working-tree source bytes snapshotted at script start and served unchanged during this capture; not a claim of main or PR89 artwork.",
+    "capturedAt": "2026-10-01T13:01:40.844Z"
+  },
+  "summary": {
+    "mechanismKinds": 10,
+    "themes": 9,
+    "mainFixtures": 90,
+    "leftFoldFixtures": 9,
+    "totalFixtures": 99,
+    "playableValidFixtures": 99,
+    "successfulCaptures": 95,
+    "rendererFailures": [
+      {
+        "kind": "piton",
+        "variant": "main",
+        "error": "Error: Unknown Paper Theatre sprite: sign-climbWall",
+        "themeId": "paper-theatre-v1"
+      },
+      {
+        "kind": "piton",
+        "variant": "main",
+        "error": "Error: Unknown Paper Theatre sprite: sign-climbWall",
+        "themeId": "pixel-ruins-v1"
+      },
+      {
+        "kind": "piton",
+        "variant": "main",
+        "error": "Error: Unknown Paper Theatre sprite: sign-climbWall",
+        "themeId": "glowworm-gouache-v1"
+      },
+      {
+        "kind": "piton",
+        "variant": "main",
+        "error": "Error: Unknown Paper Theatre sprite: sign-climbWall",
+        "themeId": "glowworm-cave"
+      }
+    ],
+    "coldPages": 103,
+    "fixtureOnly": false,
+    "routeCompletionTested": false
+  },
+  "commonCaveatsZh": [
+    "全部新图是 local working-tree 的实际 renderPaperMap 作者静态场景，不是 main 或 PR89 截图。",
+    "contracts.parseLevelV2(..., playable) 只证明文档合法；没有声明玩家已完成路线或物理设备传感器已通过。",
+    "每个 material/theme 用独立冷页面，仅加载对应主题包；Glowworm cave 依照真实 renderer 的 headlamp 存在判断，以视野外合法实体触发。",
+    "轨道、激活区和接线来自同一完整 fixture；没有在图片上额外绘制造假机关状态。",
+    "普通原生站点需要角色站稳在静态支撑上再进入启动流程；cavern/alpine 专属机制使用各自连续输入入口。主题外观与契约合法性不构成该设备入口已经支持的证据。",
+    "Cave 辅助 headlamp 也会开启共享引擎的 cavern 规则；折叠桥先在金色区保持中立约300ms，罗盘先远离目标约300ms，再进行 deliberate gesture，镜面相对旋转起点在进入站点后建立。"
+  ],
+  "sourceRefs": [
+    {
+      "path": "packages/contracts/src/level-v2.ts",
+      "line": 59,
+      "sha256": "908c21e03ea5f782401f3bd5fb01729ca3564ab4e8aac3ee1bb8c7ad7be1ad31",
+      "noteZh": "playable 模式验证实体、地形占用、信号类型、轨迹和明确激活区；不会证明路线已被玩家完成。",
+      "revisionLabel": "local working tree",
+      "baseRevision": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd"
+    },
+    {
+      "path": "apps/web/src/editor/view/paper-renderer.ts",
+      "line": 65,
+      "sha256": "6b85b9862bdec82c15674ccd0568f4c7ff190fb63684f8dbe4129bb91d7b6489",
+      "noteZh": "渡船与升降台绘制实际轨迹、端点和升降导轨。",
+      "revisionLabel": "local working tree",
+      "baseRevision": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd"
+    },
+    {
+      "path": "apps/web/src/editor/view/paper-renderer.ts",
+      "line": 285,
+      "sha256": "6b85b9862bdec82c15674ccd0568f4c7ff190fb63684f8dbe4129bb91d7b6489",
+      "noteZh": "接线显示来自 fixture 的真实 SignalLink，信号类型由 contracts 验证。",
+      "revisionLabel": "local working tree",
+      "baseRevision": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd"
+    },
+    {
+      "path": "apps/mobile/lib/gameplay/world/mechanism_simulation.dart",
+      "line": 564,
+      "sha256": "91d8b67ff0473094e596a10b6a56b73c8907c1f8b382d179c2008048a28b1356",
+      "noteZh": "门读取 open held / toggle pulse；桥和平台由共享机制引擎控制。",
+      "revisionLabel": "local working tree",
+      "baseRevision": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd"
+    },
+    {
+      "path": "apps/mobile/lib/gameplay/alpine/alpine_mechanics.dart",
+      "line": 183,
+      "sha256": "3a4206798c39b70c4381f1eccec401dbd7f1e81ace7fd16c38cacfcd1a19ae9e",
+      "noteZh": "岩钉需攀爬状态与新的声音脉冲，选择距离小于56px的可用锚点；绳长由真实 Alpine 引擎判断。",
+      "revisionLabel": "local working tree",
+      "baseRevision": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd"
+    },
+    {
+      "path": "apps/mobile/lib/gameplay/world/level_simulation.dart",
+      "line": 149,
+      "sha256": "564f02653eb9dec30417d5712f6a61833deed547f4918bd08b6f85d2e98cbdcc",
+      "noteZh": "普通原生站点要求 grounded、真实静态落脚支撑和激活区重叠，并排除 cavern/alpine 专属机制。",
+      "revisionLabel": "local working tree",
+      "baseRevision": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd"
+    },
+    {
+      "path": "apps/mobile/lib/gameplay/glowworm/cavern_mechanics.dart",
+      "line": 332,
+      "sha256": "7ca22e0c98c6eaef1fa4ac3815fdffd75bbefc072c1b9365b212ced130518f1c",
+      "noteZh": "Cave 连续输入路径要求 deliberate gesture；折叠先保持中立，罗盘先离开目标，镜面使用进入站点后的相对起点。",
+      "revisionLabel": "local working tree",
+      "baseRevision": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd"
+    },
+    {
+      "path": "apps/web/src/art/paper-terrain.ts",
+      "line": 31,
+      "sha256": "5b51cade448fe0be08eb9ddcf2c79d85ac52101452a43db17939f3d19213489b",
+      "noteZh": "坡面三角形裁切已有 Paper solid tile，表面沿实际坡线剪切同一地面顶边素材。",
+      "revisionLabel": "local working tree",
+      "baseRevision": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd"
+    },
+    {
+      "path": "apps/web/src/art/paper-terrain.ts",
+      "line": 67,
+      "sha256": "5b51cade448fe0be08eb9ddcf2c79d85ac52101452a43db17939f3d19213489b",
+      "noteZh": "地形统一遍历接合 solid 及 slope，消除岸地内侧暴露边；未改变物理运行状态。",
+      "revisionLabel": "local working tree",
+      "baseRevision": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd"
+    },
+    {
+      "path": "apps/mobile/lib/gameplay/world/mechanism_simulation.dart",
+      "line": 564,
+      "sha256": "91d8b67ff0473094e596a10b6a56b73c8907c1f8b382d179c2008048a28b1356",
+      "noteZh": "此机关的真实固定步进状态分支。",
+      "revisionLabel": "local working tree",
+      "baseRevision": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd"
+    },
+    {
+      "path": "apps/mobile/lib/gameplay/world/mechanism_simulation.dart",
+      "line": 569,
+      "sha256": "91d8b67ff0473094e596a10b6a56b73c8907c1f8b382d179c2008048a28b1356",
+      "noteZh": "此机关的真实固定步进状态分支。",
+      "revisionLabel": "local working tree",
+      "baseRevision": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd"
+    },
+    {
+      "path": "apps/mobile/lib/gameplay/world/mechanism_simulation.dart",
+      "line": 586,
+      "sha256": "91d8b67ff0473094e596a10b6a56b73c8907c1f8b382d179c2008048a28b1356",
+      "noteZh": "此机关的真实固定步进状态分支。",
+      "revisionLabel": "local working tree",
+      "baseRevision": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd"
+    },
+    {
+      "path": "apps/mobile/lib/gameplay/world/mechanism_simulation.dart",
+      "line": 587,
+      "sha256": "91d8b67ff0473094e596a10b6a56b73c8907c1f8b382d179c2008048a28b1356",
+      "noteZh": "此机关的真实固定步进状态分支。",
+      "revisionLabel": "local working tree",
+      "baseRevision": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd"
+    },
+    {
+      "path": "apps/mobile/lib/gameplay/world/mechanism_simulation.dart",
+      "line": 615,
+      "sha256": "91d8b67ff0473094e596a10b6a56b73c8907c1f8b382d179c2008048a28b1356",
+      "noteZh": "此机关的真实固定步进状态分支。",
+      "revisionLabel": "local working tree",
+      "baseRevision": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd"
+    },
+    {
+      "path": "apps/mobile/lib/gameplay/world/mechanism_simulation.dart",
+      "line": 627,
+      "sha256": "91d8b67ff0473094e596a10b6a56b73c8907c1f8b382d179c2008048a28b1356",
+      "noteZh": "此机关的真实固定步进状态分支。",
+      "revisionLabel": "local working tree",
+      "baseRevision": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd"
+    },
+    {
+      "path": "apps/mobile/lib/gameplay/world/mechanism_simulation.dart",
+      "line": 700,
+      "sha256": "91d8b67ff0473094e596a10b6a56b73c8907c1f8b382d179c2008048a28b1356",
+      "noteZh": "此机关的真实固定步进状态分支。",
+      "revisionLabel": "local working tree",
+      "baseRevision": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd"
+    },
+    {
+      "path": "apps/mobile/lib/gameplay/world/mechanism_simulation.dart",
+      "line": 729,
+      "sha256": "91d8b67ff0473094e596a10b6a56b73c8907c1f8b382d179c2008048a28b1356",
+      "noteZh": "此机关的真实固定步进状态分支。",
+      "revisionLabel": "local working tree",
+      "baseRevision": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd"
+    },
+    {
+      "path": "apps/mobile/lib/gameplay/world/mechanism_simulation.dart",
+      "line": 649,
+      "sha256": "91d8b67ff0473094e596a10b6a56b73c8907c1f8b382d179c2008048a28b1356",
+      "noteZh": "此机关的真实固定步进状态分支。",
+      "revisionLabel": "local working tree",
+      "baseRevision": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd"
+    }
+  ],
+  "rendererErrorMeaningZh": "完整岩钉场景含 climbWall 陪衬实体，四个非Alpine主题视图缺 sign-climbWall 原始素材；真实错误保留，不使用PR89或其他主题覆盖。",
+  "checks": {
+    "sourceSnapshotStable": true,
+    "changedSinceSnapshot": [],
+    "finalEditorSourceHashVerification": {
+      "verifiedAt": "2026-10-01T13:02:12.553Z",
+      "files": {
+        "apps/web/src/art/paper-terrain.ts": {
+          "capturedSha256": "5b51cade448fe0be08eb9ddcf2c79d85ac52101452a43db17939f3d19213489b",
+          "currentSha256": "5b51cade448fe0be08eb9ddcf2c79d85ac52101452a43db17939f3d19213489b",
+          "match": true
+        },
+        "apps/web/src/editor/view/paper-renderer.ts": {
+          "capturedSha256": "6b85b9862bdec82c15674ccd0568f4c7ff190fb63684f8dbe4129bb91d7b6489",
+          "currentSha256": "6b85b9862bdec82c15674ccd0568f4c7ff190fb63684f8dbe4129bb91d7b6489",
+          "match": true
+        }
+      }
+    },
+    "preservedInputs": {
+      "/private/tmp/swaybound-atlas-renders.json": "f0f4c0a7da008f5abd45cca55faabe57589dcb817f35297d60cdeef2e5514643",
+      "/private/tmp/swaybound-atlas-side-spikes-renders.json": "9144a1cbe4a8eaa610b5570f2db4cb12b8bcc3c11741b68b10b05c8bfaf6c969",
+      "/private/tmp/swaybound-atlas-spike-down-renders.json": "077bc82ca19e4c5f04c38b6b17c2f27a88d80b9ec439f58000a6d9c66d989398"
+    },
+    "preservedWarmSamples": 27,
+    "lifecycle": {
+      "port": 59332,
+      "origin": "http://127.0.0.1:59332",
+      "browserClosed": true,
+      "serverClosed": true,
+      "externalRequestsBlocked": 0
+    },
+    "finalArtifactValidation": {
+      "allFixtureDraftAndPlayablePass": 103,
+      "mainMechanismCaptures": 90,
+      "leftFoldCaptures": 9,
+      "slopeCaptures": 4,
+      "successfulWebP600x420": 99,
+      "retainedRendererErrors": 4,
+      "visualReviewPassed": true,
+      "finalContactMatchesEarlierVisualReview": true,
+      "earlierContactImagesSha256Unchanged": [
+        "61ccc6820bfebb27639ee98e827431624240e91e513b074895227907efddeb0d",
+        "2b4ac97fca3c123482168d4bb47aa16fcb7ec062cb40f7e9562ac64f7a841c6b",
+        "6c54e43e1422e3dfb9bbf8fca46d75b32ca4fc9841b1f1a533d7e92ab72642c4"
+      ],
+      "routeCompletionTested": false,
+      "hardwareTested": false
+    }
+  },
+  "contactSheet": "/private/tmp/swaybound-atlas-mechanism-scenes-contact.png"
+}

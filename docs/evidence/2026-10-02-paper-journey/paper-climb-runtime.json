@@ -1,0 +1,3541 @@
+{
+  "boundary": "Real browser controls and production compiled Dart responses, with unchanged arguments, results and animation clock.",
+  "mode": "climb-lamp",
+  "snapshots": {
+    "initial": {
+      "tick": 3,
+      "elapsedSeconds": 0.025,
+      "paused": false,
+      "phase": "playing",
+      "deaths": 0,
+      "player": {
+        "x": 464,
+        "y": 626,
+        "velocityX": 0,
+        "velocityY": 0,
+        "grounded": true
+      },
+      "cavern": {
+        "sliding": false,
+        "facing": 1,
+        "lampSeconds": 0,
+        "lampRadius": 160,
+        "cracks": {},
+        "swarms": []
+      },
+      "alpine": {
+        "climbing": false,
+        "resisting": false,
+        "ropeTaut": false,
+        "hammerSeconds": 0,
+        "confirmed": [],
+        "storm": null,
+        "anchor": null,
+        "hazards": []
+      },
+      "inputs": []
+    },
+    "climbing": {
+      "tick": 135,
+      "elapsedSeconds": 1.125,
+      "paused": false,
+      "phase": "playing",
+      "deaths": 0,
+      "player": {
+        "x": 464,
+        "y": 555.600000000004,
+        "velocityX": 0,
+        "velocityY": -64,
+        "grounded": false
+      },
+      "cavern": {
+        "sliding": false,
+        "facing": 1,
+        "lampSeconds": 0,
+        "lampRadius": 160,
+        "cracks": {},
+        "swarms": []
+      },
+      "alpine": {
+        "climbing": true,
+        "resisting": false,
+        "ropeTaut": false,
+        "hammerSeconds": 0,
+        "confirmed": [],
+        "storm": null,
+        "anchor": null,
+        "hazards": []
+      },
+      "inputs": []
+    },
+    "descending": {
+      "tick": 205,
+      "elapsedSeconds": 1.7083333333333333,
+      "paused": false,
+      "phase": "playing",
+      "deaths": 0,
+      "player": {
+        "x": 464,
+        "y": 580.1333333333359,
+        "velocityX": 0,
+        "velocityY": 64,
+        "grounded": false
+      },
+      "cavern": {
+        "sliding": false,
+        "facing": 1,
+        "lampSeconds": 0,
+        "lampRadius": 160,
+        "cracks": {},
+        "swarms": []
+      },
+      "alpine": {
+        "climbing": true,
+        "resisting": false,
+        "ropeTaut": false,
+        "hammerSeconds": 0,
+        "confirmed": [],
+        "storm": null,
+        "anchor": null,
+        "hazards": []
+      },
+      "inputs": []
+    }
+  },
+  "observation": {
+    "last": {
+      "tick": 205,
+      "elapsedSeconds": 1.7083333333333333,
+      "paused": false,
+      "phase": "playing",
+      "deaths": 0,
+      "player": {
+        "x": 464,
+        "y": 580.1333333333359,
+        "velocityX": 0,
+        "velocityY": 64,
+        "grounded": false
+      },
+      "cavern": {
+        "sliding": false,
+        "facing": 1,
+        "lampSeconds": 0,
+        "lampRadius": 160,
+        "cracks": {},
+        "swarms": []
+      },
+      "alpine": {
+        "climbing": true,
+        "resisting": false,
+        "ropeTaut": false,
+        "hammerSeconds": 0,
+        "confirmed": [],
+        "storm": null,
+        "anchor": null,
+        "hazards": []
+      },
+      "inputs": []
+    },
+    "states": [
+      {
+        "tick": 0,
+        "elapsedSeconds": 0,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 626,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 2,
+        "elapsedSeconds": 0.016666666666666666,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 626,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 3,
+        "elapsedSeconds": 0.025,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 626,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 5,
+        "elapsedSeconds": 0.041666666666666664,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 624.9333333333334,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 8,
+        "elapsedSeconds": 0.06666666666666667,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 623.3333333333335,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 9,
+        "elapsedSeconds": 0.075,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 622.8000000000002,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 11,
+        "elapsedSeconds": 0.09166666666666666,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 621.7333333333336,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 13,
+        "elapsedSeconds": 0.10833333333333334,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 620.666666666667,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 15,
+        "elapsedSeconds": 0.125,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 619.6000000000004,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 18,
+        "elapsedSeconds": 0.15,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 618.0000000000005,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 20,
+        "elapsedSeconds": 0.16666666666666666,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 616.9333333333338,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 21,
+        "elapsedSeconds": 0.175,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 616.4000000000005,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 24,
+        "elapsedSeconds": 0.2,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 614.8000000000006,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 25,
+        "elapsedSeconds": 0.20833333333333334,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 614.2666666666673,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 27,
+        "elapsedSeconds": 0.225,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 613.2000000000007,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 30,
+        "elapsedSeconds": 0.25,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 611.6000000000008,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 31,
+        "elapsedSeconds": 0.2583333333333333,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 611.0666666666675,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 33,
+        "elapsedSeconds": 0.275,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 610.0000000000009,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 36,
+        "elapsedSeconds": 0.3,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 608.400000000001,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 37,
+        "elapsedSeconds": 0.30833333333333335,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 607.8666666666677,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 39,
+        "elapsedSeconds": 0.325,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 606.8000000000011,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 41,
+        "elapsedSeconds": 0.3416666666666667,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 605.7333333333345,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 44,
+        "elapsedSeconds": 0.36666666666666664,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 604.1333333333346,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 45,
+        "elapsedSeconds": 0.375,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 603.6000000000013,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 47,
+        "elapsedSeconds": 0.39166666666666666,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 602.5333333333347,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 50,
+        "elapsedSeconds": 0.4166666666666667,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 600.9333333333348,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 51,
+        "elapsedSeconds": 0.425,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 600.4000000000015,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 53,
+        "elapsedSeconds": 0.44166666666666665,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 599.3333333333348,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 55,
+        "elapsedSeconds": 0.4583333333333333,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 598.2666666666682,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 57,
+        "elapsedSeconds": 0.475,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 597.2000000000016,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 59,
+        "elapsedSeconds": 0.49166666666666664,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 596.133333333335,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 61,
+        "elapsedSeconds": 0.5083333333333333,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 595.0666666666684,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 63,
+        "elapsedSeconds": 0.525,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 594.0000000000018,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 66,
+        "elapsedSeconds": 0.55,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 592.4000000000019,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 67,
+        "elapsedSeconds": 0.5583333333333333,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 591.8666666666686,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 69,
+        "elapsedSeconds": 0.575,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 590.800000000002,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 71,
+        "elapsedSeconds": 0.5916666666666667,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 589.7333333333354,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 73,
+        "elapsedSeconds": 0.6083333333333333,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 588.6666666666688,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 75,
+        "elapsedSeconds": 0.625,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 587.6000000000022,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 78,
+        "elapsedSeconds": 0.65,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 586.0000000000023,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 79,
+        "elapsedSeconds": 0.6583333333333333,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 585.466666666669,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 81,
+        "elapsedSeconds": 0.675,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 584.4000000000024,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 84,
+        "elapsedSeconds": 0.7,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 582.8000000000025,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 85,
+        "elapsedSeconds": 0.7083333333333334,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 582.2666666666692,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 87,
+        "elapsedSeconds": 0.725,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 581.2000000000025,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 89,
+        "elapsedSeconds": 0.7416666666666667,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 580.1333333333359,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 91,
+        "elapsedSeconds": 0.7583333333333333,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 579.0666666666693,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 93,
+        "elapsedSeconds": 0.775,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 578.0000000000027,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 96,
+        "elapsedSeconds": 0.8,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 576.4000000000028,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 97,
+        "elapsedSeconds": 0.8083333333333333,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 575.8666666666695,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 99,
+        "elapsedSeconds": 0.825,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 574.8000000000029,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 102,
+        "elapsedSeconds": 0.85,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 573.200000000003,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 103,
+        "elapsedSeconds": 0.8583333333333333,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 572.6666666666697,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 105,
+        "elapsedSeconds": 0.875,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 571.6000000000031,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 107,
+        "elapsedSeconds": 0.8916666666666666,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 570.5333333333365,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 109,
+        "elapsedSeconds": 0.9083333333333333,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 569.4666666666699,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 111,
+        "elapsedSeconds": 0.9249999999999999,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 568.4000000000033,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 113,
+        "elapsedSeconds": 0.9416666666666667,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 567.3333333333367,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 115,
+        "elapsedSeconds": 0.9583333333333334,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 566.2666666666701,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 117,
+        "elapsedSeconds": 0.975,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 565.2000000000035,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 119,
+        "elapsedSeconds": 0.9916666666666667,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 564.1333333333369,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 121,
+        "elapsedSeconds": 1.0083333333333333,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 563.0666666666702,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 123,
+        "elapsedSeconds": 1.025,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 562.0000000000036,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 125,
+        "elapsedSeconds": 1.0416666666666667,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 560.933333333337,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 127,
+        "elapsedSeconds": 1.0583333333333333,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 559.8666666666704,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 129,
+        "elapsedSeconds": 1.075,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 558.8000000000038,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 132,
+        "elapsedSeconds": 1.1,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 557.2000000000039,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 133,
+        "elapsedSeconds": 1.1083333333333334,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 556.6666666666706,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 135,
+        "elapsedSeconds": 1.125,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 555.600000000004,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 138,
+        "elapsedSeconds": 1.15,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 554.0000000000041,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 141,
+        "elapsedSeconds": 1.175,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 552.4000000000042,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 143,
+        "elapsedSeconds": 1.1916666666666667,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 551.3333333333376,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 145,
+        "elapsedSeconds": 1.2083333333333333,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 550.266666666671,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 147,
+        "elapsedSeconds": 1.225,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 549.2000000000044,
+          "velocityX": 0,
+          "velocityY": -64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 149,
+        "elapsedSeconds": 1.2416666666666667,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 550.266666666671,
+          "velocityX": 0,
+          "velocityY": 64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 151,
+        "elapsedSeconds": 1.2583333333333333,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 551.3333333333376,
+          "velocityX": 0,
+          "velocityY": 64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 153,
+        "elapsedSeconds": 1.275,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 552.4000000000042,
+          "velocityX": 0,
+          "velocityY": 64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 155,
+        "elapsedSeconds": 1.2916666666666667,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 553.4666666666708,
+          "velocityX": 0,
+          "velocityY": 64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 157,
+        "elapsedSeconds": 1.3083333333333333,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 554.5333333333374,
+          "velocityX": 0,
+          "velocityY": 64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 159,
+        "elapsedSeconds": 1.325,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 555.600000000004,
+          "velocityX": 0,
+          "velocityY": 64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 161,
+        "elapsedSeconds": 1.3416666666666666,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 556.6666666666706,
+          "velocityX": 0,
+          "velocityY": 64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 163,
+        "elapsedSeconds": 1.3583333333333334,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 557.7333333333372,
+          "velocityX": 0,
+          "velocityY": 64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 165,
+        "elapsedSeconds": 1.375,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 558.8000000000038,
+          "velocityX": 0,
+          "velocityY": 64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 168,
+        "elapsedSeconds": 1.4,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 560.4000000000037,
+          "velocityX": 0,
+          "velocityY": 64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 169,
+        "elapsedSeconds": 1.4083333333333332,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 560.933333333337,
+          "velocityX": 0,
+          "velocityY": 64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 171,
+        "elapsedSeconds": 1.425,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 562.0000000000036,
+          "velocityX": 0,
+          "velocityY": 64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 173,
+        "elapsedSeconds": 1.4416666666666667,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 563.0666666666702,
+          "velocityX": 0,
+          "velocityY": 64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 175,
+        "elapsedSeconds": 1.4583333333333333,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 564.1333333333369,
+          "velocityX": 0,
+          "velocityY": 64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 177,
+        "elapsedSeconds": 1.475,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 565.2000000000035,
+          "velocityX": 0,
+          "velocityY": 64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 179,
+        "elapsedSeconds": 1.4916666666666667,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 566.2666666666701,
+          "velocityX": 0,
+          "velocityY": 64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 181,
+        "elapsedSeconds": 1.5083333333333333,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 567.3333333333367,
+          "velocityX": 0,
+          "velocityY": 64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 183,
+        "elapsedSeconds": 1.525,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 568.4000000000033,
+          "velocityX": 0,
+          "velocityY": 64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 185,
+        "elapsedSeconds": 1.5416666666666667,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 569.4666666666699,
+          "velocityX": 0,
+          "velocityY": 64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 187,
+        "elapsedSeconds": 1.5583333333333333,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 570.5333333333365,
+          "velocityX": 0,
+          "velocityY": 64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 189,
+        "elapsedSeconds": 1.575,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 571.6000000000031,
+          "velocityX": 0,
+          "velocityY": 64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 191,
+        "elapsedSeconds": 1.5916666666666666,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 572.6666666666697,
+          "velocityX": 0,
+          "velocityY": 64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 193,
+        "elapsedSeconds": 1.6083333333333334,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 573.7333333333363,
+          "velocityX": 0,
+          "velocityY": 64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 195,
+        "elapsedSeconds": 1.625,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 574.8000000000029,
+          "velocityX": 0,
+          "velocityY": 64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 197,
+        "elapsedSeconds": 1.6416666666666666,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 575.8666666666695,
+          "velocityX": 0,
+          "velocityY": 64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 199,
+        "elapsedSeconds": 1.6583333333333332,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 576.9333333333361,
+          "velocityX": 0,
+          "velocityY": 64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 201,
+        "elapsedSeconds": 1.675,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 578.0000000000027,
+          "velocityX": 0,
+          "velocityY": 64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 203,
+        "elapsedSeconds": 1.6916666666666667,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 579.0666666666693,
+          "velocityX": 0,
+          "velocityY": 64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      },
+      {
+        "tick": 205,
+        "elapsedSeconds": 1.7083333333333333,
+        "paused": false,
+        "phase": "playing",
+        "deaths": 0,
+        "player": {
+          "x": 464,
+          "y": 580.1333333333359,
+          "velocityX": 0,
+          "velocityY": 64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {},
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": true,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        },
+        "inputs": []
+      }
+    ]
+  }
+}

@@ -176,6 +176,9 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
   late final GameAudio _audio;
   late final GameplaySensorInput _sensorInput;
   (String, ChannelSource)? _sensorBinding;
+  final _movingNeedsFreshInputIds = <String>{};
+  Set<String> _previousMovingEligibleIds = {};
+  String? _pendingMovingUseId;
   String? _selectedMechanismId;
   int _microphoneClosures = 0;
   bool _pendingMechanismSuccess = false;
@@ -596,23 +599,36 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
             onCompleted: completed,
             onEvents: _levelEvents,
             worldInputProvider: (tick) {
+              _refreshMovingInputEligibility();
               final target = _liveSensorTarget;
               _game.controlTargetId = target?.$1;
               if (_sensorBinding != target) {
-                _releaseSensor();
+                _releaseSensor(
+                  preservePendingMovingUse:
+                      target != null && _pendingMovingUseId == target.$1,
+                );
                 _sensorBinding = target;
                 if (target != null) {
                   // Start after this frame, never while Flutter is building.
                   // One attempt per visit also prevents permission/failure loops.
                   WidgetsBinding.instance.addPostFrameCallback((_) {
                     if (mounted && !_disposing && _sensorBinding == target) {
-                      unawaited(_startLiveSensor(target.$1, target.$2));
+                      final explicitUse = _pendingMovingUseId == target.$1;
+                      unawaited(
+                        _startLiveSensor(
+                          target.$1,
+                          target.$2,
+                          requestAccess: explicitUse,
+                          freshOperation: explicitUse,
+                        ),
+                      );
                     }
                   });
                 }
               }
               final cue = (
                 target,
+                _eligibleSensorTarget,
                 _sensorInput.signalState,
                 _sensorInput.busy,
                 target != null && GameplaySensorInput.isMicrophone(target.$2)
@@ -638,11 +654,18 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
                   if (mounted && !_disposing) _game.hudRevision.value++;
                 });
               }
-              final frame = _sensorInput.takeFrame(
+              final captured = _sensorInput.takeFrame(
                 tick,
                 target?.$1,
                 WorldInputFrame.empty,
               );
+              final frame = _movingNeedsFreshInputIds.isEmpty
+                  ? captured
+                  : WorldInputFrame(
+                      captured.samples,
+                      targets: captured.targets,
+                      excludedEntityIds: _movingNeedsFreshInputIds,
+                    );
               if (_game.simulation.phase == LevelPhase.playing) {
                 _usage.world(frame, tick, minimumTick: _minimumSampleTick);
               }
@@ -785,11 +808,32 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
     return nearest;
   }
 
-  MechanismView? get _inputView {
+  /// Keep the selected owner during a jump inside its moving Marked shore.
+  /// A physically boarded platform takes priority over overlapping regions.
+  MechanismView? get _controlView {
     final simulation = _game.simulation;
-    if (simulation.riddenTransport case final ride?) return ride;
-    final eligible = eligibleWorldMechanisms(simulation);
-    for (final view in eligible) {
+    final world = simulation.mechanisms;
+    if (world == null) return null;
+    final ride = simulation.riddenMovingMechanism;
+    if (ride != null) return ride;
+    final eligible = simulation.eligibleMovingIds;
+    for (final id in [_sensorInput.targetId, _selectedMechanismId]) {
+      if (id != null && eligible.contains(id)) return world.view(id);
+    }
+    if (eligible.isNotEmpty) {
+      final player = simulation.player;
+      final candidates = eligible.map(world.view).toList();
+      double distance(MechanismView view) =>
+          (view.x - player.x) * (view.x - player.x) +
+          (view.y - player.y) * (view.y - player.y);
+      candidates.sort((a, b) {
+        final order = distance(a).compareTo(distance(b));
+        return order != 0 ? order : a.entity.id.compareTo(b.entity.id);
+      });
+      return candidates.first;
+    }
+    final worldActions = eligibleWorldMechanisms(simulation);
+    for (final view in worldActions) {
       if (view.entity.id == _selectedMechanismId) return view;
     }
     final station = _stationView;
@@ -798,10 +842,33 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
         !_crossingReady(station)) {
       return station;
     }
-    return eligible.isNotEmpty ? eligible.first : station;
+    return worldActions.isNotEmpty ? worldActions.first : station;
+  }
+
+  void _refreshMovingInputEligibility() {
+    final eligible = _game.simulation.eligibleMovingIds;
+    _movingNeedsFreshInputIds.addAll(
+      _previousMovingEligibleIds.difference(eligible),
+    );
+    _previousMovingEligibleIds = eligible;
+    if (!eligible.contains(_pendingMovingUseId) ||
+        _eligibleSensorTarget?.$1 != _pendingMovingUseId) {
+      _pendingMovingUseId = null;
+    }
   }
 
   (String, ChannelSource)? get _liveSensorTarget {
+    final target = _eligibleSensorTarget;
+    return target != null &&
+            (!_movingNeedsFreshInputIds.contains(target.$1) ||
+                _pendingMovingUseId == target.$1)
+        ? target
+        : null;
+  }
+
+  // Geometric ownership is separate from permission to restart capture. A
+  // returning v2 platform still owns its hint, but waits for a deliberate Use.
+  (String, ChannelSource)? get _eligibleSensorTarget {
     final simulation = _game.simulation;
     final document = widget.documentV2;
     if (document == null ||
@@ -814,13 +881,14 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
         !_routeCurrent) {
       return null;
     }
-    final ride = simulation.riddenTransport;
-    final target = _inputView;
+    final ride = simulation.riddenMovingMechanism;
+    final target = _controlView;
     if (target == null ||
         (ride == null &&
             (!_liveSensorMechanism(target) ||
                 _crossingReady(target) ||
                 (!simulation.nearbyStations.contains(target.entity.id) &&
+                    !simulation.eligibleMovingIds.contains(target.entity.id) &&
                     !eligibleWorldMechanisms(simulation)
                         .any((view) => view.entity.id == target.entity.id))))) {
       return null;
@@ -836,7 +904,10 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
   Map<String, String> get _mechanismChoices {
     final world = _game.simulation.mechanisms!;
     return {
-      for (final id in _game.simulation.nearbyStations)
+      for (final id in {
+        ..._game.simulation.nearbyStations,
+        ..._game.simulation.eligibleMovingIds,
+      })
         if (_liveSensorMechanism(world.view(id)) &&
             !_crossingReady(world.view(id)))
           id: _mechanismLabel(world.view(id)),
@@ -861,6 +932,9 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
     setState(() {
       _releaseSensor();
       _selectedMechanismId = id;
+      if (_game.simulation.mechanisms!.view(id).entity.movingMarkedShore) {
+        _pendingMovingUseId = id;
+      }
       _game.controlTargetId = id;
     });
   }
@@ -869,6 +943,7 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
     String id,
     ChannelSource source, {
     bool requestAccess = false,
+    bool freshOperation = false,
   }) async {
     final target = (id, source);
     if (_transitioning ||
@@ -876,19 +951,20 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
         !_viewFocused ||
         !_routeCurrent ||
         _game.simulation.paused ||
-        _liveSensorTarget != target) {
+        _eligibleSensorTarget != target ||
+        (!freshOperation && _movingNeedsFreshInputIds.contains(id))) {
       return;
     }
+    if (_pendingMovingUseId == id) _pendingMovingUseId = null;
     if (_sensorBinding != target) {
       _releaseSensor();
       _sensorBinding = target;
     }
+    if (freshOperation) _movingNeedsFreshInputIds.remove(id);
     if (requestAccess) {
       _accessPromptInFlight = true;
       _accessRequestBackgrounded = false;
-      // Core Motion can display its first permission alert after start returns.
-      _delayedBarometerAlert =
-          source == ChannelSource.pressure && _sensorInput.permissionRequired;
+      _delayedBarometerAlert = false;
     }
     final starting = _sensorInput.start(
       id,
@@ -911,6 +987,11 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
     setState(() {});
     try {
       await starting;
+      // Core Motion may present its access alert after start has returned.
+      // Read the new capture's capability, since reentry cleared the old one.
+      if (requestAccess && _sensorBinding == target) {
+        _delayedBarometerAlert = _sensorInput.pendingPressureAccess;
+      }
     } catch (_) {
       _releaseSensor();
     } finally {
@@ -939,7 +1020,22 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
     unawaited(_startLiveSensor(id, source));
   }
 
-  void _releaseSensor() {
+  void _releaseSensor({
+    bool preserveMovingIntent = false,
+    bool preservePendingMovingUse = false,
+  }) {
+    if (!preserveMovingIntent && !preservePendingMovingUse) {
+      _pendingMovingUseId = null;
+    }
+    final releasedId = _sensorBinding?.$1 ?? _sensorInput.targetId;
+    if (!preserveMovingIntent &&
+        releasedId != null &&
+        (widget.documentV2?.entities.any(
+              (entity) => entity.id == releasedId && entity.movingMarkedShore,
+            ) ??
+            false)) {
+      _movingNeedsFreshInputIds.add(releasedId);
+    }
     _sensorBinding = null;
     final microphone = _sensorInput.usesMicrophone;
     if (microphone) _microphoneClosures++;
@@ -963,7 +1059,15 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
     _pendingMechanismSuccess = false;
     _climbPointers.clear();
     _climbUp = _climbDown = false;
-    _releaseSensor();
+    final preserveIntent = _permissionIntentActive || _permissionResumePending;
+    if (!preserveIntent) {
+      _movingNeedsFreshInputIds.addAll([
+        for (final entity in widget.documentV2?.entities ?? <LevelEntity>[])
+          if (entity.movingMarkedShore) entity.id,
+      ]);
+      _previousMovingEligibleIds = {};
+    }
+    _releaseSensor(preserveMovingIntent: preserveIntent);
     _minimumSampleTick = _game.simulation.ticks + 1;
     final active = _touch.leftHeld || _touch.rightHeld || _touch.jumpHeld;
     _keyboard.clear();
@@ -1484,8 +1588,7 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
 
   Widget _sensorPrompt() {
     final world = _game.simulation.mechanisms!;
-    final ride = _game.simulation.riddenTransport;
-    final view = _inputView;
+    final view = _controlView;
     if (view == null) return const SizedBox.shrink();
     final lesson = MechanismLesson.forEntity(
       view.entity,
@@ -1495,8 +1598,12 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
     final source = _sourceOf(view);
     final ready = _crossingReady(view);
     final eligible = _liveSensorTarget?.$1 == view.entity.id;
+    final requiresOperation =
+        _movingNeedsFreshInputIds.contains(view.entity.id) &&
+        _eligibleSensorTarget?.$1 == view.entity.id;
     final selected = _sensorInput.targetId == view.entity.id;
     final transport = isRideableTransport(view.entity.kind);
+    final ride = transport && eligible ? view : null;
     final microphone = GameplaySensorInput.isMicrophone(source);
     var text = lesson.action;
     var icon = lesson.icon;
@@ -1513,8 +1620,19 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
         text = 'Door open';
       }
       icon = Icons.check_circle_outline;
+    } else if (requiresOperation) {
+      text = 'Ready when you are';
+      icon = Icons.touch_app_outlined;
+      onTap = () => _startLiveSensor(
+        view.entity.id,
+        source,
+        requestAccess: true,
+        freshOperation: true,
+      );
     } else if (!eligible) {
-      text = transport
+      text = view.entity.movingMarkedShore
+          ? 'Move into the gold area above the platform'
+          : transport
           ? view.entity.kind == ComponentKind.ferryPlatform
                 ? 'Step onto the ferry to begin'
                 : 'Step onto the lift to begin'
@@ -1574,7 +1692,9 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
         text = 'Move clear of the mechanism';
       } else if (view.entity.kind == ComponentKind.pressureLift) {
         text = view.active
-            ? 'Step off the gold mark to stop the island'
+            ? view.entity.movingMarkedShore
+                  ? 'Leave the gold area to stop the island'
+                  : 'Step off the gold mark to stop the island'
             : 'Waiting for air pressure to move the island';
       } else if (view.entity.kind == ComponentKind.regionStar) {
         text = 'Reading your local star chart…';
@@ -1595,6 +1715,19 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
       text: text,
       icon: icon,
       onTap: onTap,
+      action: requiresOperation
+          ? TextButton.icon(
+              key: const ValueKey('use-moving-platform'),
+              onPressed: onTap,
+              style: TextButton.styleFrom(
+                foregroundColor: PaperPalette.ink,
+                minimumSize: const Size(48, 48),
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+              ),
+              icon: const Icon(Icons.play_arrow, size: 18),
+              label: const Text('Use platform'),
+            )
+          : null,
       showRecalibrate:
           microphone &&
           eligible &&
@@ -1610,7 +1743,9 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
           : () => _recalibrateMicrophone(view.entity.id, source),
       // Keep this button mounted while its own popup covers the route;
       // otherwise PopupMenuButton loses the pending selection callback.
-      choices: ride == null && _mechanismChoices.containsKey(view.entity.id)
+      choices:
+          _game.simulation.riddenMovingMechanism == null &&
+              _mechanismChoices.containsKey(view.entity.id)
           ? _mechanismChoices
           : const {},
       selectedId: view.entity.id,

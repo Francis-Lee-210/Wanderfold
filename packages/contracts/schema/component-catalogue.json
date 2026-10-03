@@ -261,8 +261,8 @@
       "outputs": {}
     },
     "railPlatform": {
-      "version": 1,
-      "supportedVersions": [1],
+      "version": 2,
+      "supportedVersions": [1,2],
       "label": "Tilt rail",
       "category": "mechanism",
       "visualId": "component.railPlatform",
@@ -288,8 +288,8 @@
       "outputs": {}
     },
     "ferryPlatform": {
-      "version": 1,
-      "supportedVersions": [1],
+      "version": 2,
+      "supportedVersions": [1,2],
       "label": "Sway ferry",
       "category": "mechanism",
       "visualId": "component.ferryPlatform",
@@ -315,8 +315,8 @@
       "outputs": {}
     },
     "tiltElevator": {
-      "version": 1,
-      "supportedVersions": [1],
+      "version": 2,
+      "supportedVersions": [1,2],
       "label": "Tilt elevator",
       "category": "mechanism",
       "visualId": "component.tiltElevator",
@@ -996,8 +996,8 @@
       }
     },
     "pressureLift": {
-      "version": 1,
-      "supportedVersions": [1],
+      "version": 2,
+      "supportedVersions": [1,2],
       "label": "Pressure island",
       "category": "laboratory",
       "visualId": "component.pressureLift",

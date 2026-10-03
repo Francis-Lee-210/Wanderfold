@@ -1,0 +1,41 @@
+{
+  "htmlSha256": "58afae2887efff049b3880ff0ef44b70affe645669b7b8c7a6c817ac1ca85950",
+  "boundary": "Standalone HTML; exact local production editor captures and validated fictional fixtures. No real accounts, API writes or fabricated runtime states.",
+  "fixtures": 123,
+  "sceneImages": 117,
+  "explicitErrors": 6,
+  "results": [
+    {
+      "browser": "chromium",
+      "status": "passed",
+      "downloads": 31,
+      "localDefault": true,
+      "allMechanismDetails": 10,
+      "nativeHazardDetails": 12,
+      "nativeJourneyDetails": 6,
+      "refreshedPitonThemes": 2,
+      "pitonArtworkMissing": true,
+      "usedHazardsPerPaperTheme": 8,
+      "desktopAndPhone": true,
+      "preservedVersionIsolation": true,
+      "externalRequests": 0,
+      "pageErrors": 0
+    },
+    {
+      "browser": "webkit",
+      "status": "passed",
+      "downloads": 31,
+      "localDefault": true,
+      "allMechanismDetails": 10,
+      "nativeHazardDetails": 12,
+      "nativeJourneyDetails": 6,
+      "refreshedPitonThemes": 2,
+      "pitonArtworkMissing": true,
+      "usedHazardsPerPaperTheme": 8,
+      "desktopAndPhone": true,
+      "preservedVersionIsolation": true,
+      "externalRequests": 0,
+      "pageErrors": 0
+    }
+  ]
+}

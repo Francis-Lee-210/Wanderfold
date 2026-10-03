@@ -30,6 +30,10 @@ _Avoid_: Ground tile, collider tile
 The author's editable map, with a sequence of saved revisions. Archiving a Working Draft keeps it recoverable.
 _Avoid_: Published map, live level
 
+**Marked Shore**:
+The gold region in which a mechanism accepts the traveller's processed sensor input. Version 2 Tilt rail, Pressure island, Sway ferry and Tilt elevator derive it from the current board: its width matches the board, and its height covers the board cell plus four cells above. Jumping inside this moving region retains control; physical carriage still requires foot support. Fixed version 1 snapshots keep their authored activation rules.
+_Avoid_: Physical shore, collision platform, manually sized boarding area for version 2 moving mechanisms
+
 **Saved Version**:
 The author's named immutable copy of a saved Working Draft, with optional notes. It can retain an unfinished but structurally valid V2 map. Restoring one creates a new Working Draft revision and preserves every Saved Version.
 _Avoid_: Autosave history, Approved Version, playable snapshot

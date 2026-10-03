@@ -11,7 +11,8 @@
 .paper-dialog .guide-footnote { font-size: 12px; }
 .paper-dialog .community-map figcaption { font-size: 12px; }
 .paper-dialog button, .paper-dialog input, .paper-dialog select, .paper-dialog textarea { font-size: 14px; }
-.paper-dialog button { min-height: var(--paper-control-height, 40px); }
+/* Contextual help keeps its shared circular dimensions inside native dialogs. */
+.paper-dialog button:not(.guide-help-button) { min-height: var(--paper-control-height, 40px); }
 .paper-dialog p { line-height: 1.55; }
 .paper-dialog :focus-visible { outline: 3px solid var(--paper-accent, #5C8B7A); outline-offset: 3px; }
 @media (max-width: 700px) {

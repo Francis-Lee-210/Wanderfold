@@ -59,7 +59,9 @@ for (const [kind, definition] of Object.entries(catalogue.components)) {
   const metadata = catalogue.channels[channel]
   const parameters = Object.fromEntries(Object.entries(definition.parameters).map(([key, value]) => [key, value.default]))
   room.entities.push({
-    id: 'device', kind, definitionVersion: definition.version,
+    // This matrix checks historical authored station snapshots. Automatic
+    // moving regions have their own live-input matrix below.
+    id: 'device', kind, definitionVersion: definition.track === 'none' ? definition.version : 1,
     x: 12, y: 8, width: definition.width[2], height: definition.height[2], rotation: 0,
     parameters, binding: 'equivalent', activation: { x: 0, y: 0, width: 32, height: 18 },
     track: definition.track === 'none' ? [] : [{ x: 12, y: 8 }, {
@@ -126,6 +128,43 @@ for (const kind of ['ferryPlatform', 'tiltElevator']) {
   call({ type: 'dispose' })
 }
 console.log(`Compiled JavaScript bridge passed: ${names.length} bundled V2 maps and ${fixtures.length} retained experiment fixtures, ${stations} mechanism stations, 2 live vehicles, movement-to-goal, lifecycle, and error boundaries.`)
+
+for (const kind of ['railPlatform', 'pressureLift', 'ferryPlatform', 'tiltElevator']) {
+  const room = structuredClone(source), definition = catalogue.components[kind]
+  const channel = definition.sources[0], start = room.entities.find(entity => entity.kind === 'playerSpawn')
+  start.x = 13; start.y = 9
+  room.entities.push({
+    id: 'moving', kind, definitionVersion: 2, x: 12, y: 10, width: 3, height: 1, rotation: 0,
+    parameters: Object.fromEntries(Object.entries(definition.parameters).map(([key, value]) => [key, value.default])),
+    binding: 'live', activation: null,
+    track: [{ x: 12, y: 10 }, { x: definition.track === 'horizontal' ? 18 : 12, y: definition.track === 'vertical' ? 4 : 10 }],
+  })
+  room.channels = [{ id: 'live', source: channel, fallback: catalogue.channels[channel].fallback }]
+  const call = create(room)
+  let state = call({ type: 'advance', steps: 8 })
+  assert.equal(state.error, undefined, kind)
+  assert.ok(state.eligibleMovingIds.includes('moving'), kind)
+  assert.ok(state.needsFreshInputIds.includes('moving'), kind)
+  call({ type: 'input', source: channel, enabled: true, value: 0 })
+  for (let i = 0; i < 4; i++) state = call({ type: 'advance', steps: 8 })
+  const before = state.mechanisms.find(view => view.id === 'moving')
+  call({ type: 'input', source: channel, enabled: true, value: 700 })
+  for (let i = 0; i < 5; i++) state = call({ type: 'advance', steps: 8 })
+  const after = state.mechanisms.find(view => view.id === 'moving')
+  assert.ok(definition.track === 'horizontal' ? after.x !== before.x : after.y !== before.y, kind)
+  state = call({ type: 'advance', steps: 1, movement: { jumpPressed: true, jumpHeld: true } })
+  assert.equal(state.player.grounded, false, `${kind}: real jump leaves the deck`)
+  assert.ok(state.eligibleMovingIds.includes('moving'), `${kind}: moving area retains airborne control`)
+  assert.ok(!state.needsFreshInputIds.includes('moving'), `${kind}: jumping does not require a new operation`)
+  assert.ok(state.inputs.some(input => input.source === channel && input.enabled), kind)
+  const airborne = state.mechanisms.find(view => view.id === 'moving')
+  assert.equal(airborne.activationBounds.width, 96, kind)
+  assert.equal(airborne.activationBounds.height, 160, kind)
+  assert.equal(airborne.activationBounds.y, airborne.y - 128, kind)
+  assert.equal(call({ type: 'pause', paused: true }).inputs.some(input => input.enabled), false, kind)
+  call({ type: 'dispose' })
+}
+console.log('PASS four automatic moving platforms through compiled JavaScript: fresh input, real jump, moving five-cell areas and pause')
 
 const cavernRoom = JSON.parse(readFileSync(new URL('../../mobile/test/fixtures/glowworm-sections-v1/glowworm-14.v2.json', import.meta.url), 'utf8'))
 cavernRoom.entities.find(e => e.kind === 'playerSpawn').x = 26

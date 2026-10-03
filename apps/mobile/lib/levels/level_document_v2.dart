@@ -9,6 +9,15 @@ import 'component_catalogue.dart';
 import 'level_document_v1.dart';
 import 'level_json.dart';
 
+bool isMovingMarkedShore(ComponentKind kind, int version) =>
+    version == 2 &&
+    const {
+      ComponentKind.railPlatform,
+      ComponentKind.pressureLift,
+      ComponentKind.ferryPlatform,
+      ComponentKind.tiltElevator,
+    }.contains(kind);
+
 class GridPoint {
   const GridPoint(this.x, this.y);
   final int x;
@@ -57,6 +66,7 @@ class LevelEntity extends GridRect {
   final String? binding;
   final GridRect? activation;
   final List<GridPoint> track;
+  bool get movingMarkedShore => isMovingMarkedShore(kind, definitionVersion);
   int integer(String key) => parameters[key]! as int;
   bool flag(String key) => parameters[key]! as bool;
   String choice(String key) => parameters[key]! as String;
@@ -693,7 +703,15 @@ List<LevelIssue> _validateLevelV2(
         usedChannels.add(channel['id'] as String);
       }
       final activation = entity['activation'];
-      if (activation is! Map) {
+      if (entity['definitionVersion'] == 2 && isMovingMarkedShore(kind, 2)) {
+        if (activation != null) {
+          issue(
+            '$path.activation',
+            'ACTIVATION',
+            'Moving Marked shores are automatic and require null activation',
+          );
+        }
+      } else if (activation is! Map) {
         issue(
           '$path.activation',
           'ACTIVATION',

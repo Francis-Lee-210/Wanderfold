@@ -76,9 +76,11 @@ describe('viewport help hints', () => {
     render(<dialog open><div style={{ overflow: 'auto' }}><HelpButton topic="tools" onOpen={vi.fn()} /></div></dialog>)
     const button = screen.getByRole('button', { name: 'Help: Tools, palette and selection' })
     const hint = document.getElementById(button.getAttribute('aria-describedby')!)!
-    expect(hint.parentElement).toBe(button.closest('dialog'))
+    expect(hint.parentElement).toBe(document.body)
     fireEvent.focus(button)
-    expect(hint).toHaveClass('is-visible')
+    const focusedHint = document.getElementById(button.getAttribute('aria-describedby')!)!
+    expect(focusedHint.parentElement).toBe(button.closest('dialog'))
+    expect(focusedHint).toHaveClass('is-visible')
   })
 
   it('flips at the bottom edge, clamps both axes, and follows nested scroll and resize', () => {
@@ -92,16 +94,52 @@ describe('viewport help hints', () => {
       const button = screen.getByRole('button', { name: 'Help: Map size and the grid' })
       const hint = document.getElementById(button.getAttribute('aria-describedby')!)!
       fireEvent.focus(button)
-      expect(hint).toHaveStyle({ left: '8px', top: '644px' })
+      expect(hint).toHaveStyle({ left: '8px', top: '642px' })
       expect(hint).toHaveAttribute('data-placement', 'above')
       anchor = { ...anchor, left: 994, right: 1022, top: 8, bottom: 36 }
       fireEvent.scroll(screen.getByTestId('panel'))
-      expect(hint).toHaveStyle({ left: '778px', top: '42px' })
+      expect(hint).toHaveStyle({ left: '778px', top: '44px' })
       expect(hint).toHaveAttribute('data-placement', 'below')
       vi.stubGlobal('innerWidth', 900); vi.stubGlobal('innerHeight', 500)
       fireEvent.resize(window)
-      expect(hint).toHaveStyle({ left: '654px', top: '42px', maxWidth: '884px', maxHeight: '484px' })
+      expect(hint).toHaveStyle({ left: '654px', top: '44px', maxWidth: '884px', maxHeight: '484px' })
     } finally { vi.unstubAllGlobals() }
+  })
+
+  it('uses the measured hint box within visualViewport offsets and removes its listeners on hide and unmount', () => {
+    const descriptor = Object.getOwnPropertyDescriptor(window, 'visualViewport')
+    const addViewportListener = vi.fn(), removeViewportListener = vi.fn()
+    Object.defineProperty(window, 'visualViewport', {
+      configurable: true,
+      value: { offsetLeft: 40, offsetTop: 30, width: 300, height: 200, addEventListener: addViewportListener, removeEventListener: removeViewportListener },
+    })
+    const hintMeasurement = vi.fn(() => new DOMRect(0, 0, 200, 40))
+    hintSize = { width: 260, height: 100 }
+    try {
+      const { view, button, anchor } = help()
+      anchor.left = 320; anchor.top = 210
+      const hint = screen.getByRole('tooltip', { hidden: true })
+      vi.spyOn(hint, 'getBoundingClientRect').mockImplementation(() => hintMeasurement())
+      fireEvent.focus(button)
+      expect(hintMeasurement).toHaveBeenCalled()
+      expect(hint).toHaveStyle({ left: '132px', top: '162px', maxWidth: '284px', maxHeight: '184px' })
+      expect(hint).toHaveAttribute('data-placement', 'above')
+      const activeListeners = [...addViewportListener.mock.calls]
+      expect(activeListeners.map(([event]) => event)).toEqual(['resize', 'scroll'])
+
+      fireEvent.blur(button)
+      for (const [event, listener] of activeListeners) expect(removeViewportListener).toHaveBeenCalledWith(event, listener)
+
+      fireEvent.focus(button)
+      const focusListeners = addViewportListener.mock.calls.slice(2)
+      expect(focusListeners.map(([event]) => event)).toEqual(['resize', 'scroll'])
+      view.unmount()
+      for (const [event, listener] of focusListeners) expect(removeViewportListener).toHaveBeenCalledWith(event, listener)
+      expect(frames.size).toBe(0)
+    } finally {
+      if (descriptor) Object.defineProperty(window, 'visualViewport', descriptor)
+      else Reflect.deleteProperty(window, 'visualViewport')
+    }
   })
 })
 
@@ -155,7 +193,7 @@ describe('short help hint geometry', () => {
     anchor.left = 10; anchor.top = 50; hintSize.height = 180
     vi.stubGlobal('innerHeight', 200)
     frame()
-    expect(hint).toHaveStyle({ left: '8px', top: '8px' })
+    expect(hint).toHaveStyle({ left: '8px', top: '12px' })
   })
 
   it('writes only coordinates that changed between frames', () => {

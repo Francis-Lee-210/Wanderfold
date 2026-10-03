@@ -188,6 +188,9 @@ void validateLocalPlaytestRuntime(
     ComponentKind.spikeRight,
     ComponentKind.compassBridge,
     ComponentKind.prismBridge,
+    ComponentKind.railPlatform,
+    ComponentKind.pressureLift,
+    ComponentKind.tiltElevator,
   };
   if (supported == null ||
       level.retiredCameraIssues.isNotEmpty ||

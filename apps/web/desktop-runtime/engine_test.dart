@@ -156,7 +156,10 @@ class Room {
     final entity = <String, Object?>{
       'id': id,
       'kind': kind.name,
-      'definitionVersion': definition.supportedVersions.last,
+      // Existing scenarios retain their legacy activation and ownership semantics.
+      'definitionVersion': isMovingMarkedShore(kind, 2)
+          ? 1
+          : definition.supportedVersions.last,
       'x': x,
       'y': y,
       'width': definition.width[2],
@@ -221,6 +224,240 @@ void advance(
 }
 
 void main() {
+  for (final kind in [
+    ComponentKind.railPlatform,
+    ComponentKind.pressureLift,
+    ComponentKind.ferryPlatform,
+    ComponentKind.tiltElevator,
+  ]) {
+    test(
+      '${kind.name} v2 requires a fresh action and keeps control through a jump',
+      () {
+        final room = Room();
+        final start = (room.data['entities'] as List).first as Map;
+        start['y'] = 15;
+        final authored = room.add(kind, 'moving', 2, 16)
+          ..['definitionVersion'] = 2
+          ..['activation'] = null;
+        final source = room.level.channels.single.source.name;
+        final desktop = room.desktop;
+        advance(desktop, 30);
+        check(
+          (desktop.snapshot()['eligibleMovingIds'] as List).contains('moving'),
+          'Board is in the moving area',
+        );
+        check(
+          (desktop.snapshot()['needsFreshInputIds'] as List).contains('moving'),
+          'First entry cannot reuse held input',
+        );
+        final x = desktop.simulation.mechanisms!.view('moving').x;
+        final y = desktop.simulation.mechanisms!.view('moving').y;
+        desktop.invoke({
+          'type': 'advance',
+          'steps': 8,
+          'inputs': [
+            {'source': source, 'value': 1000},
+          ],
+        });
+        equal(
+          [
+            desktop.simulation.mechanisms!.view('moving').x,
+            desktop.simulation.mechanisms!.view('moving').y,
+          ],
+          [x, y],
+          'Autosampling never rearms a platform',
+        );
+        desktop.invoke({
+          'type': 'input',
+          'source': source,
+          'value': 0,
+          'enabled': true,
+        });
+        advance(desktop, 30);
+        desktop.invoke({
+          'type': 'input',
+          'source': source,
+          'value': 1000,
+          'enabled': true,
+        });
+        desktop.invoke({
+          'type': 'step',
+          'movement': {'jumpPressed': true, 'jumpHeld': true},
+        });
+        advance(desktop, 12, {'jumpHeld': true});
+        final view = desktop.simulation.mechanisms!.view('moving');
+        check(
+          view.x != x || view.y != y,
+          'Fresh live control moves ${authored['kind']}',
+        );
+        check(
+          (desktop.snapshot()['eligibleMovingIds'] as List).contains('moving'),
+          'Jump stays in the moving area',
+        );
+        check(
+          !(desktop.snapshot()['needsFreshInputIds'] as List).contains(
+            'moving',
+          ),
+          'Jump must retain the accepted operation',
+        );
+        if (kind == ComponentKind.ferryPlatform ||
+            kind == ComponentKind.tiltElevator) {
+          equal(
+            (desktop.snapshot()['controlledTransport'] as Map)['id'],
+            'moving',
+            'Airborne control keeps the vehicle',
+          );
+          equal(
+            desktop.snapshot()['riddenTransport'],
+            null,
+            'Physical riding remains independent of control',
+          );
+          desktop.invoke({'type': 'transport', 'id': 'moving', 'value': null});
+          check(
+            (desktop.snapshot()['needsFreshInputIds'] as List).contains(
+              'moving',
+            ),
+            'Object cancellation requires rearming',
+          );
+          check(
+            (desktop.snapshot()['inputs'] as List).single['enabled'] == true,
+            'Object cancellation does not stop its shared channel',
+          );
+        }
+        desktop.invoke({'type': 'pause', 'paused': true});
+        desktop.invoke({'type': 'pause', 'paused': false});
+        check(
+          (desktop.snapshot()['needsFreshInputIds'] as List).contains('moving'),
+          'Resume requires a new operation',
+        );
+        check(
+          (desktop.snapshot()['inputs'] as List).every(
+            (input) => input['enabled'] == false,
+          ),
+          'Pause clears held channels',
+        );
+      },
+    );
+  }
+
+  test('leaving and returning to A does not disable same-source B or fixed C', () {
+    final room = Room();
+    ((room.data['entities'] as List).first as Map)['y'] = 12;
+    room.add(ComponentKind.railPlatform, 'a', 2, 13)
+      ..['definitionVersion'] = 2
+      ..['activation'] = null
+      ..['width'] = 2;
+    room.add(ComponentKind.railPlatform, 'b', 1, 16)
+      ..['definitionVersion'] = 2
+      ..['activation'] = null
+      ..['width'] = 8;
+    room.add(ComponentKind.foldingBridge, 'c', 20, 8);
+    final desktop = room.desktop;
+    advance(desktop, 2);
+    check(
+      {'a', 'b'}.every(
+        (id) => (desktop.snapshot()['eligibleMovingIds'] as List).contains(id),
+      ),
+      'Both moving areas cover the initial body',
+    );
+    desktop.invoke({
+      'type': 'input',
+      'source': 'tiltX',
+      'value': 100,
+      'enabled': true,
+    });
+    for (
+      var i = 0;
+      i < 200 &&
+          (desktop.snapshot()['eligibleMovingIds'] as List).contains('a');
+      i++
+    ) {
+      desktop.invoke({
+        'type': 'step',
+        'movement': {'horizontal': 1},
+      });
+    }
+    check(
+      !(desktop.snapshot()['eligibleMovingIds'] as List).contains('a'),
+      'Traveller leaves A',
+    );
+    check(
+      (desktop.snapshot()['eligibleMovingIds'] as List).contains('b'),
+      'Traveller remains in B',
+    );
+    final b = desktop.simulation.mechanisms!.view('b').x;
+    advance(desktop, 3);
+    check(
+      desktop.simulation.mechanisms!.view('b').x > b,
+      'B continues after A leaves',
+    );
+    equal(
+      desktop.simulation.mechanisms!.view('c').inputValue,
+      100,
+      'Fixed C keeps the same source',
+    );
+    for (var i = 0; i < 120 && !desktop.simulation.player.grounded; i++) {
+      advance(desktop, 1);
+    }
+    check(desktop.simulation.player.grounded, 'Lands before jumping back');
+    for (
+      var i = 0;
+      i < 180 &&
+          desktop.simulation.player.x >
+              desktop.simulation.mechanisms!.view('a').x + 85;
+      i++
+    ) {
+      desktop.invoke({
+        'type': 'step',
+        'movement': {'horizontal': -1},
+      });
+    }
+    desktop.invoke({
+      'type': 'step',
+      'movement': {'horizontal': -1, 'jumpPressed': true, 'jumpHeld': true},
+    });
+    for (
+      var i = 0;
+      i < 90 &&
+          !(desktop.snapshot()['eligibleMovingIds'] as List).contains('a');
+      i++
+    ) {
+      desktop.invoke({
+        'type': 'step',
+        'movement': {'horizontal': -1, 'jumpHeld': true},
+      });
+    }
+    check(
+      (desktop.snapshot()['eligibleMovingIds'] as List).contains('a'),
+      'Traveller reenters A: ${desktop.snapshot()['player']} a=${desktop.simulation.mechanisms!.view('a').x} b=${desktop.simulation.mechanisms!.view('b').x}',
+    );
+    check(
+      (desktop.snapshot()['needsFreshInputIds'] as List).contains('a'),
+      'Old hold stays excluded after reentry',
+    );
+    desktop.invoke({
+      'type': 'input',
+      'source': 'tiltX',
+      'value': 100,
+      'enabled': true,
+      'fresh': false,
+    });
+    check(
+      (desktop.snapshot()['needsFreshInputIds'] as List).contains('a'),
+      'Repeated key events do not rearm A',
+    );
+    desktop.invoke({
+      'type': 'input',
+      'source': 'tiltX',
+      'value': 100,
+      'enabled': true,
+    });
+    check(
+      !(desktop.snapshot()['needsFreshInputIds'] as List).contains('a'),
+      'A genuine operation rearms the eligible object',
+    );
+  });
+
   test('alpine climb input uses the production simulation and rejects nonfinite intents', () {
     final raw = File('apps/mobile/assets/levels/alpine-cliff.region.json')
         .readAsStringSync();

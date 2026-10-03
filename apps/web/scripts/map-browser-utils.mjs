@@ -15,10 +15,31 @@ export const undo = page => page.locator('.history-tools').getByRole('button', {
 export const redo = page => page.locator('.history-tools').getByRole('button', { name: /Redo$/ })
 
 export async function writeJson(path, value) { await mkdir(dirname(path), { recursive: true }); await writeFile(path, JSON.stringify(value, null, 2) + '\n') }
+async function withFileMenu(page, action) {
+  const menu = page.locator('.editor-action-file')
+  const count = await menu.count()
+  if (!count) return action(page)
+  assert.equal(count, 1, 'Unique File action group')
+  const wasOpen = await menu.evaluate(element => element.open)
+  if (!wasOpen) {
+    await menu.locator('summary').click(); await twoFrames(page)
+    assert.equal(await menu.evaluate(element => element.open), true, 'Real File summary opens the action menu')
+  }
+  try { return await action(menu) }
+  finally {
+    if (!wasOpen) {
+      await menu.locator('summary').click(); await twoFrames(page)
+      assert.equal(await menu.evaluate(element => element.open), false, 'File menu returns to its original collapsed state')
+    }
+  }
+}
 export async function exportMap(page, path) {
-  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /^Export JSON(?:\s|$)/ }).click()])
+  const download = await withFileMenu(page, async scope => {
+    const [download] = await Promise.all([page.waitForEvent('download'), scope.getByRole('button', { name: /^Export JSON(?:\s|$)/ }).click()])
+    return download
+  })
   const body = await readFile(await download.path(), 'utf8'), value = JSON.parse(body)
-  const message = page.getByRole('alert').filter({ hasText: 'JSON export requested.' })
+  const message = page.locator('[role="alert"], [role="status"]').filter({ hasText: 'JSON export requested.' })
   if (await message.count()) await message.getByRole('button', { name: 'Dismiss message', exact: true }).click()
   if (path) await writeFile(path, body)
   return value
@@ -185,11 +206,19 @@ async function installOwnerFixture(page, origin, apiOrigin, source, contracts) {
 }
 
 export async function openEditor(page, origin, { reload = false } = {}) {
-  if (reload) await page.reload(); else await page.goto(origin)
-  await page.getByRole('button', { name: /^Open (?:stage|level)(?:\s|$)/ }).first().click()
+  if (reload) await page.reload()
+  else { await page.goto(origin); await page.getByRole('button', { name: /^Open (?:stage|level)(?:\s|$)/ }).first().click() }
   await canvas(page).waitFor(); await viewState(page); await waitRecovery(page)
   await page.getByRole('button', { name: process.env.MAP_SAVE_LABEL ?? 'Save draft', exact: true }).waitFor()
-  await page.getByRole('button', { name: process.env.MAP_DUPLICATE_LABEL ?? 'Duplicate level', exact: true }).waitFor()
+  await withFileMenu(page, scope => scope.getByRole('button', { name: process.env.MAP_DUPLICATE_LABEL ?? 'Duplicate level', exact: true }).waitFor())
+}
+/** Historical boundary/capacity fixtures deliberately exercise the supported
+ * v1 authored rectangles. Undo only the explicit authoring upgrade; parsing,
+ * server records and fixed identities are untouched by this fixture seam. */
+async function preserveLegacyFixture(page, source) {
+  if (!source.entities.some(entity => entity.definitionVersion === 1 && ['railPlatform', 'pressureLift', 'ferryPlatform', 'tiltElevator'].includes(entity.kind))) return
+  assert.equal(await undo(page).getAttribute('title'), 'Update moving mechanisms', 'Legacy fixture opens with one separate upgrade command')
+  await undo(page).click(); await twoFrames(page); await waitRecovery(page)
 }
 export async function saveAndReload(ctx, expected) {
   const { page, fixture, origin, result } = ctx
@@ -200,6 +229,7 @@ export async function saveAndReload(ctx, expected) {
   await waitRecovery(page)
   assert.deepEqual(fixture.current().document, expected, 'Fictional owner transport received exact edited document')
   await openEditor(page, origin, { reload: true })
+  if (ctx.preserveLegacyMovingShore) await preserveLegacyFixture(page, expected)
   const actual = await exportMap(page, ctx.path('reload.v2.json'))
   assert.deepEqual(actual, expected, 'Reload from same fictional owner record/recovery preserves all arrays and geometry')
   result.transport = { scope: 'In-memory owner-bound UI fixture, not a database or auth acceptance', revision: fixture.current().revision, contentHash: fixture.current().contentHash }
@@ -276,8 +306,9 @@ export async function runSuite(suite, scenarios, sourceFiles) {
             const source = contracts.parseLevelV2(scenario.fixture(contracts))
             await writeJson(path('source.v2.json'), source); await observe(page)
             fixture = await installOwnerFixture(page, origin, apiOrigin, source, contracts)
-            const ctx = { page, contracts, fixture, source, origin, result, path }
+            const ctx = { page, contracts, fixture, source, origin, result, path, preserveLegacyMovingShore: !!scenario.preserveLegacyMovingShore }
             await timed(result, 'open', () => openEditor(page, origin))
+            if (scenario.preserveLegacyMovingShore) { await preserveLegacyFixture(page, source); result.fixturePolicy = 'Explicit Undo of the authoring upgrade keeps historical v1 geometry in this regression; no parser bypass.' }
             assert.deepEqual(await exportMap(page), source, 'Editor opened exact validated fixture')
             await scenario.run(ctx)
             const servedRuntimeHashes = await Promise.all(runtimeResponses)

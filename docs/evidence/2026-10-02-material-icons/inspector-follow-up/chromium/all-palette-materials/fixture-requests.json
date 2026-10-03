@@ -1,0 +1,29 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/v1/me",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/me",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/drafts",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/drafts",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/drafts/36be5fda-02eb-4d76-a8c3-77c938bb10cd",
+    "status": 200,
+    "revision": 1,
+    "contentHash": "727c05e3a515db8ef13acac7f63fa2f8845085cce234f58f762e694a126ca21e"
+  }
+]

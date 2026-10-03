@@ -1,6 +1,8 @@
 import 'dart:convert';
 
 import '../../mobile/lib/gameplay/input/equivalent_world_input.dart';
+import '../../mobile/lib/gameplay/input/world_input_frame.dart';
+import '../../mobile/lib/gameplay/world/transport_motion.dart';
 import '../../mobile/lib/gameplay/movement/player_input_frame.dart';
 import '../../mobile/lib/gameplay/world/compass_bridge.dart';
 import '../../mobile/lib/gameplay/world/flame_mechanics.dart';
@@ -17,7 +19,9 @@ class DesktopPlaytestEngine {
     : simulation = LevelSimulation.fromV2(document),
       _worldInput = EquivalentWorldInput(
         document.channels.map((channel) => channel.source),
-      );
+      ) {
+    _needsFreshInputIds.addAll(_movingIds);
+  }
 
   factory DesktopPlaytestEngine.parse(String documentJson) =>
       DesktopPlaytestEngine(LevelDocumentV2.parse(jsonDecode(documentJson)));
@@ -30,6 +34,59 @@ class DesktopPlaytestEngine {
   bool _disposed = false;
   String? _transportId;
   ChannelSource? _transportSource;
+  String? _controlledTransportId;
+  Set<String> _eligibleMovingIds = {};
+  final Set<String> _needsFreshInputIds = {};
+  Iterable<String> get _movingIds => simulation.mechanisms!.level.entities
+      .where((entity) => entity.movingMarkedShore)
+      .map((entity) => entity.id);
+
+  ChannelSource _sourceOf(MechanismView view) => simulation
+      .mechanisms!
+      .level
+      .channels
+      .firstWhere((channel) => channel.id == view.entity.binding)
+      .source;
+
+  void _syncMovingEligibility() {
+    final eligible = simulation.eligibleMovingIds;
+    _needsFreshInputIds.addAll(_eligibleMovingIds.difference(eligible));
+    _eligibleMovingIds = eligible;
+  }
+
+  void _armMovingSource(ChannelSource source) {
+    _syncMovingEligibility();
+    _needsFreshInputIds.removeWhere(
+      (id) =>
+          _eligibleMovingIds.contains(id) &&
+          _sourceOf(simulation.mechanisms!.view(id)) == source,
+    );
+  }
+
+  MechanismView? get _controlledTransport {
+    final ridden = simulation.riddenTransport;
+    if (ridden != null) {
+      _controlledTransportId = ridden.entity.id;
+      return ridden;
+    }
+    if (_controlledTransportId case final id?) {
+      if (_eligibleMovingIds.contains(id))
+        return simulation.mechanisms!.view(id);
+    }
+    final candidates =
+        _eligibleMovingIds
+            .where(
+              (id) => isRideableTransport(
+                simulation.mechanisms!.view(id).entity.kind,
+              ),
+            )
+            .toList()
+          ..sort();
+    _controlledTransportId = candidates.firstOrNull;
+    return _controlledTransportId == null
+        ? null
+        : simulation.mechanisms!.view(_controlledTransportId!);
+  }
 
   EquivalentWorldInput get _input => _stationInput ?? _worldInput;
 
@@ -49,6 +106,7 @@ class DesktopPlaytestEngine {
 
   Map<String, Object?> invoke(Map<String, Object?> command) {
     if (_disposed) throw StateError('This desktop playtest is closed.');
+    _syncMovingEligibility();
     switch (command['type']) {
       case 'state':
         break;
@@ -67,7 +125,7 @@ class DesktopPlaytestEngine {
             throw ArgumentError('Invalid equivalent input list.');
           }
           for (final value in inputs) {
-            _setInput(_record(value), enableByDefault: true);
+            _setInput(_record(value), enableByDefault: true, userAction: false);
           }
         }
         final climb = command['climbIntent'] ?? 0;
@@ -149,9 +207,15 @@ class DesktopPlaytestEngine {
       }
       if (simulation.paused || simulation.phase == LevelPhase.completed) break;
       _syncTransport();
+      _syncMovingEligibility();
+      final frame = _worldInput.takeFrame(simulation.ticks + 1);
       final events = simulation.step(
         pending,
-        worldInput: _worldInput.takeFrame(simulation.ticks + 1),
+        worldInput: WorldInputFrame(
+          frame.samples,
+          targets: frame.targets,
+          excludedEntityIds: _needsFreshInputIds,
+        ),
         climbIntent: climbIntent,
       );
       pending = PlayerInputFrame(
@@ -167,19 +231,19 @@ class DesktopPlaytestEngine {
         climbIntent = 0;
       }
       _syncTransport();
+      _syncMovingEligibility();
     }
   }
 
   void _syncTransport() {
-    final ridden = simulation.riddenTransport;
+    final actual = simulation.riddenTransport;
+    final ridden = actual?.entity.movingMarkedShore == true ? null : actual;
     if (simulation.paused || ridden?.entity.id != _transportId) {
       _clearTransport();
     }
     if (simulation.paused || ridden == null || _transportId != null) return;
     _transportId = ridden.entity.id;
-    final source = ridden.entity.kind == ComponentKind.ferryPlatform
-        ? ChannelSource.tiltX
-        : ChannelSource.tiltY;
+    final source = _sourceOf(ridden);
     _transportSource = source;
     // The visible live control starts centred on every boarding. No previous
     // slider value or held button can silently depart a newly boarded vehicle.
@@ -190,6 +254,36 @@ class DesktopPlaytestEngine {
   void _setTransport(Map<String, Object?> command) {
     final id = command['id'];
     if (id is! String) throw ArgumentError('Vehicle id is required.');
+    final view = simulation.mechanisms!.view(id);
+    if (view.entity.movingMarkedShore) {
+      if (!isRideableTransport(view.entity.kind)) {
+        throw ArgumentError(
+          'Use the matching sensor channel for this platform.',
+        );
+      }
+      if (command['value'] == null) {
+        _needsFreshInputIds.add(id);
+        return;
+      }
+      if (simulation.paused || simulation.phase != LevelPhase.playing) return;
+      final value = _integer(command['value'], 'value');
+      if (value < -1000 || value > 1000)
+        throw ArgumentError('Vehicle tilt must be between -1000 and 1000.');
+      if (!_eligibleMovingIds.contains(id)) {
+        if (value == 0) {
+          _needsFreshInputIds.add(id);
+          return;
+        }
+        throw StateError('Move inside this vehicle’s moving Marked shore.');
+      }
+      final source = _sourceOf(view);
+      _worldInput.setValue(source, value);
+      _worldInput.setEnabled(source, true);
+      if (command['fresh'] == null || _boolean(command['fresh'], 'fresh'))
+        _armMovingSource(source);
+      _controlledTransportId = id;
+      return;
+    }
     if (command['value'] == null) {
       if (_transportId == id) _clearTransport();
       return;
@@ -224,7 +318,11 @@ class DesktopPlaytestEngine {
     _transportSource = null;
   }
 
-  void _setInput(Map<String, Object?> command, {bool enableByDefault = false}) {
+  void _setInput(
+    Map<String, Object?> command, {
+    bool enableByDefault = false,
+    bool userAction = true,
+  }) {
     final name = command['source'];
     if (name is! String) throw ArgumentError('Input source is required.');
     final source = ChannelSource.values.byName(name);
@@ -247,12 +345,26 @@ class DesktopPlaytestEngine {
     if (value != null) input.setValue(source, value);
     input.setEnabled(source, enabled);
     if (pulse) input.pulse(source);
+    if (_station == null) {
+      if (!enabled) {
+        _needsFreshInputIds.addAll(
+          _movingIds.where(
+            (id) => _sourceOf(simulation.mechanisms!.view(id)) == source,
+          ),
+        );
+      } else if (userAction &&
+          (command['fresh'] == null || _boolean(command['fresh'], 'fresh'))) {
+        _armMovingSource(source);
+      }
+    }
   }
 
   void _clearInput() {
     _clearTransport();
     _worldInput.clear();
     _stationInput?.clear();
+    _needsFreshInputIds.addAll(_movingIds);
+    _controlledTransportId = null;
   }
 
   void _cancelStation() {
@@ -269,11 +381,25 @@ class DesktopPlaytestEngine {
     final mechanisms = station?.preview ?? simulation.mechanisms!;
     final input = _input;
     final ridden = simulation.riddenTransport;
-    final transportSource = ridden == null
-        ? null
-        : ridden.entity.kind == ComponentKind.ferryPlatform
-        ? ChannelSource.tiltX
-        : ChannelSource.tiltY;
+    _syncMovingEligibility();
+    final controlled = _controlledTransport;
+    Map<String, Object?>? transportSnapshot(MechanismView? view) {
+      if (view == null) return null;
+      final source = _sourceOf(view);
+      return {
+        'id': view.entity.id,
+        'kind': view.entity.kind.name,
+        'source': source.name,
+        'docked': view.docked,
+        'departureReady': view.departureReady,
+        'reboardRequired': view.reboardRequired,
+        'enabled':
+            _worldInput.enabled(source) &&
+            !_needsFreshInputIds.contains(view.entity.id),
+        'value': _worldInput.value(source),
+      };
+    }
+
     return {
       'phase': simulation.phase.name,
       'paused': simulation.paused,
@@ -404,18 +530,10 @@ class DesktopPlaytestEngine {
           },
       ],
       'nearbyStations': simulation.nearbyStations,
-      'riddenTransport': ridden == null
-          ? null
-          : {
-              'id': ridden.entity.id,
-              'kind': ridden.entity.kind.name,
-              'source': transportSource!.name,
-              'docked': ridden.docked,
-              'departureReady': ridden.departureReady,
-              'reboardRequired': ridden.reboardRequired,
-              'enabled': _worldInput.enabled(transportSource),
-              'value': _worldInput.value(transportSource),
-            },
+      'eligibleMovingIds': _eligibleMovingIds.toList()..sort(),
+      'needsFreshInputIds': _needsFreshInputIds.toList()..sort(),
+      'riddenTransport': transportSnapshot(ridden),
+      'controlledTransport': transportSnapshot(controlled),
       'station': station == null
           ? null
           : {

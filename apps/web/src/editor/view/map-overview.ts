@@ -1,5 +1,6 @@
 import { COMPONENTS, type LevelDocumentV2 } from '@journalocracy/contracts'
 import { decorationVisibility } from '../../art/decoration-visibility'
+import { lowArchSolidRects } from '../core/spike-attachment'
 
 // One pixel per authored cell, rebuilt only for a new immutable document/layer
 // choice. Panning and pointer feedback at overview scale draw one cached image.
@@ -31,6 +32,14 @@ export function mapOverview(level: LevelDocumentV2, back: boolean, front: boolea
     ctx.fillStyle = entity.kind === 'playerSpawn' ? '#14835e' : entity.kind === 'goal' ? '#cf821d' : entity.kind.startsWith('spike') ? '#aa5250' : '#5c8b7a'
     if (COMPONENTS[entity.kind].occupancy === 'region') {
       ctx.strokeStyle = '#5c8b7a'; ctx.lineWidth = .5; ctx.strokeRect(entity.x, entity.y, entity.width, entity.height)
+    } else if (entity.kind === 'lowArch') {
+      for (const column of lowArchSolidRects(entity)) ctx.fillRect(column.left, column.top, column.right - column.left, column.bottom - column.top)
+    } else if (entity.kind === 'slope') {
+      const bottom = entity.y + entity.height
+      ctx.fillStyle = '#223c42'; ctx.beginPath()
+      ctx.moveTo(entity.x, entity.parameters.risesRight ? bottom : entity.y)
+      ctx.lineTo(entity.x + entity.width, entity.parameters.risesRight ? entity.y : bottom)
+      ctx.lineTo(entity.x + entity.width, bottom); ctx.lineTo(entity.x, bottom); ctx.closePath(); ctx.fill()
     } else ctx.fillRect(entity.x, entity.y, entity.width, entity.height)
     if (entity.track.length) {
       ctx.strokeStyle = '#5c8b7a'; ctx.lineWidth = .5; ctx.beginPath()

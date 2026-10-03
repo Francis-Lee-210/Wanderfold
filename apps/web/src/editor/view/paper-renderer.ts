@@ -2,26 +2,24 @@ import { roundEntity, roundSprite, roundTerrain } from '../../art/round-door-pac
 import { alpineEntity, alpineSprite, drawAlpineTerrain } from '../../art/alpine-pack'
 import { gouacheEntity, gouacheSprite } from '../../art/gouache-pack'
 import { drawGouacheTerrain } from '../../art/gouache-terrain'
-import type { ComponentKind, DecorationKind, GridPoint, GridRect, LevelDocumentV2, LevelEntity } from '@journalocracy/contracts'
+import { drawFlameVentPreview } from '../../art/flame-vent'
+import type { DecorationKind, GridPoint, GridRect, LevelDocumentV2, LevelEntity } from '@journalocracy/contracts'
+import { isMovingMarkedShore, markedShoreBounds } from '@journalocracy/contracts'
 import { TILE, OVERVIEW_ZOOM } from './viewport'
-import { drawPaperPlatform, drawPaperSpike, drawPaperSprite, ledgeArtMask, solidArtMask, spikeHasSolidBacking } from '../../art/paper-atlas'
+import { drawPaperPlatform, drawPaperSpike, drawPaperSprite, spikeHasSolidBacking } from '../../art/paper-atlas'
+import { drawPaperSlope, drawPaperTerrain } from '../../art/paper-terrain'
+import { drawPaperHazard, isPaperHazardKind } from '../../art/paper-hazards'
+import { drawPaperJourney, isPaperJourneyKind, paperJourneyVisible } from '../../art/paper-journey'
+import { drawPaperLightMaterial, isPaperLightMaterialKind, paperLightMaterialBounds } from '../../art/paper-light-materials'
 import { decorationVisibility } from '../../art/decoration-visibility'
 import { drawPaperAuthoringMark } from '../../art/paper-authoring-marks'
 import { mapOverview } from './map-overview'
 import { drawAlpineModules } from '../../art/alpine-modules'
 import { isCaveScene } from '../../art/cave-scene'
+import { lowArchSolidRects } from '../core/spike-attachment'
 import type { SurfaceSize, Viewport } from './viewport'
 
-// Text palette symbols accompany shared Paper Theatre vector resources.
-// Document geometry, hit testing and simulation remain independent.
 export const PAPER = { ink: '#223c42', paper: '#f0e6d2', mist: '#b9cdcb', moss: '#5c8b7a', light: '#eab85f', danger: '#aa5250' }
-export const SYMBOLS: Record<ComponentKind, string> = {
-  flameVent: '♨', rockfall: '⬟', avalanche: '❄', blizzard: '≋', climbWall: '⋮', piton: '⚓', fallZone: '⇣',
-  playerSpawn: '↟', goal: '◡', checkpoint: '◇', spikeUp: '▲', spikeDown: '▼', spikeLeft: '◀', spikeRight: '▶',
-  gate: 'Ⅱ', railPlatform: '↔', windField: '≋', stabilityBridge: '═', resonanceSwitch: '◉', prismWheel: '✧', compassBeacon: '✣', compassBridge: '⊕',
-  ferryPlatform: '⛵', tiltElevator: '↕', prismBridge: '⟐',
-  echoBellows: '◖', rhythmLock: '♫', pitchBloom: '♧', colourLens: '◈', shadowGate: '◐', proximityWard: '◌', ambientBloom: '☼', pressureLift: '↕', regionStar: '✦', quietCrystal: '⋄', foldingBridge: '⌐', slope: '◢', slideZone: '»', headlamp: '◁', lightSwarm: '✧', glowThread: '│', sideCurrent: '≈', crumblingLedge: '▱', lowArch: '∩', fixedLamp: '☼',
-}
 export interface RenderOverlay {
   selectedIds: readonly string[]
   grid: boolean
@@ -34,7 +32,7 @@ export interface RenderOverlay {
   region?: GridRect | null
   hover?: GridPoint | null
   placement?: { entity: LevelEntity; valid: boolean } | null
-  move?: { ids: readonly string[]; dx: number; dy: number }
+  move?: { ids: readonly string[]; dx: number; dy: number; entities?: readonly LevelEntity[]; valid?: boolean }
 }
 function decoration(ctx: CanvasRenderingContext2D, kind: DecorationKind, x: number, y: number, hidden: boolean, diagnostic: boolean) {
   if (kind === 'none') return
@@ -103,11 +101,31 @@ function prismPrefab(ctx: CanvasRenderingContext2D, x: number, y: number, w: num
   ctx.beginPath(); ctx.arc(receiverX, lensY, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke()
   ctx.fillStyle = PAPER.light; ctx.beginPath(); ctx.arc(receiverX, lensY, 5, 0, Math.PI * 2); ctx.fill()
 }
+function hangingRock(ctx: CanvasRenderingContext2D, item: LevelEntity, selected: boolean, texture: (x: number, y: number, w: number, h: number) => unknown, valid?: boolean) {
+  const columns = lowArchSolidRects(item)
+  if (!columns.length) return
+  const left = columns[0].left * TILE, right = columns.at(-1)!.right * TILE
+  const bottom = Math.max(...columns.map(column => column.bottom)) * TILE
+  // The hanging mass is physical from the map ceiling, not just inside the
+  // authored anchor. Use the same fractional faces as spike attachment.
+  ctx.save(); ctx.beginPath()
+  for (const column of columns) ctx.rect(column.left * TILE, column.top * TILE, (column.right - column.left) * TILE, (column.bottom - column.top) * TILE)
+  ctx.clip(); ctx.fillStyle = '#344f4a'; ctx.fillRect(left, 0, right - left, bottom)
+  texture(left, 0, right - left, bottom); ctx.restore()
+  ctx.save(); ctx.strokeStyle = valid === false ? PAPER.danger : valid === true ? PAPER.moss : selected ? PAPER.light : PAPER.ink; ctx.lineWidth = valid !== undefined ? 3 : selected ? 2 : 1
+  ctx.beginPath(); ctx.moveTo(left, 0); ctx.lineTo(left, columns[0].bottom * TILE)
+  for (const [index, column] of columns.entries()) {
+    ctx.lineTo(column.right * TILE, column.bottom * TILE)
+    const next = columns[index + 1]
+    if (next) ctx.lineTo(column.right * TILE, next.bottom * TILE)
+  }
+  ctx.lineTo(right, 0); ctx.closePath(); ctx.stroke(); ctx.restore()
+}
 function entity(ctx: CanvasRenderingContext2D, item: Pick<LevelEntity, 'kind' | 'x' | 'y' | 'width' | 'height'> & Partial<Pick<LevelEntity, 'parameters' | 'definitionVersion'>>, selected: boolean, onSolid = false, backedBySolid = false) {
   const x = item.x * TILE; const y = item.y * TILE; const w = item.width * TILE; const h = item.height * TILE
   const kind = item.kind
   ctx.strokeStyle = PAPER.ink; ctx.lineWidth = 1.5
-  if (['slope','slideZone','headlamp','lightSwarm','glowThread','sideCurrent','crumblingLedge','lowArch','fixedLamp'].includes(kind)) {
+  if (['slideZone','headlamp','lightSwarm','glowThread','sideCurrent','crumblingLedge','lowArch','fixedLamp'].includes(kind)) {
     if (!gouacheEntity(ctx, item)) {
       ctx.fillStyle = PAPER.moss; ctx.fillRect(x, y, w, Math.min(h, 20))
       ctx.fillStyle = PAPER.ink; ctx.font = '11px sans-serif'; ctx.fillText(kind, x + 3, y + 14)
@@ -166,6 +184,8 @@ function entity(ctx: CanvasRenderingContext2D, item: Pick<LevelEntity, 'kind' | 
     ctx.fillStyle = PAPER.moss; ctx.font = '16px sans-serif'; ctx.fillText(leftFold ? '←' : '→', x + w / 2 - 8, y + 28)
   } else if (kind === 'gate') {
     for (let row = 0; row < item.height; row++) for (let column = 0; column < item.width; column++) drawPaperSprite(ctx, 'gate', x + column * TILE, y + row * TILE)
+  } else if (kind === 'flameVent') {
+    drawFlameVentPreview(ctx, item)
   } else {
     drawPaperSprite(ctx, 'badge', x, y, w, h)
     if (!drawPaperAuthoringMark(ctx, kind, x + w / 2 - 13, y + h / 2 - 13, 26, item.parameters)) {
@@ -211,11 +231,29 @@ export function renderPaperMap(ctx: CanvasRenderingContext2D, size: SurfaceSize,
     const index = y * width + x, kind = document.decorations[layer][index]
     decoration(ctx, kind, x * TILE, y * TILE, decorationPolicy.hiddenReason(kind, index) !== null, false)
   }
-  const drawEntity = (item: LevelEntity, selected: boolean, preview = false) => {
-    if (gouache && item.kind === 'slope') {
+  const drawEntity = (item: LevelEntity, selected: boolean, preview = false, valid?: boolean, previewDocument = document) => {
+    if (!gouache && isPaperHazardKind(item.kind)) {
+      drawPaperHazard(ctx, item, { left: x0*TILE, top: y0*TILE, right: x1*TILE, bottom: y1*TILE }, {
+        outline: valid === false ? PAPER.danger : valid === true ? PAPER.moss : selected ? PAPER.light : undefined,
+      })
+    } else if (!gouache && isPaperLightMaterialKind(item.kind)) {
+      drawPaperLightMaterial(ctx, item, { left: x0*TILE, top: y0*TILE, right: x1*TILE, bottom: y1*TILE }, {
+        outline: valid === false ? PAPER.danger : valid === true ? PAPER.moss : selected ? PAPER.light : undefined,
+      })
+    } else if (!gouache && isPaperJourneyKind(item.kind)) {
+      drawPaperJourney(ctx, item, { left: x0*TILE, top: y0*TILE, right: x1*TILE, bottom: y1*TILE }, {
+        outline: valid === false ? PAPER.danger : valid === true ? PAPER.moss : selected ? PAPER.light : undefined,
+        showReach: selected || preview,
+      })
+    } else if (item.kind === 'lowArch') {
+      hangingRock(ctx, item, selected, (x, y, w, h) => round
+        ? roundSprite(ctx, document.themeId === 'round-door-pastoral' ? 'grass-fill' : 'ash-fill', x, y, w, h)
+        : alpine ? alpineSprite(ctx, 'rock-fill', x, y, w, h) : gouacheSprite(ctx, 'cave-fill', x, y, w, h), valid)
+    } else if (item.kind === 'slope') {
       // Placed slopes already belong to the continuous terrain pass. A ghost
       // needs its own slope-only pass so it keeps the same fill and surface.
-      if (preview && round) roundTerrain(ctx,{...document,terrain:Array(document.terrain.length).fill('empty'),entities:[item]},{left:item.x*TILE,top:item.y*TILE,right:(item.x+item.width)*TILE,bottom:(item.y+item.height)*TILE})
+      if (preview && !gouache) drawPaperSlope(ctx, previewDocument, item, { left: x0*TILE, top: y0*TILE, right: x1*TILE, bottom: y1*TILE })
+      else if (preview && round) roundTerrain(ctx,{...document,terrain:Array(document.terrain.length).fill('empty'),entities:[item]},{left:item.x*TILE,top:item.y*TILE,right:(item.x+item.width)*TILE,bottom:(item.y+item.height)*TILE})
       else if (preview && alpine) drawAlpineTerrain(ctx, { ...document, terrain: Array(document.terrain.length).fill('empty'), entities: [item] }, { left: item.x*TILE, top: item.y*TILE, right:(item.x+item.width)*TILE, bottom:(item.y+item.height)*TILE })
       else if (preview) drawGouacheTerrain(ctx, { ...document, terrain: Array(document.terrain.length).fill('empty'), entities: [item] }, cave ? 'limestone' : 'pasture', {
         left: item.x * TILE, top: item.y * TILE, right: (item.x + item.width) * TILE, bottom: (item.y + item.height) * TILE,
@@ -223,20 +261,18 @@ export function renderPaperMap(ctx: CanvasRenderingContext2D, size: SurfaceSize,
     } else if (!gouache || !(round ? roundEntity(ctx,item) : alpine ? alpineEntity(ctx, item, undefined, undefined, document.themeId === 'alpine-rain') : gouacheEntity(ctx, item))) {
       entity(ctx, item, selected, document.terrain[item.y * width + item.x] === 'solid', spikeHasSolidBacking(document.terrain, width, item.x, item.y, item.kind))
     }
-    if (selected && gouache) { ctx.strokeStyle = '#e4c58c'; ctx.lineWidth = 2; ctx.strokeRect(item.x * TILE - 2, item.y * TILE - 2, item.width * TILE + 4, item.height * TILE + 4) }
+    if (selected && (gouache || isPaperHazardKind(item.kind) || isPaperJourneyKind(item.kind) || isPaperLightMaterialKind(item.kind) || item.kind === 'slope')) { ctx.strokeStyle = '#e4c58c'; ctx.lineWidth = 2; ctx.strokeRect(item.x * TILE - 2, item.y * TILE - 2, item.width * TILE + 4, item.height * TILE + 4) }
   }
   if (!overview) {
     for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
-      const index = y * width + x; const kind = document.terrain[index]; const px = x * TILE; const py = y * TILE
       if (overlay.back) drawDecoration('back', x, y)
-      if (!gouache && kind === 'solid') drawPaperSprite(ctx, `solid-${solidArtMask(document.terrain, width, x, y)}`, px, py)
-      else if (!gouache && kind === 'oneWay') drawPaperSprite(ctx, `ledge-${ledgeArtMask(document.terrain, width, x, y)}`, px, py)
     }
     if (round) { roundTerrain(ctx,document,{left:x0*TILE,top:y0*TILE,right:x1*TILE,bottom:y1*TILE}) }
     else if (alpine) {
       drawAlpineTerrain(ctx, document, {left:x0*TILE,top:y0*TILE,right:x1*TILE,bottom:y1*TILE})
     }
     else if (gouache) drawGouacheTerrain(ctx, document, cave ? 'limestone' : 'pasture', { left: x0*TILE, top: y0*TILE, right: x1*TILE, bottom: y1*TILE })
+    else drawPaperTerrain(ctx, document, { left: x0*TILE, top: y0*TILE, right: x1*TILE, bottom: y1*TILE })
 
   }
 
@@ -261,8 +297,13 @@ export function renderPaperMap(ctx: CanvasRenderingContext2D, size: SurfaceSize,
     const trackVisible = item.track.length && Math.min(...item.track.map(p => p.x)) <= x1 && Math.max(...item.track.map(p => p.x)) + item.width >= x0 && Math.min(...item.track.map(p => p.y)) <= y1 && Math.max(...item.track.map(p => p.y)) + item.height >= y0
     if (!overview && trackVisible && (item.kind === 'ferryPlatform' || item.kind === 'tiltElevator')) vehicleTrack(ctx, item, y0*TILE, y1*TILE)
     else if (!overview && trackVisible) { ctx.strokeStyle = PAPER.ink; ctx.lineWidth = 1.5; ctx.setLineDash([3, 5]); ctx.beginPath(); item.track.forEach((point, index) => index ? ctx.lineTo((point.x + .5) * TILE, (point.y + .5) * TILE) : ctx.moveTo((point.x + .5) * TILE, (point.y + .5) * TILE)); ctx.stroke(); ctx.setLineDash([]) }
-    if ((selected || overlay.activation) && item.activation) activationArea(ctx, item.activation, selected)
-    if (item.x + item.width >= x0 && item.x <= x1 && item.y + item.height >= y0 && item.y - (item.kind === 'foldingBridge' ? item.width : 0) <= y1) {
+    const markedShore = markedShoreBounds(item)
+    if ((selected || overlay.activation) && markedShore) activationArea(ctx, markedShore, selected)
+    const ceilingVisible = item.kind === 'lowArch' && lowArchSolidRects(item).some(column => column.right >= x0 && column.left <= x1 && column.bottom >= y0 && column.top <= y1)
+    const lightVisible = !gouache && item.kind === 'fixedLamp' && paperJourneyVisible(item, { left: x0*TILE, top: y0*TILE, right: x1*TILE, bottom: y1*TILE })
+    const lightBounds = !gouache && isPaperLightMaterialKind(item.kind) ? paperLightMaterialBounds(item) : null
+    const materialVisible = lightBounds && lightBounds.left <= x1*TILE && lightBounds.right >= x0*TILE && lightBounds.top <= y1*TILE && lightBounds.bottom >= y0*TILE
+    if (ceilingVisible || lightVisible || materialVisible || (item.x + item.width >= x0 && item.x <= x1 && item.y + item.height >= y0 && item.y - (item.kind === 'foldingBridge' ? item.width : 0) <= y1)) {
       if (!overview) drawEntity(item, selected)
       else if (selected) { ctx.strokeStyle = PAPER.light; ctx.lineWidth = 2 / view.scale; ctx.strokeRect(item.x*TILE, item.y*TILE, item.width*TILE, item.height*TILE) }
     }
@@ -279,28 +320,52 @@ export function renderPaperMap(ctx: CanvasRenderingContext2D, size: SurfaceSize,
   ctx.globalAlpha = .4; ctx.fillStyle = PAPER.light
   for (const point of overlay.points ?? []) ctx.fillRect(point.x * TILE, point.y * TILE, TILE, TILE)
   if (overlay.region) { const area = overlay.region; ctx.fillRect(area.x * TILE, area.y * TILE, area.width * TILE, area.height * TILE) }
-  if (overlay.move) for (const item of document.entities) if (overlay.move.ids.includes(item.id)) drawEntity({ ...item, x: item.x + overlay.move.dx, y: item.y + overlay.move.dy }, true, true)
+  const drawGeometryFootprint = (ghost: LevelEntity, valid: boolean | undefined) => {
+    ctx.save(); ctx.globalAlpha = .65; ctx.strokeStyle = valid === false ? PAPER.danger : PAPER.moss; ctx.lineWidth = 2; ctx.setLineDash([5, 4])
+    if (ghost.kind === 'ferryPlatform' || ghost.kind === 'tiltElevator') vehicleTrack(ctx, ghost, y0*TILE, y1*TILE)
+    if (ghost.track.length) {
+      ctx.beginPath(); ghost.track.forEach((point, index) => index ? ctx.lineTo((point.x + ghost.width / 2)*TILE, (point.y + .5)*TILE) : ctx.moveTo((point.x + ghost.width / 2)*TILE, (point.y + .5)*TILE)); ctx.stroke()
+      for (let index = 0; index < ghost.track.length; index++) {
+        const point = ghost.track[index]
+        ctx.strokeRect(point.x*TILE, point.y*TILE, ghost.width*TILE, ghost.height*TILE)
+        if (index) {
+          const from = ghost.track[index - 1]
+          ctx.fillStyle = '#5c8b7a20'; ctx.fillRect(Math.min(point.x, from.x)*TILE, Math.min(point.y, from.y)*TILE, (ghost.width + Math.abs(point.x - from.x))*TILE, (ghost.height + Math.abs(point.y - from.y))*TILE)
+        }
+      }
+    }
+    const area = markedShoreBounds(ghost)
+    if (area) {
+      activationArea(ctx, area, true)
+      if (isMovingMarkedShore(ghost) || ghost.kind === 'ferryPlatform' || ghost.kind === 'tiltElevator') for (const point of ghost.track) {
+        const atPoint = markedShoreBounds(ghost, point)!
+        ctx.strokeStyle = PAPER.light; ctx.strokeRect(atPoint.x*TILE, atPoint.y*TILE, atPoint.width*TILE, atPoint.height*TILE)
+      }
+    }
+    if (ghost.kind === 'foldingBridge') { ctx.strokeStyle = PAPER.moss; ctx.strokeRect(ghost.x*TILE, (ghost.y - ghost.width)*TILE, ghost.width*TILE, (ghost.height + ghost.width)*TILE) }
+    ctx.restore()
+  }
+  if (overlay.move) {
+    const move = overlay.move
+    const ghosts = move.entities ?? document.entities.filter(item => move.ids.includes(item.id)).map(item => ({ ...item, x: item.x + move.dx, y: item.y + move.dy }))
+    // A moved slope joins the entire projected selection, never its old
+    // position. Keep the original document for the underlying scene and terrain.
+    const previewDocument = { ...document, entities: [...document.entities.filter(item => !move.ids.includes(item.id)), ...ghosts] }
+    for (const ghost of ghosts) {
+      drawGeometryFootprint(ghost, move.valid)
+      drawEntity(ghost, true, true, move.valid, previewDocument)
+      if (move.valid !== undefined) {
+        ctx.strokeStyle = move.valid ? PAPER.moss : PAPER.danger
+        ctx.lineWidth = 3 / view.scale
+        ctx.strokeRect(ghost.x * TILE, ghost.y * TILE, ghost.width * TILE, ghost.height * TILE)
+      }
+    }
+  }
   if (overlay.placement) {
     const ghost = overlay.placement.entity
     ctx.save(); ctx.globalAlpha = .65
-    if (ghost.kind === 'ferryPlatform' || ghost.kind === 'tiltElevator') vehicleTrack(ctx, ghost, y0*TILE, y1*TILE)
-    else if (ghost.track.length) { ctx.strokeStyle = overlay.placement.valid ? PAPER.moss : PAPER.danger; ctx.lineWidth = 2; ctx.setLineDash([5, 4]); ctx.beginPath(); ghost.track.forEach((point, index) => index ? ctx.lineTo((point.x + .5) * TILE, (point.y + .5) * TILE) : ctx.moveTo((point.x + .5) * TILE, (point.y + .5) * TILE)); ctx.stroke() }
-    if (ghost.activation) {
-      activationArea(ctx, ghost.activation, true)
-      if (ghost.kind === 'ferryPlatform' || ghost.kind === 'tiltElevator') {
-        ctx.save(); ctx.fillStyle = '#eab85f22'; ctx.strokeStyle = PAPER.light; ctx.setLineDash([3, 5]); ctx.lineWidth = 1.5
-        for (let index = 1; index < ghost.track.length; index++) {
-          const from = ghost.track[index - 1], to = ghost.track[index]
-          const area = { x: ghost.activation.x + Math.min(from.x, to.x) - ghost.x, y: ghost.activation.y + Math.min(from.y, to.y) - ghost.y,
-            width: ghost.activation.width + Math.abs(to.x - from.x), height: ghost.activation.height + Math.abs(to.y - from.y) }
-          ctx.fillRect(area.x * TILE, area.y * TILE, area.width * TILE, area.height * TILE)
-          ctx.strokeRect(area.x * TILE, area.y * TILE, area.width * TILE, area.height * TILE)
-          ctx.strokeRect((ghost.activation.x + to.x - ghost.x)*TILE, (ghost.activation.y + to.y - ghost.y)*TILE, ghost.activation.width*TILE, ghost.activation.height*TILE)
-        }
-        ctx.restore()
-      }
-    }
-    drawEntity(ghost, false, true)
+    drawGeometryFootprint(ghost, overlay.placement.valid)
+    drawEntity(ghost, false, true, overlay.placement.valid)
     ctx.globalAlpha = 1; ctx.strokeStyle = overlay.placement.valid ? PAPER.moss : PAPER.danger; ctx.lineWidth = 3 / view.scale; ctx.setLineDash([6 / view.scale, 4 / view.scale]); ctx.strokeRect(ghost.x * TILE, ghost.y * TILE, ghost.width * TILE, ghost.height * TILE)
     ctx.restore()
   }

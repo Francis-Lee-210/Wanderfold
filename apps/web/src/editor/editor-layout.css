@@ -79,7 +79,6 @@
 .paper-editor .tool-group { gap: 2px; }
 .paper-editor .tool-group button { min-height: 34px; padding: 5px 7px; font-size: 14px; }
 .paper-editor .tool-group button > span:first-child { font-size: 17px; width: 20px; }
-.paper-editor .tool-group kbd { font-size: 12px; padding: 0 3px; margin-left: 3px; }
 .paper-editor .history-tools { padding-left: 8px; }
 .paper-editor .editor-body { grid-template-columns: 220px minmax(0, 1fr) 280px; }
 .paper-editor .sidebar-switcher { display: none; }
@@ -111,7 +110,7 @@
 .paper-editor .layer-tabs button { font-size: 12px; padding: 6px 4px; }
 .paper-editor .component-options button > span:last-child { font-size: 14px; }
 .paper-editor .component-options small, .paper-editor .tile-options small { font-size: 12px; color: var(--paper-muted, #526864); opacity: 1; }
-.paper-editor .component-options button { padding: 7px 5px; gap: 8px; }
+.paper-editor .component-options .guide-component-option > button { padding: 7px 5px; gap: 8px; }
 .paper-editor :is(.component-options, .tile-options, .tool-group) button[aria-pressed='true'] { background: var(--paper-ink, #223c42); color: var(--paper-surface, #fff9ed); }
 .paper-editor .tool-group button[aria-pressed='true'] kbd { color: inherit; border-color: #fff9ed66; }
 .paper-editor :is(.component-options, .tile-options) button[aria-pressed='true'] small { color: inherit; opacity: 1; }
@@ -135,6 +134,7 @@
 .paper-editor .authoring-checks { padding: 10px 12px; }
 .paper-editor .authoring-checks h3 { margin: 0 0 6px; }
 .paper-editor .authoring-checks h3 span, .paper-editor .issue-list li button small, .paper-editor .remaining-issues summary { font-size: 12px; }
+.paper-editor .authoring-checks h3 .is-ready { color: var(--paper-muted, #526864); }
 .paper-editor .issue-list { margin-bottom: 6px; font-size: 12px; }
 .paper-editor .authoring-checks > .micro-copy { margin-bottom: 0; }
 .paper-editor .resize-panel > summary { cursor: pointer; font-weight: 600; }
@@ -160,7 +160,6 @@
   .paper-editor .document-heading { padding-left: 10px; min-width: 100px; }
   .paper-editor .document-heading input { font-size: 19px; }
   .paper-editor .header-actions > button, .paper-editor .editor-action-group > summary { padding-inline: 7px; }
-  .paper-editor .tool-group kbd { display: none; }
   .paper-editor .tool-group button > span:nth-child(2) { display: inline; }
   .paper-editor .stage-heading { min-height: 54px; }
 }
@@ -183,3 +182,9 @@
   .paper-editor .workshop-status { flex-wrap: wrap; }
   .paper-editor .workshop-status > span { white-space: normal; }
 }
+
+.paper-editor .stage-heading { gap: 8px; flex-wrap: wrap; }
+.paper-editor .stage-heading .map-size-entry { min-height: 28px; padding: 3px 7px; font-size: 11px; border: 1px solid var(--line); white-space: nowrap; }
+.paper-editor .stage-heading > div { margin-left: auto; flex-wrap: wrap; }
+.paper-editor .resize-advanced { margin-top: 12px; }
+.paper-editor .resize-advanced > summary { padding-block: 8px; cursor: pointer; }

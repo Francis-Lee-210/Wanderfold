@@ -1,0 +1,22 @@
+[
+  {
+    "port": 5173,
+    "pid": 57509,
+    "checks": {
+      "MaterialIcon": true,
+      "editorLayout": true,
+      "oldGlyphsAbsent": true
+    },
+    "cwd": "/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/apps/web"
+  },
+  {
+    "port": 5198,
+    "pid": 34034,
+    "checks": {
+      "MaterialIcon": true,
+      "editorLayout": true,
+      "oldGlyphsAbsent": true
+    },
+    "cwd": "/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy"
+  }
+]

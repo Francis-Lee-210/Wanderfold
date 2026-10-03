@@ -1,4 +1,5 @@
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, screen, within } from '@testing-library/react'
+import { render } from '../test/router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Workshop } from './Workshop'
 import { BrowserDraft, blankSheet } from './view/browser-draft'
@@ -40,7 +41,7 @@ describe('compact editor presentation', () => {
     expect(summary('File').closest('details')).not.toHaveAttribute('open')
     expect(summary('File')).toHaveFocus()
     fireEvent.click(summary('Help'))
-    expect(screen.getByRole('button', { name: /Create your first level/ })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'First level guide' })).toBeInTheDocument()
   })
 
   it('keeps map size collapsed and preserves field, search, selection, canvas and history across sidebar and viewport switches', () => {
@@ -56,7 +57,7 @@ describe('compact editor presentation', () => {
     act(() => { id = model.place('checkpoint', { x: 8, y: 8 }); model.select([id]); model.setTitle('History title'); model.undo() })
     expect(screen.getByRole('tab', { name: 'Details' })).toHaveAttribute('aria-selected', 'true')
     expect(palette).toHaveAttribute('inert'); expect(inspector).not.toHaveAttribute('inert')
-    fireEvent.click(screen.getByText(/^Map size/, { selector: 'summary' }))
+    fireEvent.click(screen.getByText(/^Map size/, { selector: 'summary' })); fireEvent.click(screen.getByText('Advanced', { selector: 'summary' }))
     const columns = screen.getByLabelText('Map columns')
     fireEvent.change(columns, { target: { value: '48' } })
     const column = screen.getByLabelText('Column')
@@ -102,16 +103,17 @@ describe('compact editor presentation', () => {
     expect(model.getSnapshot().document.entities[0].x).toBe(10)
     fireEvent.change(column, { target: { value: '99' } }); fireEvent.keyDown(column, { key: 'Escape' })
     expect(column).toHaveValue(10); expect(screen.queryByRole('alert')).not.toBeInTheDocument()
-    fireEvent.click(mapSize); fireEvent.click(screen.getByRole('button', { name: 'Edit map boundary' }))
+    fireEvent.click(mapSize); fireEvent.click(screen.getAllByRole('button', { name: 'Adjust map size' })[0])
     fireEvent.click(mapSize)
-    expect(mapSize.closest('details')).toHaveAttribute('open')
+    expect(mapSize.closest('details')).not.toHaveAttribute('open')
+    expect(screen.getByRole('button', {name: 'Resize left boundary'})).toBeInTheDocument()
   })
 
   it.each([
     ['Boundary left', '1.5'], ['Boundary top', ''], ['Map columns', '15'], ['Map rows', '11'], ['Fit margin', '-1'], ['Add space cells', '0'],
   ])('retains invalid %s input with a described inline error and no model transaction', (label, value) => {
     const model = open(), before = model.getSnapshot()
-    fireEvent.click(screen.getByText(/^Map size/, { selector: 'summary' }))
+    fireEvent.click(screen.getByText(/^Map size/, { selector: 'summary' })); fireEvent.click(screen.getByText('Advanced', { selector: 'summary' }))
     const input = screen.getByLabelText(label)
     fireEvent.change(input, { target: { value } }); fireEvent.blur(input)
     expect(input).toHaveValue(value ? Number(value) : null)
@@ -132,7 +134,7 @@ describe('compact editor presentation', () => {
     const save = screen.getByRole('button', { name: 'Save draft' })
     save.focus(); fireEvent.keyDown(save, { key: 'ArrowLeft' }); fireEvent.keyDown(save, { key: 'z', metaKey: true })
     expect(model.getSnapshot()).toBe(before)
-    fireEvent.click(screen.getByText(/^Map size/, { selector: 'summary' }))
+    fireEvent.click(screen.getByText(/^Map size/, { selector: 'summary' })); fireEvent.click(screen.getByText('Advanced', { selector: 'summary' }))
     fireEvent.change(screen.getByLabelText('Map columns'), { target: { value: '48' } })
     fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))
     save.focus(); fireEvent.keyDown(save, { key: 'Escape' })

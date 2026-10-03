@@ -1,0 +1,119 @@
+{
+  "recordedAt": "2026-10-02T10:08:34.518Z",
+  "branch": "feat/editor-geometry-moving-shores",
+  "baseCommit": "0b97535875d23c8edfafd4a604959f9dfbdc9c2d",
+  "status": "passed",
+  "checks": [
+    {
+      "command": "bash scripts/node-tool.sh npm run check",
+      "exitCode": 0,
+      "web": 604,
+      "api": 9,
+      "contracts": 67,
+      "localServices": 7,
+      "includes": [
+        "generated art/levels/fixtures",
+        "lint",
+        "types",
+        "production builds"
+      ]
+    },
+    {
+      "command": "bash scripts/node-tool.sh npm run test:desktop-playtest --workspace @journalocracy/web",
+      "exitCode": 0,
+      "dartRuntimeChecks": 43,
+      "compiledBridge": "passed: legacy/current maps, real jump, moving bounds, shared source rearming and lifecycle"
+    },
+    {
+      "command": "XDG_CONFIG_HOME=/tmp/swaybound-flutter-moving-shores bash scripts/flutter-tool.sh analyze --no-pub",
+      "exitCode": 0,
+      "result": "No issues found"
+    },
+    {
+      "command": "XDG_CONFIG_HOME=/tmp/swaybound-flutter-moving-shores bash scripts/flutter-tool.sh test --no-pub",
+      "exitCode": 0,
+      "passed": 1039,
+      "skipped": 1,
+      "skip": "existing Web-only test",
+      "receipt": "01:42 +1039 ~1: All tests passed!"
+    },
+    {
+      "kind": "focused native moving input and legacy regression matrix",
+      "passed": 48,
+      "receipt": "00:05 +48: All tests passed!"
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  ],
+  "browserReports": [
+    {
+      "file": "docs/evidence/2026-10-02-editor-geometry-moving-shores/geometry-browser-results.json",
+      "status": "passed",
+      "scenarios": 8,
+      "completeBrowserMatrix": true,
+      "sourceHashMismatches": [],
+      "runtimeHashMatches": true
+    },
+    {
+      "file": "docs/evidence/2026-10-02-editor-geometry-moving-shores/boundary-browser-results.json",
+      "status": "passed",
+      "scenarios": 18,
+      "completeBrowserMatrix": true,
+      "sourceHashMismatches": [],
+      "runtimeHashMatches": true
+    },
+    {
+      "file": "docs/evidence/2026-10-02-material-icons/inspector-follow-up/browser-results.json",
+      "status": "passed",
+      "scenarios": 2,
+      "completeBrowserMatrix": true,
+      "sourceHashMismatches": [],
+      "runtimeHashMatches": true
+    }
+  ],
+  "sourceSha256": {
+    "packages/contracts/src/catalogue.ts": "fdd1c89fef19a9c732823a5165e0c8fc3038ae3a1c8369ab2061635410516c7a",
+    "packages/contracts/src/level-v2.ts": "fb9b6701c6d58bc271c6749da99d7b1330d96c153654bb05c1abca04de764063",
+    "packages/contracts/schema/component-catalogue.json": "05799afdf3a7829f7c28335320a0c44c0f5429a5f97d922de037604f98231c79",
+    "packages/contracts/schema/level-v2.schema.json": "1113adef11570e4fdfe539b1d40d7d2473e6560e22a29b08e22ee4ba6993c7c7",
+    "apps/api/src/playtests/runtime.ts": "cd29ab7fe48af2b562d850e2fe898d4c6d36bfca1e8435616341af63427d3f1a",
+    "apps/mobile/lib/levels/generated/component_catalogue_data.dart": "75f721016a26d06346107387f7f2ce49ec9217352d246d23f0b5acd72504b9a8",
+    "apps/mobile/lib/levels/level_document_v2.dart": "6b7531107add56e4c748baf9d85f839cc296ae8508f135349efa40b129ce4838",
+    "apps/mobile/lib/gameplay/level_screen.dart": "117cab5473ff4bc1afb1d5363b7dd6befa8fc50e7888a2bf4a620ca26077ffc7",
+    "apps/mobile/lib/gameplay/input/gameplay_sensor_input.dart": "ccef43e59f5197c529e26bcf42cbb79a368a028e4632852e790b1504ed780d91",
+    "apps/mobile/lib/gameplay/input/world_input_frame.dart": "1514564c7cc587169c957cfbb0ba6a5eded021b9733800a1a9e994566e0d61b4",
+    "apps/mobile/lib/gameplay/world/level_simulation.dart": "c50a717eb2d65845d6b037a4984699062afac4243d2356771eead95860fbb064",
+    "apps/mobile/lib/gameplay/world/mechanism_simulation.dart": "afe9753fdf583b602d199c60bf0a16b4989bee2cecb89b7eee32037a852994b8",
+    "apps/mobile/lib/gameplay/flame/level_paper_scene.dart": "9f6fa5658552a71f845a6c88765da2d71d1c1291dd4fdce135fd2ed566234a18",
+    "apps/mobile/lib/gameplay/flame/paper_mechanisms.dart": "515b8be0223d0978afc531f5b192aceb96a07d446ed88be2a03b7ef1eaf58456",
+    "apps/mobile/test/gameplay/moving_shore_native_input_test.dart": "7a79c556feb26919a594ffdea9d7bbe0d390a8424d84417f39ae5eeb5e2b5887",
+    "apps/web/desktop-runtime/engine.dart": "569a540815bb06aba44760d3a0fb772cf449713767faff2551be61c019f8cf56",
+    "apps/web/desktop-runtime/bridge-smoke.mjs": "d280026978fc77ebde1dc995f84a42fdf51b652318ced93032fe451ba8a56b9c",
+    "apps/web/src/editor/Workshop.tsx": "fad35402f0255b31012cb8394dc0f277b6b4759e8d6f7da82f44dd19deb73cdd",
+    "apps/web/src/editor/core/editor-model.ts": "bf2a4095a94f0e31d3bfa50786b291daacfe6e785a51feb0d0ad7c6a502e016f",
+    "apps/web/src/editor/core/entity-geometry.ts": "2485915d1c79bba6a03c708806f1b3a17e9763a5ab446f08f32e195005bff608",
+    "apps/web/src/editor/view/EntityHandles.tsx": "6cc4377968b03c8ca7d14e4f15dd147a2430ed06f8c2d7a4abcf8407c1a0c5d9",
+    "apps/web/src/editor/view/MapCanvas.tsx": "5eb1c41e854829dd0c9923a6f3cc395de1578d18b2a60e4266191bf78883771f",
+    "apps/web/src/editor/view/Inspector.tsx": "0e9dd4eb10dce04222ffc5dfb3fd2ce16b5fff844410b69f3172f35d313375a3",
+    "apps/web/src/editor/view/material-icons.tsx": "4737b701100dc0afc0613b3b9a036edfc0d0fdcc7b79d4b0952c03c483606ce4",
+    "apps/web/src/editor/view/entity-handles.css": "4675564002267daa5402b86f74a1fc0b3085d7791ef11b7189e0722ae02c2f23",
+    "apps/web/src/editor/view/inspector-icons.css": "9846f458830722f3895cde53d9c681a0be284217c4a5285a3dbfbea8815b103a",
+    "apps/web/src/editor/view/browser-draft.ts": "c6af09863bc0568ff7c8da41dbc56d0bd01975ce1fef2fc270d93f215b1447db",
+    "apps/web/src/projects/remote-draft.ts": "e46269ae566796fd3c66c3ad72946ce6adb7fda8278eb96f0287b74ca288cdb4",
+    "apps/web/src/editor/view/paper-renderer.ts": "6700882d6f1510e6d3df394d72b69b84cdc56be5aad50a83558a0f88b640099c",
+    "apps/web/src/desktop-playtest/PlaytestDialog.tsx": "78e76a5b4b1a62be1cbf173a250c7224116ebf16b038fe299886d6bcab1dd806",
+    "apps/web/src/desktop-playtest/SensorControls.tsx": "35afcd16ea477c7759c5170c442f9bdecd7b46a3e0d8f7411b14e1ac71bd2b0c",
+    "apps/web/src/desktop-playtest/sensor-feedback.ts": "2a650076c79661a8a16d729e16077e661fe4ddb9fad020c9b06a9aa15cdcf2a5",
+    "apps/web/src/desktop-playtest/moving-shore.ts": "77fd506d506b18ed7a8d03d4957f87ddbe5733a4d7db78843bb9ed0051b304f6",
+    "apps/web/src/art/flame-vent.ts": "a017b2bfda2ec3891bc54a6e9aac7e17ad0186579c3f5bdd1614422c7adc4a23",
+    "scripts/generate-campaign-levels.mjs": "6d3aca45fe0c0b31f5333ad313841709b8f1dbaa61df4a972bd67b56350d56d4",
+    "scripts/round-door/build-level.mjs": "a35e2ae2a6148c1380bcd9a143fc0f1fc4b647d2b33dde2237d8f35e4cffa6c8"
+  },
+  "runtimeSha256": "35bef39478748a081080d4db9189552044b18945ad9c9a5b5447e0aac9d670ec",
+  "limits": [
+    "Native capture and permission events verified with widget/device fixtures; physical phone sensor accuracy unverified",
+    "Local implementation and browser acceptance; no deployment, PR or database migration"
+  ]
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { canonicalJson, COMPONENTS } from '@journalocracy/contracts'
+import { canonicalJson, COMPONENTS, markedShoreBounds } from '@journalocracy/contracts'
 import { EditorModel } from './editor-model'
 import { RecoveryStore } from './recovery'
 import { blankSheet } from '../view/browser-draft'
@@ -21,7 +21,7 @@ describe('configured placement transactions', () => {
   })
   it.each([
     ['windField', { x: 6, y: 2 }, { width: 4, height: 5 }, { x: 4, y: 5, width: 3, height: 2 }],
-    ['ferryPlatform', { x: 22, y: 6 }, { width: 6, height: 1 }, { x: 22, y: 4, width: 6, height: 2 }],
+    ['ferryPlatform', { x: 22, y: 6 }, { width: 6, height: 1 }, null],
     ['prismBridge', { x: 6, y: 6 }, { width: 10, height: 3 }, { x: 3, y: 7, width: 3, height: 2 }],
   ] as const)('derives %s activation and track from chosen dimensions', (kind, point, size, activation) => {
     const editor = model(), preview = editor.previewPlacement(kind, point, size)
@@ -29,7 +29,10 @@ describe('configured placement transactions', () => {
     const id = editor.place(kind, point, size), placed = editor.getSnapshot().document.entities.find(e => e.id === id)!
     expect({ ...preview.entity, id, binding: placed.binding }).toEqual(placed)
     expect(placed.activation).toEqual(activation)
-    if (kind === 'ferryPlatform') expect(placed.track).toEqual([{ x: 22, y: 6 }, { x: 26, y: 6 }])
+    if (kind === 'ferryPlatform') {
+      expect(placed.track).toEqual([{ x: 22, y: 6 }, { x: 26, y: 6 }])
+      expect(markedShoreBounds(placed)).toEqual({ x: 22, y: 2, width: 6, height: 5 })
+    }
   })
   it('uses the same clamped dimensions for preview and commit', () => {
     const editor = model(), size = { width: 99, height: 0 }, preview = editor.previewPlacement('rockfall', { x: 1, y: 1 }, size)

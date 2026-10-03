@@ -24,10 +24,11 @@ Swaybound already provides a desktop workshop, account-backed Working Drafts,
 browser recovery, browser playtesting, phone playtest snapshots and results,
 and community publication and moderation. Authors need these capabilities to
 be easier to discover and safer to use. Long component lists obscure choices,
-existing tool shortcuts are easy to miss, map shrinking gives insufficient
-context about rejected edits or cropped content, and palette placement lacks
-direct dragging onto the canvas. Public and account pages inherit a desktop
-minimum width. Dialog and persistence feedback need consistent treatment.
+the earlier editor's tool shortcuts were easy to miss, map shrinking gives
+insufficient context about rejected edits or cropped content, and palette
+placement lacks direct dragging onto the canvas. Public and account pages
+inherit a desktop minimum width. Dialog and persistence feedback need consistent
+treatment.
 
 The account system already uses Better Auth and enforces email verification,
 but messages are delivered to a local development inbox. Users must understand
@@ -42,9 +43,9 @@ has not been manually demonstrated in this review.
 
 ## Solution
 
-Improve the existing workshop with category tabs, visible shortcuts, a resize
-preview, and component drag placement. Preserve the existing model, recovery,
-validation, undo history, and shared game runtime. Make public and account
+Improve the existing workshop with category tabs, keyboard-accessible tool
+selection, a resize preview, and component drag placement. Preserve the existing
+model, recovery, validation, undo history, and shared game runtime. Make public and account
 pages usable on phones while keeping full map authoring desktop-first.
 
 Provide clear account, verification, role, save, playtest, and publication
@@ -66,7 +67,7 @@ The following distinction controls implementation and acceptance:
 | Area | Source-inspected baseline | Change required by this spec |
 | --- | --- | --- |
 | Palette | Component categories are stacked below search; paint-layer buttons already exist. | Category tabs and search across visible authoring choices, separate from paint layers. |
-| Shortcuts | V/B/L/R/F/E/H, help text, and tooltips already exist. | Keys visible on buttons, clear active tool, and preserved focus/input isolation. |
+| Tool selection | The earlier editor offered letter-key tool switching. | Labelled keyboard-accessible buttons with a clear active tool; no letter-key tool switching. Preserve clipboard/history shortcuts and focus/input isolation. |
 | Resize | Top-left anchored crop; invalid object geometry rejects the transaction; feedback is a global notice. | Preview, identifiable blockers, loss counts, explicit confirmation, and atomic Apply. |
 | Placement | Click-to-place and canvas component/group movement already exist. | Palette-to-canvas drag using the same placement rules. |
 | Layout/dialogs | A global 760px minimum width affects public/account pages; reload confirmation lacks the shared focus behavior. | Responsive public/account flows and consistent dialog behavior. |
@@ -83,7 +84,7 @@ current browser or database acceptance.
 3. As an author, I want search results to identify their categories, so that I can learn the palette organization.
 4. As an author, I want switching categories to retain my chosen material and tool, so that browsing does not interrupt editing.
 5. As a keyboard user, I want to navigate category tabs and identify the active tab, so that the palette is usable without a mouse.
-6. As an author, I want shortcuts visible on tool buttons, so that I can discover faster editing actions.
+6. As a keyboard user, I want labelled tool buttons with a clear active state, so that I can choose editing actions without letter-key tool switching.
 7. As an author, I want the current tool and its gesture explained, so that I can predict what a canvas action will do.
 8. As an author entering text, I want typing to leave the editing tool unchanged, so that naming a level does not trigger commands.
 9. As an author, I want a proposed map boundary before resizing, so that I can see the affected area.
@@ -141,7 +142,7 @@ current browser or database acceptance.
 - The labels A–H below identify requirements, not implementation tickets.
   A–G are core improvements and associated invariants; H is optional.
 
-### A. Palette and shortcut discoverability — core
+### A. Palette and keyboard-accessible tool selection — core
 
 - Present categories for building blocks/decorations, journey essentials,
   hazards, moving mechanisms, sensor stations, and device experiments. Preserve
@@ -161,14 +162,15 @@ current browser or database acceptance.
   reaches the displayed panel controls. Category navigation must not also nudge
   selected map objects. Remember category choice for the mounted workshop;
   no new persisted preference is required.
-- Display existing keys with the tools: V select/move, B brush, L line,
-  R filled rectangle, F connected fill, E erase, H pan. Keep existing copy,
-  paste, undo, redo, and arrow-key movement semantics.
-- Tool keys must not run while entering text, interacting with a modal, or
-  playing in the desktop runtime. Provide a compact shortcut reference and
-  persistent active-tool guidance. Ignore composition input and do not hijack
-  unrelated browser shortcuts or focused palette controls. Custom shortcut
-  remapping is excluded.
+- Provide labelled Select, Brush, Line, Rectangle, Fill, Erase and Pan buttons
+  with clear active state and normal toolbar keyboard access. Select tools
+  through their buttons; letter keys do not switch tools.
+- Keep Ctrl/Command + C and Ctrl/Command + V for clipboard commands,
+  Ctrl/Command + Z for undo, Ctrl/Command + Shift + Z and Ctrl + Y for redo,
+  and arrow-key movement semantics. Keep these commands isolated from text
+  entry, composition input, modal interactions, focused palette controls,
+  unrelated browser shortcuts and desktop playtest. Custom shortcut remapping
+  is excluded.
 
 ### B. Safe map resizing — core
 
@@ -368,7 +370,7 @@ establish by merely hiding buttons.
 
 | Requirements | User stories | Acceptance scenarios |
 | --- | --- | --- |
-| A: palette and shortcuts | 1–8 | W01, W02 |
+| A: palette and keyboard-accessible tool selection | 1–8 | W01, W02 |
 | B: safe resizing | 9–14, 37 | W03–W05 |
 | C: component dragging | 15–18, 37–38 | W06 |
 | D: responsive pages/dialogs | 19–23, 39 | W07, W08 |
@@ -382,7 +384,7 @@ establish by merely hiding buttons.
 | ID | Scenario and expected result |
 | --- | --- |
 | W01 | Change category; search component and material names across categories, including empty results; clear search; navigate and activate tabs by keyboard. Selected map objects never move as a side effect, category/tool remain clear, and document/history stay unchanged until an actual edit. |
-| W02 | Exercise V/B/L/R/F/E/H and visible active-tool feedback. Text/composition input, focused palette navigation, modal interaction, unrelated browser shortcuts, and desktop gameplay do not trigger workshop commands. |
+| W02 | Select every tool by clicking and by keyboard access to the toolbar; verify the focused and active states. V/B/L/R/F/E/H do not switch tools. Verify Ctrl/Command + C/V/Z, Ctrl/Command + Shift + Z and Ctrl + Y retain copy, paste, undo and redo behavior. Text/composition input, focused palette navigation, modal interaction, unrelated browser shortcuts, and desktop gameplay do not trigger workshop commands. |
 | W03 | Preview a shrink crossing a component, full track footprint, and travelling activation area; each blocker can be located, Apply is blocked, and document/history/dirty state remain unchanged. Suggested minimum dimensions must pass structural bounds validation. |
 | W04 | Preview a valid shrink removing known nonempty cells from all layers; per-layer counts match the fixture. Cancel preserves everything; confirmed Apply is one edit; one undo and redo restore the exact respective documents. |
 | W05 | Expand a map, use contract minimum/maximum dimensions, reject invalid dimensions, Apply an unchanged size, double-activate Apply, and edit after confirmation. Invalid/no-op actions add no history; stale confirmation cannot commit; a changed valid resize commits once. |
@@ -609,6 +611,20 @@ regressions retain save-during-edit, conflicts, recovery failures, guarded
 navigation, version identity and undo/redo coverage. Run Web lint, typecheck,
 test and build before delivery. Actual outcomes, screenshots and coverage
 limits are in [the follow-up evidence](evidence/2026-10-02-web-ui-polish/README.md).
+
+### Local integration with material design — 2 October 2026
+
+The owner requested integration after the separate UI worktree displayed its
+older material palette. The team checkout now combines UI commit `c421de1`
+and its final four local edits with the material SVGs, Paper Theatre artwork
+and attachment behavior on current main `0b97535`. The shared-base merges in
+Workshop and Learn preserve both sets of changes. Full project checks and the
+Chromium/WebKit UI, icon, light-runtime and existing browser regressions pass.
+Ports 5173 and 5198 now serve this same team source; 5198 retains fictional
+transport data. The original UI worktree is preserved, and the integrated work
+remains local on `fix/material-ui-integration`. Source hashes, preservation
+checks, screenshots and acceptance boundaries are in
+[the integration evidence](evidence/2026-10-02-ui-material-integration/README.md).
 
 ## Wanderfold Web identity — 3 October 2026
 

@@ -177,14 +177,14 @@ function elevator(ctx: CanvasRenderingContext2D, e: LevelEntity, v: MechanismSta
 }
 
 /** Same single-reflection geometry as mobile PaperPrismBeam. */
-export function paperPrismBeam(e: LevelEntity, v: MechanismState, visibleBounds?: Bounds) {
+export function paperPrismBeam(e: LevelEntity, v: MechanismState, visibleBounds?: Bounds, bankMounted = false) {
   const target = param(e, 'target'), input = v.inputValue
   const fullCircle = e.definitionVersion >= 2, difference = (input ?? target - 450) - target
   const delta = fullCircle ? ((difference + 1000) % 2000 + 2000) % 2000 - 1000 : difference
   const aimed = v.locked || v.active || (input != null && Math.abs(delta) <= param(e, 'tolerance'))
   const angle = aimed ? 0 : fullCircle ? delta * Math.PI / 1000 : clamp(delta * Math.PI / 1000, -Math.PI * .38, Math.PI * .38)
-  const mirror: Point = [v.x + 28, v.y + 34], receiver: Point = [v.x + e.width * 32 - 13, v.y + 34]
-  const clip = { x: v.x + 5, y: v.y + 1, width: e.width * 32 - 12, height: (e.height - 1) * 32 - 4 }
+  const mirror: Point = [v.x + (bankMounted ? -22 : 28), v.y + 34], receiver: Point = [v.x + e.width * 32 + (bankMounted ? 22 : -13), v.y + 34]
+  const clip = { x: v.x + (bankMounted ? -40 : 5), y: v.y + 1, width: e.width * 32 + (bankMounted ? 80 : -12), height: (e.height - 1) * 32 - 4 }
   const end = aimed ? receiver : prismRayExit(mirror, [Math.cos(angle), Math.sin(angle)], fullCircle && visibleBounds ? visibleBounds : clip)
   return { aimed, mirror, receiver, source: [mirror[0], v.y + 12] as Point, end, rotation: Math.PI / 4 + angle / 2 }
 }
@@ -207,25 +207,34 @@ function prismRayExit(origin: Point, direction: Point, bounds: Bounds): Point {
   return [origin[0] + direction[0] * far, origin[1] + direction[1] * far]
 }
 
-function prism(ctx: CanvasRenderingContext2D, e: LevelEntity, v: MechanismState, visibleBounds?: Bounds) {
-  const beam = paperPrismBeam(e, v, visibleBounds), [mx, my] = beam.mirror, [rx, ry] = beam.receiver
+export function paintPaperPrism(ctx: CanvasRenderingContext2D, e: LevelEntity, v: MechanismState, visibleBounds?: Bounds, appearance: { bankMounted?: boolean; authoring?: boolean; outline?: string } = {}) {
+  // Authoring uses a dashed alignment guide, never an activated runtime beam.
+  const beam = paperPrismBeam(e, appearance.authoring ? { ...v, inputValue: param(e, 'target') } : v, visibleBounds, appearance.bankMounted), [mx, my] = beam.mirror, [rx, ry] = beam.receiver
   const width = e.width * 32, deckY = v.y + (e.height - 1) * 32
+  if (appearance.bankMounted) for (const x of [mx, rx]) {
+    path(ctx, [[x - 3, my + 12], [x - 3, deckY - 5], [x + 3, deckY - 5], [x + 3, my + 12]], appearance.outline ?? P.ink, 1.2, P.moss)
+    path(ctx, [[x - 14, deckY], [x - 10, deckY - 6], [x + 10, deckY - 6], [x + 14, deckY]], appearance.outline ?? P.ink, 1.2, P.paper)
+  }
   path(ctx, [[mx - 9, v.y + 2], [mx + 9, v.y + 2], [mx + 6, v.y + 12], [mx - 6, v.y + 12]], P.ink, 1.5, P.paper)
   path(ctx, [[mx - 4, v.y + 12], [mx + 4, v.y + 12]], P.light, 3)
   circle(ctx, mx, my, 13, P.mist, P.ink)
   for (const [from, to] of [[beam.source, beam.mirror], [beam.mirror, beam.end]]) {
-    path(ctx, [from, to], `${P.light}2e`, 7); path(ctx, [from, to], P.light, 2.5); path(ctx, [from, to], P.paper, .8)
+    if (appearance.authoring) { ctx.setLineDash([4, 5]); path(ctx, [from, to], `${P.moss}99`, 1.3); ctx.setLineDash([]) }
+    else { path(ctx, [from, to], `${P.light}2e`, 7); path(ctx, [from, to], P.light, 2.5); path(ctx, [from, to], P.paper, .8) }
   }
-  path(ctx, [[rx, ry + 10], [rx, deckY + 6], [v.x + width - 2, deckY + 6]], beam.aimed ? P.light : P.moss, 2)
+  path(ctx, [[rx, ry + 10], [rx, deckY + (appearance.bankMounted ? -3 : 6)], [v.x + width - 2, deckY + (appearance.bankMounted ? -3 : 6)]], beam.aimed && !appearance.authoring ? P.light : P.moss, 2)
   ctx.save(); ctx.translate(mx, my); ctx.rotate(beam.rotation)
   rect(ctx, -12, -3, 24, 6, P.ink)
   path(ctx, [[-10, -2], [10, -2]], P.paper, 2.5); path(ctx, [[-7, 2], [7, 2]], P.moss, 1); ctx.restore()
   circle(ctx, mx, my, 2, P.light)
   rect(ctx, rx - 8.5, ry - 12, 17, 24, P.ink)
-  rect(ctx, rx - 9, ry - 6, 5, 12, beam.aimed ? P.light : P.paper)
+  rect(ctx, rx - 9, ry - 6, 5, 12, beam.aimed && !appearance.authoring ? P.light : P.paper)
   circle(ctx, rx + 1, ry, 4, v.active ? P.light : P.moss)
   arc(ctx, rx + 1, ry, 8, -Math.PI / 2, clamp(v.progress) * Math.PI * 2, P.light, 2)
-  if (v.active) {
+  if (appearance.authoring) {
+    ctx.setLineDash([5, 4]); rect(ctx, v.x, deckY, width, 12, `${P.paper}44`, appearance.outline ?? P.moss); ctx.setLineDash([])
+    for (let x = v.x + 16; x < v.x + width; x += 32) path(ctx, [[x - 5, deckY + 4], [x, deckY + 9], [x + 5, deckY + 4]], `${P.moss}88`, 1)
+  } else if (v.active) {
     drawPaperPlatform(ctx, v.x, deckY, width)
     for (const x of [v.x + 5, v.x + width - 5]) rect(ctx, x - 3, deckY + 2, 6, 8, P.light)
   } else for (let i = 0; i < e.width; i++) {
@@ -239,7 +248,7 @@ function prism(ctx: CanvasRenderingContext2D, e: LevelEntity, v: MechanismState,
 
 /** Returns false for unchanged legacy instruments handled by renderer.ts. */
 export function paintPaperPrefab(ctx: CanvasRenderingContext2D, e: LevelEntity, v: MechanismState, visibleBounds?: Bounds): boolean {
-  const painter = e.kind === 'compassBridge' ? compass : e.kind === 'foldingBridge' ? folding : e.kind === 'ferryPlatform' ? ferry : e.kind === 'tiltElevator' ? elevator : e.kind === 'prismBridge' ? prism : null
+  const painter = e.kind === 'compassBridge' ? compass : e.kind === 'foldingBridge' ? folding : e.kind === 'ferryPlatform' ? ferry : e.kind === 'tiltElevator' ? elevator : e.kind === 'prismBridge' ? paintPaperPrism : null
   if (!painter) return false
   ctx.save(); painter(ctx, e, v, visibleBounds); ctx.restore()
   return true

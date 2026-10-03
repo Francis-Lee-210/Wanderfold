@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { createLevelV2, createEmptyLevelV1, COMPONENTS, componentDefaults, LEVEL_THEMES, type ComponentKind, type LevelDocumentV2 } from '@journalocracy/contracts'
+import { createLevelV2, createEmptyLevelV1, COMPONENTS, CHANNELS, componentDefaults, LEVEL_THEMES, type ComponentKind, type LevelDocumentV2 } from '@journalocracy/contracts'
 import { credentialHash, newPlaytestPin, newPlaytestToken, pinLookup } from '../src/playtests/credentials.js'
 import { snapshotDocument } from '../src/playtests/documents.js'
 import { LOCAL_PLAYTEST_RUNTIME } from '../src/playtests/runtime.js'
@@ -33,4 +33,17 @@ it('issues opaque credentials and uses a separate keyed lookup for low-entropy P
   expect(credentialHash(token)).toMatch(/^[a-f0-9]{64}$/)
   expect(pinLookup('000123', 'first secret')).not.toBe(pinLookup('000123', 'second secret'))
   expect(pinLookup('000123', 'first secret')).not.toBe(credentialHash('000123'))
+})
+
+it('supports both rail and pressure versions without expanding vehicle publication support', () => {
+  for (const kind of ['railPlatform', 'pressureLift', 'ferryPlatform', 'tiltElevator'] as const) {
+    const level = createLevelV2('Moving platform')
+    const definition = COMPONENTS[kind], source = definition.sources[0]!
+    const document = {...level, channels: [{id: 'control', source, fallback: CHANNELS[source].fallback}],
+      entities: [...level.entities, {id: 'platform', kind, definitionVersion: 2, x: 10, y: 10,
+        width: 3, height: 1, rotation: 0, binding: 'control', activation: null,
+        parameters: componentDefaults(kind), track: [{x: 10, y: 10}, {x: definition.track === 'horizontal' ? 16 : 10, y: definition.track === 'vertical' ? 4 : 10}]}]}
+    if (kind === 'railPlatform' || kind === 'pressureLift') expect(snapshotDocument(document, LOCAL_PLAYTEST_RUNTIME).schemaVersion).toBe(2)
+    else expect(() => snapshotDocument(document, LOCAL_PLAYTEST_RUNTIME)).toThrow('does not support')
+  }
 })

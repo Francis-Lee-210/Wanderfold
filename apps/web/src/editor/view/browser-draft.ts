@@ -22,6 +22,7 @@ export class BrowserDraft {
   readonly model: EditorModel
   readonly recovered: RecoveryRecord | null
   readonly storagePrefix: string
+  readonly upgradedMovingMechanisms: boolean
   private readonly store: RecoveryStore | null
   private readonly lock: LocalLock | null
   private generation: number | null = null
@@ -46,7 +47,15 @@ export class BrowserDraft {
       else if (recovered.damagedSlots) state = { kind: 'error', text: 'Local recovery copies are damaged. A fresh sheet is open; import an exported copy if available.' }
     } catch (error) { state = { kind: 'error', text: error instanceof Error ? error.message : 'Local recovery is unavailable.' } }
     this.recovered = recoveredRecord
-    this.model = new EditorModel(document); this.document = this.model.getSnapshot().document; this.state = state
+    this.model = new EditorModel(document)
+    const opened = this.model.getSnapshot().document
+    this.model.upgradeMovingMechanisms()
+    this.document = this.model.getSnapshot().document
+    this.upgradedMovingMechanisms = this.document !== opened
+    // Upgrade only the editable lifetime. Recovery retains its original base
+    // revision and the remote save tracker still compares with the server copy.
+    if (this.upgradedMovingMechanisms && state.kind !== 'error') state = { kind: 'pending', text: 'Moving mechanisms updated. Preparing local recovery…' }
+    this.state = state
   }
   getSnapshot = () => this.state
   subscribe = (listener: () => void) => { this.listeners.add(listener); return () => this.listeners.delete(listener) }

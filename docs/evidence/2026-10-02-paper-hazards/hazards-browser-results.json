@@ -1,0 +1,1176 @@
+{
+  "suite": "paper-hazards-browser-check",
+  "startedAt": "2026-10-01T13:44:23.409Z",
+  "status": "passed",
+  "boundary": {
+    "transport": "Fictional verified owner; intercepted requests and in-memory revision records. No real account, database, external API, email, publication, or physical sensor.",
+    "hooks": "Canvas transforms/drawImage and compiled Dart bridge calls are observed without changing arguments, outputs, state, clock or physics.",
+    "runtime": "Production compiled Dart plus real browser keyboard; no fabricated runtime state.",
+    "screenshots": "Only fictional fixture maps/account details."
+  },
+  "runtimeSha256": "0ac0641435e29f4af885ec7453c7f11566a09f508f288268f47e036162c921d7",
+  "uiLabels": {
+    "save": "Save draft",
+    "duplicate": "Duplicate level"
+  },
+  "sourceSha256": {
+    "apps/web/scripts/paper-hazards-browser-check.mjs": "3205e68104a92a515c2eebabb00a8e3f3c40c7f4502af4e7baef405f8d89523c",
+    "apps/web/src/art/paper-hazards.ts": "97fbbacc077da5e4ece655e6450ee6542f8da8e938bde043ec27071df57eec63",
+    "apps/web/src/art/paper-atlas.ts": "3dc208980fb63d58ec2e0d360725a171395e56569278f54f781697c804b2f99f",
+    "apps/web/src/editor/view/paper-renderer.ts": "162fb20fc33e4e3d4fa2b46f285b4d401a09a7ad07b8eab046f47c371db73e25",
+    "apps/web/src/desktop-playtest/renderer.ts": "008640317e0777cee5be43290125d053f851da88dbe5f82271b4c375ec8de8dc",
+    "apps/web/src/desktop-playtest/alpine-fallback.ts": "47ca678feb9e15d883d353bd7cfd8d23cbbab9e566808862f888c7cc765a6700"
+  },
+  "results": [
+    {
+      "browser": "chromium",
+      "scenario": "paper-theatre-v1-regions",
+      "status": "passed",
+      "timingsMs": {
+        "open": 996.5
+      },
+      "runtime": {
+        "mode": "regions",
+        "snapshots": {
+          "warning": {
+            "tick": 3,
+            "elapsedSeconds": 0.025,
+            "phase": "playing",
+            "paused": false,
+            "deaths": 0,
+            "player": {
+              "x": 592,
+              "y": 402,
+              "velocityX": 0,
+              "velocityY": 0,
+              "grounded": true
+            },
+            "cavern": {
+              "sliding": false,
+              "facing": 1,
+              "lampSeconds": 0,
+              "lampRadius": 160,
+              "cracks": {
+                "paper-crumble": 0
+              },
+              "swarms": []
+            },
+            "alpine": {
+              "climbing": false,
+              "resisting": false,
+              "ropeTaut": false,
+              "hammerSeconds": 0,
+              "confirmed": [],
+              "storm": null,
+              "anchor": null,
+              "hazards": [
+                {
+                  "id": "paper-rockfall",
+                  "phase": "warning",
+                  "front": null
+                },
+                {
+                  "id": "paper-avalanche",
+                  "phase": "warning",
+                  "front": null
+                }
+              ]
+            }
+          },
+          "rockfall": {
+            "tick": 323,
+            "elapsedSeconds": 2.6916666666666664,
+            "phase": "playing",
+            "paused": false,
+            "deaths": 0,
+            "player": {
+              "x": 592,
+              "y": 402,
+              "velocityX": 0,
+              "velocityY": 0,
+              "grounded": true
+            },
+            "cavern": {
+              "sliding": false,
+              "facing": 1,
+              "lampSeconds": 0,
+              "lampRadius": 160,
+              "cracks": {
+                "paper-crumble": 0
+              },
+              "swarms": []
+            },
+            "alpine": {
+              "climbing": false,
+              "resisting": false,
+              "ropeTaut": false,
+              "hammerSeconds": 0,
+              "confirmed": [],
+              "storm": null,
+              "anchor": null,
+              "hazards": [
+                {
+                  "id": "paper-rockfall",
+                  "phase": "falling",
+                  "front": {
+                    "left": 642,
+                    "top": 215.99999999999994,
+                    "right": 670,
+                    "bottom": 243.99999999999994
+                  }
+                },
+                {
+                  "id": "paper-avalanche",
+                  "phase": "falling",
+                  "front": {
+                    "left": 748,
+                    "top": 14.399999999999977,
+                    "right": 820,
+                    "bottom": 86.39999999999998
+                  }
+                }
+              ]
+            }
+          },
+          "avalanche": {
+            "tick": 457,
+            "elapsedSeconds": 3.808333333333333,
+            "phase": "playing",
+            "paused": true,
+            "deaths": 0,
+            "player": {
+              "x": 592,
+              "y": 402,
+              "velocityX": 0,
+              "velocityY": 0,
+              "grounded": true
+            },
+            "cavern": {
+              "sliding": false,
+              "facing": 1,
+              "lampSeconds": 0,
+              "lampRadius": 160,
+              "cracks": {
+                "paper-crumble": 0
+              },
+              "swarms": []
+            },
+            "alpine": {
+              "climbing": false,
+              "resisting": false,
+              "ropeTaut": false,
+              "hammerSeconds": 0,
+              "confirmed": [],
+              "storm": null,
+              "anchor": null,
+              "hazards": [
+                {
+                  "id": "paper-rockfall",
+                  "phase": "clear",
+                  "front": null
+                },
+                {
+                  "id": "paper-avalanche",
+                  "phase": "falling",
+                  "front": {
+                    "left": 748,
+                    "top": 228.79999999999995,
+                    "right": 820,
+                    "bottom": 300.79999999999995
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "tick": 457
+      },
+      "checked": [
+        "All six default-size hazard fixtures accepted by playable contracts",
+        "Cold Paper/Pixel editor and production desktop renderer",
+        "Six placement ghosts preserve exact JSON",
+        "Full-height fall region remains a region",
+        "Real warning / 28px rock / 72px snow fronts"
+      ],
+      "servedRuntimeHashes": [
+        "0ac0641435e29f4af885ec7453c7f11566a09f508f288268f47e036162c921d7"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "scenario": "paper-theatre-v1-crumble",
+      "status": "passed",
+      "timingsMs": {
+        "open": 633.3
+      },
+      "runtime": {
+        "mode": "crumble",
+        "snapshots": {
+          "supported": {
+            "tick": 6,
+            "elapsedSeconds": 0.05,
+            "phase": "playing",
+            "paused": false,
+            "deaths": 0,
+            "player": {
+              "x": 240,
+              "y": 370,
+              "velocityX": 0,
+              "velocityY": 0,
+              "grounded": true
+            },
+            "cavern": {
+              "sliding": false,
+              "facing": 1,
+              "lampSeconds": 0,
+              "lampRadius": 160,
+              "cracks": {
+                "paper-crumble": 0.034722222222222224
+              },
+              "swarms": []
+            },
+            "alpine": {
+              "climbing": false,
+              "resisting": false,
+              "ropeTaut": false,
+              "hammerSeconds": 0,
+              "confirmed": [],
+              "storm": null,
+              "anchor": null,
+              "hazards": [
+                {
+                  "id": "paper-rockfall",
+                  "phase": "dormant",
+                  "front": null
+                },
+                {
+                  "id": "paper-avalanche",
+                  "phase": "dormant",
+                  "front": null
+                }
+              ]
+            }
+          },
+          "collapsed": {
+            "tick": 161,
+            "elapsedSeconds": 1.3416666666666666,
+            "phase": "playing",
+            "paused": true,
+            "deaths": 0,
+            "player": {
+              "x": 240,
+              "y": 384.50666666666666,
+              "velocityX": 0,
+              "velocityY": 204.80000000000004,
+              "grounded": false
+            },
+            "cavern": {
+              "sliding": false,
+              "facing": 1,
+              "lampSeconds": 0,
+              "lampRadius": 160,
+              "cracks": {
+                "paper-crumble": 1
+              },
+              "swarms": []
+            },
+            "alpine": {
+              "climbing": false,
+              "resisting": false,
+              "ropeTaut": false,
+              "hammerSeconds": 0,
+              "confirmed": [],
+              "storm": null,
+              "anchor": null,
+              "hazards": [
+                {
+                  "id": "paper-rockfall",
+                  "phase": "dormant",
+                  "front": null
+                },
+                {
+                  "id": "paper-avalanche",
+                  "phase": "dormant",
+                  "front": null
+                }
+              ]
+            }
+          }
+        },
+        "tick": 161
+      },
+      "checked": [
+        "All six default-size hazard fixtures accepted by playable contracts",
+        "Cold Paper/Pixel editor and production desktop renderer",
+        "Real eight-pixel landing support cracks and disappears"
+      ],
+      "servedRuntimeHashes": [
+        "0ac0641435e29f4af885ec7453c7f11566a09f508f288268f47e036162c921d7"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "scenario": "pixel-ruins-v1-regions",
+      "status": "passed",
+      "timingsMs": {
+        "open": 681.1
+      },
+      "runtime": {
+        "mode": "regions",
+        "snapshots": {
+          "warning": {
+            "tick": 3,
+            "elapsedSeconds": 0.025,
+            "phase": "playing",
+            "paused": false,
+            "deaths": 0,
+            "player": {
+              "x": 592,
+              "y": 402,
+              "velocityX": 0,
+              "velocityY": 0,
+              "grounded": true
+            },
+            "cavern": {
+              "sliding": false,
+              "facing": 1,
+              "lampSeconds": 0,
+              "lampRadius": 160,
+              "cracks": {
+                "paper-crumble": 0
+              },
+              "swarms": []
+            },
+            "alpine": {
+              "climbing": false,
+              "resisting": false,
+              "ropeTaut": false,
+              "hammerSeconds": 0,
+              "confirmed": [],
+              "storm": null,
+              "anchor": null,
+              "hazards": [
+                {
+                  "id": "paper-rockfall",
+                  "phase": "warning",
+                  "front": null
+                },
+                {
+                  "id": "paper-avalanche",
+                  "phase": "warning",
+                  "front": null
+                }
+              ]
+            }
+          },
+          "rockfall": {
+            "tick": 323,
+            "elapsedSeconds": 2.6916666666666664,
+            "phase": "playing",
+            "paused": false,
+            "deaths": 0,
+            "player": {
+              "x": 592,
+              "y": 402,
+              "velocityX": 0,
+              "velocityY": 0,
+              "grounded": true
+            },
+            "cavern": {
+              "sliding": false,
+              "facing": 1,
+              "lampSeconds": 0,
+              "lampRadius": 160,
+              "cracks": {
+                "paper-crumble": 0
+              },
+              "swarms": []
+            },
+            "alpine": {
+              "climbing": false,
+              "resisting": false,
+              "ropeTaut": false,
+              "hammerSeconds": 0,
+              "confirmed": [],
+              "storm": null,
+              "anchor": null,
+              "hazards": [
+                {
+                  "id": "paper-rockfall",
+                  "phase": "falling",
+                  "front": {
+                    "left": 642,
+                    "top": 215.99999999999994,
+                    "right": 670,
+                    "bottom": 243.99999999999994
+                  }
+                },
+                {
+                  "id": "paper-avalanche",
+                  "phase": "falling",
+                  "front": {
+                    "left": 748,
+                    "top": 14.399999999999977,
+                    "right": 820,
+                    "bottom": 86.39999999999998
+                  }
+                }
+              ]
+            }
+          },
+          "avalanche": {
+            "tick": 457,
+            "elapsedSeconds": 3.808333333333333,
+            "phase": "playing",
+            "paused": true,
+            "deaths": 0,
+            "player": {
+              "x": 592,
+              "y": 402,
+              "velocityX": 0,
+              "velocityY": 0,
+              "grounded": true
+            },
+            "cavern": {
+              "sliding": false,
+              "facing": 1,
+              "lampSeconds": 0,
+              "lampRadius": 160,
+              "cracks": {
+                "paper-crumble": 0
+              },
+              "swarms": []
+            },
+            "alpine": {
+              "climbing": false,
+              "resisting": false,
+              "ropeTaut": false,
+              "hammerSeconds": 0,
+              "confirmed": [],
+              "storm": null,
+              "anchor": null,
+              "hazards": [
+                {
+                  "id": "paper-rockfall",
+                  "phase": "clear",
+                  "front": null
+                },
+                {
+                  "id": "paper-avalanche",
+                  "phase": "falling",
+                  "front": {
+                    "left": 748,
+                    "top": 228.79999999999995,
+                    "right": 820,
+                    "bottom": 300.79999999999995
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "tick": 457
+      },
+      "checked": [
+        "All six default-size hazard fixtures accepted by playable contracts",
+        "Cold Paper/Pixel editor and production desktop renderer",
+        "Six placement ghosts preserve exact JSON",
+        "Full-height fall region remains a region",
+        "Real warning / 28px rock / 72px snow fronts"
+      ],
+      "servedRuntimeHashes": [
+        "0ac0641435e29f4af885ec7453c7f11566a09f508f288268f47e036162c921d7"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "scenario": "pixel-ruins-v1-crumble",
+      "status": "passed",
+      "timingsMs": {
+        "open": 633.4
+      },
+      "runtime": {
+        "mode": "crumble",
+        "snapshots": {
+          "supported": {
+            "tick": 3,
+            "elapsedSeconds": 0.025,
+            "phase": "playing",
+            "paused": false,
+            "deaths": 0,
+            "player": {
+              "x": 240,
+              "y": 370,
+              "velocityX": 0,
+              "velocityY": 0,
+              "grounded": true
+            },
+            "cavern": {
+              "sliding": false,
+              "facing": 1,
+              "lampSeconds": 0,
+              "lampRadius": 160,
+              "cracks": {
+                "paper-crumble": 0.01388888888888889
+              },
+              "swarms": []
+            },
+            "alpine": {
+              "climbing": false,
+              "resisting": false,
+              "ropeTaut": false,
+              "hammerSeconds": 0,
+              "confirmed": [],
+              "storm": null,
+              "anchor": null,
+              "hazards": [
+                {
+                  "id": "paper-rockfall",
+                  "phase": "dormant",
+                  "front": null
+                },
+                {
+                  "id": "paper-avalanche",
+                  "phase": "dormant",
+                  "front": null
+                }
+              ]
+            }
+          },
+          "collapsed": {
+            "tick": 161,
+            "elapsedSeconds": 1.3416666666666666,
+            "phase": "playing",
+            "paused": true,
+            "deaths": 0,
+            "player": {
+              "x": 240,
+              "y": 384.50666666666666,
+              "velocityX": 0,
+              "velocityY": 204.80000000000004,
+              "grounded": false
+            },
+            "cavern": {
+              "sliding": false,
+              "facing": 1,
+              "lampSeconds": 0,
+              "lampRadius": 160,
+              "cracks": {
+                "paper-crumble": 1
+              },
+              "swarms": []
+            },
+            "alpine": {
+              "climbing": false,
+              "resisting": false,
+              "ropeTaut": false,
+              "hammerSeconds": 0,
+              "confirmed": [],
+              "storm": null,
+              "anchor": null,
+              "hazards": [
+                {
+                  "id": "paper-rockfall",
+                  "phase": "dormant",
+                  "front": null
+                },
+                {
+                  "id": "paper-avalanche",
+                  "phase": "dormant",
+                  "front": null
+                }
+              ]
+            }
+          }
+        },
+        "tick": 161
+      },
+      "checked": [
+        "All six default-size hazard fixtures accepted by playable contracts",
+        "Cold Paper/Pixel editor and production desktop renderer",
+        "Real eight-pixel landing support cracks and disappears"
+      ],
+      "servedRuntimeHashes": [
+        "0ac0641435e29f4af885ec7453c7f11566a09f508f288268f47e036162c921d7"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "scenario": "paper-theatre-v1-regions",
+      "status": "passed",
+      "timingsMs": {
+        "open": 1850.9
+      },
+      "runtime": {
+        "mode": "regions",
+        "snapshots": {
+          "warning": {
+            "tick": 5,
+            "elapsedSeconds": 0.041666666666666664,
+            "phase": "playing",
+            "paused": false,
+            "deaths": 0,
+            "player": {
+              "x": 592,
+              "y": 402,
+              "velocityX": 0,
+              "velocityY": 0,
+              "grounded": true
+            },
+            "cavern": {
+              "sliding": false,
+              "facing": 1,
+              "lampSeconds": 0,
+              "lampRadius": 160,
+              "cracks": {
+                "paper-crumble": 0
+              },
+              "swarms": []
+            },
+            "alpine": {
+              "climbing": false,
+              "resisting": false,
+              "ropeTaut": false,
+              "hammerSeconds": 0,
+              "confirmed": [],
+              "storm": null,
+              "anchor": null,
+              "hazards": [
+                {
+                  "id": "paper-rockfall",
+                  "phase": "warning",
+                  "front": null
+                },
+                {
+                  "id": "paper-avalanche",
+                  "phase": "warning",
+                  "front": null
+                }
+              ]
+            }
+          },
+          "rockfall": {
+            "tick": 323,
+            "elapsedSeconds": 2.6916666666666664,
+            "phase": "playing",
+            "paused": false,
+            "deaths": 0,
+            "player": {
+              "x": 592,
+              "y": 402,
+              "velocityX": 0,
+              "velocityY": 0,
+              "grounded": true
+            },
+            "cavern": {
+              "sliding": false,
+              "facing": 1,
+              "lampSeconds": 0,
+              "lampRadius": 160,
+              "cracks": {
+                "paper-crumble": 0
+              },
+              "swarms": []
+            },
+            "alpine": {
+              "climbing": false,
+              "resisting": false,
+              "ropeTaut": false,
+              "hammerSeconds": 0,
+              "confirmed": [],
+              "storm": null,
+              "anchor": null,
+              "hazards": [
+                {
+                  "id": "paper-rockfall",
+                  "phase": "falling",
+                  "front": {
+                    "left": 642,
+                    "top": 215.99999999999994,
+                    "right": 670,
+                    "bottom": 243.99999999999994
+                  }
+                },
+                {
+                  "id": "paper-avalanche",
+                  "phase": "falling",
+                  "front": {
+                    "left": 748,
+                    "top": 14.399999999999977,
+                    "right": 820,
+                    "bottom": 86.39999999999998
+                  }
+                }
+              ]
+            }
+          },
+          "avalanche": {
+            "tick": 457,
+            "elapsedSeconds": 3.808333333333333,
+            "phase": "playing",
+            "paused": true,
+            "deaths": 0,
+            "player": {
+              "x": 592,
+              "y": 402,
+              "velocityX": 0,
+              "velocityY": 0,
+              "grounded": true
+            },
+            "cavern": {
+              "sliding": false,
+              "facing": 1,
+              "lampSeconds": 0,
+              "lampRadius": 160,
+              "cracks": {
+                "paper-crumble": 0
+              },
+              "swarms": []
+            },
+            "alpine": {
+              "climbing": false,
+              "resisting": false,
+              "ropeTaut": false,
+              "hammerSeconds": 0,
+              "confirmed": [],
+              "storm": null,
+              "anchor": null,
+              "hazards": [
+                {
+                  "id": "paper-rockfall",
+                  "phase": "clear",
+                  "front": null
+                },
+                {
+                  "id": "paper-avalanche",
+                  "phase": "falling",
+                  "front": {
+                    "left": 748,
+                    "top": 228.79999999999995,
+                    "right": 820,
+                    "bottom": 300.79999999999995
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "tick": 457
+      },
+      "checked": [
+        "All six default-size hazard fixtures accepted by playable contracts",
+        "Cold Paper/Pixel editor and production desktop renderer",
+        "Six placement ghosts preserve exact JSON",
+        "Full-height fall region remains a region",
+        "Real warning / 28px rock / 72px snow fronts"
+      ],
+      "servedRuntimeHashes": [
+        "0ac0641435e29f4af885ec7453c7f11566a09f508f288268f47e036162c921d7"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "scenario": "paper-theatre-v1-crumble",
+      "status": "passed",
+      "timingsMs": {
+        "open": 648.3
+      },
+      "runtime": {
+        "mode": "crumble",
+        "snapshots": {
+          "supported": {
+            "tick": 3,
+            "elapsedSeconds": 0.025,
+            "phase": "playing",
+            "paused": false,
+            "deaths": 0,
+            "player": {
+              "x": 240,
+              "y": 370,
+              "velocityX": 0,
+              "velocityY": 0,
+              "grounded": true
+            },
+            "cavern": {
+              "sliding": false,
+              "facing": 1,
+              "lampSeconds": 0,
+              "lampRadius": 160,
+              "cracks": {
+                "paper-crumble": 0.01388888888888889
+              },
+              "swarms": []
+            },
+            "alpine": {
+              "climbing": false,
+              "resisting": false,
+              "ropeTaut": false,
+              "hammerSeconds": 0,
+              "confirmed": [],
+              "storm": null,
+              "anchor": null,
+              "hazards": [
+                {
+                  "id": "paper-rockfall",
+                  "phase": "dormant",
+                  "front": null
+                },
+                {
+                  "id": "paper-avalanche",
+                  "phase": "dormant",
+                  "front": null
+                }
+              ]
+            }
+          },
+          "collapsed": {
+            "tick": 161,
+            "elapsedSeconds": 1.3416666666666666,
+            "phase": "playing",
+            "paused": true,
+            "deaths": 0,
+            "player": {
+              "x": 240,
+              "y": 384.50666666666666,
+              "velocityX": 0,
+              "velocityY": 204.80000000000004,
+              "grounded": false
+            },
+            "cavern": {
+              "sliding": false,
+              "facing": 1,
+              "lampSeconds": 0,
+              "lampRadius": 160,
+              "cracks": {
+                "paper-crumble": 1
+              },
+              "swarms": []
+            },
+            "alpine": {
+              "climbing": false,
+              "resisting": false,
+              "ropeTaut": false,
+              "hammerSeconds": 0,
+              "confirmed": [],
+              "storm": null,
+              "anchor": null,
+              "hazards": [
+                {
+                  "id": "paper-rockfall",
+                  "phase": "dormant",
+                  "front": null
+                },
+                {
+                  "id": "paper-avalanche",
+                  "phase": "dormant",
+                  "front": null
+                }
+              ]
+            }
+          }
+        },
+        "tick": 161
+      },
+      "checked": [
+        "All six default-size hazard fixtures accepted by playable contracts",
+        "Cold Paper/Pixel editor and production desktop renderer",
+        "Real eight-pixel landing support cracks and disappears"
+      ],
+      "servedRuntimeHashes": [
+        "0ac0641435e29f4af885ec7453c7f11566a09f508f288268f47e036162c921d7"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "scenario": "pixel-ruins-v1-regions",
+      "status": "passed",
+      "timingsMs": {
+        "open": 577.1
+      },
+      "runtime": {
+        "mode": "regions",
+        "snapshots": {
+          "warning": {
+            "tick": 4,
+            "elapsedSeconds": 0.03333333333333333,
+            "phase": "playing",
+            "paused": false,
+            "deaths": 0,
+            "player": {
+              "x": 592,
+              "y": 402,
+              "velocityX": 0,
+              "velocityY": 0,
+              "grounded": true
+            },
+            "cavern": {
+              "sliding": false,
+              "facing": 1,
+              "lampSeconds": 0,
+              "lampRadius": 160,
+              "cracks": {
+                "paper-crumble": 0
+              },
+              "swarms": []
+            },
+            "alpine": {
+              "climbing": false,
+              "resisting": false,
+              "ropeTaut": false,
+              "hammerSeconds": 0,
+              "confirmed": [],
+              "storm": null,
+              "anchor": null,
+              "hazards": [
+                {
+                  "id": "paper-rockfall",
+                  "phase": "warning",
+                  "front": null
+                },
+                {
+                  "id": "paper-avalanche",
+                  "phase": "warning",
+                  "front": null
+                }
+              ]
+            }
+          },
+          "rockfall": {
+            "tick": 323,
+            "elapsedSeconds": 2.6916666666666664,
+            "phase": "playing",
+            "paused": false,
+            "deaths": 0,
+            "player": {
+              "x": 592,
+              "y": 402,
+              "velocityX": 0,
+              "velocityY": 0,
+              "grounded": true
+            },
+            "cavern": {
+              "sliding": false,
+              "facing": 1,
+              "lampSeconds": 0,
+              "lampRadius": 160,
+              "cracks": {
+                "paper-crumble": 0
+              },
+              "swarms": []
+            },
+            "alpine": {
+              "climbing": false,
+              "resisting": false,
+              "ropeTaut": false,
+              "hammerSeconds": 0,
+              "confirmed": [],
+              "storm": null,
+              "anchor": null,
+              "hazards": [
+                {
+                  "id": "paper-rockfall",
+                  "phase": "falling",
+                  "front": {
+                    "left": 642,
+                    "top": 215.99999999999994,
+                    "right": 670,
+                    "bottom": 243.99999999999994
+                  }
+                },
+                {
+                  "id": "paper-avalanche",
+                  "phase": "falling",
+                  "front": {
+                    "left": 748,
+                    "top": 14.399999999999977,
+                    "right": 820,
+                    "bottom": 86.39999999999998
+                  }
+                }
+              ]
+            }
+          },
+          "avalanche": {
+            "tick": 457,
+            "elapsedSeconds": 3.808333333333333,
+            "phase": "playing",
+            "paused": true,
+            "deaths": 0,
+            "player": {
+              "x": 592,
+              "y": 402,
+              "velocityX": 0,
+              "velocityY": 0,
+              "grounded": true
+            },
+            "cavern": {
+              "sliding": false,
+              "facing": 1,
+              "lampSeconds": 0,
+              "lampRadius": 160,
+              "cracks": {
+                "paper-crumble": 0
+              },
+              "swarms": []
+            },
+            "alpine": {
+              "climbing": false,
+              "resisting": false,
+              "ropeTaut": false,
+              "hammerSeconds": 0,
+              "confirmed": [],
+              "storm": null,
+              "anchor": null,
+              "hazards": [
+                {
+                  "id": "paper-rockfall",
+                  "phase": "clear",
+                  "front": null
+                },
+                {
+                  "id": "paper-avalanche",
+                  "phase": "falling",
+                  "front": {
+                    "left": 748,
+                    "top": 228.79999999999995,
+                    "right": 820,
+                    "bottom": 300.79999999999995
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "tick": 457
+      },
+      "checked": [
+        "All six default-size hazard fixtures accepted by playable contracts",
+        "Cold Paper/Pixel editor and production desktop renderer",
+        "Six placement ghosts preserve exact JSON",
+        "Full-height fall region remains a region",
+        "Real warning / 28px rock / 72px snow fronts"
+      ],
+      "servedRuntimeHashes": [
+        "0ac0641435e29f4af885ec7453c7f11566a09f508f288268f47e036162c921d7"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "scenario": "pixel-ruins-v1-crumble",
+      "status": "passed",
+      "timingsMs": {
+        "open": 576.9
+      },
+      "runtime": {
+        "mode": "crumble",
+        "snapshots": {
+          "supported": {
+            "tick": 4,
+            "elapsedSeconds": 0.03333333333333333,
+            "phase": "playing",
+            "paused": false,
+            "deaths": 0,
+            "player": {
+              "x": 240,
+              "y": 370,
+              "velocityX": 0,
+              "velocityY": 0,
+              "grounded": true
+            },
+            "cavern": {
+              "sliding": false,
+              "facing": 1,
+              "lampSeconds": 0,
+              "lampRadius": 160,
+              "cracks": {
+                "paper-crumble": 0.020833333333333336
+              },
+              "swarms": []
+            },
+            "alpine": {
+              "climbing": false,
+              "resisting": false,
+              "ropeTaut": false,
+              "hammerSeconds": 0,
+              "confirmed": [],
+              "storm": null,
+              "anchor": null,
+              "hazards": [
+                {
+                  "id": "paper-rockfall",
+                  "phase": "dormant",
+                  "front": null
+                },
+                {
+                  "id": "paper-avalanche",
+                  "phase": "dormant",
+                  "front": null
+                }
+              ]
+            }
+          },
+          "collapsed": {
+            "tick": 162,
+            "elapsedSeconds": 1.35,
+            "phase": "playing",
+            "paused": true,
+            "deaths": 0,
+            "player": {
+              "x": 240,
+              "y": 386.32,
+              "velocityX": 0,
+              "velocityY": 217.60000000000005,
+              "grounded": false
+            },
+            "cavern": {
+              "sliding": false,
+              "facing": 1,
+              "lampSeconds": 0,
+              "lampRadius": 160,
+              "cracks": {
+                "paper-crumble": 1
+              },
+              "swarms": []
+            },
+            "alpine": {
+              "climbing": false,
+              "resisting": false,
+              "ropeTaut": false,
+              "hammerSeconds": 0,
+              "confirmed": [],
+              "storm": null,
+              "anchor": null,
+              "hazards": [
+                {
+                  "id": "paper-rockfall",
+                  "phase": "dormant",
+                  "front": null
+                },
+                {
+                  "id": "paper-avalanche",
+                  "phase": "dormant",
+                  "front": null
+                }
+              ]
+            }
+          }
+        },
+        "tick": 162
+      },
+      "checked": [
+        "All six default-size hazard fixtures accepted by playable contracts",
+        "Cold Paper/Pixel editor and production desktop renderer",
+        "Real eight-pixel landing support cracks and disappears"
+      ],
+      "servedRuntimeHashes": [
+        "0ac0641435e29f4af885ec7453c7f11566a09f508f288268f47e036162c921d7"
+      ]
+    }
+  ],
+  "requestedBrowsers": [
+    "chromium",
+    "webkit"
+  ],
+  "completeBrowserMatrix": true,
+  "finishedAt": "2026-10-01T13:45:05.395Z"
+}

@@ -59,11 +59,26 @@ A fresh centred value (absolute value at most 120) held for 180 ms arms
 departure; a deliberate value of at least 220 then moves the vehicle. These
 normalized values use the existing motion sensitivity and dead zone. Left/right
 tilt drives the ferry; forward/back tilt drives the elevator. Centre to stop.
-The gold activation mark follows the deck, and only a supported rider can drive
-it. Missing or stale input, jumping off, pause, focus loss and retry stop movement
-and require a fresh centre before departure. Returning to an eligible deck in
-active gameplay starts available input again; late callbacks cannot resume an
-invalidated session. Author equivalent controls remain in the Web playtest.
+In version-1 maps the gold activation mark follows the deck, and only a supported
+rider can drive it. Missing or stale input, jumping off, pause, focus loss and
+retry stop movement and require a fresh centre before departure. Returning to an
+eligible version-1 deck in active gameplay starts available input again; late
+callbacks cannot resume an invalidated session. Author equivalent controls
+remain in the Web playtest.
+
+New editable Tilt rails, Pressure islands, Sway ferries and Tilt elevators use
+definition version 2. Their moving gold area spans the board's width, its cell
+and four cells above. A jump inside it keeps the same capture and control owner;
+only supported feet are physically carried. First entry starts already available
+native capture. Leaving the area or changing owners cancels it, and returning
+waits for **Use platform** in the yellow hint, or an explicit mechanism choice.
+Pause, focus loss, backgrounding, death and retry also require that new operation.
+The tap starts a new capture and calibration; the ferry/elevator still needs
+its centred departure gesture. A permission alert may finish the user's current
+explicit start, but a real background transition cancels it. Native samples stay
+addressed to one owner: the supported board first, then the previous still
+eligible airborne owner, then the existing selection/nearest rule. Other objects
+sharing that input source do not receive the selected object's native samples.
 
 Each ferry shore has two mooring fittings. Arrival locks the boat even while
 tilt remains held. Step ashore and board again, centre, then tilt away to return.
@@ -83,7 +98,8 @@ cord, while a bridge can make the route itself respond without another door.
 
 The phone uses one short yellow instruction at the upper right for every level.
 Standing on an eligible mark or boarding a carrier starts already authorized
-input. First access is requested through the same hint; calibration and
+input on first entry. Version-2 moving platforms wait for **Use platform** after
+leaving or interruption. First access is requested through the same hint; calibration and
 unavailable/denied input appear there too. There is no **Equivalent controls**,
 **Touch controls**, or **Open… controls** route in ordinary mobile play. Those
 adapters remain available to authors in the Web editor, and the retained station
@@ -93,8 +109,11 @@ transaction is documented separately for diagnostic and replay work.
 heading, microphone, proximity, ambient light, pressure and region sources.
 It addresses samples to that object rather than broadcasting to another mechanism
 using the same channel. Leaving the mark/deck, pause, focus loss, death, retry or a
-permanent latch releases capture. Re-entering an unfinished mark in active play
-starts available input again.
+permanent latch releases capture. Re-entering an unfinished version-1 or fixed
+mark in active play starts available input again. Version-2 moving platforms
+require a fresh **Use platform** tap; returning, retaining a tilt, or receiving
+an old sample cannot restart them. Jumping within their moving area does not
+release capture.
 Timed stability bridges and proximity wards retain
 their authored lifetimes; becoming active does not make them permanent latches.
 

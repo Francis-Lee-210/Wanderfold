@@ -18,6 +18,8 @@ export function createTiltRailExample(): LevelDocumentV2 {
       entity('practice-start', 'playerSpawn', 5, 16),
       entity('practice-exit', 'goal', 29, 16),
       { ...entity(TILT_RAIL_EXAMPLE_ID, 'railPlatform', 10, 16),
+        // This teaching route demonstrates the authored stationary shore.
+        definitionVersion: 1,
         binding: 'practice-tilt', parameters: { speed: 96 },
         activation: { x: 4, y: 15, width: 4, height: 2 },
         track: [{ x: 10, y: 16 }, { x: 20, y: 16 }],

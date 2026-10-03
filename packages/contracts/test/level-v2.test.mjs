@@ -99,7 +99,7 @@ test('tall spikes have a distinct hash and require explicit version support with
   }
   assert.equal(await canonicalHash(legacy), legacyHash);
   assert.deepEqual(validateSnapshotV2(legacy, runtime), []);
-  for (const kind of COMPONENT_KINDS.filter(kind => !kind.startsWith('spike') && !['compassBridge', 'prismBridge'].includes(kind))) {
+  for (const kind of COMPONENT_KINDS.filter(kind => !kind.startsWith('spike') && !['compassBridge', 'prismBridge', 'railPlatform', 'pressureLift', 'ferryPlatform', 'tiltElevator'].includes(kind))) {
     assert.equal(COMPONENTS[kind].version, 1);
     assert.deepEqual(COMPONENTS[kind].supportedVersions, [1]);
     const future = structuredClone(fixture(kind === 'flameVent' ? 'flame-vent' : ['rockfall','avalanche','blizzard','climbWall','piton','fallZone'].includes(kind) ? 'alpine' : cavernKinds.includes(kind) ? 'glowworm' : ['ferryPlatform', 'tiltElevator', 'prismBridge'].includes(kind) ? 'travelling-mechanisms' : kind === 'compassBridge' ? 'compass-bridge' : 'folding-bridge').document);

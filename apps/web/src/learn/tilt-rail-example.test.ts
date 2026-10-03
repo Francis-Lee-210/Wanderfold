@@ -9,7 +9,7 @@ describe('Tilt rail teaching document', () => {
     const document = createTiltRailExample()
     expect(validateLevelV2(document, 'playable')).toEqual([])
     const rail = document.entities.find(entity => entity.id === TILT_RAIL_EXAMPLE_ID)!
-    expect(rail).toMatchObject({ kind: 'railPlatform', binding: 'practice-tilt', parameters: { speed: 96 }, activation: { x: 4, y: 15, width: 4, height: 2 }, track: [{ x: 10, y: 16 }, { x: 20, y: 16 }] })
+    expect(rail).toMatchObject({ kind: 'railPlatform', definitionVersion: 1, binding: 'practice-tilt', parameters: { speed: 96 }, activation: { x: 4, y: 15, width: 4, height: 2 }, track: [{ x: 10, y: 16 }, { x: 20, y: 16 }] })
     expect(document.channels).toEqual([{ id: 'practice-tilt', source: 'tiltX', fallback: 'slider' }])
     const start = document.entities.find(entity => entity.kind === 'playerSpawn')!
     expect(start.x).toBeGreaterThanOrEqual(rail.activation!.x)

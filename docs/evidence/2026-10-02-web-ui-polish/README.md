@@ -12,7 +12,8 @@ The shared palette, type, controls and focus treatment now support compact
 collection, account, community, author and moderation pages. My stages puts
 creation beside the list and keeps previous browser work behind an explicit
 recovery disclosure. Success, failure and action-specific pending states are
-distinct.
+distinct. Ready checks use ordinary muted text; unresolved issue counts retain
+the error colour.
 
 The editor keeps Save draft, Saved Versions and Play here visible, with File,
 Share and Help groups. At 1100px it uses three columns; from 900px to 1099px it
@@ -128,6 +129,8 @@ The [editor](after-native-zoom-125-editor-chrome.jpg) and
 the resulting layout. The close control receives keyboard focus, the dialog
 body scrolls independently, and closing returns focus to Saved Versions.
 Cmd+0 restored 100% (device scale 2) before closing the temporary Chrome tab.
+The native capture precedes the final neutral Ready tint; that follow-up changes
+the label colour without changing geometry or focus behavior.
 
 Text auditing samples DOM text and computed styles; it does not assess artwork
 inside canvas/SVG or claim a complete accessibility certification.

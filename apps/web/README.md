@@ -139,6 +139,17 @@ Account access distinguishes public browsing from authenticated author work. Ema
 
 `EditorModel` provides validated V2 transactions, bounded undo/redo, interpolated brush/line strokes, rectangle/fill/erase, atomic multi-cell placement/movement/deletion, properties, channel bindings, typed signal links, grouped/regional copy/paste and map resizing. `RecoveryStore` provides two local recovery copies through an injected storage adapter; `BrowserDraft` uses an exclusive Web Lock and generation checks to prevent other workshop tabs from silently overwriting a draft. `RemoteDraft` correlates real API acknowledgements through `SaveTracker`, keeps edits made during saves dirty, and preserves conflicting edits. See the [editor engine reference](../../docs/SWAYBOUND_EDITOR_ENGINE.md), [workshop guide](../../docs/SWAYBOUND_WORKSHOP_GUIDE.md) and [account/browser evidence](../../docs/evidence/2026-09-08-account-workshop/README.md).
 
+Every single-selected material exposes a four-arrow move handle; variable
+materials also expose permitted edge resize handles, alongside numbered track nodes.
+The map bar's **Adjust map size** starts boundary dragging with canvas
+**Apply / Cancel**; exact numeric controls live in collapsed **Advanced** settings.
+Tilt rail, Pressure island, Sway ferry and Tilt elevator now use version 2
+automatic moving Marked Shores: board width and five cells high, retaining input
+through an in-area jump. Old editable drafts receive a separate undoable upgrade
+and stay dirty until Save draft; immutable versions keep their original content.
+Palette, selected-material headings and Scene contents share the same SVG icon
+registry. See [direct geometry and moving Shores](../../docs/SWAYBOUND_EDITOR_ENGINE.md#direct-geometry-and-moving-marked-shores).
+
 `VITE_API_ORIGIN` optionally selects another HTTP loopback API origin for isolated local verification; it rejects paths, credentials and remote hosts and defaults to `http://127.0.0.1:3000`. Set it before starting Vite.
 
 Use `http://127.0.0.1:5173/` consistently; `localhost` is a different origin. Account drafts have separate owner/project recovery keys. Normal entry no longer opens an anonymous editor. Previous browser drafts remain under their original keys. Their recovery card is shown only in the signed-in collection, where an authenticated account can export the newest valid map (or both damaged raw copies) and must explicitly confirm import. Owner/content-scoped durable request IDs and Web Locks prevent duplicate imports after uncertain responses or simultaneous tabs. Import preserves both original copies. An acknowledged receipt opens the existing account stage on later visits. Recovery and database-save statuses are separate. Unavailable/full storage and cross-tab conflicts remain explicit; JSON export provides a portable copy. Database save does not imply a completed mobile playtest.
@@ -222,6 +233,16 @@ playtest input release plus explicit resume. Normal Web checks include them.
 Browser checks must additionally verify hover/touch help, real viewport
 retention, readable artwork and opening/closing help inside the native dialog.
 
+After preparing contracts and the desktop runtime, run
+`node apps/web/scripts/help-buttons-browser-check.mjs` from the repository root
+for the circular-help regression. Chromium and WebKit measure all nine help
+call sites, including every placeable component, the inspector, Saved Versions,
+and the desktop player's normal and isolated-inspection headings. Help remains
+24 × 24 CSS pixels inside dialogs; ordinary controls retain their own minimum
+heights. The check also exercises hints, keyboard focus return and the player's
+explicit-resume boundary. `HELP_BUTTON_EVIDENCE_DIRECTORY` redirects its JSON
+and screenshots; all account responses use isolated fictional fixtures.
+
 ## Local playtesting
 
 **Play here** opens the current draft directly in the desktop browser, including
@@ -252,8 +273,8 @@ in the Web editor after the mobile interface moves to one yellow instruction
 and direct native input from gold activation marks. Manual sliders, dials and
 pulses are not shown in ordinary phone gameplay.
 
-Boarding a sway ferry or tilt elevator reveals live hold-to-tilt controls.
-Neutral input starts automatically on boarding; after the departure-ready
+In fixed version-one maps, boarding a sway ferry or tilt elevator reveals live
+hold-to-tilt controls. Neutral input starts automatically on boarding; after the departure-ready
 message, hold left/right for the ferry or forward/up and back/down for the
 elevator. Release returns to neutral without clearing movement keys. Ferries
 require landing on shore and boarding again after docking; elevators require
@@ -261,6 +282,13 @@ neutral at each stop. Leaving the deck, pausing or losing window focus clears
 the input. Vehicle controls use the core's `riddenTransport` support state and
 do not open a station transaction. The bridge exposes `transport` commands and
 the mechanism's docking, activation bounds and lock-age presentation state.
+
+Version-two moving platforms use the shared per-source sensor controls and their
+automatic moving Marked Shore. A new control operation activates an eligible
+platform; jumping inside the area retains control. Leaving and re-entering
+requires another operation for that platform, while other objects sharing the
+source keep their own eligible input. Ferry departure still requires neutral
+calibration, and physical carriage still requires standing on the board.
 
 The removable module is `src/desktop-playtest/`. Its only editor connection is
 `<DesktopPlaytest readDocument={...} />` in `Workshop.tsx`. It receives a document

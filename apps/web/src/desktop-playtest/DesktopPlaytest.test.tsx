@@ -139,6 +139,7 @@ describe('desktop playtest workshop integration', () => {
     const { model } = openWorkshop()
     let id = ''
     act(() => { id = model.place('ferryPlatform', { x: 6, y: 10 }) })
+    act(() => { const document = model.getSnapshot().document; model.replace({ ...document, entities: document.entities.map(entity => entity.id === id ? { ...entity, definitionVersion: 1, activation: { x: 6, y: 8, width: 3, height: 2 } } : entity) }) })
     const player = runtime({ riddenTransport: { id, kind: 'ferryPlatform', source: 'tiltX', docked: true, departureReady: false, reboardRequired: false, enabled: true, value: 0 } })
     vi.mocked(loadDesktopRuntime).mockResolvedValue(() => player)
     await launch()
@@ -152,6 +153,25 @@ describe('desktop playtest workshop integration', () => {
     fireEvent(window, new Event('blur'))
     expect(player.invoke).toHaveBeenLastCalledWith({ type: 'pause', paused: true })
     expect(screen.getByRole('button', { name: /Tilt right/ })).toBeDisabled()
+  })
+
+  it('keeps automatic ferry controls live while the traveller jumps inside the moving area', async () => {
+    const { model } = openWorkshop()
+    let id = ''
+    act(() => { id = model.place('ferryPlatform', { x: 6, y: 10 }) })
+    const ferry = { id, kind: 'ferryPlatform' as const, source: 'tiltX' as const, docked: false, departureReady: true, reboardRequired: false, enabled: true, value: 700 }
+    const player = runtime({ controlledTransport: ferry, eligibleMovingIds: [id], needsFreshInputIds: [], inputs: [{ source: 'tiltX', enabled: true, value: 700 }], player: { x: 220, y: 230, velocityX: 0, velocityY: -100, grounded: false } })
+    vi.mocked(loadDesktopRuntime).mockResolvedValue(() => player)
+    await launch()
+    expect(screen.queryByRole('group', { name: 'Aboard the ferry' })).not.toBeInTheDocument()
+    const channel = screen.getByRole('group', { name: 'Left/right tilt' })
+    const right = within(channel).getByRole('button', { name: /Tilt right/ })
+    expect(right).toBeEnabled()
+    fireEvent.keyDown(right, { code: 'Enter' })
+    expect(player.invoke).toHaveBeenLastCalledWith({ type: 'input', source: 'tiltX', enabled: true, value: 700 })
+    expect(screen.getByText('Marked shore reached')).toBeInTheDocument()
+    fireEvent.keyUp(right, { code: 'Enter' })
+    expect(player.invoke).toHaveBeenLastCalledWith({ type: 'input', source: 'tiltX', enabled: true, value: 0 })
   })
 
   it('keeps held movement while sensor buttons consume their own Space without jumping or pausing', async () => {

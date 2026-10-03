@@ -339,6 +339,10 @@ async function runScene(browserName, browser, scene, paletteCounts, visualSample
     if (scene.id === 'alpine-snow') {
       assert.deepEqual(document.dimensions, { width: 32, height: 64, tileSize: 32 })
       assert.equal(document.alpineBackground, 'mountain-modules-v1')
+      const resizePanel = page.locator('details.resize-panel')
+      if (!(await resizePanel.evaluate(panel => panel.open))) await resizePanel.locator(':scope > summary').click()
+      const advanced = resizePanel.locator('details.resize-advanced')
+      if (!(await advanced.evaluate(panel => panel.open))) await advanced.locator('summary').click()
       const columns = page.getByLabel('Map columns', { exact: true })
       const rows = page.getByLabel('Map rows', { exact: true })
       assert.equal(await columns.isDisabled(), true, 'New modular Alpine width is fixed at 32.')

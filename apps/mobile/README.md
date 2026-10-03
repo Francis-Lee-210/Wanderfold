@@ -46,11 +46,30 @@ For normal play, choose **Play official levels → 1-1 · Firstlight Quay → St
 
 V2 gameplay uses one compact yellow instruction at the upper right and clear gold activation marks in the paper world. Stand on a mark, or board a ferry/elevator, to start the selected sensor when access is already available. If first access is needed, tap the same hint for the system request; the mechanism then responds in the running game. The hint also reports calibration, unavailable hardware and retry conditions. **Equivalent controls**, **Touch controls** and source-specific **Use/Open…** panels belong to author/diagnostic tools, not ordinary phone gameplay. The Web workshop keeps equivalent sliders, dials and pulses for author testing. See [sensor interaction](../../docs/SWAYBOUND_SENSOR_INTERACTION.md).
 
-Motion, compass, microphone, proximity, ambient light, pressure and region input use the same foreground owner. Native samples address the selected eligible mechanism, so another object sharing its channel cannot receive them. Leaving its mark/deck, pausing, losing focus, dying or retrying releases capture; returning during active play starts available input again. A permanent latch stops capture and retains its result. Timed stability bridges and proximity wards keep their authored durations. Permission denial, missing hardware and invalid readings remain explicit; they never silently become equivalent success.
+Motion, compass, microphone, proximity, ambient light, pressure and region input use the same foreground owner. Native samples address the selected eligible mechanism, so another object sharing its channel cannot receive them. Leaving its mark/deck, pausing, losing focus, dying or retrying releases capture. Fixed marks and version-one moving mechanisms restart available input on return during active play; version-two moving platforms require **Use platform** as described below. A permanent latch stops capture and retains its result. Timed stability bridges and proximity wards keep their authored durations. Permission denial, missing hardware and invalid readings remain explicit; they never silently become equivalent success.
 
 For microphone mechanisms, stay quiet for two seconds while the background is calibrated, then make the required sound in the game. Music and effects stop before acquisition and resume only after capture fully closes. iPhone native ambient light is unavailable. Region Star requests one coarse foreground reading without travel or coordinate export. The pressure island uses measured environmental pressure against its authored ballast; stand on its mark to move it and step away to stop, without a mobile ballast panel. Its movement is not a hand-height measurement and depends on the actual pressure.
 
 Folding, compass and prism bridges remain open after locking; stability bridges remain timed. Tilt and rotation centre on the playing grip; compass uses an absolute bearing. North Garden's version-2 compass follows a full turn until its dwell completes, then settles flat and locks. Prism Observatory's version-2 rotation is approximately 1:1 with the reflected beam at default sensitivity. Existing version-1 maps retain their interpretation. Ferries and elevators begin calibration onboard: centre briefly, then tilt left/right for the ferry or forward/back for the elevator. The gold mark follows the deck. Ferry moorings hold the boat until the traveller steps ashore and reboards; elevator floors require a fresh neutral grip before departure.
+
+New editable Tilt rails, Pressure islands, Sway ferries and Tilt elevators use
+component definition version 2. Their Marked shore follows the current board,
+spans its width, and covers the board cell plus four cells above it. Jumping
+inside that area keeps live sensor ownership; only a traveller's supported feet
+are carried by the board. The logical area may extend above the map; only its
+painting is clipped. Fixed version-1 snapshots and official stages retain their
+authored areas and original boarding rules. Desktop equivalent controls require
+a fresh operation on first entry or reentry, without stopping other objects on
+the same channel. Native capture still belongs to one selected mechanism: the
+supported board wins, then the previous eligible airborne owner, then the
+existing selection/nearest rule. Its first eligible entry starts available
+capture. Leaving the area, changing owners, pause, focus loss, death or restart
+stops it; returning displays **Use platform** in the yellow hint and waits for
+that tap (or an explicit mechanism choice). Late readings cannot rearm it.
+The new capture recalibrates normally; a system permission alert may finish the
+same explicit start, while actual backgrounding cancels it. Ferry moorings and
+elevator neutral departure still apply. Version-1 reentry keeps its automatic
+capture behavior.
 
 A short rising pair confirms a successful mechanism activation or ferry/elevator arrival. Partial input and a held successful state do not repeat it; a source and its linked gate opening on the same tick share one confirmation. Microphone feedback waits for capture to finish, and pause, retry or leaving the game cancels pending sounds. Sound-effect and volume preferences still apply. See [audio assets and trigger rules](../../art/audio/README.md).
 

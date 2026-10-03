@@ -1,0 +1,46 @@
+{
+  "verifiedAt": "2026-10-03T03:31:09.599096+00:00",
+  "branch": "feat/editor-geometry-moving-shores",
+  "scope": "Only component handles: remove corners, retain applicable edge sizing, add a whole-component move handle. Map boundary handles unchanged.",
+  "commands": [
+    {
+      "command": "bash scripts/node-tool.sh npm run test --workspace @journalocracy/web -- src/editor/view/EntityHandles.test.tsx src/editor/core/entity-geometry.test.ts src/editor/view/MapCanvas.test.tsx",
+      "status": "passed",
+      "files": 3,
+      "tests": 36
+    },
+    {
+      "command": "MAP_EVIDENCE_DIRECTORY=/private/tmp/swaybound-move-handles-oct3 bash scripts/node-tool.sh node apps/web/scripts/editor-geometry-browser-check.mjs",
+      "status": "passed",
+      "scenarios": 10,
+      "browsers": [
+        "chromium",
+        "webkit"
+      ]
+    },
+    {
+      "command": "bash scripts/node-tool.sh npm run check",
+      "status": "passed",
+      "webTests": 615,
+      "apiTests": 9,
+      "contractTests": 67,
+      "localServiceTests": 7
+    },
+    {
+      "command": "git diff --check",
+      "status": "passed"
+    }
+  ],
+  "sourceSha256": {
+    "apps/web/src/editor/core/editor-model.ts": "bf2a4095a94f0e31d3bfa50786b291daacfe6e785a51feb0d0ad7c6a502e016f",
+    "apps/web/src/editor/core/entity-geometry.ts": "52e815267b5e744a216a842c699c4c1c49347bf1917e2776db5e0786b49fe996",
+    "apps/web/src/editor/view/EntityHandles.tsx": "da5071b13dc075f77378f735980789c54546c9610a321e795f437d3572dbb61a",
+    "apps/web/src/editor/view/entity-handles.css": "abdd5564b660872e376bcbcb54ba38de45011598170f9c70a65d76aa0842921c",
+    "apps/web/src/editor/view/MapCanvas.tsx": "5eb1c41e854829dd0c9923a6f3cc395de1578d18b2a60e4266191bf78883771f",
+    "apps/web/src/editor/view/Inspector.tsx": "0e9dd4eb10dce04222ffc5dfb3fd2ce16b5fff844410b69f3172f35d313375a3",
+    "apps/web/src/editor/Workshop.tsx": "fad35402f0255b31012cb8394dc0f277b6b4759e8d6f7da82f44dd19deb73cdd",
+    "apps/web/src/art/flame-vent.ts": "a017b2bfda2ec3891bc54a6e9aac7e17ad0186579c3f5bdd1614422c7adc4a23"
+  },
+  "runtimeSha256": "35bef39478748a081080d4db9189552044b18945ad9c9a5b5447e0aac9d670ec",
+  "browserReportSha256": "73cf6c85647a4ea71ddb4181a89990ae0265b3186155f5c910fb40c3ca37f573"
+}

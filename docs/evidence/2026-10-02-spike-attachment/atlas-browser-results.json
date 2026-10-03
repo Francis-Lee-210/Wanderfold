@@ -1,0 +1,30 @@
+[
+  {
+    "browser": "chromium",
+    "status": "passed",
+    "exactSideSamples": 18,
+    "preservedCeilingSamples": 9,
+    "details": 4,
+    "desktopAndPhone": true,
+    "externalRequests": 0,
+    "pageErrors": 0,
+    "items": 53,
+    "themes": 9,
+    "params": 90,
+    "warm": 27
+  },
+  {
+    "browser": "webkit",
+    "status": "passed",
+    "exactSideSamples": 18,
+    "preservedCeilingSamples": 9,
+    "details": 4,
+    "desktopAndPhone": true,
+    "externalRequests": 0,
+    "pageErrors": 0,
+    "items": 53,
+    "themes": 9,
+    "params": 90,
+    "warm": 27
+  }
+]

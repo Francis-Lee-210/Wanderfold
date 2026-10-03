@@ -7,10 +7,30 @@ import { analyzeResize, type ResizeAnalysis } from '../core/resize-analysis'
 import { MapCanvas } from './MapCanvas'
 import { renderPaperMap } from './paper-renderer'
 import { fitViewport } from './viewport'
+import { blankSheet } from './browser-draft'
 
 vi.mock('../../art/gouache-pack', () => ({ loadGouachePack: vi.fn() }))
 vi.mock('./paper-renderer', () => ({ renderPaperMap: vi.fn() }))
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.clearAllMocks() })
+
+it('pins the fit camera through a surface resize during an entity pointer gesture', () => {
+  let resize!: ResizeObserverCallback
+  vi.stubGlobal('ResizeObserver', class { constructor(callback: ResizeObserverCallback) { resize = callback } observe() {} disconnect() {} })
+  vi.stubGlobal('PointerEvent', class extends MouseEvent { pointerId: number; constructor(type: string, init: PointerEventInit = {}) { super(type, init); this.pointerId = init.pointerId ?? 1 } })
+  HTMLButtonElement.prototype.setPointerCapture = vi.fn(); HTMLButtonElement.prototype.hasPointerCapture = () => true; HTMLButtonElement.prototype.releasePointerCapture = vi.fn()
+  const ctx = { setTransform: vi.fn(), save: vi.fn(), restore: vi.fn(), fillRect: vi.fn(), strokeRect: vi.fn(), setLineDash: vi.fn() }
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(ctx as unknown as CanvasRenderingContext2D)
+  const model = new EditorModel(blankSheet()), id = model.place('railPlatform', { x: 5, y: 8 }); model.select([id])
+  render(<MapCanvas model={model} snapshot={model.getSnapshot()} tool="select" brush={{ layer: 'terrain', value: 'solid' }} component="railPlatform" clipboard={null} region={null} layers={{ grid: true, back: true, front: true, links: false, activation: true }} resizePreview={null} paletteDrag={null} onPaletteDragChange={vi.fn()} onPaletteDragEnd={vi.fn()} onRegion={vi.fn()} onActivationPlaced={vi.fn()} report={vi.fn()} run={action => action()} />)
+  const original = vi.mocked(renderPaperMap).mock.lastCall?.[2]
+  const handle = screen.getByRole('button', { name: 'Resize component right' })
+  fireEvent.pointerDown(handle, { pointerId: 2, button: 0, clientX: 100, clientY: 100 })
+  act(() => { resize([{ contentRect: { width: 650, height: 450 } } as ResizeObserverEntry], {} as ResizeObserver) })
+  expect(vi.mocked(renderPaperMap).mock.lastCall?.[2]).toEqual(original)
+  fireEvent.wheel(screen.getByLabelText('Level map canvas'), { deltaX: 30, deltaY: 40 }); expect(vi.mocked(renderPaperMap).mock.lastCall?.[2]).toEqual(original)
+  fireEvent.pointerCancel(handle, { pointerId: 2 })
+  fireEvent.wheel(screen.getByLabelText('Level map canvas'), { deltaX: 30, deltaY: 40 }); expect(vi.mocked(renderPaperMap).mock.lastCall?.[2]).not.toEqual(original)
+})
 
 it('repaints after gouache loads while retaining the committed viewport and proposed overlay', async () => {
   let finishLoading!: () => void

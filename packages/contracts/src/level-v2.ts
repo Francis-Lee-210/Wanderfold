@@ -36,6 +36,18 @@ export interface LevelEntity extends GridRect {
   readonly activation: GridRect | null;
   readonly track: readonly GridPoint[];
 }
+/** Versioned platform control area. Its logical top may extend above the map. */
+export function isMovingMarkedShore(entity: Pick<LevelEntity, 'kind' | 'definitionVersion'>): boolean {
+  return entity.definitionVersion === 2 && ['railPlatform', 'pressureLift', 'ferryPlatform', 'tiltElevator'].includes(entity.kind);
+}
+/** Grid coordinates, including fractional current positions during playback. */
+export function markedShoreBounds(entity: Pick<LevelEntity, 'kind' | 'definitionVersion' | 'x' | 'y' | 'width' | 'activation'>, position: GridPoint = entity): GridRect | null {
+  if (isMovingMarkedShore(entity)) return { x: position.x, y: position.y - 4, width: entity.width, height: 5 };
+  if (!entity.activation) return null;
+  return entity.kind === 'ferryPlatform' || entity.kind === 'tiltElevator'
+    ? { ...entity.activation, x: entity.activation.x + position.x - entity.x, y: entity.activation.y + position.y - entity.y }
+    : entity.activation;
+}
 export interface SignalLink { readonly id: string; readonly from: string; readonly output: string; readonly to: string; readonly input: string }
 export interface LevelDocumentV2 {
   readonly schemaVersion: 2;
@@ -209,7 +221,9 @@ function validateWithLimits(value: unknown, mode: ValidationMode, officialAssetP
       const channel = typeof entity.binding === 'string' ? channelMap.get(entity.binding) : undefined;
       if (!channel || !definition.sources.includes(channel.source)) issue(`${path}.binding`, 'BINDING', 'Expected a compatible declared channel');
       else usedChannels.add(channel.id);
-      if (!record(entity.activation)) issue(`${path}.activation`, 'ACTIVATION', 'Sensor components require an explicit activation area');
+      if (isMovingMarkedShore(entity as unknown as LevelEntity)) {
+        if (entity.activation !== null) issue(`${path}.activation`, 'ACTIVATION', 'Moving Marked shores are automatic and require null activation');
+      } else if (!record(entity.activation)) issue(`${path}.activation`, 'ACTIVATION', 'Sensor components require an explicit activation area');
       else {
         exact(entity.activation, ['x', 'y', 'width', 'height'], `${path}.activation`);
         if (rectangle(entity.activation, `${path}.activation`) && travelling) {

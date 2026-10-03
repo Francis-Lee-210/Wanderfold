@@ -19,7 +19,7 @@ import type { BrowserDraft } from './view/browser-draft'
 import { MapCanvas } from './view/MapCanvas'
 import type { EditorTool, Layers, PaletteDrag } from './view/MapCanvas'
 import { Inspector, NumberField } from './view/Inspector'
-import { SYMBOLS } from './view/paper-renderer'
+import { MaterialIcon } from './view/material-icons'
 import { DesktopPlaytest } from '../desktop-playtest'
 import { useModalDialog } from '../dialog/use-modal-dialog'
 import { GuideSidebar } from '../learn/GuideSidebar'
@@ -32,16 +32,15 @@ import { Brand } from '../ui/Brand'
 import { topicForComponent } from '../learn/topics'
 import './editor-layout.css'
 
-const TOOLS: readonly { id: EditorTool; label: string; symbol: string; key: string }[] = [
-  { id: 'select', label: 'Select', symbol: '↖', key: 'V' }, { id: 'brush', label: 'Brush', symbol: '✎', key: 'B' },
-  { id: 'line', label: 'Line', symbol: '╱', key: 'L' }, { id: 'rectangle', label: 'Rectangle', symbol: '▧', key: 'R' },
-  { id: 'fill', label: 'Fill', symbol: '▨', key: 'F' }, { id: 'erase', label: 'Erase', symbol: '◇', key: 'E' }, { id: 'pan', label: 'Pan', symbol: '✥', key: 'H' },
+const TOOLS: readonly { id: EditorTool; label: string; symbol: string }[] = [
+  { id: 'select', label: 'Select', symbol: '↖' }, { id: 'brush', label: 'Brush', symbol: '✎' },
+  { id: 'line', label: 'Line', symbol: '╱' }, { id: 'rectangle', label: 'Rectangle', symbol: '▧' },
+  { id: 'fill', label: 'Fill', symbol: '▨' }, { id: 'erase', label: 'Erase', symbol: '◇' }, { id: 'pan', label: 'Pan', symbol: '✥' },
 ]
 const CATEGORIES = [['building', 'Building blocks / decor'], ['journey', 'Journey'], ['hazard', 'Hazards'], ['mechanism', 'Moving mechanisms'], ['station', 'Sensor stations'], ['laboratory', 'Device experiments']] as const
 type PaletteCategory = typeof CATEGORIES[number][0]
 const TERRAIN = [['solid', 'Earth'], ['oneWay', 'Ledge'], ['empty', 'Empty']] as const
 const DECOR_LABELS: Record<DecorationKind, string> = { none: 'None', grass: 'Grass', fan: 'Fan', cloud: 'Cloud', gear: 'Gear', star: 'Star' }
-const DECOR_SYMBOLS: Record<DecorationKind, string> = { none: '·', grass: '⋏', fan: '✣', cloud: '☁', gear: '⚙', star: '✦' }
 const HINTS: Record<EditorTool, string> = { select: 'Drag a component to move it. Drag empty space to select a region. Shift-click adds to a group.', brush: 'Drag to paint a continuous stroke. Each stroke is one undo.', line: 'Drag between two cells to draw a line.', rectangle: 'Drag opposite corners to paint a filled rectangle.', fill: 'Click a connected region to fill the current layer.', erase: 'Drag to erase. On the terrain layer, touching a component erases its whole footprint.', pan: 'Drag to move around the stage. Ctrl / ⌘ + wheel zooms.', place: 'Click an empty position to place this component. Select it to edit its behaviour.', paste: 'Click the top-left destination to paste your copied selection.', activation: 'Click the top-left tile for the Marked shore. Only the gold area moves. Escape cancels.' }
 type ResizePreview = ResizeAnalysis & { readonly sourceRevision: number }
 const gridNumber = (value: string) => value.trim() ? Number(value) : NaN
@@ -248,7 +247,7 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus, saveSta
         if (suppressPaletteClick.current) { suppressPaletteClick.current = false; return }
         setComponent(kind); chooseTool('place')
       }}>
-      <span className={`component-symbol category-${COMPONENTS[kind].category}`} aria-hidden="true">{SYMBOLS[kind]}</span>
+      <MaterialIcon id={`component:${kind}`} />
       <span>{COMPONENTS[kind].label}<small>{showCategory && `${CATEGORIES.find(([id]) => id === COMPONENTS[kind].category)?.[1]} · `}{COMPONENTS[kind].width[2]} × {COMPONENTS[kind].height[2]}{COMPONENTS[kind].sources.length ? ' · sensor' : ''}</small></span>
     </button><HelpButton topic={topicForComponent(kind)} onOpen={setHelp} /></div>)}</div>
   }
@@ -271,7 +270,7 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus, saveSta
       const value: unknown = JSON.parse(await file.text())
       const document = typeof value === 'object' && value !== null && 'schemaVersion' in value && value.schemaVersion === 1 ? upgradeV1ToV2(value, file.name.replace(/\.json$/i, '')) : parseLevelV2(value)
       if (revision !== model.getSnapshot().revision) throw new Error('The map changed while the file was loading. Import again to replace it.')
-      model.replace(document); model.select([]); setRegion(null); reportStatus('Imported as an editable V2 document. Undo returns to the previous sheet.')
+      model.replace(document); model.upgradeMovingMechanisms(); model.select([]); setRegion(null); reportStatus('Imported as an editable V2 document. Moving mechanisms use automatic Marked shores; each update is undoable.')
     } catch (error) { reportError(error instanceof Error ? error.message : 'Could not import this file.') }
     finally { importing.current = false; if (fileInput.current) fileInput.current.value = '' }
   }
@@ -303,8 +302,8 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus, saveSta
       const interactive = 'button, [role="button"], [role="tab"], [role="tablist"]'
       if (!command && ((event.target instanceof Element && event.target.closest(interactive)) || (document.activeElement instanceof Element && document.activeElement.closest(interactive)))) return
       if (command) {
-        if (key === 'z') { event.preventDefault(); run(() => event.shiftKey ? model.redo() : model.undo()); setRegion(null) }
-        else if (key === 'y') { event.preventDefault(); run(() => model.redo()); setRegion(null) }
+        if (key === 'z') { event.preventDefault(); if (boundaryEditing) cancelResize(); run(() => event.shiftKey ? model.redo() : model.undo()); setRegion(null) }
+        else if (key === 'y') { event.preventDefault(); if (boundaryEditing) cancelResize(); run(() => model.redo()); setRegion(null) }
         else if (key === 'c') { event.preventDefault(); copy() }
         else if (key === 'v' && clipboard) { event.preventDefault(); chooseTool('paste') }
         return
@@ -317,7 +316,6 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus, saveSta
         const selected = snapshot.selectedIds.length === 1 ? snapshot.document.entities.find(item => item.id === snapshot.selectedIds[0]) : undefined
         run(() => tool === 'activation' && selected?.activation ? model.placeMarkedShore(selected.id, { x: selected.activation.x + dx, y: selected.activation.y + dy }) : model.move(snapshot.selectedIds, dx, dy))
       }
-      else { const next = TOOLS.find(item => item.key.toLowerCase() === key); if (next) { event.preventDefault(); chooseTool(next.id) } }
     }
     window.addEventListener('compositionstart', compositionStart); window.addEventListener('compositionend', compositionEnd)
     window.addEventListener('keydown', keydown); return () => { window.removeEventListener('keydown', keydown); window.removeEventListener('compositionstart', compositionStart); window.removeEventListener('compositionend', compositionEnd) }
@@ -347,7 +345,7 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus, saveSta
       <p>Export JSON above to keep a portable copy. Use the navigation above to return to your stages or account; unsaved work is checked before leaving.</p>
     </section>
     <FirstLevelChecklist document={snapshot.document} revision={snapshot.revision} playtest={playtestEvidence} save={saveState} onAction={firstLevelAction} onOpen={setHelp} onInsertExample={openTiltExample} />
-    <div className="tool-strip" role="toolbar" aria-label="Editing tools" inert={viewport === 'narrow'} onKeyDown={handleToolbarKey}><div className="tool-group">{TOOLS.map(item => <button key={item.id} aria-label={`${item.label} tool`} aria-pressed={tool === item.id} title={`${item.label} (${item.key})`} onClick={() => chooseTool(item.id)}><span aria-hidden="true">{item.symbol}</span><span>{item.label}</span><kbd aria-hidden="true">{item.key}</kbd></button>)}</div><div className="tool-group history-tools"><button disabled={!snapshot.undoLabel} title={snapshot.undoLabel ?? 'Nothing to undo'} onClick={() => { run(() => model.undo()); setRegion(null) }}>↶ Undo</button><button disabled={!snapshot.redoLabel} title={snapshot.redoLabel ?? 'Nothing to redo'} onClick={() => { run(() => model.redo()); setRegion(null) }}>↷ Redo</button><button disabled={!region && !snapshot.selectedIds.length} onClick={copy}>Copy</button><button aria-pressed={tool === 'paste'} disabled={!clipboard} onClick={() => chooseTool('paste')}>Paste</button></div></div>
+    <div className="tool-strip" role="toolbar" aria-label="Editing tools" inert={viewport === 'narrow'} onKeyDown={handleToolbarKey}><div className="tool-group">{TOOLS.map(item => <button key={item.id} aria-label={`${item.label} tool`} aria-pressed={tool === item.id} title={item.label} onClick={() => chooseTool(item.id)}><span aria-hidden="true">{item.symbol}</span><span>{item.label}</span></button>)}</div><div className="tool-group history-tools"><button disabled={!snapshot.undoLabel} title={snapshot.undoLabel ?? 'Nothing to undo'} onClick={() => { run(() => model.undo()); setRegion(null) }}>↶ Undo</button><button disabled={!snapshot.redoLabel} title={snapshot.redoLabel ?? 'Nothing to redo'} onClick={() => { run(() => model.redo()); setRegion(null) }}>↷ Redo</button><button disabled={!region && !snapshot.selectedIds.length} onClick={copy}>Copy</button><button aria-pressed={tool === 'paste'} disabled={!clipboard} onClick={() => chooseTool('paste')}>Paste</button></div></div>
     {help && <GuideSidebar topicId={help} onTopic={setHelp} onClose={() => setHelp(null)} />}
     <div className="editor-body" id="workshop" inert={viewport === 'narrow'}>
       <div className="sidebar-switcher" role="tablist" aria-label="Editor side panel" onKeyDown={event => {
@@ -365,7 +363,7 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus, saveSta
             const response = await fetch(path); if (!response.ok) throw new Error('Template unavailable.');
             const template = parseLevelV2(await response.json());
             if (model.getSnapshot().revision !== revision) throw new Error('Your map changed while the example loaded. Open the example again when ready.');
-            model.replace(template); setRegion(null); reportStatus('Opened a horizontal material example. Undo restores your previous map.');
+            model.replace(template); model.upgradeMovingMechanisms(); setRegion(null); reportStatus('Opened a horizontal material example. Undo restores your previous map.');
           } catch (error) { reportError(error instanceof Error ? error.message : 'Could not open template.'); }
         }}>Open horizontal example · undoable</button>}
         <label className="palette-search"><span className="sr-only">Search palette</span><input type="search" placeholder="Search palette…" value={search} onChange={event => setSearch(event.target.value)} /></label>
@@ -378,11 +376,11 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus, saveSta
             const decor = availableDecorations.filter(kind => DECOR_LABELS[kind].toLowerCase().includes(query))
             const kinds = availableComponents.filter(kind => COMPONENTS[kind].label.toLowerCase().includes(query))
             return terrain.length || decor.length || kinds.length ? <>
-              {(terrain.length > 0 || decor.length > 0) && <section className="palette-section"><h2>Building blocks / decor</h2><div className="tile-options">{terrain.map(([kind, label]) => <button key={kind} onClick={() => chooseMaterial('terrain', kind)}><span aria-hidden="true" className={`tile-swatch terrain-${kind}`}/><span>{label}<small>Terrain</small></span></button>)}{decor.map(kind => <button key={kind} onClick={() => chooseMaterial(brush.layer === 'terrain' ? 'back' : brush.layer, kind)}><span className="decoration-symbol" aria-hidden="true">{DECOR_SYMBOLS[kind]}</span><span>{DECOR_LABELS[kind]}<small>{brush.layer === 'front' ? 'In front' : 'Behind'}</small></span></button>)}</div></section>}
+              {(terrain.length > 0 || decor.length > 0) && <section className="palette-section"><h2>Building blocks / decor</h2><div className="tile-options">{terrain.map(([kind, label]) => <button key={kind} onClick={() => chooseMaterial('terrain', kind)}><MaterialIcon id={`terrain:${kind}`} /><span>{label}<small>Terrain</small></span></button>)}{decor.map(kind => <button key={kind} onClick={() => chooseMaterial(brush.layer === 'terrain' ? 'back' : brush.layer, kind)}><MaterialIcon id={`decoration:${kind}`} /><span>{DECOR_LABELS[kind]}<small>{brush.layer === 'front' ? 'In front' : 'Behind'}</small></span></button>)}</div></section>}
               {CATEGORIES.filter(([id]) => id !== 'building').map(([id, label]) => { const matches = kinds.filter(kind => COMPONENTS[kind].category === id); return matches.length ? <section className="palette-section" key={id}><h2>{label}<small>{matches.length}</small></h2>{renderComponents(matches, true)}</section> : null })}
             </> : <p className="palette-empty">No palette items match “{search.trim()}”.</p>
           })() : currentCategory === 'building' ? <section className="palette-section"><h2>Building blocks</h2><div className="layer-tabs" aria-label="Paint layer">{(['terrain', 'back', 'front'] as const).map(layer => <button key={layer} aria-pressed={brush.layer === layer} onClick={() => { setBrush(layer === 'terrain' ? { layer, value: 'solid' } : { layer, value: availableDecorations.includes('grass') ? 'grass' : 'none' }); chooseTool('brush') }}>{layer === 'terrain' ? 'Terrain' : layer === 'back' ? 'Behind' : 'In front'}</button>)}</div>
-            <div className="tile-options">{brush.layer === 'terrain' ? TERRAIN.map(([kind, label]) => <button aria-pressed={tool !== 'place' && brush.value === kind} key={kind} onClick={() => chooseMaterial('terrain', kind)}><span aria-hidden="true" className={`tile-swatch terrain-${kind}`}/><span>{label}</span></button>) : availableDecorations.map(kind => <button key={kind} aria-pressed={tool !== 'place' && brush.value === kind} onClick={() => chooseMaterial(brush.layer, kind)}><span className="decoration-symbol" aria-hidden="true">{DECOR_SYMBOLS[kind]}</span><span>{DECOR_LABELS[kind]}</span></button>)}</div>
+            <div className="tile-options">{brush.layer === 'terrain' ? TERRAIN.map(([kind, label]) => <button aria-pressed={tool !== 'place' && brush.value === kind} key={kind} onClick={() => chooseMaterial('terrain', kind)}><MaterialIcon id={`terrain:${kind}`} /><span>{label}</span></button>) : availableDecorations.map(kind => <button key={kind} aria-pressed={tool !== 'place' && brush.value === kind} onClick={() => chooseMaterial(brush.layer, kind)}><MaterialIcon id={`decoration:${kind}`} /><span>{DECOR_LABELS[kind]}</span></button>)}</div>
             {brush.layer !== 'terrain' && <p className="micro-copy">{availableDecorations.length === 1 ? 'Use None to clear decoration retained from an older map.' : 'Grass and fan need ground below and one clear tile around marks and devices. Crossed leaves are hidden in play.'}</p>}
           </section> : <section className="palette-section"><h2>{CATEGORIES.find(([id]) => id === currentCategory)?.[1]}</h2>{renderComponents(availableComponents.filter(kind => COMPONENTS[kind].category === currentCategory))}</section>}
         </div>
@@ -395,11 +393,11 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus, saveSta
         if (viewport !== 'combined' || tool !== 'select' || !(event.target instanceof HTMLCanvasElement)) return
         const selected = model.getSnapshot().selectedIds
         if (selected.length) setSidePanel({ panel: 'details', selection: selected.join(',') })
-      }}><div className="stage-heading"><span>Map</span><div>{(['grid', 'back', 'front', 'links', 'activation'] as const).map(layer => <label key={layer}><input type="checkbox" checked={layers[layer]} onChange={event => setLayers({ ...layers, [layer]: event.target.checked })} />{layer === 'back' ? 'Behind' : layer === 'front' ? 'In front' : layer === 'links' ? 'Signals' : layer === 'activation' ? 'Marked shores' : 'Grid'}</label>)}</div></div>
-        <MapCanvas model={model} snapshot={snapshot} tool={tool} brush={brush} component={component} placementSize={placementSize} readPlacementSize={() => placementSizesRef.current[component] ?? defaultPlacementSize(component)} clipboard={clipboard} region={region} layers={layers} resizePreview={visibleResizePreview} boundaryEditing={boundaryEditing} onResizeTarget={stageResize} onCancelResize={cancelResize} paletteDrag={paletteDrag} onPaletteDragChange={setPaletteDrag} onPaletteDragEnd={consumed => { if (consumed) suppressPaletteClick.current = true; setPaletteDrag(null) }} onRegion={setRegion} onActivationPlaced={() => chooseTool('select')} report={reportError} run={run} />
+      }}><div className="stage-heading"><span>Map</span><button className="map-size-entry" aria-pressed={boundaryEditing} onClick={() => { if (boundaryEditing) cancelResize(); else { setPaletteDrag(null); stageResize({ originX: 0, originY: 0, width: dimensions.width, height: dimensions.height }) } }}>Adjust map size</button><div>{(['grid', 'back', 'front', 'links', 'activation'] as const).map(layer => <label key={layer}><input type="checkbox" checked={layers[layer]} onChange={event => setLayers({ ...layers, [layer]: event.target.checked })} />{layer === 'back' ? 'Behind' : layer === 'front' ? 'In front' : layer === 'links' ? 'Signals' : layer === 'activation' ? 'Marked shores' : 'Grid'}</label>)}</div></div>
+        <MapCanvas model={model} snapshot={snapshot} tool={tool} brush={brush} component={component} placementSize={placementSize} readPlacementSize={() => placementSizesRef.current[component] ?? defaultPlacementSize(component)} clipboard={clipboard} region={region} layers={layers} resizePreview={visibleResizePreview} boundaryEditing={boundaryEditing} onResizeTarget={stageResize} onCancelResize={cancelResize} onApplyResize={() => applyResize()} resizeError={resizeError} paletteDrag={paletteDrag} onPaletteDragChange={setPaletteDrag} onPaletteDragEnd={consumed => { if (consumed) suppressPaletteClick.current = true; setPaletteDrag(null) }} onRegion={setRegion} onActivationPlaced={() => chooseTool('select')} report={reportError} run={run} />
         <div className="stage-guidance"><strong>{activeLabel}</strong><span>{HINTS[tool]}</span></div>
       </section>
-      <Inspector inert={viewport === 'narrow' || (viewport === 'combined' && activeSidePanel !== 'details')} onHelp={setHelp} onFocusTitle={() => titleInput.current?.focus()} model={model} snapshot={snapshot} run={run} placingShore={tool === 'activation'} onPlaceShore={() => { setLayers(previous => ({ ...previous, activation: true })); chooseTool(tool === 'activation' ? 'select' : 'activation') }} resize={{ originX: resizeOriginX, originY: resizeOriginY, width: resizeWidth, height: resizeHeight, margin: resizeMargin, space: resizeSpace, boundaryEditing, revision: snapshot.revision, preview: visibleResizePreview, error: resizeDraftCurrent ? resizeError : '', onWidth: value => editResize('width', value), onHeight: value => editResize('height', value), onOriginX: value => editResize('originX', value), onOriginY: value => editResize('originY', value), onMargin: setResizeMargin, onSpace: setResizeSpace, onFit: fitContent, onAddSpace: addSpace, onBoundary: () => setBoundaryEditing(value => !value), onPreview: previewResize, onCancel: cancelResize, onApply: () => applyResize(), onFocus: id => model.select([id]) }} />
+      <Inspector inert={viewport === 'narrow' || (viewport === 'combined' && activeSidePanel !== 'details')} onHelp={setHelp} onFocusTitle={() => titleInput.current?.focus()} model={model} snapshot={snapshot} run={run} placingShore={tool === 'activation'} onPlaceShore={() => { setLayers(previous => ({ ...previous, activation: true })); chooseTool(tool === 'activation' ? 'select' : 'activation') }} resize={{ originX: resizeOriginX, originY: resizeOriginY, width: resizeWidth, height: resizeHeight, margin: resizeMargin, space: resizeSpace, boundaryEditing, revision: snapshot.revision, preview: visibleResizePreview, error: resizeDraftCurrent ? resizeError : '', onWidth: value => editResize('width', value), onHeight: value => editResize('height', value), onOriginX: value => editResize('originX', value), onOriginY: value => editResize('originY', value), onMargin: setResizeMargin, onSpace: setResizeSpace, onFit: fitContent, onAddSpace: addSpace, onBoundary: () => boundaryEditing ? cancelResize() : stageResize({ originX: 0, originY: 0, width: dimensions.width, height: dimensions.height }), onPreview: previewResize, onCancel: cancelResize, onApply: () => applyResize(), onFocus: id => model.select([id]) }} />
     </div>
     <footer className="workshop-status"><div className={`recovery-status is-${recovery.kind}`} role="status"><span aria-hidden="true">●</span>{recovery.text}{recovery.kind === 'error' && <button type="button" onClick={() => { void draft.flush() }}>Retry browser recovery</button>}</div><span>{syncStatus ?? 'Browser sketchbook · no database sync'}</span></footer>
     {notice && <div className={`notice notice-${noticeRole}`} role={noticeRole}><span>{notice}</span><button aria-label="Dismiss message" onClick={() => setNotice('')}>×</button></div>}
