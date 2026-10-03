@@ -169,3 +169,37 @@ The actual assigned hostname is `wanderfold.onrender.com`. DNS-only CNAMEs for
 `dig` queries returned the expected answers. Render issued the apex certificate;
 `www` was still pending when this checkpoint was written. DNS/certificate setup
 does not establish a running application or functional acceptance.
+
+## Live cloud candidate and iPhone installation
+
+Render's second deployment, source `e414475`, became Live at 19:54 NZDT on
+3 October 2026. Its build includes the unchanged content-hashed Dart bridge.
+The independent Prisma pre-deploy command completed before application startup.
+A read-only `pg.Client` query, run in Render's Web Shell using its existing
+environment without printing credentials, confirmed:
+
+- `SELECT ssl,version FROM pg_stat_ssl WHERE pid=pg_backend_pid()` returned
+  `ssl=true`, `version=TLSv1.3`.
+- `SELECT migration_name,finished_at IS NOT NULL AS completed FROM
+  _prisma_migrations ORDER BY migration_name` returned all seven committed
+  migrations completed.
+
+| Live check | Result |
+| --- | --- |
+| Render custom-domain status | `wanderfold.app` and `www.wanderfold.app`: Verified, Certificate Issued. |
+| `curl --max-time 20 --silent --show-error https://wanderfold.app/api/v1/ready` and Python `urllib.request` HTTPS reads | The first probe during startup returned 502; after Render reported Live, health/readiness returned 200 with expected JSON. TLS validation stayed enabled. |
+| HTTP root and HTTPS `www` with redirects disabled in the test client | Both returned 301 to `https://wanderfold.app/`. |
+| `/`, `/account`, `/learn` | 200 HTML, `Cache-Control: no-cache`. |
+| Missing API, missing JS asset, `/.env` | JSON 404, `Cache-Control: no-store`. |
+| Anonymous `/api/v1/drafts`, including foreign Origin and forged forwarded-header probes | 401, no user data. This does not establish authenticated CSRF or client-IP attribution. |
+| `/assets/desktop-runtime-cdd1cb7091c3b898.js` | 200, 208,921 bytes, immutable one-year cache. |
+| `flutter build ios --profile --no-pub --target lib/main.dart --dart-define=SWAYBOUND_API_ORIGIN=https://wanderfold.app` | Exit 0; signed full-app build, approximately 609.9 MB. |
+| `xcrun devicectl device install app --device <private-device-id> apps/mobile/build/ios/iphoneos/Runner.app` | Exit 0; updated existing bundle `nz.ac.auckland.cs734.swaybound`, version 1.0.0 (1). No uninstall/data-clear command was run. |
+
+Private evidence is stored under `.cache/deployment-container/`, including
+`public-readonly-smoke.json`, `public-routing-smoke.json`, `ios-public-build.log`
+and `ios-install-result.json`. Provider screenshots and personal/device data are
+not committed. The public registration screen was handed to the owner; actual
+inbox delivery and verified sign-in were pending at this checkpoint. All
+authenticated editor/account, physical-phone gameplay and cloud operational
+acceptance gaps remain explicit in GUIDE.md.

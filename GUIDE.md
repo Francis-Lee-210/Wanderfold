@@ -8,11 +8,11 @@ Planning date: 3 October 2026, Pacific/Auckland
 
 Audited source: `a49b8d2a9fb37037b7e9aa5de61d008a2a3d1475`
 
-**Status: the first Render Web Service was created with owner approval; its
-initial cloud build failed before migration. A targeted packaging fix is being
-validated.** Section 10 records the implemented
+**Status: the first cloud candidate is live at https://wanderfold.app, from
+`e414475`. Build, seven production migrations, database TLS and public read-only
+smoke checks pass; full functional release acceptance remains open.** Section 10 records the implemented
 configuration and actual checks. The local Linux image, migrations and runtime
-smoke now pass; public HTTPS, real-mail, physical-device and cloud recovery
+smoke now pass; authenticated HTTPS/cookie, real-mail, physical-device and cloud recovery
 acceptance remain incomplete. Stop for the owner at
 account sign-in, billing and paid-plan selection, as explicitly requested. The
 owner selected the US$7/month Web compute plan and approved US$6/month PostgreSQL
@@ -875,3 +875,40 @@ browser/device acceptance and cloud persistence/recovery remain release gates.
   restoring those IDs. Extraction with the new option passed, preserving file
   content and the extracting user's ownership. The next actual Render build is
   required to validate the provider-specific correction.
+
+### First live candidate — 3 October 2026, 19:54 NZDT
+
+- Render successfully built and deployed `e414475` after the archive-owner
+  correction. Auto-deploy remains Off. The canonical origin is
+  **https://wanderfold.app**; **https://www.wanderfold.app** redirects to it.
+  Both custom domains are Verified with Certificate Issued. HTTP also redirects
+  to HTTPS. Browser and command-line checks used normal certificate validation.
+- The separate Prisma pre-deploy command completed. A read-only query from the
+  actual application container confirmed all seven `_prisma_migrations` entries
+  completed and the database connection used TLSv1.3 (`ssl=true`). No public DB
+  inbound access was enabled. This verifies connectivity, not backup recovery.
+- Public `/api/v1/health` and `/api/v1/ready` returned 200. Root, `/account` and
+  `/learn` returned HTML with `no-cache`; missing API/asset/environment paths
+  returned JSON 404 with `no-store`. Unauthenticated draft reads returned 401,
+  including probes carrying foreign Origin/forwarded headers. Those probes do
+  not establish authenticated CSRF or independent-client rate-limit behavior.
+- The deployed shared runtime `desktop-runtime-cdd1cb7091c3b898.js` returned
+  200, 208,921 bytes and `public, max-age=31536000, immutable`. This is an asset
+  check, not a real gameplay completion or a full first-play transfer budget.
+- The full `lib/main.dart` iPhone profile build with
+  `--dart-define=SWAYBOUND_API_ORIGIN=https://wanderfold.app` passed using the
+  owner's existing local signing identity. It was installed over the existing
+  `nz.ac.auckland.cs734.swaybound` app through `devicectl`, with no uninstall or
+  data-clear operation. No campaign save or device gameplay result is inferred
+  from installation. Signing identity and device identifiers stay private.
+  The connected device reported iOS 26.6.1 (23G83).
+- The owner was handed the public registration page to create, verify and sign
+  in to their account, as requested at account-creation gates. The two authorized
+  real inboxes are kept out of public records. Actual registration delivery,
+  email replacement/recovery, authenticated browser/editor journeys and iPhone
+  external-network QR/PIN play/results remain pending. Android physical evidence
+  is also unavailable. The readiness mail flag reports worker health only.
+- Ingress/client-IP attribution, authenticated cookie/authorization checks,
+  cloud restart/redeploy persistence, restore/rollback, measured capacity and
+  the remaining all-feature regression matrix are still release gates. Keep
+  issue #105 and draft PR #110 open; do not equate a live service with acceptance.
