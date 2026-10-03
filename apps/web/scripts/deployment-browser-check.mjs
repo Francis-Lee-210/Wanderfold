@@ -43,7 +43,10 @@ try {
       await page.screenshot({ path: join(evidence, `${name}-account.png`), fullPage: true })
       await page.getByLabel('Username or email', { exact: true }).fill(username)
       await page.getByLabel('Password', { exact: true }).fill(password)
+      const signedIn = page.waitForResponse(response => response.url() === `${origin}/api/auth/sign-in/identity` && response.request().method() === 'POST')
       await page.getByRole('button', { name: /^Sign in/ }).click()
+      const signInResponse = await signedIn
+      assert.equal(signInResponse.status(), 200, `${name}: hosted sign-in failed; Retry-After=${signInResponse.headers()['retry-after'] ?? 'not supplied'}`)
       await page.getByRole('heading', { name: 'My stages', exact: true }).waitFor()
       assert.equal(await page.getByRole('link', { name: /local inbox/i }).count(), 0)
       await page.getByRole('link', { name: 'Account settings', exact: true }).click()

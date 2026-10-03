@@ -48,12 +48,35 @@ async function register(name) {
   return client
 }
 async function signIn(page, client) {
-  await page.goto(config.webOrigin)
-  await page.getByLabel('Username or email').fill(client.email)
-  await page.locator('input[name="password"]').fill(client.password)
-  await page.getByRole('button', { name: /Sign in/ }).click()
-  try { await page.getByRole('button', { name: /Create stage/ }).waitFor({ timeout: 10000 }) }
-  catch { throw new Error(`Sign-in did not open the stage collection: ${(await page.locator('body').innerText()).slice(0, 1000)}`) }
+  let status = 'no response observed'
+  let requests = 0, navigations = 0
+  const isSignIn = request => request.url().endsWith('/api/auth/sign-in/identity') && request.method() === 'POST'
+  const recordRequest = request => { if (isSignIn(request)) requests++ }
+  const recordNavigation = frame => { if (frame === page.mainFrame()) navigations++ }
+  const recordSignIn = response => {
+    if (isSignIn(response.request())) status = response.status()
+  }
+  page.on('request', recordRequest)
+  page.on('framenavigated', recordNavigation)
+  page.on('response', recordSignIn)
+  try {
+    await page.goto(config.webOrigin)
+    await page.getByLabel('Username or email').fill(client.email)
+    await page.locator('input[name="password"]').fill(client.password)
+    await page.getByRole('button', { name: /Sign in/ }).click()
+    await page.getByRole('button', { name: /Create stage/ }).waitFor({ timeout: 10000 })
+    assert.equal(status, 200, 'The stage collection must follow a successful identity sign-in')
+  } catch (cause) {
+    const formState = await page.locator('form').evaluateAll(forms => forms.map(form => ({
+      valid: form.checkValidity(),
+      fields: [...form.elements].filter(element => element.tagName === 'INPUT').map(element => ({ name: element.name, empty: element.value.length === 0, valid: element.validity.valid })),
+    })))
+    throw new Error(`Sign-in did not open the stage collection (HTTP ${status}; requests=${requests}; navigations=${navigations}; forms=${JSON.stringify(formState)}): ${(await page.locator('body').innerText()).slice(0, 1000)}`, { cause })
+  } finally {
+    page.off('request', recordRequest)
+    page.off('framenavigated', recordNavigation)
+    page.off('response', recordSignIn)
+  }
 }
 async function rejectBlockedRuntime(browser, client) {
   // Isolate this negative check so a cached runtime cannot conceal a failed load.
