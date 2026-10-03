@@ -1,6 +1,6 @@
 {
   "authorship": "Original oscillator/noise scores by Codex, 2026-10-04; no external samples",
-  "generatorSha256": "978b43921667b084aeaacdf68f1e760a39d05a264eb45a0842b48ffb3f01f2a2",
+  "generatorSha256": "4f7b8bb7687e66245c8c7914943949b922dfb3f20fa5b8844b34cc0d26443822",
   "scenes": {
     "5-1": {
       "pasture": [
@@ -52,8 +52,8 @@
         "Waipoua birds and leaf air, without a music pad"
       ],
       "dunes": [
-        "scenic-dunes",
-        "Sand and coastal wind"
+        "scenic-dunes-sea",
+        "Quiet coastal sea, without sand"
       ],
       "beach": [
         "scenic-sea",
@@ -81,7 +81,7 @@
       ],
       "street": [
         "scenic-city",
-        "Auckland traffic and crowd murmur, without sea"
+        "Gentle crowd cheers, without sea or traffic"
       ],
       "tower": [
         "scenic-tower",
@@ -361,10 +361,10 @@
     },
     {
       "asset": "apps/mobile/assets/audio/chapter5-storm.wav",
-      "sha256": "98bd94d218538fbede9a7add74129090a37201b0c829f6f564289b0a49e385e8",
+      "sha256": "979b73d5f20d41aac4c308357ca7307a56431d26896ed4d2b02ef2bd20587084",
       "seconds": 24.0,
-      "peakDbFS": -26.661,
-      "rmsDbFS": -40.743,
+      "peakDbFS": -32.96,
+      "rmsDbFS": -49.678,
       "seamStepPcm": 0
     },
     {
@@ -377,10 +377,10 @@
     },
     {
       "asset": "apps/mobile/assets/audio/chapter5-cliffs.wav",
-      "sha256": "fbf798852f0e51b2629578d8a3ec9060ac28e6fc9d834d008a362a91b5b9a76c",
+      "sha256": "5ee08b284310763dd9d09fe4f6e8a0595a10dfe45fc757c8867e6fb1cb578892",
       "seconds": 24.0,
-      "peakDbFS": -35.956,
-      "rmsDbFS": -50.706,
+      "peakDbFS": -41.335,
+      "rmsDbFS": -57.619,
       "seamStepPcm": 0
     },
     {

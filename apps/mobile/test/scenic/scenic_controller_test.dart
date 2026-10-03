@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/gameplay/scenic/scenic_controller.dart';
 import 'package:journalocracy_mobile/gameplay/scenic/scenic_transition.dart';
+import 'package:journalocracy_mobile/gameplay/scenic/scenic_run.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/gouache_assets.dart';
 import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
 import 'package:journalocracy_mobile/gameplay/world/level_checkpoint.dart';
@@ -51,6 +52,69 @@ void main() {
   setUpAll(() async {
     stage = await ScenicStage.load((p) => File(p).readAsString());
   });
+  test('walking and Te Paki sandboarding never emit movement sounds', () async {
+    final audio = ScenicAudioProbe();
+    final c = ScenicController(
+      stage: stage,
+      audio: audio,
+      loadArt: (_) => emptyArt(),
+      saveCheckpoint: (_) async => true,
+      onCompleted: (_) {},
+    );
+    addTearDown(c.close);
+    await c.initialize();
+    for (var section = 0; section < stage.sections.length; section++) {
+      await c.inspect(section);
+      await c.resume();
+      for (var i = 0; i < 120; i++) {
+        c.step(const PlayerInputFrame(horizontal: 1));
+      }
+    }
+    await c.inspect(1);
+    await c.resume();
+    c.run.ride = ScenicRide.riding;
+    for (var i = 0; i < 240; i++) {
+      c.step(const PlayerInputFrame(horizontal: 1));
+    }
+    await Future<void>.delayed(Duration.zero);
+    expect(audio.regionalCues, isEmpty);
+  });
+  for (final pauseDuringStory in [false, true]) {
+    test(
+      'tower story handoff keeps pause intent separate: $pauseDuringStory',
+      () async {
+        final story = Completer<bool>();
+        final c = ScenicController(
+          stage: stage,
+          audio: AudioProbe(),
+          loadArt: (_) => emptyArt(),
+          saveCheckpoint: (_) async => true,
+          beforeTowerDeparture: () => story.future,
+          onCompleted: (_) {},
+        );
+        addTearDown(c.close);
+        await c.inspect(9);
+        await c.resume();
+        c.run.restoreStoryDeparture();
+        c.step(PlayerInputFrame.idle);
+        await Future<void>.delayed(Duration.zero);
+        expect(c.storyPending, true);
+        expect(c.run.paused, false);
+        final before = c.run.ticks;
+        ticks(c, 120);
+        expect(c.run.ticks, before);
+        if (pauseDuringStory) await c.pause();
+        story.complete(true);
+        await Future<void>.delayed(Duration.zero);
+        expect(c.storyPending, false);
+        expect(c.run.paused, pauseDuringStory);
+        if (!pauseDuringStory) {
+          ticks(c, 1);
+          expect(c.transitioning, true);
+        }
+      },
+    );
+  }
   test('scenic autosaves are silent; one accepted Interact emits one cue and haptic', () async {
     final audio = ScenicAudioProbe(), pulses = <HapticStrength>[];
     var saves = 0;
@@ -258,6 +322,8 @@ void main() {
       addTearDown(c.close);
       await c.initialize();
       await c.resume();
+      final pauseStates = <bool>[];
+      c.addListener(() => pauseStates.add(c.run.paused));
       reachExit(c);
       await Future<void>.delayed(Duration.zero);
       expect(c.busy, false);
@@ -275,6 +341,8 @@ void main() {
       ticks(c, 16);
       expect(c.cover, ScenicCover.none);
       expect(c.run.sectionIndex, 1);
+      expect(c.run.paused, false);
+      expect(pauseStates, isNot(contains(true)));
       expect(c.run.world.player.velocityX, 0);
     },
   );

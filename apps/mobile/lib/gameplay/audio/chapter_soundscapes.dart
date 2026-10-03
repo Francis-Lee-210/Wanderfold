@@ -11,7 +11,7 @@ const chapterSoundscapes = <String, String>{
   '5-2/cliff': 'audio/chapter5-cliffs.wav',
   '5-2/summit': 'audio/chapter5-dawn.wav',
   '5-3/forest': 'audio/chapter5-birds.wav',
-  '5-3/dunes': 'audio/scenic-dunes.wav',
+  '5-3/dunes': 'audio/scenic-dunes-sea.wav',
   '5-3/beach': 'audio/scenic-sea.wav',
   '5-3/geothermal': 'audio/scenic-steam.wav',
   '5-3/napier': 'audio/scenic-town.wav',

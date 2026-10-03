@@ -150,9 +150,9 @@ void main() {
       await audio.setAmbience('audio/chapter5-birds.wav');
       await audio.setScene(active: true, music: true);
       expect(players.first.plays, ['audio/chapter5-birds.wav']);
-      await audio.setAmbience('audio/scenic-dunes.wav');
+      await audio.setAmbience('audio/scenic-dunes-sea.wav');
       expect(players, hasLength(5));
-      expect(players[4].plays, ['audio/scenic-dunes.wav']);
+      expect(players[4].plays, ['audio/scenic-dunes-sea.wav']);
       expect(players.first.audible, false);
       expect(players[4].audible, true);
       expect(players[4].volumes.last, .7);

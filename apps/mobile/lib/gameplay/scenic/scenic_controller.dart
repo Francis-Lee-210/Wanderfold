@@ -104,14 +104,28 @@ class ScenicController extends ChangeNotifier {
   Future<void> _towerStory() async {
     if (storyPending || beforeTowerDeparture == null) return;
     storyPending = true;
-    await pause();
-    final activity = _activity;
+    final activity = ++_activity;
+    haptics.cancel();
+    _performanceActive = false;
+    run.world.clearInput();
+    _notify();
     try {
+      await _stopRowing();
+      await _audio(audio.stop());
+      await persist();
+      if (closed || activity != _activity) return;
       final proceed = await beforeTowerDeparture!();
       if (closed) return;
       _towerStoryHandled = proceed;
-      if (proceed && activity == _activity) await resume();
+      if (activity == _activity) {
+        if (proceed) {
+          await resume();
+        } else {
+          run.setPaused(true);
+        }
+      }
     } catch (_) {
+      run.setPaused(true);
       saveError = 'The story could not be opened. Continue to retry; your tower progress is kept.';
     } finally {
       storyPending = false;
@@ -381,26 +395,20 @@ class ScenicController extends ChangeNotifier {
     }
     final surf = run.sequence == ScenicSequence.surf;
     final fireworks = run.sequence == ScenicSequence.fireworks;
-    if ((surf ||
-            fireworks ||
-            (run.world.player.velocityX.abs() > 20 && !run.cinematic)) &&
+    final rowingSound =
+        run.ride == ScenicRide.riding &&
+        run.section.travel == 'row' &&
+        run.world.player.velocityX.abs() > 20 &&
+        !run.cinematic;
+    if ((surf || fireworks || rowingSound) &&
         ambientSeconds >= _cueAt &&
         audio is RegionalGameAudio) {
-      final riding = run.ride == ScenicRide.riding;
       final cue = fireworks
           ? 'fireworks'
           : surf
           ? 'surf'
-          : riding
-          ? run.section.travel
-          : 'footstep';
-      _cueAt =
-          ambientSeconds +
-          (fireworks
-              ? 2
-              : riding
-              ? 1.2
-              : .4);
+          : 'row';
+      _cueAt = ambientSeconds + (fireworks ? 2 : 1.2);
       unawaited(
         _audio(
           (audio as RegionalGameAudio).playAmbientCue('audio/scenic-$cue.wav'),

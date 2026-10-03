@@ -17,6 +17,9 @@ import wave
 ROOT = Path(__file__).resolve().parents[2]
 RATE = 22050
 CHECK = '--check' in sys.argv
+sys.path.insert(0, str(ROOT / 'scripts/alpine'))
+sys.dont_write_bytecode = True
+from weather import Wind
 SCENES = {
     '5-1': {
         'pasture': ('chapter5-pasture', 'Meadow strings and birds'),
@@ -34,14 +37,14 @@ SCENES = {
     },
     '5-3': {
         'forest': ('chapter5-birds', 'Waipoua birds and leaf air, without a music pad'),
-        'dunes': ('scenic-dunes', 'Sand and coastal wind'),
+        'dunes': ('scenic-dunes-sea', 'Quiet coastal sea, without sand'),
         'beach': ('scenic-sea', 'Gentle surf'),
         'geothermal': ('scenic-steam', 'Relaxing Rotorua score, without water'),
         'napier': ('scenic-town', 'Town dusk; existing live duet retained'),
         'queenstown': ('scenic-lake', 'Lake air'),
         'milford': ('scenic-fjord', 'Waterfall and fjord air'),
         'tekapo': ('scenic-stars', 'Night-sky bells'),
-        'street': ('scenic-city', 'Auckland traffic and crowd murmur, without sea'),
+        'street': ('scenic-city', 'Gentle crowd cheers, without sea or traffic'),
         'tower': ('scenic-tower', 'Sky Tower piano, without sea'),
         'orchard': ('chapter5-orchard', 'Warm plucked strings and soft watermill rhythm'),
     },
@@ -86,6 +89,7 @@ def render(kind, checkpoint=False, variant=0):
     rng = random.Random(f'{kind}/{variant}')
     data = bytearray()
     low = 0.0
+    wind = Wind(884 if kind == 'storm' else 885, seconds)
     motifs = {
         'pasture': [62, 66, 69, 74, 69, 66, 64, 69],
         'depths': [57, 64, 69, 76], 'river': [62, 69, 71, 66],
@@ -130,7 +134,7 @@ def render(kind, checkpoint=False, variant=0):
                     if 0 < age < .4:
                         value += .012 * (1 - math.exp(-age * 180)) * math.exp(-age * 15) * math.sin(2 * math.pi * (1200 * age - 300 * age * age))
             if kind in ['storm', 'cliffs']:
-                value += low * (.38 if kind == 'storm' else .12) * (.75 + .25 * math.sin(2 * math.pi * t / 12))
+                value += wind.sample(t) * (.3 if kind == 'storm' else .12)
             if kind in ['lava', 'friends']:
                 value += .008 * math.sin(2 * math.pi * 55 * t) * (.7 + .3 * math.sin(2 * math.pi * t / 8))
             if kind == 'dawn':

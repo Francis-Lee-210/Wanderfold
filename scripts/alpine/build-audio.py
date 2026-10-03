@@ -6,6 +6,8 @@ import struct
 import wave
 import io
 import sys
+sys.dont_write_bytecode = True
+from weather import Wind, LightRain
 
 root = Path(__file__).resolve().parents[2]
 rate, seconds = 22050, 12
@@ -14,6 +16,7 @@ for name in ('rain', 'wind', 'refuge'):
     rng = random.Random(552)
     samples = []
     smooth = 0.0
+    wind, rain = Wind(552, seconds), LightRain(553)
     for i in range(rate * seconds):
         t = i / rate
         noise = rng.uniform(-1, 1)
@@ -21,9 +24,9 @@ for name in ('rain', 'wind', 'refuge'):
         # Crossfade-free loop edges. Low amplitude leaves speech comfortable.
         envelope = min(1, t / .3, (seconds - t) / .3)
         if name == 'rain':
-            value = noise * .035 + smooth * .35
+            value = rain.sample(t)
         elif name == 'wind':
-            value = smooth * (.7 + .3 * math.sin(2 * math.pi * t / 12))
+            value = wind.sample(t)
         else:
             # Fireside C-major phrase with a soft bass/chord accompaniment.
             value = sum(math.sin(2 * math.pi * hz * t) * .008
