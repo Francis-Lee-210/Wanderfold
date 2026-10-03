@@ -30,15 +30,8 @@ void paintGouachePrismBridge(
     origin + Offset(math.cos(angle), math.sin(angle)) * (b.width + 35),
     Paint()
       ..color = const Color(0xfff1d9ab)
-      ..strokeWidth = 2,
-  );
-  label(
-    state.active
-        ? 'CROSS'
-        : state.inputValue == null
-        ? 'Stand on the gold mark'
-        : 'ALIGN · ${(state.progress * 100).round()}%',
-    Offset(b.left - 76, b.top - 18),
+      ..strokeWidth = 4
+      ..strokeCap = StrokeCap.round,
   );
   if (state.foldProgress > 0) {
     final deck = Rect.fromLTWH(b.left, b.bottom - 32, b.width, 12);

@@ -298,7 +298,9 @@ void main() {
         final target = spec.$2 == ChannelSource.tiltX ? 700 : 0;
         hold(target, 300);
         expect(w.mechanisms!.view(v.entity.id).active, false);
+        expect(w.cavern!.stationReady(v.entity.id), false);
         hold(spec.$2 == ChannelSource.tiltX ? 0 : 200, 30);
+        expect(w.cavern!.stationReady(v.entity.id), true);
         hold(target, 400);
         expect(w.mechanisms!.view(v.entity.id).active, true);
       }

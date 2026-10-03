@@ -379,6 +379,22 @@ class _AlpinePageState extends State<AlpinePage>
 
   String get instruction => conciseGameplayText(_detailedInstruction);
 
+  IconData get _instructionIcon {
+    final r = controller.run, alpine = r.world.alpine;
+    if (r.cinematic || r.section.scenic) return Icons.landscape_outlined;
+    if (controller.preparingSound) return Icons.mic_none;
+    if (alpine?.climbing == true || alpine?.ropeTaut == true) {
+      return Icons.height;
+    }
+    if (alpine?.storm != null) return Icons.mic_none;
+    final stations = r.world.nearbyStations;
+    if (stations.isNotEmpty) {
+      final v = r.world.mechanisms!.view(stations.first);
+      return v.active ? Icons.lock_outline : mechanismHintIcon(v.entity.kind);
+    }
+    return Icons.hiking;
+  }
+
   @override
   Widget build(BuildContext context) {
     final preferences = PreferencesScope.maybeOf(context);
@@ -469,9 +485,7 @@ class _AlpinePageState extends State<AlpinePage>
                           alignment: Alignment.topRight,
                           child: SensorGameplayHint(
                             text: instruction,
-                            icon: r.section.scenic
-                                ? Icons.landscape_outlined
-                                : Icons.mic_none,
+                            icon: _instructionIcon,
                             onTap: () => _pause(_Menu.help),
                           ),
                         ),

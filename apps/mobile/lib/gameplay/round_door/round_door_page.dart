@@ -316,6 +316,19 @@ class _RoundDoorPageState extends State<RoundDoorPage>
 
   String get instruction => conciseGameplayText(_detailedInstruction);
 
+  IconData get _instructionIcon {
+    if (c.preparingSound) return Icons.mic_none;
+    if (c.run.cinematic) return Icons.chat_bubble_outline;
+    if (c.run.glide.active) return Icons.arrow_upward;
+    final rescue = c.run.rescue;
+    if (rescue != null && !rescue.closed && rescue.atFarControl(c.run.world)) {
+      return Icons.screen_rotation;
+    }
+    if (rescue?.nearbyEcho(c.run.world) != null) return Icons.mic_none;
+    if (c.stationKind case final kind?) return mechanismHintIcon(kind);
+    return Icons.hiking;
+  }
+
   @override
   Widget build(BuildContext context) {
     final prefs = PreferencesScope.maybeOf(context);
@@ -403,9 +416,7 @@ class _RoundDoorPageState extends State<RoundDoorPage>
                           alignment: Alignment.topRight,
                           child: SensorGameplayHint(
                             text: instruction,
-                            icon: r.cinematic
-                                ? Icons.auto_awesome
-                                : Icons.landscape_outlined,
+                            icon: _instructionIcon,
                             onTap: () => _pause(_Menu.help),
                           ),
                         ),

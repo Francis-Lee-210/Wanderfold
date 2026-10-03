@@ -37,13 +37,15 @@ class RoundDoorScene extends CustomPainter {
   bool get pastoral =>
       ['village', 'threshold', 'feast'].contains(run.section.zone);
   double get time => run.elapsedSeconds;
+  void _signTexture(Canvas canvas, Rect bounds) =>
+      assets.draw(canvas, pastoral ? 'grass-fill' : 'ash-fill', bounds);
   void sprite(Canvas c, String name, Rect target, {double opacity = 1}) =>
       assets.draw(
         c,
         name,
         target,
         opacity: opacity,
-        filterQuality: FilterQuality.high,
+        filterQuality: FilterQuality.low,
       );
   void actor(
     Canvas c,
@@ -452,13 +454,6 @@ class RoundDoorScene extends CustomPainter {
     _water(c, Rect.fromLTRB(b.left, water, b.right, 576));
     sprite(c, 'waterwheel', const Rect.fromLTWH(230, 366, 82, 114));
     sprite(c, 'sluice', const Rect.fromLTWH(309, 417, 56, 63));
-    c.drawLine(
-      const Offset(347, 454),
-      Offset(b.left + 10, water),
-      Paint()
-        ..color = const Color(0xffbc9461)
-        ..strokeWidth = 2,
-    );
     sprite(
       c,
       'float-deck',
@@ -474,7 +469,16 @@ class RoundDoorScene extends CustomPainter {
     c.clipRect(const Rect.fromLTWH(322, 435, 25, 35));
     sprite(c, 'float-deck', Rect.fromLTWH(322, 445 - rise * 15, 25, 24));
     c.restore();
-    _label(c, 'WATER LEVEL', const Offset(286, 399));
+    paintChapterStationSign(
+      c,
+      const Offset(379, 480),
+      material: ChapterCueMaterial.timber,
+      symbol: ChapterCueSymbol.water,
+      ready: state.departureReady,
+      nearby: state.inputValue != null,
+      complete: rise >= .98,
+      paintTexture: _signTexture,
+    );
     // Storage-cellar mouths explain where the repeated deliveries enter/leave.
     for (final route in run.section.course.deliveries) {
       for (final x in [route.left, route.right]) {
@@ -644,6 +648,10 @@ class RoundDoorScene extends CustomPainter {
   }
 
   void _mechanisms(Canvas c, Rect view) {
+    final nearby = world.nearbyStations.toSet();
+    final checkpoints = run.section.document.entities
+        .where((e) => e.kind == ComponentKind.checkpoint)
+        .toList();
     for (final e in run.section.document.entities) {
       final b = Rect.fromLTWH(
         e.x * 32.0,
@@ -706,9 +714,6 @@ class RoundDoorScene extends CustomPainter {
               e.x * 32 + 16 == run.afterSceneAnchor) {
             break;
           }
-          final checkpoints = run.section.document.entities
-              .where((entity) => entity.kind == ComponentKind.checkpoint)
-              .toList();
           final lit = world.isCheckpointVisited(checkpoints.indexOf(e));
           c.drawOval(
             Rect.fromCenter(
@@ -742,13 +747,6 @@ class RoundDoorScene extends CustomPainter {
             (mark.x + .5) * 32,
             (mark.y + mark.height) * 32.0,
           );
-          c.drawLine(
-            station.translate(12, -7),
-            Offset(b.left, b.top + 5),
-            Paint()
-              ..color = const Color(0xffb69166)
-              ..strokeWidth = 2,
-          );
           sprite(
             c,
             'bridge-control',
@@ -769,7 +767,9 @@ class RoundDoorScene extends CustomPainter {
             : pastoral
             ? ChapterCueMaterial.timber
             : ChapterCueMaterial.obsidian,
-        nearby: world.nearbyStations.contains(e.id),
+        nearby: nearby.contains(e.id),
+        ready: world.cavern?.stationReady(e.id) ?? state.inputValue != null,
+        paintTexture: _signTexture,
         time: run.elapsedSeconds,
         reducedMotion: reducedMotion,
       );
@@ -804,64 +804,29 @@ class RoundDoorScene extends CustomPainter {
       final x = course.plates[i],
           occupied = (rescue.friends[i].x - x).abs() < 1;
       _pressurePlate(c, x, width: 42, pressed: occupied);
-      final wire = Path()
-        ..moveTo(x, 480)
-        ..lineTo(x, 491)
-        ..lineTo(535, 491)
-        ..lineTo(535, 468);
-      c.drawPath(
-        wire,
-        Paint()
-          ..color = occupied ? const Color(0xffe2b576) : const Color(0xff716059)
-          ..strokeWidth = 2
-          ..style = PaintingStyle.stroke,
-      );
-    }
-    if (!run.cinematic) {
-      _label(
+      paintChapterStationSign(
         c,
-        m.view(course.coopBridge).active
-            ? 'COUNTERWEIGHTS LOCKED'
-            : 'TWO FRIENDS · ONE CRANK',
-        const Offset(396, 397),
+        Offset(x - 30, 480),
+        material: ChapterCueMaterial.obsidian,
+        symbol: ChapterCueSymbol.friends,
+        ready: occupied,
+        nearby: occupied,
+        complete: m.view(course.coopBridge).active,
+        paintTexture: _signTexture,
       );
     }
     final far = course.farCheckpoint, bridge = m.view(course.rescueBridge);
     sprite(c, 'bridge-control', Rect.fromLTWH(far - 19, 435, 38, 45));
-    c.drawLine(
-      Offset(bridge.bounds.right, 486),
-      Offset(far, 473),
-      Paint()
-        ..color = const Color(0xffbb9567)
-        ..strokeWidth = 2,
+    paintChapterStationSign(
+      c,
+      Offset(far + 36, 480),
+      material: ChapterCueMaterial.obsidian,
+      symbol: ChapterCueSymbol.tilt,
+      ready: rescue.reverseReady && rescue.allFar(world),
+      nearby: rescue.atFarControl(world),
+      complete: rescue.closed,
+      paintTexture: _signTexture,
     );
-    if (!run.cinematic) {
-      _label(
-        c,
-        rescue.closed
-            ? 'CROSSING SECURED'
-            : rescue.reverseReady
-            ? 'TILT LEFT · RAISE BRIDGE'
-            : 'HOLD LEVEL · READY THE CRANK',
-        Offset(far - 52, 414),
-      );
-    }
-    if (rescue.atFarControl(world) && !rescue.closed && !run.cinematic) {
-      final progress = rescue.reverseReady
-          ? rescue.reverseTicks / 30
-          : rescue.neutralTicks / 22;
-      final bar = Rect.fromLTWH(far - 48, 430, 96, 3);
-      c.drawRect(bar, Paint()..color = const Color(0xff534d4a));
-      c.drawRect(
-        Rect.fromLTWH(
-          bar.left,
-          bar.top,
-          bar.width * progress.clamp(0.0, 1.0),
-          bar.height,
-        ),
-        Paint()..color = const Color(0xffeac077),
-      );
-    }
     if (rescue.fireStarted && !rescue.closed) {
       final phase = world.flames!.views
           .firstWhere((v) => v.entity.id == course.protectionVent)
@@ -899,21 +864,26 @@ class RoundDoorScene extends CustomPainter {
       );
       final source = course.echoTargets[i];
       sprite(c, 'echo-stone', Rect.fromLTWH(source - 20, 436, 40, 44));
-      _label(
+      paintChapterStationSign(
         c,
-        rescue.usedEchoes.contains(i) ? 'ECHO SPENT' : 'CLAP TO ECHO',
-        Offset(x - 36, 419),
+        Offset(x - 43, 480),
+        material: ChapterCueMaterial.obsidian,
+        symbol: ChapterCueSymbol.echo,
+        ready: !rescue.usedEchoes.contains(i),
+        nearby: rescue.nearbyEcho(world) == i,
+        complete: rescue.usedEchoes.contains(i),
+        paintTexture: _signTexture,
       );
       if (rescue.lastEcho == i && rescue.echoSeconds > 0) {
-        for (var j = 0; j < 3; j++) {
-          final u = ((2.8 - rescue.echoSeconds) * 1.1 + j / 3) % 1;
-          c.drawCircle(
-            Offset(source, 447),
-            8 + u * 40,
-            Paint()
-              ..color = Color.fromRGBO(175, 225, 221, 1 - u)
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = 2,
+        for (var j = 0; j < 9; j++) {
+          final u = ((2.8 - rescue.echoSeconds) * .45 + j / 9) % 1;
+          final at = Offset(
+            source + math.sin(j * 2.4) * (8 + u * 22),
+            445 - u * 40,
+          );
+          c.drawOval(
+            Rect.fromCenter(center: at, width: 3, height: 5),
+            Paint()..color = Color.fromRGBO(202, 235, 197, (1 - u) * .8),
           );
         }
       }

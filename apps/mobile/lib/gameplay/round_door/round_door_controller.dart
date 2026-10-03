@@ -152,19 +152,47 @@ class RoundDoorController extends ChangeNotifier {
   }
 
   Set<String> get _assetIds => {
-    'hero-cloak-v1',
-    'hero-motion-v2',
-    'volcanic-props-v2',
-    'village-props-v2',
-    'basalt-crumble-v2',
     'terrain-props-v1',
-    'portal-feast-v1',
-    'orchard-fittings-v1',
-    'painted-fluids-v1',
+    'orchard-fittings-v1', // Checkpoint lamps are shared by every region.
+    if (run.section.zone == 'village') ...{
+      'village-props-v2',
+      'painted-fluids-v1',
+    },
+    if (['threshold', 'feast'].contains(run.section.zone)) ...{
+      'hero-cloak-v1',
+      'hero-motion-v2',
+      'portal-feast-v1',
+      'hero-gifts-v1',
+      'grey-wizard-v5',
+      'hero-story-v2',
+    },
+    if (run.section.zone == 'threshold') 'threshold-mound-v1',
+    if (run.section.zone == 'ash') 'portal-feast-v1',
+    if (['village', 'threshold', 'feast'].contains(run.section.zone)) ...{
+      'hero-bare-v1',
+      run.section.zone == 'feast'
+          ? 'meadow-village-night-v2'
+          : 'meadow-village-day-v2',
+    } else ...{
+      'hero-cloak-v1',
+      'hero-motion-v2',
+      'mordor-distance-v1',
+      'volcanic-props-v2',
+      'flame-frames-v1',
+    },
+    if (run.section.zone == 'causeway') ...{
+      'basalt-crumble-v2',
+      'painted-fluids-v1',
+    },
     if (['ash', 'companions'].contains(run.section.zone)) 'pressure-plate-v1',
     if (run.section.zone == 'return') ...{
       'obsidian-portal-v1',
       'volcanic-spikes-v1',
+    },
+    if (run.section.zone == 'companions') ...{
+      'village-friends-v4',
+      'rescue-gate-v1',
+      'cinder-beast-v3',
     },
     if (run.section.zone == 'feast') ...{
       'feast-cottage-v1',
@@ -172,23 +200,6 @@ class RoundDoorController extends ChangeNotifier {
       'hero-brush-raise-v2',
       'hero-brush-motion-v1',
     },
-    'flame-frames-v1',
-    if (run.section.zone == 'threshold') 'threshold-mound-v1',
-    if (['village', 'threshold', 'feast'].contains(run.section.zone)) ...{
-      'hero-bare-v1',
-      'hero-gifts-v1',
-      'grey-wizard-v5',
-      'hero-story-v2',
-      run.section.zone == 'feast'
-          ? 'meadow-village-night-v2'
-          : 'meadow-village-day-v2',
-    } else
-      'mordor-distance-v1',
-    if (run.section.zone == 'companions') ...{
-      'village-friends-v4',
-      'rescue-gate-v1',
-    },
-    if (run.section.zone == 'companions') 'cinder-beast-v3',
   };
   Future<void> initialize() async {
     if (_loading case final pending?) await pending;
@@ -198,6 +209,7 @@ class RoundDoorController extends ChangeNotifier {
       try {
         final next = await GouacheAssets.load(
           root: 'assets/art/round-door',
+          maxDecodeWidth: 1024,
           extraRoot: zone == 'feast' ? cameoArtRoot : null,
           extraAssetIds: cameoBanquetAssets,
           extraMaxDecodeWidth: 1024,

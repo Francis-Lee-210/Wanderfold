@@ -14,12 +14,14 @@ class LevelHud extends StatelessWidget {
     this.onRestart,
     this.onTogglePause,
     this.textColor = PaperPalette.ink,
+    this.attemptTextColor,
   });
   final String title;
   final int attempts;
   final bool paused;
   final VoidCallback? onExit, onRestart, onTogglePause;
   final Color textColor;
+  final Color? attemptTextColor;
 
   @override
   Widget build(BuildContext context) => Row(
@@ -39,7 +41,11 @@ class LevelHud extends StatelessWidget {
           ),
         ),
       ),
-      SceneText('Attempt $attempts', color: textColor, size: 13),
+      SceneText(
+        'Attempt $attempts',
+        color: attemptTextColor ?? textColor,
+        size: 13,
+      ),
       const SizedBox(width: 8),
       IconButton.filledTonal(
         tooltip: 'Restart options',

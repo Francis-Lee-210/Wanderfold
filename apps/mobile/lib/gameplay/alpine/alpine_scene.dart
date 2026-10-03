@@ -80,8 +80,11 @@ class AlpineScene extends CustomPainter {
             : null,
         filterQuality: FilterQuality.high,
       );
+  Set<String> _nearbyStations = {};
+
   @override
   void paint(Canvas c, Size size) {
+    _nearbyStations = world.nearbyStations.toSet();
     if (run?.section.scenic == true) {
       _scenic(c, size);
       return;
@@ -375,7 +378,9 @@ class AlpineScene extends CustomPainter {
           : rainy
           ? ChapterCueMaterial.timber
           : ChapterCueMaterial.snow,
-      nearby: world.nearbyStations.contains(e.id),
+      nearby: _nearbyStations.contains(e.id),
+      ready: world.cavern?.stationReady(e.id) ?? state.inputValue != null,
+      paintTexture: (c, r) => sprite(c, 'bridge', r),
       time: time,
       reducedMotion: reducedMotion,
     );

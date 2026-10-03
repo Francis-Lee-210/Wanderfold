@@ -327,6 +327,11 @@ class CavernMechanics {
     return false;
   }
 
+  /// Read-only view of the same arming state that admits the player's gesture.
+  /// Presentation must not guess readiness from proximity or elapsed wall time.
+  bool stationReady(String id) =>
+      _armedStations.contains(id) || _prismOrigins.containsKey(id);
+
   /// Preserve legacy bridge simulation, but require a deliberate gesture in
   /// this continuous-input stage. Ordinary levels do this via Start aiming.
   WorldInputFrame deliberateStations(

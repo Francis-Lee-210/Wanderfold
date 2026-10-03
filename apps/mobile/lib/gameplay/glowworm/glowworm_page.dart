@@ -371,6 +371,31 @@ class _GlowwormPageState extends State<GlowwormPage>
 
   String get _instruction => conciseGameplayText(_detailedInstruction);
 
+  IconData get _instructionIcon {
+    final r = controller.run;
+    if (r.inMeeting) return Icons.chat_bubble_outline;
+    if (r.section.ferry) return Icons.sailing_outlined;
+    if (controller.microphone &&
+        controller.capture.soundPreparationHint != null) {
+      return Icons.mic_none;
+    }
+    final stations = r.world.nearbyStations;
+    if (stations.isNotEmpty) {
+      final v = r.world.mechanisms!.view(stations.first);
+      return v.active ? Icons.lock_outline : mechanismHintIcon(v.entity.kind);
+    }
+    if (r.world.cavern
+            ?.of(ComponentKind.slideZone)
+            .any(
+              (e) =>
+                  r.player.x >= e.x * 32 && r.player.x <= (e.x + e.width) * 32,
+            ) ==
+        true) {
+      return Icons.screen_rotation;
+    }
+    return r.section.zone == 'pasture' ? Icons.arrow_upward : Icons.mic_none;
+  }
+
   @override
   Widget build(BuildContext context) {
     final preferences = PreferencesScope.maybeOf(context);
@@ -500,11 +525,7 @@ class _GlowwormPageState extends State<GlowwormPage>
                           child: SensorGameplayHint(
                             key: const ValueKey('sensor-gameplay-hint'),
                             text: _instruction,
-                            icon: r.section.ferry
-                                ? Icons.sailing_outlined
-                                : r.section.zone == 'pasture'
-                                ? Icons.screen_rotation
-                                : Icons.mic_none,
+                            icon: _instructionIcon,
                             onTap: () => _showMenu(_CaveMenu.help),
                           ),
                         ),

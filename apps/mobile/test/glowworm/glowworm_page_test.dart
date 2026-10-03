@@ -16,6 +16,7 @@ import 'package:journalocracy_mobile/gameplay/level_hud.dart';
 import 'package:journalocracy_mobile/gameplay/sensor_gameplay_hint.dart';
 import 'package:journalocracy_mobile/presentation/paper_palette.dart';
 import 'package:journalocracy_mobile/preferences/player_preferences.dart';
+import 'package:journalocracy_mobile/levels/component_catalogue.dart';
 
 import 'sectioned_run_test.dart' as fixture;
 import '../campaign/campaign_widget_test.dart' show routeFrames, tapText;
@@ -104,6 +105,21 @@ void main() {
       await sample(.025);
       expect(c.run.world.cavern!.lampSeconds, greaterThan(0));
       expect(c.run.world.cavern!.swarms.any((s) => s.remaining > 0), true);
+      expect(
+        tester.widget<SensorGameplayHint>(find.byType(SensorGameplayHint)).icon,
+        Icons.mic_none,
+      );
+      final slide = c.run.section.document.entities.firstWhere(
+        (e) => e.kind == ComponentKind.slideZone,
+      );
+      c.run.world.placeAtSafeSupport(x: (slide.x + 2) * 32.0, feet: 768);
+      await sample(.001);
+      expect(
+        tester.widget<SensorGameplayHint>(find.byType(SensorGameplayHint)).icon,
+        Icons.screen_rotation,
+      );
+      expect(find.text('Level, then tilt to slide.'), findsOneWidget);
+      await captureSensorGame(tester, 'slide-context-and-flat-hud');
       await c.pause(save: false);
       await c.resume();
       await sample(.001);

@@ -90,8 +90,11 @@ class GouacheScene extends CustomPainter {
     p.paint(canvas, at - Offset(p.width / 2, p.height / 2));
   }
 
+  Set<String> _nearbyStations = {};
+
   @override
   void paint(Canvas c, Size size) {
+    _nearbyStations = world.nearbyStations.toSet();
     canvas = c;
     _nearPaddles.clear();
     _restingPaddleOpacity = 0;
@@ -496,7 +499,9 @@ class GouacheScene extends CustomPainter {
           : pasture
           ? ChapterCueMaterial.timber
           : ChapterCueMaterial.limestone,
-      nearby: world.nearbyStations.contains(e.id),
+      nearby: _nearbyStations.contains(e.id),
+      ready: world.cavern?.stationReady(e.id) ?? v.inputValue != null,
+      paintTexture: (c, r) => assets.draw(c, 'bridge', r),
       time: time,
       reducedMotion: reducedMotion,
     );
