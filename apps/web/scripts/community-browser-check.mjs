@@ -86,13 +86,25 @@ async function signIn(page, client) {
 }
 
 async function restoreSession(page, client, role = 'Author') {
+  await useSession(page, client)
+  await page.goto(webOrigin)
+  await page.getByText(`${client.email} · Verified email · Signed in · ${role}`).waitFor()
+}
+
+async function useSession(page, client) {
   const cookies = client.cookie.split(/;\s*/).map(cookie => {
     const separator = cookie.indexOf('=')
     return { name: cookie.slice(0, separator), value: cookie.slice(separator + 1), url: webOrigin, httpOnly: true, sameSite: 'Lax' }
   })
+  await page.context().clearCookies()
   await page.context().addCookies(cookies)
-  await page.goto(webOrigin)
-  await page.getByText(`${client.email} · Verified email · Signed in · ${role}`).waitFor()
+}
+
+async function switchCommunitySession(page, client) {
+  await useSession(page, client)
+  const response = page.waitForResponse(value => value.url() === `${authUrl}/api/v1/me` && value.status() === 200)
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+  await response
 }
 
 async function makeApprovedMap(owner, moderator, name, document) {
@@ -125,7 +137,6 @@ async function noHorizontalOverflow(page, browserName, route, width) {
 }
 
 async function journey(browserType, browserName, document) {
-  await services.database.rateLimit.deleteMany()
   const owner = await register(`${browserName}-map-owner`)
   const moderator = await register(`${browserName}-moderator`)
   const member = await register(`${browserName}-member`)
@@ -153,11 +164,13 @@ async function journey(browserType, browserName, document) {
   const memberContext = await browser.newContext({ viewport: { width: 1440, height: 900 } })
   const reporterContext = await browser.newContext({ viewport: { width: 1440, height: 900 } })
   const moderatorContext = await browser.newContext({ viewport: { width: 1440, height: 900 } })
+  const guestContext = await browser.newContext({ viewport: { width: 1440, height: 900 } })
   const memberPage = await memberContext.newPage()
   const reporterPage = await reporterContext.newPage()
   const moderatorPage = await moderatorContext.newPage()
+  const guestPage = await guestContext.newPage()
   const errors = []
-  for (const page of [memberPage, reporterPage, moderatorPage]) page.on('pageerror', error => errors.push(`${browserName}: ${error.message}`))
+  for (const page of [memberPage, reporterPage, moderatorPage, guestPage]) page.on('pageerror', error => errors.push(`${browserName}: ${error.message}`))
   let postId
   try {
     await signIn(memberPage, member)
@@ -196,6 +209,34 @@ async function journey(browserType, browserName, document) {
     assert.equal(firstAttemptValue.comment.floorNumber, retryValue.comment.floorNumber)
     assert.equal(retryValue.created, false)
     await request(member, `/api/v1/community/forum/posts/${postId}/comments`, { ...retryBody, body: 'Different content under the same request ID.' }, 'POST', 409)
+    const firstPage = await (await request(null, `/api/v1/community/forum/posts/${postId}/comments?limit=2`)).json()
+    assert.equal(firstPage.nextCursor, '2')
+    assert.equal(firstPage.items[1].deleted, true)
+    const continued = await (await request(null, `/api/v1/community/forum/posts/${postId}/comments?limit=2&cursor=${firstPage.nextCursor}`)).json()
+    assert.deepEqual(continued.items.map(item => item.floorNumber), [3, 4], 'Returned floor cursors continue without renumbering deleted floors')
+
+    await memberPage.reload()
+    const editableFloor = memberPage.locator('#floor-3')
+    await editableFloor.getByRole('button', { name: 'Edit', exact: true }).click()
+    const editBody = `${browserName} retained floor edit after a failed connection.`
+    await editableFloor.getByLabel('Edit floor #3').fill(editBody)
+    const commentUrl = `${authUrl}/api/v1/community/forum/comments/${continued.items[0].id}`
+    let failEdit = true
+    await memberPage.route(commentUrl, async route => {
+      if (route.request().method() === 'PATCH' && failEdit) {
+        failEdit = false
+        await route.abort('failed')
+      } else await route.continue()
+    })
+    await editableFloor.getByRole('button', { name: 'Save floor edit' }).click()
+    await editableFloor.getByRole('alert').waitFor()
+    assert.equal(await editableFloor.getByLabel('Edit floor #3').inputValue(), editBody, 'A failed floor edit retains its text')
+    const stillSaved = await (await request(null, `/api/v1/community/forum/posts/${postId}/comments?afterFloor=2&limit=1`)).json()
+    assert.equal(stillSaved.items[0].body, continued.items[0].body, 'The failed connection did not write the edit')
+    await editableFloor.getByRole('button', { name: 'Retry floor edit' }).click()
+    await editableFloor.getByLabel('Edit floor #3').waitFor({ state: 'detached' })
+    await editableFloor.getByText(editBody, { exact: true }).waitFor()
+    await memberPage.unroute(commentUrl)
 
     await restoreSession(reporterPage, reporter)
     await reporterPage.goto(`${webOrigin}/community/forum/posts/${postId}`)
@@ -226,6 +267,21 @@ async function journey(browserType, browserName, document) {
     await memberPage.getByRole('link', { name: 'View post ↗' }).click()
     await memberPage.getByRole('heading', { name: `${browserName} edited map discussion` }).waitFor()
 
+    await memberPage.getByLabel('Your comment').fill(`${browserName} private unsent reply`)
+    await switchCommunitySession(memberPage, reporter)
+    await memberPage.waitForFunction(() => document.querySelector('.community-reply-composer textarea')?.value === '')
+    assert.equal(await memberPage.getByLabel('Your comment').inputValue(), '', 'An account switch discards the previous account’s reply draft')
+    await switchCommunitySession(memberPage, member)
+
+    await memberPage.goto(`${webOrigin}/community/forum/new`)
+    await memberPage.getByLabel('Post title').fill(`${browserName} private unfinished post`)
+    await memberPage.getByLabel('Post', { exact: true }).fill('Private draft content must not transfer to the next account.')
+    await switchCommunitySession(memberPage, reporter)
+    await memberPage.waitForFunction(() => document.querySelector('.community-post-editor textarea')?.value === '')
+    assert.equal(await memberPage.getByLabel('Post title').inputValue(), '', 'An account switch discards the previous account’s post title')
+    assert.equal(await memberPage.getByLabel('Post', { exact: true }).inputValue(), '', 'An account switch discards the previous account’s post body')
+    await switchCommunitySession(memberPage, member)
+
     await memberPage.goto(`${webOrigin}/community/stages/${map.publicationId}/versions/1`)
     await memberPage.getByRole('heading', { name: map.title }).waitFor()
     const vote = memberPage.getByRole('button', { name: 'Recommend this map' })
@@ -247,6 +303,13 @@ async function journey(browserType, browserName, document) {
     assert.equal(rank.reviewCount, 5)
     assert.equal(rank.rankingScore, 3.4, 'The disclosed 3-star prior with five prior reviews is applied')
     assert.equal(ratings.formula, 'rating-v1')
+
+    await guestPage.goto(`${webOrigin}/community/stages/${map.publicationId}/versions/1`)
+    await guestPage.locator('.community-player-reviews h3').filter({ hasText: '5 player reviews' }).waitFor()
+    await guestPage.getByText('A thoughtful route with a satisfying final fold.').waitFor()
+    assert.equal(await guestPage.locator('.community-review-form').count(), 0, 'Visitors can read reviews without receiving an editable private review form')
+    await guestPage.getByRole('link', { name: 'Sign in to write a player review ↗' }).waitFor()
+    await guestPage.screenshot({ path: join(evidence, `${browserName}-guest-feedback.png`), fullPage: true })
 
     await memberPage.goto(`${webOrigin}/community/rankings?sort=rating`)
     await memberPage.getByRole('heading', { name: 'Find a stage to play.' }).waitFor()
@@ -285,9 +348,9 @@ async function journey(browserType, browserName, document) {
     assert.deepEqual(errors, [], `${browserName}: browser errors`)
 
     console.log(`${browserName}: real PostgreSQL, authenticated forum floors/replies, retry and concurrency, moderation privacy, publication votes, fixed-version reviews, ranking threshold/formula and responsive Chromium/WebKit journeys passed`)
-    return { browser: browserName, postId, publicationId: map.publicationId, reviewCountAtRanking: 5, rankingScore: 3.4, browserErrors: errors.length }
+    return { browser: browserName, postId, publicationId: map.publicationId, reviewCountAtRanking: 5, rankingScore: 3.4, guestFeedbackVisible: true, numericFloorCursorContinued: true, accountSwitchClearsPostAndReply: true, failedFloorEditRetainedAndRetried: true, browserErrors: errors.length }
   } finally {
-    await memberContext.close(); await reporterContext.close(); await moderatorContext.close(); await browser.close()
+    await memberContext.close(); await reporterContext.close(); await moderatorContext.close(); await guestContext.close(); await browser.close()
     administrators.delete(moderator.id)
   }
 }
@@ -304,7 +367,12 @@ try {
   await vite.listen()
   const document = JSON.parse(await readFile(join(root, 'docs/evidence/2026-09-08-editor/authored-map.v2.json'), 'utf8'))
   const results = []
-  for (const [name, browserType] of [['chromium', chromium], ['webkit', webkit]]) results.push(await journey(browserType, name, document))
+  for (const [name, browserType] of [['chromium', chromium], ['webkit', webkit]]) {
+    // The real authentication counter permits five sign-ins/registrations per
+    // minute. Keep its normal window instead of clearing unrelated rate rows.
+    if (results.length) await new Promise(resolve => setTimeout(resolve, 61000))
+    results.push(await journey(browserType, name, document))
+  }
   await writeFile(join(evidence, 'acceptance.json'), JSON.stringify({ status: 'passed', generatedAt: new Date().toISOString(), scope: 'Real local Fastify API and dedicated PostgreSQL swaybound_test; authenticated browser journeys; no production service used.', results }, null, 2) + '\n')
 } finally {
   await vite?.close()

@@ -2,29 +2,21 @@ name: Community acceptance
 
 on:
   pull_request:
-    paths:
-      - '.github/workflows/community-acceptance.yml'
-      - 'apps/api/prisma/schema.prisma'
-      - 'apps/api/prisma/migrations/**'
-      - 'apps/api/src/app.ts'
-      - 'apps/api/src/community/**'
-      - 'apps/api/src/http/routes.ts'
-      - 'apps/api/src/services.ts'
-      - 'apps/web/src/community/**'
-      - 'apps/web/scripts/community-browser-check.mjs'
-      - 'docs/evidence/2026-09-08-editor/authored-map.v2.json'
-      - 'package.json'
-      - 'package-lock.json'
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: community-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   community-acceptance:
     if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: ${{ github.event_name == 'pull_request' && 10 || 15 }}
     services:
       postgres:
         image: postgres:16
