@@ -14,13 +14,26 @@ it('refreshes real page routes without turning API errors and asset misses into 
   const app = buildApp()
   app.register(async web => webRoutes(web, directory))
   try {
-    for (const url of ['/', '/account', '/reset-password?token=private', '/learn', '/projects/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', '/community/stages/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/versions/2']) {
+    const id = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
+    const pages = [
+      '/', '/account', '/reset-password?token=private', '/learn', `/projects/${id}`,
+      '/community', '/community/authoring', '/community/reports', '/community/moderation', '/community/blocked',
+      `/community/authors/${id}`, `/community/manage/${id}`, `/community/review/${id}`,
+      `/community/stages/${id}`, `/community/stages/${id}/versions/2`, `/community/stages/${id}/versions/200`,
+    ]
+    for (const url of pages) {
       const response = await app.inject({ url })
       expect(response.statusCode, url).toBe(200)
       expect(response.headers['content-type']).toContain('text/html')
       expect(response.headers['cache-control']).toBe('no-cache')
+      expect(response.headers['x-content-type-options']).toBe('nosniff')
+      expect(response.headers['referrer-policy']).toBe('no-referrer')
+      const head = await app.inject({ method: 'HEAD', url })
+      expect(head.statusCode, `HEAD ${url}`).toBe(200)
+      expect(head.headers['content-type']).toContain('text/html')
+      expect(head.body).toBe('')
     }
-    for (const url of ['/api/v1/missing', '/assets/missing.js', '/.env', '/unknown', '/community/stages/not-a-uuid', '/community/stages/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/versions/201', '/%2e%2e/package.json']) {
+    for (const url of ['/api/v1/missing', '/api/auth/missing', '/assets/missing.js', '/.env', '/unknown', '/projects/not-a-uuid', '/community/stages/not-a-uuid', `/community/stages/${id}/versions/0`, `/community/stages/${id}/versions/201`, '/%2e%2e/package.json']) {
       const response = await app.inject({ url })
       expect(response.statusCode, url).toBe(404)
       expect(response.headers['content-type']).not.toContain('text/html')
