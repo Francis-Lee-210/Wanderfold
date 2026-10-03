@@ -325,8 +325,9 @@ class _GlowwormPageState extends State<GlowwormPage>
 
   String get _instruction {
     final r = controller.run;
-    if (r.inMeeting)
+    if (r.inMeeting) {
       return 'Stay a while, or walk right to return to the cavern.';
+    }
     if (r.ferryPhase == FerryPhase.shore) return 'Walk right onto the shore.';
     if (r.onBoat) {
       return r.npcAboard

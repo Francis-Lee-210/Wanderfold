@@ -232,8 +232,9 @@ class ScenicRun {
     // Keep that pending completion until the farewell procession has left.
     if ((events.contains(LevelEvent.completed) ||
             world.phase == LevelPhase.completed) &&
-        readyToLeave)
+        readyToLeave) {
       _depart();
+    }
   }
 
   bool _approach(double anchor) {

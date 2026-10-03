@@ -319,6 +319,15 @@ SWAYBOUND_FLUTTER_SDK=/path/to/flutter bash scripts/scenic/build-preview.sh
 python3 -m http.server 8769 --bind 127.0.0.1 --directory apps/mobile/build/scenic-production-web
 ```
 
-The temporary browser wrapper leaves the mobile platform configuration unchanged. Browser preview saves are session-only; native preview saves use `swaybound/scenic-production-preview`. Use touch arrows or A/D to move, and the single **Interact** button, E or Space for contextual actions. This stage has no jumping or skip control. Surfing owns its movement; Milford uses rightward tilt with an arrow fallback when motion is unavailable. Tekapo retains its telescope/meteor interaction, followed by an explicit church/aurora interaction and a walk to the far-right endpoint. Only the solitary orchard exit completes 5-3.
+The temporary browser wrapper leaves the mobile platform configuration unchanged. Browser preview saves are session-only; native preview saves use `swaybound/scenic-production-preview`. Use touch arrows or A/D to move, and the single **Interact** button, E or Space for contextual actions. This stage has no jumping or skip control. Surfing owns its movement; Milford uses rightward tilt with an arrow fallback when motion is unavailable. Tekapo retains its telescope/meteor interaction, followed by an explicit church/aurora interaction and a walk to the far-right endpoint. Only the far-right orchard exit, after the four cameo NPCs have departed, completes 5-3.
 
 See the [implementation and test handoff](../../docs/SWAYBOUND_SCENIC_IMPLEMENTATION.md), [production gallery](../../art/nz-scenic-journey/production/index.html), and [design guide](../../docs/SWAYBOUND_CHAPTER_5_LEVEL_3_SCENIC_JOURNEY_GUIDE.md). Device performance and the user's complete playtest remain separate acceptance steps.
+
+## Chapter 5 teammate Easter eggs
+
+The final 5-3 orchard now has four teammate cameos who walk left, greet the
+traveller and leave before the far-right completion. The final 5-4 feast adds
+their table on the left. At the start of 5-1's Glowworm Cavern, walking all the
+way left enters an optional project meeting; walking right returns to the normal
+cavern start. See the [review routes, artwork, saves and local recovery guide](../../docs/SWAYBOUND_EASTER_EGGS_IMPLEMENTATION.md)
+and [runtime captures](../../docs/evidence/2026-10-03-teammate-cameos/README.md).

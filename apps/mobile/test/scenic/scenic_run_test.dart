@@ -353,12 +353,14 @@ void main() {
       final run = ScenicRun(stage)
         ..inspect(10)
         ..setPaused(false);
-      for (var i = 0; i < 180; i++)
+      for (var i = 0; i < 180; i++) {
         run.step(const PlayerInputFrame(horizontal: 1));
+      }
       final before = run.cameos.snapshot();
       run.setPaused(true);
-      for (var i = 0; i < 240; i++)
+      for (var i = 0; i < 240; i++) {
         run.step(const PlayerInputFrame(horizontal: -1));
+      }
       expect(run.cameos.snapshot(), before);
       final saved = LevelCheckpoint.decode(
         jsonDecode(jsonEncode(run.snapshot()!.toJson())),
@@ -367,7 +369,9 @@ void main() {
       expect(restored.cameos.snapshot(), before);
       expect(restored.paused, true);
       restored.setPaused(false);
-      for (var i = 0; i < 1400; i++) restored.step(PlayerInputFrame.idle);
+      for (var i = 0; i < 1400; i++) {
+        restored.step(PlayerInputFrame.idle);
+      }
       expect(restored.cameos.allExited, true);
       expect(
         restored.departure,
@@ -388,8 +392,9 @@ void main() {
     final run = ScenicRun(stage)
       ..inspect(10)
       ..setPaused(false);
-    for (var i = 0; i < 250; i++)
+    for (var i = 0; i < 250; i++) {
       run.step(const PlayerInputFrame(horizontal: 1));
+    }
     final old = run.snapshot()!.toJson()..remove('scenicCameos');
     final restored = ScenicRun(stage)..restore(LevelCheckpoint.decode(old));
     expect(restored.cameos.allExited, true);

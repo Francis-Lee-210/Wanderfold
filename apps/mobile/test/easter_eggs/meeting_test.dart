@@ -37,7 +37,9 @@ void main() {
     expect(run.meeting!.ticks, time);
     expect(run.player.x, x);
     run.setPaused(false);
-    for (var i = 0; i < 1000 && run.inMeeting; i++) walk(run, 1, 1);
+    for (var i = 0; i < 1000 && run.inMeeting; i++) {
+      walk(run, 1, 1);
+    }
     expect(run.inMeeting, false);
     expect(run.player.x, run.world.geometry.spawn.x);
     expect(run.player.velocityX, 0);

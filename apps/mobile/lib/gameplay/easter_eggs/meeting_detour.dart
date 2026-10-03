@@ -24,8 +24,9 @@ class MeetingDetour {
     final before = player;
     player = movement.step(state: player, input: input, world: _geometry);
     if (input.horizontal != 0) facing = input.horizontal.sign;
-    if (before.grounded && player.grounded)
+    if (before.grounded && player.grounded) {
       distance += (player.x - before.x).abs();
+    }
     return input.horizontal > 0 && player.x >= exitX;
   }
 
