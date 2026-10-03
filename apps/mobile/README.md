@@ -8,11 +8,11 @@ campaign numbering skips 2-2, so report the stage title and commit as well.
 
 This package contains the Android and iOS Flutter application. It uses Flutter 3.47.2 / Dart 3.13.2, Flame for presentation, and pure Dart movement/level simulation. **Play official levels** opens the offline journey with eighteen story stages across five chapters, four independent device experiments, guides, completion unlocks and persisted progress. Ordinary maps and bounded Chapter 5 regions use the same editor-exported V2 format; the retired Garden Steps asset remains available for historical compatibility; physical sensor and final whole-product acceptance remain separate. See [campaign operation and modification boundaries](../../docs/SWAYBOUND_CAMPAIGN.md). Debug builds retain **The first fold**, a bundled V1 integration room. **Built-in workshop sample** opens the fixed offline demo bundled as `assets/levels/workshop-trial.v2.json`. To test a map saved in the Web editor, use **Enter workshop playtest** with its QR code, test code or Swaybound link.
 
-The [campaign story CG guide](../../docs/SWAYBOUND_STORY_CG_GUIDE.md) plans six
+The [campaign story CG guide](../../docs/SWAYBOUND_STORY_CG_GUIDE.md) defines six
 landscape comic/picture-book sequences, automatic first playback and unlockable
-replay. It is **planning only**: samples come before production and functionality,
-then physical-phone review. The planned Sky Tower CG returns to the existing
-5-3 orchard closing before 5-4; no current scene or save behaviour changes.
+replay. These stories are now integrated into the normal application with a
+separate recoverable story save; see [accepted implementation and verification](../../docs/evidence/2026-10-03-story-cinematics/README.md).
+The Sky Tower CG returns to the existing playable 5-3 orchard closing before 5-4.
 
 For normal play, choose **Play official levels → 1-1 · Firstlight Quay → Start stage**. **Begin · The first fold** is a retained debug fixture. The bottom SafeArea controls move left/right and jump; tapping and holding jump have different heights. Keyboard A/D or Left/Right moves, Space jumps, R opens restart options and Escape pauses. Pause, losing native window focus and backgrounding clear input; returning from the background requires Continue. In Settings, **Tap to hold controls** optionally makes each control a toggle: tap again to release, or tap the opposite direction to switch. This also exposes enabled accessibility actions. The default remains pointer-held movement and jump.
 
@@ -271,6 +271,27 @@ Historical 5-2 evidence and unused art trials have been removed; final evidence
 will be prepared after user confirmation.
 
 
+## Campaign comic and picture-book stories
+
+The normal Home → **Play official levels** flow includes six stories: the new
+profile introduction, entry to 5-1, completion of 5-1 and 5-2, departure from Sky
+Tower within 5-3, and completion of 5-4. Sky Tower's story returns to the playable
+orchard before 5-3 can finish. Journey story controls unlock at those boundaries
+and allow standalone replay. Existing profiles receive eligible replays without
+an introductory backlog. Workshop/public play and independent experiments do not
+trigger official stories.
+
+Each complete page leads into separately illustrated phone landscape shots.
+Pause, previous/next, transcript and skip support reading at your own pace;
+returning from interruption keeps the story paused. Story saves are independent
+of campaign schema 3. Explicit **Reset journey** resets both stores; ordinary
+retry/replay never resets gameplay progress.
+
+See [implementation and verification](../../docs/evidence/2026-10-03-story-cinematics/README.md)
+and [production art gallery](../../art/story-cg/production/review/index.html).
+Check the asset package with `python3 scripts/story-cg/build-art.py --check` from
+the repository root. Use the regular `lib/main.dart` build for device review.
+
 ## Chapter 5-4: Beyond the Round Door
 
 Use **`lib/main.dart`** for the integrated application: Home → Play official
@@ -322,24 +343,3 @@ python3 -m http.server 8769 --bind 127.0.0.1 --directory apps/mobile/build/sceni
 The temporary browser wrapper leaves the mobile platform configuration unchanged. Browser preview saves are session-only; native preview saves use `swaybound/scenic-production-preview`. Use touch arrows or A/D to move, and the single **Interact** button, E or Space for contextual actions. This stage has no jumping or skip control. Surfing owns its movement; Milford uses rightward tilt with an arrow fallback when motion is unavailable. Tekapo retains its telescope/meteor interaction, followed by an explicit church/aurora interaction and a walk to the far-right endpoint. Only the solitary orchard exit completes 5-3.
 
 See the [implementation and test handoff](../../docs/SWAYBOUND_SCENIC_IMPLEMENTATION.md), [production gallery](../../art/nz-scenic-journey/production/index.html), and [design guide](../../docs/SWAYBOUND_CHAPTER_5_LEVEL_3_SCENIC_JOURNEY_GUIDE.md). Device performance and the user's complete playtest remain separate acceptance steps.
-
-## Campaign comic and picture-book stories
-
-The normal Home → **Play official levels** flow includes six stories: the new
-profile introduction, entry to 5-1, completion of 5-1 and 5-2, departure from Sky
-Tower within 5-3, and completion of 5-4. Sky Tower's story returns to the playable
-orchard before 5-3 can finish. Journey story controls unlock at those boundaries
-and allow standalone replay. Existing profiles receive eligible replays without
-an introductory backlog. Workshop/public play and independent experiments do not
-trigger official stories.
-
-Each complete page leads into separately illustrated phone landscape shots.
-Pause, previous/next, transcript and skip support reading at your own pace;
-returning from interruption keeps the story paused. Story saves are independent
-of campaign schema 3. Explicit **Reset journey** resets both stores; ordinary
-retry/replay never resets gameplay progress.
-
-See [implementation and verification](../../docs/evidence/2026-10-03-story-cinematics/README.md)
-and [production art gallery](../../art/story-cg/production/review/index.html).
-Check the asset package with `python3 scripts/story-cg/build-art.py --check` from
-the repository root. Use the regular `lib/main.dart` build for device review.

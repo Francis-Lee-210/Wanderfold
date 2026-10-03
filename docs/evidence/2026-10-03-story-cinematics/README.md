@@ -1,9 +1,16 @@
 # Campaign story cinematics implementation
 
+Final status: the user completed iPhone testing and reported no issues on
+3 October 2026. See [final acceptance and validation](FINAL_ACCEPTANCE.md) for the
+accepted timings, restored normal saves and publication checks. The
+[review history](REVIEW_FIXES.md) records the targeted art/player corrections.
+The older build records below identify their own historical checkpoints.
+
 Issue: [#104](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/issues/104).
 Planning baseline: `383b963862bfc8e40539b2b5d96cbefcb1ce6d85`; implementation
-base: `a49b8d2a9fb37037b7e9aa5de61d008a2a3d1475`. Work remains local on
-`feat/104-campaign-story-cinematics`; no push, pull request or merge is authorised.
+base: `a49b8d2a9fb37037b7e9aa5de61d008a2a3d1475`. The user authorised committing,
+pushing and opening a pull request from `feat/104-campaign-story-cinematics`
+after acceptance. Merging remains outside this delivery.
 
 ## Delivered behaviour
 
@@ -25,7 +32,7 @@ requires Continue. A paused player also stops its frame ticker.
 | CG06 | Genuine final-door completion of 5-4 | Official-journey completion actions and return |
 
 Journey controls label their adjacent stage boundaries. CG02 is available from
-Chapters 4 and 5; CG05 is attached to 5-3. Locked controls cannot open a story and
+Chapter 4 only; CG05 is attached to 5-3. Locked controls cannot open a story and
 load no thumbnail. Unlocked thumbnails reuse the first shot with a small decode.
 
 Story progress lives in a schema-1 sidecar with two checksummed copies and a
@@ -47,7 +54,7 @@ is still required to clear 5-3 and unlock 5-4.
 ## Art and visual evidence
 
 [Production gallery](../../../art/story-cg/production/review/index.html) contains
-8 overview pages, 30 independent shots and 28 actual Flutter player captures.
+8 overview pages, 30 independent shots and 32 actual Flutter player captures.
 [Continuity](../../../art/story-cg/production/continuity.md) maps the accepted
 condensed sequence to every narrative beat; the guide's 14 pages / 54 panels were
 proposed counts, not a claim that those individual assets exist.
@@ -62,7 +69,7 @@ Generated tiny distant props remain simplified. The rejected ten-well cyan edit
 is preserved as source history but is not a runtime asset.
 
 All thirty shot crops mathematically contain their authored essential bounds at
-all four ratios. Captures exercise seven high-risk frames at each ratio with safe
+all four ratios. Captures exercise eight representative frames at each ratio with safe
 insets and larger text. Book opening, classroom, full palette and final two-page
 composition were visually inspected in the captured player. Previously accepted
 art remains the reference for the other shots. These checks are distinct from
@@ -97,11 +104,12 @@ verifies exactly one orchard commit and real orchard completion. Existing campai
 widget fixtures use explicitly handled stories so they continue to test the
 original gameplay flows; new story tests exercise autoplay separately.
 
-Final command results and the normal-app build/install record are appended below.
-Physical iPhone comfort, performance and the user's final art approval remain
-manual acceptance; automated screenshots do not establish those results.
+Initial command results and the normal-app build/install record are appended
+below. Final user-reported acceptance is recorded separately in
+`FINAL_ACCEPTANCE.md`; automated screenshots do not establish measured native
+performance, and no such performance measurements are claimed.
 
-## Final automated results — 3 October 2026
+## Initial automated results — 3 October 2026
 
 Code checkpoint: `935e440`.
 
@@ -128,7 +136,7 @@ bookmark regression: exiting before the first panel still resumes paused.
 | `fe6cbf2` | Guided player, sidecar storage and player/persistence tests |
 | `935e440` | Official trigger/replay integration, prepared 5-1 artwork, orchard recovery and initial-page resume |
 
-These are local history checkpoints; no remote publication was performed.
+These checkpoints preceded the final user-approved refinements and publication.
 
 ## Normal iPhone build
 
