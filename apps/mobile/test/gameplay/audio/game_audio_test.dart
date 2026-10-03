@@ -147,9 +147,9 @@ void main() {
   test(
     'regional crossfade uses one extra player; stop cancels the overlap',
     () async {
-      await audio.setAmbience('audio/scenic-forest.wav');
+      await audio.setAmbience('audio/chapter5-birds.wav');
       await audio.setScene(active: true, music: true);
-      expect(players.first.plays, ['audio/scenic-forest.wav']);
+      expect(players.first.plays, ['audio/chapter5-birds.wav']);
       await audio.setAmbience('audio/scenic-dunes.wav');
       expect(players, hasLength(5));
       expect(players[4].plays, ['audio/scenic-dunes.wav']);

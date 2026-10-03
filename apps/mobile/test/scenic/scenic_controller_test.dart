@@ -8,9 +8,21 @@ import 'package:journalocracy_mobile/gameplay/glowworm/gouache_assets.dart';
 import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
 import 'package:journalocracy_mobile/gameplay/world/level_checkpoint.dart';
 import 'package:journalocracy_mobile/levels/scenic_stage.dart';
+import 'package:journalocracy_mobile/gameplay/audio/game_audio.dart';
+import 'package:journalocracy_mobile/gameplay/game_haptics.dart';
 
 import '../campaign/campaign_test.dart' show CampaignFileBundle;
 import '../support/game_audio.dart';
+
+class ScenicAudioProbe extends AudioProbe implements RegionalGameAudio {
+  final regionalCues = <String>[];
+  @override
+  Future<void> setAmbience(String asset) async {}
+  @override
+  Future<void> playAmbientCue(String asset) async {
+    regionalCues.add(asset);
+  }
+}
 
 Future<GouacheAssets> emptyArt() => GouacheAssets.load(
   bundle: CampaignFileBundle(
@@ -38,6 +50,50 @@ void main() {
   late ScenicStage stage;
   setUpAll(() async {
     stage = await ScenicStage.load((p) => File(p).readAsString());
+  });
+  test('scenic autosaves are silent; one accepted Interact emits one cue and haptic', () async {
+    final audio = ScenicAudioProbe(), pulses = <HapticStrength>[];
+    var saves = 0;
+    final c = ScenicController(
+      stage: stage,
+      audio: audio,
+      haptics: GameHaptics(
+        emit: (value) async {
+          pulses.add(value);
+        },
+      ),
+      loadArt: (_) => emptyArt(),
+      saveCheckpoint: (_) async {
+        saves++;
+        return true;
+      },
+      onCompleted: (_) {},
+    );
+    addTearDown(c.close);
+    await c.initialize();
+    await c.resume();
+    final marker = c.run.world.geometry.checkpoints.first;
+    c.run.world.placeAtSafeSupport(
+      x: (marker.left + marker.right) / 2,
+      feet: marker.bottom,
+    );
+    ticks(c, 12);
+    await Future<void>.delayed(Duration.zero);
+    expect(saves, greaterThan(0));
+    expect(pulses, isEmpty);
+    expect(audio.regionalCues, isEmpty);
+    c.run.world.placeAtSafeSupport(x: c.run.momentX(0), feet: 480);
+    expect(c.run.canInteract, true);
+    c.interact();
+    c.interact();
+    c.interact();
+    await Future<void>.delayed(Duration.zero);
+    expect(audio.regionalCues, ['audio/scenic-interact.wav']);
+    expect(pulses, [HapticStrength.light]);
+    await c.pause();
+    c.interact();
+    expect(audio.regionalCues, hasLength(1));
+    expect(pulses, hasLength(1));
   });
   test('checkpoint menu recovery cancels an uncommitted page and preserves progress', () async {
     final pending = Completer<GouacheAssets>();

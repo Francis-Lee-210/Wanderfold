@@ -73,7 +73,7 @@ void main() {
           AVAudioSessionCategory.playAndRecord,
         );
         expect(player.contexts, 1);
-        expect(player.sources, ['audio/round-door-echo-ready.wav']);
+        expect(player.sources, ['audio/round-door-echo-song.wav']);
         expect(player.resumes, 2);
         expect(player.volumes, [.35]);
         await cue.prepare(0);
@@ -156,23 +156,20 @@ void main() {
             ),
           }),
         );
-        // Simulate the loudspeaker onset arriving in the same step as the bell.
-        pulse(100);
+        c.step(PlayerInputFrame.idle);
+        await Future<void>.delayed(Duration.zero);
+        expect(cue.rings, 0); // Approaching is silent.
+        pulse(100); // The player's accepted clap triggers exactly one answer.
         await Future<void>.delayed(Duration.zero);
         expect(cue.volumes.last, audible ? closeTo(.27, .001) : 0);
         expect(cue.rings, audible ? 1 : 0);
-        if (audible) {
-          expect(c.run.rescue!.usedEchoes, isEmpty);
-          for (var i = 0; i < 52; i++) {
-            pulse(
-              100,
-            ); // Even delayed delivery of that sequence stays suppressed.
-          }
-          expect(c.run.rescue!.usedEchoes, isEmpty);
-          pulse(101);
+        expect(c.run.pursuit.diverted, true);
+        for (var i = 0; i < 300; i++) {
+          pulse(
+            100,
+          ); // Playback and delayed copies cannot consume another stone.
         }
         expect(c.run.rescue!.usedEchoes, {0});
-        expect(c.run.pursuit.diverted, true);
         expect(c.run.deaths, 0);
         expect(device.starts, starts);
         expect(device.stops, stops);

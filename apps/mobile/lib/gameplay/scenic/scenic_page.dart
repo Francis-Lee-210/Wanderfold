@@ -435,7 +435,7 @@ class _ScenicPageState extends State<ScenicPage>
                 Text(text, style: const TextStyle(color: PaperPalette.danger)),
               if (c.saveError case final text?)
                 Text(text, style: const TextStyle(color: PaperPalette.danger)),
-              if (c.saving) const Text('Saving checkpoint…'),
+              if (c.saving) const Text('Saving progress…'),
               if (c.error != null && menu != _Menu.unsaved) ...[
                 FilledButton(
                   onPressed: busy || c.busy ? null : c.retry,
@@ -535,13 +535,13 @@ class _ScenicPageState extends State<ScenicPage>
                   ),
               ] else if (menu == _Menu.restart) ...[
                 const Text(
-                  'Restore the last safe checkpoint, or restart the complete journey.',
+                  'Restore the last saved scene, or restart the complete journey.',
                 ),
                 FilledButton(
                   onPressed: busy || !c.hasCheckpoint
                       ? null
                       : () => _recover(false),
-                  child: const Text('Return to checkpoint'),
+                  child: const Text('Resume saved scene'),
                 ),
                 OutlinedButton(
                   style: LevelMenuPanel.warningStyle,
@@ -574,15 +574,15 @@ class _ScenicPageState extends State<ScenicPage>
                   r.completed
                       ? 'This stage is complete. Return to the journey to explore the next page.'
                       : c.hasCheckpoint
-                      ? 'Continue later from the last safe checkpoint. Later changes roll back.'
-                      : 'No checkpoint reached yet. This journey will start from the beginning.',
+                      ? 'Continue later from the last saved scene. Later changes roll back.'
+                      : 'No scene progress saved yet. This journey will start from the beginning.',
                 ),
                 FilledButton(
                   onPressed: busy ? null : () => _leave(),
                   child: Text(
                     c.saveError == null || r.completed
                         ? 'Leave level'
-                        : 'Retry saving checkpoint',
+                        : 'Retry saving progress',
                   ),
                 ),
                 if (c.saveError != null && !r.completed)
@@ -594,7 +594,7 @@ class _ScenicPageState extends State<ScenicPage>
                   ),
               ] else if (menu == _Menu.unsaved) ...[
                 const Text(
-                  'Only the last successfully saved checkpoint will remain.',
+                  'Only the last successfully saved progress will remain.',
                 ),
                 OutlinedButton(
                   style: LevelMenuPanel.warningStyle,

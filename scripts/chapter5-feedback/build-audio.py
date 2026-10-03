@@ -1,6 +1,6 @@
 """Original Chapter 5 scores and soundscapes; no recordings or external samples.
 
-Exports named scene loops, 28 short checkpoint melodies, a Dart routing table
+Exports named scene loops, 17 short checkpoint melodies, a Dart routing table
 and independently inspectable PCM/hash metrics. Existing dedicated assets and
 the accordion/guitar duet are never rewritten by this generator.
 """
@@ -28,21 +28,21 @@ SCENES = {
         'foothills': ('alpine-rain', 'Rain'),
         'snowline': ('alpine-wind', 'First snow wind'),
         'camp': ('alpine-refuge', 'Warm shelter'),
-        'upper': ('chapter5-storm', 'Low mountain wind and sparse minor tones'),
-        'cliff': ('chapter5-cliffs', 'Airy suspended strings'),
-        'summit': ('chapter5-dawn', 'A warm rising sunrise phrase'),
+        'upper': ('chapter5-storm', 'Gusting mountain wind'),
+        'cliff': ('chapter5-cliffs', 'High ridge wind'),
+        'summit': ('chapter5-dawn', 'Broad rising orchestral sunrise phrase'),
     },
     '5-3': {
         'forest': ('chapter5-birds', 'Waipoua birds and leaf air, without a music pad'),
         'dunes': ('scenic-dunes', 'Sand and coastal wind'),
         'beach': ('scenic-sea', 'Gentle surf'),
-        'geothermal': ('scenic-steam', 'Geothermal steam'),
+        'geothermal': ('scenic-steam', 'Relaxing Rotorua score, without water'),
         'napier': ('scenic-town', 'Town dusk; existing live duet retained'),
         'queenstown': ('scenic-lake', 'Lake air'),
         'milford': ('scenic-fjord', 'Waterfall and fjord air'),
         'tekapo': ('scenic-stars', 'Night-sky bells'),
-        'street': ('scenic-city', 'Auckland street'),
-        'tower': ('scenic-tower', 'Sky Tower interior'),
+        'street': ('scenic-city', 'Auckland traffic and crowd murmur, without sea'),
+        'tower': ('scenic-tower', 'Sky Tower piano, without sea'),
         'orchard': ('chapter5-orchard', 'Warm plucked strings and soft watermill rhythm'),
     },
     '5-4': {
@@ -52,7 +52,7 @@ SCENES = {
         'causeway': ('chapter5-lava', 'Low volcanic rumble and measured crossing pulse'),
         'companions': ('chapter5-friends', 'Sparse protective crossing motif'),
         'return': ('chapter5-homeward', 'A gentle hopeful return melody'),
-        'feast': ('round-door-feast', 'Existing lantern feast score'),
+        'feast': ('chapter5-orchard', 'The same watermill orchard score as 5-3'),
     },
 }
 
@@ -69,17 +69,6 @@ CHECKPOINT_SCORES = {
     'upper': ([53, 60, 65, 67], 'soft'),
     'cliff': ([57, 64, 71, 76], 'soft'),
     'summit': ([62, 66, 74, 78], 'bell'),
-    'forest': ([74, 81, 78, 86], 'bell'),
-    'dunes': ([62, 69, 74, 71], 'soft'),
-    'beach': ([65, 69, 72, 77], 'soft'),
-    'geothermal': ([57, 64, 69, 73], 'bell'),
-    'napier': ([60, 64, 67, 69], 'pluck'),
-    'queenstown': ([62, 69, 66, 74], 'soft'),
-    'milford': ([57, 64, 69, 71], 'bell'),
-    'tekapo': ([76, 83, 81, 88], 'bell'),
-    'street': ([60, 67, 69, 72], 'pluck'),
-    'tower': ([67, 74, 79, 83], 'bell'),
-    'orchard': ([60, 64, 67, 74], 'pluck'),
     'village': ([62, 66, 69, 76], 'pluck'),
     'threshold': ([64, 71, 76, 78], 'bell'),
     'ash': ([48, 55, 60, 63], 'soft'),
@@ -135,22 +124,29 @@ def render(kind, checkpoint=False, variant=0):
                         env = math.sin(math.pi * min(1, age / .7)) ** 2 * math.sin(math.pi * u / .17) ** 2
                         value += .035 * env * math.sin(2 * math.pi * (base * age + 500 * age * age + 15 * math.sin(24 * age)))
             if kind in ['depths', 'river']:
-                value += low * (.15 if kind == 'river' else .07)
+                value += low * (.06 if kind == 'river' else .028)
                 for start in [2.3, 8.7, 15.1, 20.4]:
                     age = t - start
                     if 0 < age < .4:
-                        value += .03 * (1 - math.exp(-age * 180)) * math.exp(-age * 15) * math.sin(2 * math.pi * (1200 * age - 300 * age * age))
+                        value += .012 * (1 - math.exp(-age * 180)) * math.exp(-age * 15) * math.sin(2 * math.pi * (1200 * age - 300 * age * age))
             if kind in ['storm', 'cliffs']:
                 value += low * (.38 if kind == 'storm' else .12) * (.75 + .25 * math.sin(2 * math.pi * t / 12))
             if kind in ['lava', 'friends']:
                 value += .008 * math.sin(2 * math.pi * 55 * t) * (.7 + .3 * math.sin(2 * math.pi * t / 8))
-            if kind != 'birds':
+            if kind == 'dawn':
+                # Wide, slow brass/string-like harmonics and changing chords;
+                # the summit should open out after the exposed wind sections.
+                chords = [(50, 57, 62, 66), (47, 54, 59, 62), (43, 50, 55, 59), (45, 52, 57, 61)]
+                chord = chords[int(t / 6) % 4]
+                swell = math.sin(math.pi * (t % 6) / 6) ** 2
+                value += sum(.016 * swell * (math.sin(2 * math.pi * hz(n) * t) + .24 * math.sin(4 * math.pi * hz(n) * t)) for n in chord)
+            if kind not in ['birds', 'storm', 'cliffs']:
                 spacing = 1.5 if kind in ['pasture', 'orchard', 'dawn', 'homeward'] else 3
                 for beat in range(max(0, int(t / spacing) - 2), int(t / spacing) + 1):
                     age = t - beat * spacing
                     f = hz(motif[beat % len(motif)])
                     env = (1 - math.exp(-age * 20)) * math.exp(-age * (.9 if kind in ['portal', 'depths'] else 1.6))
-                    value += .024 * env * (math.sin(2 * math.pi * f * age) + .3 * math.sin(2 * math.pi * 2 * f * age))
+                    value += (.045 if kind == 'dawn' else .024) * env * (math.sin(2 * math.pi * f * age) + .3 * math.sin(2 * math.pi * 2 * f * age))
         fade = max(0, min(1, t / .025, (seconds - 1 / RATE - t) / (.25 if checkpoint else .18)))
         data.extend(struct.pack('<h', round(value * fade * 32767)))
     output = io.BytesIO()
@@ -181,16 +177,18 @@ dart = ["// Generated by scripts/chapter5-feedback/build-audio.py. Do not edit."
         "const chapterSoundscapes = <String, String>{"]
 rows = []
 cue_hashes = {}
-assert set(CHECKPOINT_SCORES) == {zone for scenes in SCENES.values() for zone in scenes}
+assert set(CHECKPOINT_SCORES) == {zone for chapter, scenes in SCENES.items() if chapter != '5-3' for zone in scenes}
 for chapter, scenes in SCENES.items():
     for index, (zone, (asset, description)) in enumerate(scenes.items()):
         key = f'{chapter}/{zone}'
         dart.append(f"  '{key}': 'audio/{asset}.wav',")
-        if asset.startswith('chapter5-'):
+        if asset.startswith('chapter5-') and not any(row['asset'].endswith(f'/{asset}.wav') for row in manifest):
             path = ROOT / f'apps/mobile/assets/audio/{asset}.wav'
             data = render(asset.removeprefix('chapter5-'))
             export(path, data)
             manifest.append(metrics(path, data))
+        if chapter == '5-3':
+            continue  # Scenic saves are silent; only accepted Interact sounds.
         cue = f'chapter5-checkpoint-{chapter}-{zone}'
         path = ROOT / f'apps/mobile/assets/audio/{cue}.wav'
         data = render(zone, checkpoint=True, variant=index)

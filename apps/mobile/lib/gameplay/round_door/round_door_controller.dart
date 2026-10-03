@@ -68,7 +68,7 @@ class RoundDoorController extends ChangeNotifier {
     } finally {
       if (epoch == _chimeEpoch) {
         _chimePending = false;
-        _chimeGuard = 48; // 140 ms chime plus acoustic/queued-buffer tail.
+        _chimeGuard = 288; // Two-second melody plus 400 ms acoustic tail.
       }
     }
   }
@@ -77,21 +77,10 @@ class RoundDoorController extends ChangeNotifier {
     final rescue = run.rescue;
     if (!identical(rescue, _echoAttempt)) {
       _echoAttempt = rescue;
-      _announcedEchoes.clear();
+      _announcedEchoes
+        ..clear()
+        ..addAll(rescue?.usedEchoes ?? const <int>{});
       _mutedSequence = -1;
-    }
-    if (rescue != null &&
-        !run.cinematic &&
-        !rescue.closed &&
-        rescue.pursuit.active) {
-      for (var i = 0; i < rescue.course.echoes.length; i++) {
-        if (!rescue.usedEchoes.contains(i) &&
-            !_announcedEchoes.contains(i) &&
-            (run.player.x - rescue.course.echoes[i]).abs() < 180) {
-          _announcedEchoes.add(i);
-          if (_chimeEnabled) unawaited(_announceEcho());
-        }
-      }
     }
     final pulse = frame.samples[ChannelSource.audioPulse];
     final suppress = _chimePending || _chimeGuard > 0;
@@ -340,6 +329,13 @@ class RoundDoorController extends ChangeNotifier {
       _echoSignals(authorInput ?? capture.frame(run.ticks + 1)),
       movementMode: movementMode,
     );
+    // Only a newly accepted player pulse earns the melodic answer. Merely
+    // entering a stone's range, restoring a save or resuming stays silent.
+    for (final echo in run.rescue?.usedEchoes ?? const <int>{}) {
+      if (_announcedEchoes.add(echo) && _chimeEnabled) {
+        unawaited(_announceEcho());
+      }
+    }
     haptics.enabled = preferences.haptics;
     haptics.events(events);
     if (events.contains(LevelEvent.checkpoint)) {
@@ -347,11 +343,11 @@ class RoundDoorController extends ChangeNotifier {
     }
     for (final event in events) {
       final cue = switch (event) {
-        LevelEvent.jumped => SoundCue.jump,
+        LevelEvent.jumped => null,
         LevelEvent.landed => SoundCue.landing,
         LevelEvent.checkpoint => null,
         LevelEvent.died => SoundCue.death,
-        LevelEvent.mechanismActivated => SoundCue.mechanismSuccess,
+        LevelEvent.mechanismActivated => null,
         _ => null,
       };
       if (cue != null) unawaited(audio.play(cue));

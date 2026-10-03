@@ -48,7 +48,7 @@ void main() {
     await tester.tap(find.byTooltip('Pause level'));
     await tester.pump();
     expect(c.run.paused, true);
-    expect(find.text('Saving checkpoint…'), findsOneWidget);
+    expect(find.text('Saving progress…'), findsOneWidget);
     saved.complete(true);
     await tester.pump();
     await write;

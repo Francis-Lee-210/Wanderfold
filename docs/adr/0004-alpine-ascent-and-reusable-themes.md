@@ -82,3 +82,13 @@ The same material is available in horizontal Web maps. Rock fill, natural
 inclines, cliff protrusions, crumbling rock and the previously requested rock
 prism bridge retain their distinct appearance. Official rockfall outlets join
 the regional painted mountains; this staging still belongs only to 5-2.
+# Owner audio amendment — 4 October 2026
+
+Issue #117's second physical-device feedback requires audible region-specific
+weather/music throughout 5-2, including microphone-enabled regions. Alpine now
+uses the established cavern `playAndRecord`/echo-cancellation path with ambience
+running before sound-floor calibration. The Music setting controls this bed;
+Sound effects separately controls checkpoint phrases. Rain, snowy wind, a warm
+camp melody and a broad summit score have separate authored routes. No capture
+restart is introduced when emitting feedback. Physical speaker/microphone
+coexistence remains a device acceptance requirement.

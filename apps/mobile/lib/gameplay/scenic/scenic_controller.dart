@@ -16,7 +16,6 @@ import '../easter_eggs/cameo.dart';
 import '../movement/player_input_frame.dart';
 import '../run_completion.dart';
 import '../world/level_checkpoint.dart';
-import '../world/level_simulation.dart';
 import 'scenic_run.dart';
 import 'scenic_transition.dart';
 
@@ -37,6 +36,7 @@ class ScenicController extends ChangeNotifier {
     LevelCheckpoint? checkpoint,
     ScenicArtLoader? loadArt,
     GameAudio? audio,
+    GameHaptics? haptics,
     CavernCapture Function()? captureFactory,
   }) : run = ScenicRun(stage),
        _captureFactory =
@@ -50,6 +50,7 @@ class ScenicController extends ChangeNotifier {
              extraRoot: s.zone == 'orchard' ? cameoArtRoot : null,
              extraAssetIds: cameoCharacterAssets,
            )),
+       haptics = haptics ?? GameHaptics(),
        audio = audio ?? AudioplayersGameAudio() {
     if (checkpoint != null) {
       try {
@@ -59,7 +60,8 @@ class ScenicController extends ChangeNotifier {
           run.restoreStoryDeparture();
         }
       } on FormatException {
-        resumeNotice = 'The saved scenic checkpoint is unavailable. Starting at the forest.';
+        resumeNotice =
+            'The saved scenic progress is unavailable. Starting at the forest.';
       }
     }
   }
@@ -110,7 +112,7 @@ class ScenicController extends ChangeNotifier {
       _towerStoryHandled = proceed;
       if (proceed && activity == _activity) await resume();
     } catch (_) {
-      saveError = 'The story could not be opened. Continue to retry; your tower checkpoint is kept.';
+      saveError = 'The story could not be opened. Continue to retry; your tower progress is kept.';
     } finally {
       storyPending = false;
       _notify();
@@ -177,7 +179,7 @@ class ScenicController extends ChangeNotifier {
   final GameAudio audio;
   final Future<bool> Function(LevelCheckpoint?) saveCheckpoint;
   final void Function(RunCompletion) onCompleted;
-  final haptics = GameHaptics();
+  final GameHaptics haptics;
   PlayerPreferences preferences = const PlayerPreferences();
   GouacheAssets? assets, _pending;
   ScenicCover cover = ScenicCover.none;
@@ -406,17 +408,6 @@ class ScenicController extends ChangeNotifier {
       );
     }
     if (run.saveRevision != save) {
-      haptics.enabled = preferences.haptics;
-      haptics.events(const [LevelEvent.checkpoint]);
-      if (audio case final RegionalGameAudio regional) {
-        unawaited(
-          _audio(
-            regional.playAmbientCue(
-              chapterCheckpointSounds['5-3/${run.section.zone}']!,
-            ),
-          ),
-        );
-      }
       unawaited(persist());
     }
     if (run.departure) {
@@ -456,6 +447,9 @@ class ScenicController extends ChangeNotifier {
     if (run.canInteract) {
       haptics.enabled = preferences.haptics;
       haptics.interact();
+      if (audio case final RegionalGameAudio regional) {
+        unawaited(_audio(regional.playAmbientCue('audio/scenic-interact.wav')));
+      }
     }
     run.interact();
     _notify();

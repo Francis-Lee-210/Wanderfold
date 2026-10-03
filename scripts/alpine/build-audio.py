@@ -25,8 +25,14 @@ for name in ('rain', 'wind', 'refuge'):
         elif name == 'wind':
             value = smooth * (.7 + .3 * math.sin(2 * math.pi * t / 12))
         else:
-            value = sum(math.sin(2 * math.pi * hz * t) * .013
-                        for hz in (110, 165, 220, 275)) * (.65 + .35 * math.sin(math.pi * t / 12))
+            # Fireside C-major phrase with a soft bass/chord accompaniment.
+            value = sum(math.sin(2 * math.pi * hz * t) * .008
+                        for hz in (130.81, 164.81, 196))
+            melody = [64, 67, 72, 71, 69, 67, 62, 60]
+            for beat in range(max(0, int(t / 1.5) - 2), int(t / 1.5) + 1):
+                age = t - beat * 1.5
+                f = 440 * 2 ** ((melody[beat % 8] - 69) / 12)
+                value += .052 * (1 - math.exp(-age * 50)) * math.exp(-age * 1.4) * (math.sin(2 * math.pi * f * age) + .15 * math.sin(4 * math.pi * f * age))
         samples.append(struct.pack('<h', round(max(-1, min(1, value * envelope)) * 32767)))
     data = io.BytesIO()
     with wave.open(data, 'wb') as wav:

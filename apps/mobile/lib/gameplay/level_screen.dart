@@ -722,7 +722,8 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
     }
     for (final event in events) {
       final cue = switch (event) {
-        LevelEvent.jumped => SoundCue.jump,
+        LevelEvent.jumped =>
+          widget.campusAppearance == null ? SoundCue.jump : null,
         LevelEvent.landed => SoundCue.landing,
         LevelEvent.checkpoint => SoundCue.checkpoint,
         LevelEvent.died => SoundCue.death,

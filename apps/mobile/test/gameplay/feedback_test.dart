@@ -13,6 +13,28 @@ import 'package:journalocracy_mobile/levels/component_catalogue.dart';
 
 void main() {
   testWidgets(
+    'scene contrast uses one flat label; white remains the dark-scene default',
+    (tester) async {
+      expect(sceneTextColor('entrance'), Colors.white);
+      expect(sceneTextColor('ash'), Colors.white);
+      expect(sceneTextColor('snowline').computeLuminance(), lessThan(.2));
+      expect(mechanismHintIcon(ComponentKind.prismBridge), Icons.rotate_right);
+      expect(
+        mechanismHintIcon(ComponentKind.foldingBridge),
+        Icons.screen_rotation,
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          home: SceneText('Attempt 2', color: sceneTextColor('entrance')),
+        ),
+      );
+      final text = tester.widget<Text>(find.text('Attempt 2'));
+      expect(text.style!.foreground, isNull);
+      expect(text.style!.shadows, isNull);
+      expect(find.byType(RichText), findsOneWidget);
+    },
+  );
+  testWidgets(
     'distinct haptic strengths, death rhythm and interruption cancellation',
     (tester) async {
       final pulses = <HapticStrength>[];
@@ -83,31 +105,36 @@ void main() {
     guard.reset();
     expect(guard.filter(frame(1)).samples[ChannelSource.audioPulse], isNotNull);
   });
-  test('all 28 scenes have bundled regional loops and distinct checkpoint melodies', () {
-    expect(chapterSoundscapes, hasLength(28));
-    expect(
-      chapterCheckpointSounds.keys,
-      unorderedEquals(chapterSoundscapes.keys),
-    );
-    expect(chapterCheckpointSounds.values.toSet(), hasLength(28));
-    for (final path in [
-      ...chapterSoundscapes.values,
-      ...chapterCheckpointSounds.values,
-    ]) {
-      expect(File('assets/$path').existsSync(), isTrue, reason: path);
-      expect(path, isNot('audio/ambient.wav'));
-    }
-    expect(chapterSoundscapes['5-3/forest'], 'audio/chapter5-birds.wav');
-    expect(chapterSoundscapes['5-3/napier'], 'audio/scenic-town.wav');
-    expect(File('assets/audio/scenic-duet.wav').existsSync(), isTrue);
-    for (final key in chapterSoundscapes.keys) {
-      final parts = key.split('/');
+  test(
+    '28 scenes have ambience; only hazardous chapters have checkpoint melodies',
+    () {
+      expect(chapterSoundscapes, hasLength(28));
       expect(
-        chapterSceneTitle(parts[0], parts[1]).length,
-        lessThanOrEqualTo(25),
+        chapterCheckpointSounds.keys,
+        unorderedEquals(
+          chapterSoundscapes.keys.where((key) => !key.startsWith('5-3/')),
+        ),
       );
-    }
-  });
+      expect(chapterCheckpointSounds.values.toSet(), hasLength(17));
+      for (final path in [
+        ...chapterSoundscapes.values,
+        ...chapterCheckpointSounds.values,
+      ]) {
+        expect(File('assets/$path').existsSync(), isTrue, reason: path);
+        expect(path, isNot('audio/ambient.wav'));
+      }
+      expect(chapterSoundscapes['5-3/forest'], 'audio/chapter5-birds.wav');
+      expect(chapterSoundscapes['5-3/napier'], 'audio/scenic-town.wav');
+      expect(File('assets/audio/scenic-duet.wav').existsSync(), isTrue);
+      for (final key in chapterSoundscapes.keys) {
+        final parts = key.split('/');
+        expect(
+          chapterSceneTitle(parts[0], parts[1]).length,
+          lessThanOrEqualTo(25),
+        );
+      }
+    },
+  );
   testWidgets(
     'death notice is centred and survives the short respawn before fading',
     (tester) async {

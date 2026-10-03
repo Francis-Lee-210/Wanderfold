@@ -23,23 +23,29 @@ def render(kind):
         samples.append(struct.pack('<h',round(max(-1,min(1,value))*32767)))
     with wave.open(out,'wb') as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(rate);w.writeframes(b''.join(samples))
     return out.getvalue()
-for kind in ['meadow','ash','feast']:
+for kind in ['meadow','ash']:
     p=root/f'apps/mobile/assets/audio/round-door-{kind}.wav'; data=render(kind)
     if '--check' in sys.argv:assert p.read_bytes()==data, p
     else:p.write_bytes(data)
-print('Verified three original 12-second mono PCM loops.' if '--check' in sys.argv else 'Built three original 12-second mono PCM loops.')
+print('Verified two original 12-second mono PCM loops.' if '--check' in sys.argv else 'Built two original 12-second mono PCM loops.')
 
-# A short original bell announces a nearby echo stone without a control overlay.
+# An original lyrical answer follows an accepted echo, never mere proximity.
 out=io.BytesIO()
 with wave.open(out,'wb') as w:
     w.setnchannels(1);w.setsampwidth(2);w.setframerate(rate)
     samples=[]
-    for i in range(round(rate*.14)):
-        t=i/rate; env=math.sin(math.pi*t/.14)**2*math.exp(-t*14)
-        value=.3*env*(math.sin(2*math.pi*988*t)+.3*math.sin(2*math.pi*2717*t))
+    for i in range(round(rate*2.0)):
+        t=i/rate; value=0
+        for j,n in enumerate([69,76,78,81]):
+            age=t-j*.32
+            if age>=0:
+                f=440*2**((n-69)/12)
+                env=(1-math.exp(-age*18))*math.exp(-age*2.7)
+                value+=.10*env*(math.sin(2*math.pi*f*age)+.16*math.sin(2*math.pi*f*2*age))
+        value*=min(1,(2-t)/.25)
         samples.append(struct.pack('<h',round(value*32767)))
     w.writeframes(b''.join(samples))
-p=root/'apps/mobile/assets/audio/round-door-echo-ready.wav';data=out.getvalue()
+p=root/'apps/mobile/assets/audio/round-door-echo-song.wav';data=out.getvalue()
 if '--check' in sys.argv:assert p.read_bytes()==data,p
 else:p.write_bytes(data)
-print('Verified original 140 ms echo bell.' if '--check' in sys.argv else 'Built original 140 ms echo bell.')
+print('Verified original two-second echo answer.' if '--check' in sys.argv else 'Built original two-second echo answer.')

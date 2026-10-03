@@ -11,6 +11,7 @@ import '../../support/level_recovery.dart';
 import 'package:journalocracy_mobile/gameplay/audio/game_audio.dart';
 import 'package:journalocracy_mobile/gameplay/flame/level_game.dart';
 import 'package:journalocracy_mobile/gameplay/level_screen.dart';
+import 'package:journalocracy_mobile/gameplay/campus/campus_appearance.dart';
 import 'package:journalocracy_mobile/gameplay/world/level_simulation.dart';
 import 'package:journalocracy_mobile/preferences/player_preferences.dart';
 import 'package:journalocracy_mobile/preferences/preferences_controller.dart';
@@ -27,10 +28,12 @@ Future<LevelGame> open(
   V2Room? room,
   PreferencesController? preferences,
   GlobalKey<NavigatorState>? navigator,
+  CampusAppearance? campus,
 }) async {
   final screen = LevelScreen.v2(
     document: (room ?? V2Room()).level,
     audio: audio,
+    campusAppearance: campus,
   );
   Widget app = MaterialApp(navigatorKey: navigator, home: screen);
   if (preferences != null) {
@@ -56,6 +59,25 @@ Future<void> transition(WidgetTester tester) async {
 }
 
 void main() {
+  testWidgets('official campus Jump is silent while landing remains audible', (
+    tester,
+  ) async {
+    final audio = AudioProbe();
+    final game = await open(
+      tester,
+      audio,
+      campus: CampusAppearance.forStage('firstlight-quay'),
+    );
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.space);
+    game.update(1 / 60);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.space);
+    for (var i = 0; i < 120; i++) {
+      game.update(1 / 60);
+    }
+    expect(audio.cues, [SoundCue.landing]);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+  });
   // Native capture shutdown and failed-stop recovery are exercised through
   // raw microphone input in live_microphone_gameplay_test.dart. The phone no
   // longer opens a paused author station.

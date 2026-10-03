@@ -1,6 +1,14 @@
 import 'package:flutter/material.dart';
 
 import '../presentation/paper_palette.dart';
+import '../levels/component_catalogue.dart';
+
+IconData mechanismHintIcon(ComponentKind kind) => switch (kind) {
+  ComponentKind.compassBridge => Icons.explore_outlined,
+  ComponentKind.prismBridge => Icons.rotate_right,
+  ComponentKind.tiltElevator => Icons.height,
+  _ => Icons.screen_rotation,
+};
 
 Color sceneTextColor(String zone) =>
     const {
@@ -27,7 +35,7 @@ Color sceneTextColor(String zone) =>
       'city',
     }.contains(zone)
     ? PaperPalette.ink
-    : const Color(0xfffff3cf);
+    : Colors.white;
 
 String chapterSceneTitle(String chapter, String zone) =>
     '$chapter · ${const {'pasture': 'Sheep Trail', 'entrance': 'Cave Entrance', 'colony': 'Glowworm Depths', 'ferry': 'Cave River', 'foothills': 'Rainy Foothills', 'snowline': 'First Snow', 'camp': 'Mountain Camp', 'upper': 'Snowball Ridge', 'cliff': 'Rope Crossing', 'summit': 'Sunrise', 'forest': 'Waipoua', 'dunes': 'Te Paki', 'beach': 'Abel Tasman', 'geothermal': 'Rotorua', 'napier': 'Napier', 'queenstown': 'Queenstown', 'milford': 'Milford Sound', 'tekapo': 'Lake Tekapo', 'street': 'Auckland', 'tower': 'Sky Tower', 'orchard': 'Watermill Orchard', 'village': 'Watermill Orchard', 'threshold': 'Round Door', 'ash': 'Ash Road', 'causeway': 'Lava Crossing', 'companions': 'Friends Crossing', 'return': 'Stone Portal', 'feast': 'Lantern Feast'}[zone] ?? zone}';
@@ -143,36 +151,9 @@ class SceneText extends StatelessWidget {
   final Color color;
   final double size;
   @override
-  Widget build(BuildContext context) => Stack(
-    children: [
-      ExcludeSemantics(
-        child: RichText(
-          maxLines: 1,
-          textScaler: MediaQuery.textScalerOf(context),
-          text: TextSpan(
-            text: text,
-            style: TextStyle(
-              fontSize: size,
-              fontWeight: FontWeight.w700,
-              foreground: Paint()
-                ..style = PaintingStyle.stroke
-                ..strokeWidth = 2.4
-                ..color = color.computeLuminance() < .5
-                    ? Colors.white.withValues(alpha: .9)
-                    : const Color(0xff17252c),
-            ),
-          ),
-        ),
-      ),
-      Text(
-        text,
-        maxLines: 1,
-        style: TextStyle(
-          color: color,
-          fontSize: size,
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-    ],
+  Widget build(BuildContext context) => Text(
+    text,
+    maxLines: 1,
+    style: TextStyle(color: color, fontSize: size, fontWeight: FontWeight.w700),
   );
 }

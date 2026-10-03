@@ -315,7 +315,7 @@ void main() {
       await captureSensorGame(tester, 'scenic-campaign-guide');
       await tapText(tester, 'Back to pause');
       await tapText(tester, 'Restart options');
-      expect(find.text('Return to checkpoint'), findsOneWidget);
+      expect(find.text('Resume saved scene'), findsOneWidget);
       expect(find.text('Restart entire level'), findsOneWidget);
       await captureSensorGame(tester, 'scenic-campaign-restart');
       await tapText(tester, 'Back to pause');

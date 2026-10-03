@@ -34,7 +34,7 @@ class AlpineController extends ChangeNotifier {
            CavernCapture(
              author: kIsWeb,
              soundEnvironment: 'the mountain',
-             playbackWhenListening: false,
+             playbackWhenListening: true,
            ) {
     if (checkpoint != null) run.restore(checkpoint);
     this.capture.addListener(_notify);
@@ -138,9 +138,7 @@ class AlpineController extends ChangeNotifier {
       return;
     }
     if (closed || generation != _generation) return;
-    capture.audible = run.section.scenic
-        ? preferences.music
-        : preferences.soundEffects;
+    capture.audible = preferences.music;
     capture.volume = .25 * preferences.volume / 100;
     capture.feedbackEnabled = preferences.soundEffects;
     capture.motionSensitivity = preferences.motionSensitivity;

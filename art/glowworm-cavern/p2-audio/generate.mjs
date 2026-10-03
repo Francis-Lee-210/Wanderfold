@@ -47,7 +47,7 @@ for (let k = 0; k < drops.length; k++) {
 }
 let peak = 0;
 for (let i = 0; i < frames; i++) peak = Math.max(peak, Math.abs(left[i]), Math.abs(right[i]));
-const gain = .055 / peak;
+const gain = .028 / peak;
 const bytes = Buffer.alloc(44 + frames * 4);
 bytes.write('RIFF', 0); bytes.writeUInt32LE(bytes.length - 8, 4); bytes.write('WAVEfmt ', 8);
 bytes.writeUInt32LE(16, 16); bytes.writeUInt16LE(1, 20); bytes.writeUInt16LE(2, 22);
