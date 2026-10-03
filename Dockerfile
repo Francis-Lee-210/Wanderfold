@@ -17,7 +17,9 @@ RUN npm ci
 COPY apps/mobile/pubspec.yaml apps/mobile/pubspec.lock apps/mobile/
 # Pub resolves this local plugin even when only compiling the shared Web engine.
 COPY packages/swaybound_sensors/ packages/swaybound_sensors/
-RUN cd apps/mobile && flutter pub get --enforce-lockfile
+# Render's build user namespace cannot restore upstream archive owner IDs.
+# Scope this to Flutter's cache extraction; runtime ownership stays explicit.
+RUN cd apps/mobile && TAR_OPTIONS=--no-same-owner flutter pub get --enforce-lockfile
 COPY packages/contracts/ packages/contracts/
 COPY apps/api/ apps/api/
 COPY apps/web/ apps/web/

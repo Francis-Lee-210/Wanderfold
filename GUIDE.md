@@ -8,8 +8,9 @@ Planning date: 3 October 2026, Pacific/Auckland
 
 Audited source: `a49b8d2a9fb37037b7e9aa5de61d008a2a3d1475`
 
-**Status: local implementation and regression checks are recorded; provider
-setup is in progress, with no Render Web Service deployed by this task.** Section 10 records the implemented
+**Status: the first Render Web Service was created with owner approval; its
+initial cloud build failed before migration. A targeted packaging fix is being
+validated.** Section 10 records the implemented
 configuration and actual checks. The local Linux image, migrations and runtime
 smoke now pass; public HTTPS, real-mail, physical-device and cloud recovery
 acceptance remain incomplete. Stop for the owner at
@@ -851,3 +852,26 @@ Local container evidence and exact executed command summaries are recorded in
 [the deployment evidence](docs/evidence/2026-10-03-deployment/README.md#local-linux-container-check).
 Public ingress/client-IP attribution, live database connection, actual delivery,
 browser/device acceptance and cloud persistence/recovery remain release gates.
+
+### First cloud deploy checkpoint — 3 October 2026
+
+- The owner explicitly approved saving configuration and the first deployment.
+  The Singapore `wanderfold` Web Service was created on the approved US$7/month
+  plan, from `a6fe798`. Its assigned hostname is `wanderfold.onrender.com`.
+  All required environment values are saved, with independent auth/PIN/mail
+  keys. Auto-deploy remains Off. No credential values are recorded here.
+- Render custom domains `wanderfold.app` and `www.wanderfold.app` were added;
+  `www` redirects to the root. Cloudflare has DNS-only, Auto-TTL CNAME records
+  for `@` and `www`, both targeting the actual assigned Render hostname. Public
+  DNS queries returned the apex A answers and the expected `www` CNAME. The
+  four existing sender records remain intact. Render issued the apex TLS
+  certificate; `www` verification was still pending at this checkpoint.
+- The first build failed while Flutter extracted its official Gradle wrapper:
+  GNU tar could not restore archive UID 397546 / GID 5000 inside the build user
+  namespace. No application process or database migration ran in that attempt.
+  Dockerfile now scopes `TAR_OPTIONS=--no-same-owner` to locked Pub/cache setup.
+  Runtime ownership remains explicitly `node`; no app source or lockfile changes.
+- A disposable Linux container with `CAP_CHOWN` removed reproduced failure
+  restoring those IDs. Extraction with the new option passed, preserving file
+  content and the extracting user's ownership. The next actual Render build is
+  required to validate the provider-specific correction.
