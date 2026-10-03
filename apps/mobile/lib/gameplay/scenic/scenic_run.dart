@@ -30,6 +30,18 @@ enum ScenicSequence {
 /// Scene choreography around the shared fixed-step movement simulation.
 /// All routes are supported; cinematic ownership never enables a jump or skip.
 class ScenicRun {
+  /// Re-arm only after the app validates a pending tower story and this run's
+  /// normal restored checkpoint. The sidecar supplies the missing departure
+  /// intent; the campaign checkpoint format and stage identity remain intact.
+  void restoreStoryDeparture() {
+    if (section.zone != 'tower' || sectionIndex != 9 || completed) {
+      throw StateError('A tower continuation is required.');
+    }
+    departure = true;
+    world.clearInput();
+    revision++;
+  }
+
   ScenicRun(this.stage) {
     _load(0);
   }
