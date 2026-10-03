@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import '../easter_eggs/cameo.dart';
+
 import 'package:flutter/foundation.dart';
 
 import '../../levels/component_catalogue.dart';
@@ -203,6 +205,9 @@ class RoundDoorController extends ChangeNotifier {
       try {
         final next = await GouacheAssets.load(
           root: 'assets/art/round-door',
+          extraRoot: zone == 'feast' ? cameoArtRoot : null,
+          extraAssetIds: cameoCharacterAssets,
+          extraMaxDecodeWidth: 1024,
           assetIds: _assetIds,
         );
         if (closed || run.section.zone != zone) {

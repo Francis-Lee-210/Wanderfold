@@ -1,4 +1,8 @@
 import 'dart:math' as math;
+
+import '../easter_eggs/cameo.dart';
+import '../easter_eggs/cameo_painter.dart';
+
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -122,14 +126,14 @@ class RoundDoorScene extends CustomPainter {
             (giftCloseup
                 ? 1.5
                 : run.section.zone == 'feast'
-                ? .75
+                ? .28
                 : 1.3);
     final scale = math.max(size.width / 960, size.height / 576) * zoom;
     final width = size.width / scale, height = size.height / scale;
     final sceneFocus = run.section.zone == 'companions'
         ? run.sceneAnchor + 98
         : run.section.zone == 'feast'
-        ? (giftCloseup ? 645.0 : 560.0)
+        ? (giftCloseup ? 645.0 : 465.0)
         : 420.0;
     final x =
         (run.cinematic ? sceneFocus - width * .5 : world.player.x - width * .42)
@@ -1065,6 +1069,7 @@ class RoundDoorScene extends CustomPainter {
 
   void _feast(Canvas c) {
     final t = run.sceneSeconds;
+    _cameoTable(c);
     sprite(
       c,
       run.hasBrush ? 'door-open' : 'door-closed',
@@ -1149,6 +1154,55 @@ class RoundDoorScene extends CustomPainter {
           640 + (run.afterSceneAnchor - 640) * ((t - 30) / 2).clamp(0.0, 1.0);
       _hero(c, x, 490, pose: 'walk-${(t * 5).floor() % 4}', facing: 1);
     }
+  }
+
+  void _cameoTable(Canvas c) {
+    const feet = 490.0;
+    final table = assets.source('table');
+    const width = 180.0;
+    final height = width * table.height / table.width;
+    paintCameo(
+      c,
+      assets,
+      Cameo.bear,
+      x: 205,
+      feet: feet,
+      action: CameoAction.discuss,
+      seconds: time,
+      reducedMotion: reducedMotion,
+    );
+    paintCameo(
+      c,
+      assets,
+      Cameo.francis,
+      x: 424,
+      feet: feet,
+      faceLeft: true,
+      action: CameoAction.discuss,
+      seconds: time + .8,
+      reducedMotion: reducedMotion,
+    );
+    sprite(c, 'table', Rect.fromLTWH(228, feet - height, width, height));
+    paintCameo(
+      c,
+      assets,
+      Cameo.ursula,
+      x: 310,
+      feet: feet - height * .63,
+      action: CameoAction.rest,
+      seconds: time,
+      reducedMotion: reducedMotion,
+    );
+    paintCameo(
+      c,
+      assets,
+      Cameo.pebble,
+      x: 367,
+      feet: feet + 1,
+      action: CameoAction.idle,
+      seconds: time,
+      reducedMotion: reducedMotion,
+    );
   }
 
   @override
