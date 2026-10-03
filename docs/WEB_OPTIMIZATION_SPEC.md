@@ -659,3 +659,45 @@ controls reachable. Check no added horizontal overflow, text contrast/focus,
 save recovery, dialog behavior and 16/32px mark readability. Actual commands,
 results and deployment integration scope are recorded in
 [the brand evidence](evidence/2026-10-03-wanderfold-web-brand/README.md).
+
+## Wanderfold desktop follow-up — 3 October 2026
+
+The approved follow-up starts from `0e642bd` and keeps the paper palette,
+Georgia headings, system-font controls and folded-book identity. Phone
+navigation and page layouts are outside this change; an already-open desktop
+dialog only needs to remain usable when narrowed. No dependency, font,
+animation, gameplay, public API or map/save-format change is introduced.
+
+Authoring checks show Ready in ink with an aria-hidden green check. Unresolved
+issue counts retain the error colour and the existing issue-selection flow.
+Supporting text remains at least 12px. Ready means structural checks pass,
+not that a stage has been proved solvable.
+
+Saved Versions focuses its title on entry rather than automatically showing
+the Help hint. The shared modal hook accepts an optional initial-focus target;
+other callers retain their existing defaults. Visible hints follow their
+trigger even when asynchronous content changes a centred dialog's position,
+with the existing 8px spacing, viewport avoidance and native-dialog portal
+rules. Position tracking stops when the hint hides or unmounts. Keyboard events
+from a nested native player remain owned by that player. Play here explicitly
+establishes the return-focus target for pointer launches, including WebKit;
+closing the player returns focus to that launcher.
+
+The version dialog keeps a fixed header and selected-version action footer
+around its independently scrolling body. The footer names the selected copy
+and provides Play here, Restore to draft and Duplicate level through one
+stable player instance. Initial loading or no selection hides the footer;
+refreshes preserve the target and existing disabled states. Restore replaces
+the normal actions with the existing confirmation and backup/discard choices,
+focuses Cancel and returns focus to Restore on cancellation. Write guards,
+session invalidation and durable request IDs retain their current behaviour.
+Failed actions bring their existing error explanation into view.
+
+Chromium and WebKit acceptance covers 1440×900, 1280×720, 1024×768,
+900×600 and the 1024×576 layout corresponding to a 1280×720 window at
+125% zoom. Check normal/confirmation action visibility, long names/notes,
+capture form expansion, loading/failure/retry, unsaved-edit protection,
+session loss and nested-player focus/Tab/Escape. Existing responsive checks
+provide narrow-screen regression evidence. Matching before/after screenshots
+and actual commands/results belong in the
+[follow-up evidence](evidence/2026-10-03-wanderfold-desktop-polish/README.md).

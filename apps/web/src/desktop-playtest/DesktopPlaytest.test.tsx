@@ -82,6 +82,20 @@ afterEach(() => {
 })
 
 describe('desktop playtest workshop integration', () => {
+  it('returns focus to the launcher after a pointer click that does not focus buttons', async () => {
+    render(<><button>Previous control</button><DesktopPlaytest readDocument={starterSheet} sourceLabel="Saved Version" /></>)
+    const previous = screen.getByRole('button', { name: 'Previous control' })
+    const launcher = screen.getByRole('button', { name: 'Play here' })
+    act(() => previous.focus())
+    // WebKit pointer clicks do not focus buttons. fireEvent preserves that
+    // platform behavior so the launcher must establish the return target.
+    await launch()
+    expect(screen.getByRole('dialog', { name: 'The first fold' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /Return to editor/ }))
+    expect(launcher).toHaveFocus()
+    expect(previous).not.toHaveFocus()
+  })
+
   it('lets movement-only stages use the full scene without an empty sensor column', async () => {
     const engine = runtime()
     vi.mocked(loadDesktopRuntime).mockResolvedValue(() => engine)

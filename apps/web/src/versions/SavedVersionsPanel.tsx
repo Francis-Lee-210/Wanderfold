@@ -33,6 +33,10 @@ export function SavedVersionsPanel({ remote, sync, sessionValid, onClose, onRest
   const [confirm, setConfirm] = useState(false)
   const [accessLost, setAccessLost] = useState(false)
   const [help, setHelp] = useState<string | null>(null)
+  const heading = useRef<HTMLHeadingElement>(null)
+  const restoreButton = useRef<HTMLButtonElement>(null), cancelRestore = useRef<HTMLButtonElement>(null)
+  const restoreFocus = useRef<'confirm' | 'trigger' | null>(null)
+  const errorNotice = useRef<HTMLParagraphElement>(null)
   const alive = useRef(false); const enabled = useRef(sessionValid); const generation = useRef(0); const running = useRef(false)
   // Once invalidated, this panel must be reopened even if /me later succeeds.
   if (!sessionValid && !accessLost) setAccessLost(true)
@@ -42,7 +46,15 @@ export function SavedVersionsPanel({ remote, sync, sessionValid, onClose, onRest
   }, [sessionValid, accessLost])
   const invalidateLifetime = () => { generation.current++; running.current = false }
   const valid = (ticket: number) => alive.current && enabled.current && ticket === generation.current
-  const modal = useModalDialog(onClose, busy && !accessLost, true, returnFocus)
+  const modal = useModalDialog(onClose, busy && !accessLost, true, returnFocus, () => heading.current)
+  useLayoutEffect(() => {
+    if (restoreFocus.current === 'confirm' && confirm) cancelRestore.current?.focus({ preventScroll: true })
+    else if (restoreFocus.current === 'trigger' && !confirm) restoreButton.current?.focus({ preventScroll: true })
+    restoreFocus.current = null
+  }, [confirm])
+  useLayoutEffect(() => {
+    if (error) errorNotice.current?.scrollIntoView?.({ block: 'nearest' })
+  }, [error])
 
   async function run(work: (current: () => boolean) => Promise<void>) {
     if (running.current || !alive.current || !enabled.current) return
@@ -163,11 +175,11 @@ export function SavedVersionsPanel({ remote, sync, sessionValid, onClose, onRest
     })
   }
   return <div className="community-backdrop"><section className="community-dialog saved-versions-dialog paper-dialog" role="dialog" aria-modal="true" aria-label="Saved Versions" {...modal}>
-    <header className="paper-dialog__header"><div><p className="eyebrow">Working Draft</p><h2>Saved Versions</h2></div><div className="paper-dialog__header-actions"><HelpButton topic="save" label="Help: Saved Versions" onOpen={setHelp} /><button disabled={busy && !accessLost} aria-label="Close Saved Versions" onClick={onClose}>Close ×</button></div></header>
+    <header className="paper-dialog__header"><div><p className="eyebrow">Working Draft</p><h2 ref={heading} tabIndex={-1}>Saved Versions</h2></div><div className="paper-dialog__header-actions"><HelpButton topic="save" label="Help: Saved Versions" onOpen={setHelp} /><button disabled={busy && !accessLost} aria-label="Close Saved Versions" onClick={onClose}>Close ×</button></div></header>
     <div className="paper-dialog__body-shell">
     <div className="paper-dialog__body saved-versions-content">
     <div className="saved-versions-intro"><p>Keep named, fixed copies of saved revisions. Preview, play, restore or duplicate them later.</p><button aria-expanded={captureOpen} aria-controls="saved-version-form" disabled={busy} onClick={() => setCaptureOpen(open => !open)}>{captureOpen ? 'Hide version form' : 'Save a named version'}</button></div>
-    {error && <p role="alert" className="account-error">{error}</p>}{notice && <p role="status">{notice}</p>}
+    {error && <p ref={errorNotice} role="alert" className="account-error">{error}</p>}{notice && <p role="status">{notice}</p>}
     {!sessionValid && <p role="alert">Account access changed. Close this panel and check your session.</p>}
     {attempts.warning && <p className="community-warning">{attempts.warning}</p>}
     {(recovery.kind === 'conflict' || recovery.kind === 'error') && <p role="alert">Browser recovery needs attention. Export JSON and resolve the storage problem before restoring.</p>}
@@ -177,11 +189,19 @@ export function SavedVersionsPanel({ remote, sync, sessionValid, onClose, onRest
     <div className="saved-versions-layout"><section className="saved-versions-history" aria-label="Version history"><div className="saved-versions-section-heading"><h3>Version history</h3><button disabled={busy || !sessionValid || accessLost} onClick={() => { void run(current => load(current)) }}>Refresh history</button></div>{!loaded && !error && <p role="status">Loading Saved Versions…</p>}{loaded && !items.length && <p className="saved-versions-empty">No Saved Versions yet. Choose Save a named version to keep the current saved revision.</p>}
       <ul>{items.map(item => <li key={item.id}><button disabled={blocked || !!pending} aria-pressed={selected?.id === item.id} onClick={() => { setSelected(documents[item.id]); setConfirm(false) }}>{documents[item.id] && <TileThumbnail document={documents[item.id].document} title={item.name} />}<strong>{item.name}</strong><time dateTime={item.createdAt}>{new Date(item.createdAt).toLocaleString()}</time><span>From revision {item.sourceRevision}</span>{item.notes && <span>{item.notes}</span>}</button></li>)}</ul>
       {cursor && <button disabled={busy || !sessionValid || accessLost} onClick={() => { void run(current => load(current, cursor)) }}>Load older versions</button>}
-    </section><section className="saved-versions-preview" aria-label="Saved Version preview">{selected ? <><h3>{selected.name}</h3><p className="saved-version-meta">From saved revision {selected.sourceRevision} · <time dateTime={selected.createdAt}>{new Date(selected.createdAt).toLocaleString()}</time></p>{selected.notes && <p>{selected.notes}</p>}<MapPreview key={selected.id} document={selected.document} title={selected.draftTitle} /><div className="saved-version-actions"><div inert={busy || !sessionValid || accessLost}><DesktopPlaytest sourceLabel="Saved Version" readDocument={() => selected.document.schemaVersion === 2 ? selected.document : upgradeV1ToV2(selected.document, selected.draftTitle)} /></div><button disabled={blocked || !!pending || sync.kind !== 'ready' || recovery.kind === 'conflict'} onClick={() => setConfirm(true)}>Restore to draft…</button><button disabled={blocked || (!!pending && pending.kind !== 'duplicate')} onClick={duplicate}>{pending?.kind === 'duplicate' ? 'Retry Duplicate level' : 'Duplicate level'}</button></div><details className="saved-version-identity"><summary>Version identity</summary><p>Saved Version <code>{selected.id}</code></p><p>Content SHA-256 <code>{selected.contentHash}</code></p><p>Phone results and Approved Versions keep their original content when you restore this copy.</p></details>
-      {confirm && <section className="community-warning" aria-label="Confirm restore"><h4>Restore “{selected.name}” to the Working Draft?</h4><p>The saved draft advances to a new revision. All Saved Versions remain. {sync.dirty ? 'Your editor has unsaved changes. Save them as a named backup version first, or explicitly discard them.' : 'The current draft will be replaced.'}</p><button disabled={busy} onClick={() => setConfirm(false)}>Cancel restore</button>{sync.dirty && !pending && <button disabled={blocked} onClick={() => { void run(current => restore(current, true)) }}>Save backup version, then restore</button>}<button disabled={blocked || (!!pending && pending.kind !== 'restore')} onClick={() => { void run(current => restore(current, false)) }}>{pending?.kind === 'restore' ? 'Retry restore' : sync.dirty ? 'Discard unsaved edits and restore' : 'Confirm restore'}</button></section>}
+    </section><section className="saved-versions-preview" aria-label="Saved Version preview">{selected ? <><h3>{selected.name}</h3><p className="saved-version-meta">From saved revision {selected.sourceRevision} · <time dateTime={selected.createdAt}>{new Date(selected.createdAt).toLocaleString()}</time></p>{selected.notes && <p>{selected.notes}</p>}<MapPreview key={selected.id} document={selected.document} title={selected.draftTitle} /><details className="saved-version-identity"><summary>Version identity</summary><p>Saved Version <code>{selected.id}</code></p><p>Content SHA-256 <code>{selected.contentHash}</code></p><p>Phone results and Approved Versions keep their original content when you restore this copy.</p></details>
     </> : <div className="saved-versions-empty"><h3>Fixed map preview</h3><p>{loaded && !items.length ? 'Your named versions will appear here after you save the first one.' : 'Select a version to inspect its fixed map.'}</p></div>}</section></div>
     </div>
     {help && <GuideSidebar topicId={help} onTopic={setHelp} onClose={() => setHelp(null)} />}
     </div>
+    {selected && <footer className="saved-versions-footer" role="region" aria-label="Saved Version actions">
+      <p className="saved-version-target">Selected version<strong>{selected.name}</strong></p>
+      <div className="saved-version-actions" hidden={confirm}>
+        <div className="saved-version-playtest" inert={busy || !sessionValid || accessLost}><DesktopPlaytest sourceLabel="Saved Version" readDocument={() => selected.document.schemaVersion === 2 ? selected.document : upgradeV1ToV2(selected.document, selected.draftTitle)} /></div>
+        <button ref={restoreButton} disabled={blocked || !!pending || sync.kind !== 'ready' || recovery.kind === 'conflict'} onClick={() => { restoreFocus.current = 'confirm'; setConfirm(true) }}>Restore to draft…</button>
+        <button disabled={blocked || (!!pending && pending.kind !== 'duplicate')} onClick={duplicate}>{pending?.kind === 'duplicate' ? 'Retry Duplicate level' : 'Duplicate level'}</button>
+      </div>
+      {confirm && <section className="saved-version-confirm" aria-label="Confirm restore"><h4>Restore “{selected.name}” to the Working Draft?</h4><p>The saved draft advances to a new revision. All Saved Versions remain. {sync.dirty ? 'Your editor has unsaved changes. Save them as a named backup version first, or explicitly discard them.' : 'The current draft will be replaced.'}</p><div className="saved-version-actions"><button ref={cancelRestore} disabled={busy} onClick={() => { restoreFocus.current = 'trigger'; setConfirm(false) }}>Cancel restore</button>{sync.dirty && !pending && <button disabled={blocked} onClick={() => { void run(current => restore(current, true)) }}>Save backup version, then restore</button>}<button disabled={blocked || (!!pending && pending.kind !== 'restore')} onClick={() => { void run(current => restore(current, false)) }}>{pending?.kind === 'restore' ? 'Retry restore' : sync.dirty ? 'Discard unsaved edits and restore' : 'Confirm restore'}</button></div></section>}
+    </footer>}
   </section></div>
 }

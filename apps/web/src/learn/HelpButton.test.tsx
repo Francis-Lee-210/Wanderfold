@@ -1,8 +1,56 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { HelpButton } from './HelpButton'
 
-afterEach(() => { cleanup(); vi.restoreAllMocks() })
+const frames = new Map<number, FrameRequestCallback>()
+const observers: TestResizeObserver[] = []
+let nextFrame = 1
+let hintSize = { width: 200, height: 40 }
+
+class TestResizeObserver {
+  notify: () => void
+  observe = vi.fn()
+  disconnect = vi.fn()
+  constructor(callback: () => void) {
+    this.notify = callback
+    observers.push(this)
+  }
+}
+
+function frame() {
+  const pending = [...frames.values()]
+  frames.clear()
+  act(() => { for (const callback of pending) callback(16) })
+}
+
+function help() {
+  const view = render(<HelpButton topic="map-size" onOpen={vi.fn()} />)
+  const button = screen.getByRole('button', { name: 'Help: Map size and the grid' })
+  const anchor = { left: 450, top: 300 }
+  const measure = vi.spyOn(button, 'getBoundingClientRect').mockImplementation(() => new DOMRect(anchor.left, anchor.top, 20, 20))
+  return { view, button, anchor, measure, wrapper: button.parentElement! }
+}
+
+beforeEach(() => {
+  frames.clear(); observers.length = 0; nextFrame = 1
+  hintSize = { width: 200, height: 40 }
+  vi.stubGlobal('requestAnimationFrame', vi.fn((callback: FrameRequestCallback) => {
+    const id = nextFrame++
+    frames.set(id, callback)
+    return id
+  }))
+  vi.stubGlobal('cancelAnimationFrame', vi.fn((id: number) => { frames.delete(id) }))
+  vi.stubGlobal('ResizeObserver', TestResizeObserver)
+  vi.stubGlobal('innerWidth', 800); vi.stubGlobal('innerHeight', 700)
+  vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(function (this: HTMLElement) {
+    return this.classList.contains('guide-short-hint') ? hintSize.width : 0
+  })
+  vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (this: HTMLElement) {
+    return this.classList.contains('guide-short-hint') ? hintSize.height : 0
+  })
+})
+
+afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals() })
 
 describe('viewport help hints', () => {
   it('keeps the description outside a clipping panel and opens the guide from its focused button', () => {
@@ -54,5 +102,123 @@ describe('viewport help hints', () => {
       fireEvent.resize(window)
       expect(hint).toHaveStyle({ left: '654px', top: '42px', maxWidth: '884px', maxHeight: '484px' })
     } finally { vi.unstubAllGlobals() }
+  })
+})
+
+describe('short help hint geometry', () => {
+  it('does not measure or animate a hidden hint', () => {
+    const { measure } = help()
+    fireEvent.resize(window); fireEvent.scroll(window)
+    frame()
+    expect(screen.getByRole('tooltip', { hidden: true })).not.toHaveClass('is-visible')
+    expect(measure).not.toHaveBeenCalled()
+    expect(requestAnimationFrame).not.toHaveBeenCalled()
+    expect(observers).toHaveLength(0)
+    expect(frames.size).toBe(0)
+  })
+
+  it('follows a moving anchor when neither the hint size nor the viewport changes', () => {
+    const { button, anchor } = help()
+    fireEvent.focus(button)
+    const hint = screen.getByRole('tooltip')
+    expect(hint).toHaveStyle({ left: '270px', top: '328px' })
+    anchor.left = 510; anchor.top = 360
+    frame()
+    expect(hint.offsetWidth).toBe(200); expect(hint.offsetHeight).toBe(40)
+    expect(hint).toHaveStyle({ left: '330px', top: '388px' })
+    expect(frames.size).toBe(1)
+  })
+
+  it('repositions and flips above when the hint grows', () => {
+    const { button, anchor } = help()
+    anchor.left = 300; anchor.top = 500
+    fireEvent.focus(button)
+    const hint = screen.getByRole('tooltip')
+    expect(hint).toHaveStyle({ left: '120px', top: '528px' })
+    hintSize = { width: 280, height: 190 }
+    act(() => { observers[0].notify() })
+    expect(hint).toHaveStyle({ left: '40px', top: '302px' })
+    hintSize = { width: 240, height: 50 }
+    frame()
+    expect(hint).toHaveStyle({ left: '80px', top: '528px' })
+  })
+
+  it('keeps the eight-pixel gap, flips and clamps after viewport or anchor changes', () => {
+    const { button, anchor } = help()
+    anchor.left = 760; anchor.top = 580; hintSize.height = 60
+    fireEvent.focus(button)
+    const hint = screen.getByRole('tooltip')
+    expect(hint).toHaveStyle({ left: '580px', top: '608px' })
+    vi.stubGlobal('innerWidth', 600); vi.stubGlobal('innerHeight', 600)
+    fireEvent.resize(window)
+    expect(hint).toHaveStyle({ left: '392px', top: '512px' })
+    anchor.left = 10; anchor.top = 50; hintSize.height = 180
+    vi.stubGlobal('innerHeight', 200)
+    frame()
+    expect(hint).toHaveStyle({ left: '8px', top: '8px' })
+  })
+
+  it('writes only coordinates that changed between frames', () => {
+    const { button, anchor } = help()
+    fireEvent.focus(button)
+    const hint = screen.getByRole('tooltip')
+    const left = vi.spyOn(hint.style, 'left', 'set'), top = vi.spyOn(hint.style, 'top', 'set')
+    frame(); frame()
+    expect(left).not.toHaveBeenCalled(); expect(top).not.toHaveBeenCalled()
+    anchor.top += 10
+    frame()
+    expect(left).not.toHaveBeenCalled(); expect(top).toHaveBeenCalledExactlyOnceWith('338px')
+  })
+
+  it('cancels measurement on hide and unmount, including stale callbacks', () => {
+    const { view, wrapper, measure } = help()
+    fireEvent.mouseEnter(wrapper)
+    const staleFrame = [...frames.values()][0], staleObserver = observers[0]
+    fireEvent.mouseLeave(wrapper)
+    expect(frames.size).toBe(0)
+    expect(cancelAnimationFrame).toHaveBeenCalledOnce()
+    expect(staleObserver.disconnect).toHaveBeenCalledOnce()
+    measure.mockClear(); vi.mocked(requestAnimationFrame).mockClear()
+    act(() => { staleFrame(16); staleObserver.notify() })
+    fireEvent.resize(window); fireEvent.scroll(window)
+    expect(measure).not.toHaveBeenCalled()
+    expect(requestAnimationFrame).not.toHaveBeenCalled()
+    fireEvent.mouseEnter(wrapper)
+    const unmountedFrame = [...frames.values()][0], unmountedObserver = observers[1]
+    view.unmount(); measure.mockClear(); vi.mocked(requestAnimationFrame).mockClear()
+    act(() => { unmountedFrame(16); unmountedObserver.notify() })
+    fireEvent.resize(window); fireEvent.scroll(window)
+    expect(frames.size).toBe(0)
+    expect(cancelAnimationFrame).toHaveBeenCalledTimes(2)
+    expect(unmountedObserver.disconnect).toHaveBeenCalledOnce()
+    expect(measure).not.toHaveBeenCalled()
+    expect(requestAnimationFrame).not.toHaveBeenCalled()
+  })
+
+  it('replaces the tracker when a visible hint enters a native dialog portal', () => {
+    const { view, button, wrapper, anchor, measure } = help()
+    const dialog = document.createElement('dialog'); dialog.open = true; document.body.append(dialog)
+    try {
+      fireEvent.mouseEnter(wrapper)
+      const oldHint = screen.getByRole('tooltip'), staleFrame = [...frames.values()][0], oldObserver = observers[0]
+      expect(oldHint.parentElement).toBe(document.body)
+      dialog.append(view.container)
+      fireEvent.focus(button)
+      const hint = screen.getByRole('tooltip')
+      expect(hint).not.toBe(oldHint)
+      expect(hint.parentElement).toBe(dialog)
+      expect(oldObserver.disconnect).toHaveBeenCalledOnce()
+      expect(cancelAnimationFrame).toHaveBeenCalledOnce()
+      expect(observers[1].observe).toHaveBeenCalledWith(hint)
+      measure.mockClear(); vi.mocked(requestAnimationFrame).mockClear()
+      act(() => { staleFrame(16); oldObserver.notify() })
+      expect(measure).not.toHaveBeenCalled()
+      expect(requestAnimationFrame).not.toHaveBeenCalled()
+      anchor.top += 30
+      frame()
+      expect(hint).toHaveStyle({ left: '270px', top: '358px' })
+      expect(frames.size).toBe(1)
+    } finally { view.unmount(); dialog.remove() }
+    expect(frames.size).toBe(0)
   })
 })

@@ -23,8 +23,19 @@
 .saved-versions-preview { border-left: 1px solid var(--paper-border, #C1C9B8); padding-left: 24px; }
 .saved-versions-preview h3 { margin: 0 0 8px; }
 .saved-version-meta { font-size: 12px; color: var(--paper-muted, #526864); margin: 0 0 16px; }
-.saved-version-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.saved-versions-footer { flex: 0 0 auto; display: grid; grid-template-columns: minmax(160px, 1fr) auto; align-items: center; gap: 12px 20px; padding: 14px 24px; border-top: 1px solid var(--paper-border, #C1C9B8); background: var(--paper-surface, #FFF9ED); min-width: 0; overflow-wrap: anywhere; }
+.saved-version-target { margin: 0; color: var(--paper-muted, #526864); font-size: 12px; }
+.saved-version-target strong { display: block; color: var(--paper-ink, #223C42); font-size: 14px; }
+.saved-version-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.saved-version-actions[hidden] { display: none; }
+.saved-versions-footer button { max-width: 100%; white-space: normal; }
 .saved-version-actions > button { border: 1px solid var(--paper-border, #C1C9B8); }
+.saved-version-playtest { display: contents; }
+.saved-versions-footer .desktop-playtest-launch-error { position: static; flex-basis: 100%; max-width: none; max-height: min(160px, 25dvh); overflow-y: auto; display: flex; align-items: flex-start; gap: 8px; }
+.saved-versions-footer .desktop-playtest-launch-error button { flex-shrink: 0; }
+.saved-version-confirm { grid-column: 1 / -1; min-width: 0; }
+.saved-version-confirm h4 { margin: 0; font-size: 16px; }
+.saved-version-confirm p { margin: 8px 0 12px; font-size: 14px; }
 .saved-version-identity { font-size: 12px; margin-top: 16px; color: var(--paper-muted, #526864); }
 .saved-version-identity summary { cursor: pointer; padding: 8px 0; }
 .saved-version-identity code { display: block; overflow-wrap: anywhere; }
@@ -34,10 +45,16 @@
   .saved-versions-dialog > .paper-dialog__header { padding-block: 14px; }
   .saved-versions-preview .community-map canvas { height: clamp(180px, 30dvh, 260px); }
 }
+@media (max-width: 899px) {
+  .saved-versions-footer { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .saved-version-actions { justify-content: flex-start; }
+  .saved-version-target strong { display: inline; margin-left: 8px; }
+}
 @media (max-width: 760px) {
   .community-dialog.saved-versions-dialog { width: 100%; }
   .saved-versions-layout { grid-template-columns: 1fr; gap: 20px; }
   .saved-versions-preview { border-left: 0; padding-left: 0; border-top: 1px solid var(--paper-border, #C1C9B8); padding-top: 20px; }
   .saved-versions-intro, .saved-versions-draft { align-items: flex-start; flex-direction: column; gap: 12px; }
   .saved-versions-dialog .saved-version-form fieldset { grid-template-columns: 1fr; }
+  .saved-versions-footer { padding: 12px 16px; }
 }

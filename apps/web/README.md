@@ -91,9 +91,21 @@ at 1100px and above, mounted Palette/Details tabs from 900px to 1099px, and a
 save/export/navigation fallback below 900px. Selecting a component opens Details;
 Map size stays collapsed until requested or boundary editing starts. Saved
 Versions starts with history and preview, with named capture available on demand.
+Its title and selected-version actions stay outside the scrolling body. Restore
+switches the action footer to the existing confirmation and backup choices;
+Cancel returns focus to Restore. Opening the panel focuses its title, while
+short help hints appear only on hover or focus and follow their trigger during
+asynchronous layout changes. Closing the native player returns focus to Play
+here, including WebKit pointer launches. Authoring checks use ink text and a
+green check for Ready, retaining red counts for unresolved issues.
 On phones, Learn starts with a collapsed chapter index. See the
 [approved presentation decisions](../../docs/WEB_OPTIMIZATION_SPEC.md#restrained-presentation-follow-up--2-october-2026)
 and [browser evidence](../../docs/evidence/2026-10-02-web-ui-polish/README.md).
+
+The [desktop follow-up evidence](../../docs/evidence/2026-10-03-wanderfold-desktop-polish/README.md)
+records the status, hint and Saved Versions footer regressions. This follow-up
+does not change phone navigation or page layouts, API/data formats or save and
+recovery protocols.
 
 `npm run test:ui-polish --workspace @journalocracy/web` runs the isolated
 Chromium/WebKit layout, contrast, role, dialog and state-retention matrix. Its

@@ -85,7 +85,7 @@ function AuthoringChecks({ issues, document, model, onFocusTitle }: { issues: re
     </li>
   }
   return <section className="inspector-section authoring-checks" aria-label="Authoring checks">
-    <h3>Authoring checks <span>{issues.length ? `${issues.length} to resolve` : 'Ready'}</span></h3>
+    <h3>Authoring checks <span className={`authoring-check-status${issues.length ? ' has-issues' : ' is-ready'}`}>{issues.length ? `${issues.length} to resolve` : <><span className="authoring-check-mark" aria-hidden="true">✓</span> Ready</>}</span></h3>
     {issues.length ? <>
       <ul className="issue-list">{visible.map(renderIssue)}</ul>
       {!!remaining.length && <details className="remaining-issues"><summary>Show {remaining.length} more</summary><ul className="issue-list">{remaining.map((issue, index) => renderIssue(issue, index + 3))}</ul></details>}

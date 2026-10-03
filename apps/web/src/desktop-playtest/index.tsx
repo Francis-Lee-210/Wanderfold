@@ -31,7 +31,7 @@ export function DesktopPlaytest({ readDocument, readRevision, buttonRef, onProgr
     } catch (failure) { setError(failure instanceof Error ? failure.message : 'Add a traveller start and exit before playing.') }
   }
   return <>
-    <button ref={buttonRef} className="primary-button" onClick={open}>Play here</button>
+    <button ref={buttonRef} className="primary-button" onClick={event => { event.currentTarget.focus({ preventScroll: true }); open() }}>Play here</button>
     {error && <span role="alert" className="desktop-playtest-launch-error">{error}<button aria-label="Dismiss playtest error" onClick={() => setError('')}>×</button></span>}
     {document && <PlaytestDialog document={document.runtime} sourceLabel={sourceLabel} onClose={() => setDocument(null)} onProgress={status => onProgress?.({ document: document.source, revision: document.revision, status })} />}
   </>
