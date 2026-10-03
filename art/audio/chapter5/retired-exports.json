@@ -1,0 +1,91 @@
+{
+  "baseline": "de039a8",
+  "removed": [
+    {
+      "path": "apps/mobile/assets/audio/chapter5-checkpoint-5-3-beach.wav",
+      "bytes": 72808,
+      "sha256": "c3a5a32a9f6dbbf427a37738b8de141c483e8f1c0a02b2c339ea547d0e4e0195",
+      "reason": "Superseded scenic checkpoint"
+    },
+    {
+      "path": "apps/mobile/assets/audio/chapter5-checkpoint-5-3-dunes.wav",
+      "bytes": 72808,
+      "sha256": "8db751c7a49a31a31af0a3252bfe8d766f042e44a2cf7915f9ad25f850e5618d",
+      "reason": "Superseded scenic checkpoint"
+    },
+    {
+      "path": "apps/mobile/assets/audio/chapter5-checkpoint-5-3-forest.wav",
+      "bytes": 72808,
+      "sha256": "68179918166bd948348428eddbb999dcd17dd8d268f4821a89c557556f531475",
+      "reason": "Superseded scenic checkpoint"
+    },
+    {
+      "path": "apps/mobile/assets/audio/chapter5-checkpoint-5-3-geothermal.wav",
+      "bytes": 72808,
+      "sha256": "da7b1211db6c56438de875aa1073ebb9e940cd539617c9bbfaef0a36a2693777",
+      "reason": "Superseded scenic checkpoint"
+    },
+    {
+      "path": "apps/mobile/assets/audio/chapter5-checkpoint-5-3-milford.wav",
+      "bytes": 72808,
+      "sha256": "c7ad27f55ea6c8cdf1ff87c7f38a42d937efe295e6a7f2f1fe7db709e705e69d",
+      "reason": "Superseded scenic checkpoint"
+    },
+    {
+      "path": "apps/mobile/assets/audio/chapter5-checkpoint-5-3-napier.wav",
+      "bytes": 72808,
+      "sha256": "615f0ac19ec6df97cb2183fe718273bd086943e39040fec97ba0855c46701496",
+      "reason": "Superseded scenic checkpoint"
+    },
+    {
+      "path": "apps/mobile/assets/audio/chapter5-checkpoint-5-3-orchard.wav",
+      "bytes": 72808,
+      "sha256": "ece4fbdcf5c79d84e9b2b0c4440202e0cc96a7b4f64628d1efdc5d2995af5f43",
+      "reason": "Superseded scenic checkpoint"
+    },
+    {
+      "path": "apps/mobile/assets/audio/chapter5-checkpoint-5-3-queenstown.wav",
+      "bytes": 72808,
+      "sha256": "2ab63a2c2a39fe72aae94d6dd1ade47b429624fe549e209732f934e8b213c72c",
+      "reason": "Superseded scenic checkpoint"
+    },
+    {
+      "path": "apps/mobile/assets/audio/chapter5-checkpoint-5-3-street.wav",
+      "bytes": 72808,
+      "sha256": "74b4258ff90dbc377946d72b5a87d2f20b1808bc5ed7d7ce82a4bb3fd5ec15ed",
+      "reason": "Superseded scenic checkpoint"
+    },
+    {
+      "path": "apps/mobile/assets/audio/chapter5-checkpoint-5-3-tekapo.wav",
+      "bytes": 72808,
+      "sha256": "d41bb4b890f346f456f8ffab3773e0a85953bb720a6a0c10fa2356119a77905a",
+      "reason": "Superseded scenic checkpoint"
+    },
+    {
+      "path": "apps/mobile/assets/audio/chapter5-checkpoint-5-3-tower.wav",
+      "bytes": 72808,
+      "sha256": "d4e8b3c52848e7a9b7bc834a467d7235f7c8edba3bee2b638227e2ffaaf03112",
+      "reason": "Superseded scenic checkpoint"
+    },
+    {
+      "path": "apps/mobile/assets/audio/round-door-echo-ready.wav",
+      "bytes": 6218,
+      "sha256": "99881ed84a760d6181ffea70e27a42e332c2533fcac5694e7cfb764e1847c91b",
+      "reason": "Approach bell replaced by successful-activation echo-song"
+    },
+    {
+      "path": "apps/mobile/assets/audio/round-door-feast.wav",
+      "bytes": 529244,
+      "sha256": "bd7ad0ee471c7be489e365054f4aa5de95b000d1689361212af76dbd5571b041",
+      "reason": "Lantern Feast selects the same chapter5-orchard file as 5-3"
+    },
+    {
+      "path": "apps/mobile/assets/audio/scenic-forest.wav",
+      "bytes": 529244,
+      "sha256": "0808a4967322da149d84921ff017afd40bb493d26235bcebc8c71bd27d79a00f",
+      "reason": "Waipoua selects chapter5-birds; generator and fixture migrated"
+    }
+  ],
+  "removedBytes": 1865594,
+  "audit": "No runtime, test, Web, package or generator reference to the retired filenames/stems remains. Story panels are retained through catalogue.json; scenic movement cues are retained through dynamic scenic-${cue}.wav routing. Production masters and provenance remain recoverable and unchanged."
+}

@@ -108,3 +108,38 @@ checks passed: 375 Web, 11 API and 63 Contracts tests plus tool/art checks. All
 production/campaign capture run passed seven cases; the cave hint capture passed
 eight. Native build/device outcomes and rollback commits follow below. Physical music quality, microphone acoustic isolation, sign readability
 and frame pacing remain owner acceptance rather than automated-test claims.
+
+
+## Final native delivery and rollback
+
+- Android Debug APK and signed iOS Profile app both built successfully. The iOS
+  `codesign --verify --deep --strict --verbose=2` check passed using the native
+  trust service. All 60 bundled WAVs in both packages match current source bytes;
+  all 14 retired WAVs are absent. No bundle ID, save root or version migration
+  changed in this pass.
+- Installed **in place** and launched successfully on the owner's iPhone 16 Pro,
+  iOS 26.6.1 (23G83). Wanderfold remains `nz.ac.auckland.cs734.swaybound`, version
+  1.0.0 (1). No uninstall, save clearing or direct save edit was performed.
+  Installation/launch does not prove gameplay, sound quality or physical FPS.
+- The final Waipoua screenshot exposed a bright canopy under Attempt while its
+  title sits over dark bark. The status now uses dark ink and the title remains
+  white, both flat. The subsequent campaign/scenic/HUD run passed **13 cases**;
+  final static analysis remained clean.
+- `079010a`: audio/interaction feedback and flat scene text.
+- `53b9bb8`: material signs/locks, hint icons, rendering resource bounds and
+  production captures.
+- The immediately following `chore(assets): remove retired scene audio exports`
+  checkpoint contains only retired asset removal, provenance and handoff docs.
+  It can be reversed to restore those unused files while retaining gameplay.
+  Revert the whole pass newest-to-oldest to preserve shared helper dependencies;
+  use a focused corrective commit for one scene instead of a broad hard reset.
+
+No push, PR creation or merge occurred. Issue #117 remains open for owner review.
+
+## Selected production captures
+
+![Watermill readiness uses the real sluice state](village-water-raised.png)
+![Volcanic activation sign and physical bridge](causeway.png)
+![Latched crossing and used echo stone](echo-detour.png)
+![Active cave microphone switches to the Slide instruction icon](slide-context-and-flat-hud.png)
+![Flat scene title and independently contrasted Attempt label](scenic-flat-hud.png)

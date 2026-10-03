@@ -891,3 +891,55 @@ The owner-feedback checkpoints are `210dc25` (input/editor), `07ed778` (chapter
 feedback and audio integration), and the final score/delivery commit in local
 history. The last checkpoint isolates the explicit regional arrival scores and
 can be reverted without removing the other UI and gameplay feedback.
+
+## 16 Second owner scene-feedback pass — 4 October 2026
+
+These requirements supersede conflicting first-pass presentation/audio details. The local implementation and automated verification are complete; renewed physical-device acceptance remains pending. No push, PR creation or merge is authorized.
+
+1. Make 5-2 sound audible in its actual microphone-enabled regions: rain in the foothills, wind across snowy ridges, a warm camp melody and a broad majestic summit score. Preserve the existing capture session, calibration and output guards.
+2. Keep 5-3 progress saving silent and preserve existing save compatibility. Remove checkpoint presentation/feedback from scenic play. A successful Interact press gives one short cue and one vibration; proximity, autosave, repeated rejected input and scene transitions do not.
+3. Use traffic/crowd ambience without sea in Auckland; piano without sea in Sky Tower; granular sand with a very quiet coast in Te Paki; relaxing music without sea in Rotorua. Reduce the water layer in Napier and Lake Tekapo while preserving their musical phrases and the accordion/guitar duet.
+4. Reduce 5-1 cave water again; remove both dots from Slide! signs. The hint icon must follow the immediate action (slide, tilt, compass, rotation, climbing, microphone or conversation), not the chapter's microphone capability.
+5. HUD titles, Attempt and death notices use flat text without strokes/shadows. Keep white on readable backgrounds and switch to dark ink on bright backgrounds. The explicitly outlined Home wordmark is unchanged.
+6. Remove Jump sound in 5-4 and official Chapter 1–4 tutorials.
+7. Replace Chapter 5 wireframe activation/lock indicators with scene-matched physical signs and latch structures. Read actual arming state for cross/check readiness; animate the bolt when a bridge/light bridge fully materializes and retain the locked frame. Apply matching physical cues to the watermill, counterweights and echo stones. Mechanism locking is silent.
+8. Play an original melodic answer only after a 5-4 echo stone successfully activates. Preload the recording-compatible player, suppress its acoustic pulse/tail without restarting capture, and stop on pause/death.
+9. Lantern Feast reuses the exact 5-3 orchard soundtrack.
+10. Reduce early 5-4 loading/rendering overhead and repeated painting queries. Record repeatable CPU/decode measurements separately from physical-phone frame pacing.
+11. After integration, remove only assets proven unused through runtime, manifest, generator, Web, test and provenance checks. Record deletions and retain recoverability in local Git history.
+
+Physical-device listening, microphone coexistence, artwork readability and frame pacing require renewed owner acceptance.
+
+### Implementation evidence and recovery
+
+See [the second-pass evidence](evidence/2026-10-04-wanderfold-scene-feedback/README.md)
+for the exact commands, production screenshots, resource measurements and device
+handoff. Mobile passed 1042 tests with four conditional skips; analysis is clean.
+The subsequent native-microphone Slide icon capture passed eight cases, and the
+last flat-HUD/campaign/scenic checks passed thirteen cases. Root Node and all 38
+desktop checks also passed. These results do not establish acoustic or frame-rate
+acceptance on the owner's phone.
+
+- `079010a`: regional audio, successful-interaction feedback, silent scenic saves,
+  tutorial/5-4 jump sound removal and flat scene text.
+- `53b9bb8`: scene signs/locks, contextual hint icons, separate Waipoua status
+  contrast, smaller per-region decoding and render-query reductions.
+- The following `chore(assets)` checkpoint removes only the 14 retired WAV exports
+  and records the final handoff. Restoring that cleanup commit's parent recovers
+  the retired exports without discarding the revised gameplay/artwork.
+
+Keep these local commits; do not squash away recovery points before review.
+For a whole-pass rollback, revert newest to oldest so shared helpers remain
+consistent. For a specific visual/audio defect, inspect the affected commit and
+restore only the relevant source/asset pair, then rerun its focused check. Avoid
+`git reset --hard`: a reversible correction commit preserves unrelated good work.
+The original redesign and previous feedback checkpoints remain in history.
+
+
+Both Android Debug and signed iOS Profile builds passed. Both packages contain
+all 60 current WAVs with exact source bytes and none of the 14 retired WAVs. The
+Profile app was installed in place and successfully launched on the owner's
+iPhone 16 Pro, iOS 26.6.1 (23G83), without uninstalling or editing saves. The
+application identity remains `nz.ac.auckland.cs734.swaybound`, Wanderfold 1.0.0 (1).
+No push, PR creation or merge occurred. Device listening, acoustic coexistence,
+visual acceptance and frame pacing are the remaining owner review boundary.
