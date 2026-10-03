@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { createLevelV2, createEmptyLevelV1 } from '@journalocracy/contracts'
+import { createLevelV2, createEmptyLevelV1, COMPONENTS, componentDefaults, LEVEL_THEMES, type ComponentKind, type LevelDocumentV2 } from '@journalocracy/contracts'
 import { credentialHash, newPlaytestPin, newPlaytestToken, pinLookup } from '../src/playtests/credentials.js'
 import { snapshotDocument } from '../src/playtests/documents.js'
 import { LOCAL_PLAYTEST_RUNTIME } from '../src/playtests/runtime.js'
@@ -10,7 +10,21 @@ it('gates snapshots on playability and the actual local renderer, while preservi
   expect(snapshotDocument(createEmptyLevelV1(), LOCAL_PLAYTEST_RUNTIME).rulesVersion).toBe('legacy-1')
   expect(() => snapshotDocument({ ...level, entities: [] }, LOCAL_PLAYTEST_RUNTIME)).toThrow('Complete the map')
   expect(() => snapshotDocument({ ...level, assetPackId: 'pixel-ruins-v1' }, LOCAL_PLAYTEST_RUNTIME)).toThrow('does not support')
-  expect(() => snapshotDocument(level, { ...LOCAL_PLAYTEST_RUNTIME, components: {} })).toThrow('does not support')
+  expect(() => snapshotDocument(level, { ...LOCAL_PLAYTEST_RUNTIME, components: {}, componentsByAssetPack: {} })).toThrow('does not support')
+})
+it('admits all ordinary scenes and reviewed component versions, rejecting cross-theme imports and cameras', () => {
+  for (const [themeId,theme] of Object.entries(LEVEL_THEMES)) {
+    const base={...createLevelV2(),assetPackId:theme.assetPackId,themeId:themeId as LevelDocumentV2['themeId']}
+    expect(snapshotDocument(base,LOCAL_PLAYTEST_RUNTIME).assetPackId).toBe(theme.assetPackId)
+    const badKind:ComponentKind=theme.assetPackId==='glowworm-gouache-v1'?'rockfall':'fixedLamp'
+    const def=COMPONENTS[badKind]
+    expect(()=>snapshotDocument({...base,entities:[...base.entities,{id:'legacy',kind:badKind,x:4,y:4,width:def.width[2],height:def.height[2],rotation:0,definitionVersion:def.version,parameters:componentDefaults(badKind),binding:null,activation:null,track:[]}]},LOCAL_PLAYTEST_RUNTIME)).toThrow('does not support')
+  }
+  expect(LOCAL_PLAYTEST_RUNTIME.components.colourLens).toBeUndefined()
+  expect(LOCAL_PLAYTEST_RUNTIME.components.shadowGate).toBeUndefined()
+  const alpine={...createLevelV2(),assetPackId:'alpine-gouache-v1',themeId:'alpine-rain',alpineBackground:'mountain-modules-v1'}
+  expect(snapshotDocument(alpine,LOCAL_PLAYTEST_RUNTIME).document).toHaveProperty('alpineBackground','mountain-modules-v1')
+  expect(()=>snapshotDocument(alpine,{...LOCAL_PLAYTEST_RUNTIME,alpineBackgrounds:[]})).toThrow('does not support')
 })
 it('issues opaque credentials and uses a separate keyed lookup for low-entropy PINs', () => {
   const token = newPlaytestToken(); const other = newPlaytestToken()

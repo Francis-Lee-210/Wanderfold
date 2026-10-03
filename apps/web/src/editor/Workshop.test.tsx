@@ -10,6 +10,8 @@ import { ProjectEditor } from '../projects/ProjectEditor'
 import { RemoteDraft } from '../projects/remote-draft'
 import type { ServerDraft } from '../projects/api'
 import type { LevelDocumentV2 } from '@journalocracy/contracts'
+import { ALPINE_BACKGROUND } from '@journalocracy/contracts'
+import { blankThemeSheet } from './authoring-policy'
 import { fitViewport, MIN_ZOOM, zoomViewport } from './view/viewport'
 
 function open(seed?: LevelDocumentV2) {
@@ -24,6 +26,12 @@ function open(seed?: LevelDocumentV2) {
 function chooseComponent(label: string) {
   fireEvent.change(screen.getByRole('searchbox', { name: 'Search palette' }), { target: { value: label } })
   fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${label}`) }))
+}
+function chooseTheme(pack: LevelDocumentV2['assetPackId'], scene?: LevelDocumentV2['themeId']) {
+  fireEvent.change(screen.getByLabelText('Theme'), { target: { value: pack } })
+  const apply = screen.queryByRole('button', { name: 'Apply theme change' })
+  if (apply) fireEvent.click(apply)
+  if (scene) fireEvent.change(screen.getByLabelText('Scene'), { target: { value: scene } })
 }
 function point(x: number, y: number) {
   const view = fitViewport({ width: 800, height: 600 }, 32, 18)
@@ -126,6 +134,38 @@ describe('Workshop responsive fallback', () => {
 })
 
 describe('Workshop input and persistence integration', () => {
+  it('preserves a retired-theme draft until an explicit undoable theme change', () => {
+    const original = { ...blankSheet('Legacy theme draft'), assetPackId: 'pixel-ruins-v1' as const }
+    const { model } = open(original)
+    const theme = screen.getByRole<HTMLSelectElement>('combobox', { name: 'Theme' })
+    expect(theme).toHaveValue('pixel-ruins-v1')
+    expect(theme.selectedOptions[0]).toHaveTextContent('Retired · choose a theme')
+    expect(theme.selectedOptions[0]).toHaveAttribute('hidden')
+    expect(theme.selectedOptions[0]).toBeDisabled()
+    expect(model.getSnapshot().document).toEqual(original)
+    expect(model.getSnapshot().revision).toBe(0)
+    expect(model.getSnapshot().undoLabel).toBeNull()
+
+    fireEvent.change(theme, { target: { value: 'paper-theatre-v1' } })
+    expect(model.getSnapshot().document).toEqual(original)
+    fireEvent.click(screen.getByRole('button', { name: 'Keep map' }))
+    expect(model.getSnapshot().revision).toBe(0)
+    fireEvent.change(theme, { target: { value: 'paper-theatre-v1' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Apply theme change' }))
+    const current = { ...original, assetPackId: 'paper-theatre-v1' }
+    expect(model.getSnapshot().document).toEqual(current)
+    expect(theme).toHaveValue('paper-theatre-v1')
+    expect(theme.querySelector('option[value="pixel-ruins-v1"]')).toBeNull()
+
+    fireEvent.click(screen.getByRole('button', { name: /Undo/ }))
+    expect(model.getSnapshot().document).toEqual(original)
+    expect(theme).toHaveValue('pixel-ruins-v1')
+    expect(theme.selectedOptions[0]).toHaveTextContent('Retired · choose a theme')
+    fireEvent.click(screen.getByRole('button', { name: /Redo/ }))
+    expect(model.getSnapshot().document).toEqual(current)
+    expect(theme).toHaveValue('paper-theatre-v1')
+  })
+
   it('focuses the editable title from its validation issue without inventing targets for missing components', () => {
     const { model } = open(blankSheet())
     const title = screen.getByRole('textbox', { name: 'Level title' })
@@ -846,27 +886,29 @@ describe('alpine theme workflow', () => {
   it('clears a prior vertical placement tool when switching to an alpine theme', () => {
     const {model}=open()
     chooseComponent('Climbable rock wall')
-    fireEvent.change(screen.getByLabelText('Theme'),{target:{value:'alpine-snow'}})
+    chooseTheme('alpine-gouache-v1', 'alpine-snow')
     clickCell(8,10)
     expect(model.getSnapshot().document.entities.some(e=>e.kind==='climbWall')).toBe(false)
     expect(model.getSnapshot().document.terrain[10*32+8]).toBe('solid')
   })
-  it('offers horizontal alpine materials without vertical mechanics or actors', () => {
+  it('offers the full Alpine union across scenes while hiding unused devices and narrative actors', () => {
     const {model}=open()
-    fireEvent.change(screen.getByLabelText('Theme'),{target:{value:'alpine-snow'}})
+    chooseTheme('alpine-gouache-v1', 'alpine-snow')
     expect(model.getSnapshot().document.themeId).toBe('alpine-snow')
-    expect(screen.queryByRole('option',{name:'Alpine · climbing wall'})).not.toBeInTheDocument()
-    expect(screen.queryByRole('option',{name:'Alpine · upper mountain'})).not.toBeInTheDocument()
-    for(const term of ['Avalanche','Blizzard','Climb','Piton','Rockfall','Fall zone']) {
+    expect(screen.getByRole('option',{name:'climbing wall'})).toBeInTheDocument()
+    expect(screen.getByRole('option',{name:'upper mountain'})).toBeInTheDocument()
+    for(const term of ['Avalanche','Blizzard','Climb','Piton','Falling rock','Dangerous fall']) {
       fireEvent.change(screen.getByRole('searchbox',{name:'Search palette'}),{target:{value:term}})
-      expect(screen.getByText(/No palette items match/)).toBeInTheDocument()
+      expect(screen.queryByText(/No palette items match/)).not.toBeInTheDocument()
     }
     fireEvent.change(screen.getByRole('searchbox',{name:'Search palette'}),{target:{value:'Piton'}})
-    expect(screen.queryByRole('button',{name:/^Voice-set safety piton/})).not.toBeInTheDocument()
+    expect(screen.getByRole('button',{name:/^Voice-set safety piton/})).toBeInTheDocument()
     fireEvent.change(screen.getByRole('searchbox',{name:'Search palette'}),{target:{value:'bridge'}})
     expect(screen.getByRole('button',{name:/^Prism bridge/})).toBeInTheDocument()
     fireEvent.change(screen.getByRole('searchbox',{name:'Search palette'}),{target:{value:'Sherpa'}})
     expect(screen.getByText(/No palette items match/)).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button',{name:/Undo/}))
+    expect(model.getSnapshot().document.themeId).toBe('alpine-rain')
     fireEvent.click(screen.getByRole('button',{name:/Undo/}))
     expect(model.getSnapshot().document).not.toHaveProperty('themeId')
   })
@@ -876,11 +918,89 @@ describe('alpine theme workflow', () => {
     // Keep artwork requests pending: this test isolates template replacement,
     // and a concurrent image error must not replace its user-facing notice.
     vi.stubGlobal('fetch',vi.fn((url:string)=>url.startsWith('/levels/')?new Promise<Response>(done=>{resolve=done}):new Promise<Response>(()=>{})))
-    fireEvent.change(screen.getByLabelText('Theme'),{target:{value:'alpine-snow'}})
+    chooseTheme('alpine-gouache-v1', 'alpine-snow')
     fireEvent.click(screen.getByRole('button',{name:'Open horizontal example · undoable'}))
     act(()=>{model.setTitle('Keep my new edit')})
     await act(async()=>{resolve({ok:true,json:async()=>template} as Response)})
     expect(model.getSnapshot().document.title).toBe('Keep my new edit')
     expect(screen.getByRole('alert')).toHaveTextContent('Your map changed while the example loaded')
+  })
+})
+
+describe('theme and scene authoring', () => {
+  it('keeps the pack palette consistent across scenes and offers only clearing for old Paper decoration', () => {
+    const source = new EditorModel(blankSheet())
+    source.paint([{ x: 1, y: 1 }], { layer: 'back', value: 'star' })
+    const { model } = open(source.getSnapshot().document)
+    chooseTheme('glowworm-gouache-v1', 'glowworm-cave')
+    expect(model.getSnapshot().document.themeId).toBe('glowworm-cave')
+    expect(screen.queryByRole('tab', { name: 'Device experiments' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('tab', { name: 'Sensor stations' })).not.toBeInTheDocument()
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Search palette' }), { target: { value: 'colony' } })
+    expect(screen.getByRole('button', { name: /^Guiding light colony/ })).toBeInTheDocument()
+    fireEvent.change(screen.getByLabelText('Scene'), { target: { value: 'glowworm-outdoor' } })
+    expect(screen.getByRole('button', { name: /^Guiding light colony/ })).toBeInTheDocument()
+    expect(model.getSnapshot().document.decorations.back[33]).toBe('star')
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Search palette' }), { target: { value: 'gear' } })
+    expect(screen.getByText(/No palette items match/)).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Clear search' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Behind' }))
+    expect(screen.getByRole('button', { name: 'None' })).toBeInTheDocument()
+    for (const label of ['Grass', 'Fan', 'Cloud', 'Gear', 'Star']) expect(screen.queryByRole('button', { name: label })).not.toBeInTheDocument()
+    clickCell(1, 1)
+    expect(model.getSnapshot().document.decorations.back[33]).toBe('none')
+    fireEvent.click(screen.getByRole('button', { name: /Undo/ }))
+    expect(model.getSnapshot().document.decorations.back[33]).toBe('star')
+  })
+
+  it('previews blockers and paint removal and commits a conversion with one undo', () => {
+    const source = new EditorModel(blankSheet())
+    source.resize(64, 18)
+    source.place('quietCrystal', { x: 8, y: 8 })
+    const outside = source.place('checkpoint', { x: 40, y: 8 })
+    source.paint([{ x: 50, y: 1 }], { layer: 'terrain', value: 'solid' })
+    const { model } = open(source.getSnapshot().document)
+    const before = model.getSnapshot()
+    fireEvent.change(screen.getByLabelText('Theme'), { target: { value: 'alpine-gouache-v1' } })
+    expect(screen.getByRole('dialog')).toHaveTextContent('Conversion blocked')
+    expect(screen.getByRole('button', { name: 'Apply theme change' })).toBeDisabled()
+    expect(model.getSnapshot()).toBe(before)
+    fireEvent.click(screen.getByRole('button', { name: 'Keep map' }))
+    expect(model.getSnapshot()).toBe(before)
+    act(() => { model.move([outside], -30, 0) })
+    const ready = model.getSnapshot()
+    fireEvent.change(screen.getByLabelText('Theme'), { target: { value: 'alpine-gouache-v1' } })
+    expect(screen.getByRole('dialog')).toHaveTextContent('1 existing components outside the new palette will be retained')
+    expect(screen.getByRole('dialog')).toHaveTextContent('Terrain cells removed: 1')
+    expect(model.getSnapshot()).toBe(ready)
+    fireEvent.click(screen.getByRole('button', { name: 'Apply theme change' }))
+    expect(model.getSnapshot().revision).toBe(ready.revision + 1)
+    expect(model.getSnapshot().document.entities).toEqual(ready.document.entities)
+    expect(model.getSnapshot().document.dimensions.width).toBe(32)
+    fireEvent.click(screen.getByRole('button', { name: /Undo/ }))
+    expect(model.getSnapshot().document).toEqual(ready.document)
+  })
+
+  it('preserves a legacy Alpine scene and dimensions until adoption or New sheet', () => {
+    const legacy = blankThemeSheet('Legacy wide map', { assetPackId: 'alpine-gouache-v1', themeId: 'alpine-storm' }, { width: 64, height: 18, tileSize: 32 })
+    const { model } = open(legacy)
+    expect(screen.getByLabelText('Map columns')).toBeEnabled()
+    fireEvent.change(screen.getByLabelText('Scene'), { target: { value: 'alpine-cliff' } })
+    expect(model.getSnapshot().document.dimensions).toEqual(legacy.dimensions)
+    expect(model.getSnapshot().document).not.toHaveProperty('alpineBackground')
+    fireEvent.click(screen.getByRole('button', { name: 'Adopt extending mountain background' }))
+    expect(model.getSnapshot().document.dimensions.width).toBe(64)
+    fireEvent.click(screen.getByRole('button', { name: 'Keep map' }))
+    const before = model.getSnapshot().document
+    fireEvent.click(screen.getByRole('button', { name: 'New sheet' }))
+    expect(model.getSnapshot().document).toMatchObject({ assetPackId: 'alpine-gouache-v1', themeId: 'alpine-cliff', alpineBackground: ALPINE_BACKGROUND, dimensions: { width: 32, height: 64 }, entities: [] })
+    expect(screen.getByLabelText('Map columns')).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Add left' })).toBeDisabled()
+    fireEvent.click(screen.getByRole('button', { name: 'Edit map boundary' }))
+    expect(screen.queryByRole('button', { name: 'Resize left boundary' })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Resize top boundary' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /Undo/ }))
+    expect(model.getSnapshot().document).toEqual(before)
+    expect(screen.getByLabelText('Map columns')).toBeEnabled()
   })
 })

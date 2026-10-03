@@ -17,6 +17,71 @@ import '../support/sensor_capture.dart';
 
 void main() {
   setUpAll(loadSensorCaptureFonts);
+  testWidgets(
+    'an overlapping world action can be selected instead of a grounded station',
+    (tester) async {
+      tester.view.physicalSize = const Size(844, 390);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final room = V2Room()
+        ..add(ComponentKind.headlamp, 'lamp', 0, 0)
+        ..add(
+          ComponentKind.prismBridge,
+          'bridge',
+          10,
+          14,
+          parameters: {'target': 500},
+        );
+      final devices = <FakeDevice>[];
+      await tester.pumpWidget(
+        MaterialApp(
+          builder: sensorCaptureBuilder,
+          home: LevelScreen.v2(
+            document: room.level,
+            audio: AudioProbe(),
+            sensorDevice: () {
+              final device = FakeDevice();
+              devices.add(device);
+              return device;
+            },
+          ),
+        ),
+      );
+      await tester.pump();
+      final game = tester
+          .widget<GameWidget<LevelGame>>(find.byType(GameWidget<LevelGame>))
+          .game!;
+      for (var tick = 0; tick < 10; tick++) {
+        game.update(1 / 60);
+      }
+      await tester.pump();
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pump();
+      expect(game.controlTargetId, 'bridge');
+      expect(game.simulation.nearbyStations, ['bridge']);
+      final chooser = find.byKey(const ValueKey('choose-mechanism'));
+      await tester.tap(chooser);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 350));
+      await tester.tap(
+        find.text(
+          ComponentCatalogue.standard.components[ComponentKind.headlamp]!.label,
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 350));
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pump(const Duration(milliseconds: 20));
+      expect(game.controlTargetId, 'lamp');
+      expect(game.simulation.nearbyStations, ['bridge']);
+      expect(game.simulation.paused, false);
+      expect(devices.first.active, false);
+      expect(devices.last.requested, contains(SensorFamily.microphone));
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pump();
+    },
+  );
   test('microphone pulse identity survives stopping and restarting capture', () async {
     final room = V2Room()
       ..add(

@@ -72,6 +72,7 @@ function structuralAreas(document: LevelDocumentV2, visit: (entity: LevelDocumen
 /** Analysis never publishes a document or changes editor history/selection. */
 export function analyzeResize(document: LevelDocumentV2, widthOrTarget: number | ResizeTarget, height?: number): ResizeAnalysis {
   const target = resizeTarget(widthOrTarget, height), { originX, originY, width } = target
+  if (document.alpineBackground && (width !== 32 || target.height > 512)) throw new Error('Extending Alpine backgrounds use 32 columns and 12–512 rows.')
   const right = originX + width, bottom = originY + target.height
   const blockers: ResizeBlocker[] = []
   let blockerCount = 0
@@ -109,7 +110,18 @@ export function fitMapContent(document: LevelDocumentV2, margin = 2): ResizeTarg
     if (document.terrain[index] !== 'empty' || document.decorations.back[index] !== 'none' || document.decorations.front[index] !== 'none') include({ x, y, width: 1, height: 1 })
   }
   if (!Number.isFinite(left)) { left = 0; top = 0; right = V2_LIMITS.minWidth; bottom = V2_LIMITS.minHeight }
-  return resizeTarget({ originX: left - margin, originY: top - margin, width: Math.max(V2_LIMITS.minWidth, right - left + margin * 2), height: Math.max(V2_LIMITS.minHeight, bottom - top + margin * 2) })
+  return resizeTarget({ originX: document.alpineBackground ? 0 : left - margin, originY: top - margin, width: document.alpineBackground ? 32 : Math.max(V2_LIMITS.minWidth, right - left + margin * 2), height: Math.max(V2_LIMITS.minHeight, bottom - top + margin * 2) })
+}
+
+/** The same pure transform serves resize and an atomic theme conversion. */
+export function resizedDocument(document: LevelDocumentV2, target: ResizeTarget): LevelDocumentV2 {
+  const { width, height, originX, originY } = target
+  const cells = <T>(layer: readonly T[], fill: T): T[] => Array.from({ length: width * height }, (_, index) => {
+    const x = index % width + originX, y = Math.floor(index / width) + originY
+    return x >= 0 && y >= 0 && x < document.dimensions.width && y < document.dimensions.height ? layer[y * document.dimensions.width + x] : fill
+  })
+  return { ...document, dimensions: { width, height, tileSize: 32 }, terrain: cells(document.terrain, 'empty'), decorations: { back: cells(document.decorations.back, 'none'), front: cells(document.decorations.front, 'none') },
+    entities: document.entities.map(entity => ({ ...entity, x: entity.x - originX, y: entity.y - originY, track: entity.track.map(point => ({ x: point.x - originX, y: point.y - originY })), activation: entity.activation ? { ...entity.activation, x: entity.activation.x - originX, y: entity.activation.y - originY } : null })) }
 }
 export function addMapSpace(target: ResizeTarget, side: 'left' | 'right' | 'top' | 'bottom', cells: number): ResizeTarget {
   if (!Number.isSafeInteger(cells) || cells <= 0) throw new Error('Add space needs a positive whole number of cells.')

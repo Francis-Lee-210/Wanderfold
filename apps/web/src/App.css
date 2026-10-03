@@ -1129,6 +1129,12 @@
 .placement-size-actions button:hover:not(:disabled) { background: #dae5d8; color: #223c42; }
 .placement-size-actions button:focus-visible { outline: 3px solid #5c8b7a; outline-offset: 2px; }
 .placement-size-actions button:disabled { opacity: 1; color: #526864; border-style: dashed; }
+.theme-fields { display: grid; gap: 0; }
+.theme-background { display: flex; gap: 8px; align-items: center; font-size: 12px; }
+.palette-compatibility { margin: 10px 14px; font-size: 11px; line-height: 1.5; color: #526864; }
+.adopt-background { margin: 0 12px 10px; font-size: 11px; }
+.theme-conversion { max-height: min(90dvh, 800px); overflow: auto; }
+.theme-conversion-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
 
 .workshop-fallback { display: none; }
 

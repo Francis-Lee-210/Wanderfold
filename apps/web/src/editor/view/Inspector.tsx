@@ -17,11 +17,11 @@ interface ResizeControls {
   onFit: () => void; onAddSpace: (side: 'left' | 'right' | 'top' | 'bottom') => void; onBoundary: () => void
   onPreview: () => void; onCancel: () => void; onApply: () => void; onFocus: (id: string) => void
 }
-function DraftNumberField({ label, value, min, max, onChange, rangeMessage }: { label: string; value: string; min: number; max: number; onChange: (value: string) => void; rangeMessage?: string }) {
+function DraftNumberField({ label, value, min, max, onChange, rangeMessage, disabled }: { label: string; value: string; min: number; max: number; disabled?: boolean; onChange: (value: string) => void; rangeMessage?: string }) {
   const id = useId()
   const number = value.trim() ? Number(value) : NaN
   const invalid = !Number.isSafeInteger(number) || number < min || number > max
-  return <label className="field" htmlFor={id}><span>{label}</span><input id={id} aria-label={label} type="number" required min={min} max={max} step={1} value={value} aria-invalid={invalid || undefined} aria-describedby={invalid ? `${id}-error` : undefined} onChange={event => onChange(event.currentTarget.value)} />
+  return <label className="field" htmlFor={id}><span>{label}</span><input id={id} aria-label={label} type="number" required min={min} max={max} step={1} value={value} disabled={disabled} aria-invalid={invalid || undefined} aria-describedby={invalid ? `${id}-error` : undefined} onChange={event => onChange(event.currentTarget.value)} />
     {invalid && <small id={`${id}-error`} className="field-error" role="alert">{rangeMessage ?? `Enter a whole number from ${min} to ${max}.`}</small>}
   </label>
 }
@@ -31,13 +31,14 @@ function ResizePanel({ document, resize, onHelp }: { document: LevelDocumentV2; 
   const stale = !!preview && preview.sourceRevision !== resize.revision
   return <details className="inspector-section resize-panel" open={expanded || resize.boundaryEditing}><summary onClick={event => { event.preventDefault(); if (!resize.boundaryEditing) setExpanded(previous => !previous) }}>Map size <span>{document.dimensions.width} × {document.dimensions.height}</span></summary><div className="guide-heading"><h3>Map boundaries</h3><HelpButton topic="map-size" onOpen={onHelp} /></div>
     <div className="field-pair"><DraftNumberField label="Boundary left" value={resize.originX} min={Number.MIN_SAFE_INTEGER} max={Number.MAX_SAFE_INTEGER - (Number(resize.width) || 0)} onChange={resize.onOriginX} rangeMessage="Enter a safe whole-number grid coordinate." /><DraftNumberField label="Boundary top" value={resize.originY} min={Number.MIN_SAFE_INTEGER} max={Number.MAX_SAFE_INTEGER - (Number(resize.height) || 0)} onChange={resize.onOriginY} rangeMessage="Enter a safe whole-number grid coordinate." /></div>
-    <div className="field-pair"><DraftNumberField label="Map columns" value={resize.width} min={V2_LIMITS.minWidth} max={maxV2Dimension(Number(resize.height), 'width')} onChange={resize.onWidth} /><DraftNumberField label="Map rows" value={resize.height} min={V2_LIMITS.minHeight} max={maxV2Dimension(Number(resize.width), 'height')} onChange={resize.onHeight} /></div>
+    <div className="field-pair"><DraftNumberField label="Map columns" value={resize.width} disabled={!!document.alpineBackground} min={document.alpineBackground ? 32 : V2_LIMITS.minWidth} max={document.alpineBackground ? 32 : maxV2Dimension(Number(resize.height), 'width')} onChange={resize.onWidth} /><DraftNumberField label="Map rows" value={resize.height} min={V2_LIMITS.minHeight} max={document.alpineBackground ? 512 : maxV2Dimension(Number(resize.width), 'height')} onChange={resize.onHeight} /></div>
+    {document.alpineBackground && <p className="micro-copy">Extending mountain background · fixed 32 columns, 12–512 rows. Add space above or below. Collision comes from your terrain and components.</p>}
     <p className="micro-copy">Current map: {document.dimensions.width} × {document.dimensions.height}. 32 logical pixels per tile. Left and top use the current map grid; negative values add space before the map. Applying moves the chosen top-left to (0, 0). Up to 16,384 total cells.</p>
     <button aria-pressed={resize.boundaryEditing} onClick={resize.onBoundary}>Edit map boundary</button>
     <p className="micro-copy">Drag an edge or corner handle, or focus it and use arrow keys. Changes stay in preview until Apply. Pan and zoom to inspect the proposed boundary.</p>
     <div className="field-pair"><DraftNumberField label="Fit margin" value={resize.margin} min={0} max={V2_LIMITS.cells} onChange={resize.onMargin} /><button onClick={resize.onFit}>Fit to content</button></div>
     <DraftNumberField label="Add space cells" value={resize.space} min={1} max={V2_LIMITS.cells} onChange={resize.onSpace} />
-    <div className="resize-actions" aria-label="Add map space">{(['left', 'right', 'top', 'bottom'] as const).map(side => <button key={side} onClick={() => resize.onAddSpace(side)}>Add {side}</button>)}</div>
+    <div className="resize-actions" aria-label="Add map space">{(['left', 'right', 'top', 'bottom'] as const).map(side => <button key={side} disabled={!!document.alpineBackground && (side === 'left' || side === 'right')} onClick={() => resize.onAddSpace(side)}>Add {side}</button>)}</div>
     <div className="resize-actions"><button onClick={resize.onPreview}>Preview size</button><button onClick={resize.onCancel}>Cancel resize</button><button className="primary-button" disabled={!preview || (preview.blockers.length > 0 && !stale)} onClick={resize.onApply}>Apply resize</button></div>
     {resize.error && <p className="resize-error" role="alert">{resize.error}</p>}
     {stale && <p className="micro-copy">The map changed since this preview. Preview again or use Apply to refresh the analysis.</p>}

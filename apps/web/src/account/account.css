@@ -52,6 +52,13 @@
 .new-stage label { display: flex; flex: 1; flex-direction: column; gap: 6px; min-width: 0; font-size: 14px; }
 .new-stage input, .new-stage button { min-height: var(--paper-control-height, 36px); }
 .new-stage button { white-space: nowrap; padding: 8px 14px; }
+.new-stage-profile { --line: #223c4226; flex: 1; min-width: 0; }
+.new-stage .theme-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+.new-stage .theme-choice { margin: 16px 0 0; }
+.new-stage .theme-choice select { width: 100%; min-width: 0; padding: 8px; border: 1px solid var(--paper-border, #223c4233); border-radius: var(--paper-radius, 4px); background: var(--paper-surface, #fff9ed); color: var(--paper-ink, #223c42); font: inherit; }
+.new-stage .theme-background { grid-column: 1 / -1; margin-top: 14px; flex-direction: row; }
+.new-stage .theme-background input { width: auto; }
+.new-stage .micro-copy { margin: 12px 0 0; font-size: 12px; line-height: 1.5; color: var(--paper-muted, #526864); }
 .collection-toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; border-bottom: 1px solid var(--paper-border, #223c4233); padding-bottom: 10px; margin-bottom: 16px; }
 .collection-toolbar > button:last-child { margin-left: auto; }
 .stage-collection { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 16px; }
@@ -89,7 +96,7 @@
   .account-story > p { max-width: 65ch; margin-bottom: 0; }
   .account-form-panel { padding: 20px; }
   .new-stage { flex-wrap: wrap; }
-  .new-stage label { flex-basis: 100%; }
+  .new-stage label, .new-stage-profile { flex-basis: 100%; }
   .account-identity-summary dl, .account-settings-grid { grid-template-columns: minmax(0, 1fr); }
   .account-identity-summary, .account-settings-card { padding: 18px; }
   .library-intro, .account-settings-intro { padding-top: 20px; }
@@ -105,3 +112,7 @@
 .decision-backdrop section { max-width: 510px; background: #fffbef; padding: 35px; border-radius: 6px; }
 .decision-backdrop h2 { font: 30px Georgia,serif; }
 .decision-backdrop p { line-height: 1.6; }
+
+@media (max-width: 480px) {
+  .new-stage .theme-fields { grid-template-columns: minmax(0, 1fr); }
+}

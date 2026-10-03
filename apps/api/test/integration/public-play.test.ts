@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import type { InjectOptions } from 'fastify'
-import { canonicalHash, createEmptyLevelV1, parsePublicPlayGrant, parsePublicPlayResult, PUBLIC_PLAY_LIMITS } from '@journalocracy/contracts'
+import { canonicalHash, createEmptyLevelV1, createLevelV2, parseResolvedPlaytest, parsePublicPlayGrant, parsePublicPlayResult, PUBLIC_PLAY_LIMITS, type LevelDocumentV2 } from '@journalocracy/contracts'
 import type { PublicPlayGrant, PublicPlayReport } from '@journalocracy/contracts'
 import { buildApp } from '../../src/app.js'
 import { readConfig } from '../../src/config.js'
@@ -70,6 +70,44 @@ afterAll(async () => {
 })
 
 describe('public version play grants and correlated results on PostgreSQL', () => {
+  it.each([
+    ['glowworm-gouache-v1','glowworm-cave'],
+    ['alpine-gouache-v1','alpine-storm'],
+    ['round-door-gouache-v1','round-door-volcanic'],
+  ] as const)('keeps %s identity through saved versions, QR/PIN, independent review and fixed public play', async (assetPackId,themeId) => {
+    const level:LevelDocumentV2={...createLevelV2('Theme protocol fixture'),assetPackId,themeId,...(assetPackId==='alpine-gouache-v1'?{alpineBackground:'mountain-modules-v1' as const}:{})}
+    const created=await request(alice,'POST','/api/v1/drafts',{requestId:randomUUID(),document:level})
+    expect(created.statusCode).toBe(201); const map=created.json()
+    const saved=await request(alice,'POST',`/api/v1/drafts/${map.id}/saved-versions`,{requestId:randomUUID(),expectedRevision:1,name:'Original theme',notes:'Protocol fixture'})
+    expect(saved.statusCode).toBe(201)
+    const session=await request(alice,'POST','/api/v1/playtest-sessions',{draftId:map.id,expectedRevision:1,requestId:randomUUID()})
+    expect(session.statusCode).toBe(201); const shared=session.json(), mobile=guest()
+    const pin=await request(mobile,'POST','/api/v1/playtest-sessions/resolve',{pin:shared.access.pin})
+    expect(pin.statusCode).toBe(200)
+    const resolved=await parseResolvedPlaytest(pin.json(),LOCAL_PLAYTEST_RUNTIME,now)
+    const token=await request(mobile,'POST','/api/v1/playtest-sessions/resolve',{token:shared.access.token})
+    expect(token.statusCode).toBe(200); expect(token.json().snapshot.document).toEqual(resolved.snapshot.document)
+    // A declared synthetic protocol report does not stand in for phone play.
+    const completion={clientResultId:randomUUID(),snapshotId:resolved.snapshot.id,contentHash:resolved.snapshot.contentHash,rulesVersion:resolved.snapshot.rulesVersion,outcome:'passed',attempts:1,durationMs:1000,inputUsage:{movement:['replay'],world:[]}}
+    expect((await request(mobile,'POST',`/api/v1/playtest-sessions/${resolved.sessionId}/results`,completion,{authorization:`Bearer ${resolved.resultGrant.token}`})).statusCode).toBe(201)
+    const candidate=await request(alice,'POST',`/api/v1/drafts/${map.id}/submissions`,submission())
+    expect(candidate.statusCode).toBe(201); const pending=candidate.json()
+    expect((await request(alice,'POST',`/api/v1/moderation/submissions/${pending.submission.id}/decision`,{decision:'approved',reason:''})).statusCode).toBe(403)
+    expect((await request(moderator,'POST',`/api/v1/moderation/submissions/${pending.submission.id}/decision`,{decision:'approved',reason:''})).statusCode).toBe(200)
+    const stage=await services.publishing.publicVersion(pending.publication.id,1)
+    const entered=await request(mobile,'POST',startPath(stage.id),{versionId:stage.version.id,contentHash:stage.version.snapshot.contentHash})
+    expect(entered.statusCode).toBe(201); const grant=await parsePublicPlayGrant(entered.json(),stage,LOCAL_PLAYTEST_RUNTIME,now)
+    expect(grant.document).toEqual(level); expect(await canonicalHash(grant.document)).toBe(map.contentHash)
+    // Change both presentation and draft content. Neither earlier capability
+    // nor the approved version may follow this mutable revision.
+    const changed={...level,title:'Later authoring revision',...(assetPackId==='alpine-gouache-v1'?{themeId:'alpine-rain' as const}:assetPackId==='glowworm-gouache-v1'?{themeId:'glowworm-outdoor' as const}:{themeId:'round-door-pastoral' as const})}
+    expect((await request(alice,'PUT',`/api/v1/drafts/${map.id}`,{expectedRevision:1,document:changed})).statusCode).toBe(200)
+    expect((await services.playtests.resolve({pin:shared.access.pin})).snapshot.document).toEqual(level)
+    expect((await services.publishing.publicVersion(stage.id,1)).version.snapshot.contentHash).toBe(map.contentHash)
+    const publicReport={...reportFor(grant),completion:{...completion,snapshotId:grant.version.snapshot.id,contentHash:grant.version.snapshot.contentHash}}
+    const receipt=await request(mobile,'POST',resultPath(grant),publicReport,{authorization:`Bearer ${grant.resultGrant.token}`})
+    expect(receipt.statusCode).toBe(201); expect(receipt.json().result).toMatchObject({versionId:stage.version.id,versionNumber:1,clientClaimed:true})
+  })
   it('starts only approved fixed versions, retaining V1 and old V2 identities after later approval', async () => {
     const value = await pending()
     const body = { versionId: value.submission.id, contentHash: value.map.contentHash }

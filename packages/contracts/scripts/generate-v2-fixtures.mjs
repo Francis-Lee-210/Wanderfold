@@ -1,5 +1,5 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { LEVEL_THEMES, CHANNELS, COMPONENTS, COMPONENT_KINDS, RULES_VERSION, ASSET_PACKS, TERRAIN_KINDS, DECORATION_KINDS, V2_LIMITS, componentDefaults, canonicalJson, canonicalHash, parseLevelV2 } from '../dist/index.js';
+import { LEVEL_THEMES, ALPINE_BACKGROUND, alpineModuleLayout, createLevelV2, CHANNELS, COMPONENTS, COMPONENT_KINDS, RULES_VERSION, ASSET_PACKS, TERRAIN_KINDS, DECORATION_KINDS, V2_LIMITS, componentDefaults, canonicalJson, canonicalHash, parseLevelV2 } from '../dist/index.js';
 
 // Run explicitly after reviewing an intentional format change. Tests consume the
 // committed files and never rewrite expected values during a test run.
@@ -91,6 +91,24 @@ const schema = {
   }),
 };
 schema.properties.themeId = { enum: Object.keys(LEVEL_THEMES) };
+schema.properties.alpineBackground = { const: ALPINE_BACKGROUND };
+schema.allOf = [
+  ...Object.entries(LEVEL_THEMES).map(([theme, definition]) => ({
+    if: { required: ['themeId'], properties: { themeId: { const: theme } } },
+    then: { properties: { assetPackId: { const: definition.assetPackId } } },
+  })),
+  {
+    if: { required: ['alpineBackground'], properties: { alpineBackground: {} } },
+    then: {
+      required: ['themeId'],
+      properties: {
+        assetPackId: { const: 'alpine-gouache-v1' },
+        themeId: { enum: Object.keys(LEVEL_THEMES).filter(theme => LEVEL_THEMES[theme].assetPackId === 'alpine-gouache-v1') },
+        dimensions: { type: 'object', properties: { width: { const: 32 }, height: int(12, 512) } },
+      },
+    },
+  },
+];
 const folding = structuredClone(document);
 folding.title = 'Folding bridge contract fixture';
 folding.entities.push({ id: 'folding', kind: 'foldingBridge', definitionVersion: 1,
@@ -163,7 +181,15 @@ const flame = structuredClone(document);
 flame.title = 'Reusable flame vent'; flame.assetPackId = 'round-door-gouache-v1'; flame.themeId = 'round-door-volcanic';
 flame.entities.push({id:'flame-vent',kind:'flameVent',definitionVersion:1,x:64,y:14,width:1,height:3,rotation:0,parameters:componentDefaults('flameVent'),binding:null,activation:null,track:[]});
 parseLevelV2(flame,'playable');
+const themeDocuments = await Promise.all(Object.entries(LEVEL_THEMES).map(async ([themeId, definition]) => {
+  const themed = { ...createLevelV2(`Workshop ${themeId}`), themeId, assetPackId: definition.assetPackId };
+  if (definition.assetPackId === 'alpine-gouache-v1') themed.alpineBackground = ALPINE_BACKGROUND;
+  parseLevelV2(themed, 'playable');
+  return { document: themed, canonical: canonicalJson(themed), sha256: await canonicalHash(themed) };
+}));
 const outputs = {
+  '../fixtures/v2/theme-authoring.json': themeDocuments,
+  '../fixtures/v2/alpine-modules.json': [12, 17, 31, 64, 65, 512].map(height => ({ height, placements: alpineModuleLayout(height) })),
   '../fixtures/v2/flame-vent.json': {document:flame,canonical:canonicalJson(flame),sha256:await canonicalHash(flame)},
   '../fixtures/v2/alpine.json': { document: alpine, canonical: canonicalJson(alpine), sha256: await canonicalHash(alpine) },
   '../fixtures/v2/glowworm.json': { document: cavern, canonical: canonicalJson(cavern), sha256: await canonicalHash(cavern) },

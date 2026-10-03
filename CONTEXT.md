@@ -64,7 +64,10 @@ _Avoid_: Completion report, playtest result
 An explicit presentation preset in a Level Snapshot, paired with its asset pack. It does not create physical hazards or change movement rules by itself.
 
 **Official Mountain Composition**:
-The painted mountain masses and world-space art placement belonging to the official Alpine Ascent stage. It is separate from the Theme and is not reconstructed from a custom map's terrain. Web alpine authoring supplies horizontal materials and ordinary mechanisms; legacy vertical components remain readable but are not offered in its palette.
+The painted mountain masses and world-space art placement belonging to the official Alpine Ascent stage. It is separate from the Theme and is not reconstructed from a custom map's terrain. Ordinary maps may explicitly choose a versioned decorative Modular Mountain Background, independently of their authored terrain, climbing walls and hazards.
+
+**Modular Mountain Background**:
+The frozen `mountain-modules-v1` far-background composition for ordinary 32-column Alpine maps. Bottom-anchored modules extend with map height without generating collision or changing official mountain artwork. Its version belongs to the Level Snapshot identity.
 
 **Climb Intent**:
 The player's separate up/down request while contacting a Climb Wall. It does not replace horizontal Movement Intent or Ground Jump, and voice does not move the traveller upward.

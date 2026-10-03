@@ -24,6 +24,36 @@ class MechanismLesson {
     MechanismSimulation? world,
     bool clockBridge = false,
   }) => switch (e.kind) {
+    ComponentKind.headlamp => const MechanismLesson(
+      'Make one short sound to light the lamp',
+      'The lamp lights while you cross its authored region.',
+      'Lamp lit',
+      Icons.flashlight_on_outlined,
+    ),
+    ComponentKind.lightSwarm => const MechanismLesson(
+      'Make one short sound to guide the lights',
+      'The guiding lights reveal the route temporarily.',
+      'Lights guiding the route',
+      Icons.auto_awesome_outlined,
+    ),
+    ComponentKind.slideZone => const MechanismLesson(
+      'Centre the phone, then tilt right to slide',
+      'Hold the tilt through the low passage, then centre to stand when clear.',
+      'Slide through the passage',
+      Icons.screen_rotation,
+    ),
+    ComponentKind.blizzard => const MechanismLesson(
+      'Make a steady sound on the slope',
+      'Your voice resists the wind while standing on the authored slope.',
+      'Resisting the wind',
+      Icons.air,
+    ),
+    ComponentKind.piton => const MechanismLesson(
+      'Climb to the anchor and make one short sound',
+      'A secured anchor catches a downward fall. Checkpoints save confirmed protection.',
+      'Anchor secured',
+      Icons.anchor,
+    ),
     ComponentKind.ferryPlatform => const MechanismLesson(
       'Board the ferry, then tilt left or right',
       'Centre the phone briefly, then tilt towards the other shore. The two mooring posts catch the ferry. Step off and board again to make a return trip.',

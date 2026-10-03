@@ -1,5 +1,18 @@
 # Swaybound local API
 
+The shared runtime profiles now describe ordinary Cave, Alpine and Round Door
+maps in addition to the existing Paper profile. Each theme has a reviewed
+component set, and the Alpine modular background has an explicit supported
+version. Playtest creation, submission, approval and public-play grants use
+the same closed validation. Pixel's historical snapshot storage remains
+readable, while its retirement and the camera retirement still apply.
+
+The existing snapshot CHECK has a constraint-only migration adding the three
+asset packs. The user approved the adjustment; it is applied to the dedicated
+test and local app databases, and all 98 API integration tests pass. Production
+application remains part of the pending release. See [theme editor
+verification](../../docs/evidence/2026-10-03-theme-editor/README.md).
+
 Camera colour/brightness gameplay was retired on 2026-10-02. Legacy documents
 remain readable, but camera mechanisms/channels cannot create new shared
 snapshots or run in the current Mobile/desktop engine. The workshop palette hides
@@ -70,6 +83,10 @@ The default suite includes unit tests and the foundation health check. `test:int
 The playtest HTTP smoke additionally creates a snapshot, edits the draft, resolves the original version through PIN and QR token, submits an explicitly synthetic protocol report, checks idempotency and revocation, and removes only its own fixture. It does not simulate a real gameplay completion. Public resolution limits apply to this smoke script too; do not run it repeatedly within a short window and misclassify 429 as a service outage.
 
 ## Routes and source boundaries
+
+If another local listener occupies port 3001, set
+`SWAYBOUND_PUBLICATION_SMOKE_PORT=3011` for the publication HTTP check. Its
+isolated authentication URL follows that port; existing listeners stay running.
 
 - `/api/auth/*`: Better Auth handler plus the scoped identity plugin for username/email registration, login and password-confirmed account changes. Provider password/session/cookie primitives are retained. Generic identity mutations and public session-object reads cannot bypass the safe account contract.
 - `GET /api/v1/me`: authenticated ID/name/role, nullable username/email/pendingEmail and real-email verification status, without session tokens or internal adapter email.

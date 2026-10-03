@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { SiteHeader } from '../ui/SiteHeader'
 import { LegacyDraftRecovery } from './LegacyDraftRecovery'
-import { blankSheet } from '../editor/view/browser-draft'
+import { blankThemeSheet, defaultThemeProfile } from '../editor/authoring-policy'
+import { ThemeFields } from '../editor/view/ThemeFields'
 import type { LevelDocumentV2 } from '@journalocracy/contracts'
 import { errorMessage, localApi } from './api'
 import type { Account, DraftSummary, ServerDraft } from './api'
@@ -12,6 +13,7 @@ export function ProjectLibrary({ account, accessAvailable, onOpen, onSignOut }: 
   const [cursor, setCursor] = useState<string | null>(null); const [busy, setBusy] = useState(true); const [error, setError] = useState('')
   const [activity, setActivity] = useState<{ kind: 'loading' | 'creating' | 'opening' | 'archiving' | 'restoring' | 'signout'; id?: string } | null>({ kind: 'loading' })
   const [title, setTitle] = useState(''); const [refresh, setRefresh] = useState(0); const [retryCreate, setRetryCreate] = useState(false)
+  const [profile, setProfile] = useState(() => defaultThemeProfile('paper-theatre-v1'))
   const lifetime = useRef(0); const creation = useRef<{ requestId: string; document: LevelDocumentV2 } | null>(null)
   useEffect(() => {
     const generation = ++lifetime.current
@@ -26,7 +28,7 @@ export function ProjectLibrary({ account, accessAvailable, onOpen, onSignOut }: 
     finally { if (generation === lifetime.current) { setBusy(false); setActivity(null) } }
   }
   async function create() {
-    if (!creation.current) { creation.current = { requestId: crypto.randomUUID(), document: blankSheet(title.trim() || 'Untitled fold') }; setRetryCreate(true) }
+    if (!creation.current) { creation.current = { requestId: crypto.randomUUID(), document: blankThemeSheet(title.trim() || 'Untitled fold', profile) }; setRetryCreate(true) }
     const pending = creation.current; const generation = lifetime.current
     const record = await api.create(pending.document, pending.requestId)
     // Keep the idempotency key and payload until the editor actually opens. A response
@@ -42,7 +44,7 @@ export function ProjectLibrary({ account, accessAvailable, onOpen, onSignOut }: 
     <SiteHeader active="stages" account={account} disabled={busy || !accessAvailable} signingOut={activity?.kind === 'signout'} onSignOut={() => { void run('signout', onSignOut) }} />
     <section className="library-intro"><h1 data-page-focus tabIndex={-1}>My stages</h1><p>Create a stage, continue a draft, or revisit an archived map. Publish saved work from the editor.</p><p className="library-account-summary">{account.email ? `${account.email} · ${account.emailVerified ? 'Verified email' : 'Verification pending'}` : `${account.username || 'Account'} · No email added`} · Signed in · {account.role === 'admin' ? 'Administrator' : 'Author'}</p></section>
     <LegacyDraftRecovery account={account} accessAvailable={accessAvailable} onOpen={onOpen} />
-    <form className="new-stage" onSubmit={event => { event.preventDefault(); void run('creating', create) }}><label>Name a new stage<input value={title} onChange={event => setTitle(event.target.value)} placeholder="The lantern garden" maxLength={80} disabled={busy || retryCreate} /></label><button className="primary-button" disabled={busy} type="submit">{activity?.kind === 'creating' ? 'Creating stage…' : retryCreate ? 'Retry creating stage' : 'Create stage'}</button></form>
+    <form className="new-stage" onSubmit={event => { event.preventDefault(); void run('creating', create) }}><div className="new-stage-profile"><label>Name a new stage<input value={title} onChange={event => setTitle(event.target.value)} placeholder="The lantern garden" maxLength={80} disabled={busy || retryCreate} /></label><ThemeFields profile={profile} onChange={setProfile} disabled={busy || retryCreate} /><p className="micro-copy">{profile.assetPackId === 'alpine-gouache-v1' ? 'Starts at 32 × 64 with an extending mountain background. Extend its height as you build.' : 'Starts at 32 × 18. Resize within the shared map budget.'}{retryCreate ? ' The theme, scene and title are held for this retry.' : ''}</p></div><button className="primary-button" disabled={busy} type="submit">{activity?.kind === 'creating' ? 'Creating stage…' : retryCreate ? 'Retry creating stage' : 'Create stage'}</button></form>
     <div className="collection-toolbar"><div role="group" aria-label="Project collection"><button disabled={busy} aria-pressed={!archived} onClick={() => reload(false)}>Active stages</button><button disabled={busy} aria-pressed={archived} onClick={() => reload(true)}>Archived</button></div><button disabled={busy} onClick={() => reload()}>Refresh</button></div>
     {error && <p role="alert" className="account-error">{error}</p>}
     {busy && <p role="status" className="library-loading">{busyMessage}</p>}

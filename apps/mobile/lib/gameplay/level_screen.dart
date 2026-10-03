@@ -15,6 +15,7 @@ import '../preferences/preferences_controller.dart';
 import '../preferences/preferences_page.dart';
 import '../preferences/preferences_scope.dart';
 import 'input/gameplay_sensor_input.dart';
+import 'input/live_world_mechanisms.dart';
 import 'input/world_input_frame.dart';
 import '../sensors/sensor_signal.dart';
 import 'sensor_gameplay_hint.dart';
@@ -618,6 +619,7 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
                     ? microphoneGameplayStatus(
                         _game.simulation.mechanisms!.view(target.$1),
                         _sensorInput.signal,
+                        world: _game.simulation,
                       )
                     : null,
               );
@@ -765,7 +767,10 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
       if (!_crossingReady(view)) return view;
     }
     if (nearby.isNotEmpty) return world.view(nearby.first);
-    final candidates = world.views.where((v) => v.entity.binding != null);
+    final candidates = world.views.where(
+      (v) =>
+          v.entity.binding != null && !liveWorldKinds.contains(v.entity.kind),
+    );
     final player = simulation.player;
     double distance(MechanismView view) {
       final x = (view.activationBounds?.left ?? view.x) - player.x;
@@ -778,6 +783,22 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
       if (nearest == null || distance(view) < distance(nearest)) nearest = view;
     }
     return nearest;
+  }
+
+  MechanismView? get _inputView {
+    final simulation = _game.simulation;
+    if (simulation.riddenTransport case final ride?) return ride;
+    final eligible = eligibleWorldMechanisms(simulation);
+    for (final view in eligible) {
+      if (view.entity.id == _selectedMechanismId) return view;
+    }
+    final station = _stationView;
+    if (station != null &&
+        simulation.nearbyStations.contains(station.entity.id) &&
+        !_crossingReady(station)) {
+      return station;
+    }
+    return eligible.isNotEmpty ? eligible.first : station;
   }
 
   (String, ChannelSource)? get _liveSensorTarget {
@@ -794,12 +815,14 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
       return null;
     }
     final ride = simulation.riddenTransport;
-    final target = ride ?? _stationView;
+    final target = _inputView;
     if (target == null ||
         (ride == null &&
             (!_liveSensorMechanism(target) ||
                 _crossingReady(target) ||
-                !simulation.nearbyStations.contains(target.entity.id)))) {
+                (!simulation.nearbyStations.contains(target.entity.id) &&
+                    !eligibleWorldMechanisms(simulation)
+                        .any((view) => view.entity.id == target.entity.id))))) {
       return null;
     }
     final source = document.channels
@@ -817,6 +840,8 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
         if (_liveSensorMechanism(world.view(id)) &&
             !_crossingReady(world.view(id)))
           id: _mechanismLabel(world.view(id)),
+      for (final view in eligibleWorldMechanisms(_game.simulation))
+        view.entity.id: _mechanismLabel(view),
     };
   }
 
@@ -1460,7 +1485,7 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
   Widget _sensorPrompt() {
     final world = _game.simulation.mechanisms!;
     final ride = _game.simulation.riddenTransport;
-    final view = ride ?? _stationView;
+    final view = _inputView;
     if (view == null) return const SizedBox.shrink();
     final lesson = MechanismLesson.forEntity(
       view.entity,
@@ -1525,7 +1550,11 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
       } else if (_sensorInput.busy) {
         text = 'Starting $name…';
       } else if (microphone) {
-        text = microphoneGameplayStatus(view, _sensorInput.signal);
+        text = microphoneGameplayStatus(
+          view,
+          _sensorInput.signal,
+          world: _game.simulation,
+        );
         if (view.active) icon = Icons.check_circle_outline;
       } else if (state == SensorSignalState.calibrating) {
         text = switch (source) {
@@ -1581,9 +1610,7 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
           : () => _recalibrateMicrophone(view.entity.id, source),
       // Keep this button mounted while its own popup covers the route;
       // otherwise PopupMenuButton loses the pending selection callback.
-      choices:
-          ride == null &&
-              _game.simulation.nearbyStations.contains(view.entity.id)
+      choices: ride == null && _mechanismChoices.containsKey(view.entity.id)
           ? _mechanismChoices
           : const {},
       selectedId: view.entity.id,

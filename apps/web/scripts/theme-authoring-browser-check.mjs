@@ -1,0 +1,610 @@
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { mkdir, mkdtemp, readdir, readFile, rm, unlink, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { chromium, webkit } from 'playwright'
+import { createServer } from 'vite'
+import { installAccountBrowserFixture } from './account-browser-fixture.mjs'
+import { parseLevelV2 } from '../../../packages/contracts/dist/index.js'
+
+const root = fileURLToPath(new URL('../../..', import.meta.url))
+const webRoot = fileURLToPath(new URL('..', import.meta.url))
+const evidence = process.env.THEME_AUTHORING_EVIDENCE_DIRECTORY ?? join(root, 'docs/evidence/2026-10-03-theme-editor')
+const resultsPath = join(evidence, 'browser-results.json')
+const apiOrigin = 'http://127.0.0.1:39997'
+const templatePath = join(root, 'docs/evidence/2026-09-08-editor/authored-map.v2.json')
+const expectedScenes = {
+  'glowworm-gouache-v1': ['glowworm-outdoor', 'glowworm-cave'],
+  'alpine-gouache-v1': ['alpine-rain', 'alpine-snow', 'alpine-storm', 'alpine-cliff'],
+  'round-door-gouache-v1': ['round-door-pastoral', 'round-door-volcanic'],
+}
+const scenes = [
+  { id: 'glowworm-cave', pack: 'glowworm-gouache-v1' },
+  { id: 'glowworm-outdoor', pack: 'glowworm-gouache-v1' },
+  { id: 'alpine-rain', pack: 'alpine-gouache-v1' },
+  { id: 'alpine-snow', pack: 'alpine-gouache-v1' },
+  { id: 'alpine-storm', pack: 'alpine-gouache-v1' },
+  { id: 'alpine-cliff', pack: 'alpine-gouache-v1' },
+  { id: 'round-door-pastoral', pack: 'round-door-gouache-v1' },
+  { id: 'round-door-volcanic', pack: 'round-door-gouache-v1' },
+]
+const expectedPaletteCounts = {
+  'glowworm-gouache-v1': 15,
+  'alpine-gouache-v1': 14,
+  'round-door-gouache-v1': 11,
+}
+const report = {
+  suite: 'theme-authoring-browser-check',
+  startedAt: new Date().toISOString(),
+  status: 'running',
+  sourceCommit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(),
+  sourceState: 'Vite served the current working tree at runtime; sourceCommit identifies HEAD and does not include any uncommitted editor/art changes.',
+  boundary: {
+    app: 'Actual Vite-served Web source, actual browser editor, and actual canvas rendering.',
+    accountTransport: 'account-browser-fixture.mjs intercepts a fictional verified author and in-memory draft API. No local API listener, account, database, mail, publication, or deployment is used.',
+    externalTraffic: 'Only the ephemeral loopback Vite origin and intercepted fixture API origin are allowed. Other network requests are recorded and blocked.',
+    nativeAcceptance: 'This records Chromium/WebKit browser evidence only; it does not claim compiled native Mobile, QR/PIN service acceptance, physical-device behavior, or deployment.',
+    alpineArtwork: 'Module draws are observed from real 2050-pixel source images loaded by the editor; canvas calls are observed without changing arguments, results, or application state.',
+    oldImport: 'Legacy Alpine adoption uses a valid V2 file derived from the checked-in authored-map fixture, imported through the editor file input.'
+  },
+  requestedBrowsers: ['chromium', 'webkit'],
+  expectedScenes,
+  expectedPaletteCounts,
+  results: [],
+}
+
+const originalApiOrigin = process.env.VITE_API_ORIGIN
+let server, temporaryDirectory
+
+async function saveReport() {
+  report.updatedAt = new Date().toISOString()
+  await mkdir(evidence, { recursive: true })
+  await writeFile(resultsPath, JSON.stringify(report, null, 2) + '\n')
+}
+
+async function removePriorBrowserOutputs() {
+  await mkdir(evidence, { recursive: true })
+  for (const name of await readdir(evidence)) {
+    if (/^(chromium|webkit)-.*\.png$/.test(name)) await unlink(join(evidence, name))
+  }
+}
+
+async function frames(page, count = 2) {
+  await page.evaluate(async n => { while (n-- > 0) await new Promise(resolve => requestAnimationFrame(resolve)) }, count)
+}
+
+async function exportDocument(page) {
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: /^Export JSON/ }).click(),
+  ])
+  return JSON.parse(await readFile(await download.path(), 'utf8'))
+}
+
+async function observeEditor(page) {
+  await page.addInitScript(() => {
+    const result = window.__themeEditorObservation = { camera: null, mountainDraws: 0, mountainSourceHeights: {}, gouacheImageDraws: 0, roundDoorImageDraws: 0, drawnImagePaths: [] }
+    const state = new WeakMap()
+    for (const method of ['setTransform', 'translate', 'scale', 'drawImage']) {
+      const original = CanvasRenderingContext2D.prototype[method]
+      CanvasRenderingContext2D.prototype[method] = function (...args) {
+        if (this.canvas?.getAttribute('aria-label') === 'Level map canvas') {
+          if (method === 'setTransform') state.set(this, { translated: false, scaled: false })
+          const transform = state.get(this)
+          if (method === 'translate' && transform && !transform.translated) {
+            transform.translated = true
+            result.camera = { x: args[0], y: args[1], scale: null }
+          }
+          if (method === 'scale' && transform?.translated && !transform.scaled) {
+            transform.scaled = true
+            if (result.camera) result.camera.scale = args[0]
+          }
+          if (method === 'drawImage') {
+            const source = args[0]
+            if (source?.width === 2050 && source?.height >= 66 && source?.height <= 514) {
+              result.mountainDraws++
+              result.mountainSourceHeights[source.height] = (result.mountainSourceHeights[source.height] || 0) + 1
+            }
+            if (source instanceof HTMLImageElement) {
+              const path = new URL(source.src, location.href).pathname
+              if (result.drawnImagePaths.length < 100) result.drawnImagePaths.push(path)
+              if (path.startsWith('/art/glowworm/')) result.gouacheImageDraws++
+              if (path.startsWith('/art/round-door/')) result.roundDoorImageDraws++
+            }
+          }
+        }
+        return original.apply(this, args)
+      }
+    }
+  })
+}
+
+async function openLibrary(browser) {
+  const context = await browser.newContext({
+    viewport: { width: 1600, height: 1100 },
+    acceptDownloads: true,
+    serviceWorkers: 'block',
+  })
+  const page = await context.newPage()
+  const pageErrors = [], blockedRequests = [], assetResponses = []
+  page.setDefaultTimeout(15000)
+  page.on('pageerror', error => pageErrors.push(error.message))
+  page.on('response', response => {
+    const url = new URL(response.url())
+    if (url.origin === origin && url.pathname.startsWith('/art/')) assetResponses.push({ path: url.pathname, status: response.status() })
+  })
+  await page.route('**/*', async route => {
+    const url = new URL(route.request().url())
+    if (url.origin === origin || url.origin === apiOrigin || url.protocol === 'blob:' || url.protocol === 'data:') await route.continue()
+    else { blockedRequests.push(url.origin + url.pathname); await route.abort() }
+  })
+  await installAccountBrowserFixture(page, origin, { signedIn: true })
+  await observeEditor(page)
+  await page.goto(origin)
+  await page.getByLabel('Name a new stage', { exact: true }).waitFor()
+  await page.waitForFunction(() => {
+    const button = document.querySelector('.new-stage button[type="submit"]')
+    return !!button && !button.disabled
+  })
+  return { context, page, pageErrors, blockedRequests, assetResponses }
+}
+
+// One ephemeral origin is shared across fresh fixture contexts.
+let origin
+
+async function waitForLibrary(page) {
+  await page.getByLabel('Name a new stage', { exact: true }).waitFor()
+  await page.waitForFunction(() => {
+    const button = document.querySelector('.new-stage button[type="submit"]')
+    return !!button && !button.disabled
+  })
+}
+
+async function createStage(page, scene, title) {
+  await page.getByLabel('Name a new stage', { exact: true }).fill(title)
+  await page.getByLabel('Theme', { exact: true }).selectOption(scene.pack)
+  if (scene.id) {
+    const options = await page.getByLabel('Scene', { exact: true }).locator('option').evaluateAll(nodes => nodes.map(node => node.value).filter(Boolean))
+    assert.deepEqual(options.sort(), [...expectedScenes[scene.pack]].sort(), 'The project form exposes exactly this pack’s reviewed scene choices.')
+    await page.getByLabel('Scene', { exact: true }).selectOption(scene.id)
+  }
+  await page.locator('.new-stage').getByRole('button', { name: /Create stage/ }).click()
+  await page.waitForURL(url => /^\/projects\/[^/]+$/.test(url.pathname), { waitUntil: 'domcontentloaded' })
+  await page.waitForLoadState('domcontentloaded')
+  await page.getByLabel('Level map canvas', { exact: true }).waitFor()
+  await page.waitForFunction(() => {
+    const canvas = document.querySelector('canvas[aria-label="Level map canvas"]')
+    const tabs = document.querySelectorAll('[role="tablist"][aria-label="Palette categories"] [role="tab"]')
+    return !!canvas && canvas.getBoundingClientRect().width > 0 && tabs.length > 0 && window.__themeEditorObservation?.camera?.scale > 0
+  })
+  return exportDocument(page)
+}
+
+async function verifyPalette(page, pack) {
+  const palette = page.getByRole('complementary', { name: 'Tile palette', exact: true })
+  const tablist = palette.getByRole('tablist', { name: 'Palette categories', exact: true })
+  const search = palette.getByRole('searchbox', { name: 'Search palette', exact: true })
+  await search.fill('')
+  await tablist.getByRole('tab', { name: 'Building blocks / decor', exact: true }).click()
+  await page.getByRole('button', { name: /^Select/ }).click()
+  const labels = (await tablist.getByRole('tab').evaluateAll(nodes => nodes.map(node => node.textContent.trim())))
+    .filter(label => label !== 'Building blocks / decor')
+  const names = []
+  for (const label of labels) {
+    await tablist.getByRole('tab', { name: label, exact: true }).click()
+    await page.locator('.component-options').waitFor()
+    await frames(page)
+    names.push(...await page.locator('.component-options > .guide-component-option > button').evaluateAll(nodes => nodes.map(node => node.querySelector('span:nth-child(2)').childNodes[0].textContent.trim())))
+  }
+  assert.equal(names.length, expectedPaletteCounts[pack], pack + ' palette count')
+  assert.equal(new Set(names).size, expectedPaletteCounts[pack], pack + ' palette contains no duplicate entries')
+  for (const marker of ['Traveller start', 'Exit light', 'Rest lantern']) assert.ok(names.includes(marker), pack + ' includes ' + marker)
+
+  for (const excluded of ['Compass windmill', 'Quiet crystal']) {
+    await search.fill(excluded)
+    await page.getByText(/No palette items match/).waitFor()
+    assert.equal(await page.locator('.component-options').count(), 0, pack + ' search must not expose excluded ' + excluded)
+  }
+  await search.fill('')
+  await tablist.getByRole('tab', { name: 'Building blocks / decor', exact: true }).click()
+  await page.getByRole('button', { name: /^Select/ }).click()
+  return { count: names.length, markers: ['Traveller start', 'Exit light', 'Rest lantern'], excludedSearches: ['Compass windmill', 'Quiet crystal'], names }
+}
+
+async function waitForArtwork(page, type) {
+  const expression = type === 'alpine'
+    ? () => window.__themeEditorObservation.mountainDraws > 0
+    : type === 'glowworm'
+      ? () => window.__themeEditorObservation.gouacheImageDraws > 0
+      : () => window.__themeEditorObservation.roundDoorImageDraws > 0
+  await page.waitForFunction(expression, null, { timeout: 30000 })
+  await frames(page)
+}
+
+async function screenshot(page, name) {
+  const path = join(evidence, name)
+  await page.screenshot({ path, fullPage: true })
+  return path.substring(root.length).replace(/^\/+/, '')
+}
+
+async function canvasSamples(page, points) {
+  return page.getByLabel('Level map canvas', { exact: true }).evaluate((canvas, positions) => {
+    const observation = window.__themeEditorObservation
+    const camera = observation.camera
+    const context = canvas.getContext('2d')
+    const ratio = canvas.width / canvas.getBoundingClientRect().width
+    if (!camera || !camera.scale || !context) return { camera, ratio, samples: [] }
+    const samples = positions.map(([x, y]) => {
+      const px = Math.floor((camera.x + (x + 0.5) * 32 * camera.scale) * ratio)
+      const py = Math.floor((camera.y + (y + 0.5) * 32 * camera.scale) * ratio)
+      if (px < 0 || py < 0 || px >= canvas.width || py >= canvas.height) return null
+      return Array.from(context.getImageData(px, py, 1, 1).data.slice(0, 3))
+    })
+    return { camera, ratio, samples }
+  }, points)
+}
+
+async function fitAndHideGrid(page) {
+  const grid = page.getByRole('checkbox', { name: 'Grid', exact: true })
+  if (await grid.isChecked()) await grid.uncheck()
+  await page.getByRole('button', { name: 'Fit map', exact: true }).click()
+  await frames(page)
+  return page.evaluate(() => window.__themeEditorObservation.camera)
+}
+
+async function clickMapCell(page, x, y) {
+  await frames(page)
+  const view = await page.evaluate(() => window.__themeEditorObservation.camera)
+  const box = await page.getByLabel('Level map canvas', { exact: true }).boundingBox()
+  assert.ok(box && view?.scale, 'Canvas and observed renderer transform are ready.')
+  const localX = view.x + (x + 0.5) * 32 * view.scale
+  const localY = view.y + (y + 0.5) * 32 * view.scale
+  assert.ok(localX >= 0 && localY >= 0 && localX < box.width && localY < box.height, 'Chosen cell is inside the visible canvas.')
+  await page.mouse.click(box.x + localX, box.y + localY)
+  await frames(page)
+}
+
+async function paintMapRow(page, firstX, lastX, y) {
+  const geometry = await page.locator('.map-canvas').evaluate(canvas => {
+    const rect = canvas.getBoundingClientRect()
+    return { left: rect.left, top: rect.top, width: rect.width, height: rect.height, camera: window.__themeEditorObservation.camera }
+  })
+  assert.ok(geometry.width > 0 && geometry.height > 0 && geometry.camera?.scale, 'Canvas and observed renderer transform are ready for the stroke.')
+  const point = x => ({
+    x: geometry.left + geometry.camera.x + (x + 0.5) * 32 * geometry.camera.scale,
+    y: geometry.top + geometry.camera.y + (y + 0.5) * 32 * geometry.camera.scale,
+  })
+  const start = point(firstX), end = point(lastX)
+  await page.mouse.move(start.x, start.y)
+  await page.mouse.down()
+  await page.mouse.move(end.x, end.y, { steps: Math.max(16, (lastX - firstX) * 2) })
+  await page.mouse.up()
+  await frames(page, 4)
+}
+
+async function runScene(browserName, browser, scene, paletteCounts, visualSamples) {
+  const result = { browser: browserName, scenario: 'create-' + scene.id, status: 'running', checks: [] }
+  let session
+  try {
+    session = await openLibrary(browser)
+    const { page } = session
+    const document = await createStage(page, scene, 'Theme check · ' + scene.id)
+    assert.equal(document.assetPackId, scene.pack)
+    assert.equal(document.themeId, scene.id)
+    result.exportedDocument = { title: document.title, assetPackId: document.assetPackId, themeId: document.themeId, dimensions: document.dimensions, alpineBackground: document.alpineBackground ?? null }
+    result.checks.push('Exact project-form Theme and Scene selections persisted in an actual JSON export.')
+
+    if (!paletteCounts[scene.pack]) {
+      paletteCounts[scene.pack] = await verifyPalette(page, scene.pack)
+      result.checks.push('Rendered palette union, required markers and excluded-mechanism searches passed.')
+    }
+
+    if (scene.id === 'glowworm-cave') {
+      assert.ok(!document.entities.some(entity => entity.kind === 'headlamp'), 'New cave scene begins without a headlamp.')
+      await waitForArtwork(page, 'glowworm')
+      await fitAndHideGrid(page)
+      visualSamples.cave = await canvasSamples(page, [[3, 2], [8, 3], [14, 2], [20, 4], [27, 2]])
+      assert.equal(visualSamples.cave.samples.length, 5)
+      result.artwork = await page.evaluate(() => ({ gouacheImageDraws: window.__themeEditorObservation.gouacheImageDraws, drawnImagePaths: window.__themeEditorObservation.drawnImagePaths.filter(path => path.startsWith('/art/glowworm/')).slice(0, 8) }))
+      result.screenshots = [await screenshot(page, browserName + '-cave-no-headlamp.png')]
+      result.checks.push('Explicit cave scene rendered actual artwork with no headlamp entity.')
+    }
+
+    if (scene.id === 'glowworm-outdoor') {
+      const palette = page.getByRole('complementary', { name: 'Tile palette', exact: true })
+      await palette.getByRole('searchbox', { name: 'Search palette', exact: true }).fill('Sound headlamp reach')
+      await palette.getByRole('button', { name: /^Sound headlamp reach/ }).click()
+      await fitAndHideGrid(page)
+      await clickMapCell(page, 0, 0)
+      const outdoor = await exportDocument(page)
+      assert.equal(outdoor.themeId, 'glowworm-outdoor')
+      assert.equal(outdoor.entities.filter(entity => entity.kind === 'headlamp').length, 1, 'Outdoor map has one explicitly authored headlamp.')
+      await waitForArtwork(page, 'glowworm')
+      await fitAndHideGrid(page)
+      visualSamples.outdoor = await canvasSamples(page, [[3, 2], [8, 3], [14, 2], [20, 4], [27, 2]])
+      assert.ok(visualSamples.cave?.samples?.length === 5, 'Cave comparison was captured before outdoor comparison.')
+      const differences = visualSamples.cave.samples.map((colour, index) => {
+        const other = visualSamples.outdoor.samples[index]
+        return colour && other && colour.reduce((sum, channel, i) => sum + Math.abs(channel - other[i]), 0) > 36
+      })
+      assert.ok(differences.filter(Boolean).length >= 3, 'Explicit cave and outdoor scenes produce different rendered background pixels despite the outdoor headlamp.')
+      result.scenePixelDifferences = differences.filter(Boolean).length
+      result.artwork = await page.evaluate(() => ({ gouacheImageDraws: window.__themeEditorObservation.gouacheImageDraws, drawnImagePaths: window.__themeEditorObservation.drawnImagePaths.filter(path => path.startsWith('/art/glowworm/')).slice(0, 8) }))
+      result.screenshots = [await screenshot(page, browserName + '-outdoor-with-headlamp.png')]
+      result.checks.push('Outdoor theme remains explicit with a placed headlamp and renders differently from the cave scene.')
+    }
+
+    if (scene.id === 'alpine-snow') {
+      assert.deepEqual(document.dimensions, { width: 32, height: 64, tileSize: 32 })
+      assert.equal(document.alpineBackground, 'mountain-modules-v1')
+      const columns = page.getByLabel('Map columns', { exact: true })
+      const rows = page.getByLabel('Map rows', { exact: true })
+      assert.equal(await columns.isDisabled(), true, 'New modular Alpine width is fixed at 32.')
+      assert.equal(await rows.isDisabled(), false, 'New modular Alpine height remains editable.')
+      assert.equal(Number(await rows.getAttribute('min')), 12, 'New modular Alpine height permits the documented 12-row minimum.')
+      assert.equal(Number(await rows.getAttribute('max')), 512, 'New modular Alpine height permits the documented 512-row maximum.')
+      await rows.fill('80')
+      await page.getByRole('button', { name: 'Preview size', exact: true }).click()
+      await page.getByRole('button', { name: 'Apply resize', exact: true }).click()
+      const taller = await exportDocument(page)
+      assert.deepEqual(taller.dimensions, { width: 32, height: 80, tileSize: 32 }, 'Height resize retains the fixed 32-column width.')
+      await page.locator('.history-tools').getByRole('button', { name: /Undo/ }).click()
+      const restored = await exportDocument(page)
+      assert.deepEqual(restored.dimensions, { width: 32, height: 64, tileSize: 32 }, 'Undo returns the new sheet to the 32×64 default.')
+      await waitForArtwork(page, 'alpine')
+      await fitAndHideGrid(page)
+      const lowZoom = await page.evaluate(() => window.__themeEditorObservation.camera)
+      assert.ok(lowZoom.scale > 0.125, 'Fit view stays above the structural overview threshold, so modular scenery remains visible.')
+      const lowDraws = await page.evaluate(() => window.__themeEditorObservation.mountainDraws)
+      assert.ok(lowDraws > 0, 'Real mountain module images render at fit zoom.')
+      const lowPixels = await canvasSamples(page, [[16, 4], [16, 16], [16, 32], [16, 48], [16, 60]])
+      const lowScreenshot = await screenshot(page, browserName + '-alpine-low-zoom.png')
+      await page.getByRole('button', { name: 'Zoom in', exact: true }).click()
+      await page.getByRole('button', { name: 'Zoom in', exact: true }).click()
+      await frames(page)
+      const normalZoom = await page.evaluate(() => window.__themeEditorObservation.camera)
+      assert.ok(normalZoom.scale > lowZoom.scale, 'Normal detail zoom is greater than the fit/low zoom.')
+      const normalDraws = await page.evaluate(() => window.__themeEditorObservation.mountainDraws)
+      assert.ok(normalDraws > lowDraws, 'Real mountain modules render again at normal detail zoom.')
+      const normalPixels = await canvasSamples(page, [[16, 4], [16, 16], [16, 32], [16, 48], [16, 60]])
+      const normalScreenshot = await screenshot(page, browserName + '-alpine-normal-zoom.png')
+      result.alpineBackground = {
+        identifier: document.alpineBackground,
+        defaultDimensions: document.dimensions,
+        heightResize: taller.dimensions,
+        afterUndo: restored.dimensions,
+        widthDisabled: await columns.isDisabled(),
+        rowsEnabled: !(await rows.isDisabled()),
+        heightLimits: { min: Number(await rows.getAttribute('min')), max: Number(await rows.getAttribute('max')) },
+        lowZoom: { scale: lowZoom.scale, mountainDraws: lowDraws, pixels: lowPixels.samples },
+        normalZoom: { scale: normalZoom.scale, mountainDraws: normalDraws, pixels: normalPixels.samples },
+      }
+      result.artwork = await page.evaluate(() => ({ mountainDraws: window.__themeEditorObservation.mountainDraws, sourceHeights: window.__themeEditorObservation.mountainSourceHeights, moduleImagePaths: performance.getEntriesByType('resource').map(item => new URL(item.name).pathname).filter(path => path.startsWith('/art/alpine-mountain-modules/')).slice(0, 12) }))
+      result.screenshots = [lowScreenshot, normalScreenshot]
+      result.checks.push('New Alpine snow sheet defaults to 32×64, keeps width fixed, permits height 12–512, and rendered modular mountain images at low and normal zoom.')
+    }
+
+    if (scene.id === 'round-door-pastoral') {
+      const palette = page.getByRole('complementary', { name: 'Tile palette', exact: true })
+      await palette.getByRole('tab', { name: 'Building blocks / decor', exact: true }).click()
+      await palette.getByRole('button', { name: 'Earth', exact: true }).click()
+      await paintMapRow(page, 0, 31, 16)
+      const painted = await exportDocument(page)
+      assert.equal(painted.terrain.filter(kind => kind === 'solid').length, 32, 'A continuous row of terrain was painted through the actual canvas UI.')
+      await waitForArtwork(page, 'round-door')
+      await fitAndHideGrid(page)
+      result.artwork = await page.evaluate(() => ({ roundDoorImageDraws: window.__themeEditorObservation.roundDoorImageDraws, drawnImagePaths: window.__themeEditorObservation.drawnImagePaths.filter(path => path.startsWith('/art/round-door/')).slice(0, 8) }))
+      result.screenshots = [await screenshot(page, browserName + '-round-door-pastoral.png')]
+      result.checks.push('Round Door terrain was painted through the canvas UI and its scene art loaded and rendered in the actual editor canvas.')
+    }
+
+    assert.deepEqual(session.blockedRequests, [], 'No external request escaped the loopback fixture boundary.')
+    assert.deepEqual(session.pageErrors, [], 'No unhandled page errors.')
+    result.assetResponses = session.assetResponses.filter(response => response.status < 400).length
+    result.status = 'passed'
+  } catch (error) {
+    result.status = 'failed'
+    result.error = error instanceof Error ? error.message : String(error)
+    if (session) {
+      result.pageErrors = session.pageErrors
+      result.blockedRequests = session.blockedRequests
+      await pageFailureScreenshot(session.page, browserName + '-' + scene.id + '-failure.png', result)
+    }
+  } finally {
+    await session?.context.close()
+    report.results.push(result)
+    await saveReport()
+    console.log(browserName + ' ' + result.scenario + ': ' + result.status + (result.error ? ' · ' + result.error : ''))
+  }
+}
+
+async function pageFailureScreenshot(page, filename, result) {
+  try { result.failureScreenshot = await screenshot(page, filename) } catch {}
+  try { result.failureObservation = await page.evaluate(() => ({ camera: window.__themeEditorObservation?.camera, canvasCaption: document.querySelector('.canvas-caption')?.textContent, alerts: [...document.querySelectorAll('[role="alert"]')].map(node => node.textContent.trim()) })) } catch {}
+}
+
+async function runPaperConversion(browserName, browser) {
+  const result = { browser: browserName, scenario: 'paper-conversion-cancel-apply-undo', status: 'running', checks: [] }
+  let session
+  try {
+    session = await openLibrary(browser)
+    const { page } = session
+    await createStage(page, { id: '', pack: 'paper-theatre-v1' }, 'Theme conversion base')
+    const imported = parseLevelV2(JSON.parse(await readFile(templatePath, 'utf8')))
+    await page.getByLabel('Import level JSON', { exact: true }).setInputFiles(templatePath)
+    await page.getByText(/Imported as an editable V2 document/).waitFor()
+    assert.deepEqual(await exportDocument(page), imported, 'Actual import control preserves the source V2 data.')
+    await page.getByLabel('Theme', { exact: true }).selectOption('alpine-gouache-v1')
+    const firstDialog = page.getByRole('dialog', { name: 'Change theme?', exact: true })
+    await firstDialog.waitFor()
+    assert.match(await firstDialog.innerText(), /1 existing components outside the new palette will be retained/)
+    result.screenshots = [await screenshot(page, browserName + '-theme-conversion-preview.png')]
+    await firstDialog.getByRole('button', { name: 'Keep map', exact: true }).click()
+    await firstDialog.waitFor({ state: 'detached' })
+    assert.deepEqual(await exportDocument(page), imported, 'Cancel leaves exact imported content and theme metadata unchanged.')
+    result.checks.push('Theme conversion cancel preserves the exact imported V2 export.')
+
+    await page.getByLabel('Theme', { exact: true }).selectOption('alpine-gouache-v1')
+    const secondDialog = page.getByRole('dialog', { name: 'Change theme?', exact: true })
+    await secondDialog.waitFor()
+    await secondDialog.getByRole('button', { name: 'Apply theme change', exact: true }).click()
+    await secondDialog.waitFor({ state: 'detached' })
+    const converted = await exportDocument(page)
+    assert.equal(converted.assetPackId, 'alpine-gouache-v1')
+    assert.equal(converted.themeId, 'alpine-rain')
+    assert.equal(converted.alpineBackground, 'mountain-modules-v1')
+    assert.deepEqual(converted.dimensions, imported.dimensions)
+    assert.deepEqual(converted.entities, imported.entities, 'The imported Rail platform remains in the converted map.')
+    assert.deepEqual(converted.terrain, imported.terrain)
+    assert.deepEqual(converted.decorations, imported.decorations)
+    await page.locator('.history-tools').getByRole('button', { name: /Undo/ }).click()
+    assert.deepEqual(await exportDocument(page), imported, 'One Undo restores the exact prior imported document.')
+    result.checks.push('Apply is one undoable edit and preserves imported entities, terrain, and decoration data.')
+    assert.deepEqual(session.blockedRequests, [])
+    assert.deepEqual(session.pageErrors, [])
+    result.status = 'passed'
+  } catch (error) {
+    result.status = 'failed'
+    result.error = error instanceof Error ? error.message : String(error)
+    if (session) { result.pageErrors = session.pageErrors; result.blockedRequests = session.blockedRequests; await pageFailureScreenshot(session.page, browserName + '-conversion-failure.png', result) }
+  } finally {
+    await session?.context.close()
+    report.results.push(result)
+    await saveReport()
+    console.log(browserName + ' ' + result.scenario + ': ' + result.status + (result.error ? ' · ' + result.error : ''))
+  }
+}
+
+function widenLegacyAlpine(source) {
+  const oldWidth = source.dimensions.width, height = source.dimensions.height, width = 64
+  const widen = (values, empty) => {
+    const output = Array(width * height).fill(empty)
+    for (let y = 0; y < height; y++) for (let x = 0; x < oldWidth; x++) output[y * width + x] = values[y * oldWidth + x]
+    return output
+  }
+  const value = {
+    ...source,
+    title: 'Legacy Alpine import',
+    assetPackId: 'alpine-gouache-v1',
+    themeId: 'alpine-storm',
+    dimensions: { width, height, tileSize: 32 },
+    terrain: widen(source.terrain, 'empty'),
+    decorations: { back: widen(source.decorations.back, 'none'), front: widen(source.decorations.front, 'none') },
+  }
+  delete value.alpineBackground
+  return parseLevelV2(value)
+}
+
+async function runLegacyAdoption(browserName, browser, legacyPath, legacyDocument) {
+  const result = { browser: browserName, scenario: 'legacy-alpine-adoption', status: 'running', checks: [] }
+  let session
+  try {
+    session = await openLibrary(browser)
+    const { page } = session
+    await createStage(page, { id: '', pack: 'paper-theatre-v1' }, 'Legacy Alpine import host')
+    await page.getByLabel('Import level JSON', { exact: true }).setInputFiles(legacyPath)
+    await page.getByText(/Imported as an editable V2 document/).waitFor()
+    const before = await exportDocument(page)
+    assert.deepEqual(before, legacyDocument)
+    assert.equal(before.dimensions.width, 64)
+    assert.equal(before.dimensions.height, 18)
+    assert.equal(before.alpineBackground, undefined, 'The old document does not adopt background metadata on import.')
+    result.imported = { dimensions: before.dimensions, themeId: before.themeId, alpineBackground: null, entityKinds: before.entities.map(entity => entity.kind) }
+    await page.getByRole('button', { name: 'Adopt extending mountain background', exact: true }).click()
+    const dialog = page.getByRole('dialog', { name: 'Change theme?', exact: true })
+    await dialog.waitFor()
+    assert.match(await dialog.innerText(), /32 columns, 12–512 rows/)
+    result.screenshots = [await screenshot(page, browserName + '-legacy-alpine-adoption-preview.png')]
+    await dialog.getByRole('button', { name: 'Apply theme change', exact: true }).click()
+    await dialog.waitFor({ state: 'detached' })
+    const adopted = await exportDocument(page)
+    assert.equal(adopted.themeId, 'alpine-storm')
+    assert.equal(adopted.alpineBackground, 'mountain-modules-v1')
+    assert.deepEqual(adopted.dimensions, { width: 32, height: 18, tileSize: 32 })
+    assert.deepEqual(adopted.entities, before.entities)
+    for (let y = 0; y < adopted.dimensions.height; y++) {
+      assert.deepEqual(adopted.terrain.slice(y * adopted.dimensions.width, (y + 1) * adopted.dimensions.width), before.terrain.slice(y * before.dimensions.width, y * before.dimensions.width + adopted.dimensions.width))
+      for (const layer of ['back', 'front']) assert.deepEqual(adopted.decorations[layer].slice(y * adopted.dimensions.width, (y + 1) * adopted.dimensions.width), before.decorations[layer].slice(y * before.dimensions.width, y * before.dimensions.width + adopted.dimensions.width))
+    }
+    assert.equal(await page.getByLabel('Map columns', { exact: true }).isDisabled(), true)
+    await page.locator('.history-tools').getByRole('button', { name: /Undo/ }).click()
+    assert.deepEqual(await exportDocument(page), before, 'One Undo returns to the old 64-column no-background import.')
+    result.checks.push('Legacy Alpine import retains 64×18 dimensions and no background until explicit adoption; adoption switches to fixed 32×18 modules, preserves in-bounds content, and one Undo restores the exact original export.')
+    assert.deepEqual(session.blockedRequests, [])
+    assert.deepEqual(session.pageErrors, [])
+    result.status = 'passed'
+  } catch (error) {
+    result.status = 'failed'
+    result.error = error instanceof Error ? error.message : String(error)
+    if (session) { result.pageErrors = session.pageErrors; result.blockedRequests = session.blockedRequests; await pageFailureScreenshot(session.page, browserName + '-legacy-alpine-failure.png', result) }
+  } finally {
+    await session?.context.close()
+    report.results.push(result)
+    await saveReport()
+    console.log(browserName + ' ' + result.scenario + ': ' + result.status + (result.error ? ' · ' + result.error : ''))
+  }
+}
+
+async function runBrowser(browserName, browserType, legacyPath, legacyDocument) {
+  let browser
+  try {
+    browser = await browserType.launch({ headless: true })
+    const paletteCounts = {}, visualSamples = {}
+    for (const scene of scenes) await runScene(browserName, browser, scene, paletteCounts, visualSamples)
+    report.browsers ??= {}
+    report.browsers[browserName] = { paletteCounts, caveOutdoorPixelSamples: visualSamples }
+    await runPaperConversion(browserName, browser)
+    await runLegacyAdoption(browserName, browser, legacyPath, legacyDocument)
+  } catch (error) {
+    report.results.push({ browser: browserName, scenario: 'browser-launch-or-harness', status: 'failed', error: error instanceof Error ? error.message : String(error) })
+    await saveReport()
+  } finally { await browser?.close() }
+}
+
+try {
+  await removePriorBrowserOutputs()
+  temporaryDirectory = await mkdtemp(join(tmpdir(), 'theme-authoring-browser-'))
+  const source = parseLevelV2(JSON.parse(await readFile(templatePath, 'utf8')))
+  const legacyAlpine = widenLegacyAlpine(source)
+  const legacyPath = join(temporaryDirectory, 'legacy-alpine.v2.json')
+  await writeFile(legacyPath, JSON.stringify(legacyAlpine, null, 2) + '\n')
+  process.env.VITE_API_ORIGIN = apiOrigin
+  server = await createServer({
+    root: webRoot,
+    configLoader: 'runner',
+    envDir: false,
+    logLevel: 'error',
+    define: { 'import.meta.env.VITE_API_ORIGIN': JSON.stringify(apiOrigin) },
+    cacheDir: join(temporaryDirectory, '.vite-cache'),
+    server: { host: '127.0.0.1', port: 0 },
+  })
+  await server.listen()
+  const address = server.httpServer.address()
+  assert.ok(address && typeof address !== 'string', 'Vite opened on its requested ephemeral loopback port.')
+  origin = 'http://127.0.0.1:' + address.port
+  report.viteOrigin = origin
+  await saveReport()
+  await runBrowser('chromium', chromium, legacyPath, legacyAlpine)
+  await runBrowser('webkit', webkit, legacyPath, legacyAlpine)
+  const failures = report.results.filter(result => result.status !== 'passed')
+  report.status = failures.length ? 'failed' : 'passed'
+  report.finishedAt = new Date().toISOString()
+  report.failureCount = failures.length
+  await saveReport()
+  console.log('theme-authoring-browser-check: ' + report.status + ' (' + report.results.filter(result => result.status === 'passed').length + '/' + report.results.length + ' scenarios)')
+  if (failures.length) process.exitCode = 1
+} catch (error) {
+  report.status = 'failed'
+  report.harnessError = error instanceof Error ? error.message : String(error)
+  report.finishedAt = new Date().toISOString()
+  await saveReport()
+  console.error(report.harnessError)
+  process.exitCode = 1
+} finally {
+  await server?.close()
+  await rm(temporaryDirectory, { recursive: true, force: true })
+  if (originalApiOrigin === undefined) delete process.env.VITE_API_ORIGIN
+  else process.env.VITE_API_ORIGIN = originalApiOrigin
+}

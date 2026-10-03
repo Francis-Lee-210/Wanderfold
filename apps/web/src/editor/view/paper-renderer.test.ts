@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { COMPONENTS, componentDefaults, createLevelV2, type ComponentKind, type LevelEntity } from '@journalocracy/contracts'
-import { gouacheEntity } from '../../art/gouache-pack'
+import { gouacheEntity, gouacheSprite } from '../../art/gouache-pack'
 import { drawGouacheTerrain } from '../../art/gouache-terrain'
 import { drawPaperSprite } from '../../art/paper-atlas'
 import { renderPaperMap } from './paper-renderer'
@@ -49,6 +49,18 @@ describe('theme artwork with workshop placement previews', () => {
     vi.mocked(drawPaperSprite).mockImplementation((_, id) => { if (id === 'sign-avalanche') throw new Error('Unknown Paper Theatre sprite: sign-avalanche') })
     expect(() => renderPaperMap(canvas(), size, view, createLevelV2(), { ...overlay, placement: { entity: item('avalanche', 1, 1), valid: false } })).toThrow(/sign-avalanche/)
     vi.mocked(drawPaperSprite).mockReset()
+  })
+  it.each([['glowworm-cave',false,'cave-background','limestone'],['glowworm-outdoor',true,'pasture-background','pasture']] as const)('uses explicit %s even when headlamp presence disagrees', (themeId,lamp,background,material) => {
+    const level={...createLevelV2(),assetPackId:'glowworm-gouache-v1' as const,themeId,entities:lamp?[item('headlamp',0,0)]:[]}
+    renderPaperMap(canvas(),size,view,level,overlay)
+    expect(gouacheSprite).toHaveBeenCalledWith(expect.anything(),background,0,0,1024,576)
+    expect(drawGouacheTerrain).toHaveBeenCalledWith(expect.anything(),level,material,expect.anything())
+  })
+  it.each([[false,'pasture-background','pasture'],[true,'cave-background','limestone']] as const)('infers the scene for a legacy map without an explicit theme when headlamp=%s', (hasHeadlamp,background,material) => {
+    const level={...createLevelV2(),assetPackId:'glowworm-gouache-v1' as const,entities:hasHeadlamp?[item('headlamp',0,0)]:[]}
+    renderPaperMap(canvas(),size,view,level,overlay)
+    expect(gouacheSprite).toHaveBeenCalledWith(expect.anything(),background,0,0,1024,576)
+    expect(drawGouacheTerrain).toHaveBeenCalledWith(expect.anything(),level,material,expect.anything())
   })
   it.each(['playerSpawn', 'foldingBridge', 'checkpoint'] as const)('keeps %s artwork consistent when placed, moved and previewed', kind => {
     const placed = item(kind, 2, 8), ghost = item(kind, 12, 8), ctx = canvas()

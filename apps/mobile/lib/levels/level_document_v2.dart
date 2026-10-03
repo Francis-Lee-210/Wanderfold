@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 
+import 'alpine_background.dart';
 import 'component_catalogue.dart';
 import 'level_document_v1.dart';
 import 'level_json.dart';
@@ -160,6 +161,7 @@ class LevelDocumentV2 {
   String get rulesVersion => _json['rulesVersion']! as String;
   String get assetPackId => _json['assetPackId']! as String;
   String? get themeId => _json['themeId'] as String?;
+  String? get alpineBackground => _json['alpineBackground'] as String?;
   Map<String, Object?> toJson() => _json;
   String get canonical => canonicalLevelJson(_json);
   String get contentHash => sha256.convert(utf8.encode(canonical)).toString();
@@ -311,6 +313,7 @@ List<LevelIssue> _validateLevelV2(
     'entities',
     'links',
     if (value.containsKey('themeId')) 'themeId',
+    if (value.containsKey('alpineBackground')) 'alpineBackground',
   ], r'$');
   if (value['schemaVersion'] != 2) {
     issue(r'$.schemaVersion', 'VERSION', 'Expected schemaVersion 2');
@@ -322,6 +325,8 @@ List<LevelIssue> _validateLevelV2(
     issue(r'$.assetPackId', 'ASSET_PACK', 'Unknown asset pack');
   }
   const themePacks = {
+    'glowworm-outdoor': 'glowworm-gouache-v1',
+    'glowworm-cave': 'glowworm-gouache-v1',
     'alpine-rain': 'alpine-gouache-v1',
     'alpine-snow': 'alpine-gouache-v1',
     'alpine-storm': 'alpine-gouache-v1',
@@ -350,6 +355,18 @@ List<LevelIssue> _validateLevelV2(
     return issues;
   }
   exact(dimensions, ['width', 'height', 'tileSize'], r'$.dimensions');
+  if (value.containsKey('alpineBackground') &&
+      (value['alpineBackground'] != alpineBackgroundVersion ||
+          value['assetPackId'] != 'alpine-gouache-v1' ||
+          themePacks[value['themeId']] != 'alpine-gouache-v1' ||
+          dimensions['width'] != 32 ||
+          !boundedInteger(dimensions['height'], 12, 512))) {
+    issue(
+      r'$.alpineBackground',
+      'ALPINE_BACKGROUND',
+      'Mountain modules require their declared version, an Alpine theme, width 32 and height 12–512',
+    );
+  }
   if (!boundedInteger(
         dimensions['width'],
         catalogue.limit('minWidth'),

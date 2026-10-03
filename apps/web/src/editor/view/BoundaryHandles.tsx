@@ -8,7 +8,7 @@ import './boundary-handles.css'
 
 const EDGES: readonly BoundaryEdge[] = ['top-left', 'top', 'top-right', 'left', 'right', 'bottom-left', 'bottom', 'bottom-right']
 interface Drag { id: number; edge: BoundaryEdge; x: number; y: number; scale: number; target: ResizeTarget; hadPreview: boolean }
-export function BoundaryHandles({ target, view, hasPreview, onTarget, onCancel }: { target: ResizeTarget; view: Viewport; hasPreview: boolean; onTarget: (target: ResizeTarget) => void; onCancel: () => void }) {
+export function BoundaryHandles({ target, view, hasPreview, onTarget, onCancel, fixedWidth = false }: { target: ResizeTarget; view: Viewport; hasPreview: boolean; onTarget: (target: ResizeTarget) => void; onCancel: () => void; fixedWidth?: boolean }) {
   const drag = useRef<Drag | null>(null)
   function cancelDrag() {
     const previous = drag.current; drag.current = null
@@ -37,7 +37,7 @@ export function BoundaryHandles({ target, view, hasPreview, onTarget, onCancel }
   }
   return <div className="boundary-handles" aria-label="Map boundary handles">
     <span id="boundary-keyboard-hint" className="sr-only">Drag or use arrow keys to move this boundary by one tile. Hold Shift for ten tiles. Escape cancels the preview. Apply resize commits it.</span>
-    {EDGES.map(edge => {
+    {EDGES.filter(edge => !fixedWidth || edge === 'top' || edge === 'bottom').map(edge => {
       const x = target.originX + (edge.includes('left') ? 0 : edge.includes('right') ? target.width : target.width / 2)
       const y = target.originY + (edge.includes('top') ? 0 : edge.includes('bottom') ? target.height : target.height / 2)
       return <button key={edge} type="button" className={`boundary-handle boundary-${edge}`} aria-label={`Resize ${edge} boundary`} aria-describedby="boundary-keyboard-hint"

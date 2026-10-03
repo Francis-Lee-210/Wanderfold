@@ -29,6 +29,22 @@ mobile launcher artwork and legacy files remain independent. See the
 [design rules](../../docs/WEB_OPTIMIZATION_SPEC.md#wanderfold-web-identity--3-october-2026)
 and [browser evidence](../../docs/evidence/2026-10-03-wanderfold-web-brand/README.md).
 
+The current React Router workshop separates **Theme** and **Scene** before stage
+creation and in the inspector. Cave/Alpine/Round Door offer the reviewed 15/14/11
+component unions across all their scenes. Paper Theatre retains its entry and
+tools; 5-3 scenic flows are deferred. Imported components remain editable; a
+mixed unsupported paste is rejected as a whole. Theme conversion previews
+retained components and boundary loss, blocks structural loss and applies as one
+undo record. New Alpine sheets use a decorative extending mountain background,
+32 columns and default 64 rows; height is editable from 12 to 512 under existing
+cell/byte budgets. Legacy Alpine sheets keep their dimensions until explicit
+adoption. See [V2 policy](../../docs/SWAYBOUND_LEVEL_V2.md#theme-authoring-and-execution-profiles)
+and [verification/evidence](../../docs/evidence/2026-10-03-theme-editor/README.md).
+
+`node apps/web/scripts/theme-authoring-browser-check.mjs` checks the new flows
+with isolated account transport fixtures and captures Chromium/WebKit evidence.
+Real API, protocol reports and physical phone acceptance are recorded separately.
+
 Camera colour/brightness gameplay was retired on 2026-10-02. Legacy documents
 remain readable, but camera mechanisms/channels cannot create new shared
 snapshots or run in the current Mobile/desktop engine. The workshop palette hides
@@ -128,6 +144,13 @@ Account access distinguishes public browsing from authenticated author work. Ema
 Use `http://127.0.0.1:5173/` consistently; `localhost` is a different origin. Account drafts have separate owner/project recovery keys. Normal entry no longer opens an anonymous editor. Previous browser drafts remain under their original keys. Their recovery card is shown only in the signed-in collection, where an authenticated account can export the newest valid map (or both damaged raw copies) and must explicitly confirm import. Owner/content-scoped durable request IDs and Web Locks prevent duplicate imports after uncertain responses or simultaneous tabs. Import preserves both original copies. An acknowledged receipt opens the existing account stage on later visits. Recovery and database-save statuses are separate. Unavailable/full storage and cross-tab conflicts remain explicit; JSON export provides a portable copy. Database save does not imply a completed mobile playtest.
 
 The shared Paper Theatre pack supplies current authoring and runtime visuals. Its final dynamic/performance acceptance remains open. Runtime collision remains independent of these drawings.
+
+Pixel Ruins was removed from the Workshop's available themes on 2026-10-03.
+Existing drafts and imported JSON keep their original asset-pack identity and
+show a retired-theme label until the author chooses another theme. That choice
+uses the normal undo/redo history. Legacy contract validation remains available
+to preserve saved documents and hashes; it does not grant runtime support. See
+the [theme retirement checks](../../docs/evidence/2026-10-03-retire-pixel-ruins/README.md).
 
 The Web workspace explicitly depends on the local contracts workspace. Development, typecheck, test/watch and build commands compile contracts first, so a fresh checkout does not depend on stale `dist` output.
 

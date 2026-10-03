@@ -13,7 +13,7 @@ export function mapOverview(level: LevelDocumentV2, back: boolean, front: boolea
   canvas.width = width; canvas.height = height
   const ctx = canvas.getContext('2d')
   if (!ctx) return null
-  ctx.fillStyle = '#f0e6d2'; ctx.fillRect(0, 0, width, height)
+  if (!level.alpineBackground) { ctx.fillStyle = '#f0e6d2'; ctx.fillRect(0, 0, width, height) }
   const visibility = decorationVisibility(level)
   for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
     const index = y * width + x

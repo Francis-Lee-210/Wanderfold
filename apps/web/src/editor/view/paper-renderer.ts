@@ -8,6 +8,8 @@ import { drawPaperPlatform, drawPaperSpike, drawPaperSprite, ledgeArtMask, solid
 import { decorationVisibility } from '../../art/decoration-visibility'
 import { drawPaperAuthoringMark } from '../../art/paper-authoring-marks'
 import { mapOverview } from './map-overview'
+import { drawAlpineModules } from '../../art/alpine-modules'
+import { isCaveScene } from '../../art/cave-scene'
 import type { SurfaceSize, Viewport } from './viewport'
 
 // Text palette symbols accompany shared Paper Theatre vector resources.
@@ -181,7 +183,7 @@ export function renderPaperMap(ctx: CanvasRenderingContext2D, size: SurfaceSize,
   const round = document.assetPackId === 'round-door-gouache-v1'
   const alpine = document.assetPackId === 'alpine-gouache-v1'
   const gouache = round || alpine || document.assetPackId === 'glowworm-gouache-v1'
-  const cave = document.entities.some(e => e.kind === 'headlamp')
+  const cave = isCaveScene(document)
   const mapW = width * TILE; const mapH = height * TILE
   ctx.fillStyle = PAPER.paper; ctx.fillRect(0, 0, mapW, mapH)
   ctx.save(); ctx.beginPath(); ctx.rect(0, 0, mapW, mapH); ctx.clip()
@@ -190,11 +192,17 @@ export function renderPaperMap(ctx: CanvasRenderingContext2D, size: SurfaceSize,
   const overview = view.scale < OVERVIEW_ZOOM ? mapOverview(document, overlay.back, overlay.front) : null
   // High-detail backgrounds visit visible repeats only. Low zoom uses one
   // cached structural overview instead of thousands of tiny sprite draws.
-  if (overview) { ctx.imageSmoothingEnabled = false; ctx.drawImage(overview, 0, 0, mapW, mapH) }
+  if (overview) {
+    if (document.alpineBackground) drawAlpineModules(ctx, document, {top:y0*TILE,bottom:y1*TILE})
+    ctx.imageSmoothingEnabled = false; ctx.drawImage(overview, 0, 0, mapW, mapH)
+  }
   else {
     ctx.fillStyle = '#AC9DC5'; ctx.fillRect(0, 0, mapW, mapH)
-    if (round) { ctx.fillStyle = document.themeId === 'round-door-pastoral' ? '#8ba9ab' : '#6b6477'; ctx.fillRect(0,0,mapW,mapH); if(document.themeId !== 'round-door-pastoral') roundSprite(ctx,'cinder-distance',0,0,mapW,mapH) }
-    else if (alpine) { const repeat = mapW * 2/3; for (let y = Math.floor(y0*TILE / repeat)*repeat; y < y1*TILE; y += repeat) alpineSprite(ctx, document.themeId === 'alpine-rain' ? 'rain-background' : 'snow-background', 0, y, mapW, repeat) }
+    if (round) { ctx.fillStyle = document.themeId === 'round-door-pastoral' ? '#8ba9ab' : '#6b6477'; ctx.fillRect(0,0,mapW,mapH); roundSprite(ctx,document.themeId === 'round-door-pastoral'?'village-day':'cinder-distance',0,0,mapW,mapH) }
+    else if (alpine) {
+      if (document.alpineBackground) drawAlpineModules(ctx, document, {top:y0*TILE,bottom:y1*TILE})
+      else { const repeat = mapW * 2/3; for (let y = Math.floor(y0*TILE / repeat)*repeat; y < y1*TILE; y += repeat) alpineSprite(ctx, document.themeId === 'alpine-rain' ? 'rain-background' : 'snow-background', 0, y, mapW, repeat) }
+    }
     else if (gouache) gouacheSprite(ctx, cave ? 'cave-background' : 'pasture-background', 0, 0, mapW, mapH)
     else for (let x = Math.floor(x0*TILE / 512)*512; x < x1*TILE; x += 512) drawPaperSprite(ctx, 'backdrop', x, mapH - 256)
   }

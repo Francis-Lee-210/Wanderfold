@@ -8,6 +8,7 @@ import { Workshop } from './Workshop'
 import { BrowserDraft, blankSheet } from './view/browser-draft'
 import { RecoveryStore } from './core/recovery'
 import { fitViewport } from './view/viewport'
+import { themeAuthoringGuidance } from './authoring-guidance'
 
 vi.mock('../desktop-playtest', () => ({ DesktopPlaytest: () => null }))
 
@@ -105,7 +106,7 @@ describe('novice authoring integration', () => {
   it('keeps selected attributes ahead of collapsed map controls and offers both existing slope directions', () => {
     const model = open(); let id = ''
     act(() => { id = model.place('slope', { x: 5, y: 10 }); model.select([id]) })
-    const settings = screen.getByText('Map size and boundary').closest('details')!
+    const settings = document.querySelector<HTMLDetailsElement>('details.resize-panel')!
     expect(settings.open).toBe(false)
     expect(screen.getByRole('heading', { name: 'Placement' }).compareDocumentPosition(settings) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     const direction = within(screen.getByRole('group', { name: 'Slope direction' }))
@@ -114,6 +115,25 @@ describe('novice authoring integration', () => {
     fireEvent.click(direction.getByRole('button', { name: 'Right high' }))
     expect(model.getSnapshot().document.entities[0].parameters.risesRight).toBe(true)
     expect(screen.getByRole('region', { name: 'Authoring checks' })).toBeInTheDocument()
+  })
+
+  it('shows each reviewed theme palette and excludes components outside that theme', () => {
+    const model = open()
+    const cases = [
+      ['glowworm-cave', 'glowworm-gouache-v1', 'compassBridge', 'avalanche'],
+      ['alpine-snow', 'alpine-gouache-v1', 'climbWall', 'slideZone'],
+      ['round-door-volcanic', 'round-door-gouache-v1', 'flameVent', 'headlamp'],
+    ] as const
+    const search = screen.getByRole('searchbox', { name: 'Search palette' })
+    for (const [scene, pack, allowed, excluded] of cases) {
+      act(() => { model.setTheme(scene) })
+      expect(screen.getByText(themeAuthoringGuidance(pack), { selector: '.theme-guidance' })).toBeInTheDocument()
+      fireEvent.change(search, { target: { value: COMPONENTS[allowed].label } })
+      expect(screen.getByRole('button', { name: new RegExp(`^${COMPONENTS[allowed].label}`) })).toBeInTheDocument()
+      fireEvent.change(search, { target: { value: COMPONENTS[excluded].label } })
+      expect(screen.queryByRole('button', { name: new RegExp(`^${COMPONENTS[excluded].label}`) })).not.toBeInTheDocument()
+      expect(screen.getByText(/No palette items match/)).toBeInTheDocument()
+    }
   })
 
   it('opens the teaching example explicitly and restores the previous sheet with one Undo', () => {

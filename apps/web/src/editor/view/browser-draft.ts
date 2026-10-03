@@ -1,11 +1,11 @@
-import { createLevelV2, parseLevelV2 } from '@journalocracy/contracts'
 import type { LevelDocumentV2 } from '@journalocracy/contracts'
+import { blankThemeSheet } from '../authoring-policy'
 import { EditorModel } from '../core/editor-model'
 import { RecoveryStore } from '../core/recovery'
 import type { RecoveryRecord } from '../core/recovery'
 
 export function blankSheet(title = 'Untitled fold'): LevelDocumentV2 {
-  return parseLevelV2({ ...createLevelV2(title), terrain: Array(576).fill('empty'), entities: [] })
+  return blankThemeSheet(title)
 }
 export function starterSheet(): LevelDocumentV2 {
   const model = new EditorModel(blankSheet('The first fold'))

@@ -1,0 +1,557 @@
+[
+  {
+    "height": 12,
+    "placements": [
+      {
+        "role": "top",
+        "y": 0,
+        "height": 4
+      },
+      {
+        "role": "connector",
+        "y": 4,
+        "height": 1
+      },
+      {
+        "role": "connector",
+        "y": 5,
+        "height": 1
+      },
+      {
+        "role": "connector",
+        "y": 6,
+        "height": 1
+      },
+      {
+        "role": "connector",
+        "y": 7,
+        "height": 1
+      },
+      {
+        "role": "bottom",
+        "y": 8,
+        "height": 4
+      }
+    ]
+  },
+  {
+    "height": 17,
+    "placements": [
+      {
+        "role": "top",
+        "y": 0,
+        "height": 4
+      },
+      {
+        "role": "connector",
+        "y": 4,
+        "height": 1
+      },
+      {
+        "role": "middleA",
+        "y": 5,
+        "height": 8
+      },
+      {
+        "role": "bottom",
+        "y": 13,
+        "height": 4
+      }
+    ]
+  },
+  {
+    "height": 31,
+    "placements": [
+      {
+        "role": "top",
+        "y": 0,
+        "height": 4
+      },
+      {
+        "role": "connector",
+        "y": 4,
+        "height": 1
+      },
+      {
+        "role": "connector",
+        "y": 5,
+        "height": 1
+      },
+      {
+        "role": "connector",
+        "y": 6,
+        "height": 1
+      },
+      {
+        "role": "connector",
+        "y": 7,
+        "height": 1
+      },
+      {
+        "role": "connector",
+        "y": 8,
+        "height": 1
+      },
+      {
+        "role": "connector",
+        "y": 9,
+        "height": 1
+      },
+      {
+        "role": "connector",
+        "y": 10,
+        "height": 1
+      },
+      {
+        "role": "middleB",
+        "y": 11,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 19,
+        "height": 8
+      },
+      {
+        "role": "bottom",
+        "y": 27,
+        "height": 4
+      }
+    ]
+  },
+  {
+    "height": 64,
+    "placements": [
+      {
+        "role": "top",
+        "y": 0,
+        "height": 4
+      },
+      {
+        "role": "middleA",
+        "y": 4,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 12,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 20,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 28,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 36,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 44,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 52,
+        "height": 8
+      },
+      {
+        "role": "bottom",
+        "y": 60,
+        "height": 4
+      }
+    ]
+  },
+  {
+    "height": 65,
+    "placements": [
+      {
+        "role": "top",
+        "y": 0,
+        "height": 4
+      },
+      {
+        "role": "connector",
+        "y": 4,
+        "height": 1
+      },
+      {
+        "role": "middleA",
+        "y": 5,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 13,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 21,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 29,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 37,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 45,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 53,
+        "height": 8
+      },
+      {
+        "role": "bottom",
+        "y": 61,
+        "height": 4
+      }
+    ]
+  },
+  {
+    "height": 512,
+    "placements": [
+      {
+        "role": "top",
+        "y": 0,
+        "height": 4
+      },
+      {
+        "role": "middleA",
+        "y": 4,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 12,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 20,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 28,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 36,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 44,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 52,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 60,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 68,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 76,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 84,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 92,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 100,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 108,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 116,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 124,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 132,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 140,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 148,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 156,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 164,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 172,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 180,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 188,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 196,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 204,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 212,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 220,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 228,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 236,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 244,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 252,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 260,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 268,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 276,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 284,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 292,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 300,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 308,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 316,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 324,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 332,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 340,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 348,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 356,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 364,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 372,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 380,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 388,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 396,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 404,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 412,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 420,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 428,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 436,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 444,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 452,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 460,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 468,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 476,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 484,
+        "height": 8
+      },
+      {
+        "role": "middleB",
+        "y": 492,
+        "height": 8
+      },
+      {
+        "role": "middleA",
+        "y": 500,
+        "height": 8
+      },
+      {
+        "role": "bottom",
+        "y": 508,
+        "height": 4
+      }
+    ]
+  }
+]

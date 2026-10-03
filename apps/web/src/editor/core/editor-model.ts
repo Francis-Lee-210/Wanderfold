@@ -1,8 +1,9 @@
 import { LEVEL_THEMES, CHANNELS, COMPONENTS, V2_LIMITS, canonicalJson, componentDefaults, createLevelV2, parseLevelV2, validateLevelV2 } from '@journalocracy/contracts'
 import type { LevelThemeId, ChannelSource, ComponentKind, DecorationKind, GridPoint, GridRect, LevelChannel, LevelDocumentV2, LevelEntity, ParameterValue, SignalLink, TerrainKind, ValidationIssue } from '@journalocracy/contracts'
 import { contains, gridLine, rectangleCells } from './grid'
-import { analyzeResize, type ResizeTarget } from './resize-analysis'
+import { analyzeResize, resizedDocument, type ResizeAnalysis, type ResizeTarget } from './resize-analysis'
 import { normalizePlacementSize, type PlacementSize } from './placement-config'
+import { assertNewComponent, assertNewDecoration, authoringComponents, type ThemeProfile } from '../authoring-policy'
 
 type Mutable<T> = T extends readonly (infer U)[] ? Mutable<U>[] : T extends object ? { -readonly [K in keyof T]: Mutable<T[K]> } : T
 type Draft = Mutable<LevelDocumentV2>
@@ -29,6 +30,13 @@ export interface EditorClipboard {
   readonly links: readonly SignalLink[]
 }
 export type PlacementPreview = { readonly valid: true; readonly entity: LevelEntity; readonly existingEntityId?: string } | { readonly valid: false; readonly reason: string; readonly entity?: LevelEntity; readonly existingEntityId?: string }
+export interface ThemeChangePreview {
+  readonly sourceRevision: number
+  readonly profile: ThemeProfile
+  readonly resize: ResizeAnalysis
+  readonly retainedComponents: readonly LevelEntity[]
+  readonly retainedDecorationCells: number
+}
 function freeze<T>(value: T): T {
   if (value !== null && typeof value === 'object' && !Object.isFrozen(value)) {
     for (const child of Object.values(value)) freeze(child)
@@ -107,22 +115,49 @@ export class EditorModel {
     this.state = this.snapshot(this.history[this.cursor].document, this.state.selectedIds)
     this.notify(); return true
   }
-  replace(document: LevelDocumentV2) { return this.commit('Import level', draft => { delete draft.themeId; Object.assign(draft, structuredClone(document)) }, []) }
+  replace(document: LevelDocumentV2) { return this.commit('Import level', draft => { delete draft.themeId; delete draft.alpineBackground; Object.assign(draft, structuredClone(document)) }, []) }
   setTitle(title: string) { return this.commit('Rename level', draft => { draft.title = title }) }
-  setTheme(themeId: LevelThemeId) { return this.commit('Change theme', draft => { draft.themeId = themeId; draft.assetPackId = LEVEL_THEMES[themeId].assetPackId }) }
-  setAssetPack(assetPackId: LevelDocumentV2['assetPackId']) { return this.commit('Change art pack', draft => { draft.assetPackId = assetPackId; delete draft.themeId }) }
+  setTheme(themeId: LevelThemeId) { return this.commit('Change scene', draft => { draft.themeId = themeId; draft.assetPackId = LEVEL_THEMES[themeId].assetPackId; if (draft.assetPackId !== 'alpine-gouache-v1') delete draft.alpineBackground }) }
+  setAssetPack(assetPackId: LevelDocumentV2['assetPackId']) { return this.commit('Change art pack', draft => { draft.assetPackId = assetPackId; delete draft.themeId; delete draft.alpineBackground }) }
+  previewThemeChange(profile: ThemeProfile, requestedTarget?: ResizeTarget): ThemeChangePreview {
+    const document = this.state.document
+    const adoptingAlpine = profile.assetPackId === 'alpine-gouache-v1' && (document.assetPackId !== profile.assetPackId || profile.alpineBackground !== document.alpineBackground)
+    const target = requestedTarget ?? { originX: 0, originY: 0, width: adoptingAlpine ? 32 : document.dimensions.width, height: adoptingAlpine ? Math.min(512, document.dimensions.height) : document.dimensions.height }
+    // Remove optional presentation fields before applying a target that can change their validity.
+    const source = { ...document, ...profile } as Draft
+    delete source.alpineBackground
+    if (!profile.themeId) delete source.themeId
+    const resize = analyzeResize(source, target)
+    const proposed = resizedDocument(source, resize)
+    if (!resize.blockers.length) parseLevelV2({ ...proposed, ...profile })
+    const allowed = authoringComponents(profile.assetPackId)
+    return freeze({ sourceRevision: this.state.revision, profile: { ...profile }, resize, retainedComponents: document.entities.filter(entity => !allowed.includes(entity.kind)), retainedDecorationCells: profile.assetPackId in { 'glowworm-gouache-v1': true, 'alpine-gouache-v1': true, 'round-door-gouache-v1': true } ? [...proposed.decorations.back, ...proposed.decorations.front].filter(value => value !== 'none').length : 0 })
+  }
+  applyThemeChange(preview: ThemeChangePreview): boolean {
+    if (preview.sourceRevision !== this.state.revision) throw new Error('The map changed since this preview. Review the theme conversion again.')
+    const current = this.previewThemeChange(preview.profile, preview.resize)
+    if (current.resize.blockers.length) throw new Error('Theme conversion would strand structural content. Move the listed components or choose another boundary first.')
+    return this.commit('Change theme', draft => {
+      delete draft.themeId; delete draft.alpineBackground
+      Object.assign(draft, structuredClone(resizedDocument(this.state.document, current.resize)), current.profile)
+      if (!current.profile.themeId) delete draft.themeId
+      if (!current.profile.alpineBackground) delete draft.alpineBackground
+    })
+  }
 
   private cellIndex(point: GridPoint, document = this.state.document): number {
     if (!Number.isInteger(point.x) || !Number.isInteger(point.y) || point.x < 0 || point.y < 0 || point.x >= document.dimensions.width || point.y >= document.dimensions.height) throw new Error('Choose a cell inside this map.')
     return point.y * document.dimensions.width + point.x
   }
   paint(points: readonly GridPoint[], brush: PaintBrush, label = 'Paint stroke'): boolean {
+    if (brush.layer !== 'terrain') assertNewDecoration(this.state.document, brush.value)
     if (points.length > 16384) throw new Error('The stroke contains too many points.')
     const indices = new Set(points.map(point => this.cellIndex(point)))
     for (let index = 1; index < points.length; index++) for (const point of gridLine(points[index - 1], points[index])) indices.add(this.cellIndex(point))
     return this.commit(label, draft => { const target = layer(draft, brush); for (const index of indices) target[index] = brush.value })
   }
   paintRectangle(bounds: GridRect, brush: PaintBrush) {
+    if (brush.layer !== 'terrain') assertNewDecoration(this.state.document, brush.value)
     const indices = rectangleCells(bounds).map(point => this.cellIndex(point))
     return this.commit('Paint rectangle', draft => { const target = layer(draft, brush); for (const index of indices) target[index] = brush.value })
   }
@@ -143,6 +178,7 @@ export class EditorModel {
     }, [])
   }
   fill(point: GridPoint, brush: PaintBrush): boolean {
+    if (brush.layer !== 'terrain') assertNewDecoration(this.state.document, brush.value)
     const start = this.cellIndex(point)
     return this.commit('Fill region', draft => {
       const cells = layer(draft, brush); const previous = cells[start]
@@ -230,6 +266,7 @@ export class EditorModel {
     const existing = (kind === 'playerSpawn' || kind === 'goal') ? draft.entities.find(entity => entity.kind === kind) : undefined
     let entity: Mutable<LevelEntity> | undefined
     try {
+      assertNewComponent(this.state.document, kind)
       this.cellIndex(point)
       normalizePlacementSize(kind, size)
       if (existing) { shift(existing, point.x - existing.x, point.y - existing.y); entity = existing }
@@ -245,6 +282,7 @@ export class EditorModel {
     }
   }
   place(kind: ComponentKind, point: GridPoint, size?: PlacementSize): string {
+    assertNewComponent(this.state.document, kind)
     this.cellIndex(point)
     normalizePlacementSize(kind, size)
     const existing = (kind === 'playerSpawn' || kind === 'goal') ? this.state.document.entities.find(entity => entity.kind === kind) : undefined
@@ -348,6 +386,8 @@ export class EditorModel {
   }
   paste(clipboard: EditorClipboard, point: GridPoint): readonly string[] {
     if (clipboard.version !== 1 || clipboard.entities.length > V2_LIMITS.entities || clipboard.channels.length > V2_LIMITS.channels || clipboard.links.length > V2_LIMITS.links) throw new Error('Unsupported or oversized editor clipboard.')
+    for (const entity of clipboard.entities) assertNewComponent(this.state.document, entity.kind)
+    if (clipboard.decorations) for (const value of [...clipboard.decorations.back, ...clipboard.decorations.front]) assertNewDecoration(this.state.document, value)
     const cells = rectangleCells({ ...point, width: clipboard.width, height: clipboard.height })
     cells.forEach(cell => this.cellIndex(cell))
     if (clipboard.terrain && clipboard.terrain.length !== cells.length) throw new Error('Clipboard terrain dimensions do not match.')
@@ -376,16 +416,7 @@ export class EditorModel {
     const { originX, originY, width, height: rows } = target
     if (originX === 0 && originY === 0 && width === this.state.document.dimensions.width && rows === this.state.document.dimensions.height) return false
     return this.commit('Resize map', draft => {
-      const old = draft.dimensions
-      const resize = <T>(cells: T[], fill: T): T[] => Array.from({ length: width * rows }, (_, index) => {
-        const x = index % width + originX, y = Math.floor(index / width) + originY
-        return x >= 0 && y >= 0 && x < old.width && y < old.height ? cells[y * old.width + x] : fill
-      })
-      draft.terrain = resize(draft.terrain, 'empty')
-      draft.decorations.back = resize(draft.decorations.back, 'none')
-      draft.decorations.front = resize(draft.decorations.front, 'none')
-      for (const entity of draft.entities) shift(entity, -originX, -originY)
-      draft.dimensions = { width, height: rows, tileSize: 32 }
+      Object.assign(draft, structuredClone(resizedDocument(this.state.document, target)))
     })
   }
 }

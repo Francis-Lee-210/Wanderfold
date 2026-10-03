@@ -10,7 +10,51 @@ A snapshot stores the validated saved document, canonical SHA-256, draft revisio
 
 The same draft/revision reuses its existing immutable snapshot. Later authoring edits do not rewrite it. PostgreSQL rejects UPDATEs to snapshots and accepted results. Operational account/fixture deletion can cascade; immutability is not indefinite retention. There is no public snapshot/result update or draft-delete route.
 
-The current explicit runtime support list in `apps/api/src/playtests/runtime.ts` is reviewed against the implemented Dart simulation and procedural paper renderer. It allows V1 (`legacy-1`) and V2 (`swaybound-1`) with `paper-theatre-v1`, and enumerates implemented component versions. Catalogue membership alone does not grant support. `pixel-ruins-v1` is still rejected by this runtime gate. This is preview rendering/equivalent-input support, not final art acceptance or native-sensor verification.
+The explicit support list in `apps/api/src/playtests/runtime.ts` uses reviewed
+`WORKSHOP_RUNTIME_PROFILES`: the original Paper capabilities plus ordinary
+Cave/Alpine/Round Door component versions and `mountain-modules-v1`. Each pack
+has its own closed list; palette visibility and catalogue membership do not
+grant execution. Pixel Ruins and retired camera devices remain rejected. QR/PIN,
+submission, independent approval and public-play grants use the same gate.
+Legacy optional fields stay absent and fixed snapshots retain their original
+hashes. Protocol/equivalent-input checks and native phone acceptance remain
+separate; deployment follows client/runtime verification.
+
+## Theme integration handoff
+
+Phone QR/network connectivity and hosted transport are being implemented by
+another team member, whose changes are not yet pushed. The theme-editor branch
+adds document/runtime support without changing the QR payload, API destination
+selection, local transport configuration or result routes. Integrate the
+member's pushed connection changes before claiming a hosted phone playthrough.
+
+| Asset pack | Scene identifiers |
+| --- | --- |
+| `glowworm-gouache-v1` | `glowworm-outdoor`, `glowworm-cave` |
+| `alpine-gouache-v1` | `alpine-rain`, `alpine-snow`, `alpine-storm`, `alpine-cliff` |
+| `round-door-gouache-v1` | `round-door-pastoral`, `round-door-volcanic` |
+
+All three use V2 and `swaybound-1`. Alpine may additionally carry
+`alpineBackground: "mountain-modules-v1"` at width 32 and height 12–512. This
+optional field belongs to the canonical document/hash and must survive save,
+snapshot, resolve, public-version loading and local recovery. Absent fields on
+legacy maps stay absent; clients must not infer or inject the new background.
+Explicit Cave scene identifiers take precedence over headlamp inference.
+
+Use the reviewed `WORKSHOP_RUNTIME_PROFILES` and the matching Dart support
+manifest when resolving or starting a version. Do not replace them with the
+whole component catalogue or only palette checks. Include the new native Alpine
+asset directory in the phone build. Older clients continue to reject maps whose
+pack, background or component version is unsupported.
+
+Migration `20261003000000_theme_snapshot_capabilities` extends the existing
+snapshot CHECK only. It was approved and applied to `swaybound_test`, where all
+98 integration cases pass, then to the local `swaybound` app database. The hosted
+deployment must apply this migration
+before creating new-theme snapshots. The existing mail/hosting implementation
+and its migrations belong to the separate deployment work; this change does not
+rewrite them. [Theme verification](evidence/2026-10-03-theme-editor/README.md)
+separates local protocol fixtures from remaining native-phone acceptance.
 
 ## Create, retry, replace and inspect
 

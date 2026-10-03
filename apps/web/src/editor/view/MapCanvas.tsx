@@ -1,5 +1,6 @@
 import { loadRoundDoorPack } from '../../art/round-door-pack'
 import { loadAlpinePack } from '../../art/alpine-pack'
+import { subscribeAlpineModules } from '../../art/alpine-modules'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent } from 'react'
 import { COMPONENTS } from '@journalocracy/contracts'
@@ -46,6 +47,7 @@ export function MapCanvas({ model, snapshot, tool, brush, component, placementSi
   const [gesture, setGesture] = useState<Gesture | null>(null)
   const active = useRef<Gesture | null>(null)
   const [artRevision, setArtRevision] = useState(0)
+  useEffect(() => subscribeAlpineModules(error => { if (error) report(error.message); else setArtRevision(value => value + 1) }), [report])
   useEffect(() => {
     if (!['glowworm-gouache-v1','alpine-gouache-v1','round-door-gouache-v1'].includes(snapshot.document.assetPackId)) return
     let alive = true
@@ -250,7 +252,7 @@ export function MapCanvas({ model, snapshot, tool, brush, component, placementSi
   return <div className="map-surface" ref={host}>
     <canvas ref={canvas} tabIndex={0} aria-label="Level map canvas" className={`map-canvas tool-${tool}`} style={{ width: size.width, height: size.height }}
       onPointerDown={down} onPointerMove={move} onPointerUp={event => end(event)} onPointerCancel={event => end(event, true)} onLostPointerCapture={event => end(event, true)} onPointerLeave={() => { if (!active.current) setHover(null) }} />
-    {boundaryEditing && onResizeTarget && onCancelResize && <BoundaryHandles target={resizePreview ?? { originX: 0, originY: 0, ...snapshot.document.dimensions }} view={view} hasPreview={!!resizePreview} onTarget={onResizeTarget} onCancel={onCancelResize} />}
+    {boundaryEditing && onResizeTarget && onCancelResize && <BoundaryHandles target={resizePreview ?? { originX: 0, originY: 0, ...snapshot.document.dimensions }} view={view} hasPreview={!!resizePreview} onTarget={onResizeTarget} onCancel={onCancelResize} fixedWidth={!!snapshot.document.alpineBackground} />}
     <div className="canvas-caption"><span>THE STAGE</span><span>{snapshot.document.dimensions.width} × {snapshot.document.dimensions.height} tiles · 32 px</span></div>
     {resizePreview && <div className="resize-canvas-caption">Proposed {resizePreview.width} × {resizePreview.height} · origin ({resizePreview.originX}, {resizePreview.originY}){resizePreview.blockers.length ? ` · ${resizePreview.blockerCount} blocked` : ''}</div>}
     {paletteDrag?.active && <div className={`palette-drag-caption${dragPreview && !dragPreview.valid ? ' is-invalid' : ''}`} role="status" aria-live="polite">{dragPoint ? dragPreview?.valid ? `Drop to place ${COMPONENTS[paletteDrag.kind].label} at ${dragPoint.x}, ${dragPoint.y}.${footprint}` : `Cannot place ${COMPONENTS[paletteDrag.kind].label} here: ${dragPreview?.reason ?? 'Invalid location.'}` : 'Move over the map to place this component.'}</div>}

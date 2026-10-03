@@ -1,5 +1,12 @@
 # Terrain themes: current foundation and next editor step
 
+2026-10-03 update: explicit theme/scene selection, the 15/14/11 new-authoring
+unions and ordinary Alpine modules now implement the follow-up below. New Cave
+documents select outdoors/cavern independently of lamps; legacy inference remains
+only when the field is absent. See [current V2 policy](SWAYBOUND_LEVEL_V2.md#theme-authoring-and-execution-profiles)
+and [current editor evidence](evidence/2026-10-03-theme-editor/README.md).
+The remainder records the 2026-09-29 foundation and its original proposed next step.
+
 2026-09-29 · Issue #51 · Scope: theme-ready terrain presentation, not a new
 editor or public level format.
 

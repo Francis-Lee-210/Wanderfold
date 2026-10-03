@@ -1,5 +1,27 @@
 # Swaybound Mobile
 
+Ordinary workshop maps support Cave, Alpine and Round Door through the same
+level screen as local and fixed public versions. Explicit indoor/outdoor Cave
+scenes override the legacy headlamp inference. Alpine `mountain-modules-v1`
+uses visible modules and a 24 MiB decoded-image budget; the official mountain
+and older maps retain their rendering. Round Door ordinary maps have their own
+scene painter, without campaign story controllers. World headlamp, slide,
+light swarm, blizzard and piton input reuses the native foreground lifecycle;
+gold-marked station inputs retain their eligibility rules.
+
+Temporary and public entry validate the reviewed per-theme component profiles
+and background version before playing. Unsupported maps require a client
+update. This remains a loopback development build: protocol tests do not prove
+a physical phone completion. See [theme editor verification and device
+acceptance](../../docs/evidence/2026-10-03-theme-editor/README.md).
+
+Phone QR/network connectivity is owned by another team member and is not yet
+pushed. This branch retains the existing transport while adding theme parsing,
+rendering and native mechanism input. Merge the connection work together with
+these changes before building the hosted phone candidate. The exact scene,
+background, snapshot/hash and runtime requirements are listed in the
+[theme integration handoff](../../docs/SWAYBOUND_PLAYTEST_PROTOCOL.md#theme-integration-handoff).
+
 For first-time Android/iPhone setup, your own iOS signing, controls and a focused
 trial, start with the [Team Playtest Guide](../../docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#1-play-the-offline-app).
 The offline campaign needs neither Node nor a backend. The author reports

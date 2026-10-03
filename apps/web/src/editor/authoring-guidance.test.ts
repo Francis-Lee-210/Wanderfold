@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { COMPONENTS, COMPONENT_KINDS } from '@journalocracy/contracts'
-import { componentDirectionGuidance, STANDARD_AUTHORING_COMPONENTS, themeAuthoringGuidance } from './authoring-guidance'
+import { COMPONENTS, COMPONENT_KINDS, THEME_AUTHORING_COMPONENTS } from '@journalocracy/contracts'
+import { authoringComponents } from './authoring-policy'
+import { componentDirectionGuidance, PAPER_AUTHORING_COMPONENTS, themeAuthoringGuidance } from './authoring-guidance'
 
 describe('actual authoring direction and theme scope', () => {
   it('explains bidirectional slopes and each implemented rightward limit', () => {
@@ -10,14 +11,43 @@ describe('actual authoring direction and theme scope', () => {
     expect(COMPONENTS.lightSwarm.parameters.travel).toMatchObject({ min: 32 })
     expect(COMPONENTS.sideCurrent.parameters.force).toMatchObject({ min: 200 })
   })
-  it('reports the existing curated and standard choices without claiming all are reliable', () => {
-    expect(themeAuthoringGuidance('alpine-gouache-v1')).toMatch(/9 curated components.*Imported components remain selectable and editable/)
-    expect(STANDARD_AUTHORING_COMPONENTS).toEqual(COMPONENT_KINDS.filter(kind => kind !== 'compassBeacon'))
-    expect(STANDARD_AUTHORING_COMPONENTS).not.toContain('compassBeacon')
-    expect(STANDARD_AUTHORING_COMPONENTS).toContain('compassBridge')
-    for (const pack of ['paper-theatre-v1', 'pixel-ruins-v1', 'glowworm-gouache-v1'] as const) {
-      expect(themeAuthoringGuidance(pack)).toContain(`standard ${STANDARD_AUTHORING_COMPONENTS.length} component choices`)
-      expect(themeAuthoringGuidance(pack)).toMatch(/does not change movement or add physical hazards/)
+  it('describes each reviewed palette and checks excluded choices against the actual authoring list', () => {
+    const themes = [
+      ['glowworm-gouache-v1', [
+        'playerSpawn', 'goal', 'checkpoint', 'slope', 'slideZone', 'headlamp', 'lightSwarm', 'fixedLamp',
+        'glowThread', 'crumblingLedge', 'lowArch', 'spikeUp', 'compassBridge', 'foldingBridge', 'prismBridge',
+      ], ['avalanche', 'railPlatform']],
+      ['alpine-gouache-v1', [
+        'playerSpawn', 'goal', 'checkpoint', 'slope', 'headlamp', 'crumblingLedge', 'rockfall', 'avalanche',
+        'blizzard', 'fallZone', 'climbWall', 'piton', 'foldingBridge', 'prismBridge',
+      ], ['slideZone', 'lightSwarm', 'railPlatform']],
+      ['round-door-gouache-v1', [
+        'playerSpawn', 'goal', 'checkpoint', 'crumblingLedge', 'rockfall', 'flameVent', 'spikeUp', 'gate',
+        'tiltElevator', 'foldingBridge', 'prismBridge',
+      ], ['headlamp', 'lightSwarm', 'railPlatform']],
+    ] as const
+    for (const [pack, expected, excluded] of themes) {
+      const palette = authoringComponents(pack)
+      const guidance = themeAuthoringGuidance(pack)
+      expect(palette).toEqual(THEME_AUTHORING_COMPONENTS[pack])
+      expect(palette).toEqual(expected)
+      expect(guidance).toContain(`share a reviewed palette of ${expected.length} component choices`)
+      expect(guidance).toMatch(/Existing imported components remain selectable and editable/)
+      expect(guidance).toMatch(/does not change movement or add physical hazards/)
+      for (const kind of excluded) {
+        expect(palette).not.toContain(kind)
+        expect(guidance).not.toContain(COMPONENTS[kind].label)
+      }
     }
+    expect(themeAuthoringGuidance('alpine-gouache-v1')).not.toMatch(/horizontal|9 curated/)
+    expect(themeAuthoringGuidance('alpine-gouache-v1')).toMatch(/official mountain composition stays in Alpine Ascent/)
+  })
+
+  it('preserves the existing Paper palette and marks Pixel Ruins retired', () => {
+    expect(PAPER_AUTHORING_COMPONENTS).toEqual(authoringComponents('paper-theatre-v1'))
+    expect(PAPER_AUTHORING_COMPONENTS).toEqual(COMPONENT_KINDS.filter(kind => !['compassBeacon', 'colourLens', 'shadowGate'].includes(kind)))
+    expect(themeAuthoringGuidance('paper-theatre-v1')).toMatch(/keeps its existing component palette and decoration tools/)
+    expect(themeAuthoringGuidance('pixel-ruins-v1')).toMatch(/Pixel Ruins is retired/)
+    expect(themeAuthoringGuidance('pixel-ruins-v1')).toMatch(/Existing maps remain readable and editable/)
   })
 })

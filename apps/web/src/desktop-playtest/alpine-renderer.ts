@@ -5,6 +5,7 @@ import { decorationVisibility } from '../art/decoration-visibility'
 import type { LevelDocumentV2, LevelEntity } from '@journalocracy/contracts'
 import type { DesktopState, MechanismState } from './types'
 import { alpineHero, alpineEntity, alpineSprite, drawAlpineTerrain, loadAlpinePack } from '../art/alpine-pack'
+import { drawAlpineModules } from '../art/alpine-modules'
 let loading=false
 export function renderAlpineRuntime(ctx:CanvasRenderingContext2D,size:{width:number;height:number},level:LevelDocumentV2,state:DesktopState, fallback: (e:LevelEntity,m:MechanismState,visible:{x:number;y:number;width:number;height:number}) => void) {
   if(!loading){loading=true;void loadAlpinePack().catch(()=>{loading=false})}
@@ -14,9 +15,12 @@ export function renderAlpineRuntime(ctx:CanvasRenderingContext2D,size:{width:num
   const rain=level.themeId==='alpine-rain',a=state.alpine,t=state.elapsedSeconds
   ctx.save();ctx.clearRect(0,0,size.width,size.height);ctx.scale(scale,scale)
   ctx.fillStyle='#788c9c';ctx.fillRect(0,0,width,height)
-  alpineSprite(ctx,rain?'rain-background':'snow-background',0,-32-y/(level.dimensions.height*32)*40,width,Math.max(height+80,width*2/3))
-  ctx.fillStyle='#7f97a825';ctx.fillRect(0,0,width,height)
+  if (!level.alpineBackground) {
+    alpineSprite(ctx,rain?'rain-background':'snow-background',0,-32-y/(level.dimensions.height*32)*40,width,Math.max(height+80,width*2/3))
+    ctx.fillStyle='#7f97a825';ctx.fillRect(0,0,width,height)
+  }
   ctx.translate(-x,-y)
+  if (level.alpineBackground) drawAlpineModules(ctx,level,{top:y,bottom:y+height})
   const decorationPolicy=decorationVisibility(level)
   const decorations=(layer:'back'|'front')=>{
     for(let row=Math.max(0,Math.floor(y/32));row<Math.min(level.dimensions.height,Math.ceil((y+height)/32));row++)for(let col=Math.max(0,Math.floor(x/32));col<Math.min(level.dimensions.width,Math.ceil((x+width)/32));col++){const i=row*level.dimensions.width+col,kind=level.decorations[layer][i];if(kind!=='none'&&!decorationPolicy.hiddenReason(kind,i))drawPaperSprite(ctx,kind,col*32,row*32)}

@@ -1,9 +1,8 @@
-import { COMPONENT_KINDS } from '@journalocracy/contracts'
+import { THEME_AUTHORING_COMPONENTS } from '@journalocracy/contracts'
 import type { ComponentKind, LevelDocumentV2 } from '@journalocracy/contracts'
-import { ALPINE_AUTHORING_COMPONENTS } from './alpine-authoring'
+import { authoringComponents } from './authoring-policy'
 
-// compassBeacon remains readable from imports but is not a new palette choice.
-export const STANDARD_AUTHORING_COMPONENTS = COMPONENT_KINDS.filter(kind => kind !== 'compassBeacon')
+export const PAPER_AUTHORING_COMPONENTS = authoringComponents('paper-theatre-v1')
 
 /** These limits follow cavern_mechanics.dart; rotation does not change them. */
 export function componentDirectionGuidance(kind: ComponentKind): string | null {
@@ -17,7 +16,12 @@ export function componentDirectionGuidance(kind: ComponentKind): string | null {
 }
 
 export function themeAuthoringGuidance(assetPackId: LevelDocumentV2['assetPackId']): string {
-  return assetPackId === 'alpine-gouache-v1'
-    ? `Alpine offers ${ALPINE_AUTHORING_COMPONENTS.length} curated components for horizontal routes. Imported components remain selectable and editable; the official mountain composition stays in Alpine Ascent.`
-    : `This theme offers the standard ${STANDARD_AUTHORING_COMPONENTS.length} component choices. Theme artwork does not change movement or add physical hazards.`
+  if (assetPackId === 'paper-theatre-v1') {
+    return 'Paper Theatre keeps its existing component palette and decoration tools for this update. Theme artwork does not change movement or add physical hazards.'
+  }
+  if (assetPackId === 'pixel-ruins-v1') {
+    return 'Pixel Ruins is retired. Existing maps remain readable and editable; choose a supported theme to use its reviewed new-placement palette.'
+  }
+  const sceneLabel = assetPackId === 'glowworm-gouache-v1' ? 'Cave and outdoor' : assetPackId === 'alpine-gouache-v1' ? 'Alpine' : 'Round Door'
+  return `${sceneLabel} scenes share a reviewed palette of ${THEME_AUTHORING_COMPONENTS[assetPackId].length} component choices. Existing imported components remain selectable and editable. Theme artwork does not change movement or add physical hazards.${assetPackId === 'alpine-gouache-v1' ? ' The official mountain composition stays in Alpine Ascent.' : ''}`
 }

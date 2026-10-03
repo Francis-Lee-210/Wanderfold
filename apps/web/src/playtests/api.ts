@@ -24,7 +24,7 @@ export function readSession(value: unknown): Session {
   const row = playtestObject(value, ['id', 'draftId', 'createdAt', 'expiresAt', 'revokedAt', 'state', 'snapshot'])
   const snap = playtestObject(row.snapshot, ['id', 'draftId', 'draftRevision', 'title', 'schemaVersion', 'rulesVersion', 'assetPackId', 'contentHash', 'createdAt'])
   const draftId = playtestId(row.draftId); const schemaVersion = snap.schemaVersion
-  if (snap.draftId !== draftId || (schemaVersion !== 1 && schemaVersion !== 2) || (schemaVersion === 1 ? snap.rulesVersion !== 'legacy-1' : snap.rulesVersion !== 'swaybound-1') || !['paper-theatre-v1', 'pixel-ruins-v1'].includes(String(snap.assetPackId)) || typeof snap.title !== 'string' || snap.title.length > 80 || !['active', 'expired', 'revoked'].includes(String(row.state))) return invalid()
+  if (snap.draftId !== draftId || (schemaVersion !== 1 && schemaVersion !== 2) || (schemaVersion === 1 ? snap.rulesVersion !== 'legacy-1' : snap.rulesVersion !== 'swaybound-1') || !['paper-theatre-v1', 'pixel-ruins-v1', 'glowworm-gouache-v1', 'alpine-gouache-v1', 'round-door-gouache-v1'].includes(String(snap.assetPackId)) || typeof snap.title !== 'string' || snap.title.length > 80 || !['active', 'expired', 'revoked'].includes(String(row.state))) return invalid()
   const createdAt = playtestDate(row.createdAt); const expiresAt = playtestDate(row.expiresAt)
   const revokedAt = row.revokedAt === null ? null : playtestDate(row.revokedAt)
   const snapshotCreatedAt = playtestDate(snap.createdAt)

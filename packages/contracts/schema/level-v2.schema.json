@@ -4880,7 +4880,180 @@
       }
     },
     "themeId": {
-      "enum": ["round-door-pastoral","round-door-volcanic","alpine-rain","alpine-snow","alpine-storm","alpine-cliff"]
+      "enum": ["glowworm-outdoor","glowworm-cave","round-door-pastoral","round-door-volcanic","alpine-rain","alpine-snow","alpine-storm","alpine-cliff"]
+    },
+    "alpineBackground": {
+      "const": "mountain-modules-v1"
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": ["themeId"],
+        "properties": {
+          "themeId": {
+            "const": "glowworm-outdoor"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "assetPackId": {
+            "const": "glowworm-gouache-v1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["themeId"],
+        "properties": {
+          "themeId": {
+            "const": "glowworm-cave"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "assetPackId": {
+            "const": "glowworm-gouache-v1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["themeId"],
+        "properties": {
+          "themeId": {
+            "const": "round-door-pastoral"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "assetPackId": {
+            "const": "round-door-gouache-v1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["themeId"],
+        "properties": {
+          "themeId": {
+            "const": "round-door-volcanic"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "assetPackId": {
+            "const": "round-door-gouache-v1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["themeId"],
+        "properties": {
+          "themeId": {
+            "const": "alpine-rain"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "assetPackId": {
+            "const": "alpine-gouache-v1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["themeId"],
+        "properties": {
+          "themeId": {
+            "const": "alpine-snow"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "assetPackId": {
+            "const": "alpine-gouache-v1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["themeId"],
+        "properties": {
+          "themeId": {
+            "const": "alpine-storm"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "assetPackId": {
+            "const": "alpine-gouache-v1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["themeId"],
+        "properties": {
+          "themeId": {
+            "const": "alpine-cliff"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "assetPackId": {
+            "const": "alpine-gouache-v1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["alpineBackground"],
+        "properties": {
+          "alpineBackground": {}
+        }
+      },
+      "then": {
+        "required": ["themeId"],
+        "properties": {
+          "assetPackId": {
+            "const": "alpine-gouache-v1"
+          },
+          "themeId": {
+            "enum": ["alpine-rain","alpine-snow","alpine-storm","alpine-cliff"]
+          },
+          "dimensions": {
+            "type": "object",
+            "properties": {
+              "width": {
+                "const": 32
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 12,
+                "maximum": 512
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }
