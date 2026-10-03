@@ -1,9 +1,11 @@
 # Chapter 5 teammate Easter eggs
 
-Local implementation of [Issue #99](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/issues/99),
+Implementation of [Issue #99](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/issues/99),
 on `feat/99-chapter-5-teammate-cameos`, based on main `a49b8d2`.
-All four character settings were received before production began. This work has
-not been pushed or submitted for review; final user playtesting remains pending.
+All four character settings were received before production began. On 2026-10-03,
+the user completed the iPhone playtest with no reported problems and authorised
+committing, pushing and opening a pull request. Independent team review remains
+required; merging and branch deletion are not part of this handoff.
 
 ## Play and inspect
 
@@ -67,8 +69,9 @@ after their departure completes the stage. Reduced motion freezes decorative
 discussion poses; pause freezes the simulation and every cameo animation.
 
 Following the first iPhone review, the meeting's cat and gull are 25% larger.
-Existing cavern ceiling and silk artwork plus its teal light treatment supply
-twinkling colonies and nine softly wandering light orbs. Seeded smooth paths use
+The later review removes the ceiling foreground, stationary colonies and silk
+from this room, retaining nine softly wandering light orbs. Ursula plays with a
+wool ball using eight authored poses. Seeded smooth paths use
 the room clock; they do not reroll on repaint or advance the parked cavern.
 The banquet cat has an eight-pose paw lift. The gull takes off, flaps around a
 small six-second circuit and lands at its original position within a 14-second
@@ -116,6 +119,7 @@ and releases all owned images on disposal. Existing art is not repainted.
 | `b0415aa` | 5-1 larger animals, reused cavern silk/colonies and wandering lights |
 | `7bcb836` | 5-3 two-second player stops, queued greetings and readable cues |
 | `9ad1976` | 5-4 cat paw-lift and gull flight art, timelines and asset integration |
+| `0514edf` | 5-1 yarn-play animation and removal of the extra ceiling/colonies |
 
 The later verification commit contains captures, documentation and lint cleanup.
 For a problem in one scene, use a scoped inverse change based on that scene's
@@ -130,14 +134,20 @@ git show --stat 21d81d8
 git diff 21d81d8^ 21d81d8 -- apps/mobile/lib/gameplay/scenic
 ```
 
-No push, pull request, merge or branch deletion is part of this local phase.
-The issue stays open for user playtesting and the later normal team workflow.
+The user authorised publication after accepting the iPhone build on 2026-10-03.
+The issue stays open through the normal team review and delivery workflow.
+No merge or branch deletion is part of this publication.
 
 ## Verification
 
 See the [dated evidence and reproduction commands](evidence/2026-10-03-teammate-cameos/README.md).
 The [iPhone playtest revision](evidence/2026-10-03-cameo-playtest-feedback/README.md)
 records the larger meeting animals, held orchard greetings and banquet actions.
+The [later meeting revision](evidence/2026-10-03-cameo-yarn/README.md) records the
+yarn animation, simplified lighting and temporary pre-cameo phone checkpoints.
+The original phone saves were restored and read back with matching hashes before
+publication; local temporary test saves were deleted and the original backup kept.
 Automated traversal, saved-game validation and real Flutter painter captures
-cover all three additions. Physical phone performance, sensor calibration,
-touch comfort and final visual acceptance remain unverified.
+cover all three additions. The user reports successful iPhone testing with no
+problems. This is user acceptance, not a measured performance or sensor study;
+Android and sustained thermal/frame-time measurements remain unverified.

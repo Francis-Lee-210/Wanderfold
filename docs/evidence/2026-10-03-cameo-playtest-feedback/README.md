@@ -1,7 +1,9 @@
 # Cameo playtest revision — 2026-10-03
 
-Issue #99 follow-up to the coordinator's first iPhone inspection. Work remains
-local on `feat/99-chapter-5-teammate-cameos`; no push, PR or merge is authorised.
+Historical issue #99 follow-up to the coordinator's first iPhone inspection.
+At that checkpoint publication was not authorised. The [later accepted revision](../2026-10-03-cameo-yarn/README.md)
+records the final meeting changes, completed iPhone test, save restoration and
+subsequent permission to publish.
 
 ## Changes to inspect
 
