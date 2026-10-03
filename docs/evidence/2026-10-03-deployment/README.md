@@ -81,3 +81,67 @@ payment information or personal recipient addresses are included.
 
 See [GUIDE.md](../../../GUIDE.md) for the owner account gate and remaining
 all-feature release acceptance. The issue remains open.
+
+## Local Linux container check
+
+This later checkpoint supersedes the original Docker-unavailable limitation.
+Docker Desktop 4.93.0 / Engine 29.8.1 was installed by the owner. A clean
+`git archive HEAD` of `268f3c9` was extracted into an ignored temporary build
+directory. The initial image build failed because Dockerfile omitted the local
+`packages/swaybound_sensors` Pub dependency. Only the corrected Dockerfile was
+copied into that archive for the successful rebuild; application source and
+lockfiles were unchanged.
+
+The following were executed using Docker's installed CLI on macOS. All database
+credentials, usernames and authentication material in these checks were
+disposable local fixtures. No real mail was queued or sent.
+
+| Command or assertion | Result |
+| --- | --- |
+| `docker build --platform linux/amd64 --progress plain --tag wanderfold:deploy-candidate "$container_source"` | Passed after copying the local sensor package before locked Pub resolution. API, Web and the shared Dart JS runtime compiled. Existing Vite large-chunk warning remains. |
+| `docker image inspect wanderfold:deploy-candidate` (selected non-secret fields) | Linux amd64, user `node`, 304,557,968 bytes; image ID `sha256:202b8c619cb5c1ce896c94c77d692838661a360c9b77a5e0405ddbed87a29a03`. |
+| `docker run --rm --platform linux/amd64 --entrypoint node wanderfold:deploy-candidate node_modules/prisma/build/index.js --version` | Prisma 7.10.0, Node 24.20.0, Linux x64 schema engine available in the runtime image. |
+| Runtime `pg.Client` against an isolated PostgreSQL 16.15 container with a self-signed test certificate | Bare `sslmode=require` rejected with `DEPTH_ZERO_SELF_SIGNED_CERT`; `require&uselibpqcompat=true` connected using TLSv1.3; `verify-full` connected using TLSv1.3 with the explicit local test CA. These results verify the pinned driver, not Render's live connection. |
+| `docker run --rm --platform linux/amd64 --network wanderfold-deploy-check --env-file .cache/deployment-container/runtime.env --entrypoint node wanderfold:deploy-candidate node_modules/prisma/build/index.js migrate deploy --config deploy/prisma.config.ts` | All seven migrations applied to the disposable database over TLS. |
+| `docker run -d --platform linux/amd64 --name wanderfold-deploy-app --network wanderfold-deploy-check --memory 512m --cpus 0.5 -p 127.0.0.1:3040:10000 --env-file .cache/deployment-container/runtime.env wanderfold:deploy-candidate` | Production process started as UID 1000. Database used a separate 256 MB / 0.1 CPU container with no host port. |
+| `node .cache/deployment-container/http-smoke.mjs` (one-off local HTTP assertions) | Passed: readiness; page/deep routes; JSON 404s; Host rejection; username-only signup/sign-in; Secure, HttpOnly and SameSite=Lax cookie attributes; map save/conflict; Saved Version; fixed PIN/QR snapshots; synthetic result receipt/idempotency; unauthenticated denial; immutable JS cache. The harness uses `node:http` to preserve the canonical Host header. |
+| Runtime application-tree inspection | Flutter absent; no `.env`, `.local`, `.key`, `.pem` or Git files found under `/app` outside dependency directories. No production secrets were passed to the build. |
+| `docker restart wanderfold-deploy-app`, followed by owner-scoped HTTP reads | Existing session/account, revision-two draft, Saved Version, revision-one snapshot and one synthetic report survived restart. |
+| `SELECT count(*) FROM mail_outbox` in the disposable test database | Zero; the placeholder Resend key was never used to contact a recipient. |
+
+The original test harness first hit local sandbox network denial, then a Host
+header mismatch because Node `fetch` did not preserve the supplied Host. A
+`node:http` harness fixed that test-client issue; no application Host protection
+was weakened. A subsequent optional-header mistake in the harness was corrected
+before the passing run.
+
+These checks do not establish browser HTTPS cookie transport, actual gameplay,
+provider mail delivery, cloud capacity, managed-database recovery or Render
+proxy attribution. The full earlier local regression evidence remains separate
+from these production-image protocol checks.
+
+## Follow-up repository verification
+
+No test assertion or timeout was relaxed. Default-concurrency full checks hit
+the same two 5-second Web test timeouts in `WorkshopBoundary.test.tsx` and
+`WorkshopGuide.test.tsx`; stopping the disposable containers did not resolve
+them. Both files passed all nine tests with:
+
+```sh
+npm run test --workspace @journalocracy/web -- src/editor/WorkshopBoundary.test.tsx src/learn/WorkshopGuide.test.tsx --maxWorkers=1
+```
+
+A two-worker full check still hit one boundary-test timeout. The subsequent
+`VITEST_MAX_WORKERS=1 SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run check`
+passed art validation, lint, typechecking, all 356 Web tests, 16 API unit tests,
+63 contract tests and seven local-service tests. Its build stage was blocked
+by the local sandbox denying a Dart telemetry-cache timestamp write, so that
+invocation exited 1 and is not recorded as an uninterrupted full-check pass.
+
+With the installed SDK/cache accessible,
+`SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run build` then exited 0,
+building Web, API, contracts and the shared Dart runtime. The unchanged tests
+pass serially, but the default-concurrency timeout behavior remains documented
+and must be considered when configuring release runners. Existing Vite chunk
+warnings remain. Private command logs are kept under the ignored
+`.cache/deployment-container/` directory.

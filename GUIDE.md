@@ -10,11 +10,12 @@ Audited source: `a49b8d2a9fb37037b7e9aa5de61d008a2a3d1475`
 
 **Status: local implementation and regression checks are recorded; provider
 setup is in progress, with no Render Web Service deployed by this task.** Section 10 records the implemented
-configuration and actual checks. All public HTTPS, real-mail, physical-device,
-container and recovery acceptance remains incomplete. Stop for the owner at
+configuration and actual checks. The local Linux image, migrations and runtime
+smoke now pass; public HTTPS, real-mail, physical-device and cloud recovery
+acceptance remain incomplete. Stop for the owner at
 account sign-in, billing and paid-plan selection, as explicitly requested. The
-owner selected the US$7/month Web compute plan; PostgreSQL billing remains a
-separate gate. The latest provider checkpoint at the end of this guide supersedes
+owner selected the US$7/month Web compute plan and approved US$6/month PostgreSQL
+compute plus US$0.30/month for 1 GB storage. The latest checkpoint at the end of this guide supersedes
 the initial prerequisite inventory below.
 
 ## 1. Selected scope and ownership
@@ -163,6 +164,19 @@ and the real ingress/TLS behavior still require staging verification.
 
 The outbox uses the dedicated encryption key above. Retain `LOCAL_MAIL_DIRECTORY` for capture mode only. Production configuration
 must not silently fall back to local capture after a missing provider secret.
+
+For this Render deployment, use the database's **Internal Database URL** with
+`sslmode=require&uselibpqcompat=true`. Render documents self-signed certificates
+for internal connections, without `verify-ca`/`verify-full` support. The pinned
+node-postgres connection parser otherwise treats `require` as `verify-full`,
+which rejects that certificate. The compatibility flag requires encrypted TLS
+without authenticating the server certificate; the same-account, same-region
+private network and blocked external database access are therefore part of this
+deployment's trust boundary. Do not apply this exception to external databases,
+HTTP clients or mobile certificate checks, and never set
+`NODE_TLS_REJECT_UNAUTHORIZED=0`. If a different provider supplies a trusted CA,
+prefer `verify-full` with its documented CA configuration. See
+[Render internal SSL modes](https://render.com/docs/postgresql-creating-connecting#ssl-modes-for-internal-connections).
 
 ## 5. Implementation order
 
@@ -789,3 +803,51 @@ Resend key restricted to `mail.wanderfold.app`, and place independent secrets in
 the service environment. Configure health `/api/v1/ready`, the documented separate
 Prisma pre-deploy migration and auto-deploy Off before the first intentional deploy.
 Full existing-function regression gates remain mandatory.
+
+### Local container and credential checkpoint — 3 October 2026
+
+- The owner installed and signed in to Docker Desktop 4.93.0; Engine 29.8.1 is
+  available. The application image was built for `linux/amd64`, using a clean
+  archive of `268f3c9` plus the Dockerfile correction described below.
+- The first image build exposed a missing local Pub dependency:
+  `packages/swaybound_sensors`. Dockerfile now copies that tracked package before
+  `flutter pub get --enforce-lockfile`. No Dart source, dependency version or
+  lockfile was changed. The corrected image builds API, Web and the existing
+  content-hashed shared Dart runtime successfully.
+- Runtime image: `sha256:202b8c619cb5c1ce896c94c77d692838661a360c9b77a5e0405ddbed87a29a03`,
+  approximately 305 MB, Linux amd64, user `node` (UID 1000). Flutter is absent
+  from the runtime stage. Inspection found no local `.env`, `.local`, `.key`,
+  `.pem` or Git files under the application tree outside dependencies. No live
+  provider credential was supplied during build or local tests.
+- Prisma CLI 7.10.0 runs in the final image. All seven committed migrations
+  applied to a disposable PostgreSQL 16 container over TLS. Tests reproduced
+  the pinned driver's self-signed-certificate rejection with bare
+  `sslmode=require`, then verified TLSv1.3 with
+  `sslmode=require&uselibpqcompat=true`. Explicit `verify-full` also passed when
+  given the local test CA. The production example now documents the precise
+  Render-internal setting and its private-network trust boundary.
+- A 512 MB / 0.5 CPU app container and separate 256 MB / 0.1 CPU database passed
+  readiness, static/deep routes, JSON 404s, Host rejection, username registration
+  and sign-in, Secure/HttpOnly/SameSite cookie attributes, draft save/conflict,
+  Saved Version capture, PIN/QR fixed snapshots and idempotent synthetic result
+  receipt. Account/session, revision-two draft, Saved Version and snapshot/result
+  survived an app-container restart. These are local protocol checks, not a
+  capacity guarantee, real mail, cloud TLS or a physical-phone playthrough.
+- Resend now reports `mail.wanderfold.app` **verified**. The owner's
+  `wanderfold-production` key has Sending access restricted to that domain. The
+  owner entered it directly into the unsubmitted Render Web form. Its value is
+  excluded from this guide, source, screenshots and local test configuration.
+- Fresh serial regression passed all 356 Web, 16 API unit, 63 contract and
+  seven local-service tests, plus art, lint and typechecking. The full-check
+  invocation then stopped on sandbox access to the Dart cache; the separate
+  complete build passed with that access. Default-concurrency Web timeouts
+  remain recorded in the evidence; no timeout or assertion was relaxed.
+- The restored Web form selects the deployment branch, Docker, Singapore,
+  US$7/month, health `/api/v1/ready`, the separate Prisma pre-deploy command and
+  auto-deploy Off. Database credentials and three independent application keys
+  still need to be stored before submission. No Web deploy has been submitted.
+
+Local container evidence and exact executed command summaries are recorded in
+[the deployment evidence](docs/evidence/2026-10-03-deployment/README.md#local-linux-container-check).
+Public ingress/client-IP attribution, live database connection, actual delivery,
+browser/device acceptance and cloud persistence/recovery remain release gates.
