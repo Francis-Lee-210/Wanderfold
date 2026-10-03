@@ -19,6 +19,12 @@ class _Water extends Fake implements AudioPlayer {
   @override
   PlayerState state = PlayerState.stopped;
   int starts = 0;
+  final volumes = <double>[];
+  @override
+  Future<void> setVolume(double value) async {
+    volumes.add(value);
+  }
+
   final contexts = <AudioContext>[];
   bool fail = false;
   Completer<void>? gate;
@@ -34,6 +40,7 @@ class _Water extends Fake implements AudioPlayer {
     PlayerMode? mode,
   }) async {
     starts++;
+    volumes.add(volume!);
     if (ctx != null) contexts.add(ctx);
     if (fail) {
       throw PlatformException(
@@ -139,10 +146,12 @@ void main() {
       addTearDown(capture.close);
       await capture.start(microphone: true, tilt: true, caveAmbience: true);
       expect(device.requested, contains(SensorFamily.microphone));
+      capture.backgroundVolume = .12;
       await capture.start(microphone: false, tilt: true, caveAmbience: true);
       expect(capture.error, isNull);
       expect(device.requested, isNot(contains(SensorFamily.microphone)));
       expect(water.starts, 1);
+      expect(water.volumes, [.25, .12]);
       await capture.stop();
       await capture.start(microphone: false, tilt: false, caveAmbience: true);
       expect(water.starts, 2);

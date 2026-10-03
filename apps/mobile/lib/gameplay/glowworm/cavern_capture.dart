@@ -53,6 +53,8 @@ class CavernCapture extends ChangeNotifier {
   String? audioDiagnostic;
   bool audible = true;
   double volume = .25;
+  // Separate background calibration from checkpoint/effect output.
+  double? backgroundVolume;
   int motionSensitivity = 100;
   String ambienceAsset = 'audio/ambient.wav';
   void _changed() {
@@ -154,7 +156,7 @@ class CavernCapture extends ChangeNotifier {
               player.state != PlayerState.playing) {
             await player.play(
               AssetSource(ambienceAsset),
-              volume: volume.clamp(0, 1),
+              volume: (backgroundVolume ?? volume).clamp(0, 1),
               ctx: AudioContext(
                 iOS: AudioContextIOS(
                   // Keep the same route throughout the cave, including the
@@ -173,6 +175,8 @@ class CavernCapture extends ChangeNotifier {
               ),
             );
             _playingAsset = ambienceAsset;
+          } else {
+            await player.setVolume((backgroundVolume ?? volume).clamp(0, 1));
           }
           if (_closed || generation != _generation) {
             _playingAsset = null;

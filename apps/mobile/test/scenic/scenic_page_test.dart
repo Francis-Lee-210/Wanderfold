@@ -69,6 +69,24 @@ void main() {
       await tester.tap(find.text('Continue'));
       await tester.pump();
       expect(find.byType(LevelHud), findsOneWidget);
+      expect(
+        tester.widget<Text>(find.text('Attempt 1')).style!.color,
+        Colors.white,
+      );
+      if (Platform.environment['SCENIC_TRANSITION_CAPTURE_DIR']
+          case final path?) {
+        final boundary = tester.renderObject<RenderRepaintBoundary>(
+          find.byKey(key),
+        );
+        await tester.runAsync(() async {
+          final image = await boundary.toImage(pixelRatio: 1);
+          final png = await image.toByteData(format: ui.ImageByteFormat.png);
+          await Directory(path).create(recursive: true);
+          await File('$path/waipoua.png')
+              .writeAsBytes(png!.buffer.asUint8List());
+          image.dispose();
+        });
+      }
       reachExit(c);
       for (final phase in [
         ScenicCover.closing,

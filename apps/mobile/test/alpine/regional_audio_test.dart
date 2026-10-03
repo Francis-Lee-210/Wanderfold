@@ -2,6 +2,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/gameplay/alpine/alpine_controller.dart';
 import 'package:journalocracy_mobile/gameplay/audio/chapter_soundscapes.dart';
+import 'package:journalocracy_mobile/gameplay/audio/background_music.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/cavern_capture.dart';
 import 'package:journalocracy_mobile/preferences/player_preferences.dart';
 
@@ -52,6 +53,15 @@ void main() {
       await c.resume();
       expect(player.plays.last, chapterSoundscapes['5-2/$zone']);
       expect(player.audible, true);
+      expect(
+        player.volumes.last,
+        backgroundMusicVolume(chapterSoundscapes['5-2/$zone']!, 70),
+      );
+      expect(
+        c.capture.volume,
+        closeTo(.175, 1e-9),
+        reason: 'Checkpoint gain remains independent',
+      );
       expect(c.capture.session.running, !c.run.section.scenic);
       expect(
         player.context!.iOS.category,

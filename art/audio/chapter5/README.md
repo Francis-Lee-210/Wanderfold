@@ -28,3 +28,40 @@ New mono exports use 22.05 kHz PCM16 WAV; the original cave remains 44.1 kHz ste
 Alpine ambience now uses the established recording-compatible route during microphone listening, beginning before sound-floor calibration. Music controls this bed independently from Sound effects. Continuous rescue music in 5-4 remains suppressed. Checkpoint phrases and echo answers use preloaded players and never restart capture or change the global context. The checkpoint guard lasts 240 ticks, echo guard 288 ticks (2 s phrase + 400 ms tail), and haptic guard 30 ticks. Motion stays available. Pause/death/disposal cancels output; suppressed pulse sequences cannot later become player claps.
 
 The cleanup inventory in `retired-exports.json` records safely removed superseded runtime WAVs and their recovery hashes. Artwork masters, Web exports, retained surfing/rowing/fireworks cues and story catalogue assets are retained. The third-pass inventory records removal of scenic footsteps and both retired sand exports. `retired-fourth-pass.json` records the generic Interact WAV replaced by the twelve authored phrases. Spike artwork is retained. Automated PCM, injected-player, rendering and native build checks do not establish acoustic isolation, instrument realism, speaker balance or physical frame pacing; those require owner device review.
+
+
+## Background playback balance (fifth owner pass)
+
+All 28 Chapter 5 background routes, Chapters 1–4's shared loop and the Napier
+performance use one calibrated music gain table. Source PCM and composition
+remain unchanged, including all twelve scene/action interaction phrases.
+`background-loudness.json` records SHA-256 hashes and integrated loudness for
+29 unique files. The measurement uses FFmpeg's EBU R128 `loudnorm` input values,
+with `dual_mono=true` to compare mono files intended for stereo playback with
+existing stereo files. See the [official measurement documentation](https://ffmpeg.org/ffmpeg-filters.html#loudnorm).
+
+The common digital target is -46 LUFS at master volume 100%, close to the former
+Foothills mix. First Snow has an additional -2 dB listening trim in response to
+the owner's iPhone feedback. Its source alone measures 0.39 LU quieter than
+Foothills; the file measurement does **not** explain the reported increase.
+Foothills uses an ambient audio session, while First Snow also records through
+voice processing. Hardware route behavior and spectral perception are not
+measured here. The trim is an initial listening adjustment, not a verified
+hardware correction. Review the two scenes at a fixed iPhone volume.
+
+Calibration attenuates the original files, preserves dynamics, and applies at
+start/resume, both ends of crossfades, performance playback and existing-loop
+volume refresh. The player's master volume scales the result. Capture background
+volume is separate from checkpoint/effect volume. Music-off, pause cancellation,
+rescue listening suppression and Sound effects behavior are preserved.
+
+```sh
+# After intentionally changing any background PCM, remeasure (authoring only):
+python3 scripts/chapter5-feedback/balance-backgrounds.py --measure
+# CI/fresh checkout: Python stdlib only, no FFmpeg dependency:
+python3 scripts/chapter5-feedback/balance-backgrounds.py --check
+```
+
+The check rejects changed PCM, missing routes, stale Dart gains, non-finite
+measurements and gains above 1. FFmpeg is only needed to update the committed
+measurement profile; no new runtime/package dependency is introduced.

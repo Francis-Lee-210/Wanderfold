@@ -27,7 +27,7 @@
     "check": "npm run test:local-services && npm run check:art && npm run check:alpine && npm run check:round-door && npm run check:chapter-audio && npm run lint && npm run typecheck && npm run test && npm run build",
     "check:alpine": "npm run build --workspace @journalocracy/contracts && node scripts/alpine/build-art.mjs --check && node scripts/alpine/build-level.mjs --check && python3 scripts/alpine/build-audio.py --check",
     "check:round-door": "npm run build --workspace @journalocracy/contracts && node scripts/round-door/build-art.mjs --check && node scripts/round-door/build-level.mjs --check && python3 scripts/round-door/build-audio.py --check",
-    "check:chapter-audio": "python3 scripts/chapter5-feedback/build-audio.py --check && python3 scripts/scenic/build-audio.py --check && node art/glowworm-cavern/p2-audio/generate.mjs --check"
+    "check:chapter-audio": "python3 scripts/chapter5-feedback/build-audio.py --check && python3 scripts/scenic/build-audio.py --check && node art/glowworm-cavern/p2-audio/generate.mjs --check && python3 scripts/chapter5-feedback/balance-backgrounds.py --check"
   },
   "allowScripts": {
     "esbuild@0.28.2": true,

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import '../game_haptics.dart';
 import '../audio/chapter_soundscapes.dart';
+import '../audio/background_music.dart';
 
 import '../easter_eggs/cameo.dart';
 
@@ -264,6 +265,10 @@ class RoundDoorController extends ChangeNotifier {
       }
       capture.audible = preferences.music;
       capture.volume = .23 * preferences.volume / 100;
+      capture.backgroundVolume = backgroundMusicVolume(
+        chapterSoundscapes['5-4/${run.section.zone}']!,
+        preferences.volume,
+      );
       capture.feedbackEnabled = preferences.soundEffects;
       capture.motionSensitivity = preferences.motionSensitivity;
       await audio.configure(preferences);

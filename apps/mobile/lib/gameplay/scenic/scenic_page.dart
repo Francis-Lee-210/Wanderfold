@@ -322,11 +322,6 @@ class _ScenicPageState extends State<ScenicPage>
                           attempts: r.attempts,
                           paused: r.paused,
                           textColor: sceneTextColor(r.section.zone),
-                          // Waipoua has dark bark under the title but a bright
-                          // canopy opening behind the right-hand status label.
-                          attemptTextColor: r.section.zone == 'forest'
-                              ? PaperPalette.ink
-                              : null,
                           onExit: actionBusy ? null : () => _pause(_Menu.leave),
                           onRestart: actionBusy
                               ? null

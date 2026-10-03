@@ -2,6 +2,7 @@ import 'dart:async';
 
 import '../game_haptics.dart';
 import '../audio/chapter_soundscapes.dart';
+import '../audio/background_music.dart';
 
 import 'dart:ui' show Rect;
 
@@ -151,6 +152,10 @@ class AlpineController extends ChangeNotifier {
     if (closed || generation != _generation) return;
     capture.audible = preferences.music;
     capture.volume = .25 * preferences.volume / 100;
+    capture.backgroundVolume = backgroundMusicVolume(
+      chapterSoundscapes['5-2/${run.section.zone}']!,
+      preferences.volume,
+    );
     capture.feedbackEnabled = preferences.soundEffects;
     capture.motionSensitivity = preferences.motionSensitivity;
     await capture.start(

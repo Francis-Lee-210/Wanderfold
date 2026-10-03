@@ -2,6 +2,7 @@ import 'dart:async';
 
 import '../game_haptics.dart';
 import '../audio/chapter_soundscapes.dart';
+import '../audio/background_music.dart';
 
 import 'package:flutter/foundation.dart';
 
@@ -87,6 +88,10 @@ class GlowwormController extends ChangeNotifier {
     _notify();
     capture.audible = preferences.music;
     capture.volume = .25 * preferences.volume / 100;
+    capture.backgroundVolume = backgroundMusicVolume(
+      chapterSoundscapes['5-1/${run.section.zone}']!,
+      preferences.volume,
+    );
     capture.feedbackEnabled = preferences.soundEffects;
     capture.motionSensitivity = preferences.motionSensitivity;
     await capture.start(
