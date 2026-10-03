@@ -49,6 +49,8 @@ bash scripts/node-tool.sh npm run mail --workspace @journalocracy/api
 
 API: `http://127.0.0.1:3000`. Local inbox: `http://127.0.0.1:8025`. No SMTP or external email provider is contacted. Configuration loads the root ignored `.env.local`, without replacing already supplied environment variables. The database helper preserves existing values and appends the required separate random `PLAYTEST_PIN_HMAC_SECRET` only if absent. See [configuration example](../../.env.example). Restart the compiled API after rebuilding; startup verifies draft, playtest, publication and report tables and fails if migrations are missing.
 
+For isolated local checks, `LOCAL_MAIL_VIEWER_PORT` selects a separate inbox port (1024–65535); it defaults to 8025 and the listener, Host and Origin checks use the same loopback port.
+
 The compiled entry point is `npm run start --workspace @journalocracy/api` after a build. Generate Prisma source before compilation; it is intentionally ignored. Normal API prebuild/pretest/pretypecheck/predev scripts do this and build the shared contracts automatically. Do not run migrations implicitly when the HTTP listener starts.
 
 ## Flexible account identity
