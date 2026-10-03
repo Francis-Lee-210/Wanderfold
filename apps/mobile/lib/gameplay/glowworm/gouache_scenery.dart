@@ -115,31 +115,9 @@ class GouacheScenery {
     }
   }
 
-  /// The optional meeting reuses cavern silk, teal emissions and guiding motes.
+  /// The optional meeting keeps only wandering cavern motes above the desk.
   /// Seeded waypoints are interpolated, so repainting never rerolls a position.
   void meetingLights() {
-    for (var i = 0; i < 38; i++) {
-      final at = Offset(
-        view.left + 18 + noise(i * 71) * (view.width - 36),
-        22 + noise(i * 43) * 58,
-      );
-      final shimmer = .55 + .45 * math.sin(motion * (1.1 + noise(i)) + i);
-      if (i % 4 == 0) {
-        sprite(
-          'thread',
-          Rect.fromLTWH(at.dx - 2, at.dy, 4, 28 + noise(i * 13) * 36),
-          opacity: .32 + shimmer * .23,
-        );
-      }
-      halo(at, 7 + shimmer * 3, teal, .16 + shimmer * .18);
-      canvas.drawCircle(
-        at,
-        1 + shimmer * .6,
-        Paint()
-          ..color = const Color(0xffd4f3db)
-              .withValues(alpha: .4 + shimmer * .6),
-      );
-    }
     for (var i = 0; i < 9; i++) {
       final phase = motion / (4.5 + noise(i * 97) * 4) + noise(i * 31) * 10;
       final segment = phase.floor();

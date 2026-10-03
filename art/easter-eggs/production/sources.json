@@ -207,8 +207,8 @@
     ],
     "transparent_background": true,
     "prompts": {
-      "prompts/ursula-paw-v1.md": "5c53a82322c40542e1d54b980da58c04e28d6353aeaac7906faff19bba6ae15f",
-      "prompts/ursula-paw-v2.md": "b2f2ff24b5086786e1c765ed1faad90ac185f213e094b9ca339feb7e8be6ce7d"
+      "prompts/ursula-paw-v1.md": "a81d628386f96a65b618a5a2913f6eb70a2be5ddc4e122ba52b038ab01aaed38",
+      "prompts/ursula-paw-v2.md": "d423d4a4642fe6d97a482e77fc48aef56d7e6190a985bdd65a0f2d2ed47e179f"
     },
     "derivation": [
       {
@@ -254,8 +254,8 @@
     ],
     "transparent_background": true,
     "prompts": {
-      "prompts/pebble-flight-v1.md": "f53394943dca5d257fb12961656ab6dd597a3f7b508ebf3b489f07850f226509",
-      "prompts/pebble-flight-v2.md": "8a8712ade358f090d17df4455f5b90d65f8702b0c67e96678221ec17de064445"
+      "prompts/pebble-flight-v1.md": "76cf27b2b1cdc3fc65d61b4170511bbb1befc1ecacfec5c1d3924b396feac42b",
+      "prompts/pebble-flight-v2.md": "6f9575eb2f2f19ee8e67028b03116e7ec89943d80ce3787b89d6e86f3b56e738"
     },
     "derivation": [
       {
@@ -330,5 +330,92 @@
       }
     },
     "frameNote": "Landing wing is wholly included using a transparent divider at x=1184. Authored torso pivots and virtual extended-foot anchors avoid wing tips or tucked feet shifting the airborne body. All frames share the neutral 288-pixel body height; source pixels remain unchanged."
+  },
+  {
+    "id": "cameo-ursula-yarn",
+    "source": "art/easter-eggs/production/masters/ursula-yarn-v1.png",
+    "file": "ursula-yarn-v1.png",
+    "sha256": "00c9d2bdcfcb289f9224b9675b0047e10d3776b56d0dd6b0aa8c3dca69b3997b",
+    "generator": "Built-in image_gen",
+    "generatedOn": "2026-10-03",
+    "references": {
+      "art/easter-eggs/jvan809-ursula/concepts/character-concept-v1.png": "5e73ce9b1012266384c846c5443c7dda6d62c456ca091069d0fb98fedb6d2dd9",
+      "art/easter-eggs/production/masters/ursula-paw-v2.png": "d1a35a7251629aaf0e7bb29a12d11700560fd11b1b0462835e40ba858b41d684"
+    },
+    "grid": [
+      4,
+      2
+    ],
+    "frames": [
+      "cameo-ursula-yarn-0",
+      "cameo-ursula-yarn-1",
+      "cameo-ursula-yarn-2",
+      "cameo-ursula-yarn-3",
+      "cameo-ursula-yarn-4",
+      "cameo-ursula-yarn-5",
+      "cameo-ursula-yarn-6",
+      "cameo-ursula-yarn-7"
+    ],
+    "transparent_background": true,
+    "prompts": {
+      "prompts/ursula-yarn-v1.md": "563711e9806584c8cc5630b213b5ec66a74c921608a631bfe0dd3941550e0f21"
+    },
+    "cellBounds": {
+      "4": [
+        0,
+        512,
+        413,
+        1024
+      ],
+      "5": [
+        413,
+        512,
+        768,
+        1024
+      ]
+    },
+    "anchorOverrides": {
+      "0": {
+        "pivot": 183,
+        "feet": 420,
+        "height": 250
+      },
+      "1": {
+        "pivot": 181,
+        "feet": 420,
+        "height": 250
+      },
+      "2": {
+        "pivot": 179,
+        "feet": 420,
+        "height": 250
+      },
+      "3": {
+        "pivot": 177,
+        "feet": 420,
+        "height": 250
+      },
+      "4": {
+        "pivot": 182,
+        "feet": 353,
+        "height": 250
+      },
+      "5": {
+        "pivot": 153,
+        "feet": 353,
+        "height": 250
+      },
+      "6": {
+        "pivot": 181,
+        "feet": 353,
+        "height": 250
+      },
+      "7": {
+        "pivot": 181,
+        "feet": 353,
+        "height": 250
+      }
+    },
+    "frameNote": "The yarn ball in frame 4 extends beyond the nominal column. Adjacent rectangles divide at x=413 inside the transparent gutter. Cat-body pivots and a common 250-pixel body height keep the wool ball from shifting or scaling the cat. Original RGBA pixels are copied unchanged."
   }
 ]

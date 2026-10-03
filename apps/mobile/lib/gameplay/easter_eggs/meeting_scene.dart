@@ -6,6 +6,7 @@ import '../glowworm/gouache_scenery.dart';
 import 'cameo.dart';
 import 'cameo_painter.dart';
 import 'meeting_detour.dart';
+import 'meeting_motion.dart';
 
 /// A quiet, optional alcove made from the same cavern paint and cameo masters.
 void paintMeetingScene(
@@ -38,15 +39,13 @@ void paintMeetingScene(
   );
   final seconds = room.ticks / 120;
   GouacheScenery(
-      canvas,
-      art,
-      Rect.fromLTWH(0, 0, MeetingDetour.width, base),
-      time: seconds,
-      seed: 99,
-      reducedMotion: reducedMotion,
-    )
-    ..ceiling(roof: 0)
-    ..meetingLights();
+    canvas,
+    art,
+    Rect.fromLTWH(0, 0, MeetingDetour.width, base),
+    time: seconds,
+    seed: 99,
+    reducedMotion: reducedMotion,
+  ).meetingLights();
   for (var x = 0.0; x < MeetingDetour.width; x += 240) {
     art.draw(canvas, 'cave-fill', Rect.fromLTWH(x, base, 241, 128));
   }
@@ -103,8 +102,9 @@ void paintMeetingScene(
     Cameo.ursula,
     x: 578,
     feet: base - 46,
-    height: Cameo.ursula.height * 1.25,
-    action: CameoAction.rest,
+    height: Cameo.ursula.height * 1.25 * .70,
+    pose:
+        'cameo-ursula-yarn-${meetingYarnFrame(room.ticks, reducedMotion: reducedMotion)}',
     seconds: seconds,
     reducedMotion: reducedMotion,
   );

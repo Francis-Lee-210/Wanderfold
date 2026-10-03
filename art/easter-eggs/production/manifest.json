@@ -61,6 +61,12 @@
       "width": 1536,
       "height": 1024,
       "sha256": "1532adc1b062cfbd31d6652fdb155afcc676f099cb0a8d285814eada3a2a8cd7"
+    },
+    "cameo-ursula-yarn": {
+      "file": "ursula-yarn-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "00c9d2bdcfcb289f9224b9675b0047e10d3776b56d0dd6b0aa8c3dca69b3997b"
     }
   },
   "sprites": {
@@ -675,6 +681,78 @@
         352,
         512
       ]
+    },
+    "cameo-ursula-yarn-0": {
+      "asset": "cameo-ursula-yarn",
+      "rect": [
+        0,
+        0,
+        384,
+        512
+      ]
+    },
+    "cameo-ursula-yarn-1": {
+      "asset": "cameo-ursula-yarn",
+      "rect": [
+        384,
+        0,
+        384,
+        512
+      ]
+    },
+    "cameo-ursula-yarn-2": {
+      "asset": "cameo-ursula-yarn",
+      "rect": [
+        768,
+        0,
+        384,
+        512
+      ]
+    },
+    "cameo-ursula-yarn-3": {
+      "asset": "cameo-ursula-yarn",
+      "rect": [
+        1152,
+        0,
+        384,
+        512
+      ]
+    },
+    "cameo-ursula-yarn-4": {
+      "asset": "cameo-ursula-yarn",
+      "rect": [
+        0,
+        512,
+        413,
+        512
+      ]
+    },
+    "cameo-ursula-yarn-5": {
+      "asset": "cameo-ursula-yarn",
+      "rect": [
+        413,
+        512,
+        355,
+        512
+      ]
+    },
+    "cameo-ursula-yarn-6": {
+      "asset": "cameo-ursula-yarn",
+      "rect": [
+        768,
+        512,
+        384,
+        512
+      ]
+    },
+    "cameo-ursula-yarn-7": {
+      "asset": "cameo-ursula-yarn",
+      "rect": [
+        1152,
+        512,
+        384,
+        512
+      ]
     }
   },
   "anchors": {
@@ -1007,6 +1085,46 @@
       "feet": 403,
       "pivot": 166,
       "height": 288
+    },
+    "cameo-ursula-yarn-0": {
+      "feet": 420,
+      "pivot": 183,
+      "height": 250
+    },
+    "cameo-ursula-yarn-1": {
+      "feet": 420,
+      "pivot": 181,
+      "height": 250
+    },
+    "cameo-ursula-yarn-2": {
+      "feet": 420,
+      "pivot": 179,
+      "height": 250
+    },
+    "cameo-ursula-yarn-3": {
+      "feet": 420,
+      "pivot": 177,
+      "height": 250
+    },
+    "cameo-ursula-yarn-4": {
+      "feet": 353,
+      "pivot": 182,
+      "height": 250
+    },
+    "cameo-ursula-yarn-5": {
+      "feet": 353,
+      "pivot": 153,
+      "height": 250
+    },
+    "cameo-ursula-yarn-6": {
+      "feet": 353,
+      "pivot": 181,
+      "height": 250
+    },
+    "cameo-ursula-yarn-7": {
+      "feet": 353,
+      "pivot": 181,
+      "height": 250
     }
   }
 }

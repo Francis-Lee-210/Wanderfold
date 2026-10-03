@@ -23,6 +23,7 @@ const cameoMeetingAssets = {
   ...cameoCharacterAssets,
   'cameo-meeting-table',
   'cameo-planning-board',
+  'cameo-ursula-yarn',
 };
 const cameoBanquetAssets = {
   ...cameoCharacterAssets,
