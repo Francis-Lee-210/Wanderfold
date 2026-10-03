@@ -1,0 +1,18 @@
+node:internal/fs/promises:1345
+  return new FileHandle(await PromisePrototypeThen(
+                        ^
+
+Error: ENOENT: no such file or directory, open '/Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/web/src/desktop-playtest/DesktopPlaytest.tsx'
+    at async open (node:internal/fs/promises:1345:25)
+    at async readFile (node:internal/fs/promises:1996:14)
+    at async file:///private/tmp/deployment-api-mobile-integration/browser-run/observe-deployment.mjs:26:110
+    at async Promise.all (index 12)
+    at async sourceHashes (file:///private/tmp/deployment-api-mobile-integration/browser-run/observe-deployment.mjs:26:53)
+    at async file:///private/tmp/deployment-api-mobile-integration/browser-run/observe-deployment.mjs:28:16 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/web/src/desktop-playtest/DesktopPlaytest.tsx'
+}
+
+Node.js v24.20.0

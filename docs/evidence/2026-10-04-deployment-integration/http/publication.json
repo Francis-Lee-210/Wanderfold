@@ -1,0 +1,164 @@
+{
+  "status": "passed",
+  "transport": "actual loopback HTTP on isolated port 3011",
+  "database": "swaybound_test",
+  "accounts": 3,
+  "publishedVersions": 2,
+  "snapshotHash": "552993f42d1f8c4a9c5375687911956dc178a2883eaab41f1786a407b2859645",
+  "oldVersionUnchanged": true,
+  "hiddenAndBlockedIndependent": true,
+  "reportResolution": "action_taken",
+  "scope": "HTTP protocol and persistence only; no browser or mobile gameplay claim",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/auth/sign-up/email",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/sign-in/email",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/sign-up/email",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/sign-in/email",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/sign-up/email",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/sign-in/email",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/author-profile",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/drafts",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/drafts/:id/submissions",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/community/publications/:id",
+      "status": 404
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/moderation/submissions/:id/decision",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/submissions/:id",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/moderation/submissions/:id/decision",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/community/publications/:id/versions/1",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/drafts/:id",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/drafts/:id/submissions",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/moderation/submissions/:id/decision",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/community/publications/:id",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/community/publications/:id/versions/1",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/community/publications/:id/versions/1/reports",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/community/publications/:id/versions/1/reports",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/author/publications/:id/visibility",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/moderation/publications/:id/visibility",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/author/publications/:id/visibility",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/moderation/reports/:id/resolution",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/moderation/publications/:id/visibility",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/community/publications/:id",
+      "status": 404
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/author/publications/:id/visibility",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/community/publications/:id",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/community/my-reports",
+      "status": 200
+    }
+  ]
+}

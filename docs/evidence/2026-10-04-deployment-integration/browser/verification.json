@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "browserEngines": 2,
+  "formalScreenshotsVisuallyInspected": 6,
+  "extraFinalStateScreenshots": 2,
+  "sourceFingerprintsVerified": 26,
+  "runtimeSha256": "019e217dc9b2f5eb8e4863b163ba9cab213d216f4e6fe32379770f2341befdb1",
+  "productionSourceChanged": false,
+  "repositoryHarnessChanged": false,
+  "privateEnvironmentValueMatches": 0,
+  "artifactPartsScanned": 119,
+  "boundary": "Actual compiled production Web served by Fastify, real dedicated loopback test database, synthetic accounts and captured mail. External requests blocked. No HTTPS deployment, real email, physical phone or Docker acceptance.",
+  "publicTraceFiles": 0,
+  "privateTracesRetained": 2,
+  "privateTraceArchive": "/private/tmp/integration-worktree-recovery/deployment-browser-private-auth-traces.zip",
+  "privateTraceArchiveSha256": "52a7b9c06b5f78aaa2f23d4c74846c6688357503f7999b31a6ce9f4852205e51",
+  "networkResponseStatusCounts": {
+    "chromium": {
+      "200": 21,
+      "401": 1,
+      "201": 1
+    },
+    "webkit": {
+      "200": 21,
+      "401": 1,
+      "201": 1
+    }
+  }
+}

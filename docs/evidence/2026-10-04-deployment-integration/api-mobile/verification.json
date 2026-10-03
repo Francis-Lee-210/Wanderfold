@@ -1,0 +1,89 @@
+{
+  "status": "focused-checks-passed",
+  "baselineCommit": "04b7b24f0c75bc9780395a692212cd747d24e912",
+  "changedFilesSha256": {
+    "apps/api/src/config.ts": "df20e49a1e94009b3ca830d6aef70acef6fe62ebcaa7cbf076e2c487a6572a57",
+    "apps/api/test/config.test.ts": "b6006cb4c8a5d1e40c31047d5d769f9f71b24ba00ab5e8b17febcd63305c591e",
+    "apps/api/test/web.test.ts": "19db0998fefc40d413dacc1eb33416a7a02c92e7d016713d41a6d5f099c89b12",
+    "apps/mobile/test/workshop_endpoint_test.dart": "a530f25e4a7f4688d949dbba458282e93ad902ce9ff615ce9c05528a05b3949c"
+  },
+  "confirmedFindings": [
+    {
+      "problem": "Duplicate sslmode values made readConfig validate the first value while the installed PostgreSQL driver used the last, permitting TLS disable/no-verify.",
+      "fix": "Require exactly one explicit allowed production sslmode.",
+      "evidence": [
+        "tls-before.json",
+        "tls-after.json",
+        "api-unit.txt"
+      ]
+    },
+    {
+      "problem": "API accepted a .localhost public origin rejected by the hosted Mobile endpoint.",
+      "fix": "Reject .localhost production auth origins.",
+      "evidence": [
+        "tls-before.json",
+        "tls-after.json",
+        "api-unit.txt"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "command": "SWAYBOUND_NODE_BIN='/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/node-v24.20.0-darwin-arm64/bin' bash scripts/node-tool.sh npm exec --workspace @journalocracy/api -- vitest run test/config.test.ts test/resend.test.ts test/web.test.ts",
+      "testFiles": 3,
+      "passed": 8,
+      "exitCode": 0,
+      "log": "api-unit.txt"
+    },
+    {
+      "command": "SWAYBOUND_FLUTTER_SDK='/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/flutter' XDG_CONFIG_HOME='/private/tmp/integration-flutter-config' bash scripts/flutter-tool.sh test --no-pub test/workshop_endpoint_test.dart test/playtests/transport_test.dart test/public_play/transport_test.dart test/playtests/protocol_test.dart test/public_play/protocol_test.dart test/playtests/theme_runtime_test.dart test/playtests/moving_runtime_test.dart test/playtests/wind_runtime_test.dart test/playtests/rotating_bridge_protocol_test.dart",
+      "testFiles": 9,
+      "passed": 27,
+      "exitCode": 0,
+      "log": "mobile-focused.txt"
+    },
+    {
+      "command": "SWAYBOUND_FLUTTER_SDK='/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/flutter' XDG_CONFIG_HOME='/private/tmp/integration-flutter-config' bash scripts/flutter-tool.sh test --no-pub --dart-define=SWAYBOUND_API_ORIGIN=https://workshop.example.test test/workshop_endpoint_test.dart",
+      "testFiles": 1,
+      "passed": 4,
+      "exitCode": 0,
+      "log": "mobile-hosted-build.txt"
+    },
+    {
+      "command": "SWAYBOUND_NODE_BIN='/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/node-v24.20.0-darwin-arm64/bin' bash scripts/node-tool.sh node --import tsx /private/tmp/deployment-api-mobile-integration/tls-config-reproducer.mjs",
+      "network": "none",
+      "result": "valid single TLS mode accepted; repeated modes and .localhost rejected",
+      "log": "tls-after.json"
+    }
+  ],
+  "preservedBoundaries": {
+    "coreBaseline": "e3f6682",
+    "closedCapabilityFiles": {
+      "apps/mobile/lib/playtests/protocol.dart": {
+        "sha256": "b68be8740c01e561ea9dd66db66050c013b61cf1006d71bc42bc441e33cc8706",
+        "equalCore": true
+      },
+      "packages/contracts/src/runtime-support.ts": {
+        "sha256": "9cd55fc737508cdc623619e5f53e4c143b14ddfadead03f7ade3b92492cdc5ab",
+        "equalCore": true
+      },
+      "packages/contracts/src/alpine-background.ts": {
+        "sha256": "6c53c7f4f7c79677491c4ef1eb71358babbedd95969770a79050bf9026cf046d",
+        "equalCore": true
+      },
+      "apps/mobile/lib/levels/alpine_background.dart": {
+        "sha256": "b79ad4c1a2c6dc4ec7f1686e87d2eea3a676df55b36f4a8970ee64ae4acf9c8b",
+        "equalCore": true
+      }
+    },
+    "publicProtocolFixedParsingEqualCore": true
+  },
+  "notRunHere": [
+    "Full suites and deployment-mail PostgreSQL integration are assigned to Root after its client generation/migration.",
+    "No Docker build, live provider email, external host connection, physical phone or deployment acceptance."
+  ],
+  "productionDartChanged": false,
+  "modifiedProductionSource": [
+    "apps/api/src/config.ts"
+  ]
+}

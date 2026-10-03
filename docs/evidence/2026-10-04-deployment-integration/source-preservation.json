@@ -1,0 +1,25 @@
+{
+  "sourceWorktreesPreserved": [
+    {
+      "source": "primary",
+      "statusByteIdentical": true,
+      "trackedDiffByteIdentical": true,
+      "statusSha256": "4eaf813c9333919aa47b1dc05d3a6194f13c552150ecb4499fdbbc1d31a94ff9",
+      "diffSha256": "82811abf78bd863f50af5a7156b56058a38dd774d4fec56771e231e8736e47bf"
+    },
+    {
+      "source": "paper",
+      "statusByteIdentical": true,
+      "trackedDiffByteIdentical": true,
+      "statusSha256": "93a689159f47110c376bf92d1ee377f26e3313694092927242ef4b4c87e0786c",
+      "diffSha256": "eae370007bfdf040b2b947296834528b78bb26f279d688549096bfd1d5a72b7e"
+    },
+    {
+      "source": "ui",
+      "statusByteIdentical": true,
+      "trackedDiffByteIdentical": true,
+      "statusSha256": "a0f70f5e13033e5f669b058ae3c632b692f7a1c71c87184594ef30662dd66193",
+      "diffSha256": "3d9806d43073c72ea632b01eb2cd971e9cefd2de7f4c5ada7a0fc281eb60518a"
+    }
+  ]
+}

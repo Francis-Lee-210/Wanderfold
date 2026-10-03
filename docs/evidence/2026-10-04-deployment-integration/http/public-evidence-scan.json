@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "scannedFiles": [
+    "docs/evidence/2026-10-04-deployment-integration/http/README.md",
+    "docs/evidence/2026-10-04-deployment-integration/http/author-playtest.json",
+    "docs/evidence/2026-10-04-deployment-integration/http/commands-and-results.json",
+    "docs/evidence/2026-10-04-deployment-integration/http/preservation-and-summary.json",
+    "docs/evidence/2026-10-04-deployment-integration/http/public-evidence-scan.json",
+    "docs/evidence/2026-10-04-deployment-integration/http/public-play.json",
+    "docs/evidence/2026-10-04-deployment-integration/http/publication.json",
+    "docs/evidence/2026-10-04-deployment-integration/http/source-fingerprints.json",
+    "docs/evidence/2026-10-04-deployment-integration/theme-http-results.json"
+  ],
+  "privateEnvironmentValuesPresent": false,
+  "bearerCredentialsPresent": false,
+  "sessionCookiesPresent": false,
+  "credentialFieldsPresent": false,
+  "rawLogsPublished": false
+}
