@@ -33,7 +33,7 @@ async function check(name, browserType, origin) {
     })
 
     await page.goto(`${origin}/`)
-    await page.getByRole('heading', { name: 'Welcome back.' }).waitFor()
+    await page.getByRole('heading', { name: 'Sign in', exact: true }).waitFor()
     assert.equal(await page.getByRole('link', { name: /Browse published stages/ }).count(), 0)
     await page.goto(`${origin}/community`)
     await page.getByRole('heading', { name: 'No stages here yet.' }).waitFor()
@@ -52,7 +52,7 @@ async function check(name, browserType, origin) {
     await page.screenshot({ path: join(evidence, `${name.toLowerCase()}-admin.png`), fullPage: true })
 
     await page.goto(`${origin}/community/moderation`)
-    await page.getByRole('heading', { name: 'Keep the stage welcoming.' }).waitFor()
+    await page.getByRole('heading', { name: 'Review table', exact: true }).waitFor()
     await page.getByText('No pending submissions in this queue.').waitFor()
     role = 'author'; rejected = true
     await page.waitForFunction(() => {
@@ -60,8 +60,8 @@ async function check(name, browserType, origin) {
       return button !== undefined && !button.disabled
     })
     await page.getByRole('button', { name: 'Refresh queue' }).click()
-    await page.getByText('Author · your work and reports').waitFor()
-    await page.getByText('This area is for configured moderators.').waitFor()
+    await page.getByRole('banner').getByText('Author', { exact: true }).waitFor()
+    await page.getByText(/This area is for configured moderators/).waitFor()
     assert.equal(await page.getByRole('link', { name: 'Review table' }).count(), 0)
 
     role = null

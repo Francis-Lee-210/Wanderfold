@@ -55,7 +55,7 @@ async function openSettings(page) {
 }
 async function signOut(page) {
   await page.getByRole('button', { name: 'Sign out', exact: true }).click()
-  await page.getByRole('heading', { name: 'Welcome back.', exact: true }).waitFor()
+  await page.getByRole('heading', { name: 'Sign in', exact: true }).waitFor()
 }
 async function latestMail(email, subject) {
   await services.mail.flush()
@@ -66,7 +66,7 @@ async function latestMail(email, subject) {
 async function registration(page, method, name, username, email, password) {
   await resetCounters()
   await page.goto(config.webOrigin)
-  await page.getByRole('heading', { name: 'Welcome back.', exact: true }).waitFor()
+  await page.getByRole('heading', { name: 'Sign in', exact: true }).waitFor()
   assert.equal(await page.getByRole('link', { name: /Browse published stages/ }).count(), 0)
   assert.equal(await page.getByRole('heading', { name: 'Keep your previous browser draft.' }).count(), 0)
   await page.getByRole('button', { name: 'Create an account', exact: true }).click()
@@ -102,7 +102,7 @@ async function journey(name, browserType) {
   const recovered = 'Fictional-Recovered-734!'
   try {
     await page.goto(config.webOrigin)
-    await page.getByRole('heading', { name: 'Welcome back.', exact: true }).waitFor()
+    await page.getByRole('heading', { name: 'Sign in', exact: true }).waitFor()
     await page.screenshot({ path: join(evidence, `${name}-simplified-login.png`), fullPage: true })
     const mailBefore = (await services.mail.list()).length
     const ownerId = await registration(page, 'username', `${name} username author`, username, null, original)
@@ -140,7 +140,7 @@ async function journey(name, browserType) {
     assert.equal(pending.pendingEmail, email)
     const confirmation = await latestMail(email, 'Confirm your Swaybound email change')
     await page.goto(confirmation.url)
-    await page.getByRole('heading', { name: 'Welcome back.', exact: true }).waitFor()
+    await page.getByRole('heading', { name: 'Sign in', exact: true }).waitFor()
     await signIn(page, `${username}-new`, original)
     const linked = await me(context)
     assert.equal(linked.id, ownerId)
@@ -170,11 +170,11 @@ async function journey(name, browserType) {
     await page.getByRole('status').filter({ hasText: 'Request accepted.' }).waitFor()
     const recovery = await latestMail(email, 'Reset your Swaybound password')
     await page.goto(recovery.url)
-    await page.getByRole('heading', { name: 'A fresh beginning.', exact: true }).waitFor()
+    await page.getByRole('heading', { name: 'Set a new password', exact: true }).waitFor()
     await page.locator('input[name="password"]').fill(recovered)
     await page.locator('input[name="confirmPassword"]').fill(recovered)
     await page.getByRole('button', { name: /^Update password/ }).click()
-    await page.getByRole('heading', { name: 'Welcome back.', exact: true }).waitFor()
+    await page.getByRole('heading', { name: 'Sign in', exact: true }).waitFor()
     await signIn(page, email, recovered)
     await openSettings(page)
     assert.equal((await me(context)).id, ownerId)
