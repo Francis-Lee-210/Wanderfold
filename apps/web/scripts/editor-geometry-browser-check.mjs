@@ -6,7 +6,7 @@ function geometryMap(contracts, kind = 'railPlatform') {
   const document = blankMap(contracts, 64, 48, `Geometry · ${kind}`), definition = contracts.COMPONENTS[kind]
   const source = definition.sources[0], binding = source ? 'geometry-input' : null
   if (source) document.channels = [{ id: binding, source, fallback: contracts.CHANNELS[source].fallback }]
-  document.entities = [component(contracts, kind, 'geometry', 8, 12, { binding, height: kind === 'flameVent' ? 1 : Math.min(definition.height[2], 32), activation: source && !contracts.isMovingMarkedShore({ kind, definitionVersion: definition.version }) ? { x: 2, y: 2, width: 3, height: 2 } : null,
+  document.entities = [component(contracts, kind, 'geometry', 8, 12, { binding, height: kind === 'flameVent' ? 1 : Math.min(definition.height[2], 32), activation: source && !contracts.isMovingMarkedShore({ kind, definitionVersion: definition.version }) && !contracts.isWindFieldControl({ kind, definitionVersion: definition.version }) ? { x: 2, y: 2, width: 3, height: 2 } : null,
     track: definition.track === 'none' ? [] : definition.track === 'horizontal' ? [{ x: 8, y: 12 }, { x: 20, y: 12 }, { x: 28, y: 12 }] : [{ x: 8, y: 12 }, { x: 8, y: 20 }, { x: 8, y: 28 }] })]
   return contracts.parseLevelV2(document)
 }

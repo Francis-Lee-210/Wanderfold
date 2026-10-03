@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { mkdir, mkdtemp, readdir, readFile, rm, unlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -7,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 import { chromium, webkit } from 'playwright'
 import { createServer } from 'vite'
 import { installAccountBrowserFixture } from './account-browser-fixture.mjs'
-import { parseLevelV2 } from '../../../packages/contracts/dist/index.js'
+import { canonicalJson, parseLevelV2 } from '../../../packages/contracts/dist/index.js'
 
 const root = fileURLToPath(new URL('../../..', import.meta.url))
 const webRoot = fileURLToPath(new URL('..', import.meta.url))
@@ -15,6 +16,30 @@ const evidence = process.env.THEME_AUTHORING_EVIDENCE_DIRECTORY ?? join(root, 'd
 const resultsPath = join(evidence, 'browser-results.json')
 const apiOrigin = 'http://127.0.0.1:39997'
 const templatePath = join(root, 'docs/evidence/2026-09-08-editor/authored-map.v2.json')
+const mutableMovingKinds = ['railPlatform', 'pressureLift', 'ferryPlatform', 'tiltElevator']
+const sourcePaths = [
+  'apps/web/scripts/theme-authoring-browser-check.mjs',
+  'apps/web/scripts/account-browser-fixture.mjs',
+  'apps/web/src/editor/Workshop.tsx',
+  'apps/web/src/editor/authoring-policy.ts',
+  'apps/web/src/editor/core/editor-model.ts',
+  'apps/web/src/editor/view/browser-draft.ts',
+  'apps/web/src/editor/view/ThemeChangeDialog.tsx',
+  'apps/web/src/editor/view/ThemeFields.tsx',
+  'apps/web/src/editor/view/MapCanvas.tsx',
+  'apps/web/src/editor/view/paper-renderer.ts',
+  'apps/web/src/art/alpine-modules.ts',
+  'apps/web/src/art/cave-scene.ts',
+  'packages/contracts/src/level-v2.ts',
+  'packages/contracts/src/catalogue.ts',
+  'packages/contracts/src/themes.ts',
+  'packages/contracts/src/alpine-background.ts',
+  'packages/contracts/dist/level-v2.js',
+  'packages/contracts/dist/catalogue.js',
+  'packages/contracts/dist/themes.js',
+  'packages/contracts/dist/alpine-background.js',
+  'docs/evidence/2026-09-08-editor/authored-map.v2.json',
+]
 const expectedScenes = {
   'glowworm-gouache-v1': ['glowworm-outdoor', 'glowworm-cave'],
   'alpine-gouache-v1': ['alpine-rain', 'alpine-snow', 'alpine-storm', 'alpine-cliff'],
@@ -47,7 +72,8 @@ const report = {
     externalTraffic: 'Only the ephemeral loopback Vite origin and intercepted fixture API origin are allowed. Other network requests are recorded and blocked.',
     nativeAcceptance: 'This records Chromium/WebKit browser evidence only; it does not claim compiled native Mobile, QR/PIN service acceptance, physical-device behavior, or deployment.',
     alpineArtwork: 'Module draws are observed from real 2050-pixel source images loaded by the editor; canvas calls are observed without changing arguments, results, or application state.',
-    oldImport: 'Legacy Alpine adoption uses a valid V2 file derived from the checked-in authored-map fixture, imported through the editor file input.'
+    oldImport: 'Two synthetic valid V2 compatibility files are derived from the unchanged checked-in authored-map fixture and imported through the actual file input. Each covers all four v1 moving kinds, legacy v1 wind, a signal link, and nonempty decoration layers. Their exact source and DOM-exported history states are archived.',
+    mutableImport: 'Import first preserves the original V2 document, then applies one undoable Working Draft edit: only railPlatform, pressureLift, ferryPlatform, and tiltElevator v1 become v2 with activation:null. Undo must restore the exact raw import; Redo must restore the exact editable copy. This browser fixture makes no assertion about real API Saved Versions or snapshot persistence.'
   },
   requestedBrowsers: ['chromium', 'webkit'],
   expectedScenes,
@@ -64,6 +90,20 @@ async function saveReport() {
   await writeFile(resultsPath, JSON.stringify(report, null, 2) + '\n')
 }
 
+function sha256(value) { return createHash('sha256').update(value).digest('hex') }
+function documentHash(value) { return sha256(canonicalJson(value)) }
+async function sourceHashes() {
+  return Object.fromEntries(await Promise.all(sourcePaths.map(async path => [path, sha256(await readFile(join(root, path)))])))
+}
+
+async function archiveDocument(browserName, scenario, state, document) {
+  const path = join(evidence, 'compatibility', browserName, scenario, state + '.v2.json')
+  await mkdir(join(evidence, 'compatibility', browserName, scenario), { recursive: true })
+  const text = JSON.stringify(document, null, 2) + '\n'
+  await writeFile(path, text)
+  return { path: path.substring(root.length).replace(/^\/+/, ''), sha256: sha256(text), canonicalSha256: documentHash(document) }
+}
+
 async function removePriorBrowserOutputs() {
   await mkdir(evidence, { recursive: true })
   for (const name of await readdir(evidence)) {
@@ -76,9 +116,11 @@ async function frames(page, count = 2) {
 }
 
 async function exportDocument(page) {
+  const button = page.getByRole('button', { name: /^Export JSON/ })
+  if (!await button.isVisible()) await page.getByText('File', { selector: 'summary', exact: true }).click()
   const [download] = await Promise.all([
     page.waitForEvent('download'),
-    page.getByRole('button', { name: /^Export JSON/ }).click(),
+    button.click(),
   ])
   return JSON.parse(await readFile(await download.path(), 'utf8'))
 }
@@ -429,26 +471,97 @@ async function pageFailureScreenshot(page, filename, result) {
   try { result.failureObservation = await page.evaluate(() => ({ camera: window.__themeEditorObservation?.camera, canvasCaption: document.querySelector('.canvas-caption')?.textContent, alerts: [...document.querySelectorAll('[role="alert"]')].map(node => node.textContent.trim()) })) } catch {}
 }
 
-async function runPaperConversion(browserName, browser) {
+function compatibilityFixture(source) {
+  const value = structuredClone(source)
+  value.title = 'Legacy mechanisms · theme compatibility'
+  const rail = value.entities.find(entity => entity.kind === 'railPlatform')
+  assert.equal(rail?.definitionVersion, 1, 'The unchanged historical fixture contains a legacy rail.')
+  const tiltX = value.channels.find(channel => channel.source === 'tiltX').id
+  value.channels.push(
+    { id: 'compat-tilt-y', source: 'tiltY', fallback: 'slider' },
+    { id: 'compat-pressure', source: 'pressure', fallback: 'slider' },
+    { id: 'compat-stability', source: 'stability', fallback: 'hold' },
+  )
+  const entity = (kind, x, y, width, height, parameters, binding, activation, track = []) => ({
+    id: 'compat-' + kind, kind, definitionVersion: 1, x, y, width, height,
+    rotation: 0, parameters, binding, activation, track,
+  })
+  value.entities.push(
+    entity('ferryPlatform', 4, 12, 3, 1, { speed: 112 }, tiltX, { x: 4, y: 11, width: 3, height: 1 }, [{ x: 4, y: 12 }, { x: 9, y: 12 }]),
+    entity('pressureLift', 11, 14, 2, 1, { ballast: 125, speed: 80 }, 'compat-pressure', { x: 11, y: 15, width: 2, height: 2 }, [{ x: 11, y: 14 }, { x: 11, y: 9 }]),
+    entity('tiltElevator', 27, 14, 3, 1, { speed: 96 }, 'compat-tilt-y', { x: 27, y: 13, width: 3, height: 1 }, [{ x: 27, y: 14 }, { x: 27, y: 8 }]),
+    entity('windField', 2, 4, 4, 3, { force: 625, axis: 'horizontal' }, 'compat-tilt-y', { x: 2, y: 14, width: 3, height: 2 }),
+    entity('stabilityBridge', 8, 4, 4, 1, { threshold: 700, chargeMs: 1600, graceMs: 250, holdMs: 7000 }, 'compat-stability', { x: 8, y: 14, width: 3, height: 2 }),
+  )
+  value.links.push({ id: 'compat-enable-rail', from: 'compat-stabilityBridge', output: 'active', to: rail.id, input: 'enabled' })
+  value.decorations.back[1 * value.dimensions.width + 1] = 'star'
+  value.decorations.front[2 * value.dimensions.width + 30] = 'gear'
+  return parseLevelV2(value)
+}
+
+// This is the test's explicit compatibility contract, not the production upgrader.
+function expectedEditableCopy(source) {
+  const expected = structuredClone(source)
+  for (const entity of expected.entities) {
+    if (entity.definitionVersion === 1 && mutableMovingKinds.includes(entity.kind)) {
+      entity.definitionVersion = 2
+      entity.activation = null
+    }
+  }
+  return expected
+}
+
+async function importAndVerifyHistory(page, browserName, result, path, source) {
+  const expected = expectedEditableCopy(source)
+  assert.deepEqual(source.entities.filter(entity => mutableMovingKinds.includes(entity.kind)).map(entity => entity.kind).sort(), [...mutableMovingKinds].sort(), 'The fixture exercises each of the four moving kinds exactly once.')
+  assert.equal(source.entities.find(entity => entity.kind === 'windField').definitionVersion, 1, 'Legacy wind proves unrelated v1 components remain v1.')
+  assert.ok(source.links.length > 0, 'The fixture includes an actual signal link.')
+  await page.getByLabel('Import level JSON', { exact: true }).setInputFiles(path)
+  await page.getByText(/Imported as an editable V2 document/).waitFor()
+  const editable = await exportDocument(page)
+  result.exports = { editableCopy: await archiveDocument(browserName, result.scenario, 'editable-copy', editable) }
+  assert.deepEqual(editable, expected, 'Actual DOM export changes only the four moving kinds from v1 to v2 with activation:null; every other field is preserved.')
+  await page.locator('.history-tools').getByRole('button', { name: /Undo/ }).click()
+  const undone = await exportDocument(page)
+  result.exports.importUndo = await archiveDocument(browserName, result.scenario, 'import-upgrade-undo', undone)
+  assert.deepEqual(undone, source, 'One Undo must restore the exact raw imported V2, including legacy versions, activation regions, geometry, parameters, terrain, decoration, channels and links.')
+  await page.locator('.history-tools').getByRole('button', { name: /Redo/ }).click()
+  const redone = await exportDocument(page)
+  result.exports.importRedo = await archiveDocument(browserName, result.scenario, 'import-upgrade-redo', redone)
+  assert.deepEqual(redone, expected, 'One Redo restores the exact editable copy.')
+  assert.deepEqual(JSON.parse(await readFile(path, 'utf8')), source, 'UI import and history edits never rewrite the source file.')
+  result.importHistory = {
+    sourceCanonicalSha256: documentHash(source),
+    editableCanonicalSha256: documentHash(editable),
+    undoCanonicalSha256: documentHash(undone),
+    redoCanonicalSha256: documentHash(redone),
+    upgradedKinds: [...mutableMovingKinds],
+    untouchedLegacyKinds: ['windField', 'stabilityBridge'],
+    preservedLinkCount: source.links.length,
+  }
+  result.checks.push('Actual import changes only four moving kinds to v2/activation:null; one Undo recovers the exact raw V2 and one Redo recovers the exact editable copy. Legacy wind, geometry, parameters, layers, channels and nonempty links are preserved.')
+  return editable
+}
+
+async function runPaperConversion(browserName, browser, importPath, imported) {
   const result = { browser: browserName, scenario: 'paper-conversion-cancel-apply-undo', status: 'running', checks: [] }
   let session
   try {
     session = await openLibrary(browser)
     const { page } = session
     await createStage(page, { id: '', pack: 'paper-theatre-v1' }, 'Theme conversion base')
-    const imported = parseLevelV2(JSON.parse(await readFile(templatePath, 'utf8')))
-    await page.getByLabel('Import level JSON', { exact: true }).setInputFiles(templatePath)
-    await page.getByText(/Imported as an editable V2 document/).waitFor()
-    assert.deepEqual(await exportDocument(page), imported, 'Actual import control preserves the source V2 data.')
+    const editable = await importAndVerifyHistory(page, browserName, result, importPath, imported)
     await page.getByLabel('Theme', { exact: true }).selectOption('alpine-gouache-v1')
     const firstDialog = page.getByRole('dialog', { name: 'Change theme?', exact: true })
     await firstDialog.waitFor()
-    assert.match(await firstDialog.innerText(), /1 existing components outside the new palette will be retained/)
+    assert.match(await firstDialog.innerText(), /6 existing components outside the new palette will be retained/)
     result.screenshots = [await screenshot(page, browserName + '-theme-conversion-preview.png')]
     await firstDialog.getByRole('button', { name: 'Keep map', exact: true }).click()
     await firstDialog.waitFor({ state: 'detached' })
-    assert.deepEqual(await exportDocument(page), imported, 'Cancel leaves exact imported content and theme metadata unchanged.')
-    result.checks.push('Theme conversion cancel preserves the exact imported V2 export.')
+    const cancelled = await exportDocument(page)
+    result.exports.themeCancel = await archiveDocument(browserName, result.scenario, 'theme-cancel', cancelled)
+    assert.deepEqual(cancelled, editable, 'Cancel leaves the exact editable copy and theme metadata unchanged.')
+    result.checks.push('Theme conversion cancel preserves the exact current editable copy.')
 
     await page.getByLabel('Theme', { exact: true }).selectOption('alpine-gouache-v1')
     const secondDialog = page.getByRole('dialog', { name: 'Change theme?', exact: true })
@@ -456,16 +569,13 @@ async function runPaperConversion(browserName, browser) {
     await secondDialog.getByRole('button', { name: 'Apply theme change', exact: true }).click()
     await secondDialog.waitFor({ state: 'detached' })
     const converted = await exportDocument(page)
-    assert.equal(converted.assetPackId, 'alpine-gouache-v1')
-    assert.equal(converted.themeId, 'alpine-rain')
-    assert.equal(converted.alpineBackground, 'mountain-modules-v1')
-    assert.deepEqual(converted.dimensions, imported.dimensions)
-    assert.deepEqual(converted.entities, imported.entities, 'The imported Rail platform remains in the converted map.')
-    assert.deepEqual(converted.terrain, imported.terrain)
-    assert.deepEqual(converted.decorations, imported.decorations)
+    result.exports.themeApply = await archiveDocument(browserName, result.scenario, 'theme-apply', converted)
+    assert.deepEqual(converted, { ...editable, assetPackId: 'alpine-gouache-v1', themeId: 'alpine-rain', alpineBackground: 'mountain-modules-v1' }, 'Theme apply changes only scene metadata; all entities, parameters, geometry, terrain, decorations, channels and links survive.')
     await page.locator('.history-tools').getByRole('button', { name: /Undo/ }).click()
-    assert.deepEqual(await exportDocument(page), imported, 'One Undo restores the exact prior imported document.')
-    result.checks.push('Apply is one undoable edit and preserves imported entities, terrain, and decoration data.')
+    const themeUndone = await exportDocument(page)
+    result.exports.themeUndo = await archiveDocument(browserName, result.scenario, 'theme-undo', themeUndone)
+    assert.deepEqual(themeUndone, editable, 'One Undo restores the exact editable copy immediately before theme conversion.')
+    result.checks.push('Apply changes only theme metadata in one undoable edit; one Undo restores the exact current editable copy.')
     assert.deepEqual(session.blockedRequests, [])
     assert.deepEqual(session.pageErrors, [])
     result.status = 'passed'
@@ -508,10 +618,7 @@ async function runLegacyAdoption(browserName, browser, legacyPath, legacyDocumen
     session = await openLibrary(browser)
     const { page } = session
     await createStage(page, { id: '', pack: 'paper-theatre-v1' }, 'Legacy Alpine import host')
-    await page.getByLabel('Import level JSON', { exact: true }).setInputFiles(legacyPath)
-    await page.getByText(/Imported as an editable V2 document/).waitFor()
-    const before = await exportDocument(page)
-    assert.deepEqual(before, legacyDocument)
+    const before = await importAndVerifyHistory(page, browserName, result, legacyPath, legacyDocument)
     assert.equal(before.dimensions.width, 64)
     assert.equal(before.dimensions.height, 18)
     assert.equal(before.alpineBackground, undefined, 'The old document does not adopt background metadata on import.')
@@ -521,9 +628,17 @@ async function runLegacyAdoption(browserName, browser, legacyPath, legacyDocumen
     await dialog.waitFor()
     assert.match(await dialog.innerText(), /32 columns, 12–512 rows/)
     result.screenshots = [await screenshot(page, browserName + '-legacy-alpine-adoption-preview.png')]
+    await dialog.getByRole('button', { name: 'Keep map', exact: true }).click()
+    await dialog.waitFor({ state: 'detached' })
+    const cancelled = await exportDocument(page)
+    result.exports.adoptionCancel = await archiveDocument(browserName, result.scenario, 'adoption-cancel', cancelled)
+    assert.deepEqual(cancelled, before, 'Cancelling adoption keeps the exact 64×18 editable copy without background metadata.')
+    await page.getByRole('button', { name: 'Adopt extending mountain background', exact: true }).click()
+    await dialog.waitFor()
     await dialog.getByRole('button', { name: 'Apply theme change', exact: true }).click()
     await dialog.waitFor({ state: 'detached' })
     const adopted = await exportDocument(page)
+    result.exports.adoptionApply = await archiveDocument(browserName, result.scenario, 'adoption-apply', adopted)
     assert.equal(adopted.themeId, 'alpine-storm')
     assert.equal(adopted.alpineBackground, 'mountain-modules-v1')
     assert.deepEqual(adopted.dimensions, { width: 32, height: 18, tileSize: 32 })
@@ -532,10 +647,13 @@ async function runLegacyAdoption(browserName, browser, legacyPath, legacyDocumen
       assert.deepEqual(adopted.terrain.slice(y * adopted.dimensions.width, (y + 1) * adopted.dimensions.width), before.terrain.slice(y * before.dimensions.width, y * before.dimensions.width + adopted.dimensions.width))
       for (const layer of ['back', 'front']) assert.deepEqual(adopted.decorations[layer].slice(y * adopted.dimensions.width, (y + 1) * adopted.dimensions.width), before.decorations[layer].slice(y * before.dimensions.width, y * before.dimensions.width + adopted.dimensions.width))
     }
+    assert.deepEqual({ ...adopted, dimensions: before.dimensions, terrain: before.terrain, decorations: before.decorations, alpineBackground: undefined }, { ...before, alpineBackground: undefined }, 'Adoption changes only the requested dimensions, clipped layers and background; all other metadata, entities, parameters, channels and links survive.')
     assert.equal(await page.getByLabel('Map columns', { exact: true }).isDisabled(), true)
     await page.locator('.history-tools').getByRole('button', { name: /Undo/ }).click()
-    assert.deepEqual(await exportDocument(page), before, 'One Undo returns to the old 64-column no-background import.')
-    result.checks.push('Legacy Alpine import retains 64×18 dimensions and no background until explicit adoption; adoption switches to fixed 32×18 modules, preserves in-bounds content, and one Undo restores the exact original export.')
+    const adoptedUndo = await exportDocument(page)
+    result.exports.adoptionUndo = await archiveDocument(browserName, result.scenario, 'adoption-undo', adoptedUndo)
+    assert.deepEqual(adoptedUndo, before, 'One Undo returns to the exact 64-column no-background editable copy.')
+    result.checks.push('Legacy Alpine retains 64×18 dimensions and no background after import, upgrade Undo/Redo and adoption Cancel. Explicit Apply adopts fixed 32×18 modules, preserves all in-bounds content, and one Undo restores the exact pre-adoption editable copy.')
     assert.deepEqual(session.blockedRequests, [])
     assert.deepEqual(session.pageErrors, [])
     result.status = 'passed'
@@ -551,7 +669,7 @@ async function runLegacyAdoption(browserName, browser, legacyPath, legacyDocumen
   }
 }
 
-async function runBrowser(browserName, browserType, legacyPath, legacyDocument) {
+async function runBrowser(browserName, browserType, importPath, imported, legacyPath, legacyDocument) {
   let browser
   try {
     browser = await browserType.launch({ headless: true })
@@ -559,7 +677,7 @@ async function runBrowser(browserName, browserType, legacyPath, legacyDocument) 
     for (const scene of scenes) await runScene(browserName, browser, scene, paletteCounts, visualSamples)
     report.browsers ??= {}
     report.browsers[browserName] = { paletteCounts, caveOutdoorPixelSamples: visualSamples }
-    await runPaperConversion(browserName, browser)
+    await runPaperConversion(browserName, browser, importPath, imported)
     await runLegacyAdoption(browserName, browser, legacyPath, legacyDocument)
   } catch (error) {
     report.results.push({ browser: browserName, scenario: 'browser-launch-or-harness', status: 'failed', error: error instanceof Error ? error.message : String(error) })
@@ -570,10 +688,20 @@ async function runBrowser(browserName, browserType, legacyPath, legacyDocument) 
 try {
   await removePriorBrowserOutputs()
   temporaryDirectory = await mkdtemp(join(tmpdir(), 'theme-authoring-browser-'))
+  report.sourceSha256 = await sourceHashes()
   const source = parseLevelV2(JSON.parse(await readFile(templatePath, 'utf8')))
-  const legacyAlpine = widenLegacyAlpine(source)
-  const legacyPath = join(temporaryDirectory, 'legacy-alpine.v2.json')
-  await writeFile(legacyPath, JSON.stringify(legacyAlpine, null, 2) + '\n')
+  const imported = compatibilityFixture(source)
+  const legacyAlpine = widenLegacyAlpine(imported)
+  const fixtureDirectory = join(evidence, 'fixtures')
+  await mkdir(fixtureDirectory, { recursive: true })
+  const importPath = join(fixtureDirectory, 'legacy-mechanisms.v2.json')
+  const legacyPath = join(fixtureDirectory, 'legacy-alpine.v2.json')
+  report.fixtures = {}
+  for (const [name, path, document] of [['paper', importPath, imported], ['alpine', legacyPath, legacyAlpine]]) {
+    const text = JSON.stringify(document, null, 2) + '\n'
+    await writeFile(path, text)
+    report.fixtures[name] = { path: path.substring(root.length).replace(/^\/+/, ''), sha256: sha256(text), canonicalSha256: documentHash(document), dimensions: document.dimensions }
+  }
   process.env.VITE_API_ORIGIN = apiOrigin
   server = await createServer({
     root: webRoot,
@@ -590,8 +718,11 @@ try {
   origin = 'http://127.0.0.1:' + address.port
   report.viteOrigin = origin
   await saveReport()
-  await runBrowser('chromium', chromium, legacyPath, legacyAlpine)
-  await runBrowser('webkit', webkit, legacyPath, legacyAlpine)
+  await runBrowser('chromium', chromium, importPath, imported, legacyPath, legacyAlpine)
+  await runBrowser('webkit', webkit, importPath, imported, legacyPath, legacyAlpine)
+  report.sourceSha256After = await sourceHashes()
+  assert.deepEqual(report.sourceSha256After, report.sourceSha256, 'The checked-in historical fixture, tested source and compiled contracts remained unchanged during the run.')
+  for (const fixture of Object.values(report.fixtures)) assert.equal(sha256(await readFile(join(root, fixture.path))), fixture.sha256, 'The imported fixture bytes remain unchanged after both browsers.')
   const failures = report.results.filter(result => result.status !== 'passed')
   report.status = failures.length ? 'failed' : 'passed'
   report.finishedAt = new Date().toISOString()
