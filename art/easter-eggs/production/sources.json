@@ -1,0 +1,421 @@
+[
+  {
+    "id": "cameo-bear",
+    "source": "art/easter-eggs/production/masters/bear-v3.png",
+    "file": "bear-v3.png",
+    "sha256": "d4d169fd6ccbebda4e9692a4c34305ba90dd9d44c0f8a8fd13c627ddcc6fa0fb",
+    "generator": "Built-in image_gen",
+    "references": {
+      "art/easter-eggs/rione1-masked-bear/concepts/character-concept-v1.png": "9ecc8df6017f19ba7fdcbe72fff150fbcf4ae84e37e6d3cc2eb07eaa03c32354"
+    },
+    "grid": [
+      4,
+      3
+    ],
+    "transparent_background": true,
+    "prompts": {
+      "prompts/bear-v1.md": "734858968b6daca6d4db63020aac2c3dd164ad304415eae82d7078a85a08944d",
+      "prompts/bear-v2.md": "6d54656706c397126f5993d138e140b7e327be6ba566157e4dfd5b648bd8a559",
+      "prompts/bear-v3.md": "3134f5a1a51e9fdec37483bbd91c023bfb3bd839a4df8ed374454b8484d9e642"
+    },
+    "generationNote": "Sequential built-in edits; the prompts are retained in order. Superseded intermediate images are excluded from the runtime pack.",
+    "derivation": [
+      {
+        "prompt": "prompts/bear-v1.md",
+        "inputSha256": "9ecc8df6017f19ba7fdcbe72fff150fbcf4ae84e37e6d3cc2eb07eaa03c32354",
+        "outputSha256": "bbb0ddb1bca6e2c22d3be2d3958a5a9786d61df951dac2e0f8603cfa09612aaf"
+      },
+      {
+        "prompt": "prompts/bear-v2.md",
+        "inputSha256": "bbb0ddb1bca6e2c22d3be2d3958a5a9786d61df951dac2e0f8603cfa09612aaf",
+        "outputSha256": "8f48ce9e6aa8e59394b64673813cc3b175b43c8f2e2a3f412337ed005563e43b"
+      },
+      {
+        "prompt": "prompts/bear-v3.md",
+        "inputSha256": "8f48ce9e6aa8e59394b64673813cc3b175b43c8f2e2a3f412337ed005563e43b",
+        "outputSha256": "d4d169fd6ccbebda4e9692a4c34305ba90dd9d44c0f8a8fd13c627ddcc6fa0fb"
+      }
+    ]
+  },
+  {
+    "id": "cameo-ursula",
+    "source": "art/easter-eggs/production/masters/ursula-v1.png",
+    "file": "ursula-v1.png",
+    "sha256": "8c6b9561667b12f653dc0c11333e66acfffc0539607c3cc1d90d96dca983b04e",
+    "generator": "Built-in image_gen",
+    "references": {
+      "art/easter-eggs/jvan809-ursula/concepts/character-concept-v1.png": "5e73ce9b1012266384c846c5443c7dda6d62c456ca091069d0fb98fedb6d2dd9"
+    },
+    "grid": [
+      4,
+      3
+    ],
+    "transparent_background": true,
+    "prompts": {
+      "prompts/ursula-v1.md": "10d97e7c26147a89594eede963c5f8bc461486548f58412534ef42c6ac2e8615"
+    }
+  },
+  {
+    "id": "cameo-francis",
+    "source": "art/easter-eggs/production/masters/francis-v2.png",
+    "file": "francis-v2.png",
+    "sha256": "6c208198dc1a23dc60d32b870e8e6a40ebcf671ccd866b97e731c34577e05de0",
+    "generator": "Built-in image_gen",
+    "references": {
+      "art/easter-eggs/francis-lee-210-cameo/concepts/character-concept-v1.png": "5e0263da242003d0b417ddd6b1ac689fa7bc7c089efae74b7849000450f0d23d"
+    },
+    "grid": [
+      4,
+      3
+    ],
+    "transparent_background": true,
+    "prompts": {
+      "prompts/francis-v1.md": "80e279ee852924e5b24c816303846119aa4095faa474e5e852ad3bc2534d8fd1",
+      "prompts/francis-v2.md": "254e2cf5c7fb45790cc0f91d30e17d84f48eb3a1d4a6b9d405efe48e5bce9a3e"
+    },
+    "generationNote": "Sequential built-in edits; the prompts are retained in order. Superseded intermediate images are excluded from the runtime pack.",
+    "derivation": [
+      {
+        "prompt": "prompts/francis-v1.md",
+        "inputSha256": "5e0263da242003d0b417ddd6b1ac689fa7bc7c089efae74b7849000450f0d23d",
+        "outputSha256": "ced2fd57a40e6754e5de03bb7d2404000cbb20236bfbc5ce83a21c07c7b9fc42"
+      },
+      {
+        "prompt": "prompts/francis-v2.md",
+        "inputSha256": "ced2fd57a40e6754e5de03bb7d2404000cbb20236bfbc5ce83a21c07c7b9fc42",
+        "outputSha256": "6c208198dc1a23dc60d32b870e8e6a40ebcf671ccd866b97e731c34577e05de0"
+      }
+    ]
+  },
+  {
+    "id": "cameo-pebble",
+    "source": "art/easter-eggs/production/masters/pebble-v1.png",
+    "file": "pebble-v1.png",
+    "sha256": "feaf7719c5a879289b27be95415dfff49ab483dd2c6e444428e2d325b885ed7d",
+    "generator": "Built-in image_gen",
+    "references": {
+      "art/easter-eggs/mijia237-seagull/approved/pebble-concept-v1.png": "3aa8ee9aed2517ef1d29b56dcef25cab57fb0330a7b36830a0d3b05cecfa3987"
+    },
+    "grid": [
+      4,
+      3
+    ],
+    "transparent_background": true,
+    "prompts": {
+      "prompts/pebble-v1.md": "71bbd8225e48455172ec102734c9277dfea9b70b579a605c79fc8ca76f8bc2b3"
+    },
+    "cellBounds": {
+      "8": [
+        0,
+        682,
+        402,
+        1024
+      ],
+      "9": [
+        402,
+        682,
+        768,
+        1024
+      ]
+    },
+    "frameNote": "The raised wing slightly crosses the nominal column boundary. The two greeting rectangles share a divider at x=402 inside the transparent gap; no pixels are changed or clipped."
+  },
+  {
+    "id": "cameo-meeting-table",
+    "source": "art/easter-eggs/production/masters/meeting-table-v1.png",
+    "file": "meeting-table-v1.png",
+    "sha256": "8f39c66b17f4ae9ba73c7253dfbfc3ac9fcd5ea8a154297f44e0d4ed0ed08b8b",
+    "generator": "Built-in image_gen",
+    "references": {
+      "art/glowworm-cavern/production/masters/cave-background-v1.png": "b1ef7f9f8fe38d2936a64bed406aaa4171b6a232fde08f25792e0fe733035766"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "transparent_background": true,
+    "prompts": {
+      "prompts/meeting-table-v1.md": "82af699f6e6036bd5d21fd843e57c969bcbd56128e0c749475ea00e5bb67d424"
+    }
+  },
+  {
+    "id": "cameo-planning-board",
+    "source": "art/easter-eggs/production/masters/planning-board-v1.png",
+    "file": "planning-board-v1.png",
+    "sha256": "795ecfc9ae1052a30c6d2556e808616e183ece5ca75009ba9364ee17c8f8c459",
+    "generator": "Built-in image_gen",
+    "references": {
+      "art/glowworm-cavern/production/masters/cave-background-v1.png": "b1ef7f9f8fe38d2936a64bed406aaa4171b6a232fde08f25792e0fe733035766"
+    },
+    "grid": [
+      1,
+      1
+    ],
+    "transparent_background": true,
+    "prompts": {
+      "prompts/planning-board-v1.md": "54054c636412d584516e2c540e44df05a0e6bfe1f17f741f6a59aa503b4d0db8"
+    }
+  },
+  {
+    "id": "cameo-pebble-idle",
+    "source": "art/easter-eggs/mijia237-seagull/approved/pebble-concept-v1.png",
+    "file": "pebble-idle-original.png",
+    "sha256": "3aa8ee9aed2517ef1d29b56dcef25cab57fb0330a7b36830a0d3b05cecfa3987",
+    "generator": "Original selected concept; copied unchanged",
+    "grid": [
+      1,
+      1
+    ],
+    "transparent_background": true
+  },
+  {
+    "id": "cameo-ursula-rest",
+    "source": "art/easter-eggs/jvan809-ursula/concepts/character-concept-v1.png",
+    "file": "ursula-rest-original.png",
+    "sha256": "5e73ce9b1012266384c846c5443c7dda6d62c456ca091069d0fb98fedb6d2dd9",
+    "generator": "Original selected concept; copied unchanged",
+    "grid": [
+      1,
+      1
+    ],
+    "transparent_background": true
+  },
+  {
+    "id": "cameo-ursula-paw",
+    "source": "art/easter-eggs/production/masters/ursula-paw-v2.png",
+    "file": "ursula-paw-v2.png",
+    "sha256": "d1a35a7251629aaf0e7bb29a12d11700560fd11b1b0462835e40ba858b41d684",
+    "generator": "Built-in image_gen",
+    "generatedOn": "2026-10-03",
+    "references": {
+      "art/easter-eggs/jvan809-ursula/concepts/character-concept-v1.png": "5e73ce9b1012266384c846c5443c7dda6d62c456ca091069d0fb98fedb6d2dd9",
+      "apps/mobile/assets/art/easter-eggs/ursula-v1.png": "8c6b9561667b12f653dc0c11333e66acfffc0539607c3cc1d90d96dca983b04e"
+    },
+    "grid": [
+      4,
+      2
+    ],
+    "frames": [
+      "cameo-ursula-paw-0",
+      "cameo-ursula-paw-1",
+      "cameo-ursula-paw-2",
+      "cameo-ursula-paw-3",
+      "cameo-ursula-paw-4",
+      "cameo-ursula-paw-5",
+      "cameo-ursula-paw-6",
+      "cameo-ursula-paw-7"
+    ],
+    "transparent_background": true,
+    "prompts": {
+      "prompts/ursula-paw-v1.md": "a81d628386f96a65b618a5a2913f6eb70a2be5ddc4e122ba52b038ab01aaed38",
+      "prompts/ursula-paw-v2.md": "d423d4a4642fe6d97a482e77fc48aef56d7e6190a985bdd65a0f2d2ed47e179f"
+    },
+    "derivation": [
+      {
+        "prompt": "prompts/ursula-paw-v1.md",
+        "inputSha256s": [
+          "5e73ce9b1012266384c846c5443c7dda6d62c456ca091069d0fb98fedb6d2dd9",
+          "8c6b9561667b12f653dc0c11333e66acfffc0539607c3cc1d90d96dca983b04e"
+        ],
+        "outputSha256": "631eb3671c59ebc2b714896511365eb532b31cac7475c6afe97dc78719541b98"
+      },
+      {
+        "prompt": "prompts/ursula-paw-v2.md",
+        "inputSha256": "631eb3671c59ebc2b714896511365eb532b31cac7475c6afe97dc78719541b98",
+        "outputSha256": "d1a35a7251629aaf0e7bb29a12d11700560fd11b1b0462835e40ba858b41d684"
+      }
+    ],
+    "generationNote": "The second built-in edit adds transparent gutters. The superseded first layout is not bundled; its exact prompt and output hash are retained."
+  },
+  {
+    "id": "cameo-pebble-flight",
+    "source": "art/easter-eggs/production/masters/pebble-flight-v2.png",
+    "file": "pebble-flight-v2.png",
+    "sha256": "1532adc1b062cfbd31d6652fdb155afcc676f099cb0a8d285814eada3a2a8cd7",
+    "generator": "Built-in image_gen",
+    "generatedOn": "2026-10-03",
+    "references": {
+      "art/easter-eggs/mijia237-seagull/approved/pebble-concept-v1.png": "3aa8ee9aed2517ef1d29b56dcef25cab57fb0330a7b36830a0d3b05cecfa3987",
+      "apps/mobile/assets/art/easter-eggs/pebble-v1.png": "feaf7719c5a879289b27be95415dfff49ab483dd2c6e444428e2d325b885ed7d"
+    },
+    "grid": [
+      4,
+      2
+    ],
+    "frames": [
+      "cameo-pebble-flight-0",
+      "cameo-pebble-flight-1",
+      "cameo-pebble-flight-2",
+      "cameo-pebble-flight-3",
+      "cameo-pebble-flight-4",
+      "cameo-pebble-flight-5",
+      "cameo-pebble-flight-6",
+      "cameo-pebble-flight-7"
+    ],
+    "transparent_background": true,
+    "prompts": {
+      "prompts/pebble-flight-v1.md": "76cf27b2b1cdc3fc65d61b4170511bbb1befc1ecacfec5c1d3924b396feac42b",
+      "prompts/pebble-flight-v2.md": "6f9575eb2f2f19ee8e67028b03116e7ec89943d80ce3787b89d6e86f3b56e738"
+    },
+    "derivation": [
+      {
+        "prompt": "prompts/pebble-flight-v1.md",
+        "inputSha256s": [
+          "3aa8ee9aed2517ef1d29b56dcef25cab57fb0330a7b36830a0d3b05cecfa3987",
+          "feaf7719c5a879289b27be95415dfff49ab483dd2c6e444428e2d325b885ed7d"
+        ],
+        "outputSha256": "db692f929ba0c0729f8a36fb113ab9dc9ccdc5c77ccde1a65405c9c762277602"
+      },
+      {
+        "prompt": "prompts/pebble-flight-v2.md",
+        "inputSha256": "db692f929ba0c0729f8a36fb113ab9dc9ccdc5c77ccde1a65405c9c762277602",
+        "outputSha256": "1532adc1b062cfbd31d6652fdb155afcc676f099cb0a8d285814eada3a2a8cd7"
+      }
+    ],
+    "generationNote": "The second built-in edit adds transparent gutters. The superseded first layout is not bundled; its exact prompt and output hash are retained.",
+    "cellBounds": {
+      "6": [
+        768,
+        512,
+        1184,
+        1024
+      ],
+      "7": [
+        1184,
+        512,
+        1536,
+        1024
+      ]
+    },
+    "anchorOverrides": {
+      "0": {
+        "pivot": 167,
+        "feet": 442,
+        "height": 288
+      },
+      "1": {
+        "pivot": 220,
+        "feet": 443,
+        "height": 288
+      },
+      "2": {
+        "pivot": 199,
+        "feet": 475,
+        "height": 288
+      },
+      "3": {
+        "pivot": 217,
+        "feet": 460,
+        "height": 288
+      },
+      "4": {
+        "pivot": 193,
+        "feet": 390,
+        "height": 288
+      },
+      "5": {
+        "pivot": 229,
+        "feet": 400,
+        "height": 288
+      },
+      "6": {
+        "pivot": 215,
+        "feet": 394,
+        "height": 288
+      },
+      "7": {
+        "pivot": 166,
+        "feet": 403,
+        "height": 288
+      }
+    },
+    "frameNote": "Landing wing is wholly included using a transparent divider at x=1184. Authored torso pivots and virtual extended-foot anchors avoid wing tips or tucked feet shifting the airborne body. All frames share the neutral 288-pixel body height; source pixels remain unchanged."
+  },
+  {
+    "id": "cameo-ursula-yarn",
+    "source": "art/easter-eggs/production/masters/ursula-yarn-v1.png",
+    "file": "ursula-yarn-v1.png",
+    "sha256": "00c9d2bdcfcb289f9224b9675b0047e10d3776b56d0dd6b0aa8c3dca69b3997b",
+    "generator": "Built-in image_gen",
+    "generatedOn": "2026-10-03",
+    "references": {
+      "art/easter-eggs/jvan809-ursula/concepts/character-concept-v1.png": "5e73ce9b1012266384c846c5443c7dda6d62c456ca091069d0fb98fedb6d2dd9",
+      "art/easter-eggs/production/masters/ursula-paw-v2.png": "d1a35a7251629aaf0e7bb29a12d11700560fd11b1b0462835e40ba858b41d684"
+    },
+    "grid": [
+      4,
+      2
+    ],
+    "frames": [
+      "cameo-ursula-yarn-0",
+      "cameo-ursula-yarn-1",
+      "cameo-ursula-yarn-2",
+      "cameo-ursula-yarn-3",
+      "cameo-ursula-yarn-4",
+      "cameo-ursula-yarn-5",
+      "cameo-ursula-yarn-6",
+      "cameo-ursula-yarn-7"
+    ],
+    "transparent_background": true,
+    "prompts": {
+      "prompts/ursula-yarn-v1.md": "563711e9806584c8cc5630b213b5ec66a74c921608a631bfe0dd3941550e0f21"
+    },
+    "cellBounds": {
+      "4": [
+        0,
+        512,
+        413,
+        1024
+      ],
+      "5": [
+        413,
+        512,
+        768,
+        1024
+      ]
+    },
+    "anchorOverrides": {
+      "0": {
+        "pivot": 183,
+        "feet": 420,
+        "height": 250
+      },
+      "1": {
+        "pivot": 181,
+        "feet": 420,
+        "height": 250
+      },
+      "2": {
+        "pivot": 179,
+        "feet": 420,
+        "height": 250
+      },
+      "3": {
+        "pivot": 177,
+        "feet": 420,
+        "height": 250
+      },
+      "4": {
+        "pivot": 182,
+        "feet": 353,
+        "height": 250
+      },
+      "5": {
+        "pivot": 153,
+        "feet": 353,
+        "height": 250
+      },
+      "6": {
+        "pivot": 181,
+        "feet": 353,
+        "height": 250
+      },
+      "7": {
+        "pivot": 181,
+        "feet": 353,
+        "height": 250
+      }
+    },
+    "frameNote": "The yarn ball in frame 4 extends beyond the nominal column. Adjacent rectangles divide at x=413 inside the transparent gutter. Cat-body pivots and a common 250-pixel body height keep the wool ball from shifting or scaling the cat. Original RGBA pixels are copied unchanged."
+  }
+]

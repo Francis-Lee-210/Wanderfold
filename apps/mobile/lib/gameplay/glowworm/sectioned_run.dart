@@ -9,6 +9,7 @@ import '../run_completion.dart';
 import '../world/level_checkpoint.dart';
 import '../world/level_simulation.dart';
 import 'scenic_ferry.dart';
+import '../easter_eggs/meeting_detour.dart';
 
 enum FerryPhase { approach, manual, boarding, cruise, shore, complete }
 
@@ -34,6 +35,10 @@ class SectionedRun {
   PlayerKinematicState? deathPose;
   int? scenicMark;
   LevelCheckpoint? _rest;
+  MeetingDetour? meeting;
+  bool get inMeeting => meeting != null;
+  bool get meetingAvailable => stage.sections.length == 4 && sectionIndex == 1;
+  double get presentationWalkDistance => meeting?.distance ?? walkDistance;
   var usage = RunInputUsage();
   int get restNumber => _rest == null
       ? 0
@@ -56,14 +61,17 @@ class SectionedRun {
         FerryPhase.complete,
       ].contains(ferryPhase);
   bool get npcAboard => cinematic && ferryPhase != FerryPhase.boarding;
-  PlayerKinematicState get player => deathSeconds > 0
-      ? deathPose!
-      : onBoat
-      ? PlayerKinematicState(x: boatX - 28, y: 754, grounded: true)
-      : world.player;
+  PlayerKinematicState get player =>
+      meeting?.player ??
+      (deathSeconds > 0
+          ? deathPose!
+          : onBoat
+          ? PlayerKinematicState(x: boatX - 28, y: 754, grounded: true)
+          : world.player);
   double get elapsedSeconds => ticks / 120;
   double get scenicStorySeconds => cruiseSeconds * 120 / stage.scenicSeconds;
   void _load(int index) {
+    meeting = null;
     final candidate = LevelSimulation.fromV2(stage.sections[index].document);
     final lamp = world.cavern?.lampSeconds;
     world.clearInput();
@@ -90,6 +98,7 @@ class SectionedRun {
   void setPaused(bool value) {
     paused = value;
     world.setPaused(value);
+    if (value) meeting?.clearInput();
   }
 
   List<LevelEvent> step(
@@ -106,6 +115,20 @@ class SectionedRun {
     }
     usage.movement(movementMode, input);
     usage.world(signals, ticks);
+    if (meeting case final room?) {
+      if (room.step(input)) {
+        meeting = null;
+        world.placeAtSafeSupport(
+          x: world.geometry.spawn.x,
+          feet: world.geometry.spawn.y + world.tuning.playerHalfHeight,
+        );
+        world.clearInput();
+        world.cavern?.facing = 1;
+        walkDistance = 0;
+        revision++;
+      }
+      return const [];
+    }
     if (section.ferry) return _stepFerry(input, signals);
     // Samples are timestamped on the whole-stage clock. Retimestamp only their
     // age, never stale data, into this section's independent fixed-step clock.
@@ -120,6 +143,15 @@ class SectionedRun {
       return const [LevelEvent.died];
     }
     if (events.contains(LevelEvent.checkpoint)) _capture();
+    if (meetingAvailable &&
+        input.horizontal < 0 &&
+        world.player.grounded &&
+        world.player.x <= 44) {
+      world.clearInput();
+      meeting = MeetingDetour();
+      revision++;
+      return const [];
+    }
     if (events.contains(LevelEvent.completed)) {
       _load(sectionIndex + 1);
       return const [];
@@ -335,6 +367,7 @@ class SectionedRun {
         saved.contentHash != stage.contentHash ||
         saved.section >= stage.sections.length ||
         stage.sections[saved.section].checkpoint == null ||
+        saved.toJson().containsKey('scenicCameos') ||
         (saved.scenicMark != null && !stage.sections[saved.section].ferry)) {
       throw const FormatException('Checkpoint does not match this stage.');
     }

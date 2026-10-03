@@ -167,6 +167,15 @@ See the [README event table](../README.md#continuous-integration) for day-to-day
 - Preserve `contents: read`, dependency caches, pinned SDKs, `npm ci`, and
   `flutter pub get --enforce-lockfile`. The Pub cache key includes the Flutter
   version and `pubspec.lock` hash. Analyze/test use `--no-pub` after installation.
+- GitHub-hosted runners restore the remote npm and Flutter caches. When
+  `CI_RUNNER` selects the temporary persistent runner, reuse its local caches
+  instead of transferring them again. For `actions/setup-node@v6`, both the
+  explicit `cache` input and automatic `package-manager-cache` must be disabled
+  on that runner; otherwise the root `packageManager` field re-enables npm
+  caching. Node still comes from `.nvmrc`, and `npm ci` still installs and
+  verifies the locked dependency graph. This avoids the observed 789 MiB,
+  four-minute npm cache restore without increasing the PR timeout or omitting
+  any checks.
 - Keep cancellation for successive runs of the same PR, and for successive
   manual full runs on the same ref. Manual runs remain separate from automatic
   runs; do not start both unnecessarily.
