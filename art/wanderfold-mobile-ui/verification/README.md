@@ -7,7 +7,9 @@ The Home harness uses the actual entry labels/icons and 5-1 traveller renderer.
 
 - Home: 844×390 and 568×320 logical pixels, text scales 1.0 and 2.0, insets
   44 left/right and 20 bottom. All four entries have at least 44-pixel targets,
-  stay within the SafeArea and require no Scrollable.
+  stay within the SafeArea and require no Scrollable. The additional
+  `home-568-2x-notice.png` verifies the invalid-link notice alongside all four
+  targets on the shortest, large-text layout.
 - Controls: 568×320, the same insets and both text scales. Capture shows a local
   joystick-size/opacity draft and a dragged action button. Sliders are reachable
   through the compact inspectors; Save/Undo/Back remain visible. The static
@@ -31,3 +33,18 @@ The concept-selection approval does not imply final icon or UI acceptance.
 
 [Implementation and full validation record](../../../docs/WANDERFOLD_MOBILE_UI_REDESIGN_GUIDE.md#14-implementation-record-and-review-handoff)
 records final commands, local checkpoints and remaining physical-device gates.
+
+## Actual native simulator evidence
+
+`ios-simulator-home.png` and `ios-simulator-controls.png` are actual simulator
+unrotated framebuffer screenshots from the `bfa311e` Home build: iPhone 17 Pro, iOS 26.5, default
+text size and landscape orientation. Build/install/startup, Home → Settings →
+Controls, side swapping, Save, process restart and persisted mirrored state were
+verified through native UI, then default sides restored. No physical phone was
+modified or played. The later preview accessibility correction `2f2cbf9` is
+covered separately by tests; it changes semantics without changing paint.
+
+Signed iOS Profile and Android Debug builds passed. Android package metadata
+shows Wanderfold with the original application ID. No configured Android AVD
+was available, so no Android launch/touch result is claimed. Real launcher masks,
+motion response, upgrade preservation and Profile performance remain pending.

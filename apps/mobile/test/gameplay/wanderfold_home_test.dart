@@ -99,4 +99,77 @@ void main() {
       );
     }
   }
+  testWidgets(
+    'short Home keeps four targets usable with a large-text link notice',
+    (tester) async {
+      tester.view.physicalSize = const Size(568, 320);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      rootBundle.clear();
+      final boundary = GlobalKey();
+      if (captureWanderfold) await loadCaptureFonts(tester);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: paperTheme(),
+          home: MediaQuery(
+            data: const MediaQueryData(
+              size: Size(568, 320),
+              padding: EdgeInsets.fromLTRB(44, 0, 44, 20),
+              textScaler: TextScaler.linear(2),
+            ),
+            child: RepaintBoundary(
+              key: boundary,
+              child: WanderfoldHomeScene(
+                entries: [
+                  HomeEntry(
+                    'Play official levels',
+                    Icons.auto_stories_outlined,
+                    () {},
+                  ),
+                  HomeEntry('Workshop', Icons.explore_outlined, () {}),
+                  HomeEntry('Settings', Icons.tune, () {}),
+                  HomeEntry('More', Icons.more_horiz, () {}),
+                ],
+                notice: TextButton.icon(
+                  onPressed: () {},
+                  icon: const Icon(Icons.info_outline),
+                  label: const Text(
+                    'Link notice',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(Scrollable), findsNothing);
+      expect(find.text('Link notice'), findsOneWidget);
+      for (final entry in find.byType(BotanicalMenuButton).evaluate()) {
+        final rect = tester.getRect(find.byWidget(entry.widget));
+        expect(rect.height, greaterThanOrEqualTo(44));
+        expect(rect.bottom, lessThanOrEqualTo(300));
+      }
+      expect(tester.takeException(), isNull);
+      if (captureWanderfold) {
+        for (var i = 0; i < 30; i++) {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 100)),
+          );
+          await tester.pump();
+          if (find
+              .byWidgetPredicate(
+                (w) => w is CustomPaint && w.painter is HomeTravellerPainter,
+              )
+              .evaluate()
+              .isNotEmpty) {
+            break;
+          }
+        }
+        await captureWidget(tester, boundary, 'home-568-2x-notice');
+      }
+    },
+  );
 }

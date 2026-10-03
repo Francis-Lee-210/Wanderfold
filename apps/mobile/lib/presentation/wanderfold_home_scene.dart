@@ -149,7 +149,8 @@ class _WanderfoldHomeSceneState extends State<WanderfoldHomeScene> {
                               ),
                             ),
                           ),
-                        if (widget.notice != null) widget.notice!,
+                        if (widget.notice != null)
+                          SizedBox(height: 44, child: widget.notice!),
                       ],
                     ),
                   ),
@@ -339,7 +340,7 @@ class _BotanicalMenuButtonState extends State<BotanicalMenuButton> {
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 28,
-                      vertical: 8,
+                      vertical: 2,
                     ),
                     child: ExcludeSemantics(
                       child: Row(

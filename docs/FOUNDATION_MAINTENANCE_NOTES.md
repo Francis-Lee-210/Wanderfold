@@ -338,3 +338,20 @@ git diff --stat
 ```
 
 Update this document whenever the Foundation toolchain, package boundaries, dependency workflow, install-script policy, or required validation changes.
+
+## Wanderfold Mobile artwork boundary
+
+Issue #117 splits Mobile raster exports from the existing Web brand generator.
+`scripts/generate-wanderfold-mobile-art.py` exports tracked Home art and current
+iOS/Android icon targets from three hashed PNG masters. Generation requires
+Pillow 12.2.0; `--check` validates the recorded generator/source/output hashes,
+dimensions and opaque icon format using only standard-library Python 3. The root
+`check:art` command includes that check, with no new Node/Flutter dependency,
+lockfile, CI job or install-script permission. See
+[export provenance and reproduction](../art/wanderfold-mobile-ui/production/README.md).
+
+`generate-brand.mjs` continues to own Web/legacy reference exports and cannot
+overwrite Mobile icons. Current Android resources remain density PNGs rather
+than a new adaptive-icon configuration. Platform identifiers and storage roots
+are unaffected. The implementation's tracked-source snapshot verification is
+recorded in [the Mobile redesign guide](WANDERFOLD_MOBILE_UI_REDESIGN_GUIDE.md#14-implementation-record-and-review-handoff).

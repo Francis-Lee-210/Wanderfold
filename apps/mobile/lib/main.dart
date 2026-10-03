@@ -380,7 +380,11 @@ class SwayboundHome extends StatelessWidget {
       notice: links.hasInvalidLink || publicLinks.invalid
           ? TextButton.icon(
               icon: const Icon(Icons.info_outline),
-              label: const Text('Link notice'),
+              label: const Text(
+                'Link notice',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
               onPressed: () => showDialog<void>(
                 context: context,
                 builder: (context) => LevelMenuDialog(

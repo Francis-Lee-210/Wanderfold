@@ -29,11 +29,13 @@ bash scripts/node-tool.sh node scripts/generate-brand.mjs
 bash scripts/node-tool.sh node scripts/generate-brand.mjs --check
 ```
 
-The exporter fills every existing iOS AppIcon slot from `Contents.json`, replaces
-the five existing Android mipmap launcher sizes, and supplies Web SVG/32 pixel
-favicons plus the 180 pixel touch icon. `manifest.json` records source, generator,
-palette and generated-file SHA-256 hashes. The app display name is Swaybound;
-platform bundle identifiers and signing settings are separate from branding.
+The exporter supplies the Web SVG/32-pixel favicon and 180-pixel touch icon,
+plus these historical brand reference/preview files. `manifest.json` records
+source, generator, palette and output SHA-256 hashes. Web retains Swaybound.
+As of Issue #117, Mobile displays **Wanderfold** and has a separate painted
+[master/export pipeline](../wanderfold-mobile-ui/production/README.md).
+This generator no longer writes Mobile icons. Platform identifiers, links,
+storage and signing settings are separate from display branding.
 
 Codex authored these original polygons and exporter under the user's Swaybound
 brief for use in this project. No third-party artwork, font, traced image or
@@ -43,7 +45,7 @@ transformation was used; the design reuses the existing Paper Theatre direction.
 Visual inspection covered the three preview sheets, the selected 1024 pixel
 master and launcher-size PNGs. The generation check verifies exact output bytes;
 format checks verify PNG checksums, opaque RGB dimensions and platform references.
-The subsequent content integration built and installed both simulator applications.
+The historical Swaybound content integration built and installed both simulator applications.
 The [iOS launcher](../../docs/evidence/2026-09-09-campaign/ios-launcher.png) and
 [Android app drawer](../../docs/evidence/2026-09-09-campaign/android-launcher.png)
 were actually inspected and display the selected mark. iOS briefly showed a
