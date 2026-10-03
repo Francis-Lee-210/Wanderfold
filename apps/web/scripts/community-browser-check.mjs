@@ -85,6 +85,16 @@ async function signIn(page, client) {
   await page.getByRole('button', { name: /Create stage/ }).waitFor({ timeout: 10000 })
 }
 
+async function restoreSession(page, client, role = 'Author') {
+  const cookies = client.cookie.split(/;\s*/).map(cookie => {
+    const separator = cookie.indexOf('=')
+    return { name: cookie.slice(0, separator), value: cookie.slice(separator + 1), url: webOrigin, httpOnly: true, sameSite: 'Lax' }
+  })
+  await page.context().addCookies(cookies)
+  await page.goto(webOrigin)
+  await page.getByText(`${client.email} · Verified email · Signed in · ${role}`).waitFor()
+}
+
 async function makeApprovedMap(owner, moderator, name, document) {
   await services.publishing.saveProfile(owner.id, { expectedRevision: 0, displayName: `${name} map author`, bio: 'A disposable Issue 106 browser fixture.' })
   const draft = await services.drafts.create(owner.id, randomUUID(), document)
@@ -187,14 +197,14 @@ async function journey(browserType, browserName, document) {
     assert.equal(retryValue.created, false)
     await request(member, `/api/v1/community/forum/posts/${postId}/comments`, { ...retryBody, body: 'Different content under the same request ID.' }, 'POST', 409)
 
-    await signIn(reporterPage, reporter)
+    await restoreSession(reporterPage, reporter)
     await reporterPage.goto(`${webOrigin}/community/forum/posts/${postId}`)
     await reporterPage.locator('#floor-1').getByRole('button', { name: 'Report' }).click()
     await reporterPage.locator('#floor-1').getByLabel('Details').fill('Please review this comment for the community guidelines.')
     await reporterPage.locator('#floor-1').getByRole('button', { name: 'Send report' }).click()
     await reporterPage.getByText('Thanks. A moderator will review this report.').waitFor()
 
-    await signIn(moderatorPage, moderator)
+    await restoreSession(moderatorPage, moderator, 'Administrator')
     await moderatorPage.goto(`${webOrigin}/community/moderation/content`)
     await moderatorPage.getByRole('heading', { name: 'Content reports.' }).waitFor()
     const reportCard = moderatorPage.locator('.community-report-queue article').filter({ hasText: 'COMMENT' }).first()
