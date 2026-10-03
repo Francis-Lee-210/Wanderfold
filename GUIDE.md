@@ -722,18 +722,19 @@ public configuration, not the repository name, database schema, internal
 | Item | Selected value and verified boundary |
 | --- | --- |
 | Render project | Owner-created `COMPSCI734 Project`; the current creation form is in its default `Production` environment. This label is not release acceptance. |
-| GitHub source | Existing authorized connection can list `UOA-CS734-S2-2026/project-implementation-journalocracy`. |
+| GitHub source | `feat/105-public-deployment` is pushed; implementation commit `59df17b`. The refreshed Render form recognizes this branch and its root `Dockerfile`. |
 | Web service | `wanderfold`, Docker, Singapore, `0.5c-512mb` at the owner-selected US$7/month. Creation has not been submitted. |
 | Database | Proposed Render resource name `wanderfold-db`, PostgreSQL 16, Singapore, `0.1c-256mb`, 1 GB. Paid creation still needs owner approval. |
 | Canonical application origin | Planned `https://wanderfold.app`, shared by Web/API/auth. It is not live or HTTPS-verified yet. |
-| DNS | Cloudflare registration is Active. No pre-existing DNS records were present when this setup started. |
-| Sending domain | `mail.wanderfold.app` added to Resend in Tokyo (`ap-northeast-1`); DNS publication and verification are pending at this checkpoint. |
+| DNS | Cloudflare registration is Active. The owner approved the four records below; all four are published and their public DNS answers match the expected values. No pre-existing records were replaced. |
+| Sending domain | `mail.wanderfold.app` added to Resend in Tokyo (`ap-northeast-1`); verification was submitted, and the dashboard still reports Pending at this checkpoint. |
 | Sender | Planned `no-reply@mail.wanderfold.app`; no real transactional mail has been sent. |
 | Credentials | No production API key, auth/PIN/encryption secret or database credential has been added to Git or this guide. |
 
 The unsubmitted Render creation form has the seven non-secret settings
 `NODE_ENV`, `HOST`, `BETTER_AUTH_URL`, `WEB_ORIGIN`, `MAIL_TRANSPORT`, `MAIL_FROM`
-and `PLAYTEST_RESOLVE_LIMIT` prepared, along with health and pre-deploy commands.
+and `PLAYTEST_RESOLVE_LIMIT` prepared, along with health and pre-deploy commands,
+the deployment branch, root `Dockerfile`, build context `.` and auto-deploy Off.
 Browser form state is not a provisioned service; use the checked-in template as
 the durable source if that tab is lost. Database/secret values are still absent.
 
@@ -749,10 +750,21 @@ TTL. The receiving feature remains disabled.
 | CNAME | `send.mail` | `send.forge.rmta.net` |
 | TXT | `_dmarc` | `v=DMARC1; p=none;` (initial non-enforcing policy; no aggregate report destination is configured). |
 
-At this checkpoint the records are prepared, not published. A browser action-time
-confirmation is pending because publication authorizes provider sending for the
-domain. Recheck actual DNS and Resend Verified status after publication. A verified
-domain does not establish recipient delivery or successful account acceptance.
+After the owner's explicit confirmation, all four records were published with
+Auto TTL and the CNAMEs set to DNS only. Public `dig +short` queries for the DKIM
+TXT, both CNAMEs and the DMARC TXT returned the expected values (exit 0). Resend's
+verification request is accepted but its dashboard still reports Pending; wait
+for Verified before treating the sender as ready. A verified domain does not
+establish recipient delivery or successful account acceptance. Receiving remains
+disabled, and no custom tracking domain has been configured.
+
+The Resend sending region is independent of the Render application/database
+region. Tokyo was retained from the domain creation form; Render remains
+Singapore. Resend currently offers North Virginia, Ireland, Sao Paulo and Tokyo,
+not Singapore. Its [region documentation](https://resend.com/docs/dashboard/domains/regions)
+requires deleting and re-adding a domain, selecting the new region and updating
+DNS to change regions. Plan any later change as a mail migration with a potential
+sending interruption; do not delete the live sender casually.
 
 For website DNS, wait for the exact Render-assigned hostname and custom-domain
 instructions. Add `wanderfold.app` and its `www` alias to the service, then create
@@ -762,8 +774,8 @@ testing cookies or generating account links. Keep this setup isolated from any
 other existing Render services. Any separate staging deployment must use its own
 origin, DB and secrets.
 
-Next prerequisites: publish the reviewed feature branch so Render can read the
-Dockerfile, validate the image, approve the database charge, create a sending-only
+Next prerequisites: obtain normal branch review, validate the image, approve the
+database charge, wait for Resend domain verification, create a sending-only
 Resend key restricted to `mail.wanderfold.app`, and place independent secrets in
 the service environment. Configure health `/api/v1/ready`, the documented separate
 Prisma pre-deploy migration and auto-deploy Off before the first intentional deploy.
