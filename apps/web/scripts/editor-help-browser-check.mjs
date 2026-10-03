@@ -319,7 +319,7 @@ async function checklistLayouts(browser, origin, name) {
         assert.equal(await action.evaluate(node => node === document.activeElement), false, 'Hidden authoring action cannot receive focus')
         narrow.blockedActions.push(await action.textContent())
       }
-      await page.locator('.wordmark').focus()
+      await page.locator('.workshop-brand-link').focus()
       const focused = []
       for (let index = 0; index < 18; index++) {
         await page.keyboard.press('Tab')

@@ -389,7 +389,7 @@ try {
   await rm(directory, { recursive: true, force: true })
   record.finishedAt = new Date().toISOString()
   record.requestCount = record.requests.length
-  const evidencePath = new URL('../../../docs/evidence/2026-10-03-theme-editor/theme-http-results.json', import.meta.url)
+  const evidencePath = process.env.SWAYBOUND_THEME_CHAIN_EVIDENCE_PATH ?? new URL('../../../docs/evidence/2026-10-03-theme-editor/theme-http-results.json', import.meta.url)
   await writeFile(evidencePath, `${JSON.stringify(record, null, 2)}\n`, 'utf8')
   console.info(JSON.stringify(record))
 }
