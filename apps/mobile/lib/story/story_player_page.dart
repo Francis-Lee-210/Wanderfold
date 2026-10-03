@@ -377,20 +377,23 @@ class _StoryPlayerPageState extends State<StoryPlayerPage>
                               ),
                               const SizedBox(width: 8),
                               Expanded(
-                                child: DecoratedBox(
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xeef7efd9),
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  child: Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 12,
-                                      vertical: 8,
+                                child: Align(
+                                  alignment: Alignment.centerLeft,
+                                  child: DecoratedBox(
+                                    decoration: BoxDecoration(
+                                      color: const Color(0xeef7efd9),
+                                      borderRadius: BorderRadius.circular(8),
                                     ),
-                                    child: Text(
-                                      '${c.sequence.title} · ${c.step + 1}/${c.sequence.steps}',
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 12,
+                                        vertical: 8,
+                                      ),
+                                      child: Text(
+                                        '${c.sequence.title} · ${c.step + 1}/${c.sequence.steps}',
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
                                     ),
                                   ),
                                 ),

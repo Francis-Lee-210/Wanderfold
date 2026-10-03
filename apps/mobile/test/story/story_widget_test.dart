@@ -110,6 +110,7 @@ void main() {
         (0, 3, 'lecture-shot'),
         (1, 7, 'book-opening'),
         (2, 3, 'cyan-pigment'),
+        (3, 2, 'white-snowflake'),
         (3, 3, 'white-pigment'),
         (4, 2, 'full-palette'),
         (5, 6, 'final-spread'),

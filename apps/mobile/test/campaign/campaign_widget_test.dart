@@ -200,8 +200,12 @@ void main() {
       await routeFrames(tester);
       await captureSensorGame(tester, 'normal-home');
       await tapText(tester, 'Play official levels');
+      await tester.tap(find.byTooltip('4 · ${library.chapters[4]}'));
+      await routeFrames(tester);
+      expect(find.byKey(const ValueKey('story-replay-1')), findsOneWidget);
       await tester.tap(find.byTooltip('5 · ${library.chapters[5]}'));
       await routeFrames(tester);
+      expect(find.byKey(const ValueKey('story-replay-1')), findsNothing);
       expect(
         find.byKey(const ValueKey('campaign-card-glowworm-cavern')),
         findsOneWidget,

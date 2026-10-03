@@ -15,6 +15,7 @@ PANELS = json.loads((CONCEPT / 'manifest.json').read_text())['panels']
 SOURCES = {p['id']: CONCEPT / p['image'] for p in PANELS}
 SOURCES.update({
  's04-cyan-02-light': PRODUCTION / 'masters/cg03/cg03-light-v3.png',
+ 's04-white-02-snowflake': PRODUCTION / 'masters/cg04/cg04-snowflake-v3.png',
  's01-03-lecture': PRODUCTION / 'masters/cg01/cg01-lecture-v1.png',
  's06-02-blank': PRODUCTION / 'masters/cg06/cg06-blank-v2.png',
 })
@@ -105,7 +106,7 @@ for identity,title,style,groups in GROUPS:
                 essential=[.15,.10,.70,.80]
             page['panels'].append(dict(id=f'{cg}-{p["id"]}',image=image(SOURCES[p['id']],cg,p['id']),
                 focus=FOCUS[page_index][slot],essential=essential,transcript=TEXT[index],
-                holdMs=7500 if index==29 else 6000 if index in (8,16,19,21,25) else 4500))
+                holdMs=6000 if index==29 else 4800 if index in (8,16,19,21,25) else 3600))
         pages.append(page)
         page_index+=1
     sequences.append(dict(id=identity,title=title,style=style,revision=1,pages=pages))

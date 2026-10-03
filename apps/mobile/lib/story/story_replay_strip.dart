@@ -37,7 +37,7 @@ class StoryReplayStrip extends StatelessWidget {
           : chapter == 4
           ? [1]
           : chapter == 5
-          ? [1, 2, 3, 4, 5]
+          ? [2, 3, 4, 5]
           : <int>[];
       if (indices.isEmpty) return const SizedBox.shrink();
       return Column(

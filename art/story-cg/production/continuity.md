@@ -29,6 +29,9 @@ The following mapping makes that condensation explicit.
 - CG06 blank spread: both pages remain blank. The teal/copper gifted brush rests
   beside the filled palette before the first painting shot. Blank v2 corrects
   the prematurely held brush from the concept expansion.
+- CG04 snowflake shot (player step 3/4): v3 repairs the lower-left sleeve so it
+  continues from the glove to the bottom edge, in front of the mountain scenery.
+  The snowflake, first cyan well and other eleven empty wells remain unchanged.
 - Final book: preserve the physical left/right pages and central seam; preserve
   the full painted story and lower-right continuation text in every phone ratio.
 

@@ -27,7 +27,7 @@
                 0.84
               ],
               "transcript": "Morning in Auckland. A student walks to university, carrying another busy day on their shoulders.",
-              "holdMs": 4500
+              "holdMs": 3600
             },
             {
               "id": "cg01-s01-02-coffee",
@@ -45,7 +45,7 @@
                 0.84
               ],
               "transcript": "A takeaway coffee before class. TAP: a small cup, a familiar routine.",
-              "holdMs": 4500
+              "holdMs": 3600
             },
             {
               "id": "cg01-s01-03-lecture",
@@ -63,7 +63,7 @@
                 0.84
               ],
               "transcript": "In the lecture room, the student listens and takes notes among their classmates.",
-              "holdMs": 4500
+              "holdMs": 3600
             }
           ]
         },
@@ -87,7 +87,7 @@
                 0.84
               ],
               "transcript": "Back in the dorm, assignments fill the desk. The lamp stays on long after sunset.",
-              "holdMs": 4500
+              "holdMs": 3600
             },
             {
               "id": "cg01-s01-05-yawn",
@@ -105,7 +105,7 @@
                 0.84
               ],
               "transcript": "YAAAWN. The student rubs their tired eyes, with unfinished work still waiting.",
-              "holdMs": 4500
+              "holdMs": 3600
             },
             {
               "id": "cg01-s01-06-moon",
@@ -123,7 +123,7 @@
                 0.84
               ],
               "transcript": "Beyond the dorm window, the moon hangs above the city. What will come after all these busy days?",
-              "holdMs": 4500
+              "holdMs": 3600
             }
           ]
         }
@@ -155,7 +155,7 @@
                 0.84
               ],
               "transcript": "Wandering through Auckland, the student notices a small bookshop they have never noticed before, and steps inside.",
-              "holdMs": 4500
+              "holdMs": 3600
             },
             {
               "id": "cg02-s02-02-owner",
@@ -173,7 +173,7 @@
                 0.84
               ],
               "transcript": "The owner welcomes the student. Among the shelves and warm light, a quiet gift is waiting.",
-              "holdMs": 4500
+              "holdMs": 3600
             },
             {
               "id": "cg02-s02-03-cover",
@@ -191,7 +191,7 @@
                 0.8
               ],
               "transcript": "The owner gives the student a picture book. On its cover, a diamond-hooded traveller stands among painted landscapes.",
-              "holdMs": 6000
+              "holdMs": 4800
             },
             {
               "id": "cg02-s02-04-empty-palette",
@@ -209,7 +209,7 @@
                 0.8
               ],
               "transcript": "Beside the book is a portable gouache palette. All twelve wells are empty.",
-              "holdMs": 4500
+              "holdMs": 3600
             }
           ]
         },
@@ -233,7 +233,7 @@
                 0.84
               ],
               "transcript": "Back at the dorm, the student works a little longer, rubs their eyes, and decides to take a break with the new book.",
-              "holdMs": 4500
+              "holdMs": 3600
             },
             {
               "id": "cg02-s03-02-book-opens",
@@ -251,7 +251,7 @@
                 0.8
               ],
               "transcript": "A thin page turns from the binding. Painted light gathers along the fold; the empty palette rests nearby.",
-              "holdMs": 4500
+              "holdMs": 3600
             },
             {
               "id": "cg02-s03-03-paint-transition",
@@ -269,7 +269,7 @@
                 0.84
               ],
               "transcript": "FWOOSH. Gouache colour pours into the room and carries the student and palette into the book. The familiar hood becomes the painted traveller’s hood.",
-              "holdMs": 4500
+              "holdMs": 3600
             },
             {
               "id": "cg02-s03-04-arrival",
@@ -287,7 +287,7 @@
                 0.84
               ],
               "transcript": "On a grassy hillside above the lake, the traveller looks around in wonder. The empty palette has come along. A new journey begins.",
-              "holdMs": 4500
+              "holdMs": 3600
             }
           ]
         }
@@ -319,7 +319,7 @@
                 0.84
               ],
               "transcript": "After the crossing, the traveller pauses on the final shore and opens the empty palette.",
-              "holdMs": 4500
+              "holdMs": 3600
             },
             {
               "id": "cg03-s04-cyan-02-light",
@@ -337,7 +337,7 @@
                 0.84
               ],
               "transcript": "A small cyan light approaches and settles into the first well.",
-              "holdMs": 4500
+              "holdMs": 3600
             },
             {
               "id": "cg03-s04-cyan-03-pigment",
@@ -355,7 +355,7 @@
                 0.84
               ],
               "transcript": "The light becomes luminous cyan paint. The other eleven wells are still empty.",
-              "holdMs": 6000
+              "holdMs": 4800
             }
           ]
         }
@@ -387,7 +387,7 @@
                 0.84
               ],
               "transcript": "After the ascent and sunrise, the mountaineer rests on the summit with the palette. The first cyan colour remains.",
-              "holdMs": 4500
+              "holdMs": 3600
             },
             {
               "id": "cg04-s04-white-02-snowflake",
@@ -405,7 +405,7 @@
                 0.84
               ],
               "transcript": "A snowflake drifts into the second empty well, beside the cyan.",
-              "holdMs": 4500
+              "holdMs": 3600
             },
             {
               "id": "cg04-s04-white-03-pigment",
@@ -423,7 +423,7 @@
                 0.84
               ],
               "transcript": "The snowflake becomes soft, opaque white paint. Two colours remembered; ten wells still empty.",
-              "holdMs": 6000
+              "holdMs": 4800
             }
           ]
         }
@@ -455,7 +455,7 @@
                 0.84
               ],
               "transcript": "After the Sky Tower panorama, the traveller opens the palette above the lights of Auckland.",
-              "holdMs": 4500
+              "holdMs": 3600
             },
             {
               "id": "cg05-s05-02-full-palette",
@@ -473,7 +473,7 @@
                 0.84
               ],
               "transcript": "Every well is full. The first cyan and second white remain exactly where they began.",
-              "holdMs": 6000
+              "holdMs": 4800
             },
             {
               "id": "cg05-s05-03-memory",
@@ -491,7 +491,7 @@
                 0.84
               ],
               "transcript": "Forest green, golden dunes, sea blue, geothermal steam, a town’s music, lakes, fjords and the deep blue of Tekapo: every place has left a colour.",
-              "holdMs": 4500
+              "holdMs": 3600
             },
             {
               "id": "cg05-s05-04-orchard",
@@ -509,7 +509,7 @@
                 0.84
               ],
               "transcript": "Beyond the city, a quiet orchard awaits. The scenic journey continues there before the next adventure.",
-              "holdMs": 4500
+              "holdMs": 3600
             }
           ]
         }
@@ -541,7 +541,7 @@
                 0.84
               ],
               "transcript": "Back in the dorm, the student wakes at the desk. Was it all a dream?",
-              "holdMs": 4500
+              "holdMs": 3600
             },
             {
               "id": "cg06-s06-02-blank",
@@ -559,7 +559,7 @@
                 0.8
               ],
               "transcript": "The picture book is open at its last two blank pages. Beside it are the fully coloured palette and the brush given by the grey-robed wizard. It was real.",
-              "holdMs": 6000
+              "holdMs": 4800
             },
             {
               "id": "cg06-s06-03-first-strokes",
@@ -577,7 +577,7 @@
                 0.84
               ],
               "transcript": "The student takes the brush. The first gouache strokes bring the glowworm journey onto the blank paper.",
-              "holdMs": 4500
+              "holdMs": 3600
             },
             {
               "id": "cg06-s06-04-painting",
@@ -595,7 +595,7 @@
                 0.84
               ],
               "transcript": "Across the two pages, the snowy ascent, scenic travels and round-door adventure join into one painted story.",
-              "holdMs": 4500
+              "holdMs": 3600
             },
             {
               "id": "cg06-s06-05-stretch",
@@ -613,7 +613,7 @@
                 0.84
               ],
               "transcript": "The student sets down the brush and stretches. The finished book and colours rest on the desk.",
-              "holdMs": 4500
+              "holdMs": 3600
             },
             {
               "id": "cg06-s06-06-final",
@@ -631,7 +631,7 @@
                 0.8
               ],
               "transcript": "The complete left and right pages hold the journey together, including the traveller and the wizard. At the lower right: to be continued.",
-              "holdMs": 7500
+              "holdMs": 6000
             }
           ]
         }
