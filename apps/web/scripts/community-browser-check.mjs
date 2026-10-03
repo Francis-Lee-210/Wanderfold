@@ -220,7 +220,7 @@ async function journey(browserType, browserName, document) {
     await memberPage.goto(`${webOrigin}/community/forum/posts/${postId}/edit`)
     await memberPage.getByText('The map link stays with this post.').waitFor()
     await memberPage.getByLabel('Post title').fill(`${browserName} edited map discussion`)
-    await memberPage.getByLabel('Post', { exact: true }).fill('The discussion title and body were edited with an expected revision.')
+    await memberPage.locator('.community-post-editor textarea').fill('The discussion title and body were edited with an expected revision.')
     await memberPage.getByRole('button', { name: 'Save changes' }).click()
     await memberPage.getByRole('heading', { name: 'Your post is live.' }).waitFor()
     await memberPage.getByRole('link', { name: 'View post ↗' }).click()
