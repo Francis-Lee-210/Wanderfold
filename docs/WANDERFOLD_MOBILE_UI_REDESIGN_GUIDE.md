@@ -877,3 +877,17 @@ Original audio exports, route/hash checks, capture lifecycle and audible-input
 guards passed. Subjective music, real speaker isolation and haptic comfort remain
 owner device acceptance. Native delivery and rollback commits are recorded in
 the same evidence record. No push, PR creation or merge is authorized.
+
+
+The final sign typography follow-up passed 14 focused painter/feedback cases;
+the distinct checkpoint-score correction passed the audio consistency check and
+10 feedback/capture tests. Final Android Debug and signed iOS Profile builds
+passed, including packaged audio hash verification. The iOS Profile app was
+installed in place on the owner's iPhone 16 Pro (iOS 26.6.1). After the owner
+unlocked the phone, CoreDevice successfully launched Wanderfold. Installation
+and launch do not imply physical gameplay acceptance. No app data was cleared.
+
+The owner-feedback checkpoints are `210dc25` (input/editor), `07ed778` (chapter
+feedback and audio integration), and the final score/delivery commit in local
+history. The last checkpoint isolates the explicit regional arrival scores and
+can be reverted without removing the other UI and gameplay feedback.
