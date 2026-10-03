@@ -206,15 +206,10 @@ stage('homeward-light', '4-4 · Homeward Light', 74, 26,
       .spike('harbour-spike', 69, 15);
   });
 
-// Existing background marks are retained as authoring data below; no asset is
-// replaced by this map migration. These cells are decorative, never colliders.
-const decorations = {"sway-channel":{"back":[],"front":[]},"windridge-walk":{"back":[],"front":[]},"prism-observatory":{"back":[[3,8,"cloud"],[23,8,"cloud"],[28,9,"star"],[7,10,"cloud"],[16,10,"star"],[12,11,"star"],[31,11,"cloud"],[10,12,"star"],[20,12,"star"],[11,13,"gear"],[34,13,"star"],[20,15,"gear"]],"front":[]},"chime-relay":{"back":[[12,8,"cloud"],[3,10,"cloud"],[24,10,"cloud"],[15,11,"star"],[29,12,"star"],[7,13,"star"],[33,13,"cloud"],[21,14,"fan"],[18,15,"fan"],[38,15,"star"],[26,16,"fan"],[8,17,"fan"]],"front":[]},"wind-and-colour":{"back":[[29,9,"cloud"],[18,10,"cloud"],[8,11,"cloud"],[34,12,"star"],[3,13,"star"],[26,14,"star"],[16,16,"fan"],[21,16,"fan"],[12,17,"fan"],[5,20,"fan"]],"front":[]},"needle-walk":{"back":[[15,6,"cloud"],[3,7,"cloud"],[33,7,"cloud"],[9,9,"star"],[18,9,"star"],[38,11,"star"],[29,13,"star"],[5,14,"gear"],[13,14,"gear"],[24,14,"star"],[21,15,"gear"]],"front":[]},"resonant-isles":{"back":[[32,6,"cloud"],[10,7,"cloud"],[21,8,"cloud"],[4,9,"star"],[28,9,"star"],[16,10,"star"],[38,12,"star"],[33,13,"fan"],[8,14,"fan"],[11,15,"fan"],[24,15,"fan"]],"front":[]},"homeward-light":{"back":[[70,6,"cloud"],[31,8,"cloud"],[63,8,"cloud"],[17,9,"cloud"],[25,10,"star"],[46,10,"cloud"],[3,11,"cloud"],[11,11,"star"],[36,12,"star"],[59,12,"star"],[71,12,"star"],[27,14,"gear"],[52,14,"star"],[8,16,"fan"],[13,16,"gear"],[39,16,"fan"],[42,17,"fan"],[4,20,"fan"]],"front":[]}};
-
+// CampusScene disables decoration painting. Keep empty layers on regeneration;
+// tutorial marks, beams and mechanism feedback come from retained entities.
 for (const { room, summary, briefing } of rooms) {
   const document = room.document;
-  for (const [layer, points] of Object.entries(decorations[room.id] ?? {})) {
-    for (const [x, y, kind] of points) document.decorations[layer][y * document.dimensions.width + x] = kind;
-  }
   parseLevelV2(document, 'playable');
   const entry = manifest.levels.find(level => level.id === room.id);
   if (!entry) throw new Error(`Missing stage ${room.id}`);
