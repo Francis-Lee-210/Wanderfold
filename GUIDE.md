@@ -715,16 +715,19 @@ all-feature regression evidence is present.
 ### Wanderfold provider setup checkpoint — 3 October 2026
 
 The owner selected `wanderfold` as the deployment service name and purchased
-`wanderfold.app` through Cloudflare. This changes deployment resource names and
-public configuration, not the repository name, database schema, internal
-`swaybound` database name, mobile save identifiers or existing gameplay behavior.
+`wanderfold.app` through Cloudflare. The owner also selected `wanderfold` as the
+production PostgreSQL database name before creation. Deployment resource names
+and public configuration change; the repository name, database schema, local
+`swaybound` and `swaybound_test` databases, mobile save identifiers and existing
+gameplay behavior remain unchanged.
 
 | Item | Selected value and verified boundary |
 | --- | --- |
 | Render project | Owner-created `COMPSCI734 Project`; the current creation form is in its default `Production` environment. This label is not release acceptance. |
 | GitHub source | `feat/105-public-deployment` is pushed; implementation commit `59df17b`. The refreshed Render form recognizes this branch and its root `Dockerfile`. |
 | Web service | `wanderfold`, Docker, Singapore, `0.5c-512mb` at the owner-selected US$7/month. Creation has not been submitted. |
-| Database | Proposed Render resource name `wanderfold-db`, PostgreSQL 16, Singapore, `0.1c-256mb`, 1 GB. Paid creation still needs owner approval. |
+| Database | Created `wanderfold-db`, database name `wanderfold`, PostgreSQL 16, Singapore, `0.1c-256mb`, 1 GB; dashboard status is Available. The owner approved the US$6/month compute plan; storage is US$0.30/month, US$6.30/month total before other charges. Actual plan/storage were checked after creation. |
+| Database network | This database's inbound IP allow list is empty; the dashboard confirms external traffic is not allowed. Same-region Render internal connections remain the intended application path. Workspace and environment rules were not changed. |
 | Canonical application origin | Planned `https://wanderfold.app`, shared by Web/API/auth. It is not live or HTTPS-verified yet. |
 | DNS | Cloudflare registration is Active. The owner approved the four records below; all four are published and their public DNS answers match the expected values. No pre-existing records were replaced. |
 | Sending domain | `mail.wanderfold.app` added to Resend in Tokyo (`ap-northeast-1`); verification was submitted, and the dashboard still reports Pending at this checkpoint. |
@@ -774,8 +777,14 @@ testing cookies or generating account links. Keep this setup isolated from any
 other existing Render services. Any separate staging deployment must use its own
 origin, DB and secrets.
 
-Next prerequisites: obtain normal branch review, validate the image, approve the
-database charge, wait for Resend domain verification, create a sending-only
+Database availability confirms provisioning only. No application connection,
+migration, production data import, backup/restore drill or Web deployment was
+performed during this database-name change. Local development/test databases and
+their scripts remain unchanged.
+
+Next prerequisites: obtain normal branch review, validate the image, configure
+and verify the database connection/migrations, wait for Resend domain verification,
+create a sending-only
 Resend key restricted to `mail.wanderfold.app`, and place independent secrets in
 the service environment. Configure health `/api/v1/ready`, the documented separate
 Prisma pre-deploy migration and auto-deploy Off before the first intentional deploy.

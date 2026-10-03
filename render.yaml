@@ -46,7 +46,7 @@ databases:
     plan: 0.1c-256mb
     region: singapore
     postgresMajorVersion: '16'
-    databaseName: swaybound
+    databaseName: wanderfold
     diskSizeGB: 1
     storageAutoscalingEnabled: false
     ipAllowList: []
