@@ -1,9 +1,11 @@
 # Initial Wanderfold deployment template. Review the paid resources in GUIDE.md before
 # applying. Auto-deploy stays off until exact-commit release checks are in place.
+# Apply the main-branch configuration only after the deployment work is merged.
 services:
   - type: web
     name: wanderfold
     runtime: docker
+    branch: main
     plan: 0.5c-512mb
     region: singapore
     dockerfilePath: ./Dockerfile

@@ -1,5 +1,5 @@
 /// The API destination comes from the build, never from a QR code or link.
-/// Local development remains opt-in loopback HTTP; hosted builds require HTTPS.
+/// Builds default to Wanderfold; local development explicitly selects loopback.
 class WorkshopEndpoint {
   WorkshopEndpoint.local([Uri? value])
     : origin = value ?? Uri.parse('http://127.0.0.1:3000'),
@@ -27,10 +27,22 @@ class WorkshopEndpoint {
   }
 
   factory WorkshopEndpoint.fromBuild() {
-    const value = String.fromEnvironment('SWAYBOUND_API_ORIGIN');
-    return value.isEmpty
-        ? WorkshopEndpoint.local()
-        : WorkshopEndpoint.hosted(value);
+    const value = String.fromEnvironment(
+      'SWAYBOUND_API_ORIGIN',
+      defaultValue: 'https://wanderfold.app',
+    );
+    return WorkshopEndpoint.configured(value);
+  }
+
+  factory WorkshopEndpoint.configured(String value) {
+    final uri = Uri.parse(value);
+    if (uri.scheme == 'http' && uri.host == '127.0.0.1') {
+      if (uri.origin != value) {
+        throw ArgumentError('The local workshop must use an exact origin.');
+      }
+      return WorkshopEndpoint.local(uri);
+    }
+    return WorkshopEndpoint.hosted(value);
   }
 
   final Uri origin;
