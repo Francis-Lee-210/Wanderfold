@@ -1,0 +1,570 @@
+{
+  "recordedAt": "2026-10-03T10:49:36.345122+00:00",
+  "branch": "codex/theme-map-editor",
+  "baseCommit": "0910d013986c38a8c148d33bd8bea3f93ca92785",
+  "sourceState": "Locally verified implementation on codex/theme-map-editor; checks ran before the final source/evidence commit. No production release, push or merge is claimed.",
+  "acceptance": "Theme editor/runtime and test CHECK validated; awaiting team-owned phone connectivity push, platform access/release and physical phone chain",
+  "toolchains": {
+    "node": "24.20.0",
+    "flutter": "3.47.2",
+    "dart": "3.13.2",
+    "environmentOverrides": [
+      "SWAYBOUND_NODE_BIN",
+      "SWAYBOUND_FLUTTER_SDK",
+      "XDG_CONFIG_HOME"
+    ],
+    "apiEnvironment": "Existing ignored primary-checkout environment; PORT/BETTER_AUTH_URL/WEB_ORIGIN overridden to3000/3000/5173; dedicated TEST_DATABASE_URL retained"
+  },
+  "checks": [
+    {
+      "command": "bash scripts/node-tool.sh npm run check",
+      "status": "passed",
+      "exitCode": 0,
+      "webTests": 402,
+      "apiUnitTests": 12,
+      "contractTests": 68,
+      "includes": [
+        "asset/provenance checks",
+        "lint",
+        "typecheck",
+        "generated artifacts",
+        "compiled desktop runtime",
+        "production builds"
+      ],
+      "evidence": "node-check.txt"
+    },
+    {
+      "command": "bash scripts/node-tool.sh npm run test:desktop-playtest --workspace @journalocracy/web",
+      "status": "passed",
+      "exitCode": 0,
+      "engineChecks": 38,
+      "compiledMaps": 20,
+      "mechanismStations": 17,
+      "vehicles": 2,
+      "alpineRegions": 4,
+      "roundDoorMaps": 7,
+      "boundary": "Compiled shared physics and bridge checks; no real phone completion",
+      "evidence": "desktop-check.txt"
+    },
+    {
+      "command": "bash scripts/node-tool.sh npm run test:responsive --workspace @journalocracy/web",
+      "status": "passed",
+      "exitCode": 0,
+      "browsers": [
+        "Chromium",
+        "WebKit"
+      ],
+      "widths": [
+        360,
+        390,
+        768,
+        899,
+        900,
+        1280,
+        1440
+      ],
+      "evidence": "responsive.txt"
+    },
+    {
+      "command": "bash scripts/node-tool.sh npm run db:migrate:test --workspace @journalocracy/api",
+      "status": "passed",
+      "pendingMigrationApplied": true,
+      "exitCode": 0,
+      "migrations": 7,
+      "scope": "Dedicated loopback swaybound_test only; explicit user approval on 3 October2026",
+      "evidence": "database-migration.txt"
+    },
+    {
+      "command": "bash scripts/node-tool.sh npm run test:integration --workspace @journalocracy/api",
+      "status": "passed",
+      "passed": 98,
+      "failed": 0,
+      "database": "dedicated swaybound_test",
+      "reports": "Explicit synthetic protocol fixtures",
+      "exitCode": 0,
+      "evidence": "api-integration.txt"
+    },
+    {
+      "command": "bash scripts/flutter-tool.sh analyze --no-pub",
+      "status": "passed",
+      "exitCode": 0,
+      "issues": 0,
+      "evidence": "flutter-analyze.txt"
+    },
+    {
+      "command": "bash scripts/flutter-tool.sh test --no-pub",
+      "status": "passed",
+      "exitCode": 0,
+      "passed": 1033,
+      "skipped": 3,
+      "failed": 0,
+      "boundary": "Includes actual asset/pixel rendering and fake native-device lifecycle tests; not physical hardware acceptance"
+    },
+    {
+      "command": "bash scripts/node-tool.sh node apps/web/scripts/theme-authoring-browser-check.mjs",
+      "status": "passed",
+      "scenarios": 20,
+      "browsers": [
+        "Chromium",
+        "WebKit"
+      ],
+      "screenshots": 14,
+      "report": "browser-results.json",
+      "boundary": "account-browser-fixture.mjs intercepts a fictional verified author and in-memory draft API. No local API listener, account, database, mail, publication, or deployment is used."
+    },
+    {
+      "command": "git diff --check",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "command": "bash scripts/node-tool.sh npm run lint --workspace @journalocracy/api",
+      "status": "passed",
+      "exitCode": 0,
+      "reason": "New three-theme HTTP smoke script"
+    }
+  ],
+  "httpChecks": {
+    "http-smoke": {
+      "command": "bash scripts/node-tool.sh node apps/api/scripts/http-smoke.mjs",
+      "result": {
+        "status": "passed",
+        "transport": "actual loopback HTTP",
+        "mail": "local capture",
+        "mapHash": "552993f42d1f8c4a9c5375687911956dc178a2883eaab41f1786a407b2859645",
+        "savedRevision": 2,
+        "staleSaveStatus": 409
+      }
+    },
+    "playtest-http-smoke": {
+      "command": "bash scripts/node-tool.sh node apps/api/scripts/playtest-http-smoke.mjs",
+      "result": {
+        "status": "passed",
+        "transport": "actual loopback HTTP",
+        "resultOrigin": "synthetic protocol fixture; not a simulator playthrough",
+        "snapshotHash": "552993f42d1f8c4a9c5375687911956dc178a2883eaab41f1786a407b2859645",
+        "snapshotRevision": 1,
+        "currentDraftRevision": 2,
+        "independentDeviceGrants": 2,
+        "acceptedReports": 1,
+        "reportStatuses": [
+          201,
+          200,
+          409
+        ],
+        "revokedResolveStatus": 404
+      }
+    },
+    "publication-http-smoke": {
+      "command": "bash scripts/node-tool.sh node apps/api/scripts/publication-http-smoke.mjs",
+      "result": {
+        "status": "passed",
+        "transport": "actual loopback HTTP on isolated port 3011",
+        "database": "swaybound_test",
+        "accounts": 3,
+        "publishedVersions": 2,
+        "snapshotHash": "552993f42d1f8c4a9c5375687911956dc178a2883eaab41f1786a407b2859645",
+        "oldVersionUnchanged": true,
+        "hiddenAndBlockedIndependent": true,
+        "reportResolution": "action_taken",
+        "scope": "HTTP protocol and persistence only; no browser or mobile gameplay claim",
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/api/auth/sign-up/email",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/api/auth/sign-in/email",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/api/auth/sign-up/email",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/api/auth/sign-in/email",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/api/auth/sign-up/email",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/api/auth/sign-in/email",
+            "status": 200
+          },
+          {
+            "method": "PUT",
+            "path": "/api/v1/author-profile",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/drafts",
+            "status": 201
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/drafts/2605b225-93ef-4c19-ab18-93a1b1d8859d/submissions",
+            "status": 201
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/community/publications/b1b631a6-0635-403a-aa0d-a68a9685dc86",
+            "status": 404
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/moderation/submissions/806c8055-510c-4ad4-a0e0-8a2e21d06ca0/decision",
+            "status": 403
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/submissions/806c8055-510c-4ad4-a0e0-8a2e21d06ca0",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/moderation/submissions/806c8055-510c-4ad4-a0e0-8a2e21d06ca0/decision",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/community/publications/b1b631a6-0635-403a-aa0d-a68a9685dc86/versions/1",
+            "status": 200
+          },
+          {
+            "method": "PUT",
+            "path": "/api/v1/drafts/2605b225-93ef-4c19-ab18-93a1b1d8859d",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/drafts/2605b225-93ef-4c19-ab18-93a1b1d8859d/submissions",
+            "status": 201
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/moderation/submissions/7ac0e959-f522-4d41-be5f-e7925831316f/decision",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/community/publications/b1b631a6-0635-403a-aa0d-a68a9685dc86",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/community/publications/b1b631a6-0635-403a-aa0d-a68a9685dc86/versions/1",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/community/publications/b1b631a6-0635-403a-aa0d-a68a9685dc86/versions/1/reports",
+            "status": 201
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/community/publications/b1b631a6-0635-403a-aa0d-a68a9685dc86/versions/1/reports",
+            "status": 200
+          },
+          {
+            "method": "PATCH",
+            "path": "/api/v1/author/publications/b1b631a6-0635-403a-aa0d-a68a9685dc86/visibility",
+            "status": 200
+          },
+          {
+            "method": "PATCH",
+            "path": "/api/v1/moderation/publications/b1b631a6-0635-403a-aa0d-a68a9685dc86/visibility",
+            "status": 200
+          },
+          {
+            "method": "PATCH",
+            "path": "/api/v1/author/publications/b1b631a6-0635-403a-aa0d-a68a9685dc86/visibility",
+            "status": 409
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/moderation/reports/12ee1e83-cd41-4093-a467-93e0af291b4e/resolution",
+            "status": 200
+          },
+          {
+            "method": "PATCH",
+            "path": "/api/v1/moderation/publications/b1b631a6-0635-403a-aa0d-a68a9685dc86/visibility",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/community/publications/b1b631a6-0635-403a-aa0d-a68a9685dc86",
+            "status": 404
+          },
+          {
+            "method": "PATCH",
+            "path": "/api/v1/author/publications/b1b631a6-0635-403a-aa0d-a68a9685dc86/visibility",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/community/publications/b1b631a6-0635-403a-aa0d-a68a9685dc86",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/community/my-reports",
+            "status": 200
+          }
+        ]
+      },
+      "environmentOverride": {
+        "SWAYBOUND_PUBLICATION_SMOKE_PORT": "3011"
+      }
+    },
+    "public-play-http-smoke": {
+      "command": "bash scripts/node-tool.sh node apps/api/scripts/public-play-http-smoke.mjs",
+      "result": {
+        "status": "passed",
+        "transport": "actual compiled loopback HTTP on isolated port 3002",
+        "database": "swaybound_test",
+        "accounts": 3,
+        "approvedVersions": 2,
+        "oldVersionUnchanged": true,
+        "concurrentResultRetry": [
+          200,
+          201
+        ],
+        "ownerResults": 2,
+        "snapshotHash": "552993f42d1f8c4a9c5375687911956dc178a2883eaab41f1786a407b2859645",
+        "hiddenAndBlockedRejectNewStarts": true,
+        "issuedOfflineResultAccepted": true,
+        "scope": "Synthetic protocol reports and persistence only; no actual gameplay or hardware claim",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/v1/ready",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/api/auth/sign-up/email",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/api/auth/sign-in/email",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/api/auth/sign-up/email",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/api/auth/sign-in/email",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/api/auth/sign-up/email",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/api/auth/sign-in/email",
+            "status": 200
+          },
+          {
+            "method": "PUT",
+            "path": "/api/v1/author-profile",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/drafts",
+            "status": 201
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/drafts/62b1ceec-2764-402e-914e-4e605d51d459/submissions",
+            "status": 201
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/community/publications/1361cadb-a27e-4f35-9870-d54a62f0c58f/versions/1/play-grants",
+            "status": 404
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/moderation/submissions/b8f3b49b-d35d-421c-ad6f-7f83ac4d31fb/decision",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/community/publications/1361cadb-a27e-4f35-9870-d54a62f0c58f/versions/1",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/community/publications/1361cadb-a27e-4f35-9870-d54a62f0c58f/versions/1/play-grants",
+            "status": 201
+          },
+          {
+            "method": "PUT",
+            "path": "/api/v1/drafts/62b1ceec-2764-402e-914e-4e605d51d459",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/drafts/62b1ceec-2764-402e-914e-4e605d51d459/submissions",
+            "status": 201
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/moderation/submissions/44fb5e51-e398-46a4-9b89-f44c4c4a76d7/decision",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/community/publications/1361cadb-a27e-4f35-9870-d54a62f0c58f",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/community/publications/1361cadb-a27e-4f35-9870-d54a62f0c58f/versions/1",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/community/play-grants/1b2341e8-5a06-42b2-ac60-0fa13ee521e2/results",
+            "status": 401
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/community/play-grants/1b2341e8-5a06-42b2-ac60-0fa13ee521e2/results",
+            "status": 409
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/community/play-grants/1b2341e8-5a06-42b2-ac60-0fa13ee521e2/results",
+            "status": 201
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/community/play-grants/1b2341e8-5a06-42b2-ac60-0fa13ee521e2/results",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/community/play-grants/1b2341e8-5a06-42b2-ac60-0fa13ee521e2/results",
+            "status": 409
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/author/publications/1361cadb-a27e-4f35-9870-d54a62f0c58f/play-results",
+            "status": 404
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/author/publications/1361cadb-a27e-4f35-9870-d54a62f0c58f/play-results",
+            "status": 401
+          },
+          {
+            "method": "PATCH",
+            "path": "/api/v1/author/publications/1361cadb-a27e-4f35-9870-d54a62f0c58f/visibility",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/community/publications/1361cadb-a27e-4f35-9870-d54a62f0c58f/versions/1/play-grants",
+            "status": 404
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/community/play-grants/1b2341e8-5a06-42b2-ac60-0fa13ee521e2/results",
+            "status": 200
+          },
+          {
+            "method": "PATCH",
+            "path": "/api/v1/moderation/publications/1361cadb-a27e-4f35-9870-d54a62f0c58f/visibility",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/community/publications/1361cadb-a27e-4f35-9870-d54a62f0c58f/versions/1/play-grants",
+            "status": 404
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/community/play-grants/1b2341e8-5a06-42b2-ac60-0fa13ee521e2/results",
+            "status": 201
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/author/publications/1361cadb-a27e-4f35-9870-d54a62f0c58f/play-results?version=1",
+            "status": 200
+          }
+        ]
+      }
+    },
+    "theme-chain-http-smoke": {
+      "command": "bash scripts/node-tool.sh node apps/api/scripts/theme-chain-http-smoke.mjs",
+      "status": "passed",
+      "report": "theme-http-results.json",
+      "transport": "actual loopback HTTP at http://127.0.0.1:3012",
+      "database": "127.0.0.1/swaybound_test",
+      "requests": 74,
+      "themes": [
+        "glowworm-cave",
+        "alpine-storm",
+        "round-door-volcanic"
+      ],
+      "boundary": "Explicit synthetic reports and fictional independent moderator; no physical phone gameplay or human moderation"
+    }
+  },
+  "databaseConstraintEvidence": "database-constraint.json",
+  "remaining": [
+    "After the other member pushes phone QR/network changes, integrate and verify them with existing public deployment and theme implementation",
+    "Release verified source and approved CHECK migration to wanderfold.app after platform access is supplied",
+    "Real QR/PIN phone completion and independently reviewed fixed public play for each theme",
+    "Physical sensor/permission/calibration/pause/recovery acceptance"
+  ],
+  "deploymentPerformed": false,
+  "physicalCompletionClaimed": false,
+  "existingProductionHost": {
+    "origin": "https://wanderfold.app",
+    "readOnlyReadyStatus": 200,
+    "response": {
+      "status": "ready",
+      "mail": "available"
+    },
+    "themeReleasePerformed": false
+  },
+  "connectivityOwner": "Another team member, confirmed by user; not yet pushed",
+  "transportChangedByThisTask": false,
+  "databaseApplications": {
+    "test": {
+      "database": "swaybound_test",
+      "migration": "20261003000000_theme_snapshot_capabilities",
+      "status": "applied",
+      "followupIntegrationTests": 98
+    },
+    "localApp": {
+      "database": "swaybound",
+      "migration": "20261003000000_theme_snapshot_capabilities",
+      "status": "applied",
+      "transport": "loopback only",
+      "command": "bash scripts/node-tool.sh npm run db:migrate --workspace @journalocracy/api",
+      "evidence": "local-app-migration.txt"
+    },
+    "production": {
+      "origin": "https://wanderfold.app",
+      "status": "not-applied-by-this-task"
+    }
+  }
+}

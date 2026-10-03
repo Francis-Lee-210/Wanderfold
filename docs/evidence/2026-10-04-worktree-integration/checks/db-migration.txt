@@ -1,0 +1,13 @@
+
+> @journalocracy/api@0.0.0 db:migrate:test
+> node scripts/with-test-db.mjs prisma migrate deploy
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "swaybound_test", schema "public" at "127.0.0.1:55438"
+
+7 migrations found in prisma/migrations
+
+
+No pending migrations to apply.

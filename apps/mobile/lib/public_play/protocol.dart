@@ -171,10 +171,7 @@ class PublicStage extends PublicPublication {
         ? (document as LevelDocumentV2).toJson()
         : (document as LevelDocumentV1).toJson(),
   };
-  factory PublicStage.parse(
-    Object? value, {
-    Set<ComponentKind> components = localPlaytestComponents,
-  }) {
+  factory PublicStage.parse(Object? value, {Set<ComponentKind>? components}) {
     final row = playtestObject(value, ['id', 'author', 'version', 'document']);
     final publication = PublicPublication.parse({
       'id': row['id'],
@@ -194,10 +191,9 @@ class PublicStage extends PublicPublication {
         final level = LevelDocumentV2.parse(row['document']);
         document = level;
         hash = level.contentHash;
-        if (level.retiredCameraIssues.isNotEmpty ||
-            level.title != version.title ||
+        validateLocalPlaytestRuntime(level, components: components);
+        if (level.title != version.title ||
             level.rulesVersion != version.rulesVersion ||
-            level.entities.any((entity) => !components.contains(entity.kind)) ||
             level.assetPackId != version.snapshot['assetPackId']) {
           publicInvalid('This app does not support the public stage.');
         }
@@ -208,12 +204,27 @@ class PublicStage extends PublicPublication {
                 .toList()
               ..sort();
       }
-    } on LevelFormatException {
+    } on LevelFormatException catch (error) {
+      if (error.issues.any(
+        (issue) => const {
+          'THEME',
+          'ALPINE_BACKGROUND',
+          'RULES_VERSION',
+          'ASSET_PACK',
+          'DEFINITION_VERSION',
+        }.contains(issue.code),
+      )) {
+        publicInvalid(
+          'Update the app: this public map requests an unsupported scene, background or mechanism version.',
+        );
+      }
       publicInvalid('The public map is invalid or incomplete.');
     }
     final declared = version.sources.map((source) => source.name).toList()
       ..sort();
-    if (version.snapshot['assetPackId'] != 'paper-theatre-v1' ||
+    if (!localPlaytestComponentsByPack.containsKey(
+          version.snapshot['assetPackId'],
+        ) ||
         canonicalLevelJson(sources) != canonicalLevelJson(declared) ||
         hash != version.contentHash) {
       publicInvalid(

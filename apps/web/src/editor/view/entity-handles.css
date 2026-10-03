@@ -1,0 +1,16 @@
+.entity-handles { position: absolute; inset: 0; pointer-events: none; }
+.entity-handle-leaders { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.entity-handle-leaders line { stroke: #223c42; stroke-width: 1; stroke-dasharray: 2 2; }
+.entity-geometry-handle { position: absolute; width: 24px; height: 24px; min-width: 24px; min-height: 24px; padding: 0; transform: translate(-50%, -50%); border: 1px solid #223c42; border-radius: 4px; background: #fff8eb; color: #223c42; line-height: 1; pointer-events: auto; touch-action: none; z-index: 3; }
+.entity-geometry-handle:focus-visible { outline: 3px solid #eab85f; outline-offset: 2px; }
+.entity-size-left, .entity-size-right { cursor: ew-resize; }
+.entity-size-top, .entity-size-bottom { cursor: ns-resize; }
+.entity-move-handle { background: #223c42; color: #fff8eb; cursor: move; }
+.entity-move-handle span { display: flex; align-items: center; justify-content: center; }
+.entity-track-handle { border-radius: 50%; background: #eab85f; font-weight: 700; cursor: move; }
+.entity-track-handle.is-start { border-width: 2px; }
+.entity-track-handle.is-end { border-style: dashed; }
+.geometry-canvas-caption { position: absolute; left: 12px; bottom: 60px; padding: 8px 12px; max-width: min(460px, calc(100% - 24px)); background: #fff8eb; color: #223c42; border: 1px solid #b4ac9c; border-radius: 4px; pointer-events: none; font-size: 12px; }
+.geometry-canvas-caption.is-invalid { border-color: #aa5250; }
+.resize-canvas-actions { position: absolute; top: 80px; left: 12px; right: 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; width: fit-content; max-width: calc(100% - 24px); padding: 8px; background: #fff8eb; border: 1px solid #b4ac9c; border-radius: 4px; z-index: 4; }
+.resize-canvas-actions span { font-size: 12px; }

@@ -1,0 +1,24 @@
+.inspector-title .large-symbol > .material-icon {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+.entity-list button > .scene-material {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 7px;
+}
+
+.entity-list .scene-material > .material-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+
+.entity-list .scene-material > span {
+  min-width: 0;
+}

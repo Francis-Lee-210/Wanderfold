@@ -955,8 +955,193 @@
                 "const": "railPlatform"
               },
               "definitionVersion": {
+                "const": 1
+              },
+              "x": {
                 "type": "integer",
-                "enum": [1]
+                "minimum": 0,
+                "maximum": 1364
+              },
+              "y": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1023
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 8
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1
+              },
+              "rotation": {
+                "const": 0
+              },
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["speed"],
+                "properties": {
+                  "speed": {
+                    "type": "integer",
+                    "minimum": 16,
+                    "maximum": 256
+                  }
+                }
+              },
+              "binding": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "activation": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["x","y","width","height"],
+                "properties": {
+                  "x": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1364
+                  },
+                  "y": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1023
+                  },
+                  "width": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1365
+                  },
+                  "height": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1024
+                  }
+                }
+              },
+              "track": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 8,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["x","y"],
+                  "properties": {
+                    "x": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1364
+                    },
+                    "y": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1023
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id","kind","definitionVersion","x","y","width","height","rotation","parameters","binding","activation","track"],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "kind": {
+                "const": "railPlatform"
+              },
+              "definitionVersion": {
+                "const": 2
+              },
+              "x": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1364
+              },
+              "y": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1023
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 8
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1
+              },
+              "rotation": {
+                "const": 0
+              },
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["speed"],
+                "properties": {
+                  "speed": {
+                    "type": "integer",
+                    "minimum": 16,
+                    "maximum": 256
+                  }
+                }
+              },
+              "binding": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "activation": {
+                "type": "null"
+              },
+              "track": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 8,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["x","y"],
+                  "properties": {
+                    "x": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1364
+                    },
+                    "y": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1023
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id","kind","definitionVersion","x","y","width","height","rotation","parameters","binding","activation","track"],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "kind": {
+                "const": "ferryPlatform"
+              },
+              "definitionVersion": {
+                "const": 1
               },
               "x": {
                 "type": "integer",
@@ -1061,8 +1246,7 @@
                 "const": "ferryPlatform"
               },
               "definitionVersion": {
-                "type": "integer",
-                "enum": [1]
+                "const": 2
               },
               "x": {
                 "type": "integer",
@@ -1104,31 +1288,7 @@
                 "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
               },
               "activation": {
-                "type": "object",
-                "additionalProperties": false,
-                "required": ["x","y","width","height"],
-                "properties": {
-                  "x": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 1364
-                  },
-                  "y": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 1023
-                  },
-                  "width": {
-                    "type": "integer",
-                    "minimum": 1,
-                    "maximum": 1365
-                  },
-                  "height": {
-                    "type": "integer",
-                    "minimum": 1,
-                    "maximum": 1024
-                  }
-                }
+                "type": "null"
               },
               "track": {
                 "type": "array",
@@ -1167,8 +1327,7 @@
                 "const": "tiltElevator"
               },
               "definitionVersion": {
-                "type": "integer",
-                "enum": [1]
+                "const": 1
               },
               "x": {
                 "type": "integer",
@@ -1270,11 +1429,91 @@
                 "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
               },
               "kind": {
+                "const": "tiltElevator"
+              },
+              "definitionVersion": {
+                "const": 2
+              },
+              "x": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1364
+              },
+              "y": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1023
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 8
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1
+              },
+              "rotation": {
+                "const": 0
+              },
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["speed"],
+                "properties": {
+                  "speed": {
+                    "type": "integer",
+                    "minimum": 16,
+                    "maximum": 192
+                  }
+                }
+              },
+              "binding": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "activation": {
+                "type": "null"
+              },
+              "track": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 8,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["x","y"],
+                  "properties": {
+                    "x": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1364
+                    },
+                    "y": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1023
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id","kind","definitionVersion","x","y","width","height","rotation","parameters","binding","activation","track"],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "kind": {
                 "const": "windField"
               },
               "definitionVersion": {
-                "type": "integer",
-                "enum": [1]
+                "const": 1
               },
               "x": {
                 "type": "integer",
@@ -1344,6 +1583,90 @@
                     "maximum": 1024
                   }
                 }
+              },
+              "track": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["x","y"],
+                  "properties": {
+                    "x": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1364
+                    },
+                    "y": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1023
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id","kind","definitionVersion","x","y","width","height","rotation","parameters","binding","activation","track"],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "kind": {
+                "const": "windField"
+              },
+              "definitionVersion": {
+                "const": 2
+              },
+              "x": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1364
+              },
+              "y": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1023
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 16
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 16
+              },
+              "rotation": {
+                "const": 0
+              },
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["force","axis"],
+                "properties": {
+                  "force": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1200
+                  },
+                  "axis": {
+                    "enum": ["horizontal","vertical"]
+                  }
+                }
+              },
+              "binding": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "activation": {
+                "type": "null"
               },
               "track": {
                 "type": "array",
@@ -2912,8 +3235,7 @@
                 "const": "pressureLift"
               },
               "definitionVersion": {
-                "type": "integer",
-                "enum": [1]
+                "const": 1
               },
               "x": {
                 "type": "integer",
@@ -2985,6 +3307,92 @@
                     "maximum": 1024
                   }
                 }
+              },
+              "track": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 8,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["x","y"],
+                  "properties": {
+                    "x": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1364
+                    },
+                    "y": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1023
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id","kind","definitionVersion","x","y","width","height","rotation","parameters","binding","activation","track"],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "kind": {
+                "const": "pressureLift"
+              },
+              "definitionVersion": {
+                "const": 2
+              },
+              "x": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1364
+              },
+              "y": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1023
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 8
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1
+              },
+              "rotation": {
+                "const": 0
+              },
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["ballast","speed"],
+                "properties": {
+                  "ballast": {
+                    "type": "integer",
+                    "minimum": -1000,
+                    "maximum": 1000
+                  },
+                  "speed": {
+                    "type": "integer",
+                    "minimum": 16,
+                    "maximum": 192
+                  }
+                }
+              },
+              "binding": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "activation": {
+                "type": "null"
               },
               "track": {
                 "type": "array",
@@ -4880,7 +5288,180 @@
       }
     },
     "themeId": {
-      "enum": ["round-door-pastoral","round-door-volcanic","alpine-rain","alpine-snow","alpine-storm","alpine-cliff"]
+      "enum": ["glowworm-outdoor","glowworm-cave","round-door-pastoral","round-door-volcanic","alpine-rain","alpine-snow","alpine-storm","alpine-cliff"]
+    },
+    "alpineBackground": {
+      "const": "mountain-modules-v1"
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": ["themeId"],
+        "properties": {
+          "themeId": {
+            "const": "glowworm-outdoor"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "assetPackId": {
+            "const": "glowworm-gouache-v1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["themeId"],
+        "properties": {
+          "themeId": {
+            "const": "glowworm-cave"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "assetPackId": {
+            "const": "glowworm-gouache-v1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["themeId"],
+        "properties": {
+          "themeId": {
+            "const": "round-door-pastoral"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "assetPackId": {
+            "const": "round-door-gouache-v1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["themeId"],
+        "properties": {
+          "themeId": {
+            "const": "round-door-volcanic"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "assetPackId": {
+            "const": "round-door-gouache-v1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["themeId"],
+        "properties": {
+          "themeId": {
+            "const": "alpine-rain"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "assetPackId": {
+            "const": "alpine-gouache-v1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["themeId"],
+        "properties": {
+          "themeId": {
+            "const": "alpine-snow"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "assetPackId": {
+            "const": "alpine-gouache-v1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["themeId"],
+        "properties": {
+          "themeId": {
+            "const": "alpine-storm"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "assetPackId": {
+            "const": "alpine-gouache-v1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["themeId"],
+        "properties": {
+          "themeId": {
+            "const": "alpine-cliff"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "assetPackId": {
+            "const": "alpine-gouache-v1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["alpineBackground"],
+        "properties": {
+          "alpineBackground": {}
+        }
+      },
+      "then": {
+        "required": ["themeId"],
+        "properties": {
+          "assetPackId": {
+            "const": "alpine-gouache-v1"
+          },
+          "themeId": {
+            "enum": ["alpine-rain","alpine-snow","alpine-storm","alpine-cliff"]
+          },
+          "dimensions": {
+            "type": "object",
+            "properties": {
+              "width": {
+                "const": 32
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 12,
+                "maximum": 512
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

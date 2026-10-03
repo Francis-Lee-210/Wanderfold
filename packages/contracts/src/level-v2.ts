@@ -1,4 +1,5 @@
 import { LEVEL_THEMES, type LevelThemeId } from './themes.js';
+import { ALPINE_BACKGROUND, type AlpineBackground } from './alpine-background.js';
 import { canonicalJson } from './canonical-json.js';
 import { CHANNELS, COMPONENTS, componentDefaults } from './catalogue.js';
 import type { ChannelSource, ComponentDefinition, ComponentKind, FallbackControl, ParameterValue } from './catalogue.js';
@@ -35,12 +36,30 @@ export interface LevelEntity extends GridRect {
   readonly activation: GridRect | null;
   readonly track: readonly GridPoint[];
 }
+/** Versioned platform control area. Its logical top may extend above the map. */
+export function isMovingMarkedShore(entity: Pick<LevelEntity, 'kind' | 'definitionVersion'>): boolean {
+  return entity.definitionVersion === 2 && ['railPlatform', 'pressureLift', 'ferryPlatform', 'tiltElevator'].includes(entity.kind);
+}
+/** Version 2 wind owns the exact field rectangle; no separate authored shore. */
+export function isWindFieldControl(entity: Pick<LevelEntity, 'kind' | 'definitionVersion'>): boolean {
+  return entity.kind === 'windField' && entity.definitionVersion === 2;
+}
+/** Grid coordinates, including fractional current positions during playback. */
+export function markedShoreBounds(entity: Pick<LevelEntity, 'kind' | 'definitionVersion' | 'x' | 'y' | 'width' | 'height' | 'activation'>, position: GridPoint = entity): GridRect | null {
+  if (isWindFieldControl(entity)) return { x: entity.x, y: entity.y, width: entity.width, height: entity.height };
+  if (isMovingMarkedShore(entity)) return { x: position.x, y: position.y - 4, width: entity.width, height: 5 };
+  if (!entity.activation) return null;
+  return entity.kind === 'ferryPlatform' || entity.kind === 'tiltElevator'
+    ? { ...entity.activation, x: entity.activation.x + position.x - entity.x, y: entity.activation.y + position.y - entity.y }
+    : entity.activation;
+}
 export interface SignalLink { readonly id: string; readonly from: string; readonly output: string; readonly to: string; readonly input: string }
 export interface LevelDocumentV2 {
   readonly schemaVersion: 2;
   readonly rulesVersion: typeof RULES_VERSION;
   readonly assetPackId: typeof ASSET_PACKS[number];
   readonly themeId?: LevelThemeId;
+  readonly alpineBackground?: AlpineBackground;
   readonly title: string;
   readonly dimensions: { readonly width: number; readonly height: number; readonly tileSize: 32 };
   readonly terrain: readonly TerrainKind[];
@@ -79,7 +98,7 @@ function validateWithLimits(value: unknown, mode: ValidationMode, officialAssetP
   } catch {
     return [{ path: '$', code: 'JSON_DATA', message: 'Expected finite, acyclic Unicode JSON data' }];
   }
-  exact(value, ['schemaVersion', 'rulesVersion', 'assetPackId', 'title', 'dimensions', 'terrain', 'decorations', 'channels', 'entities', 'links', ...(Object.hasOwn(value, 'themeId') ? ['themeId'] : [])], '$');
+  exact(value, ['schemaVersion', 'rulesVersion', 'assetPackId', 'title', 'dimensions', 'terrain', 'decorations', 'channels', 'entities', 'links', ...(Object.hasOwn(value, 'themeId') ? ['themeId'] : []), ...(Object.hasOwn(value, 'alpineBackground') ? ['alpineBackground'] : [])], '$');
   if (value.schemaVersion !== 2) issue('$.schemaVersion', 'VERSION', 'Expected schemaVersion 2');
   if (value.rulesVersion !== RULES_VERSION) issue('$.rulesVersion', 'RULES_VERSION', 'Unsupported rules version');
   if (!ASSET_PACKS.includes(value.assetPackId as typeof ASSET_PACKS[number])) issue('$.assetPackId', 'ASSET_PACK', 'Unknown asset pack');
@@ -88,6 +107,9 @@ function validateWithLimits(value: unknown, mode: ValidationMode, officialAssetP
   if (!record(value.dimensions)) { issue('$.dimensions', 'DIMENSIONS', 'Expected dimensions'); return issues; }
   exact(value.dimensions, ['width', 'height', 'tileSize'], '$.dimensions');
   const { width, height, tileSize } = value.dimensions;
+  if (Object.hasOwn(value, 'alpineBackground') && (value.alpineBackground !== ALPINE_BACKGROUND || value.assetPackId !== 'alpine-gouache-v1' || !owns(LEVEL_THEMES, value.themeId) || LEVEL_THEMES[value.themeId as LevelThemeId].assetPackId !== 'alpine-gouache-v1' || width !== 32 || !integer(height, 12, 512))) {
+    issue('$.alpineBackground', 'ALPINE_BACKGROUND', 'Mountain modules require their declared version, an Alpine theme, width 32 and height 12–512');
+  }
   if (!integer(width, limits.minWidth, limits.maxWidth) || !integer(height, limits.minHeight, limits.maxHeight) || width > Math.floor(limits.cells / height) || tileSize !== 32) {
     issue('$.dimensions', 'DIMENSIONS', `Expected integer dimensions at least 16 × 12, at most ${limits.cells} cells, and tileSize 32${officialAssetPack ? '; official regions are at most 512 × 48' : ''}`); return issues;
   }
@@ -202,9 +224,14 @@ function validateWithLimits(value: unknown, mode: ValidationMode, officialAssetP
     let travellingArea: GridRect | undefined;
     if (definition.sources.length) {
       const channel = typeof entity.binding === 'string' ? channelMap.get(entity.binding) : undefined;
-      if (!channel || !definition.sources.includes(channel.source)) issue(`${path}.binding`, 'BINDING', 'Expected a compatible declared channel');
+      const compatibleSource = entity.kind === 'windField'
+        ? channel?.source === 'audioLevel' || channel?.source === (entity.definitionVersion === 2 && record(entity.parameters) && entity.parameters.axis === 'horizontal' ? 'tiltX' : 'tiltY')
+        : channel !== undefined && definition.sources.includes(channel.source);
+      if (!channel || !compatibleSource) issue(`${path}.binding`, 'BINDING', 'Expected a compatible declared channel');
       else usedChannels.add(channel.id);
-      if (!record(entity.activation)) issue(`${path}.activation`, 'ACTIVATION', 'Sensor components require an explicit activation area');
+      if (isMovingMarkedShore(entity as unknown as LevelEntity) || isWindFieldControl(entity as unknown as LevelEntity)) {
+        if (entity.activation !== null) issue(`${path}.activation`, 'ACTIVATION', 'Version 2 control regions are automatic and require null activation');
+      } else if (!record(entity.activation)) issue(`${path}.activation`, 'ACTIVATION', 'Sensor components require an explicit activation area');
       else {
         exact(entity.activation, ['x', 'y', 'width', 'height'], `${path}.activation`);
         if (rectangle(entity.activation, `${path}.activation`) && travelling) {
@@ -350,6 +377,9 @@ export interface RuntimeSupport {
   readonly rulesVersions: readonly string[];
   readonly assetPacks: readonly string[];
   readonly components: Readonly<Record<string, number | readonly number[]>>;
+  /** An aggregate runtime must explicitly review each pack instead of unioning its components. */
+  readonly componentsByAssetPack?: Readonly<Record<string, Readonly<Record<string, number | readonly number[]>>>>;
+  readonly alpineBackgrounds?: readonly AlpineBackground[];
 }
 /** Mandatory publication/playtest gate, separate from editable document validity. */
 export function validateSnapshotV2(value: unknown, runtime: RuntimeSupport): readonly ValidationIssue[] {
@@ -357,10 +387,12 @@ export function validateSnapshotV2(value: unknown, runtime: RuntimeSupport): rea
   if (issues.length) return issues;
   const level = value as LevelDocumentV2;
   if (!runtime.schemaVersions.includes(2) || !runtime.rulesVersions.includes(level.rulesVersion) || !runtime.assetPacks.includes(level.assetPackId)) issues.push({ path: '$', code: 'RUNTIME_VERSION', message: 'The selected runtime cannot execute this format, rules version or asset pack' });
+  if (level.alpineBackground && !runtime.alpineBackgrounds?.includes(level.alpineBackground)) issues.push({ path: '$.alpineBackground', code: 'RUNTIME_BACKGROUND', message: 'Update the app: this runtime does not implement the requested Alpine background version' });
+  const components = runtime.componentsByAssetPack ? runtime.componentsByAssetPack[level.assetPackId] ?? {} : runtime.components;
   for (const [index, entity] of level.entities.entries()) {
-    const supported = runtime.components[entity.kind];
+    const supported = components[entity.kind];
     const implemented = typeof supported === 'number' ? supported === entity.definitionVersion : supported?.includes(entity.definitionVersion) === true;
-    if (!Object.hasOwn(runtime.components, entity.kind) || !implemented) issues.push({ path: `$.entities[${index}]`, code: 'RUNTIME_COMPONENT', message: `Runtime does not implement ${entity.kind} version ${entity.definitionVersion}` });
+    if (!Object.hasOwn(components, entity.kind) || !implemented) issues.push({ path: `$.entities[${index}]`, code: 'RUNTIME_COMPONENT', message: `Runtime does not implement ${entity.kind} version ${entity.definitionVersion}` });
   }
   return issues;
 }

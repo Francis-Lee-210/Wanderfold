@@ -4,7 +4,6 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { GuideSidebar } from './GuideSidebar'
 import { HelpButton } from './HelpButton'
 import { LearnPage } from './LearnPage'
-import { FirstLevelChecklist } from './FirstLevelChecklist'
 
 afterEach(() => { cleanup(); history.replaceState(null, '', '/') })
 describe('accessible learning surfaces', () => {
@@ -16,6 +15,32 @@ describe('accessible learning surfaces', () => {
     fireEvent.click(button)
     expect(open).toHaveBeenCalledWith('map-size')
     expect(button).toHaveFocus()
+  })
+  it('portals hints outside scrolling controls and preserves a native dialog’s top layer', () => {
+    const dialog = document.createElement('dialog'); dialog.open = true; document.body.append(dialog)
+    const view = render(<HelpButton topic="map-size" onOpen={vi.fn()} />, { container: dialog })
+    const button = screen.getByRole('button', { name: 'Help: Map size and the grid' })
+    expect(document.body.querySelector(':scope > [role="tooltip"]')).toBeInTheDocument()
+    fireEvent.focus(button)
+    expect(dialog.querySelector(':scope > [role="tooltip"]')).toHaveClass('is-visible')
+    expect(button.parentElement?.querySelector('[role="tooltip"]')).toBeNull()
+    fireEvent.blur(button)
+    expect(document.body.querySelector(':scope > [role="tooltip"]')).not.toHaveClass('is-visible')
+    view.unmount(); dialog.remove()
+  })
+  it('collapses the chapter index after selection and focuses the article without changing stable links', () => {
+    history.replaceState(null, '', '/learn')
+    render(<LearnPage />)
+    const toggle = screen.getByRole('button', { name: 'Browse chapters' })
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    fireEvent.click(toggle)
+    expect(screen.getByRole('button', { name: 'Hide chapters' })).toHaveAttribute('aria-expanded', 'true')
+    const link = screen.getByRole('link', { name: 'Map size and the grid' })
+    expect(link).toHaveAttribute('href', '/learn#map-size')
+    fireEvent.click(link)
+    expect(screen.getByRole('button', { name: 'Browse chapters' })).toHaveAttribute('aria-expanded', 'false')
+    expect(document.querySelector('.learn-article')).toHaveFocus()
+    expect(screen.getByRole('heading', { name: 'Map size and the grid' })).toBeInTheDocument()
   })
   it('opens a complementary sidebar, returns focus on Escape, and keeps full-page navigation in another tab', () => {
     const trigger = document.createElement('button'); document.body.append(trigger); trigger.focus()
@@ -61,16 +86,5 @@ describe('accessible learning surfaces', () => {
     fireEvent.change(screen.getByLabelText('Guide category'), { target: { value: '' } })
     fireEvent.click(screen.getByRole('link', { name: 'Meet the traveller: movement and jump' }))
     expect(screen.getByRole('heading', { name: 'Meet the traveller: movement and jump' })).toBeInTheDocument()
-  })
-  it('keeps the first-level checklist opt-in, dismissible and separate from actual completion', () => {
-    const open = vi.fn(); render(<FirstLevelChecklist onOpen={open} />)
-    expect(screen.queryByRole('checkbox')).not.toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: /Create your first level/ }))
-    fireEvent.click(screen.getByLabelText('Choose your map size'))
-    fireEvent.click(screen.getAllByRole('button', { name: 'Guide' })[0]); expect(open).toHaveBeenCalledWith('map-size')
-    fireEvent.click(screen.getByRole('button', { name: 'Dismiss first level checklist' }))
-    expect(screen.queryByRole('checkbox')).not.toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: /Create your first level/ }))
-    expect(screen.getByLabelText('Choose your map size')).toBeChecked()
   })
 })

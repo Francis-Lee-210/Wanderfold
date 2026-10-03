@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {
-  CHANNELS, COMPONENTS, componentDefaults, canonicalHash, parseLevelV2,
+  CHANNELS, COMPONENTS, componentDefaults, isMovingMarkedShore, canonicalHash, parseLevelV2,
 } from '../packages/contracts/dist/index.js';
 
 // Authoring source for the eight active stages revised after the mechanism review.
@@ -46,8 +46,10 @@ class Room {
     const source = options.source ?? definition.sources[0];
     const binding = source ? `${id}-input` : null;
     if (source) this.document.channels.push({ id: binding, source, fallback: CHANNELS[source].fallback });
+    // Catalogue defaults can evolve without reinterpreting fixed campaign maps.
+    const version = isMovingMarkedShore({kind, definitionVersion: 2}) ? 1 : definition.version;
     this.document.entities.push({
-      id, kind, definitionVersion: options.definitionVersion ?? definition.version, x, y,
+      id, kind, definitionVersion: options.definitionVersion ?? version, x, y,
       width: options.width ?? definition.width[2], height: options.height ?? definition.height[2],
       rotation: 0, parameters: { ...componentDefaults(kind), ...options.parameters }, binding,
       activation: source ? options.activation : null, track: options.track ?? [],

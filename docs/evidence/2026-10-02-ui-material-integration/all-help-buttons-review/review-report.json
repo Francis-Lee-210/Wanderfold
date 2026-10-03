@@ -1,0 +1,161 @@
+{
+  "commit": "0b97535875d23c8edfafd4a604959f9dfbdc9c2d",
+  "sourceBoundary": "Current uncommitted team working tree; hashes identify the verified content.",
+  "fix": "Exclude .guide-help-button from the generic .paper-dialog minimum control height; retain shared 24px help styling.",
+  "callSites": [
+    {
+      "file": "apps/web/src/editor/Workshop.tsx",
+      "context": "Palette component rows"
+    },
+    {
+      "file": "apps/web/src/editor/Workshop.tsx",
+      "context": "Palette heading"
+    },
+    {
+      "file": "apps/web/src/editor/view/Inspector.tsx",
+      "context": "Map size summary"
+    },
+    {
+      "file": "apps/web/src/editor/view/Inspector.tsx",
+      "context": "Selected component heading"
+    },
+    {
+      "file": "apps/web/src/editor/view/Inspector.tsx",
+      "context": "Sensor input heading"
+    },
+    {
+      "file": "apps/web/src/versions/SavedVersionsPanel.tsx",
+      "context": "Saved Versions heading"
+    },
+    {
+      "file": "apps/web/src/desktop-playtest/PlaytestDialog.tsx",
+      "context": "Playtest runbar"
+    },
+    {
+      "file": "apps/web/src/desktop-playtest/PlaytestDialog.tsx",
+      "context": "Sensor controls or inspected-component heading"
+    },
+    {
+      "file": "apps/web/src/desktop-playtest/SensorControls.tsx",
+      "context": "Sensor responder headings"
+    }
+  ],
+  "desktopViewports": [
+    {
+      "width": 1370,
+      "height": 1056
+    },
+    {
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "width": 900,
+      "height": 600
+    }
+  ],
+  "mobileDialogViewport": {
+    "width": 390,
+    "height": 844
+  },
+  "browsers": [
+    {
+      "name": "chromium",
+      "geometryChecks": 221,
+      "interactionChecks": 46,
+      "placeableComponentsPerViewport": 44,
+      "questionDimensions": [
+        "24x24"
+      ],
+      "failures": 0,
+      "pageErrors": [],
+      "maximumTextCenterErrorPx": {
+        "x": 0,
+        "y": 0.5
+      }
+    },
+    {
+      "name": "webkit",
+      "geometryChecks": 221,
+      "interactionChecks": 46,
+      "placeableComponentsPerViewport": 44,
+      "questionDimensions": [
+        "24x24"
+      ],
+      "failures": 0,
+      "pageErrors": [],
+      "maximumTextCenterErrorPx": {
+        "x": 0.00341796875,
+        "y": 0
+      }
+    }
+  ],
+  "sourceSha256": {
+    "apps/web/README.md": "4e65bb19a1f8d07bd32bcab0982fcc3a957e592ce19f86569b15db2a2b3ede77",
+    "apps/web/public/desktop-playtest/runtime.js": "4ccf1fd782675bc2ee264906bc456eeeaffa6e6f02f97a6ca6f1fe539a0efb63",
+    "apps/web/scripts/help-buttons-browser-check.mjs": "63db432ae40fbe5bf8c591d8d205f146dc9899f28bad299e5e6d2969bd8261da",
+    "apps/web/src/App.css": "460de0a59fcb6072afab57c0ff52b5f83c11364da193fc43e01d9667b3fecfc9",
+    "apps/web/src/desktop-playtest/PlaytestDialog.tsx": "39b4498c94680baf650202ecd98b65f4cbe3be7fab888839bd64583e211ecbe8",
+    "apps/web/src/desktop-playtest/SensorControls.tsx": "8ad0af30f5056f3a0e35222635a6029e157448b09f2f2e287ae6f0c154b361e9",
+    "apps/web/src/desktop-playtest/desktop-playtest.css": "3b03fa921762610543ca4b0e6bb9e39c7707627d4f59b298f87b504732928cd5",
+    "apps/web/src/editor/Workshop.tsx": "bd1493a186d034098dd87023ec676f9689fd6b2da075e940e7de71d3b578ea2e",
+    "apps/web/src/editor/editor-layout.css": "0d925e26d9972dc13aa7533e80fdb651650c583ba88f2a75b5ea9ffb8b6f3d49",
+    "apps/web/src/editor/view/Inspector.tsx": "d59eb158464225c33e6c9b0da565ad2362a6fa8acc70ba2f3d462fd24c0d2363",
+    "apps/web/src/index.css": "120baac383e627db34e0f5a2f4478fa7070ccb19232f4406f34a260ef03486e4",
+    "apps/web/src/learn/HelpButton.tsx": "cb8a83f7c071ec0a9a47ace7d538cbbb3a345d5f187c17611cc767d72a3b472c",
+    "apps/web/src/learn/learn.css": "eaa748e007a9dfed9648a0bb2e3e566b6001aae00e166b6f9edce89617b74ed9",
+    "apps/web/src/ui/dialog-layout.css": "16c39eb37b322fe527dfefd4090b4b18b3505fc71f57bfd50b371a6b772884a5",
+    "apps/web/src/versions/SavedVersionsPanel.tsx": "7a1c373c7cdc7c5d78f62ae0f838fa0d3c46934afb16c0167bbde7a442dbc7be"
+  },
+  "services": [
+    {
+      "port": 5173,
+      "stylesheet": "http://127.0.0.1:5173/src/ui/dialog-layout.css",
+      "correctedRuleServed": true
+    },
+    {
+      "port": 5198,
+      "stylesheet": "http://127.0.0.1:5198/src/ui/dialog-layout.css",
+      "correctedRuleServed": true
+    }
+  ],
+  "fixtureBoundary": "Own ephemeral Vite server and intercepted fictional account/API data; no running user services, real accounts, database or physical sensors.",
+  "browserCommand": {
+    "command": "HELP_BUTTON_EVIDENCE_DIRECTORY=/private/tmp/swaybound-all-help-buttons-review-20261002/browser bash scripts/node-tool.sh node apps/web/scripts/help-buttons-browser-check.mjs",
+    "exitCode": 0
+  },
+  "webChecks": [
+    {
+      "check": "lint",
+      "command": "bash scripts/node-tool.sh npm run lint --workspace @journalocracy/web",
+      "exitCode": 0,
+      "seconds": 7.06,
+      "log": "lint.log"
+    },
+    {
+      "check": "typecheck",
+      "command": "bash scripts/node-tool.sh npm run typecheck --workspace @journalocracy/web",
+      "exitCode": 0,
+      "seconds": 6.87,
+      "log": "typecheck.log"
+    },
+    {
+      "check": "test",
+      "command": "bash scripts/node-tool.sh npm run test --workspace @journalocracy/web",
+      "exitCode": 0,
+      "seconds": 23.62,
+      "log": "test.log"
+    },
+    {
+      "check": "build",
+      "command": "bash scripts/node-tool.sh npm run build --workspace @journalocracy/web",
+      "exitCode": 0,
+      "seconds": 7.55,
+      "log": "build.log"
+    }
+  ]
+}

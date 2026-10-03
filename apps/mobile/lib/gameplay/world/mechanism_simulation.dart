@@ -263,7 +263,16 @@ class _State {
   }
 
   Aabb get bounds => _mechanismBounds(entity, x, y);
-  Aabb? get activationBounds => entity.activation == null
+  Aabb? get activationBounds => entity.fieldWindControl
+      ? bounds
+      : entity.movingMarkedShore
+      ? Aabb(
+          left: x,
+          top: y - 128,
+          right: x + entity.width * 32,
+          bottom: y + 32,
+        )
+      : entity.activation == null
       ? null
       : MechanismSimulation.area(entity.activation!).translated(
           transport == null ? 0 : x - entity.x * 32,
@@ -418,6 +427,41 @@ class MechanismSimulation {
     return null;
   }
 
+  MechanismView? riddenMovingMechanism(
+    PlayerKinematicState player,
+    GameTuning tuning,
+  ) {
+    for (final state in _states.values) {
+      if ((state.transport != null || state.entity.movingMarkedShore) &&
+          _riding(state, player, tuning)) {
+        return state.view;
+      }
+    }
+    return null;
+  }
+
+  /// Continuous control eligibility is independent of foot support. Jumping
+  /// inside the same moving region keeps ownership, but never carries a body.
+  Set<String> eligibleMovingIds(
+    PlayerKinematicState player,
+    GameTuning tuning,
+  ) => {
+    for (final state in _states.values)
+      if (state.entity.movingMarkedShore &&
+          state.activationBounds!.overlaps(player.hitbox(tuning)))
+        state.entity.id,
+  };
+
+  /// Wind owns its whole authored field, including while the traveller jumps.
+  /// It never becomes a platform or physically carries the traveller.
+  Set<String> eligibleWindIds(PlayerKinematicState player, GameTuning tuning) =>
+      {
+        for (final state in _states.values)
+          if (state.entity.fieldWindControl &&
+              state.bounds.overlaps(player.hitbox(tuning)))
+            state.entity.id,
+      };
+
   bool _riding(_State state, PlayerKinematicState player, GameTuning tuning) {
     final body = player.hitbox(tuning), deck = state.bounds;
     return player.velocityY >= 0 &&
@@ -484,11 +528,13 @@ class MechanismSimulation {
       state.enabled = _input(id, 'enabled') ?? true;
       final inArea =
           (state.activationBounds?.overlaps(body) ?? false) &&
-          (state.transport == null ||
+          (state.entity.movingMarkedShore ||
+              state.transport == null ||
               _riding(state, carried, tuning) ||
               (remotelyControlledTransports.contains(id) && carried.grounded));
       state.inputValue = inArea && state.enabled ? observed?.value : null;
       if (stationEntities == null &&
+          !entity.fieldWindControl &&
           state.stationGrace > 0 &&
           observed == null &&
           state.enabled) {
@@ -594,6 +640,7 @@ class MechanismSimulation {
             distance: before,
             input: sample?.value,
             riding:
+                (entity.movingMarkedShore && inArea) ||
                 _riding(state, carried, tuning) ||
                 (remotelyControlledTransports.contains(id) &&
                     inArea &&
@@ -1045,6 +1092,7 @@ class MechanismSimulation {
       state.rhythmFeedback = RhythmFeedback.none;
       state.rhythmFeedbackMs = 0;
       state.transport?.clearInput();
+      if (state.entity.fieldWindControl) _clearWind(state);
     }
     // Room time advances during respawn while mechanism timers stay frozen.
     // Never lower an existing barrier when resetting/restoring mechanism state.
@@ -1052,6 +1100,22 @@ class MechanismSimulation {
       _minimumSampleTick,
       math.max(_lastTick, throughTick ?? 0) + 1,
     );
+  }
+
+  /// Releasing one live field cannot retain a station setting or a late force,
+  /// and must not stop unrelated mechanisms sharing its input source.
+  void releaseWind(String id) {
+    final state = _states[id];
+    if (state != null && state.entity.fieldWindControl) _clearWind(state);
+  }
+
+  void _clearWind(_State state) {
+    state.inputValue = null;
+    state.heldWindValue = 0;
+    state.stationGrace = 0;
+    state.active = false;
+    state.progress = 0;
+    state.outputs['active'] = false;
   }
 
   /// A stationary fork advances the selected mechanism and its direct gates.
@@ -1065,8 +1129,8 @@ class MechanismSimulation {
     if (state == null ||
         state.transport != null ||
         _channels[state.entity.binding] == null ||
-        state.entity.activation == null ||
-        !area(state.entity.activation!).overlaps(player.hitbox(tuning))) {
+        (state.entity.activation == null && !state.entity.fieldWindControl) ||
+        !(state.activationBounds?.overlaps(player.hitbox(tuning)) ?? false)) {
       throw StateError('Enter the marked mechanism area first');
     }
     final changed = {
@@ -1148,6 +1212,7 @@ class MechanismStation {
       state.outputs.remove('pulse');
       state.lastSequence = -1;
       if (id == entityId &&
+          !state.entity.fieldWindControl &&
           state.entity.kind != ComponentKind.resonanceSwitch &&
           state.entity.kind != ComponentKind.foldingBridge &&
           state.entity.kind != ComponentKind.prismBridge &&

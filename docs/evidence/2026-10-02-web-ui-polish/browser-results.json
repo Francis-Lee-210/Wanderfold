@@ -1,0 +1,428 @@
+{
+  "date": "2026-10-02T01:13:27.044Z",
+  "sourceState": "Working-tree content; source hashes identify any changes not yet committed.",
+  "commit": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd",
+  "runtimeSha256": "0ac0641435e29f4af885ec7453c7f11566a09f508f288268f47e036162c921d7",
+  "fixtureBoundary": "Fictional verified owner transport fixtures; no real authentication, database, external API or physical sensor.",
+  "browsers": [
+    {
+      "name": "chromium",
+      "publicLearn": [
+        {
+          "width": 1440,
+          "categories": 3,
+          "search": "passed",
+          "deepLinkReload": "passed",
+          "sharedSpriteSvg": "passed",
+          "apiRequests": 0,
+          "horizontalOverflow": false,
+          "touchEnabled": false
+        },
+        {
+          "width": 390,
+          "categories": 3,
+          "search": "passed",
+          "deepLinkReload": "passed",
+          "sharedSpriteSvg": "passed",
+          "apiRequests": 0,
+          "horizontalOverflow": false,
+          "touchEnabled": true
+        }
+      ],
+      "editor": {
+        "correctTopics": [
+          "map-size",
+          "tools",
+          "mechanism-compassBeacon",
+          "save",
+          "playtest"
+        ],
+        "tooltipHoverAndFocus": "passed",
+        "keyboardOpenAndEscapeFocusRestore": "passed",
+        "touchOpenAndFocusRestore": "passed",
+        "nonmodal": true,
+        "retained": [
+          "pending dimensions",
+          "palette search",
+          "selected entity",
+          "canvas DOM",
+          "zoom and pan",
+          "exact authored JSON",
+          "Undo and Redo"
+        ],
+        "checklistDismissReopen": "passed",
+        "overflowMeasurement": {
+          "viewport": 1440,
+          "document": 1440,
+          "internalOverflow": [
+            {
+              "tag": "SPAN",
+              "className": "sr-only",
+              "text": "Level title",
+              "clientWidth": 1,
+              "scrollWidth": 62,
+              "left": 202,
+              "right": 203
+            },
+            {
+              "tag": "INPUT",
+              "className": "sr-only",
+              "text": "",
+              "clientWidth": 1,
+              "scrollWidth": 187,
+              "left": 15,
+              "right": 16
+            },
+            {
+              "tag": "SPAN",
+              "className": "sr-only",
+              "text": "Search palette",
+              "clientWidth": 1,
+              "scrollWidth": 94,
+              "left": 11,
+              "right": 12
+            }
+          ],
+          "overflowing": []
+        }
+      },
+      "playtest": {
+        "compiledDartRuntime": true,
+        "heldMovementAndJumpBeforeHelp": "passed",
+        "equivalentHeadingBeforeHelp": "passed",
+        "helpPausesAndReleasesInput": "passed",
+        "cancelUnconfirmedStation": "passed",
+        "guardResumeRestartContinue": "passed",
+        "escapeOnlyClosesGuide": "passed",
+        "staysPausedUntilExplicitResume": "passed",
+        "noHeldKeyLeakAfterResume": "passed",
+        "pausedState": {
+          "paused": true,
+          "station": null,
+          "inputs": [
+            {
+              "source": "heading",
+              "enabled": false,
+              "value": 0
+            }
+          ],
+          "player": {
+            "x": 145.60416666666669,
+            "y": 505.03999999999996,
+            "velocityX": 50.833333333333336,
+            "velocityY": -210.24000000000004,
+            "grounded": false
+          },
+          "tick": 13,
+          "phase": "playing"
+        },
+        "resumedCommand": {
+          "type": "advance",
+          "steps": 1,
+          "movement": {
+            "horizontal": 0,
+            "jumpPressed": false,
+            "jumpHeld": false,
+            "jumpReleased": false
+          }
+        },
+        "cancelledStationCommands": [
+          {
+            "type": "advance",
+            "steps": 1,
+            "movement": {
+              "horizontal": 0,
+              "jumpPressed": false,
+              "jumpHeld": false,
+              "jumpReleased": false
+            }
+          },
+          {
+            "type": "advance",
+            "steps": 2,
+            "movement": {
+              "horizontal": 0,
+              "jumpPressed": false,
+              "jumpHeld": false,
+              "jumpReleased": false
+            }
+          },
+          {
+            "type": "advance",
+            "steps": 3,
+            "movement": {
+              "horizontal": 0,
+              "jumpPressed": false,
+              "jumpHeld": false,
+              "jumpReleased": false
+            }
+          },
+          {
+            "type": "station",
+            "id": "guide-compassBeacon"
+          },
+          {
+            "type": "advance",
+            "steps": 1,
+            "movement": {
+              "horizontal": 0,
+              "jumpPressed": false,
+              "jumpHeld": false,
+              "jumpReleased": false
+            }
+          },
+          {
+            "type": "advance",
+            "steps": 2,
+            "movement": {
+              "horizontal": 0,
+              "jumpPressed": false,
+              "jumpHeld": false,
+              "jumpReleased": false
+            }
+          },
+          {
+            "type": "advance",
+            "steps": 2,
+            "movement": {
+              "horizontal": 0,
+              "jumpPressed": false,
+              "jumpHeld": false,
+              "jumpReleased": false
+            }
+          },
+          {
+            "type": "advance",
+            "steps": 2,
+            "movement": {
+              "horizontal": 0,
+              "jumpPressed": false,
+              "jumpHeld": false,
+              "jumpReleased": false
+            }
+          },
+          {
+            "type": "cancel"
+          },
+          {
+            "type": "pause",
+            "paused": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "webkit",
+      "publicLearn": [
+        {
+          "width": 1440,
+          "categories": 3,
+          "search": "passed",
+          "deepLinkReload": "passed",
+          "sharedSpriteSvg": "passed",
+          "apiRequests": 0,
+          "horizontalOverflow": false,
+          "touchEnabled": false
+        },
+        {
+          "width": 390,
+          "categories": 3,
+          "search": "passed",
+          "deepLinkReload": "passed",
+          "sharedSpriteSvg": "passed",
+          "apiRequests": 0,
+          "horizontalOverflow": false,
+          "touchEnabled": true
+        }
+      ],
+      "editor": {
+        "correctTopics": [
+          "map-size",
+          "tools",
+          "mechanism-compassBeacon",
+          "save",
+          "playtest"
+        ],
+        "tooltipHoverAndFocus": "passed",
+        "keyboardOpenAndEscapeFocusRestore": "passed",
+        "touchOpenAndFocusRestore": "passed",
+        "nonmodal": true,
+        "retained": [
+          "pending dimensions",
+          "palette search",
+          "selected entity",
+          "canvas DOM",
+          "zoom and pan",
+          "exact authored JSON",
+          "Undo and Redo"
+        ],
+        "checklistDismissReopen": "passed",
+        "overflowMeasurement": {
+          "viewport": 1440,
+          "document": 1440,
+          "internalOverflow": [
+            {
+              "tag": "SPAN",
+              "className": "sr-only",
+              "text": "Level title",
+              "clientWidth": 1,
+              "scrollWidth": 62,
+              "left": 202,
+              "right": 203
+            },
+            {
+              "tag": "INPUT",
+              "className": "sr-only",
+              "text": "",
+              "clientWidth": 1,
+              "scrollWidth": 91,
+              "left": 15,
+              "right": 16
+            },
+            {
+              "tag": "SPAN",
+              "className": "sr-only",
+              "text": "Search palette",
+              "clientWidth": 1,
+              "scrollWidth": 94,
+              "left": 11,
+              "right": 12
+            }
+          ],
+          "overflowing": []
+        }
+      },
+      "playtest": {
+        "compiledDartRuntime": true,
+        "heldMovementAndJumpBeforeHelp": "passed",
+        "equivalentHeadingBeforeHelp": "passed",
+        "helpPausesAndReleasesInput": "passed",
+        "cancelUnconfirmedStation": "passed",
+        "guardResumeRestartContinue": "passed",
+        "escapeOnlyClosesGuide": "passed",
+        "staysPausedUntilExplicitResume": "passed",
+        "noHeldKeyLeakAfterResume": "passed",
+        "pausedState": {
+          "paused": true,
+          "station": null,
+          "inputs": [
+            {
+              "source": "heading",
+              "enabled": false,
+              "value": 0
+            }
+          ],
+          "player": {
+            "x": 146.0902777777778,
+            "y": 501.2533333333333,
+            "velocityX": 58.333333333333336,
+            "velocityY": -204.48000000000002,
+            "grounded": false
+          },
+          "tick": 17,
+          "phase": "playing"
+        },
+        "resumedCommand": {
+          "type": "advance",
+          "steps": 1,
+          "movement": {
+            "horizontal": 0,
+            "jumpPressed": false,
+            "jumpHeld": false,
+            "jumpReleased": false
+          }
+        },
+        "cancelledStationCommands": [
+          {
+            "type": "advance",
+            "steps": 2,
+            "movement": {
+              "horizontal": 0,
+              "jumpPressed": false,
+              "jumpHeld": false,
+              "jumpReleased": false
+            }
+          },
+          {
+            "type": "advance",
+            "steps": 2,
+            "movement": {
+              "horizontal": 0,
+              "jumpPressed": false,
+              "jumpHeld": false,
+              "jumpReleased": false
+            }
+          },
+          {
+            "type": "advance",
+            "steps": 2,
+            "movement": {
+              "horizontal": 0,
+              "jumpPressed": false,
+              "jumpHeld": false,
+              "jumpReleased": false
+            }
+          },
+          {
+            "type": "advance",
+            "steps": 2,
+            "movement": {
+              "horizontal": 0,
+              "jumpPressed": false,
+              "jumpHeld": false,
+              "jumpReleased": false
+            }
+          },
+          {
+            "type": "advance",
+            "steps": 2,
+            "movement": {
+              "horizontal": 0,
+              "jumpPressed": false,
+              "jumpHeld": false,
+              "jumpReleased": false
+            }
+          },
+          {
+            "type": "station",
+            "id": "guide-compassBeacon"
+          },
+          {
+            "type": "advance",
+            "steps": 1,
+            "movement": {
+              "horizontal": 0,
+              "jumpPressed": false,
+              "jumpHeld": false,
+              "jumpReleased": false
+            }
+          },
+          {
+            "type": "advance",
+            "steps": 2,
+            "movement": {
+              "horizontal": 0,
+              "jumpPressed": false,
+              "jumpHeld": false,
+              "jumpReleased": false
+            }
+          },
+          {
+            "type": "cancel"
+          },
+          {
+            "type": "pause",
+            "paused": true
+          }
+        ]
+      }
+    }
+  ],
+  "guideSourceSha256": {
+    "src/learn/HelpButton.tsx": "cb8a83f7c071ec0a9a47ace7d538cbbb3a345d5f187c17611cc767d72a3b472c",
+    "src/learn/GuideSidebar.tsx": "cbe4583ca8d21c109ddc9adcbfd42068316cd55eedefb6a540449bfab2bb727b",
+    "src/learn/topics.ts": "2acaea1157755d391b037eb83dc8fb984b79eb4045147c8e564bc4a0caa23a40",
+    "src/learn/learn.css": "7d817d5f5d16b01a9f0f1902847c53a85c28efc14584972fea739ba4f8f1869e",
+    "src/desktop-playtest/PlaytestDialog.tsx": "39b4498c94680baf650202ecd98b65f4cbe3be7fab888839bd64583e211ecbe8"
+  }
+}

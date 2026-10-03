@@ -1,9 +1,13 @@
 import { paintFlameVents } from './flame-renderer'
+import { paintMovingMarkedShores } from './moving-shore'
 import { paintAlpineFallback } from './alpine-fallback'
 import type { LevelDocumentV2 } from '@journalocracy/contracts'
 import { gouacheEntity, gouacheSprite, loadGouachePack } from '../art/gouache-pack'
 import type { DesktopState } from './types'
 import { drawGouacheTerrain } from '../art/gouache-terrain'
+import { isCaveScene } from '../art/cave-scene'
+import { drawPaperSprite } from '../art/paper-atlas'
+import { decorationVisibility } from '../art/decoration-visibility'
 let loading = false
 let lightLayer: HTMLCanvasElement | null = null
 export function renderGouacheRuntime(ctx: CanvasRenderingContext2D, size: {width: number; height: number}, level: LevelDocumentV2, state: DesktopState) {
@@ -11,11 +15,19 @@ export function renderGouacheRuntime(ctx: CanvasRenderingContext2D, size: {width
   const scale=size.width/800, height=size.height/scale
   const cameraX=Math.max(0,Math.min(level.dimensions.width*32-800,state.player.x-280))
   const cameraY=Math.max(0,Math.min(level.dimensions.height*32-height,state.player.y-height*.63))
-  const cave=level.entities.some(e=>e.kind==='headlamp')
+  const cave=isCaveScene(level)
   ctx.save();ctx.clearRect(0,0,size.width,size.height);ctx.scale(scale,scale)
   ctx.fillStyle=cave?'#101b2d':'#718791';ctx.fillRect(0,0,800,height)
   gouacheSprite(ctx,cave?'cave-background':'pasture-background',0,0,800,height)
   ctx.translate(-cameraX,-cameraY)
+  const policy=decorationVisibility(level)
+  const decorations=(layer:'back'|'front')=>{
+    for(let row=Math.max(0,Math.floor(cameraY/32));row<Math.min(level.dimensions.height,Math.ceil((cameraY+height)/32));row++)for(let col=Math.max(0,Math.floor(cameraX/32));col<Math.min(level.dimensions.width,Math.ceil((cameraX+800)/32));col++){
+      const i=row*level.dimensions.width+col,kind=level.decorations[layer][i]
+      if(kind!=='none'&&!policy.hiddenReason(kind,i))drawPaperSprite(ctx,kind,col*32,row*32)
+    }
+  }
+  decorations('back')
   drawGouacheTerrain(ctx,level,cave?'limestone':'pasture',{left:cameraX,top:cameraY,right:cameraX+800,bottom:cameraY+height})
   paintAlpineFallback(ctx,level,state)
   for(const e of level.entities) {
@@ -28,10 +40,11 @@ export function renderGouacheRuntime(ctx: CanvasRenderingContext2D, size: {width
   for(const swarm of c?.swarms??[]) {
     for(let i=0;i<9;i++) {ctx.fillStyle='#d4f3db';ctx.beginPath();ctx.arc(swarm.x+Math.sin(i*2.1+state.elapsedSeconds)*14,swarm.y+Math.cos(i*1.7+state.elapsedSeconds*.6)*12,2,0,Math.PI*2);ctx.fill()}
   }
+  decorations('front')
   const frame=c?.sliding?9:!state.player.grounded?(state.player.velocityY<0?5:6):Math.abs(state.player.velocityX)>5?1+Math.floor(state.elapsedSeconds*9)%4:0
   ctx.save();ctx.translate(state.player.x,state.player.y+(c?.sliding?8:14));ctx.scale(c?.facing??1,1)
   gouacheSprite(ctx,`hero-${frame}`,-18,c?.sliding?-24:-42,36,c?.sliding?24:42);ctx.restore()
-  if(cave&&c) {
+  if(cave&&c&&level.entities.some(entity=>entity.kind==='headlamp')) {
     // Subtract each source on a separate layer: overlapping lights form a union.
     lightLayer ??= document.createElement('canvas')
     lightLayer.width=800;lightLayer.height=Math.ceil(height)
@@ -64,6 +77,7 @@ export function renderGouacheRuntime(ctx: CanvasRenderingContext2D, size: {width
     for(const e of level.entities)if(e.kind==='fixedLamp'||e.kind==='checkpoint')hole((e.x+.5)*32,e.y*32-12,Number(e.parameters.radius??200))
     ctx.drawImage(lightLayer,cameraX,cameraY,800,height)
   }
+  paintMovingMarkedShores(ctx,level,state)
   paintFlameVents(ctx,state)
   ctx.restore()
 }

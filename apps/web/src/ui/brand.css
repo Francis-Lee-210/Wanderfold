@@ -1,0 +1,9 @@
+.brand { display: inline-flex; align-items: center; gap: 9px; flex: 0 0 auto; color: var(--paper-ink, #223c42); text-align: left; }
+.brand-mark { display: block; width: 32px; height: 32px; flex: 0 0 auto; }
+.brand-copy { display: flex; flex-direction: column; gap: 4px; }
+.brand-name { font: 26px/1 Georgia, serif; letter-spacing: -.5px; }
+.brand-subtitle { font: 12px/1.2 system-ui, sans-serif; letter-spacing: .02em; color: var(--paper-muted, #526864); }
+.brand--compact { gap: 7px; }
+.brand--compact .brand-mark { width: 28px; height: 28px; }
+.brand--compact .brand-name { font-size: 22px; }
+.brand--compact .brand-copy { gap: 2px; }

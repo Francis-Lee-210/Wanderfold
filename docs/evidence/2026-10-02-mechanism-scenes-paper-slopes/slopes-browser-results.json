@@ -1,0 +1,183 @@
+{
+  "suite": "paper-slope-browser-check",
+  "startedAt": "2026-10-01T13:02:46.701Z",
+  "status": "passed",
+  "boundary": {
+    "transport": "Fictional verified owner; intercepted requests and in-memory revision records. No real account, database, external API, email, publication, or physical sensor.",
+    "hooks": "Canvas transforms/drawImage and compiled Dart bridge calls are observed without changing arguments, outputs, state, clock or physics.",
+    "runtime": "Production compiled Dart plus real browser keyboard; no fabricated runtime state.",
+    "screenshots": "Only fictional fixture maps/account details."
+  },
+  "runtimeSha256": "0ac0641435e29f4af885ec7453c7f11566a09f508f288268f47e036162c921d7",
+  "uiLabels": {
+    "save": "Save draft",
+    "duplicate": "Duplicate level"
+  },
+  "sourceSha256": {
+    "apps/web/scripts/paper-slope-browser-check.mjs": "2aa822967d1cf604c669e857715f9c03d6da23fc73b565157d8a5154f1d82ddd",
+    "apps/web/src/art/paper-terrain.ts": "5b51cade448fe0be08eb9ddcf2c79d85ac52101452a43db17939f3d19213489b",
+    "apps/web/src/art/paper-atlas.ts": "3dc208980fb63d58ec2e0d360725a171395e56569278f54f781697c804b2f99f",
+    "apps/web/src/editor/view/paper-renderer.ts": "6b85b9862bdec82c15674ccd0568f4c7ff190fb63684f8dbe4129bb91d7b6489",
+    "apps/web/src/desktop-playtest/renderer.ts": "db4e917e1c56f439062b8a8e8c2fcbe1b4b9d0d0c4ec8c79c0f7f74f4455ec58"
+  },
+  "results": [
+    {
+      "browser": "chromium",
+      "scenario": "paper-theatre-v1",
+      "status": "passed",
+      "timingsMs": {
+        "open": 860.3
+      },
+      "checked": [
+        "Both slope directions join low and high solid banks",
+        "Direction parameter undo/redo",
+        "Placement ghost",
+        "Move ghost and cancellation",
+        "Real compiled-runtime ascent and descent"
+      ],
+      "runtime": {
+        "phase": "completed",
+        "deaths": 0,
+        "tick": 545,
+        "keyboardAdvances": 266,
+        "initialPlayer": {
+          "x": 80,
+          "y": 434,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "plateauPlayer": {
+          "x": 550.9388888888925,
+          "y": 338,
+          "velocityX": 118.66666666666664,
+          "velocityY": 0,
+          "grounded": true
+        }
+      },
+      "servedRuntimeHashes": [
+        "0ac0641435e29f4af885ec7453c7f11566a09f508f288268f47e036162c921d7"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "scenario": "pixel-ruins-v1",
+      "status": "passed",
+      "timingsMs": {
+        "open": 562.8
+      },
+      "checked": [
+        "Both slope directions join low and high solid banks",
+        "Direction parameter undo/redo",
+        "Placement ghost",
+        "Move ghost and cancellation",
+        "Real compiled-runtime ascent and descent"
+      ],
+      "runtime": {
+        "phase": "completed",
+        "deaths": 0,
+        "tick": 543,
+        "keyboardAdvances": 266,
+        "initialPlayer": {
+          "x": 80,
+          "y": 434,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "plateauPlayer": {
+          "x": 550.9388888888925,
+          "y": 338,
+          "velocityX": 118.66666666666664,
+          "velocityY": 0,
+          "grounded": true
+        }
+      },
+      "servedRuntimeHashes": [
+        "0ac0641435e29f4af885ec7453c7f11566a09f508f288268f47e036162c921d7"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "scenario": "paper-theatre-v1",
+      "status": "passed",
+      "timingsMs": {
+        "open": 728.4
+      },
+      "checked": [
+        "Both slope directions join low and high solid banks",
+        "Direction parameter undo/redo",
+        "Placement ghost",
+        "Move ghost and cancellation",
+        "Real compiled-runtime ascent and descent"
+      ],
+      "runtime": {
+        "phase": "completed",
+        "deaths": 0,
+        "tick": 549,
+        "keyboardAdvances": 267,
+        "initialPlayer": {
+          "x": 80,
+          "y": 434,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "plateauPlayer": {
+          "x": 550.9388888888925,
+          "y": 338,
+          "velocityX": 118.66666666666664,
+          "velocityY": 0,
+          "grounded": true
+        }
+      },
+      "servedRuntimeHashes": [
+        "0ac0641435e29f4af885ec7453c7f11566a09f508f288268f47e036162c921d7"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "scenario": "pixel-ruins-v1",
+      "status": "passed",
+      "timingsMs": {
+        "open": 557.7
+      },
+      "checked": [
+        "Both slope directions join low and high solid banks",
+        "Direction parameter undo/redo",
+        "Placement ghost",
+        "Move ghost and cancellation",
+        "Real compiled-runtime ascent and descent"
+      ],
+      "runtime": {
+        "phase": "completed",
+        "deaths": 0,
+        "tick": 546,
+        "keyboardAdvances": 268,
+        "initialPlayer": {
+          "x": 80,
+          "y": 434,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "plateauPlayer": {
+          "x": 550.9388888888925,
+          "y": 338,
+          "velocityX": 118.66666666666664,
+          "velocityY": 0,
+          "grounded": true
+        }
+      },
+      "servedRuntimeHashes": [
+        "0ac0641435e29f4af885ec7453c7f11566a09f508f288268f47e036162c921d7"
+      ]
+    }
+  ],
+  "requestedBrowsers": [
+    "chromium",
+    "webkit"
+  ],
+  "completeBrowserMatrix": true,
+  "finishedAt": "2026-10-01T13:03:15.100Z"
+}

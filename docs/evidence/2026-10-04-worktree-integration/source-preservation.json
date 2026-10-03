@@ -1,0 +1,19 @@
+{
+  "sourceWorktreesPreserved": [
+    {
+      "source": "primary",
+      "statusByteIdentical": true,
+      "trackedDiffByteIdentical": true
+    },
+    {
+      "source": "paper",
+      "statusByteIdentical": true,
+      "trackedDiffByteIdentical": true
+    },
+    {
+      "source": "ui",
+      "statusByteIdentical": true,
+      "trackedDiffByteIdentical": true
+    }
+  ]
+}

@@ -16,7 +16,7 @@ export function ProjectEditor({ account, record, onBack, onOpen, leaveGuardRef, 
   const [draft] = useState(() => remote?.draft ?? openBrowserDraft())
   const state = useSyncExternalStore(remote?.subscribe ?? (() => () => {}), remote?.getSnapshot ?? (() => null))
   const recovery = useSyncExternalStore(draft.subscribe, draft.getSnapshot)
-  const [busy, setBusy] = useState(false); const [error, setError] = useState(''); const [discard, setDiscard] = useState(false)
+  const [busy, setBusy] = useState(false); const [error, setError] = useState(''); const [success, setSuccess] = useState(''); const [discard, setDiscard] = useState(false)
   const [playtest, setPlaytest] = useState(false)
   const [publication, setPublication] = useState(false)
   const [versions, setVersions] = useState(false)
@@ -41,7 +41,11 @@ export function ProjectEditor({ account, record, onBack, onOpen, leaveGuardRef, 
   async function openPanel(panel: 'playtest' | 'publication' | 'versions', trigger: HTMLElement) {
     if (opening.current || playtest || publication || versions) return
     opening.current = true
-    modalTrigger.current = trigger
+    // Grouped actions close before opening a dialog; return to their visible summary.
+    const group = trigger.closest('details.editor-action-group')
+    const summary = group?.querySelector<HTMLElement>('summary')
+    modalTrigger.current = summary ?? trigger
+    if (group?.hasAttribute('open')) summary?.click()
     try {
       const recovered = await draft.flush()
       if (!session.current) return
@@ -54,7 +58,7 @@ export function ProjectEditor({ account, record, onBack, onOpen, leaveGuardRef, 
   async function action(work: () => Promise<void>) {
     if (actionRunning.current) return
     actionRunning.current = true
-    setBusy(true); setError('')
+    setBusy(true); setError(''); setSuccess('')
     try { await work() } catch (failure) { setError(errorMessage(failure)) } finally { actionRunning.current = false; setBusy(false) }
   }
   async function copy() {
@@ -63,7 +67,7 @@ export function ProjectEditor({ account, record, onBack, onOpen, leaveGuardRef, 
     // create are never replaced by an older retried request's document.
     if (remote) {
       const result = await remote.saveCopy()
-      setError(`A separate database copy was saved as “${result.title || 'Untitled fold'}” (revision ${result.revision}). Your current editor remains open; find the copy in My stages.`)
+      setSuccess(`A separate database copy was saved as “${result.title || 'Untitled fold'}” (revision ${result.revision}). Your current editor remains open; find the copy in My stages.`)
     } else {
       throw new Error('Return to My stages and create a project, then import your exported sketchbook JSON.')
     }
@@ -71,11 +75,25 @@ export function ProjectEditor({ account, record, onBack, onOpen, leaveGuardRef, 
   async function copyProjectLink() {
     if (!remote) return
     await navigator.clipboard.writeText(`${location.origin}/projects/${remote.id}`)
-    setError('Project link copied. It opens this Working Draft after the account is confirmed.')
+    setSuccess('Project link copied. It opens this Working Draft after the account is confirmed.')
+  }
+  function saveDraft() {
+    if (!remote || !session.current || account?.id !== remote.owner) return
+    draft.commitPendingInputs()
+    void remote.save()
   }
   return <div className="project-editor" aria-busy={busy}>
-    <div inert={busy && !discard && !playtest && !publication && !versions} className="editor-surface"><Workshop draft={draft} syncStatus={state ? `Working Draft · ${state.dirty ? 'unsaved edits · ' : ''}saved revision ${state.revision}${state.kind === 'conflict' ? ' · conflict' : ''}` : undefined} navigation={<div className="project-bar"><button disabled={state?.kind === 'saving'} onClick={() => { void back() }}>← {account ? 'My stages' : 'Account access'}</button><span>{remote ? account?.email : 'Browser-only sketchbook'}</span>{remote && <><span className={`sync-message is-${state?.kind}`} role="status">{state?.text}</span><button disabled={!sessionValid || state?.kind === 'saving' || state?.kind === 'conflict'} className="primary-button" onClick={() => { void remote.save() }}>Save draft</button><button disabled={!sessionValid || state?.kind === 'saving'} onClick={() => { void action(copy) }}>Duplicate level</button><button disabled={!sessionValid} onClick={() => { void action(copyProjectLink) }}>Copy project link</button><button disabled={!sessionValid || state?.kind === 'saving'} onClick={event => { void openPanel('versions', event.currentTarget) }}>Saved Versions</button><button disabled={!sessionValid || state?.kind === 'saving'} onClick={event => { void openPanel('playtest', event.currentTarget) }}>Phone playtest & results</button><button disabled={!sessionValid || state?.kind === 'saving'} onClick={event => { void openPanel('publication', event.currentTarget) }}>Publish</button>{state?.kind === 'conflict' && <button disabled={!sessionValid} onClick={event => { modalTrigger.current = event.currentTarget; setDiscard(true) }}>Reload database version</button>}</>}</div>} /></div>
+    <div inert={busy && !discard && !playtest && !publication && !versions} className="editor-surface"><Workshop draft={draft}
+      saveState={state ? { ...state, sessionValid: sessionValid && account?.id === remote?.owner } : undefined}
+      onSave={remote ? saveDraft : undefined}
+      syncStatus={state ? `Working Draft · ${state.dirty ? 'unsaved edits · ' : ''}saved revision ${state.revision}${state.kind === 'conflict' ? ' · conflict' : ''}` : undefined}
+      navigation={<div className="project-bar"><button disabled={state?.kind === 'saving'} onClick={() => { void back() }}>← {account ? 'My stages' : 'Account access'}</button><span className="project-identity">{remote ? account?.email || account?.name : 'Browser-only sketchbook'}</span>{remote && <><span className={`sync-message is-${state?.kind}`} role={state?.kind === 'error' || state?.kind === 'conflict' ? 'alert' : 'status'}>{state?.text}</span>{state?.kind === 'conflict' && <button disabled={!sessionValid} onClick={event => { modalTrigger.current = event.currentTarget; setDiscard(true) }}>Reload database version</button>}</>}</div>}
+      primaryActions={remote && <><button disabled={!sessionValid || state?.kind === 'saving' || state?.kind === 'conflict'} className="primary-button editor-save" data-save-draft onClick={saveDraft}>Save draft</button><button className="editor-versions" disabled={!sessionValid || state?.kind === 'saving'} onClick={event => { void openPanel('versions', event.currentTarget) }}>Saved Versions</button></>}
+      fileActions={remote && <button disabled={!sessionValid || state?.kind === 'saving'} onClick={() => { void action(copy) }}>Duplicate level</button>}
+      shareActions={remote && <><button disabled={!sessionValid || state?.kind === 'saving'} onClick={event => { void openPanel('playtest', event.currentTarget) }}>Phone playtest & results</button><button disabled={!sessionValid || state?.kind === 'saving'} onClick={event => { void openPanel('publication', event.currentTarget) }}>Publish</button><button disabled={!sessionValid} onClick={() => { void action(copyProjectLink) }}>Copy project link</button></>}
+    /></div>
     {error && <div className="project-message" role="alert"><p>{error}</p>{leaveFailed && <button onClick={() => onBack(true)}>Leave without saving browser recovery</button>}<button onClick={() => { setError(''); setLeaveFailed(false) }}>Keep editing</button></div>}
+    {success && <div className="project-message project-success" role="status"><p>{success}</p><button onClick={() => setSuccess('')}>Dismiss</button></div>}
     {playtest && account && remote && state && <PlaytestPanel owner={remote.owner} draftId={remote.id} sync={state} recoveryFailed={recoveryFailed} recoveryConflict={recovery.kind === 'conflict'} sessionValid={sessionValid && account.id === remote.owner} returnFocus={() => modalTrigger.current} onClose={() => setPlaytest(false)} />}
     {versions && account && remote && state && <SavedVersionsPanel key={`${remote.owner}:${remote.id}`} remote={remote} sync={state} sessionValid={sessionValid && account.id === remote.owner} returnFocus={() => modalTrigger.current} onClose={() => setVersions(false)} onRestored={onOpen} />}
     {publication && account && remote && state && <PublicationPanel owner={remote.owner} draftId={remote.id} sync={state} recoveryFailed={recoveryFailed} recoveryConflict={recovery.kind === 'conflict'} sessionValid={sessionValid && account.id === remote.owner} returnFocus={() => modalTrigger.current} onClose={() => setPublication(false)} />}

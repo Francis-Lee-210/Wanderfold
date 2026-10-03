@@ -15,7 +15,8 @@ const databaseUrl = new URL(process.env.TEST_DATABASE_URL ?? '')
 assert.equal(databaseUrl.hostname, '127.0.0.1'); assert.equal(databaseUrl.pathname, '/swaybound_test')
 assert.ok(['postgres:', 'postgresql:'].includes(databaseUrl.protocol))
 const directory = await mkdtemp(join(tmpdir(), 'swaybound-publication-http-'))
-const config = readConfig({ ...process.env, DATABASE_URL: databaseUrl.href, PORT: '3001', BETTER_AUTH_URL: 'http://127.0.0.1:3001', BETTER_AUTH_SECRET: randomBytes(48).toString('base64url'), PLAYTEST_PIN_HMAC_SECRET: randomBytes(48).toString('base64url'), LOCAL_MAIL_DIRECTORY: directory, ADMIN_USER_IDS: '' })
+const port = process.env.SWAYBOUND_PUBLICATION_SMOKE_PORT ?? '3001'
+const config = readConfig({ ...process.env, DATABASE_URL: databaseUrl.href, PORT: port, BETTER_AUTH_URL: `http://127.0.0.1:${port}`, BETTER_AUTH_SECRET: randomBytes(48).toString('base64url'), PLAYTEST_PIN_HMAC_SECRET: randomBytes(48).toString('base64url'), LOCAL_MAIL_DIRECTORY: directory, ADMIN_USER_IDS: '' })
 const administrators = new Set()
 const services = createServices({ ...config, adminUserIds: administrators })
 const app = buildApp({}, services)
@@ -83,7 +84,7 @@ try {
   assert.equal(ownReports.items[0].status, 'action_taken')
   const publicJSON = JSON.stringify(original)
   for (const forbidden of [...emails, author.id, moderator.id, reader.id, 'reviewReason', 'draftRevision', 'userId']) assert.ok(!publicJSON.includes(forbidden))
-  console.info(JSON.stringify({ status: 'passed', transport: 'actual loopback HTTP on isolated port 3001', database: 'swaybound_test', accounts: 3, publishedVersions: 2, snapshotHash: draft.contentHash, oldVersionUnchanged: true, hiddenAndBlockedIndependent: true, reportResolution: 'action_taken', scope: 'HTTP protocol and persistence only; no browser or mobile gameplay claim', requests: statuses }))
+  console.info(JSON.stringify({ status: 'passed', transport: `actual loopback HTTP on isolated port ${port}`, database: 'swaybound_test', accounts: 3, publishedVersions: 2, snapshotHash: draft.contentHash, oldVersionUnchanged: true, hiddenAndBlockedIndependent: true, reportResolution: 'action_taken', scope: 'HTTP protocol and persistence only; no browser or mobile gameplay claim', requests: statuses }))
 } finally {
   try { await services.database.user.deleteMany({ where: { email: { in: emails } } }) }
   finally { await app.close(); await rm(directory, { recursive: true, force: true }) }

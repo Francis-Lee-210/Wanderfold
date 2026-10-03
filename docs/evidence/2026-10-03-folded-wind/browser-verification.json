@@ -1,0 +1,137 @@
+{
+  "checkedAt": "2026-10-03T06:49:46.672Z",
+  "runtimeSha256": "a16e16478bc438f82284ab9c36b7c0c8cc8c276a129292d4cf04df53f4f65ca7",
+  "sourceSha256": {
+    "apps/web/desktop-runtime/engine.dart": "acf6ccc84405d9eb7a04d611e6d6622b2879eb3b9c0c6be838494a3ace514414",
+    "apps/mobile/lib/gameplay/world/mechanism_simulation.dart": "cf6dc800bb7acbd38126ca3212eda4197feae295a430133149885b020aa54f01",
+    "apps/web/src/desktop-playtest/SensorControls.tsx": "2e7b10983a12309545dd7cb7ae7fb8f864b233b21fce56b4c87e9df7aa0355cb",
+    "apps/web/src/desktop-playtest/sensor-feedback.ts": "050280ef2d8f1d3930340bbd05891d0b6fe13bf8df85ed4e22edc5a826237a17",
+    "apps/web/src/editor/core/editor-model.ts": "46bc86b98e11b29818228edbb07389f6f399198ae8196d8807059063851b8d81",
+    "packages/contracts/src/level-v2.ts": "ce522e18ab916c4ef29428224e13bd000d3dfec7cb668ec0c391e14bf3cd3e61"
+  },
+  "transport": "isolated account fixture",
+  "runtime": "real Dart compilation",
+  "browsers": [
+    {
+      "browser": "chromium",
+      "source": "tiltX",
+      "axis": "horizontal",
+      "passed": true,
+      "commands": 57,
+      "checks": [
+        "direction and neutral",
+        "same-source exclusion",
+        "movement and airborne continuity",
+        "explicit target switch",
+        "pause cleanup",
+        "window blur cleanup"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "source": "tiltY",
+      "axis": "vertical",
+      "passed": true,
+      "commands": 56,
+      "checks": [
+        "direction and neutral",
+        "same-source exclusion",
+        "movement and airborne continuity",
+        "explicit target switch",
+        "pause cleanup",
+        "window blur cleanup"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "source": "audioLevel",
+      "axis": "horizontal",
+      "passed": true,
+      "commands": 44,
+      "checks": [
+        "direction and neutral",
+        "same-source exclusion",
+        "movement and airborne continuity",
+        "explicit target switch",
+        "pause cleanup",
+        "window blur cleanup"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "source": "audioLevel",
+      "axis": "vertical",
+      "passed": true,
+      "commands": 44,
+      "checks": [
+        "direction and neutral",
+        "same-source exclusion",
+        "movement and airborne continuity",
+        "explicit target switch",
+        "pause cleanup",
+        "window blur cleanup"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "source": "tiltX",
+      "axis": "horizontal",
+      "passed": true,
+      "commands": 60,
+      "checks": [
+        "direction and neutral",
+        "same-source exclusion",
+        "movement and airborne continuity",
+        "explicit target switch",
+        "pause cleanup",
+        "window blur cleanup"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "source": "tiltY",
+      "axis": "vertical",
+      "passed": true,
+      "commands": 53,
+      "checks": [
+        "direction and neutral",
+        "same-source exclusion",
+        "movement and airborne continuity",
+        "explicit target switch",
+        "pause cleanup",
+        "window blur cleanup"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "source": "audioLevel",
+      "axis": "horizontal",
+      "passed": true,
+      "commands": 51,
+      "checks": [
+        "direction and neutral",
+        "same-source exclusion",
+        "movement and airborne continuity",
+        "explicit target switch",
+        "pause cleanup",
+        "window blur cleanup"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "source": "audioLevel",
+      "axis": "vertical",
+      "passed": true,
+      "commands": 50,
+      "checks": [
+        "direction and neutral",
+        "same-source exclusion",
+        "movement and airborne continuity",
+        "explicit target switch",
+        "pause cleanup",
+        "window blur cleanup"
+      ]
+    }
+  ],
+  "passed": true
+}

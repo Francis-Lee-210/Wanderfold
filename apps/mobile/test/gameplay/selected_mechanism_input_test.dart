@@ -1,5 +1,6 @@
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/gameplay/flame/level_game.dart';
 import 'package:journalocracy_mobile/gameplay/level_screen.dart';
@@ -17,6 +18,149 @@ import '../support/sensor_capture.dart';
 
 void main() {
   setUpAll(loadSensorCaptureFonts);
+  testWidgets(
+    'an overlapping world action can be selected instead of a grounded station',
+    (tester) async {
+      tester.view.physicalSize = const Size(844, 390);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final room = V2Room()
+        ..add(ComponentKind.headlamp, 'lamp', 0, 0)
+        ..add(
+          ComponentKind.prismBridge,
+          'bridge',
+          10,
+          14,
+          parameters: {'target': 500},
+        );
+      final devices = <FakeDevice>[];
+      await tester.pumpWidget(
+        MaterialApp(
+          builder: sensorCaptureBuilder,
+          home: LevelScreen.v2(
+            document: room.level,
+            audio: AudioProbe(),
+            sensorDevice: () {
+              final device = FakeDevice();
+              devices.add(device);
+              return device;
+            },
+          ),
+        ),
+      );
+      await tester.pump();
+      final game = tester
+          .widget<GameWidget<LevelGame>>(find.byType(GameWidget<LevelGame>))
+          .game!;
+      for (var tick = 0; tick < 10; tick++) {
+        game.update(1 / 60);
+      }
+      await tester.pump();
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pump();
+      expect(game.controlTargetId, 'bridge');
+      expect(game.simulation.nearbyStations, ['bridge']);
+      final chooser = find.byKey(const ValueKey('choose-mechanism'));
+      await tester.tap(chooser);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 350));
+      await tester.tap(
+        find.text(
+          ComponentCatalogue.standard.components[ComponentKind.headlamp]!.label,
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 350));
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pump(const Duration(milliseconds: 20));
+      expect(game.controlTargetId, 'lamp');
+      expect(game.simulation.nearbyStations, ['bridge']);
+      expect(game.simulation.paused, false);
+      expect(devices.first.active, false);
+      expect(devices.last.requested, contains(SensorFamily.microphone));
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pump();
+    },
+  );
+  for (final kind in [
+    ComponentKind.railPlatform,
+    ComponentKind.ferryPlatform,
+    ComponentKind.tiltElevator,
+    ComponentKind.pressureLift,
+  ]) {
+    testWidgets(
+      '${kind.name} v2 keeps native ownership through an airborne jump',
+      (tester) async {
+        tester.view.physicalSize = const Size(844, 390);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        final room = V2Room();
+        room.entity('start')['y'] = 15;
+        room.add(kind, 'moving', 2, 16)
+          ..['definitionVersion'] = 2
+          ..['activation'] = null;
+        var clock = 0;
+        final device = FakeDevice();
+        await tester.pumpWidget(
+          MaterialApp(
+            home: LevelScreen.v2(
+              document: room.level,
+              audio: AudioProbe(),
+              sensorDevice: () => device..time = clock,
+              sensorClockUs: () => clock,
+            ),
+          ),
+        );
+        await tester.pump();
+        final game = tester
+            .widget<GameWidget<LevelGame>>(find.byType(GameWidget<LevelGame>))
+            .game!;
+        for (var i = 0; i < 10; i++) {
+          game.update(1 / 60);
+        }
+        await tester.pump();
+        await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+        await tester.pump();
+        expect(game.controlTargetId, 'moving');
+        expect(device.active, isTrue);
+        final source = room.level.channels.single.source;
+        expect(
+          device.requested,
+          contains(
+            source == ChannelSource.pressure
+                ? SensorFamily.barometer
+                : SensorFamily.accelerometer,
+          ),
+        );
+        final starts = device.starts;
+        await tester.sendKeyDownEvent(LogicalKeyboardKey.space);
+        for (var i = 0; i < 12; i++) {
+          clock += 10000;
+          device.time = clock;
+          device.emit(SensorReadingKind.gravity, [0, 0, -1]);
+          game.update(1 / 120);
+          await tester.pump();
+          expect(game.controlTargetId, 'moving');
+          expect(game.simulation.eligibleMovingIds, contains('moving'));
+        }
+        expect(game.simulation.player.grounded, isFalse);
+        expect(game.simulation.riddenMovingMechanism, isNull);
+        expect(
+          device.starts,
+          starts,
+          reason: 'Jumping must not replace the native session',
+        );
+        expect(device.active, isTrue);
+        await tester.sendKeyUpEvent(LogicalKeyboardKey.space);
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+        await tester.pump();
+        expect(device.active, isFalse);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
   test('microphone pulse identity survives stopping and restarting capture', () async {
     final room = V2Room()
       ..add(

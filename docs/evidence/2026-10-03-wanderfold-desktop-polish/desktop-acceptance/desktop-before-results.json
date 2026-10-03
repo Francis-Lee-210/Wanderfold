@@ -1,0 +1,66 @@
+{
+  "baselineScreenshotOnly": true,
+  "environment": "Isolated, contract-consistent fictional transport; no real accounts or database",
+  "zoomLimit": "1024x576 at device scale 1.25 is layout emulation; native browser zoom is separate",
+  "sourceBaseCommit": "0e642bd",
+  "testedAt": "2026-10-03T09:27:35.754Z",
+  "browsers": [
+    {
+      "name": "chromium",
+      "screenshotOnly": true,
+      "viewports": [
+        {
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "width": 1024,
+          "height": 768
+        },
+        {
+          "width": 900,
+          "height": 600
+        },
+        {
+          "width": 1024,
+          "height": 576,
+          "deviceScaleFactor": 1.25
+        }
+      ]
+    },
+    {
+      "name": "webkit",
+      "screenshotOnly": true,
+      "viewports": [
+        {
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "width": 1024,
+          "height": 768
+        },
+        {
+          "width": 900,
+          "height": 600
+        },
+        {
+          "width": 1024,
+          "height": 576,
+          "deviceScaleFactor": 1.25
+        }
+      ]
+    }
+  ],
+  "runtimeSha256": "cdd1cb7091c3b898a4b0e8b977010abbe7015c9dbee8400ff1b0fe578b64fc4a",
+  "passed": true,
+  "sourceState": "Unchanged isolated baseline snapshot; screenshot-only capture"
+}

@@ -143,6 +143,21 @@ class LevelSimulation {
       ? mechanisms?.riddenTransport(_player, tuning)
       : null;
 
+  MechanismView? get riddenMovingMechanism =>
+      _phase == LevelPhase.playing && !awaitingGoalLanding
+      ? mechanisms?.riddenMovingMechanism(_player, tuning)
+      : null;
+
+  Set<String> get eligibleMovingIds =>
+      _phase == LevelPhase.playing && !awaitingGoalLanding
+      ? mechanisms?.eligibleMovingIds(_player, tuning) ?? const {}
+      : const {};
+
+  Set<String> get eligibleWindIds =>
+      _phase == LevelPhase.playing && !awaitingGoalLanding
+      ? mechanisms?.eligibleWindIds(_player, tuning) ?? const {}
+      : const {};
+
   /// Static support avoids freezing the player in midair or on a moving rail.
   List<String> get nearbyStations {
     final world = mechanisms;
@@ -168,8 +183,11 @@ class LevelSimulation {
             !alpineKinds.contains(view.entity.kind) &&
             view.entity.binding != null &&
             !isRideableTransport(view.entity.kind) &&
-            view.entity.activation != null &&
-            MechanismSimulation.area(view.entity.activation!).overlaps(body))
+            (view.entity.activation != null || view.entity.fieldWindControl) &&
+            (view.entity.fieldWindControl
+                ? view.activationBounds!.overlaps(body)
+                : MechanismSimulation.area(view.entity.activation!)
+                      .overlaps(body)))
           view.entity.id,
     ];
   }

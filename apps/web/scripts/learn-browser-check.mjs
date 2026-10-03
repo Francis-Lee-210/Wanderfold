@@ -72,8 +72,12 @@ async function overflow(page, strict = true) {
   return result
 }
 async function exportMap(page) {
+  const group = page.locator('.editor-action-file')
+  if (await group.count() && !await group.evaluate(node => node.open)) await group.locator('summary').click()
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /Export JSON/ }).first().click()])
-  return JSON.parse(await readFile(await download.path(), 'utf8'))
+  const map = JSON.parse(await readFile(await download.path(), 'utf8'))
+  if (await group.count() && await group.evaluate(node => node.open)) await group.locator('summary').click()
+  return map
 }
 async function guide(page, title) {
   const sidebar = page.getByRole('complementary', { name: 'Contextual guide' })
@@ -97,6 +101,7 @@ async function publicLearn(browser, name, results) {
     try {
       await page.goto(`${results.origin}/learn`)
       await page.getByRole('heading', { name: 'Create your first level', exact: true }).waitFor()
+      if (viewport.width === 390) await page.getByRole('button', { name: 'Browse chapters', exact: true }).click()
       for (const category of categories) assert.equal(await page.getByRole('navigation', { name: category, exact: true }).count(), 1)
       await page.getByRole('searchbox', { name: 'Search guides' }).fill('compass')
       await page.getByRole('link', { name: 'Compass bridge', exact: true }).waitFor()
@@ -111,6 +116,7 @@ async function publicLearn(browser, name, results) {
       if (viewport.width === 390) await page.screenshot({ path: `${evidence}/${name}-learn-mobile.png`, fullPage: true })
       await page.reload()
       await page.getByRole('heading', { name: 'Compass bridge', exact: true }).waitFor()
+      if (viewport.width === 390) await page.getByRole('button', { name: 'Browse chapters', exact: true }).click()
       await page.getByRole('combobox', { name: 'Guide category' }).selectOption('Gameplay Basics')
       assert.equal(await page.getByRole('navigation', { name: 'Gameplay Basics', exact: true }).count(), 1)
       assert.equal(await page.getByRole('navigation', { name: 'Mechanism Guide', exact: true }).count(), 0)
@@ -154,6 +160,7 @@ async function editorAndRuntime(browser, name, results) {
     await page.mouse.down(); await page.mouse.move(panBox.x + panBox.width / 2 + 27, panBox.y + panBox.height / 2 - 19, { steps: 3 }); await page.mouse.up()
     await page.getByRole('button', { name: 'Select tool' }).click()
     await page.getByRole('searchbox', { name: 'Search palette' }).fill('compass')
+    await page.locator('.resize-panel > summary').click()
     await page.getByLabel('Map columns').fill('72')
     await page.getByLabel('Map rows').fill('20')
     await canvas.evaluate(node => { window.__guideOriginalCanvas = node })
@@ -180,21 +187,29 @@ async function editorAndRuntime(browser, name, results) {
     await mapHelp.tap(); await guide(page, 'Map size and the grid'); await closeGuide(page)
     assert.equal(await mapHelp.evaluate(node => node === document.activeElement), true, 'Touch help restores the focused opener')
     for (const [trigger, title] of [[page.getByRole('button', { name: 'Help: palette', exact: true }), 'Tools, palette and selection'], [inspector.getByRole('button', { name: 'Help: Compass windmill', exact: true }), 'Compass windmill'], [page.getByRole('button', { name: 'Help: save and versions', exact: true }), 'Keep your Working Draft']]) {
+      if (title === 'Keep your Working Draft') await page.locator('.editor-action-help > summary').click()
       await trigger.click(); await guide(page, title); await closeGuide(page)
     }
     await page.getByRole('button', { name: 'Create your first level · checklist' }).click()
     const checklist = page.getByRole('region', { name: 'Create your first level checklist' })
+    const ground = checklist.getByRole('listitem').filter({ hasText: 'Paint ground' })
+    assert.equal(await ground.getAttribute('data-complete'), 'true')
+    await checklist.getByRole('button', { name: 'Read the full first-level guide' }).click()
+    await guide(page, 'Create your first level'); await closeGuide(page)
     await checklist.getByRole('checkbox', { name: 'Choose your map size' }).check()
     await checklist.getByRole('listitem').filter({ hasText: 'Play the whole route' }).getByRole('button', { name: 'Guide' }).click()
     await guide(page, 'Play here and test on a phone'); await closeGuide(page)
     await page.getByRole('button', { name: 'Dismiss first level checklist' }).click()
     await page.getByRole('button', { name: 'Create your first level · checklist' }).click()
+    assert.equal(await ground.getAttribute('data-complete'), 'true', 'Reopened guidance derives ground from the retained map')
     assert.equal(await checklist.getByRole('checkbox', { name: 'Choose your map size' }).isChecked(), true)
+    await page.locator('.editor-action-help > summary').focus()
+    await page.keyboard.press('Escape')
     await page.getByRole('button', { name: /Redo/ }).click()
     assert.equal((await exportMap(page)).title, 'Guide retention two')
     await page.getByRole('button', { name: /Undo/ }).click()
     assert.deepEqual(await exportMap(page), original)
-    results.editor = { correctTopics: ['map-size', 'tools', 'mechanism-compassBeacon', 'save', 'playtest'], tooltipHoverAndFocus: 'passed', keyboardOpenAndEscapeFocusRestore: 'passed', touchOpenAndFocusRestore: 'passed', nonmodal: true, retained: ['pending dimensions', 'palette search', 'selected entity', 'canvas DOM', 'zoom and pan', 'exact authored JSON', 'Undo and Redo'], checklistDismissReopen: 'passed' }
+    results.editor = { correctTopics: ['map-size', 'tools', 'mechanism-compassBeacon', 'save', 'first-level', 'playtest'], tooltipHoverAndFocus: 'passed', keyboardOpenAndEscapeFocusRestore: 'passed', touchOpenAndFocusRestore: 'passed', nonmodal: true, retained: ['pending dimensions', 'palette search', 'selected entity', 'canvas DOM', 'zoom and pan', 'exact authored JSON', 'Undo and Redo'], checklistDismissReopen: 'passed' }
 
     await page.getByRole('button', { name: 'Play here', exact: true }).click()
     const dialog = page.getByRole('dialog', { name: original.title })
@@ -202,7 +217,7 @@ async function editorAndRuntime(browser, name, results) {
     await playCanvas.waitFor()
     await page.bringToFront()
     await page.waitForFunction(() => window.__guideBridge.last != null)
-    if ((await page.evaluate(() => window.__guideBridge.last)).paused) await dialog.getByRole('button', { name: 'Continue', exact: true }).click()
+    if ((await page.evaluate(() => window.__guideBridge.last)).paused) await dialog.getByRole('button', { name: 'Resume from pause', exact: true }).click()
     await page.waitForFunction(() => window.__guideBridge.last?.player.grounded && !window.__guideBridge.last.paused)
     await dialog.getByRole('button', { name: 'East', exact: true }).click()
     await playCanvas.focus()
@@ -217,7 +232,7 @@ async function editorAndRuntime(browser, name, results) {
     assert.ok(pausedState.inputs.every(input => !input.enabled))
     assert.equal(await dialog.getByRole('button', { name: 'Resume', exact: true }).isDisabled(), true)
     assert.equal(await dialog.getByRole('button', { name: 'Restart', exact: true }).isDisabled(), true)
-    assert.equal(await dialog.getByRole('button', { name: 'Continue', exact: true }).isDisabled(), true)
+    assert.equal(await dialog.getByRole('button', { name: 'Resume from pause', exact: true }).isDisabled(), true)
     const tick = pausedState.tick
     await page.keyboard.press('r')
     assert.equal((await page.evaluate(() => window.__guideBridge.last)).tick, tick)

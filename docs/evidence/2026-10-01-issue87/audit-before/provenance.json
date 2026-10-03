@@ -1,0 +1,15 @@
+{
+  "source": "Swaybound-Editor-Audit-2026-10-01/screenshots",
+  "baseline": "original novice audit before the Issue 87 repair; not a fresh reproduction of every finding",
+  "artifacts": {
+    "06-tooltip-clipped.jpg": {
+      "sha256": "bef487ef75e092592726a95173031ca494e1ce0a2972fcdba0f63c5af7e9ffd5"
+    },
+    "07-slope-settings-hidden.jpg": {
+      "sha256": "43bb662c203c44ac013fadb54180da73c0d14cb14c146b81ca38fb1147e7f1a7"
+    },
+    "12-desktop-1024.jpg": {
+      "sha256": "3a838a1a904d6cb2899dc260f30eae65ee3df6ac24d6082261df760ff018d0b6"
+    }
+  }
+}

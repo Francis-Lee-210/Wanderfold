@@ -1,0 +1,45 @@
+{
+  "browser": "Chrome",
+  "mode": "Native browser zoom via Cmd+=",
+  "reportedZoom": "125%",
+  "editor": {
+    "actions": [
+      {
+        "name": "Save draft",
+        "reachable": true,
+        "visible": true
+      },
+      {
+        "name": "Saved Versions",
+        "reachable": true,
+        "visible": true
+      },
+      {
+        "name": "Play here",
+        "reachable": true,
+        "visible": true
+      }
+    ],
+    "contentWidth": 984,
+    "controlsHeight": 136.8000030517578,
+    "height": 626,
+    "scale": 2.5,
+    "width": 984
+  },
+  "dialog": {
+    "bodyScrolls": true,
+    "contentWidth": 984,
+    "fitsViewport": true,
+    "focusedControl": "Close Saved Versions",
+    "headerVisible": true,
+    "height": 626,
+    "width": 984
+  },
+  "focusReturned": true,
+  "restored": {
+    "height": 783,
+    "scale": 2,
+    "width": 1230
+  },
+  "sourceState": "Client code as committed in c421de1; subsequent follow-up only neutralises the Ready label colour"
+}

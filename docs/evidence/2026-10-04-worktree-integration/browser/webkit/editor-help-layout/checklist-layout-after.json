@@ -1,0 +1,867 @@
+{
+  "date": "2026-10-03T11:45:16.223Z",
+  "commit": "e563d89f0f14c90e320359d5476a05e98acaf87a",
+  "fixtureBoundary": "Production HelpButton geometry harness and fictional owner editor transport; no real account, API, database or gameplay acceptance.",
+  "browsers": [
+    {
+      "name": "webkit",
+      "checklistLayouts": {
+        "phase": "after",
+        "fixture": {
+          "automaticOpen": true,
+          "terrainCells": 576,
+          "nonemptyTerrain": 0,
+          "entityCount": 0
+        },
+        "layouts": [
+          {
+            "scenario": "1024-checklist-open",
+            "viewport": {
+              "width": 1024,
+              "height": 768
+            },
+            "document": {
+              "width": 1024,
+              "height": 768
+            },
+            "body": {
+              "left": 0,
+              "right": 1024,
+              "top": 320.6875,
+              "bottom": 739.609375,
+              "width": 1024,
+              "height": 418.921875,
+              "clientHeight": 419,
+              "scrollHeight": 419,
+              "display": "grid",
+              "overflowY": "visible"
+            },
+            "canvas": {
+              "left": 280,
+              "right": 1024,
+              "top": 374.6875,
+              "bottom": 699.609375,
+              "width": 744,
+              "height": 324.921875,
+              "clientHeight": 325,
+              "scrollHeight": 325,
+              "display": "block",
+              "overflowY": "hidden"
+            },
+            "checklist": {
+              "left": 0,
+              "right": 1024,
+              "top": 93,
+              "bottom": 269,
+              "width": 1024,
+              "height": 176,
+              "clientHeight": 174,
+              "scrollHeight": 253,
+              "display": "block",
+              "overflowY": "auto"
+            },
+            "toggle": null,
+            "example": {
+              "left": 12.1875,
+              "right": 1011.8125,
+              "top": 306.25,
+              "bottom": 338.046875,
+              "width": 999.625,
+              "height": 31.796875,
+              "clientHeight": 31,
+              "scrollHeight": 31,
+              "display": "block",
+              "overflowY": "visible"
+            },
+            "stepColumns": "195.4375px 195.453125px 195.453125px 195.453125px 195.4375px"
+          },
+          {
+            "scenario": "1024-checklist-closed",
+            "viewport": {
+              "width": 1024,
+              "height": 768
+            },
+            "document": {
+              "width": 1024,
+              "height": 768
+            },
+            "body": {
+              "left": 0,
+              "right": 1024,
+              "top": 182.1875,
+              "bottom": 739.609375,
+              "width": 1024,
+              "height": 557.421875,
+              "clientHeight": 557,
+              "scrollHeight": 557,
+              "display": "grid",
+              "overflowY": "visible"
+            },
+            "canvas": {
+              "left": 280,
+              "right": 1024,
+              "top": 236.1875,
+              "bottom": 699.609375,
+              "width": 744,
+              "height": 463.421875,
+              "clientHeight": 463,
+              "scrollHeight": 463,
+              "display": "block",
+              "overflowY": "hidden"
+            },
+            "checklist": null,
+            "toggle": {
+              "left": 0,
+              "right": 1024,
+              "top": 93,
+              "bottom": 127,
+              "width": 1024,
+              "height": 34,
+              "clientHeight": 32,
+              "scrollHeight": 32,
+              "display": "block",
+              "overflowY": "visible"
+            },
+            "example": null,
+            "stepColumns": null
+          },
+          {
+            "scenario": "1024-example-expanded",
+            "viewport": {
+              "width": 1024,
+              "height": 768
+            },
+            "document": {
+              "width": 1024,
+              "height": 768
+            },
+            "body": {
+              "left": 0,
+              "right": 1024,
+              "top": 320.6875,
+              "bottom": 739.609375,
+              "width": 1024,
+              "height": 418.921875,
+              "clientHeight": 419,
+              "scrollHeight": 419,
+              "display": "grid",
+              "overflowY": "visible"
+            },
+            "canvas": {
+              "left": 280,
+              "right": 1024,
+              "top": 374.6875,
+              "bottom": 699.609375,
+              "width": 744,
+              "height": 324.921875,
+              "clientHeight": 325,
+              "scrollHeight": 325,
+              "display": "block",
+              "overflowY": "hidden"
+            },
+            "checklist": {
+              "left": 0,
+              "right": 1024,
+              "top": 93,
+              "bottom": 269,
+              "width": 1024,
+              "height": 176,
+              "clientHeight": 174,
+              "scrollHeight": 401,
+              "display": "block",
+              "overflowY": "auto"
+            },
+            "toggle": null,
+            "example": {
+              "left": 12.1875,
+              "right": 1011.8125,
+              "top": 227.25,
+              "bottom": 406.421875,
+              "width": 999.625,
+              "height": 179.171875,
+              "clientHeight": 178,
+              "scrollHeight": 178,
+              "display": "block",
+              "overflowY": "visible"
+            },
+            "stepColumns": "195.4375px 195.453125px 195.453125px 195.453125px 195.4375px"
+          },
+          {
+            "scenario": "900-checklist-open",
+            "viewport": {
+              "width": 900,
+              "height": 768
+            },
+            "document": {
+              "width": 900,
+              "height": 768
+            },
+            "body": {
+              "left": 0,
+              "right": 900,
+              "top": 320.6875,
+              "bottom": 739.609375,
+              "width": 900,
+              "height": 418.921875,
+              "clientHeight": 419,
+              "scrollHeight": 419,
+              "display": "grid",
+              "overflowY": "visible"
+            },
+            "canvas": {
+              "left": 280,
+              "right": 900,
+              "top": 374.6875,
+              "bottom": 685.609375,
+              "width": 620,
+              "height": 310.921875,
+              "clientHeight": 311,
+              "scrollHeight": 311,
+              "display": "block",
+              "overflowY": "hidden"
+            },
+            "checklist": {
+              "left": 0,
+              "right": 900,
+              "top": 93,
+              "bottom": 269,
+              "width": 900,
+              "height": 176,
+              "clientHeight": 174,
+              "scrollHeight": 269,
+              "display": "block",
+              "overflowY": "auto"
+            },
+            "toggle": null,
+            "example": {
+              "left": 12.1875,
+              "right": 887.8125,
+              "top": 226.8125,
+              "bottom": 258.609375,
+              "width": 875.625,
+              "height": 31.796875,
+              "clientHeight": 31,
+              "scrollHeight": 31,
+              "display": "block",
+              "overflowY": "visible"
+            },
+            "stepColumns": "170.640625px 170.65625px 170.640625px 170.65625px 170.65625px"
+          },
+          {
+            "scenario": "900-checklist-closed",
+            "viewport": {
+              "width": 900,
+              "height": 768
+            },
+            "document": {
+              "width": 900,
+              "height": 768
+            },
+            "body": {
+              "left": 0,
+              "right": 900,
+              "top": 182.1875,
+              "bottom": 739.609375,
+              "width": 900,
+              "height": 557.421875,
+              "clientHeight": 557,
+              "scrollHeight": 557,
+              "display": "grid",
+              "overflowY": "visible"
+            },
+            "canvas": {
+              "left": 280,
+              "right": 900,
+              "top": 236.1875,
+              "bottom": 685.609375,
+              "width": 620,
+              "height": 449.421875,
+              "clientHeight": 449,
+              "scrollHeight": 449,
+              "display": "block",
+              "overflowY": "hidden"
+            },
+            "checklist": null,
+            "toggle": {
+              "left": 0,
+              "right": 900,
+              "top": 93,
+              "bottom": 127,
+              "width": 900,
+              "height": 34,
+              "clientHeight": 32,
+              "scrollHeight": 32,
+              "display": "block",
+              "overflowY": "visible"
+            },
+            "example": null,
+            "stepColumns": null
+          },
+          {
+            "scenario": "900-example-expanded",
+            "viewport": {
+              "width": 900,
+              "height": 768
+            },
+            "document": {
+              "width": 900,
+              "height": 768
+            },
+            "body": {
+              "left": 0,
+              "right": 900,
+              "top": 320.6875,
+              "bottom": 739.609375,
+              "width": 900,
+              "height": 418.921875,
+              "clientHeight": 419,
+              "scrollHeight": 419,
+              "display": "grid",
+              "overflowY": "visible"
+            },
+            "canvas": {
+              "left": 280,
+              "right": 900,
+              "top": 374.6875,
+              "bottom": 685.609375,
+              "width": 620,
+              "height": 310.921875,
+              "clientHeight": 311,
+              "scrollHeight": 311,
+              "display": "block",
+              "overflowY": "hidden"
+            },
+            "checklist": {
+              "left": 0,
+              "right": 900,
+              "top": 93,
+              "bottom": 269,
+              "width": 900,
+              "height": 176,
+              "clientHeight": 174,
+              "scrollHeight": 416,
+              "display": "block",
+              "overflowY": "auto"
+            },
+            "toggle": null,
+            "example": {
+              "left": 12.1875,
+              "right": 887.8125,
+              "top": 226.8125,
+              "bottom": 405.984375,
+              "width": 875.625,
+              "height": 179.171875,
+              "clientHeight": 178,
+              "scrollHeight": 178,
+              "display": "block",
+              "overflowY": "visible"
+            },
+            "stepColumns": "170.640625px 170.65625px 170.640625px 170.65625px 170.65625px"
+          },
+          {
+            "scenario": "899-checklist-closed",
+            "viewport": {
+              "width": 899,
+              "height": 768
+            },
+            "document": {
+              "width": 899,
+              "height": 768
+            },
+            "body": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "clientHeight": 0,
+              "scrollHeight": 0,
+              "display": "none",
+              "overflowY": "visible"
+            },
+            "canvas": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "clientHeight": 0,
+              "scrollHeight": 0,
+              "display": "block",
+              "overflowY": "hidden"
+            },
+            "checklist": null,
+            "toggle": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "clientHeight": 0,
+              "scrollHeight": 0,
+              "display": "none",
+              "overflowY": "visible"
+            },
+            "example": null,
+            "stepColumns": null
+          },
+          {
+            "scenario": "899-example-expanded",
+            "viewport": {
+              "width": 899,
+              "height": 768
+            },
+            "document": {
+              "width": 899,
+              "height": 768
+            },
+            "body": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "clientHeight": 0,
+              "scrollHeight": 0,
+              "display": "none",
+              "overflowY": "visible"
+            },
+            "canvas": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "clientHeight": 0,
+              "scrollHeight": 0,
+              "display": "block",
+              "overflowY": "hidden"
+            },
+            "checklist": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "clientHeight": 0,
+              "scrollHeight": 0,
+              "display": "none",
+              "overflowY": "visible"
+            },
+            "toggle": null,
+            "example": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "clientHeight": 0,
+              "scrollHeight": 0,
+              "display": "block",
+              "overflowY": "visible"
+            },
+            "stepColumns": "repeat(3, minmax(0px, 1fr))"
+          }
+        ],
+        "reachability": [
+          {
+            "width": 1024,
+            "reached": [
+              {
+                "label": "Dismiss first level checklist",
+                "insideChecklist": true,
+                "visible": true,
+                "bounds": {
+                  "top": 103.09375,
+                  "bottom": 135.09375
+                },
+                "hit": "BUTTON"
+              },
+              {
+                "label": "Choose Earth brush",
+                "insideChecklist": true,
+                "visible": true,
+                "bounds": {
+                  "top": 212.765625,
+                  "bottom": 246.765625
+                },
+                "hit": "BUTTON"
+              },
+              {
+                "label": "Choose traveller start",
+                "insideChecklist": true,
+                "visible": true,
+                "bounds": {
+                  "top": 212.765625,
+                  "bottom": 246.765625
+                },
+                "hit": "BUTTON"
+              },
+              {
+                "label": "Choose exit light",
+                "insideChecklist": true,
+                "visible": true,
+                "bounds": {
+                  "top": 212.765625,
+                  "bottom": 246.765625
+                },
+                "hit": "BUTTON"
+              },
+              {
+                "label": "Play this draft",
+                "insideChecklist": true,
+                "visible": true,
+                "bounds": {
+                  "top": 212.765625,
+                  "bottom": 246.765625
+                },
+                "hit": "BUTTON"
+              },
+              {
+                "label": "Save this draft",
+                "insideChecklist": true,
+                "visible": true,
+                "bounds": {
+                  "top": 212.765625,
+                  "bottom": 246.765625
+                },
+                "hit": "BUTTON"
+              },
+              {
+                "label": "Read the full first-level guide",
+                "insideChecklist": true,
+                "visible": true,
+                "bounds": {
+                  "top": 163.75,
+                  "bottom": 197.75
+                },
+                "hit": "BUTTON"
+              },
+              {
+                "label": "Then try one mechanism: Tilt rail",
+                "insideChecklist": true,
+                "visible": true,
+                "bounds": {
+                  "top": 219.75,
+                  "bottom": 240.046875
+                },
+                "hit": "SUMMARY"
+              },
+              {
+                "label": "Open Tilt rail example · undoable",
+                "insideChecklist": true,
+                "visible": true,
+                "bounds": {
+                  "top": 224.421875,
+                  "bottom": 258.421875
+                },
+                "hit": "BUTTON"
+              }
+            ]
+          },
+          {
+            "width": 900,
+            "reached": [
+              {
+                "label": "Dismiss first level checklist",
+                "insideChecklist": true,
+                "visible": true,
+                "bounds": {
+                  "top": 103.09375,
+                  "bottom": 135.09375
+                },
+                "hit": "BUTTON"
+              },
+              {
+                "label": "Choose Earth brush",
+                "insideChecklist": true,
+                "visible": true,
+                "bounds": {
+                  "top": 204.765625,
+                  "bottom": 254.328125
+                },
+                "hit": "BUTTON"
+              },
+              {
+                "label": "Choose traveller start",
+                "insideChecklist": true,
+                "visible": true,
+                "bounds": {
+                  "top": 204.765625,
+                  "bottom": 254.328125
+                },
+                "hit": "BUTTON"
+              },
+              {
+                "label": "Choose exit light",
+                "insideChecklist": true,
+                "visible": true,
+                "bounds": {
+                  "top": 220.328125,
+                  "bottom": 254.328125
+                },
+                "hit": "BUTTON"
+              },
+              {
+                "label": "Play this draft",
+                "insideChecklist": true,
+                "visible": true,
+                "bounds": {
+                  "top": 220.328125,
+                  "bottom": 254.328125
+                },
+                "hit": "BUTTON"
+              },
+              {
+                "label": "Save this draft",
+                "insideChecklist": true,
+                "visible": true,
+                "bounds": {
+                  "top": 220.328125,
+                  "bottom": 254.328125
+                },
+                "hit": "BUTTON"
+              },
+              {
+                "label": "Read the full first-level guide",
+                "insideChecklist": true,
+                "visible": true,
+                "bounds": {
+                  "top": 164.3125,
+                  "bottom": 198.3125
+                },
+                "hit": "BUTTON"
+              },
+              {
+                "label": "Then try one mechanism: Tilt rail",
+                "insideChecklist": true,
+                "visible": true,
+                "bounds": {
+                  "top": 220.3125,
+                  "bottom": 240.609375
+                },
+                "hit": "SUMMARY"
+              },
+              {
+                "label": "Open Tilt rail example · undoable",
+                "insideChecklist": true,
+                "visible": true,
+                "bounds": {
+                  "top": 224.984375,
+                  "bottom": 258.984375
+                },
+                "hit": "BUTTON"
+              }
+            ]
+          }
+        ],
+        "narrow": {
+          "closed": {
+            "viewport": {
+              "width": 899,
+              "height": 768
+            },
+            "document": {
+              "width": 899,
+              "height": 768
+            },
+            "body": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "clientHeight": 0,
+              "scrollHeight": 0,
+              "display": "none",
+              "overflowY": "visible"
+            },
+            "canvas": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "clientHeight": 0,
+              "scrollHeight": 0,
+              "display": "block",
+              "overflowY": "hidden"
+            },
+            "checklist": null,
+            "toggle": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "clientHeight": 0,
+              "scrollHeight": 0,
+              "display": "none",
+              "overflowY": "visible"
+            },
+            "example": null,
+            "stepColumns": null
+          },
+          "toggleBlocked": true,
+          "expanded": {
+            "viewport": {
+              "width": 899,
+              "height": 768
+            },
+            "document": {
+              "width": 899,
+              "height": 768
+            },
+            "body": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "clientHeight": 0,
+              "scrollHeight": 0,
+              "display": "none",
+              "overflowY": "visible"
+            },
+            "canvas": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "clientHeight": 0,
+              "scrollHeight": 0,
+              "display": "block",
+              "overflowY": "hidden"
+            },
+            "checklist": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "clientHeight": 0,
+              "scrollHeight": 0,
+              "display": "none",
+              "overflowY": "visible"
+            },
+            "toggle": null,
+            "example": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "clientHeight": 0,
+              "scrollHeight": 0,
+              "display": "block",
+              "overflowY": "visible"
+            },
+            "stepColumns": "repeat(3, minmax(0px, 1fr))"
+          },
+          "blockedActions": [
+            "Play this draft",
+            "Open Tilt rail example · undoable"
+          ],
+          "tabOrder": [
+            {
+              "label": "Save draft",
+              "authoring": false
+            },
+            {
+              "label": "Export JSON",
+              "authoring": false
+            },
+            {
+              "label": "← My stagesbrowser-fixture@swaybound.testDatabase revision 1",
+              "authoring": false
+            },
+            {
+              "label": "← My stages",
+              "authoring": false
+            },
+            {
+              "label": "Save draft",
+              "authoring": false
+            },
+            {
+              "label": "Export JSON",
+              "authoring": false
+            },
+            {
+              "label": "← My stagesbrowser-fixture@swaybound.testDatabase revision 1",
+              "authoring": false
+            },
+            {
+              "label": "← My stages",
+              "authoring": false
+            },
+            {
+              "label": "Save draft",
+              "authoring": false
+            },
+            {
+              "label": "Export JSON",
+              "authoring": false
+            },
+            {
+              "label": "← My stagesbrowser-fixture@swaybound.testDatabase revision 1",
+              "authoring": false
+            },
+            {
+              "label": "← My stages",
+              "authoring": false
+            },
+            {
+              "label": "Save draft",
+              "authoring": false
+            },
+            {
+              "label": "Export JSON",
+              "authoring": false
+            },
+            {
+              "label": "← My stagesbrowser-fixture@swaybound.testDatabase revision 1",
+              "authoring": false
+            },
+            {
+              "label": "← My stages",
+              "authoring": false
+            },
+            {
+              "label": "Save draft",
+              "authoring": false
+            },
+            {
+              "label": "Export JSON",
+              "authoring": false
+            }
+          ],
+          "hiddenPlayClicks": 0,
+          "mapUnchanged": true
+        }
+      }
+    }
+  ],
+  "sourceSha256": {
+    "src/learn/HelpButton.tsx": "55f7453ad9236dfec4e0d705cc550af37302a2ed616d0f003adc037eab13315e",
+    "src/learn/learn.css": "058c853c04ba18bafd61a27f91cba8013337035c86c73638d8f939542a638c93",
+    "src/learn/first-level.css": "eec4826ad0dba3a56171d71f1d81912a8407fa3ba2f820b4c3be6c68cbf33393",
+    "src/editor/Workshop.tsx": "fb7b8e13a246916be018ace71d54f8a299b99fc078faa4fdb238a6f77363e0d8",
+    "src/App.css": "3d5170906286fb47fa3c591ddfc69778fbbe24efa65ba38fb83cfe60d732c65d"
+  }
+}

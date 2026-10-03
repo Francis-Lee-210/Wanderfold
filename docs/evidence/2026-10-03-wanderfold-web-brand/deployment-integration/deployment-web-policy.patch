@@ -1,0 +1,283 @@
+diff --git a/apps/web/README.md b/apps/web/README.md
+index d75298c..61697d3 100644
+--- a/apps/web/README.md
++++ b/apps/web/README.md
+@@ -76,6 +76,14 @@ Account access distinguishes public browsing from authenticated author work. Ema
+
+ `VITE_API_ORIGIN` optionally selects another HTTP loopback API origin for isolated local verification; it rejects paths, credentials and remote hosts and defaults to `http://127.0.0.1:3000`. Set it before starting Vite.
+
++Production builds use relative, same-origin API URLs and reject a nonempty
++`VITE_API_ORIGIN`. Fastify serves the build, including a content-hashed shared
++Dart runtime. Hosted account pages retain all account actions and direct users
++to their email inbox instead of the local capture viewer. See
++[deployment configuration and acceptance](../../GUIDE.md). The local-only
++`node apps/web/scripts/deployment-browser-check.mjs` checks the actual production
++bundle with a dedicated test database; it does not prove public HTTPS or email delivery.
++
+ Use `http://127.0.0.1:5173/` consistently; `localhost` is a different origin. Account drafts have separate owner/project recovery keys. Normal entry no longer opens an anonymous editor. Previous browser drafts remain under their original keys. Their recovery card is shown only in the signed-in collection, where an authenticated account can export the newest valid map (or both damaged raw copies) and must explicitly confirm import. Owner/content-scoped durable request IDs and Web Locks prevent duplicate imports after uncertain responses or simultaneous tabs. Import preserves both original copies. An acknowledged receipt opens the existing account stage on later visits. Recovery and database-save statuses are separate. Unavailable/full storage and cross-tab conflicts remain explicit; JSON export provides a portable copy. Database save does not imply a completed mobile playtest.
+
+ The shared Paper Theatre pack supplies current authoring and runtime visuals. Its final dynamic/performance acceptance remains open. Runtime collision remains independent of these drawings.
+diff --git a/apps/web/src/App.tsx b/apps/web/src/App.tsx
+index e3b906c..10f97e8 100644
+--- a/apps/web/src/App.tsx
++++ b/apps/web/src/App.tsx
+@@ -160,7 +160,7 @@ function WorkshopApp() {
+   async function signOut() { await localApi.auth('sign-out', {}); clearPlaytestAccess(); changed(); await refreshAccount() }
+   async function identityChanged() { changed(); await refreshAccount() }
+   const currentProjectId = view.type === 'project' ? view.id : null
+-  return <>{error && <div className="session-error" role="alert">{error}<button onClick={() => { void checkConnection() }}>Check connection / session</button></div>}{account === undefined ? <main className="opening-workshop" role="status">Opening your local workshop…</main> : currentProjectId && account && view.type === 'project' && view.record ? <ProjectEditor key={view.key} account={account} record={view.record} leaveGuardRef={leaveGuardRef} sessionValid={sessionValid} onOpen={open} onBack={back} /> : currentProjectId && account && view.type === 'project' ? <main className="opening-workshop" role="status">{navigationBusy ? 'Saving browser recovery before navigation…' : error ? <><p>This project link could not be opened in this account.</p><button onClick={() => back()}>My stages</button></> : 'Opening this Working Draft…'}</main> : account && !entry.token ? <>{view.type === 'account' ? <AccountSettings key={account.id} account={account} accessAvailable={sessionValid} onChanged={identityChanged} onSignOut={signOut} emailLinkReturned={entry.emailLinkReturned} /> : <ProjectLibrary key={`${account.id}-${view.key}`} account={account} accessAvailable={sessionValid} onOpen={open} onSignOut={signOut} />}{!sessionValid && <p className="opening-workshop" role="status">Checking account access…</p>}</> : <>{entry.error && <p className="session-error" role="alert">{entry.error}. Request a new verification or recovery link below.</p>}{(entry.verified || entry.emailLinkReturned) && !entry.error && <p className="verification-banner" role="status">Verification link returned. Sign in to let the server confirm your email and session.</p>}<AuthGate resetToken={entry.token} onResetComplete={async () => { changed(); await refreshAccount(); setEntry(current => ({ ...current, token: null })) }} onAuthenticated={identityChanged} /></>}</>
++  return <>{error && <div className="session-error" role="alert">{error}<button onClick={() => { void checkConnection() }}>Check connection / session</button></div>}{account === undefined ? <main className="opening-workshop" role="status">Opening your workshop…</main> : currentProjectId && account && view.type === 'project' && view.record ? <ProjectEditor key={view.key} account={account} record={view.record} leaveGuardRef={leaveGuardRef} sessionValid={sessionValid} onOpen={open} onBack={back} /> : currentProjectId && account && view.type === 'project' ? <main className="opening-workshop" role="status">{navigationBusy ? 'Saving browser recovery before navigation…' : error ? <><p>This project link could not be opened in this account.</p><button onClick={() => back()}>My stages</button></> : 'Opening this Working Draft…'}</main> : account && !entry.token ? <>{view.type === 'account' ? <AccountSettings key={account.id} account={account} accessAvailable={sessionValid} onChanged={identityChanged} onSignOut={signOut} emailLinkReturned={entry.emailLinkReturned} /> : <ProjectLibrary key={`${account.id}-${view.key}`} account={account} accessAvailable={sessionValid} onOpen={open} onSignOut={signOut} />}{!sessionValid && <p className="opening-workshop" role="status">Checking account access…</p>}</> : <>{entry.error && <p className="session-error" role="alert">{entry.error}. Request a new verification or recovery link below.</p>}{(entry.verified || entry.emailLinkReturned) && !entry.error && <p className="verification-banner" role="status">Verification link returned. Sign in to let the server confirm your email and session.</p>}<AuthGate resetToken={entry.token} onResetComplete={async () => { changed(); await refreshAccount(); setEntry(current => ({ ...current, token: null })) }} onAuthenticated={identityChanged} /></>}</>
+ }
+
+ export default function App() {
+diff --git a/apps/web/src/account/AccountSettings.tsx b/apps/web/src/account/AccountSettings.tsx
+index eec418f..5b7e57c 100644
+--- a/apps/web/src/account/AccountSettings.tsx
++++ b/apps/web/src/account/AccountSettings.tsx
+@@ -7,6 +7,7 @@ import { SiteHeader } from '../ui/SiteHeader'
+ import { PasswordField } from './PasswordField'
+
+ type Action = 'username' | 'email' | 'password'
++const inbox = import.meta.env.PROD ? 'your email inbox (including spam)' : 'the local inbox'
+
+ function settingsError(failure: unknown): string {
+   if (!(failure instanceof RequestError)) return errorMessage(failure)
+@@ -15,7 +16,7 @@ function settingsError(failure: unknown): string {
+     : 'Too many requests. Please try again later.'
+   if (failure.code === 'INVALID_PASSWORD_POLICY') return PASSWORD_POLICY_ERROR
+   if (failure.code === 'SESSION_CHANGED' || failure.code === 'UNAUTHENTICATED') return 'Your account session changed. Sign in again before changing your login information.'
+-  if (failure.status === 0) return 'Connection lost. Check your account information or the local inbox before trying again.'
++  if (failure.status === 0) return `Connection lost. Check your account information or ${inbox} before trying again.`
+   return errorMessage(failure)
+ }
+
+@@ -67,7 +68,7 @@ export function AccountSettings({ account, accessAvailable, onChanged, onSignOut
+       if (action === 'password') { setNewPassword(''); setPasswordGeneration(value => value + 1) }
+       await onChanged()
+       if (!mounted.current || !allowed.current || ticket !== lifetime.current) return
+-      setNotice(action === 'username' ? 'Username updated. Use it or your verified email to sign in. Other sessions were signed out.' : action === 'email' ? 'Email change requested. Open the local inbox and follow the new address’s verification link within one hour. Your current login information stays active until confirmation; afterward, sign in again.' : 'Password updated. Other sessions were signed out. Use the new password next time you sign in.')
++      setNotice(action === 'username' ? 'Username updated. Use it or your verified email to sign in. Other sessions were signed out.' : action === 'email' ? `Email change requested. Open ${inbox} and follow the new address’s verification link within one hour. Your current login information stays active until confirmation; afterward, sign in again.` : 'Password updated. Other sessions were signed out. Use the new password next time you sign in.')
+     } catch (failure) {
+       if (mounted.current && allowed.current && ticket === lifetime.current) setError(settingsError(failure))
+     } finally {
+@@ -94,6 +95,6 @@ export function AccountSettings({ account, accessAvailable, onChanged, onSignOut
+       <section className="account-settings-card"><h2>{account.email ? 'Change email' : 'Add an email'}</h2><p>Verify the new address before it becomes your login and recovery email. Your current address stays active until then.</p><form aria-label="Update email" onSubmit={event => { void submit(event, 'email') }}><fieldset disabled={busy !== null || !accessAvailable}><label>New email address<input key={account.pendingEmail ?? 'none'} name="email" type="email" autoComplete="email" required maxLength={320} defaultValue={account.pendingEmail ?? ''} /></label><PasswordField name="currentPassword" label="Current password" creating={false} /><button className="primary-button" type="submit">{busy === 'email' ? 'Sending verification link…' : 'Send verification link'}</button></fieldset>{error && errorAction === 'email' && <p id={errorId} role="alert" className="account-error">{error}</p>}</form></section>
+       <section className="account-settings-card account-settings-password"><h2>Change password</h2><p>Confirm your current password to choose a new one.</p><form aria-label="Update password" key={passwordGeneration} onSubmit={event => { void submit(event, 'password') }}><fieldset disabled={busy !== null || !accessAvailable}><PasswordField name="currentPassword" label="Current password" creating={false} /><PasswordField name="newPassword" label="New password" creating describedBy={`${requirementsId} ${specialCharactersId}`} onInput={event => setNewPassword(event.currentTarget.value)} /><div className="password-requirements"><p>Password requirements</p><ul id={requirementsId} aria-label="Password requirements" aria-live="polite" aria-atomic="true">{checkPasswordRequirements(newPassword).map(requirement => <li key={requirement.id} className={requirement.met ? 'is-met' : undefined}><span aria-hidden="true">{requirement.met ? '✓' : '○'}</span><span className="password-rule-state">{requirement.met ? 'Met: ' : 'Needed: '}</span>{requirement.label}</li>)}</ul><p id={specialCharactersId}>Special characters are allowed.</p></div><PasswordField name="confirmPassword" label="Confirm password" creating invalid={errorAction === 'password' && error === 'Passwords do not match.'} describedBy={error === 'Passwords do not match.' ? errorId : undefined} /><button className="primary-button" type="submit">{busy === 'password' ? 'Updating password…' : 'Update password'}</button></fieldset>{error && errorAction === 'password' && <p id={errorId} role="alert" className="account-error">{error}</p>}</form></section>
+     </div>
+-    <footer className="library-footer">Login information is private to this account.<a href="http://127.0.0.1:8025/" target="_blank" rel="noreferrer">Local inbox ↗</a></footer>
++    <footer className="library-footer">Login information is private to this account.{!import.meta.env.PROD && <a href="http://127.0.0.1:8025/" target="_blank" rel="noreferrer">Local inbox ↗</a>}</footer>
+   </main>
+ }
+diff --git a/apps/web/src/account/AuthGate.tsx b/apps/web/src/account/AuthGate.tsx
+index 162a9e1..52bd4c8 100644
+--- a/apps/web/src/account/AuthGate.tsx
++++ b/apps/web/src/account/AuthGate.tsx
+@@ -9,6 +9,9 @@ type Mode = 'signin' | 'signup' | 'verifyPending' | 'requestReset' | 'reset'
+ type Action = 'signin' | 'signup' | 'resend' | 'requestReset' | 'reset'
+ type RegistrationMethod = 'username' | 'email' | 'both'
+
++const inbox = import.meta.env.PROD ? 'your email inbox (including spam)' : 'the local inbox'
++const deliveryNote = import.meta.env.PROD ? ' Delivery may take a few minutes. If nothing arrives, request a new link later.' : ' No external email is sent.'
++
+ function actionError(failure: unknown, action: Action): string {
+   if (!(failure instanceof RequestError)) return errorMessage(failure)
+   if (failure.status === 429) return failure.retryAt
+@@ -16,9 +19,9 @@ function actionError(failure: unknown, action: Action): string {
+     : 'Too many requests. Please try again later.'
+   if (failure.code === 'INVALID_PASSWORD_POLICY') return PASSWORD_POLICY_ERROR
+   if (action === 'reset' && [400, 401].includes(failure.status)) return 'This recovery link is invalid, expired, or already used. Request a new link.'
+-  if (action === 'signin' && failure.status === 403) return 'Email verification is still pending. Open the local inbox or request another verification message.'
+-  if (failure.status === 0) return 'Connection lost. The request may have arrived; check the local inbox before trying again.'
+-  if (failure.status >= 500) return 'The local account service could not complete the request. Check the local API and inbox, then try again.'
++  if (action === 'signin' && failure.status === 403) return `Email verification is still pending. Open ${inbox} or request another verification message.`
++  if (failure.status === 0) return `Connection lost. The request may have arrived; check ${inbox} before trying again.`
++  if (failure.status >= 500) return 'The account service could not complete the request. Please try again later.'
+   if (action === 'resend' || action === 'requestReset') return 'The request could not be accepted. Check the address and try again.'
+   if (action === 'signup') return 'The account request could not be completed. If you registered earlier, try signing in or request another verification message.'
+   return errorMessage(failure)
+@@ -67,10 +70,10 @@ export function AuthGate({ onAuthenticated, resetToken, onResetComplete }: { onA
+         setRegisteredWithEmail(withEmail)
+         setMode('verifyPending')
+         setPassword('')
+-        setNotice(withEmail ? 'Request accepted. If a new account was created, check the local inbox and verify your email before signing in. If you already have an account, sign in or request another verification message. No session has started.' : 'Request accepted. If a new account was created, sign in with your username and password. If you already have an account, use its existing login information. No session has started.')
++        setNotice(withEmail ? `Request accepted. If a new account was created, check ${inbox} and verify your email before signing in. If you already have an account, sign in or request another verification message. No session has started.` : 'Request accepted. If a new account was created, sign in with your username and password. If you already have an account, use its existing login information. No session has started.')
+       } else if (mode === 'requestReset') {
+         await localApi.auth('request-password-reset', { email, redirectTo: `${location.origin}/reset-password` })
+-        setNotice('Request accepted. If this address has an account, check the local inbox for a recovery link. No external email is sent.')
++        setNotice(`Request accepted. If this address has an account, check ${inbox} for a recovery link.${deliveryNote}`)
+       } else if (mode === 'reset') {
+         await localApi.auth('reset-password', { token: resetToken, newPassword: submittedPassword })
+         setMode('signin')
+@@ -89,7 +92,7 @@ export function AuthGate({ onAuthenticated, resetToken, onResetComplete }: { onA
+     if (!begin()) return
+     try {
+       await localApi.auth('send-verification-email', { email: address, callbackURL: `${location.origin}/?verified=1` })
+-      setNotice('Request accepted. If verification is still needed, check the local inbox. No external email is sent.')
++      setNotice(`Request accepted. If verification is still needed, check ${inbox}.${deliveryNote}`)
+     } catch (failure) { setError(actionError(failure, 'resend')) }
+     finally { finish() }
+   }
+@@ -97,7 +100,7 @@ export function AuthGate({ onAuthenticated, resetToken, onResetComplete }: { onA
+     <SiteHeader active="signin" />
+     <div className="account-access-layout">
+     <section className="account-story"><h1>A blank page.{' '}<br/>A world of your own.</h1><p>Build a stage with paths, light and colour. Try it, refine it, and share it.</p></section>
+-    <section className="account-form-panel" aria-label="Account access" aria-busy={busy}><h2 data-page-focus tabIndex={-1}>{({ signin: 'Sign in', signup: 'Create account', verifyPending: registeredWithEmail ? 'Check your local inbox.' : 'Ready to sign in.', requestReset: 'Recover your password', reset: 'Set a new password' })[mode]}</h2><p>{mode === 'signup' ? 'Choose how you want to sign in.' : mode === 'signin' ? 'Open your saved stages with your username or email.' : mode === 'verifyPending' ? registeredWithEmail ? 'Verify your email, then sign in to your workshop.' : 'Use your username and password to open your workshop.' : 'Password recovery is available only for accounts with an email address.'}</p>
++    <section className="account-form-panel" aria-label="Account access" aria-busy={busy}><h2 data-page-focus tabIndex={-1}>{({ signin: 'Sign in', signup: 'Create account', verifyPending: registeredWithEmail ? (import.meta.env.PROD ? 'Check your email inbox.' : 'Check your local inbox.') : 'Ready to sign in.', requestReset: 'Recover your password', reset: 'Set a new password' })[mode]}</h2><p>{mode === 'signup' ? 'Choose how you want to sign in.' : mode === 'signin' ? 'Open your saved stages with your username or email.' : mode === 'verifyPending' ? registeredWithEmail ? 'Verify your email, then sign in to your workshop.' : 'Use your username and password to open your workshop.' : 'Password recovery is available only for accounts with an email address.'}</p>
+       {mode !== 'verifyPending' && <form ref={form} onSubmit={event => { void submit(event) }}><fieldset disabled={busy}>
+         {mode === 'signup' && <div className="registration-method" role="group" aria-label="Registration method">{([['username', 'Username'], ['email', 'Email'], ['both', 'Username + email']] as const).map(([value, label]) => <label key={value}><input type="radio" name="registrationMethod" value={value} checked={registrationMethod === value} onChange={() => { setRegistrationMethod(value); setError('') }} />{label}</label>)}</div>}
+         {mode === 'signup' && <label>Your name<input name="name" autoComplete="name" maxLength={80} required /></label>}
+@@ -123,7 +126,7 @@ export function AuthGate({ onAuthenticated, resetToken, onResetComplete }: { onA
+       </fieldset></form>}
+       {error && <p id={errorId} role="alert" className="account-error">{error}</p>}{notice && <p role="status" className="account-notice">{notice}</p>}
+       <div className="auth-links">{mode !== 'signin' && <button disabled={busy} onClick={() => switchMode('signin')}>Back to sign in</button>}{mode === 'signin' && <><button disabled={busy} onClick={() => switchMode('signup')}>Create an account</button><button disabled={busy} onClick={() => switchMode('requestReset')}>Forgot password?</button></>}{(mode === 'signin' || (mode === 'verifyPending' && registeredWithEmail)) && <button disabled={busy} onClick={() => { void resend() }}>Resend verification</button>}{mode === 'reset' && <button disabled={busy} onClick={() => switchMode('requestReset')}>Request a new recovery link</button>}</div>
+-      <a className="mail-link" href="http://127.0.0.1:8025/" target="_blank" rel="noreferrer">Open local inbox ↗</a><p className="account-footnote">This inbox is for local development and testing. No external email is sent.<br/>Use a test address and a password unique to this workshop.</p>
++      {import.meta.env.PROD ? <p className="account-footnote">Use an email address you can access and a password unique to this workshop. Verification and recovery links expire within one hour. Check spam if a message is delayed.</p> : <><a className="mail-link" href="http://127.0.0.1:8025/" target="_blank" rel="noreferrer">Open local inbox ↗</a><p className="account-footnote">This inbox is for local development and testing. No external email is sent.<br/>Use a test address and a password unique to this workshop.</p></>}
+     </section>
+     </div>
+   </main>
+diff --git a/apps/web/src/deployment.d.ts b/apps/web/src/deployment.d.ts
+new file mode 100644
+index 0000000..fa818e9
+--- /dev/null
++++ b/apps/web/src/deployment.d.ts
+@@ -0,0 +1,2 @@
++/** Content-hashed shared Dart artifact, injected by the production Vite build. */
++declare const __DESKTOP_RUNTIME_URL__: string
+diff --git a/apps/web/src/desktop-playtest/runtime.ts b/apps/web/src/desktop-playtest/runtime.ts
+index 578b8f0..86687f4 100644
+--- a/apps/web/src/desktop-playtest/runtime.ts
++++ b/apps/web/src/desktop-playtest/runtime.ts
+@@ -28,7 +28,7 @@ export function loadDesktopRuntime(): Promise<RuntimeFactory> {
+     }
+     const script = document.createElement('script')
+     const timeout = window.setTimeout(fail, 15000)
+-    script.src = `${import.meta.env.BASE_URL}desktop-playtest/runtime.js`
++    script.src = import.meta.env.PROD ? __DESKTOP_RUNTIME_URL__ : `${import.meta.env.BASE_URL}desktop-playtest/runtime.js`
+     script.async = true; script.onload = finish; script.onerror = fail
+     if (window.swayboundDesktopCreate) finish()
+     else document.head.append(script)
+diff --git a/apps/web/src/projects/ProjectLibrary.tsx b/apps/web/src/projects/ProjectLibrary.tsx
+index ed03b55..cdcfd5e 100644
+--- a/apps/web/src/projects/ProjectLibrary.tsx
++++ b/apps/web/src/projects/ProjectLibrary.tsx
+@@ -49,6 +49,6 @@ export function ProjectLibrary({ account, accessAvailable, onOpen, onSignOut }:
+     <section className="stage-collection" aria-label={archived ? 'Archived stages' : 'My stages'} aria-busy={busy}>{rows.map(row => <article className="stage-card" key={row.id}><div className="stage-card-content"><p className="stage-meta">{row.schemaVersion === 1 ? 'Legacy map' : 'Paper Theatre'} · Revision {row.revision}</p><h2>{row.title || 'Untitled fold'}</h2><p>Saved <time dateTime={row.updatedAt}>{new Date(row.updatedAt).toLocaleString()}</time></p><div><button className="primary-button" disabled={busy} onClick={() => { void run('opening', () => open(row.id), row.id) }}>{activity?.kind === 'opening' && activity.id === row.id ? 'Opening…' : archived ? 'Open archived map' : 'Open stage'}</button><button disabled={busy} onClick={() => { void run(archived ? 'restoring' : 'archiving', async () => { const generation = lifetime.current; await api.archive(row, !archived); if (generation === lifetime.current) reload() }, row.id) }}>{activity?.id === row.id && activity.kind === 'archiving' ? 'Archiving…' : activity?.id === row.id && activity.kind === 'restoring' ? 'Restoring…' : archived ? 'Restore' : 'Archive'}</button></div></div></article>)}</section>
+     {!rows.length && !busy && !error && <div className="empty-collection"><h2>{archived ? 'No archived stages.' : 'Create your first stage.'}</h2><p>{archived ? 'Stages you archive remain recoverable here.' : 'Give it a name above, then start building in the editor.'}</p></div>}
+     {cursor && <button className="load-more" disabled={busy} onClick={() => { void run('loading', async () => { const generation = lifetime.current; const result = await api.list(archived, cursor); if (generation === lifetime.current) { setRows(previous => [...previous, ...result.drafts.filter(row => !previous.some(item => item.id === row.id))]); setCursor(result.nextCursor) } }) }}>Load more stages</button>}
+-    <footer className="library-footer">Stages belong to this account.<a href="http://127.0.0.1:8025/" target="_blank" rel="noreferrer">Local inbox ↗</a></footer>
++    <footer className="library-footer">Stages belong to this account.{!import.meta.env.PROD && <a href="http://127.0.0.1:8025/" target="_blank" rel="noreferrer">Local inbox ↗</a>}</footer>
+   </main>
+ }
+diff --git a/apps/web/src/projects/api.test.ts b/apps/web/src/projects/api.test.ts
+index f1fcbaf..e126c46 100644
+--- a/apps/web/src/projects/api.test.ts
++++ b/apps/web/src/projects/api.test.ts
+@@ -4,6 +4,11 @@ import { blankSheet } from '../editor/view/browser-draft'
+ import { ACCESS_CHANGED_EVENT, configuredApiOrigin, LocalApi, readServerDraft } from './api'
+
+ describe('Local API browser boundary', () => {
++  it('uses relative same-origin requests in a production build', () => {
++    expect(configuredApiOrigin(undefined, true)).toBe('')
++    expect(() => configuredApiOrigin('https://other.example.test', true)).toThrow('page origin')
++    expect(() => configuredApiOrigin('http://127.0.0.1:3000', true)).toThrow('page origin')
++  })
+   it('allows an isolated loopback API origin and rejects remote or credential-bearing configuration', () => {
+     expect(configuredApiOrigin(undefined)).toBe('http://127.0.0.1:3000')
+     expect(configuredApiOrigin('http://127.0.0.1:3001/')).toBe('http://127.0.0.1:3001')
+diff --git a/apps/web/src/projects/api.ts b/apps/web/src/projects/api.ts
+index a64ec7f..7e6863c 100644
+--- a/apps/web/src/projects/api.ts
++++ b/apps/web/src/projects/api.ts
+@@ -1,14 +1,20 @@
+ import { canonicalHash, parseLevelV1, parseLevelV2 } from '@journalocracy/contracts'
+ import type { LevelDocumentV1, LevelDocumentV2 } from '@journalocracy/contracts'
+
+-export function configuredApiOrigin(value: unknown): string {
++export function configuredApiOrigin(value: unknown, production = false): string {
++  // Relative URLs keep the deployed bundle on its own HTTPS origin and avoid
++  // baking a staging hostname into the production artifact.
++  if (production) {
++    if (value !== undefined && value !== '') throw new Error('Production uses the page origin; omit VITE_API_ORIGIN.')
++    return ''
++  }
+   if (value === undefined) return 'http://127.0.0.1:3000'
+   let url: URL
+   try { url = new URL(String(value)) } catch { throw new Error('VITE_API_ORIGIN must be an HTTP loopback origin.') }
+   if (url.protocol !== 'http:' || !['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname) || url.username || url.password || url.pathname !== '/' || url.search || url.hash || url.port === '0') throw new Error('VITE_API_ORIGIN must be an HTTP loopback origin.')
+   return url.origin
+ }
+-export const API_ORIGIN = configuredApiOrigin(import.meta.env.VITE_API_ORIGIN)
++export const API_ORIGIN = configuredApiOrigin(import.meta.env.VITE_API_ORIGIN, import.meta.env.PROD)
+ export const ACCESS_CHANGED_EVENT = 'swaybound-access-changed'
+ export interface Account { id: string; name: string; username?: string | null; email: string | null; emailVerified: boolean; pendingEmail?: string | null; role: 'author' | 'admin' }
+ export interface DraftSummary { id: string; title: string; schemaVersion: 1 | 2; revision: number; contentHash: string; archivedAt: string | null; createdAt: string; updatedAt: string }
+@@ -31,12 +37,12 @@ function retryTime(response: Response): number | null {
+ }
+ type Transport = typeof fetch
+ function object(value: unknown): Record<string, unknown> {
+-  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('The local server returned an invalid response.')
++  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('The server returned an invalid response.')
+   return value as Record<string, unknown>
+ }
+ function summary(value: unknown): DraftSummary {
+   const record = object(value)
+-  if (typeof record.id !== 'string' || !/^[0-9a-f-]{36}$/i.test(record.id) || typeof record.title !== 'string' || record.title.length > 80 || (record.schemaVersion !== 1 && record.schemaVersion !== 2) || !Number.isInteger(record.revision) || Number(record.revision) < 1 || typeof record.contentHash !== 'string' || !/^[a-f0-9]{64}$/.test(record.contentHash) || ![record.createdAt, record.updatedAt].every(date => typeof date === 'string' && Number.isFinite(Date.parse(date))) || !(record.archivedAt === null || (typeof record.archivedAt === 'string' && Number.isFinite(Date.parse(record.archivedAt))))) throw new Error('The local server returned invalid draft metadata.')
++  if (typeof record.id !== 'string' || !/^[0-9a-f-]{36}$/i.test(record.id) || typeof record.title !== 'string' || record.title.length > 80 || (record.schemaVersion !== 1 && record.schemaVersion !== 2) || !Number.isInteger(record.revision) || Number(record.revision) < 1 || typeof record.contentHash !== 'string' || !/^[a-f0-9]{64}$/.test(record.contentHash) || ![record.createdAt, record.updatedAt].every(date => typeof date === 'string' && Number.isFinite(Date.parse(date))) || !(record.archivedAt === null || (typeof record.archivedAt === 'string' && Number.isFinite(Date.parse(record.archivedAt))))) throw new Error('The server returned invalid draft metadata.')
+   return { id: record.id, title: record.title, schemaVersion: record.schemaVersion as 1 | 2, revision: Number(record.revision), contentHash: record.contentHash, archivedAt: record.archivedAt as string | null, createdAt: record.createdAt as string, updatedAt: record.updatedAt as string }
+ }
+ export async function readServerDraft(value: unknown): Promise<ServerDraft> {
+@@ -58,7 +64,7 @@ export class LocalApi {
+     let response: Response
+     try {
+       response = await this.transport(`${API_ORIGIN}${path}`, { method: body === undefined ? 'GET' : method, credentials: 'include', cache: 'no-store', signal: signal ? AbortSignal.any([signal, timeout]) : timeout, headers: { ...(body === undefined ? {} : { 'Content-Type': 'application/json' }), ...(this.owner ? { 'X-Swaybound-Account': this.owner } : {}) }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) })
+-    } catch { throw new RequestError(0, 'CONNECTION_FAILED', 'Could not reach the local server. Your map remains in the editor. Check the local API and retry.') }
++    } catch { throw new RequestError(0, 'CONNECTION_FAILED', 'Could not reach the server. Your map remains in the editor. Check your connection and retry.') }
+     const value: unknown = await response.json().catch(() => null)
+     if (!response.ok) {
+       const error = value && typeof value === 'object' ? value as Record<string, unknown> : {}
+@@ -66,7 +72,7 @@ export class LocalApi {
+       if (this.owner && (response.status === 401 || ['EMAIL_UNVERIFIED', 'MODERATOR_REQUIRED', 'SESSION_CHANGED'].includes(code))) {
+         window.dispatchEvent(new Event(ACCESS_CHANGED_EVENT))
+       }
+-      throw new RequestError(response.status, code, typeof error.message === 'string' ? error.message : 'The local server could not complete this request.', response.status === 429 ? retryTime(response) : null)
++      throw new RequestError(response.status, code, typeof error.message === 'string' ? error.message : 'The server could not complete this request.', response.status === 429 ? retryTime(response) : null)
+     }
+     return value
+   }
+diff --git a/apps/web/src/projects/remote-draft.ts b/apps/web/src/projects/remote-draft.ts
+index c189275..cd0d130 100644
+--- a/apps/web/src/projects/remote-draft.ts
++++ b/apps/web/src/projects/remote-draft.ts
+@@ -58,7 +58,7 @@ export class RemoteDraft {
+       if (result.id !== this.id || result.revision !== ticket.expectedRevision! + 1 || result.archivedAt || canonicalJson(result.document) !== canonicalJson(ticket.document)) throw new Error('The server did not acknowledge the submitted map. Your current edits are still here.')
+       this.tracker.acknowledge(ticket.sequence, result.revision); this.record = result; this.originalIsV1 = false
+       this.draft.setBaseRevision(result.revision)
+-      this.update({ kind: 'ready', revision: result.revision, text: `Saved to the local database · revision ${result.revision}` })
++      this.update({ kind: 'ready', revision: result.revision, text: `Saved to ${import.meta.env.PROD ? 'the database' : 'the local database'} · revision ${result.revision}` })
+     } catch (error) {
+       if (!this.active || generation !== this.generation) return
+       this.tracker.fail(ticket.sequence)
+diff --git a/apps/web/vite.config.ts b/apps/web/vite.config.ts
+index 9982072..ed5fd7f 100644
+--- a/apps/web/vite.config.ts
++++ b/apps/web/vite.config.ts
+@@ -1,7 +1,17 @@
+ import react from '@vitejs/plugin-react'
+ import { defineConfig } from 'vite'
++import { readFileSync } from 'node:fs'
++import { createHash } from 'node:crypto'
+
+ // https://vite.dev/config/
+-export default defineConfig({
+-  plugins: [react()],
++export default defineConfig(({ command }) => {
++  const runtime = command === 'build' ? readFileSync(new URL('./public/desktop-playtest/runtime.js', import.meta.url)) : null
++  const fileName = runtime ? `assets/desktop-runtime-${createHash('sha256').update(runtime).digest('hex').slice(0, 16)}.js` : 'desktop-playtest/runtime.js'
++  return {
++    define: { __DESKTOP_RUNTIME_URL__: JSON.stringify(`/${fileName}`) },
++    plugins: [react(), {
++      name: 'shared-dart-runtime',
++      generateBundle() { if (runtime) this.emitFile({ type: 'asset', fileName, source: runtime }) },
++    }],
++  }
+ })

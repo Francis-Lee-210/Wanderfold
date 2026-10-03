@@ -16,6 +16,44 @@ Object? fixture(String name) => jsonDecode(
 Map<String, dynamic> document() =>
     (fixture('catalogue') as Map)['document'] as Map<String, dynamic>;
 void main() {
+  test(
+    'automatic moving shores share canonical bytes and reject authored areas',
+    () {
+      final fixtureValue = fixture('moving-shores') as Map;
+      final level = LevelDocumentV2.parse(fixtureValue['document']);
+      expect(level.canonical, fixtureValue['canonical']);
+      expect(level.contentHash, fixtureValue['sha256']);
+      final moving = level.entities
+          .where((entity) => entity.movingMarkedShore)
+          .toList();
+      expect(moving, hasLength(4));
+      expect(moving.every((entity) => entity.activation == null), isTrue);
+      for (final original in moving) {
+        final data = (fixture('moving-shores') as Map)['document'] as Map;
+        final entity = (data['entities'] as List).singleWhere(
+          (entity) => entity['id'] == original.id,
+        ) as Map;
+        entity['activation'] = {
+          'x': original.x,
+          'y': original.y - 2,
+          'width': original.width,
+          'height': 2,
+        };
+        expect(
+          validateLevelV2(data).map((issue) => issue.code),
+          contains('ACTIVATION'),
+        );
+        entity['definitionVersion'] = 1;
+        expect(validateLevelV2(data), isEmpty);
+        entity['activation'] = null;
+        expect(
+          validateLevelV2(data).map((issue) => issue.code),
+          contains('ACTIVATION'),
+        );
+      }
+    },
+  );
+
   test('alpine fixture matches canonical TypeScript identity and theme', () {
     final source = fixture('alpine') as Map;
     final level = LevelDocumentV2.parse(source['document']);

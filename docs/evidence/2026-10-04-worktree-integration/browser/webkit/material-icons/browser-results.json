@@ -1,0 +1,150 @@
+{
+  "suite": "material-icons",
+  "startedAt": "2026-10-03T11:44:33.192Z",
+  "status": "passed",
+  "boundary": {
+    "transport": "Fictional verified owner; intercepted requests and in-memory revision records. No real account, database, external API, email, publication, or physical sensor.",
+    "hooks": "Canvas transforms/drawImage and compiled Dart bridge calls are observed without changing arguments, outputs, state, clock or physics.",
+    "runtime": "Production compiled Dart plus real browser keyboard; no fabricated runtime state.",
+    "screenshots": "Only fictional fixture maps/account details."
+  },
+  "runtimeSha256": "019e217dc9b2f5eb8e4863b163ba9cab213d216f4e6fe32379770f2341befdb1",
+  "uiLabels": {
+    "save": "Save draft",
+    "duplicate": "Duplicate level"
+  },
+  "sourceSha256": {
+    "apps/web/src/editor/Workshop.tsx": "fb7b8e13a246916be018ace71d54f8a299b99fc078faa4fdb238a6f77363e0d8",
+    "apps/web/src/editor/authoring-policy.ts": "8cc634357cca0355ba3afbbb104741dc1d6a5edfa86a0648931fea57a32c4b7a",
+    "apps/web/src/editor/view/material-icons.tsx": "4737b701100dc0afc0613b3b9a036edfc0d0fdcc7b79d4b0952c03c483606ce4",
+    "apps/web/src/editor/editor-layout.css": "0376ff4d9ba561ae01e4dbe1d2cd19b55d79ec682b57bc093503a9fe7f9a07f8",
+    "apps/web/src/index.css": "120baac383e627db34e0f5a2f4478fa7070ccb19232f4406f34a260ef03486e4",
+    "apps/web/src/App.css": "3d5170906286fb47fa3c591ddfc69778fbbe24efa65ba38fb83cfe60d732c65d",
+    "packages/contracts/src/catalogue.ts": "c08776a1935f44ae43fdd6044df24d15bd48e75d71cdd0b39addde0cf4ce5619",
+    "packages/contracts/src/themes.ts": "0becaefe84343ee1790676e1a6f952337dcbf2c104ae0fb3ce1b567cefec1477",
+    "apps/web/scripts/map-browser-utils.mjs": "bcebade79795826e5ba3b10f290c50017b74340b00f1d55beed3794434b1b899",
+    "apps/web/scripts/material-icons-browser-check.mjs": "b49b7d44d6708fd5181490a50fd6b27193d978bda52c7ead7f257ad199af6a6c"
+  },
+  "results": [
+    {
+      "browser": "webkit",
+      "scenario": "all-palette-materials",
+      "status": "passed",
+      "timingsMs": {
+        "open": 1077.8
+      },
+      "toolKeyboardShortcuts": {
+        "disabledLetters": [
+          "V",
+          "B",
+          "L",
+          "R",
+          "F",
+          "E",
+          "H"
+        ],
+        "toolbarButtons": "passed",
+        "commands": [
+          {
+            "modifier": "Control",
+            "copyPaste": "passed",
+            "undo": "passed",
+            "shiftRedo": "passed",
+            "yRedo": "passed"
+          },
+          {
+            "modifier": "Meta",
+            "copyPaste": "passed",
+            "undo": "passed",
+            "shiftRedo": "passed",
+            "yRedo": "passed"
+          }
+        ],
+        "exactMapRestored": true
+      },
+      "paletteChoices": 51,
+      "clickAndDrag": true,
+      "keyboardAndSearch": true,
+      "paintLayers": true,
+      "themeInvariant": true,
+      "themeRestrictions": {
+        "glowworm-gouache-v1": {
+          "glowworm-outdoor": 15,
+          "glowworm-cave": 15
+        },
+        "alpine-gouache-v1": {
+          "alpine-rain": 14,
+          "alpine-snow": 14,
+          "alpine-storm": 14,
+          "alpine-cliff": 14
+        },
+        "round-door-gouache-v1": {
+          "round-door-pastoral": 11,
+          "round-door-volcanic": 11
+        }
+      },
+      "legacyPixelImport": {
+        "materials": [
+          {
+            "id": "component:playerSpawn",
+            "label": "Traveller start",
+            "location": "2,15"
+          },
+          {
+            "id": "component:goal",
+            "label": "Exit light",
+            "location": "28,15"
+          },
+          {
+            "id": "component:compassBeacon",
+            "label": "Compass windmill",
+            "location": "12,8"
+          }
+        ],
+        "assertions": 28
+      },
+      "responsiveFallback": true,
+      "combinedSidebar": true,
+      "narrowExport": true,
+      "inspectorIcons": {
+        "desktop": {
+          "materials": [
+            {
+              "id": "component:playerSpawn",
+              "label": "Traveller start",
+              "location": "2,15"
+            },
+            {
+              "id": "component:goal",
+              "label": "Exit light",
+              "location": "28,15"
+            }
+          ],
+          "assertions": 19
+        },
+        "combinedSidebar": {
+          "materials": [
+            {
+              "id": "component:playerSpawn",
+              "label": "Traveller start",
+              "location": "2,15"
+            },
+            {
+              "id": "component:goal",
+              "label": "Exit light",
+              "location": "28,15"
+            }
+          ],
+          "assertions": 19
+        },
+        "totalAssertions": 38
+      },
+      "servedRuntimeHashes": []
+    }
+  ],
+  "requestedBrowsers": [
+    "webkit"
+  ],
+  "completeBrowserMatrix": false,
+  "finishedAt": "2026-10-03T11:44:49.507Z"
+}

@@ -1,0 +1,1062 @@
+{
+  "suite": "theme-authoring-browser-check",
+  "startedAt": "2026-10-03T10:08:25.135Z",
+  "status": "passed",
+  "sourceCommit": "0910d013986c38a8c148d33bd8bea3f93ca92785",
+  "sourceState": "Vite served the current working tree at runtime; sourceCommit identifies HEAD and does not include any uncommitted editor/art changes.",
+  "boundary": {
+    "app": "Actual Vite-served Web source, actual browser editor, and actual canvas rendering.",
+    "accountTransport": "account-browser-fixture.mjs intercepts a fictional verified author and in-memory draft API. No local API listener, account, database, mail, publication, or deployment is used.",
+    "externalTraffic": "Only the ephemeral loopback Vite origin and intercepted fixture API origin are allowed. Other network requests are recorded and blocked.",
+    "nativeAcceptance": "This records Chromium/WebKit browser evidence only; it does not claim compiled native Mobile, QR/PIN service acceptance, physical-device behavior, or deployment.",
+    "alpineArtwork": "Module draws are observed from real 2050-pixel source images loaded by the editor; canvas calls are observed without changing arguments, results, or application state.",
+    "oldImport": "Legacy Alpine adoption uses a valid V2 file derived from the checked-in authored-map fixture, imported through the editor file input."
+  },
+  "requestedBrowsers": [
+    "chromium",
+    "webkit"
+  ],
+  "expectedScenes": {
+    "glowworm-gouache-v1": [
+      "glowworm-outdoor",
+      "glowworm-cave"
+    ],
+    "alpine-gouache-v1": [
+      "alpine-rain",
+      "alpine-snow",
+      "alpine-storm",
+      "alpine-cliff"
+    ],
+    "round-door-gouache-v1": [
+      "round-door-pastoral",
+      "round-door-volcanic"
+    ]
+  },
+  "expectedPaletteCounts": {
+    "glowworm-gouache-v1": 15,
+    "alpine-gouache-v1": 14,
+    "round-door-gouache-v1": 11
+  },
+  "results": [
+    {
+      "browser": "chromium",
+      "scenario": "create-glowworm-cave",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export.",
+        "Rendered palette union, required markers and excluded-mechanism searches passed.",
+        "Explicit cave scene rendered actual artwork with no headlamp entity."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · glowworm-cave",
+        "assetPackId": "glowworm-gouache-v1",
+        "themeId": "glowworm-cave",
+        "dimensions": {
+          "width": 32,
+          "height": 18,
+          "tileSize": 32
+        },
+        "alpineBackground": null
+      },
+      "artwork": {
+        "gouacheImageDraws": 390,
+        "drawnImagePaths": [
+          "/art/glowworm/cave-background-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png"
+        ]
+      },
+      "screenshots": [
+        "docs/evidence/2026-10-03-theme-editor/chromium-cave-no-headlamp.png"
+      ],
+      "assetResponses": 21
+    },
+    {
+      "browser": "chromium",
+      "scenario": "create-glowworm-outdoor",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export.",
+        "Outdoor theme remains explicit with a placed headlamp and renders differently from the cave scene."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · glowworm-outdoor",
+        "assetPackId": "glowworm-gouache-v1",
+        "themeId": "glowworm-outdoor",
+        "dimensions": {
+          "width": 32,
+          "height": 18,
+          "tileSize": 32
+        },
+        "alpineBackground": null
+      },
+      "scenePixelDifferences": 5,
+      "artwork": {
+        "gouacheImageDraws": 9,
+        "drawnImagePaths": [
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png"
+        ]
+      },
+      "screenshots": [
+        "docs/evidence/2026-10-03-theme-editor/chromium-outdoor-with-headlamp.png"
+      ],
+      "assetResponses": 21
+    },
+    {
+      "browser": "chromium",
+      "scenario": "create-alpine-rain",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export.",
+        "Rendered palette union, required markers and excluded-mechanism searches passed."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · alpine-rain",
+        "assetPackId": "alpine-gouache-v1",
+        "themeId": "alpine-rain",
+        "dimensions": {
+          "width": 32,
+          "height": 64,
+          "tileSize": 32
+        },
+        "alpineBackground": "mountain-modules-v1"
+      },
+      "assetResponses": 23
+    },
+    {
+      "browser": "chromium",
+      "scenario": "create-alpine-snow",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export.",
+        "New Alpine snow sheet defaults to 32×64, keeps width fixed, permits height 12–512, and rendered modular mountain images at low and normal zoom."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · alpine-snow",
+        "assetPackId": "alpine-gouache-v1",
+        "themeId": "alpine-snow",
+        "dimensions": {
+          "width": 32,
+          "height": 64,
+          "tileSize": 32
+        },
+        "alpineBackground": "mountain-modules-v1"
+      },
+      "alpineBackground": {
+        "identifier": "mountain-modules-v1",
+        "defaultDimensions": {
+          "width": 32,
+          "height": 64,
+          "tileSize": 32
+        },
+        "heightResize": {
+          "width": 32,
+          "height": 80,
+          "tileSize": 32
+        },
+        "afterUndo": {
+          "width": 32,
+          "height": 64,
+          "tileSize": 32
+        },
+        "widthDisabled": true,
+        "rowsEnabled": true,
+        "heightLimits": {
+          "min": 12,
+          "max": 512
+        },
+        "lowZoom": {
+          "scale": 0.33251953125,
+          "mountainDraws": 104,
+          "pixels": [
+            [
+              183,
+              201,
+              224
+            ],
+            [
+              177,
+              196,
+              230
+            ],
+            [
+              176,
+              195,
+              230
+            ],
+            [
+              178,
+              197,
+              229
+            ],
+            [
+              215,
+              218,
+              227
+            ]
+          ]
+        },
+        "normalZoom": {
+          "scale": 0.519561767578125,
+          "mountainDraws": 129,
+          "pixels": [
+            null,
+            [
+              175,
+              193,
+              230
+            ],
+            [
+              175,
+              193,
+              229
+            ],
+            [
+              175,
+              193,
+              229
+            ],
+            null
+          ]
+        }
+      },
+      "artwork": {
+        "mountainDraws": 129,
+        "sourceHeights": {
+          "258": 27,
+          "514": 102
+        },
+        "moduleImagePaths": [
+          "/art/alpine-mountain-modules/manifest.json",
+          "/art/alpine-mountain-modules/snow-top-v1.png",
+          "/art/alpine-mountain-modules/snow-middle-a-v1.png",
+          "/art/alpine-mountain-modules/snow-middle-b-v1.png",
+          "/art/alpine-mountain-modules/snow-bottom-v1.png"
+        ]
+      },
+      "screenshots": [
+        "docs/evidence/2026-10-03-theme-editor/chromium-alpine-low-zoom.png",
+        "docs/evidence/2026-10-03-theme-editor/chromium-alpine-normal-zoom.png"
+      ],
+      "assetResponses": 23
+    },
+    {
+      "browser": "chromium",
+      "scenario": "create-alpine-storm",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · alpine-storm",
+        "assetPackId": "alpine-gouache-v1",
+        "themeId": "alpine-storm",
+        "dimensions": {
+          "width": 32,
+          "height": 64,
+          "tileSize": 32
+        },
+        "alpineBackground": "mountain-modules-v1"
+      },
+      "assetResponses": 13
+    },
+    {
+      "browser": "chromium",
+      "scenario": "create-alpine-cliff",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · alpine-cliff",
+        "assetPackId": "alpine-gouache-v1",
+        "themeId": "alpine-cliff",
+        "dimensions": {
+          "width": 32,
+          "height": 64,
+          "tileSize": 32
+        },
+        "alpineBackground": "mountain-modules-v1"
+      },
+      "assetResponses": 20
+    },
+    {
+      "browser": "chromium",
+      "scenario": "create-round-door-pastoral",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export.",
+        "Rendered palette union, required markers and excluded-mechanism searches passed.",
+        "Round Door terrain was painted through the canvas UI and its scene art loaded and rendered in the actual editor canvas."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · round-door-pastoral",
+        "assetPackId": "round-door-gouache-v1",
+        "themeId": "round-door-pastoral",
+        "dimensions": {
+          "width": 32,
+          "height": 18,
+          "tileSize": 32
+        },
+        "alpineBackground": null
+      },
+      "artwork": {
+        "roundDoorImageDraws": 5087,
+        "drawnImagePaths": [
+          "/art/round-door/meadow-village-day-v2.png",
+          "/art/round-door/terrain-props-v1.png",
+          "/art/round-door/terrain-props-v1.png",
+          "/art/round-door/terrain-props-v1.png",
+          "/art/round-door/terrain-props-v1.png",
+          "/art/round-door/terrain-props-v1.png",
+          "/art/round-door/terrain-props-v1.png",
+          "/art/round-door/terrain-props-v1.png"
+        ]
+      },
+      "screenshots": [
+        "docs/evidence/2026-10-03-theme-editor/chromium-round-door-pastoral.png"
+      ],
+      "assetResponses": 12
+    },
+    {
+      "browser": "chromium",
+      "scenario": "create-round-door-volcanic",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · round-door-volcanic",
+        "assetPackId": "round-door-gouache-v1",
+        "themeId": "round-door-volcanic",
+        "dimensions": {
+          "width": 32,
+          "height": 18,
+          "tileSize": 32
+        },
+        "alpineBackground": null
+      },
+      "assetResponses": 12
+    },
+    {
+      "browser": "chromium",
+      "scenario": "paper-conversion-cancel-apply-undo",
+      "status": "passed",
+      "checks": [
+        "Theme conversion cancel preserves the exact imported V2 export.",
+        "Apply is one undoable edit and preserves imported entities, terrain, and decoration data."
+      ],
+      "screenshots": [
+        "docs/evidence/2026-10-03-theme-editor/chromium-theme-conversion-preview.png"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "scenario": "legacy-alpine-adoption",
+      "status": "passed",
+      "checks": [
+        "Legacy Alpine import retains 64×18 dimensions and no background until explicit adoption; adoption switches to fixed 32×18 modules, preserves in-bounds content, and one Undo restores the exact original export."
+      ],
+      "imported": {
+        "dimensions": {
+          "width": 64,
+          "height": 18,
+          "tileSize": 32
+        },
+        "themeId": "alpine-storm",
+        "alpineBackground": null,
+        "entityKinds": [
+          "playerSpawn",
+          "goal",
+          "railPlatform"
+        ]
+      },
+      "screenshots": [
+        "docs/evidence/2026-10-03-theme-editor/chromium-legacy-alpine-adoption-preview.png"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "scenario": "create-glowworm-cave",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export.",
+        "Rendered palette union, required markers and excluded-mechanism searches passed.",
+        "Explicit cave scene rendered actual artwork with no headlamp entity."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · glowworm-cave",
+        "assetPackId": "glowworm-gouache-v1",
+        "themeId": "glowworm-cave",
+        "dimensions": {
+          "width": 32,
+          "height": 18,
+          "tileSize": 32
+        },
+        "alpineBackground": null
+      },
+      "artwork": {
+        "gouacheImageDraws": 390,
+        "drawnImagePaths": [
+          "/art/glowworm/cave-background-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png"
+        ]
+      },
+      "screenshots": [
+        "docs/evidence/2026-10-03-theme-editor/webkit-cave-no-headlamp.png"
+      ],
+      "assetResponses": 21
+    },
+    {
+      "browser": "webkit",
+      "scenario": "create-glowworm-outdoor",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export.",
+        "Outdoor theme remains explicit with a placed headlamp and renders differently from the cave scene."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · glowworm-outdoor",
+        "assetPackId": "glowworm-gouache-v1",
+        "themeId": "glowworm-outdoor",
+        "dimensions": {
+          "width": 32,
+          "height": 18,
+          "tileSize": 32
+        },
+        "alpineBackground": null
+      },
+      "scenePixelDifferences": 5,
+      "artwork": {
+        "gouacheImageDraws": 11,
+        "drawnImagePaths": [
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png"
+        ]
+      },
+      "screenshots": [
+        "docs/evidence/2026-10-03-theme-editor/webkit-outdoor-with-headlamp.png"
+      ],
+      "assetResponses": 21
+    },
+    {
+      "browser": "webkit",
+      "scenario": "create-alpine-rain",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export.",
+        "Rendered palette union, required markers and excluded-mechanism searches passed."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · alpine-rain",
+        "assetPackId": "alpine-gouache-v1",
+        "themeId": "alpine-rain",
+        "dimensions": {
+          "width": 32,
+          "height": 64,
+          "tileSize": 32
+        },
+        "alpineBackground": "mountain-modules-v1"
+      },
+      "assetResponses": 23
+    },
+    {
+      "browser": "webkit",
+      "scenario": "create-alpine-snow",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export.",
+        "New Alpine snow sheet defaults to 32×64, keeps width fixed, permits height 12–512, and rendered modular mountain images at low and normal zoom."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · alpine-snow",
+        "assetPackId": "alpine-gouache-v1",
+        "themeId": "alpine-snow",
+        "dimensions": {
+          "width": 32,
+          "height": 64,
+          "tileSize": 32
+        },
+        "alpineBackground": "mountain-modules-v1"
+      },
+      "alpineBackground": {
+        "identifier": "mountain-modules-v1",
+        "defaultDimensions": {
+          "width": 32,
+          "height": 64,
+          "tileSize": 32
+        },
+        "heightResize": {
+          "width": 32,
+          "height": 80,
+          "tileSize": 32
+        },
+        "afterUndo": {
+          "width": 32,
+          "height": 64,
+          "tileSize": 32
+        },
+        "widthDisabled": true,
+        "rowsEnabled": true,
+        "heightLimits": {
+          "min": 12,
+          "max": 512
+        },
+        "lowZoom": {
+          "scale": 0.3322601318359375,
+          "mountainDraws": 91,
+          "pixels": [
+            [
+              183,
+              201,
+              225
+            ],
+            [
+              179,
+              198,
+              230
+            ],
+            [
+              178,
+              197,
+              231
+            ],
+            [
+              177,
+              196,
+              231
+            ],
+            [
+              212,
+              216,
+              227
+            ]
+          ]
+        },
+        "normalZoom": {
+          "scale": 0.5191564559936523,
+          "mountainDraws": 116,
+          "pixels": [
+            null,
+            [
+              176,
+              195,
+              230
+            ],
+            [
+              178,
+              197,
+              231
+            ],
+            [
+              179,
+              197,
+              230
+            ],
+            null
+          ]
+        }
+      },
+      "artwork": {
+        "mountainDraws": 116,
+        "sourceHeights": {
+          "258": 24,
+          "514": 92
+        },
+        "moduleImagePaths": [
+          "/art/alpine-mountain-modules/manifest.json",
+          "/art/alpine-mountain-modules/snow-top-v1.png",
+          "/art/alpine-mountain-modules/snow-middle-a-v1.png",
+          "/art/alpine-mountain-modules/snow-middle-b-v1.png",
+          "/art/alpine-mountain-modules/snow-bottom-v1.png"
+        ]
+      },
+      "screenshots": [
+        "docs/evidence/2026-10-03-theme-editor/webkit-alpine-low-zoom.png",
+        "docs/evidence/2026-10-03-theme-editor/webkit-alpine-normal-zoom.png"
+      ],
+      "assetResponses": 23
+    },
+    {
+      "browser": "webkit",
+      "scenario": "create-alpine-storm",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · alpine-storm",
+        "assetPackId": "alpine-gouache-v1",
+        "themeId": "alpine-storm",
+        "dimensions": {
+          "width": 32,
+          "height": 64,
+          "tileSize": 32
+        },
+        "alpineBackground": "mountain-modules-v1"
+      },
+      "assetResponses": 23
+    },
+    {
+      "browser": "webkit",
+      "scenario": "create-alpine-cliff",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · alpine-cliff",
+        "assetPackId": "alpine-gouache-v1",
+        "themeId": "alpine-cliff",
+        "dimensions": {
+          "width": 32,
+          "height": 64,
+          "tileSize": 32
+        },
+        "alpineBackground": "mountain-modules-v1"
+      },
+      "assetResponses": 23
+    },
+    {
+      "browser": "webkit",
+      "scenario": "create-round-door-pastoral",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export.",
+        "Rendered palette union, required markers and excluded-mechanism searches passed.",
+        "Round Door terrain was painted through the canvas UI and its scene art loaded and rendered in the actual editor canvas."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · round-door-pastoral",
+        "assetPackId": "round-door-gouache-v1",
+        "themeId": "round-door-pastoral",
+        "dimensions": {
+          "width": 32,
+          "height": 18,
+          "tileSize": 32
+        },
+        "alpineBackground": null
+      },
+      "artwork": {
+        "roundDoorImageDraws": 5026,
+        "drawnImagePaths": [
+          "/art/round-door/meadow-village-day-v2.png",
+          "/art/round-door/terrain-props-v1.png",
+          "/art/round-door/terrain-props-v1.png",
+          "/art/round-door/terrain-props-v1.png",
+          "/art/round-door/terrain-props-v1.png",
+          "/art/round-door/terrain-props-v1.png",
+          "/art/round-door/terrain-props-v1.png",
+          "/art/round-door/terrain-props-v1.png"
+        ]
+      },
+      "screenshots": [
+        "docs/evidence/2026-10-03-theme-editor/webkit-round-door-pastoral.png"
+      ],
+      "assetResponses": 12
+    },
+    {
+      "browser": "webkit",
+      "scenario": "create-round-door-volcanic",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · round-door-volcanic",
+        "assetPackId": "round-door-gouache-v1",
+        "themeId": "round-door-volcanic",
+        "dimensions": {
+          "width": 32,
+          "height": 18,
+          "tileSize": 32
+        },
+        "alpineBackground": null
+      },
+      "assetResponses": 12
+    },
+    {
+      "browser": "webkit",
+      "scenario": "paper-conversion-cancel-apply-undo",
+      "status": "passed",
+      "checks": [
+        "Theme conversion cancel preserves the exact imported V2 export.",
+        "Apply is one undoable edit and preserves imported entities, terrain, and decoration data."
+      ],
+      "screenshots": [
+        "docs/evidence/2026-10-03-theme-editor/webkit-theme-conversion-preview.png"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "scenario": "legacy-alpine-adoption",
+      "status": "passed",
+      "checks": [
+        "Legacy Alpine import retains 64×18 dimensions and no background until explicit adoption; adoption switches to fixed 32×18 modules, preserves in-bounds content, and one Undo restores the exact original export."
+      ],
+      "imported": {
+        "dimensions": {
+          "width": 64,
+          "height": 18,
+          "tileSize": 32
+        },
+        "themeId": "alpine-storm",
+        "alpineBackground": null,
+        "entityKinds": [
+          "playerSpawn",
+          "goal",
+          "railPlatform"
+        ]
+      },
+      "screenshots": [
+        "docs/evidence/2026-10-03-theme-editor/webkit-legacy-alpine-adoption-preview.png"
+      ]
+    }
+  ],
+  "viteOrigin": "http://127.0.0.1:62069",
+  "updatedAt": "2026-10-03T10:08:45.199Z",
+  "browsers": {
+    "chromium": {
+      "paletteCounts": {
+        "glowworm-gouache-v1": {
+          "count": 15,
+          "markers": [
+            "Traveller start",
+            "Exit light",
+            "Rest lantern"
+          ],
+          "excludedSearches": [
+            "Compass windmill",
+            "Quiet crystal"
+          ],
+          "names": [
+            "Traveller start",
+            "Exit light",
+            "Rest lantern",
+            "Limestone slope",
+            "Tilt slide reach",
+            "Sound headlamp reach",
+            "Guiding light colony",
+            "Cave safety lamp",
+            "Glowworm feeding thread",
+            "Cracking limestone ledge",
+            "Low limestone arch",
+            "Upward spikes",
+            "Compass bridge",
+            "Folding bridge",
+            "Prism bridge"
+          ]
+        },
+        "alpine-gouache-v1": {
+          "count": 14,
+          "markers": [
+            "Traveller start",
+            "Exit light",
+            "Rest lantern"
+          ],
+          "excludedSearches": [
+            "Compass windmill",
+            "Quiet crystal"
+          ],
+          "names": [
+            "Traveller start",
+            "Exit light",
+            "Rest lantern",
+            "Limestone slope",
+            "Sound headlamp reach",
+            "Climbable rock wall",
+            "Cracking limestone ledge",
+            "Falling rock reach",
+            "Avalanche chute",
+            "Voice against the blizzard",
+            "Dangerous fall reach",
+            "Voice-set safety piton",
+            "Folding bridge",
+            "Prism bridge"
+          ]
+        },
+        "round-door-gouache-v1": {
+          "count": 11,
+          "markers": [
+            "Traveller start",
+            "Exit light",
+            "Rest lantern"
+          ],
+          "excludedSearches": [
+            "Compass windmill",
+            "Quiet crystal"
+          ],
+          "names": [
+            "Traveller start",
+            "Exit light",
+            "Rest lantern",
+            "Cracking limestone ledge",
+            "Falling rock reach",
+            "Flame vent",
+            "Upward spikes",
+            "Paper gate",
+            "Tilt elevator",
+            "Folding bridge",
+            "Prism bridge"
+          ]
+        }
+      },
+      "caveOutdoorPixelSamples": {
+        "cave": {
+          "camera": {
+            "x": 32,
+            "y": 82.8125,
+            "scale": 1.005859375
+          },
+          "ratio": 1,
+          "samples": [
+            [
+              11,
+              25,
+              34
+            ],
+            [
+              5,
+              15,
+              22
+            ],
+            [
+              18,
+              40,
+              62
+            ],
+            [
+              9,
+              23,
+              37
+            ],
+            [
+              14,
+              31,
+              47
+            ]
+          ]
+        },
+        "outdoor": {
+          "camera": {
+            "x": 32,
+            "y": 82.8125,
+            "scale": 1.005859375
+          },
+          "ratio": 1,
+          "samples": [
+            [
+              247,
+              212,
+              154
+            ],
+            [
+              252,
+              230,
+              189
+            ],
+            [
+              154,
+              187,
+              211
+            ],
+            [
+              87,
+              108,
+              125
+            ],
+            [
+              243,
+              227,
+              206
+            ]
+          ]
+        }
+      }
+    },
+    "webkit": {
+      "paletteCounts": {
+        "glowworm-gouache-v1": {
+          "count": 15,
+          "markers": [
+            "Traveller start",
+            "Exit light",
+            "Rest lantern"
+          ],
+          "excludedSearches": [
+            "Compass windmill",
+            "Quiet crystal"
+          ],
+          "names": [
+            "Traveller start",
+            "Exit light",
+            "Rest lantern",
+            "Limestone slope",
+            "Tilt slide reach",
+            "Sound headlamp reach",
+            "Guiding light colony",
+            "Cave safety lamp",
+            "Glowworm feeding thread",
+            "Cracking limestone ledge",
+            "Low limestone arch",
+            "Upward spikes",
+            "Compass bridge",
+            "Folding bridge",
+            "Prism bridge"
+          ]
+        },
+        "alpine-gouache-v1": {
+          "count": 14,
+          "markers": [
+            "Traveller start",
+            "Exit light",
+            "Rest lantern"
+          ],
+          "excludedSearches": [
+            "Compass windmill",
+            "Quiet crystal"
+          ],
+          "names": [
+            "Traveller start",
+            "Exit light",
+            "Rest lantern",
+            "Limestone slope",
+            "Sound headlamp reach",
+            "Climbable rock wall",
+            "Cracking limestone ledge",
+            "Falling rock reach",
+            "Avalanche chute",
+            "Voice against the blizzard",
+            "Dangerous fall reach",
+            "Voice-set safety piton",
+            "Folding bridge",
+            "Prism bridge"
+          ]
+        },
+        "round-door-gouache-v1": {
+          "count": 11,
+          "markers": [
+            "Traveller start",
+            "Exit light",
+            "Rest lantern"
+          ],
+          "excludedSearches": [
+            "Compass windmill",
+            "Quiet crystal"
+          ],
+          "names": [
+            "Traveller start",
+            "Exit light",
+            "Rest lantern",
+            "Cracking limestone ledge",
+            "Falling rock reach",
+            "Flame vent",
+            "Upward spikes",
+            "Paper gate",
+            "Tilt elevator",
+            "Folding bridge",
+            "Prism bridge"
+          ]
+        }
+      },
+      "caveOutdoorPixelSamples": {
+        "cave": {
+          "camera": {
+            "x": 32,
+            "y": 82.546875,
+            "scale": 1.005859375
+          },
+          "ratio": 1,
+          "samples": [
+            [
+              11,
+              24,
+              33
+            ],
+            [
+              6,
+              16,
+              23
+            ],
+            [
+              18,
+              40,
+              63
+            ],
+            [
+              9,
+              23,
+              37
+            ],
+            [
+              13,
+              30,
+              46
+            ]
+          ]
+        },
+        "outdoor": {
+          "camera": {
+            "x": 32,
+            "y": 82.546875,
+            "scale": 1.005859375
+          },
+          "ratio": 1,
+          "samples": [
+            [
+              249,
+              213,
+              156
+            ],
+            [
+              252,
+              230,
+              189
+            ],
+            [
+              153,
+              186,
+              211
+            ],
+            [
+              86,
+              107,
+              123
+            ],
+            [
+              244,
+              229,
+              208
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "finishedAt": "2026-10-03T10:08:45.199Z",
+  "failureCount": 0
+}

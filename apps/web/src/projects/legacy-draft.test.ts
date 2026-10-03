@@ -48,12 +48,15 @@ describe('Previous browser draft preservation', () => {
   it('exports a valid map or both original raw files without altering storage', async () => {
     const { storage } = await fixture()
     const before = originals(storage)
+    expect(legacyExport(source(storage)).filename).toBe('wanderfold-browser-draft.v2.json')
     expect(JSON.parse(legacyExport(source(storage)).text).title).toBe('Newest browser idea')
     expect(originals(storage)).toEqual(before)
     storage.setItem(`${DRAFT_STORAGE_PREFIX}0`, '{bad json')
     storage.setItem(`${DRAFT_STORAGE_PREFIX}1`, 'another broken copy')
     const damaged = readLegacyDraft(storage)
     if (damaged.kind !== 'damaged') throw new Error('Expected damaged fixture')
+    expect(legacyExport(damaged).filename).toBe('wanderfold-browser-recovery.json')
+    expect(JSON.parse(legacyExport(damaged).text).format).toBe('swaybound-browser-recovery-backup-v1')
     expect(JSON.parse(legacyExport(damaged).text).copies.map((copy: { raw: string }) => copy.raw)).toEqual(originals(storage))
   })
   it('preserves both original slots on successful import and opens the same saved stage instead of creating it twice', async () => {

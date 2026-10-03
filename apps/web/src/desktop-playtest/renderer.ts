@@ -3,8 +3,14 @@ import { paintFlameVents } from './flame-renderer'
 import { paintAlpineFallback } from './alpine-fallback'
 import { renderAlpineRuntime } from './alpine-renderer'
 import { renderGouacheRuntime } from './gouache-renderer'
+import { isMovingMarkedShore } from '@journalocracy/contracts'
+import { paintMovingMarkedShores } from './moving-shore'
 import type { LevelDocumentV2, LevelEntity } from '@journalocracy/contracts'
-import { drawPaperPlatform, drawPaperSpike, drawPaperSprite, ledgeArtMask, solidArtMask, spikeHasSolidBacking } from '../art/paper-atlas'
+import { drawPaperPlatform, drawPaperSpike, drawPaperSprite, spikeHasSolidBacking } from '../art/paper-atlas'
+import { drawPaperTerrain } from '../art/paper-terrain'
+import { drawPaperHazard, isPaperHazardKind } from '../art/paper-hazards'
+import { drawPaperJourney, isPaperJourneyKind } from '../art/paper-journey'
+import { drawPaperLightMaterial, drawPaperLightSwarms, isPaperLightMaterialKind } from '../art/paper-light-materials'
 import { paperPack } from '../art/paper-pack.generated'
 import { decorationVisibility } from '../art/decoration-visibility'
 import type { DesktopState } from './types'
@@ -230,7 +236,7 @@ function mechanism(ctx: CanvasRenderingContext2D, entity: LevelEntity, view: Mec
     ctx.fillStyle = `${PAPER.paper}21`; ctx.fillRect(x, y, width, height)
     ctx.strokeStyle = `${PAPER.ink}33`; ctx.lineWidth = 2; ctx.strokeRect(x, y, width, height)
     if (view.windStrength !== 0) for (let dy = 0; dy < height; dy += TILE) for (let dx = 0; dx < width; dx += TILE) {
-      ctx.save(); ctx.translate(x + dx + 16, y + dy + 16)
+      ctx.save(); ctx.globalAlpha *= .18 + .82 * Math.min(1, Math.abs(view.windStrength)); ctx.translate(x + dx + 16, y + dy + 16)
       if (view.windStrength < 0) ctx.rotate(Math.PI)
       drawPaperSprite(ctx, entity.parameters.axis === 'vertical' ? 'wind-up' : 'wind-right', -16, -16); ctx.restore()
     }
@@ -340,32 +346,35 @@ export function renderDesktopPlaytest(ctx: CanvasRenderingContext2D, size: { wid
   decorations('back')
   // Mobile extends bottom-boundary solid artwork into scenery, with no new
   // collision tiles. Empty columns and one-way ledges remain visually open.
-  for (let y = top; y <= Math.floor((visible.y + visible.height) / TILE); y++) for (let x = left; x <= right; x++) {
-    const sourceY = Math.min(y, rows - 1); const kind = document.terrain[sourceY * columns + x]
-    if (kind === 'solid') {
-      const mask = solidArtMask(document.terrain, columns, x, sourceY) | (y >= rows ? 5 : y === rows - 1 ? 4 : 0)
-      drawPaperSprite(ctx, `solid-${mask}`, x * TILE, y * TILE)
-    } else if (kind === 'oneWay' && y < rows) drawPaperSprite(ctx, `ledge-${ledgeArtMask(document.terrain, columns, x, y)}`, x * TILE, y * TILE, 32, 12)
-  }
+  drawPaperTerrain(ctx, document, { left: visible.x, top: visible.y, right: visible.x + visible.width, bottom: visible.y + visible.height }, true)
   decorations('front')
-  paintAlpineFallback(ctx,document,state)
+  const hazardView = { left: visible.x, top: visible.y, right: visible.x + visible.width, bottom: visible.y + visible.height }
   const entities = new Map(document.entities.map(entity => [entity.id, entity])); const views = new Map(state.mechanisms.map(view => [view.id, view]))
+  for (const entity of document.entities) drawPaperJourney(ctx, entity, hazardView, { runtime: state })
+  for (const entity of document.entities) drawPaperLightMaterial(ctx, entity, hazardView, { runtime: state, mechanism: views.get(entity.id) })
+  drawPaperLightSwarms(ctx, state.cavern?.swarms ?? [], hazardView, state.elapsedSeconds)
+  for (const entity of document.entities) drawPaperHazard(ctx, entity, hazardView, { runtime: state })
+  paintAlpineFallback(ctx,document,state,{ hazards: false, climbWalls: false })
   signalThreads(ctx, document, entities, views)
   for (const view of state.mechanisms) {
     const entity = entities.get(view.id)
-    if (!entity || entity.kind === 'playerSpawn' || entity.kind === 'goal' || entity.kind === 'checkpoint' || entity.kind.startsWith('spike')) continue
+    if (!entity || entity.kind === 'playerSpawn' || entity.kind === 'goal' || entity.kind === 'checkpoint' || entity.kind === 'slope' || entity.kind.startsWith('spike') || isPaperHazardKind(entity.kind)) continue
+    if (isPaperJourneyKind(entity.kind) || isPaperLightMaterialKind(entity.kind)) {
+      if (!isMovingMarkedShore(entity)) activation(ctx, view, state.station?.id === entity.id, state.nearbyStations.includes(entity.id))
+      continue
+    }
     if (isPaperTransport(entity)) paintPaperTransportTrack(ctx, entity, view, visible)
     else if (entity.track.length > 1) line(ctx, entity.track.map(point => [point.x * TILE + entity.width * 16, point.y * TILE + 6] as Point), `${PAPER.ink}40`, 2)
-    activation(ctx, view, state.station?.id === entity.id, state.nearbyStations.includes(entity.id))
+    if (!isMovingMarkedShore(entity)) activation(ctx, view, state.station?.id === entity.id, state.nearbyStations.includes(entity.id))
     const width = entity.width * TILE; const height = entity.height * TILE
     const bounds = entity.kind === 'foldingBridge' ? { x: view.x - width, y: view.y - width, width: width * 3, height: height + width + 16 } : { x: view.x - 40, y: view.y - 40, width: width + 80, height: height + 80 }
-    const projectsBeam = entity.kind === 'prismBridge' && entity.definitionVersion >= 2
-    if (!projectsBeam && !overlaps(visible, bounds)) continue
+    if (!overlaps(visible, bounds)) continue
     mechanism(ctx, entity, view, camera)
     if (state.station?.id === entity.id) {
       ctx.strokeStyle = PAPER.light; ctx.lineWidth = 2; ctx.setLineDash([5, 4]); ctx.strokeRect(view.x - 5, view.y - 5, width + 10, height + 10); ctx.setLineDash([])
     }
   }
+  paintMovingMarkedShores(ctx, document, state)
   let checkpoint = 0
   for (const entity of document.entities) {
     const x = entity.x * TILE; const y = entity.y * TILE
@@ -376,14 +385,17 @@ export function renderDesktopPlaytest(ctx: CanvasRenderingContext2D, size: { wid
     } else if (entity.kind === 'goal') drawPaperSprite(ctx, 'goal', x + entity.width * 16 - 24, y + entity.height * TILE - 64, 48, 64)
   }
   const player = state.player
-  const pose = state.phase === 'completed' ? 'finish' : state.phase === 'respawning' ? 'death' : !player.grounded ? player.velocityY < 0 ? 'jump' : 'fall' : Math.abs(player.velocityX) > 10 ? 'run' : 'idle'
+  const sliding = state.phase === 'playing' && state.cavern?.sliding === true
+  const pose = state.phase === 'completed' ? 'finish' : state.phase === 'respawning' ? 'death' : sliding ? 'idle' : !player.grounded ? player.velocityY < 0 ? 'jump' : 'fall' : Math.abs(player.velocityX) > 10 ? 'run' : 'idle'
   const count = paperPack.animationFrames[pose]; const clock = state.tick * state.fixedStep
   const frame = pose === 'idle' || pose === 'run' ? Math.floor(clock * (pose === 'idle' ? 1.6 : 12)) % count : pose === 'finish' || pose === 'death' ? count - 1 : 0
-  // The physical player centre and 14px half-height define the feet, as on mobile.
-  const leftFacing = player.velocityX < -1
-  ctx.save(); ctx.translate(player.x, player.y + 14)
+  // The shared core lowers the sliding body to an 8px half-height. Compress
+  // existing artwork around those real feet; normal poses keep the 14px anchor.
+  const leftFacing = !sliding && player.velocityX < -1
+  ctx.save(); ctx.translate(player.x, player.y + (sliding ? 8 : 14))
   if (leftFacing) ctx.scale(-1, 1)
-  drawPaperSprite(ctx, `traveller-${pose}-${frame}`, -16, -38, 40, 40); ctx.restore()
+  const spriteHeight = sliding ? 24 : 40
+  drawPaperSprite(ctx, `traveller-${pose}-${frame}`, -16, -38 * spriteHeight / 40, 40, spriteHeight); ctx.restore()
   paintFlameVents(ctx,state)
   ctx.restore()
 }

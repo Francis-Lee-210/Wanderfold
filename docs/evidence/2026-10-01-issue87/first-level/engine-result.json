@@ -1,0 +1,29 @@
+{
+  "runtimeSha256": "019d8e1a274566350f70367e5413e231e605b7bd3a794bd10b9efac26732667f",
+  "factorySha256": "d035ad54ff8b90834bc6e80d9e4d9e1974c93a42feef41419d6e377ca4ee4377",
+  "example": "Practice · Tilt rail",
+  "positions": {
+    "start": 320,
+    "right": 387.2000000000001,
+    "neutral": 387.2000000000001,
+    "left": 320,
+    "rightEndpoint": 640,
+    "leftEndpoint": 320,
+    "outside": 320
+  },
+  "behaviour": [
+    "right input moves rail",
+    "neutral stops rail",
+    "left input returns rail",
+    "both track endpoints stop motion",
+    "outside stationary shore input does not move rail"
+  ],
+  "route": {
+    "phase": "completed",
+    "deaths": 0,
+    "attempts": 1,
+    "tick": 471,
+    "elapsedSeconds": 3.925
+  },
+  "scope": "Compiled shared runtime with equivalent desktop commands; no browser or phone sensor evidence"
+}

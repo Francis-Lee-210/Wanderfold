@@ -1,0 +1,455 @@
+{
+  "startedAt": "2026-10-01T09:05:39.310Z",
+  "scope": "Real Chromium/WebKit, production React/Dart runtime and real Fastify/PostgreSQL; no HTTP fixtures, no clock or physics changes, no phone sensor claim",
+  "database": "swaybound_test on 127.0.0.1 only",
+  "completeBrowserMatrix": true,
+  "browsers": [
+    {
+      "browser": "chromium",
+      "status": "passed",
+      "scope": "New random username-only QA owner; real HTTP and dedicated test database",
+      "api": [
+        {
+          "method": "GET",
+          "path": "/api/v1/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/drafts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/drafts",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/drafts",
+          "status": 201
+        },
+        {
+          "method": "PUT",
+          "path": "/api/v1/drafts/91696122-060a-4b42-a56a-17fcdc088c85",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/drafts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/drafts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/drafts/91696122-060a-4b42-a56a-17fcdc088c85",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/drafts/91696122-060a-4b42-a56a-17fcdc088c85",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/v1/drafts/91696122-060a-4b42-a56a-17fcdc088c85",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/drafts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/drafts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/drafts/91696122-060a-4b42-a56a-17fcdc088c85",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/drafts/91696122-060a-4b42-a56a-17fcdc088c85",
+          "status": 200
+        }
+      ],
+      "projectId": "91696122-060a-4b42-a56a-17fcdc088c85",
+      "blankJourney": {
+        "initialEntities": 0,
+        "paintedGroundCells": 32,
+        "automaticDocumentSteps": 3,
+        "controlActions": [
+          "ground",
+          "start",
+          "exit"
+        ]
+      },
+      "inspector": {
+        "mapSettingsCollapsed": true,
+        "selectedBeforeMapSettings": true,
+        "direction": "◢ Right high"
+      },
+      "firstRoute": {
+        "phase": "completed",
+        "tick": 532,
+        "deaths": 0,
+        "attempts": 1,
+        "elapsedSeconds": 4.433333333333334,
+        "keyboardAdvances": 266,
+        "inputCommands": []
+      },
+      "firstSave": {
+        "projectId": "91696122-060a-4b42-a56a-17fcdc088c85",
+        "revision": 2,
+        "contentHash": "2d6fb92fc702133e6e2dcfffbb0bbd9e5548626cdb626b05ef8ba725de6f7f1c",
+        "exactDatabaseDocument": true,
+        "collectionReopen": true,
+        "refreshedExactDocument": true
+      },
+      "mechanism": {
+        "speed": 64,
+        "stationaryShoreReached": true,
+        "startX": 320,
+        "afterRightX": 360.3200000000001,
+        "afterLeftX": 320,
+        "releaseNeutralStableForTicks": 60,
+        "undoExactOriginal": true,
+        "redoExactExample": true
+      },
+      "exampleRoute": {
+        "phase": "completed",
+        "tick": 760,
+        "deaths": 0,
+        "attempts": 1,
+        "elapsedSeconds": 6.333333333333333,
+        "keyboardAdvances": 236,
+        "inputCommands": [
+          {
+            "type": "input",
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          },
+          {
+            "type": "input",
+            "source": "tiltX",
+            "enabled": true,
+            "value": 0
+          },
+          {
+            "type": "input",
+            "source": "tiltX",
+            "enabled": true,
+            "value": -700
+          },
+          {
+            "type": "input",
+            "source": "tiltX",
+            "enabled": true,
+            "value": 0
+          }
+        ]
+      },
+      "exampleSave": {
+        "projectId": "91696122-060a-4b42-a56a-17fcdc088c85",
+        "revision": 3,
+        "contentHash": "1814479c65a08a7269cbde241915636950560ac0767cf8f76a4f4f03610eaced",
+        "exactDatabaseDocument": true,
+        "collectionReopen": true,
+        "refreshedExactDocument": true
+      },
+      "servedRuntimeHashes": [
+        "019d8e1a274566350f70367e5413e231e605b7bd3a794bd10b9efac26732667f",
+        "019d8e1a274566350f70367e5413e231e605b7bd3a794bd10b9efac26732667f"
+      ],
+      "pageErrors": []
+    },
+    {
+      "browser": "webkit",
+      "status": "passed",
+      "scope": "New random username-only QA owner; real HTTP and dedicated test database",
+      "api": [
+        {
+          "method": "GET",
+          "path": "/api/v1/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/drafts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/drafts",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/drafts",
+          "status": 201
+        },
+        {
+          "method": "PUT",
+          "path": "/api/v1/drafts/d6613181-27d1-494f-bb02-c9251ed69af2",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/drafts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/drafts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/drafts/d6613181-27d1-494f-bb02-c9251ed69af2",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/drafts/d6613181-27d1-494f-bb02-c9251ed69af2",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/v1/drafts/d6613181-27d1-494f-bb02-c9251ed69af2",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/drafts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/drafts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/drafts/d6613181-27d1-494f-bb02-c9251ed69af2",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/drafts/d6613181-27d1-494f-bb02-c9251ed69af2",
+          "status": 200
+        }
+      ],
+      "projectId": "d6613181-27d1-494f-bb02-c9251ed69af2",
+      "blankJourney": {
+        "initialEntities": 0,
+        "paintedGroundCells": 32,
+        "automaticDocumentSteps": 3,
+        "controlActions": [
+          "ground",
+          "start",
+          "exit"
+        ]
+      },
+      "inspector": {
+        "mapSettingsCollapsed": true,
+        "selectedBeforeMapSettings": true,
+        "direction": "◢ Right high"
+      },
+      "firstRoute": {
+        "phase": "completed",
+        "tick": 533,
+        "deaths": 0,
+        "attempts": 1,
+        "elapsedSeconds": 4.441666666666666,
+        "keyboardAdvances": 266,
+        "inputCommands": []
+      },
+      "firstSave": {
+        "projectId": "d6613181-27d1-494f-bb02-c9251ed69af2",
+        "revision": 2,
+        "contentHash": "e0fcfa6beec2a34211b3a043c2d44b9711927872c6cf8826389e9be35f507ce4",
+        "exactDatabaseDocument": true,
+        "collectionReopen": true,
+        "refreshedExactDocument": true
+      },
+      "mechanism": {
+        "speed": 64,
+        "stationaryShoreReached": true,
+        "startX": 320,
+        "afterRightX": 360.3200000000001,
+        "afterLeftX": 320,
+        "releaseNeutralStableForTicks": 60,
+        "undoExactOriginal": true,
+        "redoExactExample": true
+      },
+      "exampleRoute": {
+        "phase": "completed",
+        "tick": 759,
+        "deaths": 0,
+        "attempts": 1,
+        "elapsedSeconds": 6.325,
+        "keyboardAdvances": 236,
+        "inputCommands": [
+          {
+            "type": "input",
+            "source": "tiltX",
+            "enabled": true,
+            "value": 700
+          },
+          {
+            "type": "input",
+            "source": "tiltX",
+            "enabled": true,
+            "value": 0
+          },
+          {
+            "type": "input",
+            "source": "tiltX",
+            "enabled": true,
+            "value": -700
+          },
+          {
+            "type": "input",
+            "source": "tiltX",
+            "enabled": true,
+            "value": 0
+          }
+        ]
+      },
+      "exampleSave": {
+        "projectId": "d6613181-27d1-494f-bb02-c9251ed69af2",
+        "revision": 3,
+        "contentHash": "1814479c65a08a7269cbde241915636950560ac0767cf8f76a4f4f03610eaced",
+        "exactDatabaseDocument": true,
+        "collectionReopen": true,
+        "refreshedExactDocument": true
+      },
+      "servedRuntimeHashes": [
+        "019d8e1a274566350f70367e5413e231e605b7bd3a794bd10b9efac26732667f"
+      ],
+      "pageErrors": []
+    }
+  ],
+  "cleanup": {
+    "database": {
+      "deletedUsers": 2,
+      "deletedDrafts": 2,
+      "remaining": {
+        "users": 0,
+        "drafts": 0,
+        "sessions": 0
+      },
+      "selection": "Exact run username, name, email-disabled state and observed owner ID; cascade only this run owners"
+    },
+    "api": {
+      "stopped": true,
+      "forced": false,
+      "exitCode": 0,
+      "signal": null
+    },
+    "vite": {
+      "stopped": true
+    },
+    "scratch": {
+      "removed": true
+    }
+  },
+  "qaIdentities": {
+    "name": "Issue 87 browser QA 3f915052b42985a4",
+    "accounts": [
+      {
+        "username": "qa87c3f915052b42985a4",
+        "id": "c0ec7f83-6890-421e-b7e3-56009a84ad79"
+      },
+      {
+        "username": "qa87w3f915052b42985a4",
+        "id": "4039cce4-087b-4480-bdfe-d047d6a73170"
+      }
+    ]
+  },
+  "runtimeSha256": "019d8e1a274566350f70367e5413e231e605b7bd3a794bd10b9efac26732667f",
+  "sourceSha256": {
+    "src/editor/Workshop.tsx": "d34c65beefd3b10a3b281789534be2562c726bbd44b29ce6270e610ac55e439b",
+    "src/editor/view/Inspector.tsx": "56b9cd877c6732ce516cfeb1f465d123cce831a9829f9534a8c8a80ec172e4c6",
+    "src/learn/FirstLevelChecklist.tsx": "010d2ebd37e7d1946e7d1e2d362839fce3a715c0d950432d8bcb7ade6227e276",
+    "src/learn/first-level-progress.ts": "51ef8aba8097af269fe2bb746adf2acc0076844c3dc744a4a84ba044b57aeb6b",
+    "src/learn/tilt-rail-example.ts": "d035ad54ff8b90834bc6e80d9e4d9e1974c93a42feef41419d6e377ca4ee4377",
+    "src/desktop-playtest/index.tsx": "3c30730e7748b87a7122670b67e0513cbf66ae45ce403e4cc500b7ea73074e4c",
+    "src/desktop-playtest/PlaytestDialog.tsx": "ae56d144cd2548462a8d2695833a958d9bc94405d489da81884ffb37bdeb7c1e",
+    "src/projects/ProjectEditor.tsx": "f88855e9889b4646cf7c91e533a8639d894d35fa4e971f1f6284e356e04cc317",
+    "scripts/novice-authoring-browser-check.mjs": "a04f0b96d80efd4079ca4e15dde89aca98f22c06065ee0508c566ab83e31a60b"
+  },
+  "databasePreflight": {
+    "database": "swaybound_test",
+    "loopback": true
+  },
+  "cleanupReceipt": {
+    "scratch": "/var/folders/l7/pqp6snh538xfwnhgzf0900d40000gn/T/swaybound-issue87-mfiDDl",
+    "apiPid": 18177
+  },
+  "listeners": {
+    "origin": "http://127.0.0.1:59239",
+    "apiOrigin": "http://127.0.0.1:59238",
+    "isolatedProcesses": true
+  },
+  "status": "passed",
+  "finishedAt": "2026-10-01T09:06:11.121Z"
+}

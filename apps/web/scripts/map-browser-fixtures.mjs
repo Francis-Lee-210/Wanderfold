@@ -17,7 +17,7 @@ export function denseByteMap(contracts, width = 1250) {
   document.channels = Array.from({ length: 32 }, (_, index) => ({ id: `channel-${String(index).padStart(2, '0')}-${'x'.repeat(50)}`, source: 'tiltX', fallback: contracts.CHANNELS.tiltX.fallback }))
   document.entities = Array.from({ length: 256 }, (_, index) => {
     const x = index * 4
-    return component(contracts, 'railPlatform', `rail-${String(index).padStart(3, '0')}-${'x'.repeat(54)}`, x, 4, { width: 3, height: 1, binding: document.channels[index % 32].id, activation: { x, y: 7, width: 3, height: 2 }, track: Array.from({ length: 8 }, (_, step) => ({ x: step % 2 ? width - 3 : x, y: 4 })) })
+    return component(contracts, 'railPlatform', `rail-${String(index).padStart(3, '0')}-${'x'.repeat(54)}`, x, 4, { definitionVersion: 1, width: 3, height: 1, binding: document.channels[index % 32].id, activation: { x, y: 7, width: 3, height: 2 }, track: Array.from({ length: 8 }, (_, step) => ({ x: step % 2 ? width - 3 : x, y: 4 })) })
   })
   document.terrain.fill('oneWay'); document.terrain.fill('empty', width * 4, width * 5)
   document.decorations.back.fill('cloud'); document.decorations.front.fill('cloud')
@@ -33,8 +33,8 @@ export function boundaryMap(contracts) {
   const sensor = (kind, id, x, y, patch = {}) => component(contracts, kind, id, x, y, { binding: channel(contracts.COMPONENTS[kind].sources[0]), activation: { x, y: y + 2, width: 3, height: 2 }, ...patch })
   document.entities = [
     component(contracts, 'playerSpawn', 'boundary-start', 54, 44), component(contracts, 'goal', 'boundary-goal', 60, 44),
-    sensor('ferryPlatform', 'boundary-ferry', 10, 10, { width: 4, height: 1, activation: { x: 10, y: 8, width: 5, height: 2 }, track: [{ x: 10, y: 10 }, { x: 30, y: 10 }, { x: 50, y: 10 }] }),
-    sensor('tiltElevator', 'boundary-elevator', 5, 40, { width: 3, height: 1, activation: { x: 5, y: 38, width: 3, height: 2 }, track: [{ x: 5, y: 40 }, { x: 5, y: 25 }, { x: 5, y: 5 }] }),
+    sensor('ferryPlatform', 'boundary-ferry', 10, 10, { definitionVersion: 1, width: 4, height: 1, activation: { x: 10, y: 8, width: 5, height: 2 }, track: [{ x: 10, y: 10 }, { x: 30, y: 10 }, { x: 50, y: 10 }] }),
+    sensor('tiltElevator', 'boundary-elevator', 5, 40, { definitionVersion: 1, width: 3, height: 1, activation: { x: 5, y: 38, width: 3, height: 2 }, track: [{ x: 5, y: 40 }, { x: 5, y: 25 }, { x: 5, y: 5 }] }),
     sensor('foldingBridge', 'boundary-fold', 40, 30, { width: 4, height: 1 }),
     sensor('compassBeacon', 'boundary-compass', 8, 20),
     component(contracts, 'gate', 'boundary-gate', 32, 25),

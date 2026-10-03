@@ -34,6 +34,14 @@ class GameplaySensorInput {
   bool get failed => _failure != null;
   bool get running => _session?.running ?? false;
 
+  /// Core Motion requests this access through start, sometimes after its future
+  /// resolves. Only an explicit start may keep intent through that OS alert.
+  bool get pendingPressureAccess =>
+      source == ChannelSource.pressure &&
+      running &&
+      _session?.capabilities[SensorFamily.barometer]?.permission ==
+          SensorPermission.required;
+
   SensorSignal? get signal => source == null ? null : _session?.signal(source!);
   SensorSignalState get signalState =>
       _blockedState ?? signal?.state ?? SensorSignalState.idle;
