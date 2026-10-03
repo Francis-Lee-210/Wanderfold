@@ -205,16 +205,20 @@ See the [README event table](../README.md#continuous-integration) for day-to-day
 - Keep a stable check name and avoid workflow-level path filters: those filters
   can leave required checks pending. Docs-only changes still run scope detection
   and dependency-free CI-policy tests, so their cost is small, not zero.
-- All PR jobs have a 10-minute timeout, including configuration PRs that select
-  full validation. Main/manual jobs have 15 minutes. These are per-run limits,
-  not a repository or class monthly spending cap.
+- GitHub-hosted PR jobs have a 10-minute timeout. A PR using the temporary
+  `CI_RUNNER` override has 15 minutes, matching main/manual jobs. CI #183 passed
+  every test on the persistent Mac, including 1,163 Mobile tests with two
+  workers, but was cancelled at the 10-minute boundary during cleanup. The
+  extra budget allows the sequential checks and cleanup to finish; per-test
+  timeouts remain unchanged. These are per-run limits, not a repository or
+  class monthly spending cap.
 - Both lightweight and full JavaScript checks use `VITEST_MAX_WORKERS=2` from
   the job environment. This bounds competing jsdom workers on the persistent
   Mac without changing test timeouts, assertions, isolation or suite coverage.
   Use the same environment variable when reproducing CI locally.
 - Mobile CI uses `flutter test --no-pub --concurrency=2` to bound simultaneous
   raster-heavy scene captures and real-clock sensor integration tests. This
-  preserves all tests, assertions and per-test/job timeouts. The full suite
+  preserves all tests, assertions and per-test timeouts. The full suite
   passed locally in 5m27s with this limit after the default concurrency produced
   a scene-capture timeout and an intermittent sensor-calibration assertion on
   the self-hosted Mac. The manual release workflow uses the same limit.
@@ -252,7 +256,7 @@ and both must pass before deployment. The image builds its own Flutter SDK;
 sharing a runner with the host SDK, browser installations and generated test
 assets caused `ENOSPC` in release run 37139131025. This additional manual job
 keeps the same build command and coverage without changing the ordinary CI
-job, its path rules or its 10/15-minute limits.
+path rules or adding automatic runner allocations.
 
 ### Path rules and safety
 

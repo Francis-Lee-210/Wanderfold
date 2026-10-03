@@ -150,6 +150,20 @@ test('temporary self-hosted runs skip the remote Flutter cache', () => {
   assert.match(setupBlock, /cache: \$\{\{ vars\.CI_RUNNER == '' \}\}/);
 });
 
+test('CI budgets allow persistent-runner cleanup while preserving hosted PR limits', () => {
+  const workflow = readFileSync(new URL('../workflows/ci.yml', import.meta.url), 'utf8');
+  const expression = workflow.match(/^    timeout-minutes: \$\{\{(.*?)\}\}$/m)?.[1];
+  assert.ok(expression, 'Expected an explicit bounded job timeout');
+  for (const event of ['pull_request', 'push', 'workflow_dispatch']) {
+    for (const runner of ['', 'swaybound-mac-ci']) {
+      const minutes = runInNewContext(expression, {
+        github: { event_name: event }, vars: { CI_RUNNER: runner },
+      }, { timeout: 100 });
+      assert.equal(minutes, event === 'pull_request' && runner === '' ? 10 : 15);
+    }
+  }
+});
+
 test('manual runs always validate both groups, including a docs-only branch', () => {
   assert.deepEqual(flags(determineScope('workflow_dispatch', {})), [true, true, true]);
 });

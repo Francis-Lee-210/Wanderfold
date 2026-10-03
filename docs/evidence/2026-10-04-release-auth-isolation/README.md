@@ -2,8 +2,8 @@
 
 Related to #105. This follow-up starts from main `839bb57`, after #110 and #125
 were merged. It changes the release workflow and its browser diagnostics only.
-Application code, migrations, credentials, authentication limits and timeouts
-remain unchanged.
+Application code, migrations, credentials, authentication limits and application
+timeouts remain unchanged.
 
 ## Failure and diagnosis
 
@@ -103,8 +103,8 @@ SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --
 ```
 
 CI and the manual release workflow now use `--concurrency=2`. No Mobile source,
-assertions, per-test timeouts or job limits changed. Final hosted checks must
-verify this limit in the complete workflow as well.
+assertions or per-test timeouts changed. The later self-hosted job-budget
+adjustment is recorded below.
 
 ## Browser login diagnostics
 
@@ -147,6 +147,31 @@ Round Door capture timeout. Another local Flutter test suite overlapped this
 run. At the user's request, other tasks are left running and CI retries wait
 for their tests to finish; the failure remains recorded rather than counted
 as a pass.
+
+## Complete release pass and self-hosted cleanup budget
+
+[Release checks #4](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/actions/runs/37142994283)
+on `881e2b9` passed both jobs. The full suite passed all 1,163 Mobile tests with
+three skips, every application and browser check, and the unchanged Docker
+build/migration CLI. This passing run does not establish a root cause for the
+intermittent WebKit sign-in failures recorded above.
+
+After the other local test processes finished naturally, `dc4eaf3` was pushed.
+Its Issue #50 and Community acceptance workflows passed. [CI #183](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/actions/runs/37144307399)
+passed full Node checks, Mobile analysis and all 1,163 Mobile tests with three
+skips. The last test result appeared at 18:38:14 UTC, followed by job cleanup;
+GitHub nevertheless cancelled the job with `The job has exceeded the maximum
+execution time of 10m0s`. Its total job duration was 10m5s. A cancelled job is
+not a passing required check, even when its tests passed.
+
+PR jobs selected through the existing temporary `CI_RUNNER` override now get
+the same 15-minute budget as main/manual jobs. GitHub-hosted PRs keep 10 minutes.
+The six event/runner combinations are checked against the actual workflow
+expression. No tests are skipped, no per-test timeout is increased, and no
+additional automatic jobs are created. This gives the sequential full checks
+and cleanup headroom without changing application behavior or Render resources.
+`node --test .github/scripts/ci-scope.test.mjs` passed all 55 policy checks;
+Ruby parsing of both workflow YAML files and `git diff --check` also passed.
 
 ## Deployment boundary
 
