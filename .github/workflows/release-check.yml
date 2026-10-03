@@ -71,13 +71,25 @@ jobs:
       - run: node apps/web/scripts/deployment-browser-check.mjs
       - run: npm run test:responsive --workspace @journalocracy/web
       - run: npm run test:project-navigation --workspace @journalocracy/web
-      - name: Build release image and check runtime migration CLI
-        run: |
-          docker build --tag swaybound:release .
-          docker run --rm --entrypoint node swaybound:release node_modules/prisma/build/index.js --version
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: release-browser-evidence
           path: .cache/release/
           retention-days: 7
+  image:
+    # The image installs its own Flutter SDK. Keep that build off the runner
+    # already holding the test SDK, browser binaries and generated test assets.
+    name: Release image checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Record exact source commit
+        run: git rev-parse HEAD
+      - name: Build release image and check runtime migration CLI
+        run: |
+          docker build --tag swaybound:release .
+          docker run --rm --entrypoint node swaybound:release node_modules/prisma/build/index.js --version

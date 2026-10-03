@@ -1,4 +1,4 @@
-# Release authentication test isolation — 4 October 2026
+# Release check isolation — 4 October 2026
 
 Related to #105. This follow-up starts from main `839bb57`, after #110 and #125
 were merged. It changes the release workflow and its browser diagnostics only.
@@ -62,6 +62,27 @@ node apps/web/scripts/deployment-browser-check.mjs
 Private diagnostic logs and fictional test artifacts stay in ignored cache.
 The changed-branch GitHub checks must establish their own result; the failed
 main release run is not passing release evidence.
+
+## Hosted verification and image disk isolation
+
+[Release checks #2](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/actions/runs/37139131025)
+on `d3454fe` passed every application and browser step, including the corrected
+hosted-build login, responsive checks and project navigation. The Docker step
+then failed with `TAR_ENTRY_ERROR ENOSPC: no space left on device` while installing
+production npm dependencies. It was not a complete release pass.
+
+The image build and unchanged migration-CLI command now run in a separate job
+on a fresh GitHub-hosted runner. This avoids retaining the host Flutter SDK,
+browser binaries and generated test assets alongside Docker's own SDK and
+layers. Both jobs record the same workflow source revision; both remain required
+release evidence. The application job keeps its 30-minute limit and the image
+job has a 15-minute limit. Render resources and the Dockerfile are unchanged.
+
+The automatic PR CI on `d3454fe` exceeded its existing 10-minute limit during
+Mobile tests, after full Node checks and Flutter analysis passed. A manual full
+CI run uses the repository's existing 15-minute allowance; that result must be
+reported separately from the cancelled automatic run. Final commit checks are
+recorded in the pull request rather than treating earlier revisions as current.
 
 ## Deployment boundary
 

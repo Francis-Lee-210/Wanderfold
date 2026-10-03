@@ -634,9 +634,10 @@ to accept a known regression.
   Android's main manifest now includes Internet permission for release builds.
 - A manual [Release checks](.github/workflows/release-check.yml) workflow covers
   full Node/Flutter checks, DB integration, Chromium/WebKit journeys and an image
-  build/migration-CLI check. It does not deploy. It has not been run on GitHub;
-  a future exact-commit pass and review are still required. Render auto-deploys
-  remain off in the template.
+  build/migration-CLI check. It does not deploy. Tests and the image build use
+  separate runners to avoid exhausting disk space with two Flutter SDKs and
+  browser/test assets. Both jobs must pass on the same exact commit before
+  deployment. Render auto-deploys remain off in the template.
 - Fastify was patched from 5.12.1 to 5.12.5 and affected transitive dependencies
   were updated within their existing ranges. The lockfile audit reports zero
   known vulnerabilities. No Flutter, Dart, Node or npm upgrade was made.
@@ -968,7 +969,8 @@ browser/device acceptance and cloud persistence/recovery remain release gates.
    ready; overall release acceptance remains open until the remaining tests pass.
 2. Record the new `main` HEAD SHA. Run `CI checks` and the manual **Release
    checks** workflow on that exact main revision. Require actual full-check
-   success; a draft skip or docs-only check is insufficient. If main advances,
+   success, including both `Full release checks` and `Release image checks`;
+   a draft skip or docs-only check is insufficient. If main advances,
    validate the newer revision before choosing **Deploy latest commit**.
 3. In the existing Render service, keep Auto-Deploy **Off**, change **Branch**
    to `main`, and build/deploy the verified latest main revision. Preserve the

@@ -239,6 +239,15 @@ See the [README event table](../README.md#continuous-integration) for day-to-day
   Independent main runs may overlap and use more minutes during rapid merges;
   preserve the timeout and avoid unnecessary merges/reruns.
 
+The separate, manually dispatched `Release checks` workflow uses one runner for
+the full application/browser suite and another for the Docker image and runtime
+migration CLI. Both jobs check out and record the workflow's exact source commit,
+and both must pass before deployment. The image builds its own Flutter SDK;
+sharing a runner with the host SDK, browser installations and generated test
+assets caused `ENOSPC` in release run 37139131025. This additional manual job
+keeps the same build command and coverage without changing the ordinary CI
+job, its path rules or its 10/15-minute limits.
+
 ### Path rules and safety
 
 [`.github/scripts/ci-scope.mjs`](../.github/scripts/ci-scope.mjs) is a small,
