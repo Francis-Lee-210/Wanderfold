@@ -16,13 +16,20 @@ enum StoryDestination {
 }
 
 class StoryRecord {
-  const StoryRecord({this.outcome, this.step = 0, this.revision = 1});
+  const StoryRecord({
+    this.outcome,
+    this.step = 0,
+    this.revision = 1,
+    this.started = false,
+  });
   final StoryOutcome? outcome;
   final int step, revision;
+  final bool started;
   Map<String, Object?> toJson() => {
     'outcome': outcome?.name,
     'step': step,
     'revision': revision,
+    'started': started,
   };
 }
 
@@ -110,7 +117,8 @@ class StoryProgress {
       for (final e in (raw['records'] as Map).entries) {
         final value = e.value as Map;
         if (!storyIds.contains(e.key) ||
-            value.length != 3 ||
+            value.length != (value.containsKey('started') ? 4 : 3) ||
+            (value.containsKey('started') && value['started'] is! bool) ||
             value['step'] is! int ||
             (value['step'] as int) < 0 ||
             (value['step'] as int) > 200 ||
@@ -121,6 +129,7 @@ class StoryProgress {
         records[e.key as String] = StoryRecord(
           step: value['step'] as int,
           revision: value['revision'] as int,
+          started: value['started'] as bool? ?? true,
           outcome: value['outcome'] == null
               ? null
               : StoryOutcome.values.byName(value['outcome'] as String),

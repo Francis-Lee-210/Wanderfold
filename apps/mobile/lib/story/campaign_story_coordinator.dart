@@ -205,6 +205,7 @@ class CampaignStoryCoordinator extends ChangeNotifier {
         id: StoryRecord(
           step: step,
           revision: revision,
+          started: true,
           outcome: progress.records[id]?.outcome,
         ),
       },
@@ -223,6 +224,7 @@ class CampaignStoryCoordinator extends ChangeNotifier {
           outcome: outcome,
           step: previous.step,
           revision: previous.revision,
+          started: true,
         ),
       },
       pending: StoryIntent(id, progress.pending!.destination, handoff: true),

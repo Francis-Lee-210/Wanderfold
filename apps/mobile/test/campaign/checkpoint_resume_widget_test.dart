@@ -1,3 +1,5 @@
+import '../support/story_storage.dart';
+
 import 'dart:async';
 import 'dart:io';
 
@@ -61,6 +63,8 @@ class _Harness {
   late CampaignController controller;
   late LevelGame game;
   CampaignController createController() => CampaignController(
+    // These stage regressions predate CGs; story entry has its own coverage.
+    storyStorage: () async => MemoryStoryStorage.handled(),
     library: () async => library,
     storage: () async => storage,
   );

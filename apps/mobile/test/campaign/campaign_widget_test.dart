@@ -1,3 +1,5 @@
+import '../support/story_storage.dart';
+
 import 'dart:async';
 import 'dart:io';
 
@@ -159,6 +161,8 @@ void main() {
       addTearDown(tester.view.reset);
       final store = MemoryCampaignStorage();
       final controller = CampaignController(
+        // These stage regressions predate CGs; story entry has its own coverage.
+        storyStorage: () async => MemoryStoryStorage.handled(),
         library: () async => library,
         storage: () async => store,
       );
@@ -427,6 +431,8 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
       final store = MemoryCampaignStorage();
       final controller = CampaignController(
+        // These stage regressions predate CGs; story entry has its own coverage.
+        storyStorage: () async => MemoryStoryStorage.handled(),
         library: () async => library,
         storage: () async => store,
       );
@@ -532,6 +538,8 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
       await routeFrames(tester);
       final restored = CampaignController(
+        // These stage regressions predate CGs; story entry has its own coverage.
+        storyStorage: () async => MemoryStoryStorage.handled(),
         library: () async => library,
         storage: () async => store,
       );
@@ -562,6 +570,8 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
       final store = MemoryCampaignStorage();
       final controller = CampaignController(
+        // These stage regressions predate CGs; story entry has its own coverage.
+        storyStorage: () async => MemoryStoryStorage.handled(),
         library: () async => library,
         storage: () async => store,
       );
@@ -654,6 +664,8 @@ void main() {
       }
       store.value = store.value.entered('three-bearings');
       final controller = CampaignController(
+        // These stage regressions predate CGs; story entry has its own coverage.
+        storyStorage: () async => MemoryStoryStorage.handled(),
         library: () async => library,
         storage: () async => store,
       );
@@ -723,6 +735,8 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
       final store = MemoryCampaignStorage()..failWrite = true;
       final controller = CampaignController(
+        // These stage regressions predate CGs; story entry has its own coverage.
+        storyStorage: () async => MemoryStoryStorage.handled(),
         library: () async => library,
         storage: () async => store,
       );

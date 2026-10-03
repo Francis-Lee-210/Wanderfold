@@ -275,6 +275,21 @@ void main() {
     expect(await c.stories.queue(0), isTrue);
   });
   test(
+    'interruption on the initial overview retains a started bookmark',
+    () async {
+      final store = MemoryCampaignStorage(), story = MemoryStoryStorage();
+      final c = campaign(store, story);
+      await c.stories.queue(0);
+      expect(c.stories.progress.records[storyIds[0]]!.started, isFalse);
+      await c.stories.bookmark(storyIds[0], 0, 1);
+      final reopened = campaign(store, story);
+      await reopened.stories.initialize();
+      expect(reopened.stories.progress.records[storyIds[0]]!.step, 0);
+      expect(reopened.stories.progress.records[storyIds[0]]!.started, isTrue);
+      expect(reopened.stories.progress.pending!.id, storyIds[0]);
+    },
+  );
+  test(
     'serialized writes retain newest bookmark and retry failed outcome',
     () async {
       final story = MemoryStoryStorage();

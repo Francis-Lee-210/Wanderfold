@@ -34,7 +34,7 @@ Future<bool> presentStory(
     final c = StoryPlaybackController(
       sequence,
       step: step,
-      paused: !replay && step > 0,
+      paused: !replay && (saved?.started ?? false),
       audio: AudioplayersGameAudio(),
       onBookmark: replay
           ? null
