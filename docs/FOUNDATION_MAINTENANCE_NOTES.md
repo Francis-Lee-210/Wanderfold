@@ -314,6 +314,23 @@ coordinated switch. A workflow edit does not change GitHub settings. Draft skips
 are not review evidence: the ready-for-review run should finish successfully
 before merge. The existing Contribution Guidelines remain authoritative.
 
+### Supplementary Issue #50 performance comparison
+
+The existing path-scoped `issue50-acceptance.yml` job retains its fixed historical
+baseline, pinned toolchain, two runs per revision and identical measurement
+harness. Each checkout now runs its own `npm ci`: sharing a current
+`node_modules` tree with a historical lockfile would invalidate the comparison
+after legitimate deployment dependencies change. Each revision separately builds
+its contracts and Dart runtime. Node and Flutter dependency/toolchain compatibility
+guards remain in place; the job budget, triggers and runner count are unchanged.
+
+Measurement files record each npm lock's SHA-256. The summary checks that repeats
+use the same source, dependency lock, fixtures, browser and harness, and labels
+different locks as a whole-revision comparison rather than a code-only effect.
+Current editor disclosures are opened before timing the shared resize operation;
+legacy mechanism fixtures retain their original content via the explicit upgrade
+undo. This preserves the historical baseline without suppressing measurement.
+
 ### Pre-optimisation baseline and limits
 
 Observed on 2026-09-09, before this change: the old workflow ran both jobs for

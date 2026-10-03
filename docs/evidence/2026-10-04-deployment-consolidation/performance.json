@@ -1,0 +1,416 @@
+{
+  "measurementVersion": 2,
+  "measurementHarnessSha256": "bff2b2ec06531d674b68a48d476ae46981c7d0bdfcf2c58541aebedd67374d68",
+  "measuredAt": "2026-10-03T15:11:37.378Z",
+  "dependencyLockSha256": "e2e85b6e3d4ede4661563cfff6a85876de2896a1dc563f067d601767b93edd2c",
+  "sourceRevision": "6a21c3ae173468e7a3ebe860292a6b7bd1372d96",
+  "environment": {
+    "platform": "darwin",
+    "node": "v24.20.0",
+    "cpu": "Apple M4",
+    "logicalCores": 10,
+    "totalMemoryGiB": 24,
+    "browser": "Chromium",
+    "browserVersion": "153.0.8010.12",
+    "mode": "Vite development, headless, 1440x900"
+  },
+  "procedure": "Three fresh-page samples per playable contract-valid fixture; three category warm-ups; 120 idle requestAnimationFrame callbacks. Each action owns and cancels its frame sampler, including on failure. Response times include Playwright automation. Preview opening requires session UI, drawn canvas pixels and no dialog error, followed by two animation frames; it is not dialog-shell opening. No configured network throttle. This harness does not enforce numeric performance budgets.",
+  "records": [
+    {
+      "sample": 1,
+      "fixture": "representative",
+      "dimensions": {
+        "height": 18,
+        "tileSize": 32,
+        "width": 32
+      },
+      "objects": 3,
+      "bytes": 13711,
+      "observations": {
+        "category": {
+          "responseMs": 67.3,
+          "frame": {
+            "count": 3,
+            "p95Ms": 16.700000000000273,
+            "maxMs": 16.700000000000273
+          }
+        },
+        "paint": {
+          "responseMs": 159.5,
+          "frame": {
+            "count": 9,
+            "p95Ms": 16.700000000000273,
+            "maxMs": 16.700000000000273
+          }
+        },
+        "undo": {
+          "responseMs": 48.8,
+          "frame": {
+            "count": 2,
+            "p95Ms": 16.700000000000273,
+            "maxMs": 16.700000000000273
+          }
+        },
+        "dragPreview": {
+          "responseMs": 119.3,
+          "frame": {
+            "count": 6,
+            "p95Ms": 16.700000000000273,
+            "maxMs": 16.700000000000273
+          }
+        },
+        "resizePreview": {
+          "responseMs": 105.6,
+          "frame": {
+            "count": 5,
+            "p95Ms": 16.700000000000273,
+            "maxMs": 16.700000000000273
+          }
+        },
+        "previewOpening": {
+          "responseMs": 138.1,
+          "frame": {
+            "count": 8,
+            "p95Ms": 16.700000000000273,
+            "maxMs": 16.700000000000273
+          }
+        }
+      },
+      "frameMs": {
+        "medianMs": 16.699999999999818,
+        "p95Ms": 16.799999999999955,
+        "maxMs": 16.800000000000182
+      }
+    },
+    {
+      "sample": 1,
+      "fixture": "maximum",
+      "dimensions": {
+        "width": 128,
+        "height": 64,
+        "tileSize": 32
+      },
+      "objects": 256,
+      "bytes": 222542,
+      "observations": {
+        "category": {
+          "responseMs": 240.5,
+          "frame": {
+            "count": 3,
+            "p95Ms": 183.19999999999982,
+            "maxMs": 183.19999999999982
+          }
+        },
+        "paint": {
+          "responseMs": 454,
+          "frame": {
+            "count": 15,
+            "p95Ms": 116.70000000000027,
+            "maxMs": 116.70000000000027
+          }
+        },
+        "undo": {
+          "responseMs": 99,
+          "frame": {
+            "count": 4,
+            "p95Ms": 33.30000000000018,
+            "maxMs": 33.30000000000018
+          }
+        },
+        "dragPreview": {
+          "responseMs": 630.6,
+          "frame": {
+            "count": 21,
+            "p95Ms": 66.60000000000036,
+            "maxMs": 83.30000000000018
+          }
+        },
+        "resizePreview": {
+          "responseMs": 220.5,
+          "frame": {
+            "count": 9,
+            "p95Ms": 33.399999999999636,
+            "maxMs": 33.399999999999636
+          }
+        },
+        "previewOpening": {
+          "responseMs": 198,
+          "frame": {
+            "count": 9,
+            "p95Ms": 49.900000000000546,
+            "maxMs": 49.900000000000546
+          }
+        }
+      },
+      "frameMs": {
+        "medianMs": 16.699999999999818,
+        "p95Ms": 16.799999999999955,
+        "maxMs": 16.800000000000182
+      }
+    },
+    {
+      "sample": 2,
+      "fixture": "representative",
+      "dimensions": {
+        "height": 18,
+        "tileSize": 32,
+        "width": 32
+      },
+      "objects": 3,
+      "bytes": 13711,
+      "observations": {
+        "category": {
+          "responseMs": 59.9,
+          "frame": {
+            "count": 2,
+            "p95Ms": 16.699999999999818,
+            "maxMs": 16.699999999999818
+          }
+        },
+        "paint": {
+          "responseMs": 167.1,
+          "frame": {
+            "count": 10,
+            "p95Ms": 16.700000000000273,
+            "maxMs": 16.700000000000273
+          }
+        },
+        "undo": {
+          "responseMs": 48.2,
+          "frame": {
+            "count": 2,
+            "p95Ms": 16.700000000000273,
+            "maxMs": 16.700000000000273
+          }
+        },
+        "dragPreview": {
+          "responseMs": 119.1,
+          "frame": {
+            "count": 6,
+            "p95Ms": 16.700000000000273,
+            "maxMs": 16.700000000000273
+          }
+        },
+        "resizePreview": {
+          "responseMs": 89.3,
+          "frame": {
+            "count": 4,
+            "p95Ms": 16.700000000000273,
+            "maxMs": 16.700000000000273
+          }
+        },
+        "previewOpening": {
+          "responseMs": 124.2,
+          "frame": {
+            "count": 7,
+            "p95Ms": 16.700000000000273,
+            "maxMs": 16.700000000000273
+          }
+        }
+      },
+      "frameMs": {
+        "medianMs": 16.699999999999818,
+        "p95Ms": 16.799999999999955,
+        "maxMs": 16.800000000000182
+      }
+    },
+    {
+      "sample": 2,
+      "fixture": "maximum",
+      "dimensions": {
+        "width": 128,
+        "height": 64,
+        "tileSize": 32
+      },
+      "objects": 256,
+      "bytes": 222542,
+      "observations": {
+        "category": {
+          "responseMs": 225.5,
+          "frame": {
+            "count": 3,
+            "p95Ms": 166.69999999999982,
+            "maxMs": 166.69999999999982
+          }
+        },
+        "paint": {
+          "responseMs": 452.9,
+          "frame": {
+            "count": 15,
+            "p95Ms": 116.59999999999991,
+            "maxMs": 116.59999999999991
+          }
+        },
+        "undo": {
+          "responseMs": 98.4,
+          "frame": {
+            "count": 4,
+            "p95Ms": 33.30000000000018,
+            "maxMs": 33.30000000000018
+          }
+        },
+        "dragPreview": {
+          "responseMs": 618.9,
+          "frame": {
+            "count": 22,
+            "p95Ms": 66.69999999999982,
+            "maxMs": 66.80000000000018
+          }
+        },
+        "resizePreview": {
+          "responseMs": 234,
+          "frame": {
+            "count": 10,
+            "p95Ms": 33.30000000000018,
+            "maxMs": 33.30000000000018
+          }
+        },
+        "previewOpening": {
+          "responseMs": 199.1,
+          "frame": {
+            "count": 9,
+            "p95Ms": 50,
+            "maxMs": 50
+          }
+        }
+      },
+      "frameMs": {
+        "medianMs": 16.699999999999818,
+        "p95Ms": 16.700000000000273,
+        "maxMs": 16.800000000000182
+      }
+    },
+    {
+      "sample": 3,
+      "fixture": "representative",
+      "dimensions": {
+        "height": 18,
+        "tileSize": 32,
+        "width": 32
+      },
+      "objects": 3,
+      "bytes": 13711,
+      "observations": {
+        "category": {
+          "responseMs": 62.9,
+          "frame": {
+            "count": 2,
+            "p95Ms": 16.634000000000015,
+            "maxMs": 16.634000000000015
+          }
+        },
+        "paint": {
+          "responseMs": 167.2,
+          "frame": {
+            "count": 10,
+            "p95Ms": 16.799999999999727,
+            "maxMs": 16.799999999999727
+          }
+        },
+        "undo": {
+          "responseMs": 48.6,
+          "frame": {
+            "count": 2,
+            "p95Ms": 16.699999999999818,
+            "maxMs": 16.699999999999818
+          }
+        },
+        "dragPreview": {
+          "responseMs": 124,
+          "frame": {
+            "count": 6,
+            "p95Ms": 16.800000000000182,
+            "maxMs": 16.800000000000182
+          }
+        },
+        "resizePreview": {
+          "responseMs": 100.7,
+          "frame": {
+            "count": 5,
+            "p95Ms": 16.700000000000273,
+            "maxMs": 16.700000000000273
+          }
+        },
+        "previewOpening": {
+          "responseMs": 124.4,
+          "frame": {
+            "count": 7,
+            "p95Ms": 16.700000000000273,
+            "maxMs": 16.700000000000273
+          }
+        }
+      },
+      "frameMs": {
+        "medianMs": 16.699999999999818,
+        "p95Ms": 16.799999999999955,
+        "maxMs": 16.799999999999955
+      }
+    },
+    {
+      "sample": 3,
+      "fixture": "maximum",
+      "dimensions": {
+        "width": 128,
+        "height": 64,
+        "tileSize": 32
+      },
+      "objects": 256,
+      "bytes": 222542,
+      "observations": {
+        "category": {
+          "responseMs": 228.3,
+          "frame": {
+            "count": 3,
+            "p95Ms": 166.5999999999999,
+            "maxMs": 166.5999999999999
+          }
+        },
+        "paint": {
+          "responseMs": 449.9,
+          "frame": {
+            "count": 14,
+            "p95Ms": 116.69999999999982,
+            "maxMs": 116.69999999999982
+          }
+        },
+        "undo": {
+          "responseMs": 98.9,
+          "frame": {
+            "count": 4,
+            "p95Ms": 33.30000000000018,
+            "maxMs": 33.30000000000018
+          }
+        },
+        "dragPreview": {
+          "responseMs": 637.2,
+          "frame": {
+            "count": 21,
+            "p95Ms": 66.59999999999945,
+            "maxMs": 83.29999999999927
+          }
+        },
+        "resizePreview": {
+          "responseMs": 249.9,
+          "frame": {
+            "count": 10,
+            "p95Ms": 33.400000000000546,
+            "maxMs": 33.400000000000546
+          }
+        },
+        "previewOpening": {
+          "responseMs": 198.6,
+          "frame": {
+            "count": 10,
+            "p95Ms": 33.400000000000546,
+            "maxMs": 33.400000000000546
+          }
+        }
+      },
+      "frameMs": {
+        "medianMs": 16.699999999999818,
+        "p95Ms": 16.700000000000273,
+        "maxMs": 16.800000000000182
+      }
+    }
+  ]
+}

@@ -83,13 +83,13 @@ jobs:
         run: node apps/web/scripts/issue50-browser-journey.mjs | tee "$ISSUE50_EVIDENCE_DIRECTORY/journey.log"
       - name: Measure baseline and branch twice with the same corrected harness
         run: |
-          # Share installed dependencies only, never compiled source outputs.
-          # Each revision builds its own validator and Dart runtime below.
-          git diff --exit-code "$BASELINE_REF" HEAD -- package-lock.json apps/mobile/pubspec.lock .nvmrc
+          # Keep the toolchain fixed; each revision installs its own locked npm
+          # dependencies and builds its own validator and Dart runtime.
+          git diff --exit-code "$BASELINE_REF" HEAD -- apps/mobile/pubspec.lock .nvmrc
           baseline="$RUNNER_TEMP/issue50-baseline"
           git worktree add --detach "$baseline" "$BASELINE_REF"
           trap 'git worktree remove --force "$baseline"' EXIT
-          ln -s "$GITHUB_WORKSPACE/node_modules" "$baseline/node_modules"
+          (cd "$baseline" && npm ci)
           (cd "$baseline" && npm run build --workspace @journalocracy/contracts)
           (cd "$baseline/apps/mobile" && flutter pub get --enforce-lockfile)
           (cd "$baseline" && npm run build:desktop-playtest --workspace @journalocracy/web)
