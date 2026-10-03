@@ -135,6 +135,7 @@ async function checkBrowser(name, browserType, origin) {
     await page.reload()
     await page.getByLabel('Level title').waitFor()
     assert.equal(new URL(page.url()).pathname, `/projects/${originalId}`)
+    await page.locator('.editor-action-share > summary').click()
     await page.getByRole('button', { name: 'Copy project link' }).click()
     assert.equal(await page.evaluate(() => window.__copiedProjectLink), `${origin}/projects/${originalId}`)
     // Capture after the clipboard action so the evidence includes its confirmation.
@@ -185,7 +186,7 @@ async function checkBrowser(name, browserType, origin) {
     activeUser = null
     const beforeSignedOut = apiRequests.length
     await page.goto(origin + '/projects/' + originalId)
-    await page.getByRole('heading', { name: 'Welcome back.' }).waitFor()
+    await page.getByRole('heading', { name: 'Sign in', exact: true }).waitFor()
     assert.equal(await page.getByLabel('Level title').count(), 0)
     assert.equal(await page.getByText(original.title, { exact: true }).count(), 0)
     assert.ok(!apiRequests.slice(beforeSignedOut).includes('GET /api/v1/drafts/' + originalId), 'Signed-out entry must confirm access before requesting the private draft')
@@ -224,6 +225,7 @@ async function checkBrowser(name, browserType, origin) {
 
     await page.goto(`${origin}/projects/${originalId}`)
     await page.getByLabel('Level title').waitFor()
+    await page.locator('.editor-action-file > summary').click()
     await page.getByRole('button', { name: 'New sheet' }).click()
     await page.getByText('2 to resolve').waitFor()
     const palette = page.getByRole('searchbox', { name: 'Search palette' })

@@ -5,7 +5,7 @@ import { createServer } from 'vite'
 import { installAccountBrowserFixture } from './account-browser-fixture.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
-const widths = [360, 390, 768, 899, 900, 1280, 1440]
+const widths = [360, 390, 768, 899, 900, 1024, 1280, 1440]
 
 async function settleLayout(page) {
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
@@ -28,14 +28,25 @@ async function checkBrowser(name, browserType, origin) {
     for (const width of widths) {
       await page.setViewportSize({ width, height: 900 })
       await page.goto(`${origin}/`)
-      await page.getByRole('heading', { name: 'Welcome back.' }).waitFor()
+      await page.getByRole('heading', { name: 'Sign in', exact: true }).waitFor()
       assert.ok(await page.getByRole('button', { name: 'Create an account' }).isVisible())
       assert.equal(await page.getByRole('button', { name: /sketchbook/i }).count(), 0)
       await assertNoPageOverflow(page, `${name} account at ${width}px`)
 
+      await page.getByRole('button', { name: 'Create an account', exact: true }).click()
+      await page.getByRole('heading', { name: 'Create account', exact: true }).waitFor()
+      await assertNoPageOverflow(page, `${name} registration at ${width}px`)
+      await page.getByRole('button', { name: 'Back to sign in', exact: true }).click()
+      await page.getByRole('button', { name: 'Forgot password?', exact: true }).click()
+      await page.getByRole('heading', { name: 'Recover your password', exact: true }).waitFor()
+      await assertNoPageOverflow(page, `${name} recovery at ${width}px`)
+      await page.goto(`${origin}/reset-password?token=responsive-fixture`)
+      await page.getByRole('heading', { name: 'Set a new password', exact: true }).waitFor()
+      await assertNoPageOverflow(page, `${name} new password at ${width}px`)
+
       await page.goto(`${origin}/community`)
       await page.getByRole('heading', { name: 'No stages here yet.' }).waitFor()
-      assert.ok(await page.getByRole('link', { name: 'Workshop account' }).isVisible())
+      assert.ok(await page.getByRole('link', { name: 'Sign in', exact: true }).isVisible())
       await assertNoPageOverflow(page, `${name} community at ${width}px`)
     }
 
@@ -70,7 +81,7 @@ async function checkBrowser(name, browserType, origin) {
     assert.ok(await page.evaluate(node => document.querySelector('.map-canvas') === node, canvas), `${name}: resizing remounted the canvas`)
     await assertNoPageOverflow(page, `${name} restored workshop at 900px`)
     assert.deepEqual(errors, [], `${name}: uncaught browser errors`)
-    console.log(`${name}: responsive browser checks passed`)
+    console.log(`${name}: sign-in, registration, recovery, community and editor responsive checks passed at ${widths.join('/')}px`)
   } finally {
     await browser.close()
   }

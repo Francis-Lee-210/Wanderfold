@@ -1,6 +1,7 @@
-.legacy-draft-card { max-width: 680px; margin: 24px 0; padding: 20px; background: #fffbef; border: 1px solid #a66e5580; }
-.legacy-draft-card h2 { font: 24px Georgia,serif; margin: 0 0 12px; }
-.legacy-draft-card p { font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
-.legacy-draft-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.legacy-draft-actions button { border: 1px solid #223c4233; }
-.legacy-import-confirmation { border-top: 1px solid #223c4233; margin-top: 16px; padding-top: 8px; }
+.legacy-draft-card { margin: 0 0 16px; padding: 10px 16px; background: var(--paper-surface, #fff9ed); border: 1px solid #a66e5580; border-radius: var(--paper-radius, 4px); }
+.legacy-draft-card h2 { font: 20px Georgia, serif; margin: 0 0 6px; }
+.legacy-draft-card p { font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; max-width: 75ch; margin-bottom: 6px; }
+.legacy-options-toggle { padding-left: 0; text-decoration: underline; text-underline-offset: 3px; }
+.legacy-draft-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.legacy-draft-actions button { border: 1px solid var(--paper-border, #223c4233); }
+.legacy-import-confirmation { border-top: 1px solid var(--paper-border, #223c4233); margin-top: 12px; padding-top: 12px; }

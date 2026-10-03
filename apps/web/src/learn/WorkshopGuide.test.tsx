@@ -13,7 +13,7 @@ afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.use
 function open() {
   const values = new Map<string, string>()
   const draft = new BrowserDraft(new RecoveryStore({ getItem: key => values.get(key) ?? null, setItem: (key, value) => { values.set(key, value) }, removeItem: key => { values.delete(key) } }, 'learn', 'workshop'), async action => action())
-  render(<Workshop draft={draft} />); return draft.model
+  render(<Workshop draft={draft} />); fireEvent.click(screen.getByText(/^Map size/, { selector: 'summary' })); fireEvent.click(screen.getByText('Help', { selector: 'summary' })); return draft.model
 }
 describe('contextual guide retains Workshop state', () => {
   it('retains canvas DOM, map, selection, history, palette search and pending dimensions after navigation and Escape', () => {

@@ -7,8 +7,9 @@ import { DesktopSession } from './session'
 import { renderDesktopPlaytest } from './renderer'
 import { TransportControls } from './TransportControls'
 import { SensorControls } from './SensorControls'
-import { requiredSensorAction } from './sensor-feedback'
+import { requiredSensorAction, sensorResponders } from './sensor-feedback'
 import type { DesktopCommand } from './types'
+import '../ui/dialog-layout.css'
 import './desktop-playtest.css'
 import { GuideSidebar } from '../learn/GuideSidebar'
 import { HelpButton } from '../learn/HelpButton'
@@ -17,7 +18,11 @@ import { pauseForGuide } from '../learn/playtest-help'
 
 type PlaytestProgress = 'loaded' | 'completed'
 
-export default function PlaytestDialog({ document: level, onClose, onProgress }: { document: LevelDocumentV2; onClose: () => void; onProgress?: (status: PlaytestProgress) => void }) {
+function usesSensorControls(level: LevelDocumentV2) {
+  return level.entities.some(entity => entity.kind === 'ferryPlatform' || entity.kind === 'tiltElevator') || level.channels.some(channel => sensorResponders(level, channel.source).length > 0)
+}
+
+export default function PlaytestDialog({ document: level, sourceLabel = 'Current draft', onClose, onProgress }: { document: LevelDocumentV2; sourceLabel?: string; onClose: () => void; onProgress?: (status: PlaytestProgress) => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [session, setSession] = useState<DesktopSession | null>(null)
   const [error, setError] = useState('')
@@ -37,10 +42,14 @@ export default function PlaytestDialog({ document: level, onClose, onProgress }:
     }).catch(failure => { if (!cancelled) setError(failure instanceof Error ? failure.message : 'The player could not start.') })
     return () => { cancelled = true; current?.dispose() }
   }, [level, retry])
-  return createPortal(<dialog ref={dialog} className="desktop-playtest-dialog" aria-labelledby="desktop-playtest-title" onCancel={event => { event.preventDefault(); session?.command({ type: 'pause', paused: true }) }}>
-    <header className="desktop-playtest-header"><div><span className="desktop-playtest-eyebrow">DESKTOP PLAYTEST · CURRENT DRAFT</span><h2 id="desktop-playtest-title">{level.title}</h2></div><button onClick={onClose}>Return to editor ↗</button></header>
+  return createPortal(<dialog ref={dialog} className="desktop-playtest-dialog paper-dialog" aria-labelledby="desktop-playtest-title" onCancel={event => { event.preventDefault(); session?.command({ type: 'pause', paused: true }) }}>
+    <header className="desktop-playtest-header paper-dialog__header"><div><span className="desktop-playtest-eyebrow">Desktop playtest · {sourceLabel}</span><h2 id="desktop-playtest-title">{level.title}</h2></div><button onClick={onClose}>Return to editor</button></header>
+    <div className="paper-dialog__body-shell">
+    <div className="paper-dialog__body desktop-playtest-content">
     {session ? <PlaytestRun level={level} session={session} onProgress={onProgress} /> : <div className="desktop-playtest-loading" role={error ? 'alert' : 'status'}><p>{error || 'Preparing your stage…'}</p>{error && <button onClick={() => { setError(''); setRetry(value => value + 1) }}>Retry loading</button>}</div>}
-    <footer className="desktop-playtest-footer">A / D or ← / → move · Space jumps{level.entities.some(e => e.kind === 'climbWall') && ' · W / S or ↑ / ↓ climb'} · R restarts · Escape pauses · E focuses sensor controls</footer>
+    </div>
+    </div>
+    <footer className="desktop-playtest-footer">A / D or ← / → move · Space jumps{level.entities.some(e => e.kind === 'climbWall') && ' · W / S or ↑ / ↓ climb'} · R restarts · Escape pauses{usesSensorControls(level) && ' · E focuses sensor controls'}</footer>
   </dialog>, document.body)
 }
 
@@ -55,6 +64,7 @@ function PlaytestRun({ level, session, onProgress }: { level: LevelDocumentV2; s
   function openGuide(id: string) { pauseForGuide(session); setHelp(id) }
   const hasTransport = level.entities.some(entity => entity.kind === 'ferryPlatform' || entity.kind === 'tiltElevator')
   const hasStationarySensor = level.entities.some(entity => entity.binding && entity.kind !== 'ferryPlatform' && entity.kind !== 'tiltElevator')
+  const hasSensors = usesSensorControls(level)
   const activeEntity = level.entities.find(entity => entity.id === state.station?.id)
   function send(command: DesktopCommand, focus = false) {
     try { session.command(command); setError(''); if (focus) canvas.current?.focus() }
@@ -132,15 +142,16 @@ function PlaytestRun({ level, session, onProgress }: { level: LevelDocumentV2; s
   const paused = state.paused && !state.station
   return <>
     {help && <GuideSidebar topicId={help} onTopic={setHelp} onClose={() => setHelp(null)} />}
-    <div className="desktop-playtest-body">
+    <div className={`desktop-playtest-body${hasSensors ? '' : ' desktop-playtest-body--movement'}`}>
       <section className="desktop-playtest-stage">
         <div className="desktop-playtest-runbar"><span role="status">{state.phase === 'completed' ? 'Light restored' : state.station ? 'Isolated sensor preview' : paused ? 'Paused' : state.phase === 'respawning' ? 'Returning to your checkpoint…' : 'Playing'} · Attempt {state.attempts} · {state.elapsedSeconds.toFixed(1)} s</span><div><HelpButton topic="playtest" label="Help: desktop playtest" onOpen={openGuide} /><button disabled={!!help || !!state.station || state.phase === 'completed'} onClick={() => send({ type: 'pause', paused: !state.paused }, state.paused)}>{paused ? 'Resume' : 'Pause'}</button><button disabled={!!help} onClick={() => send({ type: 'restart' }, true)}>Restart</button></div></div>
         <div className="desktop-playtest-scene"><canvas ref={canvas} tabIndex={0} aria-label={level.entities.some(e => e.kind === 'climbWall') ? 'Playable level. A or D to move, Space to jump. W or S to climb an alpine wall.' : 'Playable level. A or D to move, Space to jump.'} onPointerDown={() => canvas.current?.focus()} />
-          {(paused || state.phase === 'completed') && <div className="desktop-playtest-overlay"><div><h3>{state.phase === 'completed' ? 'Light restored' : 'Paused'}</h3><p>{state.phase === 'completed' ? `${state.attempts} attempt${state.attempts === 1 ? '' : 's'} · ${state.deaths} deaths · ${state.elapsedSeconds.toFixed(1)} seconds` : 'Continue when you are ready.'}</p><button className="primary-button" disabled={!!help} onClick={() => send(state.phase === 'completed' ? { type: 'restart' } : { type: 'pause', paused: false }, true)}>{state.phase === 'completed' ? 'Play again' : 'Continue'}</button></div></div>}
+          {(paused || state.phase === 'completed') && <div className="desktop-playtest-overlay"><div><h3>{state.phase === 'completed' ? 'Light restored' : 'Paused'}</h3><p>{state.phase === 'completed' ? `${state.attempts} attempt${state.attempts === 1 ? '' : 's'} · ${state.deaths} deaths · ${state.elapsedSeconds.toFixed(1)} seconds` : 'Resume when you are ready.'}</p><button className="primary-button" aria-label={state.phase === 'completed' ? 'Play again' : 'Resume from pause'} disabled={!!help} onClick={() => send(state.phase === 'completed' ? { type: 'restart' } : { type: 'pause', paused: false }, true)}>{state.phase === 'completed' ? 'Play again' : 'Resume'}</button></div></div>}
         </div>
-        <div className="desktop-playtest-caption"><span>{state.alpine?.ropeTaut ? 'Rope holding · Up to regain the wall' : state.alpine?.climbing ? 'Climbing · short sound sets the nearest piton' : state.alpine?.storm ? state.alpine.resisting ? 'Voice steady · walk uphill on the snow slope' : 'On the slope · sustain sound to resist downhill wind' : 'Playing the draft as it was when you opened this player.'}</span><span>{state.checkpoints.length} checkpoint{state.checkpoints.length === 1 ? '' : 's'} reached</span></div>
+        <div className="desktop-playtest-caption"><span>{state.alpine?.ropeTaut ? 'Rope holding · Up to regain the wall' : state.alpine?.climbing ? 'Climbing · short sound sets the nearest piton' : state.alpine?.storm ? state.alpine.resisting ? 'Voice steady · walk uphill on the snow slope' : 'On the slope · sustain sound to resist downhill wind' : 'Playing the map as it was when you opened this player.'}</span><span>{state.checkpoints.length} checkpoint{state.checkpoints.length === 1 ? '' : 's'} reached</span></div>
+        {!hasSensors && <p className="desktop-playtest-movement-note">This stage has no sensor controls. Use the movement keys below to play. Return to the editor to make changes.</p>}
       </section>
-      <aside ref={controls} tabIndex={-1} className="desktop-playtest-controls" aria-label="Sensor controls">
+      {hasSensors && <aside ref={controls} tabIndex={-1} className="desktop-playtest-controls" aria-label="Sensor controls">
         <div className="guide-heading"><h3>{activeEntity ? `Preview · ${COMPONENTS[activeEntity.kind].label}` : 'Sensor controls'}</h3><HelpButton topic={activeEntity ? topicForComponent(activeEntity.kind) : 'activation'} onOpen={openGuide} /></div>
         <p>{activeEntity ? 'The traveller is paused. Only this mechanism and its linked response are previewed.' : 'Equivalent phone input, directly in the running stage.'}</p>
         {!state.station && state.riddenTransport && <TransportControls key={state.riddenTransport.id} transport={state.riddenTransport} disabled={paused || state.phase !== 'playing'} send={send} />}
@@ -154,7 +165,7 @@ function PlaytestRun({ level, session, onProgress }: { level: LevelDocumentV2; s
           {state.nearbyStations.length ? state.nearbyStations.map(id => { const entity = level.entities.find(item => item.id === id)!; return <button className="desktop-playtest-station-entry" key={id} disabled={paused || state.phase !== 'playing'} onClick={() => send({ type: 'station', id })}>Inspect {COMPONENTS[entity.kind].label} ({entity.x}, {entity.y})</button> }) : <p className="desktop-playtest-muted">Stand inside a Marked shore to choose a mechanism.</p>}
         </details>}
         <p className="desktop-playtest-muted">Return to the editor to make changes, then choose Play here again to try the updated draft.</p>
-      </aside>
+      </aside>}
     </div>
     {error && <p className="desktop-playtest-error" role="alert">{error}</p>}
   </>

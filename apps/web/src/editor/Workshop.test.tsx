@@ -17,6 +17,8 @@ function open(seed?: LevelDocumentV2) {
   const store = new RecoveryStore({ getItem: key => storage.get(key) ?? null, setItem: (key, value) => { storage.set(key, value) }, removeItem: key => { storage.delete(key) } }, 'test', 'workshop')
   const draft = new BrowserDraft(store, async action => action(), seed ? { document: seed, baseRevision: null } : undefined)
   render(<Workshop draft={draft} />)
+  fireEvent.click(screen.getByText(/^Map size/, { selector: 'summary' }))
+  fireEvent.click(screen.getByText('File', { selector: 'summary' }))
   return { model: draft.model, draft, store }
 }
 function chooseComponent(label: string) {
@@ -391,7 +393,7 @@ describe('Workshop input and persistence integration', () => {
     const before = model.getSnapshot()
     setMapSize(15, 11)
     fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))
-    expect(screen.getByRole('alert')).toHaveTextContent(/16,384 total cells/)
+    expect(screen.getByText(/Use whole-number dimensions.*16,384 total cells/)).toHaveAttribute('role', 'alert')
     expect(model.getSnapshot()).toBe(before)
     setMapSize(16, 12)
     fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))
@@ -615,7 +617,7 @@ describe('Workshop input and persistence integration', () => {
     expect(model.getSnapshot().document.entities.find(item => item.id === entity.id)).toEqual(entity)
     expect(screen.getByRole('button', { name: 'Select tool' })).toHaveAttribute('aria-pressed', 'true')
     fireEvent.keyDown(canvas, { key: 'c', ctrlKey: true })
-    expect(screen.getByRole('alert')).toHaveTextContent('Copied')
+    expect(screen.getByText(/^Copied /).closest('[role]')).toHaveAttribute('role', 'status')
     fireEvent.keyDown(canvas, { key: 'v', ctrlKey: true })
     expect(screen.getByRole('button', { name: 'Paste' })).toHaveAttribute('aria-pressed', 'true')
     fireEvent.keyDown(canvas, { key: 'z', ctrlKey: true })
@@ -627,10 +629,11 @@ describe('Workshop input and persistence integration', () => {
     act(() => selectTool.focus())
     fireEvent.keyDown(selectTool, { key: 'h' })
     expect(selectTool).toHaveAttribute('aria-pressed', 'true')
+    const toolbarSnapshot = model.getSnapshot()
     fireEvent.keyDown(selectTool, { key: 'z', ctrlKey: true })
-    expect(model.getSnapshot().document.entities.some(item => item.id === entity.id)).toBe(false)
+    expect(model.getSnapshot()).toBe(toolbarSnapshot)
     fireEvent.keyDown(selectTool, { key: 'z', ctrlKey: true, shiftKey: true })
-    expect(model.getSnapshot().document.entities.some(item => item.id === entity.id)).toBe(true)
+    expect(model.getSnapshot()).toBe(toolbarSnapshot)
   })
   it('exports the committed focused title in both the document and filename', () => {
     const { model } = open()
@@ -745,7 +748,7 @@ describe('Workshop input and persistence integration', () => {
   })
   it('draws one continuous command, undoes it and restores the acknowledged local copy', async () => {
     const { model, store } = open()
-    expect(screen.getByRole('link', { name: 'Swaybound workshop' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Wanderfold · Workshop' })).toBeInTheDocument()
     stroke([4, 10], [10, 10])
     expect(model.getSnapshot().revision).toBe(1)
     expect(model.getSnapshot().document.terrain.slice(324, 331)).toEqual(Array(7).fill('solid'))
@@ -795,7 +798,7 @@ describe('Workshop input and persistence integration', () => {
   it('copies a tile region, pastes it at a clicked destination and can undo a fresh sheet', () => {
     const { model } = open()
     stroke([4, 9], [7, 9]); fireEvent.click(screen.getByRole('button', { name: 'Select tool' })); stroke([4, 9], [7, 9])
-    fireEvent.click(screen.getByRole('button', { name: 'Copy' })); expect(screen.getByRole('alert')).toHaveTextContent('Copied 4 × 1')
+    fireEvent.click(screen.getByRole('button', { name: 'Copy' })); expect(screen.getByText(/^Copied 4 × 1/).closest('[role]')).toHaveAttribute('role', 'status')
     fireEvent.click(screen.getByRole('button', { name: 'Paste' })); clickCell(13, 10)
     expect(model.getSnapshot().document.terrain.slice(333, 337)).toEqual(Array(4).fill('solid'))
     const previous = model.getSnapshot().document

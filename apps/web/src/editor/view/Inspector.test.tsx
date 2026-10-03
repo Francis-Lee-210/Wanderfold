@@ -33,6 +33,6 @@ it('keeps every authoring issue reachable with a selection and focuses the refer
   expect(model.getSnapshot().selectedIds).toEqual([goalId])
   expect(screen.getByLabelText('Level map canvas')).toHaveFocus()
 
-  fireEvent.click(screen.getByText('Show 2 more'))
+  fireEvent.click(screen.getByText('Show 7 more'))
   expect(screen.getByText('Additional check 9')).toBeInTheDocument()
 })

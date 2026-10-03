@@ -1,5 +1,6 @@
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { SiteHeader } from '../ui/SiteHeader'
 import { communityRoute } from './navigation'
 import { clearPlaytestAccess } from '../playtests/access-vault'
 import { ACCESS_CHANGED_EVENT, errorMessage, localApi } from '../projects/api'
@@ -19,6 +20,7 @@ export function CommunityApp() {
   const [api] = useState(() => new CommunityApi(localApi))
   const [account, setAccount] = useState<Account | null | undefined>(undefined); const [sessionValid, setSessionValid] = useState(false); const [error, setError] = useState('')
   const signingOut = useRef(false)
+  const [signOutBusy, setSignOutBusy] = useState(false)
   const generation = useRef(0); const previous = useRef<string | null | undefined>(undefined)
   const refresh = useCallback(async () => {
     if (signingOut.current) return
@@ -49,6 +51,7 @@ export function CommunityApp() {
   async function signOut() {
     if (signingOut.current) return
     signingOut.current = true
+    setSignOutBusy(true)
     const ticket = ++generation.current
     setSessionValid(false); setError('')
     try {
@@ -62,19 +65,19 @@ export function CommunityApp() {
       await navigate('/community')
     }
     catch (failure) { if (ticket === generation.current) setError(errorMessage(failure)) }
-    finally { signingOut.current = false }
+    finally { signingOut.current = false; if (ticket === generation.current) setSignOutBusy(false) }
   }
   let page
-  if (privateRoute && (account === undefined || !account)) page = <section className="community-empty"><h1>Open your author’s desk.</h1><p>Sign in to your verified workshop account, then return here.</p><Link to="/">Sign in at the workshop ↗</Link></section>
-  else if (moderatorRoute && account?.role !== 'admin') page = <section className="community-empty"><h1>Independent review</h1><p>This area is for configured moderators. Follow your own submissions from the author’s desk.</p><Link to="/community/authoring">Your publications ↗</Link></section>
+  if (privateRoute && (account === undefined || !account)) page = <section className="community-empty"><h1 data-page-focus tabIndex={-1}>Open your author’s desk.</h1><p>Sign in to your workshop account, then return here.</p><Link to="/">Sign in at the workshop ↗</Link></section>
+  else if (moderatorRoute && account?.role !== 'admin') page = <section className="community-empty"><h1 data-page-focus tabIndex={-1}>Independent review</h1><p>This area is for configured moderators. Follow your own submissions from the author’s desk.</p><Link to="/community/authoring">Your publications ↗</Link></section>
   else if (route.kind === 'browse' || route.kind === 'author') page = <BrowsePage api={api} authorId={route.kind === 'author' ? route.id : undefined} />
   else if (route.kind === 'stage') page = <StagePage api={api} accountApi={accountApi} id={route.id} number={route.number} account={account} sessionValid={sessionValid} />
   else if (route.kind === 'authoring' && accountApi) page = <AuthorPage key={account!.id} api={accountApi} />
-  else if (route.kind === 'manage' && accountApi) page = <><section className="community-intro"><p className="eyebrow">AUTHOR PUBLICATION</p><h1>Follow every version.</h1><p><Link to="/community/authoring">← Author’s desk</Link></p></section><PublicationHistory key={account!.id} api={accountApi} publicationId={route.id} /></>
+  else if (route.kind === 'manage' && accountApi) page = <><section className="community-intro"><h1 data-page-focus tabIndex={-1}>Publication versions</h1><p><Link to="/community/authoring">← Author’s desk</Link></p></section><PublicationHistory key={account!.id} api={accountApi} publicationId={route.id} /></>
   else if (route.kind === 'moderation' && accountApi) page = <ModerationPage key={account!.id} api={accountApi} />
   else if (route.kind === 'blocked' && accountApi) page = <BlockedPublications key={account!.id} api={accountApi} />
   else if (route.kind === 'review' && accountApi) page = <ReviewPage key={account!.id} api={accountApi} id={route.id} />
   else if (route.kind === 'reports' && accountApi) page = <MyReportsPage key={account!.id} api={accountApi} />
-  else page = <section className="community-empty"><h1>That stage link is incomplete.</h1><Link to="/community">Return to published stages ↗</Link></section>
-  return <div className="community-page"><header className="community-header"><Link to="/" className="account-wordmark">Swaybound<span>THE PAPER WORKSHOP</span></Link><nav aria-label="Community navigation"><Link to="/community" aria-current={route.kind === 'browse' ? 'page' : undefined}>Published stages</Link>{account && sessionValid ? <><Link to="/community/authoring">Author’s desk</Link><Link to="/community/reports">Your reports</Link>{account.role === 'admin' && <Link to="/community/moderation">Review table</Link>}<span className="community-role" role="status">{account.role === 'admin' ? 'Administrator · author and independent review' : 'Author · your work and reports'}</span><button onClick={() => { void signOut() }}>Sign out</button></> : <Link to="/">Workshop account</Link>}</nav></header>{error && <p className="account-error" role="alert">{error}<button onClick={() => { void refresh() }}>Check connection / session</button></p>}<main className="community-main">{privateRoute ? <>{!sessionValid && <p role="status">Checking account access…</p>}<fieldset disabled={!sessionValid} hidden={!sessionValid} className="community-private-surface">{page}</fieldset></> : page}</main><footer className="community-page-footer">Local community · Each approved version retains its original map.<Link to="/">Open My stages ↗</Link></footer></div>
+  else page = <section className="community-empty"><h1 data-page-focus tabIndex={-1}>That stage link is incomplete.</h1><Link to="/community">Return to published stages ↗</Link></section>
+  return <div className="community-page"><SiteHeader active="community" account={sessionValid ? account : null} secondaryActive={['authoring', 'manage'].includes(route.kind) ? 'authoring' : route.kind === 'reports' ? 'reports' : moderatorRoute ? 'moderation' : undefined} signingOut={signOutBusy} onSignOut={() => { void signOut() }} />{signOutBusy && <p role="status">Signing out…</p>}{error && <p className="account-error" role="alert">{error}<button onClick={() => { void refresh() }}>Check connection / session</button></p>}<main className="community-main">{privateRoute ? <>{!sessionValid && <p role="status">Checking account access…</p>}<fieldset disabled={!sessionValid} hidden={!sessionValid} className="community-private-surface">{page}</fieldset></> : page}</main><footer className="community-page-footer">Local community · Each approved version retains its original map.<Link to="/">Open My stages ↗</Link></footer></div>
 }

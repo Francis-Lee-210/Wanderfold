@@ -59,6 +59,7 @@ export function HelpButton({ topic, onOpen, label }: { topic: string; onOpen: (t
     // Safari does not focus buttons on pointer clicks. Record a reliable
     // opener before the sidebar moves focus, so closing returns here.
     event.currentTarget.focus({ preventScroll: true })
+    setHovered(false)
     onOpen(guide.id)
   }}>?</button>{createPortal(<span ref={hint} id={hintId} role="tooltip" className={`guide-short-hint${visible ? ' is-visible' : ''}`}>{guide.hint}</span>, host)}</span>
 }

@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { canonicalHash } from '@journalocracy/contracts'
 import type { LevelDocumentV2 } from '@journalocracy/contracts'
@@ -20,7 +20,7 @@ let fixed: SavedVersion; const stops: (() => void)[] = []
 const date = '2026-10-01T00:00:00Z'
 function deferred<T>() { let resolve!: (value: T) => void; let reject!: (error: Error) => void; const promise = new Promise<T>((yes, no) => { resolve = yes; reject = no }); return { promise, resolve, reject } }
 async function record(title = 'Current draft', revision = 2): Promise<ServerDraft> { const document = blankSheet(title); return { id, title, document, revision, schemaVersion: 2, contentHash: await canonicalHash(document), archivedAt: null, createdAt: date, updatedAt: date } }
-async function setup(dirty = false) {
+async function setup(dirty = false, waitForHistory = true) {
   const server = await record()
   const store = new RecoveryStore(localStorage, 'alice', id)
   const draft = new BrowserDraft(store, async work => work(), { document: server.document as LevelDocumentV2, baseRevision: 2 })
@@ -35,10 +35,13 @@ async function setup(dirty = false) {
     return <SavedVersionsPanel remote={remote} sync={sync} sessionValid={sessionValid} onClose={() => {}} returnFocus={() => null} onRestored={onRestored} />
   }
   const view = render(<Harness />)
-  await screen.findByText('First idea')
-  fireEvent.click(screen.getByRole('button', { name: /First idea/ }))
+  if (waitForHistory) {
+    await screen.findByRole('button', { name: /First idea/ })
+    fireEvent.click(screen.getByRole('button', { name: /First idea/ }))
+  }
   return { remote, draft, store, save, onRestored, view, Harness }
 }
+function openVersionForm() { fireEvent.click(screen.getByRole('button', { name: 'Save a named version' })) }
 beforeEach(async () => {
   fixed = { id: versionId, draftId: id, name: 'First idea', notes: '', draftTitle: 'Fixed first draft', document: blankSheet('Fixed first draft'), schemaVersion: 2, sourceRevision: 1, contentHash: await canonicalHash(blankSheet('Fixed first draft')), createdAt: date }
   vi.spyOn(SavedVersionsApi.prototype, 'list').mockResolvedValue({ versions: [fixed], nextCursor: null })
@@ -47,9 +50,53 @@ beforeEach(async () => {
 afterEach(() => { cleanup(); for (const stop of stops.splice(0)) stop(); vi.restoreAllMocks(); localStorage.clear(); sessionStorage.clear(); played = null })
 
 describe('Saved Versions restore safety', () => {
+  it('labels loading and empty history and keeps the new-version action available', async () => {
+    const page = deferred<{ versions: SavedVersion[]; nextCursor: null }>()
+    vi.mocked(SavedVersionsApi.prototype.list).mockReturnValue(page.promise)
+    await setup(false, false)
+    expect(screen.getByRole('status')).toHaveTextContent('Loading Saved Versions…')
+    expect(screen.getByRole('button', { name: 'Close Saved Versions' })).toBeDisabled()
+    await act(async () => { page.resolve({ versions: [], nextCursor: null }) })
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+    expect(screen.getByText(/No Saved Versions yet/)).toBeInTheDocument()
+    expect(screen.getByText(/Your named versions will appear here/)).toBeInTheDocument()
+    openVersionForm()
+    expect(screen.getByLabelText('Version name')).toBeEnabled()
+  })
+  it('makes a failed history load explicit and refreshes without losing form input', async () => {
+    vi.mocked(SavedVersionsApi.prototype.list).mockRejectedValueOnce(new Error('History is unavailable.'))
+    await setup(false, false)
+    await screen.findByRole('alert')
+    expect(screen.getByRole('alert')).toHaveTextContent('History is unavailable.')
+    expect(screen.queryByText('Loading Saved Versions…')).not.toBeInTheDocument()
+    openVersionForm()
+    fireEvent.click(screen.getByRole('button', { name: 'Refresh history' }))
+    await screen.findByRole('button', { name: /First idea/ })
+    fireEvent.change(screen.getByLabelText('Version name'), { target: { value: 'After reconnecting' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Refresh history' }))
+    await waitFor(() => expect(screen.getByLabelText('Version name')).toBeEnabled())
+    expect(screen.getByLabelText('Version name')).toHaveValue('After reconnecting')
+  })
+  it('starts with history and a fixed preview, then preserves unfinished form input when collapsed', async () => {
+    await setup()
+    expect(screen.getByText('Fixed preview: Fixed first draft')).toBeInTheDocument()
+    expect(screen.queryByLabelText('Version name')).not.toBeInTheDocument()
+    const identity = within(screen.getByRole('region', { name: 'Saved Version preview' })).getByText('Version identity').closest('details')!
+    expect(identity.open).toBe(false)
+    expect(identity).toHaveTextContent(versionId)
+    openVersionForm()
+    fireEvent.change(screen.getByLabelText('Version name'), { target: { value: '  ' } })
+    fireEvent.change(screen.getByLabelText('Notes (optional)'), { target: { value: 'Keep these notes' } })
+    expect(screen.getByRole('button', { name: 'Save version' })).toBeDisabled()
+    fireEvent.click(screen.getByRole('button', { name: 'Hide version form' }))
+    openVersionForm()
+    expect(screen.getByLabelText('Version name')).toHaveValue('  ')
+    expect(screen.getByLabelText('Notes (optional)')).toHaveValue('Keep these notes')
+  })
   it('keeps the version form and selected fixed map when contextual help closes first', async () => {
     const { draft } = await setup()
     const before = draft.model.getSnapshot()
+    openVersionForm()
     fireEvent.change(screen.getByLabelText('Version name'), { target: { value: 'Still composing' } })
     const trigger = screen.getByRole('button', { name: 'Help: Saved Versions' })
     fireEvent.click(trigger)
@@ -65,6 +112,7 @@ describe('Saved Versions restore safety', () => {
   it('captures the clean saved revision once when Save version is clicked twice', async () => {
     const capturing = vi.spyOn(SavedVersionsApi.prototype, 'capture').mockResolvedValue({ ...fixed, name: 'Named second version', sourceRevision: 2 })
     await setup()
+    openVersionForm()
     fireEvent.change(screen.getByLabelText('Version name'), { target: { value: 'Named second version' } })
     fireEvent.change(screen.getByLabelText('Notes (optional)'), { target: { value: 'Optional author notes' } })
     const button = screen.getByRole('button', { name: 'Save version' })
@@ -72,6 +120,22 @@ describe('Saved Versions restore safety', () => {
     await screen.findByText('Saved “Named second version” from revision 2. Later edits cannot change it.')
     expect(capturing).toHaveBeenCalledOnce()
     expect(capturing).toHaveBeenCalledWith(id, expect.objectContaining({ expectedRevision: 2, name: 'Named second version', notes: 'Optional author notes' }))
+  })
+  it('keeps the name and notes and retries the original uncertain capture', async () => {
+    const capturing = vi.spyOn(SavedVersionsApi.prototype, 'capture').mockRejectedValueOnce(new RequestError(0, 'CONNECTION_FAILED', 'Connection lost')).mockResolvedValue({ ...fixed, name: 'A fixed idea', notes: 'Keep these notes', sourceRevision: 2 })
+    await setup()
+    openVersionForm()
+    fireEvent.change(screen.getByLabelText('Version name'), { target: { value: 'A fixed idea' } })
+    fireEvent.change(screen.getByLabelText('Notes (optional)'), { target: { value: 'Keep these notes' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Save version' }))
+    await screen.findByRole('alert')
+    expect(screen.getByLabelText('Version name')).toHaveValue('A fixed idea')
+    expect(screen.getByLabelText('Notes (optional)')).toHaveValue('Keep these notes')
+    expect(screen.getByLabelText('Version name')).toBeDisabled()
+    fireEvent.click(screen.getByRole('button', { name: 'Retry Save version' }))
+    await screen.findByText('Saved “A fixed idea” from revision 2. Later edits cannot change it.')
+    expect(capturing.mock.calls[0][1]).toEqual(capturing.mock.calls[1][1])
+    expect(screen.queryByLabelText('Version name')).not.toBeInTheDocument()
   })
   it('previews and plays the fixed copy while cancelling dirty restore changes nothing', async () => {
     const restoring = vi.spyOn(SavedVersionsApi.prototype, 'restore')
@@ -85,6 +149,7 @@ describe('Saved Versions restore safety', () => {
     expect(restoring).not.toHaveBeenCalled(); expect(onRestored).not.toHaveBeenCalled()
     expect(draft.model.getSnapshot().document.title).toBe('Unsaved edits')
     expect(store.load().record?.document.title).toBe('Unsaved edits')
+    openVersionForm()
     expect(screen.getByRole('button', { name: 'Save version' })).toBeDisabled()
   })
   it('keeps local recovery until both the restore acknowledgement and current draft read succeed', async () => {

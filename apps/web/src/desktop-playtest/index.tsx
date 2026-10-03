@@ -12,8 +12,9 @@ export interface DesktopPlaytestProgress {
 }
 
 /** Only integration point: read a fresh document after committing focused inputs. */
-export function DesktopPlaytest({ readDocument, readRevision, buttonRef, onProgress }: {
+export function DesktopPlaytest({ readDocument, readRevision, buttonRef, onProgress, sourceLabel = 'Current draft' }: {
   readDocument: () => LevelDocumentV2
+  sourceLabel?: string
   readRevision?: () => number
   buttonRef?: Ref<HTMLButtonElement>
   onProgress?: (event: DesktopPlaytestProgress) => void
@@ -32,6 +33,6 @@ export function DesktopPlaytest({ readDocument, readRevision, buttonRef, onProgr
   return <>
     <button ref={buttonRef} className="primary-button" onClick={open}>Play here</button>
     {error && <span role="alert" className="desktop-playtest-launch-error">{error}<button aria-label="Dismiss playtest error" onClick={() => setError('')}>×</button></span>}
-    {document && <PlaytestDialog document={document.runtime} onClose={() => setDocument(null)} onProgress={status => onProgress?.({ document: document.source, revision: document.revision, status })} />}
+    {document && <PlaytestDialog document={document.runtime} sourceLabel={sourceLabel} onClose={() => setDocument(null)} onProgress={status => onProgress?.({ document: document.source, revision: document.revision, status })} />}
   </>
 }

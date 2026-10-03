@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useId, useState } from 'react'
 import { CHANNELS, COMPONENTS, V2_LIMITS, maxV2Dimension } from '@journalocracy/contracts'
 import type { ChannelSource, LevelDocumentV2, LevelEntity, ParameterDefinition } from '@journalocracy/contracts'
 import type { EditorModel, EditorSnapshot } from '../core/editor-model'
@@ -17,17 +17,26 @@ interface ResizeControls {
   onFit: () => void; onAddSpace: (side: 'left' | 'right' | 'top' | 'bottom') => void; onBoundary: () => void
   onPreview: () => void; onCancel: () => void; onApply: () => void; onFocus: (id: string) => void
 }
+function DraftNumberField({ label, value, min, max, onChange, rangeMessage }: { label: string; value: string; min: number; max: number; onChange: (value: string) => void; rangeMessage?: string }) {
+  const id = useId()
+  const number = value.trim() ? Number(value) : NaN
+  const invalid = !Number.isSafeInteger(number) || number < min || number > max
+  return <label className="field" htmlFor={id}><span>{label}</span><input id={id} aria-label={label} type="number" required min={min} max={max} step={1} value={value} aria-invalid={invalid || undefined} aria-describedby={invalid ? `${id}-error` : undefined} onChange={event => onChange(event.currentTarget.value)} />
+    {invalid && <small id={`${id}-error`} className="field-error" role="alert">{rangeMessage ?? `Enter a whole number from ${min} to ${max}.`}</small>}
+  </label>
+}
 function ResizePanel({ document, resize, onHelp }: { document: LevelDocumentV2; resize: ResizeControls; onHelp: (id: string) => void }) {
+  const [expanded, setExpanded] = useState(false)
   const preview = resize.preview
   const stale = !!preview && preview.sourceRevision !== resize.revision
-  return <section className="inspector-section resize-panel"><div className="guide-heading"><h3>Map size</h3><HelpButton topic="map-size" onOpen={onHelp} /></div>
-    <div className="field-pair"><label className="field"><span>Boundary left</span><input type="number" required step={1} value={resize.originX} onChange={event => resize.onOriginX(event.target.value)} /></label><label className="field"><span>Boundary top</span><input type="number" required step={1} value={resize.originY} onChange={event => resize.onOriginY(event.target.value)} /></label></div>
-    <div className="field-pair"><label className="field"><span>Map columns</span><input type="number" required min={V2_LIMITS.minWidth} max={maxV2Dimension(Number(resize.height), 'width')} step={1} value={resize.width} onChange={event => resize.onWidth(event.target.value)} /></label><label className="field"><span>Map rows</span><input type="number" required min={V2_LIMITS.minHeight} max={maxV2Dimension(Number(resize.width), 'height')} step={1} value={resize.height} onChange={event => resize.onHeight(event.target.value)} /></label></div>
+  return <details className="inspector-section resize-panel" open={expanded || resize.boundaryEditing}><summary onClick={event => { event.preventDefault(); if (!resize.boundaryEditing) setExpanded(previous => !previous) }}>Map size <span>{document.dimensions.width} × {document.dimensions.height}</span></summary><div className="guide-heading"><h3>Map boundaries</h3><HelpButton topic="map-size" onOpen={onHelp} /></div>
+    <div className="field-pair"><DraftNumberField label="Boundary left" value={resize.originX} min={Number.MIN_SAFE_INTEGER} max={Number.MAX_SAFE_INTEGER - (Number(resize.width) || 0)} onChange={resize.onOriginX} rangeMessage="Enter a safe whole-number grid coordinate." /><DraftNumberField label="Boundary top" value={resize.originY} min={Number.MIN_SAFE_INTEGER} max={Number.MAX_SAFE_INTEGER - (Number(resize.height) || 0)} onChange={resize.onOriginY} rangeMessage="Enter a safe whole-number grid coordinate." /></div>
+    <div className="field-pair"><DraftNumberField label="Map columns" value={resize.width} min={V2_LIMITS.minWidth} max={maxV2Dimension(Number(resize.height), 'width')} onChange={resize.onWidth} /><DraftNumberField label="Map rows" value={resize.height} min={V2_LIMITS.minHeight} max={maxV2Dimension(Number(resize.width), 'height')} onChange={resize.onHeight} /></div>
     <p className="micro-copy">Current map: {document.dimensions.width} × {document.dimensions.height}. 32 logical pixels per tile. Left and top use the current map grid; negative values add space before the map. Applying moves the chosen top-left to (0, 0). Up to 16,384 total cells.</p>
     <button aria-pressed={resize.boundaryEditing} onClick={resize.onBoundary}>Edit map boundary</button>
     <p className="micro-copy">Drag an edge or corner handle, or focus it and use arrow keys. Changes stay in preview until Apply. Pan and zoom to inspect the proposed boundary.</p>
-    <div className="field-pair"><label className="field"><span>Fit margin</span><input type="number" min={0} step={1} value={resize.margin} onChange={event => resize.onMargin(event.target.value)} /></label><button onClick={resize.onFit}>Fit to content</button></div>
-    <label className="field"><span>Add space cells</span><input type="number" min={1} step={1} value={resize.space} onChange={event => resize.onSpace(event.target.value)} /></label>
+    <div className="field-pair"><DraftNumberField label="Fit margin" value={resize.margin} min={0} max={V2_LIMITS.cells} onChange={resize.onMargin} /><button onClick={resize.onFit}>Fit to content</button></div>
+    <DraftNumberField label="Add space cells" value={resize.space} min={1} max={V2_LIMITS.cells} onChange={resize.onSpace} />
     <div className="resize-actions" aria-label="Add map space">{(['left', 'right', 'top', 'bottom'] as const).map(side => <button key={side} onClick={() => resize.onAddSpace(side)}>Add {side}</button>)}</div>
     <div className="resize-actions"><button onClick={resize.onPreview}>Preview size</button><button onClick={resize.onCancel}>Cancel resize</button><button className="primary-button" disabled={!preview || (preview.blockers.length > 0 && !stale)} onClick={resize.onApply}>Apply resize</button></div>
     {resize.error && <p className="resize-error" role="alert">{resize.error}</p>}
@@ -39,7 +48,7 @@ function ResizePanel({ document, resize, onHelp }: { document: LevelDocumentV2; 
       <ul className="resize-counts"><li>Terrain cells removed: {preview.cropped.terrain}</li><li>Rear decoration cells removed: {preview.cropped.back}</li><li>Front decoration cells removed: {preview.cropped.front}</li></ul>
       {preview.blockers.length ? <><p>Resize blocked by {preview.blockerCount} structural footprint{preview.blockerCount === 1 ? '' : 's'}:</p><ul className="resize-blockers">{preview.blockers.map((blocker, index) => <li key={`${blocker.entityId}-${index}`}><span>{blocker.label} at ({blocker.location.x}, {blocker.location.y}): {blocker.reason}.</span><button onClick={() => resize.onFocus(blocker.entityId)}>Select {blocker.label}</button></li>)}</ul>{preview.blockerCount > preview.blockers.length && <p className="micro-copy">Showing the first {preview.blockers.length} blockers. All {preview.blockerCount} must fit before Apply.</p>}</> : <p className="micro-copy">No structural blockers. {Object.values(preview.cropped).some(count => count > 0) ? 'Apply requires confirmation for painted cells.' : 'Apply needs no content-loss confirmation.'}</p>}
     </div>}
-  </section>
+  </details>
 }
 
 function issueEntityIds(issue: ValidationIssue, document: LevelDocumentV2): string[] {
@@ -61,8 +70,8 @@ function issueEntityIds(issue: ValidationIssue, document: LevelDocumentV2): stri
 }
 
 function AuthoringChecks({ issues, document, model, onFocusTitle }: { issues: readonly ValidationIssue[]; document: LevelDocumentV2; model: EditorModel; onFocusTitle: () => void }) {
-  const visible = issues.slice(0, 8)
-  const remaining = issues.slice(8)
+  const visible = issues.slice(0, 3)
+  const remaining = issues.slice(3)
   function renderIssue(issue: ValidationIssue, index: number) {
     const ids = issueEntityIds(issue, document)
     const target = ids.map(id => document.entities.find(item => item.id === id)).filter((item): item is LevelEntity => !!item)
@@ -79,21 +88,27 @@ function AuthoringChecks({ issues, document, model, onFocusTitle }: { issues: re
     <h3>Authoring checks <span>{issues.length ? `${issues.length} to resolve` : 'Ready'}</span></h3>
     {issues.length ? <>
       <ul className="issue-list">{visible.map(renderIssue)}</ul>
-      {!!remaining.length && <details className="remaining-issues"><summary>Show {remaining.length} more</summary><ul className="issue-list">{remaining.map((issue, index) => renderIssue(issue, index + 8))}</ul></details>}
+      {!!remaining.length && <details className="remaining-issues"><summary>Show {remaining.length} more</summary><ul className="issue-list">{remaining.map((issue, index) => renderIssue(issue, index + 3))}</ul></details>}
     </> : <p className="micro-copy">Start, exit and layout checks pass.</p>}
     <p className="micro-copy">Play through this stage to check each jump and mechanism.</p>
   </section>
 }
 export function NumberField({ label, value, min, max, unit, commit }: { label: string; value: number; min: number; max: number; unit?: string; commit: (value: number) => void }) {
   const id = useId()
+  const [pending, setPending] = useState({ source: value, text: String(value) })
+  const text = pending.source === value ? pending.text : String(value)
+  const number = text.trim() ? Number(text) : NaN
+  const invalid = !Number.isInteger(number) || number < min || number > max
   function finish(input: HTMLInputElement) {
-    const number = input.valueAsNumber
-    if (Number.isInteger(number) && number >= min && number <= max) commit(number)
-    else input.reportValidity()
-    input.value = String(value)
+    const next = input.value.trim() ? Number(input.value) : NaN
+    if (Number.isInteger(next) && next >= min && next <= max && next !== value) commit(next)
   }
   return <label className="field" htmlFor={id}><span>{label}{unit && <small> {unit}</small>}</span>
-    <input key={value} id={id} type="number" required min={min} max={max} step={1} defaultValue={value} onBlur={event => finish(event.currentTarget)} onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur(); if (event.key === 'Escape') { event.currentTarget.value = String(value); event.currentTarget.blur() } }} />
+    <input id={id} aria-label={label} type="number" required min={min} max={max} step={1} value={text} aria-invalid={invalid || undefined} aria-describedby={invalid ? `${id}-error` : undefined} onChange={event => setPending({ source: value, text: event.currentTarget.value })} onBlur={event => finish(event.currentTarget)} onKeyDown={event => {
+      if (event.key === 'Enter') event.currentTarget.blur()
+      if (event.key === 'Escape') { setPending({ source: value, text: String(value) }); event.currentTarget.value = String(value); event.currentTarget.blur() }
+    }} />
+    {invalid && <small id={`${id}-error`} className="field-error" role="alert">Enter a whole number from {min} to {max}{unit ? ` ${unit}` : ''}.</small>}
   </label>
 }
 function ParameterField({ definition, value, commit }: { definition: ParameterDefinition; value: number | boolean | string; commit: (value: number | boolean | string) => void }) {
@@ -117,14 +132,14 @@ function Connections({ item, document, model, run }: { item: LevelEntity; docume
     <p className="micro-copy">Choose a source on the receiving component. Incompatible signals and loops are rejected.</p>
   </section>
 }
-export function Inspector({ snapshot, model, run, placingShore, onPlaceShore, resize, onHelp, onFocusTitle }: { snapshot: EditorSnapshot; model: EditorModel; run: Run; placingShore: boolean; onPlaceShore: () => void; resize: ResizeControls; onHelp: (id: string) => void; onFocusTitle: () => void }) {
+export function Inspector({ snapshot, model, run, placingShore, onPlaceShore, resize, onHelp, onFocusTitle, inert = false }: { snapshot: EditorSnapshot; model: EditorModel; run: Run; placingShore: boolean; onPlaceShore: () => void; resize: ResizeControls; onHelp: (id: string) => void; onFocusTitle: () => void; inert?: boolean }) {
   const document = snapshot.document
   const item = snapshot.selectedIds.length === 1 ? document.entities.find(item => item.id === snapshot.selectedIds[0]) : undefined
   const definition = item ? COMPONENTS[item.kind] : undefined
-  return <aside className="inspector" aria-label="Map inspector">
-    <div className="panel-heading"><span>03 / DETAILS</span><span>{snapshot.selectedIds.length ? `${snapshot.selectedIds.length} selected` : 'Map'}</span></div>
+  return <aside id="editor-details" className="inspector" aria-label="Map inspector" inert={inert}>
+    <div className="panel-heading"><span>Details</span><span>{snapshot.selectedIds.length ? `${snapshot.selectedIds.length} selected` : 'Map'}</span></div>
     <AuthoringChecks issues={snapshot.playableIssues} document={document} model={model} onFocusTitle={onFocusTitle} />
-    {item && definition ? <>
+    {item && definition ? <div className="selected-properties" key={item.id}>
       <div className="inspector-title"><span className={`large-symbol category-${definition.category}`}>{SYMBOLS[item.kind]}</span><div><div className="guide-heading"><h2>{definition.label}</h2><HelpButton topic={topicForComponent(item.kind)} onOpen={onHelp} /></div><p>{definition.category} · {item.width} × {item.height}</p></div></div>
       <section className="inspector-section"><h3>Placement</h3><div className="field-pair">
         <NumberField label="Column" value={item.x} min={0} max={document.dimensions.width - item.width} commit={x => run(() => model.move([item.id], x - item.x, 0))} />
@@ -160,11 +175,11 @@ export function Inspector({ snapshot, model, run, placingShore, onPlaceShore, re
       </section>}
       <Connections item={item} document={document} model={model} run={run} />
       <button className="delete-button" onClick={() => run(() => model.remove([item.id]))}>Delete component</button>
-    </> : <>
+    </div> : <>
       <div className="inspector-title"><span className="large-symbol">▤</span><div><h2>{snapshot.selectedIds.length ? 'Group selection' : 'Your paper stage'}</h2><p>{document.entities.length} components · {document.links.length} links</p></div></div>
       {snapshot.selectedIds.length > 1 && <section className="inspector-section"><p>Drag any selected component to move the group. Shift-click changes the selection.</p><button className="delete-button" onClick={() => run(() => model.remove(snapshot.selectedIds))}>Delete selected components</button></section>}
     </>}
-    <details className="map-settings"><summary>Map size and boundary</summary><ResizePanel document={document} resize={resize} onHelp={onHelp} /></details>
+    <ResizePanel document={document} resize={resize} onHelp={onHelp} />
     <details className="inspector-section entity-list"><summary>Scene contents ({document.entities.length})</summary>{document.entities.length ? document.entities.map(entity => <button key={entity.id} aria-pressed={snapshot.selectedIds.includes(entity.id)} onClick={() => model.select([entity.id])}><span>{SYMBOLS[entity.kind]} {COMPONENTS[entity.kind].label}</span><small>{entity.x},{entity.y}</small></button>) : <p className="micro-copy">Choose a component from the palette, then click the map.</p>}</details>
   </aside>
 }

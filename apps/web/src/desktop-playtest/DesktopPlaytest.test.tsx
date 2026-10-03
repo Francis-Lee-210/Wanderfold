@@ -82,6 +82,21 @@ afterEach(() => {
 })
 
 describe('desktop playtest workshop integration', () => {
+  it('lets movement-only stages use the full scene without an empty sensor column', async () => {
+    const engine = runtime()
+    vi.mocked(loadDesktopRuntime).mockResolvedValue(() => engine)
+    render(<DesktopPlaytest readDocument={starterSheet} sourceLabel="Saved Version" />)
+    await launch()
+    expect(screen.getByText('Desktop playtest · Saved Version')).toBeInTheDocument()
+    expect(screen.queryByRole('complementary', { name: 'Sensor controls' })).not.toBeInTheDocument()
+    expect(screen.getByText(/This stage has no sensor controls/)).toBeInTheDocument()
+    expect(screen.queryByText(/E focuses sensor controls/)).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Pause' }))
+    expect(screen.getByRole('status')).toHaveTextContent('Paused')
+    fireEvent.click(screen.getByRole('button', { name: 'Resume from pause' }))
+    expect(engine.invoke).toHaveBeenLastCalledWith({ type: 'pause', paused: false })
+    expect(screen.getByLabelText('Playable level. A or D to move, Space to jump.')).toHaveFocus()
+  })
   it('offers one live author panel and keeps optional paused previews separate from the E shortcut', async () => {
     const { model } = openWorkshop()
     let id = ''
@@ -147,6 +162,7 @@ describe('desktop playtest workshop integration', () => {
   })
   it('rejects an incomplete sheet before loading a runtime and leaves the draft intact', async () => {
     const { model } = openWorkshop()
+    fireEvent.click(screen.getByText('File', { selector: 'summary' }))
     fireEvent.click(screen.getByRole('button', { name: 'New sheet' }))
     const before = model.getSnapshot()
     await launch()
@@ -238,7 +254,7 @@ describe('desktop playtest workshop integration', () => {
     fireEvent.keyDown(canvas, { key: ' ', code: 'Space' })
     fireEvent(window, new Event('blur'))
     expect(within(screen.getByRole('dialog')).getByRole('status')).toHaveTextContent('Paused')
-    fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Resume from pause' }))
     frame(61_000)
     expect(engine.invoke.mock.calls.filter(([command]) => command.type === 'advance')).toHaveLength(0)
     frame(61_010)
@@ -361,14 +377,14 @@ describe('desktop runtime loading lifetime', () => {
     await act(async () => { finish(() => engine) })
     const dialog = screen.getByRole('dialog')
     expect(within(dialog).getByRole('status')).toHaveTextContent('Paused')
-    expect(within(dialog).getByRole('button', { name: 'Continue' })).toBeInTheDocument()
+    expect(within(dialog).getByRole('button', { name: 'Resume from pause' })).toBeInTheDocument()
     frame(1000)
     expect(engine.invoke.mock.calls.filter(([command]) => command.type === 'advance')).toHaveLength(0)
     vi.spyOn(document, 'hidden', 'get').mockReturnValue(false)
     vi.mocked(document.hasFocus).mockReturnValue(true)
     // Browsers may suspend RAF in the background. Resuming before its next
     // callback must not spend that suspended minute as simulation time.
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Continue' }))
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Resume from pause' }))
     frame(61_000)
     expect(engine.invoke.mock.calls.filter(([command]) => command.type === 'advance')).toHaveLength(0)
     frame(61_010)

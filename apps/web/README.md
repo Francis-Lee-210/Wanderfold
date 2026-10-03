@@ -1,4 +1,33 @@
-# Swaybound Paper Workshop
+# Wanderfold · Workshop
+
+## Web identity
+
+Wanderfold is the current public name. Workshop is the Web authoring subtitle.
+The folded, open-book mark and the account introduction connect the editor to
+the journey through a picture book, collecting colour and returning to create
+a story of your own. The entry copy is **A blank page. A world of your own.**
+and **Build a stage with paths, light and colour. Try it, refine it, and share it.**
+The Web does not add a story page, campaign CG player or new gameplay.
+
+`src/ui/Brand.tsx` provides the identity for public/account headers, the editor
+and its help sidebar. Keep My stages, Community, Learn, Save draft, Saved
+Versions and publication/error messages direct. Keep user titles and map theme
+names intact. Internal package names, storage/event keys, request headers,
+schemas and snapshot identities retain their existing compatibility names.
+Only generated download defaults use the `wanderfold-` prefix.
+
+Paper `#F0E6D2`, surfaces `#FFF9ED`, ink `#223C42`, muted `#526864` and green
+`#5C8B7A` retain the compact presentation. Blue `#3D8794` accents the book mark
+only. Georgia is reserved for the brand and headings; body/controls use system
+sans-serif, controls remain 14px and supporting text at least 12px. Keep the
+mark static and preserve semantic success/error colours and visible focus.
+
+The separate editable Web master is `art/brand/web-source.mjs`; regenerate with
+`node scripts/generate-brand.mjs` and verify with `npm run check:art`. The Web
+uses `public/wanderfold.svg`, the 32px favicon and the 180px touch icon. Existing
+mobile launcher artwork and legacy files remain independent. See the
+[design rules](../../docs/WEB_OPTIMIZATION_SPEC.md#wanderfold-web-identity--3-october-2026)
+and [browser evidence](../../docs/evidence/2026-10-03-wanderfold-web-brand/README.md).
 
 Camera colour/brightness gameplay was retired on 2026-10-02. Legacy documents
 remain readable, but camera mechanisms/channels cannot create new shared
@@ -55,6 +84,26 @@ keeps private content hidden until **Check connection / session** verifies acces
 See the [sign-out follow-up checks and manual acceptance steps](../../docs/evidence/2026-10-03-sign-out-navigation/README.md).
 
 For first-time setup, start with the [Team Playtest Guide](../../docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#2-prepare-the-web-editor). The current team authoring entry requires a verified local account and backend. Windows/WSL and human acceptance remain separately recorded.
+
+The restrained paper UI uses shared navigation, compact collection/action rows,
+readable control states and fixed dialog headers. The editor uses three columns
+at 1100px and above, mounted Palette/Details tabs from 900px to 1099px, and a
+save/export/navigation fallback below 900px. Selecting a component opens Details;
+Map size stays collapsed until requested or boundary editing starts. Saved
+Versions starts with history and preview, with named capture available on demand.
+On phones, Learn starts with a collapsed chapter index. See the
+[approved presentation decisions](../../docs/WEB_OPTIMIZATION_SPEC.md#restrained-presentation-follow-up--2-october-2026)
+and [browser evidence](../../docs/evidence/2026-10-02-web-ui-polish/README.md).
+
+`npm run test:ui-polish --workspace @journalocracy/web` runs the isolated
+Chromium/WebKit layout, contrast, role, dialog and state-retention matrix. Its
+fictional API fixtures never contact the running local account service. For a
+disposable visual preview after building contracts and the desktop runtime, run
+`node apps/web/scripts/ui-polish-preview.mjs` from the prepared repository root
+and open `http://127.0.0.1:5198/`. The preview keeps only in-memory fixture data;
+`UI_PREVIEW_ROLE=guest` or `admin` selects other role presentations. Stop with
+Ctrl+C; ports can be changed with `UI_PREVIEW_PORT` and `UI_PREVIEW_API_PORT`.
+
 
 The application opens account access and the local stage collection. Registration, verification, password recovery, sessions, project creation/listing, revision saves and archive/restore use the real local API. The Canvas workshop retains its palette, inspector, undo/redo, internal clipboard, JSON import/export and browser recovery. The Phone playtest & results panel creates real immutable snapshots of saved revisions, generates QR/PIN access locally, restores tab-scoped access after authenticated confirmation, and displays version-specific client reports. Mobile playtest entry/results are connected. The Community, Author’s desk and Review table use actual local publication APIs; mobile fixed-public-version entry and owner-visible results are also connected. See the [joint local evidence](../../docs/evidence/2026-09-09-publication-api/README.md) for that milestone's checks and limits.
 

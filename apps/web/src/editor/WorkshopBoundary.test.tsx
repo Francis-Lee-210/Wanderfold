@@ -13,6 +13,8 @@ function open(document = blankSheet()) {
   const store = new RecoveryStore({ getItem: key => data.get(key) ?? null, setItem: (key, value) => { data.set(key, value) }, removeItem: key => { data.delete(key) } }, 'test', 'boundary')
   const draft = new BrowserDraft(store, async action => action(), { document, baseRevision: null })
   render(<Workshop draft={draft} />)
+  fireEvent.click(screen.getByText(/^Map size/, { selector: 'summary' }))
+  fireEvent.click(screen.getByText('File', { selector: 'summary' }))
   return draft.model
 }
 function field(name: string, value: number) { fireEvent.change(screen.getByLabelText(name), { target: { value: String(value) } }) }
@@ -133,7 +135,7 @@ describe('staged boundary editing', () => {
     const model = open(), before = model.getSnapshot()
     fireEvent.change(screen.getByLabelText('Boundary left'), { target: { value: '' } })
     fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))
-    expect(screen.getByRole('alert')).toHaveTextContent('safe whole-number')
+    expect(screen.getByText(/Map boundaries must use safe whole-number/)).toHaveAttribute('role', 'alert')
     expect(screen.getByRole('button', { name: 'Apply resize' })).toBeDisabled()
     fireEvent.click(screen.getByRole('button', { name: 'Cancel resize' }))
     fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))

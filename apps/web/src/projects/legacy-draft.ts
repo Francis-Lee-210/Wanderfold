@@ -22,8 +22,8 @@ export function readLegacyDraft(storage: KeyValueStorage): LegacyDraft {
 }
 
 export function legacyExport(source: LegacySource) {
-  if (source.record) return { filename: 'swaybound-browser-draft.v2.json', text: canonicalJson(source.record.document) }
-  return { filename: 'swaybound-browser-recovery.json', text: JSON.stringify({ format: 'swaybound-browser-recovery-backup-v1', copies: source.rawSlots.map((raw, index) => ({ key: `${DRAFT_STORAGE_PREFIX}${index}`, raw })) }, null, 2) }
+  if (source.record) return { filename: 'wanderfold-browser-draft.v2.json', text: canonicalJson(source.record.document) }
+  return { filename: 'wanderfold-browser-recovery.json', text: JSON.stringify({ format: 'swaybound-browser-recovery-backup-v1', copies: source.rawSlots.map((raw, index) => ({ key: `${DRAFT_STORAGE_PREFIX}${index}`, raw })) }, null, 2) }
 }
 
 function attemptKey(owner: string, contentHash: string) { return `${LEGACY_IMPORT_PREFIX}${encodeURIComponent(owner)}:${contentHash}` }

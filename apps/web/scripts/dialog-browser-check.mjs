@@ -22,7 +22,7 @@ try {
       await page.goto(origin)
       await page.getByRole('button', { name: /Open stage/ }).click()
       await page.getByRole('button', { name: 'Select tool' }).click()
-      await page.locator('.map-settings > summary').click()
+      await page.locator('.resize-panel > summary').click()
       await page.getByLabel('Map columns').fill('31')
       await page.getByRole('button', { name: 'Preview size' }).click()
       const trigger = page.getByRole('button', { name: 'Apply resize' })
