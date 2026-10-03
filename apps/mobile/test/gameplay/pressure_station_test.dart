@@ -19,7 +19,10 @@ import '../sensors/sensor_session_test.dart' show FakeDevice;
 LevelSimulation pressureLevel() {
   final sim = LevelSimulation.fromV2(
     LevelDocumentV2.parse(
-      jsonDecode(File('assets/levels/pressure-lab.v2.json').readAsStringSync()),
+      jsonDecode(
+        File('test/fixtures/device_experiments/pressure-lab.v2.json')
+            .readAsStringSync(),
+      ),
     ),
   );
   walk(sim, 208);

@@ -254,10 +254,27 @@ void main() {
           .where((file) => file.path.endsWith('.v2.json'))
           .toList()
         ..sort((a, b) => a.path.compareTo(b.path));
+  final experiments =
+      Directory.fromUri(
+            Platform.script.resolve(
+              '../../mobile/test/fixtures/device_experiments/',
+            ),
+          )
+          .listSync()
+          .whereType<File>()
+          .where((file) => file.path.endsWith('.v2.json'))
+          .toList();
 
-  test('every bundled V2 map matches Mobile with identical movement and neutral aboard input for 480 ticks', () {
-    check(levels.length >= 20, 'Expected the full authored campaign');
-    for (final file in levels) {
+  test('every bundled V2 map and retained experiment fixture matches Mobile with identical movement and neutral aboard input for 480 ticks', () {
+    check(
+      levels.length == 16,
+      'Expected fourteen tutorials, Garden Steps compatibility and the workshop sample',
+    );
+    check(
+      experiments.length == 4,
+      'Keep all four reusable experiment fixtures',
+    );
+    for (final file in [...levels, ...experiments]) {
       final text = file.readAsStringSync();
       final document = LevelDocumentV2.parse(jsonDecode(text));
       final desktop = DesktopPlaytestEngine.parse(text);

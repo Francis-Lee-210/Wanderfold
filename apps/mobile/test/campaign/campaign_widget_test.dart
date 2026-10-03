@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/campaign/campaign_controller.dart';
 import 'package:journalocracy_mobile/campaign/campaign_library.dart';
 import 'package:journalocracy_mobile/campaign/campaign_page.dart';
+import 'package:journalocracy_mobile/campaign/campaign_progress.dart';
 import 'package:journalocracy_mobile/gameplay/flame/level_game.dart';
 import 'package:journalocracy_mobile/gameplay/level_screen.dart';
 import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
@@ -567,96 +568,90 @@ void main() {
       await tester.pump();
     },
   );
-  testWidgets(
-    'all chapter tabs and independent experiments are reachable in a fresh journey',
-    (tester) async {
-      tester.view.physicalSize = const Size(1000, 600);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-      final store = MemoryCampaignStorage();
-      final controller = CampaignController(
-        // These stage regressions predate CGs; story entry has its own coverage.
-        storyStorage: () async => MemoryStoryStorage.handled(),
-        library: () async => library,
-        storage: () async => store,
-      );
-      await controller.load();
-      addTearDown(controller.dispose);
-      await tester.pumpWidget(
-        PreferencesScope(
-          controller: prefs,
-          child: MaterialApp(home: CampaignPage(controller: controller)),
-        ),
-      );
-      await routeFrames(tester);
-      expect(find.text('0 / 18'), findsOneWidget);
-      expect(
-        find.text('The remaining chapters are still being made.'),
-        findsNothing,
-      );
-      for (final chapter in [2, 3, 4]) {
-        await tester.tap(
-          find.byTooltip('$chapter · ${library.chapters[chapter]}'),
-        );
-        await routeFrames(tester);
-        for (final level in library.story.where(
-          (level) => level.chapter == chapter,
-        )) {
-          expect(
-            find.byKey(ValueKey('campaign-card-${level.id}')),
-            findsOneWidget,
+  for (final retiredHistory in [false, true]) {
+    testWidgets(
+      'all chapter tabs remain reachable without experiment entries (retired history: $retiredHistory)',
+      (tester) async {
+        tester.view.physicalSize = const Size(1000, 600);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        final store = MemoryCampaignStorage();
+        if (retiredHistory) {
+          store.value = CampaignProgress(
+            lastStage: 'region-lab',
+            cleared: [
+              for (final id in CampaignLibrary.retiredExperimentStageIds)
+                ClearedStage(
+                  id: id,
+                  contentHash: library.story.first.contentHash,
+                  bestDurationMs: 10000,
+                  fewestAttempts: 1,
+                  clears: 1,
+                  lastInputModes: const ['movement:touch'],
+                ),
+            ],
           );
         }
-        expect(find.text('Locked'), findsNWidgets(chapter == 4 ? 4 : 3));
+        final controller = CampaignController(
+          // These stage regressions predate CGs; story entry has its own coverage.
+          storyStorage: () async => MemoryStoryStorage.handled(),
+          library: () async => library,
+          storage: () async => store,
+        );
+        await controller.load();
+        addTearDown(controller.dispose);
+        await tester.pumpWidget(
+          PreferencesScope(
+            controller: prefs,
+            child: MaterialApp(home: CampaignPage(controller: controller)),
+          ),
+        );
+        await routeFrames(tester);
+        expect(find.text('0 / 18'), findsOneWidget);
         expect(
-          find.byKey(const ValueKey('campaign-card-three-bearings')),
+          find.text('The remaining chapters are still being made.'),
           findsNothing,
         );
-      }
-      await tester.tap(find.byTooltip('Device experiments'));
-      await routeFrames(tester);
-      expect(find.text('Ready'), findsNWidgets(4));
-      expect(find.text('Locked'), findsNothing);
-      for (final lab in library.levels.where((level) => level.laboratory)) {
-        await tester.tap(find.byKey(ValueKey('campaign-select-${lab.id}')));
-        await tester.tap(find.byKey(ValueKey('campaign-guide-${lab.id}')));
-        await routeFrames(tester);
-        expect(
-          find.byKey(const ValueKey('campaign-stage-guide')),
-          findsOneWidget,
-        );
-        expect(find.text(lab.briefing.first), findsOneWidget);
-        await tester.tap(find.byKey(const ValueKey('campaign-guide-start')));
-        await routeFrames(tester);
-        final game =
-            tester.widget<GameWidget>(find.byType(GameWidget<LevelGame>)).game
-                as LevelGame;
-        expect(game.contentHash, lab.contentHash);
-        expect(game.simulation.phase, LevelPhase.playing);
-        expect(controller.progress.cleared, isEmpty);
-        await tester.tap(find.byTooltip('Pause level'));
+        for (final chapter in [1, 2, 3, 4, 5]) {
+          await tester.tap(
+            find.byTooltip('$chapter · ${library.chapters[chapter]}'),
+          );
+          await routeFrames(tester);
+          for (final level in library.story.where(
+            (level) => level.chapter == chapter,
+          )) {
+            expect(
+              find.byKey(ValueKey('campaign-card-${level.id}')),
+              findsOneWidget,
+            );
+          }
+          expect(find.text('Locked'), findsNWidgets(chapter >= 4 ? 4 : 3));
+          expect(find.byTooltip('Device experiments'), findsNothing);
+          expect(find.text('Device experiments'), findsNothing);
+          expect(find.byIcon(Icons.science_outlined), findsNothing);
+          expect(
+            find.byKey(const ValueKey('campaign-card-three-bearings')),
+            findsNothing,
+          );
+        }
+        expect(find.byTooltip('Device experiments'), findsNothing);
+        for (final id in const [
+          'uncover-lab',
+          'ambient-lab',
+          'pressure-lab',
+          'region-lab',
+        ]) {
+          expect(find.byKey(ValueKey('campaign-card-$id')), findsNothing);
+        }
+        await controller.retrySave();
+        expect(store.value.cleared.length, retiredHistory ? 4 : 0);
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox.shrink());
         await tester.pump();
-        await tapText(tester, 'Return to journey');
-        await confirmLeaveLevel(tester);
-        await routeFrames(tester);
-        expect(find.text('Device experiments'), findsOneWidget);
-        expect(
-          tester
-              .widget<Text>(
-                find.byKey(const ValueKey('campaign-selected-stage')),
-              )
-              .data,
-          lab.title,
-        );
-      }
-      await controller.retrySave();
-      expect(store.value.cleared, isEmpty);
-      expect(tester.takeException(), isNull);
-      await tester.pumpWidget(const SizedBox.shrink());
-      await tester.pump();
-    },
-  );
+      },
+    );
+  }
   testWidgets(
     'renumbered chapter two cards, guides and games share a title without changing map identity',
     (tester) async {

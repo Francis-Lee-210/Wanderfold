@@ -124,7 +124,7 @@ void main() {
     final old = _read('$_baseline/maps/campaign.json');
     final current = _read('assets/levels/campaign.json');
     final expectedIds = (old['levels'] as List)
-        .where((e) => e['id'] != 'colour-garden')
+        .where((e) => !CampaignLibrary.retiredStageIds.contains(e['id']))
         .map((e) => e['id'])
         .toList();
     // Main added scenic 5-3 after this immutable campus baseline was captured.

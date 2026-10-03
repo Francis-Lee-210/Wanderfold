@@ -65,9 +65,7 @@ void main() {
         CampusAppearance.stages.keys.toSet(),
         library.story.where((s) => s.chapter <= 4).map((s) => s.id).toSet(),
       );
-      for (final stage in library.levels.where(
-        (s) => s.chapter > 4 || s.laboratory,
-      )) {
+      for (final stage in library.levels.where((s) => s.chapter > 4)) {
         expect(CampusAppearance.forStage(stage.id), isNull);
       }
       expect(CampusAppearance.forStage('a-public-copy'), isNull);

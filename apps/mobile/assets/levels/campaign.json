@@ -251,69 +251,6 @@
       ]
     },
     {
-      "id": "uncover-lab",
-      "chapter": 1,
-      "number": 1,
-      "kind": "laboratory",
-      "asset": "uncover-lab.v2.json",
-      "contentHash": "2a49e3ccb534ff300609fa41aacc4f0747598390ff88da53d5ecd2c1144a6d8b",
-      "title": "Lab · Uncover Ward",
-      "summary": "Uncover a shield, cross the thorn band, and regain solid ground.",
-      "briefing": [
-        "Stand on the gold mark at the first lantern. Follow the yellow hint as the proximity sensor starts. Cover the proximity area briefly, then uncover it while staying still. On iPhone the screen may darken while covered; uncover it before continuing.",
-        "The release opens the door and activates a five-second ward directly in the world. Cross the thorn band while protected, reach the far lantern, then jump the single block.",
-        "If the ward expires before the thorns, return to the gold mark and cover then uncover again, or let the lantern restore the attempt. No continuous covering or movement of the device is required."
-      ]
-    },
-    {
-      "id": "ambient-lab",
-      "chapter": 1,
-      "number": 2,
-      "kind": "laboratory",
-      "asset": "ambient-lab.v2.json",
-      "contentHash": "19cee94160c138f571908a43a410f5b14c5b896fe4bc169dba215d5d39599f97",
-      "title": "Lab · Ambient Greenhouse",
-      "summary": "Sample ambient light on a safe terrace, then cross the opened greenhouse.",
-      "briefing": [
-        "Jump onto the flower terrace and stand on the gold mark by its lantern. On supported devices, ambient-light readings start there and the yellow hint shows what to do.",
-        "Let ordinary room light reach the device light sensor. Watch the petals open and hold until the flower is fully lit; its door then stays open. No intense light source is required.",
-        "Native ambient-light sensing is unavailable on iPhone. Camera brightness is a different input, and turning the phone cannot enable this sensor. The yellow hint reports the limitation; this experiment needs supported hardware. Authors can test equivalent light input in the web editor.",
-        "Walk to the next lantern and jump the three-cell gap. A fall restores that lantern with the door still open."
-      ]
-    },
-    {
-      "id": "pressure-lab",
-      "chapter": 1,
-      "number": 3,
-      "kind": "laboratory",
-      "asset": "pressure-lab.v2.json",
-      "contentHash": "f89014550d137cffcabe9030a52e1f50a3f965f4db2863af2f4841a841ad1df7",
-      "title": "Lab · Pressure Lighthouse",
-      "summary": "Sample the local environment once, then balance an island between two shores.",
-      "briefing": [
-        "Stand on the gold mark at the pressure lantern. Keep the phone still while real air-pressure readings settle; tap the yellow hint if access is needed. The island responds directly in the running game.",
-        "The measured environment value works against the island's fixed ballast. While the island rises, step off the gold mark when its top is about two tiles above the starting shore; leaving the mark stops its movement. There is no separate sampling page or ballast slider on the phone.",
-        "Jump to the stopped island, then jump to the higher shore. A fall restores the lantern and initial island position; return to the gold mark for another attempt.",
-        "Movement depends on actual pressure relative to the authored ballast, so some environments may not raise this island. This lab needs a working barometer; authors can test other environment and ballast values in the web editor.",
-        "Pressure is an environmental reading, not a small hand-height measurement. Do not squeeze the device, climb stairs or travel for this experiment."
-      ]
-    },
-    {
-      "id": "region-lab",
-      "chapter": 1,
-      "number": 4,
-      "kind": "laboratory",
-      "asset": "region-lab.v2.json",
-      "contentHash": "9694557adafe2b545d68b2f30903814b4bf5c7637b5231b71a5d7326a6cf26ea",
-      "title": "Lab · Region Star Map",
-      "summary": "Choose a local star chart and open an equally difficult optional route.",
-      "briefing": [
-        "Stand on the gold mark at the first lantern. If location access is needed, tap the yellow hint to allow a single coarse region reading while the game remains open. You can decline; without a usable reading, this native experiment stays inactive.",
-        "Watch the chart stars connect and the linked door open directly in the world. Any valid region forms an equally difficult route. No travel or background tracking is needed; coordinates never enter the level or replay.",
-        "Jump the single block, then start the next jump before the thorn to reach the thin star ledge and exit. Authors can test manual seeds in the web editor without location access."
-      ]
-    },
-    {
       "id": "glowworm-cavern",
       "chapter": 5,
       "number": 1,
