@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict'
 import { mkdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
+import { join } from 'node:path'
 import { chromium, webkit } from 'playwright'
 import { createServer } from 'vite'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
-const evidence = process.env.EVIDENCE_DIR ? `${process.env.EVIDENCE_DIR.replace(/\/$/, '')}/` : fileURLToPath(new URL('../../../docs/evidence/2026-09-29-issue49/', import.meta.url))
+const evidence = process.env.AUTHORIZATION_EVIDENCE_DIRECTORY ?? process.env.EVIDENCE_DIR ?? fileURLToPath(new URL('../../../docs/evidence/2026-09-29-issue49/', import.meta.url))
 const identity = { id: 'fixture-author', name: 'Fixture Author', email: 'author@swaybound.test', emailVerified: true, role: 'author' }
 await mkdir(evidence, { recursive: true })
 
@@ -32,7 +33,7 @@ async function check(name, browserType, origin) {
     })
 
     await page.goto(`${origin}/`)
-    await page.getByRole('heading', { name: 'Welcome back.' }).waitFor()
+    await page.getByRole('heading', { name: 'Sign in', exact: true }).waitFor()
     assert.equal(await page.getByRole('link', { name: /Browse published stages/ }).count(), 0)
     await page.goto(`${origin}/community`)
     await page.getByRole('heading', { name: 'No stages here yet.' }).waitFor()
@@ -42,16 +43,16 @@ async function check(name, browserType, origin) {
     await page.goto(`${origin}/`)
     await page.getByText('author@swaybound.test · Verified email · Signed in · Author').waitFor()
     assert.equal(await page.getByRole('link', { name: 'Review table' }).count(), 0)
-    await page.screenshot({ path: `${evidence}${name.toLowerCase()}-author.png`, fullPage: true })
+    await page.screenshot({ path: join(evidence, `${name.toLowerCase()}-author.png`), fullPage: true })
 
     role = 'admin'
     await page.reload()
     await page.getByText('author@swaybound.test · Verified email · Signed in · Administrator').waitFor()
     assert.ok(await page.getByRole('link', { name: 'Review table' }).isVisible())
-    await page.screenshot({ path: `${evidence}${name.toLowerCase()}-admin.png`, fullPage: true })
+    await page.screenshot({ path: join(evidence, `${name.toLowerCase()}-admin.png`), fullPage: true })
 
     await page.goto(`${origin}/community/moderation`)
-    await page.getByRole('heading', { name: 'Keep the stage welcoming.' }).waitFor()
+    await page.getByRole('heading', { name: 'Review table', exact: true }).waitFor()
     await page.getByText('No pending submissions in this queue.').waitFor()
     role = 'author'; rejected = true
     await page.waitForFunction(() => {
@@ -59,8 +60,8 @@ async function check(name, browserType, origin) {
       return button !== undefined && !button.disabled
     })
     await page.getByRole('button', { name: 'Refresh queue' }).click()
-    await page.getByText('Author · your work and reports').waitFor()
-    await page.getByText('This area is for configured moderators.').waitFor()
+    await page.getByRole('banner').getByText('Author', { exact: true }).waitFor()
+    await page.getByText(/This area is for configured moderators/).waitFor()
     assert.equal(await page.getByRole('link', { name: 'Review table' }).count(), 0)
 
     role = null

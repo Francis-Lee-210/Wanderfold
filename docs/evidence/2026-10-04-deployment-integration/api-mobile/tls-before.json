@@ -1,0 +1,28 @@
+{
+  "network": "none; in-memory configuration and installed driver parser only",
+  "results": [
+    {
+      "query": "sslmode=verify-full",
+      "configAccepted": true,
+      "driverTls": {}
+    },
+    {
+      "query": "sslmode=require&sslmode=disable",
+      "configAccepted": true,
+      "driverTls": false
+    },
+    {
+      "query": "sslmode=verify-full&sslmode=no-verify",
+      "configAccepted": true,
+      "driverTls": {
+        "rejectUnauthorized": false
+      }
+    },
+    {
+      "query": "sslmode=require&sslmode=require",
+      "configAccepted": true,
+      "driverTls": {}
+    }
+  ],
+  "localhostAccepted": true
+}

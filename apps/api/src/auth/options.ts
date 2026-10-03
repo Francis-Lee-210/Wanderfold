@@ -17,6 +17,7 @@ export const authOptions = {
     minPasswordLength: PASSWORD_MIN_LENGTH,
     maxPasswordLength: PASSWORD_MAX_LENGTH,
     revokeSessionsOnPasswordReset: true,
+    resetPasswordTokenExpiresIn: 3600,
   },
   emailVerification: { sendOnSignUp: true, sendOnSignIn: true, expiresIn: 3600 },
   session: { expiresIn: 604800, updateAge: 86400, cookieCache: { enabled: false } },

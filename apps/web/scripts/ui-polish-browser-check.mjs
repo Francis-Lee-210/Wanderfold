@@ -106,7 +106,16 @@ async function checkBrowser(name, browserType, origin) {
         if (editing) assert.equal(await page.locator('.sidebar-switcher').isVisible(), size.width < 1100)
         if (size.width >= 1100) assert.ok(await page.locator('.palette').isVisible() && await page.locator('.inspector').isVisible())
         const top = editing ? (await page.locator('.editor-body').boundingBox()).y : null
-        if (size.width === 1280) assert.ok(top <= 144, `${name}: editor top is ${top}px, exceeds 144px`)
+        if (size.width === 1280) {
+          // The current workshop adds a collapsed first-level progress row.
+          // Keep the original chrome budget and bound that row separately.
+          const guidanceHeight = await page.locator('.first-level-toggle').evaluate(node => {
+            const style = getComputedStyle(node)
+            return node.getBoundingClientRect().height + parseFloat(style.marginTop) + parseFloat(style.marginBottom)
+          })
+          assert.ok(guidanceHeight <= 56, `${name}: collapsed guidance consumes ${guidanceHeight}px`)
+          assert.ok(top - guidanceHeight <= 144, `${name}: editor chrome excluding guidance is ${top - guidanceHeight}px, exceeds 144px`)
+        }
         for (const label of editing ? ['Save draft', 'Saved Versions', 'Play here'] : ['Save draft', 'Export JSON', 'My stages']) {
           const control = page.getByRole('button', { name: label === 'My stages' ? /My stages$/ : label, exact: true })
           assert.ok(await control.isVisible(), `${name}: ${label} must remain visible at ${size.width}px`)

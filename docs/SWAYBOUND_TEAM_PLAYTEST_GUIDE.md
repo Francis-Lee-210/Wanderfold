@@ -1,5 +1,12 @@
 # Swaybound Team Playtest Guide
 
+For the deployed Wanderfold service and Android/iOS builds from `main`, use the
+[public API mobile guide](DEPLOYED_MOBILE_TESTING.md). The prototype instructions
+below describe the earlier local setup. In the deployment branch, loopback
+testing now requires an explicit
+`--dart-define=SWAYBOUND_API_ORIGIN=http://127.0.0.1:3000` build/run argument;
+omitting it selects `https://wanderfold.app`.
+
 This guide is for trying Francis's prototype from
 [Francis-Lee-210/Swaybound](https://github.com/Francis-Lee-210/Swaybound) on your
 own computer and phone. You can start with the offline App, try the Web editor,
@@ -162,8 +169,9 @@ input still need separate hardware checks.
    session attached while playing.
 
 Use **Play official levels** for the offline trial. A physical iPhone cannot
-reach the Mac's `127.0.0.1` API merely by joining the same Wi-Fi network; use the
-iOS Simulator for the linked workshop walkthrough in this release.
+reach the Mac's `127.0.0.1` API merely by joining the same Wi-Fi network. Use the
+iOS Simulator for the local walkthrough, or the
+[deployed mobile guide](DEPLOYED_MOBILE_TESTING.md) for public phone playtests.
 
 ### First App session
 
@@ -385,14 +393,16 @@ explains the queue and recovery states.
 
 ### Connect the App to the local API
 
-The API and App transport are fixed to `127.0.0.1`. A GitHub URL, LAN IP,
-Wi-Fi connection or QR code does not change that address.
+For this local procedure, explicitly build the app with
+`--dart-define=SWAYBOUND_API_ORIGIN=http://127.0.0.1:3000`. The API remains on
+loopback. A GitHub URL, LAN IP, Wi-Fi connection or QR code does not change the
+compiled address. Ordinary builds now use the public Wanderfold service.
 
 | App target | How it reaches the API |
 |---|---|
-| iOS Simulator on the backend Mac | Use the App's default loopback endpoint |
-| Android emulator or USB Android on the backend computer | Map device port 3000 to that computer's port 3000 with ADB reverse |
-| Physical iPhone | No supported Mac-to-phone backend connection is documented for this release; play the bundled campaign offline |
+| iOS Simulator on the backend Mac | Rebuild with `--dart-define=SWAYBOUND_API_ORIGIN=http://127.0.0.1:3000` |
+| Android emulator or USB Android on the backend computer | Rebuild with the explicit loopback argument and map port 3000 with ADB reverse |
+| Physical iPhone | Use the deployed public API guide, or play the bundled campaign offline; the Mac's loopback API is not reachable through shared Wi-Fi |
 | Android attached to Windows with API inside WSL | Requires additional host/WSL connectivity; not validated here |
 
 For Android, use the `adb` from your Android SDK's `platform-tools` directory.

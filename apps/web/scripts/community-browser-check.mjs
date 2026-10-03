@@ -108,13 +108,22 @@ async function useSession(page, client) {
 }
 
 async function switchCommunitySession(page, client) {
+  await page.waitForLoadState('networkidle')
+  const pathname = new URL(page.url()).pathname
+  const post = pathname.match(/^\/community\/forum\/posts\/([^/]+)$/)
+  const followupPath = post ? `/api/v1/community/forum/posts/${post[1]}/comments/mine`
+    : pathname === '/community/forum/new' ? '/api/v1/community/publications' : null
+  assert.ok(followupPath, 'Account-switch acceptance must identify the remounted page read')
+  const followup = page.waitForResponse(value => new URL(value.url()).pathname === followupPath
+    && value.request().headers()['x-swaybound-account'] === client.id && value.status() === 200)
   await useSession(page, client)
   const response = page.waitForResponse(value => value.url() === `${authUrl}/api/v1/me` && value.status() === 200)
   await page.evaluate(() => window.dispatchEvent(new Event('focus')))
-  await response
-  // The account response remounts private forms and starts their follow-up
-  // reads, including the post editor's public map picker. Finish those reads
-  // before a later hard navigation can cancel them in WebKit.
+  await (await response).finished()
+  // A /me response precedes React's remount and chained post/comments reads;
+  // networkidle alone can observe the gap before those requests begin. Await
+  // the new account's actual final read before changing cookies or navigating.
+  await (await followup).finished()
   await page.waitForLoadState('networkidle')
 }
 
@@ -181,7 +190,7 @@ async function journey(browserType, browserName, document) {
   const moderatorPage = await moderatorContext.newPage()
   const guestPage = await guestContext.newPage()
   const errors = []
-  for (const page of [memberPage, reporterPage, moderatorPage, guestPage]) page.on('pageerror', error => errors.push(`${browserName}: ${error.message}`))
+  for (const page of [memberPage, reporterPage, moderatorPage, guestPage]) page.on('pageerror', error => errors.push(`${browserName} ${new URL(page.url()).pathname}: ${error.message}`))
   let postId
   try {
     await signIn(memberPage, member)

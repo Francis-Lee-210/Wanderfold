@@ -4,6 +4,11 @@ import { blankSheet } from '../editor/view/browser-draft'
 import { ACCESS_CHANGED_EVENT, configuredApiOrigin, LocalApi, readServerDraft } from './api'
 
 describe('Local API browser boundary', () => {
+  it('uses relative same-origin requests in a production build', () => {
+    expect(configuredApiOrigin(undefined, true)).toBe('')
+    expect(() => configuredApiOrigin('https://other.example.test', true)).toThrow('page origin')
+    expect(() => configuredApiOrigin('http://127.0.0.1:3000', true)).toThrow('page origin')
+  })
   it('allows an isolated loopback API origin and rejects remote or credential-bearing configuration', () => {
     expect(configuredApiOrigin(undefined)).toBe('http://127.0.0.1:3000')
     expect(configuredApiOrigin('http://127.0.0.1:3001/')).toBe('http://127.0.0.1:3001')

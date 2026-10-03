@@ -184,7 +184,7 @@
 }
 
 .paper-editor .stage-heading { gap: 8px; flex-wrap: wrap; }
-.paper-editor .stage-heading .map-size-entry { min-height: 28px; padding: 3px 7px; font-size: 11px; border: 1px solid var(--line); white-space: nowrap; }
+.paper-editor .stage-heading .map-size-entry { min-height: 28px; padding: 3px 7px; font-size: 12px; border: 1px solid var(--line); white-space: nowrap; }
 .paper-editor .stage-heading > div { margin-left: auto; flex-wrap: wrap; }
 .paper-editor .resize-advanced { margin-top: 12px; }
 .paper-editor .resize-advanced > summary { padding-block: 8px; cursor: pointer; }
