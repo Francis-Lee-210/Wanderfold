@@ -145,3 +145,27 @@ pass serially, but the default-concurrency timeout behavior remains documented
 and must be considered when configuring release runners. Existing Vite chunk
 warnings remain. Private command logs are kept under the ignored
 `.cache/deployment-container/` directory.
+
+## First cloud build
+
+The owner approved saving the configuration and creating the Singapore US$7
+`wanderfold` Web Service. Render's first build of `a6fe798` failed during
+`flutter pub get --enforce-lockfile`, before migration or application startup.
+The exact error was GNU tar's inability to restore UID 397546 / GID 5000 from
+the official Flutter Gradle-wrapper archive within the provider's build user
+namespace. Local Docker had not imposed that constraint.
+
+The correction adds `TAR_OPTIONS=--no-same-owner` only to that RUN command.
+Validation used `docker run --rm --platform linux/amd64 --user 0 --cap-drop
+CHOWN` with a read-only disposable fixture archive carrying the same IDs.
+Ordinary `tar -xzf` failed as expected; `TAR_OPTIONS=--no-same-owner tar -xzf`
+passed content and owner assertions. This reproduces the ownership restriction,
+not Render's exact user-namespace implementation. The subsequent provider build
+must pass before claiming a live release. No application source, dependency,
+lockfile or final runtime ownership changed.
+
+The actual assigned hostname is `wanderfold.onrender.com`. DNS-only CNAMEs for
+`wanderfold.app` and `www.wanderfold.app` were published to that target; public
+`dig` queries returned the expected answers. Render issued the apex certificate;
+`www` was still pending when this checkpoint was written. DNS/certificate setup
+does not establish a running application or functional acceptance.
