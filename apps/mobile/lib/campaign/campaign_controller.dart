@@ -12,15 +12,21 @@ import '../gameplay/scenic/scenic_run.dart';
 import 'campaign_library.dart';
 import 'campaign_progress.dart';
 import 'campaign_storage.dart';
+import '../story/campaign_story_coordinator.dart';
+import '../story/story_storage.dart';
 
 class CampaignController extends ChangeNotifier {
   CampaignController({
     Future<CampaignLibrary> Function()? library,
     Future<CampaignStorage> Function()? storage,
+    Future<StoryStorage> Function()? storyStorage,
   }) : _libraryLoader = library ?? CampaignLibrary.bundled,
+       _storyLoader = storyStorage,
        _storageLoader = storage ?? FileCampaignStorage.inAppSupport;
   final Future<CampaignLibrary> Function() _libraryLoader;
   final Future<CampaignStorage> Function() _storageLoader;
+  final Future<StoryStorage> Function()? _storyLoader;
+  late final stories = CampaignStoryCoordinator(this, storage: _storyLoader);
   CampaignStorage? _storage;
   CampaignLibrary? library;
   CampaignProgress _progress = CampaignProgress();
@@ -30,13 +36,16 @@ class CampaignController extends ChangeNotifier {
   int _savedGeneration = 0;
   String? error;
   final Map<String, String> resumeWarnings = {};
-  Future<void>? _writer;
+  Future<void>? _writer, _loadInFlight;
   bool get dirty => progress.generation != _savedGeneration;
   void _notify() {
     if (!_closed) notifyListeners();
   }
 
-  Future<void> load() async {
+  Future<void> load() =>
+      _loadInFlight ??= _load().whenComplete(() => _loadInFlight = null);
+
+  Future<void> _load() async {
     if (_closed || loading || _writer != null) return;
     if (initialized && library != null && !readFailed) return;
     loading = true;
@@ -205,6 +214,7 @@ class CampaignController extends ChangeNotifier {
   @override
   void dispose() {
     _closed = true;
+    stories.dispose();
     super.dispose();
   }
 }
