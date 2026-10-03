@@ -169,9 +169,88 @@
       "width": 1536,
       "height": 1024,
       "sha256": "504e6df02a137d0d8fe777335c51ec0823c6d13e16b34e09a5af2d6edca3c83b"
+    },
+    "shared-mechanisms-v1": {
+      "file": "shared-mechanisms-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "7e43770fd59939083c690a7bfffd27101efe65ab4e768482b98fcf821ceaaf2b",
+      "deferred": true
     }
   },
   "sprites": {
+    "shared-deck": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        37,
+        239,
+        396,
+        146
+      ]
+    },
+    "shared-resonance": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        478,
+        91,
+        254,
+        346
+      ]
+    },
+    "shared-rhythm": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        781,
+        203,
+        360,
+        222
+      ]
+    },
+    "shared-rail-fitting": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        1194,
+        154,
+        303,
+        284
+      ]
+    },
+    "volcanic-shared-deck": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        38,
+        700,
+        395,
+        165
+      ]
+    },
+    "volcanic-shared-resonance": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        471,
+        542,
+        266,
+        373
+      ]
+    },
+    "volcanic-shared-rhythm": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        775,
+        664,
+        370,
+        234
+      ]
+    },
+    "volcanic-shared-rail-fitting": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        1196,
+        613,
+        307,
+        301
+      ]
+    },
     "hero-bare-idle": {
       "asset": "hero-bare-v1",
       "rect": [
@@ -803,6 +882,24 @@
       ]
     },
     "gate-leaf": {
+      "asset": "rescue-gate-v1",
+      "rect": [
+        949,
+        30,
+        515,
+        906
+      ]
+    },
+    "shared-gate-frame": {
+      "asset": "rescue-gate-v1",
+      "rect": [
+        36,
+        26,
+        890,
+        917
+      ]
+    },
+    "shared-gate-leaf": {
       "asset": "rescue-gate-v1",
       "rect": [
         949,

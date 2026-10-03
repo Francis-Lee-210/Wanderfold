@@ -1,12 +1,11 @@
 import assert from 'node:assert/strict'
 import { randomBytes, randomUUID } from 'node:crypto'
-import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 import {
   canonicalHash,
-  createLevelV2,
   parsePlaytestLink,
   parsePublicPlayGrant,
   parsePublicPlayResult,
@@ -168,25 +167,17 @@ async function register(name) {
   return client
 }
 
-function levelFor({ assetPackId, themeId, title, alpine = false }) {
-  const base = createLevelV2(title)
-  const width = 32
-  const height = alpine ? 64 : 18
-  const cells = width * height
-  const document = {
-    ...base,
-    assetPackId,
-    themeId,
-    ...(alpine ? { alpineBackground: 'mountain-modules-v1' } : {}),
-    dimensions: { width, height, tileSize: 32 },
-    terrain: Array.from({ length: cells }, (_, index) => Math.floor(index / width) >= height - 5 ? 'solid' : 'empty'),
-    decorations: { back: Array(cells).fill('none'), front: Array(cells).fill('none') },
-  }
+const sharedMechanismFixtures = JSON.parse(await readFile(new URL('../../../packages/contracts/fixtures/v2/theme-shared-mechanisms.json', import.meta.url), 'utf8'))
+function levelFor({ assetPackId, themeId, title }) {
+  const fixture = sharedMechanismFixtures.find(entry => entry.document.assetPackId === assetPackId && entry.document.themeId === themeId)
+  assert.ok(fixture, 'A reviewed six-mechanism scene fixture is required')
+  const document = { ...structuredClone(fixture.document), title }
+  assert.equal(document.entities.filter(entity => ['gate', 'railPlatform', 'windField', 'stabilityBridge', 'resonanceSwitch', 'rhythmLock'].includes(entity.kind)).length, 6)
   const spawn = document.entities.find(entity => entity.kind === 'playerSpawn')
   const goal = document.entities.find(entity => entity.kind === 'goal')
   assert.ok(spawn && goal, 'Protocol fixtures must have a spawn and goal')
   assert.notDeepEqual({ x: spawn.x, y: spawn.y }, { x: goal.x, y: goal.y }, 'Fixture markers must not overlap')
-  for (const marker of [spawn, goal]) assert.notEqual(document.terrain[marker.y * width + marker.x], 'solid', 'Fixture markers must remain above terrain')
+  for (const marker of [spawn, goal]) assert.notEqual(document.terrain[marker.y * document.dimensions.width + marker.x], 'solid', 'Fixture markers must remain above terrain')
   return document
 }
 
@@ -206,9 +197,9 @@ function syntheticCompletion(resolved, durationMs) {
 }
 
 const themes = [
-  { assetPackId: 'glowworm-gouache-v1', themeId: 'glowworm-cave', editedThemeId: 'glowworm-outdoor', height: 18 },
+  { assetPackId: 'glowworm-gouache-v1', themeId: 'glowworm-cave', editedThemeId: 'glowworm-outdoor', height: 64 },
   { assetPackId: 'alpine-gouache-v1', themeId: 'alpine-storm', editedThemeId: 'alpine-rain', height: 64, alpine: true },
-  { assetPackId: 'round-door-gouache-v1', themeId: 'round-door-volcanic', editedThemeId: 'round-door-pastoral', height: 18 },
+  { assetPackId: 'round-door-gouache-v1', themeId: 'round-door-volcanic', editedThemeId: 'round-door-pastoral', height: 64 },
 ]
 
 async function verifyTheme(author, reviewer, reader, scenario) {

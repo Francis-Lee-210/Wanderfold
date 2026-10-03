@@ -129,6 +129,12 @@ const localPlaytestComponents = {
 const localPlaytestComponentsByPack = {
   'paper-theatre-v1': localPlaytestComponents,
   'glowworm-gouache-v1': {
+    ComponentKind.gate,
+    ComponentKind.railPlatform,
+    ComponentKind.windField,
+    ComponentKind.stabilityBridge,
+    ComponentKind.resonanceSwitch,
+    ComponentKind.rhythmLock,
     ComponentKind.playerSpawn,
     ComponentKind.goal,
     ComponentKind.checkpoint,
@@ -146,6 +152,12 @@ const localPlaytestComponentsByPack = {
     ComponentKind.prismBridge,
   },
   'alpine-gouache-v1': {
+    ComponentKind.gate,
+    ComponentKind.railPlatform,
+    ComponentKind.windField,
+    ComponentKind.stabilityBridge,
+    ComponentKind.resonanceSwitch,
+    ComponentKind.rhythmLock,
     ComponentKind.playerSpawn,
     ComponentKind.goal,
     ComponentKind.checkpoint,
@@ -162,6 +174,11 @@ const localPlaytestComponentsByPack = {
     ComponentKind.prismBridge,
   },
   'round-door-gouache-v1': {
+    ComponentKind.railPlatform,
+    ComponentKind.windField,
+    ComponentKind.stabilityBridge,
+    ComponentKind.resonanceSwitch,
+    ComponentKind.rhythmLock,
     ComponentKind.playerSpawn,
     ComponentKind.goal,
     ComponentKind.checkpoint,

@@ -489,7 +489,8 @@ describe('round-door reusable themes and explicit flame authoring', () => {
       editor.undo(); expect(editor.getSnapshot().document).toEqual(before)
     }
     const pack = JSON.parse(readFileSync('public/art/round-door/manifest.json', 'utf8'))
-    expect(Object.keys(pack.files).sort()).toEqual(['basalt-crumble-v2', 'flame-frames-v1', 'hero-bare-v1', 'hero-cloak-v1', 'hero-motion-v2', 'meadow-village-day-v2', 'mordor-distance-v1', 'orchard-fittings-v1', 'rescue-gate-v1', 'terrain-props-v1', 'village-props-v2', 'volcanic-props-v2', 'volcanic-spikes-v1'])
+    expect(Object.keys(pack.files).sort()).toEqual(['basalt-crumble-v2', 'flame-frames-v1', 'hero-bare-v1', 'hero-cloak-v1', 'hero-motion-v2', 'meadow-village-day-v2', 'mordor-distance-v1', 'orchard-fittings-v1', 'rescue-gate-v1', 'shared-mechanisms-v1', 'terrain-props-v1', 'village-props-v2', 'volcanic-props-v2', 'volcanic-spikes-v1'])
+    expect(pack.files['shared-mechanisms-v1'].deferred).toBe(true)
     for (const sprite of ['village-day', 'hero-bare-idle', 'volcanic-spikes', 'gate-frame', 'gate-leaf', 'float-deck', 'checkpoint-lamp', 'trail-exit']) expect(pack.sprites[sprite]).toBeDefined()
     for (const sprite of ['front-bare', 'wizard-idle', 'beast-run-0']) expect(pack.sprites[sprite]).toBeUndefined()
   })

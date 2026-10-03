@@ -123,6 +123,13 @@
       "width": 1536,
       "height": 1024,
       "sha256": "5d4cd29002d442b104a907c12e5bc6432340a727a617def99dece212f0a11d10"
+    },
+    "shared-mechanisms-v1": {
+      "file": "shared-mechanisms-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "1af3338e579c18bc7f5e47571da34ca3453096ddd755092511d7ef2b269deb6c",
+      "deferred": true
     }
   },
   "sprites": {
@@ -872,6 +879,60 @@
         620,
         112
       ]
+    },
+    "shared-gate-frame": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        52,
+        46,
+        406,
+        431
+      ]
+    },
+    "shared-gate-leaf": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        636,
+        79,
+        263,
+        390
+      ]
+    },
+    "shared-deck": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        1031,
+        205,
+        495,
+        134
+      ]
+    },
+    "shared-resonance": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        74,
+        576,
+        358,
+        373
+      ]
+    },
+    "shared-rhythm": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        555,
+        635,
+        425,
+        264
+      ]
+    },
+    "shared-rail-fitting": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        1128,
+        638,
+        319,
+        249
+      ]
     }
   },
   "terrainThemes": {
@@ -928,5 +989,13 @@
         }
       }
     }
+  },
+  "sharedGateOpenings": {
+    "shared-gate-frame": [
+      0.3103448275862069,
+      0.19953596287703015,
+      0.39408866995073893,
+      0.7749419953596288
+    ]
   }
 }

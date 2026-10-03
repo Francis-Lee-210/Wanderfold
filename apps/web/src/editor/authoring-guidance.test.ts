@@ -16,15 +16,18 @@ describe('actual authoring direction and theme scope', () => {
       ['glowworm-gouache-v1', [
         'playerSpawn', 'goal', 'checkpoint', 'slope', 'slideZone', 'headlamp', 'lightSwarm', 'fixedLamp',
         'glowThread', 'crumblingLedge', 'lowArch', 'spikeUp', 'compassBridge', 'foldingBridge', 'prismBridge',
-      ], ['avalanche', 'railPlatform']],
+        'gate', 'railPlatform', 'windField', 'stabilityBridge', 'resonanceSwitch', 'rhythmLock',
+      ], ['avalanche', 'pressureLift']],
       ['alpine-gouache-v1', [
         'playerSpawn', 'goal', 'checkpoint', 'slope', 'headlamp', 'crumblingLedge', 'rockfall', 'avalanche',
         'blizzard', 'fallZone', 'climbWall', 'piton', 'foldingBridge', 'prismBridge',
-      ], ['slideZone', 'lightSwarm', 'railPlatform']],
+        'gate', 'railPlatform', 'windField', 'stabilityBridge', 'resonanceSwitch', 'rhythmLock',
+      ], ['slideZone', 'lightSwarm', 'pressureLift']],
       ['round-door-gouache-v1', [
         'playerSpawn', 'goal', 'checkpoint', 'crumblingLedge', 'rockfall', 'flameVent', 'spikeUp', 'gate',
         'tiltElevator', 'foldingBridge', 'prismBridge',
-      ], ['headlamp', 'lightSwarm', 'railPlatform']],
+        'railPlatform', 'windField', 'stabilityBridge', 'resonanceSwitch', 'rhythmLock',
+      ], ['headlamp', 'lightSwarm', 'pressureLift']],
     ] as const
     for (const [pack, expected, excluded] of themes) {
       const palette = authoringComponents(pack)

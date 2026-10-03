@@ -2853,5 +2853,136 @@
     "date": "2026-09-29",
     "tool": "built-in image_gen",
     "model": "not reported"
+  },
+  {
+    "id": "shared-mechanisms-v1",
+    "file": "shared-mechanisms-v1.png",
+    "source": "/Users/LITC/.codex/generated_images/01a1028d-6919-7631-b97b-d8cba7be2677/exec-3a563306-8a69-43a5-8f03-87e4d9190f55.png",
+    "prompt": "prompts/shared-mechanisms-v1.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "date": "2026-10-04",
+    "status": "current",
+    "transparent_background": true,
+    "deferred": true,
+    "width": 1536,
+    "height": 1024,
+    "sha256": "14da5d47ba38c4023c2a0b30363535c3a97ffc3b2f38f6f6333960c7e665dd3c",
+    "promptSha256": "35b06c6aa1264fe745bd10dea244b1e770ea1a0090baa59ac7a9d885ed75395e",
+    "referenceHashes": {
+      "art/alpine-ascent/production/masters/alpine-props-v2.png": "8d12d7ca30dd39dba78e3d57740d96737517d0eb5ea742bca928c7691f032555",
+      "art/alpine-ascent/production/masters/rain-props-v2.png": "ca12979208d6e89ff364d356f336a8c19de80f1a3cd0da14f174f7e8d12efd2e"
+    },
+    "sprites": {
+      "shared-gate-frame": [
+        32,
+        27,
+        369,
+        312
+      ],
+      "shared-gate-leaf": [
+        489,
+        45,
+        184,
+        294
+      ],
+      "shared-deck": [
+        773,
+        187,
+        413,
+        125
+      ],
+      "shared-resonance": [
+        1231,
+        40,
+        247,
+        299
+      ],
+      "shared-rhythm": [
+        63,
+        448,
+        306,
+        209
+      ],
+      "shared-rail-fitting": [
+        436,
+        414,
+        269,
+        239
+      ],
+      "rain-shared-gate-frame": [
+        781,
+        364,
+        375,
+        314
+      ],
+      "rain-shared-gate-leaf": [
+        1260,
+        381,
+        183,
+        295
+      ],
+      "rain-shared-deck": [
+        21,
+        828,
+        414,
+        126
+      ],
+      "rain-shared-resonance": [
+        478,
+        685,
+        252,
+        295
+      ],
+      "rain-shared-rhythm": [
+        820,
+        761,
+        301,
+        202
+      ],
+      "rain-shared-rail-fitting": [
+        1204,
+        739,
+        270,
+        234
+      ]
+    },
+    "cropReview": {
+      "method": "Read-only native-alpha measurement plus visual review; rectangles enclose isolated object pixels above alpha 1 with 3-pixel allowance. Source pixels unchanged.",
+      "maximumBoundaryAlpha": 1
+    },
+    "refs": [
+      "art/alpine-ascent/production/masters/alpine-props-v2.png",
+      "art/alpine-ascent/production/masters/rain-props-v2.png"
+    ],
+    "transparent": true,
+    "sharedGateOpeningPixels": {
+      "shared-gate-frame": [
+        151,
+        100,
+        133,
+        231
+      ],
+      "rain-shared-gate-frame": [
+        900,
+        437,
+        140,
+        234
+      ]
+    },
+    "sharedGateOpenings": {
+      "shared-gate-frame": [
+        0.3224932249322493,
+        0.23397435897435898,
+        0.3604336043360434,
+        0.7403846153846154
+      ],
+      "rain-shared-gate-frame": [
+        0.31733333333333336,
+        0.23248407643312102,
+        0.37333333333333335,
+        0.7452229299363057
+      ]
+    }
   }
 ]

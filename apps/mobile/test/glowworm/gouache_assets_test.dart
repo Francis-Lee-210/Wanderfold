@@ -6,16 +6,24 @@ void main() {
   test('all selected production images decode and named rectangles stay inside their atlas', () async {
     final assets = await GouacheAssets.load();
     addTearDown(assets.dispose);
-    expect(assets.images.length, 20);
+    final files = assets.manifest['files'] as Map;
+    expect(
+      assets.images.keys,
+      unorderedEquals([
+        for (final entry in files.entries)
+          if (entry.value['deferred'] != true) entry.key,
+      ]),
+    );
+    expect(assets.images, isNot(contains('shared-mechanisms-v1')));
     final sprites = assets.manifest['sprites'] as Map;
-    expect(sprites.length, 83);
+    expect(sprites.keys, containsAll(['lamp', 'bridge', 'shared-deck']));
     for (final name in sprites.keys.cast<String>()) {
-      final r = assets.source(name),
-          image = assets.images[sprites[name]['asset']]!;
+      final r = assets.source(name);
+      final file = files[sprites[name]['asset']];
       expect(r.left, greaterThanOrEqualTo(0), reason: name);
       expect(r.top, greaterThanOrEqualTo(0), reason: name);
-      expect(r.right, lessThanOrEqualTo(image.width), reason: name);
-      expect(r.bottom, lessThanOrEqualTo(image.height), reason: name);
+      expect(r.right, lessThanOrEqualTo(file['width']), reason: name);
+      expect(r.bottom, lessThanOrEqualTo(file['height']), reason: name);
       expect(r.width * r.height, greaterThan(0), reason: name);
     }
   });

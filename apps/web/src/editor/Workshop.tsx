@@ -247,7 +247,7 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus, saveSta
         if (suppressPaletteClick.current) { suppressPaletteClick.current = false; return }
         setComponent(kind); chooseTool('place')
       }}>
-      <MaterialIcon id={`component:${kind}`} />
+      <MaterialIcon id={`component:${kind}`} theme={snapshot.document} />
       <span>{COMPONENTS[kind].label}<small>{showCategory && `${CATEGORIES.find(([id]) => id === COMPONENTS[kind].category)?.[1]} · `}{COMPONENTS[kind].width[2]} × {COMPONENTS[kind].height[2]}{COMPONENTS[kind].sources.length ? ' · sensor' : ''}</small></span>
     </button><HelpButton topic={topicForComponent(kind)} onOpen={setHelp} /></div>)}</div>
   }

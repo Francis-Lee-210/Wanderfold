@@ -7,6 +7,8 @@ import 'package:journalocracy_mobile/levels/level_document_v2.dart';
 import 'package:journalocracy_mobile/playtests/protocol.dart';
 import 'package:journalocracy_mobile/public_play/protocol.dart';
 
+import '../support/v2_room.dart';
+
 Object? read(String path) => jsonDecode(
   File('../../packages/contracts/fixtures/$path.json').readAsStringSync(),
 );
@@ -73,9 +75,9 @@ void main() {
   });
 
   test('theme runtime unions remain reviewed, and client overrides cannot widen them', () {
-    expect(localPlaytestComponentsByPack['glowworm-gouache-v1']!.length, 15);
-    expect(localPlaytestComponentsByPack['alpine-gouache-v1']!.length, 14);
-    expect(localPlaytestComponentsByPack['round-door-gouache-v1']!.length, 11);
+    expect(localPlaytestComponentsByPack['glowworm-gouache-v1']!.length, 21);
+    expect(localPlaytestComponentsByPack['alpine-gouache-v1']!.length, 20);
+    expect(localPlaytestComponentsByPack['round-door-gouache-v1']!.length, 16);
     expect(
       localPlaytestComponentsByPack['paper-theatre-v1'],
       contains(ComponentKind.regionStar),
@@ -84,23 +86,10 @@ void main() {
       expect(kinds, isNot(contains(ComponentKind.colourLens)));
       expect(kinds, isNot(contains(ComponentKind.shadowGate)));
     }
-    final source =
-        (read('v2/theme-authoring') as List).first['document'] as Map;
-    (source['entities'] as List).add({
-      'id': 'gate',
-      'kind': 'gate',
-      'definitionVersion': 1,
-      'x': 12,
-      'y': 8,
-      'width': 1,
-      'height': 3,
-      'rotation': 0,
-      'parameters': {'initiallyOpen': false},
-      'binding': null,
-      'activation': null,
-      'track': [],
-    });
-    final level = LevelDocumentV2.parse(source);
+    final room = V2Room()..add(ComponentKind.regionStar, 'region', 12, 8);
+    room.data['assetPackId'] = 'glowworm-gouache-v1';
+    room.data['themeId'] = 'glowworm-outdoor';
+    final level = room.level;
     expect(
       () => validateLocalPlaytestRuntime(
         level,
@@ -108,6 +97,90 @@ void main() {
       ),
       throwsA(isA<PlaytestFormatException>()),
     );
+  });
+
+  test('all six shared mechanisms retain exact QR and fixed public snapshot identity in eight scenes', () {
+    for (final entry in read('v2/theme-shared-mechanisms') as List) {
+      final document = entry['document'] as Map;
+      final level = LevelDocumentV2.parse(document);
+      expect(level.contentHash, entry['sha256']);
+      expect(level.canonical, entry['canonical']);
+      expect(() => validateLocalPlaytestRuntime(level), returnsNormally);
+      final protocol = read('playtests/v2') as Map;
+      final resolved = protocol['resolved'] as Map;
+        (resolved['snapshot'] as Map).addAll(<String, dynamic>{
+        'title': document['title'],
+        'assetPackId': document['assetPackId'],
+        'contentHash': entry['sha256'],
+        'document': document,
+      });
+      final opened = ResolvedPlaytest.parse(
+        resolved,
+        now: DateTime.parse(protocol['clock'] as String),
+      );
+      expect(
+        (opened.snapshot.document as LevelDocumentV2).canonical,
+        level.canonical,
+      );
+      final publicFixture = read('public-play/v2') as Map;
+      final stage = publicFixture['stage'] as Map;
+      stage['document'] = document;
+      stage['version']['sources'] =
+          level.channels.map((channel) => channel.source.name).toSet().toList()
+            ..sort();
+        (stage['version']['snapshot'] as Map).addAll(<String, dynamic>{
+        'title': document['title'],
+        'assetPackId': document['assetPackId'],
+        'contentHash': entry['sha256'],
+      });
+      final publicStage = PublicStage.parse(stage);
+      final grant = PublicPlayEntry.parse(
+        {...stage, 'resultGrant': publicFixture['grant']['resultGrant']},
+        publicStage,
+        now: DateTime.parse(publicFixture['clock'] as String),
+      );
+      expect(
+        (grant.stage.document as LevelDocumentV2).canonical,
+        level.canonical,
+      );
+      expect(
+        () => validateLocalPlaytestRuntime(
+          level,
+          components: localPlaytestComponentsByPack[level.assetPackId]!
+              .difference({ComponentKind.windField}),
+        ),
+        throwsA(isA<PlaytestFormatException>()),
+      );
+      // Model the reviewed capability set shipped before this extension. Older
+      // clients fail closed instead of opening a partially painted snapshot.
+      expect(
+        () => validateLocalPlaytestRuntime(
+          level,
+          components: localPlaytestComponentsByPack[level.assetPackId]!
+              .difference({ComponentKind.resonanceSwitch}),
+        ),
+        throwsA(
+          isA<PlaytestFormatException>().having(
+            (error) => error.message,
+            'message',
+            contains('Update the app'),
+          ),
+        ),
+      );
+      resolved['snapshot']['contentHash'] = '0' * 64;
+      expect(
+        () => ResolvedPlaytest.parse(
+          resolved,
+          now: DateTime.parse(protocol['clock'] as String),
+        ),
+        throwsA(isA<PlaytestFormatException>()),
+      );
+      stage['version']['sources'] = [];
+      expect(
+        () => PublicStage.parse(stage),
+        throwsA(isA<PlaytestFormatException>()),
+      );
+    }
   });
 
   test(

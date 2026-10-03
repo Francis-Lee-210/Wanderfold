@@ -21,7 +21,12 @@ Map<String, dynamic> movingMap(String kind, String pack, int version) {
   moving['definitionVersion'] = version;
   moving['activation'] = version == 2
       ? null
-      : {'x': moving['x'], 'y': (moving['y'] as int) - 1, 'width': moving['width'], 'height': 1};
+      : {
+          'x': moving['x'],
+          'y': (moving['y'] as int) - 1,
+          'width': moving['width'],
+          'height': 1,
+        };
   document['channels'] = (document['channels'] as List)
       .where(
         (channel) =>
@@ -36,6 +41,9 @@ void main() {
   test('moving platform v2 is accepted only in the reviewed theme union', () {
     for (final (kind, pack) in [
       ('railPlatform', 'paper-theatre-v1'),
+      ('railPlatform', 'glowworm-gouache-v1'),
+      ('railPlatform', 'alpine-gouache-v1'),
+      ('railPlatform', 'round-door-gouache-v1'),
       ('pressureLift', 'paper-theatre-v1'),
       ('tiltElevator', 'round-door-gouache-v1'),
     ]) {
@@ -48,7 +56,9 @@ void main() {
         source['assetPackId'] = 'glowworm-gouache-v1';
         expect(
           () => validateLocalPlaytestRuntime(LevelDocumentV2.parse(source)),
-          throwsA(isA<PlaytestFormatException>()),
+          kind == 'railPlatform'
+              ? returnsNormally
+              : throwsA(isA<PlaytestFormatException>()),
         );
       }
     }

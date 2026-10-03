@@ -1,0 +1,19 @@
+Use case: stylized-concept
+Asset type: transparent supplemental sprite atlas for the Alpine Ascent side-scrolling hand-painted platform game.
+Primary request: Create ONE new 1536 by 1024 pixel RGBA atlas with exactly 12 small isolated functional objects in a strict 4-column by 3-row grid of equal 384 by roughly 341 pixel cells. Match the visible existing alpine-props-v2 and rain-props-v2 style references: opaque gouache, broad chiseled dark blue-grey stone, warm ochre timber and worn brass/iron fittings. No scene illustration, no interface.
+Perspective: strict side elevation; the front face is seen straight on, with only a shallow top facet. Every object must be centered in its own cell, fully contained with a generous clear transparent gutter. No objects may touch cell boundaries. Gates are taller than they are wide; decks have a level horizontal walkable top and are wider than tall.
+SNOW objects have a thin uneven dusting of cool ivory snow only on upper surfaces. RAIN objects have no snow, wet dark timber, dark slate stone and a few small olive moss marks. All objects are unlit and matte.
+Cell order, read left to right:
+Row 1 cell 1: snow GATE FRAME, two stone uprights plus flat timber/stone lintel and small brass pulley brackets. Completely transparent EMPTY rectangular doorway, frame only.
+Row 1 cell 2: snow GATE LEAF, a separate tall timber shutter with two thin brass horizontal bands, no frame.
+Row 1 cell 3: snow DECK, one short horizontal timber plank platform with a thin stone lower edge and brass end brackets. No posts, ropes or wheels.
+Row 1 cell 4: snow RESONANCE STONE, squat slate stone with a dark hollow vertical oval cavity and two narrow brass bands, grounded flat base.
+Row 2 cell 1: snow RHYTHM LOCK BOX, squat timber/brass mechanical box with exactly three small circular ivory inlays across the front and a central clasp.
+Row 2 cell 2: snow RAIL END FITTING, small brass bearing plate mounted on a chunky dark stone end support with a short horizontal track socket.
+Row 2 cell 3: rain GATE FRAME, the same functional construction as snow frame but wet stone and timber with no snow; empty transparent doorway.
+Row 2 cell 4: rain GATE LEAF, wet timber shutter, separate leaf only.
+Row 3 cell 1: rain DECK, wet timber short level plank platform with stone lower edge and brass end brackets.
+Row 3 cell 2: rain RESONANCE STONE, squat wet slate stone with hollow vertical oval cavity and narrow brass bands.
+Row 3 cell 3: rain RHYTHM LOCK BOX, wet timber/brass squat box with exactly three round ivory inlays and central clasp.
+Row 3 cell 4: rain RAIL END FITTING, brass bearing plate on wet slate end support, short horizontal socket.
+Constraints: native transparent alpha background; all pixels outside painted objects must be fully transparent, no background plate, fog, halo, glows, cast shadows or vignette. No text, letters, numerals, arrows, characters, UI borders or cell grid lines. No unrelated extra props. No origami, no paper/craft look, no flat vector, no photorealistic or glossy 3D rendering. Use visible opaque gouache pigment facets and simple strong silhouettes.

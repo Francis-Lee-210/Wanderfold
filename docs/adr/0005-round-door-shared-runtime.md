@@ -50,3 +50,13 @@ route, and never restarts the microphone. A 2.4-second output/tail guard rejects
 self-generated pulse sequences while preserving motion. Pause/death cancels the
 phrase. Continuous rescue background music remains suppressed; mechanism locks
 and jumps are silent. Lantern Feast uses the existing 5-3 orchard soundtrack.
+
+
+Ordinary-map amendment, 2026-10-04: the approved [shared-mechanism extension](0004-alpine-ascent-and-reusable-themes.md#2026-10-04-ordinary-shared-mechanism-amendment)
+explicitly expands Round Door authoring/execution to gate, railPlatform,
+windField, stabilityBridge, resonanceSwitch and rhythmLock across pastoral and
+volcanic scenes. The existing gate crops are reused. New ordinary-map rendering
+and station previews use thematic wood/basalt roles and live mechanism state;
+the official `RoundDoorRun` path and story identity retain their own painter.
+This supersedes earlier unchanged-publication-allowlist statements solely for
+these ordinary component combinations, under the existing snapshot protocols.

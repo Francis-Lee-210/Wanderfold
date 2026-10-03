@@ -6,11 +6,15 @@ const provenance = JSON.parse(readFileSync(new URL('sources.json', source)));
 const files = {}, sprites = {};
 for (const row of provenance) {
   const bytes = readFileSync(new URL(`masters/${row.file}`, source));
+  if(row.sha256 && (createHash('sha256').update(bytes).digest('hex')!==row.sha256 || bytes.readUInt32BE(16)!==row.width || bytes.readUInt32BE(20)!==row.height))throw Error(`Changed alpine master ${row.id}`);
+  if(row.promptSha256 && createHash('sha256').update(readFileSync(new URL(row.prompt,source))).digest('hex')!==row.promptSha256)throw Error(`Changed alpine prompt ${row.id}`);
+  for(const [path,expected] of Object.entries(row.referenceHashes ?? {}))if(createHash('sha256').update(readFileSync(new URL(path,root))).digest('hex')!==expected)throw Error(`Changed alpine reference ${path}`);
   files[row.id] = { file: row.file, width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20),
     sha256: createHash('sha256').update(bytes).digest('hex'), ...(row.deferred ? {deferred:true} : {}) };
 }
 function sprite(name, asset, rect) { sprites[name] = { asset, rect }; }
 function full(name, asset) { sprite(name, asset, [0,0,files[asset].width,files[asset].height]); }
+for(const row of provenance)for(const [name,rect] of Object.entries(row.sprites ?? {}))sprite(name,row.id,rect);
 ['hero-torch-idle','hero-torch-0','hero-torch-1','hero-climb-0','hero-climb-1','hero-hammer'].forEach((name,i) =>
   sprite(name,'traveller-alpine-v1',[(i%3)*512,Math.floor(i/3)*512,512,512]));
 for (const [name, asset] of [['rain-background','rain-mountains-v1'],['snow-background','snow-mountains-v1'],
@@ -61,7 +65,8 @@ for(const weather of ['rain','snow'])for(let i=0;i<6;i++) {
 const terrain = (prefix, baselines) => ({ fill:'rock-fill',baseColor:'#343e48',fillWidth:512,fillHeight:342,
   fillPattern:'staggered',fillBlend:32,ribbonScale:.25,ribbonDepth:32,ribbonRise:7,
   surfaces:Object.fromEntries(['flat','up','down'].map((shape,i)=>[shape,{sprite:`${prefix}-${shape}`,baselineStart:i===0?(prefix==='rain'?13:22):baselines[i][0],baselineEnd:i===0?(prefix==='rain'?13:22):baselines[i][1],...(i===0?{scale:.2,depth:32}: {})}])) });
-const manifest = { schemaVersion:1,id:'alpine-gouache-v1',files,sprites,landscapes,
+const sharedGateOpenings=Object.assign({},...provenance.map(row=>row.sharedGateOpenings ?? {}));
+const manifest = { schemaVersion:1,id:'alpine-gouache-v1',files,sprites,landscapes,sharedGateOpenings,
   terrainThemes:{'wet-rock':terrain('rain',[[42,42],[220,44],[40,275]]),
     'snow-rock':terrain('snow',[[43,43],[220,38],[40,288]]),
     'ice-rock':terrain('snow',[[43,43],[220,38],[40,288]]),
@@ -91,6 +96,10 @@ function output(url, bytes) {
 for(const [id,s] of Object.entries(sprites)) {
   const f=files[s.asset],[x,y,w,h]=s.rect;
   if(!f||[x,y,w,h].some(v=>!Number.isInteger(v))||x<0||y<0||w<1||h<1||x+w>f.width||y+h>f.height) throw Error(`Invalid alpine sprite ${id}`);
+}
+for(const [id,opening] of Object.entries(sharedGateOpenings)) {
+ const [x,y,w,h]=opening;
+ if(!sprites[id] || opening.length!==4 || !opening.every(Number.isFinite) || x<0 || y<0 || w<=0 || h<=0 || x+w>1 || y+h>1)throw Error(`Invalid alpine gate opening ${id}`);
 }
 for (const [zone, landscape] of Object.entries(landscapes)) {
   if (JSON.stringify(landscape.bounds)!=='[0,0,1024,2176]' || landscape.density!==3 ||

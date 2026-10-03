@@ -22,7 +22,7 @@ it('accepts both wind definition versions only with explicitly compiled wind sup
     expect(issues.filter(issue => issue.code === 'RUNTIME_COMPONENT')).toHaveLength(name === 'catalogue' ? 0 : 3)
     if (name === 'wind-controls') expect(() => snapshotDocument(document, oldRuntime)).toThrow('does not support')
     for (const assetPackId of ['glowworm-gouache-v1', 'alpine-gouache-v1', 'round-door-gouache-v1'] as const) {
-      expect(() => snapshotDocument({ ...document, assetPackId }, LOCAL_PLAYTEST_RUNTIME)).toThrow('does not support')
+      expect(snapshotDocument({ ...document, assetPackId }, LOCAL_PLAYTEST_RUNTIME).document).toEqual({ ...document, assetPackId })
     }
   }
   expect(LOCAL_PLAYTEST_RUNTIME.components.windField).toEqual([1, 2])

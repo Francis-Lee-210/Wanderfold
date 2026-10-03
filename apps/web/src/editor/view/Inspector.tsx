@@ -146,7 +146,7 @@ export function Inspector({ snapshot, model, run, placingShore, onPlaceShore, re
     <div className="panel-heading"><span>Details</span><span>{snapshot.selectedIds.length ? `${snapshot.selectedIds.length} selected` : 'Map'}</span></div>
     <AuthoringChecks issues={snapshot.playableIssues} document={document} model={model} onFocusTitle={onFocusTitle} />
     {item && definition ? <div className="selected-properties" key={item.id}>
-      <div className="inspector-title"><span className="large-symbol"><MaterialIcon id={`component:${item.kind}`} /></span><div><div className="guide-heading"><h2>{definition.label}</h2><HelpButton topic={topicForComponent(item.kind)} onOpen={onHelp} /></div><p>{definition.category} · {item.width} × {item.height}</p></div></div>
+      <div className="inspector-title"><span className="large-symbol"><MaterialIcon id={`component:${item.kind}`} theme={document} /></span><div><div className="guide-heading"><h2>{definition.label}</h2><HelpButton topic={topicForComponent(item.kind)} onOpen={onHelp} /></div><p>{definition.category} · {item.width} × {item.height}</p></div></div>
       <section className="inspector-section"><h3>Placement</h3><div className="field-pair">
         <NumberField label="Column" value={item.x} min={0} max={document.dimensions.width - item.width} commit={x => run(() => model.move([item.id], x - item.x, 0))} />
         <NumberField label="Row" value={item.y} min={0} max={document.dimensions.height - item.height} commit={y => run(() => model.move([item.id], 0, y - item.y))} />
@@ -189,6 +189,6 @@ export function Inspector({ snapshot, model, run, placingShore, onPlaceShore, re
       {snapshot.selectedIds.length > 1 && <section className="inspector-section"><p>Drag any selected component to move the group. Shift-click changes the selection.</p><button className="delete-button" onClick={() => run(() => model.remove(snapshot.selectedIds))}>Delete selected components</button></section>}
     </>}
     <ResizePanel document={document} resize={resize} onHelp={onHelp} />
-    <details className="inspector-section entity-list"><summary>Scene contents ({document.entities.length})</summary>{document.entities.length ? document.entities.map(entity => <button key={entity.id} aria-pressed={snapshot.selectedIds.includes(entity.id)} onClick={() => model.select([entity.id])}><span className="scene-material"><MaterialIcon id={`component:${entity.kind}`} /><span>{COMPONENTS[entity.kind].label}</span></span><small>{entity.x},{entity.y}</small></button>) : <p className="micro-copy">Choose a component from the palette, then click the map.</p>}</details>
+    <details className="inspector-section entity-list"><summary>Scene contents ({document.entities.length})</summary>{document.entities.length ? document.entities.map(entity => <button key={entity.id} aria-pressed={snapshot.selectedIds.includes(entity.id)} onClick={() => model.select([entity.id])}><span className="scene-material"><MaterialIcon id={`component:${entity.kind}`} theme={document} /><span>{COMPONENTS[entity.kind].label}</span></span><small>{entity.x},{entity.y}</small></button>) : <p className="micro-copy">Choose a component from the palette, then click the map.</p>}</details>
   </aside>
 }

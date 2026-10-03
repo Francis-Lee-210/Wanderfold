@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import type { InjectOptions } from 'fastify'
-import { canonicalHash, createEmptyLevelV1, createLevelV2, parseResolvedPlaytest, parsePublicPlayGrant, parsePublicPlayResult, PUBLIC_PLAY_LIMITS, type LevelDocumentV2 } from '@journalocracy/contracts'
+import { canonicalHash, createEmptyLevelV1, parseResolvedPlaytest, parsePublicPlayGrant, parsePublicPlayResult, PUBLIC_PLAY_LIMITS, type LevelDocumentV2 } from '@journalocracy/contracts'
 import type { PublicPlayGrant, PublicPlayReport } from '@journalocracy/contracts'
 import { buildApp } from '../../src/app.js'
 import { readConfig } from '../../src/config.js'
@@ -75,7 +75,9 @@ describe('public version play grants and correlated results on PostgreSQL', () =
     ['alpine-gouache-v1','alpine-storm'],
     ['round-door-gouache-v1','round-door-volcanic'],
   ] as const)('keeps %s identity through saved versions, QR/PIN, independent review and fixed public play', async (assetPackId,themeId) => {
-    const level:LevelDocumentV2={...createLevelV2('Theme protocol fixture'),assetPackId,themeId,...(assetPackId==='alpine-gouache-v1'?{alpineBackground:'mountain-modules-v1' as const}:{})}
+    const fixtures = JSON.parse(await readFile(new URL('../../../../packages/contracts/fixtures/v2/theme-shared-mechanisms.json', import.meta.url), 'utf8')) as { document: LevelDocumentV2 }[]
+    const level = fixtures.find(entry => entry.document.assetPackId === assetPackId && entry.document.themeId === themeId)!.document
+    expect(level.entities.filter(entity => ['gate', 'railPlatform', 'windField', 'stabilityBridge', 'resonanceSwitch', 'rhythmLock'].includes(entity.kind))).toHaveLength(6)
     const created=await request(alice,'POST','/api/v1/drafts',{requestId:randomUUID(),document:level})
     expect(created.statusCode).toBe(201); const map=created.json()
     const saved=await request(alice,'POST',`/api/v1/drafts/${map.id}/saved-versions`,{requestId:randomUUID(),expectedRevision:1,name:'Original theme',notes:'Protocol fixture'})

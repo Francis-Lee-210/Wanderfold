@@ -699,9 +699,124 @@
       "width": 1536,
       "height": 1024,
       "sha256": "26b5cef7512bfe879832e0c4c640775a2936af873713995513495f52efcaf76a"
+    },
+    "shared-mechanisms-v1": {
+      "file": "shared-mechanisms-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "14da5d47ba38c4023c2a0b30363535c3a97ffc3b2f38f6f6333960c7e665dd3c",
+      "deferred": true
     }
   },
   "sprites": {
+    "shared-gate-frame": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        32,
+        27,
+        369,
+        312
+      ]
+    },
+    "shared-gate-leaf": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        489,
+        45,
+        184,
+        294
+      ]
+    },
+    "shared-deck": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        773,
+        187,
+        413,
+        125
+      ]
+    },
+    "shared-resonance": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        1231,
+        40,
+        247,
+        299
+      ]
+    },
+    "shared-rhythm": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        63,
+        448,
+        306,
+        209
+      ]
+    },
+    "shared-rail-fitting": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        436,
+        414,
+        269,
+        239
+      ]
+    },
+    "rain-shared-gate-frame": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        781,
+        364,
+        375,
+        314
+      ]
+    },
+    "rain-shared-gate-leaf": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        1260,
+        381,
+        183,
+        295
+      ]
+    },
+    "rain-shared-deck": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        21,
+        828,
+        414,
+        126
+      ]
+    },
+    "rain-shared-resonance": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        478,
+        685,
+        252,
+        295
+      ]
+    },
+    "rain-shared-rhythm": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        820,
+        761,
+        301,
+        202
+      ]
+    },
+    "rain-shared-rail-fitting": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        1204,
+        739,
+        270,
+        234
+      ]
+    },
     "hero-torch-idle": {
       "asset": "traveller-alpine-v1",
       "rect": [
@@ -2191,6 +2306,20 @@
         }
       ]
     }
+  },
+  "sharedGateOpenings": {
+    "shared-gate-frame": [
+      0.3224932249322493,
+      0.23397435897435898,
+      0.3604336043360434,
+      0.7403846153846154
+    ],
+    "rain-shared-gate-frame": [
+      0.31733333333333336,
+      0.23248407643312102,
+      0.37333333333333335,
+      0.7452229299363057
+    ]
   },
   "terrainThemes": {
     "wet-rock": {

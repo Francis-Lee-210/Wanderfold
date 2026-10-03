@@ -11,6 +11,8 @@ import '../../levels/level_document_v2.dart';
 import '../glowworm/gouache_assets.dart';
 import '../glowworm/gouache_terrain.dart';
 import '../world/level_simulation.dart';
+import '../world/mechanism_simulation.dart';
+import '../glowworm/gouache_shared_mechanisms.dart';
 import '../flame/paper_mechanisms.dart';
 import '../flame/paper_decorations.dart';
 import '../glowworm/gouache_prism_bridge.dart';
@@ -33,6 +35,9 @@ class AlpineScene extends CustomPainter {
     this.reducedMotion = false,
     this.devicePixelRatio = 1,
     this.cameraTopForInspection,
+    this.mechanismPreview,
+    this.viewport,
+    this.activeTargetId,
     Listenable? repaint,
   }) : super(repaint: Listenable.merge([repaint, landscape, modules]));
   final GouacheAssets assets;
@@ -42,6 +47,10 @@ class AlpineScene extends CustomPainter {
   final AlpineModuleCache? modules;
   final bool reducedMotion;
   final double devicePixelRatio;
+  final MechanismSimulation? mechanismPreview;
+  final Rect? viewport;
+  final String? activeTargetId;
+  MechanismSimulation get mechanisms => mechanismPreview ?? world.mechanisms!;
 
   /// Renderer inspection only; ordinary play follows the simulated player.
   final double Function()? cameraTopForInspection;
@@ -92,16 +101,20 @@ class AlpineScene extends CustomPainter {
       _scenic(c, size);
       return;
     }
-    const width = 720.0;
+    final width = viewport?.width ?? 720.0;
     final scale = size.width / width, height = size.height / scale;
     final p = world.player;
-    final x = (p.x - width * .5)
-        .clamp(0.0, math.max(0.0, world.geometry.width - width))
-        .toDouble();
+    final x =
+        viewport?.left ??
+        (p.x - width * .5)
+            .clamp(0.0, math.max(0.0, world.geometry.width - width))
+            .toDouble();
     // Upward look-ahead keeps the next few landings and hazard warnings visible.
-    final y = (cameraTopForInspection?.call() ?? p.y - height * .72)
-        .clamp(0.0, math.max(0.0, world.geometry.height - height))
-        .toDouble();
+    final y =
+        viewport?.top ??
+        (cameraTopForInspection?.call() ?? p.y - height * .72)
+            .clamp(0.0, math.max(0.0, world.geometry.height - height))
+            .toDouble();
     final view = Rect.fromLTWH(x, y, width, height);
     c.save();
     c.clipRect(Offset.zero & size);
@@ -190,10 +203,11 @@ class AlpineScene extends CustomPainter {
     decorations.paint(c, 'front', view, assets.fallbackAtlas);
     paintPaperMechanisms(
       c,
-      world.mechanisms!,
+      mechanisms,
       view,
       assets.fallbackAtlas,
       excludedKinds: {
+        if (run == null) ...sharedThemeMechanismKinds,
         ...alpineKinds,
         ComponentKind.foldingBridge,
         ComponentKind.prismBridge,
@@ -203,6 +217,17 @@ class AlpineScene extends CustomPainter {
         ComponentKind.fixedLamp,
       },
     );
+    if (run == null) {
+      paintSharedGouacheMechanisms(
+        c,
+        mechanisms,
+        assets,
+        view,
+        activeTargetId: activeTargetId,
+        nearbyTargetIds: world.nearbyStations.toSet(),
+        paintLinks: false,
+      );
+    }
     for (final e in level.entities) {
       if (e.kind != ComponentKind.crumblingLedge &&
           box(e).inflate(160).overlaps(view)) {
@@ -263,7 +288,7 @@ class AlpineScene extends CustomPainter {
   }
 
   void _entity(Canvas c, LevelEntity e) {
-    final b = box(e), state = world.mechanisms!.view(e.id);
+    final b = box(e), state = mechanisms.view(e.id);
     switch (e.kind) {
       case ComponentKind.checkpoint:
       case ComponentKind.goal:

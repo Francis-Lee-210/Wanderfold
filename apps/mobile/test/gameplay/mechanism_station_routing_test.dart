@@ -38,7 +38,7 @@ void _expectCleanGame(LevelGame game) {
 }
 
 void main() {
-  for (final kind in [
+  final originalKinds = [
     ComponentKind.railPlatform,
     ComponentKind.windField,
     ComponentKind.foldingBridge,
@@ -54,9 +54,26 @@ void main() {
     ComponentKind.ambientBloom,
     ComponentKind.pressureLift,
     ComponentKind.regionStar,
-  ]) {
+  ];
+  final cases = <(ComponentKind, String?, String?)>[
+    for (final kind in originalKinds) (kind, null, null),
+    for (final (theme, pack) in [
+      ('glowworm-outdoor', 'glowworm-gouache-v1'),
+      ('alpine-snow', 'alpine-gouache-v1'),
+      ('round-door-pastoral', 'round-door-gouache-v1'),
+    ])
+      for (final kind in [
+        ComponentKind.railPlatform,
+        ComponentKind.windField,
+        ComponentKind.stabilityBridge,
+        ComponentKind.resonanceSwitch,
+        ComponentKind.rhythmLock,
+      ])
+        (kind, theme, pack),
+  ];
+  for (final (kind, theme, pack) in cases) {
     testWidgets(
-      '${kind.name} starts its authorized native family in play despite the legacy touch default',
+      '${theme ?? 'paper'} ${kind.name} starts its authorized native family in play despite the legacy touch default',
       (tester) async {
         tester.view.physicalSize = const Size(844, 390);
         tester.view.devicePixelRatio = 1;
@@ -69,6 +86,10 @@ void main() {
         await preferences.load();
         addTearDown(preferences.dispose);
         final room = V2Room()..add(kind, 'mechanism', 12, 8);
+        if (theme != null) {
+          room.data['themeId'] = theme;
+          room.data['assetPackId'] = pack;
+        }
         final devices = <FakeDevice>[];
         await tester.pumpWidget(
           PreferencesScope(
@@ -111,6 +132,34 @@ void main() {
           isNull,
           reason: 'Starting an available sensor cannot invent a reading.',
         );
+        if (theme != null) {
+          game.setUserPaused(true);
+          await _flush(tester);
+          final pausedAt = game.simulation.ticks;
+          game.update(1 / 60);
+          expect(devices.any((device) => device.active), isFalse);
+          expect(game.simulation.ticks, pausedAt);
+          expect(
+            game.simulation.mechanisms!.view('mechanism').inputValue,
+            isNull,
+          );
+          game.setUserPaused(false);
+          for (var i = 0; i < 10; i++) {
+            game.update(1 / 60);
+          }
+          await _flush(tester);
+          expect(devices.where((device) => device.active), hasLength(1));
+          expect(devices.fold(0, (sum, device) => sum + device.starts), 2);
+          expect(
+            devices.singleWhere((device) => device.active).requested,
+            familiesFor([source]),
+          );
+          expect(
+            game.simulation.mechanisms!.view('mechanism').inputValue,
+            isNull,
+            reason: 'Resuming must start a fresh capture without an old value.',
+          );
+        }
         await tester.pumpWidget(const SizedBox.shrink());
         await _flush(tester);
         expect(devices.any((device) => device.active), isFalse);

@@ -1023,7 +1023,7 @@ describe('theme and scene authoring', () => {
     chooseTheme('glowworm-gouache-v1', 'glowworm-cave')
     expect(model.getSnapshot().document.themeId).toBe('glowworm-cave')
     expect(screen.queryByRole('tab', { name: 'Device experiments' })).not.toBeInTheDocument()
-    expect(screen.queryByRole('tab', { name: 'Sensor stations' })).not.toBeInTheDocument()
+    expect(screen.getByRole('tab', { name: 'Sensor stations' })).toBeInTheDocument()
     fireEvent.change(screen.getByRole('searchbox', { name: 'Search palette' }), { target: { value: 'colony' } })
     expect(screen.getByRole('button', { name: /^Guiding light colony/ })).toBeInTheDocument()
     fireEvent.change(screen.getByLabelText('Scene'), { target: { value: 'glowworm-outdoor' } })

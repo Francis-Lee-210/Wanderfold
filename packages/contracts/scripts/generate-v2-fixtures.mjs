@@ -1,5 +1,5 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { LEVEL_THEMES, ALPINE_BACKGROUND, alpineModuleLayout, createLevelV2, CHANNELS, COMPONENTS, COMPONENT_KINDS, RULES_VERSION, ASSET_PACKS, TERRAIN_KINDS, DECORATION_KINDS, V2_LIMITS, componentDefaults, isMovingMarkedShore, isWindFieldControl, canonicalJson, canonicalHash, parseLevelV2 } from '../dist/index.js';
+import { LEVEL_THEMES, SHARED_THEME_COMPONENTS, ALPINE_BACKGROUND, alpineModuleLayout, createLevelV2, CHANNELS, COMPONENTS, COMPONENT_KINDS, RULES_VERSION, ASSET_PACKS, TERRAIN_KINDS, DECORATION_KINDS, V2_LIMITS, componentDefaults, isMovingMarkedShore, isWindFieldControl, canonicalJson, canonicalHash, parseLevelV2 } from '../dist/index.js';
 
 // Run explicitly after reviewing an intentional format change. Tests consume the
 // committed files and never rewrite expected values during a test run.
@@ -208,7 +208,45 @@ const themeDocuments = await Promise.all(Object.entries(LEVEL_THEMES).map(async 
   parseLevelV2(themed, 'playable');
   return { document: themed, canonical: canonicalJson(themed), sha256: await canonicalHash(themed) };
 }));
+// Additive execution fixtures keep the original empty theme documents and
+// historical canonical identities untouched. All six mechanisms are linked
+// and sensor-bound exactly as authored ordinary maps would be.
+const sharedThemeDocuments = await Promise.all(Object.entries(LEVEL_THEMES).map(async ([themeId, definition]) => {
+  const width = 32, height = 64, count = width * height;
+  const themed = {
+    ...createLevelV2(`Shared mechanisms ${themeId}`), themeId, assetPackId: definition.assetPackId,
+    dimensions: { width, height, tileSize: 32 },
+    terrain: Array.from({ length: count }, (_, index) => Math.floor(index / width) >= 61 ? 'solid' : 'empty'),
+    decorations: { back: Array(count).fill('none'), front: Array(count).fill('none') },
+    channels: [], entities: [], links: [],
+  };
+  if (definition.assetPackId === 'alpine-gouache-v1') themed.alpineBackground = ALPINE_BACKGROUND;
+  const positions = { playerSpawn: [2, 60], goal: [29, 60], checkpoint: [28, 60],
+    gate: [16, 58], railPlatform: [6, 60], windField: [20, 58],
+    stabilityBridge: [12, 60], resonanceSwitch: [4, 60], rhythmLock: [19, 60] };
+  for (const kind of ['playerSpawn', 'goal', 'checkpoint', ...SHARED_THEME_COMPONENTS]) {
+    const d = COMPONENTS[kind], [x, y] = positions[kind], source = d.sources[0];
+    const binding = source ? `shared-${source}` : null;
+    if (source && !themed.channels.some(channel => channel.id === binding)) themed.channels.push({ id: binding, source, fallback: CHANNELS[source].fallback });
+    const moving = isMovingMarkedShore({ kind, definitionVersion: d.version });
+    const wind = isWindFieldControl({ kind, definitionVersion: d.version });
+    themed.entities.push({ id: `shared-${kind}`, kind, definitionVersion: d.version, x, y,
+      width: d.width[2], height: d.height[2], rotation: 0, parameters: componentDefaults(kind), binding,
+      activation: source && !moving && !wind ? { x: Math.max(0, x - 1), y: 58, width: 3, height: 3 } : null,
+      track: d.track === 'none' ? [] : [{ x, y }, { x: x + 3, y }],
+    });
+  }
+  themed.links = [
+    { id: 'shared-shake-toggle', from: 'shared-resonanceSwitch', output: 'pulse', to: 'shared-gate', input: 'toggle' },
+    // Keep each signal independently observable: a held false gate.open
+    // would close the shake-toggled gate on the following fixed tick.
+    { id: 'shared-rhythm-wind', from: 'shared-rhythmLock', output: 'active', to: 'shared-windField', input: 'enabled' },
+  ];
+  parseLevelV2(themed, 'playable');
+  return { document: themed, canonical: canonicalJson(themed), sha256: await canonicalHash(themed) };
+}));
 const outputs = {
+  '../fixtures/v2/theme-shared-mechanisms.json': sharedThemeDocuments,
   '../fixtures/v2/theme-authoring.json': themeDocuments,
   '../fixtures/v2/alpine-modules.json': [12, 17, 31, 64, 65, 512].map(height => ({ height, placements: alpineModuleLayout(height) })),
   '../fixtures/v2/wind-controls.json': {document:windControls,canonical:canonicalJson(windControls),sha256:await canonicalHash(windControls)},

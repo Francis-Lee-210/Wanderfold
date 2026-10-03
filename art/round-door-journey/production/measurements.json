@@ -4163,5 +4163,154 @@
         "pivot": 777.5
       }
     ]
+  },
+  "shared-mechanisms-v1": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "7e43770fd59939083c690a7bfffd27101efe65ab4e768482b98fcf821ceaaf2b",
+    "promptSha256": "a5728d45ed044a9e3e22ade6cf3c0eed951f5e7b404f9e6fc4c94eda491b2ba1",
+    "referenceHashes": {
+      "art/round-door-journey/production/masters/rescue-gate-v1.png": "833c6a14739ffcb9d59d0856853ab59db07942e165f89980e2bbae5cea5269c9",
+      "art/round-door-journey/production/masters/village-props-v2.png": "174f3d234632a6269cc60bae8416c687d891c5d7feeeea893d39af9e873394ee",
+      "art/round-door-journey/production/masters/volcanic-props-v2.png": "7f97191c598e45d35b409b655604de2b13e2cb3dac354bb11c6effd0be22dcac"
+    },
+    "cells": [
+      {
+        "rect": [
+          37,
+          239,
+          396,
+          146
+        ],
+        "inkBounds": [
+          6,
+          5,
+          389,
+          137
+        ],
+        "feet": 137,
+        "height": 132,
+        "pivot": 197.5
+      },
+      {
+        "rect": [
+          478,
+          91,
+          254,
+          346
+        ],
+        "inkBounds": [
+          6,
+          5,
+          248,
+          340
+        ],
+        "feet": 340,
+        "height": 335,
+        "pivot": 127.0
+      },
+      {
+        "rect": [
+          781,
+          203,
+          360,
+          222
+        ],
+        "inkBounds": [
+          6,
+          6,
+          355,
+          217
+        ],
+        "feet": 217,
+        "height": 211,
+        "pivot": 180.5
+      },
+      {
+        "rect": [
+          1194,
+          154,
+          303,
+          284
+        ],
+        "inkBounds": [
+          6,
+          6,
+          297,
+          279
+        ],
+        "feet": 279,
+        "height": 273,
+        "pivot": 151.5
+      },
+      {
+        "rect": [
+          38,
+          700,
+          395,
+          165
+        ],
+        "inkBounds": [
+          6,
+          6,
+          387,
+          158
+        ],
+        "feet": 158,
+        "height": 152,
+        "pivot": 196.5
+      },
+      {
+        "rect": [
+          471,
+          542,
+          266,
+          373
+        ],
+        "inkBounds": [
+          6,
+          6,
+          258,
+          367
+        ],
+        "feet": 367,
+        "height": 361,
+        "pivot": 132.0
+      },
+      {
+        "rect": [
+          775,
+          664,
+          370,
+          234
+        ],
+        "inkBounds": [
+          6,
+          5,
+          364,
+          228
+        ],
+        "feet": 228,
+        "height": 223,
+        "pivot": 185.0
+      },
+      {
+        "rect": [
+          1196,
+          613,
+          307,
+          301
+        ],
+        "inkBounds": [
+          6,
+          6,
+          299,
+          295
+        ],
+        "feet": 295,
+        "height": 289,
+        "pivot": 152.5
+      }
+    ]
   }
 }

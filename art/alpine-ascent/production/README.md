@@ -2,8 +2,8 @@
 
 Issue #55. The selected [concepts](../p1/SELECTION.md), short ochre parka,
 diamond hood and opaque gouache treatment define the final visual baseline.
-The current runtime pack has 96 Mobile masters / 91 named frames and 17 Web
-masters / 65 frames. `masters/` also retains nine geology inputs needed to
+The current runtime pack has 97 Mobile masters / 103 named frames and 18 Web
+masters / 77 frames. `masters/` also retains nine geology inputs needed to
 reproduce the official mountains; these are not runtime overlays.
 
 `sources.json` records exact prompts, tool outputs and references. All painted
@@ -44,3 +44,20 @@ Historical 5-2 evidence has been deleted. The user-authorized
 [final evidence](../../../docs/evidence/2026-09-30-alpine-final/README.md) records
 the accepted revision. [Playtest instructions](../../../docs/ALPINE_PLAYTEST.md) describe
 campaign and isolated inspection entry points.
+
+## Shared themed mechanics
+
+[`masters/shared-mechanisms-v1.png`](masters/shared-mechanisms-v1.png) adds one
+1536×1024 native RGBA atlas using the built-in `image_gen.imagegen` tool.
+The exact request is [`prompts/shared-mechanisms-v1.txt`](prompts/shared-mechanisms-v1.txt).
+Its `sources.json` row records the tool output, master/prompt/reference hashes,
+reviewed crop rectangles and gate openings. The six `shared-*` sprites use thin
+snow over slate/timber/brass; the matching six `rain-shared-*` sprites use wet,
+moss-flecked materials. Gate frame/leaf, deck, resonance stone, rhythm lock box
+and rail fitting remain side-view world objects.
+
+All source pixels and alpha are preserved byte-for-byte. Both client manifests
+include `sharedGateOpenings` for the central door bay; upper pulley fittings are
+frame overlays. This atlas is `deferred: true` and adds 6 MiB of source RGBA only
+when requested. Current exports are 97 Mobile masters / 103 named frames and
+18 Web masters / 77 frames; existing scenery crops and files are unchanged.

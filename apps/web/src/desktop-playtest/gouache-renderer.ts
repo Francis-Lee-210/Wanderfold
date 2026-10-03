@@ -8,10 +8,13 @@ import { drawGouacheTerrain } from '../art/gouache-terrain'
 import { isCaveScene } from '../art/cave-scene'
 import { drawPaperSprite } from '../art/paper-atlas'
 import { decorationVisibility } from '../art/decoration-visibility'
+import { drawThemedMechanism, drawThemedMechanismFeedback, needsSharedMechanismArt, isThemedMechanismKind } from '../art/themed-mechanisms'
 let loading = false
+let sharedLoading = false
 let lightLayer: HTMLCanvasElement | null = null
 export function renderGouacheRuntime(ctx: CanvasRenderingContext2D, size: {width: number; height: number}, level: LevelDocumentV2, state: DesktopState) {
-  if (!loading) { loading = true; void loadGouachePack().catch(() => { loading = false }) }
+  const shared = needsSharedMechanismArt(level)
+  if (!loading || (shared && !sharedLoading)) { loading = true; sharedLoading ||= shared; void loadGouachePack(shared).catch(() => { loading = false; sharedLoading = false }) }
   const scale=size.width/800, height=size.height/scale
   const cameraX=Math.max(0,Math.min(level.dimensions.width*32-800,state.player.x-280))
   const cameraY=Math.max(0,Math.min(level.dimensions.height*32-height,state.player.y-height*.63))
@@ -20,6 +23,7 @@ export function renderGouacheRuntime(ctx: CanvasRenderingContext2D, size: {width
   ctx.fillStyle=cave?'#101b2d':'#718791';ctx.fillRect(0,0,800,height)
   gouacheSprite(ctx,cave?'cave-background':'pasture-background',0,0,800,height)
   ctx.translate(-cameraX,-cameraY)
+  const view = { left: cameraX, top: cameraY, right: cameraX+800, bottom: cameraY+height }
   const policy=decorationVisibility(level)
   const decorations=(layer:'back'|'front')=>{
     for(let row=Math.max(0,Math.floor(cameraY/32));row<Math.min(level.dimensions.height,Math.ceil((cameraY+height)/32));row++)for(let col=Math.max(0,Math.floor(cameraX/32));col<Math.min(level.dimensions.width,Math.ceil((cameraX+800)/32));col++){
@@ -31,10 +35,11 @@ export function renderGouacheRuntime(ctx: CanvasRenderingContext2D, size: {width
   drawGouacheTerrain(ctx,level,cave?'limestone':'pasture',{left:cameraX,top:cameraY,right:cameraX+800,bottom:cameraY+height})
   paintAlpineFallback(ctx,level,state)
   for(const e of level.entities) {
-    if(e.x*32>cameraX+1050||(e.x+e.width)*32<cameraX-250||e.kind==='playerSpawn'||e.kind==='slope')continue
+    if((!isThemedMechanismKind(e.kind)&&(e.x*32>cameraX+1050||(e.x+e.width)*32<cameraX-250))||e.kind==='playerSpawn'||e.kind==='slope')continue
     if(e.kind==='lightSwarm'&&state.cavern)continue
     if(e.kind==='crumblingLedge'&&(state.cavern?.cracks[e.id]??0)>=1)continue
-    gouacheEntity(ctx,e,state.mechanisms.find(v=>v.id===e.id))
+    const mechanism = state.mechanisms.find(v=>v.id===e.id)
+    if (!drawThemedMechanism(ctx,level,e,{mechanism,view,elapsedSeconds:state.elapsedSeconds,feedback:false})) gouacheEntity(ctx,e,mechanism)
   }
   const c=state.cavern
   for(const swarm of c?.swarms??[]) {
@@ -76,6 +81,11 @@ export function renderGouacheRuntime(ctx: CanvasRenderingContext2D, size: {width
     for(const s of c.swarms)hole(s.x,s.y,s.remaining>0?s.radius:50)
     for(const e of level.entities)if(e.kind==='fixedLamp'||e.kind==='checkpoint')hole((e.x+.5)*32,e.y*32-12,Number(e.parameters.radius??200))
     ctx.drawImage(lightLayer,cameraX,cameraY,800,height)
+  }
+  // Status markings remain readable through darkness; they do not illuminate terrain.
+  for (const e of level.entities) if (isThemedMechanismKind(e.kind)) {
+    const mechanism = state.mechanisms.find(v=>v.id===e.id)
+    if (mechanism) drawThemedMechanismFeedback(ctx,level,e,mechanism,view)
   }
   paintMovingMarkedShores(ctx,level,state)
   paintFlameVents(ctx,state)

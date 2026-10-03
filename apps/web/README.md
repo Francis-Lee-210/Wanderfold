@@ -30,7 +30,7 @@ mobile launcher artwork and legacy files remain independent. See the
 and [browser evidence](../../docs/evidence/2026-10-03-wanderfold-web-brand/README.md).
 
 The current React Router workshop separates **Theme** and **Scene** before stage
-creation and in the inspector. Cave/Alpine/Round Door offer the reviewed 15/14/11
+creation and in the inspector. Cave/Alpine/Round Door offer the reviewed 21/20/16
 component unions across all their scenes. Paper Theatre retains its entry and
 tools; 5-3 scenic flows are deferred. Imported components remain editable; a
 mixed unsupported paste is rejected as a whole. Theme conversion previews
@@ -44,6 +44,13 @@ and [verification/evidence](../../docs/evidence/2026-10-03-theme-editor/README.m
 `node apps/web/scripts/theme-authoring-browser-check.mjs` checks the new flows
 with isolated account transport fixtures and captures Chromium/WebKit evidence.
 Real API, protocol reports and physical phone acceptance are recorded separately.
+The [shared-mechanism extension](../../docs/evidence/2026-10-04-shared-theme-mechanisms/README.md)
+adds six existing mechanisms to every scene, including theme icons, canvas and
+desktop state feedback. `src/art/themed-mechanisms.ts` reads the compiled Dart
+snapshot and shares role selection across editor previews and play. Supplemental
+atlases load for their required raster roles; wind is drawn from runtime state.
+Set `THEME_AUTHORING_EVIDENCE_DIRECTORY` to a new evidence folder when rerunning
+the browser script to keep prior records intact.
 
 Camera colour/brightness gameplay was retired on 2026-10-02. Legacy documents
 remain readable, but camera mechanisms/channels cannot create new shared

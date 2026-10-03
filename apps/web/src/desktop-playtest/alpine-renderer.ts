@@ -7,9 +7,12 @@ import type { LevelDocumentV2, LevelEntity } from '@journalocracy/contracts'
 import type { DesktopState, MechanismState } from './types'
 import { alpineHero, alpineEntity, alpineSprite, drawAlpineTerrain, loadAlpinePack } from '../art/alpine-pack'
 import { drawAlpineModules } from '../art/alpine-modules'
+import { drawThemedMechanism, needsSharedMechanismArt } from '../art/themed-mechanisms'
 let loading=false
+let sharedLoading=false
 export function renderAlpineRuntime(ctx:CanvasRenderingContext2D,size:{width:number;height:number},level:LevelDocumentV2,state:DesktopState, fallback: (e:LevelEntity,m:MechanismState,visible:{x:number;y:number;width:number;height:number}) => void) {
-  if(!loading){loading=true;void loadAlpinePack().catch(()=>{loading=false})}
+  const shared=needsSharedMechanismArt(level)
+  if(!loading||(shared&&!sharedLoading)){loading=true;sharedLoading ||= shared;void loadAlpinePack(shared).catch(()=>{loading=false;sharedLoading=false})}
   const width=720,scale=size.width/width,height=size.height/scale,p=state.player
   const x=Math.max(0,Math.min(level.dimensions.width*32-width,p.x-width*.5))
   const y=Math.max(0,Math.min(level.dimensions.height*32-height,p.y-height*.72))
@@ -63,7 +66,8 @@ export function renderAlpineRuntime(ctx:CanvasRenderingContext2D,size:{width:num
   for(const e of level.entities) {
     if(e.kind==='playerSpawn'||e.kind==='slope'||e.kind==='crumblingLedge')continue
     const m=state.mechanisms.find(m=>m.id===e.id)
-    if(!alpineEntity(ctx,e,m,a,rain,state.cavern?.cracks[e.id]??0)&&m)fallback(e,m,{x,y,width,height})
+    if(!drawThemedMechanism(ctx,level,e,{mechanism:m,elapsedSeconds:t,view:{left:x,top:y,right:x+width,bottom:y+height}})
+      &&!alpineEntity(ctx,e,m,a,rain,state.cavern?.cracks[e.id]??0)&&m)fallback(e,m,{x,y,width,height})
   }
   if(a?.anchor){ctx.strokeStyle='#d6a859';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(a.anchor.x,a.anchor.y);ctx.quadraticCurveTo((a.anchor.x+p.x)/2-8,(a.anchor.y+p.y)/2+(a.ropeTaut?0:12),p.x,p.y+4);ctx.stroke()}
   const torch=!rain&&!!state.cavern,walking=p.grounded&&Math.abs(p.velocityX)>8

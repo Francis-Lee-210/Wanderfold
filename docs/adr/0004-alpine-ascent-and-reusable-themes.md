@@ -155,3 +155,22 @@ scores without any rain or wind layer. Camp's warm melody and the summit score
 remain unchanged. Existing asset paths and region hashes remain stable. The
 recording-compatible playback route, Music/Sound effects separation and
 physical microphone acceptance requirements above remain in force.
+
+## 2026-10-04 ordinary shared-mechanism amendment
+
+The user approved opening gate, railPlatform, windField, stabilityBridge,
+resonanceSwitch and rhythmLock to all eight Cave, Alpine and Round Door scenes.
+This explicitly expands their authoring unions to 21, 20 and 16 and their
+independently reviewed execution profiles. Rail/wind allow V1 and V2; the other
+four allow V1. Canonical definitions, input families, parameters, interfaces,
+pack IDs and historical snapshot hashes retain their existing identities.
+
+Web and Flutter each use a shared six-kind theme painter in ordinary maps and
+previews. Source atlases carry crops/provenance; runtime state owns open/closed,
+blocked, moving, charge, disappearance, cooldown and beat feedback. Current
+rail positions drive culling. Alpine ordinary paths replace the six Paper
+fallbacks once; official stage paths keep their painters. Round Door reuses its
+existing stone arch and iron gate. Supplemental textures load only when their
+mapped roles are needed. Release matching clients/assets before the production
+API advertises these combinations. See [verification and remaining device
+acceptance](../evidence/2026-10-04-shared-theme-mechanisms/README.md).

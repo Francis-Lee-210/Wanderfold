@@ -11,8 +11,10 @@ import '../flame/paper_transport_platforms.dart';
 import '../glowworm/gouache_assets.dart';
 import '../glowworm/gouache_prism_bridge.dart';
 import '../glowworm/gouache_terrain.dart';
+import '../glowworm/gouache_shared_mechanisms.dart';
 import '../world/flame_mechanics.dart';
 import '../world/level_simulation.dart';
+import '../world/mechanism_simulation.dart';
 
 const roundDoorMapAssetIds = {
   'basalt-crumble-v2',
@@ -37,10 +39,17 @@ class RoundDoorMapScene {
     required this.assets,
     required this.world,
     this.reducedMotion = false,
+    this.mechanismPreview,
+    this.viewport,
+    this.activeTargetId,
   });
   final GouacheAssets assets;
   final LevelSimulation world;
   final bool reducedMotion;
+  final MechanismSimulation? mechanismPreview;
+  final Rect? viewport;
+  final String? activeTargetId;
+  MechanismSimulation get mechanisms => mechanismPreview ?? world.mechanisms!;
   bool get pastoral => world.mechanisms!.level.themeId != 'round-door-volcanic';
 
   void _sprite(Canvas canvas, String name, Rect rect, {double opacity = 1}) =>
@@ -115,14 +124,20 @@ class RoundDoorMapScene {
 
   void paint(Canvas canvas, Size size) {
     final level = world.mechanisms!.level;
-    final scale = math.min(size.width / 768, size.height / 432);
+    final scale = viewport == null
+        ? math.min(size.width / 768, size.height / 432)
+        : size.width / viewport!.width;
     final width = size.width / scale, height = size.height / scale;
-    final x = (world.player.x - width * .45)
-        .clamp(0.0, math.max(0, world.geometry.width - width))
-        .toDouble();
-    final y = (world.player.y - height * .6)
-        .clamp(0.0, math.max(0, world.geometry.height - height))
-        .toDouble();
+    final x =
+        viewport?.left ??
+        (world.player.x - width * .45)
+            .clamp(0.0, math.max(0, world.geometry.width - width))
+            .toDouble();
+    final y =
+        viewport?.top ??
+        (world.player.y - height * .6)
+            .clamp(0.0, math.max(0, world.geometry.height - height))
+            .toDouble();
     final view = Rect.fromLTWH(x, y, width, height);
     canvas.save();
     canvas.clipRect(Offset.zero & size);
@@ -154,8 +169,17 @@ class RoundDoorMapScene {
         );
       }
     }
+    paintSharedGouacheMechanisms(
+      canvas,
+      mechanisms,
+      assets,
+      view,
+      activeTargetId: activeTargetId,
+      nearbyTargetIds: world.nearbyStations.toSet(),
+    );
     for (final entity in level.entities) {
-      final state = world.mechanisms!.view(entity.id);
+      if (sharedThemeMechanismKinds.contains(entity.kind)) continue;
+      final state = mechanisms.view(entity.id);
       final bounds = Rect.fromLTWH(
         entity.x * 32.0,
         entity.y * 32.0,
@@ -189,13 +213,6 @@ class RoundDoorMapScene {
       switch (entity.kind) {
         case ComponentKind.spikeUp:
           _sprite(canvas, 'volcanic-spikes', bounds);
-        case ComponentKind.gate:
-          _sprite(
-            canvas,
-            'gate-frame',
-            Rect.fromLTWH(bounds.center.dx - 48, bounds.bottom - 150, 96, 150),
-          );
-          if (!state.active) _sprite(canvas, 'gate-leaf', bounds);
         case ComponentKind.foldingBridge:
           canvas.save();
           canvas.translate(bounds.left, bounds.top);

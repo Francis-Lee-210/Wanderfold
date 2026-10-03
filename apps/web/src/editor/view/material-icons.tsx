@@ -1,8 +1,9 @@
-import type { ComponentKind, DecorationKind, TerrainKind } from '@journalocracy/contracts'
+import { SHARED_THEME_COMPONENTS } from '@journalocracy/contracts'
+import type { ComponentKind, DecorationKind, TerrainKind, LevelDocumentV2 } from '@journalocracy/contracts'
 import type { ReactNode } from 'react'
 
 export type MaterialIconId = `component:${ComponentKind}` | `terrain:${TerrainKind}` | `decoration:${DecorationKind}`
-export interface MaterialIconProps { id: MaterialIconId; className?: string }
+export interface MaterialIconProps { id: MaterialIconId; className?: string; theme?: Pick<LevelDocumentV2, 'assetPackId' | 'themeId'> }
 
 const C = { ink: '#223c42', paper: '#f0e6d2', teal: '#5c8b7a', mist: '#b9cdcb', coral: '#aa5250', amber: '#eab85f' }
 
@@ -317,11 +318,58 @@ const glyphs: Record<MaterialIconId, ReactNode> = {
 // eslint-disable-next-line react-refresh/only-export-components -- The offline atlas enumerates the same complete icon source as the palette.
 export const MATERIAL_ICON_IDS: readonly MaterialIconId[] = Object.freeze(Object.keys(glyphs) as MaterialIconId[])
 
+function ThemedGlyph({ id, theme }: { id: MaterialIconId; theme: NonNullable<MaterialIconProps['theme']> }) {
+  const cave = theme.assetPackId === 'glowworm-gouache-v1'
+  const alpine = theme.assetPackId === 'alpine-gouache-v1'
+  const volcanic = theme.themeId === 'round-door-volcanic'
+  const snowy = alpine && theme.themeId !== 'alpine-rain'
+  const wood = volcanic ? '#665045' : alpine ? '#9a713d' : '#866c48'
+  const stone = volcanic ? '#51484a' : cave ? '#758c83' : '#85858b'
+  const metal = volcanic ? '#b37f57' : '#d5b573'
+  const light = cave ? '#8fd9c8' : '#f1d18d'
+  switch (id) {
+    case 'component:gate': return <>
+      <path d="M6 35V16Q6 5 20 4Q34 5 34 16V35H28V16Q28 10 20 10Q12 10 12 16V35Z" fill={stone} />
+      <path d="M14 15H26V34H14Z" fill={wood} /><path d="M18 16V33M22 16V33M14 22H26M14 29H26" stroke={metal} />
+      {snowy && <path d="M7 13Q10 3 20 4Q30 3 33 13L29 11L25 8L20 9L15 8L11 12Z" fill="#edf2ef" stroke="#edf2ef" />}
+    </>
+    case 'component:railPlatform': return <>
+      <path d="M4 29H36M7 26V32M33 26V32" stroke={metal} />
+      <path d="M9 17H30V24H9Z" fill={wood} /><path d="M14 18V23M20 18V23M26 18V23" stroke={metal} />
+      <circle cx="13" cy="27" r="2" fill={stone} /><circle cx="26" cy="27" r="2" fill={stone} />
+      {snowy && <path d="M9 17L14 15L18 17L23 15L30 17" stroke="#edf2ef" strokeWidth="3" />}
+    </>
+    case 'component:windField': return <>
+      <path d="M10 5H5V10M30 5H35V10M5 30V35H10M35 30V35H30" stroke={stone} />
+      <path d="M9 13H25Q32 13 30 9Q28 5 25 9M8 20H29Q35 20 33 25Q31 29 28 25M11 28H21" stroke={light} strokeWidth="2.5" />
+      <path d="M14 10L17 13L14 16M17 25L20 28L17 31" stroke={metal} />
+    </>
+    case 'component:stabilityBridge': return <>
+      <path d="M4 27H36V31H4Z" fill={wood} /><path d="M10 27V31M17 27V31M24 27V31M31 27V31" stroke={metal} />
+      <path d="M5 25L9 16M15 25L20 9M26 25L31 16" stroke={light} strokeDasharray="2 3" />
+      <circle cx="20" cy="9" r="4" fill={light} /><path d="M17 9L19 11L23 7" stroke={stone} />
+    </>
+    case 'component:resonanceSwitch': return <>
+      <path d="M12 30L8 18L16 8L27 11L32 25L25 32Z" fill={stone} />
+      <path d="M13 20L20 15L27 20L21 27Z" stroke={metal} /><path d="M15 24L20 18L25 23" stroke={light} />
+      <path d="M5 16L3 20L5 25M35 16L37 20L35 25" stroke={light} />
+    </>
+    case 'component:rhythmLock': return <>
+      <path d="M7 12H33V33H7Z" fill={volcanic ? stone : wood} /><path d="M11 12V8Q20 3 29 8V12" stroke={metal} />
+      {[12, 20, 28].map(x => <circle key={x} cx={x} cy="21" r="2.6" fill={light} />)}
+      <path d="M12 29H28M7 16H33" stroke={metal} />
+    </>
+    default: return <>{glyphs[id]}</>
+  }
+}
+
 /** The palette and offline atlas serialize this same, self-contained SVG. */
-export function MaterialIcon({ id, className }: MaterialIconProps) {
+export function MaterialIcon({ id, className, theme }: MaterialIconProps) {
+  const themed = theme && ['glowworm-gouache-v1', 'alpine-gouache-v1', 'round-door-gouache-v1'].includes(theme.assetPackId) && SHARED_THEME_COMPONENTS.some(kind => id === `component:${kind}`)
   return <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="32" height="32"
     className={className ? `material-icon ${className}` : 'material-icon'} data-material-icon={id}
+    data-theme-icon={themed ? theme.themeId ?? theme.assetPackId : undefined}
     aria-hidden="true" focusable="false" fill="none" stroke={C.ink} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    {glyphs[id]}
+    {themed ? <ThemedGlyph id={id} theme={theme} /> : glyphs[id]}
   </svg>
 }

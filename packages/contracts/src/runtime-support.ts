@@ -1,6 +1,12 @@
 import { ALPINE_BACKGROUND } from './alpine-background.js';
 import type { LevelDocumentV2, RuntimeSupport } from './level-v2.js';
 
+// Explicitly reviewed versions; palette membership never grants execution.
+const SHARED_THEME_RUNTIME_COMPONENTS = {
+  gate: 1, railPlatform: [1, 2], windField: [1, 2],
+  stabilityBridge: 1, resonanceSwitch: 1, rhythmLock: 1,
+} as const;
+
 /** Reviewed execution manifests, intentionally independent of catalogue membership. */
 export const WORKSHOP_RUNTIME_PROFILES: Readonly<Record<string, RuntimeSupport>> = {
   'paper-theatre-v1': {
@@ -18,6 +24,7 @@ export const WORKSHOP_RUNTIME_PROFILES: Readonly<Record<string, RuntimeSupport>>
   'glowworm-gouache-v1': {
     schemaVersions: [2], rulesVersions: ['swaybound-1'], assetPacks: ['glowworm-gouache-v1'],
     components: {
+      ...SHARED_THEME_RUNTIME_COMPONENTS,
       playerSpawn: 1, goal: 1, checkpoint: 1, slope: 1, slideZone: 1,
       headlamp: 1, lightSwarm: 1, fixedLamp: 1, glowThread: 1,
       crumblingLedge: 1, lowArch: 1, spikeUp: [1, 2],
@@ -28,6 +35,7 @@ export const WORKSHOP_RUNTIME_PROFILES: Readonly<Record<string, RuntimeSupport>>
     schemaVersions: [2], rulesVersions: ['swaybound-1'], assetPacks: ['alpine-gouache-v1'],
     alpineBackgrounds: [ALPINE_BACKGROUND],
     components: {
+      ...SHARED_THEME_RUNTIME_COMPONENTS,
       playerSpawn: 1, goal: 1, checkpoint: 1, slope: 1, headlamp: 1,
       crumblingLedge: 1, rockfall: 1, avalanche: 1, blizzard: 1,
       fallZone: 1, climbWall: 1, piton: 1, foldingBridge: 1, prismBridge: [1, 2],
@@ -36,6 +44,7 @@ export const WORKSHOP_RUNTIME_PROFILES: Readonly<Record<string, RuntimeSupport>>
   'round-door-gouache-v1': {
     schemaVersions: [2], rulesVersions: ['swaybound-1'], assetPacks: ['round-door-gouache-v1'],
     components: {
+      ...SHARED_THEME_RUNTIME_COMPONENTS,
       playerSpawn: 1, goal: 1, checkpoint: 1, crumblingLedge: 1,
       rockfall: 1, flameVent: 1, spikeUp: [1, 2], gate: 1,
       tiltElevator: [1, 2], foldingBridge: 1, prismBridge: [1, 2],

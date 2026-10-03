@@ -6,7 +6,7 @@ import { analyzeResize, fitMapContent } from './resize-analysis'
 
 describe('theme authoring policy', () => {
   it('uses one union per pack and leaves the Paper palette unchanged', () => {
-    expect(Object.values(THEME_AUTHORING_COMPONENTS).map(kinds => kinds.length)).toEqual([15, 14, 11])
+    expect(Object.values(THEME_AUTHORING_COMPONENTS).map(kinds => kinds.length)).toEqual([21, 20, 16])
     expect(authoringComponents('paper-theatre-v1')).toEqual(COMPONENT_KINDS.filter(kind => !['compassBeacon', 'colourLens', 'shadowGate'].includes(kind)))
     for (const pack of Object.keys(THEME_AUTHORING_COMPONENTS) as (keyof typeof THEME_AUTHORING_COMPONENTS)[]) {
       const editor = new EditorModel(blankThemeSheet('Union', defaultThemeProfile(pack), { width: 32, height: 64, tileSize: 32 }))
