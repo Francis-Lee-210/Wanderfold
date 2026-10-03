@@ -1,0 +1,59 @@
+{
+  "mode": "Real keyboard input; production compiled Dart runtime; no injected player or mechanism state",
+  "initial": {
+    "phase": "playing",
+    "paused": false,
+    "player": {
+      "x": 80,
+      "y": 434,
+      "velocityX": 0,
+      "velocityY": 0,
+      "grounded": true
+    },
+    "tick": 3,
+    "deaths": 0,
+    "attempts": 1,
+    "mechanismCount": 4
+  },
+  "plateau": {
+    "phase": "playing",
+    "paused": false,
+    "player": {
+      "x": 550.9388888888925,
+      "y": 338,
+      "velocityX": 118.66666666666664,
+      "velocityY": 0,
+      "grounded": true
+    },
+    "tick": 305,
+    "deaths": 0,
+    "attempts": 1,
+    "mechanismCount": 4
+  },
+  "starts": [
+    {
+      "dimensions": {
+        "width": 32,
+        "height": 18,
+        "tileSize": 32
+      },
+      "entityCount": 4
+    }
+  ],
+  "last": {
+    "phase": "completed",
+    "paused": false,
+    "player": {
+      "x": 918.3138888888974,
+      "y": 434,
+      "velocityX": 0,
+      "velocityY": 0,
+      "grounded": true
+    },
+    "tick": 545,
+    "deaths": 0,
+    "attempts": 1,
+    "mechanismCount": 4
+  },
+  "advances": 266
+}

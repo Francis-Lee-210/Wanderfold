@@ -111,7 +111,7 @@ export function boundaryScenarios() {
         await page.getByRole('button', { name: 'Select tool', exact: true }).click(); await clickCell(page, 8, 8)
         await page.getByRole('button', { name: 'Zoom out', exact: true }).click(); await page.getByRole('button', { name: 'Zoom out', exact: true }).click(); await twoFrames(page)
         const camera = await viewState(page), before = await historyState(page), original = { originX: 0, originY: 0, width: 32, height: 18 }
-        await page.getByRole('button', { name: 'Edit map boundary', exact: true }).click()
+        await page.locator('.stage-heading').getByRole('button', { name: 'Adjust map size', exact: true }).click()
         assert.equal(await page.getByRole('button', { name: /^Resize .* boundary$/ }).count(), 8)
         let target = original
         for (const [edge, dx, dy] of edges) {
@@ -121,7 +121,7 @@ export function boundaryScenarios() {
         }
         await assertUnchanged(page, source, before, 'Eight handle previews'); assert.deepEqual(await viewState(page), camera)
         await page.screenshot({ path: ctx.path('all-pointer-handles.png'), fullPage: true }); await cancelWindow(page)
-        await page.getByRole('button', { name: 'Edit map boundary', exact: true }).click(); target = original
+        await page.locator('.stage-heading').getByRole('button', { name: 'Adjust map size', exact: true }).click(); target = original
         for (const [edge, dx, dy] of edges) {
           const handle = page.getByRole('button', { name: `Resize ${edge} boundary`, exact: true }); await handle.focus()
           if (dx) await page.keyboard.press(dx < 0 ? 'ArrowLeft' : 'ArrowRight')
@@ -132,9 +132,9 @@ export function boundaryScenarios() {
         target = adjust(target, 'left', -10, 0); assert.deepEqual(await proposed(page), target)
         await page.keyboard.press('Escape'); await assertUnchanged(page, source, before, 'Keyboard Escape cancellation')
         assert.deepEqual(await viewState(page), camera)
-        await page.getByRole('button', { name: 'Edit map boundary', exact: true }).click()
-        await dragHandle(page, 'left', -2.4, 0, { cancel: true }); await assertUnchanged(page, source, before, 'Escape during captured pointer drag')
-        await page.getByRole('button', { name: 'Edit map boundary', exact: true }).click()
+        await page.locator('.stage-heading').getByRole('button', { name: 'Adjust map size', exact: true }).click()
+        await dragHandle(page, 'left', -2.4, 0, { cancel: true }); await assertUnchanged(page, source, before, 'Escape during captured pointer drag'); await cancelWindow(page)
+        await page.locator('.stage-heading').getByRole('button', { name: 'Adjust map size', exact: true }).click()
         await dragHandle(page, 'left', -2.4, 0); await dragHandle(page, 'top', 0, -1.4)
         const applied = { originX: -2, originY: -1, width: 34, height: 19 }
         assert.deepEqual(await proposed(page), applied)
@@ -184,14 +184,14 @@ export function boundaryScenarios() {
         await stageWindow(page, { originX: 0, originY: 0, width: 32, height: 18 }); await applyWindow(page)
         await assertUnchanged(page, source, before, 'True no-op apply')
         for (const [target, error] of [[{ originX: '', originY: 0, width: 32, height: 18 }, /safe whole-number/], [{ originX: 0, originY: 0, width: 1365, height: 1024 }, /16,384/], [{ originX: Number.MAX_SAFE_INTEGER, originY: 0, width: 32, height: 18 }, /safe whole-number/]]) {
-          await stageWindow(page, target); await page.getByRole('alert').filter({ hasText: error }).waitFor()
+          await stageWindow(page, target); await page.getByRole('alert').filter({ hasText: error }).first().waitFor()
           assert.equal(await page.getByRole('button', { name: 'Apply resize', exact: true }).isDisabled(), true)
           await cancelWindow(page); await assertUnchanged(page, source, before, 'Invalid boundary rejected')
         }
         const target = { originX: 0, originY: 0, width: 40, height: 24 }; await stageWindow(page, target)
         await page.getByLabel('Level title', { exact: true }).fill('Later fictional revision'); await page.getByLabel('Level title', { exact: true }).press('Tab')
         const changed = { ...source, title: 'Later fictional revision' }, changedHistory = await historyState(page)
-        await applyWindow(page); await page.getByRole('alert').filter({ hasText: /map changed after this preview/ }).waitFor()
+        await applyWindow(page); await page.getByRole('alert').filter({ hasText: /map changed after this preview/ }).first().waitFor()
         await assertUnchanged(page, changed, changedHistory, 'First apply refreshes a stale preview')
         await applyWindow(page); assert.deepEqual(await exportMap(page), expectedWindow(changed, target))
         await undo(page).click(); assert.deepEqual(await exportMap(page), changed, 'One undo removes only the resize after the independent title edit')
@@ -208,11 +208,11 @@ export function boundaryScenarios() {
         const changed = { ...source, title: '界'.repeat(80) }, before = await historyState(page)
         const bytes = Buffer.byteLength(contracts.canonicalJson(expectedWindow(changed, target)))
         assert.ok(bytes > contracts.V2_LIMITS.bytes)
-        await applyWindow(page); await page.getByRole('alert').filter({ hasText: /512 KiB/ }).waitFor()
+        await applyWindow(page); await page.getByRole('alert').filter({ hasText: /512 KiB/ }).first().waitFor()
         assert.equal(await page.getByRole('button', { name: 'Apply resize', exact: true }).isDisabled(), true)
         await assertUnchanged(page, changed, before, 'Stale content overflow rejected')
         await cancelWindow(page); await stageWindow(page, target)
-        await page.getByRole('alert').filter({ hasText: /512 KiB/ }).waitFor()
+        await page.getByRole('alert').filter({ hasText: /512 KiB/ }).first().waitFor()
         await assertUnchanged(page, changed, before, 'Fresh byte-overflow preview rejected')
         await writeJson(ctx.path('rejected-proposal.json'), { target, canonicalBytes: bytes, cellCount: target.width * target.height })
         await page.screenshot({ path: ctx.path('byte-preflight-rejection.png'), fullPage: true })
@@ -222,7 +222,11 @@ export function boundaryScenarios() {
   ]
 }
 export async function runBoundaryBrowserChecks() {
-  return runSuite('734-w07-map-boundary', boundaryScenarios(), [
+  return runSuite('734-w07-map-boundary', boundaryScenarios().map(scenario => ({ ...scenario, preserveLegacyMovingShore: true, async run(ctx) {
+    const panel = inspector(ctx.page).locator('.resize-panel'); if (!await panel.evaluate(node => node.open)) await panel.locator(':scope > summary').click()
+    const advanced = panel.locator('.resize-advanced'); if (!await advanced.evaluate(node => node.open)) await advanced.locator(':scope > summary').click()
+    await scenario.run(ctx)
+  } })), [
     'apps/web/src/editor/core/editor-model.ts', 'apps/web/src/editor/core/resize-analysis.ts',
     'apps/web/src/editor/Workshop.tsx', 'apps/web/src/editor/view/Inspector.tsx',
     'apps/web/src/editor/view/BoundaryHandles.tsx', 'apps/web/src/editor/view/MapCanvas.tsx',

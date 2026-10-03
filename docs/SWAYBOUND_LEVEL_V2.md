@@ -4,7 +4,7 @@
 
 The TypeScript contract, structural JSON Schema, catalogue, fixtures and validation are implemented. Mobile runs both V1 and V2, including the twenty bundled campaign/laboratory maps. V2 Dart parsing, compiled behaviours, editor controls and immutable snapshot endpoints are connected. See [runtime rules](SWAYBOUND_V2_RUNTIME.md) and [campaign evidence](evidence/2026-09-09-campaign/README.md); these software results do not establish physical sensor or device-performance acceptance.
 
-`schemaVersion: 2` selects this format, `rulesVersion: "swaybound-1"` selects the initial simulation rules, and `assetPackId` selects `paper-theatre-v1` or `pixel-ruins-v1`. These are declared pack identities, not evidence that both production packs are delivered. The current runtime support gate rejects packs or components missing from its supplied manifest.
+`schemaVersion: 2` selects this format, `rulesVersion: "swaybound-1"` selects the initial simulation rules, and `assetPackId` identifies a versioned pack in the shared catalogue. `pixel-ruins-v1` remains readable for historical documents but was removed from the Workshop's available themes on 2026-10-03. Declared pack identities are not evidence that production packs are delivered. The current runtime support gate rejects packs or components missing from its supplied manifest.
 
 All authored numbers are bounded integers. Times use milliseconds, positions/footprints use grid cells, speed/force use logical pixel units, and processed sensor values use normalized thousandths. Floating-point physics and physical sensor units remain inside runtime/input adapters. Canonical JSON still preserves array order; signal evaluation separately has a deterministic order so reordering authoring arrays cannot reorder dependency evaluation.
 
@@ -12,9 +12,9 @@ All authored numbers are bounded integers. Times use milliseconds, positions/foo
 
 | Property | Accepted range |
 | --- | --- |
-| Width × height | 16–128 × 12–64 cells |
+| Width × height | 16–512 × 12–512 cells, subject to the cell budget |
 | Tile size | Exactly 32 logical pixels |
-| Terrain and each decoration layer | Exactly width × height row-major cells; at most 8,192 |
+| Terrain and each decoration layer | Exactly width × height row-major cells; at most 16,384 |
 | Components | At most 256 |
 | Declared processed channels | At most 32 |
 | Signal links | At most 512 |
@@ -30,6 +30,51 @@ IDs are unique within their respective entity, channel or link namespace. Unknow
 ## Root document
 
 Every root field is required: `schemaVersion`, `rulesVersion`, `assetPackId`, `title`, `dimensions`, `terrain`, `decorations`, `channels`, `entities`, `links`.
+
+`themeId` and `alpineBackground` are optional presentation fields. Explicit
+`glowworm-outdoor` / `glowworm-cave` select the scene independently of headlamps.
+Legacy cave documents without `themeId` retain their existing headlamp inference;
+loading, restoring or saving does not insert a new field. All eight registered
+scenes must match their declared pack.
+
+`alpineBackground: "mountain-modules-v1"` is allowed only for the four Alpine
+scenes at width 32 and height 12–512. The ordinary cell/byte budget still applies.
+Absent fields preserve old Alpine appearance, dimensions and canonical hashes.
+The field versions decorative far-background pixels and their frozen layout;
+it never generates platforms, walls, collision or hazards. Background changes
+change the hash of the new draft, never an earlier Level Snapshot, Saved Version
+or Approved Version.
+
+## Theme authoring and execution profiles
+
+Paper Theatre retains its current entry and authoring tools. Cave (outdoors,
+cavern), Alpine (rain, snowline, storm, cliff) and Round Door (pastoral, volcanic)
+use `THEME_AUTHORING_COMPONENTS`: 15, 14 and 11 entity kinds respectively,
+including spawn, goal and checkpoint. Each pack shares its union across scenes.
+Terrain remains empty/solid/oneWay. Non-Paper packs offer no new Paper decoration;
+None still clears historical decoration.
+
+Palette, search, clicks, drops, clipboard and editor-model commands all use the
+same new-authoring policy. A mixed unsupported paste fails atomically. Import,
+restore, movement, properties, deletion and undo preserve historical content.
+Changing theme previews retained kinds and cropped paint; structural loss blocks
+application. Cancel changes nothing; applying creates one undo record. Legacy
+Alpine maps only adopt width 32 when the author explicitly chooses modules.
+New Alpine sheets start at 32×64 with modules; other new sheets start at 32×18.
+
+Remote grants use `WORKSHOP_RUNTIME_PROFILES`, independently of palette
+visibility and catalogue membership. API create/approval/public grants and Mobile
+QR/public parsing reject undeclared packs, component versions and backgrounds.
+Existing experimental Paper support remains; retired camera channels remain
+unsupported. Older clients fail closed and newer clients explain when an update
+is required. No new tables, columns or general version-negotiation endpoint are
+introduced. The existing `playtest_snapshot_versions` CHECK has a
+constraint-only migration adding the three ordinary theme packs alongside
+Paper and historical Pixel. The user approved this scope adjustment on
+3 October 2026; it is applied to the dedicated test and local app databases,
+with the full integration suite verified in the test database.
+The production release must apply the same migration. It does not rewrite
+documents, snapshots or hashes.
 
 Terrain cells are `empty`, `solid` or `oneWay`. `decorations.back` and `decorations.front` use `none`, `grass`, `fan`, `cloud`, `gear` or `star`; they never create collision. Skin-specific tiles and neighbour-based edge selection belong to asset/rendering modules.
 

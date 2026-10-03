@@ -1,0 +1,3282 @@
+{
+  "baselineScreenshotOnly": false,
+  "environment": "Isolated, contract-consistent fictional transport; no real accounts or database",
+  "sourceState": "Current working tree at verification time; uncommitted changes may be present",
+  "zoomLimit": "1024x576 at device scale 1.25 is layout emulation; native browser zoom is separate",
+  "sourceBaseCommit": "0e642bd4735920fca536edc4027fb1f269bb0212",
+  "testedAt": "2026-10-03T09:35:38.292Z",
+  "browsers": [
+    {
+      "name": "chromium",
+      "geometry": [
+        {
+          "label": "chromium 1440x900 loaded long metadata",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "footer": {
+            "x": 131,
+            "y": 807.71875,
+            "width": 1178,
+            "height": 69.28125,
+            "right": 1309,
+            "bottom": 877
+          },
+          "header": {
+            "x": 131,
+            "y": 23,
+            "width": 1178,
+            "height": 108.59375,
+            "right": 1309,
+            "bottom": 131.59375
+          },
+          "body": {
+            "x": 131,
+            "y": 131.59375,
+            "width": 1178,
+            "height": 676.125,
+            "right": 1309,
+            "bottom": 807.71875
+          },
+          "pageScrollWidth": 1440,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 926.953125,
+              "y": 823.109375,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 1026.390625,
+              "y": 823.109375,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 1168.625,
+              "y": 823.109375,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "chromium 1440x900 body scrolled",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "footer": {
+            "x": 131,
+            "y": 807.71875,
+            "width": 1178,
+            "height": 69.28125,
+            "right": 1309,
+            "bottom": 877
+          },
+          "header": {
+            "x": 131,
+            "y": 23,
+            "width": 1178,
+            "height": 108.59375,
+            "right": 1309,
+            "bottom": 131.59375
+          },
+          "body": {
+            "x": 131,
+            "y": 131.59375,
+            "width": 1178,
+            "height": 676.125,
+            "right": 1309,
+            "bottom": 807.71875
+          },
+          "pageScrollWidth": 1440,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 926.953125,
+              "y": 823.109375,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 1026.390625,
+              "y": 823.109375,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 1168.625,
+              "y": 823.109375,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "chromium 1440x900 expanded capture",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "footer": {
+            "x": 131,
+            "y": 807.71875,
+            "width": 1178,
+            "height": 69.28125,
+            "right": 1309,
+            "bottom": 877
+          },
+          "header": {
+            "x": 131,
+            "y": 23,
+            "width": 1178,
+            "height": 108.59375,
+            "right": 1309,
+            "bottom": 131.59375
+          },
+          "body": {
+            "x": 131,
+            "y": 131.59375,
+            "width": 1178,
+            "height": 676.125,
+            "right": 1309,
+            "bottom": 807.71875
+          },
+          "pageScrollWidth": 1440,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 926.953125,
+              "y": 823.109375,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 1026.390625,
+              "y": 823.109375,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 1168.625,
+              "y": 823.109375,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "chromium 1440x900 expanded capture scrolled",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "footer": {
+            "x": 131,
+            "y": 807.71875,
+            "width": 1178,
+            "height": 69.28125,
+            "right": 1309,
+            "bottom": 877
+          },
+          "header": {
+            "x": 131,
+            "y": 23,
+            "width": 1178,
+            "height": 108.59375,
+            "right": 1309,
+            "bottom": 131.59375
+          },
+          "body": {
+            "x": 131,
+            "y": 131.59375,
+            "width": 1178,
+            "height": 676.125,
+            "right": 1309,
+            "bottom": 807.71875
+          },
+          "pageScrollWidth": 1440,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 926.953125,
+              "y": 823.109375,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 1026.390625,
+              "y": 823.109375,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 1168.625,
+              "y": 823.109375,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "chromium 1440x900 confirmation",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "footer": {
+            "x": 131,
+            "y": 700.84375,
+            "width": 1178,
+            "height": 176.15625,
+            "right": 1309,
+            "bottom": 877
+          },
+          "header": {
+            "x": 131,
+            "y": 23,
+            "width": 1178,
+            "height": 108.59375,
+            "right": 1309,
+            "bottom": 131.59375
+          },
+          "body": {
+            "x": 131,
+            "y": 131.59375,
+            "width": 1178,
+            "height": 569.25,
+            "right": 1309,
+            "bottom": 700.84375
+          },
+          "pageScrollWidth": 1440,
+          "controls": [
+            {
+              "name": "Cancel restore",
+              "x": 1038.015625,
+              "y": 829,
+              "width": 115.890625,
+              "height": 34
+            },
+            {
+              "name": "Confirm restore",
+              "x": 1161.90625,
+              "y": 829,
+              "width": 123.09375,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "label": "chromium 1280x720 loaded long metadata",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "footer": {
+            "x": 51,
+            "y": 627.71875,
+            "width": 1178,
+            "height": 69.28125,
+            "right": 1229,
+            "bottom": 697
+          },
+          "header": {
+            "x": 51,
+            "y": 23,
+            "width": 1178,
+            "height": 96.59375,
+            "right": 1229,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 51,
+            "y": 119.59375,
+            "width": 1178,
+            "height": 508.125,
+            "right": 1229,
+            "bottom": 627.71875
+          },
+          "pageScrollWidth": 1280,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 846.953125,
+              "y": 643.109375,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 946.390625,
+              "y": 643.109375,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 1088.625,
+              "y": 643.109375,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "chromium 1280x720 body scrolled",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "footer": {
+            "x": 51,
+            "y": 627.71875,
+            "width": 1178,
+            "height": 69.28125,
+            "right": 1229,
+            "bottom": 697
+          },
+          "header": {
+            "x": 51,
+            "y": 23,
+            "width": 1178,
+            "height": 96.59375,
+            "right": 1229,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 51,
+            "y": 119.59375,
+            "width": 1178,
+            "height": 508.125,
+            "right": 1229,
+            "bottom": 627.71875
+          },
+          "pageScrollWidth": 1280,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 846.953125,
+              "y": 643.109375,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 946.390625,
+              "y": 643.109375,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 1088.625,
+              "y": 643.109375,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "chromium 1280x720 expanded capture",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "footer": {
+            "x": 51,
+            "y": 627.71875,
+            "width": 1178,
+            "height": 69.28125,
+            "right": 1229,
+            "bottom": 697
+          },
+          "header": {
+            "x": 51,
+            "y": 23,
+            "width": 1178,
+            "height": 96.59375,
+            "right": 1229,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 51,
+            "y": 119.59375,
+            "width": 1178,
+            "height": 508.125,
+            "right": 1229,
+            "bottom": 627.71875
+          },
+          "pageScrollWidth": 1280,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 846.953125,
+              "y": 643.109375,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 946.390625,
+              "y": 643.109375,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 1088.625,
+              "y": 643.109375,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "chromium 1280x720 expanded capture scrolled",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "footer": {
+            "x": 51,
+            "y": 627.71875,
+            "width": 1178,
+            "height": 69.28125,
+            "right": 1229,
+            "bottom": 697
+          },
+          "header": {
+            "x": 51,
+            "y": 23,
+            "width": 1178,
+            "height": 96.59375,
+            "right": 1229,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 51,
+            "y": 119.59375,
+            "width": 1178,
+            "height": 508.125,
+            "right": 1229,
+            "bottom": 627.71875
+          },
+          "pageScrollWidth": 1280,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 846.953125,
+              "y": 643.109375,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 946.390625,
+              "y": 643.109375,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 1088.625,
+              "y": 643.109375,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "chromium 1280x720 confirmation",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "footer": {
+            "x": 51,
+            "y": 520.84375,
+            "width": 1178,
+            "height": 176.15625,
+            "right": 1229,
+            "bottom": 697
+          },
+          "header": {
+            "x": 51,
+            "y": 23,
+            "width": 1178,
+            "height": 96.59375,
+            "right": 1229,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 51,
+            "y": 119.59375,
+            "width": 1178,
+            "height": 401.25,
+            "right": 1229,
+            "bottom": 520.84375
+          },
+          "pageScrollWidth": 1280,
+          "controls": [
+            {
+              "name": "Cancel restore",
+              "x": 958.015625,
+              "y": 649,
+              "width": 115.890625,
+              "height": 34
+            },
+            {
+              "name": "Confirm restore",
+              "x": 1081.90625,
+              "y": 649,
+              "width": 123.09375,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "label": "chromium 1024x768 loaded long metadata",
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "footer": {
+            "x": 23,
+            "y": 654.03125,
+            "width": 982,
+            "height": 90.96875,
+            "right": 1005,
+            "bottom": 745
+          },
+          "header": {
+            "x": 23,
+            "y": 23,
+            "width": 982,
+            "height": 96.59375,
+            "right": 1005,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 23,
+            "y": 119.59375,
+            "width": 982,
+            "height": 534.4375,
+            "right": 1005,
+            "bottom": 654.03125
+          },
+          "pageScrollWidth": 1024,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 622.953125,
+              "y": 680.265625,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 722.390625,
+              "y": 680.265625,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 864.625,
+              "y": 680.265625,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "chromium 1024x768 body scrolled",
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "footer": {
+            "x": 23,
+            "y": 654.03125,
+            "width": 982,
+            "height": 90.96875,
+            "right": 1005,
+            "bottom": 745
+          },
+          "header": {
+            "x": 23,
+            "y": 23,
+            "width": 982,
+            "height": 96.59375,
+            "right": 1005,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 23,
+            "y": 119.59375,
+            "width": 982,
+            "height": 534.4375,
+            "right": 1005,
+            "bottom": 654.03125
+          },
+          "pageScrollWidth": 1024,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 622.953125,
+              "y": 680.265625,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 722.390625,
+              "y": 680.265625,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 864.625,
+              "y": 680.265625,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "chromium 1024x768 expanded capture",
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "footer": {
+            "x": 23,
+            "y": 654.03125,
+            "width": 982,
+            "height": 90.96875,
+            "right": 1005,
+            "bottom": 745
+          },
+          "header": {
+            "x": 23,
+            "y": 23,
+            "width": 982,
+            "height": 96.59375,
+            "right": 1005,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 23,
+            "y": 119.59375,
+            "width": 982,
+            "height": 534.4375,
+            "right": 1005,
+            "bottom": 654.03125
+          },
+          "pageScrollWidth": 1024,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 622.953125,
+              "y": 680.265625,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 722.390625,
+              "y": 680.265625,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 864.625,
+              "y": 680.265625,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "chromium 1024x768 expanded capture scrolled",
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "footer": {
+            "x": 23,
+            "y": 654.03125,
+            "width": 982,
+            "height": 90.96875,
+            "right": 1005,
+            "bottom": 745
+          },
+          "header": {
+            "x": 23,
+            "y": 23,
+            "width": 982,
+            "height": 96.59375,
+            "right": 1005,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 23,
+            "y": 119.59375,
+            "width": 982,
+            "height": 534.4375,
+            "right": 1005,
+            "bottom": 654.03125
+          },
+          "pageScrollWidth": 1024,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 622.953125,
+              "y": 680.265625,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 722.390625,
+              "y": 680.265625,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 864.625,
+              "y": 680.265625,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "chromium 1024x768 confirmation",
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "footer": {
+            "x": 23,
+            "y": 568.84375,
+            "width": 982,
+            "height": 176.15625,
+            "right": 1005,
+            "bottom": 745
+          },
+          "header": {
+            "x": 23,
+            "y": 23,
+            "width": 982,
+            "height": 96.59375,
+            "right": 1005,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 23,
+            "y": 119.59375,
+            "width": 982,
+            "height": 449.25,
+            "right": 1005,
+            "bottom": 568.84375
+          },
+          "pageScrollWidth": 1024,
+          "controls": [
+            {
+              "name": "Cancel restore",
+              "x": 734.015625,
+              "y": 697,
+              "width": 115.890625,
+              "height": 34
+            },
+            {
+              "name": "Confirm restore",
+              "x": 857.90625,
+              "y": 697,
+              "width": 123.09375,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "label": "chromium 900x600 loaded long metadata",
+          "viewport": {
+            "width": 900,
+            "height": 600
+          },
+          "footer": {
+            "x": 23,
+            "y": 486.03125,
+            "width": 858,
+            "height": 90.96875,
+            "right": 881,
+            "bottom": 577
+          },
+          "header": {
+            "x": 23,
+            "y": 23,
+            "width": 858,
+            "height": 96.59375,
+            "right": 881,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 23,
+            "y": 119.59375,
+            "width": 858,
+            "height": 366.4375,
+            "right": 881,
+            "bottom": 486.03125
+          },
+          "pageScrollWidth": 900,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 498.953125,
+              "y": 512.265625,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 598.390625,
+              "y": 512.265625,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 740.625,
+              "y": 512.265625,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "chromium 900x600 body scrolled",
+          "viewport": {
+            "width": 900,
+            "height": 600
+          },
+          "footer": {
+            "x": 23,
+            "y": 486.03125,
+            "width": 858,
+            "height": 90.96875,
+            "right": 881,
+            "bottom": 577
+          },
+          "header": {
+            "x": 23,
+            "y": 23,
+            "width": 858,
+            "height": 96.59375,
+            "right": 881,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 23,
+            "y": 119.59375,
+            "width": 858,
+            "height": 366.4375,
+            "right": 881,
+            "bottom": 486.03125
+          },
+          "pageScrollWidth": 900,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 498.953125,
+              "y": 512.265625,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 598.390625,
+              "y": 512.265625,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 740.625,
+              "y": 512.265625,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "chromium 900x600 expanded capture",
+          "viewport": {
+            "width": 900,
+            "height": 600
+          },
+          "footer": {
+            "x": 23,
+            "y": 486.03125,
+            "width": 858,
+            "height": 90.96875,
+            "right": 881,
+            "bottom": 577
+          },
+          "header": {
+            "x": 23,
+            "y": 23,
+            "width": 858,
+            "height": 96.59375,
+            "right": 881,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 23,
+            "y": 119.59375,
+            "width": 858,
+            "height": 366.4375,
+            "right": 881,
+            "bottom": 486.03125
+          },
+          "pageScrollWidth": 900,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 498.953125,
+              "y": 512.265625,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 598.390625,
+              "y": 512.265625,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 740.625,
+              "y": 512.265625,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "chromium 900x600 expanded capture scrolled",
+          "viewport": {
+            "width": 900,
+            "height": 600
+          },
+          "footer": {
+            "x": 23,
+            "y": 486.03125,
+            "width": 858,
+            "height": 90.96875,
+            "right": 881,
+            "bottom": 577
+          },
+          "header": {
+            "x": 23,
+            "y": 23,
+            "width": 858,
+            "height": 96.59375,
+            "right": 881,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 23,
+            "y": 119.59375,
+            "width": 858,
+            "height": 366.4375,
+            "right": 881,
+            "bottom": 486.03125
+          },
+          "pageScrollWidth": 900,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 498.953125,
+              "y": 512.265625,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 598.390625,
+              "y": 512.265625,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 740.625,
+              "y": 512.265625,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "chromium 900x600 confirmation",
+          "viewport": {
+            "width": 900,
+            "height": 600
+          },
+          "footer": {
+            "x": 23,
+            "y": 381.65625,
+            "width": 858,
+            "height": 195.34375,
+            "right": 881,
+            "bottom": 577
+          },
+          "header": {
+            "x": 23,
+            "y": 23,
+            "width": 858,
+            "height": 96.59375,
+            "right": 881,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 23,
+            "y": 119.59375,
+            "width": 858,
+            "height": 262.0625,
+            "right": 881,
+            "bottom": 381.65625
+          },
+          "pageScrollWidth": 900,
+          "controls": [
+            {
+              "name": "Cancel restore",
+              "x": 610.015625,
+              "y": 529,
+              "width": 115.890625,
+              "height": 34
+            },
+            {
+              "name": "Confirm restore",
+              "x": 733.90625,
+              "y": 529,
+              "width": 123.09375,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "label": "chromium 1024x576 loaded long metadata",
+          "viewport": {
+            "width": 1024,
+            "height": 576
+          },
+          "footer": {
+            "x": 23,
+            "y": 462.03125,
+            "width": 982,
+            "height": 90.96875,
+            "right": 1005,
+            "bottom": 553
+          },
+          "header": {
+            "x": 23,
+            "y": 23,
+            "width": 982,
+            "height": 96.59375,
+            "right": 1005,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 23,
+            "y": 119.59375,
+            "width": 982,
+            "height": 342.4375,
+            "right": 1005,
+            "bottom": 462.03125
+          },
+          "pageScrollWidth": 1024,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 622.953125,
+              "y": 488.265625,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 722.390625,
+              "y": 488.265625,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 864.625,
+              "y": 488.265625,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "chromium 1024x576 body scrolled",
+          "viewport": {
+            "width": 1024,
+            "height": 576
+          },
+          "footer": {
+            "x": 23,
+            "y": 462.03125,
+            "width": 982,
+            "height": 90.96875,
+            "right": 1005,
+            "bottom": 553
+          },
+          "header": {
+            "x": 23,
+            "y": 23,
+            "width": 982,
+            "height": 96.59375,
+            "right": 1005,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 23,
+            "y": 119.59375,
+            "width": 982,
+            "height": 342.4375,
+            "right": 1005,
+            "bottom": 462.03125
+          },
+          "pageScrollWidth": 1024,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 622.953125,
+              "y": 488.265625,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 722.390625,
+              "y": 488.265625,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 864.625,
+              "y": 488.265625,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "chromium 1024x576 expanded capture",
+          "viewport": {
+            "width": 1024,
+            "height": 576
+          },
+          "footer": {
+            "x": 23,
+            "y": 462.03125,
+            "width": 982,
+            "height": 90.96875,
+            "right": 1005,
+            "bottom": 553
+          },
+          "header": {
+            "x": 23,
+            "y": 23,
+            "width": 982,
+            "height": 96.59375,
+            "right": 1005,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 23,
+            "y": 119.59375,
+            "width": 982,
+            "height": 342.4375,
+            "right": 1005,
+            "bottom": 462.03125
+          },
+          "pageScrollWidth": 1024,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 622.953125,
+              "y": 488.265625,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 722.390625,
+              "y": 488.265625,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 864.625,
+              "y": 488.265625,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "chromium 1024x576 expanded capture scrolled",
+          "viewport": {
+            "width": 1024,
+            "height": 576
+          },
+          "footer": {
+            "x": 23,
+            "y": 462.03125,
+            "width": 982,
+            "height": 90.96875,
+            "right": 1005,
+            "bottom": 553
+          },
+          "header": {
+            "x": 23,
+            "y": 23,
+            "width": 982,
+            "height": 96.59375,
+            "right": 1005,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 23,
+            "y": 119.59375,
+            "width": 982,
+            "height": 342.4375,
+            "right": 1005,
+            "bottom": 462.03125
+          },
+          "pageScrollWidth": 1024,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 622.953125,
+              "y": 488.265625,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 722.390625,
+              "y": 488.265625,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 864.625,
+              "y": 488.265625,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "chromium 1024x576 confirmation",
+          "viewport": {
+            "width": 1024,
+            "height": 576
+          },
+          "footer": {
+            "x": 23,
+            "y": 376.84375,
+            "width": 982,
+            "height": 176.15625,
+            "right": 1005,
+            "bottom": 553
+          },
+          "header": {
+            "x": 23,
+            "y": 23,
+            "width": 982,
+            "height": 96.59375,
+            "right": 1005,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 23,
+            "y": 119.59375,
+            "width": 982,
+            "height": 257.25,
+            "right": 1005,
+            "bottom": 376.84375
+          },
+          "pageScrollWidth": 1024,
+          "controls": [
+            {
+              "name": "Cancel restore",
+              "x": 734.015625,
+              "y": 505,
+              "width": 115.890625,
+              "height": 34
+            },
+            {
+              "name": "Confirm restore",
+              "x": 857.90625,
+              "y": 505,
+              "width": 123.09375,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "label": "chromium dirty confirm",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "footer": {
+            "x": 51,
+            "y": 499.15625,
+            "width": 1178,
+            "height": 197.84375,
+            "right": 1229,
+            "bottom": 697
+          },
+          "header": {
+            "x": 51,
+            "y": 23,
+            "width": 1178,
+            "height": 96.59375,
+            "right": 1229,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 51,
+            "y": 119.59375,
+            "width": 1178,
+            "height": 379.5625,
+            "right": 1229,
+            "bottom": 499.15625
+          },
+          "pageScrollWidth": 1280,
+          "controls": [
+            {
+              "name": "Cancel restore",
+              "x": 590.359375,
+              "y": 649,
+              "width": 115.890625,
+              "height": 34
+            },
+            {
+              "name": "Save backup version, then restore",
+              "x": 714.25,
+              "y": 649,
+              "width": 241.09375,
+              "height": 34
+            },
+            {
+              "name": "Discard unsaved edits and restore",
+              "x": 963.34375,
+              "y": 649,
+              "width": 241.65625,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "label": "chromium failed restore retry",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "footer": {
+            "x": 51,
+            "y": 499.15625,
+            "width": 1178,
+            "height": 197.84375,
+            "right": 1229,
+            "bottom": 697
+          },
+          "header": {
+            "x": 51,
+            "y": 23,
+            "width": 1178,
+            "height": 96.59375,
+            "right": 1229,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 51,
+            "y": 119.59375,
+            "width": 1178,
+            "height": 379.5625,
+            "right": 1229,
+            "bottom": 499.15625
+          },
+          "pageScrollWidth": 1280,
+          "controls": [
+            {
+              "name": "Cancel restore",
+              "x": 975.328125,
+              "y": 649,
+              "width": 115.890625,
+              "height": 34
+            },
+            {
+              "name": "Retry restore",
+              "x": 1099.21875,
+              "y": 649,
+              "width": 105.78125,
+              "height": 34
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "loading": {
+            "anchor": {
+              "x": 1178.125,
+              "y": 265.328125,
+              "width": 28,
+              "height": 34
+            },
+            "tip": {
+              "x": 940.125,
+              "y": 307.328125,
+              "width": 266,
+              "height": 54
+            }
+          },
+          "loaded": {
+            "anchor": {
+              "x": 1178.125,
+              "y": 59.796875,
+              "width": 28,
+              "height": 34
+            },
+            "tip": {
+              "x": 940.125,
+              "y": 101.796875,
+              "width": 266,
+              "height": 54
+            }
+          }
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "loading": {
+            "anchor": {
+              "x": 1098.125,
+              "y": 175.328125,
+              "width": 28,
+              "height": 34
+            },
+            "tip": {
+              "x": 860.125,
+              "y": 217.328125,
+              "width": 266,
+              "height": 54
+            }
+          },
+          "loaded": {
+            "anchor": {
+              "x": 1098.125,
+              "y": 53.796875,
+              "width": 28,
+              "height": 34
+            },
+            "tip": {
+              "x": 860.125,
+              "y": 95.796875,
+              "width": 266,
+              "height": 54
+            }
+          }
+        },
+        {
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "loading": {
+            "anchor": {
+              "x": 874.125,
+              "y": 199.328125,
+              "width": 28,
+              "height": 34
+            },
+            "tip": {
+              "x": 636.125,
+              "y": 241.328125,
+              "width": 266,
+              "height": 54
+            }
+          },
+          "loaded": {
+            "anchor": {
+              "x": 874.125,
+              "y": 53.796875,
+              "width": 28,
+              "height": 34
+            },
+            "tip": {
+              "x": 636.125,
+              "y": 95.796875,
+              "width": 266,
+              "height": 54
+            }
+          }
+        },
+        {
+          "viewport": {
+            "width": 900,
+            "height": 600
+          },
+          "loading": {
+            "anchor": {
+              "x": 750.125,
+              "y": 115.328125,
+              "width": 28,
+              "height": 34
+            },
+            "tip": {
+              "x": 512.125,
+              "y": 157.328125,
+              "width": 266,
+              "height": 54
+            }
+          },
+          "loaded": {
+            "anchor": {
+              "x": 750.125,
+              "y": 53.796875,
+              "width": 28,
+              "height": 34
+            },
+            "tip": {
+              "x": 512.125,
+              "y": 95.796875,
+              "width": 266,
+              "height": 54
+            }
+          }
+        },
+        {
+          "viewport": {
+            "width": 1024,
+            "height": 576,
+            "deviceScaleFactor": 1.25
+          },
+          "loading": {
+            "anchor": {
+              "x": 874.125,
+              "y": 103.328125,
+              "width": 28,
+              "height": 34
+            },
+            "tip": {
+              "x": 636.125,
+              "y": 145.328125,
+              "width": 266,
+              "height": 54
+            }
+          },
+          "loaded": {
+            "anchor": {
+              "x": 874.125,
+              "y": 53.796875,
+              "width": 28,
+              "height": 34
+            },
+            "tip": {
+              "x": 636.125,
+              "y": 95.796875,
+              "width": 266,
+              "height": 54
+            }
+          }
+        }
+      ],
+      "interactions": [
+        "Compiled native player Tab/Escape isolation and footer focus return; outer modal Tab edge cycles; dirty cancel/undo/redo; failed discard/retry; named backup restore; capture error/retry; permanent panel invalidation; confirmed session expiry preserves dirty recovery and returns to sign-in"
+      ],
+      "errors": [],
+      "status": {
+        "ready": {
+          "text": "✓ Ready",
+          "ink": "rgb(34, 60, 66)",
+          "mark": "✓",
+          "markColour": "rgb(92, 139, 122)",
+          "markHidden": "true"
+        },
+        "incompleteIssueCount": 2
+      }
+    },
+    {
+      "name": "webkit",
+      "geometry": [
+        {
+          "label": "webkit 1440x900 loaded long metadata",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "footer": {
+            "x": 131,
+            "y": 807.71875,
+            "width": 1178,
+            "height": 69.28125,
+            "right": 1309,
+            "bottom": 877
+          },
+          "header": {
+            "x": 131,
+            "y": 23,
+            "width": 1178,
+            "height": 108.59375,
+            "right": 1309,
+            "bottom": 131.59375
+          },
+          "body": {
+            "x": 131,
+            "y": 131.59375,
+            "width": 1178,
+            "height": 676.125,
+            "right": 1309,
+            "bottom": 807.71875
+          },
+          "pageScrollWidth": 1440,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 926.953125,
+              "y": 823.109375,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 1026.390625,
+              "y": 823.109375,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 1168.625,
+              "y": 823.109375,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "webkit 1440x900 body scrolled",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "footer": {
+            "x": 131,
+            "y": 807.71875,
+            "width": 1178,
+            "height": 69.28125,
+            "right": 1309,
+            "bottom": 877
+          },
+          "header": {
+            "x": 131,
+            "y": 23,
+            "width": 1178,
+            "height": 108.59375,
+            "right": 1309,
+            "bottom": 131.59375
+          },
+          "body": {
+            "x": 131,
+            "y": 131.59375,
+            "width": 1178,
+            "height": 676.125,
+            "right": 1309,
+            "bottom": 807.71875
+          },
+          "pageScrollWidth": 1440,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 926.953125,
+              "y": 823.109375,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 1026.390625,
+              "y": 823.109375,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 1168.625,
+              "y": 823.109375,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "webkit 1440x900 expanded capture",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "footer": {
+            "x": 131,
+            "y": 807.71875,
+            "width": 1178,
+            "height": 69.28125,
+            "right": 1309,
+            "bottom": 877
+          },
+          "header": {
+            "x": 131,
+            "y": 23,
+            "width": 1178,
+            "height": 108.59375,
+            "right": 1309,
+            "bottom": 131.59375
+          },
+          "body": {
+            "x": 131,
+            "y": 131.59375,
+            "width": 1178,
+            "height": 676.125,
+            "right": 1309,
+            "bottom": 807.71875
+          },
+          "pageScrollWidth": 1440,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 926.953125,
+              "y": 823.109375,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 1026.390625,
+              "y": 823.109375,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 1168.625,
+              "y": 823.109375,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "webkit 1440x900 expanded capture scrolled",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "footer": {
+            "x": 131,
+            "y": 807.71875,
+            "width": 1178,
+            "height": 69.28125,
+            "right": 1309,
+            "bottom": 877
+          },
+          "header": {
+            "x": 131,
+            "y": 23,
+            "width": 1178,
+            "height": 108.59375,
+            "right": 1309,
+            "bottom": 131.59375
+          },
+          "body": {
+            "x": 131,
+            "y": 131.59375,
+            "width": 1178,
+            "height": 676.125,
+            "right": 1309,
+            "bottom": 807.71875
+          },
+          "pageScrollWidth": 1440,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 926.953125,
+              "y": 823.109375,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 1026.390625,
+              "y": 823.109375,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 1168.625,
+              "y": 823.109375,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "webkit 1440x900 confirmation",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "footer": {
+            "x": 131,
+            "y": 700.84375,
+            "width": 1178,
+            "height": 176.15625,
+            "right": 1309,
+            "bottom": 877
+          },
+          "header": {
+            "x": 131,
+            "y": 23,
+            "width": 1178,
+            "height": 108.59375,
+            "right": 1309,
+            "bottom": 131.59375
+          },
+          "body": {
+            "x": 131,
+            "y": 131.59375,
+            "width": 1178,
+            "height": 569.25,
+            "right": 1309,
+            "bottom": 700.84375
+          },
+          "pageScrollWidth": 1440,
+          "controls": [
+            {
+              "name": "Cancel restore",
+              "x": 1038.015625,
+              "y": 829,
+              "width": 115.890625,
+              "height": 34
+            },
+            {
+              "name": "Confirm restore",
+              "x": 1161.90625,
+              "y": 829,
+              "width": 123.09375,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "label": "webkit 1280x720 loaded long metadata",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "footer": {
+            "x": 51,
+            "y": 627.71875,
+            "width": 1178,
+            "height": 69.28125,
+            "right": 1229,
+            "bottom": 697
+          },
+          "header": {
+            "x": 51,
+            "y": 23,
+            "width": 1178,
+            "height": 96.59375,
+            "right": 1229,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 51,
+            "y": 119.59375,
+            "width": 1178,
+            "height": 508.125,
+            "right": 1229,
+            "bottom": 627.71875
+          },
+          "pageScrollWidth": 1280,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 846.953125,
+              "y": 643.109375,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 946.390625,
+              "y": 643.109375,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 1088.625,
+              "y": 643.109375,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "webkit 1280x720 body scrolled",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "footer": {
+            "x": 51,
+            "y": 627.71875,
+            "width": 1178,
+            "height": 69.28125,
+            "right": 1229,
+            "bottom": 697
+          },
+          "header": {
+            "x": 51,
+            "y": 23,
+            "width": 1178,
+            "height": 96.59375,
+            "right": 1229,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 51,
+            "y": 119.59375,
+            "width": 1178,
+            "height": 508.125,
+            "right": 1229,
+            "bottom": 627.71875
+          },
+          "pageScrollWidth": 1280,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 846.953125,
+              "y": 643.109375,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 946.390625,
+              "y": 643.109375,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 1088.625,
+              "y": 643.109375,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "webkit 1280x720 expanded capture",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "footer": {
+            "x": 51,
+            "y": 627.71875,
+            "width": 1178,
+            "height": 69.28125,
+            "right": 1229,
+            "bottom": 697
+          },
+          "header": {
+            "x": 51,
+            "y": 23,
+            "width": 1178,
+            "height": 96.59375,
+            "right": 1229,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 51,
+            "y": 119.59375,
+            "width": 1178,
+            "height": 508.125,
+            "right": 1229,
+            "bottom": 627.71875
+          },
+          "pageScrollWidth": 1280,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 846.953125,
+              "y": 643.109375,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 946.390625,
+              "y": 643.109375,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 1088.625,
+              "y": 643.109375,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "webkit 1280x720 expanded capture scrolled",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "footer": {
+            "x": 51,
+            "y": 627.71875,
+            "width": 1178,
+            "height": 69.28125,
+            "right": 1229,
+            "bottom": 697
+          },
+          "header": {
+            "x": 51,
+            "y": 23,
+            "width": 1178,
+            "height": 96.59375,
+            "right": 1229,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 51,
+            "y": 119.59375,
+            "width": 1178,
+            "height": 508.125,
+            "right": 1229,
+            "bottom": 627.71875
+          },
+          "pageScrollWidth": 1280,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 846.953125,
+              "y": 643.109375,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 946.390625,
+              "y": 643.109375,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 1088.625,
+              "y": 643.109375,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "webkit 1280x720 confirmation",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "footer": {
+            "x": 51,
+            "y": 520.84375,
+            "width": 1178,
+            "height": 176.15625,
+            "right": 1229,
+            "bottom": 697
+          },
+          "header": {
+            "x": 51,
+            "y": 23,
+            "width": 1178,
+            "height": 96.59375,
+            "right": 1229,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 51,
+            "y": 119.59375,
+            "width": 1178,
+            "height": 401.25,
+            "right": 1229,
+            "bottom": 520.84375
+          },
+          "pageScrollWidth": 1280,
+          "controls": [
+            {
+              "name": "Cancel restore",
+              "x": 958.015625,
+              "y": 649,
+              "width": 115.890625,
+              "height": 34
+            },
+            {
+              "name": "Confirm restore",
+              "x": 1081.90625,
+              "y": 649,
+              "width": 123.09375,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "label": "webkit 1024x768 loaded long metadata",
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "footer": {
+            "x": 23,
+            "y": 654.03125,
+            "width": 982,
+            "height": 90.96875,
+            "right": 1005,
+            "bottom": 745
+          },
+          "header": {
+            "x": 23,
+            "y": 23,
+            "width": 982,
+            "height": 96.59375,
+            "right": 1005,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 23,
+            "y": 119.59375,
+            "width": 982,
+            "height": 534.4375,
+            "right": 1005,
+            "bottom": 654.03125
+          },
+          "pageScrollWidth": 1024,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 622.953125,
+              "y": 680.265625,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 722.390625,
+              "y": 680.265625,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 864.625,
+              "y": 680.265625,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "webkit 1024x768 body scrolled",
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "footer": {
+            "x": 23,
+            "y": 654.03125,
+            "width": 982,
+            "height": 90.96875,
+            "right": 1005,
+            "bottom": 745
+          },
+          "header": {
+            "x": 23,
+            "y": 23,
+            "width": 982,
+            "height": 96.59375,
+            "right": 1005,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 23,
+            "y": 119.59375,
+            "width": 982,
+            "height": 534.4375,
+            "right": 1005,
+            "bottom": 654.03125
+          },
+          "pageScrollWidth": 1024,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 622.953125,
+              "y": 680.265625,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 722.390625,
+              "y": 680.265625,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 864.625,
+              "y": 680.265625,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "webkit 1024x768 expanded capture",
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "footer": {
+            "x": 23,
+            "y": 654.03125,
+            "width": 982,
+            "height": 90.96875,
+            "right": 1005,
+            "bottom": 745
+          },
+          "header": {
+            "x": 23,
+            "y": 23,
+            "width": 982,
+            "height": 96.59375,
+            "right": 1005,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 23,
+            "y": 119.59375,
+            "width": 982,
+            "height": 534.4375,
+            "right": 1005,
+            "bottom": 654.03125
+          },
+          "pageScrollWidth": 1024,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 622.953125,
+              "y": 680.265625,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 722.390625,
+              "y": 680.265625,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 864.625,
+              "y": 680.265625,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "webkit 1024x768 expanded capture scrolled",
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "footer": {
+            "x": 23,
+            "y": 654.03125,
+            "width": 982,
+            "height": 90.96875,
+            "right": 1005,
+            "bottom": 745
+          },
+          "header": {
+            "x": 23,
+            "y": 23,
+            "width": 982,
+            "height": 96.59375,
+            "right": 1005,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 23,
+            "y": 119.59375,
+            "width": 982,
+            "height": 534.4375,
+            "right": 1005,
+            "bottom": 654.03125
+          },
+          "pageScrollWidth": 1024,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 622.953125,
+              "y": 680.265625,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 722.390625,
+              "y": 680.265625,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 864.625,
+              "y": 680.265625,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "webkit 1024x768 confirmation",
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "footer": {
+            "x": 23,
+            "y": 568.84375,
+            "width": 982,
+            "height": 176.15625,
+            "right": 1005,
+            "bottom": 745
+          },
+          "header": {
+            "x": 23,
+            "y": 23,
+            "width": 982,
+            "height": 96.59375,
+            "right": 1005,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 23,
+            "y": 119.59375,
+            "width": 982,
+            "height": 449.25,
+            "right": 1005,
+            "bottom": 568.84375
+          },
+          "pageScrollWidth": 1024,
+          "controls": [
+            {
+              "name": "Cancel restore",
+              "x": 734.015625,
+              "y": 697,
+              "width": 115.890625,
+              "height": 34
+            },
+            {
+              "name": "Confirm restore",
+              "x": 857.90625,
+              "y": 697,
+              "width": 123.09375,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "label": "webkit 900x600 loaded long metadata",
+          "viewport": {
+            "width": 900,
+            "height": 600
+          },
+          "footer": {
+            "x": 23,
+            "y": 486.03125,
+            "width": 858,
+            "height": 90.96875,
+            "right": 881,
+            "bottom": 577
+          },
+          "header": {
+            "x": 23,
+            "y": 23,
+            "width": 858,
+            "height": 96.59375,
+            "right": 881,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 23,
+            "y": 119.59375,
+            "width": 858,
+            "height": 366.4375,
+            "right": 881,
+            "bottom": 486.03125
+          },
+          "pageScrollWidth": 900,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 498.953125,
+              "y": 512.265625,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 598.390625,
+              "y": 512.265625,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 740.625,
+              "y": 512.265625,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "webkit 900x600 body scrolled",
+          "viewport": {
+            "width": 900,
+            "height": 600
+          },
+          "footer": {
+            "x": 23,
+            "y": 486.03125,
+            "width": 858,
+            "height": 90.96875,
+            "right": 881,
+            "bottom": 577
+          },
+          "header": {
+            "x": 23,
+            "y": 23,
+            "width": 858,
+            "height": 96.59375,
+            "right": 881,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 23,
+            "y": 119.59375,
+            "width": 858,
+            "height": 366.4375,
+            "right": 881,
+            "bottom": 486.03125
+          },
+          "pageScrollWidth": 900,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 498.953125,
+              "y": 512.265625,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 598.390625,
+              "y": 512.265625,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 740.625,
+              "y": 512.265625,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "webkit 900x600 expanded capture",
+          "viewport": {
+            "width": 900,
+            "height": 600
+          },
+          "footer": {
+            "x": 23,
+            "y": 486.03125,
+            "width": 858,
+            "height": 90.96875,
+            "right": 881,
+            "bottom": 577
+          },
+          "header": {
+            "x": 23,
+            "y": 23,
+            "width": 858,
+            "height": 96.59375,
+            "right": 881,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 23,
+            "y": 119.59375,
+            "width": 858,
+            "height": 366.4375,
+            "right": 881,
+            "bottom": 486.03125
+          },
+          "pageScrollWidth": 900,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 498.953125,
+              "y": 512.265625,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 598.390625,
+              "y": 512.265625,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 740.625,
+              "y": 512.265625,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "webkit 900x600 expanded capture scrolled",
+          "viewport": {
+            "width": 900,
+            "height": 600
+          },
+          "footer": {
+            "x": 23,
+            "y": 486.03125,
+            "width": 858,
+            "height": 90.96875,
+            "right": 881,
+            "bottom": 577
+          },
+          "header": {
+            "x": 23,
+            "y": 23,
+            "width": 858,
+            "height": 96.59375,
+            "right": 881,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 23,
+            "y": 119.59375,
+            "width": 858,
+            "height": 366.4375,
+            "right": 881,
+            "bottom": 486.03125
+          },
+          "pageScrollWidth": 900,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 498.953125,
+              "y": 512.265625,
+              "width": 91.4375,
+              "height": 39.5
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 598.390625,
+              "y": 512.265625,
+              "width": 134.234375,
+              "height": 39.5
+            },
+            {
+              "name": "Duplicate level",
+              "x": 740.625,
+              "y": 512.265625,
+              "width": 116.375,
+              "height": 39.5
+            }
+          ]
+        },
+        {
+          "label": "webkit 900x600 confirmation",
+          "viewport": {
+            "width": 900,
+            "height": 600
+          },
+          "footer": {
+            "x": 23,
+            "y": 381.65625,
+            "width": 858,
+            "height": 195.34375,
+            "right": 881,
+            "bottom": 577
+          },
+          "header": {
+            "x": 23,
+            "y": 23,
+            "width": 858,
+            "height": 96.59375,
+            "right": 881,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 23,
+            "y": 119.59375,
+            "width": 858,
+            "height": 262.0625,
+            "right": 881,
+            "bottom": 381.65625
+          },
+          "pageScrollWidth": 900,
+          "controls": [
+            {
+              "name": "Cancel restore",
+              "x": 610.015625,
+              "y": 529,
+              "width": 115.890625,
+              "height": 34
+            },
+            {
+              "name": "Confirm restore",
+              "x": 733.90625,
+              "y": 529,
+              "width": 123.09375,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "label": "webkit 1024x576 loaded long metadata",
+          "viewport": {
+            "width": 1024,
+            "height": 576
+          },
+          "footer": {
+            "x": 22.796875,
+            "y": 462.4375,
+            "width": 982.40625,
+            "height": 90.765625,
+            "right": 1005.203125,
+            "bottom": 553.203125
+          },
+          "header": {
+            "x": 22.796875,
+            "y": 22.796875,
+            "width": 982.40625,
+            "height": 96.390625,
+            "right": 1005.203125,
+            "bottom": 119.1875
+          },
+          "body": {
+            "x": 22.796875,
+            "y": 119.1875,
+            "width": 982.40625,
+            "height": 343.25,
+            "right": 1005.203125,
+            "bottom": 462.4375
+          },
+          "pageScrollWidth": 1024,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 624.375,
+              "y": 488.671875,
+              "width": 91.03125,
+              "height": 39.09375
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 723.40625,
+              "y": 488.671875,
+              "width": 133.828125,
+              "height": 39.09375
+            },
+            {
+              "name": "Duplicate level",
+              "x": 865.234375,
+              "y": 488.671875,
+              "width": 115.96875,
+              "height": 39.09375
+            }
+          ]
+        },
+        {
+          "label": "webkit 1024x576 body scrolled",
+          "viewport": {
+            "width": 1024,
+            "height": 576
+          },
+          "footer": {
+            "x": 22.796875,
+            "y": 462.4375,
+            "width": 982.40625,
+            "height": 90.765625,
+            "right": 1005.203125,
+            "bottom": 553.203125
+          },
+          "header": {
+            "x": 22.796875,
+            "y": 22.796875,
+            "width": 982.40625,
+            "height": 96.390625,
+            "right": 1005.203125,
+            "bottom": 119.1875
+          },
+          "body": {
+            "x": 22.796875,
+            "y": 119.1875,
+            "width": 982.40625,
+            "height": 343.25,
+            "right": 1005.203125,
+            "bottom": 462.4375
+          },
+          "pageScrollWidth": 1024,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 624.375,
+              "y": 488.671875,
+              "width": 91.03125,
+              "height": 39.09375
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 723.40625,
+              "y": 488.671875,
+              "width": 133.828125,
+              "height": 39.09375
+            },
+            {
+              "name": "Duplicate level",
+              "x": 865.234375,
+              "y": 488.671875,
+              "width": 115.96875,
+              "height": 39.09375
+            }
+          ]
+        },
+        {
+          "label": "webkit 1024x576 expanded capture",
+          "viewport": {
+            "width": 1024,
+            "height": 576
+          },
+          "footer": {
+            "x": 22.796875,
+            "y": 462.4375,
+            "width": 982.40625,
+            "height": 90.765625,
+            "right": 1005.203125,
+            "bottom": 553.203125
+          },
+          "header": {
+            "x": 22.796875,
+            "y": 22.796875,
+            "width": 982.40625,
+            "height": 96.390625,
+            "right": 1005.203125,
+            "bottom": 119.1875
+          },
+          "body": {
+            "x": 22.796875,
+            "y": 119.1875,
+            "width": 982.40625,
+            "height": 343.25,
+            "right": 1005.203125,
+            "bottom": 462.4375
+          },
+          "pageScrollWidth": 1024,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 624.375,
+              "y": 488.671875,
+              "width": 91.03125,
+              "height": 39.09375
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 723.40625,
+              "y": 488.671875,
+              "width": 133.828125,
+              "height": 39.09375
+            },
+            {
+              "name": "Duplicate level",
+              "x": 865.234375,
+              "y": 488.671875,
+              "width": 115.96875,
+              "height": 39.09375
+            }
+          ]
+        },
+        {
+          "label": "webkit 1024x576 expanded capture scrolled",
+          "viewport": {
+            "width": 1024,
+            "height": 576
+          },
+          "footer": {
+            "x": 22.796875,
+            "y": 462.4375,
+            "width": 982.40625,
+            "height": 90.765625,
+            "right": 1005.203125,
+            "bottom": 553.203125
+          },
+          "header": {
+            "x": 22.796875,
+            "y": 22.796875,
+            "width": 982.40625,
+            "height": 96.390625,
+            "right": 1005.203125,
+            "bottom": 119.1875
+          },
+          "body": {
+            "x": 22.796875,
+            "y": 119.1875,
+            "width": 982.40625,
+            "height": 343.25,
+            "right": 1005.203125,
+            "bottom": 462.4375
+          },
+          "pageScrollWidth": 1024,
+          "controls": [
+            {
+              "name": "Play here",
+              "x": 624.375,
+              "y": 488.671875,
+              "width": 91.03125,
+              "height": 39.09375
+            },
+            {
+              "name": "Restore to draft…",
+              "x": 723.40625,
+              "y": 488.671875,
+              "width": 133.828125,
+              "height": 39.09375
+            },
+            {
+              "name": "Duplicate level",
+              "x": 865.234375,
+              "y": 488.671875,
+              "width": 115.96875,
+              "height": 39.09375
+            }
+          ]
+        },
+        {
+          "label": "webkit 1024x576 confirmation",
+          "viewport": {
+            "width": 1024,
+            "height": 576
+          },
+          "footer": {
+            "x": 22.796875,
+            "y": 377.25,
+            "width": 982.40625,
+            "height": 175.953125,
+            "right": 1005.203125,
+            "bottom": 553.203125
+          },
+          "header": {
+            "x": 22.796875,
+            "y": 22.796875,
+            "width": 982.40625,
+            "height": 96.390625,
+            "right": 1005.203125,
+            "bottom": 119.1875
+          },
+          "body": {
+            "x": 22.796875,
+            "y": 119.1875,
+            "width": 982.40625,
+            "height": 258.0625,
+            "right": 1005.203125,
+            "bottom": 377.25
+          },
+          "pageScrollWidth": 1024,
+          "controls": [
+            {
+              "name": "Cancel restore",
+              "x": 735.03125,
+              "y": 505.203125,
+              "width": 115.484375,
+              "height": 34
+            },
+            {
+              "name": "Confirm restore",
+              "x": 858.515625,
+              "y": 505.203125,
+              "width": 122.6875,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "label": "webkit dirty confirm",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "footer": {
+            "x": 51,
+            "y": 499.15625,
+            "width": 1178,
+            "height": 197.84375,
+            "right": 1229,
+            "bottom": 697
+          },
+          "header": {
+            "x": 51,
+            "y": 23,
+            "width": 1178,
+            "height": 96.59375,
+            "right": 1229,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 51,
+            "y": 119.59375,
+            "width": 1178,
+            "height": 379.5625,
+            "right": 1229,
+            "bottom": 499.15625
+          },
+          "pageScrollWidth": 1280,
+          "controls": [
+            {
+              "name": "Cancel restore",
+              "x": 590.359375,
+              "y": 649,
+              "width": 115.890625,
+              "height": 34
+            },
+            {
+              "name": "Save backup version, then restore",
+              "x": 714.25,
+              "y": 649,
+              "width": 241.09375,
+              "height": 34
+            },
+            {
+              "name": "Discard unsaved edits and restore",
+              "x": 963.34375,
+              "y": 649,
+              "width": 241.65625,
+              "height": 34
+            }
+          ]
+        },
+        {
+          "label": "webkit failed restore retry",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "footer": {
+            "x": 51,
+            "y": 499.15625,
+            "width": 1178,
+            "height": 197.84375,
+            "right": 1229,
+            "bottom": 697
+          },
+          "header": {
+            "x": 51,
+            "y": 23,
+            "width": 1178,
+            "height": 96.59375,
+            "right": 1229,
+            "bottom": 119.59375
+          },
+          "body": {
+            "x": 51,
+            "y": 119.59375,
+            "width": 1178,
+            "height": 379.5625,
+            "right": 1229,
+            "bottom": 499.15625
+          },
+          "pageScrollWidth": 1280,
+          "controls": [
+            {
+              "name": "Cancel restore",
+              "x": 975.328125,
+              "y": 649,
+              "width": 115.890625,
+              "height": 34
+            },
+            {
+              "name": "Retry restore",
+              "x": 1099.21875,
+              "y": 649,
+              "width": 105.78125,
+              "height": 34
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "loading": {
+            "anchor": {
+              "x": 1178.125,
+              "y": 265.328125,
+              "width": 28,
+              "height": 34
+            },
+            "tip": {
+              "x": 940.125,
+              "y": 307.328125,
+              "width": 266,
+              "height": 54
+            }
+          },
+          "loaded": {
+            "anchor": {
+              "x": 1178.125,
+              "y": 59.796875,
+              "width": 28,
+              "height": 34
+            },
+            "tip": {
+              "x": 940.125,
+              "y": 101.796875,
+              "width": 266,
+              "height": 54
+            }
+          }
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "loading": {
+            "anchor": {
+              "x": 1098.125,
+              "y": 175.328125,
+              "width": 28,
+              "height": 34
+            },
+            "tip": {
+              "x": 860.125,
+              "y": 217.328125,
+              "width": 266,
+              "height": 54
+            }
+          },
+          "loaded": {
+            "anchor": {
+              "x": 1098.125,
+              "y": 53.796875,
+              "width": 28,
+              "height": 34
+            },
+            "tip": {
+              "x": 860.125,
+              "y": 95.796875,
+              "width": 266,
+              "height": 54
+            }
+          }
+        },
+        {
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "loading": {
+            "anchor": {
+              "x": 874.125,
+              "y": 199.328125,
+              "width": 28,
+              "height": 34
+            },
+            "tip": {
+              "x": 636.125,
+              "y": 241.328125,
+              "width": 266,
+              "height": 54
+            }
+          },
+          "loaded": {
+            "anchor": {
+              "x": 874.125,
+              "y": 53.796875,
+              "width": 28,
+              "height": 34
+            },
+            "tip": {
+              "x": 636.125,
+              "y": 95.796875,
+              "width": 266,
+              "height": 54
+            }
+          }
+        },
+        {
+          "viewport": {
+            "width": 900,
+            "height": 600
+          },
+          "loading": {
+            "anchor": {
+              "x": 750.125,
+              "y": 115.328125,
+              "width": 28,
+              "height": 34
+            },
+            "tip": {
+              "x": 512.125,
+              "y": 157.328125,
+              "width": 266,
+              "height": 54
+            }
+          },
+          "loaded": {
+            "anchor": {
+              "x": 750.125,
+              "y": 53.796875,
+              "width": 28,
+              "height": 34
+            },
+            "tip": {
+              "x": 512.125,
+              "y": 95.796875,
+              "width": 266,
+              "height": 54
+            }
+          }
+        },
+        {
+          "viewport": {
+            "width": 1024,
+            "height": 576,
+            "deviceScaleFactor": 1.25
+          },
+          "loading": {
+            "anchor": {
+              "x": 874.734375,
+              "y": 103.421875,
+              "width": 28,
+              "height": 34
+            },
+            "tip": {
+              "x": 636.734375,
+              "y": 145.421875,
+              "width": 266,
+              "height": 54
+            }
+          },
+          "loaded": {
+            "anchor": {
+              "x": 874.734375,
+              "y": 53.59375,
+              "width": 28,
+              "height": 34
+            },
+            "tip": {
+              "x": 636.734375,
+              "y": 95.59375,
+              "width": 266,
+              "height": 54
+            }
+          }
+        }
+      ],
+      "interactions": [
+        "Compiled native player Tab/Escape isolation and footer focus return; outer modal Tab edge cycles; dirty cancel/undo/redo; failed discard/retry; named backup restore; capture error/retry; permanent panel invalidation; confirmed session expiry preserves dirty recovery and returns to sign-in"
+      ],
+      "errors": [],
+      "status": {
+        "ready": {
+          "text": "✓ Ready",
+          "ink": "rgb(34, 60, 66)",
+          "mark": "✓",
+          "markColour": "rgb(92, 139, 122)",
+          "markHidden": "true"
+        },
+        "incompleteIssueCount": 2
+      }
+    }
+  ],
+  "runtimeSha256": "cdd1cb7091c3b898a4b0e8b977010abbe7015c9dbee8400ff1b0fe578b64fc4a",
+  "passed": true
+}

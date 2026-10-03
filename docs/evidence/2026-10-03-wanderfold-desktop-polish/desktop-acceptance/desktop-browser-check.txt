@@ -1,0 +1,2 @@
+chromium: footer geometry at five desktop sizes, loading hint movement, native player focus, dirty restore/capture/session failure paths and authoring status passed
+webkit: footer geometry at five desktop sizes, loading hint movement, native player focus, dirty restore/capture/session failure paths and authoring status passed

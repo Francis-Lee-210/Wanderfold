@@ -1,0 +1,45 @@
+{
+  "htmlSha256": "e51541135ae99a744630072e76714550f40905e0a5ddce7ccdd373073316d221",
+  "htmlBytes": 30173497,
+  "productionIconCount": 54,
+  "historicalItemCount": 53,
+  "supplementalIconCount": 1,
+  "historicalImagesPreserved": 329,
+  "historicalSceneKinds": 20,
+  "historicalSceneSlots": 123,
+  "svgBytes": 28221,
+  "svgSetSha256": "6b669d78371f329e2af050766f8c588b0fabf8bcdff76361ad8dd5464dbb3222",
+  "provenanceSha256": "ad217be169e6e42aeab98be5313e3dbe7caf9d0f620b4af704cdfafb296d0b0c",
+  "browsers": [
+    {
+      "name": "chromium",
+      "passed": true,
+      "overviewIcons": 54,
+      "themeCardChecks": 477,
+      "detailChecks": 53,
+      "supplementalDetail": true,
+      "overviewKeyboardReturn": true,
+      "sizes32And64": true,
+      "phone390NoOverflow": true,
+      "decorativeSvgOnly": true,
+      "actualPitonErrorRetained": true,
+      "pageErrors": [],
+      "externalRequests": []
+    },
+    {
+      "name": "webkit",
+      "passed": true,
+      "overviewIcons": 54,
+      "themeCardChecks": 477,
+      "detailChecks": 53,
+      "supplementalDetail": true,
+      "overviewKeyboardReturn": true,
+      "sizes32And64": true,
+      "phone390NoOverflow": true,
+      "decorativeSvgOnly": true,
+      "actualPitonErrorRetained": true,
+      "pageErrors": [],
+      "externalRequests": []
+    }
+  ]
+}

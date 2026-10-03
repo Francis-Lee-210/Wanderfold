@@ -1,0 +1,43 @@
+{
+  "htmlSha256": "4e2850e2f5da575092a8ea9e50abcc73a42df35931445c334fe0eb18d386bc1b",
+  "bytes": 30595655,
+  "newCaptures": 6,
+  "fixtureChecks": 6,
+  "priorImagesPreserved": 329,
+  "uniqueImages": 332,
+  "priorSceneSlotsPreserved": 123,
+  "currentSceneKinds": 21,
+  "captureSlots": 129,
+  "imageRecords": 123,
+  "errors": 6,
+  "untouchedSvgBytes": 51,
+  "sourceMismatchCount": 0,
+  "browsers": [
+    {
+      "name": "chromium",
+      "passed": true,
+      "currentCardChecks": 6,
+      "historicalVersionChecks": 12,
+      "iconChecks": 477,
+      "overview54": true,
+      "phone390NoOverflow": true,
+      "keyboardReturn": true,
+      "actualPitonErrorRetained": true,
+      "pageErrors": [],
+      "externalRequests": []
+    },
+    {
+      "name": "webkit",
+      "passed": true,
+      "currentCardChecks": 6,
+      "historicalVersionChecks": 12,
+      "iconChecks": 477,
+      "overview54": true,
+      "phone390NoOverflow": true,
+      "keyboardReturn": true,
+      "actualPitonErrorRetained": true,
+      "pageErrors": [],
+      "externalRequests": []
+    }
+  ]
+}

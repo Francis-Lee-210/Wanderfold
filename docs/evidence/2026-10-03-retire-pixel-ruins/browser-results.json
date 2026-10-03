@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "browser": "Playwright CLI Chromium",
+  "transport": "Fictional owner-bound requests; no real account or database",
+  "legacyHash": "a24120593c4600797c4e3a05ba7f243ce76f22c51df9806f33555af48a9a5094",
+  "importedHash": "a24120593c4600797c4e3a05ba7f243ce76f22c51df9806f33555af48a9a5094",
+  "undoneHash": "a24120593c4600797c4e3a05ba7f243ce76f22c51df9806f33555af48a9a5094",
+  "migratedHash": "552993f42d1f8c4a9c5375687911956dc178a2883eaab41f1786a407b2859645",
+  "redoneHash": "552993f42d1f8c4a9c5375687911956dc178a2883eaab41f1786a407b2859645",
+  "assertions": [
+    "No Pixel ruins option for current drafts",
+    "Legacy selected value remains accurate with hidden disabled option",
+    "Import/export keeps the full legacy document and canonical SHA-256",
+    "Explicit selection changes only assetPackId",
+    "Undo restores the full legacy document and SHA-256",
+    "Redo restores the selected document and SHA-256"
+  ]
+}

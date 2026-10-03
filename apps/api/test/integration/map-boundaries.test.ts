@@ -49,7 +49,10 @@ const browserHashes = {
 }
 function entity(id: string, kind: ComponentKind, x: number, y: number, extra: Partial<LevelEntity> = {}): LevelEntity {
   const definition = COMPONENTS[kind]
-  return { id, kind, x, y, width: definition.width[2], height: definition.height[2], definitionVersion: definition.version,
+  // This captured export pair uses the original editable v1 Marked shores.
+  // Keep its geometry and hashes fixed when newly authored controls move to v2.
+  const version = kind === 'ferryPlatform' || kind === 'tiltElevator' ? 1 : definition.version
+  return { id, kind, x, y, width: definition.width[2], height: definition.height[2], definitionVersion: version,
     rotation: 0, parameters: componentDefaults(kind), binding: null, activation: null, track: [], ...extra }
 }
 function boundaryFixture(rebased: boolean): LevelDocumentV2 {

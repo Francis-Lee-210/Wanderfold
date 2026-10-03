@@ -1,0 +1,127 @@
+{
+  "suite": "material-icons",
+  "startedAt": "2026-10-02T07:39:25.572Z",
+  "status": "passed",
+  "boundary": {
+    "transport": "Fictional verified owner; intercepted requests and in-memory revision records. No real account, database, external API, email, publication, or physical sensor.",
+    "hooks": "Canvas transforms/drawImage and compiled Dart bridge calls are observed without changing arguments, outputs, state, clock or physics.",
+    "runtime": "Production compiled Dart plus real browser keyboard; no fabricated runtime state.",
+    "screenshots": "Only fictional fixture maps/account details."
+  },
+  "runtimeSha256": "4ccf1fd782675bc2ee264906bc456eeeaffa6e6f02f97a6ca6f1fe539a0efb63",
+  "uiLabels": {
+    "save": "Save draft",
+    "duplicate": "Duplicate level"
+  },
+  "sourceSha256": {
+    "apps/web/src/editor/Workshop.tsx": "bd1493a186d034098dd87023ec676f9689fd6b2da075e940e7de71d3b578ea2e",
+    "apps/web/src/editor/view/material-icons.tsx": "4737b701100dc0afc0613b3b9a036edfc0d0fdcc7b79d4b0952c03c483606ce4",
+    "apps/web/src/editor/editor-layout.css": "0d925e26d9972dc13aa7533e80fdb651650c583ba88f2a75b5ea9ffb8b6f3d49",
+    "apps/web/src/index.css": "120baac383e627db34e0f5a2f4478fa7070ccb19232f4406f34a260ef03486e4",
+    "apps/web/src/App.css": "460de0a59fcb6072afab57c0ff52b5f83c11364da193fc43e01d9667b3fecfc9",
+    "apps/web/scripts/map-browser-utils.mjs": "62ad159bb81988371c7fd68041f2399bac5abf18494c8db0c4b16fcab8c2500f",
+    "apps/web/scripts/material-icons-browser-check.mjs": "05e4c347f6053c3d74be4c20f5a5959459d5e8278d8a75c452a3f8ba7651d5ad"
+  },
+  "results": [
+    {
+      "browser": "chromium",
+      "scenario": "all-palette-materials",
+      "status": "passed",
+      "timingsMs": {
+        "open": 1255
+      },
+      "toolKeyboardShortcuts": {
+        "disabledLetters": [
+          "V",
+          "B",
+          "L",
+          "R",
+          "F",
+          "E",
+          "H"
+        ],
+        "toolbarButtons": "passed",
+        "commands": [
+          {
+            "modifier": "Control",
+            "copyPaste": "passed",
+            "undo": "passed",
+            "shiftRedo": "passed",
+            "yRedo": "passed"
+          },
+          {
+            "modifier": "Meta",
+            "copyPaste": "passed",
+            "undo": "passed",
+            "shiftRedo": "passed",
+            "yRedo": "passed"
+          }
+        ],
+        "exactMapRestored": true
+      },
+      "paletteChoices": 53,
+      "clickAndDrag": true,
+      "keyboardAndSearch": true,
+      "paintLayers": true,
+      "themeInvariant": true,
+      "alpineRestriction": true,
+      "responsiveFallback": true,
+      "combinedSidebar": true,
+      "narrowExport": true,
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "webkit",
+      "scenario": "all-palette-materials",
+      "status": "passed",
+      "timingsMs": {
+        "open": 948.9
+      },
+      "toolKeyboardShortcuts": {
+        "disabledLetters": [
+          "V",
+          "B",
+          "L",
+          "R",
+          "F",
+          "E",
+          "H"
+        ],
+        "toolbarButtons": "passed",
+        "commands": [
+          {
+            "modifier": "Control",
+            "copyPaste": "passed",
+            "undo": "passed",
+            "shiftRedo": "passed",
+            "yRedo": "passed"
+          },
+          {
+            "modifier": "Meta",
+            "copyPaste": "passed",
+            "undo": "passed",
+            "shiftRedo": "passed",
+            "yRedo": "passed"
+          }
+        ],
+        "exactMapRestored": true
+      },
+      "paletteChoices": 53,
+      "clickAndDrag": true,
+      "keyboardAndSearch": true,
+      "paintLayers": true,
+      "themeInvariant": true,
+      "alpineRestriction": true,
+      "responsiveFallback": true,
+      "combinedSidebar": true,
+      "narrowExport": true,
+      "servedRuntimeHashes": []
+    }
+  ],
+  "requestedBrowsers": [
+    "chromium",
+    "webkit"
+  ],
+  "completeBrowserMatrix": true,
+  "finishedAt": "2026-10-02T07:39:49.843Z"
+}

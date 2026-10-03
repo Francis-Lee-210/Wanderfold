@@ -7,7 +7,9 @@
 > Read the newer plan for those decisions and retain this matrix as historical
 > acceptance evidence.
 
-Status: specification for review; this change edits documentation only.
+Historical status (27 September 2026): specification for review; that change
+edited documentation only. The approved 2 October presentation follow-up is
+recorded at the end of this document.
 
 Planning reference: [GitHub Issue #41](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/issues/41).
 Baseline inspected: `6128992`, on `docs/41-web-optimization-spec`.
@@ -22,10 +24,11 @@ Swaybound already provides a desktop workshop, account-backed Working Drafts,
 browser recovery, browser playtesting, phone playtest snapshots and results,
 and community publication and moderation. Authors need these capabilities to
 be easier to discover and safer to use. Long component lists obscure choices,
-existing tool shortcuts are easy to miss, map shrinking gives insufficient
-context about rejected edits or cropped content, and palette placement lacks
-direct dragging onto the canvas. Public and account pages inherit a desktop
-minimum width. Dialog and persistence feedback need consistent treatment.
+the earlier editor's tool shortcuts were easy to miss, map shrinking gives
+insufficient context about rejected edits or cropped content, and palette
+placement lacks direct dragging onto the canvas. Public and account pages
+inherit a desktop minimum width. Dialog and persistence feedback need consistent
+treatment.
 
 The account system already uses Better Auth and enforces email verification,
 but messages are delivered to a local development inbox. Users must understand
@@ -40,9 +43,9 @@ has not been manually demonstrated in this review.
 
 ## Solution
 
-Improve the existing workshop with category tabs, visible shortcuts, a resize
-preview, and component drag placement. Preserve the existing model, recovery,
-validation, undo history, and shared game runtime. Make public and account
+Improve the existing workshop with category tabs, keyboard-accessible tool
+selection, a resize preview, and component drag placement. Preserve the existing
+model, recovery, validation, undo history, and shared game runtime. Make public and account
 pages usable on phones while keeping full map authoring desktop-first.
 
 Provide clear account, verification, role, save, playtest, and publication
@@ -64,7 +67,7 @@ The following distinction controls implementation and acceptance:
 | Area | Source-inspected baseline | Change required by this spec |
 | --- | --- | --- |
 | Palette | Component categories are stacked below search; paint-layer buttons already exist. | Category tabs and search across visible authoring choices, separate from paint layers. |
-| Shortcuts | V/B/L/R/F/E/H, help text, and tooltips already exist. | Keys visible on buttons, clear active tool, and preserved focus/input isolation. |
+| Tool selection | The earlier editor offered letter-key tool switching. | Labelled keyboard-accessible buttons with a clear active tool; no letter-key tool switching. Preserve clipboard/history shortcuts and focus/input isolation. |
 | Resize | Top-left anchored crop; invalid object geometry rejects the transaction; feedback is a global notice. | Preview, identifiable blockers, loss counts, explicit confirmation, and atomic Apply. |
 | Placement | Click-to-place and canvas component/group movement already exist. | Palette-to-canvas drag using the same placement rules. |
 | Layout/dialogs | A global 760px minimum width affects public/account pages; reload confirmation lacks the shared focus behavior. | Responsive public/account flows and consistent dialog behavior. |
@@ -81,7 +84,7 @@ current browser or database acceptance.
 3. As an author, I want search results to identify their categories, so that I can learn the palette organization.
 4. As an author, I want switching categories to retain my chosen material and tool, so that browsing does not interrupt editing.
 5. As a keyboard user, I want to navigate category tabs and identify the active tab, so that the palette is usable without a mouse.
-6. As an author, I want shortcuts visible on tool buttons, so that I can discover faster editing actions.
+6. As a keyboard user, I want labelled tool buttons with a clear active state, so that I can choose editing actions without letter-key tool switching.
 7. As an author, I want the current tool and its gesture explained, so that I can predict what a canvas action will do.
 8. As an author entering text, I want typing to leave the editing tool unchanged, so that naming a level does not trigger commands.
 9. As an author, I want a proposed map boundary before resizing, so that I can see the affected area.
@@ -139,7 +142,7 @@ current browser or database acceptance.
 - The labels A–H below identify requirements, not implementation tickets.
   A–G are core improvements and associated invariants; H is optional.
 
-### A. Palette and shortcut discoverability — core
+### A. Palette and keyboard-accessible tool selection — core
 
 - Present categories for building blocks/decorations, journey essentials,
   hazards, moving mechanisms, sensor stations, and device experiments. Preserve
@@ -159,14 +162,15 @@ current browser or database acceptance.
   reaches the displayed panel controls. Category navigation must not also nudge
   selected map objects. Remember category choice for the mounted workshop;
   no new persisted preference is required.
-- Display existing keys with the tools: V select/move, B brush, L line,
-  R filled rectangle, F connected fill, E erase, H pan. Keep existing copy,
-  paste, undo, redo, and arrow-key movement semantics.
-- Tool keys must not run while entering text, interacting with a modal, or
-  playing in the desktop runtime. Provide a compact shortcut reference and
-  persistent active-tool guidance. Ignore composition input and do not hijack
-  unrelated browser shortcuts or focused palette controls. Custom shortcut
-  remapping is excluded.
+- Provide labelled Select, Brush, Line, Rectangle, Fill, Erase and Pan buttons
+  with clear active state and normal toolbar keyboard access. Select tools
+  through their buttons; letter keys do not switch tools.
+- Keep Ctrl/Command + C and Ctrl/Command + V for clipboard commands,
+  Ctrl/Command + Z for undo, Ctrl/Command + Shift + Z and Ctrl + Y for redo,
+  and arrow-key movement semantics. Keep these commands isolated from text
+  entry, composition input, modal interactions, focused palette controls,
+  unrelated browser shortcuts and desktop playtest. Custom shortcut remapping
+  is excluded.
 
 ### B. Safe map resizing — core
 
@@ -366,7 +370,7 @@ establish by merely hiding buttons.
 
 | Requirements | User stories | Acceptance scenarios |
 | --- | --- | --- |
-| A: palette and shortcuts | 1–8 | W01, W02 |
+| A: palette and keyboard-accessible tool selection | 1–8 | W01, W02 |
 | B: safe resizing | 9–14, 37 | W03–W05 |
 | C: component dragging | 15–18, 37–38 | W06 |
 | D: responsive pages/dialogs | 19–23, 39 | W07, W08 |
@@ -380,7 +384,7 @@ establish by merely hiding buttons.
 | ID | Scenario and expected result |
 | --- | --- |
 | W01 | Change category; search component and material names across categories, including empty results; clear search; navigate and activate tabs by keyboard. Selected map objects never move as a side effect, category/tool remain clear, and document/history stay unchanged until an actual edit. |
-| W02 | Exercise V/B/L/R/F/E/H and visible active-tool feedback. Text/composition input, focused palette navigation, modal interaction, unrelated browser shortcuts, and desktop gameplay do not trigger workshop commands. |
+| W02 | Select every tool by clicking and by keyboard access to the toolbar; verify the focused and active states. V/B/L/R/F/E/H do not switch tools. Verify Ctrl/Command + C/V/Z, Ctrl/Command + Shift + Z and Ctrl + Y retain copy, paste, undo and redo behavior. Text/composition input, focused palette navigation, modal interaction, unrelated browser shortcuts, and desktop gameplay do not trigger workshop commands. |
 | W03 | Preview a shrink crossing a component, full track footprint, and travelling activation area; each blocker can be located, Apply is blocked, and document/history/dirty state remain unchanged. Suggested minimum dimensions must pass structural bounds validation. |
 | W04 | Preview a valid shrink removing known nonempty cells from all layers; per-layer counts match the fixture. Cancel preserves everything; confirmed Apply is one edit; one undo and redo restore the exact respective documents. |
 | W05 | Expand a map, use contract minimum/maximum dimensions, reject invalid dimensions, Apply an unchanged size, double-activate Apply, and edit after confirmation. Invalid/no-op actions add no history; stale confirmation cannot commit; a changed valid resize commits once. |
@@ -511,3 +515,205 @@ scope and must not be used to remove already implemented community functionality
 Issue #41's online body/comments and current label vocabulary were not verified.
 Publication and assignment remain outside this task. This specification creates
 no implementation tickets and does not claim the planning issue is closed.
+
+## Restrained presentation follow-up — 2 October 2026
+
+The owner approved implementation of the Paper Workshop Web design audit.
+This follow-up retains Swaybound branding, paper backgrounds and Georgia
+headings, with system-font body text and controls. It changes presentation and
+local UI state; API contracts, map formats, recovery/save protocols, direct
+project links and the shared game runtime remain the existing boundaries.
+Implementation starts from `f9633a8` in `feat/paper-workshop-ui`, in a separate
+worktree so concurrent material-icon and renderer changes remain independent.
+
+### Shared presentation
+
+Use paper `#F0E6D2`, surface `#FFF9ED`, ink `#223C42`, muted text `#526864`,
+accent `#5C8B7A` and error `#AA5250`. Root CSS variables own these values,
+control height, border and corner radius. Accent green marks borders and
+selection; normal text uses ink or the contrasting muted token. Controls use
+14px type, explanations and metadata at least 12px. Disabled controls retain
+readable text. Keyboard focus is visible on interactive controls, and opening
+an account, collection or editor view moves focus into that view without
+stealing it on save or session refresh.
+
+Public navigation consistently offers My stages, Community, Learn and account
+access. Author and moderator links use the supplied server identity; public
+Learn remains independent of account/API loading. Success feedback uses
+`role="status"`; actionable failures retain `role="alert"` and retry/export
+controls. Technical identifiers and hashes are secondary details.
+
+### Editor and collection
+
+My stages uses a compact heading and creation row. Previous browser work keeps
+a visible summary with explicitly expanded recovery actions. Project actions,
+the title/action row and editing toolbar fit within 144 CSS pixels at
+1280×720. Save draft, Play here and Saved Versions stay visible; File, Share
+and Help use keyboard-accessible groups.
+
+At 1100px and above, the palette, canvas and details occupy three columns.
+Between 900px and 1099px, Palette and Details share a switchable sidebar.
+Selecting a scene component opens Details; clicking an already selected
+component can also return to Details. Both panels and the canvas stay mounted;
+hidden panels are inert. Switching retains pending input, palette search,
+selection, camera and undo history. Below 900px, the editor shows its desktop
+requirement with guarded navigation, save state, Save draft and Export JSON.
+
+Authoring checks stay at the top of Details, with the complete issue count and
+issue navigation. Selected component properties precede collapsed Map size.
+Boundary editing expands Map size. Invalid numbers remain visible, with an
+inline range/integer explanation and `aria-invalid`; Escape deliberately
+restores the current value. Toolbar and form keyboard events remain isolated
+from map shortcuts.
+
+### Pages, help and dialogs
+
+Account forms share field labels, password visibility controls and hints;
+phones use one column. Community, author and moderation pages use compact
+headings, aligned filters and named status/result rows. Permission distinctions
+and independent review remain enforced by their existing account/API paths.
+
+On phones, Learn opens the current article with Browse chapters collapsed.
+Selecting a chapter closes the index, retains the stable chapter hash, and
+focuses/scrolls to the article. Reading width and illustration height are
+bounded. Contextual hints portal out of clipped panels, or into a native
+dialog's top layer, and reposition on scroll/resize. Help still pauses/releases
+desktop input and requires explicit Resume.
+
+Saved Versions opens with history and a selected fixed preview; the named
+capture form is optional. Loading, empty history, unsaved edits and failed
+requests have explicit explanations. A selected version's player identifies
+its source as Saved Version. Phone playtests show saved prerequisites and
+fixed-version results compactly; Return to editor to save closes the panel
+without silently saving. Publication identifies the author-profile prerequisite
+and next step while retaining fixed submissions and review history. Desktop
+playtesting removes the sensor column when the map has no relevant mechanism.
+Dialog headers and close controls remain above independently scrolling content;
+help panels stay below those headers.
+
+### Verification and evidence
+
+The follow-up browser matrix uses fictional transport fixtures and separate
+browser contexts for visitors, authors and moderators. It covers 1440×900,
+1280×720, 1024×768, 900×600, the 899px boundary, and 360/390px phones. A
+1024×576 CSS viewport at device scale 1.25 models the layout of a 1280×720
+window at 125% zoom; this is recorded as emulation, not a browser-chrome zoom
+command. A separate native Chrome check at 125% verifies primary controls,
+dialog scrolling and focus return, then restores the default zoom. Matching
+before screenshots use unchanged `f9633a8` Web source and the same fixture data.
+
+Run `npm run test:ui-polish --workspace @journalocracy/web`, plus the existing
+responsive, dialog, password, Learn and project-navigation browser scripts.
+The UI matrix checks actual geometry, rendered text contrast, control reach,
+sidebar state retention, version history/preview/capture retry, profile steps,
+empty/loading/error/success states and role navigation. Existing unit/browser
+regressions retain save-during-edit, conflicts, recovery failures, guarded
+navigation, version identity and undo/redo coverage. Run Web lint, typecheck,
+test and build before delivery. Actual outcomes, screenshots and coverage
+limits are in [the follow-up evidence](evidence/2026-10-02-web-ui-polish/README.md).
+
+### Local integration with material design — 2 October 2026
+
+The owner requested integration after the separate UI worktree displayed its
+older material palette. The team checkout now combines UI commit `c421de1`
+and its final four local edits with the material SVGs, Paper Theatre artwork
+and attachment behavior on current main `0b97535`. The shared-base merges in
+Workshop and Learn preserve both sets of changes. Full project checks and the
+Chromium/WebKit UI, icon, light-runtime and existing browser regressions pass.
+Ports 5173 and 5198 now serve this same team source; 5198 retains fictional
+transport data. The original UI worktree is preserved, and the integrated work
+remains local on `fix/material-ui-integration`. Source hashes, preservation
+checks, screenshots and acceptance boundaries are in
+[the integration evidence](evidence/2026-10-02-ui-material-integration/README.md).
+
+## Wanderfold Web identity — 3 October 2026
+
+The owner approved **Wanderfold · Workshop** as the current Web name. This
+supersedes the visible Swaybound/Paper Workshop name in the presentation
+follow-up above; earlier names remain in historical evidence. Implementation
+starts from current main `29b2f2e`, carrying the compact UI commit `c421de1`
+as its own prior commit. The campaign story added by PR #111 supplies the
+picture-book journey: a student enters a book, gathers colours along the way,
+and returns to fill blank pages with their own story. Web expression stays
+light, through the brand and account introduction rather than new narrative
+screens or gameplay.
+
+Use a static two-page folded book silhouette with a central fold, subtly
+suggesting W. Dark ink frames the pages and blue `#3D8794` accents one edge.
+`Brand` is the shared source of the visible name, Workshop subtitle and mark
+for ordinary headers, the editor and contextual help. The same editable Web
+mark supplies the SVG favicon, 32px PNG and 180px touch icon through the
+existing deterministic brand generator and drift check. The mobile icon
+master and generated mobile assets stay separate.
+
+Keep the existing paper, panel, ink, muted and green tokens; blue belongs only
+to the graphic. Keep Georgia brand/headings and system sans-serif body and
+controls. Controls remain 14px, auxiliary text at least 12px, and prose stays
+left aligned. Keep existing semantic error/success colours, keyboard focus
+and compact editor/collection geometry. No fonts or animation dependencies
+are added.
+
+The account page keeps guidance on the left and the form on the right, stacking
+on narrow screens. Its heading reads **A blank page. A world of your own.**
+with the first sentence on its own line. Its supporting copy reads **Build a
+stage with paths, light and colour. Try it, refine it, and share it.** All
+signed-in navigation and action names remain functional: My stages, Community,
+Learn, save, versions, publish and errors directly explain what happens.
+
+Update metadata, accessible brand names and generated download defaults with
+the public name. Preserve user titles, theme names, historical content,
+package identifiers, storage keys, session events, API headers, public API and
+map/save formats. Integration with deployment PR #110 must preserve its
+local/production mail guidance, same-origin production requests and hashed
+runtime asset loading. This change does not enable mail or deploy a service.
+
+Verification uses unchanged compact-UI source and the same fictional fixture
+for matching before/after images. Chromium and WebKit cover account access,
+collection, editor, versions, community and Learn at 1440, 1280, 1024, 900,
+899, 390 and 360px. Keep the first card visible at 1280×720 and editor primary
+controls reachable. Check no added horizontal overflow, text contrast/focus,
+save recovery, dialog behavior and 16/32px mark readability. Actual commands,
+results and deployment integration scope are recorded in
+[the brand evidence](evidence/2026-10-03-wanderfold-web-brand/README.md).
+
+## Wanderfold desktop follow-up — 3 October 2026
+
+The approved follow-up starts from `0e642bd` and keeps the paper palette,
+Georgia headings, system-font controls and folded-book identity. Phone
+navigation and page layouts are outside this change; an already-open desktop
+dialog only needs to remain usable when narrowed. No dependency, font,
+animation, gameplay, public API or map/save-format change is introduced.
+
+Authoring checks show Ready in ink with an aria-hidden green check. Unresolved
+issue counts retain the error colour and the existing issue-selection flow.
+Supporting text remains at least 12px. Ready means structural checks pass,
+not that a stage has been proved solvable.
+
+Saved Versions focuses its title on entry rather than automatically showing
+the Help hint. The shared modal hook accepts an optional initial-focus target;
+other callers retain their existing defaults. Visible hints follow their
+trigger even when asynchronous content changes a centred dialog's position,
+with the existing 8px spacing, viewport avoidance and native-dialog portal
+rules. Position tracking stops when the hint hides or unmounts. Keyboard events
+from a nested native player remain owned by that player. Play here explicitly
+establishes the return-focus target for pointer launches, including WebKit;
+closing the player returns focus to that launcher.
+
+The version dialog keeps a fixed header and selected-version action footer
+around its independently scrolling body. The footer names the selected copy
+and provides Play here, Restore to draft and Duplicate level through one
+stable player instance. Initial loading or no selection hides the footer;
+refreshes preserve the target and existing disabled states. Restore replaces
+the normal actions with the existing confirmation and backup/discard choices,
+focuses Cancel and returns focus to Restore on cancellation. Write guards,
+session invalidation and durable request IDs retain their current behaviour.
+Failed actions bring their existing error explanation into view.
+
+Chromium and WebKit acceptance covers 1440×900, 1280×720, 1024×768,
+900×600 and the 1024×576 layout corresponding to a 1280×720 window at
+125% zoom. Check normal/confirmation action visibility, long names/notes,
+capture form expansion, loading/failure/retry, unsaved-edit protection,
+session loss and nested-player focus/Tab/Escape. Existing responsive checks
+provide narrow-screen regression evidence. Matching before/after screenshots
+and actual commands/results belong in the
+[follow-up evidence](evidence/2026-10-03-wanderfold-desktop-polish/README.md).

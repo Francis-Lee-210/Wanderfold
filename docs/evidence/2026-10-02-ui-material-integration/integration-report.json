@@ -1,0 +1,114 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-10-02T07:19:41.913796+00:00",
+  "branch": "fix/material-ui-integration",
+  "base": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd",
+  "latestMain": "0b97535875d23c8edfafd4a604959f9dfbdc9c2d",
+  "uiSourceHead": "c421de1885bf234c24b6c45450871814b94d3165",
+  "scope": "Local working-tree integration. No commit, push, pull request, deployment or remote merge.",
+  "integration": {
+    "uiFilesImported": 148,
+    "threeWayMerged": [
+      "apps/web/src/editor/Workshop.test.tsx",
+      "apps/web/src/editor/Workshop.tsx",
+      "apps/web/src/learn/topics.ts"
+    ],
+    "materialFilesPreservedByteForByte": 157,
+    "adaptedMaterialHarness": "apps/web/scripts/material-icons-browser-check.mjs",
+    "originalUiWorktreePreserved": true
+  },
+  "checks": {
+    "projectCheck": {
+      "command": "bash scripts/node-tool.sh npm run check",
+      "exitCode": 0,
+      "webTests": 519,
+      "apiTests": 8,
+      "contractTests": 63,
+      "localServiceTests": 7
+    },
+    "uiBrowsers": [
+      {
+        "name": "chromium",
+        "layouts": 35,
+        "readabilityChecks": 26,
+        "interactions": [
+          "Sidebar keyboard navigation, pending numeric input, palette search, selection, canvas, zoom, title and undo/redo retained",
+          "Editing during a held save retains newer input and unsaved state until its own acknowledgement",
+          "Saved Version history first, selected preview, preserved failed capture input, successful retry and focus return",
+          "Mobile chapter disclosure, search, stable chapter URL and article focus",
+          "Movement-only compiled desktop runtime has no empty sensor column; Pause, Resume and Return retain the editor",
+          "Visitor/author/admin permission states; loading, empty, failed and successful states; profile prerequisite; unsaved phone return; 125% zoom equivalent"
+        ]
+      },
+      {
+        "name": "webkit",
+        "layouts": 35,
+        "readabilityChecks": 26,
+        "interactions": [
+          "Sidebar keyboard navigation, pending numeric input, palette search, selection, canvas, zoom, title and undo/redo retained",
+          "Editing during a held save retains newer input and unsaved state until its own acknowledgement",
+          "Saved Version history first, selected preview, preserved failed capture input, successful retry and focus return",
+          "Mobile chapter disclosure, search, stable chapter URL and article focus",
+          "Movement-only compiled desktop runtime has no empty sensor column; Pause, Resume and Return retain the editor",
+          "Visitor/author/admin permission states; loading, empty, failed and successful states; profile prerequisite; unsaved phone return; 125% zoom equivalent"
+        ]
+      }
+    ],
+    "iconBrowserCases": 2,
+    "paletteChoicesPerBrowser": 53,
+    "lightRuntimeBrowserCases": 12,
+    "existingRegressionSuites": [
+      "responsive",
+      "dialog",
+      "password",
+      "learn",
+      "project-navigation"
+    ]
+  },
+  "runtimeSha256": "4ccf1fd782675bc2ee264906bc456eeeaffa6e6f02f97a6ca6f1fe539a0efb63",
+  "sourceSha256": {
+    "apps/web/src/editor/Workshop.tsx": "0b9f49f52a89c34f02d190f9407ac6ccbc8535d59c5a229762d7a4fd77d62cec",
+    "apps/web/src/editor/view/material-icons.tsx": "4737b701100dc0afc0613b3b9a036edfc0d0fdcc7b79d4b0952c03c483606ce4",
+    "apps/web/src/editor/editor-layout.css": "4a6465f98572d893f5fa75a354a87adf4a997c726c6df87d9e01166fc3ebafd4",
+    "apps/web/src/index.css": "120baac383e627db34e0f5a2f4478fa7070ccb19232f4406f34a260ef03486e4",
+    "apps/web/src/App.css": "4fc70d693a7998191ccc578ba8b3b9e8b496c4b7cec84ffbc3d076b5b2446a45",
+    "apps/web/scripts/map-browser-utils.mjs": "62ad159bb81988371c7fd68041f2399bac5abf18494c8db0c4b16fcab8c2500f",
+    "apps/web/scripts/material-icons-browser-check.mjs": "209a827cec0fdc1f52f51698d8f53fc9599493fbf4101ad17410d6a34f276a1e",
+    "apps/web/scripts/paper-light-materials-browser-check.mjs": "9b588c0a498f32b289fa78effecbfa5e6488dfc8084ef56ae5fe645516aeb6a8",
+    "apps/web/src/art/paper-light-materials.ts": "0aa7849b564d77cce88e82013473e51364d7a1eae77ee85ecb51293454575fc3",
+    "apps/web/src/desktop-playtest/paper-prefabs.ts": "8f65d3aec3e7d0e3173056b2232ebada992c52323e3a288bd3bf04fe60f551ec",
+    "apps/web/src/editor/view/paper-renderer.ts": "c2488c783b1cebccf0e14a431c96f97c4b1d923281619985560fdeea38d27f6d",
+    "apps/web/src/desktop-playtest/renderer.ts": "6d6892bdfd25862ea01668ccd6a3d5e39c121104e9a8a480e2a169dae573ac8b"
+  },
+  "liveServices": [
+    {
+      "port": 5173,
+      "pid": 57509,
+      "checks": {
+        "MaterialIcon": true,
+        "editorLayout": true,
+        "oldGlyphsAbsent": true
+      },
+      "cwd": "/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/apps/web"
+    },
+    {
+      "port": 5198,
+      "pid": 34034,
+      "checks": {
+        "MaterialIcon": true,
+        "editorLayout": true,
+        "oldGlyphsAbsent": true
+      },
+      "cwd": "/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy"
+    }
+  ],
+  "boundary": "Browser matrices use isolated fictional transport fixtures and the compiled Dart runtime. No real authentication, database changes, email, publication or physical-device acceptance.",
+  "artifacts": [
+    "project-check.log",
+    "ui/acceptance-report.json",
+    "icons/browser-results.json",
+    "light/browser-results.json",
+    "light/runtime-evidence.tar.gz",
+    "regressions/verification-summary.json"
+  ]
+}

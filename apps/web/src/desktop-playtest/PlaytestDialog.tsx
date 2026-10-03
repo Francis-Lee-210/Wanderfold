@@ -1,21 +1,28 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
-import { COMPONENTS } from '@journalocracy/contracts'
+import { COMPONENTS, isMovingMarkedShore, isWindFieldControl } from '@journalocracy/contracts'
 import type { LevelDocumentV2 } from '@journalocracy/contracts'
 import { loadDesktopRuntime } from './runtime'
 import { DesktopSession } from './session'
 import { renderDesktopPlaytest } from './renderer'
 import { TransportControls } from './TransportControls'
 import { SensorControls } from './SensorControls'
-import { requiredSensorAction } from './sensor-feedback'
+import { requiredSensorAction, sensorResponders } from './sensor-feedback'
 import type { DesktopCommand } from './types'
+import '../ui/dialog-layout.css'
 import './desktop-playtest.css'
 import { GuideSidebar } from '../learn/GuideSidebar'
 import { HelpButton } from '../learn/HelpButton'
 import { topicForComponent } from '../learn/topics'
 import { pauseForGuide } from '../learn/playtest-help'
 
-export default function PlaytestDialog({ document: level, onClose }: { document: LevelDocumentV2; onClose: () => void }) {
+type PlaytestProgress = 'loaded' | 'completed'
+
+function usesSensorControls(level: LevelDocumentV2) {
+  return level.entities.some(entity => entity.kind === 'ferryPlatform' || entity.kind === 'tiltElevator') || level.channels.some(channel => sensorResponders(level, channel.source).length > 0)
+}
+
+export default function PlaytestDialog({ document: level, sourceLabel = 'Current draft', onClose, onProgress }: { document: LevelDocumentV2; sourceLabel?: string; onClose: () => void; onProgress?: (status: PlaytestProgress) => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [session, setSession] = useState<DesktopSession | null>(null)
   const [error, setError] = useState('')
@@ -35,22 +42,32 @@ export default function PlaytestDialog({ document: level, onClose }: { document:
     }).catch(failure => { if (!cancelled) setError(failure instanceof Error ? failure.message : 'The player could not start.') })
     return () => { cancelled = true; current?.dispose() }
   }, [level, retry])
-  return createPortal(<dialog ref={dialog} className="desktop-playtest-dialog" aria-labelledby="desktop-playtest-title" onCancel={event => { event.preventDefault(); session?.command({ type: 'pause', paused: true }) }}>
-    <header className="desktop-playtest-header"><div><span className="desktop-playtest-eyebrow">DESKTOP PLAYTEST · CURRENT DRAFT</span><h2 id="desktop-playtest-title">{level.title}</h2></div><button onClick={onClose}>Return to editor ↗</button></header>
-    {session ? <PlaytestRun level={level} session={session} /> : <div className="desktop-playtest-loading" role={error ? 'alert' : 'status'}><p>{error || 'Preparing your stage…'}</p>{error && <button onClick={() => { setError(''); setRetry(value => value + 1) }}>Retry loading</button>}</div>}
-    <footer className="desktop-playtest-footer">A / D or ← / → move · Space jumps{level.entities.some(e => e.kind === 'climbWall') && ' · W / S or ↑ / ↓ climb'} · R restarts · Escape pauses · E focuses sensor controls</footer>
+  return createPortal(<dialog ref={dialog} className="desktop-playtest-dialog paper-dialog" aria-labelledby="desktop-playtest-title" onCancel={event => { event.preventDefault(); session?.command({ type: 'pause', paused: true }) }}>
+    <header className="desktop-playtest-header paper-dialog__header"><div><span className="desktop-playtest-eyebrow">Desktop playtest · {sourceLabel}</span><h2 id="desktop-playtest-title">{level.title}</h2></div><button onClick={onClose}>Return to editor</button></header>
+    <div className="paper-dialog__body-shell">
+    <div className="paper-dialog__body desktop-playtest-content">
+    {session ? <PlaytestRun level={level} session={session} onProgress={onProgress} /> : <div className="desktop-playtest-loading" role={error ? 'alert' : 'status'}><p>{error || 'Preparing your stage…'}</p>{error && <button onClick={() => { setError(''); setRetry(value => value + 1) }}>Retry loading</button>}</div>}
+    </div>
+    </div>
+    <footer className="desktop-playtest-footer">A / D or ← / → move · Space jumps{level.entities.some(e => e.kind === 'climbWall') && ' · W / S or ↑ / ↓ climb'} · R restarts · Escape pauses{usesSensorControls(level) && ' · E focuses sensor controls'}</footer>
   </dialog>, document.body)
 }
 
-function PlaytestRun({ level, session }: { level: LevelDocumentV2; session: DesktopSession }) {
+function PlaytestRun({ level, session, onProgress }: { level: LevelDocumentV2; session: DesktopSession; onProgress?: (status: PlaytestProgress) => void }) {
   const state = useSyncExternalStore(session.subscribe, session.getSnapshot)
   const canvas = useRef<HTMLCanvasElement>(null)
   const controls = useRef<HTMLElement>(null)
   const [error, setError] = useState('')
   const [help, setHelp] = useState<string | null>(null)
+  const progressCallback = useRef(onProgress)
+  useEffect(() => { progressCallback.current = onProgress }, [onProgress])
   function openGuide(id: string) { pauseForGuide(session); setHelp(id) }
-  const hasTransport = level.entities.some(entity => entity.kind === 'ferryPlatform' || entity.kind === 'tiltElevator')
-  const hasStationarySensor = level.entities.some(entity => entity.binding && entity.kind !== 'ferryPlatform' && entity.kind !== 'tiltElevator')
+  const hasLegacyTransport = level.entities.some(entity => !isMovingMarkedShore(entity) && (entity.kind === 'ferryPlatform' || entity.kind === 'tiltElevator'))
+  const hasStationarySensor = level.entities.some(entity => entity.binding && !isMovingMarkedShore(entity) && !isWindFieldControl(entity) && entity.kind !== 'ferryPlatform' && entity.kind !== 'tiltElevator')
+  const ridden = state.riddenTransport
+  const riddenEntity = level.entities.find(entity => entity.id === ridden?.id)
+  const legacyTransport = ridden && riddenEntity && !isMovingMarkedShore(riddenEntity) ? ridden : null
+  const hasSensors = usesSensorControls(level)
   const activeEntity = level.entities.find(entity => entity.id === state.station?.id)
   function send(command: DesktopCommand, focus = false) {
     try { session.command(command); setError(''); if (focus) canvas.current?.focus() }
@@ -70,13 +87,19 @@ function PlaytestRun({ level, session }: { level: LevelDocumentV2; session: Desk
     }
     const observer = new ResizeObserver(resize); observer.observe(node); resize()
     let frame = 0; let last = 0; let published = 0; let failed = false
+    let active = true; let loaded = false; let completed = false
     const animate = (now: number) => {
+      if (!active) return
       try {
         session.advance(last ? (now - last) / 1000 : 0)
         const current = session.getSnapshot()
         last = current.paused && !current.station ? 0 : now
         ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
         renderDesktopPlaytest(ctx, size, level, session.getSnapshot())
+        // Evidence is emitted only after a successful runtime/render frame.
+        // Opening a dialog or loading its bundle is not a played route.
+        if (!loaded) { loaded = true; progressCallback.current?.('loaded') }
+        if (!completed && current.phase === 'completed' && !current.station) { completed = true; progressCallback.current?.('completed') }
         if (now - published >= 100) { session.notify(); published = now }
         frame = requestAnimationFrame(animate)
       } catch (failure) {
@@ -113,6 +136,7 @@ function PlaytestRun({ level, session }: { level: LevelDocumentV2; session: Desk
     if (document.hidden || !document.hasFocus()) pause()
     frame = requestAnimationFrame(animate)
     return () => {
+      active = false
       cancelAnimationFrame(frame); observer.disconnect(); unsubscribeClock(); session.clearKeys()
       root.removeEventListener('keydown', keydown); root.removeEventListener('keyup', keyup)
       window.removeEventListener('blur', pause); document.removeEventListener('visibilitychange', visibility)
@@ -121,20 +145,21 @@ function PlaytestRun({ level, session }: { level: LevelDocumentV2; session: Desk
   const paused = state.paused && !state.station
   return <>
     {help && <GuideSidebar topicId={help} onTopic={setHelp} onClose={() => setHelp(null)} />}
-    <div className="desktop-playtest-body">
+    <div className={`desktop-playtest-body${hasSensors ? '' : ' desktop-playtest-body--movement'}`}>
       <section className="desktop-playtest-stage">
         <div className="desktop-playtest-runbar"><span role="status">{state.phase === 'completed' ? 'Light restored' : state.station ? 'Isolated sensor preview' : paused ? 'Paused' : state.phase === 'respawning' ? 'Returning to your checkpoint…' : 'Playing'} · Attempt {state.attempts} · {state.elapsedSeconds.toFixed(1)} s</span><div><HelpButton topic="playtest" label="Help: desktop playtest" onOpen={openGuide} /><button disabled={!!help || !!state.station || state.phase === 'completed'} onClick={() => send({ type: 'pause', paused: !state.paused }, state.paused)}>{paused ? 'Resume' : 'Pause'}</button><button disabled={!!help} onClick={() => send({ type: 'restart' }, true)}>Restart</button></div></div>
         <div className="desktop-playtest-scene"><canvas ref={canvas} tabIndex={0} aria-label={level.entities.some(e => e.kind === 'climbWall') ? 'Playable level. A or D to move, Space to jump. W or S to climb an alpine wall.' : 'Playable level. A or D to move, Space to jump.'} onPointerDown={() => canvas.current?.focus()} />
-          {(paused || state.phase === 'completed') && <div className="desktop-playtest-overlay"><div><h3>{state.phase === 'completed' ? 'Light restored' : 'Paused'}</h3><p>{state.phase === 'completed' ? `${state.attempts} attempt${state.attempts === 1 ? '' : 's'} · ${state.deaths} deaths · ${state.elapsedSeconds.toFixed(1)} seconds` : 'Continue when you are ready.'}</p><button className="primary-button" disabled={!!help} onClick={() => send(state.phase === 'completed' ? { type: 'restart' } : { type: 'pause', paused: false }, true)}>{state.phase === 'completed' ? 'Play again' : 'Continue'}</button></div></div>}
+          {(paused || state.phase === 'completed') && <div className="desktop-playtest-overlay"><div><h3>{state.phase === 'completed' ? 'Light restored' : 'Paused'}</h3><p>{state.phase === 'completed' ? `${state.attempts} attempt${state.attempts === 1 ? '' : 's'} · ${state.deaths} deaths · ${state.elapsedSeconds.toFixed(1)} seconds` : 'Resume when you are ready.'}</p><button className="primary-button" aria-label={state.phase === 'completed' ? 'Play again' : 'Resume from pause'} disabled={!!help} onClick={() => send(state.phase === 'completed' ? { type: 'restart' } : { type: 'pause', paused: false }, true)}>{state.phase === 'completed' ? 'Play again' : 'Resume'}</button></div></div>}
         </div>
-        <div className="desktop-playtest-caption"><span>{state.alpine?.ropeTaut ? 'Rope holding · Up to regain the wall' : state.alpine?.climbing ? 'Climbing · short sound sets the nearest piton' : state.alpine?.storm ? state.alpine.resisting ? 'Voice steady · walk uphill on the snow slope' : 'On the slope · sustain sound to resist downhill wind' : 'Playing the draft as it was when you opened this player.'}</span><span>{state.checkpoints.length} checkpoint{state.checkpoints.length === 1 ? '' : 's'} reached</span></div>
+        <div className="desktop-playtest-caption"><span>{state.alpine?.ropeTaut ? 'Rope holding · Up to regain the wall' : state.alpine?.climbing ? 'Climbing · short sound sets the nearest piton' : state.alpine?.storm ? state.alpine.resisting ? 'Voice steady · walk uphill on the snow slope' : 'On the slope · sustain sound to resist downhill wind' : 'Playing the map as it was when you opened this player.'}</span><span>{state.checkpoints.length} checkpoint{state.checkpoints.length === 1 ? '' : 's'} reached</span></div>
+        {!hasSensors && <p className="desktop-playtest-movement-note">This stage has no sensor controls. Use the movement keys below to play. Return to the editor to make changes.</p>}
       </section>
-      <aside ref={controls} tabIndex={-1} className="desktop-playtest-controls" aria-label="Sensor controls">
+      {hasSensors && <aside ref={controls} tabIndex={-1} className="desktop-playtest-controls" aria-label="Sensor controls">
         <div className="guide-heading"><h3>{activeEntity ? `Preview · ${COMPONENTS[activeEntity.kind].label}` : 'Sensor controls'}</h3><HelpButton topic={activeEntity ? topicForComponent(activeEntity.kind) : 'activation'} onOpen={openGuide} /></div>
         <p>{activeEntity ? 'The traveller is paused. Only this mechanism and its linked response are previewed.' : 'Equivalent phone input, directly in the running stage.'}</p>
-        {!state.station && state.riddenTransport && <TransportControls key={state.riddenTransport.id} transport={state.riddenTransport} disabled={paused || state.phase !== 'playing'} send={send} />}
-        {!state.station && hasTransport && !state.riddenTransport && <p className="desktop-playtest-boarding">Board a ferry or elevator to use its live tilt controls.</p>}
-        {activeEntity ? <section className="desktop-playtest-station"><p>{requiredSensorAction(activeEntity)}</p><div className="desktop-playtest-station-progress">{state.station?.ready ? 'Ready to keep' : 'Adjust the input and hold the target.'}</div><button className="primary-button" disabled={!state.station?.canConfirm} onClick={() => send({ type: 'confirm' }, true)}>Keep result & play</button><button onClick={() => send({ type: 'cancel' }, true)}>Cancel preview</button></section> : null}
+        {!state.station && legacyTransport && <TransportControls key={legacyTransport.id} transport={legacyTransport} disabled={paused || state.phase !== 'playing'} send={send} />}
+        {!state.station && hasLegacyTransport && !legacyTransport && <p className="desktop-playtest-boarding">Board a ferry or elevator to use its live tilt controls.</p>}
+        {activeEntity ? <section className="desktop-playtest-station"><p>{requiredSensorAction(activeEntity, state.station?.source)}</p><div className="desktop-playtest-station-progress">{state.station?.ready ? 'Ready to keep' : 'Adjust the input and hold the target.'}</div><button className="primary-button" disabled={!state.station?.canConfirm} onClick={() => send({ type: 'confirm' }, true)}>Keep result & play</button><button onClick={() => send({ type: 'cancel' }, true)}>Cancel preview</button></section> : null}
         <SensorControls level={level} state={state} disabled={paused || state.phase !== 'playing'} send={send} onHelp={openGuide} />
         {!state.station && hasStationarySensor && <details className="desktop-playtest-inspect">
           <summary>Advanced tools</summary>
@@ -143,7 +168,7 @@ function PlaytestRun({ level, session }: { level: LevelDocumentV2; session: Desk
           {state.nearbyStations.length ? state.nearbyStations.map(id => { const entity = level.entities.find(item => item.id === id)!; return <button className="desktop-playtest-station-entry" key={id} disabled={paused || state.phase !== 'playing'} onClick={() => send({ type: 'station', id })}>Inspect {COMPONENTS[entity.kind].label} ({entity.x}, {entity.y})</button> }) : <p className="desktop-playtest-muted">Stand inside a Marked shore to choose a mechanism.</p>}
         </details>}
         <p className="desktop-playtest-muted">Return to the editor to make changes, then choose Play here again to try the updated draft.</p>
-      </aside>
+      </aside>}
     </div>
     {error && <p className="desktop-playtest-error" role="alert">{error}</p>}
   </>

@@ -20,6 +20,22 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); sessionStorage.clear() })
 
 describe('author publication controls', () => {
+  it('shows the author profile as the current prerequisite and continues to the saved revision form', async () => {
+    vi.mocked(CommunityApi.prototype.profile).mockResolvedValue(null)
+    const saveProfile = vi.spyOn(CommunityApi.prototype, 'saveProfile').mockResolvedValue(author)
+    const submit = vi.spyOn(CommunityApi.prototype, 'submit')
+    render(<PublicationPanel owner={owner} draftId={draftId} sync={sync} onClose={() => {}} />)
+    expect(await screen.findByRole('region', { name: 'Author profile prerequisite' })).toHaveTextContent('Current step: Author profile')
+    expect(screen.getByText('Next: add a stage description and submit a saved revision for review.')).toBeInTheDocument()
+    expect(screen.queryByLabelText('Stage description')).not.toBeInTheDocument()
+    fireEvent.change(screen.getByLabelText('Public display name'), { target: { value: author.displayName } })
+    fireEvent.change(screen.getByLabelText('About your stages'), { target: { value: 'Folded adventures' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Save author profile' }))
+    expect(await screen.findByLabelText('Stage description')).toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Author profile prerequisite' })).not.toBeInTheDocument()
+    expect(saveProfile).toHaveBeenCalledWith(0, author.displayName, 'Folded adventures')
+    expect(submit).not.toHaveBeenCalled()
+  })
   it('distinguishes the fixed submission from the current Approved Version in history', async () => {
     vi.mocked(CommunityApi.prototype.forDraft).mockResolvedValue({ ...publication, currentVersionId: submission.id })
     vi.mocked(CommunityApi.prototype.history).mockResolvedValue({ publication: { ...publication, currentVersionId: submission.id }, items: [{ ...submission, status: 'approved' }], nextCursor: null })

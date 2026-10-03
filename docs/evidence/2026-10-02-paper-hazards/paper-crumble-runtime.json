@@ -1,0 +1,3869 @@
+{
+  "boundary": "Observed production compiled Dart responses only; real animation clock and browser controls; no injected hazard/player state.",
+  "mode": "crumble",
+  "snapshots": {
+    "supported": {
+      "tick": 6,
+      "elapsedSeconds": 0.05,
+      "phase": "playing",
+      "paused": false,
+      "deaths": 0,
+      "player": {
+        "x": 240,
+        "y": 370,
+        "velocityX": 0,
+        "velocityY": 0,
+        "grounded": true
+      },
+      "cavern": {
+        "sliding": false,
+        "facing": 1,
+        "lampSeconds": 0,
+        "lampRadius": 160,
+        "cracks": {
+          "paper-crumble": 0.034722222222222224
+        },
+        "swarms": []
+      },
+      "alpine": {
+        "climbing": false,
+        "resisting": false,
+        "ropeTaut": false,
+        "hammerSeconds": 0,
+        "confirmed": [],
+        "storm": null,
+        "anchor": null,
+        "hazards": [
+          {
+            "id": "paper-rockfall",
+            "phase": "dormant",
+            "front": null
+          },
+          {
+            "id": "paper-avalanche",
+            "phase": "dormant",
+            "front": null
+          }
+        ]
+      }
+    },
+    "collapsed": {
+      "tick": 161,
+      "elapsedSeconds": 1.3416666666666666,
+      "phase": "playing",
+      "paused": true,
+      "deaths": 0,
+      "player": {
+        "x": 240,
+        "y": 384.50666666666666,
+        "velocityX": 0,
+        "velocityY": 204.80000000000004,
+        "grounded": false
+      },
+      "cavern": {
+        "sliding": false,
+        "facing": 1,
+        "lampSeconds": 0,
+        "lampRadius": 160,
+        "cracks": {
+          "paper-crumble": 1
+        },
+        "swarms": []
+      },
+      "alpine": {
+        "climbing": false,
+        "resisting": false,
+        "ropeTaut": false,
+        "hammerSeconds": 0,
+        "confirmed": [],
+        "storm": null,
+        "anchor": null,
+        "hazards": [
+          {
+            "id": "paper-rockfall",
+            "phase": "dormant",
+            "front": null
+          },
+          {
+            "id": "paper-avalanche",
+            "phase": "dormant",
+            "front": null
+          }
+        ]
+      }
+    }
+  },
+  "observation": {
+    "last": {
+      "tick": 161,
+      "elapsedSeconds": 1.3416666666666666,
+      "phase": "playing",
+      "paused": true,
+      "deaths": 0,
+      "player": {
+        "x": 240,
+        "y": 384.50666666666666,
+        "velocityX": 0,
+        "velocityY": 204.80000000000004,
+        "grounded": false
+      },
+      "cavern": {
+        "sliding": false,
+        "facing": 1,
+        "lampSeconds": 0,
+        "lampRadius": 160,
+        "cracks": {
+          "paper-crumble": 1
+        },
+        "swarms": []
+      },
+      "alpine": {
+        "climbing": false,
+        "resisting": false,
+        "ropeTaut": false,
+        "hammerSeconds": 0,
+        "confirmed": [],
+        "storm": null,
+        "anchor": null,
+        "hazards": [
+          {
+            "id": "paper-rockfall",
+            "phase": "dormant",
+            "front": null
+          },
+          {
+            "id": "paper-avalanche",
+            "phase": "dormant",
+            "front": null
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "tick": 0,
+        "elapsedSeconds": 0,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": []
+        }
+      },
+      {
+        "tick": 2,
+        "elapsedSeconds": 0.016666666666666666,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.006944444444444445
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 3,
+        "elapsedSeconds": 0.025,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.01388888888888889
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 6,
+        "elapsedSeconds": 0.05,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.034722222222222224
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 7,
+        "elapsedSeconds": 0.058333333333333334,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.041666666666666664
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 9,
+        "elapsedSeconds": 0.075,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.05555555555555556
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 12,
+        "elapsedSeconds": 0.1,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.07638888888888888
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 14,
+        "elapsedSeconds": 0.11666666666666667,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.09027777777777778
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 15,
+        "elapsedSeconds": 0.125,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.09722222222222221
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 18,
+        "elapsedSeconds": 0.15,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.11805555555555555
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 20,
+        "elapsedSeconds": 0.16666666666666666,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.13194444444444445
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 21,
+        "elapsedSeconds": 0.175,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.1388888888888889
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 24,
+        "elapsedSeconds": 0.2,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.1597222222222222
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 26,
+        "elapsedSeconds": 0.21666666666666667,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.1736111111111111
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 27,
+        "elapsedSeconds": 0.225,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.18055555555555555
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 30,
+        "elapsedSeconds": 0.25,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.20138888888888887
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 31,
+        "elapsedSeconds": 0.2583333333333333,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.20833333333333331
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 33,
+        "elapsedSeconds": 0.275,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.22222222222222224
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 36,
+        "elapsedSeconds": 0.3,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.24305555555555564
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 37,
+        "elapsedSeconds": 0.30833333333333335,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.2500000000000001
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 39,
+        "elapsedSeconds": 0.325,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.263888888888889
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 42,
+        "elapsedSeconds": 0.35,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.28472222222222243
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 43,
+        "elapsedSeconds": 0.35833333333333334,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.2916666666666669
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 45,
+        "elapsedSeconds": 0.375,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.3055555555555558
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 48,
+        "elapsedSeconds": 0.4,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.32638888888888923
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 49,
+        "elapsedSeconds": 0.4083333333333333,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.3333333333333337
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 51,
+        "elapsedSeconds": 0.425,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.3472222222222226
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 54,
+        "elapsedSeconds": 0.45,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.368055555555556
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 55,
+        "elapsedSeconds": 0.4583333333333333,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.3750000000000005
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 57,
+        "elapsedSeconds": 0.475,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.3888888888888894
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 60,
+        "elapsedSeconds": 0.5,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.4097222222222228
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 61,
+        "elapsedSeconds": 0.5083333333333333,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.41666666666666724
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 63,
+        "elapsedSeconds": 0.525,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.4305555555555561
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 66,
+        "elapsedSeconds": 0.55,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.45138888888888934
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 67,
+        "elapsedSeconds": 0.5583333333333333,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.45833333333333376
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 69,
+        "elapsedSeconds": 0.575,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.4722222222222226
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 72,
+        "elapsedSeconds": 0.6,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.49305555555555586
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 74,
+        "elapsedSeconds": 0.6166666666666667,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.5069444444444448
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 75,
+        "elapsedSeconds": 0.625,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.5138888888888892
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 78,
+        "elapsedSeconds": 0.65,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.5347222222222224
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 80,
+        "elapsedSeconds": 0.6666666666666666,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.5486111111111113
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 81,
+        "elapsedSeconds": 0.675,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.5555555555555557
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 84,
+        "elapsedSeconds": 0.7,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.576388888888889
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 86,
+        "elapsedSeconds": 0.7166666666666667,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.5902777777777778
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 87,
+        "elapsedSeconds": 0.725,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.5972222222222222
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 89,
+        "elapsedSeconds": 0.7416666666666667,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.611111111111111
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 91,
+        "elapsedSeconds": 0.7583333333333333,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.6249999999999999
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 93,
+        "elapsedSeconds": 0.775,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.6388888888888887
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 96,
+        "elapsedSeconds": 0.8,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.659722222222222
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 97,
+        "elapsedSeconds": 0.8083333333333333,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.6666666666666664
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 99,
+        "elapsedSeconds": 0.825,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.6805555555555552
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 102,
+        "elapsedSeconds": 0.85,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.7013888888888885
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 103,
+        "elapsedSeconds": 0.8583333333333333,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.7083333333333329
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 105,
+        "elapsedSeconds": 0.875,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.7222222222222218
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 108,
+        "elapsedSeconds": 0.9,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.743055555555555
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 110,
+        "elapsedSeconds": 0.9166666666666666,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.7569444444444439
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 111,
+        "elapsedSeconds": 0.9249999999999999,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.7638888888888883
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 114,
+        "elapsedSeconds": 0.95,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.7847222222222215
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 115,
+        "elapsedSeconds": 0.9583333333333334,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.791666666666666
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 117,
+        "elapsedSeconds": 0.975,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.8055555555555548
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 119,
+        "elapsedSeconds": 0.9916666666666667,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.8194444444444436
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 121,
+        "elapsedSeconds": 1.0083333333333333,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.8333333333333325
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 123,
+        "elapsedSeconds": 1.025,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.8472222222222213
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 125,
+        "elapsedSeconds": 1.0416666666666667,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.8611111111111102
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 128,
+        "elapsedSeconds": 1.0666666666666667,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.8819444444444434
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 129,
+        "elapsedSeconds": 1.075,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.8888888888888878
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 132,
+        "elapsedSeconds": 1.1,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.9097222222222211
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 134,
+        "elapsedSeconds": 1.1166666666666667,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.9236111111111099
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 135,
+        "elapsedSeconds": 1.125,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.9305555555555544
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 138,
+        "elapsedSeconds": 1.15,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.9513888888888876
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 139,
+        "elapsedSeconds": 1.1583333333333332,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.958333333333332
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 141,
+        "elapsedSeconds": 1.175,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.9722222222222209
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 144,
+        "elapsedSeconds": 1.2,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.9930555555555541
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 145,
+        "elapsedSeconds": 1.2083333333333333,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 0.9999999999999986
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 147,
+        "elapsedSeconds": 1.225,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 370.32,
+          "velocityX": 0,
+          "velocityY": 25.6,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 1
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 150,
+        "elapsedSeconds": 1.25,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 371.6,
+          "velocityX": 0,
+          "velocityY": 64,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 1
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 151,
+        "elapsedSeconds": 1.2583333333333333,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 372.24,
+          "velocityX": 0,
+          "velocityY": 76.8,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 1
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 153,
+        "elapsedSeconds": 1.275,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 373.84000000000003,
+          "velocityX": 0,
+          "velocityY": 102.39999999999999,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 1
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 155,
+        "elapsedSeconds": 1.2916666666666667,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 375.8666666666667,
+          "velocityX": 0,
+          "velocityY": 127.99999999999999,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 1
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 157,
+        "elapsedSeconds": 1.3083333333333333,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 378.32,
+          "velocityX": 0,
+          "velocityY": 153.6,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 1
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 159,
+        "elapsedSeconds": 1.325,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 381.2,
+          "velocityX": 0,
+          "velocityY": 179.20000000000002,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 1
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 161,
+        "elapsedSeconds": 1.3416666666666666,
+        "phase": "playing",
+        "paused": false,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 384.50666666666666,
+          "velocityX": 0,
+          "velocityY": 204.80000000000004,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 1
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      },
+      {
+        "tick": 161,
+        "elapsedSeconds": 1.3416666666666666,
+        "phase": "playing",
+        "paused": true,
+        "deaths": 0,
+        "player": {
+          "x": 240,
+          "y": 384.50666666666666,
+          "velocityX": 0,
+          "velocityY": 204.80000000000004,
+          "grounded": false
+        },
+        "cavern": {
+          "sliding": false,
+          "facing": 1,
+          "lampSeconds": 0,
+          "lampRadius": 160,
+          "cracks": {
+            "paper-crumble": 1
+          },
+          "swarms": []
+        },
+        "alpine": {
+          "climbing": false,
+          "resisting": false,
+          "ropeTaut": false,
+          "hammerSeconds": 0,
+          "confirmed": [],
+          "storm": null,
+          "anchor": null,
+          "hazards": [
+            {
+              "id": "paper-rockfall",
+              "phase": "dormant",
+              "front": null
+            },
+            {
+              "id": "paper-avalanche",
+              "phase": "dormant",
+              "front": null
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

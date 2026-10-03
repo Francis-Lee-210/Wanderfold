@@ -1,0 +1,47 @@
+{
+  "recoveryCreatedAt": "2026-10-03T11:57:52.053445+00:00",
+  "sourceArchive": "/private/tmp/integration-worktree-recovery/wind-final-source.zip",
+  "sourceFileCount": 86,
+  "restoredProductionFiles": [],
+  "restoredTestFiles": {
+    "apps/web/src/desktop-playtest/renderer.test.ts": "a4b3c69cfb8b6879a47e17e399d8faddbb31e005d9391ab2db423ff50eb57545"
+  },
+  "originalFinalEvidenceDirectoryMissing": true,
+  "cause": "undetermined",
+  "survivingEarlierBrowserProof": "/private/tmp/wind-browser-before-layout-fix.json",
+  "earlierBrowserSourceSha256": {
+    "apps/web/desktop-runtime/engine.dart": "acf6ccc84405d9eb7a04d611e6d6622b2879eb3b9c0c6be838494a3ace514414",
+    "apps/mobile/lib/gameplay/world/mechanism_simulation.dart": "a243ad37c53c8e2a559c67a0926ea7b2ca6341501a4689a6ddb0f69ca8ca036f",
+    "apps/web/src/desktop-playtest/SensorControls.tsx": "2e7b10983a12309545dd7cb7ae7fb8f864b233b21fce56b4c87e9df7aa0355cb",
+    "apps/web/src/desktop-playtest/sensor-feedback.ts": "3164e265f0a9a640e61d739864d7cf24f3e97f63b4e9d89ea63b126670c340de",
+    "apps/web/src/editor/core/editor-model.ts": "c9f70c6d8d2c1bb6ba5c2c37195bd993ab2abf75f7f6a35ebf608ca46016f017",
+    "packages/contracts/src/level-v2.ts": "5d7cdcc4e450fa9902cc659c3f3da15e250b9103a235bfbd020b1434314921b9"
+  },
+  "runtimeSha256": "019e217dc9b2f5eb8e4863b163ba9cab213d216f4e6fe32379770f2341befdb1",
+  "earlierBrowserSourcesAndRuntimeStillMatch": true,
+  "observedOriginalResults": {
+    "contracts": 76,
+    "api": 5,
+    "mobileFocused": 92,
+    "webFocused": 262,
+    "desktop": 50,
+    "browserJourneys": 8,
+    "browserEngines": [
+      "Chromium",
+      "WebKit"
+    ],
+    "typecheck": "passed",
+    "eslint": "passed"
+  },
+  "originalFinalRawLogsAndScreenshots": "missing; results above are recovered from tool execution records, not recreated logs",
+  "pendingFreshEvidence": [],
+  "survivingTrackedModifiedFilesMatchRecoveryPatch": 47,
+  "freshFinalEvidenceCompletedAt": "2026-10-03T12:07:50.535292+00:00",
+  "freshDesktopChecks": 50,
+  "freshCompiledBridge": "passed",
+  "freshBrowserJourneys": 8,
+  "freshBrowserScreenshots": 16,
+  "freshBrowserCommandLogs": 8,
+  "finalSourceFilesMatchArchive": 86,
+  "finalRuntimeSha256": "019e217dc9b2f5eb8e4863b163ba9cab213d216f4e6fe32379770f2341befdb1"
+}

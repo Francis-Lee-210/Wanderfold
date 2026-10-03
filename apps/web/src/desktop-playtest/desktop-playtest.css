@@ -1,27 +1,29 @@
-.desktop-playtest-dialog { border: 1px solid #223c4240; border-radius: 14px; padding: 0; width: min(1440px, 96vw); max-width: 96vw; max-height: 94dvh; color: #223c42; background: #f9f3e6; box-shadow: 0 24px 100px #12232366; }
+.desktop-playtest-dialog { width: min(1440px, 96vw); max-width: 96vw; max-height: 94dvh; }
 .desktop-playtest-dialog::backdrop { background: #15282acc; }
-.desktop-playtest-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; gap: 24px; border-bottom: 1px solid #223c4226; }
-.desktop-playtest-eyebrow { font-size: 10px; letter-spacing: 1.8px; color: #526864; }
+.desktop-playtest-dialog .desktop-playtest-content { padding: 0; }
+.desktop-playtest-eyebrow { font-size: 12px; color: var(--paper-muted, #526864); }
 .desktop-playtest-header h2 { font: 28px Georgia, serif; margin: 5px 0 0; overflow-wrap: anywhere; }
 .desktop-playtest-header button { border: 1px solid #223c4233; flex-shrink: 0; }
 .desktop-playtest-body { display: grid; grid-template-columns: minmax(0, 1fr) 265px; }
-.desktop-playtest-stage { min-width: 0; display: flex; flex-direction: column; background: #e6e1d4; }
+.desktop-playtest-body.desktop-playtest-body--movement { grid-template-columns: minmax(0, 1fr); }
+.desktop-playtest-stage { min-width: 0; align-self: start; display: flex; flex-direction: column; background: #e6e1d4; }
 .desktop-playtest-runbar { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; gap: 8px; font-size: 12px; border-bottom: 1px solid #223c4226; }
-.desktop-playtest-runbar > div { display: flex; }
+.desktop-playtest-runbar > div { display: flex; gap: 4px; }
 .desktop-playtest-scene { position: relative; flex: 1; min-height: 300px; }
 .desktop-playtest-scene canvas { display: block; width: 100%; height: 100%; min-height: 300px; max-height: 65dvh; aspect-ratio: 16 / 9; outline-offset: -3px; }
 .desktop-playtest-overlay { position: absolute; inset: 0; background: #162b3266; display: grid; place-items: center; }
 .desktop-playtest-overlay > div { background: #f9f3e6; border-radius: 10px; padding: 28px 36px; text-align: center; box-shadow: 0 10px 40px #162b3240; }
 .desktop-playtest-overlay h3 { font: 28px Georgia, serif; margin-bottom: 12px; }
-.desktop-playtest-caption { display: flex; justify-content: space-between; gap: 20px; padding: 12px 18px; color: #526864; font-size: 11px; }
-.desktop-playtest-controls { padding: 18px; border-left: 1px solid #223c4226; max-height: 72dvh; overflow-y: auto; font-size: 12px; line-height: 1.5; }
+.desktop-playtest-caption { display: flex; justify-content: space-between; gap: 20px; padding: 12px 18px; color: var(--paper-muted, #526864); font-size: 12px; }
+.desktop-playtest-controls { padding: 18px; border-left: 1px solid var(--paper-border, #C1C9B8); font-size: 13px; line-height: 1.5; }
+.desktop-playtest-movement-note { padding: 0 18px 14px; margin: 0; color: var(--paper-muted, #526864); font-size: 12px; }
 .desktop-playtest-controls h3 { font: 21px Georgia, serif; margin-bottom: 10px; }
 .desktop-playtest-muted { color: #526864; }
 .desktop-playtest-channel { margin: 16px 0; padding: 10px 12px; border: 1px solid #223c4233; border-radius: 6px; min-width: 0; }
 .desktop-playtest-channel legend { font-weight: 600; padding: 0 4px; }
 .desktop-playtest-enable { display: flex; gap: 7px; align-items: center; margin-bottom: 10px; }
 .desktop-playtest-channel input[type=range] { width: 100%; margin: 6px 0 2px; padding: 0; accent-color: #5c8b7a; }
-.desktop-playtest-input-value { display: flex; justify-content: space-between; color: #526864; font-size: 10px; }
+.desktop-playtest-input-value { display: flex; justify-content: space-between; color: #526864; font-size: 12px; }
 .desktop-playtest-input-value output { font-size: 12px; font-weight: 600; color: #223c42; }
 .desktop-playtest-cardinals { display: flex; justify-content: space-between; margin-top: 7px; }
 .desktop-playtest-cardinals button, .desktop-playtest-station-entry { border: 1px solid #223c4233; }
@@ -33,11 +35,11 @@
 .desktop-playtest-transport legend { font-weight: 700; padding: 0 5px; }
 .desktop-playtest-transport-status { font-weight: 650; margin: 10px 0; min-height: 3em; }
 .desktop-playtest-transport-buttons { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; margin: 12px 0; }
-.desktop-playtest-transport-buttons button { border: 1px solid #526864; border-radius: 5px; padding: 11px 5px; min-height: 54px; white-space: normal; font-size: 12px; touch-action: none; }
+.desktop-playtest-transport-buttons button { border: 1px solid #526864; border-radius: 5px; padding: 11px 5px; min-height: 54px; white-space: normal; font-size: 14px; touch-action: none; }
 .desktop-playtest-transport-buttons button[aria-pressed=true] { color: #173e48; background: #eab85f; border-color: #173e48; }
 .desktop-playtest-transport-buttons button:focus-visible { outline: 3px solid #173e48; outline-offset: 2px; }
 .desktop-playtest-boarding { padding: 12px; border-left: 3px solid #5c8b7a; background: #e5ede3; }
-.desktop-playtest-footer { padding: 13px 20px; border-top: 1px solid #223c4226; font-size: 12px; color: #526864; text-align: center; }
+.desktop-playtest-footer { flex: 0 0 auto; padding: 13px 20px; border-top: 1px solid var(--paper-border, #C1C9B8); font-size: 12px; color: var(--paper-muted, #526864); text-align: center; }
 .desktop-playtest-loading { min-height: 320px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .desktop-playtest-error { padding: 12px 20px; color: #9c3535; }
 .desktop-playtest-launch-error { position: fixed; bottom: 48px; right: 24px; max-width: min(580px, 90vw); white-space: normal; padding: 14px; background: #f9f3e6; border: 1px solid #aa5250; border-radius: 6px; z-index: 20; box-shadow: 0 4px 18px #223c4226; }
@@ -46,7 +48,20 @@
 .desktop-playtest-controls:focus-visible { outline: 2px solid #9d803e; outline-offset: -3px; }
 .desktop-playtest-live-status { padding: 10px 12px; margin-top: 14px; border-left: 3px solid #eab85f; background: #eab85f17; }
 .desktop-playtest-live-status p { margin: 6px 0 10px; }
-.desktop-playtest-live-status button { border: 1px solid #223c4233; padding: 6px 8px; font-size: 11px; }
+.desktop-playtest-live-status button { border: 1px solid #223c4233; padding: 6px 8px; font-size: 14px; }
 .desktop-playtest-inspect { border-top: 1px solid #223c4226; padding: 14px 0; }
 .desktop-playtest-inspect summary { cursor: pointer; font-weight: 600; }
 .desktop-playtest-inspect p { margin: 10px 0; }
+.desktop-playtest-dialog .sensor-channel { font-size: 13px; }
+.desktop-playtest-dialog .sensor-tilt-buttons button, .desktop-playtest-dialog .sensor-stop-button, .desktop-playtest-dialog .sensor-pulse-button { font-size: 14px; }
+.desktop-playtest-dialog .sensor-shared-binding, .desktop-playtest-dialog .sensor-location, .desktop-playtest-dialog .sensor-input-status, .desktop-playtest-dialog .sensor-tilt-buttons p { font-size: 12px; }
+.desktop-playtest-dialog .sensor-responders > strong, .desktop-playtest-dialog .sensor-heading-dial > span:not(.sensor-heading-needle) { font-size: 12px; }
+@media (max-width: 700px) {
+  .desktop-playtest-dialog { width: calc(100vw - 20px); max-width: calc(100vw - 20px); max-height: calc(100dvh - 20px); }
+  .desktop-playtest-body { grid-template-columns: minmax(0, 1fr); }
+  .desktop-playtest-controls { border-left: 0; border-top: 1px solid var(--paper-border, #C1C9B8); }
+  .desktop-playtest-header button { max-width: 40%; white-space: normal; }
+  .desktop-playtest-runbar { padding: 8px 12px; }
+  .desktop-playtest-scene, .desktop-playtest-scene canvas { min-height: 200px; }
+  .desktop-playtest-overlay > div { padding: 18px 24px; }
+}

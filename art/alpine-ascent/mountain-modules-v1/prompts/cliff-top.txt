@@ -1,0 +1,8 @@
+Use case: stylized-concept
+Asset type: production decorative mountain far-background module for the Swaybound ordinary-map editor.
+Input image: reference style ONLY, not an edit target. Make an independent NEW module in the same hand-painted gouache language.
+Scene: distant icy alpine cliffs, soft pale blue ice and slate rock shoulders, frosty diffuse light, thick atmospheric haze.
+Primary request: A top cap: distant high summit tips behind cloud, useful artwork in the central shallow band.
+Composition: one opaque full-bleed horizontal panoramic strip, landscape 3:1, no sheet or multiple panels. For top/bottom keep the main mountain silhouettes in a shallow central horizontal band; the export crops to an 8:1 strip. For middle modules export crops to a 4:1 band. Upper and lower edges become dense smooth mist around #a8bdcf, so the strip can join vertically with other modules. Keep silhouettes well inside frame, fade all rocks into mist before the top and bottom boundaries.
+Style: natural gouache strokes and restrained paper grain, atmospheric distant scenery, lower contrast than gameplay terrain. No flat ledges that could be mistaken for platforms.
+Constraints: no people, birds, buildings, trees, roads, waterfalls, readable text, frames, UI, icons, watermarks, black outlines, transparent pixels, foreground objects, or playable shelves. Decoration only; no collisions or routes. All edges must be mist, not rocks.

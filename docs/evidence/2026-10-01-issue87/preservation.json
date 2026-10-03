@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-10-01T09:10:58.980Z",
+  "mode": "Exact-ID SELECT in a read-only transaction; no app DB writes",
+  "versionId": "625c5c90-5fa3-4c90-9742-8af32dea3646",
+  "versionName": "Novice audit · gap and opposite slopes",
+  "sourceRevision": 3,
+  "contentHash": "4b9925cc74df2ccbe02c84cbc5d7910f06774772ad77ad2a06fc5b9e6665d599",
+  "draftId": "4a3d022f-79f8-4c90-be7e-7a44f72fe203",
+  "draftRevision": 3,
+  "savedVersionAndWorkingDraftUnchanged": true
+}

@@ -1,0 +1,49 @@
+{
+  "results": [
+    {
+      "suite": "web-lint",
+      "exitCode": 0,
+      "command": "bash scripts/node-tool.sh npm run lint --workspace @journalocracy/web",
+      "log": "web-lint.log"
+    },
+    {
+      "suite": "web-typecheck",
+      "exitCode": 0,
+      "command": "bash scripts/node-tool.sh npm run typecheck --workspace @journalocracy/web",
+      "log": "web-typecheck.log"
+    },
+    {
+      "suite": "web-test",
+      "exitCode": 0,
+      "command": "bash scripts/node-tool.sh npm run test --workspace @journalocracy/web",
+      "log": "web-test.log"
+    },
+    {
+      "suite": "web-build",
+      "exitCode": 0,
+      "command": "bash scripts/node-tool.sh npm run build --workspace @journalocracy/web",
+      "log": "web-build.log"
+    },
+    {
+      "suite": "material-icons",
+      "exitCode": 0,
+      "command": "bash scripts/node-tool.sh node apps/web/scripts/material-icons-browser-check.mjs",
+      "log": "material-icons.log"
+    },
+    {
+      "suite": "ui-polish",
+      "exitCode": 0,
+      "command": "bash scripts/node-tool.sh node apps/web/scripts/ui-polish-browser-check.mjs",
+      "log": "ui-polish.log"
+    },
+    {
+      "suite": "learn",
+      "exitCode": 0,
+      "command": "bash scripts/node-tool.sh node apps/web/scripts/learn-browser-check.mjs",
+      "log": "learn.log"
+    }
+  ],
+  "boundary": "Browser checks use isolated fictional transport fixtures and do not contact real accounts, API, database or publications.",
+  "checkedAt": "2026-10-02T07:40:27.773885+00:00",
+  "status": "passed"
+}

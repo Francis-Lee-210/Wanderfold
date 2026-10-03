@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import { createLevelV2 } from '@journalocracy/contracts'
+import { COMPONENTS, componentDefaults, createLevelV2, type LevelEntity } from '@journalocracy/contracts'
 import { mapOverview } from './map-overview'
 
 afterEach(() => vi.restoreAllMocks())
@@ -16,4 +16,29 @@ it('reuses the one-pixel-per-cell surface while viewport and hover change', () =
   expect(getContext).toHaveBeenCalledTimes(1)
   expect(mapOverview(level, false, true)).not.toBe(first)
   expect(mapOverview({ ...level, title: 'New revision' }, true, true)).not.toBe(first)
+})
+
+it('shows the exact ceiling-root rock footprint at overview scale', () => {
+  const context = { fillRect: vi.fn() } as unknown as CanvasRenderingContext2D
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context)
+  const arch: LevelEntity = { id: 'arch', kind: 'lowArch', x: 8, y: 12, width: 5, height: 2,
+    definitionVersion: COMPONENTS.lowArch.version, rotation: 0, parameters: componentDefaults('lowArch'), binding: null, activation: null, track: [] }
+  const level = createLevelV2()
+  mapOverview({ ...level, terrain: level.terrain.map(() => 'empty'), entities: [arch] }, false, false)
+  expect(context.fillRect).toHaveBeenCalledWith(8, 0, expect.closeTo(5 / 12), 5.6875)
+  expect(vi.mocked(context.fillRect).mock.calls.some(([, , , height]) => height === 13.375)).toBe(true)
+  expect(context.fillRect).not.toHaveBeenCalledWith(8, 12, 5, 2)
+})
+
+it.each([false, true])('keeps the authored slope triangle at overview scale for risesRight=%s', risesRight => {
+  const context = { fillRect: vi.fn(), beginPath: vi.fn(), moveTo: vi.fn(), lineTo: vi.fn(), closePath: vi.fn(), fill: vi.fn() } as unknown as CanvasRenderingContext2D
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context)
+  const slope: LevelEntity = { id: 'slope', kind: 'slope', x: 4, y: 4, width: 4, height: 2, definitionVersion: COMPONENTS.slope.version,
+    rotation: 0, parameters: { ...componentDefaults('slope'), risesRight }, binding: null, activation: null, track: [] }
+  const level = createLevelV2()
+  mapOverview({ ...level, terrain: level.terrain.map(() => 'empty'), entities: [slope] }, false, false)
+  expect(context.moveTo).toHaveBeenCalledWith(4, risesRight ? 6 : 4)
+  expect(context.lineTo).toHaveBeenNthCalledWith(1, 8, risesRight ? 4 : 6)
+  expect(context.lineTo).toHaveBeenNthCalledWith(2, 8, 6)
+  expect(context.fillRect).not.toHaveBeenCalledWith(4, 4, 4, 2)
 })

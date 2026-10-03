@@ -1,0 +1,594 @@
+[
+  {
+    "path": "apps/web/README.md",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/package.json",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/scripts/dialog-browser-check.mjs",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/scripts/learn-browser-check.mjs",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/scripts/password-browser-check.mjs",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/scripts/project-navigation-browser-check.mjs",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/scripts/responsive-browser-check.mjs",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/scripts/ui-browser-fixture.mjs",
+    "mode": "added"
+  },
+  {
+    "path": "apps/web/scripts/ui-polish-browser-check.mjs",
+    "mode": "added"
+  },
+  {
+    "path": "apps/web/scripts/ui-polish-preview.mjs",
+    "mode": "added"
+  },
+  {
+    "path": "apps/web/src/App.test.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/App.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/account/AccountSettings.test.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/account/AccountSettings.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/account/AuthGate.test.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/account/AuthGate.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/account/account.css",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/community/AuthorPage.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/community/CommunityApp.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/community/ModerationPages.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/community/ProfileForm.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/community/PublicPages.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/community/PublicPlayResults.test.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/community/PublicPlayResults.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/community/PublicationPanel.test.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/community/PublicationPanel.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/community/community.css",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/community/labels.ts",
+    "mode": "added"
+  },
+  {
+    "path": "apps/web/src/community/publication-dialog.css",
+    "mode": "added"
+  },
+  {
+    "path": "apps/web/src/desktop-playtest/DesktopPlaytest.test.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/desktop-playtest/PlaytestDialog.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/desktop-playtest/desktop-playtest.css",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/desktop-playtest/index.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/editor/Workshop.test.tsx",
+    "mode": "merged"
+  },
+  {
+    "path": "apps/web/src/editor/Workshop.tsx",
+    "mode": "merged"
+  },
+  {
+    "path": "apps/web/src/editor/WorkshopBoundary.test.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/editor/WorkshopLayout.test.tsx",
+    "mode": "added"
+  },
+  {
+    "path": "apps/web/src/editor/editor-layout.css",
+    "mode": "added"
+  },
+  {
+    "path": "apps/web/src/editor/view/Inspector.test.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/editor/view/Inspector.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/index.css",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/learn/GuideSidebar.test.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/learn/GuideSidebar.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/learn/HelpButton.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/learn/LearnPage.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/learn/WorkshopGuide.test.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/learn/learn.css",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/learn/topics.ts",
+    "mode": "merged"
+  },
+  {
+    "path": "apps/web/src/playtests/PlaytestPanel.test.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/playtests/PlaytestPanel.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/playtests/playtests.css",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/projects/LegacyDraftRecovery.test.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/projects/LegacyDraftRecovery.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/projects/ProjectEditor.actions.test.tsx",
+    "mode": "added"
+  },
+  {
+    "path": "apps/web/src/projects/ProjectEditor.navigation.test.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/projects/ProjectEditor.test.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/projects/ProjectEditor.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/projects/ProjectLibrary.feedback.test.tsx",
+    "mode": "added"
+  },
+  {
+    "path": "apps/web/src/projects/ProjectLibrary.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/projects/legacy-draft.css",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/ui/SiteHeader.test.tsx",
+    "mode": "added"
+  },
+  {
+    "path": "apps/web/src/ui/SiteHeader.tsx",
+    "mode": "added"
+  },
+  {
+    "path": "apps/web/src/ui/dialog-layout.css",
+    "mode": "added"
+  },
+  {
+    "path": "apps/web/src/ui/site-header.css",
+    "mode": "added"
+  },
+  {
+    "path": "apps/web/src/versions/SavedVersionsPanel.test.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/versions/SavedVersionsPanel.tsx",
+    "mode": "UI"
+  },
+  {
+    "path": "apps/web/src/versions/saved-versions.css",
+    "mode": "UI"
+  },
+  {
+    "path": "docs/WEB_OPTIMIZATION_SPEC.md",
+    "mode": "UI"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/README.md",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/acceptance-report.json",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-account-chromium.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-account-webkit.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-community-chromium.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-community-webkit.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-desktop-playtest-chromium.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-desktop-playtest-webkit.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-editor-1024x768.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-editor-1099x768.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-editor-1100x768.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-editor-1280x720.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-editor-1440x900.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-editor-899x600.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-editor-900x600.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-editor-chromium.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-editor-webkit.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-learn-mobile-chromium.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-learn-mobile-webkit.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-library-chromium.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-library-webkit.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-moderation-chromium.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-moderation-webkit.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-native-zoom-125-editor-chrome.jpg",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-native-zoom-125-versions-chrome.jpg",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-phone-chromium.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-phone-result-chromium.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-phone-result-webkit.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-phone-webkit.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-publish-chromium.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-publish-prerequisite-chromium.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-publish-prerequisite-webkit.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-publish-webkit.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-review-chromium.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-review-webkit.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-signin-mobile-chromium.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-signin-mobile-webkit.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-stage-detail-chromium.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-stage-detail-webkit.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-versions-chromium.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-versions-webkit.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-zoom-125-chromium.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/after-zoom-125-webkit.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/authoring-checks-with-selection-chromium.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/baseline-report.json",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/before-account-chromium.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/before-account-webkit.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/before-community-chromium.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/before-community-webkit.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/before-editor-chromium.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/before-editor-webkit.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/before-learn-mobile-chromium.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/before-learn-mobile-webkit.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/before-library-chromium.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/before-library-webkit.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/before-phone-chromium.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/before-phone-webkit.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/before-publish-chromium.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/before-publish-webkit.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/before-stage-detail-chromium.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/before-stage-detail-webkit.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/before-versions-chromium.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/before-versions-webkit.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/browser-results.json",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/chromium-confirmation.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/chromium-editor-guide.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/chromium-learn-mobile.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/chromium-paused-playtest-guide.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/chromium-reset-mobile.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/chromium-resize-dialog.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/guarded-navigation-chromium.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/native-zoom-report.json",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/project-link-chromium.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/title-check-chromium.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/webkit-confirmation.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/webkit-editor-guide.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/webkit-learn-mobile.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/webkit-paused-playtest-guide.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/webkit-reset-mobile.png",
+    "mode": "added"
+  },
+  {
+    "path": "docs/evidence/2026-10-02-web-ui-polish/webkit-resize-dialog.png",
+    "mode": "added"
+  }
+]

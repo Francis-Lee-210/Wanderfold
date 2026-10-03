@@ -60,7 +60,7 @@ test('swept terrain checks cover vertical motion and leave adjacent clear column
   value.channels = [{ id: 'pressure', source: channel, fallback: CHANNELS[channel].fallback }];
   value.entities.push({ ...source, id: 'lift', kind: 'pressureLift', x: 4, y: 900,
     width: 3, height: 1, parameters: componentDefaults('pressureLift'), binding: 'pressure',
-    activation: { x: 4, y: 900, width: 3, height: 2 }, track: [{ x: 4, y: 900 }, { x: 4, y: 2 }] });
+    activation: null, track: [{ x: 4, y: 900 }, { x: 4, y: 2 }] });
   assert.deepEqual(validateLevelV2(value), []);
   value.terrain[450 * 16 + 7] = 'solid';
   assert.deepEqual(validateLevelV2(value), []);

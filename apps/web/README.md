@@ -1,4 +1,49 @@
-# Swaybound Paper Workshop
+# Wanderfold · Workshop
+
+## Web identity
+
+Wanderfold is the current public name. Workshop is the Web authoring subtitle.
+The folded, open-book mark and the account introduction connect the editor to
+the journey through a picture book, collecting colour and returning to create
+a story of your own. The entry copy is **A blank page. A world of your own.**
+and **Build a stage with paths, light and colour. Try it, refine it, and share it.**
+The Web does not add a story page, campaign CG player or new gameplay.
+
+`src/ui/Brand.tsx` provides the identity for public/account headers, the editor
+and its help sidebar. Keep My stages, Community, Learn, Save draft, Saved
+Versions and publication/error messages direct. Keep user titles and map theme
+names intact. Internal package names, storage/event keys, request headers,
+schemas and snapshot identities retain their existing compatibility names.
+Only generated download defaults use the `wanderfold-` prefix.
+
+Paper `#F0E6D2`, surfaces `#FFF9ED`, ink `#223C42`, muted `#526864` and green
+`#5C8B7A` retain the compact presentation. Blue `#3D8794` accents the book mark
+only. Georgia is reserved for the brand and headings; body/controls use system
+sans-serif, controls remain 14px and supporting text at least 12px. Keep the
+mark static and preserve semantic success/error colours and visible focus.
+
+The separate editable Web master is `art/brand/web-source.mjs`; regenerate with
+`node scripts/generate-brand.mjs` and verify with `npm run check:art`. The Web
+uses `public/wanderfold.svg`, the 32px favicon and the 180px touch icon. Existing
+mobile launcher artwork and legacy files remain independent. See the
+[design rules](../../docs/WEB_OPTIMIZATION_SPEC.md#wanderfold-web-identity--3-october-2026)
+and [browser evidence](../../docs/evidence/2026-10-03-wanderfold-web-brand/README.md).
+
+The current React Router workshop separates **Theme** and **Scene** before stage
+creation and in the inspector. Cave/Alpine/Round Door offer the reviewed 15/14/11
+component unions across all their scenes. Paper Theatre retains its entry and
+tools; 5-3 scenic flows are deferred. Imported components remain editable; a
+mixed unsupported paste is rejected as a whole. Theme conversion previews
+retained components and boundary loss, blocks structural loss and applies as one
+undo record. New Alpine sheets use a decorative extending mountain background,
+32 columns and default 64 rows; height is editable from 12 to 512 under existing
+cell/byte budgets. Legacy Alpine sheets keep their dimensions until explicit
+adoption. See [V2 policy](../../docs/SWAYBOUND_LEVEL_V2.md#theme-authoring-and-execution-profiles)
+and [verification/evidence](../../docs/evidence/2026-10-03-theme-editor/README.md).
+
+`node apps/web/scripts/theme-authoring-browser-check.mjs` checks the new flows
+with isolated account transport fixtures and captures Chromium/WebKit evidence.
+Real API, protocol reports and physical phone acceptance are recorded separately.
 
 Camera colour/brightness gameplay was retired on 2026-10-02. Legacy documents
 remain readable, but camera mechanisms/channels cannot create new shared
@@ -56,17 +101,67 @@ See the [sign-out follow-up checks and manual acceptance steps](../../docs/evide
 
 For first-time setup, start with the [Team Playtest Guide](../../docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#2-prepare-the-web-editor). The current team authoring entry requires a verified local account and backend. Windows/WSL and human acceptance remain separately recorded.
 
+The restrained paper UI uses shared navigation, compact collection/action rows,
+readable control states and fixed dialog headers. The editor uses three columns
+at 1100px and above, mounted Palette/Details tabs from 900px to 1099px, and a
+save/export/navigation fallback below 900px. Selecting a component opens Details;
+Map size stays collapsed until requested or boundary editing starts. Saved
+Versions starts with history and preview, with named capture available on demand.
+Its title and selected-version actions stay outside the scrolling body. Restore
+switches the action footer to the existing confirmation and backup choices;
+Cancel returns focus to Restore. Opening the panel focuses its title, while
+short help hints appear only on hover or focus and follow their trigger during
+asynchronous layout changes. Closing the native player returns focus to Play
+here, including WebKit pointer launches. Authoring checks use ink text and a
+green check for Ready, retaining red counts for unresolved issues.
+On phones, Learn starts with a collapsed chapter index. See the
+[approved presentation decisions](../../docs/WEB_OPTIMIZATION_SPEC.md#restrained-presentation-follow-up--2-october-2026)
+and [browser evidence](../../docs/evidence/2026-10-02-web-ui-polish/README.md).
+
+The [desktop follow-up evidence](../../docs/evidence/2026-10-03-wanderfold-desktop-polish/README.md)
+records the status, hint and Saved Versions footer regressions. This follow-up
+does not change phone navigation or page layouts, API/data formats or save and
+recovery protocols.
+
+`npm run test:ui-polish --workspace @journalocracy/web` runs the isolated
+Chromium/WebKit layout, contrast, role, dialog and state-retention matrix. Its
+fictional API fixtures never contact the running local account service. For a
+disposable visual preview after building contracts and the desktop runtime, run
+`node apps/web/scripts/ui-polish-preview.mjs` from the prepared repository root
+and open `http://127.0.0.1:5198/`. The preview keeps only in-memory fixture data;
+`UI_PREVIEW_ROLE=guest` or `admin` selects other role presentations. Stop with
+Ctrl+C; ports can be changed with `UI_PREVIEW_PORT` and `UI_PREVIEW_API_PORT`.
+
+
 The application opens account access and the local stage collection. Registration, verification, password recovery, sessions, project creation/listing, revision saves and archive/restore use the real local API. The Canvas workshop retains its palette, inspector, undo/redo, internal clipboard, JSON import/export and browser recovery. The Phone playtest & results panel creates real immutable snapshots of saved revisions, generates QR/PIN access locally, restores tab-scoped access after authenticated confirmation, and displays version-specific client reports. Mobile playtest entry/results are connected. The Community, Author’s desk and Review table use actual local publication APIs; mobile fixed-public-version entry and owner-visible results are also connected. See the [joint local evidence](../../docs/evidence/2026-09-09-publication-api/README.md) for that milestone's checks and limits.
 
 Account access distinguishes public browsing from authenticated author work. Email-bearing accounts verify their address first; username-only accounts can own stages without claiming verified email. The collection and Community header show the server-reported author or administrator role. A protected request that detects an expired session, account switch, or removed moderator authority immediately rechecks `/api/v1/me`; private Community content is hidden during that check. The API remains the authority for every write and private read. See [issue #49 evidence](../../docs/evidence/2026-09-29-issue49/README.md) for browser and direct-request checks.
 
 `EditorModel` provides validated V2 transactions, bounded undo/redo, interpolated brush/line strokes, rectangle/fill/erase, atomic multi-cell placement/movement/deletion, properties, channel bindings, typed signal links, grouped/regional copy/paste and map resizing. `RecoveryStore` provides two local recovery copies through an injected storage adapter; `BrowserDraft` uses an exclusive Web Lock and generation checks to prevent other workshop tabs from silently overwriting a draft. `RemoteDraft` correlates real API acknowledgements through `SaveTracker`, keeps edits made during saves dirty, and preserves conflicting edits. See the [editor engine reference](../../docs/SWAYBOUND_EDITOR_ENGINE.md), [workshop guide](../../docs/SWAYBOUND_WORKSHOP_GUIDE.md) and [account/browser evidence](../../docs/evidence/2026-09-08-account-workshop/README.md).
 
+Every single-selected material exposes a four-arrow move handle; variable
+materials also expose permitted edge resize handles, alongside numbered track nodes.
+The map bar's **Adjust map size** starts boundary dragging with canvas
+**Apply / Cancel**; exact numeric controls live in collapsed **Advanced** settings.
+Tilt rail, Pressure island, Sway ferry and Tilt elevator now use version 2
+automatic moving Marked Shores: board width and five cells high, retaining input
+through an in-area jump. Old editable drafts receive a separate undoable upgrade
+and stay dirty until Save draft; immutable versions keep their original content.
+Palette, selected-material headings and Scene contents share the same SVG icon
+registry. See [direct geometry and moving Shores](../../docs/SWAYBOUND_EDITOR_ENGINE.md#direct-geometry-and-moving-marked-shores).
+
 `VITE_API_ORIGIN` optionally selects another HTTP loopback API origin for isolated local verification; it rejects paths, credentials and remote hosts and defaults to `http://127.0.0.1:3000`. Set it before starting Vite.
 
 Use `http://127.0.0.1:5173/` consistently; `localhost` is a different origin. Account drafts have separate owner/project recovery keys. Normal entry no longer opens an anonymous editor. Previous browser drafts remain under their original keys. Their recovery card is shown only in the signed-in collection, where an authenticated account can export the newest valid map (or both damaged raw copies) and must explicitly confirm import. Owner/content-scoped durable request IDs and Web Locks prevent duplicate imports after uncertain responses or simultaneous tabs. Import preserves both original copies. An acknowledged receipt opens the existing account stage on later visits. Recovery and database-save statuses are separate. Unavailable/full storage and cross-tab conflicts remain explicit; JSON export provides a portable copy. Database save does not imply a completed mobile playtest.
 
 The shared Paper Theatre pack supplies current authoring and runtime visuals. Its final dynamic/performance acceptance remains open. Runtime collision remains independent of these drawings.
+
+Pixel Ruins was removed from the Workshop's available themes on 2026-10-03.
+Existing drafts and imported JSON keep their original asset-pack identity and
+show a retired-theme label until the author chooses another theme. That choice
+uses the normal undo/redo history. Legacy contract validation remains available
+to preserve saved documents and hashes; it does not grant runtime support. See
+the [theme retirement checks](../../docs/evidence/2026-10-03-retire-pixel-ruins/README.md).
 
 The Web workspace explicitly depends on the local contracts workspace. Development, typecheck, test/watch and build commands compile contracts first, so a fresh checkout does not depend on stale `dist` output.
 
@@ -101,8 +196,21 @@ in a complementary sidebar. The editor stays mounted, preserving the map,
 selection, pending dimensions, palette search, camera and undo/redo history.
 Escape or Close guide restores focus to the opener; guide chapter navigation
 does not navigate the browser away from the stage. Open this chapter in Learn
-opens a separate tab. The first-level checklist is opt-in and dismissible, with
-self-reported ticks rather than automatic completion or save claims.
+opens a separate tab. Blank stages open the dismissible first-level checklist; existing maps show a
+compact reopen button. Ground, one start and one exit come from the current
+document. Preview loading and route completion come from successful production
+runtime frames and apply only to the captured document/revision. Account Save
+completes only after the active server tracker confirms the current map; local
+recovery, pending/failed/conflicting saves and expired sessions cannot complete it.
+The explicit Tilt rail practice action replaces the canvas as one Undo edit.
+Selected component fields precede the collapsed Map size and boundary controls;
+Next width / Next height configure click and palette-drag placement together.
+Alpine retains its curated horizontal palette, and existing direction limits are
+explained without changing physics. Help hints use a viewport-bounded fixed portal
+inside their owning modal or the editor body.
+
+Issue #87 browser and engine evidence is in
+[the novice authoring report](../../docs/evidence/2026-10-01-issue87/README.md).
 
 Inside the existing desktop playtest modal, `pauseForGuide` cancels an
 unconfirmed station, pauses and releases held/equivalent input. Closing help
@@ -125,6 +233,16 @@ playtest input release plus explicit resume. Normal Web checks include them.
 Browser checks must additionally verify hover/touch help, real viewport
 retention, readable artwork and opening/closing help inside the native dialog.
 
+After preparing contracts and the desktop runtime, run
+`node apps/web/scripts/help-buttons-browser-check.mjs` from the repository root
+for the circular-help regression. Chromium and WebKit measure all nine help
+call sites, including every placeable component, the inspector, Saved Versions,
+and the desktop player's normal and isolated-inspection headings. Help remains
+24 × 24 CSS pixels inside dialogs; ordinary controls retain their own minimum
+heights. The check also exercises hints, keyboard focus return and the player's
+explicit-resume boundary. `HELP_BUTTON_EVIDENCE_DIRECTORY` redirects its JSON
+and screenshots; all account responses use isolated fictional fixtures.
+
 ## Local playtesting
 
 **Play here** opens the current draft directly in the desktop browser, including
@@ -143,6 +261,21 @@ from hold/calibration completion; bridges report availability after actual
 materialization. Per-source Stop and Stop all release input, including aboard
 tilt, without a later held-key release restarting it.
 
+New **Folded wind** uses definition version 2 and the full field as its input
+area. **Sensor controls** selects an eligible wind and sends input addressed to
+that entity, so same-source objects cannot respond to that operation. Horizontal
+fields show left/right tilt, vertical fields forward/back tilt, and audio fields
+sustained sound. Walking and jumping retain eligible control; leaving, pause,
+death and blur clear the owned value. The bridge exposes `eligibleWindIds`,
+`controlledWindId` and `selectWind` (`id` or null); targeted input adds `targetId`.
+Other control entry points keep their existing semantics. Source-aware direction
+and percentage distinguish neutral, missing input and disabled links.
+
+The editor creates `activation: null`, derives the area from width/height, and
+changes axis plus a tilt binding in one undoable operation. Sound binding stays.
+Legacy winds retain version 1 until the author individually chooses **Upgrade
+wind controls**; immutable versions and hashes are preserved.
+
 The collapsed **Advanced tools → Inspect mechanism** opens an optional isolated
 preview with cancellation and **Keep result & play**. Other responders are
 explicitly outside that preview. Contextual Help cancels unconfirmed inspection,
@@ -155,8 +288,8 @@ in the Web editor after the mobile interface moves to one yellow instruction
 and direct native input from gold activation marks. Manual sliders, dials and
 pulses are not shown in ordinary phone gameplay.
 
-Boarding a sway ferry or tilt elevator reveals live hold-to-tilt controls.
-Neutral input starts automatically on boarding; after the departure-ready
+In fixed version-one maps, boarding a sway ferry or tilt elevator reveals live
+hold-to-tilt controls. Neutral input starts automatically on boarding; after the departure-ready
 message, hold left/right for the ferry or forward/up and back/down for the
 elevator. Release returns to neutral without clearing movement keys. Ferries
 require landing on shore and boarding again after docking; elevators require
@@ -164,6 +297,13 @@ neutral at each stop. Leaving the deck, pausing or losing window focus clears
 the input. Vehicle controls use the core's `riddenTransport` support state and
 do not open a station transaction. The bridge exposes `transport` commands and
 the mechanism's docking, activation bounds and lock-age presentation state.
+
+Version-two moving platforms use the shared per-source sensor controls and their
+automatic moving Marked Shore. A new control operation activates an eligible
+platform; jumping inside the area retains control. Leaving and re-entering
+requires another operation for that platform, while other objects sharing the
+source keep their own eligible input. Ferry departure still requires neutral
+calibration, and physical carriage still requires standing on the board.
 
 The removable module is `src/desktop-playtest/`. Its only editor connection is
 `<DesktopPlaytest readDocument={...} />` in `Workshop.tsx`. It receives a document

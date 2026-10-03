@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "id": "mountain-modules-v1",
+  "density": 2,
+  "width": 1024,
+  "cacheBytes": 25165824,
+  "roles": {
+    "top": {
+      "height": 4
+    },
+    "bottom": {
+      "height": 4
+    },
+    "middle-a": {
+      "height": 8
+    },
+    "middle-b": {
+      "height": 8
+    },
+    "connector": {
+      "height": 1
+    }
+  },
+  "files": {
+    "rain-top": {
+      "file": "rain-top-v1.png",
+      "width": 2050,
+      "height": 258,
+      "sha256": "7e5bf39b5c481d69821dd8f1e3d4e702ecda812e68252583e245319830e08708",
+      "deferred": true
+    },
+    "rain-bottom": {
+      "file": "rain-bottom-v1.png",
+      "width": 2050,
+      "height": 258,
+      "sha256": "48ef7e85ef1649803524adf036cac66622f9d6f1d25ee180bb6aa1049ad0b116",
+      "deferred": true
+    },
+    "rain-middle-a": {
+      "file": "rain-middle-a-v1.png",
+      "width": 2050,
+      "height": 514,
+      "sha256": "1535d67439d4cb43c42ecd40448116acbabc824ee9b6998fb2ac60f783649a89",
+      "deferred": true
+    },
+    "rain-middle-b": {
+      "file": "rain-middle-b-v1.png",
+      "width": 2050,
+      "height": 514,
+      "sha256": "cafd2f3300ef9e6b88ebb2977164d986d84b99900f488e538d0ef8816411febc",
+      "deferred": true
+    },
+    "rain-connector": {
+      "file": "rain-connector-v1.png",
+      "width": 2050,
+      "height": 66,
+      "sha256": "c528fde060da918824a8f0f3a1315dac67b465e09c3d8e3050fc55c92b03db52",
+      "deferred": true
+    },
+    "snow-top": {
+      "file": "snow-top-v1.png",
+      "width": 2050,
+      "height": 258,
+      "sha256": "dc40873f5614d88d2d0a455ca5f87854c1dd1106f413aa81b5ec6534afa3c59e",
+      "deferred": true
+    },
+    "snow-bottom": {
+      "file": "snow-bottom-v1.png",
+      "width": 2050,
+      "height": 258,
+      "sha256": "dd3cb4330d447864d3ccb5ac71ec5008db572c78c3851ecd1292734b4015c418",
+      "deferred": true
+    },
+    "snow-middle-a": {
+      "file": "snow-middle-a-v1.png",
+      "width": 2050,
+      "height": 514,
+      "sha256": "41e262f8b78dd384c2f1d131646a74ca218e03eb867c8e6ddeba865aeff2a747",
+      "deferred": true
+    },
+    "snow-middle-b": {
+      "file": "snow-middle-b-v1.png",
+      "width": 2050,
+      "height": 514,
+      "sha256": "162125ba412a6314929f9de68001daa36a2e9116418d4219cfea30ece6a47ae1",
+      "deferred": true
+    },
+    "snow-connector": {
+      "file": "snow-connector-v1.png",
+      "width": 2050,
+      "height": 66,
+      "sha256": "de41caaf426a7ce92517468626527c586a7903a73cf1f53633530dda0b710924",
+      "deferred": true
+    },
+    "storm-top": {
+      "file": "storm-top-v1.png",
+      "width": 2050,
+      "height": 258,
+      "sha256": "7c016acb34fffdf1d0bfa7c5831a30043fda3e5fd698564b09f30af69a4e4541",
+      "deferred": true
+    },
+    "storm-bottom": {
+      "file": "storm-bottom-v1.png",
+      "width": 2050,
+      "height": 258,
+      "sha256": "546a51e25c19f124536f60685a8ca12f4509cf929fc01ebd1710161315ba90d4",
+      "deferred": true
+    },
+    "storm-middle-a": {
+      "file": "storm-middle-a-v1.png",
+      "width": 2050,
+      "height": 514,
+      "sha256": "0f7ea7c1b2d0306c27898c106a4261320ee9f65958482b6d686ee8b71e6cc0d7",
+      "deferred": true
+    },
+    "storm-middle-b": {
+      "file": "storm-middle-b-v1.png",
+      "width": 2050,
+      "height": 514,
+      "sha256": "903fa40d26af3268f4c9bb6b1f783960c1c3ccdeed030cf87b412960bb98f7a1",
+      "deferred": true
+    },
+    "storm-connector": {
+      "file": "storm-connector-v1.png",
+      "width": 2050,
+      "height": 66,
+      "sha256": "abb26eba2a12a6c4e1b2d8c9d8c4f32dfa1edeed62017116406028c42a810404",
+      "deferred": true
+    },
+    "cliff-top": {
+      "file": "cliff-top-v1.png",
+      "width": 2050,
+      "height": 258,
+      "sha256": "e627317d1fc0247fe9a2dc9ccb88f55c32e1bfcea228b6707ce42667c7c578b3",
+      "deferred": true
+    },
+    "cliff-bottom": {
+      "file": "cliff-bottom-v1.png",
+      "width": 2050,
+      "height": 258,
+      "sha256": "1fbb577fc24ba130d8eaf573c705294ea1a8e0acc9ee729074f3069d604732a6",
+      "deferred": true
+    },
+    "cliff-middle-a": {
+      "file": "cliff-middle-a-v1.png",
+      "width": 2050,
+      "height": 514,
+      "sha256": "dfd316047787b87318dd53f13006839ef9a46e79dbef19e38f1b854161c67d05",
+      "deferred": true
+    },
+    "cliff-middle-b": {
+      "file": "cliff-middle-b-v1.png",
+      "width": 2050,
+      "height": 514,
+      "sha256": "095e6330a7bacd123eecec2f8186ca330208443eea93a5c0c7db9e1a9e8616f2",
+      "deferred": true
+    },
+    "cliff-connector": {
+      "file": "cliff-connector-v1.png",
+      "width": 2050,
+      "height": 66,
+      "sha256": "3326e0adc315dfd13e798519161b4dde46513403cc2afdadfa91616803ff564f",
+      "deferred": true
+    }
+  },
+  "sprites": {
+    "rain-top": {
+      "asset": "rain-top",
+      "rect": [
+        1,
+        1,
+        2048,
+        256
+      ]
+    },
+    "rain-bottom": {
+      "asset": "rain-bottom",
+      "rect": [
+        1,
+        1,
+        2048,
+        256
+      ]
+    },
+    "rain-middle-a": {
+      "asset": "rain-middle-a",
+      "rect": [
+        1,
+        1,
+        2048,
+        512
+      ]
+    },
+    "rain-middle-b": {
+      "asset": "rain-middle-b",
+      "rect": [
+        1,
+        1,
+        2048,
+        512
+      ]
+    },
+    "rain-connector": {
+      "asset": "rain-connector",
+      "rect": [
+        1,
+        1,
+        2048,
+        64
+      ]
+    },
+    "snow-top": {
+      "asset": "snow-top",
+      "rect": [
+        1,
+        1,
+        2048,
+        256
+      ]
+    },
+    "snow-bottom": {
+      "asset": "snow-bottom",
+      "rect": [
+        1,
+        1,
+        2048,
+        256
+      ]
+    },
+    "snow-middle-a": {
+      "asset": "snow-middle-a",
+      "rect": [
+        1,
+        1,
+        2048,
+        512
+      ]
+    },
+    "snow-middle-b": {
+      "asset": "snow-middle-b",
+      "rect": [
+        1,
+        1,
+        2048,
+        512
+      ]
+    },
+    "snow-connector": {
+      "asset": "snow-connector",
+      "rect": [
+        1,
+        1,
+        2048,
+        64
+      ]
+    },
+    "storm-top": {
+      "asset": "storm-top",
+      "rect": [
+        1,
+        1,
+        2048,
+        256
+      ]
+    },
+    "storm-bottom": {
+      "asset": "storm-bottom",
+      "rect": [
+        1,
+        1,
+        2048,
+        256
+      ]
+    },
+    "storm-middle-a": {
+      "asset": "storm-middle-a",
+      "rect": [
+        1,
+        1,
+        2048,
+        512
+      ]
+    },
+    "storm-middle-b": {
+      "asset": "storm-middle-b",
+      "rect": [
+        1,
+        1,
+        2048,
+        512
+      ]
+    },
+    "storm-connector": {
+      "asset": "storm-connector",
+      "rect": [
+        1,
+        1,
+        2048,
+        64
+      ]
+    },
+    "cliff-top": {
+      "asset": "cliff-top",
+      "rect": [
+        1,
+        1,
+        2048,
+        256
+      ]
+    },
+    "cliff-bottom": {
+      "asset": "cliff-bottom",
+      "rect": [
+        1,
+        1,
+        2048,
+        256
+      ]
+    },
+    "cliff-middle-a": {
+      "asset": "cliff-middle-a",
+      "rect": [
+        1,
+        1,
+        2048,
+        512
+      ]
+    },
+    "cliff-middle-b": {
+      "asset": "cliff-middle-b",
+      "rect": [
+        1,
+        1,
+        2048,
+        512
+      ]
+    },
+    "cliff-connector": {
+      "asset": "cliff-connector",
+      "rect": [
+        1,
+        1,
+        2048,
+        64
+      ]
+    }
+  }
+}

@@ -1,0 +1,338 @@
+{
+  "boundary": "Isolated fictional fixtures; no live accounts, API or stored stages.",
+  "sourceSha256": {
+    "apps/web/src/learn/learn.css": "eaa748e007a9dfed9648a0bb2e3e566b6001aae00e166b6f9edce89617b74ed9",
+    "apps/web/src/editor/editor-layout.css": "1d60d2ab7ae19d42794dc973edc5918d2119893c15ab57ca866a483d5478f55d"
+  },
+  "results": [
+    {
+      "browser": "chromium",
+      "viewport": {
+        "width": 1366,
+        "height": 1056
+      },
+      "status": "passed",
+      "geometry": [
+        {
+          "label": "Help: palette",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Traveller start",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Exit light",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Rest lantern",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Limestone slope",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Tilt slide reach",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Sound headlamp reach",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Guiding light colony",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Cave safety lamp",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Climbable rock wall",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "status": "passed",
+      "geometry": [
+        {
+          "label": "Help: palette",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Traveller start",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Exit light",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Rest lantern",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Limestone slope",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Tilt slide reach",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Sound headlamp reach",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Guiding light colony",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Cave safety lamp",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Climbable rock wall",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "keyboardOpenEscapeAndFocusRestore": "passed"
+    },
+    {
+      "browser": "webkit",
+      "viewport": {
+        "width": 1366,
+        "height": 1056
+      },
+      "status": "passed",
+      "geometry": [
+        {
+          "label": "Help: palette",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Traveller start",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Exit light",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Rest lantern",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Limestone slope",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Tilt slide reach",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Sound headlamp reach",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Guiding light colony",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Cave safety lamp",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Climbable rock wall",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "status": "passed",
+      "geometry": [
+        {
+          "label": "Help: palette",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Traveller start",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Exit light",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Rest lantern",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Limestone slope",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Tilt slide reach",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Sound headlamp reach",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Guiding light colony",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Cave safety lamp",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        },
+        {
+          "label": "Help: Climbable rock wall",
+          "width": 24,
+          "height": 24,
+          "padding": "0px",
+          "radius": "50%"
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "keyboardOpenEscapeAndFocusRestore": "passed"
+    }
+  ],
+  "status": "passed"
+}

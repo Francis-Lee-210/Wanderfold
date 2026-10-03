@@ -1,0 +1,20 @@
+
+> @journalocracy/web@0.0.0 pretest
+> npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/web@0.0.0 test
+> vitest run src/editor src/art/paper src/desktop-playtest/renderer.test.ts src/desktop-playtest/paper-prefabs.test.ts src/desktop-playtest/SensorControls.test.tsx src/desktop-playtest/sensor-feedback.test.ts src/projects/remote-draft.test.ts src/versions/SavedVersionsPanel.test.tsx src/learn/tilt-rail-example.test.ts
+
+
+ RUN  v4.1.11 /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/web
+
+
+ Test Files  34 passed (34)
+      Tests  464 passed (464)
+   Start at  00:37:19
+   Duration  32.83s (transform 663ms, setup 1.07s, import 1.56s, tests 18.59s, environment 9.29s)

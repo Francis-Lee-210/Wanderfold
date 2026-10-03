@@ -1,0 +1,147 @@
+{
+  "schema": "swaybound-atlas-paper-hazards-notes-v1",
+  "provenance": {
+    "baseRevision": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd",
+    "gitHead": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd",
+    "branch": "fix/94-paper-hazard-appearance",
+    "localUncommitted": true,
+    "captureRevisionLabel": "local working-tree authoring preview",
+    "sourceHashes": {
+      "packages/contracts/src/canonical-json.ts": "0f9ba0ae67cdc9202f72416931964ec4abd37ef8992384dae92e1ec548132f68",
+      "packages/contracts/src/catalogue.ts": "d4447425f71c9c20e569036eb61246355a4c5bcb407fbc73a4833b1cbc0367db",
+      "packages/contracts/src/index.ts": "430d20e1115f55d5a8a5399dc3c4e1cdf9d2f749090cc42d0885fc9a8f5ce455",
+      "packages/contracts/src/level-v1.ts": "c0ad856891a9aa88ce1563ad44d4645b0c9e6cee2b3f6438e4bd56745281655d",
+      "packages/contracts/src/level-v2.ts": "908c21e03ea5f782401f3bd5fb01729ca3564ab4e8aac3ee1bb8c7ad7be1ad31",
+      "packages/contracts/src/password-policy.ts": "e264fbae601c4fc133eaedcd95fb39f4cb6b8fa84c04a60fd7873ff9b5f6ebcd",
+      "packages/contracts/src/playtest.ts": "fb32cbeeb3c169b7e6ecd31a18e56d531e524d089be58b5ae28b9d8a8f893d30",
+      "packages/contracts/src/public-play.ts": "dfd63156c01bf941dac244b9b05dcfcca998e0fa08b7f8bc797bf6b476f2cc85",
+      "packages/contracts/src/publication.ts": "0767aa223c57564e54a6a4900488c47fe1d9b7c264a948256abb1b255e1a007c",
+      "packages/contracts/src/themes.ts": "b11ca04d87c1f92ac2e2b5bd39183c4ad21e3087b8d8b2454dfc91e5c60ffd1b",
+      "apps/web/src/art/alpine-landscape.ts": "43866fd228c9c3233abaf7b67d541fcc9151ec4d95dba43917b6d0deb38347a5",
+      "apps/web/src/art/alpine-pack.ts": "4a7566447a8c5e7b377833d70bc881d3f610b47907080a7c4632608dab847d70",
+      "apps/web/src/art/alpine-weather.ts": "f329d97f1ca50cfa05eabc7db1e210b1c7b8edb0d262dd42225e034f7bd29b30",
+      "apps/web/src/art/decoration-visibility.ts": "80db9855db5df636e69bff88a68ac957c6f449fb7bbd74bcb10e9277efa953ce",
+      "apps/web/src/art/gouache-pack.ts": "aa5eafec7d376fcb8707626af05f570af47b7c59bf57539ef64cd3a080d709a0",
+      "apps/web/src/art/gouache-terrain.ts": "a02ae17e82e0f440b68119683200d0bfe26ce8776c33e460fed5e06a463386b6",
+      "apps/web/src/art/paper-atlas.ts": "3dc208980fb63d58ec2e0d360725a171395e56569278f54f781697c804b2f99f",
+      "apps/web/src/art/paper-hazards.ts": "97fbbacc077da5e4ece655e6450ee6542f8da8e938bde043ec27071df57eec63",
+      "apps/web/src/art/paper-pack.generated.ts": "df573aabfe5c0eb5c59047effefa4cb936b957c5f92f7ecb155a42721ae07cc8",
+      "apps/web/src/art/paper-terrain.ts": "5b51cade448fe0be08eb9ddcf2c79d85ac52101452a43db17939f3d19213489b",
+      "apps/web/src/art/round-door-pack.ts": "1d37fc69d2fc4ac66c84c018a8d12449d6ad5914aba8859306c195545b9d34c6",
+      "apps/web/src/art/terrain-layout.ts": "3c7bf6c00ffe0662ab24808c0fd3099b9acbd3a3d60fa4bc43e457c1b5d40fc3",
+      "apps/web/src/editor/core/boundary-resize.fixtures.ts": "5312496b46b3ad24aa68e4c85991087180537914bbf7a3291c703e1e5dd90253",
+      "apps/web/src/editor/core/editor-model.ts": "eaf1a1bd6b5c1f5002bc59fef60520f17aae31a7c55cd3f9c2204ce86529f416",
+      "apps/web/src/editor/core/grid.ts": "8b3f4c38f1c889507c892ba779de28b43233abff0be85bf823eae060d8287907",
+      "apps/web/src/editor/core/recovery.ts": "2aea2079d1f8b9c4e74ae347faecdcf9491bf04d5561a34b8434e350c1348b45",
+      "apps/web/src/editor/core/resize-analysis.ts": "b33e26486ee4028902969083706956f81c6e2f1e2b366f992bf058091bcff57b",
+      "apps/web/src/editor/core/save-tracker.ts": "1060aa4608cb3874d9827930fbc03996f155497f07ce256eca6f670cb96e4f65",
+      "apps/web/src/editor/core/spike-attachment.ts": "a65dc57433085ce50197d565d5cbef42da019df39792dd9958fce0e9a85ccb44",
+      "apps/web/src/editor/view/BoundaryHandles.tsx": "c79ff3ddab0b13bc4ba2c9f08fcce86a4370c2106c768835c409c2f9b2d71fc2",
+      "apps/web/src/editor/view/Inspector.tsx": "fbfb57a9a0f3ad4a2d1d62b63b7eef96ba68663485325ae9e783e7e19db5c1de",
+      "apps/web/src/editor/view/MapCanvas.tsx": "6f14de1e8573a457b5b6499384d88fcdafdffbb4ab8de513fe7949b5af275c54",
+      "apps/web/src/editor/view/browser-draft.ts": "6e804918025e13f16205eefa73f62398c393697ad68d0bcad72f2c99457bc8b9",
+      "apps/web/src/editor/view/map-overview.ts": "2a1730372519d2889a4fbd8055351eaf115fad64199e2a70e56d36cdb2336b9c",
+      "apps/web/src/editor/view/paper-renderer.ts": "162fb20fc33e4e3d4fa2b46f285b4d401a09a7ad07b8eab046f47c371db73e25",
+      "apps/web/src/editor/view/viewport.ts": "8a875944c304049673527e3e724e5b5e678cd34d9590836e917a300fe0d19a7e",
+      "apps/mobile/lib/gameplay/world/level_simulation.dart": "564f02653eb9dec30417d5712f6a61833deed547f4918bd08b6f85d2e98cbdcc",
+      "apps/mobile/lib/gameplay/glowworm/cavern_mechanics.dart": "7ca22e0c98c6eaef1fa4ac3815fdffd75bbefc072c1b9365b212ced130518f1c",
+      "apps/mobile/lib/gameplay/alpine/alpine_mechanics.dart": "3a4206798c39b70c4381f1eccec401dbd7f1e81ace7fd16c38cacfcd1a19ae9e"
+    },
+    "capturedAt": "2026-10-01T13:45:13.429Z",
+    "sourcePolicy": "Exact working-tree source bytes pinned for production renderPaperMap; no runtime state, invented falling front, main claim or PR89 substitution."
+  },
+  "summary": {
+    "hazardKinds": 6,
+    "themes": 2,
+    "totalFixtures": 12,
+    "playableValidFixtures": 12,
+    "successfulCaptures": 12,
+    "rendererFailures": [],
+    "fixtureOnly": false,
+    "coldPages": 12,
+    "routeCompletionTested": false,
+    "physicalHardwareTested": false
+  },
+  "commonCaveatsZh": [
+    "这些是新建虚构的图鉴搭建房间，不加入正式关卡使用统计。",
+    "图片是实际生产 renderPaperMap 的静态作者预览，没有传入或制造 activated runtime 状态。",
+    "保留真实默认尺寸；高房间是地图扩容，不是改小雪团或坠落区。",
+    "合同 playable 通过只证明文档合法；路线通关与手机传感器仍需另行验收。",
+    "Paper 与 Pixel 使用相同 Paper 绘制分支；没有用其他主题或 PR89 图像填补错误。"
+  ],
+  "sourceRefs": [
+    {
+      "path": "packages/contracts/src/level-v2.ts",
+      "line": 59,
+      "sha256": "908c21e03ea5f782401f3bd5fb01729ca3564ab4e8aac3ee1bb8c7ad7be1ad31",
+      "noteZh": "完整房间通过 draft 与 playable 文档校验；这不是通关或物理设备证明。",
+      "revisionLabel": "local working tree",
+      "baseRevision": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd",
+      "localUncommitted": true
+    },
+    {
+      "path": "packages/contracts/src/catalogue.ts",
+      "line": 106,
+      "sha256": "d4447425f71c9c20e569036eb61246355a4c5bcb407fbc73a4833b1cbc0367db",
+      "noteZh": "六项素材的实际初始尺寸、参数与占地定义；没有缩小默认区域。",
+      "revisionLabel": "local working tree",
+      "baseRevision": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd",
+      "localUncommitted": true
+    },
+    {
+      "path": "apps/web/src/editor/core/spike-attachment.ts",
+      "line": 29,
+      "sha256": "a65dc57433085ce50197d565d5cbef42da019df39792dd9958fce0e9a85ccb44",
+      "noteZh": "低岩拱使用同一十二列分数碰撞轮廓，从地图顶悬挂。",
+      "revisionLabel": "local working tree",
+      "baseRevision": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd",
+      "localUncommitted": true
+    },
+    {
+      "path": "apps/mobile/lib/gameplay/glowworm/cavern_mechanics.dart",
+      "line": 450,
+      "sha256": "7ca22e0c98c6eaef1fa4ac3815fdffd75bbefc072c1b9365b212ced130518f1c",
+      "noteZh": "崩裂台顶部只有 8px 的单向落脚支撑。",
+      "revisionLabel": "local working tree",
+      "baseRevision": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd",
+      "localUncommitted": true
+    },
+    {
+      "path": "apps/web/src/art/paper-hazards.ts",
+      "line": 198,
+      "sha256": "97fbbacc077da5e4ece655e6450ee6542f8da8e938bde043ec27071df57eec63",
+      "noteZh": "Paper / Pixel 的真实危险素材绘制；静态预览没有传入 runtime。",
+      "revisionLabel": "local working tree",
+      "baseRevision": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd",
+      "localUncommitted": true
+    },
+    {
+      "path": "apps/web/src/editor/view/paper-renderer.ts",
+      "line": 9,
+      "sha256": "162fb20fc33e4e3d4fa2b46f285b4d401a09a7ad07b8eab046f47c371db73e25",
+      "noteZh": "生产地图调用本地危险素材绘制；其余主题分支不在此批次重采。",
+      "revisionLabel": "local working tree",
+      "baseRevision": "f9633a8e37c7782a4d1088ea09a8ef485c78dcdd",
+      "localUncommitted": true
+    }
+  ],
+  "checks": {
+    "sourceSnapshotStable": true,
+    "changedSinceSnapshot": [],
+    "preservedInputs": {
+      "/private/tmp/swaybound-atlas-renders.json": "a75506cf564552cb5f56f306a4c50e311c1a435e12bad23850194fa0100a4794",
+      "/private/tmp/swaybound-atlas-functions.json": "6cb57a4b3bc380050e4853826714947af6b37f521aa8b1bacbf6ca90e88329b9",
+      "/private/tmp/swaybound-atlas-usage.json": "ef3f72a0c9aae0809614a28028ea9b519418db07f3ec0a1345fe36366d692275",
+      "/private/tmp/swaybound-atlas-icons.json": "1f82c2c9cb5c525e41a992b1e57a8ee7ec5fa3193c25810caea024da1c6f5558"
+    },
+    "previousSceneCaptureSlots": 103,
+    "previousWarmSlots": 27,
+    "lifecycle": {
+      "port": 62281,
+      "origin": "http://127.0.0.1:62281",
+      "externalRequestsBlocked": 0,
+      "browserClosed": true,
+      "serverClosed": true
+    }
+  }
+}

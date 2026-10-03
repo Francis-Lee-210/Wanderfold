@@ -1,0 +1,193 @@
+{
+  "suite": "material-icons",
+  "startedAt": "2026-10-02T10:05:34.407Z",
+  "status": "passed",
+  "boundary": {
+    "transport": "Fictional verified owner; intercepted requests and in-memory revision records. No real account, database, external API, email, publication, or physical sensor.",
+    "hooks": "Canvas transforms/drawImage and compiled Dart bridge calls are observed without changing arguments, outputs, state, clock or physics.",
+    "runtime": "Production compiled Dart plus real browser keyboard; no fabricated runtime state.",
+    "screenshots": "Only fictional fixture maps/account details."
+  },
+  "runtimeSha256": "35bef39478748a081080d4db9189552044b18945ad9c9a5b5447e0aac9d670ec",
+  "uiLabels": {
+    "save": "Save draft",
+    "duplicate": "Duplicate level"
+  },
+  "sourceSha256": {
+    "apps/web/src/editor/Workshop.tsx": "fad35402f0255b31012cb8394dc0f277b6b4759e8d6f7da82f44dd19deb73cdd",
+    "apps/web/src/editor/view/material-icons.tsx": "4737b701100dc0afc0613b3b9a036edfc0d0fdcc7b79d4b0952c03c483606ce4",
+    "apps/web/src/editor/editor-layout.css": "9d98e54233fefcba20208a30631592ac66560360e2679db259a4873b94ce8013",
+    "apps/web/src/index.css": "120baac383e627db34e0f5a2f4478fa7070ccb19232f4406f34a260ef03486e4",
+    "apps/web/src/App.css": "460de0a59fcb6072afab57c0ff52b5f83c11364da193fc43e01d9667b3fecfc9",
+    "apps/web/scripts/map-browser-utils.mjs": "37d1fa21985ddf02b622a2161269199a07a1cf84ac978accfd58b1c367af0b93",
+    "apps/web/scripts/material-icons-browser-check.mjs": "a8f3bff34966774669a6e39ce7772468eb95957701f71edaaf3562470026b4c9"
+  },
+  "results": [
+    {
+      "browser": "chromium",
+      "scenario": "all-palette-materials",
+      "status": "passed",
+      "timingsMs": {
+        "open": 1204.5
+      },
+      "toolKeyboardShortcuts": {
+        "disabledLetters": [
+          "V",
+          "B",
+          "L",
+          "R",
+          "F",
+          "E",
+          "H"
+        ],
+        "toolbarButtons": "passed",
+        "commands": [
+          {
+            "modifier": "Control",
+            "copyPaste": "passed",
+            "undo": "passed",
+            "shiftRedo": "passed",
+            "yRedo": "passed"
+          },
+          {
+            "modifier": "Meta",
+            "copyPaste": "passed",
+            "undo": "passed",
+            "shiftRedo": "passed",
+            "yRedo": "passed"
+          }
+        ],
+        "exactMapRestored": true
+      },
+      "paletteChoices": 53,
+      "clickAndDrag": true,
+      "keyboardAndSearch": true,
+      "paintLayers": true,
+      "themeInvariant": true,
+      "alpineRestriction": true,
+      "responsiveFallback": true,
+      "combinedSidebar": true,
+      "narrowExport": true,
+      "inspectorIcons": {
+        "desktop": {
+          "materials": [
+            {
+              "id": "component:playerSpawn",
+              "label": "Traveller start",
+              "location": "2,15"
+            },
+            {
+              "id": "component:goal",
+              "label": "Exit light",
+              "location": "28,15"
+            }
+          ],
+          "assertions": 19
+        },
+        "combinedSidebar": {
+          "materials": [
+            {
+              "id": "component:playerSpawn",
+              "label": "Traveller start",
+              "location": "2,15"
+            },
+            {
+              "id": "component:goal",
+              "label": "Exit light",
+              "location": "28,15"
+            }
+          ],
+          "assertions": 19
+        },
+        "totalAssertions": 38
+      },
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "webkit",
+      "scenario": "all-palette-materials",
+      "status": "passed",
+      "timingsMs": {
+        "open": 895.8
+      },
+      "toolKeyboardShortcuts": {
+        "disabledLetters": [
+          "V",
+          "B",
+          "L",
+          "R",
+          "F",
+          "E",
+          "H"
+        ],
+        "toolbarButtons": "passed",
+        "commands": [
+          {
+            "modifier": "Control",
+            "copyPaste": "passed",
+            "undo": "passed",
+            "shiftRedo": "passed",
+            "yRedo": "passed"
+          },
+          {
+            "modifier": "Meta",
+            "copyPaste": "passed",
+            "undo": "passed",
+            "shiftRedo": "passed",
+            "yRedo": "passed"
+          }
+        ],
+        "exactMapRestored": true
+      },
+      "paletteChoices": 53,
+      "clickAndDrag": true,
+      "keyboardAndSearch": true,
+      "paintLayers": true,
+      "themeInvariant": true,
+      "alpineRestriction": true,
+      "responsiveFallback": true,
+      "combinedSidebar": true,
+      "narrowExport": true,
+      "inspectorIcons": {
+        "desktop": {
+          "materials": [
+            {
+              "id": "component:playerSpawn",
+              "label": "Traveller start",
+              "location": "2,15"
+            },
+            {
+              "id": "component:goal",
+              "label": "Exit light",
+              "location": "28,15"
+            }
+          ],
+          "assertions": 19
+        },
+        "combinedSidebar": {
+          "materials": [
+            {
+              "id": "component:playerSpawn",
+              "label": "Traveller start",
+              "location": "2,15"
+            },
+            {
+              "id": "component:goal",
+              "label": "Exit light",
+              "location": "28,15"
+            }
+          ],
+          "assertions": 19
+        },
+        "totalAssertions": 38
+      },
+      "servedRuntimeHashes": []
+    }
+  ],
+  "requestedBrowsers": [
+    "chromium",
+    "webkit"
+  ],
+  "completeBrowserMatrix": true,
+  "finishedAt": "2026-10-02T10:05:58.881Z"
+}

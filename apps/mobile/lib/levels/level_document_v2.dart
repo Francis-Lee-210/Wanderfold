@@ -4,9 +4,19 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 
+import 'alpine_background.dart';
 import 'component_catalogue.dart';
 import 'level_document_v1.dart';
 import 'level_json.dart';
+
+bool isMovingMarkedShore(ComponentKind kind, int version) =>
+    version == 2 &&
+    const {
+      ComponentKind.railPlatform,
+      ComponentKind.pressureLift,
+      ComponentKind.ferryPlatform,
+      ComponentKind.tiltElevator,
+    }.contains(kind);
 
 class GridPoint {
   const GridPoint(this.x, this.y);
@@ -56,6 +66,9 @@ class LevelEntity extends GridRect {
   final String? binding;
   final GridRect? activation;
   final List<GridPoint> track;
+  bool get movingMarkedShore => isMovingMarkedShore(kind, definitionVersion);
+  bool get fieldWindControl =>
+      kind == ComponentKind.windField && definitionVersion == 2;
   int integer(String key) => parameters[key]! as int;
   bool flag(String key) => parameters[key]! as bool;
   String choice(String key) => parameters[key]! as String;
@@ -160,6 +173,7 @@ class LevelDocumentV2 {
   String get rulesVersion => _json['rulesVersion']! as String;
   String get assetPackId => _json['assetPackId']! as String;
   String? get themeId => _json['themeId'] as String?;
+  String? get alpineBackground => _json['alpineBackground'] as String?;
   Map<String, Object?> toJson() => _json;
   String get canonical => canonicalLevelJson(_json);
   String get contentHash => sha256.convert(utf8.encode(canonical)).toString();
@@ -311,6 +325,7 @@ List<LevelIssue> _validateLevelV2(
     'entities',
     'links',
     if (value.containsKey('themeId')) 'themeId',
+    if (value.containsKey('alpineBackground')) 'alpineBackground',
   ], r'$');
   if (value['schemaVersion'] != 2) {
     issue(r'$.schemaVersion', 'VERSION', 'Expected schemaVersion 2');
@@ -322,6 +337,8 @@ List<LevelIssue> _validateLevelV2(
     issue(r'$.assetPackId', 'ASSET_PACK', 'Unknown asset pack');
   }
   const themePacks = {
+    'glowworm-outdoor': 'glowworm-gouache-v1',
+    'glowworm-cave': 'glowworm-gouache-v1',
     'alpine-rain': 'alpine-gouache-v1',
     'alpine-snow': 'alpine-gouache-v1',
     'alpine-storm': 'alpine-gouache-v1',
@@ -350,6 +367,18 @@ List<LevelIssue> _validateLevelV2(
     return issues;
   }
   exact(dimensions, ['width', 'height', 'tileSize'], r'$.dimensions');
+  if (value.containsKey('alpineBackground') &&
+      (value['alpineBackground'] != alpineBackgroundVersion ||
+          value['assetPackId'] != 'alpine-gouache-v1' ||
+          themePacks[value['themeId']] != 'alpine-gouache-v1' ||
+          dimensions['width'] != 32 ||
+          !boundedInteger(dimensions['height'], 12, 512))) {
+    issue(
+      r'$.alpineBackground',
+      'ALPINE_BACKGROUND',
+      'Mountain modules require their declared version, an Alpine theme, width 32 and height 12–512',
+    );
+  }
   if (!boundedInteger(
         dimensions['width'],
         catalogue.limit('minWidth'),
@@ -665,8 +694,17 @@ List<LevelIssue> _validateLevelV2(
     GridRect? travellingArea;
     if (definition.sources.isNotEmpty) {
       final channel = channelMap[entity['binding']];
-      if (channel == null ||
-          !definition.sources.contains(sources[channel['source']])) {
+      final channelSource = channel == null ? null : sources[channel['source']];
+      final compatibleSource = kind == ComponentKind.windField
+          ? channelSource == ChannelSource.audioLevel ||
+                channelSource ==
+                    (entity['definitionVersion'] == 2 &&
+                            parameters is Map &&
+                            parameters['axis'] == 'horizontal'
+                        ? ChannelSource.tiltX
+                        : ChannelSource.tiltY)
+          : definition.sources.contains(channelSource);
+      if (channel == null || !compatibleSource) {
         issue(
           '$path.binding',
           'BINDING',
@@ -676,7 +714,16 @@ List<LevelIssue> _validateLevelV2(
         usedChannels.add(channel['id'] as String);
       }
       final activation = entity['activation'];
-      if (activation is! Map) {
+      if (entity['definitionVersion'] == 2 &&
+          (isMovingMarkedShore(kind, 2) || kind == ComponentKind.windField)) {
+        if (activation != null) {
+          issue(
+            '$path.activation',
+            'ACTIVATION',
+            'Version 2 control regions are automatic and require null activation',
+          );
+        }
+      } else if (activation is! Map) {
         issue(
           '$path.activation',
           'ACTIVATION',

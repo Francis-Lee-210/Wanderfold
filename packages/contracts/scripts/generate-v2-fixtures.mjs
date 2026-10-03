@@ -1,5 +1,5 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { LEVEL_THEMES, CHANNELS, COMPONENTS, COMPONENT_KINDS, RULES_VERSION, ASSET_PACKS, TERRAIN_KINDS, DECORATION_KINDS, V2_LIMITS, componentDefaults, canonicalJson, canonicalHash, parseLevelV2 } from '../dist/index.js';
+import { LEVEL_THEMES, ALPINE_BACKGROUND, alpineModuleLayout, createLevelV2, CHANNELS, COMPONENTS, COMPONENT_KINDS, RULES_VERSION, ASSET_PACKS, TERRAIN_KINDS, DECORATION_KINDS, V2_LIMITS, componentDefaults, isMovingMarkedShore, isWindFieldControl, canonicalJson, canonicalHash, parseLevelV2 } from '../dist/index.js';
 
 // Run explicitly after reviewing an intentional format change. Tests consume the
 // committed files and never rewrite expected values during a test run.
@@ -16,7 +16,7 @@ for (const [index, kind] of COMPONENT_KINDS.filter(kind => !additiveKinds.includ
   const definition = COMPONENTS[kind];
   const x = 2 + index % 7 * 12;
   const y = 2 + Math.floor(index / 7) * 12;
-  const source = definition.sources[0];
+  const source = kind === 'windField' ? 'tiltY' : definition.sources[0];
   const binding = source ? `ch-${source}` : null;
   if (source && !document.channels.some(channel => channel.id === binding)) document.channels.push({ id: binding, source, fallback: CHANNELS[source].fallback });
   // Keep the shared legacy fixture on version 1; version 2 has separate checks.
@@ -69,16 +69,17 @@ const object = properties => ({ type: 'object', additionalProperties: false, req
 const point = object({ x: int(0, V2_LIMITS.maxWidth - 1), y: int(0, V2_LIMITS.maxHeight - 1) });
 const rect = object({ ...point.properties, width: int(1, V2_LIMITS.maxWidth), height: int(1, V2_LIMITS.maxHeight) });
 const layer = kinds => ({ type: 'array', minItems: V2_LIMITS.minWidth * V2_LIMITS.minHeight, maxItems: V2_LIMITS.cells, items: { enum: kinds } });
-const entities = COMPONENT_KINDS.map(kind => {
+const entities = COMPONENT_KINDS.flatMap(kind => {
   const definition = COMPONENTS[kind];
   const parameters = Object.fromEntries(Object.entries(definition.parameters).map(([key, parameter]) => [key,
     parameter.type === 'integer' ? int(parameter.min, parameter.max) : parameter.type === 'boolean' ? { type: 'boolean' } : { enum: parameter.values }]));
-  return object({ id, kind: { const: kind }, definitionVersion: { type: 'integer', enum: definition.supportedVersions }, ...point.properties,
+  const versions = isMovingMarkedShore({kind, definitionVersion: 2}) || isWindFieldControl({kind, definitionVersion: 2}) ? definition.supportedVersions : [null];
+  return versions.map(definitionVersion => object({ id, kind: { const: kind }, definitionVersion: definitionVersion === null ? {type: 'integer', enum: definition.supportedVersions} : { const: definitionVersion }, ...point.properties,
     width: int(definition.width[0], definition.width[1]), height: int(definition.height[0], definition.height[1]), rotation: { const: 0 },
     parameters: object(parameters), binding: definition.sources.length ? id : { type: 'null' },
-    activation: definition.sources.length ? rect : { type: 'null' },
+    activation: definition.sources.length && !isMovingMarkedShore({kind, definitionVersion}) && !isWindFieldControl({kind, definitionVersion}) ? rect : { type: 'null' },
     track: { type: 'array', minItems: definition.track === 'none' ? 0 : 2, maxItems: definition.track === 'none' ? 0 : V2_LIMITS.trackPoints, items: point },
-  });
+  }));
 });
 const schema = {
   $schema: 'https://json-schema.org/draft/2020-12/schema', $id: 'urn:swaybound:level:v2',
@@ -91,6 +92,24 @@ const schema = {
   }),
 };
 schema.properties.themeId = { enum: Object.keys(LEVEL_THEMES) };
+schema.properties.alpineBackground = { const: ALPINE_BACKGROUND };
+schema.allOf = [
+  ...Object.entries(LEVEL_THEMES).map(([theme, definition]) => ({
+    if: { required: ['themeId'], properties: { themeId: { const: theme } } },
+    then: { properties: { assetPackId: { const: definition.assetPackId } } },
+  })),
+  {
+    if: { required: ['alpineBackground'], properties: { alpineBackground: {} } },
+    then: {
+      required: ['themeId'],
+      properties: {
+        assetPackId: { const: 'alpine-gouache-v1' },
+        themeId: { enum: Object.keys(LEVEL_THEMES).filter(theme => LEVEL_THEMES[theme].assetPackId === 'alpine-gouache-v1') },
+        dimensions: { type: 'object', properties: { width: { const: 32 }, height: int(12, 512) } },
+      },
+    },
+  },
+];
 const folding = structuredClone(document);
 folding.title = 'Folding bridge contract fixture';
 folding.entities.push({ id: 'folding', kind: 'foldingBridge', definitionVersion: 1,
@@ -119,6 +138,26 @@ for (const [kind, x, y] of [['ferryPlatform', 6, 50], ['tiltElevator', 27, 50], 
   });
 }
 parseLevelV2(travelling, 'playable');
+const movingShores = structuredClone(travelling);
+movingShores.title = 'Automatic moving Marked shores';
+for (const entity of movingShores.entities) {
+  if (['railPlatform', 'pressureLift', 'ferryPlatform', 'tiltElevator'].includes(entity.kind)) {
+    entity.definitionVersion = 2;
+    entity.activation = null;
+  }
+}
+parseLevelV2(movingShores, 'playable');
+const windControls = structuredClone(document);
+windControls.title = 'Folded wind field controls';
+const horizontalWind = windControls.entities.find(entity => entity.kind === 'windField');
+horizontalWind.definitionVersion = 2;
+horizontalWind.binding = 'ch-tiltX';
+horizontalWind.activation = null;
+windControls.entities.push(
+  { ...structuredClone(horizontalWind), id: 'vertical-wind', x: 6, y: 50, parameters: { ...horizontalWind.parameters, axis: 'vertical' }, binding: 'ch-tiltY' },
+  { ...structuredClone(horizontalWind), id: 'voice-wind', x: 18, y: 50, binding: 'ch-audioLevel' },
+);
+parseLevelV2(windControls, 'playable');
 const travellingInvalid = [
   ['ferry-reverses', 'ferryPlatform', { track: [{ x: 6, y: 50 }, { x: 12, y: 50 }, { x: 8, y: 50 }] }, 'TRACK_DIRECTION'],
   ['elevator-reverses', 'tiltElevator', { track: [{ x: 27, y: 50 }, { x: 27, y: 46 }, { x: 27, y: 48 }] }, 'TRACK_DIRECTION'],
@@ -163,7 +202,17 @@ const flame = structuredClone(document);
 flame.title = 'Reusable flame vent'; flame.assetPackId = 'round-door-gouache-v1'; flame.themeId = 'round-door-volcanic';
 flame.entities.push({id:'flame-vent',kind:'flameVent',definitionVersion:1,x:64,y:14,width:1,height:3,rotation:0,parameters:componentDefaults('flameVent'),binding:null,activation:null,track:[]});
 parseLevelV2(flame,'playable');
+const themeDocuments = await Promise.all(Object.entries(LEVEL_THEMES).map(async ([themeId, definition]) => {
+  const themed = { ...createLevelV2(`Workshop ${themeId}`), themeId, assetPackId: definition.assetPackId };
+  if (definition.assetPackId === 'alpine-gouache-v1') themed.alpineBackground = ALPINE_BACKGROUND;
+  parseLevelV2(themed, 'playable');
+  return { document: themed, canonical: canonicalJson(themed), sha256: await canonicalHash(themed) };
+}));
 const outputs = {
+  '../fixtures/v2/theme-authoring.json': themeDocuments,
+  '../fixtures/v2/alpine-modules.json': [12, 17, 31, 64, 65, 512].map(height => ({ height, placements: alpineModuleLayout(height) })),
+  '../fixtures/v2/wind-controls.json': {document:windControls,canonical:canonicalJson(windControls),sha256:await canonicalHash(windControls)},
+  '../fixtures/v2/moving-shores.json': {document:movingShores,canonical:canonicalJson(movingShores),sha256:await canonicalHash(movingShores)},
   '../fixtures/v2/flame-vent.json': {document:flame,canonical:canonicalJson(flame),sha256:await canonicalHash(flame)},
   '../fixtures/v2/alpine.json': { document: alpine, canonical: canonicalJson(alpine), sha256: await canonicalHash(alpine) },
   '../fixtures/v2/glowworm.json': { document: cavern, canonical: canonicalJson(cavern), sha256: await canonicalHash(cavern) },

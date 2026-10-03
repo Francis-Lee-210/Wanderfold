@@ -111,6 +111,22 @@ pulse must occupy exactly one tick. Samples use the current simulation tick as
 their sequence and always have replay origin. Clips contain no raw microphone,
 camera or location data, readiness metadata or captured native provenance.
 
+Schema 2 adds `worldTargets` to every step, with exactly the same source keys as
+`world`. Each value is an entity ID that exists in the verified map and binds a
+channel of that source. Playback restores that source-to-entity address rather
+than broadcasting it. Empty input uses both `world: {}` and `worldTargets: {}`.
+For example, a horizontal version-2 wind bound to `tiltX` can use:
+
+```json
+{"ticks": 120, "horizontal": 1, "jump": true, "world": {"tiltX": -700}, "worldTargets": {"tiltX": "wind-left"}}
+```
+
+Set the root `schemaVersion` to 2 and retain the exact snapshot hash, tick rate,
+limits and rules version. A missing/extra target, unknown entity or mismatched
+source fails validation. Schema 1 keeps the previous unaddressed interpretation
+and its existing strict step fields. This parser expansion adds no recording UI;
+station replay and checkpoint formats remain unchanged.
+
 **Paused station transactions are not part of this format.** Station preview,
 confirmation and replay have their own [normalized clip format](SWAYBOUND_STATIONS_AND_REPLAY.md).
 The formats are deliberately rejected by one another's parsers. The current

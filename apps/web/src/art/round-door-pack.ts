@@ -6,12 +6,16 @@ import { drawGouacheTerrain, type TerrainArt } from './gouache-terrain'
 interface Pack { inkBounds: Record<string,[number,number,number,number]>; files: Record<string,{file:string}>; sprites: Record<string,{asset:string;rect:[number,number,number,number]}>; anchors: Record<string,{feet:number;height:number;pivot:number}>; terrainThemes: Record<string,TerrainTheme> }
 let pack: Pack | null = null, pending: Promise<void> | null = null
 const images = new Map<string,HTMLImageElement>()
+// Ordinary map rendering reuses the same curated assets as Mobile. Historical
+// cloak frames stay exported without acquiring unused story textures here.
+const mapAssets=new Set(['hero-bare-v1','meadow-village-day-v2','village-props-v2','rescue-gate-v1','volcanic-spikes-v1','orchard-fittings-v1',
+  'terrain-props-v1','volcanic-props-v2','basalt-crumble-v2','flame-frames-v1','mordor-distance-v1'])
 export function loadRoundDoorPack(): Promise<void> {
   if (typeof Image === 'undefined') return Promise.resolve()
   return pending ??= fetch('/art/round-door/manifest.json').then(async r => {
     if (!r.ok) throw Error('Round-door artwork unavailable')
     const p = await r.json() as Pack
-    await Promise.all(Object.entries(p.files).map(([id,f]) => new Promise<void>((resolve,reject) => {
+    await Promise.all(Object.entries(p.files).filter(([id])=>mapAssets.has(id)).map(([id,f]) => new Promise<void>((resolve,reject) => {
       const image = new Image(); image.onload = () => { images.set(id,image); resolve() }; image.onerror = () => reject(Error(`Artwork missing: ${id}`)); image.src = `/art/round-door/${f.file}`
     })))
     pack = p
@@ -41,10 +45,18 @@ export function roundTerrain(c:CanvasRenderingContext2D,d:LevelDocumentV2,view:{
 export function roundEntity(c:CanvasRenderingContext2D,e:LevelEntity,m?:MechanismState,crack=0):boolean {
   const x=e.x*32,y=e.y*32,w=e.width*32,h=e.height*32
   switch(e.kind) {
+    case 'spikeUp': return roundSprite(c,'volcanic-spikes',x,y,w,h)
     case 'slope': return true
-    case 'playerSpawn': roundActor(c,'hero-cloak-idle',x+16,y+32,52);return true
+    case 'playerSpawn': return roundActor(c,'hero-bare-idle',x+16,y+32,52)
     case 'checkpoint': case 'goal':
+      if(roundSprite(c,e.kind==='goal'?'trail-exit':'checkpoint-lamp',x+w/2-(e.kind==='goal'?28:15.5),y+h-(e.kind==='goal'?62:50),e.kind==='goal'?56:31,e.kind==='goal'?62:50))return true
       c.strokeStyle='#d2ab66';c.lineWidth=3;c.beginPath();c.moveTo(x+16,y+32);c.lineTo(x+16,y-18);c.stroke();c.fillStyle='#ffe29f';c.beginPath();c.arc(x+16,y-12,7,0,Math.PI*2);c.fill();return true
+    case 'gate': {
+      const frame=roundSprite(c,'gate-frame',x+w/2-48,y+h-150,96,150)
+      if(!m?.active)roundSprite(c,'gate-leaf',x,y,w,h)
+      return frame
+    }
+    case 'tiltElevator': return roundSprite(c,'float-deck',m?.x??x,(m?.y??y)-8,w,40)
     case 'flameVent':
       roundSprite(c,'vent',x+w/2-25,y+h-12,50,23)
       if(!m){c.save();c.strokeStyle='#e7b170';c.setLineDash([4,5]);c.strokeRect(x+3,y,w-6,h);c.restore()}return true

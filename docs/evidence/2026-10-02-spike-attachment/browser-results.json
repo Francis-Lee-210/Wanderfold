@@ -1,0 +1,194 @@
+{
+  "suite": "spike-attachment",
+  "startedAt": "2026-10-01T12:37:25.104Z",
+  "status": "passed",
+  "boundary": {
+    "transport": "Fictional verified owner; intercepted requests and in-memory revision records. No real account, database, external API, email, publication, or physical sensor.",
+    "hooks": "Canvas transforms/drawImage and compiled Dart bridge calls are observed without changing arguments, outputs, state, clock or physics.",
+    "runtime": "Editor-only interactions. The compiled Dart file is hashed by the shared harness but these scenarios do not invoke a playtest or prove gameplay completion.",
+    "screenshots": "Only fictional fixture maps/account details."
+  },
+  "runtimeSha256": "0ac0641435e29f4af885ec7453c7f11566a09f508f288268f47e036162c921d7",
+  "uiLabels": {
+    "save": "Save draft",
+    "duplicate": "Duplicate level"
+  },
+  "sourceSha256": {
+    "apps/web/src/editor/core/editor-model.ts": "eaf1a1bd6b5c1f5002bc59fef60520f17aae31a7c55cd3f9c2204ce86529f416",
+    "apps/web/src/editor/core/spike-attachment.ts": "a65dc57433085ce50197d565d5cbef42da019df39792dd9958fce0e9a85ccb44",
+    "apps/web/src/editor/view/MapCanvas.tsx": "6f14de1e8573a457b5b6499384d88fcdafdffbb4ab8de513fe7949b5af275c54",
+    "apps/web/src/editor/view/paper-renderer.ts": "57f228345884326840b62f52ce9e24d5eea69caefc4d02b969f55baf866e10b7",
+    "apps/web/src/editor/view/map-overview.ts": "9861b8d8289ef4a9bafa234c55928c6b45b3e0265f76646792acea5bc97042b6",
+    "apps/web/scripts/spike-attachment-browser-check.mjs": "1340715d51a79e1ed7b182991a43a69f85a56b645c4db15a7101338719c02071"
+  },
+  "results": [
+    {
+      "browser": "chromium",
+      "scenario": "four-faces-click-drag-and-persistence",
+      "status": "passed",
+      "timingsMs": {
+        "open": 1176.5
+      },
+      "transport": {
+        "scope": "Intercepted fictional-owner save/reload; no real API or database writes",
+        "revision": 2,
+        "contentHash": "7bb6518c345df61f8d01cf8f200b66840a89775302e454275950a4ff883e8eb0"
+      },
+      "previewMatchesCommit": true,
+      "directions": [
+        {
+          "kind": "spikeUp",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "kind": "spikeDown",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "kind": "spikeLeft",
+          "x": 17,
+          "y": 8
+        },
+        {
+          "kind": "spikeRight",
+          "x": 25,
+          "y": 8
+        }
+      ],
+      "checked": [
+        "click snap",
+        "palette drag snap",
+        "empty-space rejection",
+        "redo preservation",
+        "inspector rejection",
+        "single undo/redo",
+        "fictional-owner save and reload"
+      ],
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "chromium",
+      "scenario": "fixed-solid-object-faces",
+      "status": "passed",
+      "timingsMs": {
+        "open": 597.2
+      },
+      "checked": [
+        "actual static rock geometry",
+        "left face snap",
+        "right face snap",
+        "visible mass selection",
+        "object move rollback",
+        "visible mass erase rollback"
+      ],
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "chromium",
+      "scenario": "move-copy-and-support-removal",
+      "status": "passed",
+      "timingsMs": {
+        "open": 546.4
+      },
+      "checked": [
+        "resolved drag preview",
+        "same snapped commit",
+        "spike-only paste rejection",
+        "supported paste",
+        "support erase rollback",
+        "joint spike/support erasure",
+        "single undo/redo"
+      ],
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "webkit",
+      "scenario": "four-faces-click-drag-and-persistence",
+      "status": "passed",
+      "timingsMs": {
+        "open": 1013.8
+      },
+      "transport": {
+        "scope": "Intercepted fictional-owner save/reload; no real API or database writes",
+        "revision": 2,
+        "contentHash": "7ca996b37e48851c5165a2885d6c2845b66aa15b20d6a9665aadcf7a28a00423"
+      },
+      "previewMatchesCommit": true,
+      "directions": [
+        {
+          "kind": "spikeUp",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "kind": "spikeDown",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "kind": "spikeLeft",
+          "x": 17,
+          "y": 8
+        },
+        {
+          "kind": "spikeRight",
+          "x": 25,
+          "y": 8
+        }
+      ],
+      "checked": [
+        "click snap",
+        "palette drag snap",
+        "empty-space rejection",
+        "redo preservation",
+        "inspector rejection",
+        "single undo/redo",
+        "fictional-owner save and reload"
+      ],
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "webkit",
+      "scenario": "fixed-solid-object-faces",
+      "status": "passed",
+      "timingsMs": {
+        "open": 617.6
+      },
+      "checked": [
+        "actual static rock geometry",
+        "left face snap",
+        "right face snap",
+        "visible mass selection",
+        "object move rollback",
+        "visible mass erase rollback"
+      ],
+      "servedRuntimeHashes": []
+    },
+    {
+      "browser": "webkit",
+      "scenario": "move-copy-and-support-removal",
+      "status": "passed",
+      "timingsMs": {
+        "open": 799.3
+      },
+      "checked": [
+        "resolved drag preview",
+        "same snapped commit",
+        "spike-only paste rejection",
+        "supported paste",
+        "support erase rollback",
+        "joint spike/support erasure",
+        "single undo/redo"
+      ],
+      "servedRuntimeHashes": []
+    }
+  ],
+  "requestedBrowsers": [
+    "chromium",
+    "webkit"
+  ],
+  "completeBrowserMatrix": true,
+  "finishedAt": "2026-10-01T12:37:44.763Z"
+}
