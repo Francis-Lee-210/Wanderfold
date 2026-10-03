@@ -9,6 +9,7 @@ import '../../preferences/player_preferences.dart';
 import '../audio/game_audio.dart';
 import '../audio/audioplayers_game_audio.dart';
 import '../glowworm/gouache_assets.dart';
+import '../easter_eggs/cameo.dart';
 import '../movement/player_input_frame.dart';
 import '../run_completion.dart';
 import '../world/level_checkpoint.dart';
@@ -53,6 +54,8 @@ class ScenicController extends ChangeNotifier {
              root: 'assets/art/scenic',
              assetIds: s.artIds,
              maxDecodeWidth: 1024,
+             extraRoot: s.zone == 'orchard' ? cameoArtRoot : null,
+             extraAssetIds: cameoCharacterAssets,
            )),
        audio = audio ?? AudioplayersGameAudio() {
     if (checkpoint != null) {

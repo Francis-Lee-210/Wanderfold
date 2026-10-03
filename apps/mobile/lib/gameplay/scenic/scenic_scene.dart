@@ -1,4 +1,7 @@
 import 'dart:math' as math;
+
+import '../easter_eggs/cameo_painter.dart';
+
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -290,18 +293,20 @@ class ScenicScene extends CustomPainter {
         'orchard',
       ).paint(c, Rect.fromLTWH(0, 476, r.width, 110), flatOnly: true);
       c.restore();
-      for (var i = 0; i < 4; i++) {
-        final opacity = (1 - (r.touristProgress - i * .15) / .38).clamp(
-          0.0,
-          1.0,
+      for (final actor in r.cameos.walkers) {
+        if (actor.exited) continue;
+        paintCameo(
+          c,
+          art,
+          actor.character,
+          x: actor.x,
+          feet: base,
+          action: actor.greeting ? CameoAction.greet : CameoAction.walk,
+          seconds: actor.greetingSeconds,
+          distance: actor.distance,
+          faceLeft: true,
+          reducedMotion: reducedMotion,
         );
-        if (opacity <= 0) continue;
-        c.saveLayer(
-          Offset.zero & page,
-          Paint()..color = Colors.white.withValues(alpha: opacity),
-        );
-        prop(c, 'orchard-visitors-$i', 230 + i * 158, base, 32);
-        c.restore();
       }
     }
     if (zone == 'geothermal') {

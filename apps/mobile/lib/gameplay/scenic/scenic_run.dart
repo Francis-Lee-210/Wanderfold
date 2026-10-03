@@ -3,6 +3,7 @@ import 'scenic_fireworks.dart';
 import 'dart:math' as math;
 
 import '../../levels/scenic_stage.dart';
+import '../easter_eggs/cameo_procession.dart';
 import '../movement/game_tuning.dart';
 import '../movement/player_input_frame.dart';
 import '../run_completion.dart';
@@ -51,9 +52,11 @@ class ScenicRun {
   ScenicRide ride = ScenicRide.ashore;
   ScenicSequence sequence = ScenicSequence.none;
   RunInputUsage usage = RunInputUsage();
+  CameoProcession cameos = CameoProcession();
   ScenicSection get section => stage.sections[sectionIndex];
   double get width => world.geometry.width;
   double get x => world.player.x;
+  double get pageX => 55 + (x - 112) / (width - 240) * 890;
   double get elapsedSeconds => ticks / 120;
   bool get cinematic =>
       sequence != ScenicSequence.none && sequence != ScenicSequence.boardReady;
@@ -172,11 +175,10 @@ class ScenicRun {
     'dunes' ||
     'beach' => (momentBits & 1) != 0,
     'tekapo' => (momentBits & 2) != 0,
-    'orchard' => true,
+    'orchard' => cameos.allExited,
     _ => false,
   };
-  double get touristProgress =>
-      ((furthestX - 160) / (width - 400)).clamp(0.0, 1.0);
+
   double profile(double position) => section.travel == 'sand'
       ? 180 *
             ((position - leftLanding) / (rightLanding - leftLanding)).clamp(
@@ -204,6 +206,7 @@ class ScenicRun {
     walkDistance = 0;
     facing = 1;
     furthestX = x;
+    cameos = CameoProcession();
     sequence = section.zone == 'queenstown'
         ? ScenicSequence.lookout
         : ScenicSequence.none;
@@ -225,7 +228,12 @@ class ScenicRun {
     furthestX = math.max(furthestX, x);
     if (horizontal != 0) facing = horizontal.sign;
     if (events.contains(LevelEvent.checkpoint)) saveRevision++;
-    if (events.contains(LevelEvent.completed) && readyToLeave) _depart();
+    // A goal can already be touched in a restored/inspected far-edge state.
+    // Keep that pending completion until the farewell procession has left.
+    if ((events.contains(LevelEvent.completed) ||
+            world.phase == LevelPhase.completed) &&
+        readyToLeave)
+      _depart();
   }
 
   bool _approach(double anchor) {
@@ -347,6 +355,7 @@ class ScenicRun {
   }) {
     if (paused || completed || departure) return;
     ticks++;
+    if (section.zone == 'orchard') cameos.step(pageX);
     // Jump is rejected here as well as in the page, for every input adapter.
     usage.movement(
       movementMode,
@@ -445,6 +454,7 @@ class ScenicRun {
           'local': world.exportCheckpoint(inputModes: usage.modes)?.toJson(),
           'scenicMark': momentBits,
           'scenicFurthest': furthestX,
+          if (section.zone == 'orchard') 'scenicCameos': cameos.snapshot(),
         });
 
   /// Rebase only the shipped pre-refinement content onto the same scene entry.
@@ -495,6 +505,12 @@ class ScenicRun {
       LevelSimulation.fromV2(stage.sections[saved.section].document)
           .restoreSavedCheckpoint(local);
     }
+    if (saved.scenicCameos case final cameos?) {
+      if (stage.sections[saved.section].zone != 'orchard') {
+        throw const FormatException('Cameos belong to the orchard only.');
+      }
+      CameoProcession.validate(cameos);
+    }
   }
 
   void restore(LevelCheckpoint saved) {
@@ -507,6 +523,11 @@ class ScenicRun {
     momentBits = saved.scenicMark!;
     if (saved.local case final local?) world.restoreSavedCheckpoint(local);
     furthestX = math.max(x, saved.scenicFurthest ?? x);
+    if (saved.scenicCameos case final state?) {
+      cameos.restore(state);
+    } else if (section.zone == 'orchard' && furthestX > 160) {
+      cameos.restoreLegacyDeparture();
+    }
     if (transport && (momentBits & 1) == 0 && x >= leftLanding - 32) {
       // An unfinished surf performance restarts safely at the boarding point;
       // sand/boat checkpoints resume aboard without an impossible shore lock.

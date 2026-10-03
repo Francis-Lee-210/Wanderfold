@@ -350,12 +350,14 @@ void main() {
         feet: 480,
       );
       await resumedScenic.resume();
-      for (var tick = 0; tick < 240 && !resumedScenic.run.completed; tick++) {
+      // The farewell procession must leave before the far-right handoff.
+      for (var tick = 0; tick < 1200 && !resumedScenic.run.completed; tick++) {
         resumedScenic.step(const PlayerInputFrame(horizontal: 1));
       }
       await controller.retrySave();
       await tester.pump();
       expect(resumedScenic.run.completed, true);
+      expect(resumedScenic.run.cameos.allExited, true);
       expect(controller.canPlay(roundDoorLevel), true);
       expect(controller.progress.cleared['nz-scenic-journey']!.clears, 1);
       expect(controller.resumeFor(library.byId('nz-scenic-journey')), isNull);

@@ -18,7 +18,10 @@ class LevelCheckpoint {
     }
     final row = checkpointMap(jsonDecode(encoded));
     if (row['version'] == 2) {
-      if (row.length != (row.containsKey('scenicFurthest') ? 11 : 10) ||
+      if (row.length !=
+              10 +
+                  (row.containsKey('scenicFurthest') ? 1 : 0) +
+                  (row.containsKey('scenicCameos') ? 1 : 0) ||
           row['rules'] != 'swaybound-1/section-checkpoint-1' ||
           row['contentHash'] is! String ||
           !RegExp(r'^[a-f0-9]{64}$').hasMatch(row['contentHash'] as String)) {
@@ -38,6 +41,17 @@ class LevelCheckpoint {
           throw const FormatException('Missing scenic marker.');
         }
         checkpointNumber(row['scenicFurthest'], min: 0, max: 2048);
+      }
+      if (row.containsKey('scenicCameos')) {
+        final cameos = row['scenicCameos'];
+        if (!row.containsKey('scenicFurthest') ||
+            cameos is! List ||
+            cameos.length != 4) {
+          throw const FormatException('Invalid scenic cameos.');
+        }
+        for (final actor in cameos) {
+          checkpointMap(actor);
+        }
       }
       if (row['inputModes'] is! List ||
           (row['inputModes'] as List).any((e) => e is! String)) {
@@ -84,6 +98,7 @@ class LevelCheckpoint {
   bool get sectioned => _data['version'] == 2;
   int get section => _data['section'] as int;
   double? get scenicFurthest => (_data['scenicFurthest'] as num?)?.toDouble();
+  List<Object?>? get scenicCameos => toJson()['scenicCameos'] as List<Object?>?;
   int? get scenicMark => _data['scenicMark'] as int?;
   LevelCheckpoint? get local =>
       _data['local'] == null ? null : LevelCheckpoint.decode(_data['local']);
