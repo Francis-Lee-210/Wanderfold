@@ -122,4 +122,6 @@ jobs:
       - name: Test Mobile
         if: steps.scope.outputs.mobile == 'true'
         working-directory: apps/mobile
-        run: flutter test --no-pub
+        # Bound raster-heavy scene tests and real-clock sensor tests on the Mac.
+        # Keep the original assertions and per-test/job timeouts.
+        run: flutter test --no-pub --concurrency=2

@@ -212,6 +212,12 @@ See the [README event table](../README.md#continuous-integration) for day-to-day
   the job environment. This bounds competing jsdom workers on the persistent
   Mac without changing test timeouts, assertions, isolation or suite coverage.
   Use the same environment variable when reproducing CI locally.
+- Mobile CI uses `flutter test --no-pub --concurrency=2` to bound simultaneous
+  raster-heavy scene captures and real-clock sensor integration tests. This
+  preserves all tests, assertions and per-test/job timeouts. The full suite
+  passed locally in 5m27s with this limit after the default concurrency produced
+  a scene-capture timeout and an intermittent sensor-calibration assertion on
+  the self-hosted Mac. The manual release workflow uses the same limit.
 - Keep enough free space on a self-hosted runner for Flutter to copy bundled
   resources into `apps/mobile/build/unit_test_assets`. CI #160 first stopped
   before Mobile tests with `ENOSPC`; restoring disk space is a runner operation,

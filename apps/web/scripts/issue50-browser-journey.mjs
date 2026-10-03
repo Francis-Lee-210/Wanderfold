@@ -48,12 +48,21 @@ async function register(name) {
   return client
 }
 async function signIn(page, client) {
-  await page.goto(config.webOrigin)
-  await page.getByLabel('Username or email').fill(client.email)
-  await page.locator('input[name="password"]').fill(client.password)
-  await page.getByRole('button', { name: /Sign in/ }).click()
-  try { await page.getByRole('button', { name: /Create stage/ }).waitFor({ timeout: 10000 }) }
-  catch { throw new Error(`Sign-in did not open the stage collection: ${(await page.locator('body').innerText()).slice(0, 1000)}`) }
+  let status = 'no response observed'
+  const recordSignIn = response => {
+    if (response.url().endsWith('/api/auth/sign-in/identity') && response.request().method() === 'POST') status = response.status()
+  }
+  page.on('response', recordSignIn)
+  try {
+    await page.goto(config.webOrigin)
+    await page.getByLabel('Username or email').fill(client.email)
+    await page.locator('input[name="password"]').fill(client.password)
+    await page.getByRole('button', { name: /Sign in/ }).click()
+    await page.getByRole('button', { name: /Create stage/ }).waitFor({ timeout: 10000 })
+    assert.equal(status, 200, 'The stage collection must follow a successful identity sign-in')
+  } catch (cause) {
+    throw new Error(`Sign-in did not open the stage collection (HTTP ${status}): ${(await page.locator('body').innerText()).slice(0, 1000)}`, { cause })
+  } finally { page.off('response', recordSignIn) }
 }
 async function rejectBlockedRuntime(browser, client) {
   // Isolate this negative check so a cached runtime cannot conceal a failed load.

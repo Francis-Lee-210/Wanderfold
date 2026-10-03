@@ -84,6 +84,52 @@ CI run uses the repository's existing 15-minute allowance; that result must be
 reported separately from the cancelled automatic run. Final commit checks are
 recorded in the pull request rather than treating earlier revisions as current.
 
+## Mobile worker contention
+
+On `3ea4d60`, the self-hosted Mac repeated the 30-second Round Door scene-capture
+timeout. After the other local Flutter run ended, a CI retry still timed out
+there and also failed the real-clock balance recalibration assertion. The
+independent GitHub release runner passed all 1,163 Mobile tests with three skips
+on the same revision. This is not evidence that the Mac failures can be ignored.
+
+Using the existing Flutter 3.47.2 SDK, the two affected files passed all six
+tests when run alone with `--concurrency=1`; scene capture took about 18 seconds.
+The unchanged full suite then passed with two workers in 5m27s (1,163 passed,
+three skipped):
+
+```sh
+SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub --concurrency=1 test/round_door/scene_capture_test.dart test/gameplay/motion_mechanisms_native_gameplay_test.dart --reporter expanded
+SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub --concurrency=2 --reporter expanded
+```
+
+CI and the manual release workflow now use `--concurrency=2`. No Mobile source,
+assertions, per-test timeouts or job limits changed. Final hosted checks must
+verify this limit in the complete workflow as well.
+
+## Browser login diagnostics
+
+[Release checks #3](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/actions/runs/37140908335)
+on `3ea4d60` passed its independent image job and every application check,
+including the full Mobile suite. Its Issue #50 journey passed Chromium but
+timed out waiting for the stage collection after the WebKit moderator sign-in.
+The captured page showed the sign-in form without an error; the old diagnostic
+did not record the HTTP response, so its cause remains unconfirmed.
+
+The local diagnostic journey passed in both browsers. The regular journey now
+records the identity sign-in status, asserts HTTP 200 after entering the stage
+collection, and reports the status (or the absence of a response) with the
+existing page diagnostic. It retains the 10-second wait and all gameplay,
+publication and access assertions. No response body, password or cookie is
+logged. A later passing run must not be described as proof of a known root-cause
+fix for this one unexplained failure.
+
+The updated journey passed Chromium and WebKit against the isolated local
+database. ESLint, both workflow YAML parses and `git diff --check` passed.
+`PLAYWRIGHT_BROWSERS_PATH="$PWD/.cache/playwright" node --test .github/scripts/ci-scope.test.mjs apps/web/scripts/issue50-*.check.mjs`
+passed all 68 CI-policy and browser-instrumentation checks. The first local
+attempt omitted the browser-cache path and could not launch Chromium; no new
+browser installation was needed. The scoped secret scan found no matches.
+
 ## Deployment boundary
 
 Render already selects `main`, with Auto-Deploy Off, but still serves the older
