@@ -1,0 +1,776 @@
+{
+  "schemaVersion": 1,
+  "id": "teammate-cameos-v1",
+  "files": {
+    "cameo-bear": {
+      "file": "bear-v3.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "d4d169fd6ccbebda4e9692a4c34305ba90dd9d44c0f8a8fd13c627ddcc6fa0fb"
+    },
+    "cameo-ursula": {
+      "file": "ursula-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "8c6b9561667b12f653dc0c11333e66acfffc0539607c3cc1d90d96dca983b04e"
+    },
+    "cameo-francis": {
+      "file": "francis-v2.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "6c208198dc1a23dc60d32b870e8e6a40ebcf671ccd866b97e731c34577e05de0"
+    },
+    "cameo-pebble": {
+      "file": "pebble-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "feaf7719c5a879289b27be95415dfff49ab483dd2c6e444428e2d325b885ed7d"
+    },
+    "cameo-meeting-table": {
+      "file": "meeting-table-v1.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "8f39c66b17f4ae9ba73c7253dfbfc3ac9fcd5ea8a154297f44e0d4ed0ed08b8b"
+    },
+    "cameo-planning-board": {
+      "file": "planning-board-v1.png",
+      "width": 1201,
+      "height": 1310,
+      "sha256": "795ecfc9ae1052a30c6d2556e808616e183ece5ca75009ba9364ee17c8f8c459"
+    },
+    "cameo-pebble-idle": {
+      "file": "pebble-idle-original.png",
+      "width": 1312,
+      "height": 1199,
+      "sha256": "3aa8ee9aed2517ef1d29b56dcef25cab57fb0330a7b36830a0d3b05cecfa3987"
+    },
+    "cameo-ursula-rest": {
+      "file": "ursula-rest-original.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "5e73ce9b1012266384c846c5443c7dda6d62c456ca091069d0fb98fedb6d2dd9"
+    }
+  },
+  "sprites": {
+    "cameo-bear-walk-0": {
+      "asset": "cameo-bear",
+      "rect": [
+        0,
+        0,
+        384,
+        341
+      ]
+    },
+    "cameo-bear-walk-1": {
+      "asset": "cameo-bear",
+      "rect": [
+        384,
+        0,
+        384,
+        341
+      ]
+    },
+    "cameo-bear-walk-2": {
+      "asset": "cameo-bear",
+      "rect": [
+        768,
+        0,
+        384,
+        341
+      ]
+    },
+    "cameo-bear-walk-3": {
+      "asset": "cameo-bear",
+      "rect": [
+        1152,
+        0,
+        384,
+        341
+      ]
+    },
+    "cameo-bear-walk-4": {
+      "asset": "cameo-bear",
+      "rect": [
+        0,
+        341,
+        384,
+        341
+      ]
+    },
+    "cameo-bear-walk-5": {
+      "asset": "cameo-bear",
+      "rect": [
+        384,
+        341,
+        384,
+        341
+      ]
+    },
+    "cameo-bear-walk-6": {
+      "asset": "cameo-bear",
+      "rect": [
+        768,
+        341,
+        384,
+        341
+      ]
+    },
+    "cameo-bear-walk-7": {
+      "asset": "cameo-bear",
+      "rect": [
+        1152,
+        341,
+        384,
+        341
+      ]
+    },
+    "cameo-bear-greet-0": {
+      "asset": "cameo-bear",
+      "rect": [
+        0,
+        682,
+        384,
+        342
+      ]
+    },
+    "cameo-bear-greet-1": {
+      "asset": "cameo-bear",
+      "rect": [
+        384,
+        682,
+        384,
+        342
+      ]
+    },
+    "cameo-bear-talk-0": {
+      "asset": "cameo-bear",
+      "rect": [
+        768,
+        682,
+        384,
+        342
+      ]
+    },
+    "cameo-bear-talk-1": {
+      "asset": "cameo-bear",
+      "rect": [
+        1152,
+        682,
+        384,
+        342
+      ]
+    },
+    "cameo-ursula-walk-0": {
+      "asset": "cameo-ursula",
+      "rect": [
+        0,
+        0,
+        384,
+        341
+      ]
+    },
+    "cameo-ursula-walk-1": {
+      "asset": "cameo-ursula",
+      "rect": [
+        384,
+        0,
+        384,
+        341
+      ]
+    },
+    "cameo-ursula-walk-2": {
+      "asset": "cameo-ursula",
+      "rect": [
+        768,
+        0,
+        384,
+        341
+      ]
+    },
+    "cameo-ursula-walk-3": {
+      "asset": "cameo-ursula",
+      "rect": [
+        1152,
+        0,
+        384,
+        341
+      ]
+    },
+    "cameo-ursula-walk-4": {
+      "asset": "cameo-ursula",
+      "rect": [
+        0,
+        341,
+        384,
+        341
+      ]
+    },
+    "cameo-ursula-walk-5": {
+      "asset": "cameo-ursula",
+      "rect": [
+        384,
+        341,
+        384,
+        341
+      ]
+    },
+    "cameo-ursula-walk-6": {
+      "asset": "cameo-ursula",
+      "rect": [
+        768,
+        341,
+        384,
+        341
+      ]
+    },
+    "cameo-ursula-walk-7": {
+      "asset": "cameo-ursula",
+      "rect": [
+        1152,
+        341,
+        384,
+        341
+      ]
+    },
+    "cameo-ursula-greet-0": {
+      "asset": "cameo-ursula",
+      "rect": [
+        0,
+        682,
+        384,
+        342
+      ]
+    },
+    "cameo-ursula-greet-1": {
+      "asset": "cameo-ursula",
+      "rect": [
+        384,
+        682,
+        384,
+        342
+      ]
+    },
+    "cameo-ursula-talk-0": {
+      "asset": "cameo-ursula",
+      "rect": [
+        768,
+        682,
+        384,
+        342
+      ]
+    },
+    "cameo-ursula-talk-1": {
+      "asset": "cameo-ursula",
+      "rect": [
+        1152,
+        682,
+        384,
+        342
+      ]
+    },
+    "cameo-francis-walk-0": {
+      "asset": "cameo-francis",
+      "rect": [
+        0,
+        0,
+        384,
+        341
+      ]
+    },
+    "cameo-francis-walk-1": {
+      "asset": "cameo-francis",
+      "rect": [
+        384,
+        0,
+        384,
+        341
+      ]
+    },
+    "cameo-francis-walk-2": {
+      "asset": "cameo-francis",
+      "rect": [
+        768,
+        0,
+        384,
+        341
+      ]
+    },
+    "cameo-francis-walk-3": {
+      "asset": "cameo-francis",
+      "rect": [
+        1152,
+        0,
+        384,
+        341
+      ]
+    },
+    "cameo-francis-walk-4": {
+      "asset": "cameo-francis",
+      "rect": [
+        0,
+        341,
+        384,
+        341
+      ]
+    },
+    "cameo-francis-walk-5": {
+      "asset": "cameo-francis",
+      "rect": [
+        384,
+        341,
+        384,
+        341
+      ]
+    },
+    "cameo-francis-walk-6": {
+      "asset": "cameo-francis",
+      "rect": [
+        768,
+        341,
+        384,
+        341
+      ]
+    },
+    "cameo-francis-walk-7": {
+      "asset": "cameo-francis",
+      "rect": [
+        1152,
+        341,
+        384,
+        341
+      ]
+    },
+    "cameo-francis-greet-0": {
+      "asset": "cameo-francis",
+      "rect": [
+        0,
+        682,
+        384,
+        342
+      ]
+    },
+    "cameo-francis-greet-1": {
+      "asset": "cameo-francis",
+      "rect": [
+        384,
+        682,
+        384,
+        342
+      ]
+    },
+    "cameo-francis-talk-0": {
+      "asset": "cameo-francis",
+      "rect": [
+        768,
+        682,
+        384,
+        342
+      ]
+    },
+    "cameo-francis-talk-1": {
+      "asset": "cameo-francis",
+      "rect": [
+        1152,
+        682,
+        384,
+        342
+      ]
+    },
+    "cameo-pebble-walk-0": {
+      "asset": "cameo-pebble",
+      "rect": [
+        0,
+        0,
+        384,
+        341
+      ]
+    },
+    "cameo-pebble-walk-1": {
+      "asset": "cameo-pebble",
+      "rect": [
+        384,
+        0,
+        384,
+        341
+      ]
+    },
+    "cameo-pebble-walk-2": {
+      "asset": "cameo-pebble",
+      "rect": [
+        768,
+        0,
+        384,
+        341
+      ]
+    },
+    "cameo-pebble-walk-3": {
+      "asset": "cameo-pebble",
+      "rect": [
+        1152,
+        0,
+        384,
+        341
+      ]
+    },
+    "cameo-pebble-walk-4": {
+      "asset": "cameo-pebble",
+      "rect": [
+        0,
+        341,
+        384,
+        341
+      ]
+    },
+    "cameo-pebble-walk-5": {
+      "asset": "cameo-pebble",
+      "rect": [
+        384,
+        341,
+        384,
+        341
+      ]
+    },
+    "cameo-pebble-walk-6": {
+      "asset": "cameo-pebble",
+      "rect": [
+        768,
+        341,
+        384,
+        341
+      ]
+    },
+    "cameo-pebble-walk-7": {
+      "asset": "cameo-pebble",
+      "rect": [
+        1152,
+        341,
+        384,
+        341
+      ]
+    },
+    "cameo-pebble-greet-0": {
+      "asset": "cameo-pebble",
+      "rect": [
+        0,
+        682,
+        402,
+        342
+      ]
+    },
+    "cameo-pebble-greet-1": {
+      "asset": "cameo-pebble",
+      "rect": [
+        402,
+        682,
+        366,
+        342
+      ]
+    },
+    "cameo-pebble-talk-0": {
+      "asset": "cameo-pebble",
+      "rect": [
+        768,
+        682,
+        384,
+        342
+      ]
+    },
+    "cameo-pebble-talk-1": {
+      "asset": "cameo-pebble",
+      "rect": [
+        1152,
+        682,
+        384,
+        342
+      ]
+    },
+    "cameo-meeting-table": {
+      "asset": "cameo-meeting-table",
+      "rect": [
+        133,
+        167,
+        1407,
+        662
+      ]
+    },
+    "cameo-planning-board": {
+      "asset": "cameo-planning-board",
+      "rect": [
+        84,
+        94,
+        1057,
+        1143
+      ]
+    },
+    "cameo-pebble-idle": {
+      "asset": "cameo-pebble-idle",
+      "rect": [
+        0,
+        0,
+        1312,
+        1199
+      ]
+    },
+    "cameo-ursula-rest": {
+      "asset": "cameo-ursula-rest",
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ]
+    }
+  },
+  "anchors": {
+    "cameo-bear-walk-0": {
+      "feet": 341,
+      "pivot": 221.0,
+      "height": 330
+    },
+    "cameo-bear-walk-1": {
+      "feet": 341,
+      "pivot": 220.5,
+      "height": 330
+    },
+    "cameo-bear-walk-2": {
+      "feet": 341,
+      "pivot": 194.0,
+      "height": 330
+    },
+    "cameo-bear-walk-3": {
+      "feet": 341,
+      "pivot": 206.5,
+      "height": 330
+    },
+    "cameo-bear-walk-4": {
+      "feet": 341,
+      "pivot": 224.0,
+      "height": 330
+    },
+    "cameo-bear-walk-5": {
+      "feet": 341,
+      "pivot": 219.5,
+      "height": 330
+    },
+    "cameo-bear-walk-6": {
+      "feet": 341,
+      "pivot": 207.0,
+      "height": 330
+    },
+    "cameo-bear-walk-7": {
+      "feet": 341,
+      "pivot": 206.0,
+      "height": 330
+    },
+    "cameo-bear-greet-0": {
+      "feet": 330,
+      "pivot": 224.5,
+      "height": 330
+    },
+    "cameo-bear-greet-1": {
+      "feet": 330,
+      "pivot": 229.5,
+      "height": 330
+    },
+    "cameo-bear-talk-0": {
+      "feet": 330,
+      "pivot": 218.5,
+      "height": 330
+    },
+    "cameo-bear-talk-1": {
+      "feet": 330,
+      "pivot": 206.5,
+      "height": 330
+    },
+    "cameo-ursula-walk-0": {
+      "feet": 297,
+      "pivot": 196.5,
+      "height": 228
+    },
+    "cameo-ursula-walk-1": {
+      "feet": 297,
+      "pivot": 196.0,
+      "height": 228
+    },
+    "cameo-ursula-walk-2": {
+      "feet": 297,
+      "pivot": 188.5,
+      "height": 228
+    },
+    "cameo-ursula-walk-3": {
+      "feet": 296,
+      "pivot": 184.0,
+      "height": 228
+    },
+    "cameo-ursula-walk-4": {
+      "feet": 341,
+      "pivot": 198.5,
+      "height": 228
+    },
+    "cameo-ursula-walk-5": {
+      "feet": 341,
+      "pivot": 196.5,
+      "height": 228
+    },
+    "cameo-ursula-walk-6": {
+      "feet": 291,
+      "pivot": 197.0,
+      "height": 228
+    },
+    "cameo-ursula-walk-7": {
+      "feet": 294,
+      "pivot": 182.5,
+      "height": 228
+    },
+    "cameo-ursula-greet-0": {
+      "feet": 297,
+      "pivot": 188.0,
+      "height": 228
+    },
+    "cameo-ursula-greet-1": {
+      "feet": 297,
+      "pivot": 192.0,
+      "height": 228
+    },
+    "cameo-ursula-talk-0": {
+      "feet": 292,
+      "pivot": 191.0,
+      "height": 228
+    },
+    "cameo-ursula-talk-1": {
+      "feet": 292,
+      "pivot": 186.0,
+      "height": 228
+    },
+    "cameo-francis-walk-0": {
+      "feet": 328,
+      "pivot": 220.5,
+      "height": 324
+    },
+    "cameo-francis-walk-1": {
+      "feet": 328,
+      "pivot": 190.0,
+      "height": 324
+    },
+    "cameo-francis-walk-2": {
+      "feet": 328,
+      "pivot": 166.5,
+      "height": 324
+    },
+    "cameo-francis-walk-3": {
+      "feet": 328,
+      "pivot": 177.0,
+      "height": 324
+    },
+    "cameo-francis-walk-4": {
+      "feet": 341,
+      "pivot": 210.5,
+      "height": 324
+    },
+    "cameo-francis-walk-5": {
+      "feet": 341,
+      "pivot": 198.0,
+      "height": 324
+    },
+    "cameo-francis-walk-6": {
+      "feet": 341,
+      "pivot": 176.0,
+      "height": 324
+    },
+    "cameo-francis-walk-7": {
+      "feet": 341,
+      "pivot": 140.5,
+      "height": 324
+    },
+    "cameo-francis-greet-0": {
+      "feet": 326,
+      "pivot": 198.5,
+      "height": 324
+    },
+    "cameo-francis-greet-1": {
+      "feet": 325,
+      "pivot": 195.5,
+      "height": 324
+    },
+    "cameo-francis-talk-0": {
+      "feet": 324,
+      "pivot": 171.5,
+      "height": 324
+    },
+    "cameo-francis-talk-1": {
+      "feet": 323,
+      "pivot": 177.0,
+      "height": 324
+    },
+    "cameo-pebble-walk-0": {
+      "feet": 335,
+      "pivot": 191.5,
+      "height": 293
+    },
+    "cameo-pebble-walk-1": {
+      "feet": 332,
+      "pivot": 184.0,
+      "height": 293
+    },
+    "cameo-pebble-walk-2": {
+      "feet": 331,
+      "pivot": 187.5,
+      "height": 293
+    },
+    "cameo-pebble-walk-3": {
+      "feet": 331,
+      "pivot": 200.5,
+      "height": 293
+    },
+    "cameo-pebble-walk-4": {
+      "feet": 319,
+      "pivot": 190.0,
+      "height": 293
+    },
+    "cameo-pebble-walk-5": {
+      "feet": 318,
+      "pivot": 185.5,
+      "height": 293
+    },
+    "cameo-pebble-walk-6": {
+      "feet": 318,
+      "pivot": 194.0,
+      "height": 293
+    },
+    "cameo-pebble-walk-7": {
+      "feet": 319,
+      "pivot": 199.0,
+      "height": 293
+    },
+    "cameo-pebble-greet-0": {
+      "feet": 306,
+      "pivot": 212.5,
+      "height": 293
+    },
+    "cameo-pebble-greet-1": {
+      "feet": 306,
+      "pivot": 189.5,
+      "height": 293
+    },
+    "cameo-pebble-talk-0": {
+      "feet": 306,
+      "pivot": 192.0,
+      "height": 293
+    },
+    "cameo-pebble-talk-1": {
+      "feet": 306,
+      "pivot": 194.5,
+      "height": 293
+    },
+    "cameo-pebble-idle": {
+      "feet": 1140,
+      "pivot": 652.5,
+      "height": 1064
+    },
+    "cameo-ursula-rest": {
+      "feet": 990,
+      "pivot": 793.0,
+      "height": 959
+    }
+  }
+}
