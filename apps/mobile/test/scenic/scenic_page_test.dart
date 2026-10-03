@@ -1,7 +1,13 @@
 import '../support/touch_controls.dart';
+import '../support/visual_capture.dart' show loadCaptureFonts;
 
 import 'dart:async';
 import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart';
+
+import 'scenic_controller_test.dart' show reachExit, ticks;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -18,6 +24,104 @@ import '../campaign/campaign_test.dart' show CampaignFileBundle;
 import 'package:journalocracy_mobile/gameplay/glowworm/gouache_assets.dart';
 
 void main() {
+  testWidgets(
+    'page-turn cover hides upper UI throughout closing, holding and opening',
+    (tester) async {
+      if (Platform.environment.containsKey('SCENIC_TRANSITION_CAPTURE_DIR')) {
+        await loadCaptureFonts(tester);
+      }
+      tester.view.physicalSize = const Size(874, 402);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final stage = (await tester.runAsync(
+        () => ScenicStage.load((p) => File(p).readAsString()),
+      ))!;
+      final art = (await tester.runAsync(
+        () async => [
+          for (final section in stage.sections.take(2))
+            await GouacheAssets.load(
+              bundle: CampaignFileBundle(),
+              root: 'assets/art/scenic',
+              assetIds: section.artIds,
+              maxDecodeWidth: 1024,
+            ),
+        ],
+      ))!;
+      final pending = Completer<GouacheAssets>();
+      final c = ScenicController(
+        stage: stage,
+        audio: AudioProbe(),
+        loadArt: (s) =>
+            s.zone == 'forest' ? Future.value(art[0]) : pending.future,
+        saveCheckpoint: (_) async => true,
+        onCompleted: (_) {},
+      );
+      await tester.runAsync(c.initialize);
+      const key = ValueKey('transition-capture');
+      await tester.pumpWidget(
+        MaterialApp(
+          home: RepaintBoundary(
+            key: key,
+            child: ScenicPage(controller: c),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Continue'));
+      await tester.pump();
+      expect(find.byType(LevelHud), findsOneWidget);
+      reachExit(c);
+      for (final phase in [
+        ScenicCover.closing,
+        ScenicCover.holding,
+        ScenicCover.opening,
+      ]) {
+        if (phase == ScenicCover.holding) ticks(c, 600);
+        if (phase == ScenicCover.opening) {
+          pending.complete(art[1]);
+          await tester.runAsync(() async {
+            await Future<void>.delayed(Duration.zero);
+          });
+          ticks(c, 1);
+        }
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(c.cover, phase);
+        expect(c.run.paused, false);
+        expect(find.byType(LevelHud), findsNothing);
+        expect(find.byType(SensorGameplayHint), findsNothing);
+        expect(controlSemantics('INTERACT'), findsNothing);
+        expect(find.text('Take a breath'), findsNothing);
+        final label = find.text(
+          c.busy ? 'Painting the next page…' : 'A new colour along the way',
+        );
+        expect(label, findsOneWidget);
+        expect(tester.widget<Text>(label).style!.fontWeight, FontWeight.w600);
+        if (Platform.environment['SCENIC_TRANSITION_CAPTURE_DIR']
+            case final path?) {
+          final boundary = tester.renderObject<RenderRepaintBoundary>(
+            find.byKey(key),
+          );
+          await tester.runAsync(() async {
+            final image = await boundary.toImage(pixelRatio: 1);
+            final png = await image.toByteData(format: ui.ImageByteFormat.png);
+            await Directory(path).create(recursive: true);
+            await File('$path/${phase.name}.png')
+                .writeAsBytes(png!.buffer.asUint8List());
+            image.dispose();
+          });
+        }
+      }
+      ticks(c, 240);
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(c.cover, ScenicCover.none);
+      expect(c.run.paused, false);
+      expect(find.byType(LevelHud), findsOneWidget);
+      expect(controlSemantics('INTERACT'), findsOneWidget);
+      expect(find.text('A new colour along the way'), findsNothing);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump();
+    },
+  );
   testWidgets('a pending autosave never disables the shared pause control', (
     tester,
   ) async {

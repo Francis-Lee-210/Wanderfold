@@ -19,7 +19,17 @@ void main() {
       expect(sceneTextColor('ash'), Colors.white);
       expect(sceneTextColor('tower'), Colors.white);
       expect(chapterSceneTitle('5-3', 'milford'), '5-3 · Milford Sound');
-      expect(sceneTextColor('snowline').computeLuminance(), lessThan(.2));
+      for (final zone in [
+        'pasture',
+        'foothills',
+        'snowline',
+        'camp',
+        'upper',
+        'cliff',
+        'summit',
+      ]) {
+        expect(sceneTextColor(zone), Colors.white, reason: zone);
+      }
       expect(mechanismHintIcon(ComponentKind.prismBridge), Icons.rotate_right);
       expect(
         mechanismHintIcon(ComponentKind.foldingBridge),

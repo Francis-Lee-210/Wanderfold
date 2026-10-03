@@ -90,7 +90,11 @@ class CampaignController extends ChangeNotifier {
           } else if (level.alpine case final stage?) {
             AlpineRun.validateSaved(stage, entry.value);
           } else if (level.sectioned case final stage?) {
-            SectionedRun.validateSaved(stage, entry.value);
+            final migrated = SectionedRun.migrateSaved(stage, entry.value);
+            SectionedRun.validateSaved(stage, migrated);
+            if (!identical(migrated, entry.value)) {
+              _progress = _progress.checkpointSaved(entry.key, migrated);
+            }
           } else {
             LevelSimulation.fromV2(level.document)
                 .restoreSavedCheckpoint(entry.value);

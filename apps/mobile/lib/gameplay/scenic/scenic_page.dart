@@ -312,35 +312,36 @@ class _ScenicPageState extends State<ScenicPage>
                         ),
                       ),
 
-                    Positioned(
-                      top: 8,
-                      left: 12,
-                      right: 12,
-                      child: LevelHud(
-                        title: chapterSceneTitle('5-3', r.section.zone),
-                        attempts: r.attempts,
-                        paused: r.paused,
-                        textColor: sceneTextColor(r.section.zone),
-                        // Waipoua has dark bark under the title but a bright
-                        // canopy opening behind the right-hand status label.
-                        attemptTextColor: r.section.zone == 'forest'
-                            ? PaperPalette.ink
-                            : null,
-                        onExit: actionBusy ? null : () => _pause(_Menu.leave),
-                        onRestart: actionBusy
-                            ? null
-                            : () => _pause(_Menu.restart),
-                        onTogglePause:
-                            !c.artReady ||
-                                r.completed ||
-                                actionBusy ||
-                                (r.paused && c.saving)
-                            ? null
-                            : r.paused
-                            ? _resume
-                            : _pause,
+                    if (!c.transitioning)
+                      Positioned(
+                        top: 8,
+                        left: 12,
+                        right: 12,
+                        child: LevelHud(
+                          title: chapterSceneTitle('5-3', r.section.zone),
+                          attempts: r.attempts,
+                          paused: r.paused,
+                          textColor: sceneTextColor(r.section.zone),
+                          // Waipoua has dark bark under the title but a bright
+                          // canopy opening behind the right-hand status label.
+                          attemptTextColor: r.section.zone == 'forest'
+                              ? PaperPalette.ink
+                              : null,
+                          onExit: actionBusy ? null : () => _pause(_Menu.leave),
+                          onRestart: actionBusy
+                              ? null
+                              : () => _pause(_Menu.restart),
+                          onTogglePause:
+                              !c.artReady ||
+                                  r.completed ||
+                                  actionBusy ||
+                                  (r.paused && c.saving)
+                              ? null
+                              : r.paused
+                              ? _resume
+                              : _pause,
+                        ),
                       ),
-                    ),
                     if (!r.paused && !c.transitioning)
                       Positioned(
                         top: 54,
@@ -374,11 +375,12 @@ class _ScenicPageState extends State<ScenicPage>
                             style: const TextStyle(
                               color: Colors.white,
                               fontSize: 16,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
                         ),
                       ),
-                    if (c.saveError != null && !r.paused)
+                    if (c.saveError != null && !r.paused && !c.transitioning)
                       Positioned(
                         top: 112,
                         left: 20,

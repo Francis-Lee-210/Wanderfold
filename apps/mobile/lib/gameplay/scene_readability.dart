@@ -12,13 +12,6 @@ IconData mechanismHintIcon(ComponentKind kind) => switch (kind) {
 
 Color sceneTextColor(String zone) =>
     const {
-      'pasture',
-      'foothills',
-      'snowline',
-      'camp',
-      'upper',
-      'cliff',
-      'summit',
       'village',
       'threshold',
       'dunes',
