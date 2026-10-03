@@ -1014,3 +1014,55 @@ following `chore(assets): retire unused scenic sounds and record delivery`
 checkpoint (three unused WAVs, recovery inventory and verification records).
 For a complete rollback, revert newest-to-oldest; for a single visual or audio
 issue, use a focused correction to retain unrelated accepted work.
+
+## 18. Fourth owner device-feedback pass — scene music and interaction clarity
+
+This pass supersedes the corresponding weather, cave-water, generic Interact
+and text-color requirements above. The owner's six requests are:
+
+1. Sheep Trail's title and centered death notice use flat white text. Remove
+   its four spike entities only; retain spike artwork and all cave hazards.
+   Keep existing 5-1 checkpoints through the exact, fully validated revision
+   migration in ADR 0002. Retain the six rests, terrain, surviving entity IDs,
+   mechanism state and unrelated campaign progress.
+2. Every 5-1 cave, including the optional meeting cave, uses peaceful music and
+   sparse droplets without continuous flowing water. The entrance/meeting loop
+   adds soft harmony and a spacious melody; depths and ferry retain their calm
+   phrases with their water bed removed. Music controls these backgrounds;
+   Sound effects independently controls action and checkpoint responses.
+3. Restore scene-specific 5-3 interaction melodies on accepted Interact input.
+   Give all twelve actual action points distinct responses, including boarding
+   versus landing/putting down the board and Tekapo's two interactions. Keep
+   autosaves silent and emit one cue/haptic per accepted interaction. Preserve
+   the Napier accordion/guitar performance and existing surfing, rowing and
+   fireworks effects. Do not add interactions to automatic scenic moments.
+4. Hide title, Attempt, upper action buttons, hint bar and save warning during
+   all three page-turn cover phases. Keep only the existing bottom progress
+   phrase, slightly bolder at weight 600. Restore ordinary HUD/controls after
+   reveal; explicit pause, background and failure recovery still work.
+5. All six 5-2 scene titles and death notices use flat white text. Shared
+   Attempt text follows white too; no outline/shadow treatment is added.
+6. Rainy/snowy 5-2 regions use adventurous, tense melodies without rain or wind
+   sounds. Preserve the warm camp and expansive summit music. Retain legacy
+   filenames for route compatibility; their contents are newly authored music.
+
+Remove only the superseded generic Interact WAV after checking runtime,
+source generators and tests. Preserve its hash/recovery revision in
+`art/audio/chapter5/retired-fourth-pass.json`; keep all spike art. Verification
+and delivery are recorded in
+`docs/evidence/2026-10-04-wanderfold-scene-audio-refinement/README.md`.
+Use coherent local rollback commits. No push, pull request or merge is allowed.
+Auditory quality and speaker/microphone coexistence need owner device review.
+
+The fourth pass completed with clean static analysis, **1,054 Mobile tests passed
+and four conditional skips**, full Node checks (375 Web / 11 API / 63 Contracts),
+38 desktop runtime checks and compiled Chapter 5 bridge checks. The prior
+outdoor-spike assertion and final rerun are documented in the evidence.
+
+Signed iOS Profile and Android Debug builds passed. Both packages were audited
+against 69 current WAVs, existing cue art and revised map documents; all 18
+retired WAVs are absent. The Profile app was installed in place and launched
+on the iPhone 16 Pro running iOS 26.6.1 (23G83). Physical audio acceptance remains
+with the owner. Local checkpoints: `936f7a9` (UI/maps/save compatibility),
+`ee6b993` (music and interaction responses), followed by the documentation and
+native-delivery evidence commit. No push, PR or merge occurred.
