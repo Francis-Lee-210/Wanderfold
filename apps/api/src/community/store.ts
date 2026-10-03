@@ -2,7 +2,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import type { Prisma } from '../generated/prisma/client.js'
 import type { Database } from '../database.js'
 import { ApiError, uuid } from '../http/errors.js'
-import { commentEditInput, commentInput, editInput, pageInput, playerReviewInput, postInput, reportInput, resolutionInput } from './input.js'
+import { commentEditInput, commentInput, editInput, floorPageInput, pageInput, playerReviewInput, postInput, reportInput, resolutionInput } from './input.js'
 
 type Tx = Prisma.TransactionClient
 const visible = { hiddenAt: null, blockedAt: null, currentVersion: { is: { status: 'approved' } } } satisfies Prisma.PublicationWhereInput
@@ -104,12 +104,7 @@ export class CommunityStore {
 
   async listComments(postId: string, value: unknown, userId?: string) {
     await this.postRow(postId)
-    const { limit, cursor, query } = pageInput(value, ['aroundFloor', 'afterFloor'])
-    const around = query.aroundFloor === undefined ? undefined : Number(query.aroundFloor)
-    if (around !== undefined && (!Number.isSafeInteger(around) || around < 1 || cursor)) throw new ApiError(400, 'INVALID_QUERY', 'Invalid floor reference')
-    let afterFloor = query.afterFloor === undefined ? cursor ? Number(cursor) : 0 : Number(query.afterFloor)
-    if ((query.afterFloor !== undefined && cursor) || (afterFloor !== 0 && (!Number.isSafeInteger(afterFloor) || afterFloor < 0))) throw new ApiError(400, 'INVALID_CURSOR', 'Invalid floor cursor')
-    if (around !== undefined) afterFloor = Math.max(0, around - Math.floor(limit / 2) - 1)
+    const { limit, afterFloor } = floorPageInput(value)
     const rows = await this.db.forumComment.findMany({ where: { postId, floorNumber: { gt: afterFloor } }, include: commentInclude, orderBy: { floorNumber: 'asc' }, take: limit + 1 })
     return { items: rows.slice(0, limit).map(row => this.commentView(row, userId)), nextCursor: rows.length > limit ? String(rows[limit - 1].floorNumber) : null }
   }
@@ -208,7 +203,7 @@ export class CommunityStore {
       this.db.playerMapReview.aggregate({ where: { versionId: version.id, deletedAt: null, hiddenAt: null }, _count: { _all: true }, _avg: { rating: true } }),
       userId ? this.db.playerMapReview.findUnique({ where: { versionId_reviewerUserId: { versionId: version.id, reviewerUserId: userId } } }) : null,
     ])
-    return { ...result, averageRating: aggregate._avg.rating === null ? null : Number(aggregate._avg.rating.toFixed(2)), reviewCount: aggregate._count._all, canReview: publication.author.userId !== userId, myReview: mine ? { id: mine.id, rating: mine.rating, body: mine.body, revision: mine.revision, deleted: mine.deletedAt !== null, hidden: mine.hiddenAt !== null } : null }
+    return { ...result, averageRating: aggregate._avg.rating === null ? null : Number(aggregate._avg.rating.toFixed(2)), reviewCount: aggregate._count._all, ...(userId === undefined ? {} : { canReview: publication.author.userId !== userId, myReview: mine ? { id: mine.id, rating: mine.rating, body: mine.body, revision: mine.revision, deleted: mine.deletedAt !== null, hidden: mine.hiddenAt !== null } : null }) }
   }
 
   async saveReview(userId: string, publicationId: string, versionNumber: number, value: unknown, remove = false) {
@@ -243,6 +238,25 @@ export class CommunityStore {
     })
   }
 
+  private async rankingFeedback(targets: Array<{ id: string; versionId: string }>) {
+    const [votes, reviews] = await Promise.all([
+      targets.length ? this.db.mapVote.groupBy({ by: ['publicationId'], where: { publicationId: { in: targets.map(item => item.id) } }, _count: { _all: true } }) : [],
+      targets.length ? this.db.playerMapReview.groupBy({ by: ['versionId'], where: { versionId: { in: targets.map(item => item.versionId) }, deletedAt: null, hiddenAt: null }, _count: { _all: true }, _sum: { rating: true }, _avg: { rating: true } }) : [],
+    ])
+    const voteCounts = new Map(votes.map(row => [row.publicationId, row._count._all]))
+    const reviewStats = new Map(reviews.map(row => [row.versionId, row]))
+    return new Map(targets.map(target => {
+      const stats = reviewStats.get(target.versionId)
+      const reviewCount = stats?._count._all ?? 0
+      return [target.id, {
+        votes: voteCounts.get(target.id) ?? 0,
+        reviewCount,
+        averageRating: reviewCount ? Number(stats!._avg.rating!.toFixed(2)) : null,
+        rankingScore: Number((((stats?._sum.rating ?? 0) + 15) / (reviewCount + 5)).toFixed(6)),
+      }]
+    }))
+  }
+
   async rankings(value: unknown) {
     if (!value || typeof value !== 'object' || Array.isArray(value)) throw new ApiError(400, 'INVALID_QUERY', 'Invalid ranking query')
     const query = value as Record<string, unknown>
@@ -254,19 +268,10 @@ export class CommunityStore {
     let snapshotId: string; let offset = 0; let snapshotItems: unknown[]
     if (query.cursor === undefined) {
       const publications = await this.db.publication.findMany({ where: visible, include: { author: true, currentVersion: { include: { snapshot: { select: { title: true } } } } } })
-      const publicationIds = publications.map(item => item.id)
-      const versionIds = publications.flatMap(item => item.currentVersion ? [item.currentVersion.id] : [])
-      const [votes, reviews] = await Promise.all([
-        publicationIds.length ? this.db.mapVote.groupBy({ by: ['publicationId'], where: { publicationId: { in: publicationIds } }, _count: { _all: true } }) : [],
-        versionIds.length ? this.db.playerMapReview.groupBy({ by: ['versionId'], where: { versionId: { in: versionIds }, deletedAt: null, hiddenAt: null }, _count: { _all: true }, _sum: { rating: true }, _avg: { rating: true } }) : [],
-      ])
-      const voteCount = new Map(votes.map(row => [row.publicationId, row._count._all]))
-      const reviewStats = new Map(reviews.map(row => [row.versionId, { count: row._count._all, sum: row._sum.rating ?? 0, average: row._avg.rating ?? 0 }]))
+      const feedback = await this.rankingFeedback(publications.map(item => ({ id: item.id, versionId: item.currentVersionId! })))
       const items = publications.map(row => {
         const version = row.currentVersion!
-        const stats = reviewStats.get(version.id) ?? { count: 0, sum: 0, average: 0 }
-        const score = (stats.sum + 15) / (stats.count + 5)
-        return { id: row.id, versionNumber: version.number, versionId: version.id, title: version.snapshot.title, author: row.author.displayName, votes: voteCount.get(row.id) ?? 0, reviewCount: stats.count, averageRating: stats.count ? Number(stats.average.toFixed(2)) : null, rankingScore: Number(score.toFixed(6)), createdAt: row.createdAt.toISOString() }
+        return { id: row.id, versionNumber: version.number, versionId: version.id, title: version.snapshot.title, author: row.author.displayName, ...feedback.get(row.id)!, createdAt: row.createdAt.toISOString() }
       }).filter(row => sort === 'votes' || row.reviewCount >= 5)
       items.sort(sort === 'votes'
         ? (a, b) => b.votes - a.votes || a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id)
@@ -288,7 +293,10 @@ export class CommunityStore {
     if (selected.length) {
       const available = await this.db.publication.findMany({ where: { id: { in: selected.map(item => item.id) }, ...visible }, select: { id: true, currentVersionId: true } })
       const current = new Set(available.filter(item => selected.some(rank => rank.id === item.id && rank.versionId === item.currentVersionId)).map(item => item.id))
-      const items = selected.filter(item => current.has(item.id))
+      const surviving = selected.filter(item => current.has(item.id))
+      const feedback = await this.rankingFeedback(surviving)
+      // Keep captured positions, but never return stale hidden-review totals or eligibility.
+      const items = surviving.map(item => ({ ...item, ...feedback.get(item.id)! })).filter(item => sort === 'votes' || item.reviewCount >= 5)
       const nextOffset = offset + limit
       return { sort, formula: sort === 'rating' ? 'rating-v1' : null, minimumReviews: sort === 'rating' ? 5 : 0, priorMean: sort === 'rating' ? 3 : null, priorReviews: sort === 'rating' ? 5 : null, items, nextCursor: nextOffset < snapshotItems.length ? `${snapshotId}:${nextOffset}` : null }
     }

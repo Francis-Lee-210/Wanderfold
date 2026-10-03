@@ -28,7 +28,7 @@ This document defines the community forum, player feedback and map rankings adde
   ```
 
 - Rating ties sort by review count descending, Publication creation time ascending, then Publication ID ascending. The page also displays the ordinary average and review count.
-- A ranking response stores the first 200 eligible results for five minutes in PostgreSQL. Cursor pages reuse that ordering. Before each page is returned, the server removes maps that are hidden, blocked, unavailable, or no longer on the captured current version.
+- A ranking response stores the first 200 eligible positions for five minutes in PostgreSQL. Cursor pages keep their captured order and positions; current votes, visible-review totals, averages and scores are refreshed before each page is returned. The server removes maps that are hidden, blocked, unavailable, no longer on the captured current version, or below the rating ranking's five-visible-review threshold. Removed positions are not backfilled, so continuing a cursor never repeats surviving maps. Refreshing the first page captures a newly ranked order.
 
 ## Moderation and privacy
 

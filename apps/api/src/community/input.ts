@@ -11,13 +11,32 @@ export function communityText(value: unknown, label: string, minimum: number, ma
   return value.trim()
 }
 
-export function pageInput(value: unknown, allowed: readonly string[] = []) {
+function listQuery(value: unknown, allowed: readonly string[] = []) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new ApiError(400, 'INVALID_QUERY', 'Invalid list query')
   const query = value as Record<string, unknown>
   if (Object.keys(query).some(key => !['cursor', 'limit', ...allowed].includes(key))) throw new ApiError(400, 'INVALID_QUERY', 'Unexpected list query')
   const limit = query.limit === undefined ? 20 : Number(query.limit)
   if (!Number.isInteger(limit) || limit < 1 || limit > 50) throw new ApiError(400, 'INVALID_QUERY', 'Page size must be between 1 and 50')
-  return { limit, cursor: query.cursor === undefined ? undefined : uuid(query.cursor), query }
+  return { limit, query }
+}
+
+export function pageInput(value: unknown) {
+  const { limit, query } = listQuery(value)
+  return { limit, cursor: query.cursor === undefined ? undefined : uuid(query.cursor) }
+}
+
+export function floorPageInput(value: unknown) {
+  const { limit, query } = listQuery(value, ['aroundFloor', 'afterFloor'])
+  const references = ['cursor', 'aroundFloor', 'afterFloor'].filter(key => query[key] !== undefined)
+  if (references.length > 1) throw new ApiError(400, 'INVALID_QUERY', 'Choose one floor reference')
+  if (!references.length) return { limit, afterFloor: 0 }
+  const key = references[0]
+  const raw = query[key]
+  const floor = typeof raw === 'string' && /^(0|[1-9]\d*)$/.test(raw) ? Number(raw) : NaN
+  if (!Number.isSafeInteger(floor) || floor < (key === 'afterFloor' ? 0 : 1) || floor > 2147483646) {
+    throw new ApiError(400, key === 'aroundFloor' ? 'INVALID_QUERY' : 'INVALID_CURSOR', 'Invalid floor reference')
+  }
+  return { limit, afterFloor: key === 'aroundFloor' ? Math.max(0, floor - Math.floor(limit / 2) - 1) : floor }
 }
 
 export function postInput(value: unknown) {
