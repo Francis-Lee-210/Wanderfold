@@ -8,7 +8,9 @@ import 'gameplay/level_screen.dart';
 import 'campaign/campaign_controller.dart';
 import 'campaign/campaign_page.dart';
 import 'gameplay/movement_test_room_screen.dart';
-import 'presentation/paper_palette.dart';
+import 'presentation/home_motion.dart';
+import 'presentation/wanderfold_home_scene.dart';
+import 'gameplay/level_menu.dart';
 import 'presentation/paper_theme.dart';
 import 'preferences/preferences_controller.dart';
 import 'preferences/preferences_page.dart';
@@ -58,7 +60,8 @@ class _SwayboundAppState extends State<SwayboundApp>
   final _links = PlaytestLinkInbox();
   final _publicLinks = PublicLinkInbox();
   final _navigator = GlobalKey<NavigatorState>();
-  late final _routes = _HomeRouteObserver(_scheduleLink);
+  late final _routes = _HomeRouteObserver(_routeChanged);
+  final _homeMotion = HomeMotionController();
   bool _scheduled = false;
 
   bool get _foreground =>
@@ -69,6 +72,7 @@ class _SwayboundAppState extends State<SwayboundApp>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _preferences.addListener(_syncHomeMotion);
     if (_preferences.loading) unawaited(_preferences.load());
     _playtests.setForeground(_foreground);
     _publicPlay.setForeground(_foreground);
@@ -83,6 +87,7 @@ class _SwayboundAppState extends State<SwayboundApp>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     _playtests.setForeground(state == AppLifecycleState.resumed);
     _publicPlay.setForeground(state == AppLifecycleState.resumed);
+    _syncHomeMotion();
     if (state == AppLifecycleState.resumed) _scheduleLink();
   }
 
@@ -94,6 +99,27 @@ class _SwayboundAppState extends State<SwayboundApp>
     _scheduleLink();
     return true;
   }
+
+  void _routeChanged() {
+    _syncHomeMotion();
+    _scheduleLink();
+  }
+
+  void _syncHomeMotion() => unawaited(
+    _homeMotion.setActive(
+      _routes.atHome &&
+          _foreground &&
+          !_preferences.value.reducedMotion &&
+          !WidgetsBinding
+              .instance
+              .platformDispatcher
+              .accessibilityFeatures
+              .disableAnimations,
+    ),
+  );
+
+  @override
+  void didChangeAccessibilityFeatures() => _syncHomeMotion();
 
   void _receiveLink(String text) {
     if (_publicLinks.receive(text)) return;
@@ -127,6 +153,8 @@ class _SwayboundAppState extends State<SwayboundApp>
 
   Future<void> _openLink(NavigatorState navigator, String credential) async {
     try {
+      await _homeMotion.prepareNavigation();
+      if (!mounted) return;
       await navigator.push<void>(
         MaterialPageRoute(
           settings: const RouteSettings(name: '/playtest'),
@@ -147,6 +175,8 @@ class _SwayboundAppState extends State<SwayboundApp>
     PublicAddress address,
   ) async {
     try {
+      await _homeMotion.prepareNavigation();
+      if (!mounted) return;
       await navigator.push<void>(
         MaterialPageRoute(
           settings: const RouteSettings(name: '/public-stage'),
@@ -168,11 +198,14 @@ class _SwayboundAppState extends State<SwayboundApp>
     campaign: _campaign,
     publicPlay: _publicPlay,
     publicLinks: _publicLinks,
+    motion: _homeMotion,
   );
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _preferences.removeListener(_syncHomeMotion);
+    _homeMotion.dispose();
     _links.dispose();
     _publicLinks.dispose();
     if (widget.publicPlay == null) _publicPlay.dispose();
@@ -186,7 +219,7 @@ class _SwayboundAppState extends State<SwayboundApp>
   Widget build(BuildContext context) => PreferencesScope(
     controller: _preferences,
     child: MaterialApp(
-      title: 'Swaybound',
+      title: 'Wanderfold',
       debugShowCheckedModeBanner: false,
       navigatorKey: _navigator,
       navigatorObservers: [_routes],
@@ -224,279 +257,179 @@ class SwayboundHome extends StatelessWidget {
     required this.campaign,
     required this.publicPlay,
     required this.publicLinks,
+    this.motion,
   });
   final PlaytestServices playtests;
   final PlaytestLinkInbox links;
   final CampaignController campaign;
   final PublicPlayServices publicPlay;
   final PublicLinkInbox publicLinks;
+  final HomeMotionController? motion;
 
+  Future<void> _open(BuildContext context, Widget page) async {
+    await motion?.prepareNavigation();
+    if (context.mounted) {
+      await Navigator.of(context)
+          .push(MaterialPageRoute<void>(builder: (_) => page));
+    }
+  }
+
+  Future<void> _journey(BuildContext context) async {
+    await motion?.prepareNavigation();
+    if (context.mounted) await openOfficialJourney(context, campaign);
+  }
+
+  Widget _workshop(BuildContext context) => _HomeMenuPage(
+    title: 'Workshop',
+    children: [
+      const Text('Explore community stages or enter an author’s playtest.'),
+      ListTile(
+        leading: const Icon(Icons.public),
+        title: const Text('Published stages'),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => _open(context, PublicPlayPage(services: publicPlay)),
+      ),
+      ListTile(
+        leading: const Icon(Icons.qr_code),
+        title: const Text('Enter workshop playtest'),
+        subtitle: const Text(
+          'Scan a QR code, enter a PIN or paste a verified link.',
+        ),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => _open(context, PlaytestPage(services: playtests)),
+      ),
+      ListTile(
+        leading: const Icon(Icons.grid_view),
+        title: const Text('Built-in workshop sample'),
+        subtitle: const Text('Included offline demo.'),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => _open(context, const BundledLevelPage(workshop: true)),
+      ),
+    ],
+  );
+  Widget _more(BuildContext context) => _HomeMenuPage(
+    title: 'More',
+    children: [
+      Text('Wanderfold', style: Theme.of(context).textTheme.headlineMedium),
+      const Text(
+        'A little traveller. A borrowed light. Find your footing in a painted world.',
+      ),
+      const SizedBox(height: 16),
+      const Text(
+        'Touch controls',
+        style: TextStyle(fontWeight: FontWeight.bold),
+      ),
+      const Text(
+        'Touch and slide in the movement half to steer. Hold the circular button to jump; release for a shorter jump. In Alpine Ascent, slide up or down to climb. The Colours Along the Way uses the sparkle button to interact. Settings → Controls adjusts size, opacity, placement and control sides.',
+      ),
+      if (kDebugMode) ...[
+        const Divider(height: 32),
+        const Text('Development tools'),
+        ListTile(
+          title: const Text('Begin · The first fold'),
+          onTap: () => _open(context, const BundledLevelPage()),
+        ),
+        ListTile(
+          title: const Text('Open Sensor Studio'),
+          onTap: () => _open(
+            context,
+            SensorLabPage(
+              motionSensitivity:
+                  PreferencesScope.maybeOf(context)?.value.motionSensitivity ??
+                  100,
+            ),
+          ),
+        ),
+        ListTile(
+          title: const Text('Open Movement Test Room'),
+          onTap: () => _open(context, const MovementTestRoomScreen()),
+        ),
+      ],
+    ],
+  );
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: SafeArea(
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final compact = constraints.maxHeight < 400;
-          return Center(
-            child: SingleChildScrollView(
-              padding: EdgeInsets.all(compact ? 20 : 40),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 920),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: Listenable.merge([links, publicLinks]),
+    builder: (context, _) => WanderfoldHomeScene(
+      motion: motion,
+      entries: [
+        HomeEntry(
+          'Play official levels',
+          Icons.auto_stories_outlined,
+          () => _journey(context),
+        ),
+        HomeEntry(
+          'Workshop',
+          Icons.explore_outlined,
+          () => _open(context, _workshop(context)),
+        ),
+        HomeEntry(
+          'Settings',
+          Icons.tune,
+          () => _open(
+            context,
+            PreferencesPage(controller: PreferencesScope.maybeOf(context)!),
+          ),
+        ),
+        HomeEntry(
+          'More',
+          Icons.more_horiz,
+          () => _open(context, _more(context)),
+        ),
+      ],
+      notice: links.hasInvalidLink || publicLinks.invalid
+          ? TextButton.icon(
+              icon: const Icon(Icons.info_outline),
+              label: const Text('Link notice'),
+              onPressed: () => showDialog<void>(
+                context: context,
+                builder: (context) => LevelMenuDialog(
+                  title: 'Link notice',
+                  footer: FilledButton(
+                    onPressed: () {
+                      links.dismissInvalidLink();
+                      publicLinks.dismiss();
+                      Navigator.pop(context);
+                    },
+                    child: const Text('Dismiss link notice'),
+                  ),
                   children: [
-                    if (constraints.maxWidth > 650) ...[
-                      const Expanded(flex: 4, child: _StageEmblem()),
-                      const SizedBox(width: 44),
-                    ],
-                    Expanded(
-                      flex: 5,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          ListenableBuilder(
-                            listenable: links,
-                            builder: (context, child) => links.hasInvalidLink
-                                ? Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      const Text(
-                                        'This playtest link is not supported. Ask the author for a new link or use the workshop PIN.',
-                                      ),
-                                      TextButton(
-                                        onPressed: links.dismissInvalidLink,
-                                        child: const Text(
-                                          'Dismiss link notice',
-                                        ),
-                                      ),
-                                    ],
-                                  )
-                                : const SizedBox.shrink(),
-                          ),
-                          ListenableBuilder(
-                            listenable: publicLinks,
-                            builder: (context, child) => publicLinks.invalid
-                                ? Column(
-                                    children: [
-                                      const Text(
-                                        'This public stage link is not supported. Open a fixed version from Published stages.',
-                                      ),
-                                      TextButton(
-                                        onPressed: publicLinks.dismiss,
-                                        child: const Text(
-                                          'Dismiss public link notice',
-                                        ),
-                                      ),
-                                    ],
-                                  )
-                                : const SizedBox.shrink(),
-                          ),
-                          const Text(
-                            'A WORLD IN YOUR HANDS',
-                            style: TextStyle(
-                              fontSize: 11,
-                              letterSpacing: 2,
-                              fontWeight: FontWeight.w700,
-                              color: PaperPalette.ink,
-                            ),
-                          ),
-                          const SizedBox(height: 10),
-                          Text(
-                            'Swaybound',
-                            style: TextStyle(
-                              fontFamily: 'Georgia',
-                              fontSize: compact ? 43 : 58,
-                              height: 1.1,
-                              fontWeight: FontWeight.w700,
-                              color: PaperPalette.ink,
-                            ),
-                          ),
-                          const SizedBox(height: 14),
-                          const Text(
-                            'A little traveller. A borrowed light.\nFind your footing in a world of folded paper.',
-                            style: TextStyle(
-                              fontSize: 16,
-                              height: 1.5,
-                              color: PaperPalette.ink,
-                            ),
-                          ),
-                          const SizedBox(height: 24),
-                          FilledButton.icon(
-                            onPressed: () =>
-                                openOfficialJourney(context, campaign),
-                            icon: const Icon(Icons.auto_stories_outlined),
-                            label: const Padding(
-                              padding: EdgeInsets.symmetric(vertical: 10),
-                              child: Text('Play official levels'),
-                            ),
-                          ),
-                          const SizedBox(height: 10),
-                          OutlinedButton.icon(
-                            onPressed: () => Navigator.of(context).push(
-                              MaterialPageRoute<void>(
-                                builder: (_) =>
-                                    PublicPlayPage(services: publicPlay),
-                              ),
-                            ),
-                            icon: const Icon(Icons.public),
-                            label: const Text('Published stages'),
-                          ),
-                          if (kDebugMode)
-                            FilledButton.icon(
-                              onPressed: () => Navigator.of(context).push(
-                                MaterialPageRoute<void>(
-                                  builder: (_) => const BundledLevelPage(),
-                                ),
-                              ),
-                              icon: const Icon(Icons.play_arrow),
-                              label: const Padding(
-                                padding: EdgeInsets.symmetric(vertical: 10),
-                                child: Text('Begin · The first fold'),
-                              ),
-                            ),
-                          const SizedBox(height: 10),
-                          const Text(
-                            'Move with the arrows. Tap or hold to jump.',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: PaperPalette.ink,
-                            ),
-                          ),
-                          TextButton.icon(
-                            onPressed: () => Navigator.of(context).push(
-                              MaterialPageRoute<void>(
-                                builder: (_) => PreferencesPage(
-                                  controller: PreferencesScope.maybeOf(
-                                    context,
-                                  )!,
-                                ),
-                              ),
-                            ),
-                            icon: const Icon(Icons.tune),
-                            label: const Text('Settings'),
-                          ),
-                          TextButton.icon(
-                            onPressed: () => Navigator.of(context).push(
-                              MaterialPageRoute<void>(
-                                builder: (_) =>
-                                    const BundledLevelPage(workshop: true),
-                              ),
-                            ),
-                            icon: const Icon(Icons.grid_view),
-                            label: const Text('Built-in workshop sample'),
-                          ),
-                          const Text(
-                            'Included offline demo.',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: PaperPalette.ink,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          TextButton.icon(
-                            onPressed: () => Navigator.of(context).push(
-                              MaterialPageRoute<void>(
-                                builder: (_) =>
-                                    PlaytestPage(services: playtests),
-                              ),
-                            ),
-                            icon: const Icon(
-                              Icons.confirmation_number_outlined,
-                            ),
-                            label: const Text('Enter workshop playtest'),
-                          ),
-                          const Text(
-                            'Scan a QR code or enter a test code from the Web editor.',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: PaperPalette.ink,
-                            ),
-                          ),
-                          if (kDebugMode)
-                            TextButton.icon(
-                              onPressed: () => Navigator.of(context).push(
-                                MaterialPageRoute<void>(
-                                  builder: (_) => SensorLabPage(
-                                    motionSensitivity:
-                                        PreferencesScope.maybeOf(context)
-                                            ?.value
-                                            .motionSensitivity ??
-                                        100,
-                                  ),
-                                ),
-                              ),
-                              icon: const Icon(Icons.sensors),
-                              label: const Text('Open Sensor Studio'),
-                            ),
-                          if (kDebugMode)
-                            TextButton(
-                              onPressed: () => Navigator.of(context).push(
-                                MaterialPageRoute<void>(
-                                  builder: (_) =>
-                                      const MovementTestRoomScreen(),
-                                ),
-                              ),
-                              child: const Text('Open Movement Test Room'),
-                            ),
-                        ],
+                    if (links.hasInvalidLink)
+                      const Text(
+                        'This playtest link is not supported. Ask the author for a new link or use the workshop PIN.',
                       ),
-                    ),
+                    if (publicLinks.invalid)
+                      const Text(
+                        'This public stage link is not supported. Open a fixed version from Published stages.',
+                      ),
                   ],
                 ),
               ),
-            ),
-          );
-        },
-      ),
+            )
+          : null,
     ),
   );
 }
 
-class _StageEmblem extends StatelessWidget {
-  const _StageEmblem();
+class _HomeMenuPage extends StatelessWidget {
+  const _HomeMenuPage({required this.title, required this.children});
+  final String title;
+  final List<Widget> children;
   @override
-  Widget build(BuildContext context) => AspectRatio(
-    aspectRatio: 1.25,
-    child: Container(
-      decoration: BoxDecoration(
-        color: PaperPalette.ink,
-        borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(150),
-          bottom: Radius.circular(8),
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: Text(title)),
+    body: SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 720),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: children,
+            ),
+          ),
         ),
-        boxShadow: const [
-          BoxShadow(color: Color(0x33223C42), offset: Offset(8, 8)),
-        ],
-      ),
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          const Positioned(
-            top: 32,
-            child: Icon(
-              Icons.auto_awesome,
-              color: PaperPalette.light,
-              size: 48,
-            ),
-          ),
-          Transform.rotate(
-            angle: -0.12,
-            child: Container(width: 150, height: 22, color: PaperPalette.paper),
-          ),
-          const Positioned(
-            bottom: 38,
-            child: Text(
-              'THE FIRST FOLD',
-              style: TextStyle(
-                color: PaperPalette.paper,
-                fontSize: 11,
-                letterSpacing: 2,
-              ),
-            ),
-          ),
-        ],
       ),
     ),
   );

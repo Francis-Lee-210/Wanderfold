@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "generatorSha256": "daa3c7c3d9e5ed148bdfa52a04bbf08856008236bf53a1ad4a41ad078c4bd3a3",
+  "sources": {
+    "home-background": "3c022b8d55785f032ac6ea86e121a10836c34ec6ffd231ab95aa9b1e027660b5",
+    "menu-frame": "fb9149c6933934370b4ced253dfe38dbf7f1f705208e924769ec08522df05c5d",
+    "launcher-icon": "5f8df0f7f34713c8dd0e94f4584c9c5d41f7d716ac40e12342e0b3c3ef93420d"
+  },
+  "raster": "Pillow 12.2.0 Lanczos; opaque RGB icons; original runtime master pixels",
+  "files": {
+    "apps/mobile/assets/art/wanderfold/home-background-v1.png": {
+      "sha256": "3c022b8d55785f032ac6ea86e121a10836c34ec6ffd231ab95aa9b1e027660b5",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "bytes": 2443941
+    },
+    "apps/mobile/assets/art/wanderfold/menu-frame-v1.png": {
+      "sha256": "fb9149c6933934370b4ced253dfe38dbf7f1f705208e924769ec08522df05c5d",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "bytes": 1921540
+    },
+    "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@2x.png": {
+      "sha256": "fe0e091012a7d97a377d567d8965ff31a5d402751f9cdf72e07e911d58af2c00",
+      "dimensions": [
+        40,
+        40
+      ],
+      "bytes": 3590
+    },
+    "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@3x.png": {
+      "sha256": "87d368d2783c72a1e12baf1c9f9e52d9545058b4a299b1889c541c5429bfedeb",
+      "dimensions": [
+        60,
+        60
+      ],
+      "bytes": 7336
+    },
+    "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@1x.png": {
+      "sha256": "4a750aea05e33970186a7e7729f0a480b5773299c9239d249c8fe6bc9dbe598d",
+      "dimensions": [
+        29,
+        29
+      ],
+      "bytes": 2052
+    },
+    "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@2x.png": {
+      "sha256": "fdf0e637b58e75ba395d5539c63b2d0c8cc5b2145ae3224fbb375c2bcacfc0e1",
+      "dimensions": [
+        58,
+        58
+      ],
+      "bytes": 6934
+    },
+    "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@3x.png": {
+      "sha256": "18df9f0f10a582b1d64b8b3a8efb22efdfc7750abcce5fd2d71cf34c6d247206",
+      "dimensions": [
+        87,
+        87
+      ],
+      "bytes": 14291
+    },
+    "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@2x.png": {
+      "sha256": "306bb8c6bbaed5c4660d7f583126b876033c60fa340fe1b8f82c3f5469163260",
+      "dimensions": [
+        80,
+        80
+      ],
+      "bytes": 12252
+    },
+    "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@3x.png": {
+      "sha256": "5cf751206d2bdd168513982af95868a3a7ab52af160bb8f130802c0a9dc61093",
+      "dimensions": [
+        120,
+        120
+      ],
+      "bytes": 25689
+    },
+    "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@2x.png": {
+      "sha256": "5cf751206d2bdd168513982af95868a3a7ab52af160bb8f130802c0a9dc61093",
+      "dimensions": [
+        120,
+        120
+      ],
+      "bytes": 25689
+    },
+    "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@3x.png": {
+      "sha256": "4db24d5a2784dc2aa84b290466364124979f5418b848f12fa102c81e76820be1",
+      "dimensions": [
+        180,
+        180
+      ],
+      "bytes": 55037
+    },
+    "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@1x.png": {
+      "sha256": "4fc6935bc792217c93d6e57b6af6326b47324e51e86cabaa7d50ebbae6b1156f",
+      "dimensions": [
+        20,
+        20
+      ],
+      "bytes": 1085
+    },
+    "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@1x.png": {
+      "sha256": "fe0e091012a7d97a377d567d8965ff31a5d402751f9cdf72e07e911d58af2c00",
+      "dimensions": [
+        40,
+        40
+      ],
+      "bytes": 3590
+    },
+    "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@1x.png": {
+      "sha256": "699109a81be4dcc64b5fe4e3f4eb780b844a5a6f8f3e6ea6d191a2a8cb5f4109",
+      "dimensions": [
+        76,
+        76
+      ],
+      "bytes": 11153
+    },
+    "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@2x.png": {
+      "sha256": "68f7214cd028d99da5b9118a374328f172172e685ecf092192eec10597ced8cb",
+      "dimensions": [
+        152,
+        152
+      ],
+      "bytes": 39951
+    },
+    "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-83.5x83.5@2x.png": {
+      "sha256": "669d6271bc0b6132f6c8eea811a18e8c3d27061fc292e38cba7aaf98038b9862",
+      "dimensions": [
+        167,
+        167
+      ],
+      "bytes": 47771
+    },
+    "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png": {
+      "sha256": "3179e45eeb931e05caa6dfe9495c5bf57c8dcc4698547180296ddca4d668e543",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "bytes": 1677562
+    },
+    "apps/mobile/android/app/src/main/res/mipmap-mdpi/ic_launcher.png": {
+      "sha256": "a357dc584416d29a940220b03896440fc777946d2daa908e6f88f95832b041d7",
+      "dimensions": [
+        48,
+        48
+      ],
+      "bytes": 4932
+    },
+    "apps/mobile/android/app/src/main/res/mipmap-hdpi/ic_launcher.png": {
+      "sha256": "a34101c08ce10ba19c9258d47b4e06321fcbe8a83f869e175f17cd800684c03a",
+      "dimensions": [
+        72,
+        72
+      ],
+      "bytes": 10147
+    },
+    "apps/mobile/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png": {
+      "sha256": "a089719cfd674558cdf59fcce7ebdb2f47bf0cc07ea1ba4b33f1b765235a8c50",
+      "dimensions": [
+        96,
+        96
+      ],
+      "bytes": 17059
+    },
+    "apps/mobile/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png": {
+      "sha256": "5540792d3c5ad520be76eb995d02c374123090a248654d176dbe81eb255cea79",
+      "dimensions": [
+        144,
+        144
+      ],
+      "bytes": 36170
+    },
+    "apps/mobile/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png": {
+      "sha256": "4b21251b1a5e8673b193c335fd43c98ee3c30ca91c38b531f9b769c06ed42254",
+      "dimensions": [
+        192,
+        192
+      ],
+      "bytes": 62357
+    }
+  }
+}

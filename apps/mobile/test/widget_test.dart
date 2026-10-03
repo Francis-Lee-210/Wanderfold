@@ -1,3 +1,4 @@
+import 'support/touch_controls.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/main.dart';
@@ -6,7 +7,7 @@ import 'support/sensor_capture.dart';
 
 void main() {
   setUpAll(loadSensorCaptureFonts);
-  testWidgets('renders the Swaybound entrance', (WidgetTester tester) async {
+  testWidgets('renders the Wanderfold entrance', (WidgetTester tester) async {
     tester.view.physicalSize = const Size(844, 390);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -16,21 +17,17 @@ void main() {
     );
 
     expect(find.byType(MaterialApp), findsOneWidget);
-    expect(find.text('A WORLD IN YOUR HANDS'), findsOneWidget);
-    expect(find.text('Swaybound'), findsOneWidget);
-    expect(find.text('Begin · The first fold'), findsOneWidget);
-    expect(find.text('Flutter Demo Home Page'), findsNothing);
-    final workshopHelp = find.text(
-      'Scan a QR code or enter a test code from the Web editor.',
-    );
-    await tester.ensureVisible(workshopHelp);
+    expect(controlSemantics('Wanderfold'), findsOneWidget);
+    for (final label in ['Play official levels', 'Workshop', 'Settings', 'More']) {
+      expect(find.text(label), findsOneWidget);
+    }
+    expect(find.byType(Scrollable), findsNothing);
     await tester.pumpAndSettle();
     await captureSensorGame(tester, 'home-workshop-entries');
 
     tester.view.physicalSize = const Size(568, 320);
     tester.platformDispatcher.textScaleFactorTestValue = 1.8;
     await tester.pumpAndSettle();
-    await tester.ensureVisible(workshopHelp);
     await tester.pumpAndSettle();
     await captureSensorGame(tester, 'home-workshop-entries-large-text');
   });
@@ -40,7 +37,9 @@ void main() {
     (WidgetTester tester) async {
       await tester.pumpWidget(const SwayboundApp());
 
-      // Debug tools may sit below the fold on short landscape windows.
+      await tester.tap(find.text('More'));
+      await tester.pumpAndSettle();
+      // Debug tools live in the retained secondary menu.
       await tester.ensureVisible(find.text('Open Movement Test Room'));
       await tester.tap(find.text('Open Movement Test Room'));
       // Push the route, then render its contents without a fixed time delay.
@@ -64,7 +63,10 @@ void main() {
       expect(find.byTooltip('Exit test room').hitTestable(), findsOneWidget);
       await tester.tap(find.byTooltip('Exit test room'));
       await tester.pumpAndSettle();
-      expect(find.text('Swaybound'), findsOneWidget);
+      expect(find.text('More'), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(controlSemantics('Wanderfold'), findsOneWidget);
     },
     variant: TargetPlatformVariant({
       TargetPlatform.android,
