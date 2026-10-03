@@ -1,0 +1,4 @@
+1 package has install scripts not yet covered by allowScripts:
+  fsevents@2.3.3 (install: (install scripts present))
+
+Run `npm install-scripts approve <pkg>` to allow, or `npm install-scripts deny <pkg>` to deny.

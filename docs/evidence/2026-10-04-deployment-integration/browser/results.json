@@ -1,0 +1,20 @@
+[
+  {
+    "browser": "chromium",
+    "productionBundle": true,
+    "sameOrigin": true,
+    "editorSaveReload": true,
+    "hashedRuntimeRendered": true,
+    "realEmail": false,
+    "physicalPhone": false
+  },
+  {
+    "browser": "webkit",
+    "productionBundle": true,
+    "sameOrigin": true,
+    "editorSaveReload": true,
+    "hashedRuntimeRendered": true,
+    "realEmail": false,
+    "physicalPhone": false
+  }
+]

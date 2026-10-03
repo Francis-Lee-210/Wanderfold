@@ -8,16 +8,25 @@ Planning date: 3 October 2026, Pacific/Auckland
 
 Audited source: `a49b8d2a9fb37037b7e9aa5de61d008a2a3d1475`
 
-**Status: the first cloud candidate is live at https://wanderfold.app, from
-`e414475`. Build, seven production migrations, database TLS and public read-only
-smoke checks pass; full functional release acceptance remains open.** Section 10 records the implemented
-configuration and actual checks. The local Linux image, migrations and runtime
-smoke now pass; authenticated HTTPS/cookie, real-mail, physical-device and cloud recovery
-acceptance remain incomplete. Stop for the owner at
+**Historical deployment status (3 October 2026, NZDT): the first cloud
+candidate was recorded live at https://wanderfold.app, from `e414475`. Its
+recorded build, seven production migrations, database TLS and public read-only
+smoke checks passed; full functional release acceptance remained open.**
+Section 10 records the implementation and dated checks. The recorded local
+Linux image, migrations and runtime smoke passed; authenticated HTTPS/cookie,
+real-mail, physical-device and cloud recovery acceptance remained incomplete.
+Stop for the owner at
 account sign-in, billing and paid-plan selection, as explicitly requested. The
 owner selected the US$7/month Web compute plan and approved US$6/month PostgreSQL
 compute plus US$0.30/month for 1 GB storage. The latest checkpoint at the end of this guide supersedes
 the initial prerequisite inventory below.
+
+**Combined-source boundary:** The 4 October deployment-integration source now
+contains eight migrations. The 3 October candidate `e414475` and its historical
+seven-migration evidence do not verify that combined source or its eighth
+migration. Fresh combined-source checks are recorded separately under
+`docs/evidence/2026-10-04-deployment-integration/`; this guide does not claim
+that they passed.
 
 ## 1. Selected scope and ownership
 

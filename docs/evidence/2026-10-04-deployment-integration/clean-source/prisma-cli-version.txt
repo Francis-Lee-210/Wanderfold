@@ -1,0 +1,15 @@
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+prisma               : 7.10.0
+@prisma/client       : 7.10.0
+Operating System     : darwin
+Architecture         : arm64
+Node.js              : v24.20.0
+TypeScript           : 6.0.2
+Query Compiler       : enabled
+PSL                  : @prisma/prisma-schema-wasm 7.10.0-4.0edf323efd1d98336f3f0a68684b56f689b900d3
+Schema Engine        : schema-engine-cli 0edf323efd1d98336f3f0a68684b56f689b900d3 (at ../../node_modules/@prisma/engines/schema-engine-darwin-arm64)
+Default Engines Hash : 0edf323efd1d98336f3f0a68684b56f689b900d3
+Studio               : 0.33.0
+Prisma CLI Path      : /private/tmp/swaybound-deployment-runtime-resolution-04b7b24/node_modules/prisma

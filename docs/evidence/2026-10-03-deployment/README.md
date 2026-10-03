@@ -4,6 +4,19 @@ Date: 3 October 2026, Pacific/Auckland. Branch: `feat/105-public-deployment`.
 Base commit: `a49b8d2a9fb37037b7e9aa5de61d008a2a3d1475`.
 This evidence concerns the local proposed working tree, not a published release.
 
+> **Historical boundary (3 October 2026, Pacific/Auckland):** This record covers
+> the deployment worktree and source revisions named at each checkpoint. Its
+> disposable and live database results report seven applied migrations. The
+> 4 October combined deployment-integration source requires eight migrations;
+> this record does not verify that source or its eighth migration. Fresh checks
+> for the combined source are recorded separately under
+> `docs/evidence/2026-10-04-deployment-integration/`. No result for those checks
+> is claimed here.
+>
+> **Privacy:** Local Flutter SDK paths in historical command renderings are
+> redacted as `<local-flutter-sdk>`; this is a placeholder, not a literal path.
+> Test outcomes and their historical scope are unchanged.
+
 macOS/Apple Silicon; Node 24.20.0, npm 11.19.0, Flutter 3.47.2, Dart 3.13.2.
 The installed project skills were read from the primary checkout; no skill was
 installed/copied into this worktree. A dedicated PostgreSQL 16 test cluster was
@@ -19,10 +32,10 @@ The dedicated test cluster was stopped after verification.
 | `npm audit --audit-level=high` | Passed: zero known vulnerabilities in the final dependency graph. |
 | `npm install-scripts ls` | Final inspection reported no packages with unreviewed install scripts. |
 | `flutter pub get --enforce-lockfile` in `apps/mobile` | Passed with the committed lockfile. |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run check` | Passed: art checks, lint, typecheck, 356 Web tests, 16 API unit tests, 63 contract tests, 7 service-manager tests and full builds. |
+| `SWAYBOUND_FLUTTER_SDK=<local-flutter-sdk> npm run check` | Passed: art checks, lint, typecheck, 356 Web tests, 16 API unit tests, 63 contract tests, 7 service-manager tests and full builds. |
 | `npm run db:migrate:test --workspace @journalocracy/api` | Passed; all seven migrations applied to the isolated test DB, including encrypted mail outbox. |
 | `npm run test:integration --workspace @journalocracy/api` | Passed: 98 tests across nine files. Includes existing accounts/drafts/versions/playtest/publishing/public-play cases and production-mail signup, email replacement, password recovery, replay rejection, neutral responses, interrupted delivery, concurrent leases, expiry/obsolete links and trusted-proxy boundaries. External send calls were replaced with a fake provider. |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run test:desktop-playtest --workspace @journalocracy/web` | Passed: 38 Dart runtime checks and compiled JS bridge covering 20 V2 maps, 17 mechanisms, two live vehicles, completion/lifecycle/error boundaries, cavern, alpine and round-door fixtures. |
+| `SWAYBOUND_FLUTTER_SDK=<local-flutter-sdk> npm run test:desktop-playtest --workspace @journalocracy/web` | Passed: 38 Dart runtime checks and compiled JS bridge covering 20 V2 maps, 17 mechanisms, two live vehicles, completion/lifecycle/error boundaries, cavern, alpine and round-door fixtures. |
 | `flutter analyze --no-pub` in `apps/mobile` | Passed, no issues. |
 | `flutter test --no-pub` in `apps/mobile` | Passed: 983 tests; three skips (one Web-only case under the native runner, opt-in campus screenshot export and private-device diagnostic files). These are not three failed tests or physical-device proof. |
 | `node apps/web/scripts/issue50-browser-journey.mjs` | Chromium and WebKit passed: authoring, component edit/resize/save, rendered runtime, fixed phone snapshot plus synthetic report, independent review and immutable public version. Blocked-runtime negative control passed. |
@@ -32,7 +45,7 @@ The dedicated test cluster was stopped after verification.
 | `node apps/web/scripts/deployment-browser-check.mjs` | Chromium and WebKit passed against the actual production Web build served by Fastify: same-origin API, hosted account copy, editor import/save/direct-refresh and rendered content-hashed Dart runtime. Local HTTP and disposable username accounts were used. |
 | `npm run test:responsive --workspace @journalocracy/web` | Chromium and WebKit passed. |
 | `npm run test:project-navigation --workspace @journalocracy/web` | Chromium and WebKit passed: direct links, history, clipboard, recovery/leave guards, session retry, wrong-account denial and authoring validation. |
-| Clean source export: `npm ci`, `flutter pub get --enforce-lockfile --directory apps/mobile`, `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run build` | Passed in a new temporary directory containing only proposed tracked/unignored source files. No `.env.local`, `node_modules`, generated Prisma client or compiled Dart output was copied. This is a clean proposed-source build, not a container/merged-commit test. |
+| Clean source export: `npm ci`, `flutter pub get --enforce-lockfile --directory apps/mobile`, `SWAYBOUND_FLUTTER_SDK=<local-flutter-sdk> npm run build` | Passed in a new temporary directory containing only proposed tracked/unignored source files. No `.env.local`, `node_modules`, generated Prisma client or compiled Dart output was copied. This is a clean proposed-source build, not a container/merged-commit test. |
 | `git diff --check` | Passed at this checkpoint. |
 
 `node --check` passed for `deployment-browser-check.mjs`,
@@ -132,14 +145,14 @@ npm run test --workspace @journalocracy/web -- src/editor/WorkshopBoundary.test.
 ```
 
 A two-worker full check still hit one boundary-test timeout. The subsequent
-`VITEST_MAX_WORKERS=1 SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run check`
+`VITEST_MAX_WORKERS=1 SWAYBOUND_FLUTTER_SDK=<local-flutter-sdk> npm run check`
 passed art validation, lint, typechecking, all 356 Web tests, 16 API unit tests,
 63 contract tests and seven local-service tests. Its build stage was blocked
 by the local sandbox denying a Dart telemetry-cache timestamp write, so that
 invocation exited 1 and is not recorded as an uninterrupted full-check pass.
 
 With the installed SDK/cache accessible,
-`SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run build` then exited 0,
+`SWAYBOUND_FLUTTER_SDK=<local-flutter-sdk> npm run build` then exited 0,
 building Web, API, contracts and the shared Dart runtime. The unchanged tests
 pass serially, but the default-concurrency timeout behavior remains documented
 and must be considered when configuring release runners. Existing Vite chunk

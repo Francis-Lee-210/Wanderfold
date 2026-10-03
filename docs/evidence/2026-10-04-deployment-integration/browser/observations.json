@@ -1,0 +1,337 @@
+{
+  "startedAt": "2026-10-03T12:38:11.427Z",
+  "finishedAt": "2026-10-03T12:38:17.599Z",
+  "status": "passed",
+  "server": {
+    "origin": "http://127.0.0.1:3039",
+    "databaseHost": "127.0.0.1",
+    "databasePort": "55438",
+    "databaseName": "swaybound_test",
+    "mail": "capture"
+  },
+  "browserCache": "/Users/LITC/Library/Caches/ms-playwright",
+  "sourceSha256": {
+    "apps/web/scripts/deployment-browser-check.mjs": "f0c563f911683b06480b124b188cff4fa2d81bc3229276b9000559bf09939dd6",
+    "apps/web/scripts/issue50-browser-utils.mjs": "0a048bd55787ae963ea84029fbe30733f36ef57567e448fecc34a778d3a1513c",
+    "apps/web/src/App.tsx": "07eddf8fdf6698d326480efb8904e7aade3d16cdef2a293f0a4a13c31528e994",
+    "apps/web/src/router.tsx": "e37179d4045ede0b10d1429aed8bae99e22235e848f0d2322e5452c1e0a9b5c4",
+    "apps/web/src/account/AuthGate.tsx": "3ab6a19e419c4f3e8fcaead3c9d758154f81e60cf3e4f9b85fb0ce3befd0512a",
+    "apps/web/src/account/AccountSettings.tsx": "2e48f9c18428c39723ddcceb1f7689065181af1a7359fbcbd7c8ddfb93cc357b",
+    "apps/web/src/projects/ProjectLibrary.tsx": "515ce24e27b95afd3e4c92f5f5bceeff66f3acf76d4e05e523cfa3d0edaaa475",
+    "apps/web/src/projects/api.ts": "d5a8d831ac6fa9323476fc26b7557ba2228abc83961cc5be0d6f1519f9f4011f",
+    "apps/web/src/projects/remote-draft.ts": "f508693f478bee45884751dba175b8cb3ba862ec5ff3926ebe414a292dc594b4",
+    "apps/web/src/editor/Workshop.tsx": "fb7b8e13a246916be018ace71d54f8a299b99fc078faa4fdb238a6f77363e0d8",
+    "apps/web/src/editor/core/editor-model.ts": "c9f70c6d8d2c1bb6ba5c2c37195bd993ab2abf75f7f6a35ebf608ca46016f017",
+    "apps/web/src/desktop-playtest/runtime.ts": "a96eeace33b6d5520e02849a9d21ea513fa862914a7ce513567050e0ae8627c3",
+    "apps/web/src/desktop-playtest/index.tsx": "563d479c6d809a68d4e00fe660701222b5a6cb8ff333d09ab42a3964513ebd01",
+    "apps/web/vite.config.ts": "312ece8cd951f58ea0715ac2060e7866318165d70884eb1b6bd4e5e8d88799f5",
+    "apps/web/public/desktop-playtest/runtime.js": "019e217dc9b2f5eb8e4863b163ba9cab213d216f4e6fe32379770f2341befdb1",
+    "apps/api/src/config.ts": "df20e49a1e94009b3ca830d6aef70acef6fe62ebcaa7cbf076e2c487a6572a57",
+    "apps/api/src/app.ts": "41afc1bad05e4cc0b38f28983aacc136758961810feb4dc7ded813c5fe2bd0b5",
+    "apps/api/src/http/web.ts": "3539a1668411ab0dcc1a269cfb76e88eae0d447db1419c2294925b8049c3ec5b",
+    "apps/api/dist/config.js": "6e9a6a211a6e15ed9b27a31bb991854b1d774d5d4ed86b16068f42634fe4f157",
+    "apps/api/dist/app.js": "1e70826e9c76a410d4ddaed0a0ee811973bd1ccd101ac115b709e5f965ec027a",
+    "apps/api/dist/http/web.js": "9a751ca2c131979df1c78eca3162299f65be7ddd616336e36eacd665a13c9b00",
+    "docs/evidence/2026-09-08-editor/authored-map.v2.json": "4b02885afbf1dfa670d614f85d8b3729f976045c95bd6525a5a49003fc59ff06",
+    "apps/web/dist/index.html": "955abe164953afdd53c00e073910378553ae38ac73b5c229726afd1a1c93e93a",
+    "apps/web/dist/assets/desktop-runtime-019e217dc9b2f5eb.js": "019e217dc9b2f5eb8e4863b163ba9cab213d216f4e6fe32379770f2341befdb1",
+    "apps/web/dist/assets/index-BiCoqjoj.js": "16b04eb75c916e176b6479633061a34091d11fe9a94a3ea95f69a0f33e482857",
+    "apps/web/dist/assets/index-VX3q4Elo.css": "0d565d2983354db2fb568f96b1a3e2454eac805044721dd423dac77ff2028ad7"
+  },
+  "sourceSha256After": {
+    "apps/web/scripts/deployment-browser-check.mjs": "f0c563f911683b06480b124b188cff4fa2d81bc3229276b9000559bf09939dd6",
+    "apps/web/scripts/issue50-browser-utils.mjs": "0a048bd55787ae963ea84029fbe30733f36ef57567e448fecc34a778d3a1513c",
+    "apps/web/src/App.tsx": "07eddf8fdf6698d326480efb8904e7aade3d16cdef2a293f0a4a13c31528e994",
+    "apps/web/src/router.tsx": "e37179d4045ede0b10d1429aed8bae99e22235e848f0d2322e5452c1e0a9b5c4",
+    "apps/web/src/account/AuthGate.tsx": "3ab6a19e419c4f3e8fcaead3c9d758154f81e60cf3e4f9b85fb0ce3befd0512a",
+    "apps/web/src/account/AccountSettings.tsx": "2e48f9c18428c39723ddcceb1f7689065181af1a7359fbcbd7c8ddfb93cc357b",
+    "apps/web/src/projects/ProjectLibrary.tsx": "515ce24e27b95afd3e4c92f5f5bceeff66f3acf76d4e05e523cfa3d0edaaa475",
+    "apps/web/src/projects/api.ts": "d5a8d831ac6fa9323476fc26b7557ba2228abc83961cc5be0d6f1519f9f4011f",
+    "apps/web/src/projects/remote-draft.ts": "f508693f478bee45884751dba175b8cb3ba862ec5ff3926ebe414a292dc594b4",
+    "apps/web/src/editor/Workshop.tsx": "fb7b8e13a246916be018ace71d54f8a299b99fc078faa4fdb238a6f77363e0d8",
+    "apps/web/src/editor/core/editor-model.ts": "c9f70c6d8d2c1bb6ba5c2c37195bd993ab2abf75f7f6a35ebf608ca46016f017",
+    "apps/web/src/desktop-playtest/runtime.ts": "a96eeace33b6d5520e02849a9d21ea513fa862914a7ce513567050e0ae8627c3",
+    "apps/web/src/desktop-playtest/index.tsx": "563d479c6d809a68d4e00fe660701222b5a6cb8ff333d09ab42a3964513ebd01",
+    "apps/web/vite.config.ts": "312ece8cd951f58ea0715ac2060e7866318165d70884eb1b6bd4e5e8d88799f5",
+    "apps/web/public/desktop-playtest/runtime.js": "019e217dc9b2f5eb8e4863b163ba9cab213d216f4e6fe32379770f2341befdb1",
+    "apps/api/src/config.ts": "df20e49a1e94009b3ca830d6aef70acef6fe62ebcaa7cbf076e2c487a6572a57",
+    "apps/api/src/app.ts": "41afc1bad05e4cc0b38f28983aacc136758961810feb4dc7ded813c5fe2bd0b5",
+    "apps/api/src/http/web.ts": "3539a1668411ab0dcc1a269cfb76e88eae0d447db1419c2294925b8049c3ec5b",
+    "apps/api/dist/config.js": "6e9a6a211a6e15ed9b27a31bb991854b1d774d5d4ed86b16068f42634fe4f157",
+    "apps/api/dist/app.js": "1e70826e9c76a410d4ddaed0a0ee811973bd1ccd101ac115b709e5f965ec027a",
+    "apps/api/dist/http/web.js": "9a751ca2c131979df1c78eca3162299f65be7ddd616336e36eacd665a13c9b00",
+    "docs/evidence/2026-09-08-editor/authored-map.v2.json": "4b02885afbf1dfa670d614f85d8b3729f976045c95bd6525a5a49003fc59ff06",
+    "apps/web/dist/index.html": "955abe164953afdd53c00e073910378553ae38ac73b5c229726afd1a1c93e93a",
+    "apps/web/dist/assets/desktop-runtime-019e217dc9b2f5eb.js": "019e217dc9b2f5eb8e4863b163ba9cab213d216f4e6fe32379770f2341befdb1",
+    "apps/web/dist/assets/index-BiCoqjoj.js": "16b04eb75c916e176b6479633061a34091d11fe9a94a3ea95f69a0f33e482857",
+    "apps/web/dist/assets/index-VX3q4Elo.css": "0d565d2983354db2fb568f96b1a3e2454eac805044721dd423dac77ff2028ad7"
+  },
+  "sourceUnchanged": true,
+  "browsers": [
+    {
+      "browser": "chromium",
+      "requests": [
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/assets/index-BiCoqjoj.js"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/assets/index-VX3q4Elo.css"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/api/v1/me"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/wanderfold.svg"
+        },
+        {
+          "method": "POST",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/api/auth/sign-in/identity"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/api/v1/me"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/api/v1/me"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/api/v1/me"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/api/v1/drafts"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/api/v1/me"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/api/v1/drafts"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/api/v1/me"
+        },
+        {
+          "method": "POST",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/api/v1/drafts"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/api/v1/me"
+        },
+        {
+          "method": "PUT",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/api/v1/drafts/862fdc60-eeac-4987-a018-a22f3247b7da"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/projects/862fdc60-eeac-4987-a018-a22f3247b7da"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/assets/index-BiCoqjoj.js"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/assets/index-VX3q4Elo.css"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/api/v1/me"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/api/v1/drafts/862fdc60-eeac-4987-a018-a22f3247b7da"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/wanderfold.svg"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/assets/desktop-runtime-019e217dc9b2f5eb.js"
+        }
+      ],
+      "blockedRequests": [],
+      "pageErrors": [],
+      "runtimeResponses": [
+        {
+          "path": "/assets/desktop-runtime-019e217dc9b2f5eb.js",
+          "status": 200,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "sha256": "019e217dc9b2f5eb8e4863b163ba9cab213d216f4e6fe32379770f2341befdb1",
+          "bytes": 219270
+        }
+      ],
+      "lastPath": "/projects/862fdc60-eeac-4987-a018-a22f3247b7da"
+    },
+    {
+      "browser": "webkit",
+      "requests": [
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/assets/index-BiCoqjoj.js"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/assets/index-VX3q4Elo.css"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/api/v1/me"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/wanderfold.svg"
+        },
+        {
+          "method": "POST",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/api/auth/sign-in/identity"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/api/v1/me"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/api/v1/me"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/api/v1/me"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/api/v1/drafts"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/api/v1/me"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/api/v1/drafts"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/api/v1/me"
+        },
+        {
+          "method": "POST",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/api/v1/drafts"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/api/v1/me"
+        },
+        {
+          "method": "PUT",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/api/v1/drafts/d263f1f0-4536-423c-b087-ce30a3ee3fa0"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/projects/d263f1f0-4536-423c-b087-ce30a3ee3fa0"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/assets/index-BiCoqjoj.js"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/assets/index-VX3q4Elo.css"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/api/v1/me"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/api/v1/drafts/d263f1f0-4536-423c-b087-ce30a3ee3fa0"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/wanderfold.svg"
+        },
+        {
+          "method": "GET",
+          "origin": "http://127.0.0.1:3039",
+          "path": "/assets/desktop-runtime-019e217dc9b2f5eb.js"
+        }
+      ],
+      "blockedRequests": [],
+      "pageErrors": [],
+      "runtimeResponses": [
+        {
+          "path": "/assets/desktop-runtime-019e217dc9b2f5eb.js",
+          "status": 200,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "sha256": "019e217dc9b2f5eb8e4863b163ba9cab213d216f4e6fe32379770f2341befdb1",
+          "bytes": 219270
+        }
+      ],
+      "lastPath": "/projects/d263f1f0-4536-423c-b087-ce30a3ee3fa0"
+    }
+  ],
+  "boundary": "Actual compiled production Web served by Fastify, real dedicated loopback test database, synthetic accounts and captured mail. External requests blocked. No HTTPS deployment, real email, physical phone or Docker acceptance."
+}
