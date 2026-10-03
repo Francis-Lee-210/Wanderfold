@@ -21,7 +21,7 @@ services:
         value: https://wanderfold.app
       - key: WEB_ORIGIN
         value: https://wanderfold.app
-      # Use the internal connection URL with explicit sslmode=require.
+      # Internal URL only: append sslmode=require&uselibpqcompat=true (see GUIDE).
       - key: DATABASE_URL
         sync: false
       - key: BETTER_AUTH_SECRET
