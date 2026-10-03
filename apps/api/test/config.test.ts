@@ -18,6 +18,23 @@ describe('production configuration boundary', () => {
     expect(readConfig(production)).toMatchObject({ production: true, host: '0.0.0.0', port: 10000, trustedProxies: [] })
     expect(readConfig({ ...production, TRUST_PROXY_CIDRS: '10.1.0.0/16, 127.0.0.1' }).trustedProxies).toEqual(['10.1.0.0/16', '127.0.0.1'])
   })
+  it('requires one unambiguous TLS mode so driver query parsing cannot disable it', () => {
+    const database = 'postgresql://user:password@db.example.test/db?'
+    for (const mode of ['require', 'verify-ca', 'verify-full']) {
+      expect(readConfig({ ...production, DATABASE_URL: `${database}sslmode=${mode}` }).production).toBe(true)
+    }
+    for (const query of [
+      'sslmode=require&sslmode=disable',
+      'sslmode=verify-full&sslmode=no-verify',
+      'sslmode=disable&sslmode=require',
+      'sslmode=require&sslmode=require',
+      'sslmode=require&%73slmode=disable',
+    ]) expect(() => readConfig({ ...production, DATABASE_URL: database + query }), query).toThrow('exactly one explicit TLS sslmode')
+  })
+  it('rejects localhost subdomains consistently with the hosted mobile endpoint', () => {
+    const origin = 'https://workshop.localhost'
+    expect(() => readConfig({ ...production, BETTER_AUTH_URL: origin, WEB_ORIGIN: origin })).toThrow('public HTTPS origin')
+  })
   it('fails closed on insecure, mismatched or incomplete production settings', () => {
     for (const changed of [
       { BETTER_AUTH_URL: 'http://workshop.example.test' }, { BETTER_AUTH_URL: 'https://127.0.0.1' }, { BETTER_AUTH_URL: 'https://user:secret@workshop.example.test' },

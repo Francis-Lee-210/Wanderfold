@@ -22,6 +22,12 @@ void main() {
       const path =
           '/community/stages/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/versions/2';
       final address = PublicAddress.parse('$expectedWeb$path');
+      const directAddress = PublicAddress(
+        'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+        2,
+      );
+      expect(directAddress.webLink, '$expectedWeb$path');
+      expect(address.appLink, directAddress.appLink);
       expect(address.webLink, '$expectedWeb$path');
       expect(
         PublicAddress.parse('$expectedApi${address.apiPath}').appLink,
@@ -69,35 +75,61 @@ void main() {
       'https://example.test/path',
       'https://example.test?next=evil',
       'https://example.test#next',
+      'https://example.test:0',
+      'https://example.test:65536',
+      'https://example.test:443',
     ]) {
       expect(() => WorkshopEndpoint.hosted(value), throwsArgumentError);
       expect(() => WorkshopEndpoint.configured(value), throwsArgumentError);
     }
   });
 
-  test(
-    'public links cannot change the configured workshop or carry credentials',
-    () {
-      final endpoint = WorkshopEndpoint.hosted('https://workshop.example.test');
-      const path =
-          '/community/stages/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/versions/2';
+  test('local test origins cannot be combined with a hosted endpoint', () {
+    final local = Uri.parse('http://127.0.0.1:43111');
+    final endpoint = WorkshopEndpoint.hosted('https://workshop.example.test');
+    expect(LocalPlaytestTransport(origin: local).origin, local);
+    expect(LocalPublicTransport(origin: local).origin, local);
+    expect(
+      () => LocalPlaytestTransport(origin: local, endpoint: endpoint),
+      throwsArgumentError,
+    );
+    expect(
+      () => LocalPublicTransport(origin: local, endpoint: endpoint),
+      throwsArgumentError,
+    );
+  });
+
+  test('public links cannot change the configured workshop or carry credentials', () {
+    final endpoint = WorkshopEndpoint.hosted('https://workshop.example.test');
+    const path =
+        '/community/stages/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/versions/2';
+    const address = PublicAddress('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 2);
+    for (final value in [
+      '${endpoint.origin.origin}$path',
+      '${endpoint.origin.origin}${address.apiPath}',
+      address.appLink,
+    ]) {
+      final parsed = PublicAddress.parse(value, endpoint: endpoint);
+      expect(parsed.publicationId, address.publicationId);
+      expect(parsed.number, address.number);
+      expect(parsed.apiPath, address.apiPath);
+    }
+    for (final value in [
+      'https://evil.example.test$path',
+      'http://workshop.example.test$path',
+      'https://workshop.example.test:444$path',
+      'https://user:secret@workshop.example.test$path',
+      '${endpoint.origin.origin}$path?token=secret',
+      '${endpoint.origin.origin}$path#token',
+      '${endpoint.origin.origin}${address.apiPath}?token=secret',
+      '${endpoint.origin.origin}$path/extra',
+      '${endpoint.origin.origin}${path.replaceFirst('/versions/2', '/versions/201')}',
+      'swaybound://play/session?token=${'A' * 43}',
+    ]) {
       expect(
-        PublicAddress.parse(
-          '${endpoint.origin.origin}$path',
-          endpoint: endpoint,
-        ).number,
-        2,
+        () => PublicAddress.parse(value, endpoint: endpoint),
+        throwsException,
       );
-      for (final value in [
-        'https://evil.example.test$path',
-        'http://workshop.example.test$path',
-        '${endpoint.origin.origin}$path?token=secret',
-      ]) {
-        expect(
-          () => PublicAddress.parse(value, endpoint: endpoint),
-          throwsException,
-        );
-      }
-    },
-  );
+    }
+  });
 }

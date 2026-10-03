@@ -54,8 +54,11 @@ export function readConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   if (production) {
     let database: URL; let auth: URL
     try { database = new URL(databaseUrl); auth = new URL(authUrl) } catch { throw new Error('Invalid production URL configuration') }
-    if (!['postgresql:', 'postgres:'].includes(database.protocol) || !database.hostname || !database.pathname.slice(1) || !['require', 'verify-ca', 'verify-full'].includes(database.searchParams.get('sslmode') ?? '')) throw new Error('Production DATABASE_URL requires PostgreSQL with explicit TLS')
-    if (auth.protocol !== 'https:' || auth.origin !== authUrl || auth.username || auth.password || isIP(auth.hostname.replace(/^\[|\]$/g, '')) || auth.hostname === 'localhost' || !auth.hostname.includes('.')) throw new Error('BETTER_AUTH_URL must be a public HTTPS origin')
+    // URLSearchParams.get reads the first value, while the PostgreSQL driver
+    // uses the last. Reject duplicate modes so validation and connection agree.
+    const tlsModes = database.searchParams.getAll('sslmode')
+    if (!['postgresql:', 'postgres:'].includes(database.protocol) || !database.hostname || !database.pathname.slice(1) || tlsModes.length !== 1 || !['require', 'verify-ca', 'verify-full'].includes(tlsModes[0])) throw new Error('Production DATABASE_URL requires PostgreSQL with exactly one explicit TLS sslmode')
+    if (auth.protocol !== 'https:' || auth.origin !== authUrl || auth.username || auth.password || isIP(auth.hostname.replace(/^\[|\]$/g, '')) || auth.hostname === 'localhost' || auth.hostname.endsWith('.localhost') || !auth.hostname.includes('.')) throw new Error('BETTER_AUTH_URL must be a public HTTPS origin')
     if (webOrigin !== authUrl) throw new Error('Production WEB_ORIGIN must equal BETTER_AUTH_URL')
   } else {
     localUrl('DATABASE_URL', databaseUrl, ['postgresql:', 'postgres:'])
