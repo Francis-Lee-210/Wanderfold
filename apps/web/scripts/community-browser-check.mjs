@@ -98,8 +98,9 @@ async function makeApprovedMap(owner, moderator, name, document) {
 
 async function addFixtureReviewer(name) {
   const now = new Date()
+  const id = randomUUID()
   const user = await services.database.user.create({ data: {
-    id: randomUUID(), name, email: `${randomBytes(32).toString('hex')}@identity.swaybound.invalid`, username: null,
+    id, name, email: `${randomBytes(32).toString('hex')}@identity.swaybound.invalid`, username: `fixture-${id.replaceAll('-', '').slice(0, 20)}`,
     emailEnabled: false, emailVerified: false, createdAt: now, updatedAt: now,
   } })
   syntheticUsers.push(user.id)
