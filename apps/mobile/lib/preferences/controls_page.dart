@@ -246,14 +246,16 @@ class _ControlsPageState extends State<ControlsPage> {
                     children: [
                       const Positioned.fill(child: PasturePreview()),
                       Positioned.fill(
-                        child: IgnorePointer(
-                          child: ThumbControls(
-                            input: _previewInput,
-                            preferences: _draft,
-                            tapToHold: false,
-                            mirrored: _draft.mirrorControls,
-                            onChanged: () {},
-                            onToggle: (_) {},
+                        child: ExcludeSemantics(
+                          child: IgnorePointer(
+                            child: ThumbControls(
+                              input: _previewInput,
+                              preferences: _draft,
+                              tapToHold: false,
+                              mirrored: _draft.mirrorControls,
+                              onChanged: () {},
+                              onToggle: (_) {},
+                            ),
                           ),
                         ),
                       ),

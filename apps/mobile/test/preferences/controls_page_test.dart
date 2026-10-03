@@ -44,69 +44,77 @@ void main() {
   testWidgets(
     'local edits, Undo, failed Save, retry and dirty Back preserve the transaction',
     (tester) async {
-      final store = MemoryPreferencesStorage();
-      final controller = PreferencesController(storage: () async => store);
-      addTearDown(controller.dispose);
-      await controller.load();
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: paperTheme(),
-          home: Builder(
-            builder: (context) => FilledButton(
-              onPressed: () => Navigator.push(
-                context,
-                MaterialPageRoute<void>(
-                  builder: (_) => ControlsPage(controller: controller),
+      final semantics = tester.ensureSemantics();
+      try {
+        final store = MemoryPreferencesStorage();
+        final controller = PreferencesController(storage: () async => store);
+        addTearDown(controller.dispose);
+        await controller.load();
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: paperTheme(),
+            home: Builder(
+              builder: (context) => FilledButton(
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (_) => ControlsPage(controller: controller),
+                  ),
                 ),
+                child: const Text('Open controls'),
               ),
-              child: const Text('Open controls'),
             ),
           ),
-        ),
-      );
-      await tester.tap(find.text('Open controls'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Swap control sides'));
-      await tester.pumpAndSettle();
-      expect(store.writes, isEmpty);
-      await tester.tap(find.text('Undo'));
-      await tester.pump();
-      expect(
-        tester
-            .widget<FilterChip>(
-              find.widgetWithText(FilterChip, 'Swap control sides'),
-            )
-            .selected,
-        isFalse,
-      );
-      await tester.tap(find.text('Tap to hold'));
-      await tester.pumpAndSettle();
-      store.failWrite = true;
-      await tester.tap(find.text('Save'));
-      await tester.pumpAndSettle();
-      expect(controller.value.tapToHold, isFalse);
-      expect(
-        find.textContaining('Controls could not be saved.'),
-        findsOneWidget,
-      );
-      store.failWrite = false;
-      await tester.tap(find.text('Save'));
-      await tester.pumpAndSettle();
-      expect(store.value.tapToHold, isTrue);
-      await tester.tap(find.text('Swap control sides'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Back'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Keep editing'));
-      await tester.pumpAndSettle();
-      expect(find.byType(ControlsPage), findsOneWidget);
-      await tester.tap(find.text('Back'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Discard and leave'));
-      await tester.pumpAndSettle();
-      expect(find.byType(ControlsPage), findsNothing);
-      expect(store.value.mirrorControls, isFalse);
-      expect(tester.takeException(), isNull);
+        );
+        await tester.tap(find.text('Open controls'));
+        await tester.pumpAndSettle();
+        expect(find.bySemanticsLabel('Movement joystick'), findsNothing);
+        expect(find.bySemanticsLabel('JUMP'), findsNothing);
+        expect(find.bySemanticsLabel('Action position'), findsOneWidget);
+        await tester.tap(find.text('Swap control sides'));
+        await tester.pumpAndSettle();
+        expect(store.writes, isEmpty);
+        await tester.tap(find.text('Undo'));
+        await tester.pump();
+        expect(
+          tester
+              .widget<FilterChip>(
+                find.widgetWithText(FilterChip, 'Swap control sides'),
+              )
+              .selected,
+          isFalse,
+        );
+        await tester.tap(find.text('Tap to hold'));
+        await tester.pumpAndSettle();
+        store.failWrite = true;
+        await tester.tap(find.text('Save'));
+        await tester.pumpAndSettle();
+        expect(controller.value.tapToHold, isFalse);
+        expect(
+          find.textContaining('Controls could not be saved.'),
+          findsOneWidget,
+        );
+        store.failWrite = false;
+        await tester.tap(find.text('Save'));
+        await tester.pumpAndSettle();
+        expect(store.value.tapToHold, isTrue);
+        await tester.tap(find.text('Swap control sides'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Back'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Keep editing'));
+        await tester.pumpAndSettle();
+        expect(find.byType(ControlsPage), findsOneWidget);
+        await tester.tap(find.text('Back'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Discard and leave'));
+        await tester.pumpAndSettle();
+        expect(find.byType(ControlsPage), findsNothing);
+        expect(store.value.mirrorControls, isFalse);
+        expect(tester.takeException(), isNull);
+      } finally {
+        semantics.dispose();
+      }
     },
   );
   for (final scale in [1.0, 2.0]) {
