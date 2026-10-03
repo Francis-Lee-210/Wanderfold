@@ -38,6 +38,7 @@ This record describes the combined authoring and runtime branch started from mai
 | Clean tracked snapshot at `2759f16` | `npm ci --offline`, `flutter pub get --offline --enforce-lockfile`, and all workspace builds passed with freshly generated package state. No source worktree dependencies or ignored source files were copied. | [Install](checks/clean-install.txt), [Pub](checks/clean-pub-get.txt), [Build](checks/clean-build.txt) |
 | Material, Help, checklist | Both browser engines; shared material counts 15/14/11, legacy Pixel import, and 213 geometry / 46 help interactions per engine passed. Checklist evidence is layout-only. | [Browser index](browser/README.md) |
 | Router and project navigation | Both engines passed client/history/direct-entry, session races, wrong-account/retry and recovery guards. | [Routing](routing/), [Project-navigation output](checks/project-navigation.txt) |
+| Real account browser journey after CI selector repair | Chromium and WebKit passed captured-mail registration/verification/recovery, pre-verification denial, revocation of a separate old session, consumed reset token and retained confirmation. | [Auth results](auth-flow/results.json), [Screenshots](auth-flow/), [Run output](auth-flow/browser-check.txt) |
 | Wind gameplay | Eight real compiled-Dart browser journeys; 16 screenshots, pause visibility and released input checked. | [Wind](wind/README.md) |
 | Theme authoring and geometry | Theme 20/20 and geometry 10/10 passed in Chromium/WebKit. Original v1 imports were restored exactly by Undo before theme conversion; all 23 variable-size components were checked. | [Theme](theme/browser-results.json), [Geometry](geometry/browser-results.json) |
 | Existing draft/playtest, publication and public-play HTTP scripts | Passed over actual isolated loopback HTTP with disposable accounts and synthetic completion reports. | [HTTP summaries](http/) |
@@ -45,7 +46,22 @@ This record describes the combined authoring and runtime branch started from mai
 
 Terminal progress whitespace was removed from three saved check logs for Git hygiene; their original stdout remains in the temporary execution logs. The pinned local Node/npm and Flutter SDKs were supplied through `SWAYBOUND_NODE_BIN` and `SWAYBOUND_FLUTTER_SDK`; `XDG_CONFIG_HOME` pointed at an isolated temporary configuration directory. Database URLs were loaded privately from the existing checkout and passed only to isolated test processes, never committed or printed. The API fixtures require Host/Auth port 3000; an initial run inherited the primary checkout's port and was corrected without changing application security. The first Web pass also found outdated Brand selectors and an absent Router wrapper; the final full pass includes those fixes. The historical boundary HTTP fixture explicitly retains v1 moving-control definitions and its two original hashes.
 
-The clean snapshot reports npm's existing unapproved optional `fsevents` install-script notice; no approval or dependency update was made. The existing root policy still permits only the reviewed esbuild script. Focused pre-wind reports are in [pre-wind](pre-wind/README.md).
+The clean snapshot reports npm's existing unapproved optional `fsevents` install-script notice; no approval or dependency update was made. The existing root policy permits `esbuild@0.28.2`, `prisma@7.10.0` and `@prisma/engines@7.10.0`; integration did not add approvals. Focused pre-wind reports are in [pre-wind](pre-wind/README.md).
+
+The separate auth-flow CI initially failed on stale account headings after the
+Wanderfold UI integration. Its corrected harness follows `Sign in` and
+`Set a new password`, explicitly chooses email registration and requires
+password confirmation. The real core TS API and captured-mail viewer ran on
+isolated ports 3049/5219/8039, leaving existing services running. The viewer's
+optional `LOCAL_MAIL_VIEWER_PORT` uses the same port in its Host/Origin guard
+and listener; the default remains 8025. Six invalid viewer ports were rejected
+before listening. Only four named authentication fixture-counter keys in the
+dedicated test database are cleared between engine journeys; production rate
+limits remain enabled. The temporary checkout used core-generated Prisma and
+core-source contracts with linked matching installed dependency versions;
+unused deployment packages were also installed. Hosted CI must recheck the
+exact core lockfile. This local account proof establishes captured-mail flow,
+with no real-recipient or physical-phone acceptance claim.
 
 Exact browser commands use the three scripts `router-browser-check.mjs`, `project-navigation-browser-check.mjs`, and `theme-authoring-browser-check.mjs` directly after the final build, with `EVIDENCE_DIR`, `PROJECT_NAVIGATION_EVIDENCE_DIRECTORY` and `THEME_AUTHORING_EVIDENCE_DIRECTORY` set to their corresponding subdirectories here. This avoids rebuilding contract/runtime files while live browser suites are running. Material/Help and Wind exact commands are recorded in their linked indexes.
 
