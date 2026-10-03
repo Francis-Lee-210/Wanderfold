@@ -189,6 +189,15 @@ See the [README event table](../README.md#continuous-integration) for day-to-day
 - All PR jobs have a 10-minute timeout, including configuration PRs that select
   full validation. Main/manual jobs have 15 minutes. These are per-run limits,
   not a repository or class monthly spending cap.
+- Both lightweight and full JavaScript checks use `VITEST_MAX_WORKERS=2` from
+  the job environment. This bounds competing jsdom workers on the persistent
+  Mac without changing test timeouts, assertions, isolation or suite coverage.
+  Use the same environment variable when reproducing CI locally.
+- Keep enough free space on a self-hosted runner for Flutter to copy bundled
+  resources into `apps/mobile/build/unit_test_assets`. CI #160 first stopped
+  before Mobile tests with `ENOSPC`; restoring disk space is a runner operation,
+  independent of its later Web test timeouts. Rerun the intended commit after
+  restoring space; a worker limit cannot repair a full filesystem.
 - Preserve `contents: read`, dependency caches, pinned SDKs, `npm ci`, and
   `flutter pub get --enforce-lockfile`. The Pub cache key includes the Flutter
   version and `pubspec.lock` hash. Analyze/test use `--no-pub` after installation.
