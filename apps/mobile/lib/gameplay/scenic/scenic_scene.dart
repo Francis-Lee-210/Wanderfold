@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import '../easter_eggs/cameo.dart';
 import '../easter_eggs/cameo_painter.dart';
 
 import 'dart:ui' as ui;
@@ -301,12 +302,43 @@ class ScenicScene extends CustomPainter {
           actor.character,
           x: actor.x,
           feet: base,
-          action: actor.greeting ? CameoAction.greet : CameoAction.walk,
+          action: actor.greeting
+              ? CameoAction.greet
+              : r.cameos.waiting(actor)
+              ? CameoAction.idle
+              : CameoAction.walk,
           seconds: actor.greetingSeconds,
           distance: actor.distance,
-          faceLeft: true,
+          faceLeft: actor.greeting ? actor.x >= r.pageX : true,
           reducedMotion: reducedMotion,
         );
+      }
+      if (r.cameos.greeting case final host?) {
+        final at = Offset(host.x, base - host.character.height - 25);
+        final bubble = RRect.fromRectAndRadius(
+          Rect.fromCenter(center: at, width: 43, height: 26),
+          const Radius.circular(10),
+        );
+        c.drawRRect(bubble, Paint()..color = const Color(0xfff4e8cc));
+        c.drawPath(
+          Path()
+            ..moveTo(at.dx - 5, at.dy + 11)
+            ..lineTo(at.dx - 9, at.dy + 19)
+            ..lineTo(at.dx + 4, at.dy + 12),
+          Paint()..color = const Color(0xfff4e8cc),
+        );
+        final greeting = TextPainter(
+          text: const TextSpan(
+            text: 'Hi!',
+            style: TextStyle(
+              color: Color(0xff324b43),
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          textDirection: TextDirection.ltr,
+        )..layout();
+        greeting.paint(c, at - Offset(greeting.width / 2, greeting.height / 2));
       }
     }
     if (zone == 'geothermal') {

@@ -61,6 +61,7 @@ class ScenicRun {
   bool get cinematic =>
       sequence != ScenicSequence.none && sequence != ScenicSequence.boardReady;
   bool get movementOwned =>
+      (section.zone == 'orchard' && cameos.greeting != null) ||
       sequence != ScenicSequence.none ||
       ride == ScenicRide.boarding ||
       ride == ScenicRide.landing;
@@ -159,7 +160,10 @@ class ScenicRun {
           0,
           section.moments.length - 1,
         )];
-  String get interactionHint => sequence == ScenicSequence.boardReady
+  String get interactionHint =>
+      section.zone == 'orchard' && cameos.greeting != null
+      ? 'A moment to say hello · ${cameos.greeting!.character.index + 1}/4'
+      : sequence == ScenicSequence.boardReady
       ? 'Interact to put down the board'
       : canLand
       ? 'Interact to leave the sandboard'
@@ -356,7 +360,19 @@ class ScenicRun {
   }) {
     if (paused || completed || departure) return;
     ticks++;
-    if (section.zone == 'orchard') cameos.step(pageX);
+    if (section.zone == 'orchard') {
+      final host = cameos.greeting;
+      if (cameos.step(pageX)) {
+        // Own movement, not pause: the greeting and departing friends keep time.
+        // Reset velocity as well as ignoring intent, so a held arrow cannot slide
+        // the traveller through the encounter or keep the walking pose active.
+        world.placeAtSafeSupport(x: x, feet: 480);
+        drive = 0;
+        final target = cameos.greeting ?? host;
+        if (target != null) facing = target.x < pageX ? -1 : 1;
+        return;
+      }
+    }
     // Jump is rejected here as well as in the page, for every input adapter.
     usage.movement(
       movementMode,

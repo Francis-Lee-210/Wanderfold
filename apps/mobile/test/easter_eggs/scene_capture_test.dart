@@ -79,7 +79,7 @@ void main() {
     if (motionDirectory != null) {
       await Directory(motionDirectory).create(recursive: true);
     }
-    for (var i = 0; i < 1200 && !scenic.run.departure; i++) {
+    for (var i = 0; i < 2400 && !scenic.run.departure; i++) {
       scenic.run.step(const PlayerInputFrame(horizontal: 1));
       if (motionDirectory != null && i % 6 == 0) {
         final recorder = ui.PictureRecorder();

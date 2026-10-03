@@ -20,26 +20,40 @@ class CameoWalker {
 class CameoProcession {
   static const startX = [230.0, 388.0, 546.0, 704.0];
   static const minimumGap = 82.0;
-  static const speed = 160.0;
+  static const speed = 120.0;
   static const exitX = -86.0;
-  static const greetingDuration = 108;
+  static const greetingDuration = 240;
   final walkers = [
     for (final cameo in Cameo.values) CameoWalker(cameo, startX[cameo.index]),
   ];
   bool get allExited => walkers.every((actor) => actor.exited);
+  CameoWalker? get greeting =>
+      walkers.where((actor) => actor.greeting).firstOrNull;
+  bool waiting(CameoWalker actor) => greeting != null && !actor.greeted;
 
-  void step(double travellerX) {
+  /// Returns movement ownership for this tick, including the last greeting tick.
+  bool step(double travellerX) {
+    var host = greeting;
+    if (host == null) {
+      final next = walkers
+          .where((actor) => !actor.greeted && !actor.exited)
+          .firstOrNull;
+      if (next != null && (next.x - travellerX).abs() <= 62) {
+        next.greeted = true;
+        next.greetingTicks = greetingDuration;
+        host = next;
+      }
+    }
     for (var i = 0; i < walkers.length; i++) {
       final actor = walkers[i];
       if (actor.exited) continue;
-      if (!actor.greeted && (actor.x - travellerX).abs() <= 52) {
-        actor.greeted = true;
-        actor.greetingTicks = greetingDuration;
-      }
-      if (actor.greeting) {
+      if (actor == host) {
         actor.greetingTicks--;
         continue;
       }
+      // Already greeted friends continue out; the remaining queue waits its turn.
+      // Older saves may contain two concurrent greetings: finish them in order.
+      if (host != null && (!actor.greeted || actor.greeting)) continue;
       var next = math.max(exitX, actor.x - speed / 120);
       if (i > 0 && !walkers[i - 1].exited) {
         next = math.max(next, walkers[i - 1].x + minimumGap);
@@ -47,6 +61,7 @@ class CameoProcession {
       actor.distance = startX[i] - next;
       actor.x = next;
     }
+    return host != null;
   }
 
   List<Map<String, Object>> snapshot() => [

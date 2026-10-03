@@ -326,12 +326,30 @@ void main() {
       ..inspect(10)
       ..setPaused(false);
     expect(r.cameos.walkers.map((a) => a.x), [230, 388, 546, 704]);
-    final greeted = <int>{};
+    final greeted = <int>[];
+    int? lastGreeting;
+    var heldTicks = 0;
     for (var tick = 0; tick < 2400 && !r.departure; tick++) {
+      final previousX = r.x, previousDistance = r.walkDistance;
+      final wasGreeting = r.cameos.greeting != null;
       r.step(const PlayerInputFrame(horizontal: 1));
+      final active = r.cameos.walkers.where((a) => a.greeting).toList();
+      expect(active.length, lessThanOrEqualTo(1));
+      if (active.isNotEmpty) {
+        final index = active.single.character.index;
+        if (index != lastGreeting) greeted.add(index);
+        lastGreeting = index;
+        expect(r.movementOwned, isTrue);
+        expect(r.interactionHint, contains('${index + 1}/4'));
+      }
+      if (wasGreeting || active.isNotEmpty) {
+        heldTicks++;
+        expect(r.x, previousX, reason: 'Held input cannot bypass the greeting');
+        expect(r.walkDistance, previousDistance);
+        expect(r.world.player.velocityX, 0);
+      }
       for (var i = 0; i < 4; i++) {
         final actor = r.cameos.walkers[i];
-        if (actor.greeting) greeted.add(i);
         if (i > 0 && !r.cameos.walkers[i - 1].exited) {
           expect(
             actor.x - r.cameos.walkers[i - 1].x,
@@ -339,10 +357,10 @@ void main() {
           );
         }
       }
-      if (tick == 179) expect(r.x, greaterThan(360));
       if (!r.cameos.allExited) expect(r.departure, false);
     }
-    expect(greeted, {0, 1, 2, 3});
+    expect(greeted, [0, 1, 2, 3]);
+    expect(heldTicks, 4 * 240);
     expect(r.cameos.allExited, true);
     expect(r.departure, true);
     expect(r.x, greaterThan(r.width - 160));
@@ -369,7 +387,7 @@ void main() {
       expect(restored.cameos.snapshot(), before);
       expect(restored.paused, true);
       restored.setPaused(false);
-      for (var i = 0; i < 1400; i++) {
+      for (var i = 0; i < 2400; i++) {
         restored.step(PlayerInputFrame.idle);
       }
       expect(restored.cameos.allExited, true);
