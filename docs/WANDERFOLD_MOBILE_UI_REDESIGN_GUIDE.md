@@ -1,0 +1,658 @@
+# Wanderfold Mobile UI Redesign Guide
+
+This guide turns the owner's Mobile redesign plan into an implementation and
+acceptance specification. The intended result is a painted, single-screen Home,
+the **Wanderfold** name and launcher icon, comfortable translucent touch controls,
+a dedicated control editor, and consistent menus across the application.
+
+**Status:** Home concept exploration started, 3 October 2026. The initial scene
+candidate is recorded in Section 13. Application code, platform metadata,
+dependencies and saved data remain unchanged. Runtime implementation and device
+acceptance remain future work.
+
+- Tracking issue: [#117](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/issues/117).
+- Primary owner: `RIOne1`.
+- Proposed priority: Medium. Initial planning state: Backlog; this does not claim
+  that a Project board field has been changed.
+- Inspected baseline: `0910d013986c38a8c148d33bd8bea3f93ca92785`, matching the
+  fetched `origin/main` when the guide was prepared.
+- Issue and implementation branch: `feat/117-wanderfold-mobile-ui`. The guide
+  and subsequent application changes use this same branch.
+
+The owner's requested features are requirements. Items explicitly called
+**proposed** are implementation or design choices to review during development;
+their values are not measured comfort or performance results.
+
+## 1 Scope and existing behavior
+
+The four work areas are Home presentation/navigation, Mobile branding, gameplay
+controls and their Settings editor, and menu consistency. Preserve the existing
+campaign, workshop/public workflows and recovery semantics while changing how
+players reach and operate them.
+
+The current Home in `apps/mobile/lib/main.dart` uses a scrollable column, a
+geometric emblem and several direct entries. `ThumbControls` renders labelled
+Left/Right/Jump buttons; the Alpine page adds separate Climb Up/Down controls.
+Scenic 5-3 already substitutes Interact for Jump. These are inspected source
+facts, not a new runtime usability assessment.
+
+Current Settings apply and save changes immediately. They expose shared control
+size, edge spacing, vertical lift, mirroring and Tap to hold controls, alongside
+motion/audio/haptic settings. The requested control editor introduces a different
+transaction: preview first, then explicitly Save. This change must be implemented
+deliberately rather than placing Save above controls that still write on every edit.
+
+| Existing owner or source | Use in this work |
+| --- | --- |
+| `apps/mobile/lib/main.dart` | Home, landscape application shell, route observer and incoming-link coordination. |
+| `apps/mobile/lib/presentation/paper_theme.dart` and `paper_palette.dart` | Shared typography, colors and theme foundations. |
+| `apps/mobile/lib/gameplay/level_menu.dart` | Existing paper frame, button roles, scrolling and menu replacement behavior. |
+| `apps/mobile/lib/gameplay/thumb_controls.dart` | Shared control presentation; replace the old visible button layout coherently. |
+| `apps/mobile/lib/gameplay/input/touch_input_adapter.dart` and `player_input_aggregator.dart` | Pointer ownership and the existing movement input boundary. |
+| `apps/mobile/lib/gameplay/level_screen.dart` | Ordinary maps, custom-map climbing, HUD and lifecycle release. |
+| `apps/mobile/lib/gameplay/glowworm/glowworm_page.dart` | Official 5-1 integration. |
+| `apps/mobile/lib/gameplay/alpine/alpine_page.dart` | Official 5-2 horizontal/climb intent and separate climb buttons. |
+| `apps/mobile/lib/gameplay/scenic/scenic_page.dart` | Official 5-3 Interact, scene/transport ownership and transitions. |
+| `apps/mobile/lib/gameplay/round_door/round_door_page.dart` | Official 5-4 controls and existing lifecycle rules. |
+| `apps/mobile/lib/preferences/` | Versioned preferences, serialized persistence, recovery and Settings UI. |
+| `apps/mobile/lib/gameplay/glowworm/gouache_assets.dart` and `gouache_scene.dart` | Existing painted art and first-region composition to reuse for the preview. |
+| `packages/swaybound_sensors/` | Existing foreground native motion bridge. |
+| `scripts/generate-brand.mjs` and `art/brand/` | Existing reproducible branding sources and exports. |
+
+Recheck these entry points against latest main before implementation. No project
+Flutter/Dart skill was installed during the initial planning pass. Skills are
+now available; the first Home concept/layout pass uses imagegen and the project
+`flutter-build-responsive-layout` skill. Its general orientation advice does not
+override this repository's landscape requirement. Read matching installed skills
+before subsequent Flutter/Dart work; do not install skills as part of this issue.
+
+### Authority and coordination
+
+`CONTRIBUTING.md` and the repository's domain/issue-tracker guidance apply. The
+historical First Release MVP and Implementation Guide describe an earlier
+placeholder-art milestone and explicitly exclude final branding/parallax. The
+owner's current request commissions this later redesign, consistent with the
+already delivered Chapter 5 artwork; do not present it as an original MVP
+requirement or silently rewrite those historical documents. No current course
+brief or rubric was checked for this planning task.
+
+Retain the accepted ADR boundaries: deterministic kinematic movement (ADR 0001),
+official 5-1 composition/identity (ADRs 0002–0003), authored-wall climbing in
+5-2 (ADR 0004), and the shared runtime/campaign rules for the round-door stage
+(ADR 0005). New touch presentation does not authorize new physics, public
+capabilities or changes to level documents.
+
+Coordinate with #90 (campus comic), #91 (scenic 5-3), #104 (campaign stories)
+and #114 (Mobile cleanup). In particular, #114 protects tutorial-cue position,
+appearance, trigger conditions and feedback. Preserve those cues here. If a cue
+explicitly teaches a retired arrow button and needs new wording, record the
+specific conflict and resolve that limited instruction change before altering
+the protected visual; avoid a general tutorial redraw. Respect any experiment
+retirement accepted in the current cleanup baseline without recreating entries.
+
+## 2 Home artwork and motion
+
+Home should introduce the current painted world, with a watercolor background
+and the recognizable 5-1 traveller. Preserve the traveller's existing proportions,
+costume and identity; an approved Home pose may be derived from that identity.
+Keep the menu readable over both bright and dark parts of the composition.
+
+Reserve quiet painted space for the **Wanderfold** title and the complete primary
+menu. Concept paintings contain no baked-in title or menu text; render those as
+separate UI so they remain readable, accessible and adaptable to the SafeArea.
+
+Prepare separable background, middle-ground/traveller and foreground layers
+where needed. Reuse approved assets where their composition works; new Home
+masters are future production work. Keep prompts, sources, selection decisions,
+crop/alpha bounds and export provenance traceable. Do not stretch an existing
+scene to match a phone or include rasterized menu text in artwork.
+
+The requested lens effect is interpreted as **subtle depth parallax** driven by
+phone motion left/right/up/down. This interpretation is proposed; true optical
+refraction or a special shader is not yet selected or required. Visual review
+should confirm the result before adding more complex rendering.
+
+Use a neutral landscape grip, filtered motion and bounded layer offsets.
+Background, traveller and foreground may respond at different depths. The
+navigation plane stays fixed: buttons do not drift, distort or change their hit
+targets as the phone moves. Leave sufficient overscan to avoid exposed borders,
+blank corners or clipped traveller art. Strong shaking must not amplify offsets
+without a bound.
+
+Home motion has a clear visibility owner. Start only while Home is the current
+foreground route, after any access requirement has been satisfied; stop and
+release before opening another route, backgrounding or disposal. Its decorative
+session cannot share ownership with gameplay capture. Use only the required
+motion channel, without microphone, camera or location acquisition. If platform
+copy needs to explain this new motion use, update it accurately during
+implementation.
+
+Missing hardware, denied access, stale/invalid readings and reduced motion all
+produce a complete static composition. Respect both the saved reduced-motion
+preference and the operating system setting. Access denial cannot block entering
+the campaign. Confirm coordinate alignment on both landscape orientations and
+both platforms; simulator motion is not physical-device evidence.
+
+## 3 A Home menu that fits on one screen
+
+The owner requires watercolor styling for the primary menu buttons, with a clear,
+distinctive botanical outline such as curling vines and leaves. Keep the middle
+quiet for native text, retain comfortable hit targets, and provide visible pressed,
+focused and disabled states. The border is decoration, never an irregular hit area.
+
+All primary Home choices must fit in the landscape SafeArea. Home has no paging,
+swipe carousel or vertical scroll required to reach an action. Reducing the number
+of primary entries is the main layout solution; tiny text or touch targets are
+not an acceptable substitute.
+
+The following hierarchy is a proposal, with Home as level one. Exact labels can
+be refined without hiding a retained capability.
+
+```text
+Home
+  Play official levels
+    Journey and stage details
+    Existing unlocked story replay
+  Workshop
+    Published stages
+      Stage details and public results
+    Enter workshop playtest
+      Scan QR, enter PIN or open an accepted link
+      Snapshot details and existing result/retry flows
+    Built-in workshop sample
+  Settings
+    Controls
+    Audio and feedback
+    Motion and other retained preferences
+  More
+    Retained help and information
+    Development tools in debug builds only
+```
+
+Settings → Controls is a second-level page within Settings. With Home counted
+as level one, that route is the third screen in the navigation tree. It must
+occupy the whole screen rather than remain embedded in a Settings scroll view.
+
+Keep the offline journey primary. Workshop remains a clearly discoverable path
+to QR/PIN testing, satisfying the existing requirement that Home provides access
+to level testing even when its detailed options move into a submenu. The current
+Begin fixture, Sensor Studio and Movement Test Room can be grouped under debug
+tools; their availability must not leak into release builds.
+
+Reserve a consistent navigation region in the painted composition. Remove or
+shorten nonessential descriptions before sacrificing primary actions. At small
+landscape heights and large text sizes, adapt grouping/spacing and the artwork's
+share of the screen. Route notices and link errors should occupy a bounded
+notice or a clear secondary surface, with their existing dismiss/retry behavior;
+they cannot grow Home beyond the screen.
+
+Incoming links must retain validation and safe deferral while a level is active.
+Moving an entry into Workshop must not break the root-route observer, launch
+arbitrary content or bypass snapshot/version/hash validation. Back returns to the
+correct parent, and closing Settings opened from Pause leaves gameplay paused.
+
+## 4 Wanderfold name and launcher icon
+
+Use **Wanderfold** as the visible Mobile name. Audit Home, the application title,
+installed launcher labels and Mobile-facing product copy for obsolete branding.
+The main title or wordmark displayed on the Home screen must read **Wanderfold**,
+replacing **Swaybound**; changing only the launcher label is insufficient.
+The Home title has a clear painted outline. Replace its letter **o** with a
+luminous orb inspired by the 5-1 guiding light, with a contrasting rim and bright
+core that remain visible against the light background. This applies specifically
+to the Home wordmark, not the launcher label or technical spelling. Preserve the
+complete semantic label **Wanderfold** for assistive technology.
+Internal Dart types, historical documents and technical identifiers do not need
+a blanket rename to achieve the display-name change.
+
+Verified platform entry points are the iOS `CFBundleDisplayName` in
+`apps/mobile/ios/Runner/Info.plist`, the Android application label in
+`apps/mobile/android/app/src/main/AndroidManifest.xml`, the iOS AppIcon catalog
+and Android launcher resources. Review any other user-visible metadata while
+keeping installation identity stable.
+
+The current iOS application bundle identifier is
+`nz.ac.auckland.cs734.swaybound`; the Android application ID is
+`nz.ac.auckland.cs734.journalocracy_mobile`. Preserve both. Also preserve the
+accepted `swaybound` link scheme, supported URLs, storage directories and
+campaign/story identities. A renamed app must update over the existing install,
+not become a separate application with empty progress. Changing these technical
+identities would require separate scope and migration decisions.
+
+Develop the new icon in the approved painted direction. A 5-1 traveller/fold/light
+motif is a proposed concept, not a selected design. Compare small silhouettes,
+light/dark launcher contexts and common platform masks before approval. Export
+the required current platform sizes from an editable master; retain source and
+provenance. Determine adaptive/round variants from the actual Android resource
+configuration and verify their crops rather than assuming a square preview proves
+launcher quality.
+
+`scripts/generate-brand.mjs` currently writes Mobile icons, shared brand files
+and Web icons together. Its existing `--check` participates in `npm run
+check:art`. Design a Mobile-specific export path or explicit export targets so
+the new icon is reproducible, a later check does not restore Swaybound icons, and
+Web assets do not change incidentally. Do not hand-replace generated PNGs while
+leaving the source generator inconsistent. No icon artwork is generated by this
+planning document.
+
+## 5 Joystick behavior
+
+### Default regions and pointer ownership
+
+Split the usable gameplay SafeArea into a movement half and an action half. In
+the default layout, movement is on the left and the action button on the right.
+HUD/menu elements and system gesture insets are excluded from movement capture.
+
+An eligible movement touch creates a floating translucent joystick near that
+finger. Clamp its visible base and usable travel to the movement half. The knob
+tracks displacement from the base, within a defined radius. A touch at an edge
+must remain neutral initially: calculate intent relative to the accepted touch
+origin, or require deliberate movement before activating a clamped stick.
+
+**Proposed follow policy:** the base begins near touch-down and stays stable
+within the stick radius; when the finger moves beyond that radius, the base may
+follow within the movement half while retaining the current direction. The knob
+follows the finger throughout. Moving the base to every sample would erase
+displacement and is not the intended behavior. Select the exact follow threshold
+during device review. Release returns to neutral and hides or softly dismisses
+the floating stick; reduced motion avoids unnecessary dismissal animation.
+
+One pointer owns movement and one owns the action. Assign roles on touch-down
+and retain them until release/cancel. A movement finger crossing the midpoint
+does not become Jump, Interact or a new button press. Clamp travel or produce
+neutral outside the accepted region according to the selected policy. Extra
+fingers cannot steal an active owner. Touching an empty part of the action half
+does not press the fixed action button.
+
+Ordinary held mode releases on finger-up. A fresh movement/action touch is needed
+after pause, focus loss, backgrounding, death/retry, region handoff, Settings or
+layout changes. Clear pending action edges as well as held state; a previous
+touch cannot resume the character after a panel closes.
+
+### Horizontal semicircles outside official 5-2
+
+After the neutral dead zone, displacement in the left semicircle means horizontal
+left; displacement in the right semicircle means horizontal right. Do not restrict
+ordinary movement to narrow left/right wedges: diagonal motion still selects
+its horizontal semicircle. Exactly vertical displacement with no horizontal
+component remains neutral under the proposed boundary rule.
+
+Feed the existing horizontal intent and movement tuning. Joystick distance does
+not introduce analog walking speed, acceleration changes or new physics unless
+separately requested. Up/down do not emit climb intent in 5-1, 5-3 or 5-4.
+
+### Four equal sectors in official 5-2
+
+Alpine Ascent uses four 90-degree sectors centred on the cardinal directions.
+Screen-space positive `dy` points down. Let `(dx, dy)` be displacement after the
+dead zone; the proposed deterministic rule is:
+
+| Condition | Sector | Intent |
+| --- | --- | --- |
+| `abs(dx) >= abs(dy)` and `dx < 0` | Left | Horizontal left; climb neutral. |
+| `abs(dx) >= abs(dy)` and `dx > 0` | Right | Horizontal right; climb neutral. |
+| `abs(dy) > abs(dx)` and `dy < 0` | Up | Climb up; horizontal neutral. |
+| `abs(dy) > abs(dx)` and `dy > 0` | Down | Climb down; horizontal neutral. |
+| Inside the neutral dead zone | Centre | Both intents neutral. |
+
+The equality rule gives exact diagonal boundaries to horizontal sectors. A small
+documented hysteresis may retain the previous sector near a boundary to avoid
+chatter; test every entry/exit direction. Dead-zone radius and hysteresis width
+are tuning choices, not fixed user requirements. Record selected values after
+real-phone testing. Select only one sector at a time.
+
+The current Alpine climb intent uses negative for up and positive for down.
+Translate the new sectors into that existing boundary. Authored-wall contact,
+verified mantling support, piton protection and fall behavior still determine
+whether climbing occurs. An upward gesture away from a wall cannot cause flight.
+Remove the separate visible CLIMB UP/DOWN buttons once this path is verified.
+
+Keyboard W/S or Up/Down climbing remains available. Ordinary custom maps can
+also contain supported climb walls: retain their current climb affordance or
+provide an explicit context-sensitive replacement. The official 5-2 exception
+must not remove climbing from those maps or silently enable it in other official
+stages.
+
+### Tap to hold and accessibility
+
+The new held joystick is the default, while the existing Tap to hold preference
+and its accessibility purpose must survive migration. **Proposed toggle mode:**
+a deliberate directional gesture latches its selected direction; choosing the
+same direction again releases it, another direction replaces it, and all lifecycle
+barriers clear it. Provide semantic directional actions independent of precision
+dragging, including Alpine up/down. Existing jump toggle behavior remains
+available in that mode; scenic Interact is always momentary.
+
+Validate that proposal against current accessibility tests and physical use before
+delivery. Visual removal of button text does not remove semantic names, states or
+enabled actions. Maintain a visible selected/held state and a clearly discoverable
+release action when toggle mode is enabled.
+
+## 6 The fixed circular action button
+
+Render a translucent circular button with no visible word label. Ordinary Jump
+has a small central dot. In 5-3 replace that dot with a distinct interaction glyph;
+a simple hand/contact symbol is proposed for selection. Do not reuse an upward
+arrow that suggests a jump in the scenic stage.
+
+The button is fixed during gameplay. Press, hold and release preserve short/long
+jump behavior, jump buffering and existing eligibility. Movement and Jump can
+operate simultaneously with two fingers. The joystick never generates a Jump
+edge merely by crossing a region boundary.
+
+In 5-3 the action calls the existing contextual Interact flow, without jump or
+continuous auto-repeat from a long press. Scene/transport/cinematic owners still
+control eligibility. Clear input when a committed cinematic/transition requires
+it, while avoiding unintended cancellation of ordinary movement simply because
+the second finger touched the action. Preserve the safe no-jump/no-trap route,
+rowing behavior and its existing hardware fallback.
+
+Use meaningful semantic names such as Jump and Interact even though the visual
+label is absent. Opacity changes affect paint, not hit testing. Keep enough
+contrast in both the dot/icon and circular boundary to find the control over the
+snow, cave and night scenes.
+
+## 7 Full-screen Controls editor
+
+Open Settings → Controls as a dedicated landscape page. It contains a static
+5-1 scene preview, adjustment tools and a persistent Save/Undo/Back action area.
+These three actions use the existing Chapter 5 pause/return appearance, with
+Save as the primary action and navigation/reversal as secondary actions.
+
+### Static scene and adjustment tools
+
+Reuse the first 5-1 **pasture** scene's approved background and foreground. A
+stationary traveller may establish control scale. Draw only the required scenery;
+omit mechanisms, hazards, activation marks and movement. This is a presentation
+preview with no game tick, collision, capture, audio acquisition, checkpoints,
+unlock or result writes. Do not edit the live 5-1 map to remove its content.
+
+Show the same control renderer used in gameplay at the selected sizes/opacities.
+Place movement-side size/opacity controls near the joystick and action-side
+size/opacity controls near the circular button, with readable paper backing where
+needed. Sliders include clear values and can be operated without hitting the
+preview control. On short screens, a compact inspector may scroll while the
+preview and Save/Undo/Back remain accessible; this is a secondary page, so it
+does not violate Home's no-scroll requirement.
+
+| Control setting | Required behavior |
+| --- | --- |
+| Joystick size | Independent bounded adjustment, accurately represented in preview and gameplay. |
+| Joystick opacity | Independent bounded adjustment with a visible usable minimum. |
+| Action size | Independent adjustment; update position limits for the complete hit target. |
+| Action opacity | Independent adjustment without disabling the hit target. |
+| Action position | Drag only in the editor; constrain the full control to its assigned half and SafeArea. |
+| Swap control sides | Swap regions and corresponding inspectors; retain world directions. |
+| Tap to hold controls | Retain the preference and explain the selected toggle behavior. |
+
+Because the joystick floats during play, its preview shows a representative origin
+or a controlled drag demonstration. Moving it in the preview does not save a
+fixed joystick placement. Action dragging repositions the circular button without
+triggering Jump/Interact or moving the traveller.
+
+Size/opacity limits, initial values and icon selection are not supplied by the
+owner. Choose them through layout and phone testing. Preserve a readable opacity
+floor and an adequate touch target even at the smallest setting; do not offer an
+invisible control as an ordinary setting.
+
+### Handedness and position constraints
+
+**Swap control sides** exchanges the physical regions for left-handed play.
+In default mode the complete action target stays in the right half; in mirrored
+mode it stays in the left half. The joystick takes the opposite half. This is the
+necessary interpretation of the owner's default right-half constraint together
+with the requested left-handed option.
+
+Do not invert world axes. Left still moves left on a right-hand joystick; up
+still climbs up. Swap the editor tools with their control rather than leaving
+movement settings beside the action button.
+
+Persist action placement as bounded normalized coordinates within its assigned
+half, rather than physical pixels. Compute the usable centre rectangle after
+subtracting control radius/hit-target bounds and HUD/system insets. Map the saved
+coordinates into that rectangle for the current screen. Increasing size, changing
+orientation or adding a notch must not put part of the target beyond the screen
+or midpoint. Mirror the physical placement consistently and clear active input.
+
+If a selected layout cannot fit on a smaller supported screen, clamp its effective
+rendered size/position, show the effective preview and keep the saved preference
+until the user explicitly saves an edit. A viewport resize alone must not rewrite
+their preferred placement. Test repeated mirroring and both landscape orientations
+for drift.
+
+### Save Undo and Back
+
+The proposed transaction is deliberately precise:
+
+1. Entry snapshots the latest successfully saved control configuration and
+   creates a local editable draft. Loading errors use the existing recovery path.
+2. Slider, drag and handedness edits update only that draft and the static preview.
+   They do not call the current immediate-save update path.
+3. **Save** validates the draft, commits the control fields through the existing
+   serialized preference owner, and awaits successful persistence. Show Saving,
+   prevent duplicate commits and then update the saved baseline. Save stays on
+   the page so the player can confirm the result.
+4. **Undo** restores the latest saved baseline. This proposal treats Undo as
+   discarding unsaved edits, not a new multi-step editing history. Disable it when
+   the draft matches that baseline, and make the meaning clear in helper text.
+5. **Back** returns immediately when clean. With unsaved edits, offer Save and
+   return, Discard and return, or Keep editing in the same paper surface. System
+   Back/Escape follows the same rule.
+6. On write failure keep the draft and its preview, report the failure and allow
+   retry. Do not show Saved or automatically leave. Preserve the last successful
+   on-disk configuration; show any active unsaved session state truthfully.
+
+Keep the page mounted while backgrounded when possible, without writing the
+draft. A cold process restart loads the last successfully saved preferences;
+unfinished drafts are not silently persisted. Settings entered from a level
+returns to that same paused run and requires Continue. Preview touches cannot
+leak into that run or leave a held pointer armed.
+
+The current preference schema is strict version 2 and has a bounded codec,
+legacy migration and corrupt/future-file preservation. Add a new explicit version
+for independent sizes/opacities and action position, with old-version fixtures.
+Retain mirrored layout, Tap to hold and unrelated audio/motion/haptic values.
+Define how old size/inset/lift map to the new defaults. Do not write raw sensor
+samples, edit campaign storage, overwrite unknown future files or reset settings
+merely because the product name changed. Review whether the existing payload
+bound remains sufficient instead of enlarging it automatically.
+
+## 8 Consistent menus
+
+Use the already shared paper UI across campus comic and Chapter 5 scenes. This
+does not require repainting Chapters 1–4 in watercolor. Reuse colors, typography,
+frame spacing and action roles from `LevelMenuPanel`, extending the common theme
+where a full-screen page needs the same appearance.
+
+| Menu family | Work and preservation boundary |
+| --- | --- |
+| Home and grouped submenus | Single-screen Home, clear category labels, consistent return routes. |
+| Journey, stage details and story replay | Readable stage/unlock state and retained story access; preserve progress. |
+| Pause, restart, checkpoint, leave and completion | Same paper action hierarchy and panel replacement; preserve confirmation, persistence and Continue rules. |
+| Settings categories and Controls | Consistent full-screen framing, visible navigation and explicit Controls transaction. |
+| Guides and sensor help | Clear reading layout, scroll gutter and return to Pause; no capture restart from styling. |
+| Workshop, QR/PIN and snapshot details | Keyboard-aware layout, camera-denial PIN fallback, clear loading/error/retry actions. |
+| Published stages, public details and results | Readable identity/delivery states and existing validation/retry behavior. |
+| Retained debug tools | Reachable through their grouped debug entry; avoid unrelated diagnostic redesign. |
+
+Full-screen menus have a visible title and an obvious Back action. Keep their
+navigation/actions outside a long scrolling body when practical. A busy state
+does not allow double taps to launch duplicate actions. Destructive choices remain
+clearly distinguished and confirmed; Back cannot act as a hidden reset.
+
+Decorative foreground never covers menu text, sliders or touch targets. Check
+contrast over snow, dark caves and painted night scenes. Large text and the
+on-screen keyboard may require reflow/scrolling in secondary pages, with no
+clipped primary action. Do not stack multiple modal frames or silently resume a
+paused level after returning from a menu.
+
+## 9 Implementation sequence and review choices
+
+Continue implementation in checked milestones on the current
+`feat/117-wanderfold-mobile-ui` branch, created from verified latest main under
+`CONTRIBUTING.md`. Issue #117 covers the complete redesign, including application
+changes, assets, migrations, tests and device acceptance. This guide is the first
+deliverable on that branch; it does not establish application delivery.
+
+1. Record current routes, screen captures, old preference fixtures and campaign/
+   story/continuation samples. Resolve concurrent #114 changes and any tutorial
+   wording conflict.
+2. Select Home composition, traveller pose, icon master and 5-3 interaction glyph.
+   Confirm the proposed parallax interpretation, joystick follow policy, sector
+   boundary/toggle behavior and Undo transaction. No production asset has been
+   selected by this guide.
+3. Implement pointer ownership, horizontal mapping and Alpine sector translation
+   against the existing input boundary. Verify lifecycle release before replacing
+   visible buttons in every runtime.
+4. Add preference migration and the dedicated Controls page, using the static
+   shared preview and explicit save transaction.
+5. Integrate Home grouping/motion and Wanderfold metadata/icons, with a checked
+   Mobile export pipeline and unchanged installation identity.
+6. Finish the menu audit and run the full relevant checks and real-phone review.
+   Record rollback points and actual evidence before normal review/delivery.
+
+Keep proposals visible in review: precise size/opacity defaults and bounds,
+joystick dead zone/follow/hysteresis, Home motion strength, glyph artwork and
+final category labels all need selection and device evidence. These are routine
+implementation decisions within the issue; no selection or test result is implied
+by writing the plan.
+
+## 10 Verification and evidence
+
+### Focused automated coverage
+
+Test behavior rather than screenshots alone:
+
+- Horizontal semicircles, neutral centre, exact vertical/diagonal boundaries,
+  overshoot and edge-origin neutrality.
+- All Alpine sectors and transitions, climb sign, wall eligibility and no
+  simultaneous horizontal/climb output; supported custom-map climbing.
+- Two-finger ownership, extra fingers, midpoint crossing, cancel/release,
+  lifecycle clearing and fresh input after menus/transitions.
+- Short/held Jump, toggle mode, semantic actions and scenic Interact eligibility
+  without jump or unrequested repeat.
+- Handedness, normalized placement, complete-target bounds, size/opacity limits
+  and both landscape orientations.
+- Draft isolation, Save/Undo/Back, write serialization/failure, corrupt/future
+  preferences, old-version migration and cold restart.
+- Static preview isolation from simulation, sensors, audio and progress.
+- Home visibility/motion ownership, static fallback, reduced motion, grouped
+  routes, link deferral and no primary-menu overflow.
+- Pause/recovery/leave/completion semantics, old campaign/story saves and
+  workshop/public access/result delivery.
+
+### Future validation commands
+
+Resolve dependencies using the documented setup and pinned Flutter SDK first.
+From the repository root, the wrapper enters `apps/mobile` automatically:
+
+```bash
+bash scripts/flutter-tool.sh analyze --no-pub
+bash scripts/flutter-tool.sh test --no-pub test/preferences test/gameplay test/campaign
+bash scripts/flutter-tool.sh test --no-pub
+bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
+bash scripts/flutter-tool.sh build apk --debug --no-pub --target lib/main.dart
+git diff --check
+```
+
+The focused directories exist in the inspected baseline; new tests may also
+belong beside the new Home/control modules. Run that focused coverage during
+development and the full Mobile suite before completion.
+
+For icon/export changes, run the updated generator consistency check:
+
+```bash
+bash scripts/node-tool.sh npm run check:art
+```
+
+If shared Dart runtime, contracts, shared artwork or resource generators change,
+run the applicable full cross-application checks:
+
+```bash
+bash scripts/node-tool.sh npm run check
+bash scripts/build-desktop-playtest.sh --test
+```
+
+Apply affected asset checks as well, such as the existing Glowworm/Alpine/
+scenic/campus export checks where their source or exports change. Do not run a
+generator that overwrites unrelated assets just to obtain a passing check.
+Toolchain/dependency/project-structure changes also require the clean-clone or
+snapshot validation documented in Foundation Maintenance Notes.
+
+These commands are future requirements. They were not run as application
+validation while creating this plan.
+
+### Physical device and visual acceptance
+
+Record device, OS, Git/build identity, platform, screen size, text scale and saved
+layout. Use both landscape orientations and representative small/large phones.
+Proposed layout test sizes include 568×320, 667×375, 844×390 and 926×428 logical
+pixels, with notches/insets and text scales 1.0, 1.5 and 2.0. Confirm the supported
+matrix during implementation; those values are coverage proposals.
+
+On actual phones verify Home's four-direction depth response, stable buttons,
+static/reduced-motion fallback and lifecycle shutdown. Check ordinary horizontal
+movement, simultaneous action, variable jump, Alpine ascent/descent/mantling,
+scenic interaction/transport and repeated release/rearm. Repeat in mirrored mode
+and at the chosen size/opacity/position extremes.
+
+Exercise Save, Undo, clean/dirty Back, failure/retry and cold restart. Inspect the
+static preview for absent mechanisms/movement. Traverse every retained menu and
+the QR/PIN keyboard route. Upgrade over an existing install and verify the new
+name/icon together with preserved progress, stories, continuations and links.
+
+Capture before/after screens and short motion/touch recordings. Measure basic
+Profile-mode frame behavior for Home and representative gameplay with controls;
+record actual measurements and limits instead of claiming performance from
+static captures. Keep automated, simulator, build/install, physical-play and
+owner visual-acceptance evidence separate. Unsupported/unavailable platforms or
+unrun scenarios remain explicitly unverified.
+
+### Planning pass verification
+
+Issue #117 was read back after creation to verify its title, complete body, open
+state, owner and Mobile label. The requested worktree matched fetched main before
+the issue branch was created. Documentation whitespace, English-only
+content and relative source links are checked before delivery. No Flutter test,
+application build, sensor capture or gameplay acceptance is claimed here.
+
+## 11 Scope exclusions
+
+The initial planning and Home concept passes do not implement the UI, create
+production assets, install dependencies, edit platform files, run or publish a
+build, or commit/push/merge changes. The issue's future implementation also excludes a Web/API rebrand,
+bundle-ID or link-scheme change, save reset, map/hash rewrite for branding, new
+physics or stage mechanics, broad architecture/streaming work, #114's resource
+cleanup and app-store publication.
+
+## 12 References
+
+- [Contribution guidelines](../CONTRIBUTING.md) and [issue-tracker conventions](agents/issue-tracker.md).
+- [Domain-documentation guidance](agents/domain.md) and [ADRs](adr/).
+- [First Release MVP](FIRST_RELEASE_MVP.md), [historical implementation guide](FIRST_RELEASE_IMPLEMENTATION_GUIDE.md) and [Foundation maintenance](FOUNDATION_MAINTENANCE_NOTES.md).
+- [Mobile README](../apps/mobile/README.md), [preferences and recovery](SWAYBOUND_PREFERENCES.md) and [campaign guide](SWAYBOUND_CAMPAIGN.md).
+- [Chapter 5-1 design guide](SWAYBOUND_CHAPTER_5_LEVEL_1_GUIDE.md), [5-2 guide](SWAYBOUND_CHAPTER_5_LEVEL_2_GUIDE.md) and [5-3 scenic implementation](SWAYBOUND_CHAPTER_5_LEVEL_3_IMPLEMENTATION.md).
+- [Native sensor bridge](../packages/swaybound_sensors/README.md).
+- [Flutter pointer and gesture documentation](https://docs.flutter.dev/ui/interactivity/gestures), which describes pointer down/move/up/cancel and gesture recognition.
+- [Flutter accessibility documentation](https://docs.flutter.dev/ui/accessibility), for framework support and accessible UI review.
+
+The external Flutter pages inform the input/accessibility approach. Joystick
+geometry, navigation grouping and save transaction are product design proposals
+in this guide, not rules prescribed by those pages.
+
+## 13 Home concept candidate
+
+**HOME-C01 v1** is the first scene candidate for user selection. It places the
+existing 5-1 traveller and painted pasture on the left, with quiet upper-right
+space for the **Wanderfold** title and right-middle space for the primary menu.
+The image contains no baked-in text or controls.
+
+- [Concept image](../art/wanderfold-mobile-ui/concepts/2026-10-03/images/home-scene-v1.png).
+- [Composition and provenance](../art/wanderfold-mobile-ui/concepts/2026-10-03/README.md).
+- [Exact generation prompt](../art/wanderfold-mobile-ui/concepts/2026-10-03/prompts/home-scene-v1.txt).
+
+Status: HOME-C01 v1 selected by the owner on 3 October 2026. The PNG is approximately 16:9 and has not been
+split into production/parallax layers or connected to Home. It was generated
+with the built-in image tool using selected C01-A, K01 v3 and the existing hero
+atlas as references. Visual review checked identity, style, absence of text and
+menu/title space; runtime layout and device comfort remain unverified.
