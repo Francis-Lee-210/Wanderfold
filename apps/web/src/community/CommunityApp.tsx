@@ -72,10 +72,10 @@ export function CommunityApp() {
   else if (route.kind === 'stage') page = <StagePage api={api} accountApi={sessionValid ? accountApi : null} id={route.id} number={route.number} account={account} sessionValid={sessionValid} />
   else if (route.kind === 'forum') page = <ForumPage api={api} accountApi={sessionValid ? accountApi : null} />
   else if (route.kind === 'post') page = <PostPage id={route.id} api={api} account={account} accountApi={sessionValid ? accountApi : null} />
-  else if (route.kind === 'post-edit' && accountApi) page = <PostEditorPage api={accountApi} account={account ?? null} editId={route.id} />
-  else if (route.kind === 'post-new' && accountApi) page = <PostEditorPage api={accountApi} account={account ?? null} />
+  else if (route.kind === 'post-edit' && accountApi) page = <PostEditorPage key={`${accountId}:${route.id}`} api={accountApi} account={account ?? null} editId={route.id} />
+  else if (route.kind === 'post-new' && accountApi) page = <PostEditorPage key={accountId} api={accountApi} account={account ?? null} />
   else if (route.kind === 'rankings') page = <RankingsPage api={api} />
-  else if (route.kind === 'content-moderation' && accountApi) page = <ContentModerationPage api={accountApi} />
+  else if (route.kind === 'content-moderation' && accountApi) page = <ContentModerationPage key={accountId} api={accountApi} />
   else if (route.kind === 'authoring' && accountApi) page = <AuthorPage key={account!.id} api={accountApi} />
   else if (route.kind === 'manage' && accountApi) page = <><section className="community-intro"><p className="eyebrow">AUTHOR PUBLICATION</p><h1>Follow every version.</h1><p><Link to="/community/authoring">← Author’s desk</Link></p></section><PublicationHistory key={account!.id} api={accountApi} publicationId={route.id} /></>
   else if (route.kind === 'moderation' && accountApi) page = <ModerationPage key={account!.id} api={accountApi} />
