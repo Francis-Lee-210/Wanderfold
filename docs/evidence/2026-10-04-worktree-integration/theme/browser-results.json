@@ -1,0 +1,1341 @@
+{
+  "suite": "theme-authoring-browser-check",
+  "startedAt": "2026-10-03T12:16:33.288Z",
+  "status": "passed",
+  "sourceCommit": "2759f1660a69baba5737d75468c0a563bd1aed6a",
+  "sourceState": "Vite served the current working tree at runtime; sourceCommit identifies HEAD and does not include any uncommitted editor/art changes.",
+  "boundary": {
+    "app": "Actual Vite-served Web source, actual browser editor, and actual canvas rendering.",
+    "accountTransport": "account-browser-fixture.mjs intercepts a fictional verified author and in-memory draft API. No local API listener, account, database, mail, publication, or deployment is used.",
+    "externalTraffic": "Only the ephemeral loopback Vite origin and intercepted fixture API origin are allowed. Other network requests are recorded and blocked.",
+    "nativeAcceptance": "This records Chromium/WebKit browser evidence only; it does not claim compiled native Mobile, QR/PIN service acceptance, physical-device behavior, or deployment.",
+    "alpineArtwork": "Module draws are observed from real 2050-pixel source images loaded by the editor; canvas calls are observed without changing arguments, results, or application state.",
+    "oldImport": "Two synthetic valid V2 compatibility files are derived from the unchanged checked-in authored-map fixture and imported through the actual file input. Each covers all four v1 moving kinds, legacy v1 wind, a signal link, and nonempty decoration layers. Their exact source and DOM-exported history states are archived.",
+    "mutableImport": "Import first preserves the original V2 document, then applies one undoable Working Draft edit: only railPlatform, pressureLift, ferryPlatform, and tiltElevator v1 become v2 with activation:null. Undo must restore the exact raw import; Redo must restore the exact editable copy. This browser fixture makes no assertion about real API Saved Versions or snapshot persistence."
+  },
+  "requestedBrowsers": [
+    "chromium",
+    "webkit"
+  ],
+  "expectedScenes": {
+    "glowworm-gouache-v1": [
+      "glowworm-outdoor",
+      "glowworm-cave"
+    ],
+    "alpine-gouache-v1": [
+      "alpine-rain",
+      "alpine-snow",
+      "alpine-storm",
+      "alpine-cliff"
+    ],
+    "round-door-gouache-v1": [
+      "round-door-pastoral",
+      "round-door-volcanic"
+    ]
+  },
+  "expectedPaletteCounts": {
+    "glowworm-gouache-v1": 15,
+    "alpine-gouache-v1": 14,
+    "round-door-gouache-v1": 11
+  },
+  "results": [
+    {
+      "browser": "chromium",
+      "scenario": "create-glowworm-cave",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export.",
+        "Rendered palette union, required markers and excluded-mechanism searches passed.",
+        "Explicit cave scene rendered actual artwork with no headlamp entity."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · glowworm-cave",
+        "assetPackId": "glowworm-gouache-v1",
+        "themeId": "glowworm-cave",
+        "dimensions": {
+          "width": 32,
+          "height": 18,
+          "tileSize": 32
+        },
+        "alpineBackground": null
+      },
+      "artwork": {
+        "gouacheImageDraws": 806,
+        "drawnImagePaths": [
+          "/art/glowworm/cave-background-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png"
+        ]
+      },
+      "screenshots": [
+        "docs/evidence/2026-10-04-worktree-integration/theme/chromium-cave-no-headlamp.png"
+      ],
+      "assetResponses": 21
+    },
+    {
+      "browser": "chromium",
+      "scenario": "create-glowworm-outdoor",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export.",
+        "Outdoor theme remains explicit with a placed headlamp and renders differently from the cave scene."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · glowworm-outdoor",
+        "assetPackId": "glowworm-gouache-v1",
+        "themeId": "glowworm-outdoor",
+        "dimensions": {
+          "width": 32,
+          "height": 18,
+          "tileSize": 32
+        },
+        "alpineBackground": null
+      },
+      "scenePixelDifferences": 5,
+      "artwork": {
+        "gouacheImageDraws": 19,
+        "drawnImagePaths": [
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png"
+        ]
+      },
+      "screenshots": [
+        "docs/evidence/2026-10-04-worktree-integration/theme/chromium-outdoor-with-headlamp.png"
+      ],
+      "assetResponses": 21
+    },
+    {
+      "browser": "chromium",
+      "scenario": "create-alpine-rain",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export.",
+        "Rendered palette union, required markers and excluded-mechanism searches passed."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · alpine-rain",
+        "assetPackId": "alpine-gouache-v1",
+        "themeId": "alpine-rain",
+        "dimensions": {
+          "width": 32,
+          "height": 64,
+          "tileSize": 32
+        },
+        "alpineBackground": "mountain-modules-v1"
+      },
+      "assetResponses": 23
+    },
+    {
+      "browser": "chromium",
+      "scenario": "create-alpine-snow",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export.",
+        "New Alpine snow sheet defaults to 32×64, keeps width fixed, permits height 12–512, and rendered modular mountain images at low and normal zoom."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · alpine-snow",
+        "assetPackId": "alpine-gouache-v1",
+        "themeId": "alpine-snow",
+        "dimensions": {
+          "width": 32,
+          "height": 64,
+          "tileSize": 32
+        },
+        "alpineBackground": "mountain-modules-v1"
+      },
+      "alpineBackground": {
+        "identifier": "mountain-modules-v1",
+        "defaultDimensions": {
+          "width": 32,
+          "height": 64,
+          "tileSize": 32
+        },
+        "heightResize": {
+          "width": 32,
+          "height": 80,
+          "tileSize": 32
+        },
+        "afterUndo": {
+          "width": 32,
+          "height": 64,
+          "tileSize": 32
+        },
+        "widthDisabled": true,
+        "rowsEnabled": true,
+        "heightLimits": {
+          "min": 12,
+          "max": 512
+        },
+        "lowZoom": {
+          "scale": 0.2315216064453125,
+          "mountainDraws": 176,
+          "pixels": [
+            [
+              178,
+              198,
+              224
+            ],
+            [
+              177,
+              195,
+              228
+            ],
+            [
+              183,
+              199,
+              228
+            ],
+            [
+              188,
+              204,
+              233
+            ],
+            [
+              212,
+              215,
+              225
+            ]
+          ]
+        },
+        "normalZoom": {
+          "scale": 0.3617525100708008,
+          "mountainDraws": 210,
+          "pixels": [
+            null,
+            [
+              178,
+              197,
+              229
+            ],
+            [
+              181,
+              199,
+              229
+            ],
+            [
+              172,
+              192,
+              226
+            ],
+            null
+          ]
+        }
+      },
+      "artwork": {
+        "mountainDraws": 210,
+        "sourceHeights": {
+          "258": 48,
+          "514": 162
+        },
+        "moduleImagePaths": [
+          "/art/alpine-mountain-modules/manifest.json",
+          "/art/alpine-mountain-modules/snow-top-v1.png",
+          "/art/alpine-mountain-modules/snow-middle-a-v1.png",
+          "/art/alpine-mountain-modules/snow-middle-b-v1.png",
+          "/art/alpine-mountain-modules/snow-bottom-v1.png"
+        ]
+      },
+      "screenshots": [
+        "docs/evidence/2026-10-04-worktree-integration/theme/chromium-alpine-low-zoom.png",
+        "docs/evidence/2026-10-04-worktree-integration/theme/chromium-alpine-normal-zoom.png"
+      ],
+      "assetResponses": 23
+    },
+    {
+      "browser": "chromium",
+      "scenario": "create-alpine-storm",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · alpine-storm",
+        "assetPackId": "alpine-gouache-v1",
+        "themeId": "alpine-storm",
+        "dimensions": {
+          "width": 32,
+          "height": 64,
+          "tileSize": 32
+        },
+        "alpineBackground": "mountain-modules-v1"
+      },
+      "assetResponses": 23
+    },
+    {
+      "browser": "chromium",
+      "scenario": "create-alpine-cliff",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · alpine-cliff",
+        "assetPackId": "alpine-gouache-v1",
+        "themeId": "alpine-cliff",
+        "dimensions": {
+          "width": 32,
+          "height": 64,
+          "tileSize": 32
+        },
+        "alpineBackground": "mountain-modules-v1"
+      },
+      "assetResponses": 23
+    },
+    {
+      "browser": "chromium",
+      "scenario": "create-round-door-pastoral",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export.",
+        "Rendered palette union, required markers and excluded-mechanism searches passed.",
+        "Round Door terrain was painted through the canvas UI and its scene art loaded and rendered in the actual editor canvas."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · round-door-pastoral",
+        "assetPackId": "round-door-gouache-v1",
+        "themeId": "round-door-pastoral",
+        "dimensions": {
+          "width": 32,
+          "height": 18,
+          "tileSize": 32
+        },
+        "alpineBackground": null
+      },
+      "artwork": {
+        "roundDoorImageDraws": 6270,
+        "drawnImagePaths": [
+          "/art/round-door/meadow-village-day-v2.png",
+          "/art/round-door/terrain-props-v1.png",
+          "/art/round-door/terrain-props-v1.png",
+          "/art/round-door/terrain-props-v1.png",
+          "/art/round-door/terrain-props-v1.png",
+          "/art/round-door/terrain-props-v1.png",
+          "/art/round-door/terrain-props-v1.png",
+          "/art/round-door/terrain-props-v1.png"
+        ]
+      },
+      "screenshots": [
+        "docs/evidence/2026-10-04-worktree-integration/theme/chromium-round-door-pastoral.png"
+      ],
+      "assetResponses": 12
+    },
+    {
+      "browser": "chromium",
+      "scenario": "create-round-door-volcanic",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · round-door-volcanic",
+        "assetPackId": "round-door-gouache-v1",
+        "themeId": "round-door-volcanic",
+        "dimensions": {
+          "width": 32,
+          "height": 18,
+          "tileSize": 32
+        },
+        "alpineBackground": null
+      },
+      "assetResponses": 12
+    },
+    {
+      "browser": "chromium",
+      "scenario": "paper-conversion-cancel-apply-undo",
+      "status": "passed",
+      "checks": [
+        "Actual import changes only four moving kinds to v2/activation:null; one Undo recovers the exact raw V2 and one Redo recovers the exact editable copy. Legacy wind, geometry, parameters, layers, channels and nonempty links are preserved.",
+        "Theme conversion cancel preserves the exact current editable copy.",
+        "Apply changes only theme metadata in one undoable edit; one Undo restores the exact current editable copy."
+      ],
+      "exports": {
+        "editableCopy": {
+          "path": "docs/evidence/2026-10-04-worktree-integration/theme/compatibility/chromium/paper-conversion-cancel-apply-undo/editable-copy.v2.json",
+          "sha256": "462334fbc42f146591be71bf8799c6ed36dfd3098f1d56d0c6a4a41e7bdc5654",
+          "canonicalSha256": "7dd1c14c09dec8bb4cea4a5f085275a4fda7e27cc2e09c03e12b9be159c8ded9"
+        },
+        "importUndo": {
+          "path": "docs/evidence/2026-10-04-worktree-integration/theme/compatibility/chromium/paper-conversion-cancel-apply-undo/import-upgrade-undo.v2.json",
+          "sha256": "bd19482714a1c32ab12879237509711ccb81cf80c32c8bd6ccceffb93e14f12f",
+          "canonicalSha256": "749e9dd17ce3d0324758645fd54fa6c20239b0817b10c64907a3147fc33a43f1"
+        },
+        "importRedo": {
+          "path": "docs/evidence/2026-10-04-worktree-integration/theme/compatibility/chromium/paper-conversion-cancel-apply-undo/import-upgrade-redo.v2.json",
+          "sha256": "462334fbc42f146591be71bf8799c6ed36dfd3098f1d56d0c6a4a41e7bdc5654",
+          "canonicalSha256": "7dd1c14c09dec8bb4cea4a5f085275a4fda7e27cc2e09c03e12b9be159c8ded9"
+        },
+        "themeCancel": {
+          "path": "docs/evidence/2026-10-04-worktree-integration/theme/compatibility/chromium/paper-conversion-cancel-apply-undo/theme-cancel.v2.json",
+          "sha256": "462334fbc42f146591be71bf8799c6ed36dfd3098f1d56d0c6a4a41e7bdc5654",
+          "canonicalSha256": "7dd1c14c09dec8bb4cea4a5f085275a4fda7e27cc2e09c03e12b9be159c8ded9"
+        },
+        "themeApply": {
+          "path": "docs/evidence/2026-10-04-worktree-integration/theme/compatibility/chromium/paper-conversion-cancel-apply-undo/theme-apply.v2.json",
+          "sha256": "7ae56cbdb128449fb9937fb22a4537e2787884f623bebfd1133eda2096b7bb50",
+          "canonicalSha256": "7ebf7b013d752cabd9ab61dc7686fdf71019704340c6d413900f767fb2b2fb35"
+        },
+        "themeUndo": {
+          "path": "docs/evidence/2026-10-04-worktree-integration/theme/compatibility/chromium/paper-conversion-cancel-apply-undo/theme-undo.v2.json",
+          "sha256": "462334fbc42f146591be71bf8799c6ed36dfd3098f1d56d0c6a4a41e7bdc5654",
+          "canonicalSha256": "7dd1c14c09dec8bb4cea4a5f085275a4fda7e27cc2e09c03e12b9be159c8ded9"
+        }
+      },
+      "importHistory": {
+        "sourceCanonicalSha256": "749e9dd17ce3d0324758645fd54fa6c20239b0817b10c64907a3147fc33a43f1",
+        "editableCanonicalSha256": "7dd1c14c09dec8bb4cea4a5f085275a4fda7e27cc2e09c03e12b9be159c8ded9",
+        "undoCanonicalSha256": "749e9dd17ce3d0324758645fd54fa6c20239b0817b10c64907a3147fc33a43f1",
+        "redoCanonicalSha256": "7dd1c14c09dec8bb4cea4a5f085275a4fda7e27cc2e09c03e12b9be159c8ded9",
+        "upgradedKinds": [
+          "railPlatform",
+          "pressureLift",
+          "ferryPlatform",
+          "tiltElevator"
+        ],
+        "untouchedLegacyKinds": [
+          "windField",
+          "stabilityBridge"
+        ],
+        "preservedLinkCount": 1
+      },
+      "screenshots": [
+        "docs/evidence/2026-10-04-worktree-integration/theme/chromium-theme-conversion-preview.png"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "scenario": "legacy-alpine-adoption",
+      "status": "passed",
+      "checks": [
+        "Actual import changes only four moving kinds to v2/activation:null; one Undo recovers the exact raw V2 and one Redo recovers the exact editable copy. Legacy wind, geometry, parameters, layers, channels and nonempty links are preserved.",
+        "Legacy Alpine retains 64×18 dimensions and no background after import, upgrade Undo/Redo and adoption Cancel. Explicit Apply adopts fixed 32×18 modules, preserves all in-bounds content, and one Undo restores the exact pre-adoption editable copy."
+      ],
+      "exports": {
+        "editableCopy": {
+          "path": "docs/evidence/2026-10-04-worktree-integration/theme/compatibility/chromium/legacy-alpine-adoption/editable-copy.v2.json",
+          "sha256": "80f91d59f922730a74a8ceb59da29388013b0b3606f49bf9ada985a93d8598f8",
+          "canonicalSha256": "e5bf09687983b68d0d1ad71fd992c22fcdc14ef107415d9af14ebf1a6cb8f277"
+        },
+        "importUndo": {
+          "path": "docs/evidence/2026-10-04-worktree-integration/theme/compatibility/chromium/legacy-alpine-adoption/import-upgrade-undo.v2.json",
+          "sha256": "663f2595d64c4de7c9a91a704f5377e0d3888bf9d489af1ef1fee02594b567c4",
+          "canonicalSha256": "bcb0bc82ac833c51b5850c1f39f5a805f88471431b3f7b99922447f2b32ec747"
+        },
+        "importRedo": {
+          "path": "docs/evidence/2026-10-04-worktree-integration/theme/compatibility/chromium/legacy-alpine-adoption/import-upgrade-redo.v2.json",
+          "sha256": "80f91d59f922730a74a8ceb59da29388013b0b3606f49bf9ada985a93d8598f8",
+          "canonicalSha256": "e5bf09687983b68d0d1ad71fd992c22fcdc14ef107415d9af14ebf1a6cb8f277"
+        },
+        "adoptionCancel": {
+          "path": "docs/evidence/2026-10-04-worktree-integration/theme/compatibility/chromium/legacy-alpine-adoption/adoption-cancel.v2.json",
+          "sha256": "80f91d59f922730a74a8ceb59da29388013b0b3606f49bf9ada985a93d8598f8",
+          "canonicalSha256": "e5bf09687983b68d0d1ad71fd992c22fcdc14ef107415d9af14ebf1a6cb8f277"
+        },
+        "adoptionApply": {
+          "path": "docs/evidence/2026-10-04-worktree-integration/theme/compatibility/chromium/legacy-alpine-adoption/adoption-apply.v2.json",
+          "sha256": "fa5b03b791711406c4164368b7b7bdba0e70b4971d748a2a5ca9cf1707c51356",
+          "canonicalSha256": "264774120acfc9faa368ab0a6feaffe93b4e01061c416ddd1308684d7c8d5f44"
+        },
+        "adoptionUndo": {
+          "path": "docs/evidence/2026-10-04-worktree-integration/theme/compatibility/chromium/legacy-alpine-adoption/adoption-undo.v2.json",
+          "sha256": "80f91d59f922730a74a8ceb59da29388013b0b3606f49bf9ada985a93d8598f8",
+          "canonicalSha256": "e5bf09687983b68d0d1ad71fd992c22fcdc14ef107415d9af14ebf1a6cb8f277"
+        }
+      },
+      "importHistory": {
+        "sourceCanonicalSha256": "bcb0bc82ac833c51b5850c1f39f5a805f88471431b3f7b99922447f2b32ec747",
+        "editableCanonicalSha256": "e5bf09687983b68d0d1ad71fd992c22fcdc14ef107415d9af14ebf1a6cb8f277",
+        "undoCanonicalSha256": "bcb0bc82ac833c51b5850c1f39f5a805f88471431b3f7b99922447f2b32ec747",
+        "redoCanonicalSha256": "e5bf09687983b68d0d1ad71fd992c22fcdc14ef107415d9af14ebf1a6cb8f277",
+        "upgradedKinds": [
+          "railPlatform",
+          "pressureLift",
+          "ferryPlatform",
+          "tiltElevator"
+        ],
+        "untouchedLegacyKinds": [
+          "windField",
+          "stabilityBridge"
+        ],
+        "preservedLinkCount": 1
+      },
+      "imported": {
+        "dimensions": {
+          "width": 64,
+          "height": 18,
+          "tileSize": 32
+        },
+        "themeId": "alpine-storm",
+        "alpineBackground": null,
+        "entityKinds": [
+          "playerSpawn",
+          "goal",
+          "railPlatform",
+          "ferryPlatform",
+          "pressureLift",
+          "tiltElevator",
+          "windField",
+          "stabilityBridge"
+        ]
+      },
+      "screenshots": [
+        "docs/evidence/2026-10-04-worktree-integration/theme/chromium-legacy-alpine-adoption-preview.png"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "scenario": "create-glowworm-cave",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export.",
+        "Rendered palette union, required markers and excluded-mechanism searches passed.",
+        "Explicit cave scene rendered actual artwork with no headlamp entity."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · glowworm-cave",
+        "assetPackId": "glowworm-gouache-v1",
+        "themeId": "glowworm-cave",
+        "dimensions": {
+          "width": 32,
+          "height": 18,
+          "tileSize": 32
+        },
+        "alpineBackground": null
+      },
+      "artwork": {
+        "gouacheImageDraws": 806,
+        "drawnImagePaths": [
+          "/art/glowworm/cave-background-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png"
+        ]
+      },
+      "screenshots": [
+        "docs/evidence/2026-10-04-worktree-integration/theme/webkit-cave-no-headlamp.png"
+      ],
+      "assetResponses": 21
+    },
+    {
+      "browser": "webkit",
+      "scenario": "create-glowworm-outdoor",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export.",
+        "Outdoor theme remains explicit with a placed headlamp and renders differently from the cave scene."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · glowworm-outdoor",
+        "assetPackId": "glowworm-gouache-v1",
+        "themeId": "glowworm-outdoor",
+        "dimensions": {
+          "width": 32,
+          "height": 18,
+          "tileSize": 32
+        },
+        "alpineBackground": null
+      },
+      "scenePixelDifferences": 5,
+      "artwork": {
+        "gouacheImageDraws": 21,
+        "drawnImagePaths": [
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png"
+        ]
+      },
+      "screenshots": [
+        "docs/evidence/2026-10-04-worktree-integration/theme/webkit-outdoor-with-headlamp.png"
+      ],
+      "assetResponses": 21
+    },
+    {
+      "browser": "webkit",
+      "scenario": "create-alpine-rain",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export.",
+        "Rendered palette union, required markers and excluded-mechanism searches passed."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · alpine-rain",
+        "assetPackId": "alpine-gouache-v1",
+        "themeId": "alpine-rain",
+        "dimensions": {
+          "width": 32,
+          "height": 64,
+          "tileSize": 32
+        },
+        "alpineBackground": "mountain-modules-v1"
+      },
+      "assetResponses": 23
+    },
+    {
+      "browser": "webkit",
+      "scenario": "create-alpine-snow",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export.",
+        "New Alpine snow sheet defaults to 32×64, keeps width fixed, permits height 12–512, and rendered modular mountain images at low and normal zoom."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · alpine-snow",
+        "assetPackId": "alpine-gouache-v1",
+        "themeId": "alpine-snow",
+        "dimensions": {
+          "width": 32,
+          "height": 64,
+          "tileSize": 32
+        },
+        "alpineBackground": "mountain-modules-v1"
+      },
+      "alpineBackground": {
+        "identifier": "mountain-modules-v1",
+        "defaultDimensions": {
+          "width": 32,
+          "height": 64,
+          "tileSize": 32
+        },
+        "heightResize": {
+          "width": 32,
+          "height": 80,
+          "tileSize": 32
+        },
+        "afterUndo": {
+          "width": 32,
+          "height": 64,
+          "tileSize": 32
+        },
+        "widthDisabled": true,
+        "rowsEnabled": true,
+        "heightLimits": {
+          "min": 12,
+          "max": 512
+        },
+        "lowZoom": {
+          "scale": 0.23157501220703125,
+          "mountainDraws": 179,
+          "pixels": [
+            [
+              178,
+              198,
+              224
+            ],
+            [
+              180,
+              198,
+              229
+            ],
+            [
+              187,
+              202,
+              230
+            ],
+            [
+              186,
+              202,
+              231
+            ],
+            [
+              215,
+              218,
+              227
+            ]
+          ]
+        },
+        "normalZoom": {
+          "scale": 0.36183595657348633,
+          "mountainDraws": 213,
+          "pixels": [
+            null,
+            [
+              179,
+              198,
+              230
+            ],
+            [
+              183,
+              199,
+              229
+            ],
+            [
+              180,
+              198,
+              229
+            ],
+            null
+          ]
+        }
+      },
+      "artwork": {
+        "mountainDraws": 213,
+        "sourceHeights": {
+          "258": 44,
+          "514": 169
+        },
+        "moduleImagePaths": [
+          "/art/alpine-mountain-modules/manifest.json",
+          "/art/alpine-mountain-modules/snow-top-v1.png",
+          "/art/alpine-mountain-modules/snow-middle-a-v1.png",
+          "/art/alpine-mountain-modules/snow-bottom-v1.png",
+          "/art/alpine-mountain-modules/snow-middle-b-v1.png"
+        ]
+      },
+      "screenshots": [
+        "docs/evidence/2026-10-04-worktree-integration/theme/webkit-alpine-low-zoom.png",
+        "docs/evidence/2026-10-04-worktree-integration/theme/webkit-alpine-normal-zoom.png"
+      ],
+      "assetResponses": 23
+    },
+    {
+      "browser": "webkit",
+      "scenario": "create-alpine-storm",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · alpine-storm",
+        "assetPackId": "alpine-gouache-v1",
+        "themeId": "alpine-storm",
+        "dimensions": {
+          "width": 32,
+          "height": 64,
+          "tileSize": 32
+        },
+        "alpineBackground": "mountain-modules-v1"
+      },
+      "assetResponses": 23
+    },
+    {
+      "browser": "webkit",
+      "scenario": "create-alpine-cliff",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · alpine-cliff",
+        "assetPackId": "alpine-gouache-v1",
+        "themeId": "alpine-cliff",
+        "dimensions": {
+          "width": 32,
+          "height": 64,
+          "tileSize": 32
+        },
+        "alpineBackground": "mountain-modules-v1"
+      },
+      "assetResponses": 23
+    },
+    {
+      "browser": "webkit",
+      "scenario": "create-round-door-pastoral",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export.",
+        "Rendered palette union, required markers and excluded-mechanism searches passed.",
+        "Round Door terrain was painted through the canvas UI and its scene art loaded and rendered in the actual editor canvas."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · round-door-pastoral",
+        "assetPackId": "round-door-gouache-v1",
+        "themeId": "round-door-pastoral",
+        "dimensions": {
+          "width": 32,
+          "height": 18,
+          "tileSize": 32
+        },
+        "alpineBackground": null
+      },
+      "artwork": {
+        "roundDoorImageDraws": 6276,
+        "drawnImagePaths": [
+          "/art/round-door/meadow-village-day-v2.png",
+          "/art/round-door/terrain-props-v1.png",
+          "/art/round-door/terrain-props-v1.png",
+          "/art/round-door/terrain-props-v1.png",
+          "/art/round-door/terrain-props-v1.png",
+          "/art/round-door/terrain-props-v1.png",
+          "/art/round-door/terrain-props-v1.png",
+          "/art/round-door/terrain-props-v1.png"
+        ]
+      },
+      "screenshots": [
+        "docs/evidence/2026-10-04-worktree-integration/theme/webkit-round-door-pastoral.png"
+      ],
+      "assetResponses": 12
+    },
+    {
+      "browser": "webkit",
+      "scenario": "create-round-door-volcanic",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · round-door-volcanic",
+        "assetPackId": "round-door-gouache-v1",
+        "themeId": "round-door-volcanic",
+        "dimensions": {
+          "width": 32,
+          "height": 18,
+          "tileSize": 32
+        },
+        "alpineBackground": null
+      },
+      "assetResponses": 12
+    },
+    {
+      "browser": "webkit",
+      "scenario": "paper-conversion-cancel-apply-undo",
+      "status": "passed",
+      "checks": [
+        "Actual import changes only four moving kinds to v2/activation:null; one Undo recovers the exact raw V2 and one Redo recovers the exact editable copy. Legacy wind, geometry, parameters, layers, channels and nonempty links are preserved.",
+        "Theme conversion cancel preserves the exact current editable copy.",
+        "Apply changes only theme metadata in one undoable edit; one Undo restores the exact current editable copy."
+      ],
+      "exports": {
+        "editableCopy": {
+          "path": "docs/evidence/2026-10-04-worktree-integration/theme/compatibility/webkit/paper-conversion-cancel-apply-undo/editable-copy.v2.json",
+          "sha256": "462334fbc42f146591be71bf8799c6ed36dfd3098f1d56d0c6a4a41e7bdc5654",
+          "canonicalSha256": "7dd1c14c09dec8bb4cea4a5f085275a4fda7e27cc2e09c03e12b9be159c8ded9"
+        },
+        "importUndo": {
+          "path": "docs/evidence/2026-10-04-worktree-integration/theme/compatibility/webkit/paper-conversion-cancel-apply-undo/import-upgrade-undo.v2.json",
+          "sha256": "bd19482714a1c32ab12879237509711ccb81cf80c32c8bd6ccceffb93e14f12f",
+          "canonicalSha256": "749e9dd17ce3d0324758645fd54fa6c20239b0817b10c64907a3147fc33a43f1"
+        },
+        "importRedo": {
+          "path": "docs/evidence/2026-10-04-worktree-integration/theme/compatibility/webkit/paper-conversion-cancel-apply-undo/import-upgrade-redo.v2.json",
+          "sha256": "462334fbc42f146591be71bf8799c6ed36dfd3098f1d56d0c6a4a41e7bdc5654",
+          "canonicalSha256": "7dd1c14c09dec8bb4cea4a5f085275a4fda7e27cc2e09c03e12b9be159c8ded9"
+        },
+        "themeCancel": {
+          "path": "docs/evidence/2026-10-04-worktree-integration/theme/compatibility/webkit/paper-conversion-cancel-apply-undo/theme-cancel.v2.json",
+          "sha256": "462334fbc42f146591be71bf8799c6ed36dfd3098f1d56d0c6a4a41e7bdc5654",
+          "canonicalSha256": "7dd1c14c09dec8bb4cea4a5f085275a4fda7e27cc2e09c03e12b9be159c8ded9"
+        },
+        "themeApply": {
+          "path": "docs/evidence/2026-10-04-worktree-integration/theme/compatibility/webkit/paper-conversion-cancel-apply-undo/theme-apply.v2.json",
+          "sha256": "7ae56cbdb128449fb9937fb22a4537e2787884f623bebfd1133eda2096b7bb50",
+          "canonicalSha256": "7ebf7b013d752cabd9ab61dc7686fdf71019704340c6d413900f767fb2b2fb35"
+        },
+        "themeUndo": {
+          "path": "docs/evidence/2026-10-04-worktree-integration/theme/compatibility/webkit/paper-conversion-cancel-apply-undo/theme-undo.v2.json",
+          "sha256": "462334fbc42f146591be71bf8799c6ed36dfd3098f1d56d0c6a4a41e7bdc5654",
+          "canonicalSha256": "7dd1c14c09dec8bb4cea4a5f085275a4fda7e27cc2e09c03e12b9be159c8ded9"
+        }
+      },
+      "importHistory": {
+        "sourceCanonicalSha256": "749e9dd17ce3d0324758645fd54fa6c20239b0817b10c64907a3147fc33a43f1",
+        "editableCanonicalSha256": "7dd1c14c09dec8bb4cea4a5f085275a4fda7e27cc2e09c03e12b9be159c8ded9",
+        "undoCanonicalSha256": "749e9dd17ce3d0324758645fd54fa6c20239b0817b10c64907a3147fc33a43f1",
+        "redoCanonicalSha256": "7dd1c14c09dec8bb4cea4a5f085275a4fda7e27cc2e09c03e12b9be159c8ded9",
+        "upgradedKinds": [
+          "railPlatform",
+          "pressureLift",
+          "ferryPlatform",
+          "tiltElevator"
+        ],
+        "untouchedLegacyKinds": [
+          "windField",
+          "stabilityBridge"
+        ],
+        "preservedLinkCount": 1
+      },
+      "screenshots": [
+        "docs/evidence/2026-10-04-worktree-integration/theme/webkit-theme-conversion-preview.png"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "scenario": "legacy-alpine-adoption",
+      "status": "passed",
+      "checks": [
+        "Actual import changes only four moving kinds to v2/activation:null; one Undo recovers the exact raw V2 and one Redo recovers the exact editable copy. Legacy wind, geometry, parameters, layers, channels and nonempty links are preserved.",
+        "Legacy Alpine retains 64×18 dimensions and no background after import, upgrade Undo/Redo and adoption Cancel. Explicit Apply adopts fixed 32×18 modules, preserves all in-bounds content, and one Undo restores the exact pre-adoption editable copy."
+      ],
+      "exports": {
+        "editableCopy": {
+          "path": "docs/evidence/2026-10-04-worktree-integration/theme/compatibility/webkit/legacy-alpine-adoption/editable-copy.v2.json",
+          "sha256": "80f91d59f922730a74a8ceb59da29388013b0b3606f49bf9ada985a93d8598f8",
+          "canonicalSha256": "e5bf09687983b68d0d1ad71fd992c22fcdc14ef107415d9af14ebf1a6cb8f277"
+        },
+        "importUndo": {
+          "path": "docs/evidence/2026-10-04-worktree-integration/theme/compatibility/webkit/legacy-alpine-adoption/import-upgrade-undo.v2.json",
+          "sha256": "663f2595d64c4de7c9a91a704f5377e0d3888bf9d489af1ef1fee02594b567c4",
+          "canonicalSha256": "bcb0bc82ac833c51b5850c1f39f5a805f88471431b3f7b99922447f2b32ec747"
+        },
+        "importRedo": {
+          "path": "docs/evidence/2026-10-04-worktree-integration/theme/compatibility/webkit/legacy-alpine-adoption/import-upgrade-redo.v2.json",
+          "sha256": "80f91d59f922730a74a8ceb59da29388013b0b3606f49bf9ada985a93d8598f8",
+          "canonicalSha256": "e5bf09687983b68d0d1ad71fd992c22fcdc14ef107415d9af14ebf1a6cb8f277"
+        },
+        "adoptionCancel": {
+          "path": "docs/evidence/2026-10-04-worktree-integration/theme/compatibility/webkit/legacy-alpine-adoption/adoption-cancel.v2.json",
+          "sha256": "80f91d59f922730a74a8ceb59da29388013b0b3606f49bf9ada985a93d8598f8",
+          "canonicalSha256": "e5bf09687983b68d0d1ad71fd992c22fcdc14ef107415d9af14ebf1a6cb8f277"
+        },
+        "adoptionApply": {
+          "path": "docs/evidence/2026-10-04-worktree-integration/theme/compatibility/webkit/legacy-alpine-adoption/adoption-apply.v2.json",
+          "sha256": "fa5b03b791711406c4164368b7b7bdba0e70b4971d748a2a5ca9cf1707c51356",
+          "canonicalSha256": "264774120acfc9faa368ab0a6feaffe93b4e01061c416ddd1308684d7c8d5f44"
+        },
+        "adoptionUndo": {
+          "path": "docs/evidence/2026-10-04-worktree-integration/theme/compatibility/webkit/legacy-alpine-adoption/adoption-undo.v2.json",
+          "sha256": "80f91d59f922730a74a8ceb59da29388013b0b3606f49bf9ada985a93d8598f8",
+          "canonicalSha256": "e5bf09687983b68d0d1ad71fd992c22fcdc14ef107415d9af14ebf1a6cb8f277"
+        }
+      },
+      "importHistory": {
+        "sourceCanonicalSha256": "bcb0bc82ac833c51b5850c1f39f5a805f88471431b3f7b99922447f2b32ec747",
+        "editableCanonicalSha256": "e5bf09687983b68d0d1ad71fd992c22fcdc14ef107415d9af14ebf1a6cb8f277",
+        "undoCanonicalSha256": "bcb0bc82ac833c51b5850c1f39f5a805f88471431b3f7b99922447f2b32ec747",
+        "redoCanonicalSha256": "e5bf09687983b68d0d1ad71fd992c22fcdc14ef107415d9af14ebf1a6cb8f277",
+        "upgradedKinds": [
+          "railPlatform",
+          "pressureLift",
+          "ferryPlatform",
+          "tiltElevator"
+        ],
+        "untouchedLegacyKinds": [
+          "windField",
+          "stabilityBridge"
+        ],
+        "preservedLinkCount": 1
+      },
+      "imported": {
+        "dimensions": {
+          "width": 64,
+          "height": 18,
+          "tileSize": 32
+        },
+        "themeId": "alpine-storm",
+        "alpineBackground": null,
+        "entityKinds": [
+          "playerSpawn",
+          "goal",
+          "railPlatform",
+          "ferryPlatform",
+          "pressureLift",
+          "tiltElevator",
+          "windField",
+          "stabilityBridge"
+        ]
+      },
+      "screenshots": [
+        "docs/evidence/2026-10-04-worktree-integration/theme/webkit-legacy-alpine-adoption-preview.png"
+      ]
+    }
+  ],
+  "sourceSha256": {
+    "apps/web/scripts/theme-authoring-browser-check.mjs": "000205728e85942db62c1b0c00c09fc884e70b5eaaf1138d2b76678b42f7fb59",
+    "apps/web/scripts/account-browser-fixture.mjs": "c43b26e41e330df3348688c42703d9f9c8a7701eb50a1063b9c5df253ce6e7fa",
+    "apps/web/src/editor/Workshop.tsx": "fb7b8e13a246916be018ace71d54f8a299b99fc078faa4fdb238a6f77363e0d8",
+    "apps/web/src/editor/authoring-policy.ts": "8cc634357cca0355ba3afbbb104741dc1d6a5edfa86a0648931fea57a32c4b7a",
+    "apps/web/src/editor/core/editor-model.ts": "c9f70c6d8d2c1bb6ba5c2c37195bd993ab2abf75f7f6a35ebf608ca46016f017",
+    "apps/web/src/editor/view/browser-draft.ts": "82b979774ace561c60c03c21b130fd4da70d874e164d5ed5a8b8c09b30fda957",
+    "apps/web/src/editor/view/ThemeChangeDialog.tsx": "516d68b96e16959f8e293b2432b5184a50c4887c5a4faf6955de27b374539305",
+    "apps/web/src/editor/view/ThemeFields.tsx": "5604aadfeb385afb5367da5936a6ccb287206aea4bfe434507f93cdb6d86ff3d",
+    "apps/web/src/editor/view/MapCanvas.tsx": "dcaa3382e90a510825e367fa1726d0a9d53ec13ce40ed19c0e6fdd9fe4361a1d",
+    "apps/web/src/editor/view/paper-renderer.ts": "21b1fbf4687597919d9974204f0c1397222af8087862baaeaff8e6d5e285bf01",
+    "apps/web/src/art/alpine-modules.ts": "cb77ce39340be81070467fb1861f467b9428f9216bda4e4f53a330b7824b512c",
+    "apps/web/src/art/cave-scene.ts": "44c2a4209b0bd507f673cbd5a228b1f0bdf7d2fa2e3e9fa579f3b7f6de2e310b",
+    "packages/contracts/src/level-v2.ts": "5d7cdcc4e450fa9902cc659c3f3da15e250b9103a235bfbd020b1434314921b9",
+    "packages/contracts/src/catalogue.ts": "c08776a1935f44ae43fdd6044df24d15bd48e75d71cdd0b39addde0cf4ce5619",
+    "packages/contracts/src/themes.ts": "0becaefe84343ee1790676e1a6f952337dcbf2c104ae0fb3ce1b567cefec1477",
+    "packages/contracts/src/alpine-background.ts": "6c53c7f4f7c79677491c4ef1eb71358babbedd95969770a79050bf9026cf046d",
+    "packages/contracts/dist/level-v2.js": "ecc266b5a8123b15c1f42dc0f6606ddbbc227ea3ddca4e73dd2582a230385710",
+    "packages/contracts/dist/catalogue.js": "47d130eab6c7fa87b9916d60cee4e1b08ad520d417c24e166699f316501b63c5",
+    "packages/contracts/dist/themes.js": "68eaf2c9f87c9e88d1cfa7621e6f02645af3c68aa1351211edd17c49b3baada9",
+    "packages/contracts/dist/alpine-background.js": "d372fa37f0b891b75ddf105368bba667f18d14bdcf1b6a77546352dcdbf8abed",
+    "docs/evidence/2026-09-08-editor/authored-map.v2.json": "4b02885afbf1dfa670d614f85d8b3729f976045c95bd6525a5a49003fc59ff06"
+  },
+  "fixtures": {
+    "paper": {
+      "path": "docs/evidence/2026-10-04-worktree-integration/theme/fixtures/legacy-mechanisms.v2.json",
+      "sha256": "74c279b4e98615fa374bfc57640b96d612267343011112c42b96c8f2880820b2",
+      "canonicalSha256": "749e9dd17ce3d0324758645fd54fa6c20239b0817b10c64907a3147fc33a43f1",
+      "dimensions": {
+        "height": 18,
+        "tileSize": 32,
+        "width": 32
+      }
+    },
+    "alpine": {
+      "path": "docs/evidence/2026-10-04-worktree-integration/theme/fixtures/legacy-alpine.v2.json",
+      "sha256": "6ee97ad690919a7a99ed21b6064eb9518e48cef0e2afc7ad1f2d3d1025014508",
+      "canonicalSha256": "bcb0bc82ac833c51b5850c1f39f5a805f88471431b3f7b99922447f2b32ec747",
+      "dimensions": {
+        "width": 64,
+        "height": 18,
+        "tileSize": 32
+      }
+    }
+  },
+  "viteOrigin": "http://127.0.0.1:50810",
+  "updatedAt": "2026-10-03T12:16:56.968Z",
+  "browsers": {
+    "chromium": {
+      "paletteCounts": {
+        "glowworm-gouache-v1": {
+          "count": 15,
+          "markers": [
+            "Traveller start",
+            "Exit light",
+            "Rest lantern"
+          ],
+          "excludedSearches": [
+            "Compass windmill",
+            "Quiet crystal"
+          ],
+          "names": [
+            "Traveller start",
+            "Exit light",
+            "Rest lantern",
+            "Limestone slope",
+            "Tilt slide reach",
+            "Sound headlamp reach",
+            "Guiding light colony",
+            "Cave safety lamp",
+            "Glowworm feeding thread",
+            "Cracking limestone ledge",
+            "Low limestone arch",
+            "Upward spikes",
+            "Compass bridge",
+            "Folding bridge",
+            "Prism bridge"
+          ]
+        },
+        "alpine-gouache-v1": {
+          "count": 14,
+          "markers": [
+            "Traveller start",
+            "Exit light",
+            "Rest lantern"
+          ],
+          "excludedSearches": [
+            "Compass windmill",
+            "Quiet crystal"
+          ],
+          "names": [
+            "Traveller start",
+            "Exit light",
+            "Rest lantern",
+            "Limestone slope",
+            "Sound headlamp reach",
+            "Climbable rock wall",
+            "Cracking limestone ledge",
+            "Falling rock reach",
+            "Avalanche chute",
+            "Voice against the blizzard",
+            "Dangerous fall reach",
+            "Voice-set safety piton",
+            "Folding bridge",
+            "Prism bridge"
+          ]
+        },
+        "round-door-gouache-v1": {
+          "count": 11,
+          "markers": [
+            "Traveller start",
+            "Exit light",
+            "Rest lantern"
+          ],
+          "excludedSearches": [
+            "Compass windmill",
+            "Quiet crystal"
+          ],
+          "names": [
+            "Traveller start",
+            "Exit light",
+            "Rest lantern",
+            "Cracking limestone ledge",
+            "Falling rock reach",
+            "Flame vent",
+            "Upward spikes",
+            "Paper gate",
+            "Tilt elevator",
+            "Folding bridge",
+            "Prism bridge"
+          ]
+        }
+      },
+      "caveOutdoorPixelSamples": {
+        "cave": {
+          "camera": {
+            "x": 128.52777777777777,
+            "y": 32,
+            "scale": 0.8231879340277778
+          },
+          "ratio": 1,
+          "samples": [
+            [
+              12,
+              26,
+              36
+            ],
+            [
+              5,
+              15,
+              22
+            ],
+            [
+              18,
+              40,
+              62
+            ],
+            [
+              9,
+              23,
+              37
+            ],
+            [
+              13,
+              31,
+              48
+            ]
+          ]
+        },
+        "outdoor": {
+          "camera": {
+            "x": 128.52777777777777,
+            "y": 32,
+            "scale": 0.8231879340277778
+          },
+          "ratio": 1,
+          "samples": [
+            [
+              245,
+              210,
+              152
+            ],
+            [
+              252,
+              230,
+              188
+            ],
+            [
+              160,
+              190,
+              213
+            ],
+            [
+              87,
+              108,
+              124
+            ],
+            [
+              243,
+              227,
+              206
+            ]
+          ]
+        }
+      }
+    },
+    "webkit": {
+      "paletteCounts": {
+        "glowworm-gouache-v1": {
+          "count": 15,
+          "markers": [
+            "Traveller start",
+            "Exit light",
+            "Rest lantern"
+          ],
+          "excludedSearches": [
+            "Compass windmill",
+            "Quiet crystal"
+          ],
+          "names": [
+            "Traveller start",
+            "Exit light",
+            "Rest lantern",
+            "Limestone slope",
+            "Tilt slide reach",
+            "Sound headlamp reach",
+            "Guiding light colony",
+            "Cave safety lamp",
+            "Glowworm feeding thread",
+            "Cracking limestone ledge",
+            "Low limestone arch",
+            "Upward spikes",
+            "Compass bridge",
+            "Folding bridge",
+            "Prism bridge"
+          ]
+        },
+        "alpine-gouache-v1": {
+          "count": 14,
+          "markers": [
+            "Traveller start",
+            "Exit light",
+            "Rest lantern"
+          ],
+          "excludedSearches": [
+            "Compass windmill",
+            "Quiet crystal"
+          ],
+          "names": [
+            "Traveller start",
+            "Exit light",
+            "Rest lantern",
+            "Limestone slope",
+            "Sound headlamp reach",
+            "Climbable rock wall",
+            "Cracking limestone ledge",
+            "Falling rock reach",
+            "Avalanche chute",
+            "Voice against the blizzard",
+            "Dangerous fall reach",
+            "Voice-set safety piton",
+            "Folding bridge",
+            "Prism bridge"
+          ]
+        },
+        "round-door-gouache-v1": {
+          "count": 11,
+          "markers": [
+            "Traveller start",
+            "Exit light",
+            "Rest lantern"
+          ],
+          "excludedSearches": [
+            "Compass windmill",
+            "Quiet crystal"
+          ],
+          "names": [
+            "Traveller start",
+            "Exit light",
+            "Rest lantern",
+            "Cracking limestone ledge",
+            "Falling rock reach",
+            "Flame vent",
+            "Upward spikes",
+            "Paper gate",
+            "Tilt elevator",
+            "Folding bridge",
+            "Prism bridge"
+          ]
+        }
+      },
+      "caveOutdoorPixelSamples": {
+        "cave": {
+          "camera": {
+            "x": 128.43055555555554,
+            "y": 32,
+            "scale": 0.8233778211805556
+          },
+          "ratio": 1,
+          "samples": [
+            [
+              12,
+              26,
+              36
+            ],
+            [
+              6,
+              16,
+              23
+            ],
+            [
+              18,
+              41,
+              62
+            ],
+            [
+              10,
+              24,
+              38
+            ],
+            [
+              15,
+              32,
+              49
+            ]
+          ]
+        },
+        "outdoor": {
+          "camera": {
+            "x": 128.43055555555554,
+            "y": 32,
+            "scale": 0.8233778211805556
+          },
+          "ratio": 1,
+          "samples": [
+            [
+              246,
+              211,
+              153
+            ],
+            [
+              253,
+              231,
+              189
+            ],
+            [
+              161,
+              191,
+              214
+            ],
+            [
+              88,
+              109,
+              125
+            ],
+            [
+              243,
+              227,
+              205
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sourceSha256After": {
+    "apps/web/scripts/theme-authoring-browser-check.mjs": "000205728e85942db62c1b0c00c09fc884e70b5eaaf1138d2b76678b42f7fb59",
+    "apps/web/scripts/account-browser-fixture.mjs": "c43b26e41e330df3348688c42703d9f9c8a7701eb50a1063b9c5df253ce6e7fa",
+    "apps/web/src/editor/Workshop.tsx": "fb7b8e13a246916be018ace71d54f8a299b99fc078faa4fdb238a6f77363e0d8",
+    "apps/web/src/editor/authoring-policy.ts": "8cc634357cca0355ba3afbbb104741dc1d6a5edfa86a0648931fea57a32c4b7a",
+    "apps/web/src/editor/core/editor-model.ts": "c9f70c6d8d2c1bb6ba5c2c37195bd993ab2abf75f7f6a35ebf608ca46016f017",
+    "apps/web/src/editor/view/browser-draft.ts": "82b979774ace561c60c03c21b130fd4da70d874e164d5ed5a8b8c09b30fda957",
+    "apps/web/src/editor/view/ThemeChangeDialog.tsx": "516d68b96e16959f8e293b2432b5184a50c4887c5a4faf6955de27b374539305",
+    "apps/web/src/editor/view/ThemeFields.tsx": "5604aadfeb385afb5367da5936a6ccb287206aea4bfe434507f93cdb6d86ff3d",
+    "apps/web/src/editor/view/MapCanvas.tsx": "dcaa3382e90a510825e367fa1726d0a9d53ec13ce40ed19c0e6fdd9fe4361a1d",
+    "apps/web/src/editor/view/paper-renderer.ts": "21b1fbf4687597919d9974204f0c1397222af8087862baaeaff8e6d5e285bf01",
+    "apps/web/src/art/alpine-modules.ts": "cb77ce39340be81070467fb1861f467b9428f9216bda4e4f53a330b7824b512c",
+    "apps/web/src/art/cave-scene.ts": "44c2a4209b0bd507f673cbd5a228b1f0bdf7d2fa2e3e9fa579f3b7f6de2e310b",
+    "packages/contracts/src/level-v2.ts": "5d7cdcc4e450fa9902cc659c3f3da15e250b9103a235bfbd020b1434314921b9",
+    "packages/contracts/src/catalogue.ts": "c08776a1935f44ae43fdd6044df24d15bd48e75d71cdd0b39addde0cf4ce5619",
+    "packages/contracts/src/themes.ts": "0becaefe84343ee1790676e1a6f952337dcbf2c104ae0fb3ce1b567cefec1477",
+    "packages/contracts/src/alpine-background.ts": "6c53c7f4f7c79677491c4ef1eb71358babbedd95969770a79050bf9026cf046d",
+    "packages/contracts/dist/level-v2.js": "ecc266b5a8123b15c1f42dc0f6606ddbbc227ea3ddca4e73dd2582a230385710",
+    "packages/contracts/dist/catalogue.js": "47d130eab6c7fa87b9916d60cee4e1b08ad520d417c24e166699f316501b63c5",
+    "packages/contracts/dist/themes.js": "68eaf2c9f87c9e88d1cfa7621e6f02645af3c68aa1351211edd17c49b3baada9",
+    "packages/contracts/dist/alpine-background.js": "d372fa37f0b891b75ddf105368bba667f18d14bdcf1b6a77546352dcdbf8abed",
+    "docs/evidence/2026-09-08-editor/authored-map.v2.json": "4b02885afbf1dfa670d614f85d8b3729f976045c95bd6525a5a49003fc59ff06"
+  },
+  "finishedAt": "2026-10-03T12:16:56.968Z",
+  "failureCount": 0
+}

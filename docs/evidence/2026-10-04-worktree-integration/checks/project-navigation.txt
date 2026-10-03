@@ -1,0 +1,2 @@
+Chromium: direct links, clipboard, history/async recovery, session retry, signed-out/wrong-account denial, explicit leave and retained recovery guard, selected-component authoring checks, title-field focus and untargeted document issues passed
+WebKit: direct links, clipboard, history/async recovery, session retry, signed-out/wrong-account denial, explicit leave and retained recovery guard, selected-component authoring checks, title-field focus and untargeted document issues passed

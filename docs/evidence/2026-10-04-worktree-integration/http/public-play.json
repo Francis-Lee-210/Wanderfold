@@ -1,0 +1,184 @@
+{
+  "status": "passed",
+  "transport": "actual compiled loopback HTTP on isolated port 3002",
+  "database": "swaybound_test",
+  "accounts": 3,
+  "approvedVersions": 2,
+  "oldVersionUnchanged": true,
+  "concurrentResultRetry": [
+    200,
+    201
+  ],
+  "ownerResults": 2,
+  "snapshotHash": "552993f42d1f8c4a9c5375687911956dc178a2883eaab41f1786a407b2859645",
+  "hiddenAndBlockedRejectNewStarts": true,
+  "issuedOfflineResultAccepted": true,
+  "scope": "Synthetic protocol reports and persistence only; no actual gameplay or hardware claim",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/v1/ready",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/sign-up/email",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/sign-in/email",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/sign-up/email",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/sign-in/email",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/sign-up/email",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/sign-in/email",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/author-profile",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/drafts",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/drafts/b709a36b-d021-49fb-b973-342173aec5d5/submissions",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/community/publications/2b21528e-53d5-4695-93b8-2c4865bcf31c/versions/1/play-grants",
+      "status": 404
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/moderation/submissions/b51178ee-de33-4335-bd53-9d47ae868b6a/decision",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/community/publications/2b21528e-53d5-4695-93b8-2c4865bcf31c/versions/1",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/community/publications/2b21528e-53d5-4695-93b8-2c4865bcf31c/versions/1/play-grants",
+      "status": 201
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/drafts/b709a36b-d021-49fb-b973-342173aec5d5",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/drafts/b709a36b-d021-49fb-b973-342173aec5d5/submissions",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/moderation/submissions/0da9b64e-727c-469a-b03b-9c200624f9e8/decision",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/community/publications/2b21528e-53d5-4695-93b8-2c4865bcf31c",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/community/publications/2b21528e-53d5-4695-93b8-2c4865bcf31c/versions/1",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/community/play-grants/154b5166-6d21-40a5-a7aa-759e153d97fc/results",
+      "status": 401
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/community/play-grants/154b5166-6d21-40a5-a7aa-759e153d97fc/results",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/community/play-grants/154b5166-6d21-40a5-a7aa-759e153d97fc/results",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/community/play-grants/154b5166-6d21-40a5-a7aa-759e153d97fc/results",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/community/play-grants/154b5166-6d21-40a5-a7aa-759e153d97fc/results",
+      "status": 409
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/author/publications/2b21528e-53d5-4695-93b8-2c4865bcf31c/play-results",
+      "status": 404
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/author/publications/2b21528e-53d5-4695-93b8-2c4865bcf31c/play-results",
+      "status": 401
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/author/publications/2b21528e-53d5-4695-93b8-2c4865bcf31c/visibility",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/community/publications/2b21528e-53d5-4695-93b8-2c4865bcf31c/versions/1/play-grants",
+      "status": 404
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/community/play-grants/154b5166-6d21-40a5-a7aa-759e153d97fc/results",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/moderation/publications/2b21528e-53d5-4695-93b8-2c4865bcf31c/visibility",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/community/publications/2b21528e-53d5-4695-93b8-2c4865bcf31c/versions/1/play-grants",
+      "status": 404
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/community/play-grants/154b5166-6d21-40a5-a7aa-759e153d97fc/results",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/author/publications/2b21528e-53d5-4695-93b8-2c4865bcf31c/play-results?version=1",
+      "status": 200
+    }
+  ]
+}

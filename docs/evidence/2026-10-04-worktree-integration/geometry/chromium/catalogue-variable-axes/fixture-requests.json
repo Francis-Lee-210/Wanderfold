@@ -1,0 +1,39 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/v1/me",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/me",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/drafts",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/drafts",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/drafts/36be5fda-02eb-4d76-a8c3-77c938bb10cd",
+    "status": 200,
+    "revision": 1,
+    "contentHash": "12f187aa74d93bed2a8483659123034b5364280d640433b66683f03e3176ba95"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/me",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/me",
+    "status": 200
+  }
+]
