@@ -118,9 +118,10 @@ the passing full run above, executed with all source and tests fixed.
   consolidated evidence. Each behavior change can be reverted individually
   without discarding the other fixes. No push, PR or merge was performed.
 
-Both Profile builds are ready. Installation is pending the owner's Save and
-leave confirmation; the iPhone also currently requires unlocking. No app was
-closed or overwritten during these checks.
+Both Profile builds were ready at the end of these checks. They were
+subsequently delivered, followed by the haptic/slide update at `339487f`.
+See [the final delivery record](../2026-10-04-mobile-pr-delivery/README.md) for
+the installation and save-preservation evidence.
 
 Real-device calibration time, clap comfort and perceived scene loudness still
 require the owner's test pass. A successful build/launch is not that acceptance.

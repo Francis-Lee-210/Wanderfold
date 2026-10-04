@@ -1,7 +1,9 @@
 # Recording haptics and slide entry follow-up
 
 Branch: `fix/130-mobile-scene-polish`. Starting commit: `764e96f`.
-Local fixes and device-test packages only; no push, PR or merge.
+The implementation phase used local fixes and device-test packages only.
+Subsequent owner-authorized publication checks and delivery are recorded in
+[the PR delivery record](../2026-10-04-mobile-pr-delivery/README.md).
 
 ## Changes and audit scope
 
@@ -72,5 +74,8 @@ Physical slide usability and recording-time vibration remain owner device-test
 acceptance items. The recording change is isolated in local commit `258188d`;
 the slide change and this evidence form a separate reversible commit.
 
-Both Profile packages are ready. Installation awaits the owner saving and
-leaving active gameplay; no phone input was sent during this investigation.
+Both Profile packages were subsequently installed and launched on the connected
+Android phone and iPhone after the owner's explicit installation request. Both
+alternating campaign-save slots on each device were backed up and confirmed
+byte-identical before and after installation. No gameplay input was sent.
+Physical acceptance remains separate from installation and launch.
