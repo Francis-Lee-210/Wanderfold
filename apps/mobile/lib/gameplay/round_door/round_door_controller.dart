@@ -181,10 +181,11 @@ class RoundDoorController extends ChangeNotifier {
       'volcanic-props-v2',
       'flame-frames-v1',
     },
-    if (run.section.zone == 'causeway') ...{
+    if (run.section.document.entities.any(
+      (entity) => entity.kind == ComponentKind.crumblingLedge,
+    ))
       'basalt-crumble-v2',
-      'painted-fluids-v1',
-    },
+    if (run.section.zone == 'causeway') 'painted-fluids-v1',
     if (['ash', 'companions'].contains(run.section.zone)) 'pressure-plate-v1',
     if (run.section.zone == 'return') ...{
       'obsidian-portal-v1',
