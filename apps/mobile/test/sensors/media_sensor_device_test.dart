@@ -6,7 +6,9 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/sensors/media_sensor_device.dart';
+import 'package:journalocracy_mobile/gameplay/game_haptics.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/cavern_capture.dart';
+import 'package:journalocracy_mobile/gameplay/world/level_simulation.dart';
 import 'package:record/record.dart';
 import 'package:swaybound_sensors/swaybound_sensors.dart';
 
@@ -185,6 +187,86 @@ void main() {
     expect(recorder.config!.noiseSuppress, false);
     expect(recorder.config!.autoGain, false);
   });
+  for (final extractPitch in [true, false]) {
+    test(
+      'iOS capture permits gameplay haptics with pitch=$extractPitch',
+      () async {
+        debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+        addTearDown(() => debugDefaultTargetPlatformOverride = null);
+        final input = MediaSensorDevice(
+          native: FixtureNative(),
+          extractPitch: extractPitch,
+          recorderFactory: () => recorder,
+        );
+        addTearDown(input.dispose);
+        final pulses = <String>[];
+        final messenger =
+            TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+        messenger.setMockMethodCallHandler(SystemChannels.platform, (
+          call,
+        ) async {
+          if (call.method == 'HapticFeedback.vibrate') {
+            pulses.add(call.arguments as String);
+          }
+          return null;
+        });
+        addTearDown(
+          () =>
+              messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+        );
+        final haptics = GameHaptics();
+        addTearDown(haptics.cancel);
+        await input.start({SensorFamily.microphone}, 1);
+        // Verify the serialized native contract: iOS otherwise drops these
+        // Flutter feedback requests while the microphone remains active.
+        expect(
+          (recorder.config!.toMap()['iosConfig']
+              as Map)['allowHapticsAndSystemSoundsDuringRecording'],
+          isTrue,
+        );
+        haptics.events([LevelEvent.jumped]);
+        await Future<void>.delayed(Duration.zero);
+        haptics.events([LevelEvent.landed]);
+        await Future<void>.delayed(Duration.zero);
+        haptics.events([LevelEvent.mechanismActivated]);
+        await Future<void>.delayed(Duration.zero);
+        expect(pulses, [
+          'HapticFeedbackType.selectionClick',
+          'HapticFeedbackType.lightImpact',
+          'HapticFeedbackType.mediumImpact',
+        ]);
+        expect(recorder.disposed, isFalse);
+        expect(recorder.config!.echoCancel, isFalse);
+        expect(recorder.config!.noiseSuppress, isFalse);
+        haptics.enabled = false;
+        haptics.events([LevelEvent.jumped]);
+        await Future<void>.delayed(Duration.zero);
+        expect(pulses, hasLength(3));
+      },
+    );
+  }
+  test(
+    'Android recording configuration is unchanged by the iOS haptic fix',
+    () async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+      await device.start({SensorFamily.microphone}, 1);
+      // Freeze the complete pre-fix native payload, including Android focus,
+      // interruption and stream settings, rather than checking only one flag.
+      expect(
+        recorder.config!.toMap(),
+        const RecordConfig(
+          encoder: AudioEncoder.pcm16bits,
+          sampleRate: 16000,
+          numChannels: 1,
+          autoGain: false,
+          echoCancel: false,
+          noiseSuppress: false,
+          streamBufferSize: 1600,
+        ).toMap(),
+      );
+    },
+  );
   test('P2 processing is opt-in and keeps PCM derived-only capture', () async {
     final experimental = MediaSensorDevice(
       native: FixtureNative(),

@@ -3,6 +3,8 @@ import 'dart:math' as math;
 
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter/widgets.dart';
 import 'package:record/record.dart';
 import 'package:swaybound_sensors/swaybound_sensors.dart';
@@ -186,6 +188,12 @@ class MediaSensorDevice with WidgetsBindingObserver implements SensorDevice {
           echoCancel: experimentalEchoCancellation,
           noiseSuppress: experimentalEchoCancellation,
           streamBufferSize: 1600,
+          // iOS otherwise suppresses jump/landing feedback while listening.
+          // Keep every other platform's recording configuration unchanged.
+          iosConfig: IosRecordConfig(
+            allowHapticsAndSystemSoundsDuringRecording:
+                !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS,
+          ),
         ),
       );
       if (!_current(generation)) return;
