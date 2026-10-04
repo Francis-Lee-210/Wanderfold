@@ -70,7 +70,7 @@ async function selectEntity(page, e) {
 }
 async function installObservers(page) {
   await page.addInitScript(ferryRoles => {
-    const observation = window.__universalObservation = { camera: null, editorImages: {}, playerImages: {}, playerDraws: 0, editorFerries: {}, playerFerries: {} }
+    const observation = window.__universalObservation = { camera: null, editorImages: {}, playerImages: {}, playerDraws: 0, editorPaperDraws: 0, playerPaperDraws: 0, editorFerries: {}, playerFerries: {} }
     const transforms = new WeakMap()
     for (const method of ['setTransform', 'translate', 'scale', 'drawImage']) {
       const original = CanvasRenderingContext2D.prototype[method]
@@ -82,10 +82,17 @@ async function installObservers(page) {
           if (method === 'translate' && state && !state.translated) { state.translated = true; observation.camera = { x: args[0], y: args[1], scale: null } }
           if (method === 'scale' && state?.translated && !state.scaled) { state.scaled = true; observation.camera.scale = args[0] }
         }
+        if (method === 'drawImage') {
+          if (label.startsWith('Playable level.')) observation.playerDraws++
+          if (args[0] instanceof HTMLCanvasElement) {
+            if (label === 'Level map canvas') observation.editorPaperDraws++
+            else if (label.startsWith('Playable level.')) observation.playerPaperDraws++
+          }
+        }
         if (method === 'drawImage' && args[0] instanceof HTMLImageElement && args[0].src.includes('/art/')) {
           const images = label === 'Level map canvas' ? observation.editorImages : label.startsWith('Playable level.') ? observation.playerImages : null
           if (images) {
-            const path = new URL(args[0].src).pathname; images[path] = (images[path] ?? 0) + 1; if (label.startsWith('Playable level.')) observation.playerDraws++
+            const path = new URL(args[0].src).pathname; images[path] = (images[path] ?? 0) + 1
             const role = ferryRoles[path + '::' + args.slice(1, 5).join(',')]
             if (role && args.length === 9) {
               const ferries = label === 'Level map canvas' ? observation.editorFerries : observation.playerFerries
@@ -359,6 +366,7 @@ async function runScene(browserName, browser, entry) {
       await transportReachChecks(page, d, result)
       result.rendering = await page.evaluate(() => window.__universalObservation)
       assert.ok(result.rendering.playerDraws)
+      if (d.assetPackId === 'paper-theatre-v1') assert.ok(result.rendering.editorPaperDraws && result.rendering.playerPaperDraws, 'Paper vector sprites are rasterized to Canvas and actually drawn in both editor and player.')
       if (d.assetPackId !== 'paper-theatre-v1') {
         const rolePrefix = d.themeId === 'alpine-rain' ? 'rain-' : d.themeId === 'round-door-volcanic' ? 'volcanic-' : ''
         for (const part of ['left', 'middle', 'right', 'dock']) { const role = `${rolePrefix}shared-ferry-${part}`; assert.ok(result.rendering.editorFerries[role], `Editor actually draws ${role}`); assert.ok(result.rendering.playerFerries[role], `Player actually draws ${role}`) }
