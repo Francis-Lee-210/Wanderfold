@@ -238,9 +238,13 @@ registry. See [direct geometry and moving Shores](../../docs/SWAYBOUND_EDITOR_EN
 
 Production builds use relative, same-origin API URLs and reject a nonempty
 `VITE_API_ORIGIN`. Fastify serves the build, including a content-hashed shared
-Dart runtime. Hosted account pages retain all account actions and direct users
-to their email inbox instead of the local capture viewer. See
-[deployment configuration and acceptance](../../GUIDE.md). The local-only
+Dart runtime. Account pages retain all account actions and direct users to
+their email inbox.
+The Web UI has no local inbox links or development-only mail copy in any mode.
+The separate API capture viewer remains a developer/CI utility for isolated
+verification and recovery tests; production uses Resend and disables that viewer.
+See the [mail UI and CI checks](../../docs/evidence/2026-10-04-paper-web/ci42-and-mail-ui/README.md)
+and [deployment configuration and acceptance](../../GUIDE.md). The local-only
 `node apps/web/scripts/deployment-browser-check.mjs` checks the actual production
 bundle with a dedicated test database; it does not prove public HTTPS or email delivery.
 
@@ -525,7 +529,7 @@ The signed-out page focuses on sign-in and registration; it no longer displays t
 
 Choose **Username**, **Email**, or **Username + email** when registering. Sign in with **Username or email** and a password. Email-bearing registrations verify the supplied email before first sign-in. A username-only account can start authoring immediately, has no public email/verified-email badge, and can later add a recovery address. Usernames contain 3–30 letters/numbers/dots/hyphens/underscores, start with a letter or number, and are case-insensitive.
 
-The collection's **Account settings** link opens `/account`. Add/change a username or email, or change the password, using the current password. A new email stays pending until confirmed from Local Inbox; its link lasts one hour. The original login works meanwhile, and confirmation signs sessions out before the new email is used. The account ID and owned stages are retained. Changing password keeps this session and revokes other sessions. **Forgot password?** accepts an email only; recovery is available after that real email has been verified.
+The collection's **Account settings** link opens `/account`. Add/change a username or email, or change the password, using the current password. A new email stays pending until confirmed from your email inbox; its link lasts one hour. The original login works meanwhile, and confirmation signs sessions out before the new email is used. The account ID and owned stages are retained. Changing password keeps this session and revokes other sessions. **Forgot password?** accepts an email only; recovery is available after that real email has been verified.
 
 ## Local community
 

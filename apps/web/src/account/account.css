@@ -38,7 +38,6 @@
 .auth-submit { width: 100%; padding: 12px 16px; text-align: left; margin: 2px 0 12px; }
 .auth-submit span { float: right; }
 .auth-links { display: flex; flex-wrap: wrap; margin: 8px -10px 20px; font-size: 12px; }
-.mail-link { color: inherit; text-underline-offset: 4px; font-size: 12px; }
 .account-footnote { font-size: 11px; opacity: .7; margin-top: 18px; }
 .account-error,.account-notice { padding: 13px 16px; line-height: 1.5; border-left: 3px solid #a64b42; background: #edd5c9; border-radius: 2px; }
 .account-notice { border-color: #548574; background: #e1e7d8; }

@@ -11,8 +11,8 @@ import { communityReturnTo } from '../community/signin-return'
 type Mode = 'signin' | 'signup' | 'verifyPending' | 'requestReset' | 'reset'
 type Action = 'signin' | 'signup' | 'resend' | 'requestReset' | 'reset'
 type RegistrationMethod = 'username' | 'email' | 'both'
-const inbox = import.meta.env.PROD ? 'your email inbox (including spam)' : 'the local inbox'
-const deliveryNote = import.meta.env.PROD ? ' Delivery may take a few minutes. If nothing arrives, request a new link later.' : ' No external email is sent.'
+const inbox = 'your email inbox (including spam)'
+const deliveryNote = ' Delivery may take a few minutes. If nothing arrives, request a new link later.'
 
 function actionError(failure: unknown, action: Action): string {
   if (!(failure instanceof RequestError)) return errorMessage(failure)
@@ -121,7 +121,7 @@ export function AuthGate({ onAuthenticated, resetToken, onResetComplete, returnT
     <SiteHeader active="signin" />
     <div className="account-access-layout">
     <section className="account-story"><PaperArch /><p className="eyebrow">A SMALL STAGE. A WORLD IN MOTION.</p><h1>Wander further. <br/>Unfold your world.</h1><p>Follow the light on your phone. Bring a little of that wonder back to a page of your own.</p><span className="account-story-caption">PLAY ON MOBILE <span aria-hidden="true">·</span> CREATE ON THE WEB</span></section>
-    <section className="account-form-panel" aria-label="Account access" aria-busy={busy}><h2 data-page-focus tabIndex={-1}>{({ signin: 'Sign in', signup: 'Create account', verifyPending: registeredWithEmail ? (import.meta.env.PROD ? 'Check your email inbox.' : 'Check your local inbox.') : 'Ready to sign in.', requestReset: 'Recover your password', reset: 'Set a new password' })[mode]}</h2><p>{mode === 'signup' ? 'Choose how you want to sign in.' : mode === 'signin' ? 'Open your saved stages with your username or email.' : mode === 'verifyPending' ? registeredWithEmail ? 'Verify your email, then sign in to your workshop.' : 'Use your username and password to open your workshop.' : 'Password recovery is available only for accounts with an email address.'}</p>
+    <section className="account-form-panel" aria-label="Account access" aria-busy={busy}><h2 data-page-focus tabIndex={-1}>{({ signin: 'Sign in', signup: 'Create account', verifyPending: registeredWithEmail ? 'Check your email inbox.' : 'Ready to sign in.', requestReset: 'Recover your password', reset: 'Set a new password' })[mode]}</h2><p>{mode === 'signup' ? 'Choose how you want to sign in.' : mode === 'signin' ? 'Open your saved stages with your username or email.' : mode === 'verifyPending' ? registeredWithEmail ? 'Verify your email, then sign in to your workshop.' : 'Use your username and password to open your workshop.' : 'Password recovery is available only for accounts with an email address.'}</p>
       {mode !== 'verifyPending' && <form ref={form} onSubmit={event => { void submit(event) }}><fieldset disabled={busy}>
         {mode === 'signup' && <div className="registration-method" role="group" aria-label="Registration method">{([['username', 'Username'], ['email', 'Email'], ['both', 'Username + email']] as const).map(([value, label]) => <label key={value}><input type="radio" name="registrationMethod" value={value} checked={registrationMethod === value} onChange={() => { setRegistrationMethod(value); setError('') }} />{label}</label>)}</div>}
         {mode === 'signup' && <label>Your name<input name="name" autoComplete="name" maxLength={80} required /></label>}
@@ -147,7 +147,7 @@ export function AuthGate({ onAuthenticated, resetToken, onResetComplete, returnT
       </fieldset></form>}
       {error && <p id={errorId} role="alert" className="account-error">{error}</p>}{notice && <p role="status" className="account-notice">{notice}</p>}
       <div className="auth-links">{mode !== 'signin' && <button disabled={busy} onClick={() => switchMode('signin')}>Back to sign in</button>}{mode === 'signin' && <><button disabled={busy} onClick={() => switchMode('signup')}>Create an account</button><button disabled={busy} onClick={() => switchMode('requestReset')}>Forgot password?</button></>}{(mode === 'signin' || (mode === 'verifyPending' && registeredWithEmail)) && <button disabled={busy} onClick={() => { void resend() }}>Resend verification</button>}{mode === 'reset' && <button disabled={busy} onClick={() => switchMode('requestReset')}>Request a new recovery link</button>}</div>
-      {import.meta.env.PROD ? <p className="account-footnote">Use an email address you can access and a password unique to this workshop. Verification and recovery links expire within one hour. Check spam if a message is delayed.</p> : <><a className="mail-link" href="http://127.0.0.1:8025/" target="_blank" rel="noreferrer">Open local inbox ↗</a><p className="account-footnote">This inbox is for local development and testing. No external email is sent.<br/>Use a test address and a password unique to this workshop.</p></>}
+      <p className="account-footnote">Use an email address you can access and a password unique to this workshop. Verification and recovery links expire within one hour. Check spam if a message is delayed.</p>
     </section>
     </div>
   </main>

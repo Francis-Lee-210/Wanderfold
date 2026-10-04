@@ -9,7 +9,7 @@ import { chromium } from 'playwright'
 import { createServer } from 'vite'
 import { installAccountBrowserFixture } from './account-browser-fixture.mjs'
 import { componentDefaults, createLevelV2, parseLevelV2, validateLevelV2 } from '@journalocracy/contracts'
-import { MEASUREMENT_VERSION, measure, waitForPlayableRuntime } from './issue50-browser-utils.mjs'
+import { MEASUREMENT_VERSION, measure, preparePlayAction, waitForPlayableRuntime } from './issue50-browser-utils.mjs'
 
 const webRoot = process.env.ISSUE50_WEB_ROOT ?? fileURLToPath(new URL('..', import.meta.url))
 const output = process.env.ISSUE50_PERFORMANCE_OUTPUT ?? fileURLToPath(new URL('../../../docs/evidence/2026-09-29-issue50/performance.json', import.meta.url))
@@ -101,8 +101,9 @@ try {
         await page.locator('.resize-analysis').getByText(new RegExp(`^Proposed boundary:.*${proposed} × ${document.dimensions.height} cells\\.$`)).waitFor()
         await page.getByRole('button', { name: 'Cancel resize' }).click()
       })
+      const play = await preparePlayAction(page)
       observations.previewOpening = await measure(page, async () => {
-        await page.getByRole('button', { name: 'Play here' }).click()
+        await play.click()
         await waitForPlayableRuntime(page)
       })
       await page.getByRole('dialog').getByRole('button', { name: /^Return to editor(?: ↗)?$/ }).click()

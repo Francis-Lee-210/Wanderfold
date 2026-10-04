@@ -9,7 +9,7 @@ import { createServer } from 'vite'
 import { loadLocalEnvironment, readConfig } from '../../api/dist/config.js'
 import { buildApp } from '../../api/dist/app.js'
 import { createServices } from '../../api/dist/services.js'
-import { waitForPlayableRuntime } from './issue50-browser-utils.mjs'
+import { preparePlayAction, waitForPlayableRuntime } from './issue50-browser-utils.mjs'
 
 const root = fileURLToPath(new URL('../../..', import.meta.url))
 const webRoot = fileURLToPath(new URL('..', import.meta.url))
@@ -93,7 +93,7 @@ async function rejectBlockedRuntime(browser, client) {
     await page.getByRole('button', { name: 'Save draft' }).waitFor()
     await page.getByLabel('Import level JSON').setInputFiles(join(root, 'docs/evidence/2026-09-08-editor/authored-map.v2.json'))
     await page.getByText('Imported as an editable V2 document.').waitFor()
-    await page.getByRole('button', { name: 'Play here' }).click()
+    await (await preparePlayAction(page)).click()
     await assert.rejects(waitForPlayableRuntime(page), /Desktop playtest failed:.*could not load/)
     assert.equal(blocked, true, 'The runtime request must actually have been blocked')
   } finally { await context.close() }
@@ -136,18 +136,18 @@ async function journey(browserType, name) {
     await authorPage.getByRole('button', { name: 'Apply resize' }).click()
     await authorPage.getByText('Current map: 34 × 18.').waitFor()
     await authorPage.getByRole('button', { name: 'Save draft' }).click()
-    await authorPage.getByText('Saved to the local database · revision 2').waitFor()
+    await authorPage.getByText('Saved · revision 2', { exact: true }).waitFor()
     const saved = await (await request(author, `/api/v1/drafts/${draft.id}`)).json()
     assert.equal(saved.revision, 2)
     assert.equal(saved.document.dimensions.width, 34)
     assert.ok(saved.document.entities.length >= 3, 'Palette placement must persist with the playable map')
     await authorPage.screenshot({ path: join(evidence, `${name}-working-draft.png`), fullPage: true })
 
-    await authorPage.getByRole('button', { name: 'Play here' }).click()
+    await (await preparePlayAction(authorPage)).click()
     await waitForPlayableRuntime(authorPage)
     await authorPage.screenshot({ path: join(evidence, `${name}-browser-playtest.png`), fullPage: true })
     await authorPage.getByRole('button', { name: 'Return to editor', exact: true }).click()
-    await authorPage.getByRole('button', { name: 'Phone playtest & results' }).click()
+    await (await preparePlayAction(authorPage, 'phone')).click()
     const playtestResponse = authorPage.waitForResponse(response => response.url().endsWith('/api/v1/playtest-sessions') && response.request().method() === 'POST')
     await authorPage.getByRole('button', { name: 'Create playtest' }).click()
     const createdPlaytest = await (await playtestResponse).json()
@@ -190,14 +190,14 @@ async function journey(browserType, name) {
     await authorPage.getByLabel('Level title').fill(`${name} later draft edit`)
     await authorPage.getByLabel('Level title').press('Tab')
     await authorPage.getByRole('button', { name: 'Save draft' }).click()
-    await authorPage.getByText('Saved to the local database · revision 3').waitFor()
+    await authorPage.getByText('Saved · revision 3', { exact: true }).waitFor()
     const detail = await (await request(author, `/api/v1/playtest-sessions/${sessions.sessions[0].id}`)).json()
     assert.equal(detail.currentDraftRevision, 3)
     assert.equal(detail.session.snapshot.contentHash, snapshot.contentHash)
     assert.equal(detail.results.length, 1)
     assert.equal(detail.results[0].snapshotId, snapshot.id)
     assert.equal(detail.results[0].clientClaimed, true)
-    await authorPage.getByRole('button', { name: 'Phone playtest & results' }).click()
+    await (await preparePlayAction(authorPage, 'phone')).click()
     await authorPage.getByText('A newer saved draft exists (revision 3).').waitFor()
     await authorPage.getByText('Client-reported pass').waitFor()
     await authorPage.screenshot({ path: join(evidence, `${name}-result-after-draft-edit.png`), fullPage: true })
