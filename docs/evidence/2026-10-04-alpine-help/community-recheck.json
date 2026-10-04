@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "generatedAt": "2026-10-04T04:51:52.726Z",
+  "scope": "Real local Fastify API and dedicated PostgreSQL swaybound_test; authenticated browser journeys; no production service used.",
+  "results": [
+    {
+      "browser": "chromium",
+      "postId": "8e554467-8118-4bf1-b240-0e736f4bd491",
+      "publicationId": "ee85f2ef-6bb9-4ee4-a0fc-38841930ac77",
+      "reviewCountAtRanking": 5,
+      "rankingScore": 3.4,
+      "guestFeedbackVisible": true,
+      "numericFloorCursorContinued": true,
+      "accountSwitchClearsPostAndReply": true,
+      "expiredSessionClearsPost": true,
+      "keyboardTitleEntry": true,
+      "voteWithdrawalAndRestore": true,
+      "reviewUpdateRemovalAndRepublish": true,
+      "failedFloorEditRetainedAndRetried": true,
+      "narrowViewportScreenshot": "chromium-forum-floors-390.png",
+      "browserErrors": 0
+    },
+    {
+      "browser": "webkit",
+      "postId": "6dce75b8-0f04-4147-b097-5378b4f6331f",
+      "publicationId": "6bc59976-bf54-432b-8a64-c90cef9f0614",
+      "reviewCountAtRanking": 5,
+      "rankingScore": 3.4,
+      "guestFeedbackVisible": true,
+      "numericFloorCursorContinued": true,
+      "accountSwitchClearsPostAndReply": true,
+      "expiredSessionClearsPost": true,
+      "keyboardTitleEntry": true,
+      "voteWithdrawalAndRestore": true,
+      "reviewUpdateRemovalAndRepublish": true,
+      "failedFloorEditRetainedAndRetried": true,
+      "narrowViewportScreenshot": "webkit-forum-floors-390.png",
+      "browserErrors": 0
+    }
+  ]
+}
