@@ -60,6 +60,9 @@ runs followed the successful full check and build with production sources frozen
 All 24 screenshots referenced recursively by the passed reports are archived.
 Archived console logs omit trailing whitespace only.
 
+[Independent Standards and Spec review](./code-review.md) found no actionable
+issues on the fixed Main-to-evidence range. It does not replace teammate approval.
+
 ## Browser coverage and boundaries
 
 Chromium **153.0.8010.12** and automated WebKit **26.6** ran both matrices.
