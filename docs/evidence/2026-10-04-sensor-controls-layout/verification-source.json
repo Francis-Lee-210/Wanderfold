@@ -1,0 +1,29 @@
+{
+  "baseCommit": "11bf9199dc576a0704541db372fa9bf223391fba",
+  "branch": "fix/sensor-controls-scroll",
+  "browserFinishedAt": "2026-10-03T14:53:58.205Z",
+  "compiledRuntimeSha256": "019e217dc9b2f5eb8e4863b163ba9cab213d216f4e6fe32379770f2341befdb1",
+  "sourceSha256": {
+    "apps/web/src/desktop-playtest/PlaytestDialog.tsx": "945f2186e7c1755f59df1be16e45ff92291c042c2d9d677f9fa94193c9746c63",
+    "apps/web/src/desktop-playtest/SensorControls.tsx": "c440a780291b5b9f1c68051f43edc27c45bbee28a283ce3b5725b7fcb0344121",
+    "apps/web/src/desktop-playtest/desktop-playtest.css": "6a5fcf6707e75bcfab52b81334c8f8b8381983fb4edb8e0f094e6819af9a4d2d",
+    "apps/web/src/desktop-playtest/sensor-controls.css": "df3a0c1726ba465468878346477dbe05f28f81512d960e07cdb7565c6daa75b9",
+    "apps/web/scripts/sensor-controls-browser-check.mjs": "d40cdab79ccd8898f945d0895dd2661a0b8812ef094b4a3bcc25bd1c5d70e741",
+    "apps/web/scripts/sensor-fixtures.mjs": "234a89e9d92eeffb449886f951c96bcfc882ce0aa397f3f56c9261b595547653"
+  },
+  "browserJourneysPassed": 8,
+  "layoutCasesPassed": 10,
+  "archivedScreenshots": [
+    "chromium-tilt-layout-scroll-1280x720.png",
+    "chromium-tilt-layout-scroll-1024x768.png",
+    "chromium-tilt-layout-scroll-900x600.png",
+    "chromium-tilt-layout-scroll-1024x576-layout-125-percent.png",
+    "chromium-tilt-layout-scroll-390x844-stacked.png",
+    "webkit-tilt-layout-scroll-1280x720.png",
+    "webkit-tilt-layout-scroll-1024x768.png",
+    "webkit-tilt-layout-scroll-900x600.png",
+    "webkit-tilt-layout-scroll-1024x576-layout-125-percent.png",
+    "webkit-tilt-layout-scroll-390x844-stacked.png"
+  ],
+  "reportSha256": "b3356323e3a68d37533f0ae77892ea7c660616e136831a5e5c67ce2c722a6198"
+}

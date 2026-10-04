@@ -1,22 +1,28 @@
-.desktop-playtest-dialog { border: 1px solid #223c4240; border-radius: 14px; padding: 0; width: min(1440px, 96vw); max-width: 96vw; max-height: 94dvh; color: #223c42; background: #f9f3e6; box-shadow: 0 24px 100px #12232366; }
+.desktop-playtest-dialog { border: 1px solid #223c4240; border-radius: 14px; padding: 0; width: min(1440px, 96vw); max-width: 96vw; height: min(900px, 94dvh); max-height: 94dvh; overflow: hidden; color: #223c42; background: #f9f3e6; box-shadow: 0 24px 100px #12232366; }
+.desktop-playtest-dialog[open] { display: flex; flex-direction: column; }
 .desktop-playtest-dialog::backdrop { background: #15282acc; }
 .desktop-playtest-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; gap: 24px; border-bottom: 1px solid #223c4226; }
+.desktop-playtest-dialog > .desktop-playtest-header, .desktop-playtest-dialog > .desktop-playtest-footer { flex-shrink: 0; }
+.desktop-playtest-dialog > .paper-dialog__body-shell { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; }
+.desktop-playtest-dialog .desktop-playtest-content { display: flex; flex-direction: column; flex: 1; min-height: 0; padding: 0; overflow: hidden; }
 .desktop-playtest-eyebrow { font-size: 10px; letter-spacing: 1.8px; color: #526864; }
 .desktop-playtest-header h2 { font: 28px Georgia, serif; margin: 5px 0 0; overflow-wrap: anywhere; }
 .desktop-playtest-header button { border: 1px solid #223c4233; flex-shrink: 0; }
-.desktop-playtest-body { display: grid; grid-template-columns: minmax(0, 1fr) 265px; }
+.desktop-playtest-body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; flex: 1; min-height: 0; }
 .desktop-playtest-body.desktop-playtest-body--movement { grid-template-columns: minmax(0, 1fr); }
-.desktop-playtest-stage { min-width: 0; align-self: start; display: flex; flex-direction: column; background: #e6e1d4; }
-@media (min-width: 701px) { .desktop-playtest-stage { position: sticky; top: 0; } }
+.desktop-playtest-stage { min-width: 0; min-height: 0; display: flex; flex-direction: column; background: #e6e1d4; }
 .desktop-playtest-runbar { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; gap: 8px; font-size: 12px; border-bottom: 1px solid #223c4226; }
-.desktop-playtest-runbar > div { display: flex; }
-.desktop-playtest-scene { position: relative; flex: 1; min-height: 300px; }
-.desktop-playtest-scene canvas { display: block; width: 100%; height: 100%; min-height: 300px; max-height: 65dvh; aspect-ratio: 16 / 9; outline-offset: -3px; }
+.desktop-playtest-runbar > div { display: flex; gap: 4px; }
+.desktop-playtest-scene { position: relative; flex: 1; min-height: 0; }
+.desktop-playtest-scene canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; min-height: 0; max-height: none; outline-offset: -3px; }
 .desktop-playtest-overlay { position: absolute; inset: 0; background: #162b3266; display: grid; place-items: center; }
 .desktop-playtest-overlay > div { background: #f9f3e6; border-radius: 10px; padding: 28px 36px; text-align: center; box-shadow: 0 10px 40px #162b3240; }
 .desktop-playtest-overlay h3 { font: 28px Georgia, serif; margin-bottom: 12px; }
-.desktop-playtest-caption { display: flex; justify-content: space-between; gap: 20px; padding: 12px 18px; color: #526864; font-size: 11px; }
-.desktop-playtest-controls { padding: 18px; border-left: 1px solid #223c4226; max-height: 72dvh; overflow-y: auto; font-size: 12px; line-height: 1.5; }
+.desktop-playtest-caption { display: flex; justify-content: space-between; gap: 20px; padding: 12px 18px; color: var(--paper-muted, #526864); font-size: 12px; }
+.desktop-playtest-controls { min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-gutter: stable; padding: 0 16px 16px; border-left: 1px solid var(--paper-border, #C1C9B8); font-size: 13px; line-height: 1.5; }
+.desktop-playtest-controls > .guide-heading { position: sticky; top: 0; z-index: 1; margin: 0 -16px 12px; padding: 14px 16px 10px; background: var(--paper-surface, #FFF9ED); border-bottom: 1px solid var(--paper-border, #C1C9B8); }
+.desktop-playtest-controls > .guide-heading h3 { margin: 0; }
+.desktop-playtest-movement-note { padding: 0 18px 14px; margin: 0; color: var(--paper-muted, #526864); font-size: 12px; }
 .desktop-playtest-controls h3 { font: 21px Georgia, serif; margin-bottom: 10px; }
 .desktop-playtest-muted { color: #526864; }
 .desktop-playtest-channel { margin: 16px 0; padding: 10px 12px; border: 1px solid #223c4233; border-radius: 6px; min-width: 0; }
@@ -43,12 +49,25 @@
 .desktop-playtest-loading { min-height: 320px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .desktop-playtest-error { padding: 12px 20px; color: #9c3535; }
 .desktop-playtest-launch-error { position: fixed; bottom: 48px; right: 24px; max-width: min(580px, 90vw); white-space: normal; padding: 14px; background: #f9f3e6; border: 1px solid #aa5250; border-radius: 6px; z-index: 20; box-shadow: 0 4px 18px #223c4226; }
-@media (max-width: 1020px) { .desktop-playtest-body { grid-template-columns: minmax(0, 1fr) 225px; } .desktop-playtest-header { padding: 14px 18px; } .desktop-playtest-caption { flex-direction: column; gap: 4px; } .desktop-playtest-runbar { flex-wrap: wrap; } }
+@media (max-width: 1020px) { .desktop-playtest-body { grid-template-columns: minmax(0, 1fr) 280px; } .desktop-playtest-header { padding: 14px 18px; } .desktop-playtest-caption { flex-direction: column; gap: 4px; } .desktop-playtest-runbar { flex-wrap: wrap; } }
 
 .desktop-playtest-controls:focus-visible { outline: 2px solid #9d803e; outline-offset: -3px; }
-.desktop-playtest-live-status { padding: 10px 12px; margin-top: 14px; border-left: 3px solid #eab85f; background: #eab85f17; }
+.desktop-playtest-live-status { padding: 10px 12px; border-left: 3px solid #eab85f; background: #eab85f17; }
 .desktop-playtest-live-status p { margin: 6px 0 10px; }
 .desktop-playtest-live-status button { border: 1px solid #223c4233; padding: 6px 8px; font-size: 11px; }
 .desktop-playtest-inspect { border-top: 1px solid #223c4226; padding: 14px 0; }
 .desktop-playtest-inspect summary { cursor: pointer; font-weight: 600; }
 .desktop-playtest-inspect p { margin: 10px 0; }
+.desktop-playtest-dialog .sensor-channel { font-size: 13px; }
+.desktop-playtest-dialog .sensor-tilt-buttons button, .desktop-playtest-dialog .sensor-stop-button, .desktop-playtest-dialog .sensor-pulse-button { font-size: 14px; }
+.desktop-playtest-dialog .sensor-shared-binding, .desktop-playtest-dialog .sensor-location, .desktop-playtest-dialog .sensor-input-status, .desktop-playtest-dialog .sensor-tilt-buttons p { font-size: 12px; }
+.desktop-playtest-dialog .sensor-responders > strong, .desktop-playtest-dialog .sensor-heading-dial > span:not(.sensor-heading-needle) { font-size: 12px; }
+@media (max-width: 700px) {
+  .desktop-playtest-dialog { width: calc(100vw - 20px); max-width: calc(100vw - 20px); height: calc(100dvh - 20px); max-height: calc(100dvh - 20px); }
+  .desktop-playtest-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+  .desktop-playtest-body.desktop-playtest-body--movement { grid-template-rows: minmax(0, 1fr); }
+  .desktop-playtest-controls { border-left: 0; border-top: 1px solid var(--paper-border, #C1C9B8); }
+  .desktop-playtest-header button { max-width: 40%; white-space: normal; }
+  .desktop-playtest-runbar { padding: 8px 12px; }
+  .desktop-playtest-overlay > div { padding: 18px 24px; }
+}
