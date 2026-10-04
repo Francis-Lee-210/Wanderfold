@@ -8,6 +8,7 @@ import 'package:journalocracy_mobile/campaign/campaign_library.dart';
 import 'package:journalocracy_mobile/campaign/campaign_page.dart';
 import 'package:journalocracy_mobile/campaign/campaign_audio_notice.dart';
 import 'package:journalocracy_mobile/story/story_player_page.dart';
+import 'package:journalocracy_mobile/story/story_gallery_page.dart';
 import 'package:journalocracy_mobile/story/story_catalogue.dart';
 import 'package:journalocracy_mobile/story/story_progress.dart';
 
@@ -143,9 +144,13 @@ void main() {
       final selected = tester
           .widget<Text>(find.byKey(const ValueKey('campaign-selected-stage')))
           .data;
+      await tester.tap(find.byTooltip('Story gallery'));
+      await settleStoryRoute(tester, find.byType(StoryGalleryPage));
       await tester.tap(find.byKey(const ValueKey('story-replay-0')));
       await settleStoryRoute(tester, find.byType(StoryPlayerPage));
       await tester.tap(find.byTooltip('Close replay'));
+      await settleStoryRoute(tester, find.byType(StoryGalleryPage));
+      Navigator.of(tester.element(find.byType(StoryGalleryPage))).pop();
       await settleStoryRoute(tester, find.byType(CampaignPage));
       expect(c.progress.encode(), campaignBytes);
       expect(c.stories.progress.encode(), storyBytes);

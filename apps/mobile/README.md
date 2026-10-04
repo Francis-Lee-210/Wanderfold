@@ -65,6 +65,22 @@ landscape grips keep right tilt positive and forward tilt upward on elevators.
 The shared gameplay processors and iOS mapping retain their existing semantics.
 See [Android direction regression evidence](../../docs/evidence/2026-10-04-android-tilt/README.md).
 
+On Android, short landscape windows use a chapter rail and a contained stage grid. **Story gallery**
+(the book icon in Your journey) has its own page, preserving CG unlocks and replay
+progress. Settings groups **Controls**, **Audio and haptics**, and **Motion and
+sensors**. Controls reserves space for Save/Undo/Back and uses adjustment dialogs
+when inline inspectors would cover the preview. Short pause menus arrange actions
+in two columns; enlarged text and constrained windows retain accessible scrolling.
+Layout follows window constraints, safe insets and text scale, with no device-model
+checks. See [Android playtest follow-up evidence](../../docs/evidence/2026-10-04-android-playtest/README.md).
+
+Android sensor dependencies keep a bounded 100 ms history so asynchronous Android gravity,
+gyroscope and fused-attitude callbacks do not repeatedly clear prism alignment.
+Samples retain their acquisition times; pause, reset and staleness still clear input.
+Android sound effects mix with the active game's music instead of claiming permanent
+audio focus from it. Android haptics respect the system touch-feedback setting. The existing iOS menu
+layout, dependency sampling and audio context remain unchanged.
+
 V2 gameplay uses one compact yellow instruction at the upper right and clear gold activation marks in the paper world. Stand on a mark, or board a ferry/elevator, to start the selected sensor when access is already available. If first access is needed, tap the same hint for the system request; the mechanism then responds in the running game. The hint also reports calibration, unavailable hardware and retry conditions. **Equivalent controls**, **Touch controls** and source-specific **Use/Open…** panels belong to author/diagnostic tools, not ordinary phone gameplay. The Web workshop keeps equivalent sliders, dials and pulses for author testing. See [sensor interaction](../../docs/SWAYBOUND_SENSOR_INTERACTION.md).
 
 Motion, compass, microphone, proximity, ambient light, pressure and region input use the same foreground owner. Native samples address the selected eligible mechanism, so another object sharing its channel cannot receive them. Leaving its mark/deck, pausing, losing focus, dying or retrying releases capture. Fixed marks and version-one moving mechanisms restart available input on return during active play; version-two moving platforms require **Use platform** as described below. A permanent latch stops capture and retains its result. Timed stability bridges and proximity wards keep their authored durations. Permission denial, missing hardware and invalid readings remain explicit; they never silently become equivalent success.

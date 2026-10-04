@@ -9,7 +9,9 @@ import '../gameplay/glowworm/glowworm_controller.dart';
 import '../gameplay/glowworm/gouache_assets.dart';
 import '../story/story_catalogue.dart';
 import '../story/story_player_page.dart';
+import '../story/story_gallery_page.dart';
 import '../story/story_replay_strip.dart';
+import '../presentation/platform_layout.dart';
 import '../gameplay/campus/campus_appearance.dart';
 import '../gameplay/level_menu.dart';
 import '../gameplay/world/level_checkpoint.dart';
@@ -272,7 +274,19 @@ class _CampaignPageState extends State<CampaignPage> {
                 ),
               ),
             ),
-          const SizedBox(width: 8),
+          if (!adaptiveAndroidMenus) const SizedBox(width: 8),
+          if (adaptiveAndroidMenus)
+            IconButton(
+              tooltip: 'Story gallery',
+              onPressed: () => Navigator.push<void>(
+                context,
+                MaterialPageRoute(
+                  builder: (_) =>
+                      StoryGalleryPage(controller: widget.controller),
+                ),
+              ),
+              icon: const Icon(Icons.auto_stories_outlined),
+            ),
           IconButton(
             tooltip: 'Journey information',
             onPressed: _information,
@@ -300,72 +314,147 @@ class _CampaignPageState extends State<CampaignPage> {
       orElse: () =>
           rows.firstWhere((e) => e.id == next.id, orElse: () => rows.first),
     );
+    final grid = LayoutBuilder(
+      builder: (context, constraints) {
+        final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
+        final columns =
+            constraints.maxWidth >= (adaptiveAndroidMenus ? 420 : 450) * scale
+            ? 2
+            : 1;
+        final extent = columns == 1
+            ? 74.0 + math.max(0, scale - 1) * 52
+            : (constraints.maxHeight < (adaptiveAndroidMenus ? 204 : 180)
+                      ? 74.0
+                      : 94.0) +
+                  math.max(0, scale - 1) * 64;
+        if (_alignSelection) {
+          _alignSelection = false;
+          final row = rows.indexOf(selected) ~/ columns;
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (!mounted || !_stagesScroll.hasClients) return;
+            final position = _stagesScroll.position;
+            _stagesScroll.jumpTo(
+              (row * (extent + 8)).clamp(0.0, position.maxScrollExtent),
+            );
+          });
+        }
+        return Scrollbar(
+          controller: _stagesScroll,
+          thumbVisibility: true,
+          child: GridView.builder(
+            key: ValueKey('campaign-stages-$chapter'),
+            controller: _stagesScroll,
+            padding: const EdgeInsets.only(right: 6, bottom: 4),
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: columns,
+              mainAxisExtent: extent,
+              crossAxisSpacing: 8,
+              mainAxisSpacing: 8,
+            ),
+            itemCount: rows.length,
+            itemBuilder: (context, index) {
+              final level = rows[index];
+              final record = controller.progress.cleared[level.id];
+              return CampaignStageCard(
+                key: ValueKey('campaign-card-${level.id}'),
+                level: level,
+                selected: selected.id == level.id,
+                unlocked: controller.canPlay(level),
+                cleared: record != null,
+                updated:
+                    record != null && record.contentHash != level.contentHash,
+                onSelect: () => setState(() => _selectedId = level.id),
+                onGuide: () => _guide(level),
+              );
+            },
+          ),
+        );
+      },
+    );
+    if (!adaptiveAndroidMenus) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _chapters(library, chapters, chapter),
+            const SizedBox(height: 8),
+            Expanded(child: grid),
+            if (controller.error != null) _saveWarning(),
+            StoryReplayStrip(controller: controller, chapter: chapter),
+            _launch(selected),
+          ],
+        ),
+      );
+    }
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _chapters(library, chapters, chapter),
-          const SizedBox(height: 8),
-          Expanded(
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
-                final columns = constraints.maxWidth >= 450 * scale ? 2 : 1;
-                final extent = columns == 1
-                    ? 74.0 + math.max(0, scale - 1) * 52
-                    : (constraints.maxHeight < 180 ? 74.0 : 94.0) +
-                          math.max(0, scale - 1) * 64;
-                if (_alignSelection) {
-                  _alignSelection = false;
-                  final row = rows.indexOf(selected) ~/ columns;
-                  WidgetsBinding.instance.addPostFrameCallback((_) {
-                    if (!mounted || !_stagesScroll.hasClients) return;
-                    final position = _stagesScroll.position;
-                    _stagesScroll.jumpTo(
-                      (row * (extent + 8)).clamp(0.0, position.maxScrollExtent),
-                    );
-                  });
-                }
-                return Scrollbar(
-                  controller: _stagesScroll,
-                  thumbVisibility: true,
-                  child: GridView.builder(
-                    key: ValueKey('campaign-stages-$chapter'),
-                    controller: _stagesScroll,
-                    padding: const EdgeInsets.only(right: 6, bottom: 4),
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: columns,
-                      mainAxisExtent: extent,
-                      crossAxisSpacing: 8,
-                      mainAxisSpacing: 8,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
+          final rail =
+              constraints.maxWidth >= 560 * scale &&
+              constraints.maxHeight < 340;
+          final stages = Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(child: grid),
+              if (controller.error != null) _saveWarning(),
+              _launch(selected),
+            ],
+          );
+          if (rail) {
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(
+                  width: constraints.maxWidth < 720 ? 116 : 156,
+                  child: SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SizedBox(height: 8),
+                        Text(
+                          '$chapter · ${library.chapters[chapter]}',
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        Wrap(
+                          children: [
+                            for (final entry in chapters)
+                              _chapterButton(
+                                tooltip: '${entry.key} · ${entry.value}',
+                                selected: chapter == entry.key,
+                                child: Text('${entry.key}'),
+                                onPressed: () => setState(() {
+                                  _chapter = entry.key;
+                                  _selectedId = null;
+                                  _alignSelection = true;
+                                }),
+                              ),
+                          ],
+                        ),
+                      ],
                     ),
-                    itemCount: rows.length,
-                    itemBuilder: (context, index) {
-                      final level = rows[index];
-                      final record = controller.progress.cleared[level.id];
-                      return CampaignStageCard(
-                        key: ValueKey('campaign-card-${level.id}'),
-                        level: level,
-                        selected: selected.id == level.id,
-                        unlocked: controller.canPlay(level),
-                        cleared: record != null,
-                        updated:
-                            record != null &&
-                            record.contentHash != level.contentHash,
-                        onSelect: () => setState(() => _selectedId = level.id),
-                        onGuide: () => _guide(level),
-                      );
-                    },
                   ),
-                );
-              },
-            ),
-          ),
-          if (controller.error != null) _saveWarning(),
-          StoryReplayStrip(controller: controller, chapter: chapter),
-          _launch(selected),
-        ],
+                ),
+                const SizedBox(width: 12),
+                Expanded(child: stages),
+              ],
+            );
+          }
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _chapters(library, chapters, chapter),
+              const SizedBox(height: 8),
+              Expanded(child: stages),
+            ],
+          );
+        },
       ),
     );
   }

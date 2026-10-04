@@ -6,6 +6,7 @@ import '../gameplay/input/touch_input_adapter.dart';
 import '../gameplay/level_menu.dart';
 import '../gameplay/thumb_controls.dart';
 import '../presentation/paper_palette.dart';
+import '../presentation/platform_layout.dart';
 import '../presentation/pasture_preview.dart';
 import 'player_preferences.dart';
 import 'preferences_controller.dart';
@@ -275,27 +276,45 @@ class _ControlsPageState extends State<ControlsPage> {
     children: [
       Expanded(
         child: FilledButton(
+          style: adaptiveAndroidMenus
+              ? FilledButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                )
+              : null,
           onPressed: _saving || widget.controller.loading ? null : _save,
-          child: Text(_saving ? 'Saving…' : 'Save'),
+          child: Text(
+            _saving ? 'Saving…' : 'Save',
+            maxLines: adaptiveAndroidMenus ? 1 : null,
+          ),
         ),
       ),
       const SizedBox(width: 8),
       Expanded(
         child: OutlinedButton(
+          style: adaptiveAndroidMenus
+              ? OutlinedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                )
+              : null,
           onPressed: _saving || !_dirty
               ? null
               : () => setState(() {
                   _draft = _baseline;
                   _status = 'Restored saved controls.';
                 }),
-          child: const Text('Undo'),
+          child: Text('Undo', maxLines: adaptiveAndroidMenus ? 1 : null),
         ),
       ),
       const SizedBox(width: 8),
       Expanded(
         child: OutlinedButton(
+          style: adaptiveAndroidMenus
+              ? OutlinedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                )
+              : null,
           onPressed: _saving ? null : _back,
-          child: const Text('Back'),
+          child: Text('Back', maxLines: adaptiveAndroidMenus ? 1 : null),
         ),
       ),
     ],
@@ -310,9 +329,13 @@ class _ControlsPageState extends State<ControlsPage> {
     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
     child: LayoutBuilder(
       builder: (context, c) {
-        final wide =
-            c.maxWidth >= 650 &&
-            MediaQuery.textScalerOf(context).scale(14) <= 20;
+        final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
+        // Reserve space for labels and padding instead of allocating a fixed
+        // percentage, which wrapped Undo on dense Android displays.
+        final actionWidth = 3 * (64 * scale + 24) + 16;
+        final wide = adaptiveAndroidMenus
+            ? c.maxWidth >= actionWidth + 340 * scale + 8
+            : c.maxWidth >= 650 && scale * 14 <= 20;
         return Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -329,9 +352,15 @@ class _ControlsPageState extends State<ControlsPage> {
             if (wide)
               Row(
                 children: [
-                  Expanded(flex: 3, child: _options()),
+                  Expanded(
+                    flex: adaptiveAndroidMenus ? 1 : 3,
+                    child: _options(),
+                  ),
                   const SizedBox(width: 8),
-                  Expanded(flex: 2, child: _actions()),
+                  if (adaptiveAndroidMenus)
+                    SizedBox(width: actionWidth, child: _actions())
+                  else
+                    Expanded(flex: 2, child: _actions()),
                 ],
               )
             else ...[
@@ -384,7 +413,7 @@ class _ControlsPageState extends State<ControlsPage> {
                         final layout = ControlLayout(size, _draft);
                         final inspectorHeight = c.maxHeight * .55;
                         final compact =
-                            c.maxHeight < 190 ||
+                            c.maxHeight < (adaptiveAndroidMenus ? 250 : 190) ||
                             MediaQuery.textScalerOf(context).scale(14) > 20;
                         final inspectorWidth = (c.maxWidth * .36).clamp(
                           150.0,

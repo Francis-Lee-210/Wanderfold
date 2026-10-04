@@ -221,6 +221,8 @@ void main() {
       audio.stopGate!.complete();
       await transition(tester);
       expect(find.byType(PreferencesPage), findsOneWidget);
+      await tester.tap(find.text('Audio and haptics'));
+      await transition(tester);
       await tester.ensureVisible(find.byKey(const ValueKey('game-volume')));
       final volume = tester.getRect(find.byKey(const ValueKey('game-volume')));
       await tester.tapAt(Offset(volume.left + 8, volume.center.dy));
@@ -237,6 +239,9 @@ void main() {
       expect(store.value.haptics, isTrue);
       expect(audio.settings.volume, 0);
       expect(audio.active, isFalse);
+      await tester.pageBack();
+      await transition(tester);
+      expect(find.text('Motion and sensors'), findsOneWidget);
       await tester.pageBack();
       await transition(tester);
       expect(game.simulation.paused, isTrue);

@@ -211,7 +211,8 @@ void main() {
       await tapText(tester, 'Play Official Levels');
       await tester.tap(find.byTooltip('4 · ${library.chapters[4]}'));
       await routeFrames(tester);
-      expect(find.byKey(const ValueKey('story-replay-1')), findsOneWidget);
+      expect(find.byTooltip('Story gallery'), findsOneWidget);
+      expect(find.byKey(const ValueKey('story-replay-1')), findsNothing);
       await tester.tap(find.byTooltip('5 · ${library.chapters[5]}'));
       await routeFrames(tester);
       expect(find.byKey(const ValueKey('story-replay-1')), findsNothing);
