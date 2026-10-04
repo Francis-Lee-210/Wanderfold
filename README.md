@@ -241,3 +241,19 @@ each record identifies its revision, tested scenarios and remaining limits.
 - [Art attribution](art/paper-theatre/README.md) and [audio sources](art/audio/README.md)
 - [Contribution guidelines](CONTRIBUTING.md) for people extending the project
 - [Documentation language notes](docs/DOCUMENTATION_LANGUAGE.md) for retained bilingual and historical records
+
+## Future plans
+
+These are future directions, not features included in the current release.
+
+1. **Expand the New Zealand journey.** Develop each scene in stage 5-3 into a
+   complete standalone level, with a dedicated story and artwork inspired by
+   its New Zealand setting.
+2. **Refine animation and detail.** Improve character animations and polish
+   visual and interaction details throughout the game.
+3. **Offer more creative freedom in the Web map editor.** Expand editing
+   flexibility and creator permissions so players can create and upload their
+   own mods. Assess the feasibility of mod previews before committing to
+   preview support.
+4. **Explore anti-cheat features.** Investigate ways to detect cheating and
+   improve the trustworthiness of gameplay results and community rankings.
