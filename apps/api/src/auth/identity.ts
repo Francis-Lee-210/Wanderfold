@@ -7,6 +7,7 @@ import type { AppConfig } from '../config.js'
 import type { Database } from '../database.js'
 import type { Prisma, User } from '../generated/prisma/client.js'
 import type { MailCapture } from '../mail/capture.js'
+import { mailSubjects } from '../mail/template.js'
 
 export const INTERNAL_EMAIL_DOMAIN = 'identity.swaybound.invalid'
 const acceptedRegistration = { status: true, message: 'Account request accepted. Sign in to continue; verify your email first if you supplied one.' }
@@ -98,7 +99,7 @@ export function identityPlugin(config: AppConfig, database: Database, mail: Mail
   async function verification(user: User, destination: string, secret: string) {
     if (!user.emailEnabled) return
     const token = await createEmailVerificationToken(secret, user.email, undefined, 3600)
-    mail.enqueue({ to: user.email, subject: 'Verify your Swaybound email', url: `${config.authUrl}/api/auth/verify-email?token=${token}&callbackURL=${encodeURIComponent(destination)}` })
+    mail.enqueue({ to: user.email, subject: mailSubjects.verification, url: `${config.authUrl}/api/auth/verify-email?token=${token}&callbackURL=${encodeURIComponent(destination)}` })
   }
 
   return {
@@ -191,7 +192,7 @@ export function identityPlugin(config: AppConfig, database: Database, mail: Mail
           if (existing && existing.id !== current.user.id) throw new APIError('CONFLICT', { code: 'EMAIL_UNAVAILABLE', message: 'That email is unavailable' })
           await tx.emailChange.upsert({ where: { userId: current.user.id }, create: { userId: current.user.id, email, tokenHash: tokenHash(token), expiresAt }, update: { email, tokenHash: tokenHash(token), expiresAt } })
         })
-        mail.enqueue({ to: email, subject: 'Confirm your Swaybound email change', url: `${config.authUrl}/api/auth/confirm-email?token=${token}` })
+        mail.enqueue({ to: email, subject: mailSubjects.emailChange, url: `${config.authUrl}/api/auth/confirm-email?token=${token}` })
         return context.json({ status: true, pendingEmail: email })
       }),
       confirmEmailChange: createAuthEndpoint('/confirm-email', { method: 'GET' }, async context => {
@@ -249,7 +250,7 @@ export function identityPlugin(config: AppConfig, database: Database, mail: Mail
           await tx.verification.create({ data: { id: randomUUID(), identifier: `reset-password:${token}`, value: found.id, expiresAt } })
           return true
         })
-        if (issued) mail.enqueue({ to: email, subject: 'Reset your Swaybound password', url: `${config.authUrl}/api/auth/reset-password/${token}?callbackURL=${encodeURIComponent(destination)}` })
+        if (issued) mail.enqueue({ to: email, subject: mailSubjects.passwordReset, url: `${config.authUrl}/api/auth/reset-password/${token}?callbackURL=${encodeURIComponent(destination)}` })
         return context.json(accepted)
       }),
       resetIdentityPassword: createAuthEndpoint('/reset-identity-password', { method: 'POST' }, async context => {

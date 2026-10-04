@@ -57,6 +57,46 @@ API: `http://127.0.0.1:3000`. Local inbox: `http://127.0.0.1:8025`. No SMTP or e
 
 For isolated local checks, `LOCAL_MAIL_VIEWER_PORT` selects a separate inbox port (1024–65535); it defaults to 8025 and the listener, Host and Origin checks use the same loopback port.
 
+### Wanderfold account emails
+
+Verification, email-change confirmation and password recovery share the paper
+HTML template in `src/mail/template.ts`, with distinct subjects and action text.
+The artwork and visual reference are PR #136 at `21478a4`; the two unchanged PNG
+masters are served from the Web's `public/mail/` directory. Production already
+requires equal Web/API origins, so image URLs follow the validated authentication
+origin. Deploy the Web public assets together with the API template.
+
+Buttons and backup text links retain the complete original authentication URL.
+The plain-text version deliberately retains the URL as its second paragraph:
+the encrypted outbox's pre-send token checks depend on that format. Old queued
+text-only messages still dispatch with their original body/idempotency key; new
+HTML is encrypted with the text in the existing outbox. No schema migration or
+new provider setting is needed.
+
+For a fictional preview without a database or external delivery, run from root:
+
+```sh
+node apps/api/scripts/preview-mail.mjs
+```
+
+Open `http://127.0.0.1:8026/`, `/email-change` or `/password-reset`. These buttons
+lead to a **preview-only** notice, never an account action. The ordinary captured
+mail inbox also offers **Preview email**, using the same renderer with the Web
+origin for images; start the local Web server to load those assets. Its original
+verification/recovery link remains available, and the viewer stays disabled in
+production.
+
+```sh
+npm run test --workspace @journalocracy/api -- mail-template.test.ts resend.test.ts mail.test.ts
+npm run test:integration --workspace @journalocracy/api
+node apps/api/scripts/mail-browser-check.mjs
+```
+
+The last command uses installed Google Chrome and checks three widths plus
+blocked images with fictional links. Browser previews do not establish Gmail,
+Outlook or Apple Mail rendering or real-recipient delivery. See the
+[artwork provenance and verification record](../../docs/evidence/2026-10-04-wanderfold-mail/README.md).
+
 The compiled entry point is `npm run start --workspace @journalocracy/api` after a build. Generate Prisma source before compilation; it is intentionally ignored. Normal API prebuild/pretest/pretypecheck/predev scripts do this and build the shared contracts automatically. Do not run migrations implicitly when the HTTP listener starts.
 
 ## Flexible account identity
