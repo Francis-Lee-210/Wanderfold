@@ -59,9 +59,7 @@ Future<void> transition(WidgetTester tester) async {
 }
 
 void main() {
-  testWidgets('official campus Jump is silent while landing remains audible', (
-    tester,
-  ) async {
+  testWidgets('official campus jump and landing are silent', (tester) async {
     final audio = AudioProbe();
     final game = await open(
       tester,
@@ -74,7 +72,8 @@ void main() {
     for (var i = 0; i < 120; i++) {
       game.update(1 / 60);
     }
-    expect(audio.cues, [SoundCue.landing]);
+    expect(game.simulation.player.grounded, true);
+    expect(audio.cues, isEmpty);
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump();
   });

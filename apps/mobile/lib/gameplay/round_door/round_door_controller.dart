@@ -363,7 +363,7 @@ class RoundDoorController extends ChangeNotifier {
     for (final event in events) {
       final cue = switch (event) {
         LevelEvent.jumped => null,
-        LevelEvent.landed => SoundCue.landing,
+        LevelEvent.landed => null,
         LevelEvent.checkpoint => null,
         LevelEvent.died => SoundCue.death,
         LevelEvent.mechanismActivated => null,

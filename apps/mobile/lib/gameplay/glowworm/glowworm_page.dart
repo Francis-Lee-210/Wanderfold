@@ -494,7 +494,7 @@ class _GlowwormPageState extends State<GlowwormPage>
                       child: DeathNotice(
                         deaths: r.deaths,
                         active: !r.paused,
-                        color: sceneTextColor(r.section.zone),
+                        color: gameplayTextColor,
                       ),
                     ),
                     Positioned(
@@ -505,7 +505,7 @@ class _GlowwormPageState extends State<GlowwormPage>
                         title: chapterSceneTitle('5-1', r.section.zone),
                         attempts: r.attempts,
                         paused: r.paused,
-                        textColor: sceneTextColor(r.section.zone),
+                        textColor: gameplayTextColor,
                         onExit: () => _showMenu(_CaveMenu.leave),
                         onRestart: () => _showMenu(_CaveMenu.restart),
                         onTogglePause: r.completed || controller.reconfiguring

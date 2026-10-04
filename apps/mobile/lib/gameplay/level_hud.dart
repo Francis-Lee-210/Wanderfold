@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../presentation/paper_palette.dart';
 import 'scene_readability.dart';
 
 /// Shared top controls for ordinary maps and every official campaign chapter.
@@ -13,7 +12,7 @@ class LevelHud extends StatelessWidget {
     this.onExit,
     this.onRestart,
     this.onTogglePause,
-    this.textColor = PaperPalette.ink,
+    this.textColor = gameplayTextColor,
     this.attemptTextColor,
   });
   final String title;

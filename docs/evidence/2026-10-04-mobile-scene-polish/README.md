@@ -80,3 +80,50 @@ The failure was first reproduced using `test/round_door/regional_assets_test.dar
 ## Remaining device acceptance
 
 No new physical-iPhone gameplay acceptance is claimed. On the regular `lib/main.dart` build, enter official levels twice, then traverse Friends Crossing past its chase ledges, exercise pause/resume and confirm the white text on the physical display. Widget captures and successful native builds do not measure physical-device frame pacing or sensor behaviour.
+
+
+## Follow-up: missing-image isolation and final owner feedback
+
+The shared `GouacheAssets` renderer now handles an omitted decoded image without throwing out the remainder of the frame. It draws a bounded, visible paper placeholder while making one recovery request for that sheet. Recovery keeps the original decode-width budget and requests a repaint when the original artwork arrives, including on stationary previews. Failed reads leave the placeholder visible instead of retrying every frame. Disposed scenes reject and release late images without notifying old listeners.
+
+This is protection against missing/failed artwork, not a claim that every possible rendering or device failure is impossible. Normal scenes keep their original art. Omissions remain observable through error diagnostics and a historical missing-image set even after repair; all regional sweeps and Chapter 5 pose captures explicitly require that set to remain empty. Thus the fallback cannot conceal a new production loader omission from these tests.
+
+Fault-injection tests cover six animation frames sharing one missing sheet, a permanently failing read, leaving while repair is pending, and the real Friends Crossing page with terrain, ledges and both hero sheets removed simultaneously. The page retains visible controls, movement and pause/resume; the actual art returns after the held asset reads complete. These test-only injections do not change packaged artwork or production selection.
+
+![Deliberately omitted images remain visible while their reads are held](recovery-pending.png)
+
+![The same page recovers its original artwork](recovery-complete.png)
+
+The owner subsequently requested three additional presentation changes:
+
+- All gameplay titles, Attempt counters and death notices now use a single flat white color, including Chapters 1–4, all Chapter 5 scenes and ordinary-map HUDs. No outlines or shadows were added. Normal menu typography is unchanged.
+- Official campus and 5-4 jump landings no longer play `SoundCue.landing`. The 5-1 and 5-2 controllers already have no landing-audio path; 5-3 has no jump. Landing physics and haptics remain in place. Custom-map audio remains supported, so its shared landing asset is retained.
+- Remove only the manually drawn `0xff273c32` rectangle at the Watermill Orchard sluice. The painted sluice, moving leaf, float, sign and water mechanics are retained. Before/after real-widget captures differ only within screen rectangle `(283, 275)–(305, 297)` at 844 × 390.
+
+![Watermill Orchard before](orchard-before.png)
+
+![Watermill Orchard after removing the flat green patch](orchard-after.png)
+
+![White title and Attempt in Chapter 1](campus-white-labels.png)
+
+The follow-up validation used the same installed SDK and production entry point:
+
+```sh
+export SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter
+bash scripts/flutter-tool.sh analyze --no-pub
+bash scripts/flutter-tool.sh test --no-pub --concurrency=2 --timeout=2m --reporter expanded
+bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
+bash scripts/flutter-tool.sh build apk --debug --no-pub --target lib/main.dart
+SWAYBOUND_CAMPUS_ART_CAPTURE=/tmp/wanderfold-130-white-campus bash scripts/flutter-tool.sh test --no-pub --reporter expanded test/campaign/campus_art_test.dart --plain-name 'fourteen official entry screens fit phone'
+SWAYBOUND_SENSOR_CAPTURE=/tmp/wanderfold-130-resilience-captures bash scripts/flutter-tool.sh test --no-pub --reporter expanded test/round_door/render_recovery_test.dart
+```
+
+- Static analysis: **no issues found**.
+- Complete Mobile suite: **1,223 passed, 4 existing optional tests skipped** (4m 03s), including normal-art audits, missing-image fault injection, official/custom-map audio and white-label regressions.
+- iOS Profile build: **passed**; signed `Runner.app` built.
+- Android Debug APK: **passed**.
+- Dedicated white-label capture: **passed** across all 14 official campus entry screens; actual renders were inspected.
+- Final recovery capture: **passed**; held-read and restored-art screenshots above were inspected.
+- `git diff --check`: **passed**.
+
+Physical-iPhone playback and frame pacing remain unverified for these follow-ups.

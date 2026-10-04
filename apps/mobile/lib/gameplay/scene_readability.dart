@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../presentation/paper_palette.dart';
 import '../levels/component_catalogue.dart';
 
 IconData mechanismHintIcon(ComponentKind kind) => switch (kind) {
@@ -10,24 +9,8 @@ IconData mechanismHintIcon(ComponentKind kind) => switch (kind) {
   _ => Icons.screen_rotation,
 };
 
-Color sceneTextColor(String zone) =>
-    const {
-      'village',
-      'threshold',
-      'dunes',
-      'beach',
-      'geothermal',
-      'napier',
-      'queenstown',
-      'orchard',
-      'courtyard',
-      'hiwa',
-      'clocktower',
-      'library',
-      'city',
-    }.contains(zone)
-    ? PaperPalette.ink
-    : Colors.white;
+/// Titles, attempts and death notices share flat white text in every stage.
+const gameplayTextColor = Colors.white;
 
 String chapterSceneTitle(String chapter, String zone) =>
     '$chapter · ${const {'pasture': 'Sheep Trail', 'entrance': 'Cave Entrance', 'colony': 'Glowworm Depths', 'ferry': 'Cave River', 'foothills': 'Rainy Foothills', 'snowline': 'First Snow', 'camp': 'Mountain Camp', 'upper': 'Snowball Ridge', 'cliff': 'Rope Crossing', 'summit': 'Sunrise', 'forest': 'Waipoua', 'dunes': 'Te Paki', 'beach': 'Abel Tasman', 'geothermal': 'Rotorua', 'napier': 'Napier', 'queenstown': 'Queenstown', 'milford': 'Milford Sound', 'tekapo': 'Lake Tekapo', 'street': 'Auckland', 'tower': 'Sky Tower', 'orchard': 'Watermill Orchard', 'village': 'Watermill Orchard', 'threshold': 'Round Door', 'ash': 'Ash Road', 'causeway': 'Lava Crossing', 'companions': 'Friends Crossing', 'return': 'Stone Portal', 'feast': 'Lantern Feast'}[zone] ?? zone}';

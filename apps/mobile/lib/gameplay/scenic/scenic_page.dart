@@ -321,7 +321,7 @@ class _ScenicPageState extends State<ScenicPage>
                           title: chapterSceneTitle('5-3', r.section.zone),
                           attempts: r.attempts,
                           paused: r.paused,
-                          textColor: sceneTextColor(r.section.zone),
+                          textColor: gameplayTextColor,
                           onExit: actionBusy ? null : () => _pause(_Menu.leave),
                           onRestart: actionBusy
                               ? null

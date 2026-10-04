@@ -455,10 +455,19 @@ is unchanged. See [current artwork, audio and delivery evidence](../../docs/evid
 
 Each Home → **Play Official Levels** entry shows a black, two-second sound
 recommendation with a white headphones icon before the usual story/campaign
-flow. The interval pauses in the background. All 5-4 titles, Attempt counters
+flow. The interval pauses in the background. All gameplay titles, Attempt counters
 and death notices use flat white text. Friends Crossing now loads its chase
 ledge artwork based on the actual map entities. Production-atlas sweeps cover
 all 42 official maps/regions. The retirement audit confirms Device experiments
 and Built-in workshop sample remain absent while ordinary chapter selection,
 Workshop play and old-save compatibility remain supported. See
 [verification and captures](../../docs/evidence/2026-10-04-mobile-scene-polish/README.md).
+
+The shared painted-atlas renderer also isolates missing decoded sheets: a
+visible paper placeholder remains until a bounded repair restores the original
+art. Recovery retains decode limits, repaints stationary views and discards
+late results after disposal. Missing-sheet diagnostics remain visible to tests;
+normal production sweeps require zero recovery events. Official campaign
+landings are silent while landing haptics remain enabled. The orchard sluice
+uses its painted artwork without the former flat green overlay. Follow-up
+fault-injection evidence is included in the verification record above.

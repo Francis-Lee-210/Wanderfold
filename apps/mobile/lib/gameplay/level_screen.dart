@@ -747,7 +747,8 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
       final cue = switch (event) {
         LevelEvent.jumped =>
           widget.campusAppearance == null ? SoundCue.jump : null,
-        LevelEvent.landed => SoundCue.landing,
+        LevelEvent.landed =>
+          widget.campusAppearance == null ? SoundCue.landing : null,
         LevelEvent.checkpoint => SoundCue.checkpoint,
         LevelEvent.died => SoundCue.death,
         LevelEvent.gateOpened => success ? null : SoundCue.gate,
@@ -1306,9 +1307,7 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
                           right: 12,
                           child: LevelHud(
                             title: widget.title,
-                            textColor: sceneTextColor(
-                              widget.campusAppearance?.backdrop ?? 'courtyard',
-                            ),
+                            textColor: gameplayTextColor,
                             attempts: simulation.attempts,
                             paused: simulation.paused,
                             onExit: widget.exitEnabled ? _exit : null,
@@ -1345,9 +1344,7 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
                           child: DeathNotice(
                             deaths: simulation.deaths,
                             active: !simulation.paused,
-                            color: sceneTextColor(
-                              widget.campusAppearance?.backdrop ?? 'courtyard',
-                            ),
+                            color: gameplayTextColor,
                           ),
                         ),
                         if (_menu != null ||

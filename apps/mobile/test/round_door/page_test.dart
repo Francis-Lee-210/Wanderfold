@@ -79,6 +79,9 @@ void main() {
           expect(text.style!.color, Colors.white);
           expect(text.style!.shadows, isNull);
         }
+        if (c.run.section.zone == 'village') {
+          await captureSensorGame(tester, 'watermill-orchard-opening');
+        }
         if (c.run.section.zone == 'companions') {
           expect(find.byType(ThumbControls), findsOneWidget);
           expect(actionCircle, findsOneWidget);
