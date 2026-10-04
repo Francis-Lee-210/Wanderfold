@@ -1,9 +1,11 @@
-import { useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { checkPasswordRequirements, isCreationPasswordValid, PASSWORD_POLICY_ERROR } from '@journalocracy/contracts'
 import { errorMessage, localApi, RequestError } from '../projects/api'
+import type { Account } from '../projects/api'
 import { SiteHeader } from '../ui/SiteHeader'
 import { PasswordField } from './PasswordField'
+import { communityReturnTo } from '../community/signin-return'
 
 type Mode = 'signin' | 'signup' | 'verifyPending' | 'requestReset' | 'reset'
 type Action = 'signin' | 'signup' | 'resend' | 'requestReset' | 'reset'
@@ -26,7 +28,14 @@ function actionError(failure: unknown, action: Action): string {
   return errorMessage(failure)
 }
 
-export function AuthGate({ onAuthenticated, resetToken, onResetComplete }: { onAuthenticated: () => Promise<void>; resetToken: string | null; onResetComplete?: () => Promise<void> }) {
+function accountCallback(path: string, returnTo: string | null) {
+  const url = new URL(path, window.location.origin)
+  const destination = communityReturnTo(returnTo)
+  if (destination) url.searchParams.set('returnTo', destination)
+  return url.href
+}
+
+export function AuthGate({ onAuthenticated, resetToken, onResetComplete, returnTo = null }: { onAuthenticated: (account: Account) => Promise<void>; resetToken: string | null; onResetComplete?: () => Promise<void>; returnTo?: string | null }) {
   const [mode, setMode] = useState<Mode>(resetToken ? 'reset' : 'signin')
   const [busy, setBusy] = useState(false); const [notice, setNotice] = useState(''); const [error, setError] = useState('')
   const [email, setEmail] = useState(''); const form = useRef<HTMLFormElement>(null)
@@ -40,6 +49,8 @@ export function AuthGate({ onAuthenticated, resetToken, onResetComplete }: { onA
   const usernameRequirementsId = useId()
   const creating = mode === 'signup' || mode === 'reset'
   const inFlight = useRef(false)
+  const lifetime = useRef(0)
+  useEffect(() => { const ticket = ++lifetime.current; return () => { lifetime.current = ticket + 1 } }, [])
   function switchMode(next: Mode) {
     if (inFlight.current) return
     if (next === 'signin' && mode === 'verifyPending') setIdentifier(registeredWithEmail ? email : username)
@@ -50,6 +61,8 @@ export function AuthGate({ onAuthenticated, resetToken, onResetComplete }: { onA
   function finish() { inFlight.current = false; setBusy(false) }
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); if (!begin()) return
+    const ticket = lifetime.current
+    const current = () => ticket === lifetime.current
     const action = mode as Action
     const data = new FormData(event.currentTarget)
     try {
@@ -61,39 +74,47 @@ export function AuthGate({ onAuthenticated, resetToken, onResetComplete }: { onA
       }
       if (mode === 'signin') {
         await localApi.auth('sign-in/identity', { identifier: identifier.trim(), password: data.get('password') })
-        if (!await localApi.me()) throw new Error('Sign-in was not confirmed by the server. Check your session and try again.')
-        await onAuthenticated()
+        if (!current()) return
+        const account = await localApi.me()
+        if (!current()) return
+        if (!account) throw new Error('Sign-in was not confirmed by the server. Check your session and try again.')
+        await onAuthenticated(account)
       } else if (mode === 'signup') {
         const withEmail = registrationMethod !== 'username'
-        await localApi.auth('sign-up/identity', { name: data.get('name'), ...(registrationMethod !== 'email' ? { username: username.trim() } : {}), ...(withEmail ? { email: email.trim() } : {}), password: data.get('password'), callbackURL: `${location.origin}/?verified=1` })
+        await localApi.auth('sign-up/identity', { name: data.get('name'), ...(registrationMethod !== 'email' ? { username: username.trim() } : {}), ...(withEmail ? { email: email.trim() } : {}), password: data.get('password'), callbackURL: accountCallback('/?verified=1', returnTo) })
+        if (!current()) return
         setRegisteredWithEmail(withEmail)
         setMode('verifyPending')
         setPassword('')
         setNotice(withEmail ? `Request accepted. If a new account was created, check ${inbox} and verify your email before signing in. If you already have an account, sign in or request another verification message. No session has started.` : 'Request accepted. If a new account was created, sign in with your username and password. If you already have an account, use its existing login information. No session has started.')
       } else if (mode === 'requestReset') {
-        await localApi.auth('request-password-reset', { email, redirectTo: `${location.origin}/reset-password` })
+        await localApi.auth('request-password-reset', { email, redirectTo: accountCallback('/reset-password', returnTo) })
+        if (!current()) return
         setNotice(`Request accepted. If this address has an account, check ${inbox} for a recovery link.${deliveryNote}`)
       } else if (mode === 'reset') {
         await localApi.auth('reset-password', { token: resetToken, newPassword: submittedPassword })
+        if (!current()) return
         setMode('signin')
         setPassword('')
         setNotice('Password updated by the server. Existing sessions were revoked; sign in with your new password.')
         form.current?.reset()
         await onResetComplete?.()
       }
-    } catch (failure) { setError(actionError(failure, action)) }
-    finally { finish() }
+    } catch (failure) { if (current()) setError(actionError(failure, action)) }
+    finally { if (current()) finish() }
   }
   async function resend() {
     if (inFlight.current) return
     const address = (mode === 'signin' ? identifier : email).trim()
     if (!address.includes('@')) { setError('Enter your email address to request verification. A username alone cannot receive email.'); return }
     if (!begin()) return
+    const ticket = lifetime.current
     try {
-      await localApi.auth('send-verification-email', { email: address, callbackURL: `${location.origin}/?verified=1` })
+      await localApi.auth('send-verification-email', { email: address, callbackURL: accountCallback('/?verified=1', returnTo) })
+      if (ticket !== lifetime.current) return
       setNotice(`Request accepted. If verification is still needed, check ${inbox}.${deliveryNote}`)
-    } catch (failure) { setError(actionError(failure, 'resend')) }
-    finally { finish() }
+    } catch (failure) { if (ticket === lifetime.current) setError(actionError(failure, 'resend')) }
+    finally { if (ticket === lifetime.current) finish() }
   }
   return <main className="account-page">
     <SiteHeader active="signin" />

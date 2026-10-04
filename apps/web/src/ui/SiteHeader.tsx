@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import type { Account } from '../projects/api'
 import { Brand } from './Brand'
+import { useCommunitySignIn } from '../community/signin-return'
 import './site-header.css'
 
 type Section = 'stages' | 'community' | 'learn' | 'account' | 'signin'
@@ -15,6 +16,7 @@ export function SiteHeader({ active, account, secondaryActive, onSignOut, signin
   signingOut?: boolean
   disabled?: boolean
 }) {
+  const signIn = useCommunitySignIn()
   return <header className="site-header">
     <div className="site-header-main">
       <Link to="/" className="site-wordmark" aria-label="Wanderfold · Workshop"><Brand /></Link>
@@ -22,7 +24,7 @@ export function SiteHeader({ active, account, secondaryActive, onSignOut, signin
         <Link to="/" aria-current={active === 'stages' ? 'page' : undefined}>My stages</Link>
         <Link to="/community" aria-current={active === 'community' ? 'page' : undefined}>Community</Link>
         <Link to="/learn" aria-current={active === 'learn' ? 'page' : undefined}>Learn</Link>
-        {account ? <Link to="/account" aria-current={active === 'account' ? 'page' : undefined}>Account settings</Link> : <Link to="/" aria-current={active === 'signin' ? 'page' : undefined}>Sign in</Link>}
+        {account ? <Link to="/account" aria-current={active === 'account' ? 'page' : undefined}>Account settings</Link> : <Link to={signIn} aria-current={active === 'signin' ? 'page' : undefined}>Sign in</Link>}
       </nav>
       {account && <div className="site-account"><span>{account.name}</span><small>{account.role === 'admin' ? 'Administrator' : 'Author'}</small>{onSignOut && <button type="button" disabled={disabled || signingOut} onClick={onSignOut}>{signingOut ? 'Signing out…' : 'Sign out'}</button>}</div>}
     </div>

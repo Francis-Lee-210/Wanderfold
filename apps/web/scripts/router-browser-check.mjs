@@ -37,6 +37,7 @@ try {
         requests.push(`${request.method()} ${path}`)
         let value, status = 200
         if (path === '/api/v1/me') { status = signedIn ? 200 : 401; value = signedIn ? { id: authorId, name: 'Router account', username: 'router_author', email: null, emailVerified: false, role: 'author' } : { code: 'UNAUTHORIZED', message: 'Sign in' } }
+        else if (path === '/api/auth/sign-in/identity' && request.method() === 'POST') { signedIn = true; value = {} }
         else if (path === '/api/auth/sign-out') {
           const succeed = signOutResponse ? await signOutResponse : true
           if (succeed) { signedIn = false; value = {} }
@@ -114,10 +115,18 @@ try {
       // Wait for completed sign-out before restoring the next fixture account.
       await page.getByRole('status').filter({ hasText: 'Signing out…' }).waitFor({ state: 'hidden' })
       await page.getByRole('link', { name: 'Sign in', exact: true }).waitFor()
-      assert.equal(await page.getByRole('link', { name: 'Sign in', exact: true }).getAttribute('href'), '/')
+      assert.equal(await page.getByRole('link', { name: 'Sign in', exact: true }).getAttribute('href'), '/?returnTo=%2Fcommunity')
       assert.equal(await page.getByRole('link', { name: 'Author’s desk' }).count(), 0)
       assert.equal(documents.length, 1, 'All ordinary cross-page, filter and hash navigation stays in the same document')
       await page.screenshot({ path: `${evidence}/${name.toLowerCase()}-community.png`, fullPage: true })
+      await page.getByRole('link', { name: 'Sign in', exact: true }).click()
+      await page.getByLabel('Username or email').fill('router_author')
+      await page.locator('input[name="password"]').fill('RouterFixturePassword1!')
+      await page.getByRole('button', { name: 'Sign in', exact: true }).click()
+      await page.waitForURL(origin + '/community')
+      await page.getByRole('button', { name: 'Sign out' }).waitFor()
+      await page.getByRole('heading', { name: document.title }).waitFor()
+      assert.equal(documents.length, 1, 'Sign-in returns to Community without a document navigation')
       // Hold the real fetch response across client navigation; no sleeps or
       // replacement navigation implementation are used to trigger this race.
       for (const scenario of ['stay', 'leave', 'fail', 'leave-fail']) {
@@ -172,12 +181,12 @@ try {
           await page.getByRole('button', { name: 'Sign out' }).click()
           await page.waitForURL(origin + '/community')
           await page.getByRole('link', { name: 'Sign in', exact: true }).waitFor()
-          assert.equal(await page.getByRole('link', { name: 'Sign in', exact: true }).getAttribute('href'), '/')
+          assert.equal(await page.getByRole('link', { name: 'Sign in', exact: true }).getAttribute('href'), '/?returnTo=%2Fcommunity')
           assert.equal(new URL(page.url()).pathname, '/community')
         } else {
           await page.waitForURL(origin + '/community')
           await page.getByRole('link', { name: 'Sign in', exact: true }).waitFor()
-          assert.equal(await page.getByRole('link', { name: 'Sign in', exact: true }).getAttribute('href'), '/')
+          assert.equal(await page.getByRole('link', { name: 'Sign in', exact: true }).getAttribute('href'), '/?returnTo=%2Fcommunity')
           assert.equal(new URL(page.url()).pathname, '/community')
         }
         if (leave && fail) {
@@ -204,7 +213,7 @@ try {
         await page.waitForLoadState('networkidle')
       }
       assert.deepEqual(errors, [], `Unexpected browser exceptions; requests: ${requests.join(', ')}`)
-      console.log(`${name}: client-only account/community/profile/fixed-version/Learn navigation, filter/hash Back/Forward, delayed sign-out stay/leave/failure/recovery, session cleanup/broadcast, direct entry/refresh and invalid-link guards passed`)
+      console.log(`${name}: client-only account/community/profile/fixed-version/Learn navigation, filter/hash Back/Forward, Community sign-in return, delayed sign-out stay/leave/failure/recovery, session cleanup/broadcast, 6 direct-entry/refresh routes and invalid-link guards passed`)
     } finally { await browser.close() }
   }
 } finally { await server.close() }

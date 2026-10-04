@@ -4,7 +4,7 @@ import { render } from '../test/router'
 import { localApi, LocalApi } from '../projects/api'
 import type { Account } from '../projects/api'
 import { CommunityApi } from './api'
-import type { ForumComment, ForumPost } from './api'
+import type { ForumComment, ForumPost, ReviewWriteReceipt } from './api'
 import { CommunityApp } from './CommunityApp'
 import { MapFeedbackPanel } from './CommunityFeedback'
 import { PostEditorPage, PostPage } from './CommunityForum'
@@ -179,7 +179,7 @@ it('clears feedback drafts across accounts and fixed versions and ignores the fo
   const api = client()
   vi.spyOn(api, 'mapFeedback').mockResolvedValue(feedback)
   vi.spyOn(api, 'playerReviews').mockResolvedValue({ ...reviewBase, canReview: true, myReview: null })
-  const pending = deferred<Record<string, unknown>>()
+  const pending = deferred<ReviewWriteReceipt>()
   vi.spyOn(api, 'savePlayerReview').mockImplementationOnce(() => pending.promise)
   const view = render(<MapFeedbackPanel publicationId={postId} versionNumber={1} publicApi={api} accountApi={api} account={alice} sessionValid />)
   fireEvent.change(await screen.findByLabelText('Review', { exact: true }), { target: { value: 'Alice unpublished review.' } })
@@ -187,7 +187,7 @@ it('clears feedback drafts across accounts and fixed versions and ignores the fo
   view.rerender(<MapFeedbackPanel publicationId={postId} versionNumber={1} publicApi={api} accountApi={api} account={bob} sessionValid />)
   expect(await screen.findByLabelText('Review', { exact: true })).toHaveValue('')
   fireEvent.change(screen.getByLabelText('Review', { exact: true }), { target: { value: 'Bob unpublished review.' } })
-  await act(async () => { pending.resolve({}) })
+  await act(async () => { pending.resolve({ publicationId: postId, version: 1, averageRating: 5, reviewCount: 1, myReview: { id: floorId, rating: 5, body: 'Alice unpublished review.', revision: 1, deleted: false, hidden: false } }) })
   expect(screen.getByLabelText('Review', { exact: true })).toHaveValue('Bob unpublished review.')
   expect(screen.queryByText('Your player review has been saved.')).not.toBeInTheDocument()
   view.rerender(<MapFeedbackPanel publicationId={otherId} versionNumber={2} publicApi={api} accountApi={api} account={bob} sessionValid />)
@@ -197,9 +197,9 @@ it('clears feedback drafts across accounts and fixed versions and ignores the fo
 it('remounts moderator notes on account changes and ignores the former moderator completion', async () => {
   history.replaceState(null, '', '/community/moderation/content')
   const me = vi.spyOn(localApi, 'me').mockResolvedValue({ ...alice, role: 'admin' })
-  const report = { id: otherId, type: 'post' as const, targetId: postId, reporter: 'A reader', reason: 'spam', details: 'Please review this post.', createdAt, target: { title: post.title } }
+  const report = { id: otherId, type: 'post' as const, targetId: postId, reporter: 'A reader', reason: 'spam' as const, details: 'Please review this post.', createdAt, reportedContent: null, target: { id: postId, title: post.title, body: post.body, revision: 1, deleted: false, hidden: false } }
   vi.spyOn(CommunityApi.prototype, 'contentReports').mockResolvedValue({ items: [report], nextCursor: null })
-  const pending = deferred<unknown>()
+  const pending = deferred<Awaited<ReturnType<CommunityApi['resolveContentReport']>>>()
   vi.spyOn(CommunityApi.prototype, 'resolveContentReport').mockImplementationOnce(() => pending.promise)
   render(<CommunityApp />)
   fireEvent.change(await screen.findByLabelText('Decision note'), { target: { value: 'Alice moderator note.' } })
@@ -208,6 +208,6 @@ it('remounts moderator notes on account changes and ignores the former moderator
   await act(async () => { window.dispatchEvent(new Event('focus')) })
   await waitFor(() => expect(screen.getByLabelText('Decision note')).toHaveValue(''))
   fireEvent.change(screen.getByLabelText('Decision note'), { target: { value: 'Bob moderator note.' } })
-  await act(async () => { pending.resolve({}) })
+  await act(async () => { pending.resolve({ report: { id: otherId, status: 'dismissed', resolution: 'Alice moderator note.' } }) })
   expect(screen.getByLabelText('Decision note')).toHaveValue('Bob moderator note.')
 })

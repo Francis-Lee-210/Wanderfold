@@ -1,14 +1,16 @@
 import { createHash, randomUUID } from 'node:crypto'
+import type { ReportedContent } from '@journalocracy/contracts'
 import type { Prisma } from '../generated/prisma/client.js'
 import type { Database } from '../database.js'
 import { ApiError, uuid } from '../http/errors.js'
-import { commentEditInput, commentInput, editInput, floorPageInput, pageInput, playerReviewInput, postInput, reportInput, resolutionInput } from './input.js'
+import { commentEditInput, commentInput, editInput, floorPageInput, pageInput, playerReviewInput, postInput, postPageInput, reportInput, resolutionInput } from './input.js'
 
 type Tx = Prisma.TransactionClient
 const visible = { hiddenAt: null, blockedAt: null, currentVersion: { is: { status: 'approved' } } } satisfies Prisma.PublicationWhereInput
 const unavailable = () => new ApiError(404, 'COMMUNITY_CONTENT_NOT_FOUND', 'This community content is unavailable')
 const conflict = (message: string) => new ApiError(409, 'COMMUNITY_CONFLICT', message)
 const digest = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex')
+const literalSearch = (value: string) => value.replace(/[\\%_]/g, '\\$&')
 const authorName = (user: { username: string | null; authorProfile: { displayName: string } | null } | null) => user?.authorProfile?.displayName ?? user?.username ?? 'Community member'
 const postInclude = { author: { select: { username: true, authorProfile: { select: { displayName: true } } } }, linkedPublication: { select: { id: true, hiddenAt: true, blockedAt: true, currentVersion: { select: { status: true } } } }, linkedVersion: { select: { number: true, snapshot: { select: { title: true } } } }, _count: { select: { comments: { where: { deletedAt: null, hiddenAt: null } } } } } as const
 const commentInclude = { author: { select: { username: true, authorProfile: { select: { displayName: true } } } }, replyTo: { include: { author: { select: { username: true, authorProfile: { select: { displayName: true } } } } } } } as const
@@ -42,10 +44,21 @@ export class CommunityStore {
   }
 
   async listPosts(value: unknown) {
-    const { limit, cursor } = pageInput(value)
-    const boundary = cursor ? await this.db.forumPost.findFirst({ where: { id: cursor, deletedAt: null, hiddenAt: null } }) : null
+    const { limit, cursor, search, author, publication } = postPageInput(value)
+    const publicNames: Prisma.UserWhereInput[] = author ? [
+      { authorProfile: { is: { displayName: { contains: literalSearch(author), mode: 'insensitive' } } } },
+      { authorProfile: { is: null }, username: { contains: literalSearch(author), mode: 'insensitive' } },
+      ...('Community member'.toLowerCase().includes(author.toLowerCase()) ? [{ authorProfile: { is: null }, username: null }] : []),
+    ] : []
+    const where: Prisma.ForumPostWhereInput = {
+      deletedAt: null, hiddenAt: null,
+      ...(search ? { OR: [{ title: { contains: literalSearch(search), mode: 'insensitive' } }, { body: { contains: literalSearch(search), mode: 'insensitive' } }] } : {}),
+      ...(author ? { author: { OR: publicNames } } : {}),
+      ...(publication ? { linkedPublicationId: publication, linkedPublication: { is: visible } } : {}),
+    }
+    const boundary = cursor ? await this.db.forumPost.findUnique({ where: { id: cursor }, select: { id: true, createdAt: true } }) : null
     if (cursor && !boundary) throw new ApiError(400, 'INVALID_CURSOR', 'This list changed. Refresh the first page.')
-    const rows = await this.db.forumPost.findMany({ where: { deletedAt: null, hiddenAt: null, ...(boundary ? { OR: [{ createdAt: { lt: boundary.createdAt } }, { createdAt: boundary.createdAt, id: { lt: boundary.id } }] } : {}) }, include: postInclude, orderBy: [{ createdAt: 'desc' }, { id: 'desc' }], take: limit + 1 })
+    const rows = await this.db.forumPost.findMany({ where: { AND: [where, ...(boundary ? [{ OR: [{ createdAt: { lt: boundary.createdAt } }, { createdAt: boundary.createdAt, id: { lt: boundary.id } }] }] : [])] }, include: postInclude, orderBy: [{ createdAt: 'desc' }, { id: 'desc' }], take: limit + 1 })
     return { items: rows.slice(0, limit).map(row => this.postView(row)), nextCursor: rows.length > limit ? rows[limit - 1].id : null }
   }
 
@@ -306,21 +319,47 @@ export class CommunityStore {
   async report(userId: string, type: string, id: string, value: unknown) {
     const input = reportInput(value)
     if (!['post', 'comment', 'review'].includes(type)) throw new ApiError(400, 'INVALID_COMMUNITY_INPUT', 'Choose a community content type')
-    if (type === 'post') await this.postRow(id)
-    if (type === 'comment') {
-      const row = await this.db.forumComment.findFirst({ where: { id, deletedAt: null, hiddenAt: null, post: { deletedAt: null, hiddenAt: null } } })
-      if (!row) throw unavailable()
-    }
-    if (type === 'review') {
-      const row = await this.db.playerMapReview.findFirst({ where: { id, deletedAt: null, hiddenAt: null, publication: visible } })
-      if (!row) throw unavailable()
-    }
     const key = type === 'post' ? { postId: id } : type === 'comment' ? { commentId: id } : { playerReviewId: id }
-    const prior = await this.db.communityContentReport.findFirst({ where: { reporterUserId: userId, status: 'open', ...key } })
-    if (prior) return { created: false, report: { id: prior.id, status: prior.status } }
     try {
-      const row = await this.db.communityContentReport.create({ data: { id: randomUUID(), reporterUserId: userId, ...key, reason: input.reason, details: input.details, createdAt: this.clock() } })
-      return { created: true, report: { id: row.id, status: row.status } }
+      return await this.transaction(async tx => {
+        // Follow authoring's parent -> content lock order so visibility,
+        // revisions and the accepted evidence describe one consistent state.
+        if (type === 'post') {
+          await tx.$queryRaw`SELECT id FROM forum_post WHERE id = ${id}::uuid FOR UPDATE`
+        } else if (type === 'comment') {
+          const identity = await tx.forumComment.findUnique({ where: { id }, select: { postId: true } })
+          if (!identity) throw unavailable()
+          await tx.$queryRaw`SELECT id FROM forum_post WHERE id = ${identity.postId}::uuid FOR UPDATE`
+          await tx.$queryRaw`SELECT id FROM forum_comment WHERE id = ${id}::uuid FOR UPDATE`
+        } else {
+          const identity = await tx.playerMapReview.findUnique({ where: { id }, select: { publicationId: true } })
+          if (!identity) throw unavailable()
+          // Its identity is fixed: serialize visibility changes while allowing
+          // linked posts' FK checks to take KEY SHARE without a user-lock cycle.
+          await tx.$queryRaw`SELECT id FROM publication WHERE id = ${identity.publicationId}::uuid FOR NO KEY UPDATE`
+          await tx.$queryRaw`SELECT id FROM player_map_review WHERE id = ${id}::uuid FOR UPDATE`
+        }
+        // A response retry retains its original evidence after an edit or
+        // takedown. Only a new report requires current public availability.
+        const prior = await tx.communityContentReport.findFirst({ where: { reporterUserId: userId, status: 'open', ...key } })
+        if (prior) return { created: false, report: { id: prior.id, status: prior.status } }
+        let reportedContent: ReportedContent
+        if (type === 'post') {
+          const row = await tx.forumPost.findFirst({ where: { id, deletedAt: null, hiddenAt: null }, select: { revision: true, title: true, body: true } })
+          if (!row) throw unavailable()
+          reportedContent = { schemaVersion: 1, type: 'post', ...row }
+        } else if (type === 'comment') {
+          const row = await tx.forumComment.findFirst({ where: { id, deletedAt: null, hiddenAt: null, post: { deletedAt: null, hiddenAt: null } }, select: { revision: true, body: true } })
+          if (!row) throw unavailable()
+          reportedContent = { schemaVersion: 1, type: 'comment', ...row }
+        } else {
+          const row = await tx.playerMapReview.findFirst({ where: { id, deletedAt: null, hiddenAt: null, publication: visible }, select: { revision: true, rating: true, body: true } })
+          if (!row) throw unavailable()
+          reportedContent = { schemaVersion: 1, type: 'review', ...row }
+        }
+        const row = await tx.communityContentReport.create({ data: { id: randomUUID(), reporterUserId: userId, ...key, reason: input.reason, details: input.details, reportedContent: reportedContent as Prisma.InputJsonValue, createdAt: this.clock() } })
+        return { created: true, report: { id: row.id, status: row.status } }
+      })
     } catch (error) {
       if (typeof error === 'object' && error !== null && 'code' in error && error.code === 'P2002') {
         const existing = await this.db.communityContentReport.findFirst({ where: { reporterUserId: userId, status: 'open', ...key } })
@@ -333,10 +372,15 @@ export class CommunityStore {
   async contentReports(userId: string, value: unknown) {
     this.admin(userId)
     const { limit, cursor } = pageInput(value)
-    const boundary = cursor ? await this.db.communityContentReport.findFirst({ where: { id: cursor, status: 'open' } }) : null
+    const boundary = cursor ? await this.db.communityContentReport.findUnique({ where: { id: cursor }, select: { id: true, createdAt: true } }) : null
     if (cursor && !boundary) throw new ApiError(400, 'INVALID_CURSOR', 'This moderation queue changed. Refresh the first page.')
-    const rows = await this.db.communityContentReport.findMany({ where: { status: 'open', ...(boundary ? { OR: [{ createdAt: { gt: boundary.createdAt } }, { createdAt: boundary.createdAt, id: { gt: boundary.id } }] } : {}) }, orderBy: [{ createdAt: 'asc' }, { id: 'asc' }], take: limit + 1, include: { reporter: { select: { username: true, authorProfile: { select: { displayName: true } } } }, post: { select: { id: true, title: true, body: true } }, comment: { select: { id: true, floorNumber: true, body: true, postId: true } }, playerReview: { select: { id: true, body: true, rating: true, publicationId: true, version: { select: { number: true } } } } } })
-    return { items: rows.slice(0, limit).map(row => ({ id: row.id, type: row.postId ? 'post' : row.commentId ? 'comment' : 'review', targetId: row.postId ?? row.commentId ?? row.playerReviewId, reporter: authorName(row.reporter), reason: row.reason, details: row.details, createdAt: row.createdAt.toISOString(), target: row.post ?? row.comment ?? row.playerReview })), nextCursor: rows.length > limit ? rows[limit - 1].id : null }
+    const state = { revision: true, deletedAt: true, hiddenAt: true } as const
+    const rows = await this.db.communityContentReport.findMany({ where: { status: 'open', ...(boundary ? { OR: [{ createdAt: { gt: boundary.createdAt } }, { createdAt: boundary.createdAt, id: { gt: boundary.id } }] } : {}) }, orderBy: [{ createdAt: 'asc' }, { id: 'asc' }], take: limit + 1, include: { reporter: { select: { username: true, authorProfile: { select: { displayName: true } } } }, post: { select: { id: true, title: true, body: true, ...state } }, comment: { select: { id: true, floorNumber: true, body: true, postId: true, ...state } }, playerReview: { select: { id: true, body: true, rating: true, publicationId: true, version: { select: { number: true } }, ...state } } } })
+    return { items: rows.slice(0, limit).map(row => {
+      const current = row.post ?? row.comment ?? row.playerReview
+      const target = current ? (() => { const { deletedAt, hiddenAt, ...content } = current; return { ...content, deleted: deletedAt !== null, hidden: hiddenAt !== null } })() : null
+      return { id: row.id, type: row.postId ? 'post' : row.commentId ? 'comment' : 'review', targetId: row.postId ?? row.commentId ?? row.playerReviewId, reporter: authorName(row.reporter), reason: row.reason, details: row.details, createdAt: row.createdAt.toISOString(), reportedContent: row.reportedContent as ReportedContent | null, target }
+    }), nextCursor: rows.length > limit ? rows[limit - 1].id : null }
   }
 
   async resolveContentReport(userId: string, id: string, value: unknown) {

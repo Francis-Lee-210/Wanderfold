@@ -1,5 +1,20 @@
 import { describe, expect, it } from 'vitest'
-import { floorPageInput, pageInput } from '../src/community/input.js'
+import { floorPageInput, pageInput, postPageInput } from '../src/community/input.js'
+
+describe('community forum filtering input', () => {
+  it('accepts bounded public discovery filters together with the existing page controls', () => {
+    expect(postPageInput({ q: '  纸张 %_\\  ', author: '  Public name  ', publication: '9aff22d3-15d7-4418-8c33-7f4c85122ce1', limit: '5' })).toEqual({
+      limit: 5, cursor: undefined, search: '纸张 %_\\', author: 'Public name', publication: '9aff22d3-15d7-4418-8c33-7f4c85122ce1',
+    })
+  })
+
+  it('rejects oversized, repeated and private discovery fields', () => {
+    for (const query of [{ q: 'x'.repeat(81) }, { author: 'x'.repeat(61) }, { q: ['one', 'two'] }, { author: ['one', 'two'] }, { publication: ['9aff22d3-15d7-4418-8c33-7f4c85122ce1'] }, { limit: ['20'] }, { publication: '' }, { q: '\u0000' }, { authorUserId: 'private' }]) {
+      expect(() => postPageInput(query)).toThrow()
+    }
+    expect(postPageInput({ q: ' ', author: '\t', limit: '50' })).toMatchObject({ limit: 50, search: undefined, author: undefined })
+  })
+})
 
 describe('community floor pagination input', () => {
   it('accepts the returned decimal cursor and explicit floor references', () => {

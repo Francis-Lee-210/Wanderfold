@@ -11,6 +11,7 @@ import type { Account, ServerDraft } from './projects/api'
 import { useBlocker, useLocation, useNavigate } from 'react-router'
 import { appPathForView, appViewFromPath } from './app-navigation'
 import type { AppView } from './app-navigation'
+import { communityReturnTo } from './community/signin-return'
 
 export default function WorkshopApp() {
   const location = useLocation()
@@ -37,22 +38,30 @@ export default function WorkshopApp() {
     loaded?.key === visit.key && loaded.owner === account?.id ? loaded.record :
     (opened?.key === visit.key || opened?.token === location.state?.openedProject) && opened?.owner === account?.id && opened?.record.id === routeView.id ? opened.record : null,
   } : routeView, [routeView, loaded, opened, visit.key, location.state, account?.id])
+  const mounted = useRef(false)
+  useLayoutEffect(() => { mounted.current = true; return () => { mounted.current = false } }, [])
   const viewRef = useRef(view)
   useLayoutEffect(() => { viewRef.current = view }, [view])
   const [projectLoadAttempt, setProjectLoadAttempt] = useState(0)
   const [error, setError] = useState(''); const [sessionValid, setSessionValid] = useState(true)
   const leaveGuardRef = useRef<(() => Promise<boolean>) | null>(null)
   const knownAccount = useRef<Account | null | undefined>(undefined); const generation = useRef(0)
+  const sessionChannel = useRef<BroadcastChannel | null>(null)
   const sessionConfirmed = useRef(true)
   const focusedView = useRef('')
   const markSession = useCallback((confirmed: boolean) => { sessionConfirmed.current = confirmed; setSessionValid(confirmed) }, [])
   const readEntry = () => {
     const params = new URLSearchParams(location.search)
-    return { path: location.pathname, source: location.pathname + location.search, token: location.pathname === '/reset-password' ? params.get('token') : null, error: params.get('error'), verified: params.has('verified'), emailLinkReturned: params.get('accountEmail') === 'verified' }
+    return { path: location.pathname, key: location.key, consumeQuery: Boolean(location.search), returnTo: communityReturnTo(params.get('returnTo')), token: location.pathname === '/reset-password' ? params.get('token') : null, error: params.get('error'), verified: params.has('verified'), emailLinkReturned: params.get('accountEmail') === 'verified' }
   }
   const [savedEntry, setEntry] = useState(readEntry)
-  if (savedEntry.path !== location.pathname || (location.search && savedEntry.source !== location.pathname + location.search)) setEntry(readEntry())
-  const entry = savedEntry.path === location.pathname ? savedEntry : { token: null, error: null, verified: false, emailLinkReturned: false }
+  if (savedEntry.key !== location.key) {
+    // Preserve callback data through its own query cleanup exactly once. A later
+    // visit to the same path has a fresh sign-in intent and must not reuse it.
+    const consumed = savedEntry.consumeQuery && savedEntry.path === location.pathname && !location.search
+    setEntry(consumed ? { ...savedEntry, key: location.key, consumeQuery: false } : readEntry())
+  }
+  const entry = savedEntry.path === location.pathname ? savedEntry : { returnTo: null, token: null, error: null, verified: false, emailLinkReturned: false }
   useEffect(() => {
     if (location.search) void routerNavigate({ pathname: location.pathname, hash: location.hash }, { replace: true })
   }, [location.pathname, location.search, location.hash, routerNavigate])
@@ -82,11 +91,12 @@ export default function WorkshopApp() {
     const pending = latestBlocker.current
     if (pending.state === 'blocked') { latestBlocker.current = { state: 'unblocked', location: undefined, proceed: undefined, reset: undefined }; pending.reset() }
   }, [])
-  const refreshAccount = useCallback(async () => {
+  const refreshAccount = useCallback(async (stillCurrent: () => boolean = () => true) => {
+    if (!mounted.current || !stillCurrent()) return
     const ticket = ++generation.current
     try {
       const next = await localApi.me()
-      if (ticket !== generation.current) return
+      if (ticket !== generation.current || !stillCurrent()) return
       if (knownAccount.current !== undefined && knownAccount.current?.id !== next?.id) clearPlaytestAccess()
       if (next === null) clearPlaytestAccess()
       else retainPlaytestOwner(next.id)
@@ -94,12 +104,13 @@ export default function WorkshopApp() {
       if (identityChanged) {
         markSession(false)
         if (leaveGuardRef.current && !await leaveGuardRef.current()) { setError('The account session changed. Export the open map before leaving; browser recovery could not preserve the latest edits. Database saves are disabled.'); return }
-        if (ticket !== generation.current) return
+        if (ticket !== generation.current || !stillCurrent()) return
         const current = viewRef.current
         if (current.type === 'project' && current.record) { cancelNavigation(); bypassLeave.current = true; void routerNavigate('/', { replace: true }); bypassLeave.current = false }
       }
       knownAccount.current = next; setAccount(next); markSession(true); setError('')
-    } catch (failure) { if (ticket === generation.current) { setError(errorMessage(failure)); markSession(false); setAccount(current => current === undefined ? null : current) } }
+      return next
+    } catch (failure) { if (ticket === generation.current && stillCurrent()) { setError(errorMessage(failure)); markSession(false); setAccount(current => current === undefined ? null : current) } }
   }, [markSession, routerNavigate, cancelNavigation])
   useEffect(() => {
     // Session changes are confirmed by the API before private views are refreshed.
@@ -108,12 +119,13 @@ export default function WorkshopApp() {
     const invalidate = () => { generation.current++ }
     const refresh = () => { void refreshAccount() }
     const channel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('swaybound-session') : null
+    sessionChannel.current = channel
     if (channel) channel.onmessage = refresh
     window.addEventListener('focus', refresh)
     const accessChanged = () => { markSession(false); refresh() }
     window.addEventListener(ACCESS_CHANGED_EVENT, accessChanged)
     const interval = setInterval(refresh, 30000)
-    return () => { invalidate(); window.removeEventListener('focus', refresh); window.removeEventListener(ACCESS_CHANGED_EVENT, accessChanged); clearInterval(interval); channel?.close() }
+    return () => { invalidate(); window.removeEventListener('focus', refresh); window.removeEventListener(ACCESS_CHANGED_EVENT, accessChanged); clearInterval(interval); sessionChannel.current = null; channel?.close() }
   }, [markSession, refreshAccount])
   useEffect(() => {
     if (view.type !== 'project' || view.record || !account || !sessionValid) return
@@ -141,7 +153,9 @@ export default function WorkshopApp() {
     if (!target.matches('input,button,a,[tabindex]')) target.tabIndex = -1
     target.focus({ preventScroll: true })
   }, [account, view, entry.token])
-  function changed() { if (typeof BroadcastChannel !== 'undefined') { const channel = new BroadcastChannel('swaybound-session'); channel.postMessage('changed'); channel.close() } }
+  // The sender is excluded from delivery. A separate channel would notify this
+  // page too and invalidate the session check completing its own sign-in.
+  function changed() { sessionChannel.current?.postMessage('changed') }
   const open = (record: ServerDraft) => {
     if (!sessionConfirmed.current || !account || account.id !== knownAccount.current?.id || viewRef.current.key !== view.key) return false
     const current = viewRef.current
@@ -168,8 +182,16 @@ export default function WorkshopApp() {
   }
   async function signOut() { await localApi.auth('sign-out', {}); clearPlaytestAccess(); changed(); await refreshAccount() }
   async function identityChanged() { changed(); await refreshAccount() }
+  async function authenticated(confirmed: Account) {
+    const requested = view
+    const current = () => mounted.current && viewRef.current.key === requested.key
+    if (!current()) return
+    changed()
+    const next = await refreshAccount(current)
+    if (current() && next?.id === confirmed.id && sessionConfirmed.current && entry.returnTo) await routerNavigate(entry.returnTo, { replace: true })
+  }
   // Consuming a reset token must preserve AuthGate's completion notice.
   // A new router visit still remounts the form through view.key.
   const currentProjectId = view.type === 'project' ? view.id : null
-  return <>{navigationBusy && <div className="session-error" role="status">Saving browser recovery before navigation…<button onClick={cancelNavigation}>Keep editing</button></div>}{error && <div className="session-error" role="alert">{error}<button onClick={() => { void checkConnection() }}>Check connection / session</button></div>}{account === undefined ? <main className="opening-workshop" role="status">Opening your workshop…</main> : currentProjectId && account && view.type === 'project' && view.record ? <ProjectEditor key={view.key} account={account} record={view.record} leaveGuardRef={leaveGuardRef} sessionValid={sessionValid} onOpen={open} onBack={back} /> : currentProjectId && account && view.type === 'project' ? <main className="opening-workshop" role="status">{navigationBusy ? 'Saving browser recovery before navigation…' : error ? <><p>This project link could not be opened in this account.</p><button onClick={() => back()}>My stages</button></> : 'Opening this Working Draft…'}</main> : account && !entry.token ? <>{view.type === 'account' ? <AccountSettings key={`${account.id}:${view.key}`} account={account} accessAvailable={sessionValid} onChanged={identityChanged} onSignOut={signOut} emailLinkReturned={entry.emailLinkReturned} /> : <ProjectLibrary key={`${account.id}-${view.key}`} account={account} accessAvailable={sessionValid} onOpen={open} onSignOut={signOut} />}{!sessionValid && <p className="opening-workshop" role="status">Checking account access…</p>}</> : <>{entry.error && <p className="session-error" role="alert">{entry.error}. Request a new verification or recovery link below.</p>}{(entry.verified || entry.emailLinkReturned) && !entry.error && <p className="verification-banner" role="status">Verification link returned. Sign in to let the server confirm your email and session.</p>}<AuthGate key={view.key} resetToken={entry.token} onResetComplete={async () => { changed(); await refreshAccount(); setEntry(current => ({ ...current, token: null })) }} onAuthenticated={identityChanged} /></>}</>
+  return <>{navigationBusy && <div className="session-error" role="status">Saving browser recovery before navigation…<button onClick={cancelNavigation}>Keep editing</button></div>}{error && <div className="session-error" role="alert">{error}<button onClick={() => { void checkConnection() }}>Check connection / session</button></div>}{account === undefined ? <main className="opening-workshop" role="status">Opening your workshop…</main> : currentProjectId && account && view.type === 'project' && view.record ? <ProjectEditor key={view.key} account={account} record={view.record} leaveGuardRef={leaveGuardRef} sessionValid={sessionValid} onOpen={open} onBack={back} /> : currentProjectId && account && view.type === 'project' ? <main className="opening-workshop" role="status">{navigationBusy ? 'Saving browser recovery before navigation…' : error ? <><p>This project link could not be opened in this account.</p><button onClick={() => back()}>My stages</button></> : 'Opening this Working Draft…'}</main> : account && !entry.token ? <>{view.type === 'account' ? <AccountSettings key={`${account.id}:${view.key}`} account={account} accessAvailable={sessionValid} onChanged={identityChanged} onSignOut={signOut} emailLinkReturned={entry.emailLinkReturned} /> : <ProjectLibrary key={`${account.id}-${view.key}`} account={account} accessAvailable={sessionValid} onOpen={open} onSignOut={signOut} />}{!sessionValid && <p className="opening-workshop" role="status">Checking account access…</p>}</> : <>{entry.error && <p className="session-error" role="alert">{entry.error}. Request a new verification or recovery link below.</p>}{(entry.verified || entry.emailLinkReturned) && !entry.error && <p className="verification-banner" role="status">Verification link returned. Sign in to let the server confirm your email and session.</p>}<AuthGate key={view.key} returnTo={entry.returnTo} resetToken={entry.token} onResetComplete={async () => { changed(); await refreshAccount(); setEntry(current => ({ ...current, token: null })) }} onAuthenticated={authenticated} /></>}</>
 }
