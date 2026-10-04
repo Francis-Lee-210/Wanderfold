@@ -88,6 +88,22 @@ checkpoint notices appear beside them. CG02 and ordinary 5-1 entry share the
 complete atlas, including the optional meeting's actors and props on both
 platforms. See [cave, audio and hint regression evidence](../../docs/evidence/2026-10-04-mobile-cave-audio-hints/README.md).
 
+Chapter 5's updated microphone path uses raw, in-memory PCM and energy-only
+extraction, avoiding speech suppression of claps and iOS voice-processing music
+ducking. Two seconds of valid quiet samples establish the background; brief
+knocks do not erase all progress or permanently raise the trigger threshold.
+Clear short claps can trigger once, while weaker peaks require two windows.
+Ordinary chapters retain pitch extraction, accept genuine silent PCM and keep
+the calibrated baseline after a clipped sound. Pause, missing/poor capture,
+permission and feedback-output guards remain enforced. Chapter 5 also uses
+Android's bounded asynchronous motion history for prism bridges; iOS retains
+its existing motion path. All background music
+uses the same Foothills loudness reference; Alpine keeps a consistent playback
+category across microphone-enabled scenes and quiet rests. Official Levels'
+two-second sound recommendation now fits on one centred line, scaling its
+compact icon/text group to the available width. See
+[sound, music, entrance and notice follow-up evidence](../../docs/evidence/2026-10-04-mobile-sound-followup/README.md).
+
 V2 gameplay uses one compact yellow instruction at the upper right and clear gold activation marks in the paper world. Stand on a mark, or board a ferry/elevator, to start the selected sensor when access is already available. If first access is needed, tap the same hint for the system request; the mechanism then responds in the running game. The hint also reports calibration, unavailable hardware and retry conditions. **Equivalent controls**, **Touch controls** and source-specific **Use/Open…** panels belong to author/diagnostic tools, not ordinary phone gameplay. The Web workshop keeps equivalent sliders, dials and pulses for author testing. See [sensor interaction](../../docs/SWAYBOUND_SENSOR_INTERACTION.md).
 
 Motion, compass, microphone, proximity, ambient light, pressure and region input use the same foreground owner. Native samples address the selected eligible mechanism, so another object sharing its channel cannot receive them. Leaving its mark/deck, pausing, losing focus, dying or retrying releases capture. Fixed marks and version-one moving mechanisms restart available input on return during active play; version-two moving platforms require **Use platform** as described below. A permanent latch stops capture and retains its result. Timed stability bridges and proximity wards keep their authored durations. Permission denial, missing hardware and invalid readings remain explicit; they never silently become equivalent success.

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -76,27 +78,43 @@ class _CampaignAudioNoticeState extends State<CampaignAudioNotice>
         }
         return KeyEventResult.ignored;
       },
-      child: SafeArea(
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 720),
-              child: Semantics(
-                liveRegion: true,
-                child: const Row(
+      child: Center(
+        child: Padding(
+          // Symmetric safe margins keep the notice at the screen's centre even
+          // when a landscape camera cutout occupies only one side.
+          padding: EdgeInsets.symmetric(
+            horizontal:
+                24 +
+                math.max(
+                  MediaQuery.paddingOf(context).left,
+                  MediaQuery.paddingOf(context).right,
+                ),
+            vertical:
+                24 +
+                math.max(
+                  MediaQuery.paddingOf(context).top,
+                  MediaQuery.paddingOf(context).bottom,
+                ),
+          ),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 720),
+            child: Semantics(
+              liveRegion: true,
+              child: const FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.headphones, color: Colors.white, size: 36),
-                    SizedBox(width: 20),
-                    Flexible(
-                      child: Text(
-                        CampaignAudioNotice.message,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 22,
-                          fontWeight: FontWeight.w500,
-                        ),
+                    Icon(Icons.headphones, color: Colors.white, size: 24),
+                    SizedBox(width: 12),
+                    Text(
+                      CampaignAudioNotice.message,
+                      maxLines: 1,
+                      softWrap: false,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
                   ],

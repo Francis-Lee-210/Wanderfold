@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/campaign/campaign_audio_notice.dart';
@@ -165,20 +166,61 @@ void main() {
     expect(controller.stories.openingJourney, false);
   });
 
-  testWidgets('advice fits a small landscape phone with large text', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(568, 320);
-    tester.view.devicePixelRatio = 1;
-    tester.platformDispatcher.textScaleFactorTestValue = 2;
-    addTearDown(tester.view.reset);
-    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    await home(tester);
-    await tester.tap(find.text('Play Official Levels'));
-    await tester.pump();
-    await tester.pump();
-    expect(tester.takeException(), isNull);
-    await captureSensorGame(tester, 'official-audio-notice-large-text');
-    await tester.pumpWidget(const SizedBox.shrink());
-  });
+  for (final width in [568.0, 715.0, 844.0, 1024.0]) {
+    for (final textScale in [1.0, 2.0]) {
+      testWidgets('advice stays centred on one line at $width / $textScale', (
+        tester,
+      ) async {
+        tester.view.physicalSize = Size(width, 390);
+        tester.view.devicePixelRatio = 1;
+        // An asymmetric cutout and bottom system inset must not shift the group.
+        tester.view.padding = FakeViewPadding(left: 44, bottom: 21);
+        tester.view.viewPadding = FakeViewPadding(left: 44, bottom: 21);
+        tester.platformDispatcher.textScaleFactorTestValue = textScale;
+        addTearDown(tester.view.reset);
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        await tester.pumpWidget(
+          const MaterialApp(
+            builder: sensorCaptureBuilder,
+            home: CampaignAudioNotice(),
+          ),
+        );
+        final paragraph = tester.renderObject<RenderParagraph>(
+          find.descendant(
+            of: find.text(CampaignAudioNotice.message),
+            matching: find.byType(RichText),
+          ),
+        );
+        expect(
+          paragraph.getBoxesForSelection(
+            TextSelection(
+              baseOffset: 0,
+              extentOffset: CampaignAudioNotice.message.length,
+            ),
+          ),
+          hasLength(1),
+        );
+        expect(paragraph.didExceedMaxLines, isFalse);
+        final row = tester.renderObject<RenderBox>(
+          find.descendant(
+            of: find.byType(CampaignAudioNotice),
+            matching: find.byType(Row),
+          ),
+        );
+        final bounds = MatrixUtils.transformRect(
+          row.getTransformTo(null),
+          Offset.zero & row.size,
+        );
+        expect(bounds.center.dx, closeTo(width / 2, .01));
+        expect(bounds.center.dy, closeTo(195, .01));
+        expect(bounds.left, greaterThanOrEqualTo(68 - .01));
+        expect(bounds.right, lessThanOrEqualTo(width - 68 + .01));
+        expect(tester.takeException(), isNull);
+        if (width == 568 && textScale == 2) {
+          await captureSensorGame(tester, 'official-audio-notice-large-text');
+        }
+        await tester.pumpWidget(const SizedBox.shrink());
+      });
+    }
+  }
 }
