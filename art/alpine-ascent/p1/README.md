@@ -2,7 +2,7 @@
 
 [Open the gallery](index.html) · [Selection record](SELECTION.md) · [Selected style baseline](STYLE_BIBLE.md) · [Visual QA](QA_REPORT.md) · [Stage guide](../../../docs/SWAYBOUND_CHAPTER_5_LEVEL_2_GUIDE.md)
 
-This batch contains **13 current concept boards and 4 retained earlier revisions**. **All 12 direction references are selected:** C01-B plus the 11 other current groups. The user confirmed “全部采用当前方向”; step 2 is complete and the style baseline is frozen. C01-A remains the unselected comparison.
+This batch contains **13 current concept boards and 4 retained earlier revisions**. **All 12 direction references are selected:** C01-B plus the 11 other current groups. The user confirmed, in English translation, “Adopt all current directions”; step 2 is complete and the style baseline is frozen. C01-A remains the unselected comparison.
 
 All images were generated with the **built-in image_gen tool**, using existing 5-1 art and the new selected outfit as references. The tool did not report a model identifier. Original PNGs were copied into this workspace without image post-processing; tool originals remain in place. No remote publication, game-runtime change or production export is included.
 

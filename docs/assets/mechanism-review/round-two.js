@@ -32,7 +32,7 @@
       state.append(crop);
       states.append(state);
     });
-    const original = text("a", "打开原尺寸 SVG ↗", "proposal-original");
+    const original = text("a", "Open full-size SVG ↗", "proposal-original");
     original.href = base + sketch.file;
     original.target = "_blank";
     original.rel = "noopener";
@@ -41,7 +41,7 @@
       .replaceChildren(
         large,
         states,
-        text("p", sketch.note, "round-note"),
+        text("p", `${sketch.labels.join(" → ")}. ${sketch.note}`, "round-note"),
         original,
       );
     dialog.showModal();
@@ -51,13 +51,13 @@
     figure.id = `sketch-${sketch.id}`;
     const zoom = text("button", "", "proposal-art");
     zoom.type = "button";
-    zoom.setAttribute("aria-label", `放大 ${sketch.id} ${sketch.title}`);
+    zoom.setAttribute("aria-label", `Enlarge ${sketch.id} ${sketch.title}`);
     zoom.append(image(sketch));
     zoom.addEventListener("click", () => enlarge(sketch));
     figure.append(
       text("h3", `${sketch.id} · ${sketch.title}`),
       zoom,
-      text("figcaption", `${sketch.note} 点图可放大。`),
+      text("figcaption", `${sketch.labels.join(" → ")}. ${sketch.note} Click the image to enlarge.`),
     );
     document.querySelector("#storyboard-list").append(figure);
   }
@@ -72,15 +72,15 @@
     const content = text("div", "");
     const feedback = text("blockquote", "", "user-feedback");
     feedback.append(
-      text("span", "你的本轮意见", "response-label"),
+      text("span", "Your feedback in this round", "response-label"),
       text("p", item.userNote),
     );
-    const previous = text("a", "查看上一轮画面 ↗", "previous-link");
+    const previous = text("a", "View the previous round ↗", "previous-link");
     previous.href = `SWAYBOUND_MECHANISM_REVIEW.html#${item.id}`;
     content.append(
       text("h3", item.userChoice),
       feedback,
-      text("span", "我的回应与建议", "response-label"),
+      text("span", "Response and proposal", "response-label"),
       text("p", item.proposedAction, "response-proposal"),
       previous,
     );

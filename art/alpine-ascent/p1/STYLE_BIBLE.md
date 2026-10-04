@@ -2,7 +2,7 @@
 
 Status: **SELECTED AND FROZEN — BASELINE v1** · 2026-09-29.
 
-The user confirmed “全部采用当前方向”. The exact selected versions are recorded in [SELECTION.md](SELECTION.md); preserve this direction through production.
+The user confirmed, in English translation, “Adopt all current directions”. The exact selected versions are recorded in [SELECTION.md](SELECTION.md); preserve this direction through production.
 
 ## Confirmed costume direction
 

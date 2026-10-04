@@ -1,106 +1,147 @@
-# Swaybound 美术方向选择
+# Swaybound art direction selection
 
-更新日期：2026-09-08。状态：用户已授权先尝试 B「纸艺剧场」，不可行时及时回退像素风（本方案采用 E）；正式素材尚未制作验收。
+Updated: 2026-09-08. **Historical decision record:** the user authorised trying
+B, **Paper Theatre**, first and switching promptly to pixel art if it proved
+unworkable; this plan uses E as that fallback. Production assets had not yet
+been made or accepted at the time of this record. For the current product, see
+the [design overview](DESIGN_OVERVIEW.md).
 
-[返回完整主方案](SWAYBOUND_MASTER_PLAN_ZH.md) · [打开交互参考画廊](SWAYBOUND_STYLE_GALLERY.html) · [完整生成提示词](SWAYBOUND_STYLE_PROMPTS.md)
+[Full master plan](SWAYBOUND_MASTER_PLAN_ZH.md) · [Interactive reference gallery](SWAYBOUND_STYLE_GALLERY.html) · [Complete generation prompts](SWAYBOUND_STYLE_PROMPTS.md)
 
-以下均为本次使用内置 image_gen 生成的原创概念参考，不是既有游戏截图、实际游戏运行截图或已经可用的素材包。六组使用近似的侧视关卡构图，均包含小旅者、轨道台、风场、光源、图标提案和编辑器缩略概念，方便比较视觉语言。具体机关图形只作气质参考，其行为以主方案和机关定义为准。
+All images below are original concept references generated for this exploration
+with the built-in image_gen tool. They are not screenshots of existing games,
+running-game evidence or ready-to-use asset packs. The six sets use similar
+side-view compositions with a small traveller, a rail platform, a wind field,
+light sources, icon proposals and editor thumbnails to compare visual language.
+Mechanism shapes illustrate atmosphere only; behaviour follows the master plan
+and mechanism definitions.
 
-Swaybound / 倾光之境目前继续作为工作名；按 B 的制作试验结果统一角色、命名、Logo、字体和界面。六张图全部保留，选择一组不会自动删除其余提案。
+Swaybound remained the working name. Character, naming, logo, typography and UI
+would be unified after B's production trial. All six images are retained;
+choosing one does not automatically delete the other proposals.
 
-## 当前制作决策
+## Production decision at the time
 
-先做 B 的小型 2D 纸艺砖块套件：有限纸层、清晰剪纸轮廓、统一浅阴影，不做真实纸张模拟。同一套素材须能在编辑器搭出三种不同布局。若两轮针对性修正后仍有明显接缝、落点误读、逐关定制素材依赖或经测量确认的美术渲染性能问题，记录证据并直接切换 E，无需再次等待用户选图。缺少真机或生成服务暂不可用不单独构成 B 不可行的证据。
+First build a small 2D Paper Theatre tile kit: a limited number of paper layers,
+clear cut-paper silhouettes and consistent shallow shadows, without physical
+paper simulation. The same kit must build three different editor layouts. If
+two targeted revision rounds still leave obvious seams, misleading landing
+surfaces, dependence on bespoke per-level assets, or measured art-rendering
+performance problems, record the evidence and switch directly to E without
+asking the user to choose images again. Missing physical-device evidence or a
+temporarily unavailable generation service alone does not establish that B is
+unworkable.
 
-B 与 E 共用逻辑砖块、语义资产 ID、锚点与动画状态；切换只涉及外观资源及渲染配置，不重做编辑器、关卡或碰撞规则。其余 A/C/D/F 保留为参考档案。
+B and E share logical tiles, semantic asset IDs, anchors and animation states.
+Switching changes visual resources and rendering configuration, not the editor,
+levels or collision rules. A, C, D and F remain reference archives.
 
-## 如何选择
+## How to choose
 
-先选择一个主要风格，再指定最多一个辅助方向。例如 A 的世界配 B 的编辑器材料感，或 F 的场景配 C 的机关状态提示。最终资产仍要统一色板、像素或线条尺度、光照、碰撞可读性与字体，不能直接拼贴六种成品。
+Choose one primary style and at most one supporting direction. For example,
+combine A's world with B's editor material language, or F's environments with
+C's mechanism-state cues. Final assets still require one palette, pixel/line
+scale, lighting approach, collision readability and typography. Do not collage
+six finished styles together.
 
-原候选比较：**A** 最接近最初的温暖探索方向；**B** 最能让“做关卡”与“玩关卡”共享纸艺积木语言；**C** 最直接体现传感器和信号机关。**E** 是像素方向；**D/F** 更强调材质或氛围。当前实施选择以以上 B 首选、E 备用决策为准。
+In the original comparison, **A** best matched the initial warm exploration
+concept; **B** gave level creation and play the strongest shared construction
+language; **C** communicated sensors and signal mechanisms most directly.
+**E** was the pixel-art option; **D/F** emphasised material or atmosphere. The
+implementation decision remained B first, E as fallback.
 
-| 编号 | 方向 | 感受 | 制作重点 |
+| ID | Direction | Character | Production priorities |
 | --- | --- | --- | --- |
-| A | 水彩浮空岛 | 明亮、柔和、带探索感 | 背景可以柔和；落脚点、危险和机关状态必须保持锐利与高辨识度。 |
-| B | 纸艺剧场 | 轻巧、手工、可组合 | 层次不能掩盖碰撞关系；纸艺观感需要一致的边缘与阴影规则。 |
-| C | 霓虹测绘站 | 精密、鲜明、偏科幻 | 克制发光与粒子数量，避免淹没危险提示；提供减少动态效果设置。 |
-| D | 黏土微缩岛 | 温暖、触感、像桌上模型 | 统一材质、光照与动画会比平面几何更费制作精力；碰撞顶面仍须明确。 |
-| E | 精致像素遗迹 | 利落、冒险、经典 | 需要真正统一像素尺寸与缩放规则；生成参考并不是可直接切割的最终sprite atlas。 |
-| F | 水墨光境 | 安静、留白、东方幻想 | 最需要检查前景与背景分离；危险与交互对象不能融入雾和笔触中。 |
+| A | Watercolour sky islands | Bright, gentle, exploratory | Soft backgrounds; sharp, recognisable footholds, hazards and mechanism states. |
+| B | Paper Theatre | Light, handmade, modular | Layers must not obscure collision relationships; consistent edges and shadows. |
+| C | Neon Observatory | Precise, vivid, science-fiction | Restrain glow and particles so hazard cues survive; provide reduced motion. |
+| D | Clay Miniature | Warm, tactile, tabletop-like | Materials, lighting and animation need more work than flat geometry; keep collision tops clear. |
+| E | Refined Pixel Ruins | Crisp, adventurous, classic | Enforce consistent pixel dimensions/scaling; generated references are not final sprite atlases. |
+| F | Ink and Light | Quiet, spacious, Eastern fantasy | Separate foreground and background; never lose hazards or interactions in mist or brushwork. |
 
-## A · 水彩浮空岛
+## A · Watercolour sky islands
 
-层叠云海、青绿浮岛与暖色光源，角色保持清楚轮廓。
+Layered clouds, teal floating islands and warm light, with a clear character
+silhouette. Suitable for retaining the initial floating-world concept with a
+more illustrative presentation. Backgrounds may stay soft, but footholds,
+hazards and mechanism states must remain sharp and recognisable.
 
-适合：想要延续最初的浮空世界，同时让画面更有插画感。
+![A: watercolour sky-island concept](assets/style-exploration/a-watercolour-sky.png)
 
-取舍：背景可以柔和；落脚点、危险和机关状态必须保持锐利与高辨识度。
+## B · Paper Theatre
 
-![A 水彩浮空岛概念参考](assets/style-exploration/a-watercolour-sky.png)
+Cut-paper outlines, fibres and subtle layer shadows turn the world into a
+constructible stage. Suitable for giving the editor and game a strong shared
+visual language. Layers must not hide collision relationships; edges and
+shadows need consistent rules.
 
-## B · 纸艺剧场
+![B: Paper Theatre concept](assets/style-exploration/b-paper-theatre.png)
 
-纸张切割轮廓、纤维质感与轻微层间阴影；世界像可搭建的舞台。
+## C · Neon Observatory
 
-适合：想让地图编辑器与游戏拥有最强的共同视觉语言。
+Light paths, rails and signals make sensor mechanisms visible parts of the
+world. Suitable for clearly expressing the multisensor theme in a dark,
+high-contrast scene. Restrain glow and particles, preserve hazard cues and
+provide reduced motion.
 
-取舍：层次不能掩盖碰撞关系；纸艺观感需要一致的边缘与阴影规则。
+![C: Neon Observatory concept](assets/style-exploration/c-neon-observatory.png)
 
-![B 纸艺剧场概念参考](assets/style-exploration/b-paper-theatre.png)
+## D · Clay Miniature
 
-## C · 霓虹测绘站
+Clay and fabric textures, rounded characters and handmade mechanisms presented
+as side-view 2D layers. Suitable for a friendly physical-toy feeling. Consistent
+materials, lighting and animation cost more production effort than flat
+geometry; collision top surfaces must remain explicit.
 
-光路、轨道和信号让传感器机关直接成为世界的一部分。
+![D: Clay Miniature concept](assets/style-exploration/d-clay-miniature.png)
 
-适合：想把多传感器主题表现得最清楚，偏爱深色、高对比画面。
+## E · Refined Pixel Ruins
 
-取舍：克制发光与粒子数量，避免淹没危险提示；提供减少动态效果设置。
+A limited palette, readable pixel clusters, modular tiles and glowing ruins.
+Suitable for clear jumping feedback, compact stages and reusable tile art.
+Pixel sizes and scaling rules must be unified; a generated concept cannot
+simply be sliced into a production sprite atlas.
 
-![C 霓虹测绘站概念参考](assets/style-exploration/c-neon-observatory.png)
+![E: Refined Pixel Ruins concept](assets/style-exploration/e-pixel-ruins.png)
 
-## D · 黏土微缩岛
+## F · Ink and Light
 
-陶土与织物纹理，圆润角色和手工机关；使用侧视的2D分层呈现。
+Ink-coloured rocks, mist, pale jade structures and a small warm light create an
+airy space. Suitable for a restrained and distinctive atmosphere. Foreground
+separation needs particular attention; hazards and interactive objects must
+not disappear into fog and brushstrokes.
 
-适合：想要可爱且具有实体玩具感的风格。
+![F: Ink and Light concept](assets/style-exploration/f-ink-light.png)
 
-取舍：统一材质、光照与动画会比平面几何更费制作精力；碰撞顶面仍须明确。
+## Production requirements after selection
 
-![D 黏土微缩岛概念参考](assets/style-exploration/d-clay-miniature.png)
+On 2026-09-08, tile/grid-based level construction was confirmed. Art must become
+reusable terrain tiles, grid-aligned mechanisms and decorative layers. A cell
+of 32 logical pixels does not restrict texture resolution: tile editing can
+still use paper, watercolour or other flat art.
 
-## E · 精致像素遗迹
+Build a small production kit first, including top surfaces, sides, interior
+fills, inner/outer corners and representative mechanisms. Use it to construct
+at least three distinct editor maps; inspect joins, collision silhouettes and
+phone readability before expanding. Detailed backgrounds should use reusable
+layer presets so authors do not need to paint a whole illustration per map.
+The concepts in this record had not passed that production validation.
 
-有限色板、清晰像素簇、模块化瓦片与发光遗迹。
+1. Fix the main character's silhouette, proportions, collision reference and
+   basic animation table. Visible edges do not define its collision box.
+2. Produce icons, wordmark, background layers, terrain and mechanism assets.
+   Retain source files, generation records, licensing and export scripts.
+3. Share a semantic asset catalogue between game and editor. Each mechanism
+   needs readable inactive, available, triggered and cooldown/failure states.
+4. Inspect characters, footholds, spikes and buttons at target phone sizes.
+   Test aspect ratios, safe areas, thumb occlusion and reduced motion.
+5. UI and lettering in the images are concepts. Actual interfaces use accessible
+   text and controls. Generated references are not functional acceptance evidence.
 
-适合：偏爱清楚的跳跃反馈、紧凑的关卡和容易复用的瓦片美术。
+## Files and generation record
 
-取舍：需要真正统一像素尺寸与缩放规则；生成参考并不是可直接切割的最终sprite atlas。
-
-![E 精致像素遗迹概念参考](assets/style-exploration/e-pixel-ruins.png)
-
-## F · 水墨光境
-
-墨色山石、薄雾、淡玉色结构与一点暖光，营造轻盈空间。
-
-适合：想要更独特、克制而有意境的视觉。
-
-取舍：最需要检查前景与背景分离；危险与交互对象不能融入雾和笔触中。
-
-![F 水墨光境概念参考](assets/style-exploration/f-ink-light.png)
-
-## 选定风格后的落地要求
-
-2026-09-08 确认采用砖块与网格搭建关卡。美术须制作成可复用的地形瓦片、格点机关组件和装饰图层。每格 32 个逻辑像素不限制贴图分辨率，因此砖块编辑也可以使用剪纸、水彩或其他平面美术。
-
-先为候选风格制作一套小型正式素材，包含顶面、侧壁、内部填充、内外角及代表性机关。使用同一套素材在编辑器中搭出至少三种不同地图，检查拼接、碰撞轮廓与手机可读性，再扩充素材。精致背景使用可复用的分层预设；地图作者不需要逐关绘制整张插画。当前概念图尚未通过这项生产验证。
-
-1. 固定主角色轮廓、比例、碰撞参考和基础动画表；视觉边缘不决定碰撞框。
-2. 产出正式图标、字标、背景层、地形与机关素材，保存源文件、生成记录、许可和导出脚本。
-3. 游戏和编辑器使用同一个语义资产目录；每个机关具有未激活、可用、触发、冷却/失败等清晰状态。
-4. 用目标手机尺寸检查角色、落点、尖刺和按钮；测试不同宽高比、安全区、拇指遮挡和减少动态效果。
-5. 图片中的界面与字体只是概念；实际 UI 使用可访问的真实文字与控件。素材生成参考不得直接作为功能验收证据。
-
-## 文件与生成记录
-
-工具：内置 image_gen，经 imagegen skill；未使用 CLI/API fallback。每个方向分别生成一次，提示词见 [SWAYBOUND_STYLE_PROMPTS.md](SWAYBOUND_STYLE_PROMPTS.md)。最终参考保存在本仓库 docs/assets/style-exploration/。如重生成，使用新的版本文件名并记录替换原因。
+Tool: built-in image_gen through the imagegen skill; no CLI/API fallback. Each
+direction was generated separately. Prompts are in
+[SWAYBOUND_STYLE_PROMPTS.md](SWAYBOUND_STYLE_PROMPTS.md), with references under
+`docs/assets/style-exploration/`. Regeneration requires a new versioned filename
+and a recorded reason for replacement.

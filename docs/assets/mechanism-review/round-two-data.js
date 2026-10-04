@@ -1,181 +1,158 @@
+// Historical feedback and proposals from 2026-09-11, translated into English.
 window.SWAYBOUND_MECHANISM_ROUND_TWO = {
-  date: "2026-09-11",
-  items: [
+  "date": "2026-09-11",
+  "items": [
     {
-      id: "M01",
-      userChoice: "B · 摇摆渡船",
-      userNote:
-        "选择摇摆渡船。传感器作用区要随船移动；每岸需要两个泊位构件；靠岸后要防止手机倾斜使船滑走。",
-      proposedAction:
-        "建议左右倾斜直接控制渡船，靠岸后锁住。再次登船、手机先回到中立姿态，再向离岸方向倾斜才解锁起航；用泊位卡扣和船舵变化解释动作。解锁细节仍是建议。",
-      status: "direction",
-      statusLabel: "渡船方向已选 · 停靠细节待定",
+      "id": "M01",
+      "userChoice": "B · Tilt ferry",
+      "userNote": "Choose the tilt ferry. The sensor area must move with the boat, each shore needs two berth pieces, and phone tilt must not let a docked boat drift away.",
+      "proposedAction": "Propose direct left/right tilt control with a dock lock. Reboard, return the phone to neutral, then deliberately tilt away from shore to depart; show the action through the berth latch and rudder. Unlocking details remain a proposal.",
+      "status": "direction",
+      "statusLabel": "Ferry direction selected · Docking details pending"
     },
     {
-      id: "M02",
-      userChoice: "暂保留现状 · 提议改成倾斜电梯",
-      userNote:
-        "暂时保留现状。不喜欢前后倾斜控制风的设计；想到把这个区域改成电梯，玩家进入作用区后，前后倾斜手机使电梯上升或下降。",
-      proposedAction:
-        "建议按你提出的方向，把这段风区重新设计成载人电梯：抬高手机远端则上升，压低则下降，中立则停止，到楼层自动卡住。作用区跟随轿厢，扶手和升降轨道要清楚；先用示意图确认动作映射，再调整关卡。",
-      status: "discuss",
-      statusLabel: "你提出电梯方向 · 动作细节待定",
+      "id": "M02",
+      "userChoice": "Keep for now · Propose a tilt elevator",
+      "userNote": "Keep the current version for now. I dislike using forward/back tilt to control wind. This area could become an elevator: enter its active area and tilt the phone forward/back to move up/down.",
+      "proposedAction": "Following this suggestion, replace the wind area with a passenger elevator: raise the far edge of the phone to ascend, lower it to descend, return to neutral to stop, and latch automatically at a floor. Move the active area with the cabin and make rails and handrails clear. Confirm the mapping through sketches before changing levels.",
+      "status": "discuss",
+      "statusLabel": "Elevator suggested by user · Action details pending"
     },
     {
-      id: "M03",
-      userChoice: "待讨论",
-      userNote:
-        "不喜欢现有持稳光桥方案，仍需讨论；看画面还不能清楚理解手机应该做什么动作。",
-      proposedAction:
-        "建议先暂停持稳要求进入新手主线，保留原器件与旧地图；等其他手机动作的教学清楚后，再决定持稳是否有值得保留的独立玩法。",
-      status: "discuss",
-      statusLabel: "未选方案 · 建议先暂停持稳要求",
+      "id": "M03",
+      "userChoice": "Discuss",
+      "userNote": "I dislike the current steady light bridge and still want to discuss it. The image does not clearly explain what to do with the phone.",
+      "proposedAction": "Propose pausing mandatory steady-hold tasks in the beginner campaign while retaining existing components and maps. After other phone actions are taught clearly, decide whether holding steady offers a distinct interaction worth keeping.",
+      "status": "discuss",
+      "statusLabel": "No option selected · Propose pausing steady-hold tasks"
     },
     {
-      id: "M04",
-      userChoice: "A · 大锁扣折桥",
-      userNote: "选择大锁扣折桥，但还需要美化。",
-      proposedAction:
-        "建议保留向指定侧倾斜、桥板落平并锁住的动作，美化纸板、铰链和接槽；以插销落下及桥板停稳呈现成功，画清手机倾斜与桥板倒下的同向关系。",
-      status: "direction",
-      statusLabel: "折桥方向已选 · 美术待调整",
+      "id": "M04",
+      "userChoice": "A · Large-latch folding bridge",
+      "userNote": "Choose the large-latch folding bridge, but improve its artwork.",
+      "proposedAction": "Keep tilting toward the indicated side to lower and lock the bridge. Refine the cardboard, hinge and receiving slot. Show success through the falling bolt and settled deck, with a clear same-direction relationship between phone tilt and the folding board.",
+      "status": "direction",
+      "statusLabel": "Folding bridge selected · Artwork pending"
     },
     {
-      id: "M05",
-      userChoice: "保留当前指南针圆盘桥",
-      userNote:
-        "保留当前设计。锁定提示不要占住 W/E，圆环上方的字母就是目标方向；继续遵守 W 在正左、E 在正右的约定。",
-      proposedAction:
-        "建议固定 N 上、E 右、S 下、W 左，本轮以上方 N 为目标，把锁扣移到桥下方并避开字母。指针与桥板采用同一个显示角度；进入宽容范围时一起吸附为指针朝上、桥板水平，短暂保持后锁定。当前两者角度计算并不完全一致，实现时需要同步调整；多目标方向关卡的标注另议。",
-      status: "direction",
-      statusLabel: "保留圆盘桥 · 锁扣避让方位字母",
+      "id": "M05",
+      "userChoice": "Keep the compass disc bridge",
+      "userNote": "Keep the design. The lock hint must not cover W/E. The letter above the circle is the target direction; keep W directly left and E directly right.",
+      "proposedAction": "Propose N at the top, E right, S below and W left. Use N as this round's target and move the lock below the bridge, clear of the letters. Derive the needle and deck from one display angle; within tolerance, snap them together to needle-up and deck-horizontal, then lock after a short hold. Their angle calculations differed in the reviewed version and need coordinated changes. Labels for multiple target directions remain open.",
+      "status": "direction",
+      "statusLabel": "Keep disc bridge · Move lock clear of direction letters"
     },
     {
-      id: "M06",
-      userChoice: "待讨论",
-      userNote:
-        "不喜欢现有共振开关方案，仍需讨论；轻晃手机与机关变化之间的关系还不直观。",
-      proposedAction:
-        "建议先暂停把轻晃作为新手必做动作，保留工坊器件与旧地图兼容；只有找到能让一次轻晃自然对应一次可见机械变化的方案后，再考虑加入主线。",
-      status: "discuss",
-      statusLabel: "未选方案 · 建议先暂停轻晃要求",
+      "id": "M06",
+      "userChoice": "Discuss",
+      "userNote": "I dislike the current resonance switch and still want to discuss it. The link between a gentle shake and the mechanism response is unclear.",
+      "proposedAction": "Propose pausing mandatory shake tasks for beginners while retaining workshop components and old-map compatibility. Revisit campaign use only when one gentle shake naturally produces one visible mechanical change.",
+      "status": "discuss",
+      "statusLabel": "No option selected · Propose pausing shake tasks"
     },
     {
-      id: "M07",
-      userChoice: "A · 反光开桥",
-      userNote: "选择反光开桥，但还需要美化。",
-      proposedAction:
-        "建议用一条清楚的光束连接转轮、接收器和桥面，美化反光片与接收端。手机从校准握姿相对转动时，反光片同步转动；命中后桥面展开并锁住，避免把它画成另一种真实方位罗盘。",
-      status: "direction",
-      statusLabel: "反光开桥已选 · 光路与美术待调整",
+      "id": "M07",
+      "userChoice": "A · Reflect light to open a bridge",
+      "userNote": "Choose the reflected-light bridge, but improve its artwork.",
+      "proposedAction": "Connect the wheel, receiver and bridge with one clear light beam, refining the reflector and receiver. Rotate the phone relative to the calibrated grip to rotate the mirror. A hit unfolds and locks the bridge. Do not depict this as another real-world compass.",
+      "status": "direction",
+      "statusLabel": "Reflected-light bridge selected · Light path and art pending"
     },
     {
-      id: "M08",
-      userChoice: "可以删除重复的罗盘信标展示",
-      userNote: "这和 M05 是用同一套传感器吗？感觉重复了，可以删除。",
-      proposedAction:
-        "是的，两者都使用同一条磁方位输入。建议新关卡的机关目录不再单列罗盘信标，方向互动统一使用圆盘桥；既有地图仍识别旧信标，涉及信标的主线关卡要一同重新布置。",
-      status: "direction",
-      statusLabel: "支持收起重复项 · 保留旧图兼容",
+      "id": "M08",
+      "userChoice": "Remove the duplicate compass beacon entry",
+      "userNote": "Does this use the same sensors as M05? It feels repetitive and can be removed.",
+      "proposedAction": "Yes: both use the same magnetic-heading input. Propose consolidating new-level direction interactions around the disc bridge, without a separate beacon catalogue entry. Existing maps must still recognise old beacons; affected campaign levels need coordinated rearrangement.",
+      "status": "direction",
+      "statusLabel": "Support consolidation · Preserve old-map compatibility"
     },
     {
-      id: "M09",
-      userChoice: "待讨论",
-      userNote: "不喜欢持续轻声的设计，不够直觉，仍待讨论。",
-      proposedAction:
-        "建议首选单次正常发声唤醒挡路纸鸟：一次声音让鸟睁眼飞走，露出可通行的桥。吹一下带动风车作为次选；麦克风采集的是声音，其他声音也可能触发，两种候选都需真机验证，尚未获用户确认。",
-      status: "proposal",
-      statusLabel: "新建议 · 发声唤醒纸鸟",
+      "id": "M09",
+      "userChoice": "Discuss",
+      "userNote": "I dislike sustained quiet vocalisation. It is not intuitive and needs further discussion.",
+      "proposedAction": "Prefer one normal-volume short sound to wake a paper bird blocking the route: it opens its eyes and flies away, revealing the bridge. Blowing a windmill is a second candidate. A microphone measures sound, so other sounds can also trigger it. Both need device validation and neither has user acceptance yet.",
+      "status": "proposal",
+      "statusLabel": "New proposal · Wake a paper bird with sound"
     },
     {
-      id: "M10",
-      userChoice: "待讨论",
-      userNote: "不喜欢固定间隔连续发出短音的设计，不够直觉，仍待讨论。",
-      proposedAction:
-        "建议并入声音类别，先暂停要求玩家按节拍输入；先把一次发声与一次明确变化教清楚，再讨论节拍是否值得作为后续可选挑战。",
-      status: "proposal",
-      statusLabel: "新建议 · 合并声音类别并暂停节拍要求",
+      "id": "M10",
+      "userChoice": "Discuss",
+      "userNote": "I dislike making repeated short sounds at fixed intervals. It is not intuitive and needs further discussion.",
+      "proposedAction": "Group this under sound and pause mandatory rhythm input. First teach one vocal action producing one clear change; later decide whether rhythm merits an optional challenge.",
+      "status": "proposal",
+      "statusLabel": "New proposal · Group sound and pause rhythm tasks"
     },
     {
-      id: "M11",
-      userChoice: "待讨论",
-      userNote: "不喜欢现有音高花方案，仍需讨论。",
-      proposedAction:
-        "建议并入声音类别，先暂停校准相对音高和高低音匹配要求；不要仅为增加器件数量而让玩家学习另一套声音规则。原器件保持可讨论，尚未决定删除。",
-      status: "proposal",
-      statusLabel: "新建议 · 合并声音类别并暂停音高要求",
+      "id": "M11",
+      "userChoice": "Discuss",
+      "userNote": "I dislike the current pitch flower and still want to discuss it.",
+      "proposedAction": "Group it under sound and pause relative-pitch calibration and high/low matching. Do not add another sound rule just to increase component count. Keep the original mechanism open for discussion; deletion is not decided.",
+      "status": "proposal",
+      "statusLabel": "New proposal · Group sound and pause pitch tasks"
     },
     {
-      id: "M12",
-      userChoice: "待讨论",
-      userNote: "不喜欢现有借色透镜方案，不够直觉，仍待讨论。",
-      proposedAction:
-        "建议候选为拍立得取色打印桥：先允许任意颜色，拍到的颜色出现在纸片上，再打印成短桥，不强迫寻找特定物品。这是新的取色交互建议，仍需用户确认是否接受。",
-      status: "proposal",
-      statusLabel: "新建议 · 任意取色打印短桥",
+      "id": "M12",
+      "userChoice": "Discuss",
+      "userNote": "I dislike the current colour lens. It is not intuitive and needs further discussion.",
+      "proposedAction": "Propose a Polaroid-style colour-printing bridge. Accept any colour initially: the sampled colour appears on paper, which prints into a short bridge. Do not require finding a specific object. This is a new proposal awaiting user acceptance.",
+      "status": "proposal",
+      "statusLabel": "New proposal · Print a bridge from any sampled colour"
     },
     {
-      id: "M13",
-      userChoice: "待讨论",
-      userNote: "不喜欢现有影子快门方案，仍需讨论。",
-      proposedAction:
-        "建议摄像头明暗输入不再单独占一项主线教学，先与摄像头类别一并讨论；保留以后作为可选变化的可能，不把这一建议写成已经决定删除旧机关。",
-      status: "proposal",
-      statusLabel: "新建议 · 摄像头明暗不单列主线",
+      "id": "M13",
+      "userChoice": "Discuss",
+      "userNote": "I dislike the current shadow shutter and still want to discuss it.",
+      "proposedAction": "Discuss camera brightness with the camera category rather than allocating a separate campaign tutorial. Keep it as a possible optional variation; this proposal is not a decision to delete the old mechanism.",
+      "status": "proposal",
+      "statusLabel": "New proposal · No separate campaign brightness tutorial"
     },
     {
-      id: "M14",
-      userChoice: "待讨论",
-      userNote: "不喜欢现有静默水晶方案，仍需讨论。",
-      proposedAction:
-        "建议并入声音类别，先暂停保持环境安静的主线要求；优先验证玩家能主动完成的一次发声动作，再决定安静环境是否适合成为可选玩法。",
-      status: "proposal",
-      statusLabel: "新建议 · 合并声音类别并暂停静默要求",
+      "id": "M14",
+      "userChoice": "Discuss",
+      "userNote": "I dislike the current silence crystal and still want to discuss it.",
+      "proposedAction": "Group it under sound and pause mandatory quiet-environment gameplay. First validate a deliberate single sound the player can produce, then decide whether silence is suitable as an optional interaction.",
+      "status": "proposal",
+      "statusLabel": "New proposal · Group sound and pause silence tasks"
     },
     {
-      id: "M15",
-      userChoice: "待讨论",
-      userNote: "不喜欢现有揭幕护盾方案，仍需讨论。",
-      proposedAction:
-        "建议把接近传感器遮住再移开的交互放到可选设备实验室，先在支持设备上验证操作和反馈；接近传感器仍属于多传感器探索目标，不把移出主线等同于取消它。",
-      status: "proposal",
-      statusLabel: "新建议 · 近距交互放入可选实验室",
+      "id": "M15",
+      "userChoice": "Discuss",
+      "userNote": "I dislike the current proximity veil and still want to discuss it.",
+      "proposedAction": "Move covering and uncovering the proximity sensor into an optional device lab, verifying action and feedback on supported hardware first. Proximity remains part of the multi-sensor exploration goal; leaving the campaign does not cancel that goal.",
+      "status": "proposal",
+      "statusLabel": "New proposal · Optional proximity lab"
     },
     {
-      id: "M16",
-      userChoice: "待讨论",
-      userNote: "不喜欢现有向光花方案，仍需讨论。",
-      proposedAction:
-        "建议把环境光输入放到可选设备实验室，分别说明真实环境光读数和等效触控；不要与摄像头明暗混为同一种输入。保留多传感器目标，玩法尚待选择。",
-      status: "proposal",
-      statusLabel: "新建议 · 环境光放入可选实验室",
+      "id": "M16",
+      "userChoice": "Discuss",
+      "userNote": "I dislike the current light-seeking flower and still want to discuss it.",
+      "proposedAction": "Put ambient-light input in an optional device lab. Distinguish real ambient-light readings from equivalent touch controls, and from camera brightness. Retain the multi-sensor goal; the interaction is still undecided.",
+      "status": "proposal",
+      "statusLabel": "New proposal · Optional ambient-light lab"
     },
     {
-      id: "M17",
-      userChoice: "待讨论",
-      userNote: "不喜欢现有气压浮岛方案，仍需讨论。",
-      proposedAction:
-        "建议把气压计放到可选设备实验室，重新说明一次气压采样与随后触控调配重的区别，不把举高手机画成升降控制。继续探索气压用途，未决定取消这个传感器类别。",
-      status: "proposal",
-      statusLabel: "新建议 · 气压交互放入可选实验室",
+      "id": "M17",
+      "userChoice": "Discuss",
+      "userNote": "I dislike the current pressure island and still want to discuss it.",
+      "proposedAction": "Put the barometer in an optional device lab. Explain the difference between one pressure sample and subsequent touch ballast adjustment; do not depict raising the phone as lift control. Continue exploring pressure uses; this sensor category has not been cancelled.",
+      "status": "proposal",
+      "statusLabel": "New proposal · Optional pressure lab"
     },
     {
-      id: "M18",
-      userChoice: "待讨论",
-      userNote: "不喜欢现有地区星图方案，仍需讨论。",
-      proposedAction:
-        "建议位置服务放到可选设备实验室或收藏体验，允许跳过采样，不以到达某个特定地点作为主路条件。保留多传感器探索目标，具体用途仍待讨论。",
-      status: "proposal",
-      statusLabel: "新建议 · 位置交互放入可选实验室",
+      "id": "M18",
+      "userChoice": "Discuss",
+      "userNote": "I dislike the current regional star map and still want to discuss it.",
+      "proposedAction": "Put location in an optional lab or collection experience. Allow sampling to be skipped and never require travel to a specific physical location to progress. Retain the multi-sensor goal; its concrete use is still open.",
+      "status": "proposal",
+      "statusLabel": "New proposal · Optional location lab"
     },
     {
-      id: "M19",
-      userChoice: "待讨论",
-      userNote: "不喜欢现有联动纸门方案，仍需讨论。",
-      proposedAction:
-        "建议把门、桥或升降台当作机关内部的输出部件，与驱动它的器件一起解释和放置；联动纸门本身接收机关信号，不再单独作为一种传感器题。",
-      status: "proposal",
-      statusLabel: "新建议 · 作为机关内部输出部件",
-    },
-  ],
+      "id": "M19",
+      "userChoice": "Discuss",
+      "userNote": "I dislike the current linked paper gate and still want to discuss it.",
+      "proposedAction": "Treat doors, bridges and lifts as output parts within a mechanism, explaining and placing each alongside its driver. The paper gate receives mechanism signals and should not be presented as a separate sensor task.",
+      "status": "proposal",
+      "statusLabel": "New proposal · Output part within a mechanism"
+    }
+  ]
 };
