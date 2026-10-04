@@ -170,13 +170,12 @@ async function frames(page, count = 2) {
 
 async function exportDocument(page) {
   const button = page.getByRole('button', { name: /^Export JSON/ })
-  if (!await button.isVisible()) await page.getByText('File', { selector: 'summary', exact: true }).click()
+  await button.waitFor({ state: 'visible' })
   const [download] = await Promise.all([
     page.waitForEvent('download'),
     button.click(),
   ])
   const document = JSON.parse(await readFile(await download.path(), 'utf8'))
-  await page.getByText('File', { selector: 'summary', exact: true }).click()
   return document
 }
 

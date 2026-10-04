@@ -48,7 +48,7 @@ async function screenshot(page, name) { const path = join(evidence, name + '.png
 async function playerScreenshot(page, name) { const path = join(evidence, name + '.png'); await page.locator('dialog[open] canvas[aria-label^="Playable level."]').screenshot({ path }); return relative(root, path) }
 async function archive(name, document) { const path = join(evidence, 'fixtures', name + '.v2.json'), text = JSON.stringify(document, null, 2) + '\n'; await mkdir(join(evidence, 'fixtures'), { recursive: true }); await writeFile(path, text); return { path, sha256: sha(canonicalJson(document)) } }
 async function exportDocument(page) {
-  const button = page.getByRole('button', { name: /^Export JSON/ }); if (!await button.isVisible()) await page.getByText('File', { selector: 'summary', exact: true }).click()
+  const button = page.getByRole('button', { name: /^Export JSON/ }); await button.waitFor({ state: 'visible' })
   const [download] = await Promise.all([page.waitForEvent('download'), button.click()]); const document = JSON.parse(await readFile(await download.path(), 'utf8'))
   return document
 }

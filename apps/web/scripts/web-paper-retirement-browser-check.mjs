@@ -36,11 +36,10 @@ const save = async () => { await mkdir(evidence, { recursive: true }); await wri
 async function frames(page, n = 3) { await page.evaluate(async n => { while (n--) await new Promise(resolve => requestAnimationFrame(resolve)) }, n) }
 async function screenshot(page, name) { const path = join(evidence, name + '.png'); await page.screenshot({ path, fullPage: true }); return relative(root, path) }
 async function exportMap(page) {
-  const file = page.getByText('File', { selector: 'summary', exact: true })
-  if (!await page.getByRole('button', { name: /^Export JSON/ }).isVisible()) await file.click()
+  await page.getByRole('button', { name: /^Export JSON/ }).waitFor({ state: 'visible' })
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /^Export JSON/ }).click()])
   const value = JSON.parse(await readFile(await download.path(), 'utf8'))
-  await file.click(); return value
+  return value
 }
 async function newPage(browser, document = uiFixture.document, role = 'admin') {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, acceptDownloads: true, serviceWorkers: 'block' })
@@ -124,7 +123,7 @@ async function checkBrowser(name, engine) {
       await page.route('**/api/v1/drafts/*/saved-versions/' + saved.id, route => route.fulfill({ json: saved }))
       await page.goto(`${origin}/projects/${uiFixture.draftId}`); await page.getByLabel('Level title').waitFor()
       const before = await exportMap(page)
-      await page.locator('.editor-action-file > summary').click(); await page.getByRole('button', { name: 'Saved Versions', exact: true }).click()
+      await page.getByRole('button', { name: 'Saved Versions', exact: true }).click()
       await page.getByText(/No Saved Versions yet/).waitFor()
       assert.equal(await page.getByRole('button').filter({ hasText: saved.name }).count(), 0)
       assert.equal(await page.getByRole('button', { name: /Restore to draft|Confirm restore|Play fixed/ }).count(), 0)
