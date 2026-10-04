@@ -68,6 +68,7 @@ beforeAll(async () => {
 beforeEach(() => { now += 86400000 })
 afterEach(async () => {
   if (!services) return
+  await services.database.user.updateMany({ where: { id: { in: userIds } }, data: { image: null } })
   await services.database.forumPost.deleteMany({ where: { authorUserId: { in: userIds } } })
   await services.database.draft.deleteMany({ where: { ownerId: { in: userIds } } })
   await services.database.communityRankingSnapshot.deleteMany({ where: { id: { in: [...rankingIds] } } }); rankingIds.clear()
@@ -369,7 +370,9 @@ describe('community regressions on real PostgreSQL and HTTP routes', () => {
     await services.community.saveReview(member.id, changed.id, 1, { expectedRevision: 1, rating: 1, body: 'The rating changed after the first page was captured.' })
     await services.community.vote(member.id, changed.id, true)
     await services.publishing.visibility(owner.id, hidden.id, { expectedRevision: maps.find(map => map.publication.id === hidden.id)!.publication.revision, hidden: true })
+    expect((await request(owner, 'PATCH', '/api/v1/me/avatar', { avatarId: '52-summit' })).statusCode).toBe(200)
     const second = await request(null, 'GET', `/api/v1/community/rankings?sort=rating&cursor=${cursor}`)
+    expect(second.json().items.every((item: { avatarId: string }) => item.avatarId === '52-summit')).toBe(true)
     expect(second.statusCode).toBe(200)
     const expectedIds = captured.slice(20, 40).map(item => item.id).filter(id => id !== ineligible.id && id !== hidden.id)
     expect(second.json().items.map((item: { id: string }) => item.id)).toEqual(expectedIds)
@@ -405,4 +408,40 @@ describe('community regressions on real PostgreSQL and HTTP routes', () => {
     expect((await request(null, 'GET', `/api/v1/community/forum/posts/${discussion.id}`)).statusCode).toBe(200)
     expect(await services.database.communityModerationEvent.count({ where: { postId: discussion.id, actorUserId: moderator.id } })).toBe(2)
   })
+})
+
+
+it('updates existing public bylines without exposing private identity or changing the mobile public-play format', async () => {
+  const map = await published()
+  const discussion = await post()
+  const comments = `/api/v1/community/forum/posts/${discussion.id}/comments`
+  const first = await request(owner, 'POST', comments, { requestId: randomUUID(), body: 'A saved author comment.', replyToCommentId: null })
+  expect(first.statusCode).toBe(201)
+  expect((await request(member, 'POST', comments, { requestId: randomUUID(), body: 'A reply to the saved comment.', replyToCommentId: first.json().comment.id })).statusCode).toBe(201)
+  const version = `/api/v1/community/publications/${map.publication.id}/versions/1`
+  expect((await request(member, 'PUT', `${version}/my-review`, { expectedRevision: 0, rating: 4, body: 'A saved review by this traveller.' })).statusCode).toBe(200)
+  expect((await request(owner, 'PATCH', '/api/v1/me/avatar', { avatarId: '54-home' })).statusCode).toBe(200)
+  expect((await request(member, 'PATCH', '/api/v1/me/avatar', { avatarId: '53-tekapo' })).statusCode).toBe(200)
+  const publicPost = await request(null, 'GET', `/api/v1/community/forum/posts/${discussion.id}`)
+  expect(publicPost.json().post.avatarId).toBe('53-tekapo')
+  const floors = await request(null, 'GET', comments)
+  expect(floors.json().items).toMatchObject([{ avatarId: '54-home' }, { avatarId: '53-tekapo', replyTo: { avatarId: '54-home' } }])
+  const reviews = await request(null, 'GET', `${version}/player-reviews`)
+  expect(reviews.json().items).toMatchObject([{ avatarId: '53-tekapo' }])
+  const profile = (await services.publishing.profile(owner.id)).profile!
+  expect((await request(null, 'GET', `/api/v1/community/authors/${profile.id}`)).json().author.avatarId).toBe('54-home')
+  const browse = await request(null, 'GET', `/api/v1/community/publications?author=${profile.id}&avatars=1`)
+  expect(browse.json().items[0].author.avatarId).toBe('54-home')
+  const web = await request(null, 'GET', `${version}?avatars=1`)
+  expect(web.json().author.avatarId).toBe('54-home')
+  for (const response of [publicPost, floors, reviews, browse, web]) {
+    for (const privateValue of [owner.id, member.id, 'identity.swaybound.invalid', 'userId', 'image']) expect(response.body).not.toContain(privateValue)
+  }
+  const mobile = await request(null, 'GET', version)
+  expect(Object.keys(mobile.json().author).sort()).toEqual(['bio', 'displayName', 'id'])
+  const mobileList = await request(null, 'GET', `/api/v1/community/publications?author=${profile.id}`)
+  expect(Object.keys(mobileList.json().items[0].author).sort()).toEqual(['bio', 'displayName', 'id'])
+  const grant = await request(null, 'POST', `${version}/play-grants`, { versionId: map.submission.id, contentHash: map.submission.snapshot.contentHash })
+  expect(grant.statusCode).toBe(201)
+  expect(Object.keys(grant.json().author).sort()).toEqual(['bio', 'displayName', 'id'])
 })

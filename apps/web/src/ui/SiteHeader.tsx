@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import type { Account } from '../projects/api'
+import { AvatarName } from './Avatar'
 import { Brand } from './Brand'
 import { useCommunitySignIn } from '../community/signin-return'
 import './site-header.css'
@@ -31,7 +32,7 @@ export function SiteHeader({ active, account, secondaryActive, onSignOut, signin
         {account ? <Link to="/account" aria-current={active === 'account' ? 'page' : undefined}>Account settings</Link> : <Link to={signIn} aria-current={active === 'signin' ? 'page' : undefined}>Sign in</Link>}
         {account?.role === 'admin' && <Link to="/community/moderation" aria-current={moderation ? 'page' : undefined}>Review table</Link>}
       </nav>
-      {account && <div className="site-account"><span>{account.name}</span><small>{account.role === 'admin' ? 'Administrator' : 'Author'}</small>{onSignOut && <button type="button" disabled={disabled || signingOut} onClick={onSignOut}>{signingOut ? 'Signing out…' : 'Sign out'}</button>}</div>}
+      {account && <div className="site-account"><AvatarName name={account.name} avatarId={account.avatarId} size={32} /><small>{account.role === 'admin' ? 'Administrator' : 'Author'}</small>{onSignOut && <button type="button" disabled={disabled || signingOut} onClick={onSignOut}>{signingOut ? 'Signing out…' : 'Sign out'}</button>}</div>}
     </div>
     {active === 'community' && <nav aria-label="Community navigation" className="site-secondary-nav">
       <Link to="/community" aria-current={secondaryActive === undefined ? 'page' : undefined}><span className="nav-index" aria-hidden="true">01</span>Published stages</Link>
