@@ -79,6 +79,7 @@ class ComponentDefinition {
   final Map<String, Object?> data;
   List<int> get supportedVersions =>
       (data['supportedVersions']! as List).cast<int>();
+  int get version => data['version']! as int;
   String get label => data['label']! as String;
   String get terrain => data['terrain']! as String;
   String get occupancy => data['occupancy']! as String;
@@ -90,6 +91,15 @@ class ComponentDefinition {
       .toList(growable: false);
   Map<String, Object?> get parameters =>
       data['parameters']! as Map<String, Object?>;
+  Map<String, Object?> parametersForVersion(int version) =>
+      (data['parametersByVersion'] as Map<String, Object?>?)?[version
+              .toString()]
+          as Map<String, Object?>? ??
+      parameters;
+  Map<String, Object?> defaultsForVersion(int version) => {
+    for (final entry in parametersForVersion(version).entries)
+      entry.key: (entry.value! as Map)['default'],
+  };
   Map<String, Object?> get inputs => data['inputs']! as Map<String, Object?>;
   Map<String, Object?> get outputs => data['outputs']! as Map<String, Object?>;
   Map<String, Object?> get defaults => {
@@ -127,4 +137,9 @@ class ComponentCatalogue {
   List<String> get decorationKinds =>
       (data['decorationKinds']! as List).cast<String>();
   int limit(String key) => (data['limits']! as Map)[key] as int;
+}
+
+Map<String, Object?> componentDefaults(ComponentKind kind, [int? version]) {
+  final definition = ComponentCatalogue.standard.components[kind]!;
+  return definition.defaultsForVersion(version ?? definition.version);
 }

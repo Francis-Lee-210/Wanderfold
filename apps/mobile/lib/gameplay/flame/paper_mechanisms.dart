@@ -12,6 +12,7 @@ import 'paper_compass_bridge.dart';
 import 'paper_folding_bridge.dart';
 import 'paper_prism_bridge.dart';
 import 'paper_transport_platforms.dart';
+import 'paper_traversal_cues.dart';
 
 /// Presentation only. Runtime positions and materialization are authoritative;
 /// visual bounds must never become a second collision model.
@@ -25,6 +26,9 @@ void paintPaperMechanisms(
   Set<String> nearbyTargetIds = const {},
   Set<ComponentKind> excludedKinds = const {},
   void Function(Canvas, MechanismView, Rect)? deviceBasePainter,
+  String? slideOwnerId,
+  int slideDriveDirection = 0,
+  bool sliding = false,
 }) {
   final fill = Paint();
   final stroke = Paint()
@@ -43,6 +47,7 @@ void paintPaperMechanisms(
       ComponentKind.spikeDown,
       ComponentKind.spikeLeft,
       ComponentKind.spikeRight,
+      ComponentKind.flameVent,
     }.contains(kind)) {
       continue;
     }
@@ -66,7 +71,9 @@ void paintPaperMechanisms(
       );
     }
     final area = state.activationBounds;
-    if (area != null) {
+    // Flow traces own slide reach feedback; a second gold standing badge
+    // would obscure its direction and highlight an inactive field.
+    if (area != null && kind != ComponentKind.slideZone) {
       final bounds = Rect.fromLTRB(
         area.left,
         area.top,
@@ -110,7 +117,18 @@ void paintPaperMechanisms(
     final projectsBeam =
         kind == ComponentKind.prismBridge && PrismBridge.fullCircle(entity);
     if (!projectsBeam && !visible.overlaps(visualBounds)) continue;
-    if (kind == ComponentKind.windField) {
+    if (kind == ComponentKind.slideZone) {
+      paintSlideReachCue(
+        canvas,
+        state,
+        visible,
+        ownerId: slideOwnerId,
+        driveDirection: slideDriveDirection,
+        crouched: sliding,
+      );
+    } else if (kind == ComponentKind.fallZone) {
+      paintFallReachCue(canvas, state, visible);
+    } else if (kind == ComponentKind.windField) {
       canvas.drawRect(
         rect,
         fill..color = PaperPalette.paper.withValues(alpha: .13),

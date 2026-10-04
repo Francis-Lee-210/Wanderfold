@@ -20,6 +20,8 @@ import '../run_completion.dart';
 import '../thumb_controls.dart';
 import '../level_menu.dart';
 import '../level_hud.dart';
+import '../scene_readability.dart';
+import '../death_notice.dart';
 import '../sensor_gameplay_hint.dart';
 import '../../presentation/paper_palette.dart';
 import '../world/level_checkpoint.dart';
@@ -323,7 +325,7 @@ class _GlowwormPageState extends State<GlowwormPage>
     if (mounted) setState(() => menu = _CaveMenu.pause);
   }
 
-  String get _instruction {
+  String get _detailedInstruction {
     final r = controller.run;
     if (r.inMeeting) {
       return 'Stay a while, or walk right to return to the cavern.';
@@ -365,6 +367,33 @@ class _GlowwormPageState extends State<GlowwormPage>
     return r.section.zone == 'pasture'
         ? 'Climb toward the cave. Jump over gaps.'
         : 'Make a short sound to light the way.';
+  }
+
+  String get _instruction => conciseGameplayText(_detailedInstruction);
+
+  IconData get _instructionIcon {
+    final r = controller.run;
+    if (r.inMeeting) return Icons.chat_bubble_outline;
+    if (r.section.ferry) return Icons.sailing_outlined;
+    if (controller.microphone &&
+        controller.capture.soundPreparationHint != null) {
+      return Icons.mic_none;
+    }
+    final stations = r.world.nearbyStations;
+    if (stations.isNotEmpty) {
+      final v = r.world.mechanisms!.view(stations.first);
+      return v.active ? Icons.lock_outline : mechanismHintIcon(v.entity.kind);
+    }
+    if (r.world.cavern
+            ?.of(ComponentKind.slideZone)
+            .any(
+              (e) =>
+                  r.player.x >= e.x * 32 && r.player.x <= (e.x + e.width) * 32,
+            ) ==
+        true) {
+      return Icons.screen_rotation;
+    }
+    return r.section.zone == 'pasture' ? Icons.arrow_upward : Icons.mic_none;
   }
 
   @override
@@ -444,17 +473,39 @@ class _GlowwormPageState extends State<GlowwormPage>
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
+                    if (!r.paused &&
+                        (!r.cinematic || r.ferryPhase == FerryPhase.shore))
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        top: 96,
+                        bottom: 0,
+                        child: ThumbControls(
+                          input: touch,
+                          onChanged: _changed,
+                          onToggle: _toggle,
+                          tapToHold: p.tapToHold,
+                          mirrored: p.mirrorControls,
+                          preferences: p,
+                        ),
+                      ),
+
+                    Positioned.fill(
+                      child: DeathNotice(
+                        deaths: r.deaths,
+                        active: !r.paused,
+                        color: sceneTextColor(r.section.zone),
+                      ),
+                    ),
                     Positioned(
                       top: 8,
                       left: 12,
                       right: 12,
                       child: LevelHud(
-                        title: widget.stage.title,
+                        title: chapterSceneTitle('5-1', r.section.zone),
                         attempts: r.attempts,
                         paused: r.paused,
-                        textColor: r.section.zone == 'pasture'
-                            ? PaperPalette.ink
-                            : PaperPalette.paper,
+                        textColor: sceneTextColor(r.section.zone),
                         onExit: () => _showMenu(_CaveMenu.leave),
                         onRestart: () => _showMenu(_CaveMenu.restart),
                         onTogglePause: r.completed || controller.reconfiguring
@@ -474,11 +525,7 @@ class _GlowwormPageState extends State<GlowwormPage>
                           child: SensorGameplayHint(
                             key: const ValueKey('sensor-gameplay-hint'),
                             text: _instruction,
-                            icon: r.section.ferry
-                                ? Icons.sailing_outlined
-                                : r.section.zone == 'pasture'
-                                ? Icons.screen_rotation
-                                : Icons.mic_none,
+                            icon: _instructionIcon,
                             onTap: () => _showMenu(_CaveMenu.help),
                           ),
                         ),
@@ -494,21 +541,6 @@ class _GlowwormPageState extends State<GlowwormPage>
                             fontSize: 11,
                             shadows: [Shadow(blurRadius: 4)],
                           ),
-                        ),
-                      ),
-                    if (!r.paused &&
-                        (!r.cinematic || r.ferryPhase == FerryPhase.shore))
-                      Positioned(
-                        left: ThumbControls.edgeInset + p.controlInset,
-                        right: ThumbControls.edgeInset + p.controlInset,
-                        bottom: ThumbControls.bottomInset + p.controlLift,
-                        height: p.controlHeight,
-                        child: ThumbControls(
-                          input: touch,
-                          onChanged: _changed,
-                          onToggle: _toggle,
-                          tapToHold: p.tapToHold,
-                          mirrored: p.mirrorControls,
                         ),
                       ),
                     if (!r.paused && controller.capture.author && !r.cinematic)
@@ -694,6 +726,7 @@ class _GlowwormPageState extends State<GlowwormPage>
                   widget.stage.title,
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
+                Text('Here: $_detailedInstruction'),
                 for (var i = 0; i < widget.stage.sections.length; i++)
                   LevelGuideStep(
                     number: i + 1,

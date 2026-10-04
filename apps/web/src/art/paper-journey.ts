@@ -2,11 +2,12 @@ import type { LevelEntity } from '@journalocracy/contracts'
 import type { DesktopState } from '../desktop-playtest/types'
 import { paperPack } from './paper-pack.generated'
 import type { PaperTerrainView } from './paper-terrain'
+import { drawReachTraces } from './reach-traces'
 
 const C = paperPack.palette, TILE = 32
 const kinds = ['slideZone', 'fixedLamp', 'climbWall'] as const
 type Point = readonly [number, number]
-type Runtime = Pick<DesktopState, 'player' | 'cavern' | 'alpine'>
+type Runtime = Pick<DesktopState, 'player' | 'cavern' | 'alpine'> & Partial<Pick<DesktopState, 'inputs' | 'station' | 'paused' | 'phase'>>
 interface Appearance { runtime?: Runtime; outline?: string; showReach?: boolean }
 
 export function isPaperJourneyKind(kind: string): boolean {
@@ -56,29 +57,7 @@ function playerNear(b: PaperTerrainView, runtime: Runtime | undefined): boolean 
 }
 
 function slideReach(ctx: CanvasRenderingContext2D, entity: LevelEntity, view: PaperTerrainView, appearance: Appearance) {
-  const b = bounds(entity), { runtime, outline } = appearance
-  const sliding = runtime?.cavern?.sliding === true && playerNear(b, runtime)
-  ctx.save(); clip(ctx, b); regionFrame(ctx, b, outline)
-  // The existing mechanics always slide forward/right. This is an open reach,
-  // not a generated ramp, a conveyor, or a promise of support underneath it.
-  const x0 = b.left + 36 + Math.max(0, Math.floor((view.left - b.left - 36) / 72)) * 72
-  const y0 = b.top + 40 + Math.max(0, Math.floor((view.top - b.top - 40) / 64)) * 64
-  for (let y = y0; y < Math.min(b.bottom - 5, view.bottom + 10); y += 64) for (let x = x0; x < Math.min(b.right - 5, view.right + 20); x += 72) {
-    const near = sliding && Math.abs(runtime!.player.x - x) < 60 && Math.abs(runtime!.player.y - y) < 48
-    for (const offset of [-8, 5]) {
-      path(ctx, [[x + offset - 8, y - 7], [x + offset + 2, y], [x + offset - 8, y + 7], [x + offset - 4, y]], near ? C.gold : `${C.tealShade}AC`, 1.2, `${C.paper}${near ? 'C0' : '50'}`)
-      path(ctx, [[x + offset - 4, y], [x + offset + 2, y]], near ? C.gold : `${C.tealLight}A0`, 1)
-    }
-  }
-  // A small tilted sheet links the region to tilt input without adding a sign
-  // sprite or a physical object at the source cell.
-  const x = b.left + 17, y = b.top + 16
-  if (x + 28 >= view.left && x - 8 <= view.right && y + 11 >= view.top && y - 11 <= view.bottom) {
-    path(ctx, [[x - 7, y - 6], [x + 2, y - 10], [x + 8, y + 7], [x - 1, y + 10], [x - 7, y - 6]], C.tealShade, 1.4)
-    path(ctx, [[x - 3, y - 5], [x + 1, y - 7]], C.paper, 1)
-    path(ctx, [[x + 15, y - 4], [x + 22, y], [x + 15, y + 4]], C.tealShade, 1.6)
-  }
-  ctx.restore()
+  drawReachTraces(ctx, entity, view, { runtime: appearance.runtime, outline: appearance.outline, color: C.tealShade, gold: C.gold })
 }
 
 function climbingPaper(ctx: CanvasRenderingContext2D, entity: LevelEntity, view: PaperTerrainView, appearance: Appearance) {

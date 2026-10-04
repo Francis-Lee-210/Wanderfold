@@ -92,19 +92,64 @@ existing movement rules.
 Paper theatre also gives the cracking limestone ledge, low limestone arch,
 falling rock reach, avalanche chute, blizzard and dangerous fall reach their
 own folded-paper appearances. The cracking ledge is a thin temporary support;
-the arch hangs from the ceiling. Open coral outlines, downward marks and wind
+the arch hangs from the ceiling. Fine coral outlines, descending dust and wind
 ribbons show dangerous regions while leaving the terrain visible. Those
 regions do not become platforms. Desktop playtest shows cracks, collapse and
 falling rock/snow from the actual simulation. The same appearances apply to
 Pixel ruins, which shares the Paper renderer.
 
-**Tilt slide reach**, **Cave safety lamp** and **Climbable rock wall** also use
-native Paper/Pixel artwork. The transparent slide arrows point right: enter the
-reach, return tilt to Neutral, then briefly hold Tilt right to start and keep it
-held to continue. Author a real slope and safe stopping ground independently;
-the traveller remains crouched beneath a low ceiling until there is room to
-stand. The folded lamp lights its configured radius and supplies no support or
-damage immunity. Translucent climbing grips show the authored reach; use
+The eight Cave, Alpine and Round Door scenes now share ten traversal
+components: **Flame vent**, **Tilt slide reach**, **Compass bridge**,
+**Dangerous fall reach**, **Tilt elevator**, **Sway ferry**, and all four directional spikes.
+The full palettes contain 28 Cave, 29 Alpine and 23 Round Door choices. Paper
+Theatre keeps its existing 42 choices and can execute these ten components.
+Place each hazard explicitly; selecting a theme does not create a physical
+obstacle. Compass bridges and elevators retain their existing sensor, track and
+locking rules. Flame warnings and cooling remain nonlethal; the active eruption
+is dangerous. All four spike directions retain their authored collision.
+
+Slide reaches show tapered horizontal flow traces and dangerous fall reaches
+show fine descending strokes with sparse dust. Their complete thin boundaries
+remain visible during play; selecting a reach adds the editor outline. Only
+the actual driven slide direction brightens in gold. The transparent artwork
+matches the authored gameplay region and does not create a landing surface.
+
+New **Tilt slide reach** components default to **Both** directions. In Details,
+choose **Slide direction → Left / Right / Both** and set **Slide speed**. Enter
+the reach, centre the tilt, then briefly hold an allowed direction to start.
+Keep tilting that way to continue. Neutral or opposite tilt stops the drive and
+slows the traveller; centre again before holding the opposite direction to
+reverse. Under a low ceiling the traveller stays crouched while slowing to a
+stop, then stands when there is room. A slide reach supplies no solid surface;
+author its real slopes, ceiling clearance and safe landings separately. Jump
+keeps its ordinary press, hold and release behavior.
+
+A legacy version-1 slide keeps its original rightward gesture and **Slide
+speed** field. Select that reach and choose **Upgrade slide controls** to add
+the direction choice. The upgrade starts with **Right**, preserving its route,
+geometry, speed, sensor binding and activation area. It changes only the
+selected Working Draft reach and is one Undo action. Import, opening a draft,
+browser recovery, Saved Version restoration and theme changes do not upgrade
+slides. Existing Saved Versions, published snapshots and official stage slides
+retain their original bytes and rules.
+
+An explicitly targeted tilt controls that slide alone. Otherwise overlapping
+reaches retain the current owner until exit, then choose the first authored
+eligible reach. Changing owners requires a fresh neutral reading; missing,
+stale or unavailable input does not prepare a slide. Pause, retry and checkpoint
+restoration clear the unfinished gesture. Physical transport and grounded
+station priorities remain in effect. Slide reaches use live traversal input and
+do not open an isolated station preview.
+
+**Dangerous fall reach** measures downward travel. Exceeding **Fatal drop
+distance** while the actual traveller body overlaps the reach can be fatal in
+midair, before landing. Safe grounded landings reset the fall; climbing or
+confirmed rope protection resets it while protection holds. The painted reach
+supplies neither terrain nor a safety floor.
+
+**Cave safety lamp** and **Climbable rock wall** retain native Paper/Pixel
+artwork. The folded lamp lights its configured radius and supplies no support
+or damage immunity. Translucent climbing grips show the authored reach; use
 W/Up and S/Down in desktop playtest and provide separate terrain for safe
 bottom/top landings.
 
@@ -132,7 +177,10 @@ Other sensor components retain compatible processed channels and manually placed
 
 Fixed shores default to **3 × 2 tiles**. **Use standard 3 × 2 size** explicitly resizes a custom area while preserving its bottom edge. Place a fixed area's bottom edge on accessible solid ground. Legacy version 1 ferry/elevator areas remain attached to the deck and do not use this reset. Moving components onto terrain or outside the map is rejected. Column/Row relocates the complete route; editing Point 1 relocates the board start while retaining later track coordinates.
 
-**Sway ferry** uses left/right tilt and shows two clamp blocks at each berth.
+**Sway ferry** uses left/right tilt and shows two moorings at each berth.
+Paper keeps its folded boat, Cave uses its wooden hull, and Alpine/Round Door
+use matching wet/snow or pastoral/volcanic materials. Both transports are
+available in every current scene.
 **Tilt elevator** uses forward/back tilt and shows vertical guides. Their moving
 gold areas are computed automatically. Keep their track points in one direction
 along the axis; an overlapping or reversed route is rejected. Row 0 is allowed
@@ -153,6 +201,13 @@ becomes solid after relative phone rotation aligns the light and completes the
 hold. Success stays locked. Place the initial activation area on an accessible
 shore. New compass bridges still default to north, and old compass target
 directions survive import.
+
+**Compass bridge** needs a deliberate heading gesture: while on its Marked
+shore, point away from the target briefly, then turn into the chosen cardinal
+direction and hold until the two clasps lock. Starting directly on the target
+does not prepare the gesture. Keep heading quality sufficient and step clear of
+the deck so it can form safely. This preparation is the existing runtime rule
+in every theme, including the clock-hand presentation.
 
 **Guiding light colony** uses folded-paper fireflies in Paper and Pixel. Its
 resting origin is the centre of the first authored cell, even when the region is

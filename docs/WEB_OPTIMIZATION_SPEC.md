@@ -717,3 +717,120 @@ session loss and nested-player focus/Tab/Escape. Existing responsive checks
 provide narrow-screen regression evidence. Matching before/after screenshots
 and actual commands/results belong in the
 [follow-up evidence](evidence/2026-10-03-wanderfold-desktop-polish/README.md).
+
+## Authoring usability follow-up — 4 October 2026
+
+This follow-up implements the approved findings in the
+[Web product audit](evidence/2026-10-04-web-product-audit/README.md), preserving
+the paper surfaces, green actions, current typography and existing authoring
+capabilities. It starts from team main `64cbb61`, with the separately reviewed
+shared-theme mechanism work retained. The following decisions describe the
+palette and appearance previews; they do not change map rules or publication
+identity.
+
+### Palette hierarchy
+
+Keep the compact **Theme and scene** summary, compatibility status, **Search
+palette** and the category tabs visible above an independently scrolling
+material list. The Theme/Scene selectors, scene illustration, explanation and
+theme-specific example/adoption actions sit in a disclosure that starts
+closed. Expanding it retains the current selection and does not apply a theme
+change. The existing theme-change confirmation still owns Apply/Cancel and
+the single undoable change. Search continues across categories, and the
+category tabs keep their roving keyboard navigation, labels and item counts.
+Placement sizing, drag placement and theme compatibility remain available.
+
+The wide editor keeps both side panels. The existing combined Palette/Details
+layout and the below-900px desktop guidance retain their current behavior;
+folding Theme/Scene does not unmount the editor or discard its draft, focus,
+selection or history. These changes use a separate scoped palette stylesheet.
+
+### Scene illustrations and saved-stage cards
+
+Use the existing canvas renderer, painted atlases and scene/background mapping
+for both preview surfaces. The new-stage form shows the selected scene before
+Create. The palette shows the same illustration when **Theme and scene** is
+expanded. These illustrations use a small 32 × 18 display-only sheet to show
+the appearance; they do not alter the actual creation defaults of 32 × 18,
+or Alpine's 32 × 64 with its extending mountain background. Changing the title
+or searching materials does not recreate an unchanged scene illustration.
+On desktop the compact **Scene appearance** illustration sits beside the
+creation fields, retaining the recovery summary and the first card in a
+1280 × 720 viewport. Narrow creation forms stack it below the selectors.
+Small scene illustrations render at a logical artwork size before scaling
+down, so the illustration does not become a structural map overview.
+
+A saved-stage card displays the complete saved map and its actual Theme/Scene,
+revision, title and saved time. It fits the whole map with a small inset;
+extreme sizes use the existing structural renderer and the explicit **Whole
+map overview** caption. The card never crops to the traveller start or claims
+the overview includes detailed scenery. V1 documents are upgraded only for
+drawing and remain labeled **Legacy map**. A legacy themed V2 map without a
+Scene keeps **Legacy appearance**; previewing it does not adopt new scene or
+background metadata. Runtime overlays, editor grids, selection and signal
+lines are omitted from these static illustrations.
+
+### Saved preview consistency, lifetime and failures
+
+Read documents lazily through the existing owner-bound draft GET and its
+schema/content-hash validation. List summaries cannot provide appearance,
+and browser recovery drafts cannot provide the saved-card picture. Cache
+validated documents in memory under account, draft ID, revision and content
+hash, with at most two reads in flight and a 20-record LRU bound. Near-viewport
+cards load on demand; cards leaving that region release their local document
+and canvas. Retain the existing shared artwork-loader caches separately.
+
+Alpine's shared mountain images keep their existing 24MB budget. Unfinished
+static Alpine illustrations paint in sequence and wait for their requested
+modules to be decoded. A read-only readiness query does not change the LRU.
+Once complete, each canvas is a snapshot and stops subscribing to module
+changes; later cache eviction cannot redraw completed cards or cause several
+visible Scenes to evict and reload each other indefinitely. A geometry change
+requests a new snapshot, and leaving/unmounting cancels queued or active work.
+This display scheduler does not alter gameplay painting or asset-cache limits.
+
+Refresh, archive-collection changes, access loss and unmount invalidate pending
+reads and clear this private document cache. Late replies cannot restore an
+old account/collection image. A GET that returns a valid newer revision updates
+the card's image and metadata together; it does not pair an old title or Scene
+with a new picture. An archive move removes the card from the wrong collection.
+Older revisions, equal-revision/hash mismatches and failed validation are
+rejected. Existing unit cases cover these races and the abort-ignoring reader.
+
+Read failures show **Retry saved preview**. Atlas or canvas failures show
+**Retry artwork preview** in the same reserved space. Both retries preserve
+the surrounding Create/Open/Archive actions. A stale illustration stays hidden
+while its replacement loads. These are display failures, with no new blocking
+save or creation step. No HTTP route, public API, database schema, wire format,
+pack ID, content hash, Saved Version or published snapshot is changed; no new
+assets or dependencies are introduced.
+
+### Preview acceptance
+
+Focused React/cache/renderer tests cover palette disclosure and keyboard
+search, scene identity, aspect-ratio fitting, cache reuse/concurrency, revision
+advancement, archive/access invalidation, stale callbacks and recoverable
+failures, including several Alpine thumbnails sharing a cache and stopping
+after module eviction. The existing theme-authoring browser harness now supports
+`THEME_AUTHORING_PREVIEWS_ONLY=1`. It uses an ephemeral Vite origin and fictional
+owner-bound in-memory transport, without contacting the user's port 5173,
+account service or database. Chromium and WebKit cover all eight creation
+scenes and saved-scene labels, wide/tall 1024-tile maps, a newer GET revision,
+GET/hash failure retries and artwork failure/retry. It observes actual canvas
+pixels and image draws without changing renderer arguments or app state.
+The regular theme harness explicitly expands the new Theme/Scene and Advanced
+disclosures and uses the Play menu's **On this computer** action.
+
+Actual reports, source hashes and images belong under
+`docs/evidence/2026-10-04-web-authoring-usability/previews/`. Browser previews
+prove display and fictional transport behavior only; real database save/share
+flows, physical phone sensors and production deployment require their own
+acceptance evidence.
+
+The final Chromium/WebKit preview run passed **6/6 journeys**, including all
+eight Scene choices per engine, 13 saved cards per engine and geometry checks
+that the illustration/fallback fits its form and does not cover a control.
+Four completed Alpine Scene canvases retained unchanged paint counts across
+12 idle frames after cycling their bounded shared cache. Actual commands,
+pixel/source hashes, failure investigations and images are in the
+[preview evidence](evidence/2026-10-04-web-authoring-usability/previews/README.md).

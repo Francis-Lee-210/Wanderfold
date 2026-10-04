@@ -25,8 +25,8 @@ function region(name, width, floor = 24) {
   const add = (kind, x, y, w = COMPONENTS[kind].width[2], h = COMPONENTS[kind].height[2], parameters = {}, activation = null) => {
     const def = COMPONENTS[kind], source = def.sources[0], binding = source ? `ch-${source}` : null;
     if (source && !d.channels.some(c => c.id === binding)) d.channels.push({ id: binding, source, fallback: CHANNELS[source].fallback });
-    const e = { id: `${kind}-${d.entities.length}`, kind, definitionVersion: def.version, x, y, width: w, height: h, rotation: 0,
-      parameters: { ...componentDefaults(kind), ...parameters }, binding,
+    const e = { id: `${kind}-${d.entities.length}`, kind, definitionVersion: kind === 'slideZone' ? 1 : def.version, x, y, width: w, height: h, rotation: 0,
+      parameters: { ...componentDefaults(kind, kind === 'slideZone' ? 1 : def.version), ...parameters }, binding,
       activation: source ? (activation ?? { x, y: Math.max(0, y - 2), width: w, height: Math.min(h + 2, height - Math.max(0, y - 2)) }) : null, track: [] };
     d.entities.push(e);
     return e;
@@ -77,6 +77,9 @@ function region(name, width, floor = 24) {
 }
 async function save(r, id, zone, label, hint, checkpoint) {
   const d = r.finish(), asset = `glowworm-${id}.region.json`;
+  // Remove only the outdoor pointed stones, after assigning stable entity IDs.
+  // Existing checkpoint/bridge IDs and every cave hazard remain unchanged.
+  if (zone === 'pasture') d.entities = d.entities.filter(e => e.kind !== 'spikeUp');
   parseOfficialGlowwormRegion(d);
   write(new URL(asset, root), JSON.stringify(d) + '\n');
   sections.push({ id, asset, hash: await canonicalHash(d), zone, label, hint, checkpoint });

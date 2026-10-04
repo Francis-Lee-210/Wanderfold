@@ -14,6 +14,62 @@ import '../support/game_audio.dart';
 
 void main() {
   testWidgets(
+    'idle stick fades, summons immediately and fades at the released touch',
+    (tester) async {
+      final input = TouchInputAdapter();
+      await tester.pumpWidget(
+        MaterialApp(
+          home: ThumbControls(
+            input: input,
+            onChanged: () {},
+            onToggle: (_) {},
+            tapToHold: false,
+            mirrored: false,
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 600));
+      await tester.pump(const Duration(milliseconds: 550));
+      expect(
+        tester
+            .widget<AnimatedOpacity>(
+              find.byKey(const ValueKey('movement-stick-visibility')),
+            )
+            .opacity,
+        0,
+      );
+      expect(find.byIcon(Icons.arrow_upward), findsOneWidget);
+      final finger = await tester.startGesture(const Offset(210, 250));
+      await tester.pump();
+      expect(
+        tester.getCenter(find.byKey(const ValueKey('movement-stick'))),
+        const Offset(210, 250),
+      );
+      final visible = tester.widget<AnimatedOpacity>(
+        find.byKey(const ValueKey('movement-stick-visibility')),
+      );
+      expect(visible.opacity, 1);
+      expect(visible.duration, Duration.zero);
+      await finger.moveBy(const Offset(-30, 0));
+      await finger.up();
+      await tester.pump(const Duration(milliseconds: 180));
+      expect(
+        tester.getCenter(find.byKey(const ValueKey('movement-stick'))),
+        const Offset(210, 250),
+      );
+      expect(
+        tester
+            .widget<AnimatedOpacity>(
+              find.byKey(const ValueKey('movement-stick-visibility')),
+            )
+            .opacity,
+        0,
+      );
+      expect(input.takeFrame().horizontal, 0);
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
+  testWidgets(
     'large mirrored keys fit a narrow host and keep their pointer roles',
     (tester) async {
       final input = TouchInputAdapter();
@@ -34,23 +90,22 @@ void main() {
           ),
         ),
       );
-      final jump = tester.getRect(find.widgetWithText(GestureDetector, 'JUMP'));
-      final left = tester.getRect(find.widgetWithText(GestureDetector, 'LEFT'));
-      final right = tester.getRect(
-        find.widgetWithText(GestureDetector, 'RIGHT'),
+      final jump = tester.getRect(find.byKey(const ValueKey('action-circle')));
+      final stick = tester.getRect(
+        find.byKey(const ValueKey('movement-stick')),
       );
       expect(jump.width, greaterThanOrEqualTo(48));
-      expect(left.left - jump.right, greaterThanOrEqualTo(32));
-      expect(right.right - jump.left, closeTo(224, .01));
+      expect(jump.right, lessThanOrEqualTo(stick.left));
       final heldJump = await tester.startGesture(jump.center, pointer: 1);
       expect(input.takeFrame().jumpHeld, isTrue);
-      final heldLeft = await tester.startGesture(left.center, pointer: 2);
+      final moving = await tester.startGesture(stick.center, pointer: 2);
+      await moving.moveBy(const Offset(-20, 0));
       expect(input.takeFrame().horizontal, -1);
-      await heldLeft.moveTo(right.center);
+      await moving.moveTo(stick.center + const Offset(20, 0));
       expect(input.takeFrame().horizontal, 1);
       await heldJump.up();
       expect(input.takeFrame().jumpReleased, isTrue);
-      await heldLeft.up();
+      await moving.up();
       expect(tester.takeException(), isNull);
     },
   );
@@ -91,43 +146,35 @@ void main() {
         reason: 'The game must render into both former side strips.',
       );
       expect(game.camera.viewport.size.y, closeTo(size.height, .01));
-      Rect control(String label) => tester.getRect(
-        find.byWidgetPredicate(
-          (w) => w is Semantics && w.properties.label == label,
-        ),
+      final stick = tester.getRect(
+        find.byKey(const ValueKey('movement-stick')),
       );
-      final left = control('LEFT'),
-          right = control('RIGHT'),
-          jump = control('JUMP');
-      for (final rect in [left, right, jump]) {
-        expect(rect.width, inInclusiveRange(48, 96));
-        expect(rect.height, inInclusiveRange(48, 96));
+      final jump = tester.getRect(find.byKey(const ValueKey('action-circle')));
+      for (final rect in [stick, jump]) {
+        expect(rect.width, inInclusiveRange(48, 144));
         expect(rect.left, greaterThanOrEqualTo(40));
         expect(rect.right, lessThanOrEqualTo(size.width - 40));
         expect(rect.bottom, lessThanOrEqualTo(size.height - 20));
       }
-      expect(left.right, lessThan(right.left));
-      expect(jump.left - right.right, greaterThan(120));
-      final gap = Offset((right.right + jump.left) / 2, jump.center.dy);
+      expect(stick.right, lessThan(jump.left));
+      final gap = Offset(size.width / 2 + 8, jump.center.dy);
       final blank = await tester.startGesture(gap, pointer: 3);
       expect(game.inputProvider().horizontal, 0);
-      expect(
-        game.inputProvider().jumpHeld,
-        isFalse,
-        reason: 'The clear middle is not an invisible jump button.',
-      );
+      expect(game.inputProvider().jumpHeld, isFalse);
       await blank.up();
-      final moving = await tester.startGesture(right.center, pointer: 1);
+      final moving = await tester.startGesture(stick.center, pointer: 1);
+      await moving.moveBy(const Offset(24, 0));
       final jumping = await tester.startGesture(jump.center, pointer: 2);
       final both = game.inputProvider();
       expect(both.horizontal, 1);
       expect(both.jumpPressed, isTrue);
-      await moving.moveTo(left.center);
+      await moving.moveTo(stick.center - const Offset(24, 0));
       expect(game.inputProvider().horizontal, -1);
       await moving.moveTo(gap);
-      final releasedDirection = game.inputProvider();
-      expect(releasedDirection.horizontal, 0);
-      expect(releasedDirection.jumpHeld, isTrue);
+      final crossed = game.inputProvider();
+      expect(crossed.horizontal, 1);
+      expect(crossed.jumpHeld, isTrue);
+      expect(crossed.jumpPressed, isFalse);
       await jumping.up();
       expect(game.inputProvider().jumpReleased, isTrue);
       await moving.up();

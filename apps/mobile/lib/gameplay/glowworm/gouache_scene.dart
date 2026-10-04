@@ -15,6 +15,7 @@ import '../world/level_simulation.dart';
 import '../world/mechanism_simulation.dart';
 import '../flame/paper_decorations.dart';
 import 'gouache_prism_bridge.dart';
+import '../chapter_mechanism_cues.dart';
 import 'cavern_mechanics.dart';
 import 'gouache_assets.dart';
 import 'gouache_dissolve.dart';
@@ -23,6 +24,7 @@ import 'gouache_paddle.dart';
 import 'gouache_scenery.dart';
 import 'gouache_geometry.dart';
 import 'gouache_terrain.dart';
+import 'gouache_shared_mechanisms.dart';
 import 'sectioned_run.dart';
 import 'scenic_ferry.dart';
 
@@ -52,6 +54,9 @@ class GouacheScene extends CustomPainter {
     double time = 0,
     this.outdoor = false,
     this.inspectionLighting = false,
+    this.mechanismPreview,
+    this.viewport,
+    this.activeTargetId,
     super.repaint,
     // Keep the existing public time argument while reading live run time per paint.
     // ignore: prefer_initializing_formals
@@ -61,6 +66,10 @@ class GouacheScene extends CustomPainter {
   final SectionedRun? run;
   final bool reducedMotion, outdoor;
   final bool inspectionLighting;
+  final MechanismSimulation? mechanismPreview;
+  final Rect? viewport;
+  final String? activeTargetId;
+  MechanismSimulation get mechanisms => mechanismPreview ?? world.mechanisms!;
   final double _time;
   double get time => run?.elapsedSeconds ?? _time;
   final paintFill = Paint();
@@ -97,8 +106,11 @@ class GouacheScene extends CustomPainter {
     p.paint(canvas, at - Offset(p.width / 2, p.height / 2));
   }
 
+  Set<String> _nearbyStations = {};
+
   @override
   void paint(Canvas c, Size size) {
+    _nearbyStations = world.nearbyStations.toSet();
     canvas = c;
     _nearPaddles.clear();
     _restingPaddleOpacity = 0;
@@ -123,15 +135,19 @@ class GouacheScene extends CustomPainter {
     final reveal = ferry && !reducedMotion
         ? smooth((seconds - 24) / 16) * (1 - smooth((seconds - 94) / 22))
         : 0.0;
-    final viewportWidth = 800 * (1 + reveal * .23);
+    final viewportWidth = viewport?.width ?? 800 * (1 + reveal * .23);
     final scale = size.width / viewportWidth;
     final height = size.height / scale;
-    final cameraX = (player.x - viewportWidth * .35)
-        .clamp(0, math.max(0, world.geometry.width - viewportWidth))
-        .toDouble();
-    final cameraY = (player.y - height * .63)
-        .clamp(0, math.max(0, world.geometry.height - height))
-        .toDouble();
+    final cameraX =
+        viewport?.left ??
+        (player.x - viewportWidth * .35)
+            .clamp(0, math.max(0, world.geometry.width - viewportWidth))
+            .toDouble();
+    final cameraY =
+        viewport?.top ??
+        (player.y - height * .63)
+            .clamp(0, math.max(0, world.geometry.height - height))
+            .toDouble();
     view = Rect.fromLTWH(cameraX, cameraY, viewportWidth, height);
     c.save();
     c.clipRect(Offset.zero & size);
@@ -201,7 +217,27 @@ class GouacheScene extends CustomPainter {
     if (!pasture && !ferry) {
       scenery.ceiling(roof: _caveRoof);
     }
-    for (final v in world.mechanisms?.views ?? <MechanismView>[]) {
+    if (run == null) {
+      paintSharedGouacheMechanisms(
+        c,
+        mechanisms,
+        assets,
+        view,
+        activeTargetId: activeTargetId,
+        nearbyTargetIds: {
+          ...world.nearbyStations,
+          ...world.eligibleMovingIds,
+          if (world.riddenTransport case final transport?) transport.entity.id,
+        },
+        paintFeedback: false,
+        world: world,
+        reducedMotion: reducedMotion,
+      );
+    }
+    for (final v in mechanisms.views) {
+      if (run == null && sharedThemeMechanismKinds.contains(v.entity.kind)) {
+        continue;
+      }
       if (box(v.entity).inflate(220).overlaps(view)) _entity(v);
     }
     if (ferry) {
@@ -222,6 +258,25 @@ class GouacheScene extends CustomPainter {
       }
     }
     if (!pasture) _waterGlints();
+    if (run == null) {
+      // Device bodies stay inside the cave's authored lighting. Input, timer,
+      // linked-result and Marked shore cues remain legible beyond the lamp.
+      paintSharedGouacheMechanisms(
+        c,
+        mechanisms,
+        assets,
+        view,
+        activeTargetId: activeTargetId,
+        nearbyTargetIds: {
+          ...world.nearbyStations,
+          ...world.eligibleMovingIds,
+          if (world.riddenTransport case final transport?) transport.entity.id,
+        },
+        paintBodies: false,
+        world: world,
+        reducedMotion: reducedMotion,
+      );
+    }
     if (run?.completed ?? false) {
       text('GLOWWORM CAVERN', Offset(player.x, player.y - 90), size: 22);
     }
@@ -365,7 +420,7 @@ class GouacheScene extends CustomPainter {
         sprite('bridge', Rect.fromLTWH(0, -4, length, 24));
         canvas.restore();
         sprite('catch', Rect.fromLTWH(b.right - 8, b.top - 4, 24, 24));
-        _shore(e);
+
       case ComponentKind.compassBridge:
         sprite('ring', b);
         for (final item in [
@@ -386,7 +441,7 @@ class GouacheScene extends CustomPainter {
         );
         canvas.restore();
         sprite('catch', Rect.fromLTWH(b.center.dx - 14, b.bottom - 6, 28, 25));
-        _shore(e);
+
       case ComponentKind.prismBridge:
         paintGouachePrismBridge(
           canvas,
@@ -394,7 +449,7 @@ class GouacheScene extends CustomPainter {
           sprite: (id, rect) => sprite(id, rect),
           label: (value, at) => text(value, at, size: 11),
         );
-        _shore(e);
+
       case ComponentKind.spikeUp:
         // A pointed limestone fang: silhouette and lethal bounds share the tile.
         canvas.save();
@@ -404,31 +459,25 @@ class GouacheScene extends CustomPainter {
         canvas.restore();
       case ComponentKind.slideZone:
         final level = world.mechanisms!.level;
-        for (var i = 0; i < 3; i++) {
-          final gx = e.x + 1 + i * 2;
-          var gy = e.y;
-          while (gy < level.height &&
-              level.terrain[gy * level.width + gx] == TerrainKind.empty) {
-            gy++;
-          }
-          if (gy == level.height) continue;
+        final gx = e.x;
+        var gy = e.y;
+        while (gy < level.height &&
+            level.terrain[gy * level.width + gx] == TerrainKind.empty) {
+          gy++;
+        }
+        if (gy < level.height) {
           final x = gx * 32.0;
-          var y = gy * 32.0 - 4;
+          var y = gy * 32.0;
           for (final slope in cavern!.of(ComponentKind.slope)) {
             if (x >= slope.x * 32 && x <= (slope.x + slope.width) * 32) {
-              y = cavern.slopeY(slope, x) - 4;
+              y = cavern.slopeY(slope, x);
             }
           }
-          final arrow = Path()
-            ..moveTo(x - 5, y - 3)
-            ..lineTo(x + 4, y)
-            ..lineTo(x - 5, y + 3);
-          canvas.drawPath(
-            arrow,
-            Paint()
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = 1.4
-              ..color = const Color(0xffe4c58c),
+          paintChapterSlideSign(
+            canvas,
+            Offset(x - 18, y),
+            assets: assets,
+            cave: !pasture,
           );
         }
       case ComponentKind.glowThread:
@@ -513,22 +562,26 @@ class GouacheScene extends CustomPainter {
       default:
         break;
     }
-  }
-
-  void _shore(LevelEntity e) {
-    final a = e.activation;
-    if (a == null) return;
-    final rect = Rect.fromLTWH(
-      a.x * 32.0,
-      (a.y + a.height) * 32.0 - 3,
-      a.width * 32.0,
-      3,
+    paintChapterMechanismCue(
+      canvas,
+      v,
+      assets: assets,
+      material: e.kind == ComponentKind.prismBridge
+          ? ChapterCueMaterial.light
+          : pasture
+          ? ChapterCueMaterial.timber
+          : ChapterCueMaterial.limestone,
+      nearby: _nearbyStations.contains(e.id),
+      ready: world.cavern?.stationReady(e.id) ?? v.inputValue != null,
+      reducedMotion: reducedMotion,
     );
-    canvas.drawRect(rect, paintFill..color = const Color(0xffe4c58c));
   }
 
   String get heroPose {
     final p = run?.player ?? world.player;
+    if (run == null && (world.cavern?.sliding ?? false)) {
+      return sharedGouacheSprite(world.mechanisms!.level, 'slide-hero');
+    }
     final frame = run?.completed ?? false
         ? 15
         : run?.onBoat ?? false

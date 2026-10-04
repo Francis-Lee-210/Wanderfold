@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { COMPONENTS, COMPONENT_KINDS, THEME_AUTHORING_COMPONENTS } from '@journalocracy/contracts'
+import { COMPONENTS, COMPONENT_KINDS, THEME_AUTHORING_COMPONENTS, UNIVERSAL_TRAVERSAL_COMPONENTS } from '@journalocracy/contracts'
 import { authoringComponents } from './authoring-policy'
 import { componentDirectionGuidance, PAPER_AUTHORING_COMPONENTS, themeAuthoringGuidance } from './authoring-guidance'
 
 describe('actual authoring direction and theme scope', () => {
   it('explains bidirectional slopes and each implemented rightward limit', () => {
     expect(componentDirectionGuidance('slope')).toMatch(/Left high or Right high.*both directions/)
-    for (const kind of ['lightSwarm', 'sideCurrent', 'slideZone'] as const) expect(componentDirectionGuidance(kind)).toMatch(/right.*leftward.*not available/)
+    for (const kind of ['lightSwarm', 'sideCurrent'] as const) expect(componentDirectionGuidance(kind)).toMatch(/right.*leftward.*not available/)
+    expect(componentDirectionGuidance('slideZone', 1)).toMatch(/right.*leftward.*not available/)
+    expect(componentDirectionGuidance('slideZone', 2)).toMatch(/Left, Right or Both.*before starting or reversing/)
     expect(componentDirectionGuidance('checkpoint')).toBeNull()
     expect(COMPONENTS.lightSwarm.parameters.travel).toMatchObject({ min: 32 })
     expect(COMPONENTS.sideCurrent.parameters.force).toMatchObject({ min: 200 })
@@ -14,17 +16,19 @@ describe('actual authoring direction and theme scope', () => {
   it('describes each reviewed palette and checks excluded choices against the actual authoring list', () => {
     const themes = [
       ['glowworm-gouache-v1', [
-        'playerSpawn', 'goal', 'checkpoint', 'slope', 'slideZone', 'headlamp', 'lightSwarm', 'fixedLamp',
-        'glowThread', 'crumblingLedge', 'lowArch', 'spikeUp', 'compassBridge', 'foldingBridge', 'prismBridge',
-      ], ['avalanche', 'railPlatform']],
+        'playerSpawn', 'goal', 'checkpoint', 'slope', 'headlamp', 'lightSwarm', 'fixedLamp',
+        'glowThread', 'crumblingLedge', 'lowArch', 'foldingBridge', 'prismBridge', 'ferryPlatform',
+        'gate', 'railPlatform', 'windField', 'stabilityBridge', 'resonanceSwitch', 'rhythmLock', ...UNIVERSAL_TRAVERSAL_COMPONENTS,
+      ], ['avalanche', 'pressureLift']],
       ['alpine-gouache-v1', [
         'playerSpawn', 'goal', 'checkpoint', 'slope', 'headlamp', 'crumblingLedge', 'rockfall', 'avalanche',
-        'blizzard', 'fallZone', 'climbWall', 'piton', 'foldingBridge', 'prismBridge',
-      ], ['slideZone', 'lightSwarm', 'railPlatform']],
+        'blizzard', 'climbWall', 'piton', 'foldingBridge', 'prismBridge', 'ferryPlatform',
+        'gate', 'railPlatform', 'windField', 'stabilityBridge', 'resonanceSwitch', 'rhythmLock', ...UNIVERSAL_TRAVERSAL_COMPONENTS,
+      ], ['lightSwarm', 'pressureLift']],
       ['round-door-gouache-v1', [
-        'playerSpawn', 'goal', 'checkpoint', 'crumblingLedge', 'rockfall', 'flameVent', 'spikeUp', 'gate',
-        'tiltElevator', 'foldingBridge', 'prismBridge',
-      ], ['headlamp', 'lightSwarm', 'railPlatform']],
+        'playerSpawn', 'goal', 'checkpoint', 'crumblingLedge', 'rockfall', 'gate', 'foldingBridge', 'prismBridge', 'ferryPlatform',
+        'railPlatform', 'windField', 'stabilityBridge', 'resonanceSwitch', 'rhythmLock', ...UNIVERSAL_TRAVERSAL_COMPONENTS,
+      ], ['headlamp', 'lightSwarm', 'pressureLift']],
     ] as const
     for (const [pack, expected, excluded] of themes) {
       const palette = authoringComponents(pack)

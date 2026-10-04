@@ -2,6 +2,7 @@ import 'package:audioplayers/audioplayers.dart';
 
 import '../../preferences/player_preferences.dart';
 import 'game_audio.dart';
+import 'background_music.dart';
 
 /// The only platform backend. A fixed pool bounds overlapping feedback.
 class AudioplayersGameAudio implements RegionalGameAudio, PerformanceGameAudio {
@@ -20,6 +21,7 @@ class AudioplayersGameAudio implements RegionalGameAudio, PerformanceGameAudio {
   bool _ready = false;
   int _generation = 0, _nextEffect = 0, _musicIndex = 0;
   String _ambience = 'audio/ambient.wav';
+  String _playingMusicAsset = 'audio/ambient.wav';
   AudioPlayer? _performance;
   int _performanceGeneration = 0;
 
@@ -71,13 +73,17 @@ class AudioplayersGameAudio implements RegionalGameAudio, PerformanceGameAudio {
     await _prepare(generation);
     if (_disposed || generation != _generation) return;
     if (_looping) {
-      await _players[_musicIndex].setVolume(_settings.volume / 100);
+      await _players[_musicIndex].setVolume(
+        backgroundMusicVolume(_playingMusicAsset, _settings.volume),
+      );
     } else {
+      final asset = _ambience;
       await _players[_musicIndex].play(
-        AssetSource(_ambience),
-        volume: _settings.volume / 100,
+        AssetSource(asset),
+        volume: backgroundMusicVolume(asset, _settings.volume),
         ctx: context,
       );
+      _playingMusicAsset = asset;
       _looping = true;
     }
   }
@@ -129,6 +135,11 @@ class AudioplayersGameAudio implements RegionalGameAudio, PerformanceGameAudio {
       }
       if (_disposed || generation != _generation) return;
       final oldIndex = _musicIndex, nextIndex = _musicIndex == 0 ? 4 : 0;
+      final oldVolume = backgroundMusicVolume(
+        _playingMusicAsset,
+        _settings.volume,
+      );
+      final nextVolume = backgroundMusicVolume(asset, _settings.volume);
       await _players[nextIndex].play(
         AssetSource(asset),
         volume: 0,
@@ -136,14 +147,11 @@ class AudioplayersGameAudio implements RegionalGameAudio, PerformanceGameAudio {
       );
       if (_disposed || generation != _generation) return;
       _musicIndex = nextIndex;
+      _playingMusicAsset = asset;
       for (var frame = 1; frame <= 20; frame++) {
         if (_disposed || generation != _generation) return;
-        await _players[nextIndex].setVolume(
-          _settings.volume / 100 * frame / 20,
-        );
-        await _players[oldIndex].setVolume(
-          _settings.volume / 100 * (1 - frame / 20),
-        );
+        await _players[nextIndex].setVolume(nextVolume * frame / 20);
+        await _players[oldIndex].setVolume(oldVolume * (1 - frame / 20));
         await Future<void>.delayed(const Duration(milliseconds: 20));
       }
       await _players[oldIndex].stop();
@@ -212,7 +220,7 @@ class AudioplayersGameAudio implements RegionalGameAudio, PerformanceGameAudio {
       await player.play(
         AssetSource(asset),
         position: position,
-        volume: _settings.volume / 100,
+        volume: backgroundMusicVolume(asset, _settings.volume),
         ctx: context,
       );
     });

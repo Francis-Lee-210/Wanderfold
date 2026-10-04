@@ -1,3 +1,5 @@
+import '../support/game_audio.dart' show CaptureCueProbe;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/cavern_capture.dart';
 import 'package:journalocracy_mobile/gameplay/input/world_input_frame.dart';
@@ -132,7 +134,10 @@ void main() {
     'watermill requests native motion without enabling microphone, then stops',
     () async {
       final device = FakeDevice();
-      final active = CavernCapture(device: device)..audible = false;
+      final active = CavernCapture(
+        feedbackFactory: CaptureCueProbe.new,
+        device: device,
+      )..audible = false;
       addTearDown(active.close);
       await active.start(microphone: false, tilt: false, verticalTilt: true);
       expect(active.error, isNull);

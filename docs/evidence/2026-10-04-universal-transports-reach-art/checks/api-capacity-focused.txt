@@ -1,0 +1,31 @@
+
+> @journalocracy/api@0.0.0 test:integration
+> npm run prepare:source && node scripts/with-test-db.mjs vitest run --config vitest.integration.config.ts test/integration/playtests.test.ts -t enforces account, device-entry and report capacity under concurrent requests
+
+
+> @journalocracy/api@0.0.0 prepare:source
+> npm run db:generate && npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/api@0.0.0 db:generate
+> prisma generate
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+
+✔ Generated Prisma Client (7.10.0) to ./src/generated/prisma in 146ms
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+ RUN  v4.1.11 /Users/LITC/.codex/worktrees/c736/project-implementation-journalocracy/apps/api
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 11 skipped (12)
+   Start at  21:11:19
+   Duration  1.69s (transform 238ms, setup 0ms, import 633ms, tests 978ms, environment 0ms)
+

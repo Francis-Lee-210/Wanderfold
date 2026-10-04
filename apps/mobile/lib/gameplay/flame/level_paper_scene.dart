@@ -105,6 +105,21 @@ class LevelPaperScene extends Component {
     return 'traveller-$state-$frame';
   }
 
+  Rect get travellerBounds {
+    final sliding = simulation.cavern?.sliding ?? false;
+    final feet =
+        simulation.player.y +
+        (sliding ? 8 : simulation.tuning.playerHalfHeight);
+    final left =
+        simulation.cavern?.facing == -1 || (simulation.cavern == null && _left);
+    return Rect.fromLTWH(
+      simulation.player.x - (left ? 24 : 16),
+      feet - (sliding ? 20 : 38),
+      40,
+      sliding ? 22 : 40,
+    );
+  }
+
   @override
   void render(Canvas canvas) {
     final viewport = visibleBounds();
@@ -141,6 +156,9 @@ class LevelPaperScene extends Component {
         beamVisibleBounds: viewport,
         activeTargetId: controlTargetId?.call(),
         deviceBasePainter: deviceBasePainter,
+        slideOwnerId: simulation.cavern?.slideOwnerId,
+        slideDriveDirection: simulation.cavern?.slideDriveDirection ?? 0,
+        sliding: simulation.cavern?.sliding ?? false,
         nearbyTargetIds: {
           ...simulation.nearbyStations,
           ...simulation.eligibleMovingIds,
@@ -207,12 +225,13 @@ class LevelPaperScene extends Component {
         64,
       ),
     );
-    final feet = simulation.player.y + simulation.tuning.playerHalfHeight;
     atlas.draw(
       canvas,
       travellerSprite,
-      Rect.fromLTWH(simulation.player.x - (_left ? 24 : 16), feet - 38, 40, 40),
-      mirror: _left,
+      travellerBounds,
+      mirror:
+          simulation.cavern?.facing == -1 ||
+          (simulation.cavern == null && _left),
     );
   }
 

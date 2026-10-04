@@ -16,6 +16,8 @@ import '../input/player_input_aggregator.dart';
 import '../input/touch_input_adapter.dart';
 import '../input/world_input_frame.dart';
 import '../level_hud.dart';
+import '../scene_readability.dart';
+import '../death_notice.dart';
 import '../level_menu.dart';
 import '../run_completion.dart';
 import '../sensor_gameplay_hint.dart';
@@ -269,7 +271,7 @@ class _RoundDoorPageState extends State<RoundDoorPage>
     }
   }
 
-  String get instruction {
+  String get _detailedInstruction {
     if (c.preparingSound) return c.capture.soundPreparationHint!;
     if (c.run.cinematic) return RoundDoorScene.caption(c.run);
     if (c.run.glide.active) {
@@ -312,6 +314,21 @@ class _RoundDoorPageState extends State<RoundDoorPage>
     return c.run.section.hint;
   }
 
+  String get instruction => conciseGameplayText(_detailedInstruction);
+
+  IconData get _instructionIcon {
+    if (c.preparingSound) return Icons.mic_none;
+    if (c.run.cinematic) return Icons.chat_bubble_outline;
+    if (c.run.glide.active) return Icons.arrow_upward;
+    final rescue = c.run.rescue;
+    if (rescue != null && !rescue.closed && rescue.atFarControl(c.run.world)) {
+      return Icons.screen_rotation;
+    }
+    if (rescue?.nearbyEcho(c.run.world) != null) return Icons.mic_none;
+    if (c.stationKind case final kind?) return mechanismHintIcon(kind);
+    return Icons.hiking;
+  }
+
   @override
   Widget build(BuildContext context) {
     final prefs = PreferencesScope.maybeOf(context);
@@ -349,18 +366,38 @@ class _RoundDoorPageState extends State<RoundDoorPage>
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
+                    if (!r.paused && !r.cinematic)
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        top: 96,
+                        bottom: 0,
+                        child: ThumbControls(
+                          input: touch,
+                          onChanged: _changed,
+                          onToggle: _toggle,
+                          tapToHold: p.tapToHold,
+                          mirrored: p.mirrorControls,
+                          preferences: p,
+                        ),
+                      ),
+
+                    Positioned.fill(
+                      child: DeathNotice(
+                        deaths: r.deaths,
+                        active: !r.paused,
+                        color: sceneTextColor(r.section.zone),
+                      ),
+                    ),
                     Positioned(
                       top: 8,
                       left: 12,
                       right: 12,
                       child: LevelHud(
-                        title: '${widget.title} · ${r.section.label}',
+                        title: chapterSceneTitle('5-4', r.section.zone),
                         attempts: r.attempts,
                         paused: r.paused,
-                        textColor:
-                            ['village', 'threshold'].contains(r.section.zone)
-                            ? PaperPalette.ink
-                            : PaperPalette.paper,
+                        textColor: sceneTextColor(r.section.zone),
                         onExit: () => _pause(_Menu.leave),
                         onRestart: () => _pause(_Menu.restart),
                         onTogglePause: c.busy || r.completed
@@ -379,25 +416,9 @@ class _RoundDoorPageState extends State<RoundDoorPage>
                           alignment: Alignment.topRight,
                           child: SensorGameplayHint(
                             text: instruction,
-                            icon: r.cinematic
-                                ? Icons.auto_awesome
-                                : Icons.landscape_outlined,
+                            icon: _instructionIcon,
                             onTap: () => _pause(_Menu.help),
                           ),
-                        ),
-                      ),
-                    if (!r.paused && !r.cinematic)
-                      Positioned(
-                        left: ThumbControls.edgeInset + p.controlInset,
-                        right: ThumbControls.edgeInset + p.controlInset,
-                        bottom: ThumbControls.bottomInset + p.controlLift,
-                        height: p.controlHeight,
-                        child: ThumbControls(
-                          input: touch,
-                          onChanged: _changed,
-                          onToggle: _toggle,
-                          tapToHold: p.tapToHold,
-                          mirrored: p.mirrorControls,
                         ),
                       ),
                     if (!r.paused &&
@@ -603,6 +624,7 @@ class _RoundDoorPageState extends State<RoundDoorPage>
                 ),
               ],
               if (menu == _Menu.guide) ...[
+                Text('Here: $_detailedInstruction'),
                 for (var i = 0; i < r.stage.sections.length; i++)
                   LevelGuideStep(
                     number: i + 1,

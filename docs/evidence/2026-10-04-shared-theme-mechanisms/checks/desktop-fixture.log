@@ -1,0 +1,53 @@
+PASS eight shared-mechanism scenes retain Mobile state and linked motion-pulse station behavior
+PASS wind selection discards prior shared-source input
+PASS wind first operation discards prior shared-source input
+PASS v2 horizontal wind requires targeted input and stays owned while airborne
+PASS v2 vertical wind requires targeted input and stays owned while airborne
+PASS v2 wind selection isolates shared sources and releases earlier owners
+PASS v2 wind exit/reentry, pause and death all require a fresh operation
+PASS v2 wind diagnostic station remains grounded and grants no stale grace
+PASS railPlatform v2 requires a fresh action and keeps control through a jump
+PASS pressureLift v2 requires a fresh action and keeps control through a jump
+PASS ferryPlatform v2 requires a fresh action and keeps control through a jump
+PASS tiltElevator v2 requires a fresh action and keeps control through a jump
+PASS leaving and returning to A does not disable same-source B or fixed C
+PASS alpine climb input uses the production simulation and rejects nonfinite intents
+  15 authored maps executed
+PASS every bundled V2 map and retained experiment fixture matches Mobile with identical movement and neutral aboard input for 480 ticks
+PASS cavern live tilt and sound share Mobile state and pause clears both
+PASS flame phases, pause and retry are identical on desktop and mobile
+PASS colourLens is readable for legacy drafts but cannot run
+PASS shadowGate is readable for legacy drafts but cannot run
+PASS checkpoint uses the production mechanism and station transaction
+PASS spikeUp uses the production mechanism and station transaction
+PASS spikeDown uses the production mechanism and station transaction
+PASS spikeLeft uses the production mechanism and station transaction
+PASS spikeRight uses the production mechanism and station transaction
+PASS gate uses the production mechanism and station transaction
+PASS railPlatform uses the production mechanism and station transaction
+PASS windField uses the production mechanism and station transaction
+PASS stabilityBridge uses the production mechanism and station transaction
+PASS resonanceSwitch uses the production mechanism and station transaction
+PASS prismWheel uses the production mechanism and station transaction
+PASS prismBridge uses the production mechanism and station transaction
+PASS compassBeacon uses the production mechanism and station transaction
+PASS compassBridge uses the production mechanism and station transaction
+PASS echoBellows uses the production mechanism and station transaction
+PASS rhythmLock uses the production mechanism and station transaction
+PASS pitchBloom uses the production mechanism and station transaction
+PASS proximityWard uses the production mechanism and station transaction
+PASS ambientBloom uses the production mechanism and station transaction
+PASS pressureLift uses the production mechanism and station transaction
+PASS regionStar uses the production mechanism and station transaction
+PASS quietCrystal uses the production mechanism and station transaction
+PASS foldingBridge uses the production mechanism and station transaction
+PASS flameVent uses the production mechanism and station transaction
+PASS batching preserves one jump edge and the fixed-step movement state
+PASS ferryPlatform accepts live aboard controls and clears them on leaving or pausing
+PASS tiltElevator accepts live aboard controls and clears them on leaving or pausing
+PASS ferry docking holds against a still-held direction until reboarding
+PASS death restores checkpoint, clears equivalent inputs, and retry resets room
+PASS goal completion requires the real landing and freezes the game clock
+PASS station readiness, cancellation, focus pause and disposal preserve ownership
+PASS heading starts opposite its authored target and malformed commands fail
+51 desktop runtime checks passed.

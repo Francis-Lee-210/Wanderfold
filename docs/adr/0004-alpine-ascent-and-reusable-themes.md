@@ -126,3 +126,129 @@ scope adjustment on 3 October 2026. The migration is applied to the dedicated
 test database and all 98 API integration tests pass, including the three theme
 chains. The same migration is then applied to the local app database. Production
 application and real-phone acceptance remain pending.
+
+## Owner audio amendment — 4 October 2026
+
+Issue #117's second physical-device feedback requires audible region-specific
+weather/music throughout 5-2, including microphone-enabled regions. Alpine now
+uses the established cavern `playAndRecord`/echo-cancellation path with ambience
+running before sound-floor calibration. The Music setting controls this bed;
+Sound effects separately controls checkpoint phrases. Rain, snowy wind, a warm
+camp melody and a broad summit score have separate authored routes. No capture
+restart is introduced when emitting feedback. Physical speaker/microphone
+coexistence remains a device acceptance requirement.
+
+## 2026-10-04 presentation handover clarification
+
+Issue #117's third device pass separates automatic region resource preparation
+from user pause. The controller's existing busy gate freezes simulation while
+art/capture changes; it does not show Take a breath. Explicit pause/background
+still invalidates pending activation and requires Continue. Generated gouache
+signs, latches and tether fibres are presentation only; Confirmed Piton and
+Safety Rope protection retain their existing simulation/save semantics.
+
+## 2026-10-04 fourth owner audio amendment
+
+The latest owner request supersedes the earlier rain/wind presentation. The
+four exposed ascent regions now use distinct restrained minor-key adventure
+scores without any rain or wind layer. Camp's warm melody and the summit score
+remain unchanged. Existing asset paths and region hashes remain stable. The
+recording-compatible playback route, Music/Sound effects separation and
+physical microphone acceptance requirements above remain in force.
+
+## 2026-10-04 ordinary shared-mechanism amendment
+
+The user approved opening gate, railPlatform, windField, stabilityBridge,
+resonanceSwitch and rhythmLock to all eight Cave, Alpine and Round Door scenes.
+This explicitly expands their authoring unions to 21, 20 and 16 and their
+independently reviewed execution profiles. Rail/wind allow V1 and V2; the other
+four allow V1. Canonical definitions, input families, parameters, interfaces,
+pack IDs and historical snapshot hashes retain their existing identities.
+
+Web and Flutter each use a shared six-kind theme painter in ordinary maps and
+previews. Source atlases carry crops/provenance; runtime state owns open/closed,
+blocked, moving, charge, disappearance, cooldown and beat feedback. Current
+rail positions drive culling. Alpine ordinary paths replace the six Paper
+fallbacks once; official stage paths keep their painters. Round Door reuses its
+existing stone arch and iron gate. Supplemental textures load only when their
+mapped roles are needed. Release matching clients/assets before the production
+API advertises these combinations. See [verification and remaining device
+acceptance](../evidence/2026-10-04-shared-theme-mechanisms/README.md).
+
+## 2026-10-04 universal traversal amendment
+
+The user approved nine existing traversal kinds in every Cave, Alpine and
+Round Door scene: `flameVent`, `slideZone`, `compassBridge`, `fallZone`,
+`tiltElevator`, `spikeUp`, `spikeDown`, `spikeLeft` and `spikeRight`. Their full
+authoring unions are now 27, 28 and 22 respectively; the previous six shared
+mechanisms remain available. Paper Theatre's 42-item authoring palette retains
+its membership, while its execution manifest gains flame, slide, fall and
+elevator support. Keep authoring and execution profiles independently explicit.
+Reviewed profiles accept slide, compass, elevator and spike versions 1/2;
+flame and fall remain version 1. Asset pack IDs, snapshot protocol envelopes,
+community/report lifecycle and ordinary-map resource limits remain unchanged.
+This supersedes earlier narrower ordinary-map capability statements only for
+these nine kinds. Official campaign composition and controllers remain separate.
+
+A new `slideZone` uses definition version 2 with exact parameters `{speed,
+direction}`; `direction` is `left`, `right` or `both` and defaults to `both`.
+Version 1 retains the exact `{speed}` key set and its original rightward branch.
+A version-aware parameter resolver is shared by TypeScript validation/defaults,
+JSON Schema, Dart catalogue validation and Details. The footprint, speed range,
+`tiltX` source and authored activation contract stay unchanged. The selected
+**Upgrade slide controls** command adds version 2 with `direction: right`,
+preserving route intent and all other authored fields as one undoable edit.
+Imports, opens, restores and theme changes never migrate slides. Historical
+fixtures and the official Glowworm generator explicitly retain version 1,
+preserving fixed snapshot hashes.
+
+Slide V2 separates crouched posture from signed drive. A usable neutral sample
+with absolute tilt below 120 prepares the gesture. Fifteen fixed ticks of the
+same allowed sign above 420 start it; signed tilt above 220 maintains it.
+Neutral/opposite/invalid input ends drive. Reversal needs a fresh neutral and a
+new dwell. A blocked standing body keeps the 8-pixel half-height, preserves its
+feet and decelerates with zero drive. Jump input edges remain unchanged.
+Explicit tilt targeting wins; otherwise retain the overlapping owner until
+exit, then use authored order. Owner changes clear drive, candidate and dwell
+behind a slide-only freshness barrier, leaving independent lamp/bridge input
+available. Transport/station priority stays in force. Pause, discarded input,
+retry and checkpoint restore clear gesture state; no gesture clocks or owner
+are saved. Desktop snapshots expose `slideDriveDirection` and `slideOwnerId`
+alongside posture/facing so presentation can distinguish movement from crouch.
+Fall and Alpine hazard overlap use the effective traveller body, including its
+crouched size, while retaining the existing authored hazard rules.
+
+The themed Web/Flutter presentations consume authoritative flame phases,
+compass angle/quality/lock, elevator position/docking, spike geometry and slide
+owner/drive state. Cosmetic arrows or painted boundaries never grant collision,
+control or success. Release matching clients and their atlases before the
+production API advertises the expanded profiles. Local contracts, runtime,
+render and protocol checks are separate from production rollout and physical
+sensor acceptance; this amendment does not claim either is complete.
+
+## 2026-10-04 universal transport and reach presentation amendment
+
+Issue #140 adds `ferryPlatform` V1/V2 to all current ordinary-map authoring and
+independent TypeScript/API/Dart execution profiles. Cave, Alpine and Round Door
+now offer 28, 29 and 23 kinds; Paper retains its 42-kind palette. The existing
+universal Tilt elevator remains available. Ferry horizontal tilt, neutral
+departure, docking/reboarding, rider carry, blocked travel and moving Marked
+Shore are unchanged. The additive transport fixture preserves older hashes.
+
+Ordinary ferry bodies use fixed native-art end caps and an extensible centre,
+with live-position culling and independently visible endpoint moorings. Paper
+keeps its boat, Glowworm reuses approved boat/dock pixels, and new deferred
+transparent atlases supply wet/snow Alpine and pastoral/volcanic Round Door
+materials. Prompts, native hashes and measured crops are recorded; existing
+masters, crop rectangles and official story controllers retain their identity.
+
+The selected reach presentation uses tapered horizontal flow traces for slide
+and fine descending strokes/dust for fall. A complete fine boundary remains
+visible during play; selection adds the normal editor outline. Traces are
+clipped to the region, anchored in world coordinates and drawn for visible
+cells only. Actual slide owner/drive controls gold emphasis; Left/Right/Both
+and V1 rightward behavior retain their existing rules. Dark-cave cues paint
+after darkness. No collision, fatal-drop rule, parameter, snapshot format,
+HTTP route or database migration is introduced.
+
+See [verification and remaining native acceptance](../evidence/2026-10-04-universal-transports-reach-art/README.md).

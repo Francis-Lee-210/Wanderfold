@@ -1,4 +1,4 @@
-"""Original, deterministic, quiet sound design. No external recordings/music."""
+"""Deterministic sound design; city uses the credited CC0 crowd master."""
 from pathlib import Path
 import io
 import math
@@ -9,13 +9,22 @@ import wave
 
 ROOT = Path(__file__).resolve().parents[2] / "apps/mobile/assets/audio"
 RATE = 22050
-LOOPS = ["forest", "dunes", "sea", "steam", "town", "lake", "fjord", "stars", "city", "tower"]
-CUES = ["footstep", "sand", "surf", "row", "fireworks"]
+LOOPS = ["dunes-sea", "sea", "steam", "town", "lake", "fjord", "stars", "city", "tower"]
+CUES = ["surf", "row", "fireworks"]
+
+def piano(t, notes, spacing=1.5):
+    value = 0
+    for beat in range(max(0, int(t / spacing) - 4), int(t / spacing) + 1):
+        age = t - beat * spacing
+        f = 440 * 2 ** ((notes[beat % len(notes)] - 69) / 12)
+        env = (1 - math.exp(-age * 160)) * math.exp(-age * 1.7)
+        value += .035 * env * sum(math.sin(2 * math.pi * f * k * age) * math.exp(-age * k * .25) / k ** 2 for k in range(1, 6))
+    return value
 
 def render(kind):
     loop = kind in LOOPS
-    duration = 12 if loop else (.18 if kind == "footstep" else 1.0)
-    rng = random.Random(kind)
+    duration = 12 if loop else 1.0
+    rng = random.Random("sea" if kind == "dunes-sea" else kind)
     low = 0
     samples = bytearray()
     for i in range(round(RATE * duration)):
@@ -25,15 +34,25 @@ def render(kind):
         swell = .65 + .35 * math.sin(2 * math.pi * t / 6)
         if not loop:
             envelope = math.sin(math.pi * t / duration) ** 2
-            value = low * (.5 if kind == "footstep" else .35)
+            value = low * .35
             if kind == "row":
                 value += .015 * math.sin(2 * math.pi * (140 * t + 80 * t * t))
             if kind == "fireworks":
                 value = (.08 * math.sin(2 * math.pi * (62*t-15*t*t)) * math.exp(-6*t)
                          + low * .7 * math.exp(-3*t))
+        elif kind == "tower":
+            value = piano(t, [67, 74, 71, 78, 76, 71, 69, 74])
+            value += piano(t, [48, 55, 52, 59], 3) * .5
+        elif kind == "steam":
+            # Rotorua: a slow warm score, deliberately without a noise bed.
+            value = piano(t, [57, 64, 69, 73, 71, 69, 64, 61], 1.5) * .65
+            value += sum(.006 * math.sin(2 * math.pi * f * t) for f in [110, 164.81, 220])
+        elif kind == "dunes-sea":
+            # Retain the existing sea texture, without sand grains or music.
+            value = .18 * low * swell
         else:
-            value = low * {"forest": .12, "dunes": .3, "sea": .5, "steam": .4,
-                          "lake": .23, "fjord": .38}.get(kind, .07) * swell
+            value = low * {"forest": .12, "sea": .5, "steam": .4,
+                          "lake": .23, "fjord": .38, "town": .008, "stars": .006}.get(kind, .07) * swell
             notes = [220, 275, 330, 440] if kind == "town" else [165, 220, 330]
             value += sum(.009 * math.sin(2 * math.pi * f * t) for f in notes)
             if kind in ["forest", "lake"]:
@@ -53,6 +72,28 @@ def render(kind):
         out.setframerate(RATE)
         out.writeframes(samples)
     return result.getvalue()
+
+def crowd():
+    # CC0: Small crowd cheering by misjoc (Freesound 400590). See sources/README.
+    # Soft separated cheers, with no tyre/engine noise, synthetic hiss or water.
+    source = ROOT.parents[3] / "art/audio/chapter5/sources/misjoc-crowd-400590.wav"
+    with wave.open(str(source), "rb") as master:
+        assert (master.getnchannels(), master.getsampwidth(), master.getframerate()) == (1, 2, RATE)
+        pcm = struct.unpack("<" + "h" * master.getnframes(), master.readframes(master.getnframes()))
+    peak = max(abs(v) for v in pcm)
+    duration = 24
+    values = [0.0] * (RATE * duration)
+    for start, gain in [(1.2, .075), (10.5, .055), (18.0, .060)]:
+        for j, sample in enumerate(pcm):
+            at = round(start * RATE) + j
+            if at >= len(values): break
+            fade = min(1, j / (RATE * .55), (len(pcm) - j - 1) / (RATE * .85))
+            values[at] += sample / peak * gain * fade
+    data = io.BytesIO()
+    with wave.open(data, "wb") as out:
+        out.setparams((1, 2, RATE, 0, 'NONE', 'not compressed'))
+        out.writeframes(b''.join(struct.pack('<h', round(v * 32767)) for v in values))
+    return data.getvalue()
 
 def duet():
     # Original sixteen-beat phrase in C major. Bellows-driven detuned reed
@@ -86,9 +127,9 @@ def duet():
 
 for name in LOOPS + CUES + ["duet"]:
     path = ROOT / f"scenic-{name}.wav"
-    data = duet() if name == "duet" else render(name)
+    data = duet() if name == "duet" else crowd() if name == "city" else render(name)
     if "--check" in sys.argv:
         assert path.read_bytes() == data, path
     else:
         path.write_bytes(data)
-print("Verified 10 original regional loops, five effects and the original accordion/guitar duet.")
+print(f"Verified {len(LOOPS)} regional loops, {len(CUES)} effects and the unchanged original accordion/guitar duet.")

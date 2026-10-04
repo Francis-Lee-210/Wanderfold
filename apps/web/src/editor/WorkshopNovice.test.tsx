@@ -1,6 +1,6 @@
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { COMPONENTS } from '@journalocracy/contracts'
+import { COMPONENTS, UNIVERSAL_TRAVERSAL_COMPONENTS } from '@journalocracy/contracts'
 import type { ComponentKind } from '@journalocracy/contracts'
 import { createMemoryRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
@@ -120,16 +120,18 @@ describe('novice authoring integration', () => {
   it('shows each reviewed theme palette and excludes components outside that theme', () => {
     const model = open()
     const cases = [
-      ['glowworm-cave', 'glowworm-gouache-v1', 'compassBridge', 'avalanche'],
-      ['alpine-snow', 'alpine-gouache-v1', 'climbWall', 'slideZone'],
-      ['round-door-volcanic', 'round-door-gouache-v1', 'flameVent', 'headlamp'],
+      ['glowworm-cave', 'glowworm-gouache-v1', 'avalanche'],
+      ['alpine-snow', 'alpine-gouache-v1', 'quietCrystal'],
+      ['round-door-volcanic', 'round-door-gouache-v1', 'headlamp'],
     ] as const
     const search = screen.getByRole('searchbox', { name: 'Search palette' })
-    for (const [scene, pack, allowed, excluded] of cases) {
+    for (const [scene, pack, excluded] of cases) {
       act(() => { model.setTheme(scene) })
       expect(screen.getByText(themeAuthoringGuidance(pack), { selector: '.theme-guidance' })).toBeInTheDocument()
-      fireEvent.change(search, { target: { value: COMPONENTS[allowed].label } })
-      expect(screen.getByRole('button', { name: new RegExp(`^${COMPONENTS[allowed].label}`) })).toBeInTheDocument()
+      for (const allowed of ['ferryPlatform', ...UNIVERSAL_TRAVERSAL_COMPONENTS] as const) {
+        fireEvent.change(search, { target: { value: COMPONENTS[allowed].label } })
+        expect(screen.getByRole('button', { name: new RegExp(`^${COMPONENTS[allowed].label}`) })).toBeInTheDocument()
+      }
       fireEvent.change(search, { target: { value: COMPONENTS[excluded].label } })
       expect(screen.queryByRole('button', { name: new RegExp(`^${COMPONENTS[excluded].label}`) })).not.toBeInTheDocument()
       expect(screen.getByText(/No palette items match/)).toBeInTheDocument()

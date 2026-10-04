@@ -49,8 +49,16 @@ or Approved Version.
 
 Paper Theatre retains its current entry and authoring tools. Cave (outdoors,
 cavern), Alpine (rain, snowline, storm, cliff) and Round Door (pastoral, volcanic)
-use `THEME_AUTHORING_COMPONENTS`: 15, 14 and 11 entity kinds respectively,
+use `THEME_AUTHORING_COMPONENTS`: 28, 29 and 23 entity kinds respectively,
 including spawn, goal and checkpoint. Each pack shares its union across scenes.
+All eight scenes offer Paper gate, Tilt rail, Folded wind, Steady light bridge,
+Resonance stone and Rhythm lock. Round Door keeps its existing gate artwork.
+Rail and wind support definition versions 1 and 2; the other four support 1.
+They also offer the nine reviewed universal traversal kinds and Sway ferry
+V1/V2. Tilt elevator already supports V1/V2 across these scenes. Paper retains
+its 42-item palette, with ferry V1/V2 explicitly reviewed for execution.
+New placement keeps each component's existing current version. Resonance stone
+uses `motionPulse` (gentle shake); Rhythm lock uses `audioPulse` (sound rhythm).
 Terrain remains empty/solid/oneWay. Non-Paper packs offer no new Paper decoration;
 None still clears historical decoration.
 
@@ -75,6 +83,30 @@ Paper and historical Pixel. The user approved this scope adjustment on
 with the full integration suite verified in the test database.
 The production release must apply the same migration. It does not rewrite
 documents, snapshots or hashes.
+
+The 4 October 2026 shared-mechanism extension uses the same HTTP interfaces,
+pack IDs, V2 format and canonicalisation. Independent TypeScript/API and Mobile
+execution profiles explicitly add these six kinds. Ordinary-map Web and Flutter
+painters use matching theme roles and authoritative mechanism snapshots; moving
+rail visibility follows its current carriage. Station previews use the same
+theme selection with a transactional simulation fork. Three supplemental native
+RGBA atlases are deferred until the map or placement preview needs their sprite
+roles; wind and timer feedback is drawn from state. Official story callers keep
+their existing scene entry points. The additive
+`fixtures/v2/theme-shared-mechanisms.json` covers all eight scenes without
+regenerating historical canonical identities. See the [implementation and
+acceptance evidence](evidence/2026-10-04-shared-theme-mechanisms/README.md).
+Release matching clients and assets before enabling these profiles on the
+production API; physical QR/PIN completion remains a separate acceptance step.
+
+Issue #140 adds ferry V1/V2 to both independent execution manifests without
+schema or database changes. `fixtures/v2/universal-transports.json` covers
+legacy/current ferry and elevator, directional slide and fall reaches; tests
+clone it across all nine scenes without altering older fixtures. The themed
+ferry follows its live bounds, with fixed caps, an extensible centre and
+independently culled endpoint docks. Slide flow traces and fall dust keep a
+complete visible region boundary during play and never supply terrain.
+See [transport/reach evidence](evidence/2026-10-04-universal-transports-reach-art/README.md).
 
 Terrain cells are `empty`, `solid` or `oneWay`. `decorations.back` and `decorations.front` use `none`, `grass`, `fan`, `cloud`, `gear` or `star`; they never create collision. Skin-specific tiles and neighbour-based edge selection belong to asset/rendering modules.
 

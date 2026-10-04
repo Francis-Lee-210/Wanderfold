@@ -1,0 +1,34 @@
+00:00 +0: loading /Users/LITC/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/mobile/test/gameplay/universal_theme_traversal_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: glowworm-outdoor paints all nine traversal kinds and defers unrelated new art
+00:05 +1: glowworm-outdoor compass preview changes the painted lock without changing live state
+00:07 +2: glowworm-cave paints all nine traversal kinds and defers unrelated new art
+00:10 +3: glowworm-cave compass preview changes the painted lock without changing live state
+00:12 +4: alpine-rain paints all nine traversal kinds and defers unrelated new art
+00:18 +5: alpine-rain compass preview changes the painted lock without changing live state
+00:22 +6: alpine-snow paints all nine traversal kinds and defers unrelated new art
+00:30 +7: alpine-snow compass preview changes the painted lock without changing live state
+00:38 +8: alpine-storm paints all nine traversal kinds and defers unrelated new art
+01:08 +8 -1: alpine-storm paints all nine traversal kinds and defers unrelated new art [E]
+  TimeoutException after 0:00:30.000000: Test timed out after 30 seconds. See https://pub.dev/packages/test#timeouts
+  dart:isolate  _RawReceivePort._handleMessage
+
+01:08 +8 -1: alpine-storm compass preview changes the painted lock without changing live state
+01:13 +9 -1: alpine-cliff paints all nine traversal kinds and defers unrelated new art
+01:42 +10 -1: alpine-cliff compass preview changes the painted lock without changing live state
+01:57 +11 -1: round-door-pastoral paints all nine traversal kinds and defers unrelated new art
+02:07 +12 -1: round-door-pastoral compass preview changes the painted lock without changing live state
+02:12 +13 -1: round-door-volcanic paints all nine traversal kinds and defers unrelated new art
+02:20 +14 -1: round-door-volcanic compass preview changes the painted lock without changing live state
+02:22 +15 -1: ordinary cave compass bearing stays readable beyond the headlamp
+02:24 +16 -1: four spike orientations use authoritative V1, V2 and solid support bounds once
+02:25 +17 -1: an elevator paints at its live height when the authored start is offscreen
+02:26 +18 -1: the cave feedback pass does not repaint an elevator body
+02:28 +19 -1: flame phases have one themed base and distinct harmless warning/cooling paint
+02:30 +20 -1: Paper slide and fall cues show signed ownership without filling their regions
+02:30 +21 -1: Paper renders all nine with the lowered leftward traveller
+02:31 +22 -1: (tearDownAll)
+02:31 +22 -1: Some tests failed.
+
+Failing tests:
+  /Users/LITC/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/mobile/test/gameplay/universal_theme_traversal_test.dart: alpine-storm paints all nine traversal kinds and defers unrelated new art

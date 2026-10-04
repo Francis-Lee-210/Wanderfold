@@ -1,5 +1,9 @@
 import 'dart:async';
 
+import '../game_haptics.dart';
+import '../audio/chapter_soundscapes.dart';
+import '../audio/background_music.dart';
+
 import 'package:flutter/foundation.dart';
 
 import '../../levels/sectioned_stage.dart';
@@ -31,6 +35,7 @@ class GlowwormController extends ChangeNotifier {
   final Future<bool> Function(LevelCheckpoint?) saveCheckpoint;
   final void Function(RunCompletion) onCompleted;
   GouacheAssets? assets;
+  late final haptics = GameHaptics(onPulse: () => capture.guardSound());
   PlayerPreferences preferences = const PlayerPreferences();
   bool busy = false, closed = false, saving = false;
   bool reconfiguring = false;
@@ -59,6 +64,7 @@ class GlowwormController extends ChangeNotifier {
     if (assets != null) return;
     try {
       final result = await GouacheAssets.load(
+        chapterCues: true,
         extraRoot: cameoArtRoot,
         extraAssetIds: cameoMeetingAssets,
         extraMaxDecodeWidth: 1024,
@@ -80,10 +86,13 @@ class GlowwormController extends ChangeNotifier {
     busy = true;
     error = null;
     _notify();
-    capture.audible = run.section.zone == 'pasture'
-        ? preferences.music
-        : preferences.soundEffects;
+    capture.audible = preferences.music;
     capture.volume = .25 * preferences.volume / 100;
+    capture.backgroundVolume = backgroundMusicVolume(
+      chapterSoundscapes['5-1/${run.section.zone}']!,
+      preferences.volume,
+    );
+    capture.feedbackEnabled = preferences.soundEffects;
     capture.motionSensitivity = preferences.motionSensitivity;
     await capture.start(
       microphone: microphone,
@@ -91,6 +100,8 @@ class GlowwormController extends ChangeNotifier {
       heading: heading,
       rotation: rotation,
       caveAmbience: run.section.zone != 'pasture',
+      ambienceAssetOverride: chapterSoundscapes['5-1/${run.section.zone}'],
+      checkpointSound: chapterCheckpointSounds['5-1/${run.section.zone}'],
     );
     if (closed || generation != _generation) return;
     busy = false;
@@ -105,6 +116,7 @@ class GlowwormController extends ChangeNotifier {
   }
 
   Future<void> pause({bool save = true}) async {
+    haptics.cancel();
     reconfiguring = false;
     ++_generation;
     busy = false;
@@ -137,6 +149,11 @@ class GlowwormController extends ChangeNotifier {
       authorInput ?? capture.frame(run.ticks + 1),
       movementMode: movementMode,
     );
+    haptics.enabled = preferences.haptics;
+    haptics.events(events);
+    if (events.contains(LevelEvent.checkpoint)) {
+      unawaited(capture.checkpointMusic());
+    }
     if (events.contains(LevelEvent.died)) {
       _configuration = '';
       unawaited(capture.session.stop());
@@ -160,7 +177,8 @@ class GlowwormController extends ChangeNotifier {
     reconfiguring = true;
     final generation = ++_generation;
     busy = true;
-    run.setPaused(true);
+    haptics.cancel();
+    run.world.clearInput();
     _notify();
     await capture.session.stop();
     if (closed || generation != _generation) return;
@@ -223,6 +241,7 @@ class GlowwormController extends ChangeNotifier {
     if (closed) return;
     await pause();
     closed = true;
+    haptics.cancel();
     capture.removeListener(_notify);
     await capture.close();
     assets?.dispose();

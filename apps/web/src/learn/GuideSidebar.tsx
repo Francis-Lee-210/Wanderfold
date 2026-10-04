@@ -1,3 +1,4 @@
+import { PaperSelect } from '../ui/PaperSelect'
 import { useEffect, useRef, useState } from 'react'
 import { GuideContent } from './GuideContent'
 import { Brand } from '../ui/Brand'
@@ -39,7 +40,7 @@ export function GuideSidebar({ topicId, onTopic, onClose }: { topicId: string; o
   }}>
     <header><Brand compact /><strong>Learn</strong><button type="button" className="guide-close" onClick={onClose} aria-label="Close guide">×</button></header>
     <div className="guide-sidebar-scroll"><label className="guide-search"><span>Search guides</span><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Jump, checkpoint, prism…" /></label>
-      <label className="guide-category"><span>Guide category</span><select value={category ?? ''} onChange={event => setCategory(event.target.value ? event.target.value as GuideCategory : undefined)}><option value="">All guides</option>{GUIDE_CATEGORIES.map(item => <option key={item}>{item}</option>)}</select></label>
+      <label className="guide-category"><span>Guide category</span><PaperSelect aria-label="Guide category" value={category ?? ''} onChange={event => setCategory(event.target.value ? event.target.value as GuideCategory : undefined)}><option value="">All guides</option>{GUIDE_CATEGORIES.map(item => <option key={item}>{item}</option>)}</PaperSelect></label>
       <nav aria-label="Guide chapters" className="guide-chapters">{matches.map(item => <button key={item.id} type="button" aria-current={topic.id === item.id ? 'page' : undefined} onClick={() => onTopic(item.id)}>{item.title}</button>)}</nav>{!matches.length && <p role="status">No chapters match. Try another word or category.</p>}
       <GuideContent topic={topic} />
       <a className="guide-full-link" href={topicHref(topic.id)} target="_blank" rel="noopener noreferrer">Open this chapter in Learn ↗</a><p className="guide-footnote">Opens a separate tab so your current stage stays here.</p>

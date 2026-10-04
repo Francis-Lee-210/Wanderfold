@@ -1,0 +1,13 @@
+{
+  "restoreFrom": "90837a8",
+  "boundary": "Replaced generic Interact route and generator with twelve action-specific scores; no production or test references remain. Spike artwork is retained.",
+  "retired": [
+    {
+      "asset": "apps/mobile/assets/audio/scenic-interact.wav",
+      "bytes": 14156,
+      "sha256": "114bb7742f643157dc9c5960fee7c7c337bfa796f6373592b14b6f02534077b1",
+      "reason": "Replaced by twelve scene/action-specific accepted-Interact melodies."
+    }
+  ],
+  "bytesRemoved": 14156
+}

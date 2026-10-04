@@ -24,8 +24,8 @@ describe('Account settings', () => {
     expect(screen.getByText('Not added')).toBeInTheDocument()
     expect(screen.getByText('Password recovery needs a verified email. You can add one below.')).toBeInTheDocument()
     expect(screen.queryByText('Verified email')).not.toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'My stages' })).toHaveAttribute('href', '/')
-    expect(screen.getByRole('link', { name: /Local inbox/ })).toHaveAttribute('href', 'http://127.0.0.1:8025/')
+    expect(screen.getByRole('link', { name: 'My stages' })).toHaveAttribute('href', '/projects')
+    expect(screen.queryByRole('link', { name: /local inbox/i })).not.toBeInTheDocument()
   })
   it('keeps a pending address separate from the current verified email', () => {
     render(settings({ ...account, email: 'original@swaybound.test', emailVerified: true, pendingEmail: 'pending@swaybound.test' }))

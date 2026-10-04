@@ -1,0 +1,82 @@
+[
+  {
+    "asset": "apps/mobile/assets/audio/alpine-rain.wav",
+    "sha256": "432cdb9c9e6b56f228204fc6def34de941c56c167b959de8dbf17eedaffdc386",
+    "before": {
+      "peakDbFS": -19.29,
+      "rmsDbFS": -30.96,
+      "seconds": 12.0
+    },
+    "after": {
+      "peakDbFS": -26.89,
+      "rmsDbFS": -46.91,
+      "seconds": 12.0
+    }
+  },
+  {
+    "asset": "apps/mobile/assets/audio/alpine-wind.wav",
+    "sha256": "60e3c42fbb1bbfc35acb66933d33014b2e666d57a34d854aea26b0cf323aa9b0",
+    "before": {
+      "peakDbFS": -14.94,
+      "rmsDbFS": -28.97,
+      "seconds": 12.0
+    },
+    "after": {
+      "peakDbFS": -22.97,
+      "rmsDbFS": -36.06,
+      "seconds": 12.0
+    }
+  },
+  {
+    "asset": "apps/mobile/assets/audio/chapter5-storm.wav",
+    "sha256": "979b73d5f20d41aac4c308357ca7307a56431d26896ed4d2b02ef2bd20587084",
+    "before": {
+      "peakDbFS": -26.66,
+      "rmsDbFS": -40.74,
+      "seconds": 24.0
+    },
+    "after": {
+      "peakDbFS": -32.96,
+      "rmsDbFS": -49.68,
+      "seconds": 24.0
+    }
+  },
+  {
+    "asset": "apps/mobile/assets/audio/chapter5-cliffs.wav",
+    "sha256": "5ee08b284310763dd9d09fe4f6e8a0595a10dfe45fc757c8867e6fb1cb578892",
+    "before": {
+      "peakDbFS": -35.96,
+      "rmsDbFS": -50.71,
+      "seconds": 24.0
+    },
+    "after": {
+      "peakDbFS": -41.33,
+      "rmsDbFS": -57.62,
+      "seconds": 24.0
+    }
+  },
+  {
+    "asset": "apps/mobile/assets/audio/scenic-city.wav",
+    "sha256": "03154e24eff581559550da711bbdefe16c6d4acacd1271e20d0f2e0dddf24634",
+    "before": {
+      "peakDbFS": -26.47,
+      "rmsDbFS": -41.68,
+      "seconds": 12.0
+    },
+    "after": {
+      "peakDbFS": -22.5,
+      "rmsDbFS": -43.42,
+      "seconds": 24.0
+    }
+  },
+  {
+    "asset": "apps/mobile/assets/audio/scenic-dunes-sea.wav",
+    "sha256": "239bd8220af9fb78ea137655aee4eeb152e293f8f29c2eac19badccc591b475c",
+    "before": null,
+    "after": {
+      "peakDbFS": -26.29,
+      "rmsDbFS": -41.03,
+      "seconds": 12.0
+    }
+  }
+]

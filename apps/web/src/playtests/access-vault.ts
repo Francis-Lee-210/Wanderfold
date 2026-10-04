@@ -1,11 +1,11 @@
-import { playtestId } from '@journalocracy/contracts'
+import { playtestHash, playtestId } from '@journalocracy/contracts'
 import { readAccess } from './api'
 import type { Access, Session } from './api'
 
 const prefix = 'swaybound:playtest-tab:v1:'
 let identityGeneration = 0
 let retainedOwner: string | null = null
-interface Attempt { requestId: string; revision: number }
+interface Attempt { requestId: string; revision: number; contentHash?: string }
 interface Stored { owner: string; draftId: string; attempt: Attempt | null; share: { sessionId: string; expiresAt: string; hash: string; access: Access } | null }
 export const tabStorage = (): Storage | null => { try { return window.sessionStorage } catch { return null } }
 /** Intentionally never touches localStorage or map recovery records. */
@@ -36,7 +36,7 @@ export class AccessVault {
       if (raw && raw.length <= 2048) {
         const value = JSON.parse(raw) as Stored
         if (value.owner !== owner || value.draftId !== draftId) throw new Error('Wrong account')
-        if (value.attempt) { playtestId(value.attempt.requestId); if (!Number.isSafeInteger(value.attempt.revision) || value.attempt.revision < 1) throw new Error('Invalid attempt') }
+        if (value.attempt) { playtestId(value.attempt.requestId); if (!Number.isSafeInteger(value.attempt.revision) || value.attempt.revision < 1) throw new Error('Invalid attempt'); if (value.attempt.contentHash !== undefined) playtestHash(value.attempt.contentHash) }
         if (value.share) { playtestId(value.share.sessionId); readAccess(value.share.access); if (!Number.isFinite(Date.parse(value.share.expiresAt))) throw new Error('Invalid expiry') }
         this.value = { owner, draftId, attempt: value.attempt ?? null, share: value.share ?? null }
       }

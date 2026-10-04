@@ -113,22 +113,13 @@ sheet('03-small-light-dark', 1024, 416, sizes);
 outputs.set('art/brand/swaybound.svg', svg(100, 100, icon(selected, 100)));
 outputs.set('art/brand/swaybound-1024.png', png(1024, 1024, icon(selected, 1024)));
 
-const iosDirectory = 'apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset';
-const ios = JSON.parse(await readFile(resolve(root, iosDirectory, 'Contents.json'), 'utf8'));
-for (const entry of ios.images) {
-  const [width, height] = entry.size.split('x').map(Number);
-  const scale = Number(entry.scale.replace('x', ''));
-  if (width !== height || !Number.isInteger(width * scale) || !/^Icon-App-[\w.@-]+\.png$/.test(entry.filename)) throw new Error('Unexpected iOS icon declaration');
-  outputs.set(`${iosDirectory}/${entry.filename}`, png(width * scale, height * scale, icon(selected, width * scale)));
-}
-for (const [density, size] of Object.entries({ mdpi: 48, hdpi: 72, xhdpi: 96, xxhdpi: 144, xxxhdpi: 192 })) {
-  outputs.set(`apps/mobile/android/app/src/main/res/mipmap-${density}/ic_launcher.png`, png(size, size, icon(selected, size)));
-}
+// Mobile has its own painted Wanderfold exporter. This legacy generator owns
+// the Swaybound reference sheets and Web branding only.
 outputs.set('apps/web/public/swaybound.svg', svg(100, 100, icon(selected, 100)));
 outputs.set('apps/web/public/swaybound-32.png', png(32, 32, icon(selected, 32)));
 outputs.set('apps/web/public/swaybound-180.png', png(180, 180, icon(selected, 180)));
 
-// Web identity has its own master; mobile and legacy exports above stay intact.
+// Web identity has its own master; legacy references above stay intact.
 const webIcon = size => [rect(webPalette.paper, 0, 0, size, size), ...mark(webMark, 0, 0, size)];
 const webSvg = svg(100, 100, mark(webMark, 0, 0, 100), webMark.title);
 outputs.set('art/brand/wanderfold.svg', webSvg);
@@ -171,4 +162,4 @@ for (const [name, content] of outputs) {
     if (!(await readFile(path)).equals(expected)) throw new Error(`Brand asset drift: ${name}`);
   } else { await mkdir(dirname(path), { recursive: true }); await writeFile(path, expected); }
 }
-console.log(`${check ? 'Verified' : 'Generated'} ${outputs.size} brand files; mobile ${selectedId}, Web ${webMark.id}.`);
+console.log(`${check ? 'Verified' : 'Generated'} ${outputs.size} brand files; legacy ${selectedId}, Web ${webMark.id}.`);

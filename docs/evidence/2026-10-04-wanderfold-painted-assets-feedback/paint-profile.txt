@@ -1,0 +1,3 @@
+PAINT_PROFILE village us/frame=1041.375 decodedMiB=23.5625
+PAINT_PROFILE threshold us/frame=241.525 decodedMiB=27.96484375
+PAINT_PROFILE causeway us/frame=598.3583333333333 decodedMiB=31.3046875

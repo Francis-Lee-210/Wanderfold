@@ -1,4 +1,4 @@
-import { LEVEL_THEMES, CHANNELS, COMPONENTS, V2_LIMITS, canonicalJson, componentDefaults, createLevelV2, parseLevelV2, validateLevelV2, isMovingMarkedShore, isWindFieldControl } from '@journalocracy/contracts'
+import { LEVEL_THEMES, CHANNELS, COMPONENTS, V2_LIMITS, LevelValidationError, canonicalJson, componentDefaults, createLevelV2, parseLevelV2, validateLevelV2, isMovingMarkedShore, isWindFieldControl } from '@journalocracy/contracts'
 import type { LevelThemeId, ChannelSource, ComponentKind, DecorationKind, GridPoint, GridRect, LevelChannel, LevelDocumentV2, LevelEntity, ParameterValue, SignalLink, TerrainKind, ValidationIssue } from '@journalocracy/contracts'
 import { contains, gridLine, rectangleCells } from './grid'
 import { analyzeResize, resizedDocument, type ResizeAnalysis, type ResizeTarget } from './resize-analysis'
@@ -41,6 +41,7 @@ export interface ThemeChangePreview {
 export type MovePreview = { readonly valid: true; readonly entities: readonly LevelEntity[] } | { readonly valid: false; readonly reason: string; readonly entities?: readonly LevelEntity[] }
 export type EntityGeometryPatch = Partial<Pick<LevelEntity, 'x' | 'y' | 'width' | 'height' | 'activation' | 'track'>>
 export type EntityGeometryPreview = { readonly valid: true; readonly entity: LevelEntity } | { readonly valid: false; readonly reason: string; readonly entity?: LevelEntity }
+export type ConnectionPreview = { readonly valid: true; readonly replaced: SignalLink | null; readonly alreadyConnected: boolean } | { readonly valid: false; readonly reason: string; readonly replaced: SignalLink | null }
 interface AttachmentPolicy { readonly importing?: boolean; readonly offset?: GridPoint }
 function freeze<T>(value: T): T {
   if (value !== null && typeof value === 'object' && !Object.isFrozen(value)) {
@@ -422,6 +423,15 @@ export class EditorModel {
       if (source === 'tiltX' || source === 'tiltY') this.rebind(draft, entity, entity.parameters.axis === 'vertical' ? 'tiltY' : 'tiltX')
     }, [id])
   }
+  /** Upgrade this Working Draft reach only; preserve the legacy rightward route. */
+  upgradeSlideControls(id: string) {
+    return this.commit('Upgrade slide controls', draft => {
+      const entity = draft.entities.find(item => item.id === id)
+      if (!entity || entity.kind !== 'slideZone' || entity.definitionVersion !== 1) return
+      entity.definitionVersion = 2
+      entity.parameters.direction = 'right'
+    }, [id])
+  }
   parameters(id: string, parameters: Readonly<Record<string, ParameterValue>>) {
     return this.commit('Edit component properties', draft => {
       const entity = draft.entities.find(entity => entity.id === id)
@@ -452,10 +462,28 @@ export class EditorModel {
       draft.channels = draft.channels.filter(channel => !removedChannels.has(channel.id) || draft.entities.some(entity => entity.binding === channel.id))
     }, [])
   }
+  private prepareConnection(draft: Draft, link: Omit<SignalLink, 'id'>, id: string) {
+    draft.links = draft.links.filter(existing => existing.to !== link.to || existing.input !== link.input)
+    draft.links.push({ ...link, id })
+  }
+  previewConnection(link: Omit<SignalLink, 'id'>): ConnectionPreview {
+    const replaced = this.state.document.links.find(existing => existing.to === link.to && existing.input === link.input) ?? null
+    const alreadyConnected = !!replaced && replaced.from === link.from && replaced.output === link.output
+    const draft = structuredClone(this.state.document) as Draft
+    let suffix = 0, id = 'l-preview-0'
+    while (draft.links.some(existing => existing.id === id)) id = `l-preview-${++suffix}`
+    try {
+      this.prepareConnection(draft, link, alreadyConnected ? replaced!.id : id)
+      this.validateCandidate(draft)
+      return { valid: true, replaced, alreadyConnected }
+    } catch (error) {
+      return { valid: false, reason: error instanceof LevelValidationError ? error.issues.map(issue => issue.message).join(' ') : error instanceof Error ? error.message : 'This connection cannot be made.', replaced }
+    }
+  }
   connect(link: Omit<SignalLink, 'id'>) {
+    if (this.state.document.links.some(existing => existing.from === link.from && existing.output === link.output && existing.to === link.to && existing.input === link.input)) return false
     return this.commit('Connect signal', draft => {
-      draft.links = draft.links.filter(existing => existing.to !== link.to || existing.input !== link.input)
-      draft.links.push({ ...link, id: `l-${this.idFactory()}` })
+      this.prepareConnection(draft, link, `l-${this.idFactory()}`)
     })
   }
   disconnect(id: string) { return this.commit('Disconnect signal', draft => { draft.links = draft.links.filter(link => link.id !== id) }) }

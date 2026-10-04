@@ -1,4 +1,5 @@
 import { render } from '../test/router'
+import { createRef } from 'react'
 import { act, cleanup, fireEvent, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { LevelDocumentV2 } from '@journalocracy/contracts'
@@ -46,7 +47,13 @@ function openWorkshop() {
 }
 
 async function launch() {
-  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Play here' })) })
+  const standalone = screen.queryByRole('button', { name: 'Play here' })
+  if (standalone) await act(async () => fireEvent.click(standalone))
+  else {
+    const summary = screen.getByText('Play', { selector: 'summary' })
+    if (!summary.closest('details')?.open) fireEvent.click(summary)
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'On this computer' })))
+  }
 }
 
 function frame(at: number) {
@@ -82,6 +89,45 @@ afterEach(() => {
 })
 
 describe('desktop playtest workshop integration', () => {
+  it('seeds the Workshop selection and returns focus to its closed Play summary', async () => {
+    const { model } = openWorkshop()
+    let id = ''
+    act(() => { id = model.place('resonanceSwitch', { x: 8, y: 12 }); model.select([id]) })
+    const before = model.getSnapshot()
+    const summary = screen.getByText('Play', { selector: 'summary' })
+    await launch()
+    expect(screen.getByRole('combobox', { name: 'Focus mechanism' })).toHaveValue(id)
+    expect(summary.closest('details')?.open).toBe(false)
+    expect(screen.getByRole('button', { name: 'Send Gentle motion pulse' })).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: /Return to editor/ }))
+    expect(summary).toHaveFocus()
+    expect(model.getSnapshot()).toBe(before)
+  })
+
+  it('launches from a Play menu, captures selected focus and returns to the menu summary', async () => {
+    const draft = new BrowserDraft(null, null), model = draft.model
+    const id = model.place('resonanceSwitch', { x: 8, y: 12 })
+    const summary = createRef<HTMLElement>()
+    const onLaunch = vi.fn(() => { const menu = summary.current?.closest('details'); if (menu) menu.open = false })
+    render(<details open><summary ref={summary}>Play</summary><DesktopPlaytest launcherLabel="On this computer" onLaunch={onLaunch} returnFocusRef={summary} readDocument={() => model.getSnapshot().document} readFocusedEntityId={() => id} /></details>)
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'On this computer' })))
+    expect(onLaunch).toHaveBeenCalledOnce()
+    expect(summary.current?.closest('details')?.open).toBe(false)
+    expect(screen.getByRole('combobox', { name: 'Focus mechanism' })).toHaveValue(id)
+    expect(screen.getByRole('button', { name: 'Send Gentle motion pulse' })).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: /Return to editor/ }))
+    expect(summary.current).toHaveFocus()
+  })
+
+  it('keeps the Play menu open when the draft cannot launch', async () => {
+    const onLaunch = vi.fn()
+    render(<DesktopPlaytest readDocument={() => ({ ...starterSheet(), entities: [] })} launcherLabel="On this computer" onLaunch={onLaunch} />)
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'On this computer' })))
+    expect(onLaunch).not.toHaveBeenCalled()
+    expect(screen.getByRole('alert')).toBeInTheDocument()
+    expect(loadDesktopRuntime).not.toHaveBeenCalled()
+  })
+
   it('returns focus to the launcher after a pointer click that does not focus buttons', async () => {
     render(<><button>Previous control</button><DesktopPlaytest readDocument={starterSheet} sourceLabel="Saved Version" /></>)
     const previous = screen.getByRole('button', { name: 'Previous control' })
@@ -180,6 +226,7 @@ describe('desktop playtest workshop integration', () => {
     const player = runtime({ inputs: [{ source: 'tiltX', enabled: false, value: 0 }] })
     vi.mocked(loadDesktopRuntime).mockResolvedValue(() => player)
     await launch()
+    fireEvent.click(screen.getByRole('button', { name: /Left\/right tilt.*Elsewhere/ }))
     const canvas = screen.getByLabelText('Playable level. A or D to move, Space to jump.')
     frame(1000)
     fireEvent.keyDown(canvas, { key: 'd', code: 'KeyD' })
@@ -196,7 +243,7 @@ describe('desktop playtest workshop integration', () => {
   })
   it('rejects an incomplete sheet before loading a runtime and leaves the draft intact', async () => {
     const { model } = openWorkshop()
-    fireEvent.click(screen.getByText('File', { selector: 'summary' }))
+
     fireEvent.click(screen.getByRole('button', { name: 'New sheet' }))
     const before = model.getSnapshot()
     await launch()
@@ -301,6 +348,7 @@ describe('desktop playtest workshop integration', () => {
     const { model } = openWorkshop()
     act(() => model.place('railPlatform', { x: 6, y: 10 }))
     await launch()
+    fireEvent.click(screen.getByRole('button', { name: /Left\/right tilt.*Elsewhere/ }))
     const dialog = screen.getByRole('dialog')
     for (const control of [within(dialog).getByRole('button', { name: 'Restart' }), within(dialog).getByRole('slider')]) {
       act(() => control.focus())

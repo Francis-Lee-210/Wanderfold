@@ -1,0 +1,81 @@
+{
+  "implementationCommit": "81ae0be857c2ccc6a40763266ae48b28f53b27b5",
+  "status": "matched",
+  "checks": {
+    "desktop-controls": {
+      "status": "matched",
+      "sourceFiles": 8,
+      "sha256": {
+        "apps/web/scripts/desktop-controls-browser-check.mjs": "f6fbb8255505840c05889d25a88c18cc1748cac898be5ce95c32aff70f4ea3d5",
+        "apps/web/scripts/desktop-controls-fixture.mjs": "965ba525dbde748447d0786068c22855e04762968a2dc75cd6fed83919ee9ab1",
+        "apps/web/src/desktop-playtest/SensorControls.tsx": "7fead7b53b88e9c03cd7dfe0809fb8c343e3d0549ab87e38b79691025622a4dc",
+        "apps/web/src/desktop-playtest/sensor-feedback.ts": "5dd3d3d2c685d88d9cb116448f1a2df681740b128d5615883a2d7e2bb097332e",
+        "apps/web/src/desktop-playtest/PlaytestDialog.tsx": "c82d95b2694b8dad4aa46b98150accba4bb01c97a4f55e6c496b5e10162bb68c",
+        "apps/web/src/desktop-playtest/index.tsx": "0360a3c20fa994aca6a64dea0cb6501aab26fd7840df2e78c816749511275152",
+        "apps/web/src/desktop-playtest/sensor-controls.css": "6d3af6df28fa5ddf109e2869fb1845abbdd52fb0a42cda67c759346704a81f3b",
+        "apps/web/src/editor/Workshop.tsx": "f5cdb75c0f583d444d8f3793bab365c1cceab39478f3b8762bd0481042d22309"
+      }
+    },
+    "previews": {
+      "status": "matched",
+      "sourceFiles": 50,
+      "sha256": {
+        "apps/web/scripts/theme-authoring-browser-check.mjs": "08317910aea07bf94253f76dd92440e5f7882b280b1795795b920ba2ce6f85a4",
+        "apps/web/scripts/account-browser-fixture.mjs": "c43b26e41e330df3348688c42703d9f9c8a7701eb50a1063b9c5df253ce6e7fa",
+        "apps/web/scripts/theme-preview-browser-checks.mjs": "0e99abda919bc1f994831e86dd88f6804763359f06f57bdd14ed5b7572ccbf31",
+        "apps/web/scripts/preview-browser-fixture.mjs": "ec05ac0ca681ceb38f8294354ef404c0ce4262ada7c4570829cfa9a1920e105a",
+        "apps/web/src/editor/Workshop.tsx": "f5cdb75c0f583d444d8f3793bab365c1cceab39478f3b8762bd0481042d22309",
+        "apps/web/src/editor/authoring-policy.ts": "8cc634357cca0355ba3afbbb104741dc1d6a5edfa86a0648931fea57a32c4b7a",
+        "apps/web/src/editor/core/editor-model.ts": "b24ca29610fa77ddf5e56a9e65a7237c2e2f95bc92ee44a7f46bfd60bf9dec7a",
+        "apps/web/src/editor/view/browser-draft.ts": "82b979774ace561c60c03c21b130fd4da70d874e164d5ed5a8b8c09b30fda957",
+        "apps/web/src/editor/view/ThemeChangeDialog.tsx": "516d68b96e16959f8e293b2432b5184a50c4887c5a4faf6955de27b374539305",
+        "apps/web/src/editor/view/ThemeFields.tsx": "41d0fa4fd46e4ab44d1a829fdedb3e4ffd3d06e120771613db7d0d0e178c7a47",
+        "apps/web/src/editor/view/MapThumbnail.tsx": "d3a34f6001f17b77cdb6a57434d1b97091d3c9de525bed528a3a38da03e57078",
+        "apps/web/src/editor/view/static-map-preview.ts": "b7877ff6fc575f379e0ce4b3a9351357610ac6b5e030194091d8eef6f05d67c4",
+        "apps/web/src/editor/view/static-alpine-preview.ts": "b4d75589debf7d92c34ad8d0a080291bb24b95eb56a5c2d3c8d077e7a0196111",
+        "apps/web/src/editor/view/map-preview.css": "71819959fa8768fb4dc9584851b2441e7561cb56498cf66f1241ced80dc6f284",
+        "apps/web/src/editor/palette-usability.css": "2c07267b52bc5b46e24f1e0981c438b9d7ece09b1c2ef627789fda73fb8c5fa2",
+        "apps/web/src/projects/ProjectLibrary.tsx": "ecff8a3a391a46f05abadd134ee0a489007f7397c695f797b2d6574987bd2811",
+        "apps/web/src/projects/StageCard.tsx": "b31d1b394de966cac62b1fab44d6f929bab3db0987c5ba8a768743eb5d5d614e",
+        "apps/web/src/projects/saved-preview-cache.ts": "775fc09c82102b07d2477952b312c5a015efcb9d614f880d8c3635ad497e052a",
+        "apps/web/src/projects/library-previews.css": "e0ab4eabce4732c53270de3a830ce68a6d90ecd132cb4762adece0463cd6e96d",
+        "apps/web/src/editor/view/MapCanvas.tsx": "45da7a0310e1f9b95a8ad05c0188d88553f62b1ff9b29ab69f3a46c534a7cc65",
+        "apps/web/src/editor/view/paper-renderer.ts": "d81abd9ba07c758c36dc9b16dd330a2393094689f33b73b55eb20a84cf6e743f",
+        "apps/web/src/editor/view/material-icons.tsx": "d569a713d3a53d7337222dd558d7912ffa71f8439053020e3ace667bf35c9d74",
+        "apps/web/src/art/themed-mechanisms.ts": "7dadac8a578c3034442efb4e1dbfba5b38c1b4f374dad7e7a10524885e2c22f9",
+        "apps/web/src/art/themed-mechanism-assets.ts": "3581e7bd94d685d71c8c27ca9d197317af7840b9a8b66caf1a889cd01238c7c3",
+        "apps/web/src/art/gouache-pack.ts": "1806feb3cfa67a4e8e4b4b6d01a1c33d6ecd16186810d138d5e0c42c196af598",
+        "apps/web/src/art/alpine-pack.ts": "78892c1cc032d399c04cc746bc9c5a61cd653003b6892dd35eaf22b9d5f2476d",
+        "apps/web/src/art/round-door-pack.ts": "7f6b6ec99d83ee903bdd216d8e2b5eab311439ef61bbf989b339d922ffd6fd8c",
+        "apps/web/src/desktop-playtest/gouache-renderer.ts": "a8fbb44bea5d580106c5b09525636463d84a29272d1098e5b4011afb30c5372b",
+        "apps/web/src/desktop-playtest/alpine-renderer.ts": "df0ab9cb726310f506364817a4ea2f63c6ad91fb19bc69c49784cc7520eb5e85",
+        "apps/web/src/desktop-playtest/round-door-renderer.ts": "d19bf098b94b61234ba19754448836a83704a4407b0388967bdf94202aaf71e5",
+        "apps/web/src/desktop-playtest/desktop-playtest.css": "6468ace4066181fb8ba41d940d6200f3f3c82984b05df7f6e839d9c1aa1a6b1a",
+        "apps/web/public/desktop-playtest/runtime.js": "019e217dc9b2f5eb8e4863b163ba9cab213d216f4e6fe32379770f2341befdb1",
+        "apps/web/public/art/glowworm/shared-mechanisms-v1.png": "1af3338e579c18bc7f5e47571da34ca3453096ddd755092511d7ef2b269deb6c",
+        "apps/web/public/art/glowworm/manifest.json": "8401ae73887c9c3f74578d7ba260d6cee43569e1f10afe553558176022048b90",
+        "apps/web/public/art/alpine/shared-mechanisms-v1.png": "14da5d47ba38c4023c2a0b30363535c3a97ffc3b2f38f6f6333960c7e665dd3c",
+        "apps/web/public/art/alpine/manifest.json": "aa15afacfffb87038253d393a4e09ec12378ad60664e7037f2e278ce00edfee0",
+        "apps/web/public/art/round-door/shared-mechanisms-v1.png": "7e43770fd59939083c690a7bfffd27101efe65ab4e768482b98fcf821ceaaf2b",
+        "apps/web/public/art/round-door/manifest.json": "c011a1c3c3a83dec15ad83bb3688a1818bc15f96fe45bae717da8e6424048537",
+        "packages/contracts/fixtures/v2/theme-shared-mechanisms.json": "e47eb0c66702866fbe7724d68e6065dcb1cc6802083f0361d34f6eac5c01ce52",
+        "apps/web/src/art/alpine-modules.ts": "4eee627f0110bf222d5ecec3097d575f765ad51d2de9126be19fa7ad05ea1580",
+        "apps/web/src/art/cave-scene.ts": "44c2a4209b0bd507f673cbd5a228b1f0bdf7d2fa2e3e9fa579f3b7f6de2e310b",
+        "packages/contracts/src/level-v2.ts": "5d7cdcc4e450fa9902cc659c3f3da15e250b9103a235bfbd020b1434314921b9",
+        "packages/contracts/src/catalogue.ts": "c08776a1935f44ae43fdd6044df24d15bd48e75d71cdd0b39addde0cf4ce5619",
+        "packages/contracts/src/themes.ts": "b400f9da912408d0752b4cc57f19ae0e041352a879d27416b483c5d5476a7eea",
+        "packages/contracts/src/alpine-background.ts": "6c53c7f4f7c79677491c4ef1eb71358babbedd95969770a79050bf9026cf046d",
+        "packages/contracts/dist/level-v2.js": "ecc266b5a8123b15c1f42dc0f6606ddbbc227ea3ddca4e73dd2582a230385710",
+        "packages/contracts/dist/catalogue.js": "47d130eab6c7fa87b9916d60cee4e1b08ad520d417c24e166699f316501b63c5",
+        "packages/contracts/dist/themes.js": "5d2cfa3f2ccc10bb924ddc3ba7a084e1b163cbd2f8bc5cbc479f36feb9355c6a",
+        "packages/contracts/dist/alpine-background.js": "d372fa37f0b891b75ddf105368bba667f18d14bdcf1b6a77546352dcdbf8abed",
+        "docs/evidence/2026-09-08-editor/authored-map.v2.json": "4b02885afbf1dfa670d614f85d8b3729f976045c95bd6525a5a49003fc59ff06"
+      }
+    },
+    "runtime": {
+      "path": "apps/web/public/desktop-playtest/runtime.js",
+      "sha256": "019e217dc9b2f5eb8e4863b163ba9cab213d216f4e6fe32379770f2341befdb1"
+    }
+  },
+  "boundary": "Read-only comparisons of final committed source and compiled runtime against executed browser reports. No tests or runtime inputs were substituted."
+}

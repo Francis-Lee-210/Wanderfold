@@ -61,6 +61,21 @@ class _CompassSweep {
 }
 
 void main() {
+  test(
+    'both compass versions hide headings that fail the authored quality gate',
+    () {
+      for (final version in [1, 2]) {
+        final compass = _CompassSweep(definitionVersion: version)..hold(250, 1);
+        expect(compass.view.inputValue, 250);
+        final angle = compass.view.bridgeAngle;
+        compass.hold(700, 1, quality: 499);
+        expect(compass.view.inputValue, isNull);
+        expect(compass.view.bridgeAngle, angle);
+        compass.hold(700, 1, quality: 500);
+        expect(compass.view.inputValue, 700);
+      }
+    },
+  );
   test('compass follows a full turn through south and north without reversing', () {
     final compass = _CompassSweep()..hold(125, 120);
     final initial = compass.view.bridgeAngle;

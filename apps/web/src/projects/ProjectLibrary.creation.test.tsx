@@ -1,3 +1,4 @@
+import { selectPaperOption } from '../test/paper-select'
 import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ALPINE_BACKGROUND, canonicalHash } from '@journalocracy/contracts'
@@ -5,6 +6,9 @@ import type { LevelDocumentV2 } from '@journalocracy/contracts'
 import { render } from '../test/router'
 import { ProjectLibrary } from './ProjectLibrary'
 import type { Account } from './api'
+
+// Collection behavior tests do not exercise Canvas artwork; visual checks do.
+vi.mock('../editor/view/MapThumbnail', () => ({ MapThumbnail: () => null }))
 
 const account: Account = { id: 'author', name: 'Author', email: null, emailVerified: false, role: 'author' }
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); localStorage.clear() })
@@ -35,8 +39,8 @@ describe('stage creation profile', () => {
     await waitFor(() => expect(create).toBeEnabled())
     expect(requests).toHaveLength(0)
     fireEvent.change(screen.getByLabelText('Name a new stage'), { target: { value: '  Chosen stage  ' } })
-    fireEvent.change(screen.getByLabelText('Theme'), { target: { value: pack } })
-    if (scene) fireEvent.change(screen.getByLabelText('Scene'), { target: { value: scene } })
+    selectPaperOption(screen.getByLabelText('Theme'), pack)
+    if (scene) selectPaperOption(screen.getByLabelText('Scene'), scene)
     expect(screen.queryByRole('option', { name: /Retired/ })).not.toBeInTheDocument()
     expect(requests).toHaveLength(0)
     fireEvent.click(create)
@@ -51,8 +55,8 @@ describe('stage creation profile', () => {
     const create = await screen.findByRole('button', { name: /Create stage/ })
     await waitFor(() => expect(create).toBeEnabled())
     fireEvent.change(screen.getByLabelText('Name a new stage'), { target: { value: 'Frozen Alpine' } })
-    fireEvent.change(screen.getByLabelText('Theme'), { target: { value: 'alpine-gouache-v1' } })
-    fireEvent.change(screen.getByLabelText('Scene'), { target: { value: 'alpine-storm' } })
+    selectPaperOption(screen.getByLabelText('Theme'), 'alpine-gouache-v1')
+    selectPaperOption(screen.getByLabelText('Scene'), 'alpine-storm')
     fireEvent.click(create)
     const retry = await screen.findByRole('button', { name: /Retry creating stage/ })
     await waitFor(() => expect(retry).toBeEnabled())

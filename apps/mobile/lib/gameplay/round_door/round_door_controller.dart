@@ -1,5 +1,9 @@
 import 'dart:async';
 
+import '../game_haptics.dart';
+import '../audio/chapter_soundscapes.dart';
+import '../audio/background_music.dart';
+
 import '../easter_eggs/cameo.dart';
 
 import 'package:flutter/foundation.dart';
@@ -65,7 +69,7 @@ class RoundDoorController extends ChangeNotifier {
     } finally {
       if (epoch == _chimeEpoch) {
         _chimePending = false;
-        _chimeGuard = 48; // 140 ms chime plus acoustic/queued-buffer tail.
+        _chimeGuard = 288; // Two-second melody plus 400 ms acoustic tail.
       }
     }
   }
@@ -74,21 +78,10 @@ class RoundDoorController extends ChangeNotifier {
     final rescue = run.rescue;
     if (!identical(rescue, _echoAttempt)) {
       _echoAttempt = rescue;
-      _announcedEchoes.clear();
+      _announcedEchoes
+        ..clear()
+        ..addAll(rescue?.usedEchoes ?? const <int>{});
       _mutedSequence = -1;
-    }
-    if (rescue != null &&
-        !run.cinematic &&
-        !rescue.closed &&
-        rescue.pursuit.active) {
-      for (var i = 0; i < rescue.course.echoes.length; i++) {
-        if (!rescue.usedEchoes.contains(i) &&
-            !_announcedEchoes.contains(i) &&
-            (run.player.x - rescue.course.echoes[i]).abs() < 180) {
-          _announcedEchoes.add(i);
-          if (_chimeEnabled) unawaited(_announceEcho());
-        }
-      }
     }
     final pulse = frame.samples[ChannelSource.audioPulse];
     final suppress = _chimePending || _chimeGuard > 0;
@@ -113,6 +106,7 @@ class RoundDoorController extends ChangeNotifier {
 
   final Future<bool> Function(LevelCheckpoint?) saveCheckpoint;
   final void Function(RunCompletion) onCompleted;
+  late final haptics = GameHaptics(onPulse: () => capture.guardSound());
   PlayerPreferences preferences = const PlayerPreferences();
   GouacheAssets? assets;
   bool busy = false, closed = false, saving = false, _notified = false;
@@ -159,19 +153,47 @@ class RoundDoorController extends ChangeNotifier {
   }
 
   Set<String> get _assetIds => {
-    'hero-cloak-v1',
-    'hero-motion-v2',
-    'volcanic-props-v2',
-    'village-props-v2',
-    'basalt-crumble-v2',
     'terrain-props-v1',
-    'portal-feast-v1',
-    'orchard-fittings-v1',
-    'painted-fluids-v1',
+    'orchard-fittings-v1', // Checkpoint lamps are shared by every region.
+    if (run.section.zone == 'village') ...{
+      'village-props-v2',
+      'painted-fluids-v1',
+    },
+    if (['threshold', 'feast'].contains(run.section.zone)) ...{
+      'hero-cloak-v1',
+      'hero-motion-v2',
+      'portal-feast-v1',
+      'hero-gifts-v1',
+      'grey-wizard-v5',
+      'hero-story-v2',
+    },
+    if (run.section.zone == 'threshold') 'threshold-mound-v1',
+    if (run.section.zone == 'ash') 'portal-feast-v1',
+    if (['village', 'threshold', 'feast'].contains(run.section.zone)) ...{
+      'hero-bare-v1',
+      run.section.zone == 'feast'
+          ? 'meadow-village-night-v2'
+          : 'meadow-village-day-v2',
+    } else ...{
+      'hero-cloak-v1',
+      'hero-motion-v2',
+      'mordor-distance-v1',
+      'volcanic-props-v2',
+      'flame-frames-v1',
+    },
+    if (run.section.zone == 'causeway') ...{
+      'basalt-crumble-v2',
+      'painted-fluids-v1',
+    },
     if (['ash', 'companions'].contains(run.section.zone)) 'pressure-plate-v1',
     if (run.section.zone == 'return') ...{
       'obsidian-portal-v1',
       'volcanic-spikes-v1',
+    },
+    if (run.section.zone == 'companions') ...{
+      'village-friends-v4',
+      'rescue-gate-v1',
+      'cinder-beast-v3',
     },
     if (run.section.zone == 'feast') ...{
       'feast-cottage-v1',
@@ -179,23 +201,6 @@ class RoundDoorController extends ChangeNotifier {
       'hero-brush-raise-v2',
       'hero-brush-motion-v1',
     },
-    'flame-frames-v1',
-    if (run.section.zone == 'threshold') 'threshold-mound-v1',
-    if (['village', 'threshold', 'feast'].contains(run.section.zone)) ...{
-      'hero-bare-v1',
-      'hero-gifts-v1',
-      'grey-wizard-v5',
-      'hero-story-v2',
-      run.section.zone == 'feast'
-          ? 'meadow-village-night-v2'
-          : 'meadow-village-day-v2',
-    } else
-      'mordor-distance-v1',
-    if (run.section.zone == 'companions') ...{
-      'village-friends-v4',
-      'rescue-gate-v1',
-    },
-    if (run.section.zone == 'companions') 'cinder-beast-v3',
   };
   Future<void> initialize() async {
     if (_loading case final pending?) await pending;
@@ -204,7 +209,9 @@ class RoundDoorController extends ChangeNotifier {
     final operation = () async {
       try {
         final next = await GouacheAssets.load(
+          chapterCues: !{'threshold', 'feast'}.contains(zone),
           root: 'assets/art/round-door',
+          maxDecodeWidth: 1024,
           extraRoot: zone == 'feast' ? cameoArtRoot : null,
           extraAssetIds: cameoBanquetAssets,
           extraMaxDecodeWidth: 1024,
@@ -258,6 +265,11 @@ class RoundDoorController extends ChangeNotifier {
       }
       capture.audible = preferences.music;
       capture.volume = .23 * preferences.volume / 100;
+      capture.backgroundVolume = backgroundMusicVolume(
+        chapterSoundscapes['5-4/${run.section.zone}']!,
+        preferences.volume,
+      );
+      capture.feedbackEnabled = preferences.soundEffects;
       capture.motionSensitivity = preferences.motionSensitivity;
       await audio.configure(preferences);
       if (closed || generation != _generation) return;
@@ -277,12 +289,8 @@ class RoundDoorController extends ChangeNotifier {
         tilt: ['causeway', 'companions'].contains(run.section.zone),
         rotation: run.section.zone == 'causeway',
         verticalTilt: run.section.zone == 'village',
-        ambienceAssetOverride:
-            ['village', 'threshold'].contains(run.section.zone)
-            ? 'audio/round-door-meadow.wav'
-            : run.section.zone == 'feast'
-            ? 'audio/round-door-feast.wav'
-            : 'audio/round-door-ash.wav',
+        ambienceAssetOverride: chapterSoundscapes['5-4/${run.section.zone}'],
+        checkpointSound: chapterCheckpointSounds['5-4/${run.section.zone}'],
       );
       if (closed || generation != _generation) return;
       _configuration = configuration;
@@ -300,6 +308,7 @@ class RoundDoorController extends ChangeNotifier {
   }
 
   Future<void> pause({bool save = true}) async {
+    haptics.cancel();
     ++_generation;
     busy = false;
     run.setPaused(true);
@@ -338,13 +347,25 @@ class RoundDoorController extends ChangeNotifier {
       _echoSignals(authorInput ?? capture.frame(run.ticks + 1)),
       movementMode: movementMode,
     );
+    // Only a newly accepted player pulse earns the melodic answer. Merely
+    // entering a stone's range, restoring a save or resuming stays silent.
+    for (final echo in run.rescue?.usedEchoes ?? const <int>{}) {
+      if (_announcedEchoes.add(echo) && _chimeEnabled) {
+        unawaited(_announceEcho());
+      }
+    }
+    haptics.enabled = preferences.haptics;
+    haptics.events(events);
+    if (events.contains(LevelEvent.checkpoint)) {
+      unawaited(capture.checkpointMusic());
+    }
     for (final event in events) {
       final cue = switch (event) {
-        LevelEvent.jumped => SoundCue.jump,
+        LevelEvent.jumped => null,
         LevelEvent.landed => SoundCue.landing,
-        LevelEvent.checkpoint => SoundCue.checkpoint,
+        LevelEvent.checkpoint => null,
         LevelEvent.died => SoundCue.death,
-        LevelEvent.mechanismActivated => SoundCue.mechanismSuccess,
+        LevelEvent.mechanismActivated => null,
         _ => null,
       };
       if (cue != null) unawaited(audio.play(cue));
@@ -447,6 +468,7 @@ class RoundDoorController extends ChangeNotifier {
     if (closed) return;
     await pause(save: save);
     closed = true;
+    haptics.cancel();
     capture.removeListener(_notify);
     await capture.close();
     await audio.dispose();

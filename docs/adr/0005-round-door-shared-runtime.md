@@ -40,3 +40,58 @@ Presentation/input amendment (R37–R41): extract Alpine's existing fine wind-pa
 
 
 Readability amendment (R42–R45): the orchard grows from 108 to 124 cells by adding an eight-cell clear checkpoint approach before each delivery lane. Keep delivery lengths, periods, refuge sizes and shared terrain/one-way mechanics. Delete only the single small ledge above the rescue fire mouth; preserve the upper four-cell crossing. M04 and both M07 counterweights now use the same two-state pressure-plate atlas and painter. Increase the four authored 5-3 rockfall speeds from 260 to 300 while retaining 1400 ms warnings and AlpineMechanics' safe-cycle bound. No shared-engine behavior, 5-1/5-2 map, or publication capability change. Regenerated map/stage/campaign hashes use the existing mismatch/restart behavior for older 5-3 checkpoints.
+# Owner audio amendment — 4 October 2026
+
+Issue #117's second physical-device feedback supersedes the earlier approach-bell
+presentation rule. Echo stones now answer only after a successfully consumed
+player pulse, with a two-second original melodic phrase. Mere proximity stays
+silent. The player is preloaded before capture, uses the existing `playAndRecord`
+route, and never restarts the microphone. A 2.4-second output/tail guard rejects
+self-generated pulse sequences while preserving motion. Pause/death cancels the
+phrase. Continuous rescue background music remains suppressed; mechanism locks
+and jumps are silent. Lantern Feast uses the existing 5-3 orchard soundtrack.
+
+
+Ordinary-map amendment, 2026-10-04: the approved [shared-mechanism extension](0004-alpine-ascent-and-reusable-themes.md#2026-10-04-ordinary-shared-mechanism-amendment)
+explicitly expands Round Door authoring/execution to gate, railPlatform,
+windField, stabilityBridge, resonanceSwitch and rhythmLock across pastoral and
+volcanic scenes. The existing gate crops are reused. New ordinary-map rendering
+and station previews use thematic wood/basalt roles and live mechanism state;
+the official `RoundDoorRun` path and story identity retain their own painter.
+This supersedes earlier unchanged-publication-allowlist statements solely for
+these ordinary component combinations, under the existing snapshot protocols.
+
+## Ordinary universal traversal amendment — 4 October 2026
+
+The approved [universal traversal amendment](0004-alpine-ascent-and-reusable-themes.md#2026-10-04-universal-traversal-amendment)
+adds flame vents, versioned directional slide reaches, compass bridges,
+dangerous fall reaches, tilt elevators and all four spike orientations to both
+ordinary Round Door scenes, for a 22-kind authoring/execution union. Existing
+shared mechanisms and their versions remain supported. These authored entities
+run through `LevelSimulation`; the theme supplies appearance only. No ordinary
+map invokes `RoundDoorRun`, acquires the cloak, starts a story encounter or
+inherits official lava/animal controllers.
+
+New slides default to V2 Both; legacy V1 slides keep their exact speed-only
+parameters and original rightward rules. Only the selected, undoable upgrade
+adds V2 Right. Fixed snapshots, import/open/recovery/restore/theme operations
+and official stage recipes preserve their existing component versions and
+hashes. Runtime crouch/drive/ownership is transient and is not checkpoint or
+publication data. Fall checks use the actual collision body, so crouching does
+not enlarge a dangerous reach.
+
+The existing playtest/publication/report protocols and pack identity remain
+unchanged. Release matching Web/Mobile code and atlases before enabling these
+ordinary combinations in the production API. Automated local verification does
+not establish physical phone sensing, public deployment or owner acceptance.
+
+## Ordinary universal ferry amendment — 4 October 2026
+
+Issue #140 extends both ordinary scenes to `ferryPlatform` V1/V2, producing a
+23-kind authoring union and explicit matching API/Dart runtime profiles.
+Pastoral oak/limestone and volcanic dark timber/basalt ferry parts use the
+ordinary shared painter, endpoint docks and authoritative transport state.
+The full-bounds slide-flow/fall-dust presentation follows the
+[shared amendment](0004-alpine-ascent-and-reusable-themes.md#2026-10-04-universal-transport-and-reach-presentation-amendment).
+Official story controllers, encounter identity and transport rules retain
+their existing scope.

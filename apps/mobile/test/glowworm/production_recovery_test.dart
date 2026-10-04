@@ -1,3 +1,5 @@
+import '../support/game_audio.dart' show CaptureCueProbe;
+
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -52,7 +54,11 @@ void main() {
       final controller = GlowwormController(
         stage: stage,
         checkpoint: await fixture.rest(stage, 10),
-        capture: CavernCapture(author: true, device: FakeDevice()),
+        capture: CavernCapture(
+          feedbackFactory: CaptureCueProbe.new,
+          author: true,
+          device: FakeDevice(),
+        ),
         saveCheckpoint: (_) async => !fail,
         onCompleted: (_) {},
       );

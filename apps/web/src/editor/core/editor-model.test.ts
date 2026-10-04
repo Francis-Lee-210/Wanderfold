@@ -287,6 +287,45 @@ describe('component and signal commands', () => {
     expect(editor.getSnapshot().document.links[0].from).toBe(second)
     editor.undo(); expect(editor.getSnapshot().document.links[0].from).toBe(first)
   })
+  it('previews replacement without allocating IDs, notifying or changing history and commits once', () => {
+    let ids = 0
+    const editor = new EditorModel(createLevelV2(), () => `preview-test-${++ids}`)
+    const first = editor.place('prismWheel', { x: 3, y: 4 }), second = editor.place('compassBeacon', { x: 8, y: 4 }), gate = editor.place('gate', { x: 18, y: 4 })
+    editor.connect({ from: first, output: 'active', to: gate, input: 'open' })
+    const before = editor.getSnapshot(), allocated = ids
+    let notices = 0
+    editor.subscribe(() => { notices++ })
+    const proposed = { from: second, output: 'active', to: gate, input: 'open' }
+    expect(editor.previewConnection(proposed)).toEqual({ valid: true, replaced: before.document.links[0], alreadyConnected: false })
+    expect(editor.previewConnection(proposed).valid).toBe(true)
+    expect(editor.getSnapshot()).toBe(before); expect(ids).toBe(allocated); expect(notices).toBe(0)
+    editor.connect(proposed)
+    expect(editor.getSnapshot().revision).toBe(before.revision + 1); expect(notices).toBe(1)
+    editor.undo(); expect(editor.getSnapshot().document).toEqual(before.document)
+    editor.redo(); expect(editor.getSnapshot().document.links[0].from).toBe(second)
+    const connected = editor.getSnapshot(), currentIds = ids
+    expect(editor.previewConnection(proposed)).toMatchObject({ valid: true, alreadyConnected: true })
+    expect(editor.connect(proposed)).toBe(false); expect(editor.getSnapshot()).toBe(connected); expect(ids).toBe(currentIds)
+  })
+  it('rejects preview cycles and incompatible ports while retaining the current input and redo', () => {
+    const editor = model(), first = editor.place('prismWheel', { x: 3, y: 4 }), second = editor.place('compassBeacon', { x: 8, y: 4 }), pulse = editor.place('resonanceSwitch', { x: 12, y: 4 })
+    editor.connect({ from: first, output: 'active', to: second, input: 'enabled' })
+    editor.setTitle('Later name'); editor.undo()
+    const before = editor.getSnapshot()
+    expect(editor.previewConnection({ from: second, output: 'active', to: first, input: 'enabled' })).toMatchObject({ valid: false, reason: expect.stringContaining('acyclic') })
+    expect(editor.previewConnection({ from: pulse, output: 'pulse', to: second, input: 'enabled' })).toMatchObject({ valid: false, replaced: before.document.links[0], reason: expect.stringContaining('same signal type') })
+    expect(editor.previewConnection({ from: first, output: 'missing', to: second, input: 'enabled' })).toMatchObject({ valid: false, reason: expect.stringContaining('Unknown source or target port') })
+    expect(editor.getSnapshot()).toBe(before); expect(editor.redo()).toBe(true)
+  })
+  it('enforces source fan-out in previews while allowing an unchanged eighth connection', () => {
+    const editor = model(), source = editor.place('prismWheel', { x: 3, y: 4 })
+    const gates = Array.from({ length: 9 }, (_, index) => editor.place('gate', { x: 2 + index * 3, y: 8 }))
+    for (const to of gates.slice(0, 8)) editor.connect({ from: source, output: 'active', to, input: 'open' })
+    const before = editor.getSnapshot()
+    expect(editor.previewConnection({ from: source, output: 'active', to: gates[8], input: 'open' })).toMatchObject({ valid: false, reason: expect.stringContaining('at most eight links') })
+    expect(editor.previewConnection({ from: source, output: 'active', to: gates[7], input: 'open' })).toMatchObject({ valid: true, alreadyConnected: true })
+    expect(editor.getSnapshot()).toBe(before)
+  })
   it('moves unique starts instead of duplicating them and rejects unsafe parameter values', () => {
     const editor = model()
     editor.place('playerSpawn', { x: 3, y: 12 })
@@ -489,7 +528,9 @@ describe('round-door reusable themes and explicit flame authoring', () => {
       editor.undo(); expect(editor.getSnapshot().document).toEqual(before)
     }
     const pack = JSON.parse(readFileSync('public/art/round-door/manifest.json', 'utf8'))
-    expect(Object.keys(pack.files).sort()).toEqual(['basalt-crumble-v2', 'flame-frames-v1', 'hero-bare-v1', 'hero-cloak-v1', 'hero-motion-v2', 'meadow-village-day-v2', 'mordor-distance-v1', 'orchard-fittings-v1', 'rescue-gate-v1', 'terrain-props-v1', 'village-props-v2', 'volcanic-props-v2', 'volcanic-spikes-v1'])
+    expect(Object.keys(pack.files).sort()).toEqual(['basalt-crumble-v2', 'flame-frames-v1', 'hero-bare-v1', 'hero-cloak-v1', 'hero-motion-v2', 'meadow-village-day-v2', 'mordor-distance-v1', 'orchard-fittings-v1', 'ordinary-ferries-v1', 'rescue-gate-v1', 'shared-mechanisms-v1', 'terrain-props-v1', 'universal-components-v1', 'universal-flames-v1', 'village-props-v2', 'volcanic-props-v2', 'volcanic-spikes-v1'])
+    expect(pack.files['shared-mechanisms-v1'].deferred).toBe(true)
+    expect(pack.files['ordinary-ferries-v1'].deferred).toBe(true)
     for (const sprite of ['village-day', 'hero-bare-idle', 'volcanic-spikes', 'gate-frame', 'gate-leaf', 'float-deck', 'checkpoint-lamp', 'trail-exit']) expect(pack.sprites[sprite]).toBeDefined()
     for (const sprite of ['front-bare', 'wizard-idle', 'beast-run-0']) expect(pack.sprites[sprite]).toBeUndefined()
   })
@@ -577,5 +618,33 @@ describe('Folded wind version 2 authoring', () => {
     expect(markedShoreBounds(wind)).toEqual({ x: 22, y: 5, width: 6, height: 5 })
     expect(validateLevelV2(editor.getSnapshot().document)).toEqual([])
     editor.undo(); expect(editor.getSnapshot().document.entities.find(item => item.id === copy)).toMatchObject({ x: 20, y: 4, activation: null })
+  })
+})
+
+
+describe('directional slide authoring', () => {
+  it('creates V2 Both slides and upgrades only the selected legacy reach with undo', () => {
+    const editor = model(), first = editor.place('slideZone', { x: 0, y: 4 }), second = editor.place('slideZone', { x: 16, y: 4 })
+    expect(editor.getSnapshot().document.entities.find(item => item.id === first)).toMatchObject({ definitionVersion: 2, parameters: { speed: 360, direction: 'both' } })
+    const latest = editor.getSnapshot().document
+    const legacy = { ...latest, entities: latest.entities.map(item => item.kind === 'slideZone' ? { ...item, definitionVersion: 1 as const, parameters: { speed: 400 } } : item) }
+    editor.replace(legacy)
+    editor.setTheme('glowworm-cave')
+    expect(editor.getSnapshot().document.entities.filter(item => item.kind === 'slideZone').every(item => item.definitionVersion === 1)).toBe(true)
+    const before = editor.getSnapshot().document, original = before.entities.find(item => item.id === first)!
+    editor.upgradeSlideControls(first)
+    const after = editor.getSnapshot().document
+    expect(after.entities.find(item => item.id === first)).toEqual({ ...original, definitionVersion: 2, parameters: { speed: 400, direction: 'right' } })
+    expect(after.entities.find(item => item.id === second)).toEqual(before.entities.find(item => item.id === second))
+    expect(after.channels).toEqual(before.channels)
+    expect(after.links).toEqual(before.links)
+    expect(legacy.entities.find(item => item.id === first)?.parameters).toEqual({ speed: 400 })
+    expect(editor.getSnapshot().undoLabel).toBe('Upgrade slide controls')
+    editor.undo(); expect(editor.getSnapshot().document).toEqual(before)
+    editor.redo(); expect(editor.getSnapshot().document).toEqual(after)
+    editor.parameters(first, { direction: 'left' }); expect(validateLevelV2(editor.getSnapshot().document)).toEqual([])
+    expect(() => editor.parameters(second, { direction: 'both' })).toThrow()
+    const restored = new EditorModel(before)
+    expect(restored.getSnapshot().document).toEqual(before)
   })
 })

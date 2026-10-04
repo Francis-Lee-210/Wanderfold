@@ -1,3 +1,4 @@
+import { selectPaperOption } from './paper-select-helper.mjs'
 import assert from 'node:assert/strict'
 import { blankMap, component } from './map-browser-fixtures.mjs'
 import { canvas, clickCell, exportMap, importMap, inspector, isMain, runSuite, twoFrames, undo, viewState, writeJson } from './map-browser-utils.mjs'
@@ -214,7 +215,7 @@ async function paletteChecks(ctx) {
   const legacyPixel = legacyPixelMap(contracts)
   await importMap(page, legacyPixel, 'pixel-ruins-legacy.v2.json')
   assert.deepEqual(await exportMap(page), legacyPixel, 'Importing an old Pixel Ruins file preserves its exact document')
-  assert.equal(await palette.getByLabel('Theme', { exact: true }).inputValue(), 'pixel-ruins-v1', 'Imported retired maps keep their original theme identity')
+  assert.equal(await palette.getByLabel('Theme', { exact: true }).getAttribute('value'), 'pixel-ruins-v1', 'Imported retired maps keep their original theme identity')
   assert.match(await palette.locator('.palette-compatibility').innerText(), /1 existing components are outside this palette/)
   const legacyInspectorIcons = await inspectorIconEntrances(page, 3)
   assert.ok(legacyInspectorIcons.materials.some(item => item.id === 'component:compassBeacon'), 'Imported Pixel component stays selectable and inspectable')
@@ -227,10 +228,10 @@ async function paletteChecks(ctx) {
   const themeRestrictions = {}
   async function observeThemePalette(pack, kinds, scene) {
     const theme = palette.getByLabel('Theme', { exact: true })
-    await theme.selectOption(pack)
+    await selectPaperOption(theme, pack)
     const apply = page.getByRole('button', { name: 'Apply theme change', exact: true })
     if (await apply.count()) await apply.click()
-    await palette.getByLabel('Scene', { exact: true }).selectOption(scene)
+    await selectPaperOption(palette.getByLabel('Scene', { exact: true }), scene)
     await twoFrames(page)
     const actual = []
     for (const [categoryId, label] of categories) {
@@ -265,7 +266,7 @@ async function paletteChecks(ctx) {
     [...new Set([...paperComponents, ...Object.values(contracts.THEME_AUTHORING_COMPONENTS).flat()])].map(kind => `component:${kind}`).concat(terrain.map(([kind]) => `terrain:${kind}`), decorations.map(([kind]) => `decoration:${kind}`)).sort(),
     'Every unique allowed Paper and theme material has a vector icon; excluded legacy devices do not'
   )
-  await palette.getByLabel('Theme', { exact: true }).selectOption('paper-theatre-v1')
+  await selectPaperOption(palette.getByLabel('Theme', { exact: true }), 'paper-theatre-v1')
   await page.getByRole('button', { name: 'Apply theme change', exact: true }).click()
   await importMap(page, source, 'paper-icon-source-restore.v2.json')
   assert.deepEqual(await exportMap(page), source, 'Reimport restores the exact original Paper icon fixture')

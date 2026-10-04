@@ -30,6 +30,19 @@ const size = { width: 1024, height: 576 }, view = { x: 0, y: 0, scale: 1 }
 beforeEach(() => { vi.clearAllMocks(); vi.mocked(gouacheEntity).mockReturnValue(true) })
 
 describe('theme artwork with workshop placement previews', () => {
+  it.each([true, false])('draws connection targets and a pending link independently of saved-link visibility, valid=%s', valid => {
+    const ctx = canvas(), source = item('resonanceSwitch', 3, 6), chosen = { ...item('gate', 18, 6), id: 'chosen' }, other = { ...item('gate', 24, 6), id: 'other' }
+    const level = { ...createLevelV2(), entities: [source, chosen, other], links: [] }, before = JSON.stringify(level)
+    const rectangles: { colour: unknown; bounds: number[] }[] = []
+    vi.mocked(ctx.strokeRect).mockImplementation((...bounds) => { rectangles.push({ colour: ctx.strokeStyle, bounds }) })
+    renderPaperMap(ctx, size, view, level, { ...overlay, connection: { sourceId: source.id, targetIds: [chosen.id, other.id], targetId: chosen.id, valid } })
+    expect(rectangles).toContainEqual({ colour: PAPER.paper, bounds: [573, 189, 38, 102] })
+    expect(rectangles).toContainEqual({ colour: valid ? PAPER.moss : PAPER.danger, bounds: [573, 189, 38, 102] })
+    expect(rectangles).toContainEqual({ colour: PAPER.moss, bounds: [765, 189, 38, 102] })
+    expect(ctx.bezierCurveTo).toHaveBeenCalledWith(112, 158, 592, 190, 592, 240)
+    expect(ctx.setLineDash).toHaveBeenCalledWith([6, 4])
+    expect(JSON.stringify(level)).toBe(before)
+  })
   it.each(['paper-theatre-v1', 'pixel-ruins-v1', 'glowworm-gouache-v1'] as const)('draws the five confirmed material marks in %s for selected entities, movement and invalid previews', assetPackId => {
     vi.mocked(gouacheEntity).mockReturnValue(false)
     const ctx = canvas(), kinds = ['rockfall', 'blizzard', 'climbWall', 'piton', 'fallZone'] as const
@@ -113,6 +126,12 @@ describe('theme artwork with workshop placement previews', () => {
       if (kind === 'fixedLamp') {
         for (const x of [80, 272, 528]) expect(ctx.createRadialGradient).toHaveBeenCalledWith(x, 116, 0, x, 116, 240)
         expect(vi.mocked(ctx.setLineDash).mock.calls.filter(([dash]) => Array.from(dash).join(',') === '3,7')).toHaveLength(2)
+      } else if (kind === 'slideZone') {
+        for (const x of [64, 256, 512]) {
+          expect(ctx.strokeRect).toHaveBeenCalledWith(x + .5, 128.5, placed.width * 32 - 1, placed.height * 32 - 1)
+          expect(ctx.fillRect).not.toHaveBeenCalledWith(x, 128, placed.width * 32, placed.height * 32)
+        }
+        expect(ctx.quadraticCurveTo).toHaveBeenCalled()
       } else for (const x of [64, 256, 512]) expect(ctx.fillRect).toHaveBeenCalledWith(x, 128, placed.width * 32, placed.height * 32)
       expect(ctx.fillText).not.toHaveBeenCalled()
       expect(JSON.stringify(level)).toBe(before)
@@ -191,7 +210,10 @@ describe('theme artwork with workshop placement previews', () => {
     renderPaperMap(ctx, size, view, { ...createLevelV2(), assetPackId: 'glowworm-gouache-v1', entities: [placed] }, {
       ...overlay, move: { ids: [placed.id], dx: 1, dy: -1, entities: [resolved], valid: true },
     })
-    expect(vi.mocked(gouacheEntity).mock.calls.map(([, entity]) => [entity.x, entity.y])).toEqual([[9, 8], [9, 7]])
+    expect(gouacheEntity).not.toHaveBeenCalled()
+    expect(vi.mocked(gouacheSprite).mock.calls.filter(([, role]) => role === 'shared-spike')).toHaveLength(2)
+    expect(ctx.translate).toHaveBeenCalledWith(9 * 32 + 16, 8 * 32 + 16)
+    expect(ctx.translate).toHaveBeenCalledWith(9 * 32 + 16, 7 * 32 + 16)
     expect(ctx.strokeRect).toHaveBeenCalledWith(9 * 32, 7 * 32, 32, 32)
   })
 

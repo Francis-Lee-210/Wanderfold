@@ -1,3 +1,5 @@
+import '../support/touch_controls.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -12,7 +14,7 @@ import 'package:journalocracy_mobile/gameplay/thumb_controls.dart';
 import 'package:journalocracy_mobile/presentation/paper_theme.dart';
 
 import '../sensors/sensor_session_test.dart' show FakeDevice;
-import '../support/game_audio.dart' show AudioProbe;
+import '../support/game_audio.dart' show AudioProbe, CaptureCueProbe;
 import '../support/sensor_capture.dart'
     show captureSensorGame, loadSensorCaptureFonts, sensorCaptureBuilder;
 import 'route_test.dart' show loadStage, zoneIndex, drive, sound;
@@ -28,7 +30,11 @@ void main() {
     final stage = (await tester.runAsync(loadStage))!;
     final c = RoundDoorController(
       stage: stage,
-      capture: CavernCapture(author: true, device: FakeDevice()),
+      capture: CavernCapture(
+        feedbackFactory: CaptureCueProbe.new,
+        author: true,
+        device: FakeDevice(),
+      ),
       audio: AudioProbe(),
       saveCheckpoint: (_) async => true,
       onCompleted: (_) {},
@@ -72,7 +78,11 @@ void main() {
       final c =
           RoundDoorController(
               stage: stage,
-              capture: CavernCapture(author: true, device: FakeDevice()),
+              capture: CavernCapture(
+                feedbackFactory: CaptureCueProbe.new,
+                author: true,
+                device: FakeDevice(),
+              ),
               audio: audio,
               saveCheckpoint: (_) async => saveSucceeds,
               onCompleted: (_) {},
@@ -114,6 +124,8 @@ void main() {
       c.step(const PlayerInputFrame(horizontal: 0));
       await tester.pump();
       expect(c.busy, true);
+      expect(c.run.paused, false);
+      expect(find.text('Take a breath'), findsNothing);
       final pendingPause = c.pause(save: false);
       await tester.pump();
       expect(find.text('Take a breath'), findsOneWidget);
@@ -151,7 +163,11 @@ void main() {
       final stage = (await tester.runAsync(loadStage))!, audio = AudioProbe();
       final c = RoundDoorController(
         stage: stage,
-        capture: CavernCapture(author: true, device: FakeDevice()),
+        capture: CavernCapture(
+          feedbackFactory: CaptureCueProbe.new,
+          author: true,
+          device: FakeDevice(),
+        ),
         audio: audio,
         saveCheckpoint: (_) async => true,
         onCompleted: (_) {},
@@ -176,14 +192,14 @@ void main() {
       await tester.pump(const Duration(milliseconds: 40));
       expect(c.run.paused, false);
       expect(find.byType(ThumbControls), findsOneWidget);
-      final right = find.widgetWithText(TouchActionButton, 'RIGHT');
-      final jump = find.widgetWithText(TouchActionButton, 'JUMP');
+      final right = movementStick;
+      final jump = actionCircle;
       expect(
         tester.getCenter(right).dx > tester.getCenter(jump).dx,
         c.preferences.mirrorControls,
       );
       final startX = c.run.player.x;
-      final movement = await tester.startGesture(tester.getCenter(right));
+      final movement = await startJoystick(tester);
       for (var i = 0; i < 12; i++) {
         await tester.pump(const Duration(milliseconds: 16));
       }

@@ -7,6 +7,7 @@ import { ACCESS_CHANGED_EVENT, errorMessage, RequestError } from './api'
 import type { LocalApi, ServerDraft } from './api'
 
 export interface SyncState { kind: 'ready' | 'saving' | 'conflict' | 'error'; text: string; dirty: boolean; revision: number }
+export interface SavedDraftRevision { revision: number; contentHash: string }
 const editable = (record: ServerDraft) => record.document.schemaVersion === 2 ? record.document : upgradeV1ToV2(record.document, record.title)
 
 /** One account + one project lifetime. Late responses cannot update a new editor. */
@@ -64,6 +65,33 @@ export class RemoteDraft {
       this.tracker.fail(ticket.sequence)
       this.update({ kind: error instanceof RequestError && [404, 409].includes(error.status) ? 'conflict' : 'error', text: error instanceof RequestError && error.code === 'DRAFT_CONFLICT' ? 'The database changed while you were editing. Your edits are preserved. Duplicate level, or reload the database version.' : errorMessage(error) })
     }
+  }
+  /** Only an acknowledged, unchanged editor revision may continue into capture.
+   * A browser-storage error is reported separately from a successful server save;
+   * an ownership conflict must stop this flow before any server write. */
+  async saveForContinuation(): Promise<SavedDraftRevision> {
+    this.draft.commitPendingInputs()
+    const generation = this.generation
+    const localRevision = this.draft.model.getSnapshot().revision
+    const current = () => this.active && generation === this.generation
+    const unchanged = () => this.draft.model.getSnapshot().revision === localRevision
+    if (!current() || this.state.kind === 'saving' || this.state.kind === 'conflict') throw new Error(this.state.kind === 'saving' ? 'Wait for the current draft save to finish before continuing.' : this.state.text)
+    await this.draft.flush()
+    if (!current()) throw new Error('The account or project changed. Reopen this panel before continuing.')
+    if (!unchanged()) throw new Error('The draft changed while preparing the save. Your edits are preserved; try again to include them.')
+    if (this.draft.getSnapshot().kind === 'conflict') throw new Error('Another tab changed browser recovery. Resolve the conflict before saving and continuing.')
+    await this.save()
+    if (!current()) throw new Error('The account or project changed. Reopen this panel before continuing.')
+    if (!unchanged() || this.isDirty()) throw new Error(this.state.kind === 'ready' ? 'The draft changed during saving. Your new edits are preserved; save again before creating a fixed version.' : this.state.text)
+    return this.confirmedRevision()
+  }
+  /** The deliberately chosen saved revision can be used while local edits remain. */
+  confirmedRevision(): SavedDraftRevision {
+    if (!this.active || this.state.kind !== 'ready' || this.draft.getSnapshot().kind === 'conflict') throw new Error(this.state.text || 'Resolve the draft save state before continuing.')
+    return { revision: this.record.revision, contentHash: this.record.contentHash }
+  }
+  matchesConfirmedRevision(saved: SavedDraftRevision, requireClean = true): boolean {
+    return this.active && this.state.kind === 'ready' && this.record.revision === saved.revision && this.record.contentHash === saved.contentHash && this.draft.getSnapshot().kind !== 'conflict' && (!requireClean || !this.isDirty())
   }
   /** A failed create retains its key/content so retry cannot create duplicates. */
   saveCopy(): Promise<ServerDraft> {

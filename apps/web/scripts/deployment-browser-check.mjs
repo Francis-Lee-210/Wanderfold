@@ -47,7 +47,7 @@ try {
       await page.getByRole('button', { name: /^Sign in/ }).click()
       const signInResponse = await signedIn
       assert.equal(signInResponse.status(), 200, `${name}: hosted sign-in failed; Retry-After=${signInResponse.headers()['retry-after'] ?? 'not supplied'}`)
-      await page.getByRole('heading', { name: 'My stages', exact: true }).waitFor()
+      await page.getByRole('heading', { name: 'A little wander. A world of your own.', exact: true }).waitFor()
       assert.equal(await page.getByRole('link', { name: /local inbox/i }).count(), 0)
       await page.getByRole('link', { name: 'Account settings', exact: true }).click()
       await page.getByRole('heading', { name: 'Account settings', exact: true }).waitFor()

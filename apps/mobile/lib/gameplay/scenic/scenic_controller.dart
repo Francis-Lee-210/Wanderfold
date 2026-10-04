@@ -1,5 +1,8 @@
 import 'dart:async';
 
+import '../game_haptics.dart';
+import '../audio/chapter_soundscapes.dart';
+
 import 'package:flutter/foundation.dart';
 
 import '../../levels/scenic_stage.dart';
@@ -15,20 +18,6 @@ import '../run_completion.dart';
 import '../world/level_checkpoint.dart';
 import 'scenic_run.dart';
 import 'scenic_transition.dart';
-
-const _ambience = [
-  'forest',
-  'dunes',
-  'sea',
-  'steam',
-  'town',
-  'lake',
-  'fjord',
-  'stars',
-  'city',
-  'tower',
-  'forest',
-];
 
 enum ScenicCover { none, closing, holding, opening }
 
@@ -47,6 +36,7 @@ class ScenicController extends ChangeNotifier {
     LevelCheckpoint? checkpoint,
     ScenicArtLoader? loadArt,
     GameAudio? audio,
+    GameHaptics? haptics,
     CavernCapture Function()? captureFactory,
   }) : run = ScenicRun(stage),
        _captureFactory =
@@ -60,6 +50,7 @@ class ScenicController extends ChangeNotifier {
              extraRoot: s.zone == 'orchard' ? cameoArtRoot : null,
              extraAssetIds: cameoCharacterAssets,
            )),
+       haptics = haptics ?? GameHaptics(),
        audio = audio ?? AudioplayersGameAudio() {
     if (checkpoint != null) {
       try {
@@ -69,7 +60,8 @@ class ScenicController extends ChangeNotifier {
           run.restoreStoryDeparture();
         }
       } on FormatException {
-        resumeNotice = 'The saved scenic checkpoint is unavailable. Starting at the forest.';
+        resumeNotice =
+            'The saved scenic progress is unavailable. Starting at the forest.';
       }
     }
   }
@@ -112,15 +104,29 @@ class ScenicController extends ChangeNotifier {
   Future<void> _towerStory() async {
     if (storyPending || beforeTowerDeparture == null) return;
     storyPending = true;
-    await pause();
-    final activity = _activity;
+    final activity = ++_activity;
+    haptics.cancel();
+    _performanceActive = false;
+    run.world.clearInput();
+    _notify();
     try {
+      await _stopRowing();
+      await _audio(audio.stop());
+      await persist();
+      if (closed || activity != _activity) return;
       final proceed = await beforeTowerDeparture!();
       if (closed) return;
       _towerStoryHandled = proceed;
-      if (proceed && activity == _activity) await resume();
+      if (activity == _activity) {
+        if (proceed) {
+          await resume();
+        } else {
+          run.setPaused(true);
+        }
+      }
     } catch (_) {
-      saveError = 'The story could not be opened. Continue to retry; your tower checkpoint is kept.';
+      run.setPaused(true);
+      saveError = 'The story could not be opened. Continue to retry; your tower progress is kept.';
     } finally {
       storyPending = false;
       _notify();
@@ -187,6 +193,7 @@ class ScenicController extends ChangeNotifier {
   final GameAudio audio;
   final Future<bool> Function(LevelCheckpoint?) saveCheckpoint;
   final void Function(RunCompletion) onCompleted;
+  final GameHaptics haptics;
   PlayerPreferences preferences = const PlayerPreferences();
   GouacheAssets? assets, _pending;
   ScenicCover cover = ScenicCover.none;
@@ -279,7 +286,7 @@ class ScenicController extends ChangeNotifier {
     if (closed || token != _activity) return;
     if (audio case final RegionalGameAudio regional) {
       await _audio(
-        regional.setAmbience('audio/scenic-${_ambience[run.sectionIndex]}.wav'),
+        regional.setAmbience(chapterSoundscapes['5-3/${run.section.zone}']!),
       );
     }
     await _audio(audio.setScene(active: true, music: true));
@@ -291,6 +298,7 @@ class ScenicController extends ChangeNotifier {
   }
 
   Future<void> pause({bool save = true}) async {
+    haptics.cancel();
     ++_activity;
     _performanceActive = false;
     run.setPaused(true);
@@ -333,7 +341,7 @@ class ScenicController extends ChangeNotifier {
           unawaited(
             _audio(
               regional.setAmbience(
-                'audio/scenic-${_ambience[run.sectionIndex]}.wav',
+                chapterSoundscapes['5-3/${run.section.zone}']!,
               ),
             ),
           );
@@ -387,33 +395,29 @@ class ScenicController extends ChangeNotifier {
     }
     final surf = run.sequence == ScenicSequence.surf;
     final fireworks = run.sequence == ScenicSequence.fireworks;
-    if ((surf ||
-            fireworks ||
-            (run.world.player.velocityX.abs() > 20 && !run.cinematic)) &&
+    final rowingSound =
+        run.ride == ScenicRide.riding &&
+        run.section.travel == 'row' &&
+        run.world.player.velocityX.abs() > 20 &&
+        !run.cinematic;
+    if ((surf || fireworks || rowingSound) &&
         ambientSeconds >= _cueAt &&
         audio is RegionalGameAudio) {
-      final riding = run.ride == ScenicRide.riding;
       final cue = fireworks
           ? 'fireworks'
           : surf
           ? 'surf'
-          : riding
-          ? run.section.travel
-          : 'footstep';
-      _cueAt =
-          ambientSeconds +
-          (fireworks
-              ? 2
-              : riding
-              ? 1.2
-              : .4);
+          : 'row';
+      _cueAt = ambientSeconds + (fireworks ? 2 : 1.2);
       unawaited(
         _audio(
           (audio as RegionalGameAudio).playAmbientCue('audio/scenic-$cue.wav'),
         ),
       );
     }
-    if (run.saveRevision != save) unawaited(persist());
+    if (run.saveRevision != save) {
+      unawaited(persist());
+    }
     if (run.departure) {
       if (run.sectionIndex == 9 &&
           beforeTowerDeparture != null &&
@@ -441,12 +445,32 @@ class ScenicController extends ChangeNotifier {
   }
 
   void interact() {
-    if (run.paused ||
+    if (closed ||
+        error != null ||
+        run.completed ||
+        run.paused ||
         transitioning ||
         !artReady ||
         storyPending ||
         _orchardSaving) {
       return;
+    }
+    if (run.canInteract) {
+      haptics.enabled = preferences.haptics;
+      haptics.interact();
+      if (audio case final RegionalGameAudio regional) {
+        final action = run.canBoard
+            ? 'board'
+            : run.canLand
+            ? 'land'
+            : run.sequence == ScenicSequence.boardReady
+            ? 'put-down'
+            : 'moment-${run.nearbyMoment}';
+        final sound = scenicInteractionSounds['${run.section.zone}/$action'];
+        if (sound != null) {
+          unawaited(_audio(regional.playAmbientCue(sound)));
+        }
+      }
     }
     run.interact();
     _notify();
@@ -539,6 +563,7 @@ class ScenicController extends ChangeNotifier {
     _performanceActive = false;
     run.setPaused(true);
     closed = true;
+    haptics.cancel();
     ++_generation;
     await _stopRowing();
     try {

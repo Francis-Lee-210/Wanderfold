@@ -14,6 +14,7 @@ import 'package:journalocracy_mobile/main.dart';
 import 'package:journalocracy_mobile/preferences/player_preferences.dart';
 import 'package:journalocracy_mobile/preferences/preferences_controller.dart';
 import 'package:journalocracy_mobile/preferences/preferences_page.dart';
+import 'package:journalocracy_mobile/preferences/controls_page.dart';
 import 'package:journalocracy_mobile/preferences/preferences_scope.dart';
 
 import 'preferences_test.dart' show MemoryPreferencesStorage;
@@ -91,21 +92,17 @@ void main() {
         game.update(1 / 60);
       }
       await tester.pump();
-      final left = find.byWidgetPredicate(
-        (w) => w is Semantics && w.properties.label == 'LEFT',
-      );
-      final right = find.byWidgetPredicate(
-        (w) => w is Semantics && w.properties.label == 'RIGHT',
-      );
+      final left = find.byKey(const ValueKey('movement-stick'));
+      final right = find.byKey(const ValueKey('action-circle'));
       expect(tester.getRect(left).width, greaterThanOrEqualTo(44));
-      expect(tester.getRect(right).right, lessThanOrEqualTo(568 - 44 - 32));
+      expect(tester.getRect(right).left, greaterThanOrEqualTo(44));
       final scale = game.camera.viewfinder.zoom;
       final feet =
           (game.simulation.player.y +
               game.simulation.tuning.playerHalfHeight -
               game.camera.viewfinder.position.y) *
           scale;
-      expect(feet, lessThanOrEqualTo(tester.getRect(left).top));
+      expect(feet, lessThanOrEqualTo(tester.getRect(left).top + 28));
       expect(tester.takeException(), isNull);
     },
   );
@@ -122,19 +119,13 @@ void main() {
         ),
       );
       final game = await openLevel(tester, controller);
-      final left = tester.getRect(find.widgetWithText(GestureDetector, 'LEFT'));
-      final right = tester.getRect(
-        find.widgetWithText(GestureDetector, 'RIGHT'),
+      final stick = tester.getRect(
+        find.byKey(const ValueKey('movement-stick')),
       );
-      final jump = tester.getRect(find.widgetWithText(GestureDetector, 'JUMP'));
-      expect(jump.center.dx, lessThan(left.center.dx));
-      expect(left.center.dx, lessThan(right.center.dx));
-      expect(jump.left, 44);
-      expect(right.right, 800);
-      expect(right.bottom, 358);
-      expect(right.height, 88);
-      expect(game.bottomOverlayPixels, 120);
-      final moving = await tester.startGesture(right.center, pointer: 1);
+      final jump = tester.getRect(find.byKey(const ValueKey('action-circle')));
+      expect(jump.center.dx, lessThan(stick.center.dx));
+      final moving = await tester.startGesture(stick.center, pointer: 1);
+      await moving.moveBy(const Offset(24, 0));
       expect(game.inputProvider().horizontal, 1);
       final jumping = await tester.startGesture(jump.center, pointer: 2);
       final both = game.inputProvider();
@@ -143,7 +134,7 @@ void main() {
       expect(both.jumpHeld, isTrue);
       await moving.moveTo(jump.center);
       final crossed = game.inputProvider();
-      expect(crossed.horizontal, 0);
+      expect(crossed.horizontal, -1);
       expect(crossed.jumpHeld, isTrue);
       await jumping.cancel();
       expect(game.inputProvider().jumpReleased, isTrue);
@@ -159,7 +150,14 @@ void main() {
         const PlayerPreferences(tapToHold: true),
       );
       final game = await openLevel(tester, controller);
-      await tester.tap(find.text('RIGHT'));
+      await tester.tapAt(
+        tester.getRect(find.byKey(const ValueKey('movement-stick'))).center,
+      );
+      final latch = await tester.startGesture(
+        tester.getRect(find.byKey(const ValueKey('movement-stick'))).center,
+      );
+      await latch.moveBy(const Offset(24, 0));
+      await latch.up();
       expect(game.inputProvider().horizontal, 1);
       final simulation = game.simulation;
       controller.update(
@@ -172,9 +170,15 @@ void main() {
       expect(game.reducedMotion, isTrue);
       await tester.tap(find.text('Continue'));
       await tester.pump();
-      await tester.tap(find.text('LEFT'));
+      final again = await tester.startGesture(
+        tester.getRect(find.byKey(const ValueKey('movement-stick'))).center,
+      );
+      await again.moveBy(const Offset(-24, 0));
+      await again.up();
       expect(game.inputProvider().horizontal, -1);
-      await tester.tap(find.text('LEFT'));
+      await tester.tapAt(
+        tester.getRect(find.byKey(const ValueKey('movement-stick'))).center,
+      );
       expect(game.inputProvider().horizontal, 0);
       await controller.retrySave();
       expect(controller.value.tapToHold, isTrue);
@@ -281,12 +285,16 @@ void main() {
       await tester.ensureVisible(find.text('Settings'));
       await tester.tap(find.text('Settings'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Tap to hold controls'));
+      await tester.tap(find.text('Controls'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Tap to hold'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Swap control sides'));
+      await tester.pumpAndSettle();
+      expect(store.value.tapToHold, isFalse, reason: 'Draft does not write.');
+      await tester.tap(find.text('Save'));
       await tester.pumpAndSettle();
       expect(store.value.tapToHold, isTrue);
-      await tester.ensureVisible(find.text('Jump on the left'));
-      await tester.tap(find.text('Jump on the left'));
-      await tester.pumpAndSettle();
       expect(store.value.mirrorControls, isTrue);
       await tester.pumpWidget(const SizedBox.shrink());
       final second = PreferencesController(storage: () async => store);
@@ -297,20 +305,13 @@ void main() {
       await tester.tap(find.text('Settings'));
       await tester.pumpAndSettle();
       expect(find.byType(PreferencesPage), findsOneWidget);
+      await tester.tap(find.text('Controls'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ControlsPage), findsOneWidget);
       expect(
         tester
-            .widget<SwitchListTile>(
-              find.widgetWithText(SwitchListTile, 'Tap to hold controls'),
-            )
-            .value,
-        isTrue,
-      );
-      expect(
-        tester
-            .widget<SwitchListTile>(
-              find.widgetWithText(SwitchListTile, 'Jump on the left'),
-            )
-            .value,
+            .widgetList<FilterChip>(find.byType(FilterChip))
+            .every((w) => w.selected),
         isTrue,
       );
       expect(tester.takeException(), isNull);

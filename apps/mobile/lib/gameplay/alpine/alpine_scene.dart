@@ -11,9 +11,12 @@ import '../../levels/level_document_v2.dart';
 import '../glowworm/gouache_assets.dart';
 import '../glowworm/gouache_terrain.dart';
 import '../world/level_simulation.dart';
+import '../world/mechanism_simulation.dart';
+import '../glowworm/gouache_shared_mechanisms.dart';
 import '../flame/paper_mechanisms.dart';
 import '../flame/paper_decorations.dart';
 import '../glowworm/gouache_prism_bridge.dart';
+import '../chapter_mechanism_cues.dart';
 import 'alpine_mechanics.dart';
 import 'alpine_landscape.dart';
 import 'alpine_landscape_cache.dart';
@@ -32,6 +35,9 @@ class AlpineScene extends CustomPainter {
     this.reducedMotion = false,
     this.devicePixelRatio = 1,
     this.cameraTopForInspection,
+    this.mechanismPreview,
+    this.viewport,
+    this.activeTargetId,
     Listenable? repaint,
   }) : super(repaint: Listenable.merge([repaint, landscape, modules]));
   final GouacheAssets assets;
@@ -41,6 +47,10 @@ class AlpineScene extends CustomPainter {
   final AlpineModuleCache? modules;
   final bool reducedMotion;
   final double devicePixelRatio;
+  final MechanismSimulation? mechanismPreview;
+  final Rect? viewport;
+  final String? activeTargetId;
+  MechanismSimulation get mechanisms => mechanismPreview ?? world.mechanisms!;
 
   /// Renderer inspection only; ordinary play follows the simulated player.
   final double Function()? cameraTopForInspection;
@@ -48,6 +58,17 @@ class AlpineScene extends CustomPainter {
   LevelDocumentV2 get level => world.mechanisms!.level;
   double get time => run?.elapsedSeconds ?? world.elapsedSeconds;
   bool get rainy => level.themeId == 'alpine-rain';
+  double get heroFacing {
+    if (run == null && (world.cavern?.sliding ?? false)) {
+      return world.cavern!.facing.toDouble();
+    }
+    final storm = world.alpine?.storm;
+    if (storm != null) return storm.flag('blowsLeft') ? 1.0 : -1.0;
+    return run?.facing ??
+        (world.cavern?.facing ?? (world.player.velocityX < -.1 ? -1 : 1))
+            .toDouble();
+  }
+
   Rect box(LevelEntity e) =>
       Rect.fromLTWH(e.x * 32.0, e.y * 32.0, e.width * 32.0, e.height * 32.0);
   void sprite(Canvas c, String id, Rect target, {double opacity = 1}) =>
@@ -82,22 +103,29 @@ class AlpineScene extends CustomPainter {
             : null,
         filterQuality: FilterQuality.high,
       );
+  Set<String> _nearbyStations = {};
+
   @override
   void paint(Canvas c, Size size) {
+    _nearbyStations = world.nearbyStations.toSet();
     if (run?.section.scenic == true) {
       _scenic(c, size);
       return;
     }
-    const width = 720.0;
+    final width = viewport?.width ?? 720.0;
     final scale = size.width / width, height = size.height / scale;
     final p = world.player;
-    final x = (p.x - width * .5)
-        .clamp(0.0, math.max(0.0, world.geometry.width - width))
-        .toDouble();
+    final x =
+        viewport?.left ??
+        (p.x - width * .5)
+            .clamp(0.0, math.max(0.0, world.geometry.width - width))
+            .toDouble();
     // Upward look-ahead keeps the next few landings and hazard warnings visible.
-    final y = (cameraTopForInspection?.call() ?? p.y - height * .72)
-        .clamp(0.0, math.max(0.0, world.geometry.height - height))
-        .toDouble();
+    final y =
+        viewport?.top ??
+        (cameraTopForInspection?.call() ?? p.y - height * .72)
+            .clamp(0.0, math.max(0.0, world.geometry.height - height))
+            .toDouble();
     final view = Rect.fromLTWH(x, y, width, height);
     c.save();
     c.clipRect(Offset.zero & size);
@@ -186,10 +214,11 @@ class AlpineScene extends CustomPainter {
     decorations.paint(c, 'front', view, assets.fallbackAtlas);
     paintPaperMechanisms(
       c,
-      world.mechanisms!,
+      mechanisms,
       view,
       assets.fallbackAtlas,
       excludedKinds: {
+        if (run == null) ...sharedThemeMechanismKinds,
         ...alpineKinds,
         ComponentKind.foldingBridge,
         ComponentKind.prismBridge,
@@ -199,7 +228,25 @@ class AlpineScene extends CustomPainter {
         ComponentKind.fixedLamp,
       },
     );
+    if (run == null) {
+      paintSharedGouacheMechanisms(
+        c,
+        mechanisms,
+        assets,
+        view,
+        activeTargetId: activeTargetId,
+        nearbyTargetIds: {
+          ...world.nearbyStations,
+          ...world.eligibleMovingIds,
+          if (world.riddenTransport case final transport?) transport.entity.id,
+        },
+        paintLinks: false,
+        world: world,
+        reducedMotion: reducedMotion,
+      );
+    }
     for (final e in level.entities) {
+      if (run == null && sharedThemeMechanismKinds.contains(e.kind)) continue;
       if (e.kind != ComponentKind.crumblingLedge &&
           box(e).inflate(160).overlaps(view)) {
         _entity(c, e);
@@ -209,36 +256,22 @@ class AlpineScene extends CustomPainter {
     if (anchor != null) {
       final start = Offset((anchor.x + .5) * 32, (anchor.y + .5) * 32),
           end = Offset(p.x, p.y + 4);
-      final rope = Path()
-        ..moveTo(start.dx, start.dy)
-        ..quadraticBezierTo(
-          (start.dx + end.dx) / 2 - 8,
-          (start.dy + end.dy) / 2 + (world.alpine!.ropeTaut ? 0 : 12),
-          end.dx,
-          end.dy,
-        );
-      c.drawPath(
-        rope,
-        Paint()
-          ..color = const Color(0xff493929)
-          ..strokeWidth = 3.8
-          ..style = PaintingStyle.stroke,
-      );
-      c.drawPath(
-        rope,
-        Paint()
-          ..color = const Color(0xffd6a859)
-          ..strokeWidth = 2
-          ..style = PaintingStyle.stroke,
+      paintChapterSafetyRope(
+        c,
+        assets,
+        start,
+        end,
+        taut: world.alpine!.ropeTaut,
       );
     }
     _hero(
       c,
       p.x,
-      p.y + world.tuning.playerHalfHeight,
-      face: world.alpine?.storm != null
-          ? (world.alpine!.storm!.flag('blowsLeft') ? 1 : -1)
-          : run?.facing ?? (p.velocityX < -.1 ? -1 : 1),
+      p.y +
+          (run == null && (world.cavern?.sliding ?? false)
+              ? 8
+              : world.tuning.playerHalfHeight),
+      face: heroFacing,
     );
     _weather(c, view, storm: world.alpine?.storm != null);
     if (!rainy && world.cavern != null) {
@@ -274,7 +307,7 @@ class AlpineScene extends CustomPainter {
   }
 
   void _entity(Canvas c, LevelEntity e) {
-    final b = box(e), state = world.mechanisms!.view(e.id);
+    final b = box(e), state = mechanisms.view(e.id);
     switch (e.kind) {
       case ComponentKind.checkpoint:
       case ComponentKind.goal:
@@ -308,18 +341,6 @@ class AlpineScene extends CustomPainter {
           },
           label: (value, at) => _label(c, value, at),
         );
-        final activation = e.activation;
-        if (activation != null) {
-          c.drawRect(
-            Rect.fromLTWH(
-              activation.x * 32.0,
-              (activation.y + activation.height) * 32.0 - 3,
-              activation.width * 32.0,
-              3,
-            ),
-            Paint()..color = const Color(0xffe4c58c),
-          );
-        }
       case ComponentKind.crumblingLedge:
         final fraction = world.cavern?.crackFraction(e) ?? 0;
         if (fraction < 1) {
@@ -383,6 +404,19 @@ class AlpineScene extends CustomPainter {
       default:
         break;
     }
+    paintChapterMechanismCue(
+      c,
+      state,
+      assets: assets,
+      material: e.kind == ComponentKind.prismBridge
+          ? ChapterCueMaterial.light
+          : rainy
+          ? ChapterCueMaterial.timber
+          : ChapterCueMaterial.snow,
+      nearby: _nearbyStations.contains(e.id),
+      ready: world.cavern?.stationReady(e.id) ?? state.inputValue != null,
+      reducedMotion: reducedMotion,
+    );
   }
 
   void _hazards(Canvas c, Rect view) {
@@ -501,6 +535,7 @@ class AlpineScene extends CustomPainter {
     String? pose,
   }) {
     final p = world.player, alpine = world.alpine;
+    final sliding = run == null && (world.cavern?.sliding ?? false);
     final torch =
         !rainy &&
         (world.cavern?.of(ComponentKind.headlamp).isNotEmpty ?? false);
@@ -508,7 +543,9 @@ class AlpineScene extends CustomPainter {
     final distance = run?.walkDistance ?? time * 80;
     final frame =
         pose ??
-        (alpine?.storm != null
+        (sliding
+            ? sharedGouacheSprite(level, 'slide-hero')
+            : alpine?.storm != null
             ? alpine!.resisting
                   ? 'hero-storm-${((run?.walkDistance ?? time * 64) / 20).floor() % 2}'
                   : 'hero-storm-2'
@@ -529,6 +566,24 @@ class AlpineScene extends CustomPainter {
     c.translate(x, feet);
     c.scale(face * scale, scale);
     final source = assets.source(frame);
+    if (sliding && pose == null) {
+      final anchor = assets.manifest['anchors']?[frame] as Map?;
+      final unit = 25 / (anchor?['height'] as num? ?? source.height);
+      final pivot = anchor?['pivot'] as num? ?? source.width / 2;
+      final feet = anchor?['feet'] as num? ?? source.height;
+      sprite(
+        c,
+        frame,
+        Rect.fromLTWH(
+          -pivot * unit,
+          -feet * unit,
+          source.width * unit,
+          source.height * unit,
+        ),
+      );
+      c.restore();
+      return;
+    }
     final feetY =
         (assets.manifest['sceneFeet']?[frame] as num?)?.toDouble() ??
         (frame.startsWith('hero-torch') ||
@@ -868,7 +923,7 @@ class AlpineScene extends CustomPainter {
         Paint()
           ..shader = ui.Gradient.radial(sun, 54, [
             Color.fromRGBO(255, 220, 142, dawn * .65),
-            Colors.transparent,
+            const Color(0x00ffdc8e),
           ]),
       );
       c.drawCircle(

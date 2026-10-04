@@ -26,20 +26,21 @@ afterEach(() => {
   else Reflect.deleteProperty(navigator, 'clipboard')
 })
 function open() { render(<ProjectEditor account={account} record={record} onBack={() => {}} onOpen={() => {}} leaveGuardRef={{ current: null }} sessionValid />) }
+
 function summary(name: string) { return screen.getByText(name, { selector: 'summary' }) }
 
 describe('grouped project actions', () => {
-  it('uses the visible Share summary as the modal return-focus target after closing that menu', async () => {
-    open(); fireEvent.click(summary('Share'))
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Phone playtest & results' })) })
+  it('uses the visible Play summary as the modal return-focus target after closing that menu', async () => {
+    open(); fireEvent.click(summary('Play'))
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'On phone' })) })
     expect(screen.getByRole('dialog', { name: 'Phone panel' })).toBeInTheDocument()
-    expect(summary('Share').closest('details')).not.toHaveAttribute('open')
-    expect(panel.returnFocus?.()).toBe(summary('Share'))
+    expect(summary('Play').closest('details')).not.toHaveAttribute('open')
+    expect(panel.returnFocus?.()).toBe(summary('Play'))
   })
   it('announces the copied project link as success and retains the project editor', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined)
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } })
-    open(); const canvas = screen.getByLabelText('Level map canvas'); fireEvent.click(summary('Share'))
+    open(); const canvas = screen.getByLabelText('Level map canvas')
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Copy project link' })) })
     expect(writeText).toHaveBeenCalledWith(`${location.origin}/projects/${record.id}`)
     expect(screen.getByText(/Project link copied/).closest('[role]')).toHaveAttribute('role', 'status')
@@ -48,7 +49,7 @@ describe('grouped project actions', () => {
   })
   it('announces a duplicate as success and preserves the existing editor document', async () => {
     const saveCopy = vi.spyOn(RemoteDraft.prototype, 'saveCopy').mockResolvedValue({ ...record, title: 'Separate copy' })
-    open(); const canvas = screen.getByLabelText('Level map canvas'); fireEvent.click(summary('File'))
+    open(); const canvas = screen.getByLabelText('Level map canvas')
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Duplicate level' })) })
     expect(saveCopy).toHaveBeenCalledOnce()
     expect(screen.getByText(/A separate database copy was saved as/).closest('[role]')).toHaveAttribute('role', 'status')

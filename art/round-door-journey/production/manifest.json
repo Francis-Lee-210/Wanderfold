@@ -169,9 +169,361 @@
       "width": 1536,
       "height": 1024,
       "sha256": "504e6df02a137d0d8fe777335c51ec0823c6d13e16b34e09a5af2d6edca3c83b"
+    },
+    "shared-mechanisms-v1": {
+      "file": "shared-mechanisms-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "7e43770fd59939083c690a7bfffd27101efe65ab4e768482b98fcf821ceaaf2b",
+      "deferred": true
+    },
+    "universal-components-v1": {
+      "file": "universal-components-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "23bbbb78835227fe6642980eec3b44d53747f4296d58122886fa581ea671e5a6",
+      "deferred": true
+    },
+    "universal-flames-v1": {
+      "file": "universal-flames-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "d0fecfe3ca330a93b999cc326edfe10c794d30c418d82062c4519ce43e4c604c",
+      "deferred": true
+    },
+    "ordinary-ferries-v1": {
+      "file": "ordinary-ferries-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "792e5a5e94331b1423b2738cc98e092ed7e0587bab7f81813ddbf400dcb997df",
+      "deferred": true
     }
   },
   "sprites": {
+    "shared-deck": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        37,
+        239,
+        396,
+        146
+      ]
+    },
+    "shared-resonance": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        478,
+        91,
+        254,
+        346
+      ]
+    },
+    "shared-rhythm": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        781,
+        203,
+        360,
+        222
+      ]
+    },
+    "shared-rail-fitting": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        1194,
+        154,
+        303,
+        284
+      ]
+    },
+    "volcanic-shared-deck": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        38,
+        700,
+        395,
+        165
+      ]
+    },
+    "volcanic-shared-resonance": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        471,
+        542,
+        266,
+        373
+      ]
+    },
+    "volcanic-shared-rhythm": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        775,
+        664,
+        370,
+        234
+      ]
+    },
+    "volcanic-shared-rail-fitting": {
+      "asset": "shared-mechanisms-v1",
+      "rect": [
+        1196,
+        613,
+        307,
+        301
+      ]
+    },
+    "shared-vent": {
+      "asset": "universal-components-v1",
+      "rect": [
+        145,
+        128,
+        327,
+        191
+      ]
+    },
+    "shared-compass-ring": {
+      "asset": "universal-components-v1",
+      "rect": [
+        621,
+        18,
+        295,
+        301
+      ]
+    },
+    "shared-spike": {
+      "asset": "universal-components-v1",
+      "rect": [
+        1174,
+        22,
+        170,
+        297
+      ]
+    },
+    "volcanic-shared-vent": {
+      "asset": "universal-components-v1",
+      "rect": [
+        137,
+        477,
+        342,
+        179
+      ]
+    },
+    "volcanic-shared-compass-ring": {
+      "asset": "universal-components-v1",
+      "rect": [
+        622,
+        352,
+        293,
+        303
+      ]
+    },
+    "volcanic-shared-spike": {
+      "asset": "universal-components-v1",
+      "rect": [
+        1172,
+        354,
+        181,
+        302
+      ]
+    },
+    "shared-slide-hero": {
+      "asset": "universal-components-v1",
+      "rect": [
+        115,
+        721,
+        380,
+        269
+      ]
+    },
+    "volcanic-shared-slide-hero": {
+      "asset": "universal-components-v1",
+      "rect": [
+        115,
+        721,
+        380,
+        269
+      ]
+    },
+    "shared-flame-0": {
+      "asset": "universal-flames-v1",
+      "rect": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    "shared-flame-1": {
+      "asset": "universal-flames-v1",
+      "rect": [
+        512,
+        0,
+        512,
+        512
+      ]
+    },
+    "shared-flame-2": {
+      "asset": "universal-flames-v1",
+      "rect": [
+        1024,
+        0,
+        512,
+        512
+      ]
+    },
+    "shared-flame-3": {
+      "asset": "universal-flames-v1",
+      "rect": [
+        0,
+        512,
+        512,
+        512
+      ]
+    },
+    "shared-flame-4": {
+      "asset": "universal-flames-v1",
+      "rect": [
+        512,
+        512,
+        512,
+        512
+      ]
+    },
+    "shared-flame-5": {
+      "asset": "universal-flames-v1",
+      "rect": [
+        1024,
+        512,
+        512,
+        512
+      ]
+    },
+    "volcanic-shared-flame-0": {
+      "asset": "universal-flames-v1",
+      "rect": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    "volcanic-shared-flame-1": {
+      "asset": "universal-flames-v1",
+      "rect": [
+        512,
+        0,
+        512,
+        512
+      ]
+    },
+    "volcanic-shared-flame-2": {
+      "asset": "universal-flames-v1",
+      "rect": [
+        1024,
+        0,
+        512,
+        512
+      ]
+    },
+    "volcanic-shared-flame-3": {
+      "asset": "universal-flames-v1",
+      "rect": [
+        0,
+        512,
+        512,
+        512
+      ]
+    },
+    "volcanic-shared-flame-4": {
+      "asset": "universal-flames-v1",
+      "rect": [
+        512,
+        512,
+        512,
+        512
+      ]
+    },
+    "volcanic-shared-flame-5": {
+      "asset": "universal-flames-v1",
+      "rect": [
+        1024,
+        512,
+        512,
+        512
+      ]
+    },
+    "shared-ferry-left": {
+      "asset": "ordinary-ferries-v1",
+      "rect": [
+        52,
+        197,
+        168,
+        204
+      ]
+    },
+    "shared-ferry-middle": {
+      "asset": "ordinary-ferries-v1",
+      "rect": [
+        220,
+        197,
+        714,
+        204
+      ]
+    },
+    "shared-ferry-right": {
+      "asset": "ordinary-ferries-v1",
+      "rect": [
+        934,
+        197,
+        168,
+        204
+      ]
+    },
+    "shared-ferry-dock": {
+      "asset": "ordinary-ferries-v1",
+      "rect": [
+        1181,
+        79,
+        208,
+        401
+      ]
+    },
+    "volcanic-shared-ferry-left": {
+      "asset": "ordinary-ferries-v1",
+      "rect": [
+        51,
+        658,
+        168,
+        208
+      ]
+    },
+    "volcanic-shared-ferry-middle": {
+      "asset": "ordinary-ferries-v1",
+      "rect": [
+        219,
+        658,
+        715,
+        208
+      ]
+    },
+    "volcanic-shared-ferry-right": {
+      "asset": "ordinary-ferries-v1",
+      "rect": [
+        934,
+        658,
+        168,
+        208
+      ]
+    },
+    "volcanic-shared-ferry-dock": {
+      "asset": "ordinary-ferries-v1",
+      "rect": [
+        1176,
+        540,
+        221,
+        409
+      ]
+    },
     "hero-bare-idle": {
       "asset": "hero-bare-v1",
       "rect": [
@@ -811,6 +1163,24 @@
         906
       ]
     },
+    "shared-gate-frame": {
+      "asset": "rescue-gate-v1",
+      "rect": [
+        36,
+        26,
+        890,
+        917
+      ]
+    },
+    "shared-gate-leaf": {
+      "asset": "rescue-gate-v1",
+      "rect": [
+        949,
+        30,
+        515,
+        906
+      ]
+    },
     "lava-face": {
       "asset": "painted-fluids-v1",
       "rect": [
@@ -1191,6 +1561,76 @@
     }
   },
   "anchors": {
+    "shared-slide-hero": {
+      "feet": 269,
+      "height": 269,
+      "pivot": 190
+    },
+    "volcanic-shared-slide-hero": {
+      "feet": 269,
+      "height": 269,
+      "pivot": 190
+    },
+    "shared-flame-0": {
+      "feet": 499,
+      "height": 350,
+      "pivot": 265.5
+    },
+    "shared-flame-1": {
+      "feet": 499,
+      "height": 433,
+      "pivot": 252.5
+    },
+    "shared-flame-2": {
+      "feet": 500,
+      "height": 477,
+      "pivot": 264
+    },
+    "shared-flame-3": {
+      "feet": 488,
+      "height": 454,
+      "pivot": 287.5
+    },
+    "shared-flame-4": {
+      "feet": 488,
+      "height": 433,
+      "pivot": 283
+    },
+    "shared-flame-5": {
+      "feet": 487,
+      "height": 386,
+      "pivot": 281.5
+    },
+    "volcanic-shared-flame-0": {
+      "feet": 499,
+      "height": 350,
+      "pivot": 265.5
+    },
+    "volcanic-shared-flame-1": {
+      "feet": 499,
+      "height": 433,
+      "pivot": 252.5
+    },
+    "volcanic-shared-flame-2": {
+      "feet": 500,
+      "height": 477,
+      "pivot": 264
+    },
+    "volcanic-shared-flame-3": {
+      "feet": 488,
+      "height": 454,
+      "pivot": 287.5
+    },
+    "volcanic-shared-flame-4": {
+      "feet": 488,
+      "height": 433,
+      "pivot": 283
+    },
+    "volcanic-shared-flame-5": {
+      "feet": 487,
+      "height": 386,
+      "pivot": 281.5
+    },
     "hero-bare-idle": {
       "feet": 499,
       "height": 454,
@@ -1583,6 +2023,78 @@
     }
   },
   "inkBounds": {
+    "shared-flame-0": [
+      178,
+      149,
+      353,
+      499
+    ],
+    "shared-flame-1": [
+      96,
+      66,
+      409,
+      499
+    ],
+    "shared-flame-2": [
+      134,
+      23,
+      394,
+      500
+    ],
+    "shared-flame-3": [
+      127,
+      34,
+      448,
+      488
+    ],
+    "shared-flame-4": [
+      99,
+      55,
+      467,
+      488
+    ],
+    "shared-flame-5": [
+      204,
+      101,
+      359,
+      487
+    ],
+    "volcanic-shared-flame-0": [
+      178,
+      149,
+      353,
+      499
+    ],
+    "volcanic-shared-flame-1": [
+      96,
+      66,
+      409,
+      499
+    ],
+    "volcanic-shared-flame-2": [
+      134,
+      23,
+      394,
+      500
+    ],
+    "volcanic-shared-flame-3": [
+      127,
+      34,
+      448,
+      488
+    ],
+    "volcanic-shared-flame-4": [
+      99,
+      55,
+      467,
+      488
+    ],
+    "volcanic-shared-flame-5": [
+      204,
+      101,
+      359,
+      487
+    ],
     "hero-bare-idle": [
       97,
       45,

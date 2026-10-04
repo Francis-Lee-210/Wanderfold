@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "generatedDate": "2026-10-03",
+  "assets": [
+    {
+      "id": "home-background",
+      "file": "images/home-background-v1.png",
+      "sha256": "3c022b8d55785f032ac6ea86e121a10836c34ec6ffd231ab95aa9b1e027660b5",
+      "tool": "image_gen",
+      "references": [
+        "art/wanderfold-mobile-ui/concepts/2026-10-03/images/home-scene-v1.png"
+      ],
+      "status": "implementation candidate; owner device acceptance pending"
+    },
+    {
+      "id": "menu-frame",
+      "file": "images/menu-frame-v1.png",
+      "sha256": "fb9149c6933934370b4ced253dfe38dbf7f1f705208e924769ec08522df05c5d",
+      "tool": "image_gen",
+      "references": [
+        "art/wanderfold-mobile-ui/concepts/2026-10-03/images/home-scene-v1.png"
+      ],
+      "status": "implementation candidate; owner device acceptance pending"
+    },
+    {
+      "id": "launcher-icon",
+      "file": "images/launcher-icon-v1.png",
+      "sha256": "5f8df0f7f34713c8dd0e94f4584c9c5d41f7d716ac40e12342e0b3c3ef93420d",
+      "tool": "image_gen",
+      "references": [
+        "art/glowworm-cavern/p1/images/c01-a-traveller-v1.png"
+      ],
+      "status": "implementation candidate; owner device acceptance pending"
+    }
+  ]
+}

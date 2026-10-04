@@ -1,3 +1,6 @@
+import '../support/game_audio.dart' show CaptureCueProbe;
+import '../support/touch_controls.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -13,6 +16,7 @@ import 'package:journalocracy_mobile/gameplay/level_hud.dart';
 import 'package:journalocracy_mobile/gameplay/sensor_gameplay_hint.dart';
 import 'package:journalocracy_mobile/presentation/paper_palette.dart';
 import 'package:journalocracy_mobile/preferences/player_preferences.dart';
+import 'package:journalocracy_mobile/levels/component_catalogue.dart';
 
 import 'sectioned_run_test.dart' as fixture;
 import '../campaign/campaign_widget_test.dart' show routeFrames, tapText;
@@ -45,7 +49,11 @@ void main() {
       final device = FakeDevice();
       final c = GlowwormController(
         stage: stage,
-        capture: CavernCapture(device: device, clockUs: () => device.time),
+        capture: CavernCapture(
+          feedbackFactory: CaptureCueProbe.new,
+          device: device,
+          clockUs: () => device.time,
+        ),
         saveCheckpoint: (_) async => true,
         onCompleted: (_) {},
       );
@@ -53,7 +61,9 @@ void main() {
         music: false,
         soundEffects: false,
       );
-      c.assets = await tester.runAsync(GouacheAssets.load);
+      c.assets = await tester.runAsync(
+        () => GouacheAssets.load(chapterCues: true),
+      );
       c.run.inspectSection(1);
       c.run.world.placeAtSafeSupport(x: 54 * 32, feet: 768);
       await tester.pumpWidget(
@@ -79,18 +89,12 @@ void main() {
       }
 
       await sample(.001);
-      expect(
-        find.text('Stay quiet for 2 s. Listening to the cave.'),
-        findsOneWidget,
-      );
+      expect(find.text('Stay quiet for 2 s'), findsOneWidget);
       await captureSensorGame(tester, 'quiet-calibration');
       for (var i = 1; i < 30; i++) {
         await sample(.001);
       }
-      expect(
-        find.text('Stay quiet for 1 s. Listening to the cave.'),
-        findsOneWidget,
-      );
+      expect(find.text('Stay quiet for 1 s'), findsOneWidget);
       expect(c.run.ticks, heldAt);
       expect(c.run.world.cavern!.lampSeconds, 0);
       expect(c.run.world.cavern!.swarms.every((s) => s.remaining == 0), true);
@@ -103,14 +107,26 @@ void main() {
       await sample(.025);
       expect(c.run.world.cavern!.lampSeconds, greaterThan(0));
       expect(c.run.world.cavern!.swarms.any((s) => s.remaining > 0), true);
+      expect(
+        tester.widget<SensorGameplayHint>(find.byType(SensorGameplayHint)).icon,
+        Icons.mic_none,
+      );
+      final slide = c.run.section.document.entities.firstWhere(
+        (e) => e.kind == ComponentKind.slideZone,
+      );
+      c.run.world.placeAtSafeSupport(x: (slide.x + 2) * 32.0, feet: 768);
+      await sample(.001);
+      expect(
+        tester.widget<SensorGameplayHint>(find.byType(SensorGameplayHint)).icon,
+        Icons.screen_rotation,
+      );
+      expect(find.text('Level, then tilt to slide.'), findsOneWidget);
+      await captureSensorGame(tester, 'slide-context-and-flat-hud');
       await c.pause(save: false);
       await c.resume();
       await sample(.001);
       expect(c.preparingSound, true);
-      expect(
-        find.text('Stay quiet for 2 s. Listening to the cave.'),
-        findsOneWidget,
-      );
+      expect(find.text('Stay quiet for 2 s'), findsOneWidget);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
       await tester.pump();
@@ -127,7 +143,11 @@ void main() {
       Completer<void>? pendingSave;
       final c = GlowwormController(
         stage: stage,
-        capture: CavernCapture(author: true, device: FakeDevice()),
+        capture: CavernCapture(
+          feedbackFactory: CaptureCueProbe.new,
+          author: true,
+          device: FakeDevice(),
+        ),
         saveCheckpoint: (_) async {
           await pendingSave?.future;
           return saveSucceeds;
@@ -140,7 +160,9 @@ void main() {
       );
       await prefs.load();
       addTearDown(prefs.dispose);
-      c.assets = await tester.runAsync(GouacheAssets.load);
+      c.assets = await tester.runAsync(
+        () => GouacheAssets.load(chapterCues: true),
+      );
       await tester.pumpWidget(
         PreferencesScope(
           controller: prefs,
@@ -237,7 +259,11 @@ void main() {
       final device = _SlowStopDevice();
       final c = GlowwormController(
         stage: stage,
-        capture: CavernCapture(author: true, device: device),
+        capture: CavernCapture(
+          feedbackFactory: CaptureCueProbe.new,
+          author: true,
+          device: device,
+        ),
         saveCheckpoint: (_) async => true,
         onCompleted: (_) {},
       );
@@ -245,7 +271,9 @@ void main() {
         music: false,
         soundEffects: false,
       );
-      c.assets = await tester.runAsync(GouacheAssets.load);
+      c.assets = await tester.runAsync(
+        () => GouacheAssets.load(chapterCues: true),
+      );
       c.run.inspectSection(2);
       c.run.world.placeAtSafeSupport(x: 330 * 32, feet: 768);
       await tester.pumpWidget(
@@ -270,6 +298,7 @@ void main() {
       expect(c.run.sectionIndex, 3);
       expect(c.run.ferryPhase, FerryPhase.approach);
       expect(c.reconfiguring, true);
+      expect(c.run.paused, false);
       expect(
         find.text('Take a breath'),
         findsNothing,
@@ -281,10 +310,8 @@ void main() {
       expect(c.reconfiguring, false);
       expect(c.run.paused, false);
       expect(tester.takeException(), isNull);
-      expect(find.text('RIGHT'), findsOneWidget);
-      final right = await tester.startGesture(
-        tester.getCenter(find.text('RIGHT')),
-      );
+      expect(movementStick, findsOneWidget);
+      final right = await startJoystick(tester);
       for (var i = 0; i < 100; i++) {
         await tester.pump(const Duration(milliseconds: 16));
       }
@@ -306,7 +333,11 @@ void main() {
       final stage = (await tester.runAsync(fixture.load))!;
       final c = GlowwormController(
         stage: stage,
-        capture: CavernCapture(author: true, device: FakeDevice()),
+        capture: CavernCapture(
+          feedbackFactory: CaptureCueProbe.new,
+          author: true,
+          device: FakeDevice(),
+        ),
         saveCheckpoint: (_) async => true,
         onCompleted: (_) {},
       );
@@ -314,7 +345,9 @@ void main() {
         music: false,
         soundEffects: false,
       );
-      c.assets = await tester.runAsync(() => GouacheAssets.load());
+      c.assets = await tester.runAsync(
+        () => GouacheAssets.load(chapterCues: true),
+      );
       await tester.pumpWidget(
         MaterialApp(
           home: GlowwormPage(
@@ -371,12 +404,18 @@ void main() {
     final c = GlowwormController(
       stage: stage,
       checkpoint: saved,
-      capture: CavernCapture(author: true, device: FakeDevice()),
+      capture: CavernCapture(
+        feedbackFactory: CaptureCueProbe.new,
+        author: true,
+        device: FakeDevice(),
+      ),
       saveCheckpoint: (_) async => true,
       onCompleted: (_) {},
     );
     c.preferences = const PlayerPreferences(music: false, soundEffects: false);
-    c.assets = await tester.runAsync(() => GouacheAssets.load());
+    c.assets = await tester.runAsync(
+      () => GouacheAssets.load(chapterCues: true),
+    );
     await tester.pumpWidget(
       MaterialApp(
         home: GlowwormPage(
@@ -393,11 +432,9 @@ void main() {
     expect(c.run.ferryPhase, FerryPhase.shore);
     expect(c.run.boatX + 90, lessThan(117 * 32));
     expect(c.run.player.x, lessThan(117 * 32));
-    expect(find.text('RIGHT'), findsOneWidget);
-    expect(find.text('JUMP'), findsOneWidget);
-    final finger = await tester.startGesture(
-      tester.getCenter(find.text('RIGHT')),
-    );
+    expect(movementStick, findsOneWidget);
+    expect(controlSemantics('JUMP'), findsOneWidget);
+    final finger = await startJoystick(tester);
     for (var i = 0; i < 240 && !c.run.completed; i++) {
       await tester.pump(const Duration(milliseconds: 16));
     }
@@ -423,7 +460,11 @@ void main() {
       final stage = (await tester.runAsync(fixture.load))!;
       final c = GlowwormController(
         stage: stage,
-        capture: CavernCapture(author: true, device: FakeDevice()),
+        capture: CavernCapture(
+          feedbackFactory: CaptureCueProbe.new,
+          author: true,
+          device: FakeDevice(),
+        ),
         saveCheckpoint: (_) async => true,
         onCompleted: (_) {},
       );
@@ -431,7 +472,9 @@ void main() {
         music: false,
         soundEffects: false,
       );
-      c.assets = await tester.runAsync(() => GouacheAssets.load());
+      c.assets = await tester.runAsync(
+        () => GouacheAssets.load(chapterCues: true),
+      );
       await tester.pumpWidget(
         MaterialApp(
           home: GlowwormPage(
@@ -457,9 +500,7 @@ void main() {
       await tester.pump();
       await tester.pump();
       final start = c.run.player.x;
-      final finger = await tester.startGesture(
-        tester.getCenter(find.text('RIGHT')),
-      );
+      final finger = await startJoystick(tester);
       for (var i = 0; i < 12; i++) {
         await tester.pump(const Duration(milliseconds: 16));
       }

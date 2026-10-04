@@ -15,7 +15,7 @@ import 'package:journalocracy_mobile/gameplay/glowworm/cavern_capture.dart';
 
 import '../support/sensor_capture.dart' show loadSensorCaptureFonts;
 import '../sensors/sensor_session_test.dart' show FakeDevice;
-import '../support/game_audio.dart' show AudioProbe;
+import '../support/game_audio.dart' show AudioProbe, CaptureCueProbe;
 import 'route_test.dart' show loadStage, drive, sound;
 
 void main() {
@@ -27,7 +27,11 @@ void main() {
       final stage = await loadStage();
       final controller = RoundDoorController(
         stage: stage,
-        capture: CavernCapture(author: true, device: FakeDevice()),
+        capture: CavernCapture(
+          feedbackFactory: CaptureCueProbe.new,
+          author: true,
+          device: FakeDevice(),
+        ),
         audio: AudioProbe(),
         saveCheckpoint: (_) async => true,
         onCompleted: (_) {},

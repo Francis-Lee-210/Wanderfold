@@ -4,6 +4,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/gameplay/audio/audioplayers_game_audio.dart';
 import 'package:journalocracy_mobile/gameplay/audio/game_audio.dart';
+import 'package:journalocracy_mobile/gameplay/audio/background_music.dart';
 import 'package:journalocracy_mobile/preferences/player_preferences.dart';
 
 class PlayerProbe extends Fake implements AudioPlayer {
@@ -102,7 +103,10 @@ void main() {
       'audio/mechanism-success.wav',
       'audio/completion.wav',
     });
-    expect(players.expand((p) => p.volumes), everyElement(.35));
+    expect(players.first.volumes, [
+      backgroundMusicVolume('audio/ambient.wav', 35),
+    ]);
+    expect(players.skip(1).expand((p) => p.volumes), everyElement(.35));
     expect(players.first.context!.iOS.category, AVAudioSessionCategory.ambient);
     expect(players.first.context!.android.isSpeakerphoneOn, isFalse);
     await audio.configure(
@@ -147,15 +151,21 @@ void main() {
   test(
     'regional crossfade uses one extra player; stop cancels the overlap',
     () async {
-      await audio.setAmbience('audio/scenic-forest.wav');
+      await audio.setAmbience('audio/chapter5-birds.wav');
       await audio.setScene(active: true, music: true);
-      expect(players.first.plays, ['audio/scenic-forest.wav']);
-      await audio.setAmbience('audio/scenic-dunes.wav');
+      expect(players.first.plays, ['audio/chapter5-birds.wav']);
+      await audio.setAmbience('audio/scenic-dunes-sea.wav');
       expect(players, hasLength(5));
-      expect(players[4].plays, ['audio/scenic-dunes.wav']);
+      expect(players[4].plays, ['audio/scenic-dunes-sea.wav']);
       expect(players.first.audible, false);
       expect(players[4].audible, true);
-      expect(players[4].volumes.last, .7);
+      final birds = backgroundMusicVolume('audio/chapter5-birds.wav', 70);
+      final sea = backgroundMusicVolume('audio/scenic-dunes-sea.wav', 70);
+      expect(players.first.volumes[10], closeTo(birds * .5, 1e-9));
+      expect(players[4].volumes[10], closeTo(sea * .5, 1e-9));
+      expect(players[4].volumes.last, sea);
+      await audio.configure(const PlayerPreferences(volume: 35));
+      expect(players[4].volumes.last, sea / 2);
       final switching = audio.setAmbience('audio/scenic-sea.wav');
       await Future<void>.delayed(const Duration(milliseconds: 30));
       final stopped = audio.stop();
@@ -180,6 +190,10 @@ void main() {
     expect(duet.configuredRelease, ReleaseMode.stop);
     expect(duet.positions, [const Duration(milliseconds: 2750)]);
     expect(duet.audible, true);
+    expect(
+      duet.volumes.last,
+      backgroundMusicVolume('audio/scenic-duet.wav', 70),
+    );
     await audio.stop();
     expect(players.every((p) => !p.audible), true);
     await audio.setScene(active: true, music: false);

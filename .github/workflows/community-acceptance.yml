@@ -58,10 +58,16 @@ jobs:
         run: npx playwright install --with-deps chromium webkit
       - name: Run authenticated community journeys against PostgreSQL
         run: npm run test:community-browser --workspace @journalocracy/web
+      - name: Check Community recovery, navigation and report evidence in both browsers
+        run: npm run test:community-recovery --workspace @journalocracy/web
+        env:
+          EVIDENCE_DIR: ${{ github.workspace }}/docs/evidence/2026-10-04-community-reliability
       - name: Upload browser evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: issue-106-community-browser-evidence
-          path: docs/evidence/2026-10-03-issue106/
+          name: community-browser-evidence
+          path: |
+            docs/evidence/2026-10-03-issue106/
+            docs/evidence/2026-10-04-community-reliability/
           if-no-files-found: ignore

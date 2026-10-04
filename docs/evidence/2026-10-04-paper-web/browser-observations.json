@@ -1,0 +1,84 @@
+{
+  "browser": "Codex in-app browser",
+  "environment": "Fictional loopback fixtures only",
+  "mobilePages": {
+    "width": 390,
+    "height": 844,
+    "pages": [
+      "login",
+      "home",
+      "community",
+      "forum",
+      "rankings",
+      "reports"
+    ],
+    "horizontalOverflow": false
+  },
+  "narrowHome": {
+    "width": 360,
+    "height": 780,
+    "horizontalOverflow": false
+  },
+  "editorBreakpoints": [
+    {
+      "columns": "207px 581px 236px",
+      "contentWidth": 1024,
+      "editorDisplay": "grid",
+      "fallbackDisplay": "none",
+      "height": 768,
+      "saveVisible": true,
+      "width": 1024
+    },
+    {
+      "columns": "178px 514px 208px",
+      "contentWidth": 900,
+      "editorDisplay": "grid",
+      "fallbackDisplay": "none",
+      "height": 600,
+      "saveVisible": true,
+      "width": 900
+    },
+    {
+      "columns": "178px minmax(0px, 1fr) 208px",
+      "contentWidth": 899,
+      "editorDisplay": "none",
+      "fallbackDisplay": "block",
+      "height": 600,
+      "saveVisible": true,
+      "width": 899
+    }
+  ],
+  "reducedMotion": {
+    "overflow": false,
+    "reduceMotion": true,
+    "scenes": [
+      {
+        "height": 702,
+        "progress": "0",
+        "sticky": "relative"
+      },
+      {
+        "height": 780,
+        "progress": "0",
+        "sticky": "relative"
+      },
+      {
+        "height": 780,
+        "progress": "0",
+        "sticky": "relative"
+      }
+    ],
+    "width": 360
+  },
+  "dropdowns": {
+    "nativeSelectCount": 0,
+    "themePointerSelection": "Alpine gouache exposes Scene",
+    "publicationKeyboardSelection": "ArrowDown then Enter selects Moderate",
+    "escape": "Closes listbox while keeping dialog open and combobox focused"
+  },
+  "homeScroll": {
+    "sampleProgress": 0.7076923076923077,
+    "changedImageAndTextTransforms": true,
+    "learnDestination": "/learn#movement"
+  }
+}

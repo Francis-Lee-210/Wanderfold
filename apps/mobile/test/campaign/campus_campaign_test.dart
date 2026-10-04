@@ -107,7 +107,7 @@ void main() {
         ),
       );
       await routeFrames(tester);
-      await tapText(tester, 'Play official levels');
+      await tapText(tester, 'Play Official Levels');
       for (final stage in campus) {
         await tester.tap(
           find.byTooltip(
@@ -191,7 +191,7 @@ void main() {
             tester.widget<FilledButton>(continueButton).onPressed,
             isNotNull,
           );
-          expectClearHud(tester, library.byId('glowworm-cavern').title);
+          expectClearHud(tester, '5-1 · Sheep Trail');
           expect(find.byType(LevelMenuPanel), findsOneWidget);
           await captureSensorGame(tester, 'campus-next-chapter-five');
           break;
@@ -226,7 +226,10 @@ void main() {
           await tapText(tester, 'Back to pause');
           await tapText(tester, 'Settings');
           expect(find.byType(PreferencesPage), findsOneWidget);
-          await tapText(tester, 'Jump on the left');
+          await tapText(tester, 'Controls');
+          await tapText(tester, 'Swap control sides');
+          await tapText(tester, 'Save');
+          await tapText(tester, 'Back');
           expect(prefs.value.mirrorControls, true);
           await tester.pageBack();
           await routeFrames(tester);
