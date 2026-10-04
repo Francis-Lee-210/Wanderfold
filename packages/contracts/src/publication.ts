@@ -1,3 +1,4 @@
+import type { AvatarId } from './avatars.js';
 import type { ChannelSource } from './catalogue.js';
 
 export const PUBLICATION_DIFFICULTIES = ['gentle', 'moderate', 'demanding'] as const;
@@ -12,6 +13,7 @@ export type CommunityReportCategory = typeof COMMUNITY_REPORT_CATEGORIES[number]
 export interface PublicAuthor {
   readonly id: string;
   readonly displayName: string;
+  readonly avatarId?: AvatarId;
   readonly bio: string;
 }
 export interface AuthorProfile extends PublicAuthor { readonly revision: number }

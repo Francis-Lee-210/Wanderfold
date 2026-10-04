@@ -1,7 +1,7 @@
 import type { FastifyInstance, FastifyRequest } from 'fastify'
 import type { Services } from '../services.js'
 import { exactBody, uuid } from '../http/errors.js'
-import { listInput, versionNumber } from './input.js'
+import { avatarQuery, listInput, versionNumber } from './input.js'
 
 type Identity = (request: FastifyRequest) => Promise<{ id: string }>
 type IdParams = { Params: { id: string } }
@@ -36,9 +36,9 @@ export async function publishingRoutes(app: FastifyInstance, services: Services,
 
   app.get('/api/v1/community/publications', async request => { await readPublic(request); return publishing.browse(request.query) })
   app.get<IdParams>('/api/v1/community/authors/:id', async request => { await readPublic(request); return publishing.publicAuthor(uuid(request.params.id)) })
-  app.get<IdParams>('/api/v1/community/publications/:id', async request => { await readPublic(request); return publishing.publicVersion(uuid(request.params.id)) })
+  app.get<IdParams>('/api/v1/community/publications/:id', async request => { await readPublic(request); return publishing.publicVersion(uuid(request.params.id), undefined, avatarQuery(request.query)) })
   app.get<IdParams>('/api/v1/community/publications/:id/versions', async request => { await readPublic(request); const query = listInput(request.query); return publishing.publicHistory(uuid(request.params.id), query.cursor, query.excludeAssetPack) })
-  app.get<VersionParams>('/api/v1/community/publications/:id/versions/:number', async request => { await readPublic(request); return publishing.publicVersion(uuid(request.params.id), versionNumber(request.params.number)) })
+  app.get<VersionParams>('/api/v1/community/publications/:id/versions/:number', async request => { await readPublic(request); return publishing.publicVersion(uuid(request.params.id), versionNumber(request.params.number), avatarQuery(request.query)) })
   app.post<VersionParams>('/api/v1/community/publications/:id/versions/:number/reports', { bodyLimit: 8192 }, async (request, reply) => {
     const result = await publishing.report(await write(request, 'report', 20, 86400), uuid(request.params.id), versionNumber(request.params.number), request.body)
     return reply.code(result.created ? 201 : 200).send(result)

@@ -66,7 +66,7 @@ describe('optional Paper list filter', () => {
   })
 
   it('filters public, history, review and report queries through their selected immutable versions', async () => {
-    const publication = { findFirst: vi.fn().mockResolvedValue({ id: 'publication', author: { id: 'author', displayName: 'Fixture author', bio: '' } }), findMany: vi.fn().mockResolvedValue([]) }
+    const publication = { findFirst: vi.fn().mockResolvedValue({ id: 'publication', author: { id: 'author', displayName: 'Fixture author', bio: '', user: { image: null } } }), findMany: vi.fn().mockResolvedValue([]) }
     const publicationVersion = { findMany: vi.fn().mockResolvedValue([]) }
     const communityReport = { findMany: vi.fn().mockResolvedValue([]) }
     const db = { publication, publicationVersion, communityReport, $transaction: (work: (transaction: object) => unknown) => work(db) }
@@ -106,7 +106,7 @@ describe('optional Paper list filter', () => {
   })
 
   it('redacts a fixed Paper attachment without removing forum text or replies', async () => {
-    const row = { id: 'post', title: 'Discussion', body: 'Keep this discussion.', revision: 1, authorUserId: 'author', author: { username: 'reader', authorProfile: null }, createdAt: clock(), updatedAt: clock(), deletedAt: null, _count: { comments: 7 }, linkedPublication: { id: 'publication', hiddenAt: null, blockedAt: null, currentVersion: { status: 'approved' } }, linkedVersion: { number: 1, snapshot: { title: 'Original Paper title', schemaVersion: 1, assetPackId: paper } } }
+    const row = { id: 'post', title: 'Discussion', body: 'Keep this discussion.', revision: 1, authorUserId: 'author', author: { username: 'reader', image: null, authorProfile: null }, createdAt: clock(), updatedAt: clock(), deletedAt: null, _count: { comments: 7 }, linkedPublication: { id: 'publication', hiddenAt: null, blockedAt: null, currentVersion: { status: 'approved' } }, linkedVersion: { number: 1, snapshot: { title: 'Original Paper title', schemaVersion: 1, assetPackId: paper } } }
     const store = new CommunityStore(database({ forumPost: { findFirst: vi.fn().mockResolvedValue(row), findMany: vi.fn().mockResolvedValue([row]) } }), new Set(), clock)
     expect((await store.listPosts({ excludeAssetPack: paper })).items[0]).toMatchObject({ title: 'Discussion', body: 'Keep this discussion.', replyCount: 7, linkedMap: null })
     expect((await store.getPost('post', undefined, paper)).post.linkedMap).toBeNull()
@@ -114,10 +114,10 @@ describe('optional Paper list filter', () => {
   })
 
   it('filters ranking candidates before counts and pagination, binds cursors and hides internal markers', async () => {
-    const rows = Array.from({ length: 46 }, (_, index) => ({ id: randomUUID(), createdAt: new Date(clock().getTime() + index), currentVersionId: randomUUID(), author: { displayName: 'Fixture author' }, currentVersion: { id: '', number: 1, snapshot: { title: String(index), assetPackId: index < 25 ? paper : cave } } }))
+    const rows = Array.from({ length: 46 }, (_, index) => ({ id: randomUUID(), createdAt: new Date(clock().getTime() + index), currentVersionId: randomUUID(), author: { displayName: 'Fixture author', user: { image: null } }, currentVersion: { id: '', number: 1, snapshot: { title: String(index), assetPackId: index < 25 ? paper : cave } } }))
     for (const row of rows) row.currentVersion.id = row.currentVersionId
     const snapshots = new Map<string, { id: string; sort: string; items: unknown[] }>()
-    const publications = vi.fn(async ({ where, include }: { where: { id?: { in: string[] }; currentVersion: { is: { snapshot?: unknown } } }; include?: unknown }) => rows.filter(row => (!where.id || where.id.in.includes(row.id)) && (!where.currentVersion.is.snapshot || row.currentVersion.snapshot.assetPackId !== paper)).map(row => include ? row : { id: row.id, currentVersionId: row.currentVersionId }))
+    const publications = vi.fn(async ({ where, include }: { where: { id?: { in: string[] }; currentVersion: { is: { snapshot?: unknown } } }; include?: unknown }) => rows.filter(row => (!where.id || where.id.in.includes(row.id)) && (!where.currentVersion.is.snapshot || row.currentVersion.snapshot.assetPackId !== paper)).map(row => include ? row : { id: row.id, currentVersionId: row.currentVersionId, author: { user: row.author.user } }))
     const votes = vi.fn().mockResolvedValue([])
     const db = database({ publication: { findMany: publications }, mapVote: { groupBy: votes }, playerMapReview: { groupBy: vi.fn().mockResolvedValue([]) }, communityRankingSnapshot: { deleteMany: vi.fn(), create: vi.fn(async ({ data }: { data: { sort: string; items: unknown[] } }) => { const row = { id: randomUUID(), ...data }; snapshots.set(row.id, row); return row }), findFirst: vi.fn(async ({ where }: { where: { id: string } }) => snapshots.get(where.id)) } })
     const store = new CommunityStore(db, new Set(), clock)

@@ -2,7 +2,7 @@ import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import type { BetterAuthPlugin } from 'better-auth'
 import { APIError, createAuthEndpoint, createEmailVerificationToken, getSessionFromCtx } from 'better-auth/api'
 import { setSessionCookie } from 'better-auth/cookies'
-import { isCreationPasswordValid, PASSWORD_POLICY_ERROR } from '@journalocracy/contracts'
+import { avatarIdFromImage, isCreationPasswordValid, PASSWORD_POLICY_ERROR } from '@journalocracy/contracts'
 import type { AppConfig } from '../config.js'
 import type { Database } from '../database.js'
 import type { Prisma, User } from '../generated/prisma/client.js'
@@ -62,7 +62,7 @@ export async function accountView(database: Database, config: AppConfig, id: str
   const current = await database.user.findUnique({ where: { id }, include: { emailChange: true } })
   if (!current) throw new APIError('UNAUTHORIZED', { code: 'UNAUTHENTICATED', message: 'Sign in to continue' })
   return {
-    id: current.id, name: current.name, username: current.username,
+    id: current.id, name: current.name, username: current.username, avatarId: avatarIdFromImage(current.image),
     email: current.emailEnabled ? current.email : null,
     emailVerified: current.emailEnabled && current.emailVerified,
     pendingEmail: current.emailChange && current.emailChange.expiresAt > new Date() ? current.emailChange.email : null,

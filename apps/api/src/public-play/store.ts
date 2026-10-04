@@ -6,7 +6,7 @@ import { ApiError, exactBody, uuid } from '../http/errors.js'
 import { credentialHash, newPlaytestToken } from '../playtests/credentials.js'
 import { LOCAL_PLAYTEST_RUNTIME } from '../playtests/runtime.js'
 import { snapshotDocument } from '../playtests/documents.js'
-import { approvedView, publicAuthor } from '../publishing/views.js'
+import { approvedView, legacyPublicAuthor } from '../publishing/views.js'
 import { versionListFilter } from '../snapshots/list-filter.js'
 import { listInput, versionNumber } from '../publishing/input.js'
 import { checkSnapshotReport } from '../snapshots/report.js'
@@ -36,7 +36,7 @@ export class PublicPlayStore {
       if (await transaction.publicationPlayGrant.count({ where: { versionId, expiresAt: { gt: now } } }) >= PUBLIC_PLAY_LIMITS.activeGrantsPerVersion) throw new ApiError(409, 'PUBLIC_PLAY_CAPACITY', 'This version has reached its active play-entry limit. Try again later.')
       const token = newPlaytestToken()
       const grant = await transaction.publicationPlayGrant.create({ data: { publicationId, versionId, tokenHash: credentialHash(token), createdAt: now, expiresAt: new Date(now.getTime() + PUBLIC_PLAY_LIMITS.lifetimeMs) } })
-      return { id: publicationId, author: publicAuthor(version.publication.author), version: approvedView(version), document: checked.document, resultGrant: { id: grant.id, token, createdAt: now.toISOString(), expiresAt: grant.expiresAt.toISOString() } }
+      return { id: publicationId, author: legacyPublicAuthor(version.publication.author), version: approvedView(version), document: checked.document, resultGrant: { id: grant.id, token, createdAt: now.toISOString(), expiresAt: grant.expiresAt.toISOString() } }
     }, { maxWait: 10000, timeout: 10000 })
   }
   async report(grantId: string, token: string, value: unknown) {

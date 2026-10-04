@@ -105,3 +105,23 @@ describe('community browser transport and fixed identities', () => {
     await expect(api({ items: rows, nextCursor }).playResults(id, submission, nextCursor)).rejects.toThrow('inconsistent')
   })
 })
+
+
+it('opts into portraits and validates the public avatar catalogue without accepting private fields', async () => {
+  const value = await fixture()
+  const response = { ...value.publicDetail, author: { ...author, avatarId: '52-summit' } }
+  const request = vi.fn().mockResolvedValue(response)
+  const client = new CommunityApi({ request })
+  expect((await client.publicDetail(id, 1)).author.avatarId).toBe('52-summit')
+  expect(request).toHaveBeenCalledWith(`/api/v1/community/publications/${id}/versions/1?avatars=1`)
+  request.mockResolvedValue({ items: [{ id, author: response.author, version: value.version }], nextCursor: null })
+  const query = new URLSearchParams('q=paper')
+  expect((await client.browse(query)).items[0].author.avatarId).toBe('52-summit')
+  expect(request).toHaveBeenLastCalledWith('/api/v1/community/publications?q=paper&avatars=1&excludeAssetPack=paper-theatre-v1')
+  expect(query.has('avatars')).toBe(false)
+  expect(query.has('excludeAssetPack')).toBe(false)
+  for (const avatarId of ['https://external.invalid/avatar.png', 'missing', null]) {
+    await expect(api({ ...response, author: { ...author, avatarId } }).publicDetail(id)).rejects.toThrow('inconsistent')
+  }
+  await expect(api({ ...response, author: { ...response.author, userId: 'private' } }).publicDetail(id)).rejects.toThrow('inconsistent')
+})

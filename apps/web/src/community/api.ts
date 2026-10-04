@@ -1,5 +1,5 @@
-import { canonicalHash, CHANNELS, COMMUNITY_REPORT_CATEGORIES, parseLevelV1, parseLevelV2, parsePublicPlayResult, playtestDate, playtestHash, playtestId, playtestObject, PUBLICATION_DIFFICULTIES, SUBMISSION_STATES } from '@journalocracy/contracts'
-import type { AuthorProfile, ChannelSource, CommunityReport, LevelDocumentV1, LevelDocumentV2, ManagedPublication, PublicAuthor, PublicPublication, PublicVersion, ReportedContent, Submission } from '@journalocracy/contracts'
+import { isAvatarId, canonicalHash, CHANNELS, COMMUNITY_REPORT_CATEGORIES, parseLevelV1, parseLevelV2, parsePublicPlayResult, playtestDate, playtestHash, playtestId, playtestObject, PUBLICATION_DIFFICULTIES, SUBMISSION_STATES } from '@journalocracy/contracts'
+import type { AvatarId, AuthorProfile, ChannelSource, CommunityReport, LevelDocumentV1, LevelDocumentV2, ManagedPublication, PublicAuthor, PublicPublication, PublicVersion, ReportedContent, Submission } from '@journalocracy/contracts'
 import type { LocalApi } from '../projects/api'
 import { WEB_EXCLUDED_ASSET_PACK } from '../editor/web-availability'
 
@@ -10,23 +10,25 @@ export interface PublicDetail extends PublicPublication { document: LevelDocumen
 export interface ReviewItem { publication: ManagedPublication; submission: Submission; canReview: boolean }
 export interface OwnPublication extends ManagedPublication { latestSubmission: Submission | null }
 export interface BlockedPublication extends OwnPublication { canModerate: boolean }
-export interface ForumPost { id: string; title: string; body: string; author: string; mine: boolean; linkedMap: { id: string; versionNumber: number; title: string } | null; revision: number; replyCount: number; createdAt: string; updatedAt: string; deleted: boolean }
+export interface ForumPost { id: string; title: string; body: string; author: string; avatarId?: AvatarId; mine: boolean; linkedMap: { id: string; versionNumber: number; title: string } | null; revision: number; replyCount: number; createdAt: string; updatedAt: string; deleted: boolean }
 export interface ForumFilters { q?: string; author?: string; publication?: string }
-export interface ForumComment { id: string; floorNumber: number; body: string; deleted: boolean; hidden: boolean; author: string; mine: boolean; replyTo: { id: string; floorNumber: number; author: string; visible: boolean; excerpt: string | null } | null; revision: number; createdAt: string; updatedAt: string }
+export interface ForumComment { id: string; floorNumber: number; body: string; deleted: boolean; hidden: boolean; author: string; avatarId?: AvatarId; mine: boolean; replyTo: { id: string; floorNumber: number; author: string; avatarId?: AvatarId; visible: boolean; excerpt: string | null } | null; revision: number; createdAt: string; updatedAt: string }
 export interface MapFeedback { publicationId: string; currentVersionId: string; voteCount: number; voted: boolean; reviewCount: number; averageRating: number | null; canVote: boolean; canReview: boolean }
-export interface PlayerReview { id: string; rating: number; body: string; author: string; createdAt: string; updatedAt: string; revision: number; mine: boolean }
+export interface PlayerReview { id: string; rating: number; body: string; author: string; avatarId?: AvatarId; createdAt: string; updatedAt: string; revision: number; mine: boolean }
 export interface OwnPlayerReview { id: string; rating: number; body: string; revision: number; deleted: boolean; hidden: boolean }
 export interface ReviewWriteReceipt { publicationId: string; version: number; averageRating: number | null; reviewCount: number; myReview: OwnPlayerReview }
 interface ReportTargetState { id: string; body: string; revision: number; deleted: boolean; hidden: boolean }
-interface ContentReportBase { id: string; targetId: string; reporter: string; reason: 'spam' | 'harassment' | 'inappropriate' | 'other'; details: string; createdAt: string; reportedContent: ReportedContent | null }
+interface ContentReportBase { id: string; targetId: string; reporter: string; avatarId?: AvatarId; reason: 'spam' | 'harassment' | 'inappropriate' | 'other'; details: string; createdAt: string; reportedContent: ReportedContent | null }
 export type ContentReport = ContentReportBase & (
   | { type: 'post'; target: ReportTargetState & { title: string } }
   | { type: 'comment'; target: ReportTargetState & { postId: string; floorNumber: number } }
   | { type: 'review'; target: ReportTargetState & { publicationId: string; version: { number: number }; rating: number } }
 )
-export interface CommunityRanking { sort: 'votes' | 'rating'; formula: 'rating-v1' | null; minimumReviews: number; priorMean: number | null; priorReviews: number | null; items: Array<{ id: string; versionNumber: number; versionId: string; title: string; author: string; votes: number; reviewCount: number; averageRating: number | null; rankingScore: number; createdAt: string }>; nextCursor: string | null }
+export interface CommunityRanking { sort: 'votes' | 'rating'; formula: 'rating-v1' | null; minimumReviews: number; priorMean: number | null; priorReviews: number | null; items: Array<{ id: string; versionNumber: number; versionId: string; title: string; author: string; avatarId?: AvatarId; votes: number; reviewCount: number; averageRating: number | null; rankingScore: number; createdAt: string }>; nextCursor: string | null }
 const invalid = (): never => { throw new Error('The server returned inconsistent community data. Refresh before continuing.') }
 const object = (value: unknown, fields: readonly string[]) => { try { return playtestObject(value, fields) } catch { return invalid() } }
+const avatarObject = (value: unknown, fields: readonly string[]) => object(value, [...fields, ...(value && typeof value === 'object' && Object.hasOwn(value, 'avatarId') ? ['avatarId'] : [])])
+const avatarFields = (row: Record<string, unknown>): { avatarId?: AvatarId } => row.avatarId === undefined ? {} : isAvatarId(row.avatarId) ? { avatarId: row.avatarId } : invalid()
 const integer = (value: unknown, minimum = 1, maximum = 2147483646) => typeof value === 'number' && Number.isInteger(value) && value >= minimum && value <= maximum ? value : invalid()
 const text = (value: unknown, maximum: number, minimum = 0) => typeof value === 'string' && value.length <= maximum && value.trim().length >= minimum ? value : invalid()
 const enumValue = <T extends string>(value: unknown, choices: readonly T[]): T => typeof value === 'string' && choices.includes(value as T) ? value as T : invalid()
@@ -54,29 +56,29 @@ function reportedContent(value: unknown, type: ContentReport['type']): ReportedC
   return { ...base, type }
 }
 function readContentReport(value: unknown): ContentReport {
-  const row = object(value, ['id', 'type', 'targetId', 'reporter', 'reason', 'details', 'createdAt', 'reportedContent', 'target'])
+  const row = avatarObject(value, ['id', 'type', 'targetId', 'reporter', 'reason', 'details', 'createdAt', 'reportedContent', 'target'])
   const type = enumValue(row.type, ['post', 'comment', 'review'] as const)
   const saved = reportedContent(row.reportedContent, type)
   const current = object(row.target, ['id', 'revision', 'body', 'deleted', 'hidden', ...(type === 'post' ? ['title'] : type === 'comment' ? ['postId', 'floorNumber'] : ['publicationId', 'version', 'rating'])])
   if (typeof current.deleted !== 'boolean' || typeof current.hidden !== 'boolean') return invalid()
   const target = { id: playtestId(current.id), body: text(current.body, type === 'post' ? 10000 : type === 'comment' ? 3000 : 2000), revision: integer(current.revision), deleted: current.deleted, hidden: current.hidden }
-  const base = { id: playtestId(row.id), targetId: playtestId(row.targetId), reporter: text(row.reporter, 60, 1), reason: enumValue(row.reason, ['spam', 'harassment', 'inappropriate', 'other'] as const), details: text(row.details, 1000, 5), createdAt: playtestDate(row.createdAt), reportedContent: saved }
+  const base = { id: playtestId(row.id), targetId: playtestId(row.targetId), reporter: text(row.reporter, 60, 1), ...avatarFields(row), reason: enumValue(row.reason, ['spam', 'harassment', 'inappropriate', 'other'] as const), details: text(row.details, 1000, 5), createdAt: playtestDate(row.createdAt), reportedContent: saved }
   if (target.id !== base.targetId || (saved && saved.revision > target.revision)) return invalid()
   if (type === 'post') return { ...base, type, target: { ...target, title: text(current.title, 120, 1) } }
   if (type === 'comment') return { ...base, type, target: { ...target, postId: playtestId(current.postId), floorNumber: integer(current.floorNumber) } }
   return { ...base, type, target: { ...target, publicationId: playtestId(current.publicationId), version: { number: integer(object(current.version, ['number']).number, 1, 200) }, rating: integer(current.rating, 1, 5) } }
 }
 const readForumPost = (value: unknown): ForumPost => {
-  const row = object(value, ['id', 'title', 'body', 'author', 'mine', 'linkedMap', 'revision', 'replyCount', 'createdAt', 'updatedAt', 'deleted'])
+  const row = avatarObject(value, ['id', 'title', 'body', 'author', 'mine', 'linkedMap', 'revision', 'replyCount', 'createdAt', 'updatedAt', 'deleted'])
   const linkedMap = row.linkedMap === null ? null : object(row.linkedMap, ['id', 'versionNumber', 'title'])
   if (typeof row.mine !== 'boolean' || typeof row.deleted !== 'boolean') return invalid()
-  return { id: playtestId(row.id), title: text(row.title, 120), body: text(row.body, 10000), author: text(row.author, 60, 1), mine: row.mine, linkedMap: linkedMap ? { id: playtestId(linkedMap.id), versionNumber: integer(linkedMap.versionNumber, 1, 200), title: text(linkedMap.title, 80) } : null, revision: integer(row.revision), replyCount: integer(row.replyCount, 0), createdAt: playtestDate(row.createdAt), updatedAt: playtestDate(row.updatedAt), deleted: row.deleted }
+  return { id: playtestId(row.id), title: text(row.title, 120), body: text(row.body, 10000), author: text(row.author, 60, 1), ...avatarFields(row), mine: row.mine, linkedMap: linkedMap ? { id: playtestId(linkedMap.id), versionNumber: integer(linkedMap.versionNumber, 1, 200), title: text(linkedMap.title, 80) } : null, revision: integer(row.revision), replyCount: integer(row.replyCount, 0), createdAt: playtestDate(row.createdAt), updatedAt: playtestDate(row.updatedAt), deleted: row.deleted }
 }
 const readForumComment = (value: unknown): ForumComment => {
-  const row = object(value, ['id', 'floorNumber', 'body', 'deleted', 'hidden', 'author', 'mine', 'replyTo', 'revision', 'createdAt', 'updatedAt'])
-  const reply = row.replyTo === null ? null : object(row.replyTo, ['id', 'floorNumber', 'author', 'visible', 'excerpt'])
+  const row = avatarObject(value, ['id', 'floorNumber', 'body', 'deleted', 'hidden', 'author', 'mine', 'replyTo', 'revision', 'createdAt', 'updatedAt'])
+  const reply = row.replyTo === null ? null : avatarObject(row.replyTo, ['id', 'floorNumber', 'author', 'visible', 'excerpt'])
   if (typeof row.deleted !== 'boolean' || typeof row.hidden !== 'boolean' || typeof row.mine !== 'boolean') return invalid()
-  return { id: playtestId(row.id), floorNumber: integer(row.floorNumber), body: text(row.body, 3000), deleted: row.deleted, hidden: row.hidden, author: text(row.author, 60, 1), mine: row.mine as boolean, replyTo: reply ? { id: playtestId(reply.id), floorNumber: integer(reply.floorNumber), author: text(reply.author, 60, 1), visible: typeof reply.visible === 'boolean' ? reply.visible : invalid(), excerpt: reply.excerpt === null ? null : text(reply.excerpt, 180) } : null, revision: integer(row.revision), createdAt: playtestDate(row.createdAt), updatedAt: playtestDate(row.updatedAt) }
+  return { id: playtestId(row.id), floorNumber: integer(row.floorNumber), body: text(row.body, 3000), deleted: row.deleted, hidden: row.hidden, author: text(row.author, 60, 1), ...avatarFields(row), mine: row.mine as boolean, replyTo: reply ? { id: playtestId(reply.id), floorNumber: integer(reply.floorNumber), author: text(reply.author, 60, 1), ...avatarFields(reply), visible: typeof reply.visible === 'boolean' ? reply.visible : invalid(), excerpt: reply.excerpt === null ? null : text(reply.excerpt, 180) } : null, revision: integer(row.revision), createdAt: playtestDate(row.createdAt), updatedAt: playtestDate(row.updatedAt) }
 }
 function readFeedback(value: unknown): MapFeedback {
   const row = object(value, ['publicationId', 'currentVersionId', 'voteCount', 'voted', 'reviewCount', 'averageRating', 'canVote', 'canReview'])
@@ -85,12 +87,12 @@ function readFeedback(value: unknown): MapFeedback {
 }
 const sources = (value: unknown): ChannelSource[] => Array.isArray(value) && value.length <= Object.keys(CHANNELS).length && new Set(value).size === value.length ? value.map(item => enumValue(item, Object.keys(CHANNELS) as ChannelSource[])) : invalid()
 export function readAuthor(value: unknown): PublicAuthor {
-  const row = object(value, ['id', 'displayName', 'bio'])
-  return { id: playtestId(row.id), displayName: text(row.displayName, 60, 1), bio: text(row.bio, 600) }
+  const row = avatarObject(value, ['id', 'displayName', 'bio'])
+  return { id: playtestId(row.id), displayName: text(row.displayName, 60, 1), bio: text(row.bio, 600), ...avatarFields(row) }
 }
 function profile(value: unknown): AuthorProfile | null {
   if (value === null) return null
-  const row = object(value, ['id', 'displayName', 'bio', 'revision']); const { revision, ...author } = row
+  const row = avatarObject(value, ['id', 'displayName', 'bio', 'revision']); const { revision, ...author } = row
   return { ...readAuthor(author), revision: integer(revision) }
 }
 function snapshot(value: unknown, privateRevision = false) {
@@ -238,10 +240,10 @@ export class CommunityApi {
     if (result.id !== publication.id || result.revision !== publication.revision + 1 || (moderator ? result.blockedAt !== null : result.hiddenAt !== null) !== enabled) return invalid()
     return result
   }
-  async browse(query: URLSearchParams) { return visiblePage(page(await this.api.request(`/api/v1/community/publications${webQuery(query)}`), publication), item => item.version.snapshot) }
+  async browse(query: URLSearchParams) { const withAvatars = new URLSearchParams(query); withAvatars.set('avatars', '1'); return visiblePage(page(await this.api.request(`/api/v1/community/publications${webQuery(withAvatars)}`), publication), item => item.version.snapshot) }
   async author(id: string) { const author = readAuthor(object(await this.api.request(`/api/v1/community/authors/${playtestId(id)}`), ['author']).author); return author.id === id ? author : invalid() }
   async publicDetail(id: string, number?: number): Promise<PublicDetail> {
-    const row = object(await this.api.request(`${stagePath(id)}${number === undefined ? '' : `/versions/${integer(number, 1, 200)}`}`), ['id', 'author', 'version', 'document'])
+    const row = object(await this.api.request(`${stagePath(id)}${number === undefined ? '' : `/versions/${integer(number, 1, 200)}`}?avatars=1`), ['id', 'author', 'version', 'document'])
     const result = publication({ id: row.id, author: row.author, version: row.version })
     if (result.id !== id || (number !== undefined && result.version.number !== number)) return invalid()
     return { ...result, document: await checkedDocument(row.document, result.version.snapshot) }
@@ -325,9 +327,9 @@ export class CommunityApi {
     const result = object(await this.api.request(`${path}${cursorQuery(cursor)}`), ['publicationId', 'version', 'current', 'averageRating', 'reviewCount', 'items', 'nextCursor', ...(mine ? ['canReview', 'myReview'] : [])])
     if (!Array.isArray(result.items) || !(result.nextCursor === null || typeof result.nextCursor === 'string') || typeof result.current !== 'boolean') return invalid()
     const items: PlayerReview[] = result.items.map(value => {
-      const row = object(value, ['id', 'rating', 'body', 'author', 'createdAt', 'updatedAt', 'revision', 'mine'])
+      const row = avatarObject(value, ['id', 'rating', 'body', 'author', 'createdAt', 'updatedAt', 'revision', 'mine'])
       if (typeof row.mine !== 'boolean') return invalid()
-      return { id: playtestId(row.id), rating: integer(row.rating, 1, 5), body: text(row.body, 2000, 1), author: text(row.author, 60, 1), createdAt: playtestDate(row.createdAt), updatedAt: playtestDate(row.updatedAt), revision: integer(row.revision), mine: row.mine }
+      return { id: playtestId(row.id), rating: integer(row.rating, 1, 5), body: text(row.body, 2000, 1), author: text(row.author, 60, 1), ...avatarFields(row), createdAt: playtestDate(row.createdAt), updatedAt: playtestDate(row.updatedAt), revision: integer(row.revision), mine: row.mine }
     })
     const avg = result.averageRating
     const base = { publicationId: playtestId(result.publicationId), version: integer(result.version, 1, 200), current: result.current, averageRating: avg === null ? null : typeof avg === 'number' && avg >= 1 && avg <= 5 ? avg : invalid(), reviewCount: integer(result.reviewCount, 0), items, nextCursor: result.nextCursor as string | null }
@@ -348,8 +350,8 @@ export class CommunityApi {
     const row = object(await this.api.request(`/api/v1/community/rankings${webQuery(query)}`), ['sort', 'formula', 'minimumReviews', 'priorMean', 'priorReviews', 'items', 'nextCursor'])
     if (row.sort !== sort || !Array.isArray(row.items)) return invalid()
     const items = row.items.map(value => {
-      const item = object(value, ['id', 'versionNumber', 'versionId', 'title', 'author', 'votes', 'reviewCount', 'averageRating', 'rankingScore', 'createdAt'])
-      return { id: playtestId(item.id), versionNumber: integer(item.versionNumber, 1, 200), versionId: playtestId(item.versionId), title: text(item.title, 80), author: text(item.author, 60, 1), votes: integer(item.votes, 0), reviewCount: integer(item.reviewCount, 0), averageRating: item.averageRating === null ? null : typeof item.averageRating === 'number' ? item.averageRating : invalid(), rankingScore: typeof item.rankingScore === 'number' ? item.rankingScore : invalid(), createdAt: playtestDate(item.createdAt) }
+      const item = avatarObject(value, ['id', 'versionNumber', 'versionId', 'title', 'author', 'votes', 'reviewCount', 'averageRating', 'rankingScore', 'createdAt'])
+      return { id: playtestId(item.id), versionNumber: integer(item.versionNumber, 1, 200), versionId: playtestId(item.versionId), title: text(item.title, 80), author: text(item.author, 60, 1), ...avatarFields(item), votes: integer(item.votes, 0), reviewCount: integer(item.reviewCount, 0), averageRating: item.averageRating === null ? null : typeof item.averageRating === 'number' ? item.averageRating : invalid(), rankingScore: typeof item.rankingScore === 'number' ? item.rankingScore : invalid(), createdAt: playtestDate(item.createdAt) }
     })
     if (!(row.nextCursor === null || (typeof row.nextCursor === 'string' && /^[0-9a-f-]{36}:(20|40|60|80|100|120|140|160|180)$/i.test(row.nextCursor)))) return invalid()
     return { sort, formula: row.formula === null ? null : 'rating-v1', minimumReviews: integer(row.minimumReviews, 0), priorMean: row.priorMean === null ? null : Number(row.priorMean), priorReviews: row.priorReviews === null ? null : integer(row.priorReviews, 0), items, nextCursor: row.nextCursor as string | null }

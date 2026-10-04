@@ -158,7 +158,7 @@ export default function WorkshopApp() {
   }, [account, view, entry.token])
   // The sender is excluded from delivery. A separate channel would notify this
   // page too and invalidate the session check completing its own sign-in.
-  function changed() { sessionChannel.current?.postMessage('changed') }
+  function changed(reason = 'changed') { sessionChannel.current?.postMessage(reason) }
   const open = (record: ServerDraft) => {
     if (!sessionConfirmed.current || !account || account.id !== knownAccount.current?.id || viewRef.current.key !== view.key) return false
     const current = viewRef.current
@@ -184,7 +184,7 @@ export default function WorkshopApp() {
     if (sessionConfirmed.current && requested.type === 'project' && !requested.record && viewRef.current.key === requested.key) setProjectLoadAttempt(value => value + 1)
   }
   async function signOut() { await localApi.auth('sign-out', {}); clearPlaytestAccess(); changed(); await refreshAccount() }
-  async function identityChanged() { changed(); await refreshAccount() }
+  async function identityChanged(reason?: 'avatar') { changed(reason); await refreshAccount() }
   async function authenticated(confirmed: Account) {
     const requested = view
     const current = () => mounted.current && viewRef.current.key === requested.key
