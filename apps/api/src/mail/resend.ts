@@ -2,9 +2,11 @@ import { createCipheriv, createDecipheriv, createHash, randomBytes, randomUUID }
 import type { AppConfig } from '../config.js'
 import type { Database } from '../database.js'
 import { MailCapture, type CapturedMail } from './capture.js'
+import { renderMail } from './template.js'
 
 type Message = Pick<CapturedMail, 'to' | 'subject' | 'url'>
-type Envelope = { from: string; to: string[]; subject: string; text: string }
+// Older encrypted queue entries contain only text and must remain deliverable.
+type Envelope = { from: string; to: string[]; subject: string; text: string; html?: string }
 type Job = { id: string; payload: string; attempts: number }
 type Event = { code: string; jobId?: string; attempt?: number }
 const lifetime = 45 * 60 * 1000
@@ -54,7 +56,7 @@ export class ResendMail extends MailCapture {
     const url = new URL(message.url)
     if (!this.allowedOrigins.includes(url.origin) || url.username || url.password || !message.to || message.to.length > 320 || /[\r\n]/.test(message.to + message.subject) || message.subject.length > 160) throw new Error('Invalid transactional email')
     const id = randomUUID()
-    const envelope = { from: this.provider.from, to: [message.to], subject: message.subject, text: `${message.subject}\n\n${message.url}\n\nThis link expires within one hour. If you did not request it, ignore this email.` }
+    const envelope = { from: this.provider.from, to: [message.to], subject: message.subject, ...renderMail(message) }
     const now = new Date()
     await this.database.mailOutbox.create({ data: { id, payload: sealMail(envelope, this.provider.encryptionKey, id), createdAt: now, nextAttempt: now, expiresAt: new Date(now.getTime() + lifetime) } })
   }
