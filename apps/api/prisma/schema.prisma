@@ -452,6 +452,7 @@ model CommunityContentReport {
   playerReview   PlayerMapReview? @relation(fields: [playerReviewId], references: [id], onDelete: Cascade)
   reason         String           @db.VarChar(40)
   details        String           @db.VarChar(1000)
+  reportedContent Json?           @map("reported_content")
   status         String           @default("open") @db.VarChar(20)
   createdAt      DateTime         @default(now()) @map("created_at")
   resolvedAt     DateTime?        @map("resolved_at")

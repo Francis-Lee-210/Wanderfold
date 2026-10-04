@@ -54,6 +54,42 @@ link can be pasted into the implemented mobile public-play entry below. Temporar
 mobile playtests remain separate through Web **Playtest & results** and mobile
 **Enter workshop playtest** (PIN/QR), in normal as well as debug builds.
 
+## Discuss and review Community stages
+
+Open **Forum** to search conversation titles and post text. **Public author name**
+matches the byline visible to readers. **Filter by public map** includes discussions
+about all approved versions of that Publication. **Search maps / Load more maps**
+are shared by the filter and the new-post attachment picker. Search conditions
+remain in the address for sharing and Back/Forward. Each new search starts at the
+first page; **More conversations** continues the current filters.
+
+Choose **Write a post**, enter a title and plain-text post, and optionally connect
+an approved map version. Searching again does not change the selected attachment.
+The fixed link cannot be replaced by editing the post. In a discussion, comments
+and replies receive consecutive floor numbers; removed floors keep placeholders.
+A suspended or uncertain **Post reply** keeps its original body, target and request
+ID. **Retry this floor** explicitly checks that same request and avoids a duplicate
+floor. **Discard retry and edit** releases the pending payload for a new attempt.
+
+On a stage's fixed-version page, **Recommend this map** changes its Publication
+vote. **Publish review / Update review** saves a rating and text for the displayed
+version. Session checks and background reads preserve unsaved rating/text. During
+an unconfirmed session the writing controls are hidden; **Check connection /
+session** restores the same account's draft. A confirmed account switch clears it.
+
+A successful save/remove receipt confirms the change immediately, even if the
+subsequent feedback refresh fails. Use **Refresh player feedback** to retry the
+read. An uncertain save or concurrent edit offers **Reload saved review**; it
+updates the saved revision and retains your input for an explicit next submission.
+
+Leaving a post, reply, floor edit or review draft asks **Keep editing / Discard
+changes and leave**, including Back, changed query links, local form replacement
+and sign-out. Browser refresh/close uses the native warning. Successful submission
+clears the reminder for that form. Drafts are retained in memory during same-account
+recovery; discarded pages are not restored from browser storage. Community sign-in
+links return to the original validated path, search and floor anchor after the
+server confirms sign-in, including verification/recovery callbacks.
+
 ## Play on mobile and inspect received results
 
 1. Open **Published stages** on mobile to browse/search/filter reviewed maps, or
@@ -117,6 +153,21 @@ setting is retained. Public details stay unavailable until both restrictions are
 cleared. A moderator can also open **Moderate this publication** from a public
 detail page. Review/report decisions remain unchanged by visibility actions.
 
+## Inspect reported Community text
+
+Configured administrators open **Content reports** for post, floor and player-review
+reports. **Reported content** shows the text and revision accepted by the server
+with the report, plus a post title or review stars when applicable. **Current
+content** shows the latest text, revision and deleted/hidden status. Edits, deletion
+and hiding do not replace the original evidence. Historical reports explicitly say
+that their text at report time was not saved; current text is not a substitute.
+
+Enter a **Decision note**, then **Hide content and resolve** or **Dismiss report**.
+Already hidden content offers **Resolve hidden content**. The queue loads further
+pages automatically after the current batch is handled; **Load more reports** also
+allows advancing before that. Failed reads keep loaded reports and decision notes
+and offer **Retry more reports**. An empty queue is shown only after its final page.
+
 ## Modification boundaries
 
 | File/module | Responsibility |
@@ -130,6 +181,10 @@ detail page. Review/report decisions remain unchanged by visibility actions.
 | `ModerationPages.tsx`, `BlockedPublications.tsx` | Independent review, report resolution and block recovery |
 | `ui.tsx`, `community.css` | Focus-managed modal, shared-renderer preview and paper layout |
 | `navigation.ts`, `CommunityApp.tsx` | Bounded frontend routes and account/session gating |
+| `leave-guard.tsx`, `signin-return.ts` | Shared dirty-form navigation, native unload warning and validated account return |
+| `CommunityForum.tsx`, `PublicMapPicker.tsx` | Filtered forum/floors, fixed-map selection and readable paginated report queue |
+| `CommunityFeedback.tsx` | Publication votes, fixed-version review drafts and acknowledged revision recovery |
+| `apps/api/src/community/`, `packages/contracts/src/community.ts` | Forum/filter permissions and server-owned immutable report evidence |
 | `apps/api/src/publishing/` | Authoritative permissions, transitions, locks and privacy projections |
 | `PublicPlayResults.tsx` | Owner-only fixed-version completion view and server cursor pagination |
 | `apps/mobile/lib/public_play/` | Reviewed browsing, fixed-map validation, separate public grant and durable completion delivery |
