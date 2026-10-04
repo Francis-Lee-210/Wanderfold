@@ -11,6 +11,7 @@ export * from './catalogue.js';
 export * from './level-v2.js';
 export * from './playtest.js';
 export * from './publication.js';
+export * from './community.js';
 export * from './public-play.js';
 
 export * from './themes.js';

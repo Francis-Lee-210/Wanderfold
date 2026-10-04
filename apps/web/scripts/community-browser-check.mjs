@@ -244,8 +244,10 @@ async function journey(browserType, browserName, document) {
     await memberPage.reload({ waitUntil: 'networkidle' })
     const editableFloor = memberPage.locator('#floor-3')
     await editableFloor.getByRole('button', { name: 'Edit', exact: true }).click()
+    const floorEdit = memberPage.getByLabel('Edit floor #3')
+    const floorEditForm = memberPage.locator('form').filter({ has: floorEdit })
     const editBody = `${browserName} retained floor edit after a failed connection.`
-    await editableFloor.getByLabel('Edit floor #3').fill(editBody)
+    await floorEdit.fill(editBody)
     const commentUrl = `${authUrl}/api/v1/community/forum/comments/${continued.items[0].id}`
     let failEdit = true
     await memberPage.route(commentUrl, async route => {
@@ -254,13 +256,13 @@ async function journey(browserType, browserName, document) {
         await route.abort('failed')
       } else await route.continue()
     })
-    await editableFloor.getByRole('button', { name: 'Save floor edit' }).click()
-    await editableFloor.getByRole('alert').waitFor()
-    assert.equal(await editableFloor.getByLabel('Edit floor #3').inputValue(), editBody, 'A failed floor edit retains its text')
+    await floorEditForm.getByRole('button', { name: 'Save floor edit' }).click()
+    await floorEditForm.getByRole('alert').waitFor()
+    assert.equal(await floorEdit.inputValue(), editBody, 'A failed floor edit retains its text')
     const stillSaved = await (await request(null, `/api/v1/community/forum/posts/${postId}/comments?afterFloor=2&limit=1`)).json()
     assert.equal(stillSaved.items[0].body, continued.items[0].body, 'The failed connection did not write the edit')
-    await editableFloor.getByRole('button', { name: 'Retry floor edit' }).click()
-    await editableFloor.getByLabel('Edit floor #3').waitFor({ state: 'detached' })
+    await floorEditForm.getByRole('button', { name: 'Retry floor edit' }).click()
+    await floorEdit.waitFor({ state: 'detached' })
     await editableFloor.getByText(editBody, { exact: true }).waitFor()
     await memberPage.unroute(commentUrl)
 

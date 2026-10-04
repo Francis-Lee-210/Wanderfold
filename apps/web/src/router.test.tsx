@@ -124,7 +124,7 @@ it('signs out on the current community route without retaining the previous acco
   history.replaceState(null, '', '/community')
   renderApp()
   fireEvent.click(await screen.findByRole('button', { name: 'Sign out' }))
-  expect(await screen.findByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/')
+  expect(await screen.findByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/?returnTo=%2Fcommunity')
   await waitFor(() => expect(screen.queryByRole('link', { name: 'Author’s desk' })).not.toBeInTheDocument())
 })
 
@@ -140,7 +140,7 @@ it('ignores a session response started before community sign-out', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Sign out' }))
   await act(async () => { await Promise.resolve() })
   await act(async () => { resolve(account) })
-  expect(await screen.findByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/')
+  expect(await screen.findByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/?returnTo=%2Fcommunity')
   expect(screen.queryByRole('link', { name: 'Author’s desk' })).not.toBeInTheDocument()
 })
 
@@ -165,7 +165,7 @@ it('waits for sign-out before leaving the current author profile and clearing ac
   vi.mocked(localApi.me).mockResolvedValue(null)
   await act(async () => { request.resolve({}) })
   await waitFor(() => expect(location.pathname).toBe('/community'))
-  expect(await screen.findByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/')
+  await waitFor(() => expect(screen.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/?returnTo=%2Fcommunity'))
   expect(request.clearAccess).toHaveBeenCalled()
   expect(screen.queryByRole('link', { name: 'Author’s desk' })).not.toBeInTheDocument()
 })
@@ -206,7 +206,7 @@ it('keeps a failed sign-out on its current route and allows session recovery and
   request.auth.mockImplementationOnce(async () => { vi.mocked(localApi.me).mockResolvedValue(null); return {} })
   fireEvent.click(screen.getByRole('button', { name: 'Sign out' }))
   await waitFor(() => expect(location.pathname).toBe('/community'))
-  expect(await screen.findByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/')
+  await waitFor(() => expect(screen.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/?returnTo=%2Fcommunity'))
   expect(request.clearAccess).toHaveBeenCalled()
 })
 

@@ -134,6 +134,28 @@ cannot redirect the user or display a late error. A failed current-page request
 keeps private content hidden until **Check connection / session** verifies access.
 See the [sign-out follow-up checks and manual acceptance steps](../../docs/evidence/2026-10-03-sign-out-navigation/README.md).
 
+Community posts, replies, floor edits and player reviews share an unsaved-change
+guard for links, query changes, history, local form replacement and sign-out.
+Same-account session recovery keeps mounted input; confirmed account changes clear
+it. Refresh/close uses the native browser warning. A verified review write receipt
+advances its revision before a separate feedback refresh, so a failed read cannot
+turn into a stale write retry. Community sign-in links preserve the validated
+original path, query and floor hash through confirmed sign-in and account callbacks.
+
+Forum search (`q`, displayed `author`, `publication`) lives in the URL. Post
+attachments and map filters share a searchable, paginated public-map picker with
+fixed-version selection. Administrator content reports show immutable text accepted
+with the report alongside the current target; old reports retain a visible evidence
+gap. The queue follows every cursor before declaring itself empty.
+
+Run `npm run test:community-recovery --workspace @journalocracy/web` for isolated
+Chromium/WebKit recovery, errors, navigation, keyboard and narrow-layout regressions.
+It uses an in-memory loopback HTTP fixture and never connects to the application
+database. `EVIDENCE_DIR` selects a screenshot directory. Run
+`npm run test:community-browser --workspace @journalocracy/web` separately for
+real-authentication/PostgreSQL journeys. See the [Community feature protocol](../../docs/SWAYBOUND_COMMUNITY_FEATURES.md)
+and [Issue #129 evidence](../../docs/evidence/2026-10-04-community-reliability/README.md).
+
 For first-time setup, start with the [Team Playtest Guide](../../docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#2-prepare-the-web-editor). The current team authoring entry requires a verified local account and backend. Windows/WSL and human acceptance remain separately recorded.
 
 The restrained paper UI uses shared navigation, compact collection/action rows,

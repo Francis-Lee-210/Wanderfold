@@ -19,8 +19,16 @@ async function assertNoPageOverflow(page, description) {
 
 async function checkBrowser(name, browserType, origin) {
   const browser = await browserType.launch({ headless: true })
+  const navigation = []
+  let page
   try {
-    const page = await browser.newPage({ viewport: { width: 900, height: 900 } })
+    page = await browser.newPage({ viewport: { width: 900, height: 900 } })
+    const record = event => { navigation.push(event); if (navigation.length > 20) navigation.shift() }
+    page.on('framenavigated', frame => { if (frame === page.mainFrame()) record(`navigation: ${frame.url()}`) })
+    page.on('console', message => { if (message.text().startsWith('[vite]')) record(message.text()) })
+    page.on('websocket', socket => socket.on('framereceived', event => {
+      if (typeof event.payload === 'string' && event.payload.includes('full-reload')) record(`Vite reload: ${event.payload}`)
+    }))
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
     const accountFixture = await installAccountBrowserFixture(page, origin, { signedIn: false })
@@ -82,6 +90,9 @@ async function checkBrowser(name, browserType, origin) {
     await assertNoPageOverflow(page, `${name} restored workshop at 900px`)
     assert.deepEqual(errors, [], `${name}: uncaught browser errors`)
     console.log(`${name}: sign-in, registration, recovery, community and editor responsive checks passed at ${widths.join('/')}px`)
+  } catch (failure) {
+    console.error(`${name}: responsive browser failure at ${page?.url()}; recent navigation: ${navigation.join('\n')}`)
+    throw failure
   } finally {
     await browser.close()
   }

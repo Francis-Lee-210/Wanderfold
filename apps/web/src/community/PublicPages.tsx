@@ -10,6 +10,7 @@ import { communityLabel } from './labels'
 import { date, downloadMap, stageUrl } from './presentation'
 import { useTask, useLoadTask } from './async-state'
 import { MapFeedbackPanel, MapVoteCardButton } from './CommunityFeedback'
+import { useCommunitySignIn } from './signin-return'
 
 export function BrowsePage({ api, authorId, account, accountApi, sessionValid }: { api: CommunityApi; authorId?: string; account?: Account | null; accountApi?: CommunityApi | null; sessionValid?: boolean }) {
   const navigate = useNavigate()
@@ -38,6 +39,7 @@ function ReportForm({ api, detail, disabled }: { api: CommunityApi; detail: Publ
 }
 
 export function StagePage({ api, accountApi, id, number, account, sessionValid }: { api: CommunityApi; accountApi: CommunityApi | null; id: string; number?: number; account: Account | null | undefined; sessionValid: boolean }) {
+  const signIn = useCommunitySignIn()
   const [detail, setDetail] = useState<PublicDetail | null>(null); const [versions, setVersions] = useState<PublicVersion[]>([]); const [cursor, setCursor] = useState<string | null>(null)
   const load = async () => ({ detail: await api.publicDetail(id, number), history: await api.publicHistory(id) })
   const accept = (value: Awaited<ReturnType<typeof load>>) => { setDetail(value.detail); setVersions(value.history.items); setCursor(value.history.nextCursor) }
@@ -52,7 +54,7 @@ export function StagePage({ api, accountApi, id, number, account, sessionValid }
     <section><h2>Approved versions</h2><p>Each version keeps its original map and description.</p><div className="community-version-links">{versions.map(version => <Link key={version.id} to={stageUrl(id, version.number)} aria-current={version.id === detail.version.id ? 'page' : undefined}>Version {version.number}{version.id === detail.version.id ? ' · viewing' : ''}</Link>)}</div>{cursor && <button disabled={task.busy} onClick={() => { void task.run(() => api.publicHistory(id, cursor), result => { setVersions(previous => [...previous, ...result.items.filter(item => !previous.some(row => row.id === item.id))]); setCursor(result.nextCursor) }) }}>Older approved versions</button>}</section>
     <MapFeedbackPanel key={`${id}:${detail.version.number}`} publicationId={id} versionNumber={detail.version.number} account={account} sessionValid={sessionValid} publicApi={api} accountApi={accountApi} />
     {account?.role === 'admin' && sessionValid && <p><Link to={`/community/review/${detail.version.id}`}>Moderate this publication ↗</Link></p>}
-    {account && accountApi ? <ReportForm key={`${account.id}:${detail.version.id}`} api={accountApi} detail={detail} disabled={!sessionValid} /> : <p className="community-report-form">{account === undefined ? 'Checking account access…' : <><Link to="/">Sign in to your workshop account</Link> to report an issue with this version.</>}</p>}
+    {account && accountApi ? <ReportForm key={`${account.id}:${detail.version.id}`} api={accountApi} detail={detail} disabled={!sessionValid} /> : <p className="community-report-form">{account !== null ? 'Checking account access…' : <><Link to={signIn}>Sign in to your workshop account</Link> to report an issue with this version.</>}</p>}
   </>}</article>
 }
 
