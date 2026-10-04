@@ -24,6 +24,7 @@ class SensorFeatures {
     Iterable<ChannelSource> sources, {
     this.motionSensitivity = 100,
     this.rotationRangeDegrees = 25,
+    this.asynchronousDependencies = false,
   }) : sources = Set.unmodifiable(sources) {
     if (motionSensitivity < 50 || motionSensitivity > 200) {
       throw ArgumentError.value(motionSensitivity, 'motionSensitivity');
@@ -37,7 +38,11 @@ class SensorFeatures {
   final Set<ChannelSource> sources;
   final int motionSensitivity;
   final double rotationRangeDegrees;
-  final _readings = <SensorReadingKind, SensorReading>{};
+  final bool asynchronousDependencies;
+  // Android's independent sensor callbacks are ordered within each source,
+  // not across sources. Keep a short history so a delayed fused attitude can
+  // use the preceding gravity/gyro measurement instead of dropping to zero.
+  final _readings = <SensorReadingKind, ListQueue<SensorReading>>{};
   final _calibration = Queue<SensorReading>();
   final _stability = Queue<({int time, double energy})>();
   final _pressure = Queue<SensorReading>();
@@ -93,11 +98,15 @@ class SensorFeatures {
       reorient();
     }
     _orientation = reading.quarterTurns;
-    final previous = _readings[reading.kind];
-    if (previous != null && reading.timestampUs <= previous.timestampUs) {
+    final history = _readings.putIfAbsent(reading.kind, ListQueue.new);
+    if (history.isNotEmpty && reading.timestampUs <= history.last.timestampUs) {
       return const [];
     }
-    _readings[reading.kind] = reading;
+    history.addLast(reading);
+    while (history.length > (asynchronousDependencies ? 16 : 1) ||
+        reading.timestampUs - history.first.timestampUs > 100000) {
+      history.removeFirst();
+    }
     final outputs = <SensorSignal>[];
     void output(
       ChannelSource source,
@@ -463,10 +472,16 @@ class SensorFeatures {
   }
 
   SensorReading? _fresh(SensorReadingKind kind, int time) {
-    final r = _readings[kind];
-    return r != null && time >= r.timestampUs && time - r.timestampUs <= 100000
-        ? r
-        : null;
+    final history = _readings[kind];
+    if (history == null) return null;
+    // Never use a future measurement or refresh an expired sample's timestamp.
+    for (var i = history.length - 1; i >= 0; i--) {
+      final reading = history.elementAt(i);
+      if (reading.timestampUs <= time) {
+        return time - reading.timestampUs <= 100000 ? reading : null;
+      }
+    }
+    return null;
   }
 }
 
