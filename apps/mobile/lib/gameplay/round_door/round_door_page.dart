@@ -386,7 +386,7 @@ class _RoundDoorPageState extends State<RoundDoorPage>
                       child: DeathNotice(
                         deaths: r.deaths,
                         active: !r.paused,
-                        color: sceneTextColor(r.section.zone),
+                        color: Colors.white,
                       ),
                     ),
                     Positioned(
@@ -397,7 +397,7 @@ class _RoundDoorPageState extends State<RoundDoorPage>
                         title: chapterSceneTitle('5-4', r.section.zone),
                         attempts: r.attempts,
                         paused: r.paused,
-                        textColor: sceneTextColor(r.section.zone),
+                        textColor: Colors.white,
                         onExit: () => _pause(_Menu.leave),
                         onRestart: () => _pause(_Menu.restart),
                         onTogglePause: c.busy || r.completed

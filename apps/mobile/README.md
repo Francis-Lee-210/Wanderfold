@@ -344,8 +344,7 @@ profile introduction, entry to 5-1, completion of 5-1 and 5-2, departure from Sk
 Tower within 5-3, and completion of 5-4. Sky Tower's story returns to the playable
 orchard before 5-3 can finish. Journey story controls unlock at those boundaries
 and allow standalone replay. Existing profiles receive eligible replays without
-an introductory backlog. Workshop/public play and independent experiments do not
-trigger official stories.
+an introductory backlog. Workshop/public play does not trigger official stories.
 
 Each complete page leads into separately illustrated phone landscape shots.
 Pause, previous/next, transcript and skip support reading at your own pace;
@@ -451,3 +450,15 @@ background and recovery still require Continue. Weather is quieter and sparse,
 Auckland uses gentle crowd cheering, and Te Paki uses sea only. Scenic walking
 effects are removed. Sky Tower's flat title and Attempt are white; Milford Sound
 is unchanged. See [current artwork, audio and delivery evidence](../../docs/evidence/2026-10-04-wanderfold-painted-assets-feedback/README.md).
+
+## Campaign entry and regional artwork follow-up (#130)
+
+Each Home → **Play Official Levels** entry shows a black, two-second sound
+recommendation with a white headphones icon before the usual story/campaign
+flow. The interval pauses in the background. All 5-4 titles, Attempt counters
+and death notices use flat white text. Friends Crossing now loads its chase
+ledge artwork based on the actual map entities. Production-atlas sweeps cover
+all 42 official maps/regions. The retirement audit confirms Device experiments
+and Built-in workshop sample remain absent while ordinary chapter selection,
+Workshop play and old-save compatibility remain supported. See
+[verification and captures](../../docs/evidence/2026-10-04-mobile-scene-polish/README.md).

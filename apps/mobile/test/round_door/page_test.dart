@@ -11,6 +11,9 @@ import 'package:journalocracy_mobile/gameplay/glowworm/cavern_capture.dart';
 import 'package:journalocracy_mobile/preferences/player_preferences.dart';
 import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
 import 'package:journalocracy_mobile/gameplay/thumb_controls.dart';
+import 'package:journalocracy_mobile/gameplay/level_hud.dart';
+import 'package:journalocracy_mobile/gameplay/death_notice.dart';
+import 'package:journalocracy_mobile/gameplay/scene_readability.dart';
 import 'package:journalocracy_mobile/presentation/paper_theme.dart';
 
 import '../sensors/sensor_session_test.dart' show FakeDevice;
@@ -21,6 +24,103 @@ import 'route_test.dart' show loadStage, zoneIndex, drive, sound;
 
 void main() {
   setUpAll(loadSensorCaptureFonts);
+  testWidgets(
+    'all regions use white HUD/death text; Friends Crossing mid-route retains rendering and controls',
+    (tester) async {
+      tester.view.physicalSize = const Size(844, 390);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final stage = (await tester.runAsync(loadStage))!;
+      for (var section = 0; section < stage.sections.length; section++) {
+        final c =
+            RoundDoorController(
+                stage: stage,
+                capture: CavernCapture(
+                  feedbackFactory: CaptureCueProbe.new,
+                  author: true,
+                  device: FakeDevice(),
+                ),
+                audio: AudioProbe(),
+                saveCheckpoint: (_) async => true,
+                onCompleted: (_) {},
+              )
+              ..preferences = const PlayerPreferences(
+                music: false,
+                soundEffects: false,
+              );
+        c.run.inspectSection(section);
+        if (c.run.section.zone == 'companions') {
+          // This viewport includes the previously unloaded chase ledges. The
+          // former painter threw before it could restore its canvas or draw actors.
+          c.run.world.placeAtSafeSupport(x: 1824, feet: 480);
+        }
+        await tester.runAsync(c.initialize);
+        await tester.pumpWidget(
+          MaterialApp(
+            builder: sensorCaptureBuilder,
+            home: RoundDoorPage(controller: c),
+          ),
+        );
+        await tester.tap(find.text('Continue'));
+        await tester.pump();
+        final hud = tester.widget<LevelHud>(find.byType(LevelHud));
+        expect(hud.textColor, Colors.white);
+        expect(hud.attemptTextColor ?? hud.textColor, Colors.white);
+        expect(
+          tester.widget<DeathNotice>(find.byType(DeathNotice)).color,
+          Colors.white,
+        );
+        for (final text in tester.widgetList<Text>(
+          find.descendant(
+            of: find.byType(LevelHud),
+            matching: find.byType(Text),
+          ),
+        )) {
+          expect(text.style!.color, Colors.white);
+          expect(text.style!.shadows, isNull);
+        }
+        if (c.run.section.zone == 'companions') {
+          expect(find.byType(ThumbControls), findsOneWidget);
+          expect(actionCircle, findsOneWidget);
+          final startX = c.run.player.x;
+          final gesture = await startJoystick(tester);
+          for (var tick = 0; tick < 12; tick++) {
+            await tester.pump(const Duration(milliseconds: 16));
+          }
+          expect(c.run.player.x, greaterThan(startX));
+          await captureSensorGame(tester, 'friends-crossing-mid-route');
+          await gesture.up();
+          await tester.tap(find.byTooltip('Pause level'));
+          await tester.pump();
+          expect(find.text('Take a breath'), findsOneWidget);
+          await tester.tap(find.text('Continue'));
+          await tester.pump();
+          expect(find.byType(ThumbControls), findsOneWidget);
+          // Increment only the presentation input; the existing route suite
+          // separately verifies real death, respawn and checkpoint behaviour.
+          c.run.deaths++;
+          await tester.pump(const Duration(milliseconds: 120));
+          await tester.pump(const Duration(milliseconds: 200));
+          final notice = tester.widget<SceneText>(
+            find.byWidgetPredicate(
+              (widget) =>
+                  widget is SceneText &&
+                  widget.text == 'Another fold. Try again.',
+            ),
+          );
+          expect(notice.color, Colors.white);
+          await captureSensorGame(
+            tester,
+            'friends-crossing-white-death-notice',
+          );
+        }
+        expect(tester.takeException(), isNull, reason: c.run.section.zone);
+        await tester.pumpWidget(const SizedBox());
+        await tester.pump();
+      }
+    },
+  );
+
   testWidgets('voice echo listens without a button or keyboard shortcut', (
     tester,
   ) async {

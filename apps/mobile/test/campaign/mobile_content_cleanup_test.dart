@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/campaign/campaign_controller.dart';
 import 'package:journalocracy_mobile/campaign/campaign_library.dart';
@@ -100,6 +101,26 @@ void main() {
   setUpAll(() async {
     library = await CampaignLibrary.bundled(bundle: CampaignFileBundle());
   });
+
+  test(
+    'packaged assets exclude retired experiments and the workshop sample',
+    () async {
+      final assets = (await AssetManifest.loadFromAssetBundle(rootBundle))
+          .listAssets();
+      for (final id in {...retiredExperiments, 'workshop-trial'}) {
+        final asset = 'assets/levels/$id.v2.json';
+        expect(assets, isNot(contains(asset)));
+        expect(File(asset).existsSync(), false);
+      }
+      expect(assets, contains('assets/levels/first-fold.v1.json'));
+      final manifest = jsonDecode(
+        await rootBundle.loadString('assets/levels/campaign.json'),
+      );
+      for (final level in manifest['levels'] as List) {
+        expect(assets, contains('assets/levels/${level['asset']}'));
+      }
+    },
+  );
 
   test('retirement preserves story identity and Chapter 5 except the approved Sheep Trail revision', () {
     expect(library.levels, hasLength(18));

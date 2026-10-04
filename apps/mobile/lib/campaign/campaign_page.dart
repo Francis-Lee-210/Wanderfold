@@ -22,6 +22,7 @@ import '../gameplay/scenic/scenic_controller.dart';
 import '../gameplay/round_door/round_door_controller.dart';
 import '../presentation/paper_palette.dart';
 import 'campaign_controller.dart';
+import 'campaign_audio_notice.dart';
 import 'campaign_library.dart';
 import 'campaign_stage_card.dart';
 import 'campaign_stage_guide.dart';
@@ -576,6 +577,14 @@ Future<void> openOfficialJourney(
   if (stories.openingJourney || stories.sessionActive) return;
   stories.openingJourney = true;
   try {
+    final ready = await Navigator.of(context).push<bool>(
+      PageRouteBuilder<bool>(
+        pageBuilder: (_, _, _) => const CampaignAudioNotice(),
+        transitionDuration: Duration.zero,
+        reverseTransitionDuration: Duration.zero,
+      ),
+    );
+    if (ready != true || !context.mounted) return;
     await stories.initialize();
     if (!context.mounted) return;
     var pending = stories.progress.pending;
