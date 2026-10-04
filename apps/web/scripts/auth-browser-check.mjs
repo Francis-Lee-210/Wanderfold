@@ -109,7 +109,7 @@ async function accountFlow(name, browserType) {
     await inbox.goto(inboxOrigin)
     // A rejected unverified sign-in also sends a verification message. Follow
     // the registration message, whose callback returns the verification banner.
-    const verification = inbox.locator('article').filter({ hasText: email }).filter({ hasText: 'Verify your Swaybound email' }).filter({ has: inbox.locator(`a[href$="${encodeURIComponent(`${webOrigin}/?verified=1`)}"]`) })
+    const verification = inbox.locator('article').filter({ hasText: email }).filter({ hasText: 'Verify your Wanderfold email' }).filter({ has: inbox.locator(`a[href$="${encodeURIComponent(`${webOrigin}/?verified=1`)}"]`) })
     await verification.getByRole('link', { name: /Open local verification/ }).click()
     await inbox.getByText('Verification link returned. Sign in to let the server confirm your email and session.').waitFor()
     await page.locator('input[name="password"]').fill(password)
@@ -131,7 +131,7 @@ async function accountFlow(name, browserType) {
     await page.getByRole('button', { name: 'Send recovery link' }).click()
     await page.getByRole('status').getByText(/If this address has an account/).waitFor()
     await inbox.goto(inboxOrigin)
-    const recovery = inbox.locator('article').filter({ hasText: email }).filter({ hasText: 'Reset your Swaybound password' })
+    const recovery = inbox.locator('article').filter({ hasText: email }).filter({ hasText: 'Reset your Wanderfold password' })
     await recovery.getByRole('link', { name: /Open local verification or recovery link/ }).click()
     await inbox.getByRole('heading', { name: 'Set a new password', exact: true }).waitFor()
     await inbox.locator('input[name="password"]').fill(newPassword)

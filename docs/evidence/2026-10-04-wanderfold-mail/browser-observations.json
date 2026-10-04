@@ -1,0 +1,75 @@
+{
+  "browser": "154.0.8037.93",
+  "observations": [
+    {
+      "name": "verification",
+      "width": 900,
+      "images": "loaded",
+      "overflow": false,
+      "action": "fictional preview destination reached"
+    },
+    {
+      "name": "email-change",
+      "width": 900,
+      "images": "loaded",
+      "overflow": false,
+      "action": "fictional preview destination reached"
+    },
+    {
+      "name": "password-reset",
+      "width": 900,
+      "images": "loaded",
+      "overflow": false,
+      "action": "fictional preview destination reached"
+    },
+    {
+      "name": "verification",
+      "width": 390,
+      "images": "loaded",
+      "overflow": false,
+      "action": "fictional preview destination reached"
+    },
+    {
+      "name": "email-change",
+      "width": 390,
+      "images": "loaded",
+      "overflow": false,
+      "action": "fictional preview destination reached"
+    },
+    {
+      "name": "password-reset",
+      "width": 390,
+      "images": "loaded",
+      "overflow": false,
+      "action": "fictional preview destination reached"
+    },
+    {
+      "name": "verification",
+      "width": 320,
+      "images": "loaded",
+      "overflow": false,
+      "action": "fictional preview destination reached"
+    },
+    {
+      "name": "email-change",
+      "width": 320,
+      "images": "loaded",
+      "overflow": false,
+      "action": "fictional preview destination reached"
+    },
+    {
+      "name": "password-reset",
+      "width": 320,
+      "images": "loaded",
+      "overflow": false,
+      "action": "fictional preview destination reached"
+    },
+    {
+      "name": "verification",
+      "width": 390,
+      "images": "blocked",
+      "action": "fictional preview destination reached"
+    }
+  ],
+  "limitation": "Browser HTML previews, not Gmail/Outlook/Apple Mail rendering or external delivery. Real auth is covered by separate PostgreSQL integration checks."
+}

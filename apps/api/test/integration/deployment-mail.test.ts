@@ -5,7 +5,7 @@ import { readConfig } from '../../src/config.js'
 import { createServices } from '../../src/services.js'
 import { createAuth } from '../../src/auth/auth.js'
 import { buildApp } from '../../src/app.js'
-import { openMail, ResendMail } from '../../src/mail/resend.js'
+import { openMail, ResendMail, sealMail } from '../../src/mail/resend.js'
 
 const run = randomUUID(), password = 'Deployment-fixture-734!'
 const provider = { apiKey: 're_fictional', from: 'accounts@example.test', encryptionKey: randomBytes(32).toString('base64url') }
@@ -31,9 +31,16 @@ async function deliveredLink() {
   const job = await pending()
   expect(job.payload).not.toContain('@example.test')
   const message = openMail(job.payload!, provider.encryptionKey, job.id)
+  const link = message.text.split('\n\n')[1]
+  expect(message.subject).toContain('Wanderfold')
+  expect(message.html).toBeDefined()
+  const button = message.html!.match(/<a href="([^"]+)"[^>]*>(Verify email|Confirm email change|Reset password)<\/a>/)
+  expect(button).not.toBeNull()
+  expect(button![1].replaceAll('&amp;', '&')).toBe(link)
   await mail.dispatch()
+  expect(JSON.parse(transport.mock.lastCall![1]!.body as string)).toEqual(message)
   expect(await services.database.mailOutbox.findUniqueOrThrow({ where: { id: job.id } })).toMatchObject({ state: 'sent', payload: null })
-  return new URL(message.text.split('\n\n')[1])
+  return new URL(button![1].replaceAll('&amp;', '&'))
 }
 
 beforeAll(async () => {
@@ -113,6 +120,24 @@ it('retries outages across restarts with one idempotency key and does not trust 
   expect(observedIp).toBe('198.51.100.7')
   await app.inject({ url: '/api/v1/health', remoteAddress: '10.20.1.8', headers: { 'x-forwarded-for': '203.0.113.9, 198.51.100.8' } })
   expect(observedIp).toBe('198.51.100.8')
+})
+
+it('delivers a pre-template encrypted verification job without rewriting its retry body', async () => {
+  const email = `legacy-${run}@example.test`
+  expect((await request('POST', '/api/auth/sign-up/identity', { name: 'Legacy mail fixture', email, password })).statusCode).toBe(200)
+  const user = await services.database.user.findUniqueOrThrow({ where: { email } }); userIds.push(user.id)
+  const job = await pending()
+  const current = openMail(job.payload!, provider.encryptionKey, job.id)
+  const url = current.text.split('\n\n')[1]
+  const subject = 'Verify your Swaybound email'
+  const legacy = { from: current.from, to: current.to, subject, text: `${subject}\n\n${url}\n\nThis link expires within one hour. If you did not request it, ignore this email.` }
+  await services.database.mailOutbox.update({ where: { id: job.id }, data: { payload: sealMail(legacy, provider.encryptionKey, job.id) } })
+  await mail.dispatch()
+  expect(JSON.parse(transport.mock.lastCall![1]!.body as string)).toEqual(legacy)
+  expect(await services.database.mailOutbox.findUniqueOrThrow({ where: { id: job.id } })).toMatchObject({ state: 'sent', payload: null })
+  const action = new URL(url)
+  expect((await request('GET', action.pathname + action.search)).statusCode).toBe(302)
+  expect((await services.database.user.findUniqueOrThrow({ where: { id: user.id } })).emailVerified).toBe(true)
 })
 
 it('purges permanent failures and expired queue payloads without sending expired links', async () => {
