@@ -8,7 +8,7 @@ import { execFileSync } from 'node:child_process'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
 import { installAccountBrowserFixture } from './account-browser-fixture.mjs'
-import { componentDefaults, createLevelV2, parseLevelV2, validateLevelV2 } from '@journalocracy/contracts'
+import { createPerformanceFixtures } from './issue50-performance-fixtures.mjs'
 import { MEASUREMENT_VERSION, measure, preparePlayAction, waitForPlayableRuntime } from './issue50-browser-utils.mjs'
 
 const webRoot = process.env.ISSUE50_WEB_ROOT ?? fileURLToPath(new URL('..', import.meta.url))
@@ -16,20 +16,12 @@ const output = process.env.ISSUE50_PERFORMANCE_OUTPUT ?? fileURLToPath(new URL('
 const measurementHarnessSha256 = createHash('sha256')
   .update(await readFile(new URL(import.meta.url)))
   .update(await readFile(new URL('./issue50-browser-utils.mjs', import.meta.url)))
+  .update(await readFile(new URL('./issue50-performance-fixtures.mjs', import.meta.url)))
+  .update(await readFile(new URL('./retained-browser-fixture.mjs', import.meta.url)))
+  .update(await readFile(new URL('./account-browser-fixture.mjs', import.meta.url)))
+  .update(await readFile(new URL('../../../docs/evidence/2026-09-08-editor/authored-map.v2.json', import.meta.url)))
   .digest('hex')
-const component = (kind, id, x, y, width = 1, height = 1) => ({ id, kind, definitionVersion: 1, x, y, width, height, rotation: 0, parameters: componentDefaults(kind), binding: null, activation: null, track: [] })
-function maximum() {
-  const width = 128, height = 64, count = width * height
-  const arches = []
-  for (let y = 0; y <= 60; y += 3) for (let x = 0; x <= 120; x += 6) arches.push(component('lowArch', `arch-${arches.length}`, x, y, 5, 2))
-  const candidate = { ...createLevelV2('Maximum contract-valid map'), dimensions: { width, height, tileSize: 32 }, terrain: Array(count).fill('empty'), decorations: { back: Array(count).fill('none'), front: Array(count).fill('none') }, entities: [component('playerSpawn', 'spawn', 2, 62), component('goal', 'goal', 125, 62), ...arches.slice(0, 254)] }
-  const document = parseLevelV2(candidate)
-  assert.deepEqual(validateLevelV2(document, 'playable'), [])
-  return document
-}
-const representative = parseLevelV2(JSON.parse(await readFile(new URL('../../../docs/evidence/2026-09-08-editor/authored-map.v2.json', import.meta.url), 'utf8')))
-assert.deepEqual(validateLevelV2(representative, 'playable'), [])
-const fixtures = [['representative', representative], ['maximum', maximum()]]
+const fixtures = createPerformanceFixtures(JSON.parse(await readFile(new URL('../../../docs/evidence/2026-09-08-editor/authored-map.v2.json', import.meta.url), 'utf8')))
 // Each checkout installs its own locked application dependencies. The corrected
 // measurement harness and browser stay fixed, while validators remain local.
 const contractsEntry = resolve(webRoot, '../../packages/contracts/dist/index.js')
@@ -51,7 +43,7 @@ try {
   for (let sample = 1; sample <= 3; sample++) for (const [name, document] of fixtures) {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
     try {
-      await installAccountBrowserFixture(page, origin)
+      await installAccountBrowserFixture(page, origin, { document })
       await page.goto(origin + '/projects')
       await page.getByRole('button', { name: /Open stage/ }).click()
       await page.getByLabel('Import level JSON').setInputFiles({ name: `${name}.json`, mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(document)) })

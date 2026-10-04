@@ -66,12 +66,14 @@ decoration; its arrays and canonical identity remain unchanged.
 Paper Theatre and implicit-Paper V1 maps remain in the shared catalogue,
 parser and Mobile runtime, but are unavailable on Web. `web-availability.ts`
 applies this client-specific policy before editor, preview or computer-play
-mounting. It also rejects non-Paper maps containing Sway ferry, Prism wheel,
+mounting. It also rejects non-Paper maps containing Prism wheel,
 Echo bellows, Pitch bloom, Uncover ward, Ambient light bloom, Pressure island,
 Region constellation, Intermittent rock current or Quiet crystal. Their rows
 remain visible with an unavailable explanation. Import, recovery and restore
 do not convert or delete a rejected map. Existing browser copies remain
-exportable. Pixel retains its earlier retirement policy and neutral Web drawing.
+exportable. Sway ferry remains available across the eight retained scenes.
+Pixel retains its earlier retirement policy and neutral Web drawing, including
+terrain, component footprints, tracks, editing overlays and saved-map previews.
 
 All eight scenes additionally offer Flame vent, Tilt slide reach, Compass
 bridge, Dangerous fall reach, Tilt elevator and the four directional spikes.

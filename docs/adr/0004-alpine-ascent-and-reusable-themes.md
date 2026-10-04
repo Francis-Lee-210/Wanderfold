@@ -265,7 +265,7 @@ remain unchanged. Official Mobile entry/controllers and shared Dart physics
 retain their behavior.
 
 Web availability is a client policy separate from shared parsing. It blocks
-Paper/V1 and maps containing the ten Paper-exclusive kinds before map UI mounts.
+Paper/V1 and maps containing the nine Paper-exclusive kinds before map UI mounts.
 Imports, recovery and restores preserve the open draft and original recovery
 instead of converting or deleting it. Historical decorations remain in arrays
 without Web painting. Missing artwork and legacy Pixel use neutral geometry.

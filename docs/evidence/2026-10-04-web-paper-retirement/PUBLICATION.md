@@ -90,3 +90,55 @@ Git. This keeps review artifacts bounded while preserving every local capture.
 Large JSON traces are included as lossless `.json.gz` files; `gzip -dc` recovers
 the exact original bytes. The manifest retains both hashes. Raw originals stay
 local. Scoped `.gitattributes` preserves captured command-output whitespace.
+
+## PR #145 focused repair
+
+This repair follows reviewed head `8a20550` on the same feature branch. Pixel's
+legacy editor now reuses the overview's neutral terrain/entity geometry at
+ordinary zoom while retaining grid, selection, tracks, move and connection
+overlays. Saved previews also use this path. Paper's unavailable guard remains;
+no retired theme artwork is loaded and rendering does not alter documents.
+
+Community and both Issue 50 imports now adapt their synthetic fixture to
+Glowworm. Performance uses the same legacy-format Glowworm document for account
+startup and import, omitting `themeId` for strict baseline `21adeadc`. Original
+32×18/3-entity and 128×64/256-entity samples and the measurement protocol remain.
+The harness hash includes the fixture helper, adapter, account fixture and source
+JSON. Production maps, the historical source, API, Mobile and shared contracts
+have no diff from `8a20550`. Documentation now matches the nine exclusive kinds
+and retains universal Sway ferry, 28/29/23 unions and sixteen generalized kinds.
+
+Only the agreed affected checks were run locally:
+
+| Command (all Node/npm commands use `bash scripts/node-tool.sh`) | Result |
+| --- | --- |
+| `node node_modules/vitest/vitest.mjs run --root apps/web --maxWorkers=1 src/editor/view/map-renderer.test.ts src/editor/view/map-overview.test.ts src/editor/web-availability.test.ts` | Final affected outcome **67/67 passed**. The initial renderer test used a nonexistent fixture kind; after correcting it, only that file was repeated: **40/40 passed**. The other two files passed initially and were not repeated. |
+| `npm exec --workspace @journalocracy/web -- tsc -b --pretty false` | Passed after the same fixture-kind correction. |
+| `npm exec --workspace @journalocracy/web -- eslint src/editor/view/map-renderer.ts src/editor/view/map-renderer.test.ts src/editor/view/map-overview.ts src/editor/view/map-overview.test.ts` | Passed; only the corrected test file was linted again. |
+| `node apps/web/scripts/retained-browser-fixture.check.mjs` | Passed: retained ferry, nine retired omissions, query exclusion and immutable source. |
+| `node apps/web/scripts/issue50-performance-fixtures.check.mjs` | Passed: playable retained data, exact legacy top-level fields, unchanged sample geometry/identity and identical startup document. |
+| `node /private/tmp/pr145-old-fixture-schema-check.mjs` | Both samples passed the actual strict JSON schema from `21adeadc`; a sample with `themeId` was rejected. This was a temporary local schema probe. |
+| `node --check` on the five fixture scripts and the Pixel browser script | Passed. |
+| Scoped recommended ESLint on those six `.mjs` files, using the temporary Node/browser globals configuration | Passed. |
+| `node apps/web/scripts/pixel-legacy-browser-check.mjs` | **Chromium/WebKit 2/2 passed**: import, actual neutral spawn pixels, selection, two-cell drag, overview and fit, document comparisons and no retired art requests. |
+| `git diff --check`; `git diff --exit-code 8a20550 -- apps/mobile packages/contracts apps/api docs/evidence/2026-09-08-editor/authored-map.v2.json` | Passed. |
+
+The Pixel browser fixture initially exposed the existing separate moving-
+mechanism import upgrade; the check now undoes that update before comparing
+documents. Export's existing notice also overlaps the lower controls, so the
+check activates zoom/fit with their normal keyboard buttons. These are qualified
+harness attempts, not additional product changes or passing first attempts.
+
+[Pixel browser results and source hashes](checks/pixel-legacy/browser-results.json)
+identify the captured source. The two bounded screenshots are
+[Chromium](checks/pixel-legacy/chromium-pixel-editor.png) and
+[WebKit](checks/pixel-legacy/webkit-pixel-editor.png). Both were visually inspected.
+
+The full repository check, API integration, Flutter analyze/test, full theme
+matrix, routing, project navigation, UI polish, desktop runtime rebuild and
+local Community/Issue 50 journeys/performance were not repeated. The two failed
+browser workflows will run through normal push CI. Their new results and review
+remain pending at delivery; this local record does not claim them passed.
+Earlier remote main CI on `8a20550` passed, including Mobile **1,297 passed,
+four skipped**; this supersedes the earlier local native failure as the remote
+result, without relabelling those historical local logs.

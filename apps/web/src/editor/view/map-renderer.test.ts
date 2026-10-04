@@ -1,16 +1,18 @@
-import { beforeEach, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { COMPONENTS, LEVEL_THEMES, componentDefaults, createLevelV2 } from '@journalocracy/contracts'
 import type { ComponentKind, LevelEntity, LevelThemeId } from '@journalocracy/contracts'
 import { alpineEntity, alpineSprite } from '../../art/alpine-pack'
 import { gouacheEntity, gouacheSprite } from '../../art/gouache-pack'
 import { roundEntity, roundSprite } from '../../art/round-door-pack'
 import { renderMap } from './map-renderer'
+import { staticPreviewView } from './static-map-preview'
 
 vi.mock('../../art/alpine-pack', () => ({ alpineSprite: vi.fn(() => true), alpineEntity: vi.fn(() => true), drawAlpineTerrain: vi.fn() }))
 vi.mock('../../art/gouache-pack', () => ({ gouacheSprite: vi.fn(() => true), gouacheEntity: vi.fn(() => true) }))
 vi.mock('../../art/round-door-pack', () => ({ roundSprite: vi.fn(() => true), roundEntity: vi.fn(() => true), roundTerrain: vi.fn() }))
 vi.mock('../../art/gouache-terrain', () => ({ drawGouacheTerrain: vi.fn() }))
 beforeEach(() => vi.clearAllMocks())
+afterEach(() => vi.restoreAllMocks())
 const overlay = { selectedIds: [], grid: false, back: true, front: true, links: false }
 const size = { width: 1024, height: 576 }, view = { x: 0, y: 0, scale: 1 }
 function context() {
@@ -22,12 +24,51 @@ function entity(kind: ComponentKind): LevelEntity {
   return { id: kind, kind, definitionVersion: c.version, x: 4, y: 4, width: c.width[2], height: c.height[2], rotation: 0, parameters: componentDefaults(kind), binding: null, activation: null, track: [] }
 }
 
-it.each(['paper-theatre-v1', 'pixel-ruins-v1'] as const)('renders %s as a neutral label without borrowing a supported scene', assetPackId => {
-  const c = context(), level = { ...createLevelV2(), assetPackId }, before = JSON.stringify(level)
+it('keeps Paper unavailable without borrowing a supported scene', () => {
+  const c = context(), level = createLevelV2(), before = JSON.stringify(level)
   renderMap(c, size, view, level, overlay)
   expect(c.fillText).toHaveBeenCalledWith('This appearance is available on Mobile only', 512, 288, 1000)
   for (const painter of [alpineEntity, alpineSprite, gouacheEntity, gouacheSprite, roundEntity, roundSprite]) expect(painter).not.toHaveBeenCalled()
   expect(c.drawImage).not.toHaveBeenCalled()
+  expect(JSON.stringify(level)).toBe(before)
+})
+
+it('draws legacy Pixel geometry with terrain, tracks, selection, move and connection overlays', () => {
+  const original = createLevelV2(), slope = { ...entity('slope'), x: 6, y: 6, width: 4, height: 2, parameters: { ...componentDefaults('slope'), risesRight: true } }
+  const rail = { ...entity('railPlatform'), x: 12, y: 6, width: 3, height: 1, track: [{ x: 12, y: 6 }, { x: 20, y: 6 }] }
+  const source = { ...entity('resonanceSwitch'), x: 4, y: 6 }, target = { ...entity('gate'), x: 24, y: 6 }
+  const level = { ...original, assetPackId: 'pixel-ruins-v1' as const, entities: [source, slope, rail, target], terrain: original.terrain.map((_, index) => index === 320 ? 'solid' as const : index === 321 ? 'oneWay' as const : 'empty' as const), links: [{ id: 'link', from: source.id, output: 'pulse', to: target.id, input: 'toggle' }] }
+  const c = context(), before = JSON.stringify(level)
+  renderMap(c, size, view, level, { ...overlay, grid: true, links: true, selectedIds: [rail.id],
+    move: { ids: [rail.id], dx: 2, dy: 0, valid: true },
+    connection: { sourceId: source.id, targetIds: [target.id], targetId: target.id, valid: true } })
+  expect(c.fillRect).toHaveBeenCalledWith(0, 320, 32, 32)
+  expect(c.fillRect).toHaveBeenCalledWith(32, 320, 32, 32)
+  expect(c.moveTo).toHaveBeenCalledWith(192, 256)
+  expect(c.lineTo).toHaveBeenCalledWith(320, 192)
+  expect(c.fillRect).toHaveBeenCalledWith(384, 192, 96, 32)
+  expect(c.fillRect).toHaveBeenCalledWith(448, 192, 96, 32)
+  expect(c.strokeRect).toHaveBeenCalledWith(382, 190, 100, 36)
+  expect(c.setLineDash).toHaveBeenCalledWith([3, 5])
+  expect(c.bezierCurveTo).toHaveBeenCalled()
+  expect(c.moveTo).toHaveBeenCalledWith(0, 0)
+  expect(c.fillText).not.toHaveBeenCalledWith('This appearance is available on Mobile only', 512, 288, 1000)
+  for (const painter of [alpineEntity, alpineSprite, gouacheEntity, gouacheSprite, roundEntity, roundSprite]) expect(painter).not.toHaveBeenCalled()
+  expect(JSON.stringify(level)).toBe(before)
+})
+
+it.each([{ width: 800, height: 450 }, { width: 128, height: 72 }])('shows Pixel preview geometry at $width × $height without artwork or document changes', previewSize => {
+  const level = { ...createLevelV2(), assetPackId: 'pixel-ruins-v1' as const, entities: [entity('playerSpawn')] }, c = context(), overviewContext = context()
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(overviewContext)
+  const before = JSON.stringify(level), previewView = staticPreviewView(previewSize, level)
+  renderMap(c, previewSize, previewView, level, { ...overlay, selectedIds: ['playerSpawn'] })
+  if (previewSize.width === 128) {
+    expect(c.drawImage).toHaveBeenCalled()
+    expect(overviewContext.fillRect).toHaveBeenCalledWith(4, 4, 1, 1)
+    expect(c.strokeRect).toHaveBeenCalledWith(128, 128, 32, 32)
+  } else expect(c.fillRect).toHaveBeenCalledWith(128, 128, 32, 32)
+  expect(c.fillText).not.toHaveBeenCalled()
+  for (const painter of [alpineEntity, alpineSprite, gouacheEntity, gouacheSprite, roundEntity, roundSprite]) expect(painter).not.toHaveBeenCalled()
   expect(JSON.stringify(level)).toBe(before)
 })
 

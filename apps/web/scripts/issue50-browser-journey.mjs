@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { randomBytes, randomUUID } from 'node:crypto'
-import { mkdir, mkdtemp, rm } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -10,9 +10,12 @@ import { loadLocalEnvironment, readConfig } from '../../api/dist/config.js'
 import { buildApp } from '../../api/dist/app.js'
 import { createServices } from '../../api/dist/services.js'
 import { preparePlayAction, waitForPlayableRuntime } from './issue50-browser-utils.mjs'
+import { retainedFixtureDocument } from './retained-browser-fixture.mjs'
 
 const root = fileURLToPath(new URL('../../..', import.meta.url))
 const webRoot = fileURLToPath(new URL('..', import.meta.url))
+const document = retainedFixtureDocument(JSON.parse(await readFile(new URL('../../../docs/evidence/2026-09-08-editor/authored-map.v2.json', import.meta.url), 'utf8')))
+const importFile = { name: 'retained-authored-map.v2.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(document)) }
 const evidence = process.env.ISSUE50_EVIDENCE_DIRECTORY ?? join(root, 'docs/evidence/2026-09-29-issue50')
 loadLocalEnvironment()
 const databaseUrl = new URL(process.env.TEST_DATABASE_URL ?? '')
@@ -91,7 +94,7 @@ async function rejectBlockedRuntime(browser, client) {
     await page.getByLabel('Name a new stage').fill('Blocked runtime fixture')
     await page.getByRole('button', { name: /Create stage/ }).click()
     await page.getByRole('button', { name: 'Save draft' }).waitFor()
-    await page.getByLabel('Import level JSON').setInputFiles(join(root, 'docs/evidence/2026-09-08-editor/authored-map.v2.json'))
+    await page.getByLabel('Import level JSON').setInputFiles(importFile)
     await page.getByText('Imported as an editable V2 document.').waitFor()
     await (await preparePlayAction(page)).click()
     await assert.rejects(waitForPlayableRuntime(page), /Desktop playtest failed:.*could not load/)
@@ -121,7 +124,7 @@ async function journey(browserType, name) {
     await authorPage.getByRole('button', { name: 'Save draft' }).waitFor()
 
     // Import a known playable map through the editor, then make a visible component edit.
-    await authorPage.getByLabel('Import level JSON').setInputFiles(join(root, 'docs/evidence/2026-09-08-editor/authored-map.v2.json'))
+    await authorPage.getByLabel('Import level JSON').setInputFiles(importFile)
     await authorPage.getByText('Imported as an editable V2 document.').waitFor()
     await authorPage.getByPlaceholder('Search palette…').fill('Folded wind')
     await authorPage.getByRole('button', { name: /^Folded wind/ }).click()

@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "boundary": "One synthetic Pixel map in two browsers; intercepted account APIs, no real account/database/save/playtest.",
+  "results": [
+    {
+      "browser": "chromium",
+      "status": "passed",
+      "selectedWithoutMutation": true,
+      "movedCells": 2,
+      "overviewAndFit": true,
+      "noRetiredArtworkRequests": true,
+      "screenshot": "docs/evidence/2026-10-04-web-paper-retirement/checks/pixel-legacy/chromium-pixel-editor.png",
+      "screenshotSha256": "8725e5147c5dfdd87fb1008bb0aedc4e1e2aa2f0b3366a2008ad699f4d230f83"
+    },
+    {
+      "browser": "webkit",
+      "status": "passed",
+      "selectedWithoutMutation": true,
+      "movedCells": 2,
+      "overviewAndFit": true,
+      "noRetiredArtworkRequests": true,
+      "screenshot": "docs/evidence/2026-10-04-web-paper-retirement/checks/pixel-legacy/webkit-pixel-editor.png",
+      "screenshotSha256": "429ecb4714a75ce0eaab9376dd723d0e24248180caadd6c5703f4111aa1a8402"
+    }
+  ],
+  "sourceHashes": {
+    "apps/web/src/editor/view/map-renderer.ts": "dbd37cde5e995cba1c0cf93800945ea705f3d03d7328d5f6b76077c8846dedbc",
+    "apps/web/src/editor/view/map-overview.ts": "3f087f2e84a2556c841e8c7006fc175a97c0c9e1cdb9665d0e4a3a9edca1e4c7",
+    "apps/web/scripts/pixel-legacy-browser-check.mjs": "dbb780449b175ea1959d5a05bdf732d0ad84f3e160fdca86aa18fdd0ca840924"
+  }
+}

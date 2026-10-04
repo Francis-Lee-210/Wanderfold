@@ -1,4 +1,5 @@
 import { selectPaperOption } from './paper-select-helper.mjs'
+import { retainedFixtureDocument } from './retained-browser-fixture.mjs'
 import assert from 'node:assert/strict'
 import { randomBytes, randomUUID } from 'node:crypto'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
@@ -448,7 +449,7 @@ try {
     server: { host: '127.0.0.1', port: Number(webPort), strictPort: true },
   })
   await vite.listen()
-  const document = JSON.parse(await readFile(join(root, 'docs/evidence/2026-09-08-editor/authored-map.v2.json'), 'utf8'))
+  const document = retainedFixtureDocument(JSON.parse(await readFile(join(root, 'docs/evidence/2026-09-08-editor/authored-map.v2.json'), 'utf8')))
   const results = []
   for (const [name, browserType] of [['chromium', chromium], ['webkit', webkit]]) {
     // The real authentication counter permits five sign-ins/registrations per

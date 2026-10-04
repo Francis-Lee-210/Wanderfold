@@ -1,8 +1,17 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { COMPONENTS, componentDefaults, createLevelV2, type LevelEntity } from '@journalocracy/contracts'
-import { mapOverview } from './map-overview'
+import { drawNeutralTerrain, mapOverview } from './map-overview'
 
 afterEach(() => vi.restoreAllMocks())
+it('clips neutral detailed terrain to the visible cells without changing the document', () => {
+  const level = createLevelV2(), context = { fillRect: vi.fn() } as unknown as CanvasRenderingContext2D
+  const before = JSON.stringify(level)
+  drawNeutralTerrain(context, level, 32, { x: 0, y: 17, width: 2, height: 1 })
+  expect(context.fillRect).toHaveBeenCalledTimes(2)
+  expect(context.fillRect).toHaveBeenCalledWith(0, 544, 32, 32)
+  expect(context.fillRect).toHaveBeenCalledWith(32, 544, 32, 32)
+  expect(JSON.stringify(level)).toBe(before)
+})
 it('reuses the one-pixel-per-cell surface while viewport and hover change', () => {
   const context = { fillRect: vi.fn(), beginPath: vi.fn(), stroke: vi.fn(), moveTo: vi.fn(), lineTo: vi.fn() } as unknown as CanvasRenderingContext2D
   const getContext = vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context)

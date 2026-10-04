@@ -165,7 +165,7 @@ Web ordinary authoring offers Glowworm, Alpine and Round Door's eight Scenes
 with 28/29/23 components; new stages start as Glowworm outdoors. Paper and V1
 are Mobile-only. All Web lists, fixed-version histories, ranking and administrator
 queues hide them. Direct links show an availability notice without mounting map
-UI. Non-Paper maps containing the ten Paper-exclusive components stay listed but
+UI. Non-Paper maps containing the nine Paper-exclusive components stay listed but
 cannot edit/play. Import/recovery/restore guards preserve the open map; original
 browser recovery remains exportable. Historical decorations remain in documents
 without Web drawing. Existing paper colors, brand and hand-drawn identity stay.

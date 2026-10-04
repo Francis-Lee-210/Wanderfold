@@ -7,7 +7,7 @@ import { drawThemedMechanism, isThemedMechanismKind, themedMechanismBounds } fro
 import type { GridPoint, GridRect, LevelDocumentV2, LevelEntity } from '@journalocracy/contracts'
 import { isMovingMarkedShore, markedShoreBounds } from '@journalocracy/contracts'
 import { TILE, OVERVIEW_ZOOM } from './viewport'
-import { mapOverview } from './map-overview'
+import { drawNeutralEntity, drawNeutralTerrain, mapOverview } from './map-overview'
 import { drawAlpineModules } from '../../art/alpine-modules'
 import { isCaveScene } from '../../art/cave-scene'
 import { lowArchSolidRects } from '../core/spike-attachment'
@@ -73,7 +73,7 @@ export function renderMap(ctx: CanvasRenderingContext2D, size: SurfaceSize, view
   const round = document.assetPackId === 'round-door-gouache-v1'
   const alpine = document.assetPackId === 'alpine-gouache-v1'
   const gouache = round || alpine || document.assetPackId === 'glowworm-gouache-v1'
-  if (!gouache) { ctx.restore(); drawUnavailableAppearance(ctx, size); return }
+  if (!gouache && document.assetPackId !== 'pixel-ruins-v1') { ctx.restore(); drawUnavailableAppearance(ctx, size); return }
   const cave = isCaveScene(document)
   const mapW = width * TILE; const mapH = height * TILE
   ctx.fillStyle = MAP_COLOURS.surface; ctx.fillRect(0, 0, mapW, mapH)
@@ -88,7 +88,7 @@ export function renderMap(ctx: CanvasRenderingContext2D, size: SurfaceSize, view
     ctx.imageSmoothingEnabled = false; ctx.drawImage(overview, 0, 0, mapW, mapH)
   }
   else {
-    ctx.fillStyle = '#AC9DC5'; ctx.fillRect(0, 0, mapW, mapH)
+    ctx.fillStyle = gouache ? '#AC9DC5' : MAP_COLOURS.surface; ctx.fillRect(0, 0, mapW, mapH)
     if (round) { ctx.fillStyle = document.themeId === 'round-door-pastoral' ? '#8ba9ab' : '#6b6477'; ctx.fillRect(0,0,mapW,mapH); roundSprite(ctx,document.themeId === 'round-door-pastoral'?'village-day':'cinder-distance',0,0,mapW,mapH) }
     else if (alpine) {
       if (document.alpineBackground) drawAlpineModules(ctx, document, {top:y0*TILE,bottom:y1*TILE})
@@ -98,7 +98,9 @@ export function renderMap(ctx: CanvasRenderingContext2D, size: SurfaceSize, view
 
   }
   const drawEntity = (item: LevelEntity, selected: boolean, preview = false, valid?: boolean, previewDocument = document) => {
-    if (!hasThemeArtwork(document, item)) {
+    if (!gouache) {
+      drawNeutralEntity(ctx, item, TILE)
+    } else if (!hasThemeArtwork(document, item)) {
       drawUnavailableEntity(ctx, item, 'Mobile-only component')
     } else if (isThemedMechanismKind(item.kind)) {
       drawThemedMechanism(ctx, previewDocument, item, {
@@ -128,8 +130,7 @@ export function renderMap(ctx: CanvasRenderingContext2D, size: SurfaceSize, view
       drawAlpineTerrain(ctx, document, {left:x0*TILE,top:y0*TILE,right:x1*TILE,bottom:y1*TILE})
     }
     else if (gouache) drawGouacheTerrain(ctx, document, cave ? 'limestone' : 'pasture', { left: x0*TILE, top: y0*TILE, right: x1*TILE, bottom: y1*TILE })
-
-
+    else drawNeutralTerrain(ctx, document, TILE, { x: x0, y: y0, width: x1 - x0, height: y1 - y0 })
   }
 
   if (overlay.grid && view.scale >= .3) {
