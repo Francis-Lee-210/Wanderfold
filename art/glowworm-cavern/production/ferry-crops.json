@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-04",
+  "source": "Existing approved boat-v2 hull and boat-atlas-v1 dock post; no new pixels.",
+  "sourceHashes": {
+    "boat-v2": "4b0ce81a1760ea551c71f8de4f595e873b1efaf4b6f4e1ceca7aebc8b8f452c0",
+    "boat-atlas-v1": "64402c83118d5baf209b70dc273e6ede7e4179d21c7ae74bd0f7f0537d526399"
+  },
+  "sprites": {
+    "shared-ferry-left": {
+      "asset": "boat-v2",
+      "rect": [
+        52,
+        395,
+        301,
+        150
+      ]
+    },
+    "shared-ferry-middle": {
+      "asset": "boat-v2",
+      "rect": [
+        353,
+        395,
+        1277,
+        150
+      ]
+    },
+    "shared-ferry-right": {
+      "asset": "boat-v2",
+      "rect": [
+        1630,
+        395,
+        301,
+        150
+      ]
+    },
+    "shared-ferry-dock": {
+      "asset": "boat-atlas-v1",
+      "rect": [
+        676,
+        872,
+        90,
+        152
+      ]
+    }
+  },
+  "cropReview": {
+    "method": "Reviewed named original hull crop, partitioned into end caps and centre; isolated left dock post. Native source bytes unchanged."
+  }
+}

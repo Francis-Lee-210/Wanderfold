@@ -96,3 +96,36 @@ it.each((['alpine-rain', 'alpine-snow', 'alpine-storm', 'alpine-cliff'] as const
   expect(ctx.scale).not.toHaveBeenCalledWith(-facing, 1)
   expect(vi.mocked(alpineSprite).mock.calls.some(([, role]) => role.endsWith('shared-slide-hero'))).toBe(true)
 })
+
+it.each(Object.keys(LEVEL_THEMES) as LevelThemeId[])('uses only native themed ferry art in %s at the live position with visible distant berths', scene => {
+  const { d, s } = map(scene), ctx = context(), fallback = vi.fn(), c = COMPONENTS.ferryPlatform
+  const e: LevelEntity = { id: 'ferry', kind: 'ferryPlatform', definitionVersion: c.version, x: 70, y: 8, width: 3, height: 1, rotation: 0,
+    parameters: componentDefaults('ferryPlatform'), binding: null, activation: null, track: [{ x: 70, y: 8 }, { x: 30, y: 8 }] }
+  const runtime = { ...s, mechanisms: [{ ...s.mechanisms[0], id: e.id, x: 1152, y: 256 }] }, document = { ...d, entities: [e] }
+  if (d.assetPackId === 'glowworm-gouache-v1') renderGouacheRuntime(ctx, { width: 800, height: 432 }, document, runtime)
+  else if (d.assetPackId === 'alpine-gouache-v1') renderAlpineRuntime(ctx, { width: 800, height: 432 }, document, runtime, fallback)
+  else renderRoundDoorRuntime(ctx, { width: 800, height: 432 }, document, runtime, fallback)
+  const sprite = d.assetPackId === 'glowworm-gouache-v1' ? gouacheSprite : d.assetPackId === 'alpine-gouache-v1' ? alpineSprite : roundSprite
+  expect(vi.mocked(sprite).mock.calls.filter(([, id]) => id.endsWith('shared-ferry-middle')).map(call => call.slice(2))).toEqual([[1176, 256, 48, 28]])
+  expect(vi.mocked(sprite).mock.calls.filter(([, id]) => id.endsWith('shared-ferry-dock'))).toHaveLength(2)
+  expect(fallback).not.toHaveBeenCalled(); expect(drawPaperSprite).not.toHaveBeenCalled()
+  expect(gouacheEntity).not.toHaveBeenCalled(); expect(alpineEntity).not.toHaveBeenCalled(); expect(roundEntity).not.toHaveBeenCalled()
+})
+
+it('paints complete cave slide and fall cues after darkness without duplicating them', () => {
+  const { d, s } = map('glowworm-cave'), ctx = context(), light = context()
+  const entities: LevelEntity[] = (['slideZone', 'fallZone', 'headlamp'] as const).map((kind, i) => ({ id: kind, kind, definitionVersion: COMPONENTS[kind].version, x: 30 + i * 3, y: 8, width: 2, height: 1, rotation: 0, parameters: componentDefaults(kind), binding: null, activation: null, track: [] }))
+  const runtime = { ...s, cavern: { sliding: false, slideDriveDirection: 0 as const, slideOwnerId: null, facing: 1, lampSeconds: 0, lampRadius: 0, cracks: {}, swarms: [] } }
+  const getContext = vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(light)
+  vi.stubGlobal('Path2D', class { moveTo() {} lineTo() {} closePath() {} })
+  try {
+    renderGouacheRuntime(ctx, { width: 800, height: 432 }, { ...d, entities }, runtime)
+    const maskOrder = vi.mocked(ctx.drawImage).mock.invocationCallOrder[0]
+    for (const e of entities.slice(0, 2)) {
+      const calls = vi.mocked(ctx.strokeRect).mock.calls, index = calls.findIndex(([x, y, w, h]) => x === e.x * 32 + .5 && y === 256.5 && w === 63 && h === 31)
+      expect(index).toBeGreaterThanOrEqual(0)
+      expect(vi.mocked(ctx.strokeRect).mock.invocationCallOrder[index]).toBeGreaterThan(maskOrder)
+      expect(calls.filter(([x, y]) => x === e.x * 32 + .5 && y === 256.5)).toHaveLength(1)
+    }
+  } finally { getContext.mockRestore(); vi.unstubAllGlobals() }
+})

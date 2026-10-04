@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/levels/level_document_v2.dart';
+import 'package:journalocracy_mobile/levels/component_catalogue.dart';
 import 'package:journalocracy_mobile/playtests/protocol.dart';
 
 Map<String, dynamic> movingMap(String kind, String pack, int version) {
@@ -45,6 +46,10 @@ void main() {
       ('railPlatform', 'alpine-gouache-v1'),
       ('railPlatform', 'round-door-gouache-v1'),
       ('pressureLift', 'paper-theatre-v1'),
+      ('ferryPlatform', 'paper-theatre-v1'),
+      ('ferryPlatform', 'glowworm-gouache-v1'),
+      ('ferryPlatform', 'alpine-gouache-v1'),
+      ('ferryPlatform', 'round-door-gouache-v1'),
       ('tiltElevator', 'round-door-gouache-v1'),
       ('tiltElevator', 'glowworm-gouache-v1'),
       ('tiltElevator', 'alpine-gouache-v1'),
@@ -59,19 +64,31 @@ void main() {
         source['assetPackId'] = 'glowworm-gouache-v1';
         expect(
           () => validateLocalPlaytestRuntime(LevelDocumentV2.parse(source)),
-          kind == 'railPlatform' || kind == 'tiltElevator'
+          kind == 'railPlatform' ||
+                  kind == 'tiltElevator' ||
+                  kind == 'ferryPlatform'
               ? returnsNormally
               : throwsA(isA<PlaytestFormatException>()),
         );
       }
     }
-    for (final kind in ['ferryPlatform']) {
-      expect(
-        () => validateLocalPlaytestRuntime(
-          LevelDocumentV2.parse(movingMap(kind, 'paper-theatre-v1', 2)),
+    final ferry = LevelDocumentV2.parse(
+      movingMap('ferryPlatform', 'paper-theatre-v1', 2),
+    );
+    expect(
+      () => validateLocalPlaytestRuntime(
+        ferry,
+        components: localPlaytestComponents.difference({
+          ComponentKind.ferryPlatform,
+        }),
+      ),
+      throwsA(
+        isA<PlaytestFormatException>().having(
+          (e) => e.message,
+          'message',
+          contains('Update the app'),
         ),
-        throwsA(isA<PlaytestFormatException>()),
-      );
-    }
+      ),
+    );
   });
 }

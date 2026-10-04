@@ -157,11 +157,19 @@ describe('boundary-rebased authoring maps through HTTP and PostgreSQL', () => {
     expect(captureOriginal.statusCode).toBe(201)
     const first = captureOriginal.json()
     expect(first).toMatchObject({ sourceRevision: 2, contentHash: browserHashes.original, document: original })
-    const snapshotsBeforeUnsupported = await services.database.playtestSnapshot.count({ where: { draftId: draft.id } })
-    const unsupportedPhone = await request(author, 'POST', '/api/v1/playtest-sessions', { requestId: randomUUID(), draftId: draft.id, expectedRevision: 2 })
+    // Vehicle geometry is supported now. Retired Pixel documents remain valid
+    // authoring data but cannot create phone snapshots; keep the captured pair
+    // and the original draft's revision sequence unchanged.
+    const unsupportedDocument = parseLevelV2({ ...original, assetPackId: 'pixel-ruins-v1' }, 'playable')
+    const unsupportedCreated = await request(author, 'POST', '/api/v1/drafts', { requestId: randomUUID(), document: unsupportedDocument })
+    expect(unsupportedCreated.statusCode).toBe(201)
+    const unsupportedDraft = unsupportedCreated.json()
+    expect(unsupportedDraft).toMatchObject({ revision: 1, contentHash: contentHash(unsupportedDocument), document: unsupportedDocument })
+    const snapshotsBeforeUnsupported = await services.database.playtestSnapshot.count({ where: { draftId: unsupportedDraft.id } })
+    const unsupportedPhone = await request(author, 'POST', '/api/v1/playtest-sessions', { requestId: randomUUID(), draftId: unsupportedDraft.id, expectedRevision: 1 })
     expect(unsupportedPhone.statusCode).toBe(422)
     expect(unsupportedPhone.json()).toMatchObject({ code: 'RUNTIME_UNSUPPORTED' })
-    expect(await services.database.playtestSnapshot.count({ where: { draftId: draft.id } })).toBe(snapshotsBeforeUnsupported)
+    expect(await services.database.playtestSnapshot.count({ where: { draftId: unsupportedDraft.id } })).toBe(snapshotsBeforeUnsupported)
     expect(await resolvePhone()).toEqual(fixedPhone)
 
     const saved = await request(author, 'PUT', draftPath, { expectedRevision: 2, document: rebased })

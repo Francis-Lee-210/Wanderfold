@@ -23,6 +23,7 @@ export function sharedMechanismRoles(level: Pick<LevelDocumentV2, 'assetPackId' 
   for (const kind of [...level.entities.map(e => e.kind), ...extraKinds]) switch (kind) {
     case 'gate': if (level.assetPackId !== 'round-door-gouache-v1') add('gate-frame', 'gate-leaf'); break
     case 'railPlatform': case 'tiltElevator': add('deck', 'rail-fitting'); break
+    case 'ferryPlatform': add('ferry-left', 'ferry-middle', 'ferry-right', 'ferry-dock'); break
     case 'stabilityBridge': add('deck'); break
     case 'resonanceSwitch': add('resonance'); break
     case 'rhythmLock': add('rhythm'); break
@@ -56,7 +57,7 @@ function art(level: LevelDocumentV2) {
 }
 
 function geometry(e: LevelEntity, mechanism?: MechanismState) {
-  const moving = e.kind === 'railPlatform' || e.kind === 'tiltElevator'
+  const moving = e.kind === 'railPlatform' || e.kind === 'ferryPlatform' || e.kind === 'tiltElevator'
   return { x: moving ? mechanism?.x ?? e.x * 32 : e.x * 32,
     y: moving ? mechanism?.y ?? e.y * 32 : e.y * 32, width: e.width * 32, height: e.height * 32 }
 }
@@ -74,6 +75,7 @@ function gateFrame(level: LevelDocumentV2, b: ReturnType<typeof geometry>) {
 /** Includes the current carriage and painted fixtures, rather than its authored start. */
 export function themedMechanismBounds(level: LevelDocumentV2, e: LevelEntity, mechanism?: MechanismState): MechanismArtView {
   const b = geometry(e, mechanism)
+  if (e.kind === 'ferryPlatform') return { left: b.x - 10, top: b.y - 4, right: b.x + b.width + 10, bottom: b.y + 28 }
   if (e.kind === 'tiltElevator') return { left: b.x - 18, top: b.y - 34, right: b.x + b.width + 18, bottom: b.y + 36 }
   if (e.kind === 'gate') { const frame = gateFrame(level, b); return { left: Math.min(b.x, frame.x), top: Math.min(b.y, frame.y), right: Math.max(b.x + b.width, frame.x + frame.width), bottom: Math.max(b.y + b.height + 8, frame.y + frame.height) } }
   return { left: b.x - 8, top: b.y - 12, right: b.x + b.width + 8, bottom: b.y + b.height + 32 }
@@ -148,7 +150,7 @@ function stabilityFeedback(ctx: CanvasRenderingContext2D, e: LevelEntity, m: Mec
 }
 
 function staticMarkedShore(ctx: CanvasRenderingContext2D, e: LevelEntity, m: MechanismState, material: ReturnType<typeof art>, view?: MechanismArtView) {
-  if (isMovingMarkedShore(e) || e.kind === 'windField' || !m.activationBounds) return
+  if (isMovingMarkedShore(e) || e.kind === 'windField' || e.kind === 'slideZone' || !m.activationBounds) return
   const a = m.activationBounds, top = a.y + a.height - 3
   if (view && !overlaps({ left: a.x, top, right: a.x + a.width, bottom: top + 3 }, view)) return
   ctx.save()

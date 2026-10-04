@@ -92,21 +92,27 @@ existing movement rules.
 Paper theatre also gives the cracking limestone ledge, low limestone arch,
 falling rock reach, avalanche chute, blizzard and dangerous fall reach their
 own folded-paper appearances. The cracking ledge is a thin temporary support;
-the arch hangs from the ceiling. Open coral outlines, downward marks and wind
+the arch hangs from the ceiling. Fine coral outlines, descending dust and wind
 ribbons show dangerous regions while leaving the terrain visible. Those
 regions do not become platforms. Desktop playtest shows cracks, collapse and
 falling rock/snow from the actual simulation. The same appearances apply to
 Pixel ruins, which shares the Paper renderer.
 
-The eight Cave, Alpine and Round Door scenes now share nine traversal
+The eight Cave, Alpine and Round Door scenes now share ten traversal
 components: **Flame vent**, **Tilt slide reach**, **Compass bridge**,
-**Dangerous fall reach**, **Tilt elevator**, and all four directional spikes.
-The full palettes contain 27 Cave, 28 Alpine and 22 Round Door choices. Paper
-Theatre keeps its existing 42 choices and can execute these nine components.
+**Dangerous fall reach**, **Tilt elevator**, **Sway ferry**, and all four directional spikes.
+The full palettes contain 28 Cave, 29 Alpine and 23 Round Door choices. Paper
+Theatre keeps its existing 42 choices and can execute these ten components.
 Place each hazard explicitly; selecting a theme does not create a physical
 obstacle. Compass bridges and elevators retain their existing sensor, track and
 locking rules. Flame warnings and cooling remain nonlethal; the active eruption
 is dangerous. All four spike directions retain their authored collision.
+
+Slide reaches show tapered horizontal flow traces and dangerous fall reaches
+show fine descending strokes with sparse dust. Their complete thin boundaries
+remain visible during play; selecting a reach adds the editor outline. Only
+the actual driven slide direction brightens in gold. The transparent artwork
+matches the authored gameplay region and does not create a landing surface.
 
 New **Tilt slide reach** components default to **Both** directions. In Details,
 choose **Slide direction → Left / Right / Both** and set **Slide speed**. Enter
@@ -171,7 +177,10 @@ Other sensor components retain compatible processed channels and manually placed
 
 Fixed shores default to **3 × 2 tiles**. **Use standard 3 × 2 size** explicitly resizes a custom area while preserving its bottom edge. Place a fixed area's bottom edge on accessible solid ground. Legacy version 1 ferry/elevator areas remain attached to the deck and do not use this reset. Moving components onto terrain or outside the map is rejected. Column/Row relocates the complete route; editing Point 1 relocates the board start while retaining later track coordinates.
 
-**Sway ferry** uses left/right tilt and shows two clamp blocks at each berth.
+**Sway ferry** uses left/right tilt and shows two moorings at each berth.
+Paper keeps its folded boat, Cave uses its wooden hull, and Alpine/Round Door
+use matching wet/snow or pastoral/volcanic materials. Both transports are
+available in every current scene.
 **Tilt elevator** uses forward/back tilt and shows vertical guides. Their moving
 gold areas are computed automatically. Keep their track points in one direction
 along the axis; an overlapping or reversed route is rejected. Row 0 is allowed

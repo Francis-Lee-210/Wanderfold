@@ -190,6 +190,13 @@
       "height": 1024,
       "sha256": "d0fecfe3ca330a93b999cc326edfe10c794d30c418d82062c4519ce43e4c604c",
       "deferred": true
+    },
+    "ordinary-ferries-v1": {
+      "file": "ordinary-ferries-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "792e5a5e94331b1423b2738cc98e092ed7e0587bab7f81813ddbf400dcb997df",
+      "deferred": true
     }
   },
   "sprites": {
@@ -443,6 +450,78 @@
         512,
         512,
         512
+      ]
+    },
+    "shared-ferry-left": {
+      "asset": "ordinary-ferries-v1",
+      "rect": [
+        52,
+        197,
+        168,
+        204
+      ]
+    },
+    "shared-ferry-middle": {
+      "asset": "ordinary-ferries-v1",
+      "rect": [
+        220,
+        197,
+        714,
+        204
+      ]
+    },
+    "shared-ferry-right": {
+      "asset": "ordinary-ferries-v1",
+      "rect": [
+        934,
+        197,
+        168,
+        204
+      ]
+    },
+    "shared-ferry-dock": {
+      "asset": "ordinary-ferries-v1",
+      "rect": [
+        1181,
+        79,
+        208,
+        401
+      ]
+    },
+    "volcanic-shared-ferry-left": {
+      "asset": "ordinary-ferries-v1",
+      "rect": [
+        51,
+        658,
+        168,
+        208
+      ]
+    },
+    "volcanic-shared-ferry-middle": {
+      "asset": "ordinary-ferries-v1",
+      "rect": [
+        219,
+        658,
+        715,
+        208
+      ]
+    },
+    "volcanic-shared-ferry-right": {
+      "asset": "ordinary-ferries-v1",
+      "rect": [
+        934,
+        658,
+        168,
+        208
+      ]
+    },
+    "volcanic-shared-ferry-dock": {
+      "asset": "ordinary-ferries-v1",
+      "rect": [
+        1176,
+        540,
+        221,
+        409
       ]
     },
     "hero-bare-idle": {

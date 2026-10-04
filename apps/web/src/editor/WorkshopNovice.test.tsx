@@ -128,7 +128,7 @@ describe('novice authoring integration', () => {
     for (const [scene, pack, excluded] of cases) {
       act(() => { model.setTheme(scene) })
       expect(screen.getByText(themeAuthoringGuidance(pack), { selector: '.theme-guidance' })).toBeInTheDocument()
-      for (const allowed of UNIVERSAL_TRAVERSAL_COMPONENTS) {
+      for (const allowed of ['ferryPlatform', ...UNIVERSAL_TRAVERSAL_COMPONENTS] as const) {
         fireEvent.change(search, { target: { value: COMPONENTS[allowed].label } })
         expect(screen.getByRole('button', { name: new RegExp(`^${COMPONENTS[allowed].label}`) })).toBeInTheDocument()
       }

@@ -3339,5 +3339,110 @@
     "cropReview": {
       "method": "Reused the six approved 512x512 flame cells and original alpha > 100 ink bounds/feet/pivot. Source pixels unchanged."
     }
+  },
+  {
+    "id": "ordinary-ferries-v1",
+    "file": "ordinary-ferries-v1.png",
+    "source": "/Users/LITC/.codex/generated_images/01a105a5-99ec-78c3-aa0f-6a7b662895ed/exec-2611a6d7-87d5-44a6-804e-2d5176f330e8.png",
+    "prompt": "prompts/ordinary-ferries-v1.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "date": "2026-10-04",
+    "status": "current",
+    "transparent_background": true,
+    "deferred": true,
+    "width": 1536,
+    "height": 1024,
+    "sha256": "56cdf5b692180eff76d22aa5ee920208c99d527379edba5812b1c3f8e9f26b4c",
+    "promptSha256": "a9b21f2c5fa50bcf9646980bc2ce0689a14c3895f73c6be7bb06a54caf38bf87",
+    "references": [
+      "art/alpine-ascent/production/masters/shared-mechanisms-v1.png"
+    ],
+    "referenceHashes": {
+      "art/alpine-ascent/production/masters/shared-mechanisms-v1.png": "14da5d47ba38c4023c2a0b30363535c3a97ffc3b2f38f6f6333960c7e665dd3c"
+    },
+    "grid": [
+      2,
+      2
+    ],
+    "cells": [
+      [
+        70,
+        243,
+        1059,
+        169
+      ],
+      [
+        1234,
+        90,
+        195,
+        361
+      ],
+      [
+        68,
+        720,
+        1061,
+        164
+      ],
+      [
+        1233,
+        561,
+        196,
+        364
+      ]
+    ],
+    "sprites": {
+      "shared-ferry-left": [
+        70,
+        243,
+        169,
+        169
+      ],
+      "shared-ferry-middle": [
+        239,
+        243,
+        721,
+        169
+      ],
+      "shared-ferry-right": [
+        960,
+        243,
+        169,
+        169
+      ],
+      "shared-ferry-dock": [
+        1234,
+        90,
+        195,
+        361
+      ],
+      "rain-shared-ferry-left": [
+        68,
+        720,
+        170,
+        164
+      ],
+      "rain-shared-ferry-middle": [
+        238,
+        720,
+        721,
+        164
+      ],
+      "rain-shared-ferry-right": [
+        959,
+        720,
+        170,
+        164
+      ],
+      "rain-shared-ferry-dock": [
+        1233,
+        561,
+        196,
+        364
+      ]
+    },
+    "cropReview": {
+      "method": "Read-only alpha > 1 isolated-object measurement. Body sliced into fixed end caps and extensible centre; source pixels and existing crop metadata unchanged."
+    }
   }
 ]

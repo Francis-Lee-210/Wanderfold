@@ -75,9 +75,9 @@ void main() {
   });
 
   test('theme runtime unions remain reviewed, and client overrides cannot widen them', () {
-    expect(localPlaytestComponentsByPack['glowworm-gouache-v1']!.length, 27);
-    expect(localPlaytestComponentsByPack['alpine-gouache-v1']!.length, 28);
-    expect(localPlaytestComponentsByPack['round-door-gouache-v1']!.length, 22);
+    expect(localPlaytestComponentsByPack['glowworm-gouache-v1']!.length, 28);
+    expect(localPlaytestComponentsByPack['alpine-gouache-v1']!.length, 29);
+    expect(localPlaytestComponentsByPack['round-door-gouache-v1']!.length, 23);
     expect(
       localPlaytestComponentsByPack['paper-theatre-v1'],
       contains(ComponentKind.regionStar),
@@ -91,6 +91,7 @@ void main() {
           ComponentKind.compassBridge,
           ComponentKind.fallZone,
           ComponentKind.tiltElevator,
+          ComponentKind.ferryPlatform,
           ComponentKind.spikeUp,
           ComponentKind.spikeDown,
           ComponentKind.spikeLeft,
@@ -111,6 +112,97 @@ void main() {
       ),
       throwsA(isA<PlaytestFormatException>()),
     );
+  });
+
+  test('ferry V1/V2 enter QR and fixed public play in Paper and every gouache scene without changing identity', () {
+    final themes = <String?, String>{
+      null: 'paper-theatre-v1',
+      'glowworm-outdoor': 'glowworm-gouache-v1',
+      'glowworm-cave': 'glowworm-gouache-v1',
+      'alpine-rain': 'alpine-gouache-v1',
+      'alpine-snow': 'alpine-gouache-v1',
+      'alpine-storm': 'alpine-gouache-v1',
+      'alpine-cliff': 'alpine-gouache-v1',
+      'round-door-pastoral': 'round-door-gouache-v1',
+      'round-door-volcanic': 'round-door-gouache-v1',
+    };
+    for (final theme in themes.entries) {
+      for (final version in [1, 2]) {
+        final room = V2Room()..add(ComponentKind.ferryPlatform, 'boat', 3, 13);
+        room.data['assetPackId'] = theme.value;
+        if (theme.key != null) room.data['themeId'] = theme.key;
+        room.entity('boat')['definitionVersion'] = version;
+        room.entity('boat')['activation'] = version == 2
+            ? null
+            : {'x': 3, 'y': 10, 'width': 3, 'height': 3};
+        final level = room.level;
+        final protocol = read('playtests/v2') as Map;
+        final resolved = protocol['resolved'] as Map;
+        (resolved['snapshot'] as Map).addAll(<String, dynamic>{
+          'title': level.title,
+          'assetPackId': theme.value,
+          'contentHash': level.contentHash,
+          'document': room.data,
+        });
+        final opened = ResolvedPlaytest.parse(
+          resolved,
+          now: DateTime.parse(protocol['clock'] as String),
+        );
+        expect(
+          (opened.snapshot.document as LevelDocumentV2).canonical,
+          level.canonical,
+        );
+        final publicFixture = read('public-play/v2') as Map;
+        final stage = publicFixture['stage'] as Map;
+        stage['document'] = room.data;
+        stage['version']['sources'] = ['tiltX'];
+        (stage['version']['snapshot'] as Map).addAll(<String, dynamic>{
+          'title': level.title,
+          'assetPackId': theme.value,
+          'contentHash': level.contentHash,
+        });
+        final publicStage = PublicStage.parse(stage);
+        final grant = PublicPlayEntry.parse(
+          {...stage, 'resultGrant': publicFixture['grant']['resultGrant']},
+          publicStage,
+          now: DateTime.parse(publicFixture['clock'] as String),
+        );
+        expect(
+          (grant.stage.document as LevelDocumentV2).canonical,
+          level.canonical,
+        );
+        final older = localPlaytestComponentsByPack[theme.value]!.difference({
+          ComponentKind.ferryPlatform,
+        });
+        for (final parse in [
+          () => ResolvedPlaytest.parse(
+            resolved,
+            now: DateTime.parse(protocol['clock'] as String),
+            components: older,
+          ),
+          () => PublicStage.parse(stage, components: older),
+        ]) {
+          expect(
+            parse,
+            throwsA(
+              isA<PlaytestFormatException>().having(
+                (e) => e.message,
+                'message',
+                contains('Update the app'),
+              ),
+            ),
+          );
+        }
+        resolved['snapshot']['contentHash'] = '0' * 64;
+        expect(
+          () => ResolvedPlaytest.parse(
+            resolved,
+            now: DateTime.parse(protocol['clock'] as String),
+          ),
+          throwsA(isA<PlaytestFormatException>()),
+        );
+      }
+    }
   });
 
   test('all six shared mechanisms retain exact QR and fixed public snapshot identity in eight scenes', () {

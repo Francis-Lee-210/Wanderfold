@@ -1,0 +1,58 @@
+{
+  "baselineCommit": "a4adbad4e895f4e5a02213f3724e7ef2756a727f",
+  "method": "Read-only source-pixel measurement; previous exported entries must be identical. No image editing.",
+  "packs": {
+    "alpine-ascent": {
+      "previousEntriesUnchanged": {
+        "files": 109,
+        "sprites": 123
+      },
+      "sourceFiles": 110,
+      "sprites": 131,
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        254
+      ],
+      "identicalSourceAndClientHashes": {
+        "art/alpine-ascent/production/masters/ordinary-ferries-v1.png": "56cdf5b692180eff76d22aa5ee920208c99d527379edba5812b1c3f8e9f26b4c",
+        "apps/mobile/assets/art/alpine/ordinary-ferries-v1.png": "56cdf5b692180eff76d22aa5ee920208c99d527379edba5812b1c3f8e9f26b4c",
+        "apps/web/public/art/alpine/ordinary-ferries-v1.png": "56cdf5b692180eff76d22aa5ee920208c99d527379edba5812b1c3f8e9f26b4c"
+      }
+    },
+    "round-door-journey": {
+      "previousEntriesUnchanged": {
+        "files": 31,
+        "sprites": 143
+      },
+      "sourceFiles": 32,
+      "sprites": 151,
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        254
+      ],
+      "identicalSourceAndClientHashes": {
+        "art/round-door-journey/production/masters/ordinary-ferries-v1.png": "792e5a5e94331b1423b2738cc98e092ed7e0587bab7f81813ddbf400dcb997df",
+        "apps/mobile/assets/art/round-door/ordinary-ferries-v1.png": "792e5a5e94331b1423b2738cc98e092ed7e0587bab7f81813ddbf400dcb997df",
+        "apps/web/public/art/round-door/ordinary-ferries-v1.png": "792e5a5e94331b1423b2738cc98e092ed7e0587bab7f81813ddbf400dcb997df"
+      }
+    },
+    "glowworm-cavern": {
+      "previousEntriesUnchanged": {
+        "files": 23,
+        "sprites": 99
+      },
+      "sourceFiles": 23,
+      "sprites": 103
+    }
+  }
+}

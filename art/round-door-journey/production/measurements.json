@@ -4556,5 +4556,84 @@
         "pivot": 281.5
       }
     ]
+  },
+  "ordinary-ferries-v1": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "792e5a5e94331b1423b2738cc98e092ed7e0587bab7f81813ddbf400dcb997df",
+    "promptSha256": "4ffee1c950db5a9a6e6e82714712b959583e6ea4eb5d31717e6b4566c3cb276c",
+    "referenceHashes": {
+      "art/round-door-journey/production/masters/shared-mechanisms-v1.png": "7e43770fd59939083c690a7bfffd27101efe65ab4e768482b98fcf821ceaaf2b"
+    },
+    "cells": [
+      {
+        "rect": [
+          52,
+          197,
+          1050,
+          204
+        ],
+        "inkBounds": [
+          5,
+          6,
+          1044,
+          201
+        ],
+        "feet": 201,
+        "height": 195,
+        "pivot": 524.5
+      },
+      {
+        "rect": [
+          1181,
+          79,
+          208,
+          401
+        ],
+        "inkBounds": [
+          3,
+          3,
+          205,
+          392
+        ],
+        "feet": 392,
+        "height": 389,
+        "pivot": 104.0
+      },
+      {
+        "rect": [
+          51,
+          658,
+          1051,
+          208
+        ],
+        "inkBounds": [
+          3,
+          6,
+          1046,
+          205
+        ],
+        "feet": 205,
+        "height": 199,
+        "pivot": 524.5
+      },
+      {
+        "rect": [
+          1176,
+          540,
+          221,
+          409
+        ],
+        "inkBounds": [
+          2,
+          2,
+          218,
+          406
+        ],
+        "feet": 406,
+        "height": 404,
+        "pivot": 110.0
+      }
+    ]
   }
 }

@@ -21,7 +21,7 @@ function canvas() {
 function entity(kind: ComponentKind, overrides: Partial<LevelEntity> = {}): LevelEntity {
   const c = COMPONENTS[kind]
   return { id: kind, kind, definitionVersion: c.version, x: 4, y: 4, width: c.width[2], height: c.height[2], rotation: 0,
-    parameters: componentDefaults(kind), binding: null, activation: null, track: kind === 'tiltElevator' ? [{ x: 4, y: 4 }, { x: 4, y: 12 }] : [], ...overrides }
+    parameters: componentDefaults(kind), binding: null, activation: null, track: kind === 'ferryPlatform' ? [{ x: 4, y: 4 }, { x: 15, y: 4 }] : kind === 'tiltElevator' ? [{ x: 4, y: 4 }, { x: 4, y: 12 }] : [], ...overrides }
 }
 function map(scene: LevelThemeId, e: LevelEntity): LevelDocumentV2 {
   const d = createLevelV2(); return { ...d, assetPackId: LEVEL_THEMES[scene].assetPackId, themeId: scene, terrain: d.terrain.map(() => 'empty'), entities: [e] }
@@ -46,6 +46,7 @@ it.each((Object.keys(LEVEL_THEMES) as LevelThemeId[]).flatMap(scene => UNIVERSAL
   const prefix = scene === 'alpine-rain' ? 'rain-' : scene === 'round-door-volcanic' ? 'volcanic-' : ''
   if (kind.startsWith('spike')) expect(vi.mocked(sprite).mock.calls.map(([, id]) => id)).toEqual([`${prefix}shared-spike`])
   else if (kind === 'compassBridge') expect(vi.mocked(sprite).mock.calls.map(([, id]) => id)).toEqual([`${prefix}shared-deck`, `${prefix}shared-compass-ring`])
+  else if (kind === 'ferryPlatform') expect(vi.mocked(sprite).mock.calls.filter(([, id]) => id.endsWith('shared-ferry-middle'))).toHaveLength(1)
   else if (kind === 'tiltElevator') expect(vi.mocked(sprite).mock.calls.filter(([, id]) => id.endsWith('shared-deck'))).toHaveLength(1)
   else if (kind === 'flameVent') expect(sprite).not.toHaveBeenCalled() // The dedicated runtime flame phase painter owns its base.
   else { expect(c.stroke).toHaveBeenCalled(); expect(c.fillRect).not.toHaveBeenCalled(); expect(sprite).not.toHaveBeenCalled() }
@@ -92,13 +93,13 @@ it('reads compass angle, charge, sample validity, lock and materialization separ
   expect(locked.lineTo).toHaveBeenCalledWith(132, 282)
 })
 
-it('uses versioned left/right/both arrows and actual owner rather than global crouch posture', () => {
+it('uses versioned left/right/both flow and authoritative valid drive and actual owner rather than global crouch posture', () => {
   const e = entity('slideZone'), s = state(e)
   expect(slideDirections({ ...e, definitionVersion: 1 })).toEqual([1])
   expect(slideDirections({ ...e, parameters: { ...e.parameters, direction: 'left' } })).toEqual([-1])
   expect(slideDirections(e)).toEqual([-1, 1])
   expect(slideStatus(e, s)).toEqual({ owner: false, drive: 0, inputAvailable: true })
-  const active = { ...s, cavern: { ...s.cavern!, sliding: true, slideOwnerId: e.id, slideDriveDirection: -1 as const } }
+  const active = { ...s, inputs: [{ source: 'tiltX' as const, enabled: true, value: -500 }], cavern: { ...s.cavern!, sliding: true, slideOwnerId: e.id, slideDriveDirection: -1 as const } }
   expect(slideStatus(e, active)).toEqual({ owner: true, drive: -1, inputAvailable: false })
   expect(slideStatus({ ...e, id: 'overlapping-other-reach' }, active).drive).toBe(0)
   expect(slideStatus(e, { ...s, player: { ...s.player, x: 950 } }).inputAvailable).toBe(false)
@@ -106,6 +107,8 @@ it('uses versioned left/right/both arrows and actual owner rather than global cr
   expect(slideStatus(e, { ...s, station: { id: 'other', source: 'tiltX', tick: 0, canConfirm: false, ready: false } }).inputAvailable).toBe(false)
   for (const value of [NaN, Infinity]) expect(slideStatus(e, { ...s, inputs: [{ source: 'tiltX', enabled: true, value }] }).inputAvailable).toBe(false)
   expect(slideStatus(e, { ...s, paused: true }).inputAvailable).toBe(false)
+  for (const value of [0, NaN, Infinity, 500]) expect(slideStatus(e, { ...active, cavern: { ...active.cavern, slideDriveDirection: 0 }, inputs: [{ source: 'tiltX', enabled: true, value }] }).drive).toBe(0)
+  expect(slideStatus(e, { ...active, paused: true }).drive).toBe(0)
 })
 
 it('requests only required atlas roles, keeping flame animation out of static previews', () => {
@@ -114,5 +117,38 @@ it('requests only required atlas roles, keeping flame animation out of static pr
   expect(sharedMechanismRoles(d, true)).toEqual(['rain-shared-vent', ...Array.from({ length: 6 }, (_, i) => `rain-shared-flame-${i}`)])
   expect(sharedMechanismRoles(map('glowworm-cave', entity('slideZone')))).toEqual([])
   expect(sharedMechanismRoles(map('glowworm-cave', entity('slideZone')), true)).toEqual(['shared-slide-hero'])
+  expect(sharedMechanismRoles(map('alpine-rain', entity('ferryPlatform')))).toEqual(['rain-shared-ferry-left', 'rain-shared-ferry-middle', 'rain-shared-ferry-right', 'rain-shared-ferry-dock'])
   expect(sharedMechanismRoles(map('glowworm-cave', entity('railPlatform')))).toEqual(['shared-deck', 'shared-rail-fitting'])
+})
+
+it.each([2, 3, 8])('keeps ferry caps at24px, body at28px, and the live collision top for width%s', width => {
+  const e = entity('ferryPlatform', { width, x: 70, track: [{ x: 70, y: 4 }, { x: 4, y: 4 }] }), d = map('alpine-rain', e), c = canvas()
+  const m = mechanism(e, { x: 128, y: 128 })
+  expect(themedMechanismBounds(d, e, m)).toEqual({ left: 118, top: 124, right: 128 + width * 32 + 10, bottom: 156 })
+  drawThemedMechanism(c, d, e, { mechanism: m, view: { left: 0, top: 64, right: 500, bottom: 400 } })
+  const calls = vi.mocked(alpineSprite).mock.calls.map(call => call.slice(1))
+  expect(calls).toContainEqual(['rain-shared-ferry-left', 128, 128, 24, 28])
+  expect(calls).toContainEqual(['rain-shared-ferry-middle', 152, 128, width * 32 - 48, 28])
+  expect(calls).toContainEqual(['rain-shared-ferry-right', 128 + width * 32 - 24, 128, 24, 28])
+  expect(calls.filter(([role]) => String(role).endsWith('shared-ferry-dock'))).toHaveLength(2)
+  expect(c.lineTo).toHaveBeenCalledWith(128 + width * 32 - 1, 128.5)
+})
+
+it('paints a visible ferry route and endpoint berths when the live body is offscreen', () => {
+  const e = entity('ferryPlatform', { x: 70, track: [{ x: 70, y: 4 }, { x: 4, y: 4 }] }), d = map('round-door-volcanic', e), c = canvas()
+  drawThemedMechanism(c, d, e, { mechanism: mechanism(e), view: { left: 0, top: 64, right: 500, bottom: 400 } })
+  const roles = vi.mocked(roundSprite).mock.calls.map(([, role]) => role)
+  expect(roles).toEqual(['volcanic-shared-ferry-dock', 'volcanic-shared-ferry-dock'])
+  expect(c.setLineDash).toHaveBeenCalledWith([3, 8])
+})
+
+it('distinguishes ferry neutral readiness, reboard, docking and blocked feedback', () => {
+  const e = entity('ferryPlatform'), d = map('glowworm-cave', e), ready = canvas(), reboard = canvas(), blocked = canvas(), neutral = canvas()
+  drawThemedTraversalFeedback(ready, d, e, mechanism(e, { departureReady: true }))
+  drawThemedTraversalFeedback(neutral, d, e, mechanism(e))
+  drawThemedTraversalFeedback(reboard, d, e, mechanism(e, { reboardRequired: true }))
+  drawThemedTraversalFeedback(blocked, d, e, mechanism(e, { blocked: true }))
+  expect(ready.fill).toHaveBeenCalledOnce(); expect(neutral.fill).not.toHaveBeenCalled()
+  expect(reboard.arc).toHaveBeenCalledWith(128 + e.width * 16, 145, 8, -.2, Math.PI * 1.55)
+  expect(blocked.strokeRect).toHaveBeenCalledWith(126, 126, e.width * 32 + 4, 28)
 })

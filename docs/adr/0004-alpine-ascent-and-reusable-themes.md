@@ -225,3 +225,30 @@ control or success. Release matching clients and their atlases before the
 production API advertises the expanded profiles. Local contracts, runtime,
 render and protocol checks are separate from production rollout and physical
 sensor acceptance; this amendment does not claim either is complete.
+
+## 2026-10-04 universal transport and reach presentation amendment
+
+Issue #140 adds `ferryPlatform` V1/V2 to all current ordinary-map authoring and
+independent TypeScript/API/Dart execution profiles. Cave, Alpine and Round Door
+now offer 28, 29 and 23 kinds; Paper retains its 42-kind palette. The existing
+universal Tilt elevator remains available. Ferry horizontal tilt, neutral
+departure, docking/reboarding, rider carry, blocked travel and moving Marked
+Shore are unchanged. The additive transport fixture preserves older hashes.
+
+Ordinary ferry bodies use fixed native-art end caps and an extensible centre,
+with live-position culling and independently visible endpoint moorings. Paper
+keeps its boat, Glowworm reuses approved boat/dock pixels, and new deferred
+transparent atlases supply wet/snow Alpine and pastoral/volcanic Round Door
+materials. Prompts, native hashes and measured crops are recorded; existing
+masters, crop rectangles and official story controllers retain their identity.
+
+The selected reach presentation uses tapered horizontal flow traces for slide
+and fine descending strokes/dust for fall. A complete fine boundary remains
+visible during play; selection adds the normal editor outline. Traces are
+clipped to the region, anchored in world coordinates and drawn for visible
+cells only. Actual slide owner/drive controls gold emphasis; Left/Right/Both
+and V1 rightward behavior retain their existing rules. Dark-cave cues paint
+after darkness. No collision, fatal-drop rule, parameter, snapshot format,
+HTTP route or database migration is introduced.
+
+See [verification and remaining native acceptance](../evidence/2026-10-04-universal-transports-reach-art/README.md).

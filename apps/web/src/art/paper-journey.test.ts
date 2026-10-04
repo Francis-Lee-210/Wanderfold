@@ -75,31 +75,27 @@ describe('native Paper journey artwork', () => {
     const item = entity(kind), colours = (snapshot: typeof runtime) => {
       const ctx = canvas(), strokes: unknown[] = [], fills: unknown[] = []
       vi.mocked(ctx.stroke).mockImplementation(() => { strokes.push(ctx.strokeStyle) })
+      vi.mocked(ctx.fill).mockImplementation(() => { strokes.push(ctx.fillStyle) })
       vi.mocked(ctx.fillRect).mockImplementation(() => { fills.push(ctx.fillStyle) })
       drawPaperJourney(ctx, item, wholeView, { runtime: snapshot })
       expect(ctx.rect).toHaveBeenCalledWith(128, 128, item.width * 32, item.height * 32)
-      expect(fills).toEqual([`${paperPack.palette.teal}0C`])
+      expect(fills).toEqual(kind === 'slideZone' ? [] : [`${paperPack.palette.teal}0C`])
       return strokes
     }
-    const active = { ...runtime, cavern: { ...runtime.cavern!, sliding: kind === 'slideZone', slideDriveDirection: 1 as const, slideOwnerId: kind }, alpine: { ...runtime.alpine!, climbing: kind === 'climbWall' } }
+    const active = { ...runtime, inputs: [{ source: 'tiltX' as const, enabled: true, value: 500 }], cavern: { ...runtime.cavern!, sliding: kind === 'slideZone', slideDriveDirection: 1 as const, slideOwnerId: kind }, alpine: { ...runtime.alpine!, climbing: kind === 'climbWall' } }
     expect(colours(runtime)).not.toContain(paperPack.palette.gold)
     expect(colours(active)).toContain(paperPack.palette.gold)
     expect(colours({ ...active, player: { ...active.player, x: 950, y: 950 }, cavern: { ...active.cavern, slideDriveDirection: 0, slideOwnerId: null } })).not.toContain(paperPack.palette.gold)
   })
 
-  it('points slide chevrons forward/right and draws no sloped supporting surface', () => {
-    const ctx = canvas(), polygons: number[][][] = []
-    let points: number[][] = []
-    vi.mocked(ctx.beginPath).mockImplementation(() => { points = [] })
-    vi.mocked(ctx.moveTo).mockImplementation((x, y) => { points.push([x, y]) })
-    vi.mocked(ctx.lineTo).mockImplementation((x, y) => { points.push([x, y]) })
-    vi.mocked(ctx.fill).mockImplementation(() => { polygons.push(points) })
-    drawPaperJourney(ctx, entity('slideZone', { definitionVersion: 1, parameters: componentDefaults('slideZone', 1) }), wholeView)
-    expect(polygons.length).toBeGreaterThan(1)
-    for (const polygon of polygons) {
-      expect(polygon).toHaveLength(4)
-      expect(polygon[1][0]).toBeGreaterThan(Math.max(polygon[0][0], polygon[2][0], polygon[3][0]))
-    }
+  it('uses curved tapered flow and a complete boundary for a minimum legacy slide reach', () => {
+    const ctx = canvas(), item = entity('slideZone', { width: 2, height: 1, definitionVersion: 1, parameters: componentDefaults('slideZone', 1) })
+    drawPaperJourney(ctx, item, wholeView, { runtime })
+    expect(ctx.quadraticCurveTo).toHaveBeenCalled()
+    expect(ctx.strokeRect).toHaveBeenCalledWith(128.5, 128.5, 63, 31)
+    expect(ctx.fillRect).not.toHaveBeenCalled()
+    expect(ctx.scale).toHaveBeenCalledWith(1, 1)
+    expect(ctx.scale).not.toHaveBeenCalledWith(-1, 1)
   })
 
   it.each(['slideZone', 'climbWall'] as const)('culls offscreen %s and bounds repeated details to a small viewport', kind => {
@@ -107,7 +103,7 @@ describe('native Paper journey artwork', () => {
     drawPaperJourney(hidden, entity(kind, { x: 200, y: 200 }), { left: 0, top: 0, right: 64, bottom: 64 })
     expect(hidden.stroke).not.toHaveBeenCalled()
     drawPaperJourney(visible, entity(kind, { x: 0, y: 0, width: kind === 'slideZone' ? 128 : 8, height: 64 }), { left: 64, top: 512, right: 160, bottom: 608 })
-    expect(vi.mocked(visible.stroke).mock.calls.length).toBeGreaterThan(4)
+    expect(vi.mocked(visible.stroke).mock.calls.length + vi.mocked(visible.fill).mock.calls.length).toBeGreaterThan(4)
     expect(vi.mocked(visible.stroke).mock.calls.length).toBeLessThan(50)
   })
 })

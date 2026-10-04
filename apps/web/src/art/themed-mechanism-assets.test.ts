@@ -64,7 +64,7 @@ it.each(Object.entries(LEVEL_THEMES))('has exported artwork for every renderer r
     sprites: Record<string, { asset: string; rect: [number, number, number, number] }>
   }
   const prefix = scene === 'alpine-rain' ? 'rain-' : scene === 'round-door-volcanic' ? 'volcanic-' : ''
-  const roles = ['deck', 'resonance', 'rhythm', 'rail-fitting', 'vent', 'compass-ring', 'spike', 'slide-hero', ...Array.from({ length: 6 }, (_, i) => `flame-${i}`)].map(role => `${prefix}shared-${role}`)
+  const roles = ['ferry-left', 'ferry-middle', 'ferry-right', 'ferry-dock', 'deck', 'resonance', 'rhythm', 'rail-fitting', 'vent', 'compass-ring', 'spike', 'slide-hero', ...Array.from({ length: 6 }, (_, i) => `flame-${i}`)].map(role => `${prefix}shared-${role}`)
   roles.push(...(folder === 'round-door' ? ['gate-frame', 'gate-leaf'] : [`${prefix}shared-gate-frame`, `${prefix}shared-gate-leaf`]))
   for (const role of roles) {
     const sprite = manifest.sprites[role]
@@ -76,7 +76,7 @@ it.each(Object.entries(LEVEL_THEMES))('has exported artwork for every renderer r
     expect(x, role).toBeGreaterThanOrEqual(0); expect(y, role).toBeGreaterThanOrEqual(0)
     expect(x + width, role).toBeLessThanOrEqual(file.width); expect(y + height, role).toBeLessThanOrEqual(file.height)
   }
-  expect([...sharedMechanismAssets(manifest)].sort()).toEqual(['shared-mechanisms-v1', `universal-components-v${folder === 'alpine' ? 2 : 1}`, 'universal-flames-v1'].sort())
+  expect([...sharedMechanismAssets(manifest)].sort()).toEqual(['shared-mechanisms-v1', `universal-components-v${folder === 'alpine' ? 2 : 1}`, 'universal-flames-v1', ...(folder === 'glowworm' ? [] : ['ordinary-ferries-v1'])].sort())
 })
 
 it('decodes only requested role sheets and can extend an already warm request', async () => {
@@ -101,4 +101,18 @@ it('loads Paper flame pixels without acquiring the Round Door map or story asset
   const { loadRoundDoorFlames } = await import('./round-door-pack')
   await Promise.all([loadRoundDoorFlames(), loadRoundDoorFlames()])
   expect(paths).toEqual(['/art/round-door/flames.png'])
+})
+
+it.each(packs)('loads only the actual %s ferry sheet after warming the base pack', async name => {
+  const directory = join(process.cwd(), 'public/art', name), metadata = JSON.parse(readFileSync(join(directory, 'manifest.json'), 'utf8'))
+  const paths: string[] = []
+  vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => metadata })))
+  vi.stubGlobal('Image', class { onload: (() => void) | null = null; set src(path: string) { paths.push(path); queueMicrotask(() => this.onload?.()) } })
+  const load = await loader(name); await load()
+  const before = [...paths], roles = ['ferry-left', 'ferry-middle', 'ferry-right', 'ferry-dock'].map(role => `shared-${role}`)
+  await Promise.all([load(roles), load(roles)])
+  const expected = [...new Set(roles.map(role => metadata.sprites[role].asset))].filter(asset => !before.includes(`/art/${name}/${metadata.files[String(asset)].file}`))
+  expect(paths.slice(before.length)).toEqual(expected.map(asset => `/art/${name}/${metadata.files[String(asset)].file}`))
+  expect(paths.slice(before.length).every(path => !/universal-(?:components|flames)|shared-mechanisms/.test(path))).toBe(true)
+  await load(roles); expect(paths).toHaveLength(before.length + expected.length)
 })
