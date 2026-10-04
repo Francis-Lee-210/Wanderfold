@@ -111,3 +111,53 @@ Mail. Actual inbox rendering (including dark mode), external provider delivery
 and post-deployment public-image availability remain unverified. This record
 describes pre-publication validation; deployment and external delivery were not
 performed.
+
+## Local auth flow #79 follow-up
+
+At PR #139's first head `a4f5632`, hosted CI #199 and Community acceptance #29
+passed. [Local auth flow #79](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/actions/runs/37183002678)
+passed its API integration step but failed in `auth-browser-check.mjs`: the
+inbox locator still required `Verify your Swaybound email`, so it timed out
+before clicking the renamed message. Project navigation was consequently skipped.
+
+The follow-up changes five subject expectations in the auth and identity browser
+scripts to match Wanderfold verification, email-change and recovery messages.
+Assertions, wait conditions, authentication code and workflow configuration are
+unchanged. The intentionally old subject in the legacy-outbox regression stays
+unchanged so that it continues to exercise pre-template jobs.
+
+Local verification used the same dedicated database and captured fictional mail:
+
+```sh
+PLAYWRIGHT_BROWSERS_PATH="$PWD/.cache/mail-browsers" \
+AUTH_TEST_API_PORT=3136 AUTH_TEST_WEB_PORT=5236 AUTH_TEST_MAIL_PORT=8136 \
+AUTH_EVIDENCE_DIRECTORY="$PWD/docs/evidence/2026-10-04-wanderfold-mail/ci-auth" \
+node --env-file=.env.local apps/web/scripts/auth-browser-check.mjs
+
+PLAYWRIGHT_BROWSERS_PATH="$PWD/.cache/mail-browsers" \
+PROJECT_NAVIGATION_EVIDENCE_DIRECTORY="$PWD/.cache/mail-ci-navigation" \
+npm run test:project-navigation --workspace @journalocracy/web
+```
+
+- Auth flow passed in Chromium and WebKit: registration, pre-verification denial,
+  captured-mail verification, verified session, password recovery, old-session
+  revocation, consumed reset token and retained confirmation; no browser errors.
+  The generated observations are preserved in `ci-auth-results.json`.
+- Project navigation passed in Chromium and WebKit. This suite uses its existing
+  mocked transport; it does not establish live authentication.
+- `node --check apps/web/scripts/auth-browser-check.mjs`,
+  `node --check apps/web/scripts/identity-browser-check.mjs`, and
+  `npm run lint --workspace @journalocracy/web` passed.
+- Additional identity acceptance, invoked with
+  `PLAYWRIGHT_BROWSERS_PATH="$PWD/.cache/mail-browsers" IDENTITY_EVIDENCE_DIRECTORY="$PWD/docs/evidence/2026-10-04-wanderfold-mail/ci-identity" node --env-file=.env.local apps/web/scripts/identity-browser-check.mjs`,
+  initially timed out waiting for a sign-in response at journey line 163, after
+  email-change verification had passed. A temporary diagnostic copy added
+  request/status logging and failure-only form diagnostics without changing
+  waits or assertions; both Chromium and WebKit completed every identity journey
+  (`ci-identity-diagnostic-results.json`). The initial timeout did not reproduce,
+  so its cause remains unconfirmed; this is not a claim that an intermittent
+  identity-test issue was fixed. The diagnostic helper and extra screenshots
+  remain ignored local artifacts.
+
+The old failed run remains evidence for its original SHA; validation of the
+follow-up requires the new commit's workflow run, not a rerun of #79.

@@ -1,0 +1,41 @@
+{
+  "node": "v24.20.0",
+  "ports": {
+    "api": 3136,
+    "web": 5236,
+    "mail": 8136
+  },
+  "mailHostOriginGuards": true,
+  "dedicatedTestDatabase": true,
+  "captureOnly": true,
+  "realEmail": false,
+  "physicalPhone": false,
+  "results": [
+    {
+      "browser": "Chromium",
+      "realLocalApi": true,
+      "registration": true,
+      "capturedMailVerification": true,
+      "preVerificationDenied": true,
+      "verifiedSession": true,
+      "passwordRecovery": true,
+      "oldSessionRevoked": true,
+      "resetTokenConsumed": true,
+      "resetConfirmationRetained": true,
+      "browserErrors": 0
+    },
+    {
+      "browser": "WebKit",
+      "realLocalApi": true,
+      "registration": true,
+      "capturedMailVerification": true,
+      "preVerificationDenied": true,
+      "verifiedSession": true,
+      "passwordRecovery": true,
+      "oldSessionRevoked": true,
+      "resetTokenConsumed": true,
+      "resetConfirmationRetained": true,
+      "browserErrors": 0
+    }
+  ]
+}
