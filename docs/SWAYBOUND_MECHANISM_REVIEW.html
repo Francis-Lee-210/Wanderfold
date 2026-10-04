@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
-    <title>Swaybound · 机关审阅台</title>
+    <title>Swaybound · Mechanism review</title>
     <link rel="stylesheet" href="assets/mechanism-review/review.css" />
     <link rel="stylesheet" href="assets/mechanism-review/round-two.css" />
     <script defer src="assets/mechanism-review/catalogue.js"></script>
@@ -14,70 +14,66 @@
   </head>
   <body>
     <header class="masthead">
+      <p class="scope-note">Historical design review from September 2026, not the current campaign catalogue. See the <a href="MOBILE_WALKTHROUGH.md">current Mobile walkthrough</a>. Original SVG concepts retain their source lettering; English descriptions and image alternatives accompany them.</p>
       <div class="brand">
         <span class="fold-mark" aria-hidden="true"></span>SWAYBOUND
-        <span>纸艺剧场 · 本地审阅</span>
+        <span>Paper theatre · Local review</span>
       </div>
       <div class="headline">
         <div>
-          <h1>机关审阅台</h1>
-          <p class="lede">先看它如何变化，再选你想要的改法。</p>
+          <h1>Mechanism review</h1>
+          <p class="lede">See how it changes, then choose a proposal.</p>
         </div>
         <button id="summary-open" class="primary">
-          汇总我的意见 <span id="selection-count">0 / 19</span>
+          Summarise my feedback <span id="selection-count">0 / 19</span>
         </button>
       </div>
       <p class="intro">
-        每项包含当前画面、逐项审阅和两套带图提案，共 38
-        张示意图。点图可放大比较操作前后；方案和补充意见会保存在本浏览器。
+        Each entry contains the then-current scene, a review and two illustrated proposals: 38 concepts in total. Enlarge an image to compare before and after. Selections and notes are stored in this browser.
       </p>
       <div class="provenance">
-        <span class="dot"></span>当前游戏渲染 · 专用展示场景 · 模拟输入
-        <span class="divider">/</span> 下方方案均待你选择，尚未实现
+        <span class="dot"></span>Historical game rendering · Dedicated showcase scenes · Simulated input
+        <span class="divider">/</span> Proposals were awaiting selection and unimplemented at review time
       </div>
       <p class="diagram-guide">
-        提案图从左向右阅读：初始状态 →
-        操作后的结果。箭头提示运动方向，金色锁扣表示固定；示意图不代表已完成的游戏画面。
+        Read concepts left to right: initial state → result after input. Arrows show movement and gold latches indicate locking. Concepts are not finished gameplay screenshots.
       </p>
       <a class="round-update" href="SWAYBOUND_MECHANISM_REVIEW_ROUND_TWO.html">
-        查看第二轮回应：让手机动作与机关外形对应起来 →
+        Round two: connect phone actions to mechanism shapes →
         <small
-          >已收录你的 19 项意见，附 8
-          张新示意图；本页继续保留上一轮画面与记录。</small
+          >Includes 19 feedback entries and eight new concepts. This page preserves the previous round and its records.</small
         >
       </a>
     </header>
 
-    <nav class="filter-bar" aria-label="筛选机关">
+    <nav class="filter-bar" aria-label="Filter mechanisms">
       <div id="filters" class="filters"></div>
       <label class="search-label"
-        ><span class="sr-only">搜索机关、传感器或关卡</span
+        ><span class="sr-only">Search mechanisms, sensors or levels</span
         ><input
           id="search"
           type="search"
-          placeholder="搜索机关 / 传感器 / 关卡"
+          placeholder="Search mechanisms"
       /></label>
     </nav>
     <main>
       <div class="list-heading">
-        <p id="showing">19 类机关</p>
-        <span>编号固定，讨论时可以直接说「M09 选 B」</span>
+        <p id="showing">19 mechanism types</p>
+        <span>Stable IDs let you refer to a choice such as M09 option B.</span>
       </div>
       <div id="mechanisms" class="mechanism-grid"></div>
-      <p id="no-results" hidden>没有匹配的机关，试试其他名称或传感器。</p>
-      <noscript><p>请启用 JavaScript 查看状态预览和方案选择。</p></noscript>
+      <p id="no-results" hidden>No matching mechanisms. Try another name or sensor.</p>
+      <noscript><p>Enable JavaScript to view state previews and choose proposals.</p></noscript>
     </main>
 
     <footer>
-      本页覆盖目录中的全部 19
-      类机关。起点、终点、存档灯与四向尖刺属于基础元件，未计入本次机关方案。<br />上方状态预览来自当前实现；A/B
-      示意图为待选设计。此页不代表真机传感器验收。
+      This page covers all 19 mechanism types in the historical catalogue. Spawn, exit, checkpoint lamps and four-direction spikes are basic components outside this review.<br />State previews show the implementation at review time; A/B concepts are proposed alternatives. This page is not physical-device sensor acceptance.
     </footer>
 
     <dialog id="preview-dialog" aria-labelledby="preview-title">
       <header class="dialog-head">
         <h2 id="preview-title"></h2>
-        <button class="close-dialog" aria-label="关闭放大预览">×</button>
+        <button class="close-dialog" aria-label="Close enlarged preview">×</button>
       </header>
       <div id="preview-content"></div>
     </dialog>
@@ -85,30 +81,30 @@
     <dialog id="proposal-dialog" aria-labelledby="proposal-title">
       <header class="dialog-head">
         <h2 id="proposal-title"></h2>
-        <button class="close-dialog" aria-label="关闭方案示意图">×</button>
+        <button class="close-dialog" aria-label="Close proposal concept">×</button>
       </header>
       <p class="proposal-notice">
-        设计提案 · 尚未实现 · 切换图片不会改变你的选择
+        Historical proposals · Unimplemented at review time · Changing images does not change your choice
       </p>
       <nav
         id="proposal-tabs"
         class="proposal-tabs"
-        aria-label="比较本机关的方案"
+        aria-label="Compare proposals for this mechanism"
       ></nav>
       <div id="proposal-content"></div>
     </dialog>
 
     <dialog id="summary-dialog" aria-labelledby="summary-title">
       <header class="dialog-head">
-        <h2 id="summary-title">我的修改意见</h2>
-        <button class="close-dialog" aria-label="关闭意见清单">×</button>
+        <h2 id="summary-title">My feedback</h2>
+        <button class="close-dialog" aria-label="Close feedback list">×</button>
       </header>
-      <p>复制清单发回对话即可。这里的选择只记录意见，不会修改游戏。</p>
-      <label for="summary-text" class="sr-only">可复制的修改意见</label
+      <p>Copy the list into the conversation. These choices record feedback and do not modify the game.</p>
+      <label for="summary-text" class="sr-only">Copyable feedback</label
       ><textarea id="summary-text" readonly rows="16"></textarea>
       <div class="summary-actions">
-        <button id="copy-summary" class="primary">复制清单</button
-        ><button id="download-summary">下载 Markdown</button
+        <button id="copy-summary" class="primary">Copy list</button
+        ><button id="download-summary">Download Markdown</button
         ><span id="copy-result" role="status"></span>
       </div>
     </dialog>

@@ -1,71 +1,125 @@
-# Swaybound：Goal 启动准备
+# Swaybound: historical goal readiness
 
-启动审计日期：2026-09-08；本地交接更新：2026-09-09。 本文保留启动前的环境审计与启动模板；下表中的“没有活动 Goal”、未安装依赖等属于当时的历史状态。当前实现、构建、模拟器验证和未完成事项以 [执行日志](SWAYBOUND_EXECUTION_LOG.md) 及对应证据为准，不应从启动前表格推断当前状态。
+Initial audit: 2026-09-08. Local handover update: 2026-09-09. This English
+translation retains the legacy `_ZH` filename so existing links remain valid.
+It preserves a historical pre-start audit and goal template, **not current
+instructions or present-day acceptance evidence**. Statements such as “no active
+goal” and “dependencies not installed” refer to that audit. Current setup is in
+[the local guide](SWAYBOUND_TEAM_PLAYTEST_GUIDE.md); implementation evidence is
+in the [execution log](SWAYBOUND_EXECUTION_LOG.md) and its linked records.
 
-范围以 [完整主方案](SWAYBOUND_MASTER_PLAN_ZH.md) 为准。用户已授权独立分支完整实现，并选择 B「纸艺剧场」优先、发现不可行时及时回退像素风。本项目将既有 E「精致像素遗迹」作为备用资源方向。
+Scope followed the [master plan](SWAYBOUND_MASTER_PLAN_ZH.md). The user had
+authorised implementation on an independent branch, choosing B, Paper Theatre,
+first and E, Refined Pixel Ruins, as a prompt fallback if production proved
+unworkable.
 
-**本轮只进行本地实现和验证：夜间在模拟器运行，早上由用户进行真机测试。允许本地提交；不推送、不创建或修改远程 Issue/PR、不合并、不部署、不创建公网隧道或云资源。测试通过后，由用户明确继续才进入外部发布阶段。真机和公网验收是后续阶段，不再是本轮 Goal 的必备完成条件。**
+**The authorised run was local implementation and verification only:** simulator
+work overnight, physical-device testing with the user in the morning. Local
+commits were allowed; pushing, creating/editing remote Issues or PRs, merging,
+deploying, public tunnels and cloud resources were excluded. External release
+required an explicit subsequent instruction after testing. Physical-device and
+public-service acceptance were follow-up stages, not overnight completion gates.
 
-## 1. 启动前就绪情况（历史）
+## 1. Historical pre-start readiness
 
-| 项目 | 本轮已观察事实 | 开始前的处理 |
+| Item | Observed at the time | Action before starting |
 | --- | --- | --- |
-| 分支与工作目录 | `feat/swaybound-complete-project`，目录 `3-Assignment/swaybound`；存在未提交文档及 iOS 项目配置修改 | 保留这些修改；仅提交本轮负责的内容，个人签名配置不混入里程碑；不改其他 worktree |
-| Node / npm | 默认 `26.0.0` / `11.12.1`；与仓库要求 `24.20.0` / `11.19.0` 不符；`node@24` Homebrew 链接实际也运行 26 | Agent 准备项目使用的匹配运行时，以实际版本输出验收，不改低项目约束 |
-| Flutter / Dart | 默认 `3.44.8` / `3.12.2`；临时缓存 `/tmp/journalocracy-flutter-3.47.2` 的元数据为 `3.47.2` / `3.13.2` | Agent 验证该 SDK 的来源、实际执行和依赖解析；必要时准备稳定持久位置，不仅依赖临时目录或版本文件 |
-| 项目依赖 | 新 checkout 无 `node_modules`、`.dart_tool`、Pods 等生成内容 | Agent 使用锁文件安装与生成，并验证缓存、下载、脚本和写权限 |
-| iOS | Xcode 26.3、CocoaPods 1.17.0；first-launch 检查通过；iOS 26.3.1 模拟器运行时可枚举，当时未启动 | 夜间仅模拟器构建启动；真实设备签名、安装、启动留到早上 |
-| iOS 身份配置（本轮刷新） | Runner 的 Debug/Profile/Release 均已有 Team，Bundle Identifier 均为 `nz.ac.auckland.cs734.swaybound`；显示名仍为 `Journalocracy Mobile` | 保留已有编辑，不自动变更个人 Team；身份配置存在不证明证书可用或真机签名通过，显示名在品牌实现中统一 |
-| Android | SDK 36、Build Tools 36、NDK 28.2、JDK 21 可用；没有已安装的模拟器 system image 或 AVD | Agent 选择明确 SDK/JDK 路径，补齐需要的镜像；新许可提示另行确认是否出现 |
-| 数据库 | PostgreSQL 16.13 工具与已有 cluster 存在，原 cluster 未运行；Docker 未安装 | Agent 使用独立项目开发/测试数据库或 cluster 与端口，不操作原数据；不要求先装 Docker |
-| API 与配置 | 仍是健康接口基础，env 示例仅 HOST/PORT，无 Prisma/认证/数据库完整实现 | Agent 实现模板、随机本地密钥、迁移、seed、事务及真实数据库测试 |
-| 存储与电源 | 当前卷约 47 GiB 可用；接电配置 `sleep=0` | 控制并行模拟器和构建副本数量，监测空间；开启应用的运行时防休眠并保持供电网络 |
-| Goal 与用量 | 当前没有活动 Goal；查询时普通 Codex 周窗口消耗 16%，即剩余 84% | 启动前刷新；不是整夜运行保证，也不是为本任务预留的额度；不自动购买或兑换重置 |
+| Branch / directory | `feat/swaybound-complete-project`, `3-Assignment/swaybound`; uncommitted docs and iOS configuration changes | Preserve them, commit only owned work, exclude personal signing changes from milestones and leave other worktrees alone. |
+| Node / npm | Default `26.0.0` / `11.12.1`, instead of repository `24.20.0` / `11.19.0`; the Homebrew `node@24` link also ran 26 | Prepare matching runtimes and verify actual version output; do not lower project constraints. |
+| Flutter / Dart | Default `3.44.8` / `3.12.2`; metadata in `/tmp/journalocracy-flutter-3.47.2` reported `3.47.2` / `3.13.2` | Verify SDK provenance, actual execution and dependency resolution; use a durable location if needed instead of trusting a version file or temporary directory. |
+| Dependencies | Fresh checkout lacked `node_modules`, `.dart_tool`, Pods and other generated output | Install/generate from lockfiles; check caches, downloads, scripts and write permissions. |
+| iOS | Xcode 26.3, CocoaPods 1.17.0; first-launch check passed; iOS 26.3.1 Simulator runtime was enumerable but not running | Build/launch on Simulator overnight; defer physical signing, installation and launch until morning. |
+| iOS identity | Runner Debug/Profile/Release already had a Team and `nz.ac.auckland.cs734.swaybound`; display name remained `Journalocracy Mobile` | Preserve existing edits and personal Team; identity fields do not prove certificate/signing success. Unify the display name during branding. |
+| Android | SDK 36, Build Tools 36, NDK 28.2 and JDK 21 available; no system image or AVD installed | Select explicit SDK/JDK paths, obtain needed images and handle any actual licence prompts. |
+| Database | PostgreSQL 16.13 tools and an existing stopped cluster; Docker absent | Use an isolated project development/test database or cluster and port; protect existing data and do not require Docker first. |
+| API / configuration | Health-endpoint foundation only; example environment had HOST/PORT without full Prisma/auth/database implementation | Implement templates, random local secrets, migrations, seed, transactions and real database tests. |
+| Storage / power | About 47 GiB available; plugged-in sleep setting was `sleep=0` | Limit parallel simulators/build copies, monitor space and keep power/network available with runtime sleep prevention. |
+| Goal / usage | No active goal; the queried ordinary weekly window was 16% used, 84% remaining | Refresh before starting. This was neither reserved capacity nor a guarantee of overnight availability; do not buy/reset usage automatically. |
 
-模拟器查询曾在沙箱内失败，但只读的外部查询成功。该结果证明应检查执行权限，不能将沙箱错误当成 Xcode 安装损坏。以上均不是本 checkout 完整检查已通过的证据。
+A simulator query failed in the sandbox but succeeded as a read-only external
+query. This called for an execution-permission check, not a diagnosis of broken
+Xcode. None of the observations proved the checkout's full checks had passed.
 
-## 2. 睡前应实际跑通的技术预检
+## 2. Technical preflight before the overnight run
 
-由 Agent 完成以下工作，用户只处理实际出现的本机系统认证；真机与云端账号不属于今晚预检范围：
+The agent was to perform these checks; the user would handle actual local system
+authentication. Physical phones and cloud accounts were outside this preflight.
 
-1. 核对目标路径、分支、未提交修改与 Git 元数据实际位置；确认能够在该分支形成局部提交。
-2. 使用明确工具路径打印 Node/npm/Flutter/Dart/Java 版本，符合 [Foundation 基线](FOUNDATION_MAINTENANCE_NOTES.md)。
-3. 安装依赖并执行 `npm ci`、`npm install-scripts ls`、`npm run check`；在 `apps/mobile` 执行 `flutter pub get`、`flutter analyze --no-pub`、`flutter test --no-pub`。本次文档更新未运行这些命令。
-4. 启动 Web/API 并实际访问页面与健康接口；验证浏览器控制、截图和本地端口访问。源码与 SDK 缓存写权限、包下载和必要本地服务操作分别验证。
-5. 完成一次 iOS 模拟器构建和启动、一次 Android debug 构建；Android 模拟器启动单独记录。构建不能替代启动，不使用物理手机作为夜间目标。
-6. 用合成传感器输入、回放和等效触控验证机关与权限分支；不把模拟器无硬件能力报告为产品失败，也不声称真实传感器已经通过。
-7. 建立独立 PostgreSQL 后确认连接与写入/回滚；迁移、认证和 API 集成随实际实现补齐，不能提前记为通过。
+1. Verify target path, branch, uncommitted changes and actual Git metadata
+   location; establish that local commits on the intended branch are possible.
+2. Print Node/npm/Flutter/Dart/Java versions using explicit paths and compare
+   with the [Foundation baseline](FOUNDATION_MAINTENANCE_NOTES.md).
+3. Install dependencies, then run `npm ci`, `npm install-scripts ls` and
+   `npm run check`; in `apps/mobile`, run `flutter pub get`,
+   `flutter analyze --no-pub` and `flutter test --no-pub`. These were not run by
+   the historical documentation edit itself.
+4. Start Web/API and actually visit the page and health endpoint. Verify browser
+   control, screenshots and local ports. Check source/SDK cache writes, package
+   downloads and necessary service operations separately.
+5. Build and launch once on iOS Simulator and build Android debug once. Record
+   Android emulator launch separately. A build is not a launch; do not target a
+   physical phone overnight.
+6. Exercise mechanisms and permission failures using synthetic input, replay and
+   equivalent touch input. Missing simulator hardware is not product failure,
+   and simulated input is not proof of a real sensor test.
+7. After starting isolated PostgreSQL, verify connectivity, writes and rollback.
+   Add migration, authentication and API integration evidence as implemented;
+   never mark them passed in advance.
 
-预检通过才表示夜间开发的已知工具阻碍得到处理。新增原生插件仍需模拟器构建回归；真实设备权限和签名测试留到早上。
+Passing this preflight only resolves known overnight tooling obstacles. New
+native plugins still require simulator build regression checks. Physical
+permissions and signing remain morning work.
 
-## 3. Xcode 身份确认与早上真机测试
+## 3. Xcode identity and morning device testing
 
-本节不是夜间前置任务。今晚选择具体 iOS Simulator 作为运行目标，不以通用 iOS 真机目标或 archive 来验证模拟器运行；不为模拟器测试新建开发证书或更改钥匙串授权。[Apple 模拟器与真机运行说明](https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices)
+This was not an overnight prerequisite. Select a specific iOS Simulator, not a
+generic physical iOS target or archive. Do not create development certificates
+or change Keychain permissions for a simulator run.
+[Apple: simulated or physical devices](https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices).
 
-在 Xcode 左侧项目中选择 **TARGETS → Runner → Signing & Capabilities**，查看 Team、Bundle Identifier 和 Automatically manage signing；检查 Debug/Profile/Release 对应配置。当前文件已存在 Team 和 `nz.ac.auckland.cs734.swaybound`。Bundle Identifier 是应用身份，Team 是签名团队，Display Name 是桌面名称，三者不是同一设置。更换 Bundle Identifier 不解决钥匙串密码提示。[Apple Bundle Identifier 说明](https://developer.apple.com/documentation/xcode/changing-the-bundle-identifier)
+In Xcode, select **TARGETS → Runner → Signing & Capabilities** and inspect Team,
+Bundle Identifier and Automatically manage signing for Debug/Profile/Release.
+The recorded project already had a Team and `nz.ac.auckland.cs734.swaybound`.
+Bundle Identifier is application identity, Team is signing identity and Display
+Name is the Home-screen label. Changing the bundle identifier does not solve a
+Keychain password prompt.
+[Apple: bundle identifiers](https://developer.apple.com/documentation/xcode/changing-the-bundle-identifier).
 
-RunnerTests 仍保留原测试标识，后续原生测试配置整理时保持其与主应用的派生关系。当前只读检查确认项目文件及 Info.plist 语法有效，没有进行构建设置解析、证书验证或真机安装。
+RunnerTests retained its original test identifier; later cleanup should preserve
+its derivation from the app identity. The historical read-only check established
+project/Info.plist syntax only, not build-setting resolution, certificate
+validity or physical installation.
 
-早上真机测试可能出现的提示并不都是同一种密码：
-
-| 提示 | 对应环节 | 准备方式 |
+| Prompt | Stage | Preparation |
 | --- | --- | --- |
-| 管理员认证 | 安装或更新开发工具、组件 | 提前完成实际需要的安装；当前 Xcode first-launch 已通过 |
-| Apple Account 登录/验证 | 账号、Team、证书与描述文件 | 在 Xcode 确认已有账号和可用 Team，针对 Swaybound 配置并验证 |
-| `codesign` 访问开发私钥 | 真机开发签名 | 用户在本机系统对话框处理；核对请求程序和本项目使用的开发密钥后，可选择该项的 Always Allow |
-| 信任电脑、Developer Mode、设备解锁 | 连接、安装与调试 | 早上连接实际测试手机并完成提示，再验证安装与启动 |
-| 相机、麦克风等应用权限 | 新功能首次使用 | 随功能加入后触发并验证；新权限无法仅靠旧移动测试房间全部预先授予 |
+| Administrator authentication | Installing/updating development tools or components | Finish required installation; Xcode first launch had already passed. |
+| Apple Account login/verification | Account, Team, certificate and provisioning | Confirm the account and usable Team in Xcode for this project. |
+| `codesign` access to a development private key | Physical-device development signing | The user handles the local system dialog; after checking the requesting program and project key, they may select Always Allow for that access. |
+| Trust computer, Developer Mode, device unlock | Connection, installation and debugging | Connect the selected phone in the morning and complete prompts before testing install/launch. |
+| Camera, microphone and other app permissions | First use of each feature | Trigger and test as implemented; an old test room cannot pre-authorise every new permission. |
 
-Apple 说明 Allow Once 仅允许本次，Always Allow 可记住对应访问授权。因此一直选单次允许可能导致重复提示，但不应保证选一次永久解决所有签名情况。[Apple 钥匙串访问说明](https://support.apple.com/en-gb/guide/keychain-access/kyca1243/mac)
+Apple distinguishes Allow Once from remembered Always Allow access. Repeated
+one-time approval may cause repeated prompts, but no single choice guarantees
+all future signing cases will work.
+[Apple: Keychain access](https://support.apple.com/en-gb/guide/keychain-access/kyca1243/mac).
 
-早上真机测试时，使用实际 Flutter/命令行工具和签名配置完成 **签名 → 安装 → 启动**；必要时重复一次检查授权是否记住。只在 Xcode GUI 构建一次不足以证明命令行路径可用。固定本机 Team 与签名配置，避免重复创建证书。设备开发模式依据 [Apple 文档](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device) 配置。
+Use the actual Flutter/command-line route and signing setup to verify **sign →
+install → launch**; repeat if needed to check remembered authorisation. A GUI-only
+Xcode build does not prove the command-line path. Keep the local Team and signing
+configuration stable instead of repeatedly creating certificates.
+[Apple: Developer Mode](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device).
 
-密码由用户在系统界面输入，不写入聊天、脚本、日志或仓库。只处理实际签名所需的授权，不将整套钥匙串开放给所有程序。夜间若意外出现开发证书签名提示，先检查是否误选了真机目标，恢复模拟器流程，不反复触发同一密码框。
+The user enters passwords in system UI, never in chat, scripts, logs or the
+repository. Authorise only required signing access, not unrestricted access to
+the whole Keychain. If an unexpected signing prompt occurs overnight, check for
+an accidentally selected physical target and return to Simulator instead of
+repeatedly reopening the same prompt.
 
-### 晨间执行清单（全部 Not run，等待用户真机测试）
+### Historical morning checklist — all Not run
 
-以下命令由用户开始真机测试时执行，本次文档修正没有执行设备操作。
-先完成上述信任、开发模式和签名确认。从仓库根目录选择本机已验证的 SDK：
+These commands were prepared for the user-assisted physical test; the document
+edit itself performed no device operations. After trust, Developer Mode and
+signing checks, select a verified SDK from the repository root:
 
 ```bash
 export SWAYBOUND_FLUTTER_SDK=/tmp/journalocracy-flutter-3.47.2
@@ -74,64 +128,144 @@ bash scripts/flutter-tool.sh devices
 bash scripts/flutter-tool.sh run --debug -d '<verified-device-id>'
 ```
 
-把占位符替换为 `devices` 输出中用户选定的完整物理设备 ID；不要使用 `all`
-或混用模拟器 ID。`run --debug` 构建、安装并启动该设备的应用，iOS 真机需要
-可用签名。命令选项已核对本机 Flutter 3.47.2 源码；这不是安装成功的记录。
-若临时 SDK 路径已失效，改为已安装的同版本 SDK 路径，保持项目版本约束。
-保留已有 Team、应用身份和存档，不通过卸载或重置进度准备测试。
+Replace the placeholder with the selected physical device's full ID from
+`devices`, never `all` or a simulator ID. `run --debug` builds, installs and
+launches; physical iOS needs working signing. Options had been checked against
+local Flutter 3.47.2 source, which did not establish installation success. If
+the temporary SDK no longer exists, select an installed SDK at the required
+version. Preserve Team, identity and saves; do not uninstall/reset progress to
+prepare a test.
 
-每行执行后记录设备型号、系统、代码版本、动作和实际结果，再把状态改为
-Pass 或 Fail；无法执行的项目保留 Not run 并写原因。表中的预期行为不是已测结果。
-Sensor Studio 的启动按钮是 **Start selected source**，运行时重校准为
-**Recenter / restart**；游戏安全站使用 **Start input**。每项分别采集，停止后再切换。
+Record device, OS, source revision, action and result before changing Not run to
+Pass/Fail. Keep unavailable tests Not run with a reason. At that time Sensor
+Studio used **Start selected source** and **Recenter / restart**; safe stations
+used **Start input**. Stop one source before switching to another.
 
-| 项目 | 操作与观察 | 状态 |
+**Historical feature scope:** the table below predates retirement of device labs
+and camera colour/brightness gameplay. Use [the current test guide](WEB_MOBILE_TEST_GUIDE.md)
+for present-day acceptance rather than expecting these retired entries.
+
+| Item | Historical action and observation | Status |
 | --- | --- | --- |
-| 安装与离线入口 | 按上面的明确设备 ID 启动；进入 **Play official levels**，确认四章和四个独立设备实验可见。新存档按顺序解锁主线，实验无需通关主线；不要伪造进度以解锁后期关卡。 | Not run |
-| 触控与恢复 | 在 1-1 Firstlight Quay 分别短按/长按跳跃、同时移动与跳跃；触碰灯笼后验证死亡回到灯笼，Pause/Continue 和后台返回不保留按住的输入。记录误触、遮挡和握持不适。 | Not run |
-| 倾斜 | 在 debug Home 的 **Open Sensor Studio** 选择 **Left/right tilt → Native API**，明确 Start，保持中立握姿完成校准，再轻微左右倾斜；读数应有相反方向，重置校准后不沿用旧中立点。解锁 1-2 Sway Channel 后按关卡指南在安全站定位平台并实际跨越。 | Not run |
-| 相对旋转与方向 | 分别选择 **Relative rotation** 和 **Magnetic heading**，逐次停止并重新 Start；前者检查中立姿态后的相对转动，后者检查磁场质量与朝向变化。将不可用或不可靠读数如实记录，不以合成值代替。 | Not run |
-| 声音 | 选择 **Relative sound level**，单独授权麦克风后 Start，安静约两秒完成背景校准，再用舒服的轻声；随后单独选择 **Sound rhythm** 检查间隔清楚的轻拍。读数尺度相对背景，不要求提高音量或连续发声。 | Not run |
-| 相机 | 选择 **Camera colour**，单独授权后 Start，用第二屏或打印的[红绿蓝参考卡](../apps/web/public/reference-cards/index.html)填满预览中心采样区；另开 **Camera brightness**，先展示 Light 约一秒，再换 Dark。记录光照、反光和自动曝光影响，不把数字色值检查记为真机识别通过。 | Not run |
-| 拒绝权限与停止采样 | 在系统权限询问时拒绝一个媒体权限，确认不会自动采集；已解锁关卡仍可选择等效输入并完成相同机关。采集中退后台，再返回确认收集保持停止、需要明确 Start；普通移动时不继续原生采集。 | Not run |
-| 独立实验 | 按各自指南进入接近、环境光、压力和区域实验；记录本设备能力及等效路径。压力采用一次采样后调 Ballast；iOS 独立环境光不可用，不用摄像头亮度冒充。无需挤压设备、爬楼或外出。 | Not run |
+| Install / offline entry | Launch the explicit device ID, open Play official levels, inspect four chapters and four independent device labs. Fresh saves unlock the main story sequentially; labs did not require completion. Do not fabricate progress. | Not run |
+| Touch / recovery | In 1-1, compare short/held jump and simultaneous movement/jump; touch a lantern, verify death restores it, and confirm pause/background return clears held input. Record accidental touches, occlusion and grip discomfort. | Not run |
+| Tilt | In debug Home's Sensor Studio, select Left/right tilt → Native API, explicitly Start, calibrate neutral grip and tilt both ways. Recentring must not reuse the old neutral point. Then solve the unlocked 1-2 crossing in gameplay. | Not run |
+| Relative rotation / heading | Start each source separately. Check relative turning from neutral versus magnetic heading/quality. Record unavailable or unreliable hardware without substituting synthetic evidence. | Not run |
+| Sound | Authorise and start Relative sound level; stay quiet about two seconds, then use a comfortable soft voice. Separately test Sound rhythm with distinct gentle taps. Values are relative to the background; no shouting or continuous voice is required. | Not run |
+| Camera | Start Camera colour and fill the central sample area with the [RGB reference cards](../apps/web/public/reference-cards/index.html); separately test Camera brightness with Light for about a second, then Dark. Record lighting, reflection and auto-exposure. Numeric colour tests do not prove live recognition. | Not run |
+| Denied access / capture stop | Deny a media permission and verify no automatic capture. Test the historical equivalent-input route for an unlocked mechanism. Background capture must stop and require explicit Start after return; ordinary movement must not silently continue capture. | Not run |
+| Independent labs | Follow the historical proximity, ambient light, pressure and region guides. Record capabilities and equivalent routes. Pressure used a sample then Ballast adjustment; iOS lacked standalone ambient light and camera brightness was not a substitute. No squeezing the phone, climbing stairs or travelling was required. | Not run |
 
-官方关卡、实验及其指南已随应用打包，以上离线测试不依赖 Web/API。
-真机上的 `127.0.0.1` 指向手机自身，不能直接连接 Mac 的回环 API；当前
-在线工坊流程使用固定本地地址，需要另行配置并验证手机到 Mac 的本地连接。
-同一 Wi-Fi、扫描二维码或成功安装均不能证明这条连接已通。本清单不包含
-公网部署，也不声称今晚已完成真机下载地图或回传结果。
+Official stages, labs and their guides were bundled for offline testing. At the
+time, the online workshop used a fixed local address that required separately
+verified phone-to-Mac connectivity: `127.0.0.1` on a phone means the phone.
+Same Wi-Fi, QR scanning and successful installation did not prove connectivity.
+This checklist did not cover public deployment or establish device downloads
+and result uploads. The current recommended hosted workflow is documented
+separately.
 
-## 4. 今晚需要的条件与明确延期事项
+## 4. Conditions and explicit deferrals for that run
 
-- **持续运行的电脑：** 保持供电、联网及工作目录可用；在应用设置开启 Prevent sleep while running。若依赖图形界面测试，应先验证离开电脑后的会话状态仍允许所需自动化，不以关屏或未休眠代替实际可操作性检查。[OpenAI 设置说明](https://learn.chatgpt.com/docs/reference/settings)
-- **设备：** 夜间只用模拟器。交付早上真机安装指南与倾斜、转向、遮镜头、声音及握持舒适度测试清单；不要求用户睡前处理手机信任或签名。
-- **部署：** 本轮不需要云账号、生产数据库或付费邮件服务。Web/API/PostgreSQL 在本地运行；邮件验证/恢复使用本地开发邮件捕获服务。可以编写部署材料，但不执行上线、创建云资源或对外发信。
-- **Git 与外部写入：** 仅在独立分支本地实现、检查和提交，任务与问题记录在本地。不推送、不创建远程 Issue/PR、不合并、不部署、不开放公网隧道；本地及真机测试通过后，等待用户明确继续。
-- **运行额度：** 需要预算时由用户在 Goal 中明确；未指定时不擅自设置 token 数。Goal 不意味着定时在天亮停止，也不保证一夜完成。
+- **Continuously available computer:** keep power, network and work directory
+  available, enable Prevent sleep while running, and verify any required GUI
+  automation remains usable when unattended. A dark screen or awake computer
+  is not itself proof of automation access.
+  [Recorded OpenAI settings reference](https://learn.chatgpt.com/docs/reference/settings).
+- **Devices:** simulators overnight; deliver morning installation, tilt, turn,
+  camera-cover, sound and grip-comfort checks. No pre-bed phone trust/signing
+  requirement was imposed.
+- **Deployment:** no cloud account, production database or paid mail service
+  required. Web/API/PostgreSQL and development mail capture ran locally.
+  Deployment materials could be written, but no release, cloud creation or mail
+  to external recipients was authorised.
+- **Git / external writes:** local implementation, checks and commits on the
+  independent branch; local issue notes. No push, remote Issue/PR, merge,
+  deployment or public tunnel until testing and explicit further instruction.
+- **Usage budget:** the user must state any goal budget; do not invent a token
+  count. A goal is neither a scheduled dawn stop nor an overnight guarantee.
 
-Goal 沿用当前沙箱与审批边界，不会自动扩权；自动审批也有其边界。将依赖下载、工具缓存、Git 元数据、本地服务和模拟器操作在睡前实际跑一次，比仅切换运行模式更能发现阻碍。本地验证不等于禁止依赖下载、文档查阅或已有授权的素材生成工具；产品服务与数据保持本地。[OpenAI 长任务说明](https://learn.chatgpt.com/docs/long-running-work)
+A goal retained the existing sandbox and approval boundaries; it did not grant
+extra permissions. Actually exercising dependency downloads, tool caches, Git
+metadata, services and simulators was more useful than merely changing modes.
+Local verification did not prohibit necessary dependency downloads, reading
+references or previously authorised asset generation; product services/data
+remained local.
+[Recorded OpenAI long-task reference](https://learn.chatgpt.com/docs/long-running-work).
 
-## 5. 开发过程可自行决定的事项
+## 5. Decisions delegated within the historical scope
 
-沿用既定模块边界与技术栈；名称暂用 Swaybound；角色、图标、字体、色板、动画和机关外观由 Agent 统一制作。B 的初版加两轮针对性修正后按主方案作出保留或回退决定；切换 E 后复用同一地图与验收要求。暂时缺少设备证据不构成美术不可行。
+Keep the chosen module boundaries and stack, with Swaybound as the working name.
+The agent could unify characters, icons, fonts, palette, animation and mechanism
+appearance. After B's first production trial plus two targeted revisions, retain
+it or switch to E using the same maps and acceptance requirements. Lack of
+physical evidence alone did not invalidate an art style.
 
-按完整主方案推进：手机玩法、砖块工坊、五类主线传感器及独立设备实验、四章十六关目标、真实数据库与身份、分享发布功能、素材与维护文档。分享、审核、账号与邮件流程也在本地实现验证，功能不因延期部署而被删掉。先跑通一个本地跨端切片再扩展内容；不能因为无人值守就自行缩成静态演示或只有倾斜操作的游戏。
+Follow the full master plan: mobile platform game, tile workshop, five main
+sensor categories and separate labs, the original four-chapter/sixteen-stage
+target, real database/identity, sharing/publication, assets and maintenance docs.
+Implement and verify sharing, review, accounts and mail locally rather than
+removing them because deployment was deferred. Complete a local cross-device
+slice before expansion; unattended execution was no reason to reduce the scope
+to a static demo or tilt-only game.
 
-并行任务按游戏、编辑器、API与集成拆分；共享契约、锁文件和核心资源清单由单一维护者协调。每个可检查里程碑保留提交、命令结果、截图或运行证据，以及下一步和实际阻碍。继续处理不依赖用户的工作；只有剩余工作确实被外部条件阻挡时才报告整体阻塞。
+The plan divided work by game, editor, API and integration, with one maintainer
+coordinating shared contracts, lockfiles and core asset lists. Every reviewable
+milestone needed commits, command results, screenshots/runtime evidence, next
+steps and actual blockers. Continue independent work; report overall blocking
+only when remaining work truly depended on external conditions.
 
-## 6. 可复制的 Goal 启动目标
+## 6. Historical goal template
 
-以下保留启动时的目标模板，已经纳入用户明确的本地范围。**这是历史启动模板，不要用它重复创建本轮 Goal。** 无需为本地开发补充部署账号或真机条件。Goal 文本应同时说明结果、约束与完成证据。[OpenAI Goal 说明](https://learn.chatgpt.com/docs/long-running-work)
+The following is an English translation of the original launch template,
+including its local-only constraints. **It must not be replayed to create another
+goal.** No deployment accounts or physical-device prerequisites were required
+for that local work. A goal should state outcomes, constraints and evidence.
+[Recorded OpenAI goal reference](https://learn.chatgpt.com/docs/long-running-work).
 
-> 在 `/Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound` 的 `feat/swaybound-complete-project` 独立分支，按照 `docs/SWAYBOUND_MASTER_PLAN_ZH.md` 与 `docs/SWAYBOUND_GOAL_READINESS_ZH.md`，完成 Swaybound 的本地实现和验证。保留已有移动基础、本次未提交方案和已有 iOS 身份配置修改，完成手机平台游戏、砖块地图工坊、多类别传感器机关、章节关卡、真实后端与数据库、分享发布功能、品牌美术和全套维护文档。保持模块化、版本化契约、32 逻辑像素网格、V1 兼容和 Space 唯一键盘跳跃键。
+> On `feat/swaybound-complete-project` in
+> `/Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound`, implement and verify
+> Swaybound locally according to `docs/SWAYBOUND_MASTER_PLAN_ZH.md` and
+> `docs/SWAYBOUND_GOAL_READINESS_ZH.md`. Preserve the mobile foundation,
+> uncommitted plan and existing iOS identity edits. Deliver the mobile platform
+> game, tile workshop, multiple sensor mechanisms, chapters, real backend and
+> database, sharing/publication, branding/art and maintenance documentation.
+> Keep modular boundaries, versioned contracts, a 32-logical-pixel grid, V1
+> compatibility and Space as the only keyboard jump key.
 >
-> 美术先尝试 B 纸艺剧场，通过正式小型素材在编辑器搭三种不同地图并在运行时验证。按已记录的生产门槛，在两轮针对性修正后仍不可行时自行回退 E 像素风；不重做玩法和关卡数据。常规创意与工程细节自行决策，不重复询问已有授权。
+> Try B Paper Theatre first: build three editor maps with a small production kit
+> and verify them in the runtime. If the recorded production gates still fail
+> after two targeted revisions, switch to E pixel art without rebuilding gameplay
+> or level data. Decide routine creative/engineering details without requesting
+> authorisation already given.
 >
-> 先核对环境并完成基线检查，再推进有明确接口的模块，持续集成、审查、测试、修复和记录里程碑。可在该独立分支写代码、安装必要项目依赖、制作资产、运行本地服务和测试、形成本地提交；保护其他工作目录及个人签名配置。夜间只使用模拟器；真实传感器动作、真机安装和舒适度测试留到早上由我参与。所有产品服务与测试数据在本地，不推送、不创建或修改远程 Issue/PR、不合并、不部署、不建公网隧道或云资源，不向外部收件人发信。测试通过后，等待我明确进入 PR 和部署阶段。
+> Verify the environment and baseline, then develop modules with explicit
+> interfaces while continuously integrating, reviewing, testing, fixing and
+> recording milestones. Local code, necessary dependencies, asset creation,
+> services, tests and commits are allowed on the independent branch. Protect
+> other directories and personal signing. Use simulators overnight; physical
+> sensors, device installation and comfort testing wait for my participation in
+> the morning. Keep product services and test data local. Do not push, create or
+> edit remote Issues/PRs, merge, deploy, open public tunnels, create cloud
+> resources or send external mail. Wait for my explicit instruction after tests
+> before entering the PR/deployment phase.
 >
-> 本轮完成须有与源码版本对应的本地证据：在编辑器制作并保存地图，模拟器加载同一快照、实际运行通关并回传结果；官方关卡和机关可运行；合成/回放/等效输入与权限失效路径通过；iOS/Android 构建与模拟器启动通过；真实本地 PostgreSQL 的事务、身份隔离、保存恢复及分享审核流程通过；提供可复现的启动/维护文档。QR 解码可使用图像夹具测试，真实镜头扫码单列早上验收。传感器原生适配仍须实现，合成输入不能冒充原生采样证据。
+> Completion requires source-revision-linked local evidence: create/save a map
+> in the editor, load the same snapshot in Simulator, play it to completion and
+> return a result; runnable official levels/mechanisms; synthetic/replay/equivalent
+> input and permission-failure checks; iOS/Android builds and simulator launch;
+> real local PostgreSQL transactions, identity isolation, save/recovery and
+> sharing/review flows; reproducible setup/maintenance docs. QR decoding may use
+> image fixtures, while real-camera scanning remains a morning check. Native
+> adapters still need implementation; synthetic input is not native evidence.
 >
-> 本轮 Goal 完成只表示上述本地范围通过，真机与公网验收明确列为后续阶段，不作为夜间阻塞，也不记为通过。不得因为天亮、文档齐全或某个模块完成就提前结束。交付可运行产物、精确验证结果、已知限制、早上真机测试清单及后续可修改入口。缺失的本轮本地检查必须补齐或如实报告阻碍。
+> Goal completion means this local scope passed. Physical-device/public-service
+> acceptance stays explicitly deferred, neither blocking the overnight run nor
+> marked passed. Do not finish early because dawn arrives, docs exist or one
+> module is done. Deliver runnable output, exact verification, limitations, a
+> morning device checklist and places to continue changes. Complete missing
+> local checks or report their actual blockers.
 
-本模板没有预设 token 预算或启动时间，也没有创建定时任务。运行时仍可能遇到本机工具权限提示；本地全部通过也不代表最终真机与公网已通过。后续发布必须遵守用户指定的先测试、再明确继续的顺序。
+The template set no token budget, start time or automation. Tool permission
+prompts could still occur. Local success did not establish physical/public
+acceptance; later release had to follow the user's test-then-explicitly-continue
+sequence.

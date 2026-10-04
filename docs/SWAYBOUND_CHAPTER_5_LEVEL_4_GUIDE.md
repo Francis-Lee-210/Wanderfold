@@ -4,7 +4,7 @@ Numbering update, 2026-10-02: this is the existing `round-door-journey`, now dis
 
 Updated 2026-10-01 from the user's approved [playtest feedback](SWAYBOUND_CHAPTER_5_LEVEL_3_PLAYTEST_FEEDBACK.md). That feedback and later art corrections supersede the initial concept brief. The original brief is preserved in Git history (baseline `e5646e5`); it is not the current cast, route or acceptance specification. See the [revision log](SWAYBOUND_CHAPTER_5_LEVEL_3_REVISION_LOG.md) for exact checked work and remaining device acceptance.
 
-本版按已确认的 M01–M08 与后续美术反馈修订。正式关卡采用原创身份与地名；保留古典奇幻气质、C01-C 主角和第五章水粉风格。旧方案仅作为历史记录。
+This revision incorporates the confirmed M01–M08 mechanisms and subsequent art feedback. The stage uses original characters and place names while retaining classical fantasy, the C01-C traveller and Chapter 5 gouache. Earlier proposals remain historical records.
 
 ## 1. Identity and art direction
 
@@ -31,7 +31,7 @@ These changes reduce direct association with a specific adaptation. They are not
 | 06 · A light in the stone | Jump into a broad thermal, hold the cloak over five vents and five groups of volcanic spikes, then land beside a square carved obsidian portal. | The animal stays behind the raised bridge; it does not reappear here. |
 | 07 · Home among the lanterns | Approach, sit, share food, toast, stand, walk in front of the table, receive the brush from Orren in a closeup. | Raise the brush, regain control and enter the final round door to complete 5-4. Skipping the scene still requires walking to the door. |
 
-原独立追逐区已并入援助区；最终救援桥关上后，怪物留在另一岸。道谢发生在阻断追兵之后，不再出现“先道谢、之后才被追赶”的割裂顺序。
+The former standalone pursuit region is merged into assistance. After the final rescue bridge closes, the creature remains on the opposite bank. Thanks follows the blocked pursuit, replacing the disconnected order of thanking first and being chased afterward.
 
 ## 3. Controls and encounters
 

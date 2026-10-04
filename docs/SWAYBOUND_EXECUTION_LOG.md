@@ -76,7 +76,7 @@ retain historical checkpoints and test counts, not outstanding work.
   in source control. Public results are under Author's desk → Manage versions.
 - Mobile opens the campaign, device experiments, Settings and Published stages.
   Follow the [mobile guide](../apps/mobile/README.md) for simulator commands and
-  [morning device checklist](SWAYBOUND_GOAL_READINESS_ZH.md#晨间执行清单全部-not-run等待用户真机测试).
+  [morning device checklist](SWAYBOUND_GOAL_READINESS_ZH.md#historical-morning-checklist--all-not-run).
   All physical checks remain Not run; this handoff is not release approval.
 - Modification entry points: [module responsibilities](SWAYBOUND_IMPLEMENTATION_PLAN.md#module-responsibilities),
   [catalogue/schema](SWAYBOUND_LEVEL_V2.md), [runtime](SWAYBOUND_V2_RUNTIME.md),

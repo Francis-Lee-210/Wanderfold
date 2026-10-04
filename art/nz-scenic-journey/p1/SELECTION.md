@@ -6,24 +6,24 @@ explicitly authorised production art and the complete playable 5-3 on this date.
 This authorises implementation using the established direction in the remaining
 regions; it does not claim device playtesting or acceptance of finished gameplay.
 
-Latest instruction: “所有的概念美术现在已经确认。现在按计划开始下一步，制作正式美术、将现有的5-3改成5-4，制作完整的新5-3关卡。”
+Latest instruction (English translation): “All concept art is now confirmed. Proceed with the next planned step: make production art, move the existing 5-3 to 5-4, and build the complete new 5-3 stage.”
 
 Checked local milestone commits are authorised. No push, PR or merge is part of
 this work. Earlier pending-review statements below are retained as decision
 history and are superseded by this production authorisation.
 
-## User feedback
+## User feedback (English translations)
 
-> 我希望根据不同场景都做不同的角色服饰，例如天空塔内穿略正式的礼服，树林穿探险装扮，沙地穿适合沙地的装扮，海滩穿沙滩短袖衬衫和沙滩裤，以此类推。其他的场景概念图我都很满意
+> I want different character outfits for different scenes: slightly formal clothing inside Sky Tower, explorer clothing in the forest, suitable clothing for sand, a short-sleeved beach shirt and shorts on the beach, and so on. I am happy with the other scene concepts.
 
 Follow-up after the four wardrobe sheets were presented:
 
-> 我很满意，但部分主角图的肤色存在问题，应该已R04 R05的肤色为准
+> I am happy with these, but some character images have skin-colour issues. Use R04 and R05 as the skin-colour reference.
 
 The ten garment designs were accepted with a request to match exposed skin to
 R04/R05. The subsequent confirmation accepts the corrected current versions:
 
-> 概念美术已确认，按照该风格制作一张我提到的转场概念图供我确认
+> The concept art is confirmed. Use this style to make one of the transition concepts I described for my review.
 
 The five presented environment directions and four current wardrobe sheets,
 including the skin corrections, are now confirmed concept references. The new

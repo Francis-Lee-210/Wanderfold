@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
-    <title>Swaybound · 第二轮机关审阅</title>
+    <title>Swaybound · Mechanism review, round two</title>
     <link rel="stylesheet" href="assets/mechanism-review/review.css" />
     <link rel="stylesheet" href="assets/mechanism-review/round-two.css" />
     <script defer src="assets/mechanism-review/round-two-data.js"></script>
@@ -13,88 +13,87 @@
   </head>
   <body>
     <header class="masthead">
+      <p class="scope-note">Historical design review from September 2026, not the current campaign catalogue. See the <a href="MOBILE_WALKTHROUGH.md">current Mobile walkthrough</a>. Original SVG concepts retain their source lettering; English descriptions and image alternatives accompany them.</p>
       <div class="brand">
         <span class="fold-mark" aria-hidden="true"></span>SWAYBOUND
-        <span>第二轮 · 2026.09.11</span>
+        <span>Round two · 2026-09-11</span>
       </div>
-      <h1>先看懂手机要怎么动。</h1>
-      <p class="lede">机关的外形、手机动作和通路变化，必须能连起来理解。</p>
+      <h1>Make the phone action clear first.</h1>
+      <p class="lede">The mechanism shape, phone action and route change must form one understandable sequence.</p>
       <p class="intro">
-        已记录你的 19
-        项意见。明确选择与我的新建议分开标注；待讨论项继续保留。下方 8
-        张图从手机动作画起，均为设计示意。
+        All 19 feedback entries are recorded. Confirmed choices and new proposals are labelled separately; undecided items remain open. The eight images below start with the phone action and are concept sketches.
       </p>
       <div class="round-nav">
-        <a href="#storyboards">看新版示意图 ↓</a
-        ><a href="#feedback">逐项查看回应 ↓</a
-        ><a href="SWAYBOUND_MECHANISM_REVIEW.html">上一轮画面与选项 ↗</a>
+        <a href="#storyboards">View revised concepts ↓</a
+        ><a href="#feedback">Read each response ↓</a
+        ><a href="SWAYBOUND_MECHANISM_REVIEW.html">Previous scenes and options ↗</a>
       </div>
     </header>
     <main class="round-main">
       <section class="design-rule" aria-labelledby="rule-title">
-        <h2 id="rule-title">这一轮先改什么</h2>
+        <h2 id="rule-title">Priorities for this round</h2>
         <div class="rule-grid">
           <p>
-            <strong>动作能对上物体。</strong
-            >倾斜带动船或轿厢，转动带动镜面，声音唤醒纸鸟，相机取景后印出纸张。名称与图标只做辅助。
+            <strong>Connect each action to an object. </strong
+            >Tilt moves a boat or cabin, rotation moves a mirror, sound wakes a paper bird, and a camera prints paper after capture. Names and icons support the action.
           </p>
           <p>
-            <strong>移动机关由乘客直接控制。</strong
-            >船与电梯采用随载具移动的作用区，并有明确泊位；当前固定岸边的暂停采样流程需要相应修改。
+            <strong>Passengers directly control moving mechanisms. </strong
+            >Boats and elevators need active areas that move with them and clear docks. The reviewed implementation used fixed shore areas and paused sampling; that flow would need corresponding changes.
           </p>
           <p>
-            <strong>多种硬件，少量清楚的规则。</strong
-            >建议先验证运动、磁方向、声音与图像的代表机关；持稳、轻晃、节拍等待讨论项暂停扩展。
+            <strong>Several hardware types, a few clear rules. </strong
+            >First validate representative motion, magnetic-heading, sound and image mechanisms. Pause expansion of undecided steady-hold, shake and rhythm tasks.
           </p>
         </div>
         <p class="scope-note">
-          多传感器目标保留。加速度计、陀螺仪、磁力计、麦克风、摄像头仍是五类主线硬件；接近、环境光、气压与位置的安排只是本轮待讨论建议。
+          The historical multi-sensor goal remains in this proposal. Accelerometer, gyroscope, magnetometer, microphone and camera were the five planned campaign hardware types. Proximity, ambient light, pressure and location arrangements remained proposals for discussion in this round.
         </p>
       </section>
       <section id="storyboards" aria-labelledby="storyboard-title">
         <div class="round-section-head">
-          <h2 id="storyboard-title">手机动作 → 机关反应 → 通行结果</h2>
-          <span>前五张深化你提出的方向；声音与相机仍是新候选。</span>
+          <h2 id="storyboard-title">Phone action → Mechanism response → Route outcome</h2>
+          <span>The first five refine user-suggested directions; sound and camera designs are new candidates.</span>
         </div>
         <div id="storyboard-list"></div>
       </section>
       <section id="feedback" aria-labelledby="feedback-title">
         <div class="round-section-head">
-          <h2 id="feedback-title">19 项意见，逐项回应</h2>
-          <span>这里不会改写上一轮浏览器保存的选择和备注。</span>
+          <h2 id="feedback-title">Responses to all 19 feedback entries</h2>
+          <span>This page does not overwrite the previous round’s locally saved choices or notes.</span>
         </div>
         <div id="feedback-list"></div>
       </section>
       <section class="design-rule" aria-labelledby="acceptance-title">
-        <h2 id="acceptance-title">下一轮试玩要验证的三件事</h2>
+        <h2 id="acceptance-title">Three checks for the next playtest</h2>
         <ol>
-          <li>不读长说明，能猜出该倾斜、转向、发声还是取景。</li>
-          <li>第一次小幅输入就能看见对应物体响应；误操作也能看出原因。</li>
-          <li>完成后能从实体锁扣、停靠或通路状态判断已经成功。</li>
+          <li>Without lengthy instructions, infer whether to tilt, turn, make a sound or frame a camera view.</li>
+          <li>See the corresponding object respond to the first small input, and understand mistakes from the feedback.</li>
+          <li>Recognise success from a physical latch, docking state or changed route.</li>
         </ol>
         <p>
-          示意图只能帮助选方向。这三项需要下一步实际交互原型和新手试玩，当前尚未证明。
+          Concepts only help select a direction. These three checks required an interactive prototype and beginner playtests; they were not proven by this review.
         </p>
       </section>
     </main>
     <footer>
-      本轮仅更新设计审阅材料，尚未修改游戏逻辑、关卡和正式素材。<br />技术依据见<a
+      This historical round updated review materials only, without changing game logic, levels or production assets.<br />Technical background: <a
         href="SWAYBOUND_SENSOR_CAPABILITIES.md"
-        >传感器能力文档</a
-      >；麦克风获取<a
+        >sensor capabilities</a
+      > contrasts microphone <a
         href="https://developer.apple.com/documentation/avfaudio/avaudionode/installtap(onbus:buffersize:format:block:)"
-        >音频样本</a
-      >，环境光与气压是<a
+        >audio samples</a
+      > with ambient light and pressure as <a
         href="https://developer.android.com/develop/sensors-and-location/sensors/sensors_environment"
-        >不同的环境测量</a
-      >。
+        >distinct environmental measurements</a
+      >.
     </footer>
     <dialog id="round-art-dialog" aria-labelledby="round-art-title">
       <header class="dialog-head">
         <h2 id="round-art-title"></h2>
-        <button class="close-dialog" aria-label="关闭示意图">×</button>
+        <button class="close-dialog" aria-label="Close concept">×</button>
       </header>
-      <p class="proposal-notice">第二轮设计示意 · 尚未实现</p>
+      <p class="proposal-notice">Historical round-two concepts · Unimplemented at review time</p>
       <div id="round-art-content"></div>
     </dialog>
   </body>

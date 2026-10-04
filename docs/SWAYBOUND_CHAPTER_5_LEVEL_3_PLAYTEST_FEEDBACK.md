@@ -1,297 +1,398 @@
-# 5-3 真机试玩反馈与修订汇总 / Device playtest feedback
+# Historical 5-3 device playtest feedback and revisions
 
-日期：2026-10-01
+Date: 2026-10-01. Branch: `feat/66-hobbiton-mordor-journey-stage-5-3`.
+Playtest baseline: `e5646e5`, iPhone Profile entry `lib/round_door_main.dart`.
 
-分支：`feat/66-hobbiton-mordor-journey-stage-5-3`
+**Numbering note:** this is the original feedback record for the round-door
+journey, now displayed as **5-4**. Its legacy filename and historical labels are
+retained. Use the [current walkthrough](MOBILE_WALKTHROUGH.md) for player steps.
 
-试玩基线：`e5646e5`，iPhone Profile 测试入口 `lib/round_door_main.dart`。
+Recorded status: **R01–R51 and M01–M08 implemented and checked with the automated
+and rendered evidence described below; a new complete physical playthrough and
+user art acceptance remained pending.**
 
-状态：**R01–R51 与 M01–M08 已实现，并通过下述自动测试与画面检查；新的完整真机试玩和用户美术验收仍待完成。**
+This document compares post-install user feedback with the guide and source.
+On 2026-10-01 the user selected all M01–M08, chose holding Jump to open the cloak
+for M03 and approved original identities/designs for the grey-robed wizard and
+the wider cast/world. Initially this recorded decisions only; implementation
+was subsequently authorised. See the [revision log](SWAYBOUND_CHAPTER_5_LEVEL_3_REVISION_LOG.md).
+Requirements alone never prove implementation or a new device pass.
 
-本文件整理用户安装试玩后的反馈，并与现有 GUIDE 和源码对照。2026-10-01 用户确认制作全部 M01–M08，M03 采用按住跳跃展开披风的方案，同时同意对灰袍巫师及整关角色、名称和世界观关联进行原创化。本文最初仅记录决定；随后用户已授权按本文实施游戏、美术和地图优化。当前进展见 [revision log](SWAYBOUND_CHAPTER_5_LEVEL_3_REVISION_LOG.md)；下列需求不自动表示已完成或已通过新的真机验收。
+Names such as Hobbiton, Gandalf, Frodo, Sam, Gollum and Mordor appear only to
+identify the old feedback/source baseline. New formal art, story and display
+text follow the original-character direction in section 4.
 
-原反馈、旧分区名和源码对照中的 Hobbiton、Gandalf、Frodo、Sam、Gollum、Mordor 等称呼仅用于定位试玩基线；新的正式美术、故事和显示文案遵循第 4 节的原创化方向。
+## 1. Decisions and scope
 
-## 1. 本轮决定与适用范围
+- Retain the C01-C traveller, unified gouache style and broad grey-wizard /
+  round-door journey concept.
+- Match actual 5-1/5-2 production masters: opaque painted masses, paper texture,
+  brushwork, edges and values. New characters and contrast fixes must not drift
+  into realism or a different picture-book style.
+- Add a playable pastoral village before the round-door commission, preserving
+  the pre-village gameplay request. The traveller has no cloak before the gift.
+- Retain the magic cloak, return feast and magic gouache brush. Show the cloak
+  frontally within the scene; show the brush through a close-up handoff, without
+  an extra full-body frontal character card.
+- Keep the generic grey-robed wizard archetype but redesign identity/appearance.
+  Replace the companions with original short villagers and the pursuer with an
+  original cave creature. Update names, dialogue, locations and story links,
+  not just NPC images.
+- Implement all M01–M08. M03 uses the existing Jump button, without tilt-to-open.
+- Start pursuit in `A passage for friends`; build the climax around rescue,
+  crossing and bridge closure, followed by thanks only after safety.
+- Reuse movement, bridges, light bridges, crumbling platforms, sensors, menus and
+  saves; use 5-2 performance/breakup work rather than creating three runtimes.
+- Interpret “checkpoint at the end of each level” as this stage's regional
+  checkpoints/exits. That was a scoped reading of the playtest context, not
+  authority to modify 5-1/5-2 or the whole chapter.
+- Make local commits at independently reversible, validated milestones. The user
+  explicitly removed an artificial low commit-count limit. The recorded scope
+  excluded push, PR and merge.
 
-- 保留 C01-C 主角、统一水粉画风、灰袍巫师与圆门旅行的整体方向。
-- 实施补充：整体美术必须与 5-1、5-2 的水粉风格一致。以两关实际生产母版为风格参考，统一不透明厚涂色块、纸张纹理、块面笔触、边缘与明暗；不能让单个新角色变为偏写实或另一套绘本风格。对比度与轮廓优化也遵循这一约束。
-- 新增进入圆门前的田园村落可玩区域，承接原霍比屯前置区域的玩法要求；见到巫师并获赠之前，主角仍然没有披风。
-- 保留魔法赠披风、归来晚宴与宴后魔法水粉画笔；赠披风时在原场景中展示正面，赠笔以巫师和主角的交接特写为主，不另放完整正面人物。
-- 保留“灰袍巫师”这一通用角色类型，重新设计其身份与造型；两位伙伴改为原创的矮小村民旅伴，追兵改为原创洞穴怪物。同步调整原作角色名、地名、对白和故事关联，不只替换 NPC 图片。
-- M01–M08 全部纳入制作范围，具体操作、复用边界及验收条件见第 5 节。M03 采用现有跳跃按钮，不增加倾斜展开要求。
-- 追逐从 `A passage for friends` 开始，围绕救援、过桥和关闭桥梁组织高潮；安全后再道谢。
-- 继续复用公共运动、桥、光桥、碎裂平台、传感器输入、菜单和存档；优先参考 5-2 已完成的演出与破碎表现，不新造三套独立运行时。
-- 本轮将“每关结尾的 checkpoint”按 **5-3 各分区的检查点/出口** 处理；这是根据当前试玩上下文作出的范围解释。5-1、5-2 暂不修改，若用户指整个章节需另行明确。
-- 按可独立回退、检查通过的阶段进行本地 commit；用户在实施中明确补充“不用刻意少量 commit”，因此以回退粒度和验证结果为准，不人为限制次数。不 push、不提 PR、不 merge。
+## 2. Feedback and acceptance
 
-## 2. 逐项反馈与验收要求
+The original message used item 3 twice; R01–R12 retain both. R13–R15 cover the
+three subsequent additions, with R16 added during implementation.
 
-原消息中“3”使用了两次，以下使用 R01–R12 区分，不合并或遗漏反馈；R13–R15 对应随后补充的三条反馈。
-
-| ID | 对应原反馈 | 已确认修订 | 后续验收方式 |
+| ID | Original concern | Confirmed revision | Acceptance |
 | --- | --- | --- | --- |
-| R01 | 1 · 霍比屯前置区域 | 在当前 `Before the round door` 委托/圆门段之前增加真正可玩的原创田园村落区域，包含 M01 水磨水闸与浮台、M02 果园运货小径及路线变化；不只延长散步距离。 | 从新起点实际完成挑战后才进入委托区域；新区域中主角无披风，路线、危险、落点和重试位置可读。 |
-| R02 | 2 · 移动混入正面 | 从普通行走/跑动循环移除正面朝向帧，分别检查无披风和有披风版本；保留剧情专用正面姿态。 | 左右移动、转身、起跳、落地及演出中的走动均连贯；移动循环不突然正面看向屏幕，脚底与身体比例稳定。 |
-| R03 | 第一个 3 · 巫师演出 | 参考 5-2 休息区剧情，对巫师和主角使用场景内放大特写；取消右侧独立的完整正面人物展示。魔法赠披风后，在原场景中使用一个正面展示姿态即可。 | 特写清楚呈现施法、披风生成/披上和主角正面；不出现右侧第二个主角。演出后恢复侧视与正常镜头，交还控制时不残留按键。 |
-| R04 | 第二个 3 · 火焰喷口 | 喷口尺寸与完整火焰比例重新匹配，修正火焰被截断或遮挡的显示。 | 根部、火舌和顶端完整可见；喷口与地表连接自然；可见危险和实际伤害范围一致，不能仅扩大危险体来掩盖裁切问题。 |
-| R05 | 4 · NPC 形象；后续原创化决定 | 保留灰袍巫师类型，但重新设计面貌、胡须、帽子、衣服、法杖与身份；两位伙伴改为原创矮小旅伴，追兵改为原创洞穴怪物。整关同步替换 Frodo、Sam、Gandalf、Gollum、Mordor、Hobbiton 等直接关联，覆盖早先仅弱化电影形象的方案。 | 两位伙伴通过服装、体形、发型和道具辨认；巫师和怪物不复现电影的标志性造型组合。同步检查对白、提示、场景构图、图册和资产说明，新的角色与地名不再声称是原作人物或地点。 |
-| R06 | 5 · 检查点/出口 | 用符合所在区域的正式美术替换竖直光线式的结尾标记；同时核对玩家所见的是存档检查点还是分区出口。 | 检查点有明确未激活/已激活反馈，出口有清晰前进方向；两者功能可辨；保存和换区仍使用原有语义，分区出口不提前结算整关。 |
-| R07 | 6 · 岩桥与光桥 | 本关需要替换的移动木桥改为含红色纹理的黑曜石岩桥。在触发处增加可辨认的机关装置/指示，说明桥如何放下；光桥也要有可读的控制与连接关系。 | 玩家可从控制点、支撑/转轴、接收位置与反馈理解岩桥动作；光桥保留镜面、光路、接收器与对准过程，不能只是换皮后自动出现。 |
-| R08 | 7 · 碎裂岩板 | 参考 5-2，采用实际分帧碎裂动画；重新制作凝固熔岩石材，不复用雪山外观。 | 踩上后经历完整石板、裂开、破碎和消失过程；从下方穿过不触发；画面与失去支撑时机一致，重试恢复为完整状态。 |
-| R09 | 8 · 提前出现追兵 | 删除 `The broken causeway` 结尾的咕噜/怪物窥视画面。 | 此分区不显示追兵，也不提前触发追逐；首次出现安排在后续援助区域。 |
-| R10 | 9 · 援助与追逐重组 | 从 `A passage for friends` 开始加入洞穴怪物追逐，增加陷阱和机关；最终由主角放下桥，三人到达对岸后由主角关闭桥，阻断怪物，随后进入道谢特写。关闭桥复用放桥机制的反向过程。 | 见下节完整顺序；道谢必须发生在两位伙伴和主角都安全、桥已关闭、怪物已被阻挡之后。 |
-| R11 | 10 · 追逐压力不足 | 提高有效追逐压力和挑战密度，增加有意义的障碍/机关组合；不能仅拉长路线。具体速度、起跑距离和节奏经样段测试确定。 | 正常跑跳能逃脱，小失误仍有恢复机会，长时间停留会被追上；前方落点和后方威胁可读。不得靠瞬移、无预告加速或必死的火焰相位制造压力。 |
-| R12 | 11 · 全关机制不足 | M01–M08 全部获选，分别用于村落、水磨、热流、火山通道、伙伴援助及怪物追逐；包含传感器与非传感器玩法。 | 按第 5 节先安全教学、再组合运用；八项均需有实际可玩的遭遇，不以装饰、提示文字或仅提供测试入口代替实现。 |
-| R13 | 补充 1 · 自动弹出暂停菜单 | 正常触发存档点、进入/结束动画时，不应弹出 `Take a breath` 菜单；自动保存和演出切换应连续完成。 | 沿完整路线经过每个检查点、演出节点和分区交接，无暂停菜单闪现或额外 Continue 操作；保留主动暂停、后台恢复和主动继续存档等原本需要暂停的行为。保存失败仍需明确反馈。 |
-| R14 | 补充 2 · 宴会坐姿、遮挡与赠笔 | 主角真正坐在椅子上；起身后从桌子前方走向灰袍巫师；赠笔改成两位人物与画笔交接的放大特写，不单独展示完整正面角色。 | 坐姿与椅面/椅背接触正确；起身和行走连续；走到桌前时人物遮挡桌体，不能被整张桌子盖住；特写看清施法、画笔到手和接取动作。 |
-| R16 | 实施中补充 · 前景房屋消失、灯笼悬空 | 宴会区恢复独立前景房屋、屋檐和有支撑的木棚；灯笼连接横梁，圆门嵌入房屋。 | 正常镜头、用餐和赠笔特写均有完整空间关系，支柱落地、吊绳有固定端点，前景不遮住人物与交接。 |
-| R15 | 补充 3 · 画笔造型 | 魔法水粉画笔应明确像绘画用笔，去掉宽刷/清洁刷的视觉感。 | 有可辨认的细长笔杆、连接笔毛的箍部和收束的笔尖；在正常画幅与赠笔特写中都可识别。独立道具、手持姿态与相关展示资产使用一致造型。 |
+| R01 | Missing pre-door village | Add a genuinely playable original village before `Before the round door`, including M01 sluice/float and M02 delivery route, not just extra walking. | Complete challenges before the commission; no cloak yet; readable hazards, landings and retries. |
+| R02 | Frontal frames in movement | Remove frontal poses from cloaked/uncloaked walk/run cycles; retain story-only frontal poses. | Smooth both directions, turns, jumps, landings and cinematic walking, with stable feet/proportions. |
+| R03 | Wizard presentation | Use in-scene enlarged character framing like the 5-2 rest scene; remove the separate right-side full figure. Show one frontal pose after the cloak appears. | Clear casting/gift, no duplicate traveller; return to side view and clear held inputs on handoff. |
+| R04 | Clipped flame | Match vent/full-flame proportions and correct clipping/occlusion. | Root, body and tip visible; vent meets ground; visible danger matches damage without expanding hazards to hide an art defect. |
+| R05 | NPC identities | Redesign wizard face/beard/hat/robe/staff/identity, original short companions and cave creature; replace direct franchise names/world links. This supersedes merely softening film resemblance. | Distinct companions; no copied iconic film combination; audit dialogue, hints, composition, atlases and notes. |
+| R06 | Checkpoint/exit markers | Replace vertical light-line endings with region-appropriate art; distinguish save point from regional exit. | Visible activation and direction, preserved save/transition semantics, no early whole-stage clear. |
+| R07 | Rock/light bridges | Replace relevant timber bridges with red-veined obsidian and recognisable controls/supports. | Understandable control/pivot/receiver/feedback; retain mirror, beam and alignment, not an automatically appearing reskin. |
+| R08 | Crumbling rocks | Reuse 5-2's actual frame-based breakup with new cooled-lava material. | Whole → cracked → broken → gone, no trigger from passing below, loss of support matches art, retry restores. |
+| R09 | Pursuer appears too early | Remove the watcher at the end of `The broken causeway`. | No creature/pursuit until the later assistance region. |
+| R10 | Rescue/chase order | Start chase at `A passage for friends`, add mechanisms/traps, lower bridge, cross all three, reverse-close from far bank, then thank-you close-up. | Thanks only after everyone is safe and the closed bridge blocks the pursuer. |
+| R11 | Weak pressure | Increase meaningful obstacle/mechanism density and pursuit pressure, with speed/start distance/pacing established in a playable slice. | Normal movement can escape; small mistakes allow recovery; long waits lose. No teleporting, unannounced acceleration or unavoidable flame phase. |
+| R12 | Too few mechanisms | Select all M01–M08 across village, mill, thermals, volcanic route, rescue and pursuit. | Teach then combine; each is a playable encounter, not decoration, text or a test-only entry. |
+| R13 | Unrequested pause menu | Normal checkpoint/cinematic transitions must not open `Take a breath`. | Continuous route with no extra Continue; preserve explicit pause, background recovery and deliberate save continuation; surface save failures. |
+| R14 | Feast seating/occlusion/brush | Seat the traveller on the chair, then stand and walk in front of the table to the wizard; close-up the handoff. | Correct seat contact, continuous motion, actor in front after standing, visible casting and receipt. |
+| R16 | Missing foreground / floating lanterns | Restore separate foreground house, eaves and supported shelter; attach lanterns to beams and embed round door in house. | Coherent normal/meal/gift framing, grounded supports and attached ropes without blocking the handoff. |
+| R15 | Brush looks like cleaning tool | Use a slender painting handle, ferrule and tapered bristles. | Recognisable at normal/close-up scale; consistent loose and held props, no broad cleaning-brush silhouette. |
 
-### 后续真机反馈 R17–R23（覆盖先前相冲突的方案）
+### R17–R23: later device feedback superseding conflicting proposals
 
-| ID | 反馈 | 当前修订与验收 |
+| ID | Feedback | Revision and acceptance |
 | --- | --- | --- |
-| R17 | 浮台水面高于左岸 | 最高水面/平台为 y=480，与左岸齐平；右岸 y=416，可用普通跳跃登上。 |
-| R18 | 提示变化明显卡顿 | 原因定位到站点/剧情配置变化反复停止和启动原生输入与音频。改为分区内复用同一会话；站点仍独立检查位置、有效输入和中立校准。物理设备帧率需复测。 |
-| R19 | 圆门应在本区终点 | 圆门移至右端高台，真实出口放入圆门范围，完成赠披风后走到门口才换区。 |
-| R20 | 岩浆段两岸与三座岩台等高，最高岩浆触及落脚点 | 两岸与三岩台均为 y=416，最高岩浆到该高度即伤害；等待点在洪泛区外的两岸，岩台不能无限避险。 |
-| R21 | 回声没有声音触发、应诱使怪物往回跑；远离落石；桥前改火带与岩台 | 用户随后确认“只用声音，不用按钮”。共用短促声音检测；回声源在来路对岸，怪物连续回头后再追。落石与回声分开；最终桥前下层火带完整预警后持续 10 秒，上层岩台供主角和伙伴越过，怪物只走下层并退避；继续复用反向关桥。 |
-| R22 | 宴会人物家具悬空，主角椅子过高 | 桌、两位伙伴、巫师及自带椅子同步对齐可见草地；主角使用更短的椅子，对齐坐姿臀部与座面。 |
-| R23 | 画笔左侧残留披风一角 | 缩紧逻辑裁切范围，排除相邻披风碎片；生成母版字节保持不变。 |
+| R17 | Float/water above left bank | Maximum water/platform y=480, level with left bank; right bank y=416, reachable by ordinary jump. |
+| R18 | Stutter when hints change | Repeated native input/audio restarts on station/story configuration changes identified; reuse one session within a region while checking station position, valid input and neutral calibration separately. Physical frame rate needs retest. |
+| R19 | Door belongs at regional end | Move round door to far-right high platform; put real exit inside its range. Finish the cloak gift, then walk there to transition. |
+| R20 | Lava banks/three islands level | Both banks and three platforms at y=416; maximum lava damages at that height. Banks sit outside flood range; platforms are not permanent refuges. |
+| R21 | Echo must use sound and turn monster back; separate rocks; fire before bridge | Later user decision: sound only, no button. Reuse short-sound detection; echo on the bank behind makes the creature turn continuously, then resume. Separate falling rocks; final lower fire has full warning then lasts 10 s; companions/player cross upper rock shelf while creature retreats below. Retain reverse bridge closure. |
+| R22 | Floating feast furniture / tall chair | Align table, companions, wizard and chairs to visible grass; use a shorter player chair and match seated hip/seat anchors. |
+| R23 | Cloak fragment beside brush | Tighten logical crop to exclude neighbouring fragment, preserving original master bytes. |
 
-### 真机反馈 R24–R30
+### R24–R30: further device feedback
 
-| ID | 反馈 | 修订与验收 |
+| ID | Feedback | Revision and acceptance |
 | --- | --- | --- |
-| R24 | 披风截取仍有悬空碎片 | 裁切排除上一排鞋底并包含完整披风右缘；母版不改像素，检查施法过程。 |
-| R25 | 岩浆上涨要提前 | 第一次落到第一块岩台立即开始上涨；到达之前保持低位，停留会被淹，死亡重试重置。 |
-| R26 | 声音仍不可靠，复用头灯 | 与头灯共用校准采集和 fresh-pulse 消费器；移除怪物位置对机关激活的隐性门槛，声音先点亮回声，怪物沿连续路线响应。仍无按钮或快捷键替代。 |
-| R27 | 左倾收桥多次才成功 | 放宽站位与中立容差，增加准备/保持进度；短暂采样间断不清空操作。长时间失去输入或暂停仍重新校准；三人过桥与桥面无占用检查保留。 |
-| R28 | 岩台与放桥机关太近，火应在岩台前 | 火带放到岩台前方，岩台与机关之间增加可站立空地；伙伴落到实地后等候，怪物在火前退避。 |
-| R29 | 道谢演出倒退行走 | 演出朝向根据实际位移决定，不继承上一次操作方向；同时检查从左右两侧进入特写。 |
-| R30 | 赠笔后举笔，走到圆门才结束 | 新增欣赏、抬起、举过头顶和放下四帧；赠笔或跳过演出后保存并交还控制，走到发光圆门才结算；续玩保留画笔。 |
+| R24 | Cloak crop still includes fragments | Exclude shoe soles from the preceding atlas row, include complete right cloak edge, preserve master pixels and inspect casting. |
+| R25 | Lava rises too late | Start rise on first landing on the first island; keep low beforehand, drown lingering players, reset after death. |
+| R26 | Unreliable sound; reuse headlamp path | Share calibrated capture/fresh-pulse consumer; remove hidden creature-position activation gate. Sound lights the echo first, creature follows a continuous route. No button/shortcut substitute. |
+| R27 | Left-tilt closure takes repeated attempts | Relax position/neutral tolerance, show preparation/hold progress, tolerate short sample gaps. Long loss/pause recalibrates; all-three-across and empty-deck checks remain. |
+| R28 | Shelf too near bridge control; fire should precede it | Put fire before the shelf and add standing ground before controls. Companions wait on solid ground; creature retreats before fire. |
+| R29 | Backwards walking in thanks scene | Face actual displacement rather than last input; test approach from both sides. |
+| R30 | Raise brush, then walk to door | Add admire/lift/overhead/lower frames. After gift or skip, save and return control; only the glowing round door clears. Resume retains brush. |
 
-以上覆盖旧指南中“宴会演出结束或跳过即通关”的规定。自动测试、画面检查及本次设备包状态见 revision log；手机声音灵敏度和倾斜手感不由模拟输入结果代替验收。
+These supersede the old rule that completing/skipping the feast immediately
+clears the stage. Device sound/tilt acceptance is separate from synthetic tests;
+see the revision log for builds and checks.
 
-### 最新路线与美术反馈 R31–R36
+### R31–R36: route and art
 
-| ID | 反馈 | 修订与验收 |
+| ID | Feedback | Revision and acceptance |
 | --- | --- | --- |
-| R31 | 延长 Apple cellar / delivery lane，增加并延长躲避岩台 | 果园由 72 格加长到 108 格；两条运输路线分别长 680、992 单位，四座高位落脚台长 128–160 单位。普通跳跃可达，货物从下方经过。 |
-| R32 | Rising ash 改用正式美术；随后指出烟雾像危险，要求向上吹的风 | 废弃烟柱；最初的水粉风纹仍被认为过大，最终由 R41 的 5-2 风雪细粒子方案替代。滑翔物理不变。 |
-| R33 | 删除岩浆上方的点，表面参差不齐，原水平线为上限 | 移除悬空警示点。用细分起伏轮廓裁切岩浆，最高波峰不超过原高度；碰撞共用轮廓，最高水位时三岩台仍不能长期停留。 |
-| R34 | 延长 A passage for friends | 连续区域从 128 格延至 176 格，重新分布回声、落石、火口、沟隙和救援区，保留三人过桥、反向关桥和道谢顺序。 |
-| R35 | 碎裂岩石应有 3–4 个连续，需要快速通过 | 断道四块、救援追逐三块独立碎岩连续排列；每块 650 ms 裂解，复用原有裂解与失去支撑逻辑，使用凝固熔岩图册。 |
-| R36 | 宴会桌被拉伸，需要重制且桌脚落地 | 重制自然低矮比例长桌、降低食物高度；按源图比例等比绘制，桌脚与人物共用草地接触线，检查同伴脸部无遮挡。 |
+| R31 | Longer cellar/delivery route and refuges | Expand orchard 72 → 108 cells; delivery tracks 680/992 units; four raised refuges 128–160 units, ordinary-jump reachable with cargo below. |
+| R32 | Production art for rising air; smoke looks dangerous | Retire smoke columns. Initial gouache wind marks were still too large; R41 ultimately replaces them with fine 5-2-style particles. Glide physics unchanged. |
+| R33 | Remove lava dots / irregular surface | Remove floating warning dots; clip to a fine uneven contour with peaks below the old maximum. Collision shares contour; three platforms remain unsafe at highest tide. |
+| R34 | Longer friends passage | Expand 128 → 176 cells and redistribute echo, rocks, vents, gaps and rescue, retaining crossing/closure/thanks order. |
+| R35 | Consecutive crumble challenge | Four independent causeway rocks and three rescue rocks, each breaking after 650 ms; reuse support/breakup logic with cooled-lava atlas. |
+| R36 | Stretched feast table | Remake a naturally low long table, lower food, draw proportionally, align legs/actors to grass and keep companions' faces visible. |
 
-地图加长复用 5-1 已有的官方长区域验证框架，新增明确的 5-3 入口；不扩大公开编辑器地图限制，也不修改 5-1/5-2 关卡。自动检查与设备交付结果记录在 revision log。
+Long maps reuse 5-1's official-region validation with an explicit round-door
+entry; public-editor size limits and 5-1/5-2 maps remain unchanged. Evidence is
+in the revision log.
 
-### 最新环境与提示反馈 R37–R41
+### R37–R41: environment and hints
 
-| 编号 | 用户反馈 | 实现 |
+| ID | Feedback | Implementation |
 | --- | --- | --- |
-| R37 | 果园平台悬空；复用地面土石且不要挡住货物 | 四座高位躲避台补齐至地面的土石剖面，复用 `GouacheTerrain`；水果桶、小车和人物在前方绘制，保持原有单向平台及运输路线。 |
-| R38 | Before the round door 孤立圆门突兀 | 圆门嵌入覆草土丘和石拱，底部接终点高岸，保留圆门作为真正出口及赠披风剧情。 |
-| R39 | 移除右侧 Listening 提示，改用铃声等提示 | 删除右侧提示 Chip；靠近未用回声石时一次短铃，石头本体发光。音量和音效开关有效；铃声及短余音产生的声音脉冲会被丢弃，避免自触发。全程仍只用声音触发机关，不新增按钮。 |
-| R40 | 宴会后行走特写中画笔悬空 | 新增四帧持笔侧身行走与跳跃、下落帧，画笔直接握在角色手中；镜像支持左行，特写和控制交还后共用。 |
-| R41 | 向上风纹仍太大、不自然，应类似 5-2 风雪 | 提取复用 5-2 的细风雪粒子绘制，5-3 改为短细粒子向上流动，去除大块水粉风纹；5-2 保持原参数与外观。减弱动态时减少粒子并保持静止，滑翔物理不变。 |
+| R37 | Floating orchard platforms; cargo must stay visible | Extend four refuges to ground with `GouacheTerrain` soil/rock sections; draw barrels/carts/actors in front; preserve one-way support and delivery tracks. |
+| R38 | Isolated pre-door portal | Embed the round door in a grass-covered mound/stone arch meeting the high bank; preserve real exit and gift. |
+| R39 | Replace right-side Listening chip | Remove chip; one short bell near an unused echo stone and light on the stone. Honour volume/effects; discard bell/tail sound pulses to avoid self-trigger. Keep sound-only interaction. |
+| R40 | Brush floats in post-feast walking close-up | Add four side-view brush walk frames plus jump/fall, with brush in hand; mirror for left movement, shared by close-up and resumed control. |
+| R41 | Upward wind marks too large | Extract/reuse 5-2's fine snow/wind painter as short upward particles; remove large marks. Preserve 5-2 parameters. Reduced motion lowers/fixes particle movement; glide unchanged. |
 
-自动测试、画面证据、提交及设备安装结果见修订日志 Milestone H；麦克风/铃声互相影响和风效观感仍需要真实手机试玩验收。
+Milestone H records tests, images, commits and device delivery. Bell/microphone
+interaction and wind appearance still need physical acceptance.
 
-### 机关辨识与间距反馈 R42–R45
+### R42–R45: mechanism readability and spacing
 
-| 编号 | 用户反馈 | 实现 |
+| ID | Feedback | Implementation |
 | --- | --- | --- |
-| R42 | 追逐末段火焰被小岩台遮挡 | 删除火口正上方那块单格岩台；保留右侧四格长岩台，主角和同伴仍走上路，怪物仍被地面火焰吓退。 |
-| R43 | 灰烬路踩踏机关需要独立美术，并复用给两个 NPC | 新制作黑曜石与旧黄铜踏板的抬起、压下两帧，压下时有琥珀色指示灯；灰烬路与两位 NPC 共用图册和绘制方法，原有触发逻辑不变。 |
-| R44 | 存档点与果园重叠，延长路线并拉开距离 | 果园由 108 格延至 124 格；两条运输路线前各增加 8 格，存档灯留在入口左侧，与地窖美术间留出超过 190 单位的空隙；运输路线长度和四处躲避台保持。 |
-| R45 | 5-3 落石轨迹长，下落速度略微增加 | 这关四处落石速度从 260 提至 300（约 +15%），保留 1.4 秒预警及共享安全间隔；5-2 参数不变。 |
+| R42 | Small rock hides final flame | Remove the single-cell rock above the vent; retain right-side four-cell shelf, upper companion/player route and lower creature-repelling fire. |
+| R43 | Dedicated pressure-plate art, shared with NPCs | New obsidian/aged-brass raised/pressed frames with amber active lamp, shared by ash path and both NPC plates; logic unchanged. |
+| R44 | Save point overlaps orchard | Expand 108 → 124 cells; add eight cells before each delivery route, keep entry lantern left and >190 units from cellar art. Preserve track lengths/four refuges. |
+| R45 | Falling rocks slightly faster | Four round-door rocks 260 → 300 speed, about +15%; retain 1.4 s warning/shared safe interval and unchanged 5-2 values. |
 
-地图内容哈希随路线和危险物参数更新，旧版本 5-3 续玩按现有兼容性规则提示重新开始；其他关卡记录不变。检查结果及设备交付见修订日志 Milestone I。
+Changed map hashes invalidate old round-door resumable checkpoints through the
+existing warning; other completed records remain. Milestone I records checks
+and device delivery.
 
-### 地面支撑、道谢交接与归途滑翔 R46–R50
+### R46–R50: supports, handoff and return glide
 
-| 编号 | 用户反馈 | 实现与验收 |
+| ID | Feedback | Implementation and acceptance |
 | --- | --- | --- |
-| R46 | 两条运输路段末尾的果园/地窖部分悬空 | 果园从 124 格延至 130 格，各出口地窖后增加 3 格实地；保留沟隙和存档点间距，整幅 120 单位宽的地窖及边缘土石均有地面承托。 |
-| R47 | 援助末段火焰仍不完整，应延路并后移岩台 | 援助区从 176 格延至 180 格；火焰改成竖向两格高，岩台后移一格并降到一格台高，火口与岩台间留一格，岩台与机关间留 256 单位；普通跳跃、伙伴跳跃、火焰退敌和收桥顺序均保留。 |
-| R48 | 道谢结束后 NPC 瞬移回机关附近 | 演出结束把 NPC 实际状态交接到最终站位，绘制与恢复共用该位置；完整播放、跳过、暂停、返回存档及读档均保留。 |
-| R49 | A light in the stone 加入气流斗篷滑翔，下方更多喷火与岩刺，直达门附近 | 归途延至 64 格，新增宽上升气流；按住 Jump 越过低处 5 个喷火口和 5 组火山岩刺，在门前落地。复用披风、风粒子、喷火、普通尖刺碰撞和检查点重试。松开落入危险仍会受伤。 |
-| R50 | 归途改为黑曜石雕刻的方形传送门 | 新制不透明水粉黑曜石直边门框和温暖发光门心，等比绘制、底部落地，位置跟随真实出口；村落与宴会的圆门保留。 |
+| R46 | Cellar ends unsupported | Expand 124 → 130 cells, add three solid cells after each exit cellar; preserve gaps/save spacing and support the full 120-unit cellar plus edge terrain. |
+| R47 | Final rescue flame still clipped | Expand 176 → 180 cells, make flame two cells tall, move shelf one cell later/lower to one-cell height; leave one cell between vent/shelf and 256 units to control. Retain ordinary/companion jumps, fire retreat and closure order. |
+| R48 | NPCs teleport back after thanks | Commit final cinematic positions into actual NPC state, shared by drawing/recovery across full play, skip, pause, checkpoint and reload. |
+| R49 | Thermal glide to return door | Expand return to 64 cells with wide updraft; hold Jump above five low vents and five spike groups, land by portal. Reuse cloak, wind, vents, spike collision and checkpoint retry; releasing into danger still hurts. |
+| R50 | Obsidian square return portal | New gouache straight-edged obsidian frame with warm centre, proportionally drawn and grounded at actual exit; village/feast retain round doors. |
 
-新增美术采用内置 ImageGen，原始 PNG、精确提示词与参考图哈希均保留。自动化检查、画面证据和手机交付状态见修订日志 Milestone J；实际手机观感仍待用户验收。
+New art used built-in ImageGen with original PNGs, exact prompts and reference
+hashes retained. Milestone J records automated/render/device evidence; user
+physical visual acceptance remained pending.
 
-### 果园坑洞水面 R51
+### R51: orchard water
 
-| 编号 | 用户反馈 | 实现与验收 |
+| ID | Feedback | Implementation and acceptance |
 | --- | --- | --- |
-| R51 | 果园跳跃坑洞下方蓝色区域改为流动水面，上边缘不能是直线 | 复用现有水粉水纹，在两处沟隙底部绘制连续横向水流、细小水纹和起伏的波浪上沿。地面绘制遮住岸内部分，水位保持在岸面下方。水磨池复用同一水面绘制，但水位继续跟随浮台控制；跳跃、陷阱判定与地图存档哈希不变。减弱动态模式保留波浪轮廓并冻结水流。 |
+| R51 | Blue gap bottoms should flow with uneven tops | Reuse gouache water for continuous horizontal flow, fine ripples and wave edge in both gaps. Ground masks banks; water remains below them. Mill uses same drawing with float-controlled height. Jumping, hazards and save hashes unchanged; reduced motion freezes flow but keeps contour. |
 
-检查与手机交付见修订日志 Milestone K。
+Checks and device delivery: Milestone K in the revision log.
 
-## 3. 援助、关桥和道谢的顺序
+## 3. Rescue, bridge closure and thanks
 
-目标顺序来自本轮明确要求：
+Required sequence:
 
-1. 在 `A passage for friends` 遇到两位原创矮小旅伴，洞穴怪物有可见、可理解的入场和追逐预告。
-2. 玩家在追逐压力下完成增加的路线挑战，抵达救援桥控制点。
-3. 主角操作机关放下桥；两位伙伴有实际过桥动作，不以字幕代替援助结果。
-4. 主角也到达对岸，在对岸控制点反向操作同一座桥，将桥关闭。
-5. 怪物被已关闭的桥明确阻挡，追逐伤害结束。
-6. 进入参考 5-2 休息区处理的道谢特写；演出后恢复后续归途。
+1. Meet two original short companions in `A passage for friends`, with readable
+   creature entrance/pursuit warning.
+2. Complete the added route under pursuit pressure and reach rescue controls.
+3. Lower the bridge; both companions visibly cross, not merely via subtitles.
+4. Cross as the traveller and reverse the same bridge from the far-bank control.
+5. The closed bridge visibly blocks the creature and ends pursuit damage.
+6. Play the 5-2-inspired thank-you close-up, then resume the return route.
 
-实现时必须满足的交接条件：
+Handoff conditions:
 
-- 不能在主角或伙伴仍占用桥面时关闭桥，不能把伙伴留在危险侧。
-- 对岸控制点有稳固落脚面，并让玩家理解“反向操作 → 桥收起 → 阻断追兵”的关系。
-- 若桥操作需要静止、回中或校准，必须有可见的保护或经验证的充足时间，不能在无法操作时直接被捕获。
-- 反向关闭是现有锁定桥行为的扩展，不能把“复用”理解成已经无需改动；旧关卡仍保留原来的永久锁定语义。
-- 关闭桥后的稳定结果、伙伴位置及道谢完成状态需要可恢复；死亡/继续不能重复生成伙伴、把桥错误打开，或在特写中继续受到追兵伤害。
+- Never close while anyone occupies the deck or leave a companion in danger.
+- Provide stable far-bank footing and a readable reverse → lift → block result.
+- If closure needs stillness/neutral calibration, provide visible protection or
+  demonstrated sufficient time rather than unavoidable capture during setup.
+- Reverse closure extends the existing locked-bridge behaviour; reuse does not
+  mean no code changes. Old stages retain permanent locking semantics.
+- Persist closed bridge, safe companion positions and thanks completion. Death/
+  resume must not duplicate companions, reopen the bridge or retain chase
+  damage during the close-up.
 
-**已实施的路线组织：** 原独立 `Footsteps behind` 已并入援助区，加入前置果园后整关仍为七个分区。桥收起后，怪物留在左岸，不在归途重现。
+Implemented organisation: former `Footsteps behind` merged into assistance;
+adding the village left seven regions. The creature stays on the left bank
+following closure and does not return in the homeward passage.
 
-## 4. 美术与演出一致性
+## 4. Art and performance continuity
 
-### 主角及两次礼物
+### Traveller and two gifts
 
-- 起点和新增田园村落区域无披风，施法完成后才使用披风版本。
-- 正面是剧情专用姿态，不属于横向移动循环；检查母版内容、裁切映射和帧序，而不是仅凭资产名称判断朝向。
-- 赠披风保留可见魔法动画，改为同一场景中的人物特写和正面姿态。
-- 宴会结束后赠魔法水粉画笔的既有要求保留，披风与画笔仍需看清。根据补充反馈，赠笔必须给场景内交接特写，取消单独完整正面人物展示，不再安排右侧人物卡片。
-- 参考 5-2 的独立演出构图、角色比例、道具交接和控制权处理；不要求照搬帐篷、热茶或山景。
+- Start/village remain uncloaked until casting completes.
+- Frontal poses are story-only. Inspect actual masters, crop mappings and frame
+  order rather than trusting asset names.
+- Keep visible cloak magic and an in-scene close-up/frontal reveal.
+- Retain the post-feast brush gift with clear cloak/brush visibility, an actual
+  scene handoff and no separate full-body card on the right.
+- Reuse 5-2's framing, scale, prop handoff and control ownership, not necessarily
+  its tent, tea or mountain setting.
 
-### 宴会动作、层次与画笔
+### Feast motion, layering and brush
 
-- 宴会应有可理解的入座、坐稳、用餐/举杯、起身和走向巫师的衔接；不能用悬在座椅旁的持盘/举杯姿态代替坐姿。
-- 坐着时椅背、人物、桌面和餐具按实际空间关系分层；起身走到桌前后，切换为桌体在后、行走人物在前的遮挡关系。
-- 赠笔特写同时保留巫师、主角、魔法轨迹与道具交接；画笔最终落在主角手中，不以出现一张手持画笔的独立人物图代替接取。
-- 画笔比例以绘画工具为准：细长笔杆、清楚的箍部与收束笔毛。魔法光效不能盖住笔尖，或让笔毛看成宽扫刷；独立道具和角色合成姿态需同步替换。
+- Show arrival, real seating, meal/toast, standing and walking to the wizard;
+  a plate-holding pose floating beside a chair is not seated animation.
+- Layer chair back, actor, table and utensils spatially. After standing/walking
+  in front, put the table behind the traveller.
+- Keep wizard, traveller, magic trajectory and handoff together; the brush must
+  reach the hand rather than appear on a separate character image.
+- Use a slender handle, ferrule and taper. Effects must not obscure the tip or
+  suggest a broad broom; update loose/held versions consistently.
 
-### 自动存档与演出切换
+### Autosave and cinematic transitions
 
-- 自动保存不等同于玩家暂停；进入剧情可以收起移动控制，但不应打开 `Take a breath`。
-- 加载资源或切换采集配置时，如确需短暂冻结，使用对应的内部过渡状态，不能借用会显示暂停菜单的状态造成闪屏。
-- 检查正常存档、巫师演出开始/结束、伙伴道谢、宴会阶段交接和分区加载；另行回归主动暂停、后台返回、存档继续与保存失败。
+- Autosave is not player pause. Hide movement during story ownership without
+  opening `Take a breath`.
+- Resource/capture changes needing a brief freeze use internal transition state,
+  not a menu-producing paused state.
+- Check saves, wizard entry/exit, thanks, feast phase handoffs and regional loads;
+  separately regress explicit pause, background return, resume and save failure.
 
-### 灰袍巫师、伙伴、追兵与世界观原创化
+### Original wizard, companions, creature and world
 
-**实施中的美术补充（2026-10-01）：** 用户否定了短须、软帽的新巫师和普通人比例的两位旅伴。重做时保留中土式古典奇幻气质：巫师采用尖帽、长须、长袍和木杖；旅伴采用霍比特式矮壮比例、卷发、短裤和毛茸茸的大赤脚，同时继续使用原创身份、名称、服装细节及面貌，避开电影演员与具体电影造型。不能把“原创化”理解为去掉用户需要的全部类型特征。洞穴怪物还必须与圆门后的紫灰暗岩、橙红熔光保持清楚的明度和轮廓对比；以浅灰骨色大色块和深色结构分界重做，按实际背景及手机显示尺寸验收，不只检查透明底母版。
+**Additional direction, 2026-10-01:** the user rejected the short-bearded soft-hat
+wizard and ordinary-human-proportioned companions. Retain classical fantasy
+archetypes: pointed hat, long beard/robe and wooden staff; short stocky travellers
+with curls, shorts and large hairy bare feet. Use original identities, names,
+faces and clothing details without film-actor likenesses or specific film
+costume combinations. Originality must not erase the requested archetype.
+The creature needs strong value/silhouette contrast against purple-grey volcanic
+rock and orange lava: broad pale bone-grey masses and dark structural divisions,
+reviewed on real backgrounds at phone size, not just transparent masters.
 
-**用户已确认：** 保留灰袍巫师这一类型，但按原创角色重新设计；同时降低整关对《魔戒》人物、地点和叙事的直接关联。这一决定覆盖原 GUIDE“保留指定人物”的旧约束，也覆盖本次早先“只弱化电影形象、可以沿用书中角色”的范围。
+The user explicitly superseded both the old named-character requirement and
+an interim “soften film appearance but retain book identities” proposal.
 
-| 试玩基线中的关联 | 已确认的新方向 |
+| Old association | Confirmed direction |
 | --- | --- |
-| Gandalf / 甘道夫 | 原创灰袍巫师。可以保留年长、友善、施法、赠送披风和画笔；重新设计脸部、胡须、帽子轮廓、衣服结构和法杖，使用原创名字、对白和经历。 |
-| Frodo、Sam / 霍比特人 | 两位原创矮小村民旅伴；保留彼此可区分和需要援助的功能，重新设计发型、服装、道具、性格与称呼。正式新文案不再使用原作人物名或 Hobbit / 霍比特人作为种族身份。 |
-| Gollum / 咕噜 | 原创洞穴怪物；重新设计脸部、身体比例细节、皮肤材质和动作轮廓。保留低伏、攀跳、追逐及与主角相近的尺度，不照搬电影怪物的整套特征。 |
-| Hobbiton / 霍比屯电影布景 | 原创田园村落；保留乡间旅行、草坡住宅、圆门、菜园、水磨和晚宴的体验，重新编排建筑与场景，不再宣称重现特定电影布景。 |
-| Mordor / 魔多、中土相关称谓 | 原创火山异境；保留灰烬、熔岩、黑曜石桥和废墟路线，采用原创地名、地标、符号与背景，不用原作专名或标志性建筑构图来确认地点身份。 |
-| “甘道夫派主角去魔多帮助 Frodo 和 Sam” | 原创巫师委托主角穿过圆门，帮助两位受困旅伴脱离火山异境，回村庆祝并获赠画笔。保留帮助他人和安全归来的主题。 |
+| Gandalf | Original friendly elder grey-robed wizard who casts/gives cloak and brush, with redesigned face, beard, hat, robe, staff, name, dialogue and history |
+| Frodo / Sam / Hobbits | Two original short village travellers with distinct hair, clothing, props and personalities; no original character names or Hobbit species label in new formal text |
+| Gollum | Original cave creature with distinct face/proportions/skin/movement; retain low posture, climbing/leaping/pursuit and comparable scale without copying the full film design |
+| Hobbiton film set | Original pastoral village: grass-roof homes, round doors, gardens, mill and feast, recomposed rather than claiming a set recreation |
+| Mordor / Middle-earth labels | Original volcanic realm with ash, lava, obsidian bridges/ruins and original geography, symbols and landmarks |
+| Named wizard sends player to named realm to rescue named characters | Original wizard commissions a round-door journey to rescue two stranded companions, celebrate at home and receive a brush; retain helping/return themes |
 
-- 当前已采用 Orren、Brin、Tavi、Willowmead 与 Cinder Reach；具体配色和母版见生产记录，用户美术验收仍独立保留。
-- 不能只改名称，仍保留电影人物的脸部、服装、法杖及整体剪影；生成提示和参考图也要遵循原创方向。
-- 核对正式关卡标题/简介、Stage guide、字幕、机关提示、图册、导出资源和发布说明中的关联；内部旧标识如涉及存档兼容，应显式迁移或保留历史映射，不能随意改名破坏已有记录。
-- 原始概念和生成记录保留真实来源与用途说明，标记为被替代的历史方案；新运行资产不再引用旧电影化角色图稿，不能通过重命名文件伪装其来源。
-- 本方向旨在减少具体作品关联，不宣称已取得授权、已完成法律审查或能够保证零风险；正式发布范围另行核查。
+- Adopted names: Orren, Brin, Tavi, Willowmead and Cinder Reach. Production records
+  hold palette/masters; user art acceptance remains separate.
+- Renaming alone is insufficient if face, costume, staff and silhouette still
+  copy a film design. Prompts/references follow the same original direction.
+- Audit titles, summaries, guides, subtitles, hints, atlases, exports and release
+  notes. Preserve or explicitly migrate internal legacy IDs needed for saves.
+- Retain truthful source/use records for old concepts, marked superseded. New
+  runtime assets must not reference old film-like art under misleading filenames.
+- This reduces direct associations; it does not claim licensing, legal review
+  or guaranteed absence of risk. Formal release scope needs its own review.
 
-### 场景物件
+### World objects
 
-- 黑曜石桥的暗色中保留可辨认的红色纹理；桥面、支点与控制装置不能融入背景。
-- 可走的凝固熔岩岩板与致命熔岩/喷口应通过轮廓、运动和状态共同区分，不能只靠颜色。
-- 替换出口竖线时，同时检查已有灯具检查点；不能把不同功能全部画成同一种含糊的发光物。
+- Keep red veins readable in dark obsidian bridges; controls/supports must not
+  vanish into scenery.
+- Distinguish safe cooled-lava slabs from deadly lava/vents using silhouette,
+  motion and state, not colour alone.
+- Audit both lamps and exits when replacing vertical goal lines; different
+  functions must not all become ambiguous glowing objects.
 
-## 5. 已确认制作的 M01–M08
+## 5. Selected mechanisms M01–M08
 
-2026-10-01 用户选择 **全部八项**。下表是实施目标；区域分配用于编排，精确时长、速度、参数与地图拆分通过样段验证后确定。
+The user selected **all eight** on 2026-10-01. These were implementation targets;
+precise durations, speeds, parameters and map splits required playable slices.
 
-| ID | 机制与使用区域 | 操作和可见结果 | 复用与新增边界 | 验收要求 |
-| --- | --- | --- | --- | --- |
-| M01 | 水磨水闸与浮台；前置田园村落 | 在水闸控制点倾斜手机调节水位，让木浮台升到可通行位置，再穿过溪流。闸门、水位与浮台一起产生可读反馈。 | 复用倾斜采集、校准与移动平台承载/碰撞基础，新增水位和浮台的联动；不是只替换桥的图片。 | 水位与平台一致，角色可稳定登乘和离开；首次操作有安全站位和清楚落点，暂停及失去输入不会留下失控运动。 |
-| M02 | 果园运货小径；前置田园村落 | 跳过滚来的苹果桶，判断运货车经过留下的间隙，跨越矮篱和沟渠；无需传感器。 | 复用运动、障碍碰撞和周期行为，制作村落道具及路线组合。 | 物件从可解释的位置进入；先单独教学后组合，不能只堆长平地或用装饰车辆充数。 |
-| M03 | 披风乘热流与滑翔；火山区 | 跳入热流后按住跳跃展开披风，热流托起；离开热流后缓慢滑降，松开收拢并恢复正常下落，落地退出。 | 复用共享运动、跳跃、碰撞、外力接口和生命周期；新增披风状态、升力、下降限制与侧面动画，详见下节。 | 获赠披风后才可用；托举与滑降真实改变轨迹，操作及姿态一致；离开热流不会无限上升，重试与旧关卡运动行为正确。 |
-| M04 | 封口石与压力转移；灰烬/火山通道 | 踩下配重装置，让石塞封住前方喷口；相连的另一喷口先预警，再释放转移的压力。 | 复用火焰状态、计时与碰撞，新增明确的喷口连接和压力切换。 | 石塞动作、连接指示、危险范围同步；远端喷口不能无预警喷发，路线必须有可执行的通过窗口。 |
-| M05 | 熔岩涨落；断裂栈道 | 在外侧岸边等待低潮，再快速通过三座等高岩台；最高岩浆触及落脚面，不能停在岩台上躲避。无需传感器。 | 复用确定性危险计时和恢复规则，新增随液面变化的危险范围和路线表现。 | 预警、水位和真实危险一致；两岸在洪泛区外，三岩台最高潮时危险，覆盖不同到达相位；先作为独立挑战教学，再考虑组合。 |
-| M06 | 玄武岩坠落；火山区及追逐段 | 头顶落灰和地面落点提示先出现，随后岩块砸下；利用安全间隙或稳定岩檐通过。 | 复用 5-2 落石/雪球的预警与坠落基础，制作火山岩美术和新的落点编排。 | 预警先于伤害，岩块有完整运动与碰撞；与追逐组合时不能堵死所有可达落点。 |
-| M07 | 两位伙伴协作配重；援助区 | 两位旅伴分别站上配重台，主角操作第三处机关，使受阻通道升起；锁定后伙伴撤离配重台并继续过桥。 | 复用开关、桥/平台基础和既有人物编排，新增有限的协作状态；不要求自由跟随或复杂 Escort AI。 | 两位伙伴真正参与，站位、配重与通道变化对应；没有伙伴先走便使另一位无路可走的死锁；不替代最终主角过桥后关桥的操作。 |
-| M08 | 回声诱敌；援助区开始后的洞穴追逐 | 在监听点短促出声或拍手，使来路对岸岩石产生回声，怪物可见地回头调查，玩家利用争取到的时间通过障碍。 | 复用麦克风短促声音检测、追逐路线和计时，新增回头目标与恢复追赶状态。 | 怪物沿可见路线转向，不瞬移；诱导有有限效果且不允许无成本无限锁住怪物；教会后再与陷阱组合，关闭音效仍有足够视觉反馈。 |
+| ID / region | Action and visible result | Reuse / new work | Acceptance |
+| --- | --- | --- | --- |
+| M01 — village sluice/float | Tilt at controls to raise water and the timber float, then cross stream | Reuse tilt/calibration/platform carrying/collision; add water/float coupling, not a bridge-image swap | Consistent level/platform, stable boarding, safe initial footing/landing, no runaway motion after pause/input loss |
+| M02 — orchard deliveries | Jump rolling barrels, time cart gaps, cross low fences/channels; no sensor | Reuse movement, collision, periodic behaviour; add village props/routes | Explain entry points, teach separately then combine; not empty length or decorative traffic |
+| M03 — cloak thermal/glide | Jump into updraft, hold Jump to open, rise, glide slowly outside, release to fall, reset on landing | Reuse movement/jump/collision/external forces/lifecycle; add cloak state, lift/descent limits and side animation | Gift required; real trajectory change, matching pose, no infinite rise, retries and old movement preserved |
+| M04 — plug / pressure transfer | Step on weight to seal one vent; linked vent warns before releasing diverted pressure | Reuse flame phases/timing/collision; add explicit links/switch | Plug, connection and hazard agree; warning and traversable timing window |
+| M05 — lava tide | Wait on outer banks, cross three level islands promptly; highest lava reaches footholds | Reuse deterministic hazard/recovery; add liquid-level damage/presentation | Visible warning/level/damage agree; safe outer banks, unsafe peak islands, arrival-phase coverage; teach alone before combining |
+| M06 — basalt falls | Dust/landing warning precedes falling rock; use stable shelters/gaps | Reuse 5-2 rock/snowball warning/fall; volcanic art/new placements | Warning before damage, full motion/collision; chase combinations leave reachable safe landings |
+| M07 — companion counterweights | Both companions stand on weights while player operates third control; lock route, then companions cross | Reuse switch/bridge/platform/choreography; bounded cooperation state, no general escort AI | Both visibly contribute, no deadlock when one leaves; retain final player-controlled reverse closure |
+| M08 — echo lure | Short voice/clap at listening point causes an echo behind; creature visibly turns, buying time | Reuse microphone onset, pursuit route/timing; add investigation target and resume state | Continuous route, finite effect/no free permanent lock, teach before hazards, visual feedback with effects muted |
 
-### M03 的确定操作与滑铲复用
+### M03 controls and slide reuse
 
-采用已讨论并获确认的流程：
+`receive cloak → jump into thermal → hold Jump to unfold → rise → glide outside
+thermal → release to fold or land to exit`
 
-`获得披风 → 跳入热流 → 按住跳跃展开 → 热流托举 → 离开热流后缓慢滑降 → 松开收拢或落地退出`
+- Reuse Jump; retain normal ground jump/variable height. No new glide button or
+  tilt-to-open default.
+- Require the cloak and this stage's allowed airborne thermal/glide encounter.
+  Lift acts only inside the thermal, while the established glide can continue
+  outside instead of abruptly reverting at its edge.
+- Folding restores gravity; landing restores ordinary movement. No extra air
+  jump, infinite climb or stacking lift by repeated toggling. Test rise/fall
+  speed and reopening rules in the slice.
+- Sliding retains normal gravity and mainly changes speed/body height; copying
+  it directly would make a fast long jump. Reuse framework, region gating and
+  exit/recovery lessons but create an independent cloak airborne state.
+- `PlayerMovementController` already exposes vertical external force; use it
+  while retaining shared collision, landing and hazard handling.
+- Provide side-view unfold, supported, glide, fold and landing assets preserving
+  C01-C identity; no frontal locomotion frames.
+- Preserve 5-1 sliding, 5-2 movement and other-stage parameters; explicitly gate
+  glide and regress old behaviour.
 
-- 使用现有跳跃按钮；普通地面起跳和可变跳高仍保留，不新增滑翔按钮，不采用倾斜展开作为本轮默认操作。
-- 展开需要已获得披风并处于本关允许的空中热流/滑翔遭遇中；升力只在热流范围内生效。离开后允许承接这一段滑翔，不因越过热流边缘立刻切回普通下落。
-- 收拢恢复普通重力，落地恢复普通移动姿态；不能产生额外空中跳跃、无限升高，或通过反复开合持续叠加升力。具体上升/下降速度及再展开规则在样段中验证。
-- 现有滑铲保持普通重力，主要调整速度和身体碰撞高度；直接照搬只会得到高速长跳。复用其所在的共享运动框架、区域条件、状态退出和恢复处理经验，新增独立的披风空中状态，不把滑铲低矮碰撞体直接当作滑翔姿态。
-- 共享 `PlayerMovementController` 已有竖向外力入口，可用于热流升力；完整碰撞、落地、危险接触继续由同一运行时处理。
-- 制作展开、承风、滑降、收拢及落地衔接的侧面资产，保持 C01-C 身份；不将正面姿态加入移动循环。
-- 5-1 滑铲、5-2 移动与其他既有关卡参数保持原语义；本关滑翔需要独立启用条件和回归检查。
+### M08 default and full-stage arrangement
 
-### M08 的输入默认与整关编排
+- **Later user decision: sound only, no button.** Reuse short-sound/clap detection
+  with safe-entry calibration. Send echo to the bank behind, then continuous
+  creature investigation/return. Remove touch button and E shortcut. If the
+  microphone is unavailable, explain/pause/offer permission rather than silently
+  restoring a button.
+- Teach M01/M02 before cloak, M03 after gift and M04–M06 before pursuit, then
+  combine appropriate encounters.
+- M07/M08 belong to assistance/pursuit; no early creature in the causeway.
+- Spread mechanisms across the route rather than simultaneously demanding water,
+  gliding, lure and precise aiming. Stationary actions need safe readable spots;
+  pursuit tests learned movement and quick decisions.
+- Shared M07/final-bridge foundations must retain explicit lower → three across
+  → reverse-close → safe thanks.
+- The brush remains an ending gift, never a prerequisite for earlier puzzles.
 
-- **后续用户明确覆盖：M08 只用声音触发，不用按钮。** 复用麦克风短促声音／拍手检测，安全入口先校准。当前监听点把声音传到来路对岸的回声石，怪物回头调查后再追来；移除触控按钮与 E 快捷键。麦克风不可用时提示并暂停，提供授权入口，不暗中改回按钮。
-- M01、M02 在获赠披风前完成；M03 在赠披风后教学；M04–M06 先在无追兵段学习，再选择适当组合加入追逐。
-- M07、M08 服务于伙伴援助和怪物追逐，怪物仍不提前出现在 `The broken causeway`。
-- 八项分布在完整路线中，避免同屏同时要求水位控制、滑翔、诱敌和复杂机关对准。需要停留的机关有可读的安全站位；追逐主要考验已学会的移动与快速决策。
-- M07 协作通道和最终救援桥可以共享底层机制，但必须保留最终“主角放桥 → 三人到对岸 → 主角反向关桥 → 安全道谢”的清晰结果。
-- 魔法画笔仍在结尾获得，以上机制不依赖主角提前持有画笔。
+## 6. Historical source comparison before revisions
 
-## 6. 修订前源码对照（历史基线）
+These observations explain the old feedback. Linked files now reflect later
+source; the table is neither a current implementation description nor device
+reproduction evidence.
 
-以下是实施前的源码观察，用于解释原反馈；不是当前实现描述，也不替代真机复现。
-
-| 观察 | 对应来源 | 修订含义 |
+| Observation at baseline | Source | Implication |
 | --- | --- | --- |
-| 当前七分区从委托/圆门区域开始，尚无独立的前置霍比屯挑战。 | [stage manifest](../apps/mobile/assets/levels/round-door-journey.stage.json) | 新增前段并核对顺序、资源和续玩身份；不能只改标题。 |
-| 角色普通移动按四个 `walk` 帧轮换；剧情另有 `front-*` 姿态。 | [RoundDoorScene](../apps/mobile/lib/gameplay/round_door/round_door_scene.dart) | 用户观察到的正面帧需核对实际图稿与映射，目前不把原因武断归为某一帧索引。 |
-| `_reveal` 在画面右侧单独绘制放大的正面角色；委托阶段采用普通世界画幅。 | [RoundDoorScene](../apps/mobile/lib/gameplay/round_door/round_door_scene.dart) | 改成完整演出构图，替换独立人物卡片。 |
-| 喷口固定绘制为 50 × 23，活动火焰被 `clipRect` 限制在伤害矩形内。 | [RoundDoorScene](../apps/mobile/lib/gameplay/round_door/round_door_scene.dart) | 结合原图尺寸与锚点检查裁切；统一美术可见范围与伤害定义。 |
-| `checkpoint` 使用灯具，部分 `goal` 使用竖线和箭头。 | [RoundDoorScene](../apps/mobile/lib/gameplay/round_door/round_door_scene.dart) | 反馈中的“checkpoint 竖线”实际至少涉及分区出口表现，两个类别都要检查。 |
-| 5-3 碎裂表现为单张石板、透明度变化和绘制裂线；5-2 根据裂开进度选择六个美术帧。 | [RoundDoorScene](../apps/mobile/lib/gameplay/round_door/round_door_scene.dart)、[AlpineScene](../apps/mobile/lib/gameplay/alpine/alpine_scene.dart) | 复用相同破碎进度，换用本关的分帧凝固熔岩资产。 |
-| `causeway` 显式绘制 `gollum-watch`，实际追逐仅在 `pursuit` 区域启用。 | [RoundDoorScene](../apps/mobile/lib/gameplay/round_door/round_door_scene.dart)、[RoundDoorRun](../apps/mobile/lib/gameplay/round_door/round_door_run.dart) | 去掉提前窥视，并重排追逐、救援和演出触发条件。 |
-| 当前追兵速度常量为 148；主角默认移速为 192；追兵还会在活动喷口前等待。 | [GollumPursuit](../apps/mobile/lib/gameplay/round_door/gollum_pursuit.dart)、[GameTuning](../apps/mobile/lib/gameplay/movement/game_tuning.dart) | 在路线、停顿和机关耗时共同约束下调参；不能把一个速度比例当作最终难度验收。 |
-| 页面在 `run.paused` 或 `controller.busy` 时显示菜单；配置切换调用 `pause` 再 `resume`，自动保存则有单独的 `saving` 状态。 | [RoundDoorPage](../apps/mobile/lib/gameplay/round_door/round_door_page.dart)、[RoundDoorController](../apps/mobile/lib/gameplay/round_door/round_door_controller.dart) | 这是弹出菜单的排查入口；不能未复现就断言每次自动保存本身都会调用暂停。需区分内部冻结、持久化和用户暂停。 |
-| 宴会当前先绘制主角及其行走/赠笔姿态，最后统一绘制桌子。 | [RoundDoorScene](../apps/mobile/lib/gameplay/round_door/round_door_scene.dart) | 桌前走动需要不同的前后层次；坐姿还需核对资产、椅子位置和接触锚点。 |
+| Seven regions started at commission/door, without a distinct village challenge | [Stage manifest](../apps/mobile/assets/levels/round-door-journey.stage.json) | Add route, resources/order and resume identity, not just a title. |
+| Four `walk` frames plus separate `front-*` story poses | [RoundDoorScene](../apps/mobile/lib/gameplay/round_door/round_door_scene.dart) | Inspect actual art/mapping before blaming a frame index. |
+| `_reveal` drew an enlarged right-side frontal figure; commission used ordinary framing | [RoundDoorScene](../apps/mobile/lib/gameplay/round_door/round_door_scene.dart) | Replace the separate card with composed performance framing. |
+| Vent fixed at 50 × 23; flame clipped to damage rectangle | [RoundDoorScene](../apps/mobile/lib/gameplay/round_door/round_door_scene.dart) | Audit source dimensions/anchors and align visible/damage extents. |
+| Checkpoints were lamps, some goals vertical lines/arrows | [RoundDoorScene](../apps/mobile/lib/gameplay/round_door/round_door_scene.dart) | Feedback involved both checkpoint and regional-exit art. |
+| Round-door crumble used one slab/fade/drawn cracks; alpine selected six frames | [RoundDoorScene](../apps/mobile/lib/gameplay/round_door/round_door_scene.dart), [AlpineScene](../apps/mobile/lib/gameplay/alpine/alpine_scene.dart) | Share progress with dedicated cooled-lava frames. |
+| `causeway` drew `gollum-watch`; pursuit ran only in `pursuit` | [Scene](../apps/mobile/lib/gameplay/round_door/round_door_scene.dart), [Run](../apps/mobile/lib/gameplay/round_door/round_door_run.dart) | Remove early watcher and reorder chase/rescue/story triggers. |
+| Pursuer speed 148 versus player 192; pursuer waited at active vents | Historical `gollum_pursuit.dart` (since replaced), [GameTuning](../apps/mobile/lib/gameplay/movement/game_tuning.dart) | Tune route/stops/mechanism time together; one speed ratio is not difficulty acceptance. |
+| Menu shown for `run.paused` or `controller.busy`; configuration paused/resumed while saving had separate state | [Page](../apps/mobile/lib/gameplay/round_door/round_door_page.dart), [Controller](../apps/mobile/lib/gameplay/round_door/round_door_controller.dart) | Investigate internal freeze/persistence/user pause separately; do not assume every save pauses before reproducing. |
+| Traveller drawn before table in feast | [Scene](../apps/mobile/lib/gameplay/round_door/round_door_scene.dart) | Foreground walking needs different layering; also audit chair/seat anchors. |
 
-## 7. 与旧指南及复用边界的关系
+## 7. Earlier guides and reuse boundaries
 
-本次反馈和后续选择优先于旧 GUIDE 对以下内容的规定：指定原作/电影角色及地点身份、断裂栈道远处窥视、援助后才开始追逐、右侧完整正面展示，以及只有火焰和追兵作为本关新增机制的原范围。当前 GUIDE 已按实施结果更新，旧指南保留于 Git 历史；自动测试和设备验收仍区分记录。
+This feedback superseded named franchise identities, distant causeway watcher,
+pursuit only after assistance, separate right-side full figures, and the old
+scope limiting new mechanisms to flames/pursuer. The guide was updated; old
+versions remain in Git. Automated and device acceptance remain distinct.
 
-[ADR 0005](adr/0005-round-door-shared-runtime.md) 已更新七分区、原创追兵、显式桥反向操作及已选机制边界；共享确定性运行时、主题只改变外观、稳定恢复和不修改旧关卡的原则继续适用。新增滑翔通过显式玩法区域与状态启用，不由更换主题自动启用。新机制是否进入 Web 编辑器需另定，不能因官方关卡采用就自动扩大公开能力。
+[ADR 0005](adr/0005-round-door-shared-runtime.md) records seven regions, original
+pursuer, explicit bridge reversal and selected mechanisms. Deterministic shared
+runtime, appearance-only themes, stable recovery and preservation of older
+stages remain. Glide needs an explicit gameplay region/state, not a theme
+switch. Web editor availability requires a separate decision.
 
-优先复用：`LevelSimulation`、桥与光桥运行逻辑、碎裂进度、`GouacheAssets`、`GouacheTerrain`、现有传感器采集、输入聚合、纸质菜单和战役存档。5-2 的演出构图与破碎帧是参考实现；不在这轮重构 5-1/5-2。
+Reuse `LevelSimulation`, bridges/light bridges, breakup progress,
+`GouacheAssets`, `GouacheTerrain`, sensor capture, input aggregation, paper menus
+and campaign saves. 5-2 choreography/breakup are references, not permission to
+refactor 5-1/5-2 in this work.
 
-## 8. 实施检查与待验收边界
+## 8. Recorded implementation checks and remaining acceptance
 
-以下勾选表示代码/确定性输入测试/实际画面渲染已检查，不表示用户已接受美术或已完成真机通关。实际命令与结果见 [revision log](SWAYBOUND_CHAPTER_5_LEVEL_3_REVISION_LOG.md)。
+Checked boxes mean code, deterministic-input or actual painter review at the
+recorded revision, not user art acceptance or a complete physical playthrough.
+Exact commands/results are in the [revision log](SWAYBOUND_CHAPTER_5_LEVEL_3_REVISION_LOG.md).
 
-- [x] M01 水闸/浮台和 M02 运货小径：可玩教学、平台承载、旧平台语义、危险接触、暂停及恢复。
-- [x] M03 热流托举、升力上限、离开后的滑降、松开收拢、落地重置及无披风禁用；共享旧运动测试通过。
-- [x] M04 压力转移完整预警；M05 液面伤害与四种到达相位；M06 共享玄武岩坠落预警/碰撞/重试。
-- [x] M07 两位伙伴真实配重；M08 仅声音触发与连续回头路线，移除按钮和快捷键；最终开桥、过桥、反向关桥及道谢可完成。
-- [x] 新增村落在圆门之前，无披风状态与魔法赠披风时机正确。
-- [x] 两套侧面移动、赠披风/赠笔与道谢特写，宴会坐姿、桌前行走、细长画笔通过实际 painter 画面检查。
-- [x] R16 前景房屋、廊架、连接灯笼的吊绳，以及有支撑的检查点灯具已恢复；按真实分区资源集检查。
-- [x] Orren、Brin、Tavi 和洞穴怪物、原创地名及正式文案已同步；历史母版与生成记录明确归档，未伪装来源。
-- [x] 完整火焰、检查点/出口、黑曜石桥/光桥控制点和六帧凝固岩板通过画面与运行时检查。
-- [x] 正常输入完整通关；追逐起步增加 0 / 0.25 / 0.5 / 0.75 / 1 秒延迟仍可通过，长时间停留会被追上。此结果不等于任意操作或任意位置等待都安全。
-- [x] 主动暂停、后台、保存失败、重试、阶段恢复、剧情跳过与旧内容哈希拒绝有回归覆盖；不改写其他关卡完成记录。
-- [x] 自动切换不弹出 Take a breath；主动暂停优先于未完成的异步切换。
-- [x] 全量 Mobile、根目录 Web/API/contracts 检查和静态分析通过；详细结果见 revision log。
-- [x] 新版 Profile 包已签名构建并安装至 iPhone；包内关卡、前景房屋与闸门资源和源码一致。
-- [x] R17–R23、R24–R30 及本次 R31–R36 新版 Profile 包均已安装且自动启动成功；这只确认进程启动，不等同完整真机试玩。
-- [ ] 新版浏览器交互验收：此前访问被拒绝，本轮未重试或绕过；浏览器检查模式不提供本次仅声音回声的真实麦克风输入。
-- [ ] 用户真机确认移动/倾斜手感、追逐难度、场景比例、水粉风格、画笔与前景层次；持续帧率、音量混合及设备中断后的完整试玩。
+- [x] M01/M02 playable teaching, carrying, old platform semantics, hazards, pause/recovery.
+- [x] M03 lift cap, continued glide, release/landing reset, disabled without cloak; old movement checks.
+- [x] M04 full warnings, M05 damage/four arrival phases, M06 warning/collision/retry.
+- [x] M07 real counterweights, M08 sound-only continuous turn, no button/shortcut; final crossing/closure/thanks.
+- [x] Village precedes door; uncloaked state and gift timing correct.
+- [x] Both side-view movement sets, cloak/brush/thanks close-ups, seating/table-front walking/slender brush reviewed through the painter.
+- [x] R16 supported house, shelter, lantern ropes and checkpoint lights restored using actual regional asset sets.
+- [x] Orren, Brin, Tavi, creature, original places and formal text aligned; historical sources truthfully archived.
+- [x] Full flames, checkpoint/exits, obsidian/light-bridge controls and six-frame rocks checked visually/in runtime.
+- [x] Full deterministic traversal passed, including pursuit start delays of 0 / 0.25 / 0.5 / 0.75 / 1 s; long waits lose. This does not make every wait/action safe.
+- [x] Explicit pause, background, save failure, retry, regional recovery, story skip and stale hashes covered; other completion records preserved.
+- [x] Automatic transitions do not open Take a breath; explicit pause outranks pending asynchronous transitions.
+- [x] Full Mobile/root Web/API/contracts checks and analysis passed at the recorded revision; see log.
+- [x] Signed Profile build installed on iPhone, with matching level/foreground-house/sluice resources.
+- [x] R17–R23, R24–R30 and R31–R36 Profile packages installed and automatically launched; this proves process launch only.
+- [ ] New browser interaction acceptance: prior access was denied and not retried/bypassed; inspection mode lacks real microphone input for sound-only echo.
+- [ ] User physical movement/tilt, pursuit difficulty, scale, gouache/brush/foreground review; sustained frames, audio mixing and interruption recovery.
 
-## 9. 参考
+## 9. References
 
-- [5-3 GUIDE](SWAYBOUND_CHAPTER_5_LEVEL_3_GUIDE.md)
-- [5-3 实现与上次检查记录](SWAYBOUND_CHAPTER_5_LEVEL_3_IMPLEMENTATION.md)
-- [5-2 GUIDE：演出、桥与碎裂岩台](SWAYBOUND_CHAPTER_5_LEVEL_2_GUIDE.md)
-- [第五章复用报告](SWAYBOUND_CHAPTER_5_REUSE_REPORT.md)
-- [现有传感器交互约定](SWAYBOUND_SENSOR_INTERACTION.md)
-- [现有滑铲区域与运动调整](../apps/mobile/lib/gameplay/glowworm/cavern_mechanics.dart)
-- [共享运动与竖向外力接口](../apps/mobile/lib/gameplay/movement/player_movement_controller.dart)
+- [Historical 5-3 guide / current 5-4 pointer](SWAYBOUND_CHAPTER_5_LEVEL_3_GUIDE.md)
+- [Implementation and earlier checks](SWAYBOUND_CHAPTER_5_LEVEL_3_IMPLEMENTATION.md)
+- [5-2 performances, bridges and crumbling rocks](SWAYBOUND_CHAPTER_5_LEVEL_2_GUIDE.md)
+- [Chapter 5 reuse report](SWAYBOUND_CHAPTER_5_REUSE_REPORT.md)
+- [Sensor interaction contract](SWAYBOUND_SENSOR_INTERACTION.md)
+- [Slide regions and movement](../apps/mobile/lib/gameplay/glowworm/cavern_mechanics.dart)
+- [Shared movement / vertical force](../apps/mobile/lib/gameplay/movement/player_movement_controller.dart)

@@ -1,98 +1,99 @@
+// English captions accompany the original historical SVG artwork.
 window.SWAYBOUND_ROUND_TWO_SKETCHES = [
   {
     "id": "M01",
-    "title": "摇摆渡船与双柱泊位",
+    "title": "Tilt ferry and twin-post berths",
     "labels": [
-      "左右倾斜手机",
-      "作用区随船同行",
-      "靠岸扣住，放心下船"
+      "Tilt the phone left/right",
+      "The active area travels with the boat",
+      "Latch at shore so the passenger can step off"
     ],
-    "note": "离泊建议：重新登船 → 回到中立 → 明确向另一岸倾斜；两岸各有一对泊位构件。",
-    "alt": "摇摆渡船与双柱泊位。左右倾斜手机 → 作用区随船同行 → 靠岸扣住，放心下船。离泊建议：重新登船 → 回到中立 → 明确向另一岸倾斜；两岸各有一对泊位构件。",
+    "note": "Departure proposal: reboard, return to neutral, then deliberately tilt toward the other shore. Each shore has a pair of berth pieces.",
+    "alt": "Tilt ferry and twin-post berths. Tilt the phone left/right → The active area travels with the boat → Latch at shore so the passenger can step off. Departure proposal: reboard, return to neutral, then deliberately tilt toward the other shore. Each shore has a pair of berth pieces.",
     "file": "round-two/M01.svg"
   },
   {
     "id": "M02",
-    "title": "前后倾斜的纸电梯",
+    "title": "Paper elevator controlled by forward/back tilt",
     "labels": [
-      "抬高 / 压低手机远端",
-      "轿厢随动作上升 / 下降",
-      "中立停稳，到层卡住"
+      "Raise/lower the phone's far edge",
+      "The cabin rises/descends with the action",
+      "Neutral stops; the cabin latches at each floor"
     ],
-    "note": "这是你提出的新方向；动作映射、轿厢触发区与离层方式仍作为设计建议，尚未替换风场。",
-    "alt": "前后倾斜的纸电梯。抬高 / 压低手机远端 → 轿厢随动作上升 / 下降 → 中立停稳，到层卡住。这是你提出的新方向；动作映射、轿厢触发区与离层方式仍作为设计建议，尚未替换风场。",
+    "note": "A new direction suggested by the user. The mapping, cabin trigger area and departure action remain proposals; this sketch has not replaced the wind field.",
+    "alt": "Paper elevator controlled by forward/back tilt. Raise/lower the phone's far edge → The cabin rises/descends with the action → Neutral stops; the cabin latches at each floor. A new direction suggested by the user. The mapping, cabin trigger area and departure action remain proposals; this sketch has not replaced the wind field.",
     "file": "round-two/M02.svg"
   },
   {
     "id": "M04",
-    "title": "带燕尾榫的折桥",
+    "title": "Folding bridge with a dovetail joint",
     "labels": [
-      "向折桥放下的方向倾斜",
-      "铰链带板子倒下",
-      "小金属包角扣入接槽"
+      "Tilt toward the bridge's lowering direction",
+      "The hinge lowers the board",
+      "A small metal corner fits into the slot"
     ],
-    "note": "保留已经接受的放平后锁定规则；压片嵌在桥体上，用小幅回弹和扣合声表达完成。",
-    "alt": "带燕尾榫的折桥。向折桥放下的方向倾斜 → 铰链带板子倒下 → 小金属包角扣入接槽。保留已经接受的放平后锁定规则；压片嵌在桥体上，用小幅回弹和扣合声表达完成。",
+    "note": "Retain the accepted flat-then-lock rule. Embed the clasp in the bridge and show completion through a slight bounce and a latching sound.",
+    "alt": "Folding bridge with a dovetail joint. Tilt toward the bridge's lowering direction → The hinge lowers the board → A small metal corner fits into the slot. Retain the accepted flat-then-lock rule. Embed the clasp in the bridge and show completion through a slight bounce and a latching sound.",
     "file": "round-two/M04.svg"
   },
   {
     "id": "M05",
-    "title": "给指南针字母留出空间",
+    "title": "Leave space for compass letters",
     "labels": [
-      "手机转向圆环上方 N",
-      "指针与桥板保持垂直",
-      "锁扣下移到圆环之外"
+      "Turn the phone toward N above the ring",
+      "Keep the needle perpendicular to the deck",
+      "Move the lock below and outside the ring"
     ],
-    "note": "本轮按 N 在上、W 在左、E 在右理解；多目标方向关卡的圆环规则另议，不能只换顶部字母。",
-    "alt": "给指南针字母留出空间。手机转向圆环上方 N → 指针与桥板保持垂直 → 锁扣下移到圆环之外。本轮按 N 在上、W 在左、E 在右理解；多目标方向关卡的圆环规则另议，不能只换顶部字母。",
+    "note": "This round assumes N above, W left and E right. Rules for multiple target directions remain open; merely changing the top letter is insufficient.",
+    "alt": "Leave space for compass letters. Turn the phone toward N above the ring → Keep the needle perpendicular to the deck → Move the lock below and outside the ring. This round assumes N above, W left and E right. Rules for multiple target directions remain open; merely changing the top letter is insufficient.",
     "file": "round-two/M05.svg"
   },
   {
     "id": "M07",
-    "title": "折纸镜架与受光桥",
+    "title": "Origami mirror and light-receiver bridge",
     "labels": [
-      "小幅相对旋转手机",
-      "镜面与光束立即跟随",
-      "接收器亮起，短桥展开"
+      "Rotate the phone gently relative to its grip",
+      "The mirror and beam respond immediately",
+      "The receiver lights up and a short bridge unfolds"
     ],
-    "note": "使用相对旋转，不查东南西北；半透明纸片、细金边与清晰单束光是美术方向，非最终素材。",
-    "alt": "折纸镜架与受光桥。小幅相对旋转手机 → 镜面与光束立即跟随 → 接收器亮起，短桥展开。使用相对旋转，不查东南西北；半透明纸片、细金边与清晰单束光是美术方向，非最终素材。",
+    "note": "Use relative rotation, not cardinal heading. Translucent paper, fine gold edges and a single clear beam are an art direction, not final assets.",
+    "alt": "Origami mirror and light-receiver bridge. Rotate the phone gently relative to its grip → The mirror and beam respond immediately → The receiver lights up and a short bridge unfolds. Use relative rotation, not cardinal heading. Translucent paper, fine gold edges and a single clear beam are an art direction, not final assets.",
     "file": "round-two/M07.svg"
   },
   {
     "id": "M09-A",
-    "title": "声音候选 A · 唤醒纸鸟",
+    "title": "Sound candidate A · Wake a paper bird",
     "labels": [
-      "发出一声普通音量短音",
-      "纸鸟挡路，大麦克风可见",
-      "鸟醒来飞走，原路露出"
+      "Make one short sound at normal volume",
+      "A bird blocks the route beside a visible large microphone",
+      "The bird wakes and flies away, revealing the path"
     ],
-    "note": "建议优先尝试：声音叫醒动物的因果更直接；噪声阈值与实际舒适度仍需真机验证。",
-    "alt": "声音候选 A · 唤醒纸鸟。发出一声普通音量短音 → 纸鸟挡路，大麦克风可见 → 鸟醒来飞走，原路露出。建议优先尝试：声音叫醒动物的因果更直接；噪声阈值与实际舒适度仍需真机验证。",
+    "note": "Recommended first experiment: sound waking an animal has a direct cause and effect. Noise thresholds and comfort still require physical-device testing.",
+    "alt": "Sound candidate A · Wake a paper bird. Make one short sound at normal volume → A bird blocks the route beside a visible large microphone → The bird wakes and flies away, revealing the path. Recommended first experiment: sound waking an animal has a direct cause and effect. Noise thresholds and comfort still require physical-device testing.",
     "file": "round-two/M09-A.svg"
   },
   {
     "id": "M09-B",
-    "title": "声音候选 B · 吹转纸风车",
+    "title": "Sound candidate B · Blow a paper windmill",
     "labels": [
-      "朝手机麦克风轻吹",
-      "纸风车连着桥的卷轴",
-      "风车转动，把短桥送出"
+      "Blow gently toward the phone microphone",
+      "The windmill connects to the bridge spool",
+      "Rotation rolls out the short bridge"
     ],
-    "note": "麦克风测的是声音，并不测风；不能承诺只识别吹气。此候选的输入可靠性要先验证。",
-    "alt": "声音候选 B · 吹转纸风车。朝手机麦克风轻吹 → 纸风车连着桥的卷轴 → 风车转动，把短桥送出。麦克风测的是声音，并不测风；不能承诺只识别吹气。此候选的输入可靠性要先验证。",
+    "note": "A microphone measures sound, not wind; it cannot promise to recognise only blowing. Validate this candidate's input reliability first.",
+    "alt": "Sound candidate B · Blow a paper windmill. Blow gently toward the phone microphone → The windmill connects to the bridge spool → Rotation rolls out the short bridge. A microphone measures sound, not wind; it cannot promise to recognise only blowing. Validate this candidate's input reliability first.",
     "file": "round-two/M09-B.svg"
   },
   {
     "id": "M12",
-    "title": "相机候选 · 拍立得纸桥",
+    "title": "Camera candidate · Polaroid paper bridge",
     "labels": [
-      "取景框对准现实颜色",
-      "镜头采色，纸相机开始印",
-      "纸带展开成同色通路"
+      "Aim the viewfinder at a real-world colour",
+      "The lens samples colour and the paper camera prints",
+      "A paper strip unfolds into a path of that colour"
     ],
-    "note": "初次任意颜色都能过；后续是否保留配色谜题待讨论，不以找特定现实物品作为主线条件。",
-    "alt": "相机候选 · 拍立得纸桥。取景框对准现实颜色 → 镜头采色，纸相机开始印 → 纸带展开成同色通路。初次任意颜色都能过；后续是否保留配色谜题待讨论，不以找特定现实物品作为主线条件。",
+    "note": "Any colour works on the first encounter. Later colour-matching puzzles remain open; finding a specific physical object is not a campaign requirement.",
+    "alt": "Camera candidate · Polaroid paper bridge. Aim the viewfinder at a real-world colour → The lens samples colour and the paper camera prints → A paper strip unfolds into a path of that colour. Any colour works on the first encounter. Later colour-matching puzzles remain open; finding a specific physical object is not a campaign requirement.",
     "file": "round-two/M12.svg"
   }
 ];

@@ -1,161 +1,269 @@
-# Swaybound 新 5-3 新西兰风景旅程制作指南 / The Colours Along the Way
+# Swaybound scenic 5-3 production guide: The Colours Along the Way
 
-编写日期：2026-10-01。Implementation update: **2026-10-02 — approved concepts are in production; new 5-3 and the 5-4 migration are implemented locally, pending the user's complete device playtest.**
+Written: 2026-10-01. Implementation update: **2026-10-02 — approved concepts in
+production; new 5-3 and the 5-4 migration implemented locally, pending the user's
+complete device playtest.** This is a historical production/design record.
+Current player instructions are in the [walkthrough](MOBILE_WALKTHROUGH.md).
 
-**Latest playtest design — 2026-10-02:** The [English scenic refinement specification](SWAYBOUND_CHAPTER_5_LEVEL_3_SCENIC_REFINEMENT_SPEC.md) supersedes this guide where it changes pacing, jumping, interaction controls, skipping/repetition, scene choreography, framing, and production requirements. It records requested work, not completed implementation. The Sky Tower progression repair and user retest are the first implementation gate.
+**Latest playtest design, 2026-10-02:** the
+[scenic refinement specification](SWAYBOUND_CHAPTER_5_LEVEL_3_SCENIC_REFINEMENT_SPEC.md)
+supersedes this guide where it changes pacing, jumping, interaction controls,
+skipping/repetition, choreography, framing and production requirements. It
+records requested work, not automatic implementation. Sky Tower progression
+repair and user retest were the first implementation gate.
 
-The current implementation, exact validation commands, local commit checkpoints and remaining device acceptance are recorded in [the implementation handoff](SWAYBOUND_SCENIC_IMPLEMENTATION.md). Production assets use the accepted wardrobe concepts and the original 5-2 `traveller-alpine-v1.png` side-profile hood. Frames 1–7 face right; only the eighth may turn toward the viewer. Rowing, surfing and sandboarding follow the same head-direction rule. The Auckland street master preserves the approved terrace, people and skyline. Rejected production images/prompts were removed; the entire concept collection is retained.
+Implementation, exact commands, local commits and remaining device acceptance
+are recorded in the [handoff](SWAYBOUND_SCENIC_IMPLEMENTATION.md). Production uses
+accepted wardrobe concepts and the original 5-2 `traveller-alpine-v1.png`
+side-profile hood. Frames 1–7 face right; only the eighth may face the viewer.
+Rowing, surfing and sandboarding share this rule. The Auckland street master
+preserves the approved terrace, people and skyline. Rejected production images/
+prompts were removed; the complete concept collection remains.
 
-暂定英文名 **The Colours Along the Way**，中文工作名 **一路的色彩**。它接在 5-1 Glowworm Cavern、5-2 Alpine Ascent 之后，以向右展开的水粉旅行为主，让玩家滑沙、冲浪、划船、走过森林与城市，停下来感受新西兰景色。现有 **Beyond the Round Door** 后移为 5-4，保留已完成内容。
+Working title: **The Colours Along the Way**. After Glowworm Cavern and Alpine
+Ascent, the traveller moves right through a gouache New Zealand journey:
+sandboarding, surfing, rowing, forests and cities, with time to observe scenery.
+Existing **Beyond the Round Door** moves to 5-4 without losing completed content.
+The [campus comic guide](SWAYBOUND_CHAPTERS_1_TO_4_COMIC_ART_REMAKE_GUIDE.md) covers
+a different visual world; this stage stays within Chapter 5 gouache.
 
-配套的[前四章校园漫画重制指南](SWAYBOUND_CHAPTERS_1_TO_4_COMIC_ART_REMAKE_GUIDE.md)负责另一种视觉世界；本关始终属于第五章水粉体系。
+## 1. Confirmed requirements and proposal boundaries
 
-## 1. 已确认要求与提案边界
-
-| 状态 | 内容 |
+| Status | Content |
 | --- | --- |
-| 用户已确认 | 新增 5-3；纯风景、无陷阱；滑沙/冲浪/划船等代替部分步行；不同景区适配主角装束；前后景自由制作；不考虑 Web 关卡编辑器。 |
-| 用户指定灵感 | Rotorua / Wai-O-Tapu、Abel Tasman、Waipoua Forest、Te Paki、Napier、Queenstown、Milford Sound、Lake Tekapo、好牧羊人教堂星空。 |
-| 后续已补充 | Auckland Sky Tower 新年烟火，采用用户实拍街面仰视角度，并加入塔内观景台观景。两个角度都要有。 |
-| 用户已确认转场方向 | 海浪从左向右铺满屏幕、沙尘转场、Kiwi 鸟群走过等与景区匹配的动画，替代黑屏加载。 |
-| 2026-10-02 服装反馈 | 用户确认按场景独立换装：森林探险装、适合沙地的装束、海滩短袖衬衫＋沙滩裤、Sky Tower 塔内略正式礼服；其他景区同样适配环境。首批五张场景概念的环境方向已认可。 |
-| 本指南提案 | 工作标题、九景区顺序、子段落、时长范围、互动细节、技术结构与编号迁移方案。十套服装、肤色修订和转场概念均已确认，用户已授权完整制作；具体手感与演出节奏待实玩调整。 |
-| 当前代码事实 | 旧 5-3 stable ID 为 `round-door-journey`；当前 campaign 有四个可玩第五章关卡，显示为 5-1、5-2、5-3、5-4；新 5-3 使用 `nz-scenic-journey`。圆门 current guide 已移至 5-4，历史路径保留指向，资产与历史记录保留。 |
+| User confirmed | Add scenic 5-3 without traps; replace some walking with sandboarding/surfing/rowing; region-specific clothing; freely create foreground/background; no Web editor requirement. |
+| Named inspirations | Rotorua/Wai-O-Tapu, Abel Tasman, Waipoua Forest, Te Paki, Napier, Queenstown, Milford Sound, Lake Tekapo and Church of the Good Shepherd night sky. |
+| Later addition | Auckland Sky Tower New Year fireworks from the user's street-level photograph, plus an interior observation-deck view. Both required. |
+| Transition direction | Region-appropriate animation such as a left-to-right full-screen wave, sand and walking kiwi, replacing black loading screens. |
+| Clothing feedback, 2026-10-02 | Separate forest exploration, sand-appropriate, short-sleeve beach shirt/shorts and slightly formal tower-interior outfits; other places likewise adapt. First five scene environments approved. |
+| Proposals in this guide | Working title, nine-area order, sub-scenes, duration budget, interactions, structure and numbering migration. Ten outfits, skin-tone revisions and transition concept were accepted and full production authorised; feel/pacing still require play. |
+| Source facts at integration | Old 5-3 stable ID `round-door-journey`; four playable Chapter 5 entries display 5-1–5-4; new 5-3 uses `nz-scenic-journey`. Current round-door guide moved to 5-4 with legacy pointer and historical assets/records retained. |
 
-**“无陷阱”覆盖所引用灵感里原本提到的危险蒸汽、喷发时机、潮位困人、沙丘沟壑与起跳挑战。** 这些元素只能转化为安全的景观变化、可选表演和顺路互动。不能一边宣称风景关，一边保留落水、坠落、烫伤、追赶、倒计时或必过的传感器考验。
+**No traps** includes hazards suggested by references: dangerous steam,
+eruption timing, tide stranding, dune pits and precise take-off challenges.
+Convert these to safe landscape changes, optional performances and natural
+interactions. No drowning, falling damage, burns, chase, countdown pressure or
+mandatory sensor test hidden in a “scenic” stage.
 
-这是用户批准的后续官方内容范围；不是对历史 [MVP](FIRST_RELEASE_MVP.md) 的追溯性改写。离线运行、共享模拟和存档身份等基础约束继续适用。
+This was an authorised later content expansion, not a retrospective change to
+the [MVP](FIRST_RELEASE_MVP.md). Offline operation, shared simulation and stable
+save identity still apply.
 
-## 2. 体验合同：人在旅行，景色在回应
+## 2. Experience contract: a traveller and a responsive landscape
 
-主角是一位 UoA 学生，也是已在第五章中冒险的同一位旅者。用动作由拘谨到舒展、停留与回望逐渐增多来表现变化，不靠频繁文字解释其心境。
+The traveller is the same UoA student already adventuring through Chapter 5.
+Show increasing ease through posture, pauses and looking back, not repeated
+explanatory text.
 
-1. **大方向向右。** 地形可起伏、镜头可拉远和抬头，但不做迷宫。步行景区允许短程回走；跨景区无需倒着穿越整段加载边界。
-2. **控制始终宽容。** 松手可安全停留；无操作不会受伤。滑行和水上段可自然缓停，短演出中的自动运动必须明确、可跳过且落在安全终态。
-3. **没有失败状态。** 不创建危险实体、跌落死亡区、氧气/耐力耗尽或时间压力。运动不足由路径/浮力/限速等平滑支持，不通过死亡后传回岸边伪装安全。
-4. **互动改变风景，不考核玩家。** 一次触碰可以让灯亮、叶片展开、船离岸或蒸汽散开；不做精确配色、拍子、音量、罗盘朝向的硬门槛。
-5. **连续可玩，不是长视频。** 走路、沙板、冲浪板、船都有实际的控制响应；里程中穿插短观景动作，不能全程锁输入并平移一张人物图。
-6. **不靠空路拉长。** 每段都有“进入—体验—景观回报—离开”；长景通过前中远层变化、运动方式或声景变化支撑，不重复同一张背景。
+1. **Travel generally right.** Terrain/camera may rise or widen, but no maze.
+   Allow short backtracking within walking areas without reversing whole loaded
+   boundaries.
+2. **Forgiving control.** Releasing input is safe. Boards/boats slow gently.
+   Short automatic sequences have clear ownership, safe final states and the
+   skip policy specified by the later refinement document.
+3. **No failure state.** No hazard entities, death pits, oxygen/stamina depletion
+   or time pressure. Support/float/speed limits keep motion safe; do not disguise
+   death-and-teleport recovery as a safe route.
+4. **Interaction changes scenery rather than grading players.** A touch may
+   light a lamp, open leaves, launch a boat or clear steam, without exact colour,
+   rhythm, volume or compass gates.
+5. **Playable continuity.** Walking/boards/boat respond to controls, interspersed
+   with brief views, instead of a long input-locked moving portrait.
+6. **No empty padding.** Each section has arrival, experience, scenic reward and
+   departure. Depth, locomotion and sound changes sustain longer views, not a
+   repeated background image.
 
-首次完整体验的制作目标暂定 **约 12–16 分钟**，自愿停留不设上限；熟悉后可更快走完。此数值是节奏预算，不是等待计时器。以灰盒实玩后调整长度，不能将数分钟路程压成密集的每十秒换景。
+Initial first-play pacing target: **about 12–16 minutes**, unlimited voluntary
+stops and quicker familiar traversal. This is a budget, not a wait timer.
+Adjust after greybox play rather than compressing everything into ten-second
+scene changes.
 
-## 3. 九景区与情绪路线
+## 3. Nine areas and emotional route
 
-以下是按画面、动作与情绪组织的**绘本旅行蒙太奇**，不是新西兰地理路线或同一天的现实行程。每个地方有自己的天气与时间；利用转场明确换景，不暗示滑过一座沙丘就实际到了南岛。
+This is a **picture-book travel montage**, not a real itinerary or one-day route.
+Each place has its own weather/time; transitions must not imply that sliding
+one dune physically reaches the South Island.
 
-| 区域 / 工作英文名 | 路线与主要运动 | 颜色/尺度 | 本段记忆画面 |
+| Area / working title | Route and motion | Palette / scale | Memorable view |
 | --- | --- | --- | --- |
-| R01 Waipoua — Between the Giants | 林地步道→盘绕树根旁→幻想树冠花园→巨树空地；步行 | 深绿、苔绿、琥珀、叶间金光；大树与小主角 | 停下抬头，光线穿过树冠；小植物展开，鸟影升起。 |
-| R02 Te Paki — The Sea Beyond the Dunes | 徒步上沙脊→拿沙板→长下坡→起伏沙脊→海滩；滑沙 | 金色大曲线、深蓝天、稀疏沙草 | 越过最后一条沙脊，整片海突然出现。 |
-| R03 Abel Tasman — Carried by the Tide | 林间下坡→金色沙滩→浅潮间带→海湾/浮码头→灯塔海角；步行＋冲浪 | 蜂蜜沙、蓝绿海、奶白浪、橙红点色 | 侧视浪面托着主角滑过开阔海湾，傍晚岸灯逐个亮起。 |
-| R04 Rotorua / Wai-O-Tapu — The Earth Breathes | 蒸汽湿地→彩色热泉台地→喷泉峡谷→温泉庭院；栈道步行 | 硫黄、橘红、乳白、青绿；缓慢呼吸般的运动 | 蒸汽散开，完整彩色湖面显露并映出天空。 |
-| R05 Napier — A City Unfolding | 海滨街道→遮阳篷旁连廊→屋顶/钟楼视野→剧院布景→夜间庆典；步行 | 薄荷绿、奶油黄、珊瑚粉、暖灯 | 建筑细节和舞台层层展开，街道由安静变热闹。 |
-| R06 Queenstown — An Open Horizon | 湖畔步道→码头→安全观景露台→湖山长景；步行 | 深蓝湖、冷紫山、暖金斜光；极宽水平面 | 主角在低处停留，镜头打开，湖与山脉占满视野。 |
-| R07 Milford Sound / Piopiotahi — Beneath the Falls | 木码头→入艇→峡湾→瀑布远观→静水出口；划船 | 墨绿峭壁、蓝灰水、银白瀑布和薄雾 | 桨入水、涟漪展开；巨大山壁和细瀑布从两侧打开。 |
-| R08 Lake Tekapo / Takapō — A Lake of Stars | 湖岸→石滩→好牧羊人教堂外观→湖畔星空；步行 | 奶蓝湖、赭灰石、紫暮、深蓝星空 | 湖色渐暗，教堂与山保持剪影，星河慢慢显现。 |
-| R09 Auckland — A Sky Full of Colour | 照片角度的街边观景点→新年烟火→塔内观景台→离场路径；步行＋观景 | 深紫夜、粉金烟火、彩色塔身、城市灯海 | 街面仰视烟火后，从窗边俯看城市，熟悉的奥克兰被重新看见。 |
+| R01 Waipoua — Between the Giants | Forest path, roots, fantasy canopy garden, clearing; walk | Deep/moss green, amber, golden canopy light; huge trees/tiny traveller | Look up; light passes through canopy, a plant unfolds and birds cross. |
+| R02 Te Paki — The Sea Beyond the Dunes | Climb ridge, collect board, long descent, rolling dunes, beach; sandboard | Broad gold curves, blue sky, sparse grasses | The sea opens beyond the final ridge. |
+| R03 Abel Tasman — Carried by the Tide | Forest descent, golden beach, shallows, bay/floating dock, lighthouse headland; walk/surf | Honey sand, turquoise sea, cream foam, orange-red accents | Side-view wave carries traveller across bay; evening lamps light. |
+| R04 Rotorua/Wai-O-Tapu — The Earth Breathes | Wetland, coloured terraces, geyser gorge, thermal garden; boardwalk | Sulphur yellow, orange-red, milk-white, teal; breathing motion | Steam parts to reveal the coloured lake and reflected sky. |
+| R05 Napier — A City Unfolding | Seafront, awning walkway, roof/clock view, theatre, evening celebration; walk | Mint, cream, coral, warm lamps | Architecture/stage layers unfold as quiet streets fill with life. |
+| R06 Queenstown — An Open Horizon | Lakeside path, dock, safe terrace, mountain panorama; walk | Deep-blue lake, cool-purple mountains, warm slant light; wide horizon | Small traveller low in frame while lake/mountains fill the view. |
+| R07 Milford Sound/Piopiotahi — Beneath the Falls | Dock, boat, fiord, distant falls, calm exit; row | Dark-green cliffs, blue-grey water, silver falls/mist | Paddle ripples; immense cliffs and thin falls open around the boat. |
+| R08 Lake Tekapo/Takapō — A Lake of Stars | Shore, stones, church exterior, lakeside stars; walk | Milky-blue lake, ochre-grey stone, violet dusk, deep-blue sky | Lake darkens, church/mountains silhouette and Milky Way emerges. |
+| R09 Auckland — A Sky Full of Colour | Photographed street viewpoint, fireworks, interior deck, departure; walk/view | Purple night, pink/gold sparks, coloured tower, city lights | Look up at fireworks, then down at a newly noticed familiar city. |
 
-九个景区都属于本关计划；Tekapo 湖与好牧羊人教堂是一个区域中的两个明确画面，Sky Tower 的街景与观景台也是两个明确画面，不以一个模糊“城市远景”替代。实现可按批次推进，但删减景区应另作决定。
+All nine areas belong to the plan. Tekapo lake/church and Auckland street/deck
+need distinct views, not a generic distant city. Production may be batched;
+removing a region is a separate decision. The current runtime splits Auckland
+and adds the orchard closing, producing eleven runtime regions.
 
-## 4. 各景区的安全互动与表演
+## 4. Safe interactions and performances
 
-### R01 · Waipoua：巨树之间
+### R01 · Waipoua: between the giants
 
-真实灵感是贝壳杉森林的巨大尺度与层叠绿意；树根、树皮和叶片形态参考 [DOC Kauri](https://www.doc.govt.nz/nature/native-plants/kauri/)。
+Kauri scale, bark, roots and foliage draw on
+[DOC Kauri](https://www.doc.govt.nz/nature/native-plants/kauri/).
 
-- 主路径从地表延伸到幻想树冠花园，但始终连续、有支撑。抬升由叶片/枝干托台缓慢完成，不要求弹跳命中窄树枝。
-- 藤蔓自然摆动，叶片在靠近时展开；即使没停留观察，也有同等安全的右行路径。
-- 巨树空地可安排主角放下一粒种子，植物舒展后鸟影穿过树冠。使用虚构植物与空地，不把真实 Tāne Mahuta 的树根当成攀爬装置或种植穴。
-- Kiwi 转场是**绘本式夸张**：鸟从近处走过，不飞行；真实森林观察与幻想鸟群表演不混为自然史说明。
+- Keep a continuously supported path into a fantasy canopy garden; broad leaf/
+  branch lifts rise gently without precise jumps to narrow branches.
+- Vines sway and leaves open nearby, with equally safe onward movement if the
+  player does not stop.
+- A clearing may show planting a seed and birds passing as it grows. Use a
+  fictional plant/clearing, not real Tāne Mahuta roots as climbing/planting sites.
+- Walking kiwi transitions are picture-book exaggeration, not flying birds or
+  a claim about real forest behaviour.
 
-### R02 · Te Paki：向海滑行
+### R02 · Te Paki: toward the sea
 
-[DOC Te Paki](https://www.doc.govt.nz/parks-and-recreation/places-to-go/northland/places/te-paki-recreation-reserve/te-paki-sand-dunes/)提供巨大沙丘与滑沙的地景依据。本关用安全化的幻想坡形，不复刻现实活动风险。
+[DOC Te Paki](https://www.doc.govt.nz/parks-and-recreation/places-to-go/northland/places/te-paki-recreation-reserve/te-paki-sand-dunes/)
+supports dune/sandboarding inspiration; slopes are safe fictional compositions.
 
-- 第一次走到板旁有“拾起—放板—上板”的短动作，拿板和丢板不能靠道具突然出现/消失。
-- 滑沙采用适合该活动的俯卧/低重心姿态，先在概念板选择；不可照搬冲浪站姿或旧滑铲的低碰撞框。
-- 右行加速、松手缓停，左向输入柔和制动；地形提供基础动量，上坡不陷入无法爬出的低谷。允许 optional tilt 调整重心，但不开启也可完整通过。
-- 沙脊之间用连续坡面和宽缓起伏；可有小腾空表演，自动落回宽滑道，不设深沟、撞石、速度门或计分。
-- 最终海景必须在越脊之后展开；通过地形遮挡与镜头开阔制造惊喜，不提前把整片海画满背景。
+- Show pick-up, put-down and mounting instead of a prop appearing/disappearing.
+- Select a prone/low-centre-of-gravity posture, not a surfing stance or copied
+  slide collider.
+- Right accelerates, release slows, left gently brakes; terrain supports
+  momentum and escape from dips. Optional tilt must never gate completion.
+- Continuous slopes, broad undulations and safe automatic landing for any small
+  airborne performance; no deep trenches, rock crashes, speed gates or score.
+- Hide the complete sea until the final ridge, then reveal it through terrain
+  occlusion and camera opening rather than showing it from the start.
 
-### R03 · Abel Tasman：潮汐与冲浪
+### R03 · Abel Tasman: tide and surf
 
-金色沙滩、沿海森林和潮汐通行来自 [DOC Abel Tasman Coast Track](https://www.doc.govt.nz/abeltasmantrack)。**冲浪线路、浮码头组合与灯塔海角是本关的艺术合成**，不是声称复刻步道上的真实设施或冲浪路线。
+Coast/forest/tides draw on [DOC Abel Tasman](https://www.doc.govt.nz/abeltasmantrack).
+The surfing route, floating docks and lighthouse headland are an **artistic
+composite**, not a claimed recreation of actual facilities.
 
-- 退潮露出沙洲，涨潮托起浮台；底层保证所有潮位下都有连续可走/可乘路径。不能让玩家困在小岛上等潮。
-- 冲浪替代海湾段的步行。主角上板、屈膝、平衡、转向看海和下板均有独立姿态；板沿可控的宽浪面前进。
-- 浪改变身体高度、板角度和水花，不翻板、不溺水、不要求按节拍起跳。运动边缘有平滑约束，不画“普通深水＋隐形地板”。
-- 镜头打开，让天空、海面留足面积。水面用缓慢波形、局部流动和柔和反射；泡沫不是发光危险边界。
-- 傍晚到灯塔旁时灯光沿湾点亮；出口路始终可见，可直接继续或停下看完整表演。
+- Low tide exposes sand and high tide supports floats; every phase has a safe
+  route. Never strand the player waiting for a tide.
+- Surf replaces walking across the bay, with separate mount, crouch, balance,
+  look and dismount poses on a broad controlled wave.
+- Waves affect height, board angle and splash without overturning/drowning or
+  beat-timed jumping. Use smooth bounds, not ordinary deep water over an
+  invisible floor.
+- Give sea/sky room; use slow waves, local flow and reflection. Foam is not a
+  glowing hazard edge.
+- At evening, lamps light around the bay; keep departure visible and allow a
+  stop or onward movement according to the current refinement contract.
 
-### R04 · Rotorua / Wai-O-Tapu：大地呼吸
+### R04 · Rotorua / Wai-O-Tapu: the earth breathes
 
-多彩地热来自 [Wai-O-Tapu 官方介绍](https://www.waiotapu.co.nz/)；Rotorua 的间歇泉与泥池参考 [Tourism New Zealand](https://www.newzealand.com/uk/rotorua-central/)。多个景观汇成虚构线路，不把一处景点的设施写成另一处。
+References: [Wai-O-Tapu](https://www.waiotapu.co.nz/) and
+[Tourism New Zealand Rotorua](https://www.newzealand.com/uk/rotorua-central/).
+Combine them fictionally without attributing one location's facilities to another.
 
-- 主角沿安全栈道走过湿地和热泉，泥泡和水面鼓起都在栈道外。喷发是中远景节奏，不生成热伤害。
-- “读懂喷发节奏”变成观赏：低鸣、涟漪、抬升、喷发、散雾顺序清楚，但走错时机没有惩罚。
-- 可选展示装置切换三个蒸汽出口的表演顺序；一次轻触即可触发，无音量/倾斜保持校准。装置位于虚构庭院，不表现为随意改动真实地热设施。
-- 若保留蒸汽托台，必须有稳固侧导轨、完整平台边缘和等效普通路径；平台总会安全停靠，无需玩家猜哪一柱蒸汽“可以碰”。
-- 庭院终段薄雾向两侧散开，湖岸色带完整露出；不以满屏厚灰烟遮住主角，避免复现现 5-3 暖流像危险烟柱的问题。
+- Safe boardwalks separate the traveller from mud bubbles/water; eruptions
+  provide background rhythm, never heat damage.
+- Make rumble → ripple → rise → eruption → clearing readable without punishing
+  wrong timing.
+- An optional fictional garden display can reorder three steam performances
+  with one touch, no voice/tilt hold. Do not depict casual modification of real
+  geothermal infrastructure.
+- If a steam lift remains, give it guides, complete edges, safe docks and an
+  ordinary equivalent path so the player need not guess which steam is safe.
+- Part final mist to reveal the coloured lake; avoid thick grey smoke covering
+  the traveller or resembling the previously rejected dangerous thermal smoke.
 
-### R05 · Napier：黄昏纸城
+### R05 · Napier: a city unfolding
 
-立面与装饰几何参考 [Napier City Council — Art Deco](https://www.napier.govt.nz/napier/about/art-deco)。画面依然是水粉材质，不因建筑主题而变成前四章的粗墨线漫画。
+Facade geometry draws on [Napier City Council Art Deco](https://www.napier.govt.nz/napier/about/art-deco).
+Keep gouache material rather than campus comic outlines.
 
-- 街灯、窗光与音乐随玩家经过逐层加入，松手停留时仍能欣赏。
-- 遮阳篷展开、招牌转向、舞台布景移动是友好的环境表演；不夹人、不掉落、不让玩家跳精确窗口。高处段使用宽连廊和确定支持面。
-- 剧院后台布景轻轻让出道路，主角可招手致意或踩一次舞台灯，街上人影开始缓慢舞动。人群只提供气氛。
-- 结尾沿热闹街道继续走，避免一连串需点击关闭的对话窗。
+- Add lamps, window light and music in layers, still enjoyable when stopped.
+- Awnings, signs and stage pieces perform harmlessly, without crushing/falling
+  hazards or precise jump windows. Elevated paths have broad support.
+- Scenery yields the path; a wave or one stage-light interaction can start slow
+  dancing silhouettes. Crowds provide atmosphere only.
+- Continue through the lively street without repeated dismissible dialogue boxes.
 
-### R06 · Queenstown：湖山长景
+### R06 · Queenstown: an open horizon
 
-Queenstown 与湖山构图可参考 [Tourism New Zealand — Lake Wakatipu](https://www.newzealand.com/nz/feature/lake-wakatipu/) 和 [Destination Queenstown 景观介绍](https://www.queenstownnz.co.nz/things-to-do/sightseeing/scenic-attractions/)。
+References: [Lake Wakatipu](https://www.newzealand.com/nz/feature/lake-wakatipu/)
+and [Destination Queenstown](https://www.queenstownnz.co.nz/things-to-do/sightseeing/scenic-attractions/).
 
-- 不再重复 5-2 的爬山难度；主角沿湖行走，让湖面和山脉成为主角。
-- 可坐在有明确座面的长椅上看风吹湖水，或到观景栏杆旁举手遮光；玩家继续输入即可结束停留。
-- 远处小船与山间云影形成慢运动，中景芦苇/树叶有较快但轻的风动；不能所有层以同速平移。
-- 码头靠岸、长椅脚落地、栏杆不挡住人物上半身。此段以安静开阔调节前段城市密度。
+- Do not repeat 5-2 climbing difficulty; foreground walking gives lake/mountains
+  the emphasis.
+- A grounded bench or railing supports a seated/viewing pose, with the relevant
+  continuation policy from the refinement specification.
+- Distant boats/cloud shadows move slowly; reeds/leaves move a little faster,
+  without every layer translating at the same speed.
+- Ground docks/bench feet and avoid rails hiding the upper body. This open quiet
+  passage balances the preceding city.
 
-### R07 · Milford Sound / Piopiotahi：划入峡湾
+### R07 · Milford Sound / Piopiotahi: beneath the falls
 
-山壁、雾与瀑布参考 [Tourism New Zealand — Milford Sound](https://www.newzealand.com/nz/milford-sound/)。具体划船路线和小艇为安全化的绘本设计。
+Cliffs/mist/falls draw on [Tourism New Zealand](https://www.newzealand.com/nz/milford-sound/).
+The small-boat route is a safe picture-book design.
 
-- 优先复用 5-1 的入船、系泊、桨、水面接触及观景经验。设计一条适合单人实际划动的小艇，配救生衣；不把原双人摆渡人和洞穴灯光原样搬来。
-- 右行输入变为规律划桨推进，松手时船缓慢减速，左向输入可制动或短距回划；不要求交替拍打或发声。桨叶入水与推进时机一致。
-- 划船是单一运输状态：人物坐在船内，船运动承载角色，不同时叠加普通走路速度。
-- 瀑布位于背景/安全侧方，水雾掠过画框但不冲走人物。高山比例通过小船和低机位建立。
-- 到出口有靠岸、起身、跨出动作；船沿水面自然缓停，不在载人时瞬间锁死或换图。
+- Reuse 5-1 lessons about boarding, mooring, paddles, water contact and viewing,
+  but create a single-person rowboat/life jacket instead of copying the ferryman
+  and cave lighting.
+- The original proposal mapped right to rowing, release to slowing and left to
+  braking/short reverse, without repeated taps or voice. Current controls are
+  specified in the refinement guide and walkthrough. Paddle entry and propulsion
+  must coincide.
+- A boat is one transport state: seated player carried by the boat, without
+  ordinary walking speed added.
+- Falls remain behind/safely beside the player; mist may cross the frame without
+  sweeping anyone away. Small boat/low framing establish cliff scale.
+- Show moor, stand and disembark, with natural deceleration rather than an
+  instant occupied-boat lock or image swap.
 
-### R08 · Lake Tekapo 与好牧羊人教堂：湖上的星空
+### R08 · Lake Tekapo and the Church: a lake of stars
 
-湖色与暗夜灵感参考 [Tourism New Zealand — Lake Tekapo](https://www.newzealand.com/uk/lake-tekapo/)；教堂外观位置参考[好牧羊人教堂官方网站](https://www.churchofthegoodshepherd.org.nz/)。
+References: [Lake Tekapo](https://www.newzealand.com/uk/lake-tekapo/),
+[Church of the Good Shepherd](https://www.churchofthegoodshepherd.org.nz/).
 
-- 先给白天/暮色中的湖水、石岸和山，再到教堂外侧，最后形成夜空画面；不要只有一张黑底星空而遗漏湖本身。
-- 教堂是可辨识的石质小建筑与观景锚点，不变成魔法机关、必须进入的室内场景或登顶平台。
-- 主角站立抬头或在长椅上坐下。星空以稀疏亮点、宽淡星河和低速显现表现；不使用高频闪烁。
-- 允许停留，但没有“必须看满一分钟”的完成要求；继续向右可结束观景。若提前离开，星空最终状态仍可见，不让玩家错过整个景观回报。
+- Establish daylight/dusk lake, stone shore and mountains, then church exterior
+  and night sky; not just stars over black with the lake omitted.
+- The recognisable small stone church is a viewing anchor, not a magical
+  mechanism, required interior or climbable tower.
+- Use real looking-up/seated poses, sparse points, broad faint Milky Way and
+  slow reveal, without high-frequency flashing.
+- The initial proposal allowed leaving without a forced one-minute watch, with
+  the reward still visible. The later refinement governs actual performance
+  completion/skip behaviour.
 
-### R09 · Sky Tower：街面烟火与塔内观景台
+### R09 · Sky Tower: street fireworks and interior deck
 
-**街面构图必须使用用户提供的视角。** 左下是暖光浅色建筑，Sky Tower 在右侧偏中位置向上伸出，底部城市与人群为低层剪影，深紫天空占大部分画面；粉白/金色烟火在塔冠附近向外散开。照片为竖幅，正式横屏画面需要扩展两侧，保留塔的纵向比例，不能把照片横向拉长。
+**Use the user's street composition:** warm pale building lower-left, tower
+rising right-of-centre, low city/crowd silhouettes, mostly purple sky and
+pink-white/gold bursts near the crown. Extend the portrait reference sideways
+for landscape without stretching the tower.
 
-| 参考 | 用途 |
+| Reference | Use |
 | --- | --- |
-| [街面烟火全景](assets/future-chapters-references/sky-tower-fireworks-street.jpeg) | 主构图：左侧建筑与右侧塔的位置、城市低层轮廓、观众视线和天空留白。 |
-| [塔冠烟火近景](assets/future-chapters-references/sky-tower-fireworks-close.jpeg) | 彩色塔身、环形观景结构、发射方向、烟火扩散与柔软烟雾；不是角色站立平台。 |
+| [Street fireworks](assets/future-chapters-references/sky-tower-fireworks-street.jpeg) | Building/tower placement, low skyline, sightlines and open sky |
+| [Crown close-up](assets/future-chapters-references/sky-tower-fireworks-close.jpeg) | Coloured tower, ring structure, launch direction, sparks and soft smoke; not a standing platform |
 
-两张都是外部仰视照片，**并未提供塔内观景台照片**。观景台另依据 [SkyCity 官方观景层说明](https://skycityauckland.co.nz/sky-tower/admissions/)制作概念，窗框/栏杆布局待内景参考验证；不把地面角度冒充塔上视野。此处取空间特征，不预测任何未来新年活动时间或节目。
+Both photographs look up from outside; **neither documents the interior deck**.
+Use [SkyCity's observation-level description](https://skycityauckland.co.nz/sky-tower/admissions/)
+and separately validate windows/railings. Do not call a ground view a tower view
+or predict future New Year event dates/programmes.
 
-段落分为两个可辨识镜头：
+1. **Street → look up → fireworks.** Enter a safe viewpoint facing the tower;
+   lift/widen the camera. Show ascent, burst, embers and dissipation, not a white
+   flash. Preserve tower silhouette and avoid persistent smoke. Use original
+   crowd silhouettes, not photo faces or phone contents.
+2. **Interior window → city lights.** A brief elevator-door/reflection wipe
+   changes to a ring-shaped observation area. Walk toward the window and show
+   city/water depth with a real floor, sill and glass reflections. Never place
+   the traveller on an unguarded outside ledge or add glass-break/fall scares.
 
-1. **街面 → 抬头 → 烟火。** 主角进入安全的观景位置，面向塔停留；镜头抬升并稍微拉远。烟火有上升、展开、余烬与消散，不是只闪白屏。保留塔轮廓，烟雾不长期糊满整座塔。前景人群简化成原创剪影，不复制照片中的人脸和举起的手机内容。
-2. **塔内窗边 → 城市灯海。** 通过短暂的电梯门/窗面反光遮罩转场到室内环形观景区；主角从左走到右侧窗边，镜头展示城市灯光和远处水面的层次。用真实的脚下地板、窗台和玻璃反射建立高度，不能把人放在塔外无护栏的边缘。没有玻璃破碎或坠落惊吓。
+Fireworks belong to the external view; interior emphasis is city observation,
+not explosions immediately outside the window. The New Year fragment does not
+mean the whole journey happened overnight.
 
-街面烟火发生在外部视角；塔内段侧重城市观景，不要求烟火就在窗外近距离爆炸。烟火序列结束后仍可在城市灯光下停留或离开。新年氛围属于本段时空片段，不暗示全关旅程只过了一夜。
+The original departure proposal used warm light/cloud gouache into a short
+green-hill path toward 5-4 without copying its village/gifts/feast. The later
+story decision fixes **Sky Tower departure → CG05 → playable orchard → actual
+5-3 completion → 5-4**; preserve that current handoff.
 
-本段结束后，用暖色灯光/云层的水粉遮罩接到短小的绿色丘陵离场路径，为未来 5-4 的田园入口留接口。这里只给方向与配色衔接，不复制现有果园、圆门赠礼或最终宴会内容。
-
-参考照片 SHA-256：
+Photograph SHA-256 values:
 
 ```text
 sky-tower-fireworks-street.jpeg
@@ -164,257 +272,405 @@ sky-tower-fireworks-close.jpeg
 1effef799629fff6cdddcd7b162790ecd58e1fd430596f1f208af3c61662f7f2
 ```
 
-## 5. 主角连续性与场景装束
+## 5. Character continuity and regional wardrobe
 
-主角延续第五章已选旅者：奶白折角/菱形头罩、小体型、深色面部与统一的动作比例。5-2 已选 C01-B 登山外套，现圆门旅程已选 C01-C；新关用它们的实际已选图作为身份参考，不能把这些编号误当作新关已经选型。
+Retain the chosen Chapter 5 identity: cream folded/diamond hood, small body,
+dark face and consistent proportions. Use actual selected 5-2 C01-B alpine
+clothing and round-door C01-C as identity references, not as evidence of a new
+scenic selection.
 
-**2026-10-02 已确认方向：同一人物，按场景独立换装。** 不再要求先从 SC-C01-A / SC-C01-B 选一套统一旅行服；两张旧图保留为身份、比例与媒介参考。头罩、脸部、体型与水粉笔触统一，服装剪影、层次和配色可随景区改变。用户已明确森林探险装、沙地适用装束、海滩短袖衬衫与沙滩裤、塔内略正式礼服；下表其他具体款式为据此延展的提案。
+**Confirmed 2026-10-02: one character, separate regional outfits.** Earlier
+SC-C01-A/B uniform concepts remain identity/proportion/material references,
+not a pending either/or choice. Keep hood, face, body and brushwork while
+varying clothing silhouette/layers/colour. The user specified exploration,
+sand, beach shirt/shorts and slightly formal tower attire; other variants extend
+that direction.
 
-本轮 **SC-C02-01–04** 四张服装板覆盖九景区、十套装束（R09 街景与塔内分开），每套提供正面与向右侧面。它们用于选衣服，不等于动作板或可直接切片的正式 sprite。用户已满意的 SC-K01、SC-K02、SC-K03 v2、SC-K09、SC-K09B 环境构图保留；这些旧场景图中的人物衣服仍是临时版本，后续按已确认的服装与肤色单独替换。
+SC-C02-01–04 cover nine areas and ten outfits, with street/deck separate and
+front/right-side views per outfit. They select clothes, not final animation
+or slice-ready sprites. Approved SC-K01, SC-K02, SC-K03 v2, SC-K09 and SC-K09B
+environments remain; temporary character clothing in them is replaced separately.
 
-**后续反馈：十套服装设计已获认可，肤色统一以 R04 / R05 为准。** 参考 `art/nz-scenic-journey/p1/images/sc-c02-02-geothermal-napier-queenstown-v1.png` 中 R04 颈部/脚踝与 R05 手腕露出的浅暖肤色；深棕色皮手套不是肤色基准。海滩裸露的手臂、手、腿脚与塔内礼服裸手必须一致。头罩内的深色面部阴影、真实手套/袜子与衣物仍保留原色。SC-C02-01 v3、SC-C02-04 v3 是本轮肤色修订图；R04/R05 基准板与 Milford/Tekapo 板保持原图。用户随后已确认当前概念美术，包含上述肤色修订；后续图像以这些已选版本为准。
+**Later selection:** all ten outfits accepted, with exposed skin matched to
+R04 neck/ankles and R05 wrists in
+`art/nz-scenic-journey/p1/images/sc-c02-02-geothermal-napier-queenstown-v1.png`.
+Dark leather gloves are not the skin reference. Beach limbs and tower bare hands
+match the warm pale base; retain dark hood-face shadow and actual glove/sock
+colours. SC-C02-01 v3 and SC-C02-04 v3 are the selected skin revisions; R04/R05
+and Milford/Tekapo boards remain unchanged. The user accepted these concepts
+for subsequent production.
 
-| 环境 | 装束/道具提案 | 必须有的动作与接触关系 |
+| Region | Outfit / prop | Required motion/contact |
 | --- | --- | --- |
-| R01 森林 | 探险装：橄榄绿口袋背心、浅色衬衣、徒步鞋、小背包 | 步行、抬头、蹲下、放种子；衣摆不遮脚。 |
-| R02 沙丘 | 防晒轻长袖、收口轻长裤、轻便沙地鞋；无背包与飘带，配滑沙板 | 拿板、放板、俯卧上板、低重心滑行、缓停、下板；双手抓握点固定。 |
-| R03 海滩 | **短袖沙滩衬衫＋沙滩裤**；青绿大叶纹与珊瑚色短裤提案，冲浪赤足 | 携板、上板、屈膝、左右平衡、收板；脚与板面同步；不沿用登山靴/背包。 |
-| R04 地热 | 雾蓝轻风衣、浅色内搭与轻便封闭鞋，反映暖湿气氛 | 栈道行走、观喷泉、轻触展示装置。 |
-| R05 Napier | Art Deco 城市休闲：珊瑚色短马甲、卷袖衬衣与整洁低帮鞋 | 招手、欣赏街灯、舞台观景；无户外背包。 |
-| R06 Queenstown | 湖畔针织衫、湖蓝短绗缝背心、轻围巾与步行靴 | 坐下/起身、凭栏观景；与雪山攀登套装区分。 |
-| R07 Milford | 短防雨层＋外穿橘红救生衣、防水长裤与防滑鞋 | 入艇、坐稳、握桨、划动、抬头、靠岸/下船；手臂活动范围清楚。 |
-| R08 Tekapo | 暗梅色保暖短外套、收拢围巾、手套和保暖鞋 | 湖岸步行及星空坐姿/站姿抬头；不靠整个人像旋转代替仰头。 |
-| R09 Sky Tower 街景 | 深灰蓝城市短夹克、暖色针织内搭与低帮鞋 | 街面抬头、烟火映脸、离开观景点。 |
-| R09 Sky Tower 塔内 | **略正式礼服**：深海军蓝合身西装、浅色衬衣/马甲、小酒红领结与皮鞋；无背包 | 走入室内、窗前停留；可有独立演出朝向，仍保持小旅者体型。 |
+| Forest | Olive pocket vest, pale shirt, hiking shoes, small pack | Walk, look up, crouch, place seed; hems keep feet visible |
+| Dunes | Light sun-protective sleeves, tapered trousers, sand shoes, no pack/ribbons, sandboard | Pick/place board, prone mount, low ride, slow/dismount, fixed hand grips |
+| Beach | Short-sleeve tropical shirt and shorts; teal leaf/coral proposal, barefoot surfing | Carry/mount/crouch/balance/store board; feet track deck; no alpine boots/pack |
+| Geothermal | Mist-blue light coat, pale inner layer, closed light shoes | Boardwalk, watch geysers, touch display |
+| Napier | Coral short vest, rolled sleeves, neat low shoes, no outdoor pack | Wave, lamps and stage viewing |
+| Queenstown | Knitwear, lake-blue quilted vest, light scarf, walking boots | Sit/stand/lean at rail, distinct from mountaineering outfit |
+| Milford | Short rain layer, orange-red life jacket, waterproof trousers, grippy shoes | Board/sit/grip/row/look/moor/disembark, clear arm range |
+| Tekapo | Dark-plum warm jacket, tucked scarf, gloves/warm shoes | Shore walk and real seated/standing upward gaze, not whole-portrait rotation |
+| Auckland street | Dark blue-grey city jacket, warm knit, low shoes | Look up, reflected fireworks, leave viewpoint |
+| Tower interior | Fitted navy suit, pale shirt/waistcoat, small burgundy bow tie, leather shoes, no pack | Enter/pause at window; story-only facing allowed, same small traveller |
 
-**物品顺序：本关不能提前带上未来 5-4 才获赠的鼠尾草绿魔法披风或魔法画笔。** 普通外套、防雨衣与救生衣必须有不同剪影；不把 5-4 滑翔能力当成新 5-3 默认能力。已有登山/洞穴装备在换景遮罩中合理收起，不能每个场景都挂着火把和头灯。
+**Prop order:** no sage magic cloak or magic brush before the 5-4 gifts. Ordinary
+coats/rain gear/life jackets need distinct silhouettes; 5-4 gliding is not a
+scenic default. Stow cave/alpine gear during covered transitions rather than
+carrying torch/headlamp everywhere.
 
-换装优先发生于全遮挡转场或有明确收纳动作的休息点；R09 街面进入塔内也在遮挡过渡中完成换装，不在清晰可见的移动中突然换衣。背包只出现在有需要的探险段，不能贯穿冲浪、划船与礼服段。身体身份、头罩、体型与手脚尺度保持一致。侧移仅用侧面运动帧；正面/三分之二观景帧只能用于不移动的短演出。
+Change outfits under full cover or through explicit packing at a rest point,
+including street-to-deck. No visible mid-step costume pop. Packs belong only
+where useful, not surfing/rowing/formal scenes. Preserve hand/foot/body scale;
+side motion uses side frames, frontal/three-quarter views only stationary
+performances.
 
-## 6. 水粉美术与动态表现
+## 6. Gouache art and motion
 
-沿用 [5-1](SWAYBOUND_CHAPTER_5_LEVEL_1_GUIDE.md)、[5-2](SWAYBOUND_CHAPTER_5_LEVEL_2_GUIDE.md)、[现圆门旅程](SWAYBOUND_CHAPTER_5_LEVEL_4_GUIDE.md)的媒介：不透明水粉块面、克制纸纹、局部色分边、哑光材质、统一笔触尺度。严禁每个景区重新选择一种渲染风格。
+Share the medium of [5-1](SWAYBOUND_CHAPTER_5_LEVEL_1_GUIDE.md),
+[5-2](SWAYBOUND_CHAPTER_5_LEVEL_2_GUIDE.md) and
+[round-door](SWAYBOUND_CHAPTER_5_LEVEL_4_GUIDE.md): opaque painted masses,
+restrained grain, colour-defined edges, matte surfaces and consistent brush
+scale. Do not choose a different renderer style for each area.
 
-层级至少包括天空/远景、中景、可玩地形、道具/交通工具、人物、局部光与水面、受控前景、转场、UI。远景可以有真实地标透视，但脚下路径和载具接触仍是侧视合同。采用 world-space 锚点，不能为贴合镜头任意挪动地标或海岸。
+Layers include sky/far view, middle distance, playable terrain, props/transport,
+actors, local light/water, controlled foreground, transitions and UI. Landmarks
+may use perspective but footpaths/vehicle contact retain side-view rules. Use
+world-space anchors instead of moving shores/buildings to fit the camera.
 
-| 动态 | 实现方向 | 应避免 |
+| Motion | Direction | Avoid |
 | --- | --- | --- |
-| 风、沙、细雨 | 复用 `paintWindParticles` 的细颗粒/细短线原则，换方向、密度、色值 | 已被否决的大块水粉风纹、像毒烟的暖流、整屏厚雾。 |
-| 蒸汽 | 少量半透明、缓慢聚散的独立层＋水面/喷口节奏 | 每个喷口循环同一厚烟贴片，遮住主路径。 |
-| 海/湖/峡湾 | 起伏上缘、局部流纹、反射与岸边遮罩；各自不同频率 | 水面永远水平、超过岸高、纹理随相机滑动。 |
-| 沙板/冲浪 | 身体重心、板角度和沙/水尾迹同相位 | 只把走路 sprite 放到板上，或板走人不走。 |
-| 划船 | 手—桨—水三者连贯；桨入水有小涟漪 | 桨漂在手外、人物坐在船舷上方、艇无接触阴影。 |
-| 星空 | 稀疏点光、缓慢亮度变化与宽淡星河 | 白点雨、整屏闪烁、喧宾夺主的流星轰炸。 |
-| 烟火 | 少量绘制过的粒子/火花头和程序轨迹，层次清楚、控制烟量 | 大幅白屏闪光、写实爆炸烟、覆盖 UI；装饰发射物进入碰撞系统。 |
+| Wind/sand/rain | Reuse fine particles/short strokes from `paintWindParticles`, varying direction/density/colour | Rejected broad wind marks, poisonous-looking thermals, full-screen fog |
+| Steam | Few translucent slowly gathering layers plus water/vent rhythm | Identical thick smoke patches over the path |
+| Sea/lake/fiord | Wave edge, local flow, reflections, bank masks with distinct frequencies | Perfectly flat tops, water above shores, camera-relative texture swimming |
+| Sandboard/surf | Centre of gravity, board angle and wake in phase | Walking sprite placed on board; board moving without rider |
+| Rowing | Continuous hand–paddle–water relationship and entry ripples | Detached paddle, rider above gunwale, absent contact shadow |
+| Stars | Sparse points, slow brightness, broad faint Milky Way | White-point rain, screen flicker, excessive meteors |
+| Fireworks | Limited painted particles/heads with programmed trajectories and controlled smoke | White flashes, realistic explosion smoke, hidden UI or decorative particles in collision |
 
-水粉风格通过颜色、颗粒、形状与光影成立，不要求每一条风迹都是大块贴图。粒子可以使用程序运动，不能因此变成锐利的霓虹矢量效果。
+Gouache comes from palette, grain, shapes and light, not necessarily a large
+texture for every wind streak. Programmed motion must not become sharp neon
+vector graphics.
 
-新段落无需适配 Web 编辑器的拼装颗粒度：允许宽幅独立背景、景深遮挡、地标专用构图和定制演出。仍应按实际区域切分贴图，避免一次解码所有大图；不是制作一张无上限宽度的巨图。
+No Web editor construction granularity is required: wide bespoke backgrounds,
+depth occlusion, landmarks and performances are allowed. Still split textures
+by region rather than decoding everything or making an unlimited giant image.
 
-## 7. 转场设计与加载合同
+## 7. Transitions and loading
 
-### 7.1 可见转场矩阵
+### 7.1 Visible transition matrix
 
-| 边界 | 动画与方向 | 可完全遮挡的部分 |
+| Boundary | Animation / direction | Full-cover responsibility |
 | --- | --- | --- |
-| 5-2 后的新关入口→森林 | 云雾由高处散开，蕨叶进入画框 | 只衔接新关入口，不修改既有登顶演出。 |
-| 森林→沙丘 | Kiwi 从左向右走过近景，蕨叶随其掠过 | 鸟群是表演；真正全遮挡由近景叶幕和一致纸色承担，不能指望几只鸟遮住全部背景。 |
-| 沙丘→海湾 | 沙板扬起金色沙尘，沿右行方向铺满，再化为沙滩亮色 | 低频大色块＋细粒子，停留时仍像沙尘画面。 |
-| 海湾→地热 | **海浪从左向右**卷过全屏，奶白泡沫过渡为薄蒸汽 | 浪体须不透明覆盖全视口，不留边角闪出下一张图。 |
-| 地热→Napier | 蒸汽聚拢成乳白幕，再散开露出暖色立面 | 轻微呼吸运动的雾幕可承接未完成的加载。 |
-| Napier→Queenstown | 庆典彩纸/剧场幕从前景掠过，颜色化为树叶和湖光 | 连续布幕负责全遮挡，彩纸只做边缘趣味。 |
-| Queenstown→Milford | 湖面反光与近处水雾汇成蓝灰幕 | 波光和雾共同覆盖，避免闪白。 |
-| Milford→Tekapo | 近景瀑布水帘流过，散为湖面光斑 | 水帘的完整覆盖时刻交换区域。 |
-| Tekapo→Auckland | 少量星点化成窗灯，深蓝纸色遮罩平移 | 夜色可深但要有可见纹理/光点，不能退回纯黑加载。 |
-| Sky Tower 街面→观景台 | 电梯门/窗反光的短擦拭 | 遮挡内切换相机、室内地板、服装与站姿，不模拟漫长真实乘梯。 |
-| 本关出口→后续田园方向 | 城市暖光融入云层和绿色丘陵 | 本关安全离场路径；未来 5-4 的正式开关卡仍走 campaign 流程。 |
+| New entry after 5-2 → forest | High cloud/mist parts, ferns enter | Connect new entry without altering existing summit scene |
+| Forest → dunes | Kiwi walk left-to-right through foreground ferns | Leaf curtain and matching paper colour cover screen; a few birds cannot |
+| Dunes → beach | Board throws gold sand rightward, becoming bright beach | Broad low-frequency masses plus fine grains; still reads as sand during loading |
+| Beach → geothermal | **Wave sweeps left-to-right**, cream foam becomes steam | Opaque wave covers every corner before resource swap |
+| Geothermal → Napier | Milky mist gathers/parts into warm facade | Gently breathing cover can hold for loading |
+| Napier → Queenstown | Foreground celebration paper/theatre curtain becomes foliage/lake light | Continuous curtain covers; confetti decorates edges |
+| Queenstown → Milford | Reflections and mist form blue-grey curtain | Joint cover without white flash |
+| Milford → Tekapo | Foreground waterfall becomes lake highlights | Swap during complete water-curtain cover |
+| Tekapo → Auckland | Stars become windows beneath sliding dark-blue paper | Visible grain/light; not a black loading screen |
+| Street → observation deck | Brief elevator-door/window-reflection wipe | Switch camera, floor, outfit and pose under cover; no long literal lift ride |
+| Exit → pastoral direction | Warm city light becomes clouds/green hills | Safe departure, then normal campaign entry to 5-4 |
 
-首张转场概念 **SC-T01-W：The Wave Becomes Steam** 见 [P1 画廊](../art/nz-scenic-journey/p1/index.html#transitions)。六格依次展示海滩落脚、左侧海浪盖幕、完整浪体遮挡、全遮挡泡沫化蒸汽、左侧显露新景、地热到达；其中的地热背景仅为转场预览，不替代尚未绘制的 SC-K04。海浪是近景视觉遮罩，不是冲击主角的危险实体；海滩装到地热装在全遮挡内切换。该转场概念已获用户确认，现已实现独立遮罩与资源就绪后提交的转场事务；动态与真机验收见实现记录。
+Selected **SC-T01-W: The Wave Becomes Steam** is in the
+[P1 gallery](../art/nz-scenic-journey/p1/index.html#transitions). Its six panels
+show beach landing, wave from left, full cover, foam-to-steam under cover,
+left-side reveal and geothermal arrival. The preview geothermal background was
+not a replacement for SC-K04. Wave is a visual mask, not a hazard. Clothing
+changes under cover. The concept was accepted; independent cover and
+resource-ready transition transactions were implemented, with motion/device
+evidence in the implementation record.
 
-### 7.2 加载不是固定等待
+### 7.2 Loading is not a fixed wait
 
-采用小型显式状态机（名称是实现提案）：`Playing → Preparing → Covering → Covered → Revealing → Playing`。
+Proposed explicit states:
+`Playing → Preparing → Covering → Covered → Revealing → Playing`.
 
-1. 进入出口前的安全区即预读下一景的必需纹理与音频；当前区域仍可游玩。
-2. 达到离场边界后先中和持续输入，再开始盖幕。Covering 前不释放当前区域纹理。
-3. 只有 **画面完全遮挡＋下一景必需资源就绪** 才替换地图/载具状态/服装/相机，并提交一次区域标记。
-4. 加载较慢时循环遮罩的细微运动，不拉长人物走路、不闪黑、不显示错误的下一景半成品。
-5. 错误时保留安全画面并提供明确重试/离开；不吞掉存档，不循环假加载动画。
-6. Reveal 后恢复已保存的运动模式，要求触控/倾斜重新中和，防止上一景的按住操作冲出新景入口。
+1. Preload necessary next-region textures/audio near the safe exit while the
+   current region remains playable.
+2. At departure, neutralise held input then cover; retain current textures until
+   covering has begun.
+3. Swap map, vehicle, outfit and camera and commit one region marker only when
+   **fully covered and required resources ready**.
+4. Slow loads loop subtle mask motion, not longer walking, black flashes or
+   unfinished next-scene images.
+5. On failure, retain safe imagery and offer retry/leave; do not lose saves or
+   loop false loading forever.
+6. Reveal into the saved movement mode and require neutral input so prior held
+   touch/tilt does not propel the new entry.
 
-暂停或后台优先于转场回调：资源加载完成不得偷偷恢复游戏、麦克风或音乐。正常存档和区域切换不打开 `Take a breath`；显式 Pause 与后台恢复仍按现有规则处理。
+Pause/background outranks load callbacks: completion must not silently resume
+gameplay, microphone or music. Normal save/region changes do not open
+`Take a breath`; explicit Pause/background recovery keep their existing rules.
 
-建议普通转场可见动画约 1–2 秒，实际以真机加载和观感决定；不能靠人为 sleep 凑时长。减少动态效果模式使用低速、低粒子密度的水粉遮罩和更稳定镜头，依然无黑屏、无骤闪。
+Ordinary visible transitions were budgeted around 1–2 s, adjusted from actual
+phone loading/feel, not artificial sleeps. Reduced motion uses slower, sparser
+gouache masks/stable camera, still without black frames or abrupt flashes.
 
-## 8. 输入、声音与观景镜头
+## 8. Input, audio and viewing camera
 
-沿用现有左右移动与 Jump 的界面，不重制整个按钮布局。默认触控即可通关；传感器是可选的表现增强，不能为了“用传感器”把这关做成校准练习。
+This section preserves the **original proposal**. The later refinement replaces
+Jump with Interact and changes performance/rowing details; use that specification
+and the walkthrough for current controls. The initial plan reused left/right
+and Jump UI without redesigning every button. Touch completion was the default,
+with sensors optional rather than turning the scenic route into calibration.
 
-| 状态 | 左右输入 | Jump / 交互 | 松手与退出 |
+| Original state proposal | Left/right | Jump / interaction | Release / exit |
 | --- | --- | --- | --- |
-| 步行 | 普通 Movement Intent | Ground Jump 可保留为安全小跳；到明显观景点可轻触互动 | 稳定站立；右行继续。 |
-| 滑沙 | 右推进、左制动，速度有界 | 可选小腾空/压板表演，自动宽落点 | 缓停；低谷可重新起步。 |
-| 冲浪 | 沿宽浪面前进/制动 | 屈膝/小浪动作，无操作也稳定 | 停留或低速漂浮，不落水。 |
-| 划船 | 划桨推进/制动或短距回划 | 看向山壁/瀑布；不要求连点 | 船缓停，保持坐稳。 |
-| 观景 | 进入短演出后不混用普通移动 | 明确的继续/跳过；短片结束自然还控制 | 同一个安全位置、相同朝向，不瞬移回起点。 |
+| Walking | Normal Movement Intent | Safe small Ground Jump and viewpoint interaction | Stable standing, continue right |
+| Sandboarding | Right propulsion / left brake, bounded speed | Optional small airtime/board pose with wide automatic landing | Slow safely, restart from dips |
+| Surfing | Advance/brake on a broad wave | Crouch/small-wave pose, stable without input | Rest or drift without drowning |
+| Rowing | Stroke/brake/brief reverse | Look at cliffs/falls, no repeated taps | Slow while seated |
+| Viewing | No ordinary movement mixed into owned sequence | Explicit continue/skip under the original policy | Resume at same safe position/facing, no reset teleport |
 
-可选 tilt 只微调沙板/冲浪重心，范围有限、失效时回到中性；授权被拒或硬件缺失时不影响路线。此关没有必须发声的机关，不启动麦克风来触发烟火、间歇泉或星空。拟声提示不能持续占用右侧 HUD。
+Optional tilt was limited to board balance and returned neutral when unavailable;
+denial/hardware absence must not block progress. No required sound mechanisms:
+do not start a microphone for fireworks, geysers or stars. Sound cues must not
+occupy the right HUD continuously.
 
-音景以脚步、林声、板擦沙、浪、水桨、地热低鸣、街头音乐、风、烟火远响构成。区域之间交叉淡入淡出，音量跟随现有设置。烟火声音有距离感且限幅；静音玩家仍看得懂所有互动。输入提示改变不销毁音频播放器。
+Audio combines footsteps, forest, sand scrape, waves, paddles, geothermal rumble,
+street music, wind and distant fireworks, crossfading between regions and
+respecting settings. Fireworks are distant/limited; muted players can understand
+interactions. Hint changes do not destroy audio players.
 
-观景特写参考 5-2 营地和现 5-3 赠礼的**场景内镜头**：有明确演员位置与地面，平滑拉近/拉远，动作完后从同一位置继续。不要另外弹出一张孤立正面立绘。Sky Tower、巨树和峡湾的大景使用拉远/抬镜头，必要时限制手动控制范围，但不误导玩家角色已跌出画面。
+Use **in-scene framing** like the alpine camp/round-door gift: grounded actors,
+smooth zoom, same-position continuation, not an isolated frontal portrait popup.
+Tower/tree/fiord panoramas widen or lift the camera without suggesting the player
+fell out of frame.
 
-## 9. 场景状态、存档与完成规则
+## 9. State, saves and completion
 
-每景区入口、载具转换完成后、关键观景终态和出口前设置稳定续玩点。它们可由码头、路标、长椅或休息灯表现，不使用每段同一束悬空竖光。自动保存不打断游玩。
+Provide stable resume nodes at entrances, completed vehicle changes, confirmed
+viewing outcomes and before exits. Docks, signs, benches or lamps can mark them;
+not the same floating light column everywhere. Autosave remains uninterrupted.
 
-存档应记录经过验证的 `stageId`、内容版本/hash、`regionId`、稳定节点、运动模式、服装/载具配置及必要的已看演出标记；复用现有 section checkpoint envelope，不存原始音频/摄像头数据。屏幕粒子、半空烟火、临时输入和半个转场不作为恢复真相。
+Reuse the section-checkpoint envelope with validated `stageId`, content version/
+hash, `regionId`, stable node, movement mode, wardrobe/transport and necessary
+viewed-scene flags. Never store raw media. Particles, half-finished fireworks,
+transient inputs and half-transitions are not recovery truth.
 
-| 中断位置 | 恢复策略 |
+| Interruption | Recovery policy |
 | --- | --- |
-| 步行/景观停留 | 恢复最近安全节点与该景最终已确认状态，可继续停留。 |
-| 上沙板/上冲浪板/入艇过程中 | 恢复转换前稳定节点，或已原子提交的转换后节点；不能出现“人物步行、船却已离岸”。 |
-| 滑行/冲浪/划船途中 | 到最近安全载具节点，以零/安全速度恢复；保留当前景区，不从森林重头开始。 |
-| 星河/烟火等短演出中 | 已提交的演出从终态恢复；未提交的从短段起点恢复并可跳过，不补发一大串过期粒子。 |
-| 遮罩内 | 以最后一次完整提交的区域为准，重建合适遮罩后 reveal；不能存成两个区域同时 active。 |
-| 保存失败 | 可重试、保留当前游玩；离开时按现有显式未保存退出规则处理。 |
+| Walking/viewing stop | Latest safe node and confirmed scene state, allowing further observation |
+| Mounting board/boat | Stable pre-change or atomically committed post-change state, never walking actor with departed boat |
+| Riding/surfing/rowing | Nearest safe transport node at zero/safe speed, retaining region rather than restarting forest |
+| Stars/fireworks performance | Committed end state or uncommitted short-sequence start under applicable skip policy; no burst of expired particles |
+| Under transition cover | Last fully committed region, rebuilt cover/reveal; never two active regions |
+| Save failure | Retry and continue current play; explicit unsaved-exit handling on departure |
 
-当前 campaign 的恢复尝试统计按共享规则保留，但自然灾害/碰撞导致的死亡必须为零；不能用增加 deaths 来实现场景回位。正常路线无需 Retry，仍可保留用户主动重开/回节点能力。
+Shared resume/attempt accounting remains, but environmental/collision deaths
+must be zero; never increment deaths to reposition scenery. Normal traversal
+needs no Retry, though deliberate restart/return can remain.
 
-本关只有玩家走过最后的安全离场触发区才完成。跳过烟火、跳过坐姿或跳过其他表演，仅把相应场景推进到一致终态并还控制，**不直接完成关卡**。允许完成后按现有 campaign 方式重玩。
+Only crossing the final safe departure trigger completes the stage. Under the
+original skip proposal, skipping fireworks/seating/other performances only
+commits the corresponding consistent scene outcome and returns control;
+**it never clears the whole stage**. Completed-stage replay follows campaign rules.
 
-## 10. 工程复用边界
+## 10. Engineering reuse boundaries
 
-以[复用审计](SWAYBOUND_CHAPTER_5_REUSE_REPORT.md)为依据。已经验证共用的底层包括物理、机关、绘图工具、输入、设置和存档；三个旧关的故事编排仍有重复。这次应把新增需求做成小而明确的扩展，不复制第四套完整物理/输入引擎，也不顺手重写已完成关卡。
+The [reuse audit](SWAYBOUND_CHAPTER_5_REUSE_REPORT.md) establishes shared physics,
+mechanisms, drawing tools, input, settings and saves; old chapter orchestration
+still has duplication. Make small explicit extensions, not a fourth complete
+physics/input engine or opportunistic rewrite of finished stages.
 
-| 能力 | 可参考/复用的当前模块 | 新增工作 |
+| Capability | Reference / reuse | New work |
 | --- | --- | --- |
-| 地面移动、坡面、碰撞 | `LevelSimulation`、`PlayerMovementController`、`TerrainLayout` | 安全路线和有界运动配置；地形由数据定义，不从图像像素反推。 |
-| 船、靠岸、桨和乘坐 | `glowworm/gouache_mooring.dart`、`gouache_paddle.dart`、`sectioned_run.dart` 与共享 transport | 单人划船表现/输入模式，审计哪些载具状态可直接复用。 |
-| 沙板/冲浪 | 现有滑铲的状态切换经验、坡面和输入基础 | 板体支撑、限速/制动、波面跟随；不能宣称换 sprite 就已实现，不能拷贝滑铲 collider。 |
-| 地形/资产/细风 | `GouacheAssets`、`GouacheTerrain`、`paintWindParticles` | 各景区 manifest、必要图层与粒子参数。 |
-| 水体 | 现圆门关 `_water` 的非平上缘和 world-space 流动经验 | 在真正复用时提取小型通用 painter，保留旧关默认参数；本指南不提前重构。 |
-| 观景与镜头 | 5-1 河流观景、5-2 营地/日出、现圆门关场景内特写 | 数据驱动的演员锚点、相机目标、短时间线、跳过终态。 |
-| 输入、暂停、音频、保存 | `gameplay/input/`、`preferences/`、`gameplay/audio/`、`campaign/`、`world/level_checkpoint.dart` | 新 stage 适配与转场事务；无新账号/后端/编辑器需求。 |
+| Ground/slopes/collision | `LevelSimulation`, `PlayerMovementController`, `TerrainLayout` | Safe routes/bounded movement; data-defined terrain, not pixel-derived collision |
+| Boat/mooring/paddle/rider | `glowworm/gouache_mooring.dart`, `gouache_paddle.dart`, `sectioned_run.dart`, shared transport | Single-person presentation/control, audit reusable vehicle states |
+| Sandboard/surf | Slide state-transition lessons, slopes/input | Board support, bounded speed/braking, wave following; neither sprite swap nor copied slide collider |
+| Terrain/assets/fine wind | `GouacheAssets`, `GouacheTerrain`, `paintWindParticles` | Regional manifests/layers/particle parameters |
+| Water | Round-door `_water` wave-edge/world-space lessons | Extract a small painter only when actually shared; preserve old defaults |
+| Views/camera | Cave river, alpine camp/sunrise, round-door close-ups | Actor anchors, camera targets, short timelines and applicable skip outcomes |
+| Input/pause/audio/save | `gameplay/input/`, `preferences/`, `gameplay/audio/`, `campaign/`, `world/level_checkpoint.dart` | New stage adapter/transition transaction; no account/backend/editor expansion |
 
-模块路径相对 `apps/mobile/lib/gameplay/`，除另写完整前缀者。依据 [ADR 0001](adr/0001-use-deterministic-kinematic-player-movement.md)、[ADR 0004](adr/0004-alpine-ascent-and-reusable-themes.md)、[ADR 0005](adr/0005-round-door-shared-runtime.md)，画面不决定物理，Theme 不启用功能。
+Paths are under `apps/mobile/lib/gameplay/` unless a full prefix is shown.
+[ADR 0001](adr/0001-use-deterministic-kinematic-player-movement.md),
+[ADR 0004](adr/0004-alpine-ascent-and-reusable-themes.md) and
+[ADR 0005](adr/0005-round-door-shared-runtime.md) keep art separate from physics
+and themes separate from enabled mechanics.
 
-建议新增一个官方 stage 的编排对象，分别管理 **场景数据、确定性运动状态、资源/输入生命周期、只读 painter**。名字/目录待实施时定；不要为了这份指南引入新的 Provider、DI 或序列化依赖。若要抽取通用 stage shell，应先覆盖旧关 lifecycle，再做最小迁移，不以“去重复”为由把 5-1/5-2/旧 5-3 全部改写。
+Use one official-stage orchestration object separating scene data, deterministic
+movement, resource/input lifecycle and read-only painting. Names/paths were
+implementation decisions, not grounds for new Provider/DI/serialization
+dependencies. A shared stage shell requires old lifecycle coverage and minimal
+migration, not rewriting every chapter in the name of deduplication.
 
-本关不新增 Web palette、Web 主题导出、API allowlist 或公开关卡格式。内部可使用分区 V2 与官方 manifest；优先每区满足 main 的普通 V2 资源预算（至少 16×12，总计不超过 16384 格，规范化 UTF-8 文档不超过 524288 字节，并满足实体等上限）。超出普通预算时不能冒用 `officialRoundDoorRegion` 或随意放宽公共 parser，须提出单独的受信任官方边界及 ADR。此处按已合并的 PR #80 更新，较宽本身不再意味着需要官方特例。
+No new Web palette/theme export/API allowlist/public format. Internal V2 regions
+and an official manifest are sufficient. Prefer ordinary main V2 budgets:
+minimum 16×12, at most 16384 cells, canonical UTF-8 document ≤524288 bytes and
+all entity limits. If exceeding them, propose a distinct trusted official
+boundary/ADR rather than borrowing `officialRoundDoorRegion` or loosening the
+public parser. This reflects merged PR #80; width alone no longer requires an
+exception.
 
-## 11. 旧 5-3 → 5-4 的编号与存档计划
+## 11. Former 5-3 → 5-4 numbering and saves
 
-**2026-10-02 integration update:** the campaign contains 19 story stages plus four labs. The new 5-3 is inserted before 5-4. The original round-door stable ID, content hash and local checkpoint format are unchanged. Campaign progress schema 3 preserves legacy access separately; fresh saves complete 5-3 before 5-4. The following matrix is the implemented identity policy.
+**Historical integration update, 2026-10-02:** that revision contained 19 story
+stages plus four labs. New 5-3 preceded 5-4; the round-door stable ID, hash and
+checkpoint format stayed unchanged. Progress schema 3 preserved legacy access
+separately; fresh saves completed scenic 5-3 first. **Current main has 18 story
+stages and no device labs** after later retirement; do not use the historical
+count as today's acceptance target.
 
-### 11.1 身份不随序号更换
+### 11.1 Identity survives numbering
 
-| 内容 | 编号调整前基线 | 新 5-3 接入后目标 |
+| Content | Before | After |
 | --- | --- | --- |
-| 萤光洞窟 | 5-1 / `glowworm-cavern` | 不变。 |
-| 雪山攀登 | 5-2 / `alpine-ascent` | 不变。 |
-| 新风景旅程 | 尚未登记 | 5-3 / `nz-scenic-journey`，已登记并验证独立身份。 |
-| 圆门旅程 | 5-3 / `round-door-journey` | 5-4 / **保留 `round-door-journey`**。 |
+| Glowworm Cavern | 5-1 / `glowworm-cavern` | Unchanged |
+| Alpine Ascent | 5-2 / `alpine-ascent` | Unchanged |
+| Scenic journey | Not registered | 5-3 / distinct `nz-scenic-journey` |
+| Round-door journey | 5-3 / `round-door-journey` | 5-4 / **same stable ID** |
 
-当前代码的 `OfficialLevel.title` 已支持根据 chapter/number 生成显示前缀；`CampaignProgress.cleared`、`resumes` 与 `lastStage` 以 stable ID 保存。仅改展示编号不应改变圆门关地图、manifest、hash、演员、机关、披风/画笔顺序或资产目录。
+`OfficialLevel.title` derives display prefixes from chapter/number; cleared,
+resumes and lastStage use stable IDs. Numbering alone must not change maps,
+manifest/hash, actors, mechanisms, cloak/brush order or asset directories.
+Retain the adopted round-door names/cast; a scenic story description does not
+reopen approved character/art decisions.
 
-已完成的圆门内容采用现行 guide 中的角色和地名。本计划只新增风景和调整排序，不重新打开其角色/命名方向，也不把本次故事背景描述当作覆盖已选资产的指令。
+### 11.2 Unlock compatibility
 
-### 11.2 必须解决的解锁细节
+The existing unlocked rule was “cleared or predecessor cleared”. Previously
+cleared round-door saves could replay, but unfinished round-door resumes could
+be locked by inserting a new predecessor. Renumbering alone was insufficient.
 
-`CampaignProgress.unlocked` 当前规则是“已通关或前一关已通关”；所以：**旧圆门关已通关的玩家可继续重玩，但旧圆门关未通关的续玩档在插入前置关后可能被重新锁住。** 单纯修改 number 并不能完整保留体验。
+The proposed and subsequently implemented versioned migration retains existing
+round-door access for pre-update players who cleared 5-2, including valid
+resumes. Scenic appears playable but uncleared. Use restricted legacy grants /
+migration metadata rather than fabricated clear records.
 
-建议采用一次性、明确版本的兼容策略：对升级前已经完成 5-2 的玩家，保留圆门关的既有访问资格，包括有效续玩；新风景关则正常显示为可玩但未完成。实现可用受限 legacy access grant/迁移元数据，具体存储设计须在实施时完成，不假造新的通关记录。
-
-| 存档样本 | 必须得到的结果 |
+| Save case | Required outcome |
 | --- | --- |
-| 新安装 | 5-1→5-2→新 5-3→5-4 顺序解锁。 |
-| 旧档只完成 5-1 | 后续按新顺序进行。 |
-| 升级前已完成 5-2、未进入圆门 | 新 5-3 可玩；旧有圆门访问资格保留，不伪造新关完成。 |
-| 圆门进行中且 hash 匹配 | 从未来 5-4 恢复原 region/道具/检查点；原资格不被新前置关遮掉。 |
-| 圆门已经完成 | 5-4 仍显示完成、成绩归属原 hash；新 5-3 仍未完成，可正常进入。 |
-| 任一旧档损坏或 hash 不匹配 | 沿用明确错误/重开提示，保留其他 cleared 记录；不可把旧数据装进新景区。 |
+| Fresh install | Unlock 5-1 → 5-2 → new 5-3 → 5-4 sequentially |
+| Old save cleared only 5-1 | Follow new order |
+| Old save cleared 5-2, not entered round-door | Scenic playable; retain prior round-door access without fake scenic completion |
+| Round-door in progress, matching hash | Resume original region/props/checkpoint through 5-4, retaining access |
+| Round-door complete | 5-4 still complete with original hash/results; scenic remains uncleared/playable |
+| Corrupt or mismatched old save | Existing explicit error/restart handling, preserve other clears; never load old data into scenic |
 
-没有旧档证据时不猜测用户已通关。迁移需要幂等、双槽恢复和中断测试；新增访问标记不能让所有新安装用户跳过新 5-3。此兼容策略现已实现；迁移、无效续玩与双槽损坏恢复均有自动测试。
+Do not guess completion without evidence. Migration must be idempotent with
+dual-slot/interruption tests; grants must not let all fresh installs skip 5-3.
+Migration, invalid resumes and dual-slot corruption recovery have automated
+coverage in the linked implementation record.
 
-### 11.3 文档、入口与测试同步清单
+### 11.3 Documentation, entry and tests
 
-- campaign 中新增唯一 ID 与 number，圆门 number 改为 4；检查排序、Next、suggested、完成界面和章节卡片。
-- 新关首先提供独立预览与独立存档空间；用户试验通过后再接入正式 campaign，不预置全通关状态。
-- 更新当前功能文档和面向玩家的编号；历史日志里的“5-3”保留当时含义并加迁移说明，不全库盲替换。
-- 本文保持唯一的 `...LEVEL_3_SCENIC_JOURNEY_GUIDE.md` 路径。圆门的现行指南已转移到 `SWAYBOUND_CHAPTER_5_LEVEL_4_GUIDE.md`，旧 `SWAYBOUND_CHAPTER_5_LEVEL_3_GUIDE.md` 保留简短指向说明；历史生产/验收记录路径保持原样。
-- `round-door-journey` 资产路径、预览入口、模块名和 save namespace 不为追求数字整齐而改名。
-- 加入身份与存档 fixture，证明旧圆门没有变成风景旅程、既有结果未丢失。集成后为 **19 个 story stages，仍另有 4 个实验**。
+- Add unique scenic ID/number and set round-door number 4; check order, Next,
+  suggested stage, completion panels and chapter cards.
+- Originally stage preview and save namespace preceded campaign integration;
+  do not prefill all-clear progress for user testing.
+- Update current player-facing numbers while retaining the historical meaning
+  of old “5-3” logs with a migration note; no global blind replacement.
+- Keep this scenic guide path unique. Current round-door guide is
+  `SWAYBOUND_CHAPTER_5_LEVEL_4_GUIDE.md`; old `...LEVEL_3_GUIDE.md` remains a short
+  pointer. Historical production/evidence paths remain.
+- Do not rename `round-door-journey` assets, preview entry, modules or save
+  namespace merely to match display numbering.
+- Identity/save fixtures prove old round-door did not become scenic and results
+  survived. The original integration count was 19 story stages plus four labs,
+  superseded by the current count noted above.
 
-## 12. 概念图、正式资产与生产顺序
+## 12. Concepts, assets and production order
 
-Current review: [P1 concept gallery](../art/nz-scenic-journey/p1/index.html). The user confirmed all presented concepts, including SC-T01-W, and authorised production art and the complete playable stage. The old A/B uniform choice is superseded by the ten accepted outfits. See the [selection record](../art/nz-scenic-journey/p1/SELECTION.md). The three standalone narrative CG sequences and Chapters 1–4 comic remake remain outside this delivery. The formal masters, prompts and provenance are in [production](../art/nz-scenic-journey/production/README.md).
+[P1 gallery](../art/nz-scenic-journey/p1/index.html) and
+[selection record](../art/nz-scenic-journey/p1/SELECTION.md) record accepted
+concepts including SC-T01-W and authorisation for production/playable content.
+Ten selected outfits supersede the uniform A/B choice. At that delivery,
+three standalone CGs and the campus remake were separate work. Masters, prompts
+and provenance are in [production](../art/nz-scenic-journey/production/README.md).
 
-### 12.1 概念交付清单
+### 12.1 Concept deliverables
 
-| 编号 | 内容 | 选择/审核点 |
+| ID | Content | Review |
 | --- | --- | --- |
-| SC-C01-A/B | 已保留的两套早期基础装束与四类背景小尺寸对照；不再二选一 | 仅作人物身份、比例与媒介参考，不指定全关统一穿着。 |
-| SC-C02-01–04 | 九景区、十套服装（Auckland 街景/塔内分开），每套正面＋右侧面 | 服装设计与肤色修订已确认；裸露肤色统一为 R04/R05 基准。 |
-| SC-C02 动作补板（后续） | 选定服装的步行、载具、观景与换装动作 | 换装连贯，头身比例和接触点一致；静态服装板不代替动作验收。 |
-| SC-K01–K09 | 九个景区各一张可玩侧视关键帧，逐一对应 R01–R09 | 景点辨识度、路径和角色比例、水粉统一。 |
-| SC-K08B | 教堂与湖面的夜空终态 | 湖与教堂均可辨认，星空不过亮。 |
-| SC-K09B | Sky Tower 塔内观景台关键帧 | 与 K09 街面仰视烟火明确不同，窗前地面可信。 |
-| SC-S01 | 滑沙的上板→下坡→海景揭示→停板 | 是滑沙表演，不是换色滑铲。 |
-| SC-S02 | 冲浪的上板→屈膝→跨浪→下板 | 身体、板、水花一起运动，无失败。 |
-| SC-S03 | 登船→划桨→瀑布观景→靠岸 | 手桨接触、坐姿、船的承载关系。 |
-| SC-S04 | 街面烟火→转场→塔内窗边城市夜景 | 使用用户照片角度，保留两个观景空间。 |
-| SC-T01 | Kiwi/蕨叶、沙尘、左→右海浪三种转场分镜；首张 SC-T01-W 海浪→蒸汽六格已确认 | 在手机比例下有确切全遮挡帧；其余两种尚未绘制。 |
-| SC-T02 | 其余转场、慢加载循环、减少动态效果版本 | 可隐藏真正资源切换，不靠黑屏。 |
+| SC-C01-A/B | Two early outfits against four backgrounds, retained without either/or choice | Identity/proportion/medium only, not a uniform for the stage |
+| SC-C02-01–04 | Ten outfits across nine areas, front/right profiles | Accepted clothing/skin revisions; exposed skin matches R04/R05 |
+| SC-C02 motion supplements | Walking, vehicles, observation and changing | Continuity, body proportions/contact; static clothes do not prove animation |
+| SC-K01–K09 | One playable side-view keyframe per area | Recognition, path/character scale, consistent gouache |
+| SC-K08B | Church/lake night-sky outcome | Both remain recognisable, restrained stars |
+| SC-K09B | Interior tower deck | Distinct from street view, credible floor/window |
+| SC-S01 | Mount sandboard → slope → sea reveal → stop | Sandboarding performance, not recoloured slide |
+| SC-S02 | Surf mount → crouch → wave → dismount | Body/board/spray together, no failure |
+| SC-S03 | Board → row → falls → moor | Hands/paddle/seat/carry relationships |
+| SC-S04 | Street fireworks → transition → interior city view | User photo angle and both spaces |
+| SC-T01 | Kiwi/ferns, sand, left-to-right wave boards | SC-T01-W six-panel wave/steam selected; other two not yet drawn at that point; exact full-cover frame at phone ratio |
+| SC-T02 | Other transitions, slow-loading loop, reduced motion | Hide real loading without black screens |
 
-The approved concepts remain unchanged. Production now supplies 27 masters and 123 named sprites, including ten eight-pose wardrobes, three transport atlases, eleven landscape plates and three prop/material atlases. Per-file prompts, hashes, references and source grids are retained. Automated export checks do not replace the user’s final visual and motion review.
+Approved concepts remain unchanged. Recorded production supplies **27 masters
+and 123 named sprites**: ten eight-pose wardrobes, three transport atlases,
+eleven landscape plates and three prop/material atlases. Prompts, hashes,
+references and source grids remain. Export checks do not replace user motion/
+visual review.
 
-### 12.2 正式美术拆分
+### 12.2 Production breakdown
 
-建议拟建 `art/nz-scenic-journey/p1/` 与 `production/`，由 manifest 导出当前 region 的必要资源：
+The proposed `art/nz-scenic-journey/p1/` and `production/` structure exports only
+resources needed for the current region through manifests:
 
-- 主角：统一身体规范、各环境服装、双向侧面动作、载具动作与短观景动作。道具和握持姿态优先同帧或明确骨点，避免悬空。
-- 每景：独立天空/远景/中景/可玩表面/前景；地标单独画板；不能反复平铺塔、教堂或巨树。
-- 载具：沙板、冲浪板、小艇、桨和停靠状态，记录脚/手/座面/吃水线。
-- 环境：叶片、鸟、沙尾迹、浪花、蒸汽、街灯、瀑布、星光、烟火及转场遮罩。
-- 路线节点：有支撑的标记、座椅、码头和离场路径，不沿用一束竖光通吃全部场景。
+- Character identity specification, regional outfits, side-view movement,
+  transport and observation; prop/hand contact in one frame or explicit anchors.
+- Separate sky/far/mid/playable/foreground layers and landmarks per area, without
+  tiled towers/churches/giant trees.
+- Boards, boat, paddle and dock states with feet/hands/seat/waterline anchors.
+- Leaves, birds, sand trails, foam, steam, lamps, falls, stars, fireworks/masks.
+- Supported signs, seats, docks and exits rather than universal light columns.
 
-保存生成原始字节、完整 prompt、选定参考图及其用途、hash、尺寸、alpha bbox、裁切/gutter、锚点和 draw order。像素修订使用图像工具；测量与 manifest 不修改原图。烟火和风可程序动画，建筑与人物不要用临时几何占位宣称正式美术已完成。
+Retain original generated bytes, full prompts, selected reference roles/hashes,
+dimensions, alpha bounds, crops/gutters, anchors and draw order. Image tools make
+pixel changes; measurements/manifests do not alter masters. Wind/fireworks may
+animate procedurally, but temporary geometric buildings/actors are not completed
+production art.
 
-纹理预算必须在代表切片测量：记录每区 decoded bytes、当前＋下一景预载峰值和 GPU/进程内存。RGBA 估算按宽×高×4，不能只看压缩 PNG 文件大小；以真机数据定每区上限，再批量制作。输出帧数/尺寸先经一套角色和三个运动样件验证，不一次生成大量无法装入内存的图集。
+Measure decoded bytes per region, current-plus-next preload peak and GPU/process
+memory in a representative slice. Estimate RGBA as width×height×4, not compressed
+PNG size. Set budgets from device data before bulk production; validate one
+character and three movement samples before producing oversized atlases.
 
-### 12.3 可回退的实施阶段
+### 12.3 Reversible phases
 
-1. **P0 基线与身份：**冻结旧关 ID/hash/存档样本；选择新 ID；记录不改现有关卡的边界。
-2. **P1 概念选型：**按上表出图、用户选择、冻结 STYLE_BIBLE/SELECTION；本轮指南不代替这一阶段。
-3. **P2 技术切片：**少量正式样件验证滑沙、冲浪、划船、可跳过演出和三种全屏转场；先测手机性能与接触点。
-4. **P3 正式资产接入：**先森林/沙丘/海湾，再地热/城市/湖山，最后峡湾/星空/Sky Tower；每批有完整连续路线。
-5. **P4 独立全关：**九景区连通、全部无失败，暂停/存档/冷启动/慢加载检查，通过后供用户真机试验。
-6. **P5 编号与 campaign：**迁移存档与访问资格，接入新 5-3 和既有 5-4，检查旧关全路径与菜单。
-7. **P6 验收打磨：**按实玩反馈调整路线密度、转场节奏、声音与画幅，再记录交付。
+1. **P0 identity/baseline:** freeze old IDs/hashes/save fixtures, choose new ID,
+   record old-stage preservation boundaries.
+2. **P1 concepts:** generate/select and freeze STYLE_BIBLE/SELECTION; a guide is
+   not a substitute for selection.
+3. **P2 slice:** limited assets test three travel modes, applicable skip outcomes
+   and three full-screen masks; check contacts/device performance first.
+4. **P3 assets:** forest/dunes/beach, then geothermal/city/lake, then fiord/stars/
+   tower, with a continuous route per batch.
+5. **P4 standalone stage:** nine areas connected without failure, pause/save/
+   cold-start/slow-load checks, then user device play.
+6. **P5 campaign:** migrate saves/access, integrate new 5-3/existing 5-4 and
+   check old routes/menus.
+7. **P6 acceptance:** refine density, transitions, audio and framing from play,
+   then record delivery.
 
-每个检查通过且有用的回退节点可以本地 commit，不限制为少量提交；不能在一堆未验证资产中反复提交没有可用状态的碎片。当前不允许 push、PR 或 merge。
+Validated useful rollback points could receive local commits without an
+artificial count limit. Avoid repeatedly committing unusable unchecked asset
+fragments. This historical authorisation excluded push, PR and merge.
 
-## 13. 验证矩阵与完成标准
+## 13. Verification and completion
 
-### 13.1 重点验证
+### 13.1 Focus areas
 
-| 项目 | 必测情形 | 通过含义 |
+| Area | Cases | Passing meaning |
 | --- | --- | --- |
-| 无陷阱 | 每景长时间无输入、朝两侧移动、任意小跳、所有潮位/喷发相位 | 没有伤害、death、强制 retry、软锁或必须等时机的门。 |
-| 三种运动 | 极低速起步、松手、反向制动、载具入/出、转场前按住输入 | 支撑和道具同步；平滑可控，入口不继承冲刺。 |
-| 转场 | 正常、资源延迟、失败、暂停、后台、覆盖前后杀进程 | 无黑帧/半成品/重复提交，恢复到唯一稳定场景。 |
-| 演出 | 完整看、提前离开、跳过、结尾暂停、已看后恢复 | NPC/主角不倒退或瞬移；不提前通关。 |
-| 图像 | 明/暗底 sprite、不同时间水面、近景遮挡、宽高比、减少动态 | 无多余碎片、拉伸、漂浮；烟火/蒸汽不糊掉关键轮廓。 |
-| 声音 | 静音、低音量、切后台、连续换景、可选 tilt 拒绝 | 无卡顿和重复提示；无需麦克风仍全程可玩。 |
-| 编号兼容 | 新安装及 §11 的全部旧档类别，双槽写入中断 | 新旧 ID 不混淆，旧完成/续玩/访问资格保留。 |
-| 旧关回归 | 5-1 船、5-2 风雪/攀爬、圆门水面/披风/存档 | 共用提取不改变已接受参数与表现。 |
+| No traps | Long idle, both directions, originally proposed small jumps, all tides/eruption phases | No damage/death/forced retry/softlock/timing gate; later no-Jump refinement applies |
+| Three travel modes | Slow start, release, reverse, mount/dismount, held input before transition | Synchronous support/props, smooth bounds, neutral arrival |
+| Transition | Normal, delayed/failed resources, pause/background, process loss before/after cover | No black/unfinished frames or duplicate commit; one stable restored scene |
+| Performance | Full playback, applicable early leave/skip, final pause, viewed-state resume | No backwards walking/teleport/early stage clear |
+| Images | Light/dark sprite backgrounds, changing water, foreground, ratios, reduced motion | No fragments/stretch/float; smoke/fireworks preserve silhouettes |
+| Audio | Mute/low volume/background/repeated transition/denied optional tilt | No stutter/repeated prompts; no required microphone |
+| Numbering/saves | Fresh and all section-11 legacy cases, interrupted dual-slot write | Correct IDs and preserved completion/resume/access |
+| Old stages | Cave boats, alpine wind/climb, round-door water/cloak/saves | Shared extraction preserves accepted defaults/appearance |
 
-新增单元/组件测试应覆盖无失败不变量、载具状态、转场事务和迁移逻辑；静态美术色值不逐条镜像成脆弱测试。必须补真实 painter capture 与动态录屏，最终完整 iPhone 体验单独记录。
+Meaningful unit/widget tests cover no-failure invariants, transport, transition
+transactions and migration, not brittle mirrors of every art colour. Add actual
+painter captures/recordings; record full iPhone acceptance separately.
 
-### 13.2 实现阶段命令
+### 13.2 Implementation commands
 
-以下是未来验证入口，不表示本次指南任务已运行游戏测试。从仓库根目录，使用仓库要求版本的 Flutter SDK：
+These were future verification entry points, not commands run by the original
+guide-writing task. From the root, using the required SDK:
 
 ```bash
 SWAYBOUND_FLUTTER_SDK=/path/to/flutter bash scripts/flutter-tool.sh analyze
@@ -423,33 +679,46 @@ SWAYBOUND_FLUTTER_SDK=/path/to/flutter bash scripts/flutter-tool.sh test --no-pu
 git diff --check
 ```
 
-新 scenic 测试目录、资产/manifest 校验与 Profile 入口在实现时建立并记录实际命令，不能将尚不存在的命令写成已通过。若共享 Dart、资源构建或合同受影响，运行 `npm run check`、`bash scripts/build-desktop-playtest.sh --test`；没有新增 Web 制作要求。真机验证使用 Profile/Release，记录设备、版本、首入/连续换景帧时间、内存峰值、完整路线与存档恢复。自动测试、安装启动和用户体验通过是三种不同证据。
+Record actual scenic test paths, asset/manifest checks and Profile entry once
+created; never mark nonexistent commands passed. Shared Dart/build/contracts
+also require `npm run check` and `bash scripts/build-desktop-playtest.sh --test`.
+No new Web authoring feature is required. Device Profile/Release evidence records
+model/version, first entry and consecutive-transition frames, peak memory, full
+route and save recovery. Automated checks, installation/launch and user
+experience are different evidence categories.
 
-### 13.3 整关验收清单
+### 13.3 Historical stage acceptance checklist
 
-- [x] 九景区全部可玩，Tekapo 湖/教堂星空与 Sky Tower 两种观景均有独立画面。
-- [ ] 所有景区保持 5-1/5-2/圆门关一致水粉语言，主角身份连贯、换装有理由。
-- [ ] 滑沙、冲浪、划船真正替代行走，有完整上下交通工具/持物动画。
-- [x] 无危险实体、坠落/溺水/热伤害、追逐、精确节拍、强制等待或硬传感器门槛。
-- [x] 无提前出现的魔法披风/画笔；未来 5-4 的赠礼顺序不受影响。
-- [ ] 左→右海浪、沙尘、Kiwi/叶幕以及其他转场实际覆盖加载，无闪黑与卡顿。
-- [ ] 地面/椅面/船/板/手/桨接触可信，无裁切残片、比例拉伸或道具悬空。
-- [ ] 新年烟火使用用户指定街面构图，塔内观景台另有正确地面与窗前视野。
-- [x] 演出可跳过、停留可结束；跳过不会直接完成本关；自动节点不弹暂停菜单。
-- [x] 新关有独立稳定 ID；原圆门关变为 5-4 后内容/hash/进度归属正确。
-- [x] 旧的未完成圆门续玩不会被新前置关锁住，未伪造新关完成记录。
-- [x] 共享代码复用与必要扩展有明确记录，未复制第四套底层引擎。
-- [ ] 真机完整体验和复验结果已记录；未完成事项明确标出。
+Later refinement can supersede the original skip/jump details below; checked
+items reflect the recorded implementation, not an all-device acceptance claim.
 
-## 14. 制作经验与证据来源
+- [x] Nine areas playable, with distinct Tekapo lake/church stars and both tower views.
+- [ ] Consistent Chapter 5 gouache, identity and justified wardrobe changes.
+- [ ] Sandboarding/surfing/rowing replace walking with complete boarding/prop motion.
+- [x] No hazards, fall/drowning/heat damage, chase, precise beats, forced time wait or hard sensor gate.
+- [x] No premature magic cloak/brush or disrupted 5-4 gift order.
+- [ ] Wave/sand/kiwi/leaf and other masks actually hide loading without black flash/stutter.
+- [ ] Ground/seat/boat/board/hand/paddle contact credible, without fragments/stretch/floating props.
+- [ ] User-selected street fireworks angle and credible interior floor/window view.
+- [x] Original implementation offered skip/leave without stage clear; automatic nodes did not open pause.
+- [x] Distinct scenic ID; renumbered round-door preserves content/hash/progress ownership.
+- [x] Old unfinished round-door resumes retain access without fake scenic clear.
+- [x] Shared reuse/extensions documented, no fourth base engine.
+- [ ] Complete physical play/retest recorded, with unfinished items explicit.
 
-| 来源 | 本指南继承的经验 |
+## 14. Lessons and evidence sources
+
+| Source | Lesson |
 | --- | --- |
-| [5-1 guide](SWAYBOUND_CHAPTER_5_LEVEL_1_GUIDE.md) | 先概念选型；严格侧视；真实船/桨/岸关系；分区与观景续玩；概念图不等于可裁切正式包。 |
-| [5-2 guide](SWAYBOUND_CHAPTER_5_LEVEL_2_GUIDE.md) | 同一主角两套装束比较；场景内近景；手部道具与身体动作；日出等景观终态与恢复。 |
-| [现圆门 guide](SWAYBOUND_CHAPTER_5_LEVEL_4_GUIDE.md) | 道具顺序、侧面运动、独立场景美术、稳定输入会话、只有最后出口才完成。 |
-| [圆门反馈](SWAYBOUND_CHAPTER_5_LEVEL_3_PLAYTEST_FEEDBACK.md)和[修订记录](SWAYBOUND_CHAPTER_5_LEVEL_3_REVISION_LOG.md) | 悬空支撑、裁切残片、持物漂移、桌体拉伸、NPC 瞬移、风像烟、提示卡顿、水面过平等都要在代表切片先检验。 |
-| [复用报告](SWAYBOUND_CHAPTER_5_REUSE_REPORT.md) | 直接复用底层与美术工具；诚实区分已共用部分和仍重复的场景编排。 |
-| [CampaignLibrary](../apps/mobile/lib/campaign/campaign_library.dart)与[CampaignProgress](../apps/mobile/lib/campaign/campaign_progress.dart) | 显示编号可变，稳定身份/内容 hash/解锁与续玩资格必须分开处理。 |
+| [5-1](SWAYBOUND_CHAPTER_5_LEVEL_1_GUIDE.md) | Select concepts first; strict side view; boat/paddle/shore contact; regional/viewing resumes; concepts are not slice-ready assets. |
+| [5-2](SWAYBOUND_CHAPTER_5_LEVEL_2_GUIDE.md) | Compare same-character outfits; in-scene close-ups; prop/body motion; sunrise outcomes/recovery. |
+| [Round-door guide](SWAYBOUND_CHAPTER_5_LEVEL_4_GUIDE.md) | Prop order, side locomotion, scene art, stable input sessions and final-exit-only completion. |
+| [Feedback](SWAYBOUND_CHAPTER_5_LEVEL_3_PLAYTEST_FEEDBACK.md) / [revision log](SWAYBOUND_CHAPTER_5_LEVEL_3_REVISION_LOG.md) | Test floating supports, crop fragments, prop drift, stretched tables, NPC teleporting, smoke-like wind, hint stutter and flat water in representative slices. |
+| [Reuse report](SWAYBOUND_CHAPTER_5_REUSE_REPORT.md) | Reuse foundations/art tools and distinguish genuinely shared systems from duplicated orchestration. |
+| [Library](../apps/mobile/lib/campaign/campaign_library.dart) / [Progress](../apps/mobile/lib/campaign/campaign_progress.dart) | Display numbering differs from stable identity, hash, unlock and resume access. |
 
-各景区中的官方链接支持景物特征；本文的路线、配色、服装、互动、转场和时间安排是设计提案，不是这些机构提供的游戏方案。用户照片是本项目明确收到的视觉参考，未经选图的草案不记为正式资产。当前待实玩调整项是路线节奏、动作接触和实现参数；已明确的“无陷阱”和已补充景点不应在后续制作中退回可选要求。
+Official links support landscape characteristics, not the proposed game route,
+palette, clothes, interactions, transitions or timing. User photographs are
+explicitly supplied visual references; unselected drafts are not production
+assets. Pacing, contacts and parameters remain subject to play, but confirmed
+no-trap scope and added destinations must not silently become optional again.
