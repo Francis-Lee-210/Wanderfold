@@ -1,0 +1,54 @@
+/* Layout adapters for current functional markup on the restored fda5841 paper UI.
+   The historical stylesheets remain the source for all unrequested presentation. */
+:root { --paper-bg: #f0e6d2; --paper-surface: #fff9ed; --paper-ink: #223c42; --paper-muted: #526864; --paper-accent: #5c8b7a; --paper-danger: #aa5250; --paper-border: #223c4233; --paper-radius: 4px; --paper-control-height: 34px; }
+.account-page { display: block; }
+.account-page > .site-header { padding-inline: clamp(20px,5vw,78px); background: #faf5e9; }
+.account-access-layout { display: grid; grid-template-columns: 1.15fr 1fr; min-height: calc(100dvh - 105px); }
+.account-story { display: flex; flex-direction: column; justify-content: center; padding-top: 22px; padding-bottom: 38px; }
+.paper-arch { width: min(100%,330px); height: auto; display: block; align-self: center; margin: 0 0 12px; }
+.account-story h1 { font-size: clamp(38px,4vw,60px); }
+.account-story-caption { margin-top: 15px; font-size: 10px; letter-spacing: 1.35px; color: #526864; }
+.account-story-caption span { margin-inline: 10px; }
+.account-form-panel { border: 0; border-radius: 0; background: transparent; }
+.account-form-panel input:disabled { opacity: .6; }
+.library-account-summary { font-size: 12px; line-height: 1.6; color: #526864; }
+.new-stage .theme-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); flex: 1; gap: 16px; }
+.new-stage .theme-choice { margin: 0; }
+.new-stage .theme-background { margin-top: 12px; }
+.new-stage .micro-copy { font-size: 12px; line-height: 1.5; }
+.stage-meta { font-size: 10px; letter-spacing: 1px; }
+.library-intro > .eyebrow { margin-bottom: 0; }
+.account-settings-intro h1 { font: clamp(38px,4vw,56px)/1.12 Georgia,serif; }
+.learn-index-toggle { display: none; }
+.learn-article { min-width: 0; }
+.learn-article > .guide-content { max-width: none; }
+.publication-draft-state { padding: 16px; margin: 18px 0; border: 1px solid #bec9b5; background: #e7e8d9; }
+.publication-draft-state span { display: block; margin-top: 8px; }
+.paper-select-trigger:focus-visible { outline: 2px solid #35565b; outline-offset: 3px; }
+@media (max-width: 700px) {
+ .account-access-layout { grid-template-columns: 1fr; }
+ .account-story { padding: 30px 26px; display: grid; grid-template-columns: 1fr 100px; align-items: center; column-gap: 12px; }
+ .account-story .paper-arch { grid-column: 2; grid-row: 1 / 5; margin: 0; width: 100%; }
+ .account-story h1 { font-size: 31px; margin: 12px 0; }
+ .account-story > p:not(.eyebrow) { font-size: 12px; margin: 0; }
+ .account-story-caption { grid-column: 1 / -1; font-size: 9px; }
+ .account-form-panel { padding: 32px 26px; }
+ .learn-index-toggle { display: inline-flex; margin: 16px 0; border: 1px solid #223c4233; }
+ .learn-index:not(.is-open) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; } }
+[data-page-focus]:focus-visible { outline: none; }
+.new-stage { display: grid; grid-template-columns: minmax(0,1fr) auto; }
+.new-stage > label { grid-column: 1 / -1; }
+.new-stage-profile { display: block; min-width: 0; }
+.new-stage .theme-fields { grid-template-columns: repeat(auto-fit,minmax(130px,1fr)); }
+.new-stage .theme-choice { min-width: 0; }
+.new-stage .micro-copy { margin: 10px 0 0; }
+@media (max-width: 480px) { .new-stage { grid-template-columns: 1fr; } .new-stage > button { justify-self: start; } }
+/* New version workflow labels/footer, spaced within the historical paper panel. */
+.saved-versions-draft { padding: 14px 0; }
+.saved-versions-draft p { margin: 0; }
+.saved-versions-draft span { display: block; margin-top: 6px; }
+.saved-version-target { display: flex; flex-wrap: wrap; gap: 8px; }
+.saved-versions-footer { padding-top: 16px; border-top: 1px solid #223c4228; }
+.saved-version-actions[hidden] { display: none; }

@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { PaperSelect } from '../ui/PaperSelect'
+import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import type { Account } from '../projects/api'
@@ -112,7 +113,7 @@ function ForumSearch({ api, accountApi }: { api: CommunityApi; accountApi: Commu
     })
   }
   return <>
-    <section className="community-intro"><p className="eyebrow">SWAYBOUND COMMUNITY</p><h1>Talk about the game.</h1><p>Share a discovery, ask about a stage, or help another player find their way.</p><div className="community-form-actions"><Link className="community-button primary-button" to="/community/forum/new">Write a post</Link><Link to="/community/rankings">Browse map rankings ↗</Link></div></section>
+    <section className="community-intro"><p className="eyebrow">WANDERFOLD COMMUNITY</p><h1>Talk about the game.</h1><p>Share a discovery, ask about a stage, or help another player find their way.</p><div className="community-form-actions"><Link className="community-button primary-button" to="/community/forum/new">Write a post</Link><Link to="/community/rankings">Browse map rankings ↗</Link></div></section>
     <form className="community-forum-search" onSubmit={search} aria-label="Search and filter conversations">
       <div className="community-search-fields"><label>Search conversations<input type="search" maxLength={80} value={query} onChange={event => setQuery(event.target.value)} placeholder="Title or post text" /></label><label>Public author name<input type="search" maxLength={60} value={author} onChange={event => setAuthor(event.target.value)} placeholder="Name shown on a post" /></label></div>
       <PublicMapPicker api={api} value={chosen} selectedPublicationId={mapId || undefined} onChange={value => { setChosen(value); setMapId(value?.id ?? '') }} label="Filter by public map" emptyLabel="All public maps" />
@@ -132,7 +133,7 @@ export function PostEditorPage({ api, account, editId }: { api: CommunityApi; ac
 function ReportForm({ api, type, id }: { api: CommunityApi; type: 'post' | 'comment' | 'review'; id: string }) {
   const [open, setOpen] = useState(false); const [reason, setReason] = useState('other'); const [details, setDetails] = useState('')
   const task = useTask(api, id)
-  return <span className="community-report-action">{!open ? <button type="button" onClick={() => setOpen(true)}>Report</button> : <form onSubmit={event => { event.preventDefault(); void task.run(() => api.reportForumContent(type, id, reason, details.trim()), () => { task.setNotice('Thanks. A moderator will review this report.'); setOpen(false) }) }}><label>Reason<select value={reason} onChange={event => setReason(event.target.value)}><option value="spam">Spam</option><option value="harassment">Harassment</option><option value="inappropriate">Inappropriate content</option><option value="other">Other</option></select></label><label>Details<textarea required minLength={5} maxLength={1000} value={details} onChange={event => setDetails(event.target.value)} /></label><button disabled={task.busy}>Send report</button><button type="button" onClick={() => setOpen(false)}>Cancel</button><Feedback {...task} /></form>}{task.notice && <span role="status">{task.notice}</span>}</span>
+  return <span className="community-report-action">{!open ? <button type="button" onClick={() => setOpen(true)}>Report</button> : <form onSubmit={event => { event.preventDefault(); void task.run(() => api.reportForumContent(type, id, reason, details.trim()), () => { task.setNotice('Thanks. A moderator will review this report.'); setOpen(false) }) }}><label>Reason<PaperSelect aria-label="Reason" value={reason} onChange={event => setReason(event.target.value)}><option value="spam">Spam</option><option value="harassment">Harassment</option><option value="inappropriate">Inappropriate content</option><option value="other">Other</option></PaperSelect></label><label>Details<textarea required minLength={5} maxLength={1000} value={details} onChange={event => setDetails(event.target.value)} /></label><button disabled={task.busy}>Send report</button><button type="button" onClick={() => setOpen(false)}>Cancel</button><Feedback {...task} /></form>}{task.notice && <span role="status">{task.notice}</span>}</span>
 }
 
 function ReplyForm({ postId, api, account, reply, available, onCancel, onCreated }: { postId: string; api: CommunityApi | null; account: Account | null | undefined; reply: ForumComment | null; available: boolean; onCancel: () => void; onCreated: () => void }) {
@@ -171,9 +172,19 @@ export function PostPage(props: PostPageProps) {
 function FloorEditor({ item, postId, api, available, onSaved, onCancel }: { item: ForumComment; postId: string; api: CommunityApi | null; available: boolean; onSaved: (item: ForumComment) => void; onCancel: () => void }) {
   const [body, setBody] = useState(item.body)
   const [baseline, setBaseline] = useState(item.body)
+  const input = useRef<HTMLTextAreaElement>(null)
+  const focused = useRef(false)
   const task = useTask(api, item.id)
   const { confirmDiscard } = useCommunityLeave()
   useCommunityDirty(body !== baseline)
+  useEffect(() => {
+    // The retained editor lives below the floors; reveal it once without moving
+    // focus again when the same draft survives a session check or reload.
+    if (!input.current || focused.current) return
+    focused.current = true
+    input.current.focus({ preventScroll: true })
+    input.current.scrollIntoView?.({ block: 'center' })
+  }, [api, available, item.deleted, item.hidden, item.mine])
   if (!api) return <section className="community-reply-composer"><p role="status">Confirm your account to continue this floor edit.</p></section>
   if (!available || item.deleted || item.hidden || !item.mine) return <section className="community-reply-composer"><p>This floor can no longer be edited. Your unsaved text is retained until you leave.</p><button type="button" onClick={() => confirmDiscard(onCancel)}>Close floor edit</button></section>
   function save(event: FormEvent) {
@@ -191,7 +202,7 @@ function FloorEditor({ item, postId, api, available, onSaved, onCancel }: { item
     }, value => { setBaseline(value.body); onSaved(value); task.setNotice('Saved floor reloaded. Your edit is retained.') })
   }
   return <form className="community-reply-composer" onSubmit={save}>
-    <label>Edit floor #{item.floorNumber}<textarea required minLength={1} maxLength={3000} rows={4} value={body} onChange={event => setBody(event.target.value)} disabled={task.busy} /></label>
+    <label>Edit floor #{item.floorNumber}<textarea ref={input} required minLength={1} maxLength={3000} rows={4} value={body} onChange={event => setBody(event.target.value)} disabled={task.busy} /></label>
     <div className="community-form-actions"><button className="primary-button" disabled={task.busy || !body.trim()}>{task.error ? 'Retry floor edit' : 'Save floor edit'}</button><button type="button" disabled={task.busy} onClick={() => confirmDiscard(onCancel)}>Cancel edit</button>{task.error && <button type="button" disabled={task.busy} onClick={reload}>Reload saved floor</button>}</div>
     <Feedback {...task} />
   </form>

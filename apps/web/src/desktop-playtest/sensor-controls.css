@@ -1,9 +1,4 @@
 .sensor-channel { margin-bottom: 22px; }
-.sensor-wind-target { margin: 0 0 16px; padding: 10px 12px; border: 1px solid #9d803e; }
-.sensor-wind-target legend { color: #223c42; font-weight: 600; padding: 0 4px; }
-.sensor-wind-target label { display: grid; gap: 5px; }
-.sensor-wind-target select { width: 100%; min-height: 36px; color: #223c42; background: #fffaf0; }
-.sensor-wind-target p { margin: 8px 0 0; color: #526864; font-size: 11px; }
 .sensor-channel .desktop-playtest-channel { margin-bottom: 9px; }
 .sensor-channel .desktop-playtest-channel > label { display: block; }
 .sensor-input-status { color: #526864; font-size: 11px; margin-top: 8px; min-height: 3em; }
@@ -28,3 +23,9 @@
 /* Input blur changes feedback before pointerup. Keep later Help targets still. */
 .sensor-responder-status { min-height: 4.5em; }
 .sensor-responder progress { width: 100%; height: 8px; accent-color: #5c8b7a; margin-top: 6px; }
+
+/* Targeted wind controls added after the paper-style baseline. */
+.sensor-wind-target { margin: 0 0 16px; padding: 10px 12px; border: 1px solid #9d803e; }
+.sensor-wind-target legend { color: #223c42; font-weight: 600; padding: 0 4px; }
+.sensor-wind-target label { display: grid; gap: 5px; }
+.sensor-wind-target p { margin: 8px 0 0; color: #526864; font-size: 11px; }

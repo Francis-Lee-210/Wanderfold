@@ -5,6 +5,7 @@ import { errorMessage, localApi, RequestError } from '../projects/api'
 import type { Account } from '../projects/api'
 import { SiteHeader } from '../ui/SiteHeader'
 import { PasswordField } from './PasswordField'
+import { PaperArch } from '../ui/PaperArch'
 import { communityReturnTo } from '../community/signin-return'
 
 type Mode = 'signin' | 'signup' | 'verifyPending' | 'requestReset' | 'reset'
@@ -119,7 +120,7 @@ export function AuthGate({ onAuthenticated, resetToken, onResetComplete, returnT
   return <main className="account-page">
     <SiteHeader active="signin" />
     <div className="account-access-layout">
-    <section className="account-story"><h1>A blank page.{' '}<br/>A world of your own.</h1><p>Build a stage with paths, light and colour. Try it, refine it, and share it.</p></section>
+    <section className="account-story"><PaperArch /><p className="eyebrow">A SMALL STAGE. A WORLD IN MOTION.</p><h1>Wander further. <br/>Unfold your world.</h1><p>Follow the light on your phone. Bring a little of that wonder back to a page of your own.</p><span className="account-story-caption">PLAY ON MOBILE <span aria-hidden="true">·</span> CREATE ON THE WEB</span></section>
     <section className="account-form-panel" aria-label="Account access" aria-busy={busy}><h2 data-page-focus tabIndex={-1}>{({ signin: 'Sign in', signup: 'Create account', verifyPending: registeredWithEmail ? (import.meta.env.PROD ? 'Check your email inbox.' : 'Check your local inbox.') : 'Ready to sign in.', requestReset: 'Recover your password', reset: 'Set a new password' })[mode]}</h2><p>{mode === 'signup' ? 'Choose how you want to sign in.' : mode === 'signin' ? 'Open your saved stages with your username or email.' : mode === 'verifyPending' ? registeredWithEmail ? 'Verify your email, then sign in to your workshop.' : 'Use your username and password to open your workshop.' : 'Password recovery is available only for accounts with an email address.'}</p>
       {mode !== 'verifyPending' && <form ref={form} onSubmit={event => { void submit(event) }}><fieldset disabled={busy}>
         {mode === 'signup' && <div className="registration-method" role="group" aria-label="Registration method">{([['username', 'Username'], ['email', 'Email'], ['both', 'Username + email']] as const).map(([value, label]) => <label key={value}><input type="radio" name="registrationMethod" value={value} checked={registrationMethod === value} onChange={() => { setRegistrationMethod(value); setError('') }} />{label}</label>)}</div>}

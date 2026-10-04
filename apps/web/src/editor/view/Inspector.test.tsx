@@ -1,4 +1,5 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { paperOptionLabels } from '../../test/paper-select'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import type { ComponentProps } from 'react'
 import { afterEach, expect, it, vi } from 'vitest'
 import { COMPONENTS, COMPONENT_KINDS, componentDefaults } from '@journalocracy/contracts'
@@ -101,7 +102,7 @@ it('filters wind sources by version and axis and upgrades only the selected lega
   }
   const inspector = () => <Inspector snapshot={model.getSnapshot()} model={model} run={action => { action() }} placingShore={false} onPlaceShore={() => {}} resize={resize} onHelp={() => {}} onFocusTitle={() => {}} />
   const view = render(inspector())
-  const options = () => within(screen.getByRole('combobox', { name: 'Processed channel' })).getAllByRole('option').map(item => item.textContent)
+  const options = () => paperOptionLabels(screen.getByRole('combobox', { name: 'Processed channel' }))
   expect(options()).toEqual(['Left/right tilt', 'Relative sound level'])
   expect(screen.queryByRole('button', { name: 'Place Marked shore on map' })).not.toBeInTheDocument()
   expect(screen.queryByRole('spinbutton', { name: 'Area width' })).not.toBeInTheDocument()

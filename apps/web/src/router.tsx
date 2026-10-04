@@ -10,7 +10,7 @@ export const appRoutes: RouteObject[] = [{ element: <RouteLayout />, children: [
   { path: '/learn', caseSensitive: true, element: <LearnPage /> },
   ...communityRoutes.map(route => ({ ...route, element: <CommunityEntry /> })),
   // Keep the historical Workshop fallback for unknown and malformed project URLs.
-  ...['/', '/account', '/reset-password', '/projects/:id', '*'].map(path => ({ path, caseSensitive: true, element: <WorkshopApp /> })),
+  ...['/', '/projects', '/account', '/reset-password', '/projects/:id', '*'].map(path => ({ path, caseSensitive: true, element: <WorkshopApp /> })),
 ] }]
 
 export function createAppRouter() { return createBrowserRouter(appRoutes) }

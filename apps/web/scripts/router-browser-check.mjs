@@ -63,7 +63,7 @@ try {
         else { status = 404; value = { code: 'NOT_FOUND', message: path } }
         await route.fulfill({ status, headers, contentType: 'application/json', body: JSON.stringify(value) })
       })
-      await page.goto(origin)
+      await page.goto(origin + '/projects')
       await page.getByRole('button', { name: 'Create stage', exact: true }).waitFor()
       await page.getByRole('link', { name: 'Account settings' }).click()
       await page.getByRole('heading', { name: 'Account settings' }).waitFor()
@@ -95,7 +95,7 @@ try {
       await page.getByRole('link', { name: document.title, exact: true }).click()
       await page.getByRole('heading', { name: document.title, exact: true }).waitFor()
       await page.getByRole('link', { name: 'Learn', exact: true }).click()
-      await page.getByRole('heading', { name: 'Learn', level: 1, exact: true }).waitFor()
+      await page.getByRole('heading', { name: 'A little curiosity. A world to discover.', level: 1, exact: true }).waitFor()
       await page.getByRole('link', { name: 'Meet the traveller: movement and jump' }).click()
       await page.getByRole('heading', { name: 'Meet the traveller: movement and jump' }).waitFor()
       await page.getByRole('link', { name: 'Map size and the grid' }).click()
@@ -156,7 +156,7 @@ try {
         const leave = scenario.startsWith('leave'), fail = scenario.endsWith('fail')
         if (leave) {
           await page.getByRole('link', { name: 'Learn', exact: true }).click()
-          await page.getByRole('heading', { name: 'Learn', level: 1, exact: true }).waitFor()
+          await page.getByRole('heading', { name: 'A little curiosity. A world to discover.', level: 1, exact: true }).waitFor()
         }
         const received = page.waitForResponse(response => new URL(response.url()).pathname === '/api/auth/sign-out' && response.request().method() === 'POST')
         release(!fail)
@@ -167,7 +167,7 @@ try {
           // asserting that an obsolete callback did not replace the page.
           await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
           assert.equal(new URL(page.url()).pathname, '/learn')
-          await page.getByRole('heading', { name: 'Learn', level: 1, exact: true }).waitFor()
+          await page.getByRole('heading', { name: 'A little curiosity. A world to discover.', level: 1, exact: true }).waitFor()
           assert.equal(await page.getByRole('alert').count(), 0)
           if (!fail) await page.screenshot({ path: `${evidence}/${name.toLowerCase()}-late-sign-out.png`, fullPage: true })
         } else if (fail) {

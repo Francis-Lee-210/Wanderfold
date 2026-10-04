@@ -1,23 +1,14 @@
-/* Dialogs keep their title and dismissal controls outside the scroll region. */
-.paper-dialog:not(dialog), dialog.paper-dialog[open] { display: flex; flex-direction: column; }
-.paper-dialog { position: relative; min-width: 0; padding: 0; overflow: hidden; color: var(--paper-ink, #223C42); background: var(--paper-surface, #FFF9ED); border: 1px solid var(--paper-border, #C1C9B8); border-radius: var(--paper-radius, 12px); max-height: calc(100dvh - 40px); box-shadow: 0 18px 70px #152c3240; }
-.paper-dialog > .paper-dialog__header { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 24px; border-bottom: 1px solid var(--paper-border, #C1C9B8); background: var(--paper-surface, #FFF9ED); }
-.paper-dialog__header h2 { font: 30px/1.15 Georgia, serif; margin: 4px 0 0; overflow-wrap: anywhere; }
-.paper-dialog__header .eyebrow { color: var(--paper-muted, #526864); font-size: 12px; letter-spacing: 0; margin: 0; }
-.paper-dialog__header-actions { display: flex; align-items: center; flex: 0 0 auto; gap: 8px; }
-.paper-dialog__body-shell { position: relative; display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; }
-.paper-dialog > .paper-dialog__body, .paper-dialog__body-shell > .paper-dialog__body { flex: 1 1 auto; min-height: 0; min-width: 0; overflow-y: auto; overscroll-behavior: contain; padding: 24px; }
-.paper-dialog .guide-sidebar { position: absolute; top: 0; right: 0; bottom: 0; width: min(30rem, 100%); }
-.paper-dialog .guide-footnote { font-size: 12px; }
-.paper-dialog .community-map figcaption { font-size: 12px; }
-.paper-dialog button, .paper-dialog input, .paper-dialog select, .paper-dialog textarea { font-size: 14px; }
-/* Contextual help keeps its shared circular dimensions inside native dialogs. */
-.paper-dialog button:not(.guide-help-button) { min-height: var(--paper-control-height, 40px); }
-.paper-dialog p { line-height: 1.55; }
-.paper-dialog :focus-visible { outline: 3px solid var(--paper-accent, #5C8B7A); outline-offset: 3px; }
+/* Structural support for current dialog/help markup. Surface, spacing and type
+   come from the restored pre-branding application stylesheets. */
+.paper-dialog { position: relative; min-width: 0; }
+.paper-dialog__header-actions { display: flex; align-items: center; gap: 8px; }
+.paper-dialog__body-shell { position: relative; min-width: 0; }
+.paper-dialog .guide-sidebar { position: absolute; inset: 0 0 0 auto; width: min(30rem,100%); }
+.desktop-playtest-body.desktop-playtest-body--movement { grid-template-columns: minmax(0,1fr); }
+.desktop-playtest-movement-note { padding: 0 18px 14px; margin: 0; color: #526864; font-size: 12px; }
 @media (max-width: 700px) {
-  .paper-dialog { max-height: calc(100dvh - 20px); }
-  .paper-dialog > .paper-dialog__header { padding: 16px; gap: 12px; flex-wrap: nowrap; }
-  .paper-dialog__header h2 { font-size: 25px; }
-  .paper-dialog > .paper-dialog__body, .paper-dialog__body-shell > .paper-dialog__body { padding: 16px; }
+ .desktop-playtest-body { grid-template-columns: minmax(0,1fr); }
+ .desktop-playtest-controls { border-left: 0; border-top: 1px solid #223c4226; }
+ .desktop-playtest-header button { max-width: 40%; white-space: normal; }
+ .desktop-playtest-scene, .desktop-playtest-scene canvas { min-height: 200px; }
 }

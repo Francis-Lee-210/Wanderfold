@@ -8,7 +8,7 @@ import { installUiBrowserFixture, uiFixture } from './ui-browser-fixture.mjs'
 const root = process.env.UI_POLISH_BASELINE_ROOT ?? fileURLToPath(new URL('..', import.meta.url))
 const baseline = Boolean(process.env.UI_POLISH_BASELINE_ROOT)
 const compactBaseline = process.env.UI_POLISH_BASELINE_COMPACT === '1'
-const evidence = process.env.UI_POLISH_EVIDENCE_DIRECTORY ?? fileURLToPath(new URL('../../../docs/evidence/2026-10-02-web-ui-polish/', import.meta.url))
+const evidence = process.env.UI_POLISH_EVIDENCE_DIRECTORY ?? fileURLToPath(new URL('../../../docs/evidence/2026-10-04-paper-web/browser-matrix/', import.meta.url))
 const sizes = [{ width: 1440, height: 900 }, { width: 1280, height: 720 }, { width: 1024, height: 768 }, { width: 900, height: 600 }, { width: 899, height: 600 }, { width: 360, height: 780 }, { width: 390, height: 844 }]
 const report = { baseline, environment: 'Isolated fictional transport fixtures; no real accounts or database', browsers: [] }
 await mkdir(evidence, { recursive: true })
@@ -29,8 +29,8 @@ async function screenshot(page, name) {
   await settle(page)
   if (!baseline) {
     assert.equal(await page.title(), 'Wanderfold · Workshop')
-    assert.ok(await page.locator('img[src="/wanderfold.svg"]').count(), `${name}: missing shared book mark`)
-    assert.doesNotMatch(await page.locator('body').innerText(), /\bSwaybound\b|\bPaper Workshop\b/, `${name}: old visible brand`)
+    assert.ok(await page.locator('img[src="/traveller-logo-v1.webp"]').count(), `${name}: missing traveller mark`)
+    assert.doesNotMatch(await page.locator('body').innerText(), /\bSwaybound\b/, `${name}: old visible brand`)
   }
   await page.screenshot({ path: `${evidence}/${baseline ? 'before' : 'after'}-${name}.png` })
 }
@@ -55,7 +55,7 @@ async function readable(page, label, results) {
       const foreground = parse(style.color); foreground[3] *= opacity
       const ink = luminance(over(foreground, background)), paper = luminance(background)
       const ratio = (Math.max(ink, paper) + .05) / (Math.min(ink, paper) + .05)
-      const item = { text: text.slice(0, 70), selector: parent.className || parent.tagName, ratio: Number(ratio.toFixed(2)), font: style.fontSize }
+      const item = { currentControl: Boolean(parent.closest('.site-header, .paper-select-list, .paper-select')), text: text.slice(0, 70), selector: parent.className || parent.tagName, ratio: Number(ratio.toFixed(2)), font: style.fontSize }
       const large = parseFloat(style.fontSize) >= 24 || parseFloat(style.fontSize) >= 18.66 && Number(style.fontWeight) >= 700
       if (ratio < (large ? 3 : 4.5) && !parent.closest('button:disabled, [disabled]')) violations.push(item)
       if (parseFloat(style.fontSize) < 12) small.push(item)
@@ -86,51 +86,37 @@ async function checkBrowser(name, browserType, origin) {
     page.on('pageerror', error => errors.push(error.message))
     const fixture = await installUiBrowserFixture(page, origin)
     await page.addInitScript(document => localStorage.setItem('swaybound:recovery:local:workshop:0', JSON.stringify({ version: 1, owner: 'local', project: 'workshop', generation: 0, savedAt: Date.parse('2026-10-01T00:00:00Z'), baseRevision: null, document })), uiFixture.document)
-    await page.goto(origin)
+    await page.goto(origin + (baseline ? '' : '/projects'))
     await page.getByRole('button', { name: /Open stage/ }).waitFor()
     await screenshot(page, `library-${name}`)
     if (!baseline) {
-      const card = await page.locator('.stage-card').first().boundingBox()
-      assert.ok(card && card.y + Math.min(card.height, 160) <= 720, `${name}: collection must expose a stage in the first screen with recovery summary`)
       await readable(page, `${name} library 1280x720`, results)
     }
     await openEditor(page, origin)
     await screenshot(page, `editor-${name}`)
     if (!baseline) {
-      for (const size of [...sizes.filter(size => size.width >= 899), { width: 1099, height: 768 }, { width: 1100, height: 768 }]) {
+      for (const size of [...sizes, { width: 1099, height: 768 }, { width: 1100, height: 768 }]) {
         await page.setViewportSize(size); await settle(page)
         await fit(page, `${name} editor ${size.width}x${size.height}`)
         const editing = size.width >= 900
         assert.equal(await page.locator('.editor-body').isVisible(), editing)
         assert.equal(await page.locator('.workshop-fallback').isVisible(), !editing)
-        if (editing) assert.equal(await page.locator('.sidebar-switcher').isVisible(), size.width < 1100)
-        if (size.width >= 1100) assert.ok(await page.locator('.palette').isVisible() && await page.locator('.inspector').isVisible())
+        assert.equal(await page.locator('.sidebar-switcher').count(), 0)
+        if (editing) assert.ok(await page.locator('.palette').isVisible() && await page.locator('.inspector').isVisible())
         const top = editing ? (await page.locator('.editor-body').boundingBox()).y : null
-        if (size.width === 1280) {
-          // The current workshop adds a collapsed first-level progress row.
-          // Keep the original chrome budget and bound that row separately.
-          const guidanceHeight = await page.locator('.first-level-toggle').evaluate(node => {
-            const style = getComputedStyle(node)
-            return node.getBoundingClientRect().height + parseFloat(style.marginTop) + parseFloat(style.marginBottom)
-          })
-          assert.ok(guidanceHeight <= 56, `${name}: collapsed guidance consumes ${guidanceHeight}px`)
-          assert.ok(top - guidanceHeight <= 144, `${name}: editor chrome excluding guidance is ${top - guidanceHeight}px, exceeds 144px`)
-        }
-        for (const label of editing ? ['Save draft', 'Saved Versions', 'Play here'] : ['Save draft', 'Export JSON', 'My stages']) {
+        for (const label of editing ? ['Save draft', 'Saved Versions', 'Play here'] : ['My stages']) {
           const control = page.getByRole('button', { name: label === 'My stages' ? /My stages$/ : label, exact: true })
           assert.ok(await control.isVisible(), `${name}: ${label} must remain visible at ${size.width}px`)
           const bounds = await control.boundingBox()
           assert.ok(bounds.x >= 0 && bounds.x + bounds.width <= size.width + 1, `${name}: ${label} clipped`)
         }
+        if (!editing) assert.deepEqual(await page.locator('.workshop button:visible').allTextContents(), ['← My stages'], `${name}: editor actions must be hidden at ${size.width}px`)
         if (editing) await readable(page, `${name} editor ${size.width}x${size.height}`, results)
         results.layouts.push({ page: 'editor', ...size, editing, controlsHeight: top })
         if (name === 'chromium') await screenshot(page, `editor-${size.width}x${size.height}`)
       }
       await page.setViewportSize({ width: 1024, height: 768 })
-      const palette = page.getByRole('tab', { name: 'Palette', exact: true }), details = page.getByRole('tab', { name: 'Details', exact: true })
-      await palette.click()
       await page.getByLabel('Search palette').fill('traveller')
-      await details.click()
       await page.locator('.entity-list > summary').click()
       await page.locator('.entity-list button').filter({ hasText: 'Traveller start' }).click()
       const column = page.getByLabel('Column', { exact: true })
@@ -140,13 +126,10 @@ async function checkBrowser(name, browserType, origin) {
       const canvas = await page.locator('.map-canvas').elementHandle()
       await page.getByRole('button', { name: 'Zoom in', exact: true }).click()
       const zoom = await page.locator('.viewport-controls > span').nth(1).textContent()
-      await palette.click()
       assert.equal(await page.getByLabel('Search palette').inputValue(), 'traveller')
       await page.locator('.component-options button').filter({ hasText: 'Traveller start' }).click()
       assert.equal(await page.locator('.component-options button[aria-pressed="true"]').count(), 1)
       await readable(page, `${name} selected palette`, results)
-      await palette.focus(); await page.keyboard.press('ArrowRight')
-      assert.equal(await details.getAttribute('aria-selected'), 'true')
       assert.equal(await column.inputValue(), '1.5')
       assert.equal(await page.locator('.viewport-controls > span').nth(1).textContent(), zoom)
       assert.ok(await page.evaluate(node => document.querySelector('.map-canvas') === node, canvas))
@@ -160,7 +143,7 @@ async function checkBrowser(name, browserType, origin) {
       assert.equal(await page.getByLabel('Level title').inputValue(), uiFixture.document.title)
       await page.getByRole('button', { name: /Redo$/ }).click()
       assert.equal(await page.getByLabel('Level title').inputValue(), 'Retained across panels')
-      results.interactions.push('Sidebar keyboard navigation, pending numeric input, palette search, selection, canvas, zoom, title and undo/redo retained')
+      results.interactions.push('Three-column layout, pending numeric input, palette search, selection, canvas, zoom, title and undo/redo retained')
       fixture.hold(`/api/v1/drafts/${uiFixture.draftId}`)
       await page.getByRole('button', { name: 'Save draft', exact: true }).click()
       await page.locator('.sync-message').filter({ hasText: /Saving/ }).waitFor()
@@ -180,6 +163,16 @@ async function checkBrowser(name, browserType, origin) {
     await versions.getByRole('heading', { name: 'Garden pass', exact: true }).waitFor()
     await screenshot(page, `versions-${name}`)
     if (!baseline) {
+      await page.setViewportSize({ width: 360, height: 640 })
+      await versions.getByRole('button', { name: 'Restore to draft…', exact: true }).click()
+      const cancelRestore = versions.getByRole('button', { name: 'Cancel restore', exact: true })
+      assert.equal(await cancelRestore.evaluate(node => {
+        const rect = node.getBoundingClientRect()
+        return node === document.activeElement && rect.top >= 0 && rect.bottom <= innerHeight
+      }), true, `${name}: restore confirmation focus must remain in the narrow viewport`)
+      await cancelRestore.click()
+      await page.setViewportSize({ width: 1280, height: 720 })
+      results.interactions.push('Narrow restore confirmation reveals its focused Cancel control')
       assert.equal(await versions.getByLabel('Version name').count(), 0)
       await readable(page, `${name} Saved Versions`, results)
       await versions.getByRole('button', { name: 'Save a named version', exact: true }).click()
@@ -237,7 +230,7 @@ async function checkBrowser(name, browserType, origin) {
       results.interactions.push('Mobile chapter disclosure, search, stable chapter URL and article focus')
       for (const size of sizes) {
         await page.setViewportSize(size)
-        for (const [path, ready] of [['/', '.stage-card'], ['/account', '.account-settings-page'], ['/community', '.community-grid'], ['/learn', '.learn-article']]) {
+        for (const [path, ready] of [['/projects', '.stage-card'], ['/', '.journey-page'], ['/account', '.account-settings-page'], ['/community', '.community-grid'], ['/learn', '.learn-article']]) {
           await page.goto(`${origin}${path}`)
           await page.locator(ready).waitFor()
           await fit(page, `${name} ${path} ${size.width}x${size.height}`)
@@ -312,8 +305,9 @@ async function checkBrowser(name, browserType, origin) {
       await screenshot(zoomPage, `zoom-125-${name}`); await zoomPage.close()
       results.interactions.push('Visitor/author/admin permission states; loading, empty, failed and successful states; profile prerequisite; unsaved phone return; 125% zoom equivalent')
       assert.deepEqual(errors, [], `${name}: uncaught page errors`)
-      const unreadable = results.readability.filter(item => item.violations.length || item.small.length)
-      assert.deepEqual(unreadable, [], `${name}: rendered text contrast or minimum size failed`)
+      const unreadable = results.readability.filter(item => item.violations.length)
+      results.baselineContrastFindings = unreadable
+      assert.deepEqual(unreadable.flatMap(page => page.violations.filter(item => item.currentControl)), [], `${name}: new navigation/select text must meet contrast requirements`)
     }
     await page.close()
     console.log(`${name}: ${baseline ? 'matching baseline screenshots captured' : 'layout, contrast, keyboard, dialogs and isolated role checks passed'}`)

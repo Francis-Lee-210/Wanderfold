@@ -1,4 +1,5 @@
 import './App.css'
+import { JourneyHome } from './home/JourneyHome'
 import { clearPlaytestAccess, retainPlaytestOwner } from './playtests/access-vault'
 import './account/account.css'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -106,7 +107,7 @@ export default function WorkshopApp() {
         if (leaveGuardRef.current && !await leaveGuardRef.current()) { setError('The account session changed. Export the open map before leaving; browser recovery could not preserve the latest edits. Database saves are disabled.'); return }
         if (ticket !== generation.current || !stillCurrent()) return
         const current = viewRef.current
-        if (current.type === 'project' && current.record) { cancelNavigation(); bypassLeave.current = true; void routerNavigate('/', { replace: true }); bypassLeave.current = false }
+        if (current.type === 'project' && current.record) { cancelNavigation(); bypassLeave.current = true; void routerNavigate('/projects', { replace: true }); bypassLeave.current = false }
       }
       knownAccount.current = next; setAccount(next); markSession(true); setError('')
       return next
@@ -170,7 +171,7 @@ export default function WorkshopApp() {
     cancelNavigation()
     bypassLeave.current = discardRecovery
     if (!discardRecovery && (window.history.state?.idx ?? 0) > 0) void routerNavigate(-1)
-    else void routerNavigate('/')
+    else void routerNavigate('/projects')
     bypassLeave.current = false
     setError('')
   }
@@ -193,5 +194,5 @@ export default function WorkshopApp() {
   // Consuming a reset token must preserve AuthGate's completion notice.
   // A new router visit still remounts the form through view.key.
   const currentProjectId = view.type === 'project' ? view.id : null
-  return <>{navigationBusy && <div className="session-error" role="status">Saving browser recovery before navigation…<button onClick={cancelNavigation}>Keep editing</button></div>}{error && <div className="session-error" role="alert">{error}<button onClick={() => { void checkConnection() }}>Check connection / session</button></div>}{account === undefined ? <main className="opening-workshop" role="status">Opening your workshop…</main> : currentProjectId && account && view.type === 'project' && view.record ? <ProjectEditor key={view.key} account={account} record={view.record} leaveGuardRef={leaveGuardRef} sessionValid={sessionValid} onOpen={open} onBack={back} /> : currentProjectId && account && view.type === 'project' ? <main className="opening-workshop" role="status">{navigationBusy ? 'Saving browser recovery before navigation…' : error ? <><p>This project link could not be opened in this account.</p><button onClick={() => back()}>My stages</button></> : 'Opening this Working Draft…'}</main> : account && !entry.token ? <>{view.type === 'account' ? <AccountSettings key={`${account.id}:${view.key}`} account={account} accessAvailable={sessionValid} onChanged={identityChanged} onSignOut={signOut} emailLinkReturned={entry.emailLinkReturned} /> : <ProjectLibrary key={`${account.id}-${view.key}`} account={account} accessAvailable={sessionValid} onOpen={open} onSignOut={signOut} />}{!sessionValid && <p className="opening-workshop" role="status">Checking account access…</p>}</> : <>{entry.error && <p className="session-error" role="alert">{entry.error}. Request a new verification or recovery link below.</p>}{(entry.verified || entry.emailLinkReturned) && !entry.error && <p className="verification-banner" role="status">Verification link returned. Sign in to let the server confirm your email and session.</p>}<AuthGate key={view.key} returnTo={entry.returnTo} resetToken={entry.token} onResetComplete={async () => { changed(); await refreshAccount(); setEntry(current => ({ ...current, token: null })) }} onAuthenticated={authenticated} /></>}</>
+  return <>{navigationBusy && <div className="session-error" role="status">Saving browser recovery before navigation…<button onClick={cancelNavigation}>Keep editing</button></div>}{error && <div className="session-error" role="alert">{error}<button onClick={() => { void checkConnection() }}>Check connection / session</button></div>}{account === undefined ? <main className="opening-workshop" role="status">Opening your workshop…</main> : currentProjectId && account && view.type === 'project' && view.record ? <ProjectEditor key={view.key} account={account} record={view.record} leaveGuardRef={leaveGuardRef} sessionValid={sessionValid} onOpen={open} onBack={back} /> : currentProjectId && account && view.type === 'project' ? <main className="opening-workshop" role="status">{navigationBusy ? 'Saving browser recovery before navigation…' : error ? <><p>This project link could not be opened in this account.</p><button onClick={() => back()}>My stages</button></> : 'Opening this Working Draft…'}</main> : account && !entry.token ? <>{view.type === 'home' ? <JourneyHome account={account} onSignOut={signOut} accessAvailable={sessionValid} /> : view.type === 'account' ? <AccountSettings key={`${account.id}:${view.key}`} account={account} accessAvailable={sessionValid} onChanged={identityChanged} onSignOut={signOut} emailLinkReturned={entry.emailLinkReturned} /> : <ProjectLibrary key={`${account.id}-${view.key}`} account={account} accessAvailable={sessionValid} onOpen={open} onSignOut={signOut} />}{!sessionValid && <p className="opening-workshop" role="status">Checking account access…</p>}</> : <>{entry.error && <p className="session-error" role="alert">{entry.error}. Request a new verification or recovery link below.</p>}{(entry.verified || entry.emailLinkReturned) && !entry.error && <p className="verification-banner" role="status">Verification link returned. Sign in to let the server confirm your email and session.</p>}<AuthGate key={view.key} returnTo={entry.returnTo} resetToken={entry.token} onResetComplete={async () => { changed(); await refreshAccount(); setEntry(current => ({ ...current, token: null })) }} onAuthenticated={authenticated} /></>}</>
 }

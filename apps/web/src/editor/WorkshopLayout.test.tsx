@@ -26,37 +26,28 @@ function open() {
   return draft.model
 }
 function resize(next: number) { width = next; act(() => { window.dispatchEvent(new Event('resize')) }) }
-function summary(label: string) { return screen.getByText(label, { selector: 'summary' }) }
 
-describe('compact editor presentation', () => {
-  it('keeps save, versions and play direct while grouping document, sharing and help actions', () => {
+describe('restored paper editor presentation', () => {
+  it('keeps document, sharing and help actions directly accessible', () => {
     open()
-    for (const label of ['Save draft', 'Saved Versions', 'Play here']) expect(screen.getByRole('button', { name: label }).closest('details')).toBeNull()
-    expect(summary('File').closest('details')).not.toHaveAttribute('open')
-    expect(summary('Share').closest('details')).not.toHaveAttribute('open')
-    expect(summary('Help').closest('details')).not.toHaveAttribute('open')
-    fireEvent.click(summary('File'))
-    for (const label of ['Export JSON', 'Import JSON', 'New sheet', 'Duplicate level']) expect(within(summary('File').closest('details')!).getByRole('button', { name: label })).toBeInTheDocument()
-    summary('File').focus(); fireEvent.keyDown(summary('File'), { key: 'Escape' })
-    expect(summary('File').closest('details')).not.toHaveAttribute('open')
-    expect(summary('File')).toHaveFocus()
-    fireEvent.click(summary('Help'))
-    expect(screen.getByRole('button', { name: 'First level guide' })).toBeInTheDocument()
+    for (const name of ['Save draft', 'Saved Versions', 'Play here', 'Export JSON', 'Import JSON', 'New sheet', 'Duplicate level', 'Publish', 'First level guide']) {
+      expect(screen.getByRole('button', { name }).closest('details')).toBeNull()
+    }
+    expect(screen.queryByRole('tablist', { name: 'Editor side panel' })).not.toBeInTheDocument()
   })
 
-  it('keeps map size collapsed and preserves field, search, selection, canvas and history across sidebar and viewport switches', () => {
+  it('keeps map size collapsed and preserves field, search, selection, canvas and history across viewport switches', () => {
     resize(1000)
     const model = open()
     const palette = screen.getByRole('complementary', { name: 'Tile palette' })
     const inspector = screen.getByRole('complementary', { name: 'Map inspector' })
     expect(palette).not.toHaveAttribute('inert')
-    expect(inspector).toHaveAttribute('inert')
+    expect(inspector).not.toHaveAttribute('inert')
     expect(screen.getByText(/^Map size/, { selector: 'summary' }).closest('details')).not.toHaveAttribute('open')
     fireEvent.change(screen.getByRole('searchbox', { name: 'Search palette' }), { target: { value: 'lantern' } })
     let id = ''
     act(() => { id = model.place('checkpoint', { x: 8, y: 8 }); model.select([id]); model.setTitle('History title'); model.undo() })
-    expect(screen.getByRole('tab', { name: 'Details' })).toHaveAttribute('aria-selected', 'true')
-    expect(palette).toHaveAttribute('inert'); expect(inspector).not.toHaveAttribute('inert')
+    expect(palette).not.toHaveAttribute('inert'); expect(inspector).not.toHaveAttribute('inert')
     fireEvent.click(screen.getByText(/^Map size/, { selector: 'summary' })); fireEvent.click(screen.getByText('Advanced', { selector: 'summary' }))
     const columns = screen.getByLabelText('Map columns')
     fireEvent.change(columns, { target: { value: '48' } })
@@ -65,17 +56,13 @@ describe('compact editor presentation', () => {
     expect(column).toHaveValue(100)
     expect(column).toHaveAttribute('aria-invalid', 'true')
     const canvas = screen.getByLabelText('Level map canvas'), before = model.getSnapshot()
-    fireEvent.click(screen.getByRole('tab', { name: 'Palette' }))
     fireEvent.click(screen.getByRole('button', { name: 'Select tool' }))
     const view = fitViewport({ width: 800, height: 600 }, 32, 18)
     const point = { clientX: view.x + 8.5 * 32 * view.scale, clientY: view.y + 8.5 * 32 * view.scale, pointerId: 1, button: 0 }
     fireEvent.pointerDown(canvas, point); fireEvent.pointerUp(canvas, point)
-    expect(screen.getByRole('tab', { name: 'Details' })).toHaveAttribute('aria-selected', 'true')
     resize(899)
     expect(screen.getByRole('toolbar', { name: 'Editing tools' })).toHaveAttribute('inert')
     expect(palette).toHaveAttribute('inert'); expect(inspector).toHaveAttribute('inert')
-    expect(summary('File').closest('details')).toHaveAttribute('open')
-    expect(screen.getByRole('button', { name: 'Export JSON' })).toBeInTheDocument()
     resize(1100)
     expect(palette).not.toHaveAttribute('inert'); expect(inspector).not.toHaveAttribute('inert')
     expect(screen.getByLabelText('Level map canvas')).toBe(canvas)

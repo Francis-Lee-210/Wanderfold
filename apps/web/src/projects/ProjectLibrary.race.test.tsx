@@ -1,5 +1,5 @@
 import { act, cleanup, fireEvent, screen } from '@testing-library/react'
-import { afterEach, expect, it, vi } from 'vitest'
+import { beforeEach, afterEach, expect, it, vi } from 'vitest'
 import { renderApp } from '../test/render-app'
 import { localApi } from './api'
 import type { Account, ServerDraft } from './api'
@@ -9,6 +9,7 @@ import type { Account, ServerDraft } from './api'
 vi.mock('./ProjectEditor', () => ({ ProjectEditor: ({ record }: { record: ServerDraft }) => <main><h1>Editing {record.title}</h1></main> }))
 
 const alice: Account = { id: 'alice', name: 'Alice', email: 'alice@swaybound.test', emailVerified: true, role: 'author' }
+beforeEach(() => { history.replaceState(null, '', '/projects') })
 afterEach(() => { cleanup(); vi.restoreAllMocks(); history.replaceState(null, '', '/') })
 
 it('does not open a created private draft while session access is unconfirmed', async () => {

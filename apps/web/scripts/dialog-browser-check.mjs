@@ -19,7 +19,7 @@ try {
       const errors = []
       page.on('pageerror', error => errors.push(error.message))
       await installAccountBrowserFixture(page, origin)
-      await page.goto(origin)
+      await page.goto(origin + '/projects')
       await page.getByRole('button', { name: /Open stage/ }).click()
       await page.getByRole('button', { name: 'Select tool' }).click()
       await page.locator('.resize-panel > summary').click()

@@ -146,7 +146,7 @@ async function editor(browser, origin, name) {
   page.on('pageerror', error => errors.push(error.message))
   await installAccountBrowserFixture(page, origin)
   try {
-    await page.goto(origin)
+    await page.goto(origin + '/projects')
     await page.getByRole('button', { name: /Open stage/ }).click()
     await page.getByLabel('Level map canvas').waitFor()
     const title = page.getByLabel('Level title')
@@ -235,7 +235,7 @@ async function checklistLayouts(browser, origin, name) {
     return JSON.parse(await readFile(await download.path(), 'utf8'))
   }
   try {
-    await page.goto(origin); await page.getByRole('button', { name: /Open stage/ }).click()
+    await page.goto(origin + '/projects'); await page.getByRole('button', { name: /Open stage/ }).click()
     await page.getByLabel('Level map canvas').waitFor()
     const automaticOpen = await page.locator('.first-level').isVisible()
     assert.equal(automaticOpen, true, 'A genuinely empty map opens its first-level guidance automatically')

@@ -3,6 +3,7 @@ import type { PublicPublication } from '@journalocracy/contracts'
 import { CommunityApi } from './api'
 import { useLoadTask, useTask } from './async-state'
 import { Feedback } from './ui'
+import { PaperSelect } from '../ui/PaperSelect'
 
 export interface PublicMapChoice { id: string; versionId: string; number: number; title: string }
 const publicMapChoice = (item: PublicPublication): PublicMapChoice => ({ id: item.id, versionId: item.version.id, number: item.version.number, title: item.version.snapshot.title })
@@ -43,11 +44,11 @@ export function PublicMapPicker({ api, value, selectedPublicationId, onChange, d
   }
   return <fieldset className="community-map-picker" disabled={disabled} aria-busy={busy}>
     <div className="community-map-search"><label>Search public maps<input type="search" maxLength={80} value={search} onChange={event => setSearch(event.target.value)} onKeyDown={event => { if (event.key === 'Enter') { event.preventDefault(); if (!busy) find() } }} /></label><button type="button" disabled={busy} onClick={find}>Search maps</button></div>
-    <label>{label}<select value={selection} disabled={busy} onChange={event => onChange(options.find(item => key(item) === event.target.value) ?? null)}>
+    <label>{label}<PaperSelect aria-label={label} value={selection} disabled={disabled || busy} onChange={event => onChange(options.find(item => key(item) === event.target.value) ?? null)}>
       <option value="">{emptyLabel}</option>
       {!selected && selectedPublicationId && <option value={selection}>Selected map from this link</option>}
       {options.map(item => <option key={key(item)} value={key(item)}>{item.title} · version {item.number}</option>)}
-    </select></label>
+    </PaperSelect></label>
     <Feedback {...task} />
     <Feedback {...moreTask} />
     {task.error && <button type="button" disabled={busy} onClick={() => { void task.run(() => load(), accept) }}>Retry loading maps</button>}

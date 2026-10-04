@@ -52,7 +52,7 @@ try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
     try {
       await installAccountBrowserFixture(page, origin)
-      await page.goto(origin)
+      await page.goto(origin + '/projects')
       await page.getByRole('button', { name: /Open stage/ }).click()
       await page.getByLabel('Import level JSON').setInputFiles({ name: `${name}.json`, mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(document)) })
       await page.getByText('Imported as an editable V2 document.').waitFor()

@@ -254,7 +254,7 @@ async function journey(browserName, browserType, origin, apiOrigin) {
     const me = await meResponse.json(); account.id = me.id
     await checkpoint()
     assert.equal(me.email, null); assert.equal(me.emailVerified, false); assert.equal(me.username, account.username)
-    await page.goto(origin)
+    await page.goto(origin + '/projects')
     await page.getByLabel('Name a new stage', { exact: true }).fill(`Issue 87 · ${browserName} first route`)
     const created = page.waitForResponse(response => response.url() === `${apiOrigin}/api/v1/drafts` && response.request().method() === 'POST')
     await page.getByRole('button', { name: /^Create stage/ }).click()

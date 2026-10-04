@@ -112,7 +112,8 @@ async function accountFlow(name, browserType) {
     await inbox.getByText('Verification link returned. Sign in to let the server confirm your email and session.').waitFor()
     await page.locator('input[name="password"]').fill(password)
     await page.getByRole('button', { name: 'Sign in', exact: true }).click()
-    await page.getByRole('heading', { name: 'My stages', exact: true }).waitFor()
+    await page.getByRole('link', { name: 'My stages', exact: true }).click()
+    await page.getByRole('heading', { name: 'Every journey begins with a blank stage.', exact: true }).waitFor()
     await page.getByText(`${email} · Verified email · Signed in · Author`, { exact: true }).waitFor()
     await page.screenshot({ path: join(screenshots, `${name.toLowerCase()}-verified-session.png`), fullPage: true })
 

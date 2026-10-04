@@ -1,3 +1,4 @@
+import { PaperSelect } from '../../ui/PaperSelect'
 import { useId, useState } from 'react'
 import { isMovingMarkedShore, isWindFieldControl } from '@journalocracy/contracts'
 import { CHANNELS, COMPONENTS, V2_LIMITS, maxV2Dimension } from '@journalocracy/contracts'
@@ -120,7 +121,7 @@ export function NumberField({ label, value, min, max, unit, commit }: { label: s
 function ParameterField({ definition, value, commit }: { definition: ParameterDefinition; value: number | boolean | string; commit: (value: number | boolean | string) => void }) {
   if (definition.type === 'integer') return <NumberField label={definition.label} value={value as number} min={definition.min} max={definition.max} unit={definition.unit} commit={commit} />
   if (definition.type === 'boolean') return <label className="check-field"><input type="checkbox" checked={value as boolean} onChange={event => commit(event.target.checked)} />{definition.label}</label>
-  return <label className="field"><span>{definition.label}</span><select value={value as string} onChange={event => commit(event.target.value)}>{definition.values.map(item => <option key={item}>{item}</option>)}</select></label>
+  return <label className="field"><span>{definition.label}</span><PaperSelect aria-label={definition.label} value={value as string} onChange={event => commit(event.target.value)}>{definition.values.map(item => <option key={item}>{item}</option>)}</PaperSelect></label>
 }
 function Connections({ item, document, model, run }: { item: LevelEntity; document: LevelDocumentV2; model: EditorModel; run: Run }) {
   const definition = COMPONENTS[item.kind]
@@ -129,10 +130,10 @@ function Connections({ item, document, model, run }: { item: LevelEntity; docume
     {Object.entries(definition.inputs).map(([input, type]) => {
       const link = document.links.find(link => link.to === item.id && link.input === input)
       const options = document.entities.flatMap(source => source.id === item.id ? [] : Object.entries(COMPONENTS[source.kind].outputs).filter(([, signal]) => signal === type).map(([port]) => ({ value: `${source.id}/${port}`, label: `${COMPONENTS[source.kind].label} (${source.x}, ${source.y}) · ${port}` })))
-      return <label className="field" key={input}><span>{input} <small>{type}</small></span><select aria-label={`${input} signal source`} value={link ? `${link.from}/${link.output}` : ''} onChange={event => run(() => {
+      return <label className="field" key={input}><span>{input} <small>{type}</small></span><PaperSelect aria-label={`${input} signal source`} value={link ? `${link.from}/${link.output}` : ''} onChange={event => run(() => {
         if (!event.target.value) { if (link) model.disconnect(link.id); return }
         const [from, output] = event.target.value.split('/'); model.connect({ from, output, to: item.id, input })
-      })}><option value="">No connection</option>{options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
+      })}><option value="">No connection</option>{options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</PaperSelect></label>
     })}
     {Object.entries(definition.outputs).map(([port, type]) => <p className="micro-copy" key={port}>Output <strong>{port}</strong> · {type} · {document.links.filter(link => link.from === item.id && link.output === port).length}/8 destinations</p>)}
     <p className="micro-copy">Choose a source on the receiving component. Incompatible signals and loops are rejected.</p>
@@ -161,7 +162,7 @@ export function Inspector({ snapshot, model, run, placingShore, onPlaceShore, re
       {item.kind === 'blizzard' && <p className="micro-copy">Place this region over a Slope and aim its wind downhill. Voice protects the traveller only while their feet touch that slope. Jumping, flat ledges, wall climbing and rope hangs are unaffected. Snow themes paint the slope with deep snow.</p>}
       {item.kind === 'compassBeacon' && <p className="micro-copy">Legacy compass beacon: this imported component remains editable. Use Compass bridge for new direction mechanisms.</p>}
       {!!definition.sources.length && <section className="inspector-section"><div className="guide-heading"><h3>Sensor input</h3><HelpButton topic="activation" onOpen={onHelp} /></div>
-        <label className="field"><span>Processed channel</span><select value={document.channels.find(channel => channel.id === item.binding)?.source ?? ''} onChange={event => run(() => model.bind(item.id, event.target.value as ChannelSource))}>{sensorSources(item).map(source => <option key={source} value={source}>{CHANNELS[source].label}</option>)}</select></label>
+        <label className="field"><span>Processed channel</span><PaperSelect aria-label="Processed channel" value={document.channels.find(channel => channel.id === item.binding)?.source ?? ''} onChange={event => run(() => model.bind(item.id, event.target.value as ChannelSource))}>{sensorSources(item).map(source => <option key={source} value={source}>{CHANNELS[source].label}</option>)}</PaperSelect></label>
         {(() => { const channel = document.channels.find(channel => channel.id === item.binding); if (!channel) return null; return <p className="micro-copy">{CHANNELS[channel.source].families.join(' + ')}<br />Equivalent control: {channel.fallback}</p> })()}
         {isMovingMarkedShore(item) && <p className="micro-copy">Marked shore is automatic: it follows the board, matches its width, and covers the board cell plus four cells above. Resize the board or drag a track point on the map.</p>}
         {isWindFieldControl(item) && <p className="micro-copy">The entire wind field accepts input, including while jumping. Move or resize the field to change both its wind reach and its Marked shore. In overlapping fields, choose the wind you want to control.</p>}

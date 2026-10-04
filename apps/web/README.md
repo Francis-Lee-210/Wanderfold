@@ -1,33 +1,60 @@
 # Wanderfold · Workshop
 
-## Web identity
+## Paper presentation and Web identity
 
-Wanderfold is the current public name. Workshop is the Web authoring subtitle.
-The folded, open-book mark and the account introduction connect the editor to
-the journey through a picture book, collecting colour and returning to create
-a story of your own. The entry copy is **A blank page. A world of your own.**
-and **Build a stage with paths, light and colour. Try it, refine it, and share it.**
-The Web does not add a story page, campaign CG player or new gameplay.
+Wanderfold remains the displayed product name. This local review restores the
+paper presentation from **fda5841**, immediately before the Wanderfold branding
+and compact-layout integration in **cffea2c**. The eleven historical application
+stylesheets are the visual baseline; small adapters retain newer theme/scene,
+forum, version and sensor controls. This replaces the later compact layout.
 
-`src/ui/Brand.tsx` provides the identity for public/account headers, the editor
-and its help sidebar. Keep My stages, Community, Learn, Save draft, Saved
-Versions and publication/error messages direct. Keep user titles and map theme
-names intact. Internal package names, storage/event keys, request headers,
-schemas and snapshot identities retain their existing compatibility names.
-Only generated download defaults use the `wanderfold-` prefix.
+`src/ui/Brand.tsx` uses `public/traveller-logo-v1.webp`, a generated transparent ink
+outline referenced to the 5-1 traveller’s right profile and upper-body outfit.
+Two separate CSS lights move near its upper-right corner and stop for reduced motion. Browser/touch icons use the existing
+`swaybound.svg`, `swaybound-32.png` and `swaybound-180.png` exports from the **same
+master as the mobile launcher**. Compatibility filenames and data keys remain
+unchanged. `npm run check:art` verifies those shared generated assets.
 
-Paper `#F0E6D2`, surfaces `#FFF9ED`, ink `#223C42`, muted `#526864` and green
-`#5C8B7A` retain the compact presentation. Blue `#3D8794` accents the book mark
-only. Georgia is reserved for the brand and headings; body/controls use system
-sans-serif, controls remain 14px and supporting text at least 12px. Keep the
-mark static and preserve semantic success/error colours and visible focus.
+Signed-in `/` opens the painted journey; `/projects` opens the private collection.
+Signed-out `/` retains account access. Deep-linked projects still require the
+confirmed owner. `src/home/JourneyHome.tsx` presents mobile play, Web authoring,
+fixed-version phone playtests and community links using existing mobile art.
+Its passive scroll listener updates CSS transforms through animation frames;
+there is no scroll interception. System reduced-motion settings and the footer's
+Reduce motion control remove sticky scenes and scroll animation.
 
-The separate editable Web master is `art/brand/web-source.mjs`; regenerate with
-`node scripts/generate-brand.mjs` and verify with `npm run check:art`. The Web
-uses `public/wanderfold.svg`, the 32px favicon and the 180px touch icon. Existing
-mobile launcher artwork and legacy files remain independent. See the
-[design rules](../../docs/WEB_OPTIMIZATION_SPEC.md#wanderfold-web-identity--3-october-2026)
-and [browser evidence](../../docs/evidence/2026-10-03-wanderfold-web-brand/README.md).
+`src/ui/PaperSelect.tsx` replaces every native select with a paper combobox.
+Arrow keys, Home/End, typeahead, Enter/Space, Escape, Tab and pointer selection
+are supported. Escape closes the list before the owning dialog. Popups stay
+inside native/ARIA dialogs and disabled fieldsets prevent changes.
+
+The login illustration (`PaperArch.tsx`) uses a generated transparent paper-and-
+gouache image based on the original mobile 5-1 traveller and the existing arch
+composition. Its source, exact prompt and hashes are in
+`art-source/login-arch-generation.json`. Mobile art
+exports and hashes are recorded in `public/journey/manifest.json`. The workshop
+illustration reuses the exact 5-1 `hero-0` atlas frame. The journey wardrobe
+shows 14 Chapter 5 outfits, with left/front/right views followed by an outfit
+change. Buttons and a paper dropdown offer the same views with motion off.
+Wardrobe stage names follow the mobile campaign; 5-3 location names and scene
+headings match `apps/mobile/assets/levels/nz-scenic-journey.stage.json`. The two
+5-4 appearances share the official Beyond the Round Door name, with the cloak
+variant labelled separately.
+Generated turnaround masters and the raster logo are saved in `art-source/`;
+`art-source/generation-log.json` records built-in image_gen prompts, corrections,
+references and output hashes. These are reference-based new views, not original
+mobile sprite frames or a claim of pixel-identical redraws. Runtime WebP retains
+alpha. Learn shares the paper page shell, typography, selected chapter style and
+server-confirmed account navigation. See [baseline, screenshots and exact
+validation results](../../docs/evidence/2026-10-04-paper-web/README.md).
+
+The paper review now includes main **9fc4672** (PR #134). Its searchable public-map
+picker uses the same paper combobox, and new forum filters, recovery prompts and
+reported/current content previews retain the spacious paper layout. The leave
+dialog emphasizes **Keep editing**; opening a floor edit reveals and focuses the
+retained editor once. Draft/session recovery, exact sign-in return destinations,
+map/report pagination and immutable report evidence remain main's behavior.
+See the [integration checks and screenshots](../../docs/evidence/2026-10-04-paper-web/main-134/README.md).
 
 The current React Router workshop separates **Theme** and **Scene** before stage
 creation and in the inspector. Cave/Alpine/Round Door offer the reviewed 15/14/11
@@ -123,30 +150,18 @@ and [Issue #129 evidence](../../docs/evidence/2026-10-04-community-reliability/R
 
 For first-time setup, start with the [Team Playtest Guide](../../docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#2-prepare-the-web-editor). The current team authoring entry requires a verified local account and backend. Windows/WSL and human acceptance remain separately recorded.
 
-The restrained paper UI uses shared navigation, compact collection/action rows,
-readable control states and fixed dialog headers. The editor uses three columns
-at 1100px and above, mounted Palette/Details tabs from 900px to 1099px, and a
-save/export/navigation fallback below 900px. Selecting a component opens Details;
-Map size stays collapsed until requested or boundary editing starts. Saved
-Versions starts with history and preview, with named capture available on demand.
-Its title and selected-version actions stay outside the scrolling body. Restore
-switches the action footer to the existing confirmation and backup choices;
-Cancel returns focus to Restore. Opening the panel focuses its title, while
-short help hints appear only on hover or focus and follow their trigger during
-asynchronous layout changes. Closing the native player returns focus to Play
-here, including WebKit pointer launches. Authoring checks use ink text and a
-green check for Ready, retaining red counts for unresolved issues.
-On phones, Learn starts with a collapsed chapter index. See the
-[approved presentation decisions](../../docs/WEB_OPTIMIZATION_SPEC.md#restrained-presentation-follow-up--2-october-2026)
-and [browser evidence](../../docs/evidence/2026-10-02-web-ui-polish/README.md).
-
-The [desktop follow-up evidence](../../docs/evidence/2026-10-03-wanderfold-desktop-polish/README.md)
-records the status, hint and Saved Versions footer regressions. This follow-up
-does not change phone navigation or page layouts, API/data formats or save and
-recovery protocols.
+The restored paper editor exposes the project actions above its heading and
+keeps palette, canvas and inspector together at 900px and above. The narrow
+fallback retains guarded return navigation and draft status, while hiding all
+editor actions, including save, versions, playtests and import/export. Widening
+to 900px restores those actions and the same editor state. Current recovery,
+save-race, version identity and modal focus protection
+remain covered by the automated suite. On phones, Learn retains its chapter
+index disclosure. Earlier compact-style screenshots are historical, superseded
+for presentation by the paper restoration evidence linked above.
 
 `npm run test:ui-polish --workspace @journalocracy/web` runs the isolated
-Chromium/WebKit layout, contrast, role, dialog and state-retention matrix. Its
+Chromium/WebKit layout, navigation/select contrast, role, dialog and state-retention matrix. Its
 fictional API fixtures never contact the running local account service. For a
 disposable visual preview after building contracts and the desktop runtime, run
 `node apps/web/scripts/ui-polish-preview.mjs` from the prepared repository root
@@ -155,7 +170,7 @@ and open `http://127.0.0.1:5198/`. The preview keeps only in-memory fixture data
 Ctrl+C; ports can be changed with `UI_PREVIEW_PORT` and `UI_PREVIEW_API_PORT`.
 
 
-The application opens account access and the local stage collection. Registration, verification, password recovery, sessions, project creation/listing, revision saves and archive/restore use the real local API. The Canvas workshop retains its palette, inspector, undo/redo, internal clipboard, JSON import/export and browser recovery. The Phone playtest & results panel creates real immutable snapshots of saved revisions, generates QR/PIN access locally, restores tab-scoped access after authenticated confirmation, and displays version-specific client reports. Mobile playtest entry/results are connected. The Community, Author’s desk and Review table use actual local publication APIs; mobile fixed-public-version entry and owner-visible results are also connected. See the [joint local evidence](../../docs/evidence/2026-09-09-publication-api/README.md) for that milestone's checks and limits.
+The application opens account access, then the signed-in journey; My stages opens the local stage collection. Registration, verification, password recovery, sessions, project creation/listing, revision saves and archive/restore use the real local API. The Canvas workshop retains its palette, inspector, undo/redo, internal clipboard, JSON import/export and browser recovery. The Phone playtest & results panel creates real immutable snapshots of saved revisions, generates QR/PIN access locally, restores tab-scoped access after authenticated confirmation, and displays version-specific client reports. Mobile playtest entry/results are connected. The Community, Author’s desk and Review table use actual local publication APIs; mobile fixed-public-version entry and owner-visible results are also connected. See the [joint local evidence](../../docs/evidence/2026-09-09-publication-api/README.md) for that milestone's checks and limits.
 
 Account access distinguishes public browsing from authenticated author work. Email-bearing accounts verify their address first; username-only accounts can own stages without claiming verified email. The collection and Community header show the server-reported author or administrator role. A protected request that detects an expired session, account switch, or removed moderator authority immediately rechecks `/api/v1/me`; private Community content is hidden during that check. The API remains the authority for every write and private read. See [issue #49 evidence](../../docs/evidence/2026-09-29-issue49/README.md) for browser and direct-request checks.
 
@@ -379,8 +394,9 @@ browsers once with `npx playwright install chromium webkit`, then run
 The command starts its own Vite server, uses isolated signed-out and empty
 community API responses, and checks account/community horizontal overflow at
 360, 390, 768, 899, 900, 1280 and 1440 CSS pixels. It also checks that the
-Workshop fallback appears at 899px, the same editor returns at 900px, export
-and guarded navigation remain visible, and the document does not overflow.
+Workshop fallback hides editing actions below 900px, guarded return navigation
+remains visible, the same editor and actions return at 900px, and the document
+does not overflow.
 The workshop portion uses owner-bound verified transport fixtures and does not establish real authentication. This browser command is separate from the jsdom unit suite.
 
 For real account entry and previous-draft preservation, build the API and prepare the dedicated `swaybound_test` database, then run `node apps/web/scripts/account-authoring-browser-check.mjs` from the repository root with `TEST_DATABASE_URL` configured. It uses temporary API/Vite ports 3005/5188, fictional accounts and local mail capture; nothing leaves this computer. See [W03 evidence](../../docs/evidence/2026-10-01-account-authoring/README.md).

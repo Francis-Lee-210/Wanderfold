@@ -2,6 +2,7 @@
 // Run: bash scripts/node-tool.sh node apps/web/scripts/community-recovery-browser-check.mjs
 // Override screenshot destination with COMMUNITY_RECOVERY_EVIDENCE_DIR (or EVIDENCE_DIR).
 import assert from 'node:assert/strict'
+import { paperOptions, paperOptionValues, selectPaperOption } from './paper-select-helper.mjs'
 import { createServer as createHttpServer } from 'node:http'
 import { mkdir } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
@@ -120,7 +121,7 @@ const vite = await createServer({ root: join(root, 'apps/web'), logLevel: 'error
 await mkdir(evidence, { recursive: true })
 
 const paint = page => page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
-async function checkValue(locator, expected) { await locator.waitFor(); assert.equal(await locator.inputValue(), expected) }
+async function checkValue(locator, expected) { await locator.waitFor(); assert.equal(await locator.getAttribute('role') === 'combobox' ? await locator.getAttribute('value') : await locator.inputValue(), expected) }
 // Trial action resolves the current locator after React replaces a scoped form.
 async function enabled(locator) { await locator.click({ trial: true }) }
 async function screenshot(page, name, fullPage = true) { await paint(page); const path = join(evidence, name); await page.screenshot({ path, fullPage }); screenshots.push(path) }
@@ -155,7 +156,7 @@ try {
         await page.goto(origin + stagePath, { waitUntil: 'networkidle' })
         await checkValue(page.getByRole('textbox', { name: 'Review', exact: true }), savedReview.body)
         await page.getByRole('textbox', { name: 'Review', exact: true }).fill('My retained unsaved review.')
-        await page.getByRole('combobox', { name: 'Rating', exact: true }).selectOption('2')
+        await selectPaperOption(page.getByRole('combobox', { name: 'Rating', exact: true }), '2')
         state.meFailure = true; await confirmSession(page)
         await page.getByRole('button', { name: 'Check connection / session' }).waitFor()
         assert.equal(await page.getByRole('textbox', { name: 'Review', exact: true }).count(), 0, 'Unconfirmed account cannot write its retained draft')
@@ -180,7 +181,7 @@ try {
         assert.equal(state.reviewWrites[1].expectedRevision, 2)
         state.reviewConflict = true
         await page.getByRole('textbox', { name: 'Review', exact: true }).fill('My local conflict edit stays intact.')
-        await page.getByRole('combobox', { name: 'Rating', exact: true }).selectOption('1')
+        await selectPaperOption(page.getByRole('combobox', { name: 'Rating', exact: true }), '1')
         await page.getByRole('button', { name: 'Update review', exact: true }).click()
         await page.getByRole('alert').filter({ hasText: 'The review changed in another tab.' }).waitFor()
         await page.getByRole('button', { name: 'Reload saved review' }).click()
@@ -302,16 +303,16 @@ try {
 
       await scenario(browser, `${name}: map 21 pagination, stable fixed-version selection and narrow layout`, async page => {
         await page.goto(origin + '/community/forum/new', { waitUntil: 'networkidle' })
-        const picker = page.getByLabel('Connect a public map (optional)')
-        assert.equal(await picker.locator('option').count(), 21)
+        const picker = page.getByRole('combobox', { name: 'Connect a public map (optional)', exact: true })
+        assert.equal((await paperOptionValues(picker)).length, 21)
         await page.getByRole('button', { name: 'Load more maps', exact: true }).click()
-        await picker.locator('option').filter({ hasText: 'Recovery stage 21 · version 1' }).waitFor({ state: 'attached' })
-        await picker.selectOption(`${maps[20].id}:1`)
+        await (await paperOptions(picker)).filter({ hasText: 'Recovery stage 21 · version 1' }).waitFor()
+        await selectPaperOption(picker, `${maps[20].id}:1`)
         await page.getByLabel('Search public maps').fill('Recovery stage 1')
         await page.getByRole('button', { name: 'Search maps', exact: true }).click()
         await enabled(page.getByRole('button', { name: 'Search maps', exact: true }))
         await checkValue(picker, `${maps[20].id}:1`)
-        assert.equal(await picker.locator('option').count(), 3, 'Selected fixed version remains in searched results')
+        assert.equal((await paperOptionValues(picker)).length, 3, 'Selected fixed version remains in searched results')
         await page.setViewportSize({ width: 390, height: 844 }); await paint(page)
         const size = await page.evaluate(() => ({ width: innerWidth, content: document.documentElement.scrollWidth }))
         assert.ok(size.content <= size.width, `Map selection overflows narrow viewport: ${JSON.stringify(size)}`)

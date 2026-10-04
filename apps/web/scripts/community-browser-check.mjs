@@ -1,3 +1,4 @@
+import { selectPaperOption } from './paper-select-helper.mjs'
 import assert from 'node:assert/strict'
 import { randomBytes, randomUUID } from 'node:crypto'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
@@ -82,12 +83,14 @@ async function signIn(page, client) {
   await page.getByLabel('Username or email').fill(client.email)
   await page.locator('input[name="password"]').fill(client.password)
   await page.getByRole('button', { name: /Sign in/ }).click()
+  await page.getByRole('link', { name: 'Home', exact: true }).waitFor()
+  await page.getByRole('link', { name: 'My stages', exact: true }).click()
   await page.getByRole('button', { name: /Create stage/ }).waitFor({ timeout: 10000 })
 }
 
 async function restoreSession(page, client, role = 'Author') {
   await useSession(page, client)
-  await openPage(page, webOrigin)
+  await openPage(page, `${webOrigin}/projects`)
   await page.getByText(`${client.email} · Verified email · Signed in · ${role}`).waitFor()
 }
 
@@ -202,7 +205,7 @@ async function journey(browserType, browserName, document) {
     await memberPage.keyboard.type(`${browserName} community map discussion`)
     assert.equal(await postTitle.inputValue(), `${browserName} community map discussion`, 'The focused title accepts keyboard input')
     await memberPage.getByLabel('Post', { exact: true }).fill('A player post linked to a fixed approved map version.')
-    await memberPage.getByLabel('Connect a public map (optional)').selectOption({ label: `${map.title} · version 1` })
+    await selectPaperOption(memberPage.getByRole('combobox', { name: 'Connect a public map (optional)', exact: true }), { label: `${map.title} · version 1` })
     await memberPage.getByRole('button', { name: 'Publish post' }).click()
     await memberPage.getByRole('heading', { name: 'Your post is live.' }).waitFor()
     await memberPage.getByRole('link', { name: 'View post ↗' }).click()
@@ -245,6 +248,8 @@ async function journey(browserType, browserName, document) {
     const editableFloor = memberPage.locator('#floor-3')
     await editableFloor.getByRole('button', { name: 'Edit', exact: true }).click()
     const floorEdit = memberPage.getByLabel('Edit floor #3')
+    await floorEdit.waitFor()
+    assert.equal(await floorEdit.evaluate(element => element === document.activeElement), true, 'Edit reveals and focuses the floor editor')
     const floorEditForm = memberPage.locator('form').filter({ has: floorEdit })
     const editBody = `${browserName} retained floor edit after a failed connection.`
     await floorEdit.fill(editBody)
@@ -334,7 +339,7 @@ async function journey(browserType, browserName, document) {
     const feedback = await (await request(null, `/api/v1/community/publications/${map.publicationId}/feedback`)).json()
     assert.equal(feedback.voteCount, 1, 'A repeated vote must remain one publication vote')
 
-    await memberPage.getByLabel('Rating').selectOption('5')
+    await selectPaperOption(memberPage.getByRole('combobox', { name: 'Rating', exact: true }), '5')
     await memberPage.getByRole('textbox', { name: 'Review', exact: true }).fill('A thoughtful route with a satisfying final fold.')
     await memberPage.getByRole('button', { name: 'Publish review' }).click()
     await memberPage.getByText('Your player review has been saved.').waitFor()
@@ -353,7 +358,7 @@ async function journey(browserType, browserName, document) {
     await memberPage.getByRole('button', { name: 'Withdraw recommendation' }).waitFor()
     assert.equal((await (await request(null, `/api/v1/community/publications/${map.publicationId}/feedback`)).json()).voteCount, 1, 'Recommending again restores one persisted vote')
 
-    await memberPage.getByLabel('Rating').selectOption('4')
+    await selectPaperOption(memberPage.getByRole('combobox', { name: 'Rating', exact: true }), '4')
     await memberPage.getByRole('textbox', { name: 'Review', exact: true }).fill('Updated after playing the route again.')
     await memberPage.getByRole('button', { name: 'Update review' }).click()
     await memberPage.getByText('Your player review has been saved.').waitFor()
@@ -370,7 +375,7 @@ async function journey(browserType, browserName, document) {
     const removedRankings = await (await request(null, '/api/v1/community/rankings?sort=rating')).json()
     assert.equal(removedRankings.items.some(item => item.id === map.publicationId), false, 'Maps below five reviews leave the rating leaderboard')
 
-    await memberPage.getByLabel('Rating').selectOption('5')
+    await selectPaperOption(memberPage.getByRole('combobox', { name: 'Rating', exact: true }), '5')
     await memberPage.getByRole('textbox', { name: 'Review', exact: true }).fill('A thoughtful route with a satisfying final fold.')
     await memberPage.getByRole('button', { name: 'Publish review' }).click()
     await memberPage.getByText('Your player review has been saved.').waitFor()

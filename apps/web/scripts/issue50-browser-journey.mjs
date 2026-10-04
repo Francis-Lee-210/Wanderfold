@@ -64,6 +64,8 @@ async function signIn(page, client) {
     await page.getByLabel('Username or email').fill(client.email)
     await page.locator('input[name="password"]').fill(client.password)
     await page.getByRole('button', { name: /Sign in/ }).click()
+    await page.getByRole('heading', { name: 'A little wander. A world of your own.', exact: true }).waitFor()
+    await page.getByRole('link', { name: 'My stages', exact: true }).click()
     await page.getByRole('button', { name: /Create stage/ }).waitFor({ timeout: 10000 })
     assert.equal(status, 200, 'The stage collection must follow a successful identity sign-in')
   } catch (cause) {
@@ -145,7 +147,6 @@ async function journey(browserType, name) {
     await waitForPlayableRuntime(authorPage)
     await authorPage.screenshot({ path: join(evidence, `${name}-browser-playtest.png`), fullPage: true })
     await authorPage.getByRole('button', { name: 'Return to editor', exact: true }).click()
-    if (await authorPage.locator('.editor-action-share').getAttribute('open') === null) await authorPage.locator('.editor-action-share > summary').click()
     await authorPage.getByRole('button', { name: 'Phone playtest & results' }).click()
     const playtestResponse = authorPage.waitForResponse(response => response.url().endsWith('/api/v1/playtest-sessions') && response.request().method() === 'POST')
     await authorPage.getByRole('button', { name: 'Create playtest' }).click()
@@ -166,7 +167,6 @@ async function journey(browserType, name) {
     await authorPage.screenshot({ path: join(evidence, `${name}-fixed-phone-snapshot.png`), fullPage: true })
     await authorPage.getByRole('button', { name: 'Close playtest' }).click()
 
-    if (await authorPage.locator('.editor-action-share').getAttribute('open') === null) await authorPage.locator('.editor-action-share > summary').click()
     await authorPage.getByRole('button', { name: 'Publish' }).click()
     await authorPage.getByLabel('Stage description').fill('A fixed journey reviewed from another account.')
     await authorPage.getByRole('button', { name: 'Submit saved revision 2' }).click()
@@ -197,7 +197,6 @@ async function journey(browserType, name) {
     assert.equal(detail.results.length, 1)
     assert.equal(detail.results[0].snapshotId, snapshot.id)
     assert.equal(detail.results[0].clientClaimed, true)
-    if (await authorPage.locator('.editor-action-share').getAttribute('open') === null) await authorPage.locator('.editor-action-share > summary').click()
     await authorPage.getByRole('button', { name: 'Phone playtest & results' }).click()
     await authorPage.getByText('A newer saved draft exists (revision 3).').waitFor()
     await authorPage.getByText('Client-reported pass').waitFor()

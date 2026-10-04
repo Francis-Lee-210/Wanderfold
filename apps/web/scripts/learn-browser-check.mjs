@@ -1,3 +1,4 @@
+import { selectPaperOption } from './paper-select-helper.mjs'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
@@ -117,7 +118,7 @@ async function publicLearn(browser, name, results) {
       await page.reload()
       await page.getByRole('heading', { name: 'Compass bridge', exact: true }).waitFor()
       if (viewport.width === 390) await page.getByRole('button', { name: 'Browse chapters', exact: true }).click()
-      await page.getByRole('combobox', { name: 'Guide category' }).selectOption('Gameplay Basics')
+      await selectPaperOption(page.getByRole('combobox', { name: 'Guide category' }), 'Gameplay Basics')
       assert.equal(await page.getByRole('navigation', { name: 'Gameplay Basics', exact: true }).count(), 1)
       assert.equal(await page.getByRole('navigation', { name: 'Mechanism Guide', exact: true }).count(), 0)
       await page.getByRole('searchbox', { name: 'Search guides' }).fill('no chapter with this term')
@@ -188,10 +189,8 @@ async function editorAndRuntime(browser, name, results) {
     await mapHelp.tap(); await guide(page, 'Map size and the grid'); await closeGuide(page)
     assert.equal(await mapHelp.evaluate(node => node === document.activeElement), true, 'Touch help restores the focused opener')
     for (const [trigger, title] of [[page.getByRole('button', { name: 'Help: palette', exact: true }), 'Tools, palette and selection'], [inspector.getByRole('button', { name: 'Help: Compass windmill', exact: true }), 'Compass windmill'], [page.getByRole('button', { name: 'Help: save and versions', exact: true }), 'Keep your Working Draft']]) {
-      if (title === 'Keep your Working Draft') await page.locator('.editor-action-help > summary').click()
       await trigger.click(); await guide(page, title); await closeGuide(page)
     }
-    await page.locator('.editor-action-help > summary').click()
     await page.getByRole('button', { name: /^Create your first level · \d of 5 steps$/ }).click()
     const checklist = page.getByRole('region', { name: 'Create your first level checklist' })
     const ground = checklist.getByRole('listitem').filter({ hasText: 'Paint ground' })
@@ -206,7 +205,7 @@ async function editorAndRuntime(browser, name, results) {
     await page.getByRole('button', { name: /^Create your first level · \d of 5 steps$/ }).click()
     assert.equal(await ground.getAttribute('data-complete'), 'true', 'Reopened guidance derives ground from the retained map')
     assert.equal(await route.getAttribute('data-complete'), 'false', 'Reopening guidance does not invent a completion')
-    await page.locator('.editor-action-help > summary').focus()
+    await page.getByRole('button', { name: 'Editor help', exact: true }).focus()
     await page.keyboard.press('Escape')
     await page.getByRole('button', { name: /Redo/ }).click()
     assert.equal((await exportMap(page)).title, 'Guide retention two')

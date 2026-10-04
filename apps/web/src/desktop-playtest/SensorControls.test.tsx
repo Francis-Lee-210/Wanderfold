@@ -1,3 +1,4 @@
+import { selectPaperOption, paperOptionLabels } from '../test/paper-select'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { COMPONENTS, componentDefaults } from '@journalocracy/contracts'
@@ -145,14 +146,14 @@ describe('targeted Folded wind controls', () => {
     const current = state({ eligibleWindIds: [first.id, second.id], controlledWindId: first.id, inputs: [{ source: 'tiltX', enabled: true, value: 0 }], mechanisms: [mechanism(first.id, { inputValue: 0 })] })
     const { rerender, unmount } = render(<SensorControls level={document} state={{ ...current, player: { ...current.player, grounded: false } }} disabled={false} send={send} />)
     const select = screen.getByRole('combobox', { name: 'Wind field to control' }), right = screen.getByRole('button', { name: /Tilt right/ })
-    expect(within(select).getAllByRole('option')).toHaveLength(3)
-    expect(within(select).queryByRole('option', { name: 'Folded wind (18, 6)' })).not.toBeInTheDocument()
+    expect(paperOptionLabels(select)).toHaveLength(3)
+    expect(paperOptionLabels(select)).not.toContain('Folded wind (18, 6)')
     expect(screen.getByText('Entire wind field / Marked shore: (4, 6) · 4 × 3 tiles')).toBeInTheDocument()
     expect(right).toBeEnabled()
     fireEvent.keyDown(right, { code: 'Enter' })
     expect(send).toHaveBeenLastCalledWith({ type: 'input', source: 'tiltX', targetId: first.id, fresh: true, enabled: true, value: 700 })
     send.mockClear()
-    fireEvent.change(select, { target: { value: second.id } })
+    selectPaperOption(select, second.id)
     expect(send.mock.calls.map(([command]) => command)).toEqual([{ type: 'input', targetId: first.id, source: 'tiltX', enabled: false, value: 0 }, { type: 'selectWind', id: second.id }])
     rerender(<SensorControls level={document} state={{ ...current, controlledWindId: second.id, inputs: [{ source: 'tiltX', enabled: false, value: 0 }] }} disabled={false} send={send} />)
     const secondRight = screen.getByRole('button', { name: /Tilt right/ })

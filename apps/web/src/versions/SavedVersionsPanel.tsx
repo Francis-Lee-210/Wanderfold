@@ -48,8 +48,8 @@ export function SavedVersionsPanel({ remote, sync, sessionValid, onClose, onRest
   const valid = (ticket: number) => alive.current && enabled.current && ticket === generation.current
   const modal = useModalDialog(onClose, busy && !accessLost, true, returnFocus, () => heading.current)
   useLayoutEffect(() => {
-    if (restoreFocus.current === 'confirm' && confirm) cancelRestore.current?.focus({ preventScroll: true })
-    else if (restoreFocus.current === 'trigger' && !confirm) restoreButton.current?.focus({ preventScroll: true })
+    if (restoreFocus.current === 'confirm' && confirm) cancelRestore.current?.focus()
+    else if (restoreFocus.current === 'trigger' && !confirm) restoreButton.current?.focus()
     restoreFocus.current = null
   }, [confirm])
   useLayoutEffect(() => {

@@ -1,0 +1,28 @@
+{
+  "mode": "built-in image_gen",
+  "id": "login-arch",
+  "prompt": "Use case: illustration-story.\nAsset type: replacement login-page illustration for the Wanderfold minimalist paper website, one transparent image.\nInput image 1: authoritative character reference, the original mobile Chapter 5-1 Glowworm Cavern protagonist sprite atlas. Use the TOP LEFT idle sprite as the canonical outfit and body proportions; this is not an edit target.\nInput image 2: existing login webpage, STYLE AND COMPOSITION reference ONLY. Recreate only the freestanding arch/bridge illustration above the heading, never the page, form, logos or typography.\nPrimary request: a beautifully finished, restrained paper-and-gouache illustration of this same 5-1 traveller crossing a gently tilted dark teal bridge in front of a rounded sage-green cave arch. Keep the original illustration's simple silhouette, layered muted green scenery and a few tiny hanging warm gold cave lights.\nCharacter identity: oversized cream faceted diamond hood, dark face opening without eyes or human face, ONE small round headlamp fixed to the forward forehead point, teal scarf and cloak with ochre triangular lining, cream trapezoid tunic, small simple brass diamond pendant, small brown backpack, short dark teal legs and brown boots. Match image 1, no invented clothing or accessories. One full-body traveller, right-facing profile, walking gently, positioned on the lower bridge. Character roughly one third of the illustration height so its distinctive hood and outfit remain legible at 330px display width.\nStyle: minimalist cut-paper shapes with subtle hand-painted gouache and paper grain, clean soft silhouettes, limited muted sage/cream/teal/ochre palette taken from the references, quiet editorial illustration. Spacious and delicate, suited to the existing paper website. Not glossy, not photorealistic, not a 3D render, not densely detailed or cinematic.\nComposition: approximately 7:6 landscape canvas, centered complete rounded arch, entire bridge and traveller visible with breathing room, arch occupies most of the height. Two or three broad receding green landscape layers inside the arch. Few tiny warm lights. True transparent alpha outside the freestanding illustration, including all surrounding negative space; no opaque rectangle, no fake checkerboard, no vignette, no cast ground shadow.\nText: NONE. No letters, typography, watermark, logo, borders, UI or other characters. Do not reproduce screenshot text. Preserve the gentle handmade paper style of the website while using the accurate mobile traveller appearance.",
+  "references": [
+    {
+      "path": "apps/mobile/assets/art/glowworm/hero-atlas-v1.png",
+      "role": "Original 5-1 character identity and outfit",
+      "sha256": "450a125a0492714d345e59ff288996e1852ff8a6c7b9ae03ccd25dbb5d1b7671"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-paper-web/login-arch-generation-reference.png",
+      "role": "Existing login-page illustration composition and paper palette",
+      "sha256": "dd01ba245a8b2c6c1e368b55a5b320916aca2ab922919a6907824c3f8f7242fb"
+    }
+  ],
+  "savedSource": "apps/web/art-source/login-arch-v1.png",
+  "savedWeb": "apps/web/public/login-arch-v1.webp",
+  "conversion": "cwebp -q 90 -alpha_q 100; original dimensions and transparency preserved",
+  "sourceSha256": "de12adc7297aa401ff06122039ac972c8a279b7480dba82d945ba37f42a43e0a",
+  "sourceBytes": 1358506,
+  "webSha256": "959732d4b4b7c2f6936370d926df87278c912b4cf84273e9f7ac8f80b9321e90",
+  "webBytes": 161258,
+  "dimensions": {
+    "width": 1355,
+    "height": 1161
+  }
+}

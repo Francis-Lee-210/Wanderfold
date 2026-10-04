@@ -46,10 +46,10 @@ type ResizePreview = ResizeAnalysis & { readonly sourceRevision: number }
 const gridNumber = (value: string) => value.trim() ? Number(value) : NaN
 function viewportMode() {
   if (window.matchMedia?.('(max-width: 899px)').matches) return 'narrow'
-  return window.matchMedia?.('(max-width: 1099px)').matches ? 'combined' : 'wide'
+  return 'wide'
 }
 function subscribeViewport(listener: () => void) {
-  const queries = ['(max-width: 899px)', '(max-width: 1099px)'].map(query => window.matchMedia?.(query))
+  const queries = ['(max-width: 899px)'].map(query => window.matchMedia?.(query))
   queries.forEach(query => query?.addEventListener?.('change', listener))
   window.addEventListener('resize', listener)
   return () => { queries.forEach(query => query?.removeEventListener?.('change', listener)); window.removeEventListener('resize', listener) }
@@ -62,12 +62,6 @@ function handleToolbarKey(event: ReactKeyboardEvent<HTMLDivElement>) {
   event.preventDefault(); event.stopPropagation()
   const next = event.key === 'Home' ? 0 : event.key === 'End' ? buttons.length - 1 : (index + (event.key === 'ArrowLeft' ? -1 : 1) + buttons.length) % buttons.length
   buttons[next]?.focus()
-}
-function ActionGroup({ label, children, alwaysOpen = false }: { label: string; children: ReactNode; alwaysOpen?: boolean }) {
-  const [expanded, setExpanded] = useState(false)
-  return <details className={`editor-action-group editor-action-${label.toLowerCase()}`} open={alwaysOpen || expanded} onKeyDown={event => {
-    if (event.key === 'Escape' && !alwaysOpen) { event.preventDefault(); event.stopPropagation(); setExpanded(false); event.currentTarget.querySelector('summary')?.focus() }
-  }}><summary onClick={event => { event.preventDefault(); setExpanded(previous => !previous) }}>{label}</summary><div className="editor-action-menu">{children}</div></details>
 }
 interface WorkshopProps {
   draft?: BrowserDraft; navigation?: ReactNode; syncStatus?: ReactNode
@@ -110,9 +104,6 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus, saveSta
   const composing = useRef(false)
   const importing = useRef(false)
   const viewport = useSyncExternalStore(subscribeViewport, viewportMode)
-  const [sidePanel, setSidePanel] = useState({ panel: 'palette', selection: '' })
-  const selection = snapshot.selectedIds.join(',')
-  const activeSidePanel = snapshot.selectedIds.length && selection !== sidePanel.selection ? 'details' : sidePanel.panel
   const dimensions = snapshot.document.dimensions
   const placementSize = placementSizes[component] ?? defaultPlacementSize(component)
   const componentDefinition = COMPONENTS[component]
@@ -320,21 +311,21 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus, saveSta
     window.addEventListener('compositionstart', compositionStart); window.addEventListener('compositionend', compositionEnd)
     window.addEventListener('keydown', keydown); return () => { window.removeEventListener('keydown', keydown); window.removeEventListener('compositionstart', compositionStart); window.removeEventListener('compositionend', compositionEnd) }
   })
-  return <main className="workshop paper-editor" ref={workshopRoot} data-side-panel={activeSidePanel}>
+  return <main className="workshop paper-editor" ref={workshopRoot}>
     {navigation}
     <header className="workshop-header">
       <Link className="workshop-brand-link" to="#workshop" aria-label="Wanderfold · Workshop"><Brand compact /></Link>
       <div className="document-heading"><label><span className="sr-only">Level title</span><input ref={titleInput} key={snapshot.document.title} defaultValue={snapshot.document.title} maxLength={80} placeholder="Name your fold" onBlur={event => run(() => model.setTitle(event.target.value))} onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur(); if (event.key === 'Escape') { event.currentTarget.value = snapshot.document.title; event.currentTarget.blur() } }} /></label><span className="document-location">{syncStatus ? 'Working Draft' : 'Browser sketchbook'} <span> / </span> {snapshot.document.themeId ? LEVEL_THEMES[snapshot.document.themeId].label : snapshot.document.assetPackId === 'glowworm-gouache-v1' ? 'Glowworm gouache' : snapshot.document.assetPackId === 'pixel-ruins-v1' ? 'Retired theme' : 'Paper theatre'}</span></div>
       <div className="header-actions">
         {primaryActions}<DesktopPlaytest buttonRef={playtestButton} readDocument={() => { draft.commitPendingInputs(); return model.getSnapshot().document }} readRevision={() => model.getSnapshot().revision} onProgress={event => { const current = model.getSnapshot(); setPlaytestEvidence(previous => acceptFirstLevelPlaytest(current.document, current.revision, previous, event)) }} />
-        <ActionGroup label="File" alwaysOpen={viewport === 'narrow'}>
+        <span className="editor-file-actions">
           <button className="workshop-export" onClick={exportFile}>Export JSON</button>
           <button onClick={() => fileInput.current?.click()}>Import JSON</button>
           <button title="Clear this map as one undoable edit, keeping its theme and scene. Create a separate project in My stages." onClick={() => { run(() => { const current = model.getSnapshot().document; const profile = themeProfile(current); if (current.assetPackId === 'alpine-gouache-v1') { profile.themeId ??= defaultThemeProfile('alpine-gouache-v1').themeId; profile.alpineBackground = ALPINE_BACKGROUND }; model.replace(blankThemeSheet('Untitled fold', profile)) }); chooseTool('brush'); setPaletteDrag(null) }}>New sheet</button>
           {fileActions}
-        </ActionGroup>
-        {shareActions && <ActionGroup label="Share">{shareActions}</ActionGroup>}
-        <ActionGroup label="Help"><button aria-label="Editor help" onClick={event => { event.currentTarget.focus(); setHelp('tools') }}>Editor guide</button><button aria-label="Help: save and versions" onClick={event => { event.currentTarget.focus(); setHelp('save') }}>Save and versions guide</button><button onClick={() => setHelp('first-level')}>First level guide</button></ActionGroup>
+        </span>
+        {shareActions && <span className="editor-share-actions">{shareActions}</span>}
+        <span className="editor-help-actions"><button aria-label="Editor help" onClick={event => { event.currentTarget.focus(); setHelp('tools') }}>Editor guide</button><button aria-label="Help: save and versions" onClick={event => { event.currentTarget.focus(); setHelp('save') }}>Save and versions guide</button><button onClick={() => setHelp('first-level')}>First level guide</button></span>
       </div>
       <input className="sr-only" tabIndex={-1} ref={fileInput} type="file" accept=".json,application/json" aria-label="Import level JSON" onChange={event => { void importFile(event.target.files?.[0]) }} />
     </header>
@@ -342,16 +333,13 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus, saveSta
       <p className="eyebrow">YOUR WORKING DRAFT IS STILL OPEN · {snapshot.document.title}</p>
       <h1 id="workshop-fallback-title">Continue editing on a wider screen.</h1>
       <p>The Workshop needs at least 900px of viewport width for its palette, map and inspector. Widen this window or use a desktop browser to continue. Your current draft, selection and edit history stay here.</p>
-      <p>Export JSON above to keep a portable copy. Use the navigation above to return to your stages or account; unsaved work is checked before leaving.</p>
+      <p>Use the navigation above to return to your stages or account. Unsaved work is checked before leaving.</p>
     </section>
     <FirstLevelChecklist document={snapshot.document} revision={snapshot.revision} playtest={playtestEvidence} save={saveState} onAction={firstLevelAction} onOpen={setHelp} onInsertExample={openTiltExample} />
     <div className="tool-strip" role="toolbar" aria-label="Editing tools" inert={viewport === 'narrow'} onKeyDown={handleToolbarKey}><div className="tool-group">{TOOLS.map(item => <button key={item.id} aria-label={`${item.label} tool`} aria-pressed={tool === item.id} title={item.label} onClick={() => chooseTool(item.id)}><span aria-hidden="true">{item.symbol}</span><span>{item.label}</span></button>)}</div><div className="tool-group history-tools"><button disabled={!snapshot.undoLabel} title={snapshot.undoLabel ?? 'Nothing to undo'} onClick={() => { run(() => model.undo()); setRegion(null) }}>↶ Undo</button><button disabled={!snapshot.redoLabel} title={snapshot.redoLabel ?? 'Nothing to redo'} onClick={() => { run(() => model.redo()); setRegion(null) }}>↷ Redo</button><button disabled={!region && !snapshot.selectedIds.length} onClick={copy}>Copy</button><button aria-pressed={tool === 'paste'} disabled={!clipboard} onClick={() => chooseTool('paste')}>Paste</button></div></div>
     {help && <GuideSidebar topicId={help} onTopic={setHelp} onClose={() => setHelp(null)} />}
     <div className="editor-body" id="workshop" inert={viewport === 'narrow'}>
-      <div className="sidebar-switcher" role="tablist" aria-label="Editor side panel" onKeyDown={event => {
-        if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) { event.preventDefault(); event.stopPropagation(); const next = event.key === 'Home' ? 'palette' : event.key === 'End' ? 'details' : activeSidePanel === 'palette' ? 'details' : 'palette'; setSidePanel({ panel: next, selection }); event.currentTarget.querySelector<HTMLButtonElement>(`[data-panel="${next}"]`)?.focus() }
-      }}>{(['palette', 'details'] as const).map(panel => <button type="button" key={panel} data-panel={panel} role="tab" aria-selected={activeSidePanel === panel} aria-controls={`editor-${panel}`} tabIndex={activeSidePanel === panel ? 0 : -1} onClick={() => setSidePanel({ panel, selection })}>{panel === 'palette' ? 'Palette' : 'Details'}</button>)}</div>
-      <aside id="editor-palette" className="palette" aria-label="Tile palette" inert={viewport === 'narrow' || (viewport === 'combined' && activeSidePanel !== 'palette')}><div className="panel-heading"><span>Palette</span><HelpButton topic="tools" label="Help: palette" onOpen={setHelp} /><span>32 px</span></div>
+      <aside id="editor-palette" className="palette" aria-label="Tile palette" inert={viewport === 'narrow'}><div className="panel-heading"><span>01 / PALETTE</span><HelpButton topic="tools" label="Help: palette" onOpen={setHelp} /><span>32 px</span></div>
         <ThemeFields profile={themeProfile(snapshot.document)} onChange={changeProfile} />
         {alpineTheme && !snapshot.document.alpineBackground && <button className="adopt-background" onClick={() => changeProfile({ ...themeProfile(snapshot.document), themeId: snapshot.document.themeId ?? 'alpine-rain', alpineBackground: ALPINE_BACKGROUND })}>Adopt extending mountain background</button>}
         <p className="micro-copy theme-guidance">{themeAuthoringGuidance(snapshot.document.assetPackId)}</p>
@@ -387,17 +375,11 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus, saveSta
         {tool === 'place' && <section className="placement-settings" aria-label="Before placing component"><h2>{componentDefinition.label}</h2><p className="micro-copy">Choose its size before placing. Click the top-left cell of its footprint.</p><div className="field-pair"><NumberField label="Next width" value={placementSize.width} min={componentDefinition.width[0]} max={componentDefinition.width[1]} commit={width => editPlacementSize({ ...placementSize, width })} /><NumberField label="Next height" value={placementSize.height} min={componentDefinition.height[0]} max={componentDefinition.height[1]} commit={height => editPlacementSize({ ...placementSize, height })} /></div><p className="micro-copy" role="status">{placementSizeFeedback(component, placementSize, dimensions)}</p><div className="placement-size-actions"><button type="button" disabled={componentDefinition.width[0] > dimensions.width || componentDefinition.height[0] > dimensions.height} onClick={() => editPlacementSize({ width: Math.min(placementSize.width, dimensions.width), height: Math.min(placementSize.height, dimensions.height) })}>Fit size to map</button><button type="button" onClick={() => editPlacementSize(defaultPlacementSize(component))}>Default size</button></div>{componentDirectionGuidance(component) && <p className="micro-copy">{componentDirectionGuidance(component)}</p>}</section>}
         <p className="palette-footnote">{packLabel(snapshot.document.assetPackId)} · authoring preview<br />One grid. Many ways to play.</p>
       </aside>
-      <section className="stage-column" aria-label="Map workspace" onPointerUp={event => {
-        // A click on an already selected entity keeps the same selection IDs.
-        // Resolve the mounted sidebar after the canvas completes that gesture.
-        if (viewport !== 'combined' || tool !== 'select' || !(event.target instanceof HTMLCanvasElement)) return
-        const selected = model.getSnapshot().selectedIds
-        if (selected.length) setSidePanel({ panel: 'details', selection: selected.join(',') })
-      }}><div className="stage-heading"><span>Map</span><button className="map-size-entry" aria-pressed={boundaryEditing} onClick={() => { if (boundaryEditing) cancelResize(); else { setPaletteDrag(null); stageResize({ originX: 0, originY: 0, width: dimensions.width, height: dimensions.height }) } }}>Adjust map size</button><div>{(['grid', 'back', 'front', 'links', 'activation'] as const).map(layer => <label key={layer}><input type="checkbox" checked={layers[layer]} onChange={event => setLayers({ ...layers, [layer]: event.target.checked })} />{layer === 'back' ? 'Behind' : layer === 'front' ? 'In front' : layer === 'links' ? 'Signals' : layer === 'activation' ? 'Marked shores' : 'Grid'}</label>)}</div></div>
+      <section className="stage-column" aria-label="Map workspace"><div className="stage-heading"><span>02 / COMPOSE</span><button className="map-size-entry" aria-pressed={boundaryEditing} onClick={() => { if (boundaryEditing) cancelResize(); else { setPaletteDrag(null); stageResize({ originX: 0, originY: 0, width: dimensions.width, height: dimensions.height }) } }}>Adjust map size</button><div>{(['grid', 'back', 'front', 'links', 'activation'] as const).map(layer => <label key={layer}><input type="checkbox" checked={layers[layer]} onChange={event => setLayers({ ...layers, [layer]: event.target.checked })} />{layer === 'back' ? 'Behind' : layer === 'front' ? 'In front' : layer === 'links' ? 'Signals' : layer === 'activation' ? 'Marked shores' : 'Grid'}</label>)}</div></div>
         <MapCanvas model={model} snapshot={snapshot} tool={tool} brush={brush} component={component} placementSize={placementSize} readPlacementSize={() => placementSizesRef.current[component] ?? defaultPlacementSize(component)} clipboard={clipboard} region={region} layers={layers} resizePreview={visibleResizePreview} boundaryEditing={boundaryEditing} onResizeTarget={stageResize} onCancelResize={cancelResize} onApplyResize={() => applyResize()} resizeError={resizeError} paletteDrag={paletteDrag} onPaletteDragChange={setPaletteDrag} onPaletteDragEnd={consumed => { if (consumed) suppressPaletteClick.current = true; setPaletteDrag(null) }} onRegion={setRegion} onActivationPlaced={() => chooseTool('select')} report={reportError} run={run} />
         <div className="stage-guidance"><strong>{activeLabel}</strong><span>{HINTS[tool]}</span></div>
       </section>
-      <Inspector inert={viewport === 'narrow' || (viewport === 'combined' && activeSidePanel !== 'details')} onHelp={setHelp} onFocusTitle={() => titleInput.current?.focus()} model={model} snapshot={snapshot} run={run} placingShore={tool === 'activation'} onPlaceShore={() => { setLayers(previous => ({ ...previous, activation: true })); chooseTool(tool === 'activation' ? 'select' : 'activation') }} resize={{ originX: resizeOriginX, originY: resizeOriginY, width: resizeWidth, height: resizeHeight, margin: resizeMargin, space: resizeSpace, boundaryEditing, revision: snapshot.revision, preview: visibleResizePreview, error: resizeDraftCurrent ? resizeError : '', onWidth: value => editResize('width', value), onHeight: value => editResize('height', value), onOriginX: value => editResize('originX', value), onOriginY: value => editResize('originY', value), onMargin: setResizeMargin, onSpace: setResizeSpace, onFit: fitContent, onAddSpace: addSpace, onBoundary: () => boundaryEditing ? cancelResize() : stageResize({ originX: 0, originY: 0, width: dimensions.width, height: dimensions.height }), onPreview: previewResize, onCancel: cancelResize, onApply: () => applyResize(), onFocus: id => model.select([id]) }} />
+      <Inspector inert={viewport === 'narrow'} onHelp={setHelp} onFocusTitle={() => titleInput.current?.focus()} model={model} snapshot={snapshot} run={run} placingShore={tool === 'activation'} onPlaceShore={() => { setLayers(previous => ({ ...previous, activation: true })); chooseTool(tool === 'activation' ? 'select' : 'activation') }} resize={{ originX: resizeOriginX, originY: resizeOriginY, width: resizeWidth, height: resizeHeight, margin: resizeMargin, space: resizeSpace, boundaryEditing, revision: snapshot.revision, preview: visibleResizePreview, error: resizeDraftCurrent ? resizeError : '', onWidth: value => editResize('width', value), onHeight: value => editResize('height', value), onOriginX: value => editResize('originX', value), onOriginY: value => editResize('originY', value), onMargin: setResizeMargin, onSpace: setResizeSpace, onFit: fitContent, onAddSpace: addSpace, onBoundary: () => boundaryEditing ? cancelResize() : stageResize({ originX: 0, originY: 0, width: dimensions.width, height: dimensions.height }), onPreview: previewResize, onCancel: cancelResize, onApply: () => applyResize(), onFocus: id => model.select([id]) }} />
     </div>
     <footer className="workshop-status"><div className={`recovery-status is-${recovery.kind}`} role="status"><span aria-hidden="true">●</span>{recovery.text}{recovery.kind === 'error' && <button type="button" onClick={() => { void draft.flush() }}>Retry browser recovery</button>}</div><span>{syncStatus ?? 'Browser sketchbook · no database sync'}</span></footer>
     {notice && <div className={`notice notice-${noticeRole}`} role={noticeRole}><span>{notice}</span><button aria-label="Dismiss message" onClick={() => setNotice('')}>×</button></div>}

@@ -87,10 +87,10 @@ it('keeps the newer page when a sign-in request from an abandoned form completes
   await screen.findByRole('heading', { name: 'Sign in' })
   submitSignIn()
   fireEvent.click(screen.getByRole('link', { name: 'Learn' }))
-  await screen.findByRole('heading', { name: 'Learn', level: 1 })
+  await screen.findByRole('heading', { name: 'A little curiosity. A world to discover.', level: 1 })
   await act(async () => { signedIn = true; complete(json({})) })
   expect(location.pathname).toBe('/learn')
-  expect(screen.getByRole('heading', { name: 'Learn', level: 1 })).toBeInTheDocument()
+  expect(screen.getByRole('heading', { name: 'A little curiosity. A world to discover.', level: 1 })).toBeInTheDocument()
 })
 
 it('keeps a post draft when navigation is cancelled and leaves only after discard', async () => {
@@ -105,7 +105,7 @@ it('keeps a post draft when navigation is cancelled and leaves only after discar
   expect(screen.getByLabelText('Post title')).toHaveValue('An unfinished question')
   fireEvent.click(screen.getByRole('link', { name: 'Learn' }))
   fireEvent.click(await screen.findByRole('button', { name: 'Discard changes and leave' }))
-  await screen.findByRole('heading', { name: 'Learn', level: 1 })
+  await screen.findByRole('heading', { name: 'A little curiosity. A world to discover.', level: 1 })
 })
 
 it('confirms before sign-out and retains a draft and its warning after sign-out fails', async () => {
@@ -198,7 +198,7 @@ it('clears only the old account draft and its pending sign-out when another iden
   expect(screen.getByLabelText('Post title')).toHaveValue('')
   expect(signOutRequests).toBe(0)
   fireEvent.click(screen.getByRole('link', { name: 'Learn' }))
-  await screen.findByRole('heading', { name: 'Learn', level: 1 })
+  await screen.findByRole('heading', { name: 'A little curiosity. A world to discover.', level: 1 })
 })
 
 it.each(['https://outside.example/community/forum', '//outside.example/community/forum', '/learn', '/community/stages/invalid/versions/3', '/community/forum/../..'])('does not use an invalid sign-in return destination: %s', async returnTo => {
@@ -206,7 +206,7 @@ it.each(['https://outside.example/community/forum', '//outside.example/community
   renderApp()
   await screen.findByRole('heading', { name: 'Sign in' })
   submitSignIn()
-  await screen.findByRole('heading', { name: 'My stages' })
+  await screen.findByRole('heading', { name: /^A little wander\.\s*A world of your own\.$/ })
   expect(location.pathname).toBe('/')
 })
 
@@ -236,8 +236,8 @@ it('abandons an old return destination when the reader starts a new My stages vi
   fireEvent.click(screen.getByRole('link', { name: 'My stages' }))
   await screen.findByRole('heading', { name: 'Sign in' })
   submitSignIn()
-  await screen.findByRole('heading', { name: 'My stages' })
-  expect(location.pathname).toBe('/')
+  await screen.findByRole('heading', { name: /^Every journey begins\s*with a blank stage\.$/ })
+  expect(location.pathname).toBe('/projects')
 })
 
 it('does not revive a cancelled local confirmation after anchor Back and Forward', async () => {
@@ -275,6 +275,7 @@ it('retains suspended floor and reply drafts and keeps protecting the reply afte
   history.replaceState(null, '', `/community/forum/posts/${postId}`)
   renderApp()
   fireEvent.click(await screen.findByRole('button', { name: 'Edit' }))
+  expect(screen.getByLabelText('Edit floor #1')).toHaveFocus()
   fireEvent.change(screen.getByLabelText('Edit floor #1'), { target: { value: 'Unsaved floor edit' } })
   fireEvent.change(screen.getByLabelText('Your comment'), { target: { value: 'Separate reply draft' } })
   failSession = true

@@ -10,8 +10,8 @@ describe('Account forms', () => {
   it('keeps login focused on account access without recovery or community cards', () => {
     render(<AuthGate onAuthenticated={async () => {}} resetToken={null} />)
     expect(screen.getByRole('link', { name: 'Wanderfold · Workshop' })).toHaveAttribute('href', '/')
-    expect(screen.getByRole('heading', { name: 'A blank page. A world of your own.' })).toBeInTheDocument()
-    expect(screen.getByText('Build a stage with paths, light and colour. Try it, refine it, and share it.')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Wander further. Unfold your world.' })).toBeInTheDocument()
+    expect(screen.getByText('Follow the light on your phone. Bring a little of that wonder back to a page of your own.')).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: /Browse published stages/ })).not.toBeInTheDocument()
     expect(screen.queryByText('Keep your previous browser draft.')).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /sketchbook/i })).not.toBeInTheDocument()
